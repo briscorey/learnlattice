@@ -161,6 +161,7 @@ Here are 20 real conversions. 10 for mathematics, 10 for sciences.
 
 ## Resources
 
+- [Statement of Inquiry: Meaning, Formula and 40 Examples](/statement-of-inquiry/) — a visual guide, builder and checker, with 40 Maths and Science examples
 - [Enhancing the MYP: What Actually Changes](/blog/enhancing-the-myp-what-changes/) — the full overview of all four changes
 - [Specified Concepts for MYP Maths and Sciences](/blog/enhancing-myp-specified-concepts/) — guide to the new concept system
 - [Contextual Lenses in Practice](/blog/enhancing-myp-contextual-lenses/) — individual, local, and global framing

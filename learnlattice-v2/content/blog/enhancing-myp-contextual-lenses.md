@@ -109,6 +109,7 @@ There is no requirement to use all three lenses across a programme, though doing
 
 ## Resources
 
+- [Statement of Inquiry: Meaning, Formula and 40 Examples](/statement-of-inquiry/) — a visual guide, builder and checker, with 40 Maths and Science examples
 - [Enhancing the MYP: What Actually Changes](/blog/enhancing-the-myp-what-changes/) — the full overview
 - [Specified Concepts for MYP Maths and Sciences](/blog/enhancing-myp-specified-concepts/) — the new concept system
 - [Inquiry Questions: 20 Before-and-After Examples](/blog/enhancing-myp-inquiry-questions/) — converting SOIs to questions
