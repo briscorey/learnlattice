@@ -40,6 +40,8 @@ For mathematics teachers, concepts like *patterns*, *relationships*, *change*, *
 
 **What this means in practice:** This is the change that will generate the most relief in staffrooms worldwide. The Statement of Inquiry was widely acknowledged as one of the most confusing and frustrating elements of MYP unit planning, particularly for teachers working in their additional language. Sentences like "The relationship between form and function determines how systems process change" were technically compliant but often pedagogically meaningless.
 
+If you are still writing statements of inquiry for current units, our [statement of inquiry guide](/statement-of-inquiry/) has a visual formula, a builder, a checker and 40 Maths and Science examples.
+
 Under the new guidance, you could instead write: "How does the shape of a container affect how much it holds — and why does nature seem to prefer certain shapes?" This is clearer for students, easier for teachers, and more genuinely inquiry-driving.
 
 **What stays the same:** Units still need a central inquiry focus. The purpose — giving students a meaningful question to investigate across the unit — has not changed. What has changed is that you have freedom to express it in whatever form works best for your students and your context.

@@ -1,0 +1,560 @@
+# Statement of inquiry examples for /statement-of-inquiry/
+# kc = key concept, rc = related concepts, gc = global context
+# f / c / d = factual, conceptual and debatable inquiry questions
+# link = an existing LearnLattice resource that teaches this idea (optional)
+
+# ───────────── MATHEMATICS ─────────────
+- id: m1
+  subject: Mathematics
+  grade: 6
+  topic: Number systems
+  kc: Form
+  rc: [Representation, Quantity]
+  gc: Personal and cultural expression
+  soi: "Different cultures represent quantity in different forms, and each form reveals how people think about number."
+  f: "How did the Babylonian and Mayan number systems write numbers?"
+  c: "Why does place value make calculation so efficient?"
+  d: "Is base 10 the best number system, or just the most familiar one?"
+
+- id: m2
+  subject: Mathematics
+  grade: 6
+  topic: Fractions
+  kc: Relationships
+  rc: [Equivalence, Quantity]
+  gc: Fairness and development
+  soi: "Equivalent representations of quantity allow people to share resources fairly."
+  f: "How do we find equivalent fractions?"
+  c: "Why can one quantity be written in infinitely many ways?"
+  d: "Is an equal share always a fair share?"
+  link: /resources/fraction-fighter-game/
+  link_label: Fraction Fighter game
+
+- id: m3
+  subject: Mathematics
+  grade: 6
+  topic: Area and perimeter
+  kc: Form
+  rc: [Measurement, Space]
+  gc: Globalization and sustainability
+  soi: "The same space can take many forms, and the form we choose changes how much material and land we use."
+  f: "How do we calculate the area and perimeter of a rectangle?"
+  c: "Why can shapes with equal areas have different perimeters?"
+  d: "When designing a garden or a building, which matters more: area or perimeter?"
+  link: /resources/btc-area-vs-perimeter/
+  link_label: Same Area, Different Perimeter task
+
+- id: m4
+  subject: Mathematics
+  grade: 6
+  topic: Transformations
+  kc: Form
+  rc: [Space, Change]
+  gc: Personal and cultural expression
+  soi: "Transformations change where a shape sits while preserving its form, a principle artists and designers use to create pattern."
+  f: "What are reflections, rotations and translations?"
+  c: "What stays the same when a shape is transformed?"
+  d: "Is mathematical symmetry what makes a design beautiful?"
+  link: /resources/transform-game/
+  link_label: Transform! game
+
+- id: m5
+  subject: Mathematics
+  grade: 6
+  topic: Negative numbers
+  kc: Form
+  rc: [Quantity, Representation]
+  gc: Orientation in space and time
+  soi: "Extending a number system to include negatives lets people describe direction, debt and temperature in new ways."
+  f: "How do we add and subtract negative numbers?"
+  c: "Why does subtracting a negative give a larger answer?"
+  d: "Are negative numbers real, or just a useful invention?"
+
+- id: m6
+  subject: Mathematics
+  grade: 7
+  topic: Ratio and proportion
+  kc: Relationships
+  rc: [Change, Equivalence]
+  gc: Personal and cultural expression
+  soi: "Proportional relationships let us scale things up or down while keeping what matters the same."
+  f: "How do we scale a recipe from 4 people to 6?"
+  c: "What stays constant when quantities change proportionally?"
+  d: "Can every relationship in the real world be scaled proportionally?"
+  link: /resources/ratio-recipe-investigation/
+  link_label: Ratio Recipe investigation
+
+- id: m7
+  subject: Mathematics
+  grade: 7
+  topic: Algebraic patterns
+  kc: Form
+  rc: [Generalization, Pattern]
+  gc: Scientific and technical innovation
+  soi: "Expressing a pattern in general form allows us to predict far beyond the cases we can see."
+  f: "What is the nth term of 3, 7, 11, 15…?"
+  c: "How does an algebraic rule capture every case of a pattern at once?"
+  d: "Is checking many cases ever as good as a proof?"
+  link: /resources/the-staircase-problem-algebra-investigation/
+  link_label: The Staircase Problem
+
+- id: m8
+  subject: Mathematics
+  grade: 7
+  topic: Solving equations
+  kc: Logic
+  rc: [Equivalence, Justification]
+  gc: Scientific and technical innovation
+  soi: "Logical steps that preserve equivalence allow us to find unknown values with certainty."
+  f: "Which operations keep an equation balanced?"
+  c: "Why must we do the same thing to both sides of an equation?"
+  d: "Is there ever only one right way to solve an equation?"
+  link: /resources/equation-quest-game/
+  link_label: Equation Quest game
+
+- id: m9
+  subject: Mathematics
+  grade: 7
+  topic: Statistics and surveys
+  kc: Relationships
+  rc: [Representation, Justification]
+  gc: Identities and relationships
+  soi: "The way data is represented shapes the conclusions people draw about themselves and others."
+  f: "How do we calculate the mean, median and mode?"
+  c: "How can two graphs of the same data tell different stories?"
+  d: "Can statistics ever be completely objective?"
+  link: /resources/grade-6-survey-your-school-investigation/
+  link_label: Survey Your School investigation
+
+- id: m10
+  subject: Mathematics
+  grade: 7
+  topic: Probability
+  kc: Logic
+  rc: [Model, Justification]
+  gc: Fairness and development
+  soi: "Logical models of chance help us judge whether a game, a decision or a claim is fair."
+  f: "How do we calculate the probability of an event?"
+  c: "Why do experimental and theoretical probability rarely match exactly?"
+  d: "Is a game fair if everyone has the same chance of losing?"
+  link: /resources/is-this-die-cheating-probability-investigation/
+  link_label: Is This Die Cheating?
+
+- id: m11
+  subject: Mathematics
+  grade: 7
+  topic: Percentages
+  kc: Relationships
+  rc: [Quantity, Change]
+  gc: Fairness and development
+  soi: "Percentages let us compare changes fairly, but they can also make small changes look large."
+  f: "How do we calculate a percentage increase?"
+  c: "Why can a percentage change be misleading without the original value?"
+  d: "Should advertisers be allowed to use percentages without the numbers behind them?"
+  link: /resources/analysing-advertising-claims/
+  link_label: Analysing Advertising Claims
+
+- id: m12
+  subject: Mathematics
+  grade: 7
+  topic: Angles in polygons
+  kc: Logic
+  rc: [Generalization, Justification]
+  gc: Scientific and technical innovation
+  soi: "A rule found in a few cases becomes knowledge only when we can justify why it must always hold."
+  f: "What is the angle sum of a triangle?"
+  c: "How can triangles explain the angle sum of any polygon?"
+  d: "Is a pattern that works a hundred times proven?"
+  link: /resources/investigating-angle-sums-in-polygons/
+  link_label: Angle Sums in Polygons
+
+- id: m13
+  subject: Mathematics
+  grade: 8
+  topic: Linear functions
+  kc: Relationships
+  rc: [Change, Model]
+  gc: Globalization and sustainability
+  soi: "Modelling a constant rate of change helps us predict and plan for the future."
+  f: "What do the gradient and the y-intercept represent?"
+  c: "How do tables, graphs and equations show the same relationship?"
+  d: "How far into the future should we trust a linear model?"
+  link: /resources/graph-detective-game/
+  link_label: Graph Detective game
+
+- id: m14
+  subject: Mathematics
+  grade: 8
+  topic: Pythagoras' theorem
+  kc: Logic
+  rc: [Space, Justification]
+  gc: Orientation in space and time
+  soi: "Logical proof lets us trust spatial relationships enough to measure distances we cannot reach."
+  f: "What does Pythagoras' theorem state?"
+  c: "Why does a proof make a rule true for every right-angled triangle?"
+  d: "Is one proof more convincing than a thousand measurements?"
+
+- id: m15
+  subject: Mathematics
+  grade: 8
+  topic: Scatter graphs and correlation
+  kc: Relationships
+  rc: [Model, Representation]
+  gc: Identities and relationships
+  soi: "A relationship between two variables is not the same as one causing the other."
+  f: "How do we draw a line of best fit?"
+  c: "What does a correlation tell us, and what can it never tell us?"
+  d: "Should important decisions be made from correlations alone?"
+  link: /resources/grade-8-scatter-graphs-investigation/
+  link_label: Height vs Armspan investigation
+
+- id: m16
+  subject: Mathematics
+  grade: 8
+  topic: Compound interest
+  kc: Relationships
+  rc: [Change, Model]
+  gc: Fairness and development
+  soi: "Small differences in a rate of change can grow into large inequalities over time."
+  f: "How is compound interest calculated?"
+  c: "Why does exponential growth eventually overtake linear growth?"
+  d: "Is it fair that money grows fastest for people who already have the most?"
+  link: /resources/grade-8-compound-interest-investigation/
+  link_label: The Savings Race investigation
+
+- id: m17
+  subject: Mathematics
+  grade: 8
+  topic: Circles and π
+  kc: Relationships
+  rc: [Measurement, Quantity]
+  gc: Orientation in space and time
+  soi: "Some relationships stay constant across every size and every culture that has measured them."
+  f: "How do we calculate the circumference of a circle?"
+  c: "Why is the ratio of circumference to diameter always the same?"
+  d: "Was π discovered or invented?"
+  link: /resources/investigating-circle-measurements/
+  link_label: Investigating Circle Measurements
+
+- id: m18
+  subject: Mathematics
+  grade: 9
+  topic: Quadratics
+  kc: Form
+  rc: [Pattern, Representation]
+  gc: Scientific and technical innovation
+  soi: "Each form of an equation reveals different features of the pattern it describes."
+  f: "How do we factorise a quadratic expression?"
+  c: "How does each form of a quadratic reveal a different feature of its graph?"
+  d: "Is there a best form for writing a quadratic?"
+  link: /resources/investigating-quadratic-patterns/
+  link_label: Investigating Quadratic Patterns
+
+- id: m19
+  subject: Mathematics
+  grade: 9
+  topic: Sampling
+  kc: Logic
+  rc: [Generalization, Justification]
+  gc: Fairness and development
+  soi: "Conclusions about a whole population are only as trustworthy as the logic of the sample behind them."
+  f: "What makes a sample random?"
+  c: "How does sample size affect how far we can generalise?"
+  d: "Can a survey ever speak for everyone?"
+  link: /resources/grade-9-statistical-sampling-investigation/
+  link_label: Statistical Sampling investigation
+
+- id: m20
+  subject: Mathematics
+  grade: 9
+  topic: Trigonometry
+  kc: Relationships
+  rc: [Space, Measurement]
+  gc: Orientation in space and time
+  soi: "Relationships between angles and lengths let people measure heights and distances they could never reach directly."
+  f: "What are sine, cosine and tangent?"
+  c: "Why do trigonometric ratios stay the same for similar triangles?"
+  d: "Has trigonometry changed how humans see their place in the world?"
+  link: /resources/understand-trigonometric-ratios/
+  link_label: Understand Trigonometric Ratios
+
+# ───────────── SCIENCES ─────────────
+- id: s1
+  subject: Biology
+  grade: 6
+  topic: Human body systems
+  kc: Systems
+  rc: [Function, Interaction]
+  gc: Identities and relationships
+  soi: "Body systems interact to keep us alive, and the choices we make affect how well they function."
+  f: "What does the circulatory system do?"
+  c: "How do two body systems depend on each other?"
+  d: "How much responsibility do individuals have for their own health?"
+  link: /resources/grade-6-body-systems-inquiry-companion-investigation-pack/
+  link_label: Body Systems investigation pack
+
+- id: s2
+  subject: Biology
+  grade: 8
+  topic: Cells and organelles
+  kc: Systems
+  rc: [Form, Function]
+  gc: Scientific and technical innovation
+  soi: "The form of a structure is closely linked to its function, from the smallest organelle to a whole organism."
+  f: "What are the main organelles in an animal cell?"
+  c: "How does the shape of a cell help it do its job?"
+  d: "Have microscopes changed what it means to be alive?"
+  link: /resources/cell-explorer-game/
+  link_label: Cell Explorer game
+
+- id: s3
+  subject: Biology
+  grade: 8
+  topic: Photosynthesis and respiration
+  kc: Systems
+  rc: [Energy, Transformation]
+  gc: Globalization and sustainability
+  soi: "Energy is transformed as it moves through living systems, linking every breath we take to the light of the Sun."
+  f: "What are the word equations for photosynthesis and respiration?"
+  c: "How are photosynthesis and respiration two halves of one cycle?"
+  d: "Is planting trees an effective answer to climate change?"
+  link: /resources/photosynthesis-and-cellular-respiration-comparison/
+  link_label: Photosynthesis and Respiration comparison
+
+- id: s4
+  subject: Biology
+  grade: 9
+  topic: Genetics and inheritance
+  kc: Relationships
+  rc: [Patterns, Transfer]
+  gc: Identities and relationships
+  soi: "Patterns of inheritance explain why we resemble our families, and why we never match them exactly."
+  f: "What is the difference between a gene and an allele?"
+  c: "How do dominant and recessive alleles produce patterns in offspring?"
+  d: "Should parents be allowed to choose the genes of their children?"
+  link: /resources/why-do-we-look-like-our-parents/
+  link_label: Why Do We Look Like Our Parents?
+
+- id: s5
+  subject: Biology
+  grade: 9
+  topic: Evolution and adaptation
+  kc: Change
+  rc: [Environment, Development]
+  gc: Orientation in space and time
+  soi: "Over long periods, changes in an environment drive changes in the living things that inhabit it."
+  f: "What is natural selection?"
+  c: "Why do individuals not evolve, while populations do?"
+  d: "Are humans still evolving?"
+  link: /resources/adaptation-and-natural-selection-case-study/
+  link_label: Adaptation and Natural Selection case study
+
+- id: s6
+  subject: Ecology
+  grade: 7
+  topic: Ecosystems and food webs
+  kc: Relationships
+  rc: [Interaction, Balance]
+  gc: Globalization and sustainability
+  soi: "Interactions between organisms create a balance that human activity can disturb or help restore."
+  f: "What is the difference between a food chain and a food web?"
+  c: "Why can removing one species affect a whole ecosystem?"
+  d: "Should humans reintroduce predators that were once removed?"
+  link: /resources/ecosystem-architect-game/
+  link_label: Ecosystem Architect game
+
+- id: s7
+  subject: Chemistry
+  grade: 6
+  topic: States of matter
+  kc: Change
+  rc: [Models, Transformation]
+  gc: Scientific and technical innovation
+  soi: "Particle models help us explain and predict how matter changes when energy is added or removed."
+  f: "How are particles arranged in solids, liquids and gases?"
+  c: "Why does adding energy change the state of a substance?"
+  d: "Is a model useful even when we know it is not exactly true?"
+  link: /resources/particle-party-game/
+  link_label: Particle Party game
+
+- id: s8
+  subject: Chemistry
+  grade: 6
+  topic: Mixtures and separation
+  kc: Relationships
+  rc: [Interaction, Form]
+  gc: Globalization and sustainability
+  soi: "The properties of substances determine how they mix and how we can separate them to make water and materials safe to use."
+  f: "What is the difference between filtration, evaporation and distillation?"
+  c: "How do the properties of a substance decide which separation method works?"
+  d: "Who should pay to make water safe in communities that lack clean water?"
+  link: /resources/grade-6-mixtures-and-separation-companion-lab/
+  link_label: Mixtures and Separation lab
+
+- id: s9
+  subject: Chemistry
+  grade: 8
+  topic: Conservation of mass
+  kc: Change
+  rc: [Evidence, Transformation]
+  gc: Scientific and technical innovation
+  soi: "Matter is transformed but never lost in a chemical reaction, and careful evidence is needed to show where it goes."
+  f: "What is the law of conservation of mass?"
+  c: "Why does a burning candle seem to lose mass?"
+  d: "When an experiment seems to break a scientific law, should we trust the law or the data?"
+  link: /resources/the-disappearing-candle-chemistry-investigation/
+  link_label: The Disappearing Candle investigation
+
+- id: s10
+  subject: Chemistry
+  grade: 8
+  topic: Rates of reaction
+  kc: Change
+  rc: [Interaction, Energy]
+  gc: Globalization and sustainability
+  soi: "The rate of a reaction depends on how often and how energetically particles interact."
+  f: "Which factors affect the rate of a reaction?"
+  c: "How does collision theory explain the effect of temperature?"
+  d: "Should industries speed up reactions if it costs more energy?"
+  link: /resources/grade-8-reaction-rates-temperature/
+  link_label: Reaction Rates and Temperature investigation
+
+- id: s11
+  subject: Chemistry
+  grade: 9
+  topic: Acids and bases
+  kc: Change
+  rc: [Balance, Transformation]
+  gc: Globalization and sustainability
+  soi: "Restoring balance through neutralisation helps protect soils, water and the human body."
+  f: "What happens to pH during neutralisation?"
+  c: "Why do acids and bases cancel each other out?"
+  d: "Is adding chemicals to lakes an acceptable fix for acid rain?"
+  link: /resources/acids-bases-and-neutralisation-investigation/
+  link_label: Acids, Bases and Neutralisation investigation
+
+- id: s12
+  subject: Chemistry
+  grade: 9
+  topic: Atomic structure and the periodic table
+  kc: Relationships
+  rc: [Patterns, Models, Evidence]
+  gc: Orientation in space and time
+  soi: "Scientific models change as new evidence reveals patterns that older models cannot explain."
+  f: "What are protons, neutrons and electrons?"
+  c: "How do patterns in the periodic table reflect atomic structure?"
+  d: "If scientific models keep changing, how far should we trust today's?"
+  link: /resources/grade-9-atomic-theory-and-periodic-patterns-companion-investigation-pack/
+  link_label: Atomic Theory investigation pack
+
+- id: s13
+  subject: Physics
+  grade: 6
+  topic: Forces and motion
+  kc: Relationships
+  rc: [Movement, Interaction]
+  gc: Scientific and technical innovation
+  soi: "Interactions between forces determine how and why objects move, from a falling apple to a rocket launch."
+  f: "What is the difference between balanced and unbalanced forces?"
+  c: "Why does an object keep moving unless a force acts on it?"
+  d: "Should car speed limits be set by physics or by people?"
+  link: /resources/grade-6-force-and-motion-companion-lab/
+  link_label: Force and Motion lab
+
+- id: s14
+  subject: Physics
+  grade: 8
+  topic: Heat and energy transfer
+  kc: Systems
+  rc: [Energy, Transfer]
+  gc: Globalization and sustainability
+  soi: "Understanding how energy is transferred lets us design systems that waste less of it."
+  f: "What are conduction, convection and radiation?"
+  c: "Why do some materials insulate better than others?"
+  d: "Should building codes require homes to be energy efficient?"
+  link: /resources/heat-transfer-investigation/
+  link_label: Heat Transfer investigation
+
+- id: s15
+  subject: Physics
+  grade: 8
+  topic: Electric circuits
+  kc: Systems
+  rc: [Energy, Function]
+  gc: Scientific and technical innovation
+  soi: "The function of an electrical system depends on how its parts are connected and how energy is transferred between them."
+  f: "What is the difference between a series and a parallel circuit?"
+  c: "Why does adding bulbs in series make each one dimmer?"
+  d: "Is it worth paying more for devices that use less energy?"
+  link: /resources/electricity-and-circuits-investigation/
+  link_label: Electricity and Circuits investigation
+
+- id: s16
+  subject: Physics
+  grade: 8
+  topic: Light and waves
+  kc: Relationships
+  rc: [Patterns, Transfer]
+  gc: Personal and cultural expression
+  soi: "Waves transfer energy without transferring matter, a pattern that connects music, light and communication."
+  f: "What are wavelength, frequency and amplitude?"
+  c: "How can light and sound both be described as waves when they behave so differently?"
+  d: "Has wave technology brought people closer together or pushed them apart?"
+  link: /resources/grade-8-light-and-optical-systems-companion-lab/
+  link_label: Light and Optical Systems lab
+
+- id: s17
+  subject: Earth Science
+  grade: 6
+  topic: Rocks and the rock cycle
+  kc: Change
+  rc: [Evidence, Transformation]
+  gc: Orientation in space and time
+  soi: "Rocks record evidence of the changes Earth has gone through, if we know how to read them."
+  f: "What are igneous, sedimentary and metamorphic rocks?"
+  c: "How does the rock cycle transform one type of rock into another?"
+  d: "Can we ever be certain about events no human witnessed?"
+  link: /resources/grade-6-rock-detectives-investigation/
+  link_label: Rock Detectives investigation
+
+- id: s18
+  subject: Earth Science
+  grade: 7
+  topic: Plate tectonics
+  kc: Change
+  rc: [Movement, Consequences]
+  gc: Fairness and development
+  soi: "Slow movements of Earth's plates have sudden consequences, and those consequences fall unequally on different communities."
+  f: "What happens at the three types of plate boundary?"
+  c: "Why do earthquakes and volcanoes occur in some places and not others?"
+  d: "Is a natural disaster ever truly natural?"
+  link: /resources/tectonic-puzzle-game/
+  link_label: Tectonic Puzzle game
+
+- id: s19
+  subject: Space Science
+  grade: 6
+  topic: Seasons and the Moon
+  kc: Relationships
+  rc: [Movement, Models]
+  gc: Orientation in space and time
+  soi: "Patterns in the movement of Earth and the Moon explain the cycles that have shaped human calendars and cultures."
+  f: "Why does Earth have seasons?"
+  c: "How does Earth's tilt change the energy a place receives?"
+  d: "Should the whole world use the same calendar?"
+  link: /resources/why-does-earth-have-seasons/
+  link_label: Why Does Earth Have Seasons?
+
+- id: s20
+  subject: Space Science
+  grade: 9
+  topic: Life beyond Earth
+  kc: Relationships
+  rc: [Environment, Evidence]
+  gc: Scientific and technical innovation
+  soi: "The conditions that make Earth habitable guide the search for evidence of life elsewhere."
+  f: "What is a habitable zone?"
+  c: "Which conditions does life as we know it depend on?"
+  d: "Should we spend money searching for life on other planets while problems remain on Earth?"
+  link: /resources/is-there-life-on-other-planets/
+  link_label: Is There Life on Other Planets?

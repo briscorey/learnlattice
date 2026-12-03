@@ -88,6 +88,7 @@ eAssessment tasks will be aligned to the specified concepts for each subject. Th
 
 ## Resources for the Transition
 
+- [Statement of Inquiry: Meaning, Formula and 40 Examples](/statement-of-inquiry/) — a visual guide, builder and checker, with 40 Maths and Science examples
 - [Enhancing the MYP: What Actually Changes](/blog/enhancing-the-myp-what-changes/) — the full overview
 - [From Statements of Inquiry to Inquiry Questions](/blog/enhancing-myp-inquiry-questions/). 20 before-and-after examples
 - [MYP Mathematics Criterion B Guide](/blog/myp-math-criterion-b-complete-guide/) — criterion descriptors are unchanged
