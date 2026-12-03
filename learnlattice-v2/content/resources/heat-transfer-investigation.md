@@ -29,10 +29,10 @@ formula: "Rate of heat transfer depends on: thermal conductivity, temperature di
 download_url: ""
 download_label: "Investigation Pack PDF"
 hints:
-  - "Hold a metal spoon and a wooden spoon at the same time. Which feels colder? They are actually the same temperature. room temperature."
+  - "Hold a metal spoon and a wooden spoon at the same time. Which feels colder? They are actually the same temperature — room temperature."
   - "The metal feels colder because it conducts heat away from your hand faster. Your hand is warmer than room temperature."
   - "Now place ice cubes on different surfaces. Which one melts fastest? That surface conducts heat best."
-  - "Good conductors transfer heat quickly (metals). Poor conductors. insulators. transfer heat slowly (wood, plastic, air)."
+  - "Good conductors transfer heat quickly (metals). Poor conductors — insulators. transfer heat slowly (wood, plastic, air)."
 
 teacher_moves:
   - title: "The reveal moment"
@@ -105,7 +105,7 @@ journal_prompts:
 
 ## The Hook
 
-Bring a metal spoon and a wooden spoon to class. Both have been sitting in the room overnight. they are the same temperature.
+Bring a metal spoon and a wooden spoon to class. Both have been sitting in the room overnight — they are the same temperature.
 
 Ask a student to hold one in each hand.
 
@@ -119,7 +119,7 @@ They will say the metal one. Then measure both with an infrared thermometer. **S
 
 ## Core Concept: Thermal Conductivity
 
-The metal spoon doesn't feel colder because it IS colder. It feels colder because metal is a good **thermal conductor**. it transfers heat away from your hand quickly. Wood is a poor conductor (a good insulator). it transfers heat slowly. Your hand cools faster when touching metal, and your brain interprets faster cooling as "colder."
+The metal spoon doesn't feel colder because it IS colder. It feels colder because metal is a good **thermal conductor**. it transfers heat away from your hand quickly. Wood is a poor conductor (a good insulator) — it transfers heat slowly. Your hand cools faster when touching metal, and your brain interprets faster cooling as "colder."
 
 ### Three methods of heat transfer:
 - **Conduction:** Heat transfer through direct contact (the spoon in your hand)
@@ -156,4 +156,4 @@ A thermos flask keeps hot drinks hot AND cold drinks cold. It uses a vacuum betw
 
 The metal-vs-wooden spoon demonstration takes 30 seconds and produces genuine surprise every time. Have the infrared thermometer ready to prove they're the same temperature. The cognitive dissonance between what students feel and what the thermometer shows is the entire lesson.
 
-The ice cube race (Part B) works brilliantly as a group activity at whiteboards. each group takes one surface and reports back. The class builds the ranking collectively.
+The ice cube race (Part B) works brilliantly as a group activity at whiteboards — each group takes one surface and reports back. The class builds the ranking collectively.

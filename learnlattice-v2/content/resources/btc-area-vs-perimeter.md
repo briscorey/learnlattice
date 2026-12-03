@@ -8,6 +8,8 @@ math_topic: "Geometry"
 year_levels:
   - "Grade 6"
   - "Grade 7"
+  - "MYP Year 1"
+  - "MYP Year 2"
 resource_types:
   - "Investigation Pack"
 tags:
@@ -22,7 +24,7 @@ key-concepts:
   - "Form"
 global-contexts:
   - "Personal and Cultural Expression"
-statement_of_inquiry: "Form and measurement are independent properties. shapes that look different can share hidden mathematical relationships."
+statement_of_inquiry: "Form and measurement are independent properties — shapes that look different can share hidden mathematical relationships."
 difficulty: "approaching"
 duration: "1 lesson"
 hook: "Using exactly 12 square tiles, what is the LARGEST perimeter you can make? What about the SMALLEST?"
@@ -122,7 +124,7 @@ Build at least 6 different shapes with 12 tiles and record:
 
 **Maximum perimeter:** A long thin line (1 × 12) gives perimeter 26. Can you do better with a non-rectangular shape? (Try a zigzag pattern.)
 
-**Minimum perimeter:** The most compact shape. closest to a square. For 12 tiles, a 3 × 4 rectangle gives 14. Can you do better?
+**Minimum perimeter:** The most compact shape — closest to a square. For 12 tiles, a 3 × 4 rectangle gives 14. Can you do better?
 
 > **Key insight:** Shared edges are hidden from the perimeter. Every time two tiles share an edge, the total perimeter decreases by 2. Maximum perimeter = minimum shared edges. Minimum perimeter = maximum shared edges.
 

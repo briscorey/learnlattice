@@ -6,6 +6,8 @@ hook: "A chemistry lab series that explores temperature, concentration, surface 
 subjects:
   - "Chemistry"
 year_levels:
+  - "Grade 8"
+  - "Grade 9"
   - "MYP Year 3"
   - "MYP Year 4"
 difficulty: "meeting"

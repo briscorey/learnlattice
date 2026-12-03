@@ -7,6 +7,8 @@ subjects:
 year_levels:
   - "Grade 8"
   - "Grade 9"
+  - "MYP Year 3"
+  - "MYP Year 4"
 math_topic: "Algebra"
 resource_types:
   - "Visual Explainer"
@@ -30,7 +32,7 @@ seo_description: "A visual step-by-step explainer for factorising expressions, d
 
 ## Overview
 
-A step-by-step visual guide to factorising expressions for MYP students. Designed with EAL scaffolding. every concept is introduced with a visual model before abstract notation.
+A step-by-step visual guide to factorising expressions for MYP students. Designed with EAL scaffolding — every concept is introduced with a visual model before abstract notation.
 
 ## Key Vocabulary
 Essential terms are introduced with visual definitions before they appear in context.

@@ -8,6 +8,8 @@ math_topic: "Fractions"
 year_levels:
   - "Grade 6"
   - "Grade 7"
+  - "MYP Year 1"
+  - "MYP Year 2"
 resource_types:
   - "Investigation Pack"
 tags:
@@ -21,10 +23,10 @@ key-concepts:
   - "Form"
 global-contexts:
   - "Personal and Cultural Expression"
-statement_of_inquiry: "Maintaining proportional relationships preserves form. and breaking them distorts the world in predictable ways."
+statement_of_inquiry: "Maintaining proportional relationships preserves form — and breaking them distorts the world in predictable ways."
 difficulty: "approaching"
 duration: "1 lesson"
-hook: "A student resizes a 4:3 photo to fit a 16:9 screen. It looks stretched. What went wrong. and how do you fix it?"
+hook: "A student resizes a 4:3 photo to fit a 16:9 screen. It looks stretched. What went wrong — and how do you fix it?"
 warmup: "Draw a rectangle that is 4 cm × 3 cm. Now draw one that is 8 cm × 6 cm. Do they look the same shape? What if you drew 8 cm × 3 cm?"
 seo_title: "3-Act Task: Photo Ratios | MYP Maths Proportion & Ratio"
 seo_description: "Free 3-Act maths task for MYP. Students investigate why resized photos look distorted using ratio, proportion, and scale factors. Criterion D."
@@ -148,4 +150,4 @@ Professional image editing always uses **uniform scale factors**. the same multi
 
 **Global Context. Personal and Cultural Expression:** Digital media, photography, and visual communication are central to students' lives. This task connects mathematics to their everyday experience of screens, social media, and image editing.
 
-**EAL Scaffold:** Visual demonstration is essential. show actual distorted vs. proportional images side by side. The mathematics of ratio is accessible through visual comparison before any calculation.
+**EAL Scaffold:** Visual demonstration is essential — show actual distorted vs. proportional images side by side. The mathematics of ratio is accessible through visual comparison before any calculation.

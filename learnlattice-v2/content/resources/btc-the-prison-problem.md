@@ -8,6 +8,8 @@ math_topic: "Number Sense"
 year_levels:
   - "Grade 8"
   - "Grade 9"
+  - "MYP Year 3"
+  - "MYP Year 4"
 resource_types:
   - "Investigation Pack"
 tags:
@@ -148,4 +150,4 @@ After the first round of eliminations, the problem reduces to a smaller circle s
 
 **MYP Criterion B Connection:** The investigation builds from physical simulation (concrete) through tabulation (pattern recognition) to the formula involving powers of 2 (generalisation) and its justification.
 
-**Extension:** What if every third person is eliminated instead of every second? The pattern becomes dramatically more complex. but still investigable.
+**Extension:** What if every third person is eliminated instead of every second? The pattern becomes dramatically more complex — but still investigable.

@@ -7,6 +7,8 @@ subjects:
 year_levels:
   - "Grade 6"
   - "Grade 7"
+  - "MYP Year 1"
+  - "MYP Year 2"
 math_topic: "Fractions"
 resource_types:
   - "Visual Explainer"
@@ -30,7 +32,7 @@ seo_description: "A visual step-by-step explainer for fractions, decimals, and p
 
 ## Overview
 
-A step-by-step visual guide to fractions, decimals, and percentages for MYP students. Designed with EAL scaffolding. every concept is introduced with a visual model before abstract notation.
+A step-by-step visual guide to fractions, decimals, and percentages for MYP students. Designed with EAL scaffolding — every concept is introduced with a visual model before abstract notation.
 
 ## Key Vocabulary
 Essential terms are introduced with visual definitions before they appear in context.

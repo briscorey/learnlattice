@@ -9,6 +9,8 @@
     {{- if and .IsNode (eq .Data.Singular "resource_type") }}{{ $dominated = true }}{{ end -}}
     {{/* Skip /admin/ */}}
     {{- if in .RelPermalink "/admin/" }}{{ $dominated = true }}{{ end -}}
+    {{/* Skip pages that opt out with sitemap.disable (e.g. /search/) */}}
+    {{- with .Params.sitemap }}{{ if .disable }}{{ $dominated = true }}{{ end }}{{ end -}}
     {{/* Skip /pages/ list */}}
     {{- if eq .RelPermalink "/pages/" }}{{ $dominated = true }}{{ end -}}
     {{- if not $dominated }}

@@ -63,7 +63,7 @@ Questions use randomly generated numbers, so you can replay for fresh practice e
 
 This review supports **Criterion A (Knowing and Understanding)** by testing recall of formulas, selection of the correct formula for each shape, and application in context.
 
-**Key Concept:** Form. the shape and structure of objects determines how we measure them.
+**Key Concept:** Form — the shape and structure of objects determines how we measure them.
 
 ### Estimated Time
 

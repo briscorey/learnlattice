@@ -45,7 +45,7 @@ seo_description: "Free interactive MYP biology game for Grade 8. An interactive 
 | Organelle | Function |
 |-----------|---------|
 | Cell Membrane | Controls what enters and exits the cell |
-| Nucleus | Control centre. contains DNA |
+| Nucleus | Control centre — contains DNA |
 | Mitochondria | Produces ATP energy |
 | Rough ER | Manufactures and folds proteins |
 | Golgi Apparatus | Sorts and ships proteins |

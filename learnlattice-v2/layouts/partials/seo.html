@@ -1,7 +1,8 @@
 {{/* ── SEO: Open Graph, Twitter Cards, Schema.org JSON-LD with LRMI ── */}}
 
 {{- $title := .Params.seo_title | default .Title -}}
-{{- $desc := .Params.seo_description | default (.Description | default .Site.Params.description) -}}
+{{- if .IsHome }}{{ $title = printf "%s | Free MYP Mathematics & Science Investigations" .Site.Title }}{{ end -}}
+{{- $desc := partial "page-description.html" . -}}
 {{- $url := .Permalink -}}
 {{- $siteName := .Site.Title -}}
 {{- $isResource := eq .Section "resources" -}}

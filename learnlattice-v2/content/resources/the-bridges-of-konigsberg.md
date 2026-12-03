@@ -1,7 +1,7 @@
 ---
 title: The Bridges of Königsberg
 date: 2025-09-22
-description: In 1736, Leonhard Euler was asked whether it was possible to walk through the city of Königsberg crossing each of its seven bridges exactly once. His answer. and the way he reached it. invented
+description: In 1736, Leonhard Euler was asked whether it was possible to walk through the city of Königsberg crossing each of its seven bridges exactly once. His answer — and the way he reached it — invented
   an entire branch of mathematics. This investigation recreates that discovery from scratch.
 subjects:
 - Mathematics
@@ -12,6 +12,7 @@ year_levels:
 - Grade 9
 - MYP Year 2
 - MYP Year 3
+- MYP Year 4
 difficulty: "exceeding"
 resource_types:
 - Investigation Pack
@@ -25,7 +26,7 @@ tags:
 - Criterion B
 key_concept: Systems
 global_context: Scientific and Technical Innovation
-statement_of_inquiry: Transforming a real-world problem into an abstract structure can reveal solutions. and impossibilities. that would be invisible otherwise.
+statement_of_inquiry: Transforming a real-world problem into an abstract structure can reveal solutions — and impossibilities — that would be invisible otherwise.
 formula: 'Euler path: exactly 0 or 2 odd-degree vertices'
 download_url: ''
 download_label: Investigation Pack PDF
@@ -111,9 +112,9 @@ Project a simple map of four landmasses connected by seven bridges. Do not label
 
 Ask: *Can you find a route that crosses every bridge exactly once? Draw it.*
 
-Give them five minutes. Most will try. All will fail. or think they've succeeded and be shown the error.
+Give them five minutes. Most will try. All will fail — or think they've succeeded and be shown the error.
 
-Then tell them: in 1736, the citizens of Königsberg, Prussia had been asking this question about their own city for years. Nobody could do it. Nobody could prove it was impossible either. Euler looked at the problem, stripped away everything irrelevant. the streets, the buildings, the geography. and drew four dots connected by seven lines. In that stripped-down picture, he found not just the answer to the Königsberg problem, but a rule that works for *every possible network of bridges and islands.*
+Then tell them: in 1736, the citizens of Königsberg, Prussia had been asking this question about their own city for years. Nobody could do it. Nobody could prove it was impossible either. Euler looked at the problem, stripped away everything irrelevant — the streets, the buildings, the geography — and drew four dots connected by seven lines. In that stripped-down picture, he found not just the answer to the Königsberg problem, but a rule that works for *every possible network of bridges and islands.*
 
 He invented graph theory in an afternoon.
 
@@ -129,7 +130,7 @@ Graph theory underlies:
 
 None of these applications existed in 1736. Euler's abstraction was a solution looking for future problems.
 
-This investigation teaches mathematical abstraction as a technique. the idea that stripping a problem to its essential structure often reveals solutions invisible in the original form.
+This investigation teaches mathematical abstraction as a technique — the idea that stripping a problem to its essential structure often reveals solutions invisible in the original form.
 
 ---
 
@@ -138,8 +139,8 @@ This investigation teaches mathematical abstraction as a technique. the idea tha
 ### From Map to Graph
 
 In a *graph* (the mathematical kind, not a bar chart), we have:
-- **Vertices** (dots). represent locations
-- **Edges** (lines). represent connections between them
+- **Vertices** (dots) — represent locations
+- **Edges** (lines) — represent connections between them
 
 The Königsberg map becomes: 4 vertices, 7 edges.
 
@@ -151,7 +152,7 @@ This is called an **Euler path** (or Eulerian path).
 
 The **degree** of a vertex is the number of edges connected to it.
 
-For an Euler path to exist through a vertex (not the start or end), you need to *enter* it once and *leave* it once. That requires an even degree. pairs of edges (one in, one out).
+For an Euler path to exist through a vertex (not the start or end), you need to *enter* it once and *leave* it once. That requires an even degree — pairs of edges (one in, one out).
 
 The **start** vertex needs one extra edge going out. The **end** vertex needs one extra edge coming in. Both can have odd degree.
 
@@ -227,11 +228,11 @@ Hint: Think about what happens every time a path enters and leaves a vertex. How
 
 | Belief | What's accurate |
 |--------|----------------|
-| "If you try enough routes, you'll find one" | Euler's rule gives a definitive yes/no before trying. The Königsberg problem has no solution. not because we haven't tried hard enough but because we've proven it's impossible. |
-| "A graph is the same as a diagram" | A mathematical graph is a specific abstract object: a set of vertices and edges. The Königsberg layout doesn't matter. only the connectivity structure does. |
+| "If you try enough routes, you'll find one" | Euler's rule gives a definitive yes/no before trying. The Königsberg problem has no solution — not because we haven't tried hard enough but because we've proven it's impossible. |
+| "A graph is the same as a diagram" | A mathematical graph is a specific abstract object: a set of vertices and edges. The Königsberg layout doesn't matter — only the connectivity structure does. |
 | "Euler paths and Euler circuits are the same thing" | An Euler circuit starts and ends at the same vertex (requires 0 odd-degree vertices). An Euler path starts and ends at different vertices (requires exactly 2 odd-degree vertices). |
 | "All graphs with even-degree vertices are connected" | Euler's rule assumes the graph is *connected* (you can get from any vertex to any other). A disconnected graph with all even-degree vertices does not have an Euler circuit. |
-| "More edges makes an Euler path more likely" | More edges means more vertices have higher degree. which might *increase* the number of odd-degree vertices. More edges can make an Euler path harder to achieve. |
+| "More edges makes an Euler path more likely" | More edges means more vertices have higher degree — which might *increase* the number of odd-degree vertices. More edges can make an Euler path harder to achieve. |
 
 ---
 
@@ -239,7 +240,7 @@ Hint: Think about what happens every time a path enters and leaves a vertex. How
 
 **On the opening:** The map-to-graph abstraction is the entire lesson. Make it explicit and deliberate: "We are throwing away everything that isn't relevant. Streets don't matter. Distances don't matter. Buildings don't matter. Only connection matters." This is the fundamental move of mathematical modelling.
 
-**On Part D:** The proof is within reach of strong MYP Year 3-4 students who are comfortable with logical argument. The key insight is: every internal vertex in an Euler path is entered once and exited once per passage. using edges in pairs. Only start and end vertices can have an odd number of edge-uses.
+**On Part D:** The proof is within reach of strong MYP Year 3-4 students who are comfortable with logical argument. The key insight is: every internal vertex in an Euler path is entered once and exited once per passage — using edges in pairs. Only start and end vertices can have an odd number of edge-uses.
 
 **On the applications:** The connection to GPS routing (Dijkstra's algorithm runs on a graph), social networks (six degrees of separation is a graph-theoretic claim), and chemistry (molecular graphs) makes this feel genuinely modern. The 1736 solution predates all of these by 200+ years.
 
@@ -255,4 +256,4 @@ Hint: Think about what happens every time a path enters and leaves a vertex. How
 
 ---
 
-> **The bigger idea:** Euler's approach to the Königsberg problem introduced the concept that would become mathematics' most powerful modelling tool. By asking "what is the *essential structure* of this problem?" he replaced a geographic question with an algebraic one. Abstraction is not simplification. it is the art of keeping exactly what matters and discarding everything that doesn't.
+> **The bigger idea:** Euler's approach to the Königsberg problem introduced the concept that would become mathematics' most powerful modelling tool. By asking "what is the *essential structure* of this problem?" he replaced a geographic question with an algebraic one. Abstraction is not simplification — it is the art of keeping exactly what matters and discarding everything that doesn't.

@@ -7,6 +7,8 @@ subjects:
 year_levels:
   - "Grade 7"
   - "Grade 8"
+  - "MYP Year 2"
+  - "MYP Year 3"
 math_topic: "Algebra"
 resource_types:
   - "Investigation Pack"
@@ -93,7 +95,7 @@ journal_prompts:
 
 ## Overview
 
-Students explore visual growth patterns. matchstick shapes, tile borders, seating arrangements. and develop algebraic rules to describe them.
+Students explore visual growth patterns — matchstick shapes, tile borders, seating arrangements — and develop algebraic rules to describe them.
 
 ## The Investigation
 
@@ -130,7 +132,7 @@ Present three related visual patterns (e.g. triangles made from matchsticks: 3, 
 - **Visual anchor**: Colour-code the "fixed part" and "growing part" of each pattern
 
 ## Teacher Notes
-This works best as a **thinking classroom** task. groups at whiteboards, no individual worksheets until consolidation. Start with the matchstick pattern, then offer a choice of extension patterns at different difficulty levels.
+This works best as a **thinking classroom** task — groups at whiteboards, no individual worksheets until consolidation. Start with the matchstick pattern, then offer a choice of extension patterns at different difficulty levels.
 
 ## Success Criteria
 - I can organise my results in a clear table

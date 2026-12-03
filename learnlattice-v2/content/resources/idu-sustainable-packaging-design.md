@@ -10,6 +10,8 @@ math_topic: "Geometry"
 year_levels:
   - "Grade 7"
   - "Grade 8"
+  - "MYP Year 2"
+  - "MYP Year 3"
 resource_types:
   - "Investigation Pack"
 tags:
@@ -30,7 +32,7 @@ related_concepts:
   - "Consequences"
 global-contexts:
   - "Globalization and Sustainability"
-statement_of_inquiry: "The form of a container determines both its mathematical efficiency and its environmental impact. and optimising one often requires compromising the other."
+statement_of_inquiry: "The form of a container determines both its mathematical efficiency and its environmental impact — and optimising one often requires compromising the other."
 difficulty: "meeting"
 duration: "4–5 lessons"
 hook: "A Pringles tube uses 40% less material per chip than a standard rectangular crisp packet. But why are most products still sold in boxes? Is the most mathematically efficient shape always the best design?"
@@ -41,7 +43,7 @@ teacher_moves:
   - title: "Start with real packaging"
     description: "Bring in 5-6 different product packages. Students measure dimensions and calculate SA:V ratios before any instruction. The discovery that a sphere has the lowest ratio (most efficient) but is never used commercially creates the tension that drives the unit."
   - title: "The optimisation challenge"
-    description: "Given exactly 600cm² of material, design a container with maximum volume. Students discover that the optimal rectangular box is a cube, and that a cylinder beats a cube, and that a sphere beats everything. but cannot stand on a shelf."
+    description: "Given exactly 600cm² of material, design a container with maximum volume. Students discover that the optimal rectangular box is a cube, and that a cylinder beats a cube, and that a sphere beats everything — but cannot stand on a shelf."
   - title: "Materials science adds the science dimension"
     description: "Not all materials are equal. Students test the structural strength of different shapes and materials, discovering that a cylinder resists crushing better than a box of the same material thickness."
 btc_practices:
@@ -182,5 +184,5 @@ Each group designs a final package for a specific product, justifying their choi
 
 - Physical manipulation of real packages provides a tactile, language-light entry point
 - Provide SA and volume formula reference sheets with visual diagrams
-- The design challenge (Lesson 5) can incorporate visual presentation. drawings, models, and labelled diagrams reduce the writing burden
+- The design challenge (Lesson 5) can incorporate visual presentation — drawings, models, and labelled diagrams reduce the writing burden
 - Bilingual glossary: surface area, volume, ratio, efficiency, biodegradable, renewable, recyclable

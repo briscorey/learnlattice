@@ -6,7 +6,7 @@ description: "From probability language to running experiments to critical reaso
 hook: "From probability language to running experiments to critical reasoning about chance"
 subjects:
   - "Mathematics"
-math_topic: Statistics & Probability
+math_topic: Statistics
 year_levels:
   - "MYP Year 1"
   - "MYP Year 2"

@@ -8,6 +8,8 @@ math_topic: "Geometry"
 year_levels:
   - "Grade 8"
   - "Grade 9"
+  - "MYP Year 3"
+  - "MYP Year 4"
 resource_types:
   - "Investigation Pack"
 tags:
@@ -21,7 +23,7 @@ key-concepts:
   - "Relationships"
 global-contexts:
   - "Identities and Relationships"
-statement_of_inquiry: "The shortest path between two points is a straight line. but real movement rarely follows straight lines, and mathematics helps us measure what we cannot easily see."
+statement_of_inquiry: "The shortest path between two points is a straight line — but real movement rarely follows straight lines, and mathematics helps us measure what we cannot easily see."
 difficulty: "meeting"
 duration: "1 lesson"
 hook: "A basketball player runs a full-court fast break. How far did she actually run?"
@@ -107,7 +109,7 @@ Estimate. Write it down. Is it more or less than the length of the court?
 
 Reveal on request:
 - The court is 28 metres long and 15 metres wide.
-- She starts at position (0, 3). on her baseline, 3 metres from the sideline.
+- She starts at position (0, 3) — on her baseline, 3 metres from the sideline.
 - She runs diagonally to half court at position (14, 12) to receive a pass.
 - She curves around a defender, passing through approximately (18, 8).
 - She finishes at the opposite basket at position (28, 7.5).

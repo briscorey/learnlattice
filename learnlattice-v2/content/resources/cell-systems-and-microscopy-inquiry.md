@@ -6,6 +6,8 @@ subjects:
 - Biology
 - Science
 year_levels:
+- Grade 7
+- Grade 8
 - MYP Year 2
 - MYP Year 3
 difficulty: "exceeding"

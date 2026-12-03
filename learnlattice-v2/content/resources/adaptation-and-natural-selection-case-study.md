@@ -7,6 +7,7 @@ subjects:
   - "Biology"
   - "Science"
 year_levels:
+  - "Grade 9"
   - "MYP Year 4"
 difficulty: "exceeding"
 resource_types:

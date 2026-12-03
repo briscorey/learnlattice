@@ -9,6 +9,9 @@ year_levels:
   - "Grade 7"
   - "Grade 8"
   - "Grade 9"
+  - "MYP Year 2"
+  - "MYP Year 3"
+  - "MYP Year 4"
 resource_types:
   - "Investigation Pack"
 tags:
@@ -35,7 +38,7 @@ teacher_moves:
     description: "Use random grouping (cards, sticks, app). Students who always work with friends miss the productive discomfort of explaining their thinking to someone new."
   - title: "Vertical non-permanent surfaces"
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
-timeline: '0-5 min: Present the hook. let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation. students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion. compare approaches. | 40-48 min: Exit ticket and reflection.'
+timeline: '0-5 min: Present the hook — let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation — students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion — compare approaches. | 40-48 min: Exit ticket and reflection.'
 misconceptions:
 - myth: "Checking a few cases proves a formula"
   why: "If it works for 5 values it must always work"
@@ -106,7 +109,7 @@ journal_prompts:
 - "What strategy did you use, and would you change it next time?"
 - "How does this investigation connect to something you already knew?"
 - "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "The Locker Problem". a mathematics investigation designed for Grade 7 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+parent_summary: 'Your child is working on "The Locker Problem" — a mathematics investigation designed for Grade 7 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
 ---
 ## The Hook
 
@@ -152,7 +155,7 @@ There are **31** open lockers (since 31² = 961 ≤ 1000 < 32² = 1024).
 
 ## Teaching Notes
 
-**BTC Practices Used:** Thinking task, random groups, vertical non-permanent surfaces. Start with 10 lockers. the full problem is motivating but the entry point must be accessible.
+**BTC Practices Used:** Thinking task, random groups, vertical non-permanent surfaces. Start with 10 lockers — the full problem is motivating but the entry point must be accessible.
 
 **MYP Criterion B Connection:** The investigation naturally progresses from concrete simulation (drawing lockers) to pattern recognition (which lockers are open?) to the mathematical insight (factors and perfect squares) to justification (why perfect squares have odd factor counts).
 

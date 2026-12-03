@@ -1,29 +1,21 @@
 # LearnLattice — robots.txt
 # Free MYP Mathematics & Science Investigations
 # https://learnlattice.org
+#
+# Note: a crawler obeys only the most specific group that names it,
+# so every group below repeats the same Disallow rules.
 
 User-agent: *
-Allow: /
 Disallow: /admin/
-Disallow: /pagefind/
 Disallow: /search/
 
-# Explicitly allow important sections
 User-agent: Googlebot
-Allow: /resources/
-Allow: /subjects/
-Allow: /games/
-Allow: /blog/
-Allow: /assessment/
-Allow: /year-levels/
-Allow: /eal/
+Disallow: /admin/
+Disallow: /search/
 
 User-agent: Bingbot
-Allow: /resources/
-Allow: /subjects/
-Allow: /games/
-Allow: /blog/
-Allow: /assessment/
+Disallow: /admin/
+Disallow: /search/
 
 # Block AI training crawlers (protect educational content)
 User-agent: GPTBot
@@ -48,6 +40,3 @@ User-agent: ClaudeBot
 Disallow: /
 
 Sitemap: https://learnlattice.org/sitemap.xml
-
-# IndexNow key for instant Bing indexing
-# Key: learnlattice2026indexnow

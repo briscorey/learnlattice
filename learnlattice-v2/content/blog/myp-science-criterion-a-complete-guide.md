@@ -1,7 +1,7 @@
 ---
 title: "MYP Sciences Criterion A: The Complete Teacher's Guide to Knowing and Understanding"
 date: 2026-02-17
-description: "Everything MYP science teachers need to know about Criterion A. assessing genuine scientific understanding, not just recall. Includes level descriptors in plain language, task design principles, EAL strategies, and free resources."
+description: "Everything MYP science teachers need to know about Criterion A — assessing genuine scientific understanding, not just recall. Includes level descriptors in plain language, task design principles, EAL strategies, and free resources."
 seo_title: "MYP Science Criterion A Guide | Knowing & Understanding |..."
 seo_description: "Complete free guide to MYP Sciences Criterion A. Plain-language rubric, task design tips for genuine understanding, annotated exemplars, and free science resources."
 pillar: "Craft"
@@ -16,7 +16,7 @@ tags:
 
 ## What MYP Sciences Criterion A Actually Assesses
 
-Criterion A in MYP Sciences. Knowing and Understanding. assesses whether students can recall scientific knowledge, apply their understanding to solve problems, and analyse information to make scientifically supported judgements. While it shares a name with the mathematics version, the science Criterion A has a distinct emphasis: students must demonstrate understanding of scientific concepts, models, and theories, and use scientific knowledge to analyse problems and interpret information.
+Criterion A in MYP Sciences. Knowing and Understanding — assesses whether students can recall scientific knowledge, apply their understanding to solve problems, and analyse information to make scientifically supported judgements. While it shares a name with the mathematics version, the science Criterion A has a distinct emphasis: students must demonstrate understanding of scientific concepts, models, and theories, and use scientific knowledge to analyse problems and interpret information.
 
 The critical distinction from traditional science testing is the expectation that students *apply* knowledge to new situations, not merely reproduce it from memory. A student who can recite the definition of density but cannot use it to predict whether an object will float has not demonstrated Criterion A at levels 5-6 or above.
 

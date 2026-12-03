@@ -1,0 +1,275 @@
+/* ==========================================================================
+   LearnLattice colour refresh (December 2026)
+   A layer on top of main.css: brighter subject colours, gradient accents,
+   tinted cards. Delete this file (and its <link>) to return to the old look.
+   ========================================================================== */
+
+:root {
+  --ll-teal:   #0d9488;
+  --ll-sky:    #0284c7;
+  --ll-violet: #7c3aed;
+  --ll-pink:   #db2777;
+  --ll-coral:  #e11d48;
+  --ll-sun:    #d97706;
+  --ll-lime:   #16a34a;
+  --ll-indigo: #4f46e5;
+  --ll-rainbow: linear-gradient(90deg, var(--ll-teal), var(--ll-sky), var(--ll-violet), var(--ll-pink), var(--ll-sun));
+}
+html.dark {
+  --ll-teal:   #2dd4bf;
+  --ll-sky:    #38bdf8;
+  --ll-violet: #a78bfa;
+  --ll-pink:   #f472b6;
+  --ll-coral:  #fb7185;
+  --ll-sun:    #fbbf24;
+  --ll-lime:   #4ade80;
+  --ll-indigo: #818cf8;
+}
+
+/* Tinted surface helper: any element with --tint gets these */
+.ll-tinted, .hp-start-card, .hp-promise-card, .home-blog-card, .hp-grade-tile, .subj-card, .pf-result-card {
+  --tint: var(--ll-teal);
+}
+
+/* ── Navigation: thin rainbow line under the sticky bar ─────────────────── */
+nav { position: sticky; }
+nav::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px;
+  background: var(--ll-rainbow); opacity: .85; pointer-events: none;
+}
+.nav-link.active { color: var(--ll-violet); }
+
+/* ── Hero: soft colour glow + gradient headline ─────────────────────────── */
+.hp-hero::before {
+  content: ''; position: absolute; inset: -20% -10% -10% -10%; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(38% 46% at 10% 18%, color-mix(in srgb, var(--ll-teal) 20%, transparent), transparent 70%),
+    radial-gradient(34% 44% at 92% 10%, color-mix(in srgb, var(--ll-violet) 17%, transparent), transparent 70%),
+    radial-gradient(30% 40% at 72% 96%, color-mix(in srgb, var(--ll-sun) 15%, transparent), transparent 70%),
+    radial-gradient(26% 36% at 32% 92%, color-mix(in srgb, var(--ll-pink) 11%, transparent), transparent 70%);
+}
+.hp-hero-inner { position: relative; z-index: 1; }
+.hp-hero-copy h1 em {
+  background: linear-gradient(100deg, var(--ll-teal) 0%, var(--ll-sky) 34%, var(--ll-violet) 68%, var(--ll-pink) 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  padding-right: .06em;
+}
+.hero-eyebrow { color: var(--ll-violet); }
+.hero-eyebrow::before { background: linear-gradient(90deg, var(--ll-teal), var(--ll-violet)); width: 40px; height: 3px; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--ll-teal) 0%, var(--ll-sky) 55%, var(--ll-violet) 100%);
+  box-shadow: 0 10px 26px -10px color-mix(in srgb, var(--ll-violet) 60%, transparent);
+  transition: transform .2s, box-shadow .2s, filter .2s;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--ll-teal) 0%, var(--ll-sky) 55%, var(--ll-violet) 100%);
+  filter: saturate(1.15) brightness(1.06); transform: translateY(-2px);
+  box-shadow: 0 14px 30px -10px color-mix(in srgb, var(--ll-violet) 70%, transparent);
+}
+.btn-secondary:hover { border-color: var(--ll-violet); color: var(--ll-violet); background: color-mix(in srgb, var(--ll-violet) 7%, transparent); }
+
+/* "Find what you need" tiles: one colour each */
+.hp-start-panel { box-shadow: 0 20px 50px -24px color-mix(in srgb, var(--ll-violet) 35%, transparent); }
+.hp-start-grid > :nth-child(6n+1) { --tint: var(--ll-teal); }
+.hp-start-grid > :nth-child(6n+2) { --tint: var(--ll-sky); }
+.hp-start-grid > :nth-child(6n+3) { --tint: var(--ll-violet); }
+.hp-start-grid > :nth-child(6n+4) { --tint: var(--ll-sun); }
+.hp-start-grid > :nth-child(6n+5) { --tint: var(--ll-lime); }
+.hp-start-grid > :nth-child(6n+6) { --tint: var(--ll-pink); }
+.hp-start-grid .hp-start-card {
+  border-color: color-mix(in srgb, var(--tint) 30%, var(--border));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tint) 10%, var(--surface-card)) 0%, var(--surface-card) 75%);
+}
+.hp-start-grid .hp-start-card:hover {
+  border-color: var(--tint); transform: translateY(-2px);
+  box-shadow: 0 12px 28px -14px color-mix(in srgb, var(--tint) 70%, transparent);
+}
+.hp-start-grid .hp-start-icon,
+.hp-start-grid .hp-start-card:hover .hp-start-icon { background: color-mix(in srgb, var(--tint) 17%, transparent); }
+.hp-start-grid .hp-start-card strong { color: color-mix(in srgb, var(--tint) 70%, var(--ink)); }
+
+/* Credibility strip: coloured icon badges, tidy text */
+.hp-cred-inner > :nth-child(1) { --tint: var(--ll-teal); }
+.hp-cred-inner > :nth-child(3) { --tint: var(--ll-violet); }
+.hp-cred-inner > :nth-child(5) { --tint: var(--ll-sun); }
+.hp-cred-icon {
+  width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+  font-size: 1.4rem; background: color-mix(in srgb, var(--tint, var(--ll-teal)) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tint, var(--ll-teal)) 25%, transparent);
+}
+.hp-cred-item div { display: flex; flex-direction: column; gap: 3px; line-height: 1.45; }
+.hp-cred-item strong { color: color-mix(in srgb, var(--tint, var(--ll-teal)) 65%, var(--ink)); }
+.hp-cred-item span:not(.hp-cred-icon) { line-height: 1.45 !important; }
+
+/* Stats band: each number its own colour */
+.hp-stats { background: linear-gradient(120deg, #0b1d2e 0%, #13204a 45%, #2a1550 100%); }
+.hp-stats-inner > :nth-child(1) .hp-stat-num { background-image: linear-gradient(135deg, #5eead4, #38bdf8); }
+.hp-stats-inner > :nth-child(2) .hp-stat-num { background-image: linear-gradient(135deg, #fde68a, #f59e0b); }
+.hp-stats-inner > :nth-child(3) .hp-stat-num { background-image: linear-gradient(135deg, #f9a8d4, #f43f5e); }
+.hp-stats-inner > :nth-child(4) .hp-stat-num { background-image: linear-gradient(135deg, #c4b5fd, #818cf8); }
+
+/* Grade tiles */
+.hp-grades-grid > :nth-child(1) { --tint: var(--ll-teal); }
+.hp-grades-grid > :nth-child(2) { --tint: var(--ll-sky); }
+.hp-grades-grid > :nth-child(3) { --tint: var(--ll-sun); }
+.hp-grades-grid > :nth-child(4) { --tint: var(--ll-pink); }
+.hp-grade-tile { border-color: color-mix(in srgb, var(--tint) 30%, var(--border)); }
+.hp-grade-tile:hover { border-color: var(--tint); box-shadow: 0 12px 28px -14px color-mix(in srgb, var(--tint) 70%, transparent); transform: translateY(-2px); }
+.hp-stuck-pill:nth-child(4n+1):hover { border-color: var(--ll-violet); color: var(--ll-violet); }
+
+/* Promise cards: colour bar + icon chip */
+.hp-promise-grid > :nth-child(1) { --tint: var(--ll-coral); }
+.hp-promise-grid > :nth-child(2) { --tint: var(--ll-sky); }
+.hp-promise-grid > :nth-child(3) { --tint: var(--ll-violet); }
+.hp-promise-grid > :nth-child(4) { --tint: var(--ll-lime); }
+.hp-promise-card {
+  position: relative; overflow: hidden; border-top: 4px solid var(--tint);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tint) 7%, var(--surface-card)) 0%, var(--surface-card) 55%);
+  transition: transform .2s, box-shadow .2s;
+}
+.hp-promise-card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -18px color-mix(in srgb, var(--tint) 70%, transparent); }
+.hp-promise-icon {
+  width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 22px;
+  background: color-mix(in srgb, var(--tint) 15%, transparent);
+}
+.hp-promise-card h3 { color: color-mix(in srgb, var(--tint) 55%, var(--ink)); }
+.hp-promise-kicker { color: var(--ll-violet) !important; }
+
+/* Leaders callout */
+.hp-leaders-inner {
+  background: linear-gradient(120deg, color-mix(in srgb, var(--ll-sky) 9%, var(--surface-card)), color-mix(in srgb, var(--ll-violet) 9%, var(--surface-card))) !important;
+  border-color: color-mix(in srgb, var(--ll-violet) 25%, var(--border)) !important;
+}
+
+/* Philosophy strip: coloured labels */
+.philosophy-strip-inner > :nth-child(1) .philosophy-pill-label { color: var(--ll-pink); }
+.philosophy-strip-inner > :nth-child(2) .philosophy-pill-label { color: var(--ll-sky); }
+.philosophy-strip-inner > :nth-child(3) .philosophy-pill-label { color: var(--ll-sun); }
+.philosophy-pill { border-left: 3px solid transparent; }
+.philosophy-strip-inner > :nth-child(1) { border-left-color: var(--ll-pink); }
+.philosophy-strip-inner > :nth-child(2) { border-left-color: var(--ll-sky); }
+.philosophy-strip-inner > :nth-child(3) { border-left-color: var(--ll-sun); }
+
+/* Sections line up with the rest of the page */
+.section { padding-left: 48px !important; padding-right: 48px !important; margin-left: auto; margin-right: auto; }
+@media (max-width: 768px) { .section { padding-left: 20px !important; padding-right: 20px !important; } }
+
+/* Section titles get a small gradient underline */
+.section-title { position: relative; padding-bottom: 10px; }
+.section-title::after {
+  content: ''; position: absolute; left: 0; bottom: 0; width: 56px; height: 4px; border-radius: 4px;
+  background: var(--ll-rainbow);
+}
+.section-header { align-items: center; }
+.section-link { color: var(--ll-violet); }
+
+/* Topic pills cycle through the palette */
+.topics-wrap > :nth-child(6n+1) { --tint: var(--ll-teal); }
+.topics-wrap > :nth-child(6n+2) { --tint: var(--ll-sky); }
+.topics-wrap > :nth-child(6n+3) { --tint: var(--ll-violet); }
+.topics-wrap > :nth-child(6n+4) { --tint: var(--ll-pink); }
+.topics-wrap > :nth-child(6n+5) { --tint: var(--ll-sun); }
+.topics-wrap > :nth-child(6n+6) { --tint: var(--ll-lime); }
+.topic-pill {
+  background: color-mix(in srgb, var(--tint) 9%, var(--surface-card));
+  border-color: color-mix(in srgb, var(--tint) 30%, transparent);
+  color: color-mix(in srgb, var(--tint) 75%, var(--ink));
+}
+.topic-pill:hover { background: var(--tint); border-color: var(--tint); color: #fff; transform: translateY(-1px); }
+.topic-pill:hover .count { color: rgba(255,255,255,.85); }
+.topic-pill .count {
+  background: color-mix(in srgb, var(--tint) 16%, transparent); color: color-mix(in srgb, var(--tint) 85%, var(--ink));
+  padding: 1px 7px; border-radius: 999px;
+}
+
+/* Blog cards: colour bar and matching category chip */
+.home-blog-grid > :nth-child(3n+1) { --tint: var(--ll-violet); }
+.home-blog-grid > :nth-child(3n+2) { --tint: var(--ll-sky); }
+.home-blog-grid > :nth-child(3n+3) { --tint: var(--ll-pink); }
+.home-blog-card { position: relative; overflow: hidden; border-top: 4px solid var(--tint) !important; }
+.home-blog-card:hover { border-color: var(--tint) !important; box-shadow: 0 16px 34px -18px color-mix(in srgb, var(--tint) 70%, transparent) !important; }
+.home-blog-pillar { background: color-mix(in srgb, var(--tint, var(--ll-teal)) 13%, transparent); color: color-mix(in srgb, var(--tint, var(--ll-teal)) 85%, var(--ink)); }
+
+/* Newsletter: brighter gradient panel */
+.newsletter-cta {
+  background:
+    radial-gradient(60% 120% at 0% 0%, color-mix(in srgb, var(--ll-teal) 18%, transparent), transparent 60%),
+    radial-gradient(50% 120% at 100% 100%, color-mix(in srgb, var(--ll-violet) 16%, transparent), transparent 60%),
+    linear-gradient(120deg, color-mix(in srgb, var(--ll-sun) 8%, var(--surface-card)), var(--surface-card)) !important;
+  border: 1px solid color-mix(in srgb, var(--ll-violet) 22%, var(--border)) !important;
+  border-radius: 22px !important;
+}
+.newsletter-btn { background: linear-gradient(135deg, var(--ll-teal), var(--ll-violet)) !important; border: none !important; color: #fff !important; }
+.newsletter-btn:hover { filter: brightness(1.08); }
+.newsletter-input:focus { border-color: var(--ll-violet) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--ll-violet) 15%, transparent) !important; }
+
+/* Footer: rainbow edge */
+footer { position: relative; }
+footer::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 4px; background: var(--ll-rainbow); }
+.footer-col h4 { color: var(--ll-violet); }
+
+/* ── Page banners: the same soft colour glow as the homepage ───────────── */
+.subj-hero, .pf-hero, .eal-hero, .assess-hero, .bl-hero, .abt-hero, .gl-hero, .ab-hero, .concept-hero, .rubric-hero, .cmap-hero, .conf-hero {
+  background:
+    radial-gradient(40% 80% at 6% 10%, color-mix(in srgb, var(--ll-teal) 16%, transparent), transparent 70%),
+    radial-gradient(36% 80% at 96% 0%, color-mix(in srgb, var(--ll-violet) 14%, transparent), transparent 70%),
+    radial-gradient(30% 70% at 70% 110%, color-mix(in srgb, var(--ll-sun) 12%, transparent), transparent 70%),
+    var(--surface-warm) !important;
+}
+.subj-hero-count, .pf-hero-kicker { color: var(--ll-violet) !important; }
+
+/* ── Games page ─────────────────────────────────────────────────────────── */
+.games-hero h1 {
+  background: linear-gradient(100deg, #5eead4, #38bdf8 35%, #a78bfa 70%, #f472b6);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.gcard { border-radius: 18px; transition: transform .25s, box-shadow .25s; }
+.gcard:hover { box-shadow: 0 22px 44px -22px var(--gc, #0d9488); }
+.gcard-screen { aspect-ratio: 16 / 10; background: linear-gradient(135deg, color-mix(in srgb, var(--gc, #0d9488) 45%, #0f172a), #0f172a); }
+.gcard-screenshot { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.gcard-subject { background: var(--gc, #0d9488) !important; color: #fff !important; }
+.gcard-grades span, .gcard-tags span { white-space: nowrap; }
+.gcard-body h2 { color: #fff; }
+.gcard::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--gc, #0d9488); z-index: 3; }
+
+/* ── Subject hub cards ──────────────────────────────────────────────────── */
+.subj-card { transition: transform .2s, box-shadow .2s, border-color .2s; }
+.subj-card:nth-child(6n+1) { --tint: var(--ll-teal); }
+.subj-card:nth-child(6n+2) { --tint: var(--ll-violet); }
+.subj-card:nth-child(6n+3) { --tint: var(--ll-sky); }
+.subj-card:nth-child(6n+4) { --tint: var(--ll-sun); }
+.subj-card:nth-child(6n+5) { --tint: var(--ll-pink); }
+.subj-card:nth-child(6n+6) { --tint: var(--ll-lime); }
+.subj-card {
+  border-left-color: var(--tint) !important;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tint) 8%, var(--surface-card)), var(--surface-card) 60%) !important;
+}
+.subj-card:hover { border-color: var(--tint) !important; transform: translateY(-3px); box-shadow: 0 16px 34px -18px color-mix(in srgb, var(--tint) 70%, transparent); }
+.subj-card h3 { color: color-mix(in srgb, var(--tint) 60%, var(--ink)); }
+
+/* ── Search results: subject-coloured cards ─────────────────────────────── */
+.pf-tone-teal  { --tint: var(--ll-teal); }
+.pf-tone-sky   { --tint: var(--ll-sky); }
+.pf-tone-rose  { --tint: var(--ll-coral); }
+.pf-tone-amber { --tint: var(--ll-sun); }
+.pf-result-card { display: flex; border-top: 4px solid var(--tint) !important; }
+.pf-result-card:hover { border-color: var(--tint) !important; box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--tint) 70%, transparent); transform: translateY(-2px); }
+.pf-result-subject { color: var(--tint) !important; }
+.pf-filter-group input { accent-color: var(--ll-violet); }
+.pf-more-btn { grid-column: 1 / -1; justify-self: center; display: block !important; margin: 8px auto 0; }
+
+/* ── Resource pages ─────────────────────────────────────────────────────── */
+.reading-progress { background: var(--ll-rainbow) !important; }
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hp-start-card, .hp-promise-card, .home-blog-card, .gcard, .subj-card, .pf-result-card, .topic-pill, .btn-primary { transition: none !important; transform: none !important; }
+}
+
+/* ── Dark mode: win over main.css's dark overrides ──────────────────────── */
+html.dark .btn-primary { background: linear-gradient(135deg, #0d9488 0%, #0284c7 55%, #7c3aed 100%) !important; color: #fff !important; }
+html.dark .hp-stats { background: linear-gradient(120deg, #07131f 0%, #111a3d 45%, #241243 100%) !important; }
+html.dark .hp-promise-card { border-top: 4px solid var(--tint) !important; background: linear-gradient(180deg, color-mix(in srgb, var(--tint) 12%, var(--surface-card)) 0%, var(--surface-card) 60%) !important; }
+html.dark .home-blog-card { border-top: 4px solid var(--tint) !important; }
+html.dark .pf-result-card { border-top: 4px solid var(--tint) !important; }

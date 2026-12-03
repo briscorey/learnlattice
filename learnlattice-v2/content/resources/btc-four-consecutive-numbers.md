@@ -8,6 +8,8 @@ math_topic: "Algebra"
 year_levels:
   - "Grade 7"
   - "Grade 8"
+  - "MYP Year 2"
+  - "MYP Year 3"
 resource_types:
   - "Investigation Pack"
 tags:
@@ -35,11 +37,11 @@ teacher_moves:
     description: "Use random grouping (cards, sticks, app). Students who always work with friends miss the productive discomfort of explaining their thinking to someone new."
   - title: "Vertical non-permanent surfaces"
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
-timeline: '0-5 min: Present the hook. let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation. students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion. compare approaches. | 40-48 min: Exit ticket and reflection.'
+timeline: '0-5 min: Present the hook — let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation — students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion — compare approaches. | 40-48 min: Exit ticket and reflection.'
 misconceptions:
 - myth: "Pi is exactly 3.14"
   why: "Textbooks round pi to 2 decimal places"
-  truth: "Pi is irrational. it never terminates or repeats. 3.14 is an approximation. The true value has infinite decimal places."
+  truth: "Pi is irrational — it never terminates or repeats. 3.14 is an approximation. The true value has infinite decimal places."
 - myth: "Pi only appears in circle formulas"
   why: "Students first meet pi in geometry"
   truth: "Pi appears in probability, statistics, physics, and even number theory. It is one of the most fundamental constants in mathematics."
@@ -90,7 +92,7 @@ exit_ticket:
 quick_check:
 - type: recall
   q: "What is the relationship between circumference and diameter?"
-  a: "C = πd. the circumference is always pi times the diameter"
+  a: "C = πd — the circumference is always pi times the diameter"
 - type: apply
   q: "A circular table has circumference 314 cm. What is its diameter?"
   a: "d = C ÷ π = 314 ÷ 3.14 = 100 cm"
@@ -106,7 +108,7 @@ journal_prompts:
 - "What strategy did you use, and would you change it next time?"
 - "How does this investigation connect to something you already knew?"
 - "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "Four Consecutive Numbers". a mathematics investigation designed for Grade 7 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+parent_summary: 'Your child is working on "Four Consecutive Numbers" — a mathematics investigation designed for Grade 7 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
 ---
 ## The Hook
 
@@ -147,7 +149,7 @@ Since 2n + 3 is always odd (odd + even = odd), the sum is always **2 × an odd n
 
 **BTC Practices Used:** Thinking task (non-curricular entry), random groups, vertical non-permanent surfaces, oral delivery.
 
-**MYP Criterion B Connection:** This task spans all four Criterion B strands. discovering the pattern, describing it, verifying it, and proving it algebraically. The proof is accessible to Grade 7-8 students who have met algebraic expression expansion.
+**MYP Criterion B Connection:** This task spans all four Criterion B strands — discovering the pattern, describing it, verifying it, and proving it algebraically. The proof is accessible to Grade 7-8 students who have met algebraic expression expansion.
 
 **Why This Works as a Thinking Task:** The entry point is arithmetic (everyone can add four numbers). The exit point is algebraic proof. The gap between is where thinking happens.
 

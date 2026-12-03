@@ -6,7 +6,7 @@ description: "See fractions, find equivalents, compare them, calculate with them
 hook: "See fractions, find equivalents, compare them, calculate with them, and use them in real life"
 subjects:
   - "Mathematics"
-math_topic: Number
+math_topic: Fractions
 year_levels:
   - "MYP Year 1"
   - "MYP Year 2"

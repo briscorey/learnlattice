@@ -2,7 +2,7 @@
 title: Population Prediction
 date: 2025-09-09
 description: A single bacterium divides every 20 minutes. After 24 hours, the colony would weigh more than the Earth. But it doesn't. Why not? This investigation connects exponential growth to ecological
-  limits. and asks whether human population growth faces the same constraints.
+  limits — and asks whether human population growth faces the same constraints.
 subjects:
 - Mathematics
 - Science
@@ -25,7 +25,7 @@ tags:
 - Criterion D
 key_concept: Systems
 global_context: Globalization and Sustainability
-statement_of_inquiry: Exponential patterns in natural systems eventually encounter limits. and understanding those limits requires both mathematical models and ecological thinking.
+statement_of_inquiry: Exponential patterns in natural systems eventually encounter limits — and understanding those limits requires both mathematical models and ecological thinking.
 formula: N = N₀ × 2^(t/d) where d = doubling time
 download_url: ''
 download_label: Investigation Pack PDF
@@ -139,7 +139,7 @@ Exponential growth follows the pattern \\(N = N_0 \times 2^{t/d}\\), where:
 - \\(t\\) = time elapsed
 - \\(d\\) = doubling time
 
-This produces a J-shaped curve. slow at first, then explosively fast.
+This produces a J-shaped curve — slow at first, then explosively fast.
 
 ### The Ecology
 
@@ -150,7 +150,7 @@ In reality, no population grows exponentially forever. **Limiting factors** cons
 - Disease spreads
 - Space is exhausted
 
-The result is a **logistic growth curve** (S-shaped). exponential at first, then slowing as the population approaches the **carrying capacity** of the environment.
+The result is a **logistic growth curve** (S-shaped) — exponential at first, then slowing as the population approaches the **carrying capacity** of the environment.
 
 ---
 
@@ -195,6 +195,6 @@ Some scientists predict the human population will reach a maximum of approximate
 
 This is a powerful **interdisciplinary unit** connecting MYP Mathematics (exponential functions, sequences, graphing) with MYP Science (ecology, carrying capacity, limiting factors).
 
-The hook works because the numbers are genuinely absurd. students do not believe the bacterial calculation until they work through it themselves. This is the power of exponential growth: it defies intuition.
+The hook works because the numbers are genuinely absurd — students do not believe the bacterial calculation until they work through it themselves. This is the power of exponential growth: it defies intuition.
 
 **BTC alignment:** This works exceptionally well with random groups at whiteboards. Give each group a different starting organism (bacteria, rabbits, algae) with different doubling times. They all discover the same J-curve pattern independently.

@@ -1,7 +1,7 @@
 ---
 title: Rock Detectives
 date: 2025-09-23
-description: Every rock tells a story. This investigation gives students a set of mystery rocks and the tools to classify them. without being told the categories first. The classification system emerges
+description: Every rock tells a story. This investigation gives students a set of mystery rocks and the tools to classify them — without being told the categories first. The classification system emerges
   from observation.
 subjects:
 - Earth Science
@@ -20,7 +20,7 @@ tags:
 - Criterion B
 key_concept: Form
 global_context: Orientation in Space and Time
-statement_of_inquiry: The form and structure of rocks reveal the processes that created them. and systematic observation allows us to classify the unknown.
+statement_of_inquiry: The form and structure of rocks reveal the processes that created them — and systematic observation allows us to classify the unknown.
 formula: ''
 download_url: ''
 download_label: Investigation Pack PDF
@@ -110,7 +110,7 @@ Ask: **"Sort these into groups. Any groups you want. You decide the categories."
 
 Give them 5 minutes. Then ask each group to explain their system.
 
-Some will sort by colour. Some by texture. Some by weight. Some by whether they can scratch glass. Each system reveals different properties. **None are wrong.** But one system. based on how the rocks formed. turns out to be more useful than the others. That's what they'll discover.
+Some will sort by colour. Some by texture. Some by weight. Some by whether they can scratch glass. Each system reveals different properties. **None are wrong.** But one system — based on how the rocks formed — turns out to be more useful than the others. That's what they'll discover.
 
 ---
 
@@ -142,6 +142,6 @@ The classification system exists because the *process of formation* determines t
 
 ## Teaching Notes
 
-Rock kits can be purchased cheaply or assembled from garden centres and geological supply websites. If you don't have rocks, high-resolution photographs work. but physical rocks are dramatically more engaging.
+Rock kits can be purchased cheaply or assembled from garden centres and geological supply websites. If you don't have rocks, high-resolution photographs work — but physical rocks are dramatically more engaging.
 
-The key pedagogical move is letting students create their OWN classification system before introducing the scientific one. When they discover that "how it formed" is a more useful organising principle than "what colour it is," they understand why scientists classify the way they do. This is genuine inquiry. not discovery learning theatre.
+The key pedagogical move is letting students create their OWN classification system before introducing the scientific one. When they discover that "how it formed" is a more useful organising principle than "what colour it is," they understand why scientists classify the way they do. This is genuine inquiry — not discovery learning theatre.
