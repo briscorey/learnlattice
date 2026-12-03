@@ -27,8 +27,8 @@
   <link rel="preload" href="/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/fonts.css?v=20261203">
-  {{/* KaTeX. only load on resource pages (saves ~150KB on non-resource pages) */}}
-  {{ if and (eq .Section "resources") (not (eq (.Params.layout | default "") "game")) }}
+  {{/* KaTeX: only on resource pages that actually contain maths notation */}}
+  {{ if and (eq .Section "resources") (not (eq (.Params.layout | default "") "game")) (or (in .RawContent "$$") (in .RawContent "\\(")) }}
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"></noscript>
   {{ end }}
@@ -85,7 +85,7 @@
   {{ if eq .Section "resources" }}<script src="/js/curiosity.js?v=20260323" defer></script>{{ end }}
 
   <!-- KaTeX auto-render (only on resource pages) -->
-  {{ if and (eq .Section "resources") (not (eq (.Params.layout | default "") "game")) }}
+  {{ if and (eq .Section "resources") (not (eq (.Params.layout | default "") "game")) (or (in .RawContent "$$") (in .RawContent "\\(")) }}
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(', right:'\\)',display:false}],throwOnError:false});"></script>
   {{ end }}

@@ -1,0 +1,16 @@
+{{- $d := site.Data.enhanced_myp -}}
+{{- $checked := time.AsTime $d.last_checked -}}
+<aside class="ll-update" aria-label="Enhanced MYP update">
+  <div class="ll-update-head">
+    <span class="ll-update-badge">Updated</span>
+    <span>Last checked {{ $checked.Format "2 January 2006" }}</span>
+  </div>
+  <p class="ll-update-lead"><strong>The timeline has moved.</strong> {{ with .Get "note" }}{{ . | markdownify }} {{ end }}The IB now gives these dates:</p>
+  <ol class="ll-update-dates">
+    {{- range $d.confirmed }}
+    <li><span class="ll-update-date">{{ .label }}</span><span>{{ .event }}</span></li>
+    {{- end }}
+  </ol>
+  <p class="ll-update-small">Source: <a href="{{ (index $d.confirmed 0).url }}" rel="noopener">{{ (index $d.confirmed 0).source }}</a>. Reports from the 2026 IB conferences also describe a <em>central idea</em> replacing the statement of inquiry, <em>MYP Themes</em> replacing global contexts and three new criteria for Sciences and Mathematics. Those are reported, not final, until the guides publish.</p>
+  <a class="ll-update-link" href="/enhanced-myp/">See the Enhanced MYP hub: timeline, criteria crosswalk and converter →</a>
+</aside>

@@ -1,0 +1,78 @@
+# Single source of truth for Enhanced MYP facts used across the site
+# (update box shortcode, the Enhanced MYP hub, the crosswalk and the timeline).
+# Keep "confirmed" for things the IB itself has said, "reported" for things
+# described by others (conference reports, platform blogs) until the guides publish.
+last_checked: "2026-12-04"
+
+confirmed:
+  - date: "2028-02"
+    label: "Feb 2028"
+    event: "New programme and subject guidance published"
+    source: "IB Voices podcast, episode 109"
+    url: "https://ibvoices.transistor.fm/109"
+  - date: "2028-09"
+    label: "Sep 2028"
+    event: "First teaching of the Enhanced MYP"
+    source: "IB Voices podcast, episode 109"
+    url: "https://ibvoices.transistor.fm/109"
+  - date: "2030-05"
+    label: "May 2030"
+    event: "First assessment (eAssessment) under the Enhanced MYP"
+    source: "IB Voices podcast, episode 109"
+    url: "https://ibvoices.transistor.fm/109"
+
+reported:
+  - today: "Statement of inquiry"
+    enhanced: "Central idea"
+    source: "Alison Yang, MYP Enhancement"
+    url: "https://alisonyang.com/myp-enhancement/"
+  - today: "Six global contexts"
+    enhanced: "Six MYP Themes (for example \"Examining complexity in systems\" and \"Shaping the future with hope\")"
+    source: "Alison Yang, MYP Enhancement"
+    url: "https://alisonyang.com/myp-enhancement/"
+  - today: "Key and related concepts"
+    enhanced: "Specified concepts"
+    source: "Alison Yang, MYP Enhancement"
+    url: "https://alisonyang.com/myp-enhancement/"
+  - today: "Sciences and Mathematics criteria A to D"
+    enhanced: "Three criteria: Knowing and understanding, Investigating, Exploring beyond the classroom"
+    source: "ManageBac+, The Enhanced MYP: what we know"
+    url: "https://www.managebac.com/blog/the-enhanced-myp-what-we-know"
+  - today: "Generic criteria only in a few subjects"
+    enhanced: "Generic criteria allowed in MYP 1 to 3; subject criteria required in MYP 4 to 5"
+    source: "ManageBac+, The Enhanced MYP: what we know"
+    url: "https://www.managebac.com/blog/the-enhanced-myp-what-we-know"
+  - today: "Service as action"
+    enhanced: "Community engagement"
+    source: "ManageBac+, The Enhanced MYP: what we know"
+    url: "https://www.managebac.com/blog/the-enhanced-myp-what-we-know"
+
+# LearnLattice's provisional reading of how today's strands map onto the reported
+# three criteria. NOT IB guidance; revisit when the guides publish in Feb 2028.
+crosswalk:
+  science:
+    - from: "A · Knowing and understanding"
+      to: "Knowing and understanding"
+      note: "Explaining scientific knowledge and applying it to familiar and unfamiliar situations."
+    - from: "B · Inquiring and designing"
+      to: "Investigating"
+      note: "Research questions, hypotheses, variables and method design."
+    - from: "C · Processing and evaluating"
+      to: "Investigating"
+      note: "Data presentation, interpretation and evaluation of the method."
+    - from: "D · Reflecting on the impacts of science"
+      to: "Exploring beyond the classroom"
+      note: "Science in society, ethics, the environment and real-world decisions."
+  math:
+    - from: "A · Knowing and understanding"
+      to: "Knowing and understanding"
+      note: "Selecting and applying techniques to solve problems."
+    - from: "B · Investigating patterns"
+      to: "Investigating"
+      note: "Finding, describing, generalising and justifying patterns."
+    - from: "C · Communicating"
+      to: "All three (likely embedded)"
+      note: "Notation, representations and reasoning appear in every task; watch for how the guides place them."
+    - from: "D · Applying mathematics in real-life contexts"
+      to: "Exploring beyond the classroom"
+      note: "Modelling real situations and reflecting on the accuracy of results."
