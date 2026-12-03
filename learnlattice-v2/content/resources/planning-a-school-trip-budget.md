@@ -26,7 +26,7 @@ difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Students use algebra to model the cost of a school trip with fixed and variable costs, determine break-even points, and "
 seo_title: "Planning a School Trip Budget | MYP Resource | LearnLattice"
-seo_description: "Students use algebra to model the cost of a school trip with fixed and variable costs, determine break-even points, and recommend pricing to the school cou"
+seo_description: "Students use algebra to model the cost of a school trip with fixed and variable costs, determine break-even points, and recommend pricing to the school…"
 teacher_moves:
   - title: "Hook first, instructions second"
     description: "Present the problem or question before distributing any materials or worksheets. Let students sit with the question for 60 seconds before you say anything else."

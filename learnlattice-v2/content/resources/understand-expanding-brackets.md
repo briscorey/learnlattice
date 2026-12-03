@@ -27,7 +27,7 @@ difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "A visual step-by-step explainer for expanding brackets, designed for MYP students including EAL learners. Builds underst"
 seo_title: "Understand Expanding Brackets | MYP Resource | LearnLattice"
-seo_description: "A visual step-by-step explainer for expanding brackets, designed for MYP students including EAL learners. Builds understanding through worked examples with"
+seo_description: "A visual step-by-step explainer for expanding brackets, designed for MYP students including EAL learners."
 ---
 
 ## Overview

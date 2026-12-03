@@ -27,7 +27,7 @@ key-concepts:
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Scientific inquiry reveals patterns and systems that help us understand the natural world."
-seo_title: "Grade 6 Force and Motion Companion Lab Activity | MYP Cri..."
+seo_title: "Grade 6 Force and Motion Companion Lab Activity"
 seo_description: "Companion lab activity for grade 6 force and motion unit. Built for MYP curriculum alignment and MYP inquiry-based teaching."
 ---
 

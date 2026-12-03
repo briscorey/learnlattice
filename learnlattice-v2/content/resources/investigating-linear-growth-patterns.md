@@ -26,8 +26,8 @@ statement_of_inquiry: "Identifying patterns in numerical relationships enables u
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "How many matchsticks would you need for the 100th shape? Can you find a shortcut without drawing them all?"
-seo_title: "Investigating Linear Growth Patterns | MYP Resource | Lea..."
-seo_description: "Students investigate matchstick and tile patterns, organise results in tables, identify linear relationships, and write general rules using algebraic notat"
+seo_title: "Investigating Linear Growth Patterns | MYP Resource"
+seo_description: "Students investigate matchstick and tile patterns, organise results in tables, identify linear relationships, and write general rules using algebraic…"
 teacher_moves:
   - title: "Start with the table, not the formula"
     description: "Students who build a table of values and look for patterns find the generalisation more meaningful than students who are given the formula first."

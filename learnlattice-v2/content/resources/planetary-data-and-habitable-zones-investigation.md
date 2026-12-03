@@ -25,7 +25,7 @@ key-concepts:
 global-contexts:
   - "Orientation in Space and Time"
 statement_of_inquiry: "Observing patterns in the cosmos reveals relationships that connect local and universal phenomena."
-seo_title: "Planetary Data and Habitable Zones Investigation | MYP Cr..."
+seo_title: "Planetary Data and Habitable Zones Investigation"
 seo_description: "A space science investigation using planetary data tables to compare worlds, evaluate habitability, and reason about limits of indirect evidence."
 teacher_moves:
   - title: "Start with the table, not the formula"

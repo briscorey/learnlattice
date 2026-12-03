@@ -27,7 +27,7 @@ difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "A visual step-by-step explainer for standard form, designed for MYP students including EAL learners. Builds understandin"
 seo_title: "Understand Standard Form | MYP Resource | LearnLattice"
-seo_description: "A visual step-by-step explainer for standard form, designed for MYP students including EAL learners. Builds understanding through worked examples with clea"
+seo_description: "A visual step-by-step explainer for standard form, designed for MYP students including EAL learners."
 ---
 
 ## Overview

@@ -23,7 +23,7 @@ difficulty: "meeting"
 hook: "Your partner drops a ruler. You catch it. The distance it falls tells you your reaction time — in milliseconds. But is your dominant hand actually faster? Only data can answer that."
 warmup: "Clap your hands. How fast was that? Now clap the instant your partner says 'go.' Is there a delay? Why?"
 seo_title: "How Fast Are You, Really? | MYP Maths | Grade 7-8"
-seo_description: "Free MYP mathematics investigation for Grade 7-8. Inquiry-based, classroom-ready with EAL scaffolds. Your partner drops a ruler. You catch it"
+seo_description: "Your partner drops a ruler. You catch it. The distance it falls tells you your reaction time — in milliseconds. But is your dominant hand actually faster?"
 teacher_moves:
   - title: "Hook first, instructions second"
     description: "Present the problem or question before distributing any materials or worksheets. Let students sit with the question for 60 seconds before you say anything else."

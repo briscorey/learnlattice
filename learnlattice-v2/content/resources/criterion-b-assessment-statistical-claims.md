@@ -98,8 +98,8 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "Criterion B Assessment: Questioning Statistical Claims | ..."
-seo_description: "Free MYP Mathematics investigation pack targeting Criterion B for Grade 8-9. A Criterion B assessment where students investigate whether "
+seo_title: "Criterion B Assessment: Questioning Statistical Claims"
+seo_description: "A Criterion B assessment where students investigate whether a newspaper's claim about screen time is supported by data they collect themselves."
 ---
 
 

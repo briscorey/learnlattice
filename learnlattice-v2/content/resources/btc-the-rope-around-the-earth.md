@@ -30,7 +30,7 @@ duration: "1 lesson"
 hook: "A rope fits perfectly around the Earth's equator (~40,000 km). You add just 1 metre of extra rope and lift it evenly all around. How high off the ground is the rope?"
 warmup: "A rope fits around a basketball. Add 1 metre. How high does the rope now float above the basketball?"
 seo_title: "The Rope Around the Earth | BTC Thinking Task | MYP Maths"
-seo_description: "Free MYP maths thinking task from Building Thinking Classrooms. A rope fits snugly around the Earth's equator. You add just 1 metre of extra rop"
+seo_description: "A rope fits snugly around the Earth's equator. You add just 1 metre of extra rope and redistribute it evenly. How high does the rope now float?"
 teacher_moves:
   - title: "Start with the table, not the formula"
     description: "Students who build a table of values and look for patterns find the generalisation more meaningful than students who are given the formula first. Let them struggle with the pattern before offering structure."

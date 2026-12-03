@@ -29,7 +29,7 @@ duration: "1 lesson"
 hook: "You play against the Tax Collector. Claim any number 1-20, but the tax collector gets ALL its remaining factors. Can you keep more than the tax collector?"
 warmup: "List all factors of 12. Now list all factors of 13. Which number is 'cheaper' to claim?"
 seo_title: "The Tax Collector | BTC Thinking Task | MYP Maths"
-seo_description: "Free MYP maths thinking task from Building Thinking Classrooms. A strategy game where you claim numbers 1-20, but the 'tax collector' takes all "
+seo_description: "A strategy game where you claim numbers 1-20, but the 'tax collector' takes all factors of your number. Can you beat the tax collector?"
 teacher_moves:
   - title: "Start with the table, not the formula"
     description: "Students who build a table of values and look for patterns find the generalisation more meaningful than students who are given the formula first. Let them struggle with the pattern before offering structure."

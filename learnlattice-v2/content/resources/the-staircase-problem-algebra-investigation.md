@@ -145,7 +145,7 @@ journal_prompts:
 - Did working with a partner change how you approached this?
 - If you had to teach someone this formula, how would you explain it?
 seo_title: "The Staircase Problem | MYP Maths Crit B & Crit C"
-seo_description: "Free MYP Mathematics investigation pack targeting Criterion B, Criterion C for Grade 7-9. How many blocks does it take to build a staircase 100 steps "
+seo_description: "How many blocks does it take to build a staircase 100 steps high? This investigation moves students from counting to pattern to formula to argument…"
 ---
 
 ## The Hook

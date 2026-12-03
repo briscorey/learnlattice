@@ -27,7 +27,7 @@ After designing MYP Criterion B investigations for years — and redesigning the
 
 ## What Criterion B Actually Asks For
 
-Before redesigning the format, it helps to read the criterion with fresh eyes. MYP mathematics Criterion B. Investigating Patterns — asks students to:
+Before redesigning the format, it helps to read the criterion with fresh eyes. MYP mathematics Criterion B — Investigating Patterns — asks students to:
 
 **i.** Select and apply mathematical problem-solving techniques to discover complex patterns
 

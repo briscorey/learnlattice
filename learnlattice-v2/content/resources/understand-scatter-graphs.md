@@ -27,7 +27,7 @@ difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "A visual step-by-step explainer for scatter graphs, designed for MYP students including EAL learners. Builds understandi"
 seo_title: "Understand Scatter Graphs | MYP Resource | LearnLattice"
-seo_description: "A visual step-by-step explainer for scatter graphs, designed for MYP students including EAL learners. Builds understanding through worked examples with cle"
+seo_description: "A visual step-by-step explainer for scatter graphs, designed for MYP students including EAL learners."
 ---
 
 ## Overview

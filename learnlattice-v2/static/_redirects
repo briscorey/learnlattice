@@ -5,6 +5,19 @@
 /blog/complete-guide-myp-moderation/ /blog/ 301
 /blog/teaching-science-eal-students/ /blog/ 301
 
+# Old URLs that Google still requests (from Search Console 404 report, Dec 2026)
+/resources/understand-density/ /understand/density 301
+/resources/understand-algebra/ /understand/algebra 301
+/resources/staircase-problem-patterns-investigation/ /resources/the-staircase-problem-algebra-investigation/ 301
+/resources/the-recipe-problem-ratio-investigation/ /resources/ratio-recipe-investigation/ 301
+/resources/worked-example-mean-from-table/ /worked-examples/mean-from-table 301
+/resources/worked-example-linear-equations/ /worked-examples/solving-linear-equation 301
+/resources/worked-example-nth-term/ /worked-examples/nth-term 301
+/resources/electric-circuits-investigation/ /resources/electricity-and-circuits-investigation/ 301
+/resources/acids-bases-neutralisation-investigation/ /resources/acids-bases-and-neutralisation-investigation/ 301
+/resources/grade-6-body-systems-inquiry-unit/ /resources/grade-6-body-systems-inquiry-companion-investigation-pack/ 301
+/resource-types/worksheet/ /resources/ 301
+
 # Common WordPress probe paths → 404 (stop crawler loops)
 /wp-admin/* /404.html 404
 /wp-login.php /404.html 404

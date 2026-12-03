@@ -26,7 +26,7 @@ key-concepts:
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Understanding how matter changes at the particle level explains the transformations we observe."
-seo_title: "Acids, Bases, and Neutralisation Investigation | MYP Crit..."
+seo_title: "Acids, Bases, and Neutralisation Investigation"
 seo_description: "A chemistry investigation into pH, indicators, neutralisation, and real-world applications of acid-base reactions. Free MYP Chemistry resource."
 teacher_moves:
   - title: "Let them measure before you explain"

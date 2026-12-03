@@ -114,7 +114,7 @@ journal_prompts:
 - Which planet's distance was most shocking?
 - How does understanding scale change how you think about space travel?
 seo_title: "Scaling the Solar System | MYP Criterion B Space Science"
-seo_description: "Free MYP Space Science investigation pack targeting Criterion B, Criterion C for Grade 6-7. If Earth were a peppercorn, how far away would Neptune be? T"
+seo_description: "If Earth were a peppercorn, how far away would Neptune be? This interdisciplinary investigation uses proportional reasoning to build a scale model of…"
 differentiated:
   approaching: "Work through the guided version with scaffolded tables. Focus on describing the pattern you see."
   meeting: "Complete the investigation independently. Find the pattern, write a general rule, and verify it."

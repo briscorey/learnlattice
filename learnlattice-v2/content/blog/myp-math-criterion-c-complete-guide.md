@@ -14,9 +14,11 @@ tags:
   - "Pillar Guide"
 ---
 
+> **Quick answer: what is MYP Maths Criterion C?** Criterion C, *Communicating*, assesses whether students can express mathematical thinking clearly enough for someone else to follow, check and evaluate it. It is marked on the MYP scale of 0 to 8. It is not about presentation marks: the top levels reward *choosing* the best representation and explaining why.
+
 ## What MYP Mathematics Criterion C Really Means
 
-Criterion C. Communicating — is the criterion most often misunderstood as "presentation marks." It is not about neat handwriting or colour-coded graphs. At its core, Criterion C assesses whether a student can express mathematical thinking clearly enough that another person can follow, verify, and evaluate it.
+Criterion C — Communicating — is the criterion most often misunderstood as "presentation marks." It is not about neat handwriting or colour-coded graphs. At its core, Criterion C assesses whether a student can express mathematical thinking clearly enough that another person can follow, verify, and evaluate it.
 
 The three strands at MYP Year 3+ are: using appropriate mathematical language (notation, symbols, terminology), using appropriate forms of mathematical representation (tables, graphs, diagrams, formulae), and communicating a complete and coherent mathematical line of reasoning. The word "appropriate" does the heavy lifting — at the highest levels, students do not just use correct formats, they *choose* the best format for the situation and explain why.
 
@@ -58,3 +60,17 @@ Our [EAL Resource Hub](/eal/) and [Sentence Frames collection](/eal/sentence-fra
 - [Nutrition Labels: Do the Numbers Add Up?](/resources/nutrition-labels-do-the-numbers-add-up/). Grade 6, Grade 7
 
 See also: [Criterion C Rubric Reference Card](/assessment/criterion-c/) for a printable desk reference.
+
+## Frequently Asked Questions
+
+### What does Criterion C assess in MYP maths?
+
+Using appropriate mathematical language, using appropriate forms of representation such as tables, graphs, diagrams and formulae, and communicating a complete and coherent line of reasoning.
+
+### Is Criterion C just neat presentation?
+
+No. Neat handwriting and colour-coded graphs are not the point. It assesses whether another person can follow and verify the student's mathematical thinking.
+
+### What separates level 5–6 from level 7–8 in Criterion C?
+
+At levels 5–6 students use the formats they were taught correctly. At levels 7–8 they choose the most appropriate representation for their data and explain why, for example why a scatter plot suits their data better than a line graph.

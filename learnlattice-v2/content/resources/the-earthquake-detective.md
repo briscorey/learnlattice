@@ -22,7 +22,7 @@ difficulty: "meeting"
 hook: "Three seismograph stations detect the same earthquake at different times. Using only the time differences and a compass, can you locate exactly where it happened?"
 warmup: "You hear thunder 3 seconds after you see lightning. Sound travels at 340 m/s. How far away was the lightning strike?"
 seo_title: "The Earthquake Detective | MYP Earth Science | Grade 7-8"
-seo_description: "Free MYP earth science investigation for Grade 7-8. Inquiry-based, classroom-ready with EAL scaffolds. Three seismograph stations detect the sa"
+seo_description: "Three seismograph stations detect the same earthquake at different times. Using only the time differences and a compass, can you locate exactly where…"
 teacher_moves:
   - title: "Predictions before data"
     description: "Have every student commit to a prediction before any data is collected. Write predictions on the board. The gap between prediction and reality is where learning happens."

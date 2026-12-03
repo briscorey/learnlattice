@@ -118,7 +118,7 @@ journal_prompts:
 - How does this change how you think about conservation?
 - What would happen if you added a new species to the web?
 seo_title: "The Invisible Thread | MYP Ecology Crit B & Crit D"
-seo_description: "Free MYP Ecology investigation pack targeting Criterion B, Criterion D for Grade 7-9. A fishing boat thousands of kilometres away can collapse a f"
+seo_description: "A fishing boat thousands of kilometres away can collapse a forest. A single missing nutrient can shut down an entire ocean."
 exit_ticket:
 - "What is the key pattern or formula you discovered today?"
 - "Give one example that shows your finding works and explain why."

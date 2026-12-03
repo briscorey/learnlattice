@@ -28,7 +28,7 @@ difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "If you double every length of a box, does the volume double too? Your prediction is probably wrong."
 seo_title: "The Scaling Investigation | MYP Resource | LearnLattice"
-seo_description: "Students investigate what happens to area and volume when linear dimensions are scaled by different factors, discovering the square-cube relationship throu"
+seo_description: "Students investigate what happens to area and volume when linear dimensions are scaled by different factors, discovering the square-cube relationship…"
 teacher_moves:
   - title: "Let them measure before you explain"
     description: "Students should collect data first. The formula or concept should emerge from their measurements, not precede them. Resist the urge to front-load the theory."

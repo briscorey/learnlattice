@@ -21,7 +21,7 @@ tags:
 difficulty: "meeting"
 download_url: ""
 download_label: "Assessment Exemplar PDF"
-seo_title: "What Does Level 7 Look Like? Physics in Engineering | MYP..."
+seo_title: "What Does Level 7 Look Like? Physics in Engineering"
 seo_description: "Three student responses applying force and motion concepts to bridge design. From naming forces to evaluating structural trade-offs. Free MYP Physics resource."
 teacher_moves:
   - title: "Hook first, instructions second"

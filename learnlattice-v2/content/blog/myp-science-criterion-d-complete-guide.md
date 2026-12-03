@@ -2,7 +2,7 @@
 title: "MYP Sciences Criterion D: The Complete Teacher's Guide to Reflecting on the Impacts of Science"
 date: 2026-03-10
 description: "The definitive guide to MYP Science Criterion D — teaching students to evaluate the real-world implications of scientific knowledge, consider ethical dimensions, and propose evidence-based courses of action. The most interdisciplinary of all MYP criteria."
-seo_title: "MYP Science Criterion D Guide | Reflecting on Impacts | L..."
+seo_title: "MYP Science Criterion D: Reflecting on Impacts Guide"
 seo_description: "Complete free guide to MYP Sciences Criterion D. Teach students to evaluate science in society, discuss ethics, and propose solutions. Free resources and exemplars."
 pillar: "Craft"
 reading_time: 12
@@ -14,9 +14,11 @@ tags:
   - "Pillar Guide"
 ---
 
+> **Quick answer: what is MYP Science Criterion D?** Criterion D in MYP Sciences, *Reflecting on the Impacts of Science*, assesses whether students can explain how science is applied to a real problem and evaluate its implications from different perspectives. It is marked on the MYP scale of 0 to 8, and the top levels reward weighing trade-offs and reaching a justified, nuanced conclusion.
+
 ## Why Criterion D Is Where Science Meets the Real World
 
-Criterion D. Reflecting on the Impacts of Science — is the most distinctive and powerful of the four MYP science criteria. While Criteria A-C focus on understanding and practising science as a discipline, Criterion D asks students to step back and consider: What are the consequences of this scientific knowledge? Who benefits? Who is harmed? What should we do about it?
+Criterion D — Reflecting on the Impacts of Science — is the most distinctive and powerful of the four MYP science criteria. While Criteria A-C focus on understanding and practising science as a discipline, Criterion D asks students to step back and consider: What are the consequences of this scientific knowledge? Who benefits? Who is harmed? What should we do about it?
 
 The strands are: explaining the ways in which science is applied and used to address a specific problem or issue, discussing and evaluating the various implications of using science and its application to solve a specific problem or issue, applying scientific language to communicate understanding, and documenting sources of information.
 
@@ -72,3 +74,17 @@ Criterion D tasks work best when anchored in genuine dilemmas — situations whe
 - [Grade 6 Body Systems Inquiry Companion Investigation Pack](/resources/grade-6-body-systems-inquiry-companion-investigation-pack/). Grade 6, MYP Year 1
 
 See also: [Criterion D Rubric Reference Card](/assessment/criterion-d/) for a printable desk reference, and our [blog post on designing Criterion D tasks](/blog/five-myp-science-investigations/) for detailed examples.
+
+## Frequently Asked Questions
+
+### What does Criterion D assess in MYP Sciences?
+
+Explaining how science is applied to a specific problem or issue, discussing and evaluating its implications, using scientific language, and documenting sources.
+
+### What is the difference between discussing and evaluating in Criterion D?
+
+Discussing lists implications. Evaluating weighs them against each other from different stakeholders' perspectives, considers trade-offs and unintended consequences, and reaches a reasoned conclusion.
+
+### Do students need to cite sources for Criterion D?
+
+Yes. Documenting sources of information is one of the strands, and the top levels expect sources to be documented comprehensively and accurately.

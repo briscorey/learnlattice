@@ -32,7 +32,7 @@ duration: "1 lesson"
 hook: "A 3×3×3 cube is painted red on all faces, then cut into 27 small cubes. How many small cubes have 3 red faces? 2 red faces? 1 red face? 0 red faces?"
 warmup: "Start with a 2×2×2 painted cube cut into 8 pieces. How many red faces does each small cube have?"
 seo_title: "Painting the Cube | BTC Thinking Task | MYP Maths"
-seo_description: "Free MYP maths thinking task from Building Thinking Classrooms. A 3×3×3 cube is painted red on all faces then cut into 27 small cubes. How many "
+seo_description: "A 3×3×3 cube is painted red on all faces then cut into 27 small cubes. How many small cubes have 3 red faces? 2? 1? 0? What about a 10×10×10 cube?"
 teacher_moves:
   - title: "Start with the table, not the formula"
     description: "Students who build a table of values and look for patterns find the generalisation more meaningful than students who are given the formula first."

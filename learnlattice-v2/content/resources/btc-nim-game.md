@@ -31,7 +31,7 @@ duration: "1 lesson"
 hook: "21 counters. Two players. Take 1, 2, or 3. Take the last one and you win. Is there a strategy that ALWAYS wins?"
 warmup: "Play with 5 counters first. Can the first player always win? What about 4 counters?"
 seo_title: "The Nim Game: Who Wins? | BTC Thinking Task | MYP Maths"
-seo_description: "Free MYP maths thinking task from Building Thinking Classrooms. Place 21 counters on the table. Two players take turns removing 1, 2, or 3 count"
+seo_description: "Place 21 counters on the table. Two players take turns removing 1, 2, or 3 counters. The player who takes the last counter wins. Is there a winning strategy?"
 teacher_moves:
   - title: "Start with the table, not the formula"
     description: "Students who build a table of values and look for patterns find the generalisation more meaningful than students who are given the formula first."

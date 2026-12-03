@@ -42,3 +42,39 @@
 /handouts/*
   Cache-Control: public, max-age=604800
 
+
+# Raw game, interactive and explainer files: keep them out of Google's index
+# but let their content count when embedded in a resource page (indexifembedded).
+# A placeholder matches one path segment, so /games/ itself is not affected.
+/games/:name
+  ! X-Robots-Tag
+  X-Robots-Tag: noindex, indexifembedded
+
+/games/revision/:name
+  ! X-Robots-Tag
+  X-Robots-Tag: noindex, indexifembedded
+
+/interactives/:name
+  ! X-Robots-Tag
+  X-Robots-Tag: noindex, indexifembedded
+
+/understand/:name
+  ! X-Robots-Tag
+  X-Robots-Tag: noindex, indexifembedded
+
+/worked-examples/:name
+  ! X-Robots-Tag
+  X-Robots-Tag: noindex, indexifembedded
+
+/revise/:name
+  ! X-Robots-Tag
+  X-Robots-Tag: noindex, indexifembedded
+
+# Data files used by search and tools
+/index.json
+  ! X-Robots-Tag
+  X-Robots-Tag: noindex
+
+/js/:name
+  ! X-Robots-Tag
+  X-Robots-Tag: noindex

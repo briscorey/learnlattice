@@ -30,7 +30,7 @@ duration: "1 lesson"
 hook: "1000 students walk past 1000 lockers. Student 1 opens them all. Student 2 closes every second one. Student 3 changes every third. Which lockers end up open?"
 warmup: "Start with 10 lockers and 10 students. Use O and C on your whiteboard to track the state of each locker."
 seo_title: "The Locker Problem | BTC Thinking Task | MYP Maths"
-seo_description: "Free MYP maths thinking task from Building Thinking Classrooms. 1000 students walk past 1000 lockers. Student 1 opens every locker. Student 2 cl"
+seo_description: "1000 students walk past 1000 lockers. Student 1 opens every locker. Student 2 closes every 2nd locker. Student 3 changes every 3rd."
 teacher_moves:
   - title: "Start with the table, not the formula"
     description: "Students who build a table of values and look for patterns find the generalisation more meaningful than students who are given the formula first. Let them struggle with the pattern before offering structure."

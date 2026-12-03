@@ -2,7 +2,7 @@
 title: "MYP Mathematics Criterion B: The Complete Teacher's Guide to Investigating Patterns"
 date: 2026-01-27
 description: "The definitive guide to MYP Criterion B in mathematics — from designing investigations that students actually want to do, to understanding the critical difference between verification and proof, with annotated exemplars and free investigation packs."
-seo_title: "MYP Maths Criterion B Guide | Investigating Patterns | Le..."
+seo_title: "What Is MYP Maths Criterion B? Investigating Patterns Guide"
 seo_description: "Complete free guide to MYP Mathematics Criterion B. Learn to design pattern investigations, distinguish verification from proof, and download free investigation packs."
 pillar: "Craft"
 reading_time: 14
@@ -14,9 +14,11 @@ tags:
   - "Pillar Guide"
 ---
 
+> **Quick answer: what is MYP Maths Criterion B?** Criterion B, *Investigating Patterns*, assesses whether students can discover patterns, describe them as general rules, verify those rules and justify or prove why they work. It is marked on the MYP scale of 0 to 8, and the jump to levels 7–8 comes from justifying or proving a rule rather than just checking it.
+
 ## Why Criterion B Is the Heart of MYP Mathematics
 
-Criterion B. Investigating Patterns — is where MYP mathematics becomes genuinely different from every other middle school curriculum. Instead of solving problems someone else has set up, students discover patterns, formulate general rules, and provide mathematical justification for why those rules work. This is what mathematicians actually do, and it is the criterion that most clearly demonstrates the IB's commitment to inquiry-based learning.
+Criterion B — Investigating Patterns — is where MYP mathematics becomes genuinely different from every other middle school curriculum. Instead of solving problems someone else has set up, students discover patterns, formulate general rules, and provide mathematical justification for why those rules work. This is what mathematicians actually do, and it is the criterion that most clearly demonstrates the IB's commitment to inquiry-based learning.
 
 It is also the criterion that most teachers find hardest to teach, hardest to assess, and hardest to find quality resources for. This guide addresses all three challenges.
 
@@ -95,3 +97,17 @@ These investigations are designed for classroom use — low-floor, high-ceiling,
 Peter Liljedahl's research on Building Thinking Classrooms aligns naturally with Criterion B. His emphasis on starting with thinking tasks (not review), using vertical non-permanent surfaces for visible reasoning, and random grouping to prevent passive copying all support the kind of genuine mathematical investigation that Criterion B demands. Read more: [Thinking Classrooms Meet MYP Mathematics](/blog/thinking-classrooms-meet-myp/).
 
 See also: [Criterion B Rubric Reference Card](/assessment/criterion-b/) for a printable desk reference.
+
+## Frequently Asked Questions
+
+### What is Criterion B in MYP maths?
+
+It is the investigating patterns criterion. Students select problem-solving techniques to discover patterns, describe them as general rules, verify the rules and then prove or justify them.
+
+### What is the difference between verification and proof in Criterion B?
+
+Verification tests a rule on specific cases, such as checking that 3n + 1 gives 31 when n = 10. Justification and proof explain why the rule must work for every case, by linking it to the structure of the pattern or showing it algebraically. Verification reaches levels 5–6; justification or proof is needed for 7–8.
+
+### What are common Criterion B marking mistakes?
+
+Scaffolding the task so heavily that students cannot choose their own approach, treating a described rule as a justified one, using only linear patterns, and marking the final formula instead of the investigation process.

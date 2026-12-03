@@ -123,7 +123,7 @@ btc_practices:
   - "Vertical Non-Permanent Surfaces"
   - "Thinking Tasks"
 seo_title: "The Mathematics of Gerrymandering | MYP Criterion C Maths"
-seo_description: "Free MYP Mathematics investigation pack targeting Criterion C, Criterion D for Grade 9-10. Students use geometry — area, perimeter, compactness ratios "
+seo_description: "Students use geometry — area, perimeter, compactness ratios — to investigate how drawing district boundaries can manipulate election outcomes."
 ---
 
 ## The Hook

@@ -103,7 +103,7 @@ differentiated:
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
 seo_title: "Reading Climate Data | MYP Criterion B Earth Science"
-seo_description: "Free MYP Earth Science investigation pack targeting Criterion B, Criterion C for Grade 8-9. Temperature records show the planet has warmed by about 1.1°"
+seo_description: "Temperature records show the planet has warmed by about 1.1°C since pre-industrial times. That sounds small."
 ---
 
 

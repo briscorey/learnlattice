@@ -27,7 +27,7 @@ formula: ""
 difficulty: "meeting"
 download_url: ""
 download_label: "Assessment Exemplar PDF"
-seo_title: "What Does Level 7 Look Like? Particle Theory | MYP Criter..."
+seo_title: "What Does Level 7 Look Like? Particle Theory | LearnLattice"
 seo_description: "Three student explanations of why ice floats on water using particle theory. From vague answers to precise scientific reasoning with correct terminology."
 teacher_moves:
   - title: "Start with the table, not the formula"

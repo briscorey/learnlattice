@@ -96,8 +96,8 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "What Does Level 7 Look Like? Number Patterns | MYP Criter..."
-seo_description: "Free MYP Mathematics investigation pack targeting Criterion B for Grade 7-8. Three real student responses to the same Criterion B investi"
+seo_title: "What Does Level 7 Look Like? Number Patterns | LearnLattice"
+seo_description: "Three real student responses to the same Criterion B investigation — annotated at levels 3-4, 5-6, and 7-8."
 ---
 
 

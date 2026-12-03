@@ -44,7 +44,7 @@ teacher_moves:
 difficulty: "Approaching"
 duration: "2 lessons"
 seo_title: "Why Is the Metal Seat Colder? | MYP Criterion B Physics"
-seo_description: "Free MYP Physics investigation pack targeting Criterion B, Criterion D for Grade 7-8. A metal bench and a wooden bench sit in the same park at the"
+seo_description: "A metal bench and a wooden bench sit in the same park at the same temperature. The metal one feels freezing. The wooden one feels fine."
 timeline: '0-5 min: Present the phenomenon. Students predict. | 5-10 min: Warmup discussion. | 10-35 min: Main investigation. | 35-45 min: Share findings. | 45-50 min: Exit ticket.'
 warmup: "Put a simpler version of the problem on the board. Give students 2 minutes in pairs: What do you notice? What do you wonder?"
 misconceptions:

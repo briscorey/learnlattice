@@ -2,7 +2,7 @@
 title: "MYP Sciences Criterion C: The Complete Teacher's Guide to Processing and Evaluating"
 date: 2026-03-03
 description: "A comprehensive guide to MYP Science Criterion C — teaching students to process data, interpret results, evaluate experimental validity, and draw evidence-based conclusions. Includes annotated exemplars showing what each level looks like."
-seo_title: "MYP Science Criterion C Guide | Processing & Evaluating |..."
+seo_title: "MYP Science Criterion C: Processing & Evaluating Guide"
 seo_description: "Complete free guide to MYP Sciences Criterion C. Teach data processing, graph interpretation, and experimental evaluation with annotated exemplars and free resources."
 pillar: "Craft"
 reading_time: 12
@@ -14,9 +14,11 @@ tags:
   - "Pillar Guide"
 ---
 
+> **Quick answer: what is MYP Science Criterion C?** Criterion C in MYP Sciences, *Processing and Evaluating*, assesses whether students can present and process data, interpret it with scientific reasoning, evaluate the hypothesis and method, and suggest improvements. It is marked on the MYP scale of 0 to 8, and the top levels reward explaining *how* each improvement would make results more reliable or valid.
+
 ## What MYP Sciences Criterion C Assesses
 
-Criterion C. Processing and Evaluating — is where scientific investigation produces meaning from data. Students collect raw data (from Criterion B's designed method), process it into forms that reveal patterns, interpret what those patterns mean scientifically, evaluate the reliability and validity of their method, and suggest improvements.
+Criterion C — Processing and Evaluating — is where scientific investigation produces meaning from data. Students collect raw data (from Criterion B's designed method), process it into forms that reveal patterns, interpret what those patterns mean scientifically, evaluate the reliability and validity of their method, and suggest improvements.
 
 The strands are: presenting collected and transformed data, interpreting data and explaining results using scientific reasoning, evaluating the validity of a hypothesis based on the outcome, evaluating the validity of the method based on the outcome, and explaining improvements or extensions to the method.
 
@@ -61,3 +63,17 @@ A student who always draws a line graph regardless of data type is capped at lev
 - [The Moon Journal](/resources/grade-6-moon-journal-investigation/). Grade 6, MYP Year 1
 
 See also: [Criterion C Rubric Reference Card](/assessment/criterion-c/) for a printable desk reference.
+
+## Frequently Asked Questions
+
+### What does Criterion C assess in MYP Sciences?
+
+Presenting collected and transformed data, interpreting it using scientific reasoning, evaluating the hypothesis and the method, and explaining improvements or extensions.
+
+### What separates level 5–6 from level 7–8 in science Criterion C?
+
+At levels 5–6 students identify specific sources of error and suggest concrete improvements. At levels 7–8 they explain anomalies, handle uncertainty, and explain how each improvement would increase reliability or validity.
+
+### How does Criterion C connect to Criteria B and D?
+
+It processes the data produced by the method designed in Criterion B, and it leads into the real-world reflection of Criterion D.

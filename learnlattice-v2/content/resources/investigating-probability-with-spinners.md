@@ -26,8 +26,8 @@ statement_of_inquiry: "The proportion of space allocated to an outcome determine
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Can you design a spinner where red comes up exactly twice as often as blue?"
-seo_title: "Investigating Probability with Spinners | MYP Resource | ..."
-seo_description: "Students design, test, and modify spinners to investigate the relationship between sector size and experimental probability, building understanding of theo"
+seo_title: "Investigating Probability with Spinners | MYP Resource"
+seo_description: "Students design, test, and modify spinners to investigate the relationship between sector size and experimental probability, building understanding of…"
 teacher_moves:
   - title: "Start with the table, not the formula"
     description: "Students who build a table of values and look for patterns find the generalisation more meaningful than students who are given the formula first. Let them struggle with the pattern before offering structure."

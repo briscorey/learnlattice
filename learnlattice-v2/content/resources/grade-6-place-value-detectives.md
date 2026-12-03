@@ -97,7 +97,7 @@ differentiated:
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
 seo_title: "Place Value Detectives | MYP Maths Crit A & Crit B | Grade 6"
-seo_description: "Free MYP Mathematics investigation pack targeting Criterion A, Criterion B for Grade 6. The number 111 means something completely different in base "
+seo_description: "The number 111 means something completely different in base 10, base 2, and base 5. This investigation explores place value by building numbers in…"
 ---
 
 

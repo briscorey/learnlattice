@@ -94,7 +94,7 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "Cell Systems and Microscopy Inquiry | MYP Criterion B Bio..."
+seo_title: "Cell Systems and Microscopy Inquiry | LearnLattice"
 seo_description: "A guided biology investigation that links organelles, specialised cells, transport, and homeostasis through microscope work and modelling tasks."
 ---
 

@@ -117,7 +117,7 @@ differentiated:
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
 seo_title: "The Disappearing Candle | MYP Criterion B Chemistry"
-seo_description: "Free MYP Chemistry investigation pack targeting Criterion B, Criterion C for Grade 7-9. A burning candle slowly disappears — where does it go? This "
+seo_description: "'A burning candle slowly disappears — where does it go? This investigation uses the mass conservation paradox of combustion to build particle model…"
 ---
 
 

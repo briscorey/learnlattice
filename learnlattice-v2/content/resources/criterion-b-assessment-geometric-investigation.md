@@ -110,8 +110,8 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "Criterion B Assessment: Geometric Investigation | MYP Cri..."
-seo_description: "Free MYP Mathematics investigation pack targeting Criterion B for Grade 7-8. A ready-to-use MYP Criterion B assessment task investigating"
+seo_title: "Criterion B Assessment: Geometric Investigation"
+seo_description: "A ready-to-use MYP Criterion B assessment task investigating the relationship between the number of sides of a polygon and the sum of its interior angles."
 ---
 
 
