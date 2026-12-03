@@ -9,6 +9,9 @@ year_levels:
   - "Grade 7"
   - "Grade 8"
   - "Grade 9"
+  - "MYP Year 2"
+  - "MYP Year 3"
+  - "MYP Year 4"
 resource_types:
   - "Investigation Pack"
 tags:

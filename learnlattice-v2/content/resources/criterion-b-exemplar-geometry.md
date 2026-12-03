@@ -4,7 +4,6 @@ date: 2025-10-07
 description: Three student responses investigating the angle sum of polygons. From counting to algebraic proof through triangle decomposition.
 subjects:
 - Mathematics
-- Geometry
 math_topic: Geometry
 year_levels:
 - Grade 8

@@ -7,6 +7,8 @@ subjects:
 year_levels:
   - "Grade 8"
   - "Grade 9"
+  - "MYP Year 3"
+  - "MYP Year 4"
 resource_types:
   - "Investigation Pack"
 tags:
@@ -15,7 +17,7 @@ key-concepts:
   - "Change"
 global-contexts:
   - "Scientific and Technical Innovation"
-statement_of_inquiry: "Impulse. the product of force and time. determines whether an impact causes damage. Increasing the time of impact reduces the force."
+statement_of_inquiry: "Impulse — the product of force and time — determines whether an impact causes damage. Increasing the time of impact reduces the force."
 difficulty: "exceeding"
 hook: "A raw egg dropped from 3 metres will smash. But astronauts survive re-entry at 28,000 km/h. The physics is the same. Design a container that protects an egg from a 3-metre drop using only paper and tape."
 warmup: "Drop a raw egg from 30cm onto a hard surface. Now drop one onto a pillow. Same egg, same height. Why does one survive? What did the pillow do?"
@@ -102,7 +104,7 @@ When the egg hits the ground:
 
 $$F \times t = m \times v$$
 
-The **impulse** (F × t) equals the **momentum** (m × v). The momentum at impact is fixed. it depends only on the height and the egg's mass.
+The **impulse** (F × t) equals the **momentum** (m × v). The momentum at impact is fixed — it depends only on the height and the egg's mass.
 
 But you can choose HOW to absorb that impulse:
 - **Short time, high force** → egg breaks
@@ -147,8 +149,8 @@ The best designs typically use one of three strategies:
 
 ## Teaching Notes
 
-This is the ultimate Papert investigation. students learn impulse by building, testing, and failing. The emotional stakes (a raw egg!) create urgency and engagement that no worksheet can match.
+This is the ultimate Papert investigation — students learn impulse by building, testing, and failing. The emotional stakes (a raw egg!) create urgency and engagement that no worksheet can match.
 
-Do this outdoors. Lay a tarp on the ground for easy cleanup. Film the drops in slow motion on a phone. students will watch their designs hit and analyse the deformation frame by frame.
+Do this outdoors. Lay a tarp on the ground for easy cleanup. Film the drops in slow motion on a phone — students will watch their designs hit and analyse the deformation frame by frame.
 
 The connection to real engineering is direct: ask students to research crumple zones in cars, airbag deployment times, and spacecraft heat shields. The physics is identical at every scale.

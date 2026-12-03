@@ -1,7 +1,7 @@
 ---
 title: The Recipe Problem
 date: 2025-10-08
-description: A recipe for 4 people uses 300g of flour. You need to feed 7. How much flour? This investigation builds proportional reasoning through cooking. the most natural context for ratios that exists.
+description: A recipe for 4 people uses 300g of flour. You need to feed 7. How much flour? This investigation builds proportional reasoning through cooking — the most natural context for ratios that exists.
 subjects:
 - Mathematics
 math_topic: Fractions
@@ -21,7 +21,7 @@ tags:
 - Criterion D
 key_concept: Relationships
 global_context: Identities and Relationships
-statement_of_inquiry: Proportional relationships allow us to scale quantities while preserving the essential ratios. and this principle connects mathematics to everyday decisions.
+statement_of_inquiry: Proportional relationships allow us to scale quantities while preserving the essential ratios — and this principle connects mathematics to everyday decisions.
 formula: scale factor = new amount ÷ original amount
 download_url: ''
 download_label: Investigation Pack PDF
@@ -145,6 +145,6 @@ A bakery sells three sizes of the same cake recipe:
 
 ## Teaching Notes
 
-If your school has a kitchen, actually make the pancakes. Scaling a recipe and then eating the result is the most authentic mathematics lesson possible. If not, the calculation alone is sufficient. but the motivation is weaker.
+If your school has a kitchen, actually make the pancakes. Scaling a recipe and then eating the result is the most authentic mathematics lesson possible. If not, the calculation alone is sufficient — but the motivation is weaker.
 
 The bakery problem in Part B is deliberately designed to NOT scale perfectly. Real-world ratios are messy. This is an important mathematical lesson: proportional reasoning is a model, and models have limits.

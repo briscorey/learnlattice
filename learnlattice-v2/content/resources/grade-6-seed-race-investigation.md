@@ -1,7 +1,7 @@
 ---
 title: The Seed Race
 date: 2025-10-13
-description: Which conditions make seeds grow fastest? This investigation turns germination into a competition. every group controls a different variable, and the class discovers experimental design by
+description: Which conditions make seeds grow fastest? This investigation turns germination into a competition — every group controls a different variable, and the class discovers experimental design by
   actually doing it.
 subjects:
 - Biology
@@ -20,7 +20,7 @@ tags:
 - Criterion C
 key_concept: Change
 global_context: Scientific and Technical Innovation
-statement_of_inquiry: Systematic investigation of variables allows us to determine which conditions drive change. and fair testing requires controlling everything except what we are testing.
+statement_of_inquiry: Systematic investigation of variables allows us to determine which conditions drive change — and fair testing requires controlling everything except what we are testing.
 formula: growth rate = change in height ÷ time
 download_url: ''
 download_label: Investigation Pack PDF
@@ -111,7 +111,7 @@ seo_description: "Free MYP Biology investigation pack targeting Criterion B, Cri
 
 ## The Hook
 
-Show two bean plants. one tall and healthy, one stunted and pale. Both planted on the same day from the same packet of seeds.
+Show two bean plants — one tall and healthy, one stunted and pale. Both planted on the same day from the same packet of seeds.
 
 Ask: **"Same seeds. Same day. Different results. What happened?"**
 
@@ -162,6 +162,6 @@ Pool all group data. Which variable had the biggest effect on growth? Which cond
 
 Bean seeds are ideal: cheap, fast-growing (visible in 3-5 days), and robust enough to survive student handling. Mung beans or kidney beans both work well. Start on a Monday so the first measurements happen during the school week.
 
-This is a foundational scientific method investigation. By Grade 6, students should understand: independent variable, dependent variable, controlled variables, and why controls matter. The Seed Race makes these concepts concrete because students CARE about the outcome. they want their plant to win.
+This is a foundational scientific method investigation. By Grade 6, students should understand: independent variable, dependent variable, controlled variables, and why controls matter. The Seed Race makes these concepts concrete because students CARE about the outcome — they want their plant to win.
 
 **EAL scaffold:** Measuring height requires no English. Recording numbers in a table requires no English. The graph is visual. The competition format creates natural peer communication about what's working and why.

@@ -8,6 +8,8 @@ math_topic: "Algebra"
 year_levels:
   - "Grade 6"
   - "Grade 7"
+  - "MYP Year 1"
+  - "MYP Year 2"
 resource_types:
   - "Investigation Pack"
 tags:
@@ -21,7 +23,7 @@ key-concepts:
   - "Relationships"
 global-contexts:
   - "Globalization and Sustainability"
-statement_of_inquiry: "Proportional relationships allow us to predict outcomes from limited observations. but only when the relationship is truly constant."
+statement_of_inquiry: "Proportional relationships allow us to predict outcomes from limited observations — but only when the relationship is truly constant."
 difficulty: "approaching"
 duration: "1 lesson"
 hook: "A tap fills a tank. You watch 10 seconds. How long for the whole thing?"
@@ -99,7 +101,7 @@ A garden tap is running into a large rectangular water tank. After 10 seconds, t
 
 > **The Question:** How long will it take to fill the tank completely?
 
-Write your estimate on your whiteboard. Do NOT calculate yet. this is your gut feeling.
+Write your estimate on your whiteboard. Do NOT calculate yet — this is your gut feeling.
 
 ---
 

@@ -24,7 +24,7 @@ key-concepts:
   - "Relationships"
 global-contexts:
   - "Scientific and Technical Innovation"
-statement_of_inquiry: "Invisible forces follow predictable spatial patterns. and mapping those patterns allows us to predict behaviour we cannot directly observe."
+statement_of_inquiry: "Invisible forces follow predictable spatial patterns — and mapping those patterns allows us to predict behaviour we cannot directly observe."
 formula: "Field lines: N → S (outside the magnet)"
 download_url: ""
 download_label: "Investigation Pack PDF"
@@ -158,8 +158,8 @@ An electromagnet is a magnet created by running electric current through a coil 
 
 ## Teaching Notes
 
-Iron filings are the single best investment for teaching magnetism. The visual is immediate, stunning, and requires zero reading. For EAL students, the demonstration IS the instruction. the field lines speak for themselves.
+Iron filings are the single best investment for teaching magnetism. The visual is immediate, stunning, and requires zero reading. For EAL students, the demonstration IS the instruction — the field lines speak for themselves.
 
 Safety: iron filings are difficult to clean up if they stick to the magnets directly. Always use a sheet of paper or plastic between the filings and the magnet. Have students work in pairs so one holds the paper while the other taps.
 
-Photograph the field patterns. they make excellent material for student work galleries and proof-of-practice documentation.
+Photograph the field patterns — they make excellent material for student work galleries and proof-of-practice documentation.

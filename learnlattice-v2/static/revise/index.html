@@ -116,7 +116,7 @@ q:[{q:"T(n)=3n+1. What is T(5)?",c:"16",w:["15","14","18"]},
 {q:"Next: 2, 6, 12, 20, ?",c:"30",w:["28","24","32"]},
 {q:"If n²=144, n=?",c:"12",w:["11","13","14"]},
 {q:"3x when x=-2?",c:"-6",w:["6","-5","1"]}],
-m:[{m:"You can't have negative answers",t:"Negative numbers are valid. x=-3 is fine."},
+m:[{m:"You can't have negative answers",t:"Negative numbers are valid — x=-3 is fine."},
 {m:"The = sign means 'the answer is'",t:"= means both sides have the same value. It's a balance."},
 {m:"Letters always represent one number",t:"Variables can represent ranges. In y=2x, x can be anything."}],
 f:[{f:"y = mx + c",n:"Straight line equation",p:"m=gradient, c=y-intercept"},
@@ -222,8 +222,8 @@ q:[{q:"Conservation of mass means...",c:"Mass doesn't change in a reaction",w:["
 {q:"Higher temp → faster reaction because...",c:"Particles collide more",w:["More reactant","Removes products","Changes equation"]},
 {q:"Acid + Alkali → ?",c:"Salt + Water",w:["Just water","Just salt","Gas + water"]}],
 m:[{m:"Reactions destroy atoms",t:"Atoms NEVER created/destroyed. They just rearrange."},
-{m:"All acids are dangerous",t:"Citric acid in oranges, acetic acid in vinegar. we eat acids daily."},
-{m:"Dissolving is a chemical reaction",t:"Usually physical. substance recoverable by evaporation."}],
+{m:"All acids are dangerous",t:"Citric acid in oranges, acetic acid in vinegar — we eat acids daily."},
+{m:"Dissolving is a chemical reaction",t:"Usually physical — substance recoverable by evaporation."}],
 f:[{f:"Reactants → Products",n:"General equation",p:"What goes in → What comes out"},
 {f:"Acid+Alkali → Salt+Water",n:"Neutralisation",p:"They cancel each other out."},
 {f:"Rate = Amount / Time",n:"Reaction rate",p:"How fast product forms."}]}
@@ -244,7 +244,7 @@ window.cm=function(b,ans){document.querySelectorAll('.ab').forEach(function(x){x
 function rf(a,f){a.innerHTML='<div class="card"><span class="ct ct-f">Formula Flash</span><div class="cp" style="font-family:\'DM Sans\',sans-serif;font-size:1.6rem;text-align:center;letter-spacing:1px">'+f.f+'</div><div class="cs" style="text-align:center">What does this calculate?</div><button class="rb" onclick="this.style.display=\'none\';document.getElementById(\'FA\').style.display=\'block\';document.getElementById(\'FR\').style.display=\'flex\'">Tap to reveal</button><div class="rev" style="display:none" id="FA"><h4>'+f.n+'</h4><p>'+f.p+'</p></div><div class="rr" style="display:none" id="FR"><button class="rt rt-h" onclick="rate(0)">Didn\'t know</button><button class="rt rt-o" onclick="rate(1)">Kind of</button><button class="rt rt-e" onclick="rate(2)">Knew it</button></div></div>'}
 window.rate=function(l){if(l===0){rd.w++;rd.wk.push(cards[ci].d.t||cards[ci].d.f||'?')}else if(l===1){sc+=5;rd.p++}else{sc+=10;rd.c++}nc()};
 function nc(){ci++;up();if(ci>=cards.length){sr();return}rc()}
-function sr(){document.getElementById('S').style.display='none';document.getElementById('R').style.display='block';var tot=rd.c+rd.p+rd.w;var pct=tot>0?Math.round((rd.c+rd.p*.5)/tot*100):0;document.getElementById('FS').textContent=pct+'%';document.getElementById('SC').textContent=rd.c;document.getElementById('SP').textContent=rd.p;document.getElementById('SW').textContent=rd.w;document.getElementById('FM').textContent=pct>=80?'Excellent. you know this well!':pct>=60?'Good progress. review the items below.':'Keep practising. focus on what you missed.';if(rd.wk.length>0){document.getElementById('WL').style.display='block';document.getElementById('WI').innerHTML=rd.wk.map(function(w){return'<div class="wi">'+w+'</div>'}).join('')}else{document.getElementById('WL').style.display='none'}}
+function sr(){document.getElementById('S').style.display='none';document.getElementById('R').style.display='block';var tot=rd.c+rd.p+rd.w;var pct=tot>0?Math.round((rd.c+rd.p*.5)/tot*100):0;document.getElementById('FS').textContent=pct+'%';document.getElementById('SC').textContent=rd.c;document.getElementById('SP').textContent=rd.p;document.getElementById('SW').textContent=rd.w;document.getElementById('FM').textContent=pct>=80?'Excellent — you know this well!':pct>=60?'Good progress — review the items below.':'Keep practising — focus on what you missed.';if(rd.wk.length>0){document.getElementById('WL').style.display='block';document.getElementById('WI').innerHTML=rd.wk.map(function(w){return'<div class="wi">'+w+'</div>'}).join('')}else{document.getElementById('WL').style.display='none'}}
 window.re=function(){document.getElementById('R').style.display='none';document.getElementById('P').style.display='block'};
 rp();
 })();

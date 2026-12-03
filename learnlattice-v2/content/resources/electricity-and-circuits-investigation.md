@@ -172,6 +172,6 @@ Design the system. Draw the circuit diagram. Explain your choices using Ohm's La
 
 ## Teaching Notes
 
-If you have access to circuit kits, build both circuits physically. If not, use PhET's Circuit Construction Kit (free online simulation). The Christmas lights hook requires no equipment. just describe the scenario or show a photo. Students who have decorated a Christmas tree have encountered this problem.
+If you have access to circuit kits, build both circuits physically. If not, use PhET's Circuit Construction Kit (free online simulation). The Christmas lights hook requires no equipment — just describe the scenario or show a photo. Students who have decorated a Christmas tree have encountered this problem.
 
 The diagnostic problem ("find the broken bulb in 100") is a genuine computer science problem (binary search). Students who discover the half-and-half strategy have independently invented one of the most important algorithms in computing.

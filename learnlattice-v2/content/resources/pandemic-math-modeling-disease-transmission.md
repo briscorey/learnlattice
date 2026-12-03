@@ -1,14 +1,16 @@
 ---
 title: "Pandemic Math: Modeling Disease Transmission"
 date: 2026-02-09
-description: "Students use real WHO epidemiological data to explore how diseases spread exponentially, build SIR models in spreadsheets, and evaluate how mathematical models informed public health decisions. discovering that exponential growth is the most dangerous pattern humans consistently fail to understand."
+description: "Students use real WHO epidemiological data to explore how diseases spread exponentially, build SIR models in spreadsheets, and evaluate how mathematical models informed public health decisions — discovering that exponential growth is the most dangerous pattern humans consistently fail to understand."
 subjects:
   - "Mathematics"
   - "Science"
-math_topic: functions
+math_topic: Algebra
 year_levels:
   - "Grade 8"
   - "Grade 9"
+  - "MYP Year 3"
+  - "MYP Year 4"
 resource_types:
   - "Investigation Pack"
 tags:
@@ -37,26 +39,26 @@ download_url: ""
 download_label: "Investigation Pack"
 duration: "2–3 lessons"
 hook: "If one person infects two others, and each of them infects two more, how many people are infected after 30 rounds? Most people guess around 100. The real answer is over one billion."
-warmup: "The Rice and Chessboard Problem. place 1 grain on square 1, 2 grains on square 2, 4 grains on square 3. How many grains on square 64? Students calculate in pairs. When they discover the answer exceeds the world's annual rice production, they've felt exponential growth in their gut. Now ask: What else grows this way?"
-timeline: "0-5 min: Rice and chessboard. feel exponential growth | 5-15 min: Build a simple doubling model. if R₀=2, how many infected after 10 rounds? | 15-30 min: Introduce the SIR model in a spreadsheet. students adjust R₀ and recovery rate, observe how curves change | 30-40 min: Compare model predictions to real WHO data from a past outbreak | 40-50 min: Reflection. when should governments act, and how does math help them decide?"
+warmup: "The Rice and Chessboard Problem — place 1 grain on square 1, 2 grains on square 2, 4 grains on square 3. How many grains on square 64? Students calculate in pairs. When they discover the answer exceeds the world's annual rice production, they've felt exponential growth in their gut. Now ask: What else grows this way?"
+timeline: "0-5 min: Rice and chessboard — feel exponential growth | 5-15 min: Build a simple doubling model — if R₀=2, how many infected after 10 rounds? | 15-30 min: Introduce the SIR model in a spreadsheet — students adjust R₀ and recovery rate, observe how curves change | 30-40 min: Compare model predictions to real WHO data from a past outbreak | 40-50 min: Reflection — when should governments act, and how does math help them decide?"
 teacher_moves:
   - title: "Start with the gut punch, not the formula"
     description: "Students must FEEL exponential growth before they see the equation. The rice problem does this. The 30-round infection chain does this. Do NOT begin with y = 2ˣ. Begin with the shock that human intuition is linear but disease spread is exponential."
   - title: "Let the spreadsheet be the teacher"
-    description: "Students don't need to derive the SIR equations. They need to build them in a spreadsheet and watch what happens when they change R₀ from 2 to 3 to 15. The visual. the curve steepening, the peak moving, the 'flatten the curve' moment. teaches more than any lecture."
+    description: "Students don't need to derive the SIR equations. They need to build them in a spreadsheet and watch what happens when they change R₀ from 2 to 3 to 15. The visual — the curve steepening, the peak moving, the 'flatten the curve' moment — teaches more than any lecture."
   - title: "Use the model-vs-reality gap"
-    description: "When students compare their model predictions to actual WHO data, the model will be wrong. This is the most important moment. Ask: Why is the model wrong? What did we leave out? (Behaviour change, vaccination, population density, reporting delays.) The imperfection of models is not a weakness. it's the lesson."
+    description: "When students compare their model predictions to actual WHO data, the model will be wrong. This is the most important moment. Ask: Why is the model wrong? What did we leave out? (Behaviour change, vaccination, population density, reporting delays.) The imperfection of models is not a weakness — it's the lesson."
 listen_for:
   - level: "Approaching"
     phrase: "The number keeps getting bigger really fast."
   - level: "Meeting"
-    phrase: "With R₀ of 2, the number of new infections doubles each generation. After n generations there are 2ⁿ total infections. that's exponential growth."
+    phrase: "With R₀ of 2, the number of new infections doubles each generation. After n generations there are 2ⁿ total infections — that's exponential growth."
   - level: "Exceeding"
-    phrase: "The SIR model shows that reducing R₀ below 1. through vaccination or social measures. causes the epidemic to decay rather than grow. The threshold R₀ = 1 is the tipping point, and reaching it depends on the proportion of the population that is immune."
+    phrase: "The SIR model shows that reducing R₀ below 1. through vaccination or social measures — causes the epidemic to decay rather than grow. The threshold R₀ = 1 is the tipping point, and reaching it depends on the proportion of the population that is immune."
 misconceptions:
   - myth: "Exponential growth continues forever"
     why: "Students see the doubling pattern and assume it never stops."
-    truth: "Exponential growth is always constrained. by population size, resource limits, or behaviour change. The SIR model shows exactly how: as more people recover (and become immune), there are fewer susceptible people to infect, and the growth slows. This is logistic growth, not unbounded exponential."
+    truth: "Exponential growth is always constrained — by population size, resource limits, or behaviour change. The SIR model shows exactly how: as more people recover (and become immune), there are fewer susceptible people to infect, and the growth slows. This is logistic growth, not unbounded exponential."
   - myth: "R₀ is fixed for a disease"
     why: "Students treat R₀ as a permanent property of a virus."
     truth: "R₀ (basic reproduction number) is the average number of people one infected person infects in a fully susceptible population. But Rₑ (effective reproduction number) changes constantly based on behaviour, vaccination, population density, and policy. Masks and distancing reduce Rₑ without changing the virus."
@@ -264,7 +266,7 @@ Your response must:
 - Explain what the SIR model does well (and show evidence from your experiments)
 - Explain what it misses (and give specific examples)
 - Discuss how the model helps decision-makers even though it's imperfect
-- Consider the ethical implications: models inform decisions that restrict individual freedom (lockdowns, mandatory vaccination). is imperfect math good enough for that?
+- Consider the ethical implications: models inform decisions that restrict individual freedom (lockdowns, mandatory vaccination) — is imperfect math good enough for that?
 
 ---
 
@@ -290,19 +292,19 @@ The herd immunity threshold is the proportion of the population that must be imm
 
 ### Why This Investigation Matters
 
-Exponential growth is the single most important mathematical concept that humans consistently fail to intuit. Every student who builds an SIR model and watches the curve change shape has permanently upgraded their ability to think about compound interest, population growth, viral marketing, climate feedback loops, and. yes. pandemics. This isn't a niche investigation. It's the mathematical concept most likely to affect their lives.
+Exponential growth is the single most important mathematical concept that humans consistently fail to intuit. Every student who builds an SIR model and watches the curve change shape has permanently upgraded their ability to think about compound interest, population growth, viral marketing, climate feedback loops, and — yes. pandemics. This isn't a niche investigation. It's the mathematical concept most likely to affect their lives.
 
 ### Spreadsheet Guidance
 
 **Google Sheets or Excel both work.** The key is that students build the model from formulas, not use a pre-built simulation. The act of typing `=B2 - E2` and dragging down IS the learning. Pre-built simulations remove exactly the part that creates understanding.
 
-Provide a template with headers and starting values, but leave the formulas blank. Students who get stuck should look at the formulas written on the board and translate them to spreadsheet notation. this is Criterion C (communicating mathematics in different forms).
+Provide a template with headers and starting values, but leave the formulas blank. Students who get stuck should look at the formulas written on the board and translate them to spreadsheet notation — this is Criterion C (communicating mathematics in different forms).
 
 ### Cross-Disciplinary Connections
 
-**Science (Criterion A):** Students explain how pathogens spread, how the immune system responds, and how vaccines create immunity. the biological mechanism behind the mathematical model.
+**Science (Criterion A):** Students explain how pathogens spread, how the immune system responds, and how vaccines create immunity — the biological mechanism behind the mathematical model.
 
-**Science (Criterion D):** Students evaluate the social, ethical, and political implications of using mathematical models to inform public health policy. including tensions between individual freedom and collective protection.
+**Science (Criterion D):** Students evaluate the social, ethical, and political implications of using mathematical models to inform public health policy — including tensions between individual freedom and collective protection.
 
 ### Sensitivity Note
 

@@ -1,7 +1,7 @@
 ---
 title: Does Height Predict Shoe Size?
 date: 2025-09-29
-description: The class becomes the data set. Students measure, plot, and argue about whether a relationship exists. and if it does, how strong it is, what direction it goes, and whether it could be used
+description: The class becomes the data set. Students measure, plot, and argue about whether a relationship exists — and if it does, how strong it is, what direction it goes, and whether it could be used
   to predict. A statistics investigation using real data from real people in the room.
 subjects:
 - Mathematics
@@ -108,7 +108,7 @@ seo_description: "Free MYP Mathematics investigation pack targeting Criterion C,
 
 Ask: *"Do you think taller people have bigger feet?"*
 
-Students will say yes. Then ask: *"How would you prove it? And. even if there's a pattern. could you predict someone's shoe size from their height?"*
+Students will say yes. Then ask: *"How would you prove it? And — even if there's a pattern — could you predict someone's shoe size from their height?"*
 
 This triggers the question: how do we describe a relationship between two numerical variables? The class is the data set. The investigation begins immediately.
 
@@ -146,7 +146,7 @@ When examining a scatter plot, describe:
 A **line of best fit** (regression line) is the line that minimises the total squared distance from all data points to the line. It can be used to:
 - Describe the general trend
 - Make predictions within the data range (interpolation)
-- Predict beyond the data range (extrapolation. with caution)
+- Predict beyond the data range (extrapolation — with caution)
 
 ### The Correlation Coefficient r
 
@@ -256,4 +256,4 @@ The data behind this headline: a study of 300 primary school children found a po
 
 ---
 
-> **The bigger idea:** Statistical relationships describe what happens *on average*, across populations, when many cases are aggregated. They do not describe what happens to *you*. The art of statistical literacy. which is not the same as statistical calculation. is knowing when a population pattern is relevant to a specific decision, and when it isn't.
+> **The bigger idea:** Statistical relationships describe what happens *on average*, across populations, when many cases are aggregated. They do not describe what happens to *you*. The art of statistical literacy — which is not the same as statistical calculation — is knowing when a population pattern is relevant to a specific decision, and when it isn't.

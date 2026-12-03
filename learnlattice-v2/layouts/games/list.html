@@ -3,6 +3,7 @@
 {{ $games := where .Site.RegularPages "Params.resource_types" "intersect" (slice "Interactive Game") }}
 
 {{ $screenshots := dict
+  "change-classifier-game" "change-classifier"
   "cell-explorer-game" "cell-explorer"
   "number-climber-game" "number-climber"
   "pattern-lab-game" "pattern-lab"
@@ -25,6 +26,7 @@
 
 {{ $subjectColors := dict
   "Mathematics" "#0D9488"
+  "Science" "#0284c7"
   "Biology" "#16a34a"
   "Chemistry" "#e11d48"
   "Physics" "#2563eb"
@@ -48,13 +50,14 @@
     {{ $subject := "" }}
     {{ with .Params.subjects }}{{ $subject = index . 0 }}{{ end }}
     {{ $slug := .File.ContentBaseName }}
+    {{ $gameTitle := .Title }}
     {{ $screenshotSlug := index $screenshots $slug }}
     {{ $color := index $subjectColors $subject | default "#0D9488" }}
 
     <a class="gcard" href="{{ .RelPermalink }}" style="--gc: {{ $color }}">
       <div class="gcard-screen">
         {{ with $screenshotSlug }}
-        <img class="gcard-screenshot" src="/img/games/{{ . }}.png" alt="{{ $.Title }} screenshot" loading="lazy">
+        <img class="gcard-screenshot" src="/img/games/{{ . }}.png" alt="Screenshot of the {{ $gameTitle }} game" loading="lazy">
         {{ end }}
         <div class="gcard-play-overlay">
           <div class="gcard-play-btn">
@@ -76,7 +79,8 @@
             {{ end }}
           </div>
           <div class="gcard-grades">
-            {{ range first 2 .Params.year_levels }}
+            {{ $grades := intersect (.Params.year_levels | default slice) (slice "Grade 6" "Grade 7" "Grade 8" "Grade 9" "Grade 10") }}
+            {{ range first 2 ($grades | default .Params.year_levels) }}
             <span>{{ . }}</span>
             {{ end }}
           </div>

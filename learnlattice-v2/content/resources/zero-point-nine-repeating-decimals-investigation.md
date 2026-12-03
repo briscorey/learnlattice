@@ -1,7 +1,7 @@
 ---
 title: "0.999... = 1? Prove It."
 date: 2025-10-21
-description: "Is 0.999... (zero point nine repeating forever) equal to 1, or just very close? This deceptively simple question opens into the deepest ideas in decimal representation. and four completely different proofs that all arrive at the same answer."
+description: "Is 0.999... (zero point nine repeating forever) equal to 1, or just very close? This deceptively simple question opens into the deepest ideas in decimal representation — and four completely different proofs that all arrive at the same answer."
 subjects:
   - "Mathematics"
 math_topic: Fractions
@@ -23,7 +23,7 @@ key-concepts:
   - "Logic"
 global-contexts:
   - "Scientific and Technical Innovation"
-statement_of_inquiry: "The logical structure of our number system determines which representations are equivalent. even when intuition disagrees."
+statement_of_inquiry: "The logical structure of our number system determines which representations are equivalent — even when intuition disagrees."
 formula: "1/3 = 0.333... → 3 × 0.333... = 0.999... = 1"
 
 btc_practices:
@@ -76,7 +76,7 @@ self_check:
   - I can argue that there is no number between 0.999... and 1
   - I explored other infinite decimals like 0.4999... = 0.5
 timeline: '0-3 min: 1/3 × 3 warm-up on whiteboards. | 3-10 min: Silent thinking.
-  is 0.999... equal to 1? Vote. | 10-20 min: The algebraic proof. work through together.
+  is 0.999... equal to 1? Vote. | 10-20 min: The algebraic proof — work through together.
   | 20-30 min: Groups try to find a flaw in the proof. | 30-40 min: The gap argument
  . what number is between them? | 40-50 min: What about 0.4999...? Does this equal
   0.5?'
@@ -99,7 +99,7 @@ misconceptions:
 - myth: The proof is a trick
   why: The algebra feels like it is hiding something
   truth: Every step is valid. Let x = 0.999... Then 10x = 9.999... Then 10x - x =
-    9. So 9x = 9 and x = 1. No trick. just logic.
+    9. So 9x = 9 and x = 1. No trick — just logic.
 - myth: Infinity is not real so the proof does not apply
   why: We cannot write infinitely many 9s
   truth: 0.999... is a precisely defined mathematical object. The ellipsis means the
@@ -130,9 +130,9 @@ $$0.999... = 1$$
 
 Ask: "True or false?"
 
-Expect a room divided. Most students will say "false. it's *almost* 1, but not quite." Some will say "it must be true but I can't explain why." Very few will be confident.
+Expect a room divided. Most students will say "false — it's *almost* 1, but not quite." Some will say "it must be true but I can't explain why." Very few will be confident.
 
-Tell them: "By the end of this investigation, you'll be able to prove this is true in four completely different ways. And more importantly, you'll understand *why* the answer surprises people. and what it tells us about how our number system works."
+Tell them: "By the end of this investigation, you'll be able to prove this is true in four completely different ways. And more importantly, you'll understand *why* the answer surprises people — and what it tells us about how our number system works."
 
 ---
 
@@ -151,7 +151,7 @@ Tell them: "By the end of this investigation, you'll be able to prove this is tr
   <span class="tm-phase-time">0–1 min</span>
   <div class="tm-phase-body">
     <div class="tm-phase-title">Launch</div>
-    <p>Write on the board: 0.999... = 1. Ask: "True or false?" Show of hands. count and write the split on the board. This becomes data you'll return to at the end.</p>
+    <p>Write on the board: 0.999... = 1. Ask: "True or false?" Show of hands — count and write the split on the board. This becomes data you'll return to at the end.</p>
   </div>
 </div>
 
@@ -166,8 +166,8 @@ Tell them: "By the end of this investigation, you'll be able to prove this is tr
 <div class="tm-phase">
   <span class="tm-phase-time">3–5 min</span>
   <div class="tm-phase-body">
-    <div class="tm-phase-title">Groups. first proof attempt</div>
-    <p>Random groups to whiteboards. "Can you prove your position?" Let them struggle. Most groups will hit a wall. their intuition says false, but they can't disprove it either. This productive frustration is essential. Do not rescue them.</p>
+    <div class="tm-phase-title">Groups — first proof attempt</div>
+    <p>Random groups to whiteboards. "Can you prove your position?" Let them struggle. Most groups will hit a wall — their intuition says false, but they can't disprove it either. This productive frustration is essential. Do not rescue them.</p>
   </div>
 </div>
 
@@ -181,7 +181,7 @@ Tell them: "By the end of this investigation, you'll be able to prove this is tr
 
 <div class="tm-callout tm-callout--listen">
   <strong>What you're listening for</strong>
-  <p>"There's always a gap". this is the key misconception to surface, not suppress. "If ⅓ is 0.333... then three thirds is 0.999...". they've found the fraction proof. "What number goes between 0.999... and 1?". this is the topological argument forming. Celebrate this question loudly.</p>
+  <p>"There's always a gap" — this is the key misconception to surface, not suppress. "If ⅓ is 0.333... then three thirds is 0.999...". they've found the fraction proof. "What number goes between 0.999... and 1?" — this is the topological argument forming. Celebrate this question loudly.</p>
 </div>
 
 <div class="tm-callout tm-callout--eal">
@@ -191,7 +191,7 @@ Tell them: "By the end of this investigation, you'll be able to prove this is tr
 
 <div class="tm-callout tm-callout--dontsay">
   <strong>Don't say this</strong>
-  <p>"It's true because mathematicians say so". authority is not proof. "You just have to accept it". understanding is the goal, not compliance. "It's obvious if you think about it". it is genuinely non-obvious and that's what makes it beautiful.</p>
+  <p>"It's true because mathematicians say so" — authority is not proof. "You just have to accept it" — understanding is the goal, not compliance. "It's obvious if you think about it" — it is genuinely non-obvious and that's what makes it beautiful.</p>
 </div>
 
     </div>
@@ -206,9 +206,9 @@ The question 0.999... = 1 is a perfect vehicle for deep decimal understanding be
 1. It forces students to confront what an infinite decimal *means*
 2. It requires reasoning about limits and convergence (implicitly, without calculus)
 3. It has multiple valid proof paths that illuminate different aspects of number
-4. It destroys a common misconception. that there are "gaps" between numbers in the real number system. that will otherwise persist into algebra and calculus
+4. It destroys a common misconception — that there are "gaps" between numbers in the real number system — that will otherwise persist into algebra and calculus
 
-The correct answer. that 0.999... equals 1 exactly, not approximately. is counterintuitive to almost everyone the first time they encounter it. That counterintuition is productive. It means something genuinely interesting is happening.
+The correct answer — that 0.999... equals 1 exactly, not approximately — is counterintuitive to almost everyone the first time they encounter it. That counterintuition is productive. It means something genuinely interesting is happening.
 
 ---
 
@@ -229,7 +229,7 @@ This is an infinite sum. It keeps going forever. The key question is: what value
 | 100 terms | 0.9999...9 (100 nines) |
 | ∞ terms | ? |
 
-Each partial sum gets closer to 1 but never (in finite terms) reaches it. The question is whether the *limit* of this process. what it approaches indefinitely. equals 1.
+Each partial sum gets closer to 1 but never (in finite terms) reaches it. The question is whether the *limit* of this process — what it approaches indefinitely — equals 1.
 
 The answer depends on what we mean by the "..." in 0.999.... and in our real number system, it means exactly 1.
 
@@ -417,4 +417,4 @@ Present all four proofs side by side. Ask: "Which proof convinced you the most? 
 
 ---
 
-> **The bigger idea:** 0.999... = 1 is not a curiosity. It is a window into the logical structure of the real numbers. the system that underlies all of calculus, analysis, and modern mathematics. The fact that the same number can have more than one decimal representation is a feature of how our number system is built, not a bug. A student who truly understands why 0.999... = 1 has a deeper understanding of what a number *is* than most people will ever develop.
+> **The bigger idea:** 0.999... = 1 is not a curiosity. It is a window into the logical structure of the real numbers — the system that underlies all of calculus, analysis, and modern mathematics. The fact that the same number can have more than one decimal representation is a feature of how our number system is built, not a bug. A student who truly understands why 0.999... = 1 has a deeper understanding of what a number *is* than most people will ever develop.

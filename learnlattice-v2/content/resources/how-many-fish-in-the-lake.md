@@ -23,7 +23,7 @@ tags:
 - Criterion D
 key_concept: Relationships
 global_context: Globalization and Sustainability
-statement_of_inquiry: Systematic sampling allows us to estimate quantities we cannot directly measure. a fundamental skill in science, ecology, and policy.
+statement_of_inquiry: Systematic sampling allows us to estimate quantities we cannot directly measure — a fundamental skill in science, ecology, and policy.
 formula: N ≈ (M × n) / m
 download_url: ''
 download_label: Investigation Pack PDF
@@ -105,13 +105,13 @@ seo_description: "Free MYP Mathematics investigation pack targeting Criterion B,
 
 ## The Hook
 
-Hold up a large bag of dried beans, beads, or small counters. approximately 400–600, but the students don't know the number. Do not count them.
+Hold up a large bag of dried beans, beads, or small counters — approximately 400–600, but the students don't know the number. Do not count them.
 
-Ask: *How would you estimate how many are in this bag. without counting every one?*
+Ask: *How would you estimate how many are in this bag — without counting every one?*
 
 Students will suggest: weigh a handful and scale up, count a cup and multiply, use volume. These are all sampling methods. Acknowledge them.
 
-Then ask: *What if the objects could move around and mix up between your samples. like fish in a lake? Does that change what method works best?*
+Then ask: *What if the objects could move around and mix up between your samples — like fish in a lake? Does that change what method works best?*
 
 This is the constraint that makes capture-recapture necessary.
 
@@ -176,7 +176,7 @@ The capture-recapture method makes several assumptions that may be violated:
 
 1. **Non-random mixing:** Marked animals might cluster together, or avoid the areas where sampling occurs.
 2. **Population changes:** Animals might be born, die, or migrate between samples.
-3. **Marking effects:** Being marked might make an animal more visible to predators (or less visible. e.g., white tags on brown birds).
+3. **Marking effects:** Being marked might make an animal more visible to predators (or less visible — e.g., white tags on brown birds).
 4. **Sample size:** A small second sample introduces more uncertainty.
 
 For each source of error:
@@ -223,11 +223,11 @@ You are an ecologist hired to estimate the population of a species in a national
 
 ## Teaching Notes
 
-**On the simulation:** The physical simulation with beans is essential. Do not skip it. Students who see their three estimates hovering around the actual count. without ever counting directly. find it genuinely astonishing. That astonishment is the hook for the entire topic of sampling.
+**On the simulation:** The physical simulation with beans is essential. Do not skip it. Students who see their three estimates hovering around the actual count — without ever counting directly — find it genuinely astonishing. That astonishment is the hook for the entire topic of sampling.
 
 **On Part B:** The discussion of error sources is explicitly about the gap between mathematical models and real-world application. This is where ecology and mathematics genuinely intersect. Encourage students to think like scientists, not just mathematicians.
 
-**On Part D:** This is an excellent Criterion D task precisely because it requires students to think about uncertainty, design, and communication. not just calculate. The best responses will acknowledge that the estimate has a range, not a single value.
+**On Part D:** This is an excellent Criterion D task precisely because it requires students to think about uncertainty, design, and communication — not just calculate. The best responses will acknowledge that the estimate has a range, not a single value.
 
 ---
 
@@ -241,4 +241,4 @@ You are an ecologist hired to estimate the population of a species in a national
 
 ---
 
-> **The bigger idea:** The capture-recapture method is a microcosm of how mathematics serves science. An unmeasurable quantity (total population) is made measurable through the logic of proportional reasoning. The method is not perfect. it depends on assumptions that may not hold. But imperfect knowledge, systematically obtained, is vastly better than no knowledge at all. This is how environmental policy is made.
+> **The bigger idea:** The capture-recapture method is a microcosm of how mathematics serves science. An unmeasurable quantity (total population) is made measurable through the logic of proportional reasoning. The method is not perfect — it depends on assumptions that may not hold. But imperfect knowledge, systematically obtained, is vastly better than no knowledge at all. This is how environmental policy is made.

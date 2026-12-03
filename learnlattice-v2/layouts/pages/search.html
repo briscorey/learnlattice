@@ -4,7 +4,7 @@
   <div class="pf-hero-inner">
     <div class="pf-hero-kicker">Search & Filter</div>
     <h1>Find the right resource in seconds</h1>
-    <p>Combine filters across subject, grade, criterion, and type. or just start typing.</p>
+    <p>Combine filters across subject, grade, criterion and type, or just start typing.</p>
   </div>
 </section>
 
@@ -30,10 +30,6 @@
           <h3>Type</h3>
           <div id="pf-filter-type"></div>
         </div>
-        <div class="pf-filter-group">
-          <h3>Key Concept</h3>
-          <div id="pf-filter-concept"></div>
-        </div>
         <button class="pf-clear-btn" id="pfClear" style="display:none">Clear all filters</button>
       </aside>
 
@@ -53,148 +49,99 @@
   </div>
 </section>
 
-<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
 <script>
-document.addEventListener('DOMContentLoaded', async function() {
-  const pagefind = await import('/pagefind/pagefind.js');
-  await pagefind.options({ excerptLength: 0 });
+document.addEventListener('DOMContentLoaded', function () {
+  var input = document.getElementById('pfInput');
+  var resultsEl = document.getElementById('pfResults');
+  var statusEl = document.getElementById('pfStatus');
+  var clearBtn = document.getElementById('pfClear');
+  var mobileToggle = document.getElementById('pfMobileToggle');
+  var filtersEl = document.getElementById('pfFilters');
+  var PAGE = 30, shown = PAGE, items = [], active = {}, timer;
 
-  const input = document.getElementById('pfInput');
-  const resultsEl = document.getElementById('pfResults');
-  const statusEl = document.getElementById('pfStatus');
-  const clearBtn = document.getElementById('pfClear');
-  const mobileToggle = document.getElementById('pfMobileToggle');
-  const filtersEl = document.getElementById('pfFilters');
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  var facets = {
+    subject:   function (it) { return it.subjects || []; },
+    grade:     function (it) { return (it.year_levels || []).filter(function (g) { return /^Grade \d+$/.test(g); }); },
+    criterion: function (it) { return (it.tags || []).filter(function (t) { return /^Criterion [A-D]$/.test(t); }); },
+    type:      function (it) { return (it.resource_types && it.resource_types.length) ? it.resource_types : (it.url.indexOf('/blog/') === 0 ? ['Blog Post'] : []); }
+  };
+  var colours = { mathematics:'teal', biology:'sky', physics:'sky', chemistry:'rose', 'earth science':'amber', 'space science':'amber', ecology:'teal', science:'sky' };
 
-  let activeFilters = {};
-  let debounceTimer;
-
-  // Build filter checkboxes from pagefind's filter data
-  const filters = await pagefind.filters();
-
-  const filterConfig = [
-    { key: 'subject', el: 'pf-filter-subject' },
-    { key: 'grade', el: 'pf-filter-grade' },
-    { key: 'criterion', el: 'pf-filter-criterion' },
-    { key: 'type', el: 'pf-filter-type' },
-    { key: 'concept', el: 'pf-filter-concept' }
-  ];
-
-  filterConfig.forEach(({ key, el }) => {
-    const container = document.getElementById(el);
-    const values = filters[key] || {};
-    const sorted = Object.entries(values).sort((a, b) => a[0].localeCompare(b[0]));
-
-    if (!sorted.length) {
-      container.innerHTML = '<span style="font-size:.78rem;color:var(--ink-muted)">None available</span>';
-      return;
-    }
-
-    sorted.forEach(([value, count]) => {
-      const label = document.createElement('label');
-      const cb = document.createElement('input');
-      cb.type = 'checkbox';
-      cb.dataset.filterKey = key;
-      cb.dataset.filterValue = value;
-      cb.addEventListener('change', () => {
-        updateActiveFilters();
-        runSearch();
+  function buildFilters() {
+    Object.keys(facets).forEach(function (key) {
+      var box = document.getElementById('pf-filter-' + key); if (!box) return;
+      var counts = {};
+      items.forEach(function (it) { facets[key](it).forEach(function (v) { counts[v] = (counts[v] || 0) + 1; }); });
+      var vals = Object.keys(counts).sort(function (a, b) { return a.localeCompare(b, undefined, {numeric:true}); });
+      if (!vals.length) { box.closest('.pf-filter-group').style.display = 'none'; return; }
+      vals.forEach(function (v) {
+        var label = document.createElement('label');
+        var cb = document.createElement('input'); cb.type = 'checkbox'; cb.dataset.filterKey = key; cb.dataset.filterValue = v;
+        cb.addEventListener('change', function () { readFilters(); shown = PAGE; run(); });
+        var span = document.createElement('span'); span.textContent = v;
+        var count = document.createElement('span'); count.className = 'pf-filter-count'; count.textContent = counts[v];
+        label.append(cb, span, count); box.appendChild(label);
       });
-      const span = document.createElement('span');
-      span.textContent = value;
-      const countSpan = document.createElement('span');
-      countSpan.className = 'pf-filter-count';
-      countSpan.textContent = count;
-      label.append(cb, span, countSpan);
-      container.appendChild(label);
     });
-  });
-
-  function updateActiveFilters() {
-    activeFilters = {};
-    document.querySelectorAll('.pf-filter-group input:checked').forEach(cb => {
-      const key = cb.dataset.filterKey;
-      if (!activeFilters[key]) activeFilters[key] = {};
-      activeFilters[key][cb.dataset.filterValue] = true;
-    });
-    const hasFilters = Object.keys(activeFilters).length > 0;
-    clearBtn.style.display = hasFilters ? '' : 'none';
   }
-
-  clearBtn.addEventListener('click', () => {
-    document.querySelectorAll('.pf-filter-group input:checked').forEach(cb => cb.checked = false);
-    activeFilters = {};
-    clearBtn.style.display = 'none';
-    runSearch();
+  function readFilters() {
+    active = {};
+    document.querySelectorAll('.pf-filter-group input:checked').forEach(function (cb) {
+      (active[cb.dataset.filterKey] = active[cb.dataset.filterKey] || []).push(cb.dataset.filterValue);
+    });
+    clearBtn.style.display = Object.keys(active).length ? '' : 'none';
+  }
+  function score(it, words) {
+    if (!words.length) return 1;
+    var title = (it.title || '').toLowerCase(), rest = [(it.subjects || []).join(' '), (it.tags || []).join(' '), (it.year_levels || []).join(' '), (it.resource_types || []).join(' '), it.description || ''].join(' ').toLowerCase(), s = 0;
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (title.indexOf(w) > -1) s += 10; else if (rest.indexOf(w) > -1) s += 3; else return 0;
+    }
+    return s;
+  }
+  function run() {
+    var words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var hits = items.map(function (it) {
+      for (var k in active) { var vals = facets[k](it); if (!active[k].some(function (v) { return vals.indexOf(v) > -1; })) return null; }
+      var s = score(it, words); return s ? { it: it, s: s } : null;
+    }).filter(Boolean);
+    if (words.length) hits.sort(function (a, b) { return b.s - a.s; });
+    var total = hits.length;
+    statusEl.textContent = total ? total + ' resource' + (total === 1 ? '' : 's') + ' found' : 'No resources match your filters';
+    if (!total) { resultsEl.innerHTML = '<div class="pf-empty">No resources match. Try removing a filter or changing your search.</div>'; return; }
+    resultsEl.innerHTML = hits.slice(0, shown).map(function (h) {
+      var it = h.it, subject = (it.subjects || [])[0] || '', type = facets.type(it)[0] || '', grades = facets.grade(it).slice(0, 2).join(', ');
+      var tone = colours[subject.toLowerCase()] || 'teal';
+      return '<a href="' + esc(it.url) + '" class="pf-result-card pf-tone-' + tone + '">' +
+        (subject ? '<span class="pf-result-subject">' + esc(subject) + '</span>' : '') +
+        '<h3>' + esc(it.title) + '</h3>' +
+        (it.description ? '<p>' + esc(it.description) + '</p>' : '') +
+        '<div class="pf-result-tags">' + (type ? '<span class="pf-result-tag">' + esc(type) + '</span>' : '') + (grades ? '<span class="pf-result-tag">' + esc(grades) + '</span>' : '') + '</div></a>';
+    }).join('');
+    if (total > shown) {
+      var more = document.createElement('button'); more.className = 'pf-clear-btn pf-more-btn'; more.type = 'button';
+      more.textContent = 'Show more (' + (total - shown) + ' left)';
+      more.addEventListener('click', function () { shown += PAGE; run(); });
+      resultsEl.appendChild(more);
+    }
+  }
+  clearBtn.addEventListener('click', function () {
+    document.querySelectorAll('.pf-filter-group input:checked').forEach(function (cb) { cb.checked = false; });
+    readFilters(); shown = PAGE; run();
   });
-
-  mobileToggle.addEventListener('click', () => {
+  mobileToggle.addEventListener('click', function () {
     filtersEl.classList.toggle('open');
     mobileToggle.textContent = filtersEl.classList.contains('open') ? 'Apply filters' : 'Filters';
   });
+  input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { shown = PAGE; run(); }, 120); });
 
-  async function runSearch() {
-    const query = input.value.trim();
-    const hasFilters = Object.keys(activeFilters).length > 0;
-
-    if (!query && !hasFilters) {
-      // Show all resources by searching with a wildcard-like approach
-      const results = await pagefind.search('', { filters: {} });
-      renderResults(results);
-      return;
-    }
-
-    const filterObj = {};
-    Object.entries(activeFilters).forEach(([key, values]) => {
-      filterObj[key] = Object.keys(values);
-    });
-
-    const results = await pagefind.search(query || null, { filters: filterObj });
-    renderResults(results);
-  }
-
-  async function renderResults(searchResult) {
-    const total = searchResult.results.length;
-    statusEl.textContent = total === 0 ? 'No resources match your filters' : total + ' resource' + (total === 1 ? '' : 's') + ' found';
-
-    if (total === 0) {
-      resultsEl.innerHTML = '<div class="pf-empty">No resources match. Try removing a filter or changing your search.</div>';
-      return;
-    }
-
-    // Load first 24 results
-    const loaded = await Promise.all(searchResult.results.slice(0, 24).map(r => r.data()));
-
-    resultsEl.innerHTML = loaded.map(item => {
-      const meta = item.meta || {};
-      const filters = item.filters || {};
-      const subject = meta.subject || (filters.subject && filters.subject[0]) || '';
-      const type = filters.type ? filters.type[0] : '';
-      const grades = (filters.grade || []).slice(0, 2).join(', ');
-
-      return '<a href="' + item.url + '" class="pf-result-card">' +
-        (subject ? '<span class="pf-result-subject">' + subject + '</span>' : '') +
-        '<h3>' + (meta.title || item.url) + '</h3>' +
-        (meta.description ? '<p>' + meta.description + '</p>' : '') +
-        '<div class="pf-result-tags">' +
-          (type ? '<span class="pf-result-tag">' + type + '</span>' : '') +
-          (grades ? '<span class="pf-result-tag">' + grades + '</span>' : '') +
-        '</div>' +
-      '</a>';
-    }).join('');
-
-    if (total > 24) {
-      resultsEl.innerHTML += '<div class="pf-empty">Showing 24 of ' + total + ' results. Narrow your filters to see more.</div>';
-    }
-  }
-
-  input.addEventListener('input', () => {
-    clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(runSearch, 150);
-  });
-
-  // Initial load. show all resources
-  runSearch();
+  var q = new URLSearchParams(location.search).get('q'); if (q) input.value = q;
+  statusEl.textContent = 'Loading resources…';
+  fetch('/index.json').then(function (r) { return r.json(); }).then(function (data) {
+    items = data; buildFilters(); run();
+  }).catch(function () { statusEl.textContent = 'Search could not load. Please refresh the page.'; });
 });
 </script>
 

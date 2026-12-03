@@ -149,7 +149,7 @@ function showNext() {
   if (revealed > 0) dots[revealed-1].classList.remove('current');
   revealed++;
   if (revealed >= steps.length) {
-    document.getElementById('nextBtn').textContent = '✓ Complete. try another problem';
+    document.getElementById('nextBtn').textContent = '✓ Complete — try another problem';
     document.getElementById('nextBtn').className = 'btn-next complete';
     document.getElementById('nextBtn').onclick = function() {
       loadProblem((current + 1) % problems.length);

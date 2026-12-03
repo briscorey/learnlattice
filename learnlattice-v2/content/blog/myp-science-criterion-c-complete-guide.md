@@ -1,7 +1,7 @@
 ---
 title: "MYP Sciences Criterion C: The Complete Teacher's Guide to Processing and Evaluating"
 date: 2026-03-03
-description: "A comprehensive guide to MYP Science Criterion C. teaching students to process data, interpret results, evaluate experimental validity, and draw evidence-based conclusions. Includes annotated exemplars showing what each level looks like."
+description: "A comprehensive guide to MYP Science Criterion C — teaching students to process data, interpret results, evaluate experimental validity, and draw evidence-based conclusions. Includes annotated exemplars showing what each level looks like."
 seo_title: "MYP Science Criterion C Guide | Processing & Evaluating |..."
 seo_description: "Complete free guide to MYP Sciences Criterion C. Teach data processing, graph interpretation, and experimental evaluation with annotated exemplars and free resources."
 pillar: "Craft"
@@ -16,11 +16,11 @@ tags:
 
 ## What MYP Sciences Criterion C Assesses
 
-Criterion C. Processing and Evaluating. is where scientific investigation produces meaning from data. Students collect raw data (from Criterion B's designed method), process it into forms that reveal patterns, interpret what those patterns mean scientifically, evaluate the reliability and validity of their method, and suggest improvements.
+Criterion C. Processing and Evaluating — is where scientific investigation produces meaning from data. Students collect raw data (from Criterion B's designed method), process it into forms that reveal patterns, interpret what those patterns mean scientifically, evaluate the reliability and validity of their method, and suggest improvements.
 
 The strands are: presenting collected and transformed data, interpreting data and explaining results using scientific reasoning, evaluating the validity of a hypothesis based on the outcome, evaluating the validity of the method based on the outcome, and explaining improvements or extensions to the method.
 
-This criterion bridges the experimental design of Criterion B and the real-world reflection of Criterion D. It is where students learn that data does not speak for itself. it must be processed, represented, interpreted, and critically evaluated.
+This criterion bridges the experimental design of Criterion B and the real-world reflection of Criterion D. It is where students learn that data does not speak for itself — it must be processed, represented, interpreted, and critically evaluated.
 
 ## The Achievement Levels in Plain Language
 

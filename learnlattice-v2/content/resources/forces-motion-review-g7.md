@@ -56,7 +56,7 @@ This review uses 6 different question types: multiple choice, true/false, orderi
 
 This review supports **Criterion A (Knowing and Understanding)** by testing recall, comprehension, and application of physics concepts. Every wrong answer provides a targeted hint addressing the likely misconception, followed by a full explanation.
 
-**Key Concept:** Relationships. force, mass, and motion are interconnected, and understanding these relationships explains how machines work and how objects behave.
+**Key Concept:** Relationships — force, mass, and motion are interconnected, and understanding these relationships explains how machines work and how objects behave.
 
 ### Estimated Time
 

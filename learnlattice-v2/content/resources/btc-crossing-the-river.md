@@ -8,6 +8,8 @@ math_topic: "Number Sense"
 year_levels:
   - "Grade 6"
   - "Grade 7"
+  - "MYP Year 1"
+  - "MYP Year 2"
 resource_types:
   - "Investigation Pack"
 tags:
@@ -127,7 +129,7 @@ Start small and record your results:
 
 ## Why This Is a Thinking Task
 
-This task follows Peter Liljedahl's principles for Building Thinking Classrooms: it is a **non-curricular thinking task** that creates genuine mathematical thinking from the first minute. There is no procedure to follow. students must reason logically, test strategies, and recognise patterns.
+This task follows Peter Liljedahl's principles for Building Thinking Classrooms: it is a **non-curricular thinking task** that creates genuine mathematical thinking from the first minute. There is no procedure to follow — students must reason logically, test strategies, and recognise patterns.
 
 Use this as a **lesson opener** with random groups at vertical whiteboards. Give the problem verbally. Do not write it down. Let students struggle productively for 5-10 minutes before any hints.
 
@@ -139,6 +141,6 @@ Use this as a **lesson opener** with random groups at vertical whiteboards. Give
 
 **MYP Criterion B Connection:** Students investigate patterns in the number of crossings, describe a general rule, and justify why it works. The extension to n adults creates an opportunity for algebraic generalisation.
 
-**MYP Criterion C Connection:** Students must communicate their strategy clearly. the logical sequence of crossings must be unambiguous enough for another group to verify.
+**MYP Criterion C Connection:** Students must communicate their strategy clearly — the logical sequence of crossings must be unambiguous enough for another group to verify.
 
 **EAL Scaffold:** Provide a visual diagram of the river, boat, and characters. Demonstrate the first crossing. The mathematical reasoning is accessible regardless of English proficiency.

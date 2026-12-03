@@ -99,7 +99,7 @@
               <div class="nav-mega-text">
                 <span class="nav-mega-title">{{ .title }}</span>
                 {{ with .description }}
-                <span class="nav-mega-desc">{{ . }}</span>
+                <span class="nav-mega-desc">{{ partialCached "nav-desc.html" . . }}</span>
                 {{ end }}
               </div>
             </a>
@@ -111,7 +111,7 @@
           {{ range $items }}
           <a class="nav-dropdown-item" href="{{ .url }}" tabindex="-1">
             <span class="nav-dropdown-title">{{ .title }}</span>
-            {{ with .description }}<span class="nav-dropdown-copy">{{ . }}</span>{{ end }}
+            {{ with .description }}<span class="nav-dropdown-copy">{{ partialCached "nav-desc.html" . . }}</span>{{ end }}
           </a>
           {{ end }}
           {{ end }}

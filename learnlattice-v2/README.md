@@ -115,7 +115,6 @@ The resource editor should use:
 ```
 learnlattice/
 ├── hugo.toml              # Site configuration
-├── assets/css/main.css    # All styles
 ├── content/
 │   ├── resources/         # Your resource posts go here
 │   └── pages/             # Static pages (About, etc.)
@@ -125,6 +124,8 @@ learnlattice/
 │   └── partials/          # Reusable components
 ├── static/
 │   ├── admin/             # Decap CMS UI shell (auth gateway not included)
+│   ├── css/               # main.css, refresh.css (colour layer), fonts.css
+│   ├── fonts/             # Self-hosted Outfit, DM Serif Display, JetBrains Mono
 │   └── uploads/           # Uploaded files (PDFs, images)
 └── archetypes/            # Templates for new content
 ```

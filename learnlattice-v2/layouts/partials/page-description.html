@@ -1,0 +1,21 @@
+{{- /* Returns the best meta description for any page.
+       Order: seo_description → description → a generated sentence for list/term pages → site description. */ -}}
+{{- $d := "" -}}
+{{- with .Params.seo_description }}{{ $d = . }}{{ else }}{{ with .Description }}{{ $d = . }}{{ end }}{{ end -}}
+{{- if and (not $d) (not .IsHome) .IsNode -}}
+  {{- $n := len .RegularPages -}}
+  {{- if eq $n 0 }}{{ $n = len .Pages }}{{ end -}}
+  {{- $noun := cond (eq $n 1) "resource" "resources" -}}
+  {{- if and (eq .Kind "term") (eq .Data.Plural "key-concepts") -}}
+    {{- $d = printf "%d free MYP %s built around the key concept of %s, with inquiry-based investigations and tasks for Grades 6–9 Mathematics and Science." $n $noun (lower .Title) -}}
+  {{- else if eq .Kind "term" -}}
+    {{- $d = printf "%d free MYP %s tagged %s: inquiry-based investigations, games and tasks for Grades 6–9, criterion-mapped and EAL-scaffolded." $n $noun .Title -}}
+  {{- else if eq .Kind "taxonomy" -}}
+    {{- $d = printf "Browse LearnLattice by %s. Free MYP Mathematics and Science resources for Grades 6–9, organised the way teachers plan." (lower .Title) -}}
+  {{- else if gt $n 0 -}}
+    {{- $d = printf "%s: %d free MYP %s for Grades 6–9 on LearnLattice. Inquiry-based, criterion-mapped and classroom-tested." .Title $n $noun -}}
+  {{- else -}}
+    {{- $d = printf "%s on LearnLattice: free MYP Mathematics and Science resources for Grades 6–9." .Title -}}
+  {{- end -}}
+{{- end -}}
+{{- $d | default site.Params.description -}}

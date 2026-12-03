@@ -127,7 +127,7 @@ Give students three minutes to discuss before any instruction. Collect hypothese
 A **terminating decimal** has a finite number of digits: 0.25, 0.5, 0.125.
 A **repeating decimal** has a block of digits that repeats forever: 0.333..., 0.142857142857...
 
-Every fraction (rational number) is either one or the other. never random, never "irregular."
+Every fraction (rational number) is either one or the other — never random, never "irregular."
 
 ### Why Decimals Work the Way They Do
 
@@ -160,7 +160,7 @@ So: a fraction in lowest terms terminates if and only if the denominator has **o
 
 A repeating decimal exists because the long division never reaches a remainder of 0. it cycles through remainders that it has seen before. The length of the repeating block is at most (denominator − 1) digits long.
 
-1/7 has a repeating block of 6 digits (142857). This is not a coincidence. it is related to the order of 10 modulo 7, a concept from number theory.
+1/7 has a repeating block of 6 digits (142857). This is not a coincidence — it is related to the order of 10 modulo 7, a concept from number theory.
 
 ---
 
@@ -206,7 +206,7 @@ For each of the following terminating decimals, write them as a fraction in lowe
 4. 0.0625
 5. 2.48
 
-Now for repeating decimals. using the algebraic method:
+Now for repeating decimals — using the algebraic method:
 Let x = 0.333...
 Then 10x = 3.333...
 Subtract: 9x = 3, so x = 1/3.
@@ -214,7 +214,7 @@ Subtract: 9x = 3, so x = 1/3.
 Use this method to convert:
 6. 0.666...
 7. 0.090909...
-8. 0.142857142857... *(this one is harder. the block is 6 digits)*
+8. 0.142857142857... *(this one is harder — the block is 6 digits)*
 
 ### Part D. The 1/7 Pattern (Extension)
 
@@ -229,7 +229,7 @@ Notice something interesting about this repeating block: 142857.
 - 142857 × 5 = 714285
 - 142857 × 6 = 857142
 
-**What do you notice?** These are all cyclic permutations of the same six digits. This is not a coincidence. it is a consequence of the structure of division by 7.
+**What do you notice?** These are all cyclic permutations of the same six digits. This is not a coincidence — it is a consequence of the structure of division by 7.
 
 Investigate: Does 1/13 show a similar property? What about 1/17?
 
@@ -249,11 +249,11 @@ Investigate: Does 1/13 show a similar property? What about 1/17?
 
 ## Teaching Notes
 
-**On the hook:** The table of conversions at the start is more effective than a question. Students look at it and something nags at them. the pattern is almost visible. The investigation is the process of making it fully visible.
+**On the hook:** The table of conversions at the start is more effective than a question. Students look at it and something nags at them — the pattern is almost visible. The investigation is the process of making it fully visible.
 
 **On prime factorisation:** This investigation is an excellent application of prime factorisation skills. If students haven't yet studied this, the investigation can be used to motivate it. "to answer this question, we need to be able to break any number into its prime components."
 
-**On Part D:** The cyclic permutation property of 142857 is genuinely beautiful and surprising. It comes from 7 being a prime with a particular relationship to 10. Not all primes show this property, but several do. and they are called "full reptend primes."
+**On Part D:** The cyclic permutation property of 142857 is genuinely beautiful and surprising. It comes from 7 being a prime with a particular relationship to 10. Not all primes show this property, but several do — and they are called "full reptend primes."
 
 ---
 
@@ -267,4 +267,4 @@ Investigate: Does 1/13 show a similar property? What about 1/17?
 
 ---
 
-> **The bigger idea:** The fact that a number terminates or repeats depends on whether its denominator's prime factors divide evenly into 10. Our base-10 number system is built on 2 × 5. Any fraction whose denominator uses only those prime factors can be expressed exactly. Everything else becomes an infinite, repeating pattern. The decimal system is not neutral. it has a built-in preference for certain numbers.
+> **The bigger idea:** The fact that a number terminates or repeats depends on whether its denominator's prime factors divide evenly into 10. Our base-10 number system is built on 2 × 5. Any fraction whose denominator uses only those prime factors can be expressed exactly. Everything else becomes an infinite, repeating pattern. The decimal system is not neutral — it has a built-in preference for certain numbers.

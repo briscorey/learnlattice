@@ -6,7 +6,6 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
-  X-XSS-Protection: 1; mode=block
   X-Robots-Tag: index, follow, max-snippet:-1, max-image-preview:large
 
 /css/*
@@ -43,5 +42,3 @@
 /handouts/*
   Cache-Control: public, max-age=604800
 
-/pagefind/*
-  Cache-Control: public, max-age=86400

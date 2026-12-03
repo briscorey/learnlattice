@@ -1,0 +1,16 @@
+{{- /* Replaces {games}, {science}, {maths}, {grade-6}…{grade-9} tokens in a menu description with live counts.
+       Call: {{ partial "nav-desc.html" .description }} */ -}}
+{{- $res := where site.RegularPages "Section" "resources" -}}
+{{- $games := len (where $res "Params.resource_types" "intersect" (slice "Interactive Game")) -}}
+{{- $sci := len (where $res "Params.subjects" "intersect" (slice "Science" "Biology" "Chemistry" "Physics" "Earth Science" "Space Science" "Ecology")) -}}
+{{- $maths := len (where $res "Params.subjects" "intersect" (slice "Mathematics")) -}}
+{{- $out := . -}}
+{{- $out = replace $out "{games}" (string $games) -}}
+{{- $out = replace $out "{science}" (string $sci) -}}
+{{- $out = replace $out "{maths}" (string $maths) -}}
+{{- range slice 6 7 8 9 -}}
+  {{- $g := printf "Grade %d" . -}}
+  {{- $n := len (where $res "Params.year_levels" "intersect" (slice $g)) -}}
+  {{- $out = replace $out (printf "{grade-%d}" .) (string $n) -}}
+{{- end -}}
+{{- $out -}}

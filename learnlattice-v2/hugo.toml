@@ -17,7 +17,7 @@ summaryLength = 30
       title = "All Mathematics"
       icon = "📚"
       url = "/subjects/mathematics/"
-      description = "Browse all MYP mathematics investigations by topic."
+      description = "Browse all {maths} MYP mathematics investigations by topic."
     [[params.nav_dropdowns.items]]
       title = "Number Sense"
       icon = "🔢"
@@ -50,7 +50,7 @@ summaryLength = 30
       title = "All Sciences"
       icon = "🔬"
       url = "/subjects/science/"
-      description = "Browse all 120+ science investigations."
+      description = "Browse all {science} science investigations."
     [[params.nav_dropdowns.items]]
       title = "Biology"
       icon = "🧬"
@@ -91,26 +91,26 @@ summaryLength = 30
     [[params.nav_dropdowns.items]]
       title = "Grade 6"
       url = "/year-levels/grade-6/"
-      description = "42 resources · Number sense, ecosystems, Earth systems."
+      description = "{grade-6} resources · Number sense, ecosystems, Earth systems."
     [[params.nav_dropdowns.items]]
       title = "Grade 7"
       url = "/year-levels/grade-7/"
-      description = "50 resources · Ratios, ecology, forces, tectonics."
+      description = "{grade-7} resources · Ratios, ecology, forces, tectonics."
     [[params.nav_dropdowns.items]]
       title = "Grade 8"
       url = "/year-levels/grade-8/"
-      description = "56 resources · Algebra, cells, energy, circuits."
+      description = "{grade-8} resources · Algebra, cells, energy, circuits."
     [[params.nav_dropdowns.items]]
       title = "Grade 9"
       url = "/year-levels/grade-9/"
-      description = "42 resources · Statistics, chemistry, waves, space."
+      description = "{grade-9} resources · Statistics, chemistry, waves, space."
 
   [[params.nav_dropdowns]]
     key = "games"
     [[params.nav_dropdowns.items]]
       title = "All Games"
       url = "/games/"
-      description = "Browse all 16 interactive games."
+      description = "Browse all {games} interactive games."
     [[params.nav_dropdowns.items]]
       title = "Equation Quest"
       icon = "⚡"
@@ -175,13 +175,13 @@ summaryLength = 30
     hero_panel_title = "Find what you need"
     hero_panel_copy = "Every resource here has been taught, revised, and taught again. Browse by MYP subject, grade level, or resource type."
     myp_math_title = "MYP Mathematics"
-    myp_math_subtitle = "Seven topic branches from number sense to statistics . all built around genuine mathematical thinking, not procedure-following."
+    myp_math_subtitle = "Six topic branches from number sense to statistics, all built around genuine mathematical thinking, not procedure-following."
     myp_science_title = "MYP Sciences"
-    myp_science_subtitle = "Five disciplines, each with resources designed around evidence, argumentation, and the habits of mind of working scientists."
+    myp_science_subtitle = "Six disciplines, each with resources designed around evidence, argumentation, and the habits of mind of working scientists."
     programs_title = "Organised for how teachers actually plan"
     programs_subtitle = "By subject for lesson planning. By grade for curriculum coverage. By type when you know exactly what you need."
     grades_title = "Grade Collections"
-    grades_subtitle = "Complete by-grade libraries from Grade 6 to Grade 9 . every resource mapped to the year level where it lands best."
+    grades_subtitle = "Complete by-grade libraries from Grade 6 to Grade 9, every resource mapped to the year level where it lands best."
     browse_title = "Browse by format"
     browse_subtitle = "Already know what kind of resource you need? Go straight to it."
     latest_title = "Recently Added"
@@ -300,7 +300,7 @@ summaryLength = 30
     color = "teal"
     icon = "📐"
     url = "/subjects/mathematics/"
-    audience = "5 topic branches · MYP Grades 6-9"
+    audience = "6 topic branches · MYP Grades 6-9"
 
   [[params.featured_subjects]]
     title = "Science"

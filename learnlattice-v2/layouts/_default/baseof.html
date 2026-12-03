@@ -7,7 +7,7 @@
   {{/* ── SEO-optimized title: prefer seo_title → auto-generated fallback ── */}}
   <title>{{ if .IsHome }}{{ .Site.Title }} | Free MYP Mathematics & Science Investigations{{ else }}{{ with .Params.seo_title }}{{ . }}{{ else }}{{ $t := .Title }}{{ $suffix := .Site.Title }}{{ if eq .Section "resources" }}{{ with index (.Params.subjects | default slice) 0 }}{{ $suffix = printf "MYP %s %s | LearnLattice" . (index ($.Params.resource_types | default (slice "Resource")) 0) }}{{ end }}{{ else if eq .Section "blog" }}{{ $suffix = "MYP Teaching Blog | LearnLattice" }}{{ else if eq .Section "assessment" }}{{ $suffix = "MYP Assessment Guide | LearnLattice" }}{{ else }}{{ $suffix = "LearnLattice" }}{{ end }}{{ printf "%s | %s" $t $suffix }}{{ end }}{{ end }}</title>
   {{/* ── Meta description: prefer seo_description → description → auto-generated ── */}}
-  <meta name="description" content="{{ with .Params.seo_description }}{{ . | truncate 160 }}{{ else }}{{ with .Description }}{{ . | truncate 155 }}{{ else }}{{ if eq .Section "resources" }}Free MYP {{ with index (.Params.subjects | default slice) 0 }}{{ . }}{{ end }} {{ with index (.Params.resource_types | default (slice "resource")) 0 }}{{ . | lower }}{{ end }} for {{ delimit (.Params.year_levels | default (slice "middle school")) ", " }}. Inquiry-based, classroom-ready, with teacher moves and EAL scaffolds.{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}{{ end }}">
+  <meta name="description" content="{{ if and (eq .Section "resources") (not .Params.seo_description) (not .Description) (not .IsNode) }}Free MYP {{ with index (.Params.subjects | default slice) 0 }}{{ . }}{{ end }} {{ with index (.Params.resource_types | default (slice "resource")) 0 }}{{ . | lower }}{{ end }} for {{ delimit (.Params.year_levels | default (slice "middle school")) ", " }}. Inquiry-based, classroom-ready, with teacher moves and EAL scaffolds.{{ else }}{{ partial "page-description.html" . | truncate 160 }}{{ end }}">
   {{/* ── noindex tag/taxonomy list pages to focus crawl budget ── */}}
   {{ if and .IsNode (in (slice "tag" "resource_type") .Data.Singular) }}<meta name="robots" content="noindex, follow">{{ else }}<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">{{ end }}
   <meta name="theme-color" content="#0D9488">
@@ -20,15 +20,13 @@
   <link rel="alternate" type="application/rss+xml" title="LearnLattice | MYP Investigations" href="/index.xml">
   {{ partial "seo.html" . }}
   {{/* Preconnect to external origins */}}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   {{/* Critical CSS inline for instant first paint (~1KB) */}}
   {{ partial "critical-css.html" . }}
-  {{/* Main CSS loaded non-blocking. won't delay first paint */}}
-  {{/* Non-blocking font loading. reduced weights */}}
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap"></noscript>
+  {{/* Self-hosted fonts: no Google Fonts request, so they load reliably in mainland China */}}
+  <link rel="preload" href="/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css?v=20261203">
   {{/* KaTeX. only load on resource pages (saves ~150KB on non-resource pages) */}}
   {{ if and (eq .Section "resources") (not (eq (.Params.layout | default "") "game")) }}
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" onload="this.onload=null;this.rel='stylesheet'">
@@ -46,11 +44,11 @@
   <main id="main-content">
     {{ block "main" . }}{{ end }}
   </main>
-  {{ partial "footer.html" . }}
+  {{ partialCached "footer.html" . }}
 
   <!-- SEARCH MODAL -->
   <div id="searchOverlay" class="search-overlay" aria-hidden="true">
-    <div class="search-modal" role="dialog" aria-label="Search resources">
+    <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search resources">
       <div class="search-input-row">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;color:var(--ink-muted)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input id="searchInput" class="search-input" type="text" placeholder="Search resources, topics, subjects…" autocomplete="off" spellcheck="false">
@@ -93,5 +91,6 @@
   {{ end }}
 
 <script src="/js/site.js?v=20260323c" defer></script>
+<script src="/js/enhance.js?v=20261203" defer></script>
 </body>
 </html>

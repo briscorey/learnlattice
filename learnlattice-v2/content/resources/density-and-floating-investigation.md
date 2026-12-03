@@ -24,7 +24,7 @@ key-concepts:
   - "Relationships"
 global-contexts:
   - "Scientific and Technical Innovation"
-statement_of_inquiry: "The relationship between mass and volume determines whether objects float or sink. and appearances can be misleading."
+statement_of_inquiry: "The relationship between mass and volume determines whether objects float or sink — and appearances can be misleading."
 formula: "density = mass ÷ volume (ρ = m/V)"
 download_url: ""
 download_label: "Investigation Pack PDF"
@@ -73,7 +73,7 @@ misconceptions:
   why: Pure water at room temperature is approximately 1.0 g per cm cubed
   truth: Salt water is denser than fresh water, which is why you float more easily
     in the sea. Temperature also changes water density.
-timeline: '0-5 min: Predict. will the peeled orange float? | 5-10 min: Demo. test
+timeline: '0-5 min: Predict — will the peeled orange float? | 5-10 min: Demo — test
   the prediction. | 10-25 min: Groups measure mass and volume of 5 objects, calculate
   density. | 25-35 min: Predict float or sink for each, then test. | 35-45 min: Why
   does shape matter? The aluminium foil boat. | 45-50 min: Exit reflection.'
@@ -93,7 +93,7 @@ listen_for:
 - level: 3-4
   phrase: The heavy ones sink
 - level: 5-6
-  phrase: It is not about mass, it is about density. mass divided by volume
+  phrase: It is not about mass, it is about density — mass divided by volume
 - level: 7-8
   phrase: The density ratio determines how much of the object sits below the surface
    . an object with density 0.6 will be 60 percent submerged
@@ -113,11 +113,11 @@ quick_check:
   a: Density = mass ÷ volume
 - type: apply
   q: A block has mass 60g and volume 20cm³. Will it float in water?
-  a: Density = 3.0 g/cm³. it sinks (greater than 1.0)
+  a: Density = 3.0 g/cm³ — it sinks (greater than 1.0)
 - type: extend
   q: Why does ice float on water even though both are H₂O?
   a: Ice is less dense because water molecules form a crystal structure with gaps
-parent_summary: 'Your child is learning about density. why some objects float and
+parent_summary: 'Your child is learning about density — why some objects float and
   others sink. They will measure mass and volume, calculate density, and predict whether
   objects float before testing. Ask them: why does a peeled orange sink when the whole
   orange floats?'
@@ -158,7 +158,7 @@ The room goes quiet. Then the theories start. This is the investigation.
 
 Density is the relationship between mass and volume: \\(\rho = \frac{m}{V}\\).
 
-The orange peel is full of tiny air pockets. it acts like a life jacket. The peel is less dense than water. The fruit inside is denser than water. With the peel on, the average density of the whole orange is slightly less than water, so it floats. Remove the peel and the remaining fruit is denser than water, so it sinks.
+The orange peel is full of tiny air pockets — it acts like a life jacket. The peel is less dense than water. The fruit inside is denser than water. With the peel on, the average density of the whole orange is slightly less than water, so it floats. Remove the peel and the remaining fruit is denser than water, so it sinks.
 
 ### Why this matters:
 An object floats if its density is **less** than the fluid it's in. It sinks if its density is **greater**. This is why steel ships float (they contain enough air to make their average density less than water) and why a solid steel ball sinks.
@@ -192,6 +192,6 @@ The Dead Sea has a salt concentration of approximately 34%. Regular seawater is 
 
 ## Teaching Notes
 
-Buy oranges for this lesson. It costs almost nothing and the demonstration is genuinely surprising. even teachers are often caught off guard by it. Have students predict before you peel. Write predictions on the board. The reveal is the lesson.
+Buy oranges for this lesson. It costs almost nothing and the demonstration is genuinely surprising — even teachers are often caught off guard by it. Have students predict before you peel. Write predictions on the board. The reveal is the lesson.
 
 This investigation is ideal for Grade 6-7 because it connects mathematics (measurement, calculation, division) to science (density, buoyancy) without requiring advanced concepts. The salt solution experiment in Part B works well as a lab activity with minimal equipment.

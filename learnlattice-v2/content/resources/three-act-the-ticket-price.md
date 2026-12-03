@@ -8,6 +8,8 @@ math_topic: "Algebra"
 year_levels:
   - "Grade 8"
   - "Grade 9"
+  - "MYP Year 3"
+  - "MYP Year 4"
 resource_types:
   - "Investigation Pack"
 tags:
@@ -21,7 +23,7 @@ key-concepts:
   - "Change"
 global-contexts:
   - "Fairness and Development"
-statement_of_inquiry: "Mathematical optimisation reveals that the best decision often lies between extremes. and understanding the relationship between variables allows us to find it."
+statement_of_inquiry: "Mathematical optimisation reveals that the best decision often lies between extremes — and understanding the relationship between variables allows us to find it."
 difficulty: "meeting"
 duration: "1-2 lessons"
 hook: "The school dance committee must set ticket prices. Higher prices = more money per ticket but fewer people come. What price makes the most money?"
@@ -148,7 +150,7 @@ The optimal price is **$10**, generating **$1,000** in revenue with 100 attendee
 
 **3-Act Structure:** Act 1 poses a genuine decision. Act 2 builds the mathematical model. Act 3 reveals the optimal answer, then the sequel complicates it with real-world constraints.
 
-**MYP Criterion D Connection:** This is a textbook Criterion D task. students apply mathematics to a real decision, interpret the result, and evaluate the model's limitations. The fairness discussion pushes toward levels 7-8.
+**MYP Criterion D Connection:** This is a textbook Criterion D task — students apply mathematics to a real decision, interpret the result, and evaluate the model's limitations. The fairness discussion pushes toward levels 7-8.
 
 **MYP Criterion B Connection:** The relationship between price and revenue is quadratic. Students investigate the pattern, describe the general rule, and verify the optimum.
 

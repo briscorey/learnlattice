@@ -7,6 +7,8 @@ subjects:
   - "Biology"
   - "Science"
 year_levels:
+  - "Grade 8"
+  - "Grade 9"
   - "MYP Year 3"
   - "MYP Year 4"
 difficulty: "meeting"
