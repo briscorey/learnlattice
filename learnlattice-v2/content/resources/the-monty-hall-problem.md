@@ -98,7 +98,7 @@ differentiated:
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
 seo_title: "The Monty Hall Problem | MYP Maths Crit B & Crit D"
-seo_description: "Free MYP Mathematics investigation pack targeting Criterion B, Criterion D for Grade 8-9. There are three doors. Behind one is a car. You pick Door 1"
+seo_description: "There are three doors. Behind one is a car. You pick Door 1. The host opens Door 3. it's a goat. Should you switch?"
 ---
 
 

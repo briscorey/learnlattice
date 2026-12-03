@@ -23,7 +23,7 @@ difficulty: "exceeding"
 hook: "A student claims they can tell the difference between two brands of cola. You test them — they get 7 out of 10 correct. Impressive? Or could they have got that by guessing?"
 warmup: "Flip a coin 10 times. Did you get exactly 5 heads? Probably not. How many heads would convince you the coin was unfair?"
 seo_title: "The Taste Test Trap | Free MYP Maths Investigation"
-seo_description: "Free MYP mathematics investigation for Grade 8-9. Inquiry-based, classroom-ready with EAL scaffolds. A student claims they can tell the diffe"
+seo_description: "A student claims they can tell the difference between two brands of cola. You test them — they get 7 out of 10 correct. Impressive?"
 teacher_moves:
   - title: "Hook first, instructions second"
     description: "Present the problem or question before distributing any materials or worksheets. Let students sit with the question for 60 seconds before you say anything else."

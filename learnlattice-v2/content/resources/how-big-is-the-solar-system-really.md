@@ -22,7 +22,7 @@ difficulty: "approaching"
 hook: "If Earth were the size of a marble, Jupiter would be a basketball. And the Sun would be over a kilometre away. Can you build a scale model that fits in your school?"
 warmup: "Draw the solar system from memory. Now compare with your neighbour. What did you get wrong?"
 seo_title: "How Big Is the Solar System, Really? | MYP Space Science"
-seo_description: "Free MYP space science investigation for Grade 6-7. Inquiry-based, classroom-ready with EAL scaffolds. If Earth were the size of a marble, Jupi"
+seo_description: "If Earth were the size of a marble, Jupiter would be a basketball. And the Sun would be over a kilometre away."
 teacher_moves:
   - title: "Hook first, instructions second"
     description: "Present the problem or question before distributing any materials or worksheets. Let students sit with the question for 60 seconds before you say anything else."

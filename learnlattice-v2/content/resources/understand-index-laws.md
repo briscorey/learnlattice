@@ -27,7 +27,7 @@ difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "A visual step-by-step explainer for index laws, designed for MYP students including EAL learners. Builds understanding t"
 seo_title: "Understand Index Laws | MYP Resource | LearnLattice"
-seo_description: "A visual step-by-step explainer for index laws, designed for MYP students including EAL learners. Builds understanding through worked examples with clear d"
+seo_description: "A visual step-by-step explainer for index laws, designed for MYP students including EAL learners."
 ---
 
 ## Overview

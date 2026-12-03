@@ -34,7 +34,7 @@ download_url: ""
 download_label: ""
 game_url: "/games/pattern-lab.html?embed=1"
 seo_title: "Pattern Lab | Free MYP Maths Game | Grade 6-9"
-seo_description: "Free interactive MYP mathematics game for Grade 6-9. A logic simulator for algebraic thinking. Observe input-output pairs, discover t"
+seo_description: "A logic simulator for algebraic thinking. Observe input-output pairs, discover the hidden rule, then predict new outputs."
 ---
 
 Pattern Lab is a logic simulator for algebraic thinking. Each level shows a hidden machine through its input-output pairs. Students test a new input, discover the rule and write it as a formula. The 15 levels climb from simple linear rules to exponential ones.

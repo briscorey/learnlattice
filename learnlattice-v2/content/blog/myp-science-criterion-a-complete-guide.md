@@ -2,7 +2,7 @@
 title: "MYP Sciences Criterion A: The Complete Teacher's Guide to Knowing and Understanding"
 date: 2026-02-17
 description: "Everything MYP science teachers need to know about Criterion A — assessing genuine scientific understanding, not just recall. Includes level descriptors in plain language, task design principles, EAL strategies, and free resources."
-seo_title: "MYP Science Criterion A Guide | Knowing & Understanding |..."
+seo_title: "MYP Science Criterion A: Knowing & Understanding Guide"
 seo_description: "Complete free guide to MYP Sciences Criterion A. Plain-language rubric, task design tips for genuine understanding, annotated exemplars, and free science resources."
 pillar: "Craft"
 reading_time: 11
@@ -14,9 +14,11 @@ tags:
   - "Pillar Guide"
 ---
 
+> **Quick answer: what is MYP Science Criterion A?** Criterion A in MYP Sciences, *Knowing and Understanding*, assesses whether students can explain scientific knowledge, apply it to solve problems and analyse information to make scientifically supported judgements. It is marked on the MYP scale of 0 to 8, and the top levels reward applying knowledge to unfamiliar situations, not reproducing it from memory.
+
 ## What MYP Sciences Criterion A Actually Assesses
 
-Criterion A in MYP Sciences. Knowing and Understanding — assesses whether students can recall scientific knowledge, apply their understanding to solve problems, and analyse information to make scientifically supported judgements. While it shares a name with the mathematics version, the science Criterion A has a distinct emphasis: students must demonstrate understanding of scientific concepts, models, and theories, and use scientific knowledge to analyse problems and interpret information.
+Criterion A in MYP Sciences — Knowing and Understanding — assesses whether students can recall scientific knowledge, apply their understanding to solve problems, and analyse information to make scientifically supported judgements. While it shares a name with the mathematics version, the science Criterion A has a distinct emphasis: students must demonstrate understanding of scientific concepts, models, and theories, and use scientific knowledge to analyse problems and interpret information.
 
 The critical distinction from traditional science testing is the expectation that students *apply* knowledge to new situations, not merely reproduce it from memory. A student who can recite the definition of density but cannot use it to predict whether an object will float has not demonstrated Criterion A at levels 5-6 or above.
 
@@ -56,3 +58,17 @@ The most common mistake is creating tests that only assess the lowest levels. A 
 - [Nutrition Labels: Do the Numbers Add Up?](/resources/nutrition-labels-do-the-numbers-add-up/). Grade 6, Grade 7
 
 See also: [Criterion A Rubric Reference Card](/assessment/criterion-a/) for a printable desk reference with student voice examples at every level.
+
+## Frequently Asked Questions
+
+### What does Criterion A assess in MYP Sciences?
+
+Explaining scientific knowledge, applying understanding to solve problems in familiar and unfamiliar situations, and analysing and evaluating information to make scientifically supported judgements.
+
+### What is the difference between describing and explaining in Criterion A?
+
+Describing states what happens, for example that plants use sunlight to make food. Explaining gives the mechanism, such as chlorophyll absorbing light energy to drive the reaction that makes glucose. Explaining is expected from levels 5–6 upwards.
+
+### How is science Criterion A different from a traditional test?
+
+A traditional test often rewards recall. Criterion A expects students to use knowledge in new situations, such as using density to predict whether an object will float.

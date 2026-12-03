@@ -27,7 +27,7 @@ difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Player A wins if the sum is even. Player B wins if the sum is odd. Is this fair? How do you KNOW?"
 seo_title: "Is This Game Fair? | MYP Resource | LearnLattice"
-seo_description: "Students investigate fairness in simple games by collecting experimental data, comparing to theoretical probability, and determining whether a game is bias"
+seo_description: "Students investigate fairness in simple games by collecting experimental data, comparing to theoretical probability, and determining whether a game is biased."
 teacher_moves:
   - title: "Start with the table, not the formula"
     description: "Students who build a table of values and look for patterns find the generalisation more meaningful than students who are given the formula first. Let them struggle with the pattern before offering structure."

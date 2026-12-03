@@ -34,7 +34,7 @@ download_label: "Investigation Pack PDF"
 difficulty: "approaching"
 duration: "2 lessons"
 seo_title: "The Slow Race | MYP Physics Crit B & Crit C | Grade 6-7"
-seo_description: "Free MYP Physics investigation pack targeting Criterion B, Criterion C for Grade 6-7. What if the goal wasn't to go fast — but to go as slowly as "
+seo_description: "What if the goal wasn't to go fast — but to go as slowly as possible in a straight line without stopping?"
 teacher_moves:
   - title: "Let them measure before you explain"
     description: "Students should collect data first. The formula or concept should emerge from their measurements, not precede them. Resist the urge to front-load the theory."

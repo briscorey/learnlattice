@@ -98,7 +98,7 @@ differentiated:
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
 seo_title: "How Many Fish in the Lake? | MYP Criterion B Maths"
-seo_description: "Free MYP Mathematics investigation pack targeting Criterion B, Criterion D for Grade 7-8. You cannot count every fish in a lake. But you can estimate "
+seo_description: "'You cannot count every fish in a lake. But you can estimate the total population using nothing but a bucket, some paint, and proportional reasoning."
 ---
 
 

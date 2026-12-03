@@ -111,8 +111,8 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "Criterion B Assessment: Number Patterns | MYP Criterion B..."
-seo_description: "Free MYP Mathematics investigation pack targeting Criterion B for Grade 7-8. A ready-to-use MYP Criterion B assessment task on number pat"
+seo_title: "Criterion B Assessment: Number Patterns | LearnLattice"
+seo_description: "A ready-to-use MYP Criterion B assessment task on number patterns with annotated student responses at levels 3-4, 5-6, and 7-8."
 ---
 
 

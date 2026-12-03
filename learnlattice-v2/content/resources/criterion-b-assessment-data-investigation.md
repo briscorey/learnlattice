@@ -106,8 +106,8 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "Criterion B Assessment: Data Investigation | MYP Criterio..."
-seo_description: "Free MYP Mathematics investigation pack targeting Criterion B for Grade 8-9. A ready-to-use MYP Criterion B assessment task on statistica"
+seo_title: "Criterion B Assessment: Data Investigation | LearnLattice"
+seo_description: "A ready-to-use MYP Criterion B assessment task on statistical investigation with annotated student responses at levels 3-4, 5-6, and 7-8."
 ---
 
 

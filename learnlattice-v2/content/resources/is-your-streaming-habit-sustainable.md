@@ -123,8 +123,8 @@ btc_practices:
   - "Visibly Random Groups"
   - "Vertical Non-Permanent Surfaces"
   - "Thinking Tasks"
-seo_title: "Is Your Streaming Habit Sustainable? | MYP Criterion C Ma..."
-seo_description: "Free MYP Mathematics investigation pack targeting Criterion C, Criterion D for Grade 7-8. Students research the hidden energy cost of streaming video,"
+seo_title: "Is Your Streaming Habit Sustainable? | LearnLattice"
+seo_description: "Students research the hidden energy cost of streaming video, calculate their personal streaming carbon footprint, and use multiple mathematical…"
 ---
 
 ## The Hook

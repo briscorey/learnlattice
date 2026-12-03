@@ -25,7 +25,7 @@ key-concepts:
 global-contexts:
   - "Identities and Relationships"
 statement_of_inquiry: "Living systems maintain balance through interconnected processes that sustain life."
-seo_title: "Adaptation and Natural Selection Case Study | MYP Criteri..."
+seo_title: "Adaptation and Natural Selection Case Study | LearnLattice"
 seo_description: "A biology case study using population variation and environmental pressure to explore adaptation, inheritance, and natural selection. Free MYP Biology resource."
 ---
 

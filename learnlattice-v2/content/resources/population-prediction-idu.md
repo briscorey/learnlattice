@@ -109,7 +109,7 @@ differentiated:
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
 seo_title: "Population Prediction | MYP Ecology Crit B & Crit D"
-seo_description: "Free MYP Ecology investigation pack targeting Criterion B, Criterion D for Grade 8-9. A single bacterium divides every 20 minutes. After 24 hours,"
+seo_description: "A single bacterium divides every 20 minutes. After 24 hours, the colony would weigh more than the Earth. But it doesn't. Why not?"
 ---
 
 

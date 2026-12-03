@@ -29,7 +29,7 @@ duration: "1 lesson"
 hook: "Your calculator is broken. Only the 1, 5, +, and × keys work. Can you make every number from 1 to 30?"
 warmup: "Using only 1, 5, +, and ×, how would you make 7? How about 12? Which uses fewer key presses?"
 seo_title: "The Broken Calculator | BTC Thinking Task | MYP Maths"
-seo_description: "Free MYP maths thinking task from Building Thinking Classrooms. Your calculator only has the 1, 5, +, and × keys working. Can you make every num"
+seo_description: "Your calculator only has the 1, 5, +, and × keys working. Can you make every number from 1 to 30? What is the fewest key presses for each?"
 teacher_moves:
   - title: "Start with the table, not the formula"
     description: "Students who build a table of values and look for patterns find the generalisation more meaningful than students who are given the formula first. Let them struggle with the pattern before offering structure."

@@ -21,7 +21,7 @@ tags:
 difficulty: "meeting"
 download_url: ""
 download_label: "Assessment Exemplar PDF"
-seo_title: "What Does Level 7 Look Like? Mathematical Argument | MYP ..."
+seo_title: "What Does Level 7 Look Like? Mathematical Argument"
 seo_description: "Three student presentations of a geometric proof. From informal description to structured logical argument with diagrams. Free MYP Mathematics resource."
 teacher_moves:
   - title: "Hook first, instructions second"

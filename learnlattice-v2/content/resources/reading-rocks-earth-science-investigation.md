@@ -112,8 +112,8 @@ journal_prompts:
 - What clue in a rock's texture tells you the most about its history?
 - How is reading a rock like reading a story?
 - If you found an unknown rock, what would you check first?
-seo_title: "Reading Rocks: How We Know What We Cannot See | MYP Crite..."
-seo_description: "Free MYP Earth Science investigation pack targeting Criterion B, Criterion D for Grade 7-9. Nobody has ever seen a tectonic plate move. Nobody has seen "
+seo_title: "Reading Rocks: How We Know What We Cannot See | LearnLattice"
+seo_description: "Nobody has ever seen a tectonic plate move. Nobody has seen the inside of the Earth. Yet we know the plates are moving, the mantle is convecting, and…"
 exit_ticket:
 - "What is the key pattern or formula you discovered today?"
 - "Give one example that shows your finding works and explain why."

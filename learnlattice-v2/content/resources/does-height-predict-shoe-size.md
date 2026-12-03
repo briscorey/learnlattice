@@ -99,7 +99,7 @@ differentiated:
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
 seo_title: "Does Height Predict Shoe Size? | MYP Criterion C Maths"
-seo_description: "Free MYP Mathematics investigation pack targeting Criterion C, Criterion D for Grade 8-9. The class becomes the data set. Students measure, plot, and "
+seo_description: "The class becomes the data set. Students measure, plot, and argue about whether a relationship exists — and if it does, how strong it is, what…"
 ---
 
 

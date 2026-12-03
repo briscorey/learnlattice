@@ -28,7 +28,7 @@ key-concepts:
 global-contexts:
   - "Identities and Relationships"
 statement_of_inquiry: "Living systems maintain balance through interconnected processes that sustain life."
-seo_title: "Grade 6 Body Systems Inquiry Companion Investigation Pack..."
+seo_title: "Grade 6 Body Systems Inquiry Investigation Pack"
 seo_description: "Companion investigation pack for grade 6 body systems inquiry unit. Built for MYP curriculum alignment and MYP inquiry-based teaching."
 teacher_moves:
   - title: "Start with the table, not the formula"

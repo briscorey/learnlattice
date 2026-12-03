@@ -101,7 +101,7 @@ differentiated:
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
 seo_title: "The Bridges of Königsberg | MYP Maths Crit A & Crit B"
-seo_description: "Free MYP Mathematics investigation pack targeting Criterion A, Criterion B for Grade 7-9. In 1736, Leonhard Euler was asked whether it was possible to"
+seo_description: "In 1736, Leonhard Euler was asked whether it was possible to walk through the city of Königsberg crossing each of its seven bridges exactly once."
 ---
 
 

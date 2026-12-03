@@ -22,7 +22,7 @@ difficulty: "approaching"
 hook: "One square metre of your school grounds contains an entire ecosystem — plants, insects, decomposers, and fungi, all connected. How many species can you find in a single quadrat?"
 warmup: "Go outside. Stand in one spot. Without moving your feet, list every living thing you can see within arm's reach. How many did you find?"
 seo_title: "What Lives in One Square Metre? | MYP Ecology | Grade 6-7"
-seo_description: "Free MYP ecology investigation for Grade 6-7. Inquiry-based, classroom-ready with EAL scaffolds. One square metre of your school grounds "
+seo_description: "One square metre of your school grounds contains an entire ecosystem — plants, insects, decomposers, and fungi, all connected."
 teacher_moves:
   - title: "Predictions before data"
     description: "Have every student commit to a prediction before any data is collected. Write predictions on the board. The gap between prediction and reality is where learning happens."

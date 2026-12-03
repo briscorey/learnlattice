@@ -99,7 +99,7 @@ differentiated:
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
 seo_title: "The Number That Broke Mathematics | MYP Criterion A Maths"
-seo_description: "Free MYP Mathematics investigation pack targeting Criterion A, Criterion B for Grade 8-9. The Pythagoreans believed all numbers were ratios of whole n"
+seo_description: "The Pythagoreans believed all numbers were ratios of whole numbers. Then someone calculated the diagonal of a unit square and found a number that isn't."
 ---
 
 

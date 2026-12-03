@@ -2,7 +2,7 @@
 title: "MYP Sciences Criterion B: The Complete Teacher's Guide to Inquiring and Designing"
 date: 2026-02-24
 description: "The definitive guide to MYP Science Criterion B — from writing testable research questions to designing controlled experiments. Includes the critical difference between outlining and explaining a method, common mistakes, and free investigation packs."
-seo_title: "MYP Science Criterion B Guide | Inquiring & Designing | L..."
+seo_title: "MYP Science Criterion B: Inquiring & Designing Guide"
 seo_description: "Complete free guide to MYP Sciences Criterion B. Learn to teach research questions, hypothesis writing, and experimental design with annotated exemplars and free resources."
 pillar: "Craft"
 reading_time: 13
@@ -14,9 +14,11 @@ tags:
   - "Pillar Guide"
 ---
 
+> **Quick answer: what is MYP Science Criterion B?** Criterion B in MYP Sciences, *Inquiring and Designing*, assesses whether students can write a testable research question, form a reasoned hypothesis and design a controlled method. It is marked on the MYP scale of 0 to 8. It covers the *design* of an investigation; analysing the results belongs to Criterion C.
+
 ## What MYP Sciences Criterion B Assesses — and Why It Is Not the Same as Math Criterion B
 
-MYP Sciences Criterion B. Inquiring and Designing — assesses whether students can formulate testable research questions, design controlled experiments, and explain scientific methodology. This is fundamentally different from Mathematics Criterion B (Investigating Patterns), even though they share a letter. In science, Criterion B is about the *design* of an investigation, not the analysis of results (that is Criterion C).
+MYP Sciences Criterion B — Inquiring and Designing — assesses whether students can formulate testable research questions, design controlled experiments, and explain scientific methodology. This is fundamentally different from Mathematics Criterion B (Investigating Patterns), even though they share a letter. In science, Criterion B is about the *design* of an investigation, not the analysis of results (that is Criterion C).
 
 The four strands are: explaining a problem or question to be tested by a scientific investigation, formulating a testable hypothesis and explaining it using scientific reasoning, explaining how to manipulate the variables and design a method that allows for the collection of sufficient relevant data, and designing a logical and complete method.
 
@@ -70,3 +72,17 @@ Students struggle most with formulating research questions that are genuinely te
 - [The Circuit Detective](/resources/electricity-and-circuits-investigation/). Grade 8, Grade 9
 
 See also: [Criterion B Rubric Reference Card](/assessment/criterion-b/) for a printable desk reference.
+
+## Frequently Asked Questions
+
+### Is science Criterion B the same as maths Criterion B?
+
+No. Maths Criterion B is investigating patterns. Science Criterion B is inquiring and designing: planning a scientific investigation before any data is collected.
+
+### What does a level 7–8 method look like in science Criterion B?
+
+Another scientist could repeat it exactly, and the student explains why each design choice was made, including sample size, repetitions, the range of the independent variable and how data will be collected.
+
+### What are the strands of science Criterion B?
+
+Explaining the problem or question to test, formulating and explaining a testable hypothesis, explaining how to manipulate the variables and collect sufficient data, and designing a logical, complete method.

@@ -22,7 +22,7 @@ difficulty: "approaching"
 hook: "The Moon changes shape every night — but it is always a sphere. Draw what you see for 28 nights, and discover the pattern that ancient civilisations used to build their calendars."
 warmup: "Draw the Moon as you saw it last night. If you did not look, draw what you think it looked like. What phase is it in right now?"
 seo_title: "The 28-Night Moon Journal | MYP Space Science | Grade 6-7"
-seo_description: "Free MYP space science investigation for Grade 6-7. Inquiry-based, classroom-ready with EAL scaffolds. The Moon changes shape every night — but"
+seo_description: "The Moon changes shape every night — but it is always a sphere. Draw what you see for 28 nights, and discover the pattern that ancient civilisations…"
 teacher_moves:
   - title: "Predictions before data"
     description: "Have every student commit to a prediction before any data is collected. Write predictions on the board. The gap between prediction and reality is where learning happens."

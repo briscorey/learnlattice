@@ -144,7 +144,7 @@ journal_prompts:
 - What real-world comparison helped you check your answer?
 - What new question does this investigation make you want to ask?
 seo_title: "The Million Dollar Question | MYP Criterion B Maths"
-seo_description: "Free MYP Mathematics investigation pack targeting Criterion B, Criterion D for Grade 6-7. If you spent one million dollars at one dollar per second, h"
+seo_description: "If you spent one million dollars at one dollar per second, how long would it take? This investigation uses a single provocative question to build scale…"
 ---
 
 ## The Hook

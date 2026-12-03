@@ -35,8 +35,8 @@ teacher_moves:
     description: "The comparison between micro-habitats is where the science happens. Different areas give comparison. Same areas give replication. Both are valuable."
 difficulty: "approaching"
 duration: "2–3 lessons"
-seo_title: "What Lives in Our Schoolyard? | MYP Criterion B Ecology |..."
-seo_description: "Free MYP Ecology investigation pack targeting Criterion B, Criterion C for Grade 6. Every schoolyard is an ecosystem. This investigation sends s"
+seo_title: "What Lives in Our Schoolyard? | MYP Criterion B Ecology"
+seo_description: "Every schoolyard is an ecosystem. This investigation sends students outside with quadrats and observation logs to discover biodiversity they walk past…"
 timeline: '0-5 min: Present the phenomenon. Students predict. | 5-10 min: Warmup discussion. | 10-35 min: Main investigation. | 35-45 min: Share findings. | 45-50 min: Exit ticket.'
 warmup: "Put a simpler version of the problem on the board. Give students 2 minutes in pairs: What do you notice? What do you wonder?"
 misconceptions:

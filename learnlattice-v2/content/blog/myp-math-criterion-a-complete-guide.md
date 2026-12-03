@@ -2,7 +2,7 @@
 title: "MYP Mathematics Criterion A: The Complete Teacher's Guide to Knowing and Understanding"
 date: 2026-01-20
 description: "Everything MYP mathematics teachers need to know about Criterion A — what each achievement level really means, how to design tasks that assess genuine understanding, common mistakes to avoid, and free resources for every grade level."
-seo_title: "MYP Maths Criterion A Guide | Knowing & Understanding | L..."
+seo_title: "MYP Maths Criterion A: Knowing & Understanding Guide"
 seo_description: "Complete free guide to MYP Mathematics Criterion A. Plain-language rubric breakdown, task design tips, annotated exemplars, and classroom-ready resources for Grade 6-10."
 pillar: "Craft"
 reading_time: 12
@@ -14,9 +14,11 @@ tags:
   - "Pillar Guide"
 ---
 
+> **Quick answer: what is MYP Maths Criterion A?** Criterion A, *Knowing and Understanding*, assesses whether students can select and apply mathematics to solve problems in both familiar and unfamiliar situations. It is marked on the MYP scale of 0 to 8, and the top levels reward transfer to new contexts and explaining *why* a method works, not just recall.
+
 ## What MYP Mathematics Criterion A Actually Assesses
 
-Criterion A. Knowing and Understanding — is the most familiar of the four MYP mathematics criteria because it overlaps most closely with traditional assessment. Students demonstrate knowledge of mathematical concepts, apply algorithms, and solve problems in both familiar and unfamiliar situations. But the IB's version goes further than recall and procedure. At the highest levels, students must transfer understanding to novel contexts and explain *why* methods work, not just execute them correctly.
+Criterion A — Knowing and Understanding — is the most familiar of the four MYP mathematics criteria because it overlaps most closely with traditional assessment. Students demonstrate knowledge of mathematical concepts, apply algorithms, and solve problems in both familiar and unfamiliar situations. But the IB's version goes further than recall and procedure. At the highest levels, students must transfer understanding to novel contexts and explain *why* methods work, not just execute them correctly.
 
 The four strands at MYP Year 3 and above are: selecting appropriate mathematics when solving problems in both familiar and unfamiliar situations, applying the selected mathematics successfully when solving problems, and solving problems correctly in a variety of contexts. The emphasis on "unfamiliar situations" is what distinguishes MYP Criterion A from a traditional maths test. A student who can solve textbook exercises perfectly but freezes when the same concept appears in a new context has not demonstrated level 7-8 understanding.
 
@@ -66,6 +68,21 @@ Third, distinguish between language errors and mathematical errors when assessin
 - [Why Does Dividing by a Half Make You Bigger?](/resources/why-does-dividing-by-half-make-you-bigger/). Grade 6, Grade 7
 
 See also: [Criterion A Rubric Reference Card](/assessment/criterion-a/) for a printable desk reference with student voice examples at every level.
+
+
+## Frequently Asked Questions
+
+### What does Criterion A assess in MYP maths?
+
+Selecting appropriate mathematics, applying it successfully and solving problems correctly, in both familiar and unfamiliar situations. The emphasis on unfamiliar situations is what separates it from a traditional maths test.
+
+### What is the difference between level 5–6 and level 7–8 in Criterion A?
+
+Transfer and explanation. A level 5–6 student solves problems they can recognise. A level 7–8 student spots the same mathematics in a new context, applies it flexibly and can explain why the method works.
+
+### How do I write a Criterion A task that separates the levels?
+
+Include questions that move from routine practice to unfamiliar contexts, so students who can only follow a practised method and students who can transfer it produce visibly different work.
 
 ## Recommended Reading
 

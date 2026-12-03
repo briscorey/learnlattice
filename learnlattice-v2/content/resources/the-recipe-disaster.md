@@ -23,7 +23,7 @@ difficulty: "meeting"
 hook: "A recipe serves 4 people. You need to serve 10. Every measurement changes. But 3/4 cup of flour scaled up to serve 10 is not a nice number. Welcome to fraction arithmetic in the real world."
 warmup: "A recipe uses 2 cups of flour for 4 cookies. How much flour for 8 cookies? What about 6? What about 10?"
 seo_title: "The Recipe Disaster | Free MYP Maths Investigation"
-seo_description: "Free MYP mathematics investigation for Grade 7-8. Inquiry-based, classroom-ready with EAL scaffolds. A recipe serves 4 people. You need to se"
+seo_description: "A recipe serves 4 people. You need to serve 10. Every measurement changes. But 3/4 cup of flour scaled up to serve 10 is not a nice number."
 teacher_moves:
   - title: "Start with the table, not the formula"
     description: "Students who build a table of values and look for patterns find the generalisation more meaningful than students who are given the formula first. Let them struggle with the pattern before offering structure."

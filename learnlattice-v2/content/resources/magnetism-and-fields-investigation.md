@@ -44,7 +44,7 @@ teacher_moves:
 difficulty: "Approaching"
 duration: "2 lessons"
 seo_title: "The Invisible Force Field | MYP Criterion A Physics"
-seo_description: "Free MYP Physics investigation pack targeting Criterion A, Criterion B for Grade 7-8. You can't see a magnetic field. But scatter iron filings on "
+seo_description: "You can't see a magnetic field. But scatter iron filings on a sheet of paper above a magnet and suddenly the invisible becomes visible."
 timeline: '0-5 min: Present the phenomenon. Students predict. | 5-10 min: Warmup discussion. | 10-35 min: Main investigation. | 35-45 min: Share findings. | 45-50 min: Exit ticket.'
 warmup: "Put a simpler version of the problem on the board. Give students 2 minutes in pairs: What do you notice? What do you wonder?"
 misconceptions:

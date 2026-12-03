@@ -29,7 +29,7 @@ duration: "1 lesson"
 hook: "Pick any four consecutive numbers. Add them. Try again. And again. What do you notice?"
 warmup: "Add 1 + 2 + 3 + 4. Now add 5 + 6 + 7 + 8. What is special about each answer?"
 seo_title: "Four Consecutive Numbers | BTC Thinking Task | MYP Maths"
-seo_description: "Free MYP maths thinking task from Building Thinking Classrooms. Pick any four consecutive numbers and add them. Try again. What do you notice? C"
+seo_description: "Pick any four consecutive numbers and add them. Try again. What do you notice? Can you prove it always works?"
 teacher_moves:
   - title: "Start with the table, not the formula"
     description: "Students who build a table of values and look for patterns find the generalisation more meaningful than students who are given the formula first. Let them struggle with the pattern before offering structure."

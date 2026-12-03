@@ -22,7 +22,7 @@ difficulty: "approaching"
 hook: "Every rock is a time capsule. A pebble on the beach might contain minerals that formed in a volcano, were compressed for millions of years, then eroded by a river. Can you read its story?"
 warmup: "Hold a rock. How old do you think it is? Is it older than your school? Your city? The dinosaurs? How could you tell?"
 seo_title: "The Rock Story | Free MYP Earth Science Investigation"
-seo_description: "Free MYP earth science investigation for Grade 6-7. Inquiry-based, classroom-ready with EAL scaffolds. Every rock is a time capsule. A pebble o"
+seo_description: "Every rock is a time capsule. A pebble on the beach might contain minerals that formed in a volcano, were compressed for millions of years, then eroded…"
 teacher_moves:
   - title: "Start with the table, not the formula"
     description: "Students who build a table of values and look for patterns find the generalisation more meaningful than students who are given the formula first. Let them struggle with the pattern before offering structure."

@@ -100,7 +100,7 @@ differentiated:
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
 seo_title: "Survey Your School | MYP Maths Crit B & Crit C | Grade 6-7"
-seo_description: "Free MYP Mathematics investigation pack targeting Criterion B, Criterion C for Grade 6-7. What's the most popular lunch option? How far do students tr"
+seo_description: "What's the most popular lunch option? How far do students travel to school? What time do they go to sleep?"
 ---
 
 

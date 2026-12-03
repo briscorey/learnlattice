@@ -27,7 +27,7 @@ difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "A visual step-by-step explainer for compound interest, designed for MYP students including EAL learners. Builds understa"
 seo_title: "Understand Compound Interest | MYP Resource | LearnLattice"
-seo_description: "A visual step-by-step explainer for compound interest, designed for MYP students including EAL learners. Builds understanding through worked examples with "
+seo_description: "A visual step-by-step explainer for compound interest, designed for MYP students including EAL learners."
 ---
 
 ## Overview

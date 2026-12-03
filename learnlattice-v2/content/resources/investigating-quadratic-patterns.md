@@ -26,8 +26,8 @@ statement_of_inquiry: "Non-linear patterns reveal more complex relationships tha
 difficulty: "exceeding"
 duration: "1–2 lessons"
 hook: "The first differences keep changing. But what about the differences OF the differences?"
-seo_title: "Investigating Quadratic Patterns | MYP Resource | LearnLa..."
-seo_description: "Students explore growth patterns where the second differences are constant, discovering quadratic relationships through hands-on pattern building and syste"
+seo_title: "Investigating Quadratic Patterns | MYP Resource"
+seo_description: "Students explore growth patterns where the second differences are constant, discovering quadratic relationships through hands-on pattern building and…"
 teacher_moves:
   - title: "Start with the table, not the formula"
     description: "Students who build a table of values and look for patterns find the generalisation more meaningful than students who are given the formula first. Let them struggle with the pattern before offering structure."

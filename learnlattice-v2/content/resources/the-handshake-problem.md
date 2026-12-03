@@ -23,7 +23,7 @@ difficulty: "meeting"
 hook: "If 30 people are in a room and everyone shakes hands with everyone else, how many handshakes happen? Can you find the answer WITHOUT counting every single one?"
 warmup: "Stand up. Shake hands with every person in your group. How many handshakes for 3 people? 4 people? 5 people?"
 seo_title: "The Handshake Problem | Free MYP Maths Investigation"
-seo_description: "If 30 people are in a room and everyone shakes hands with everyone else, how many handshakes happen? Can you find the answer WITHOUT counting every single "
+seo_description: "If 30 people are in a room and everyone shakes hands with everyone else, how many handshakes happen?"
 teacher_moves:
   - title: "Start with the table, not the formula"
     description: "Students who build a table of values and look for patterns find the generalisation more meaningful than students who are given the formula first."

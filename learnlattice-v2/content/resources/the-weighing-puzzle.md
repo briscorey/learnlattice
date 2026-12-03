@@ -23,7 +23,7 @@ difficulty: "meeting"
 hook: "Two bags of marbles balance three pencil cases on a scale. One bag of marbles balances one pencil case plus one eraser. How heavy is the eraser? You just solved a simultaneous equation — without writing one."
 warmup: "A bag of marbles weighs the same as 5 erasers. Another bag weighs the same as 3 erasers. If I put both bags on one side, how many erasers balance them?"
 seo_title: "The Weighing Puzzle | Free MYP Maths Investigation"
-seo_description: "Free MYP mathematics investigation for Grade 7-8. Inquiry-based, classroom-ready with EAL scaffolds. Two bags of marbles balance three pencil"
+seo_description: "Two bags of marbles balance three pencil cases on a scale. One bag of marbles balances one pencil case plus one eraser. How heavy is the eraser?"
 teacher_moves:
   - title: "Hook first, instructions second"
     description: "Present the problem or question before distributing any materials or worksheets. Let students sit with the question for 60 seconds before you say anything else."
