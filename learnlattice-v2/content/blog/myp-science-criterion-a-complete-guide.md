@@ -22,6 +22,12 @@ Criterion A in MYP Sciences — Knowing and Understanding — assesses whether s
 
 The critical distinction from traditional science testing is the expectation that students *apply* knowledge to new situations, not merely reproduce it from memory. A student who can recite the definition of density but cannot use it to predict whether an object will float has not demonstrated Criterion A at levels 5-6 or above.
 
+### Command terms decide the depth
+
+Criterion A questions are written with command terms. Tap each one to see how much the answer must contain.
+
+{{< command-meter >}}
+
 ## The Achievement Levels in Plain Language
 
 **Levels 1-2 (Limited):** The student recalls some scientific facts and definitions when prompted. Attempts to apply scientific knowledge but with significant errors. May identify a scientific concept but cannot explain it.

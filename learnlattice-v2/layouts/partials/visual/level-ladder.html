@@ -1,0 +1,29 @@
+{{- /* Level ladder. Call with (dict "subject" "math"|"science" "criterion" "A".."D").
+       Reads data/criteria.yaml and shows what changes between achievement bands. */ -}}
+{{- $subj := .subject | default "math" -}}
+{{- $letter := upper (.criterion | default "A") -}}
+{{- $crit := index (where (index site.Data.criteria $subj) "criterion" $letter) 0 -}}
+{{- with $crit -}}
+<figure class="ll-fig ll-fig--assess ll-ladder ll-ladder--{{ lower $letter }} ll-reveal" aria-labelledby="ladder-{{ $subj }}-{{ $letter }}">
+  <div class="ll-fig-head">
+    <span class="ll-fig-kind">Level ladder</span>
+    <span class="ll-crit ll-crit--{{ lower $letter }}">Criterion {{ $letter }}</span>
+    <h3 class="ll-fig-title" id="ladder-{{ $subj }}-{{ $letter }}">{{ .name }}: what changes as students climb</h3>
+  </div>
+  <ol class="ll-ladder-rungs" reversed>
+    {{- $bands := .bands -}}
+    {{- $n := len $bands -}}
+    {{- range $i := seq (sub $n 1) -1 0 -}}
+    {{- $b := index $bands $i -}}
+    <li class="ll-rung" style="--i:{{ $i }};--s:{{ add 6 (mul $i 5) }}">
+      <div class="ll-rung-level">{{ $b.level }}<small>{{ $b.label }}</small></div>
+      <div>
+        <p>“{{ $b.student_friendly }}”</p>
+        <ul>{{ range first 3 $b.look_fors }}<li>{{ . }}</li>{{ end }}</ul>
+        {{ if lt $i (sub $n 1) }}{{ with index $bands (add $i 1) }}<div class="ll-rung-step">⬆ To reach {{ .level }}: {{ index .look_fors 0 | lower }}</div>{{ end }}{{ end }}
+      </div>
+    </li>
+    {{- end -}}
+  </ol>
+</figure>
+{{- end -}}

@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article class="ll-hub" data-pagefind-body>
+  {{ partial "visual/hub-hero.html" . }}
+  <div class="ll-hub-body">
+    {{ .Content }}
+    {{ partial "visual/share.html" . }}
+  </div>
+</article>
+{{ end }}

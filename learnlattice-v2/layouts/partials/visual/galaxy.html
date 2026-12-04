@@ -1,0 +1,46 @@
+{{- /* Concept galaxy: every key concept as a star sized by how many resources use it,
+       arranged on rings around the library. Static SVG; only the rings drift. */ -}}
+{{- $terms := index site.Taxonomies "key-concepts" -}}
+{{- $res := where site.RegularPages "Section" "resources" -}}
+{{- $subjects := slice (dict "n" "Mathematics" "u" "/subjects/mathematics/" "c" "#4f46e5") (dict "n" "Biology" "u" "/subjects/biology/" "c" "#16a34a") (dict "n" "Chemistry" "u" "/subjects/chemistry/" "c" "#e11d48") (dict "n" "Physics" "u" "/subjects/physics/" "c" "#0284c7") (dict "n" "Earth & Space" "u" "/subjects/earth-science/" "c" "#d97706") (dict "n" "Ecology" "u" "/subjects/ecology/" "c" "#0d9488") -}}
+{{- $palette := slice "#0d9488" "#0284c7" "#7c3aed" "#db2777" "#d97706" "#16a34a" "#4f46e5" "#e11d48" -}}
+{{- $cx := 450.0 -}}{{- $cy := 270.0 -}}
+<figure class="ll-galaxy" aria-labelledby="galaxy-cap">
+<svg viewBox="0 0 900 540" role="img" aria-labelledby="galaxy-cap">
+  <defs>
+    <radialGradient id="gx-core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#0d9488"/></radialGradient>
+    <radialGradient id="gx-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7c3aed" stop-opacity=".22"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="450" cy="270" r="265" fill="url(#gx-glow)"/>
+  <g class="ll-orbit"><circle cx="450" cy="270" r="140" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="2" stroke-dasharray="4 10"/></g>
+  <g class="ll-orbit ll-orbit--rev"><circle cx="450" cy="270" r="238" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="2" stroke-dasharray="2 12"/></g>
+  {{- /* inner ring: subjects */ -}}
+  {{- $ns := len $subjects -}}
+  {{- range $i, $s := $subjects -}}
+    {{- $a := mul (div (mul 2.0 math.Pi) $ns) (add (float $i) 0.5) -}}
+    {{- $x := add $cx (mul 140.0 (math.Cos $a)) -}}{{- $y := add $cy (mul 140.0 (math.Sin $a)) -}}
+    <line x1="450" y1="270" x2="{{ $x }}" y2="{{ $y }}" stroke="{{ $s.c }}" stroke-opacity=".35" stroke-width="2"/>
+    <a href="{{ $s.u }}"><circle cx="{{ $x }}" cy="{{ $y }}" r="26" fill="{{ $s.c }}"/><text x="{{ $x }}" y="{{ add $y 44 }}" text-anchor="middle" font-size="15" fill="currentColor">{{ $s.n }}</text></a>
+  {{- end -}}
+  {{- /* outer ring: key concepts */ -}}
+  {{- with $terms -}}
+  {{- $list := .ByCount -}}
+  {{- $nt := len $list -}}
+  {{- $max := (index $list 0).Count -}}
+  {{- range $i, $t := $list -}}
+    {{- $a := mul (div (mul 2.0 math.Pi) $nt) (float $i) -}}
+    {{- $x := add $cx (mul 238.0 (math.Cos $a)) -}}{{- $y := add $cy (mul 238.0 (math.Sin $a)) -}}
+    {{- $r := add 6.0 (mul 12.0 (div (float $t.Count) (float $max))) -}}
+    {{- $col := index $palette (mod $i (len $palette)) -}}
+    {{- $anchor := cond (lt (math.Cos $a) -0.3) "end" (cond (gt (math.Cos $a) 0.3) "start" "middle") -}}
+    {{- $tx := add $x (mul (add $r 6) (math.Cos $a)) -}}{{- $ty := add (add $y (mul (add $r 10) (math.Sin $a))) 5 -}}
+    <a href="{{ $t.Page.RelPermalink }}"><title>{{ $t.Page.Title }}: {{ $t.Count }} resources</title><circle class="ll-star" cx="{{ $x }}" cy="{{ $y }}" r="{{ $r }}" fill="{{ $col }}" style="animation-delay:{{ mul $i 180 }}ms"/><text x="{{ $tx }}" y="{{ $ty }}" text-anchor="{{ $anchor }}" font-size="13" fill="currentColor">{{ $t.Page.Title }}</text></a>
+  {{- end -}}
+  {{- end -}}
+  <circle cx="450" cy="270" r="58" fill="url(#gx-core)"/>
+  <text x="450" y="264" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">{{ len $res }}</text>
+  <text x="450" y="288" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">resources</text>
+</svg>
+<figcaption id="galaxy-cap" class="ll-alt">The LearnLattice library as a galaxy: {{ len $res }} resources around six subjects (inner ring) and {{ with $terms }}{{ len . }}{{ end }} MYP key concepts (outer ring, bigger star = more resources). Every star is a link.</figcaption>
+<button type="button" class="ll-btn ll-galaxy-pause" data-ll-pause aria-pressed="false">⏸ Pause motion</button>
+</figure>

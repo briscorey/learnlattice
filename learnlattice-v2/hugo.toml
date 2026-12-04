@@ -12,6 +12,38 @@ summaryLength = 30
   description = "Free inquiry-based MYP Mathematics & Science investigations for Grades 6–9. Criterion-mapped, EAL-scaffolded, and classroom-tested by a working teacher."
 
   [[params.nav_dropdowns]]
+    key = "assessment"
+    [[params.nav_dropdowns.items]]
+      title = "Assessment hub"
+      icon = "📊"
+      url = "/assessment/"
+      description = "Level ladders, exemplars, command terms"
+    [[params.nav_dropdowns.items]]
+      title = "Investigations library"
+      icon = "🔬"
+      url = "/investigations/"
+      description = "Search and filter every pack"
+    [[params.nav_dropdowns.items]]
+      title = "Unit planning hub"
+      icon = "🧭"
+      url = "/unit-planning/"
+      description = "Concepts, contexts, unit plans"
+    [[params.nav_dropdowns.items]]
+      title = "Enhanced MYP (2028)"
+      icon = "🌊"
+      url = "/enhanced-myp/"
+      description = "Timeline, crosswalk, converter"
+    [[params.nav_dropdowns.items]]
+      title = "Statement of inquiry"
+      icon = "✍️"
+      url = "/statement-of-inquiry/"
+      description = "Builder and 40 examples"
+    [[params.nav_dropdowns.items]]
+      title = "Thinking task of the week"
+      icon = "🧠"
+      url = "/thinking-task/"
+      description = "A free starter every week"
+  [[params.nav_dropdowns]]
     key = "mathematics"
     [[params.nav_dropdowns.items]]
       title = "All Mathematics"
@@ -144,6 +176,11 @@ summaryLength = 30
 
   [[params.nav_dropdowns]]
     key = "students"
+    [[params.nav_dropdowns.items]]
+      title = "Understand it"
+      icon = "🧪"
+      url = "/understand/"
+      description = "Interactive explainers: predict, try, explain."
     [[params.nav_dropdowns.items]]
       title = "Student Hub"
       icon = "🎓"

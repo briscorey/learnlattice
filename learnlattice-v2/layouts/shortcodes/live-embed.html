@@ -1,0 +1,9 @@
+{{- $prov := .Get "provider" | default "desmos" -}}
+{{- $id := .Get "id" -}}
+{{- $src := .Get "src" | default (cond (eq $prov "desmos") (printf "https://www.desmos.com/calculator/%s?embed" $id) (cond (eq $prov "geogebra") (printf "https://www.geogebra.org/material/iframe/id/%s" $id) (printf "https://polypad.amplify.com/embed/%s" $id))) -}}
+{{- $names := dict "desmos" "Desmos" "geogebra" "GeoGebra" "polypad" "Polypad" -}}
+<figure class="ll-fig ll-fig--engage ll-embed ll-reveal" data-ll="embed" data-src="{{ $src }}" data-title="{{ .Get "title" }}">
+  <div class="ll-fig-head"><span class="ll-fig-kind">Live {{ index $names $prov }}</span><h3 class="ll-fig-title">{{ .Get "title" }}</h3></div>
+  {{ with .Get "prompt" }}<p class="ll-prompt"><span>🎯</span><span>{{ . | markdownify }}</span></p>{{ end }}
+  <div class="ll-embed-face"><div style="font-size:2.6rem">🧮</div><p>{{ .Get "desc" | default "An interactive from a free, world-class maths tool." }}</p><button type="button" class="ll-btn ll-btn--solid" data-ll-load>▶ Load interactive {{ index $names $prov }}</button><p><small>Loads from {{ index $names $prov }} only when you click.</small></p></div>
+</figure>

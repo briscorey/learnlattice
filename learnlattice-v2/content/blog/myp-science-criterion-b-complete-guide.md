@@ -52,6 +52,16 @@ Students struggle most with formulating research questions that are genuinely te
 
 **Level 4. Justified question:** The Level 3 question plus reasoning: "I chose cress seeds because they germinate quickly, allowing data collection within one week. The temperature range spans from room temperature to the point where enzyme denaturation is expected."
 
+### Try it: design a fair test
+
+Students choose the independent variable, control the rest and run repeat trials with realistic data. Try changing two variables at once to see the fair-test check in action.
+
+{{< variable-lab >}}
+
+### Research questions and hypotheses at three levels
+
+{{< exemplar-viewer id="science-b-hypothesis" >}}
+
 ## Common Criterion B Mistakes
 
 **Mistake 1: Confusing hypothesis with prediction.** "I think the ball will bounce higher" is a prediction. "I hypothesise that increasing drop height will increase bounce height because gravitational potential energy is proportional to height, and more energy is available to convert to kinetic energy during the bounce" is a hypothesis. The difference is scientific reasoning.

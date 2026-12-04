@@ -1,0 +1,17 @@
+{{- $id := . -}}
+{{- $ex := index site.Data.exemplars $id -}}
+{{- with $ex -}}
+<figure class="ll-fig ll-fig--assess ll-reveal" data-ll="exemplar" aria-labelledby="ex-{{ $id }}">
+  <div class="ll-fig-head"><span class="ll-fig-kind">Exemplar viewer</span><span class="ll-crit ll-crit--{{ lower .criterion }}">Criterion {{ .criterion }}</span><h3 class="ll-fig-title" id="ex-{{ $id }}">{{ .title }}</h3></div>
+  <p class="ll-prompt"><span>🧐</span><span><b>Task:</b> {{ .task | markdownify }}</span></p>
+  <div class="ll-ex-levels" role="group" aria-label="Achievement band">{{ range .levels }}<button type="button" class="ll-btn" data-level-btn="{{ .band }}" aria-pressed="false">Level {{ .band }}</button>{{ end }}</div>
+  {{- range .levels }}
+  <div data-level="{{ .band }}" style="--hc:{{ .color | default "var(--c)" | safeCSS }}">
+    <div class="ll-ex-work">{{ .work | markdownify }}</div>
+    <ol class="ll-ex-notes">{{ range $i, $n := .notes }}<li data-n="{{ add $i 1 }}"><b class="n">{{ add $i 1 }}</b><span>{{ $n | markdownify }}</span></li>{{ end }}</ol>
+    <p class="ll-status"><b>Why this is Level {{ .band }}:</b> {{ .why | markdownify }}</p>
+  </div>
+  {{- end }}
+  <p class="ll-ex-disclaimer">{{ .disclaimer | default "Illustrative model responses written by LearnLattice to show the difference between bands. Real anonymised student work will be added as it is collected." }}</p>
+</figure>
+{{- end -}}

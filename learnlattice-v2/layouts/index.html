@@ -3,13 +3,21 @@
 {{ $resources := where .Site.RegularPages "Section" "resources" }}
 {{ $games := where $resources "Params.resource_types" "intersect" (slice "Interactive Game") }}
 {{ $totalGames := len $games }}
-{{ $startLinks := slice
-  (dict "title" "Mathematics" "url" "/subjects/mathematics/" "icon" "📐" "desc" "Algebra, geometry, statistics & more")
-  (dict "title" "Science" "url" "/subjects/science/" "icon" "🔬" "desc" "Physics, chemistry, biology & ecology")
-  (dict "title" "Games" "url" "/games/" "icon" "🎮" "desc" "Learn through interactive play")
-  (dict "title" "Assessment" "url" "/assessment/" "icon" "📊" "desc" "Rubrics, builder & comment bank")
-  (dict "title" "EAL Support" "url" "/eal/" "icon" "🌏" "desc" "Word walls, sentence frames & guides")
-  (dict "title" "Students" "url" "/students/" "icon" "🎒" "desc" "Quizzes, checklists & explainers")
+{{ $teach := slice
+  (dict "title" "Assessment hub" "url" "/assessment/" "icon" "📊" "desc" "Level ladders, exemplars, rubrics")
+  (dict "title" "Unit planning" "url" "/unit-planning/" "icon" "🧭" "desc" "Concepts, contexts, unit plans")
+  (dict "title" "Investigations" "url" "/investigations/" "icon" "🔬" "desc" "Search every free pack")
+  (dict "title" "Enhanced MYP" "url" "/enhanced-myp/" "icon" "🌊" "desc" "2028 timeline and tools")
+  (dict "title" "Thinking task" "url" "/thinking-task/" "icon" "🧠" "desc" "A free starter every week")
+  (dict "title" "Games" "url" "/games/" "icon" "🎮" "desc" "Learn through play")
+}}
+{{ $learn := slice
+  (dict "title" "Understand it" "url" "/understand/" "icon" "🎓" "desc" "Interactive explainers")
+  (dict "title" "Games" "url" "/games/" "icon" "🎮" "desc" "Play and practise")
+  (dict "title" "Revision" "url" "/revision/" "icon" "📖" "desc" "Quizzes and checklists")
+  (dict "title" "Vocabulary" "url" "/vocabulary/" "icon" "🔤" "desc" "Visual word lists")
+  (dict "title" "Student hub" "url" "/students/" "icon" "🎒" "desc" "Help and practice")
+  (dict "title" "Patterns" "url" "/understand/growing-patterns/" "icon" "🔵" "desc" "Try the pattern builder")
 }}
 
 <!-- ── HERO. full-bleed, wider ── -->
@@ -67,19 +75,14 @@
       </div>
     </div>
 
-    <aside class="hp-start-panel">
+    <aside class="hp-start-panel ll-path" data-ll="path">
       <h2>Find what you need</h2>
-      <div class="hp-start-grid">
-        {{ range $startLinks }}
-        <a class="hp-start-card" href="{{ .url }}">
-          <span class="hp-start-icon">{{ .icon }}</span>
-          <span class="hp-start-info">
-            <strong>{{ .title }}</strong>
-            <small>{{ .desc }}</small>
-          </span>
-        </a>
-        {{ end }}
+      <div class="ll-path-tabs" role="tablist" aria-label="Choose your path">
+        <button type="button" role="tab" id="path-teach" aria-controls="panel-teach" aria-selected="true">🧑‍🏫 I teach</button>
+        <button type="button" role="tab" id="path-learn" aria-controls="panel-learn" aria-selected="false" tabindex="-1">🎒 I'm a student</button>
       </div>
+      <div class="hp-start-grid ll-path-panel" id="panel-teach" role="tabpanel" aria-labelledby="path-teach">{{ range $teach }}<a class="hp-start-card" href="{{ .url }}"><span class="hp-start-icon">{{ .icon }}</span><span class="hp-start-info"><strong>{{ .title }}</strong><small>{{ .desc }}</small></span></a>{{ end }}</div>
+      <div class="hp-start-grid ll-path-panel" id="panel-learn" role="tabpanel" aria-labelledby="path-learn" hidden>{{ range $learn }}<a class="hp-start-card" href="{{ .url }}"><span class="hp-start-icon">{{ .icon }}</span><span class="hp-start-info"><strong>{{ .title }}</strong><small>{{ .desc }}</small></span></a>{{ end }}</div>
     </aside>
   </div>
 </section>
@@ -139,6 +142,12 @@
 {{ partial "featured-investigations.html" . }}
 
 <!-- ── STUDENT QUICK-FIND ── -->
+<section class="ll-hub-body" aria-labelledby="galaxy-h" style="padding-top:2.5rem;padding-bottom:1rem">
+  <h2 id="galaxy-h" style="text-align:center">🌌 The whole library at a glance</h2>
+  <p style="text-align:center;max-width:60ch;margin:0 auto">Every MYP key concept, sized by how many free resources explore it. Click a star to dive in.</p>
+  {{ partial "visual/galaxy.html" . }}
+</section>
+
 <section class="hp-grades reveal" aria-labelledby="hp-grades-heading">
   <div class="hp-grades-inner">
     <div class="hp-grades-header">

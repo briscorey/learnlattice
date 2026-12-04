@@ -52,6 +52,20 @@ At levels 3-4, a student writes: "There may have been some errors in our experim
 
 A student who always draws a line graph regardless of data type is capped at levels 5-6. A student who explains *why* they chose a scatter plot over a line graph demonstrates level 7-8 communication about their processing choices.
 
+### Try it: process real-looking data
+
+Edit the data, add a line of best fit and let the tool flag the anomaly. Then ask students to write the evaluation sentence that explains it.
+
+{{< live-graph title="Dissolving time vs temperature: process and evaluate" >}}
+Temperature (°C), Time (s)
+20, 118
+30, 92
+40, 74
+50, 86
+60, 49
+70, 41
+{{< /live-graph >}}
+
 ## Free Criterion C Science Resources on LearnLattice
 
 - [Acids, Bases, and Neutralisation Investigation](/resources/acids-bases-and-neutralisation-investigation/). MYP Year 2, MYP Year 3

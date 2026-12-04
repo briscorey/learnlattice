@@ -1,0 +1,10 @@
+{{- $p := .process | default "filtration" -}}
+{{- $sum := dict "filtration" "Filtration: pour a mixture through filter paper; insoluble solid stays as residue, liquid passes through as filtrate." "evaporation" "Evaporation: heat a solution so the solvent evaporates and the dissolved solid is left as crystals." "distillation" "Distillation: boil a solution, condense the vapour in a cooled condenser and collect the pure solvent." "chromatography" "Chromatography: solvent rises up paper and carries dyes different distances, separating a mixture of dyes; Rf = dye distance ÷ solvent distance." -}}
+<figure class="ll-fig ll-fig--explain ll-proc ll-reveal" data-ll="process" data-process="{{ $p }}" tabindex="-1" aria-labelledby="pa-{{ .id }}">
+  <div class="ll-fig-head"><span class="ll-fig-kind">Process animator</span><h3 class="ll-fig-title" id="pa-{{ .id }}">{{ .title | default "Step through it" }}: <span data-proc-title></span></h3></div>
+  <div class="ll-proc-tabs"></div>
+  <div class="ll-proc-stage" data-stage></div>
+  <p class="ll-proc-caption" data-caption aria-live="polite"></p>
+  <div class="ll-controls"><button type="button" class="ll-btn" data-prev>◀ Back</button><button type="button" class="ll-btn ll-btn--solid" data-next>Next ▶</button><button type="button" class="ll-btn" data-play aria-pressed="false">▶ Play</button><span class="ll-proc-dots" aria-hidden="true"></span></div>
+  <details class="ll-alt"><summary>Text version</summary><ul>{{ range split $p "," }}<li>{{ index $sum . }}</li>{{ end }}</ul></details>
+</figure>

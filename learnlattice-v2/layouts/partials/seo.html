@@ -30,6 +30,11 @@
   {{- end -}}
 {{- end -}}
 
+{{- /* Generated per-page share card (title on a subject-coloured card) */ -}}
+{{- if and (not .IsHome) .IsPage (or (in (slice "resources" "blog" "assessment" "understand") .Section) .Params.hub) -}}
+  {{- with partial "visual/og-image.html" . -}}{{- $ogImage = .RelPermalink -}}{{- $ogImageType = "image/jpeg" -}}{{- end -}}
+{{- end -}}
+
 {{/* Canonical URL */}}
 <link rel="canonical" href="{{ $url }}">
 {{ if .IsTranslated }}{{ range .Translations }}

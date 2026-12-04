@@ -29,6 +29,13 @@
 
   <div class="blog-single-body">
     {{ .Content }}
+    {{/* Criterion guides: the level ladder for that criterion */}}
+    {{ with findRESubmatch `myp-(math|science)-criterion-([a-d])-complete-guide` .File.ContentBaseName 1 }}
+      {{ $m := index . 0 }}
+      <h2>Climb the levels: Criterion {{ upper (index $m 2) }} at a glance</h2>
+      {{ partial "visual/level-ladder.html" (dict "subject" (index $m 1) "criterion" (index $m 2)) }}
+    {{ end }}
+    {{ partial "visual/share.html" . }}
   </div>
 
   {{ partial "newsletter.html" . }}

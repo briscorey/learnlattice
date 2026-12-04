@@ -1,0 +1,21 @@
+{{- /* "What you get" box: lists the parts of the pack that this page actually has. */ -}}
+{{- $p := .Params -}}
+{{- $items := slice -}}
+{{- if $p.warmup }}{{ $items = $items | append "🔥 Warm-up" }}{{ end -}}
+{{- if $p.timeline }}{{ $items = $items | append "⏱ Lesson timeline" }}{{ end -}}
+{{- if $p.teacher_moves }}{{ $items = $items | append (printf "🧭 %d teacher moves" (len $p.teacher_moves)) }}{{ end -}}
+{{- if $p.misconceptions }}{{ $items = $items | append (printf "⚠️ %d misconceptions" (len $p.misconceptions)) }}{{ end -}}
+{{- if $p.self_check }}{{ $items = $items | append "✅ Student self-check" }}{{ end -}}
+{{- if $p.quick_check }}{{ $items = $items | append (printf "📊 %d-question quiz" (len $p.quick_check)) }}{{ end -}}
+{{- if $p.sentence_starters }}{{ $items = $items | append "✏️ Sentence starters" }}{{ end -}}
+{{- if $p.differentiated }}{{ $items = $items | append "🎯 3-level tasks" }}{{ end -}}
+{{- if $p.exit_ticket }}{{ $items = $items | append "🎫 Exit ticket" }}{{ end -}}
+{{- if $p.hints }}{{ $items = $items | append "💡 Hints" }}{{ end -}}
+{{- if $p.handout_url }}{{ $items = $items | append "📄 Handout" }}{{ end -}}
+{{- if ge (len $items) 3 -}}
+<div class="ll-wyg" aria-label="What this pack includes">
+  <div class="ll-wyg-title">📦 What you get in this pack</div>
+  {{- range $items }}<span>{{ . }}</span>{{ end }}
+  <span>🖥 Present mode</span><span>🖨 Printable</span>
+</div>
+{{- end -}}

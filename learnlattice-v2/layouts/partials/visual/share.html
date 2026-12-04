@@ -1,0 +1,8 @@
+{{- /* Share + Pinterest bar. Uses the generated 2:3 pin when available. */ -}}
+{{- $pin := partial "visual/pin-image.html" . -}}
+<div class="ll-share" aria-label="Share this page">
+  <span class="ll-label">Share:</span>
+  {{ with $pin }}<a href="https://www.pinterest.com/pin/create/button/?url={{ $.Permalink | urlquery }}&media={{ .Permalink | urlquery }}&description={{ printf "%s | Free MYP resource from LearnLattice" $.Title | urlquery }}" target="_blank" rel="noopener">📌 Save to Pinterest</a>{{ end }}
+  <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ .Permalink | urlquery }}" target="_blank" rel="noopener">💼 LinkedIn</a>
+  <a href="mailto:?subject={{ .Title | urlquery }}&body={{ .Permalink | urlquery }}">✉️ Email a colleague</a>
+</div>

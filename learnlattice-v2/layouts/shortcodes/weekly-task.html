@@ -1,0 +1,10 @@
+{{- $tasks := site.Data.thinking_tasks -}}
+<div data-ll="weekly">
+  <figure class="ll-fig ll-fig--engage" style="--c:var(--ll-pink)">
+    <div class="ll-fig-head"><span class="ll-fig-kind">This week</span><span class="ll-count" data-week-label></span></div>
+    <div data-this-week style="font-size:1.15rem">{{ with index $tasks 0 }}<h3>{{ .icon }} {{ .title }}</h3><p>{{ .prompt }}</p>{{ end }}</div>
+    <div class="ll-controls"><button type="button" class="ll-btn ll-btn--solid" onclick="document.documentElement.requestFullscreen&&this.closest('figure').requestFullscreen()">🖥 Project full screen</button><button type="button" class="ll-btn" onclick="window.print()">🖨 Print</button></div>
+  </figure>
+  <h2>The archive</h2>
+  <div class="ll-cards">{{ range $tasks }}<a class="ll-card {{ cond (eq .subject "Mathematics") "ll-c-indigo" "ll-c-lime" }}" href="{{ .link }}" data-task><span class="ll-card-icon">{{ .icon }}</span><strong>{{ .title }}</strong><small>{{ .prompt }}</small><span class="ll-card-meta"><span>{{ .subject }}</span></span></a>{{ end }}</div>
+</div>

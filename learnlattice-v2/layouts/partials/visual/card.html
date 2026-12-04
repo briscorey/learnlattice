@@ -1,0 +1,47 @@
+{{- /* Build-time share image. Call with (dict "page" . "kind" "pin"|"og").
+       Returns an image resource (JPEG) with the page title set on a subject-coloured card. */ -}}
+{{- $p := .page -}}
+{{- $kind := .kind | default "og" -}}
+{{- $key := "default" -}}
+{{- $kicker := "MYP RESOURCES" -}}
+{{- if eq $p.Section "resources" -}}
+  {{- with index ($p.Params.subjects | default slice) 0 }}{{ $key = . | urlize }}{{ $kicker = printf "MYP %s" (upper .) }}{{ end -}}
+  {{- with index ($p.Params.resource_types | default slice) 0 }}{{ $kicker = printf "%s · %s" $kicker (upper .) }}{{ end -}}
+{{- else if eq $p.Section "blog" -}}{{ $key = "blog" }}{{ $kicker = "MYP TEACHING GUIDE" -}}
+{{- else if eq $p.Section "games" -}}{{ $key = "games" }}{{ $kicker = "FREE CLASSROOM GAME" -}}
+{{- else if eq $p.Section "assessment" -}}{{ $key = "assessment" }}{{ $kicker = "MYP ASSESSMENT" -}}
+{{- else if $p.Params.hub -}}{{ $key = $p.Params.hub_card | default "default" }}{{ $kicker = upper ($p.Params.eyebrow | default "LEARNLATTICE HUB") -}}
+{{- end -}}
+{{- $base := resources.Get (printf "cards/%s-%s.png" $kind $key) | default (resources.Get (printf "cards/%s-default.png" $kind)) -}}
+{{- $bold := resources.Get "fonts/Outfit-Bold.ttf" -}}
+{{- $med := resources.Get "fonts/Outfit-Medium.ttf" -}}
+{{- $title := $p.Params.card_title | default $p.LinkTitle -}}
+{{- $isPin := eq $kind "pin" -}}
+{{- $W := cond $isPin 1000 1200 -}}
+{{- $size := cond $isPin 74 58 -}}
+{{- $maxc := cond $isPin 19 30 -}}
+{{- $maxLines := cond $isPin 6 3 -}}
+{{- /* word wrap */ -}}
+{{- $lines := slice -}}{{- $cur := "" -}}
+{{- range split $title " " -}}
+  {{- $try := cond (eq $cur "") . (printf "%s %s" $cur .) -}}
+  {{- if and (gt (len $try) $maxc) (ne $cur "") -}}{{ $lines = $lines | append $cur }}{{ $cur = . }}{{- else -}}{{ $cur = $try }}{{- end -}}
+{{- end -}}
+{{- $lines = $lines | append $cur -}}
+{{- if gt (len $lines) $maxLines -}}{{ $lines = first $maxLines $lines }}{{- end -}}
+{{- $x := cond $isPin 120 120 -}}
+{{- $y := cond $isPin 560 190 -}}
+{{- $filters := slice (images.Text $kicker (dict "font" $bold "size" (cond $isPin 30 24) "color" "#0d9488" "x" $x "y" (sub $y (cond $isPin 90 70)))) -}}
+{{- range $i, $l := $lines -}}
+  {{- $filters = $filters | append (images.Text $l (dict "font" $bold "size" $size "color" "#0f172a" "x" $x "y" (add $y (mul $i (add $size 14))))) -}}
+{{- end -}}
+{{- $sub := "" -}}
+{{- with $p.Params.year_levels }}{{ $sub = delimit (first 2 .) " · " }}{{ end -}}
+{{- if and $isPin $sub -}}
+  {{- $filters = $filters | append (images.Text $sub (dict "font" $med "size" 34 "color" "#475569" "x" $x "y" (add $y (mul (len $lines) (add $size 14)) 30))) -}}
+{{- end -}}
+{{- $filters = $filters | append (images.Text "learnlattice.org · free MYP Maths & Science" (dict "font" $med "size" (cond $isPin 30 24) "color" "#0f172a" "x" (cond $isPin 140 172) "y" (cond $isPin 1408 512))) -}}
+{{- if $isPin -}}{{- $filters = $filters | append (images.Text "Free  ·  No login  ·  Ready to teach" (dict "font" $med "size" 32 "color" "#0d9488" "x" $x "y" 1170)) -}}{{- end -}}
+{{- $img := $base | images.Filter $filters -}}
+{{- $img = $img.Process "jpg q82" -}}
+{{- return $img -}}
