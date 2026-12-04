@@ -2,7 +2,7 @@
 title: "Growing Patterns and the nth Term: Interactive Pattern Builder"
 description: "Drag a slider to grow dot and matchstick patterns, see the table and graph update, find the rule and justify it from the picture: the heart of MYP Maths Criterion B."
 weight: 3
-art: ""
+art_icon: "dots"
 color: "ll-c-indigo"
 eyebrow: "Maths · Criterion B"
 badges: ["Interactive", "Maths"]
@@ -14,8 +14,8 @@ misconceptions:
     why: "The table goes up by 3 each time"
     truth: "'Add 3' tells you how to get the next stage. A general rule like 3n + 1 tells you ANY stage directly."
 next:
-  - { title: "Maths Criterion B guide", url: "/blog/myp-math-criterion-b-complete-guide/", icon: "", desc: "The full guide for teachers.", color: "ll-c-indigo" }
-  - { title: "Graphs and anomalies", url: "/understand/graphs-and-anomalies/", icon: "", desc: "What a straight-line graph tells you.", color: "ll-c-sky" }
+  - { title: "Maths Criterion B guide", url: "/blog/myp-math-criterion-b-complete-guide/", icon: "note", desc: "The full guide for teachers.", color: "ll-c-indigo" }
+  - { title: "Graphs and anomalies", url: "/understand/graphs-and-anomalies/", icon: "graph", desc: "What a straight-line graph tells you.", color: "ll-c-sky" }
 ---
 
 A **growing pattern** changes by the same rule at every stage. In MYP Criterion B you find that rule, test it, and then **justify** why it must work.

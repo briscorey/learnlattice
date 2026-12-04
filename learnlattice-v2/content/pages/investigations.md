@@ -8,7 +8,7 @@ hub: true
 eyebrow: "Investigations library"
 hero_title: "Every investigation, one search away"
 lead: "Filter by subject, grade and MYP criterion. Every pack is free, printable and ready to project."
-art: ""
+art_icon: "magnifier"
 color: "ll-c-violet"
 ---
 

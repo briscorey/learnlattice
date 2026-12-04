@@ -2,7 +2,7 @@
 title: "Separating Mixtures: Filtration, Evaporation, Distillation, Chromatography"
 description: "Step through filtration, evaporation, distillation and chromatography as animated diagrams, then plan how to separate sand, salt and iron filings."
 weight: 2
-art: ""
+art_icon: "funnel"
 color: "ll-c-sun"
 eyebrow: "Science · Grades 6 to 7"
 badges: ["Animated", "Science"]
@@ -17,8 +17,8 @@ misconceptions:
     why: "Pen is neater"
     truth: "Pen ink is a mixture of dyes too and would run with the solvent. Always use pencil."
 next:
-  - { title: "Particles and states", url: "/understand/particles-and-states/", icon: "", desc: "The particle model behind every technique.", color: "ll-c-sky" }
-  - { title: "Separation games", url: "/games/", icon: "", desc: "Practise choosing the right technique.", color: "ll-c-pink" }
+  - { title: "Particles and states", url: "/understand/particles-and-states/", icon: "atom", desc: "The particle model behind every technique.", color: "ll-c-sky" }
+  - { title: "Separation games", url: "/games/", icon: "gamepad", desc: "Practise choosing the right technique.", color: "ll-c-pink" }
 ---
 
 A mixture contains substances that are **not chemically joined**, so we can separate them using differences in their **physical properties**: particle size, solubility, boiling point or how far they travel up paper.

@@ -4,7 +4,7 @@
   <div class="ll-hub-body">
     {{ .Content }}
     <h2>Pick a topic</h2>
-    <div class="ll-cards">{{ range .Pages.ByWeight }}<a class="ll-card {{ .Params.color | default "ll-c-teal" }}" href="{{ .RelPermalink }}"><span class="ll-card-icon">{{ .Params.art }}</span><strong>{{ .Title }}</strong><small>{{ .Description }}</small><span class="ll-card-meta">{{ range .Params.badges }}<span>{{ . }}</span>{{ end }}</span></a>{{ end }}</div>
+    <div class="ll-cards">{{ range .Pages.ByWeight }}<a class="ll-card {{ .Params.color | default "ll-c-teal" }}" href="{{ .RelPermalink }}"><span class="ll-card-icon">{{ partial "icon.html" (.Params.art_icon | default "bulb") }}</span><strong>{{ .Title }}</strong><small>{{ .Description }}</small><span class="ll-card-meta">{{ range .Params.badges }}<span>{{ . }}</span>{{ end }}</span></a>{{ end }}</div>
   </div>
 </article>
 {{ end }}

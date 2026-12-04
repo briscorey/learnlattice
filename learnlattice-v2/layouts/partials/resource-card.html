@@ -4,8 +4,8 @@
 {{ with .Params.subjects }}{{ $subject = index . 0 | urlize }}{{ $subjectLabel = index . 0 }}{{ end }}
 {{ with .Params.resource_types }}{{ $resourceType = index . 0 }}{{ end }}
 
-{{ $typeIcons := dict "Investigation Pack" "" "Unit Plan" "" "Worksheet" "" "Lab Activity" "" "Interactive Game" "" "Simulation Activity" "" "Fieldwork Study" "" "Observation Log" "" "Data Analysis" "" "Case Study" "" "Comparison Task" "" }}
-{{ $typeIcon := index $typeIcons $resourceType | default "" }}
+{{ $typeIcons := dict "Investigation Pack" "magnifier" "Unit Plan" "clipboard" "Worksheet" "note" "Lab Activity" "beaker" "Interactive Game" "gamepad" "Simulation Activity" "atom" "Fieldwork Study" "leaf" "Observation Log" "book" "Data Analysis" "graph" "Case Study" "globe" "Comparison Task" "ruler" }}
+{{ $typeIcon := index $typeIcons $resourceType | default "note" }}
 
 {{ $subjectColor := "teal" }}
 {{ if eq $subject "mathematics" }}{{ $subjectColor = "teal" }}{{ end }}
@@ -32,7 +32,7 @@
     <img class="resource-thumb-svg" src="/img/subjects/{{ $svgFile }}.svg" alt="" loading="lazy" aria-hidden="true">
     {{ with .Params.formula }}<div class="formula">{{ . }}</div>{{ end }}
     <div class="resource-thumb-overlay">
-      <span class="resource-thumb-type-icon">{{ $typeIcon }}</span>
+      <span class="resource-thumb-type-icon">{{ partial "icon.html" $typeIcon }}</span>
       <span class="resource-thumb-type-label">{{ $resourceType }}</span>
     </div>
     {{/* Hover preview */}}

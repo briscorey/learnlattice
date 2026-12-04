@@ -2,7 +2,7 @@
 title: "Plant Cells: Interactive Labelled Diagram"
 description: "Tap each part of a plant cell to see what it does, then hide the labels and test yourself. Includes the differences between plant and animal cells."
 weight: 6
-art: ""
+art_icon: "microscope"
 color: "ll-c-lime"
 eyebrow: "Science · Biology"
 badges: ["Diagram", "Biology"]
@@ -14,8 +14,8 @@ misconceptions:
     why: "Both are at the edge of the cell"
     truth: "The wall is a rigid outer layer (plants only). The membrane is a thin layer inside it that controls what enters and leaves."
 next:
-  - { title: "Particles and states", url: "/understand/particles-and-states/", icon: "", desc: "How diffusion moves particles in and out of cells.", color: "ll-c-sky" }
-  - { title: "Games", url: "/games/", icon: "", desc: "Explore cells in Cell Explorer and more.", color: "ll-c-pink" }
+  - { title: "Particles and states", url: "/understand/particles-and-states/", icon: "atom", desc: "How diffusion moves particles in and out of cells.", color: "ll-c-sky" }
+  - { title: "Games", url: "/games/", icon: "gamepad", desc: "Explore cells in Cell Explorer and more.", color: "ll-c-pink" }
 ---
 
 Plant cells and animal cells share a nucleus, cytoplasm, a cell membrane and mitochondria. Plant cells also have a **cell wall**, **chloroplasts** and a large permanent **vacuole**.

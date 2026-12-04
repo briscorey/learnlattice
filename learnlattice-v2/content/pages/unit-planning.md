@@ -9,7 +9,7 @@ hub_card: "default"
 eyebrow: "Unit planning hub"
 hero_title: "Plan a great MYP unit in an afternoon"
 lead: "Concepts, contexts, statements of inquiry and ready-made unit plans, all in one place and all free."
-art: ""
+art_icon: "clipboard"
 color: "ll-c-teal"
 jump:
   - { label: "Tools", url: "#tools" }
@@ -17,12 +17,12 @@ jump:
   - { label: "Worked example", url: "#worked" }
   - { label: "Unit plans", url: "#units" }
 tools:
-  - { title: "Statement of inquiry builder", url: "/statement-of-inquiry/#builder", icon: "", desc: "Build, check and improve a statement of inquiry, with 40 examples.", color: "ll-c-sky", meta: ["Tool", "Free"] }
-  - { title: "Enhanced MYP hub", url: "/enhanced-myp/", icon: "", desc: "Confirmed 2028 timeline, reported changes, crosswalk and converter.", color: "ll-c-sun", meta: ["2028", "Living guide"] }
-  - { title: "Key concepts", url: "/key-concepts/", icon: "", desc: "Every key concept with the resources that use it.", color: "ll-c-violet" }
-  - { title: "Global contexts", url: "/global-contexts/", icon: "", desc: "Each context with Maths and Science units that fit it.", color: "ll-c-lime" }
-  - { title: "Concept map", url: "/concept-map/", icon: "", desc: "An interactive map of how every resource connects.", color: "ll-c-pink" }
-  - { title: "Unit sequences", url: "/sequences/", icon: "", desc: "Lessons in order, from hook to summative.", color: "ll-c-indigo" }
+  - { title: "Statement of inquiry builder", url: "/statement-of-inquiry/#builder", icon: "pen", desc: "Build, check and improve a statement of inquiry, with 40 examples.", color: "ll-c-sky", meta: ["Tool", "Free"] }
+  - { title: "Enhanced MYP hub", url: "/enhanced-myp/", icon: "wave", desc: "Confirmed 2028 timeline, reported changes, crosswalk and converter.", color: "ll-c-sun", meta: ["2028", "Living guide"] }
+  - { title: "Key concepts", url: "/key-concepts/", icon: "bulb", desc: "Every key concept with the resources that use it.", color: "ll-c-violet" }
+  - { title: "Global contexts", url: "/global-contexts/", icon: "globe", desc: "Each context with Maths and Science units that fit it.", color: "ll-c-lime" }
+  - { title: "Concept map", url: "/concept-map/", icon: "atom", desc: "An interactive map of how every resource connects.", color: "ll-c-pink" }
+  - { title: "Unit sequences", url: "/sequences/", icon: "clipboard", desc: "Lessons in order, from hook to summative.", color: "ll-c-indigo" }
 ---
 
 ## Planning tools {#tools}

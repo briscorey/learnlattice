@@ -88,7 +88,7 @@
       {{ $critExemplars := where $allExemplars "Params.tags" "intersect" (slice $tag) }}
       {{ if gt (len $critExemplars) 0 }}
       <div style="margin-bottom:28px">
-        <h3 style="font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--ink);margin-bottom:12px;display:flex;align-items:center;gap:8px">
+        <h3 style="font-family:'Fraunces',serif;font-size:1.1rem;color:var(--ink);margin-bottom:12px;display:flex;align-items:center;gap:8px">
           <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;font-size:.82rem;font-weight:700;color:#fff;
           {{ if eq $criterion "A" }}background:#0D9488{{ end }}
           {{ if eq $criterion "B" }}background:#2563eb{{ end }}
@@ -96,7 +96,7 @@
           {{ if eq $criterion "D" }}background:#d97706{{ end }}
           ">{{ $criterion }}</span>
           Criterion {{ $criterion }} Exemplars
-          <span style="font-size:.72rem;color:var(--ink-muted);font-weight:400;font-family:'JetBrains Mono',monospace">{{ len $critExemplars }}</span>
+          <span style="font-size:.72rem;color:var(--ink-muted);font-weight:400;font-family:'Atkinson Hyperlegible',monospace">{{ len $critExemplars }}</span>
         </h3>
         <div class="resources-grid">
           {{ range $critExemplars }}
