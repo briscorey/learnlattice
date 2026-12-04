@@ -36,21 +36,24 @@
 
     bench: function (g, s, p, c) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var end = tDissolve(+p.T, p.form, p.stir) * s.judge, left = Math.max(0, 1 - s.t / end), T = +p.T;
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      S('path', { d: 'M130 140v200q0 12 12 12h156q12 0 12-12v-200', class: 'glass' }, g);
-      S('rect', { x: 132, y: 190, width: 176, height: 160, fill: T >= 60 ? '#f3d9c9' : '#cfe3f5', 'fill-opacity': 0.6 }, g);
-      if (left > 0) {
-        if (p.form === 'cube') { var sz = 40 * Math.cbrt(left); S('rect', { x: 220 - sz / 2, y: 346 - sz, width: sz, height: sz, fill: '#fff', stroke: '#bbb' }, g); }
-        else { var n = Math.ceil((p.form === 'icing' ? 90 : 45) * left), rnd = LLLab.rng(3); for (var i = 0; i < n; i++) S('rect', { x: 140 + rnd() * 160, y: 342 - rnd() * (p.stir === 'yes' && s.t > 0 ? 120 : 14), width: p.form === 'icing' ? 2 : 4, height: p.form === 'icing' ? 2 : 4, fill: '#fff', stroke: '#bbb', 'stroke-width': 0.4 }, g); }
-      }
-      if (p.stir === 'yes' && s.t > 0 && left > 0) { var a = c.t * 6; S('line', { x1: 220 + 40 * Math.cos(a), y1: 130, x2: 220 + 30 * Math.cos(a), y2: 330, stroke: '#888', 'stroke-width': 4, 'stroke-linecap': 'round' }, g); }
-      S('text', { x: 480, y: 150, class: 'value', 'text-anchor': 'middle', style: 'font-size:34px' }, g).textContent = Math.round(Math.min(s.t, end)) + ' s';
-      S('text', { x: 480, y: 176, class: 'label', 'text-anchor': 'middle' }, g).textContent = left > 0 ? 'stopwatch running' : 'last crystal gone';
-      S('text', { x: 480, y: 220, class: 'value', 'text-anchor': 'middle' }, g).textContent = T + ' °C water';
+      var A = LLLab.art, end = tDissolve(+p.T, p.form, p.stir) * s.judge, left = Math.max(0, 1 - s.t / end), T = +p.T, cx = 220;
+      A.bench(g);
+      A.beaker(g, { x: cx, y: 358, w: 180, h: 210, level: 0.78, col: T >= 60 ? '#f6dccb' : '#cfe3f5', op: 0.7, inside: function () {
+        if (left > 0) {
+          if (p.form === 'cube') { var sz = 40 * Math.cbrt(left); S('rect', { x: cx - sz / 2, y: 350 - sz, width: sz, height: sz, rx: 3, fill: '#fff', stroke: '#c8c8c8' }, g); }
+          else { var n = Math.ceil((p.form === 'icing' ? 90 : 45) * left), rnd = LLLab.rng(3); for (var i = 0; i < n; i++) S('rect', { x: cx - 80 + rnd() * 160, y: 346 - rnd() * (p.stir === 'yes' && s.t > 0 ? 120 : 14), width: p.form === 'icing' ? 2.2 : 4.2, height: p.form === 'icing' ? 2.2 : 4.2, fill: '#fff', stroke: '#bbb', 'stroke-width': 0.4 }, g); }
+        }
+      } });
+      if (p.stir === 'yes' && s.t > 0 && left > 0) { var a = c.t * 6; S('line', { x1: cx + 40 * Math.cos(a), y1: 120, x2: cx + 30 * Math.cos(a), y2: 340, stroke: '#cfe0ee', 'stroke-width': 7, 'stroke-linecap': 'round' }, g); S('line', { x1: cx + 40 * Math.cos(a), y1: 120, x2: cx + 30 * Math.cos(a), y2: 340, stroke: '#9cbfdc', 'stroke-width': 1.5 }, g); }
+      A.thermometer(g, cx + 66, 110, 340, (T - 10) / 80, T + ' °C');
+      if (T >= 60) for (var k = 0; k < 3; k++) S('path', { d: 'M' + (cx - 40 + k * 30) + ' 136q-8 -12 0 -24t0 -24', fill: 'none', stroke: '#cbd5e1', 'stroke-width': 4, 'stroke-linecap': 'round', opacity: 0.6 }, g);
+      A.stopwatch(g, 480, 358, Math.min(s.t, end));
+      A.pill(g, 480, 200, left > 0 ? (s.t > 0 ? 'dissolving…' : 'ready: press Start') : 'last crystal gone!', left > 0 ? '#0E7490' : '#15803D');
+      A.tag(g, cx - 60, 330, 60, 120, { cube: 'sugar cube', granulated: 'granulated sugar', icing: 'icing sugar' }[p.form] || p.form, '#A16207');
     },
 
     particles: {
+      focus: { x: 220, y: 330, r: 24 },
       legend: [{ color: '#f2c230', label: 'Sugar molecule' }, { color: '#9cc7e8', label: 'Water molecule' }],
       init: function (p, w, h, r) { var ps = []; for (var i = 0; i < 60; i++) ps.push({ x: r() * w, y: r() * h, a: r() * 6.28 }); var su = []; for (i = 0; i < 25; i++) su.push({ hx: w / 2 - 50 + (i % 5) * 20, hy: h - 110 + Math.floor(i / 5) * 20, x: 0, y: 0, free: false, a: r() * 6.28 }); return { ps: ps, su: su, r: r }; },
       frame: function (P, s, p, dt, w, h, g) {

@@ -56,6 +56,7 @@
         time: Math.round(s.t), vol: v, ntu: v > 0 ? d.ntu : null, flow: s.t >= d.time ? d.time : null };
     },
     readoutText: function (r) { return 'Time: ' + r.time + ' s  ·  Filtered water: ' + r.vol + ' cm³' + (r.ntu != null ? '  ·  Turbidity: ' + r.ntu.toFixed(1) + ' NTU' : ''); },
+    tiles: ['flow', 'vol', 'ntu'],
     columns: [{ key: 'pre', label: 'Before filtering' }, { key: 'layers', label: 'Layers, top to bottom' }, { key: 'flow', label: 'Time to filter (s)', dp: 0 }, { key: 'vol', label: 'Volume (cm³)', dp: 0 }, { key: 'ntu', label: 'Turbidity (NTU)', dp: 1 }],
     graph: { x: 'flow', y: 'ntu', xLabel: 'Time to filter 200 cm³ (s)', yLabel: 'Turbidity of filtered water (NTU)', join: false, xMax: function () { return 100; }, yMax: function () { return 50; },
       series: function (p) { return name(p); } },
@@ -63,42 +64,33 @@
 
     bench: function (g, s, p, c) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var d = design(p), prog = Math.min(1, s.t / d.time), running = s.t > 0 && prog < 1;
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      // filter column (cut plastic bottle)
-      var x = 120, w = 120, y0 = 70, h = 170;
-      var lh = d.layers.length ? (h - 50) / d.layers.length : 0;
-      d.layers.forEach(function (m, i) {
-        var M = MAT[m], ly = y0 + 50 + i * lh, rnd = LLLab.rng(i + 3);
-        S('rect', { x: x + 2, y: ly, width: w - 4, height: lh, fill: M.col, 'fill-opacity': 0.9 }, g);
-        var gs = m === 'gravel' ? 7 : m === 'coarse' ? 3 : 1.6;
-        if (m !== 'cotton' && m !== 'charcoal') for (var k = 0; k < (m === 'gravel' ? 30 : 60); k++) S('circle', { cx: x + 6 + rnd() * (w - 12), cy: ly + 3 + rnd() * (lh - 6), r: gs, fill: 'rgba(0,0,0,.12)' }, g);
-        S('text', { x: x - 10, y: ly + lh / 2 + 4, class: 'label', 'text-anchor': 'end' }, g).textContent = M.label;
-      });
-      // dirty water waiting on top
+      var A = LLLab.art, d = design(p), prog = Math.min(1, s.t / d.time), running = s.t > 0 && prog < 1;
+      A.bench(g);
+      A.stand(g, { x: 60, top: 40, arms: [{ y: 150, to: 120, jaw: true }] });
+      // filter column: an upside-down cut plastic bottle
+      var x = 120, w = 120, y0 = 70, h = 170, lh = d.layers.length ? (h - 50) / d.layers.length : 0;
       var top = 1 - prog;
-      if (top > 0.01) S('rect', { x: x + 2, y: y0 + 50 - 46 * top, width: w - 4, height: 46 * top, fill: muddy(p.pre === 'none' ? 400 : p.pre === 'settle' ? 120 : 15) }, g);
-      S('path', { d: 'M' + x + ' ' + y0 + 'V' + (y0 + h) + 'l' + (w / 2 - 10) + ' 30h20l' + (w / 2 - 10) + ' -30V' + y0, class: 'glass' }, g);
-      if (d.clog > 0.5) S('text', { x: x + w / 2, y: y0 - 10, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'clogging: grit is blocking a fine layer';
-      // drips
-      if (running) for (var i2 = 0; i2 < 3; i2++) { var ph = (c.t * 2 + i2 / 3) % 1; S('circle', { cx: x + w / 2, cy: y0 + h + 34 + ph * 40, r: 3, fill: muddy(d.ntu) }, g); }
-      // collecting beaker
-      var bx = x + 10, by = 280;
-      S('path', { d: 'M' + bx + ' ' + by + 'v70q0 8 8 8h84q8 0 8-8v-70', class: 'glass' }, g);
-      var lv = 66 * prog;
-      if (lv > 0.5) S('rect', { x: bx + 2, y: by + 76 - lv, width: 96, height: lv, fill: muddy(d.ntu) }, g);
-      // turbidity meter and reference
-      S('rect', { x: 400, y: 120, width: 190, height: 120, rx: 12, fill: 'var(--lab-card)', stroke: 'var(--lab-line)', 'stroke-width': 2 }, g);
-      S('rect', { x: 416, y: 140, width: 158, height: 52, rx: 6, class: 'lcd' }, g);
-      S('text', { x: 495, y: 176, class: 'lcd-text', 'text-anchor': 'middle' }, g).textContent = prog > 0 ? d.ntu.toFixed(1) + ' NTU' : '---';
-      S('text', { x: 495, y: 216, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'Turbidity meter';
-      var verdict = prog <= 0 ? '' : d.ntu < 1 ? 'Below 1 NTU: ready to disinfect' : d.ntu < 5 ? 'Looks clear (1 to 5 NTU)' : d.ntu < 25 ? 'Visibly cloudy' : 'Murky';
-      S('text', { x: 495, y: 268, class: 'value', 'text-anchor': 'middle', style: 'font-size:14px' }, g).textContent = verdict;
-      S('text', { x: 495, y: 292, class: 'label', 'text-anchor': 'middle' }, g).textContent = prog > 0 ? 'Not safe to drink: may carry germs' : '';
-      S('text', { x: 320, y: 388, class: 'label', 'text-anchor': 'middle' }, g).textContent = '200 cm³ of muddy water through: ' + name(p);
+      if (top > 0.01) A.liquid(g, 'M' + (x + 2) + ' ' + (y0 + 50 - 46 * top) + 'h' + (w - 4) + 'v' + 46 * top + 'h' + (-(w - 4)) + 'z', muddy(p.pre === 'none' ? 400 : p.pre === 'settle' ? 120 : 15), 1, x + w / 2, y0 + 50 - 46 * top, w / 2 - 3);
+      d.layers.forEach(function (m, i) {
+        var M = MAT[m], ly = y0 + 50 + i * lh, rnd = LLLab.rng(i + 3), gs = m === 'gravel' ? 6 : m === 'coarse' ? 2.6 : 1.4;
+        S('rect', { x: x + 2, y: ly, width: w - 4, height: lh, fill: M.col }, g);
+        if (m !== 'cotton' && m !== 'charcoal') for (var k = 0; k < (m === 'gravel' ? 26 : 70); k++) S('circle', { cx: x + 6 + rnd() * (w - 12), cy: ly + 3 + rnd() * (lh - 6), r: gs * (0.7 + rnd() * 0.6), fill: 'rgba(0,0,0,' + (0.08 + rnd() * 0.12).toFixed(2) + ')' }, g);
+        if (m === 'cotton') for (k = 0; k < 14; k++) S('circle', { cx: x + 8 + rnd() * (w - 16), cy: ly + 4 + rnd() * (lh - 8), r: 5, fill: '#fff', 'fill-opacity': 0.7 }, g);
+        A.tag(g, x + 6, ly + lh / 2, 300, 80 + i * 36, M.label, ['#A16207', '#C2410C', '#0E7490'][i % 3]);
+      });
+      S('path', { d: 'M' + x + ' ' + y0 + 'V' + (y0 + h) + 'l' + (w / 2 - 10) + ' 30h20l' + (w / 2 - 10) + ' -30V' + y0, fill: 'url(#ll-glass)', class: 'glass' }, g);
+      S('path', { d: 'M' + (x + 7) + ' ' + (y0 + 8) + 'V' + (y0 + h - 8), stroke: '#fff', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-opacity': 0.6 }, g);
+      if (d.clog > 0.5) A.pill(g, x + w / 2, y0 - 16, 'clogging: grit is blocking a fine layer', '#B91C1C');
+      if (running) for (var i2 = 0; i2 < 3; i2++) { var ph = (c.t * 2 + i2 / 3) % 1; S('path', { d: 'M' + (x + w / 2) + ' ' + (y0 + h + 34 + ph * 40) + 'q-4 7 0 9q4 -2 0 -9z', fill: muddy(Math.max(d.ntu, 40)) }, g); }
+      A.beaker(g, { x: x + w / 2, y: 358, w: 110, h: 84, level: 0.85 * prog, col: muddy(d.ntu), op: 1 });
+      // turbidity meter
+      A.meter(g, { x: 410, y: 210, w: 190, h: 100, text: prog > 0 ? d.ntu.toFixed(1) + ' NTU' : '---', label: 'Turbidity meter', size: 26 });
+      if (prog > 0) A.pill(g, 505, 336, d.ntu < 1 ? 'Below 1 NTU: ready to disinfect' : d.ntu < 5 ? 'Looks clear' : d.ntu < 25 ? 'Visibly cloudy' : 'Murky', d.ntu < 1 ? '#15803D' : d.ntu < 25 ? '#A16207' : '#7c4a1c');
+      if (prog > 0) A.pill(g, 505, 192, 'Not safe to drink yet: germs!', '#B91C1C');
     },
 
     particles: {
+      focus: { x: 180, y: 170, r: 24 },
       title: 'Particle view: inside the filter',
       legend: [{ color: '#7a5230', label: 'Grit' }, { color: '#b08458', label: 'Silt' }, { color: '#c9a27a', label: 'Clay' }],
       init: function (p, w, h, r) { return { ps: [], r: r, acc: 0, trapped: [0, 0, 0], out: 0 }; },

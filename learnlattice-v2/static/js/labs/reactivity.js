@@ -41,24 +41,33 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var dT = s.added ? rise(p.metal, p.salt) : 0, react = dT > 0;
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      S('path', { d: 'M150 120v200q0 20 20 20h60q20 0 20-20v-200', class: 'glass' }, g);
-      var col = react && p.salt === 'Cu' ? '#a9cbea' : SOLN[p.salt].col;
-      S('rect', { x: 152, y: 200, width: 96, height: 138, fill: col, 'fill-opacity': 0.75 }, g);
-      if (s.added) for (var i = 0; i < 18; i++) S('circle', { cx: 160 + (i * 17 % 80), cy: 330 - (i % 3) * 5, r: 3.5, fill: react ? METALS[p.salt].col : METALS[p.metal].col }, g);
-      S('rect', { x: 218, y: 80, width: 7, height: 250, rx: 3.5, fill: 'none', stroke: 'var(--lab-glass)' }, g);
-      var hh = 60 + dT * 6; S('rect', { x: 219.5, y: 328 - hh, width: 4, height: hh, fill: '#d33' }, g);
-      S('text', { x: 200, y: 110, class: 'label', 'text-anchor': 'middle' }, g).textContent = SOLN[p.salt].name;
-      S('text', { x: 460, y: 140, class: 'value', 'text-anchor': 'middle', style: 'font-size:32px' }, g).textContent = (20 + Math.round(dT * 2) / 2).toFixed(1) + ' °C';
-      S('text', { x: 460, y: 166, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'started at 20.0 °C';
-      S('text', { x: 460, y: 220, class: 'value', 'text-anchor': 'middle' }, g).textContent = !s.added ? 'add the ' + METALS[p.metal].name.toLowerCase() : react ? 'It reacts!' : 'No reaction';
-      if (react) S('text', { x: 460, y: 246, class: 'label', 'text-anchor': 'middle' }, g).textContent = METALS[p.salt].name.toLowerCase() + ' coats the powder' + (p.salt === 'Cu' ? '; the blue colour fades' : '');
-      ['Mg', 'Zn', 'Fe', 'Cu'].forEach(function (k, j) { S('text', { x: 400 + j * 40, y: 310, class: k === p.metal || k === p.salt ? 'value' : 'label', 'text-anchor': 'middle' }, g).textContent = k; });
-      S('text', { x: 460, y: 336, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'most reactive → least reactive';
+      var A = LLLab.art, dT = s.added ? rise(p.metal, p.salt) : 0, react = dT > 0, cx = 200;
+      A.bench(g);
+      var col = react && p.salt === 'Cu' ? '#b9d6ee' : SOLN[p.salt].col;
+      // polystyrene cup inside a beaker, for insulation
+      A.beaker(g, { x: cx, y: 358, w: 150, h: 190, level: 0, marks: false, inside: function () {
+        S('path', { d: 'M' + (cx - 58) + ' 196l10 156h96l10 -156z', fill: '#fbfbf8', stroke: '#d8d6cf', 'stroke-width': 1.5 }, g);
+        A.liquid(g, 'M' + (cx - 52) + ' 236l7 110h90l7 -110z', col, 0.8, cx, 236, 50);
+        if (s.added) for (var i = 0; i < 22; i++) S('circle', { cx: cx - 38 + (i * 17 % 76), cy: 340 - (i % 3) * 5, r: 3.6, fill: react ? METALS[p.salt].col : METALS[p.metal].col, stroke: 'rgba(0,0,0,.25)', 'stroke-width': 0.6 }, g);
+        if (react) A.bubbles(g, { x0: cx - 30, x1: cx + 30, y0: 334, y1: 244, n: 6, t: Date.now() / 1000, seed: 2, stroke: '#cbd5e1' });
+      } });
+      A.thermometer(g, cx + 30, 70, 330, 0.3 + dT / 40, (20 + Math.round(dT * 2) / 2).toFixed(1) + ' °C');
+      A.tag(g, cx - 30, 260, 40, 160, SOLN[p.salt].name, '#1F6FB2');
+      A.pill(g, 470, 120, !s.added ? 'Add the ' + METALS[p.metal].name.toLowerCase() : react ? 'It reacts! ' + METALS[p.salt].name + ' forms' : 'No reaction', !s.added ? '#475569' : react ? '#15803D' : '#B91C1C');
+      if (react && p.salt === 'Cu') A.pill(g, 470, 150, 'the blue colour fades', '#1F6FB2');
+      // reactivity series
+      S('rect', { x: 370, y: 230, width: 200, height: 96, rx: 14, fill: 'var(--lab-card)', stroke: 'var(--lab-line)', filter: 'url(#ll-shadow)' }, g);
+      S('text', { x: 470, y: 252, 'text-anchor': 'middle', class: 'label', style: 'font-size:12px;font-weight:700' }, g).textContent = 'Reactivity series';
+      ['Mg', 'Zn', 'Fe', 'Cu'].forEach(function (k, j) {
+        var on = k === p.metal || k === p.salt;
+        S('circle', { cx: 400 + j * 47, cy: 280, r: 17, fill: METALS[k].col, stroke: on ? '#7E22CE' : 'rgba(0,0,0,.15)', 'stroke-width': on ? 4 : 1 }, g);
+        S('text', { x: 400 + j * 47, y: 285, 'text-anchor': 'middle', style: 'font-size:13px;font-weight:800;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:2px' }, g).textContent = k;
+      });
+      S('text', { x: 470, y: 316, 'text-anchor': 'middle', class: 'label', style: 'font-size:11px' }, g).textContent = 'most reactive → least reactive';
     },
 
     particles: {
+      focus: { x: 200, y: 336, r: 22 },
       legend: [{ color: '#a7afb8', label: 'Metal atom (powder)' }, { color: '#4f9be0', label: 'Metal ion in solution' }, { color: '#2f6fd6', label: 'Electrons' }],
       init: function (p, w, h, r) { var ions = []; for (var i = 0; i < 14; i++) ions.push({ x: r() * w, y: r() * (h - 100) }); return { ions: ions, r: r, done: 0 }; },
       frame: function (P, s, p, dt, w, h, g) {
