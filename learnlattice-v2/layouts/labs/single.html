@@ -1,4 +1,4 @@
-{{ define "head" }}<link rel="stylesheet" href="/css/labs.css?v=20261204s">{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="/css/labs.css?v=20261204t">{{ end }}
 {{ define "main" }}
 <section class="labs-hero">
   <a href="/labs/" style="font-size:.85rem;color:var(--teal);font-weight:600">&larr; All virtual labs</a>
@@ -48,6 +48,7 @@
 </main>
 {{ end }}
 {{ define "scripts" }}
-<script defer src="/js/labs/lab-engine.js?v=20261204s"></script>
-<script defer src="/js/labs/{{ .Params.lab }}.js?v=20261204s"></script>
+<script defer src="/js/labs/lab-engine.js?v=20261204t"></script>
+<script defer src="/js/labs/lab-art.js?v=20261204t"></script>
+<script defer src="/js/labs/{{ .Params.lab }}.js?v=20261204t"></script>
 {{ end }}
