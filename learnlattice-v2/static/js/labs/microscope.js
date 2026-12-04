@@ -51,20 +51,26 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      S('path', { d: 'M120 362h160v-20h-160z', fill: '#334' }, g);
-      S('path', { d: 'M240 342v-200q0-20-20-20h-10', fill: 'none', stroke: '#334', 'stroke-width': 22, 'stroke-linecap': 'round' }, g);
-      S('rect', { x: 120, y: 250, width: 140, height: 10, fill: '#556' }, g);
-      S('rect', { x: 150, y: 244, width: 80, height: 6, fill: '#cfe3f5', stroke: '#9bb' }, g);
-      S('path', { d: 'M180 120l30 -60', stroke: '#334', 'stroke-width': 26, 'stroke-linecap': 'round' }, g);
-      S('rect', { x: 168, y: 120, width: 34, height: 40, fill: '#556' }, g);
-      var objL = { 40: 16, 100: 26, 400: 40 }[p.mag];
-      S('rect', { x: 177, y: 160, width: 16, height: objL, fill: '#888' }, g);
-      S('text', { x: 470, y: 196, class: 'label', 'text-anchor': 'middle' }, g).textContent = SAMPLE[p.sample].label + ', ' + (p.stain === 'none' ? 'no stain' : p.stain === 'iodine' ? 'iodine' : 'methylene blue');
-      S('text', { x: 470, y: 140, class: 'value', 'text-anchor': 'middle', style: 'font-size:32px' }, g).textContent = '×' + p.mag;
-      S('text', { x: 470, y: 166, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'field of view ' + FOV[+p.mag] + ' mm';
-      var r = this.readings(s, p);
-      if (r.size) { S('text', { x: 470, y: 250, class: 'value', 'text-anchor': 'middle' }, g).textContent = r.n + ' cells across'; S('text', { x: 470, y: 276, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'each about ' + r.size + ' µm'; }
+      var A = LLLab.art, m = +p.mag;
+      A.bench(g);
+      // base, arm, stage, tube, eyepiece and turret
+      S('path', { d: 'M100 360h200l-10 -26h-180z', fill: '#334155', filter: 'url(#ll-shadow)' }, g);
+      S('path', { d: 'M250 334C300 300 300 150 240 100', fill: 'none', stroke: '#1e293b', 'stroke-width': 34, 'stroke-linecap': 'round' }, g);
+      S('path', { d: 'M250 334C300 300 300 150 240 100', fill: 'none', stroke: '#64748b', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-opacity': 0.6 }, g);
+      S('circle', { cx: 286, cy: 230, r: 16, fill: '#475569', stroke: '#94a3b8', 'stroke-width': 3 }, g);
+      S('rect', { x: 120, y: 246, width: 170, height: 12, rx: 3, fill: '#475569' }, g);
+      S('rect', { x: 150, y: 238, width: 90, height: 8, rx: 1, fill: 'url(#ll-glass)', stroke: '#9cbfdc' }, g);
+      S('ellipse', { cx: 195, cy: 242, rx: 16, ry: 3, fill: p.stain === 'iodine' ? '#c98a2a' : p.stain === 'blue' ? '#466ec8' : '#cbd5e1', 'fill-opacity': 0.7 }, g);
+      S('circle', { cx: 195, cy: 300, r: 10, fill: '#fef3c7', filter: 'url(#ll-glow)' }, g);
+      S('rect', { x: 176, y: 96, width: 40, height: 80, rx: 6, fill: '#1e293b', transform: 'rotate(-18 196 136)' }, g);
+      S('rect', { x: 196, y: 52, width: 26, height: 50, rx: 4, fill: '#334155', transform: 'rotate(-18 209 77)' }, g);
+      S('path', { d: 'M168 176h56l-6 14h-44z', fill: '#475569' }, g);
+      var objL = { 40: 16, 100: 26, 400: 40 }[m];
+      S('rect', { x: 186, y: 190, width: 18, height: objL, rx: 3, fill: 'url(#ll-metal)', stroke: '#6b7480' }, g);
+      S('rect', { x: 186, y: 190 + objL - 5, width: 18, height: 4, fill: { 40: '#e23b3b', 100: '#facc15', 400: '#2563eb' }[m] }, g);
+      A.tag(g, 196, 242, 40, 200, SAMPLE[p.sample].label + ', ' + (p.stain === 'none' ? 'no stain' : p.stain === 'iodine' ? 'iodine' : 'methylene blue'), '#A16207');
+      A.tag(g, 204, 205, 360, 120, 'objective ×' + (m / 10), { 40: '#e23b3b', 100: '#A16207', 400: '#2563eb' }[m]);
+      A.pill(g, 480, 220, 'total ×' + m + ' · field of view ' + FOV[m] + ' mm', '#0E7490');
     },
 
     particles: {
