@@ -106,6 +106,7 @@
       });
     });
 
+    if (!(spec.controls || []).length) ctrl.hidden = true;
     var bar = el('div', { class: 'lab-bar' }, root);
     var startBtn, speedBtn, autoBox, clock;
     if (timed) {
@@ -261,7 +262,12 @@
 
     function drawBars() {
       var G = spec.graph, cats = G.bars, last = {}, order = [];
-      rows.forEach(function (r) { var k = G.groupBySeries ? r.series : r.trial; if (!(k in last)) order.push(k); last[k] = r; });
+      rows.forEach(function (r) {
+        var k = G.groupBySeries ? r.series : r.trial;
+        if (!(k in last)) { order.push(k); last[k] = { series: r.series, vals: {} }; }
+        // merge: a later reading fills in or replaces only the values it has
+        Object.keys(r.vals).forEach(function (key) { if (r.vals[key] != null) last[k].vals[key] = r.vals[key]; });
+      });
       var L = 62, R = 506, T = 18, B = 286, ymax = G.yMax || 100;
       var Y = function (v) { return B - Math.max(0, Math.min(v, ymax)) / ymax * (B - T); };
       var axis = svg('g', { class: 'lab-axis' }, graph), ys = niceStep(ymax, 5);
