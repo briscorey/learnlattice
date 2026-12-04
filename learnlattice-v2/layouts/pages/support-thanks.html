@@ -1,0 +1,26 @@
+{{ define "head" }}<link rel="stylesheet" href="/css/support.css?v=20261204a"><meta name="robots" content="noindex">{{ end }}
+{{ define "main" }}
+<div class="sup sup-thanks">
+  <section class="sup-hero">
+    <div class="sup-hero-text">
+      <p class="sup-kicker">Thank you</p>
+      <h1>You just helped keep the labs <mark>free</mark>. 💜</h1>
+      <p class="sup-lead">Thank you for supporting LearnLattice. Your gift goes straight into building the next virtual labs, translating them and keeping every page fast and free for students.</p>
+      <div class="sup-cta">
+        <a class="sup-btn sup-btn-go" href="/labs/">🧪 Back to the labs</a>
+        <button type="button" class="sup-btn" data-copy="https://learnlattice.org/labs/">📣 Copy the labs link for a colleague</button>
+      </div>
+    </div>
+  </section>
+</div>
+{{ end }}
+{{ define "scripts" }}
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.textContent, done = function () { b.textContent = 'Copied ✓'; setTimeout(function () { b.textContent = t; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(b.getAttribute('data-copy')).then(done, done); else done();
+  });
+});
+</script>
+{{ end }}

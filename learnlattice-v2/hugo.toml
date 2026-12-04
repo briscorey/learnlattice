@@ -9,6 +9,12 @@ summaryLength = 30
 [params]
   author = "Corey Zocchi"
   author_email = "corey@learnlattice.org"
+  # Support the labs: paste your Ko-fi page (or a Stripe "customers choose what to pay" payment link) here.
+  # While it is empty, the donate buttons stay hidden and the support page shows only the free ways to help.
+  support_url = ""
+  support_platform = "Ko-fi"
+  # Labs planned in the G6-9 catalogue, for the progress bar on /support/.
+  labs_goal = 44
   description = "Free inquiry-based MYP Mathematics & Science investigations for Grades 6–9. Criterion-mapped, EAL-scaffolded, and classroom-tested by a working teacher."
 
   [[params.nav_dropdowns]]
