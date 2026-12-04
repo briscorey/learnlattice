@@ -54,61 +54,88 @@
     notes: 'Simplified model: 0.050 g of magnesium and 25 cm³ of acid (always in excess), so every trial ends at about 49 cm³ of hydrogen. The rate roughly doubles for every 10 °C rise. Use this to plan and practise; real results vary, so check them with a real experiment.',
 
     bench: function (g, s, p, c) {
-      var q = parse(p);
+      var q = parse(p), i;
       while (g.firstChild) g.removeChild(g.firstChild);
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
+      function tag(x, y, tx, ty, text, col) { // leader-line label
+        S('line', { x1: x, y1: y, x2: tx, y2: ty, stroke: col, 'stroke-width': 1.5 }, g);
+        S('circle', { cx: x, cy: y, r: 3, fill: col }, g);
+        var w = text.length * 6.6 + 16, t = S('g', null, g);
+        S('rect', { x: tx - (tx < x ? w : 0), y: ty - 11, width: w, height: 22, rx: 11, fill: col }, t);
+        S('text', { x: tx - (tx < x ? w : 0) + w / 2, y: ty + 4, 'text-anchor': 'middle', style: 'fill:#fff;font-size:11.5px;font-weight:700' }, t).textContent = text;
+      }
+      // bench, mat and clamp stand
+      S('rect', { x: 0, y: 360, width: 640, height: 40, class: 'bench-top' }, g);
+      S('rect', { x: 0, y: 360, width: 640, height: 3, fill: '#fff', 'fill-opacity': 0.35 }, g);
+      S('rect', { x: 78, y: 352, width: 184, height: 10, rx: 3, fill: '#3b4a5c', filter: 'url(#ll-shadow)' }, g);
+      S('rect', { x: 556, y: 348, width: 70, height: 14, rx: 3, fill: 'url(#ll-steel)', filter: 'url(#ll-shadow)' }, g);
+      S('rect', { x: 586, y: 64, width: 8, height: 286, rx: 3, fill: 'url(#ll-steel)' }, g);
+      S('rect', { x: 520, y: 112, width: 74, height: 7, rx: 3, fill: 'url(#ll-steel)' }, g);
       // conical flask
-      var fx = 150, top = 178, bot = 352;
-      S('path', { d: 'M' + (fx - 22) + ' ' + top + 'v54l-72 108q-6 12 8 12h172q14 0 8-12l-72-108v-54', class: 'glass' }, g);
-      var lvl = 286;
-      var wl = 22 + (lvl - (top + 54)) * (72 / 108);
-      S('path', { d: 'M' + (fx - wl) + ' ' + lvl + 'L' + (fx - 78) + ' ' + (bot - 4) + 'q-3 8 8 8h156q11 0 8-8L' + (fx + wl) + ' ' + lvl + 'z', fill: '#9ec9ea', 'fill-opacity': 0.35 }, g);
+      var fx = 170, top = 172, bot = 350, lvl = 282;
+      var flask = 'M' + (fx - 22) + ' ' + top + 'v56l-74 106q-7 14 9 14h174q16 0 9-14l-74-106v-56z';
+      var wl = 22 + (lvl - (top + 56)) * (74 / 106);
+      S('path', { d: 'M' + (fx - wl) + ' ' + lvl + 'L' + (fx - 90) + ' ' + (bot - 12) + 'q-6 12 9 12h162q15 0 9-12L' + (fx + wl) + ' ' + lvl + 'z', fill: 'url(#ll-water)' }, g);
+      S('ellipse', { cx: fx, cy: lvl, rx: wl, ry: 3, fill: '#ffffff', 'fill-opacity': 0.55 }, g);
       // magnesium
       var left = 1 - s.x;
       if (q.form === 'ribbon') {
-        var w = 70 * left;
-        if (w > 0.5) S('rect', { x: fx - w / 2, y: bot - 10, width: w, height: 5, rx: 1.5, class: 'metal' }, g);
+        var w = 80 * left;
+        if (w > 0.5) {
+          S('rect', { x: fx - w / 2, y: bot - 14, width: w, height: 6, rx: 2, fill: 'url(#ll-metal)', stroke: '#7b8794', 'stroke-width': 0.8 }, g);
+          S('rect', { x: fx - w / 2 + 3, y: bot - 13, width: Math.max(0, w - 6), height: 1.5, fill: '#fff', 'fill-opacity': 0.8 }, g);
+        }
       } else {
-        var n = Math.round(40 * left), r = LLLab.rng(7);
-        for (var i = 0; i < n; i++) S('circle', { cx: fx - 60 + r() * 120, cy: bot - 6 - r() * 6, r: 1.8, class: 'metal' }, g);
+        var n = Math.round(46 * left), r = LLLab.rng(7);
+        for (i = 0; i < n; i++) S('circle', { cx: fx - 70 + r() * 140, cy: bot - 6 - r() * 7, r: 2.1, fill: 'url(#ll-metal)', stroke: '#7b8794', 'stroke-width': 0.4 }, g);
       }
-      // bubbles: number tracks the rate
-      var nb = Math.min(30, Math.round(s.rate * 3));
-      var rb = LLLab.rng(3);
+      // bubbles: how many tracks the rate; they wobble as they rise
+      var nb = Math.min(44, Math.round(s.rate * 4)), rb = LLLab.rng(3);
       for (i = 0; i < nb; i++) {
-        var phase = (c.t * (0.6 + rb()) + rb()) % 1;
-        var by = bot - 10 - phase * (bot - 10 - lvl);
-        S('circle', { cx: fx - 50 + rb() * 100, cy: by, r: 2 + rb() * 2, fill: 'none', stroke: 'var(--lab-glass)', 'stroke-width': 1.2 }, g);
+        var ph = (c.t * (0.7 + rb()) + rb()) % 1, x0 = fx + (q.form === 'ribbon' ? -36 + rb() * 72 : -68 + rb() * 136);
+        var by = bot - 14 - ph * (bot - 14 - lvl), rad = 2 + rb() * 2.6 + ph * 1.5;
+        S('circle', { cx: x0 + Math.sin(ph * 12 + i) * 3, cy: by, r: rad, fill: 'url(#ll-bubble)', stroke: '#7fb6e0', 'stroke-width': 0.8 }, g);
       }
-      // bung and delivery tube
-      S('rect', { x: fx - 26, y: top - 10, width: 52, height: 18, rx: 3, fill: '#8b5a2b' }, g);
-      S('path', { d: 'M' + (fx + 8) + ' ' + (top - 10) + 'V118H332', fill: 'none', stroke: 'var(--lab-glass)', 'stroke-width': 5, 'stroke-linejoin': 'round' }, g);
-      // thermometer
-      S('rect', { x: fx - 14, y: top - 58, width: 7, height: 230, rx: 3.5, fill: 'none', stroke: 'var(--lab-glass)', 'stroke-width': 1.5 }, g);
-      var th = 30 + (q.temp - 10) * 3.4;
-      S('rect', { x: fx - 12.5, y: top + 168 - th, width: 4, height: th, fill: '#d33' }, g);
-      S('text', { x: fx - 24, y: top - 64, class: 'value', 'text-anchor': 'middle' }, g).textContent = q.temp + ' °C';
-      // gas syringe 0-100 cm3
-      var sx = 332, sw = 260, sy = 100;
-      S('rect', { x: sx, y: sy, width: sw, height: 36, rx: 6, class: 'glass' }, g);
+      if (s.rate > 1.5) for (i = 0; i < Math.min(14, s.rate * 2); i++) S('circle', { cx: fx - wl + 6 + (i * 37 % (2 * wl - 12)), cy: lvl - 2 - (i % 3) * 2, r: 2.4, fill: '#fff', 'fill-opacity': 0.8 }, g);
+      S('path', { d: flask, fill: 'url(#ll-glass)', class: 'glass' }, g);
+      S('path', { d: 'M' + (fx - 16) + ' ' + (top + 8) + 'v46l-60 88', fill: 'none', stroke: '#fff', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-opacity': 0.7 }, g);
+      // bung, delivery tube, thermometer
+      S('path', { d: 'M' + (fx + 8) + ' ' + (top - 8) + 'V118H520', fill: 'none', stroke: '#8fb8da', 'stroke-width': 8, 'stroke-linejoin': 'round' }, g);
+      S('path', { d: 'M' + (fx + 8) + ' ' + (top - 8) + 'V118H520', fill: 'none', stroke: '#eef6fd', 'stroke-width': 3.5, 'stroke-linejoin': 'round' }, g);
+      S('path', { d: 'M' + (fx - 27) + ' ' + (top - 14) + 'h54l-4 24h-46z', fill: 'url(#ll-cork)' }, g);
+      S('rect', { x: fx - 17, y: top - 66, width: 9, height: 250, rx: 4.5, fill: '#ffffff', 'fill-opacity': 0.7, stroke: '#9cbfdc', 'stroke-width': 1.2 }, g);
+      var th = 22 + (q.temp - 10) * 3.6;
+      S('circle', { cx: fx - 12.5, cy: top + 180, r: 7, fill: '#e23b3b' }, g);
+      S('rect', { x: fx - 14.5, y: top + 178 - th, width: 4, height: th, rx: 2, fill: '#e23b3b' }, g);
+      S('rect', { x: fx - 64, y: top - 92, width: 58, height: 26, rx: 13, fill: '#e23b3b' }, g);
+      S('text', { x: fx - 35, y: top - 74, 'text-anchor': 'middle', style: 'fill:#fff;font-size:14px;font-weight:800' }, g).textContent = q.temp + ' °C';
+      // gas syringe 0-100 cm3, clamped to the stand
+      var sx = 312, sw = 250, sy = 100, vol = s.x * MODEL.vmax(), px = sx + 10 + vol / 100 * (sw - 20);
+      S('rect', { x: sx + 10, y: sy + 5, width: Math.max(0, px - sx - 10), height: 26, fill: '#bfe3ff', 'fill-opacity': 0.75 }, g);
+      for (i = 0; i < Math.min(12, vol / 4); i++) S('circle', { cx: sx + 18 + (i * 53 % Math.max(8, px - sx - 24)), cy: sy + 10 + (i * 7 % 16), r: 2.2, fill: '#fff', 'fill-opacity': 0.9 }, g);
+      S('rect', { x: px, y: sy + 3, width: 8, height: 30, rx: 2, fill: '#2f3b4a' }, g);
+      S('rect', { x: px + 8, y: sy + 15, width: Math.max(0, 560 + 52 - px), height: 6, fill: 'url(#ll-steel)' }, g);
+      S('rect', { x: sx, y: sy, width: sw, height: 36, rx: 8, fill: 'url(#ll-glass)', class: 'glass' }, g);
+      S('rect', { x: sx + 8, y: sy + 4, width: sw - 16, height: 3, rx: 1.5, fill: '#fff', 'fill-opacity': 0.8 }, g);
       for (i = 0; i <= 100; i += 10) {
         var gx = sx + 10 + i / 100 * (sw - 20);
-        S('line', { x1: gx, x2: gx, y1: sy, y2: sy + (i % 50 ? 8 : 14), stroke: 'var(--lab-muted)', 'stroke-width': 1 }, g);
-        if (i % 20 === 0) S('text', { x: gx, y: sy - 6, class: 'label', 'text-anchor': 'middle' }, g).textContent = i;
+        S('line', { x1: gx, x2: gx, y1: sy + 36, y2: sy + 36 - (i % 50 ? 8 : 14), stroke: '#2f3b4a', 'stroke-width': 1.2 }, g);
+        if (i % 20 === 0) S('text', { x: gx, y: sy - 8, class: 'label', 'text-anchor': 'middle', style: 'font-weight:700' }, g).textContent = i;
       }
-      var vol = s.x * MODEL.vmax();
-      var px = sx + 10 + vol / 100 * (sw - 20);
-      S('rect', { x: sx + 10, y: sy + 5, width: px - sx - 10, height: 26, fill: 'var(--lab-glass)', 'fill-opacity': 0.12 }, g);
-      S('rect', { x: px, y: sy + 3, width: 6, height: 30, fill: 'var(--lab-muted)' }, g);
-      S('rect', { x: px + 6, y: sy + 15, width: sw + 20, height: 6, fill: 'var(--lab-muted)' }, g);
-      S('text', { x: sx + sw / 2, y: sy + 64, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'Gas syringe (cm³)';
-      S('text', { x: fx, y: 388, class: 'label', 'text-anchor': 'middle' }, g).textContent = q.conc + ' mol/dm³ hydrochloric acid + magnesium ' + q.form;
-      // live big reading
-      S('text', { x: 470, y: 250, class: 'value', 'text-anchor': 'middle', style: 'font-size:34px' }, g).textContent = MODEL.reading(s.x) + ' cm³';
-      S('text', { x: 470, y: 276, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'hydrogen collected';
+      S('rect', { x: 532, y: 94, width: 16, height: 48, rx: 4, fill: 'url(#ll-steel)' }, g);
+      // stopwatch on the bench
+      S('rect', { x: 392, y: 296, width: 124, height: 64, rx: 16, fill: '#1d2735', filter: 'url(#ll-shadow)' }, g);
+      S('rect', { x: 402, y: 306, width: 104, height: 40, rx: 8, fill: '#0f1a12' }, g);
+      var mm = Math.floor(s.t / 60), ss = Math.floor(s.t % 60);
+      S('text', { x: 454, y: 334, 'text-anchor': 'middle', class: 'lcd-text', style: 'font-size:22px' }, g).textContent = mm + ':' + (ss < 10 ? '0' : '') + ss;
+      S('rect', { x: 446, y: 288, width: 16, height: 8, rx: 2, fill: '#1d2735' }, g);
+      // labels
+      tag(fx + 44, 316, 262, 236, 'magnesium + ' + q.conc + ' mol/dm³ acid', '#0E7490');
+      tag(sx + sw / 2, sy + 36, sx + sw / 2 + 20, 178, 'hydrogen gas: ' + MODEL.reading(s.x) + ' cm³', '#7E22CE');
     },
 
     particles: {
+      title: 'the magnesium surface',
+      focus: function (st, p) { return st.x > 0.999 ? null : { x: 170, y: 336, r: 26 }; },
       legend: [{ color: '#e03a3a', label: 'H⁺ (acid)' }, { color: '#3aa35b', label: 'Cl⁻' }, { color: '#9aa3ad', label: 'Mg atom' }, { color: '#cfd8e3', label: 'H₂ molecule' }],
       init: function (p, w, h, r) {
         var q = parse(p), n = Math.round(6 * q.conc) + 2, ps = [];
