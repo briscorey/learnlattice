@@ -30,3 +30,5 @@ In a **fair test** you change **one** thing (the independent variable), measure 
 {{< /worked-example >}}
 
 {{< exemplar-viewer id="science-b-hypothesis" >}}
+
+{{< question-to-conclusion >}}

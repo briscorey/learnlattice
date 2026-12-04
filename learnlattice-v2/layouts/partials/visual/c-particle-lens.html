@@ -1,0 +1,20 @@
+{{- /* The particle lens: dissolving, sealed vs open flask, hot vs cold. Params: dict "id" */ -}}
+<figure class="lv lv--lens" data-ll="lens" style="--acc: var(--iodine)" aria-labelledby="pl-{{ .id }}">
+  <div class="lv-head"><p class="lv-kind">The particle lens</p>
+    <h3 id="pl-{{ .id }}">What you see, and what the particles are doing</h3></div>
+  <div class="lv-predict" data-predict>
+    <p class="lv-predict-q"><b>Predict first:</b> a fizzing tablet is dropped into a <i>sealed</i> flask on a scale. The reading…</p>
+    <div class="lv-choices"><button type="button" class="ll-btn" data-choice="up">goes up</button><button type="button" class="ll-btn" data-choice="same">stays the same</button><button type="button" class="ll-btn" data-choice="down">goes down</button><button type="button" class="lv-skip" data-skip>skip</button></div>
+    <p class="lv-predict-note" data-predict-note aria-live="polite"></p>
+  </div>
+  <svg class="lv-lens-svg" data-lens viewBox="0 0 640 300" tabindex="0" role="img" aria-label="Particle view"></svg>
+  <label class="lv-scrub" data-heat-row hidden><span>Heat the right-hand box: <b data-heat-val>medium</b></span><input type="range" data-heat min="1" max="5" step="1" value="3"></label>
+  <p class="lv-caption" data-caption aria-live="polite"></p>
+  <div class="lv-player" data-player></div>
+  <details class="ll-alt"><summary>Text version</summary><ol>
+    <li>Salt stirred into water seems to disappear. At the particle level, the salt particles are still there, spread out between the water particles.</li>
+    <li>A fizzing tablet in a sealed flask: the gas is trapped, so the mass stays the same (120.0 g).</li>
+    <li>In an open flask the gas escapes into the air, so the reading falls (to 118.4 g). No mass is destroyed; it leaves the flask.</li>
+    <li>Hot particles move faster than cold ones. They are the same size; the substance expands because they spread further apart.</li>
+  </ol></details>
+</figure>

@@ -177,7 +177,7 @@
   };
 
   /* ── Lazy modules ── */
-  var lazy = { pattern: 1, varlab: 1, graph: 1, particles: 1, process: 1, converter: 1, library: 1 };
+  var lazy = { pattern: 1, varlab: 1, graph: 1, particles: 1, process: 1, converter: 1, library: 1, answers: 1, pipeline: 1, storygraph: 1, datadrop: 1, lens: 1 };
 
   function boot(el) {
     if (el._llBooted) return; el._llBooted = true;
@@ -267,4 +267,74 @@
     });
     return { X: X, Y: Y };
   };
+})();
+
+/* ── Shared parts for the animation set (Wave 1, Dec 2026) ──
+   LL.player: student-paced steps (Back / Next / Play), keyboard arrows, live caption.
+   LL.predict: a prediction students commit to before the reveal step. */
+(function () {
+  'use strict';
+  var LL = window.LL;
+  LL.player = function (el, opt) {
+    var bar = el.querySelector('[data-player]');
+    var n = opt.steps.length, i = -1, timer = null;
+    bar.innerHTML = '<button type="button" class="ll-btn" data-back>Back</button>' +
+      '<button type="button" class="ll-btn ll-btn--solid" data-next>Next</button>' +
+      '<button type="button" class="ll-btn" data-play aria-pressed="false">Play</button>' +
+      '<span class="ll-dots" aria-hidden="true">' + new Array(n + 1).join('<i></i>') + '</span>' +
+      '<span class="ll-stepno" aria-hidden="true"></span>';
+    var back = bar.querySelector('[data-back]'), next = bar.querySelector('[data-next]'), play = bar.querySelector('[data-play]');
+    var dots = bar.querySelectorAll('.ll-dots i'), no = bar.querySelector('.ll-stepno');
+    var cap = el.querySelector('[data-caption]');
+    function gate(k) { return opt.gate && opt.gate(k); }
+    function go(k) {
+      k = Math.max(0, Math.min(n - 1, k));
+      var g = gate(k);
+      if (g) { if (cap) cap.textContent = g; stop(); return false; }
+      i = k; opt.show(i, opt.steps[i]);
+      if (cap) cap.innerHTML = '<b>Step ' + (i + 1) + ' of ' + n + ':</b> ' + opt.steps[i];
+      no.textContent = (i + 1) + ' / ' + n;
+      back.disabled = i === 0; next.disabled = i === n - 1;
+      dots.forEach(function (d, j) { d.className = j < i ? 'is-done' : j === i ? 'is-now' : ''; });
+      if (i === n - 1) stop();
+      return true;
+    }
+    function stop() { clearInterval(timer); timer = null; play.setAttribute('aria-pressed', 'false'); play.textContent = 'Play'; }
+    back.addEventListener('click', function () { stop(); go(i - 1); });
+    next.addEventListener('click', function () { stop(); go(i + 1); });
+    play.addEventListener('click', function () {
+      if (timer) return stop();
+      if (i === n - 1) go(0);
+      play.setAttribute('aria-pressed', 'true'); play.textContent = 'Pause';
+      timer = setInterval(function () { if (!go(i + 1) || i === n - 1) stop(); }, opt.delay || (LL.reducedMotion ? 4200 : 3200));
+    });
+    el.addEventListener('keydown', function (e) {
+      if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (e.key === 'ArrowRight') { stop(); go(i + 1); } else if (e.key === 'ArrowLeft') { stop(); go(i - 1); }
+    });
+    go(0);
+    return { go: go, get i() { return i; }, stop: stop };
+  };
+  LL.predict = function (el, onChoose) {
+    var box = el.querySelector('[data-predict]'); if (!box) return { get choice() { return null; } };
+    var state = { choice: null };
+    box.querySelectorAll('[data-choice]').forEach(function (b) {
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        if (state.choice !== null) return;
+        state.choice = b.getAttribute('data-choice');
+        b.setAttribute('aria-pressed', 'true');
+        box.querySelectorAll('[data-choice]').forEach(function (o) { if (o !== b) o.disabled = true; });
+        box.classList.add('is-locked'); el.classList.add('has-predicted');
+        var note = box.querySelector('[data-predict-note]'); if (note) note.textContent = 'Locked in. Now step through and see.';
+        if (onChoose) onChoose(state.choice);
+      });
+    });
+    var skip = box.querySelector('[data-skip]');
+    if (skip) skip.addEventListener('click', function () { state.choice = 'skip'; box.classList.add('is-locked'); el.classList.add('has-predicted'); skip.hidden = true; if (onChoose) onChoose('skip'); });
+    return state;
+  };
+  /* tiny helpers: clear an svg group, make text, pick a CSS variable colour */
+  LL.clear = function (n) { while (n.firstChild) n.removeChild(n.firstChild); return n; };
+  LL.text = function (parent, x, y, s, attrs) { var t = LL.svg('text', Object.assign({ x: x, y: y }, attrs || {}), parent); t.textContent = s; return t; };
 })();

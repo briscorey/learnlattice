@@ -1,0 +1,48 @@
+{{- /* From question to conclusion: one investigation walked through, Criteria B and C. Params: dict "id" */ -}}
+<figure class="lv lv--pipe" data-ll="pipeline" style="--acc: var(--chlorophyll)" aria-labelledby="qc-{{ .id }}">
+  <div class="lv-head"><p class="lv-kind">From question to conclusion</p><span class="ll-crit ll-crit--b">Criterion B</span><span class="ll-crit ll-crit--c">Criterion C</span>
+    <h3 id="qc-{{ .id }}">Does warmer water dissolve sugar faster?</h3></div>
+  <div class="lv-predict" data-predict>
+    <p class="lv-predict-q"><b>Predict first:</b> in a fair test, which one thing do you change on purpose?</p>
+    <div class="lv-choices"><button type="button" class="ll-btn" data-choice="temp">Water temperature</button><button type="button" class="ll-btn" data-choice="time">Time to dissolve</button><button type="button" class="ll-btn" data-choice="vol">Volume of water</button><button type="button" class="lv-skip" data-skip>skip</button></div>
+    <p class="lv-predict-note" data-predict-note aria-live="polite"></p>
+  </div>
+  <div class="lv-pipe-stage" data-stage>
+    <div class="lv-bins" data-panel="vars">
+      <div class="lv-bin lv-bin--change"><p>Change</p><div data-bin="change"></div></div>
+      <div class="lv-bin lv-bin--measure"><p>Measure</p><div data-bin="measure"></div></div>
+      <div class="lv-bin lv-bin--keep"><p>Keep the same</p><div data-bin="keep"></div></div>
+      <div class="lv-pool" data-bin="pool">
+        <span class="lv-chip" data-var="change">Water temperature</span><span class="lv-chip" data-var="measure">Time to dissolve (s)</span>
+        <span class="lv-chip" data-var="keep">Volume of water: 100 mL</span><span class="lv-chip" data-var="keep">Mass of sugar: 5 g</span><span class="lv-chip" data-var="keep">Stirring: 10 stirs</span>
+      </div>
+    </div>
+    <div class="lv-pipe-data" data-panel="data" hidden>
+      <table class="lv-table" data-table><caption class="sr-only">Time for 5 g of sugar to dissolve</caption>
+        <thead><tr><th scope="col">°C</th><th scope="col">Trial 1</th><th scope="col">Trial 2</th><th scope="col">Trial 3</th><th scope="col">Mean</th></tr></thead><tbody></tbody></table>
+      <div class="lv-decide" data-decide hidden>
+        <p><b>One reading looks odd.</b> What do you do with it?</p>
+        <div class="lv-choices"><button type="button" class="ll-btn" data-fix="keep">Keep it</button><button type="button" class="ll-btn" data-fix="delete">Delete it</button><button type="button" class="ll-btn" data-fix="repeat">Repeat that trial</button></div>
+        <p class="lv-decide-note" data-decide-note aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="lv-pipe-graph" data-panel="graph" hidden>
+      <svg data-graph viewBox="0 0 520 300" role="img" aria-label="Graph of mean dissolving time against temperature"></svg>
+      <div class="lv-choices"><button type="button" class="ll-btn" data-line="dots" aria-pressed="false">Join the dots</button><button type="button" class="ll-btn" data-line="fit" aria-pressed="false">Line of best fit</button></div>
+    </div>
+    <div class="lv-pipe-concl" data-panel="concl" hidden>
+      <p class="lv-concl">As the temperature increased from <select data-blank="t1" aria-label="Lowest temperature"><option value="">…</option><option>20</option><option>50</option><option>70</option></select> °C to <select data-blank="t2" aria-label="Highest temperature"><option value="">…</option><option>20</option><option>50</option><option>70</option></select> °C, the time to dissolve <select data-blank="dir" aria-label="Direction"><option value="">…</option><option>fell</option><option>rose</option></select> from <select data-blank="s1" aria-label="Time at the lowest temperature"><option value="">…</option><option>118</option><option>61</option><option>41</option></select> s to <select data-blank="s2" aria-label="Time at the highest temperature"><option value="">…</option><option>118</option><option>61</option><option>41</option></select> s.</p>
+      <button type="button" class="ll-btn ll-btn--solid" data-check>Check my conclusion</button>
+      <p class="lv-decide-note" data-concl-note aria-live="polite"></p>
+    </div>
+  </div>
+  <p class="lv-caption" data-caption aria-live="polite"></p>
+  <div class="lv-player" data-player></div>
+  <details class="ll-alt"><summary>Text version</summary><ol>
+    <li>Change the water temperature, measure the time to dissolve, keep the volume of water (100 mL), the mass of sugar (5 g) and the stirring the same.</li>
+    <li>Three trials at 20, 30, 40, 50, 60 and 70 °C. One reading at 50 °C (86 s) does not fit the other two (62 s and 60 s), so that trial is repeated (61 s).</li>
+    <li>Mean times: 118, 92, 74, 61, 49 and 41 s. The line of best fit is a smooth curve, not dot to dot.</li>
+    <li>Conclusion: as the temperature increased from 20 °C to 70 °C, the time to dissolve fell from 118 s to 41 s.</li>
+  </ol></details>
+  <p class="lv-source">Example data for teaching. Your class's own results will differ.</p>
+</figure>
