@@ -194,5 +194,20 @@ ok(near(IN.temp('none', 'no', 600), 20 + 60 * Math.exp(-0.408), 1e-9) && IN.temp
 ok(IN.temp('cotton', 'no', 600) > IN.temp('bubble', 'no', 600) && IN.temp('bubble', 'no', 600) > IN.temp('newspaper', 'no', 600) && IN.temp('newspaper', 'no', 600) > IN.temp('none', 'no', 600), 'cotton > bubble wrap > newspaper > nothing');
 ok(IN.temp('none', 'yes', 600) > IN.temp('none', 'no', 600), 'a lid keeps it hotter');
 
+// ---- Batch 7 ----
+const DS = require(path.join(__dirname, '../static/js/labs/dissolving.js'));
+const DE = require(path.join(__dirname, '../static/js/labs/density.js'));
+const FR = require(path.join(__dirname, '../static/js/labs/friction.js'));
+const RA = require(path.join(__dirname, '../static/js/labs/ramp.js'));
+ok(near(DS.tDissolve(20, 'granulated', 'yes'), 60, 1e-9), 'granulated, stirred, 20 degC: 60 s');
+ok(DS.tDissolve(80, 'granulated', 'yes') < DS.tDissolve(20, 'granulated', 'yes') && DS.tDissolve(20, 'cube', 'yes') > DS.tDissolve(20, 'icing', 'yes') && DS.tDissolve(20, 'granulated', 'no') > 60, 'hotter, finer and stirred all dissolve faster');
+for (const o of Object.keys(DE.OBJ)) ok(near(DE.mass(o) / DE.OBJ[o].V, DE.OBJ[o].rho, 0.01), o + ': mass / volume gives its density');
+ok(DE.floats('wood', 'water') && DE.floats('wax', 'water') && !DE.floats('rubber', 'water') && DE.floats('rubber', 'salt') && !DE.floats('steel', 'salt'), 'float or sink by density');
+ok(near(FR.friction('wood', 0), 0.4 * 0.2 * 9.8, 1e-12), 'F = mu x weight');
+ok(near(FR.friction('carpet', 2) / FR.weight(2), 0.6, 1e-12), 'F / W is the same for a surface');
+ok(FR.friction('glass', 0) < FR.friction('sand', 0), 'glass slides more easily than sandpaper');
+ok(near(RA.time(20), Math.sqrt(2 / (5 / 7 * 9.8 * 0.2)), 1e-12), 'rolling ball: a = 5/7 g sin theta');
+ok(near(RA.time(10) / RA.time(40), 2, 1e-9), 'four times the height, half the time');
+
 console.log(pass + '/' + (pass + fail) + ' checks passed');
 process.exit(fail ? 1 : 0);
