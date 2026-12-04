@@ -33,26 +33,25 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var T = +p.T, v = volume(T, +p.pH, s.t), act = activity(T, +p.pH) * (s.t > 0 && s.t < 60 ? 1 : 0);
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      S('rect', { x: 60, y: 200, width: 220, height: 150, rx: 8, fill: T >= 50 ? '#f6c9b5' : T <= 20 ? '#d6e9f7' : '#e8eef2', stroke: 'var(--lab-line)', 'stroke-width': 2 }, g);
-      S('text', { x: 170, y: 370 - 4, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'water bath ' + T + ' °C';
-      S('path', { d: 'M140 160v170q0 12 12 12h36q12 0 12-12v-170', class: 'glass' }, g);
-      S('rect', { x: 142, y: 270, width: 56, height: 70, fill: '#cfe3f5', 'fill-opacity': 0.7 }, g);
-      for (var i = 0; i < 4; i++) S('rect', { x: 150 + i * 11, y: 318 - i * 4, width: 9, height: 9, rx: 2, fill: '#e9d9a8', stroke: '#b9a26a' }, g);
-      var nb = Math.min(25, Math.round(act * 5)), rb = LLLab.rng(2);
-      for (i = 0; i < nb; i++) { var ph = (s.t * (1 + rb()) + rb()) % 1; S('circle', { cx: 148 + rb() * 44, cy: 330 - ph * 60, r: 2.5, fill: 'none', stroke: '#fff', 'stroke-width': 1.3 }, g); }
-      S('rect', { x: 150, y: 140, width: 40, height: 20, rx: 3, fill: '#8b5a2b' }, g);
-      S('path', { d: 'M178 140V110H330', fill: 'none', stroke: 'var(--lab-glass)', 'stroke-width': 5 }, g);
-      var sx = 330, sw = 250; S('rect', { x: sx, y: 92, width: sw, height: 36, rx: 6, class: 'glass' }, g);
-      for (i = 0; i <= 60; i += 10) { var gx = sx + 10 + i / 60 * (sw - 20); S('line', { x1: gx, x2: gx, y1: 92, y2: 104, stroke: 'var(--lab-muted)' }, g); S('text', { x: gx, y: 86, class: 'label', 'text-anchor': 'middle' }, g).textContent = i; }
-      var px = sx + 10 + v / 60 * (sw - 20); S('rect', { x: px, y: 95, width: 6, height: 30, fill: 'var(--lab-muted)' }, g); S('rect', { x: px + 6, y: 107, width: sw + 10, height: 6, fill: 'var(--lab-muted)' }, g);
-      S('text', { x: 455, y: 200, class: 'value', 'text-anchor': 'middle', style: 'font-size:34px' }, g).textContent = Math.round(v) + ' cm³';
-      S('text', { x: 455, y: 226, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'oxygen collected';
-      S('text', { x: 455, y: 270, class: 'value', 'text-anchor': 'middle' }, g).textContent = Math.max(0, 60 - Math.floor(s.t)) + ' s left';
+      var A = LLLab.art, T = +p.T, v = volume(T, +p.pH, s.t), act = activity(T, +p.pH) * (s.t > 0 && s.t < 60 ? 1 : 0), cx = 170;
+      A.bench(g);
+      A.stand(g, { x: 600, top: 70, arms: [{ y: 110, to: 560 }] });
+      A.waterBath(g, { cx: cx, y: 358, w: 230, h: 150, T: T, inside: function () {
+        A.tube(g, { x: cx, top: 152, bot: 340, w: 46, level: 262, col: '#e6f2fb', op: 0.9, bung: true, inside: function () {
+          for (var i = 0; i < 4; i++) S('rect', { x: cx - 18 + i * 9, y: 318 - (i % 2) * 6, width: 9, height: 9, rx: 2, fill: '#efe0b0', stroke: '#b9a26a' }, g);
+          A.bubbles(g, { x0: cx - 16, x1: cx + 16, y0: 320, y1: 266, n: Math.min(26, act * 5), t: s.t, seed: 2, stroke: '#cbd5e1' });
+          if (act > 1) for (var k = 0; k < 8; k++) S('circle', { cx: cx - 16 + k * 4.5, cy: 262 - (k % 2) * 3, r: 3, fill: '#fff' }, g);
+        } });
+      } });
+      A.pipe(g, 'M' + (cx + 8) + ' 140V110H330');
+      A.syringe(g, 330, 92, 230, v, 60);
+      A.tag(g, cx - 10, 300, 40, 120, 'potato + hydrogen peroxide, pH ' + p.pH, '#A16207');
+      A.tag(g, 450, 128, 450, 176, 'oxygen: ' + Math.round(v) + ' cm³', '#7E22CE');
+      A.stopwatch(g, 470, 358, Math.min(60, s.t));
     },
 
     particles: {
+      focus: { x: 170, y: 318, r: 22 },
       title: 'Enzyme view',
       legend: [{ color: '#2e8b57', label: 'Catalase (enzyme)' }, { color: '#e0803a', label: 'Hydrogen peroxide' }, { color: '#e03a3a', label: 'Oxygen' }],
       init: function (p, w, h, r) { var ps = []; for (var i = 0; i < 14; i++) ps.push({ x: r() * w, y: r() * h, a: r() * 6.28 }); return { ps: ps, r: r, out: [] }; },

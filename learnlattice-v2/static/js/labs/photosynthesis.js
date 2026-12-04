@@ -49,34 +49,33 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var d = +p.d, tubeX = 420, lampX = tubeX - 60 - d * 5.2, glow = Math.min(1, intensity(d) / 4);
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      // lamp
-      S('path', { d: 'M' + (lampX - 30) + ' 150h40l20 40h-80z', fill: 'var(--lab-muted)' }, g);
-      S('rect', { x: lampX - 12, y: 190, width: 6, height: 172, class: 'metal' }, g);
-      S('circle', { cx: lampX - 10, cy: 196, r: 14, fill: '#ffe680' }, g);
-      S('path', { d: 'M' + (lampX + 4) + ' 180L' + (tubeX - 40) + ' 130V340L' + (lampX + 4) + ' 212z', fill: '#ffe680', 'fill-opacity': 0.12 + glow * 0.3 }, g);
-      // distance marker
-      S('line', { x1: lampX - 10, x2: tubeX - 40, y1: 372, y2: 372, stroke: 'var(--lab-ink)', 'marker-end': '' }, g);
-      S('text', { x: (lampX + tubeX - 50) / 2, y: 390, class: 'label', 'text-anchor': 'middle' }, g).textContent = d + ' cm';
-      // beaker, funnel, test tube
-      S('path', { d: 'M' + (tubeX - 50) + ' 130v220q0 10 10 10h120q10 0 10-10v-220', class: 'glass' }, g);
-      S('rect', { x: tubeX - 48, y: 150, width: 136, height: 208, fill: p.temp === '45' ? '#f3c3a8' : '#9ec9ea', 'fill-opacity': 0.3 }, g);
-      S('path', { d: 'M' + (tubeX - 30) + ' 340l40-60l40 60z', fill: 'none', stroke: 'var(--lab-glass)', 'stroke-width': 2 }, g);
-      S('path', { d: 'M' + (tubeX + 2) + ' 280v-130h16v130', class: 'glass' }, g);
-      // pondweed
-      for (var i = 0; i < 5; i++) S('path', { d: 'M' + (tubeX + 10) + ' 335q' + (-14 + i * 7) + ' -30 ' + (-4 + i * 2) + ' -' + (40 + i * 6), fill: 'none', stroke: '#2e8b57', 'stroke-width': 4, 'stroke-linecap': 'round' }, g);
-      // bubbles rising up the tube
-      s.bubbles.forEach(function (bt) {
-        var age = s.t - bt; if (age > 1.6) return;
-        S('circle', { cx: tubeX + 10, cy: 285 - age * 80, r: 3, fill: '#fff', stroke: 'var(--lab-glass)' }, g);
-      });
-      S('text', { x: 560, y: 150, class: 'value', 'text-anchor': 'middle', style: 'font-size:38px' }, g).textContent = s.n;
-      S('text', { x: 560, y: 176, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'bubbles counted';
-      S('text', { x: 560, y: 210, class: 'value', 'text-anchor': 'middle' }, g).textContent = Math.max(0, 60 - Math.floor(s.t)) + ' s left';
+      var A = LLLab.art, d = +p.d, tubeX = 420, lampX = tubeX - 60 - d * 5.2, glow = Math.min(1, intensity(d) / 4);
+      A.bench(g);
+      // desk lamp
+      S('rect', { x: lampX - 40, y: 350, width: 60, height: 10, rx: 4, fill: '#334155', filter: 'url(#ll-shadow)' }, g);
+      S('path', { d: 'M' + (lampX - 12) + ' 352L' + (lampX - 30) + ' 250L' + (lampX - 8) + ' 196', fill: 'none', stroke: '#475569', 'stroke-width': 6, 'stroke-linecap': 'round' }, g);
+      S('path', { d: 'M' + (lampX - 28) + ' 170l38 -10l18 44l-38 10z', fill: '#C2410C' }, g);
+      S('path', { d: 'M' + (lampX + 6) + ' 174L' + (tubeX - 50) + ' 120V345L' + (lampX + 12) + ' 210z', fill: '#ffe680', 'fill-opacity': 0.1 + glow * 0.35 }, g);
+      S('circle', { cx: lampX + 8, cy: 192, r: 12, fill: '#fff6bf', filter: 'url(#ll-glow)' }, g);
+      // distance on the bench
+      S('line', { x1: lampX - 10, x2: tubeX - 60, y1: 376, y2: 376, stroke: '#1e293b', 'stroke-width': 2 }, g);
+      S('path', { d: 'M' + (lampX - 10) + ' 370v12M' + (tubeX - 60) + ' 370v12', stroke: '#1e293b', 'stroke-width': 2 }, g);
+      A.pill(g, (lampX + tubeX - 70) / 2, 388 - 26, d + ' cm', '#A16207');
+      // beaker, inverted funnel, test tube, pondweed
+      A.beaker(g, { x: tubeX + 20, y: 358, w: 150, h: 230, level: 0.9, col: p.temp === '45' ? '#f3c3a8' : '#bfe0f7', op: 0.6, marks: false, inside: function () {
+        for (var i = 0; i < 6; i++) S('path', { d: 'M' + (tubeX + 10) + ' 340q' + (-16 + i * 7) + ' -30 ' + (-5 + i * 2) + ' -' + (44 + i * 6), fill: 'none', stroke: i % 2 ? '#2e8b57' : '#3fa46a', 'stroke-width': 5, 'stroke-linecap': 'round' }, g);
+        S('path', { d: 'M' + (tubeX - 34) + ' 346l44 -64l44 64', fill: 'url(#ll-glass)', stroke: '#7aa6c9', 'stroke-width': 2 }, g);
+        S('path', { d: 'M' + (tubeX + 2) + ' 282v-150h16v150', fill: 'url(#ll-glass)', stroke: '#7aa6c9', 'stroke-width': 2 }, g);
+        s.bubbles.forEach(function (bt) { var age = s.t - bt; if (age > 1.6) return; S('circle', { cx: tubeX + 10, cy: 285 - age * 80, r: 3.4, fill: 'url(#ll-bubble)', stroke: '#7fb6e0' }, g); });
+        S('rect', { x: tubeX + 3, y: 133, width: 14, height: Math.min(40, s.n * 0.6), fill: '#fff', 'fill-opacity': 0.8 }, g);
+      } });
+      A.tag(g, tubeX - 10, 320, 600, 300, 'pondweed', '#15803D');
+      A.tag(g, tubeX + 18, 150, 600, 100, 'oxygen collects', '#7E22CE');
+      A.stopwatch(g, 572, 250, Math.min(60, s.t));
     },
 
     particles: {
+      focus: { x: 420, y: 300, r: 22 },
       title: 'Inside a leaf cell',
       legend: [{ color: '#f2c230', label: 'Light' }, { color: '#555', label: 'CO₂' }, { color: '#3b82c4', label: 'H₂O' }, { color: '#e03a3a', label: 'O₂ (the bubbles)' }, { color: '#2e8b57', label: 'Chloroplast' }],
       init: function (p, w, h, r) { return { r: r, acc: 0, fx: [] }; },

@@ -42,26 +42,24 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var C = +p.C, soaked = s.m1 != null, pc = soaked ? (s.m1 - s.m0) / s.m0 : 0;
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      S('path', { d: 'M90 140v200q0 12 12 12h156q12 0 12-12v-200', class: 'glass' }, g);
-      S('rect', { x: 92, y: 190, width: 176, height: 160, fill: '#cfe3f5', 'fill-opacity': 0.35 + C * 0.3 }, g);
-      S('text', { x: 180, y: 130, class: 'label', 'text-anchor': 'middle' }, g).textContent = C.toFixed(1) + ' mol/dm³ sucrose';
-      if (s.m0 != null) {
-        var len = 90 * (1 + pc), wid = 26 * (1 + pc / 2);
-        S('rect', { x: 180 - len / 2, y: 300 - wid / 2, width: len, height: wid, rx: 8, fill: pc < -0.05 ? '#d9c79a' : '#efe2b5', stroke: '#b8a46a', 'stroke-width': 2 }, g);
-      }
-      S('rect', { x: 360, y: 300, width: 220, height: 50, rx: 8, fill: 'var(--lab-card)', stroke: 'var(--lab-line)', 'stroke-width': 2 }, g);
-      S('rect', { x: 440, y: 312, width: 126, height: 28, rx: 4, class: 'lcd' }, g);
-      S('text', { x: 560, y: 334, class: 'lcd-text', 'text-anchor': 'end', style: 'font-size:19px' }, g).textContent = s.m0 == null ? '0.00 g' : (soaked ? s.m1 : s.m0).toFixed(2) + ' g';
-      S('text', { x: 372, y: 331, class: 'label' }, g).textContent = 'Balance';
-      if (soaked) {
-        S('text', { x: 470, y: 180, class: 'value', 'text-anchor': 'middle', style: 'font-size:34px' }, g).textContent = (pc > 0 ? '+' : '') + (pc * 100).toFixed(1) + '%';
-        S('text', { x: 470, y: 206, class: 'label', 'text-anchor': 'middle' }, g).textContent = pc > 0.005 ? 'gained water: firm and longer' : pc < -0.005 ? 'lost water: soft and bendy' : 'about the same';
-      }
+      var A = LLLab.art, C = +p.C, soaked = s.m1 != null, pc = soaked ? (s.m1 - s.m0) / s.m0 : 0, cx = 190;
+      A.bench(g);
+      A.beaker(g, { x: cx, y: 358, w: 190, h: 200, level: 0.72, col: C > 0.5 ? '#c9dcf0' : '#d6ebf8', op: 0.5 + C * 0.4, inside: function () {
+        if (s.m0 != null) {
+          var len = 100 * (1 + pc), wid = 28 * (1 + pc / 2), y = 312;
+          S('rect', { x: cx - len / 2, y: y - wid / 2, width: len, height: wid, rx: wid / 2, fill: pc < -0.05 ? '#dcc68f' : '#f3e5b6', stroke: '#b8a46a', 'stroke-width': 2, transform: pc < -0.05 ? 'rotate(-6 ' + cx + ' ' + y + ')' : null }, g);
+          S('rect', { x: cx - len / 2 + 8, y: y - wid / 2 + 4, width: len - 16, height: 4, rx: 2, fill: '#fff', 'fill-opacity': 0.6 }, g);
+        }
+      } });
+      A.pill(g, cx, 136, C.toFixed(1) + ' mol/dm³ sucrose solution', '#1F6FB2');
+      A.balance(g, 480, 360, s.m0 == null ? '0.00 g' : (soaked ? s.m1 : s.m0).toFixed(2) + ' g', 230);
+      if (s.m0 != null && !soaked) S('rect', { x: 430, y: 292, width: 100, height: 14, rx: 7, fill: '#f3e5b6', stroke: '#b8a46a' }, g);
+      if (soaked) A.pill(g, 480, 180, pc > 0.005 ? 'gained water: firm and longer' : pc < -0.005 ? 'lost water: soft and bendy' : 'about the same', pc > 0.005 ? '#15803D' : pc < -0.005 ? '#B91C1C' : '#475569');
+      A.tag(g, cx + 40, 312, 330, 250, 'potato cylinder', '#A16207');
     },
 
     particles: {
+      focus: function (st) { return st.m0 != null ? { x: 190, y: 312, r: 24 } : null; },
       title: 'Membrane view',
       legend: [{ color: '#3b82c4', label: 'Water' }, { color: '#e0803a', label: 'Sucrose (too big to cross)' }],
       init: function (p, w, h, r) {
