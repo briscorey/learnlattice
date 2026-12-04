@@ -1,3 +1,4 @@
+buildFuture = true  # REVIEW BRANCH ONLY: shows scheduled posts. Never merge this branch.
 baseURL = "https://learnlattice.org"
 languageCode = "en-us"
 title = "LearnLattice"
