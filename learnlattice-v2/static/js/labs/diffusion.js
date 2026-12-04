@@ -32,20 +32,27 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var cx = 220, cy = 172, R = 126, rr = radius(p.T, s.t) / EDGE * R;
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      S('circle', { cx: cx, cy: cy, r: R + 6, fill: 'none', stroke: 'var(--lab-glass)', 'stroke-width': 3 }, g);
-      S('circle', { cx: cx, cy: cy, r: R, fill: +p.T >= 40 ? '#f3d9c9' : +p.T <= 5 ? '#d9ecf8' : '#e6f1f8', 'fill-opacity': 0.6 }, g);
-      for (var k = 5; k >= 1; k--) S('circle', { cx: cx, cy: cy, r: Math.max(3, rr * k / 5), fill: '#2f6fd6', 'fill-opacity': 0.12 + 0.1 * (5 - k) / 4 }, g);
-      for (var c = 1; c <= 4; c++) S('circle', { cx: cx, cy: cy, r: c / 4 * R, fill: 'none', stroke: 'var(--lab-muted)', 'stroke-dasharray': '3 5', 'stroke-width': 0.8 }, g);
-      S('line', { x1: cx, x2: cx + R, y1: cy + R + 24, y2: cy + R + 24, stroke: 'var(--lab-ink)' }, g);
-      for (c = 0; c <= 4; c++) { S('line', { x1: cx + c / 4 * R, x2: cx + c / 4 * R, y1: cy + R + 18, y2: cy + R + 30, stroke: 'var(--lab-ink)' }, g); S('text', { x: cx + c / 4 * R, y: cy + R + 46, class: 'label', 'text-anchor': 'middle' }, g).textContent = c + ' cm'; }
-      S('text', { x: 520, y: 150, class: 'value', 'text-anchor': 'middle', style: 'font-size:34px' }, g).textContent = (Math.round(radius(p.T, s.t) * 10) / 10).toFixed(1) + ' cm';
-      S('text', { x: 520, y: 176, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'spread from the drop';
-      S('text', { x: 520, y: 220, class: 'value', 'text-anchor': 'middle' }, g).textContent = p.T + ' °C water';
+      var A = LLLab.art, cx = 220, cy = 172, R = 126, rr = radius(p.T, s.t) / EDGE * R, T = +p.T;
+      A.bench(g);
+      // petri dish of water, seen from above
+      S('circle', { cx: cx, cy: cy + 6, r: R + 10, fill: '#0b2540', 'fill-opacity': 0.12 }, g);
+      S('circle', { cx: cx, cy: cy, r: R + 8, fill: 'url(#ll-glass)', stroke: '#9cbfdc', 'stroke-width': 3 }, g);
+      S('circle', { cx: cx, cy: cy, r: R, fill: T >= 40 ? '#fbe3d3' : T <= 5 ? '#dbeefb' : '#eaf4fb' }, g);
+      var grad = 'rad' + Math.round(T);
+      for (var k = 6; k >= 1; k--) S('circle', { cx: cx, cy: cy, r: Math.max(3, rr * k / 6), fill: '#4f46e5', 'fill-opacity': 0.08 + 0.12 * (6 - k) / 5 }, g);
+      S('circle', { cx: cx, cy: cy, r: 5, fill: '#3730a3' }, g);
+      S('path', { d: 'M' + (cx - R * 0.7) + ' ' + (cy - R * 0.55) + 'a' + R + ' ' + R + ' 0 0 1 ' + R * 0.9 + ' -' + R * 0.32, fill: 'none', stroke: '#fff', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-opacity': 0.7 }, g);
+      // ruler
+      S('rect', { x: cx - 8, y: cy + R + 14, width: R + 22, height: 32, rx: 4, fill: '#fde68a', stroke: '#ca8a04', filter: 'url(#ll-shadow)' }, g);
+      for (var c = 0; c <= 20; c++) { var x = cx + c / 20 * R; S('line', { x1: x, x2: x, y1: cy + R + 14, y2: cy + R + 14 + (c % 5 ? 7 : 13), stroke: '#713f12', 'stroke-width': 1 }, g); if (c % 5 === 0) S('text', { x: x, y: cy + R + 40, 'text-anchor': 'middle', style: 'font-size:11px;font-weight:700;fill:#713f12' }, g).textContent = c / 5 + ''; }
+      S('line', { x1: cx, x2: cx + rr, y1: cy, y2: cy, stroke: '#7E22CE', 'stroke-width': 2.5, 'stroke-dasharray': '4 3' }, g);
+      A.thermometer(g, 480, 90, 300, (T + 5) / 60, T + ' °C water');
+      A.stopwatch(g, 560, 358, s.t);
+      A.tag(g, cx, cy, 40, 30, 'one drop of dye', '#4f46e5');
     },
 
     particles: {
+      focus: { x: 240, y: 172, r: 26 },
       legend: [{ color: '#2f6fd6', label: 'Dye particle' }, { color: '#cfe0ee', label: 'Water molecule' }],
       init: function (p, w, h, r) {
         var ps = []; for (var i = 0; i < 70; i++) ps.push({ x: r() * w, y: r() * h, dye: false });

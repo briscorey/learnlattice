@@ -35,23 +35,24 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var T = +p.T;
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      S('rect', { x: 60, y: 190, width: 230, height: 160, rx: 8, fill: T >= 45 ? '#f6c9b5' : T <= 20 ? '#d6e9f7' : '#e8eef2', stroke: 'var(--lab-line)', 'stroke-width': 2 }, g);
-      S('path', { d: 'M140 150v170q0 12 12 12h36q12 0 12-12v-170', class: 'glass' }, g);
-      S('rect', { x: 142, y: 230, width: 56, height: 100, fill: '#efe4c4', 'fill-opacity': 0.9 }, g);
-      S('rect', { x: 150, y: 140, width: 40, height: 18, rx: 3, fill: '#8b5a2b' }, g);
-      S('path', { d: 'M178 140V110H400V250', fill: 'none', stroke: 'var(--lab-glass)', 'stroke-width': 5 }, g);
-      S('path', { d: 'M360 200v120q0 12 12 12h56q12 0 12-12v-120', class: 'glass' }, g);
-      S('rect', { x: 362, y: 220, width: 76, height: 110, fill: '#cfe3f5', 'fill-opacity': 0.7 }, g);
-      s.bubbles.forEach(function (bt) { var age = s.t - bt; if (age > 1.2) return; S('circle', { cx: 400, cy: 250 - age * 30, r: 4, fill: '#fff', stroke: 'var(--lab-glass)' }, g); });
-      S('text', { x: 175, y: 370 - 4, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'water bath ' + T + ' °C';
-      S('text', { x: 540, y: 150, class: 'value', 'text-anchor': 'middle', style: 'font-size:38px' }, g).textContent = s.n;
-      S('text', { x: 540, y: 176, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'bubbles counted';
-      S('text', { x: 540, y: 210, class: 'value', 'text-anchor': 'middle' }, g).textContent = Math.max(0, 60 - Math.floor(s.t)) + ' s left';
+      var A = LLLab.art, T = +p.T, cx = 170;
+      A.bench(g);
+      A.waterBath(g, { cx: cx, y: 358, w: 230, h: 160, T: T, inside: function () {
+        A.tube(g, { x: cx, top: 150, bot: 340, w: 46, level: 232, col: '#efe4c4', op: 0.95, bung: true, inside: function () {
+          if (s.n > 0) for (var k = 0; k < 9; k++) S('circle', { cx: cx - 18 + k * 4.5, cy: 232 - (k % 2) * 3, r: 3.2, fill: '#fff8e1', stroke: '#e5d6a8', 'stroke-width': 0.6 }, g);
+        } });
+      } });
+      A.pipe(g, 'M' + (cx + 8) + ' 138V110H420V300');
+      A.tube(g, { x: 420, top: 190, bot: 358, w: 50, level: 220, col: '#cfe6f5', op: 0.8, inside: function () {
+        s.bubbles.forEach(function (bt) { var age = s.t - bt; if (age > 1.2) return; S('circle', { cx: 420 + Math.sin(age * 10) * 3, cy: 300 - age * 64, r: 4.2, fill: 'url(#ll-bubble)', stroke: '#7fb6e0' }, g); });
+      } });
+      A.tag(g, cx - 12, 290, 40, 120, 'yeast + ' + (p.sugar === 'none' ? 'water' : p.sugar + ' solution'), '#A16207');
+      A.tag(g, 440, 280, 520, 220, 'count the bubbles', '#1F6FB2');
+      A.stopwatch(g, 560, 358, Math.min(60, s.t));
     },
 
     particles: {
+      focus: { x: 170, y: 290, r: 22 },
       title: 'Inside the yeast cell',
       legend: [{ color: '#f2c230', label: 'Glucose' }, { color: '#555', label: 'Carbon dioxide' }, { color: '#9b59b6', label: 'Ethanol' }],
       init: function (p, w, h, r) { return { r: r, acc: 0, fx: [] }; },

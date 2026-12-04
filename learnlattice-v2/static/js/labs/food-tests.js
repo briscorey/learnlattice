@@ -50,19 +50,34 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var T = TEST[p.test], r = result(p.food, p.test), col = s.done ? r.col : T.cols[0][0];
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      S('rect', { x: 120, y: 320, width: 200, height: 14, class: 'metal' }, g);
-      S('path', { d: 'M195 110v190a25 25 0 0 0 50 0v-190', fill: 'none', stroke: 'var(--lab-glass)', 'stroke-width': 3 }, g);
-      S('path', { d: 'M197 200v100a23 23 0 0 0 46 0v-100z', fill: col, 'fill-opacity': 0.9, stroke: p.test === 'emulsion' ? '#9fb4c4' : 'none' }, g);
-      if (p.test === 'emulsion' && s.done && r.lvl) for (var b = 0; b < 6 * r.lvl; b++) S('circle', { cx: 203 + (b * 37 % 34), cy: 206 + (b * 23 % 80), r: 2.5, fill: '#ffffff', stroke: '#c9d6df' }, g);
-      if (p.test === 'benedict') { S('rect', { x: 150, y: 220, width: 140, height: 100, fill: '#cfe3f5', 'fill-opacity': 0.3, stroke: 'var(--lab-line)' }, g); S('text', { x: 220, y: 214, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'hot water bath'; }
-      S('text', { x: 220, y: 96, class: 'label', 'text-anchor': 'middle' }, g).textContent = FOOD[p.food].label;
-      S('text', { x: 480, y: 120, class: 'value', 'text-anchor': 'middle' }, g).textContent = T.label;
-      for (var i = 0; i < 4; i++) { S('rect', { x: 400 + i * 42, y: 150, width: 36, height: 36, rx: 6, fill: T.cols[i][0], stroke: s.done && r.lvl === i ? 'var(--lab-ink)' : 'var(--lab-line)', 'stroke-width': s.done && r.lvl === i ? 3 : 1 }, g); }
-      S('text', { x: 400, y: 204, class: 'label' }, g).textContent = 'negative';
-      S('text', { x: 562, y: 204, class: 'label', 'text-anchor': 'end' }, g).textContent = 'strong';
-      if (s.done) S('text', { x: 480, y: 250, class: 'value', 'text-anchor': 'middle', style: 'font-size:22px' }, g).textContent = r.pos ? T.nut + ' present' : 'no ' + T.nut;
+      var A = LLLab.art, T = TEST[p.test], r = result(p.food, p.test), col = s.done ? r.col : T.cols[0][0], cx = 220, i;
+      A.bench(g);
+      var tube = function () {
+        A.tube(g, { x: cx, top: 110, bot: 330, w: 50, level: 200, col: col, op: 0.92, inside: function () {
+          if (p.test === 'emulsion' && s.done && r.lvl) for (var b = 0; b < 8 * r.lvl; b++) S('circle', { cx: cx - 18 + (b * 37 % 36), cy: 206 + (b * 23 % 100), r: 2.6, fill: '#fff', stroke: '#c9d6df' }, g);
+          if (p.test === 'iodine' && !s.done) S('rect', { x: cx - 20, y: 296, width: 40, height: 10, rx: 3, fill: '#f3e5b6', 'fill-opacity': 0.7 }, g);
+        } });
+      };
+      if (p.test === 'benedict') {
+        A.burner(g, cx, 360, 0.6, Date.now() / 1000);
+        A.tripod(g, cx, 286);
+        A.beaker(g, { x: cx, y: 282, w: 120, h: 120, level: 0.7, col: '#cfe6f5', op: 0.6, marks: false, inside: function () {
+          A.tube(g, { x: cx, top: 120, bot: 270, w: 40, level: 190, col: col, op: 0.92 });
+          A.bubbles(g, { x0: cx - 50, x1: cx + 50, y0: 274, y1: 200, n: 10, t: Date.now() / 1000, seed: 8, stroke: '#fff' });
+        } });
+        A.pill(g, cx, 96, 'hot water bath', '#C2410C');
+      } else { A.rack(g, cx - 90, cx + 90, 290); tube(); }
+      A.pill(g, cx, p.test === 'benedict' ? 66 : 84, FOOD[p.food].label, '#A16207');
+      // colour key card
+      S('rect', { x: 384, y: 100, width: 196, height: 128, rx: 14, fill: 'var(--lab-card)', stroke: 'var(--lab-line)', filter: 'url(#ll-shadow)' }, g);
+      S('text', { x: 482, y: 124, class: 'value', 'text-anchor': 'middle', style: 'font-size:14px' }, g).textContent = T.label;
+      for (i = 0; i < 4; i++) {
+        var on = s.done && r.lvl === i;
+        S('rect', { x: 400 + i * 42, y: 142, width: 36, height: 36, rx: 8, fill: T.cols[i][0], stroke: on ? '#7E22CE' : 'rgba(0,0,0,.15)', 'stroke-width': on ? 4 : 1 }, g);
+      }
+      S('text', { x: 400, y: 200, class: 'label', style: 'font-size:11px' }, g).textContent = 'negative';
+      S('text', { x: 564, y: 200, class: 'label', 'text-anchor': 'end', style: 'font-size:11px' }, g).textContent = 'strong';
+      if (s.done) A.pill(g, 482, 262, r.pos ? T.nut + ' present ✓' : 'no ' + T.nut, r.pos ? '#15803D' : '#B91C1C');
     },
 
     particles: {
