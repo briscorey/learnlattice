@@ -1,4 +1,4 @@
-{{ define "head" }}<link rel="stylesheet" href="/css/labs.css?v=20261204a">{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="/css/labs.css?v=20261204s">{{ end }}
 {{ define "main" }}
 <section class="labs-hero">
   <a href="/labs/" style="font-size:.85rem;color:var(--teal);font-weight:600">&larr; All virtual labs</a>
@@ -11,13 +11,33 @@
   </div>
 </section>
 <main class="labs-main">
+  <section class="lab-mission" aria-label="Your mission">
+    <div class="lm-q"><span class="lm-tag">Your mission</span><p>{{ .Params.question }}</p></div>
+    <div class="lm-steps" role="tablist" aria-label="Investigation steps">
+      <button type="button" role="tab" data-step="predict"><b>1</b> Predict</button>
+      <button type="button" role="tab" data-step="investigate"><b>2</b> Investigate</button>
+      <button type="button" role="tab" data-step="explain"><b>3</b> Explain</button>
+    </div>
+    <div class="lm-panel" data-panel="predict">
+      <label for="lm-predict">What do you think will happen, and why?</label>
+      <textarea id="lm-predict" data-field="predict" rows="2" placeholder="I think that … because …"></textarea>
+    </div>
+    <div class="lm-panel" data-panel="investigate" hidden>
+      {{ with .Params.variables }}<ul class="lm-vars">
+        <li class="v-change"><span>Change</span>{{ .independent }}</li>
+        <li class="v-measure"><span>Measure</span>{{ .dependent }}</li>
+        <li class="v-keep"><span>Keep the same</span>{{ .controlled }}</li>
+      </ul>{{ end }}
+      <p class="lm-hint">Run at least two trials with different settings. <span class="lm-count"></span></p>
+    </div>
+    <div class="lm-panel" data-panel="explain" hidden>
+      <p class="lm-hint">Your prediction: <q class="lm-echo"></q></p>
+      <label for="lm-explain">Were you right? Use numbers from your graph or table as evidence.</label>
+      <textarea id="lm-explain" data-field="explain" rows="2" placeholder="My prediction was … because the results show …"></textarea>
+    </div>
+  </section>
   <div data-lab="{{ .Params.lab }}" aria-label="{{ .Title }}"></div>
   <div class="labs-brief">
-    {{ with .Params.question }}<section><h2>Research question</h2><p>{{ . }}</p></section>{{ end }}
-    {{ with .Params.variables }}<section><h2>Variables</h2><ul>
-      <li><strong>Change:</strong> {{ .independent }}</li>
-      <li><strong>Measure:</strong> {{ .dependent }}</li>
-      <li><strong>Keep the same:</strong> {{ .controlled }}</li></ul></section>{{ end }}
     {{ with .Params.steps }}<section><h2>Try this</h2><ol>{{ range . }}<li>{{ . }}</li>{{ end }}</ol></section>{{ end }}
     {{ with .Params.safety }}<section><h2>In the real lab</h2><p>{{ . }}</p></section>{{ end }}
   </div>
@@ -28,6 +48,6 @@
 </main>
 {{ end }}
 {{ define "scripts" }}
-<script defer src="/js/labs/lab-engine.js?v=20261204a"></script>
-<script defer src="/js/labs/{{ .Params.lab }}.js?v=20261204a"></script>
+<script defer src="/js/labs/lab-engine.js?v=20261204s"></script>
+<script defer src="/js/labs/{{ .Params.lab }}.js?v=20261204s"></script>
 {{ end }}

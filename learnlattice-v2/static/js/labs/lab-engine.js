@@ -58,21 +58,64 @@
     return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * mag;
   }
 
+  // Shared art kit: gradients and filters every bench can use via url(#ll-...).
+  function artKit() {
+    if (document.getElementById('ll-artkit')) return;
+    var k = svg('svg', { id: 'll-artkit', width: 0, height: 0, 'aria-hidden': 'true', style: 'position:absolute;width:0;height:0;overflow:hidden' }, document.body);
+    var d = svg('defs', null, k);
+    function lin(id, stops, vert) {
+      var g = svg('linearGradient', { id: id, x1: 0, y1: 0, x2: vert ? 0 : 1, y2: vert ? 1 : 0 }, d);
+      stops.forEach(function (st) { svg('stop', { offset: st[0], 'stop-color': st[1], 'stop-opacity': st[2] == null ? 1 : st[2] }, g); });
+    }
+    lin('ll-glass', [[0, '#ffffff', 0.55], [0.18, '#ffffff', 0.08], [0.75, '#bcd9ee', 0.10], [1, '#ffffff', 0.35]]);
+    lin('ll-water', [[0, '#bfe0f7', 0.75], [1, '#6fb2e6', 0.85]], true);
+    lin('ll-bench', [[0, '#e9dcc4'], [0.12, '#d9c7a6'], [1, '#c4ad86']], true);
+    lin('ll-metal', [[0, '#eef2f6'], [0.45, '#a9b3be'], [1, '#6f7a86']], true);
+    lin('ll-steel', [[0, '#5b6673'], [0.5, '#9aa6b2'], [1, '#4c5562']]);
+    lin('ll-cork', [[0, '#b07a44'], [1, '#7a4f26']], true);
+    lin('ll-wall', [[0, '#f9fbfe'], [1, '#e8f0f8']], true);
+    var rg = svg('radialGradient', { id: 'll-bubble', cx: 0.35, cy: 0.35, r: 0.65 }, d);
+    svg('stop', { offset: 0, 'stop-color': '#ffffff', 'stop-opacity': 0.95 }, rg);
+    svg('stop', { offset: 1, 'stop-color': '#9cc9ec', 'stop-opacity': 0.35 }, rg);
+    var f = svg('filter', { id: 'll-shadow', x: '-20%', y: '-20%', width: '140%', height: '150%' }, d);
+    svg('feDropShadow', { dx: 0, dy: 3, stdDeviation: 3, 'flood-color': '#0b2540', 'flood-opacity': 0.18 }, f);
+    var gl = svg('filter', { id: 'll-glow', x: '-50%', y: '-50%', width: '200%', height: '200%' }, d);
+    svg('feGaussianBlur', { stdDeviation: 4, result: 'b' }, gl);
+    var m = svg('feMerge', null, gl); svg('feMergeNode', { in: 'b' }, m); svg('feMergeNode', { in: 'SourceGraphic' }, m);
+  }
+  function splitUnit(label) {
+    var m = /^(.*?)\s*\(([^)]+)\)\s*$/.exec(label || '');
+    return m ? { name: m[1], unit: m[2] } : { name: label, unit: '' };
+  }
+
   function mount(root) {
     var slug = root.getAttribute('data-lab'), spec = specs[slug];
     if (!spec) { root.textContent = 'Lab not found.'; return; }
     root.classList.add('lab');
     var timed = spec.mode !== 'steps';
+    artKit();
+    var shared = {};
+    try { var qs = new URLSearchParams(location.search).get('lab'); if (qs) shared = JSON.parse(qs) || {}; } catch (e) { shared = {}; }
 
     /* ---------- layout ---------- */
     var top = el('div', { class: 'lab-top' }, root);
     var benchWrap = el('figure', { class: 'lab-bench' }, top);
     var bench = svg('svg', { viewBox: '0 0 640 400', role: 'img', 'aria-label': spec.title + ': lab bench' }, benchWrap);
-    var readout = el('figcaption', { class: 'lab-readout', 'aria-live': 'polite' }, benchWrap);
+    var ctlIds = (spec.controls || []).map(function (c) { return c.id; });
+    var tileCols = spec.tiles ? spec.tiles.map(function (k) { return spec.columns.filter(function (c) { return c.key === k; })[0]; }).filter(Boolean)
+      : spec.columns.filter(function (c) { return ctlIds.indexOf(c.key) < 0; }).slice(0, 4);
+    var tilesBox = el('div', { class: 'lab-tiles', 'aria-hidden': 'true' }, benchWrap), tileEls = {};
+    tileCols.forEach(function (c, i) {
+      var u = splitUnit(c.label), t = el('div', { class: 'lab-tile', style: '--tile:' + PALETTE[(i + 1) % PALETTE.length] }, tilesBox);
+      var v = el('span', { class: 'lab-tile-v' }, t); var num = el('b', null, v, '–'); if (u.unit) el('small', null, v, u.unit);
+      el('span', { class: 'lab-tile-l' }, t, u.name);
+      tileEls[c.key] = { num: num, dp: c.dp };
+    });
+    var readout = el('figcaption', { class: 'lab-readout lab-sr', 'aria-live': 'polite' }, benchWrap);
 
     var pWrap = el('figure', { class: 'lab-particles' }, top);
     var pHead = el('div', { class: 'lab-p-head' }, pWrap);
-    el('span', { class: 'lab-p-title' }, pHead, (spec.particles && spec.particles.title) || 'Particle view');
+    var pt = el('span', { class: 'lab-p-title' }, pHead); el('i', { class: 'lab-lens-ico', 'aria-hidden': 'true' }, pt); el('span', null, pt, 'Zoom in: ' + ((spec.particles && spec.particles.title) || 'particle view'));
     var pBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet' }, pHead, REDUCED ? 'Play' : 'Pause');
     var canvas = el('canvas', { width: 360, height: 300, role: 'img', 'aria-label': (spec.particles && spec.particles.aria) || 'Particle model of the reaction' }, pWrap);
     var legend = el('ul', { class: 'lab-legend' }, pWrap);
@@ -84,25 +127,56 @@
     var ctrl = el('div', { class: 'lab-controls' }, root);
     var params = {};
     var inputs = {};
+    var chipSyncs = [];
+    function syncChips() { chipSyncs.forEach(function (f) { f(); }); }
     (spec.controls || []).forEach(function (c) {
-      var box = el('label', { class: 'lab-ctl' }, ctrl);
-      el('span', { class: 'lab-ctl-label' }, box, c.label);
-      var inp;
+      var useChips = c.type === 'select' && c.options.length <= 7;
+      var box = el(useChips ? 'div' : 'label', { class: 'lab-ctl' + (useChips ? ' lab-ctl-chips' : '') }, ctrl);
+      var lab = el('span', { class: 'lab-ctl-label' }, box, c.label);
+      var inp, value = c.value;
+      if (shared[c.id] != null) {
+        if (c.type === 'select') { if (c.options.some(function (o) { return String(o.v) === String(shared[c.id]); })) value = String(shared[c.id]); }
+        else if (isFinite(+shared[c.id])) value = Math.max(c.min, Math.min(c.max, +shared[c.id]));
+      }
       if (c.type === 'select') {
-        inp = el('select', null, box);
-        c.options.forEach(function (o) { var op = el('option', { value: o.v }, inp, o.label); if (String(o.v) === String(c.value)) op.selected = true; });
+        inp = el('select', useChips ? { class: 'lab-sr', tabindex: '-1', 'aria-hidden': 'true' } : null, box);
+        c.options.forEach(function (o) { var op = el('option', { value: o.v }, inp, o.label); if (String(o.v) === String(value)) op.selected = true; });
+        if (useChips) {
+          lab.id = 'lc-' + slug + '-' + c.id;
+          var chips = el('div', { class: 'lab-chips', role: 'radiogroup', 'aria-labelledby': lab.id }, box);
+          var btns = c.options.map(function (o, i) {
+            var b = el('button', { type: 'button', role: 'radio', class: 'lab-chip', style: '--chip:' + PALETTE[i % PALETTE.length] }, chips);
+            b.addEventListener('click', function () { if (inp.value !== String(o.v)) { inp.value = o.v; inp.dispatchEvent(new Event('change')); } });
+            b.addEventListener('keydown', function (e) {
+              var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+              if (!d) return; e.preventDefault();
+              var nb = btns[(i + d + btns.length) % btns.length]; nb.click(); nb.focus();
+            });
+            return b;
+          });
+          chipSyncs.push(function () {
+            btns.forEach(function (b, i) {
+              var on = inp.value === String(c.options[i].v);
+              b.textContent = inp.options[i].textContent;
+              b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1;
+            });
+          });
+        }
       } else {
         var row = el('span', { class: 'lab-range' }, box);
-        inp = el('input', { type: 'range', min: c.min, max: c.max, step: c.step, value: c.value }, row);
-        var out = el('output', null, row, c.value + ' ' + (c.unit || ''));
-        inp.addEventListener('input', function () { out.textContent = inp.value + ' ' + (c.unit || ''); });
+        el('small', { class: 'lab-range-end', 'aria-hidden': 'true' }, row, String(c.min));
+        inp = el('input', { type: 'range', min: c.min, max: c.max, step: c.step, value: value, 'aria-label': c.label }, row);
+        el('small', { class: 'lab-range-end', 'aria-hidden': 'true' }, row, String(c.max));
+        var out = el('output', null, row, value + ' ' + (c.unit || ''));
+        var fill = function () { inp.style.setProperty('--fill', ((inp.value - c.min) / (c.max - c.min) * 100) + '%'); };
+        inp.addEventListener('input', function () { out.textContent = inp.value + ' ' + (c.unit || ''); fill(); }); fill();
       }
       inputs[c.id] = inp;
-      params[c.id] = c.type === 'select' ? c.value : +c.value;
+      params[c.id] = c.type === 'select' ? String(value) : +value;
       inp.addEventListener('change', function () {
         params[c.id] = c.type === 'select' ? inp.value : +inp.value;
         if (spec.onParams) spec.onParams(params, inputs);
-        reset();
+        syncChips(); reset();
       });
     });
 
@@ -110,8 +184,8 @@
     var bar = el('div', { class: 'lab-bar' }, root);
     var startBtn, speedBtn, autoBox, clock;
     if (timed) {
-      startBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-go' }, bar, 'Start');
-      speedBtn = el('button', { type: 'button', class: 'lab-btn', 'aria-pressed': 'false' }, bar, 'Speed ×1');
+      startBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-go', 'data-icon': '▶' }, bar, 'Start');
+      speedBtn = el('button', { type: 'button', class: 'lab-btn', 'aria-pressed': 'false', 'data-icon': '⏩' }, bar, 'Speed ×1');
       clock = el('span', { class: 'lab-clock', 'aria-live': 'off' }, bar, '0 s');
     }
     (spec.actions || []).forEach(function (a) {
@@ -119,13 +193,16 @@
       b.addEventListener('click', function () { doAction(a.id); if (a.record) record(false); });
       a._btn = b;
     });
-    var recBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-rec' }, bar, 'Record reading');
+    var recBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-rec', 'data-icon': '✚' }, bar, 'Record reading');
     if (timed && spec.autoRecordEvery) {
       var al = el('label', { class: 'lab-auto' }, bar);
       autoBox = el('input', { type: 'checkbox' }, al); autoBox.checked = true;
       el('span', null, al, 'Auto-record every ' + spec.autoRecordEvery + ' s');
     }
-    var resetBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet' }, bar, 'Reset');
+    var resetBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet', 'data-icon': '↺' }, bar, 'Reset');
+    var tools = el('div', { class: 'lab-tools' }, bar);
+    var linkBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet', 'data-icon': '🔗', title: 'Copy a link that opens this lab with these settings' }, tools, 'Copy link');
+    var fsBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet', 'data-icon': '⛶', title: 'Full screen, for projecting to the class' }, tools, 'Full screen');
 
     var results = el('div', { class: 'lab-results' }, root);
     var tWrap = el('div', { class: 'lab-table-wrap' }, results);
@@ -147,7 +224,7 @@
 
     /* ---------- state ---------- */
     var state, t = 0, running = false, speed = 1, lastRec = -1, trial = 0, rows = [], trialKey = null, lastFrame = 0, visible = true;
-    var pState = null, pRunning = !REDUCED, seed = 1;
+    var pState = null, pRunning = !REDUCED, seed = 1, live = [], lastGraph = 0;
 
     function currentTrial() {
       var key = JSON.stringify(params);
@@ -160,18 +237,18 @@
     function reset() {
       seed = (seed * 16807) % 2147483647;
       state = spec.init(Object.assign({}, params), rng(seed));
-      t = 0; running = false; lastRec = -1; trialKey = null;
-      if (startBtn) startBtn.textContent = 'Start';
+      t = 0; running = false; lastRec = -1; trialKey = null; live = [];
+      if (startBtn) { startBtn.textContent = 'Start'; startBtn.setAttribute('data-icon', '▶'); }
       if (spec.particles) pState = spec.particles.init(params, canvas.width, canvas.height, rng(seed + 7));
-      draw(); drawParticles(0); syncActions();
+      draw(); drawParticles(0); syncActions(); if (rows.length || live.length === 0) drawGraph();
     }
     function record(auto) {
       var r = spec.readings(state, params);
       var n = currentTrial();
       var row = { trial: n, series: spec.graph.series(params, r), vals: r };
       rows.push(row); addRow(row);
-      if (!auto) readout.setAttribute('data-flash', String(Date.now()));
-      drawGraph();
+      if (!auto) { readout.setAttribute('data-flash', String(Date.now())); tilesBox.classList.remove('lab-flash'); void tilesBox.offsetWidth; tilesBox.classList.add('lab-flash'); }
+      drawGraph(true); mission();
     }
     function addRow(row) {
       empty.hidden = true;
@@ -195,6 +272,28 @@
       spec.bench(bench, state, params, { t: t, svg: svg, running: running, reduced: REDUCED });
       var r = spec.readings(state, params);
       readout.textContent = spec.readoutText ? spec.readoutText(r, params) : '';
+      tileCols.forEach(function (c) {
+        var v = r[c.key], txt = v == null || v === '' ? '–' : typeof v === 'number' ? fmt(v, c.dp) : String(v), te = tileEls[c.key];
+        te.num.textContent = txt; te.num.parentNode.parentNode.classList.toggle('is-text', txt.length > 9);
+      });
+      var F = spec.particles && spec.particles.focus;
+      if (F) {
+        var f = typeof F === 'function' ? F(state, params) : F;
+        if (f) {
+          var lg = svg('g', { class: 'lab-lens', 'aria-hidden': 'true' }, bench);
+          svg('circle', { cx: f.x, cy: f.y, r: f.r || 22, class: 'lab-lens-ring' }, lg);
+          var ang = Math.PI / 4, hx = f.x + (f.r || 22) * Math.cos(ang), hy = f.y + (f.r || 22) * Math.sin(ang);
+          svg('line', { x1: hx, y1: hy, x2: hx + 14, y2: hy + 14, class: 'lab-lens-handle' }, lg);
+        }
+      }
+      if (timed && running && spec.graph.type !== 'bars') {
+        var gx = r[spec.graph.x], gy = r[spec.graph.y];
+        if (typeof gx === 'number' && typeof gy === 'number') {
+          var lp = live[live.length - 1];
+          if (!lp || lp[0] !== gx || lp[1] !== gy) live.push([gx, gy]);
+          var now = performance.now(); if (now - lastGraph > 120) { lastGraph = now; drawGraph(); }
+        }
+      }
       if (clock) clock.textContent = Math.floor(t) + ' s';
     }
     function drawParticles(dt) {
@@ -206,7 +305,7 @@
       var txt = spec.particles.frame(pState, state, params, dt, canvas.width, canvas.height, g, cs);
       if (txt) pText.textContent = txt;
     }
-    function drawGraph() {
+    function drawGraph(fresh) {
       while (graph.firstChild) graph.removeChild(graph.firstChild);
       gKey.textContent = '';
       if (spec.graph.type === 'bars') { drawBars(); return; }
@@ -216,6 +315,7 @@
       var xmax = spec.graph.xMax ? spec.graph.xMax(params, pts) : 0, ymax = spec.graph.yMax ? spec.graph.yMax(params, pts) : 0;
       var xmin = spec.graph.xMin || 0, ymin = spec.graph.yMin != null ? spec.graph.yMin : 0;
       pts.forEach(function (p) { xmax = Math.max(xmax, p.vals[gx]); ymax = Math.max(ymax, p.vals[gy]); ymin = Math.min(ymin, p.vals[gy]); });
+      live.forEach(function (q) { xmax = Math.max(xmax, q[0]); ymax = Math.max(ymax, q[1]); ymin = Math.min(ymin, q[1]); });
       var xs = niceStep(xmax - xmin || 1, 6), ys = niceStep(ymax - ymin || 1, 5);
       xmax = Math.ceil(xmax / xs) * xs || xs; ymax = Math.ceil(ymax / ys - 1e-9) * ys || ys;
       ymin = Math.floor(ymin / ys + 1e-9) * ys;
@@ -249,14 +349,20 @@
           svg('polyline', { points: sorted.map(function (p) { return X(p.vals[gx]) + ',' + Y(p.vals[gy]); }).join(' '), fill: 'none', stroke: col, 'stroke-width': 2, 'stroke-linejoin': 'round' }, graph);
         }
         sorted.forEach(function (p) {
-          var c = svg('circle', { cx: X(p.vals[gx]), cy: Y(p.vals[gy]), r: 3.5, fill: col }, graph);
+          var c = svg('circle', { cx: X(p.vals[gx]), cy: Y(p.vals[gy]), r: 4, fill: col, stroke: 'var(--lab-card)', 'stroke-width': 1.5, class: fresh && p === rows[rows.length - 1] ? 'lab-pt-new' : null }, graph);
+          if (!c.getAttribute('class')) c.removeAttribute('class');
           svg('title', null, c).textContent = s.label + ': ' + fmt(p.vals[gx], 1) + ', ' + fmt(p.vals[gy], 2);
         });
         var item = el('span', { class: 'lab-g-item' }, gKey);
         el('i', { style: 'background:' + col }, item);
         el('span', null, item, (spec.graph.groupBySeries ? '' : 'Trial ' + s.trial + ': ') + s.label);
       });
-      if (!pts.length) svg('text', { x: (L + R) / 2, y: (T + B) / 2, 'text-anchor': 'middle', class: 'lab-g-empty' }, graph).textContent = 'Your recorded readings will be plotted here';
+      if (live.length > 1) {
+        svg('polyline', { points: live.map(function (q) { return X(q[0]) + ',' + Y(q[1]); }).join(' '), class: 'lab-live' }, graph);
+        var lq = live[live.length - 1];
+        svg('circle', { cx: X(lq[0]), cy: Y(lq[1]), r: 6, class: 'lab-live-dot' }, graph);
+      }
+      if (!pts.length && live.length < 2) svg('text', { x: (L + R) / 2, y: (T + B) / 2, 'text-anchor': 'middle', class: 'lab-g-empty' }, graph).textContent = timed ? 'Press Start: the graph draws itself as the experiment runs' : 'Your recorded readings will be plotted here';
     }
 
 
@@ -319,7 +425,7 @@
           if (due > lastRec) { lastRec = due; record(true); justRec = true; }
         }
         if (t >= spec.maxTime - 1e-9 || (spec.done && spec.done(state, params))) {
-          running = false; startBtn.textContent = 'Finished';
+          running = false; startBtn.textContent = 'Finished'; startBtn.setAttribute('data-icon', '✓'); drawGraph();
           if (!justRec && ((autoBox && autoBox.checked) || spec.recordOnDone)) record(true);
         }
         draw();
@@ -332,7 +438,7 @@
     if (startBtn) startBtn.addEventListener('click', function () {
       if (startBtn.textContent === 'Finished') { reset(); }
       running = !running;
-      startBtn.textContent = running ? 'Pause' : 'Start';
+      startBtn.textContent = running ? 'Pause' : 'Start'; startBtn.setAttribute('data-icon', running ? '❚❚' : '▶');
       if (running && autoBox && autoBox.checked && lastRec < 0) { lastRec = 0; record(true); }
     });
     if (speedBtn) speedBtn.addEventListener('click', function () {
@@ -342,7 +448,48 @@
     });
     recBtn.addEventListener('click', function () { record(false); });
     resetBtn.addEventListener('click', reset);
-    clearBtn.addEventListener('click', function () { rows = []; trial = 0; trialKey = null; tbody.textContent = ''; empty.hidden = false; drawGraph(); });
+    clearBtn.addEventListener('click', function () { rows = []; trial = 0; trialKey = null; tbody.textContent = ''; empty.hidden = false; drawGraph(); mission(); });
+    linkBtn.addEventListener('click', function () {
+      var u = new URL(location.href); u.searchParams.set('lab', JSON.stringify(params)); u.hash = '';
+      var done = function () { linkBtn.textContent = 'Link copied'; setTimeout(function () { linkBtn.textContent = 'Copy link'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(u.toString()).then(done, done); else done();
+    });
+    fsBtn.addEventListener('click', function () {
+      var host = root.closest('.labs-main') || root;
+      if (document.fullscreenElement) document.exitFullscreen(); else if (host.requestFullscreen) host.requestFullscreen();
+    });
+    document.addEventListener('fullscreenchange', function () { fsBtn.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
+
+    /* ---------- mission: predict, investigate, explain ---------- */
+    var M = document.querySelector('.lab-mission'), store = null;
+    try { store = window.localStorage; store.getItem('x'); } catch (e) { store = null; }
+    function mkey(k) { return 'll-lab-' + slug + '-' + k; }
+    function mget(k) { try { return store ? store.getItem(mkey(k)) || '' : ''; } catch (e) { return ''; } }
+    function mset(k, v) { try { if (store) store.setItem(mkey(k), v); } catch (e) { /* storage full or blocked */ } }
+    var stage = 'predict', picked = false;
+    function mission() {
+      if (!M) return;
+      var pred = (M.querySelector('[data-field=predict]') || {}).value || '';
+      var trials = {}; rows.forEach(function (r) { trials[r.trial] = 1; });
+      var enough = rows.length >= 3 && (Object.keys(trials).length >= 2 || !timed);
+      var auto = !pred.trim() ? 'predict' : enough ? 'explain' : 'investigate';
+      if (!picked) stage = auto;
+      M.querySelectorAll('[data-step]').forEach(function (b) {
+        var k = b.getAttribute('data-step'), doneK = (k === 'predict' && pred.trim()) || (k === 'investigate' && enough) || (k === 'explain' && (M.querySelector('[data-field=explain]') || {}).value);
+        b.setAttribute('aria-selected', String(k === stage)); b.classList.toggle('is-done', !!doneK);
+      });
+      M.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== stage; });
+      var echo = M.querySelector('.lm-echo'); if (echo)  echo.textContent = pred.trim() ? pred.trim() : 'You did not write a prediction. What did you expect before you started?';
+      var cnt = M.querySelector('.lm-count'); if (cnt) cnt.textContent = rows.length + ' reading' + (rows.length === 1 ? '' : 's') + ' from ' + Object.keys(trials).length + ' trial' + (Object.keys(trials).length === 1 ? '' : 's');
+    }
+    if (M) {
+      M.querySelectorAll('[data-field]').forEach(function (f) {
+        var k = f.getAttribute('data-field'); f.value = mget(k);
+        f.addEventListener('input', function () { mset(k, f.value); mission(); });
+      });
+      M.querySelectorAll('[data-step]').forEach(function (b) { b.addEventListener('click', function () { picked = true; stage = b.getAttribute('data-step'); mission(); }); });
+      mission();
+    }
     copyBtn.addEventListener('click', function () {
       var lines = [['Trial'].concat(spec.columns.map(function (c) { return c.label; })).join('\t')];
       rows.forEach(function (r) { lines.push([r.trial].concat(spec.columns.map(function (c) { var v = r.vals[c.key]; return typeof v === 'number' ? fmt(v, c.dp) : (v || ''); })).join('\t')); });
@@ -358,7 +505,7 @@
     document.addEventListener('visibilitychange', function () { if (document.hidden) visible = false; else { visible = true; lastFrame = 0; } });
 
     if (spec.onParams) spec.onParams(params, inputs);
-    reset(); drawGraph();
+    syncChips(); reset(); drawGraph();
     requestAnimationFrame(loop);
     root._lab = { record: record, act: doAction, get state() { return state; }, get rows() { return rows; }, reset: reset, params: params, inputs: inputs };
   }
