@@ -106,6 +106,7 @@ journal_prompts:
 - "How does this investigation connect to something you already knew?"
 - "If you had more time, what would you investigate next?"
 parent_summary: 'Your child is working on "What Does Level 7 Look Like? Particle Theory" — a chemistry investigation designed for Grade 8 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+lastmod: 2026-12-04
 ---
 
 ## The Task

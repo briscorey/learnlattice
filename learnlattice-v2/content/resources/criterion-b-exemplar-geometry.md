@@ -96,6 +96,7 @@ differentiated:
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
 seo_title: "What Does Level 7 Look Like? Geometric Properties"
 seo_description: "Three student responses investigating the angle sum of polygons. From counting to algebraic proof through triangle decomposition. Free MYP Geometry resource."
+lastmod: 2026-12-04
 ---
 
 
