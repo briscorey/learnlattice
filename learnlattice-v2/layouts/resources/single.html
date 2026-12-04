@@ -52,6 +52,11 @@
           <button onclick="window.print()" class="rs-print-btn">Print</button>
           {{ with .Params.handout_url }}<a href="{{ . }}" target="_blank" class="rs-handout-link">Handout</a>{{ end }}
         </div>
+        {{/* Virtual labs that list this lesson in their `lessons` front matter */}}
+        {{ $here := strings.TrimSuffix "/" .RelPermalink }}
+        {{ range where (where site.RegularPages "Section" "labs") "Params.lessons" "intersect" (slice $here) }}
+        <a class="rs-lab-link" href="{{ .RelPermalink }}" style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 16px;border:1.5px solid var(--teal);border-radius:10px;background:var(--teal-wash);color:var(--ink);font-weight:700;min-height:44px">🧪 Try the virtual lab: {{ .Title }} <span style="color:var(--teal)">&rarr;</span></a>
+        {{ end }}
       </div>
     </div>
   </div>

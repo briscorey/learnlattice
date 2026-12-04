@@ -144,6 +144,11 @@ summaryLength = 30
       url = "/games/"
       description = "Browse all {games} interactive games."
     [[params.nav_dropdowns.items]]
+      title = "Virtual Labs"
+      icon = "🧪"
+      url = "/labs/"
+      description = "Run chemistry experiments, record results and see the particles."
+    [[params.nav_dropdowns.items]]
       title = "Equation Quest"
       icon = "⚡"
       url = "/resources/equation-quest-game/"
