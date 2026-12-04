@@ -33,3 +33,7 @@ A 4-stage geometry transformations game with interactive coordinate grids:
 2. **Translate**. Apply translation vectors to move points on a grid
 3. **Reflect**. Reflect points across the x-axis and y-axis
 4. **Describe**. Describe transformations using correct mathematical language, including combined transformations
+
+Before you play, watch one corner of a shape as it slides, flips, turns and grows:
+
+{{< move-the-shape >}}

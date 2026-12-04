@@ -68,7 +68,44 @@
           {{ $isGame := in (.Params.resource_types | default slice) "Interactive Game" }}
           {{ if not $isGame }}
             {{ $isSci := not (in (.Params.subjects | default slice) "Mathematics") }}
-            {{ if and $isSci (findRE `separat|filtrat|distil|chromatograph|mixtures` $topic 1) }}
+            {{/* Waves 4–6: specific pictures first, so they win over the broader matches below */}}
+            {{ if and (not $isSci) (findRE `crossing the river|water jug|broken calculator` $topic 1) }}
+              {{ partial "visual/c-puzzle-map.html" (dict "id" "auto-pm" "mode" (cond (findRE `river` $topic 1) "river" (cond (findRE `calculator` $topic 1) "calc" "jugs"))) }}
+            {{ else if and (not $isSci) (findRE `prison problem|josephus` $topic 1) }}
+              {{ partial "visual/c-survivor-circle.html" (dict "id" "auto-jo") }}
+            {{ else if and (not $isSci) (findRE `locker` $topic 1) }}
+              {{ partial "visual/c-lockers.html" (dict "id" "auto-lk") }}
+            {{ else if and (not $isSci) (findRE `squares on a chessboard|growing squares` $topic 1) }}
+              {{ partial "visual/c-count-squares.html" (dict "id" "auto-cs" "mode" (cond (findRE `growing` $topic 1) "grow" "chess")) }}
+            {{ else if and (not $isSci) (findRE `königsberg|konigsberg|euler path|networks?\b` $topic 1) }}
+              {{ partial "visual/c-bridges.html" (dict "id" "auto-br") }}
+            {{ else if and (not $isSci) (findRE `broke mathematics|irrational|square root of 2|√2` $topic 1) }}
+              {{ partial "visual/c-root-two.html" (dict "id" "auto-r2") }}
+            {{ else if and (not $isSci) (findRE `golden ratio|fibonacci|sunflower` $topic 1) }}
+              {{ partial "visual/c-golden-ratio.html" (dict "id" "auto-gd") }}
+            {{ else if and (not $isSci) (findRE `pythag|trigonometr|basketball` $topic 1) }}
+              {{ partial "visual/c-squares-on-the-sides.html" (dict "id" "auto-rt") }}
+            {{ else if and (not $isSci) (findRE `\bcircles?\b|pizza|rope around` $topic 1) }}
+              {{ partial "visual/c-roll-the-circle.html" (dict "id" "auto-ci") }}
+            {{ else if and (not $isSci) (findRE `shadow|mapping our school|scale drawing|scale map|similar triangle` $topic 1) }}
+              {{ partial "visual/c-shadow-triangles.html" (dict "id" "auto-sh") }}
+            {{ else if and (not $isSci) (findRE `transformation|transform!|translation|enlargement` $topic 1) }}
+              {{ partial "visual/c-move-the-shape.html" (dict "id" "auto-mv") }}
+            {{ else if and (not $isSci) (findRE `estimating crowd|crowd size|grains of rice|coin jar` $topic 1) }}
+              {{ partial "visual/c-count-and-multiply.html" (dict "id" "auto-es") }}
+            {{ else if findRE `light-year|light year|how big is the solar system|scaling the solar system|solar system and scale` $topic 1 }}
+              {{ partial "visual/c-lights-journey.html" (dict "id" "auto-ly") }}
+            {{ else if and $isSci (findRE `densit|sinking orange|float|\bsinks?\b` $topic 1) }}
+              {{ partial "visual/c-float-or-sink.html" (dict "id" "auto-de") }}
+            {{ else if or (and $isSci (findRE `\bsound|music|\bwaves?\b|vibrat|hearing` $topic 1)) (findRE `sound &amp; music|sound & music|can you see sound` $topic 1) }}
+              {{ partial "visual/c-see-the-sound.html" (dict "id" "auto-wv") }}
+            {{ else if and $isSci (findRE `optic|reflect|refract|\blens|mirror|rainbow` $topic 1) }}
+              {{ partial "visual/c-ray-box.html" (dict "id" "auto-ry") }}
+            {{ else if and $isSci (findRE `inherit|look like our parents|genetic|\bdna\b|cell division|reproduction|mitosis|meiosis|offspring` $topic 1) }}
+              {{ partial "visual/c-pass-it-on.html" (dict "id" "auto-in") }}
+            {{ else if or (and $isSci (findRE `body system|breathing|heart|circulat|exercise|pulse|\bblood` $topic 1)) (findRE `body in motion` $topic 1) }}
+              {{ partial "visual/c-follow-the-oxygen.html" (dict "id" "auto-bf") }}
+            {{ else if and $isSci (findRE `separat|filtrat|distil|chromatograph|mixtures` $topic 1) }}
               {{ partial "visual/c-process-animator.html" (dict "id" "auto-proc" "process" "filtration,evaporation,distillation,chromatography" "title" "See the separation techniques step by step") }}
             {{ else if and $isSci (findRE `states of matter|particle model|particle theory|kinetic theory|diffusion|melting point|boiling point` $topic 1) }}
               {{ partial "visual/c-particle-sandbox.html" (dict "id" "auto-part" "substance" "water") }}
@@ -120,7 +157,7 @@
             {{ $crit := slice }}{{ range $tagsA }}{{ with findRESubmatch `^Criterion ([A-D])$` . 1 }}{{ $crit = $crit | append (index (index . 0) 1) }}{{ end }}{{ end }}
             {{ with findRESubmatch `(?i)criterion ([a-d]) assessment` $.Title 1 }}{{ $crit = $crit | append (upper (index (index . 0) 1)) }}{{ end }}
             {{ $set := "" }}
-            {{ if $isMathsA }}{{ if in $crit "B" }}{{ $set = "maths-b" }}{{ end }}{{ else if in $crit "C" }}{{ $set = "sci-c" }}{{ else if in $crit "B" }}{{ $set = "sci-b" }}{{ end }}
+            {{ if $isMathsA }}{{ if in $crit "B" }}{{ $set = "maths-b" }}{{ else if in $crit "C" }}{{ $set = "maths-c" }}{{ end }}{{ else if in $crit "C" }}{{ $set = "sci-c" }}{{ else if in $crit "B" }}{{ $set = "sci-b" }}{{ else if in $crit "D" }}{{ $set = "sci-d" }}{{ end }}
             {{ if and $set (or (findRE `(?i)level 7|criterion [a-d] assessment` .Title 1) (in $tagsA "Exemplars") (in $tagsA "Annotated Student Work")) }}
               {{ partial "visual/c-three-answers.html" (dict "set" $set "id" "auto-ta") }}
             {{ else if and (not $isMathsA) (or (in $tagsA "Criterion B") (in $tagsA "Criterion C")) }}

@@ -1,0 +1,6 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "estimate" "kind" "Count a square, multiply" "acc" "--chlorophyll" "crits" (slice "B" "C")
+  "title" "Estimating a crowd: why one sample is not enough"
+  "q" "about how many people are in this crowd?" "choices" (slice "300|About 300" "900|About 900" "3000|About 3,000" "9000|About 9,000")
+  "vb" "0 0 640 300" "aria" "An aerial view of a crowd as dots, with a grid laid over it and sample squares highlighted"
+  "controls" `<div class="lv-pad" data-pad hidden><button type="button" class="ll-btn ll-btn--solid" data-sample>Sample a random square</button><button type="button" class="ll-btn" data-clear>Clear</button></div>`
+  "alt" `<p>To estimate a crowd, lay a grid of equal squares over an aerial photo, count the people in a sample of squares, find the mean per square and multiply by the number of squares. If the crowd is uneven (packed near the stage, thin at the back), a single square can give an estimate that is far too high or too low. A sample of several squares spread across the crowd gives an estimate close to the true count.</p>`) -}}

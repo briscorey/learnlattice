@@ -31,4 +31,8 @@ Each term is **2 more** than 3n, so the rule is **3n + 2**. || The difference be
 Check: n = 10 gives 3 × 10 + 2 = 32. Continuing the list, the 10th term is 32 ✓ || Always verify with a new case.
 {{< /worked-example >}}
 
+Not every growing pattern is linear. When the differences themselves grow (1, 3, 5, 7…), the totals are square numbers, and the picture shows you why.
+
+{{< count-squares mode="grow" >}}
+
 {{< exemplar-viewer id="math-b-dots" >}}

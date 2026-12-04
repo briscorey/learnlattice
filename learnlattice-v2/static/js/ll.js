@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var V = '20261204';
+  var V = '20261204b';
   window.LL = window.LL || { reducedMotion: RM, mods: {} };
 
   /* ── Flip cards (misconceptions) ── */
@@ -177,7 +177,7 @@
   };
 
   /* ── Lazy modules ── */
-  var lazy = { pattern: 1, varlab: 1, graph: 1, particles: 1, process: 1, converter: 1, library: 1, answers: 1, pipeline: 1, storygraph: 1, datadrop: 1, lens: 1, barmodel: 1, numberline: 1, energy: 1, forces: 1, scaling: 1, geometry: 1, zoom: 1, sky: 1, algebra: 1, chance: 1, foodweb: 1, growth: 1, earth: 1, circuit: 1 };
+  var lazy = { pattern: 1, varlab: 1, graph: 1, particles: 1, process: 1, converter: 1, library: 1, answers: 1, pipeline: 1, storygraph: 1, datadrop: 1, lens: 1, barmodel: 1, numberline: 1, energy: 1, forces: 1, scaling: 1, geometry: 1, zoom: 1, sky: 1, algebra: 1, chance: 1, foodweb: 1, growth: 1, earth: 1, circuit: 1, puzzlemap: 1, josephus: 1, lockers: 1, squares: 1, bridges: 1, root2: 1, density: 1, waves: 1, rays: 1, inherit: 1, bloodflow: 1, lightyear: 1, similar: 1, circle: 1, transform: 1, righttri: 1, estimate: 1, golden: 1 };
 
   function boot(el) {
     if (el._llBooted) return; el._llBooted = true;

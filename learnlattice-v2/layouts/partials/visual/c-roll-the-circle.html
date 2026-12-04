@@ -1,0 +1,6 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "circle" "kind" "Roll the circle" "acc" "--copper" "crits" (slice "A" "C")
+  "title" "Where π comes from, and why the area is π r²"
+  "q" "roll a circle for one full turn. How many of its diameters long is the line it makes?" "choices" (slice "2|Exactly 2" "3|Exactly 3" "3.14|A little more than 3" "4|About 4")
+  "vb" "0 0 640 300" "aria" "A circle rolling one turn along a line with diameters laid beside it, then cut into slices and rearranged"
+  "controls" `<div data-run hidden><label class="lv-scrub"><span>Diameter: <b data-val>10</b> cm</span><input type="range" data-d min="2" max="40" value="10"></label></div>`
+  "alt" `<p>Rolling a circle one full turn makes a line a little more than 3 diameters long: the ratio is π = 3.14159…, the same for every circle, so circumference = π × diameter. Cutting a circle into thin slices and lining them up head to tail makes a near-rectangle about π r long and r high, so the area is π r². Adding 1 m to a rope around any circle, a coin or the Earth, lifts it by 1 ÷ 2π ≈ 16 cm all round.</p>`) -}}

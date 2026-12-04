@@ -2,7 +2,7 @@
    dict: id, ll (module name), kind, title, acc (CSS colour var, e.g. "--copper"), crits (slice of letters),
          q (predict question), choices (slice of "value|label"), vb (main svg viewBox, "" for none), aria,
          controls (HTML), alt (text version HTML), source */ -}}
-<figure class="lv lv--{{ .ll }}" data-ll="{{ .ll }}" style="--acc: var({{ .acc | default "--copper" }})" aria-labelledby="{{ .ll }}-{{ .id }}">
+<figure class="lv lv--{{ .ll }}" data-ll="{{ .ll }}" style="{{ printf "--acc: var(%s)" (.acc | default "--copper") | safeCSS }}" aria-labelledby="{{ .ll }}-{{ .id }}">
   <div class="lv-head"><p class="lv-kind">{{ .kind }}</p>{{ range .crits }}<span class="ll-crit ll-crit--{{ lower . }}">Criterion {{ . }}</span>{{ end }}
     <h3 id="{{ .ll }}-{{ .id }}">{{ .title }}</h3></div>
   {{- with .q }}

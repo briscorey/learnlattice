@@ -1,0 +1,6 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "righttri" "kind" "Squares on the sides" "acc" "--phenol" "crits" (slice "A" "C")
+  "title" "Pythagoras you can see, and where sin, cos and tan come from"
+  "q" "the squares on the two short sides of a right-angled triangle have areas 9 and 16. What is the area of the square on the long side?" "choices" (slice "12|12" "20|20" "25|25" "49|49")
+  "vb" "0 0 640 300" "aria" "A right-angled triangle with squares on its sides, and four triangles sliding inside a square frame"
+  "controls" `<div data-run hidden><label class="lv-scrub"><span>Short side a: <b data-av>5</b></span><input type="range" data-a min="1" max="12" value="5"></label><label class="lv-scrub"><span>Short side b: <b data-bv>12</b></span><input type="range" data-b min="1" max="12" value="12"></label></div>`
+  "alt" `<p>For a right-angled triangle with short sides a and b and long side c, a² + b² = c². Proof: four copies of the triangle in an (a + b) × (a + b) frame leave a square gap of area c²; sliding three of them leaves two square gaps of areas a² and b², and the gap area has not changed. For sides 3 and 4, c² = 9 + 16 = 25 and c = 5. Similar right-angled triangles share their angles, so ratios such as opposite ÷ hypotenuse (sine) are the same at any size. A 28 m × 15 m court has a diagonal of √1009 ≈ 31.8 m.</p>`) -}}

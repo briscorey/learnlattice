@@ -58,3 +58,41 @@ maths-b:
     - level: "7–8"
       text: '<m k="evidence">Blocks = n(n + 1) ÷ 2.</m> <m k="reason">Check: n = 4 gives 4 × 5 ÷ 2 = 10, which matches my table.</m> For 100 steps: 100 × 101 ÷ 2 = 5050. <m k="evaluate">This works for every n, because two copies of the staircase always fit together into an n by (n + 1) rectangle.</m>'
       note: "A rule as a formula, checked against the table, and a reason why it always works."
+maths-c:
+  subject: Mathematics
+  criterion: C
+  task: "Show that the sum of any two odd numbers is always even."
+  layers:
+    - { key: claim, label: "Correct maths language", colour: copper }
+    - { key: evidence, label: "A representation", colour: chlorophyll }
+    - { key: reason, label: "Logical steps", colour: iodine }
+    - { key: evaluate, label: "A clear conclusion", colour: phenol }
+  answers:
+    - level: "3–4"
+      text: '3 + 5 = 8, 7 + 9 = 16, 11 + 1 = 12. They are all even so it works.'
+      note: "Examples only. The working is easy to follow, but examples cannot show it is true for every pair."
+    - level: "5–6"
+      text: '<m k="claim">An odd number is one more than an even number.</m> <m k="evidence">If you draw odd numbers as pairs of dots with one dot left over,</m> <m k="reason">the two left-over dots make another pair, so there are no dots left over.</m> So the answer is even.'
+      note: "A good picture and the right idea, but it stays in words and never uses algebra for any two odd numbers."
+    - level: "7–8"
+      text: '<m k="claim">Let the two odd numbers be 2a + 1 and 2b + 1, where a and b are whole numbers.</m> <m k="evidence">(Dot picture: each odd number is pairs plus one extra dot.)</m> <m k="reason">Adding: (2a + 1) + (2b + 1) = 2a + 2b + 2 = 2(a + b + 1).</m> <m k="evaluate">2(a + b + 1) is 2 times a whole number, so the sum of any two odd numbers is always even.</m>'
+      note: "Defines the notation, links a diagram to algebra, every step follows from the last, and the conclusion answers the question."
+sci-d:
+  subject: Science
+  criterion: D
+  task: "Engineers build many bridges from steel-reinforced concrete. Discuss the science behind this choice and its impacts."
+  layers:
+    - { key: claim, label: "The science explained", colour: copper }
+    - { key: evidence, label: "Impacts on people and planet", colour: chlorophyll }
+    - { key: reason, label: "Both sides weighed", colour: iodine }
+    - { key: evaluate, label: "A justified judgement", colour: phenol }
+  answers:
+    - level: "3–4"
+      text: '<m k="claim">Concrete and steel are strong.</m> This makes bridges safe so people can cross rivers. It is good for everyone.'
+      note: "A simple statement of the science and one positive impact, with no detail and no downside."
+    - level: "5–6"
+      text: '<m k="claim">Concrete is strong when it is squashed but cracks when it is stretched; steel bars inside take the stretching force.</m> <m k="evidence">This lets bridges carry heavy traffic, which helps trade, but making cement releases a lot of carbon dioxide.</m>'
+      note: "Clear science with forces named, and impacts on both sides, but they are listed rather than weighed against each other."
+    - level: "7–8"
+      text: '<m k="claim">Concrete resists compression well but is weak in tension, so steel bars are added to carry the tension forces when a bridge bends under a load.</m> <m k="evidence">Economically, the bridge lasts 50 to 100 years with little upkeep; environmentally, cement production causes about 8% of global CO₂ emissions.</m> <m k="reason">A timber bridge stores carbon but would need replacing far sooner, so its long-term impact could be larger.</m> <m k="evaluate">On balance reinforced concrete is a reasonable choice for a busy bridge, especially if low-carbon cement is used, but I would want lifetime emissions data to be sure.</m>'
+      note: "Accurate science, specific impacts with numbers, alternatives compared, and a judgement that says what evidence would change it."

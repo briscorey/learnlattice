@@ -1,0 +1,6 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "golden" "kind" "The golden ratio" "acc" "--iodine" "crits" (slice "A" "B")
+  "title" "Fibonacci squares, a spiral and a sunflower"
+  "q" "divide each Fibonacci number by the one before it: 2 ÷ 1, 3 ÷ 2, 5 ÷ 3, 8 ÷ 5… What happens to the answers?" "choices" (slice "grow|They keep growing" "settles|They settle near one number" "jumps|They jump around forever")
+  "vb" "0 0 640 300" "aria" "Fibonacci squares with a spiral, a graph of ratios approaching 1.618, and sunflower seeds arranged by an angle"
+  "controls" `<div data-run hidden><label class="lv-scrub"><span>Turn between seeds: <b data-val>137.5</b>°</span><input type="range" data-ang min="130" max="145" step="0.1" value="137.5"></label></div>`
+  "alt" `<p>Fibonacci squares have sides 1, 1, 2, 3, 5, 8, 13…, each the sum of the two before. Dividing each number by the one before gives 1, 2, 1.5, 1.667, 1.6, 1.625, 1.615…, zigzagging towards the golden ratio φ ≈ 1.618. Quarter circles in the squares form a spiral. Sunflower seeds placed 137.5° apart (the golden angle) pack evenly; at 135° they line up in spokes with gaps.</p>`) -}}

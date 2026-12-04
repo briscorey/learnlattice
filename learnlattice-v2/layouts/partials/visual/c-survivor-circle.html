@@ -1,0 +1,6 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "josephus" "kind" "The survivor circle" "acc" "--phenol" "crits" (slice "A" "C")
+  "title" "Start small, record, spot the powers of 2"
+  "q" "41 prisoners stand in a circle and every second person is out. Where should you stand to survive?" "choices" (slice "1|Position 1" "19|Position 19" "21|Position 21" "41|Position 41")
+  "vb" "0 0 640 300" "aria" "A circle of prisoners being eliminated, beside a bar chart of the survivor's position for 1 to 16 prisoners"
+  "controls" `<div data-run hidden><label class="lv-scrub"><span>Prisoners: <b data-val>25</b></span><input type="range" data-n min="2" max="64" value="25"></label><button type="button" class="ll-btn ll-btn--solid" data-go>Run the circle</button></div>`
+  "alt" `<p>With every second person eliminated, the survivors for 1 to 16 prisoners are 1, 1, 3, 1, 3, 5, 7, 1, 3, 5, 7, 9, 11, 13, 15, 1. The survivor goes back to position 1 whenever the number of prisoners is a power of 2, then rises by 2. For n prisoners, find the biggest power of 2 not above n; the survivor is 1 + 2 × (n − that power). For 41: 41 − 32 = 9, so position 19.</p>`) -}}

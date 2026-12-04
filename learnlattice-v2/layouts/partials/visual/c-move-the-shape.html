@@ -1,0 +1,6 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "transform" "kind" "Move the shape" "acc" "--iodine" "crits" (slice "A")
+  "title" "Slide, flip, turn, resize: follow one corner"
+  "q" "one of A, B and C is the reflection of the shape in the mirror line. Which one?" "choices" (slice "A|A" "B|B" "C|C")
+  "vb" "0 0 640 300" "aria" "An F-shaped polygon on a coordinate grid being translated, reflected, rotated and enlarged"
+  "controls" `<div class="lv-pad" data-pad hidden><button type="button" class="ll-btn" data-t="tr">Translate</button><button type="button" class="ll-btn" data-t="re">Reflect</button><button type="button" class="ll-btn" data-t="ro">Rotate 90°</button><button type="button" class="ll-btn" data-t="en">Enlarge ×1.5</button><button type="button" class="ll-btn" data-t="reset">Start again</button></div>`
+  "alt" `<p>A translation slides every point the same distance in the same direction; the shape keeps its size and the same way round. A reflection sends each point straight across the mirror line to the same distance on the other side, so the shape is flipped back to front. A rotation turns every point through the same angle about a centre, without flipping. An enlargement moves every point k times as far from the centre: lengths are multiplied by k and angles stay the same.</p>`) -}}
