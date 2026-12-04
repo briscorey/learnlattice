@@ -23,11 +23,11 @@ This year I changed the layout of my tasks, starting with my Grade 7 algebra sum
 
 ## What it looks like
 
-{{< figure-box title="One page of a task with built-in scoring" kind="Layout" color="#0ea5e9" >}}
+{{< figure-box title="One page of a task with built-in scoring" kind="Layout" color="#3D86C6" >}}
 <svg viewBox="0 0 760 330" role="img" aria-label="A task page with a marks box beside each question, a section total and a teacher box">
   <rect x="120" y="10" width="520" height="310" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
   <text x="150" y="44" font-weight="700" font-size="17" fill="#0f172a">Section B · Investigating patterns</text>
-  <rect x="150" y="54" width="120" height="6" rx="3" fill="#7c3aed"/>
+  <rect x="150" y="54" width="120" height="6" rx="3" fill="#C0186A"/>
   <g font-size="14" fill="#334155">
     <text x="150" y="96">1. Draw stage 4 of the pattern.</text>
     <text x="150" y="146">2. Complete the table for stages 1–6.</text>
@@ -35,14 +35,14 @@ This year I changed the layout of my tasks, starting with my Grade 7 algebra sum
     <text x="150" y="246">4. Justify your rule using the diagram.</text>
   </g>
   <g font-size="13" font-weight="700" text-anchor="middle">
-    <rect x="560" y="76" width="56" height="30" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="588" y="96" fill="#5b21b6">__/1</text>
-    <rect x="560" y="126" width="56" height="30" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="588" y="146" fill="#5b21b6">__/2</text>
-    <rect x="560" y="176" width="56" height="30" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="588" y="196" fill="#5b21b6">__/3</text>
-    <rect x="560" y="226" width="56" height="30" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="588" y="246" fill="#5b21b6">__/4</text>
+    <rect x="560" y="76" width="56" height="30" rx="7" fill="#F9E1EC" stroke="#C0186A" stroke-width="2"/><text x="588" y="96" fill="#5b21b6">__/1</text>
+    <rect x="560" y="126" width="56" height="30" rx="7" fill="#F9E1EC" stroke="#C0186A" stroke-width="2"/><text x="588" y="146" fill="#5b21b6">__/2</text>
+    <rect x="560" y="176" width="56" height="30" rx="7" fill="#F9E1EC" stroke="#C0186A" stroke-width="2"/><text x="588" y="196" fill="#5b21b6">__/3</text>
+    <rect x="560" y="226" width="56" height="30" rx="7" fill="#F9E1EC" stroke="#C0186A" stroke-width="2"/><text x="588" y="246" fill="#5b21b6">__/4</text>
   </g>
-  <rect x="150" y="272" width="466" height="36" rx="9" fill="#7c3aed"/>
+  <rect x="150" y="272" width="466" height="36" rx="9" fill="#C0186A"/>
   <text x="170" y="296" font-weight="700" font-size="15" fill="#fff">Section B total</text><text x="596" y="296" text-anchor="end" font-weight="700" font-size="15" fill="#fff">__ / 10</text>
-  <g font-size="13" font-weight="700"><text x="20" y="96" fill="#0d9488">strand i</text><text x="20" y="146" fill="#0d9488">strand i</text><text x="20" y="196" fill="#d97706">strand ii</text><text x="20" y="246" fill="#e11d48">strand iii</text></g>
+  <g font-size="13" font-weight="700"><text x="20" y="96" fill="#1F6FB2">strand i</text><text x="20" y="146" fill="#1F6FB2">strand i</text><text x="20" y="196" fill="#A0550C">strand ii</text><text x="20" y="246" fill="#C0186A">strand iii</text></g>
   <path d="M84 92 h56 M84 142 h56 M90 192 h50 M92 242 h48" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
 </svg>
 {{< /figure-box >}}
@@ -57,7 +57,7 @@ Three things matter here:
 
 The final page has a small table: a range of section totals next to each achievement level, *for this task*, plus a box for my final level and a comment.
 
-{{< figure-box title="It's a guide, not a conversion" kind="Important" color="#e11d48" >}}
+{{< figure-box title="It's a guide, not a conversion" kind="Important" color="#C0186A" >}}
 <div class="ll-twocol">
 <div class="bad"><h4>What it isn't</h4><p>An automatic percentage-to-level rule. MYP levels aren't percentages, and a student can score a lot of marks on lower-level questions without meeting the top descriptor.</p></div>
 <div class="good"><h4>What it is</h4><p>A starting point. The totals point me to a band, then I read the work against the descriptor and decide the best fit. Usually the guide is right. When it isn't, the descriptor wins.</p></div>

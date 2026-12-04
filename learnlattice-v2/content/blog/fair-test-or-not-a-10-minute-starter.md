@@ -25,18 +25,18 @@ Knowing the words isn't the problem. *Noticing* when a test is unfair is. So I s
 
 I put this on the board, with a cartoon of two cups.
 
-{{< figure-box title="Which sugar dissolves faster?" kind="Spot the problem" color="#e11d48" >}}
+{{< figure-box title="Which sugar dissolves faster?" kind="Spot the problem" color="#C0186A" >}}
 <svg viewBox="0 0 760 230" role="img" aria-label="Two cups compared unfairly: different temperature, sugar type, amount of water and stirring">
   <g text-anchor="middle">
-    <path d="M110 60 h160 l-18 140 h-124 z" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+    <path d="M110 60 h160 l-18 140 h-124 z" fill="#E3EEF8" stroke="#1F6FB2" stroke-width="3"/>
     <path d="M118 95 h144 l-13 102 h-118 z" fill="#93c5fd" opacity=".7"/>
     <text x="190" y="40" font-weight="700" font-size="17" fill="#075985">Cup A</text>
     <g font-size="14" fill="#0c4a6e" font-weight="600"><text x="190" y="128">Hot water</text><text x="190" y="150">200 mL</text><text x="190" y="172">Sugar cubes</text><text x="190" y="194">Stirred </text></g>
-    <path d="M490 60 h160 l-18 140 h-124 z" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+    <path d="M490 60 h160 l-18 140 h-124 z" fill="#F7EADB" stroke="#A0550C" stroke-width="3"/>
     <path d="M498 120 h144 l-10 77 h-124 z" fill="#fcd34d" opacity=".6"/>
     <text x="570" y="40" font-weight="700" font-size="17" fill="#92400e">Cup B</text>
     <g font-size="14" fill="#78350f" font-weight="600"><text x="570" y="128">Cold water</text><text x="570" y="150">100 mL</text><text x="570" y="172">Caster sugar</text><text x="570" y="194">Not stirred</text></g>
-    <text x="380" y="160" font-weight="700" font-size="15" fill="#e11d48">Is this fair?</text>
+    <text x="380" y="160" font-weight="700" font-size="15" fill="#C0186A">Is this fair?</text>
   </g>
 </svg>
 {{< /figure-box >}}

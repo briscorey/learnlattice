@@ -236,7 +236,7 @@
     var y1 = opt.ymax != null ? opt.ymax : Math.max.apply(null, ys.concat([1])) * 1.12;
     var X = function (v) { return L + (v - x0) / (x1 - x0 || 1) * (W - L - R); };
     var Y = function (v) { return H - B - (v - y0) / (y1 - y0 || 1) * (H - T - B); };
-    var col = opt.color || '#0284c7', ink = opt.ink || 'currentColor';
+    var col = opt.color || '#1F6FB2', ink = opt.ink || 'currentColor';
     var g = LL.svg('g', { 'font-size': '12', fill: ink }, svg);
     var nice = function (a, b) { var s = Math.pow(10, Math.floor(Math.log10((b - a) / 5 || 1))); var m = (b - a) / 5 / s; return (m > 5 ? 10 : m > 2 ? 5 : m > 1 ? 2 : 1) * s; };
     var sx = nice(x0, x1), sy = nice(y0, y1);
@@ -261,9 +261,9 @@
     }
     pts.forEach(function (p, i) {
       var bad = opt.anomalies && opt.anomalies.indexOf(i) > -1, cur = opt.current === i;
-      var c = LL.svg('circle', { cx: X(p[0]), cy: Y(p[1]), r: cur ? 8 : 6, fill: bad ? (opt.bad || '#e11d48') : col, stroke: cur ? 'currentColor' : 'none', 'stroke-width': 2 }, svg);
+      var c = LL.svg('circle', { cx: X(p[0]), cy: Y(p[1]), r: cur ? 8 : 6, fill: bad ? (opt.bad || '#C0186A') : col, stroke: cur ? 'currentColor' : 'none', 'stroke-width': 2 }, svg);
       var tt = LL.svg('title', {}, c); tt.textContent = (opt.xlabel || 'x') + ' = ' + p[0] + ', ' + (opt.ylabel || 'y') + ' = ' + p[1] + (bad ? ' (possible anomaly)' : '');
-      if (bad) { var ring = LL.svg('circle', { cx: X(p[0]), cy: Y(p[1]), r: 12, fill: 'none', stroke: opt.bad || '#e11d48', 'stroke-width': 2, 'stroke-dasharray': '3 3' }, svg); }
+      if (bad) { var ring = LL.svg('circle', { cx: X(p[0]), cy: Y(p[1]), r: 12, fill: 'none', stroke: opt.bad || '#C0186A', 'stroke-width': 2, 'stroke-dasharray': '3 3' }, svg); }
     });
     return { X: X, Y: Y };
   };

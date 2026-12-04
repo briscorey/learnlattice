@@ -31,7 +31,7 @@
 {{- if gt (len $lines) $maxLines -}}{{ $lines = first $maxLines $lines }}{{- end -}}
 {{- $x := cond $isPin 120 120 -}}
 {{- $y := cond $isPin 560 190 -}}
-{{- $filters := slice (images.Text $kicker (dict "font" $bold "size" (cond $isPin 30 24) "color" "#0d9488" "x" $x "y" (sub $y (cond $isPin 90 70)))) -}}
+{{- $filters := slice (images.Text $kicker (dict "font" $bold "size" (cond $isPin 30 24) "color" "#1F6FB2" "x" $x "y" (sub $y (cond $isPin 90 70)))) -}}
 {{- range $i, $l := $lines -}}
   {{- $filters = $filters | append (images.Text $l (dict "font" $bold "size" $size "color" "#0f172a" "x" $x "y" (add $y (mul $i (add $size 14))))) -}}
 {{- end -}}
@@ -41,7 +41,7 @@
   {{- $filters = $filters | append (images.Text $sub (dict "font" $med "size" 34 "color" "#475569" "x" $x "y" (add $y (mul (len $lines) (add $size 14)) 30))) -}}
 {{- end -}}
 {{- $filters = $filters | append (images.Text "learnlattice.org · free MYP Maths & Science" (dict "font" $med "size" (cond $isPin 30 24) "color" "#0f172a" "x" (cond $isPin 140 172) "y" (cond $isPin 1408 512))) -}}
-{{- if $isPin -}}{{- $filters = $filters | append (images.Text "Free  ·  No login  ·  Ready to teach" (dict "font" $med "size" 32 "color" "#0d9488" "x" $x "y" 1170)) -}}{{- end -}}
+{{- if $isPin -}}{{- $filters = $filters | append (images.Text "Free  ·  No login  ·  Ready to teach" (dict "font" $med "size" 32 "color" "#1F6FB2" "x" $x "y" 1170)) -}}{{- end -}}
 {{- $img := $base | images.Filter $filters -}}
 {{- $img = $img.Process "jpg q82" -}}
 {{- return $img -}}

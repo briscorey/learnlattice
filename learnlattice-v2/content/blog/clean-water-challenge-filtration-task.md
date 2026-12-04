@@ -21,12 +21,12 @@ This is one of my favourite tasks of the year. It has a real problem, a hands-on
 
 ## The shape of it
 
-{{< figure-box title="Six lessons, two criteria" kind="Unit map" color="#0ea5e9" >}}
+{{< figure-box title="Six lessons, two criteria" kind="Unit map" color="#3D86C6" >}}
 <svg viewBox="0 0 760 170" role="img" aria-label="Lessons 1 and 2 theory and setup, lessons 3 and 4 design and test assessed on Criterion B, lessons 5 and 6 research assessed on Criterion D">
   <g text-anchor="middle" font-weight="700">
     <rect x="8" y="30" width="236" height="110" rx="18" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/><text x="126" y="62" font-size="14" fill="#475569">Lessons 1–2</text><text x="126" y="92" font-size="17" fill="#334155">Theory and setup</text><text x="126" y="118" font-size="12" font-weight="500" fill="#475569">mixtures, filtration, a game</text>
-    <rect x="262" y="30" width="236" height="110" rx="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/><text x="380" y="62" font-size="14" fill="#6d28d9">Lessons 3–4</text><text x="380" y="92" font-size="17" fill="#5b21b6">Design and test</text><text x="380" y="118" font-size="12" font-weight="500" fill="#6d28d9">assessed: Criterion B</text>
-    <rect x="516" y="30" width="236" height="110" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/><text x="634" y="62" font-size="14" fill="#b45309">Lessons 5–6</text><text x="634" y="92" font-size="17" fill="#92400e">Research</text><text x="634" y="118" font-size="12" font-weight="500" fill="#b45309">assessed: Criterion D</text>
+    <rect x="262" y="30" width="236" height="110" rx="18" fill="#F9E1EC" stroke="#C0186A" stroke-width="2.5"/><text x="380" y="62" font-size="14" fill="#9E1457">Lessons 3–4</text><text x="380" y="92" font-size="17" fill="#5b21b6">Design and test</text><text x="380" y="118" font-size="12" font-weight="500" fill="#9E1457">assessed: Criterion B</text>
+    <rect x="516" y="30" width="236" height="110" rx="18" fill="#F7EADB" stroke="#A0550C" stroke-width="2.5"/><text x="634" y="62" font-size="14" fill="#85460A">Lessons 5–6</text><text x="634" y="92" font-size="17" fill="#92400e">Research</text><text x="634" y="118" font-size="12" font-weight="500" fill="#85460A">assessed: Criterion D</text>
   </g>
 </svg>
 {{< /figure-box >}}
@@ -41,12 +41,12 @@ We cover mixtures, filtration, residue and filtrate, and what each filter layer 
 
 {{< process-animator process="filtration" title="What each layer does" >}}
 
-{{< figure-box title="The layers students choose from" kind="Materials" color="#16a34a" >}}
+{{< figure-box title="The layers students choose from" kind="Materials" color="#2E7A4C" >}}
 <ul class="ll-mini-grid">
 <li style="--mc:#64748b"><b>Gravel</b>Catches big bits: leaves, twigs, large grit.</li>
-<li style="--mc:#d97706"><b>Sand</b>Traps smaller particles. Fine sand traps more but flows slower.</li>
+<li style="--mc:#A0550C"><b>Sand</b>Traps smaller particles. Fine sand traps more but flows slower.</li>
 <li style="--mc:#334155"><b>Activated charcoal</b>Can reduce some colour and smell.</li>
-<li style="--mc:#0ea5e9"><b>Cotton or cloth</b>A final layer to stop sand washing through.</li>
+<li style="--mc:#3D86C6"><b>Cotton or cloth</b>A final layer to stop sand washing through.</li>
 </ul>
 {{< /figure-box >}}
 

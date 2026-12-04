@@ -25,20 +25,20 @@
 }}
 
 {{ $subjectColors := dict
-  "Mathematics" "#0D9488"
-  "Science" "#0284c7"
-  "Biology" "#16a34a"
-  "Chemistry" "#e11d48"
-  "Physics" "#2563eb"
-  "Earth Science" "#d97706"
-  "Space Science" "#7c3aed"
-  "Ecology" "#059669"
+  "Mathematics" "#1F6FB2"
+  "Science" "#2E7A4C"
+  "Biology" "#2E7A4C"
+  "Chemistry" "#A0550C"
+  "Physics" "#C0186A"
+  "Earth Science" "#A0550C"
+  "Space Science" "#C0186A"
+  "Ecology" "#2E7A4C"
 }}
 
 <section class="games-hero">
   <div class="games-hero-inner">
-    <div class="games-hero-kicker">Interactive · Browser-based · No login required</div>
-    <h1>Games & Simulations</h1>
+    <p class="games-hero-kicker">every one runs in a browser, no login</p>
+    <h1>Games I use in class</h1>
     <p>{{ len $games }} interactive tools that make the mathematics or science the game, not a distraction from it. Every game runs on any device with a browser.</p>
   </div>
 </section>
@@ -52,9 +52,9 @@
     {{ $slug := .File.ContentBaseName }}
     {{ $gameTitle := .Title }}
     {{ $screenshotSlug := index $screenshots $slug }}
-    {{ $color := index $subjectColors $subject | default "#0D9488" }}
+    {{ $color := index $subjectColors $subject | default "#1F6FB2" }}
 
-    <a class="gcard" href="{{ .RelPermalink }}" style="--gc: {{ $color }}">
+    <a class="gcard" href="{{ .RelPermalink }}" style="--gc: {{ $color }}; --tilt: {{ index (slice "-1.4deg" "0.9deg" "-0.5deg" "1.6deg" "-1deg" "0.4deg") (mod (len $gameTitle) 6) }}">
       <div class="gcard-screen">
         {{ with $screenshotSlug }}
         <img class="gcard-screenshot" src="/img/games/{{ . }}.png" alt="Screenshot of the {{ $gameTitle }} game" loading="lazy">
@@ -92,30 +92,13 @@
   {{ end }}
 </section>
 
-<section class="games-philosophy reveal">
-  <div class="games-philosophy-inner">
-    <div class="games-philosophy-card">
-      <span class="games-philosophy-icon"></span>
-      <div>
-        <h3>Built for curriculum</h3>
-        <p>Every game targets specific MYP learning objectives. Playing is doing the mathematics or science.</p>
-      </div>
-    </div>
-    <div class="games-philosophy-card">
-      <span class="games-philosophy-icon"></span>
-      <div>
-        <h3>Designed for replay</h3>
-        <p>Dynamic difficulty and no single correct path. Students return and encounter concepts in new configurations.</p>
-      </div>
-    </div>
-    <div class="games-philosophy-card">
-      <span class="games-philosophy-icon"></span>
-      <div>
-        <h3>Runs anywhere</h3>
-        <p>No downloads, no accounts, no region locks. Works on Chromebooks, iPads, and shared devices.</p>
-      </div>
-    </div>
-  </div>
+<section class="games-howto">
+  <aside class="nb-sticky games-sticky">
+    <h2>How I use these</h2>
+    <p>As the "doing" part of a lesson, not a reward at the end. Ten minutes of play, then we stop and talk about what they noticed.</p>
+    <p>No downloads, no accounts, no region locks, so they work on shared Chromebooks and iPads.</p>
+    <p class="nb-sign ll-hand">Corey</p>
+  </aside>
 </section>
 
 {{ partial "newsletter.html" . }}

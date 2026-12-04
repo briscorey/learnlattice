@@ -25,8 +25,10 @@
     </div>
     <h1 class="blog-single-title">{{ .Title }}</h1>
     {{ with .Description }}<p class="blog-single-desc">{{ . }}</p>{{ end }}
+    <p class="blog-byline"><span class="blog-mono" aria-hidden="true">C</span><span><b>Corey</b> · teaches MYP Science and Maths</span></p>
   </header>
 
+  <div class="blog-spread">
   <div class="blog-single-body">
     {{ .Content }}
     {{/* Criterion guides: the level ladder for that criterion */}}
@@ -36,6 +38,16 @@
       {{ partial "visual/level-ladder.html" (dict "subject" (index $m 1) "criterion" (index $m 2)) }}
     {{ end }}
     {{ partial "visual/share.html" . }}
+  </div>
+  <aside class="blog-margin" aria-label="In this post">
+    {{ if gt (len (findRE `<h2` .Content)) 2 }}
+    <div class="blog-margin-toc">
+      <p class="blog-margin-title">In this post</p>
+      {{ .TableOfContents }}
+    </div>
+    {{ end }}
+    <p class="blog-margin-note">Tried this in your class? Tell me how it went: <a href="mailto:corey@learnlattice.org">corey@learnlattice.org</a></p>
+  </aside>
   </div>
 
   {{ partial "newsletter.html" . }}
@@ -48,7 +60,7 @@
     </div>
     <div class="blog-single-series">
       {{ with .Params.pillar }}
-      <p>This post is part of the <strong>{{ . }}</strong>series. {{ if eq . "Craft" }}practical classroom design for MYP teachers{{ else if eq . "Thinking" }}frameworks and mental models for educators{{ else }}navigating the IB system from inside the classroom{{ end }}.</p>
+      <p>This post is part of the <strong>{{ . }}</strong> series. {{ if eq . "Craft" }}practical classroom design for MYP teachers{{ else if eq . "Thinking" }}frameworks and mental models for educators{{ else }}navigating the IB system from inside the classroom{{ end }}.</p>
       {{ end }}
     </div>
     <div class="blog-single-nav">

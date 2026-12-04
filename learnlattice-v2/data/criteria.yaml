@@ -5,7 +5,7 @@
 math:
   - criterion: "A"
     name: "Knowing and Understanding"
-    color: "#0D9488"
+    color: "#1F6FB2"
     icon: "🧠"
     short: "Can you use what you've learned?"
     strands:
@@ -48,7 +48,7 @@ math:
   
   - criterion: "B"
     name: "Investigating Patterns"
-    color: "#2563EB"
+    color: "#1F6FB2"
     icon: "🔍"
     short: "Can you find and prove patterns?"
     strands:
@@ -93,7 +93,7 @@ math:
   
   - criterion: "C"
     name: "Communicating"
-    color: "#D97706"
+    color: "#A0550C"
     icon: "💬"
     short: "Can you show your thinking clearly?"
     strands:
@@ -138,7 +138,7 @@ math:
   
   - criterion: "D"
     name: "Applying Mathematics in Real-Life Contexts"
-    color: "#7C3AED"
+    color: "#C0186A"
     icon: "🌍"
     short: "Can you use maths to solve real problems?"
     strands:
@@ -185,7 +185,7 @@ math:
 science:
   - criterion: "A"
     name: "Knowing and Understanding"
-    color: "#059669"
+    color: "#2E7A4C"
     icon: "🧪"
     short: "Can you explain scientific ideas?"
     strands:
@@ -229,7 +229,7 @@ science:
 
   - criterion: "B"
     name: "Inquiring and Designing"
-    color: "#0284C7"
+    color: "#1F6FB2"
     icon: "🔬"
     short: "Can you design a fair experiment?"
     strands:
@@ -325,7 +325,7 @@ science:
 
   - criterion: "D"
     name: "Reflecting on the Impacts of Science"
-    color: "#9333EA"
+    color: "#C0186A"
     icon: "🌏"
     short: "How does science affect people and the planet?"
     strands:

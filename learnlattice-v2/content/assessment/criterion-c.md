@@ -5,7 +5,7 @@ url: "/assessment/criterion-c/"
 layout: "rubric-card"
 criterion: "C"
 criterion_name: "Communicating"
-color: "#16a34a"
+color: "#2E7A4C"
 ---
 
 ## What Is MYP Criterion C?

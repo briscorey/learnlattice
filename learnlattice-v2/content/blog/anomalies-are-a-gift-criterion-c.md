@@ -41,16 +41,16 @@ I put the table up first, *without* the graph, and give students one minute: "Wh
 
 Once a group finds the anomaly, I give them three questions on a card. These are the whole of my Criterion C evaluation scaffold.
 
-{{< figure-box title="The anomaly card" kind="Scaffold" color="#e11d48" >}}
+{{< figure-box title="The anomaly card" kind="Scaffold" color="#C0186A" >}}
 <svg viewBox="0 0 760 190" role="img" aria-label="Three steps: what is it, why might it have happened, what will you do">
   <g font-weight="700" text-anchor="middle">
-    <rect x="10" y="20" width="230" height="150" rx="20" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5"/>
+    <rect x="10" y="20" width="230" height="150" rx="20" fill="#ffe4e6" stroke="#C0186A" stroke-width="2.5"/>
     <text x="125" y="98" font-size="17" fill="#9f1239">What is it?</text>
     <text x="125" y="126" font-size="13" font-weight="500" fill="#9f1239">"At 50 °C the time was 86 s,</text><text x="125" y="144" font-size="13" font-weight="500" fill="#9f1239">longer than at 40 °C."</text>
-    <rect x="265" y="20" width="230" height="150" rx="20" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+    <rect x="265" y="20" width="230" height="150" rx="20" fill="#F7EADB" stroke="#A0550C" stroke-width="2.5"/>
     <text x="380" y="98" font-size="17" fill="#92400e">Why might it be?</text>
     <text x="380" y="126" font-size="13" font-weight="500" fill="#92400e">A specific cause from</text><text x="380" y="144" font-size="13" font-weight="500" fill="#92400e">YOUR method, not "human error"</text>
-    <rect x="520" y="20" width="230" height="150" rx="20" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+    <rect x="520" y="20" width="230" height="150" rx="20" fill="#E2F1E7" stroke="#2E7A4C" stroke-width="2.5"/>
     <text x="635" y="98" font-size="17" fill="#166534">What will you do?</text>
     <text x="635" y="126" font-size="13" font-weight="500" fill="#166534">Repeat it, or leave it out</text><text x="635" y="144" font-size="13" font-weight="500" fill="#166534">of the trend and say why</text>
   </g>

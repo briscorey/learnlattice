@@ -23,11 +23,11 @@ That matches my experience. AI is good at the parts of the job that are about *m
 
 ## Where it earns its place
 
-{{< figure-box title="My AI traffic light" kind="Rules" color="#16a34a" >}}
+{{< figure-box title="My AI traffic light" kind="Rules" color="#2E7A4C" >}}
 <ul class="ll-mini-grid">
-<li style="--mc:#16a34a"><b>Yes, regularly</b>First drafts of task sheets. Big quiz banks. EAL versions of my own handouts. Small games and simulations. Rewording a parent email so it's shorter.</li>
-<li style="--mc:#d97706"><b>Yes, but I check everything</b>Science explanations. Maths worked solutions. Diagrams. Real-world data. Anything a student will read as true.</li>
-<li style="--mc:#e11d48"><b>No</b>Deciding a student's level. Writing reports I haven't thought about. Pasting in named student work or personal data.</li>
+<li style="--mc:#2E7A4C"><b>Yes, regularly</b>First drafts of task sheets. Big quiz banks. EAL versions of my own handouts. Small games and simulations. Rewording a parent email so it's shorter.</li>
+<li style="--mc:#A0550C"><b>Yes, but I check everything</b>Science explanations. Maths worked solutions. Diagrams. Real-world data. Anything a student will read as true.</li>
+<li style="--mc:#C0186A"><b>No</b>Deciding a student's level. Writing reports I haven't thought about. Pasting in named student work or personal data.</li>
 </ul>
 {{< /figure-box >}}
 
@@ -47,13 +47,13 @@ That matches my experience. AI is good at the parts of the job that are about *m
 
 ## The four lines I don't cross
 
-{{< figure-box title="Four rules" kind="Non-negotiable" color="#e11d48" >}}
+{{< figure-box title="Four rules" kind="Non-negotiable" color="#C0186A" >}}
 <svg viewBox="0 0 760 120" role="img" aria-label="Four rules: anonymise, I decide the level, check every fact, students know">
   <g text-anchor="middle" font-weight="700" font-size="14">
-    <rect x="8" y="10" width="176" height="100" rx="16" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/><text x="96" y="80" fill="#9f1239">Anonymise</text><text x="96" y="98" fill="#9f1239" font-size="12" font-weight="500">no names, ever</text>
-    <rect x="198" y="10" width="176" height="100" rx="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="286" y="80" fill="#5b21b6">I decide levels</text><text x="286" y="98" fill="#5b21b6" font-size="12" font-weight="500">I read the evidence</text>
-    <rect x="388" y="10" width="176" height="100" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="476" y="80" fill="#075985">Check every fact</text><text x="476" y="98" fill="#075985" font-size="12" font-weight="500">before students see it</text>
-    <rect x="578" y="10" width="176" height="100" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="666" y="80" fill="#166534">Be open about it</text><text x="666" y="98" fill="#166534" font-size="12" font-weight="500">with students and school</text>
+    <rect x="8" y="10" width="176" height="100" rx="16" fill="#ffe4e6" stroke="#C0186A" stroke-width="2"/><text x="96" y="80" fill="#9f1239">Anonymise</text><text x="96" y="98" fill="#9f1239" font-size="12" font-weight="500">no names, ever</text>
+    <rect x="198" y="10" width="176" height="100" rx="16" fill="#F9E1EC" stroke="#C0186A" stroke-width="2"/><text x="286" y="80" fill="#5b21b6">I decide levels</text><text x="286" y="98" fill="#5b21b6" font-size="12" font-weight="500">I read the evidence</text>
+    <rect x="388" y="10" width="176" height="100" rx="16" fill="#E3EEF8" stroke="#1F6FB2" stroke-width="2"/><text x="476" y="80" fill="#075985">Check every fact</text><text x="476" y="98" fill="#075985" font-size="12" font-weight="500">before students see it</text>
+    <rect x="578" y="10" width="176" height="100" rx="16" fill="#E2F1E7" stroke="#2E7A4C" stroke-width="2"/><text x="666" y="80" fill="#166534">Be open about it</text><text x="666" y="98" fill="#166534" font-size="12" font-weight="500">with students and school</text>
   </g>
 </svg>
 {{< /figure-box >}}

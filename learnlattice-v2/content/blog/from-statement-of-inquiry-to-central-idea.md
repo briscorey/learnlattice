@@ -37,7 +37,7 @@ A statement of inquiry is a planning sentence. It's built from parts: a key conc
 
 A central idea (as it's been described so far) is closer to a **transferable understanding**: one sentence a student could carry into another unit, or another subject, and it would still be true.
 
-{{< figure-box title="Same unit, two sentences" kind="Before / After" color="#d97706" >}}
+{{< figure-box title="Same unit, two sentences" kind="Before / After" color="#A0550C" >}}
 <div class="ll-twocol">
 <div class="bad"><h4>Statement of inquiry</h4><p>Through the lens of scientific and technical innovation, <b>systems</b> can be designed to separate mixtures based on the <b>form</b> and <b>properties</b> of their components.</p></div>
 <div class="good"><h4>Draft central idea</h4><p>Mixtures can be separated because the substances in them keep their own properties.</p></div>

@@ -29,16 +29,16 @@ Tap a term to see what it asks for. The further right, the more the answer has t
 
 ## What each one sounds like
 
-{{< figure-box title="Sentence starters I put on every task sheet" kind="Classroom-ready" color="#e11d48" >}}
+{{< figure-box title="Sentence starters I put on every task sheet" kind="Classroom-ready" color="#C0186A" >}}
 <ul class="ll-mini-grid">
-<li style="--mc:#0d9488"><b>State</b>"The independent variable is…"<small>One fact. No reason needed.</small></li>
-<li style="--mc:#0d9488"><b>Describe</b>"As the temperature increases, the time…"<small>Say what happens. Include numbers.</small></li>
-<li style="--mc:#0ea5e9"><b>Explain</b>"…because the particles…"<small>Give the reason. The word <i>because</i> is non-negotiable.</small></li>
-<li style="--mc:#0ea5e9"><b>Suggest</b>"One possible reason could be…"<small>A sensible idea, not the only answer.</small></li>
-<li style="--mc:#7c3aed"><b>Justify</b>"I know this rule works because…"<small>Give evidence that convinces someone.</small></li>
-<li style="--mc:#7c3aed"><b>Analyse</b>"The data shows… which means…"<small>Break it apart and find the pattern.</small></li>
-<li style="--mc:#d97706"><b>Discuss</b>"On one hand… on the other hand…"<small>Both sides, with reasons.</small></li>
-<li style="--mc:#d97706"><b>Evaluate</b>"Overall, … because … however…"<small>A judgement, its evidence, and its limits.</small></li>
+<li style="--mc:#1F6FB2"><b>State</b>"The independent variable is…"<small>One fact. No reason needed.</small></li>
+<li style="--mc:#1F6FB2"><b>Describe</b>"As the temperature increases, the time…"<small>Say what happens. Include numbers.</small></li>
+<li style="--mc:#3D86C6"><b>Explain</b>"…because the particles…"<small>Give the reason. The word <i>because</i> is non-negotiable.</small></li>
+<li style="--mc:#3D86C6"><b>Suggest</b>"One possible reason could be…"<small>A sensible idea, not the only answer.</small></li>
+<li style="--mc:#C0186A"><b>Justify</b>"I know this rule works because…"<small>Give evidence that convinces someone.</small></li>
+<li style="--mc:#C0186A"><b>Analyse</b>"The data shows… which means…"<small>Break it apart and find the pattern.</small></li>
+<li style="--mc:#A0550C"><b>Discuss</b>"On one hand… on the other hand…"<small>Both sides, with reasons.</small></li>
+<li style="--mc:#A0550C"><b>Evaluate</b>"Overall, … because … however…"<small>A judgement, its evidence, and its limits.</small></li>
 </ul>
 {{< /figure-box >}}
 

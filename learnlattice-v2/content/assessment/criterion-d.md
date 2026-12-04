@@ -5,7 +5,7 @@ url: "/assessment/criterion-d/"
 layout: "rubric-card"
 criterion: "D"
 criterion_name: "Applying Mathematics in Real-Life Contexts"
-color: "#d97706"
+color: "#A0550C"
 ---
 
 ## What Is MYP Criterion D?

@@ -5,7 +5,7 @@ url: "/assessment/criterion-a/"
 layout: "rubric-card"
 criterion: "A"
 criterion_name: "Knowing and Understanding"
-color: "#0D9488"
+color: "#1F6FB2"
 ---
 
 ## What Is MYP Criterion A?

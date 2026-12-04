@@ -33,7 +33,7 @@
   LL.mods.pattern = function (el) {
     var type = P[el.getAttribute('data-pattern')] || P.arms;
     var max = parseInt(el.getAttribute('data-max') || '10', 10);
-    var col = LL.css(el, '--c', '#d97706');
+    var col = LL.css(el, '--c', '#A0550C');
     var fig = el.querySelector('[data-fig]'), tb = el.querySelector('[data-table] tbody'), gr = el.querySelector('[data-graph]');
     var range = el.querySelector('[data-n]'), out = el.querySelector('[data-n-out]'), rule = el.querySelector('[data-rule]');
     var predIn = el.querySelector('[data-predict]'), predBtn = el.querySelector('[data-check]'), status = el.querySelector('[data-status]');

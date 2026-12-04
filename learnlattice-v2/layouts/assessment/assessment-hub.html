@@ -11,10 +11,10 @@
 {{/* ── Quick reference strip ── */}}
 <div class="assess-strip">
   <div class="assess-strip-inner">
-    <div class="assess-strip-item" style="--asc:#0D9488"><span class="assess-strip-letter">A</span><span class="assess-strip-name">Knowing &amp; Understanding</span></div>
-    <div class="assess-strip-item" style="--asc:#2563eb"><span class="assess-strip-letter">B</span><span class="assess-strip-name">Investigating Patterns</span></div>
-    <div class="assess-strip-item" style="--asc:#16a34a"><span class="assess-strip-letter">C</span><span class="assess-strip-name">Communicating</span></div>
-    <div class="assess-strip-item" style="--asc:#d97706"><span class="assess-strip-letter">D</span><span class="assess-strip-name">Applying in Real-Life</span></div>
+    <div class="assess-strip-item" style="--asc:#1F6FB2"><span class="assess-strip-letter">A</span><span class="assess-strip-name">Knowing &amp; Understanding</span></div>
+    <div class="assess-strip-item" style="--asc:#1F6FB2"><span class="assess-strip-letter">B</span><span class="assess-strip-name">Investigating Patterns</span></div>
+    <div class="assess-strip-item" style="--asc:#2E7A4C"><span class="assess-strip-letter">C</span><span class="assess-strip-name">Communicating</span></div>
+    <div class="assess-strip-item" style="--asc:#A0550C"><span class="assess-strip-letter">D</span><span class="assess-strip-name">Applying in Real-Life</span></div>
   </div>
 </div>
 
@@ -33,40 +33,40 @@
 <section class="assess-grid-section">
   <div class="assess-grid">
 
-    <a href="/assessment/criterion-a/" class="assess-card" style="--ac: #0D9488">
-      <div class="assess-card-badge" style="background: #0D9488">A</div>
+    <a href="/assessment/criterion-a/" class="assess-card" style="--ac: #1F6FB2">
+      <div class="assess-card-badge" style="background: #1F6FB2">A</div>
       <h2>Criterion A</h2>
       <h3>Knowing and Understanding</h3>
       <p>Selecting and applying knowledge, demonstrating understanding of concepts, and using mathematical and scientific terminology.</p>
       <span class="assess-card-cta">Open rubric card →</span>
     </a>
 
-    <a href="/assessment/criterion-b/" class="assess-card" style="--ac: #2563eb">
-      <div class="assess-card-badge" style="background: #2563eb">B</div>
+    <a href="/assessment/criterion-b/" class="assess-card" style="--ac: #1F6FB2">
+      <div class="assess-card-badge" style="background: #1F6FB2">B</div>
       <h2>Criterion B</h2>
       <h3>Investigating Patterns</h3>
       <p>Selecting techniques, describing patterns as general rules, proving and justifying generalisations.</p>
       <span class="assess-card-cta">Open rubric card →</span>
     </a>
 
-    <a href="/assessment/criterion-c/" class="assess-card" style="--ac: #16a34a">
-      <div class="assess-card-badge" style="background: #16a34a">C</div>
+    <a href="/assessment/criterion-c/" class="assess-card" style="--ac: #2E7A4C">
+      <div class="assess-card-badge" style="background: #2E7A4C">C</div>
       <h2>Criterion C</h2>
       <h3>Communicating</h3>
       <p>Using mathematical language, creating visual representations, organising information logically.</p>
       <span class="assess-card-cta">Open rubric card →</span>
     </a>
 
-    <a href="/assessment/criterion-d/" class="assess-card" style="--ac: #d97706">
-      <div class="assess-card-badge" style="background: #d97706">D</div>
+    <a href="/assessment/criterion-d/" class="assess-card" style="--ac: #A0550C">
+      <div class="assess-card-badge" style="background: #A0550C">D</div>
       <h2>Criterion D</h2>
       <h3>Applying in Real-Life Contexts</h3>
       <p>Identifying relevant elements, applying mathematics and science, justifying the degree of accuracy.</p>
       <span class="assess-card-cta">Open rubric card →</span>
     </a>
 
-    <a href="/assessment/comments/" class="assess-card assess-card-wide" style="--ac: #0D9488">
-      <div class="assess-card-badge" style="background: #0D9488"></div>
+    <a href="/assessment/comments/" class="assess-card assess-card-wide" style="--ac: #1F6FB2">
+      <div class="assess-card-badge" style="background: #1F6FB2"></div>
       <h2>Report Comment Bank</h2>
       <h3>Search · Filter · Copy · Paste</h3>
       <p>Criterion-referenced report comments for every subject, criterion, and achievement level. Select, personalise, paste into ManageBac or Toddle.</p>
@@ -90,10 +90,10 @@
       <div style="margin-bottom:28px">
         <h3 style="font-family:'Fraunces',serif;font-size:1.1rem;color:var(--ink);margin-bottom:12px;display:flex;align-items:center;gap:8px">
           <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;font-size:.82rem;font-weight:700;color:#fff;
-          {{ if eq $criterion "A" }}background:#0D9488{{ end }}
-          {{ if eq $criterion "B" }}background:#2563eb{{ end }}
-          {{ if eq $criterion "C" }}background:#16a34a{{ end }}
-          {{ if eq $criterion "D" }}background:#d97706{{ end }}
+          {{ if eq $criterion "A" }}background:#1F6FB2{{ end }}
+          {{ if eq $criterion "B" }}background:#1F6FB2{{ end }}
+          {{ if eq $criterion "C" }}background:#2E7A4C{{ end }}
+          {{ if eq $criterion "D" }}background:#A0550C{{ end }}
           ">{{ $criterion }}</span>
           Criterion {{ $criterion }} Exemplars
           <span style="font-size:.72rem;color:var(--ink-muted);font-weight:400;font-family:'Atkinson Hyperlegible',monospace">{{ len $critExemplars }}</span>
