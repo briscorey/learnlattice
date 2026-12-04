@@ -72,9 +72,9 @@
 
     var pWrap = el('figure', { class: 'lab-particles' }, top);
     var pHead = el('div', { class: 'lab-p-head' }, pWrap);
-    el('span', { class: 'lab-p-title' }, pHead, 'Particle view');
-    var pBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet' }, pHead, REDUCED ? 'Play particles' : 'Pause particles');
-    var canvas = el('canvas', { width: 360, height: 300, role: 'img', 'aria-label': 'Particle model of the reaction' }, pWrap);
+    el('span', { class: 'lab-p-title' }, pHead, (spec.particles && spec.particles.title) || 'Particle view');
+    var pBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet' }, pHead, REDUCED ? 'Play' : 'Pause');
+    var canvas = el('canvas', { width: 360, height: 300, role: 'img', 'aria-label': (spec.particles && spec.particles.aria) || 'Particle model of the reaction' }, pWrap);
     var legend = el('ul', { class: 'lab-legend' }, pWrap);
     (spec.particles && spec.particles.legend || []).forEach(function (l) {
       var li = el('li', null, legend); el('i', { style: 'background:' + l.color }, li); el('span', null, li, l.label);
@@ -153,13 +153,16 @@
       if (key !== trialKey) { trialKey = key; trial += 1; }
       return trial;
     }
+    function syncActions() {
+      (spec.actions || []).forEach(function (a) { if (spec.canAct) a._btn.disabled = !spec.canAct(state, a.id, params); });
+    }
     function reset() {
       seed = (seed * 16807) % 2147483647;
       state = spec.init(Object.assign({}, params), rng(seed));
       t = 0; running = false; lastRec = -1; trialKey = null;
       if (startBtn) startBtn.textContent = 'Start';
       if (spec.particles) pState = spec.particles.init(params, canvas.width, canvas.height, rng(seed + 7));
-      draw(); drawParticles(0);
+      draw(); drawParticles(0); syncActions();
     }
     function record(auto) {
       var r = spec.readings(state, params);
@@ -182,7 +185,7 @@
     function doAction(id) {
       state = spec.act(state, id, params);
       if (pState && spec.particles.onAction) spec.particles.onAction(pState, id, state, params);
-      draw();
+      draw(); syncActions();
       if (REDUCED || !pRunning) drawParticles(0);
     }
 
@@ -205,6 +208,7 @@
     function drawGraph() {
       while (graph.firstChild) graph.removeChild(graph.firstChild);
       gKey.textContent = '';
+      if (spec.graph.type === 'bars') { drawBars(); return; }
       var gx = spec.graph.x, gy = spec.graph.y;
       var pts = rows.filter(function (r) { return typeof r.vals[gx] === 'number' && typeof r.vals[gy] === 'number'; });
       var L = 62, R = 506, T = 18, B = 286;
@@ -231,23 +235,67 @@
       svg('text', { x: (L + R) / 2, y: 330, 'text-anchor': 'middle', class: 'lab-axis-title' }, axis).textContent = spec.graph.xLabel;
       var yt = svg('text', { x: 16, y: (T + B) / 2, 'text-anchor': 'middle', class: 'lab-axis-title', transform: 'rotate(-90 16 ' + (T + B) / 2 + ')' }, axis);
       yt.textContent = spec.graph.yLabel;
-      var bySeries = {};
-      pts.forEach(function (p) { var k = p.trial; (bySeries[k] = bySeries[k] || { label: p.series, pts: [] }).pts.push(p); });
-      Object.keys(bySeries).forEach(function (k, i) {
-        var s = bySeries[k], col = PALETTE[(+k - 1) % PALETTE.length];
+      var bySeries = {}, order = [];
+      pts.forEach(function (p) {
+        var k = spec.graph.groupBySeries ? p.series : String(p.trial);
+        if (!bySeries[k]) { bySeries[k] = { label: p.series, trial: p.trial, pts: [] }; order.push(k); }
+        bySeries[k].pts.push(p);
+      });
+      order.forEach(function (k, i) {
+        var s = bySeries[k], col = PALETTE[i % PALETTE.length];
         var sorted = s.pts.slice().sort(function (a, b) { return a.vals[gx] - b.vals[gx]; });
         if (sorted.length > 1 && spec.graph.join !== false) {
           svg('polyline', { points: sorted.map(function (p) { return X(p.vals[gx]) + ',' + Y(p.vals[gy]); }).join(' '), fill: 'none', stroke: col, 'stroke-width': 2, 'stroke-linejoin': 'round' }, graph);
         }
         sorted.forEach(function (p) {
           var c = svg('circle', { cx: X(p.vals[gx]), cy: Y(p.vals[gy]), r: 3.5, fill: col }, graph);
-          svg('title', null, c).textContent = 'Trial ' + k + ': ' + fmt(p.vals[gx], 1) + ', ' + fmt(p.vals[gy], 2);
+          svg('title', null, c).textContent = s.label + ': ' + fmt(p.vals[gx], 1) + ', ' + fmt(p.vals[gy], 2);
         });
         var item = el('span', { class: 'lab-g-item' }, gKey);
         el('i', { style: 'background:' + col }, item);
-        el('span', null, item, 'Trial ' + k + ': ' + s.label);
+        el('span', null, item, (spec.graph.groupBySeries ? '' : 'Trial ' + s.trial + ': ') + s.label);
       });
       if (!pts.length) svg('text', { x: (L + R) / 2, y: (T + B) / 2, 'text-anchor': 'middle', class: 'lab-g-empty' }, graph).textContent = 'Your recorded readings will be plotted here';
+    }
+
+
+    function drawBars() {
+      var G = spec.graph, cats = G.bars, last = {}, order = [];
+      rows.forEach(function (r) { if (!(r.trial in last)) order.push(r.trial); last[r.trial] = r; });
+      var L = 62, R = 506, T = 18, B = 286, ymax = G.yMax || 100;
+      var Y = function (v) { return B - Math.max(0, Math.min(v, ymax)) / ymax * (B - T); };
+      var axis = svg('g', { class: 'lab-axis' }, graph), ys = niceStep(ymax, 5);
+      for (var v = 0; v <= ymax + 1e-9; v += ys) {
+        svg('line', { x1: L, x2: R, y1: Y(v), y2: Y(v), class: 'lab-grid' }, axis);
+        svg('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end' }, axis).textContent = +v.toFixed(3);
+      }
+      svg('line', { x1: L, x2: R, y1: B, y2: B, class: 'lab-axis-line' }, axis);
+      svg('line', { x1: L, x2: L, y1: T, y2: B, class: 'lab-axis-line' }, axis);
+      var yt = svg('text', { x: 16, y: (T + B) / 2, 'text-anchor': 'middle', class: 'lab-axis-title', transform: 'rotate(-90 16 ' + (T + B) / 2 + ')' }, axis);
+      yt.textContent = G.yLabel;
+      svg('text', { x: (L + R) / 2, y: 330, 'text-anchor': 'middle', class: 'lab-axis-title' }, axis).textContent = G.xLabel;
+      var band = (R - L) / cats.length, n = Math.max(1, order.length), bw = Math.min(34, (band - 16) / n);
+      cats.forEach(function (c, ci) {
+        var cx = L + band * ci + band / 2;
+        svg('text', { x: cx, y: B + 18, 'text-anchor': 'middle' }, axis).textContent = c.label;
+        order.forEach(function (t, i) {
+          var r = last[t], v = r.vals[c.key];
+          if (typeof v !== 'number') return;
+          var x = cx - n * bw / 2 + i * bw;
+          var rect = svg('rect', { x: x + 1, y: Y(v), width: bw - 2, height: B - Y(v), fill: PALETTE[i % PALETTE.length], rx: 2 }, graph);
+          svg('title', null, rect).textContent = 'Trial ' + t + ', ' + c.label + ': ' + fmt(v, 1);
+        });
+      });
+      order.forEach(function (t, i) {
+        var item = el('span', { class: 'lab-g-item' }, gKey);
+        el('i', { style: 'background:' + PALETTE[i % PALETTE.length] }, item);
+        el('span', null, item, 'Trial ' + t + ': ' + last[t].series);
+      });
+      if (!order.length) svg('text', { x: (L + R) / 2, y: (T + B) / 2, 'text-anchor': 'middle', class: 'lab-g-empty' }, graph).textContent = 'Record your results to compare trials here';
+      if (G.target != null) {
+        svg('line', { x1: L, x2: R, y1: Y(G.target), y2: Y(G.target), stroke: 'var(--lab-muted)', 'stroke-dasharray': '5 4' }, graph);
+        svg('text', { x: R - 4, y: Y(G.target) - 6, 'text-anchor': 'end', class: 'lab-g-empty', style: 'font-size:11px' }, graph).textContent = G.targetLabel || '';
+      }
     }
 
     /* ---------- loop ---------- */
@@ -265,7 +313,7 @@
         }
         if (t >= spec.maxTime || (spec.done && spec.done(state, params))) {
           running = false; startBtn.textContent = 'Finished';
-          if (autoBox && autoBox.checked) record(true);
+          if ((autoBox && autoBox.checked) || spec.recordOnDone) record(true);
         }
         draw();
       }
@@ -296,9 +344,9 @@
     });
     pBtn.addEventListener('click', function () {
       if (REDUCED) { drawParticles(0.6); return; }
-      pRunning = !pRunning; pBtn.textContent = pRunning ? 'Pause particles' : 'Play particles';
+      pRunning = !pRunning; pBtn.textContent = pRunning ? 'Pause' : 'Play';
     });
-    if (REDUCED) pBtn.textContent = 'Step particles';
+    if (REDUCED) pBtn.textContent = 'Step';
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; lastFrame = 0; }).observe(root);
     document.addEventListener('visibilitychange', function () { if (document.hidden) visible = false; else { visible = true; lastFrame = 0; } });
 
