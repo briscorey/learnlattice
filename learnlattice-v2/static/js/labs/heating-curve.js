@@ -51,27 +51,26 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var ph = phase(s), on = s.t > 0, cx = 200, level = 300 - 90 * (1 - s.boiled / M);
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      S('rect', { x: cx - 90, y: 330, width: 180, height: 32, rx: 6, fill: on ? '#c0392b' : 'var(--lab-muted)', 'fill-opacity': on ? 0.8 : 0.5 }, g);
-      S('text', { x: cx, y: 352, 'text-anchor': 'middle', style: 'fill:#fff;font-size:13px;font-weight:700' }, g).textContent = p.power + ' W heater';
-      S('path', { d: 'M' + (cx - 70) + ' 160v160q0 8 8 8h124q8 0 8-8v-160', class: 'glass' }, g);
-      // contents
-      S('rect', { x: cx - 68, y: level, width: 136, height: 326 - level, fill: '#9ec9ea', 'fill-opacity': ph === 'solid' ? 0.15 : 0.4 }, g);
-      var ice = Math.round(26 * (1 - s.melted / M)), rnd = LLLab.rng(4);
-      for (var i = 0; i < ice; i++) S('rect', { x: cx - 64 + rnd() * 118, y: 300 - rnd() * 80, width: 14, height: 12, rx: 3, fill: '#eaf6ff', stroke: '#9cc7e8' }, g);
-      if (ph === 'boiling') for (i = 0; i < 16; i++) { var by = 320 - ((s.t * 40 + i * 37) % (320 - level)); S('circle', { cx: cx - 60 + (i * 29 % 120), cy: by, r: 3 + (i % 3), fill: 'none', stroke: '#fff', 'stroke-width': 1.5 }, g); }
-      if (ph === 'boiling') for (i = 0; i < 5; i++) S('path', { d: 'M' + (cx - 40 + i * 20) + ' ' + (level - 10) + 'q-8 -15 0 -30t0 -30', fill: 'none', stroke: 'var(--lab-line)', 'stroke-width': 3, opacity: 0.7 }, g);
-      // thermometer
-      S('rect', { x: cx + 30, y: 120, width: 8, height: 200, rx: 4, fill: 'none', stroke: 'var(--lab-glass)', 'stroke-width': 1.5 }, g);
-      var hh = (s.T + 25) * 1.45; S('rect', { x: cx + 31.5, y: 318 - hh, width: 5, height: hh, fill: '#d33' }, g);
-      // big reading
-      S('text', { x: 470, y: 160, class: 'value', 'text-anchor': 'middle', style: 'font-size:38px' }, g).textContent = reading(s.T).toFixed(1) + ' °C';
-      S('text', { x: 470, y: 190, class: 'label', 'text-anchor': 'middle' }, g).textContent = { solid: 'all solid (ice)', melting: 'melting: ice and water', liquid: 'all liquid', boiling: 'boiling: bubbles of steam' }[ph];
-      S('text', { x: 470, y: 230, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'Melted: ' + Math.round(s.melted) + ' g  ·  Boiled away: ' + Math.round(s.boiled) + ' g';
+      var A = LLLab.art, ph = phase(s), on = s.t > 0, cx = 220, liq = 1 - s.boiled / M, i;
+      A.bench(g);
+      // hot plate
+      S('rect', { x: cx - 100, y: 316, width: 200, height: 44, rx: 10, fill: '#334155', filter: 'url(#ll-shadow)' }, g);
+      S('rect', { x: cx - 90, y: 308, width: 180, height: 10, rx: 4, fill: on ? '#ef4444' : '#64748b', filter: on ? 'url(#ll-glow)' : null }, g);
+      S('circle', { cx: cx + 70, cy: 340, r: 9, fill: '#e2e8f0' }, g);
+      S('text', { x: cx - 40, y: 344, 'text-anchor': 'middle', style: 'fill:#fff;font-size:13px;font-weight:700' }, g).textContent = p.power + ' W';
+      A.beaker(g, { x: cx, y: 306, w: 150, h: 170, level: 0.78 * liq, col: '#9ec9ea', op: ph === 'solid' ? 0.15 : 0.55, inside: function () {
+        var ice = Math.round(26 * (1 - s.melted / M)), rnd = LLLab.rng(4);
+        for (i = 0; i < ice; i++) S('rect', { x: cx - 64 + rnd() * 116, y: 290 - rnd() * 100, width: 16, height: 14, rx: 4, fill: '#f1f9ff', stroke: '#9cc7e8', 'stroke-width': 1.2, transform: 'rotate(' + (rnd() * 40 - 20) + ' ' + cx + ' 250)' }, g);
+        if (ph === 'boiling') A.bubbles(g, { x0: cx - 60, x1: cx + 60, y0: 300, y1: 306 - (170 - 14) * 0.78 * liq, n: 22, t: s.t / 3, seed: 6, stroke: '#fff' });
+      } });
+      if (ph === 'boiling') for (i = 0; i < 5; i++) S('path', { d: 'M' + (cx - 40 + i * 20) + ' 120q-10 -15 0 -30t0 -30', fill: 'none', stroke: '#cbd5e1', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: 0.6 }, g);
+      A.thermometer(g, cx + 40, 90, 290, (s.T + 25) / 130, reading(s.T).toFixed(1) + ' °C');
+      A.pill(g, 470, 130, { solid: 'all solid (ice)', melting: 'melting: ice and water', liquid: 'all liquid', boiling: 'boiling: bubbles of steam' }[ph], { solid: '#1F6FB2', melting: '#0E7490', liquid: '#15803D', boiling: '#C2410C' }[ph]);
+      A.stopwatch(g, 470, 300, s.t);
     },
 
     particles: {
+      focus: { x: 200, y: 250, r: 24 },
       legend: [{ color: '#3b82c4', label: 'Water molecule' }],
       init: function (p, w, h, r) {
         var ps = [], cols = 8, rows = 6;

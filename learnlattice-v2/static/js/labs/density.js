@@ -43,28 +43,30 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var O = OBJ[p.obj], sz = 14 + Math.cbrt(O.V) * 6;
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      // balance
-      S('rect', { x: 30, y: 320, width: 150, height: 42, rx: 6, fill: 'var(--lab-card)', stroke: 'var(--lab-line)', 'stroke-width': 2 }, g);
-      S('rect', { x: 80, y: 330, width: 92, height: 24, rx: 4, class: 'lcd' }, g);
-      S('text', { x: 166, y: 349, class: 'lcd-text', 'text-anchor': 'end', style: 'font-size:16px' }, g).textContent = s.weigh ? mass(p.obj).toFixed(1) + ' g' : '0.0 g';
-      if (s.weigh && !s.vol) S('rect', { x: 105 - sz / 2, y: 320 - sz, width: sz, height: sz, rx: 3, fill: O.col, stroke: '#666' }, g);
+      var A = LLLab.art, O = OBJ[p.obj], sz = 14 + Math.cbrt(O.V) * 6;
+      A.bench(g);
+      function block(x, y, w) { S('rect', { x: x, y: y, width: w, height: w, rx: 3, fill: O.col, stroke: 'rgba(0,0,0,.35)', filter: 'url(#ll-shadow)' }, g); S('rect', { x: x + 3, y: y + 3, width: w - 6, height: 3, rx: 1.5, fill: '#fff', 'fill-opacity': 0.5 }, g); }
+      A.balance(g, 110, 360, s.weigh ? mass(p.obj).toFixed(1) + ' g' : '0.0 g', 180);
+      if (s.weigh && !s.vol) block(110 - sz / 2, 306 - sz, sz);
       // measuring cylinder 0-100 cm3
-      var cx = 300, base = 340, scale = 2.2, w0 = 50 + (s.vol && !s.drop ? O.V : 0);
-      S('path', { d: 'M' + (cx - 26) + ' 100v' + (base - 100) + 'h52v-' + (base - 100), class: 'glass' }, g);
-      S('rect', { x: cx - 24, y: base - w0 * scale, width: 48, height: w0 * scale, fill: '#9ec9ea', 'fill-opacity': 0.45 }, g);
-      for (var v = 0; v <= 100; v += 10) S('line', { x1: cx + 26, x2: cx + 34, y1: base - v * scale, y2: base - v * scale, stroke: 'var(--lab-muted)' }, g);
-      for (v = 0; v <= 100; v += 20) S('text', { x: cx + 38, y: base - v * scale + 4, class: 'label', style: 'font-size:11px' }, g).textContent = v;
-      if (s.vol && !s.drop) S('rect', { x: cx - Math.min(20, sz / 2), y: base - Math.min(40, sz), width: Math.min(40, sz), height: Math.min(40, sz), rx: 3, fill: O.col, stroke: '#666' }, g);
-      S('text', { x: cx, y: 90, class: 'label', 'text-anchor': 'middle' }, g).textContent = s.vol ? '50 → ' + (50 + O.V) + ' cm³' : '50 cm³ of water';
-      // tank
-      S('rect', { x: 430, y: 200, width: 170, height: 150, fill: p.liq === 'salt' ? '#d6e6f2' : '#cfe3f5', 'fill-opacity': 0.7, stroke: 'var(--lab-glass)', 'stroke-width': 2 }, g);
-      if (s.drop) { var fl = floats(p.obj, p.liq), sub = O.rho / LIQ[p.liq].rho; var y = fl ? 200 - sz + sz * sub : 350 - sz; S('rect', { x: 515 - sz / 2, y: y, width: sz, height: sz, rx: 3, fill: O.col, stroke: '#666' }, g); }
-      S('text', { x: 515, y: 190, class: 'label', 'text-anchor': 'middle' }, g).textContent = LIQ[p.liq].label + ' (' + LIQ[p.liq].rho.toFixed(2) + ' g/cm³)';
+      var cx = 300, base = 346, scale = 2.2, w0 = 50 + (s.vol && !s.drop ? O.V : 0);
+      S('rect', { x: cx - 40, y: 350, width: 80, height: 10, rx: 4, fill: 'url(#ll-glass)', stroke: 'var(--lab-glass)' }, g);
+      A.liquid(g, 'M' + (cx - 24) + ' ' + (base - w0 * scale) + 'h48V' + base + 'h-48z', 'url(#ll-water)', 0.8, cx, base - w0 * scale, 22);
+      if (s.vol && !s.drop) block(cx - Math.min(20, sz / 2), base - Math.min(40, sz), Math.min(40, sz));
+      S('path', { d: 'M' + (cx - 26) + ' 100V' + base + 'h52V100', fill: 'url(#ll-glass)', class: 'glass' }, g);
+      for (var v = 0; v <= 100; v += 10) S('line', { x1: cx + 14, x2: cx + 26, y1: base - v * scale, y2: base - v * scale, stroke: '#2f3b4a', 'stroke-width': v % 50 ? 1 : 1.6 }, g);
+      for (v = 0; v <= 100; v += 20) S('text', { x: cx + 32, y: base - v * scale + 4, class: 'label', style: 'font-size:11px;font-weight:700' }, g).textContent = v;
+      A.pill(g, cx, 82, s.vol ? '50 → ' + (50 + O.V) + ' cm³' : '50 cm³ of water', '#1F6FB2');
+      // tank of liquid
+      A.beaker(g, { x: 515, y: 358, w: 180, h: 170, level: 0.82, col: p.liq === 'salt' ? '#cfe0ee' : 'url(#ll-water)', op: 0.75, marks: false, inside: function () {
+        if (s.drop) { var fl = floats(p.obj, p.liq), sub = O.rho / LIQ[p.liq].rho, sy = 358 - 4 - 156 * 0.82; block(515 - sz / 2, fl ? sy - sz + sz * sub : 350 - sz, sz); }
+      } });
+      A.pill(g, 515, 170, LIQ[p.liq].label + ': ' + LIQ[p.liq].rho.toFixed(2) + ' g/cm³', '#0E7490');
+      if (s.drop) A.pill(g, 515, 140, floats(p.obj, p.liq) ? 'it floats' : 'it sinks', floats(p.obj, p.liq) ? '#15803D' : '#B91C1C');
     },
 
     particles: {
+      focus: function (st) { return st.drop ? { x: 515, y: 260, r: 26 } : null; },
       title: 'Particle packing',
       legend: [{ color: '#888', label: 'Particles in 1 cm³ (not to scale)' }],
       init: function () { return {}; },

@@ -33,6 +33,7 @@
         e: fin && dm > 0 ? Math.round(WATER * C * (T - 20) / dm / 100) / 10 : null };
     },
     readoutText: function (r) { return 'Water: ' + (20 + r.rise).toFixed(1) + ' °C (rise ' + r.rise.toFixed(1) + ' °C)  ·  Burner: ' + r.m1.toFixed(2) + ' g' + (r.e != null ? '  ·  Energy: ' + r.e.toFixed(1) + ' kJ/g' : ''); },
+    tiles: ['dm', 'rise', 'e'],
     columns: [{ key: 'fuel', label: 'Fuel' }, { key: 'shield', label: 'Shield' }, { key: 'm0', label: 'Burner before (g)', dp: 2 }, { key: 'm1', label: 'Burner after (g)', dp: 2 }, { key: 'dm', label: 'Fuel burned (g)', dp: 2 }, { key: 'rise', label: 'Temperature rise (°C)', dp: 1 }, { key: 'e', label: 'Energy (kJ/g)', dp: 1 }],
     graph: { x: 'c', y: 'e', xLabel: 'Carbon atoms in the fuel molecule', yLabel: 'Energy released (kJ/g)', groupBySeries: true, xMin: 0, xMax: function () { return 4; }, yMax: function () { return 20; },
       series: function (p) { return p.shield === 'yes' ? 'with draught shield' : 'no draught shield'; } },
@@ -40,26 +41,34 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var r = this.readings(s, p), burning = s.t > 0 && r.e == null, cx = 220;
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      S('rect', { x: cx - 80, y: 340, width: 160, height: 22, rx: 4, fill: 'var(--lab-card)', stroke: 'var(--lab-line)', 'stroke-width': 2 }, g);
-      S('path', { d: 'M' + (cx - 30) + ' 340v-30q0-10 10-10h40q10 0 10 10v30z', fill: '#cfe3f5', stroke: '#7aa6c9', 'stroke-width': 2 }, g);
-      S('rect', { x: cx - 3, y: 280, width: 6, height: 20, fill: '#aaa' }, g);
-      if (burning) S('path', { d: 'M' + cx + ' 278q-14 -24 0 -56q14 32 0 56z', fill: '#f5a623', opacity: 0.9 }, g);
-      S('path', { d: 'M' + (cx - 50) + ' 120h100v90q0 10 -10 10h-80q-10 0 -10 -10z', fill: '#c87533', stroke: '#8a4f22', 'stroke-width': 2 }, g);
-      S('rect', { x: cx - 48, y: 150, width: 96, height: 58, fill: '#9ec9ea', 'fill-opacity': 0.5 }, g);
-      S('path', { d: 'M' + (cx - 70) + ' 112h140M' + (cx - 60) + ' 112V60M' + (cx + 60) + ' 112V60', stroke: 'var(--lab-muted)', 'stroke-width': 3 }, g);
-      if (p.shield === 'yes') S('path', { d: 'M' + (cx - 95) + ' 330V110M' + (cx + 95) + ' 330V110', stroke: '#b08f52', 'stroke-width': 6 }, g);
-      S('rect', { x: cx + 20, y: 70, width: 7, height: 130, rx: 3, fill: 'none', stroke: 'var(--lab-glass)', 'stroke-width': 1.5 }, g);
-      var th = 20 + r.rise * 3; S('rect', { x: cx + 21.5, y: 198 - th, width: 4, height: th, fill: '#d33' }, g);
-      S('text', { x: cx, y: 355, 'text-anchor': 'middle', class: 'lcd-text', style: 'font-size:13px;fill:var(--lab-ink)' }, g).textContent = r.m1.toFixed(2) + ' g';
-      S('text', { x: 480, y: 140, class: 'value', 'text-anchor': 'middle', style: 'font-size:32px' }, g).textContent = '+' + r.rise.toFixed(1) + ' °C';
-      S('text', { x: 480, y: 166, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'temperature rise (stop at +20)';
-      S('text', { x: 480, y: 220, class: 'value', 'text-anchor': 'middle' }, g).textContent = r.dm.toFixed(2) + ' g burned';
-      if (r.e != null) S('text', { x: 480, y: 262, class: 'value', 'text-anchor': 'middle' }, g).textContent = r.e.toFixed(1) + ' kJ/g measured';
+      var A = LLLab.art, r = this.readings(s, p), burning = s.t > 0 && r.e == null, cx = 220, t = Date.now() / 1000;
+      A.bench(g);
+      A.balance(g, cx, 360, r.m1.toFixed(2) + ' g', 230);
+      A.stand(g, { x: 80, top: 40, arms: [{ y: 110, to: cx - 50, jaw: true }] });
+      // spirit burner
+      S('path', { d: 'M' + (cx - 32) + ' 306v-28q0-12 12-12h40q12 0 12 12v28z', fill: 'url(#ll-glass)', class: 'glass' }, g);
+      A.liquid(g, 'M' + (cx - 30) + ' 286h60v18h-60z', '#f6e7b0', 0.8, cx, 286, 28);
+      S('rect', { x: cx - 8, y: 252, width: 16, height: 14, rx: 2, fill: 'url(#ll-metal)' }, g);
+      S('rect', { x: cx - 2, y: 240, width: 4, height: 12, fill: '#fff3c4' }, g);
+      if (burning) {
+        var f = 46 + Math.sin(t * 14) * 4;
+        S('path', { d: 'M' + (cx - 10) + ' 242q-6 -' + f * 0.5 + ' 10 -' + f + 'q16 ' + f * 0.5 + ' 10 ' + f + 'z', fill: '#ffb340', 'fill-opacity': 0.75, filter: 'url(#ll-glow)' }, g);
+        S('path', { d: 'M' + (cx - 5) + ' 242q-3 -' + f * 0.3 + ' 5 -' + f * 0.55 + 'q8 ' + f * 0.3 + ' 5 ' + f * 0.55 + 'z', fill: '#fff1a8' }, g);
+      }
+      // copper calorimeter with water
+      var can = 'M' + (cx - 50) + ' 110h100v96q0 12 -12 12h-76q-12 0 -12 -12z';
+      S('path', { d: can, fill: '#c87533' }, g);
+      S('path', { d: 'M' + (cx - 44) + ' 116v86', stroke: '#f2b27c', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-opacity': 0.7 }, g);
+      S('ellipse', { cx: cx, cy: 110, rx: 50, ry: 6, fill: '#9ec9ea', stroke: '#8a4f22', 'stroke-width': 2 }, g);
+      A.thermometer(g, cx + 24, 40, 196, 0.2 + r.rise / 40, '+' + r.rise.toFixed(1) + ' °C');
+      if (p.shield === 'yes') [cx - 100, cx + 86].forEach(function (x) { S('rect', { x: x, y: 100, width: 14, height: 206, rx: 3, fill: '#d6b97c', stroke: '#9b7a3d' }, g); });
+      A.tag(g, cx + 50, 160, 330, 120, '100 cm³ water in a copper can', '#C2410C');
+      A.tag(g, cx + 30, 290, 330, 250, 'spirit burner: ' + p.fuel, '#A16207');
+      if (p.shield === 'yes') A.pill(g, cx, 82, 'draught shield', '#7c5a1c');
     },
 
     particles: {
+      focus: { x: 220, y: 214, r: 20 },
       title: 'Molecule view',
       legend: [{ color: '#333a44', label: 'Carbon' }, { color: '#f4f4f4', label: 'Hydrogen' }, { color: '#e03a3a', label: 'Oxygen' }],
       init: function () { return {}; },
