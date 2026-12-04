@@ -17,26 +17,7 @@ User-agent: Bingbot
 Disallow: /admin/
 Disallow: /search/
 
-# Block AI training crawlers (protect educational content)
-User-agent: GPTBot
-Disallow: /
-
-User-agent: CCBot
-Disallow: /
-
-User-agent: anthropic-ai
-Disallow: /
-
-User-agent: Google-Extended
-Disallow: /
-
-User-agent: ChatGPT-User
-Disallow: /
-
-User-agent: Bytespider
-Disallow: /
-
-User-agent: ClaudeBot
-Disallow: /
+# AI crawlers (search, answer and training bots) are allowed.
+# They follow the * group above, which keeps /admin/ and /search/ out.
 
 Sitemap: https://learnlattice.org/sitemap.xml
