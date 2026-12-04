@@ -131,3 +131,4 @@ html.dark .lv-predict { background: #E9DF9E; }
 .lv-pad .ll-btn { min-width: 52px; }
 .lv-tabs .ll-btn { font-size: .9rem; }
 .lv-pad-lab { align-self: center; font-weight: 700; }
+.lv-transfer { flex-basis: 100%; margin: 2px 0 0; font-size: .92rem; color: var(--ink-light); }

@@ -31,16 +31,6 @@ teacher_moves:
   - title: "Claim-evidence-reasoning"
     description: "Push students beyond description. Ask: What is your claim? What evidence supports it? Why does that evidence support your claim? This structure separates 3-4 work from 5-6 work."
 timeline: '0-5 min: Present the phenomenon or question. Students predict. | 5-10 min: Warmup discussion in pairs. | 10-35 min: Main investigation — students collect data or work through the task. | 35-45 min: Class discussion — share findings, address misconceptions. | 45-50 min: Exit ticket.'
-misconceptions:
-- myth: "Pi is exactly 3.14"
-  why: "Textbooks round pi to 2 decimal places"
-  truth: "Pi is irrational — it never terminates or repeats. 3.14 is an approximation. The true value has infinite decimal places."
-- myth: "Pi only appears in circle formulas"
-  why: "Students first meet pi in geometry"
-  truth: "Pi appears in probability, statistics, physics, and even number theory. It is one of the most fundamental constants in mathematics."
-- myth: "Measurement error means the experiment failed"
-  why: "Students expect exact answers"
-  truth: "Getting 3.1 or 3.2 instead of 3.14159 is normal. Discussing WHY measurements vary is itself valuable learning."
 self_check:
 - level: Getting started
   items:
@@ -78,20 +68,6 @@ listen_for:
   phrase: "Explains the pattern or relationship using evidence from the investigation"
 - level: "7-8"
   phrase: "Evaluates the method, identifies limitations, and connects findings to broader scientific principles"
-exit_ticket:
-- "A wheel has diameter 50 cm. What is its circumference?"
-- "Why did every group get a slightly different value for pi?"
-- "Rate your confidence: 1 (not sure) to 5 (totally got it)."
-quick_check:
-- type: recall
-  q: "What is the relationship between circumference and diameter?"
-  a: "C = πd — the circumference is always pi times the diameter"
-- type: apply
-  q: "A circular table has circumference 314 cm. What is its diameter?"
-  a: "d = C ÷ π = 314 ÷ 3.14 = 100 cm"
-- type: extend
-  q: "If you double the diameter, what happens to the circumference? Why?"
-  a: "The circumference also doubles because C = πd is a direct proportion"
 differentiated:
   approaching: "Follow the guided procedure step by step. Focus on making careful observations and recording data accurately."
   meeting: "Complete the investigation independently. Explain the patterns you find using evidence and scientific reasoning."

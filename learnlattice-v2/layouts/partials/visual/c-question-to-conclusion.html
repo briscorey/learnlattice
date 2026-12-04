@@ -1,7 +1,7 @@
 {{- /* From question to conclusion: one investigation walked through, Criteria B and C. Params: dict "id" */ -}}
 <figure class="lv lv--pipe" data-ll="pipeline" style="--acc: var(--chlorophyll)" aria-labelledby="qc-{{ .id }}">
   <div class="lv-head"><p class="lv-kind">From question to conclusion</p><span class="ll-crit ll-crit--b">Criterion B</span><span class="ll-crit ll-crit--c">Criterion C</span>
-    <h3 id="qc-{{ .id }}">Does warmer water dissolve sugar faster?</h3></div>
+    <h3 id="qc-{{ .id }}">Does warmer water dissolve sugar faster?</h3>{{ with .transfer }}<p class="lv-transfer">A worked example from a different investigation. The same steps (question, variables, method, data, conclusion) apply to {{ . }}.</p>{{ end }}</div>
   <div class="lv-predict" data-predict>
     <p class="lv-predict-q"><b>Predict first:</b> in a fair test, which one thing do you change on purpose?</p>
     <div class="lv-choices"><button type="button" class="ll-btn" data-choice="temp">Water temperature</button><button type="button" class="ll-btn" data-choice="time">Time to dissolve</button><button type="button" class="ll-btn" data-choice="vol">Volume of water</button><button type="button" class="lv-skip" data-skip>skip</button></div>

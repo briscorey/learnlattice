@@ -23,3 +23,4 @@
 /wp-login.php /404.html 404
 /wp-content/* /404.html 404
 /xmlrpc.php /404.html 404
+/interactives/assessment-builder.html /assessment/builder/ 301

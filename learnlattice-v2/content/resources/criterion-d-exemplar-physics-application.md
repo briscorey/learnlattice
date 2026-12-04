@@ -104,7 +104,7 @@ parent_summary: 'Your child is working on "What Does Level 7 Look Like? Physics 
 
 ## The Task
 
-This exemplar presents three student responses to the same Criterion D investigation, annotated at levels 3-4, 5-6, and 7-8.
+This exemplar presents three student responses to the same Criterion D investigation. Read each one and decide what level you would give it before your teacher reveals the levels.
 
 ## Student Response A. Level 3-4
 Identifies basic features but cannot explain why. No subject-specific reasoning beyond surface observations.

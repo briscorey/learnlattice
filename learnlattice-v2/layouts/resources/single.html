@@ -161,7 +161,7 @@
             {{ if and $set (or (findRE `(?i)level 7|criterion [a-d] assessment` .Title 1) (in $tagsA "Exemplars") (in $tagsA "Annotated Student Work")) }}
               {{ partial "visual/c-three-answers.html" (dict "set" $set "id" "auto-ta") }}
             {{ else if and (not $isMathsA) (or (in $tagsA "Criterion B") (in $tagsA "Criterion C")) }}
-              {{ partial "visual/c-question-to-conclusion.html" (dict "id" "auto-qc") }}
+              {{ partial "visual/c-question-to-conclusion.html" (dict "id" "auto-qc" "transfer" "this lesson") }}
             {{ end }}
           {{ end }}
           {{ partial "visual/myth-flip.html" . }}
@@ -404,7 +404,7 @@
   </div>
   <div class="cm-hint">← → arrow keys · Space to advance · T for timer · V to toggle view · Esc to exit</div>
 </div>
-<script src="/js/classroom-mode.js?v=20260318" defer></script>
+<script src="/js/classroom-mode.js?v=20261204t03" defer></script>
 <script>(function(){function s(t,p){var T=document.getElementById(t),P=document.getElementById(p);if(!T||!P)return;T.addEventListener('click',function(e){var b=e.target.closest('button[data-tk],button[data-st]');if(!b)return;var k=b.dataset.tk||b.dataset.st;T.querySelectorAll('button').forEach(function(x){x.classList.remove('active')});P.querySelectorAll('[data-tk],[data-st]').forEach(function(x){x.classList.remove('active')});b.classList.add('active');var panel=P.querySelector('[data-tk="'+k+'"],[data-st="'+k+'"]');if(panel)panel.classList.add('active')})}s('toolkitTabs','toolkitPanels');s('studentTabs','studentPanels')})()</script>
 <script>
 (function(){

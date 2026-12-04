@@ -47,17 +47,17 @@
     <h1>{{ $gradeTitle }}</h1>
     <p class="gl-hero-stat"><strong>{{ $totalCount }}</strong> resources across <strong>{{ len $activeSubjects }}</strong> subjects</p>
 
-    <nav class="gl-pills" aria-label="Jump to subject">
+    <div class="gl-pills" role="navigation" aria-label="Jump to subject">
       {{ range $activeSubjects }}
         {{ $subj := . }}
         {{ $count := len (where $allResources "Params.subjects" "intersect" (slice $subj)) }}
         <a href="#{{ $subj | urlize }}" class="gl-pill">
-          <span class="gl-pill-icon">{{ index $subjectIcons $subj }}</span>
+          <span class="gl-pill-icon">{{ partial "icon.html" (index $subjectIcons $subj) }}</span>
           {{ $subj }}
           <span class="gl-pill-count">{{ $count }}</span>
         </a>
       {{ end }}
-    </nav>
+    </div>
   </div>
 </section>
 
@@ -69,7 +69,7 @@
       {{ $tc := len (where $allResources "Params.resource_types" "intersect" (slice $t)) }}
       {{ if gt $tc 0 }}
       <span class="gl-type-chip">
-        {{ index $typeIcons $t }} <strong>{{ $tc }}</strong> {{ index $typeLabels $t }}
+        {{ partial "icon.html" (index $typeIcons $t) }} <strong>{{ $tc }}</strong> {{ index $typeLabels $t }}
       </span>
       {{ end }}
     {{ end }}
@@ -84,7 +84,7 @@
 
 <section class="gl-subject" id="{{ $subj | urlize }}">
   <div class="gl-subject-header">
-    <div class="gl-subject-icon">{{ index $subjectIcons $subj }}</div>
+    <div class="gl-subject-icon">{{ partial "icon.html" (index $subjectIcons $subj) }}</div>
     <div class="gl-subject-info">
       <h2>{{ $subj }}</h2>
       <p>{{ index $subjectDescriptions $subj }} · {{ $count }} resource{{ if gt $count 1 }}s{{ end }}</p>
@@ -125,7 +125,7 @@
     {{ if gt (len $displayResources) 0 }}
     <div class="gl-type-group">
       <div class="gl-type-label">
-        <span class="gl-type-label-icon">{{ index $typeIcons $typeName }}</span>
+        <span class="gl-type-label-icon">{{ partial "icon.html" (index $typeIcons $typeName) }}</span>
         {{ index $typeLabels $typeName }}
         <span class="gl-type-label-count">{{ len $displayResources }}</span>
       </div>
