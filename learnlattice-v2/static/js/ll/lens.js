@@ -2,6 +2,7 @@
 (function () {
   function rnd(a, b) { return a + Math.random() * (b - a); }
   LL.mods.lens = function (el) {
+    el.setAttribute('data-ink', 'off'); /* particles are moved by attribute every frame, so keep crisp lines here */
     var svg = el.querySelector('[data-lens]'), heat = el.querySelector('[data-heat]'), heatRow = el.querySelector('[data-heat-row]');
     var blue = LL.css(el, '--copper', '#1F6FB2'), salt = LL.css(el, '--iodine', '#A0550C'), pink = LL.css(el, '--phenol', '#C0186A'), green = LL.css(el, '--chlorophyll', '#2E7A4C');
     var NS = 'http://www.w3.org/2000/svg', uid = 'lens' + Math.random().toString(36).slice(2, 7);

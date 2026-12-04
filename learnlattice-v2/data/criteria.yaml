@@ -1,4 +1,4 @@
-# MYP Assessment Criteria — Student-Friendly Descriptors
+# MYP Assessment Criteria: Student-Friendly Descriptors
 # Used by the Criterion Self-Assessment Explorer
 # Each criterion has 4 bands with student-friendly language + "look-fors"
 
@@ -44,7 +44,7 @@ math:
           - "Selects the most efficient strategy for the problem"
           - "Precise, consistent mathematical notation throughout"
           - "Solves unfamiliar and challenging problems with sophistication"
-        example: "A student solves a multi-step problem involving area, percentages, and algebra — choosing to use simultaneous equations as the most efficient approach."
+        example: "A student solves a multi-step problem involving area, percentages, and algebra: choosing to use simultaneous equations as the most efficient approach."
   
   - criterion: "B"
     name: "Investigating Patterns"
@@ -83,7 +83,7 @@ math:
         example: "A student creates a well-organised table, finds the rule 3n+1, verifies for n=10 and n=100, and sketches a diagram showing why each new case adds 3."
       - level: "7–8"
         label: "Excellent"
-        student_friendly: "I can prove why the pattern works using algebra or geometry — not just that it works, but WHY it works for every case."
+        student_friendly: "I can prove why the pattern works using algebra or geometry, not just that it works, but WHY it works for every case."
         look_fors:
           - "Uses sophisticated techniques (e.g., algebraic proof, geometric reasoning)"
           - "Provides a complete justification, not just verification"
@@ -132,9 +132,9 @@ math:
         look_fors:
           - "Exceptional clarity and organisation"
           - "Precise mathematical language used consistently"
-          - "Seamless movement between multiple representations"
+          - "Moves easily between tables, graphs and equations"
           - "Coherent narrative that leads the reader through the reasoning"
-        example: "A student's investigation reads like a published article — clear introduction, systematic working, accurate graphs with analysis, and a conclusion that connects back to the original question."
+        example: "A student's investigation reads like a published article: clear introduction, systematic working, accurate graphs with analysis, and a conclusion that connects back to the original question."
   
   - criterion: "D"
     name: "Applying Mathematics in Real-Life Contexts"
@@ -360,7 +360,7 @@ science:
           - "Discusses implications from multiple perspectives"
           - "Uses scientific language effectively throughout"
           - "Sources are relevant and properly documented"
-        example: "A student discusses genetic modification of crops — explaining the science, presenting arguments from farmers, environmentalists, and consumers, and citing published sources."
+        example: "A student discusses genetic modification of crops: explaining the science, presenting arguments from farmers, environmentalists, and consumers, and citing published sources."
       - level: "7–8"
         label: "Excellent"
         student_friendly: "I evaluate real-world science issues critically, consider ethical and social perspectives, use evidence from reliable sources, and reach a well-justified conclusion."
@@ -369,4 +369,4 @@ science:
           - "Evaluates implications considering ethics, economics, environment"
           - "Sophisticated use of scientific language"
           - "Well-documented sources with critical evaluation of reliability"
-        example: "A student evaluates the use of CRISPR gene editing — explaining the technology, analysing ethical debates, comparing regulatory approaches in different countries, and forming a justified personal position."
+        example: "A student evaluates the use of CRISPR gene editing: explaining the technology, analysing ethical debates, comparing regulatory approaches in different countries, and forming a justified personal position."

@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var V = '20261204b';
+  var V = '20261204c';
   window.LL = window.LL || { reducedMotion: RM, mods: {} };
 
   /* ── Flip cards (misconceptions) ── */
@@ -179,15 +179,22 @@
   /* ── Lazy modules ── */
   var lazy = { pattern: 1, varlab: 1, graph: 1, particles: 1, process: 1, converter: 1, library: 1, answers: 1, pipeline: 1, storygraph: 1, datadrop: 1, lens: 1, barmodel: 1, numberline: 1, energy: 1, forces: 1, scaling: 1, geometry: 1, zoom: 1, sky: 1, algebra: 1, chance: 1, foodweb: 1, growth: 1, earth: 1, circuit: 1, puzzlemap: 1, josephus: 1, lockers: 1, squares: 1, bridges: 1, root2: 1, density: 1, waves: 1, rays: 1, inherit: 1, bloodflow: 1, lightyear: 1, similar: 1, circle: 1, transform: 1, righttri: 1, estimate: 1, golden: 1 };
 
+  /* the pen (Rough.js) loads once, alongside the first animation; if it fails, drawings stay crisp */
+  var penP = null;
+  function penLoad() {
+    if (window.rough || LL.reducedData) return Promise.resolve();
+    return penP || (penP = new Promise(function (res) { var s = document.createElement('script'); s.src = '/js/ll/rough.js?v=' + V; s.onload = res; s.onerror = res; document.head.appendChild(s); }));
+  }
+
   function boot(el) {
     if (el._llBooted) return; el._llBooted = true;
     var t = el.getAttribute('data-ll');
     try {
       if (inline[t]) return inline[t](el);
       if (lazy[t]) {
-        var load = LL.mods[t] ? Promise.resolve() : new Promise(function (res, rej) {
+        var load = Promise.all([LL.mods[t] ? Promise.resolve() : new Promise(function (res, rej) {
           var s = document.createElement('script'); s.src = '/js/ll/' + t + '.js?v=' + V; s.onload = res; s.onerror = rej; document.head.appendChild(s);
-        });
+        }), penLoad()]);
         load.then(function () { if (LL.mods[t]) LL.mods[t](el); }).catch(function () { el.classList.add('ll-failed'); });
       }
     } catch (err) { if (window.console) console.warn('[LL]', t, err); }
@@ -205,13 +212,54 @@
       if (t === 'path' || t === 'story' || t === 'weekly') boot(el); else io.observe(el);
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  /* static ink drawings draw themselves on when they scroll into view, not on page load */
+  function inkOn() {
+    var ills = [].slice.call(document.querySelectorAll('.ink-illo'));
+    if (!ills.length || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-inview'); io.unobserve(e.target); } }); }, { threshold: .25 });
+    ills.forEach(function (s) { var r = s.getBoundingClientRect(); s.classList.add('ink-wait'); if (r.top < innerHeight * .9 && r.bottom > 0) s.classList.add('is-inview'); else io.observe(s); });
+  }
+  function startAll() { start(); inkOn(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startAll); else startAll();
 
   /* Shared helpers for modules */
+  /* Pen style (Dec 2026): every stroked line, curve and outline in the animations is redrawn by Rough.js as
+     two slightly wandering ink strokes, so the drawings look made with a pen, not a ruler. The fill stays
+     clean underneath, like a colour wash under an ink line. Opt out with data-ink="off" on a container or
+     data-crisp on a shape; hairlines thinner than 1.2 (grids, ticks) stay crisp on purpose. */
+  var NS = 'http://www.w3.org/2000/svg', PEN = { line: 1, polyline: 1, polygon: 1, path: 1, rect: 1, circle: 1, ellipse: 1 }, penGen = null;
+  var COPY = ['stroke', 'stroke-dasharray', 'stroke-dashoffset', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'stroke-opacity', 'transform', 'style'];
+  function num(v) { return parseFloat(v) || 0; }
+  function pts(s) { return String(s).trim().split(/[\s,]+/).map(Number); }
+  function inkify(n, tag, a, parent) {
+    var stroke = a.stroke; if (!stroke || stroke === 'none' || stroke === 'transparent') return;
+    var sw = a['stroke-width'] == null ? 1 : num(a['stroke-width']); if (sw < 1.2 || a['data-crisp'] != null) return;
+    var host = parent.closest && parent.closest('[data-ink], [data-ll]'); if (!host || host.getAttribute('data-ink') === 'off') return;
+    penGen = penGen || window.rough.generator();
+    var o = { roughness: sw > 3 ? .45 : .75, bowing: .7, strokeWidth: Math.max(1, sw * .78), seed: 7, preserveVertices: true, disableMultiStroke: sw > 4.5 }, dr = null;
+    try {
+      if (tag === 'line') dr = penGen.line(num(a.x1), num(a.y1), num(a.x2), num(a.y2), o);
+      else if (tag === 'circle') dr = penGen.ellipse(num(a.cx), num(a.cy), 2 * num(a.r), 2 * num(a.r), o);
+      else if (tag === 'ellipse') dr = penGen.ellipse(num(a.cx), num(a.cy), 2 * num(a.rx), 2 * num(a.ry), o);
+      else if (tag === 'rect') { var x = num(a.x), y = num(a.y), w = num(a.width), h = num(a.height), r = Math.min(num(a.rx), w / 2, h / 2);
+        if (w <= 0 || h <= 0) return;
+        dr = r > 1.5 ? penGen.path('M' + (x + r) + ' ' + y + 'H' + (x + w - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + w) + ' ' + (y + r) + 'V' + (y + h - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + w - r) + ' ' + (y + h) + 'H' + (x + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + x + ' ' + (y + h - r) + 'V' + (y + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + r) + ' ' + y + 'Z', o) : penGen.rectangle(x, y, w, h, o); }
+      else if (tag === 'polyline' || tag === 'polygon') { var p = pts(a.points); if (p.length < 4) return; var d = 'M' + p[0] + ' ' + p[1]; for (var i = 2; i + 1 < p.length; i += 2) d += 'L' + p[i] + ' ' + p[i + 1]; dr = penGen.path(d + (tag === 'polygon' ? 'Z' : ''), o); }
+      else if (tag === 'path' && a.d) dr = penGen.path(String(a.d), o);
+    } catch (e) { return; }
+    if (!dr) return;
+    var g = document.createElementNS(NS, 'g');
+    COPY.forEach(function (k) { if (a[k] != null) g.setAttribute(k, a[k]); });
+    g.setAttribute('fill', 'none'); g.setAttribute('stroke-width', o.strokeWidth); g.setAttribute('class', 'll-ink');
+    penGen.toPaths(dr).forEach(function (q) { var e = document.createElementNS(NS, 'path'); e.setAttribute('d', q.d); g.appendChild(e); });
+    n.setAttribute('stroke', 'none');
+    parent.insertBefore(g, n.nextSibling);
+  }
   LL.svg = function (tag, attrs, parent) {
-    var n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    var n = document.createElementNS(NS, tag);
     for (var k in attrs) n.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(n); return n;
+    if (parent) { parent.appendChild(n); if (PEN[tag] && window.rough && LL.pen !== false) inkify(n, tag, attrs || {}, parent); }
+    return n;
   };
   LL.css = function (el, name, fb) { var v = getComputedStyle(el).getPropertyValue(name).trim(); return v || fb; };
   LL.fit = function (pts) { /* least squares y = m x + c */
@@ -345,5 +393,14 @@
     return function () { stop = true; cancelAnimationFrame(raf); };
   };
   LL.ink = function (svg) { return LL.svg('g', { fill: 'none', stroke: 'currentColor', 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg); };
-  LL.text = function (parent, x, y, s, attrs) { var t = LL.svg('text', Object.assign({ x: x, y: y }, attrs || {}), parent); t.textContent = s; return t; };
+  /* hand lettering: big bold labels (the ones that carry the message) use the handwriting font, a little larger
+     because handwriting runs small; small labels stay in Atkinson Hyperlegible for easy reading */
+  LL.text = function (parent, x, y, s, attrs) {
+    attrs = Object.assign({ x: x, y: y }, attrs || {});
+    var fs = +attrs['font-size'] || 0;
+    if (LL.pen !== false && fs >= 15 && String(attrs['font-weight']) === '700' && !attrs['font-family'] && !attrs.style) {
+      attrs.style = "font-family: var(--hand, 'Caveat'), cursive; font-size: " + Math.round(fs * 1.32) + 'px; font-weight: 700';
+    }
+    var t = LL.svg('text', attrs, parent); t.textContent = s; return t;
+  };
 })();

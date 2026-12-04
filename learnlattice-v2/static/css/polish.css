@@ -1,0 +1,72 @@
+/* Polish pass (Dec 2026): remove the last "template" tells found by the site audit.
+   Loaded last, so it wins over main.css, refresh.css, soi.css and notebook*.css.
+   1. Pills become notebook tags: small radius, ink outline, a touch of tilt.
+   2. Soft blurred drop shadows become flat ink offsets (paper objects like sticky notes keep theirs).
+   3. Decorative gradients become flat tints.
+   4. Rows of identical cards get small, varied tilts and lab-colour offsets, like cards laid on a desk.
+   5. Ink icons sized for the places that used to hold emoji. */
+
+/* 1 ── Tags, not pills */
+.chip, .ex-grade, .search-chip, .exf-chip, .flip-tag, .rcp, .qtype, .bl-kicker-label, .soi-quick-tag, .ll-update-badge, .chk-bar,
+.sd-tool-badge, .sd-help-pill, .vocab-topic-btn, .resource-list-label, .resource-list-type, .topic-pill, .filter-pill, .sr-tag,
+.gl-pill, .hp-stuck-pill, .cb-pill, .ll-share a, .btn-primary, .btn-secondary, .soi-toc a {
+  border-radius: 3px 5px 4px 6px / 5px 3px 6px 4px !important;
+}
+.chip, .ex-grade, .flip-tag, .qtype, .soi-quick-tag, .sd-tool-badge, .resource-list-label, .resource-list-type, .sr-tag {
+  border: 1.2px solid color-mix(in srgb, currentColor 45%, transparent) !important; box-shadow: none !important;
+}
+.chip:nth-child(3n+1), .flip-tag, .ex-grade:nth-child(2n) { transform: rotate(-.6deg); }
+.chip:nth-child(3n+2) { transform: rotate(.5deg); }
+.ll-share a { box-shadow: 2px 2px 0 color-mix(in srgb, var(--ink-pen) 22%, transparent) !important; }
+
+/* 2 ── Flat ink offsets instead of soft glows */
+.rs-student-tools, .stuck-fab, .resource-content blockquote, .blog-single-body blockquote, blockquote.micro-reveal, .cmap-container,
+.ll-story-step, .gcard-screenshot, .rev-start, .soi-num, .f-chip, .anat, .rung, .soi-quick {
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink-pen) 18%, transparent) !important;
+}
+.ll-story-step.is-active { box-shadow: 4px 4px 0 var(--acc, var(--copper)) !important; }
+.stuck-fab { box-shadow: 3px 3px 0 var(--ink-pen) !important; border: 1.5px solid var(--ink-pen) !important; }
+
+/* 3 ── Flat tints instead of gradients */
+.explore-game-label { background: var(--ink-pen) !important; color: var(--paper) !important; }
+.resource-card::after { background: none !important; }
+.soi-hero::before { background: color-mix(in srgb, var(--copper) 8%, transparent) !important; }
+.tn-header { background: color-mix(in srgb, var(--copper) 7%, var(--surface-card)) !important; }
+.tn-warmup { background: color-mix(in srgb, var(--iodine) 6%, var(--surface-card)) !important; }
+.stats::before, .stat-num { background: none !important; }
+.stat-num { -webkit-text-fill-color: currentColor !important; }
+
+/* 4 ── Cards laid on a desk, not stamped from one mould */
+:is(.eal-tool-grid, .explore-grades-grid, .ll-cards, .concept-cards, .subj-grid, .taxonomy-grid, .related-grid, .tn-checks, .tn-diff-grid, .anat-notes, .qcols, .enh) > * {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+:is(.eal-tool-grid, .explore-grades-grid, .ll-cards, .concept-cards, .subj-grid, .taxonomy-grid, .related-grid, .anat-notes, .qcols, .enh) > :nth-child(4n+1) { transform: rotate(-.55deg); box-shadow: 3px 3px 0 var(--copper) !important; }
+:is(.eal-tool-grid, .explore-grades-grid, .ll-cards, .concept-cards, .subj-grid, .taxonomy-grid, .related-grid, .anat-notes, .qcols, .enh) > :nth-child(4n+2) { transform: rotate(.4deg) translateY(3px); box-shadow: 3px 3px 0 var(--chlorophyll) !important; }
+:is(.eal-tool-grid, .explore-grades-grid, .ll-cards, .concept-cards, .subj-grid, .taxonomy-grid, .related-grid, .anat-notes, .qcols, .enh) > :nth-child(4n+3) { transform: rotate(-.2deg) translateY(-2px); box-shadow: 3px 3px 0 var(--iodine) !important; }
+:is(.eal-tool-grid, .explore-grades-grid, .ll-cards, .concept-cards, .subj-grid, .taxonomy-grid, .related-grid, .anat-notes, .qcols, .enh) > :nth-child(4n) { transform: rotate(.6deg) translateY(1px); box-shadow: 3px 3px 0 var(--phenol) !important; }
+:is(.eal-tool-grid, .explore-grades-grid, .ll-cards, .concept-cards, .subj-grid, .taxonomy-grid, .related-grid, .anat-notes, .qcols, .enh) > :is(a, div, article):hover { transform: rotate(0) translateY(-2px); }
+.tn-checks > :nth-child(2n), .tn-diff-grid > :nth-child(2n) { transform: rotate(.3deg); }
+.tn-checks > :nth-child(2n+1), .tn-diff-grid > :nth-child(2n+1) { transform: rotate(-.3deg); }
+:is(.taxonomy-card, .subj-card, .concept-card, .eal-tool-card, .explore-grade-card, .related-card) { border-radius: 4px !important; border: 1.5px solid var(--ink-pen) !important; }
+
+/* 5 ── Ink icons where emoji used to be */
+:is(.eal-tool-icon, .concept-card-icon, .seq-pathway-icon, .explore-surprise-icon, .gcard-icon, .concept-hero-icon) .ink-icon { width: 44px; height: 44px; --icon-accent: var(--phenol); }
+:is(.vocab-filter, .ll-card h3, .rev-label, .student-pill, button) > .ink-icon { width: 1.25em; height: 1.25em; margin-right: .15em; }
+.vocab-visual .ink-icon, .vocab-ink { width: 40px; height: 40px; --icon-accent: var(--phenol); }
+.vflash-visual .ink-icon { width: 72px; height: 72px; }
+.myth-flip .ink-icon, .flip-tag .ink-icon { width: 1.15em; height: 1.15em; margin-right: .2em; vertical-align: -.2em; }
+.lvl-dot { display: inline-block; width: .8em; height: .8em; border: 1.6px solid var(--ink-pen); border-radius: 50% 45% 55% 48%; vertical-align: -.05em; margin-right: .2em; }
+.lvl-dot--a { background: var(--chlorophyll); } .lvl-dot--m { background: var(--highlighter); } .lvl-dot--e { background: var(--phenol); }
+
+/* the pen style in the animations: keep ink crisp at the joins */
+.ll-ink { stroke-linecap: round; stroke-linejoin: round; }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.eal-tool-grid, .explore-grades-grid, .ll-cards, .concept-cards, .subj-grid, .taxonomy-grid, .related-grid, .anat-notes, .qcols, .enh) > * { transition: none; }
+}
+@media print { :is(.eal-tool-grid, .explore-grades-grid, .ll-cards, .concept-cards, .subj-grid, .taxonomy-grid, .related-grid) > * { transform: none !important; } }
+
+/* explainer animation under a game */
+.game-visual { max-width: 980px; margin: 36px auto 48px; padding: 0 20px; }
+.game-visual-lead { margin: 0 0 10px; font: 600 26px/1.1 var(--hand, 'Caveat', cursive); color: var(--ink-pen); }
+.game-info-toggle .ink-icon { width: 22px; height: 22px; }

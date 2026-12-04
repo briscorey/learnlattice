@@ -32,7 +32,7 @@
         <div class="sd-tools">
           <a href="/students/command-terms/" class="sd-tool sd-tool--lg sd-tool--teal">
             <span class="sd-tool-badge">NEW</span>
-            <span class="sd-tool-icon">🎯</span>
+            <span class="sd-tool-icon">{{ partial "icon.html" "🎯" }}</span>
             <div class="sd-tool-body">
               <strong>Command Term Trainer</strong>
               <span>Master the 40 words in every MYP assessment. Browse, test, match.</span>
@@ -40,7 +40,7 @@
           </a>
           <a href="/students/criteria/" class="sd-tool sd-tool--lg sd-tool--blue">
             <span class="sd-tool-badge">NEW</span>
-            <span class="sd-tool-icon">📋</span>
+            <span class="sd-tool-icon">{{ partial "icon.html" "📋" }}</span>
             <div class="sd-tool-body">
               <strong>Criterion Self-Assessment</strong>
               <span>What does a 6 actually look like? Read, compare, rate your work.</span>
@@ -48,35 +48,35 @@
           </a>
           <a href="/students/vocabulary/" class="sd-tool sd-tool--lg sd-tool--violet">
             <span class="sd-tool-badge">NEW</span>
-            <span class="sd-tool-icon">📖</span>
+            <span class="sd-tool-icon">{{ partial "icon.html" "📖" }}</span>
             <div class="sd-tool-body">
               <strong>Vocabulary Practice</strong>
               <span>102 terms with spaced repetition. Wrong answers come back sooner.</span>
             </div>
           </a>
           <a href="/students/quick-check/" class="sd-tool">
-            <span class="sd-tool-icon">⚡</span>
+            <span class="sd-tool-icon">{{ partial "icon.html" "⚡" }}</span>
             <div class="sd-tool-body">
               <strong>Quick Check</strong>
               <span>5 questions, 2 minutes.</span>
             </div>
           </a>
           <a href="/students/checklist/" class="sd-tool">
-            <span class="sd-tool-icon">✅</span>
+            <span class="sd-tool-icon">{{ partial "icon.html" "✅" }}</span>
             <div class="sd-tool-body">
               <strong>Investigation Checklist</strong>
               <span>Am I done? Check before you submit.</span>
             </div>
           </a>
           <a href="/students/formulas/" class="sd-tool">
-            <span class="sd-tool-icon">📐</span>
+            <span class="sd-tool-icon">{{ partial "icon.html" "📐" }}</span>
             <div class="sd-tool-body">
               <strong>Formula Sheets</strong>
               <span>Every formula. Print or bookmark.</span>
             </div>
           </a>
           <a href="/students/simple-explainers/" class="sd-tool">
-            <span class="sd-tool-icon">💡</span>
+            <span class="sd-tool-icon">{{ partial "icon.html" "💡" }}</span>
             <div class="sd-tool-body">
               <strong>Simple Explainers</strong>
               <span>Every topic in plain language.</span>
@@ -84,7 +84,7 @@
           </a>
           <a href="/students/atl/" class="sd-tool sd-tool--lg" style="border-left-color:#D0457F">
             <span class="sd-tool-badge">NEW</span>
-            <span class="sd-tool-icon">🪞</span>
+            <span class="sd-tool-icon">{{ partial "icon.html" "🪞" }}</span>
             <div class="sd-tool-body">
               <strong>ATL Self-Reflection</strong>
               <span>Rate your learning skills. See your radar chart profile.</span>
@@ -92,7 +92,7 @@
           </a>
           <a href="/students/plan/" class="sd-tool sd-tool--lg" style="border-left-color:#A0550C">
             <span class="sd-tool-badge">NEW</span>
-            <span class="sd-tool-icon">📅</span>
+            <span class="sd-tool-icon">{{ partial "icon.html" "📅" }}</span>
             <div class="sd-tool-body">
               <strong>Study Planner</strong>
               <span>Add assessments. Get a spaced revision schedule.</span>
@@ -100,7 +100,7 @@
           </a>
           <a href="/students/connections/" class="sd-tool sd-tool--lg" style="border-left-color:#3D86C6">
             <span class="sd-tool-badge">NEW</span>
-            <span class="sd-tool-icon">🧠</span>
+            <span class="sd-tool-icon">{{ partial "icon.html" "🧠" }}</span>
             <div class="sd-tool-body">
               <strong>Concept Map</strong>
               <span>See how every topic connects across subjects.</span>
@@ -129,7 +129,7 @@
           }}
           {{ range $topics }}
           <a href="{{ .url }}" class="sd-help-pill">
-            <span>{{ .icon }}</span> {{ .label }}
+            <span>{{ partial "icon.html" .icon }}</span> {{ .label }}
           </a>
           {{ end }}
           <a href="/students/help/" class="sd-help-pill sd-help-pill--all">All 24 topics →</a>
@@ -146,7 +146,7 @@
         <div class="sd-paths">
           <a href="/students/help/" class="sd-path" style="--path-color:#1F6FB2">
             <div class="sd-path-head">
-              <span class="sd-path-emoji">📚</span>
+              <span class="sd-path-emoji">{{ partial "icon.html" "📚" }}</span>
               <strong>Learn</strong>
             </div>
             <span class="sd-path-desc">Visual explainers for when concepts don't click yet.</span>
@@ -154,7 +154,7 @@
           </a>
           <a href="/students/practise/" class="sd-path" style="--path-color:#1F6FB2">
             <div class="sd-path-head">
-              <span class="sd-path-emoji">✏️</span>
+              <span class="sd-path-emoji">{{ partial "icon.html" "✏️" }}</span>
               <strong>Practise</strong>
             </div>
             <span class="sd-path-desc">Step-by-step worked examples at your own pace.</span>
@@ -162,7 +162,7 @@
           </a>
           <a href="/games/" class="sd-path" style="--path-color:#C0186A">
             <div class="sd-path-head">
-              <span class="sd-path-emoji">🎮</span>
+              <span class="sd-path-emoji">{{ partial "icon.html" "🎮" }}</span>
               <strong>Play</strong>
             </div>
             <span class="sd-path-desc">The maths and science IS the game. No pressure.</span>
@@ -170,7 +170,7 @@
           </a>
           <a href="/vocabulary/" class="sd-path" style="--path-color:#A0550C">
             <div class="sd-path-head">
-              <span class="sd-path-emoji">🔤</span>
+              <span class="sd-path-emoji">{{ partial "icon.html" "🔤" }}</span>
               <strong>Vocabulary</strong>
             </div>
             <span class="sd-path-desc">102 key terms with visual definitions and examples.</span>
@@ -186,7 +186,7 @@
           </a>
           <a href="/students/exam-revision/" class="sd-path" style="--path-color:#C0186A">
             <div class="sd-path-head">
-              <span class="sd-path-emoji">📝</span>
+              <span class="sd-path-emoji">{{ partial "icon.html" "📝" }}</span>
               <strong>Exam Revision</strong>
             </div>
             <span class="sd-path-desc">Full unit reviews with scaffolded stages before your assessment.</span>

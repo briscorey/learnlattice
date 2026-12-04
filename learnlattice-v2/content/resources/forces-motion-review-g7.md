@@ -36,15 +36,15 @@ revision: true
 
 ### The 5 Stages
 
-**💪 Stage 1. Types of Forces**. Identify and classify forces as contact or non-contact, balanced or unbalanced. Real-world examples and common misconceptions.
+**Stage 1. Types of Forces**. Identify and classify forces as contact or non-contact, balanced or unbalanced. Real-world examples and common misconceptions.
 
-**➡️ Stage 2. Net Force & Motion**. Calculate net force from same-direction and opposite-direction forces. Predict motion from net force. Terminal velocity.
+**Stage 2. Net Force & Motion**. Calculate net force from same-direction and opposite-direction forces. Predict motion from net force. Terminal velocity.
 
-**🚀 Stage 3. Newton's Laws of Motion**. State and apply all three laws. F = ma calculations. Inertia and action-reaction pairs in everyday situations.
+**Stage 3. Newton's Laws of Motion**. State and apply all three laws. F = ma calculations. Inertia and action-reaction pairs in everyday situations.
 
-**⚖️ Stage 4. Mass, Weight & Gravity**. Distinguish mass from weight. Calculate weight using W = mg. Gravity on Earth vs Moon. Free fall and weightlessness.
+**Stage 4. Mass, Weight & Gravity**. Distinguish mass from weight. Calculate weight using W = mg. Gravity on Earth vs Moon. Free fall and weightlessness.
 
-**⚙️ Stage 5. Simple Machines**. Levers (Class 1, 2, 3), gears (direction and ratio), inclined planes, and the force-distance trade-off.
+**Stage 5. Simple Machines**. Levers (Class 1, 2, 3), gears (direction and ratio), inclined planes, and the force-distance trade-off.
 
 ### Question Types
 

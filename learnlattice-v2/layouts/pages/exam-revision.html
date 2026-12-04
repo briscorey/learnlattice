@@ -53,7 +53,7 @@
 
     {{ if eq (len $revisions) 0 }}
     <div class="er-empty">
-      <span class="er-empty-icon">📝</span>
+      <span class="er-empty-icon">{{ partial "icon.html" "📝" }}</span>
       <h2>Reviews coming soon</h2>
       <p>Unit review activities are being added. Check back before your next assessment.</p>
     </div>
@@ -120,21 +120,21 @@
   <section class="er-info">
     <div class="er-info-inner">
       <div class="er-info-card">
-        <span class="er-info-icon">🎯</span>
+        <span class="er-info-icon">{{ partial "icon.html" "🎯" }}</span>
         <div>
           <h3>Scaffolded stages</h3>
-          <p>Each review builds from recall through application to synthesis. You cannot skip ahead — master each stage to unlock the next.</p>
+          <p>Each review builds from recall through application to synthesis. You cannot skip ahead: master each stage to unlock the next.</p>
         </div>
       </div>
       <div class="er-info-card">
-        <span class="er-info-icon">💡</span>
+        <span class="er-info-icon">{{ partial "icon.html" "💡" }}</span>
         <div>
           <h3>Learn from mistakes</h3>
           <p>Every wrong answer gives a targeted hint addressing the common misconception, then a full explanation. Revision is about learning, not just testing.</p>
         </div>
       </div>
       <div class="er-info-card">
-        <span class="er-info-icon">📊</span>
+        <span class="er-info-icon">{{ partial "icon.html" "📊" }}</span>
         <div>
           <h3>Track your progress</h3>
           <p>See your score per stage and overall. Identify which areas need more study before your assessment.</p>

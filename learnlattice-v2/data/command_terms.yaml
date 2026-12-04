@@ -1,4 +1,4 @@
-# MYP Command Terms — used across Mathematics and Sciences assessments
+# MYP Command Terms: used across Mathematics and Sciences assessments
 # Organised by cognitive level (1 = lower-order, 3 = higher-order)
 # Each term has: definition, math example, science example, difficulty tier
 
@@ -68,7 +68,7 @@
 - term: "Describe"
   level: 2
   tier: "Middle"
-  definition: "Give a detailed account of what something looks like, what happened, or how something works. Not why — just what."
+  definition: "Give a detailed account of what something looks like, what happened, or how something works. Not why: just what."
   math_example: "Describe the pattern in the sequence 2, 6, 18, 54."
   science_example: "Describe what happens to the temperature as the ice melts."
 
@@ -145,7 +145,7 @@
 - term: "Explain"
   level: 2
   tier: "Middle"
-  definition: "Give a detailed account including reasons or causes — tell WHY something happens, not just what happens."
+  definition: "Give a detailed account including reasons or causes: tell WHY something happens, not just what happens."
   math_example: "Explain why the sum of two odd numbers is always even."
   science_example: "Explain why the rate of photosynthesis increases as light intensity increases."
 
@@ -173,7 +173,7 @@
 - term: "Suggest"
   level: 2
   tier: "Middle"
-  definition: "Propose a possible answer, explanation, or improvement — there may be more than one correct response."
+  definition: "Propose a possible answer, explanation, or improvement: there may be more than one correct response."
   math_example: "Suggest a reason why the outlier might have occurred in the data set."
   science_example: "Suggest two improvements to make this experiment more reliable."
 
@@ -222,7 +222,7 @@
 - term: "Deduce"
   level: 3
   tier: "Higher"
-  definition: "Reach a conclusion by reasoning from given information — work out something that is not directly stated."
+  definition: "Reach a conclusion by reasoning from given information: work out something that is not directly stated."
   math_example: "Deduce the value of angle x using the properties of parallel lines."
   science_example: "Deduce which gas was produced based on the test results."
 
@@ -264,7 +264,7 @@
 - term: "Create"
   level: 3
   tier: "Higher"
-  definition: "Produce something new — a model, solution, investigation, or presentation."
+  definition: "Produce something new: a model, solution, investigation, or presentation."
   math_example: "Create a mathematical model to represent the relationship between time and distance."
   science_example: "Create a poster explaining how vaccines protect against disease."
 
@@ -272,5 +272,5 @@
   level: 3
   tier: "Higher"
   definition: "Examine and judge the strengths and weaknesses of something."
-  math_example: "Critique the graph produced by another group — is it accurate and clearly labelled?"
+  math_example: "Critique the graph produced by another group: is it accurate and clearly labelled?"
   science_example: "Critique the experimental design and suggest improvements to reduce error."

@@ -1,6 +1,7 @@
 ---
 title: "Transform!"
 layout: "game"
+visual: "c-move-the-shape"
 date: 2025-10-06
 description: "Identify, apply, and describe geometric transformations. Visual grid-based game covering translations, reflections, and rotations."
 hook: "Identify, apply, and describe geometric transformations"
@@ -33,7 +34,3 @@ A 4-stage geometry transformations game with interactive coordinate grids:
 2. **Translate**. Apply translation vectors to move points on a grid
 3. **Reflect**. Reflect points across the x-axis and y-axis
 4. **Describe**. Describe transformations using correct mathematical language, including combined transformations
-
-Before you play, watch one corner of a shape as it slides, flips, turns and grows:
-
-{{< move-the-shape >}}

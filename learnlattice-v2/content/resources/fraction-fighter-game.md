@@ -2,7 +2,7 @@
 title: "Fraction Fighter"
 layout: "game"
 date: 2026-03-02
-description: "See fractions, find equivalents, compare them, calculate with them, and use them in real life. A 5-stage visual journey through fractions."
+description: "See fractions, find equivalents, compare them, calculate with them, and use them in real life. Five stages, each with pictures."
 hook: "See fractions, find equivalents, compare them, calculate with them, and use them in real life"
 subjects:
   - "Mathematics"
@@ -21,7 +21,7 @@ tags:
   - "Number"
 game_url: "/games/fraction-fighter.html?embed=1"
 seo_title: "Fraction Fighter | Free MYP Maths Game | Grade 6-7"
-seo_description: "See fractions, find equivalents, compare them, calculate with them, and use them in real life. A 5-stage visual journey through fractions."
+seo_description: "See fractions, find equivalents, compare them, calculate with them, and use them in real life. Five stages, each with pictures."
 ---
 A 5-stage fraction mastery game with visual bar models:
 
