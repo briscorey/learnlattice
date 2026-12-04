@@ -52,66 +52,56 @@
 
     bench: function (g, s, p, c) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      // balance
-      S('rect', { x: 150, y: 318, width: 300, height: 44, rx: 8, fill: 'var(--lab-card)', stroke: 'var(--lab-line)', 'stroke-width': 2 }, g);
-      S('rect', { x: 180, y: 306, width: 240, height: 12, rx: 3, class: 'metal' }, g);
-      S('rect', { x: 320, y: 326, width: 118, height: 28, rx: 4, class: 'lcd' }, g);
-      S('text', { x: 432, y: 348, class: 'lcd-text', 'text-anchor': 'end', style: 'font-size:19px' }, g).textContent = reading(p.rx, p.box, s.x).toFixed(2) + ' g';
-      S('text', { x: 170, y: 345, class: 'label' }, g).textContent = 'Balance';
-      var cx = 300, run = s.t > 0;
+      var A = LLLab.art, cx = 300, pan = 306, run = s.t > 0, i;
+      A.bench(g);
+      A.balance(g, cx, 360, reading(p.rx, p.box, s.x).toFixed(2) + ' g', 300);
+      function bottle(liquidCol, liqTop, inside) {
+        var d = 'M' + (cx - 42) + ' ' + pan + 'V196q0-22 22-30v-24h40v24q22 8 22 30v' + (pan - 196) + 'z';
+        A.liquid(g, 'M' + (cx - 40) + ' ' + liqTop + 'H' + (cx + 40) + 'V' + (pan - 2) + 'H' + (cx - 40) + 'z', liquidCol, 0.8, cx, liqTop, 38);
+        if (inside) inside();
+        S('path', { d: d, fill: 'url(#ll-glass)', class: 'glass' }, g);
+        S('path', { d: 'M' + (cx - 32) + ' 200v96', stroke: '#fff', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-opacity': 0.7 }, g);
+        S('rect', { x: cx - 25, y: 128, width: 50, height: 16, rx: 4, fill: '#7E22CE' }, g);
+      }
       if (p.rx === 'fizz') {
-        var sealed = p.box === 'sealed';
-        if (sealed) {
-          S('path', { d: 'M' + (cx - 40) + ' 306V190q0-20 20-28v-22h40v22q20 8 20 28v116z', class: 'glass' }, g);
-          S('rect', { x: cx - 24, y: 128, width: 48, height: 14, rx: 3, fill: 'var(--lab-accent)' }, g);
-        } else {
-          S('path', { d: 'M' + (cx - 16) + ' 140v50l-60 104q-5 12 8 12h136q13 0 8-12l-60-104v-50', class: 'glass' }, g);
+        var sealed = p.box === 'sealed', nb = run ? 32 * Math.exp(-R.fizz.k * s.t) : 0;
+        var fizzIn = function () {
+          for (i = 0; i < 10 * (1 - s.x); i++) S('rect', { x: cx - 22 + (i * 13 % 44), y: pan - 10 - (i % 2) * 5, width: 7, height: 5, rx: 1, fill: '#fafafa', stroke: '#bbb', 'stroke-width': 0.6 }, g);
+          A.bubbles(g, { x0: cx - 34, x1: cx + 34, y0: pan - 10, y1: sealed ? 260 : 262, n: nb, t: c.t, seed: 5 });
+        };
+        if (sealed) bottle('#efe3bf', 258, fizzIn);
+        else {
+          A.flask(g, { x: cx, top: 150, bot: pan, neck: 16, neckH: 46, w: 70, level: 262, col: '#efe3bf', op: 0.8, inside: fizzIn });
+          if (run && s.x < 0.98) { A.bubbles(g, { x0: cx - 10, x1: cx + 10, y0: 150, y1: 70, n: nb / 3, t: c.t, seed: 9, stroke: '#94a3b8' }); A.pill(g, cx, 52, 'carbon dioxide escapes', '#B91C1C'); }
         }
-        S('path', { d: 'M' + (cx - 60) + ' 300h120v-30h-120z', fill: '#e8d9b0', 'fill-opacity': 0.5 }, g);
-        var nb = run ? Math.round(30 * Math.exp(-R.fizz.k * s.t)) : 0, rb = LLLab.rng(5);
-        for (var i = 0; i < nb; i++) {
-          var ph = (c.t * (0.8 + rb()) + rb()) % 1;
-          var y = 296 - ph * (sealed ? 120 : 200);
-          S('circle', { cx: cx - 40 + rb() * 80, cy: y, r: 2 + rb() * 2, fill: 'none', stroke: 'var(--lab-glass)', 'stroke-width': 1.2, opacity: !sealed && y < 140 ? 0.4 : 1 }, g);
-        }
-        if (!sealed && run && s.x < 0.98) S('text', { x: cx, y: 110, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'carbon dioxide escapes ↑';
       } else if (p.rx === 'precip') {
-        var blue = Math.min(1, s.x * 1.2);
-        if (p.box === 'sealed') {
-          S('path', { d: 'M' + (cx - 40) + ' 306V190q0-20 20-28v-22h40v22q20 8 20 28v116z', class: 'glass' }, g);
-          S('rect', { x: cx - 24, y: 128, width: 48, height: 14, rx: 3, fill: 'var(--lab-accent)' }, g);
-          S('rect', { x: cx - 37, y: 230, width: 74, height: 74, fill: run ? '#2f7fd6' : '#5aa7e8', 'fill-opacity': 0.55 }, g);
-          if (run) for (var j = 0; j < 30 * blue; j++) S('circle', { cx: cx - 32 + (j * 37 % 64), cy: 300 - (j % 5) * 3, r: 2.6, fill: '#1d4f91' }, g);
-        } else {
-          S('path', { d: 'M' + (cx - 70) + ' 220v84h60v-84', class: 'glass' }, g);
-          S('path', { d: 'M' + (cx + 10) + ' 220v84h60v-84', class: 'glass' }, g);
-          S('rect', { x: cx - 68, y: run ? 238 : 262, width: 56, height: run ? 64 : 40, fill: run ? '#2f7fd6' : '#5aa7e8', 'fill-opacity': 0.55 }, g);
-          if (!run) S('rect', { x: cx + 12, y: 262, width: 56, height: 40, fill: '#e9eef3', 'fill-opacity': 0.8 }, g);
-          if (run) for (j = 0; j < 30 * blue; j++) S('circle', { cx: cx - 64 + (j * 37 % 50), cy: 298 - (j % 5) * 3, r: 2.6, fill: '#1d4f91' }, g);
-          S('text', { x: cx + 40, y: 210, class: 'label', 'text-anchor': 'middle' }, g).textContent = run ? 'empty beaker' : 'NaOH';
-          S('text', { x: cx - 40, y: 210, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'CuSO₄';
+        var blue = Math.min(1, s.x * 1.2), ppt = function (x0, w) { if (run) for (var j = 0; j < 30 * blue; j++) S('circle', { cx: x0 + (j * 37 % w), cy: pan - 6 - (j % 5) * 3, r: 2.6, fill: '#1d4f91' }, g); };
+        if (p.box === 'sealed') bottle(run ? '#2f7fd6' : '#6fb6ee', 232, function () { ppt(cx - 32, 64); });
+        else {
+          A.beaker(g, { x: cx - 45, y: pan, w: 66, h: 90, level: run ? 0.8 : 0.5, col: run ? '#2f7fd6' : '#6fb6ee', op: 0.6, inside: function () { ppt(cx - 72, 52); } });
+          A.beaker(g, { x: cx + 45, y: pan, w: 66, h: 90, level: run ? 0 : 0.5, col: '#e9eef3', op: 0.9 });
+          A.pill(g, cx - 45, 196, 'copper sulfate', '#1F6FB2'); A.pill(g, cx + 45, 170, run ? 'empty' : 'sodium hydroxide', '#64748b');
         }
       } else {
         // crucible on a pipe-clay triangle; the balance shows the mass as it would be on cooling
-        S('path', { d: 'M' + (cx - 40) + ' 250l12 52h56l12 -52z', fill: 'none', stroke: 'var(--lab-muted)', 'stroke-width': 2.5 }, g);
-        var lift = p.box === 'sealed' ? 34 : 10;
-        S('path', { d: 'M' + (cx - 44) + ' ' + (246 - lift) + 'h88', stroke: 'var(--lab-muted)', 'stroke-width': 4 }, g);
-        var mg = 1 - s.x;
-        if (mg > 0.02) S('path', { d: 'M' + (cx - 22) + ' 296q10 -' + (14 * mg) + ' 22 0t22 0', fill: 'none', stroke: '#9aa3ad', 'stroke-width': 3 }, g);
-        S('ellipse', { cx: cx, cy: 298, rx: 24 * s.x, ry: 4 * s.x, fill: '#f2f2f2', stroke: '#c9c9c9' }, g);
+        var lift = p.box === 'sealed' ? 34 : 10, mg = 1 - s.x;
+        S('path', { d: 'M' + (cx - 42) + ' 250l12 54h60l12 -54z', fill: 'url(#ll-metal)', stroke: '#6b7480', 'stroke-width': 1.5 }, g);
+        if (mg > 0.02) S('path', { d: 'M' + (cx - 22) + ' 294q10 -' + (14 * mg) + ' 22 0t22 0', fill: 'none', stroke: '#9aa3ad', 'stroke-width': 3 }, g);
+        S('ellipse', { cx: cx, cy: 296, rx: 24 * s.x, ry: 4 * s.x, fill: '#f8f8f8', stroke: '#c9c9c9' }, g);
+        S('path', { d: 'M' + (cx - 48) + ' ' + (246 - lift) + 'h96', stroke: '#4c5562', 'stroke-width': 5, 'stroke-linecap': 'round' }, g);
+        S('rect', { x: cx - 8, y: 236 - lift, width: 16, height: 8, rx: 3, fill: '#4c5562' }, g);
         if (run && s.x < 0.97) {
-          S('circle', { cx: cx, cy: 286, r: 10 + 6 * Math.abs(Math.sin(c.t * 8)), fill: '#fffbe6', opacity: 0.9 }, g);
+          S('circle', { cx: cx, cy: 284, r: 12 + 6 * Math.abs(Math.sin(c.t * 8)), fill: '#fffbe6', opacity: 0.95, filter: 'url(#ll-glow)' }, g);
           if (p.box === 'sealed') for (var q = 0; q < 6; q++) S('circle', { cx: cx - 20 + q * 8, cy: 200 - ((c.t * 30 + q * 17) % 60), r: 5, fill: '#ddd', opacity: 0.6 }, g);
+          else for (q = 0; q < 6; q++) S('circle', { cx: cx - 20 + q * 8, cy: 230 - ((c.t * 40 + q * 23) % 140), r: 6, fill: '#f1f5f9', opacity: 0.8 }, g);
         }
-        S('text', { x: cx, y: 120, class: 'label', 'text-anchor': 'middle' }, g).textContent = run && s.x < 0.97 ? 'burning with a bright white flame' : (s.x > 0.97 ? 'white magnesium oxide' : 'magnesium ribbon');
+        A.pill(g, cx, 110, run && s.x < 0.97 ? 'burning with a bright white flame' : (s.x > 0.97 ? 'white magnesium oxide' : 'magnesium ribbon'), run && s.x < 0.97 ? '#C2410C' : '#475569');
       }
-      S('text', { x: 320, y: 388, class: 'label', 'text-anchor': 'middle' }, g).textContent = LABELS[p.rx].name + ' · ' + LABELS[p.rx][p.box].toLowerCase();
-      S('text', { x: 560, y: 150, class: 'value', 'text-anchor': 'middle', style: 'font-size:30px' }, g).textContent = (reading(p.rx, p.box, s.x) - R[p.rx].start > 0.004 ? '+' : '') + (reading(p.rx, p.box, s.x) - R[p.rx].start).toFixed(2) + ' g';
-      S('text', { x: 560, y: 176, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'change in mass';
+      A.pill(g, 540, 120, LABELS[p.rx][p.box], p.box === 'sealed' ? '#7E22CE' : '#0E7490');
     },
 
     particles: {
+      focus: { x: 300, y: 288, r: 24 },
       legend: [{ color: '#333a44', label: 'C' }, { color: '#e03a3a', label: 'O' }, { color: '#f4f4f4', label: 'H' }, { color: '#2f7fd6', label: 'Cu' }, { color: '#9aa3ad', label: 'Mg' }],
       init: function (p, w, h, r) {
         var P = { ms: [], r: r, w: w, h: h, out: 0, inAtoms: 0, rx: p.rx, box: p.box };
