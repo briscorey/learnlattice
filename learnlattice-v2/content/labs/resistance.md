@@ -1,0 +1,21 @@
+---
+title: "Resistance of a Wire"
+seo_title: "Resistance of a Wire Virtual Lab: Length, Thickness and Material | LearnLattice"
+description: "Change the length of wire between two clips and read the ammeter and voltmeter. Work out the resistance, then compare thickness and materials."
+lab: "resistance"
+weight: 15
+grades: ["Grade 8", "Grade 9"]
+topic: "Physics · electricity"
+criteria: ["B", "C"]
+question: "How does the length of a constantan wire affect its resistance?"
+variables:
+  independent: "Length of wire (10 to 100 cm)"
+  dependent: "Resistance (Ω), from voltage ÷ current"
+  controlled: "Material and thickness of wire, the same cell and meters"
+steps:
+  - "Record V and I at 10 cm steps and calculate R = V ÷ I."
+  - "Plot R against length. Describe the relationship."
+  - "Repeat with the thin wire. How does thickness change the line?"
+  - "Try copper. Why do schools use constantan for this experiment?"
+safety: "Wires can get hot at short lengths: switch off between readings and do not touch the wire while current flows. Never connect a wire straight across the cell."
+---
