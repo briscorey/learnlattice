@@ -46,5 +46,47 @@ ok(CM.R.burn.delta.sealed < CM.R.burn.delta.open && CM.R.burn.delta.sealed > 0, 
 ok(near(CM.reading('fizz', 'open', 1), 164.40 - 1.05, 0.006), 'balance reads to 0.01 g');
 ok(CM.reading('precip', 'open', 0.5) === CM.R.precip.start, 'precipitation mass constant');
 
+
+// ---- Batch 2 ----
+const SM = require(path.join(__dirname, '../static/js/labs/separating-mixtures.js'));
+const WF = require(path.join(__dirname, '../static/js/labs/water-filter.js'));
+const PE = require(path.join(__dirname, '../static/js/labs/pendulum.js'));
+const SP = require(path.join(__dirname, '../static/js/labs/spring.js'));
+const all = { magnet: true, water: true, filtered: true };
+for (const stir of ['short', 'long']) for (const rinse of ['no', 'yes']) for (const wet of [false, true]) {
+  const r = SM.compute(Object.assign({ magnetWet: wet }, all), { stir, rinse, evap: 'dry' });
+  ok(near(r.iron + r.sand + r.filtrateSalt, 20, 0.011), `mass conserved before evaporating (${stir}, ${rinse}, wet ${wet})`);
+}
+const best = SM.compute(Object.assign({ evaporated: true }, all), { stir: 'long', rinse: 'yes', evap: 'crystals' });
+const worst = SM.compute(Object.assign({ evaporated: true }, all), { stir: 'short', rinse: 'no', evap: 'dry' });
+ok(best.salt > worst.salt, 'better method recovers more salt');
+ok(near(best.salt, 5 * 0.99 * 0.99, 0.01), 'best salt = 4.90 g');
+ok(worst.sand > 10, 'impure sand weighs more than 10 g');
+const noMag = SM.compute({ water: true, filtered: true }, { stir: 'long', rinse: 'yes', evap: 'dry' });
+ok(noMag.iron == null && noMag.sand > 14.9, 'without a magnet the iron stays in the sand');
+const wet = SM.compute({ water: true, magnet: true, magnetWet: true }, { stir: 'long', rinse: 'no', evap: 'dry' });
+ok(near(wet.iron, 4.90, 0.001), 'magnet after water collects 4.50 g iron + 0.40 g sand');
+
+const d = (pre, l1, l2, l3) => WF.design({ pre, l1, l2, l3 });
+ok(near(d('none', 'none', 'none', 'none').ntu, 400, 0.01), 'no filter: 400 NTU');
+ok(d('none', 'fine', 'coarse', 'gravel').time > 2 * d('none', 'gravel', 'coarse', 'fine').time, 'fine sand on top clogs: much slower');
+ok(near(d('none', 'fine', 'coarse', 'gravel').ntu, d('none', 'gravel', 'coarse', 'fine').ntu, 0.01), 'same layers remove the same dirt in any order');
+ok(d('alum', 'gravel', 'fine', 'charcoal').ntu < d('settle', 'gravel', 'fine', 'charcoal').ntu && d('settle', 'gravel', 'fine', 'charcoal').ntu < d('none', 'gravel', 'fine', 'charcoal').ntu, 'alum < settle < none');
+ok(d('alum', 'gravel', 'fine', 'charcoal').ntu < 5, 'best design reaches below 5 NTU');
+ok(d('none', 'gravel', 'coarse', 'fine').ntu > 5, 'sand alone leaves the water cloudy');
+
+ok(near(PE.period(100, 10), 2 * Math.PI * Math.sqrt(1 / 9.81) * (1 + Math.pow(Math.PI / 18, 2) / 16), 1e-12), 'period formula');
+ok(near(PE.period(100, 10) / PE.period(25, 10), 2, 1e-9), 'four times the length, twice the period');
+ok(PE.period(50, 40) > PE.period(50, 10) && PE.period(50, 40) / PE.period(50, 10) < 1.03, 'angle has a small effect');
+ok(near(PE.period(25, 10), 1.00, 0.01), 'about 1.0 s at 25 cm');
+
+const F = n => n * 0.1 * 9.8;
+ok(near(SP.extension('A', F(2), F(2)) / SP.extension('A', F(1), F(1)), 2, 1e-9), 'Hooke: double the force, double the extension');
+ok(near(SP.extension('A', F(3), F(3)), 14.7, 1e-9), 'Spring A: 2.94 N gives 14.7 cm');
+ok(SP.extension('A', F(6), F(6)) > 2 * SP.extension('A', F(3), F(3)), 'past the limit it stretches more');
+ok(SP.extension('A', 0, F(5)) === 0, 'within the elastic limit it returns to its length');
+ok(SP.extension('A', 0, F(8)) > 0, 'past the elastic limit it stays stretched');
+ok(SP.extension('B', F(5), F(5)) < SP.extension('A', F(5), F(5)), 'Spring B is stiffer');
+
 console.log(pass + '/' + (pass + fail) + ' checks passed');
 process.exit(fail ? 1 : 0);
