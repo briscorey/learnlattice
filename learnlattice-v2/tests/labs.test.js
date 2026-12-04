@@ -131,5 +131,28 @@ ok(near(p2.Ib * 2, p2.I, 1e-12), 'parallel: branch currents add up to the total'
 ok(p2.P > s2.P, 'parallel bulbs are brighter than series bulbs');
 ok(CI.solve(2, 3, 'series', true).I === 0 && CI.solve(2, 3, 'parallel', true).lit === 2, 'unscrew one: series goes out, parallel stays lit');
 
+// ---- Batch 4 ----
+const DI = require(path.join(__dirname, '../static/js/labs/diffusion.js'));
+const EN = require(path.join(__dirname, '../static/js/labs/enzymes.js'));
+const OS = require(path.join(__dirname, '../static/js/labs/osmosis.js'));
+const RE = require(path.join(__dirname, '../static/js/labs/resistance.js'));
+ok(near(DI.timeToEdge(20), 300, 1e-6), 'room temperature reaches the edge in 300 s');
+ok(DI.timeToEdge(60) < DI.timeToEdge(40) && DI.timeToEdge(40) < DI.timeToEdge(20) && DI.timeToEdge(20) < DI.timeToEdge(5), 'hotter spreads sooner');
+ok(near(DI.radius(20, 75), 2, 1e-9), 'r = sqrt(4Dt): half the distance in a quarter of the time');
+ok(near(EN.VMAX, 52.8, 0.1), 'up to 53 cm3 of oxygen from 5 cm3 of 3% peroxide');
+const vols = [10, 20, 30, 40, 50, 60, 70].map(T => EN.volume(T, 7, 60));
+const peak = vols.indexOf(Math.max(...vols));
+ok(peak === 3 || peak === 4, 'optimum between 40 and 50 degC');
+ok(vols[6] < vols[0], 'at 70 degC slower than at 10 degC (denatured)');
+ok(EN.volume(40, 4, 60) < EN.volume(40, 7, 60) && EN.volume(40, 10, 60) < EN.volume(40, 7, 60), 'pH away from 7 slows it');
+ok(Math.abs(OS.fullChange(0.30)) < 1e-9 && OS.fullChange(0) > 10 && OS.fullChange(1) < -15, 'gain in water, loss in strong sugar, none at 0.30');
+ok(OS.change(0, 1440) > OS.change(0, 30), 'longer soak, bigger change');
+const c50 = RE.circuit('constantan', 0.40, 50), c100 = RE.circuit('constantan', 0.40, 100);
+ok(near(c100.R / c50.R, 2, 1e-9), 'double the length, double the resistance');
+ok(near(c50.V / c50.I, c50.R, 1e-9), 'V / I = R');
+ok(RE.wireR('constantan', 0.25, 50) > RE.wireR('constantan', 0.40, 50), 'thinner wire, more resistance');
+ok(near(RE.wireR('constantan', 0.40, 100), 3.9, 0.05), 'constantan 0.40 mm: about 3.9 ohm per metre');
+ok(RE.circuit('copper', 0.40, 10).V < 0.05, 'copper: voltage too small to read well');
+
 console.log(pass + '/' + (pass + fail) + ' checks passed');
 process.exit(fail ? 1 : 0);
