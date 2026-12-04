@@ -209,5 +209,26 @@ ok(FR.friction('glass', 0) < FR.friction('sand', 0), 'glass slides more easily t
 ok(near(RA.time(20), Math.sqrt(2 / (5 / 7 * 9.8 * 0.2)), 1e-12), 'rolling ball: a = 5/7 g sin theta');
 ok(near(RA.time(10) / RA.time(40), 2, 1e-9), 'four times the height, half the time');
 
+// ---- Batch 8 ----
+const MO = require(path.join(__dirname, '../static/js/labs/moon-phases.js'));
+const MI = require(path.join(__dirname, '../static/js/labs/microscope.js'));
+const GE = require(path.join(__dirname, '../static/js/labs/germination.js'));
+const FT = require(path.join(__dirname, '../static/js/labs/food-tests.js'));
+ok(MO.lit(0) === 0 && near(MO.lit(MO.P / 2), 1, 1e-12) && near(MO.lit(MO.P / 4), 0.5, 1e-12), 'new 0%, quarter 50%, full 100%');
+ok(MO.phase(0) === 'New moon' && MO.phase(7.4) === 'First quarter' && MO.phase(14.75) === 'Full moon' && MO.phase(22.1) === 'Third quarter' && MO.phase(29.4) === 'New moon', 'phase names in order');
+ok(near(MI.across('onion', 100), 7.2, 1e-9) && MI.estimate('onion', 100) === 257, 'onion x100: 7 cells across 1.8 mm, about 257 um');
+for (const k of Object.keys(MI.SAMPLE)) ok(Math.abs(MI.estimate(k, 40) - MI.SAMPLE[k].size) / MI.SAMPLE[k].size < 0.15, k + ': x40 estimate within 15%');
+ok(MI.seen('onion', 40, 'iodine').indexOf('nucleus') < 0 && MI.seen('onion', 400, 'iodine').indexOf('nucleus') >= 0, 'nucleus needs magnification');
+ok(MI.seen('cheek', 100, 'none').indexOf('cell wall') < 0 && MI.seen('elodea', 100, 'none').indexOf('chloroplasts') >= 0, 'animal cells have no wall; pondweed has chloroplasts');
+const rr = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
+ok(GE.seeds({ water: 'dry', temp: '20' }, rr).every(x => x === Infinity), 'dry: none germinate');
+const moist = GE.seeds({ water: 'moist', temp: '20' }, rr).filter(x => x <= 7).length, flood = GE.seeds({ water: 'flooded', temp: '20' }, rr).filter(x => x <= 7).length;
+ok(moist >= 15 && flood <= 9, 'moist germinates far better than flooded (' + moist + ' vs ' + flood + ')');
+ok(GE.expected({ water: 'moist', temp: '4' }, 3) < GE.expected({ water: 'moist', temp: '20' }, 3) && GE.expected({ water: 'moist', temp: '30' }, 3) > GE.expected({ water: 'moist', temp: '20' }, 3), 'warmer: faster');
+ok(FT.result('bread', 'iodine').word === 'blue-black' && FT.result('apple', 'iodine').word === 'orange-brown', 'iodine: starch blue-black');
+ok(FT.result('glucose', 'benedict').word === 'brick red' && !FT.result('oil', 'benedict').pos, "Benedict's: sugar");
+ok(FT.result('egg', 'biuret').word === 'purple' && !FT.result('potato', 'biuret').pos, 'biuret: protein');
+ok(FT.result('oil', 'emulsion').pos && FT.result('milk', 'emulsion').pos && !FT.result('apple', 'emulsion').pos, 'emulsion: fat');
+
 console.log(pass + '/' + (pass + fail) + ' checks passed');
 process.exit(fail ? 1 : 0);
