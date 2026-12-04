@@ -154,5 +154,27 @@ ok(RE.wireR('constantan', 0.25, 50) > RE.wireR('constantan', 0.40, 50), 'thinner
 ok(near(RE.wireR('constantan', 0.40, 100), 3.9, 0.05), 'constantan 0.40 mm: about 3.9 ohm per metre');
 ok(RE.circuit('copper', 0.40, 10).V < 0.05, 'copper: voltage too small to read well');
 
+// ---- Batch 5 ----
+const EL = require(path.join(__dirname, '../static/js/labs/electrolysis.js'));
+const NW = require(path.join(__dirname, '../static/js/labs/newtons-second-law.js'));
+const RF = require(path.join(__dirname, '../static/js/labs/refraction.js'));
+const FU = require(path.join(__dirname, '../static/js/labs/fuels.js'));
+ok(near(EL.deposit(0.4, 1200), 480 * 63.55 / (2 * 96485), 1e-12), 'Faraday: 480 C deposits 0.158 g');
+ok(near(EL.deposit(0.4, 1200) / EL.deposit(0.4, 600), 2, 1e-12), 'double the charge, double the copper');
+ok(near(EL.deposit(0.2, 1200), EL.deposit(0.4, 600), 1e-12), 'same charge, same mass');
+const a1 = NW.accel(2, 0.5, true), a2 = NW.accel(4, 0.5, true);
+ok(near(a1, 2 * 0.02 * 9.8 / 0.54, 1e-12), 'a = F / (M + m)');
+ok(near(a2 / a1, 2 * 0.54 / 0.58, 1e-9), 'double the force: 1.86x the acceleration, because the hanging mass is accelerated too');
+ok(NW.accel(2, 1.0, true) < a1 && NW.accel(1, 0.5, false) < NW.accel(1, 0.5, true), 'more mass or friction, less acceleration');
+const gt = NW.gates(a1); ok(gt && Math.abs(gt.a - a1) / a1 < 0.03, 'light gates measure a within 3%');
+ok(NW.accel(0.5, 1.5, false) === 0, 'too little force to beat friction');
+ok(near(Math.sin(30 * Math.PI / 180) / Math.sin(RF.refr(30, 'glass') * Math.PI / 180), 1.5, 1e-9), 'Snell: sin i / sin r = 1.50');
+ok(RF.refr(60, 'water') > RF.refr(60, 'glass'), 'water bends light less than glass');
+ok(RF.refr(0, 'glass') === 0, 'no bending along the normal');
+const eth = FU.burned('ethanol', 'no');
+ok(near(eth, 100 * 4.18 * 20 / (29700 * 0.3), 1e-12), 'ethanol: 0.94 g burned for a 20 degC rise');
+ok(FU.burned('butanol', 'no') < FU.burned('methanol', 'no'), 'longer alcohol: less fuel needed');
+ok(FU.burned('ethanol', 'yes') < eth, 'draught shield: less fuel needed');
+
 console.log(pass + '/' + (pass + fail) + ' checks passed');
 process.exit(fail ? 1 : 0);
