@@ -1,0 +1,21 @@
+{{- /* Shared frame for the animation set.
+   dict: id, ll (module name), kind, title, acc (CSS colour var, e.g. "--copper"), crits (slice of letters),
+         q (predict question), choices (slice of "value|label"), vb (main svg viewBox, "" for none), aria,
+         controls (HTML), alt (text version HTML), source */ -}}
+<figure class="lv lv--{{ .ll }}" data-ll="{{ .ll }}" style="--acc: var({{ .acc | default "--copper" }})" aria-labelledby="{{ .ll }}-{{ .id }}">
+  <div class="lv-head"><p class="lv-kind">{{ .kind }}</p>{{ range .crits }}<span class="ll-crit ll-crit--{{ lower . }}">Criterion {{ . }}</span>{{ end }}
+    <h3 id="{{ .ll }}-{{ .id }}">{{ .title }}</h3></div>
+  {{- with .q }}
+  <div class="lv-predict" data-predict>
+    <p class="lv-predict-q"><b>Predict first:</b> {{ . | safeHTML }}</p>
+    <div class="lv-choices">{{ range $.choices }}{{ $p := split . "|" }}<button type="button" class="ll-btn" data-choice="{{ index $p 0 }}">{{ index $p 1 }}</button>{{ end }}<button type="button" class="lv-skip" data-skip>skip</button></div>
+    <p class="lv-predict-note" data-predict-note aria-live="polite"></p>
+  </div>
+  {{- end }}
+  {{- with .vb }}<svg class="lv-main-svg" data-svg viewBox="{{ . }}" role="img" aria-label="{{ $.aria }}" tabindex="-1"></svg>{{ end }}
+  {{- with .controls }}<div class="lv-controls">{{ . | safeHTML }}</div>{{ end }}
+  <p class="lv-caption" data-caption aria-live="polite"></p>
+  <div class="lv-player" data-player></div>
+  {{- with .alt }}<details class="ll-alt"><summary>Text version</summary>{{ . | safeHTML }}</details>{{ end }}
+  {{- with .source }}<p class="lv-source">{{ . }}</p>{{ end }}
+</figure>

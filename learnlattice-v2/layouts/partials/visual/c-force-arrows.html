@@ -1,0 +1,6 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "forces" "kind" "Force arrows in motion" "acc" "--phenol" "crits" (slice "A")
+  "title" "A hammer and a feather are dropped together"
+  "q" "on the Moon, where there is no air, which lands first?" "choices" (slice "hammer|The hammer" "together|They land together" "feather|The feather")
+  "vb" "0 0 640 300" "aria" "A hammer and a feather falling, with force arrows"
+  "controls" `<label class="lv-scrub" data-cannon-row hidden><span>Launch speed: <b data-val>medium</b></span><input type="range" data-speed min="1" max="5" step="1" value="2"></label>`
+  "alt" `<p>In air, air resistance pushes up on the feather almost as much as its weight pulls down, so it falls slowly. On the Moon there is no air, so only weight acts and both fall together (as in the Apollo 15 demonstration). When the forces on a falling object balance, it keeps moving at a steady speed; it does not stop. Newton's cannon: fire fast enough and the ball keeps falling around the Earth: an orbit.</p>`) -}}

@@ -1,0 +1,6 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "zoom" "kind" "Powers of ten zoom" "acc" "--phenol" "crits" (slice "A")
+  "title" "Zoom from your hand to the inside of a cell"
+  "q" "about how many skin cells would fit across a 1 mm line?" "choices" (slice "3|About 3" "30|About 30" "3000|About 3000")
+  "vb" "0 0 640 300" "aria" "A zoom from a hand to cells"
+  "controls" `<label class="lv-scrub" data-zoom-row><span>Zoom: <b data-val>10 cm</b></span><input type="range" data-zoom min="0" max="4" step="0.05" value="0" aria-label="Zoom level"></label>`
+  "alt" `<p>Hand (field of view about 10 cm), skin surface (1 mm), skin cells (about 100 µm across the view; each cell roughly 30 µm, so about 30 fit across 1 mm), one cell with its nucleus (about 10 µm), and the nucleus. Photosynthesis in leaves makes glucose and oxygen from carbon dioxide and water; respiration in cells uses glucose and oxygen and releases carbon dioxide and water: the same substances go round in a loop.</p>`) -}}

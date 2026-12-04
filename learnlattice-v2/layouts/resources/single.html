@@ -72,11 +72,25 @@
               {{ partial "visual/c-process-animator.html" (dict "id" "auto-proc" "process" "filtration,evaporation,distillation,chromatography" "title" "See the separation techniques step by step") }}
             {{ else if and $isSci (findRE `states of matter|particle model|particle theory|kinetic theory|diffusion|melting point|boiling point` $topic 1) }}
               {{ partial "visual/c-particle-sandbox.html" (dict "id" "auto-part" "substance" "water") }}
+            {{ else if and $isSci (findRE `microscop|photosynth|respiration|breathing|body system|bacteria|life process` $topic 1) }}
+              {{ partial "visual/c-powers-of-ten.html" (dict "id" "auto-pt") }}
             {{ else if and $isSci (findRE `\bcells?\b|organelle|microscop` $topic 1) (not (findRE `solar|battery|electric` $topic 1)) }}
               <figure class="ll-fig ll-fig--explain ll-reveal" data-ll="diagram"><div class="ll-fig-head"><span class="ll-fig-kind">Smart diagram</span><h3 class="ll-fig-title">Inside a plant cell: tap any part</h3></div>{{ partial "visual/diagrams/plant-cell.html" . }}<p class="ll-status" data-ll-part-info aria-live="polite">Tap or press Enter on a part to see what it does.</p><div class="ll-controls"><button type="button" class="ll-btn" data-ll-labels aria-pressed="false">Hide labels (test yourself)</button></div></figure>
             {{ else if and (not $isSci) (not (in (.Params.tags | default slice) "Assessment")) (findRE `generalisation|linear patterns|quadratic patterns|growing pattern|nth term|matchstick` $topic 1) }}
               {{ $pt := cond (findRE `staircase|triangular` $topic 1) "triangular" (cond (findRE `square numbers|squares on|quadratic` $topic 1) "squares" "matchsticks") }}
               {{ partial "visual/c-pattern-builder.html" (dict "id" "auto-pat" "pattern" $pt "title" "Explore a growing pattern: figure, table and graph together") }}
+            {{ else if and $isSci (findRE `energy|bouncing ball|pendulum|egg drop` $topic 1) }}
+              {{ partial "visual/c-energy-blocks.html" (dict "id" "auto-en") }}
+            {{ else if and $isSci (findRE `force|feather|hammer|sinking|impossible lift|paper bridge|orbit|satellite|motion|gravity` $topic 1) }}
+              {{ partial "visual/c-force-arrows.html" (dict "id" "auto-fa") }}
+            {{ else if and (not $isSci) (findRE `\bratio|recipe|proportion|discount|currency|exchange|fair share|chocolate bar|tax collector|nutrition|stretched` $topic 1) (not (findRE `statistic` $topic 1)) }}
+              {{ partial "visual/c-bar-model.html" (dict "id" "auto-bm") }}
+            {{ else if and (not $isSci) (findRE `fraction|decimal|percent|0\.999|terminat|number line|standard form|place value|golden ratio|dividing by a half` $topic 1) (not (findRE `statistic` $topic 1)) }}
+              {{ partial "visual/c-number-line.html" (dict "id" "auto-nl") }}
+            {{ else if and (not $isSci) (findRE `angle|polygon|circle|triangle|shadow|pizza|rope around|hexagon|trigonometr|transform` $topic 1) }}
+              {{ partial "visual/c-tear-slide.html" (dict "id" "auto-ts") }}
+            {{ else if and (not $isSci) (findRE `area|perimeter|scaling|packaging|tiny house|painting the cube|volume` $topic 1) }}
+              {{ partial "visual/c-scale-stretcher.html" (dict "id" "auto-ss") }}
             {{ else if and $isSci (findRE `dissolv|mass go|conservation of mass|fizz|reaction rate|collision|temperature and reaction|rusting|candle|metal seat|conduct|heat transfer|kinetic|thermal|ears pop|air pressure|chemical reaction|reaction|chemical change|indicator|acid|neutralis|cabbage|mystery powder|splitting water|atomic|particle theory` $topic 1) }}
               {{ partial "visual/c-particle-lens.html" (dict "id" "auto-lens") }}
             {{ else if and (not $isSci) (findRE `taxi|phone plan|fill the tank|tank|linear|tickets|budget|carbon footprint|savings goal|slow race` $topic 1) (not (findRE `quadratic|probab` $topic 1)) }}

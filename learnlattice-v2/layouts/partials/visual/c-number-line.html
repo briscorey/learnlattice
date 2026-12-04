@@ -1,0 +1,5 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "numberline" "kind" "The zoomable number line" "acc" "--copper" "crits" (slice "A")
+  "title" "Every kind of number has one place on the line"
+  "vb" "0 0 640 220" "aria" "A number line from 0 to 1"
+  "controls" `<div class="lv-nl-guess" data-guess-row><label class="lv-scrub"><span>Drag the flag to where <b>5/8</b> goes</span><input type="range" data-guess min="0" max="1" step="0.01" value="0.5" aria-label="Your guess for five eighths"></label><button type="button" class="ll-btn ll-btn--solid" data-lock>Lock in my guess</button></div><div class="lv-nl-try" data-try-row hidden><label>Try any fraction <input type="text" data-frac value="3/4" inputmode="text" aria-label="A fraction such as 3/4"></label><button type="button" class="ll-btn" data-frac-go>Place it</button></div>`
+  "alt" `<p>5/8 sits five eighths of the way from 0 to 1. The same point is 0.625 and 62.5%. Zooming in towards 1 shows 0.9, 0.99, 0.999 and so on getting closer and closer to 1, with no gap left between 0.999… and 1, so they are the same number.</p>`) -}}

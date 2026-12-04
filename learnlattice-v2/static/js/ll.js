@@ -177,7 +177,7 @@
   };
 
   /* ── Lazy modules ── */
-  var lazy = { pattern: 1, varlab: 1, graph: 1, particles: 1, process: 1, converter: 1, library: 1, answers: 1, pipeline: 1, storygraph: 1, datadrop: 1, lens: 1 };
+  var lazy = { pattern: 1, varlab: 1, graph: 1, particles: 1, process: 1, converter: 1, library: 1, answers: 1, pipeline: 1, storygraph: 1, datadrop: 1, lens: 1, barmodel: 1, numberline: 1, energy: 1, forces: 1, scaling: 1, geometry: 1, zoom: 1 };
 
   function boot(el) {
     if (el._llBooted) return; el._llBooted = true;
@@ -336,5 +336,14 @@
   };
   /* tiny helpers: clear an svg group, make text, pick a CSS variable colour */
   LL.clear = function (n) { while (n.firstChild) n.removeChild(n.firstChild); return n; };
+  /* tween: calls fn(t) with t from 0 to 1 over dur ms (straight to 1 with reduced motion); returns a cancel function */
+  LL.tween = function (dur, fn, done) {
+    var raf, t0 = null, stop = false;
+    if (LL.reducedMotion || !dur) { fn(1); if (done) done(); return function () {}; }
+    function f(ts) { if (stop) return; t0 = t0 || ts; var t = Math.min(1, (ts - t0) / dur); fn(t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2); if (t < 1) raf = requestAnimationFrame(f); else if (done) done(); }
+    raf = requestAnimationFrame(f);
+    return function () { stop = true; cancelAnimationFrame(raf); };
+  };
+  LL.ink = function (svg) { return LL.svg('g', { fill: 'none', stroke: 'currentColor', 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg); };
   LL.text = function (parent, x, y, s, attrs) { var t = LL.svg('text', Object.assign({ x: x, y: y }, attrs || {}), parent); t.textContent = s; return t; };
 })();

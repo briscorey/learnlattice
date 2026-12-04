@@ -1,0 +1,6 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "scaling" "kind" "The scale factor stretcher" "acc" "--chlorophyll" "crits" (slice "B")
+  "title" "Scale every length by k. What happens to area and volume?"
+  "q" "double every side of a cube. How many of the small cubes fit inside the big one?" "choices" (slice "2|2" "4|4" "8|8")
+  "vb" "0 0 640 300" "aria" "Squares and cubes scaled by a factor k"
+  "controls" `<label class="lv-scrub"><span>Scale factor k: <b data-val>1</b></span><input type="range" data-k min="1" max="4" step="1" value="1"></label><div class="lv-choices" data-arr hidden><button type="button" class="ll-btn" data-shape="3x4">3 by 4</button><button type="button" class="ll-btn" data-shape="2x6">2 by 6</button><button type="button" class="ll-btn" data-shape="1x12">1 by 12</button></div>`
+  "alt" `<p>Scale lengths by k and areas grow by k² and volumes by k³: doubling the sides of a cube makes it hold 8 small cubes. Twelve tiles can make a 3 by 4, 2 by 6 or 1 by 12 rectangle: the area stays 12 but the perimeter is 14, 16 or 26.</p>`) -}}

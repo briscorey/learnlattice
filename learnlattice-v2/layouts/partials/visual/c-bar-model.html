@@ -1,0 +1,6 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "barmodel" "kind" "Bar models and double number lines" "acc" "--copper" "crits" (slice "A")
+  "title" "A recipe for 4 people uses 300 g of flour and 200 g of sugar"
+  "q" "how much flour do you need for <b>6</b> people?" "choices" (slice "302|302 g" "450|450 g" "400|400 g")
+  "vb" "0 0 640 300" "aria" "A bar model of the recipe"
+  "controls" `<label class="lv-scrub"><span>People: <b data-val>4</b></span><input type="range" data-people min="1" max="12" step="1" value="4"></label>`
+  "alt" `<p>Flour and sugar are in the ratio 3 : 2, so each part is 100 g for 4 people. For 6 people every part is multiplied by 1.5, so each part is 150 g: 450 g of flour and 300 g of sugar. Adding the same amount to both ingredients (for example 100 g each) gives 400 g and 300 g, which is the ratio 4 : 3, not 3 : 2.</p>`) -}}

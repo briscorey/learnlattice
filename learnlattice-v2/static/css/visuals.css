@@ -119,3 +119,9 @@ html.dark .lv-predict { background: #E9DF9E; }
 .lv-lens-svg { background: var(--paper); border: 1px solid color-mix(in srgb, var(--ink-pen) 25%, transparent); touch-action: none; cursor: grab; }
 .lv-lens-svg:active { cursor: grabbing; }
 .lv [hidden] { display: none !important; }
+.lv-main-svg { background: var(--paper); border: 1px solid color-mix(in srgb, var(--ink-pen) 25%, transparent); touch-action: pan-y; }
+.lv-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 10px; }
+.lv-controls .lv-scrub { flex: 1 1 320px; margin: 0; }
+.lv-nl-guess, .lv-nl-try { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; width: 100%; }
+.lv-nl-try label { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.lv-nl-try input { min-height: 40px; width: 9ch; padding: 4px 8px; border: 1.5px solid var(--ink-pen); border-radius: 3px; background: var(--paper); color: var(--ink-pen); font: inherit; font-weight: 700; }

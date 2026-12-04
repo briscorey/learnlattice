@@ -1,0 +1,6 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "geometry" "kind" "Tear, slide and unroll" "acc" "--copper" "crits" (slice "B")
+  "title" "Tear the corners off a triangle and line them up"
+  "q" "will the three corners make a straight line?" "choices" (slice "always|Yes, for every triangle" "some|Only for some triangles" "never|No")
+  "vb" "0 0 640 300" "aria" "A triangle whose corners can be torn off and placed on a line"
+  "controls" `<div class="lv-choices" data-poly hidden><span>Polygon:</span><button type="button" class="ll-btn" data-n="4">4 sides</button><button type="button" class="ll-btn" data-n="5">5</button><button type="button" class="ll-btn" data-n="6">6</button><button type="button" class="ll-btn" data-n="8">8</button></div>`
+  "alt" `<p>The three angles of any triangle fit together on a straight line, so they add up to 180°. A polygon with n sides splits into n − 2 triangles, so its angles add up to (n − 2) × 180°. Rolling a circle once along a line covers π times its diameter, about 3.14 diameters.</p>`) -}}
