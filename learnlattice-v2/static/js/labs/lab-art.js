@@ -6,6 +6,7 @@
   'use strict';
   if (!window.LLLab) return;
   var S = window.LLLab.svg;
+  function T2(g, x, y, text, attrs) { return T(g, x, y, text, attrs); }
   function T(g, x, y, text, attrs) { var t = S('text', Object.assign({ x: x, y: y }, attrs || {}), g); t.textContent = text; return t; }
 
   var A = {
@@ -161,6 +162,37 @@
       S('rect', { x: cx + w / 2 - 128, y: y - 36, width: 112, height: 28, rx: 5, class: 'lcd' }, g);
       T(g, cx + w / 2 - 22, y - 15, text, { 'text-anchor': 'end', class: 'lcd-text', style: 'font-size:18px' });
       S('circle', { cx: cx - w / 2 + 24, cy: y - 22, r: 7, fill: '#15803D' }, g);
+    },
+    /* thermostatic water bath: cx, bottom y, w, h, temperature in degC; inside() draws what sits in it */
+    waterBath: function (g, o) {
+      var T = o.T, col = T >= 45 ? '#f6b89a' : T >= 30 ? '#f9d9b8' : T <= 10 ? '#b8dcf5' : '#cfe6f5', x = o.cx - o.w / 2, top = o.y - o.h;
+      S('rect', { x: x, y: top, width: o.w, height: o.h, rx: 12, fill: '#e2e8f0', stroke: '#94a3b8', 'stroke-width': 2, filter: 'url(#ll-shadow)' }, g);
+      A.liquid(g, 'M' + (x + 8) + ' ' + (top + 26) + 'h' + (o.w - 16) + 'v' + (o.h - 34) + 'h' + (-(o.w - 16)) + 'z', col, 0.85, o.cx, top + 26, o.w / 2 - 10);
+      if (o.inside) o.inside(g);
+      S('rect', { x: x + 8, y: top + 26, width: o.w - 16, height: o.h - 34, fill: 'url(#ll-glass)', 'fill-opacity': 0.4 }, g);
+      S('rect', { x: x + o.w - 70, y: o.y - 22, width: 60, height: 18, rx: 4, fill: '#0f1a12' }, g);
+      T2(g, x + o.w - 40, o.y - 8.5, T + ' °C', { 'text-anchor': 'middle', class: 'lcd-text', style: 'font-size:13px' });
+    },
+    /* horizontal gas syringe: x, y (top), w, volume, max volume */
+    syringe: function (g, sx, sy, sw, vol, max) {
+      var px = sx + 10 + Math.min(vol, max) / max * (sw - 20), i;
+      S('rect', { x: sx + 10, y: sy + 5, width: Math.max(0, px - sx - 10), height: 26, fill: '#bfe3ff', 'fill-opacity': 0.75 }, g);
+      S('rect', { x: px, y: sy + 3, width: 8, height: 30, rx: 2, fill: '#2f3b4a' }, g);
+      S('rect', { x: px + 8, y: sy + 15, width: Math.max(0, sx + sw + 40 - px), height: 6, fill: 'url(#ll-steel)' }, g);
+      S('rect', { x: sx + sw + 40, y: sy + 4, width: 6, height: 28, rx: 2, fill: '#2f3b4a' }, g);
+      S('rect', { x: sx, y: sy, width: sw, height: 36, rx: 8, fill: 'url(#ll-glass)', class: 'glass' }, g);
+      S('rect', { x: sx + 8, y: sy + 4, width: sw - 16, height: 3, rx: 1.5, fill: '#fff', 'fill-opacity': 0.8 }, g);
+      var step = max <= 60 ? 10 : 20;
+      for (i = 0; i <= max; i += step / 2) {
+        var gx = sx + 10 + i / max * (sw - 20);
+        S('line', { x1: gx, x2: gx, y1: sy + 36, y2: sy + 36 - (i % step ? 7 : 13), stroke: '#2f3b4a', 'stroke-width': 1.2 }, g);
+        if (i % step === 0) T2(g, gx, sy - 8, String(i), { class: 'label', 'text-anchor': 'middle', style: 'font-weight:700' });
+      }
+    },
+    /* glass delivery tube along a path */
+    pipe: function (g, d) {
+      S('path', { d: d, fill: 'none', stroke: '#8fb8da', 'stroke-width': 8, 'stroke-linejoin': 'round' }, g);
+      S('path', { d: d, fill: 'none', stroke: '#eef6fd', 'stroke-width': 3.5, 'stroke-linejoin': 'round' }, g);
     },
     /* wire between two points with a gentle sag */
     wire: function (g, x1, y1, x2, y2, col) {
