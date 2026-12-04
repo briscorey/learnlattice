@@ -1,5 +1,6 @@
 ---
 title: "Physics"
+seo_title: "MYP Physics Lessons and Investigations | LearnLattice"
 description: "Free MYP physics investigations for Grades 6-9. Inquiry-based activities covering forces, energy, electricity, waves, motion, and light — aligned to IB MYP science criteria."
 ---
 

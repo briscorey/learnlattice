@@ -1,5 +1,6 @@
 ---
 title: "Logic"
+seo_title: "Logic: MYP Maths and Science Concept Lessons | LearnLattice"
 description: "Free MYP resources exploring the key concept of Logic. Reasoning, proof, and justified argument. In mathematics, logic underpins algebraic manipulation, geometric proof, and m"
 ---
 

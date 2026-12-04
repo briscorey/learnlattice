@@ -1,5 +1,6 @@
 ---
 title: "Change"
+seo_title: "Change: MYP Maths and Science Concept Lessons | LearnLattice"
 description: "Free MYP resources exploring the key concept of Change. Transformation over time or conditions. In mathematics, change appears as rates, sequences, growth, and decay. In scienc"
 ---
 
