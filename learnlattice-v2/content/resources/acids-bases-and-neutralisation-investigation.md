@@ -38,15 +38,15 @@ teacher_moves:
 timeline: '0-5 min: Present the phenomenon or question. Students predict. | 5-10 min: Warmup discussion in pairs. | 10-35 min: Main investigation — students collect data or work through the task. | 35-45 min: Class discussion — share findings, address misconceptions. | 45-50 min: Exit ticket.'
 warmup: "Show students a simple example related to the topic. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion."
 misconceptions:
-- myth: "Pi is exactly 3.14"
-  why: "Textbooks round pi to 2 decimal places"
-  truth: "Pi is irrational — it never terminates or repeats. 3.14 is an approximation. The true value has infinite decimal places."
-- myth: "Pi only appears in circle formulas"
-  why: "Students first meet pi in geometry"
-  truth: "Pi appears in probability, statistics, physics, and even number theory. It is one of the most fundamental constants in mathematics."
-- myth: "Measurement error means the experiment failed"
-  why: "Students expect exact answers"
-  truth: "Getting 3.1 or 3.2 instead of 3.14159 is normal. Discussing WHY measurements vary is itself valuable learning."
+- myth: "All acids are dangerous and burn through things"
+  why: "Students usually meet acids first as hazard symbols and in films"
+  truth: "How hazardous an acid is depends on its strength and concentration. Citric acid in lemons and ethanoic acid in vinegar are weak acids we eat. Strong, concentrated acids such as hydrochloric acid still need careful handling."
+- myth: "Neutralisation makes the acid disappear"
+  why: "The mixture often looks the same before and after"
+  truth: "The acid reacts with the base to make new substances: a salt and water. Nothing is destroyed. Evaporating the water from neutralised hydrochloric acid and sodium hydroxide leaves sodium chloride crystals."
+- myth: "pH 7 means the liquid is pure water"
+  why: "Pure water is the example of neutral that students meet first"
+  truth: "pH 7 means neutral, not pure. Salt water made by neutralising an acid with an alkali can be pH 7 and is clearly not pure water."
 self_check:
 - level: Getting started
   items:
@@ -85,19 +85,19 @@ listen_for:
 - level: "7-8"
   phrase: "Evaluates the method, identifies limitations, and connects findings to broader scientific principles"
 exit_ticket:
-- "A wheel has diameter 50 cm. What is its circumference?"
-- "Why did every group get a slightly different value for pi?"
+- "Name the two products when an acid neutralises an alkali."
+- "Universal indicator turns purple in a solution. What does that tell you about its pH?"
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 quick_check:
 - type: recall
-  q: "What is the relationship between circumference and diameter?"
-  a: "C = πd — the circumference is always pi times the diameter"
+  q: "What does a pH below 7 tell you about a solution?"
+  a: "The solution is acidic. pH 7 is neutral and above 7 is alkaline; the further below 7, the more acidic."
 - type: apply
-  q: "A circular table has circumference 314 cm. What is its diameter?"
-  a: "d = C ÷ π = 314 ÷ 3.14 = 100 cm"
+  q: "Sodium hydroxide solution is added drop by drop to hydrochloric acid containing universal indicator. The colour changes from red through orange and yellow to green. What has happened when it turns green?"
+  a: "The acid has been neutralised and the solution is now neutral (about pH 7). Acid + alkali → salt + water: here, sodium chloride and water."
 - type: extend
-  q: "If you double the diameter, what happens to the circumference? Why?"
-  a: "The circumference also doubles because C = πd is a direct proportion"
+  q: "Why do farmers spread lime on acidic soil?"
+  a: "Lime (calcium carbonate or calcium hydroxide) is a base. It neutralises acid in the soil and raises the pH towards neutral, which suits most crops."
 differentiated:
   approaching: "Follow the guided procedure step by step. Focus on making careful observations and recording data accurately."
   meeting: "Complete the investigation independently. Explain the patterns you find using evidence and scientific reasoning."
