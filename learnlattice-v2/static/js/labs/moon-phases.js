@@ -47,6 +47,10 @@
       while (g.firstChild) g.removeChild(g.firstChild);
       var cx = 330, cy = 200, R = 140, a = 2 * Math.PI * s.t / P;
       S('rect', { x: 0, y: 0, width: 640, height: 400, fill: '#0f1729' }, g);
+      var st = LLLab.rng(21);
+      for (var k = 0; k < 70; k++) S('circle', { cx: st() * 640, cy: st() * 380, r: st() * 1.4 + 0.3, fill: '#fff', 'fill-opacity': 0.3 + st() * 0.6 }, g);
+      S('circle', { cx: -40, cy: 200, r: 90, fill: '#ffd84d', filter: 'url(#ll-glow)' }, g);
+      S('circle', { cx: -40, cy: 200, r: 70, fill: '#fff3b0' }, g);
       for (var i = 0; i < 6; i++) { var yy = 80 + i * 50; S('line', { x1: 6, x2: 56, y1: yy, y2: yy, stroke: '#ffd84d', 'stroke-width': 2 }, g); S('path', { d: 'M54 ' + (yy - 5) + 'l10 5l-10 5z', fill: '#ffd84d' }, g); }
       S('text', { x: 10, y: 60, style: 'fill:#ffd84d;font-size:13px' }, g).textContent = 'sunlight →';
       S('circle', { cx: cx, cy: cy, r: R, fill: 'none', stroke: '#33415c', 'stroke-dasharray': '4 6' }, g);
@@ -57,7 +61,6 @@
       S('circle', { cx: mx, cy: my, r: 16, fill: '#c9ccd1' }, g);
       S('path', { d: 'M' + mx + ' ' + (my - 16) + 'a16 16 0 0 1 0 32z', fill: '#2a3142' }, g);
       S('line', { x1: cx, y1: cy, x2: mx, y2: my, stroke: '#4b5a7a', 'stroke-dasharray': '3 4' }, g);
-      S('text', { x: cx, y: 30, style: 'fill:#cbd5e1;font-size:14px;font-weight:700', 'text-anchor': 'middle' }, g).textContent = 'Day ' + (Math.round(s.t * 2) / 2) + ': ' + phase(s.t);
       S('text', { x: cx, y: 388, style: 'fill:#94a3b8;font-size:12px', 'text-anchor': 'middle' }, g).textContent = 'View from above the North Pole (not to scale)';
     },
 

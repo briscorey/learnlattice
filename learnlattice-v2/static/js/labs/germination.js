@@ -38,30 +38,34 @@
 
     bench: function (g, st, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      S('rect', { x: 0, y: 0, width: 640, height: 362, fill: p.light === 'dark' ? '#1d2433' : 'none' }, g);
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      S('ellipse', { cx: 220, cy: 300, rx: 170, ry: 50, fill: 'none', stroke: 'var(--lab-glass)', 'stroke-width': 3 }, g);
-      S('ellipse', { cx: 220, cy: 300, rx: 160, ry: 42, fill: '#f6f6f2', stroke: '#ddd' }, g);
-      if (p.water === 'flooded') S('ellipse', { cx: 220, cy: 296, rx: 158, ry: 40, fill: '#9ec9ea', 'fill-opacity': 0.6 }, g);
-      if (p.water === 'moist') S('ellipse', { cx: 220, cy: 300, rx: 158, ry: 40, fill: '#cfe3f5', 'fill-opacity': 0.5 }, g);
-      var rnd = LLLab.rng(9);
+      var A = LLLab.art, dark = p.light === 'dark';
+      if (dark) S('rect', { x: 0, y: 0, width: 640, height: 400, fill: '#1d2433', 'fill-opacity': 0.92 }, g);
+      A.bench(g);
+      if (!dark) S('circle', { cx: 560, cy: 70, r: 34, fill: '#fde047', filter: 'url(#ll-glow)' }, g);
+      // petri dish on the bench
+      S('ellipse', { cx: 260, cy: 330, rx: 196, ry: 44, fill: '#0b2540', 'fill-opacity': 0.12 }, g);
+      S('ellipse', { cx: 260, cy: 316, rx: 190, ry: 48, fill: 'url(#ll-glass)', stroke: '#9cbfdc', 'stroke-width': 3 }, g);
+      S('ellipse', { cx: 260, cy: 314, rx: 176, ry: 40, fill: '#f6f6f2', stroke: '#e2e2da' }, g);
+      if (p.water === 'flooded') S('ellipse', { cx: 260, cy: 311, rx: 174, ry: 38, fill: '#9ec9ea', 'fill-opacity': 0.6 }, g);
+      if (p.water === 'moist') S('ellipse', { cx: 260, cy: 314, rx: 174, ry: 38, fill: '#cfe3f5', 'fill-opacity': 0.5 }, g);
+      var rnd = LLLab.rng(9), shoot = dark ? '#e8e2a0' : '#7cbf5a', leaf = dark ? '#e8e2a0' : '#4c9a3a';
       st.s.forEach(function (t0, i) {
-        var row = Math.floor(i / 5), x = 92 + (i % 5) * 58 + (row % 2) * 29 + rnd() * 8, y = 276 + row * 13 + rnd() * 4, grown = Math.max(0, st.t - t0);
-        S('ellipse', { cx: x, cy: y, rx: 5, ry: 3.5, fill: '#8b5a2b' }, g);
+        var row = Math.floor(i / 5), x = 120 + (i % 5) * 60 + (row % 2) * 30 + rnd() * 8, y = 294 + row * 12 + rnd() * 4, grown = Math.max(0, st.t - t0);
+        S('ellipse', { cx: x, cy: y, rx: 5.5, ry: 3.8, fill: '#8b5a2b' }, g);
         if (grown > 0) {
-          var len = Math.min(70, grown * 22);
-          S('path', { d: 'M' + x + ' ' + y + 'q4 -' + len / 2 + ' 0 -' + len, fill: 'none', stroke: p.light === 'dark' ? '#e8e2a0' : '#7cbf5a', 'stroke-width': 2 }, g);
-          if (grown > 1.5) { S('ellipse', { cx: x - 5, cy: y - len, rx: 6, ry: 3, fill: p.light === 'dark' ? '#e8e2a0' : '#4c9a3a' }, g); S('ellipse', { cx: x + 5, cy: y - len, rx: 6, ry: 3, fill: p.light === 'dark' ? '#e8e2a0' : '#4c9a3a' }, g); }
+          var len = Math.min(80, grown * 24);
+          S('path', { d: 'M' + x + ' ' + y + 'q-3 6 -1 12', fill: 'none', stroke: '#f5f0e1', 'stroke-width': 1.6 }, g);
+          S('path', { d: 'M' + x + ' ' + y + 'q5 -' + len / 2 + ' 0 -' + len, fill: 'none', stroke: shoot, 'stroke-width': 2.4 }, g);
+          if (grown > 1.5) { S('ellipse', { cx: x - 6, cy: y - len, rx: 7, ry: 3.4, fill: leaf, transform: 'rotate(-20 ' + (x - 6) + ' ' + (y - len) + ')' }, g); S('ellipse', { cx: x + 6, cy: y - len, rx: 7, ry: 3.4, fill: leaf, transform: 'rotate(20 ' + (x + 6) + ' ' + (y - len) + ')' }, g); }
         }
       });
-      var r = this.readings(st, p);
-      S('text', { x: 510, y: 130, class: 'value', 'text-anchor': 'middle', style: 'font-size:36px' + (p.light === 'dark' ? ';fill:#e2e8f0' : '') }, g).textContent = r.n + ' / 20';
-      S('text', { x: 510, y: 156, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'germinated by day ' + r.day;
-      S('text', { x: 510, y: 200, class: 'label', 'text-anchor': 'middle' }, g).textContent = p.temp + ' °C, ' + (p.light === 'dark' ? 'in the dark' : 'in the light');
-      if (p.light === 'dark') S('text', { x: 510, y: 222, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'shoots grow pale without light';
+      A.thermometer(g, 520, 140, 330, (+p.temp + 5) / 45, p.temp + ' °C');
+      A.pill(g, 260, 120, { moist: 'moist cotton wool', flooded: 'under water', dry: 'dry cotton wool' }[p.water] + (dark ? ' · in the dark' : ' · in the light'), dark ? '#475569' : '#15803D');
+      if (dark) A.pill(g, 260, 90, 'shoots grow pale without light', '#A16207');
     },
 
     particles: {
+      focus: { x: 240, y: 300, r: 24 },
       title: 'Inside a seed',
       legend: [{ color: '#3b82c4', label: 'Water' }, { color: '#e03a3a', label: 'Oxygen' }, { color: '#f2c230', label: 'Stored food (starch)' }],
       init: function (p, w, h, r) { var ps = []; for (var i = 0; i < 30; i++) ps.push({ x: r() * w, y: r() * h, k: i % 2 ? 'w' : 'o' }); return { ps: ps, r: r }; },

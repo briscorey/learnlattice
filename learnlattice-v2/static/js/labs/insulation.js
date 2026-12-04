@@ -32,22 +32,28 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var T = temp(p.mat, p.lid, s.t), M = MAT[p.mat];
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      if (M.col) { var wr = { x: 110, y: 160, width: 180, height: 202, rx: 14, fill: M.col, stroke: '#aaa' }; if (p.mat === 'bubble') wr['stroke-dasharray'] = '3 3'; S('rect', wr, g); }
-      S('path', { d: 'M130 170v170q0 12 12 12h116q12 0 12-12v-170', class: 'glass' }, g);
-      var hot = (T - 20) / 60;
-      S('rect', { x: 132, y: 200, width: 136, height: 150, fill: 'rgb(' + Math.round(120 + 120 * hot) + ',' + Math.round(170 - 60 * hot) + ',' + Math.round(230 - 150 * hot) + ')', 'fill-opacity': 0.55 }, g);
-      if (p.lid === 'yes') S('rect', { x: 120, y: 160, width: 160, height: 10, fill: '#b08f52' }, g);
-      if (p.lid === 'no' && hot > 0.3) for (var i = 0; i < 4; i++) S('path', { d: 'M' + (160 + i * 25) + ' 190q-8 -15 0 -30t0 -30', fill: 'none', stroke: 'var(--lab-line)', 'stroke-width': 3, opacity: hot }, g);
-      S('rect', { x: 236, y: 90, width: 7, height: 250, rx: 3.5, fill: 'none', stroke: 'var(--lab-glass)' }, g);
-      var hh = (T - 10) * 3; S('rect', { x: 237.5, y: 338 - hh, width: 4, height: hh, fill: '#d33' }, g);
-      S('text', { x: 470, y: 150, class: 'value', 'text-anchor': 'middle', style: 'font-size:36px' }, g).textContent = (Math.round(T * 2) / 2).toFixed(1) + ' °C';
-      S('text', { x: 470, y: 176, class: 'label', 'text-anchor': 'middle' }, g).textContent = (s.t / 60).toFixed(1) + ' minutes';
-      S('text', { x: 470, y: 220, class: 'value', 'text-anchor': 'middle' }, g).textContent = M.label + (p.lid === 'yes' ? ' + lid' : '');
+      var A = LLLab.art, T = temp(p.mat, p.lid, s.t), M = MAT[p.mat], hot = (T - 20) / 60, cx = 200, i;
+      A.bench(g);
+      var liq = 'rgb(' + Math.round(120 + 120 * hot) + ',' + Math.round(170 - 60 * hot) + ',' + Math.round(230 - 150 * hot) + ')';
+      A.beaker(g, { x: cx, y: 358, w: 150, h: 190, level: 0.75, col: liq, op: 0.65 });
+      if (M.col) {
+        var wrap = S('g', { opacity: 0.93 }, g);
+        S('rect', { x: cx - 88, y: 178, width: 176, height: 180, rx: 16, fill: M.col, stroke: 'rgba(0,0,0,.2)', filter: 'url(#ll-shadow)' }, wrap);
+        var rnd = LLLab.rng(6);
+        if (p.mat === 'bubble') for (i = 0; i < 48; i++) S('circle', { cx: cx - 76 + (i % 8) * 22, cy: 192 + Math.floor(i / 8) * 28, r: 8, fill: '#fff', 'fill-opacity': 0.6, stroke: '#b9d6ea' }, wrap);
+        if (p.mat === 'cotton') for (i = 0; i < 40; i++) S('circle', { cx: cx - 80 + rnd() * 160, cy: 184 + rnd() * 168, r: 9 + rnd() * 6, fill: '#fff', 'fill-opacity': 0.8 }, wrap);
+        if (p.mat === 'newspaper') for (i = 0; i < 14; i++) S('rect', { x: cx - 74 + (i % 2) * 78, y: 192 + Math.floor(i / 2) * 22, width: 70, height: 4, rx: 2, fill: '#9c9585' }, wrap);
+        if (p.mat === 'foil') for (i = 0; i < 6; i++) S('path', { d: 'M' + (cx - 86) + ' ' + (196 + i * 28) + 'l40 8l40 -10l40 9l50 -6', fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-opacity': 0.8 }, wrap);
+      }
+      if (p.lid === 'yes') S('rect', { x: cx - 92, y: 160, width: 184, height: 14, rx: 5, fill: 'url(#ll-cork)', filter: 'url(#ll-shadow)' }, g);
+      if (p.lid === 'no' && hot > 0.3) for (i = 0; i < 4; i++) S('path', { d: 'M' + (cx - 40 + i * 25) + ' 160q-10 -15 0 -30t0 -30', fill: 'none', stroke: '#cbd5e1', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: hot }, g);
+      A.thermometer(g, cx + 40, 90, 330, (T - 10) / 75, (Math.round(T * 2) / 2).toFixed(1) + ' °C');
+      A.pill(g, 470, 130, M.label + (p.lid === 'yes' ? ' + lid' : ''), '#7E22CE');
+      A.stopwatch(g, 470, 300, s.t);
     },
 
     particles: {
+      focus: { x: 200, y: 300, r: 22 },
       title: 'Heat transfer view',
       legend: [{ color: '#e0803a', label: 'Hot water particles' }, { color: '#9cc7e8', label: 'Air particles' }],
       init: function (p, w, h, r) { var ps = []; for (var i = 0; i < 26; i++) ps.push({ x: 60 + r() * (w / 2 - 80), y: 60 + r() * (h - 120), a: r() * 6.28, hot: true }); for (i = 0; i < 26; i++) ps.push({ x: w / 2 + 40 + r() * (w / 2 - 60), y: 20 + r() * (h - 40), a: r() * 6.28 }); return { ps: ps, r: r }; },
