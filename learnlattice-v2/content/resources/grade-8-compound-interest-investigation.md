@@ -183,4 +183,4 @@ This investigation works best when students build the table by hand for the firs
 
 The strongest extension is the financial literacy connection. Have students research actual savings account rates and credit card rates in their country. The asymmetry is powerful: savings accounts offer 1-3%, credit cards charge 15-25%. The system is designed so that compound interest works much harder against borrowers than for savers.
 
-For Nanjing context: use RMB and Chinese bank rates. Have students compare Yu'e Bao rates with traditional bank savings rates.
+For schools in China: use RMB and Chinese bank rates. Have students compare Yu'e Bao rates with traditional bank savings rates.

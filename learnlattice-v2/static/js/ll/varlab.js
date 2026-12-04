@@ -47,7 +47,7 @@
           tr.push(t);
         }
         var mean = tr.reduce(function (a, b) { return a + b; }, 0) / n;
-        tr.forEach(function (t) { var odd = n > 1 && Math.abs(t - mean) / mean > .18; if (odd) anomalies++; cells += '<td' + (odd ? ' style="color:var(--ll-bad);font-weight:800" title="Possible anomaly"' : '') + '>' + t.toFixed(0) + (odd ? ' ⚠' : '') + '</td>'; });
+        tr.forEach(function (t) { var odd = n > 1 && Math.abs(t - mean) / mean > .18; if (odd) anomalies++; cells += '<td' + (odd ? ' style="color:var(--ll-bad);font-weight:800" title="Possible anomaly"' : '') + '>' + t.toFixed(0) + (odd ? ' ' : '') + '</td>'; });
         var clean = n > 2 ? tr.filter(function (t) { return Math.abs(t - mean) / mean <= .18; }) : tr;
         var m2 = clean.reduce(function (a, b) { return a + b; }, 0) / (clean.length || 1);
         rows += '<tr><td>' + val + '</td>' + cells + (n > 1 ? '<td><b>' + m2.toFixed(0) + '</b></td>' : '') + '</tr>';
@@ -56,7 +56,7 @@
       tb.innerHTML = head + rows;
       LL.plot(svg, { points: pts, xlabel: iv.name + (iv.unit ? ' (' + iv.unit + ')' : '') + (iv.numeric ? '' : ' (1 = ' + iv.values[0] + ')'), ylabel: 'Time to dissolve (s)', color: col, line: !iv.numeric, fit: iv.numeric ? LL.fit(pts) : null, xmin: iv.numeric ? iv.values[0] - 5 : 0, ymin: 0 });
       var msg = 'Results recorded. ';
-      msg += n === 1 ? 'Only one trial per value: how do you know a result is reliable? Try 3 trials.' : (anomalies ? anomalies + ' result(s) look out of line (⚠). They are left out of the mean: say why in your evaluation.' : 'Repeats agree well, so the means are reliable.');
+      msg += n === 1 ? 'Only one trial per value: how do you know a result is reliable? Try 3 trials.' : (anomalies ? anomalies + ' result(s) look out of line (shown in red). They are left out of the mean: say why in your evaluation.' : 'Repeats agree well, so the means are reliable.');
       status.textContent = msg; status.className = 'll-status';
     });
     sync();

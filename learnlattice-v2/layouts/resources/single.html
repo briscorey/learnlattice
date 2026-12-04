@@ -41,7 +41,7 @@
           <div class="rs-meta-row">
             {{ with $subject }}<span class="rs-subject rc-text-{{ $subjectColor }}">{{ . | upper }}</span>{{ end }}
             {{ with index .Params.resource_types 0 }}<span class="rs-type">{{ . }}</span>{{ end }}
-            {{ with .Params.difficulty }}<span class="resource-difficulty resource-difficulty--{{ . }}">{{ if eq . "approaching" }}🟢 Approaching{{ end }}{{ if eq . "meeting" }}🟡 Meeting{{ end }}{{ if eq . "exceeding" }}🔴 Exceeding{{ end }}</span>{{ end }}
+            {{ with .Params.difficulty }}<span class="resource-difficulty resource-difficulty--{{ . }}">{{ if eq . "approaching" }}Approaching{{ end }}{{ if eq . "meeting" }}Meeting{{ end }}{{ if eq . "exceeding" }}Exceeding{{ end }}</span>{{ end }}
             {{ $words := .WordCount }}{{ if gt $words 100 }}<span class="rs-reading-time">{{ math.Round (div (float $words) 200.0) }} min read</span>{{ end }}
           </div>
           <h1>{{ .Title }}</h1>
@@ -49,8 +49,8 @@
         </div>
         <div class="rs-hero-actions">
           <button class="classroom-mode-btn" id="classroomModeBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> Present</button>
-          <button onclick="window.print()" class="rs-print-btn">🖨 Print</button>
-          {{ with .Params.handout_url }}<a href="{{ . }}" target="_blank" class="rs-handout-link">📄 Handout</a>{{ end }}
+          <button onclick="window.print()" class="rs-print-btn">Print</button>
+          {{ with .Params.handout_url }}<a href="{{ . }}" target="_blank" class="rs-handout-link">Handout</a>{{ end }}
         </div>
       </div>
     </div>
@@ -73,7 +73,7 @@
             {{ else if and $isSci (findRE `states of matter|particle model|particle theory|kinetic theory|diffusion|melting point|boiling point` $topic 1) }}
               {{ partial "visual/c-particle-sandbox.html" (dict "id" "auto-part" "substance" "water") }}
             {{ else if and $isSci (findRE `\bcells?\b|organelle|microscop` $topic 1) (not (findRE `solar|battery|electric` $topic 1)) }}
-              <figure class="ll-fig ll-fig--explain ll-reveal" data-ll="diagram"><div class="ll-fig-head"><span class="ll-fig-kind">Smart diagram</span><h3 class="ll-fig-title">Inside a plant cell: tap any part</h3></div>{{ partial "visual/diagrams/plant-cell.html" . }}<p class="ll-status" data-ll-part-info aria-live="polite">Tap or press Enter on a part to see what it does.</p><div class="ll-controls"><button type="button" class="ll-btn" data-ll-labels aria-pressed="false">🙈 Hide labels (test yourself)</button></div></figure>
+              <figure class="ll-fig ll-fig--explain ll-reveal" data-ll="diagram"><div class="ll-fig-head"><span class="ll-fig-kind">Smart diagram</span><h3 class="ll-fig-title">Inside a plant cell: tap any part</h3></div>{{ partial "visual/diagrams/plant-cell.html" . }}<p class="ll-status" data-ll-part-info aria-live="polite">Tap or press Enter on a part to see what it does.</p><div class="ll-controls"><button type="button" class="ll-btn" data-ll-labels aria-pressed="false">Hide labels (test yourself)</button></div></figure>
             {{ else if and (not $isSci) (not (in (.Params.tags | default slice) "Assessment")) (findRE `generalisation|linear patterns|quadratic patterns|growing pattern|nth term|matchstick` $topic 1) }}
               {{ $pt := cond (findRE `staircase|triangular` $topic 1) "triangular" (cond (findRE `square numbers|squares on|quadratic` $topic 1) "squares" "matchsticks") }}
               {{ partial "visual/c-pattern-builder.html" (dict "id" "auto-pat" "pattern" $pt "title" "Explore a growing pattern: figure, table and graph together") }}
@@ -86,27 +86,27 @@
           {{ if or .Params.self_check .Params.sentence_starters .Params.quick_check .Params.journal_prompts .Params.exit_ticket .Params.differentiated }}
           <div class="rs-student-tools">
             <div class="rs-st-tabs" id="studentTabs">
-              {{ with .Params.self_check }}<button class="rs-st-tab active" data-st="check">✅ Check</button>{{ end }}
-              {{ with .Params.quick_check }}<button class="rs-st-tab" data-st="quiz">📊 Quiz</button>{{ end }}
-              {{ with .Params.sentence_starters }}<button class="rs-st-tab" data-st="starters">✏️ Starters</button>{{ end }}
-              {{ with .Params.differentiated }}<button class="rs-st-tab" data-st="diff">🎯 Tasks</button>{{ end }}
-              {{ with .Params.journal_prompts }}<button class="rs-st-tab" data-st="journal">📓 Reflect</button>{{ end }}
-              {{ with .Params.exit_ticket }}<button class="rs-st-tab" data-st="exit">🎫 Exit</button>{{ end }}
+              {{ with .Params.self_check }}<button class="rs-st-tab active" data-st="check">Check</button>{{ end }}
+              {{ with .Params.quick_check }}<button class="rs-st-tab" data-st="quiz">Quiz</button>{{ end }}
+              {{ with .Params.sentence_starters }}<button class="rs-st-tab" data-st="starters">Starters</button>{{ end }}
+              {{ with .Params.differentiated }}<button class="rs-st-tab" data-st="diff">Tasks</button>{{ end }}
+              {{ with .Params.journal_prompts }}<button class="rs-st-tab" data-st="journal">Reflect</button>{{ end }}
+              {{ with .Params.exit_ticket }}<button class="rs-st-tab" data-st="exit">Exit</button>{{ end }}
             </div>
             <div class="rs-st-panels" id="studentPanels">
               {{ with .Params.self_check }}<div class="rs-st-panel active" data-st="check">{{ range . }}<div class="rs-selfcheck-level"><h4>{{ .level }}</h4>{{ range .items }}<label class="rs-selfcheck-item"><input type="checkbox"><span>{{ . }}</span></label>{{ end }}</div>{{ end }}</div>{{ end }}
               {{ with .Params.quick_check }}<div class="rs-st-panel" data-st="quiz"><div class="rs-quickcheck-grid">{{ range . }}<div class="rs-qc-card rs-qc-{{ .type }}"><div class="rs-qc-type">{{ .type }}</div><div class="rs-qc-q">{{ .q }}</div><details class="rs-qc-answer"><summary>Answer</summary><p>{{ .a }}</p></details></div>{{ end }}</div></div>{{ end }}
-              {{ with .Params.sentence_starters }}<div class="rs-st-panel" data-st="starters">{{ with .approaching }}<div class="rs-starters-group"><h4>🟢 Approaching</h4>{{ range . }}<div class="rs-starter">"{{ . }}"</div>{{ end }}</div>{{ end }}{{ with .meeting }}<div class="rs-starters-group"><h4>🟡 Meeting</h4>{{ range . }}<div class="rs-starter">"{{ . }}"</div>{{ end }}</div>{{ end }}{{ with .exceeding }}<div class="rs-starters-group"><h4>🔴 Exceeding</h4>{{ range . }}<div class="rs-starter">"{{ . }}"</div>{{ end }}</div>{{ end }}</div>{{ end }}
-              {{ with .Params.differentiated }}<div class="rs-st-panel" data-st="diff"><div class="rs-diff-body"><div class="rs-diff-card rs-diff-approaching"><div class="rs-diff-level">🟢 Approaching</div><p>{{ .approaching }}</p></div><div class="rs-diff-card rs-diff-meeting"><div class="rs-diff-level">🟡 Meeting</div><p>{{ .meeting }}</p></div><div class="rs-diff-card rs-diff-exceeding"><div class="rs-diff-level">🔴 Exceeding</div><p>{{ .exceeding }}</p></div></div></div>{{ end }}
+              {{ with .Params.sentence_starters }}<div class="rs-st-panel" data-st="starters">{{ with .approaching }}<div class="rs-starters-group"><h4>Approaching</h4>{{ range . }}<div class="rs-starter">"{{ . }}"</div>{{ end }}</div>{{ end }}{{ with .meeting }}<div class="rs-starters-group"><h4>Meeting</h4>{{ range . }}<div class="rs-starter">"{{ . }}"</div>{{ end }}</div>{{ end }}{{ with .exceeding }}<div class="rs-starters-group"><h4>Exceeding</h4>{{ range . }}<div class="rs-starter">"{{ . }}"</div>{{ end }}</div>{{ end }}</div>{{ end }}
+              {{ with .Params.differentiated }}<div class="rs-st-panel" data-st="diff"><div class="rs-diff-body"><div class="rs-diff-card rs-diff-approaching"><div class="rs-diff-level">Approaching</div><p>{{ .approaching }}</p></div><div class="rs-diff-card rs-diff-meeting"><div class="rs-diff-level">Meeting</div><p>{{ .meeting }}</p></div><div class="rs-diff-card rs-diff-exceeding"><div class="rs-diff-level">Exceeding</div><p>{{ .exceeding }}</p></div></div></div>{{ end }}
               {{ with .Params.journal_prompts }}<div class="rs-st-panel" data-st="journal"><p class="rs-journal-intro">Pick one or two. Write honestly. There are no wrong answers.</p>{{ range . }}<div class="rs-journal-prompt">{{ . }}</div>{{ end }}</div>{{ end }}
               {{ with .Params.exit_ticket }}<div class="rs-st-panel" data-st="exit"><div class="rs-exit-header">Last 3 minutes. Answer on a sticky note or whiteboard</div>{{ range $i, $q := . }}<div class="rs-exit-q"><span class="rs-exit-num">{{ add $i 1 }}</span><span>{{ $q }}</span></div>{{ end }}</div>{{ end }}
             </div>
           </div>
           {{ end }}
 
-          {{ with .Params.hints }}<div class="stuck-section"><button class="stuck-toggle" onclick="this.parentElement.classList.toggle('open')"><span class="stuck-icon">💡</span><span>Stuck? Get a hint</span><svg class="stuck-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="stuck-hints">{{ range $i, $hint := . }}<div class="stuck-hint" data-n="{{ add $i 1 }}"><button class="stuck-hint-reveal" onclick="this.parentElement.classList.add('shown')">Show hint {{ add $i 1 }}</button><div class="stuck-hint-text">{{ $hint }}</div></div>{{ end }}</div></div>{{ end }}
+          {{ with .Params.hints }}<div class="stuck-section"><button class="stuck-toggle" onclick="this.parentElement.classList.toggle('open')"><span class="stuck-icon"></span><span>Stuck? Get a hint</span><svg class="stuck-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="stuck-hints">{{ range $i, $hint := . }}<div class="stuck-hint" data-n="{{ add $i 1 }}"><button class="stuck-hint-reveal" onclick="this.parentElement.classList.add('shown')">Show hint {{ add $i 1 }}</button><div class="stuck-hint-text">{{ $hint }}</div></div>{{ end }}</div></div>{{ end }}
 
-          {{ with .Params.sequence }}<div class="rs-sequence"><div class="rs-seq-label">📍 {{ .unit }}</div><div class="rs-seq-nav">{{ with .prev }}<a href="{{ . }}" class="rs-seq-link rs-seq-prev">← Previous</a>{{ else }}<span class="rs-seq-link rs-seq-start">▶ Start</span>{{ end }}{{ with .next }}<a href="{{ . }}" class="rs-seq-link rs-seq-next">{{ $.Params.sequence.next_label }} →</a>{{ end }}</div></div>{{ end }}
+          {{ with .Params.sequence }}<div class="rs-sequence"><div class="rs-seq-label">{{ .unit }}</div><div class="rs-seq-nav">{{ with .prev }}<a href="{{ . }}" class="rs-seq-link rs-seq-prev">← Previous</a>{{ else }}<span class="rs-seq-link rs-seq-start">▶ Start</span>{{ end }}{{ with .next }}<a href="{{ . }}" class="rs-seq-link rs-seq-next">{{ $.Params.sequence.next_label }} →</a>{{ end }}</div></div>{{ end }}
         </div>
 
         {{/* ── TEACHER TOOLKIT COLUMN. scrolls alongside content ── */}}
@@ -114,20 +114,20 @@
         <div class="rs-content-right">
           <div class="rs-toolkit-col">
             <div class="rs-toolkit-col-header">
-              <span class="rs-toolkit-col-icon">🧰</span>
+              <span class="rs-toolkit-col-icon"></span>
               <span class="rs-toolkit-col-title">Teacher Toolkit</span>
             </div>
 
             {{ with .Params.warmup }}
             <div class="rs-toolkit-card rs-toolkit-warmup">
-              <h4>🔥 Warm-Up <span>(5 min)</span></h4>
+              <h4>Warm-Up <span>(5 min)</span></h4>
               <p>{{ . }}</p>
             </div>
             {{ end }}
 
             {{ with .Params.teacher_moves }}
             <div class="rs-toolkit-card">
-              <h4>🧭 Teacher Moves</h4>
+              <h4>Teacher Moves</h4>
               {{ range . }}
               <div class="rs-toolkit-move">
                 <strong>{{ .title }}</strong>
@@ -139,7 +139,7 @@
 
             {{ with .Params.listen_for }}
             <div class="rs-toolkit-card">
-              <h4>👂 Listen For</h4>
+              <h4>Listen For</h4>
               {{ range . }}
               <div class="rs-toolkit-listen">
                 <span class="rs-toolkit-listen-level rs-toolkit-listen--{{ .level | urlize }}">{{ .level }}</span>
@@ -151,7 +151,7 @@
 
             {{ with .Params.misconceptions }}
             <a class="rs-toolkit-card" href="#myths-h" style="display:block;text-decoration:none;color:inherit">
-              <h4>⚠️ Misconceptions</h4>
+              <h4>Misconceptions</h4>
               <p style="margin:0">{{ len . }} myth-buster flip cards below the investigation →</p>
             </a>
             {{ end }}
@@ -168,11 +168,11 @@
             </div>
 
             {{/* ── AT A GLANCE ── */}}
-            <div class="rs-toolkit-card" style="border-left-color:var(--border)"><h4>📋 At a Glance</h4><dl class="rs-glance">{{ with $subject }}<div class="rs-glance-row"><dt>Subject</dt><dd>{{ . }}</dd></div>{{ end }}{{ with index .Params.year_levels 0 }}<div class="rs-glance-row"><dt>Grade</dt><dd>{{ . }}{{ with index $.Params.year_levels 1 }} & {{ . }}{{ end }}</dd></div>{{ end }}{{ with index .Params "key-concepts" }}{{ range . }}<div class="rs-glance-row"><dt>Key Concept</dt><dd><a href="/key-concepts/{{ . | urlize }}/" style="color:var(--teal);font-weight:600;text-decoration:none">{{ . }}</a></dd></div>{{ end }}{{ end }}{{ with index .Params "global-contexts" }}{{ range . }}<div class="rs-glance-row"><dt>Global Context</dt><dd><a href="/global-contexts/{{ . | urlize }}/" style="color:var(--teal);text-decoration:none">{{ . }}</a></dd></div>{{ end }}{{ end }}</dl>{{ with .Params.formula }}<div class="rs-formula">{{ . }}</div>{{ end }}{{ with .Params.statement_of_inquiry }}<div class="rs-soi"><span class="rs-soi-label">Statement of Inquiry</span>{{ . }}</div>{{ end }}</div>
+            <div class="rs-toolkit-card" style="border-left-color:var(--border)"><h4>At a Glance</h4><dl class="rs-glance">{{ with $subject }}<div class="rs-glance-row"><dt>Subject</dt><dd>{{ . }}</dd></div>{{ end }}{{ with index .Params.year_levels 0 }}<div class="rs-glance-row"><dt>Grade</dt><dd>{{ . }}{{ with index $.Params.year_levels 1 }} & {{ . }}{{ end }}</dd></div>{{ end }}{{ with index .Params "key-concepts" }}{{ range . }}<div class="rs-glance-row"><dt>Key Concept</dt><dd><a href="/key-concepts/{{ . | urlize }}/" style="color:var(--teal);font-weight:600;text-decoration:none">{{ . }}</a></dd></div>{{ end }}{{ end }}{{ with index .Params "global-contexts" }}{{ range . }}<div class="rs-glance-row"><dt>Global Context</dt><dd><a href="/global-contexts/{{ . | urlize }}/" style="color:var(--teal);text-decoration:none">{{ . }}</a></dd></div>{{ end }}{{ end }}</dl>{{ with .Params.formula }}<div class="rs-formula">{{ . }}</div>{{ end }}{{ with .Params.statement_of_inquiry }}<div class="rs-soi"><span class="rs-soi-label">Statement of Inquiry</span>{{ . }}</div>{{ end }}</div>
 
             {{/* ── EAL SUPPORT ── */}}
             <div class="rs-toolkit-card rs-eal" style="border-left-color:var(--border)">
-              <h4>🌏 EAL Support</h4>
+              <h4>EAL Support</h4>
               <p class="rs-eal-intro">Key words for this investigation:</p>
               <div class="rs-eal-terms">{{ range first 8 .Params.tags }}{{ if not (or (hasPrefix . "Criterion") (hasPrefix . "Grade") (hasPrefix . "MYP") (eq . "Assessment") (eq . "Exemplars") (eq . "Annotated Student Work")) }}<span class="rs-eal-term">{{ . }}</span>{{ end }}{{ end }}</div>
               <div class="rs-eal-frames">
@@ -180,12 +180,12 @@
                 <div class="rs-eal-frame">"The pattern shows that _____."</div>
                 <div class="rs-eal-frame">"My evidence is _____."</div>
               </div>
-              <a href="/vocabulary/" class="rs-eal-link">📖 Full Visual Vocabulary →</a>
+              <a href="/vocabulary/" class="rs-eal-link">Full Visual Vocabulary →</a>
             </div>
 
             {{/* ── CONNECTED RESOURCES ── */}}
             {{ $related := .Site.RegularPages.Related . | first 5 }}{{ if $related }}
-            <div class="rs-toolkit-card" style="border-left-color:var(--border)"><h4>🗺️ Connected</h4><div class="rs-map-nodes">{{ range $related }}<a href="{{ .RelPermalink }}" class="rs-map-node" title="{{ .Title }}"><span class="rs-map-dot"></span><span>{{ .Title | truncate 35 "" }}</span></a>{{ end }}</div></div>
+            <div class="rs-toolkit-card" style="border-left-color:var(--border)"><h4>Connected</h4><div class="rs-map-nodes">{{ range $related }}<a href="{{ .RelPermalink }}" class="rs-map-node" title="{{ .Title }}"><span class="rs-map-dot"></span><span>{{ .Title | truncate 35 "" }}</span></a>{{ end }}</div></div>
             {{ end }}
 
             {{/* ── TOPIC TAGS ── */}}
@@ -195,7 +195,7 @@
             {{ $interactiveSidebar := partial "interactive-map.html" . }}
             {{ if $interactiveSidebar.slug }}
             <a href="/students/help/#{{ $interactiveSidebar.slug }}" class="rs-toolkit-card rs-sidebar-interactive" style="border-left-color:var(--border);text-decoration:none;display:flex;align-items:center;gap:10px">
-              <span class="rs-si-icon">🔍</span>
+              <span class="rs-si-icon"></span>
               <div>
                 <div class="rs-si-title">Visual Explainer</div>
                 <div class="rs-si-topic">Understand {{ $interactiveSidebar.title }}</div>
@@ -206,9 +206,9 @@
 
             {{/* ── QUICK LINKS ── */}}
             <div class="rs-toolkit-links">
-              <a href="/students/">🎓 Students</a>
-              <a href="/revision/">📖 Revision</a>
-              <a href="/vocabulary/">🔤 Vocabulary</a>
+              <a href="/students/">Students</a>
+              <a href="/revision/">Revision</a>
+              <a href="/vocabulary/">Vocabulary</a>
             </div>
           </div>
         </div>
@@ -223,10 +223,10 @@
               </div>
             </div>
 
-            <div class="rs-toolkit-card" style="border-left-color:var(--border)"><h4>📋 At a Glance</h4><dl class="rs-glance">{{ with $subject }}<div class="rs-glance-row"><dt>Subject</dt><dd>{{ . }}</dd></div>{{ end }}{{ with index .Params.year_levels 0 }}<div class="rs-glance-row"><dt>Grade</dt><dd>{{ . }}{{ with index $.Params.year_levels 1 }} & {{ . }}{{ end }}</dd></div>{{ end }}{{ with index .Params "key-concepts" }}{{ range . }}<div class="rs-glance-row"><dt>Key Concept</dt><dd><a href="/key-concepts/{{ . | urlize }}/" style="color:var(--teal);font-weight:600;text-decoration:none">{{ . }}</a></dd></div>{{ end }}{{ end }}{{ with index .Params "global-contexts" }}{{ range . }}<div class="rs-glance-row"><dt>Global Context</dt><dd><a href="/global-contexts/{{ . | urlize }}/" style="color:var(--teal);text-decoration:none">{{ . }}</a></dd></div>{{ end }}{{ end }}</dl>{{ with .Params.formula }}<div class="rs-formula">{{ . }}</div>{{ end }}{{ with .Params.statement_of_inquiry }}<div class="rs-soi"><span class="rs-soi-label">Statement of Inquiry</span>{{ . }}</div>{{ end }}</div>
+            <div class="rs-toolkit-card" style="border-left-color:var(--border)"><h4>At a Glance</h4><dl class="rs-glance">{{ with $subject }}<div class="rs-glance-row"><dt>Subject</dt><dd>{{ . }}</dd></div>{{ end }}{{ with index .Params.year_levels 0 }}<div class="rs-glance-row"><dt>Grade</dt><dd>{{ . }}{{ with index $.Params.year_levels 1 }} & {{ . }}{{ end }}</dd></div>{{ end }}{{ with index .Params "key-concepts" }}{{ range . }}<div class="rs-glance-row"><dt>Key Concept</dt><dd><a href="/key-concepts/{{ . | urlize }}/" style="color:var(--teal);font-weight:600;text-decoration:none">{{ . }}</a></dd></div>{{ end }}{{ end }}{{ with index .Params "global-contexts" }}{{ range . }}<div class="rs-glance-row"><dt>Global Context</dt><dd><a href="/global-contexts/{{ . | urlize }}/" style="color:var(--teal);text-decoration:none">{{ . }}</a></dd></div>{{ end }}{{ end }}</dl>{{ with .Params.formula }}<div class="rs-formula">{{ . }}</div>{{ end }}{{ with .Params.statement_of_inquiry }}<div class="rs-soi"><span class="rs-soi-label">Statement of Inquiry</span>{{ . }}</div>{{ end }}</div>
 
             <div class="rs-toolkit-card rs-eal" style="border-left-color:var(--border)">
-              <h4>🌏 EAL Support</h4>
+              <h4>EAL Support</h4>
               <p class="rs-eal-intro">Key words for this investigation:</p>
               <div class="rs-eal-terms">{{ range first 8 .Params.tags }}{{ if not (or (hasPrefix . "Criterion") (hasPrefix . "Grade") (hasPrefix . "MYP") (eq . "Assessment") (eq . "Exemplars") (eq . "Annotated Student Work")) }}<span class="rs-eal-term">{{ . }}</span>{{ end }}{{ end }}</div>
               <div class="rs-eal-frames">
@@ -234,11 +234,11 @@
                 <div class="rs-eal-frame">"The pattern shows that _____."</div>
                 <div class="rs-eal-frame">"My evidence is _____."</div>
               </div>
-              <a href="/vocabulary/" class="rs-eal-link">📖 Full Visual Vocabulary →</a>
+              <a href="/vocabulary/" class="rs-eal-link">Full Visual Vocabulary →</a>
             </div>
 
             {{ $related := .Site.RegularPages.Related . | first 5 }}{{ if $related }}
-            <div class="rs-toolkit-card" style="border-left-color:var(--border)"><h4>🗺️ Connected</h4><div class="rs-map-nodes">{{ range $related }}<a href="{{ .RelPermalink }}" class="rs-map-node" title="{{ .Title }}"><span class="rs-map-dot"></span><span>{{ .Title | truncate 35 "" }}</span></a>{{ end }}</div></div>
+            <div class="rs-toolkit-card" style="border-left-color:var(--border)"><h4>Connected</h4><div class="rs-map-nodes">{{ range $related }}<a href="{{ .RelPermalink }}" class="rs-map-node" title="{{ .Title }}"><span class="rs-map-dot"></span><span>{{ .Title | truncate 35 "" }}</span></a>{{ end }}</div></div>
             {{ end }}
           </div>
         </div>
@@ -262,7 +262,7 @@
 
 {{ partial "related-resources.html" . }}
 
-<section class="engagement-strip"><div class="engagement-inner"><div id="random-curiosity"></div><div class="rs-related-games"><h3>🎮 Related Games</h3>{{ $games := where (where .Site.RegularPages "Section" "resources") "Params.resource_types" "intersect" (slice "Interactive Game") }}{{ $subjectGames := where $games "Params.subjects" "intersect" (slice $subject) }}{{ range first 3 $subjectGames }}<a href="{{ .RelPermalink }}" class="rs-game-link"><span>🎮</span><span>{{ .Title }}</span></a>{{ end }}{{ if not $subjectGames }}{{ range first 3 $games }}<a href="{{ .RelPermalink }}" class="rs-game-link"><span>🎮</span><span>{{ .Title }}</span></a>{{ end }}{{ end }}</div></div></section>
+<section class="engagement-strip"><div class="engagement-inner"><div id="random-curiosity"></div><div class="rs-related-games"><h3>Related Games</h3>{{ $games := where (where .Site.RegularPages "Section" "resources") "Params.resource_types" "intersect" (slice "Interactive Game") }}{{ $subjectGames := where $games "Params.subjects" "intersect" (slice $subject) }}{{ range first 3 $subjectGames }}<a href="{{ .RelPermalink }}" class="rs-game-link"><span></span><span>{{ .Title }}</span></a>{{ end }}{{ if not $subjectGames }}{{ range first 3 $games }}<a href="{{ .RelPermalink }}" class="rs-game-link"><span></span><span>{{ .Title }}</span></a>{{ end }}{{ end }}</div></div></section>
 
 {{/* ── LESSON DATA. injected as JSON for Present mode ── */}}
 {{ $lessonData := dict
@@ -298,8 +298,8 @@
       <span>LearnLattice</span>
     </div>
     <div class="cm-view-toggle" id="cmViewToggle">
-      <button class="cm-view-btn active" data-view="teacher" title="Teacher view. Includes pedagogical notes">🧭 Teacher</button>
-      <button class="cm-view-btn" data-view="student" title="Student view. Project this for the class">🎓 Student</button>
+      <button class="cm-view-btn active" data-view="teacher" title="Teacher view. Includes pedagogical notes">Teacher</button>
+      <button class="cm-view-btn" data-view="student" title="Student view. Project this for the class">Student</button>
     </div>
     <div class="cm-controls">
       <div class="cm-timer-display" id="cmTimerDisplay" style="display:none">
@@ -308,7 +308,7 @@
         <button class="cm-timer-btn" id="cmTimerReset" title="Reset timer">↺</button>
       </div>
       <span class="cm-counter" id="cmCounter"></span>
-      <button class="cm-close" id="cmClose" title="Exit (Esc)">✕</button>
+      <button class="cm-close" id="cmClose" title="Exit (Esc)"></button>
     </div>
   </div>
   <div class="cm-stage" id="cmStage"></div>

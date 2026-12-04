@@ -22,7 +22,7 @@ The fix is cheaper than you think: use the place you are already standing.
 
 ## What I Mean by Local Context
 
-I teach at an international school in Nanjing. That gives me access to a specific set of contexts that no textbook publisher will ever provide:
+I teach at an international school in a large city. That gives me access to a specific set of contexts that no textbook publisher will ever provide:
 
 - Air quality data that fluctuates wildly with the seasons and is personal to every student who walks to school
 - A campus pond with measurable pH, temperature gradients, and an ecosystem that changes visibly across the school year
@@ -43,9 +43,9 @@ Students who measured near the inlet found different pH values than students who
 
 The same investigation using a hypothetical pond would have worked procedurally. But no student would have walked back to the actual pond at lunch to check whether their reading still held. Three of my students did that. Context creates ownership.
 
-**The Nanjing Metro Investigation (Grade 6 Mathematics, Criterion A + D)**
+**The City Metro Investigation (Grade 6 Mathematics, Criterion A + D)**
 
-Nanjing's metro system has clear data: distances between stations, journey times, ticket prices. I gave students a simplified map and asked: *Is it always faster to take the metro than walk? For which distances does the metro stop being worth it?*
+Our city's metro system has clear data: distances between stations, journey times, ticket prices. I gave students a simplified map and asked: *Is it always faster to take the metro than walk? For which distances does the metro stop being worth it?*
 
 This requires unit conversion (metres and kilometres), rate calculations (walking speed versus metro speed including wait times), and graphical representation (at what distance do the two lines cross?). The mathematics is rich. But the reason students engaged was that they take the metro. They have waited on that platform. They have made the walk-or-ride decision with their parents.
 
@@ -53,7 +53,7 @@ One student plotted the break-even point and announced, genuinely irritated, tha
 
 **The Air Quality Investigation (Grade 8 Science, Criterion B + C)**
 
-Nanjing has a publicly accessible AQI (Air Quality Index) feed that updates hourly. I pulled thirty days of data, printed it on A3 sheets, and asked: *What patterns exist in Nanjing's air quality, and what factors might explain them?*
+Our city has a publicly accessible AQI (Air Quality Index) feed that updates hourly. I pulled thirty days of data, printed it on A3 sheets, and asked: *What patterns exist in our city's air quality, and what factors might explain them?*
 
 This is deliberately open. Students could analyse by time of day, day of the week, weather conditions, or wind direction. Each angle produces different patterns. Groups that correlated AQI with wind direction discovered that pollution often arrives from industrial zones to the northwest — a finding they could verify with a map and five minutes of research.
 

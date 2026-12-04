@@ -45,7 +45,7 @@
       tb.innerHTML = rows;
       var msg = d.pts.length + ' points plotted.';
       if (state.fit && f) msg += ' Line of best fit: ' + d.head[1] + ' ≈ ' + f.m.toFixed(2) + ' × ' + d.head[0] + (f.c >= 0 ? ' + ' : ' − ') + Math.abs(f.c).toFixed(2) + ' (R² = ' + f.r2.toFixed(2) + ').';
-      if (state.anom) msg += an.length ? ' ⚠ ' + an.length + ' possible anomal' + (an.length > 1 ? 'ies' : 'y') + ' (ringed in red): check or repeat that trial.' : ' No clear anomalies.';
+      if (state.anom) msg += an.length ? ' ' + an.length + ' possible anomal' + (an.length > 1 ? 'ies' : 'y') + ' (ringed in red): check or repeat that trial.' : ' No clear anomalies.';
       status.textContent = msg;
     }
     ta.addEventListener('input', draw);

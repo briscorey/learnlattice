@@ -4,8 +4,8 @@
 {{ with .Params.subjects }}{{ $subject = index . 0 | urlize }}{{ $subjectLabel = index . 0 }}{{ end }}
 {{ with .Params.resource_types }}{{ $resourceType = index . 0 }}{{ end }}
 
-{{ $typeIcons := dict "Investigation Pack" "🔍" "Unit Plan" "📋" "Worksheet" "📝" "Lab Activity" "🧪" "Interactive Game" "🎮" "Simulation Activity" "🧪" "Fieldwork Study" "🌿" "Observation Log" "👁" "Data Analysis" "📊" "Case Study" "📂" "Comparison Task" "⚖️" }}
-{{ $typeIcon := index $typeIcons $resourceType | default "📄" }}
+{{ $typeIcons := dict "Investigation Pack" "" "Unit Plan" "" "Worksheet" "" "Lab Activity" "" "Interactive Game" "" "Simulation Activity" "" "Fieldwork Study" "" "Observation Log" "" "Data Analysis" "" "Case Study" "" "Comparison Task" "" }}
+{{ $typeIcon := index $typeIcons $resourceType | default "" }}
 
 {{ $subjectColor := "teal" }}
 {{ if eq $subject "mathematics" }}{{ $subjectColor = "teal" }}{{ end }}
@@ -27,7 +27,7 @@
 {{ if eq $subject "science" }}{{ $svgFile = "physics" }}{{ end }}
 
 <a class="resource-card" href="{{ .RelPermalink }}" data-subject="{{ $subjectColor }}">
-  {{ if .Params.teacher_moves }}<span class="resource-tm-badge" title="Has Teacher Moves">🧭</span>{{ end }}
+  {{ if .Params.teacher_moves }}<span class="resource-tm-badge" title="Has Teacher Moves"></span>{{ end }}
   <div class="resource-thumb rc-{{ $subjectColor }}">
     <img class="resource-thumb-svg" src="/img/subjects/{{ $svgFile }}.svg" alt="" loading="lazy" aria-hidden="true">
     {{ with .Params.formula }}<div class="formula">{{ . }}</div>{{ end }}
@@ -37,12 +37,12 @@
     </div>
     {{/* Hover preview */}}
     <div class="resource-peek">
-      {{ with .Params.self_check }}<span class="peek-badge" title="Self-assessment checklist">✅</span>{{ end }}
-      {{ with .Params.hints }}<span class="peek-badge" title="Has hints">💡</span>{{ end }}
-      {{ with .Params.warmup }}<span class="peek-badge" title="Warm-up activity">🔥</span>{{ end }}
-      {{ with .Params.handout_url }}<span class="peek-badge" title="Printable handout">📄</span>{{ end }}
-      {{ with .Params.quick_check }}<span class="peek-badge" title="Quick check quiz">📊</span>{{ end }}
-      {{ with .Params.differentiated }}<span class="peek-badge" title="Differentiated tasks">🎯</span>{{ end }}
+      {{ with .Params.self_check }}<span class="peek-badge" title="Self-assessment checklist"></span>{{ end }}
+      {{ with .Params.hints }}<span class="peek-badge" title="Has hints"></span>{{ end }}
+      {{ with .Params.warmup }}<span class="peek-badge" title="Warm-up activity"></span>{{ end }}
+      {{ with .Params.handout_url }}<span class="peek-badge" title="Printable handout"></span>{{ end }}
+      {{ with .Params.quick_check }}<span class="peek-badge" title="Quick check quiz"></span>{{ end }}
+      {{ with .Params.differentiated }}<span class="peek-badge" title="Differentiated tasks"></span>{{ end }}
     </div>
   </div>
   <div class="resource-body">
@@ -52,9 +52,9 @@
     <div class="resource-meta">
       {{ with .Params.difficulty }}
       <span class="resource-difficulty resource-difficulty--{{ . }}">
-        {{ if eq . "approaching" }}🟢 Approaching{{ end }}
-        {{ if eq . "meeting" }}🟡 Meeting{{ end }}
-        {{ if eq . "exceeding" }}🔴 Exceeding{{ end }}
+        {{ if eq . "approaching" }}Approaching{{ end }}
+        {{ if eq . "meeting" }}Meeting{{ end }}
+        {{ if eq . "exceeding" }}Exceeding{{ end }}
       </span>
       {{ end }}
       {{ range first 2 .Params.year_levels }}

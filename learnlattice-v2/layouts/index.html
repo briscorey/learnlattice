@@ -4,20 +4,20 @@
 {{ $games := where $resources "Params.resource_types" "intersect" (slice "Interactive Game") }}
 {{ $totalGames := len $games }}
 {{ $teach := slice
-  (dict "title" "Assessment hub" "url" "/assessment/" "icon" "📊" "desc" "Level ladders, exemplars, rubrics")
-  (dict "title" "Unit planning" "url" "/unit-planning/" "icon" "🧭" "desc" "Concepts, contexts, unit plans")
-  (dict "title" "Investigations" "url" "/investigations/" "icon" "🔬" "desc" "Search every free pack")
-  (dict "title" "Enhanced MYP" "url" "/enhanced-myp/" "icon" "🌊" "desc" "2028 timeline and tools")
-  (dict "title" "Thinking task" "url" "/thinking-task/" "icon" "🧠" "desc" "A free starter every week")
-  (dict "title" "Games" "url" "/games/" "icon" "🎮" "desc" "Learn through play")
+  (dict "title" "Assessment hub" "url" "/assessment/" "icon" "" "desc" "Level ladders, exemplars, rubrics")
+  (dict "title" "Unit planning" "url" "/unit-planning/" "icon" "" "desc" "Concepts, contexts, unit plans")
+  (dict "title" "Investigations" "url" "/investigations/" "icon" "" "desc" "Search every free pack")
+  (dict "title" "Enhanced MYP" "url" "/enhanced-myp/" "icon" "" "desc" "2028 timeline and tools")
+  (dict "title" "Thinking task" "url" "/thinking-task/" "icon" "" "desc" "A free starter every week")
+  (dict "title" "Games" "url" "/games/" "icon" "" "desc" "Learn through play")
 }}
 {{ $learn := slice
-  (dict "title" "Understand it" "url" "/understand/" "icon" "🎓" "desc" "Interactive explainers")
-  (dict "title" "Games" "url" "/games/" "icon" "🎮" "desc" "Play and practise")
-  (dict "title" "Revision" "url" "/revision/" "icon" "📖" "desc" "Quizzes and checklists")
-  (dict "title" "Vocabulary" "url" "/vocabulary/" "icon" "🔤" "desc" "Visual word lists")
-  (dict "title" "Student hub" "url" "/students/" "icon" "🎒" "desc" "Help and practice")
-  (dict "title" "Patterns" "url" "/understand/growing-patterns/" "icon" "🔵" "desc" "Try the pattern builder")
+  (dict "title" "Understand it" "url" "/understand/" "icon" "" "desc" "Interactive explainers")
+  (dict "title" "Games" "url" "/games/" "icon" "" "desc" "Play and practise")
+  (dict "title" "Revision" "url" "/revision/" "icon" "" "desc" "Quizzes and checklists")
+  (dict "title" "Vocabulary" "url" "/vocabulary/" "icon" "" "desc" "Visual word lists")
+  (dict "title" "Student hub" "url" "/students/" "icon" "" "desc" "Help and practice")
+  (dict "title" "Patterns" "url" "/understand/growing-patterns/" "icon" "" "desc" "Try the pattern builder")
 }}
 
 <!-- ── HERO. full-bleed, wider ── -->
@@ -78,8 +78,8 @@
     <aside class="hp-start-panel ll-path" data-ll="path">
       <h2>Find what you need</h2>
       <div class="ll-path-tabs" role="tablist" aria-label="Choose your path">
-        <button type="button" role="tab" id="path-teach" aria-controls="panel-teach" aria-selected="true">🧑‍🏫 I teach</button>
-        <button type="button" role="tab" id="path-learn" aria-controls="panel-learn" aria-selected="false" tabindex="-1">🎒 I'm a student</button>
+        <button type="button" role="tab" id="path-teach" aria-controls="panel-teach" aria-selected="true">I teach</button>
+        <button type="button" role="tab" id="path-learn" aria-controls="panel-learn" aria-selected="false" tabindex="-1">I'm a student</button>
       </div>
       <div class="hp-start-grid ll-path-panel" id="panel-teach" role="tabpanel" aria-labelledby="path-teach">{{ range $teach }}<a class="hp-start-card" href="{{ .url }}"><span class="hp-start-icon">{{ .icon }}</span><span class="hp-start-info"><strong>{{ .title }}</strong><small>{{ .desc }}</small></span></a>{{ end }}</div>
       <div class="hp-start-grid ll-path-panel" id="panel-learn" role="tabpanel" aria-labelledby="path-learn" hidden>{{ range $learn }}<a class="hp-start-card" href="{{ .url }}"><span class="hp-start-icon">{{ .icon }}</span><span class="hp-start-info"><strong>{{ .title }}</strong><small>{{ .desc }}</small></span></a>{{ end }}</div>
@@ -87,63 +87,13 @@
   </div>
 </section>
 
-<!-- ── CREDIBILITY STRIP. what makes this trustworthy ── -->
-<section class="hp-cred" aria-label="Credentials">
-  <div class="hp-cred-inner">
-    <div class="hp-cred-item">
-      <span class="hp-cred-icon">🏫</span>
-      <div>
-        <strong>Built by a Working Teacher</strong>
-        <span>13 years across Australian public and international schools</span>
-      </div>
-    </div>
-    <div class="hp-cred-divider"></div>
-    <div class="hp-cred-item">
-      <span class="hp-cred-icon">🧪</span>
-      <div>
-        <strong>Classroom-Tested, Then Revised</strong>
-        <span>Every resource has been taught, broken, fixed, and taught again</span>
-      </div>
-    </div>
-    <div class="hp-cred-divider"></div>
-    <div class="hp-cred-item">
-      <span class="hp-cred-icon">🌏</span>
-      <div>
-        <strong>Designed for International Classrooms</strong>
-        <span>EAL scaffolding and diverse contexts are built in, not bolted on</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── STATS BAR. dark, full-bleed, confident ── -->
-<section class="hp-stats" aria-label="Site statistics">
-  <div class="hp-stats-inner">
-    <div class="hp-stat">
-      <span class="hp-stat-num">{{ $totalGames }}</span>
-      <span class="hp-stat-label">Interactive games</span>
-    </div>
-    <div class="hp-stat">
-      <span class="hp-stat-num">4</span>
-      <span class="hp-stat-label">MYP criteria mapped</span>
-    </div>
-    <div class="hp-stat">
-      <span class="hp-stat-num">6</span>
-      <span class="hp-stat-label">Science disciplines</span>
-    </div>
-    <div class="hp-stat">
-      <span class="hp-stat-num">Free</span>
-      <span class="hp-stat-label">Forever · CC BY-SA</span>
-    </div>
-  </div>
-</section>
 
 <!-- ── FEATURED FLAGSHIPS ── -->
 {{ partial "featured-investigations.html" . }}
 
 <!-- ── STUDENT QUICK-FIND ── -->
 <section class="ll-hub-body" aria-labelledby="galaxy-h" style="padding-top:2.5rem;padding-bottom:1rem">
-  <h2 id="galaxy-h" style="text-align:center">🌌 The whole library at a glance</h2>
+  <h2 id="galaxy-h" style="text-align:center">The whole library at a glance</h2>
   <p style="text-align:center;max-width:60ch;margin:0 auto">Every MYP key concept, sized by how many free resources explore it. Click a star to dive in.</p>
   {{ partial "visual/galaxy.html" . }}
 </section>
@@ -179,8 +129,8 @@
       <div class="hp-stuck-pills">
         <a href="/students/help/#algebra" class="hp-stuck-pill">𝑥 Algebra</a>
         <a href="/students/help/#fractions" class="hp-stuck-pill">½ Fractions</a>
-        <a href="/students/help/#forces" class="hp-stuck-pill">💪 Forces</a>
-        <a href="/students/help/#cells" class="hp-stuck-pill">🔬 Cells</a>
+        <a href="/students/help/#forces" class="hp-stuck-pill">Forces</a>
+        <a href="/students/help/#cells" class="hp-stuck-pill">Cells</a>
         <a href="/students/help/" class="hp-stuck-pill hp-stuck-more">All 24 →</a>
       </div>
     </div>
@@ -197,22 +147,22 @@
     </div>
     <div class="hp-promise-grid">
       <div class="hp-promise-card">
-        <div class="hp-promise-icon">🎯</div>
+        <div class="hp-promise-icon"></div>
         <h3>Starts with essential questions</h3>
         <p>Every unit begins with a question worth arguing about. Not a topic heading.</p>
       </div>
       <div class="hp-promise-card">
-        <div class="hp-promise-icon">🔍</div>
+        <div class="hp-promise-icon"></div>
         <h3>Built for genuine inquiry</h3>
         <p>Low-floor, high-ceiling tasks that let every student enter and no student coast.</p>
       </div>
       <div class="hp-promise-card">
-        <div class="hp-promise-icon">📋</div>
+        <div class="hp-promise-icon"></div>
         <h3>MYP criteria made explicit</h3>
         <p>Assessment connections are built in, not bolted on. Every resource shows which criteria it targets.</p>
       </div>
       <div class="hp-promise-card">
-        <div class="hp-promise-icon">🌍</div>
+        <div class="hp-promise-icon"></div>
         <h3>Written for international classrooms</h3>
         <p>Task language is chosen carefully for students whose first language isn't English.</p>
       </div>
@@ -224,7 +174,7 @@
 <!-- ── FOR LEADERS. subtle, one callout ── -->
 <section class="hp-leaders reveal">
   <div class="hp-leaders-inner">
-    <div class="hp-leaders-icon">📋</div>
+    <div class="hp-leaders-icon"></div>
     <div class="hp-leaders-text">
       <h3>Sharing with your department?</h3>
       <p>Every resource on LearnLattice is free, requires no login, and is licensed CC BY-SA 4.0. Teachers can use, adapt, and print anything here. Browse by <a href="/assessment/">MYP criterion</a> to support moderation conversations, or explore the <a href="/blog/">blog</a> for professional reading on inquiry-based practice.</p>

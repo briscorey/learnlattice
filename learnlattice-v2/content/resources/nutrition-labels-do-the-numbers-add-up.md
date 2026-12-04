@@ -320,7 +320,7 @@ If a student seems uncomfortable, offer an alternative focus: comparing pet food
 
 ### Adaptation for EAL Learners
 
-- Provide a bilingual label (Chinese + English) as the starting point — many products in Nanjing have both
+- Provide a bilingual label (Chinese + English) as the starting point — many products sold in China have both
 - Create a visual vocabulary card with diagrams: carbohydrate → bread/rice image, protein → meat/egg image, fat → oil/butter image
 - Use colour-coding: always show carbohydrates in orange, protein in red, fat in yellow (consistent with many label colour systems)
 - Allow students to present their label design with annotations in their first language alongside English

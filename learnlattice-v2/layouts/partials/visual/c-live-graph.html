@@ -1,11 +1,11 @@
 {{- $data := trim (.inner | default "") "\n " | default "Temperature (°C), Time (s)\n20, 118\n30, 92\n40, 74\n50, 86\n60, 49\n70, 41" -}}
 <figure class="ll-fig ll-fig--investigate ll-reveal" data-ll="graph" aria-labelledby="lg-{{ .id }}">
   <div class="ll-fig-head"><span class="ll-fig-kind">Live graph</span><span class="ll-crit ll-crit--c">Criterion C</span><h3 class="ll-fig-title" id="lg-{{ .id }}">{{ .title | default "Paste your data: plot it, fit it, find the anomaly" }}</h3></div>
-  <p class="ll-prompt"><span>📈</span><span><b>Try it:</b> edit the numbers (one "x, y" pair per line; the first line is the axis labels). Can you spot the anomaly before the computer does?</span></p>
+  <p class="ll-prompt"><span></span><span><b>Try it:</b> edit the numbers (one "x, y" pair per line; the first line is the axis labels). Can you spot the anomaly before the computer does?</span></p>
   <div class="ll-vl-grid">
     <div class="ll-panel"><h4>Data</h4><textarea class="ll-graph-input" aria-label="Data, one x, y pair per line">{{ $data }}</textarea><table class="ll-table" data-table style="margin-top:.6rem"></table></div>
     <div class="ll-panel"><h4>Graph</h4><svg data-graph viewBox="0 0 520 320" role="img" aria-label="Scatter graph of the data"></svg>
-      <div class="ll-controls"><button type="button" class="ll-btn" data-fit aria-pressed="false">📏 Line of best fit</button><button type="button" class="ll-btn" data-anom aria-pressed="false">🔎 Spot anomalies</button></div>
+      <div class="ll-controls"><button type="button" class="ll-btn" data-fit aria-pressed="false">Line of best fit</button><button type="button" class="ll-btn" data-anom aria-pressed="false">Spot anomalies</button></div>
     </div>
   </div>
   <p class="ll-status" data-status role="status" aria-live="polite"></p>

@@ -28,10 +28,10 @@ The ones who get it can point at a picture and tell you where every number comes
 {{< figure-box title="Four steps, always in this order" kind="Sequence" color="#7c3aed" >}}
 <svg viewBox="0 0 760 140" role="img" aria-label="Build, table, rule, justify">
   <g text-anchor="middle" font-weight="700">
-    <rect x="8" y="20" width="170" height="100" rx="18" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/><text x="93" y="60" font-size="28">🪵</text><text x="93" y="96" font-size="16" fill="#0f766e">1. Build</text>
-    <rect x="200" y="20" width="170" height="100" rx="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/><text x="285" y="60" font-size="28">📋</text><text x="285" y="96" font-size="16" fill="#075985">2. Table</text>
-    <rect x="392" y="20" width="170" height="100" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/><text x="477" y="60" font-size="28">✏️</text><text x="477" y="96" font-size="16" fill="#92400e">3. Rule</text>
-    <rect x="584" y="20" width="170" height="100" rx="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/><text x="669" y="60" font-size="28">💡</text><text x="669" y="96" font-size="16" fill="#5b21b6">4. Justify</text>
+    <rect x="8" y="20" width="170" height="100" rx="18" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/><text x="93" y="96" font-size="16" fill="#0f766e">1. Build</text>
+    <rect x="200" y="20" width="170" height="100" rx="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/><text x="285" y="96" font-size="16" fill="#075985">2. Table</text>
+    <rect x="392" y="20" width="170" height="100" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/><text x="477" y="96" font-size="16" fill="#92400e">3. Rule</text>
+    <rect x="584" y="20" width="170" height="100" rx="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/><text x="669" y="96" font-size="16" fill="#5b21b6">4. Justify</text>
   </g>
   <g fill="#94a3b8"><polygon points="182,62 194,70 182,78"/><polygon points="374,62 386,70 374,78"/><polygon points="566,62 578,70 566,78"/></g>
 </svg>

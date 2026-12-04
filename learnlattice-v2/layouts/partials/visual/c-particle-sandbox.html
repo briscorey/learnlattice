@@ -1,14 +1,14 @@
 {{- $mp := .mp | default "0" -}}{{- $bp := .bp | default "100" -}}{{- $sub := .substance | default "water" -}}
 <figure class="ll-fig ll-fig--explain ll-reveal" data-ll="particles" data-mp="{{ $mp }}" data-bp="{{ $bp }}" aria-labelledby="ps-{{ .id }}">
   <div class="ll-fig-head"><span class="ll-fig-kind">Particle sandbox</span><h3 class="ll-fig-title" id="ps-{{ .id }}">{{ .title | default (printf "Heat and cool %s: watch the particles" $sub) }}</h3></div>
-  <p class="ll-prompt"><span>🌡</span><span><b>Predict:</b> what will the particles do at {{ $mp }} °C and at {{ $bp }} °C? Drag the temperature to find out.</span></p>
+  <p class="ll-prompt"><span></span><span><b>Predict:</b> what will the particles do at {{ $mp }} °C and at {{ $bp }} °C? Drag the temperature to find out.</span></p>
   <canvas class="ll-canvas" role="img" aria-label="Animated particle model of {{ $sub }}"></canvas>
   <div class="ll-controls">
     <label class="ll-label" for="pst-{{ .id }}">Temperature: <output data-temp-out>20 °C</output></label>
     <input class="ll-range" id="pst-{{ .id }}" data-temp type="range" min="-40" max="160" value="20" step="1">
     <span class="ll-state-pills"><span data-state="solid">Solid</span><span data-state="liquid">Liquid</span><span data-state="gas">Gas</span></span>
   </div>
-  <div class="ll-controls"><button type="button" class="ll-btn ll-btn--solid" data-play>⏸ Pause</button><button type="button" class="ll-btn" data-step>⏭ Step</button><button type="button" class="ll-btn" data-dye>🎨 Add a drop of dye</button></div>
+  <div class="ll-controls"><button type="button" class="ll-btn ll-btn--solid" data-play>Pause</button><button type="button" class="ll-btn" data-step>Step</button><button type="button" class="ll-btn" data-dye>Add a drop of dye</button></div>
   <p class="ll-status" data-status role="status" aria-live="polite"></p>
   <details class="ll-alt"><summary>Text version</summary><p>Below {{ $mp }} °C {{ $sub }} is a solid: particles vibrate in fixed positions. Between {{ $mp }} °C and {{ $bp }} °C it is a liquid: particles stay close but slide past each other. Above {{ $bp }} °C it is a gas: particles move fast and fill the container. Heating gives particles more kinetic energy.</p></details>
 </figure>

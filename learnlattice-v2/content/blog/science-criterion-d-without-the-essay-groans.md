@@ -25,10 +25,10 @@ The format was doing the opposite of what the criterion wants. So I changed the 
 
 {{< figure-box title="Four strands, four questions" kind="Criterion D" color="#d97706" >}}
 <ul class="ll-mini-grid">
-<li style="--mc:#0d9488"><span class="em">🔬</span><b>i. The science</b>How is science being used to tackle this problem?</li>
-<li style="--mc:#7c3aed"><span class="em">⚖️</span><b>ii. Implications</b>Who's affected, how, and on balance is it worth it?</li>
-<li style="--mc:#0ea5e9"><span class="em">🗣️</span><b>iii. Communication</b>Is it clear, with the right scientific words?</li>
-<li style="--mc:#e11d48"><span class="em">📚</span><b>iv. Sources</b>Where did the information come from?</li>
+<li style="--mc:#0d9488"><b>i. The science</b>How is science being used to tackle this problem?</li>
+<li style="--mc:#7c3aed"><b>ii. Implications</b>Who's affected, how, and on balance is it worth it?</li>
+<li style="--mc:#0ea5e9"><b>iii. Communication</b>Is it clear, with the right scientific words?</li>
+<li style="--mc:#e11d48"><b>iv. Sources</b>Where did the information come from?</li>
 </ul>
 {{< /figure-box >}}
 

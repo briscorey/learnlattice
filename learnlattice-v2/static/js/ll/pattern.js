@@ -59,7 +59,7 @@
       var ok = v === type.count(target);
       status.textContent = ok ? '✓ Spot on! Now explain WHY the rule works using the picture.' : '✗ Not quite. Look at what is added each time, then try again.';
       status.className = 'll-status ' + (ok ? 'is-good' : 'is-bad');
-      if (ok && window.celebrate) window.celebrate('🎉 Rule found!');
+      if (ok && window.celebrate) window.celebrate('Rule found!');
     });
     render();
   };

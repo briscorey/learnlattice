@@ -8,10 +8,10 @@ hub: true
 eyebrow: "Investigations library"
 hero_title: "Every investigation, one search away"
 lead: "Filter by subject, grade and MYP criterion. Every pack is free, printable and ready to project."
-art: "🔬"
+art: ""
 color: "ll-c-violet"
 ---
 
 {{< library >}}
 
-<div class="ll-callout">📦 <b>Every pack includes:</b> a hook, a lesson timeline ribbon, teacher moves, myth-buster cards, a student self-check, a quiz and an exit ticket. Press <b>Present</b> on any pack to project it.</div>
+<div class="ll-callout"><b>Every pack includes:</b> a hook, a lesson timeline ribbon, teacher moves, myth-buster cards, a student self-check, a quiz and an exit ticket. Press <b>Present</b> on any pack to project it.</div>

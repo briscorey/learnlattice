@@ -10,48 +10,48 @@ hub_card: "enhanced"
 eyebrow: "Enhanced MYP · living guide"
 hero_title: "The Enhanced MYP, without the panic"
 lead: "Confirmed dates from the IB, clearly separated from what conference reports describe, plus free tools to get your units ready for September 2028."
-art: "🌊"
+art: ""
 color: "ll-c-sun"
 jump:
-  - { label: "🗓 Timeline", url: "#timeline" }
-  - { label: "📰 What's reported", url: "#reported" }
-  - { label: "📜 Scroll story", url: "#story" }
-  - { label: "🔁 Crosswalk", url: "#crosswalk" }
-  - { label: "💡 Converter", url: "#converter" }
+  - { label: "Timeline", url: "#timeline" }
+  - { label: "What's reported", url: "#reported" }
+  - { label: "Scroll story", url: "#story" }
+  - { label: "Crosswalk", url: "#crosswalk" }
+  - { label: "Converter", url: "#converter" }
 guides:
-  - { title: "What changes, and when", url: "/blog/enhancing-the-myp-what-changes/", icon: "🧭", desc: "The plain-language overview, corrected for the 2028 timeline.", color: "ll-c-sun" }
-  - { title: "Specified concepts", url: "/blog/enhancing-myp-specified-concepts/", icon: "🧩", desc: "How key and related concepts combine into one list.", color: "ll-c-teal" }
-  - { title: "From statements to inquiry", url: "/blog/enhancing-myp-inquiry-questions/", icon: "❓", desc: "20 before-and-after rewrites you can adapt.", color: "ll-c-violet" }
-  - { title: "Statement of inquiry guide", url: "/statement-of-inquiry/", icon: "✍️", desc: "Still the planning tool for current units, with 40 examples.", color: "ll-c-sky" }
-  - { title: "Individual, local, global", url: "/blog/enhancing-myp-contextual-lenses/", icon: "🔭", desc: "A beta idea that remains a great framing habit.", color: "ll-c-pink" }
+  - { title: "What changes, and when", url: "/blog/enhancing-the-myp-what-changes/", icon: "", desc: "The plain-language overview, corrected for the 2028 timeline.", color: "ll-c-sun" }
+  - { title: "Specified concepts", url: "/blog/enhancing-myp-specified-concepts/", icon: "", desc: "How key and related concepts combine into one list.", color: "ll-c-teal" }
+  - { title: "From statements to inquiry", url: "/blog/enhancing-myp-inquiry-questions/", icon: "", desc: "20 before-and-after rewrites you can adapt.", color: "ll-c-violet" }
+  - { title: "Statement of inquiry guide", url: "/statement-of-inquiry/", icon: "", desc: "Still the planning tool for current units, with 40 examples.", color: "ll-c-sky" }
+  - { title: "Individual, local, global", url: "/blog/enhancing-myp-contextual-lenses/", icon: "", desc: "A beta idea that remains a great framing habit.", color: "ll-c-pink" }
 ---
 
 {{< myp-update >}}
 
-## 🗓 The timeline {#timeline}
+## The timeline {#timeline}
 
 {{< enhanced-timeline >}}
 
-## 📰 What's reported to change {#reported}
+## What's reported to change {#reported}
 
 These come from people who attended the 2026 IB Global Conferences or work with IB schools. They are **reported, not final**: the official names and wording arrive with the guides.
 
 {{< enhanced-reported >}}
 
-## 📜 The whole change in five scrolls {#story}
+## The whole change in five scrolls {#story}
 
 {{< scroll-story id="enhanced-myp" >}}
 
-## 🔁 Criteria crosswalk {#crosswalk}
+## Criteria crosswalk {#crosswalk}
 
 How today's Sciences and Mathematics strands are likely to line up with the three reported criteria. Good Criterion B and C work today is good *Investigating* work tomorrow.
 
 {{< enhanced-crosswalk >}}
 
-## 💡 Statement of inquiry → central idea {#converter}
+## Statement of inquiry → central idea {#converter}
 
 {{< converter >}}
 
-## 📚 Guides in this series
+## Guides in this series
 
 {{< hub-cards key="guides" >}}

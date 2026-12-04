@@ -29,8 +29,8 @@ They were guessing. Fast. Wrong answer? Guess again. The quiz was the obstacle b
 
 {{< figure-box title="Two ways to put science in a game" kind="Design" color="#7c3aed" >}}
 <div class="ll-twocol">
-<div class="bad"><h4>❌ Quiz gate</h4><p>Answer a question → unlock the fun part.<br><br>Students learn to guess fast. The science is a toll booth.</p></div>
-<div class="good"><h4>✅ Science is the mechanic</h4><p>A monster made of salt water attacks. Only evaporation damages it.<br><br>To win, you have to know which method separates what.</p></div>
+<div class="bad"><h4>Quiz gate</h4><p>Answer a question → unlock the fun part.<br><br>Students learn to guess fast. The science is a toll booth.</p></div>
+<div class="good"><h4>Science is the mechanic</h4><p>A monster made of salt water attacks. Only evaporation damages it.<br><br>To win, you have to know which method separates what.</p></div>
 </div>
 {{< /figure-box >}}
 

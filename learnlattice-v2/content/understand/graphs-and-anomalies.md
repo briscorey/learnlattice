@@ -2,7 +2,7 @@
 title: "Graphs, Lines of Best Fit and Anomalies: Live Graph Tool"
 description: "Paste your own data, plot it, add a line of best fit and let the tool flag possible anomalies. Learn how to describe a trend and deal with odd results for MYP Criterion C."
 weight: 4
-art: "📈"
+art: ""
 color: "ll-c-sky"
 eyebrow: "Maths & Science · Criterion C"
 badges: ["Interactive", "Data"]
@@ -14,8 +14,8 @@ misconceptions:
     why: "They make the graph look messy"
     truth: "Check the anomaly first: repeat the trial if you can, and always explain in your evaluation why you left it out."
 next:
-  - { title: "Fair tests", url: "/understand/fair-tests/", icon: "⚖️", desc: "Collect data you can trust.", color: "ll-c-lime" }
-  - { title: "Growing patterns", url: "/understand/growing-patterns/", icon: "🔵", desc: "Straight-line graphs from patterns.", color: "ll-c-indigo" }
+  - { title: "Fair tests", url: "/understand/fair-tests/", icon: "", desc: "Collect data you can trust.", color: "ll-c-lime" }
+  - { title: "Growing patterns", url: "/understand/growing-patterns/", icon: "", desc: "Straight-line graphs from patterns.", color: "ll-c-indigo" }
 ---
 
 A good graph tells a story at a glance. A **line of best fit** shows the trend; points far from it are **possible anomalies** that need checking.

@@ -27,9 +27,9 @@ The same skill can be tested both ways. Here's ratio, Grade 7:
 
 {{< figure-box title="Same topic, three levels of unfamiliar" kind="Question design" color="#0d9488" >}}
 <ul class="ll-mini-grid">
-<li style="--mc:#16a34a"><span class="em">🟢</span><b>Familiar</b>Share $60 in the ratio 2 : 3.<small>Looks exactly like the practice. Method is obvious.</small></li>
-<li style="--mc:#d97706"><span class="em">🟡</span><b>Less familiar</b>A recipe uses flour and sugar in the ratio 5 : 2. You have 350 g of flour. How much sugar do you need?<small>Same idea, but only one part of the ratio is given.</small></li>
-<li style="--mc:#e11d48"><span class="em">🔴</span><b>Unfamiliar</b>Red paint and white paint are mixed 3 : 5 to make pink. How much red do you add to 4 L of this pink to make it 1 : 1?<small>Students must decide what stays the same and what changes.</small></li>
+<li style="--mc:#16a34a"><b>Familiar</b>Share $60 in the ratio 2 : 3.<small>Looks exactly like the practice. Method is obvious.</small></li>
+<li style="--mc:#d97706"><b>Less familiar</b>A recipe uses flour and sugar in the ratio 5 : 2. You have 350 g of flour. How much sugar do you need?<small>Same idea, but only one part of the ratio is given.</small></li>
+<li style="--mc:#e11d48"><b>Unfamiliar</b>Red paint and white paint are mixed 3 : 5 to make pink. How much red do you add to 4 L of this pink to make it 1 : 1?<small>Students must decide what stays the same and what changes.</small></li>
 </ul>
 {{< /figure-box >}}
 

@@ -1,5 +1,6 @@
 {{ define "head" }}
 <link rel="stylesheet" href="/css/soi.css?v={{ now.Unix }}">
+<link rel="stylesheet" href="/css/calm.css?v={{ now.Unix }}">
 {{ end }}
 
 {{ define "main" }}
@@ -24,24 +25,24 @@
 
       {{/* The formula */}}
       <div class="soi-formula" aria-label="Key concept plus related concepts plus global context equals statement of inquiry">
-        <div class="f-chip f-kc"><span class="f-ico">🔑</span><span class="f-lbl">Key concept</span><span class="f-eg">Systems</span></div>
+        <div class="f-chip f-kc"><span class="f-ico"></span><span class="f-lbl">Key concept</span><span class="f-eg">Systems</span></div>
         <span class="f-op">+</span>
-        <div class="f-chip f-rc"><span class="f-ico">🧩</span><span class="f-lbl">Related concept(s)</span><span class="f-eg">Energy, Transfer</span></div>
+        <div class="f-chip f-rc"><span class="f-ico"></span><span class="f-lbl">Related concept(s)</span><span class="f-eg">Energy, Transfer</span></div>
         <span class="f-op">+</span>
-        <div class="f-chip f-gc"><span class="f-ico">🌍</span><span class="f-lbl">Global context</span><span class="f-eg">Globalization &amp; sustainability</span></div>
+        <div class="f-chip f-gc"><span class="f-ico"></span><span class="f-lbl">Global context</span><span class="f-eg">Globalization &amp; sustainability</span></div>
         <span class="f-op">=</span>
-        <div class="f-chip f-soi"><span class="f-ico">💡</span><span class="f-lbl">Statement of inquiry</span><span class="f-eg">"Understanding how energy is transferred lets us design systems that waste less of it."</span></div>
+        <div class="f-chip f-soi"><span class="f-ico"></span><span class="f-lbl">Statement of inquiry</span><span class="f-eg">"Understanding how energy is transferred lets us design systems that waste less of it."</span></div>
       </div>
 
       <div class="soi-toc" role="navigation" aria-label="On this page">
-        <a href="#anatomy" style="--c:var(--ll-teal)">🔬 Anatomy</a>
-        <a href="#ladder" style="--c:var(--ll-sky)">🪜 Topic → concept</a>
-        <a href="#test" style="--c:var(--ll-violet)">✅ 6-point test</a>
-        <a href="#makeover" style="--c:var(--ll-pink)">✨ Makeovers</a>
-        <a href="#builder" style="--c:var(--ll-sun)">🛠️ Builder &amp; checker</a>
-        <a href="#examples" style="--c:var(--ll-lime)">📚 {{ len $ex }} examples</a>
-        <a href="#questions" style="--c:var(--ll-indigo)">❓ Inquiry questions</a>
-        <a href="#planner" style="--c:var(--ll-coral)">🖨️ Planner</a>
+        <a href="#anatomy" style="--c:var(--ll-teal)">Anatomy</a>
+        <a href="#ladder" style="--c:var(--ll-sky)">Topic → concept</a>
+        <a href="#test" style="--c:var(--ll-violet)">6-point test</a>
+        <a href="#makeover" style="--c:var(--ll-pink)">Makeovers</a>
+        <a href="#builder" style="--c:var(--ll-sun)">Builder &amp; checker</a>
+        <a href="#examples" style="--c:var(--ll-lime)">{{ len $ex }} examples</a>
+        <a href="#questions" style="--c:var(--ll-indigo)">Inquiry questions</a>
+        <a href="#planner" style="--c:var(--ll-coral)">Planner</a>
       </div>
     </div>
   </header>
@@ -55,9 +56,9 @@
 
       <div class="anat">
         <div class="anat-legend" role="group" aria-label="Highlight a part">
-          <button type="button" class="lg lg-kc" data-part="kc">🔑 Key concept: <em>Systems</em></button>
-          <button type="button" class="lg lg-rc" data-part="rc">🧩 Related concepts: <em>Energy, Transfer</em></button>
-          <button type="button" class="lg lg-gc" data-part="gc">🌍 Global context: <em>Globalization &amp; sustainability</em></button>
+          <button type="button" class="lg lg-kc" data-part="kc">Key concept: <em>Systems</em></button>
+          <button type="button" class="lg lg-rc" data-part="rc">Related concepts: <em>Energy, Transfer</em></button>
+          <button type="button" class="lg lg-gc" data-part="gc">Global context: <em>Globalization &amp; sustainability</em></button>
         </div>
         <p class="anat-sentence">"Understanding how <span class="p-rc">energy is transferred</span> lets us design <span class="p-kc">systems</span> that <span class="p-gc">waste less of it</span>."</p>
         <div class="anat-notes">
@@ -82,7 +83,7 @@
         <li class="rung rung-3"><span class="rung-tag">Concepts</span><b><span class="c-kc">Systems</span> · <span class="c-rc">Form</span> · <span class="c-rc">Function</span></b><small>Big ideas that appear in every subject and every grade.</small></li>
         <li class="rung rung-4"><span class="rung-tag">Statement of inquiry</span><b>"The form of a structure is closely linked to its function, from the smallest organelle to a whole organism."</b><small>A transferable understanding, supported by the facts below it.</small></li>
       </ol>
-      <p class="soi-tip">💡 <b>Quick test:</b> cover the unit title. If someone could still guess the exact topic from your statement, it may be too topical. If they can't see how it connects to <em>any</em> topic, it may be too vague.</p>
+      <p class="soi-tip"><b>Quick test:</b> cover the unit title. If someone could still guess the exact topic from your statement, it may be too topical. If they can't see how it connects to <em>any</em> topic, it may be too vague.</p>
     </div>
   </section>
 
@@ -122,13 +123,13 @@
         <button type="button" class="flip" aria-pressed="false" aria-label="Flip makeover {{ add $i 1 }}">
           <span class="flip-in">
             <span class="flip-face flip-front">
-              <span class="flip-tag">⚠️ {{ $m.tag }}</span>
+              <span class="flip-tag">{{ $m.tag }}</span>
               <span class="flip-bad">"{{ $m.bad }}"</span>
               <span class="flip-why">{{ $m.why }}</span>
               <span class="flip-hint">Tap to see the fix ↻</span>
             </span>
             <span class="flip-face flip-back">
-              <span class="flip-tag ok">✅ Stronger</span>
+              <span class="flip-tag ok">Stronger</span>
               <span class="flip-good">"{{ $m.good }}"</span>
               <span class="flip-why">{{ $m.fix }}</span>
               <span class="flip-hint">Tap to flip back ↻</span>
@@ -186,7 +187,7 @@
       </div>
 
       <div class="chk">
-        <label for="chkInput" class="chk-label">✍️ Your draft statement of inquiry</label>
+        <label for="chkInput" class="chk-label">Your draft statement of inquiry</label>
         <textarea id="chkInput" rows="3" placeholder="e.g. Understanding how energy is transferred lets us design systems that waste less of it."></textarea>
         <div class="chk-grid">
           <div>
@@ -223,8 +224,8 @@
       <div class="exf" role="group" aria-label="Filter examples">
         <div class="exf-row" data-filter="group">
           <button type="button" class="exf-chip on" data-v="all">All {{ len $ex }}</button>
-          <button type="button" class="exf-chip" data-v="maths">📐 Mathematics ({{ len $maths }})</button>
-          <button type="button" class="exf-chip" data-v="sci">🔬 Sciences ({{ $sci }})</button>
+          <button type="button" class="exf-chip" data-v="maths">Mathematics ({{ len $maths }})</button>
+          <button type="button" class="exf-chip" data-v="sci">Sciences ({{ $sci }})</button>
         </div>
         <div class="exf-row" data-filter="grade">
           <button type="button" class="exf-chip on" data-v="all">All grades</button>
@@ -247,15 +248,15 @@
         {{ $group := cond (eq .subject "Mathematics") "maths" "sci" }}
         <article class="excard ex-{{ $group }}" id="ex-{{ .id }}" data-group="{{ $group }}" data-grade="{{ .grade }}" data-kc="{{ .kc }}" data-gc="{{ .gc }}" data-text="{{ lower (printf "%s %s %s %s %s" .topic .soi .subject (delimit .rc " ") .gc) }}">
           <div class="ex-head">
-            <span class="ex-subj">{{ if eq $group "maths" }}📐{{ else }}🔬{{ end }} {{ .subject }}</span>
+            <span class="ex-subj">{{ if eq $group "maths" }}{{ else }}{{ end }} {{ .subject }}</span>
             <span class="ex-grade">Grade {{ .grade }}</span>
           </div>
           <h3 class="ex-topic">{{ .topic }}</h3>
           <blockquote class="ex-soi">"{{ .soi }}"</blockquote>
           <div class="ex-chips">
-            <span class="chip c-kc" title="Key concept">🔑 {{ .kc }}</span>
-            {{ range .rc }}<span class="chip c-rc" title="Related concept">🧩 {{ . }}</span>{{ end }}
-            <span class="chip c-gc" title="Global context">🌍 {{ .gc }}</span>
+            <span class="chip c-kc" title="Key concept">{{ .kc }}</span>
+            {{ range .rc }}<span class="chip c-rc" title="Related concept">{{ . }}</span>{{ end }}
+            <span class="chip c-gc" title="Global context">{{ .gc }}</span>
           </div>
           <details class="ex-q">
             <summary>Inquiry questions</summary>
@@ -283,14 +284,14 @@
       <h2>From statement to inquiry questions</h2>
       <p class="soi-intro">A statement of inquiry is turned into three kinds of inquiry question that structure the unit. Here's one statement unpacked.</p>
       <div class="qflow">
-        <div class="qsoi">💡 "Matter is transformed but never lost in a chemical reaction, and careful evidence is needed to show where it goes."</div>
+        <div class="qsoi">"Matter is transformed but never lost in a chemical reaction, and careful evidence is needed to show where it goes."</div>
         <div class="qcols">
           <div class="qcol qf"><span class="qtype">Factual</span><p class="qwhat">Knowledge and content. Answered with evidence, and good for checking understanding.</p><p class="qeg">"What is the law of conservation of mass?"</p><p class="qwhen">Early in the unit</p></div>
           <div class="qcol qc"><span class="qtype">Conceptual</span><p class="qwhat">Explores the big idea and lets students transfer understanding to new situations.</p><p class="qeg">"Why does a burning candle seem to lose mass?"</p><p class="qwhen">Throughout the unit</p></div>
           <div class="qcol qd"><span class="qtype">Debatable</span><p class="qwhat">Has more than one defensible answer. Students take and justify a position.</p><p class="qeg">"When an experiment seems to break a scientific law, should we trust the law or the data?"</p><p class="qwhen">Discussion, reflection and Criterion D</p></div>
         </div>
       </div>
-      <p class="soi-tip">🔗 Want more? Read <a href="/blog/enhancing-myp-inquiry-questions/">20 before-and-after examples of inquiry questions</a> for MYP Maths and Sciences.</p>
+      <p class="soi-tip">Want more? Read <a href="/blog/enhancing-myp-inquiry-questions/">20 before-and-after examples of inquiry questions</a> for MYP Maths and Sciences.</p>
     </div>
   </section>
 
@@ -300,11 +301,11 @@
       <h2>What changes in the enhanced MYP?</h2>
       <p class="soi-intro">In the Enhanced MYP (first teaching September 2028), conference reports say the statement of inquiry becomes a <strong>central idea</strong>. The thinking behind a good statement of inquiry carries straight across, and everything on this page applies until then.</p>
       <div class="enh">
-        <div class="enh-card" style="--c:var(--ll-teal)"><h3>💡 Central idea</h3><p>Reported to replace the statement of inquiry: a plain statement of what students will come to understand.</p><a href="/enhanced-myp/#converter">Try the converter →</a></div>
-        <div class="enh-card" style="--c:var(--ll-sun)"><h3>🧭 MYP Themes</h3><p>Reported to replace the six global contexts, for example "Examining complexity in systems".</p><a href="/enhanced-myp/#reported">What's reported →</a></div>
-        <div class="enh-card" style="--c:var(--ll-violet)"><h3>🧩 Specified concepts</h3><p>Key and related concepts combine into one list of specified concepts for each subject group.</p><a href="/blog/enhancing-myp-specified-concepts/">Specified concepts guide →</a></div>
+        <div class="enh-card" style="--c:var(--ll-teal)"><h3>Central idea</h3><p>Reported to replace the statement of inquiry: a plain statement of what students will come to understand.</p><a href="/enhanced-myp/#converter">Try the converter →</a></div>
+        <div class="enh-card" style="--c:var(--ll-sun)"><h3>MYP Themes</h3><p>Reported to replace the six global contexts, for example "Examining complexity in systems".</p><a href="/enhanced-myp/#reported">What's reported →</a></div>
+        <div class="enh-card" style="--c:var(--ll-violet)"><h3>Specified concepts</h3><p>Key and related concepts combine into one list of specified concepts for each subject group.</p><a href="/blog/enhancing-myp-specified-concepts/">Specified concepts guide →</a></div>
       </div>
-      <p class="soi-tip">📅 Confirmed by the IB: new guides February 2028, first teaching September 2028, first assessment May 2030. See the <a href="/enhanced-myp/">Enhanced MYP hub</a> for the living timeline.</p>
+      <p class="soi-tip">Confirmed by the IB: new guides February 2028, first teaching September 2028, first assessment May 2030. See the <a href="/enhanced-myp/">Enhanced MYP hub</a> for the living timeline.</p>
     </div>
   </section>
 
@@ -317,21 +318,21 @@
       <div class="planner" id="plannerSheet">
         <div class="pl-title">Statement of Inquiry Planner <span>LearnLattice.org</span></div>
         <div class="pl-row3">
-          <div class="pl-box pl-kc"><b>🔑 Key concept</b></div>
-          <div class="pl-box pl-rc"><b>🧩 Related concept(s)</b></div>
-          <div class="pl-box pl-gc"><b>🌍 Global context</b></div>
+          <div class="pl-box pl-kc"><b>Key concept</b></div>
+          <div class="pl-box pl-rc"><b>Related concept(s)</b></div>
+          <div class="pl-box pl-gc"><b>Global context</b></div>
         </div>
-        <div class="pl-box pl-topic"><b>📌 Topic and key facts students will learn</b></div>
-        <div class="pl-box pl-soi"><b>💡 Statement of inquiry</b></div>
+        <div class="pl-box pl-topic"><b>Topic and key facts students will learn</b></div>
+        <div class="pl-box pl-soi"><b>Statement of inquiry</b></div>
         <div class="pl-row3">
           <div class="pl-box pl-f"><b>Factual question</b></div>
           <div class="pl-box pl-c"><b>Conceptual question</b></div>
           <div class="pl-box pl-d"><b>Debatable question</b></div>
         </div>
-        <div class="pl-box pl-sum"><b>🎯 How the summative task lets students show this understanding</b></div>
-        <div class="pl-check">☐ Conceptual ☐ Transferable ☐ Concepts at work ☐ Context matters ☐ Student-friendly ☐ Drives assessment</div>
+        <div class="pl-box pl-sum"><b>How the summative task lets students show this understanding</b></div>
+        <div class="pl-check">Conceptual Transferable Concepts at work Context matters Student-friendly Drives assessment</div>
       </div>
-      <button type="button" class="soi-btn soi-btn-lg" id="printPlanner">🖨️ Print the planner</button>
+      <button type="button" class="soi-btn soi-btn-lg" id="printPlanner">Print the planner</button>
     </div>
   </section>
 
@@ -356,11 +357,11 @@
     <div class="soi-wrap">
       <h2>Keep planning</h2>
       <div class="rel">
-        <a href="/blog/myp-math-criterion-b-complete-guide/" style="--c:var(--ll-teal)">📐 Maths Criterion B guide</a>
-        <a href="/blog/myp-science-criterion-b-complete-guide/" style="--c:var(--ll-sky)">🔬 Science Criterion B guide</a>
-        <a href="/blog/myp-science-criterion-d-complete-guide/" style="--c:var(--ll-violet)">🌍 Science Criterion D guide</a>
-        <a href="/assessment/" style="--c:var(--ll-pink)">🎯 Assessment toolkit</a>
-        <a href="/resources/" style="--c:var(--ll-sun)">📚 All {{ len (where site.RegularPages "Section" "resources") }} resources</a>
+        <a href="/blog/myp-math-criterion-b-complete-guide/" style="--c:var(--ll-teal)">Maths Criterion B guide</a>
+        <a href="/blog/myp-science-criterion-b-complete-guide/" style="--c:var(--ll-sky)">Science Criterion B guide</a>
+        <a href="/blog/myp-science-criterion-d-complete-guide/" style="--c:var(--ll-violet)">Science Criterion D guide</a>
+        <a href="/assessment/" style="--c:var(--ll-pink)">Assessment toolkit</a>
+        <a href="/resources/" style="--c:var(--ll-sun)">All {{ len (where site.RegularPages "Section" "resources") }} resources</a>
       </div>
       <p class="soi-sources"><b>Sources:</b> IB, <em>MYP: From principles into practice</em> and the MYP unit planner guidance (key concepts, related concepts, global contexts and statements of inquiry); the MYP Mathematics and Sciences subject guides (key and related concepts). Examples on this page are original and written by LearnLattice. Last updated {{ .Lastmod.Format "2 January 2006" }}.</p>
     </div>

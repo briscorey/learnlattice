@@ -3,5 +3,5 @@
   <div class="ll-fig-head"><span class="ll-fig-kind">Smart diagram</span><h3 class="ll-fig-title" id="sd-{{ .Ordinal }}">{{ .Get "title" | default "Tap any part to learn what it does" }}</h3></div>
   {{ partial (printf "visual/diagrams/%s.html" $name) . }}
   <p class="ll-status" data-ll-part-info aria-live="polite">Tap or press Enter on a part to see what it does.</p>
-  <div class="ll-controls"><button type="button" class="ll-btn" data-ll-labels aria-pressed="false">🙈 Hide labels (test yourself)</button></div>
+  <div class="ll-controls"><button type="button" class="ll-btn" data-ll-labels aria-pressed="false">Hide labels (test yourself)</button></div>
 </figure>

@@ -9,7 +9,7 @@ hub_card: "games"
 eyebrow: "Every week · free"
 hero_title: "Thinking Task of the Week"
 lead: "One rich question to start a lesson. Project it, argue about it, then follow the link to explore it."
-art: "🧠"
+art: ""
 color: "ll-c-pink"
 ---
 

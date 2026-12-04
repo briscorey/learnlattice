@@ -1,6 +1,6 @@
 ---
 title: "About"
-description: "MYP Mathematics and Science teacher. 13 years in classrooms. Builder of inquiry-driven resources used by teachers across three continents."
+description: "MYP Mathematics and Science teacher. More than a decade in classrooms. Builder of inquiry-driven resources used by teachers across three continents."
 url: "/about/"
 layout: "about"
 ---

@@ -2,7 +2,7 @@
 title: "Fair Tests and Variables: Interactive Variable Lab"
 description: "Design a fair test about dissolving sugar: choose the independent variable, control the rest, run repeat trials with realistic data and spot anomalies. Built for MYP Science Criteria B and C."
 weight: 5
-art: "⚖️"
+art: ""
 color: "ll-c-lime"
 eyebrow: "Science · Criteria B & C"
 badges: ["Simulation", "Science"]
@@ -14,8 +14,8 @@ misconceptions:
     why: "Repeating feels like wasted time"
     truth: "Repeats let you spot anomalies and calculate a mean, which makes your conclusion reliable."
 next:
-  - { title: "Graphs and anomalies", url: "/understand/graphs-and-anomalies/", icon: "📈", desc: "Process your results.", color: "ll-c-sky" }
-  - { title: "Science Criterion B guide", url: "/blog/myp-science-criterion-b-complete-guide/", icon: "📘", desc: "For teachers.", color: "ll-c-lime" }
+  - { title: "Graphs and anomalies", url: "/understand/graphs-and-anomalies/", icon: "", desc: "Process your results.", color: "ll-c-sky" }
+  - { title: "Science Criterion B guide", url: "/blog/myp-science-criterion-b-complete-guide/", icon: "", desc: "For teachers.", color: "ll-c-lime" }
 ---
 
 In a **fair test** you change **one** thing (the independent variable), measure **one** thing (the dependent variable) and keep **everything else the same** (the controlled variables).

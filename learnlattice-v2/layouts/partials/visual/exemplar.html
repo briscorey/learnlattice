@@ -3,7 +3,7 @@
 {{- with $ex -}}
 <figure class="ll-fig ll-fig--assess ll-reveal" data-ll="exemplar" aria-labelledby="ex-{{ $id }}">
   <div class="ll-fig-head"><span class="ll-fig-kind">Exemplar viewer</span><span class="ll-crit ll-crit--{{ lower .criterion }}">Criterion {{ .criterion }}</span><h3 class="ll-fig-title" id="ex-{{ $id }}">{{ .title }}</h3></div>
-  <p class="ll-prompt"><span>🧐</span><span><b>Task:</b> {{ .task | markdownify }}</span></p>
+  <p class="ll-prompt"><span></span><span><b>Task:</b> {{ .task | markdownify }}</span></p>
   <div class="ll-ex-levels" role="group" aria-label="Achievement band">{{ range .levels }}<button type="button" class="ll-btn" data-level-btn="{{ .band }}" aria-pressed="false">Level {{ .band }}</button>{{ end }}</div>
   {{- range .levels }}
   <div data-level="{{ .band }}" style="--hc:{{ .color | default "var(--c)" | safeCSS }}">

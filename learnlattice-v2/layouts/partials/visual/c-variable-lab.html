@@ -1,13 +1,13 @@
 <figure class="ll-fig ll-fig--investigate ll-reveal" data-ll="varlab" aria-labelledby="vl-{{ .id }}">
   <div class="ll-fig-head"><span class="ll-fig-kind">Variable lab</span><span class="ll-crit ll-crit--b">Criterion B</span><span class="ll-crit ll-crit--c">Criterion C</span><h3 class="ll-fig-title" id="vl-{{ .id }}">{{ .title | default "Design a fair test: what makes sugar dissolve faster?" }}</h3></div>
-  <p class="ll-prompt"><span>🔬</span><span><b>Your job:</b> choose ONE variable to change and keep the others the same. Decide how many trials to run, then run the experiment and look for anomalies.</span></p>
+  <p class="ll-prompt"><span></span><span><b>Your job:</b> choose ONE variable to change and keep the others the same. Decide how many trials to run, then run the experiment and look for anomalies.</span></p>
   <div class="ll-vl-grid">
     <div class="ll-panel"><h4>Variables</h4><div data-vars></div>
-      <div class="ll-controls"><label class="ll-label" for="vlt-{{ .id }}">Trials per value</label><select id="vlt-{{ .id }}" class="ll-select" data-trials><option>1</option><option selected>3</option><option>5</option></select><button type="button" class="ll-btn ll-btn--solid" data-run>▶ Run experiment</button></div>
+      <div class="ll-controls"><label class="ll-label" for="vlt-{{ .id }}">Trials per value</label><select id="vlt-{{ .id }}" class="ll-select" data-trials><option>1</option><option selected>3</option><option>5</option></select><button type="button" class="ll-btn ll-btn--solid" data-run>Run experiment</button></div>
     </div>
     <div class="ll-panel"><h4>Results</h4><svg data-graph viewBox="0 0 520 320" role="img" aria-label="Graph of results"></svg><div style="overflow-x:auto"><table class="ll-table" data-table></table></div></div>
   </div>
   <p class="ll-status" data-status role="status" aria-live="polite"></p>
-  <details class="ll-notice"><summary>What did you notice?</summary><p>Which variable had the biggest effect? Why do repeated trials make your conclusion more reliable? What would you say about a result marked ⚠ in your evaluation (Criterion C)?</p></details>
+  <details class="ll-notice"><summary>What did you notice?</summary><p>Which variable had the biggest effect? Why do repeated trials make your conclusion more reliable? What would you say about a result marked in your evaluation (Criterion C)?</p></details>
   <details class="ll-alt"><summary>Text version</summary><p>A simulated experiment on the time sugar takes to dissolve. Variables: water temperature (20 to 70 °C), stirring (none, slow, fast), sugar type (cube, granulated, powdered) and volume of water (100 or 200 mL). Hotter water, faster stirring and smaller particles all reduce the time. Results include realistic random variation and occasional anomalies.</p></details>
 </figure>

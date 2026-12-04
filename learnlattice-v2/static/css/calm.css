@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Phase 1 clean-up: no gradients, no gradient text, no glow washes.
+   Loaded last. Solid colours keep the site colourful without the
+   AI-template look. Phase 2 replaces this with the notebook design system.
+   ========================================================================== */
+
+/* ── Gradient text → solid ink colour ─────────────────────────────────── */
+.hp-hero-copy h1 em,
+.games-hero h1,
+.soi-grad,
+.rev-title,
+.stat-num,
+.hp-stat-num {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.hp-hero-copy h1 em { color: var(--ll-teal) !important; font-style: italic; }
+.soi-grad { color: var(--ll-violet) !important; }
+.games-hero h1 { color: #fff !important; }
+.rev-title { color: #f59e0b !important; }
+
+/* ── Hero and section glows → plain surface ───────────────────────────── */
+.hp-hero, .hp-hero-bg, .games-hero, .stu-hero, .ll-hub-hero, .newsletter-cta {
+  background-image: none !important;
+}
+.hp-hero-bg { display: none !important; }
+.ll-hub-hero { background-color: color-mix(in srgb, var(--c, var(--ll-teal)) 7%, var(--surface)) !important; }
+.newsletter-cta { background-color: color-mix(in srgb, var(--ll-teal) 6%, var(--surface-card)) !important; }
+.games-hero { background-color: #0f172a !important; }
+
+/* ── Buttons → one solid colour ───────────────────────────────────────── */
+.btn-primary, html.dark .btn-primary, .newsletter-btn, .soi-btn, .rev-start, .rev-again {
+  background: #0f766e !important; background-image: none !important; color: #fff !important; border: none !important;
+}
+.btn-primary:hover, .newsletter-btn:hover, .soi-btn:hover { background: #115e59 !important; }
+.rev-start, .rev-again { background: #c2410c !important; }
+
+/* ── Thin coloured rules → solid lines ────────────────────────────────── */
+.hero-eyebrow::before, .soi-quick-tag, .newsletter-cta::before, .reading-progress, .reading-progress-fill,
+.rev-progress-fill, .ll-timeline::before {
+  background-image: none !important; background-color: var(--ll-teal) !important;
+}
+.ll-fig::before { background: var(--c) !important; }
+[class*="concept-card--"]::before, [class*="concept-hero--"]::before { background-image: none !important; background-color: currentColor; }
+.concept-card--teal::before, .concept-hero--teal::before { background-color: #0a7c72 !important; }
+.concept-card--blue::before, .concept-hero--blue::before { background-color: #2563eb !important; }
+.concept-card--violet::before, .concept-hero--violet::before { background-color: #7c3aed !important; }
+.concept-card--amber::before, .concept-hero--amber::before { background-color: #d97706 !important; }
+.concept-card--rose::before, .concept-hero--rose::before { background-color: #e11d48 !important; }
+.concept-card--green::before, .concept-hero--green::before { background-color: #16a34a !important; }
+
+/* ── Soft two-tone washes on cards and headers → flat tint ────────────── */
+.rs-header, [class*="concept-hero--"], .hp-grades-inner, .ll-card, .ll-update, .hp-promise-card,
+.daily-question-card, .soi-num, .chk, .ll-embed-face, .gcard-screen, .vflash-back, .vflash-front,
+.rev-card-front, .rev-card-back {
+  background-image: none !important;
+}
+.ll-card { background-color: color-mix(in srgb, var(--c) 6%, var(--surface-card, #fff)) !important; }
+.ll-update { background-color: color-mix(in srgb, var(--ll-sun) 10%, var(--surface-card)) !important; }
+.daily-question-card { background-color: #7c3aed !important; }
+.soi-num, .chk { background-color: var(--ll-violet) !important; }
+.gcard-screen { background-color: color-mix(in srgb, var(--gc, #0d9488) 40%, #0f172a) !important; }
+.vflash-front { background-color: #1e293b !important; }
+.vflash-back { background-color: #0d9488 !important; }
+.rev-card-front, .rev-card-back { background-color: #1a1530 !important; }
+.ll-embed-face { background-color: color-mix(in srgb, var(--c, var(--ll-teal)) 8%, var(--surface-card)) !important; }
+
+/* ── Page banners and homepage glows (from refresh.css) → flat ─────────── */
+.hp-hero::before { display: none !important; }
+.subj-hero, .pf-hero, .eal-hero, .assess-hero, .bl-hero, .abt-hero, .gl-hero, .ab-hero, .concept-hero, .rubric-hero, .cmap-hero, .conf-hero {
+  background-image: none !important; background-color: var(--surface-warm) !important;
+}
+.hp-start-grid .hp-start-card { background: color-mix(in srgb, var(--tint) 7%, var(--surface-card)) !important; }
+.hp-promise-card { background: color-mix(in srgb, var(--tint) 5%, var(--surface-card)) !important; }
+.hp-leaders-inner { background: color-mix(in srgb, var(--ll-sky) 7%, var(--surface-card)) !important; }
+.subj-card { background: color-mix(in srgb, var(--tint) 6%, var(--surface-card)) !important; }
+
+/* ── Emoji icon slots: hidden until phase 2's hand-drawn icons arrive ──── */
+.nav-mega-icon, .hp-start-icon, .hp-cred-icon, .hp-promise-icon, .hp-leaders-icon, .ll-card-icon, .sib-icon,
+.subj-card-branch-icon, .resource-thumb-type-icon, .peek-badge, .resource-tm-badge, .subj-card-badge, .ll-hub-art { display: none !important; }
+.dark-toggle svg { display: block; }
+
+/* ── Hover sheens, cursor glows and fading rules → gone or solid ───────── */
+.resource-card::after, .gcard::before, .soi-hero::before { display: none !important; }
+hr, .resource-content hr, .blog-single-body hr { background: var(--border) !important; height: 1px !important; }
+.rs-header::after, .rs-toolkit-divider { background: var(--border) !important; }
+.rs-soi, .rs-toolkit-card, .tn-header, .tn-warmup, .tn-section, .curiosity-card,
+.f-chip, .tcard, .flip-face, .bld-out, .qsoi { background-image: none !important; }
+.rs-soi { background-color: color-mix(in srgb, var(--sc, var(--teal)) 5%, var(--surface-card)) !important; }
+.tn-header { background-color: color-mix(in srgb, var(--teal) 6%, var(--surface-card)) !important; }
+.curiosity-card { background-color: var(--surface-card) !important; }
+.tcard, .flip-face { background-color: color-mix(in srgb, var(--c, var(--ll-teal)) 7%, var(--surface-card)) !important; }
+.bld-out { background-color: color-mix(in srgb, var(--ll-sun) 8%, var(--surface-card)) !important; }

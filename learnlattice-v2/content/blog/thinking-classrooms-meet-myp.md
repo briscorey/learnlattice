@@ -23,7 +23,7 @@ That is not hyperbole. The shift was that stark.
 
 But here is what the book does not tell you: how to implement these practices in a classroom where half your students are working in their second or third language. Liljedahl's research was conducted primarily in North American public school classrooms with English-speaking students. The practices are sound — the research is rigorous and the framework is brilliant — but the context of an international school introduces variables that require adaptation.
 
-After two years of implementing BTC practices at Nanjing International School with MYP mathematics students, here is what I have learned about what transfers directly, what needs adjustment, and which three practices had the most impact.
+After two years of implementing BTC practices at an international school with MYP mathematics students, here is what I have learned about what transfers directly, what needs adjustment, and which three practices had the most impact.
 
 ## What Transfers Directly
 

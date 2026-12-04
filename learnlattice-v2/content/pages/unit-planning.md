@@ -9,33 +9,33 @@ hub_card: "default"
 eyebrow: "Unit planning hub"
 hero_title: "Plan a great MYP unit in an afternoon"
 lead: "Concepts, contexts, statements of inquiry and ready-made unit plans, all in one place and all free."
-art: "🧭"
+art: ""
 color: "ll-c-teal"
 jump:
-  - { label: "🛠 Tools", url: "#tools" }
-  - { label: "🌌 Concept galaxy", url: "#galaxy" }
-  - { label: "✍️ Worked example", url: "#worked" }
-  - { label: "📦 Unit plans", url: "#units" }
+  - { label: "Tools", url: "#tools" }
+  - { label: "Concept galaxy", url: "#galaxy" }
+  - { label: "Worked example", url: "#worked" }
+  - { label: "Unit plans", url: "#units" }
 tools:
-  - { title: "Statement of inquiry builder", url: "/statement-of-inquiry/#builder", icon: "✍️", desc: "Build, check and improve a statement of inquiry, with 40 examples.", color: "ll-c-sky", meta: ["Tool", "Free"] }
-  - { title: "Enhanced MYP hub", url: "/enhanced-myp/", icon: "🌊", desc: "Confirmed 2028 timeline, reported changes, crosswalk and converter.", color: "ll-c-sun", meta: ["2028", "Living guide"] }
-  - { title: "Key concepts", url: "/key-concepts/", icon: "🔑", desc: "Every key concept with the resources that use it.", color: "ll-c-violet" }
-  - { title: "Global contexts", url: "/global-contexts/", icon: "🌍", desc: "Each context with Maths and Science units that fit it.", color: "ll-c-lime" }
-  - { title: "Concept map", url: "/concept-map/", icon: "🕸", desc: "An interactive map of how every resource connects.", color: "ll-c-pink" }
-  - { title: "Unit sequences", url: "/sequences/", icon: "🧱", desc: "Lessons in order, from hook to summative.", color: "ll-c-indigo" }
+  - { title: "Statement of inquiry builder", url: "/statement-of-inquiry/#builder", icon: "", desc: "Build, check and improve a statement of inquiry, with 40 examples.", color: "ll-c-sky", meta: ["Tool", "Free"] }
+  - { title: "Enhanced MYP hub", url: "/enhanced-myp/", icon: "", desc: "Confirmed 2028 timeline, reported changes, crosswalk and converter.", color: "ll-c-sun", meta: ["2028", "Living guide"] }
+  - { title: "Key concepts", url: "/key-concepts/", icon: "", desc: "Every key concept with the resources that use it.", color: "ll-c-violet" }
+  - { title: "Global contexts", url: "/global-contexts/", icon: "", desc: "Each context with Maths and Science units that fit it.", color: "ll-c-lime" }
+  - { title: "Concept map", url: "/concept-map/", icon: "", desc: "An interactive map of how every resource connects.", color: "ll-c-pink" }
+  - { title: "Unit sequences", url: "/sequences/", icon: "", desc: "Lessons in order, from hook to summative.", color: "ll-c-indigo" }
 ---
 
-## 🛠 Planning tools {#tools}
+## Planning tools {#tools}
 
 {{< hub-cards key="tools" >}}
 
-## 🌌 The library as a galaxy {#galaxy}
+## The library as a galaxy {#galaxy}
 
 Every key concept, sized by how many LearnLattice resources use it. Click a star to see them.
 
 {{< galaxy >}}
 
-## ✍️ Worked example: a statement of inquiry in four moves {#worked}
+## Worked example: a statement of inquiry in four moves {#worked}
 
 {{< worked-example title="Writing a Science statement of inquiry" problem="A Grade 7 unit on separating mixtures. Write a statement of inquiry." try="1" >}}
 Choose the key concept that the unit is really about: **Systems**. || A mixture is a system of parts that can be separated by their properties.
@@ -44,6 +44,6 @@ Pick the global context that gives the unit purpose: **Globalization and sustain
 Combine them into one transferable sentence: *"Understanding how the parts of a system differ lets us separate and recover resources sustainably."* || No unit-specific facts, so it transfers beyond this unit.
 {{< /worked-example >}}
 
-## 📦 Ready-made unit plans {#units}
+## Ready-made unit plans {#units}
 
 {{< resource-cards type="Unit Plan" limit="9" >}}

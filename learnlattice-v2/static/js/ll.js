@@ -16,7 +16,7 @@
     var p = e.target.closest('[data-ll-pause]');
     if (p) {
       var g = p.closest('.ll-galaxy'); var on = !g.classList.contains('is-paused');
-      g.classList.toggle('is-paused', on); p.setAttribute('aria-pressed', on); p.textContent = on ? '▶ Play motion' : '⏸ Pause motion';
+      g.classList.toggle('is-paused', on); p.setAttribute('aria-pressed', on); p.textContent = on ? 'Play motion' : 'Pause motion';
     }
   });
   if (RM) document.querySelectorAll('.ll-galaxy').forEach(function (g) {
@@ -31,7 +31,7 @@
       if (btn) btn.addEventListener('click', function () {
         var off = !el.classList.contains('ll-labels-off');
         el.classList.toggle('ll-labels-off', off);
-        btn.setAttribute('aria-pressed', off); btn.textContent = off ? '🏷 Show labels' : '🙈 Hide labels (test yourself)';
+        btn.setAttribute('aria-pressed', off); btn.textContent = off ? 'Show labels' : 'Hide labels (test yourself)';
         el.querySelectorAll('[data-part]').forEach(function (p) { p.classList.remove('is-shown'); });
       });
       var out = el.querySelector('[data-ll-part-info]');
@@ -68,7 +68,7 @@
           if (body && mask) { body.hidden = yours; mask.hidden = !yours; }
         });
         shown = steps.length; render();
-        mode.textContent = on ? '👀 Show the worked answer' : '✍️ Hide the last step: I\'ll try it';
+        mode.textContent = on ? 'Show the worked answer' : 'Hide the last step: I\'ll try it';
       });
       render();
     },

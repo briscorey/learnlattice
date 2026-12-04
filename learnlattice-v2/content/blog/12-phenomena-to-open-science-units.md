@@ -25,18 +25,18 @@ Here are twelve I keep coming back to.
 
 {{< figure-box title="My twelve" kind="Pin this" color="#7c3aed" caption="All twelve use school-lab or kitchen equipment. Check your own school's safety rules for the ones involving heat." >}}
 <ul class="ll-mini-grid">
-<li style="--mc:#0ea5e9"><span class="em">🧊</span><b>Ice in two liquids</b>Two ice cubes. One floats in water, the other sinks in rubbing alcohol.<small>→ Density</small></li>
-<li style="--mc:#e11d48"><span class="em">🎨</span><b>Food colouring race</b>A drop in hot and cold water at the same moment.<small>→ Particle model</small></li>
-<li style="--mc:#d97706"><span class="em">☕</span><b>Coffee filter</b>Why does coffee come through the paper but the grounds don't?<small>→ Separating mixtures</small></li>
-<li style="--mc:#7c3aed"><span class="em">🖊️</span><b>Black ink that isn't black</b>A felt-tip dot on wet paper splits into colours.<small>→ Chromatography</small></li>
-<li style="--mc:#16a34a"><span class="em">🌱</span><b>Is a seed alive?</b>A dry bean next to a sprouted one.<small>→ Living things, cells</small></li>
-<li style="--mc:#0d9488"><span class="em">🧂</span><b>Disappearing salt</b>Stir salt into water. Where did it go?<small>→ Solutions</small></li>
-<li style="--mc:#e11d48"><span class="em">🥚</span><b>Egg in vinegar</b>Leave it two days. The shell disappears.<small>→ Chemical reactions</small></li>
-<li style="--mc:#0ea5e9"><span class="em">🫙</span><b>Can crush</b>Seal a can with a little steam in it and cool it. Demonstrate only.<small>→ Gas pressure</small></li>
-<li style="--mc:#d97706"><span class="em">🔦</span><b>Coin in a cup</b>Invisible coin appears when you add water.<small>→ Light, refraction</small></li>
-<li style="--mc:#16a34a"><span class="em">🫁</span><b>Breath on cold glass</b>Where did the water come from?<small>→ Respiration, states</small></li>
-<li style="--mc:#7c3aed"><span class="em">⚡</span><b>Balloon and hair</b>Rub a balloon, hold it near a thin stream of tap water.<small>→ Static charge</small></li>
-<li style="--mc:#0d9488"><span class="em">🔋</span><b>Lemon battery</b>Three lemons in a row, each with a copper coin and a zinc nail, light an LED. One lemon alone won't.<small>→ Energy, circuits</small></li>
+<li style="--mc:#0ea5e9"><b>Ice in two liquids</b>Two ice cubes. One floats in water, the other sinks in rubbing alcohol.<small>→ Density</small></li>
+<li style="--mc:#e11d48"><b>Food colouring race</b>A drop in hot and cold water at the same moment.<small>→ Particle model</small></li>
+<li style="--mc:#d97706"><b>Coffee filter</b>Why does coffee come through the paper but the grounds don't?<small>→ Separating mixtures</small></li>
+<li style="--mc:#7c3aed"><b>Black ink that isn't black</b>A felt-tip dot on wet paper splits into colours.<small>→ Chromatography</small></li>
+<li style="--mc:#16a34a"><b>Is a seed alive?</b>A dry bean next to a sprouted one.<small>→ Living things, cells</small></li>
+<li style="--mc:#0d9488"><b>Disappearing salt</b>Stir salt into water. Where did it go?<small>→ Solutions</small></li>
+<li style="--mc:#e11d48"><b>Egg in vinegar</b>Leave it two days. The shell disappears.<small>→ Chemical reactions</small></li>
+<li style="--mc:#0ea5e9"><b>Can crush</b>Seal a can with a little steam in it and cool it. Demonstrate only.<small>→ Gas pressure</small></li>
+<li style="--mc:#d97706"><b>Coin in a cup</b>Invisible coin appears when you add water.<small>→ Light, refraction</small></li>
+<li style="--mc:#16a34a"><b>Breath on cold glass</b>Where did the water come from?<small>→ Respiration, states</small></li>
+<li style="--mc:#7c3aed"><b>Balloon and hair</b>Rub a balloon, hold it near a thin stream of tap water.<small>→ Static charge</small></li>
+<li style="--mc:#0d9488"><b>Lemon battery</b>Three lemons in a row, each with a copper coin and a zinc nail, light an LED. One lemon alone won't.<small>→ Energy, circuits</small></li>
 </ul>
 {{< /figure-box >}}
 
