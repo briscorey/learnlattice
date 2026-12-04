@@ -177,7 +177,7 @@
   };
 
   /* ── Lazy modules ── */
-  var lazy = { pattern: 1, varlab: 1, graph: 1, particles: 1, process: 1, converter: 1, library: 1, answers: 1, pipeline: 1, storygraph: 1, datadrop: 1, lens: 1, barmodel: 1, numberline: 1, energy: 1, forces: 1, scaling: 1, geometry: 1, zoom: 1 };
+  var lazy = { pattern: 1, varlab: 1, graph: 1, particles: 1, process: 1, converter: 1, library: 1, answers: 1, pipeline: 1, storygraph: 1, datadrop: 1, lens: 1, barmodel: 1, numberline: 1, energy: 1, forces: 1, scaling: 1, geometry: 1, zoom: 1, sky: 1, algebra: 1, chance: 1, foodweb: 1, growth: 1, earth: 1, circuit: 1 };
 
   function boot(el) {
     if (el._llBooted) return; el._llBooted = true;

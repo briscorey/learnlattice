@@ -1,0 +1,6 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "chance" "kind" "The chance machine" "acc" "--copper" "crits" (slice "B")
+  "title" "Run it 10 times, then 1000 times"
+  "q" "the Monty Hall game: you pick a door, the host opens a different door with a goat behind it. Should you switch?" "choices" (slice "stay|Stay" "switch|Switch" "same|It makes no difference")
+  "vb" "0 0 640 300" "aria" "Results of repeated trials as a bar chart"
+  "controls" `<div class="lv-chance-run" data-run hidden><label class="lv-scrub"><span>Trials: <b data-val>100</b></span><input type="range" data-trials min="10" max="2000" step="10" value="100"></label><button type="button" class="ll-btn ll-btn--solid" data-go>Run</button></div>`
+  "alt" `<p>Ten spins of a fair three-colour spinner give results that jump around. A thousand spins settle close to one third each. In the Monty Hall game, staying wins about 1 time in 3 and switching about 2 times in 3, because your first pick is right only 1 time in 3.</p>`) -}}
