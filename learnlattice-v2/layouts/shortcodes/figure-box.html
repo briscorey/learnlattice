@@ -1,0 +1,7 @@
+{{- /* Colourful figure shell for hand-drawn SVG/HTML diagrams inside blog posts.
+   Params: title, kind (label chip), color (CSS colour), caption. Inner: raw SVG/HTML. */ -}}
+<figure class="ll-fig ll-fig--box ll-reveal" style="--c:{{ .Get "color" | default "var(--teal)" | safeCSS }}" aria-labelledby="fb-{{ .Ordinal }}">
+  <div class="ll-fig-head"><span class="ll-fig-kind">{{ .Get "kind" | default "Diagram" }}</span><h3 class="ll-fig-title" id="fb-{{ .Ordinal }}">{{ .Get "title" }}</h3></div>
+  <div class="ll-fig-body">{{ .Inner | safeHTML }}</div>
+  {{ with .Get "caption" }}<figcaption class="ll-cap">{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

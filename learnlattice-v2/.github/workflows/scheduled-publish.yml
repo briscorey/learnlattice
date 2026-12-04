@@ -1,0 +1,44 @@
+# Publishes future-dated blog posts on their date.
+# Hugo leaves out posts dated in the future, so the site needs a rebuild on
+# each publish day. This runs every morning (UTC) and asks Cloudflare to
+# rebuild only when a blog post is dated today. It never commits or pushes.
+#
+# One-time setup: create a deploy hook in Cloudflare
+# (Workers & Pages → learnlattice → Settings → Builds → Deploy hooks, branch: main)
+# and save its URL as the repository secret CF_DEPLOY_HOOK
+# (GitHub → Settings → Secrets and variables → Actions).
+name: Scheduled publish
+
+on:
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Any post dated today?
+        id: check
+        run: |
+          today=$(date -u +%F)
+          if grep -rlE "^date: \"?${today}" content/blog/ >/dev/null 2>&1; then
+            echo "due=true" >> "$GITHUB_OUTPUT"
+            echo "Posts dated ${today}:"; grep -rlE "^date: \"?${today}" content/blog/
+          else
+            echo "due=false" >> "$GITHUB_OUTPUT"; echo "Nothing to publish today."
+          fi
+      - name: Ask Cloudflare to rebuild
+        if: steps.check.outputs.due == 'true'
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::warning::CF_DEPLOY_HOOK is not set, so today's post won't appear until the next deploy."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK"
