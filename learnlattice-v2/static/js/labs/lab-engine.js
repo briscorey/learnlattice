@@ -115,7 +115,7 @@
     }
     (spec.actions || []).forEach(function (a) {
       var b = el('button', { type: 'button', class: 'lab-btn' + (a.primary ? ' lab-btn-go' : '') }, bar, a.label);
-      b.addEventListener('click', function () { doAction(a.id); });
+      b.addEventListener('click', function () { doAction(a.id); if (a.record) record(false); });
       a._btn = b;
     });
     var recBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-rec' }, bar, 'Record reading');
@@ -167,7 +167,7 @@
     function record(auto) {
       var r = spec.readings(state, params);
       var n = currentTrial();
-      var row = { trial: n, series: spec.graph.series(params), vals: r };
+      var row = { trial: n, series: spec.graph.series(params, r), vals: r };
       rows.push(row); addRow(row);
       if (!auto) readout.setAttribute('data-flash', String(Date.now()));
       drawGraph();
@@ -261,7 +261,7 @@
 
     function drawBars() {
       var G = spec.graph, cats = G.bars, last = {}, order = [];
-      rows.forEach(function (r) { if (!(r.trial in last)) order.push(r.trial); last[r.trial] = r; });
+      rows.forEach(function (r) { var k = G.groupBySeries ? r.series : r.trial; if (!(k in last)) order.push(k); last[k] = r; });
       var L = 62, R = 506, T = 18, B = 286, ymax = G.yMax || 100;
       var Y = function (v) { return B - Math.max(0, Math.min(v, ymax)) / ymax * (B - T); };
       var axis = svg('g', { class: 'lab-axis' }, graph), ys = niceStep(ymax, 5);
@@ -283,13 +283,13 @@
           if (typeof v !== 'number') return;
           var x = cx - n * bw / 2 + i * bw;
           var rect = svg('rect', { x: x + 1, y: Y(v), width: bw - 2, height: B - Y(v), fill: PALETTE[i % PALETTE.length], rx: 2 }, graph);
-          svg('title', null, rect).textContent = 'Trial ' + t + ', ' + c.label + ': ' + fmt(v, 1);
+          svg('title', null, rect).textContent = (G.groupBySeries ? t : 'Trial ' + t) + ', ' + c.label + ': ' + fmt(v, 2);
         });
       });
       order.forEach(function (t, i) {
         var item = el('span', { class: 'lab-g-item' }, gKey);
         el('i', { style: 'background:' + PALETTE[i % PALETTE.length] }, item);
-        el('span', null, item, 'Trial ' + t + ': ' + last[t].series);
+        el('span', null, item, G.groupBySeries ? last[t].series : 'Trial ' + t + ': ' + last[t].series);
       });
       if (!order.length) svg('text', { x: (L + R) / 2, y: (T + B) / 2, 'text-anchor': 'middle', class: 'lab-g-empty' }, graph).textContent = 'Record your results to compare trials here';
       if (G.target != null) {

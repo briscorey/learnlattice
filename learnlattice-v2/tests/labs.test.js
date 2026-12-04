@@ -88,5 +88,48 @@ ok(SP.extension('A', 0, F(5)) === 0, 'within the elastic limit it returns to its
 ok(SP.extension('A', 0, F(8)) > 0, 'past the elastic limit it stays stretched');
 ok(SP.extension('B', F(5), F(5)) < SP.extension('A', F(5), F(5)), 'Spring B is stiffer');
 
+// ---- Batch 3 ----
+const CH = require(path.join(__dirname, '../static/js/labs/chromatography.js'));
+const HC = require(path.join(__dirname, '../static/js/labs/heating-curve.js'));
+const PH = require(path.join(__dirname, '../static/js/labs/photosynthesis.js'));
+const CI = require(path.join(__dirname, '../static/js/labs/circuits.js'));
+const f = CH.front(400, 'water');
+ok(f > 7.9 && f <= 8, 'solvent front reaches about 8 cm');
+for (const solv of ['water', 'ethanol']) {
+  const B = CH.spots('B', solv, f).map(x => x.rf).join(), Mn = CH.spots('M', solv, f).map(x => x.rf).join(), A = CH.spots('A', solv, f).map(x => x.rf).join();
+  ok(B === Mn && A !== Mn, 'mystery note matches pen B only (' + solv + ')');
+}
+ok(CH.spots('P', 'water', f)[0].dist === 0 && CH.spots('P', 'ethanol', f)[0].dist > 0, 'permanent marker moves only in ethanol');
+for (const d of Object.values(CH.DYES)) for (const v of Object.values(d.rf)) ok(v >= 0 && v < 1, 'Rf between 0 and 1');
+
+function heat(sub, power, until) { let s = { t: 0, T: -20, melted: 0, boiled: 0 }, log = []; while (s.t < until) { s = HC.step(s, 0.5, { sub, power }); log.push(s); } return log; }
+const H = heat('pure', '200', 2000);
+const melt = H.filter(x => x.melted > 1 && x.melted < 99), boil = H.filter(x => x.boiled > 1);
+ok(melt.length > 100 && melt.every(x => Math.abs(x.T) < 1e-9), 'flat at 0 degC while melting');
+ok(boil.length > 100 && boil.every(x => Math.abs(x.T - 100) < 1e-9), 'flat at 100 degC while boiling');
+const iceE = 100 * 2.1 * 20 + 100 * 334;
+const tMelt = H.find(x => x.melted >= 99.99).t;
+ok(tMelt > iceE / 130 && tMelt < iceE / 110, 'melting time matches the energy needed');
+const Hs = heat('salt', '200', 2000);
+ok(Hs.filter(x => x.melted > 1 && x.melted < 99).every(x => Math.abs(x.T + 2) < 1e-9), 'salt water melts at -2 degC');
+ok(Math.max(...Hs.map(x => x.T)) <= 100.6 + 1e-9 && Math.max(...Hs.map(x => x.T)) > 100.5, 'salt water boils at 100.6 degC');
+ok(heat('pure', '300', 900).slice(-1)[0].T > heat('pure', '100', 900).slice(-1)[0].T, 'more power heats faster');
+ok(HC.reading(23.26) === 23.5 && HC.reading(23.2) === 23, 'thermometer to 0.5 degC');
+
+ok(PH.intensity(20) === 0.25 && PH.intensity(5) === 4, 'inverse square law');
+const base = { co2: 'high', temp: '25' };
+ok(PH.rate({ ...base, d: 10 }) > PH.rate({ ...base, d: 20 }) && PH.rate({ ...base, d: 20 }) > PH.rate({ ...base, d: 40 }), 'closer lamp, faster rate');
+ok(PH.rate({ d: 5, co2: 'none', temp: '25' }) === PH.rate({ d: 10, co2: 'none', temp: '25' }), 'with little CO2, more light does not help');
+ok(PH.limiting({ d: 5, co2: 'none', temp: '25' }) === 'carbon dioxide' && PH.limiting({ d: 40, co2: 'high', temp: '25' }) === 'light', 'limiting factor named');
+ok(PH.rate({ d: 10, co2: 'high', temp: '45' }) < PH.rate({ d: 10, co2: 'high', temp: '25' }), 'too hot slows it down');
+
+const s1 = CI.solve(2, 1, 'series'), s2 = CI.solve(2, 2, 'series'), p2 = CI.solve(2, 2, 'parallel');
+ok(near(s1.I, 3 / 7, 1e-12), 'one bulb: I = 3 V / 7 ohm');
+ok(s2.I < s1.I && p2.I > s1.I, 'series bulbs cut the current; parallel bulbs draw more');
+ok(near(s2.Vb * 2 + s2.I * 1, 3, 1e-12), 'series: bulb voltages + lost volts = 3 V');
+ok(near(p2.Ib * 2, p2.I, 1e-12), 'parallel: branch currents add up to the total');
+ok(p2.P > s2.P, 'parallel bulbs are brighter than series bulbs');
+ok(CI.solve(2, 3, 'series', true).I === 0 && CI.solve(2, 3, 'parallel', true).lit === 2, 'unscrew one: series goes out, parallel stays lit');
+
 console.log(pass + '/' + (pass + fail) + ' checks passed');
 process.exit(fail ? 1 : 0);
