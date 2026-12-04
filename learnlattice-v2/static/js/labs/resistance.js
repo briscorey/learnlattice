@@ -36,28 +36,30 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var r = this.readings(s, p), L = +p.L, x0 = 80, x1 = 580, cx = x0 + (x1 - x0) * L / 100;
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      S('rect', { x: x0 - 20, y: 250, width: x1 - x0 + 40, height: 26, fill: '#d9b77a', stroke: '#b08f52' }, g);
-      for (var c = 0; c <= 100; c += 10) { var gx = x0 + (x1 - x0) * c / 100; S('line', { x1: gx, x2: gx, y1: 250, y2: 262, stroke: '#6b5a2e' }, g); S('text', { x: gx, y: 292, class: 'label', 'text-anchor': 'middle', style: 'font-size:11px' }, g).textContent = c; }
-      S('line', { x1: x0, x2: x1, y1: 246, y2: 246, stroke: p.mat === 'copper' ? '#c87533' : '#9aa3ad', 'stroke-width': +p.d === 0.25 ? 2 : 3.5 }, g);
-      [x0, cx].forEach(function (x) { S('path', { d: 'M' + (x - 8) + ' 232l8 14l8 -14z', fill: '#c0392b' }, g); });
-      S('path', { d: 'M' + x0 + ' 232V170H220', fill: 'none', stroke: 'var(--lab-ink)', 'stroke-width': 2 }, g);
-      S('path', { d: 'M' + cx + ' 232V200H' + Math.max(cx, 420) + 'V170H380', fill: 'none', stroke: 'var(--lab-ink)', 'stroke-width': 2 }, g);
-      S('rect', { x: 220, y: 150, width: 160, height: 40, rx: 6, fill: 'var(--lab-card)', stroke: 'var(--lab-line)', 'stroke-width': 2 }, g);
-      S('text', { x: 300, y: 176, class: 'value', 'text-anchor': 'middle' }, g).textContent = '1.5 V cell + ammeter';
-      [[150, 'A', r.I == null ? 'OFF' : r.I.toFixed(2)], [450, 'V', r.V.toFixed(2)]].forEach(function (m) {
-        S('rect', { x: m[0] - 50, y: 50, width: 100, height: 60, rx: 8, fill: 'var(--lab-card)', stroke: 'var(--lab-line)', 'stroke-width': 2 }, g);
-        S('rect', { x: m[0] - 40, y: 58, width: 80, height: 30, rx: 4, class: 'lcd' }, g);
-        S('text', { x: m[0] + 34, y: 81, class: 'lcd-text', 'text-anchor': 'end', style: 'font-size:18px' }, g).textContent = m[2];
-        S('text', { x: m[0], y: 104, class: 'label', 'text-anchor': 'middle' }, g).textContent = m[1] === 'A' ? 'Ammeter (A)' : 'Voltmeter (V)';
-      });
-      S('path', { d: 'M420 110V140M' + (x0 + 6) + ' 240C' + (x0 + 40) + ' 200 400 140 440 110M' + (cx - 6) + ' 240C' + (cx - 20) + ' 190 480 150 460 110', fill: 'none', stroke: 'var(--lab-muted)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, g);
-      S('text', { x: 330, y: 330, class: 'value', 'text-anchor': 'middle' }, g).textContent = r.R == null ? (r.note || '') : 'R = ' + r.R.toFixed(2) + ' Ω';
-      S('text', { x: 330, y: 352, class: 'label', 'text-anchor': 'middle' }, g).textContent = L + ' cm of ' + p.mat + ', ' + p.d + ' mm';
+      var A = LLLab.art, r = this.readings(s, p), L = +p.L, x0 = 80, x1 = 580, cx = x0 + (x1 - x0) * L / 100;
+      A.bench(g);
+      // metre rule with the test wire
+      S('rect', { x: x0 - 20, y: 250, width: x1 - x0 + 40, height: 30, rx: 4, fill: '#fde68a', stroke: '#ca8a04', filter: 'url(#ll-shadow)' }, g);
+      for (var c = 0; c <= 100; c += 5) { var gx = x0 + (x1 - x0) * c / 100; S('line', { x1: gx, x2: gx, y1: 250, y2: 250 + (c % 10 ? 7 : 13), stroke: '#713f12' }, g); if (c % 10 === 0) S('text', { x: gx, y: 276, 'text-anchor': 'middle', style: 'font-size:11px;font-weight:700;fill:#713f12' }, g).textContent = c; }
+      var wc = p.mat === 'copper' ? '#c87533' : '#9aa3ad', ww = +p.d === 0.25 ? 2.2 : 4;
+      S('line', { x1: x0, x2: x1, y1: 246, y2: 246, stroke: wc, 'stroke-width': ww + 1.5 }, g);
+      S('line', { x1: x0, x2: x1, y1: 245, y2: 245, stroke: '#fff', 'stroke-width': 1, 'stroke-opacity': 0.5 }, g);
+      // crocodile clips
+      [[x0, '#111827'], [cx, '#e23b3b']].forEach(function (cl) { S('path', { d: 'M' + (cl[0] - 10) + ' 226l10 18l10 -18z', fill: cl[1] }, g); S('rect', { x: cl[0] - 7, y: 214, width: 14, height: 14, rx: 3, fill: cl[1] }, g); });
+      // cell holder and meters
+      S('rect', { x: 230, y: 150, width: 140, height: 40, rx: 10, fill: '#1e293b', filter: 'url(#ll-shadow)' }, g);
+      S('rect', { x: 240, y: 158, width: 90, height: 24, rx: 12, fill: '#C2410C' }, g);
+      S('text', { x: 285, y: 175, 'text-anchor': 'middle', style: 'fill:#fff;font-size:12px;font-weight:800' }, g).textContent = '1.5 V cell';
+      A.wire(g, x0, 214, 240, 190, '#111827'); A.wire(g, 360, 190, 150, 116, '#111827');
+      A.wire(g, cx, 214, 470, 116, '#e23b3b'); A.wire(g, x0 + 20, 240, 430, 116, '#7E22CE');
+      A.meter(g, { x: 80, y: 30, w: 140, h: 86, text: r.I == null ? 'OFF' : r.I.toFixed(2) + ' A', label: 'Ammeter', size: 22, col: '#1F6FB2' });
+      A.meter(g, { x: 400, y: 30, w: 140, h: 86, text: r.V.toFixed(2) + ' V', label: 'Voltmeter', size: 22, col: '#7E22CE' });
+      A.pill(g, 330, 320, L + ' cm of ' + p.mat + ' wire, ' + p.d + ' mm thick', '#A16207');
+      if (r.R == null && r.note) A.pill(g, 330, 346, r.note, '#B91C1C');
     },
 
     particles: {
+      focus: { x: 300, y: 246, r: 22 },
       title: 'Inside the wire',
       legend: [{ color: '#9aa3ad', label: 'Metal ions (fixed)' }, { color: '#2f6fd6', label: 'Electrons' }],
       init: function (p, w, h, r) { var es = []; for (var i = 0; i < 40; i++) es.push({ x: r() * w, y: 0, lane: r() }); return { es: es, r: r, hits: 0 }; },

@@ -33,21 +33,31 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var colors = { glass: '#d8eef4', wood: '#c9a36a', carpet: '#9a6fb0', sand: '#d6c08a', rubber: '#444' };
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      S('rect', { x: 40, y: 300, width: 560, height: 20, fill: colors[p.surf], stroke: '#999' }, g);
+      var A = LLLab.art, colors = { glass: '#d8eef4', wood: '#c9a36a', carpet: '#9a6fb0', sand: '#d6c08a', rubber: '#444' }, i;
+      A.bench(g);
+      S('rect', { x: 40, y: 300, width: 560, height: 22, rx: 4, fill: colors[p.surf], stroke: 'rgba(0,0,0,.25)', filter: 'url(#ll-shadow)' }, g);
+      var rnd = LLLab.rng(4);
+      if (p.surf === 'sand' || p.surf === 'carpet') for (i = 0; i < 160; i++) S('circle', { cx: 44 + rnd() * 552, cy: 302 + rnd() * 18, r: 1, fill: 'rgba(0,0,0,.2)' }, g);
+      if (p.surf === 'glass') S('rect', { x: 50, y: 302, width: 540, height: 4, rx: 2, fill: '#fff', 'fill-opacity': 0.7 }, g);
       var bx = s.pulled ? 220 : 180;
-      S('rect', { x: bx, y: 250, width: 110, height: 50, rx: 3, fill: '#c98f4f', stroke: '#8a5a2a' }, g);
-      for (var i = 0; i < +p.extra; i++) S('rect', { x: bx + 20, y: 238 - i * 12, width: 70, height: 11, rx: 2, fill: '#9aa3ad', stroke: '#6b7480' }, g);
-      S('line', { x1: bx + 110, x2: bx + 160, y1: 275, y2: 275, stroke: 'var(--lab-ink)', 'stroke-width': 2 }, g);
-      S('rect', { x: bx + 160, y: 262, width: 150, height: 26, rx: 13, fill: 'var(--lab-card)', stroke: 'var(--lab-ink)', 'stroke-width': 2 }, g);
-      var F = s.pulled ? s.read : 0; S('rect', { x: bx + 170, y: 270, width: Math.min(130, F * 26), height: 10, fill: '#c0392b' }, g);
-      S('text', { x: bx + 235, y: 254, class: 'value', 'text-anchor': 'middle' }, g).textContent = (s.pulled ? s.read.toFixed(1) : '0.0') + ' N';
-      S('text', { x: 320, y: 120, class: 'value', 'text-anchor': 'middle', style: 'font-size:22px' }, g).textContent = SURF[p.surf].label;
-      S('text', { x: 320, y: 146, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'block + ' + p.extra + ' × 100 g = ' + (200 + 100 * +p.extra) + ' g';
+      S('rect', { x: bx, y: 250, width: 110, height: 50, rx: 4, fill: '#c98f4f', stroke: '#8a5a2a', filter: 'url(#ll-shadow)' }, g);
+      for (i = 0; i < 4; i++) S('path', { d: 'M' + (bx + 6) + ' ' + (258 + i * 11) + 'q50 ' + (i % 2 ? 4 : -4) + ' 98 0', fill: 'none', stroke: '#a86f37', 'stroke-width': 1.2 }, g);
+      for (i = 0; i < +p.extra; i++) { S('rect', { x: bx + 20, y: 238 - i * 12, width: 70, height: 11, rx: 2, fill: '#d4a017', stroke: '#8a6a0a' }, g); S('rect', { x: bx + 24, y: 239 - i * 12, width: 62, height: 2, fill: '#fff', 'fill-opacity': 0.5 }, g); }
+      // newton meter
+      var F = s.pulled ? s.read : 0, mx = bx + 160;
+      S('line', { x1: bx + 110, x2: mx, y1: 275, y2: 275, stroke: '#334155', 'stroke-width': 2 }, g);
+      S('rect', { x: mx, y: 262, width: 160, height: 26, rx: 13, fill: '#e2e8f0', stroke: '#475569', 'stroke-width': 2 }, g);
+      for (i = 0; i <= 5; i++) S('line', { x1: mx + 12 + i * 26, x2: mx + 12 + i * 26, y1: 264, y2: 272, stroke: '#475569' }, g);
+      S('rect', { x: mx + 10, y: 278, width: Math.min(132, F * 26), height: 6, rx: 3, fill: '#e23b3b' }, g);
+      S('rect', { x: mx + 160, y: 270, width: 26, height: 10, rx: 4, fill: '#475569' }, g);
+      if (s.pulled) { S('path', { d: 'M' + (mx + 200) + ' 275h' + (20 + F * 10), stroke: '#e23b3b', 'stroke-width': 5, 'stroke-linecap': 'round' }, g); S('path', { d: 'M' + (mx + 220 + F * 10) + ' 266l14 9l-14 9z', fill: '#e23b3b' }, g); }
+      A.tag(g, mx + 80, 262, mx + 80, 212, 'newton meter: ' + (s.pulled ? s.read.toFixed(1) : '0.0') + ' N', '#B91C1C');
+      A.pill(g, 320, 110, SURF[p.surf].label, '#7E22CE');
+      A.pill(g, 320, 142, 'block + ' + p.extra + ' × 100 g = ' + (200 + 100 * +p.extra) + ' g', '#A16207');
     },
 
     particles: {
+      focus: { x: 250, y: 300, r: 22 },
       title: 'Close-up of the surfaces',
       legend: [{ color: '#c98f4f', label: 'Block surface' }, { color: '#888', label: 'Floor surface' }],
       init: function () { return {}; },

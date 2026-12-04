@@ -47,25 +47,33 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var x = q(p), a = accel(x.n, x.M, x.comp), pos = Math.min(1, 0.5 * a * s.t * s.t), L = 40, Rr = 520, sc = (Rr - 120 - L) / 1;
-      var tilt = x.comp ? -2 : 0;
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      if (tilt) S('text', { x: L, y: 272, class: 'label' }, g).textContent = 'runway tilted slightly to cancel friction';
-      S('rect', { x: L, y: 240, width: Rr - L, height: 10, fill: '#b08f52' }, g);
-      [X1, X2].forEach(function (xx, i) { var gx = L + 60 + xx * sc; S('path', { d: 'M' + (gx - 4) + ' 236V180H' + (gx + 4) + 'V236', fill: 'none', stroke: 'var(--lab-ink)', 'stroke-width': 3 }, g); S('text', { x: gx, y: 172, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'gate ' + (i + 1); });
-      var tx = L + 60 + pos * sc;
-      S('rect', { x: tx - 60, y: 206, width: 60 + x.M * 8, height: 30, rx: 4, fill: '#1F6FB2' }, g);
-      S('rect', { x: tx - 30, y: 190, width: 4, height: 16, fill: 'var(--lab-ink)' }, g);
-      S('circle', { cx: tx - 46, cy: 238, r: 6, fill: 'var(--lab-ink)' }, g); S('circle', { cx: tx - 8, cy: 238, r: 6, fill: 'var(--lab-ink)' }, g);
-      S('circle', { cx: Rr + 6, cy: 236, r: 10, fill: 'none', stroke: 'var(--lab-muted)', 'stroke-width': 3 }, g);
-      var hang = 260 + pos * sc * 0.25;
-      S('path', { d: 'M' + tx + ' 221H' + (Rr + 6) + 'M' + (Rr + 16) + ' 236V' + hang, stroke: 'var(--lab-ink)', fill: 'none' }, g);
-      for (var i = 0; i < x.n; i++) S('rect', { x: Rr + 6, y: hang + i * 7, width: 20, height: 6, rx: 1, fill: '#9aa3ad', stroke: '#6b7480' }, g);
-      S('text', { x: 150, y: 110, class: 'value', 'text-anchor': 'middle', style: 'font-size:26px' }, g).textContent = (x.n * MS * G).toFixed(2) + ' N';
-      S('text', { x: 150, y: 134, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'pulling force';
-      var r = this.readings(s, p);
-      S('text', { x: 400, y: 110, class: 'value', 'text-anchor': 'middle', style: 'font-size:26px' }, g).textContent = r.a == null ? '–' : r.a.toFixed(2) + ' m/s²';
-      S('text', { x: 400, y: 134, class: 'label', 'text-anchor': 'middle' }, g).textContent = a <= 0 ? 'friction is too big: no movement' : 'acceleration from the gates';
+      var A = LLLab.art, x = q(p), a = accel(x.n, x.M, x.comp), pos = Math.min(1, 0.5 * a * s.t * s.t), L = 40, Rr = 520, sc = (Rr - 120 - L) / 1, i;
+      A.bench(g);
+      S('rect', { x: L, y: 240, width: Rr - L, height: 12, rx: 3, fill: '#c9a36a', stroke: '#8a6a3a', filter: 'url(#ll-shadow)' }, g);
+      S('rect', { x: L, y: 252, width: 10, height: 108, fill: '#8a6a3a' }, g); S('rect', { x: Rr - 14, y: 252, width: 10, height: 108, fill: '#8a6a3a' }, g);
+      if (x.comp) S('rect', { x: L - 4, y: 352, width: 20, height: 8, fill: '#475569' }, g);
+      [X1, X2].forEach(function (xx, k) {
+        var gx = L + 60 + xx * sc;
+        S('rect', { x: gx - 16, y: 172, width: 6, height: 68, rx: 2, fill: '#334155' }, g); S('rect', { x: gx + 10, y: 172, width: 6, height: 68, rx: 2, fill: '#334155' }, g);
+        S('rect', { x: gx - 16, y: 166, width: 32, height: 8, rx: 3, fill: '#334155' }, g);
+        S('line', { x1: gx - 10, x2: gx + 10, y1: 196, y2: 196, stroke: '#ef4444', 'stroke-width': 2, filter: 'url(#ll-glow)' }, g);
+        A.pill(g, gx, 152, 'gate ' + (k + 1), '#334155');
+      });
+      var tx = L + 60 + pos * sc, tw = 60 + x.M * 8;
+      S('rect', { x: tx - 60, y: 204, width: tw, height: 30, rx: 6, fill: '#1F6FB2', filter: 'url(#ll-shadow)' }, g);
+      S('rect', { x: tx - 54, y: 208, width: tw - 12, height: 4, rx: 2, fill: '#fff', 'fill-opacity': 0.4 }, g);
+      for (i = 0; i < x.M; i++) S('rect', { x: tx - 54 + i * 10, y: 194, width: 8, height: 10, rx: 1, fill: '#d4a017' }, g);
+      S('rect', { x: tx - 30, y: 186, width: 4, height: 18, fill: '#334155' }, g);
+      [tx - 46, tx - 8 + x.M * 8].forEach(function (wx) { S('circle', { cx: wx, cy: 236, r: 7, fill: '#1e293b' }, g); S('circle', { cx: wx, cy: 236, r: 2.5, fill: '#94a3b8' }, g); });
+      // pulley and hanging masses
+      S('rect', { x: Rr - 4, y: 226, width: 16, height: 14, fill: '#475569' }, g);
+      S('circle', { cx: Rr + 10, cy: 236, r: 11, fill: 'url(#ll-metal)', stroke: '#475569', 'stroke-width': 2 }, g);
+      var hang = 262 + pos * sc * 0.25;
+      S('path', { d: 'M' + (tx - 60 + tw) + ' 225H' + (Rr + 10) + 'M' + (Rr + 21) + ' 236V' + hang, stroke: '#334155', 'stroke-width': 1.5, fill: 'none' }, g);
+      for (i = 0; i < x.n; i++) S('rect', { x: Rr + 10, y: hang + i * 8, width: 22, height: 7, rx: 1.5, fill: '#d4a017', stroke: '#8a6a0a' }, g);
+      if (x.comp) A.pill(g, 200, 290, 'runway tilted slightly to cancel friction', '#475569');
+      A.pill(g, 150, 90, 'pulling force ' + (x.n * MS * G).toFixed(2) + ' N', '#C2410C');
+      if (a <= 0) A.pill(g, 400, 90, 'friction is too big: no movement', '#B91C1C');
     },
 
     particles: {

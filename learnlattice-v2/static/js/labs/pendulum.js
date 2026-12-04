@@ -39,28 +39,24 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var x = q(p), px = 300, py = 40, len = x.L * 2.7, th0 = x.a * Math.PI / 180;
+      var A = LLLab.art, x = q(p), px = 300, py = 40, len = x.L * 2.7, th0 = x.a * Math.PI / 180;
       var th = s.t > 0 && s.t < 10 * s.T ? th0 * Math.cos(2 * Math.PI * s.t / s.T) : th0;
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      S('rect', { x: 120, y: 350, width: 120, height: 12, class: 'metal' }, g);
-      S('rect', { x: 134, y: 30, width: 8, height: 320, class: 'metal' }, g);
-      S('rect', { x: 138, y: py - 6, width: 172, height: 10, class: 'metal' }, g);
-      // centre line (fiducial marker) and release angle
-      S('line', { x1: px, x2: px, y1: py, y2: py + len + 30, stroke: 'var(--lab-line)', 'stroke-dasharray': '4 4' }, g);
-      S('path', { d: 'M' + px + ' ' + (py + 50) + 'A50 50 0 0 1 ' + (px + 50 * Math.sin(th0)) + ' ' + (py + 50 * Math.cos(th0)), fill: 'none', stroke: 'var(--lab-muted)' }, g);
-      S('text', { x: px + 58 * Math.sin(th0 / 2) + 6, y: py + 62, class: 'label' }, g).textContent = x.a + '°';
+      A.bench(g);
+      A.stand(g, { x: 138, top: 24, arms: [{ y: py, to: px + 14 }] });
+      S('rect', { x: px - 10, y: py - 10, width: 20, height: 18, rx: 3, fill: '#4c5562' }, g);
+      S('line', { x1: px, x2: px, y1: py, y2: py + len + 34, stroke: '#7E22CE', 'stroke-dasharray': '5 5', 'stroke-width': 1.5 }, g);
+      S('path', { d: 'M' + px + ' ' + (py + 56) + 'A56 56 0 0 1 ' + (px + 56 * Math.sin(th0)) + ' ' + (py + 56 * Math.cos(th0)), fill: 'none', stroke: '#C2410C', 'stroke-width': 2.5 }, g);
+      A.pill(g, px + 62 * Math.sin(th0 / 2) + 30, py + 72, x.a + '°', '#C2410C');
       var bx = px + len * Math.sin(th), by = py + len * Math.cos(th), br = 6 + Math.cbrt(x.m) * 1.6;
-      S('line', { x1: px, y1: py, x2: bx, y2: by, stroke: 'var(--lab-ink)', 'stroke-width': 1.5 }, g);
-      S('circle', { cx: bx, cy: by, r: br, fill: '#b87333', stroke: '#7a4a1e', 'stroke-width': 2 }, g);
-      S('text', { x: px, y: py + len + 46, class: 'label', 'text-anchor': 'middle' }, g).textContent = x.L + ' cm, ' + x.m + ' g';
-      // stopwatch
-      var r = this.readings(s, p), shown = r.t10 != null ? r.t10.toFixed(2) : s.t.toFixed(2);
-      S('circle', { cx: 520, cy: 160, r: 62, fill: 'var(--lab-card)', stroke: 'var(--lab-line)', 'stroke-width': 3 }, g);
-      S('rect', { x: 512, y: 88, width: 16, height: 12, rx: 3, class: 'metal' }, g);
-      S('rect', { x: 474, y: 140, width: 92, height: 38, rx: 6, class: 'lcd' }, g);
-      S('text', { x: 520, y: 168, class: 'lcd-text', 'text-anchor': 'middle', style: 'font-size:20px' }, g).textContent = shown;
-      S('text', { x: 520, y: 248, class: 'value', 'text-anchor': 'middle' }, g).textContent = 'Swings: ' + r.swings + ' / 10';
-      S('text', { x: 520, y: 272, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'one swing = there and back';
+      if (s.t > 0 && s.t < 10 * s.T) [-1, 1].forEach(function (k) { S('circle', { cx: px + len * Math.sin(k * th0), cy: py + len * Math.cos(th0), r: br, fill: '#b87333', 'fill-opacity': 0.12 }, g); });
+      S('line', { x1: px, y1: py, x2: bx, y2: by, stroke: '#334155', 'stroke-width': 1.6 }, g);
+      S('circle', { cx: bx, cy: by, r: br, fill: '#b87333', filter: 'url(#ll-shadow)' }, g);
+      S('circle', { cx: bx - br * 0.35, cy: by - br * 0.35, r: br * 0.35, fill: '#fff', 'fill-opacity': 0.45 }, g);
+      A.pill(g, px, py + len + 52, x.L + ' cm string, ' + x.m + ' g bob', '#0E7490');
+      var r = this.readings(s, p);
+      A.meter(g, { x: 430, y: 100, w: 170, h: 96, text: (r.t10 != null ? r.t10 : s.t).toFixed(2) + ' s', label: 'stopwatch', size: 26 });
+      A.pill(g, 515, 230, 'Swings: ' + r.swings + ' / 10', '#1F6FB2');
+      S('text', { x: 515, y: 262, class: 'label', 'text-anchor': 'middle', style: 'font-size:12px' }, g).textContent = 'one swing = there and back';
     },
 
     particles: {

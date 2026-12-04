@@ -36,17 +36,25 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var h = +p.h, x0 = 80, x1 = 540, yb = 340, yt = yb - h * 5, T = time(h), f = Math.min(1, 0.5 * accel(h) * s.t * s.t / L);
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      S('path', { d: 'M' + x0 + ' ' + yt + 'L' + x1 + ' ' + yb + 'L' + x0 + ' ' + yb + 'z', fill: '#d9b77a', stroke: '#b08f52' }, g);
-      S('rect', { x: x0 - 20, y: yt, width: 20, height: yb - yt, fill: '#9aa3ad' }, g);
+      var A = LLLab.art, h = +p.h, x0 = 80, x1 = 540, yb = 350, yt = yb - h * 5, T = time(h), f = Math.min(1, 0.5 * accel(h) * s.t * s.t / L), i;
+      A.bench(g);
+      for (i = 0; i < Math.ceil((yb - yt) / 20); i++) S('rect', { x: x0 - 34, y: yb - 20 * (i + 1), width: 34, height: 19, rx: 2, fill: ['#C2410C', '#1F6FB2', '#15803D', '#7E22CE'][i % 4], 'fill-opacity': 0.85 }, g);
+      S('path', { d: 'M' + x0 + ' ' + yt + 'L' + x1 + ' ' + yb + 'L' + x0 + ' ' + yb + 'z', fill: '#e3c48c', stroke: '#b08f52', filter: 'url(#ll-shadow)' }, g);
+      S('path', { d: 'M' + x0 + ' ' + yt + 'L' + x1 + ' ' + yb, stroke: '#fff', 'stroke-width': 2, 'stroke-opacity': 0.6 }, g);
+      for (i = 1; i < 5; i++) S('line', { x1: x0 + i * 20, y1: yt + i * 20 * (yb - yt) / (x1 - x0) + 6, x2: x0 + i * 20 + 200, y2: yb - 6, stroke: '#c9a36a', 'stroke-width': 1, opacity: 0.6 }, g);
       var bx = x0 + f * (x1 - x0), by = yt + f * (yb - yt) - 12;
-      S('circle', { cx: bx, cy: by, r: 12, fill: '#c0392b' }, g);
-      if (p.timer === 'gates') [x0 + 20, x1 - 20].forEach(function (gx) { var gy = yt + (gx - x0) / (x1 - x0) * (yb - yt); S('path', { d: 'M' + (gx - 3) + ' ' + gy + 'v-50h6v50', fill: 'none', stroke: 'var(--lab-ink)', 'stroke-width': 2 }, g); });
-      S('text', { x: x0 - 30, y: (yt + yb) / 2, class: 'label', 'text-anchor': 'end' }, g).textContent = h + ' cm';
-      var r = this.readings(s, p);
-      S('text', { x: 520, y: 120, class: 'value', 'text-anchor': 'middle', style: 'font-size:32px' }, g).textContent = (r.t != null ? r.t : Math.min(s.t, T)).toFixed(2) + ' s';
-      S('text', { x: 520, y: 146, class: 'label', 'text-anchor': 'middle' }, g).textContent = r.t == null ? 'rolling\u2026' : p.timer === 'hand' ? 'your stopwatch reading' : 'light gate reading';
+      S('circle', { cx: bx, cy: by, r: 12, fill: '#e23b3b', filter: 'url(#ll-shadow)' }, g);
+      S('circle', { cx: bx - 4, cy: by - 4, r: 4, fill: '#fff', 'fill-opacity': 0.6 }, g);
+      if (p.timer === 'gates') [x0 + 24, x1 - 24].forEach(function (gx) {
+        var gy = yt + (gx - x0) / (x1 - x0) * (yb - yt);
+        S('rect', { x: gx - 16, y: gy - 64, width: 6, height: 62, rx: 2, fill: '#334155' }, g); S('rect', { x: gx + 10, y: gy - 64, width: 6, height: 62, rx: 2, fill: '#334155' }, g);
+        S('rect', { x: gx - 16, y: gy - 68, width: 32, height: 8, rx: 3, fill: '#334155' }, g);
+        S('line', { x1: gx - 10, x2: gx + 10, y1: gy - 20, y2: gy - 20, stroke: '#ef4444', 'stroke-width': 2, filter: 'url(#ll-glow)' }, g);
+      });
+      A.pill(g, x0 - 17, yt - 20, h + ' cm', '#A16207');
+      var r = this.readings(s, p), shown = (r.t != null ? r.t : Math.min(s.t, T)).toFixed(2) + ' s';
+      A.meter(g, { x: 430, y: 60, w: 170, h: 96, text: shown, label: p.timer === 'hand' ? 'hand stopwatch' : 'light gate timer', size: 26, col: p.timer === 'hand' ? '#1d2735' : '#1F6FB2' });
+      A.pill(g, 515, 180, r.t == null ? 'rolling…' : 'stopped at the bottom', r.t == null ? '#0E7490' : '#15803D');
     },
 
     particles: {

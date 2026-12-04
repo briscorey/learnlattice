@@ -34,28 +34,34 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var i = +p.i, rr = refr(i, p.mat), bx = 160, by = 130, bw = 300, bh = 150, ex = bx + 110, L = 150;
-      S('rect', { x: bx, y: by, width: bw, height: bh, fill: p.mat === 'water' ? '#cfe4f5' : '#dfeff2', 'fill-opacity': 0.8, stroke: '#7aa6c9', 'stroke-width': 2 }, g);
-      S('line', { x1: ex, x2: ex, y1: by - 110, y2: by + 60, stroke: 'var(--lab-muted)', 'stroke-dasharray': '6 5' }, g);
-      var ix = ex - L * Math.sin(i * D), iy = by - L * Math.cos(i * D);
-      S('line', { x1: ix, y1: iy, x2: ex, y2: by, stroke: '#d33', 'stroke-width': 3 }, g);
-      var ox = ex + bh * Math.tan(rr * D), oy = by + bh;
-      S('line', { x1: ex, y1: by, x2: ox, y2: oy, stroke: '#d33', 'stroke-width': 3 }, g);
-      S('line', { x1: ox, x2: ox, y1: oy - 60, y2: oy + 80, stroke: 'var(--lab-muted)', 'stroke-dasharray': '6 5' }, g);
-      S('line', { x1: ox, y1: oy, x2: ox + 100 * Math.sin(i * D), y2: oy + 100 * Math.cos(i * D), stroke: '#d33', 'stroke-width': 3 }, g);
-      S('line', { x1: ex, y1: by, x2: ex + 140 * Math.sin(i * D), y2: by + 140 * Math.cos(i * D), stroke: '#d33', 'stroke-width': 1, 'stroke-dasharray': '3 4', opacity: 0.6 }, g);
+      var A = LLLab.art, i = +p.i, rr = refr(i, p.mat), bx = 160, by = 130, bw = 300, bh = 150, ex = bx + 110, L = 150;
+      // white paper on the bench
+      S('rect', { x: 40, y: 14, width: 560, height: 372, rx: 6, fill: '#fffdf7', stroke: '#e7e0cc', filter: 'url(#ll-shadow)' }, g);
+      // glass or water block
+      S('rect', { x: bx, y: by, width: bw, height: bh, rx: 6, fill: p.mat === 'water' ? '#bfe0f7' : '#d6eef2', 'fill-opacity': 0.85 }, g);
+      S('rect', { x: bx, y: by, width: bw, height: bh, rx: 6, fill: 'url(#ll-glass)', stroke: '#7aa6c9', 'stroke-width': 2.5 }, g);
+      S('rect', { x: bx + 8, y: by + 6, width: bw - 16, height: 5, rx: 2.5, fill: '#fff', 'fill-opacity': 0.8 }, g);
+      S('line', { x1: ex, x2: ex, y1: by - 110, y2: by + 60, stroke: '#64748b', 'stroke-dasharray': '6 5' }, g);
+      var ix = ex - L * Math.sin(i * D), iy = by - L * Math.cos(i * D), ox = ex + bh * Math.tan(rr * D), oy = by + bh;
+      // ray box
+      S('rect', { x: ix - 22, y: iy - 14, width: 44, height: 28, rx: 6, fill: '#1e293b', transform: 'rotate(' + (90 - i) + ' ' + ix + ' ' + iy + ')' }, g);
+      var ray = function (x1, y1, x2, y2) { S('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: '#ef4444', 'stroke-width': 6, 'stroke-opacity': 0.35, filter: 'url(#ll-glow)' }, g); S('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: '#dc2626', 'stroke-width': 2.5 }, g); };
+      ray(ix, iy, ex, by); ray(ex, by, ox, oy); ray(ox, oy, ox + 100 * Math.sin(i * D), oy + 100 * Math.cos(i * D));
+      S('line', { x1: ox, x2: ox, y1: oy - 60, y2: oy + 80, stroke: '#64748b', 'stroke-dasharray': '6 5' }, g);
+      S('line', { x1: ex, y1: by, x2: ex + 140 * Math.sin(i * D), y2: by + 140 * Math.cos(i * D), stroke: '#dc2626', 'stroke-width': 1, 'stroke-dasharray': '3 4', opacity: 0.6 }, g);
       if (i > 0) {
-        S('path', { d: 'M' + ex + ' ' + (by - 50) + 'A50 50 0 0 0 ' + (ex - 50 * Math.sin(i * D)) + ' ' + (by - 50 * Math.cos(i * D)), fill: 'none', stroke: '#1F6FB2', 'stroke-width': 2 }, g);
-        S('path', { d: 'M' + ex + ' ' + (by + 50) + 'A50 50 0 0 0 ' + (ex + 50 * Math.sin(rr * D)) + ' ' + (by + 50 * Math.cos(rr * D)), fill: 'none', stroke: '#2e8b57', 'stroke-width': 2 }, g);
+        S('path', { d: 'M' + ex + ' ' + (by - 50) + 'A50 50 0 0 0 ' + (ex - 50 * Math.sin(i * D)) + ' ' + (by - 50 * Math.cos(i * D)), fill: 'none', stroke: '#1F6FB2', 'stroke-width': 3 }, g);
+        S('path', { d: 'M' + ex + ' ' + (by + 50) + 'A50 50 0 0 0 ' + (ex + 50 * Math.sin(rr * D)) + ' ' + (by + 50 * Math.cos(rr * D)), fill: 'none', stroke: '#15803D', 'stroke-width': 3 }, g);
       }
-      S('text', { x: ex - 30, y: by - 60, class: 'value', 'text-anchor': 'end', style: 'fill:#1F6FB2' }, g).textContent = 'i = ' + i + '°';
-      S('text', { x: ex + 20, y: by + 80, class: 'value', style: 'fill:#2e8b57' }, g).textContent = 'r = ' + this.readings(s, p).r + '°';
-      S('text', { x: bx + bw - 8, y: by + 20, class: 'label', 'text-anchor': 'end' }, g).textContent = p.mat + ' block';
-      S('text', { x: ex + 4, y: by - 98, class: 'label' }, g).textContent = 'normal';
-      S('text', { x: 40, y: 380, class: 'label' }, g).textContent = 'Faint dashed line: where the ray would go with no block';
+      A.pill(g, ex - 70, by - 60, 'i = ' + i + '°', '#1F6FB2');
+      A.pill(g, ex + 60, by + 84, 'r = ' + this.readings(s, p).r + '°', '#15803D');
+      A.pill(g, bx + bw - 50, by + 30, p.mat + ' block', '#0E7490');
+      S('text', { x: ex + 6, y: by - 98, style: 'font-size:12px;font-weight:700;fill:#64748b' }, g).textContent = 'normal';
+      S('text', { x: 54, y: 376, style: 'font-size:12px;fill:#64748b' }, g).textContent = 'Faint dashed line: where the ray would go with no block';
     },
 
     particles: {
+      focus: { x: 270, y: 130, r: 22 },
       title: 'Wave view',
       legend: [{ color: '#d33', label: 'Wavefronts of light' }],
       init: function () { return { ph: 0 }; },

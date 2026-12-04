@@ -52,39 +52,38 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var r = this.readings(s, p), sc = 4.0, top = 40, x0 = 230;
-      var bottom = top + r.len * sc;
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      S('rect', { x: 100, y: 350, width: 120, height: 12, class: 'metal' }, g);
-      S('rect', { x: 114, y: 24, width: 8, height: 326, class: 'metal' }, g);
-      S('rect', { x: 118, y: top - 10, width: 130, height: 10, class: 'metal' }, g);
+      var A = LLLab.art, r = this.readings(s, p), sc = 4.0, top = 40, x0 = 230, bottom = top + r.len * sc, i;
+      A.bench(g);
+      A.stand(g, { x: 118, top: 20, arms: [{ y: top - 5, to: 250 }] });
       // ruler 0-70 cm
-      S('rect', { x: 280, y: top, width: 34, height: 70 * sc, fill: '#f3e3b5', stroke: '#c9b27a' }, g);
+      S('rect', { x: 280, y: top, width: 36, height: 70 * sc, rx: 3, fill: '#fde68a', stroke: '#ca8a04', filter: 'url(#ll-shadow)' }, g);
       for (var c = 0; c <= 70; c++) {
         var y = top + c * sc, big = c % 10 === 0, mid = c % 5 === 0;
-        S('line', { x1: 280, x2: 280 + (big ? 16 : mid ? 11 : 6), y1: y, y2: y, stroke: '#6b5a2e', 'stroke-width': big ? 1.4 : 0.8 }, g);
-        if (big) S('text', { x: 300, y: y + 4, class: 'label', style: 'font-size:11px' }, g).textContent = c;
+        S('line', { x1: 280, x2: 280 + (big ? 16 : mid ? 11 : 6), y1: y, y2: y, stroke: '#713f12', 'stroke-width': big ? 1.4 : 0.8 }, g);
+        if (big) S('text', { x: 300, y: y + 4, style: 'font-size:11px;font-weight:700;fill:#713f12' }, g).textContent = c;
       }
-      // spring coils
-      var coils = 18, d = 'M' + x0 + ' ' + top, seg = (bottom - top - 8) / coils;
-      for (var i = 0; i < coils; i++) d += 'L' + (x0 + (i % 2 ? -10 : 10)) + ' ' + (top + 4 + seg * (i + 0.5));
-      d += 'L' + x0 + ' ' + (bottom - 4) + 'L' + x0 + ' ' + bottom;
-      S('path', { d: d, fill: 'none', stroke: p.type === 'A' ? '#5a7fa8' : '#6b6b6b', 'stroke-width': p.type === 'A' ? 1.6 : 2.6, 'stroke-linejoin': 'round' }, g);
-      // pointer and hanger with masses
-      S('line', { x1: x0, x2: 282, y1: bottom, y2: bottom, stroke: '#c0392b', 'stroke-width': 2 }, g);
-      S('line', { x1: x0, x2: x0, y1: bottom, y2: bottom + 12, stroke: 'var(--lab-ink)', 'stroke-width': 2 }, g);
-      for (i = 0; i < s.n; i++) S('rect', { x: x0 - 20, y: bottom + 12 + i * 8, width: 40, height: 7, rx: 2, fill: '#9aa3ad', stroke: '#6b7480' }, g);
-      // readings card
-      S('text', { x: 470, y: 120, class: 'value', 'text-anchor': 'middle', style: 'font-size:30px' }, g).textContent = r.ext.toFixed(1) + ' cm';
-      S('text', { x: 470, y: 146, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'extension';
-      S('text', { x: 470, y: 200, class: 'value', 'text-anchor': 'middle' }, g).textContent = r.F.toFixed(2) + ' N';
-      S('text', { x: 470, y: 222, class: 'label', 'text-anchor': 'middle' }, g).textContent = s.n + ' × 100 g';
+      // spring coils, drawn as a shiny helix
+      var coils = 18, seg = (bottom - top - 8) / coils, col = p.type === 'A' ? '#5a7fa8' : '#6b6b6b', w = p.type === 'A' ? 2 : 3.2;
+      for (i = 0; i < coils; i++) {
+        var y0 = top + 4 + seg * i, y1 = y0 + seg;
+        S('path', { d: 'M' + (x0 - 11) + ' ' + y0 + 'Q' + x0 + ' ' + (y0 + seg * 0.9) + ' ' + (x0 + 11) + ' ' + (y0 + seg * 0.5), fill: 'none', stroke: col, 'stroke-width': w + 1, 'stroke-linecap': 'round' }, g);
+        S('path', { d: 'M' + (x0 + 11) + ' ' + (y0 + seg * 0.5) + 'Q' + x0 + ' ' + (y0 + seg * 0.1) + ' ' + (x0 - 11) + ' ' + y1, fill: 'none', stroke: col, 'stroke-width': w, 'stroke-opacity': 0.55, 'stroke-linecap': 'round' }, g);
+      }
+      S('line', { x1: x0, x2: x0, y1: top - 4, y2: top + 4, stroke: col, 'stroke-width': w }, g);
+      // pointer, hanger and slotted masses
+      S('line', { x1: x0, x2: 282, y1: bottom, y2: bottom, stroke: '#e23b3b', 'stroke-width': 2.5 }, g);
+      S('path', { d: 'M276 ' + (bottom - 5) + 'l7 5l-7 5z', fill: '#e23b3b' }, g);
+      S('line', { x1: x0, x2: x0, y1: bottom, y2: bottom + 14, stroke: '#334155', 'stroke-width': 2.5 }, g);
+      for (i = 0; i < s.n; i++) { S('rect', { x: x0 - 22, y: bottom + 14 + i * 9, width: 44, height: 8, rx: 2, fill: '#d4a017', stroke: '#8a6a0a' }, g); S('rect', { x: x0 - 18, y: bottom + 15 + i * 9, width: 36, height: 2, fill: '#fff', 'fill-opacity': 0.5 }, g); }
+      if (s.n) A.pill(g, x0 - 80, bottom + 18 + s.n * 4.5, s.n + ' × 100 g', '#A16207');
       var sp = SPR[p.type];
-      if (s.Fmax > sp.Fe) S('text', { x: 470, y: 270, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'Past the elastic limit: permanently stretched';
-      else if (r.F > sp.Fp) S('text', { x: 470, y: 270, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'Past the limit of proportionality';
+      A.pill(g, 480, 120, 'Spring ' + p.type, p.type === 'A' ? '#1F6FB2' : '#475569');
+      if (s.Fmax > sp.Fe) A.pill(g, 480, 160, 'Past the elastic limit: permanently stretched', '#B91C1C');
+      else if (r.F > sp.Fp) A.pill(g, 480, 160, 'Past the limit of proportionality', '#C2410C');
     },
 
     particles: {
+      focus: { x: 230, y: 100, r: 20 },
       title: 'Force view', aria: 'Forces on the hanging masses',
       legend: [{ color: '#c0392b', label: 'Weight (pull of gravity)' }, { color: '#2f6fd6', label: 'Spring force (pull up)' }],
       init: function () { return {}; },
