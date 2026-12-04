@@ -58,52 +58,47 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var ph = pH(+p.ca, s.vb), col = colour(p.ind, ph)[0];
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      // stand
-      S('rect', { x: 120, y: 350, width: 150, height: 12, rx: 2, class: 'metal' }, g);
-      S('rect', { x: 128, y: 20, width: 7, height: 330, class: 'metal' }, g);
-      S('rect', { x: 132, y: 92, width: 74, height: 6, class: 'metal' }, g);
+      var A = LLLab.art, ph = pH(+p.ca, s.vb), col = colour(p.ind, ph)[0], v;
+      A.bench(g);
+      A.stand(g, { x: 120, top: 20, arms: [{ y: 96, to: 206, jaw: true }] });
       // burette 0-50 cm3, read top to bottom
-      var bx = 206, by = 26, bh = 190;
-      S('rect', { x: bx - 9, y: by, width: 18, height: bh, rx: 3, class: 'glass' }, g);
-      var lvl = by + 6 + s.vb / BURETTE * (bh - 12);
-      S('rect', { x: bx - 7, y: lvl, width: 14, height: by + bh - lvl - 2, fill: '#cfe3f5', 'fill-opacity': 0.8 }, g);
-      for (var v = 0; v <= 50; v += 5) {
+      var bx = 206, by = 26, bh = 190, lvl = by + 6 + s.vb / BURETTE * (bh - 12);
+      S('rect', { x: bx - 7, y: lvl, width: 14, height: by + bh - lvl - 2, fill: '#dbeeff', 'fill-opacity': 0.9 }, g);
+      S('ellipse', { cx: bx, cy: lvl, rx: 6.5, ry: 2, fill: '#7aa6c9' }, g);
+      S('rect', { x: bx - 9, y: by, width: 18, height: bh, rx: 4, fill: 'url(#ll-glass)', class: 'glass' }, g);
+      S('rect', { x: bx - 5, y: by + 6, width: 3, height: bh - 12, rx: 1.5, fill: '#fff', 'fill-opacity': 0.75 }, g);
+      for (v = 0; v <= 50; v += 5) {
         var y = by + 6 + v / BURETTE * (bh - 12);
-        S('line', { x1: bx + 9, x2: bx + (v % 10 ? 15 : 21), y1: y, y2: y, stroke: 'var(--lab-muted)' }, g);
-        if (v % 10 === 0) S('text', { x: bx + 26, y: y + 4, class: 'label' }, g).textContent = v;
+        S('line', { x1: bx + 9, x2: bx + (v % 10 ? 15 : 21), y1: y, y2: y, stroke: '#2f3b4a', 'stroke-width': 1.1 }, g);
+        if (v % 10 === 0) S('text', { x: bx + 26, y: y + 4, class: 'label', style: 'font-weight:700' }, g).textContent = v;
       }
-      S('path', { d: 'M' + (bx - 9) + ' ' + (by + bh) + 'l5 22h8l5 -22', class: 'glass' }, g);
-      S('rect', { x: bx - 14, y: by + bh + 8, width: 28, height: 6, rx: 2, class: 'metal' }, g);
-      S('line', { x1: bx, x2: bx, y1: by + bh + 22, y2: by + bh + 34, stroke: 'var(--lab-glass)', 'stroke-width': 2.5 }, g);
-      S('text', { x: 118, y: by + 150, class: 'label', 'text-anchor': 'end' }, g).textContent = 'Burette: NaOH';
-      S('text', { x: 118, y: by + 166, class: 'label', 'text-anchor': 'end' }, g).textContent = '0.10 mol/dm³';
-      // flask with coloured solution
-      var fx = bx, top = 262, bot = 352;
-      var fill = 0.35 + s.vb / BURETTE * 0.25, lv = bot - 8 - fill * 60, wl = 16 + Math.max(0, lv - (top + 12)) * (52 / 68) - 2;
-      S('path', { d: 'M' + (fx - wl) + ' ' + lv + 'L' + (fx - 64) + ' ' + (bot - 4) + 'q-2 6 6 6h116q8 0 6-6L' + (fx + wl) + ' ' + lv + 'z', fill: col, 'fill-opacity': p.ind === 'phenolphthalein' && ph < 8.2 ? 0.25 : 0.85, stroke: 'none' }, g);
-      S('path', { d: 'M' + (fx - 16) + ' ' + top + 'v12l-52 68q-6 12 8 12h120q14 0 8-12l-52-68v-12', class: 'glass' }, g);
-      // pH meter
-      S('rect', { x: 430, y: 140, width: 160, height: 110, rx: 12, fill: 'var(--lab-card)', stroke: 'var(--lab-line)', 'stroke-width': 2 }, g);
-      S('rect', { x: 446, y: 160, width: 128, height: 52, rx: 6, class: 'lcd' }, g);
-      S('text', { x: 510, y: 196, class: 'lcd-text', 'text-anchor': 'middle' }, g).textContent = ph.toFixed(2);
-      S('text', { x: 510, y: 236, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'pH meter';
-      S('path', { d: 'M440 250C380 300 300 230 ' + (fx + 30) + ' 300', fill: 'none', stroke: 'var(--lab-muted)', 'stroke-width': 2 }, g);
-      S('rect', { x: fx + 26, y: 270, width: 6, height: 62, rx: 3, fill: 'var(--lab-muted)' }, g);
-      // colour swatch + scale
-      var sx = 420, sy = 300;
-      S('text', { x: sx, y: sy - 8, class: 'label' }, g).textContent = INDICATORS[p.ind].label + ' colour chart';
+      S('path', { d: 'M' + (bx - 9) + ' ' + (by + bh) + 'l5 24h8l5 -24', fill: 'url(#ll-glass)', class: 'glass' }, g);
+      S('rect', { x: bx - 16, y: by + bh + 8, width: 32, height: 8, rx: 3, fill: '#1F6FB2' }, g);
+      S('circle', { cx: bx - 18, cy: by + bh + 12, r: 6, fill: '#1F6FB2' }, g);
+      S('line', { x1: bx, x2: bx, y1: by + bh + 24, y2: by + bh + 34, stroke: '#7aa6c9', 'stroke-width': 2.5 }, g);
+      // flask with indicator colour
+      var fill = 0.35 + s.vb / BURETTE * 0.25, bot = 358, lv = bot - 12 - fill * 58;
+      A.flask(g, { x: bx, top: 262, bot: bot, neck: 14, neckH: 22, w: 70, level: lv, col: col, op: p.ind === 'phenolphthalein' && ph < 8.2 ? 0.22 : 0.85,
+        inside: function (gg) { S('rect', { x: bx + 18, y: 268, width: 7, height: 78, rx: 3.5, fill: '#2f3b4a' }, gg); S('ellipse', { cx: bx + 21.5, cy: 346, rx: 6, ry: 4, fill: '#9cc7e8' }, gg); } });
+      // pH meter with probe lead
+      A.wire(g, 470, 230, bx + 21, 268, '#2f3b4a');
+      A.meter(g, { x: 420, y: 130, w: 170, h: 100, text: ph.toFixed(2), label: 'pH meter', size: 30 });
+      // indicator colour chart
+      var sx = 410, sy = 290;
+      S('rect', { x: sx - 10, y: sy - 26, width: 215, height: 72, rx: 12, fill: 'var(--lab-card)', stroke: 'var(--lab-line)', filter: 'url(#ll-shadow)' }, g);
+      S('text', { x: sx, y: sy - 8, class: 'label', style: 'font-size:12px;font-weight:700' }, g).textContent = INDICATORS[p.ind].label + ' colours';
       for (var k = 0; k <= 14; k++) {
-        S('rect', { x: sx + k * 13, y: sy, width: 13, height: 18, fill: colour(p.ind, k)[0] }, g);
+        S('rect', { x: sx + k * 13, y: sy, width: 13, height: 18, rx: k === 0 || k === 14 ? 4 : 0, fill: colour(p.ind, k)[0] }, g);
         if (k % 2 === 0) S('text', { x: sx + k * 13 + 6.5, y: sy + 32, class: 'label', 'text-anchor': 'middle', style: 'font-size:10px' }, g).textContent = k;
       }
       var mx = sx + Math.max(0, Math.min(14, ph)) * 13 + 6.5;
-      S('path', { d: 'M' + mx + ' ' + (sy - 2) + 'l-6 -8h12z', fill: 'var(--lab-ink)' }, g);
-      S('text', { x: fx, y: 388, class: 'label', 'text-anchor': 'middle' }, g).textContent = '25.0 cm³ of ' + p.ca + ' mol/dm³ hydrochloric acid + ' + INDICATORS[p.ind].label.toLowerCase();
+      S('path', { d: 'M' + mx + ' ' + (sy - 1) + 'l-6 -8h12z', fill: 'var(--lab-ink)' }, g);
+      A.tag(g, bx + 8, 30, 290, 52, 'sodium hydroxide, 0.10 mol/dm³', '#1F6FB2');
+      A.tag(g, bx + 30, 330, 262, 252, p.ca + ' mol/dm³ HCl, 25.0 cm³', '#C2410C');
     },
 
     particles: {
+      focus: { x: 206, y: 336, r: 22 },
       legend: [{ color: '#e03a3a', label: 'H⁺' }, { color: '#2f6fd6', label: 'OH⁻' }, { color: '#a78bfa', label: 'Na⁺' }, { color: '#3aa35b', label: 'Cl⁻' }, { color: '#9cc7e8', label: 'H₂O formed' }],
       init: function (p, w, h, r) { return { ps: [], pairs: [], r: r, w: w, h: h }; },
       frame: function (P, s, p, dt, w, h, g) {

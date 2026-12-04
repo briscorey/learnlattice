@@ -77,51 +77,53 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var f = s.f, st = stage(f), r = compute(f, p);
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      // main apparatus for the current step
-      var cx = 170;
+      var A = LLLab.art, f = s.f, st = stage(f), r = compute(f, p), cx = 170, i;
+      A.bench(g);
       if (st <= 2) {
-        S('path', { d: 'M' + (cx - 60) + ' 170v150q0 12 12 12h96q12 0 12-12v-150', class: 'glass' }, g);
-        if (f.water) S('rect', { x: cx - 58, y: 230, width: 116, height: 100, fill: '#9ec9ea', 'fill-opacity': 0.35 }, g);
-        var rnd = LLLab.rng(11);
-        for (var i = 0; i < 70; i++) S('circle', { cx: cx - 52 + rnd() * 104, cy: 326 - rnd() * 22, r: 3.2, fill: '#d8b26a' }, g);
-        if (!f.magnet) for (i = 0; i < 40; i++) S('rect', { x: cx - 50 + rnd() * 100, y: 322 - rnd() * 20, width: 3, height: 2, fill: '#3c4148' }, g);
-        if (!f.water || p.stir === 'short') for (i = 0; i < (f.water ? 6 : 30); i++) S('rect', { x: cx - 50 + rnd() * 100, y: 322 - rnd() * 18, width: 3.5, height: 3.5, fill: '#fff', stroke: '#bbb', 'stroke-width': 0.5 }, g);
-        S('text', { x: cx, y: 160, class: 'label', 'text-anchor': 'middle' }, g).textContent = f.water ? 'mixture + water (salt dissolving)' : 'iron + sand + salt';
+        A.beaker(g, { x: cx, y: 358, w: 130, h: 170, level: f.water ? 0.62 : 0, col: '#bfe0f7', op: 0.7, inside: function () {
+          var rnd = LLLab.rng(11);
+          for (i = 0; i < 80; i++) S('circle', { cx: cx - 56 + rnd() * 112, cy: 350 - rnd() * 22, r: 3.2, fill: rnd() < 0.5 ? '#d8b26a' : '#c9a25a' }, g);
+          if (!f.magnet) for (i = 0; i < 44; i++) S('rect', { x: cx - 54 + rnd() * 108, y: 346 - rnd() * 20, width: 3.5, height: 2, fill: '#3c4148' }, g);
+          if (!f.water || p.stir === 'short') for (i = 0; i < (f.water ? 6 : 30); i++) S('rect', { x: cx - 54 + rnd() * 108, y: 346 - rnd() * 18, width: 4, height: 4, fill: '#fff', stroke: '#bbb', 'stroke-width': 0.5 }, g);
+        } });
+        if (f.water) S('rect', { x: cx + 18, y: 150, width: 6, height: 196, rx: 3, fill: 'url(#ll-glass)', stroke: '#9cbfdc', transform: 'rotate(12 ' + (cx + 21) + ' 340)' }, g);
+        A.pill(g, cx, 164, f.water ? 'mixture + water: salt dissolves' : 'iron + sand + salt', '#0E7490');
+        if (f.magnet && !f.water) { S('path', { d: 'M' + (cx + 70) + ' 120h28v52h-10v-40h-8v40h-10z', fill: '#B91C1C' }, g); A.pill(g, cx + 84, 104, 'magnet', '#B91C1C'); }
+      } else if (st === 3) {
+        A.stand(g, { x: 60, top: 100, arms: [{ y: 172, to: cx - 30 }] });
+        A.flask(g, { x: cx, top: 250, bot: 358, neck: 14, neckH: 22, w: 62, level: 322, col: '#bfe0f7', op: 0.75 });
+        S('path', { d: 'M' + (cx - 64) + ' 150h128l-58 62v50h-12v-50z', fill: 'url(#ll-glass)', class: 'glass' }, g);
+        S('path', { d: 'M' + (cx - 52) + ' 156l52 54l52-54z', fill: '#f8f6ef', stroke: '#d8d2c0' }, g);
+        S('path', { d: 'M' + (cx - 36) + ' 168l36 36l36-36z', fill: '#d8b26a' }, g);
+        for (i = 0; i < 3; i++) S('circle', { cx: cx, cy: 228 + ((i * 17 + Date.now() / 30) % 26), r: 2.2, fill: '#9cc7e8' }, g);
+        A.tag(g, cx + 20, 176, 236, 120, 'residue: sand', '#A16207');
+        A.tag(g, cx + 30, 334, 250, 266, 'filtrate: salt solution', '#1F6FB2');
       } else {
-        // filter funnel over a flask, or evaporating basin
-        if (st === 3) {
-          S('path', { d: 'M' + (cx - 60) + ' 150l60 70v40', class: 'glass' }, g); S('path', { d: 'M' + (cx + 60) + ' 150l-60 70', class: 'glass' }, g);
-          S('path', { d: 'M' + (cx - 50) + ' 156l50 58l50-58z', fill: '#d8b26a', 'fill-opacity': 0.8 }, g);
-          S('path', { d: 'M' + (cx - 16) + ' 262v20l-52 40q-6 12 8 12h120q14 0 8-12l-52-40v-20', class: 'glass' }, g);
-          S('rect', { x: cx - 54, y: 310, width: 108, height: 22, fill: '#9ec9ea', 'fill-opacity': 0.4 }, g);
-          S('text', { x: cx, y: 136, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'residue: sand    filtrate: salt solution';
-        } else {
-          S('path', { d: 'M' + (cx - 60) + ' 230q60 50 120 0', class: 'glass' }, g);
-          S('path', { d: 'M' + (cx - 70) + ' 262h140M' + (cx - 60) + ' 262l-10 70M' + (cx + 60) + ' 262l10 70', stroke: 'var(--lab-muted)', 'stroke-width': 3 }, g);
-          for (i = 0; i < 18; i++) S('rect', { x: cx - 40 + (i * 23 % 80), y: 238 + (i % 3) * 5, width: 4, height: 4, fill: '#fff', stroke: '#aaa', 'stroke-width': 0.6 }, g);
-          S('text', { x: cx, y: 200, class: 'label', 'text-anchor': 'middle' }, g).textContent = p.evap === 'dry' ? 'boiled dry: some salt spat out' : 'crystals formed, left to dry';
-        }
+        A.burner(g, cx, 360, p.evap === 'dry' ? 1 : 0.6, Date.now() / 1000);
+        A.tripod(g, cx, 252);
+        A.dish(g, cx, 228, 62, '#f8fafc', 22);
+        for (i = 0; i < 18; i++) S('rect', { x: cx - 36 + (i * 23 % 72), y: 232 + (i % 3) * 3, width: 5, height: 5, fill: '#fff', stroke: '#9aa5b1', 'stroke-width': 0.7, transform: 'rotate(' + (i * 25) + ' ' + (cx - 34 + (i * 23 % 72)) + ' ' + (234 + (i % 3) * 3) + ')' }, g);
+        A.pill(g, cx, 186, p.evap === 'dry' ? 'boiled dry: some salt spat out' : 'crystals forming, left to dry', p.evap === 'dry' ? '#B91C1C' : '#15803D');
       }
-      // results: three dishes on the right
+      // products: three watch glasses
       [['Iron', r.iron, '#3c4148'], ['Sand', r.sand, '#d8b26a'], ['Salt', r.salt, '#ffffff']].forEach(function (d, k) {
-        var x = 360 + k * 92, y = 300;
-        S('ellipse', { cx: x + 36, cy: y, rx: 38, ry: 9, fill: 'none', stroke: 'var(--lab-glass)', 'stroke-width': 2 }, g);
-        if (d[1] != null) S('ellipse', { cx: x + 36, cy: y - 3, rx: 22, ry: 5, fill: d[2], stroke: '#999', 'stroke-width': 0.5 }, g);
-        S('text', { x: x + 36, y: y + 30, class: 'label', 'text-anchor': 'middle' }, g).textContent = d[0];
-        S('text', { x: x + 36, y: y - 20, class: 'value', 'text-anchor': 'middle' }, g).textContent = d[1] == null ? '–' : d[1].toFixed(2) + ' g';
+        var x = 396 + k * 84;
+        A.dish(g, x, 318, 34, d[1] != null ? d[2] : null, 12);
+        S('text', { x: x, y: 350, class: 'label', 'text-anchor': 'middle', style: 'font-weight:700' }, g).textContent = d[0];
       });
       // procedure tracker
       STEPS.forEach(function (name, k) {
-        var y = 60 + k * 30, done = k <= st;
-        S('circle', { cx: 372, cy: y, r: 8, fill: done ? 'var(--lab-accent)' : 'none', stroke: 'var(--lab-accent)', 'stroke-width': 2 }, g);
-        S('text', { x: 388, y: y + 5, class: done ? 'value' : 'label', style: 'font-size:13px' }, g).textContent = name;
+        var y = 52 + k * 34, done = k <= st, now = k === st;
+        if (k) S('line', { x1: 372, x2: 372, y1: y - 26, y2: y - 9, stroke: k <= st ? '#15803D' : 'var(--lab-line)', 'stroke-width': 3 }, g);
+        S('circle', { cx: 372, cy: y, r: 9, fill: done ? '#15803D' : 'var(--lab-card)', stroke: done ? '#15803D' : 'var(--lab-line)', 'stroke-width': 2.5 }, g);
+        if (done) S('path', { d: 'M367 ' + y + 'l3.5 3.5l6 -7', fill: 'none', stroke: '#fff', 'stroke-width': 2.2 }, g);
+        S('text', { x: 390, y: y + 5, class: now ? 'value' : 'label', style: 'font-size:13.5px' }, g).textContent = name;
       });
-      if (f.magnetWet) S('text', { x: 320, y: 388, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'Magnet used after adding water: wet sand clung to the iron';
+      if (f.magnetWet) A.pill(g, 320, 384, 'Magnet used after adding water: wet sand clung to the iron', '#B91C1C');
     },
 
     particles: {
+      focus: function (st) { return stage(st.f) <= 2 ? { x: 170, y: 336, r: 24 } : null; },
       legend: [{ color: '#3c4148', label: 'Iron' }, { color: '#d8b26a', label: 'Sand' }, { color: '#a78bfa', label: 'Na⁺' }, { color: '#3aa35b', label: 'Cl⁻' }, { color: '#9cc7e8', label: 'Water' }],
       init: function (p, w, h, r) {
         var ps = [];

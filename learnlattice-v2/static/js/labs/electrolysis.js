@@ -37,30 +37,37 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var on = s.t > 0 && s.t < +p.min * 60, m = deposit(+p.I, Math.min(s.t, +p.min * 60));
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      S('path', { d: 'M110 160v180q0 12 12 12h196q12 0 12-12v-180', class: 'glass' }, g);
-      var blue = p.el === 'graphite' ? Math.max(0.15, 0.6 - m * 1.2) : 0.6;
-      S('rect', { x: 112, y: 190, width: 216, height: 160, fill: '#3b82c4', 'fill-opacity': blue }, g);
-      var elc = p.el === 'copper' ? '#c87533' : '#444';
-      S('rect', { x: 150 - m * 20, y: 120, width: 18 + m * 40, height: 200, fill: elc }, g);
-      if (m > 0.005) S('rect', { x: 150 - m * 20, y: 190, width: 18 + m * 40, height: 130, fill: '#d9825b', 'fill-opacity': 0.9 }, g);
+      var A = LLLab.art, on = s.t > 0 && s.t < +p.min * 60, m = deposit(+p.I, Math.min(s.t, +p.min * 60)), i;
+      A.bench(g);
+      var blue = p.el === 'graphite' ? Math.max(0.15, 0.62 - m * 1.2) : 0.62, elc = p.el === 'copper' ? '#c87533' : '#3a3f46';
       var aw = p.el === 'copper' ? Math.max(8, 18 - m * 30) : 18;
-      S('rect', { x: 280, y: 120, width: aw, height: 200, fill: elc }, g);
-      if (on && p.el === 'graphite') for (var i = 0; i < 10; i++) S('circle', { cx: 278 + (i * 7 % 22), cy: 320 - ((s.t * 30 + i * 23) % 120), r: 2.5, fill: 'none', stroke: '#fff' }, g);
-      S('text', { x: 159, y: 112, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'cathode (−)';
-      S('text', { x: 289, y: 112, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'anode (+)';
-      S('path', { d: 'M159 120V70H260M289 120V70H340', fill: 'none', stroke: 'var(--lab-ink)', 'stroke-width': 2 }, g);
-      S('rect', { x: 260, y: 50, width: 80, height: 40, rx: 6, fill: 'var(--lab-card)', stroke: 'var(--lab-line)', 'stroke-width': 2 }, g);
-      S('text', { x: 300, y: 76, class: 'value', 'text-anchor': 'middle' }, g).textContent = (on ? p.I : '0.0') + ' A';
-      var left = Math.max(0, +p.min * 60 - s.t);
-      S('text', { x: 500, y: 150, class: 'value', 'text-anchor': 'middle', style: 'font-size:32px' }, g).textContent = Math.floor(left / 60) + ':' + String(Math.floor(left % 60)).padStart(2, '0');
-      S('text', { x: 500, y: 176, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'time left';
-      S('text', { x: 500, y: 220, class: 'value', 'text-anchor': 'middle' }, g).textContent = Math.round(+p.I * Math.min(s.t, +p.min * 60)) + ' C';
-      S('text', { x: 500, y: 244, class: 'label', 'text-anchor': 'middle' }, g).textContent = 'charge passed';
+      A.beaker(g, { x: 220, y: 358, w: 230, h: 200, level: 0.78, col: '#2f7fd6', op: blue, inside: function () {
+        S('rect', { x: 150 - m * 20, y: 120, width: 18 + m * 40, height: 214, rx: 2, fill: elc }, g);
+        S('rect', { x: 152 - m * 20, y: 124, width: 4, height: 206, fill: '#fff', 'fill-opacity': 0.25 }, g);
+        if (m > 0.005) S('rect', { x: 150 - m * 20, y: 200, width: 18 + m * 40, height: 134, rx: 2, fill: '#d9825b', 'fill-opacity': 0.95 }, g);
+        S('rect', { x: 280, y: 120, width: aw, height: 214, rx: 2, fill: elc }, g);
+        if (on && p.el === 'graphite') A.bubbles(g, { x0: 278, x1: 304, y0: 330, y1: 210, n: 12, t: s.t / 2, seed: 4 });
+      } });
+      // power pack with ammeter
+      S('rect', { x: 380, y: 60, width: 200, height: 120, rx: 16, fill: '#1F6FB2', filter: 'url(#ll-shadow)' }, g);
+      S('rect', { x: 396, y: 74, width: 168, height: 46, rx: 8, fill: '#0f1a12' }, g);
+      S('text', { x: 480, y: 106, 'text-anchor': 'middle', class: 'lcd-text' }, g).textContent = (on ? (+p.I).toFixed(2) : '0.00') + ' A';
+      S('circle', { cx: 420, cy: 150, r: 11, fill: '#111827' }, g); S('circle', { cx: 540, cy: 150, r: 11, fill: '#e23b3b' }, g);
+      S('text', { x: 420, y: 155, 'text-anchor': 'middle', style: 'fill:#fff;font-size:15px;font-weight:800' }, g).textContent = '−';
+      S('text', { x: 540, y: 155, 'text-anchor': 'middle', style: 'fill:#fff;font-size:15px;font-weight:800' }, g).textContent = '+';
+      S('circle', { cx: 560, cy: 86, r: 5, fill: on ? '#4ade80' : '#374151', filter: on ? 'url(#ll-glow)' : null }, g);
+      S('path', { d: 'M159 120C159 40 420 40 420 139', fill: 'none', stroke: '#94a3b8', 'stroke-width': 5.5 }, g);
+      S('path', { d: 'M159 120C159 40 420 40 420 139', fill: 'none', stroke: '#1e293b', 'stroke-width': 3.5 }, g);
+      S('path', { d: 'M289 120C289 20 540 10 540 139', fill: 'none', stroke: '#e23b3b', 'stroke-width': 3.5 }, g);
+      S('rect', { x: 150, y: 112, width: 18, height: 10, rx: 3, fill: '#111827' }, g); S('rect', { x: 280, y: 112, width: 18, height: 10, rx: 3, fill: '#e23b3b' }, g);
+      A.tag(g, 150 - m * 20, 250, 60, 170, 'cathode (−)', '#475569');
+      A.tag(g, 298, 250, 380, 240, 'anode (+)', '#B91C1C');
+      A.tag(g, 200, 330, 380, 300, 'CuSO₄ solution', '#1F6FB2');
+      A.stopwatch(g, 566, 358, Math.min(s.t, +p.min * 60));
     },
 
     particles: {
+      focus: { x: 162, y: 290, r: 24 },
       legend: [{ color: '#3b82c4', label: 'Cu²⁺ ion' }, { color: '#c87533', label: 'Copper atom' }, { color: '#e03a3a', label: 'Oxygen (graphite anode)' }],
       init: function (p, w, h, r) { var ps = []; for (var i = 0; i < 18; i++) ps.push({ x: 60 + r() * (w - 120), y: 20 + r() * (h - 40) }); return { ps: ps, dep: 0, r: r, o: [] }; },
       frame: function (P, s, p, dt, w, h, g) {

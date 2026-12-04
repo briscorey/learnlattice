@@ -33,6 +33,7 @@
       return out;
     },
     readoutText: function (r) { return 'Day ' + r.days + '  \u00b7  Surface rusted: ' + Object.keys(TUBES).map(function (k) { return k + ' ' + r['p' + k] + '%'; }).join(', '); },
+    tiles: ['days', 'pA', 'pB', 'pC', 'pD', 'pE'],
     columns: [{ key: 'days', label: 'Day', dp: 0 }].concat(Object.keys(TUBES).map(function (k) { return { key: 'p' + k, label: 'Tube ' + k + ' (%)', dp: 0 }; })),
     graph: { type: 'bars', groupBySeries: true, xLabel: 'Tube', yLabel: 'Surface rusted (%)', yMax: 100,
       bars: Object.keys(TUBES).map(function (k) { return { key: 'p' + k, label: k }; }),
@@ -41,25 +42,26 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      S('rect', { x: 40, y: 330, width: 560, height: 14, class: 'metal' }, g);
+      var A = LLLab.art;
+      A.bench(g);
+      A.rack(g, 30, 610, 300);
       Object.keys(TUBES).forEach(function (k, i) {
-        var T = TUBES[k], x = 80 + i * 110, sel = false, pc = rusted(k, s.days);
-        S('path', { d: 'M' + (x - 20) + ' 110v200a20 20 0 0 0 40 0v-200', fill: 'none', stroke: sel ? 'var(--lab-accent)' : 'var(--lab-glass)', 'stroke-width': sel ? 4 : 2.5 }, g);
-        if (T.w) S('rect', { x: x - 18, y: 230, width: 36, height: 96, fill: T.salt ? '#d6e6f2' : '#cfe3f5', 'fill-opacity': 0.8 }, g);
-        if (k === 'B') S('rect', { x: x - 18, y: 222, width: 36, height: 10, fill: '#f1d27a' }, g);
-        if (k === 'C') { for (var j = 0; j < 8; j++) S('circle', { cx: x - 12 + (j % 4) * 8, cy: 314 - Math.floor(j / 4) * 8, r: 3.5, fill: '#fff', stroke: '#bbb' }, g); S('rect', { x: x - 18, y: 290, width: 36, height: 4, fill: '#ddd' }, g); }
-        if (k !== 'C') S('rect', { x: x - 22, y: 100, width: 44, height: 12, rx: 3, fill: k === 'B' ? '#8b5a2b' : 'none', stroke: k === 'B' ? 'none' : 'none' }, g);
-        var nail = k === 'E' ? '#c9d0d6' : '#8a8f96';
-        S('rect', { x: x - 3, y: 150, width: 6, height: 150, fill: nail }, g); S('rect', { x: x - 9, y: 146, width: 18, height: 6, fill: nail }, g);
-        if (pc > 0) S('rect', { x: x - 4, y: 300 - 150 * pc / 100, width: 8, height: 150 * pc / 100, fill: '#b5541c', 'fill-opacity': 0.4 + pc / 200 }, g);
-        S('text', { x: x, y: 94, class: sel ? 'value' : 'label', 'text-anchor': 'middle' }, g).textContent = k;
+        var T2 = TUBES[k], x = 90 + i * 115, pc = rusted(k, s.days), nail = k === 'E' ? 'url(#ll-metal)' : '#7c838c';
+        A.tube(g, { x: x, top: 110, bot: 320, w: 42, level: T2.w ? 232 : null, col: T2.salt ? '#cfe0ee' : '#bfe0f7', op: 0.85, bung: k === 'B' || k === 'C', inside: function () {
+          if (k === 'B') S('rect', { x: x - 19, y: 220, width: 38, height: 13, fill: '#f1d27a' }, g);
+          if (k === 'C') { for (var j = 0; j < 10; j++) S('circle', { cx: x - 14 + (j % 5) * 7, cy: 308 - Math.floor(j / 5) * 8, r: 3.8, fill: '#fff', stroke: '#bbb' }, g); S('rect', { x: x - 19, y: 290, width: 38, height: 4, fill: '#d6d3cb' }, g); }
+          S('rect', { x: x - 3, y: 150, width: 6, height: k === 'C' ? 130 : 150, fill: nail }, g);
+          S('rect', { x: x - 9, y: 146, width: 18, height: 6, rx: 2, fill: nail }, g);
+          if (pc > 0) { var h = (k === 'C' ? 130 : 150) * pc / 100; for (var q = 0; q < h / 6; q++) S('circle', { cx: x + ((q * 5) % 7) - 3, cy: (k === 'C' ? 280 : 300) - q * 6, r: 3.4, fill: '#b5541c', 'fill-opacity': 0.45 + pc / 200 }, g); }
+        } });
+        S('circle', { cx: x, cy: 74, r: 15, fill: ['#1F6FB2', '#C2410C', '#15803D', '#7E22CE', '#0E7490'][i] }, g);
+        S('text', { x: x, y: 79, 'text-anchor': 'middle', style: 'fill:#fff;font-size:15px;font-weight:800' }, g).textContent = k;
+        A.pill(g, x, 344, rating(pc), pc < 1 ? '#15803D' : pc < 40 ? '#A16207' : '#B91C1C');
       });
-      S('text', { x: 320, y: 40, class: 'value', 'text-anchor': 'middle' }, g).textContent = 'Day ' + s.days + ' of 7';
-      Object.keys(TUBES).forEach(function (k, i) { S('text', { x: 80 + i * 110, y: 356, class: 'label', 'text-anchor': 'middle', style: 'font-size:11px' }, g).textContent = rating(rusted(k, s.days)); });
     },
 
     particles: {
+      focus: { x: 90, y: 250, r: 22 },
       title: 'What reaches the iron',
       legend: [{ color: '#8a8f96', label: 'Iron' }, { color: '#e03a3a', label: 'Oxygen' }, { color: '#3b82c4', label: 'Water' }, { color: '#b5541c', label: 'Rust (iron oxide)' }],
       init: function (p, w, h, r) { var ps = []; for (var i = 0; i < 40; i++) ps.push({ x: r() * w, y: r() * (h - 90), k: i % 2 ? 'o' : 'w' }); return { ps: ps, r: r }; },

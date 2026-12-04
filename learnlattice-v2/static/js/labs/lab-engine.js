@@ -73,6 +73,7 @@
     lin('ll-metal', [[0, '#eef2f6'], [0.45, '#a9b3be'], [1, '#6f7a86']], true);
     lin('ll-steel', [[0, '#5b6673'], [0.5, '#9aa6b2'], [1, '#4c5562']]);
     lin('ll-cork', [[0, '#b07a44'], [1, '#7a4f26']], true);
+    lin('ll-sheen', [[0, '#ffffff', 0.4], [0.22, '#ffffff', 0], [1, '#000000', 0.08]], true);
     lin('ll-wall', [[0, '#f9fbfe'], [1, '#e8f0f8']], true);
     var rg = svg('radialGradient', { id: 'll-bubble', cx: 0.35, cy: 0.35, r: 0.65 }, d);
     svg('stop', { offset: 0, 'stop-color': '#ffffff', 'stop-opacity': 0.95 }, rg);

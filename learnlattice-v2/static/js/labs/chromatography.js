@@ -66,37 +66,40 @@
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);
-      var f = front(s.t, p.solvent), sc = 26, bottom = 330, start = bottom - 1.5 * sc, x0 = 120, lw = 60;
-      S('rect', { x: 0, y: 362, width: 640, height: 38, class: 'bench-top' }, g);
-      // beaker and solvent
-      S('path', { d: 'M90 70v270q0 12 12 12h336q12 0 12-12v-270', class: 'glass' }, g);
-      S('rect', { x: 92, y: bottom - 0.8 * sc, width: 356, height: 0.8 * sc + 10, fill: p.solvent === 'water' ? '#9ec9ea' : '#c9e3d0', 'fill-opacity': 0.45 }, g);
-      S('rect', { x: 80, y: 62, width: 380, height: 8, class: 'metal' }, g);
-      // paper
-      S('rect', { x: x0 - 20, y: bottom - 10 * sc, width: LANES.length * lw + 20, height: 10 * sc, fill: '#fbfaf5', stroke: '#d8d2c0' }, g);
-      if (s.t > 0) S('rect', { x: x0 - 20, y: start - f * sc, width: LANES.length * lw + 20, height: f * sc + 1.5 * sc, fill: p.solvent === 'water' ? '#cfe4f5' : '#dcefe2', 'fill-opacity': 0.6 }, g);
-      S('line', { x1: x0 - 20, x2: x0 - 20 + LANES.length * lw + 20, y1: start - f * sc, y2: start - f * sc, stroke: '#7aa6c9', 'stroke-dasharray': '4 3' }, g);
-      if (p.line === 'pencil') S('line', { x1: x0 - 14, x2: x0 + LANES.length * lw - 6, y1: start, y2: start, stroke: '#888', 'stroke-width': 1.2 }, g);
-      else {
-        S('line', { x1: x0 - 14, x2: x0 + LANES.length * lw - 6, y1: start, y2: start, stroke: '#2f5fd0', 'stroke-width': 1.4, opacity: s.t > 0 ? 0.35 : 1 }, g);
-        if (s.t > 0) S('rect', { x: x0 - 14, y: start - f * 0.7 * sc, width: LANES.length * lw + 8, height: f * 0.7 * sc, fill: '#2f5fd0', 'fill-opacity': 0.12 }, g);
-      }
-      LANES.forEach(function (l, i) {
-        var cx = x0 + i * lw + lw / 2 - 10;
-        if (s.t <= 0) { S('circle', { cx: cx, cy: start, r: 5, fill: l.id === 'C' ? '#2e9a52' : '#222' }, g); }
-        spots(l.id, p.solvent, f).forEach(function (sp) {
-          var y = start - sp.dist * sc, spread = 4 + sp.dist * 1.4;
-          S('ellipse', { cx: cx, cy: y, rx: spread, ry: 3 + sp.dist * 0.9, fill: DYES[sp.dye].col, 'fill-opacity': sp.dist > 0.05 ? 0.75 : 0.9 }, g);
+      var A = LLLab.art, f = front(s.t, p.solvent), sc = 26, bottom = 330, start = bottom - 1.5 * sc, x0 = 120, lw = 60, pw = LANES.length * lw + 20;
+      A.bench(g);
+      A.beaker(g, { x: 270, y: 356, w: 370, h: 296, level: 0.11, col: p.solvent === 'water' ? '#9ec9ea' : '#bfe5cb', op: 0.6, marks: false, inside: function () {
+        S('rect', { x: x0 - 20, y: bottom - 10 * sc, width: pw, height: 10 * sc, fill: '#fdfcf7', stroke: '#e2dccb', filter: 'url(#ll-shadow)' }, g);
+        if (s.t > 0) S('rect', { x: x0 - 20, y: start - f * sc, width: pw, height: f * sc + 1.5 * sc, fill: p.solvent === 'water' ? '#cfe4f5' : '#dcefe2', 'fill-opacity': 0.7 }, g);
+        S('line', { x1: x0 - 20, x2: x0 - 20 + pw, y1: start - f * sc, y2: start - f * sc, stroke: '#1F6FB2', 'stroke-dasharray': '5 3', 'stroke-width': 1.5 }, g);
+        if (p.line === 'pencil') S('line', { x1: x0 - 14, x2: x0 + LANES.length * lw - 6, y1: start, y2: start, stroke: '#888', 'stroke-width': 1.2 }, g);
+        else {
+          S('line', { x1: x0 - 14, x2: x0 + LANES.length * lw - 6, y1: start, y2: start, stroke: '#2f5fd0', 'stroke-width': 1.4, opacity: s.t > 0 ? 0.35 : 1 }, g);
+          if (s.t > 0) S('rect', { x: x0 - 14, y: start - f * 0.7 * sc, width: LANES.length * lw + 8, height: f * 0.7 * sc, fill: '#2f5fd0', 'fill-opacity': 0.12 }, g);
+        }
+        LANES.forEach(function (l, i) {
+          var cx = x0 + i * lw + lw / 2 - 10;
+          if (s.t <= 0) S('circle', { cx: cx, cy: start, r: 5, fill: l.id === 'C' ? '#2e9a52' : '#222' }, g);
+          spots(l.id, p.solvent, f).forEach(function (sp) {
+            var y = start - sp.dist * sc;
+            S('ellipse', { cx: cx, cy: y, rx: 4 + sp.dist * 1.4, ry: 3 + sp.dist * 0.9, fill: DYES[sp.dye].col, 'fill-opacity': sp.dist > 0.05 ? 0.8 : 0.9 }, g);
+          });
+          S('text', { x: cx, y: bottom - 10 * sc + 18, 'text-anchor': 'middle', style: 'font-size:13px;font-weight:800;fill:' + (l.id === s.lane ? '#7E22CE' : '#475569') }, g).textContent = l.id;
         });
-        S('text', { x: cx, y: bottom + 22, class: 'label', 'text-anchor': 'middle', style: 'font-size:12px;font-weight:' + (l.id === s.lane ? 700 : 400) }, g).textContent = l.id;
-      });
-      S('text', { x: 86, y: start - f * sc + 4, class: 'label', 'text-anchor': 'end', style: 'font-size:12px' }, g).textContent = 'front';
-      S('text', { x: 86, y: start + 4, class: 'label', 'text-anchor': 'end', style: 'font-size:12px' }, g).textContent = 'start';
-      S('text', { x: 560, y: 120, class: 'value', 'text-anchor': 'middle' }, g).textContent = 'Inks';
-      LANES.forEach(function (l, i) { S('text', { x: 500, y: 146 + i * 20, class: 'label' }, g).textContent = l.id + ': ' + l.name; });
+      } });
+      // glass rod and clips holding the paper
+      S('rect', { x: 70, y: bottom - 10 * sc - 12, width: 400, height: 8, rx: 4, fill: 'url(#ll-glass)', stroke: '#9cbfdc' }, g);
+      [x0 - 8, x0 + pw - 52].forEach(function (x) { S('rect', { x: x, y: bottom - 10 * sc - 14, width: 22, height: 14, rx: 3, fill: '#C2410C' }, g); });
+      S('text', { x: x0 - 16, y: start - f * sc - 5, style: 'fill:#1F6FB2;font-size:11px;font-weight:800' }, g).textContent = 'front';
+      S('text', { x: x0 - 16, y: start + 14, style: 'fill:#475569;font-size:11px;font-weight:800' }, g).textContent = 'start';
+      // ink key
+      S('rect', { x: 476, y: 108, width: 158, height: 30 + LANES.length * 22, rx: 12, fill: 'var(--lab-card)', stroke: 'var(--lab-line)', filter: 'url(#ll-shadow)' }, g);
+      S('text', { x: 490, y: 130, class: 'value', style: 'font-size:14px' }, g).textContent = 'Inks';
+      LANES.forEach(function (l, i) { S('text', { x: 490, y: 154 + i * 22, class: 'label', style: 'font-size:12px;font-weight:' + (l.id === s.lane ? 800 : 500) }, g).textContent = l.id + ': ' + l.name; });
     },
 
     particles: {
+      focus: function (st, p) { return { x: 130, y: 291 - front(st.t, p.solvent) * 26 * 0.6, r: 22 }; },
       legend: [{ color: '#2f5fd0', label: 'Dye that sticks less to paper' }, { color: '#7a3fb0', label: 'Dye that sticks more' }, { color: '#9cc7e8', label: 'Solvent' }],
       init: function (p, w, h, r) {
         var ps = []; for (var i = 0; i < 40; i++) ps.push({ x: r() * w, y: h - r() * 60, k: 'sol' });
