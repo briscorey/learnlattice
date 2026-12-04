@@ -32,4 +32,6 @@ At 0 °C the particles have enough energy to partly overcome the forces holding 
 The particles can now slide past each other, so the ice becomes liquid water that can flow. || Describe the new arrangement and its effect.
 {{< /worked-example >}}
 
+{{< particle-lens >}}
+
 <details class="ll-callout"><summary><b>Quick check:</b> why does a drop of dye spread faster in hot water?</summary><p>The water particles move faster when hot, so they bump into the dye particles more often and with more energy, spreading them out faster. This spreading is called <b>diffusion</b>.</p></details>

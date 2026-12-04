@@ -28,3 +28,6 @@ Plant cells and animal cells share a nucleus, cytoplasm, a cell membrane and mit
 | Cell wall | | |
 | Chloroplasts | | |
 | Large permanent vacuole | | (small, temporary vacuoles only) |
+
+
+{{< powers-of-ten >}}

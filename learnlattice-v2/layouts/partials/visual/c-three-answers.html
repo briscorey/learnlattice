@@ -1,0 +1,35 @@
+{{- /* Three answers, side by side. Params: dict "set" (sci-c | sci-b | maths-b) "id" */ -}}
+{{- $key := .set | default "sci-c" -}}
+{{- with index site.Data.three_answers $key -}}
+{{- $set := . -}}
+{{- /* fixed shuffle so the best answer is not always last: positions show 5–6, 7–8, 3–4 */ -}}
+{{- $order := slice 1 2 0 -}}
+{{- $letters := slice "A" "B" "C" -}}
+{{- $best := "B" -}}
+<figure class="lv lv--answers" data-ll="answers" data-best="{{ $best }}" style="--acc: var(--phenol)" aria-labelledby="ta-{{ $.id }}">
+  <div class="lv-head"><p class="lv-kind">Three answers, side by side</p><span class="ll-crit ll-crit--{{ lower $set.criterion }}">Criterion {{ $set.criterion }}</span>
+    <h3 id="ta-{{ $.id }}">{{ $set.task }}</h3></div>
+  <div class="lv-predict" data-predict>
+    <p class="lv-predict-q"><b>Predict first:</b> which answer would you give a 7–8?</p>
+    <div class="lv-choices">{{ range $letters }}<button type="button" class="ll-btn" data-choice="{{ . }}">Answer {{ . }}</button>{{ end }}<button type="button" class="lv-skip" data-skip>skip</button></div>
+    <p class="lv-predict-note" data-predict-note aria-live="polite"></p>
+  </div>
+  <div class="lv-answers" data-answers>
+    {{- range $pos, $idx := $order }}{{ $a := index $set.answers $idx }}
+    <article class="lv-a" data-letter="{{ index $letters $pos }}" data-band="{{ add $idx 1 }}">
+      <h4>Answer {{ index $letters $pos }} <span class="lv-level" hidden>Level {{ $a.level }}</span></h4>
+      <p>{{ replaceRE `<m k="(\w+)">` `<span class="lv-m lv-m--$1">` $a.text | replaceRE `</m>` `</span>` | safeHTML }}</p>
+      <p class="lv-note" hidden>{{ $a.note }}</p>
+    </article>
+    {{- end }}
+  </div>
+  <ul class="lv-legend" aria-label="Highlighter layers">
+    {{- range $set.layers }}<li><button type="button" class="lv-layer lv-layer--{{ .colour }}" data-layer="{{ .key }}" aria-pressed="false">{{ .label }}</button></li>{{ end }}
+  </ul>
+  <p class="lv-caption" data-caption aria-live="polite">Read all three answers to the same task.</p>
+  <div class="lv-player" data-player></div>
+  <p class="lv-result" data-result hidden></p>
+  <details class="ll-alt"><summary>Text version: the levels</summary><ul>{{ range $pos, $idx := $order }}{{ $a := index $set.answers $idx }}<li><b>Answer {{ index $letters $pos }}, level {{ $a.level }}:</b> {{ $a.note }}</li>{{ end }}</ul></details>
+  <p class="lv-source">Illustrative answers written for LearnLattice. The levels are teacher judgements against the MYP criteria, not official IB exemplars.</p>
+</figure>
+{{- end -}}

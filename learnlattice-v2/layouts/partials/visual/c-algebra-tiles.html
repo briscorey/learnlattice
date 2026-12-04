@@ -1,0 +1,6 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "algebra" "kind" "Algebra tiles and the balance" "acc" "--copper" "crits" (slice "A")
+  "title" "Brackets as rectangles, equations as a balance"
+  "q" "is (x + 3)² the same as x² + 9?" "choices" (slice "yes|Yes" "no|No")
+  "vb" "0 0 640 300" "aria" "Algebra tiles and a balance"
+  "controls" `<div class="lv-choices" data-bal hidden><button type="button" class="ll-btn" data-take="left">Take 1 cube from the left only</button><button type="button" class="ll-btn" data-take="both">Take 1 cube from both sides</button><button type="button" class="ll-btn" data-take="reset">Start again</button></div>`
+  "alt" `<p>(x + 3)² is a square with side x + 3. It fills with one x² tile, two 3x strips and nine unit squares, so (x + 3)² = x² + 6x + 9, not x² + 9. The tiles for x² + 5x + 6 rearrange into a rectangle x + 2 by x + 3, so x² + 5x + 6 = (x + 2)(x + 3). On a balance, 3 bags and 2 cubes balance 11 cubes. Taking 2 cubes from both sides keeps it level: 3 bags balance 9 cubes, so one bag holds 3.</p>`) -}}

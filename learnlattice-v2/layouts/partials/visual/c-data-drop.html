@@ -1,0 +1,24 @@
+{{- /* Data that drops into place: dot plot, mean as a balance point, median flag, outlier, misleading axis. Params: dict "id" */ -}}
+<figure class="lv lv--drop" data-ll="datadrop" style="--acc: var(--iodine)" aria-labelledby="dd-{{ .id }}">
+  <div class="lv-head"><p class="lv-kind">Data that drops into place</p><span class="ll-crit ll-crit--c">Criterion C</span>
+    <h3 id="dd-{{ .id }}">How many hours do 15 students sleep on a school night?</h3></div>
+  <div class="lv-predict" data-predict>
+    <p class="lv-predict-q"><b>Predict first:</b> one more student sleeps 14 hours. When we add them, which moves?</p>
+    <div class="lv-choices"><button type="button" class="ll-btn" data-choice="mean">The mean</button><button type="button" class="ll-btn" data-choice="median">The median</button><button type="button" class="ll-btn" data-choice="both">Both</button><button type="button" class="ll-btn" data-choice="neither">Neither</button><button type="button" class="lv-skip" data-skip>skip</button></div>
+    <p class="lv-predict-note" data-predict-note aria-live="polite"></p>
+  </div>
+  <svg class="lv-drop-svg" data-plot viewBox="0 0 640 260" role="img" aria-label="Dot plot of hours of sleep, with the mean and the median marked"></svg>
+  <div class="lv-drop-stats" data-stats aria-live="polite"></div>
+  <div class="lv-axis" data-axis hidden>
+    <svg data-bars viewBox="0 0 640 240" role="img" aria-label="Bar chart of votes for two canteen menus"></svg>
+    <label class="lv-scrub"><span>Start the axis at: <b data-axis-val>0</b></span><input type="range" data-axis-in min="0" max="46" step="2" value="0"></label>
+  </div>
+  <p class="lv-caption" data-caption aria-live="polite"></p>
+  <div class="lv-player" data-player></div>
+  <details class="lv-own"><summary>Try your class's own data</summary>
+    <label>Numbers, separated by commas <input type="text" data-own inputmode="decimal" placeholder="7, 8.5, 9, 6, 8"></label>
+    <button type="button" class="ll-btn" data-own-go>Drop them in</button>
+  </details>
+  <details class="ll-alt"><summary>Text version</summary><p>Sleep (hours): 6.5, 7, 7, 7.5, 7.5, 8, 8, 8, 8, 8, 8.5, 8.5, 9, 9, 9.5. Mean 8.0 h, median 8 h. Adding one student who sleeps 14 h moves the mean to 8.4 h, but the median stays at 8 h. Bar chart: menu A 48 votes, menu B 52 votes. With the axis starting at 0 the bars look similar; starting at 46, B looks three times as tall.</p></details>
+  <p class="lv-source">Example data for teaching.</p>
+</figure>

@@ -1,0 +1,6 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "circuit" "kind" "The circuit loop" "acc" "--chlorophyll" "crits" (slice "A")
+  "title" "Charge moves round the whole loop at once"
+  "q" "a second bulb is added in the same loop. Compared with the first bulb, the second one is…" "choices" (slice "dimmer|dimmer" "same|just as bright (both dimmer than before)" "brighter|brighter")
+  "vb" "0 0 640 300" "aria" "A circuit with moving charges, bulbs and ammeters"
+  "controls" `<div class="lv-choices" data-mode hidden><button type="button" class="ll-btn" data-m="one">One bulb</button><button type="button" class="ll-btn" data-m="series">Two in series</button><button type="button" class="ll-btn" data-m="parallel">Two in parallel</button></div>`
+  "alt" `<p>Charges are already in every part of the wire; the battery pushes the whole loop at once. Ammeters on either side of a bulb read the same current (0.2 A): current is not used up. Two bulbs in series share the push, so the current is 0.1 A everywhere and both bulbs are equally dim. Two bulbs in parallel each get the full push: 0.2 A in each branch and 0.4 A from the battery, and both are as bright as a single bulb.</p>`) -}}

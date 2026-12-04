@@ -1,0 +1,6 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "growth" "kind" "The linear vs exponential race" "acc" "--phenol" "crits" (slice "B")
+  "title" "One saver adds 10 a day. The other doubles, starting from 1."
+  "q" "who has more on day 10, and on day 30?" "choices" (slice "adder|The adder, both days" "mixed|The adder on day 10, the doubler on day 30" "doubler|The doubler, both days")
+  "vb" "0 0 640 300" "aria" "A graph of adding versus doubling"
+  "controls" `<label class="lv-scrub" data-mult-row hidden><span>Multiply each day by: <b data-val>2</b></span><input type="range" data-mult min="1.1" max="2" step="0.1" value="2"></label>`
+  "alt" `<p>The adder has 10 + 10 × day; the doubler has 2 to the power of the day. The adder leads until day 6 (70 against 64); on day 7 the doubler passes (128 against 80). On day 10 the doubler has 1024 and the adder 110. On day 30 the doubler has 1,073,741,824. A sheet of paper 0.1 mm thick folded 42 times would be about 440,000 km thick: further than the Moon.</p>`) -}}

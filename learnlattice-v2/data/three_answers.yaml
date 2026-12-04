@@ -1,0 +1,60 @@
+# Three answers, side by side: illustrative student answers written for LearnLattice.
+# Levels are teacher judgements against the MYP criteria, not official IB exemplars.
+# Marked parts: <m k="KEY">…</m>, where KEY is one of the set's layers.
+sci-c:
+  subject: Science
+  criterion: C
+  task: "Sugar dissolving at different temperatures: what do your results show? (Your table: 20 °C took 118 s, 40 °C took 74 s, 50 °C took 86 s, 70 °C took 41 s.)"
+  layers:
+    - { key: claim, label: "A clear claim", colour: copper }
+    - { key: evidence, label: "Numbers as evidence", colour: chlorophyll }
+    - { key: reason, label: "Scientific reasoning", colour: iodine }
+    - { key: evaluate, label: "Judging the results", colour: phenol }
+  answers:
+    - level: "3–4"
+      text: '<m k="claim">The sugar dissolved faster when the water was hotter.</m> At 70 degrees it was the quickest. It was a good experiment.'
+      note: "A correct claim, but the evidence is vague and there is no reason or evaluation."
+    - level: "5–6"
+      text: '<m k="claim">As the temperature went up, the sugar dissolved faster.</m> <m k="evidence">The time fell from 118 s at 20 °C to 41 s at 70 °C.</m> <m k="reason">This is because hotter water particles move faster, so they hit the sugar more often.</m>'
+      note: "Claim, evidence with units and a scientific reason. Nothing judges how reliable the results are."
+    - level: "7–8"
+      text: '<m k="claim">As the temperature rose, the dissolving time fell, so my hypothesis is supported.</m> <m k="evidence">It dropped from 118 s at 20 °C to 41 s at 70 °C.</m> <m k="reason">At higher temperatures the water particles have more kinetic energy, so they collide with the sugar more often and with more energy, pulling sugar particles away faster.</m> <m k="evaluate">The 50 °C result (86 s) does not fit the trend. The stirring may have been slower, so I would repeat it. Each temperature was tested only once, so repeats would make the conclusion more reliable.</m>'
+      note: "Everything in 5–6, plus it links back to the hypothesis, spots the anomaly, suggests a cause and judges reliability."
+sci-b:
+  subject: Science
+  criterion: B
+  task: "Write a hypothesis for how water temperature affects the time sugar takes to dissolve."
+  layers:
+    - { key: claim, label: "A testable prediction", colour: copper }
+    - { key: evidence, label: "Variables named", colour: chlorophyll }
+    - { key: reason, label: "Scientific reasoning", colour: iodine }
+    - { key: evaluate, label: "Measurable detail", colour: phenol }
+  answers:
+    - level: "3–4"
+      text: '<m k="claim">Hotter water will dissolve sugar faster.</m>'
+      note: "A prediction, but no reason and nothing a reader could measure."
+    - level: "5–6"
+      text: '<m k="claim">If the <m k="evidence">water temperature</m> increases, the <m k="evidence">time for the sugar to dissolve</m> will decrease,</m> <m k="reason">because hotter particles move faster.</m>'
+      note: "Names both variables and gives a reason. The range and the conditions are missing."
+    - level: "7–8"
+      text: '<m k="claim">If the <m k="evidence">water temperature</m> increases <m k="evaluate">from 20 °C to 70 °C</m>, the <m k="evidence">time for <m k="evaluate">5 g of</m> sugar to dissolve</m> will decrease,</m> <m k="reason">because the water particles gain kinetic energy and collide with the sugar more often and with more force.</m> <m k="evaluate">I will keep the volume of water (100 mL), the mass of sugar and the stirring the same.</m>'
+      note: "A testable prediction with a range, both variables, correct particle reasoning and the controlled variables."
+maths-b:
+  subject: Mathematics
+  criterion: B
+  task: "The staircase problem: 1 step needs 1 block, 2 steps need 3, 3 steps need 6. How many blocks for n steps?"
+  layers:
+    - { key: claim, label: "Pattern described", colour: copper }
+    - { key: evidence, label: "General rule", colour: chlorophyll }
+    - { key: reason, label: "Checked", colour: iodine }
+    - { key: evaluate, label: "Justified", colour: phenol }
+  answers:
+    - level: "3–4"
+      text: '<m k="claim">The pattern goes up by 2, then 3, then 4.</m> For 5 steps it is 15.'
+      note: "Spots the pattern and continues it, but gives no general rule."
+    - level: "5–6"
+      text: '<m k="claim">The differences go up by one each time, so you add the next number.</m> <m k="evidence">For n steps the number of blocks is 1 + 2 + 3 + … + n.</m> For 100 steps that is 5050.'
+      note: "A correct general rule in words, but it is not checked or explained."
+    - level: "7–8"
+      text: '<m k="evidence">Blocks = n(n + 1) ÷ 2.</m> <m k="reason">Check: n = 4 gives 4 × 5 ÷ 2 = 10, which matches my table.</m> For 100 steps: 100 × 101 ÷ 2 = 5050. <m k="evaluate">This works for every n, because two copies of the staircase always fit together into an n by (n + 1) rectangle.</m>'
+      note: "A rule as a formula, checked against the table, and a reason why it always works."

@@ -36,3 +36,7 @@ Give data as evidence: from 20 °C to 70 °C the time fell from 118 s to 41 s. |
 Point out the anomaly: at 50 °C the time (86 s) is higher than at 40 °C, against the trend. || Name it and its values.
 Suggest a reason and a fix: the sugar may not have been stirred the same way. Repeat that trial. || Link the anomaly to a possible error.
 {{< /worked-example >}}
+
+{{< question-to-conclusion >}}
+
+{{< data-drop >}}

@@ -36,6 +36,8 @@
       {{ $m := index . 0 }}
       <h2>Climb the levels: Criterion {{ upper (index $m 2) }} at a glance</h2>
       {{ partial "visual/level-ladder.html" (dict "subject" (index $m 1) "criterion" (index $m 2)) }}
+      {{ $taSet := cond (eq (index $m 1) "math") (cond (eq (index $m 2) "b") "maths-b" "") (cond (eq (index $m 2) "c") "sci-c" (cond (eq (index $m 2) "b") "sci-b" "")) }}
+      {{ with $taSet }}<h2>Three answers, side by side</h2>{{ partial "visual/c-three-answers.html" (dict "set" . "id" "blog-ta") }}{{ end }}
     {{ end }}
     {{ partial "visual/share.html" . }}
   </div>

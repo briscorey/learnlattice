@@ -1,0 +1,20 @@
+{{- /* Story, table and graph, moving together. Params: dict "scenario" (taxi | tank) "id" */ -}}
+{{- $s := .scenario | default "taxi" -}}
+<figure class="lv lv--story" data-ll="storygraph" data-scenario="{{ $s }}" style="--acc: var(--copper)" aria-labelledby="sg-{{ .id }}">
+  <div class="lv-head"><p class="lv-kind">Story, table and graph</p><span class="ll-crit ll-crit--b">Criterion B</span>
+    <h3 id="sg-{{ .id }}">{{ if eq $s "tank" }}A 200 L tank starts with 20 L and fills at 15 L a minute{{ else }}A taxi charges $3 to start, then $2 for every kilometre{{ end }}</h3></div>
+  <div class="lv-predict" data-predict>
+    <p class="lv-predict-q"><b>Predict first:</b> {{ if eq $s "tank" }}how long until the tank is full?{{ else }}what shape will the graph of cost against distance be?{{ end }}</p>
+    <div class="lv-choices">{{ if eq $s "tank" }}<button type="button" class="ll-btn" data-choice="10">10 minutes</button><button type="button" class="ll-btn" data-choice="12">12 minutes</button><button type="button" class="ll-btn" data-choice="13">13 minutes</button>{{ else }}<button type="button" class="ll-btn" data-choice="line">A straight line</button><button type="button" class="ll-btn" data-choice="up">Curving upwards</button><button type="button" class="ll-btn" data-choice="down">Curving downwards</button>{{ end }}<button type="button" class="lv-skip" data-skip>skip</button></div>
+    <p class="lv-predict-note" data-predict-note aria-live="polite"></p>
+  </div>
+  <div class="lv-story-grid">
+    <div class="lv-story-scene"><svg data-scene viewBox="0 0 320 200" role="img" aria-label="{{ if eq $s "tank" }}A tank filling with water{{ else }}A taxi driving along a road with its meter{{ end }}"></svg></div>
+    <div class="lv-story-table"><table class="lv-table" data-table><thead><tr><th scope="col">{{ if eq $s "tank" }}Minutes{{ else }}km{{ end }}</th><th scope="col">{{ if eq $s "tank" }}Litres{{ else }}Cost ($){{ end }}</th><th scope="col" class="lv-col-b" hidden>Plan B ($)</th></tr></thead><tbody></tbody></table></div>
+    <div class="lv-story-graph"><svg data-graph viewBox="0 0 360 260" role="img" aria-label="Graph"></svg></div>
+  </div>
+  <label class="lv-scrub"><span>{{ if eq $s "tank" }}Minutes{{ else }}Distance (km){{ end }}: <b data-xval>0</b></span><input type="range" data-x min="0" max="{{ if eq $s "tank" }}12{{ else }}10{{ end }}" step="1" value="0"></label>
+  <p class="lv-caption" data-caption aria-live="polite"></p>
+  <div class="lv-player" data-player></div>
+  <details class="ll-alt"><summary>Text version</summary><p>{{ if eq $s "tank" }}Litres = 20 + 15 × minutes. The graph is a straight line starting at 20 L. The tank holds 200 L, so it is full after (200 − 20) ÷ 15 = 12 minutes.{{ else }}Cost = 3 + 2 × km. The graph is a straight line that starts at $3 (the starting value) and rises $2 for every km (the rate). Plan B costs 8 + 1 × km. The plans cost the same at 5 km ($13); plan A is cheaper for shorter trips and plan B for longer ones.{{ end }}</p></details>
+</figure>
