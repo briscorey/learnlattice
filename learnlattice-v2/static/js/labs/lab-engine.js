@@ -106,7 +106,7 @@
       });
     });
 
-    if (!(spec.controls || []).length) ctrl.hidden = true;
+    if (!(spec.controls || []).length) ctrl.style.display = 'none';
     var bar = el('div', { class: 'lab-bar' }, root);
     var startBtn, speedBtn, autoBox, clock;
     if (timed) {
@@ -308,18 +308,19 @@
     function loop(now) {
       var dt = Math.min(0.05, (now - (lastFrame || now)) / 1000); lastFrame = now;
       if (visible && timed && running) {
-        var simDt = dt * speed;
+        var simDt = Math.min(dt * speed, Math.max(0, spec.maxTime - t));
         // fixed sub-steps keep the model stable at high speed
         var n = Math.max(1, Math.ceil(simDt / 0.02));
         for (var i = 0; i < n; i++) state = spec.step(state, simDt / n, params);
         t += simDt;
+        var justRec = false;
         if (autoBox && autoBox.checked) {
-          var due = Math.floor(t / spec.autoRecordEvery);
-          if (due > lastRec) { lastRec = due; record(true); }
+          var due = Math.floor(t / spec.autoRecordEvery + 1e-9);
+          if (due > lastRec) { lastRec = due; record(true); justRec = true; }
         }
-        if (t >= spec.maxTime || (spec.done && spec.done(state, params))) {
+        if (t >= spec.maxTime - 1e-9 || (spec.done && spec.done(state, params))) {
           running = false; startBtn.textContent = 'Finished';
-          if ((autoBox && autoBox.checked) || spec.recordOnDone) record(true);
+          if (!justRec && ((autoBox && autoBox.checked) || spec.recordOnDone)) record(true);
         }
         draw();
       }
