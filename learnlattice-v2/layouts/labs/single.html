@@ -1,4 +1,4 @@
-{{ define "head" }}<link rel="stylesheet" href="/css/labs.css?v=20261204t">{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="/css/labs.css?v=20261204t"><link rel="stylesheet" href="/css/support.css?v=20261204a">{{ end }}
 {{ define "main" }}
 <section class="labs-hero">
   <a href="/labs/" style="font-size:.85rem;color:var(--teal);font-weight:600">&larr; All virtual labs</a>
@@ -45,6 +45,10 @@
   <a class="labs-lesson-link" href="{{ .RelPermalink }}">Related lesson: {{ .Title }} <span>&rarr;</span></a>
   {{ end }}{{ end }}{{ end }}
   {{ .Content }}
+  <aside class="lab-support" aria-label="Support the labs">
+    <p><b>For teachers:</b> these labs are free, ad-free and built by one classroom teacher. If they helped your lesson, you can help keep them going.</p>
+    <a class="sup-btn sup-btn-small" href="/support/">💜 Support the labs</a>
+  </aside>
 </main>
 {{ end }}
 {{ define "scripts" }}
