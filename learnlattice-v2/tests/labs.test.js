@@ -176,5 +176,23 @@ ok(near(eth, 100 * 4.18 * 20 / (29700 * 0.3), 1e-12), 'ethanol: 0.94 g burned fo
 ok(FU.burned('butanol', 'no') < FU.burned('methanol', 'no'), 'longer alcohol: less fuel needed');
 ok(FU.burned('ethanol', 'yes') < eth, 'draught shield: less fuel needed');
 
+// ---- Batch 6 ----
+const RU = require(path.join(__dirname, '../static/js/labs/rusting.js'));
+const RX = require(path.join(__dirname, '../static/js/labs/reactivity.js'));
+const YE = require(path.join(__dirname, '../static/js/labs/yeast.js'));
+const IN = require(path.join(__dirname, '../static/js/labs/insulation.js'));
+ok(RU.rusted('C', 7) === 0 && RU.rusted('E', 7) === 0, 'no water or zinc coating: no rust');
+ok(RU.rusted('D', 3) > RU.rusted('A', 3) && RU.rusted('A', 3) > RU.rusted('B', 3), 'salt > tap water > boiled water');
+ok(RU.rusted('D', 7) <= 100, 'never more than 100%');
+const order = ['Mg', 'Zn', 'Fe', 'Cu'];
+for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) ok((RX.rise(order[i], order[j]) > 0) === (i < j), order[i] + ' in ' + order[j] + ' salt: reacts only if more reactive');
+ok(RX.rise('Mg', 'Cu') > RX.rise('Zn', 'Cu') && RX.rise('Zn', 'Cu') > RX.rise('Fe', 'Cu'), 'bigger gap, bigger temperature rise');
+const yr = [10, 20, 30, 40, 50, 60].map(T => YE.rate(T, 'glucose'));
+const ypk = yr.indexOf(Math.max(...yr)); ok(ypk === 2 || ypk === 3, 'yeast optimum 30-40 degC');
+ok(YE.rate(30, 'none') < YE.rate(30, 'glucose') / 10, 'no sugar: almost no CO2');
+ok(near(IN.temp('none', 'no', 600), 20 + 60 * Math.exp(-0.408), 1e-9) && IN.temp('none', 'no', 600) > 59 && IN.temp('none', 'no', 600) < 61, 'unwrapped: about 60 degC after 10 min');
+ok(IN.temp('cotton', 'no', 600) > IN.temp('bubble', 'no', 600) && IN.temp('bubble', 'no', 600) > IN.temp('newspaper', 'no', 600) && IN.temp('newspaper', 'no', 600) > IN.temp('none', 'no', 600), 'cotton > bubble wrap > newspaper > nothing');
+ok(IN.temp('none', 'yes', 600) > IN.temp('none', 'no', 600), 'a lid keeps it hotter');
+
 console.log(pass + '/' + (pass + fail) + ' checks passed');
 process.exit(fail ? 1 : 0);
