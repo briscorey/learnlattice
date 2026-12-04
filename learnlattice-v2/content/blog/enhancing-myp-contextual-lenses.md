@@ -1,25 +1,29 @@
 ---
-title: "Contextual Lenses in Practice: Individual, Local, and Global"
+title: "Individual, Local and Global Lenses: Framing MYP Units at the Right Scale"
+lastmod: 2026-12-04
 date: 2026-03-17
-description: "The Enhanced MYP adds three contextual lenses — individual, local, and global — to the existing global contexts framework. This guide shows how to use them with worked examples for MYP mathematics and sciences, including how the same content changes dramatically at each lens."
-seo_title: "MYP Contextual Lenses: Individual, Local and Global"
+description: "Contextual lenses (individual, local and global) came from the Enhanced MYP beta. They are not in the 2026 reports, but framing a unit at the right scale still transforms engagement. Worked Maths and Science examples."
+seo_title: "MYP Contextual Lenses: Individual, Local, Global (2026 Update)"
 seo_description: "Practical guide to the new MYP contextual lenses. Worked examples showing how individual, local, and global framing transforms math and science units."
 pillar: "IB Practice"
 reading_time: 10
 tags:
   - "Enhancing the MYP"
-  - "MYP 2027"
+  - "Enhanced MYP"
   - "Global Contexts"
   - "Unit Planning"
   - "Mathematics"
   - "Science"
 ---
 
+{{< myp-update note="Contextual lenses were a beta idea; they do not appear in the 2026 reports." >}}
+
+
 ## What Are Contextual Lenses?
 
-The Enhanced MYP introduces three **contextual lenses**. individual, local, and global — that work alongside the existing six global contexts. They answer the question: at what scale is the student engaging with this context?
+The Enhanced MYP beta introduced three **contextual lenses** (individual, local and global) alongside the six global contexts. They answer the question: at what scale is the student engaging with this context? The 2026 conference reports describe global contexts being replaced by six MYP Themes and do not mention lenses, so treat this as a planning technique rather than a requirement. It works just as well with today's global contexts and with the new themes.
 
-The six global contexts remain unchanged:
+The six global contexts in today's MYP are:
 - Identities and Relationships
 - Orientation in Space and Time
 - Personal and Cultural Expression

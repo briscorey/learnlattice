@@ -1,0 +1,5 @@
+{{- $d := site.Data.enhanced_myp -}}
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Today's MYP</th><th>Reported in the Enhanced MYP</th><th>Reported by</th></tr></thead>
+<tbody>{{ range $d.reported }}<tr><td>{{ .today }}</td><td><b>{{ .enhanced }}</b></td><td><a href="{{ .url }}" rel="noopener">{{ .source }}</a></td></tr>{{ end }}</tbody>
+</table></div>

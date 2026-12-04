@@ -1,0 +1,9 @@
+{{- $d := site.Data.enhanced_myp -}}
+<ol class="ll-timeline">
+  <li class="is-now" style="--tc:var(--ll-sun)"><b>Now ({{ (time.AsTime $d.last_checked).Format "January 2006" }})</b><span>Teach and assess with today's MYP (criteria A to D). Start drafting central ideas alongside statements of inquiry.</span></li>
+  {{- $cols := slice "var(--ll-pink)" "var(--ll-violet)" "var(--ll-teal)" -}}
+  {{- range $i, $e := $d.confirmed }}
+  <li style="--tc:{{ index $cols (mod $i 3) | safeCSS }}"><b>{{ $e.label }}</b><span>{{ $e.event }}. <a href="{{ $e.url }}" rel="noopener">Source: {{ $e.source }}</a></span></li>
+  {{- end }}
+</ol>
+<p class="ll-alt">Last checked {{ (time.AsTime $d.last_checked).Format "2 January 2006" }}. Dates confirmed by the IB.</p>

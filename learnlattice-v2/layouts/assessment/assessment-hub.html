@@ -111,6 +111,22 @@
 
 {{ partial "newsletter.html" . }}
 
+<section class="ll-hub-body">
+  <h2 id="ladders">🪜 Level ladders: what changes from band to band</h2>
+  <p>Open a criterion to see the student-friendly descriptor for each band and exactly what it takes to climb to the next one.</p>
+  {{ range $subj := slice "math" "science" }}
+  <h3>{{ cond (eq $subj "math") "📐 Mathematics" "🔬 Sciences" }}</h3>
+  {{ range slice "A" "B" "C" "D" }}
+  <details class="ll-callout" style="--c:var(--crit-{{ lower . }});border-left-color:var(--crit-{{ lower . }})"><summary><span class="ll-crit ll-crit--{{ lower . }}">Criterion {{ . }}</span> {{ (index (where (index site.Data.criteria $subj) "criterion" .) 0).name }}</summary>{{ partial "visual/level-ladder.html" (dict "subject" $subj "criterion" .) }}</details>
+  {{ end }}{{ end }}
+  <h2 id="exemplars-interactive">🧐 See the difference between bands</h2>
+  {{ partial "visual/exemplar.html" "math-b-dots" }}
+  {{ partial "visual/exemplar.html" "science-b-hypothesis" }}
+  <h2 id="command-terms">🎚 Command terms, measured</h2>
+  {{ partial "visual/c-command-meter.html" (dict "id" "hub") }}
+  <div class="ll-callout">🌊 <b>Enhanced MYP:</b> reports describe three new criteria for Sciences and Maths from September 2028. See the <a href="/enhanced-myp/#crosswalk">criteria crosswalk</a>.</div>
+</section>
+
 {{ with .Content }}
 <section class="seo-content-section">
   <div class="seo-content-inner">

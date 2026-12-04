@@ -1,0 +1,22 @@
+{{- $res := where site.RegularPages "Section" "resources" -}}
+{{- $rows := slice -}}{{- $subs := slice -}}{{- $grades := slice -}}{{- $types := slice -}}
+{{- range $res -}}
+  {{- $crit := slice }}{{ range .Params.tags }}{{ if hasPrefix . "Criterion " }}{{ $crit = $crit | append . }}{{ end }}{{ end -}}
+  {{- $g := slice }}{{ range .Params.year_levels }}{{ if hasPrefix . "Grade" }}{{ $g = $g | append . }}{{ end }}{{ end -}}
+  {{- $t := index (.Params.resource_types | default (slice "Resource")) 0 -}}
+  {{- $rows = $rows | append (dict "t" (.Title | htmlUnescape) "u" .RelPermalink "d" (.Description | default "" | plainify | htmlUnescape | truncate 110 | htmlUnescape) "s" (.Params.subjects | default slice) "c" $crit "g" $g "y" $t "k" (delimit (.Params.tags | default slice) " ")) -}}
+  {{- $subs = $subs | append (.Params.subjects | default slice) }}{{ $grades = $grades | append $g }}{{ $types = $types | append $t -}}
+{{- end -}}
+<div class="ll-fig ll-fig--engage" data-ll="library" style="--c:var(--ll-violet)">
+  <script type="application/json">{{ $rows | jsonify | safeJS }}</script>
+  <div class="ll-filter">
+    <input type="search" placeholder="Search {{ len $rows }} resources…" aria-label="Search resources">
+    <select class="ll-select" data-f="subject" aria-label="Subject"><option value="">All subjects</option>{{ range ($subs | uniq | sort) }}<option>{{ . }}</option>{{ end }}</select>
+    <select class="ll-select" data-f="criterion" aria-label="Criterion"><option value="">All criteria</option>{{ range slice "A" "B" "C" "D" }}<option value="Criterion {{ . }}">Criterion {{ . }}</option>{{ end }}</select>
+    <select class="ll-select" data-f="grade" aria-label="Grade"><option value="">All grades</option>{{ range ($grades | uniq | sort) }}<option>{{ . }}</option>{{ end }}</select>
+    <select class="ll-select" data-f="type" aria-label="Type"><option value="">All types</option>{{ range ($types | uniq | sort) }}<option>{{ . }}</option>{{ end }}</select>
+    <span class="ll-count" data-count aria-live="polite"></span>
+  </div>
+  <div class="ll-cards" data-grid>{{ range first 12 $res }}<a class="ll-card" href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong><small>{{ .Description | truncate 110 }}</small></a>{{ end }}</div>
+  <div class="ll-controls"><button type="button" class="ll-btn" data-more>Show more</button></div>
+</div>

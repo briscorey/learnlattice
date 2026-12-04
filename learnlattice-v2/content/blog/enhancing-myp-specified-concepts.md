@@ -1,19 +1,23 @@
 ---
 title: "Specified Concepts for MYP Maths and Sciences: A Practical Guide"
+lastmod: 2026-12-04
 date: 2026-03-12
 description: "The Enhanced MYP replaces key and related concepts with a single list of specified concepts for each subject. This guide explains what the new lists look like for mathematics and sciences, how to choose concepts for your units, and what to do with your existing unit planners."
-seo_title: "MYP Specified Concepts for Maths & Sciences (2027)"
+seo_title: "MYP Specified Concepts for Maths & Sciences (2028)"
 seo_description: "Practical guide to MYP specified concepts for mathematics and sciences. What changes from key/related concepts, how to choose, and transition your unit planners."
 pillar: "IB Practice"
 reading_time: 10
 tags:
   - "Enhancing the MYP"
-  - "MYP 2027"
+  - "Enhanced MYP"
   - "Concepts"
   - "Unit Planning"
   - "Mathematics"
   - "Science"
 ---
+
+{{< myp-update note="Specified concepts are confirmed in the beta; the final lists arrive with the guides." >}}
+
 
 ## What Changes and Why
 
@@ -25,7 +29,7 @@ The rationale is straightforward. The key/related distinction created confusion:
 
 ## What the Mathematics Specified Concepts List Likely Includes
 
-The IB has not publicly released the final lists (those come with the September 2027 publication), but the beta trial guidance and IB documentation indicate the mathematics list will include concepts such as:
+The IB has not publicly released the final lists (those come with the guides due in February 2028), but the beta trial guidance and IB documentation indicate the mathematics list will include concepts such as:
 
 **From the current key concepts:** Change, Relationships, Logic, Form, Patterns, Systems
 
@@ -66,7 +70,7 @@ Resist the temptation to tag every possible concept. A unit driven by two well-c
 
 ### Step 3: Rewrite Your Inquiry Focus
 
-Convert your Statement of Inquiry into an inquiry question or statement. The concepts no longer need to appear explicitly in the wording — they should be embedded in the question's substance.
+Start drafting each Statement of Inquiry as a plain statement of understanding (reports call this the "central idea" in the Enhanced MYP). The concepts no longer need to appear explicitly in the wording; they should be embedded in its substance.
 
 **Before:** "Generalisation of patterns through logical reasoning allows us to make predictions about unknown cases." (Concepts forced into a sentence.)
 
@@ -75,7 +79,7 @@ Convert your Statement of Inquiry into an inquiry question or statement. The con
 ## Frequently Asked Questions
 
 **Do I need to rewrite all my units?**
-Not immediately. The conceptual content of your units does not change — only the labelling system. You can transition units gradually between now and September 2027.
+Not immediately. The conceptual content of your units does not change — only the labelling system. You can transition units gradually between now and first teaching in September 2028.
 
 **Will my existing resources still work?**
 Yes. A Criterion B investigation about pattern generalisation works identically whether the concept is labelled "related concept: generalisation" or "specified concept: generalisation." The student experience is unchanged.
@@ -91,5 +95,5 @@ eAssessment tasks will be aligned to the specified concepts for each subject. Th
 - [Statement of Inquiry: Meaning, Formula and 40 Examples](/statement-of-inquiry/) — a visual guide, builder and checker, with 40 Maths and Science examples
 - [Enhancing the MYP: What Actually Changes](/blog/enhancing-the-myp-what-changes/) — the full overview
 - [From Statements of Inquiry to Inquiry Questions](/blog/enhancing-myp-inquiry-questions/). 20 before-and-after examples
-- [MYP Mathematics Criterion B Guide](/blog/myp-math-criterion-b-complete-guide/) — criterion descriptors are unchanged
-- [MYP Sciences Criterion B Guide](/blog/myp-science-criterion-b-complete-guide/) — assessment criteria remain the same
+- [MYP Mathematics Criterion B Guide](/blog/myp-math-criterion-b-complete-guide/) — today's criterion, in force until the new guides
+- [MYP Sciences Criterion B Guide](/blog/myp-science-criterion-b-complete-guide/) — today's criterion; see the [criteria crosswalk](/enhanced-myp/#crosswalk) for what is reported to change

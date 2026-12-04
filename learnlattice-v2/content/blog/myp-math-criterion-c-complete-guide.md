@@ -48,6 +48,20 @@ This is where Criterion C intersects powerfully with English language developmen
 
 Our [EAL Resource Hub](/eal/) and [Sentence Frames collection](/eal/sentence-frames/) provide ready-to-use scaffolds for mathematical communication.
 
+### Try it: choose the representation
+
+Communicating mathematically means moving between a table, a graph and words. Edit the data and describe what the graph shows in one precise sentence.
+
+{{< live-graph title="From table to graph to sentence" >}}
+Hours of practice, Test score (%)
+1, 42
+2, 51
+3, 58
+4, 66
+5, 71
+6, 80
+{{< /live-graph >}}
+
 ## Free Criterion C Resources on LearnLattice
 
 - [What Does Level 7 Look Like? Mathematical Argument](/resources/criterion-c-exemplar-math-argument/). Grade 8, Grade 9

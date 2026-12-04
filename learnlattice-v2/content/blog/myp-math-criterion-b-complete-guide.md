@@ -45,6 +45,18 @@ This is where most teacher confusion — and most student frustration — lives.
 
 Most students can learn to verify. Justification requires explicit teaching. Proof is where the highest-achieving students distinguish themselves — but only if the investigation is designed to make proof accessible.
 
+### Try it: the pattern from this section
+
+The dot pattern above, made interactive. Drag the stage, watch the table and graph grow, and ask your class to *justify* the rule from the picture before you reveal it.
+
+{{< pattern-builder pattern="arms" predict="20" >}}
+
+### The same task at three levels
+
+Switch between bands and hover the highlights. The jump from 5–6 to 7–8 is the jump from verifying to justifying.
+
+{{< exemplar-viewer id="math-b-dots" >}}
+
 ## How to Write a Criterion B Investigation Students Actually Want to Do
 
 The best investigations share four characteristics:

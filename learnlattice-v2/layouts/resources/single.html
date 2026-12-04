@@ -60,7 +60,27 @@
     <div class="rs-main">
       <div class="rs-content-cols">
         <div class="rs-content-left">
+          {{ partial "visual/lesson-ribbon.html" . }}
+          {{ partial "visual/what-you-get.html" . }}
           <div class="resource-content">{{ .Content }}</div>
+          {{/* ── Automatic visuals matched to the topic ── */}}
+          {{ $topic := lower (printf "%s %s %s" .Title (delimit (.Params.tags | default slice) " ") (.Params.math_topic | default "")) }}
+          {{ $isGame := in (.Params.resource_types | default slice) "Interactive Game" }}
+          {{ if not $isGame }}
+            {{ $isSci := not (in (.Params.subjects | default slice) "Mathematics") }}
+            {{ if and $isSci (findRE `separat|filtrat|distil|chromatograph|mixtures` $topic 1) }}
+              {{ partial "visual/c-process-animator.html" (dict "id" "auto-proc" "process" "filtration,evaporation,distillation,chromatography" "title" "See the separation techniques step by step") }}
+            {{ else if and $isSci (findRE `states of matter|particle model|particle theory|kinetic theory|diffusion|melting point|boiling point` $topic 1) }}
+              {{ partial "visual/c-particle-sandbox.html" (dict "id" "auto-part" "substance" "water") }}
+            {{ else if and $isSci (findRE `\bcells?\b|organelle|microscop` $topic 1) (not (findRE `solar|battery|electric` $topic 1)) }}
+              <figure class="ll-fig ll-fig--explain ll-reveal" data-ll="diagram"><div class="ll-fig-head"><span class="ll-fig-kind">Smart diagram</span><h3 class="ll-fig-title">Inside a plant cell: tap any part</h3></div>{{ partial "visual/diagrams/plant-cell.html" . }}<p class="ll-status" data-ll-part-info aria-live="polite">Tap or press Enter on a part to see what it does.</p><div class="ll-controls"><button type="button" class="ll-btn" data-ll-labels aria-pressed="false">🙈 Hide labels (test yourself)</button></div></figure>
+            {{ else if and (not $isSci) (not (in (.Params.tags | default slice) "Assessment")) (findRE `generalisation|linear patterns|quadratic patterns|growing pattern|nth term|matchstick` $topic 1) }}
+              {{ $pt := cond (findRE `staircase|triangular` $topic 1) "triangular" (cond (findRE `square numbers|squares on|quadratic` $topic 1) "squares" "matchsticks") }}
+              {{ partial "visual/c-pattern-builder.html" (dict "id" "auto-pat" "pattern" $pt "title" "Explore a growing pattern: figure, table and graph together") }}
+            {{ end }}
+          {{ end }}
+          {{ partial "visual/myth-flip.html" . }}
+          {{ partial "visual/share.html" . }}
 
           {{/* ── STUDENT TOOLS. tabbed ── */}}
           {{ if or .Params.self_check .Params.sentence_starters .Params.quick_check .Params.journal_prompts .Params.exit_ticket .Params.differentiated }}
@@ -105,22 +125,6 @@
             </div>
             {{ end }}
 
-            {{ with .Params.timeline }}
-            <div class="rs-toolkit-card">
-              <h4>⏱ Timeline</h4>
-              <div class="rs-toolkit-timeline">
-                {{ $phases := split . " | " }}
-                {{ range $phases }}
-                  {{ $parts := split . ": " }}
-                  <div class="rs-toolkit-phase">
-                    <span class="rs-toolkit-phase-time">{{ index $parts 0 }}</span>
-                    <span class="rs-toolkit-phase-desc">{{ if gt (len $parts) 1 }}{{ index $parts 1 }}{{ else }}{{ index $parts 0 }}{{ end }}</span>
-                  </div>
-                {{ end }}
-              </div>
-            </div>
-            {{ end }}
-
             {{ with .Params.teacher_moves }}
             <div class="rs-toolkit-card">
               <h4>🧭 Teacher Moves</h4>
@@ -146,15 +150,10 @@
             {{ end }}
 
             {{ with .Params.misconceptions }}
-            <div class="rs-toolkit-card">
+            <a class="rs-toolkit-card" href="#myths-h" style="display:block;text-decoration:none;color:inherit">
               <h4>⚠️ Misconceptions</h4>
-              {{ range . }}
-              <div class="rs-toolkit-misconception">
-                <div class="rs-toolkit-myth">"{{ .myth }}"</div>
-                <div class="rs-toolkit-truth">→ {{ .truth }}</div>
-              </div>
-              {{ end }}
-            </div>
+              <p style="margin:0">{{ len . }} myth-buster flip cards below the investigation →</p>
+            </a>
             {{ end }}
 
             {{/* ── DIVIDER ── */}}

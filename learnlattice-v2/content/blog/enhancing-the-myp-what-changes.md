@@ -1,24 +1,28 @@
 ---
-title: "Enhancing the MYP: What Actually Changes in September 2027 (And What Doesn't)"
+title: "Enhancing the MYP: What Changes, What Doesn't, and When (Updated for 2028)"
+lastmod: 2026-12-04
 date: 2026-03-05
-description: "A plain-language guide to the four major changes coming to the IB Middle Years Programme in September 2027. specified concepts, inquiry questions, contextual lenses, and community engagement. What you need to do, what you can ignore, and how to prepare without panic."
-seo_title: "Enhancing the MYP 2027 | What Changes & How to Prepare"
-seo_description: "Plain-language guide to the September 2027 MYP changes. Specified concepts, inquiry questions, contextual lenses, and community engagement explained for teachers."
+description: "A plain-language guide to the Enhanced MYP: the confirmed 2028 timeline, what conference reports say is changing (central idea, MYP Themes, new criteria, community engagement) and how to prepare without panic."
+seo_title: "Enhancing the MYP: 2027 to 2028 Timeline, Changes & Prep"
+seo_description: "The Enhanced MYP now starts in September 2028. Confirmed dates, reported changes (central idea, MYP Themes, new criteria) and how to prepare, for teachers."
 pillar: "IB Practice"
 reading_time: 14
 tags:
   - "Enhancing the MYP"
-  - "MYP 2027"
+  - "Enhanced MYP"
   - "IB"
   - "Unit Planning"
   - "Pillar Guide"
 ---
 
+{{< myp-update note="This post was first written from the 2024 to 2025 beta materials and has been corrected." >}}
+
+
 ## The Short Version
 
-The IB is making the biggest changes to the MYP since the 2014 "Next Chapter" revision. Beta schools have been piloting since December 2024. Full mandatory implementation is **September 2027**. The first eAssessment under the new framework will be **May 2030**.
+The IB is making the biggest changes to the MYP since the 2014 "Next Chapter" revision. Beta schools have been piloting since December 2024. The IB now says new guidance will be published in **February 2028**, with first teaching in **September 2028** and the first assessment in **May 2030**. (This post originally said September 2027, which was the date in the early beta materials.)
 
-The changes affect four areas: how we use concepts, how we frame inquiry, how we connect to global contexts, and how we approach service learning. Assessment criteria are **not changing** in this phase. Criteria A through D remain the same for mathematics and sciences.
+The changes affect four areas: how we use concepts, how we frame inquiry, how we connect to global contexts, and how we approach service learning. Assessment is changing too: reports from the 2026 IB conferences describe **three criteria for Sciences and Mathematics** (Knowing and understanding, Investigating, Exploring beyond the classroom) in place of A to D. Until the guides publish in February 2028, keep teaching and assessing with today's criteria A to D; they stay in force for current cohorts. Our [criteria crosswalk](/enhanced-myp/#crosswalk) shows how today's strands are likely to map across.
 
 If you teach the current MYP well, most of what you do will still work. The changes are designed to make the programme more flexible, not more restrictive. But there are genuine shifts in language and expectation that are worth understanding now, especially if you are applying to new schools that may already be piloting the beta.
 
@@ -34,9 +38,9 @@ If you teach the current MYP well, most of what you do will still work. The chan
 
 For mathematics teachers, concepts like *patterns*, *relationships*, *change*, *equivalence*, *representation*, *generalisation*, *measurement*, *models*, and *space* are likely to appear on the specified list. For sciences, expect *systems*, *change*, *relationships*, *evidence*, *models*, *energy*, *patterns*, *interaction*, *form*, and *transformation*.
 
-## Change 2: Statement of Inquiry Becomes "Inquiry Question" or "Inquiry Statement"
+## Change 2: The Statement of Inquiry Is Being Replaced
 
-**What is changing:** The Statement of Inquiry — that sentence teachers have been crafting (and agonising over) since 2014. is being replaced with greater flexibility. Teachers can now express the unit's central inquiry as either an **inquiry question** or an **inquiry statement**. The requirement to reference specific concepts in the wording has been removed.
+**What is changing:** The Statement of Inquiry — that sentence teachers have been crafting (and agonising over) since 2014. is being replaced with greater flexibility. In the beta materials, teachers could express the unit's central inquiry as either an **inquiry question** or an **inquiry statement**, without having to name concepts in the wording. Reports from the 2026 conferences now describe this element as a **central idea**: a plain statement of what students will come to understand. Treat the exact name and format as provisional until February 2028.
 
 **What this means in practice:** This is the change that will generate the most relief in staffrooms worldwide. The Statement of Inquiry was widely acknowledged as one of the most confusing and frustrating elements of MYP unit planning, particularly for teachers working in their additional language. Sentences like "The relationship between form and function determines how systems process change" were technically compliant but often pedagogically meaningless.
 
@@ -58,9 +62,9 @@ Current SOI: "Generalisation through pattern recognition allows us to make claim
 
 Better inquiry question: "You have checked five examples. Is that enough to be sure? How many examples do you need before you can say 'always'?"
 
-## Change 3: Global Contexts Gain Three "Contextual Lenses"
+## Change 3: Global Contexts Become "MYP Themes"
 
-**What is changing:** The six MYP Global Contexts (Identities and Relationships, Orientation in Space and Time, Personal and Cultural Expression, Scientific and Technical Innovation, Globalization and Sustainability, Fairness and Development) remain unchanged. What is new is the addition of three **contextual lenses**: individual, local, and global. Teachers are encouraged to place their unit in one or a combination of these lenses alongside the global context.
+**What is changing:** In the beta materials, the six MYP Global Contexts (Identities and Relationships, Orientation in Space and Time, Personal and Cultural Expression, Scientific and Technical Innovation, Globalization and Sustainability, Fairness and Development) stayed, with three **contextual lenses** (individual, local and global) added alongside them. Reports from the 2026 IB conferences describe a bigger change: the global contexts are being replaced by six **MYP Themes**, such as "Examining complexity in systems" and "Shaping the future with hope". The contextual lenses do not appear in those reports. Thinking about scale (individual, local, global) is still a useful planning habit, so the examples below remain worth using.
 
 **What this means in practice:** This addresses a genuine problem in the current framework: global contexts were sometimes applied so broadly that they lost meaning. A unit on fractions tagged "Fairness and Development" because fractions relate to fair sharing is technically compliant but pedagogically hollow.
 
@@ -71,7 +75,7 @@ The contextual lenses encourage specificity. A statistics unit with the global c
 
 Each lens generates a different inquiry question, different data sources, and different Criterion D discussions. The same mathematical content (measures of central tendency, data representation) serves all three.
 
-**What stays the same:** Global contexts are not being removed or renamed. You still select a global context for each unit. The contextual lenses are an additional layer, not a replacement.
+**What stays the same until 2028:** For current units you still select a global context. When the guides publish, expect to choose an MYP Theme instead; most strong global-context framings will translate directly.
 
 **What to do now:** For each existing unit, identify which contextual lens you are already using (most teachers default to one level without realising it). Then consider whether shifting the lens would create a more engaging inquiry. In my experience, the local lens produces the strongest student engagement because students can collect their own data and see the results in their own community.
 
@@ -87,23 +91,25 @@ A mathematics unit where students analyse local traffic data and present finding
 
 ## What About Assessment Criteria?
 
-Assessment criteria (A through D) for mathematics and sciences are **not changing** in this phase of the enhancement. The descriptors, the 1-8 achievement levels, and the four strands per criterion remain as they are. This is significant — it means your existing assessment tasks, rubrics, exemplars, and moderation practices remain valid.
+This is the biggest correction to this post. The early beta materials kept criteria A through D unchanged. Reports from the 2026 IB Global Conferences now describe **three criteria for both Sciences and Mathematics**: *Knowing and understanding*, *Investigating* and *Exploring beyond the classroom*. They also report that generic criteria may be used in MYP 1 to 3, with subject-specific criteria required in MYP 4 and 5 ([ManageBac+ summary](https://www.managebac.com/blog/the-enhanced-myp-what-we-know)).
 
-The IB has signalled that assessment enhancement will come in a later phase, but for September 2027, the focus is entirely on unit planning elements.
+None of this applies yet. Today's criteria A to D, the 1 to 8 achievement levels and your current rubrics stay valid for every cohort taught before the new guides take effect. What it does mean is that good habits transfer: strong Criterion B and C investigations will sit naturally under *Investigating*, and strong Criterion D work under *Exploring beyond the classroom*. Our [criteria crosswalk](/enhanced-myp/#crosswalk) maps each strand.
 
 ## Timeline and What to Do When
 
-**Now – August 2027:** Familiarise yourself with the changes. Experiment with inquiry questions in your current planning. Consider joining the beta trial if your school has not already. No action is required yet.
+**Now to January 2028:** Familiarise yourself with the reported changes. Try writing a central idea alongside each statement of inquiry. No action is required yet.
 
-**September 2027:** All MYP schools must implement the enhanced framework. This means using specified concepts, inquiry questions/statements, and contextual lenses in unit planning.
+**February 2028:** The IB publishes the new programme and subject guides. This is when the final names, criteria and concept lists become official.
 
-**May 2030:** First eAssessment under the new framework. This is the deadline for eAssessment schools to have fully transitioned their Year 4-5 curriculum.
+**September 2028:** First teaching of the Enhanced MYP.
 
-**For job applicants:** If you are applying to Tier-1 international schools in the 2027-2028 hiring cycle, demonstrating awareness of the Enhanced MYP is a significant differentiator. Being able to discuss specified concepts, inquiry questions, and contextual lenses in an interview signals that you are current, engaged, and ready to lead the transition in your new school.
+**May 2030:** First assessment (eAssessment) under the new framework.
+
+**For job applicants:** If you are applying to international schools in the 2027 and 2028 hiring cycles, demonstrating awareness of the Enhanced MYP is a significant differentiator. Being able to discuss specified concepts, the central idea, MYP Themes and the reported new criteria in an interview signals that you are current, engaged, and ready to lead the transition in your new school.
 
 ## The Bottom Line
 
-The Enhanced MYP is not a revolution. It is a thoughtful loosening of constraints that were widely experienced as too rigid. The core of the programme — concept-based inquiry, criterion-referenced assessment, global contexts, approaches to learning — remains intact. What changes is the *how*: more flexibility in how you express concepts, more freedom in how you frame inquiry, more specificity in how you connect to context.
+The Enhanced MYP is not a revolution. It is a thoughtful loosening of constraints that were widely experienced as too rigid. The core of the programme — concept-based inquiry, criterion-referenced assessment, approaches to learning — remains intact. What changes is the *how*: more flexibility in how you express concepts, a plainer way to state what students will understand, and a new set of themes in place of global contexts.
 
 If you teach the MYP well now, you will teach the Enhanced MYP well. The changes reward the teachers who were already asking good questions, choosing meaningful contexts, and using concepts as genuine thinking tools rather than compliance checkboxes.
 
@@ -111,4 +117,5 @@ If you teach the MYP well now, you will teach the Enhanced MYP well. The changes
 
 - [Specified Concepts for MYP Maths and Sciences: A Practical Guide](/blog/enhancing-myp-specified-concepts/) — detailed look at the new concept lists and how to use them
 - [From Statements of Inquiry to Inquiry Questions: 20 Before-and-After Examples](/blog/enhancing-myp-inquiry-questions/) — practical conversion examples
-- [Contextual Lenses in Practice: Individual, Local, and Global](/blog/enhancing-myp-contextual-lenses/) — how to use the three lenses with worked examples
+- [Individual, Local and Global Lenses](/blog/enhancing-myp-contextual-lenses/) — a beta idea that is still a great planning habit
+- [The Enhanced MYP hub](/enhanced-myp/) — living timeline, criteria crosswalk and statement-to-central-idea converter

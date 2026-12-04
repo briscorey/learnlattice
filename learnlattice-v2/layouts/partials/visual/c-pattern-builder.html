@@ -1,0 +1,28 @@
+{{- $type := .pattern | default "arms" -}}
+{{- $max := .max | default "10" -}}
+{{- $stage := .predict | default "20" -}}
+{{- $rules := dict "arms" "dots = 3n + 1" "matchsticks" "sticks = 3n + 1" "squares" "dots = n²" "triangular" "dots = n(n + 1) ÷ 2" -}}
+{{- $units := dict "arms" "dots" "matchsticks" "sticks" "squares" "dots" "triangular" "dots" -}}
+<figure class="ll-fig ll-fig--investigate ll-reveal" data-ll="pattern" data-pattern="{{ $type }}" data-max="{{ $max }}" aria-labelledby="pb-{{ .id }}">
+  <div class="ll-fig-head"><span class="ll-fig-kind">Pattern builder</span><span class="ll-crit ll-crit--b">Criterion B</span><h3 class="ll-fig-title" id="pb-{{ .id }}">{{ .title | default "Drag n: watch the pattern, the table and the graph grow together" }}</h3></div>
+  <p class="ll-prompt"><span>🔮</span><span><b>Predict first:</b> how many {{ index $units $type }} will stage {{ $stage }} need? Explore stages 1 to {{ $max }}, then test your prediction.</span></p>
+  <div class="ll-pb">
+    <div class="ll-panel"><h4>Figure</h4><svg data-fig viewBox="0 0 300 280" role="img" aria-label="Stage figure of the pattern"></svg></div>
+    <div class="ll-panel"><h4>Table</h4><table class="ll-table" data-table><thead><tr><th>n</th><th>{{ index $units $type }}</th></tr></thead><tbody></tbody></table></div>
+    <div class="ll-panel"><h4>Graph</h4><svg data-graph viewBox="0 0 340 260" role="img" aria-label="Graph of the pattern"></svg></div>
+  </div>
+  <div class="ll-controls">
+    <label class="ll-label" for="pbn-{{ .id }}">Stage n = <output data-n-out>3</output></label>
+    <input class="ll-range" id="pbn-{{ .id }}" data-n type="range" min="1" max="{{ $max }}" value="3">
+  </div>
+  <div class="ll-controls">
+    <label class="ll-label" for="pbp-{{ .id }}">My prediction for stage {{ $stage }}:</label>
+    <input id="pbp-{{ .id }}" data-predict class="ll-select" type="number" inputmode="numeric" style="width:7rem">
+    <button type="button" class="ll-btn ll-btn--solid" data-check data-stage="{{ $stage }}">Check</button>
+    <button type="button" class="ll-btn" data-reveal>Show the rule</button>
+    <span class="ll-rule" data-rule hidden>{{ index $rules $type }}</span>
+  </div>
+  <p class="ll-status" data-status role="status" aria-live="polite"></p>
+  <details class="ll-notice"><summary>What did you notice?</summary><p>Look at what is <em>added</em> from one stage to the next, and where it appears in the picture. A rule is only justified when you can point to each part of it in the figure: in <code>{{ index $rules $type }}</code>, which part never changes, and which part grows with n?</p></details>
+  <details class="ll-alt"><summary>Text version</summary><p>A growing pattern following the rule {{ index $rules $type }}. A slider shows stages 1 to {{ $max }}; a table and a graph of stage number against {{ index $units $type }} update as the stage changes.</p></details>
+</figure>

@@ -1,0 +1,2 @@
+{{- /* Cards from page params: {{< hub-cards key="start" >}} reads .Params.<key> list of {title,url,icon,desc,color,meta} */ -}}
+<div class="ll-cards">{{ range index .Page.Params (.Get "key") }}<a class="ll-card {{ .color | default "ll-c-teal" }}" href="{{ .url }}"><span class="ll-card-icon">{{ .icon }}</span><strong>{{ .title }}</strong><small>{{ .desc }}</small>{{ with .meta }}<span class="ll-card-meta">{{ range . }}<span>{{ . }}</span>{{ end }}</span>{{ end }}</a>{{ end }}</div>

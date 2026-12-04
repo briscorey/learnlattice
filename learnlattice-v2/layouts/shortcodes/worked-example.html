@@ -1,0 +1,12 @@
+{{- /* Inner: one step per line, "Step text || why this step" */ -}}
+{{- $lines := split (trim .Inner "\n ") "\n" -}}
+<figure class="ll-fig ll-fig--explain ll-reveal" data-ll="worked" data-try="{{ .Get "try" | default "1" }}" aria-labelledby="we-{{ .Ordinal }}">
+  <div class="ll-fig-head"><span class="ll-fig-kind">Worked example</span><h3 class="ll-fig-title" id="we-{{ .Ordinal }}">{{ .Get "title" }}</h3></div>
+  {{ with .Get "problem" }}<p class="ll-prompt"><span>📝</span><span><b>Problem:</b> {{ . | markdownify }}</span></p>{{ end }}
+  <ol class="ll-steps">
+    {{- range $lines }}{{ $p := split . "||" }}{{ if trim (index $p 0) " " }}
+    <li class="ll-step"><div><p class="ll-step-body">{{ trim (index $p 0) " " | markdownify }}{{ if gt (len $p) 1 }}<span class="ll-step-why">Why: {{ trim (index $p 1) " " | markdownify }}</span>{{ end }}</p><p class="ll-step-mask" hidden><em>Your turn: what is this step?</em></p></div></li>
+    {{- end }}{{ end }}
+  </ol>
+  <div class="ll-controls"><button type="button" class="ll-btn ll-btn--solid" data-ll-next>Next step ▶</button><button type="button" class="ll-btn" data-ll-all>Show all</button><button type="button" class="ll-btn" data-ll-try aria-pressed="false">✍️ Hide the last step: I'll try it</button></div>
+</figure>

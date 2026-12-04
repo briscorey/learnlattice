@@ -1,0 +1,24 @@
+{{- /* Lesson ribbon: draws the front-matter timeline ("0-5 min: ... | 5-10 min: ...")
+       as a coloured ribbon whose segment widths match the minutes. */ -}}
+{{- with .Params.timeline -}}
+{{- $phases := split . " | " -}}
+{{- $segs := slice -}}{{- $total := 0 -}}
+{{- range $phases -}}
+  {{- $parts := split . ": " -}}
+  {{- $time := index $parts 0 -}}
+  {{- $desc := cond (gt (len $parts) 1) (delimit (after 1 $parts) ": ") $time -}}
+  {{- $mins := 5 -}}
+  {{- with findRESubmatch `(\d+)\s*[-–]\s*(\d+)` $time 1 -}}{{- $m := index . 0 -}}{{- $mins = sub (int (index $m 2)) (int (index $m 1)) -}}{{- end -}}
+  {{- if le $mins 0 }}{{ $mins = 5 }}{{ end -}}
+  {{- $total = add $total $mins -}}
+  {{- $segs = $segs | append (dict "time" $time "desc" $desc "mins" $mins) -}}
+{{- end -}}
+<figure class="ll-ribbon ll-reveal" aria-label="Lesson timeline">
+  <figcaption class="ll-ribbon-title"><span>⏱ Lesson at a glance</span><span>{{ $total }} min</span></figcaption>
+  <div class="ll-ribbon-bar">
+    {{- range $segs }}
+    <div class="ll-ribbon-seg" style="--w:{{ .mins }}" title="{{ .time }}: {{ .desc }}"><b>{{ .time }}</b><span>{{ .desc }}</span></div>
+    {{- end }}
+  </div>
+</figure>
+{{- end -}}

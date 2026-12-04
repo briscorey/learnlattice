@@ -22,6 +22,12 @@ Criterion A — Knowing and Understanding — is the most familiar of the four M
 
 The four strands at MYP Year 3 and above are: selecting appropriate mathematics when solving problems in both familiar and unfamiliar situations, applying the selected mathematics successfully when solving problems, and solving problems correctly in a variety of contexts. The emphasis on "unfamiliar situations" is what distinguishes MYP Criterion A from a traditional maths test. A student who can solve textbook exercises perfectly but freezes when the same concept appears in a new context has not demonstrated level 7-8 understanding.
 
+### Command terms decide the depth
+
+Criterion A questions are written with command terms. Tap each one to see how much the answer must contain.
+
+{{< command-meter >}}
+
 ## The Achievement Levels in Plain Language
 
 **Levels 1-2 (Limited):** The student can recall basic facts and definitions when prompted. They might identify that a problem involves algebra, but cannot set up or solve the equation. Work contains frequent errors in routine procedures.

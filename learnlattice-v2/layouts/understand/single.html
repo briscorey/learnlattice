@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article class="ll-hub ll-understand" data-pagefind-body>
+  <div data-pagefind-filter="type:Explainer"></div>
+  {{ partial "visual/hub-hero.html" . }}
+  <div class="ll-hub-body">
+    {{ .Content }}
+    {{ partial "visual/myth-flip.html" . }}
+    {{ with .Params.next }}<h2>Keep going</h2><div class="ll-cards">{{ range . }}<a class="ll-card {{ .color | default "ll-c-teal" }}" href="{{ .url }}"><span class="ll-card-icon">{{ .icon }}</span><strong>{{ .title }}</strong><small>{{ .desc }}</small></a>{{ end }}</div>{{ end }}
+    {{ partial "visual/share.html" . }}
+  </div>
+</article>
+{{ end }}

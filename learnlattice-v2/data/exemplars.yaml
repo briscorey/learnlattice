@@ -1,0 +1,65 @@
+# Illustrative model responses written by LearnLattice (NOT real student work).
+# Each level shows the same task answered at a different achievement band.
+# <mark data-note="n"> ties a highlight to note n.
+math-b-dots:
+  title: "Same pattern, three levels: what moves a response up a band?"
+  criterion: "B"
+  task: "The dot pattern grows: stage 1 has 4 dots, stage 2 has 7, stage 3 has 10. Find a rule for the number of dots in stage n, and justify it."
+  levels:
+    - band: "3–4"
+      color: "var(--ll-sun)"
+      work: |
+        Stage 1 = 4, stage 2 = 7, stage 3 = 10. <mark data-note="1">It goes up by 3 each time.</mark> So stage 4 = 13 and stage 5 = 16. <mark data-note="2">The rule is add 3.</mark>
+      notes:
+        - "Describes the pattern correctly from the table."
+        - "A term-to-term rule ('add 3'), not a general rule for stage n. No check, no justification."
+      why: "Recognises and describes the pattern, but does not generalise it as a rule for any n."
+    - band: "5–6"
+      color: "var(--ll-sky)"
+      work: |
+        <mark data-note="1">| n | 1 | 2 | 3 | 4 |<br>| dots | 4 | 7 | 10 | 13 |</mark><br>The difference is always 3, so the rule has <mark data-note="2">3n in it. 3 × 1 = 3 but stage 1 has 4, so I add 1: dots = 3n + 1.</mark> <mark data-note="3">Check: stage 5 = 3 × 5 + 1 = 16 ✓ and stage 10 = 31.</mark>
+      notes:
+        - "Organises results systematically in a table."
+        - "Derives a general rule from the common difference: a correct generalisation."
+        - "Verifies the rule with new cases. But verification is not justification: it shows the rule works, not why."
+      why: "Finds and verifies a correct general rule, but does not explain why it must be true."
+    - band: "7–8"
+      color: "var(--ll-teal)"
+      work: |
+        Table: 4, 7, 10, 13 (constant difference 3, so linear). Rule: <mark data-note="1">dots = 3n + 1.</mark> <mark data-note="2">Why it works: every stage has one centre dot, plus three arms. In stage n each arm has n dots, so 3 arms give 3n, and the centre adds the + 1.</mark> <mark data-note="3">Tested: n = 6 gives 19, and drawing stage 6 gives 1 + 6 + 6 + 6 = 19 ✓.</mark> <mark data-note="4">So the "+1" is the shared centre dot and the "3n" is the arms: the rule must work for every n, not just the ones I checked.</mark>
+      notes:
+        - "States the general rule in correct notation."
+        - "Justifies the rule from the STRUCTURE of the figure, linking each term to a part of the picture."
+        - "Verifies with a new case, including a drawing."
+        - "Explains why the rule is true for all n: this is what separates 7–8 from 5–6."
+      why: "Generalises, verifies and justifies the rule by connecting every part of it to the structure of the pattern."
+science-b-hypothesis:
+  title: "Research question and hypothesis at three levels"
+  criterion: "B"
+  task: "Plan an investigation into how temperature affects how quickly sugar dissolves. Write a research question and a hypothesis."
+  levels:
+    - band: "3–4"
+      color: "var(--ll-sun)"
+      work: |
+        <mark data-note="1">Does sugar dissolve in hot water?</mark> <mark data-note="2">I think hot water will be faster.</mark>
+      notes:
+        - "A question that can be tested, but it doesn't name the dependent variable or how it will be measured."
+        - "A prediction with no scientific reasoning."
+      why: "States a testable question and a prediction, but without variables or a scientific explanation."
+    - band: "5–6"
+      color: "var(--ll-sky)"
+      work: |
+        <mark data-note="1">How does water temperature (20, 40, 60 °C) affect the time for 5 g of sugar to dissolve?</mark> <mark data-note="2">I predict that as temperature increases, the time will decrease, because hot water has more energy.</mark>
+      notes:
+        - "Clear, focused question naming the independent variable (with values) and the dependent variable."
+        - "A testable hypothesis with a reason, but the reason is vague ('more energy') and not linked to particles."
+      why: "Focused research question and a testable hypothesis, with a partial scientific explanation."
+    - band: "7–8"
+      color: "var(--ll-teal)"
+      work: |
+        <mark data-note="1">How does the temperature of 100 mL of water (20 to 70 °C, in 10 °C steps) affect the time taken for 5 g of granulated sugar to dissolve completely when stirred at a constant rate?</mark> <mark data-note="2">Hypothesis: as temperature increases, dissolving time will decrease, because water particles have more kinetic energy, move faster and collide with the sugar surface more often and with more energy, so sugar particles are pulled into solution faster.</mark> <mark data-note="3">I expect the decrease to level off at high temperatures, because the time can't fall below the time needed for stirring to spread the sugar.</mark>
+      notes:
+        - "Precise question: IV with range and intervals, DV, and key controlled variables built in."
+        - "Testable hypothesis explained with correct particle theory (kinetic energy and collisions)."
+        - "Goes further: predicts the SHAPE of the relationship and reasons about it."
+      why: "Precise, focused question and a hypothesis fully explained with scientific reasoning, including the expected shape of the graph."

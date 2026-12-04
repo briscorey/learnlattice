@@ -1,0 +1,10 @@
+{{- $s := index site.Data.stories (.Get "id") -}}
+{{- with $s -}}
+<section class="ll-fig ll-fig--engage" data-ll="story" aria-labelledby="st-{{ $.Get "id" }}">
+  <div class="ll-fig-head"><span class="ll-fig-kind">Scroll story</span><h3 class="ll-fig-title" id="st-{{ $.Get "id" }}">{{ .title }}</h3></div>
+  <div class="ll-story">
+    <div class="ll-story-sticky" aria-hidden="true">{{ range .steps }}<div class="ll-story-frame">{{ .frame | safeHTML }}</div>{{ end }}</div>
+    <div class="ll-story-steps">{{ range .steps }}<article class="ll-story-step"><h3>{{ .heading }}</h3>{{ .text | markdownify }}</article>{{ end }}</div>
+  </div>
+</section>
+{{- end -}}
