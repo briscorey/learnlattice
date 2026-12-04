@@ -1,0 +1,319 @@
+/* LearnLattice virtual lab engine.
+ * One engine drives every lab: controls, bench (SVG), particle view (canvas),
+ * clock, recorded results table and a live graph.
+ *
+ * A lab registers a spec:
+ *   LLLab.register('slug', {
+ *     title, mode: 'timed' | 'steps',
+ *     controls: [{id, label, type: 'select'|'range', options:[{v,label}], min, max, step, unit, value}],
+ *     maxTime, autoRecordEvery,               // timed labs
+ *     actions: [{id, label}],                 // buttons that change the state (steps labs)
+ *     init(params) -> state,
+ *     step(state, dt, params) -> state,        // timed labs: advance by dt seconds
+ *     act(state, actionId, params) -> state,   // steps labs
+ *     readings(state, params) -> {key: value}, // what the instruments show now
+ *     columns: [{key, label}],                 // results table, in order
+ *     graph: {x: 'key', y: 'key', xLabel, yLabel, series: params => label},
+ *     bench(svg, state, params, ctx),          // draw/update the bench
+ *     particles: {legend:[{color,label}], init(params, w, h), frame(p, state, params, dt, w, h, g)},
+ *     notes: 'model note shown under the lab'
+ *   });
+ */
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PALETTE = ['#1F6FB2', '#C2410C', '#15803D', '#7E22CE', '#B91C1C', '#0E7490', '#A16207', '#BE185D'];
+  var specs = {};
+
+  function el(tag, attrs, parent, text) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (k === 'class') e.className = attrs[k];
+      else if (k === 'html') e.innerHTML = attrs[k];
+      else e.setAttribute(k, attrs[k]);
+    }
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function svg(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function fmt(v, dp) {
+    if (typeof v !== 'number' || !isFinite(v)) return v == null ? '' : String(v);
+    return v.toFixed(dp == null ? 1 : dp);
+  }
+  // Deterministic random numbers so a trial repeats exactly.
+  function rng(seed) {
+    var s = seed >>> 0 || 1;
+    return function () { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 100000) / 100000; };
+  }
+  function niceStep(range, target) {
+    var raw = range / Math.max(1, target), mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var n = raw / mag;
+    return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * mag;
+  }
+
+  function mount(root) {
+    var slug = root.getAttribute('data-lab'), spec = specs[slug];
+    if (!spec) { root.textContent = 'Lab not found.'; return; }
+    root.classList.add('lab');
+    var timed = spec.mode !== 'steps';
+
+    /* ---------- layout ---------- */
+    var top = el('div', { class: 'lab-top' }, root);
+    var benchWrap = el('figure', { class: 'lab-bench' }, top);
+    var bench = svg('svg', { viewBox: '0 0 640 400', role: 'img', 'aria-label': spec.title + ': lab bench' }, benchWrap);
+    var readout = el('figcaption', { class: 'lab-readout', 'aria-live': 'polite' }, benchWrap);
+
+    var pWrap = el('figure', { class: 'lab-particles' }, top);
+    var pHead = el('div', { class: 'lab-p-head' }, pWrap);
+    el('span', { class: 'lab-p-title' }, pHead, 'Particle view');
+    var pBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet' }, pHead, REDUCED ? 'Play particles' : 'Pause particles');
+    var canvas = el('canvas', { width: 360, height: 300, role: 'img', 'aria-label': 'Particle model of the reaction' }, pWrap);
+    var legend = el('ul', { class: 'lab-legend' }, pWrap);
+    (spec.particles && spec.particles.legend || []).forEach(function (l) {
+      var li = el('li', null, legend); el('i', { style: 'background:' + l.color }, li); el('span', null, li, l.label);
+    });
+    var pText = el('figcaption', { class: 'lab-p-text' }, pWrap);
+
+    var ctrl = el('div', { class: 'lab-controls' }, root);
+    var params = {};
+    var inputs = {};
+    (spec.controls || []).forEach(function (c) {
+      var box = el('label', { class: 'lab-ctl' }, ctrl);
+      el('span', { class: 'lab-ctl-label' }, box, c.label);
+      var inp;
+      if (c.type === 'select') {
+        inp = el('select', null, box);
+        c.options.forEach(function (o) { var op = el('option', { value: o.v }, inp, o.label); if (String(o.v) === String(c.value)) op.selected = true; });
+      } else {
+        var row = el('span', { class: 'lab-range' }, box);
+        inp = el('input', { type: 'range', min: c.min, max: c.max, step: c.step, value: c.value }, row);
+        var out = el('output', null, row, c.value + ' ' + (c.unit || ''));
+        inp.addEventListener('input', function () { out.textContent = inp.value + ' ' + (c.unit || ''); });
+      }
+      inputs[c.id] = inp;
+      params[c.id] = c.type === 'select' ? c.value : +c.value;
+      inp.addEventListener('change', function () {
+        params[c.id] = c.type === 'select' ? inp.value : +inp.value;
+        if (spec.onParams) spec.onParams(params, inputs);
+        reset();
+      });
+    });
+
+    var bar = el('div', { class: 'lab-bar' }, root);
+    var startBtn, speedBtn, autoBox, clock;
+    if (timed) {
+      startBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-go' }, bar, 'Start');
+      speedBtn = el('button', { type: 'button', class: 'lab-btn', 'aria-pressed': 'false' }, bar, 'Speed ×1');
+      clock = el('span', { class: 'lab-clock', 'aria-live': 'off' }, bar, '0 s');
+    }
+    (spec.actions || []).forEach(function (a) {
+      var b = el('button', { type: 'button', class: 'lab-btn' + (a.primary ? ' lab-btn-go' : '') }, bar, a.label);
+      b.addEventListener('click', function () { doAction(a.id); });
+      a._btn = b;
+    });
+    var recBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-rec' }, bar, 'Record reading');
+    if (timed && spec.autoRecordEvery) {
+      var al = el('label', { class: 'lab-auto' }, bar);
+      autoBox = el('input', { type: 'checkbox' }, al); autoBox.checked = true;
+      el('span', null, al, 'Auto-record every ' + spec.autoRecordEvery + ' s');
+    }
+    var resetBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet' }, bar, 'Reset');
+
+    var results = el('div', { class: 'lab-results' }, root);
+    var tWrap = el('div', { class: 'lab-table-wrap' }, results);
+    var tHead = el('div', { class: 'lab-r-head' }, tWrap);
+    el('h3', null, tHead, 'Results');
+    var copyBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet' }, tHead, 'Copy table');
+    var clearBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet' }, tHead, 'Clear');
+    var table = el('table', { class: 'lab-table' }, tWrap);
+    var thead = el('thead', null, table), tr = el('tr', null, thead);
+    el('th', { scope: 'col' }, tr, 'Trial');
+    spec.columns.forEach(function (c) { el('th', { scope: 'col' }, tr, c.label); });
+    var tbody = el('tbody', null, table);
+    var empty = el('p', { class: 'lab-empty' }, tWrap, timed ? 'Press Start. Readings appear here as you record them.' : 'Make a change, then press Record reading.');
+    var gWrap = el('figure', { class: 'lab-graph' }, results);
+    var graph = svg('svg', { viewBox: '0 0 520 340', role: 'img', 'aria-label': 'Graph of ' + spec.graph.yLabel + ' against ' + spec.graph.xLabel }, gWrap);
+    var gKey = el('figcaption', { class: 'lab-g-key' }, gWrap);
+
+    if (spec.notes) el('p', { class: 'lab-note' }, root, spec.notes);
+
+    /* ---------- state ---------- */
+    var state, t = 0, running = false, speed = 1, lastRec = -1, trial = 0, rows = [], trialKey = null, lastFrame = 0, visible = true;
+    var pState = null, pRunning = !REDUCED, seed = 1;
+
+    function currentTrial() {
+      var key = JSON.stringify(params);
+      if (key !== trialKey) { trialKey = key; trial += 1; }
+      return trial;
+    }
+    function reset() {
+      seed = (seed * 16807) % 2147483647;
+      state = spec.init(Object.assign({}, params), rng(seed));
+      t = 0; running = false; lastRec = -1; trialKey = null;
+      if (startBtn) startBtn.textContent = 'Start';
+      if (spec.particles) pState = spec.particles.init(params, canvas.width, canvas.height, rng(seed + 7));
+      draw(); drawParticles(0);
+    }
+    function record(auto) {
+      var r = spec.readings(state, params);
+      var n = currentTrial();
+      var row = { trial: n, series: spec.graph.series(params), vals: r };
+      rows.push(row); addRow(row);
+      if (!auto) readout.setAttribute('data-flash', String(Date.now()));
+      drawGraph();
+    }
+    function addRow(row) {
+      empty.hidden = true;
+      var tr = el('tr', null, tbody);
+      el('td', null, tr, String(row.trial));
+      spec.columns.forEach(function (c) {
+        var v = row.vals[c.key];
+        el('td', null, tr, typeof v === 'number' ? fmt(v, c.dp) : (v == null ? '' : String(v)));
+      });
+      tWrap.scrollTop = tWrap.scrollHeight;
+    }
+    function doAction(id) {
+      state = spec.act(state, id, params);
+      if (pState && spec.particles.onAction) spec.particles.onAction(pState, id, state, params);
+      draw();
+      if (REDUCED || !pRunning) drawParticles(0);
+    }
+
+    /* ---------- drawing ---------- */
+    function draw() {
+      spec.bench(bench, state, params, { t: t, svg: svg, running: running, reduced: REDUCED });
+      var r = spec.readings(state, params);
+      readout.textContent = spec.readoutText ? spec.readoutText(r, params) : '';
+      if (clock) clock.textContent = Math.floor(t) + ' s';
+    }
+    function drawParticles(dt) {
+      if (!spec.particles || !pState) return;
+      var g = canvas.getContext('2d');
+      var cs = getComputedStyle(root);
+      g.fillStyle = cs.getPropertyValue('--lab-well').trim() || '#f4f7fb';
+      g.fillRect(0, 0, canvas.width, canvas.height);
+      var txt = spec.particles.frame(pState, state, params, dt, canvas.width, canvas.height, g, cs);
+      if (txt) pText.textContent = txt;
+    }
+    function drawGraph() {
+      while (graph.firstChild) graph.removeChild(graph.firstChild);
+      gKey.textContent = '';
+      var gx = spec.graph.x, gy = spec.graph.y;
+      var pts = rows.filter(function (r) { return typeof r.vals[gx] === 'number' && typeof r.vals[gy] === 'number'; });
+      var L = 62, R = 506, T = 18, B = 286;
+      var xmax = spec.graph.xMax ? spec.graph.xMax(params, pts) : 0, ymax = spec.graph.yMax ? spec.graph.yMax(params, pts) : 0;
+      var xmin = spec.graph.xMin || 0, ymin = spec.graph.yMin != null ? spec.graph.yMin : 0;
+      pts.forEach(function (p) { xmax = Math.max(xmax, p.vals[gx]); ymax = Math.max(ymax, p.vals[gy]); ymin = Math.min(ymin, p.vals[gy]); });
+      var xs = niceStep(xmax - xmin || 1, 6), ys = niceStep(ymax - ymin || 1, 5);
+      xmax = Math.ceil(xmax / xs) * xs || xs; ymax = Math.ceil(ymax / ys - 1e-9) * ys || ys;
+      ymin = Math.floor(ymin / ys + 1e-9) * ys;
+      var X = function (v) { return L + (v - xmin) / (xmax - xmin) * (R - L); };
+      var Y = function (v) { return B - (v - ymin) / (ymax - ymin) * (B - T); };
+      var axis = svg('g', { class: 'lab-axis' }, graph);
+      for (var v = xmin; v <= xmax + 1e-9; v += xs) {
+        svg('line', { x1: X(v), x2: X(v), y1: T, y2: B, class: 'lab-grid' }, axis);
+        svg('text', { x: X(v), y: B + 18, 'text-anchor': 'middle' }, axis).textContent = +v.toFixed(3);
+      }
+      for (v = ymin; v <= ymax + 1e-9; v += ys) {
+        svg('line', { x1: L, x2: R, y1: Y(v), y2: Y(v), class: 'lab-grid' }, axis);
+        svg('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end' }, axis).textContent = (Math.abs(v) < 1e-9 ? 0 : +v.toFixed(3));
+      }
+      svg('line', { x1: L, x2: R, y1: B, y2: B, class: 'lab-axis-line' }, axis);
+      if (ymin < 0) svg('line', { x1: L, x2: R, y1: Y(0), y2: Y(0), class: 'lab-axis-line' }, axis);
+      svg('line', { x1: L, x2: L, y1: T, y2: B, class: 'lab-axis-line' }, axis);
+      svg('text', { x: (L + R) / 2, y: 330, 'text-anchor': 'middle', class: 'lab-axis-title' }, axis).textContent = spec.graph.xLabel;
+      var yt = svg('text', { x: 16, y: (T + B) / 2, 'text-anchor': 'middle', class: 'lab-axis-title', transform: 'rotate(-90 16 ' + (T + B) / 2 + ')' }, axis);
+      yt.textContent = spec.graph.yLabel;
+      var bySeries = {};
+      pts.forEach(function (p) { var k = p.trial; (bySeries[k] = bySeries[k] || { label: p.series, pts: [] }).pts.push(p); });
+      Object.keys(bySeries).forEach(function (k, i) {
+        var s = bySeries[k], col = PALETTE[(+k - 1) % PALETTE.length];
+        var sorted = s.pts.slice().sort(function (a, b) { return a.vals[gx] - b.vals[gx]; });
+        if (sorted.length > 1 && spec.graph.join !== false) {
+          svg('polyline', { points: sorted.map(function (p) { return X(p.vals[gx]) + ',' + Y(p.vals[gy]); }).join(' '), fill: 'none', stroke: col, 'stroke-width': 2, 'stroke-linejoin': 'round' }, graph);
+        }
+        sorted.forEach(function (p) {
+          var c = svg('circle', { cx: X(p.vals[gx]), cy: Y(p.vals[gy]), r: 3.5, fill: col }, graph);
+          svg('title', null, c).textContent = 'Trial ' + k + ': ' + fmt(p.vals[gx], 1) + ', ' + fmt(p.vals[gy], 2);
+        });
+        var item = el('span', { class: 'lab-g-item' }, gKey);
+        el('i', { style: 'background:' + col }, item);
+        el('span', null, item, 'Trial ' + k + ': ' + s.label);
+      });
+      if (!pts.length) svg('text', { x: (L + R) / 2, y: (T + B) / 2, 'text-anchor': 'middle', class: 'lab-g-empty' }, graph).textContent = 'Your recorded readings will be plotted here';
+    }
+
+    /* ---------- loop ---------- */
+    function loop(now) {
+      var dt = Math.min(0.05, (now - (lastFrame || now)) / 1000); lastFrame = now;
+      if (visible && timed && running) {
+        var simDt = dt * speed;
+        // fixed sub-steps keep the model stable at high speed
+        var n = Math.max(1, Math.ceil(simDt / 0.02));
+        for (var i = 0; i < n; i++) state = spec.step(state, simDt / n, params);
+        t += simDt;
+        if (autoBox && autoBox.checked) {
+          var due = Math.floor(t / spec.autoRecordEvery);
+          if (due > lastRec) { lastRec = due; record(true); }
+        }
+        if (t >= spec.maxTime || (spec.done && spec.done(state, params))) {
+          running = false; startBtn.textContent = 'Finished';
+          if (autoBox && autoBox.checked) record(true);
+        }
+        draw();
+      }
+      if (visible && pRunning && !REDUCED) drawParticles(dt * (running || !timed ? Math.min(speed, 3) : 1));
+      requestAnimationFrame(loop);
+    }
+
+    /* ---------- events ---------- */
+    if (startBtn) startBtn.addEventListener('click', function () {
+      if (startBtn.textContent === 'Finished') { reset(); }
+      running = !running;
+      startBtn.textContent = running ? 'Pause' : 'Start';
+      if (running && autoBox && autoBox.checked && lastRec < 0) { lastRec = 0; record(true); }
+    });
+    if (speedBtn) speedBtn.addEventListener('click', function () {
+      speed = speed === 1 ? 5 : speed === 5 ? 20 : 1;
+      speedBtn.textContent = 'Speed ×' + speed;
+      speedBtn.setAttribute('aria-pressed', String(speed > 1));
+    });
+    recBtn.addEventListener('click', function () { record(false); });
+    resetBtn.addEventListener('click', reset);
+    clearBtn.addEventListener('click', function () { rows = []; trial = 0; trialKey = null; tbody.textContent = ''; empty.hidden = false; drawGraph(); });
+    copyBtn.addEventListener('click', function () {
+      var lines = [['Trial'].concat(spec.columns.map(function (c) { return c.label; })).join('\t')];
+      rows.forEach(function (r) { lines.push([r.trial].concat(spec.columns.map(function (c) { var v = r.vals[c.key]; return typeof v === 'number' ? fmt(v, c.dp) : (v || ''); })).join('\t')); });
+      var done = function () { copyBtn.textContent = 'Copied'; setTimeout(function () { copyBtn.textContent = 'Copy table'; }, 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(lines.join('\n')).then(done, done); else done();
+    });
+    pBtn.addEventListener('click', function () {
+      if (REDUCED) { drawParticles(0.6); return; }
+      pRunning = !pRunning; pBtn.textContent = pRunning ? 'Pause particles' : 'Play particles';
+    });
+    if (REDUCED) pBtn.textContent = 'Step particles';
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; lastFrame = 0; }).observe(root);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) visible = false; else { visible = true; lastFrame = 0; } });
+
+    if (spec.onParams) spec.onParams(params, inputs);
+    reset(); drawGraph();
+    requestAnimationFrame(loop);
+    root._lab = { record: record, act: doAction, get state() { return state; }, get rows() { return rows; }, reset: reset, params: params, inputs: inputs };
+  }
+
+  window.LLLab = {
+    register: function (slug, spec) { specs[slug] = spec; },
+    svg: svg, rng: rng, fmt: fmt,
+    mountAll: function () { document.querySelectorAll('[data-lab]').forEach(mount); }
+  };
+  // Lab scripts load after this one (both deferred), so mount once parsing is done.
+  if (document.readyState === 'complete') setTimeout(function () { window.LLLab.mountAll(); }, 0);
+  else document.addEventListener('DOMContentLoaded', function () { window.LLLab.mountAll(); });
+})();

@@ -1,0 +1,19 @@
+{{ define "head" }}<link rel="stylesheet" href="/css/labs.css?v=20261204a">{{ end }}
+{{ define "main" }}
+<section class="labs-hero">
+  <h1>{{ .Title }}</h1>
+  <p>{{ .Description }}</p>
+</section>
+<main class="labs-main">
+  <div class="labs-grid">
+    {{ range .Pages.ByWeight }}
+    <a class="labs-card" href="{{ .RelPermalink }}">
+      <span class="labs-tag">{{ with .Params.grades }}{{ delimit . ", " }}{{ end }} · {{ .Params.topic }}</span>
+      <h2>{{ .Title }}</h2>
+      <p>{{ .Description }}</p>
+    </a>
+    {{ end }}
+  </div>
+  {{ .Content }}
+</main>
+{{ end }}

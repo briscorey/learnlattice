@@ -1,0 +1,33 @@
+{{ define "head" }}<link rel="stylesheet" href="/css/labs.css?v=20261204a">{{ end }}
+{{ define "main" }}
+<section class="labs-hero">
+  <a href="/labs/" style="font-size:.85rem;color:var(--teal);font-weight:600">&larr; All virtual labs</a>
+  <h1>{{ .Title }}</h1>
+  <p>{{ .Description }}</p>
+  <div class="labs-meta">
+    {{ with .Params.grades }}<span>{{ delimit . ", " }}</span>{{ end }}
+    {{ with .Params.topic }}<span>{{ . }}</span>{{ end }}
+    {{ with .Params.criteria }}<span>MYP Criteria {{ delimit . " and " }}</span>{{ end }}
+  </div>
+</section>
+<main class="labs-main">
+  <div data-lab="{{ .Params.lab }}" aria-label="{{ .Title }}"></div>
+  <div class="labs-brief">
+    {{ with .Params.question }}<section><h2>Research question</h2><p>{{ . }}</p></section>{{ end }}
+    {{ with .Params.variables }}<section><h2>Variables</h2><ul>
+      <li><strong>Change:</strong> {{ .independent }}</li>
+      <li><strong>Measure:</strong> {{ .dependent }}</li>
+      <li><strong>Keep the same:</strong> {{ .controlled }}</li></ul></section>{{ end }}
+    {{ with .Params.steps }}<section><h2>Try this</h2><ol>{{ range . }}<li>{{ . }}</li>{{ end }}</ol></section>{{ end }}
+    {{ with .Params.safety }}<section><h2>In the real lab</h2><p>{{ . }}</p></section>{{ end }}
+  </div>
+  {{ with .Params.lessons }}{{ range . }}{{ with site.GetPage . }}
+  <a class="labs-lesson-link" href="{{ .RelPermalink }}">Related lesson: {{ .Title }} <span>&rarr;</span></a>
+  {{ end }}{{ end }}{{ end }}
+  {{ .Content }}
+</main>
+{{ end }}
+{{ define "scripts" }}
+<script defer src="/js/labs/lab-engine.js?v=20261204a"></script>
+<script defer src="/js/labs/{{ .Params.lab }}.js?v=20261204a"></script>
+{{ end }}
