@@ -29,17 +29,17 @@
   <div class="topicmap-hero-inner">
     <div class="topicmap-hero-kicker">Topic Map</div>
     <h1>Middle School Mathematics</h1>
-    <p>{{ len $mathResources }} resources across six topic branches — from number sense to statistics. Click a topic to jump in.</p>
+    <p>{{ len $mathResources }} resources across six topic branches, from number sense to statistics. Click a topic to jump in.</p>
 
     <nav class="topicmap-nav" aria-label="Jump to topic">
       {{ range $topics }}
       <a href="#{{ .name | urlize }}" class="topicmap-pill rc-teal">
-        <span>{{ .icon }}</span>
+        <span>{{ partial "icon.html" .icon }}</span>
         {{ .name }}
       </a>
       {{ end }}
       <a href="#by-grade" class="topicmap-pill rc-teal">
-        <span>📚</span>
+        <span>{{ partial "icon.html" "📚" }}</span>
         By Grade
       </a>
     </nav>
@@ -58,7 +58,7 @@
       <img src="/img/subjects/mathematics.svg" alt="" loading="lazy" aria-hidden="true">
     </div>
     <div class="topicmap-section-info">
-      <h2>{{ .icon }} {{ .name }}</h2>
+      <h2>{{ partial "icon.html" .icon }} {{ .name }}</h2>
       <p>{{ .desc }}</p>
       <div class="topicmap-section-meta">
         <span>{{ $count }} resources</span>
@@ -89,10 +89,10 @@
 <section class="topicmap-section" id="by-grade">
   <div class="topicmap-section-header">
     <div class="topicmap-section-visual rc-teal">
-      <div style="font-size:2.5rem;display:flex;align-items:center;justify-content:center;height:100%">📚</div>
+      <div style="font-size:2.5rem;display:flex;align-items:center;justify-content:center;height:100%">{{ partial "icon.html" "📚" }}</div>
     </div>
     <div class="topicmap-section-info">
-      <h2>📚 Browse by Grade</h2>
+      <h2>{{ partial "icon.html" "📚" }} Browse by Grade</h2>
       <p>Every grade collection combines investigations with companion labs, worked examples, and games.</p>
     </div>
   </div>

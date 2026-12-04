@@ -44,7 +44,7 @@
     <h1>What are you curious about?</h1>
     <p>Pick a subject, play a game, or let us surprise you.</p>
     <button class="explore-surprise-btn" id="surpriseBtn">
-      <span class="explore-surprise-icon">🎲</span>
+      <span class="explore-surprise-icon">{{ partial "icon.html" "🎲" }}</span>
       Surprise me with an investigation
     </button>
   </div>
@@ -53,7 +53,7 @@
 {{/* ── Surprise result (hidden by default) ── */}}
 <section class="explore-surprise-result" id="surpriseResult" style="display:none;">
   <div class="explore-surprise-card" id="surpriseCard">
-    <div class="explore-surprise-dismiss" onclick="document.getElementById('surpriseResult').style.display='none'">✕</div>
+    <div class="explore-surprise-dismiss" onclick="document.getElementById('surpriseResult').style.display='none'">{{ partial "icon.html" "✕" }}</div>
     <div class="explore-surprise-subject" id="surpriseSubject"></div>
     <h2 id="surpriseTitle"></h2>
     <p id="surpriseDesc"></p>
@@ -71,7 +71,7 @@
         <img src="/img/subjects/{{ .svg }}.svg" alt="" loading="lazy" aria-hidden="true">
       </div>
       <div class="explore-subject-info">
-        <span class="explore-subject-icon">{{ .icon }}</span>
+        <span class="explore-subject-icon">{{ partial "icon.html" .icon }}</span>
         <h2>{{ .name }}</h2>
         <p>{{ .tagline }}</p>
         <span class="explore-subject-count">{{ $count }} resources</span>
@@ -126,7 +126,7 @@
 <section class="explore-featured">
   <div class="explore-featured-inner">
     <h2>Investigations students love</h2>
-    <p>These are the ones that make the whole class go quiet — then erupt into debate.</p>
+    <p>These are the ones that make the whole class go quiet, then erupt into debate.</p>
     <div class="resources-grid">
       {{ $flagships := where $allResources "Params.teacher_moves" "ne" nil }}
       {{ range first 6 $flagships }}
@@ -141,7 +141,7 @@
   <div class="explore-map-inner">
     <div class="explore-map-text">
       <h2>See how everything connects</h2>
-      <p>Every investigation, every topic, every key concept — mapped in one interactive visualisation.</p>
+      <p>Every investigation, every topic, every key concept: mapped in one interactive visualisation.</p>
       <a href="/concept-map/" class="btn-primary">Open the Concept Map</a>
     </div>
     <div class="explore-map-preview">

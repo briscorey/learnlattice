@@ -36,12 +36,12 @@
       [0, 100, 200, 300].forEach(function (t) { LL.text(svg, px(t), Y0 + 13, t, { 'text-anchor': 'middle', 'font-size': 10, fill: 'currentColor' }); LL.text(svg, X0 - 5, py(t) + 4, t, { 'text-anchor': 'end', 'font-size': 10, fill: 'currentColor' }); });
       LL.text(svg, X0 + 40, Y1 + 18, 'SINKS: heavier than the same volume of liquid', { 'font-size': 11, 'font-weight': 700, fill: P });
       LL.text(svg, X1 - 6, Y0 - 12, 'FLOATS', { 'text-anchor': 'end', 'font-size': 11, 'font-weight': 700, fill: G });
-      LL.text(svg, px(Math.min(lx, 110)) + 8, py(Math.min(lx, 110) * L[0]) + 16, L[1], { 'font-size': 11, 'font-weight': 700, fill: 'currentColor' });
+      LL.text(svg, px(Math.min(lx, 40)) + 10, py(Math.min(lx, 40) * L[0]) + 18, L[1], { 'font-size': 11, 'font-weight': 700, fill: 'currentColor' });
       st.show.forEach(function (o) { var ob = OBJ[o], x = px(Math.min(MAX, ob[2])), y = py(Math.min(MAX, ob[1]));
         LL.svg('circle', { cx: x, cy: y, r: o === st.cur ? 8 : 6, fill: ob[3], stroke: 'currentColor', 'stroke-width': 1.6 }, svg);
         var lft = ob[2] > 150; LL.text(svg, x + (lft ? -10 : 10), y + (o === 'peeled' ? 16 : -6), ob[0] + ' ' + dens(o).toFixed(2), { 'text-anchor': lft ? 'end' : 'start', 'font-size': 11, 'font-weight': 700, fill: 'currentColor' }); });
       if (st.peelArrow) { LL.svg('path', { d: 'M' + px(240) + ' ' + py(200) + ' L' + (px(160) + 8) + ' ' + (py(170) + 2), stroke: 'currentColor', 'stroke-width': 1.8, 'marker-end': '', 'stroke-dasharray': '5 3' }, svg);
-        LL.text(svg, px(200), py(205) - 12, 'peel off: −30 g but −80 cm³', { 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: I }); }
+        LL.text(svg, px(212), py(232), 'peel off: −30 g but −80 cm³', { 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: I }); }
     }
     function draw() { LL.clear(svg); tank(); graph(); }
     function drop(o) { cancel(); st.cur = o; if (st.show.indexOf(o) < 0) st.show.push(o); st.drop = 0; cancel = LL.tween(1100, function (t) { st.drop = t; draw(); }); }

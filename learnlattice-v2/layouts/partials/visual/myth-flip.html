@@ -8,13 +8,13 @@
     <button type="button" class="ll-flip ll-reveal" aria-pressed="false" aria-label="Misconception {{ add $i 1 }}: {{ $m.myth }}. Press to see the fix.">
       <span class="ll-flip-inner">
         <span class="ll-flip-face ll-flip-front">
-          <span class="ll-flip-tag">✗ Common myth</span>
+          <span class="ll-flip-tag">{{ partial "icon.html" "✗" }} Common myth</span>
           <span class="ll-flip-myth">"{{ $m.myth }}"</span>
           {{ with $m.why }}<span class="ll-flip-why">Why students think it: {{ . }}</span>{{ end }}
           <span class="ll-flip-hint">Flip for the fix </span>
         </span>
         <span class="ll-flip-face ll-flip-back">
-          <span class="ll-flip-tag">✓ The fix</span>
+          <span class="ll-flip-tag">{{ partial "icon.html" "✓" }} The fix</span>
           <span class="ll-flip-myth">{{ $m.truth }}</span>
           <span class="ll-flip-hint">Flip back </span>
         </span>

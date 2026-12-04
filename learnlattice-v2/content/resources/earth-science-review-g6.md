@@ -36,15 +36,15 @@ revision: true
 
 ### The 5 Stages
 
-**🌍 Stage 1. Earth's Layers**. Identify and describe the crust, mantle, outer core, and inner core. Properties, thickness, state of matter.
+**Stage 1. Earth's Layers**. Identify and describe the crust, mantle, outer core, and inner core. Properties, thickness, state of matter.
 
-**🔥 Stage 2. The Convection Engine**. Explain how convection currents in the mantle drive plate movement. Density, heat transfer, circular flow.
+**Stage 2. The Convection Engine**. Explain how convection currents in the mantle drive plate movement. Density, heat transfer, circular flow.
 
-**🗺️ Stage 3. Plate Boundaries**. Classify divergent, convergent, and transform boundaries. Predict surface effects at each type.
+**Stage 3. Plate Boundaries**. Classify divergent, convergent, and transform boundaries. Predict surface effects at each type.
 
-**🧩 Stage 4. Continental Drift**. Use evidence to support Wegener's theory. Fossils, rock matching, coastline fit, climate evidence.
+**Stage 4. Continental Drift**. Use evidence to support Wegener's theory. Fossils, rock matching, coastline fit, climate evidence.
 
-**🔗 Stage 5. Putting It Together**. Connect interior processes to surface phenomena. Cause-effect chains from core heat to earthquakes and volcanoes.
+**Stage 5. Putting It Together**. Connect interior processes to surface phenomena. Cause-effect chains from core heat to earthquakes and volcanoes.
 
 ### Question Types
 

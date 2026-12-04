@@ -26,8 +26,8 @@
       <span class="game-subject rc-text-{{ $subjectColor }}">{{ $subjectLabel }}</span>
     </div>
     <div class="game-bar-right">
-      {{ if $gameURL }}<a href="{{ $gameURL }}" target="_blank" class="game-fullscreen-btn" title="Open in new tab">⛶ Full Screen</a>{{ end }}
-      <button class="game-info-toggle" onclick="document.getElementById('gameInfo').classList.toggle('open')" title="About this game">ℹ️</button>
+      {{ if $gameURL }}<a href="{{ $gameURL }}" target="_blank" class="game-fullscreen-btn" title="Open in new tab">{{ partial "icon.html" "⛶" }} Full Screen</a>{{ end }}
+      <button class="game-info-toggle" onclick="document.getElementById('gameInfo').classList.toggle('open')" title="About this game" aria-label="About this game">{{ partial "icon.html" "question" }}</button>
     </div>
   </div>
 
@@ -49,9 +49,9 @@
         {{ range .Params.tags }}<span class="game-meta-tag">{{ . }}</span>{{ end }}
         {{ with .Params.difficulty }}
         <span class="game-meta-tag game-meta-diff-{{ . }}">
-          {{ if eq . "approaching" }}🟢 Approaching{{ end }}
-          {{ if eq . "meeting" }}🟡 Meeting{{ end }}
-          {{ if eq . "exceeding" }}🔴 Exceeding{{ end }}
+          {{ if eq . "approaching" }}<span class="lvl-dot lvl-dot--a" aria-hidden="true"></span> Approaching{{ end }}
+          {{ if eq . "meeting" }}<span class="lvl-dot lvl-dot--m" aria-hidden="true"></span> Meeting{{ end }}
+          {{ if eq . "exceeding" }}<span class="lvl-dot lvl-dot--e" aria-hidden="true"></span> Exceeding{{ end }}
         </span>
         {{ end }}
       </div>
@@ -62,5 +62,13 @@
   </div>
 
 </div>
+
+{{/* An explainer animation under the game, set by `visual:` in front matter (e.g. c-move-the-shape) */}}
+{{ with .Params.visual }}
+<section class="game-visual">
+  <p class="game-visual-lead">Before you play, watch it happen:</p>
+  {{ partial (printf "visual/%s.html" .) (dict "id" "game-vis") }}
+</section>
+{{ end }}
 
 {{ end }}

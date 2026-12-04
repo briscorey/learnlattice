@@ -149,6 +149,6 @@ Given the transit data below, calculate the relative sizes of three exoplanets:
 
 ## Teaching Notes
 
-This investigation connects proportion, percentages, and area calculations to cutting-edge astronomy. The transit simulation with a lamp and ping-pong ball makes the method concrete and testable — students see their light sensor dip and understand exactly what Kepler and TESS detect from space.
+This investigation connects proportion, percentages, and area calculations to the way astronomers find planets today. The transit simulation with a lamp and ping-pong ball makes the method concrete and testable — students see their light sensor dip and understand exactly what Kepler and TESS detect from space.
 
 The key pedagogical insight: we are teaching indirect evidence. Most of science relies on inferring things we cannot directly see. This is true for atoms, genes, black holes, and exoplanets. The habit of reasoning from evidence to conclusion is more important than any specific fact about TRAPPIST-1.

@@ -14,7 +14,7 @@
 <section class="concept-hero concept-hero--{{ with $meta }}{{ .color }}{{ else }}teal{{ end }}">
   <div class="concept-hero-inner">
     <a href="/key-concepts/" class="concept-back">← All Key Concepts</a>
-    <span class="concept-hero-icon">{{ with $meta }}{{ .icon }}{{ else }}📎{{ end }}</span>
+    <span class="concept-hero-icon">{{ with $meta }}{{ partial "icon.html" .icon }}{{ else }}📎{{ end }}</span>
     <div class="concept-hero-kicker">MYP Key Concept</div>
     <h1>{{ $concept }}</h1>
   </div>
@@ -67,7 +67,7 @@
           {{ if ne .Page.Title $concept }}
           {{ $rmeta := index $data .Page.Title }}
           <a href="{{ .Page.Permalink }}" class="concept-related-link">
-            <span>{{ with $rmeta }}{{ .icon }}{{ end }}</span>
+            <span>{{ with $rmeta }}{{ partial "icon.html" .icon }}{{ end }}</span>
             <strong>{{ .Page.Title }}</strong>
             <span class="concept-related-count">{{ .Count }}</span>
           </a>

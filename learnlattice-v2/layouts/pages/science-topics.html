@@ -39,12 +39,12 @@
     <nav class="topicmap-nav" aria-label="Jump to subject">
       {{ range $subjects }}
       <a href="#{{ .name | urlize }}" class="topicmap-pill rc-{{ .color }}">
-        <span>{{ .icon }}</span>
+        <span>{{ partial "icon.html" .icon }}</span>
         {{ .name }}
       </a>
       {{ end }}
       <a href="#inquiry-routes" class="topicmap-pill rc-teal">
-        <span>🔗</span>
+        <span>{{ partial "icon.html" "🔗" }}</span>
         Cross-topic
       </a>
     </nav>
@@ -63,7 +63,7 @@
       <img src="/img/subjects/{{ .svg }}.svg" alt="" loading="lazy" aria-hidden="true">
     </div>
     <div class="topicmap-section-info">
-      <h2>{{ .icon }} {{ $subj }}</h2>
+      <h2>{{ partial "icon.html" .icon }} {{ $subj }}</h2>
       <p>{{ .desc }}</p>
       <div class="topicmap-section-meta">
         <span>{{ $count }} resources</span>
@@ -94,10 +94,10 @@
 <section class="topicmap-section" id="inquiry-routes">
   <div class="topicmap-section-header">
     <div class="topicmap-section-visual rc-teal">
-      <div style="font-size:2.5rem;display:flex;align-items:center;justify-content:center;height:100%">🔗</div>
+      <div style="font-size:2.5rem;display:flex;align-items:center;justify-content:center;height:100%">{{ partial "icon.html" "🔗" }}</div>
     </div>
     <div class="topicmap-section-info">
-      <h2>🔗 Cross-topic Inquiry Routes</h2>
+      <h2>{{ partial "icon.html" "🔗" }} Cross-topic Inquiry Routes</h2>
       <p>Investigations that cut across subjects. Connecting mathematics to science, ecology to statistics, physics to measurement.</p>
     </div>
   </div>
@@ -113,21 +113,21 @@
 
   <div class="topicmap-links">
     <a href="/concept-map/" class="topicmap-link-card">
-      <span class="topicmap-link-icon">🗺️</span>
+      <span class="topicmap-link-icon">{{ partial "icon.html" "🗺️" }}</span>
       <div>
         <strong>Concept Map</strong>
         <span>See how every investigation connects</span>
       </div>
     </a>
     <a href="/tags/criterion-b/" class="topicmap-link-card">
-      <span class="topicmap-link-icon">🔍</span>
+      <span class="topicmap-link-icon">{{ partial "icon.html" "🔍" }}</span>
       <div>
         <strong>Criterion B Investigations</strong>
         <span>All resources targeting MYP investigating</span>
       </div>
     </a>
     <a href="/subjects/science/" class="topicmap-link-card">
-      <span class="topicmap-link-icon">🔬</span>
+      <span class="topicmap-link-icon">{{ partial "icon.html" "🔬" }}</span>
       <div>
         <strong>All MYP Science</strong>
         <span>Browse the complete science library</span>

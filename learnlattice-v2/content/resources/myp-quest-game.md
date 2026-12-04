@@ -50,9 +50,9 @@ seo_description: "Free MYP maths and science platformer for Grade 6-9. 8 themes 
 - **Arrow keys** or **WASD** to move
 - **Up / W / Space** to jump (double jump available)
 - Touch controls on mobile
-- Collect ⭐ stars for points
-- Answer 🔒 gate questions to progress
-- Avoid hazards and reach the 🚪 exit portal
+- Collect stars for points
+- Answer gate questions to progress
+- Avoid hazards and reach the exit portal
 
 ### Themes. Each Plays Differently
 
@@ -64,7 +64,7 @@ Each theme has its own mechanics, hazards, collectibles, and question bank (12+ 
 - **Eco Realm**. food chain collectibles (producer → primary → secondary consumer)
 - **Chance Canyon**. vanishing platforms with probability labels (P=70% stays solid)
 - **Reaction Zone**. acid hazards and catalyst collectibles; exothermic bursts
-- **Energy Peaks**. energy meter limits your jumps; collect ⚡ tokens to refuel
+- **Energy Peaks**. energy meter limits your jumps; collect tokens to refuel
 - **Cosmic Voyage**. orbiting platforms; time your jumps with their rotation
 
 ### Difficulty Progression

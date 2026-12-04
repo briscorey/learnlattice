@@ -147,7 +147,7 @@ summaryLength = 30
       title = "Equation Quest"
       icon = "⚡"
       url = "/resources/equation-quest-game/"
-      description = "5-stage algebra journey from basics to word problems."
+      description = "Five stages, from naming the parts of an equation to word problems."
     [[params.nav_dropdowns.items]]
       title = "Probability Lab"
       icon = "🎲"

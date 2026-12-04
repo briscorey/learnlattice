@@ -5,7 +5,7 @@
 <section class="stu-hero">
   <div class="stu-hero-inner">
     <h1>Practise</h1>
-    <p>Step-by-step worked examples. Click to reveal one line at a time. Go at your own pace — no timer, no score.</p>
+    <p>Step-by-step worked examples. Click to reveal one line at a time. Go at your own pace: no timer, no score.</p>
     <a href="/students/" class="stu-back">← Back to Student Home</a>
   </div>
 </section>
@@ -15,8 +15,8 @@
   <div class="prac-filter-inner">
     <div class="prac-filter-row">
       <button class="prac-filter-btn prac-filter-active" data-filter="all">All ({{ len $worked }})</button>
-      <button class="prac-filter-btn" data-filter="math">🔢 Maths</button>
-      <button class="prac-filter-btn" data-filter="science">🔬 Science</button>
+      <button class="prac-filter-btn" data-filter="math">{{ partial "icon.html" "🔢" }} Maths</button>
+      <button class="prac-filter-btn" data-filter="science">{{ partial "icon.html" "🔬" }} Science</button>
     </div>
   </div>
 </section>
@@ -51,7 +51,7 @@
     {{ end }}
   </div>
   <div class="prac-empty" id="practiseEmpty" style="display:none">
-    No worked examples in this category yet — more coming soon!
+    No worked examples in this category yet: more coming soon!
   </div>
 </section>
 

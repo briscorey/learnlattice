@@ -2,8 +2,8 @@
 title: "Equation Quest"
 layout: "game"
 date: 2025-09-04
-description: "A 5-stage journey from naming parts of an equation to solving real-world word problems. Scaffolded hints on every wrong answer. Streak bonuses reward consistent accuracy."
-hook: "A 5-stage journey from naming parts of an equation to solving real-world word problems"
+description: "Five stages, from naming the parts of an equation to solving real word problems. Scaffolded hints on every wrong answer. Streak bonuses reward consistent accuracy."
+hook: "Five stages, from naming the parts of an equation to solving real word problems"
 subjects:
   - "Mathematics"
 math_topic: Algebra
@@ -24,7 +24,7 @@ tags:
   - "Variables"
 game_url: "/games/equation-quest.html?embed=1"
 seo_title: "Equation Quest | Free MYP Maths Game | Grade 6-8"
-seo_description: "A 5-stage journey from naming parts of an equation to solving real-world word problems. Scaffolded hints on every wrong answer."
+seo_description: "Five stages, from naming the parts of an equation to solving real word problems. Scaffolded hints on every wrong answer."
 ---
 A scaffolded equation-solving game with 5 stages of increasing cognitive demand:
 
