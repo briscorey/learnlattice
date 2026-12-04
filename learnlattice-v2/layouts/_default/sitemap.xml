@@ -16,8 +16,16 @@
     {{- if not $dominated }}
   <url>
     <loc>{{ .Permalink }}</loc>
-    {{- if not .Lastmod.IsZero }}
-    <lastmod>{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}</lastmod>
+    {{- /* Lastmod: a list page takes the newest PUBLISHED page under it (scheduled
+         posts are excluded), and no date in the future is ever emitted. */ -}}
+    {{- $lm := .Lastmod -}}
+    {{- if .IsNode -}}
+      {{- range first 1 (sort .RegularPagesRecursive "Lastmod" "desc") -}}
+        {{- if or $lm.IsZero (.Lastmod.After $lm) (now.Before $lm) }}{{ $lm = .Lastmod }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if and (not $lm.IsZero) (not (now.Before $lm)) }}
+    <lastmod>{{ $lm.Format "2006-01-02T15:04:05-07:00" }}</lastmod>
     {{- end }}
     {{- if eq .Section "resources" }}
     <changefreq>monthly</changefreq>

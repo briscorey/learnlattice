@@ -1,5 +1,6 @@
 ---
 title: "Patterns"
+seo_title: "Patterns: MYP Maths and Science Concept Lessons | LearnLattice"
 description: "Free MYP resources exploring the key concept of Patterns. Regularities that can be observed, described, and generalised. In mathematics, patterns are the foundation of algebra an"
 ---
 
