@@ -50,10 +50,10 @@
       if (!running) draw(s);
     }
     temp.addEventListener('input', update);
-    play.addEventListener('click', function () { running = !running; play.textContent = running ? '⏸ Pause' : '▶ Play'; play.setAttribute('aria-pressed', !running); });
+    play.addEventListener('click', function () { running = !running; play.textContent = running ? 'Pause' : 'Play'; play.setAttribute('aria-pressed', !running); });
     if (step) step.addEventListener('click', function () { for (var k = 0; k < 12; k++) tick(); });
     if (dye) dye.addEventListener('click', function () { ps.forEach(function (p, i) { p.dye = i < 8; }); ps.slice(0, 8).forEach(function (p) { p.x = R * 3; p.y = H - R * 3; }); update(); status.textContent += ' Watch the coloured particles: they spread out by themselves (diffusion), faster when hotter.'; });
-    play.textContent = running ? '⏸ Pause' : '▶ Play';
+    play.textContent = running ? 'Pause' : 'Play';
     update(); draw(state()); requestAnimationFrame(loop);
   };
 })();

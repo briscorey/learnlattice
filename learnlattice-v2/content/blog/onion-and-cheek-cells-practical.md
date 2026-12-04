@@ -25,11 +25,11 @@ Here's how I set it up so most students see something clear in the first lesson.
 
 {{< figure-box title="Problem → fix" kind="Troubleshooting" color="#16a34a" >}}
 <ul class="ll-mini-grid">
-<li style="--mc:#e11d48"><span class="em">🧅</span><b>Too thick</b>They cut a chunk of onion instead of peeling the skin.<small>Fix: peel the thin, see-through layer from the inside of a scale with tweezers.</small></li>
-<li style="--mc:#0ea5e9"><span class="em">🫧</span><b>Bubbles everywhere</b>Coverslip dropped flat.<small>Fix: touch one edge to the drop, then lower it slowly at about 45°.</small></li>
-<li style="--mc:#d97706"><span class="em">🔍</span><b>Started on high power</b>Nothing to find, lens crashes into the slide.<small>Fix: always start on the lowest-power objective.</small></li>
-<li style="--mc:#7c3aed"><span class="em">🌀</span><b>Lost focus</b>They keep turning the coarse knob on high power.<small>Fix: coarse focus on low power only, fine focus after that.</small></li>
-<li style="--mc:#64748b"><span class="em">💧</span><b>Too much stain</b>Everything's a dark brown blur.<small>Fix: one small drop, and blot the excess with paper towel.</small></li>
+<li style="--mc:#e11d48"><b>Too thick</b>They cut a chunk of onion instead of peeling the skin.<small>Fix: peel the thin, see-through layer from the inside of a scale with tweezers.</small></li>
+<li style="--mc:#0ea5e9"><b>Bubbles everywhere</b>Coverslip dropped flat.<small>Fix: touch one edge to the drop, then lower it slowly at about 45°.</small></li>
+<li style="--mc:#d97706"><b>Started on high power</b>Nothing to find, lens crashes into the slide.<small>Fix: always start on the lowest-power objective.</small></li>
+<li style="--mc:#7c3aed"><b>Lost focus</b>They keep turning the coarse knob on high power.<small>Fix: coarse focus on low power only, fine focus after that.</small></li>
+<li style="--mc:#64748b"><b>Too much stain</b>Everything's a dark brown blur.<small>Fix: one small drop, and blot the excess with paper towel.</small></li>
 </ul>
 {{< /figure-box >}}
 

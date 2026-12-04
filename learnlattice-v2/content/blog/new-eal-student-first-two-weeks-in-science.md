@@ -26,13 +26,13 @@ The temptation is to panic and try to catch them up on everything. Don't. Two we
   <g font-weight="700" text-anchor="middle">
     <rect x="8" y="14" width="236" height="182" rx="20" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
     <text x="126" y="50" font-size="16" fill="#334155">Before they arrive</text>
-    <g font-size="13" font-weight="500" fill="#334155"><text x="126" y="84">🖼️ Visual word bank</text><text x="126" y="110">🤝 Choose a buddy</text><text x="126" y="136">💺 Seat near the board</text><text x="126" y="162">📝 Their name, said right</text></g>
+    <g font-size="13" font-weight="500" fill="#334155"><text x="126" y="84">Visual word bank</text><text x="126" y="110">Choose a buddy</text><text x="126" y="136">Seat near the board</text><text x="126" y="162">Their name, said right</text></g>
     <rect x="262" y="14" width="236" height="182" rx="20" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
     <text x="380" y="50" font-size="16" fill="#075985">Week 1: belong</text>
-    <g font-size="13" font-weight="500" fill="#075985"><text x="380" y="84">🔁 Learn the routines</text><text x="380" y="110">🧪 Practical jobs</text><text x="380" y="136">✅ Copy and label diagrams</text><text x="380" y="162">😊 One success a lesson</text></g>
+    <g font-size="13" font-weight="500" fill="#075985"><text x="380" y="84">Learn the routines</text><text x="380" y="110">Practical jobs</text><text x="380" y="136">Copy and label diagrams</text><text x="380" y="162">One success a lesson</text></g>
     <rect x="516" y="14" width="236" height="182" rx="20" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
     <text x="634" y="50" font-size="16" fill="#166534">Week 2: first science</text>
-    <g font-size="13" font-weight="500" fill="#166534"><text x="634" y="84">🔤 Five key words</text><text x="634" y="110">🗣️ Home language allowed</text><text x="634" y="136">🖍️ Draw to explain</text><text x="634" y="162">📈 A tiny check-in</text></g>
+    <g font-size="13" font-weight="500" fill="#166534"><text x="634" y="84">Five key words</text><text x="634" y="110">Home language allowed</text><text x="634" y="136">Draw to explain</text><text x="634" y="162">A tiny check-in</text></g>
   </g>
   <polygon points="248,98 258,105 248,112" fill="#64748b"/><polygon points="502,98 512,105 502,112" fill="#0284c7"/>
 </svg>

@@ -43,7 +43,7 @@ Every calculation is a walk on a number line. Three questions:
   </g>
   <circle cx="465" cy="140" r="11" fill="#0d9488"/>
   <text x="465" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#0d9488">start</text>
-  <text x="465" y="108" text-anchor="middle" font-size="26">🧍</text>
+  
   <text x="430" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3aed">faces left (subtract)</text>
   <path d="M470 88 q80 -55 160 0" fill="none" stroke="#e11d48" stroke-width="4" stroke-dasharray="7 5"/>
   <polygon points="628,80 640,92 624,94" fill="#e11d48"/>

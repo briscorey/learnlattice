@@ -74,13 +74,13 @@
       dots.querySelectorAll('i').forEach(function (d, k) { d.classList.toggle('is-on', k <= i); });
       prev.disabled = i === 0; next.disabled = i === cur.steps.length - 1;
     }
-    function stopPlay() { if (timer) clearInterval(timer); timer = null; if (play) { play.textContent = '▶ Play'; play.setAttribute('aria-pressed', 'false'); } }
+    function stopPlay() { if (timer) clearInterval(timer); timer = null; if (play) { play.textContent = 'Play'; play.setAttribute('aria-pressed', 'false'); } }
     prev.addEventListener('click', function () { stopPlay(); if (i > 0) { i--; show(); } });
     next.addEventListener('click', function () { stopPlay(); if (i < cur.steps.length - 1) { i++; show(); } });
     if (play) play.addEventListener('click', function () {
       if (timer) return stopPlay();
       if (i === cur.steps.length - 1) i = -1;
-      play.textContent = '⏸ Pause'; play.setAttribute('aria-pressed', 'true');
+      play.textContent = 'Pause'; play.setAttribute('aria-pressed', 'true');
       var adv = function () { if (i < cur.steps.length - 1) { i++; show(); } else stopPlay(); };
       adv(); timer = setInterval(adv, 3200);
     });

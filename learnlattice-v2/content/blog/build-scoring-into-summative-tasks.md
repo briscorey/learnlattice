@@ -59,8 +59,8 @@ The final page has a small table: a range of section totals next to each achieve
 
 {{< figure-box title="It's a guide, not a conversion" kind="Important" color="#e11d48" >}}
 <div class="ll-twocol">
-<div class="bad"><h4>❌ What it isn't</h4><p>An automatic percentage-to-level rule. MYP levels aren't percentages, and a student can score a lot of marks on lower-level questions without meeting the top descriptor.</p></div>
-<div class="good"><h4>✅ What it is</h4><p>A starting point. The totals point me to a band, then I read the work against the descriptor and decide the best fit. Usually the guide is right. When it isn't, the descriptor wins.</p></div>
+<div class="bad"><h4>What it isn't</h4><p>An automatic percentage-to-level rule. MYP levels aren't percentages, and a student can score a lot of marks on lower-level questions without meeting the top descriptor.</p></div>
+<div class="good"><h4>What it is</h4><p>A starting point. The totals point me to a band, then I read the work against the descriptor and decide the best fit. Usually the guide is right. When it isn't, the descriptor wins.</p></div>
 </div>
 {{< /figure-box >}}
 

@@ -4,7 +4,7 @@
 <figure class="ll-fig ll-fig--assess ll-reveal" data-ll="meter" aria-labelledby="cm-{{ .id }}">
   <script type="application/json">{{ $sel | jsonify | safeJS }}</script>
   <div class="ll-fig-head"><span class="ll-fig-kind">Command meter</span><h3 class="ll-fig-title" id="cm-{{ .id }}">How much thinking does each command term demand?</h3></div>
-  <p class="ll-prompt"><span>🎚</span><span><b>Tap a term.</b> The further right, the deeper the answer must go: from <em>state</em> (a fact) to <em>justify</em> and <em>evaluate</em> (reasons and judgements).</span></p>
+  <p class="ll-prompt"><span></span><span><b>Tap a term.</b> The further right, the deeper the answer must go: from <em>state</em> (a fact) to <em>justify</em> and <em>evaluate</em> (reasons and judgements).</span></p>
   <div class="ll-meter-scale" style="--n:{{ len $sel }}">{{ range $i, $t := $sel }}<button type="button" class="ll-meter-step" style="--i:{{ $t.level }}" aria-pressed="false">{{ $t.term }}</button>{{ end }}</div>
   <div class="ll-meter-out">
     <svg class="ll-meter-gauge" viewBox="0 0 140 84" aria-hidden="true"><path d="M10 70a60 60 0 0 1 120 0" fill="none" stroke="var(--ll-fig-line)" stroke-width="14" stroke-linecap="round"/><path d="M10 70a60 60 0 0 1 120 0" fill="none" stroke="var(--c)" stroke-width="14" stroke-linecap="round" stroke-dasharray="4 6"/><g data-needle transform="rotate(0 70 70)" style="transition:transform 300ms var(--ease-out)"><line x1="70" y1="70" x2="70" y2="18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></g><circle cx="70" cy="70" r="7" fill="currentColor"/></svg>

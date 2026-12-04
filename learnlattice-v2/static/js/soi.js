@@ -160,7 +160,7 @@
       if (proper.length) out.push(['warn', 'Contains names (' + proper.slice(0, 3).join(', ') + '). Named people, places or brands can lock a statement to one case.']);
       if (/\?\s*$/.test(t)) out.push(['info', 'Written as a question. The enhanced MYP allows this; a traditional unit planner expects a statement.']);
 
-      list.innerHTML = out.map(function (o) { var ic = { ok: '✅', warn: '🟡', bad: '❌', info: 'ℹ️' }[o[0]]; return '<li class="' + o[0] + '">' + ic + ' ' + esc(o[1]) + '</li>'; }).join('');
+      list.innerHTML = out.map(function (o) { var ic = { ok: '', warn: '', bad: '', info: 'ℹ️' }[o[0]]; return '<li class="' + o[0] + '">' + ic + ' ' + esc(o[1]) + '</li>'; }).join('');
     }
     var self = $$('.self').filter(function (c) { return c.checked; }).length;
     var total = pts + self;

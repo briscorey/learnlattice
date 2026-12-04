@@ -40,10 +40,10 @@
 {{ if $isMathOverview }}
 {{ $mathBranches := slice
   (dict "title" "Algebra" "slug" "algebra" "icon" "𝑥" "desc" "Patterns, equations, functions")
-  (dict "title" "Statistics & Probability" "slug" "statistics" "icon" "🎲" "desc" "Data, chance, inference")
-  (dict "title" "Geometry" "slug" "geometry" "icon" "📐" "desc" "Shape, angle, measurement")
+  (dict "title" "Statistics & Probability" "slug" "statistics" "icon" "" "desc" "Data, chance, inference")
+  (dict "title" "Geometry" "slug" "geometry" "icon" "" "desc" "Shape, angle, measurement")
   (dict "title" "Fractions & Ratios" "slug" "fractions" "icon" "½" "desc" "Parts, wholes, proportions")
-  (dict "title" "Number Sense" "slug" "number-sense" "icon" "🔢" "desc" "Place value, estimation, systems")
+  (dict "title" "Number Sense" "slug" "number-sense" "icon" "" "desc" "Place value, estimation, systems")
 }}
 {{ $allMath := where (where .Site.RegularPages "Section" "resources") "Params.subjects" "intersect" (slice "Mathematics") }}
 <div class="subj-hero" data-color="{{ $color }}">
@@ -77,12 +77,12 @@
 
 {{ else if $isScienceOverview }}
 {{ $scienceBranches := slice
-  (dict "title" "Biology" "slug" "biology" "icon" "🧬" "desc" "Cells, systems, adaptation, inheritance")
-  (dict "title" "Chemistry" "slug" "chemistry" "icon" "⚗️" "desc" "Reactions, particles, acids, materials")
-  (dict "title" "Physics" "slug" "physics" "icon" "⚡" "desc" "Forces, energy, waves, circuits")
-  (dict "title" "Ecology" "slug" "ecology" "icon" "🌿" "desc" "Ecosystems, food webs, biodiversity")
-  (dict "title" "Earth Science" "slug" "earth-science" "icon" "🌍" "desc" "Rocks, tectonics, earthquakes, volcanoes")
-  (dict "title" "Space Science" "slug" "space-science" "icon" "🪐" "desc" "Orbits, stars, planets, exploration")
+  (dict "title" "Biology" "slug" "biology" "icon" "" "desc" "Cells, systems, adaptation, inheritance")
+  (dict "title" "Chemistry" "slug" "chemistry" "icon" "" "desc" "Reactions, particles, acids, materials")
+  (dict "title" "Physics" "slug" "physics" "icon" "" "desc" "Forces, energy, waves, circuits")
+  (dict "title" "Ecology" "slug" "ecology" "icon" "" "desc" "Ecosystems, food webs, biodiversity")
+  (dict "title" "Earth Science" "slug" "earth-science" "icon" "" "desc" "Rocks, tectonics, earthquakes, volcanoes")
+  (dict "title" "Space Science" "slug" "space-science" "icon" "" "desc" "Orbits, stars, planets, exploration")
 }}
 {{ $allScience := where (where .Site.RegularPages "Section" "resources") "Params.subjects" "intersect" (slice "Biology" "Chemistry" "Physics" "Ecology" "Earth Science" "Space Science" "Science") }}
 <div class="subj-hero" data-color="{{ $color }}">
@@ -178,7 +178,7 @@
 {{ if $matchedSlug }}
 <section class="subj-interactive-banner">
   <a href="/students/help/#{{ $matchedSlug }}" class="sib-link">
-    <span class="sib-icon">🔍</span>
+    <span class="sib-icon"></span>
     <div class="sib-text">
       <strong>Before you start</strong>. Make sure you understand <em>{{ $matchedTitle }}</em>
     </div>
@@ -195,12 +195,12 @@
     <a class="subj-card" href="{{ .RelPermalink }}" data-grades="{{ $grades }}" data-type="{{ $rType | urlize }}">
       <div class="subj-card-top">
         <span class="subj-card-type">
-          {{ if eq $rType "Investigation Pack" }}🔍{{ else if eq $rType "Interactive Game" }}🎮{{ else if eq $rType "Lab Activity" }}🧪{{ else if eq $rType "Visual Explainer" }}💡{{ else if eq $rType "Worked Example" }}✏️{{ else }}📄{{ end }}
+          {{ if eq $rType "Investigation Pack" }}{{ else if eq $rType "Interactive Game" }}{{ else if eq $rType "Lab Activity" }}{{ else if eq $rType "Visual Explainer" }}{{ else if eq $rType "Worked Example" }}{{ else }}{{ end }}
           {{ $rType }}
         </span>
         {{ with .Params.difficulty }}
         <span class="subj-card-diff subj-card-diff--{{ . }}">
-          {{ if eq . "approaching" }}🟢{{ else if eq . "meeting" }}🟡{{ else }}🔴{{ end }}
+          {{ if eq . "approaching" }}{{ else if eq . "meeting" }}{{ else }}{{ end }}
         </span>
         {{ end }}
       </div>
@@ -208,7 +208,7 @@
       {{ with .Params.hook }}<p class="subj-card-hook">{{ . }}</p>{{ else }}<p class="subj-card-desc">{{ .Description | truncate 100 }}</p>{{ end }}
       <div class="subj-card-footer">
         {{ range first 2 .Params.year_levels }}<span class="subj-card-grade">{{ . }}</span>{{ end }}
-        {{ if .Params.warmup }}<span class="subj-card-badge" title="Full teaching layer">🧭</span>{{ end }}
+        {{ if .Params.warmup }}<span class="subj-card-badge" title="Full teaching layer"></span>{{ end }}
       </div>
     </a>
     {{ end }}

@@ -20,8 +20,8 @@
 
 {{/* ── ASSESSMENT BUILDER. featured ── */}}
 <section style="max-width:1200px;margin:24px auto 0;padding:0 48px">
-  <a href="/assessment/builder/" style="display:flex;align-items:center;gap:20px;padding:20px 24px;background:linear-gradient(135deg,rgba(13,148,136,.06),rgba(124,58,237,.04));border:2px solid var(--teal);border-radius:16px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s">
-    <span style="font-size:2.2rem">🏗️</span>
+  <a href="/assessment/builder/" style="display:flex;align-items:center;gap:20px;padding:20px 24px;background:color-mix(in srgb,var(--teal) 6%,var(--surface-card));border:2px solid var(--teal);border-radius:16px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s">
+    <span style="font-size:2.2rem"></span>
     <div style="flex:1">
       <strong style="display:block;font-size:1.05rem;color:var(--ink);margin-bottom:2px">Assessment Builder</strong>
       <span style="font-size:.82rem;color:var(--ink-muted);line-height:1.4">Build criterion-aligned tasks in minutes. Get a task prompt, task-specific rubric, printable student sheet, and marking guide. All in one workflow.</span>
@@ -66,7 +66,7 @@
     </a>
 
     <a href="/assessment/comments/" class="assess-card assess-card-wide" style="--ac: #0D9488">
-      <div class="assess-card-badge" style="background: #0D9488">💬</div>
+      <div class="assess-card-badge" style="background: #0D9488"></div>
       <h2>Report Comment Bank</h2>
       <h3>Search · Filter · Copy · Paste</h3>
       <p>Criterion-referenced report comments for every subject, criterion, and achievement level. Select, personalise, paste into ManageBac or Toddle.</p>
@@ -112,19 +112,19 @@
 {{ partial "newsletter.html" . }}
 
 <section class="ll-hub-body">
-  <h2 id="ladders">🪜 Level ladders: what changes from band to band</h2>
+  <h2 id="ladders">Level ladders: what changes from band to band</h2>
   <p>Open a criterion to see the student-friendly descriptor for each band and exactly what it takes to climb to the next one.</p>
   {{ range $subj := slice "math" "science" }}
-  <h3>{{ cond (eq $subj "math") "📐 Mathematics" "🔬 Sciences" }}</h3>
+  <h3>{{ cond (eq $subj "math") "Mathematics" "Sciences" }}</h3>
   {{ range slice "A" "B" "C" "D" }}
   <details class="ll-callout" style="--c:var(--crit-{{ lower . }});border-left-color:var(--crit-{{ lower . }})"><summary><span class="ll-crit ll-crit--{{ lower . }}">Criterion {{ . }}</span> {{ (index (where (index site.Data.criteria $subj) "criterion" .) 0).name }}</summary>{{ partial "visual/level-ladder.html" (dict "subject" $subj "criterion" .) }}</details>
   {{ end }}{{ end }}
-  <h2 id="exemplars-interactive">🧐 See the difference between bands</h2>
+  <h2 id="exemplars-interactive">See the difference between bands</h2>
   {{ partial "visual/exemplar.html" "math-b-dots" }}
   {{ partial "visual/exemplar.html" "science-b-hypothesis" }}
-  <h2 id="command-terms">🎚 Command terms, measured</h2>
+  <h2 id="command-terms">Command terms, measured</h2>
   {{ partial "visual/c-command-meter.html" (dict "id" "hub") }}
-  <div class="ll-callout">🌊 <b>Enhanced MYP:</b> reports describe three new criteria for Sciences and Maths from September 2028. See the <a href="/enhanced-myp/#crosswalk">criteria crosswalk</a>.</div>
+  <div class="ll-callout"><b>Enhanced MYP:</b> reports describe three new criteria for Sciences and Maths from September 2028. See the <a href="/enhanced-myp/#crosswalk">criteria crosswalk</a>.</div>
 </section>
 
 {{ with .Content }}

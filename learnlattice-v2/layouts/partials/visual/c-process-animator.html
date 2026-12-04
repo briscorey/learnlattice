@@ -5,6 +5,6 @@
   <div class="ll-proc-tabs"></div>
   <div class="ll-proc-stage" data-stage></div>
   <p class="ll-proc-caption" data-caption aria-live="polite"></p>
-  <div class="ll-controls"><button type="button" class="ll-btn" data-prev>◀ Back</button><button type="button" class="ll-btn ll-btn--solid" data-next>Next ▶</button><button type="button" class="ll-btn" data-play aria-pressed="false">▶ Play</button><span class="ll-proc-dots" aria-hidden="true"></span></div>
+  <div class="ll-controls"><button type="button" class="ll-btn" data-prev>◀ Back</button><button type="button" class="ll-btn ll-btn--solid" data-next>Next</button><button type="button" class="ll-btn" data-play aria-pressed="false">Play</button><span class="ll-proc-dots" aria-hidden="true"></span></div>
   <details class="ll-alt"><summary>Text version</summary><ul>{{ range split $p "," }}<li>{{ index $sum . }}</li>{{ end }}</ul></details>
 </figure>

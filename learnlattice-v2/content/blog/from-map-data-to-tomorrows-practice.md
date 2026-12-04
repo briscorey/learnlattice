@@ -26,10 +26,10 @@ This year I tried something different with my Grade 7 maths classes. It wasn't c
 {{< figure-box title="One test, four steps" kind="Routine" color="#0ea5e9" >}}
 <svg viewBox="0 0 760 170" role="img" aria-label="Four steps: find the lowest area, group, build a short set, check back">
   <g text-anchor="middle" font-weight="700">
-    <rect x="8" y="20" width="170" height="130" rx="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/><text x="93" y="62" font-size="30">🔎</text><text x="93" y="98" font-size="15" fill="#075985">1. Find the</text><text x="93" y="118" font-size="15" fill="#075985">lowest area</text>
-    <rect x="200" y="20" width="170" height="130" rx="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/><text x="285" y="62" font-size="30">👥</text><text x="285" y="98" font-size="15" fill="#5b21b6">2. Group</text><text x="285" y="118" font-size="15" fill="#5b21b6">by need</text>
-    <rect x="392" y="20" width="170" height="130" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/><text x="477" y="62" font-size="30">🧩</text><text x="477" y="98" font-size="15" fill="#92400e">3. Build a</text><text x="477" y="118" font-size="15" fill="#92400e">short set</text>
-    <rect x="584" y="20" width="170" height="130" rx="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/><text x="669" y="62" font-size="30">📈</text><text x="669" y="98" font-size="15" fill="#166534">4. Check</text><text x="669" y="118" font-size="15" fill="#166534">back</text>
+    <rect x="8" y="20" width="170" height="130" rx="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/><text x="93" y="98" font-size="15" fill="#075985">1. Find the</text><text x="93" y="118" font-size="15" fill="#075985">lowest area</text>
+    <rect x="200" y="20" width="170" height="130" rx="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/><text x="285" y="98" font-size="15" fill="#5b21b6">2. Group</text><text x="285" y="118" font-size="15" fill="#5b21b6">by need</text>
+    <rect x="392" y="20" width="170" height="130" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/><text x="477" y="98" font-size="15" fill="#92400e">3. Build a</text><text x="477" y="118" font-size="15" fill="#92400e">short set</text>
+    <rect x="584" y="20" width="170" height="130" rx="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/><text x="669" y="98" font-size="15" fill="#166534">4. Check</text><text x="669" y="118" font-size="15" fill="#166534">back</text>
   </g>
   <g fill="#94a3b8"><polygon points="182,77 194,85 182,93"/><polygon points="374,77 386,85 374,93"/><polygon points="566,77 578,85 566,93"/></g>
 </svg>
@@ -63,8 +63,8 @@ A quick ten-question check on the same goal area. Not to give a grade, but to de
 
 {{< figure-box title="Data guardrails" kind="Important" color="#e11d48" >}}
 <div class="ll-twocol">
-<div class="bad"><h4>❌ Don't</h4><p>Share scores in front of the class. Call groups "low" or "high". Treat one test as the truth about a student. Forget that a student who sat the test in their second language may know more maths than the score shows.</p></div>
-<div class="good"><h4>✅ Do</h4><p>Name groups after the skill ("graph readers", "fraction fixers"). Move students between groups often. Combine MAP with what you see in class. Tell students what they're working on and why.</p></div>
+<div class="bad"><h4>Don't</h4><p>Share scores in front of the class. Call groups "low" or "high". Treat one test as the truth about a student. Forget that a student who sat the test in their second language may know more maths than the score shows.</p></div>
+<div class="good"><h4>Do</h4><p>Name groups after the skill ("graph readers", "fraction fixers"). Move students between groups often. Combine MAP with what you see in class. Tell students what they're working on and why.</p></div>
 </div>
 {{< /figure-box >}}
 

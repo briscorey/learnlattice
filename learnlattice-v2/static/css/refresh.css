@@ -13,7 +13,7 @@
   --ll-sun:    #d97706;
   --ll-lime:   #16a34a;
   --ll-indigo: #4f46e5;
-  --ll-rainbow: linear-gradient(90deg, var(--ll-teal), var(--ll-sky), var(--ll-violet), var(--ll-pink), var(--ll-sun));
+  --ll-rainbow: var(--ll-teal); /* phase 1: no more rainbow gradients */
 }
 html.dark {
   --ll-teal:   #2dd4bf;

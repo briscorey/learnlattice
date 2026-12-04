@@ -1,7 +1,7 @@
 {{- /* Misconception flip cards built from front-matter `misconceptions` (myth / why / truth). */ -}}
 {{- with .Params.misconceptions -}}
 <section class="ll-myths" aria-labelledby="myths-h">
-  <h2 id="myths-h">🔄 Myth busters</h2>
+  <h2 id="myths-h">Myth busters</h2>
   <p>Tap a card to flip it. Use them as a starter: students vote "true or false?" before you flip.</p>
   <div class="ll-myth-grid">
     {{- range $i, $m := . }}
@@ -11,12 +11,12 @@
           <span class="ll-flip-tag">✗ Common myth</span>
           <span class="ll-flip-myth">"{{ $m.myth }}"</span>
           {{ with $m.why }}<span class="ll-flip-why">Why students think it: {{ . }}</span>{{ end }}
-          <span class="ll-flip-hint">Flip for the fix ↻</span>
+          <span class="ll-flip-hint">Flip for the fix </span>
         </span>
         <span class="ll-flip-face ll-flip-back">
           <span class="ll-flip-tag">✓ The fix</span>
           <span class="ll-flip-myth">{{ $m.truth }}</span>
-          <span class="ll-flip-hint">Flip back ↻</span>
+          <span class="ll-flip-hint">Flip back </span>
         </span>
       </span>
     </button>

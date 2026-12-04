@@ -28,7 +28,7 @@ warmup: "Look at these two images of the same location 20 years apart. List ever
 timeline: "0-5 min: Warmup — compare before/after images | 5-15 min: Introduce the case study and data sets | 15-30 min: Groups analyse biodiversity and pollution data | 30-40 min: Groups prepare their evaluation | 40-48 min: Structured debate — was the development justified?"
 teacher_moves:
   - title: "Use a real case study with real data"
-    description: "Students respond differently to real satellite images than to hypothetical scenarios. Google Earth Timelapse shows dramatic before-and-after comparisons. Choose a development near your school or in your country — the Three Gorges Dam is powerful for Nanjing context."
+    description: "Students respond differently to real satellite images than to hypothetical scenarios. Google Earth Timelapse shows dramatic before-and-after comparisons. Choose a development near your school or in your country — the Three Gorges Dam is a powerful case study for schools in China."
   - title: "Force quantification"
     description: "Students will want to say 'the environment was damaged.' Push them to quantify: species count dropped from X to Y, forest cover decreased by Z%, water quality changed from category A to category C. Numbers make the argument rigorous."
   - title: "Make both sides argue"
@@ -179,6 +179,6 @@ Strong Criterion D responses:
 
 The Three Gorges Dam is the most powerful case study for schools in China. The data is publicly available: 1,300+ villages submerged, 1.3 million people relocated, 6,000+ plant species affected — but also 22,500 MW of clean power, massive flood protection, and improved navigation. The trade-offs are genuinely complex.
 
-Alternatives if you want something smaller-scale: the Yangtze River dolphin extinction, Nanjing urban sprawl over the past 30 years (use Google Earth), or any local construction project that replaced green space.
+Alternatives if you want something smaller-scale: the Yangtze River dolphin extinction, your own city's urban sprawl over the past 30 years (use Google Earth), or any local construction project that replaced green space.
 
 The structured debate format works well: divide the class in half, one side argues FOR the development, the other AGAINST. Then swap sides. Students who have to argue the opposite position develop deeper understanding.

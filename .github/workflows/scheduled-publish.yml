@@ -26,9 +26,9 @@ jobs:
         id: check
         run: |
           today=$(date -u +%F)
-          if grep -rlE "^date: \"?${today}" content/blog/ >/dev/null 2>&1; then
+          if grep -rlE "^date: \"?${today}" learnlattice-v2/content/blog/ >/dev/null 2>&1; then
             echo "due=true" >> "$GITHUB_OUTPUT"
-            echo "Posts dated ${today}:"; grep -rlE "^date: \"?${today}" content/blog/
+            echo "Posts dated ${today}:"; grep -rlE "^date: \"?${today}" learnlattice-v2/content/blog/
           else
             echo "due=false" >> "$GITHUB_OUTPUT"; echo "Nothing to publish today."
           fi

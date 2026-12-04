@@ -7,6 +7,5 @@
       <p class="lead">{{ .Params.lead | default .Description }}</p>
       {{ with .Params.jump }}<div class="ll-hub-jump" role="navigation" aria-label="On this page">{{ range . }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}</div>{{ end }}
     </div>
-    <div class="ll-hub-art" aria-hidden="true">{{ .Params.art | default "✨" }}</div>
   </div>
 </header>

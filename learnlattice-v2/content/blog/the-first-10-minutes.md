@@ -23,7 +23,7 @@ This is not a post about differentiation theory. It is about what I actually do 
 
 ## The Three Rules
 
-After ten years in Australian public schools and three in international education, I have landed on three rules for opening a lesson with multilingual learners. They are not complicated. They are easy to forget.
+After more than a decade in Australian state schools and international education, I have landed on three rules for opening a lesson with multilingual learners. They are not complicated. They are easy to forget.
 
 **Rule 1: The problem comes before the language.**
 

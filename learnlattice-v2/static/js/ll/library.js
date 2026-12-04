@@ -18,7 +18,7 @@
       });
       count.textContent = hits.length + ' of ' + data.length + ' resources';
       grid.innerHTML = hits.slice(0, shown).map(function (r) {
-        return '<a class="ll-card ll-c-' + (COL[r.s[0]] || 'teal') + '" href="' + r.u + '"><span class="ll-card-icon">' + (r.y === 'Interactive Game' ? '🎮' : r.s[0] === 'Mathematics' ? '📐' : '🔬') + '</span><strong>' + esc(r.t) + '</strong><small>' + esc(r.d) + '</small><span class="ll-card-meta">' +
+        return '<a class="ll-card ll-c-' + (COL[r.s[0]] || 'teal') + '" href="' + r.u + '"><span class="ll-card-icon">' + '' + '</span><strong>' + esc(r.t) + '</strong><small>' + esc(r.d) + '</small><span class="ll-card-meta">' +
           r.c.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + (r.g[0] ? '<span>' + esc(r.g[0]) + '</span>' : '') + '</span></a>';
       }).join('') || '<p>No matches. Try fewer filters.</p>';
       if (more) more.hidden = hits.length <= shown;

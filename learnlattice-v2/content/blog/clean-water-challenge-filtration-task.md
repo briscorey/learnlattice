@@ -43,10 +43,10 @@ We cover mixtures, filtration, residue and filtrate, and what each filter layer 
 
 {{< figure-box title="The layers students choose from" kind="Materials" color="#16a34a" >}}
 <ul class="ll-mini-grid">
-<li style="--mc:#64748b"><span class="em">🪨</span><b>Gravel</b>Catches big bits: leaves, twigs, large grit.</li>
-<li style="--mc:#d97706"><span class="em">🏖️</span><b>Sand</b>Traps smaller particles. Fine sand traps more but flows slower.</li>
-<li style="--mc:#334155"><span class="em">⚫</span><b>Activated charcoal</b>Can reduce some colour and smell.</li>
-<li style="--mc:#0ea5e9"><span class="em">🧻</span><b>Cotton or cloth</b>A final layer to stop sand washing through.</li>
+<li style="--mc:#64748b"><b>Gravel</b>Catches big bits: leaves, twigs, large grit.</li>
+<li style="--mc:#d97706"><b>Sand</b>Traps smaller particles. Fine sand traps more but flows slower.</li>
+<li style="--mc:#334155"><b>Activated charcoal</b>Can reduce some colour and smell.</li>
+<li style="--mc:#0ea5e9"><b>Cotton or cloth</b>A final layer to stop sand washing through.</li>
 </ul>
 {{< /figure-box >}}
 

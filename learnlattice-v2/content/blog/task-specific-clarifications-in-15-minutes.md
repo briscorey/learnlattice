@@ -25,7 +25,6 @@ The fix wasn't a better template. It was realising a TSC only has one job: **hel
 
 {{< figure-box title="Descriptor → clarification in three moves" kind="Method" color="#7c3aed" >}}
 <svg viewBox="0 0 760 230" role="img" aria-label="Three steps: keep the command term, swap general words for task words, add a looks-like example">
-  <defs><linearGradient id="tsc1" x1="0" x2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
   <g font-size="15" font-weight="700" text-anchor="middle">
     <rect x="10" y="40" width="220" height="150" rx="18" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/>
     <text x="120" y="78" fill="#0f766e" font-size="34">①</text>
@@ -40,8 +39,8 @@ The fix wasn't a better template. It was realising a TSC only has one job: **hel
     <text x="640" y="112" fill="#4c1d95">Add a "looks like"</text><text x="640" y="132" fill="#4c1d95">example</text>
     <text x="640" y="162" fill="#6d28d9" font-weight="500" font-size="13">one line, not a model answer</text>
   </g>
-  <path d="M236 115 h26" stroke="url(#tsc1)" stroke-width="5"/><path d="M496 115 h26" stroke="url(#tsc1)" stroke-width="5"/>
-  <polygon points="262,107 272,115 262,123" fill="#0d9488"/><polygon points="522,107 532,115 522,123" fill="#7c3aed"/>
+  <path d="M236 115 h26" stroke="#94a3b8" stroke-width="5"/><path d="M496 115 h26" stroke="#94a3b8" stroke-width="5"/>
+  <polygon points="262,107 272,115 262,123" fill="#94a3b8"/><polygon points="522,107 532,115 522,123" fill="#94a3b8"/>
 </svg>
 {{< /figure-box >}}
 
@@ -70,8 +69,8 @@ The task: a matchstick pattern investigation.
 
 {{< figure-box title="Same band, before and after" kind="Before / After" color="#d97706" >}}
 <div class="ll-twocol">
-<div class="bad"><h4>❌ Copied from the guide</h4><p>The student describes patterns as general rules consistent with findings.</p></div>
-<div class="good"><h4>✅ Clarified for this task</h4><p>You write a rule that gives the number of matchsticks for <em>any</em> stage <em>n</em>, using words or algebra, and it works for every stage in your table. <br><small>Looks like: "sticks = 3n + 1, because each new square adds 3 sticks to the first one."</small></p></div>
+<div class="bad"><h4>Copied from the guide</h4><p>The student describes patterns as general rules consistent with findings.</p></div>
+<div class="good"><h4>Clarified for this task</h4><p>You write a rule that gives the number of matchsticks for <em>any</em> stage <em>n</em>, using words or algebra, and it works for every stage in your table. <br><small>Looks like: "sticks = 3n + 1, because each new square adds 3 sticks to the first one."</small></p></div>
 </div>
 {{< /figure-box >}}
 

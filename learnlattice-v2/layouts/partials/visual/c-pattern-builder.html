@@ -5,7 +5,7 @@
 {{- $units := dict "arms" "dots" "matchsticks" "sticks" "squares" "dots" "triangular" "dots" -}}
 <figure class="ll-fig ll-fig--investigate ll-reveal" data-ll="pattern" data-pattern="{{ $type }}" data-max="{{ $max }}" aria-labelledby="pb-{{ .id }}">
   <div class="ll-fig-head"><span class="ll-fig-kind">Pattern builder</span><span class="ll-crit ll-crit--b">Criterion B</span><h3 class="ll-fig-title" id="pb-{{ .id }}">{{ .title | default "Drag n: watch the pattern, the table and the graph grow together" }}</h3></div>
-  <p class="ll-prompt"><span>🔮</span><span><b>Predict first:</b> how many {{ index $units $type }} will stage {{ $stage }} need? Explore stages 1 to {{ $max }}, then test your prediction.</span></p>
+  <p class="ll-prompt"><span></span><span><b>Predict first:</b> how many {{ index $units $type }} will stage {{ $stage }} need? Explore stages 1 to {{ $max }}, then test your prediction.</span></p>
   <div class="ll-pb">
     <div class="ll-panel"><h4>Figure</h4><svg data-fig viewBox="0 0 300 280" role="img" aria-label="Stage figure of the pattern"></svg></div>
     <div class="ll-panel"><h4>Table</h4><table class="ll-table" data-table><thead><tr><th>n</th><th>{{ index $units $type }}</th></tr></thead><tbody></tbody></table></div>

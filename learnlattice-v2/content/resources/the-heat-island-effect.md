@@ -291,9 +291,9 @@ Design a modification to reduce its temperature by at least 3°C. Your proposal 
 
 This is the rare investigation where students generate their own primary data through genuine fieldwork, then connect local findings to global patterns. The school campus becomes a living laboratory. Students who discover that the car park is 10°C hotter than the garden don't need to be told about climate — they've measured it with their own hands.
 
-### The Nanjing Context
+### The Hot-City Context
 
-For schools in Nanjing (or any city with hot summers), this investigation has immediate personal relevance. Nanjing's summer temperatures regularly exceed 38°C, and the urban heat island effect can push city centre temperatures 5-8°C above surrounding rural areas. Students can connect their school data to the city they live in.
+For schools in any city with hot summers, this investigation has immediate personal relevance. Where summer temperatures regularly pass 35°C, and the urban heat island effect can push city centre temperatures 5-8°C above surrounding rural areas. Students can connect their school data to the city they live in.
 
 ### Cross-Disciplinary Connections
 

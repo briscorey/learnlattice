@@ -1,11 +1,11 @@
 {{- $x := site.Data.enhanced_myp.crosswalk -}}
 {{- $letters := slice "a" "b" "c" "d" -}}
 {{- range $subj := slice "science" "math" }}
-<h3>{{ cond (eq $subj "math") "📐 Mathematics" "🔬 Sciences" }}</h3>
+<h3>{{ cond (eq $subj "math") "Mathematics" "Sciences" }}</h3>
 <div class="ll-xwalk">
   {{- range $i, $r := index $x $subj }}
   <div class="from" style="--cc:var(--crit-{{ index $letters $i }})">{{ $r.from }}</div><div class="arrow" aria-hidden="true">→</div><div class="to">{{ $r.to }}<small>{{ $r.note }}</small></div>
   {{- end }}
 </div>
 {{- end }}
-<p class="ll-callout">⚠️ This is LearnLattice's provisional reading of conference reports, <strong>not IB guidance</strong>. It will be checked against the official guides when they publish in February 2028.</p>
+<p class="ll-callout">This is LearnLattice's provisional reading of conference reports, <strong>not IB guidance</strong>. It will be checked against the official guides when they publish in February 2028.</p>
