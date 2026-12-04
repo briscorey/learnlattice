@@ -2,7 +2,7 @@
 title: "Particles and States of Matter: Interactive Explainer"
 description: "Heat and cool water and watch the particle model change from solid to liquid to gas. Then explain melting, boiling and diffusion in your own words."
 weight: 1
-art: ""
+art_icon: "atom"
 color: "ll-c-sky"
 eyebrow: "Science · Grades 6 to 8"
 badges: ["Interactive", "Science"]
@@ -17,8 +17,8 @@ misconceptions:
     why: "Both turn a liquid into a gas"
     truth: "Evaporation happens at the surface at any temperature. Boiling happens throughout the liquid at the boiling point."
 next:
-  - { title: "Separating mixtures", url: "/understand/separating-mixtures/", icon: "", desc: "Use particle ideas to separate mixtures.", color: "ll-c-sun" }
-  - { title: "Fair tests", url: "/understand/fair-tests/", icon: "", desc: "Design an experiment that really tests one thing.", color: "ll-c-lime" }
+  - { title: "Separating mixtures", url: "/understand/separating-mixtures/", icon: "funnel", desc: "Use particle ideas to separate mixtures.", color: "ll-c-sun" }
+  - { title: "Fair tests", url: "/understand/fair-tests/", icon: "ruler", desc: "Design an experiment that really tests one thing.", color: "ll-c-lime" }
 ---
 
 Everything is made of tiny particles that are always moving. Whether a substance is a solid, a liquid or a gas depends on **how much energy its particles have** compared with the **forces holding them together**.

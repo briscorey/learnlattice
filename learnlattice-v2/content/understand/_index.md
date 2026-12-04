@@ -5,6 +5,6 @@ description: "Free interactive explainers for MYP students: particles and states
 eyebrow: "For students"
 hero_title: "Understand it, don't just memorise it"
 lead: "Each explainer lets you predict, play with the idea, and then explain it in your own words."
-art: ""
+art_icon: "cap"
 color: "ll-c-sky"
 ---

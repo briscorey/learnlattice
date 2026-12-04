@@ -1,241 +1,125 @@
 {{ define "main" }}
-{{ $home := .Site.Params.home }}
 {{ $resources := where .Site.RegularPages "Section" "resources" }}
-{{ $games := where $resources "Params.resource_types" "intersect" (slice "Interactive Game") }}
-{{ $totalGames := len $games }}
-{{ $teach := slice
-  (dict "title" "Assessment hub" "url" "/assessment/" "icon" "" "desc" "Level ladders, exemplars, rubrics")
-  (dict "title" "Unit planning" "url" "/unit-planning/" "icon" "" "desc" "Concepts, contexts, unit plans")
-  (dict "title" "Investigations" "url" "/investigations/" "icon" "" "desc" "Search every free pack")
-  (dict "title" "Enhanced MYP" "url" "/enhanced-myp/" "icon" "" "desc" "2028 timeline and tools")
-  (dict "title" "Thinking task" "url" "/thinking-task/" "icon" "" "desc" "A free starter every week")
-  (dict "title" "Games" "url" "/games/" "icon" "" "desc" "Learn through play")
+{{ $posts := first 2 (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
+
+{{/* Lessons for "What I'd teach this week": rotates one place each week the site rebuilds. */}}
+{{ $slugs := slice "the-invisible-thread-ecology-investigation" "the-disappearing-candle-chemistry-investigation" "is-this-die-cheating-probability-investigation" "nutrition-labels-do-the-numbers-add-up" "the-mathematics-of-gerrymandering" }}
+{{ $week := div now.YearDay 7 }}
+{{ $picks := slice }}
+{{ range $i, $_ := $slugs }}{{ $s := index $slugs (mod (add $i $week) (len $slugs)) }}{{ with $.Site.GetPage (printf "/resources/%s" $s) }}{{ $picks = $picks | append . }}{{ end }}{{ end }}
+
+{{ $jump := slice
+  (dict "title" "Assessment hub" "url" "/assessment/" "icon" "chart")
+  (dict "title" "Unit planning" "url" "/unit-planning/" "icon" "clipboard")
+  (dict "title" "Investigations" "url" "/investigations/" "icon" "magnifier")
+  (dict "title" "Enhanced MYP" "url" "/enhanced-myp/" "icon" "compass")
+  (dict "title" "Thinking task" "url" "/thinking-task/" "icon" "bulb")
+  (dict "title" "Games" "url" "/games/" "icon" "gamepad")
 }}
-{{ $learn := slice
-  (dict "title" "Understand it" "url" "/understand/" "icon" "" "desc" "Interactive explainers")
-  (dict "title" "Games" "url" "/games/" "icon" "" "desc" "Play and practise")
-  (dict "title" "Revision" "url" "/revision/" "icon" "" "desc" "Quizzes and checklists")
-  (dict "title" "Vocabulary" "url" "/vocabulary/" "icon" "" "desc" "Visual word lists")
-  (dict "title" "Student hub" "url" "/students/" "icon" "" "desc" "Help and practice")
-  (dict "title" "Patterns" "url" "/understand/growing-patterns/" "icon" "" "desc" "Try the pattern builder")
+{{ $grades := slice
+  (dict "n" "6" "url" "/year-levels/grade-6/" "topics" "Number sense, ecosystems, Earth systems" "tone" "copper")
+  (dict "n" "7" "url" "/year-levels/grade-7/" "topics" "Ratios, ecology, forces, tectonics" "tone" "chlorophyll")
+  (dict "n" "8" "url" "/year-levels/grade-8/" "topics" "Algebra, cells, energy, circuits" "tone" "iodine")
+  (dict "n" "9" "url" "/year-levels/grade-9/" "topics" "Statistics, chemistry, waves, space" "tone" "phenol")
 }}
 
-<!-- ── HERO. full-bleed, wider ── -->
-<section class="hp-hero">
-  <div class="hp-hero-bg" aria-hidden="true">
-    <svg class="hp-hero-lattice" viewBox="0 0 1400 500" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <radialGradient id="heroGlow" cx="25%" cy="35%" r="55%">
-          <stop offset="0%" stop-color="#0D9488" stop-opacity="0.14"/>
-          <stop offset="100%" stop-color="#0D9488" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <rect fill="url(#heroGlow)" width="1400" height="500"/>
-      <g stroke="#0D9488" stroke-width="0.8" fill="none">
-        <line x1="120" y1="80" x2="280" y2="160" opacity="0.12"/>
-        <line x1="280" y1="160" x2="440" y2="100" opacity="0.1"/>
-        <line x1="440" y1="100" x2="600" y2="180" opacity="0.08"/>
-        <line x1="600" y1="180" x2="760" y2="120" opacity="0.06"/>
-        <line x1="760" y1="120" x2="920" y2="190" opacity="0.05"/>
-        <line x1="920" y1="190" x2="1080" y2="140" opacity="0.04"/>
-        <line x1="1080" y1="140" x2="1240" y2="200" opacity="0.03"/>
-        <line x1="280" y1="160" x2="350" y2="300" opacity="0.1"/>
-        <line x1="440" y1="100" x2="500" y2="270" opacity="0.08"/>
-        <line x1="600" y1="180" x2="550" y2="340" opacity="0.06"/>
-        <line x1="760" y1="120" x2="820" y2="310" opacity="0.05"/>
-        <line x1="350" y1="300" x2="500" y2="270" opacity="0.07"/>
-        <line x1="500" y1="270" x2="550" y2="340" opacity="0.06"/>
-        <line x1="550" y1="340" x2="820" y2="310" opacity="0.04"/>
-      </g>
-      <g fill="#0D9488">
-        <circle cx="120" cy="80" r="4" opacity="0.14"/>
-        <circle cx="280" cy="160" r="5" opacity="0.12"/>
-        <circle cx="440" cy="100" r="4.5" opacity="0.1"/>
-        <circle cx="600" cy="180" r="4" opacity="0.08"/>
-        <circle cx="760" cy="120" r="3.5" opacity="0.06"/>
-        <circle cx="920" cy="190" r="3.5" opacity="0.05"/>
-        <circle cx="1080" cy="140" r="3" opacity="0.04"/>
-        <circle cx="1240" cy="200" r="2.5" opacity="0.03"/>
-        <circle cx="350" cy="300" r="3.5" opacity="0.08"/>
-        <circle cx="500" cy="270" r="4" opacity="0.07"/>
-        <circle cx="550" cy="340" r="3.5" opacity="0.05"/>
-        <circle cx="820" cy="310" r="3" opacity="0.04"/>
-      </g>
-    </svg>
-  </div>
+<div class="nb-home">
 
-  <div class="hp-hero-inner">
-    <div class="hp-hero-copy">
-      <div class="hero-eyebrow">{{ $home.hero_eyebrow }}</div>
-      <h1>{{ $home.hero_title | safeHTML }}</h1>
-      <p class="hp-hero-sub">{{ .Site.Params.description }}</p>
-      <div class="hero-actions">
-        <a href="{{ $home.hero_primary_url }}" class="btn-primary">{{ $home.hero_primary_label }}</a>
-        <a href="{{ $home.hero_secondary_url }}" class="btn-secondary">{{ $home.hero_secondary_label }}</a>
-      </div>
+<section class="nb-hero" aria-labelledby="nb-hero-h">
+  <div class="nb-hero-copy">
+    <p class="nb-hello ll-hand">Hi, I'm Corey. Grab whatever helps.</p>
+    <h1 id="nb-hero-h">Free MYP Science and Maths lessons, <mark class="nb-mark">tried in my classroom first.</mark></h1>
+    <p class="nb-lead">Investigations, assessment guides and games for Grades 6 to 9. Written by a middle school teacher. Free to use, no login.</p>
+    <div class="nb-actions">
+      <a class="btn-primary nb-btn" href="/resources/">Find a lesson for Monday</a>
+      <a class="btn-secondary nb-btn" href="/students/">I'm a student</a>
     </div>
-
-    <aside class="hp-start-panel ll-path" data-ll="path">
-      <h2>Find what you need</h2>
-      <div class="ll-path-tabs" role="tablist" aria-label="Choose your path">
-        <button type="button" role="tab" id="path-teach" aria-controls="panel-teach" aria-selected="true">I teach</button>
-        <button type="button" role="tab" id="path-learn" aria-controls="panel-learn" aria-selected="false" tabindex="-1">I'm a student</button>
-      </div>
-      <div class="hp-start-grid ll-path-panel" id="panel-teach" role="tabpanel" aria-labelledby="path-teach">{{ range $teach }}<a class="hp-start-card" href="{{ .url }}"><span class="hp-start-icon">{{ .icon }}</span><span class="hp-start-info"><strong>{{ .title }}</strong><small>{{ .desc }}</small></span></a>{{ end }}</div>
-      <div class="hp-start-grid ll-path-panel" id="panel-learn" role="tabpanel" aria-labelledby="path-learn" hidden>{{ range $learn }}<a class="hp-start-card" href="{{ .url }}"><span class="hp-start-icon">{{ .icon }}</span><span class="hp-start-info"><strong>{{ .title }}</strong><small>{{ .desc }}</small></span></a>{{ end }}</div>
-    </aside>
   </div>
+  <figure class="nb-polaroid">
+    <span class="nb-tape" aria-hidden="true"></span>
+    <div class="nb-polaroid-paper">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Animated drawing of filtration: muddy water in a funnel lined with filter paper, sand left behind as residue, clear filtrate dripping into a flask">
+        <g fill="none" stroke="#1F2A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M98 298 Q200 295 302 298"/>
+          <path d="M108 46 Q200 40 292 46 L211 148 L211 236 L189 236 L189 148 Z" fill="#FFFFFF"/>
+          <path d="M122 52 L199 140 L278 52" stroke="#A0550C" stroke-dasharray="5 4" stroke-width="1.8"/>
+          <path d="M128 70 Q200 63 272 70 L204 134 L196 134 Z" fill="#9C7A4F" fill-opacity=".85" stroke="none"/>
+          <path d="M130 70 q18 -5 36 0 t36 0 t36 0 t34 0" stroke="#6B4E2E" stroke-width="1.6"/>
+          <path d="M185 214 L185 232 L141 285 Q137 294 149 294 L251 294 Q263 294 259 285 L215 232 L215 214"/>
+          <path d="M180 214 h40"/>
+        </g>
+        <polygon class="nb-rise" points="146,291 254,291 241,270 159,270" fill="#BFDCF2"/>
+        <g fill="#6B4E2E"><circle cx="196" cy="128" r="3"/><circle cx="203" cy="126" r="2.6"/><circle cx="199" cy="121" r="2.4"/><circle cx="191" cy="124" r="2"/><circle cx="207" cy="121" r="2"/></g>
+        <g fill="#5B9BD0"><circle class="nb-drop" cx="200" cy="240" r="3.4"/><circle class="nb-drop" cx="200" cy="240" r="3.4" style="animation-delay:.6s"/><circle class="nb-drop" cx="200" cy="240" r="3.4" style="animation-delay:1.2s"/></g>
+        <g font-family="Caveat, cursive" font-weight="600" font-size="21" fill="#1F2A2E">
+          <text x="300" y="34">muddy water</text><text x="296" y="112">filter paper</text><text x="12" y="118">residue (sand)</text><text x="272" y="262">filtrate</text>
+        </g>
+        <g fill="none" stroke="#C0186A" stroke-width="1.7" stroke-linecap="round">
+          <path d="M318 40 Q300 56 268 70"/><path d="M294 106 Q275 98 258 84"/><path d="M118 124 Q160 138 188 128"/><path d="M286 268 Q268 280 246 282"/>
+        </g>
+      </svg>
+      <figcaption class="ll-hand">The sand stays behind. The water gets through.</figcaption>
+    </div>
+  </figure>
 </section>
 
+<div class="nb-jump" role="navigation" aria-label="Jump to">
+  {{ range $jump }}<a href="{{ .url }}">{{ partial "icon.html" .icon }}<span>{{ .title }}</span></a>{{ end }}
+</div>
 
-<!-- ── FEATURED FLAGSHIPS ── -->
-{{ partial "featured-investigations.html" . }}
-
-<!-- ── STUDENT QUICK-FIND ── -->
-<section class="ll-hub-body" aria-labelledby="galaxy-h" style="padding-top:2.5rem;padding-bottom:1rem">
-  <h2 id="galaxy-h" style="text-align:center">The whole library at a glance</h2>
-  <p style="text-align:center;max-width:60ch;margin:0 auto">Every MYP key concept, sized by how many free resources explore it. Click a star to dive in.</p>
-  {{ partial "visual/galaxy.html" . }}
-</section>
-
-<section class="hp-grades reveal" aria-labelledby="hp-grades-heading">
-  <div class="hp-grades-inner">
-    <div class="hp-grades-header">
-      <span class="hp-grades-eyebrow">For students</span>
-      <h2 id="hp-grades-heading">Your grade. Your topic. Two taps.</h2>
-    </div>
-
-    <div class="hp-grades-grid">
-      <a href="/year-levels/grade-6/" class="hp-grade-tile" data-grade="6">
-        <span class="hp-grade-num">6</span>
-        <div><strong>Grade 6</strong><small>Numbers · Body Systems · Solar System · Force &amp; Motion</small></div>
+<section class="nb-week" aria-labelledby="nb-week-h">
+  <div class="nb-head">
+    <h2 id="nb-week-h">What I'd teach this week</h2>
+    <span class="ll-hand nb-aside">full teacher notes in every pack</span>
+  </div>
+  <div class="nb-week-grid">
+    {{ range $i, $p := first 4 $picks }}
+      {{ $subj := delimit (first 2 ($p.Params.subjects | default (slice "MYP"))) " · " }}
+      {{ $tone := cond (in (lower $subj) "math") "copper" (cond (in (lower $subj) "ecology") "chlorophyll" (cond (in (lower $subj) "biology") "chlorophyll" (cond (in (lower $subj) "chemistry") "iodine" "phenol"))) }}
+      {{ if eq $i 0 }}
+      <a class="nb-lesson nb-lesson--big nb-tone-{{ $tone }}" href="{{ $p.RelPermalink }}">
+        {{ partial "icon.html" (dict "name" (cond (eq $tone "copper") "graph" (cond (eq $tone "iodine") "flask" (cond (eq $tone "phenol") "bolt" "leaf"))) "class" "nb-lesson-icon") }}
+        <span class="nb-label">{{ upper $subj }}{{ with $p.Params.year_levels }} · {{ delimit (first 2 .) ", " }}{{ end }}</span>
+        <h3>{{ $p.Title }}</h3>
+        <p>{{ $p.Params.hook | default $p.Description | truncate 160 }}</p>
+        <span class="nb-more">Open the full lesson pack</span>
       </a>
-      <a href="/year-levels/grade-7/" class="hp-grade-tile" data-grade="7">
-        <span class="hp-grade-num">7</span>
-        <div><strong>Grade 7</strong><small>Proportional Reasoning · Ecosystems · Circuits · Geometry</small></div>
+      <div class="nb-week-side">
+      {{ else }}
+      <a class="nb-lesson nb-tone-{{ $tone }}" href="{{ $p.RelPermalink }}">
+        <span class="nb-label">{{ upper $subj }}</span>
+        <h3>{{ $p.Title }}</h3>
+        <p>{{ $p.Params.hook | default $p.Description | truncate 110 }}</p>
       </a>
-      <a href="/year-levels/grade-8/" class="hp-grade-tile" data-grade="8">
-        <span class="hp-grade-num">8</span>
-        <div><strong>Grade 8</strong><small>Linear Graphs · Cells · Plate Tectonics · Exponents</small></div>
-      </a>
-      <a href="/year-levels/grade-9/" class="hp-grade-tile" data-grade="9">
-        <span class="hp-grade-num">9</span>
-        <div><strong>Grade 9</strong><small>Algebra · Atomic Theory · Cell Division · Statistics</small></div>
-      </a>
-    </div>
-
-    <div class="hp-stuck-row">
-      <div class="hp-stuck-text"><strong>Stuck?</strong> 24 visual explainers with practice questions.</div>
-      <div class="hp-stuck-pills">
-        <a href="/students/help/#algebra" class="hp-stuck-pill">𝑥 Algebra</a>
-        <a href="/students/help/#fractions" class="hp-stuck-pill">½ Fractions</a>
-        <a href="/students/help/#forces" class="hp-stuck-pill">Forces</a>
-        <a href="/students/help/#cells" class="hp-stuck-pill">Cells</a>
-        <a href="/students/help/" class="hp-stuck-pill hp-stuck-more">All 24 →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── PROMISE. what makes these different ── -->
-{{ if $resources }}
-<section class="hp-promise reveal">
-  <div class="hp-promise-inner">
-    <div class="hp-promise-header">
-      <div class="hp-promise-kicker">What makes these different</div>
-      <h2>Every resource here has been taught. None survived their first lesson unchanged.</h2>
-    </div>
-    <div class="hp-promise-grid">
-      <div class="hp-promise-card">
-        <div class="hp-promise-icon"></div>
-        <h3>Starts with essential questions</h3>
-        <p>Every unit begins with a question worth arguing about. Not a topic heading.</p>
-      </div>
-      <div class="hp-promise-card">
-        <div class="hp-promise-icon"></div>
-        <h3>Built for genuine inquiry</h3>
-        <p>Low-floor, high-ceiling tasks that let every student enter and no student coast.</p>
-      </div>
-      <div class="hp-promise-card">
-        <div class="hp-promise-icon"></div>
-        <h3>MYP criteria made explicit</h3>
-        <p>Assessment connections are built in, not bolted on. Every resource shows which criteria it targets.</p>
-      </div>
-      <div class="hp-promise-card">
-        <div class="hp-promise-icon"></div>
-        <h3>Written for international classrooms</h3>
-        <p>Task language is chosen carefully for students whose first language isn't English.</p>
-      </div>
-    </div>
-  </div>
-</section>
-{{ end }}
-
-<!-- ── FOR LEADERS. subtle, one callout ── -->
-<section class="hp-leaders reveal">
-  <div class="hp-leaders-inner">
-    <div class="hp-leaders-icon"></div>
-    <div class="hp-leaders-text">
-      <h3>Sharing with your department?</h3>
-      <p>Every resource on LearnLattice is free, requires no login, and is licensed CC BY-SA 4.0. Teachers can use, adapt, and print anything here. Browse by <a href="/assessment/">MYP criterion</a> to support moderation conversations, or explore the <a href="/blog/">blog</a> for professional reading on inquiry-based practice.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ── PHILOSOPHY STRIP ── -->
-<section class="philosophy-strip reveal">
-  <div class="philosophy-strip-inner">
-    <div class="philosophy-pill">
-      <span class="philosophy-pill-label">On confusion</span>
-      <span>"The moment a student says <em>that doesn't make sense</em> is the most valuable moment in the lesson."</span>
-    </div>
-    <div class="philosophy-pill">
-      <span class="philosophy-pill-label">On tasks</span>
-      <span>"A good problem should leave a room thinking for twenty minutes before anyone needs the teacher."</span>
-    </div>
-    <div class="philosophy-pill">
-      <span class="philosophy-pill-label">On identity</span>
-      <span>"Every student arrives with a mathematical identity that teaching either protects or damages."</span>
-    </div>
-  </div>
-</section>
-
-<!-- ── TOPICS CLOUD ── -->
-{{ if .Site.Taxonomies.tags }}
-<section class="section reveal" id="popular-topics">
-  <div class="section-header">
-    <h2 class="section-title">{{ $home.topics_title }}</h2>
-  </div>
-  <div class="topics-wrap">
-    {{ range first 18 .Site.Taxonomies.tags.ByCount }}
-      <a class="topic-pill" href="{{ .Page.RelPermalink }}">
-        {{ .Page.Title }} <span class="count">{{ .Count }}</span>
-      </a>
+      {{ end }}
     {{ end }}
+      </div>
   </div>
 </section>
-{{ end }}
 
-<!-- ── FROM THE BLOG ── -->
-{{ $blogPosts := where .Site.RegularPages "Section" "blog" }}
-{{ if $blogPosts }}
-<section class="section reveal">
-  <div class="section-header">
-    <h2 class="section-title">From the Blog</h2>
-    <a href="/blog/" class="section-link">All posts <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-  </div>
-  <div class="home-blog-grid">
-    {{ range first 3 $blogPosts }}
-    <a href="{{ .RelPermalink }}" class="home-blog-card">
-      {{ with .Params.pillar }}<span class="home-blog-pillar">{{ . }}</span>{{ end }}
-      <h3>{{ .Title }}</h3>
-      <p>{{ .Description | truncate 120 }}</p>
-      <span class="home-blog-meta">{{ .Date.Format "Jan 2, 2006" }}{{ with .Params.reading_time }} · {{ . }} min read{{ end }}</span>
-    </a>
-    {{ end }}
+<section class="nb-grades" aria-labelledby="nb-grade-h">
+  <h2 id="nb-grade-h">Start with your grade</h2>
+  <div class="nb-tabs">
+    {{ range $grades }}<a class="nb-tab nb-tone-{{ .tone }}" href="{{ .url }}"><b>Grade {{ .n }}</b><span>{{ .topics }}</span></a>{{ end }}
   </div>
 </section>
-{{ end }}
+
+<section class="nb-notebook">
+  <div class="nb-posts">
+    <h2>From my notebook</h2>
+    {{ range $posts }}
+    <a href="{{ .RelPermalink }}"><span class="nb-meta">{{ .Date.Format "2 January" }}{{ with .Params.reading_time }} · {{ . }} min read{{ end }}</span><span class="nb-post-title">{{ .Title }}</span></a>
+    {{ end }}
+    <a class="nb-all" href="/blog/">All posts</a>
+  </div>
+  <aside class="nb-sticky" aria-labelledby="nb-free-h">
+    <h2 id="nb-free-h">Why it's all free</h2>
+    <p>I made these for my own classes, then kept going. If a lesson works for you, that's the whole point. If it doesn't, tell me and I'll fix it.</p>
+    <p class="ll-hand nb-sign">Corey</p>
+  </aside>
+</section>
+
+</div>
 
 {{ partial "newsletter.html" . }}
 

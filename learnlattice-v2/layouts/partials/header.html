@@ -94,7 +94,7 @@
               tabindex="-1"
             >
               {{ with .icon }}
-              <span class="nav-mega-icon" aria-hidden="true">{{ . }}</span>
+              <span class="nav-mega-icon" aria-hidden="true">{{ partial "icon.html" . }}</span>
               {{ end }}
               <div class="nav-mega-text">
                 <span class="nav-mega-title">{{ .title }}</span>

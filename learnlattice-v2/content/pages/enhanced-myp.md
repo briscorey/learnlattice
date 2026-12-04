@@ -10,7 +10,7 @@ hub_card: "enhanced"
 eyebrow: "Enhanced MYP · living guide"
 hero_title: "The Enhanced MYP, without the panic"
 lead: "Confirmed dates from the IB, clearly separated from what conference reports describe, plus free tools to get your units ready for September 2028."
-art: ""
+art_icon: "compass"
 color: "ll-c-sun"
 jump:
   - { label: "Timeline", url: "#timeline" }
@@ -19,11 +19,11 @@ jump:
   - { label: "Crosswalk", url: "#crosswalk" }
   - { label: "Converter", url: "#converter" }
 guides:
-  - { title: "What changes, and when", url: "/blog/enhancing-the-myp-what-changes/", icon: "", desc: "The plain-language overview, corrected for the 2028 timeline.", color: "ll-c-sun" }
-  - { title: "Specified concepts", url: "/blog/enhancing-myp-specified-concepts/", icon: "", desc: "How key and related concepts combine into one list.", color: "ll-c-teal" }
-  - { title: "From statements to inquiry", url: "/blog/enhancing-myp-inquiry-questions/", icon: "", desc: "20 before-and-after rewrites you can adapt.", color: "ll-c-violet" }
-  - { title: "Statement of inquiry guide", url: "/statement-of-inquiry/", icon: "", desc: "Still the planning tool for current units, with 40 examples.", color: "ll-c-sky" }
-  - { title: "Individual, local, global", url: "/blog/enhancing-myp-contextual-lenses/", icon: "", desc: "A beta idea that remains a great framing habit.", color: "ll-c-pink" }
+  - { title: "What changes, and when", url: "/blog/enhancing-the-myp-what-changes/", icon: "compass", desc: "The plain-language overview, corrected for the 2028 timeline.", color: "ll-c-sun" }
+  - { title: "Specified concepts", url: "/blog/enhancing-myp-specified-concepts/", icon: "puzzle", desc: "How key and related concepts combine into one list.", color: "ll-c-teal" }
+  - { title: "From statements to inquiry", url: "/blog/enhancing-myp-inquiry-questions/", icon: "question", desc: "20 before-and-after rewrites you can adapt.", color: "ll-c-violet" }
+  - { title: "Statement of inquiry guide", url: "/statement-of-inquiry/", icon: "pen", desc: "Still the planning tool for current units, with 40 examples.", color: "ll-c-sky" }
+  - { title: "Individual, local, global", url: "/blog/enhancing-myp-contextual-lenses/", icon: "globe", desc: "A beta idea that remains a great framing habit.", color: "ll-c-pink" }
 ---
 
 {{< myp-update >}}
