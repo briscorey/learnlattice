@@ -1,0 +1,6 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "root2" "kind" "The number that won't end" "acc" "--iodine" "crits" (slice "A" "C")
+  "title" "√2: zoom in, try fractions, then prove none will work"
+  "q" "can √2 be written exactly as a fraction of two whole numbers?" "choices" (slice "yes|Yes, with a big enough fraction" "no|No, never" "stops|Only as a decimal that stops")
+  "vb" "0 0 640 300" "aria" "A unit square with its diagonal and the square on the diagonal, beside a zooming number line"
+  "controls" `<div data-run hidden><label class="lv-scrub"><span>Top number: <b data-pv>7</b></span><input type="range" data-p min="1" max="300" value="7"></label><label class="lv-scrub"><span>Bottom number: <b data-qv>5</b></span><input type="range" data-q min="1" max="200" value="5"></label></div>`
+  "alt" `<p>The square drawn on the diagonal of a unit square is made of four half squares, so its area is 2 and the diagonal is √2. Zooming in: 1.4² = 1.96 and 1.5² = 2.25; 1.41² = 1.9881 and 1.42² = 2.0164; the digits 1.41421356… never stop or repeat. Fractions such as 7/5, 17/12 and 99/70 come close but never square to exactly 2. Proof: if p² = 2q², the left side has an even number of factors of 2 and the right side an odd number, which is impossible.</p>`) -}}

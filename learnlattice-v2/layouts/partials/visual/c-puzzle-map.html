@@ -1,0 +1,8 @@
+{{- $mode := .mode | default "jugs" -}}
+{{- $tabs := "" -}}{{- range slice "jugs|Water jugs" "river|Crossing the river" "calc|Broken calculator" -}}{{- $p := split . "|" -}}{{- $tabs = printf `%s<button type="button" class="ll-btn" data-puzzle="%s" aria-pressed="%v">%s</button>` $tabs (index $p 0) (eq (index $p 0) $mode) (index $p 1) -}}{{- end -}}
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "puzzlemap" "kind" "The puzzle map" "acc" "--phenol" "crits" (slice "A" "C")
+  "title" (.title | default "Turn a logic puzzle into a map, then find the shortest route")
+  "q" "what is the fewest number of moves?" "choices" (slice "4|4" "6|6" "8|8" "never|It cannot be done")
+  "vb" "0 0 640 300" "aria" "A map of every possible situation in the puzzle, with your route and the shortest route drawn on it"
+  "controls" (printf `<div class="lv-tabs" role="group" aria-label="Choose a puzzle">%s</div><div class="lv-pad" data-pad hidden></div>` $tabs)
+  "alt" `<p><b>Water jugs (5 L and 3 L, make 4 L):</b> the shortest route is 6 moves: fill 5, pour into 3, empty 3, pour 5 into 3 (2 L), fill 5, pour into 3 until full, leaving 4 L. <b>Crossing the river (3 adults, 3 children; the boat holds 1 adult or 2 children):</b> 15 crossings. Two children cross, one returns, an adult crosses, a child returns; this loop repeats for each adult. <b>Broken calculator (1, 5, +, ×):</b> every number from 1 to 30 can be made; 29 is the hardest at 11 presses, and 30 = 1 + 5 × 5 needs only 5.</p>`) -}}

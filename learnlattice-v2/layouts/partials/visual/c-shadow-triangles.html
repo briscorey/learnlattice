@@ -1,0 +1,6 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "similar" "kind" "Shadow triangles" "acc" "--iodine" "crits" (slice "A" "D")
+  "title" "Measure a tree with a stick: similar triangles and scale"
+  "q" "a 1 m stick casts a 1.5 m shadow. At the same moment a tree casts a 12 m shadow. How tall is the tree?" "choices" (slice "8|8 m" "10.5|10.5 m" "12|12 m" "18|18 m")
+  "vb" "0 0 640 300" "aria" "A stick and a tree with their shadows, whose triangles slide out to show they are similar"
+  "controls" `<div data-run hidden><label class="lv-scrub"><span>Stick's shadow: <b data-sv>1.5</b> m</span><input type="range" data-s min="0.5" max="3" step="0.1" value="1.5"></label><label class="lv-scrub"><span>Tree's shadow: <b data-tv>12</b> m</span><input type="range" data-t min="3" max="20" step="0.5" value="12"></label></div>`
+  "alt" `<p>The sun's rays hit a 1 m stick and a tree at the same angle, so the triangles made by each object and its shadow are similar: same angles, different sizes. Every pair of matching sides has the same scale factor. With a 1.5 m stick shadow and a 12 m tree shadow, the scale factor is 12 ÷ 1.5 = 8, so the tree is 8 m tall. Later in the day both shadows shrink but the ratio height ÷ shadow stays equal for both. A map is a similar shape: at 1 : 500 a 40 m wall is drawn 8 cm long and every angle is unchanged.</p>`) -}}

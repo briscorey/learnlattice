@@ -1,0 +1,8 @@
+{{- $mode := .mode | default "chess" -}}
+{{- $tabs := "" -}}{{- range slice "chess|Squares on a chessboard" "grow|Growing squares" -}}{{- $p := split . "|" -}}{{- $tabs = printf `%s<button type="button" class="ll-btn" data-puzzle="%s" aria-pressed="%v">%s</button>` $tabs (index $p 0) (eq (index $p 0) $mode) (index $p 1) -}}{{- end -}}
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "squares" "kind" "Count every square" "acc" "--chlorophyll" "crits" (slice "A" "C")
+  "title" "Hidden square numbers: count them, then explain them"
+  "q" "how many squares of all sizes are there on a chessboard?" "choices" (slice "64|64" "100|100" "204|204" "256|256")
+  "vb" "0 0 640 300" "aria" "A board with a square sliding across it beside a bar chart of how many squares of each size there are"
+  "controls" (printf `<div class="lv-tabs" role="group" aria-label="Choose a problem">%s</div><div data-run hidden><label class="lv-scrub"><span><span data-lab>Square size</span>: <b data-val>3</b></span><input type="range" data-k min="1" max="8" value="3"></label></div>` $tabs)
+  "alt" `<p><b>Chessboard:</b> a k × k square fits (9 − k) × (9 − k) times on an 8 × 8 board, so the total is 64 + 49 + 36 + 25 + 16 + 9 + 4 + 1 = 204. <b>Growing squares:</b> each new layer around an n − 1 square is an L of n + (n − 1) = 2n − 1 tiles, so the layers are 1, 3, 5, 7… and the odd numbers add up to square numbers. Going from 9 × 9 to 10 × 10 adds 19 tiles (100 − 81).</p>`) -}}

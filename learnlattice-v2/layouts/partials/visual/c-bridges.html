@@ -1,0 +1,6 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "bridges" "kind" "Dots and lines" "acc" "--chlorophyll" "crits" (slice "A" "B")
+  "title" "The bridges of Königsberg: shrink the map, count the lines"
+  "q" "is there a walk that crosses each of the 7 bridges exactly once?" "choices" (slice "yes|Yes, there is a route" "no|No, it is impossible" "start|Only if you start in the right place")
+  "vb" "0 0 640 300" "aria" "A map of four land masses joined by seven bridges, which turns into a network of four dots and seven lines"
+  "controls" `<div class="lv-pad" data-pad hidden></div>`
+  "alt" `<p>Königsberg had four land masses (north bank, south bank, an island and an east piece of land) joined by 7 bridges. Euler replaced each land mass with a dot and each bridge with a line. A walk passing through a dot uses two lines (in and out), so every dot except the start and finish needs an even number of lines. In Königsberg the dots have 3, 3, 5 and 3 lines: all odd, so no walk exists. Remove one bridge between the island and the east land and only two dots are odd, so a walk exists from one odd dot to the other.</p>`) -}}

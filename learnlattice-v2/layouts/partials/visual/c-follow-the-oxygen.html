@@ -1,0 +1,6 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "bloodflow" "kind" "Follow the oxygen" "acc" "--phenol" "crits" (slice "A" "B")
+  "title" "Heart and lungs: two systems, one team"
+  "q" "when you start running, your muscles need much more oxygen. What changes?" "choices" (slice "heart|Only your heart beats faster" "breath|Only you breathe faster" "both|Both speed up" "neither|Neither: blood holds enough")
+  "vb" "0 0 640 300" "aria" "Blood cells travelling in a figure of eight between the heart, the lungs and the muscles"
+  "controls" `<div data-run hidden><label class="lv-scrub"><span>Exercise: <b data-val>resting</b></span><input type="range" data-x min="0" max="100" value="0"></label></div>`
+  "alt" `<p>Blood travels in a double loop: the heart pumps it to the lungs and back, then round the body and back. In the lungs, red blood cells pick up oxygen and become bright red; in the muscles they release it and become darker red (blood is never blue). During exercise the heart rate rises (about 70 to 160 beats a minute here) and so does the breathing rate (about 14 to 40 breaths a minute), so oxygen reaches the muscles faster. The respiratory and circulatory systems work together.</p>`) -}}

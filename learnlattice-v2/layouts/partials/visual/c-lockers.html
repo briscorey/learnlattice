@@ -1,0 +1,5 @@
+{{- partial "visual/lv-frame.html" (dict "id" .id "ll" "lockers" "kind" "100 lockers" "acc" "--iodine" "crits" (slice "A" "C")
+  "title" "Why do only the square numbers stay open?"
+  "q" "100 students each change every locker that is a multiple of their number. Afterwards, which lockers are open?" "choices" (slice "evens|The even numbers" "primes|The prime numbers" "squares|1, 4, 9, 16…" "none|None of them")
+  "vb" "0 0 640 300" "aria" "A grid of 100 lockers, open ones highlighted, with factor-pair rectangles for a chosen locker"
+  "alt" `<p>Locker n is changed once by every student whose number is a factor of n. Factors come in pairs (12 = 1 × 12 = 2 × 6 = 3 × 4), so most lockers are changed an even number of times and end closed. A square number has one pair that repeats (16 = 4 × 4), so it has an odd number of factors and ends open. The open lockers are 1, 4, 9, 16, 25, 36, 49, 64, 81 and 100.</p>`) -}}

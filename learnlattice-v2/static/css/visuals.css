@@ -125,3 +125,9 @@ html.dark .lv-predict { background: #E9DF9E; }
 .lv-nl-guess, .lv-nl-try { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; width: 100%; }
 .lv-nl-try label { display: flex; align-items: center; gap: 8px; font-weight: 700; }
 .lv-nl-try input { min-height: 40px; width: 9ch; padding: 4px 8px; border: 1.5px solid var(--ink-pen); border-radius: 3px; background: var(--paper); color: var(--ink-pen); font: inherit; font-weight: 700; }
+
+/* ── Waves 4–6 shared bits ── */
+.lv-tabs, .lv-pad { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.lv-pad .ll-btn { min-width: 52px; }
+.lv-tabs .ll-btn { font-size: .9rem; }
+.lv-pad-lab { align-self: center; font-weight: 700; }
