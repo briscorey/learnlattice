@@ -1,6 +1,6 @@
 /* Process animator: step, scrub or play a separation technique. */
 (function () {
-  var G = '#94a3b8', W = '#38bdf8', S = '#a16207', F = '#f97316';
+  var G = '#94a3b8', W = '#38bdf8', S = '#a16207', F = '#C27A1E';
   var glass = 'fill="none" stroke="' + G + '" stroke-width="3" stroke-linejoin="round"';
   var lbl = function (x, y, t, a) { return '<text x="' + x + '" y="' + y + '" font-size="15" font-weight="700" text-anchor="' + (a || 'start') + '">' + t + '</text>'; };
   var flame = function (x, y) { return '<g><rect x="' + (x - 12) + '" y="' + y + '" width="24" height="40" rx="3" fill="' + G + '"/><path d="M' + x + ' ' + (y - 40) + 'c14 16 12 30 0 40c-12-10-14-24 0-40z" fill="' + F + '"/><path d="M' + x + ' ' + (y - 24) + 'c6 8 6 16 0 24c-6-8-6-16 0-24z" fill="#fde047"/></g>'; };
@@ -8,7 +8,7 @@
     filtration: { title: 'Filtration', svg:
       '<path d="M40 120h90v120H40z" ' + glass + '/><path d="M43 170h84v67H43z" fill="' + W + '" fill-opacity=".45"/>' +
       '<g fill="' + S + '">' + [55, 70, 88, 105, 118, 62, 96].map(function (x, i) { return '<circle cx="' + x + '" cy="' + (200 + (i % 3) * 12) + '" r="4"/>'; }).join('') + '</g>' + lbl(85, 262, 'sand + water', 'middle') +
-      '<path d="M300 90h140l-55 80v30h-30v-30z" ' + glass + '/><path d="M310 96h120l-50 72h-20z" fill="#fef3c7" stroke="#d6b25e" stroke-width="2"/>' +
+      '<path d="M300 90h140l-55 80v30h-30v-30z" ' + glass + '/><path d="M310 96h120l-50 72h-20z" fill="#F7EADB" stroke="#d6b25e" stroke-width="2"/>' +
       '<path d="M330 230l-20 80h160l-20-80z" ' + glass + '/><path d="M355 200h30v30h-30z" ' + glass + '/>' +
       '<g data-step="1"><path d="M130 125 C 200 60 260 70 330 100" fill="none" stroke="' + W + '" stroke-width="6" stroke-opacity=".7"/>' + lbl(205, 70, 'pour slowly', 'middle') + '</g>' +
       '<g data-step="2"><g fill="' + S + '">' + [355, 365, 372, 380, 362, 386, 370].map(function (x, i) { return '<circle cx="' + x + '" cy="' + (150 + (i % 3) * 7) + '" r="4.5"/>'; }).join('') + '</g>' + lbl(445, 150, '← residue (sand)') + '</g>' +
@@ -32,7 +32,7 @@
     distillation: { title: 'Distillation', svg:
       '<circle cx="110" cy="210" r="55" ' + glass + '/><path d="M100 155v-55h20v55" ' + glass + '/><path d="M62 230a55 55 0 0 0 96 0z" fill="' + W + '" fill-opacity=".5"/>' + lbl(110, 300, 'salty water', 'middle') +
       '<path d="M120 110 L420 190" stroke="' + G + '" stroke-width="18" stroke-linecap="round" stroke-opacity=".35"/><path d="M120 110 L420 190" stroke="' + G + '" stroke-width="5"/>' + lbl(290, 120, 'condenser (cold water jacket)', 'middle') +
-      '<path d="M400 205v-30l30 10" stroke="#0ea5e9" stroke-width="3" fill="none"/><path d="M415 220h80v80h-80z" ' + glass + '/>' +
+      '<path d="M400 205v-30l30 10" stroke="#3D86C6" stroke-width="3" fill="none"/><path d="M415 220h80v80h-80z" ' + glass + '/>' +
       '<g data-step="1">' + flame(110, 305) + '</g>' +
       '<g data-step="2" fill="none" stroke="' + G + '" stroke-width="2.5" stroke-dasharray="4 6"><path d="M110 150v-30"/><path d="M135 120l60 16"/>' + '<text x="160" y="100" font-size="15" font-weight="700" stroke="none" fill="currentColor">steam rises; salt stays</text></g>' +
       '<g data-step="3"><circle cx="260" cy="153" r="5" fill="' + W + '"/><circle cx="320" cy="169" r="5" fill="' + W + '"/><circle cx="380" cy="185" r="5" fill="' + W + '"/>' + lbl(300, 225, 'vapour cools and condenses', 'middle') + '</g>' +
@@ -47,7 +47,7 @@
       '<rect x="240" y="70" width="80" height="225" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><path d="M240 250h80" stroke="#334155" stroke-dasharray="4 4"/>' + lbl(330, 254, 'pencil line') +
       '<circle data-step="0" class="is-on" cx="280" cy="250" r="7" fill="#1f2937"/>' + lbl(380, 300, 'solvent') +
       '<g data-step="1"><rect x="240" y="180" width="80" height="90" fill="' + W + '" fill-opacity=".25"/>' + lbl(330, 185, 'solvent rises') + '</g>' +
-      '<g data-step="2"><rect x="240" y="90" width="80" height="180" fill="' + W + '" fill-opacity=".25"/><circle cx="280" cy="110" r="8" fill="#2563eb"/><circle cx="280" cy="160" r="8" fill="#db2777"/><circle cx="280" cy="215" r="8" fill="#eab308"/>' + lbl(330, 115, 'blue: travels furthest') + lbl(330, 165, 'pink') + lbl(330, 220, 'yellow: stays lowest') + '</g>' +
+      '<g data-step="2"><rect x="240" y="90" width="80" height="180" fill="' + W + '" fill-opacity=".25"/><circle cx="280" cy="110" r="8" fill="#1F6FB2"/><circle cx="280" cy="160" r="8" fill="#C0186A"/><circle cx="280" cy="215" r="8" fill="#eab308"/>' + lbl(330, 115, 'blue: travels furthest') + lbl(330, 165, 'pink') + lbl(330, 220, 'yellow: stays lowest') + '</g>' +
       '<g data-step="3">' + lbl(110, 120, 'Rf = distance moved by dye', 'middle') + lbl(110, 142, '÷ distance moved by solvent', 'middle') + '</g>',
       steps: ['A spot of black ink sits on a pencil line near the bottom of the paper. (Pencil, because pen ink would run too.)',
         'The bottom of the paper dips in solvent, just below the line. The solvent soaks up the paper.',

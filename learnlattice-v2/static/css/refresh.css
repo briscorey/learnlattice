@@ -5,18 +5,18 @@
    ========================================================================== */
 
 :root {
-  --ll-teal:   #0d9488;
-  --ll-sky:    #0284c7;
-  --ll-violet: #7c3aed;
-  --ll-pink:   #db2777;
-  --ll-coral:  #e11d48;
-  --ll-sun:    #d97706;
-  --ll-lime:   #16a34a;
-  --ll-indigo: #4f46e5;
+  --ll-teal:   #1F6FB2;
+  --ll-sky:    #1F6FB2;
+  --ll-violet: #C0186A;
+  --ll-pink:   #C0186A;
+  --ll-coral:  #C0186A;
+  --ll-sun:    #A0550C;
+  --ll-lime:   #2E7A4C;
+  --ll-indigo: #C0186A;
   --ll-rainbow: var(--ll-teal); /* phase 1: no more rainbow gradients */
 }
 html.dark {
-  --ll-teal:   #2dd4bf;
+  --ll-teal:   #8CBDEB;
   --ll-sky:    #38bdf8;
   --ll-violet: #a78bfa;
   --ll-pink:   #f472b6;
@@ -104,8 +104,8 @@ nav::after {
 
 /* Stats band: each number its own colour */
 .hp-stats { background: linear-gradient(120deg, #0b1d2e 0%, #13204a 45%, #2a1550 100%); }
-.hp-stats-inner > :nth-child(1) .hp-stat-num { background-image: linear-gradient(135deg, #5eead4, #38bdf8); }
-.hp-stats-inner > :nth-child(2) .hp-stat-num { background-image: linear-gradient(135deg, #fde68a, #f59e0b); }
+.hp-stats-inner > :nth-child(1) .hp-stat-num { background-image: linear-gradient(135deg, #A9CDEF, #38bdf8); }
+.hp-stats-inner > :nth-child(2) .hp-stat-num { background-image: linear-gradient(135deg, #EFD3AE, #C27A1E); }
 .hp-stats-inner > :nth-child(3) .hp-stat-num { background-image: linear-gradient(135deg, #f9a8d4, #f43f5e); }
 .hp-stats-inner > :nth-child(4) .hp-stat-num { background-image: linear-gradient(135deg, #c4b5fd, #818cf8); }
 
@@ -221,17 +221,17 @@ footer::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; 
 
 /* ── Games page ─────────────────────────────────────────────────────────── */
 .games-hero h1 {
-  background: linear-gradient(100deg, #5eead4, #38bdf8 35%, #a78bfa 70%, #f472b6);
+  background: linear-gradient(100deg, #A9CDEF, #38bdf8 35%, #a78bfa 70%, #f472b6);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 .gcard { border-radius: 18px; transition: transform .25s, box-shadow .25s; }
-.gcard:hover { box-shadow: 0 22px 44px -22px var(--gc, #0d9488); }
-.gcard-screen { aspect-ratio: 16 / 10; background: linear-gradient(135deg, color-mix(in srgb, var(--gc, #0d9488) 45%, #0f172a), #0f172a); }
+.gcard:hover { box-shadow: 0 22px 44px -22px var(--gc, #1F6FB2); }
+.gcard-screen { aspect-ratio: 16 / 10; background: linear-gradient(135deg, color-mix(in srgb, var(--gc, #1F6FB2) 45%, #0f172a), #0f172a); }
 .gcard-screenshot { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-.gcard-subject { background: var(--gc, #0d9488) !important; color: #fff !important; }
+.gcard-subject { background: var(--gc, #1F6FB2) !important; color: #fff !important; }
 .gcard-grades span, .gcard-tags span { white-space: nowrap; }
 .gcard-body h2 { color: #fff; }
-.gcard::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--gc, #0d9488); z-index: 3; }
+.gcard::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--gc, #1F6FB2); z-index: 3; }
 
 /* ── Subject hub cards ──────────────────────────────────────────────────── */
 .subj-card { transition: transform .2s, box-shadow .2s, border-color .2s; }
@@ -268,7 +268,7 @@ footer::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; 
 }
 
 /* ── Dark mode: win over main.css's dark overrides ──────────────────────── */
-html.dark .btn-primary { background: linear-gradient(135deg, #0d9488 0%, #0284c7 55%, #7c3aed 100%) !important; color: #fff !important; }
+html.dark .btn-primary { background: linear-gradient(135deg, #1F6FB2 0%, #1F6FB2 55%, #C0186A 100%) !important; color: #fff !important; }
 html.dark .hp-stats { background: linear-gradient(120deg, #07131f 0%, #111a3d 45%, #241243 100%) !important; }
 html.dark .hp-promise-card { border-top: 4px solid var(--tint) !important; background: linear-gradient(180deg, color-mix(in srgb, var(--tint) 12%, var(--surface-card)) 0%, var(--surface-card) 60%) !important; }
 html.dark .home-blog-card { border-top: 4px solid var(--tint) !important; }

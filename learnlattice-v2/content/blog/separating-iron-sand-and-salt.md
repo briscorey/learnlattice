@@ -25,11 +25,11 @@ That's the whole hook. No slides, no learning objective on the board yet. Just a
 
 Each substance gives way to a different property, so students have to *choose* a method rather than follow one:
 
-{{< figure-box title="Which property does the work?" kind="Big idea" color="#0d9488" >}}
+{{< figure-box title="Which property does the work?" kind="Big idea" color="#1F6FB2" >}}
 <ul class="ll-mini-grid">
 <li style="--mc:#64748b"><b>Iron filings</b>Magnetic. Nothing else in the beaker is.<small>Method: magnet</small></li>
-<li style="--mc:#0ea5e9"><b>Salt</b>Soluble in water. It dissolves and passes through filter paper.<small>Method: dissolve, then evaporate</small></li>
-<li style="--mc:#d97706"><b>Sand</b>Insoluble, and its grains are too big for the filter paper's holes.<small>Method: filtration</small></li>
+<li style="--mc:#3D86C6"><b>Salt</b>Soluble in water. It dissolves and passes through filter paper.<small>Method: dissolve, then evaporate</small></li>
+<li style="--mc:#A0550C"><b>Sand</b>Insoluble, and its grains are too big for the filter paper's holes.<small>Method: filtration</small></li>
 </ul>
 {{< /figure-box >}}
 

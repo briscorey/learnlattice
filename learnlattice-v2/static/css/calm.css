@@ -19,7 +19,7 @@
 .hp-hero-copy h1 em { color: var(--ll-teal) !important; font-style: italic; }
 .soi-grad { color: var(--ll-violet) !important; }
 .games-hero h1 { color: #fff !important; }
-.rev-title { color: #f59e0b !important; }
+.rev-title { color: #C27A1E !important; }
 
 /* ── Hero and section glows → plain surface ───────────────────────────── */
 .hp-hero, .hp-hero-bg, .games-hero, .stu-hero, .ll-hub-hero, .newsletter-cta {
@@ -32,9 +32,9 @@
 
 /* ── Buttons → one solid colour ───────────────────────────────────────── */
 .btn-primary, html.dark .btn-primary, .newsletter-btn, .soi-btn, .rev-start, .rev-again {
-  background: #0f766e !important; background-image: none !important; color: #fff !important; border: none !important;
+  background: #185A92 !important; background-image: none !important; color: #fff !important; border: none !important;
 }
-.btn-primary:hover, .newsletter-btn:hover, .soi-btn:hover { background: #115e59 !important; }
+.btn-primary:hover, .newsletter-btn:hover, .soi-btn:hover { background: #154E80 !important; }
 .rev-start, .rev-again { background: #c2410c !important; }
 
 /* ── Thin coloured rules → solid lines ────────────────────────────────── */
@@ -45,11 +45,11 @@
 .ll-fig::before { background: var(--c) !important; }
 [class*="concept-card--"]::before, [class*="concept-hero--"]::before { background-image: none !important; background-color: currentColor; }
 .concept-card--teal::before, .concept-hero--teal::before { background-color: #0a7c72 !important; }
-.concept-card--blue::before, .concept-hero--blue::before { background-color: #2563eb !important; }
-.concept-card--violet::before, .concept-hero--violet::before { background-color: #7c3aed !important; }
-.concept-card--amber::before, .concept-hero--amber::before { background-color: #d97706 !important; }
-.concept-card--rose::before, .concept-hero--rose::before { background-color: #e11d48 !important; }
-.concept-card--green::before, .concept-hero--green::before { background-color: #16a34a !important; }
+.concept-card--blue::before, .concept-hero--blue::before { background-color: #1F6FB2 !important; }
+.concept-card--violet::before, .concept-hero--violet::before { background-color: #C0186A !important; }
+.concept-card--amber::before, .concept-hero--amber::before { background-color: #A0550C !important; }
+.concept-card--rose::before, .concept-hero--rose::before { background-color: #C0186A !important; }
+.concept-card--green::before, .concept-hero--green::before { background-color: #2E7A4C !important; }
 
 /* ── Soft two-tone washes on cards and headers → flat tint ────────────── */
 .rs-header, [class*="concept-hero--"], .hp-grades-inner, .ll-card, .ll-update, .hp-promise-card,
@@ -59,11 +59,11 @@
 }
 .ll-card { background-color: color-mix(in srgb, var(--c) 6%, var(--surface-card, #fff)) !important; }
 .ll-update { background-color: color-mix(in srgb, var(--ll-sun) 10%, var(--surface-card)) !important; }
-.daily-question-card { background-color: #7c3aed !important; }
+.daily-question-card { background-color: #C0186A !important; }
 .soi-num, .chk { background-color: var(--ll-violet) !important; }
-.gcard-screen { background-color: color-mix(in srgb, var(--gc, #0d9488) 40%, #0f172a) !important; }
+.gcard-screen { background-color: color-mix(in srgb, var(--gc, #1F6FB2) 40%, #0f172a) !important; }
 .vflash-front { background-color: #1e293b !important; }
-.vflash-back { background-color: #0d9488 !important; }
+.vflash-back { background-color: #1F6FB2 !important; }
 .rev-card-front, .rev-card-back { background-color: #1a1530 !important; }
 .ll-embed-face { background-color: color-mix(in srgb, var(--c, var(--ll-teal)) 8%, var(--surface-card)) !important; }
 

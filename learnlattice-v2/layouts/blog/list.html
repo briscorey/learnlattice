@@ -13,7 +13,7 @@
   <div class="bl-hero-inner{{ if not $heroHasImg }} bl-hero-inner--text-only{{ end }}">
     <div class="bl-hero-text">
       <div class="bl-hero-kicker">
-        <span class="bl-kicker-label">Latest</span>
+        <span class="bl-kicker-label">newest page</span>
         {{ with $latest.Params.pillar }}
         <span class="bl-pillar bl-pillar--{{ . | urlize }}">{{ . }}</span>
         {{ end }}
@@ -46,21 +46,21 @@
   </div>
 </section>
 
-<!-- ── POST GRID (compact text-only) ── -->
+<!-- ── POST LIST (notebook contents page) ── -->
 <section class="bl-grid-section">
   <div class="bl-grid" id="blGrid">
     {{ range $rest }}
     {{ $pillar := .Params.pillar | default "Craft" | urlize }}
     <a href="{{ .RelPermalink }}" class="bl-card" data-pillar="{{ $pillar }}">
-      <div class="bl-card-meta">
-        {{ with .Params.pillar }}
-        <span class="bl-pillar bl-pillar--{{ . | urlize }}">{{ . }}</span>
-        {{ end }}
-        <time>{{ .Date.Format "Jan 2" }}</time>
-        {{ with .Params.reading_time }}<span>· {{ . }} min</span>{{ end }}
+      <time class="bl-card-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan" }}<small>{{ .Date.Format "2006" }}</small></time>
+      <div class="bl-card-main">
+        <h2 class="bl-card-title">{{ .Title }}</h2>
+        <p class="bl-card-desc">{{ .Description | truncate 140 }}</p>
       </div>
-      <h2 class="bl-card-title">{{ .Title }}</h2>
-      <p class="bl-card-desc">{{ .Description | truncate 100 }}</p>
+      <div class="bl-card-meta">
+        {{ with .Params.pillar }}<span class="bl-pillar bl-pillar--{{ . | urlize }}">{{ . }}</span>{{ end }}
+        {{ with .Params.reading_time }}<span>{{ . }} min</span>{{ end }}
+      </div>
     </a>
     {{ end }}
   </div>

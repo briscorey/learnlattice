@@ -23,21 +23,21 @@ The fix wasn't a better template. It was realising a TSC only has one job: **hel
 
 ## The three moves
 
-{{< figure-box title="Descriptor → clarification in three moves" kind="Method" color="#7c3aed" >}}
+{{< figure-box title="Descriptor → clarification in three moves" kind="Method" color="#C0186A" >}}
 <svg viewBox="0 0 760 230" role="img" aria-label="Three steps: keep the command term, swap general words for task words, add a looks-like example">
   <g font-size="15" font-weight="700" text-anchor="middle">
-    <rect x="10" y="40" width="220" height="150" rx="18" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/>
-    <text x="120" y="78" fill="#0f766e" font-size="34">①</text>
+    <rect x="10" y="40" width="220" height="150" rx="18" fill="#E3EEF8" stroke="#1F6FB2" stroke-width="2.5"/>
+    <text x="120" y="78" fill="#185A92" font-size="34">①</text>
     <text x="120" y="112" fill="#134e4a">Keep the</text><text x="120" y="132" fill="#134e4a">command term</text>
-    <text x="120" y="162" fill="#0f766e" font-weight="500" font-size="13">"describe", "explain"…</text>
-    <rect x="270" y="40" width="220" height="150" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
-    <text x="380" y="78" fill="#b45309" font-size="34">②</text>
+    <text x="120" y="162" fill="#185A92" font-weight="500" font-size="13">"describe", "explain"…</text>
+    <rect x="270" y="40" width="220" height="150" rx="18" fill="#F7EADB" stroke="#A0550C" stroke-width="2.5"/>
+    <text x="380" y="78" fill="#85460A" font-size="34">②</text>
     <text x="380" y="112" fill="#78350f">Swap general words</text><text x="380" y="132" fill="#78350f">for task words</text>
-    <text x="380" y="162" fill="#b45309" font-weight="500" font-size="13">"a scientific issue" → "plastic"</text>
-    <rect x="530" y="40" width="220" height="150" rx="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
-    <text x="640" y="78" fill="#6d28d9" font-size="34">③</text>
+    <text x="380" y="162" fill="#85460A" font-weight="500" font-size="13">"a scientific issue" → "plastic"</text>
+    <rect x="530" y="40" width="220" height="150" rx="18" fill="#F9E1EC" stroke="#C0186A" stroke-width="2.5"/>
+    <text x="640" y="78" fill="#9E1457" font-size="34">③</text>
     <text x="640" y="112" fill="#4c1d95">Add a "looks like"</text><text x="640" y="132" fill="#4c1d95">example</text>
-    <text x="640" y="162" fill="#6d28d9" font-weight="500" font-size="13">one line, not a model answer</text>
+    <text x="640" y="162" fill="#9E1457" font-weight="500" font-size="13">one line, not a model answer</text>
   </g>
   <path d="M236 115 h26" stroke="#94a3b8" stroke-width="5"/><path d="M496 115 h26" stroke="#94a3b8" stroke-width="5"/>
   <polygon points="262,107 272,115 262,123" fill="#94a3b8"/><polygon points="522,107 532,115 522,123" fill="#94a3b8"/>
@@ -67,7 +67,7 @@ Notice what I didn't do. I didn't write the whole answer, and I didn't remove th
 
 The task: a matchstick pattern investigation.
 
-{{< figure-box title="Same band, before and after" kind="Before / After" color="#d97706" >}}
+{{< figure-box title="Same band, before and after" kind="Before / After" color="#A0550C" >}}
 <div class="ll-twocol">
 <div class="bad"><h4>Copied from the guide</h4><p>The student describes patterns as general rules consistent with findings.</p></div>
 <div class="good"><h4>Clarified for this task</h4><p>You write a rule that gives the number of matchsticks for <em>any</em> stage <em>n</em>, using words or algebra, and it works for every stage in your table. <br><small>Looks like: "sticks = 3n + 1, because each new square adds 3 sticks to the first one."</small></p></div>

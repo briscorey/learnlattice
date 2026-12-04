@@ -21,15 +21,15 @@ The last week of term is when I finally have time to think about the year instea
 
 Here's what stuck.
 
-{{< figure-box title="2026 at a glance" kind="Year in review" color="#7c3aed" >}}
+{{< figure-box title="2026 at a glance" kind="Year in review" color="#C0186A" >}}
 <svg viewBox="0 0 760 150" role="img" aria-label="Timeline of five changes across the year">
   <rect x="30" y="68" width="700" height="10" rx="5" fill="#cbd5e1"/>
   <g text-anchor="middle" font-weight="700" font-size="13">
-    <circle cx="80" cy="73" r="20" fill="#0d9488"/><text x="80" y="120" fill="#0f766e">Phenomena</text><text x="80" y="137" fill="#0f766e">first</text>
-    <circle cx="230" cy="73" r="20" fill="#0ea5e9"/><text x="230" y="120" fill="#0369a1">Scoring built</text><text x="230" y="137" fill="#0369a1">into tasks</text>
-    <circle cx="380" cy="73" r="20" fill="#7c3aed"/><text x="380" y="120" fill="#6d28d9">Games as the</text><text x="380" y="137" fill="#6d28d9">mechanic</text>
-    <circle cx="530" cy="73" r="20" fill="#d97706"/><text x="530" y="120" fill="#b45309">Practice from</text><text x="530" y="137" fill="#b45309">their own data</text>
-    <circle cx="680" cy="73" r="20" fill="#e11d48"/><text x="680" y="120" fill="#be123c">Enhanced MYP</text><text x="680" y="137" fill="#be123c">prep</text>
+    <circle cx="80" cy="73" r="20" fill="#1F6FB2"/><text x="80" y="120" fill="#185A92">Phenomena</text><text x="80" y="137" fill="#185A92">first</text>
+    <circle cx="230" cy="73" r="20" fill="#3D86C6"/><text x="230" y="120" fill="#0369a1">Scoring built</text><text x="230" y="137" fill="#0369a1">into tasks</text>
+    <circle cx="380" cy="73" r="20" fill="#C0186A"/><text x="380" y="120" fill="#9E1457">Games as the</text><text x="380" y="137" fill="#9E1457">mechanic</text>
+    <circle cx="530" cy="73" r="20" fill="#A0550C"/><text x="530" y="120" fill="#85460A">Practice from</text><text x="530" y="137" fill="#85460A">their own data</text>
+    <circle cx="680" cy="73" r="20" fill="#C0186A"/><text x="680" y="120" fill="#be123c">Enhanced MYP</text><text x="680" y="137" fill="#be123c">prep</text>
   </g>
 </svg>
 {{< /figure-box >}}

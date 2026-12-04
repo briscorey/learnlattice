@@ -3,7 +3,7 @@
   LL.mods.graph = function (el) {
     var ta = el.querySelector('textarea'), svg = el.querySelector('[data-graph]'), tb = el.querySelector('[data-table]');
     var fitBtn = el.querySelector('[data-fit]'), anBtn = el.querySelector('[data-anom]'), status = el.querySelector('[data-status]');
-    var col = LL.css(el, '--c', '#0284c7'), bad = LL.css(el, '--ll-bad', '#e11d48');
+    var col = LL.css(el, '--c', '#1F6FB2'), bad = LL.css(el, '--ll-bad', '#C0186A');
     var state = { fit: false, anom: false };
     function parse() {
       var lines = ta.value.trim().split(/\n+/), head = ['x', 'y'], pts = [];

@@ -5,7 +5,7 @@ url: "/assessment/criterion-b/"
 layout: "rubric-card"
 criterion: "B"
 criterion_name: "Investigating Patterns"
-color: "#2563eb"
+color: "#1F6FB2"
 ---
 
 ## What Is MYP Criterion B?

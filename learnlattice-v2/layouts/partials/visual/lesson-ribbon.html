@@ -14,7 +14,7 @@
   {{- $segs = $segs | append (dict "time" $time "desc" $desc "mins" $mins) -}}
 {{- end -}}
 <figure class="ll-ribbon ll-reveal" aria-label="Lesson timeline">
-  <figcaption class="ll-ribbon-title"><span>⏱ Lesson at a glance</span><span>{{ $total }} min</span></figcaption>
+  <figcaption class="ll-ribbon-title"><span>Lesson at a glance</span><span>{{ $total }} min</span></figcaption>
   <div class="ll-ribbon-bar">
     {{- range $segs }}
     <div class="ll-ribbon-seg" style="--w:{{ .mins }}" title="{{ .time }}: {{ .desc }}"><b>{{ .time }}</b><span>{{ .desc }}</span></div>

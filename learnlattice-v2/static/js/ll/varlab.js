@@ -8,7 +8,7 @@
   ];
   function rnd(seed) { var x = Math.sin(seed) * 10000; return x - Math.floor(x); }
   LL.mods.varlab = function (el) {
-    var col = LL.css(el, '--c', '#d97706');
+    var col = LL.css(el, '--c', '#A0550C');
     var host = el.querySelector('[data-vars]'), trialsSel = el.querySelector('[data-trials]'), run = el.querySelector('[data-run]');
     var status = el.querySelector('[data-status]'), tb = el.querySelector('[data-table]'), svg = el.querySelector('[data-graph]');
     var roles = {}; var seed = 1;

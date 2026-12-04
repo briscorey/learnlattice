@@ -6,7 +6,7 @@
     var play = el.querySelector('[data-play]'), step = el.querySelector('[data-step]'), dye = el.querySelector('[data-dye]');
     var pills = el.querySelectorAll('[data-state]'), status = el.querySelector('[data-status]');
     var mp = parseFloat(el.getAttribute('data-mp') || '0'), bp = parseFloat(el.getAttribute('data-bp') || '100');
-    var col = LL.css(el, '--c', '#0284c7'), dyeCol = LL.css(el, '--ll-pink', '#db2777');
+    var col = LL.css(el, '--c', '#1F6FB2'), dyeCol = LL.css(el, '--ll-pink', '#C0186A');
     var W = 640, H = 360, N = 64, R = 9; cv.width = W * 2; cv.height = H * 2; ctx.scale(2, 2);
     var running = !LL.reducedMotion, ps = [];
     var cols = 8, rows = 8, gx = W / 2 - (cols - 1) * 20 / 2, gy = H - 30 - (rows - 1) * 20;

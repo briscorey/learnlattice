@@ -41,24 +41,24 @@ This one appears with expansion. A metal ball doesn't fit through a ring after h
 
 **What fixes it:** the ball-and-ring demonstration, followed by students acting it out. Five students stand in a row, arms touching, and shuffle on the spot (vibrating). "Heat" them, they move more, and the row gets longer. Nobody got bigger. Everyone just needed more room to move.
 
-{{< figure-box title="Heating changes the movement and the spaces, not the particles" kind="Key diagram" color="#e11d48" >}}
+{{< figure-box title="Heating changes the movement and the spaces, not the particles" kind="Key diagram" color="#C0186A" >}}
 <svg viewBox="0 0 760 200" role="img" aria-label="Cold particles close together and slow, hot particles same size but further apart and faster">
   <g>
-    <rect x="20" y="20" width="320" height="160" rx="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+    <rect x="20" y="20" width="320" height="160" rx="18" fill="#E3EEF8" stroke="#1F6FB2" stroke-width="2.5"/>
     <text x="180" y="50" text-anchor="middle" font-weight="700" font-size="16" fill="#075985">Cold </text>
-    <g fill="#0284c7">
+    <g fill="#1F6FB2">
       <circle cx="110" cy="95" r="14"/><circle cx="140" cy="95" r="14"/><circle cx="170" cy="95" r="14"/><circle cx="200" cy="95" r="14"/><circle cx="230" cy="95" r="14"/>
       <circle cx="110" cy="125" r="14"/><circle cx="140" cy="125" r="14"/><circle cx="170" cy="125" r="14"/><circle cx="200" cy="125" r="14"/><circle cx="230" cy="125" r="14"/>
     </g>
     <text x="180" y="165" text-anchor="middle" font-size="13" fill="#075985">small vibrations, close together</text>
-    <rect x="420" y="20" width="320" height="160" rx="18" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5"/>
+    <rect x="420" y="20" width="320" height="160" rx="18" fill="#ffe4e6" stroke="#C0186A" stroke-width="2.5"/>
     <text x="580" y="50" text-anchor="middle" font-weight="700" font-size="16" fill="#9f1239">Hot </text>
-    <g fill="#e11d48">
+    <g fill="#C0186A">
       <circle cx="470" cy="90" r="14"/><circle cx="515" cy="100" r="14"/><circle cx="560" cy="86" r="14"/><circle cx="610" cy="98" r="14"/><circle cx="660" cy="88" r="14"/>
       <circle cx="480" cy="135" r="14"/><circle cx="530" cy="128" r="14"/><circle cx="580" cy="138" r="14"/><circle cx="630" cy="130" r="14"/><circle cx="690" cy="126" r="14"/>
     </g>
     <text x="580" y="165" text-anchor="middle" font-size="13" fill="#9f1239">same particles, more movement, bigger gaps</text>
-    <path d="M350 100 h56" stroke="#7c3aed" stroke-width="5"/><polygon points="406,92 418,100 406,108" fill="#7c3aed"/>
+    <path d="M350 100 h56" stroke="#C0186A" stroke-width="5"/><polygon points="406,92 418,100 406,108" fill="#C0186A"/>
   </g>
 </svg>
 {{< /figure-box >}}

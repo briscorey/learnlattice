@@ -10,7 +10,7 @@
   <meta name="description" content="{{ if and (eq .Section "resources") (not .Params.seo_description) (not .Description) (not .IsNode) }}Free MYP {{ with index (.Params.subjects | default slice) 0 }}{{ . }}{{ end }} {{ with index (.Params.resource_types | default (slice "resource")) 0 }}{{ . | lower }}{{ end }} for {{ delimit (.Params.year_levels | default (slice "middle school")) ", " }}. Inquiry-based, classroom-ready, with teacher moves and EAL scaffolds.{{ else }}{{ partial "page-description.html" . | truncate 160 }}{{ end }}">
   {{/* ── noindex tag/taxonomy list pages to focus crawl budget ── */}}
   {{ if and .IsNode (in (slice "tag" "resource_type") .Data.Singular) }}<meta name="robots" content="noindex, follow">{{ else }}<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">{{ end }}
-  <meta name="theme-color" content="#0D9488">
+  <meta name="theme-color" content="#1F6FB2">
   <!-- Search Console verification. replace XXXX with your codes -->
   <!-- <meta name="google-site-verification" content="XXXX"> -->
   <!-- <meta name="msvalidate.01" content="XXXX"> -->
@@ -82,7 +82,7 @@
 
   {{ block "scripts" . }}{{ end }}
   <script src="/js/micro-interactions.js?v=20260323" defer></script>
-  {{ if eq .Section "resources" }}<script src="/js/curiosity.js?v=20260323" defer></script>{{ end }}
+  {{ if eq .Section "resources" }}<script src="/js/curiosity.js?v=20261204" defer></script>{{ end }}
 
   <!-- KaTeX auto-render (only on resource pages) -->
   {{ if and (eq .Section "resources") (not (eq (.Params.layout | default "") "game")) (or (in .RawContent "$$") (in .RawContent "\\(")) }}

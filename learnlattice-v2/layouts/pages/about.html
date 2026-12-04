@@ -1,127 +1,103 @@
 {{ define "main" }}
-{{ $resources := where .Site.RegularPages "Section" "resources" }}
-{{ $blogPosts := where .Site.RegularPages "Section" "blog" }}
-{{ $flagships := where $resources "Params.teacher_moves" "ne" nil }}
+{{ $blogPosts := where (where .Site.RegularPages "Section" "blog") "Date" "le" now }}
 
-{{/* ── HERO. tight, personal, immediate ── */}}
-<section class="abt-hero">
-  <div class="abt-hero-inner">
-    <div class="abt-hero-kicker">About · Corey Zocchi</div>
-    <h1>The classroom should feel like students are <em>doing</em> mathematics — not watching it.</h1>
-    <p>MYP Mathematics & Science · More than a decade in Australian state schools and international schools</p>
+<div class="abn">
+
+{{/* ── A page from the notebook: who I am, and my desk ── */}}
+<section class="abn-hero">
+  <div class="abn-hero-text">
+    <p class="ll-hand abn-hi">Hi, I'm Corey.</p>
+    <h1>The classroom should feel like students are <mark class="nb-mark">doing</mark> mathematics, not watching it.</h1>
+    <p class="abn-lead">I teach MYP Science and Maths. More than a decade in classrooms, in Australian state schools and international schools. Everything on this site is something I made for my own lessons first.</p>
   </div>
+  <figure class="abn-desk">
+    {{ partial "visual/ink-desk.html" . }}
+    <figcaption class="ll-hand">My desk on a Sunday, more or less.</figcaption>
+  </figure>
 </section>
 
-{{/* ── THE MOMENT + NUMBERS. story that hooks, stats that ground ── */}}
-<section class="abt-story">
-  <div class="abt-story-inner">
-    <div class="abt-story-text">
-      <blockquote>
-        <p>I drew a staircase on the board. One step: 1 block. Two steps: 3 blocks. Three steps: 6.</p>
-        <p>I wrote: <strong>"How many blocks for 100 steps?"</strong></p>
-        <p>Then I stopped talking.</p>
-        <p>For two full minutes, every student was thinking. Not because I told them to — because the question wouldn't let them stop.</p>
-      </blockquote>
-      <p class="abt-story-punchline">That's what I want every lesson to feel like. That's what I build for.</p>
-      <a href="/resources/the-staircase-problem-algebra-investigation/" class="abt-story-link">Try this investigation →</a>
-    </div>
-    <div class="abt-story-stats">
-      <div class="abt-stat"><span class="abt-stat-num">{{ len $resources }}</span><span class="abt-stat-label">Free resources</span></div>
-      <div class="abt-stat"><span class="abt-stat-num">{{ len $flagships }}</span><span class="abt-stat-label">Full teaching layers</span></div>
-      <div class="abt-stat"><span class="abt-stat-num">10+</span><span class="abt-stat-label">Years in classrooms</span></div>
-      <div class="abt-stat"><span class="abt-stat-num">0</span><span class="abt-stat-label">Paywalls</span></div>
-    </div>
+{{/* ── The moment ── */}}
+<section class="abn-story">
+  <div class="abn-story-text">
+    <h2>The two minutes that started this</h2>
+    <p>I drew a staircase on the board. One step: 1 block. Two steps: 3 blocks. Three steps: 6.</p>
+    <p>I wrote: <strong>"How many blocks for 100 steps?"</strong></p>
+    <p>Then I stopped talking.</p>
+    <p>For two full minutes, every student was thinking. Not because I told them to, but because the question wouldn't let them stop.</p>
+    <p class="abn-punch">That's what I want every lesson to feel like. That's what I build for.</p>
+    <a href="/resources/the-staircase-problem-algebra-investigation/" class="abn-link">Try the staircase investigation</a>
   </div>
+  <figure class="abn-stairs">
+    {{ partial "visual/ink-staircase.html" . }}
+  </figure>
 </section>
 
-{{/* ── THREE BELIEFS. compact horizontal strip ── */}}
-<section class="abt-beliefs">
-  <div class="abt-beliefs-inner">
-    <div class="abt-belief">
-      <span class="abt-belief-num">01</span>
-      <div>
-        <h3>Confusion is the entry point.</h3>
-        <p>The moment a student says "that doesn't make sense" is the most valuable moment in the lesson.</p>
-      </div>
-    </div>
-    <div class="abt-belief">
-      <span class="abt-belief-num">02</span>
-      <div>
-        <h3>Every student has a mathematical identity.</h3>
-        <p>Teaching either protects it or damages it. Open tasks and low-floor high-ceiling problems are the repair.</p>
-      </div>
-    </div>
-    <div class="abt-belief">
-      <span class="abt-belief-num">03</span>
-      <div>
-        <h3>Precision in planning produces freedom.</h3>
-        <p>When you know exactly what understanding looks like, you can improvise without losing the destination.</p>
-      </div>
-    </div>
-  </div>
+{{/* ── Three things I believe ── */}}
+<section class="abn-beliefs">
+  <h2>Three things I believe about teaching</h2>
+  <ol class="abn-belief-list">
+    <li class="nb-tone-copper"><h3>Confusion is the entry point.</h3><p>The moment a student says "that doesn't make sense" is the most valuable moment in the lesson.</p></li>
+    <li class="nb-tone-chlorophyll"><h3>Every student has a mathematical identity.</h3><p>Teaching either protects it or damages it. Open tasks and low-floor, high-ceiling problems are the repair.</p></li>
+    <li class="nb-tone-iodine"><h3>Precision in planning produces freedom.</h3><p>When you know exactly what understanding looks like, you can improvise without losing the destination.</p></li>
+  </ol>
 </section>
 
-{{/* ── ORIGIN. why this exists ── */}}
-<section class="abt-origin">
-  <div class="abt-origin-inner">
-    <div class="abt-section-label">Origin</div>
+{{/* ── Why it exists, why it's free, what's next ── */}}
+<section class="abn-why">
+  <div class="abn-why-text">
     <h2>Why LearnLattice exists</h2>
-    <div class="abt-origin-body">
-      <p>I needed tasks that were genuinely open — low enough for students building fraction fluency, high enough for students ready for rate of change. Everything I found was too procedural or too thin on MYP alignment.</p>
-      <p>So I built the task I needed. Then the next one. After two years of accumulating things I'd actually used in a classroom, I built the site to share them.</p>
-      <p>The pedagogical design is mine. The classroom testing is mine. AI helped scale the infrastructure. Everything is free and always will be.</p>
-      <div class="abt-origin-tags">
-        <span>Hugo</span><span>Cloudflare Pages</span><span>Claude AI</span><span>CC BY-SA 4.0</span>
-      </div>
-    </div>
+    <p>I needed tasks that were genuinely open: low enough for students building fraction fluency, high enough for students ready for rate of change. Everything I found was too procedural or too thin on MYP alignment.</p>
+    <p>So I built the task I needed. Then the next one. After two years of collecting things I'd actually used in a classroom, I built the site to share them.</p>
+    <p>The teaching design is mine, and so is the classroom testing. AI helps me with the website itself. Everything is free under a CC BY-SA licence and always will be.</p>
   </div>
+  <aside class="nb-sticky abn-now">
+    <h2>What I'm working on</h2>
+    <ul>
+      <li>Redrawing this site so it looks like my actual notebook</li>
+      <li>A font made from my own handwriting, for the margin notes</li>
+      <li>New browser games for the units I'm teaching this year</li>
+      <li>Two blog posts a week, written up from real lessons</li>
+    </ul>
+  </aside>
 </section>
 
-{{/* ── INFLUENCES. compact list ── */}}
-<section class="abt-influences">
-  <div class="abt-influences-inner">
-    <div class="abt-section-label">Influences</div>
-    <h2>Six thinkers who changed how I teach</h2>
-    <p class="abt-influences-sub">Not because I read their books — because I tried their ideas on a Tuesday morning and watched what happened.</p>
-    <div class="abt-influences-grid">
-      <div class="abt-inf"><strong>Peter Liljedahl</strong> <span>Thinking Classrooms</span><p>Vertical surfaces, random groups, and the courage to stop talking.</p></div>
-      <div class="abt-inf"><strong>Jo Boaler</strong> <span>Mathematical Mindsets</span><p>No speed pressure. No "gifted" labels. Low floor, no ceiling.</p></div>
-      <div class="abt-inf"><strong>Dylan Wiliam</strong> <span>Formative Assessment</span><p>Hinge questions that tell you in real time what a room understands.</p></div>
-      <div class="abt-inf"><strong>Dan Meyer</strong> <span>Be Less Helpful</span><p>The image before the question. The question before the method.</p></div>
-      <div class="abt-inf"><strong>Seymour Papert</strong> <span>Constructionism</span><p>Students learn by building. Name it after they've made it.</p></div>
-      <div class="abt-inf"><strong>Jerome Bruner</strong> <span>CPA Progression</span><p>Concrete → Pictorial → Abstract. Mirrors how understanding forms.</p></div>
-    </div>
-    <a href="/blog/the-thinkers-who-shaped-my-practice/" class="abt-link">Read the full blog post →</a>
-  </div>
+{{/* ── Influences ── */}}
+<section class="abn-people">
+  <h2>Six people whose ideas I borrowed</h2>
+  <p class="abn-sub">Not because I read their books, but because I tried their ideas on a Tuesday morning and watched what happened.</p>
+  <dl class="abn-people-list">
+    <div><dt>Peter Liljedahl <span>Thinking Classrooms</span></dt><dd>Vertical surfaces, random groups, and the courage to stop talking.</dd></div>
+    <div><dt>Jo Boaler <span>Mathematical Mindsets</span></dt><dd>No speed pressure. No "gifted" labels. Low floor, no ceiling.</dd></div>
+    <div><dt>Dylan Wiliam <span>Formative assessment</span></dt><dd>Hinge questions that tell you in real time what a room understands.</dd></div>
+    <div><dt>Dan Meyer <span>Be less helpful</span></dt><dd>The image before the question. The question before the method.</dd></div>
+    <div><dt>Seymour Papert <span>Constructionism</span></dt><dd>Students learn by building. Name it after they've made it.</dd></div>
+    <div><dt>Jerome Bruner <span>Concrete, pictorial, abstract</span></dt><dd>The order in which understanding actually forms.</dd></div>
+  </dl>
+  <a href="/blog/the-thinkers-who-shaped-my-practice/" class="abn-link">Read the full post</a>
 </section>
 
-{{/* ── BLOG PREVIEW ── */}}
+{{/* ── Latest writing ── */}}
 {{ if $blogPosts }}
-<section class="abt-blog">
-  <div class="abt-blog-inner">
-    <div class="abt-section-label">From the blog</div>
-    <h2>Writing from inside the classroom</h2>
-    <div class="abt-blog-grid">
-      {{ range first 3 $blogPosts }}
-      <a href="{{ .RelPermalink }}" class="abt-blog-card">
-        {{ with .Params.pillar }}<span class="abt-blog-pillar">{{ . }}</span>{{ end }}
-        <h3>{{ .Title }}</h3>
-        <p>{{ .Description | truncate 90 }}</p>
-      </a>
-      {{ end }}
-    </div>
-    <a href="/blog/" class="abt-link">All posts →</a>
-  </div>
+<section class="abn-blog">
+  <h2>Latest from my notebook</h2>
+  <ul class="nb-posts">
+    {{ range first 3 $blogPosts.ByDate.Reverse }}
+    <li class="nb-post"><a href="{{ .RelPermalink }}"><span class="nb-meta">{{ .Date.Format "2 January" }}{{ with .Params.reading_time }} · {{ . }} min read{{ end }}</span><span class="nb-post-title">{{ .Title }}</span></a></li>
+    {{ end }}
+  </ul>
+  <a href="/blog/" class="abn-link">All posts</a>
 </section>
 {{ end }}
 
-{{/* ── CONTACT. minimal ── */}}
-<section class="abt-contact" id="contact">
-  <div class="abt-contact-inner">
-    <h2>Get in touch</h2>
-    <p>Suggestions, corrections, collaboration ideas. I'd love to hear from you.</p>
-    <a href="mailto:corey@learnlattice.org" class="abt-contact-email">corey@learnlattice.org</a>
-  </div>
+{{/* ── Contact ── */}}
+<section class="abn-contact" id="contact">
+  <aside class="nb-sticky abn-write">
+    <h2>Write to me</h2>
+    <p>Suggestions, corrections, a lesson that went better (or worse) than mine. I read everything.</p>
+    <p><a href="mailto:corey@learnlattice.org">corey@learnlattice.org</a></p>
+    <p class="nb-sign ll-hand">Corey</p>
+  </aside>
 </section>
 
+</div>
 {{ end }}

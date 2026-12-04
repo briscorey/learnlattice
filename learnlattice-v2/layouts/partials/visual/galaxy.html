@@ -2,14 +2,14 @@
        arranged on rings around the library. Static SVG; only the rings drift. */ -}}
 {{- $terms := index site.Taxonomies "key-concepts" -}}
 {{- $res := where site.RegularPages "Section" "resources" -}}
-{{- $subjects := slice (dict "n" "Mathematics" "u" "/subjects/mathematics/" "c" "#4f46e5") (dict "n" "Biology" "u" "/subjects/biology/" "c" "#16a34a") (dict "n" "Chemistry" "u" "/subjects/chemistry/" "c" "#e11d48") (dict "n" "Physics" "u" "/subjects/physics/" "c" "#0284c7") (dict "n" "Earth & Space" "u" "/subjects/earth-science/" "c" "#d97706") (dict "n" "Ecology" "u" "/subjects/ecology/" "c" "#0d9488") -}}
-{{- $palette := slice "#0d9488" "#0284c7" "#7c3aed" "#db2777" "#d97706" "#16a34a" "#4f46e5" "#e11d48" -}}
+{{- $subjects := slice (dict "n" "Mathematics" "u" "/subjects/mathematics/" "c" "#C0186A") (dict "n" "Biology" "u" "/subjects/biology/" "c" "#2E7A4C") (dict "n" "Chemistry" "u" "/subjects/chemistry/" "c" "#C0186A") (dict "n" "Physics" "u" "/subjects/physics/" "c" "#1F6FB2") (dict "n" "Earth & Space" "u" "/subjects/earth-science/" "c" "#A0550C") (dict "n" "Ecology" "u" "/subjects/ecology/" "c" "#1F6FB2") -}}
+{{- $palette := slice "#1F6FB2" "#1F6FB2" "#C0186A" "#C0186A" "#A0550C" "#2E7A4C" "#C0186A" "#C0186A" -}}
 {{- $cx := 450.0 -}}{{- $cy := 270.0 -}}
 <figure class="ll-galaxy" aria-labelledby="galaxy-cap">
 <svg viewBox="0 0 900 540" role="img" aria-labelledby="galaxy-cap">
   <defs>
-    <radialGradient id="gx-core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#0d9488"/></radialGradient>
-    <radialGradient id="gx-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7c3aed" stop-opacity=".22"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gx-core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#A9CDEF"/><stop offset="1" stop-color="#1F6FB2"/></radialGradient>
+    <radialGradient id="gx-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#C0186A" stop-opacity=".22"/><stop offset="1" stop-color="#C0186A" stop-opacity="0"/></radialGradient>
   </defs>
   <circle cx="450" cy="270" r="265" fill="url(#gx-glow)"/>
   <g class="ll-orbit"><circle cx="450" cy="270" r="140" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="2" stroke-dasharray="4 10"/></g>

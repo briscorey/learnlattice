@@ -23,12 +23,12 @@ The format was doing the opposite of what the criterion wants. So I changed the 
 
 ## First, what the criterion actually needs
 
-{{< figure-box title="Four strands, four questions" kind="Criterion D" color="#d97706" >}}
+{{< figure-box title="Four strands, four questions" kind="Criterion D" color="#A0550C" >}}
 <ul class="ll-mini-grid">
-<li style="--mc:#0d9488"><b>i. The science</b>How is science being used to tackle this problem?</li>
-<li style="--mc:#7c3aed"><b>ii. Implications</b>Who's affected, how, and on balance is it worth it?</li>
-<li style="--mc:#0ea5e9"><b>iii. Communication</b>Is it clear, with the right scientific words?</li>
-<li style="--mc:#e11d48"><b>iv. Sources</b>Where did the information come from?</li>
+<li style="--mc:#1F6FB2"><b>i. The science</b>How is science being used to tackle this problem?</li>
+<li style="--mc:#C0186A"><b>ii. Implications</b>Who's affected, how, and on balance is it worth it?</li>
+<li style="--mc:#3D86C6"><b>iii. Communication</b>Is it clear, with the right scientific words?</li>
+<li style="--mc:#C0186A"><b>iv. Sources</b>Where did the information come from?</li>
 </ul>
 {{< /figure-box >}}
 

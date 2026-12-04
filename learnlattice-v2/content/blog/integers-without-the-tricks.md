@@ -31,7 +31,7 @@ Every calculation is a walk on a number line. Three questions:
 2. **Which way do I face?** Adding: face the positive direction. Subtracting: face the negative direction.
 3. **Do I walk forwards or backwards?** A positive number: forwards. A negative number: backwards.
 
-{{< figure-box title="5 − (−3): face left, walk backwards" kind="Model" color="#7c3aed" >}}
+{{< figure-box title="5 − (−3): face left, walk backwards" kind="Model" color="#C0186A" >}}
 <svg viewBox="0 0 760 210" role="img" aria-label="Number line from minus 2 to 10. Start at 5, face left, walk backwards 3 steps to land on 8">
   <line x1="30" y1="140" x2="730" y2="140" stroke="#334155" stroke-width="3"/>
   <polygon points="730,132 746,140 730,148" fill="#334155"/><polygon points="30,132 14,140 30,148" fill="#334155"/>
@@ -39,16 +39,16 @@ Every calculation is a walk on a number line. Three questions:
     <g stroke="#334155" stroke-width="2.5">
       <line x1="80" y1="132" x2="80" y2="148"/><line x1="135" y1="132" x2="135" y2="148"/><line x1="190" y1="132" x2="190" y2="148"/><line x1="245" y1="132" x2="245" y2="148"/><line x1="300" y1="132" x2="300" y2="148"/><line x1="355" y1="132" x2="355" y2="148"/><line x1="410" y1="132" x2="410" y2="148"/><line x1="465" y1="132" x2="465" y2="148"/><line x1="520" y1="132" x2="520" y2="148"/><line x1="575" y1="132" x2="575" y2="148"/><line x1="630" y1="132" x2="630" y2="148"/><line x1="685" y1="132" x2="685" y2="148"/>
     </g>
-    <text x="80" y="172">−2</text><text x="135" y="172">−1</text><text x="190" y="172">0</text><text x="245" y="172">1</text><text x="300" y="172">2</text><text x="355" y="172">3</text><text x="410" y="172">4</text><text x="465" y="172" fill="#0d9488">5</text><text x="520" y="172">6</text><text x="575" y="172">7</text><text x="630" y="172" fill="#e11d48">8</text><text x="685" y="172">9</text>
+    <text x="80" y="172">−2</text><text x="135" y="172">−1</text><text x="190" y="172">0</text><text x="245" y="172">1</text><text x="300" y="172">2</text><text x="355" y="172">3</text><text x="410" y="172">4</text><text x="465" y="172" fill="#1F6FB2">5</text><text x="520" y="172">6</text><text x="575" y="172">7</text><text x="630" y="172" fill="#C0186A">8</text><text x="685" y="172">9</text>
   </g>
-  <circle cx="465" cy="140" r="11" fill="#0d9488"/>
-  <text x="465" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#0d9488">start</text>
+  <circle cx="465" cy="140" r="11" fill="#1F6FB2"/>
+  <text x="465" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#1F6FB2">start</text>
   
-  <text x="430" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3aed">faces left (subtract)</text>
-  <path d="M470 88 q80 -55 160 0" fill="none" stroke="#e11d48" stroke-width="4" stroke-dasharray="7 5"/>
-  <polygon points="628,80 640,92 624,94" fill="#e11d48"/>
-  <text x="560" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#e11d48">walks backwards 3 (negative)</text>
-  <circle cx="630" cy="140" r="11" fill="#e11d48"/>
+  <text x="430" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#C0186A">faces left (subtract)</text>
+  <path d="M470 88 q80 -55 160 0" fill="none" stroke="#C0186A" stroke-width="4" stroke-dasharray="7 5"/>
+  <polygon points="628,80 640,92 624,94" fill="#C0186A"/>
+  <text x="560" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#C0186A">walks backwards 3 (negative)</text>
+  <circle cx="630" cy="140" r="11" fill="#C0186A"/>
 </svg>
 {{< /figure-box >}}
 
@@ -65,7 +65,7 @@ Some students find the walking model confusing. For them, I use counters: yellow
 
 That second one is the moment. Adding zero pairs so you can take something away is a genuinely clever idea, and students who get it understand subtraction more deeply than the rule ever gives them.
 
-{{< figure-box title="Taking away what isn't there" kind="Zero pairs" color="#d97706" >}}
+{{< figure-box title="Taking away what isn't there" kind="Zero pairs" color="#A0550C" >}}
 <svg viewBox="0 0 760 150" role="img" aria-label="Five yellow counters plus three zero pairs; remove three red counters; eight yellow remain">
   <g>
     <g fill="#facc15" stroke="#a16207" stroke-width="2"><circle cx="40" cy="70" r="16"/><circle cx="80" cy="70" r="16"/><circle cx="120" cy="70" r="16"/><circle cx="160" cy="70" r="16"/><circle cx="200" cy="70" r="16"/></g>
@@ -76,7 +76,7 @@ That second one is the moment. Adding zero pairs so you can take something away 
     <path d="M455 74 l98 30 M553 74 l-98 30" stroke="#991b1b" stroke-width="3"/>
     <text x="420" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">add 3 zero pairs, take away 3 reds</text>
     <text x="600" y="78" font-size="26" font-weight="700" fill="#64748b">→</text>
-    <text x="680" y="84" text-anchor="middle" font-size="34" font-weight="800" fill="#16a34a">8</text>
+    <text x="680" y="84" text-anchor="middle" font-size="34" font-weight="800" fill="#2E7A4C">8</text>
   </g>
 </svg>
 {{< /figure-box >}}

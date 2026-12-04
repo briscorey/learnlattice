@@ -13,9 +13,11 @@
 {{- if $p.hints }}{{ $items = $items | append "Hints" }}{{ end -}}
 {{- if $p.handout_url }}{{ $items = $items | append "Handout" }}{{ end -}}
 {{- if ge (len $items) 3 -}}
-<div class="ll-wyg" aria-label="What this pack includes">
-  <div class="ll-wyg-title">What you get in this pack</div>
-  {{- range $items }}<span>{{ . }}</span>{{ end }}
-  <span>Present mode</span><span>Printable</span>
-</div>
+{{- $items = $items | append "Present mode" "Printable" -}}
+<aside class="ll-wyg" aria-label="What this pack includes">
+  <p class="ll-wyg-title">In this pack</p>
+  <ul class="ll-wyg-list">
+  {{- range $items }}<li><svg class="ll-wyg-tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.2 10.6c1.6.9 3 2.6 4.4 4.9C10 10.1 13.4 6 17.4 3.1"/></svg>{{ . }}</li>{{ end }}
+  </ul>
+</aside>
 {{- end -}}

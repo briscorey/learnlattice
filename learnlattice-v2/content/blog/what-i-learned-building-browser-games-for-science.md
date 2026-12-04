@@ -27,7 +27,7 @@ My first instinct was the "quiz gate": answer a question correctly, then you get
 
 They were guessing. Fast. Wrong answer? Guess again. The quiz was the obstacle between them and the fun, so they got through it as quickly as possible. I'd built a game that rewarded *not* thinking about the science.
 
-{{< figure-box title="Two ways to put science in a game" kind="Design" color="#7c3aed" >}}
+{{< figure-box title="Two ways to put science in a game" kind="Design" color="#C0186A" >}}
 <div class="ll-twocol">
 <div class="bad"><h4>Quiz gate</h4><p>Answer a question → unlock the fun part.<br><br>Students learn to guess fast. The science is a toll booth.</p></div>
 <div class="good"><h4>Science is the mechanic</h4><p>A monster made of salt water attacks. Only evaporation damages it.<br><br>To win, you have to know which method separates what.</p></div>

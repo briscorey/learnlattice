@@ -6,14 +6,14 @@
 
 :root {
   /* Criteria: the same colour on every guide, rubric, badge and diagram */
-  --crit-a: var(--ll-teal, #0d9488);
-  --crit-b: var(--ll-sky, #0284c7);
-  --crit-c: var(--ll-violet, #7c3aed);
-  --crit-d: var(--ll-sun, #d97706);
+  --crit-a: var(--ll-teal, #1F6FB2);
+  --crit-b: var(--ll-sky, #1F6FB2);
+  --crit-c: var(--ll-violet, #C0186A);
+  --crit-d: var(--ll-sun, #A0550C);
   /* Meaning colours inside diagrams */
-  --ll-good: var(--ll-lime, #16a34a);
-  --ll-bad: var(--ll-coral, #e11d48);
-  --ll-accent: var(--ll-sky, #0284c7);
+  --ll-good: var(--ll-lime, #2E7A4C);
+  --ll-bad: var(--ll-coral, #C0186A);
+  --ll-accent: var(--ll-sky, #1F6FB2);
   /* Motion timing */
   --dur-micro: 150ms;
   --dur-std: 250ms;
@@ -65,11 +65,11 @@
   box-shadow: 0 1px 0 color-mix(in srgb, var(--c) 25%, transparent), 0 12px 30px -18px color-mix(in srgb, var(--c) 45%, transparent);
   position: relative; overflow: hidden;
 }
-.ll-fig::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 40%, var(--ll-pink, #db2777))); }
-.ll-fig--explain { --c: var(--ll-sky, #0284c7); }
-.ll-fig--investigate { --c: var(--ll-sun, #d97706); }
-.ll-fig--assess { --c: var(--ll-teal, #0d9488); }
-.ll-fig--engage { --c: var(--ll-violet, #7c3aed); }
+.ll-fig::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 40%, var(--ll-pink, #C0186A))); }
+.ll-fig--explain { --c: var(--ll-sky, #1F6FB2); }
+.ll-fig--investigate { --c: var(--ll-sun, #A0550C); }
+.ll-fig--assess { --c: var(--ll-teal, #1F6FB2); }
+.ll-fig--engage { --c: var(--ll-violet, #C0186A); }
 .ll-fig-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-bottom: .75rem; }
 .ll-fig-kind { font: 700 .7rem/1 var(--font-body, 'Atkinson Hyperlegible', sans-serif); letter-spacing: .08em; text-transform: uppercase; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); padding: .35em .7em; border-radius: 999px; }
 .ll-fig-title { font: 700 1.15rem/1.3 var(--font-body, 'Atkinson Hyperlegible', sans-serif); margin: 0; color: var(--ink, #0f172a); }
@@ -350,8 +350,8 @@ html.dark .ll-ex-work { background: #1f1d16; color: #f1ead1; border-color: #3a34
 .ll-mini-grid li small { display: block; margin-top: .35rem; color: var(--ink-muted); font-size: .8rem; }
 .ll-twocol { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
 .ll-twocol > div { border-radius: 14px; padding: .9rem 1rem; border: 1.5px solid var(--border); }
-.ll-twocol .bad { background: color-mix(in srgb, #e11d48 8%, var(--surface-card)); border-color: color-mix(in srgb, #e11d48 35%, transparent); }
-.ll-twocol .good { background: color-mix(in srgb, #16a34a 8%, var(--surface-card)); border-color: color-mix(in srgb, #16a34a 35%, transparent); }
+.ll-twocol .bad { background: color-mix(in srgb, #C0186A 8%, var(--surface-card)); border-color: color-mix(in srgb, #C0186A 35%, transparent); }
+.ll-twocol .good { background: color-mix(in srgb, #2E7A4C 8%, var(--surface-card)); border-color: color-mix(in srgb, #2E7A4C 35%, transparent); }
 .ll-twocol h4 { margin: 0 0 .4rem; font-size: .95rem; }
 .ll-twocol p { margin: 0; font-size: .92rem; }
 @media (max-width: 640px) { .ll-twocol { grid-template-columns: 1fr; } }

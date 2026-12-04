@@ -28,16 +28,16 @@
     {{ $subject := "math" }}
     {{ $subjectLabel := "Mathematics" }}
     {{ $icon := "📐" }}
-    {{ $accent := "#0D9488" }}
+    {{ $accent := "#1F6FB2" }}
     {{ with .Params.subjects }}
       {{ $s := index . 0 | lower }}
       {{ if or (in $s "physics") (in $s "chemistry") (in $s "biology") (in $s "ecology") (in $s "science") }}
         {{ $subject = "science" }}
         {{ $subjectLabel = index $.Params.subjects 0 }}
       {{ end }}
-      {{ if in $s "physics" }}{{ $icon = "⚡" }}{{ $accent = "#2563eb" }}{{ $subjectLabel = "Physics" }}{{ end }}
-      {{ if in $s "chemistry" }}{{ $icon = "⚗️" }}{{ $accent = "#e11d48" }}{{ $subjectLabel = "Chemistry" }}{{ end }}
-      {{ if in $s "biology" }}{{ $icon = "🧬" }}{{ $accent = "#059669" }}{{ $subjectLabel = "Biology" }}{{ end }}
+      {{ if in $s "physics" }}{{ $icon = "⚡" }}{{ $accent = "#1F6FB2" }}{{ $subjectLabel = "Physics" }}{{ end }}
+      {{ if in $s "chemistry" }}{{ $icon = "⚗️" }}{{ $accent = "#C0186A" }}{{ $subjectLabel = "Chemistry" }}{{ end }}
+      {{ if in $s "biology" }}{{ $icon = "🧬" }}{{ $accent = "#2E7A4C" }}{{ $subjectLabel = "Biology" }}{{ end }}
     {{ end }}
     <a href="{{ .RelPermalink }}" class="stu-practise-card" data-subject="{{ $subject }}" style="--prac-accent: {{ $accent }}">
       <div class="prac-card-top">
