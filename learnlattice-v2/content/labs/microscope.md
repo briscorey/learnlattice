@@ -19,4 +19,9 @@ steps:
   - "Try each slide with no stain. Why do biologists use stains?"
 safety: "Iodine and methylene blue stain skin and clothes. Handle slides and cover slips carefully: they break easily."
 lessons: ["/resources/cell-systems-and-microscopy-inquiry", "/resources/cell-explorer-game"]
+worksheet:
+  table: ["Slide", "Magnification", "Field of view (mm)", "Cells across", "Cell size (µm)", "Structures seen"]
+  xaxis: "Magnification"
+  yaxis: "Estimated cell size (µm)"
+  bars: true
 ---

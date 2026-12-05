@@ -65,6 +65,13 @@
     <priority>0.5</priority>
     {{- end }}
   </url>
+    {{- with .OutputFormats.Get "worksheet" }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+    {{- end }}
     {{- end -}}
   {{- end }}
 </urlset>

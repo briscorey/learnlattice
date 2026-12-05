@@ -1,0 +1,158 @@
+{{- $p := . -}}
+{{- $slug := .File.ContentBaseName -}}
+{{- $topic := .Params.topic | default "" -}}
+{{- $subject := index (split $topic " · ") 0 -}}
+{{- $key := "physics" -}}{{- range slice "chemistry" "biology" "earth" }}{{ if hasPrefix (lower $topic) . }}{{ $key = . }}{{ end }}{{ end -}}
+{{- $ws := .Params.worksheet | default dict -}}
+{{- $cols := $ws.table | default (slice "Variable you changed" "Result 1" "Result 2" "Result 3" "Average") -}}
+{{- $labURL := .Permalink -}}
+{{- $wsURL := printf "%sworksheet.html" .Permalink -}}
+{{- $qr := images.QR $labURL (dict "level" "medium" "scale" 3 "targetDir" "img/qr") -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Title }} Worksheet: Free Printable Virtual Lab Sheet | LearnLattice</title>
+<meta name="description" content="Free printable student worksheet for the {{ .Title }} virtual lab ({{ with .Params.grades }}{{ delimit . ", " }}{{ end }}): research question, prediction, variables, method, results table, graph grid and analysis questions. MYP Criteria {{ delimit (.Params.criteria | default (slice "B" "C")) " and " }}.">
+<link rel="canonical" href="{{ $wsURL }}">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="{{ .Title }} worksheet: free printable virtual lab sheet">
+<meta property="og:image" content="{{ .Site.BaseURL }}img/og/labs/{{ $slug }}.jpg">
+<meta property="og:url" content="{{ $wsURL }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/fonts.css?v=20261204">
+<link rel="stylesheet" href="/css/worksheet.css?v=20261205a">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":{{ printf "%s worksheet" .Title | jsonify }},"url":{{ $wsURL | jsonify }},
+ "learningResourceType":["Worksheet","Lab report template"],"isAccessibleForFree":true,"educationalLevel":{{ .Params.grades | default slice | jsonify }},
+ "isBasedOn":{{ $labURL | jsonify }},"license":"https://creativecommons.org/licenses/by-sa/4.0/","author":{"@type":"Person","name":"Corey Zocchi"},
+ "provider":{"@type":"Organization","name":"LearnLattice","url":"{{ .Site.BaseURL }}"}}
+</script>
+</head>
+<body class="ws ws-{{ $key }}">
+
+<div class="ws-bar" role="toolbar" aria-label="Worksheet options">
+  <a class="ws-back" href="{{ .RelPermalink }}">← Back to the lab</a>
+  <label class="ws-toggle"><input type="checkbox" id="ws-scaffold"> <span>Scaffolded: fill in the variables</span></label>
+  <label class="ws-toggle"><input type="checkbox" id="ws-rows" > <span>Extra results rows</span></label>
+  <button type="button" class="ws-print" onclick="window.print()">🖨️ Print or save as PDF</button>
+</div>
+
+<!-- ───────────── PAGE 1 ───────────── -->
+<section class="ws-page">
+  <header class="ws-head">
+    <div class="ws-brand">
+      <svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><g stroke="currentColor" stroke-width="7" stroke-linecap="round"><line x1="35" y1="30" x2="60" y2="15"/><line x1="60" y1="15" x2="85" y2="30"/><line x1="35" y1="30" x2="35" y2="62"/><line x1="85" y1="30" x2="85" y2="62"/><line x1="35" y1="62" x2="60" y2="78"/><line x1="60" y1="78" x2="85" y2="62"/><line x1="60" y1="78" x2="60" y2="105"/></g><g fill="currentColor"><circle cx="60" cy="15" r="10"/><circle cx="35" cy="30" r="9"/><circle cx="85" cy="30" r="9"/><circle cx="35" cy="62" r="9"/><circle cx="85" cy="62" r="9"/><circle cx="60" cy="78" r="10"/></g><circle cx="60" cy="105" r="8" fill="#C27A1E"/></svg>
+      <span>LearnLattice · Virtual Lab Worksheet</span>
+    </div>
+    <div class="ws-title">
+      <p class="ws-kicker">{{ $subject }}{{ with .Params.grades }} · {{ delimit . ", " }}{{ end }}{{ with .Params.criteria }} · MYP Criteria {{ delimit . " & " }}{{ end }}</p>
+      <h1>{{ .Title }}</h1>
+    </div>
+    <div class="ws-qr">
+      <img src="{{ $qr.RelPermalink }}" width="{{ $qr.Width }}" height="{{ $qr.Height }}" alt="QR code: open the {{ .Title }} virtual lab">
+      <span>Scan to open the lab</span>
+    </div>
+  </header>
+
+  <div class="ws-who">
+    <label>Name <span class="ws-line"></span></label>
+    <label>Class <span class="ws-line ws-line-s"></span></label>
+    <label>Date <span class="ws-line ws-line-s"></span></label>
+  </div>
+
+  <div class="ws-box ws-q">
+    <h2><span class="ws-n">1</span> Research question</h2>
+    <p class="ws-question">{{ .Params.question }}</p>
+  </div>
+
+  <div class="ws-box">
+    <h2><span class="ws-n">2</span> Predict <small>before you start the lab</small></h2>
+    <p class="ws-starter">I think that … because …</p>
+    <div class="ws-lines" style="--n:3"></div>
+  </div>
+
+  <div class="ws-box">
+    <h2><span class="ws-n">3</span> Variables</h2>
+    {{ with .Params.variables }}
+    <table class="ws-vars">
+      <tr class="v1"><th>🔁 Independent<br><small>what I change</small></th><td><span class="ws-fill" data-answer="{{ .independent }}"></span></td></tr>
+      <tr class="v2"><th>📏 Dependent<br><small>what I measure</small></th><td><span class="ws-fill" data-answer="{{ .dependent }}"></span></td></tr>
+      <tr class="v3"><th>🔒 Controlled<br><small>what I keep the same</small></th><td><span class="ws-fill ws-fill-2" data-answer="{{ .controlled }}"></span></td></tr>
+    </table>
+    {{ end }}
+  </div>
+
+  <div class="ws-box">
+    <h2><span class="ws-n">4</span> In the virtual lab <small>tick each step when done</small></h2>
+    <ol class="ws-steps">
+      {{ range .Params.steps }}<li><span class="ws-tick" aria-hidden="true"></span>{{ . }}</li>{{ end }}
+    </ol>
+  </div>
+
+  <div class="ws-box ws-grow">
+    <h2><span class="ws-n">✎</span> Observations <small>what did you notice on the bench and in the particle view?</small></h2>
+    <div class="ws-lines ws-lines-fill" style="--n:3"></div>
+  </div>
+
+  {{ with .Params.safety }}
+  <div class="ws-safety"><b>⚠️ In the real lab:</b> {{ . }}</div>
+  {{ end }}
+</section>
+
+<!-- ───────────── PAGE 2 ───────────── -->
+<section class="ws-page">
+  <div class="ws-box">
+    <h2><span class="ws-n">5</span> Results</h2>
+    <table class="ws-results" style="--cols:{{ len $cols }}">
+      <thead><tr><th class="ws-trial">Trial</th>{{ range $cols }}<th>{{ . }}</th>{{ end }}</tr></thead>
+      <tbody>
+        {{ range seq 10 }}<tr class="{{ if gt . 6 }}ws-extra{{ end }}"><td class="ws-trial">{{ . }}</td>{{ range $cols }}<td></td>{{ end }}</tr>{{ end }}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ws-box ws-grow ws-graph-box">
+    <h2><span class="ws-n">6</span> {{ if $ws.bars }}Bar chart{{ else }}Graph{{ end }} <small>{{ if $ws.bars }}one bar for each result{{ else }}label both axes with units, then draw a line or curve of best fit{{ end }}</small></h2>
+    <div class="ws-graph">
+      <span class="ws-ylabel">{{ $ws.yaxis | default "Dependent variable (units)" }}</span>
+      <div class="ws-grid" aria-hidden="true"></div>
+      <span class="ws-xlabel">{{ $ws.xaxis | default "Independent variable (units)" }}</span>
+    </div>
+  </div>
+
+  <div class="ws-box ws-analysis">
+    <h2><span class="ws-n">7</span> Analyse and evaluate</h2>
+    <ol>
+      <li><b>Describe</b> the pattern in your results. Quote at least two numbers from your table.<div class="ws-lines" style="--n:2"></div></li>
+      <li><b>Explain</b> the pattern using science. {{ if in (slice "chemistry" "biology") $key }}What are the particles doing?{{ else }}What is causing the change?{{ end }}<div class="ws-lines" style="--n:2"></div></li>
+      <li><b>Was your prediction correct?</b> Use evidence from your graph.<div class="ws-lines" style="--n:2"></div></li>
+      <li><b>Evaluate:</b> name one result you trust least, or one limitation, and how you would improve the investigation.<div class="ws-lines" style="--n:2"></div></li>
+    </ol>
+  </div>
+
+  <footer class="ws-foot">
+    <div class="ws-check">
+      <b>Self-check</b>
+      <span>☐ Units in every column heading</span>
+      <span>☐ Same number of decimal places</span>
+      <span>☐ Both axes labelled</span>
+      <span>☐ Evidence uses numbers</span>
+    </div>
+    <p>Free from <b>learnlattice.org/labs/{{ $slug }}</b> · CC BY-SA 4.0 · Made by a classroom teacher</p>
+  </footer>
+</section>
+
+<script>
+(function(){
+  var sc=document.getElementById('ws-scaffold'), rows=document.getElementById('ws-rows');
+  function fill(){ document.querySelectorAll('.ws-fill').forEach(function(el){ el.textContent = sc.checked ? el.dataset.answer : ''; el.classList.toggle('is-filled', sc.checked); }); }
+  function more(){ document.body.classList.toggle('ws-more', rows.checked); }
+  sc.addEventListener('change',fill); rows.addEventListener('change',more);
+  var q=new URLSearchParams(location.search);
+  if(q.get('scaffold')==='1'){ sc.checked=true; fill(); }
+})();
+</script>
+</body>
+</html>

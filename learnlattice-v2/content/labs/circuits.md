@@ -19,4 +19,8 @@ steps:
   - "Extension: add a cell. How do the current and brightness change?"
 safety: "Use only low-voltage cells for these circuits. Never connect a wire straight across a cell (a short circuit): the wire and cell get hot."
 lessons: ["/resources/electricity-and-circuits-investigation", "/resources/grade-7-electromagnetism-and-circuits-companion-lab"]
+worksheet:
+  table: ["Circuit", "Cells", "Bulbs", "Current from cells (A)", "Current in one bulb (A)", "Voltage across one bulb (V)", "Brightness"]
+  xaxis: "Number of bulbs"
+  yaxis: "Current from the cells (A)"
 ---

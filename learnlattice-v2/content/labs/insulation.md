@@ -18,4 +18,8 @@ steps:
   - "Rank the materials by temperature after 10 minutes."
   - "Add a lid to the best material. Which heat transfer does the lid reduce?"
 safety: "Water at 80 °C scalds. Use a kettle with care, and carry beakers with both hands."
+worksheet:
+  table: ["Material", "Lid", "Time (min)", "Temperature (°C)"]
+  xaxis: "Time (minutes)"
+  yaxis: "Temperature (°C)"
 ---

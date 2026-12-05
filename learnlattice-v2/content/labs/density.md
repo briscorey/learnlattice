@@ -19,4 +19,8 @@ steps:
   - "On the mass-volume graph, which points are denser than water?"
 safety: "Wipe up spilled water so nobody slips. Lower objects into the cylinder gently so the glass does not crack."
 lessons: ["/resources/density-and-floating-investigation"]
+worksheet:
+  table: ["Object", "Mass (g)", "Volume (cm³)", "Density (g/cm³)", "Liquid", "Floats or sinks"]
+  xaxis: "Volume (cm³)"
+  yaxis: "Mass (g)"
 ---

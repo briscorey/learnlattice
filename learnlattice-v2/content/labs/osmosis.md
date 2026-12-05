@@ -18,4 +18,8 @@ steps:
   - "Draw a line of best fit. Where does it cross 0%, and what does that tell you?"
   - "Compare 30 minutes with overnight. What does a longer soak change?"
 safety: "Take care cutting potato: cut away from your hand on a tile. Do not eat food used in the lab."
+worksheet:
+  table: ["Sucrose (mol/dm³)", "Time (min)", "Start mass (g)", "End mass (g)", "Change (g)", "Change (%)"]
+  xaxis: "Sucrose concentration (mol/dm³)"
+  yaxis: "Change in mass (%)"
 ---

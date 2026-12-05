@@ -18,4 +18,8 @@ steps:
   - "Read off the time to reach 2 cm at each temperature. How does it change?"
   - "Use the particle view to explain why hot water speeds diffusion."
 safety: "Hot water at 60 °C can scald: carry it carefully and keep it on a stable surface. Food colouring stains skin and clothes."
+worksheet:
+  table: ["Temperature (°C)", "Time (s)", "Distance spread (cm)"]
+  xaxis: "Time (s)"
+  yaxis: "Distance spread (cm)"
 ---

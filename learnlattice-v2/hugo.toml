@@ -308,6 +308,13 @@ summaryLength = 30
   priority = 0.5
   filename = "sitemap.xml"
 
+[outputFormats.worksheet]
+  mediaType = "text/html"
+  baseName = "worksheet"
+  isHTML = true
+  permalinkable = false
+  notAlternative = true
+
 [outputs]
   home = ["HTML", "JSON", "RSS"]
   section = ["HTML", "RSS"]

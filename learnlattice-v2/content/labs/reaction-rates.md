@@ -19,4 +19,8 @@ steps:
   - "Extension: test concentration or powder. Why does every trial end at the same volume?"
 safety: "Wear eye protection. Hydrochloric acid is an irritant at these concentrations. Hydrogen is flammable: no flames near the apparatus. Warm the acid in a water bath, not over a flame."
 lessons: ["/resources/reaction-rates-and-collision-theory-lab", "/resources/grade-8-reaction-rates-temperature"]
+worksheet:
+  table: ["Acid (mol/dm³)", "Temperature (°C)", "Magnesium", "Time (s)", "Volume of gas (cm³)"]
+  xaxis: "Time (s)"
+  yaxis: "Volume of gas (cm³)"
 ---

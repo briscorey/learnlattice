@@ -18,4 +18,8 @@ steps:
   - "Plot energy per gram against the number of carbon atoms."
   - "Compare with the data book values. Why are yours so much lower? What does a draught shield change?"
 safety: "Alcohols are highly flammable: never refill a burner near a flame, keep the lids on, and wear eye protection. The can and clamp get hot."
+worksheet:
+  table: ["Fuel", "Shield", "Burner before (g)", "Burner after (g)", "Fuel burned (g)", "Temperature rise (°C)", "Energy (kJ/g)"]
+  xaxis: "Carbon atoms in the fuel molecule"
+  yaxis: "Energy released (kJ/g)"
 ---

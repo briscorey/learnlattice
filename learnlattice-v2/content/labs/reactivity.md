@@ -18,4 +18,9 @@ steps:
   - "Use the temperature rises to put the four metals in order."
   - "Write a word equation for one displacement reaction, and explain it with electrons."
 safety: "Wear eye protection. Copper sulfate is harmful and an irritant. Magnesium powder is flammable: keep it away from flames."
+worksheet:
+  table: ["Metal", "Solution", "Temperature rise (°C)", "Observation"]
+  xaxis: "Solution"
+  yaxis: "Temperature rise in 1 minute (°C)"
+  bars: true
 ---

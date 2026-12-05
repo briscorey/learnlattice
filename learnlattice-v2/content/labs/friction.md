@@ -18,4 +18,8 @@ steps:
   - "On one surface, add 1, 2 and 3 masses. Plot force against weight."
   - "Calculate force ÷ weight for each surface. What do you notice?"
 safety: "Keep masses away from the edge of the table and your feet."
+worksheet:
+  table: ["Surface", "Extra masses", "Weight (N)", "Force to start moving (N)"]
+  xaxis: "Weight of block (N)"
+  yaxis: "Force to start moving (N)"
 ---

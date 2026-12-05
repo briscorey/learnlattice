@@ -19,4 +19,9 @@ steps:
   - "Explain why galvanised nails are used on boats and fences."
 safety: "Calcium chloride is an irritant: do not touch it. Wash hands after handling nails and salt water."
 lessons: ["/resources/the-rusting-race"]
+worksheet:
+  table: ["Day", "Tube "]
+  xaxis: "Tube"
+  yaxis: "Surface rusted (%)"
+  bars: true
 ---

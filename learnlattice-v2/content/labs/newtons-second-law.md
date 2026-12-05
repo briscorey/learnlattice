@@ -19,4 +19,8 @@ steps:
   - "Evaluate: the hanging masses accelerate too. How could you keep the total mass the same?"
 safety: "Put a buffer or catch box at the end of the runway and keep feet clear of falling masses."
 lessons: ["/resources/forces-and-falling-investigation"]
+worksheet:
+  table: ["Force (N)", "Trolley (kg)", "Friction cancelled", "Gate 1 (s)", "Gate 2 (s)", "Acceleration (m/s²)"]
+  xaxis: "Pulling force (N)"
+  yaxis: "Acceleration (m/s²)"
 ---

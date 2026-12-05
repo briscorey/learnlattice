@@ -18,4 +18,8 @@ steps:
   - "Find the optimum. Why does the rate fall so fast above it?"
   - "Repeat at pH 4 and pH 10. What does pH do to the whole curve?"
 safety: "Wear eye protection. Hydrogen peroxide is an irritant even at 3%. Hot water baths can scald."
+worksheet:
+  table: ["Temperature (°C)", "pH", "Oxygen in 60 s (cm³)"]
+  xaxis: "Temperature (°C)"
+  yaxis: "Oxygen collected in 60 s (cm³)"
 ---

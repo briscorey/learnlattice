@@ -19,4 +19,8 @@ steps:
   - "Why do seeds under water germinate poorly? Use the seed view to explain."
 safety: "Wash your hands after handling seeds and damp cotton wool. Wipe up spilt water."
 lessons: ["/resources/grade-6-seed-race-investigation"]
+worksheet:
+  table: ["Conditions", "Day", "Germinated (of 20)", "Germinated (%)"]
+  xaxis: "Day"
+  yaxis: "Seeds germinated (%)"
 ---

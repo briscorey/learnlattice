@@ -18,4 +18,8 @@ steps:
   - "Compare the three materials. Which bends light the most?"
   - "Extension: calculate sin i ÷ sin r for each reading. What do you notice?"
 safety: "Ray boxes get hot. Work in a dimmed room carefully and keep bags off the floor."
+worksheet:
+  table: ["Block", "Incidence (°)", "Refraction (°)", "Leaving (°)"]
+  xaxis: "Angle of incidence (°)"
+  yaxis: "Angle of refraction (°)"
 ---

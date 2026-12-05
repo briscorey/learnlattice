@@ -19,4 +19,9 @@ steps:
   - "Why is glucose drink a good control for the Benedict's test?"
 safety: "Wear eye protection. Biuret contains sodium hydroxide (corrosive). Ethanol is highly flammable: no flames nearby. Heat Benedict's in a water bath, not a flame."
 lessons: ["/resources/nutrition-labels-do-the-numbers-add-up"]
+worksheet:
+  table: ["Food", "Test", "Colour seen", "Present?"]
+  xaxis: "Nutrient tested"
+  yaxis: "Strength of result (0 = none, 3 = strong)"
+  bars: true
 ---
