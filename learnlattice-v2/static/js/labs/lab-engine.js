@@ -16,7 +16,8 @@
  *     graph: {x: 'key', y: 'key', xLabel, yLabel, series: params => label},
  *     bench(svg, state, params, ctx),          // draw/update the bench
  *     particles: {legend:[{color,label}], init(params, w, h), frame(p, state, params, dt, w, h, g)},
- *     notes: 'model note shown under the lab'
+ *     notes: 'model note shown under the lab',
+ *     ambient: true   // redraw the bench ~30 fps even when idle; bench gets ctx.clock (wall seconds, 0 if reduced motion)
  *   });
  */
 (function () {
@@ -39,7 +40,7 @@
   }
   function svg(tag, attrs, parent) {
     var e = document.createElementNS(NS, tag);
-    if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (attrs) for (var k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
     if (parent) parent.appendChild(e);
     return e;
   }
@@ -118,7 +119,8 @@
     var pHead = el('div', { class: 'lab-p-head' }, pWrap);
     var pt = el('span', { class: 'lab-p-title' }, pHead); el('i', { class: 'lab-lens-ico', 'aria-hidden': 'true' }, pt); el('span', null, pt, 'Zoom in: ' + ((spec.particles && spec.particles.title) || 'particle view'));
     var pBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet' }, pHead, REDUCED ? 'Play' : 'Pause');
-    var canvas = el('canvas', { width: 360, height: 300, role: 'img', 'aria-label': (spec.particles && spec.particles.aria) || 'Particle model of the reaction' }, pWrap);
+    var DPR = Math.min(2, window.devicePixelRatio || 1), CW = 360, CH = 300;
+    var canvas = el('canvas', { width: CW * DPR, height: CH * DPR, role: 'img', 'aria-label': (spec.particles && spec.particles.aria) || 'Particle model of the reaction' }, pWrap);
     var legend = el('ul', { class: 'lab-legend' }, pWrap);
     (spec.particles && spec.particles.legend || []).forEach(function (l) {
       var li = el('li', null, legend); el('i', { style: 'background:' + l.color }, li); el('span', null, li, l.label);
@@ -224,7 +226,7 @@
     if (spec.notes) el('p', { class: 'lab-note' }, root, spec.notes);
 
     /* ---------- state ---------- */
-    var state, t = 0, running = false, speed = 1, lastRec = -1, trial = 0, rows = [], trialKey = null, lastFrame = 0, visible = true;
+    var state, t = 0, running = false, speed = 1, lastRec = -1, trial = 0, rows = [], trialKey = null, lastFrame = 0, visible = true, born = performance.now(), lastAmb = 0;
     var pState = null, pRunning = !REDUCED, seed = 1, live = [], lastGraph = 0;
 
     function currentTrial() {
@@ -240,7 +242,7 @@
       state = spec.init(Object.assign({}, params), rng(seed));
       t = 0; running = false; lastRec = -1; trialKey = null; live = [];
       if (startBtn) { startBtn.textContent = 'Start'; startBtn.setAttribute('data-icon', '▶'); }
-      if (spec.particles) pState = spec.particles.init(params, canvas.width, canvas.height, rng(seed + 7));
+      if (spec.particles) pState = spec.particles.init(params, CW, CH, rng(seed + 7));
       draw(); drawParticles(0); syncActions(); if (rows.length || live.length === 0) drawGraph();
     }
     function record(auto) {
@@ -270,12 +272,13 @@
 
     /* ---------- drawing ---------- */
     function draw() {
-      spec.bench(bench, state, params, { t: t, svg: svg, running: running, reduced: REDUCED });
+      spec.bench(bench, state, params, { t: t, svg: svg, running: running, reduced: REDUCED, clock: REDUCED ? 0 : (performance.now() - born) / 1000, timed: timed });
       var r = spec.readings(state, params);
-      readout.textContent = spec.readoutText ? spec.readoutText(r, params) : '';
+      var rt = spec.readoutText ? spec.readoutText(r, params) : '';
+      if (readout.textContent !== rt) readout.textContent = rt;
       tileCols.forEach(function (c) {
         var v = r[c.key], txt = v == null || v === '' ? '–' : typeof v === 'number' ? fmt(v, c.dp) : String(v), te = tileEls[c.key];
-        te.num.textContent = txt; te.num.parentNode.parentNode.classList.toggle('is-text', txt.length > 9);
+        if (te.num.textContent !== txt) te.num.textContent = txt; te.num.parentNode.parentNode.classList.toggle('is-text', txt.length > 9);
       });
       var F = spec.particles && spec.particles.focus;
       if (F) {
@@ -301,9 +304,12 @@
       if (!spec.particles || !pState) return;
       var g = canvas.getContext('2d');
       var cs = getComputedStyle(root);
+      g.setTransform(DPR, 0, 0, DPR, 0, 0);
       g.fillStyle = cs.getPropertyValue('--lab-well').trim() || '#f4f7fb';
-      g.fillRect(0, 0, canvas.width, canvas.height);
-      var txt = spec.particles.frame(pState, state, params, dt, canvas.width, canvas.height, g, cs);
+      g.fillRect(0, 0, CW, CH);
+      g.save();
+      var txt = spec.particles.frame(pState, state, params, dt, CW, CH, g, cs);
+      g.restore();
       if (txt) pText.textContent = txt;
     }
     function drawGraph(fresh) {
@@ -430,7 +436,7 @@
           if (!justRec && ((autoBox && autoBox.checked) || spec.recordOnDone)) record(true);
         }
         draw();
-      }
+      } else if (visible && spec.ambient && !REDUCED && now - lastAmb > 33) { lastAmb = now; draw(); }
       if (visible && pRunning && !REDUCED) drawParticles(dt * (running || !timed ? Math.min(speed, 3) : 1));
       requestAnimationFrame(loop);
     }
