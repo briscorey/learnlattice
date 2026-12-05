@@ -230,5 +230,37 @@ ok(FT.result('glucose', 'benedict').word === 'brick red' && !FT.result('oil', 'b
 ok(FT.result('egg', 'biuret').word === 'purple' && !FT.result('potato', 'biuret').pos, 'biuret: protein');
 ok(FT.result('oil', 'emulsion').pos && FT.result('milk', 'emulsion').pos && !FT.result('apple', 'emulsion').pos, 'emulsion: fat');
 
+// ---- Batch 9 ----
+const EE = require(path.join(__dirname, '../static/js/labs/exo-endo.js'));
+const GP = require(path.join(__dirname, '../static/js/labs/gas-pressure.js'));
+const AN = require(path.join(__dirname, '../static/js/labs/antacid.js'));
+const IH = require(path.join(__dirname, '../static/js/labs/inheritance.js'));
+const NS = require(path.join(__dirname, '../static/js/labs/natural-selection.js'));
+const BB = require(path.join(__dirname, '../static/js/labs/bouncing-ball.js'));
+['neut', 'mg', 'zn'].forEach(k => ok(EE.temp(k, '1', 'poly', 120) > EE.ROOM, k + ': exothermic, temperature rises'));
+['citric', 'nh4cl', 'nh4no3'].forEach(k => ok(EE.temp(k, '1', 'poly', 120) < EE.ROOM, k + ': endothermic, temperature falls'));
+ok(near(EE.temp('neut', '1', 'poly', 600), 26.5, 0.01), 'neutralisation settles at +6.5 degC in a lidded cup');
+ok(EE.change('mg', '2', 'poly') === 2 * EE.change('mg', '1', 'poly'), 'two spatulas: double the change');
+ok(EE.change('neut', '2', 'poly') === EE.change('neut', '1', 'poly'), 'liquid reaction: spatulas make no difference');
+ok(EE.temp('neut', '1', 'glass', 120) < EE.temp('neut', '1', 'poly', 120), 'glass beaker: smaller rise');
+ok(near(GP.pressure(60, 20), 100, 1e-9), 'syringe starts at 100 kPa, 60 cm3');
+ok(near(GP.pressure(30, 20), 200, 1e-9), 'half the volume, double the pressure');
+ok(near(GP.pressure(20, 20) * 20, GP.pressure(50, 20) * 50, 1e-9), 'p x V constant');
+ok(near(GP.pressure(60, 60) / GP.pressure(60, 20), 333 / 293, 1e-9), 'warmer: pressure in proportion to kelvin temperature');
+ok(near(AN.endpoint('A'), 19.98, 0.05) && near(AN.endpoint('B'), 20.58, 0.05) && near(AN.endpoint('C'), 14.28, 0.05) && near(AN.endpoint('D'), 29.10, 0.05), 'antacid end points match hand calculations');
+ok(AN.pH('A', 0) > 9 && AN.pH('A', 19) > 7 && AN.pH('A', 21) < 3, 'antacid A: alkaline before the end point, acidic after');
+ok(AN.pH('D', 25) > 7 && AN.pH('C', 25) < 2, 'D neutralises most acid, C least');
+ok(IH.expectedTall('Tt', 'Tt') === 0.75 && IH.expectedTall('Tt', 'tt') === 0.5 && IH.expectedTall('TT', 'tt') === 1 && IH.expectedTall('tt', 'tt') === 0, 'Punnett ratios 3:1, 1:1, all tall, all short');
+let rng9 = (function () { let s = 7; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 100000) / 100000; }; })();
+let tallN = 0; for (let i = 0; i < 4000; i++) if (IH.offspring("Tt", "Tt", rng9) !== 'tt') tallN++;
+ok(near(tallN / 4000, 0.75, 0.03), 'Tt x Tt: about 75% tall in a big sample');
+ok(near(NS.nextDark(0.5, 'soot'), 0.35 / 0.55, 1e-9), 'sooty bark: dark fraction rises from 50% to 64%');
+let fd = 0.05; for (let i = 0; i < 20; i++) fd = NS.nextDark(fd, "soot"); ok(fd > 0.9, 'sooty bark: dark moths take over in 20 generations');
+fd = 0.95; for (let i = 0; i < 20; i++) fd = NS.nextDark(fd, "lichen"); ok(fd < 0.1, 'lichen bark: pale moths return');
+ok(near(BB.bounce(100, 'tennis', 'hard'), 55, 1e-9) && near(BB.bounce(100, 'tennis', 'carpet'), 41.25, 1e-9), 'tennis ball: 55 cm on hard floor, less on carpet');
+ok(near(BB.height(100, 0.55, 0), 100, 1e-9) && near(BB.height(100, 0.55, Math.sqrt(2 / 9.8)), 0, 1e-6), 'ball falls 1 m in 0.45 s');
+ok(near(BB.height(100, 0.55, Math.sqrt(2 / 9.8) + Math.sqrt(2 * 0.55 / 9.8)), 55, 1e-6), 'first bounce peaks at 55 cm');
+ok(BB.bounces(100, 0.55, 0.3) === 0 && BB.bounces(100, 0.55, 0.5) === 1 && BB.bounces(100, 0.55, 30) === 12, "bounce counter");
+
 console.log(pass + '/' + (pass + fail) + ' checks passed');
 process.exit(fail ? 1 : 0);
