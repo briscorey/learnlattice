@@ -262,5 +262,31 @@ ok(near(BB.height(100, 0.55, 0), 100, 1e-9) && near(BB.height(100, 0.55, Math.sq
 ok(near(BB.height(100, 0.55, Math.sqrt(2 / 9.8) + Math.sqrt(2 * 0.55 / 9.8)), 55, 1e-6), 'first bounce peaks at 55 cm');
 ok(BB.bounces(100, 0.55, 0.3) === 0 && BB.bounces(100, 0.55, 0.5) === 1 && BB.bounces(100, 0.55, 30) === 12, "bounce counter");
 
+// ---- Batch 10 ----
+const SW = require(path.join(__dirname, '../static/js/labs/sound-waves.js'));
+const EM = require(path.join(__dirname, '../static/js/labs/electromagnet.js'));
+const HR = require(path.join(__dirname, '../static/js/labs/heart-rate.js'));
+const CR = require(path.join(__dirname, '../static/js/labs/crystals.js'));
+const PW = require(path.join(__dirname, '../static/js/labs/planet-weight.js'));
+const FL = require(path.join(__dirname, '../static/js/labs/flame-tests.js'));
+const QD = require(path.join(__dirname, '../static/js/labs/quadrats.js'));
+ok(near(SW.period(256), 3.906, 0.001) && near(SW.period(512), 1.953, 0.001), 'period = 1000 / f ms');
+ok(EM.clips(40, 1, 'iron') === 2 * EM.clips(20, 1, 'iron') && EM.clips(20, 2, 'iron') === 2 * EM.clips(20, 1, 'iron'), 'clips proportional to turns and current');
+ok(EM.clips(30, 1, 'none') < EM.clips(30, 1, 'iron') / 5 && near(EM.clips(60, 2.5, 'iron'), 18, 1e-9), 'iron core much stronger; 18 clips at 60 turns, 2.5 A');
+ok(HR.rate('jog', 'average', 0) === 72 && HR.rate('jog', 'athlete', 0) === 58, 'resting rates');
+ok(HR.rate('sprint', 'average', 180) > HR.rate('jog', 'average', 180) && HR.rate('jog', 'average', 180) > HR.rate('walk', 'average', 180), 'harder exercise, higher rate');
+ok(HR.rate('jog', 'athlete', 300) - 58 < HR.rate('jog', 'average', 300) - 72, 'athlete recovers faster');
+ok(near(HR.rate('jog', 'average', 179.9), 72 + 65 * (1 - Math.exp(-179.9 / 30)), 1e-9), 'exercise curve');
+ok(CR.length('0', 1) < CR.length('20', 1) && CR.length('20', 1) < CR.length('38', 1), 'slower cooling, bigger crystals');
+ok(near(CR.length('0', 1), 0.8, 1e-9) && CR.frac('0', 60) > 0.99 && CR.frac('38', 60) < 0.5, 'ice-cold slide sets fast with small crystals');
+ok(near(PW.weight(1, 'earth'), 9.8, 1e-9) && near(PW.weight(0.5, 'moon'), 0.8, 1e-9) && near(PW.weight(1, 'jupiter') / PW.weight(1, 'earth'), 24.8 / 9.8, 1e-9), 'W = m g');
+ok(FL.colourOf('li', 'clean') === 'crimson red' && FL.colourOf('cu', 'clean') === 'blue-green' && FL.colourOf('k', 'clean') === 'lilac', 'flame colours');
+ok(FL.real('x') === 'ca' && FL.real('y') === 'cu' && FL.colourOf('k', 'dirty').indexOf('yellow') === 0 && FL.colourOf('na', 'dirty') === 'yellow-orange', 'unknowns and sodium contamination');
+ok(QD.TRUE === 15 * 18 * 24 + 15 * 18 * 6 + 30 * 2 * 2, 'true daisy population');
+let qr = (function () { let s = 99; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 100000) / 100000; }; })();
+let qs = 0; for (let i = 0; i < 4000; i++) { const x = qr() * 29.5, y = qr() * 19.5; qs += QD.poisson(QD.density(x, y) * QD.A, qr); }
+ok(near(QD.estimate(qs / 4000), QD.TRUE, 600), 'random quadrats: estimate close to the true population');
+ok(QD.estimate(24 * QD.A) > QD.TRUE * 1.5, 'only sampling the sunny side overestimates');
+
 console.log(pass + '/' + (pass + fail) + ' checks passed');
 process.exit(fail ? 1 : 0);
