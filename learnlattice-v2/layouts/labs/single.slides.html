@@ -1,0 +1,257 @@
+{{- $slug := .File.ContentBaseName -}}
+{{- $d := index site.Data.lab_decks $slug | default dict -}}
+{{- $topic := .Params.topic | default "" -}}
+{{- $subject := index (split $topic " · ") 0 -}}
+{{- $key := "physics" -}}{{- range slice "chemistry" "biology" "earth" }}{{ if hasPrefix (lower $topic) . }}{{ $key = . }}{{ end }}{{ end -}}
+{{- $ws := .Params.worksheet | default dict -}}
+{{- $v := .Params.variables | default dict -}}
+{{- $grades := delimit (.Params.grades | default (slice "Grades 6–9")) ", " -}}
+{{- $qr := images.QR .Permalink (dict "level" "medium" "scale" 6 "targetDir" "img/qr") -}}
+{{- $short := printf "learnlattice.org/labs/%s" $slug -}}
+{{- $bench := printf "/img/labs/%s.webp" $slug -}}
+{{- $wsLink := "" }}{{ with .OutputFormats.Get "worksheet" }}{{ $wsLink = .RelPermalink }}{{ end -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Title }} Lesson Slides: Free Virtual Lab Starter | LearnLattice</title>
+<meta name="description" content="Free classroom slides to introduce the {{ .Title }} virtual lab ({{ $grades }}): hook, key words, big idea, myth or truth, variables, prediction timer, mission, results and plenary, with teacher notes.">
+<link rel="canonical" href="{{ .Permalink }}slides.html">
+<meta property="og:title" content="{{ .Title }}: free lesson slides for the virtual lab">
+<meta property="og:image" content="{{ .Site.BaseURL }}img/og/labs/{{ $slug }}.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/fonts.css?v=20261204">
+<link rel="stylesheet" href="/css/lab-slides.css?v=20261205a">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":{{ printf "%s lesson slides" .Title | jsonify }},"url":{{ printf "%sslides.html" .Permalink | jsonify }},
+ "learningResourceType":["Presentation","Lesson starter"],"isAccessibleForFree":true,"educationalLevel":{{ .Params.grades | default slice | jsonify }},
+ "isBasedOn":{{ .Permalink | jsonify }},"audience":{"@type":"EducationalAudience","educationalRole":"teacher"},
+ "license":"https://creativecommons.org/licenses/by-sa/4.0/","author":{"@type":"Person","name":"Corey Zocchi"}}
+</script>
+</head>
+<body class="dk dk-{{ $key }}">
+
+<div class="dk-viewport">
+<div class="dk-stage" id="stage">
+
+  <!-- 1 · Title -->
+  <section class="dk-slide s-title" data-notes="Welcome the class. Today they will run the {{ .Title }} virtual lab. Leave this up as students settle.">
+    <div class="dk-blob b1"></div><div class="dk-blob b2"></div>
+    <div class="t-copy">
+      <p class="dk-kicker">🧪 Virtual lab · {{ $subject }} · {{ $grades }}</p>
+      <h1>{{ .Title }}</h1>
+      <p class="t-q">{{ .Params.question }}</p>
+    </div>
+    <figure class="t-bench"><img src="{{ $bench }}" alt="The {{ .Title }} virtual lab bench"></figure>
+    <p class="dk-brand">LearnLattice · free MYP science labs</p>
+  </section>
+
+  {{ with $d.hook }}
+  <!-- 2 · Hook -->
+  <section class="dk-slide s-hook" data-notes="Read the question aloud. One minute of think, pair, share. Collect two or three ideas without correcting them yet; come back to them at the end." data-timer="60">
+    <p class="dk-chip">🤔 Think · 👥 Pair · 🙋 Share</p>
+    <h2 class="hook">{{ . }}</h2>
+    <div class="dk-timer" aria-live="polite"><button type="button" class="tm-btn">▶ 1:00</button></div>
+  </section>
+  {{ end }}
+
+  <!-- 3 · Learning goals -->
+  <section class="dk-slide s-goals" data-notes="Share the goals. Point out which MYP criteria this practises{{ with .Params.criteria }}: {{ delimit . " and " }}{{ end }}.">
+    <p class="dk-chip">🎯 Today's goals</p>
+    <h2>By the end of the lesson I can…</h2>
+    <ul class="goals">
+      <li class="g1"><b>Plan</b> a fair test: name the variables I change, measure and keep the same.</li>
+      <li class="g2"><b>Collect</b> my own results in a table, with units, and draw a graph.</li>
+      <li class="g3"><b>Explain</b> the pattern using science, with numbers as evidence.</li>
+    </ul>
+    {{ with .Params.criteria }}<p class="crit">{{ range . }}<span class="cr cr-{{ lower . }}">Criterion {{ . }}</span>{{ end }}</p>{{ end }}
+  </section>
+
+  {{ with $d.words }}
+  <!-- 4 · Key words -->
+  <section class="dk-slide s-words" data-notes="Click to reveal each definition. Ask students to say each word aloud, then use it in a sentence with a partner. EAL tip: let students add the word in their home language on their worksheet.">
+    <p class="dk-chip">📚 Key words</p>
+    <h2>Words we need today</h2>
+    <div class="words">
+      {{ range $i, $w := . }}
+      <div class="word w{{ $i }}"><b>{{ $w.term }}</b><span class="frag">{{ $w.def }}</span></div>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{ with $d.big_idea }}
+  <!-- 5 · Big idea -->
+  <section class="dk-slide s-idea" data-notes="Keep this short: it is the model students will test. Ask: what would you expect to see on the bench if this is true?">
+    <p class="dk-chip">💡 The big idea</p>
+    <p class="idea">{{ . }}</p>
+    <figure class="idea-img"><img src="{{ $bench }}" alt=""></figure>
+  </section>
+  {{ end }}
+
+  {{ with $d.myth }}
+  <!-- 6 · Myth or truth -->
+  <section class="dk-slide s-myth" data-notes="Students vote with a thumbs up (true) or down (false) before you click to reveal. Ask one student from each side to justify.">
+    <p class="dk-chip">🗳️ Myth or truth?</p>
+    <div class="myth"><span class="tag">Someone says…</span><p>“{{ . }}”</p><div class="vote"><span>👍 True</span><span>👎 False</span></div></div>
+    <div class="truth frag"><span class="tag">The science says…</span><p>{{ $d.truth }}</p></div>
+  </section>
+  {{ end }}
+
+  {{ with $v }}
+  <!-- 7 · Variables -->
+  <section class="dk-slide s-vars" data-notes="Ask students to name each variable before you click to reveal it. Common slip: confusing what we measure with what we change.">
+    <p class="dk-chip">🔍 Spot the variables</p>
+    <h2>What makes this a fair test?</h2>
+    <div class="vars">
+      <div class="var v1"><b>🔁 I change</b><small>independent variable</small><span class="frag">{{ .independent }}</span></div>
+      <div class="var v2"><b>📏 I measure</b><small>dependent variable</small><span class="frag">{{ .dependent }}</span></div>
+      <div class="var v3"><b>🔒 I keep the same</b><small>controlled variables</small><span class="frag">{{ .controlled }}</span></div>
+    </div>
+  </section>
+  {{ end }}
+
+  <!-- 8 · Predict -->
+  <section class="dk-slide s-predict" data-timer="120" data-notes="Two minutes of silent writing on the worksheet or in books. Push for a reason: 'because…' should use a key word.">
+    <p class="dk-chip">✍️ Predict</p>
+    <h2>{{ .Params.question }}</h2>
+    <p class="starter">I think that … because …</p>
+    <div class="dk-timer"><button type="button" class="tm-btn">▶ 2:00</button></div>
+    <p class="hint">Write your prediction <b>before</b> you open the lab.</p>
+  </section>
+
+  <!-- 9 · Meet the lab -->
+  <section class="dk-slide s-meet" data-notes="Demonstrate on the board: open the lab, change one setting, press Start, show the particle view and the graph. Point out Copy link (shares settings) and Full screen.">
+    <p class="dk-chip">🧪 Meet the virtual lab</p>
+    <div class="meet">
+      <figure><img src="{{ $bench }}" alt="The {{ .Title }} virtual lab bench"></figure>
+      <ol class="flow">
+        <li class="f1"><b>Predict</b><span>Type your prediction in the lab</span></li>
+        <li class="f2"><b>Run</b><span>Change one setting, press Start</span></li>
+        <li class="f3"><b>Zoom in</b><span>Watch the particles</span></li>
+        <li class="f4"><b>Graph</b><span>Results plot themselves</span></li>
+      </ol>
+    </div>
+  </section>
+
+  {{ with .Params.steps }}
+  <!-- 10 · Mission -->
+  <section class="dk-slide s-mission" data-notes="Read through the steps. Students can tick them off on the worksheet.">
+    <p class="dk-chip">🚀 Your mission</p>
+    <ol class="mission">{{ range . }}<li>{{ . }}</li>{{ end }}</ol>
+  </section>
+  {{ end }}
+
+  {{ with $ws.table }}
+  <!-- 11 · Results -->
+  <section class="dk-slide s-results" data-notes="Model the table headings. Units go in the heading, not in each cell. Same number of decimal places in each column.">
+    <p class="dk-chip">📊 Record your results</p>
+    <table class="rtable"><thead><tr>{{ range . }}<th>{{ . }}</th>{{ end }}</tr></thead>
+      <tbody>{{ range seq 3 }}<tr>{{ range $ws.table }}<td></td>{{ end }}</tr>{{ end }}</tbody></table>
+    <div class="rchecks">
+      <span>✅ Units in the headings</span><span>✅ Same decimal places</span><span>✅ Repeat to check</span>
+      {{ with $ws.xaxis }}<span>📈 Graph: <b>{{ $ws.yaxis }}</b> against <b>{{ . }}</b></span>{{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{ with .Params.safety }}
+  <!-- 12 · Real lab safety -->
+  <section class="dk-slide s-safety" data-notes="Even in a virtual lab, talk about what you would do differently in the real lab.">
+    <p class="dk-chip">⚠️ In the real lab</p>
+    <p class="safety">{{ . }}</p>
+  </section>
+  {{ end }}
+
+  <!-- 13 · Go -->
+  <section class="dk-slide s-go" data-notes="Students scan the code or type the address. Shared devices: put the link in Google Classroom. Give a clear finishing time.">
+    <div class="dk-blob b1"></div><div class="dk-blob b2"></div>
+    <div class="go-copy">
+      <p class="dk-chip">🟢 Your turn</p>
+      <h2>Open the lab</h2>
+      <p class="url">{{ $short }}</p>
+      <p class="go-sub">No login · works on Chromebooks and tablets{{ with $wsLink }} · worksheet ready{{ end }}</p>
+    </div>
+    <figure class="go-qr"><img src="{{ $qr.RelPermalink }}" alt="QR code to open the {{ .Title }} lab"><figcaption>Scan me</figcaption></figure>
+  </section>
+
+  <!-- 14 · Plenary -->
+  <section class="dk-slide s-plenary" data-notes="{{ with $d.expect }}What students should find: {{ . }} {{ end }}Return to the hook question from the start: who changed their mind?">
+    <p class="dk-chip">🧠 After the lab</p>
+    <h2>Explain what you found</h2>
+    <ol class="plen">
+      <li class="p1"><b>Describe</b> the pattern. Quote two numbers.</li>
+      <li class="p2"><b>Explain</b> it using today's key words.</li>
+      <li class="p3"><b>Evaluate:</b> which result do you trust least, and why?</li>
+    </ol>
+    {{ with $d.world }}<p class="world">🌍 <b>In real life:</b> {{ . }}</p>{{ end }}
+  </section>
+
+</div>
+</div>
+
+<div class="dk-notes" id="notes" hidden><b>Teacher notes</b><p></p></div>
+
+<nav class="dk-bar" aria-label="Slide controls">
+  <a class="dk-home" href="{{ .RelPermalink }}" title="Back to the lab">← Lab</a>
+  <button type="button" id="prev" aria-label="Previous slide">‹</button>
+  <span class="dk-count"><b id="cur">1</b> / <span id="tot"></span></span>
+  <button type="button" id="next" aria-label="Next slide">›</button>
+  <button type="button" id="btn-notes" title="Teacher notes (N)">📝 Notes</button>
+  <button type="button" id="btn-full" title="Full screen (F)">⛶ Full screen</button>
+  <button type="button" id="btn-print" title="Print or save as PDF">🖨️ PDF</button>
+</nav>
+<div class="dk-progress"><i id="prog"></i></div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.dk-slide')), i=0, f=0, stage=document.getElementById('stage');
+  var notes=document.getElementById('notes'), np=notes.querySelector('p');
+  document.getElementById('tot').textContent=slides.length;
+  function frags(s){return [].slice.call(s.querySelectorAll('.frag'));}
+  function fit(){var s=Math.min(innerWidth/1280,(innerHeight-56)/720);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+  function show(n,toEnd){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i);});
+    var fr=frags(slides[i]); f=toEnd?fr.length:0;
+    fr.forEach(function(e,k){e.classList.toggle('shown',k<f);});
+    document.getElementById('cur').textContent=i+1;
+    document.getElementById('prog').style.width=((i+1)/slides.length*100)+'%';
+    np.textContent=slides[i].dataset.notes||'';
+    stopTimer();
+    try{history.replaceState(null,'','#'+(i+1));}catch(e){}
+  }
+  function next(){var fr=frags(slides[i]); if(f<fr.length){fr[f].classList.add('shown');f++;} else show(i+1);}
+  function prev(){var fr=frags(slides[i]); if(f>0){f--;fr[f].classList.remove('shown');} else show(i-1,true);}
+  // timers
+  var tId=null;
+  function stopTimer(){if(tId){clearInterval(tId);tId=null;}document.querySelectorAll('.dk-timer').forEach(function(t){t.classList.remove('run','done');var s=+t.closest('.dk-slide').dataset.timer||60;t.querySelector('.tm-btn').textContent='▶ '+fmt(s);});}
+  function fmt(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+  document.querySelectorAll('.tm-btn').forEach(function(b){b.addEventListener('click',function(e){
+    e.stopPropagation(); var box=b.parentNode, left=+box.closest('.dk-slide').dataset.timer||60;
+    if(tId){stopTimer();return;}
+    box.classList.add('run'); b.textContent='⏸ '+fmt(left);
+    tId=setInterval(function(){left--; b.textContent=(left>0?'⏸ ':'⏰ ')+fmt(Math.max(0,left)); if(left<=0){clearInterval(tId);tId=null;box.classList.remove('run');box.classList.add('done');}},1000);
+  });});
+  document.getElementById('next').onclick=next; document.getElementById('prev').onclick=prev;
+  document.getElementById('btn-notes').onclick=function(){notes.hidden=!notes.hidden;};
+  document.getElementById('btn-full').onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();};
+  document.getElementById('btn-print').onclick=function(){window.print();};
+  var lastSwipe=0;
+  stage.addEventListener('click',function(e){if(e.target.closest('button,a')||Date.now()-lastSwipe<500)return; var r=stage.getBoundingClientRect(); (e.clientX-r.left<r.width*0.3)?prev():next();});
+  document.addEventListener('keydown',function(e){
+    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();next();}
+    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();prev();}
+    else if(e.key==='n'||e.key==='N'){notes.hidden=!notes.hidden;}
+    else if(e.key==='f'||e.key==='F'){document.getElementById('btn-full').click();}
+    else if(e.key==='Home'){show(0);} else if(e.key==='End'){show(slides.length-1);}
+  });
+  var sx=null; stage.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  stage.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){lastSwipe=Date.now();dx<0?next():prev();}sx=null;});
+  addEventListener('resize',fit); fit();
+  show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>

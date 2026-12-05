@@ -214,3 +214,4 @@ html.dark .lab-ws-icon{background:#1e293b}
 .lab-ws-btn-2{background:#fff;color:#7B3FBF;border:2px solid #7B3FBF}
 html.dark .lab-ws-btn-2{background:transparent;color:#C9A8F5;border-color:#C9A8F5}
 .lab-ws-btn:hover{filter:brightness(1.07)}
+.lab-ws-btn-s{background:linear-gradient(90deg,#1F6FB2,#2E7A4C)}
