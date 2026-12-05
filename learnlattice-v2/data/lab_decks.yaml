@@ -1,0 +1,376 @@
+# Teaching content for each lab's class slide deck (/labs/<slug>/slides.html).
+# hook: an opening question or scenario · big_idea: the science in two sentences
+# words: three key terms with student-friendly definitions · myth/truth: a common misconception
+# expect: teacher note on the results students should get · world: a real-life link
+
+chromatography:
+  hook: "A mystery note was left on the teacher's desk. Three suspects, three pens. Can science find the writer?"
+  big_idea: "Ink is often a mixture of dyes. As the solvent climbs the paper, each dye travels a different distance, so the mixture separates into spots we can compare."
+  words:
+    - {term: "Solvent", def: "The liquid that moves up the paper and carries the dyes."}
+    - {term: "Chromatogram", def: "The paper with the separated spots on it."}
+    - {term: "Rf value", def: "Distance moved by a spot ÷ distance moved by the solvent. Always between 0 and 1."}
+  myth: "A black pen contains only black ink."
+  truth: "Many black inks are mixtures of blue, red and yellow dyes that separate on the paper."
+  expect: "The mystery note's spots and Rf values match exactly one pen. Permanent marker barely moves in water but separates in ethanol."
+  world: "Forensic scientists use chromatography to compare inks, dyes and even drugs."
+
+circuits:
+  hook: "Why don't all the lights in your house go out when one bulb breaks?"
+  big_idea: "In a series circuit there is one path, so the current is the same everywhere and adding bulbs reduces it. In a parallel circuit each branch has its own path, so the current splits and adds up."
+  words:
+    - {term: "Current", def: "The flow of charge, measured in amps (A) with an ammeter."}
+    - {term: "Voltage", def: "The push that drives the current, measured in volts (V) with a voltmeter."}
+    - {term: "Parallel", def: "Components on separate branches, each with its own path back to the cell."}
+  myth: "Current gets used up as it goes round a circuit."
+  truth: "Current is the same before and after a bulb. Energy is transferred, not the current."
+  expect: "More bulbs in series: smaller current, dimmer bulbs. More bulbs in parallel: each bulb stays bright and the total current from the cells increases."
+  world: "Homes are wired in parallel so each device can be switched on and off on its own."
+
+conservation-of-mass:
+  hook: "When a candle burns it gets smaller. Has the wax disappeared?"
+  big_idea: "In a chemical reaction atoms are rearranged, never created or destroyed, so the total mass stays the same. If a gas escapes from an open container, the balance shows a loss."
+  words:
+    - {term: "Reactants", def: "The substances you start with in a reaction."}
+    - {term: "Products", def: "The new substances made in a reaction."}
+    - {term: "Closed system", def: "A sealed container where nothing can get in or out."}
+  myth: "Mass is lost when a gas is made."
+  truth: "The gas still has mass. It only seems lost because it escapes into the air."
+  expect: "Sealed flask: mass stays the same. Open flask: mass decreases as carbon dioxide escapes."
+  world: "Engineers balance equations to work out how much fuel, air and exhaust an engine uses."
+
+density:
+  hook: "A huge steel ship floats, but a tiny steel bolt sinks. How?"
+  big_idea: "Density is how much mass is packed into each cubic centimetre. Objects less dense than a liquid float in it, and denser objects sink."
+  words:
+    - {term: "Density", def: "Mass ÷ volume, measured in g/cm³."}
+    - {term: "Displacement", def: "Finding volume by measuring how much water an object pushes up."}
+    - {term: "Mass", def: "How much matter is in an object, measured in grams with a balance."}
+  myth: "Heavy objects sink and light objects float."
+  truth: "It depends on density, not weight. A big log floats; a small pebble sinks."
+  expect: "Wood and wax float in water (density below 1.00 g/cm³). Rubber and plastic are close to 1. Granite, aluminium and steel sink. Salt water floats more objects."
+  world: "Swimmers float more easily in the Dead Sea because the very salty water is denser."
+
+diffusion:
+  hook: "Someone opens a bag of crisps at the back of the room. How does the smell reach you?"
+  big_idea: "Particles in liquids and gases move randomly, so they spread from where there are many to where there are few. Hotter particles move faster, so diffusion is quicker."
+  words:
+    - {term: "Diffusion", def: "The spreading of particles from high concentration to low concentration."}
+    - {term: "Concentration", def: "How many particles are packed into a space."}
+    - {term: "Kinetic energy", def: "The energy of movement. Hotter particles have more."}
+  myth: "The food colouring spreads because the water pushes it."
+  truth: "No stirring is needed. The particles spread by their own random movement."
+  expect: "The higher the temperature, the shorter the time for the colour to spread across the dish."
+  world: "Oxygen diffuses from your lungs into your blood in exactly this way."
+
+dissolving:
+  hook: "Why does sugar disappear faster in hot tea than in iced tea?"
+  big_idea: "When sugar dissolves, water particles pull sugar particles away from the crystal. In hot water the particles move faster and collide more, so dissolving is quicker."
+  words:
+    - {term: "Solute", def: "The substance that dissolves, here sugar."}
+    - {term: "Solvent", def: "The liquid it dissolves in, here water."}
+    - {term: "Solution", def: "The clear mixture of solute and solvent."}
+  myth: "When sugar dissolves it disappears or melts."
+  truth: "It is still there, spread out as tiny particles. You can taste it and get it back by evaporating."
+  expect: "Hotter water dissolves the sugar faster. Stirring and smaller grains also make it faster."
+  world: "Powdered medicines and instant drinks dissolve quickly because the grains are small."
+
+electrolysis:
+  hook: "How can we coat a cheap metal with a thin layer of copper, silver or gold?"
+  big_idea: "Passing an electric current through copper sulfate solution makes copper ions gain electrons at the negative electrode, so copper metal builds up there. More charge deposits more copper."
+  words:
+    - {term: "Electrolyte", def: "A liquid containing ions that conducts electricity."}
+    - {term: "Cathode", def: "The negative electrode, where metal is deposited."}
+    - {term: "Charge", def: "Current × time, measured in coulombs (C)."}
+  myth: "The electricity itself turns into copper."
+  truth: "The copper comes from ions in the solution. The current only supplies electrons."
+  expect: "The mass gained by the cathode is directly proportional to the charge passed. The anode loses about the same mass."
+  world: "Electroplating gives jewellery, taps and car parts their shiny coat."
+
+enzymes:
+  hook: "Your body digests a meal in hours. Why doesn't it take weeks?"
+  big_idea: "Enzymes are biological catalysts that speed up reactions. Warmth makes them work faster up to an optimum, then high temperatures change their shape and they stop working."
+  words:
+    - {term: "Enzyme", def: "A protein that speeds up a reaction without being used up."}
+    - {term: "Optimum", def: "The temperature at which the enzyme works fastest."}
+    - {term: "Denatured", def: "When an enzyme's shape is changed so it no longer works."}
+  myth: "Enzymes are killed by high temperatures."
+  truth: "Enzymes are not alive. Heat denatures them by changing their shape."
+  expect: "Oxygen collected rises to a peak around 45 °C in this model, then falls sharply by 55–60 °C. Real optimum temperatures depend on where the enzyme comes from."
+  world: "Biological washing powders use enzymes that work best in a cool wash."
+
+food-tests:
+  hook: "Is there really no sugar in a 'sugar-free' snack? How could you check?"
+  big_idea: "Each nutrient reacts with a test chemical to give a colour change: iodine for starch, Benedict's for sugar, Biuret for protein and ethanol for fat."
+  words:
+    - {term: "Starch", def: "A carbohydrate in bread, potato and rice. Turns iodine blue-black."}
+    - {term: "Reducing sugar", def: "Sugars like glucose. Turn heated Benedict's green, orange or brick red."}
+    - {term: "Protein", def: "Needed for growth and repair. Turns Biuret solution lilac."}
+  myth: "A colour change only tells you yes or no."
+  truth: "The shade shows how much: green means a little sugar, brick red means a lot."
+  expect: "Bread: starch and some protein. Milk: sugar, protein and fat. Oil: fat only (cloudy emulsion)."
+  world: "Food scientists test foods so nutrition labels are accurate."
+
+friction:
+  hook: "Why do footballers wear studs and ice skaters wear smooth blades?"
+  big_idea: "Friction is a force that acts against sliding. Rougher surfaces and heavier objects pressing down give more friction, so a bigger force is needed to start moving."
+  words:
+    - {term: "Friction", def: "A force that resists one surface sliding over another."}
+    - {term: "Newtonmeter", def: "A spring balance that measures force in newtons (N)."}
+    - {term: "Newton (N)", def: "The unit of force."}
+  myth: "Friction is always a bad thing."
+  truth: "Without friction we could not walk, hold a pen or stop a bike."
+  expect: "Carpet and sandpaper need the largest force, ice or a polished surface the smallest. Doubling the weight roughly doubles the force."
+  world: "Car tyres have grooves to keep friction high on wet roads."
+
+fuels:
+  hook: "Why do rockets, cars and camping stoves use different fuels?"
+  big_idea: "Burning a fuel releases energy that heats the water. Alcohols with more carbon atoms release more energy per gram."
+  words:
+    - {term: "Combustion", def: "Burning a fuel in oxygen, releasing energy."}
+    - {term: "Exothermic", def: "A reaction that gives out heat."}
+    - {term: "Alcohol", def: "A family of fuels: methanol, ethanol, propanol, butanol."}
+  myth: "All the energy from the fuel goes into the water."
+  truth: "Lots of energy is lost to the air and the can, so measured values are lower than book values."
+  expect: "Energy per gram increases from methanol to butan-1-ol. All measured values are lower than data-book values because of heat loss."
+  world: "Engineers compare fuels' energy per gram when designing planes and rockets."
+
+germination:
+  hook: "A seed can sit in a packet for years. What wakes it up?"
+  big_idea: "Germination is when a seed starts to grow. Seeds need water, warmth and oxygen; most do not need light until they make leaves."
+  words:
+    - {term: "Germination", def: "When a seed begins to grow a root and shoot."}
+    - {term: "Condition", def: "Something about the surroundings, like water, warmth or light."}
+    - {term: "Fair test", def: "Changing only one condition and keeping the others the same."}
+  myth: "Seeds need light to germinate."
+  truth: "Cress germinates in the dark too. Seedlings need light later to make food."
+  expect: "Moist and warm: most seeds germinate. Dry: none. Cold: very few. Flooded: few, because there is not enough oxygen. Dark: still germinate."
+  world: "Farmers plant when the soil is warm and moist enough for seeds to germinate."
+
+heating-curve:
+  hook: "You keep heating a pan of melting ice. Why does the thermometer stop rising?"
+  big_idea: "While ice melts and water boils, the energy breaks the forces between particles instead of raising the temperature, so the graph has flat sections."
+  words:
+    - {term: "Melting point", def: "The temperature where a solid turns to liquid. 0 °C for ice."}
+    - {term: "Boiling point", def: "The temperature where a liquid turns to gas. 100 °C for water."}
+    - {term: "State change", def: "Changing between solid, liquid and gas."}
+  myth: "If you keep heating, the temperature always goes up."
+  truth: "During melting and boiling the temperature stays the same."
+  expect: "Temperature rises from about −20 °C, stays flat at 0 °C while melting, rises steadily, then stays flat at 100 °C while boiling."
+  world: "Cooks know boiling water stays at 100 °C, which is why pasta cooks in a predictable time."
+
+insulation:
+  hook: "How does a flask keep soup hot for hours?"
+  big_idea: "Heat moves from hot objects to cooler surroundings. Insulators trap air and slow conduction, convection and evaporation, so the water cools more slowly."
+  words:
+    - {term: "Insulator", def: "A material that slows the transfer of heat."}
+    - {term: "Conduction", def: "Heat passing through a material from particle to particle."}
+    - {term: "Rate of cooling", def: "How fast the temperature falls, in °C per minute."}
+  myth: "Insulators make things hot, like a coat warming you up."
+  truth: "Insulators only slow heat transfer. They keep hot things hot and cold things cold."
+  expect: "No insulation cools fastest. Wool or foam with a lid cools slowest. A lid makes a big difference because it stops evaporation."
+  world: "Lofts, double glazing and winter coats all trap air to insulate."
+
+microscope:
+  hook: "You are made of about 30 trillion cells. What do they actually look like?"
+  big_idea: "All living things are made of cells. Plant and animal cells both have a nucleus, cytoplasm and membrane, but plant cells also have a cell wall, and green ones have chloroplasts."
+  words:
+    - {term: "Magnification", def: "How many times bigger the image is than the real object."}
+    - {term: "Nucleus", def: "Controls the cell and contains the genetic material."}
+    - {term: "Cell wall", def: "A stiff layer outside the membrane in plant cells."}
+  myth: "Higher magnification means you see more cells."
+  truth: "Higher magnification shows fewer cells in more detail, because the field of view gets smaller."
+  expect: "Onion: regular brick shapes with walls. Cheek: irregular, no wall. Pondweed: green chloroplasts. Field of view shrinks as magnification rises."
+  world: "Doctors examine cells under microscopes to diagnose diseases."
+
+moon-phases:
+  hook: "The Moon doesn't make its own light. So why does its shape change every night?"
+  big_idea: "Half of the Moon is always lit by the Sun. As the Moon orbits Earth over about 29.5 days, we see different amounts of the lit half."
+  words:
+    - {term: "Orbit", def: "The path one object takes around another."}
+    - {term: "Phase", def: "The shape of the lit part of the Moon we see."}
+    - {term: "Waxing / waning", def: "Getting bigger / getting smaller."}
+  myth: "The phases are caused by Earth's shadow."
+  truth: "Earth's shadow only falls on the Moon during an eclipse. Phases come from our viewing angle."
+  expect: "New moon (Moon between Earth and Sun), first quarter around day 7, full moon around day 15, last quarter around day 22."
+  world: "Tides and many calendars and festivals follow the lunar cycle."
+
+neutralisation:
+  hook: "Why do people take a tablet when they have indigestion?"
+  big_idea: "Acids and alkalis react to make a salt and water, so the pH moves towards 7. Indicators change colour to show when this happens."
+  words:
+    - {term: "pH", def: "A scale from 0 to 14: below 7 acid, 7 neutral, above 7 alkali."}
+    - {term: "Indicator", def: "A substance that changes colour with pH."}
+    - {term: "Neutralisation", def: "Acid + alkali → salt + water."}
+  myth: "Alkalis are safe because they aren't acids."
+  truth: "Strong alkalis are just as corrosive as strong acids."
+  expect: "pH stays low, jumps sharply at the end point (25 cm³ of alkali with 0.10 mol/dm³ acid, 50 cm³ with 0.20), then levels off high. A single-colour change such as phenolphthalein marks the end point more sharply than universal indicator."
+  world: "Farmers add lime to acidic soil; toothpaste neutralises acids in your mouth."
+
+newtons-second-law:
+  hook: "Why is it harder to push a full shopping trolley than an empty one?"
+  big_idea: "A resultant force makes an object accelerate. Doubling the force doubles the acceleration: F = m × a."
+  words:
+    - {term: "Acceleration", def: "How quickly velocity changes, in m/s²."}
+    - {term: "Resultant force", def: "The overall force once all forces are combined."}
+    - {term: "Light gate", def: "A sensor that times an object as it passes through a beam."}
+  myth: "A constant force gives a constant speed."
+  truth: "A constant resultant force gives a constant acceleration: the object keeps speeding up."
+  expect: "Acceleration is directly proportional to the pulling force: a straight line through the origin. The gradient gives 1 ÷ mass."
+  world: "Car makers use F = ma to design brakes and airbags."
+
+osmosis:
+  hook: "Why do your fingers go wrinkly in the bath, and why do slugs hate salt?"
+  big_idea: "Osmosis is the movement of water across a partially permeable membrane from a dilute solution to a more concentrated one. Potato cells gain or lose water depending on the solution around them."
+  words:
+    - {term: "Osmosis", def: "Water moving across a membrane from dilute to concentrated solution."}
+    - {term: "Partially permeable", def: "Lets small particles like water through, but not big ones like sugar."}
+    - {term: "Concentration", def: "How much solute is dissolved in the water."}
+  myth: "The sugar moves into the potato."
+  truth: "The sugar particles are too big to cross. Only the water moves."
+  expect: "Potato gains mass in water and dilute solutions, loses mass in concentrated ones. The line crosses 0% around 0.3 mol/dm³, the concentration inside the cells."
+  world: "Hospitals use drips with exactly the right concentration so blood cells don't burst or shrink."
+
+pendulum:
+  hook: "Old clocks kept time with a swinging weight. How did clockmakers make them accurate?"
+  big_idea: "The time for one swing (the period) depends on the length of the string, not the mass or a small starting angle. Longer pendulums swing more slowly."
+  words:
+    - {term: "Period", def: "The time for one complete swing, there and back."}
+    - {term: "Oscillation", def: "One full swing back and forth."}
+    - {term: "Reaction time", def: "The delay before you press the stopwatch."}
+  myth: "A heavier bob swings faster."
+  truth: "Changing the mass makes no difference to the period."
+  expect: "Period increases with length (a curve: it depends on the square root of length). Mass and small angles make no difference. Timing 10 swings reduces error."
+  world: "Pendulum clocks and metronomes rely on a fixed period."
+
+photosynthesis:
+  hook: "Plants don't eat. So where does all the material in a tree come from?"
+  big_idea: "Plants use light energy to turn carbon dioxide and water into glucose and oxygen. More light means faster photosynthesis, so more oxygen bubbles."
+  words:
+    - {term: "Photosynthesis", def: "Carbon dioxide + water → glucose + oxygen, using light."}
+    - {term: "Chlorophyll", def: "The green pigment that absorbs light."}
+    - {term: "Limiting factor", def: "The thing in short supply that stops the rate going higher."}
+  myth: "Plants get their food from the soil."
+  truth: "Plants make their own food from air and water. Soil gives minerals only."
+  expect: "Bubbles per minute fall as the lamp moves further away. Very close, the rate levels off because carbon dioxide or temperature becomes the limit."
+  world: "Greenhouse growers add light and carbon dioxide to grow crops faster."
+
+ramp:
+  hook: "Is a steeper ski slope always faster?"
+  big_idea: "Speed is distance ÷ time. A higher ramp gives the ball more gravitational energy to turn into movement, so it rolls faster."
+  words:
+    - {term: "Speed", def: "Distance travelled ÷ time taken, in m/s or cm/s."}
+    - {term: "Average speed", def: "Total distance ÷ total time, even if the speed changes."}
+    - {term: "Accuracy", def: "How close a measurement is to the true value."}
+  myth: "Hand timing with a stopwatch is accurate enough for anything."
+  truth: "Reaction time adds errors. Light gates or repeats give more accurate times."
+  expect: "Average speed increases with ramp height, but the curve flattens. Light gates give more consistent times than a hand stopwatch."
+  world: "Road engineers limit the steepness of hills for safety."
+
+reaction-rates:
+  hook: "Why do we keep food in the fridge?"
+  big_idea: "Reactions happen when particles collide with enough energy. Heating the acid makes particles move faster and collide harder and more often, so the reaction speeds up."
+  words:
+    - {term: "Rate of reaction", def: "How fast reactants are used up or products are made."}
+    - {term: "Collision theory", def: "Particles must collide with enough energy to react."}
+    - {term: "Activation energy", def: "The minimum energy a collision needs to cause a reaction."}
+  myth: "Heating makes more product."
+  truth: "Heating makes the same amount of product, just faster."
+  expect: "Gas is produced faster at higher temperatures; the final volume is the same. A rough rule: 10 °C hotter roughly doubles the rate."
+  world: "Fridges slow down the reactions that make food go off."
+
+reactivity:
+  hook: "Why is a ship's hull fitted with blocks of zinc?"
+  big_idea: "A more reactive metal pushes a less reactive metal out of its salt solution. Watching which reactions happen lets us put metals in order of reactivity."
+  words:
+    - {term: "Displacement", def: "A more reactive metal takes the place of a less reactive one."}
+    - {term: "Reactivity series", def: "A list of metals from most to least reactive."}
+    - {term: "Salt solution", def: "A metal compound dissolved in water, like copper sulfate."}
+  myth: "Shiny metals are the most reactive."
+  truth: "Gold and silver are shiny but very unreactive."
+  expect: "Magnesium displaces all the others; copper displaces none. Order: magnesium > zinc > iron > copper. Displacement gives a temperature rise and a coating."
+  world: "Zinc blocks protect ships because zinc corrodes instead of the steel."
+
+refraction:
+  hook: "Why does a straw look bent in a glass of water?"
+  big_idea: "Light slows down when it enters glass, so it changes direction at the boundary. The bigger the angle of incidence, the bigger the angle of refraction, but always smaller in glass."
+  words:
+    - {term: "Refraction", def: "Light changing direction as it passes into a new material."}
+    - {term: "Normal", def: "A line at 90° to the surface, used to measure angles."}
+    - {term: "Angle of incidence", def: "The angle between the incoming ray and the normal."}
+  myth: "Light always bends when it hits glass."
+  truth: "Light along the normal (0°) goes straight through without bending."
+  expect: "Angle of refraction increases with angle of incidence but is always smaller in glass. Water bends light less than glass or acrylic."
+  world: "Lenses in glasses, cameras and your eyes work by refraction."
+
+resistance:
+  hook: "Why do long extension cables get warm?"
+  big_idea: "Resistance is how much a component opposes current. A longer wire means electrons collide with more atoms, so resistance increases in proportion to length."
+  words:
+    - {term: "Resistance", def: "Voltage ÷ current, measured in ohms (Ω)."}
+    - {term: "Ammeter", def: "Measures current, connected in series."}
+    - {term: "Proportional", def: "Doubling one quantity doubles the other: a straight line through zero."}
+  myth: "Thicker wires have more resistance because there is more metal."
+  truth: "Thicker wires have less resistance: there is more space for the current."
+  expect: "Resistance is directly proportional to length: a straight line through the origin. Thicker wire gives lower resistance."
+  world: "Power cables are thick to keep resistance and energy loss low."
+
+rusting:
+  hook: "Why do old cars, bikes and gates go orange and crumbly?"
+  big_idea: "Iron rusts when it reacts with both oxygen and water. Salt speeds rusting up, and coating iron or attaching zinc protects it."
+  words:
+    - {term: "Rusting", def: "Iron + oxygen + water → hydrated iron oxide."}
+    - {term: "Oxidation", def: "A reaction where a substance gains oxygen."}
+    - {term: "Galvanising", def: "Coating iron with zinc to stop it rusting."}
+  myth: "Rust only needs water."
+  truth: "Rust needs water and oxygen together. Boiled water with oil on top stops rusting."
+  expect: "Rust only appears where there is both air and water. Salt water rusts most. Dry air, boiled water and zinc-coated nails stay rust-free."
+  world: "Bridges are painted and nails are galvanised to stop rust."
+
+separating-mixtures:
+  hook: "Someone spilled iron filings and salt into the sandpit. Can you get all three back?"
+  big_idea: "Each substance has a property the others don't: iron is magnetic, salt dissolves, sand does not. Using those properties in the right order separates the mixture."
+  words:
+    - {term: "Filtration", def: "Separating an insoluble solid from a liquid with filter paper."}
+    - {term: "Evaporation", def: "Heating a solution so the water leaves and the solid stays behind."}
+    - {term: "Percentage recovered", def: "Mass recovered ÷ mass at the start × 100."}
+  myth: "When salt dissolves, it is lost."
+  truth: "The salt is still in the water and comes back when the water evaporates."
+  expect: "Best order: magnet, dissolve and stir, filter, evaporate. Rinsing the sand recovers more salt. Gentle evaporation stops salt spitting out."
+  world: "Salt is collected from seawater by evaporation in big salt pans."
+
+spring:
+  hook: "How do kitchen scales know how heavy your flour is?"
+  big_idea: "When you hang weights on a spring it stretches. Up to its limit, the extension is directly proportional to the force: Hooke's law."
+  words:
+    - {term: "Extension", def: "How much longer the spring gets, new length − original length."}
+    - {term: "Hooke's law", def: "Extension is proportional to force, up to the limit of proportionality."}
+    - {term: "Spring constant", def: "Force ÷ extension, in N/cm. A stiffer spring has a bigger constant."}
+  myth: "Extension means the total length of the spring."
+  truth: "Extension is only the extra length, not the whole length."
+  expect: "A straight line through the origin until the limit of proportionality, then it curves. The stiffer spring stretches less for the same force."
+  world: "Newtonmeters, trampolines and car suspension all use springs."
+
+water-filter:
+  hook: "2 billion people do not have safe drinking water. Could you design a filter from sand and gravel?"
+  big_idea: "Layers of gravel, sand and charcoal trap particles of different sizes. The order of the layers changes how clear the water gets and how fast it flows."
+  words:
+    - {term: "Filtrate", def: "The liquid that passes through the filter."}
+    - {term: "Turbidity", def: "How cloudy water is, measured in NTU."}
+    - {term: "Flow rate", def: "How much water passes through each minute."}
+  myth: "Clear water is safe to drink."
+  truth: "Filtering removes particles, not germs. Water still needs boiling or treatment."
+  expect: "Coarse to fine from top to bottom gives clear water and a good flow rate. Fine sand on top clogs; charcoal improves colour and smell."
+  world: "Water treatment works use sand filters before adding chlorine."
+
+yeast:
+  hook: "Why do bakers leave bread dough somewhere warm?"
+  big_idea: "Yeast respires sugar and releases carbon dioxide. Its enzymes work faster when warm, up to an optimum, then too much heat stops them."
+  words:
+    - {term: "Respiration", def: "Releasing energy from glucose in living cells."}
+    - {term: "Anaerobic", def: "Respiration without oxygen: yeast makes ethanol and carbon dioxide."}
+    - {term: "Optimum", def: "The temperature where the rate is fastest."}
+  myth: "Breathing and respiration are the same thing."
+  truth: "Breathing moves air in and out; respiration is a chemical reaction in every cell."
+  expect: "Bubbles per minute rise to a peak around 40 °C, then fall quickly above 45 °C as the enzymes denature."
+  world: "Bread rises and drinks become fizzy because of yeast respiration."
