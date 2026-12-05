@@ -35,6 +35,12 @@
   {{- with partial "visual/og-image.html" . -}}{{- $ogImage = .RelPermalink -}}{{- $ogImageType = "image/jpeg" -}}{{- end -}}
 {{- end -}}
 
+{{- /* Virtual labs: share card with the lab's own bench (made by tools/lab-images.py) */ -}}
+{{- if eq .Section "labs" -}}
+  {{- $f := cond .IsPage (printf "img/og/labs/%s.jpg" .File.ContentBaseName) "img/og/labs/_hub.jpg" -}}
+  {{- if fileExists (printf "static/%s" $f) -}}{{- $ogImage = printf "/%s" $f -}}{{- $ogImageType = "image/jpeg" -}}{{- end -}}
+{{- end -}}
+
 {{/* Canonical URL */}}
 <link rel="canonical" href="{{ $url }}">
 {{ if .IsTranslated }}{{ range .Translations }}
@@ -74,6 +80,39 @@
 <meta name="twitter:image" content="{{ .Site.BaseURL }}{{ strings.TrimPrefix "/" $ogImage }}">
 <meta name="twitter:image:alt" content="{{ $ogImageAlt }}">
 
+
+{{- if and (eq .Section "labs") .IsPage }}
+{{- $topic := .Params.topic | default "" -}}
+{{- $parts := split $topic " · " -}}
+{{- $ages := slice -}}{{- range .Params.grades }}{{ $ages = $ages | append (add (int (replace . "Grade " "")) 5) }}{{ end -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": {{ .Title | jsonify }},
+  "headline": {{ $title | jsonify }},
+  "description": {{ .Description | jsonify }},
+  "url": {{ .Permalink | jsonify }},
+  "image": {{ printf "%s%s" .Site.BaseURL (strings.TrimPrefix "/" $ogImage) | jsonify }},
+  "learningResourceType": ["Simulation", "Virtual lab", "Experiment"],
+  "interactivityType": "active",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "educationalLevel": {{ .Params.grades | default (slice) | jsonify }},
+  {{- with $ages }}"typicalAgeRange": "{{ index . 0 }}-{{ add (index . (sub (len .) 1)) 1 }}",{{ end }}
+  "about": {{ index $parts 0 | jsonify }},
+  "teaches": {{ (cond (gt (len $parts) 1) (index $parts 1) $topic) | jsonify }},
+  {{- with .Params.question }}"abstract": {{ . | jsonify }},{{ end }}
+  "audience": [{"@type": "EducationalAudience", "educationalRole": "student"}, {"@type": "EducationalAudience", "educationalRole": "teacher"}],
+  "educationalAlignment": [{"@type": "AlignmentObject", "alignmentType": "educationalFramework", "educationalFramework": "IB Middle Years Programme", "targetName": "MYP Sciences"}{{ range .Params.criteria }}, {"@type": "AlignmentObject", "alignmentType": "assesses", "educationalFramework": "IB MYP Sciences assessment criteria", "targetName": "Criterion {{ . }}"}{{ end }}],
+  "provider": {"@type": "Organization", "name": "LearnLattice", "url": "{{ .Site.BaseURL }}"},
+  "author": {"@type": "Person", "name": "Corey Zocchi", "url": "{{ .Site.BaseURL }}about/"},
+  "datePublished": "{{ .Date.Format "2006-01-02" }}",
+  "dateModified": "{{ .Lastmod.Format "2006-01-02" }}"
+}
+</script>
+{{- end }}
 {{/* ── Schema.org JSON-LD ── */}}
 {{- if .IsHome }}
 <script type="application/ld+json">

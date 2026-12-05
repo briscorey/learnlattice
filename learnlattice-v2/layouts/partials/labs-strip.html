@@ -1,0 +1,33 @@
+{{- /* Colourful strip of virtual labs. Call with (dict "subject" "chemistry"|"biology"|"physics"|"earth"|"" "title" "…" "lead" "…")
+       Styles: .nb-labs in notebook.css (shared with the homepage). */ -}}
+{{- $all := (where site.RegularPages "Section" "labs").ByWeight -}}
+{{- $key := .subject | default "" -}}
+{{- $picks := slice -}}
+{{- if $key -}}
+  {{- range $all }}{{ if hasPrefix (lower (.Params.topic | default "")) $key }}{{ $picks = $picks | append . }}{{ end }}{{ end -}}
+{{- else -}}
+  {{- range slice "reaction-rates" "osmosis" "pendulum" "electrolysis" "microscope" "moon-phases" }}{{ with site.GetPage (printf "/labs/%s" .) }}{{ $picks = $picks | append . }}{{ end }}{{ end -}}
+{{- end -}}
+{{- if $picks -}}
+{{- $n := len $picks -}}
+<section class="nb-labs nb-labs--inline" aria-label="Virtual labs">
+  <div class="nb-labs-head">
+    <div>
+      <p class="nb-labs-k">Free virtual labs · no login</p>
+      <h2>{{ .title | default (printf "Try it as a virtual lab") }}</h2>
+      <p class="nb-labs-lead">{{ .lead | default "Students predict, run the experiment, see the particles and graph their own results." }}</p>
+    </div>
+    <a class="nb-labs-all" href="/labs/{{ with $key }}#{{ . }}{{ end }}">{{ if and $key (gt $n 6) }}All {{ $n }} labs{{ else }}All {{ len $all }} labs{{ end }} →</a>
+  </div>
+  <div class="nb-labs-row">
+    {{ range first 6 $picks }}
+    {{ $t := lower (.Params.topic | default "") }}
+    {{ $c := cond (hasPrefix $t "chemistry") "chem" (cond (hasPrefix $t "biology") "bio" (cond (hasPrefix $t "earth") "earth" "phy")) }}
+    <a class="nb-lab nb-lab-{{ $c }}" href="{{ .RelPermalink }}">
+      <img src="/img/labs/{{ .File.ContentBaseName }}.webp" alt="The {{ .Title }} virtual lab" width="720" height="450" loading="lazy" decoding="async">
+      <span class="nb-lab-t"><small>{{ index (split (.Params.topic | default "") " · ") 0 }}</small>{{ .Title }}</span>
+    </a>
+    {{ end }}
+  </div>
+</section>
+{{- end -}}

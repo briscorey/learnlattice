@@ -26,7 +26,6 @@
   {{/* Self-hosted fonts: no Google Fonts request, so they load reliably in mainland China */}}
   <link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/fraunces-latin-soft-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=20261204">
   {{/* KaTeX: only on resource pages that actually contain maths notation */}}
   {{ if and (eq .Section "resources") (not (eq (.Params.layout | default "") "game")) (or (in .RawContent "$$") (in .RawContent "\\(")) }}
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" onload="this.onload=null;this.rel='stylesheet'">
