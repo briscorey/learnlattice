@@ -3,8 +3,8 @@ title: "From Statements of Inquiry to Inquiry Questions: 20 Before-and-After Exa
 lastmod: 2026-12-04
 date: 2026-03-15
 description: "The Enhanced MYP lets teachers replace Statements of Inquiry with inquiry questions. Here are 20 real conversions for MYP mathematics and sciences — showing how to turn compliance sentences into questions students actually want to answer."
-seo_title: "MYP Inquiry Question Examples: 20 Before-and-After Pairs"
-seo_description: "20 real before-and-after examples converting MYP Statements of Inquiry into inquiry questions for mathematics and sciences. Practical guide for Enhanced MYP."
+seo_title: "20 MYP Inquiry Question Examples for Maths and Science"
+seo_description: "Turn any MYP statement of inquiry into strong inquiry questions: 20 before-and-after examples for Maths and Science, plus three rules for writing your own."
 pillar: "IB Practice"
 reading_time: 11
 tags:

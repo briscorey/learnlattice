@@ -2,8 +2,8 @@
 title: "MYP Sciences Criterion B: The Complete Teacher's Guide to Inquiring and Designing"
 date: 2026-02-24
 description: "The definitive guide to MYP Science Criterion B — from writing testable research questions to designing controlled experiments. Includes the critical difference between outlining and explaining a method, common mistakes, and free investigation packs."
-seo_title: "MYP Science Criterion B: Inquiring & Designing Guide"
-seo_description: "Complete free guide to MYP Sciences Criterion B. Learn to teach research questions, hypothesis writing, and experimental design with annotated exemplars and free resources."
+seo_title: "MYP Science Criterion B: Levels, Examples + Checklist"
+seo_description: "Plain-language guide to MYP Science Criterion B: research questions, hypotheses and methods at every level from 1–2 to 7–8, plus a free student checklist."
 pillar: "Craft"
 reading_time: 13
 tags:

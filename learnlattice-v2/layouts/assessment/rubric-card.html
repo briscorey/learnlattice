@@ -301,6 +301,8 @@
   </div>
 </section>
 
+<section class="rubric-seo-content"><div class="rubric-seo-inner">{{ partial "rubric-pack-cta.html" (dict "variant" "card" "id" "rubric") }}</div></section>
+
 {{ with .Content }}
 <section class="rubric-seo-content" style="--rc: {{ $color }}">
   <div class="rubric-seo-inner">
@@ -329,3 +331,6 @@
 
 {{ partial "newsletter.html" . }}
 {{ end }}
+
+{{ define "head" }}<link rel="stylesheet" href="/css/rubric-pack.css?v=20261205a">{{ end }}
+{{ define "scripts" }}<script src="/js/rubric-pack.js?v=20261205a" defer></script>{{ end }}

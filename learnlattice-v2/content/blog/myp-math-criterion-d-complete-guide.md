@@ -2,8 +2,8 @@
 title: "MYP Mathematics Criterion D: The Complete Teacher's Guide to Applying Mathematics in Real-Life Contexts"
 date: 2026-02-10
 description: "The definitive guide to MYP Criterion D — how to design tasks where students genuinely apply mathematics to real-world problems, evaluate the reasonableness of their solutions, and discuss the limitations of mathematical models."
-seo_title: "MYP Maths Criterion D: Real-Life Contexts Teacher Guide"
-seo_description: "Complete free guide to MYP Mathematics Criterion D. Design authentic real-world maths tasks, teach model evaluation, and download free Criterion D investigations."
+seo_title: "MYP Maths Criterion D: Levels 1–8 With Examples"
+seo_description: "What MYP Maths Criterion D (real-life contexts) looks like at every level, how to move students from 5–6 to 7–8, and a free student checklist."
 pillar: "Craft"
 reading_time: 12
 tags:

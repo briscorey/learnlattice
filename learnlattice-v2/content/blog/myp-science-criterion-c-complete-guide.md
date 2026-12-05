@@ -2,8 +2,8 @@
 title: "MYP Sciences Criterion C: The Complete Teacher's Guide to Processing and Evaluating"
 date: 2026-03-03
 description: "A comprehensive guide to MYP Science Criterion C — teaching students to process data, interpret results, evaluate experimental validity, and draw evidence-based conclusions. Includes annotated exemplars showing what each level looks like."
-seo_title: "MYP Science Criterion C: Processing & Evaluating Guide"
-seo_description: "Complete free guide to MYP Sciences Criterion C. Teach data processing, graph interpretation, and experimental evaluation with annotated exemplars and free resources."
+seo_title: "MYP Science Criterion C: Levels 1–8 + Free Checklist"
+seo_description: "What MYP Science Criterion C asks at every level, from data tables and graphs to evaluating the method, with example answers and a free student checklist."
 pillar: "Craft"
 reading_time: 12
 tags:

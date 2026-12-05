@@ -1,0 +1,37 @@
+{{/* Free rubric pack: email sign-up (Buttondown, tagged "rubric-pack") with an instant download.
+     Call: {{ partial "rubric-pack-cta.html" (dict "variant" "card") }}  or  (dict "variant" "slim") */}}
+{{ $v := .variant | default "card" }}
+{{ $pdf := "/downloads/learnlattice-myp-rubric-pack.pdf" }}
+{{ if eq $v "slim" }}
+<a class="rp-slim" href="/free-rubric-pack/">
+  <span class="rp-slim-ico" aria-hidden="true">🎁</span>
+  <span><b>Free download:</b> student-friendly "I can…" rubric checklists for Maths and Science, Criteria A–D.</span>
+  <span class="rp-slim-go">Get the pack →</span>
+</a>
+{{ else }}
+<section class="rp-card" aria-labelledby="rp-title-{{ .id | default "main" }}">
+  <div class="rp-copy">
+    <p class="rp-kicker">Free for teachers</p>
+    <h2 id="rp-title-{{ .id | default "main" }}">Get the MYP Student-Friendly Rubric Pack</h2>
+    <p class="rp-lead">Eight one-page "I can…" checklists for MYP Maths and Science, Criteria A to D, written in plain language students understand. Each has a self-check box for every level and a "jump to 7–8" tip.</p>
+    <ul class="rp-list">
+      <li><span style="background:#1F6FB2">A</span>Knowing and understanding</li>
+      <li><span style="background:#C2410C">B</span>Investigating patterns · Inquiring and designing</li>
+      <li><span style="background:#15803D">C</span>Communicating · Processing and evaluating</li>
+      <li><span style="background:#7E22CE">D</span>Real-life contexts · Impacts of science</li>
+    </ul>
+    <form class="rp-form" action="https://buttondown.com/api/emails/embed-subscribe/learnlattice" method="post" target="_blank" data-rp-form>
+      <input type="hidden" name="tag" value="rubric-pack">
+      <label class="rp-sr" for="rp-email-{{ .id | default "main" }}">Email address</label>
+      <input id="rp-email-{{ .id | default "main" }}" type="email" name="email" placeholder="your@school-email.org" required>
+      <button type="submit">Send me the pack</button>
+    </form>
+    <p class="rp-fine">You'll also get the LearnLattice newsletter (one email every two weeks). Unsubscribe anytime.</p>
+    <div class="rp-done" hidden>
+      <p><b>🎉 Thank you!</b> Check your inbox to confirm your subscription. Your pack is ready now:</p>
+      <a class="rp-dl" href="{{ $pdf }}" download>⬇ Download the rubric pack (PDF, 10 pages)</a>
+    </div>
+  </div>
+  <figure class="rp-art"><img src="/img/rubric-pack/preview-v2.webp" width="900" height="560" alt="Pages from the rubric pack: a colourful cover and checklists for Criteria A, B and C" loading="lazy"></figure>
+</section>
+{{ end }}

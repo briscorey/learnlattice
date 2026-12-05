@@ -1,0 +1,22 @@
+{{ define "head" }}<link rel="stylesheet" href="/css/rubric-pack.css?v=20261205a">{{ end }}
+{{ define "main" }}
+<div class="rpl">
+  {{ partial "rubric-pack-cta.html" (dict "variant" "card" "id" "top") }}
+  <h2>What's inside: eight one-page checklists</h2>
+  <div class="rpl-sheets">
+    {{ range $i, $s := slice (slice "Maths A · Knowing and understanding" "#1F6FB2") (slice "Maths B · Investigating patterns" "#C2410C") (slice "Maths C · Communicating" "#15803D") (slice "Maths D · Real-life contexts" "#7E22CE") (slice "Science A · Knowing and understanding" "#1F6FB2") (slice "Science B · Inquiring and designing" "#C2410C") (slice "Science C · Processing and evaluating" "#15803D") (slice "Science D · Impacts of science" "#7E22CE") }}
+    <figure><img src="/img/rubric-pack/sheet-{{ add $i 1 }}-v2.webp" width="360" height="509" alt="{{ index $s 0 }} checklist" loading="lazy"><figcaption style="border-color:{{ index $s 1 }}">{{ index $s 0 }}</figcaption></figure>
+    {{ end }}
+  </div>
+  <h2>How teachers use it</h2>
+  <ul>
+    <li><b>Before a task:</b> hand out the sheet so students know what each level looks like.</li>
+    <li><b>While working:</b> students tick the level their work shows now, then read the next level up.</li>
+    <li><b>For feedback:</b> each sheet's "jump to 7–8" tip makes a ready-made mini-lesson.</li>
+    <li><b>After marking:</b> students quote evidence from their own work and set one target.</li>
+  </ul>
+  <p>Want the detail behind each checklist? Read the free teacher guides: <a href="/blog/myp-math-criterion-b-complete-guide/">Maths Criterion B</a>, <a href="/blog/myp-science-criterion-b-complete-guide/">Science Criterion B</a>, <a href="/blog/myp-science-criterion-c-complete-guide/">Science Criterion C</a> and <a href="/blog/myp-science-criterion-d-complete-guide/">Science Criterion D</a>.</p>
+  <p class="rpl-note">These are teacher-written, student-friendly descriptions to help students understand MYP assessment. They are not the official IB assessment criteria: always mark with the official criteria and task-specific clarifications for your year level. MYP and International Baccalaureate are trademarks of the International Baccalaureate Organization, which has not endorsed this resource.</p>
+</div>
+{{ end }}
+{{ define "scripts" }}<script src="/js/rubric-pack.js?v=20261205a" defer></script>{{ end }}
