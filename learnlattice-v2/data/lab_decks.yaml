@@ -374,3 +374,75 @@ yeast:
   truth: "Breathing moves air in and out; respiration is a chemical reaction in every cell."
   expect: "Bubbles per minute rise to a peak around 40 °C, then fall quickly above 45 °C as the enzymes denature."
   world: "Bread rises and drinks become fizzy because of yeast respiration."
+
+exo-endo:
+  hook: "A cold pack for a sports injury gets icy the moment you squeeze it. A hand warmer gets hot. How can chemicals do both?"
+  big_idea: "Every reaction transfers energy. Exothermic reactions give energy out to the surroundings so the temperature rises; endothermic reactions take energy in so the temperature falls."
+  words:
+    - {term: "Exothermic", def: "A reaction that transfers energy to the surroundings. The temperature rises."}
+    - {term: "Endothermic", def: "A reaction that takes in energy from the surroundings. The temperature falls."}
+    - {term: "Surroundings", def: "Everything around the reaction: the water, the cup, the air and you."}
+  myth: "Endothermic reactions make cold."
+  truth: "There is no such thing as 'cold' being made. Energy is taken in from the surroundings, so they cool down."
+  expect: "Neutralisation, magnesium + acid and zinc + copper sulfate rise (about +6 to +11 °C). Citric acid + bicarbonate and the ammonium salts fall (about −5 to −8 °C). Two spatulas doubles the change; a glass beaker gives a smaller change than a lidded cup."
+  world: "Instant cold packs use ammonium nitrate dissolving; self-heating cans use an exothermic reaction."
+
+gas-pressure:
+  hook: "Why does a bag of crisps puff up on a plane, and why do footballs feel softer on a cold day?"
+  big_idea: "Gas pressure comes from particles hitting the walls of their container. Squashing a gas into a smaller volume makes the hits more frequent, so the pressure rises: pressure × volume stays constant."
+  words:
+    - {term: "Pressure", def: "The force of particles hitting a surface, measured in kilopascals (kPa)."}
+    - {term: "Volume", def: "The space the gas takes up, measured in cm³."}
+    - {term: "Inversely proportional", def: "When one quantity doubles, the other halves."}
+  myth: "Squashing a gas squashes the particles."
+  truth: "The particles stay the same size. The gaps between them get smaller, so they hit the walls more often."
+  expect: "Pressure rises from 100 kPa at 60 cm³ to 200 kPa at 30 cm³ and 400 kPa at 15 cm³. p × V stays about 6000. Pressure against 1/V is a straight line. At 60 °C every pressure is about 14% higher."
+  world: "Divers learn Boyle's law: air in their lungs expands as they rise, so they must breathe out."
+
+antacid:
+  hook: "Shops sell dozens of indigestion tablets. Which one really neutralises the most acid for your money?"
+  big_idea: "Indigestion tablets contain bases that neutralise excess stomach acid. Adding acid until the indicator changes colour shows how much acid one tablet can neutralise."
+  words:
+    - {term: "Base", def: "A substance that neutralises an acid, such as a carbonate or a hydroxide."}
+    - {term: "Titration", def: "Adding one solution slowly from a burette to find exactly how much reacts."}
+    - {term: "End point", def: "The moment the indicator changes colour: all the base has reacted."}
+  myth: "The biggest or most expensive tablet works best."
+  truth: "It depends on how much base it contains and which base it is. Check the volume of acid it neutralises."
+  expect: "End points: A (calcium carbonate) about 20.0 cm³, B (magnesium hydroxide) about 20.6 cm³, C (sodium hydrogencarbonate) about 14.3 cm³, D (aluminium + magnesium hydroxide) about 29.1 cm³. A and C fizz. D neutralises the most per tablet, but C is the best value per cm³ of acid (about $0.0035 per cm³, against $0.0040 for A)."
+  world: "Pharmacists and food scientists use titration to check how strong medicines and drinks are."
+
+inheritance:
+  hook: "Two tall pea plants have a short baby plant. How is that possible?"
+  big_idea: "Each parent passes on one allele of each gene, chosen at random. If an offspring gets two recessive alleles it shows the recessive feature, even when both parents look dominant."
+  words:
+    - {term: "Allele", def: "A different version of a gene, such as T (tall) or t (short)."}
+    - {term: "Dominant", def: "An allele that shows its effect even if only one copy is present."}
+    - {term: "Genotype", def: "The pair of alleles an organism has, such as Tt."}
+  myth: "Children are always a 50:50 mix of their parents."
+  truth: "A recessive feature can skip a generation and reappear when two carriers have offspring."
+  expect: "Tt × Tt gives about 75% tall (3:1), Tt × tt about 50% (1:1), TT × anything 100% tall, tt × tt 0% tall. Small samples of 20 vary a lot; 100+ seeds get close to the expected ratio."
+  world: "Genetic counsellors use Punnett squares to explain the chance of inheriting conditions like cystic fibrosis."
+
+natural-selection:
+  hook: "In 1848 almost all peppered moths near Manchester were pale. By 1895, 98% were dark. What happened?"
+  big_idea: "Individuals in a population vary. Those best suited to their environment are more likely to survive and breed, so their features become more common over many generations."
+  words:
+    - {term: "Variation", def: "Differences between individuals of the same species."}
+    - {term: "Natural selection", def: "Better-suited individuals survive and breed more, passing on their features."}
+    - {term: "Camouflage", def: "Colours or patterns that help an organism blend into its surroundings."}
+  myth: "The moths changed colour to match the soot."
+  truth: "No moth changes colour. Dark moths already existed; more of them survived and bred, so the population changed."
+  expect: "On sooty bark, dark moths rise from 5% to over 90% in about 15–20 generations. On lichen bark, pale moths take over. Repeats differ slightly because of chance."
+  world: "Bacteria becoming resistant to antibiotics is natural selection happening today."
+
+bouncing-ball:
+  hook: "Why does a bouncing ball never come back to your hand on its own?"
+  big_idea: "A falling ball transfers gravitational potential energy to kinetic energy. At each bounce some energy is transferred to the surroundings as heat and sound, so the ball rises less high."
+  words:
+    - {term: "Gravitational potential energy", def: "Energy stored in an object because of its height."}
+    - {term: "Kinetic energy", def: "Energy an object has because it is moving."}
+    - {term: "Efficiency", def: "Useful energy out ÷ total energy in. Here: bounce height ÷ drop height."}
+  myth: "Energy gets used up when the ball bounces."
+  truth: "Energy is never used up or destroyed. It is transferred to the surroundings as heat and sound."
+  expect: "Bounce height is directly proportional to drop height: a straight line through the origin. Tennis ball about 55%, super ball about 80%, plasticine almost 0%. Carpet reduces every bounce by a quarter."
+  world: "Sports governing bodies test ball bounce heights so every match ball behaves the same."
