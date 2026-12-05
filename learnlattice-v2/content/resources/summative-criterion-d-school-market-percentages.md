@@ -66,9 +66,9 @@ Your class goal: make at least **¥300 profit** to donate to a local charity.
 
 ### Part A: Plan (Levels 1-4)
 
-1. If your class makes 50 fruit cups and 80 popcorn bags, what is the total cost (including the stall rental fee)?
+1. If your class makes 50 fruit cups and 40 popcorn bags, what is the total cost (including the stall rental fee)? Does this plan fit the ¥500 budget?
 
-2. Using last year's prices (¥10 per fruit cup, ¥5 per popcorn bag), calculate the revenue if you sell **all** 50 fruit cups and **all** 80 popcorn bags.
+2. Using last year's prices (¥10 per fruit cup, ¥5 per popcorn bag), calculate the revenue if you sell **all** 50 fruit cups and **all** 40 popcorn bags.
 
 3. Calculate the profit. Will you reach the ¥300 goal?
 
@@ -80,7 +80,7 @@ Your class goal: make at least **¥300 profit** to donate to a local charity.
 
    b) What percentage profit does this represent on each fruit cup? Show your calculation.
 
-   c) If raising the price means you only sell 40 fruit cups instead of 50, is the price increase worth it? Use calculations to justify your answer.
+   c) If raising the price means you only sell 40 fruit cups instead of 50, is the price increase worth it? Assume you make only 40 cups, so none are left over. Use calculations to justify your answer.
 
 5. Your class has ¥500 to spend. The stall fee is ¥80, leaving ¥420 for ingredients.
 
@@ -101,33 +101,35 @@ Your class goal: make at least **¥300 profit** to donate to a local charity.
 
    b) Does your plan still meet the ¥300 charity goal? If not, what would you change? Explain the trade-off involved in your decision.
 
+   c) Your prediction is built on estimates (last year's sales and the 80% sell rate). How accurate is your expected profit? Give it to a sensible degree of accuracy and explain one reason why the real profit could be higher or lower.
+
 
 ## Task-Specific Rubric
 
+This rubric covers the five strands of MYP Criterion D (Year 1): (i) identify the relevant elements of the real-life situation, (ii) select appropriate mathematical strategies, (iii) apply the selected strategies to reach a solution, (iv) explain the degree of accuracy of the solution, and (v) explain whether the solution makes sense in the real-life context.
+
 ### Levels 1-2
-The student identifies some mathematical information from the scenario. Attempts cost and revenue calculations but may make errors. Limited connection between the mathematics and the real-life context.
+The student identifies some mathematical information from the scenario. Attempts cost and revenue calculations but may make errors. Limited connection between the mathematics and the real-life context. Little or no comment on accuracy or on whether answers make sense.
 
 ### Levels 3-4
-The student correctly calculates costs, revenue, and profit for given quantities. Percentage profit is calculated with correct method. The student selects appropriate mathematical operations for the context.
+The student correctly calculates costs, revenue, and profit for given quantities. Percentage profit is calculated with correct method. The student selects appropriate mathematical operations for the context. The student describes whether an answer makes sense in context (for example, checking whether a plan fits the ¥500 budget or reaches the ¥300 goal), but does not discuss accuracy.
 
 ### Levels 5-6
-The student compares pricing strategies using calculations and makes a justified recommendation. Budget constraints are applied correctly. The student designs a coherent pricing plan with clear working and explains the reasoning behind their choices.
+The student compares pricing strategies using calculations and makes a justified recommendation. Budget constraints are applied correctly. The student designs a coherent pricing plan with clear working and explains the reasoning behind their choices. The student describes the degree of accuracy of the solution (for example, rounding 80% of the stock to whole items, or stating that the profit is an estimate based on last year's sales) and describes whether the plan makes sense.
 
 ### Levels 7-8
-The student evaluates their plan against realistic conditions (80% sales rate) and discusses trade-offs. The response shows awareness that mathematical models simplify reality. The student proposes adaptations and justifies them with reference to both the mathematics and the context. The distinction between mathematical optimality and practical feasibility is addressed.
+The student evaluates their plan against realistic conditions (80% sales rate) and discusses trade-offs. The response shows awareness that mathematical models simplify reality. The student proposes adaptations and justifies them with reference to both the mathematics and the context. The student explains the degree of accuracy with reasons (the sales figures are approximate, so the profit is an estimate, not an exact value) and explains whether the solution makes sense, including the difference between what is mathematically best and what is practical.
 
 
 ## Marking Guide
 
 ### Part A
 
-**Q1** (2 marks): Cost = (50 x 6) + (80 x 3) + 80 = 300 + 240 + 80 = ¥620. Note: this exceeds the ¥500 budget. Students may or may not notice this. If they flag it, award a bonus communication mark. (1 mark for ingredients cost, 1 mark for including stall fee)
+**Q1** (2 marks): Ingredients = (50 x 6) + (40 x 3) = 300 + 120 = ¥420. Total cost = 420 + 80 = ¥500. This uses exactly the whole ¥500 budget, so the plan fits. (1 mark for the ingredients cost, 1 mark for including the stall fee and saying the plan fits the budget)
 
-Wait: 50 x 6 = 300, 80 x 3 = 240, 300 + 240 = 540 + 80 = 620. This exceeds the budget. This is intentional. Students who notice are demonstrating Criterion D awareness. If a student says "we cannot afford this plan," that is excellent mathematical reasoning in context.
+**Q2** (2 marks): Revenue = (50 x 10) + (40 x 5) = 500 + 200 = ¥700. (1 mark per correct product)
 
-**Q2** (2 marks): Revenue = (50 x 10) + (80 x 5) = 500 + 400 = ¥900. (1 mark per correct product)
-
-**Q3** (2 marks): Profit = Revenue - Cost = 900 - 620 = ¥280. This does NOT reach the ¥300 goal. (1 mark for correct profit, 1 mark for comparing to the goal)
+**Q3** (2 marks): Profit = Revenue - Cost = 700 - 500 = ¥200. This does NOT reach the ¥300 goal: it is ¥100 short. (1 mark for correct profit, 1 mark for comparing to the goal)
 
 ### Part B
 
@@ -135,7 +137,7 @@ Wait: 50 x 6 = 300, 80 x 3 = 240, 300 + 240 = 540 + 80 = 620. This exceeds the b
 
 **Q4b** (2 marks): Percentage profit = (6/6) x 100 = 100%. (1 mark for correct method: profit divided by cost price, 1 mark for correct answer)
 
-**Q4c** (3 marks): At ¥12 selling 40: revenue from fruit cups = 40 x 12 = ¥480, cost = 40 x 6 = ¥240, profit from fruit cups = ¥240. At ¥10 selling 50: revenue = 50 x 10 = ¥500, cost = 50 x 6 = ¥300, profit = ¥200. The price increase gives MORE profit (¥240 vs ¥200) even with fewer sales. (1 mark for each calculation, 1 mark for clear comparison and conclusion)
+**Q4c** (3 marks): At ¥12 selling 40: revenue from fruit cups = 40 x 12 = ¥480, cost = 40 x 6 = ¥240, profit from fruit cups = ¥240. At ¥10 selling 50: revenue = 50 x 10 = ¥500, cost = 50 x 6 = ¥300, profit = ¥200. The price increase gives MORE profit (¥240 vs ¥200) even with fewer sales. (1 mark for each calculation, 1 mark for clear comparison and conclusion) A student who also points out that making 50 cups but selling only 40 would give 480 - 300 = ¥180, which is worse than ¥200, is showing strong awareness of whether the solution makes sense.
 
 **Q5** (2 marks): Budget for ingredients = 500 - 80 = ¥420. Fruit cups: 40 x 6 = ¥240. Remaining: 420 - 240 = ¥180. Popcorn bags: 180 / 3 = 60 bags. (1 mark for correct remaining budget, 1 mark for correct number of bags)
 
@@ -143,8 +145,12 @@ Wait: 50 x 6 = 300, 80 x 3 = 240, 300 + 240 = 540 + 80 = 620. This exceeds the b
 
 **Q6** (4 marks): A complete plan includes: quantities of each item (1 mark), prices for each item (1 mark), total cost within ¥500 budget (1 mark), expected profit calculated correctly with reasoning for the choices (1 mark). Accept any valid plan. The quality of the justification matters more than the specific numbers.
 
-**Q7a** (2 marks): Recalculate revenue using 80% of planned quantities. (1 mark for applying 80% correctly, 1 mark for correct adjusted profit)
+Teacher note: at last year's prices every item sells for 5/3 of its cost, so any plan that spends the full ¥420 on ingredients and sells everything makes exactly 700 - 500 = ¥200 profit. To reach ¥300, students must raise at least one price. Example plan: 50 fruit cups at ¥12 and 40 popcorn bags at ¥6. Cost ¥500, revenue 600 + 240 = ¥840, profit ¥340.
+
+**Q7a** (2 marks): Recalculate revenue using 80% of planned quantities. The cost stays the same because every item is made before the fair. (1 mark for applying 80% correctly, 1 mark for correct adjusted profit) Items sold must be whole numbers: 80% of 50 = 40, but 80% of 47 = 37.6, which should become 37 (or 38 with a reason). For the example plan above: 40 fruit cups and 32 popcorn bags sold, revenue 480 + 192 = ¥672, profit 672 - 500 = ¥172, so it no longer meets the goal.
 
 **Q7b** (2 marks): Evaluate whether the goal is still met (1 mark). Discuss trade-offs: e.g. "I could lower the price to sell more, but that reduces margin" or "I could make fewer items to reduce waste, but that caps my revenue" (1 mark for a trade-off that shows mathematical reasoning, not just opinion).
 
-**Total: 22 marks**
+**Q7c** (2 marks): Degree of accuracy. Gives the expected profit to a sensible degree of accuracy (whole yen, or a rounded estimate such as "about ¥170"), not a long decimal, and recognises that it is an estimate rather than an exact value (1 mark). Explains a reason linked to the context, e.g. last year's figures were only "about" 60 and 90, the 80% sell rate comes from one stall in one year, the weather or number of visitors may differ, or ingredient prices may change (1 mark).
+
+**Total: 24 marks**

@@ -32,16 +32,16 @@ related_concepts:
   - "Movement"
 global-contexts:
   - "Orientation in Space and Time"
-statement_of_inquiry: "Statistical analysis of historical data reveals patterns in Earth systems that allow us to assess risk — but the uncertainty inherent in natural systems means our predictions are always probabilistic, never certain."
+statement_of_inquiry: "Statistical analysis of historical data reveals patterns in Earth systems that allow us to assess risk, but the uncertainty inherent in natural systems means our predictions are always probabilistic, never certain."
 difficulty: "meeting"
 duration: "4–5 lessons"
-hook: "In 2011, a magnitude 9.0 earthquake struck Japan — the fourth most powerful ever recorded. Scientists had predicted a major earthquake in the region, but not this big. Could mathematics have predicted it better?"
-warmup: "Here are earthquake magnitudes for a region over the past 100 years. Plot them on a timeline. Do you see a pattern — or is it random?"
+hook: "In 2011, a magnitude 9.0 earthquake struck Japan, the fourth most powerful ever recorded. Scientists had predicted a major earthquake in the region, but not this big. Could mathematics have predicted it better?"
+warmup: "Here are earthquake magnitudes for a region over the past 100 years. Plot them on a timeline. Do you see a pattern, or is it random?"
 seo_title: "IDU Earthquake Risk Mapping | MYP Math-Science Statistics"
 seo_description: "Free MYP interdisciplinary unit: students analyse real seismic data to map earthquake risk using statistics and earth science. 5-lesson investigation pack."
 teacher_moves:
   - title: "Use real USGS data"
-    description: "The US Geological Survey provides free, downloadable earthquake data. Students work with REAL data — magnitudes, locations, depths, dates — not textbook examples. This makes the statistics genuine."
+    description: "The US Geological Survey provides free, downloadable earthquake data. Students work with REAL data (magnitudes, locations, depths, dates), not textbook examples. This makes the statistics genuine."
   - title: "The Gutenberg-Richter law is the pattern"
     description: "Students discover that the relationship between earthquake magnitude and frequency is logarithmic. For every increase of 1.0 in magnitude, earthquakes become approximately 10x less frequent. This is a real and discoverable pattern."
   - title: "The decision is the hook"
@@ -108,9 +108,9 @@ journal_prompts:
 ---
 ## Overview: Why This Works as an IDU
 
-This investigation connects MYP Mathematics (statistics, probability, logarithmic relationships) with MYP Sciences (plate tectonics, seismic waves, geological evidence) through earthquake risk assessment. The interdisciplinary connection is essential — assessing earthquake risk requires both understanding the geological causes AND statistically analysing the historical data to estimate probabilities.
+This investigation connects MYP Mathematics (statistics, probability, logarithmic relationships) with MYP Sciences (plate tectonics, seismic waves, geological evidence) through earthquake risk assessment. The interdisciplinary connection is essential: assessing earthquake risk requires both understanding the geological causes AND statistically analysing the historical data to estimate probabilities.
 
-**Mathematics contributes:** Frequency tables and histograms, measures of central tendency, logarithmic scales (the Richter scale itself is logarithmic), probability estimation from historical data, scatter plots of location data, the Gutenberg-Richter frequency-magnitude relationship.
+**Mathematics contributes:** Frequency tables and histograms, measures of central tendency, logarithmic scales (earthquake magnitude scales, such as the Richter scale, are logarithmic), probability estimation from historical data, scatter plots of location data, the Gutenberg-Richter frequency-magnitude relationship.
 
 **Science contributes:** Plate tectonic theory, types of plate boundaries and associated earthquake patterns, seismic waves (P-waves, S-waves, surface waves), earthquake measurement and detection, factors affecting earthquake damage (magnitude, depth, distance, building construction).
 
@@ -127,7 +127,7 @@ Tasks:
 2. Colour-code by magnitude: < 4.0 (green), 4.0-5.9 (yellow), 6.0-6.9 (orange), ≥ 7.0 (red)
 3. Identify clusters and patterns
 
-**Key discovery:** Earthquakes are not randomly distributed — they cluster along plate boundaries. The mathematical pattern (clustering) reveals the geological structure.
+**Key discovery:** Earthquakes are not randomly distributed; they cluster along plate boundaries. The mathematical pattern (clustering) reveals the geological structure.
 
 ### Lesson 2: Statistical Analysis of Earthquake Data
 
@@ -146,6 +146,8 @@ Students calculate earthquake probabilities:
 1. If there have been 15 magnitude 5+ earthquakes in 50 years, what is the estimated annual probability?
 2. What is the probability of at least one magnitude 5+ earthquake in the next 10 years? (Using P = 1 - (1-p)ⁿ)
 3. How confident can we be in these estimates? (Discuss sample size and uncertainty)
+
+*Answers for the teacher:* (1) 15 ÷ 50 = 0.3, so about 0.3 (30%) per year. (2) 1 − 0.7¹⁰ ≈ 0.97, so about a 97% chance of at least one in the next 10 years. Strictly, 0.3 is the average number of earthquakes per year; it only works as a yearly probability if two in one year are rare, which is a good point to raise in question 3.
 
 ### Lesson 4: The Building Decision
 

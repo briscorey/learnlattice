@@ -142,17 +142,17 @@ Pool all group data. Which variable had the biggest effect on growth? Which cond
 
 ## Tiered Tasks
 
-### Part A. Criterion C (Levels 1-4)
+### Part A: Criterion C (Levels 1-4)
 1. Record your group's data in a table with dates, heights, and observations.
 2. Create a line graph showing seedling height over time.
 3. Write a conclusion: did your variable affect growth? How?
 
-### Part B. Criterion B (Levels 3-6)
+### Part B: Criterion B (Levels 3-6)
 1. Compare your group's results with the control group. Calculate the percentage difference in final height.
 2. Which variable across ALL groups had the biggest effect on growth? Use class data to support your answer.
 3. Why was the control group necessary? What would happen to your conclusions without it?
 
-### Part C. Criterion B (Levels 5-8)
+### Part C: Criterion B (Levels 5-8)
 1. A student says: "We proved that more water makes plants grow taller." Evaluate this claim. What are the limitations of your experiment? What would you need to do to make this conclusion more reliable?
 2. Design a follow-up experiment that tests the interaction between TWO variables (e.g., does the effect of light depend on how much water the plant gets?). Explain why single-variable experiments might miss important interactions.
 

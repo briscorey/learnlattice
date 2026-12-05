@@ -151,9 +151,11 @@ $$2\text{H}_2\text{O} \xrightarrow{\text{electricity}} 2\text{H}_2 + \text{O}_2$
 Electrolysis means "splitting with electricity." The electrical energy breaks the bonds holding hydrogen and oxygen together.
 
 At the **cathode** (negative): hydrogen ions gain electrons → hydrogen gas
+
 $$2\text{H}^+ + 2e^- \rightarrow \text{H}_2$$
 
 At the **anode** (positive): hydroxide ions lose electrons → oxygen gas + water
+
 $$4\text{OH}^- \rightarrow \text{O}_2 + 2\text{H}_2\text{O} + 4e^-$$
 
 This proves water is a **compound**. a pure substance that can be broken down into simpler substances by chemical means. Elements cannot be broken down further.

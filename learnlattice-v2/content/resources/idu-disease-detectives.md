@@ -1,5 +1,5 @@
 ---
-title: "IDU: Disease Detectives. Epidemiology Meets Statistics"
+title: "IDU: Disease Detectives (Epidemiology Meets Statistics)"
 date: 2026-02-23
 description: "A mystery illness is spreading through the school. Students use contact tracing, statistical analysis, and biological knowledge to identify the source, model the spread, and propose interventions. A math-science IDU connecting statistics, probability, and infectious disease biology."
 subjects:
@@ -52,12 +52,12 @@ btc_practices:
   - "Vertical whiteboards for epidemic curve construction"
 timeline: '0-5 min: Present the hook. | 5-10 min: Warmup in pairs. | 10-30 min: Main investigation in groups. | 30-40 min: Gallery walk or class discussion. | 40-48 min: Exit ticket.'
 misconceptions:
-- myth: "Checking a few cases proves a formula"
-  why: "If it works for 5 values it must always work"
-  truth: "Verification is not proof. A formula must work for ALL values, not just the ones tested."
-- myth: "There is only one correct method"
-  why: "Textbooks typically show one approach"
-  truth: "Multiple methods can reach the same answer. Comparing methods deepens understanding."
+- myth: "Everyone needs to be vaccinated to stop an outbreak"
+  why: "It seems that any unprotected person keeps the disease going"
+  truth: "An outbreak shrinks once each case infects fewer than one other person on average. That happens when the immune proportion passes the herd immunity threshold, 1 − 1/R₀ (about 67% when R₀ = 3)."
+- myth: "Twice the R number means twice as many cases"
+  why: "We expect doubling one input to double the output"
+  truth: "Starting from one case, new cases are multiplied by R each round, so round 5 has R⁵ new cases. R = 2 gives 32 new cases in round 5, but R = 4 gives 1,024: doubling R gave 32 times as many."
 self_check:
 - level: Getting started
   items:
@@ -76,8 +76,8 @@ self_check:
   - I can generalise my findings to new contexts
   - I can evaluate limitations of my approach
 exit_ticket:
-- "What is the key pattern or formula you discovered today?"
-- "Give one example that shows your finding works and explain why."
+- "A disease has R₀ = 4. What percentage of people must be immune to stop it spreading?"
+- "Explain in one sentence why R = 1 is the tipping point for an outbreak."
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 differentiated:
   approaching: "Work through the guided version with scaffolded tables. Focus on describing the pattern you see."
@@ -120,9 +120,9 @@ This investigation connects MYP Mathematics (statistics, probability, exponentia
 
 ### Lesson 1: The Outbreak Simulation
 
-**Setup (before class):** Prepare identical cups of clear liquid for every student. One cup contains a few drops of indicator solution (phenolphthalein or starch/iodine). This is "patient zero."
+**Setup (before class):** Prepare identical cups of clear liquid for every student. One cup contains a small amount of dilute sodium hydroxide (tested at the end with phenolphthalein, which turns pink) or starch solution (tested at the end with iodine, which turns blue-black). This is "patient zero." Prepare the cups yourself and have students wear eye protection.
 
-**Simulation:** Students exchange liquid with 3 different partners over 3 rounds (simulating social interaction). After all exchanges, add the test reagent. "infected" cups change colour.
+**Simulation:** Students exchange liquid with 3 different partners over 3 rounds (simulating social interaction). After all exchanges, add the test reagent: "infected" cups change colour.
 
 **The reveal:** Some students are "infected" and some are not. Record who is infected and who they exchanged with.
 
@@ -132,7 +132,7 @@ This investigation connects MYP Mathematics (statistics, probability, exponentia
 
 Students reconstruct the transmission network:
 1. Map all exchanges as a **network graph** (nodes = students, edges = exchanges)
-2. Build an **epidemic curve**. a histogram showing the number of new infections per round
+2. Build an **epidemic curve**: a histogram showing the number of new infections per round
 3. Calculate the **attack rate** (proportion infected) and **reproduction number** (average infections per infected person per round)
 
 **MYP Maths Criterion B:** Students investigate the pattern of disease spread, identify the exponential growth phase, and calculate R₀ from their data.

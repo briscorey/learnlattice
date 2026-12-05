@@ -130,13 +130,13 @@ The metal spoon doesn't feel colder because it IS colder. It feels colder becaus
 
 ## Tiered Tasks
 
-### Part A. Criterion D (Levels 1-4)
+### Part A: Criterion D (Levels 1-4)
 
 1. Explain why the metal spoon feels colder than the wooden spoon, even though they are the same temperature.
 2. Name three good thermal conductors and three good thermal insulators you encounter in daily life.
 3. Why are cooking pot handles made of plastic or wood, but the pot itself is made of metal?
 
-### Part B. Criterion B (Levels 3-6)
+### Part B: Criterion B (Levels 3-6)
 
 Place identical ice cubes on 5 different surfaces: metal tray, wooden board, plastic plate, ceramic tile, fabric.
 1. Predict which surface will melt the ice fastest. Explain your prediction.
@@ -144,7 +144,7 @@ Place identical ice cubes on 5 different surfaces: metal tray, wooden board, pla
 3. Rank the surfaces from best conductor to best insulator.
 4. Describe the pattern and state a general rule about material type and thermal conductivity.
 
-### Part C. Criterion B (Levels 5-8)
+### Part C: Criterion B (Levels 5-8)
 
 A thermos flask keeps hot drinks hot AND cold drinks cold. It uses a vacuum between two walls, reflective coating, and insulated lid.
 1. Explain how each design feature reduces one of the three types of heat transfer (conduction, convection, radiation).

@@ -123,17 +123,17 @@ The Moon doesn't change shape. It's always a sphere, always half-lit by the Sun.
 
 ## Tiered Tasks
 
-### Part A. Criterion C (Levels 1-4)
+### Part A: Criterion C (Levels 1-4)
 1. Present your 28-day Moon Journal with labelled drawings.
 2. Name each phase you observed.
 3. How many days does one complete cycle take?
 
-### Part B. Criterion B (Levels 3-6)
+### Part B: Criterion B (Levels 3-6)
 1. Using your data, predict what the Moon will look like 7 days from today. 14 days. 21 days.
 2. Check your predictions against actual observations.
 3. How accurate were your predictions? What pattern allowed you to predict?
 
-### Part C. Criterion B (Levels 5-8)
+### Part C: Criterion B (Levels 5-8)
 1. Explain why the Moon's appearance changes using a diagram showing the Sun, Earth, and Moon positions for each major phase.
 2. Lunar eclipses only happen during full moons, but not every full moon. Explain why, using the 5° tilt of the Moon's orbital plane.
 3. Ancient civilisations used lunar cycles to create calendars. The Islamic calendar is still lunar. Research: how many days are in a lunar year? Why is it different from a solar year?

@@ -1,0 +1,78 @@
+# Regression checks for content agent E's pages (phase 0):
+# maths hub, assessment rubric pages, maths criterion blog guides.
+# Most are wording checks pinning MYP criterion strands and level bands.
+
+# ---- Maths hub ----
+- page: subjects/mathematics/_index
+  what: Hub names the real number of topic branches (five), no stale resource count
+  contains: ["organised into five topic branches"]
+  forbid: ["seven topic branches", "over 90 free", "six topic branches"]
+- page: subjects/mathematics/_index
+  what: Broken sentence after "three achievement levels" repaired
+  contains: ["three achievement levels and a criterion-referenced"]
+  forbid: ["three achievement levels,."]
+
+# ---- Assessment hub and rubric pages ----
+- page: assessment/_index
+  what: Broken list ("..., a comment bank") repaired; maths vs science criteria stated
+  contains: ["and a [comment bank](/assessment/comments/)", "MYP Sciences uses different criteria B, C and D"]
+  forbid: ["7-8, a comment bank"]
+- page: assessment/criterion-a
+  what: Maths Criterion A strands and level bands (familiar / unfamiliar)
+  contains:
+    - "selecting appropriate mathematics when solving problems in both familiar and unfamiliar situations"
+    - "**0:** the work does not reach"
+    - "**1–2:** solves simple problems in familiar situations."
+    - "**3–4:** solves more complex problems in familiar situations."
+    - "**5–6:** solves challenging problems in familiar situations."
+    - "**7–8:** solves challenging problems in both familiar *and unfamiliar* situations."
+  forbid: ["using correct notation, and solving problems"]
+- page: assessment/criterion-b
+  what: Criterion B has three strands, listed separately from the level bands
+  contains: ["## The Three Strands of Criterion B", "## The Level Bands", "**5–6:** selects and applies techniques to discover complex patterns", "verifies *and justifies*"]
+  forbid: ["The Four Strands", "four connected skills", "7 complete Criterion B assessment packs"]
+- page: assessment/criterion-c
+  what: Criterion C is maths-only, five Year 3 strands, IB bands
+  contains: ["Processing and evaluating", "organising information using a logical structure", "moving between different forms of representation", "**7–8:** consistently uses appropriate language and representations"]
+  forbid: ["mathematical or scientific thinking", "another mathematician or scientist"]
+- page: assessment/criterion-d
+  what: Criterion D is maths-only, includes accuracy and sense-making strands and IB bands
+  contains: ["justifying the degree of accuracy of the solution", "justifying whether the solution makes sense in the context", "Reflecting on the impacts of science", "**5–6:** identifies relevant elements, selects adequate strategies"]
+  forbid: ["mathematics or science they have learned", "applying mathematics and science to real-world problems"]
+
+# ---- Blog guides ----
+- page: blog/myp-math-criterion-a-complete-guide
+  what: A guide lists three strands and puts unfamiliar situations only at 7-8
+  contains: ["The three strands, the same in every MYP year, are:", "**Levels 5-6: challenging problems in familiar situations.**", "**Levels 7-8: challenging problems in both familiar and unfamiliar situations.**"]
+  forbid: ["The four strands at MYP Year 3", "**Levels 5-6 (Substantial):** The student solves problems in both familiar and unfamiliar situations."]
+- page: blog/maths-criterion-a-familiar-and-unfamiliar
+  what: Only the 7-8 band mentions unfamiliar situations
+  contains: ["only the top band, 7–8, adds *unfamiliar* situations"]
+  forbid: ["The top bands are about solving problems in *unfamiliar* situations"]
+- page: blog/maths-criterion-a-familiar-and-unfamiliar
+  what: Paint problem, white in 4 L of 3:5 mix
+  compute: "4 * Fraction(5, 8)"
+  fmt: ".1f"
+  expect: "2.5"
+  contains: ["**2.5 L**"]
+- page: blog/maths-criterion-a-familiar-and-unfamiliar
+  what: Paint problem, red to add to reach 1:1
+  compute: "4 * Fraction(5, 8) - 4 * Fraction(3, 8)"
+  fmt: ".0f"
+  expect: "1"
+  contains: ["**1 L**"]
+- page: blog/myp-math-criterion-b-complete-guide
+  what: B guide separates the three strands from the level bands
+  contains: ["## The Three Strands of Criterion B", "## The Level Bands", "Strands and levels are different things."]
+  forbid: ["The Four Strands of Criterion B", "(strand 1-2) demonstrates levels 1-4", "(all four strands) demonstrates levels 7-8"]
+- page: blog/myp-math-criterion-b-complete-guide
+  what: Links to the two shell exemplars removed
+  forbid: ["/resources/criterion-b-exemplar-geometry/", "/resources/criterion-b-exemplar-statistics/"]
+- page: blog/myp-math-criterion-c-complete-guide
+  what: C guide lists the five Year 3 strands and IB band language
+  contains: ["there are five strands", "moving between different forms of representation", "organising information using a logical structure", "**Level 0:**"]
+  forbid: ["The three strands at MYP Year 3+", "/resources/criterion-c-exemplar-math-argument/"]
+- page: blog/myp-math-criterion-d-complete-guide
+  what: D guide includes all five strands, including accuracy and sense-making
+  contains: ["## The Five Strands of Criterion D", "**Justify the degree of accuracy**", "**Justify whether a solution makes sense**", "**Level 0:**"]
+  forbid: ["2.3 g/cm³"]

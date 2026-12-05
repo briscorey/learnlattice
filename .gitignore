@@ -2,3 +2,7 @@ learnlattice-v2/layouts/pages/vocabulary.html.bak
 *.bak
 learnlattice-v2/static/games/number-climber-backup.html
 learnlattice-v2/static/interactives/myp-quest-backup.html
+
+# Hugo image cache and Python bytecode from local runs
+learnlattice-v2/resources/_gen/
+__pycache__/

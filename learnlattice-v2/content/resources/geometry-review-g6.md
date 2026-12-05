@@ -1,6 +1,6 @@
 ---
 layout: "game"
-title: "Geometry Review. Grade 6"
+title: "Geometry Review: Grade 6"
 date: 2026-03-18
 description: "Interactive review covering perimeter, area, surface area, volume, and capacity of 2D and 3D shapes. 5 scaffolded stages with procedurally generated questions, a searchable formula sheet, and a built-in calculator."
 hook: "Review perimeter, area, volume and capacity with a formula sheet and calculator built in"
@@ -37,21 +37,21 @@ revision: true
 
 ### The 5 Stages
 
-**Stage 1. Perimeter**. Rectangles, squares, triangles, and circumference of circles.
+**Stage 1: Perimeter.** Rectangles, squares, triangles, and circumference of circles.
 
-**Stage 2. Area of 2D Shapes**. Rectangles, squares, triangles, parallelograms, and circles.
+**Stage 2: Area of 2D Shapes.** Rectangles, squares, triangles, parallelograms, and circles.
 
-**Stage 3. Surface Area**. Rectangular prisms, cubes, and cylinders.
+**Stage 3: Surface Area.** Rectangular prisms, cubes, and cylinders.
 
-**Stage 4. Volume & Capacity**. Rectangular prisms, cylinders, cones, spheres, and cm³ to mL/L conversion.
+**Stage 4: Volume & Capacity.** Rectangular prisms, cylinders, cones, spheres, and cm³ to mL/L conversion.
 
-**Stage 5. Mixed Problems**. Real-world context questions where you choose the right formula.
+**Stage 5: Mixed Problems.** Real-world context questions where you choose the right formula.
 
 ### Built-In Tools
 
-**Formula Sheet**. Click the Formula Sheet tab at the top to see all formulas. Type any shape name (e.g. "circle", "cone") to filter instantly.
+**Formula Sheet:** Click the Formula Sheet tab at the top to see all formulas. Type any shape name (e.g. "circle", "cone") to filter instantly.
 
-**Calculator**. Click the calculator button in the bottom-right corner. Includes π, x², and √ buttons for geometry calculations.
+**Calculator:** Click the calculator button in the bottom-right corner. Includes π, x², and √ buttons for geometry calculations.
 
 ### Every Playthrough Is Different
 

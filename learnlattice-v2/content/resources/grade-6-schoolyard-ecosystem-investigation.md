@@ -127,13 +127,13 @@ Write every guess on the board. Most students will guess between 5 and 20. The a
 
 ## Tiered Tasks
 
-### Part A. Criterion C (Levels 1-4)
+### Part A: Criterion C (Levels 1-4)
 Present your quadrat data in a clear table. Include a bar chart comparing species richness across locations. Write 2-3 sentences describing what you found.
 
-### Part B. Criterion B (Levels 3-6)
+### Part B: Criterion B (Levels 3-6)
 Compare the biodiversity of shaded vs. sunny locations. Is there a pattern? State a hypothesis for why one might have more biodiversity than the other. Describe what additional data you would need to test your hypothesis.
 
-### Part C. Criterion B (Levels 5-8)
+### Part C: Criterion B (Levels 5-8)
 A construction company plans to pave over the grassy area of your schoolyard for a new car park. Using your data, write a scientific argument for or against this decision. Include: what species would be affected, what ecosystem services (shade, drainage, habitat) would be lost, and what the broader ecological impact might be.
 
 ---

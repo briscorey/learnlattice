@@ -41,9 +41,9 @@ Take a simple pattern investigation: L-shaped figures made from square tiles, gr
 
 **Level 3-4 student:** "It goes up by 2 each time." (This describes the recursive pattern but doesn't generalise.)
 
-**Level 5-6 student:** "$T = 2n - 1$. I checked: for figure 3, $2(3) - 1 = 5$. Correct." (This generalises and verifies.)
+**Level 5-6 student:** "\\(T = 2n - 1\\). I checked: for figure 3, \\(2(3) - 1 = 5\\). Correct." (This generalises and verifies.)
 
-**Level 7-8 student:** "$T = 2n - 1$ because each L-shape has one corner tile plus two arms of length $n - 1$. So $T = 1 + 2(n - 1) = 2n - 1$. This structure holds for any figure number." (This justifies — the algebra is connected to the geometry.)
+**Level 7-8 student:** "\\(T = 2n - 1\\) because each L-shape has one corner tile plus two arms of length \\(n - 1\\). So \\(T = 1 + 2(n - 1) = 2n - 1\\). This structure holds for any figure number." (This justifies — the algebra is connected to the geometry.)
 
 The 7-8 student doesn't just show the rule works. They show why it MUST work. They connect the formula to the physical structure of the pattern. This is the thinking we want, and it's the thinking most students never attempt because nobody explicitly teaches the difference between checking and proving.
 

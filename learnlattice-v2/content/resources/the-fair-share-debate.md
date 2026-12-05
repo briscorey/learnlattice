@@ -18,7 +18,7 @@ key-concepts:
   - "Relationships"
 global-contexts:
   - "Fairness and Development"
-statement_of_inquiry: "Equivalent fractions represent the same quantity — and understanding equivalence is the foundation of all fraction reasoning."
+statement_of_inquiry: "Equivalent fractions represent the same quantity, and understanding equivalence is the foundation of all fraction reasoning."
 difficulty: "approaching"
 hook: "Two students split a pizza. One cuts it into 6 pieces and takes 3. The other cuts it into 8 pieces and takes 4. They both say they took half. Who is right?"
 warmup: "Fold a sheet of paper in half. Unfold and colour one half. Now fold a new sheet into quarters. Colour two quarters. Hold them up. Are the coloured areas the same?"
@@ -31,7 +31,7 @@ teacher_moves:
     description: "30 seconds silent thinking, then pair discussion, then whole-class share. This ensures every student engages with the central question, not just the confident ones."
   - title: "Vertical non-permanent surfaces"
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
-timeline: '0-5 min: Present the hook — let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation — students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion — compare approaches. | 40-48 min: Exit ticket and reflection.'
+timeline: '0-5 min: Present the hook, let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation, students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion, compare approaches. | 40-48 min: Exit ticket and reflection.'
 self_check:
 - level: Getting started
   items:
@@ -78,7 +78,7 @@ journal_prompts:
 - "What strategy did you use, and would you change it next time?"
 - "How does this investigation connect to something you already knew?"
 - "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "The Fair Share Debate" — a mathematics investigation designed for Grade 6 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+parent_summary: 'Your child is working on "The Fair Share Debate", a mathematics investigation designed for Grade 6 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
 lastmod: 2026-12-04
 ---
 ## The Hook
@@ -96,7 +96,7 @@ Both say: "I took exactly half."
 
 ## The Investigation
 
-### Part A. Paper folding
+### Part A: Paper folding
 
 Take 4 identical strips of paper.
 
@@ -109,14 +109,14 @@ Take 4 identical strips of paper.
 
 > 1/2 = 2/4 = 3/6 = 4/8 = 50/100
 
-### Part B. Finding equivalents
+### Part B: Finding equivalents
 
 For each fraction, find 3 equivalents using paper folding or diagrams:
 - 1/3 = ?/? = ?/? = ?/?
 - 2/5 = ?/? = ?/? = ?/?
 - 3/4 = ?/? = ?/? = ?/?
 
-### Part C. The comparing challenge
+### Part C: The comparing challenge
 
 Which is bigger: **3/5 or 2/3**?
 

@@ -152,12 +152,12 @@ The key insight: gravity *does* pull more on heavier objects (more force), but h
 
 ## Tiered Tasks
 
-### Part A. Criterion D: Applying physics in real-life contexts (Levels 1-4)
+### Part A: Criterion D: Applying physics in real-life contexts (Levels 1-4)
 
 1. A bowling ball and a tennis ball are dropped from the top of a building (ignore air resistance). Which hits the ground first? Explain using the equation \\(a = g\\).
 2. Now consider air resistance. A skydiver falls at a constant speed (terminal velocity). Draw a force diagram showing the forces acting on them. What must be true about the forces for velocity to be constant?
 
-### Part B. Criterion B: Investigating patterns (Levels 3-6)
+### Part B: Criterion B: Investigating patterns (Levels 3-6)
 
 Design an experiment to test whether mass affects the time it takes an object to fall a fixed distance. You will need:
 - At least 3 objects of different mass but similar shape
@@ -167,7 +167,7 @@ Design an experiment to test whether mass affects the time it takes an object to
 
 Record your data. Describe the pattern. Does mass affect fall time when shape is controlled?
 
-### Part C. Criterion B: Generalisation and justification (Levels 5-8)
+### Part C: Criterion B: Generalisation and justification (Levels 5-8)
 
 Using your experimental data and the equation \\(F = mg\\):
 1. Explain mathematically why all objects experience the same gravitational acceleration regardless of mass.

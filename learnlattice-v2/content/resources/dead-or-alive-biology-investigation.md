@@ -2,7 +2,7 @@
 title: "Dead or Alive? The Criteria Problem"
 date: 2025-10-27
 description: "Is a virus alive? Is fire? Is a seed? Is a stopped heart? This investigation uses genuinely hard edge cases to build rigorous criteria for life — and in doing so, reveals why the boundary between living and non-living is one of biology's deepest unsolved questions."
-hook: "Is a virus alive? Is fire? Is a seed? Is a stopped heart? This investigation uses genuinely hard edge cases to build ..."
+hook: "Is a virus alive? Is fire? Is a seed? Is a stopped heart?"
 subjects:
   - "Biology"
   - "Science"
@@ -229,8 +229,8 @@ The disagreements are the lesson. The point is not that students don't know the 
   <p>"Living things have MRS GREN" — they need to build the criteria themselves before you name the mnemonic. "Viruses are not alive" — this is genuinely debated in biology. Let them feel the ambiguity. "A flame isn't alive, obviously" — it's not obvious, and the flame is the best teaching tool in the set.</p>
 </div>
 
-    </div>
-  </div>
+</div>
+</div>
 </div>
 
 
@@ -251,6 +251,7 @@ By starting with this question, students do two things simultaneously:
 **Movement**. Living things move, either their whole body (animals, some protists) or internally (plants growing toward light, blood circulating). Note: movement alone isn't sufficient — so does a river.
 
 **Respiration**. ALL living things release energy from nutrients through chemical processes. This is not the same as breathing. Anaerobic bacteria respire without oxygen. The chemical equation:
+
 $$C_6H_{12}O_6 + 6O_2 \rightarrow 6CO_2 + 6H_2O + \text{energy (ATP)}$$
 (aerobic respiration in full)
 
@@ -297,7 +298,7 @@ All known living things share one additional feature: they are made of cells. Th
 
 ## Investigation Tasks
 
-### Part A. The Sorting Challenge
+### Part A: The Sorting Challenge
 
 Working in groups, apply MRS GREN and cell theory to each entity on your card set. For each:
 1. Mark each characteristic ✓, ✗, or ? (uncertain)
@@ -315,7 +316,7 @@ Working in groups, apply MRS GREN and cell theory to each entity on your card se
 | Stopped-then-restarted heart | | | | | | | | | |
 | Autonomous robot | | | | | | | | | |
 
-### Part B. Class Comparison
+### Part B: Class Comparison
 
 Pool your group's verdicts with three other groups. For each entity, record where groups agreed and disagreed.
 
@@ -324,7 +325,7 @@ Pool your group's verdicts with three other groups. For each entity, record wher
 2. Is a virus alive? Write three sentences — the strongest argument that it IS, then the strongest argument that it IS NOT, then your personal verdict.
 3. A biologist friend says: "Reproduction is the only truly essential characteristic of life — everything else can be absent in edge cases." Do you agree? Give a counter-example if you disagree.
 
-### Part C. The Criteria Design Task
+### Part C: The Criteria Design Task
 
 You are a NASA astrobiologist. You are designing a life-detection instrument for a probe landing on Enceladus (a moon of Saturn with a liquid water ocean beneath its ice surface). You have room for equipment to test for exactly **three** characteristics of life.
 
@@ -333,7 +334,7 @@ You are a NASA astrobiologist. You are designing a life-detection instrument for
 3. What is the risk of a *false positive* (detecting something that isn't life) for each test?
 4. If your probe detected all three characteristics in a sample, how confident would you be that Enceladus has life? Explain your reasoning.
 
-### Part D. The Reflection Task (Criterion D)
+### Part D: The Reflection Task (Criterion D)
 
 > *In 2023, scientists announced that a protein structure called a "prion" could self-replicate and evolve without any DNA or RNA — purely through changes in its physical folding. Prions cause diseases including BSE ("mad cow disease") and variant CJD in humans.*
 

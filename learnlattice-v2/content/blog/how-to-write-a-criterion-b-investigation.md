@@ -21,7 +21,7 @@ Let me describe a Criterion B investigation you have probably seen. Maybe you ha
 
 There is a table of values. The student is told to "investigate the pattern." They calculate first differences. They write a general rule. They verify it. They justify it. They get a score between 1 and 8.
 
-The problem is not that this format fails to assess Criterion B. It does assess it. The problem is that no student has ever walked into a classroom excited to investigate a table of values. The investigation *works*. it just does not *matter* to anyone in the room.
+The problem is not that this format fails to assess Criterion B. It does assess it. The problem is that no student has ever walked into a classroom excited to investigate a table of values. The investigation *works*; it just does not *matter* to anyone in the room.
 
 After designing MYP Criterion B investigations for years — and redesigning them after watching students disengage from each one. I have landed on a set of principles that produce investigations students actually want to complete. Not because the stakes are high, but because the question is interesting.
 
@@ -53,7 +53,7 @@ Compare this to: "Investigate the pattern in the following table: 1, 3, 6, 10, 1
 
 This matters in every classroom, but it matters especially if you teach multilingual learners. If the first thing a student must do is decode a paragraph of English instructions, you have placed a language barrier between them and the mathematics.
 
-In [The Million Dollar Question](/resources/the-million-dollar-question-number-sense/), the hook is six words on the board: *$1,000,000. One dollar per second. How long?* Every student in the room can access this — regardless of their English proficiency. The investigation begins with estimation and mental arithmetic, not reading.
+In [The Million Dollar Question](/resources/the-million-dollar-question-number-sense/), the hook is six words on the board: *\$1,000,000. One dollar per second. How long?* Every student in the room can access this — regardless of their English proficiency. The investigation begins with estimation and mental arithmetic, not reading.
 
 This is not just an EAL accommodation. It is better pedagogy for everyone. Dan Meyer calls it Act 1: *"Impose as few demands as possible — of language or of math."* The first moment of a Criterion B investigation should recruit curiosity, not test literacy.
 
@@ -69,11 +69,11 @@ When designing a new Criterion B investigation, I ask: *What do students current
 
 ### 4. Make the justification genuinely necessary
 
-Strand (iii) of Criterion B asks students to "prove, or verify and justify, general rules." In most investigations, this becomes a formality: students check their rule against two more values and write "therefore my rule works."
+Strand (iii) of Criterion B asks students to "verify and justify" general rules (in Year 5: "prove, or verify and justify"). In most investigations, this becomes a formality: students check their rule against two more values and write "therefore my rule works."
 
 That is verification, not justification. And students know it is a hoop to jump through.
 
-In [0.999... = 1? Prove It.](/resources/zero-point-nine-repeating-decimals-investigation/), justification is the entire point. Students must construct at least two different proofs that 0.999... equals 1. algebraic, geometric, or limit-based. There is no moment where justification feels like an afterthought, because the question itself demands proof. You cannot answer "does 0.999... equal 1?" with a table of values.
+In [0.999... = 1? Prove It.](/resources/zero-point-nine-repeating-decimals-investigation/), justification is the entire point. Students must construct at least two different proofs that 0.999... equals 1: algebraic, geometric, or limit-based. There is no moment where justification feels like an afterthought, because the question itself demands proof. You cannot answer "does 0.999... equal 1?" with a table of values.
 
 The design principle: choose questions where the justification *resolves a genuine tension*, not where it confirms something already obvious.
 
@@ -87,7 +87,7 @@ For every investigation I write, I plan:
 - **What I expect students to try** that will not work (and how I will respond)
 - **What I am listening for** that signals understanding or misconception
 - **When to stop the room** for a whole-class moment
-- **What the EAL scaffold is**. the visual or simplified language alternative
+- **What the EAL scaffold is**: the visual or simplified language alternative
 
 These are what I call [Teacher Moves](/resources/the-million-dollar-question-number-sense/), and they are published alongside every flagship investigation on this site. They are the layer that turns a good task into a great lesson.
 

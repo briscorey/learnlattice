@@ -22,7 +22,10 @@ tags:
   - "Number Patterns"
   - "Thinking Task"
 key-concepts:
+  - "Relationships"
+related_concepts:
   - "Patterns"
+  - "Generalisation"
 global-contexts:
   - "Personal and Cultural Expression"
 statement_of_inquiry: "Looking beyond the obvious reveals hidden mathematical structures in familiar objects."
@@ -99,7 +102,7 @@ journal_prompts:
 
 Everyone knows a chessboard has 64 small squares.
 
-But how many squares of **all sizes**. 1×1, 2×2, 3×3, ... up to 8×8?
+But how many squares of **all sizes**: 1×1, 2×2, 3×3, ... up to 8×8?
 
 > **The answer is NOT 64.** Grab your whiteboard and start counting.
 
@@ -111,8 +114,8 @@ Start small and work up:
 
 | Grid Size | 1×1 squares | 2×2 squares | 3×3 squares | ... | Total |
 |---|---|---|---|---|---|
-| 1×1 | 1 |. |. | | **1** |
-| 2×2 | 4 | 1 |. | | **5** |
+| 1×1 | 1 | 0 | 0 | | **1** |
+| 2×2 | 4 | 1 | 0 | | **5** |
 | 3×3 | 9 | 4 | 1 | | **14** |
 | 4×4 | 16 | 9 | 4 | | **30** |
 | n×n | ? | ? | ? | | **?** |

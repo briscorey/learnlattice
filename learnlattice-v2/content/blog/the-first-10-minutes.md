@@ -76,7 +76,7 @@ After two minutes, I randomised groups and sent them to whiteboards. Here is wha
 
 **Group 1** (two Mandarin speakers, one Korean speaker) drew Steps 4 through 7 and started listing totals: 1, 3, 6, 10, 15, 21, 28. They spotted the pattern — adding one more each time — within four minutes. By minute eight they had Step 100 through brute-force addition and were arguing about whether there was a shortcut.
 
-**Group 2** (one Japanese speaker, one Thai speaker, one German speaker) went visual. They rearranged the staircase into a rectangle by mirroring it, noticed the rectangle was always $n \times (n+1)$, and divided by two. They had the formula $\frac{n(n+1)}{2}$ by minute seven — without me saying a single word to them.
+**Group 2** (one Japanese speaker, one Thai speaker, one German speaker) went visual. They rearranged the staircase into a rectangle by mirroring it, noticed the rectangle was always \\(n \times (n+1)\\), and divided by two. They had the formula \\(\frac{n(n+1)}{2}\\) by minute seven — without me saying a single word to them.
 
 **Group 3** got stuck on Step 5. They were counting wrong. I walked over and drew a careful Step 5 next to their attempt, pointed at the difference, and walked away. Forty seconds later they had self-corrected and were back in motion.
 
@@ -100,7 +100,7 @@ Let me be precise about the teacher moves, because "circulate silently" sounds s
 
 I want to be clear about what this is not. This is not a "fun starter" or a "hook" in the superficial sense. The first ten minutes are the mathematical foundation of the entire lesson. The problem I choose for the opening is the problem that contains the concept I need students to construct.
 
-When Group 2 discovered $\frac{n(n+1)}{2}$, they did not need me to teach them the formula. They owned it. They built it. When I later formalise the notation and connect it to Gauss's famous story, I am annotating their discovery, not delivering new content. That is a fundamentally different power dynamic in the classroom, and it matters especially for students who have spent years in education systems where mathematics was something done to them, not by them.
+When Group 2 discovered \\(\frac{n(n+1)}{2}\\), they did not need me to teach them the formula. They owned it. They built it. When I later formalise the notation and connect it to Gauss's famous story, I am annotating their discovery, not delivering new content. That is a fundamentally different power dynamic in the classroom, and it matters especially for students who have spent years in education systems where mathematics was something done to them, not by them.
 
 For EAL students in particular, the first ten minutes send a message: *You do not need perfect English to do brilliant mathematics.* If that message lands — really lands, in the body and not just the ears — it can begin to repair mathematical identities that years of language-barrier exclusion have damaged.
 

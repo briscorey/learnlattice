@@ -2,7 +2,7 @@
 title: "Planetary Data and Habitable Zones Investigation"
 date: 2026-01-14
 description: "A space science investigation using planetary data tables to compare worlds, evaluate habitability, and reason about limits of indirect evidence."
-hook: "A space science investigation using planetary data tables to compare worlds, evaluate habitability, and reason about ..."
+hook: "A space science investigation using planetary data tables to compare worlds, evaluate habitability, and reason about limits of indirect evidence."
 subjects:
   - "Space Science"
   - "Science"

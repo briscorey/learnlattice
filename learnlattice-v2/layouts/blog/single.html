@@ -1,6 +1,6 @@
 {{ define "main" }}
 
-<article class="blog-single" data-pagefind-body>
+<article class="blog-single"{{ if not (partial "is-hidden.html" .) }} data-pagefind-body{{ end }}>
   <div data-pagefind-filter="type:Blog Post"></div>
   <div data-pagefind-meta="title:{{ .Title }}, description:{{ .Description | default "" | truncate 150 }}"></div>
   {{ $slug := .File.ContentBaseName }}

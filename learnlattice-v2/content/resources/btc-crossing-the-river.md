@@ -1,7 +1,7 @@
 ---
 title: "Crossing the River"
 date: 2025-12-26
-description: "Three adults and three children need to cross a river in a boat that holds one adult OR two children. Can your group find the minimum number of crossings? A classic BTC thinking task that builds logical reasoning."
+description: "Three adults and two children need to cross a river in a boat that holds one adult OR two children. Can your group find the minimum number of crossings? A classic BTC thinking task that builds logical reasoning."
 subjects:
   - "Mathematics"
 math_topic: "Number Sense"
@@ -26,7 +26,7 @@ global-contexts:
 statement_of_inquiry: "Logical reasoning allows us to find efficient solutions to complex problems by identifying patterns in our strategies."
 difficulty: "meeting"
 duration: "1 lesson"
-hook: "Three adults and three children need to cross a river. The boat holds one adult OR two children. What is the fewest number of crossings?"
+hook: "Three adults and two children need to cross a river. The boat holds one adult OR two children. What is the fewest number of crossings?"
 warmup: "If there is 1 adult and 2 children, how many crossings? Act it out with your group."
 seo_title: "Crossing the River | BTC Thinking Task | MYP Maths"
 seo_description: "Free MYP maths thinking task from Building Thinking Classrooms. Students find the minimum river crossings using logic and pattern recognition. Grade 6-7."
@@ -95,11 +95,11 @@ journal_prompts:
 ---
 ## The Hook
 
-Three adults and three children need to cross a river. The boat holds **one adult** OR **two children**. Someone must always bring the boat back.
+Three adults and two children need to cross a river. The boat holds **one adult** OR **two children**. Someone must always bring the boat back.
 
 What is the fewest number of crossings?
 
-> **Stand at your vertical whiteboard.** Use letters (A₁, A₂, A₃, C₁, C₂, C₃) to track who is on each side.
+> **Stand at your vertical whiteboard.** Use letters (A₁, A₂, A₃, C₁, C₂) to track who is on each side.
 
 ---
 
@@ -124,6 +124,7 @@ Start small and record your results:
 - What if the boat held one adult OR **three** children?
 - What if there were obstacles on one side that affected the return trip?
 - Can you write a formula for n adults and 2 children?
+- What changes with **three** children? Does each extra child add a fixed number of crossings too?
 
 ---
 
@@ -142,5 +143,17 @@ Use this as a **lesson opener** with random groups at vertical whiteboards. Give
 **MYP Criterion B Connection:** Students investigate patterns in the number of crossings, describe a general rule, and justify why it works. The extension to n adults creates an opportunity for algebraic generalisation.
 
 **MYP Criterion C Connection:** Students must communicate their strategy clearly — the logical sequence of crossings must be unambiguous enough for another group to verify.
+
+**Solution (teacher only):** Each adult costs 4 crossings: the two children cross, one child brings the boat back, the adult crosses, and the other child brings the boat back. That returns everyone except one adult to the start, so the pattern repeats. After the last adult, the two children cross together (1 more crossing).
+
+| Adults | Children | Minimum Crossings |
+|---|---|---|
+| 1 | 2 | 5 |
+| 2 | 2 | 9 |
+| 3 | 2 | 13 |
+| 4 | 2 | 17 |
+| n | 2 | 4n + 1 |
+
+So the hook answer is **13 crossings**. The children act as the "ferry": it is always a child who brings the boat back, because an adult rowing back would simply undo their own crossing. With three children (the original version of this puzzle), the third child adds 2 crossings, giving 4n + 3, so 3 adults and 3 children need 11 crossings.
 
 **EAL Scaffold:** Provide a visual diagram of the river, boat, and characters. Demonstrate the first crossing. The mathematical reasoning is accessible regardless of English proficiency.

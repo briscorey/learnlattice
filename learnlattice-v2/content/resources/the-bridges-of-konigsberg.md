@@ -1,7 +1,7 @@
 ---
 title: The Bridges of Königsberg
 date: 2025-09-22
-description: In 1736, Leonhard Euler was asked whether it was possible to walk through the city of Königsberg crossing each of its seven bridges exactly once. His answer — and the way he reached it — invented
+description: In 1736, Leonhard Euler was asked whether it was possible to walk through the city of Königsberg crossing each of its seven bridges exactly once. His answer, and the way he reached it, invented
   an entire branch of mathematics. This investigation recreates that discovery from scratch.
 subjects:
 - Mathematics
@@ -24,9 +24,16 @@ tags:
 - Proof
 - Criterion A
 - Criterion B
-key_concept: Systems
+key_concept: Logic
 global_context: Scientific and Technical Innovation
-statement_of_inquiry: Transforming a real-world problem into an abstract structure can reveal solutions — and impossibilities — that would be invisible otherwise.
+key-concepts:
+- Logic
+related_concepts:
+- System
+- Model
+global-contexts:
+- Scientific and Technical Innovation
+statement_of_inquiry: Transforming a real-world problem into an abstract structure can reveal solutions, and impossibilities, that would be invisible otherwise.
 formula: 'Euler path: exactly 0 or 2 odd-degree vertices'
 download_url: ''
 download_label: Investigation Pack PDF
@@ -72,20 +79,20 @@ misconceptions:
   truth: Mathematics values different approaches. The reasoning matters more than the method.
 listen_for:
 - level: 3-4
-  phrase: Describes observations about the bridges of königsberg without explanation
+  phrase: I tried lots of routes and none of them worked
 - level: 5-6
-  phrase: Explains patterns using evidence from the investigation
+  phrase: Four of the vertices have an odd number of bridges, so there is no route
 - level: 7-8
-  phrase: Evaluates the method, identifies limitations, and connects to broader concepts
+  phrase: Every time you pass through a vertex you use two edges, so only the start and end can have odd degree
 quick_check:
-- q: What is the key question this investigation explores?
-  a: Students should reference the central question of The Bridges of Königsberg
+- q: What is the degree of a vertex?
+  a: The number of edges that meet at that vertex
   type: recall
-- q: What evidence supports your conclusion?
-  a: Students should cite specific data or observations from their investigation
+- q: A connected graph has vertices with degrees 2, 3, 4 and 3. Does it have an Euler path? Where must it start?
+  a: Yes. It has exactly 2 odd-degree vertices, so an Euler path exists. It must start at one degree-3 vertex and end at the other
   type: apply
-- q: How would your results change if you modified one variable?
-  a: Students should predict and justify based on their understanding
+- q: Can a graph have exactly one vertex of odd degree? Why?
+  a: No. Each edge adds 2 to the total of all the degrees, so the total is always even, and an even total cannot contain exactly one odd number
   type: extend
 exit_ticket:
 - What is one thing you learned today that surprised you?
@@ -112,11 +119,11 @@ Project a simple map of four landmasses connected by seven bridges. Do not label
 
 Ask: *Can you find a route that crosses every bridge exactly once? Draw it.*
 
-Give them five minutes. Most will try. All will fail — or think they've succeeded and be shown the error.
+Give them five minutes. Most will try. All will fail, or think they've succeeded and be shown the error.
 
-Then tell them: in 1736, the citizens of Königsberg, Prussia had been asking this question about their own city for years. Nobody could do it. Nobody could prove it was impossible either. Euler looked at the problem, stripped away everything irrelevant — the streets, the buildings, the geography — and drew four dots connected by seven lines. In that stripped-down picture, he found not just the answer to the Königsberg problem, but a rule that works for *every possible network of bridges and islands.*
+Then tell them: in 1736, the citizens of Königsberg, Prussia had been asking this question about their own city for years. Nobody could do it. Nobody could prove it was impossible either. Euler looked at the problem, stripped away everything irrelevant, the streets, the buildings, the geography, and drew four dots connected by seven lines. In that stripped-down picture, he found not just the answer to the Königsberg problem, but a rule that works for *every possible network of bridges and islands.*
 
-He invented graph theory in an afternoon.
+His solution is now seen as the beginning of graph theory.
 
 ---
 
@@ -130,7 +137,7 @@ Graph theory underlies:
 
 None of these applications existed in 1736. Euler's abstraction was a solution looking for future problems.
 
-This investigation teaches mathematical abstraction as a technique — the idea that stripping a problem to its essential structure often reveals solutions invisible in the original form.
+This investigation teaches mathematical abstraction as a technique: the idea that stripping a problem to its essential structure often reveals solutions invisible in the original form.
 
 ---
 
@@ -139,8 +146,8 @@ This investigation teaches mathematical abstraction as a technique — the idea 
 ### From Map to Graph
 
 In a *graph* (the mathematical kind, not a bar chart), we have:
-- **Vertices** (dots) — represent locations
-- **Edges** (lines) — represent connections between them
+- **Vertices** (dots): represent locations
+- **Edges** (lines): represent connections between them
 
 The Königsberg map becomes: 4 vertices, 7 edges.
 
@@ -152,12 +159,12 @@ This is called an **Euler path** (or Eulerian path).
 
 The **degree** of a vertex is the number of edges connected to it.
 
-For an Euler path to exist through a vertex (not the start or end), you need to *enter* it once and *leave* it once. That requires an even degree — pairs of edges (one in, one out).
+For an Euler path to exist through a vertex (not the start or end), you need to *enter* it once and *leave* it once. That requires an even degree: pairs of edges (one in, one out).
 
 The **start** vertex needs one extra edge going out. The **end** vertex needs one extra edge coming in. Both can have odd degree.
 
 **Euler's Rule:**
-- A graph has an Euler path (crossing every edge once) if and only if it has **exactly 0 or 2 vertices with odd degree**
+- A connected graph has an Euler path (crossing every edge once) if and only if it has **exactly 0 or 2 vertices with odd degree**
 - If 0 odd-degree vertices: the path starts and ends at the same point (an Euler *circuit*)
 - If 2 odd-degree vertices: the path starts at one odd-degree vertex and ends at the other
 - If more than 2 odd-degree vertices: **no Euler path exists**
@@ -172,13 +179,13 @@ Count the degree of each vertex in the Königsberg graph:
 
 Four odd-degree vertices. Euler's rule says: **impossible**.
 
-The citizens of Königsberg were not failing because they hadn't tried hard enough. They were failing because the task is *logically impossible*. and Euler proved it.
+The citizens of Königsberg were not failing because they hadn't tried hard enough. They were failing because the task is *logically impossible*, and Euler proved it.
 
 ---
 
 ## Investigation Tasks
 
-### Part A. Drawing Graphs
+### Part A: Drawing Graphs
 
 Convert each of these bridge/island descriptions into a graph. Then calculate the degree of every vertex.
 
@@ -189,7 +196,7 @@ Convert each of these bridge/island descriptions into a graph. Then calculate th
 
 For each graph: *How many vertices have odd degree? Does an Euler path exist?*
 
-### Part B. Predicting Before Testing
+### Part B: Predicting Before Testing
 
 For each graph below, use Euler's rule to predict whether an Euler path exists. Then verify by trying to draw one.
 
@@ -200,7 +207,7 @@ Draw your own graphs for:
 
 **Verification question:** If your prediction says "no Euler path," can you prove it by showing exactly why you always get stuck? Where in the network does the blockage occur?
 
-### Part C. Real Networks
+### Part C: Real Networks
 
 Apply Euler's analysis to these real situations:
 
@@ -214,7 +221,7 @@ Apply Euler's analysis to these real situations:
 
 3. **Network design:** You are designing a park path system connecting 6 landmarks. For a guided tour to work (visit every path exactly once), what constraint must your design satisfy? Design a valid 6-landmark park path system.
 
-### Part D. Proving Euler's Rule (Extension, Criterion B)
+### Part D: Proving Euler's Rule (Extension, Criterion B)
 
 The rule states: an Euler path exists if and only if there are exactly 0 or 2 odd-degree vertices.
 
@@ -228,11 +235,11 @@ Hint: Think about what happens every time a path enters and leaves a vertex. How
 
 | Belief | What's accurate |
 |--------|----------------|
-| "If you try enough routes, you'll find one" | Euler's rule gives a definitive yes/no before trying. The Königsberg problem has no solution — not because we haven't tried hard enough but because we've proven it's impossible. |
-| "A graph is the same as a diagram" | A mathematical graph is a specific abstract object: a set of vertices and edges. The Königsberg layout doesn't matter — only the connectivity structure does. |
+| "If you try enough routes, you'll find one" | Euler's rule gives a definitive yes/no before trying. The Königsberg problem has no solution, not because we haven't tried hard enough but because we've proven it's impossible. |
+| "A graph is the same as a diagram" | A mathematical graph is a specific abstract object: a set of vertices and edges. The Königsberg layout doesn't matter, only the connectivity structure does. |
 | "Euler paths and Euler circuits are the same thing" | An Euler circuit starts and ends at the same vertex (requires 0 odd-degree vertices). An Euler path starts and ends at different vertices (requires exactly 2 odd-degree vertices). |
 | "All graphs with even-degree vertices are connected" | Euler's rule assumes the graph is *connected* (you can get from any vertex to any other). A disconnected graph with all even-degree vertices does not have an Euler circuit. |
-| "More edges makes an Euler path more likely" | More edges means more vertices have higher degree — which might *increase* the number of odd-degree vertices. More edges can make an Euler path harder to achieve. |
+| "More edges makes an Euler path more likely" | More edges means more vertices have higher degree, which might *increase* the number of odd-degree vertices. More edges can make an Euler path harder to achieve. |
 
 ---
 
@@ -240,9 +247,13 @@ Hint: Think about what happens every time a path enters and leaves a vertex. How
 
 **On the opening:** The map-to-graph abstraction is the entire lesson. Make it explicit and deliberate: "We are throwing away everything that isn't relevant. Streets don't matter. Distances don't matter. Buildings don't matter. Only connection matters." This is the fundamental move of mathematical modelling.
 
-**On Part D:** The proof is within reach of strong MYP Year 3-4 students who are comfortable with logical argument. The key insight is: every internal vertex in an Euler path is entered once and exited once per passage — using edges in pairs. Only start and end vertices can have an odd number of edge-uses.
+**On Part D:** The proof is within reach of strong MYP Year 3-4 students who are comfortable with logical argument. The key insight is: every internal vertex in an Euler path is entered once and exited once per passage, using edges in pairs. Only start and end vertices can have an odd number of edge-uses.
 
-**On the applications:** The connection to GPS routing (Dijkstra's algorithm runs on a graph), social networks (six degrees of separation is a graph-theoretic claim), and chemistry (molecular graphs) makes this feel genuinely modern. The 1736 solution predates all of these by 200+ years.
+**On the applications:** The connection to GPS routing (Dijkstra's algorithm runs on a graph), social networks (six degrees of separation is a graph-theoretic claim), and chemistry (molecular graphs) makes this feel genuinely modern. The 1736 solution predates all of these by more than a century.
+
+**Answers for Part A:** (1) degrees A 3, B 3, C 2: two odd vertices, so an Euler path exists from A to B. (2) every vertex has degree 2: an Euler circuit exists. (3) A has degree 4 and the other four vertices have degree 1: four odd vertices, so no Euler path. (4) Königsberg: degrees 5, 3, 3, 3, so no Euler path.
+
+**Answers for Part C2:** rectangle: all degrees 2, possible (a circuit). Rectangle with both diagonals: the four corners have degree 3, so it is impossible. House outline (a pentagon with a triangle roof sharing one edge): exactly two vertices of degree 3, so it is possible if you start at one of them. Five-pointed star: every point has degree 2, so it is possible (a circuit).
 
 ---
 
@@ -256,4 +267,4 @@ Hint: Think about what happens every time a path enters and leaves a vertex. How
 
 ---
 
-> **The bigger idea:** Euler's approach to the Königsberg problem introduced the concept that would become mathematics' most powerful modelling tool. By asking "what is the *essential structure* of this problem?" he replaced a geographic question with an algebraic one. Abstraction is not simplification — it is the art of keeping exactly what matters and discarding everything that doesn't.
+> **The bigger idea:** Euler's approach to the Königsberg problem introduced the concept that would become mathematics' most powerful modelling tool. By asking "what is the *essential structure* of this problem?" he replaced a geographic question with an algebraic one. Abstraction is not simplification: it is the art of keeping exactly what matters and discarding everything that doesn't.

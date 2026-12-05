@@ -19,6 +19,8 @@ tags:
   - "Linear Relationships"
   - "Tables"
 key-concepts:
+  - "Relationships"
+related_concepts:
   - "Patterns"
 global-contexts:
   - "Scientific and Technical Innovation"
@@ -95,36 +97,39 @@ journal_prompts:
 
 ## Overview
 
-Students explore visual growth patterns — matchstick shapes, tile borders, seating arrangements — and develop algebraic rules to describe them.
+Students explore visual growth patterns (matchstick shapes, tile borders, seating arrangements) and develop algebraic rules to describe them.
 
 ## The Investigation
 
 ### Setup
 Present three related visual patterns (e.g. triangles made from matchsticks: 3, 5, 7...). Students work in groups at vertical non-permanent surfaces.
 
-### Phase 1. Gathering Data
+### Phase 1: Gathering Data
 - Draw or build patterns 1–6
 - Record results in a table: pattern number vs. count
 - Look for what stays the same and what changes
 
-### Phase 2. Finding the Rule
+### Phase 2: Finding the Rule
 - Describe the pattern in words first: "Each time we add 2 matchsticks"
 - Connect the verbal description to algebra: **2n + 1**
 - Test the rule: does it work for pattern 10? Pattern 50?
 
-### Phase 3. Extending
+### Phase 3: Extending
 - Predict the count for pattern 100 and pattern 1000
 - Investigate: "If I have 201 matchsticks, which pattern number is that?"
 - Compare: what changes if the shapes are squares instead of triangles?
 
+*Answers for the teacher:* pattern 10 needs 21 matchsticks, pattern 50 needs 101, pattern 100 needs 201 and pattern 1000 needs 2001. 201 matchsticks is pattern 100 (2n + 1 = 201 gives n = 100). A row of squares needs 4, 7, 10, ... matchsticks, so the rule becomes 3n + 1.
+
 ## Criterion B Alignment
 
+The three strands of MYP Criterion B (Investigating patterns):
+
 | Strand | What Students Do |
-|--------|-----------------|
-| Select a method | Choose how to organise data (table, diagram, both) |
-| Apply strategies | Use first differences, visual grouping, or input-output tables |
-| Describe patterns | Move from words → symbols → general rule |
-| Verify | Test the rule against known values and predict new ones |
+|--------|----------|
+| i. Select and apply problem-solving techniques to discover patterns | Choose how to organise data (table, diagram, both); use first differences, visual grouping, or input-output tables |
+| ii. Describe patterns as general rules consistent with findings | Move from words → symbols → general rule |
+| iii. Verify (and, from Year 3, justify) general rules | Test the rule against known values and predict new ones |
 
 ## EAL Scaffolds
 - **Sentence frame**: "The pattern increases by ___ each time, so the rule is ___"
@@ -132,7 +137,7 @@ Present three related visual patterns (e.g. triangles made from matchsticks: 3, 
 - **Visual anchor**: Colour-code the "fixed part" and "growing part" of each pattern
 
 ## Teacher Notes
-This works best as a **thinking classroom** task — groups at whiteboards, no individual worksheets until consolidation. Start with the matchstick pattern, then offer a choice of extension patterns at different difficulty levels.
+This works best as a **thinking classroom** task: groups at whiteboards, no individual worksheets until consolidation. Start with the matchstick pattern, then offer a choice of extension patterns at different difficulty levels.
 
 ## Success Criteria
 - I can organise my results in a clear table

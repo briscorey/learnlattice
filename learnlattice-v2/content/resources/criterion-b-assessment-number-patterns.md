@@ -23,6 +23,10 @@ tags:
 - Annotated Responses
 key_concept: Logic
 global_context: Scientific and Technical Innovation
+key-concepts:
+  - "Logic"
+global-contexts:
+  - "Scientific and Technical Innovation"
 statement_of_inquiry: Logical reasoning allows us to identify, describe, and generalise patterns — and the quality of a generalisation depends on the evidence and justification behind it.
 formula: T(n) = ?
 btc_practices:
@@ -42,7 +46,7 @@ teacher_moves:
   body: Use the three annotated responses below as a class calibration activity. Show all three (anonymised) and ask students to rank them. Then reveal the levels and discuss what makes each one stronger
     or weaker.
 hook: A real Criterion B task with annotated student responses at levels 3-4, 5-6, and 7-8.
-warmup: 'Show students a simple example related to criterion b assessment: number patterns. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
+warmup: 'Show Figures 1 to 3 of a growing L-shape made of square tiles (1, 3 and 5 tiles). Ask: What do you notice? What do you wonder? How many tiles would Figure 10 have? Give 2 minutes for pair discussion.'
 timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
   approaches and findings.'
 self_check:
@@ -83,14 +87,14 @@ misconceptions:
   truth: Mathematics values different approaches. The reasoning matters more than the method.
 listen_for:
 - level: 3-4
-  phrase: 'Describes observations about criterion b assessment: number patterns without explanation'
+  phrase: 'Says the pattern goes up by 2 each time but cannot find Figure 50 without counting on'
 - level: 5-6
   phrase: Explains patterns using evidence from the investigation
 - level: 7-8
   phrase: Evaluates the method, identifies limitations, and connects to broader concepts
 quick_check:
-- q: What is the key question this investigation explores?
-  a: 'Students should reference the central question of Criterion B Assessment: Number Patterns'
+- q: 'What is the difference between a recursive rule and a general rule?'
+  a: 'A recursive rule (add 2 each time) needs the previous term; a general rule (T = 2n − 1) gives any term directly from the figure number n'
   type: recall
 - q: What evidence supports your conclusion?
   a: Students should cite specific data or observations from their investigation
@@ -103,7 +107,7 @@ exit_ticket:
 - What question do you still have about this topic?
 - Rate your confidence from 1-5 on the key concept.
 journal_prompts:
-- 'Explain criterion b assessment: number patterns to someone who hasn''t studied it. What would you say?'
+- 'Explain the difference between verifying a rule and justifying it, using the L-shape pattern as your example.'
 - What was the hardest part of today's investigation? How did you work through it?
 - How does this topic connect to something you already knew?
 - If you could investigate one more question about this topic, what would it be?
@@ -131,15 +135,15 @@ Each figure adds 2 tiles to the previous figure, extending the L-shape.
 
 ### Questions
 
-**(a)** Draw Figure 5 and Figure 6. State the number of tiles in each. *[Criterion B strand i: select and apply problem-solving techniques]*
+**(a)** Draw Figure 5 and Figure 6. State the number of tiles in each. *[Criterion B strand i: apply mathematical problem-solving techniques to discover patterns]*
 
-**(b)** Organise your results in a table showing Figure number and number of tiles for Figures 1 through 6. Describe the pattern you see. *[Criterion B strand ii: describe patterns as general rules]*
+**(b)** Organise your results in a table showing Figure number and number of tiles for Figures 1 through 6. Describe the pattern you see. *[Criterion B strand ii: describe patterns as relationships and/or general rules]*
 
-**(c)** Write a general rule (formula) that gives the number of tiles \\(T\\) for any Figure number \\(n\\). *[Criterion B strand ii: describe patterns as general rules]*
+**(c)** Write a general rule (formula) that gives the number of tiles \\(T\\) for any Figure number \\(n\\). *[Criterion B strand ii: describe patterns as relationships and/or general rules]*
 
-**(d)** Use your rule to find the number of tiles in Figure 50 and Figure 100. *[Criterion B strand iii: verify and justify]*
+**(d)** Use your rule to find the number of tiles in Figure 50 and Figure 100. *[Criterion B strand iii: verify and justify relationships and/or general rules]*
 
-**(e)** Explain why your rule works. Justify that it will give the correct answer for any figure number, not just the ones you tested. *[Criterion B strand iii: verify and justify]*
+**(e)** Explain why your rule works. Justify that it will give the correct answer for any figure number, not just the ones you tested. *[Criterion B strand iii: verify and justify relationships and/or general rules]*
 
 ---
 

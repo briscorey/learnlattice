@@ -3,7 +3,7 @@ layout: "game"
 title: "Angle Hunter"
 date: 2025-10-27
 description: "Classify angles, find missing angles on lines and at points, use triangle and quadrilateral rules, and apply parallel line angle theorems."
-hook: "Classify angles, find missing angles on lines and at points, use triangle and quadrilateral rules, and apply parallel..."
+hook: "Classify angles, find missing angles, and use triangle, quadrilateral and parallel line angle rules"
 subjects:
   - "Mathematics"
 math_topic: Geometry

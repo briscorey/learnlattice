@@ -105,7 +105,9 @@
   "teaches": {{ (cond (gt (len $parts) 1) (index $parts 1) $topic) | jsonify }},
   {{- with .Params.question }}"abstract": {{ . | jsonify }},{{ end }}
   "audience": [{"@type": "EducationalAudience", "educationalRole": "student"}, {"@type": "EducationalAudience", "educationalRole": "teacher"}],
-  "educationalAlignment": [{"@type": "AlignmentObject", "alignmentType": "educationalFramework", "educationalFramework": "IB Middle Years Programme", "targetName": "MYP Sciences"}{{ range .Params.criteria }}, {"@type": "AlignmentObject", "alignmentType": "assesses", "educationalFramework": "IB MYP Sciences assessment criteria", "targetName": "Criterion {{ . }}"}{{ end }}],
+  {{- $mypSubj := "MYP Sciences" -}}
+  {{- if or (in (.Params.subjects | default slice) "Mathematics") (gt (len (findRE `(?i)\bmath` (printf "%s %v" $topic (.Params.subjects | default slice)) 1)) 0) }}{{ $mypSubj = "MYP Mathematics" }}{{ end -}}
+  "educationalAlignment": [{"@type": "AlignmentObject", "alignmentType": "educationalFramework", "educationalFramework": "IB Middle Years Programme", "targetName": "{{ $mypSubj }}"}{{ range .Params.criteria }}, {"@type": "AlignmentObject", "alignmentType": "assesses", "educationalFramework": "IB {{ $mypSubj }} assessment criteria", "targetName": "Criterion {{ . }}"}{{ end }}],
   "provider": {"@type": "Organization", "name": "LearnLattice", "url": "{{ .Site.BaseURL }}"},
   "author": {"@type": "Person", "name": "Corey Zocchi", "url": "{{ .Site.BaseURL }}about/"},
   "datePublished": "{{ .Date.Format "2006-01-02" }}",
@@ -261,7 +263,7 @@
       "@type": "AlignmentObject",
       "alignmentType": "educationalFramework",
       "educationalFramework": "IB Middle Years Programme",
-      "targetName": "MYP Mathematics and Sciences",
+      "targetName": "{{ $s := .Params.subjects | default slice }}{{ $m := in $s "Mathematics" }}{{ $sci := gt (len (intersect $s (slice "Science" "Biology" "Chemistry" "Physics" "Earth Science" "Space Science" "Ecology"))) 0 }}{{ if and $m (not $sci) }}MYP Mathematics{{ else if and $sci (not $m) }}MYP Sciences{{ else }}MYP Mathematics and Sciences{{ end }}",
       "targetUrl": "https://www.ibo.org/programmes/middle-years-programme/"
     }
     {{- with index .Params "key-concepts" }}{{ with index . 0 }},

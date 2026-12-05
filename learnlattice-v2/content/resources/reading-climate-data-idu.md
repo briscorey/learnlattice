@@ -1,8 +1,8 @@
 ---
 title: Reading Climate Data
 date: 2025-09-18
-description: Temperature records show the planet has warmed by about 1.1°C since pre-industrial times. That sounds small. This investigation teaches students to read, analyse, and interpret real climate
-  datasets — and to understand why 1.1°C is not a small number.
+description: Temperature records show the planet has warmed by at least 1.1°C since pre-industrial times. That sounds small. This investigation teaches students to read, analyse, and interpret real climate
+  datasets, and to understand why 1.1°C is not a small number.
 subjects:
 - Mathematics
 - Science
@@ -26,14 +26,14 @@ tags:
 - Criterion D
 key_concept: Change
 global_context: Globalization and Sustainability
-statement_of_inquiry: Statistical analysis of real-world data reveals patterns of change that are invisible to casual observation — and the significance of those patterns depends on context, not just magnitude.
+statement_of_inquiry: Statistical analysis of real-world data reveals patterns of change that are invisible to casual observation, and the significance of those patterns depends on context, not just magnitude.
 formula: mean anomaly = observed temperature − baseline average
 download_url: ''
 download_label: Investigation Pack PDF
 difficulty: exceeding
 duration: 4–5 lessons
-hook: What makes reading climate data worth investigating?
-warmup: 'Show students a simple example related to reading climate data. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
+hook: The Earth has warmed by about 1.1°C. Is that a lot or a little? Read the data and decide.
+warmup: 'Show a graph of global temperature anomalies from 1880 to today with no title. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
 timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
   approaches and findings.'
 self_check:
@@ -74,14 +74,14 @@ misconceptions:
   truth: Mathematics values different approaches. The reasoning matters more than the method.
 listen_for:
 - level: 3-4
-  phrase: Describes observations about reading climate data without explanation
+  phrase: "Says the graph goes up but does not use anomaly values or a rate of warming as evidence"
 - level: 5-6
   phrase: Explains patterns using evidence from the investigation
 - level: 7-8
   phrase: Evaluates the method, identifies limitations, and connects to broader concepts
 quick_check:
-- q: What is the key question this investigation explores?
-  a: Students should reference the central question of Reading Climate Data
+- q: "What is a temperature anomaly?"
+  a: "The observed temperature minus a baseline average (mean anomaly = observed temperature − baseline average). A positive anomaly means warmer than the baseline."
   type: recall
 - q: What evidence supports your conclusion?
   a: Students should cite specific data or observations from their investigation
@@ -103,21 +103,21 @@ differentiated:
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
 seo_title: "Reading Climate Data | MYP Criterion B Earth Science"
-seo_description: "Temperature records show the planet has warmed by about 1.1°C since pre-industrial times. That sounds small."
+seo_description: "Temperature records show the planet has warmed by at least 1.1°C since pre-industrial times. That sounds small."
 ---
 
 
 
 ## The Hook
 
-Write on the board: **"The Earth has warmed by 1.1°C."**
+Write on the board: **"The Earth has warmed by 1.1°C."** (This is the IPCC figure for 2011-2020 compared with 1850-1900. Recent years have been warmer still.)
 
 Ask: **"Is that a lot or a little?"**
 
 Students will almost universally say "a little." Then show:
-- The difference between an ice age and today is approximately 5°C
-- A 2°C rise is projected to cause the collapse of coral reefs, food system disruption, and the displacement of hundreds of millions of people
-- The last time the Earth was 3°C warmer, sea levels were 15-25 metres higher
+- The difference between the last ice age and today is only about 5 to 6°C of global average temperature
+- A 2°C rise is projected to wipe out more than 99% of warm-water coral reefs and seriously disrupt food production
+- The last time the Earth was about 3°C warmer (around 3 million years ago), sea levels were many metres higher than today
 
 Ask again: **"Is 1.1°C a lot or a little?"**
 
@@ -143,7 +143,7 @@ Plot the temperature anomaly for each decade from 1880 to 2020. Calculate the me
 
 ### Part 3: Interpret
 
-1. Calculate the mean and standard deviation of the anomalies for 1880-1920 (pre-industrial baseline)
+1. Calculate the mean and standard deviation of the anomalies for 1880-1920 (the earliest years in this record, used here as an approximate baseline; the IPCC uses 1850-1900 as its "pre-industrial" reference)
 2. How many standard deviations above this baseline is the current anomaly?
 3. In statistical terms, what does this tell us about whether the current warming is within natural variation?
 
@@ -151,19 +151,19 @@ Plot the temperature anomaly for each decade from 1880 to 2020. Calculate the me
 
 ## Tiered Tasks
 
-### Part A. Criterion C (Levels 1-4)
+### Part A: Criterion C (Levels 1-4)
 
 1. Create a clear, labelled line graph of decade-average temperature anomalies from 1880 to 2020
 2. Add a title, axis labels with units, and a line of best fit
 3. Describe the overall trend in 2-3 sentences
 
-### Part B. Criterion B (Levels 3-6)
+### Part B: Criterion B (Levels 3-6)
 
 1. Calculate the rate of warming for three periods: 1880-1940, 1940-1980, 1980-2020
 2. Is the rate of warming increasing, decreasing, or staying the same?
 3. If the current rate continues, predict the anomaly in 2050. State your assumption.
 
-### Part C. Criterion D (Levels 5-8)
+### Part C: Criterion D (Levels 5-8)
 
 A climate sceptic says: "The climate has always changed. There's nothing unusual about the current warming."
 
@@ -178,6 +178,6 @@ Using your statistical analysis:
 
 This is an **interdisciplinary unit** connecting MYP Mathematics (statistics, data analysis, line of best fit, standard deviation) with MYP Science (climate systems, Earth science, evidence-based reasoning).
 
-**Important pedagogical note:** This investigation teaches students to read data, not to form political opinions. The statistical analysis is the learning goal. The data speaks for itself — students who engage honestly with the numbers will reach evidence-based conclusions regardless of prior beliefs.
+**Important pedagogical note:** This investigation teaches students to read data, not to form political opinions. The statistical analysis is the learning goal. The data speaks for itself: students who engage honestly with the numbers will reach evidence-based conclusions regardless of prior beliefs.
 
 **EAL scaffold:** The graph is visual. The trend is visible. Numbers are universal. Students who cannot follow a verbal explanation of climate change can still plot data, calculate means, and draw trend lines. The mathematics is the entry point.

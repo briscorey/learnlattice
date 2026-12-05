@@ -45,7 +45,8 @@
   (dict "title" "Fractions & Ratios" "slug" "fractions" "icon" "pie" "desc" "Parts, wholes, proportions")
   (dict "title" "Number Sense" "slug" "number-sense" "icon" "abacus" "desc" "Place value, estimation, systems")
 }}
-{{ $allMath := where (where .Site.RegularPages "Section" "resources") "Params.subjects" "intersect" (slice "Mathematics") }}
+{{/* Counts exclude hidden shells: they also carry build.list never, this is belt and braces */}}
+{{ $allMath := where (where (where .Site.RegularPages "Section" "resources") "Params.subjects" "intersect" (slice "Mathematics")) "Params.shell" "!=" true }}
 <div class="subj-hero" data-color="{{ $color }}">
   <div class="subj-hero-inner">
     <div class="subj-hero-left">
@@ -54,7 +55,7 @@
     </div>
     <div class="subj-hero-stats">
       <span class="subj-hero-count">{{ len $allMath }}</span>
-      <span class="subj-hero-label">investigations</span>
+      <span class="subj-hero-label">resources</span>
     </div>
   </div>
 </div>
@@ -66,7 +67,7 @@
     <a class="subj-card subj-card--branch" href="/subjects/{{ .slug }}/">
       <div class="subj-card-top">
         <span class="subj-card-branch-icon">{{ partial "icon.html" .icon }}</span>
-        <span class="subj-card-count">{{ len $branchResources }} investigations</span>
+        <span class="subj-card-count">{{ len $branchResources }} resource{{ if ne (len $branchResources) 1 }}s{{ end }}</span>
       </div>
       <h3>{{ .title }}</h3>
       <p class="subj-card-desc">{{ .desc }}</p>
@@ -93,7 +94,7 @@
     </div>
     <div class="subj-hero-stats">
       <span class="subj-hero-count">{{ len $allScience }}</span>
-      <span class="subj-hero-label">investigations</span>
+      <span class="subj-hero-label">resources</span>
     </div>
   </div>
 </div>
@@ -105,7 +106,7 @@
     <a class="subj-card subj-card--branch" href="/subjects/{{ .slug }}/">
       <div class="subj-card-top">
         <span class="subj-card-branch-icon">{{ partial "icon.html" .icon }}</span>
-        <span class="subj-card-count">{{ len $branchResources }} investigations</span>
+        <span class="subj-card-count">{{ len $branchResources }} resource{{ if ne (len $branchResources) 1 }}s{{ end }}</span>
       </div>
       <h3>{{ .title }}</h3>
       <p class="subj-card-desc">{{ .desc }}</p>
@@ -124,7 +125,7 @@
     </div>
     <div class="subj-hero-stats">
       <span class="subj-hero-count">{{ len $subjectResources }}</span>
-      <span class="subj-hero-label">investigations</span>
+      <span class="subj-hero-label">resources</span>
     </div>
   </div>
 </div>
@@ -285,7 +286,7 @@ function filterGrade(grade, btn) {
     </div>
     <div class="subj-hero-stats">
       <span class="subj-hero-count">{{ len $pages }}</span>
-      <span class="subj-hero-label">investigations</span>
+      <span class="subj-hero-label">resources</span>
     </div>
   </div>
 </div>

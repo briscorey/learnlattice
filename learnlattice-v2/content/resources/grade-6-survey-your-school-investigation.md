@@ -23,14 +23,18 @@ tags:
 - Criterion D
 key_concept: Form
 global_context: Identities and Relationships
+key-concepts:
+  - "Form"
+global-contexts:
+  - "Identities and Relationships"
 statement_of_inquiry: The form in which we collect and present data determines what patterns we can see — and the questions we ask shape the answers we find.
 formula: mean = sum of values ÷ number of values
 download_url: ''
 download_label: Investigation Pack PDF
 difficulty: approaching
 duration: 2 lessons
-hook: What makes survey your school worth investigating?
-warmup: 'Show students a simple example related to survey your school. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
+hook: 'If you could find out one thing about every student in this school, what would you want to know?'
+warmup: 'Show a bar chart of a made-up class survey (for example, favourite lunch). Ask: What does it tell you? What does it not tell you? Give 2 minutes for pair discussion.'
 timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
   approaches and findings.'
 self_check:
@@ -60,25 +64,25 @@ sentence_starters:
   - If we changed the variable...
   - The limitation of this approach is...
 misconceptions:
-- myth: Finding one example proves a rule
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: One example supports a conjecture but doesn't prove it. Look for a general argument.
-- myth: The pattern must continue forever
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Patterns can break. We need to test edge cases and justify why the pattern holds.
-- myth: There is only one correct method
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Mathematics values different approaches. The reasoning matters more than the method.
+- myth: Asking my friends is a fair sample
+  why: Friends are easy to ask and feel like a normal group
+  truth: Friends often share habits and opinions, so the sample can be biased. A random sample from the whole group gives fairer results.
+- myth: The mean is always the best average
+  why: The mean is the average students meet first
+  truth: Extreme values pull the mean. For skewed data the median is often more representative, and for categorical data only the mode makes sense.
+- myth: More data always fixes a bad survey
+  why: Bigger samples feel more trustworthy
+  truth: A large sample with a leading question or a biased group still gives biased results. How you ask matters as much as how many you ask.
 listen_for:
 - level: 3-4
-  phrase: Describes observations about survey your school without explanation
+  phrase: 'Reads values off the graph but does not say what the data shows overall'
 - level: 5-6
   phrase: Explains patterns using evidence from the investigation
 - level: 7-8
   phrase: Evaluates the method, identifies limitations, and connects to broader concepts
 quick_check:
-- q: What is the key question this investigation explores?
-  a: Students should reference the central question of Survey Your School
+- q: 'Which type of graph suits categorical data, and which suits continuous data?'
+  a: 'A bar chart (or pie chart) for categorical data such as favourite lunch; a histogram for continuous data such as travel time'
   type: recall
 - q: What evidence supports your conclusion?
   a: Students should cite specific data or observations from their investigation
@@ -91,7 +95,7 @@ exit_ticket:
 - What question do you still have about this topic?
 - Rate your confidence from 1-5 on the key concept.
 journal_prompts:
-- Explain survey your school to someone who hasn't studied it. What would you say?
+- 'Explain how the way you chose who to ask could have changed your results.'
 - What was the hardest part of today's investigation? How did you work through it?
 - How does this topic connect to something you already knew?
 - If you could investigate one more question about this topic, what would it be?
@@ -139,18 +143,18 @@ Each group presents their findings to the class in a 2-minute presentation with 
 
 ## Tiered Tasks
 
-### Part A. Criterion C (Levels 1-4)
+### Part A: Criterion C (Levels 1-4)
 1. Collect at least 30 responses to your survey question
 2. Organise data in a frequency table
 3. Create one appropriate graph or chart
 4. Write 3 sentences describing what your data shows
 
-### Part B. Criterion B (Levels 3-6)
+### Part B: Criterion B (Levels 3-6)
 1. Calculate mean, median, and mode for your data (if numerical)
 2. Which measure of central tendency best represents your data? Why?
 3. Compare two subgroups (e.g., boys vs girls, Grade 6 vs Grade 7). Is there a difference? Describe the pattern.
 
-### Part C. Criterion D (Levels 5-8)
+### Part C: Criterion D (Levels 5-8)
 1. A school administrator wants to use your data to make a decision (e.g., changing lunch options, adjusting school start time). Write a recommendation based on your findings.
 2. What are the limitations of your data? What could you do differently to make your conclusions more reliable?
 3. Could your sample be biased? Explain how you would design a perfectly unbiased survey — and why this is practically impossible.

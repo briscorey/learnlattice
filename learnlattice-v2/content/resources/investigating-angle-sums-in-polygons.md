@@ -20,6 +20,8 @@ tags:
   - "Pattern"
   - "Formula"
 key-concepts:
+  - "Form"
+related_concepts:
   - "Generalisation"
 global-contexts:
   - "Scientific and Technical Innovation"
@@ -36,7 +38,7 @@ teacher_moves:
     description: "30 seconds silent thinking, then pair discussion, then whole-class share. This ensures every student engages with the central question, not just the confident ones."
   - title: "Vertical non-permanent surfaces"
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
-timeline: '0-5 min: Present the hook — let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation — students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion — compare approaches. | 40-48 min: Exit ticket and reflection.'
+timeline: '0-5 min: Present the hook, let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation, students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion, compare approaches. | 40-48 min: Exit ticket and reflection.'
 warmup: "Put a related but simpler version of the problem on the board. Give students 2 minutes to discuss in pairs: What do you notice? What do you wonder?"
 misconceptions:
 - myth: "Bigger polygons have bigger angle sums"
@@ -45,9 +47,9 @@ misconceptions:
 - myth: "You need to measure to find angle sums"
   why: "Measurement feels like the scientific approach"
   truth: "Triangulation gives the exact answer. Measurement always has error."
-- myth: "The formula works for all shapes including concave ones"
-  why: "The pattern seems universal"
-  truth: "The formula (n-2) times 180 works for convex polygons. Concave polygons need more careful treatment."
+- myth: "The formula only works for convex polygons"
+  why: "Drawing diagonals from one vertex can fail when a polygon has a reflex angle"
+  truth: "The formula (n − 2) × 180° works for every polygon whose sides do not cross, convex or concave. In a concave polygon you may need to choose the diagonals carefully, but it still splits into n − 2 triangles."
 self_check:
 - level: Getting started
   items:
@@ -108,7 +110,7 @@ journal_prompts:
 - "What strategy did you use, and would you change it next time?"
 - "How does this investigation connect to something you already knew?"
 - "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "Investigating Angle Sums in Polygons" — a mathematics investigation designed for Grade 7 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+parent_summary: 'Your child is working on "Investigating Angle Sums in Polygons", a mathematics investigation designed for Grade 7 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
 ---
 
 ## Overview
@@ -117,33 +119,34 @@ Students investigate interior angle sums of polygons through drawing, measuring,
 
 ## The Investigation
 
-### Phase 1. Measure
+### Phase 1: Measure
 Draw and measure all interior angles for: triangle, quadrilateral, pentagon, hexagon.
 Sum the angles for each shape and record in a table.
 
-### Phase 2. Triangulate
+### Phase 2: Triangulate
 Draw diagonals from ONE vertex of each polygon. Count the triangles formed.
 - Triangle: 1 triangle = 1 × 180° = 180°
 - Quadrilateral: 2 triangles = 2 × 180° = 360°
 - Pentagon: 3 triangles = 3 × 180° = 540°
 
-### Phase 3. Generalise
+### Phase 3: Generalise
 "For an n-sided polygon, how many triangles can you make from one vertex?"
 Develop the formula: **(n − 2) × 180°**
 
-Test: what is the angle sum of a 10-gon? A 20-gon?
+Test: what is the angle sum of a 10-gon? A 20-gon? (Answers: 8 × 180° = 1440° and 18 × 180° = 3240°.)
 
-### Phase 4. Regular Polygons
+### Phase 4: Regular Polygons
 "If a polygon is regular, what is each interior angle?"
 Formula: (n − 2) × 180° ÷ n
 
-Why can't you tile a floor with regular pentagons?
+Why can't you tile a floor with regular pentagons? (Each interior angle is 540° ÷ 5 = 108°, and 108° does not divide exactly into 360°.)
 
 ## Criterion B Alignment
 
+The three strands of MYP Criterion B (Investigating patterns):
+
 | Strand | Evidence |
 |--------|----------|
-| Select a method | Choose between measurement and triangulation approaches |
-| Apply strategies | Systematic tabulation of sides → triangles → angle sum |
-| Describe patterns | Develop the (n−2) × 180° generalisation |
-| Verify | Test formula against measured values and extend to large n |
+| i. Select and apply problem-solving techniques to discover patterns | Choose between measurement and triangulation approaches; systematic tabulation of sides → triangles → angle sum |
+| ii. Describe patterns as general rules consistent with findings | Develop the (n−2) × 180° generalisation |
+| iii. Verify (and, from Year 3, justify) general rules | Test formula against measured values and extend to large n |

@@ -92,6 +92,8 @@ b) After n hours, write an expression for the percentage increase from the origi
 
 ## Task-Specific Rubric
 
+The levels follow the MYP Criterion A descriptor, which moves from simple problems in familiar situations (levels 1-2) to challenging problems in both familiar and unfamiliar situations (levels 7-8). In this task, Questions 1-3 are familiar routine problems, Questions 4-5 are more complex multi-step problems, and Question 6 is a challenging problem in an unfamiliar context.
+
 ### Levels 1-2
 The student converts between fractions, decimals, and percentages in straightforward cases. Some errors may be present. Limited or no working shown.
 
@@ -129,7 +131,7 @@ c) 15% of 480 = 72. A 15% discount would give 480 - 72 = ¥408. Mia actually pai
 ### Question 5 (3 marks)
 Row 1: 5/8 = 0.625 = 62.5% (1 mark)
 Row 2: 0.125 = 1/8 = 12.5% (1 mark)
-Row 3: 66.7% = 0.667 = 2/3 (1 mark, accept 667/1000 but award full marks for recognising 2/3)
+Row 3: 66.7% = 0.667 (or 0.6 recurring) = 2/3 (1 mark). 66.7% is a rounded value, so 2/3 is the intended answer. 667/1000 is an exact conversion of 66.7% and also earns the mark, but comment that the student should recognise 66.7% as the rounded form of 2/3.
 
 ### Question 6 (4 marks)
 a) After 2 hours: original x 2 x 2 = 4 times original. Increase = 3 times original = 300% increase, not 200%. The student is wrong because doubling happens to the new population each time, not the original. (2 marks)

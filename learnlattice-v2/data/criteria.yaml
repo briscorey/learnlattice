@@ -1,6 +1,9 @@
 # MYP Assessment Criteria: Student-Friendly Descriptors
 # Used by the Criterion Self-Assessment Explorer
-# Each criterion has 4 bands with student-friendly language + "look-fors"
+# Each criterion has 4 bands with student-friendly language + "look-fors".
+# Level 0 (does not reach any of the descriptors below) is not shown as a band.
+# Maths strands paraphrase the IB MYP Mathematics criteria (Years 1, 3 and 5);
+# the band labels are short LearnLattice summaries of each IB band, not IB wording.
 
 math:
   - criterion: "A"
@@ -9,41 +12,41 @@ math:
     icon: "🧠"
     short: "Can you use what you've learned?"
     strands:
-      - "Select and apply the right mathematical techniques"
-      - "Use correct notation and terminology"
-      - "Solve problems in familiar and unfamiliar situations"
+      - "Select appropriate mathematics when solving problems in both familiar and unfamiliar situations"
+      - "Apply the selected mathematics successfully when solving problems"
+      - "Solve problems correctly in a variety of contexts"
     bands:
       - level: "1–2"
-        label: "Limited"
-        student_friendly: "I can sometimes pick the right method, but I often make mistakes and I need help to set up the problem."
+        label: "Simple, familiar"
+        student_friendly: "I can solve simple problems that look like the ones we practised, but I often make mistakes and I need help to set up the problem."
         look_fors:
           - "Attempts to use a method but with significant errors"
           - "Some correct notation but inconsistent"
-          - "Can solve very simple, familiar problems only"
+          - "Solves simple problems in familiar situations only"
         example: "A student tries to find the area of a triangle but uses length × width instead of ½ × base × height."
       - level: "3–4"
-        label: "Adequate"
-        student_friendly: "I can usually pick the right method for familiar problems. I make some mistakes but my working mostly makes sense."
+        label: "More complex, familiar"
+        student_friendly: "I can usually pick the right method for familiar problems, including ones with more than one step. I make some mistakes but my working mostly makes sense."
         look_fors:
           - "Selects appropriate methods for routine problems"
           - "Generally correct notation with occasional errors"
-          - "Solves familiar problems with reasonable accuracy"
+          - "Solves more complex problems in familiar situations with reasonable accuracy"
         example: "A student correctly finds the area of a triangle using ½bh but makes an arithmetic error in the final step."
       - level: "5–6"
-        label: "Substantial"
-        student_friendly: "I pick the right method most of the time, even in problems I haven't seen before. My working is clear and mostly correct."
+        label: "Challenging, familiar"
+        student_friendly: "I can solve challenging problems in situations we have met in class. I pick the right method myself, and my working is clear and mostly correct."
         look_fors:
           - "Selects and applies appropriate methods competently"
           - "Correct mathematical notation and terminology"
-          - "Solves problems in both familiar and some unfamiliar situations"
+          - "Solves challenging problems in familiar situations, choosing the method without being told"
         example: "A student finds the area of a composite shape by breaking it into triangles and rectangles, with clear working and correct answer."
       - level: "7–8"
-        label: "Excellent"
-        student_friendly: "I choose the most efficient method, use precise mathematical language, and can solve problems I've never seen before."
+        label: "Challenging, unfamiliar too"
+        student_friendly: "I can solve challenging problems in both familiar and unfamiliar situations, choosing an efficient method even when the problem looks new."
         look_fors:
           - "Selects the most efficient strategy for the problem"
           - "Precise, consistent mathematical notation throughout"
-          - "Solves unfamiliar and challenging problems with sophistication"
+          - "Solves challenging problems in unfamiliar situations as well as familiar ones"
         example: "A student solves a multi-step problem involving area, percentages, and algebra: choosing to use simultaneous equations as the most efficient approach."
   
   - criterion: "B"
@@ -52,29 +55,29 @@ math:
     icon: "🔍"
     short: "Can you find and prove patterns?"
     strands:
-      - "Select and apply problem-solving techniques to discover patterns"
-      - "Describe patterns as relationships or general rules"
-      - "Verify and justify why the rules work"
+      - "Select and apply mathematical problem-solving techniques to discover complex patterns"
+      - "Describe patterns as relationships and/or general rules consistent with findings"
+      - "Verify and justify relationships and/or general rules (Year 5: prove, or verify and justify)"
     bands:
       - level: "1–2"
-        label: "Limited"
-        student_friendly: "I can draw the first few cases of a pattern, but I can't describe the rule clearly or check if it works."
+        label: "Simple, with support"
+        student_friendly: "With help from my teacher, I can draw the first few cases of a pattern, but I can't describe the rule clearly or check if it works."
         look_fors:
           - "Generates some correct examples but struggles to organise them"
           - "Attempts to describe a pattern but description is vague"
-          - "Little or no attempt at verification or justification"
+          - "States a prediction that fits the pattern, e.g. the next case"
         example: "A student draws 3 cases of a growing pattern and writes 'it goes up by 2 each time' without showing a formula."
       - level: "3–4"
-        label: "Adequate"
-        student_friendly: "I can spot patterns and describe them in words. I try to write a rule and check it for a few cases."
+        label: "Rule suggested"
+        student_friendly: "I can spot simple patterns on my own and suggest a rule that fits my results."
         look_fors:
           - "Applies a problem-solving approach to find patterns"
           - "Describes the pattern correctly in words or partially in algebra"
-          - "Verifies the rule for one or two additional cases"
+          - "Suggests a relationship or general rule that fits the cases found"
         example: "A student notices the pattern increases by 3 each time, writes 'the rule is 3n + 1', and checks it works for n=5."
       - level: "5–6"
-        label: "Substantial"
-        student_friendly: "I can find the rule, write it algebraically, and verify it works for cases I haven't tested. I start to explain why it works."
+        label: "Complex, verified"
+        student_friendly: "I can choose my own method to find more complex patterns, write the rule algebraically, and verify it works for cases I haven't tested. I start to explain why it works."
         look_fors:
           - "Systematically organises data to reveal patterns"
           - "Correctly states the general rule algebraically"
@@ -82,13 +85,13 @@ math:
           - "Begins to provide reasoning for why the rule works"
         example: "A student creates a well-organised table, finds the rule 3n+1, verifies for n=10 and n=100, and sketches a diagram showing why each new case adds 3."
       - level: "7–8"
-        label: "Excellent"
-        student_friendly: "I can prove why the pattern works using algebra or geometry, not just that it works, but WHY it works for every case."
+        label: "Verified and justified"
+        student_friendly: "I can justify, or prove, why the pattern works using algebra or geometry, not just that it works, but WHY it works for every case."
         look_fors:
           - "Uses sophisticated techniques (e.g., algebraic proof, geometric reasoning)"
           - "Provides a complete justification, not just verification"
           - "Explores extensions or generalisations beyond the original problem"
-          - "Communication is clear, logical, and convincing"
+          - "The rule is consistent with correct findings for every case tested"
         example: "A student proves the rule algebraically by showing that the difference between consecutive terms is always 3, connects this to the geometric structure, and extends the investigation to 3D."
   
   - criterion: "C"
@@ -97,9 +100,11 @@ math:
     icon: "💬"
     short: "Can you show your thinking clearly?"
     strands:
-      - "Use appropriate mathematical language, notation, and diagrams"
-      - "Organise information using logical structure"
-      - "Move between different forms of mathematical representation"
+      - "Use appropriate mathematical language (notation, symbols and terminology) in both oral and written explanations"
+      - "Use appropriate forms of mathematical representation to present information"
+      - "Move between different forms of mathematical representation (Years 3 and 5)"
+      - "Communicate complete and coherent mathematical lines of reasoning"
+      - "Organise information using a logical structure"
     bands:
       - level: "1–2"
         label: "Limited"
@@ -110,7 +115,7 @@ math:
           - "Diagrams are absent or unclear"
         example: "A student writes the answer without showing working. When working is shown, steps are out of order."
       - level: "3–4"
-        label: "Adequate"
+        label: "Some, adequate"
         student_friendly: "My working can be followed most of the time. I use some correct maths notation and include some diagrams."
         look_fors:
           - "Working can be followed but has gaps"
@@ -118,7 +123,7 @@ math:
           - "Includes diagrams or graphs but they may lack labels"
         example: "A student shows working with correct notation but skips steps, and their graph has unlabelled axes."
       - level: "5–6"
-        label: "Substantial"
+        label: "Usually, clear"
         student_friendly: "My working is clear and well-organised. I use correct notation, label my diagrams, and move between tables, graphs, and algebra."
         look_fors:
           - "Clear, logical structure throughout"
@@ -127,7 +132,7 @@ math:
           - "Effectively moves between representations (table → graph → formula)"
         example: "A student presents a statistical investigation with a clear introduction, well-labelled charts, correct calculations, and a reasoned conclusion."
       - level: "7–8"
-        label: "Excellent"
+        label: "Consistently, coherent"
         student_friendly: "My work is so clear that anyone could follow it. I use precise language, beautiful diagrams, and I connect everything together logically."
         look_fors:
           - "Exceptional clarity and organisation"
@@ -142,13 +147,14 @@ math:
     icon: "🌍"
     short: "Can you use maths to solve real problems?"
     strands:
-      - "Identify the mathematics in a real-life situation"
-      - "Select appropriate mathematical strategies"
-      - "Explain the degree of accuracy of a solution"
-      - "Justify whether the solution makes sense in context"
+      - "Identify relevant elements of authentic real-life situations"
+      - "Select appropriate mathematical strategies when solving authentic real-life situations"
+      - "Apply the selected mathematical strategies successfully to reach a solution"
+      - "Justify the degree of accuracy of a solution (Years 1 and 3: explain)"
+      - "Justify whether a solution makes sense in the context of the authentic real-life situation (Year 1: describe; Year 3: explain)"
     bands:
       - level: "1–2"
-        label: "Limited"
+        label: "Limited success"
         student_friendly: "I can see that maths is involved in the problem, but I struggle to set it up or explain whether my answer makes sense."
         look_fors:
           - "Identifies some relevant mathematics"
@@ -156,15 +162,15 @@ math:
           - "Little reflection on whether the answer is reasonable"
         example: "A student recognises that a budgeting problem needs addition and subtraction but doesn't account for tax or reach a sensible conclusion."
       - level: "3–4"
-        label: "Adequate"
+        label: "A solution reached"
         student_friendly: "I can set up a real-world problem mathematically and get a reasonable answer. I sometimes remember to check if my answer makes sense."
         look_fors:
           - "Identifies relevant mathematical content"
           - "Applies an appropriate strategy with some success"
-          - "Makes some attempt to reflect on the solution"
+          - "Describes whether the solution makes sense in the context"
         example: "A student calculates the cost of a school trip correctly but doesn't discuss rounding or the assumption that all students will attend."
       - level: "5–6"
-        label: "Substantial"
+        label: "Valid, accuracy described"
         student_friendly: "I select good strategies for real-world problems, get accurate answers, and I discuss how accurate my solution really is."
         look_fors:
           - "Correctly models the real-life situation mathematically"
@@ -173,13 +179,13 @@ math:
           - "Solution is contextually reasonable"
         example: "A student models population growth using a formula, calculates predictions, discusses why the model won't work forever, and considers what factors the model ignores."
       - level: "7–8"
-        label: "Excellent"
+        label: "Correct, accuracy justified"
         student_friendly: "I build a mathematical model that works, explain what it can and can't predict, justify my assumptions, and discuss how to improve it."
         look_fors:
           - "Creates a sophisticated mathematical model"
           - "Justifies assumptions and discusses limitations"
           - "Explains the degree of accuracy with evidence"
-          - "Proposes improvements or extensions to the model"
+          - "Justifies whether the solution makes sense in the real-life context"
         example: "A student creates a compound interest model for a savings plan, compares it to linear growth, discusses inflation as a limitation, and suggests how to modify the model to account for it."
 
 science:

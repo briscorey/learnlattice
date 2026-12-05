@@ -19,6 +19,8 @@ tags:
   - "Patterns"
   - "Second Differences"
 key-concepts:
+  - "Relationships"
+related_concepts:
   - "Patterns"
 global-contexts:
   - "Scientific and Technical Innovation"
@@ -35,7 +37,7 @@ teacher_moves:
     description: "30 seconds silent thinking, then pair discussion, then whole-class share. This ensures every student engages with the central question, not just the confident ones."
   - title: "Vertical non-permanent surfaces"
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
-timeline: '0-5 min: Present the hook — let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation — students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion — compare approaches. | 40-48 min: Exit ticket and reflection.'
+timeline: '0-5 min: Present the hook, let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation, students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion, compare approaches. | 40-48 min: Exit ticket and reflection.'
 warmup: "Put a related but simpler version of the problem on the board. Give students 2 minutes to discuss in pairs: What do you notice? What do you wonder?"
 misconceptions:
 - myth: "Checking a few cases proves a formula"
@@ -90,14 +92,14 @@ exit_ticket:
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 quick_check:
 - type: recall
-  q: "What is the key formula or rule you discovered?"
-  a: "Students should state the generalisation from the investigation"
+  q: "How can you tell that a sequence is quadratic?"
+  a: "Its second differences are constant (for example 1, 4, 9, 16 has first differences 3, 5, 7 and second differences 2, 2). Square numbers are n², rectangular numbers n(n + 1) and triangular numbers n(n + 1)/2."
 - type: apply
-  q: "Use your formula to solve a new case you did not investigate."
-  a: "Students should apply the formula correctly to a new example"
+  q: "Use your rules for cases you did not build: the 10th triangular number, and the handshakes for 10 people."
+  a: "10 × 11 / 2 = 55, and 10 × 9 / 2 = 45 handshakes."
 - type: extend
-  q: "What would happen if you changed one condition? Predict and explain."
-  a: "Students should reason about how changing a variable affects the outcome"
+  q: "What if each square grew by 2 units of side length instead of 1? Predict and explain."
+  a: "The totals 4, 16, 36, 64... are (2n)² = 4n². Still quadratic: the first differences are 12, 20, 28 and the second difference is a constant 8."
 differentiated:
   approaching: "Work through the guided version with scaffolded tables and sentence starters. Focus on describing the pattern you see."
   meeting: "Complete the investigation independently. Find the pattern, write a general formula, and verify it with new cases."
@@ -107,7 +109,7 @@ journal_prompts:
 - "What strategy did you use, and would you change it next time?"
 - "How does this investigation connect to something you already knew?"
 - "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "Investigating Quadratic Patterns" — a mathematics investigation designed for Grade 8 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+parent_summary: 'Your child is working on "Investigating Quadratic Patterns", a mathematics investigation designed for Grade 8 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
 ---
 
 ## Overview
@@ -120,13 +122,13 @@ Students discover that not all growth patterns are linear. Through systematic in
 Build a sequence of growing squares: 1×1, 2×2, 3×3, 4×4...
 Record the total number of unit squares: 1, 4, 9, 16, 25...
 
-### Phase 1. First Differences Don't Work
+### Phase 1: First Differences Don't Work
 - Calculate first differences: 3, 5, 7, 9...
-- "The first differences aren't constant — so this isn't linear!"
+- "The first differences aren't constant, so this isn't linear!"
 - Calculate second differences: 2, 2, 2...
 - "The second differences ARE constant. What does that mean?"
 
-### Phase 2. More Quadratic Patterns
+### Phase 2: More Quadratic Patterns
 Investigate at least two more:
 - Triangular numbers: 1, 3, 6, 10, 15...
 - Handshake problem: n people, how many handshakes?
@@ -134,24 +136,26 @@ Investigate at least two more:
 
 For each: find first differences, second differences, and attempt a general rule.
 
-### Phase 3. Connecting to n²
+### Phase 3: Connecting to n²
 - Square numbers → n²
 - Rectangular numbers → n(n+1) = n² + n
 - Triangular numbers → n(n+1)/2
+- Handshakes for n people → n(n−1)/2 (0, 1, 3, 6, 10, ...: the triangular numbers shifted along by one)
 - "Every quadratic pattern has a constant second difference"
 
 ## Criterion B Alignment
 
+The three strands of MYP Criterion B (Investigating patterns):
+
 | Strand | Evidence |
 |--------|----------|
-| Select a method | Use of systematic tabulation and difference methods |
-| Apply strategies | Calculate first and second differences across multiple sequences |
-| Describe patterns | Identify quadratic nature from constant second differences |
-| Verify and justify | Connect visual patterns to algebraic expressions |
+| i. Select and apply problem-solving techniques to discover patterns | Use of systematic tabulation and difference methods; calculate first and second differences across multiple sequences |
+| ii. Describe patterns as general rules consistent with findings | Identify quadratic nature from constant second differences |
+| iii. Verify (and, from Year 3, justify) general rules | Connect visual patterns to algebraic expressions |
 
 ## EAL Scaffolds
 - **Sentence frame**: "The first differences are ___, so this is not linear. The second differences are ___, which means..."
 - **Visual**: Side-by-side comparison tables with colour-coded difference rows
 
 ## Teacher Notes
-The key insight is that **constant second differences = quadratic**. Students do NOT need to derive the quadratic formula. The goal is recognition and description, not symbolic manipulation.
+The key insight is that **constant second differences = quadratic**. Students do NOT need a general method for finding the nth term of any quadratic sequence. The goal is recognition and description, not symbolic manipulation.

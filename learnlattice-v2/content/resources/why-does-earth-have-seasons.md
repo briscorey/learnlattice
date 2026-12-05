@@ -186,8 +186,8 @@ Now: **"If it is not distance, what is it?"**
   <p>"Earth is closer to the Sun in summer" — this is the misconception. "The Sun moves" — students should understand that the Sun appears to change position because Earth is tilted, not because the Sun actually moves. "It is obvious" — this misconception persists in university students. It is not obvious at all.</p>
 </div>
 
-    </div>
-  </div>
+</div>
+</div>
 </div>
 
 

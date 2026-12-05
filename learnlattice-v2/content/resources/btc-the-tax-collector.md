@@ -94,7 +94,7 @@ lastmod: 2026-12-04
 - You claim a number — it goes on YOUR pile.
 - The Tax Collector automatically takes ALL remaining unclaimed factors of your number.
 - If a number has no unclaimed factors, you CANNOT claim it.
-- The game ends when you cannot claim any more numbers.
+- The game ends when you cannot claim any more numbers. Any numbers left over go to the Tax Collector.
 - Whoever has the highest total wins.
 
 > **Example:** You claim 18. The Tax Collector takes 1, 2, 3, 6, 9 (the factors of 18 that are still available). You got 18, but the Tax Collector got 1+2+3+6+9 = 21. Bad move!
@@ -122,10 +122,10 @@ Play three rounds at your whiteboard. Track your results:
 
 The investigation leads to several key discoveries:
 
-1. **Large primes are your best early moves**. they only give the tax collector 1 as a factor
-2. **Numbers with many small factors are traps**. claiming 12 gives away 1, 2, 3, 4, 6
-3. **Order matters enormously**. the optimal strategy requires thinking several moves ahead
-4. **The optimal score for 1-20 is 130 out of 210** (can you find a strategy that achieves this?)
+1. **The largest prime is your best first move**: it only gives the Tax Collector 1. Once 1 has gone, no other prime can ever be claimed
+2. **Numbers with many small factors are traps** early on: claiming 12 first gives away 1, 2, 3, 4, 6
+3. **Order matters enormously**: the optimal strategy requires thinking several moves ahead
+4. **The optimal score for 1-20 is 124 out of 210** (can you find a strategy that achieves this?)
 
 ---
 
@@ -135,6 +135,8 @@ The investigation leads to several key discoveries:
 
 **MYP Criterion B Connection:** Students investigate patterns in which numbers are "safe" to claim, discover the role of prime numbers, and develop optimal strategies that can be justified mathematically.
 
-**Global Context. Fairness and Development:** The Tax Collector game is a metaphor for tax systems. Discussion extension: Is the Tax Collector "fair"? What if different numbers had different tax rates?
+**Global Context (Fairness and Development):** The Tax Collector game is a metaphor for tax systems. Discussion extension: Is the Tax Collector "fair"? What if different numbers had different tax rates?
+
+**One optimal game (teacher only):** Claim 19, 15, 10, 20, 16, 14, 12, 18 in that order. The Tax Collector takes 1, then 3 and 5, then 2, 4, 8, 7, 6 and 9, and finally the leftover 11, 13 and 17. Your total is 124 and the Tax Collector's is 86. A computer search of every possible game confirms that 124 is the maximum.
 
 **EAL Scaffold:** The game is highly visual and can be played with number cards. Rules are procedural and can be demonstrated rather than explained verbally.

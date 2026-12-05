@@ -167,13 +167,13 @@ An object floats if its density is **less** than the fluid it's in. It sinks if 
 
 ## Tiered Tasks
 
-### Part A. Criterion C (Levels 1-4)
+### Part A: Criterion C (Levels 1-4)
 
 1. Measure the mass and volume of 5 different objects (use a balance and water displacement).
 2. Calculate the density of each: \\(\rho = \frac{m}{V}\\).
 3. Predict whether each will float or sink in water (density of water = 1.0 g/cm³). Test your predictions.
 
-### Part B. Criterion B (Levels 3-6)
+### Part B: Criterion B (Levels 3-6)
 
 Create 5 different salt solutions with increasing concentration (e.g., 0g, 10g, 20g, 30g, 40g of salt per 200mL of water).
 1. Test whether a grape (or small potato) floats or sinks in each solution
@@ -181,7 +181,7 @@ Create 5 different salt solutions with increasing concentration (e.g., 0g, 10g, 
 3. Describe the pattern between salt concentration and floating/sinking
 4. State a general rule about how dissolved salt affects the density of water
 
-### Part C. Criterion B (Levels 5-8)
+### Part C: Criterion B (Levels 5-8)
 
 The Dead Sea has a salt concentration of approximately 34%. Regular seawater is about 3.5%.
 1. Using your experimental data, predict the density of Dead Sea water

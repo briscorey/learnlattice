@@ -38,15 +38,12 @@ teacher_moves:
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
 timeline: '0-5 min: Present the hook — let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation — students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion — compare approaches. | 40-48 min: Exit ticket and reflection.'
 misconceptions:
-- myth: "All acids are dangerous"
-  why: "Students associate acids with burning and corrosion"
-  truth: "Citric acid in lemons and acetic acid in vinegar are weak acids we consume daily. Concentration and strength both matter."
-- myth: "Neutralisation always produces water"
-  why: "The simplified equation acid plus base equals salt plus water is taught first"
-  truth: "Neutralisation always produces a salt, but the resulting solution is not always neutral pH. It depends on the strength of the acid and base."
-- myth: "pH 7 is always neutral"
-  why: "The pH scale is taught with 7 in the middle"
-  truth: "pH 7 is neutral for water at 25 degrees Celsius. At different temperatures, neutral pH changes slightly."
+- myth: "You can measure half a jug by eye"
+  why: "Estimating feels good enough in everyday life"
+  truth: "The puzzle only allows exact amounts. Every amount you measure comes from filling, emptying or pouring until one jug is full or empty."
+- myth: "If both jugs are odd sizes, you can only measure odd amounts"
+  why: "Students generalise from the jug sizes themselves"
+  truth: "With 5 L and 3 L jugs you can measure 2 L and 4 L. Because 5 and 3 share no common factor, every whole number of litres up to 5 can be made in one jug."
 self_check:
 - level: Getting started
   items:
@@ -85,19 +82,19 @@ listen_for:
 - level: "7-8"
   phrase: "States a general rule using algebra and can explain WHY it works, not just that it works"
 exit_ticket:
-- "What is the key pattern or formula you discovered today?"
-- "Give one example that shows your formula works and explain why."
+- "Write the steps to measure exactly 1 litre with a 5-litre and a 3-litre jug."
+- "Could you measure exactly 1 litre with a 6-litre and a 4-litre jug? Explain why or why not."
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 quick_check:
 - type: recall
-  q: "What is the key formula or rule you discovered?"
-  a: "Students should state the generalisation from the investigation"
+  q: "What three moves are allowed in the water jug problem?"
+  a: "Fill a jug completely, empty a jug completely, or pour from one jug into the other until one is empty or the other is full"
 - type: apply
-  q: "Use your formula to solve a new case you did not investigate."
-  a: "Students should apply the formula correctly to a new example"
+  q: "Measure exactly 1 litre with a 5-litre and a 3-litre jug."
+  a: "Fill the 3 L jug, pour into the 5 L jug, fill the 3 L jug again, pour until the 5 L jug is full: 1 L is left in the 3 L jug (4 steps)"
 - type: extend
-  q: "What would happen if you changed one condition? Predict and explain."
-  a: "Students should reason about how changing a variable affects the outcome"
+  q: "Which amounts can you measure with a 6-litre and a 4-litre jug?"
+  a: "Only even amounts (2, 4, 6 litres), because 6 and 4 share the factor 2 and every fill, empty or pour moves a multiple of 2 litres"
 differentiated:
   approaching: "Work through the guided version with scaffolded tables and sentence starters. Focus on describing the pattern you see."
   meeting: "Complete the investigation independently. Find the pattern, write a general formula, and verify it with new cases."
@@ -149,6 +146,8 @@ You need to measure **exactly 4 litres** of water. You can only fill, empty, or 
 **BTC Practices Used:** Thinking task with accessible entry, random groups, vertical non-permanent surfaces, oral delivery (do not write the problem down — tell it as a story).
 
 **MYP Criterion C Connection:** The step-by-step tracking table requires precise communication. Students must describe each action unambiguously.
+
+**Answers:** 6 steps is the shortest route to 4 litres (the other route, starting by filling the 3 L jug, takes 8). With 5 L and 3 L jugs you can measure every whole number of litres from 1 to 8 if you count the water in both jugs together (for example, 6 = 5 + 1 and 7 = 4 + 3). With 7 L and 4 L jugs, every whole number from 1 to 11 is possible, because 7 and 4 are coprime. In general, the amounts you can make are exactly the multiples of the highest common factor of the two jug sizes.
 
 **Key Pedagogical Move:** After students solve the 4-litre problem, ask: "Can you measure exactly 1 litre?" This extends the investigation and connects to the mathematical theory of greatest common divisors.
 

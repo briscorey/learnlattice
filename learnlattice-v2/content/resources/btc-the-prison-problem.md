@@ -1,7 +1,7 @@
 ---
 title: "The Circular Prison Problem"
 date: 2025-09-03
-description: "Prisoners standing in a circle eliminate every second person. Where should you stand to survive? A thinking task connecting patterns, modular arithmetic, and powers of 2. known as the Josephus problem."
+description: "Prisoners standing in a circle eliminate every second person. Where should you stand to survive? A thinking task connecting patterns, modular arithmetic, and powers of 2, known as the Josephus problem."
 subjects:
   - "Mathematics"
 math_topic: "Number Sense"
@@ -20,7 +20,10 @@ tags:
   - "Sequences"
   - "Thinking Task"
 key-concepts:
+  - "Logic"
+related_concepts:
   - "Patterns"
+  - "System"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Mathematical patterns emerge in unexpected contexts when we investigate systematically and look for underlying structure."
@@ -140,7 +143,7 @@ For 41 prisoners: 32 ≤ 41, so 2ᵏ = 32, L = 41 − 32 = 9. Survivor = 2(9) + 
 
 After the first round of eliminations, the problem reduces to a smaller circle starting from a different position. The power-of-2 structure appears because each complete elimination round halves the group.
 
-> This is the **Josephus Problem**. studied for over 2000 years and connected to binary number representations.
+> This is the **Josephus Problem**, studied for over 2000 years and connected to binary number representations.
 
 ---
 

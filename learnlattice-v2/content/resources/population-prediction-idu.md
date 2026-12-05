@@ -1,8 +1,8 @@
 ---
 title: Population Prediction
 date: 2025-09-09
-description: A single bacterium divides every 20 minutes. After 24 hours, the colony would weigh more than the Earth. But it doesn't. Why not? This investigation connects exponential growth to ecological
-  limits — and asks whether human population growth faces the same constraints.
+description: A single bacterium divides every 20 minutes. Within two days, the colony would weigh more than the Earth. But it doesn't. Why not? This investigation connects exponential growth to ecological
+  limits, and asks whether human population growth faces the same constraints.
 subjects:
 - Mathematics
 - Science
@@ -25,7 +25,7 @@ tags:
 - Criterion D
 key_concept: Systems
 global_context: Globalization and Sustainability
-statement_of_inquiry: Exponential patterns in natural systems eventually encounter limits — and understanding those limits requires both mathematical models and ecological thinking.
+statement_of_inquiry: Exponential patterns in natural systems eventually encounter limits, and understanding those limits requires both mathematical models and ecological thinking.
 formula: N = N₀ × 2^(t/d) where d = doubling time
 download_url: ''
 download_label: Investigation Pack PDF
@@ -38,8 +38,8 @@ teacher_moves:
   description: After the maths, ask why the world is not buried in bacteria. This is where ecology enters. Limiting factors and carrying capacity explain why the pure maths breaks down.
 difficulty: exceeding
 duration: 3–4 lessons
-hook: What makes population prediction worth investigating?
-warmup: 'Show students a simple example related to population prediction. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
+hook: One bacterium divides every 20 minutes. How many are there after 24 hours, and why isn't the world buried in bacteria?
+warmup: 'Show the sequence 1, 2, 4, 8, 16 and a photo of a petri dish of bacteria. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
 timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
   approaches and findings.'
 self_check:
@@ -80,14 +80,14 @@ misconceptions:
   truth: Mathematics values different approaches. The reasoning matters more than the method.
 listen_for:
 - level: 3-4
-  phrase: Describes observations about population prediction without explanation
+  phrase: "Describes the J-shaped curve but cannot explain why real populations level off"
 - level: 5-6
   phrase: Explains patterns using evidence from the investigation
 - level: 7-8
   phrase: Evaluates the method, identifies limitations, and connects to broader concepts
 quick_check:
-- q: What is the key question this investigation explores?
-  a: Students should reference the central question of Population Prediction
+- q: "Why can't a population keep doubling for ever?"
+  a: "Limiting factors (food, space, waste, predators, disease) slow growth as the population nears the carrying capacity, so real growth follows an S-shaped (logistic) curve rather than the J-shaped exponential one."
   type: recall
 - q: What evidence supports your conclusion?
   a: Students should cite specific data or observations from their investigation
@@ -109,7 +109,7 @@ differentiated:
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
 seo_title: "Population Prediction | MYP Ecology Crit B & Crit D"
-seo_description: "A single bacterium divides every 20 minutes. After 24 hours, the colony would weigh more than the Earth. But it doesn't. Why not?"
+seo_description: "A single bacterium divides every 20 minutes. Within two days, the colony would weigh more than the Earth. But it doesn't. Why not?"
 ---
 
 
@@ -122,9 +122,9 @@ Write on the board:
 
 Let students estimate. Most will guess thousands, maybe millions.
 
-The answer: \\(2^{72} \approx 4.7 \times 10^{21}\\) bacteria. If each weighs about \\(10^{-12}\\) grams, the total mass would be approximately 4,700 kg. after just ONE DAY from a single cell.
+The answer: \\(2^{72} \approx 4.7 \times 10^{21}\\) bacteria. If each weighs about \\(10^{-12}\\) grams, the total mass would be approximately 4.7 × 10⁹ grams: about 4,700 tonnes, after just ONE DAY from a single cell.
 
-After 48 hours, the colony would outweigh the Earth.
+After 48 hours (144 doublings), the colony would outweigh the Earth thousands of times over.
 
 Ask: **"So why isn't the world buried in bacteria?"**
 
@@ -139,7 +139,7 @@ Exponential growth follows the pattern \\(N = N_0 \times 2^{t/d}\\), where:
 - \\(t\\) = time elapsed
 - \\(d\\) = doubling time
 
-This produces a J-shaped curve — slow at first, then explosively fast.
+This produces a J-shaped curve: slow at first, then explosively fast.
 
 ### The Ecology
 
@@ -150,19 +150,19 @@ In reality, no population grows exponentially forever. **Limiting factors** cons
 - Disease spreads
 - Space is exhausted
 
-The result is a **logistic growth curve** (S-shaped) — exponential at first, then slowing as the population approaches the **carrying capacity** of the environment.
+The result is a **logistic growth curve** (S-shaped): exponential at first, then slowing as the population approaches the **carrying capacity** of the environment.
 
 ---
 
 ## Tiered Tasks
 
-### Part A. Criterion B (Levels 1-4)
+### Part A: Criterion B (Levels 1-4)
 
 1. Starting with 1 bacterium that divides every 20 minutes, calculate the population at 20-minute intervals for 4 hours. Record in a table.
 2. Plot your data on a graph. Describe the shape of the curve.
 3. Use the formula \\(N = 2^{t/d}\\) to calculate the population after 8 hours (where \\(t = 480\\) min and \\(d = 20\\) min).
 
-### Part B. Criterion B (Levels 3-6)
+### Part B: Criterion B (Levels 3-6)
 
 The world's human population has grown as follows:
 
@@ -181,9 +181,9 @@ The world's human population has grown as follows:
 2. Is the doubling time constant, increasing, or decreasing?
 3. Describe the pattern and explain what it means for future population growth
 
-### Part C. Criterion D (Levels 5-8)
+### Part C: Criterion D (Levels 5-8)
 
-Some scientists predict the human population will reach a maximum of approximately 10-11 billion around 2100, then stabilise or decline.
+United Nations projections suggest the human population will peak at about 10 billion in the 2080s, then stabilise or slowly decline.
 
 1. Explain why this prediction implies a logistic (S-shaped) curve rather than continued exponential growth
 2. Identify at least three limiting factors that could constrain human population growth
@@ -193,8 +193,10 @@ Some scientists predict the human population will reach a maximum of approximate
 
 ## Teaching Notes
 
+**Answers:** Part A: after 4 hours (12 doublings) there are 2¹² = 4,096 bacteria; after 8 hours, \\(N = 2^{480/20} = 2^{24}\\) = 16,777,216. Part B: the population doubled from 1 to 2 billion in about 130 years (1800 to 1930), from 2 to 4 billion in about 45 years (1930 to 1975), and from 4 to 8 billion in about 47 years (1975 to 2022). The doubling time shrank and is now growing again: growth is slowing.
+
 This is a powerful **interdisciplinary unit** connecting MYP Mathematics (exponential functions, sequences, graphing) with MYP Science (ecology, carrying capacity, limiting factors).
 
-The hook works because the numbers are genuinely absurd — students do not believe the bacterial calculation until they work through it themselves. This is the power of exponential growth: it defies intuition.
+The hook works because the numbers are genuinely absurd: students do not believe the bacterial calculation until they work through it themselves. This is the power of exponential growth: it defies intuition.
 
 **BTC alignment:** This works exceptionally well with random groups at whiteboards. Give each group a different starting organism (bacteria, rabbits, algae) with different doubling times. They all discover the same J-curve pattern independently.

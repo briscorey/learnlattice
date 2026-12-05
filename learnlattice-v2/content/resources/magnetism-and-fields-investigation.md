@@ -2,7 +2,7 @@
 title: "The Invisible Force Field"
 date: 2026-03-17
 description: "You can't see a magnetic field. But scatter iron filings on a sheet of paper above a magnet and suddenly the invisible becomes visible. This investigation maps magnetic fields to build the concept of fields as a way of describing action at a distance."
-hook: "You can"
+hook: "You can't see a magnetic field. But scatter iron filings on a sheet of paper above a magnet and suddenly the invisible becomes visible."
 subjects:
   - "Physics"
   - "Science"
@@ -132,13 +132,13 @@ The concept of a "field" is one of the most powerful ideas in physics. It explai
 
 ## Tiered Tasks
 
-### Part A. Criterion A (Levels 1-4)
+### Part A: Criterion A (Levels 1-4)
 
 1. Sketch the iron filing pattern you observed. Label the North and South poles.
 2. Use a compass to trace the field lines around a bar magnet. Draw at least 6 field lines.
 3. Where is the magnetic field strongest? How can you tell from the field line pattern?
 
-### Part B. Criterion B (Levels 3-6)
+### Part B: Criterion B (Levels 3-6)
 
 Map the magnetic field of three different arrangements:
 1. A single bar magnet
@@ -147,7 +147,7 @@ Map the magnetic field of three different arrangements:
 
 Sketch each field pattern. Describe how the patterns differ. State a general rule about how the arrangement of poles affects the shape of the field.
 
-### Part C. Criterion B (Levels 5-8)
+### Part C: Criterion B (Levels 5-8)
 
 An electromagnet is a magnet created by running electric current through a coil of wire.
 1. Research: how does increasing the current affect the strength of the magnetic field?

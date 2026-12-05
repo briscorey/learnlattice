@@ -19,7 +19,7 @@ tags:
 
 For a long time my Criterion A tests were basically homework, but quieter. Twenty questions that looked like the twenty we'd practised. Students who'd done the practice did well. Nobody reached 7–8 unless I was generous.
 
-The descriptors explain why. The top bands are about solving problems in *unfamiliar* situations, choosing the method yourself. If every question tells you which method to use, there's nothing to choose.
+The descriptors explain why. The bands climb from simple to more complex to challenging problems, but only the top band, 7–8, adds *unfamiliar* situations, where students choose the method themselves. If every question tells you which method to use, there's nothing to choose.
 
 ## Familiar vs unfamiliar
 
@@ -46,7 +46,7 @@ Red to add = 2.5 − 1.5 = **1 L**. || Answer the question that was asked: how m
 
 Three moves that turn a practice question into an unfamiliar one:
 
-1. **Give the answer, ask for the start.** Instead of "share $60 in 2 : 3", try "Ana got $24 when money was shared 2 : 3. How much was shared?"
+1. **Give the answer, ask for the start.** Instead of "share \$60 in 2 : 3", try "Ana got \$24 when money was shared 2 : 3. How much was shared?"
 2. **Put it in a new context.** Ratio in recipes is familiar. Ratio in a map scale, a paint mix or a sports team's wins and losses might not be.
 3. **Combine two ideas.** Ratio and percentages. Integers and coordinates. Area and fractions.
 

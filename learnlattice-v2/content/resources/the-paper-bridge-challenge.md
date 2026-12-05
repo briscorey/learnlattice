@@ -117,10 +117,10 @@ But engineers build bridges from paper, cardboard, and bamboo that hold thousand
 - **Load:** Add weights (coins, washers, or marbles) until it collapses
 - **No adhesives.** Only folding, rolling, and interlocking
 
-### Round 1. Individual (10 minutes)
+### Round 1: Individual (10 minutes)
 Each student builds their own bridge. Test it. Record the maximum load.
 
-### Round 2. Engineering teams (15 minutes)
+### Round 2: Engineering teams (15 minutes)
 Groups of 3. One new sheet. You have seen what works and what fails. Combine ideas. Build the strongest bridge you can.
 
 ### The Weigh-In

@@ -24,6 +24,10 @@ tags:
 - Criterion D
 key_concept: Relationships
 global_context: Identities and Relationships
+key-concepts:
+  - "Relationships"
+global-contexts:
+  - "Identities and Relationships"
 statement_of_inquiry: Statistical relationships between variables can reveal patterns in populations while telling us very little about individuals.
 formula: Correlation ≠ Causation
 download_url: ''
@@ -70,14 +74,14 @@ misconceptions:
   truth: Mathematics values different approaches. The reasoning matters more than the method.
 listen_for:
 - level: 3-4
-  phrase: Describes observations about does height predict shoe size? without explanation
+  phrase: Says taller people have bigger feet without describing the direction or strength of the trend
 - level: 5-6
   phrase: Explains patterns using evidence from the investigation
 - level: 7-8
   phrase: Evaluates the method, identifies limitations, and connects to broader concepts
 quick_check:
-- q: What is the key question this investigation explores?
-  a: Students should reference the central question of Does Height Predict Shoe Size?
+- q: Describe the correlation between height and foot length in your class data.
+  a: "Students should give the direction (positive), the strength (for example moderate or strong) and the form (roughly linear), using the scatter plot as evidence"
   type: recall
 - q: What evidence supports your conclusion?
   a: Students should cite specific data or observations from their investigation
@@ -90,7 +94,7 @@ exit_ticket:
 - What question do you still have about this topic?
 - Rate your confidence from 1-5 on the key concept.
 journal_prompts:
-- Explain does height predict shoe size? to someone who hasn't studied it. What would you say?
+- Explain why a strong correlation between height and foot length still cannot tell you one particular person's shoe size.
 - What was the hardest part of today's investigation? How did you work through it?
 - How does this topic connect to something you already knew?
 - If you could investigate one more question about this topic, what would it be?
@@ -166,23 +170,23 @@ Two variables can be correlated because:
 3. A third variable Z causes both (confounding variable)
 4. Pure coincidence (especially with small samples)
 
-Classic example: ice cream sales and drowning deaths are positively correlated. not because ice cream causes drowning, but because both increase in hot weather (confounding variable: temperature).
+Classic example: ice cream sales and drowning deaths are positively correlated, but not because ice cream causes drowning, but because both increase in hot weather (confounding variable: temperature).
 
 ---
 
 ## Investigation Tasks
 
-### Part A. Data Collection
+### Part A: Data Collection
 
 Collect the following data from your class. Each student provides:
-- Height (cm). measure with a tape measure
-- Foot length (cm). trace foot on paper and measure
-- Arm span (cm). fingertip to fingertip with arms outstretched
-- Hand span (cm). pinky to thumb of dominant hand
+- Height (cm): measure with a tape measure
+- Foot length (cm): trace foot on paper and measure
+- Arm span (cm): fingertip to fingertip with arms outstretched
+- Hand span (cm): pinky to thumb of dominant hand
 
-Record in a class data table. Note: record gender/biological sex as a categorical variable if students are comfortable. it becomes relevant in Part C.
+Record in a class data table. Note: record gender/biological sex as a categorical variable if students are comfortable, as it becomes relevant in Part C.
 
-### Part B. Creating and Describing Scatter Plots
+### Part B: Creating and Describing Scatter Plots
 
 Create a scatter plot for each of these pairs. For each plot:
 1. Describe the direction, strength, and form
@@ -198,7 +202,7 @@ Pairs to plot:
 
 **Prediction question:** Which pair do you expect to show the strongest correlation? Record your prediction before plotting.
 
-### Part C. Lines of Best Fit and Prediction
+### Part C: Lines of Best Fit and Prediction
 
 For the scatter plot with the strongest correlation:
 
@@ -211,7 +215,7 @@ For the scatter plot with the strongest correlation:
 
 **Separate the data by gender/biological sex.** Plot the two groups in different colours on the same axes. Does this change what you see?
 
-### Part D. Correlation, Causation, and Critique (Criterion D)
+### Part D: Correlation, Causation, and Critique (Criterion D)
 
 A newspaper headline reads: *"Children with bigger feet are better at reading. Schools should prioritise foot development."*
 
@@ -230,7 +234,7 @@ The data behind this headline: a study of 300 primary school children found a po
 |--------|----------------|
 | "A strong correlation proves causation" | Correlation only shows the variables move together. It cannot identify direction of causation or rule out confounding variables. |
 | "r = 0 means there's no relationship" | r = 0 means there's no *linear* relationship. A perfect U-shaped curve would give r ≈ 0 while showing a clear relationship. |
-| "The line of best fit passes through most of the points" | The line of best fit minimises squared distances. it typically passes through *no* data points exactly, but is as close as possible to all of them. |
+| "The line of best fit passes through most of the points" | The line of best fit minimises squared distances, so it may pass through few or even *no* data points exactly, but is as close as possible to all of them. |
 | "If there's a pattern for the group, I can predict for an individual" | Population trends don't determine individual outcomes. Even with r = 0.9, a specific individual's value can be far from the predicted value. |
 | "Outliers should always be removed" | Outliers may represent real variation, measurement error, or the most interesting data points. They should be investigated, not automatically deleted. |
 
@@ -240,7 +244,7 @@ The data behind this headline: a study of 300 primary school children found a po
 
 **On using class data:** This is the single most effective feature of this investigation. Students care about their own data in a way they never care about fictional data sets. When a student's height appears on the scatter plot and their foot measurement matches the trend, it is viscerally convincing. When it doesn't, it's a conversation about individual variation vs population trend.
 
-**On the newspaper headline task:** The foot-size/reading example is deliberately absurd on the surface. The confounding variable (age. older children have bigger feet AND read better) is quickly identified. This makes the logic of confounding vivid before applying it to less obvious real-world cases (e.g., research on coffee and health outcomes, where the confounding variable is often lifestyle).
+**On the newspaper headline task:** The foot-size/reading example is deliberately absurd on the surface. The confounding variable (age: older children have bigger feet AND read better) is quickly identified. This makes the logic of confounding vivid before applying it to less obvious real-world cases (e.g., research on coffee and health outcomes, where the confounding variable is often lifestyle).
 
 **On gender/sex split:** Sensitive handling required. The point of the separate colour plot is statistical (two populations may have different regression lines), not normative. Frame it as: "If we have reason to believe the relationship might differ between groups, we can test that by plotting separately."
 

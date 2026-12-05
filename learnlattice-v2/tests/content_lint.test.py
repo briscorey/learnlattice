@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Self-tests for tools/content_lint.py.  Run: python3 tests/content_lint.test.py"""
+import contextlib
+import io
+import os
+import sys
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "tools"))
+import content_lint as cl  # noqa: E402
+
+FIX = os.path.join(HERE, "fixtures", "content_lint")
+
+
+def run(*paths):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        code = cl.main(["--root", FIX] + [os.path.join(FIX, "content", p) for p in paths])
+    return code, buf.getvalue()
+
+
+def rules_hit(out, page):
+    hits = set()
+    current = None
+    for line in out.splitlines():
+        if line.startswith("== "):
+            current = line[3:].split(":")[0]
+        elif current and ("content/%s:" % page) in line:
+            hits.add(current)
+    return hits
+
+
+class ContentLintTest(unittest.TestCase):
+    def test_bad_page_hits_every_rule(self):
+        code, out = run("resources/bad.md")
+        self.assertEqual(code, 1, out)
+        want = {"drafting-text", "em-dash", "em-dash-damage", "single-dollar-maths", "garbled-money",
+                "maths-delimiters", "raw-latex", "fm-unknown-taxonomy", "fm-related-as-key",
+                "maths-strand-count", "non-ib-band-label", "punctuation-damage", "link-to-future",
+                "link-to-hidden",
+                # Phase 0 consolidation rules
+                "html-code-block", "display-maths-paragraph", "unescaped-dollar", "template-text",
+                "copied-front-matter", "truncated-front-matter", "heading-damage",
+                "science-criterion-on-maths", "invented-strand", "year5-wording", "unit-slip", "mark-total"}
+        got = rules_hit(out, "resources/bad.md")
+        self.assertEqual(want - got, set(), out)
+
+    def test_mark_total_messages(self):
+        code, out = run("resources/bad.md")
+        self.assertIn("questions add up to 5 but the total says 6", out)
+        self.assertIn("says 3 marks but its parts add up to 2", out)
+
+    def test_repeated_myth_across_topics(self):
+        code, out = run("resources/myth-a.md")
+        self.assertIn("repeated-myth", rules_hit(out, "resources/myth-a.md"))
+        self.assertIn("is on 3 pages", out)
+
+    def test_non_maths_key_concept_is_only_a_warning(self):
+        code, out = run("resources/key-change.md")
+        self.assertEqual(code, 0, out)
+        self.assertIn("fm-key-concept-maths", rules_hit(out, "resources/key-change.md"))
+        self.assertNotIn("fm-related-as-key", rules_hit(out, "resources/key-change.md"))
+
+    def test_related_concept_as_key_is_an_error(self):
+        code, out = run("resources/bad.md")
+        self.assertIn("'Patterns' is a related concept", out)
+
+    def test_yaml_inner_quotes_hint(self):
+        code, out = run("resources/broken-quotes.md")
+        self.assertEqual(code, 1)
+        self.assertIn("Hint: file line 3 has double quotes inside a double-quoted value", out)
+
+    def test_hidden_shell_template_text_is_a_warning(self):
+        code, out = run("resources/shell-template.md")
+        self.assertEqual(code, 0, out)
+        self.assertIn("template-text", rules_hit(out, "resources/shell-template.md"))
+
+    def test_hook_cut_mid_word(self):
+        code, out = run("resources/trunc-word.md")
+        self.assertEqual(code, 1, out)
+        self.assertIn("cut off mid-word", out)
+
+    def test_good_page_is_clean(self):
+        code, out = run("resources/good.md")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(rules_hit(out, "resources/good.md"), set(), out)
+
+    def test_thin_page_flagged_but_shell_with_noindex_is_not(self):
+        code, out = run("resources/thin.md", "resources/shell.md")
+        self.assertIn("shell-thin", rules_hit(out, "resources/thin.md"))
+        self.assertEqual(rules_hit(out, "resources/shell.md"), set(), out)
+
+    def test_allowlist(self):
+        code, out = run("resources/allowed.md")
+        self.assertEqual(code, 0, out)
+
+    def test_yaml_error_has_line(self):
+        code, out = run("resources/broken-yaml.md")
+        self.assertEqual(code, 1)
+        self.assertIn("file line 4", out)
+
+    def test_maths_guide_wording(self):
+        code, out = run("assessment/criterion-c.md")
+        self.assertIn("mixed-subject-wording", rules_hit(out, "assessment/criterion-c.md"))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

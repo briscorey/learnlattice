@@ -20,14 +20,18 @@ tags:
 - Criterion B
 key_concept: Form
 global_context: Scientific and Technical Innovation
+key-concepts:
+- Form
+global-contexts:
+- Scientific and Technical Innovation
 statement_of_inquiry: The form of our number system is a human invention — and understanding different bases reveals the structure hidden inside every number we use.
 formula: 'In base b: d₂b² + d₁b¹ + d₀b⁰'
 download_url: ''
 download_label: Investigation Pack PDF
 difficulty: approaching
 duration: 2 lessons
-hook: What makes place value detectives worth investigating?
-warmup: 'Show students a simple example related to place value detectives. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
+hook: "Write 111 on the board. In base 10 it is one hundred and eleven, in base 2 it is 7 and in base 5 it is 31. Same digits, different numbers: why?"
+warmup: 'Count from 0 to 10 using only the digits 0 and 1. What do you have to do after 1? Compare with what happens after 9 in normal counting. Give 2 minutes for pair discussion.'
 timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
   approaches and findings.'
 self_check:
@@ -68,14 +72,14 @@ misconceptions:
   truth: Mathematics values different approaches. The reasoning matters more than the method.
 listen_for:
 - level: 3-4
-  phrase: Describes observations about place value detectives without explanation
+  phrase: "Follows conversion steps but cannot explain why each place is worth a power of the base"
 - level: 5-6
   phrase: Explains patterns using evidence from the investigation
 - level: 7-8
   phrase: Evaluates the method, identifies limitations, and connects to broader concepts
 quick_check:
-- q: What is the key question this investigation explores?
-  a: Students should reference the central question of Place Value Detectives
+- q: "What is 111 worth in base 2 and in base 5?"
+  a: "7 in base 2 (4 + 2 + 1) and 31 in base 5 (25 + 5 + 1). The digits are the same, but each place is worth a different power of the base."
   type: recall
 - q: What evidence supports your conclusion?
   a: Students should cite specific data or observations from their investigation
@@ -133,19 +137,19 @@ This is the structure hiding inside every number. Base 10 is familiar. Binary ru
 
 ## Tiered Tasks
 
-### Part A. Criterion A (Levels 1-4)
+### Part A: Criterion A (Levels 1-4)
 1. Convert the following binary numbers to base 10: 101, 1100, 10101
 2. Convert the following base 10 numbers to binary: 6, 15, 25
 3. Why do computers use binary (base 2) rather than base 10?
 
-### Part B. Criterion B (Levels 3-6)
+### Part B: Criterion B (Levels 3-6)
 1. In base 10, the number 999 is one less than the first 4-digit number. What is the largest 3-digit number in base 2? In base 5? In base 8?
 2. Describe the pattern: what is the largest number you can write with \\(n\\) digits in base \\(b\\)? Write a general formula.
 3. In base 16 (hexadecimal), we need extra digits beyond 9. Computer scientists use A=10, B=11, C=12, D=13, E=14, F=15. Convert FF (base 16) to base 10.
 
-### Part C. Criterion B (Levels 5-8)
+### Part C: Criterion B (Levels 5-8)
 1. The Babylonians used base 60. We still use this for time (60 seconds in a minute, 60 minutes in an hour). Why might base 60 have been useful? (Hint: how many factors does 60 have compared to 10?)
-2. Prove that in any base \\(b\\), the number $111$ (in that base) equals \\(b^2 + b + 1\\).
+2. Prove that in any base \\(b\\), the number 111 (in that base) equals \\(b^2 + b + 1\\).
 3. Is there a base where \\(111 = 100\\) in base 10? Find it or prove it doesn't exist.
 
 ---
@@ -155,3 +159,9 @@ This is the structure hiding inside every number. Base 10 is familiar. Binary ru
 Using physical manipulatives makes this investigation concrete: base-10 blocks for familiar place value, then switch to groups of 5 (base 5) or pairs (base 2). The physical grouping makes the abstract concept tangible.
 
 Binary connects directly to computer science — every computer, phone, and game console runs on base 2. This is a natural IDU connection to Design or Digital Design courses.
+
+### Answers (teacher only)
+
+- **Part A:** 101₂ = 5, 1100₂ = 12, 10101₂ = 21. 6 = 110₂, 15 = 1111₂, 25 = 11001₂.
+- **Part B:** The largest 3-digit numbers are 111₂ = 7, 444₅ = 124 and 777₈ = 511. Each is one less than the next place value (8, 125, 512), so the general rule is \\(b^n - 1\\). FF₁₆ = 15 × 16 + 15 = 255.
+- **Part C:** 60 has 12 factors (1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60) but 10 has only 4, so 60 splits into halves, thirds, quarters, fifths and sixths without fractions. For Question 2, 111 in base \\(b\\) means \\(1 \times b^2 + 1 \times b + 1 \times 1\\). For Question 3, \\(b^2 + b + 1 = 100\\) gives \\(b^2 + b - 99 = 0\\), so \\(b \approx 9.46\\), which is not a whole number: no such base exists (base 9 gives 91 and base 10 gives 111).

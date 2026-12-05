@@ -194,8 +194,8 @@ This is not a trick question. The answers are both correct under conservation of
   <p>"Mass is always conserved" — they need to discover this, not be told it. "The products are CO₂ and H₂O" — let them figure out what combustion produces. "It burned up" — challenge this phrase every time. "Where did it burn TO?"</p>
 </div>
 
-    </div>
-  </div>
+</div>
+</div>
 </div>
 
 
@@ -282,7 +282,7 @@ If 16 g of CH₄ burns (one mole), it reacts with 64 g of O₂ to produce 44 g o
 
 ## Investigation Tasks
 
-### Part A. The Closed System Experiment
+### Part A: The Closed System Experiment
 
 **Setup:** A candle sits on a balance inside a glass jar with a tight-fitting lid. Record the total mass (candle + jar + air inside). Light the candle via a small port, then seal immediately. Record mass every 2 minutes until the candle goes out on its own.
 
@@ -302,7 +302,7 @@ If 16 g of CH₄ burns (one mole), it reacts with 64 g of O₂ to produce 44 g o
 3. Did the total mass of the system change? Why or why not?
 4. Compare: if you repeated the experiment with the jar open to air, how would the balance reading change? Explain using the particle model.
 
-### Part B. The Rusting Nail Comparison
+### Part B: The Rusting Nail Comparison
 
 You have two nails: one bare iron, one painted. You place both on a balance in a sealed plastic bag with a small pad of steel wool (finely divided iron — rusts faster than nails).
 
@@ -317,25 +317,28 @@ Write your predictions and justifications before collecting data.
 2. The sealed bag showed [data to be recorded]. The open dish showed [data to be recorded]. Were your predictions correct?
 3. Why does the rusting nail behave differently from the burning candle, if both are reacting with oxygen?
 
-### Part C. The Balancing Challenge
+### Part C: The Balancing Challenge
 
 Balance each equation and calculate the mass of the missing product:
 
 **Equation 1:** Magnesium burns in oxygen:
+
 $$\text{Mg} + \text{O}_2 \rightarrow \text{MgO (unbalanced)}$$
 If 24 g of magnesium reacts with 16 g of oxygen, what mass of magnesium oxide is produced?
 
 **Equation 2:** Iron reacts with oxygen to form iron oxide (rust):
+
 $$\text{Fe} + \text{O}_2 \rightarrow \text{Fe}_2\text{O}_3 \text{ (unbalanced)}$$
 If a 56 g iron nail rusts completely, how much mass does it gain?
 
 **Equation 3:** Hydrogen reacts with oxygen to form water:
+
 $$\text{H}_2 + \text{O}_2 \rightarrow \text{H}_2\text{O (unbalanced)}$$
 This reaction powers hydrogen fuel cells in some vehicles. If a fuel cell uses 2 g of hydrogen, how much oxygen does it consume? What mass of water is produced?
 
 **Reflection:** In Equation 1, you made a solid that weighed more than the starting magnesium. Where did the extra mass come from?
 
-### Part D. The Mass Balance Investigation (Criterion B)
+### Part D: The Mass Balance Investigation (Criterion B)
 
 Design and conduct an investigation to determine whether mass is conserved when a soluble solid (e.g. a tablet of effervescent vitamin C) dissolves in water.
 
@@ -351,7 +354,7 @@ Your investigation must include:
 2. If your balance showed a mass loss, was mass actually not conserved? Explain.
 3. Redesign the experiment to give a more reliable result.
 
-### Part E. The Criterion D Task
+### Part E: The Criterion D Task
 
 > *In 2021, global CO₂ emissions from fossil fuel combustion reached approximately 36.3 billion tonnes.*
 

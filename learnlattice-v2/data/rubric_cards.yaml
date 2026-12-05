@@ -1,0 +1,183 @@
+# Rubric reference cards for /assessment/criterion-{a,b,c,d}/ (MYP Mathematics).
+# Intended to replace the text hard-coded in layouts/assessment/rubric-card.html,
+# which renders `bands` in order. "ib" paraphrases the MYP Year 3 mathematics
+# descriptors (IB MYP Mathematics guide); it is not a verbatim quotation.
+# Labels are short LearnLattice summaries of each band, not IB wording.
+# No em dashes in this file (site convention).
+
+A:
+  strands:
+    - "Select appropriate mathematics when solving problems in both familiar and unfamiliar situations"
+    - "Apply the selected mathematics successfully when solving problems"
+    - "Solve problems correctly in a variety of contexts"
+  bands:
+    - level: "0"
+      label: "Not yet"
+      ib: "The student does not reach a standard described by any of the descriptors below."
+    - level: "1–2"
+      label: "Simple, familiar"
+      ib: "The student selects appropriate mathematics, applies it and solves problems correctly when the problems are simple and the situations familiar."
+      practice:
+        - "Solves short, practised problems when the method is obvious"
+        - "Recalls facts and definitions when prompted"
+        - "Makes frequent errors once a problem has more than one step"
+      voice: "3x = 12, so x = 4."
+    - level: "3–4"
+      label: "More complex, familiar"
+      ib: "The student selects appropriate mathematics, applies it and solves problems correctly when the problems are more complex and the situations familiar."
+      practice:
+        - "Solves multi-step problems that look like the practice"
+        - "Uses correct vocabulary most of the time"
+        - "Errors appear when the problem is presented in a new way"
+      voice: "2(x + 3) = 14, so x + 3 = 7 and x = 4."
+    - level: "5–6"
+      label: "Challenging, familiar"
+      ib: "The student selects appropriate mathematics, applies it successfully and solves challenging problems correctly in familiar situations."
+      practice:
+        - "Chooses the method without being told which to use"
+        - "Combines more than one idea in a single problem"
+        - "Working is clear and mostly correct"
+      voice: "The perimeter is 46 cm and the length is 5 cm more than the width, so 2(w + w + 5) = 46, 4w + 10 = 46, w = 9 cm and the length is 14 cm."
+    - level: "7–8"
+      label: "Challenging, familiar and unfamiliar"
+      ib: "The student selects appropriate mathematics, applies it successfully and solves challenging problems correctly in both familiar and unfamiliar situations."
+      practice:
+        - "Recognises familiar mathematics inside a problem that looks new"
+        - "Decides what stays the same and what changes before calculating"
+        - "Solves correctly and checks the answer against the question asked"
+      voice: "Red and white paint are mixed 3 : 5, so 4 L holds 1.5 L red and 2.5 L white. Only red is added, so the white stays at 2.5 L. For 1 : 1 the red must reach 2.5 L, so I add 1 L of red."
+      key_distinction: "At 5-6, the student solves challenging problems in situations the class has met. At 7-8, the student does the same when the situation is new and nobody has said which method to use."
+
+B:
+  strands:
+    - "Select and apply mathematical problem-solving techniques to discover complex patterns"
+    - "Describe patterns as relationships and/or general rules consistent with findings"
+    - "Verify and justify relationships and/or general rules (Year 5: prove, or verify and justify)"
+  bands:
+    - level: "0"
+      label: "Not yet"
+      ib: "The student does not reach a standard described by any of the descriptors below."
+    - level: "1–2"
+      label: "Simple patterns, with support"
+      ib: "With teacher support, the student applies mathematical problem-solving techniques to discover simple patterns and states predictions consistent with them."
+      practice:
+        - "Identifies that something is changing but cannot describe how"
+        - "Needs prompting to try specific values"
+        - "Can predict the next case but cannot write a rule"
+      voice: "The numbers get bigger each time. The next one will be 16."
+    - level: "3–4"
+      label: "Simple patterns, rule suggested"
+      ib: "The student applies mathematical problem-solving techniques to discover simple patterns and suggests relationships or general rules consistent with findings."
+      practice:
+        - "Correctly identifies a pattern (e.g. adds 3 each time)"
+        - "Suggests a rule, possibly by guess-and-check"
+        - "Does not yet verify the rule beyond the given cases"
+      voice: "It adds 3 each time, so I think the rule is 3n + 1."
+    - level: "5–6"
+      label: "Complex patterns, rule verified"
+      ib: "The student selects and applies mathematical problem-solving techniques to discover complex patterns, describes them as relationships or general rules consistent with findings, and verifies these relationships or rules."
+      practice:
+        - "Chooses their own approach, e.g. organises results in a table"
+        - "Describes the rule algebraically, consistent with the findings"
+        - "Verifies the rule with cases not used to find it"
+        - "May not yet explain why the rule must work for all cases"
+      voice: "Since the common difference is 3, the rule uses 3n. The first term is 4, so 3(1) = 3 and I add 1: T = 3n + 1. I checked n = 10: 31 dots, which matches my drawing."
+    - level: "7–8"
+      label: "Complex patterns, rule verified and justified"
+      ib: "The student selects and applies mathematical problem-solving techniques to discover complex patterns, describes them as relationships or general rules consistent with correct findings, and verifies and justifies these relationships or rules (Year 5: proves, or verifies and justifies)."
+      practice:
+        - "Findings are correct, so the rule describes the real pattern"
+        - "Explains why the rule must work, by linking it to the structure of the pattern or by algebra"
+        - "Distinguishes between checking and justifying"
+      voice: "Each new shape adds one dot to each of its three arms, so every step adds 3, and the central dot that every shape shares is the + 1. So shape n has 3n + 1 dots for every n, not just the ones I drew."
+      key_distinction: "At 5-6, the student says \"I checked and it works.\" At 7-8, the student explains why it must work, for all cases, not just the ones they tested."
+
+C:
+  strands:
+    - "Use appropriate mathematical language (notation, symbols and terminology) in both oral and written explanations"
+    - "Use appropriate forms of mathematical representation to present information"
+    - "Move between different forms of mathematical representation (Years 3 and 5 only)"
+    - "Communicate complete and coherent mathematical lines of reasoning"
+    - "Organise information using a logical structure"
+  bands:
+    - level: "0"
+      label: "Not yet"
+      ib: "The student does not reach a standard described by any of the descriptors below."
+    - level: "1–2"
+      label: "Limited"
+      ib: "The student uses a limited range of appropriate mathematical language and forms of representation; lines of reasoning are difficult to interpret."
+      practice:
+        - "Uses everyday language instead of mathematical terms"
+        - "Diagrams are missing labels or units"
+        - "Work is disorganised and hard to follow"
+      voice: "I timesed the numbers and got the answer."
+    - level: "3–4"
+      label: "Some, adequate"
+      ib: "The student uses some appropriate mathematical language and forms of representation; lines of reasoning can be understood but are not always clear; information is adequately organised."
+      practice:
+        - "Uses some correct terminology but inconsistently"
+        - "Graphs and tables are present but may lack titles, labels or scales"
+        - "Steps are shown but the reader has to fill gaps"
+      voice: "I plotted the data on a graph. The line goes up, so the cost goes up."
+    - level: "5–6"
+      label: "Usually appropriate, clear"
+      ib: "The student usually uses appropriate mathematical language and forms of representation, moves between forms of representation with some success, and communicates lines of reasoning that are clear though not always coherent or complete; information is usually organised logically."
+      practice:
+        - "Terminology and notation are usually correct"
+        - "Graphs are complete: title, labelled axes, scale, units"
+        - "Links a table, a graph and a formula, with some gaps"
+      voice: "The table shows the fare rises by ¥150 for each extra kilometre, so the graph is a straight line and the formula is C = 150d + 400."
+    - level: "7–8"
+      label: "Consistently appropriate, complete and coherent"
+      ib: "The student consistently uses appropriate mathematical language and forms of representation, moves effectively between forms of representation, and communicates complete and coherent lines of reasoning; information is consistently organised logically."
+      practice:
+        - "Language and notation are correct throughout"
+        - "Moves effectively between words, tables, graphs and algebra"
+        - "Every step follows from the last; nothing is left for the reader to guess"
+      voice: "I chose a scatter graph rather than a line graph because each point is a different student, so joining the points would suggest values in between that do not exist. The line of best fit shows the overall trend: about 1.5 cm more foot length for every 10 cm of height."
+      key_distinction: "At 5-6, communication is usually appropriate and the reasoning is clear but has gaps. At 7-8, it is consistently appropriate, the student moves effectively between representations, and the reasoning is complete and coherent."
+
+D:
+  strands:
+    - "Identify relevant elements of authentic real-life situations"
+    - "Select appropriate mathematical strategies when solving authentic real-life situations"
+    - "Apply the selected mathematical strategies successfully to reach a solution"
+    - "Justify the degree of accuracy of a solution (Years 1 and 3: explain)"
+    - "Justify whether a solution makes sense in the context of the authentic real-life situation (Year 1: describe; Year 3: explain)"
+  bands:
+    - level: "0"
+      label: "Not yet"
+      ib: "The student does not reach a standard described by any of the descriptors below."
+    - level: "1–2"
+      label: "Some elements, limited success"
+      ib: "The student identifies some of the elements of the authentic real-life situation and applies mathematical strategies to find a solution with limited success."
+      practice:
+        - "Notices that the situation involves mathematics but misses key information"
+        - "Applies a formula but cannot say what the answer means"
+        - "May state \"this is useful in real life\" without explanation"
+      voice: "Percentages are used in shops."
+    - level: "3–4"
+      label: "Relevant elements, a solution"
+      ib: "The student identifies relevant elements of the situation, selects mathematical strategies and applies them with some success to reach a solution, and describes whether the solution makes sense in the context."
+      practice:
+        - "Picks out the numbers and conditions that matter"
+        - "Applies a method and reaches an answer"
+        - "Says whether the answer seems sensible, without much reasoning"
+      voice: "The ¥6,000 jacket costs ¥3,600 after the 40% discount. That seems cheap, so it makes sense."
+    - level: "5–6"
+      label: "Valid solution, accuracy described"
+      ib: "The student identifies relevant elements, selects adequate strategies and applies them successfully to reach a valid solution, describes the degree of accuracy of the solution, and discusses whether it makes sense in the context."
+      practice:
+        - "Selects a suitable strategy and reaches a valid answer"
+        - "States how the answer was rounded and why"
+        - "Discusses whether the answer is realistic"
+      voice: "The trip costs ¥2,150 per student. I rounded up to the nearest ¥50 so the money collected still covers the bus. This makes sense because it is close to last year's ¥2,400."
+    - level: "7–8"
+      label: "Correct solution, accuracy and sense explained"
+      ib: "The student identifies relevant elements, selects appropriate strategies and applies them successfully to reach a correct solution, and explains the degree of accuracy of the solution and whether it makes sense in the context (Year 5: justifies both)."
+      practice:
+        - "Reaches a correct solution with a well-chosen strategy"
+        - "Explains how far the answer can be trusted, given the data and rounding"
+        - "Explains whether the answer makes sense, including the model's assumptions and limits"
+      voice: "My model predicts 412 visitors, but it assumes every class comes and the weather is fine, and it is based on a survey of only 40 students. I would plan for about 400, not 412, and treat anything from 350 to 450 as likely."
+      key_distinction: "At 5-6, the student reaches a valid answer and describes its accuracy. At 7-8, the answer is correct and the student explains how accurate it is and whether it makes sense in the real situation."

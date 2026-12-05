@@ -22,14 +22,18 @@ tags:
 - Critical Thinking
 key_concept: Relationships
 global_context: Globalization and Sustainability
+key-concepts:
+  - "Relationships"
+global-contexts:
+  - "Globalization and Sustainability"
 statement_of_inquiry: Statistical claims in media can be evaluated by collecting our own data, analysing patterns, and comparing our findings to the original claim.
 formula: mean, median, IQR, sample size considerations
 download_url: ''
 download_label: Assessment Pack PDF
 difficulty: Meeting
 duration: 1 lesson + homework
-hook: 'What makes criterion b assessment: questioning statistical claims worth investigating?'
-warmup: 'Show students a simple example related to criterion b assessment: questioning statistical claims. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
+hook: 'A news article claims teenagers spend an average of 7 hours a day on screens. Is that true at your school, and how would you find out?'
+warmup: 'Show a real headline that quotes an average. Ask: What would you need to know before you believed it? Give 2 minutes for pair discussion.'
 timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
   approaches and findings.'
 self_check:
@@ -70,14 +74,14 @@ misconceptions:
   truth: Mathematics values different approaches. The reasoning matters more than the method.
 listen_for:
 - level: 3-4
-  phrase: 'Describes observations about criterion b assessment: questioning statistical claims without explanation'
+  phrase: 'Says the claim is right or wrong by comparing one average, without considering the sample'
 - level: 5-6
   phrase: Explains patterns using evidence from the investigation
 - level: 7-8
   phrase: Evaluates the method, identifies limitations, and connects to broader concepts
 quick_check:
-- q: What is the key question this investigation explores?
-  a: 'Students should reference the central question of Criterion B Assessment: Questioning Statistical Claims'
+- q: 'Why might the newspaper''s average and your school''s average be different?'
+  a: 'Different samples (ages, countries, weekdays or weekends), different methods, or a different kind of average (mean or median)'
   type: recall
 - q: What evidence supports your conclusion?
   a: Students should cite specific data or observations from their investigation
@@ -90,7 +94,7 @@ exit_ticket:
 - What question do you still have about this topic?
 - Rate your confidence from 1-5 on the key concept.
 journal_prompts:
-- 'Explain criterion b assessment: questioning statistical claims to someone who hasn''t studied it. What would you say?'
+- 'Explain how the same screen-time data could seem to support the headline if you used the mean, but not if you used the median.'
 - What was the hardest part of today's investigation? How did you work through it?
 - How does this topic connect to something you already knew?
 - If you could investigate one more question about this topic, what would it be?
@@ -120,7 +124,7 @@ A news article claims: **"Teenagers spend an average of 7 hours per day on scree
 
 ---
 
-## Student Response A. Achieving Level 3-4
+## Student Response A: Achieving Level 3-4
 
 > **Method:** I asked 15 students in my class how many hours they use screens per day.
 >
@@ -138,7 +142,7 @@ The survey is conducted but the sample is too small and not randomised (one clas
 
 ---
 
-## Student Response B. Achieving Level 5-6
+## Student Response B: Achieving Level 5-6
 
 > **Method:** Anonymous online survey sent to 60 students across Grades 7-9. Asked for weekday and weekend screen time separately.
 >
@@ -154,7 +158,7 @@ Excellent separation of weekday/weekend data reveals a pattern the task didn't e
 
 ---
 
-## Student Response C. Achieving Level 7-8
+## Student Response C: Achieving Level 7-8
 
 > [Includes everything from Response B, plus:]
 >

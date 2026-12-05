@@ -1,7 +1,7 @@
 ---
 title: "MYP Mathematics Criterion D: The Complete Teacher's Guide to Applying Mathematics in Real-Life Contexts"
 date: 2026-02-10
-description: "The definitive guide to MYP Criterion D — how to design tasks where students genuinely apply mathematics to real-world problems, evaluate the reasonableness of their solutions, and discuss the limitations of mathematical models."
+description: "The definitive guide to MYP Criterion D: how to design tasks where students genuinely apply mathematics to real-world problems, evaluate the reasonableness of their solutions, and discuss the limitations of mathematical models."
 seo_title: "MYP Maths Criterion D: Levels 1–8 With Examples"
 seo_description: "What MYP Maths Criterion D (real-life contexts) looks like at every level, how to move students from 5–6 to 7–8, and a free student checklist."
 pillar: "Craft"
@@ -14,35 +14,51 @@ tags:
   - "Pillar Guide"
 ---
 
-> **Quick answer: what is MYP Maths Criterion D?** Criterion D, *Applying Mathematics in Real-Life Contexts*, assesses whether students can use mathematics to model a real situation, interpret the result and judge how well the model works. It is marked on the MYP scale of 0 to 8, and the top levels reward evaluating a model's limitations and suggesting improvements.
+> **Quick answer: what is MYP Maths Criterion D?** Criterion D, *Applying Mathematics in Real-Life Contexts*, assesses whether students can use mathematics to model a real situation, interpret the result and judge how well the model works. It is marked on the MYP scale of 0 to 8, and the top levels reward a correct solution plus a reasoned account of how accurate it is and whether it makes sense in the real context.
 
-## Why Criterion D Is the Most Important — and Most Neglected — Criterion
+## Why Criterion D Is the Most Important, and Most Neglected, Criterion
 
-Criterion D — Applying Mathematics in Real-Life Contexts — answers the question every mathematics student has ever asked: "When will I use this?" But it does so with rigour. At the highest levels, students do not just *apply* mathematics to a real situation — they evaluate whether the mathematics is the right tool, discuss the limitations of their model, and suggest improvements.
+Criterion D, Applying Mathematics in Real-Life Contexts, answers the question every mathematics student has ever asked: "When will I use this?" But it does so with rigour. At the highest levels, students do not just *apply* mathematics to a real situation: they explain how accurate their solution is and whether it makes sense in the context, which usually means questioning whether the mathematics was the right tool and where the model falls short.
 
 This makes Criterion D the most authentically mathematical of all four criteria. Real mathematics always involves modelling: simplifying a complex situation, applying a mathematical tool, interpreting the result in context, and critically evaluating the model's assumptions. Criterion D is where MYP mathematics most closely mirrors what working mathematicians and scientists actually do.
 
-Yet it is consistently the criterion with the fewest quality resources available. Most textbooks offer "word problems" that are merely calculation exercises with a story wrapper. Genuine Criterion D tasks require students to engage with messy, real-world data where there is no single "correct answer" — only more or less reasonable interpretations.
+Yet it is consistently the criterion with the fewest quality resources available. Most textbooks offer "word problems" that are merely calculation exercises with a story wrapper. Genuine Criterion D tasks require students to engage with messy, real-world data where there is no single "correct answer", only more or less reasonable interpretations.
+
+## The Five Strands of Criterion D
+
+In every MYP year, Criterion D has five strands. Students:
+
+1. **Identify** the relevant elements of authentic real-life situations
+2. **Select** appropriate mathematical strategies when solving authentic real-life situations
+3. **Apply** the selected strategies successfully to reach a solution
+4. **Justify the degree of accuracy** of a solution (Years 1 and 3: *explain*)
+5. **Justify whether a solution makes sense** in the context of the authentic real-life situation (Year 1: *describe*; Year 3: *explain*)
+
+Strands 4 and 5 are the ones most often missing from task-specific clarifications. Accuracy means asking: to how many decimal places, or to the nearest what, should this answer be given, and how far can I trust it given the data and the rounding along the way? Making sense means checking the answer against the real situation.
 
 ## The Achievement Levels in Plain Language
 
-**Levels 1-2:** The student identifies a real-world context but cannot connect it to the mathematics. May state "this is useful in real life" without explanation. Applies a formula but cannot interpret what the answer means.
+Paraphrasing the Year 3 descriptors:
 
-**Levels 3-4:** The student identifies relevant mathematical elements in a real situation and applies a method correctly. The answer is stated but not fully interpreted — the student calculates 2.3 g/cm³ but does not discuss what this means for whether the object floats.
+**Level 0:** The work does not reach any of the descriptors below.
 
-**Levels 5-6:** The student selects appropriate mathematics, applies it correctly, interprets the result in context, and discusses whether the answer is reasonable. They consider practical constraints.
+**Levels 1-2:** The student identifies some of the elements of the situation and applies mathematical strategies with limited success. They may state "this is useful in real life" without explanation, or apply a formula without interpreting what the answer means.
 
-**Levels 7-8:** The student justifies the degree of accuracy, discusses limitations of the mathematical model, suggests improvements, and reflects on whether the mathematical answer is the "right" answer in practice.
+**Levels 3-4:** The student identifies relevant elements, selects strategies and applies them with some success to reach a solution, and describes whether it makes sense. The answer is stated but not fully interpreted: the student works out that a phone plan costs ¥4,380 a month but does not say whether that is realistic, or how precise the figure is.
+
+**Levels 5-6:** The student selects adequate strategies and applies them to reach a valid solution, describes the degree of accuracy, and discusses whether the answer makes sense in context. They consider practical constraints.
+
+**Levels 7-8:** The student selects appropriate strategies, reaches a correct solution, and explains (Year 5: justifies) both the degree of accuracy and whether the solution makes sense in the real-life context. Strong answers often discuss the model's assumptions and limitations as part of that explanation.
 
 ### The Critical Jump: Application vs. Evaluation
 
-The difference between 5-6 and 7-8 is the difference between a student who *uses* mathematics to solve a real problem and a student who *evaluates* whether mathematics solved it well. A level 5-6 student calculates the optimal price for a school fundraiser. A level 7-8 student calculates the optimal price, then discusses why the mathematical model might not work in practice (elastic demand, competitor pricing, weather affecting attendance) and what additional data would improve the model.
+The difference between 5-6 and 7-8 is the difference between a student who *uses* mathematics to solve a real problem and a student who *evaluates* whether mathematics solved it well. A level 5-6 student calculates the optimal price for a school fundraiser and comments on whether it is reasonable. A level 7-8 student calculates the optimal price, explains how accurate that figure can be given the data, then discusses why the mathematical model might not work in practice (elastic demand, competitor pricing, weather affecting attendance) and what additional data would improve the model.
 
 ## Designing Authentic Criterion D Tasks
 
 The word "authentic" is doing critical work here. A task is authentic when the real-world context genuinely affects the mathematics, not when a real-world label is attached to a textbook problem.
 
-**Test for authenticity:** Can you remove the real-world context and the mathematical task remains identical? If yes, the context is a wrapper, not authentic. "A farmer has a rectangular field of 120m²..." is a wrapper — the student solves a rectangle problem regardless. "Using the school's actual electricity bills from the past 12 months, determine whether installing solar panels would save money over 10 years" is authentic — the context generates the data, constraints, and evaluation criteria.
+**Test for authenticity:** Can you remove the real-world context and the mathematical task remains identical? If yes, the context is a wrapper, not authentic. "A farmer has a rectangular field of 120m²..." is a wrapper: the student solves a rectangle problem regardless. "Using the school's actual electricity bills from the past 12 months, determine whether installing solar panels would save money over 10 years" is authentic: the context generates the data, constraints, and evaluation criteria.
 
 **Three design principles for Criterion D tasks:**
 
@@ -78,11 +94,11 @@ See also: [Criterion D Rubric Reference Card](/assessment/criterion-d/) for a pr
 
 ### What does Criterion D assess in MYP maths?
 
-Modelling a real situation: identifying the relevant mathematics, applying it correctly, interpreting the answer in context and evaluating whether the answer is reasonable.
+Five strands: identifying the relevant elements of a real-life situation, selecting appropriate strategies, applying them to reach a solution, justifying the degree of accuracy, and justifying whether the solution makes sense in the context.
 
 ### What is the difference between level 5–6 and level 7–8 in Criterion D?
 
-Application versus evaluation. A level 5–6 student uses mathematics to solve the real problem and checks the answer is reasonable. A level 7–8 student also justifies the accuracy, discusses the model's limitations and suggests improvements.
+Application versus evaluation. A level 5–6 student reaches a valid solution, describes its accuracy and discusses whether it is reasonable. A level 7–8 student reaches a correct solution and explains, or in Year 5 justifies, both its degree of accuracy and whether it makes sense in the context.
 
 ### Why are textbook word problems weak Criterion D tasks?
 

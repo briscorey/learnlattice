@@ -138,17 +138,17 @@ Ask: **"They all look the same. How would you figure out which is which. WITHOUT
 
 ## Tiered Tasks
 
-### Part A. Criterion C (Levels 1-4)
+### Part A: Criterion C (Levels 1-4)
 1. Record your observations for all 5 powders across all 5 tests in a clear data table.
 2. Identify each powder. Explain which test was most useful for each identification.
 
-### Part B. Criterion B (Levels 3-6)
+### Part B: Criterion B (Levels 3-6)
 Your teacher gives you a "mystery mixture" — two of the powders combined. Using your data table from Part A:
 1. Design a testing sequence to identify which two powders are in the mixture
 2. Carry out your tests
 3. Identify the components and explain your reasoning
 
-### Part C. Criterion B (Levels 5-8)
+### Part C: Criterion B (Levels 5-8)
 Forensic scientists identify unknown substances using exactly this method — systematic testing against known properties.
 1. Why is it important to test against KNOWN samples rather than relying on descriptions from a textbook?
 2. Design a dichotomous key for the 5 powders that uses the minimum number of tests possible to identify any one powder

@@ -147,7 +147,7 @@ Your teacher has placed an **unknown number** of beads in a large opaque bag.
 2. **Mix thoroughly.** Shake for 30 seconds.
 3. **Recapture:** Remove 30 beads. Count how many have dots. Record: S = 30, R = number with dots.
 4. Calculate: N = (30 × 30) / R
-5. Return all beads and repeat **4 more times** (5 trials total).
+5. Return all beads and repeat **4 more times** (5 trials total). Before each new trial, wipe off the dots or use a different colour of mark, and count only that trial's marks: otherwise beads marked in earlier trials will be counted as recaptures and the estimates will be too low.
 
 ### Results Table
 
@@ -177,10 +177,10 @@ Larger samples → better estimates. More trials → better averages. This is th
 ## The Real-World Connection
 
 Capture-recapture is used worldwide:
-- **Fisheries management**. setting sustainable catch limits
-- **Endangered species monitoring**. tracking population trends for tigers, whales, pandas
-- **Epidemiology**. estimating the number of people with an undiagnosed disease
-- **Ecology**. monitoring biodiversity in habitats
+- **Fisheries management**: setting sustainable catch limits
+- **Endangered species monitoring**: tracking population trends for tigers, whales, pandas
+- **Epidemiology**: estimating the number of people with an undiagnosed disease
+- **Ecology**: monitoring biodiversity in habitats
 
 The method only works if certain assumptions hold: marked individuals mix randomly, the population does not change between captures, and marks do not affect survival. When these assumptions are violated, estimates become unreliable — which is why scientists report ranges, not single numbers.
 
@@ -192,4 +192,4 @@ Use at least 150 beads in the bag (but count them exactly beforehand). Fewer tha
 
 The most common error: students forget to return ALL beads (including marked ones) before each trial. If marked beads accumulate outside the bag, every subsequent trial overestimates the population.
 
-For the Criterion D extension, the Yangtze River finless porpoise is an excellent case study — capture-recapture surveys estimate fewer than 1,000 individuals remain, directly informing Chinese government conservation policy.
+For the Criterion D extension, the Yangtze finless porpoise is an excellent case study. Large boat surveys estimated about 1,012 individuals in 2017 and about 1,249 in 2022, the first increase on record, after China banned fishing on the Yangtze. These surveys count sightings along routes rather than using capture-recapture, which is a good discussion point: why would you not mark and recapture a critically endangered porpoise?

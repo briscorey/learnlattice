@@ -23,7 +23,7 @@ Here are five formats I now rotate through. Each one takes students about three 
 
 I give students a completed solution and ask: **What question was this the answer to?**
 
-For MYP maths, this might be an algebraic expression like $3(x + 4) = 27$ already solved to $x = 5$. Students have to reverse-engineer a word problem that fits. This tells me whether they understand the structure of the mathematics or just the procedure.
+For MYP maths, this might be an algebraic expression like \\(3(x + 4) = 27\\) already solved to \\(x = 5\\). Students have to reverse-engineer a word problem that fits. This tells me whether they understand the structure of the mathematics or just the procedure.
 
 What I learn: students who can solve equations but cannot construct contexts for them are pattern-matching, not understanding. Tomorrow's lesson opens with a context-first problem, not a symbolic one.
 
@@ -39,10 +39,10 @@ What I learn: students who spot the error but cannot explain why it matters have
 
 Students solve one problem and then circle a number from 1 to 4:
 
-- **1**. I guessed or copied
-- **2**. I think I got it but I'm not sure why
-- **3**. I understand and could explain it to someone
-- **4**. I could make up a harder version of this problem
+- **1**: I guessed or copied
+- **2**: I think I got it but I'm not sure why
+- **3**: I understand and could explain it to someone
+- **4**: I could make up a harder version of this problem
 
 The self-reported confidence matters as much as the answer. A correct answer with a confidence of 1 tells me the student got lucky. A wrong answer with a confidence of 3 tells me there is a misconception that feels right. Both need different interventions.
 
@@ -64,7 +64,7 @@ I give students four or five items and ask them to sort into two categories — 
 
 In science: five substances — students sort them into elements and compounds. In maths: five expressions — students sort them into linear and non-linear. The categories are the concept I just taught. If students can sort correctly without being told the rule, they have internalised it.
 
-What I learn: sorting reveals whether students have built a mental model or are still relying on surface features. A student who sorts $y = x^2 + 1$ as linear because "it has an equals sign and letters" needs a fundamentally different intervention than one who sorts it correctly but cannot explain why.
+What I learn: sorting reveals whether students have built a mental model or are still relying on surface features. A student who sorts \\(y = x^2 + 1\\) as linear because "it has an equals sign and letters" needs a fundamentally different intervention than one who sorts it correctly but cannot explain why.
 
 ## The Ninety-Second Sort
 

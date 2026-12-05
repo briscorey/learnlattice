@@ -59,7 +59,7 @@ Look at your existing unit planner. Ignore the key/related labels for a moment. 
 
 **Example. Grade 7 Algebra Unit:**
 - Current: Key concept = Relationships, Related concept = Equivalence, Generalisation
-- Reality: The unit was really about *generalisation*. students investigated patterns and derived algebraic rules.
+- Reality: The unit was really about *generalisation*: students investigated patterns and derived algebraic rules.
 - Enhanced MYP: Specified concepts = Generalisation, Patterns. No need to also tag "Relationships" just because it was the prescribed key concept.
 
 ### Step 2: Select 1-3 Specified Concepts That Genuinely Fit
