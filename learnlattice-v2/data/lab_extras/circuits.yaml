@@ -1,0 +1,27 @@
+sample:
+  caption: "One student's results with 2 cells (3.0 V)"
+  columns: ["Circuit", "Bulbs", "Current from cells (A)", "Current in one bulb (A)", "Voltage across one bulb (V)", "Brightness"]
+  rows:
+    - ["series", "1", "0.43", "0.43", "2.57", "very bright"]
+    - ["series", "2", "0.23", "0.23", "1.38", "dim"]
+    - ["series", "3", "0.16", "0.16", "0.95", "very dim"]
+    - ["series", "4", "0.12", "0.12", "0.72", "very dim"]
+    - ["parallel", "2", "0.75", "0.38", "2.25", "bright"]
+    - ["parallel", "4", "1.20", "0.30", "1.80", "bright"]
+  look_for:
+    - "In series, more bulbs means less current and dimmer bulbs."
+    - "In parallel, the current from the cells goes up with each bulb, and each bulb stays bright."
+    - "In series the current is the same in every bulb; in parallel the bulb currents add up to the total."
+differentiation:
+  support:
+    - "Change only the number of bulbs. Keep 2 cells for every reading."
+    - "Do all the series readings first, then all the parallel readings."
+    - "Sentence starter: When I added more bulbs in series, the current ___."
+  challenge:
+    - "With 4 bulbs in parallel, 4 × 0.30 A = 1.20 A. Explain what this shows about the branches."
+    - "Predict the current for 3 bulbs in series with 3 cells. Then test it."
+  eal:
+    - {word: "current", simple: "how much electricity flows", icon: "🔌"}
+    - {word: "series", simple: "all parts in one loop, one after another", icon: "➰"}
+    - {word: "parallel", simple: "parts on separate paths, side by side", icon: "🛤️"}
+    - {word: "bulb", simple: "a small lamp that gives light", icon: "💡"}

@@ -1,0 +1,28 @@
+sample:
+  caption: "One trial: 1.0 mol/dm³ acid at 20 °C with magnesium ribbon"
+  columns: ["Acid (mol/dm³)", "Temperature (°C)", "Magnesium", "Time (s)", "Volume of gas (cm³)"]
+  rows:
+    - ["1.0", "20", "ribbon", "0", "0"]
+    - ["1.0", "20", "ribbon", "20", "16"]
+    - ["1.0", "20", "ribbon", "40", "27"]
+    - ["1.0", "20", "ribbon", "60", "34"]
+    - ["1.0", "20", "ribbon", "90", "41"]
+    - ["1.0", "20", "ribbon", "120", "45"]
+  plot: {xcol: 3, ycol: 4}
+  look_for:
+    - "The curve is steepest at the start, then levels off as the magnesium is used up."
+    - "The volume heads towards about 49 cm³, the same end volume at every temperature."
+    - "At 30 °C the start of the curve should be about twice as steep."
+differentiation:
+  support:
+    - "Change only the temperature. Keep the acid, the magnesium and the volume the same."
+    - "Read the syringe to the nearest 1 cm³, at the same times for every trial."
+    - "Sentence starter: At the higher temperature, the gas was made ... because the particles ..."
+  challenge:
+    - "Use the first 20 s to work out the starting rate in cm³/s. Predict it at 40 °C."
+    - "Explain, using particles, why every trial ends at about 49 cm³ of hydrogen."
+  eal:
+    - {word: "rate", simple: "how fast something happens", icon: "⏩"}
+    - {word: "temperature", simple: "how hot or cold something is", icon: "🌡️"}
+    - {word: "gas", simple: "a substance that spreads out to fill its space, like air", icon: "💨"}
+    - {word: "collide", simple: "to bump into each other", icon: "💥"}

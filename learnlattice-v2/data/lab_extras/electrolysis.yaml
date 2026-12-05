@@ -1,0 +1,27 @@
+sample:
+  caption: "One student's results at 0.40 A"
+  columns: ["Electrodes", "Current (A)", "Time (min)", "Charge (C)", "Cathode change (g)", "Anode change (g)"]
+  rows:
+    - ["copper", "0.40", "5", "120", "0.05", "-0.04"]
+    - ["copper", "0.40", "10", "240", "0.08", "-0.07"]
+    - ["copper", "0.40", "15", "360", "0.12", "-0.13"]
+    - ["copper", "0.40", "20", "480", "0.16", "-0.16"]
+    - ["graphite", "0.40", "20", "480", "0.15", "0.01"]
+  plot: {xcol: 3, ycol: 4}
+  look_for:
+    - "Cathode gain is directly proportional to charge: double the charge, double the copper."
+    - "With copper electrodes the anode loses about the same mass the cathode gains."
+    - "With graphite the anode does not change; small ±0.01 g differences are drying error."
+differentiation:
+  support:
+    - "Charge = current × time in seconds. For 5 minutes: 0.40 × 300 = 120 C."
+    - "A plus sign means the electrode got heavier; a minus sign means it got lighter."
+    - "Sentence starter: When the charge doubled, the mass of copper ___."
+  challenge:
+    - "Use the graph to predict the cathode gain for 0.60 A for 20 minutes."
+    - "The 5-minute gain is only 0.04 g. Why is a 0.01 g balance a problem, and how could you fix it?"
+  eal:
+    - {word: "electrode", simple: "a metal or carbon rod in the liquid", icon: "🔋"}
+    - {word: "copper", simple: "a shiny orange-brown metal", icon: "🟠"}
+    - {word: "charge", simple: "how much electricity has passed", icon: "⚡"}
+    - {word: "solution", simple: "a liquid with something dissolved in it", icon: "🧪"}

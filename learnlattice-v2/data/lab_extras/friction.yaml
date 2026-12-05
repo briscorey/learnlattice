@@ -1,0 +1,26 @@
+sample:
+  caption: "One student's results on carpet, mean of three pulls"
+  columns: ["Surface", "Extra masses", "Weight (N)", "Force to start moving (N)"]
+  rows:
+    - ["Carpet", "0", "1.96", "1.2"]
+    - ["Carpet", "1", "2.94", "1.8"]
+    - ["Carpet", "2", "3.92", "2.4"]
+    - ["Carpet", "3", "4.90", "3.0"]
+  plot: {xcol: 2, ycol: 3}
+  look_for:
+    - "The force goes up by about 0.6 N for every extra 100 g mass."
+    - "The points make a straight line heading back towards zero, so force is proportional to weight."
+    - "Force ÷ weight is about 0.6 every time: that number belongs to carpet."
+differentiation:
+  support:
+    - "Pull slowly and watch the newtonmeter: write down the reading just as the block starts to move."
+    - "Partly filled table: weight is 1.96 N with no masses; add 0.98 N for each extra mass."
+    - "Sentence starter: When I added more masses, the force needed ..."
+  challenge:
+    - "Use force ÷ weight to predict the force on carpet with 6 extra masses. Then check your idea on the graph."
+    - "Each pull read up to 0.2 N differently. Explain why taking the mean of three pulls gives better data."
+  eal:
+    - {word: "friction", simple: "a force that slows things down when they rub or slide", icon: "🛑"}
+    - {word: "surface", simple: "the top or outside layer of something", icon: "🟫"}
+    - {word: "newtonmeter", simple: "a tool that measures force in newtons", icon: "📏"}
+    - {word: "weight", simple: "how hard gravity pulls something down", icon: "⚖️"}

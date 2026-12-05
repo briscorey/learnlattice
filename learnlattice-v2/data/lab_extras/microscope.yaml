@@ -1,0 +1,27 @@
+sample:
+  caption: "One student's slides: onion with iodine, cheek with methylene blue, pondweed unstained"
+  columns: ["Slide", "Magnification", "Field of view (mm)", "Cells across", "Cell size (µm)", "Structures seen"]
+  rows:
+    - ["Onion skin", "40", "4.50", "18", "250", "cell wall"]
+    - ["Onion skin", "100", "1.80", "7", "257", "cell wall, nucleus"]
+    - ["Onion skin", "400", "0.45", "2", "225", "cell wall, nucleus, cytoplasm"]
+    - ["Cheek cells", "100", "1.80", "30", "60", "nucleus, cell membrane (outline)"]
+    - ["Cheek cells", "400", "0.45", "8", "56", "nucleus, cytoplasm, cell membrane (outline)"]
+    - ["Pondweed leaf", "400", "0.45", "5", "90", "cell wall, nucleus, chloroplasts"]
+  look_for:
+    - "Onion cells (about 250 µm) are much bigger than cheek cells (about 60 µm)."
+    - "Only the plant cells show a cell wall, and only pondweed shows chloroplasts."
+    - "With only 2 cells across, the size estimate is rougher, so use the lens where many cells fit."
+differentiation:
+  support:
+    - "Partly filled table: the field of view is 4.50 mm at ×40, 1.80 mm at ×100 and 0.45 mm at ×400."
+    - "Remember: 1 mm = 1000 µm. Cell size = field of view in µm ÷ cells across."
+    - "Sentence starter: I know this is a plant cell because I can see …"
+  challenge:
+    - "Why do the three onion estimates differ? Which magnification gives the most trustworthy size, and why?"
+    - "A cell measures 3 mm across in a photo taken at ×400. How big is the real cell in µm?"
+  eal:
+    - {word: "cell", simple: "the tiny building block of living things", icon: "🔬"}
+    - {word: "magnification", simple: "how many times bigger the image looks", icon: "🔍"}
+    - {word: "stain", simple: "a coloured liquid that makes parts easier to see", icon: "🎨"}
+    - {word: "cell wall", simple: "a strong outer layer, only in plant cells", icon: "🧱"}

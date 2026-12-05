@@ -1,0 +1,27 @@
+sample:
+  caption: "One student's baking soda + vinegar, open flask and sealed bottle"
+  columns: ["Reaction", "Container", "Time (s)", "Mass (g)", "Change in mass (g)"]
+  rows:
+    - ["Baking soda + vinegar", "Open flask", "0", "164.40", "0.00"]
+    - ["Baking soda + vinegar", "Open flask", "20", "163.49", "-0.91"]
+    - ["Baking soda + vinegar", "Open flask", "60", "163.35", "-1.05"]
+    - ["Baking soda + vinegar", "Sealed bottle (cap on)", "0", "164.40", "0.00"]
+    - ["Baking soda + vinegar", "Sealed bottle (cap on)", "20", "164.40", "0.00"]
+    - ["Baking soda + vinegar", "Sealed bottle (cap on)", "60", "164.40", "0.00"]
+  look_for:
+    - "The open flask loses 1.05 g, the mass of carbon dioxide that escapes into the air."
+    - "The sealed bottle stays at 164.40 g: no atoms get in or out."
+    - "The loss is fast at first, then stops when the reaction is over."
+differentiation:
+  support:
+    - "Change in mass = mass now − mass at the start. A minus sign means it got lighter."
+    - "Look at the bubbles. Where does the gas go in the open flask?"
+    - "Sentence starter: The sealed bottle did not change because ___."
+  challenge:
+    - "Burning magnesium gains 0.16 g. Where does this extra mass come from?"
+    - "Why would a balloon on the flask give a slightly wrong mass, even though no gas escapes?"
+  eal:
+    - {word: "mass", simple: "how heavy something is, in grams", icon: "⚖️"}
+    - {word: "sealed", simple: "closed tight so nothing gets in or out", icon: "🔒"}
+    - {word: "gas", simple: "like air; it spreads out and can escape", icon: "💨"}
+    - {word: "reaction", simple: "when substances change into new ones", icon: "🧪"}

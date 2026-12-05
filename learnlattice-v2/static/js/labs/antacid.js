@@ -52,7 +52,7 @@
     tiles: ['v', 'pH', 'colour'],
     graph: { x: 'v', y: 'pH', xLabel: 'Volume of acid added (cm³)', yLabel: 'pH', groupBySeries: true, xMin: 0, xMax: function () { return 40; }, yMin: 0, yMax: function () { return 14; },
       series: function (p) { return REM[p.rem].short; } },
-    notes: 'Illustrative model. The end point is where the indicator turns from green to yellow: that is how much acid one tablet can neutralise. Go quickly at first, then add 0.2 cm³ at a time near the colour change. Use the price to work out which remedy is best value per cm³ of acid.',
+    notes: 'Illustrative model. The end point is where the indicator suddenly changes from blue-green to orange-red: that is how much acid one tablet can neutralise. Go quickly at first, then add 0.2 cm³ at a time near the colour change. Use the price to work out which remedy is best value per cm³ of acid.',
 
     bench: function (g, s, p) {
       while (g.firstChild) g.removeChild(g.firstChild);

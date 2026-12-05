@@ -1,0 +1,27 @@
+sample:
+  caption: "One student's protractor readings for a glass block"
+  columns: ["Block", "Incidence (°)", "Refraction (°)", "Leaving (°)"]
+  rows:
+    - ["glass", "0", "0", "0"]
+    - ["glass", "20", "13", "20"]
+    - ["glass", "40", "25", "40"]
+    - ["glass", "60", "35", "60"]
+    - ["glass", "80", "41", "80"]
+  plot: {xcol: 1, ycol: 2}
+  look_for:
+    - "The angle of refraction grows with the angle of incidence but is always smaller in glass."
+    - "At 0° the ray goes straight through without bending."
+    - "The ray leaves the block at the same angle it went in."
+differentiation:
+  support:
+    - "Draw the normal first, then measure every angle from the normal, not from the block."
+    - "Change only the angle of incidence. Keep the same block and the same colour of light."
+    - "Sentence starter: As the angle of incidence gets bigger, the angle of refraction ..."
+  challenge:
+    - "Work out sin i ÷ sin r for each row. What do you notice, and what does it tell you?"
+    - "Predict the angle of refraction at 40° for water (refractive index 1.33). Then test it."
+  eal:
+    - {word: "angle", simple: "how far a line turns away from another line", icon: "📐"}
+    - {word: "normal", simple: "a line drawn straight out from the surface, at 90°", icon: "⊥"}
+    - {word: "ray", simple: "a thin straight beam of light", icon: "🔦"}
+    - {word: "bend", simple: "to change direction", icon: "↪️"}

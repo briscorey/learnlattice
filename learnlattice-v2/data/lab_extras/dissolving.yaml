@@ -1,0 +1,27 @@
+sample:
+  caption: "One student's granulated sugar, stirred"
+  columns: ["Sugar", "Stirring", "Temperature (°C)", "Time to dissolve (s)"]
+  rows:
+    - ["Granulated sugar", "stirred", "10", "83"]
+    - ["Granulated sugar", "stirred", "20", "59"]
+    - ["Granulated sugar", "stirred", "40", "34"]
+    - ["Granulated sugar", "stirred", "60", "17"]
+    - ["Granulated sugar", "stirred", "80", "10"]
+  plot: {xcol: 2, ycol: 3}
+  look_for:
+    - "Hotter water dissolves the sugar faster, but the curve flattens out; it is not a straight line."
+    - "Doubling the temperature from 20 to 40 °C takes the time from about 60 s to about 33 s."
+    - "A sugar cube takes about 6 times longer; not stirring takes about 4 times longer."
+differentiation:
+  support:
+    - "Stop the timer when you can no longer see any crystals."
+    - "Change only the temperature. Keep granulated sugar and stirring the same."
+    - "Sentence starter: As the temperature goes up, the time to dissolve ___."
+  challenge:
+    - "Predict the time for icing sugar, not stirred, at 20 °C. Then test it."
+    - "Each timing can be off by about 5%. How would repeats make your results more reliable?"
+  eal:
+    - {word: "dissolve", simple: "mix into a liquid until you cannot see it", icon: "🫖"}
+    - {word: "stir", simple: "move a spoon round and round", icon: "🥄"}
+    - {word: "sugar", simple: "a sweet white solid", icon: "🍬"}
+    - {word: "hot", simple: "high temperature", icon: "🔥"}

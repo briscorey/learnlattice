@@ -1,0 +1,27 @@
+sample:
+  caption: "One student's crosses: 20 seeds, then 100 more (120 in total)"
+  columns: ["Cross", "Plants grown", "Tall", "Short", "Tall : short", "Tall (%)"]
+  rows:
+    - ["Tt × Tt", "20", "17", "3", "5.67 : 1", "85.0"]
+    - ["Tt × Tt", "120", "91", "29", "3.14 : 1", "75.8"]
+    - ["Tt × tt", "20", "12", "8", "1.50 : 1", "60.0"]
+    - ["Tt × tt", "120", "59", "61", "0.97 : 1", "49.2"]
+    - ["TT × tt", "20", "20", "0", "all tall", "100.0"]
+    - ["TT × tt", "120", "120", "0", "all tall", "100.0"]
+  look_for:
+    - "With 20 seeds the results are far from expected; with 120 they are close to 75% and 50%."
+    - "Tt × Tt gives about 3 tall : 1 short; Tt × tt gives about 1 : 1."
+    - "TT × tt never gives short plants, because every seed gets a T from the TT parent."
+differentiation:
+  support:
+    - "Draw the Punnett square for each cross before you grow any seeds."
+    - "Hint: tall (%) = tall ÷ plants grown × 100."
+    - "Sentence starter: TT × tt gives no short plants because every offspring gets ..."
+  challenge:
+    - "A tall plant could be TT or Tt. Design a cross that would tell you which, and give the expected results."
+    - "Explain why 20 seeds gave 85% tall for Tt × Tt but 120 seeds gave 75.8%."
+  eal:
+    - {word: "allele", simple: "one version of a gene, like T for tall or t for short", icon: "🧬"}
+    - {word: "dominant", simple: "the allele that shows even if there is only one copy", icon: "💪"}
+    - {word: "recessive", simple: "the allele that only shows if there are two copies", icon: "🙈"}
+    - {word: "offspring", simple: "the young plants or animals made by parents", icon: "🌱"}

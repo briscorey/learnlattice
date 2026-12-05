@@ -1,0 +1,26 @@
+sample:
+  caption: "One student's chromatogram in water, solvent near the top"
+  columns: ["Ink", "Solvent front (cm)", "Spots, lowest first", "Rf 1", "Rf 2", "Rf 3"]
+  rows:
+    - ["Black pen A", "8.0", "red, blue, yellow", "0.45", "0.73", "0.88"]
+    - ["Black pen B", "8.0", "purple, blue, yellow", "0.28", "0.73", "0.88"]
+    - ["Green felt-tip", "8.0", "blue, yellow", "0.73", "0.88", "–"]
+    - ["Permanent marker", "8.0", "none moved", "–", "–", "–"]
+    - ["Mystery note", "8.0", "purple, blue, yellow", "0.28", "0.73", "0.88"]
+  look_for:
+    - "The mystery note has the same three spots and Rf values as Black pen B."
+    - "The same dye has the same Rf in every ink: blue is always 0.73 in water."
+    - "Permanent marker does not move in water, but in ethanol it rises to Rf 0.62."
+differentiation:
+  support:
+    - "Measure every distance from the pencil start line, not from the bottom of the paper."
+    - "Rf = spot distance ÷ solvent distance. Try the blue spot: 5.8 ÷ 8.0."
+    - "Sentence starter: The mystery note matches pen ___ because its spots ___."
+  challenge:
+    - "Two different dyes could have the same Rf in water. How could a second solvent help you be sure?"
+    - "Explain why the start line is drawn in pencil, using the word dissolve."
+  eal:
+    - {word: "solvent", simple: "the liquid that climbs up the paper", icon: "💧"}
+    - {word: "spot", simple: "a small round mark of colour", icon: "🔵"}
+    - {word: "dye", simple: "one colour inside an ink", icon: "🎨"}
+    - {word: "match", simple: "look the same", icon: "🧩"}

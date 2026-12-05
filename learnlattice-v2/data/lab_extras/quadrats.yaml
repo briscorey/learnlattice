@@ -1,0 +1,28 @@
+sample:
+  caption: "One student placing quadrats at random coordinates (true population 8220)"
+  columns: ["Method", "Quadrats", "Daisies in last quadrat", "Mean per quadrat", "Estimated population"]
+  rows:
+    - ["random", "1", "5", "5.00", "12000"]
+    - ["random", "5", "0", "2.60", "6240"]
+    - ["random", "10", "6", "3.10", "7440"]
+    - ["random", "20", "5", "2.95", "7080"]
+    - ["random", "40", "4", "3.50", "8400"]
+    - ["random", "60", "7", "3.37", "8080"]
+  plot: {xcol: 1, ycol: 4}
+  look_for:
+    - "With 1 to 5 quadrats the estimate jumps around a lot."
+    - "After about 40 quadrats it settles near 8000 to 8400, close to the true 8220."
+    - "Placing quadrats by eye would give a much higher estimate, about 14 000."
+differentiation:
+  support:
+    - "Estimate = mean per quadrat ÷ 0.25 × 600. Check the first row together: 5 ÷ 0.25 × 600 = 12 000."
+    - "Hint: count a daisy on the edge only if more than half of it is inside."
+    - "Sentence starter: The estimate became more reliable when …"
+  challenge:
+    - "Explain why choosing quadrats by eye overestimates the population of this field."
+    - "How many quadrats would you use on a real field? Balance accuracy against time."
+  eal:
+    - {word: "quadrat", simple: "a square frame for counting plants", icon: "🟩"}
+    - {word: "estimate", simple: "a careful guess using some data", icon: "🤔"}
+    - {word: "random", simple: "chosen by chance, not by you", icon: "🎲"}
+    - {word: "population", simple: "how many of one living thing are in a place", icon: "🌼"}

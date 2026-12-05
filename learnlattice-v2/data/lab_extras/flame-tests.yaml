@@ -1,0 +1,27 @@
+sample:
+  caption: "One student's results with a loop cleaned in acid"
+  columns: ["Sample", "Flame colour", "Metal ion", "Main wavelength (nm)"]
+  rows:
+    - ["Lithium chloride", "crimson red", "Li⁺ (lithium)", "671"]
+    - ["Sodium chloride", "yellow-orange", "Na⁺ (sodium)", "589"]
+    - ["Potassium chloride", "lilac", "K⁺ (potassium)", "766"]
+    - ["Copper(II) chloride", "blue-green", "Cu²⁺ (copper)", "515"]
+    - ["Unknown X", "orange-red", "Ca²⁺ (calcium), from the table", "622"]
+    - ["Unknown Y", "blue-green", "Cu²⁺ (copper), from the table", "515"]
+  look_for:
+    - "Each metal ion gives its own flame colour, like a fingerprint."
+    - "X matches calcium (orange-red) and Y matches copper (blue-green)."
+    - "Good data uses a clean loop: a dirty loop turns every flame yellow from sodium."
+differentiation:
+  support:
+    - "Test the six known salts first and fill in your table before you try X and Y."
+    - "Hint: to identify X, find the row in your table with the same flame colour."
+    - "Sentence starter: Sample X contains ... ions because its flame is ..."
+  challenge:
+    - "Lithium and strontium both give red flames. Suggest how you could tell them apart more reliably."
+    - "A sample gives a yellow flame. Explain why you cannot be sure it contains only sodium."
+  eal:
+    - {word: "flame", simple: "the hot, glowing part of a fire", icon: "🔥"}
+    - {word: "ion", simple: "an atom with an electric charge", icon: "⚛️"}
+    - {word: "identify", simple: "find out what something is", icon: "🔍"}
+    - {word: "contaminate", simple: "make dirty by mixing in something unwanted", icon: "🦠"}

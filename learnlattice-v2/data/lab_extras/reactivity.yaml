@@ -1,0 +1,27 @@
+sample:
+  caption: "One group's results: temperature rise after 1 minute"
+  columns: ["Metal", "Solution", "Temperature rise (°C)", "Observation"]
+  rows:
+    - ["Magnesium", "Copper(II) sulfate", "9.5", "displacement: copper forms"]
+    - ["Zinc", "Copper(II) sulfate", "4.0", "displacement: copper forms"]
+    - ["Iron", "Copper(II) sulfate", "2.5", "displacement: copper forms"]
+    - ["Magnesium", "Zinc sulfate", "5.5", "displacement: zinc forms"]
+    - ["Zinc", "Iron(II) sulfate", "1.0", "displacement: iron forms"]
+    - ["Copper", "Magnesium sulfate", "0.0", "no reaction"]
+  look_for:
+    - "The further apart two metals are in the series, the bigger the temperature rise."
+    - "Magnesium gives the biggest rises; copper displaces nothing."
+    - "Order from the results: magnesium > zinc > iron > copper."
+differentiation:
+  support:
+    - "Use a grid: metals down the side, solutions across the top. Tick each reaction."
+    - "Hint: count how many solutions each metal reacts with. Most reactions means most reactive."
+    - "Sentence starter: Magnesium is more reactive than copper because it ..."
+  challenge:
+    - "Predict the temperature rise for zinc in copper(II) sulfate if the solution were twice as concentrated."
+    - "Why can't copper ever displace magnesium? Explain using electrons."
+  eal:
+    - {word: "metal", simple: "a hard, shiny material like iron or copper", icon: "🔩"}
+    - {word: "solution", simple: "a solid mixed into water so you cannot see it", icon: "🧪"}
+    - {word: "reactive", simple: "changes easily when it meets other substances", icon: "⚡"}
+    - {word: "displace", simple: "to push out and take the place of", icon: "🔄"}

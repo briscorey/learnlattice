@@ -1,0 +1,28 @@
+sample:
+  caption: "One student's results: 100 g of ice from -20 °C, 200 W heater"
+  columns: ["Time (s)", "Temperature (°C)", "What you see", "Mass left (g)"]
+  rows:
+    - ["0", "-20.0", "solid", "100"]
+    - ["30", "-1.0", "solid", "100"]
+    - ["150", "0.0", "melting", "100"]
+    - ["360", "20.0", "liquid", "100"]
+    - ["600", "81.5", "liquid", "100"]
+    - ["750", "100.0", "boiling", "97"]
+  plot: {xcol: 0, ycol: 1}
+  look_for:
+    - "The temperature stays at 0 °C for about 4 minutes while the ice melts."
+    - "It rises steadily as a liquid, then stays at 100 °C while the water boils."
+    - "Mass only drops once the water boils, because steam escapes."
+differentiation:
+  support:
+    - "Turn on auto-record and read the temperature every 30 seconds."
+    - "Hint: look for the parts of the graph where the line goes flat. Write down those temperatures."
+    - "Sentence starter: The temperature stopped rising at 0 °C because the ice was ..."
+  challenge:
+    - "Predict how the graph would change with a 100 W heater. Which parts get longer?"
+    - "Melting needs 334 J/g but boiling needs 2260 J/g. Use the graph to explain which flat part is longer."
+  eal:
+    - {word: "melting", simple: "changing from a solid to a liquid", icon: "🧊"}
+    - {word: "boiling", simple: "changing from a liquid to a gas, with bubbles", icon: "♨️"}
+    - {word: "temperature", simple: "how hot or cold something is", icon: "🌡️"}
+    - {word: "energy", simple: "what the heater gives to the ice and water", icon: "⚡"}

@@ -1,0 +1,28 @@
+sample:
+  caption: "One cylinder in each solution for 30 minutes"
+  columns: ["Sucrose (mol/dm³)", "Time (min)", "Start mass (g)", "End mass (g)", "Change (g)", "Change (%)"]
+  rows:
+    - ["0.0", "30", "2.45", "2.64", "+0.19", "+7.8"]
+    - ["0.2", "30", "2.49", "2.57", "+0.08", "+3.2"]
+    - ["0.4", "30", "2.58", "2.50", "-0.08", "-3.1"]
+    - ["0.6", "30", "2.65", "2.44", "-0.21", "-7.9"]
+    - ["0.8", "30", "2.55", "2.26", "-0.29", "-11.4"]
+    - ["1.0", "30", "2.55", "2.23", "-0.32", "-12.5"]
+  plot: {xcol: 0, ycol: 5}
+  look_for:
+    - "Mass goes up in water and weak solutions, and down in strong ones."
+    - "The line of best fit crosses 0% at about 0.3 mol/dm³, the concentration inside the potato cells."
+    - "Percentage change is used because the cylinders start at different masses."
+differentiation:
+  support:
+    - "Change (g) = end mass − start mass. A minus sign means the potato lost mass."
+    - "Sentence starter: In pure water the potato gained mass because water moved …"
+    - "Hint: blot each cylinder dry the same way before you weigh it."
+  challenge:
+    - "Calculate the % change for a 2.50 g cylinder that ends at 2.31 g. Which solution was it likely in?"
+    - "Predict how the results would change if the cylinders soaked overnight. Explain using the model."
+  eal:
+    - {word: "osmosis", simple: "water moving into or out of cells", icon: "💧"}
+    - {word: "solution", simple: "a liquid with something dissolved in it", icon: "🧪"}
+    - {word: "concentration", simple: "how much sugar is dissolved in the water", icon: "🧂"}
+    - {word: "mass", simple: "how heavy something is, in grams", icon: "⚖️"}

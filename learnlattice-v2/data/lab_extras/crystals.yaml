@@ -1,0 +1,27 @@
+sample:
+  caption: "One student's salol slides, part-way and when solid"
+  columns: ["Slide temperature", "Time (s)", "Crystallised (%)", "Number of crystals", "Mean crystal length (mm)"]
+  rows:
+    - ["0 °C", "20", "83", "60", "0.7"]
+    - ["0 °C", "40", "100", "60", "0.8"]
+    - ["20 °C", "40", "73", "18", "1.1"]
+    - ["20 °C", "120", "100", "18", "1.4"]
+    - ["38 °C", "80", "63", "5", "2.2"]
+    - ["38 °C", "200", "100", "5", "2.8"]
+  look_for:
+    - "The cold slide sets fastest and gives many small crystals; the warm slide is slowest with a few big ones."
+    - "Compare lengths only when the slide is 100% solid: crystals keep growing until then."
+    - "Slow cooling gives bigger crystals, like granite deep underground."
+differentiation:
+  support:
+    - "Wait until the slide shows 100% before you record the final length."
+    - "Fill in the table one slide at a time: cold, room, then warm."
+    - "Sentence starter: The slower the cooling, the ___ the crystals."
+  challenge:
+    - "Predict the crystal size for a slide at 30 °C. Explain your prediction."
+    - "Salol is not real magma. How well does this model explain basalt and granite?"
+  eal:
+    - {word: "crystal", simple: "a solid with a neat, repeating shape", icon: "💎"}
+    - {word: "cool", simple: "get colder", icon: "❄️"}
+    - {word: "melt", simple: "turn from solid to liquid by heating", icon: "🔥"}
+    - {word: "slide", simple: "a thin piece of glass for a microscope", icon: "🔬"}

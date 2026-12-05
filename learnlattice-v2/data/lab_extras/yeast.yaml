@@ -1,0 +1,28 @@
+sample:
+  caption: "One student's bubble counts with glucose, 1 minute each"
+  columns: ["Temperature (°C)", "Sugar", "Bubbles per minute"]
+  rows:
+    - ["10", "glucose", "5"]
+    - ["20", "glucose", "11"]
+    - ["30", "glucose", "23"]
+    - ["40", "glucose", "41"]
+    - ["50", "glucose", "14"]
+    - ["60", "glucose", "1"]
+  plot: {xcol: 0, ycol: 2}
+  look_for:
+    - "Bubbles roughly double for every 10 °C up to about 40 °C."
+    - "Above 45 °C the count falls quickly as the yeast's enzymes denature."
+    - "Repeats differ because bubbles come at random, so count each temperature more than once."
+differentiation:
+  support:
+    - "Leave the tube in the water bath for 5 minutes before you start counting."
+    - "Change only the temperature. Keep the same yeast, sugar and volume."
+    - "Sentence starter: The yeast made the most bubbles at ... because ..."
+  challenge:
+    - "Predict the count at 45 °C, then test it. Where exactly is the optimum?"
+    - "Your 20 °C repeats were 11, 15 and 17. Is one count enough? Suggest an improvement."
+  eal:
+    - {word: "yeast", simple: "a tiny living thing used to make bread rise", icon: "🍞"}
+    - {word: "bubble", simple: "a small ball of gas in a liquid", icon: "🫧"}
+    - {word: "warm", simple: "a little bit hot", icon: "♨️"}
+    - {word: "sugar", simple: "sweet food that gives energy", icon: "🍬"}

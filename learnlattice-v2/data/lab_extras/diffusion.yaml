@@ -1,0 +1,26 @@
+sample:
+  caption: "One student's spread after 90 s at each temperature"
+  columns: ["Temperature (°C)", "Time (s)", "Distance spread (cm)"]
+  rows:
+    - ["5", "90", "1.7"]
+    - ["20", "90", "2.2"]
+    - ["40", "90", "2.8"]
+    - ["60", "90", "3.4"]
+  plot: {xcol: 0, ycol: 2}
+  look_for:
+    - "The hotter the water, the further the colour has spread in the same time."
+    - "The colour reaches the 4 cm edge after about 300 s at 20 °C but only about 124 s at 60 °C."
+    - "Spreading is fastest at the start and slows down as the colour moves out."
+differentiation:
+  support:
+    - "Compare all four temperatures at the same time, for example 90 s."
+    - "Do not stir or knock the dish: we only want the particles' own movement."
+    - "Sentence starter: In hotter water the particles move ___, so the colour spreads ___."
+  challenge:
+    - "Predict how far the colour would spread in 90 s at 80 °C. Explain your reasoning."
+    - "Why does the colour spread fast at first and then slow down?"
+  eal:
+    - {word: "spread", simple: "move out to fill more space", icon: "🌊"}
+    - {word: "particle", simple: "a tiny piece of a substance", icon: "⚫"}
+    - {word: "temperature", simple: "how hot or cold something is", icon: "🌡️"}
+    - {word: "drop", simple: "a tiny amount of liquid", icon: "💧"}

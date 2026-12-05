@@ -1,0 +1,28 @@
+sample:
+  caption: "One student's oscilloscope readings at 1 ms per division"
+  columns: ["Fork label (Hz)", "Strike", "Divisions per wave", "Period (ms)", "Calculated frequency (Hz)", "Amplitude (div)"]
+  rows:
+    - ["256", "soft", "3.9", "3.9", "256", "1.5"]
+    - ["256", "hard", "3.9", "3.9", "256", "3.0"]
+    - ["320", "soft", "3.2", "3.2", "313", "1.5"]
+    - ["384", "soft", "2.6", "2.6", "385", "1.5"]
+    - ["440", "soft", "2.2", "2.2", "455", "1.5"]
+    - ["512", "soft", "2.0", "2.0", "500", "1.5"]
+  plot: {xcol: 0, ycol: 3}
+  look_for:
+    - "Higher frequency gives a shorter period: doubling 256 Hz to 512 Hz roughly halves it."
+    - "A hard strike doubles the amplitude but leaves the period the same."
+    - "Reading 0.1 division wrong changes the calculated frequency by tens of hertz."
+differentiation:
+  support:
+    - "Count the squares from one peak to the next peak. That number is the period in ms."
+    - "Frequency = 1000 ÷ period. Work out the 256 Hz row first."
+    - "Sentence starter: A higher note has a ... period, because the fork vibrates ..."
+  challenge:
+    - "The 440 Hz fork gave 455 Hz. Work out the percentage error and suggest how to reduce it."
+    - "Predict the period of a 1024 Hz fork. How many waves would fit across 10 divisions?"
+  eal:
+    - {word: "wave", simple: "a repeating up-and-down shape", icon: "🌊"}
+    - {word: "pitch", simple: "how high or low a sound is", icon: "🎵"}
+    - {word: "loud", simple: "a big, strong sound", icon: "🔊"}
+    - {word: "vibrate", simple: "to move back and forth very fast", icon: "〰️"}

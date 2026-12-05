@@ -1,0 +1,28 @@
+sample:
+  caption: "One student's results for spring A (soft)"
+  columns: ["Mass (g)", "Force (N)", "Length (cm)", "Extension (cm)"]
+  rows:
+    - ["0", "0.00", "5.0", "0.0"]
+    - ["100", "0.98", "9.9", "4.9"]
+    - ["200", "1.96", "14.9", "9.9"]
+    - ["300", "2.94", "19.7", "14.7"]
+    - ["500", "4.90", "29.4", "24.4"]
+    - ["700", "6.86", "43.9", "38.9"]
+  plot: {xcol: 1, ycol: 3}
+  look_for:
+    - "Up to 4.90 N the extension rises by about 4.9 cm for each 0.98 N: a straight line."
+    - "At 700 g the point is above the line: the spring is past its limit of proportionality."
+    - "Extension is length minus 5.0 cm, not the whole length."
+differentiation:
+  support:
+    - "Extension = new length − 5.0 cm. Fill in the extension column before you plot."
+    - "Read the ruler at eye level, level with the bottom of the spring."
+    - "Sentence starter: When the force doubles, the extension ..."
+  challenge:
+    - "Use the straight part of your graph to work out the spring constant in N/cm."
+    - "After 700 g, you remove all the masses. Predict what the ruler shows, and explain."
+  eal:
+    - {word: "spring", simple: "a coil of wire that stretches and goes back", icon: "🌀"}
+    - {word: "force", simple: "a push or a pull", icon: "💪"}
+    - {word: "stretch", simple: "to make longer by pulling", icon: "↕️"}
+    - {word: "mass", simple: "how much stuff is in an object, in grams", icon: "⚖️"}

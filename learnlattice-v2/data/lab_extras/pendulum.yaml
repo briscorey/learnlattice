@@ -1,0 +1,27 @@
+sample:
+  caption: "One student's timings: 50 g bob, released at 10°"
+  columns: ["Length (cm)", "Mass (g)", "Angle (°)", "Time for 10 swings (s)", "Period (s)"]
+  rows:
+    - ["20", "50", "10", "9.15", "0.92"]
+    - ["40", "50", "10", "12.84", "1.28"]
+    - ["60", "50", "10", "15.52", "1.55"]
+    - ["80", "50", "10", "18.19", "1.82"]
+    - ["100", "50", "10", "19.89", "1.99"]
+  plot: {xcol: 0, ycol: 4}
+  look_for:
+    - "Longer strings give longer periods, but the graph is a curve, not a straight line."
+    - "Making the string 4 times longer (20 to 80 cm) only doubles the period."
+    - "Period = time for 10 swings ÷ 10; each timing can be about 0.15 s out."
+differentiation:
+  support:
+    - "Hint: change only the length. Keep the 50 g bob and the 10° angle the same."
+    - "Period = time for 10 swings ÷ 10. Do the first row together."
+    - "Sentence starter: As the string got longer, the period …"
+  challenge:
+    - "Use the graph to predict the length that gives a period of exactly 1.00 s, then test it."
+    - "Why is timing 10 swings and dividing by 10 better than timing one swing?"
+  eal:
+    - {word: "pendulum", simple: "a weight on a string that swings", icon: "🕰️"}
+    - {word: "period", simple: "the time for one full swing", icon: "⏱️"}
+    - {word: "length", simple: "how long the string is", icon: "📏"}
+    - {word: "swing", simple: "move from one side to the other and back", icon: "↔️"}

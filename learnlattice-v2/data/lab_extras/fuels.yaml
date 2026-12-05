@@ -1,0 +1,25 @@
+sample:
+  caption: "One student's results with no draught shield, heating 100 g of water by 20 °C"
+  columns: ["Fuel", "Burner before (g)", "Burner after (g)", "Fuel burned (g)", "Temperature rise (°C)", "Energy (kJ/g)"]
+  rows:
+    - ["Methanol", "180.03", "178.80", "1.23", "20.0", "6.8"]
+    - ["Ethanol", "190.22", "189.28", "0.94", "20.0", "8.9"]
+    - ["Propan-1-ol", "192.14", "191.31", "0.83", "20.0", "10.1"]
+    - ["Butan-1-ol", "180.73", "179.96", "0.77", "20.0", "10.9"]
+  look_for:
+    - "Less fuel is needed for the same 20 °C rise as the alcohols get bigger."
+    - "Energy per gram rises from methanol (6.8) to butan-1-ol (10.9 kJ/g)."
+    - "All values are under a third of the data book values because most heat escapes."
+differentiation:
+  support:
+    - "Fuel burned = burner before minus burner after. Do this subtraction first for each fuel."
+    - "Hint: energy = 100 × 4.18 × 20 = 8360 J. Divide by fuel burned, then by 1000 for kJ/g."
+    - "Sentence starter: The fuel with the most carbon atoms released ..."
+  challenge:
+    - "Ethanol's data book value is 29.7 kJ/g. Calculate the percentage of its energy that reached the water."
+    - "Predict the energy per gram you would measure for pentan-1-ol (5 carbon atoms) without a shield."
+  eal:
+    - {word: "fuel", simple: "something that burns to give out energy", icon: "⛽"}
+    - {word: "combustion", simple: "burning a substance in oxygen", icon: "🔥"}
+    - {word: "energy", simple: "what is needed to heat things or make them move", icon: "⚡"}
+    - {word: "heat loss", simple: "heat that escapes to the air instead of warming the water", icon: "💨"}

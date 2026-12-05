@@ -1,0 +1,28 @@
+sample:
+  caption: "One average student: 3 minutes of jogging, then 5 minutes sitting"
+  columns: ["Exercise", "Time (min)", "Phase", "Beats in 15 s", "Heart rate (bpm)"]
+  rows:
+    - ["Jogging", "0.0", "exercise", "18", "72"]
+    - ["Jogging", "1.0", "exercise", "33", "132"]
+    - ["Jogging", "2.0", "exercise", "34", "136"]
+    - ["Jogging", "4.0", "recovery", "23", "92"]
+    - ["Jogging", "5.0", "recovery", "21", "84"]
+    - ["Jogging", "8.0", "recovery", "18", "72"]
+  plot: {xcol: 1, ycol: 4}
+  look_for:
+    - "Heart rate rises fast in the first minute, then levels off at about 136 bpm."
+    - "In recovery it falls quickly at first, then slowly, back to the resting 72 bpm."
+    - "Heart rate is always a multiple of 4, because the 15 s count is multiplied by 4."
+differentiation:
+  support:
+    - "Count the beats for 15 seconds, then multiply by 4 to get beats per minute."
+    - "Partly filled table: at 0.0 min, 18 beats in 15 s gives 72 bpm."
+    - "Sentence starter: During jogging the heart beats faster because the muscles need ..."
+  challenge:
+    - "Predict how the sprinting line would differ from jogging, and how long its recovery would take."
+    - "A 15 s count can be one beat out. Work out the error in bpm and suggest a better method."
+  eal:
+    - {word: "heart rate", simple: "how many times your heart beats in one minute", icon: "❤️"}
+    - {word: "pulse", simple: "the beat you can feel in your wrist or neck", icon: "🫀"}
+    - {word: "recovery", simple: "the time your body takes to get back to normal after exercise", icon: "🪑"}
+    - {word: "oxygen", simple: "a gas in the air that your muscles need", icon: "💨"}

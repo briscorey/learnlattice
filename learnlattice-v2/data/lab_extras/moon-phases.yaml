@@ -1,0 +1,28 @@
+sample:
+  caption: "One full lunar cycle, recorded from the model"
+  columns: ["Day", "Phase", "Disc lit (%)"]
+  rows:
+    - ["0.0", "New moon", "0"]
+    - ["4.0", "Waxing crescent", "17"]
+    - ["8.0", "First quarter", "57"]
+    - ["14.0", "Full moon", "99"]
+    - ["22.0", "Third quarter", "51"]
+    - ["28.0", "Waning crescent", "3"]
+  plot: {xcol: 0, ycol: 2}
+  look_for:
+    - "The lit part grows from 0% to nearly 100% by day 14 or 15, then shrinks again."
+    - "The quarter moons are about half lit, around day 7 to 8 and day 22."
+    - "The pattern repeats every 29.5 days, so the graph rises and falls like a wave."
+differentiation:
+  support:
+    - "Sentence starter: At new moon the Moon is between … and … so we see …"
+    - "Hint: waxing means the lit part is getting bigger; waning means it is getting smaller."
+    - "Fill in the names first: new, first quarter, full, third quarter. Then add the in-between shapes."
+  challenge:
+    - "Use the graph to estimate the day when exactly a quarter of the disc is lit while waxing."
+    - "Someone in Australia sketches the same Moon. How would their drawing differ, and why?"
+  eal:
+    - {word: "phase", simple: "the shape of the lit Moon we see", icon: "🌓"}
+    - {word: "orbit", simple: "the path one object takes around another", icon: "🔄"}
+    - {word: "waxing", simple: "the lit part is getting bigger", icon: "🌒"}
+    - {word: "waning", simple: "the lit part is getting smaller", icon: "🌘"}

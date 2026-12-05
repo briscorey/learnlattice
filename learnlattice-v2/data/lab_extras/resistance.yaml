@@ -1,0 +1,27 @@
+sample:
+  caption: "One student's results for constantan wire, 0.40 mm thick"
+  columns: ["Wire", "Thickness (mm)", "Length (cm)", "Voltage (V)", "Current (A)", "Resistance (Ω)"]
+  rows:
+    - ["constantan", "0.40", "20", "0.85", "1.09", "0.78"]
+    - ["constantan", "0.40", "40", "1.08", "0.69", "1.57"]
+    - ["constantan", "0.40", "60", "1.19", "0.51", "2.33"]
+    - ["constantan", "0.40", "80", "1.26", "0.40", "3.15"]
+    - ["constantan", "0.40", "100", "1.30", "0.33", "3.94"]
+  plot: {xcol: 2, ycol: 5}
+  look_for:
+    - "Resistance goes up by about 0.78 Ω for every 20 cm: a straight line through the origin."
+    - "Doubling the length (40 to 80 cm) roughly doubles the resistance."
+    - "Small wobbles come from meters that read only to 0.01."
+differentiation:
+  support:
+    - "Resistance = voltage ÷ current. Do the 20 cm row together first."
+    - "Change only the length between the clips. Keep the same wire and thickness."
+    - "Sentence starter: When the wire is twice as long, the resistance is ..."
+  challenge:
+    - "Use your graph to predict the resistance of 150 cm of this wire."
+    - "Predict how the line would change for the 0.25 mm wire. Explain using electrons and atoms."
+  eal:
+    - {word: "wire", simple: "a thin piece of metal that carries electricity", icon: "🧵"}
+    - {word: "current", simple: "how much electricity flows each second", icon: "🔌"}
+    - {word: "voltage", simple: "the push that makes electricity flow", icon: "🔋"}
+    - {word: "length", simple: "how long something is", icon: "📏"}

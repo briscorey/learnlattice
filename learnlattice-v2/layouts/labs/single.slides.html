@@ -1,5 +1,6 @@
 {{- $slug := .File.ContentBaseName -}}
 {{- $d := index site.Data.lab_decks $slug | default dict -}}
+{{- $x := dict -}}{{- with site.Data.lab_extras }}{{ $x = index . $slug | default dict }}{{ end -}}
 {{- $topic := .Params.topic | default "" -}}
 {{- $subject := index (split $topic " · ") 0 -}}
 {{- $key := "physics" -}}{{- range slice "chemistry" "biology" "earth" }}{{ if hasPrefix (lower $topic) . }}{{ $key = . }}{{ end }}{{ end -}}
@@ -164,6 +165,18 @@
   </section>
   {{ end }}
 
+  {{ with $x.differentiation }}
+  <!-- Differentiation -->
+  <section class="dk-slide s-diff" data-notes="Show this while students work, or print it for support staff. Point EAL students to the word cards; offer the challenge questions to anyone who finishes early.">
+    <p class="dk-chip">🧩 Everyone can do this</p>
+    <div class="diff">
+      <div class="dcol d-support"><b>🤝 Need a hand?</b><ul>{{ range .support }}<li>{{ . }}</li>{{ end }}</ul></div>
+      <div class="dcol d-challenge"><b>🚀 Ready for more?</b><ul>{{ range .challenge }}<li>{{ . }}</li>{{ end }}</ul></div>
+    </div>
+    {{ with .eal }}<div class="eal">{{ range . }}<div class="ew"><span class="ei">{{ .icon }}</span><b>{{ .word }}</b><small>{{ .simple }}</small></div>{{ end }}</div>{{ end }}
+  </section>
+  {{ end }}
+
   <!-- 13 · Go -->
   <section class="dk-slide s-go" data-notes="Students scan the code or type the address. Shared devices: put the link in Google Classroom. Give a clear finishing time.">
     <div class="dk-blob b1"></div><div class="dk-blob b2"></div>
@@ -175,6 +188,41 @@
     </div>
     <figure class="go-qr"><img src="{{ $qr.RelPermalink }}" alt="QR code to open the {{ .Title }} lab"><figcaption>Scan me</figcaption></figure>
   </section>
+
+  {{ with $x.sample }}
+  <!-- Sample results -->
+  {{- $smp := . -}}
+  <section class="dk-slide s-sample" data-notes="Only show this after students have their own data. Ask: how are your results similar or different? Which differences come from measurement error?">
+    <p class="dk-chip">🔬 Compare with a sample</p>
+    <h2>{{ .caption }}</h2>
+    <div class="smp{{ if .plot }} smp--plot{{ end }}">
+      <table class="stable"><thead><tr>{{ range .columns }}<th>{{ . }}</th>{{ end }}</tr></thead>
+        <tbody>{{ range .rows }}<tr>{{ range . }}<td>{{ . }}</td>{{ end }}</tr>{{ end }}</tbody></table>
+      {{ with .plot }}
+      {{- $xi := .xcol -}}{{- $yi := .ycol -}}
+      {{- $xs := slice -}}{{- $ys := slice -}}
+      {{- range $smp.rows }}{{ $xs = $xs | append (float (replace (index . $xi) "+" "")) }}{{ $ys = $ys | append (float (replace (index . $yi) "+" "")) }}{{ end -}}
+      {{- $x0 := math.Min 0 (index (sort $xs) 0) -}}{{- $x1 := index (sort $xs "value" "desc") 0 -}}
+      {{- $y0 := math.Min 0 (index (sort $ys) 0) -}}{{- $y1 := index (sort $ys "value" "desc") 0 -}}
+      {{- if eq $x1 $x0 }}{{ $x1 = add $x0 1 }}{{ end -}}{{- if eq $y1 $y0 }}{{ $y1 = add $y0 1 }}{{ end -}}
+      {{- $L := 70.0 -}}{{- $R := 500.0 -}}{{- $T := 20.0 -}}{{- $B := 300.0 -}}
+      <svg class="sgraph" viewBox="0 0 520 360" role="img" aria-label="Sample graph of {{ index $smp.columns $yi }} against {{ index $smp.columns $xi }}">
+        <line x1="{{ $L }}" y1="{{ $B }}" x2="{{ $R }}" y2="{{ $B }}" class="ax"/><line x1="{{ $L }}" y1="{{ $T }}" x2="{{ $L }}" y2="{{ $B }}" class="ax"/>
+        {{- if lt $y0 0.0 }}{{ $zy := sub $B (mul (div (sub 0.0 $y0) (sub $y1 $y0)) (sub $B $T)) }}<line x1="{{ $L }}" y1="{{ $zy }}" x2="{{ $R }}" y2="{{ $zy }}" class="zero"/>{{ end }}
+        {{- $pts := slice -}}
+        {{- range $i, $xv := $xs }}{{ $px := add $L (mul (div (sub $xv $x0) (sub $x1 $x0)) (sub $R $L)) }}{{ $py := sub $B (mul (div (sub (index $ys $i) $y0) (sub $y1 $y0)) (sub $B $T)) }}{{ $pts = $pts | append (printf "%.1f,%.1f" $px $py) }}{{ end -}}
+        <polyline points="{{ delimit $pts " " }}" class="ln"/>
+        {{- range $pts }}{{ $c := split . "," }}<circle cx="{{ index $c 0 }}" cy="{{ index $c 1 }}" r="7" class="pt"/>{{ end }}
+        <text x="{{ div (add $L $R) 2 }}" y="345" text-anchor="middle" class="at">{{ index $smp.columns $xi }}</text>
+        <text x="18" y="{{ div (add $T $B) 2 }}" text-anchor="middle" class="at" transform="rotate(-90 18 {{ div (add $T $B) 2 }})">{{ index $smp.columns $yi }}</text>
+        <text x="{{ sub $L 8 }}" y="{{ add $B 5 }}" text-anchor="end" class="tk">{{ printf "%g" $y0 }}</text><text x="{{ sub $L 8 }}" y="{{ add $T 5 }}" text-anchor="end" class="tk">{{ printf "%g" $y1 }}</text>
+        <text x="{{ $L }}" y="{{ add $B 22 }}" text-anchor="middle" class="tk">{{ printf "%g" $x0 }}</text><text x="{{ $R }}" y="{{ add $B 22 }}" text-anchor="middle" class="tk">{{ printf "%g" $x1 }}</text>
+      </svg>
+      {{ end }}
+    </div>
+    {{ with .look_for }}<ul class="lookfor">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+  </section>
+  {{ end }}
 
   <!-- 14 · Plenary -->
   <section class="dk-slide s-plenary" data-notes="{{ with $d.expect }}What students should find: {{ . }} {{ end }}Return to the hook question from the start: who changed their mind?">
