@@ -35,3 +35,29 @@ html.dark .rp-slim-go{color:#d8b4fe}
 @media (max-width:860px){.rp-card{grid-template-columns:1fr;padding:20px}.rp-art{order:-1;max-width:420px}.rpl-sheets{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rp-form[hidden],.rp-fine[hidden],.rp-done[hidden]{display:none!important}
 .rpl p a,.rpl li a{color:#7E22CE;font-weight:700;text-decoration:underline;text-underline-offset:3px}html.dark .rpl p a{color:#d8b4fe}
+/* welcome pages */
+.wel{max-width:1000px;margin:0 auto;padding:28px 20px 60px;display:grid;gap:30px}
+.wel-hero{padding:30px;border-radius:24px;background:linear-gradient(125deg,#fff4e6 0%,#f3ebff 50%,#e6f2ff 100%);border:1px solid #e3d8f5;box-shadow:0 18px 40px -28px rgba(76,29,149,.55);text-align:center}
+.wel-hero.is-ok{background:linear-gradient(125deg,#e7f8ee 0%,#efe8ff 50%,#fdf0f7 100%)}
+html.dark .wel-hero{background:linear-gradient(125deg,#2d1d14 0%,#22193a 50%,#13233a 100%);border-color:#33405c}
+.wel-steps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:12px}
+.wel-steps span{padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:800;background:rgba(255,255,255,.75);color:#64748b;border:1.5px solid #e2e8f0}
+html.dark .wel-steps span{background:rgba(0,0,0,.25)}
+.wel-steps .done{background:#15803D;color:#fff;border-color:#15803D}
+.wel-steps .now{background:#7E22CE;color:#fff;border-color:#7E22CE;animation:welPulse 1.6s ease-in-out infinite}
+@keyframes welPulse{50%{box-shadow:0 0 0 6px rgba(126,34,206,.18)}}
+@media (prefers-reduced-motion:reduce){.wel-steps .now{animation:none}}
+.wel-emoji{font-size:3rem;margin:4px 0}
+.wel-hero h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:0 0 10px}
+.wel-lead{max-width:640px;margin:0 auto 20px;font-size:1.05rem;line-height:1.65;color:var(--ink-light)}
+.wel-gift{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;text-align:left;background:var(--surface-card,#fff);border-radius:20px;padding:18px;border:1px solid var(--border)}
+.wel-gift img{width:100%;height:auto}
+.wel-gift h2{margin:0 0 6px;font-size:1.3rem}
+.wel-gift p{margin:0 0 14px;color:var(--ink-light);line-height:1.55}
+.wel-next h2{font-size:1.5rem;margin:0 0 12px}
+.wel-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.wel-card{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:18px;background:var(--surface-card,#fff);border:1px solid var(--border);border-top:6px solid;color:var(--ink)!important;text-decoration:none!important;transition:transform .15s,box-shadow .15s}
+.wel-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px rgba(15,40,80,.5)}
+.wel-card span{font-size:1.7rem}.wel-card b{font-size:1.02rem}.wel-card em{font-style:normal;font-size:.88rem;color:var(--ink-light);line-height:1.5}
+.wel-card.c1{border-top-color:#15803D}.wel-card.c2{border-top-color:#1F6FB2}.wel-card.c3{border-top-color:#C2410C}.wel-card.c4{border-top-color:#7E22CE}
+@media (max-width:860px){.wel-gift{grid-template-columns:1fr}.wel-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.wel-hero{padding:22px 16px}}

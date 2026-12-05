@@ -1,0 +1,39 @@
+{{ define "head" }}<meta name="robots" content="noindex"><link rel="stylesheet" href="/css/rubric-pack.css?v=20261205b">{{ end }}
+{{ define "main" }}
+{{ $ok := eq .Params.step "confirmed" }}
+<div class="wel">
+  <section class="wel-hero {{ if $ok }}is-ok{{ end }}">
+    <div class="wel-steps" aria-label="Subscription progress">
+      <span class="done">1 · Signed up</span>
+      <span class="{{ if $ok }}done{{ else }}now{{ end }}">2 · Confirm email</span>
+      <span class="{{ if $ok }}done{{ end }}">3 · You're in!</span>
+    </div>
+    {{ if $ok }}
+    <p class="wel-emoji" aria-hidden="true">🎉</p>
+    <h1>You're in! Welcome to LearnLattice.</h1>
+    <p class="wel-lead">Thank you for subscribing. Every two weeks you'll get one email with classroom-tested MYP investigations, criterion tips and new virtual labs. Here's your welcome gift:</p>
+    {{ else }}
+    <p class="wel-emoji" aria-hidden="true">📬</p>
+    <h1>Almost there: check your inbox</h1>
+    <p class="wel-lead">We've sent you an email. <b>Click the button in it to confirm your subscription.</b> If it hasn't arrived in a few minutes, check your spam or promotions folder. Your free pack is ready now:</p>
+    {{ end }}
+    <div class="wel-gift">
+      <img src="/img/rubric-pack/preview-v2.webp" width="900" height="560" alt="Pages from the MYP Student-Friendly Rubric Pack">
+      <div>
+        <h2>MYP Student-Friendly Rubric Pack</h2>
+        <p>Eight one-page "I can…" checklists for MYP Maths and Science, Criteria A to D. Print them, share them, and let students see every level.</p>
+        <a class="rp-dl" href="/downloads/learnlattice-myp-rubric-pack.pdf" download>⬇ Download the pack (PDF, 10 pages)</a>
+      </div>
+    </div>
+  </section>
+  <section class="wel-next">
+    <h2>{{ if $ok }}Where to start{{ else }}While you wait{{ end }}</h2>
+    <div class="wel-cards">
+      <a class="wel-card c1" href="/labs/"><span>🧪</span><b>31 free virtual labs</b><em>Grade 6–9 practicals with live graphs and a particle view.</em></a>
+      <a class="wel-card c2" href="/blog/myp-math-criterion-b-complete-guide/"><span>📐</span><b>Criterion guides</b><em>Every MYP Maths and Science criterion, level by level.</em></a>
+      <a class="wel-card c3" href="/resources/"><span>📚</span><b>Classroom resources</b><em>Investigations, tasks and games, free and ready for Monday.</em></a>
+      <a class="wel-card c4" href="/support/"><span>💜</span><b>Support the labs</b><em>Help one teacher keep everything free for students.</em></a>
+    </div>
+  </section>
+</div>
+{{ end }}
