@@ -48,7 +48,9 @@
       {{ $dropdown := $dropdowns.Get .Identifier }}
       {{ $items    := slice }}
       {{ $isMega   := false }}
+      {{ $feature  := false }}
       {{ with $dropdown }}
+        {{ $feature = .feature | default false }}
         {{ $items  = .items  | default (slice) }}
         {{ $isMega = .mega   | default false }}
       {{ end }}
@@ -77,7 +79,7 @@
 
         {{ if $hasDropdown }}
         <div
-          class="nav-dropdown{{ if $isMega }} nav-mega{{ end }}"
+          class="nav-dropdown{{ if $isMega }} nav-mega{{ end }}{{ if $feature }} nav-dropdown--feature{{ end }}"
           data-key="{{ .Identifier }}"
           role="region"
           aria-labelledby="nav-btn-{{ .Identifier }}"
@@ -107,11 +109,24 @@
           </div>
 
           {{ else }}
-          {{/* ── Standard dropdown list ── */}}
-          {{ range $items }}
-          <a class="nav-dropdown-item" href="{{ .url }}" tabindex="-1">
-            <span class="nav-dropdown-title">{{ .title }}</span>
-            {{ with .description }}<span class="nav-dropdown-copy">{{ partialCached "nav-desc.html" . . }}</span>{{ end }}
+          {{/* ── Colourful dropdown: icon tiles, two columns for long lists, optional feature card ── */}}
+          <div class="nav-dd-grid{{ if ge (len $items) 6 }} nav-dd-grid--2{{ end }}">
+          {{ range $i, $it := $items }}
+          <a class="nav-dropdown-item nav-dd-c{{ mod $i 6 }}" href="{{ $it.url }}" tabindex="-1"{{ with $it.color }} style="--dd:{{ . }}"{{ end }}>
+            {{ with $it.icon }}<span class="nav-dd-icon" aria-hidden="true">{{ . }}</span>{{ end }}
+            <span class="nav-dd-text">
+              <span class="nav-dropdown-title">{{ $it.title }}</span>
+              {{ with $it.description }}<span class="nav-dropdown-copy">{{ partialCached "nav-desc.html" . . }}</span>{{ end }}
+            </span>
+          </a>
+          {{ end }}
+          </div>
+          {{ with $feature }}
+          <a class="nav-dd-feature" href="{{ .url }}" tabindex="-1">
+            {{ with .img }}<img src="{{ . }}" alt="" width="360" height="225" loading="lazy" decoding="async">{{ end }}
+            <span class="nav-dd-feature-k">{{ .kicker }}</span>
+            <b>{{ .title }}</b>
+            <span>{{ partialCached "nav-desc.html" .text .text }}</span>
           </a>
           {{ end }}
           {{ end }}
@@ -130,3 +145,11 @@
     {{ end }}
   </div>
 </nav>
+<script>
+/* Keep wide menu dropdowns inside the window */
+(function(){document.querySelectorAll('.nav-item.has-dropdown').forEach(function(li){
+  li.addEventListener('mouseenter',function(){var d=li.querySelector('.nav-dropdown');if(!d||innerWidth<769)return;
+    d.style.setProperty('--dd-shift','0px');var r=d.getBoundingClientRect(),s=0;
+    if(r.left<12)s=12-r.left;else if(r.right>innerWidth-12)s=innerWidth-12-r.right;
+    if(s)d.style.setProperty('--dd-shift',Math.round(s)+'px');});});})();
+</script>

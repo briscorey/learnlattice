@@ -145,30 +145,47 @@ summaryLength = 30
 
   [[params.nav_dropdowns]]
     key = "labs"
+    [params.nav_dropdowns.feature]
+      kicker = "New this term"
+      title = "13 new labs, from flame tests to quadrats"
+      text = "Every one of the {labs} labs now comes with lesson slides and a printable worksheet."
+      img = "/img/labs/flame-tests.webp"
+      url = "/labs/flame-tests/"
     [[params.nav_dropdowns.items]]
       title = "All virtual labs"
+      icon = "🧪"
       url = "/labs/"
-      description = "{labs} free labs: a real bench, the particles, a results table and a live graph."
+      description = "{labs} free labs: bench, particles, results and a live graph."
     [[params.nav_dropdowns.items]]
-      title = "Chemistry labs"
+      title = "Chemistry"
+      icon = "⚗️"
+      color = "#C0186A"
       url = "/labs/#chemistry"
-      description = "{labs-chemistry} labs · Reactions, acids, rates, separating mixtures."
+      description = "{labs-chemistry} labs · reactions, acids, flame tests"
     [[params.nav_dropdowns.items]]
-      title = "Biology labs"
+      title = "Biology"
+      icon = "🧬"
+      color = "#2E7A4C"
       url = "/labs/#biology"
-      description = "{labs-biology} labs · Cells, enzymes, plants, food tests."
+      description = "{labs-biology} labs · cells, enzymes, genetics, ecology"
     [[params.nav_dropdowns.items]]
-      title = "Physics labs"
+      title = "Physics"
+      icon = "⚡"
+      color = "#1F6FB2"
       url = "/labs/#physics"
-      description = "{labs-physics} labs · Forces, motion, density, circuits, light."
+      description = "{labs-physics} labs · forces, energy, waves, circuits"
     [[params.nav_dropdowns.items]]
-      title = "Earth & space labs"
+      title = "Earth & space"
+      icon = "🪐"
+      color = "#A0550C"
       url = "/labs/#earth"
-      description = "{labs-earth} lab · Moon phases and more on the way."
+      description = "{labs-earth} labs · Moon, rocks, gravity"
     [[params.nav_dropdowns.items]]
-      title = "Support the labs"
-      url = "/support/"
-      description = "Help keep every lab free, with no adverts and no logins."
+      title = "Teacher packs"
+      icon = "🎞️"
+      color = "#7E22CE"
+      url = "/labs/#teacher-pack"
+      description = "Lesson slides and worksheets for every lab"
 
   [[params.nav_dropdowns]]
     key = "students"
@@ -177,6 +194,11 @@ summaryLength = 30
       icon = "🧪"
       url = "/understand/"
       description = "Interactive explainers: predict, try, explain."
+    [[params.nav_dropdowns.items]]
+      title = "Virtual labs"
+      icon = "🔬"
+      url = "/labs/"
+      description = "Run experiments and graph your own results."
     [[params.nav_dropdowns.items]]
       title = "Student Hub"
       icon = "🎓"

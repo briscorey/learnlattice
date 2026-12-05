@@ -1,0 +1,61 @@
+/* Colourful main-menu dropdowns: icon tiles, two-column lists and a feature card (desktop + mobile). */
+.nav-dropdown{--dd-shift:0px}
+.nav-dd-grid{display:grid;gap:4px}
+.nav-dropdown-item.nav-dd-c0{--dd:#1F6FB2}.nav-dropdown-item.nav-dd-c1{--dd:#C0186A}.nav-dropdown-item.nav-dd-c2{--dd:#2E7A4C}
+.nav-dropdown-item.nav-dd-c3{--dd:#C27A1E}.nav-dropdown-item.nav-dd-c4{--dd:#7E22CE}.nav-dropdown-item.nav-dd-c5{--dd:#0E7490}
+nav .nav-dropdown-item{display:flex!important;align-items:flex-start;gap:12px;border-radius:12px!important;position:relative}
+.nav-dd-icon{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;line-height:1;
+  background:color-mix(in srgb,var(--dd) 14%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--dd) 35%,transparent);transition:transform .18s}
+.nav-dd-text{display:grid;gap:2px;min-width:0}
+nav .nav-dropdown-item .nav-dropdown-title{font-weight:700}
+nav .nav-dropdown-item:hover,nav .nav-dropdown-item:focus-visible{background:color-mix(in srgb,var(--dd) 9%,transparent)!important}
+nav .nav-dropdown-item:hover .nav-dd-icon,nav .nav-dropdown-item:focus-visible .nav-dd-icon{transform:scale(1.08) rotate(-4deg)}
+nav .nav-dropdown-item:hover .nav-dropdown-title{color:var(--dd)}
+html.dark .nav-dd-icon{background:color-mix(in srgb,var(--dd) 22%,#1e293b)}
+
+/* feature card (Virtual Labs) */
+.nav-dd-feature{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;text-decoration:none;color:var(--ink);
+  background:linear-gradient(150deg,#FCE4F0,#F1E6FF 50%,#E3EEF8);border:1.5px solid rgba(123,63,191,.22);transition:transform .18s}
+.nav-dd-feature:hover{transform:translateY(-2px)}
+.nav-dd-feature img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;border:4px solid #fff;box-shadow:0 6px 16px rgba(31,42,46,.15)}
+.nav-dd-feature-k{align-self:flex-start;font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;padding:5px 9px;border-radius:999px;background:linear-gradient(90deg,#C0186A,#7B3FBF)}
+.nav-dd-feature b{font-family:'Fraunces',serif;font-size:16px;line-height:1.2}
+.nav-dd-feature>span:last-child{font-size:12px;line-height:1.45;color:var(--ink-muted)}
+html.dark .nav-dd-feature{background:linear-gradient(150deg,rgba(243,154,196,.14),rgba(140,189,235,.12));border-color:#334155;color:#e2e8f0}
+html.dark .nav-dd-feature img{border-color:#1e293b}
+
+@media (min-width:769px){
+  nav .nav-dropdown{transform:translateX(calc(-50% + var(--dd-shift)))!important;padding:14px 10px 10px!important;overflow:hidden}
+  nav .nav-dropdown::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#C0186A,#7B3FBF,#1F6FB2,#2E7A4C)}
+  .nav-dd-grid{min-width:300px}
+  .nav-dd-grid--2{grid-template-columns:1fr 1fr;min-width:600px}
+  .nav-dropdown--feature{display:grid!important;grid-template-columns:minmax(0,1fr) 220px;gap:10px;align-items:stretch;width:820px}
+  .nav-dropdown--feature .nav-dd-grid--2{min-width:560px}
+  nav .nav-dropdown{max-width:calc(100vw - 24px)}
+}
+@media (max-width:1080px) and (min-width:769px){
+  .nav-dropdown--feature{grid-template-columns:1fr;width:560px}
+  .nav-dropdown--feature .nav-dd-feature{display:none}
+  .nav-dd-grid--2{min-width:520px}
+}
+@media (max-width:768px){
+  .nav-dd-grid--2{grid-template-columns:1fr}
+  .nav-dd-feature{flex-direction:row;align-items:center;flex-wrap:wrap;margin:6px 0 4px}
+  .nav-dd-feature img{width:96px;flex:none;border-width:2px}
+  .nav-dd-feature b{flex:1 1 140px}
+  .nav-dd-feature>span:last-child{flex-basis:100%}
+  .nav-dd-icon{width:32px;height:32px;font-size:16px;border-radius:9px}
+}
+/* Tablet widths: keep menu labels on one line */
+@media (max-width:1080px) and (min-width:769px){
+  nav .nav-links{gap:10px!important}
+  nav .nav-link{white-space:nowrap;font-size:14px}
+  nav .nav-search span,nav .nav-search kbd{display:none}
+}
+@media (max-width:960px) and (min-width:769px){
+  nav{padding:0 14px!important;gap:12px!important}
+  nav .nav-title{display:none}
+  nav .nav-links{gap:8px!important}
+  nav .nav-link{font-size:13.5px}
+  nav .nav-search{margin-left:0;padding:7px 9px!important}
+}
