@@ -1,6 +1,6 @@
 {{- /* One bundled, minified, fingerprinted stylesheet instead of nine separate requests.
        Source files stay in static/css/ (some pages still load single files); order matters. */ -}}
-{{- $files := slice "fonts" "main" "refresh" "visual" "calm" "notebook" "notebook-pages" "polish" "visuals" -}}
+{{- $files := slice "fonts" "main" "refresh" "visual" "calm" "notebook" "notebook-pages" "polish" "visuals" "nav-colour" -}}
 {{- $css := "" -}}
 {{- range $files -}}{{- $css = printf "%s\n/* %s.css */\n%s" $css . (os.ReadFile (printf "static/css/%s.css" .)) -}}{{- end -}}
 {{- $bundle := resources.FromString "css/site.css" $css | minify | fingerprint "sha256" -}}
