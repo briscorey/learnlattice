@@ -19,4 +19,8 @@ steps:
   - "Change the carbon dioxide or the temperature. When does moving the lamp closer stop helping?"
 safety: "Lamps get hot: do not touch the bulb, and keep water away from the mains plug. Sodium hydrogencarbonate solution is low hazard, but wash hands after the practical."
 lessons: ["/resources/photosynthesis-and-cellular-respiration-comparison"]
+worksheet:
+  table: ["Distance (cm)", "Light intensity (relative)", "NaHCO₃", "Temp (°C)", "Bubbles per minute"]
+  xaxis: "Distance from the lamp (cm)"
+  yaxis: "Bubbles per minute"
 ---

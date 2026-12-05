@@ -19,4 +19,8 @@ steps:
   - "Change only the mass, then only the angle. What happens to the period?"
 safety: "Keep the swing small and clear of other people. Clamp the stand firmly so it cannot tip over."
 lessons: ["/resources/the-pendulum-question"]
+worksheet:
+  table: ["Length (cm)", "Mass (g)", "Angle (°)", "Time for 10 swings (s)", "Period (s)"]
+  xaxis: "Length of string (cm)"
+  yaxis: "Period (s)"
 ---

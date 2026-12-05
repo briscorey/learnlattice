@@ -19,4 +19,8 @@ steps:
   - "Try without stirring. Use the particle view to explain why stirring helps."
 safety: "Hot water above 50 °C can scald. Do not taste anything in the lab."
 lessons: ["/resources/criterion-b-assessment-experimental-science"]
+worksheet:
+  table: ["Sugar", "Stirring", "Temperature (°C)", "Time to dissolve (s)"]
+  xaxis: "Water temperature (°C)"
+  yaxis: "Time to dissolve (s)"
 ---

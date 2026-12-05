@@ -1,4 +1,4 @@
-{{ define "head" }}<link rel="stylesheet" href="/css/labs.css?v=20261204t"><link rel="stylesheet" href="/css/support.css?v=20261204a">{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="/css/labs.css?v=20261205w"><link rel="stylesheet" href="/css/support.css?v=20261204a">{{ end }}
 {{ define "main" }}
 <section class="labs-hero">
   <a href="/labs/" style="font-size:.85rem;color:var(--teal);font-weight:600">&larr; All virtual labs</a>
@@ -41,6 +41,16 @@
     {{ with .Params.steps }}<section><h2>Try this</h2><ol>{{ range . }}<li>{{ . }}</li>{{ end }}</ol></section>{{ end }}
     {{ with .Params.safety }}<section><h2>In the real lab</h2><p>{{ . }}</p></section>{{ end }}
   </div>
+  {{ with .OutputFormats.Get "worksheet" }}
+  <div class="lab-ws">
+    <span class="lab-ws-icon" aria-hidden="true">🖨️</span>
+    <div class="lab-ws-text"><b>Printable student worksheet</b><span>Prediction, variables, results table, graph grid and analysis questions. Two A4 pages, with a QR code back to this lab.</span></div>
+    <div class="lab-ws-btns">
+      <a class="lab-ws-btn" href="{{ .RelPermalink }}">Open worksheet</a>
+      <a class="lab-ws-btn lab-ws-btn-2" href="{{ .RelPermalink }}?scaffold=1">Scaffolded version</a>
+    </div>
+  </div>
+  {{ end }}
   {{ with .Params.lessons }}{{ range . }}{{ with site.GetPage . }}
   <a class="labs-lesson-link" href="{{ .RelPermalink }}">Related lesson: {{ .Title }} <span>&rarr;</span></a>
   {{ end }}{{ end }}{{ end }}

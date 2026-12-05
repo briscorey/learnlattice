@@ -199,3 +199,18 @@ label.lab-ctl{flex:1 1 240px}
 @media (max-width:860px){.lm-q{flex-direction:column;gap:8px}.lm-steps{justify-self:start;max-width:100%}}
 @media (max-width:480px){.lab-mission{padding:14px}.lm-steps{width:100%;justify-content:space-between}.lm-steps button{padding:4px 8px 4px 4px;gap:5px;font-size:.82rem}.lm-steps button b{width:24px;height:24px}}
 @media (max-width:480px){.lm-steps{flex-wrap:wrap;border-radius:18px}.lm-steps button{flex:1 1 auto;justify-content:center}}
+/* Printable worksheet card */
+.lab-ws{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin:22px 0 10px;padding:18px 20px;border-radius:20px;
+  background:linear-gradient(120deg,#FCE4F0,#F1E6FF 45%,#E3EEF8);border:1.5px solid rgba(123,63,191,.25)}
+html.dark .lab-ws{background:linear-gradient(120deg,rgba(243,154,196,.12),rgba(140,189,235,.12));border-color:#334155}
+.lab-ws-icon{font-size:30px;width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+html.dark .lab-ws-icon{background:#1e293b}
+.lab-ws-text{flex:1 1 280px;display:grid;gap:3px}
+.lab-ws-text b{font-family:'Fraunces',serif;font-size:19px}
+.lab-ws-text span{font-size:14px;color:var(--ink-muted);line-height:1.45}
+.lab-ws-btns{display:flex;flex-wrap:wrap;gap:8px}
+.lab-ws-btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;color:#fff;
+  background:linear-gradient(90deg,#C0186A,#7B3FBF)}
+.lab-ws-btn-2{background:#fff;color:#7B3FBF;border:2px solid #7B3FBF}
+html.dark .lab-ws-btn-2{background:transparent;color:#C9A8F5;border-color:#C9A8F5}
+.lab-ws-btn:hover{filter:brightness(1.07)}

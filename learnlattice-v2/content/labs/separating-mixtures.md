@@ -19,4 +19,9 @@ steps:
   - "Evaluate: why can the sand come out above 100%? Try using the magnet after the water."
 safety: "Wear eye protection. Evaporating basins and tripods get very hot: let them cool and use tongs. Salt solution can spit when it is nearly dry, so stand back or stop heating early."
 lessons: ["/resources/grade-6-mixtures-and-separation-companion-lab"]
+worksheet:
+  table: ["Step reached", "Iron (g)", "Sand, dried (g)", "Salt (g)", "Total (g)"]
+  xaxis: "Substance"
+  yaxis: "Mass recovered (% of starting mass)"
+  bars: true
 ---

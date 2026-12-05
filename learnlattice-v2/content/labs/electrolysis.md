@@ -19,4 +19,8 @@ steps:
   - "Evaluate: why is a 0.01 g balance a problem for short runs?"
 safety: "Wear eye protection. Copper sulfate solution is harmful and an irritant: wash hands after use. Use a low-voltage power supply only. Rinse electrodes with distilled water and dry them carefully before weighing."
 lessons: ["/resources/grade-9-electrolysis-investigation"]
+worksheet:
+  table: ["Electrodes", "Current (A)", "Time (min)", "Charge (C)", "Cathode change (g)", "Anode change (g)"]
+  xaxis: "Charge passed (C)"
+  yaxis: "Mass gained by the cathode (g)"
 ---

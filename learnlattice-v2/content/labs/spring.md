@@ -18,4 +18,8 @@ steps:
   - "Remove all the masses from Spring A after loading it fully. Does it go back to 5.0 cm?"
   - "Compare Spring A and Spring B. Which is stiffer, and how does the graph show it?"
 safety: "Wear eye protection: a spring that slips can fly up. Keep feet clear of the masses, and do not stretch a real spring past its limit unless your teacher says so."
+worksheet:
+  table: ["Mass (g)", "Force (N)", "Length (cm)", "Extension (cm)"]
+  xaxis: "Force (N)"
+  yaxis: "Extension (cm)"
 ---

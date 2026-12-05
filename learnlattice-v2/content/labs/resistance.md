@@ -18,4 +18,8 @@ steps:
   - "Repeat with the thin wire. How does thickness change the line?"
   - "Try copper. Why do schools use constantan for this experiment?"
 safety: "Wires can get hot at short lengths: switch off between readings and do not touch the wire while current flows. Never connect a wire straight across the cell."
+worksheet:
+  table: ["Wire", "Thickness (mm)", "Length (cm)", "Voltage (V)", "Current (A)", "Resistance (Ω)"]
+  xaxis: "Length of wire (cm)"
+  yaxis: "Resistance (Ω)"
 ---

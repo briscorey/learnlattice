@@ -18,4 +18,9 @@ steps:
   - "Compare Rf values on the graph. Which pen matches the mystery note?"
   - "Reset with ethanol, then with a ballpoint-pen start line. What changes, and why use pencil?"
 safety: "Ethanol is highly flammable: keep it away from flames and use it in a well-ventilated room. Wear eye protection."
+worksheet:
+  table: ["Ink", "Solvent front (cm)", "Spots, lowest first", "Spot 1 (cm)", "Rf 1", "Spot 2 (cm)", "Rf 2", "Spot 3 (cm)", "Rf 3"]
+  xaxis: "Spots, lowest first"
+  yaxis: "Rf value"
+  bars: true
 ---

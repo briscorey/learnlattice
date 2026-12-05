@@ -19,4 +19,8 @@ steps:
   - "Try settling and alum. Why do real water works use them before filtering?"
 safety: "Never drink water you have filtered in class: it can look clear and still carry bacteria and viruses. Real drinking water is also disinfected. Wash your hands after handling muddy water and filter materials."
 lessons: ["/resources/idu-water-quality-investigation"]
+worksheet:
+  table: ["Before filtering", "Layers, top to bottom", "Time to filter (s)", "Volume (cm³)", "Turbidity (NTU)"]
+  xaxis: "Time to filter 200 cm³ (s)"
+  yaxis: "Turbidity of filtered water (NTU)"
 ---

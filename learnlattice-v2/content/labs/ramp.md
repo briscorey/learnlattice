@@ -19,4 +19,8 @@ steps:
   - "Does doubling the height double the speed? Use the energy view to explain."
 safety: "Catch the ball at the bottom so it does not roll off the table. Keep the ramp stable."
 lessons: ["/resources/speed-distance-time-investigation"]
+worksheet:
+  table: ["Height (cm)", "Timed with", "Time for 1.00 m (s)", "Average speed (m/s)"]
+  xaxis: "Height of ramp (cm)"
+  yaxis: "Average speed (m/s)"
 ---
