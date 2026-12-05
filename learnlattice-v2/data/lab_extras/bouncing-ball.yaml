@@ -1,0 +1,27 @@
+sample:
+  caption: "One student's tennis ball on a hard floor"
+  columns: ["Ball", "Floor", "Drop height (cm)", "Bounce height (cm)", "Energy kept (%)"]
+  rows:
+    - ["Tennis ball", "hard", "20", "12", "60"]
+    - ["Tennis ball", "hard", "60", "32", "53"]
+    - ["Tennis ball", "hard", "100", "55", "55"]
+    - ["Tennis ball", "hard", "140", "79", "56"]
+    - ["Tennis ball", "hard", "200", "108", "54"]
+  plot: {xcol: 2, ycol: 3}
+  look_for:
+    - "The points make a straight line through the origin: double the drop, double the bounce."
+    - "The tennis ball keeps about 55% of its energy; small drops vary most because of reading error."
+    - "On carpet the same ball keeps only about 41%, and a super ball keeps about 80%."
+differentiation:
+  support:
+    - "Start with 100 cm and read the top of the bounce at eye level against the ruler."
+    - "Energy kept (%) = bounce height ÷ drop height × 100. Try 55 ÷ 100 × 100 first."
+    - "Sentence starter: When the drop height doubles, the bounce height ___."
+  challenge:
+    - "Predict the bounce of a tennis ball dropped from 300 cm. Would air resistance change your answer?"
+    - "The 20 cm drop gave 60%. Why are small drops less reliable, and how could you improve them?"
+  eal:
+    - {word: "drop height", simple: "how high the ball starts", icon: "📏"}
+    - {word: "bounce", simple: "the ball goes back up after it hits the floor", icon: "🏀"}
+    - {word: "energy", simple: "what makes things move or change", icon: "⚡"}
+    - {word: "transfer", simple: "move from one place to another", icon: "➡️"}

@@ -1,0 +1,28 @@
+sample:
+  caption: "0.50 kg trolley, runway tilted to cancel friction, 1 to 6 masses"
+  columns: ["Force (N)", "Trolley (kg)", "Friction cancelled", "Gate 1 (s)", "Gate 2 (s)", "Acceleration (m/s²)"]
+  rows:
+    - ["0.20", "0.50", "yes", "0.232", "0.125", "0.38"]
+    - ["0.39", "0.50", "yes", "0.167", "0.090", "0.73"]
+    - ["0.59", "0.50", "yes", "0.139", "0.075", "1.05"]
+    - ["0.78", "0.50", "yes", "0.122", "0.066", "1.35"]
+    - ["0.98", "0.50", "yes", "0.111", "0.060", "1.64"]
+    - ["1.18", "0.50", "yes", "0.103", "0.056", "1.87"]
+  plot: {xcol: 0, ycol: 5}
+  look_for:
+    - "Doubling the force roughly doubles the acceleration: 0.39 N gives 0.73, 0.78 N gives 1.35 m/s²."
+    - "The points make a nearly straight line through the origin, bending slightly at large forces."
+    - "Gate 2 times are shorter than Gate 1 because the trolley is speeding up."
+differentiation:
+  support:
+    - "Each 20 g mass adds about 0.20 N of pulling force. Fill the force column first."
+    - "Sentence starter: When the force doubled, the acceleration …"
+    - "Hint: a shorter time through a gate means the trolley was moving faster."
+  challenge:
+    - "The line bends slightly. Explain why, using the mass of the hanging masses."
+    - "Predict the acceleration for 0.59 N with the 1.00 kg trolley, then check it in the lab."
+  eal:
+    - {word: "force", simple: "a push or a pull", icon: "💪"}
+    - {word: "mass", simple: "how much matter something has", icon: "⚖️"}
+    - {word: "acceleration", simple: "how quickly something speeds up", icon: "🚀"}
+    - {word: "light gate", simple: "a sensor that times an object passing through", icon: "⏱️"}

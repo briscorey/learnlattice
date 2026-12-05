@@ -1,0 +1,28 @@
+sample:
+  caption: "One run on sooty bark, starting with 5% dark moths (200 moths)"
+  columns: ["Bark", "Generation", "Dark moths", "Pale moths", "Dark moths (%)"]
+  rows:
+    - ["sooty", "0", "10", "190", "5.0"]
+    - ["sooty", "4", "63", "137", "31.5"]
+    - ["sooty", "8", "164", "36", "82.0"]
+    - ["sooty", "12", "189", "11", "94.5"]
+    - ["sooty", "16", "199", "1", "99.5"]
+    - ["sooty", "20", "200", "0", "100.0"]
+  plot: {xcol: 1, ycol: 4}
+  look_for:
+    - "The dark moths rise slowly at first, then quickly, then level off near 100%."
+    - "Dark moths pass 90% after about 12 generations on sooty bark."
+    - "A repeat run gives slightly different numbers because chance decides which moths breed."
+differentiation:
+  support:
+    - "Hint: on sooty bark, which colour moth is harder for a bird to see?"
+    - "Sentence starter: The dark moths became more common because birds ate more …"
+    - "Dark moths (%) = dark moths ÷ 200 × 100. Check one row with a calculator."
+  challenge:
+    - "Predict the graph for 95% dark moths on lichen bark. Sketch it and explain its shape."
+    - "Why does the line rise fastest in the middle generations rather than at the start?"
+  eal:
+    - {word: "population", simple: "all the moths of one kind living in a place", icon: "🦋"}
+    - {word: "camouflage", simple: "colours that help an animal hide", icon: "🌳"}
+    - {word: "survive", simple: "stay alive", icon: "💚"}
+    - {word: "generation", simple: "parents, then their young, then their young", icon: "👪"}

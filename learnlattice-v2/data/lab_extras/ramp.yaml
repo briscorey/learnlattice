@@ -1,0 +1,27 @@
+sample:
+  caption: "One student's results with light gates, 1.00 m ramp"
+  columns: ["Height (cm)", "Timed with", "Time for 1.00 m (s)", "Average speed (m/s)"]
+  rows:
+    - ["10", "light gates", "1.69", "0.59"]
+    - ["20", "light gates", "1.20", "0.83"]
+    - ["30", "light gates", "0.98", "1.02"]
+    - ["40", "light gates", "0.85", "1.18"]
+    - ["50", "light gates", "0.76", "1.32"]
+  plot: {xcol: 0, ycol: 3}
+  look_for:
+    - "Speed goes up as the ramp gets higher, but the graph curves and flattens."
+    - "Doubling the height from 20 cm to 40 cm does not double the speed (0.83 to 1.18 m/s)."
+    - "Light gate times are not scattered; hand stopwatch repeats would spread by about 0.15 s."
+differentiation:
+  support:
+    - "Average speed = 1.00 m ÷ time. Work out the 10 cm row first, then the rest."
+    - "Change only the height. Keep the same ball, and let go without pushing."
+    - "Sentence starter: When the ramp is higher, the ball takes ... time, so its speed is ..."
+  challenge:
+    - "Predict the speed for a 60 cm ramp. Use the shape of your graph, not a straight line."
+    - "Compare three stopwatch times with one light gate time. Which method is more accurate, and why?"
+  eal:
+    - {word: "height", simple: "how tall the top of the ramp is", icon: "📏"}
+    - {word: "speed", simple: "how far something goes each second", icon: "🏃"}
+    - {word: "average", simple: "the usual value, found by sharing out the total", icon: "➗"}
+    - {word: "stopwatch", simple: "a clock you start and stop to time something", icon: "⏱️"}

@@ -1,0 +1,28 @@
+sample:
+  caption: "One student's results for air in a sealed syringe at 20 °C"
+  columns: ["Temperature (°C)", "Volume (cm³)", "Pressure (kPa)", "p × V (kPa cm³)", "1 / V (per cm³)"]
+  rows:
+    - ["20", "60", "100", "6000", "0.017"]
+    - ["20", "50", "120", "6000", "0.020"]
+    - ["20", "40", "151", "6040", "0.025"]
+    - ["20", "30", "199", "5970", "0.033"]
+    - ["20", "20", "300", "6000", "0.050"]
+    - ["20", "15", "401", "6015", "0.067"]
+  plot: {xcol: 1, ycol: 2}
+  look_for:
+    - "Halving the volume from 60 to 30 cm³ doubles the pressure from 100 to about 200 kPa."
+    - "p × V stays close to 6000; small differences come from reading the gauge."
+    - "The graph is a curve, not a straight line; pressure against 1 / V would be straight."
+differentiation:
+  support:
+    - "Push the plunger in 5 cm³ at a time and read the gauge after every push."
+    - "Partly filled table: at 60 cm³ the pressure is 100 kPa, so p × V = 6000."
+    - "Sentence starter: As the volume gets smaller, the pressure ..."
+  challenge:
+    - "Use p × V = 6000 to predict the pressure at 10 cm³. Why might a real syringe not reach it?"
+    - "At 60 °C the pressure at 30 cm³ is about 227 kPa. Explain why, using particles."
+  eal:
+    - {word: "pressure", simple: "how hard something pushes on an area", icon: "🎈"}
+    - {word: "volume", simple: "how much space something takes up", icon: "📦"}
+    - {word: "particle", simple: "a very tiny piece of matter", icon: "⚫"}
+    - {word: "sealed", simple: "closed so nothing can get in or out", icon: "🔒"}

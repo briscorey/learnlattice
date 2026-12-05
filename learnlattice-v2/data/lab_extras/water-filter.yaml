@@ -1,0 +1,27 @@
+sample:
+  caption: "One group's filter designs, 200 cm³ of muddy water (about 400 NTU)"
+  columns: ["Before filtering", "Layers, top to bottom", "Time to filter (s)", "Volume (cm³)", "Turbidity (NTU)"]
+  rows:
+    - ["none", "Gravel, Coarse sand, Fine sand", "126", "185", "104.7"]
+    - ["none", "Fine sand, Coarse sand, Gravel", "437", "185", "104.7"]
+    - ["none", "Gravel, Coarse sand, Activated charcoal", "100", "185", "74.0"]
+    - ["none", "Gravel, Fine sand, Activated charcoal", "189", "185", "34.8"]
+    - ["settled", "Gravel, Coarse sand, Fine sand", "125", "185", "87.5"]
+    - ["alum + settled", "Gravel, Coarse sand, Fine sand", "125", "185", "9.8"]
+  look_for:
+    - "Fine sand on top clogs: same clarity, but more than three times as slow."
+    - "Charcoal and fine sand together give much clearer water, but it flows more slowly."
+    - "Alum then settling gives the clearest water, yet 9.8 NTU still looks cloudy and is not safe."
+differentiation:
+  support:
+    - "Start with coarse layers on top and fine layers at the bottom."
+    - "Change one layer at a time, and pour the same muddy water each time."
+    - "Sentence starter: The clearest water came from ... because the layers ..."
+  challenge:
+    - "Is the fastest filter or the clearest filter better for a village? Use the data to argue."
+    - "Why does putting fine sand on top slow the flow so much? Explain using particle sizes."
+  eal:
+    - {word: "muddy", simple: "water with soil mixed in", icon: "🟤"}
+    - {word: "clear", simple: "easy to see through", icon: "💧"}
+    - {word: "layer", simple: "one flat level on top of another", icon: "🥪"}
+    - {word: "flow", simple: "to move along like water", icon: "🚰"}

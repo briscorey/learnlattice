@@ -1,0 +1,27 @@
+sample:
+  caption: "One student's temperatures after 10 minutes, water starting at 80 °C"
+  columns: ["Material", "Lid", "Time (min)", "Temperature (°C)"]
+  rows:
+    - ["Nothing", "no", "10", "60.0"]
+    - ["Aluminium foil", "no", "10", "62.5"]
+    - ["Newspaper", "no", "10", "64.0"]
+    - ["Bubble wrap", "no", "10", "68.0"]
+    - ["Cotton wool", "no", "10", "70.0"]
+    - ["Cotton wool", "yes", "10", "72.5"]
+  look_for:
+    - "The unwrapped beaker cools fastest; cotton wool keeps the water hottest."
+    - "Adding a lid to cotton wool keeps the water another 2.5 °C warmer."
+    - "Every beaker starts at 80 °C, so the 10-minute readings are a fair test."
+differentiation:
+  support:
+    - "Run the unwrapped beaker first. It is the control you compare everything with."
+    - "Sentence starter: The best insulator was … because after 10 minutes the water was …"
+    - "Hint: a higher temperature after 10 minutes means the material lets less heat escape."
+  challenge:
+    - "Work out the temperature drop in 10 minutes for each material. Which halves the drop of the control best?"
+    - "Predict the temperature after 20 minutes with cotton wool and a lid, then test it in the lab."
+  eal:
+    - {word: "insulator", simple: "a material that slows down heat moving", icon: "🧣"}
+    - {word: "temperature", simple: "how hot or cold something is", icon: "🌡️"}
+    - {word: "cool down", simple: "get less hot over time", icon: "❄️"}
+    - {word: "lid", simple: "a cover on top of the beaker", icon: "🫙"}

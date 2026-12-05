@@ -1,0 +1,27 @@
+sample:
+  caption: "One student's results for five foods"
+  columns: ["Food", "Test", "Colour seen", "Present?"]
+  rows:
+    - ["Bread", "Iodine (starch)", "blue-black", "yes"]
+    - ["Bread", "Biuret (protein)", "pale lilac", "yes"]
+    - ["Apple", "Benedict's, heated (sugar)", "brick red", "yes"]
+    - ["Egg white", "Biuret (protein)", "purple", "yes"]
+    - ["Milk", "Ethanol emulsion (fat)", "cloudy white", "yes"]
+    - ["Potato", "Benedict's, heated (sugar)", "blue", "no"]
+  look_for:
+    - "A colour change means the nutrient is there; no change (Benedict's stays blue) means none was found."
+    - "Stronger colours mean more of the nutrient: purple shows more protein than pale lilac."
+    - "Milk is the only food here that contains sugar, protein and fat."
+differentiation:
+  support:
+    - "Keep the colour key card next to you and compare each tube with it."
+    - "Hint: do one test on every food before moving to the next test."
+    - "Sentence starter: Bread contains starch because the iodine turned ..."
+  challenge:
+    - "Bread tests weakly for sugar but strongly for starch. Suggest where the sugar might come from."
+    - "Explain why the tests tell you which nutrients are present but not exactly how much."
+  eal:
+    - {word: "nutrient", simple: "something in food that your body needs", icon: "🍎"}
+    - {word: "starch", simple: "a type of carbohydrate found in bread and potatoes", icon: "🥔"}
+    - {word: "protein", simple: "a nutrient for growth and repair, found in eggs and meat", icon: "🥚"}
+    - {word: "reagent", simple: "a chemical you add to test for something", icon: "🧪"}

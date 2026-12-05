@@ -1,0 +1,28 @@
+sample:
+  caption: "One student's iron nail at 1.0 A"
+  columns: ["Turns", "Current (A)", "Core", "Paperclips lifted"]
+  rows:
+    - ["10", "1.0", "iron", "1"]
+    - ["20", "1.0", "iron", "3"]
+    - ["30", "1.0", "iron", "4"]
+    - ["40", "1.0", "iron", "5"]
+    - ["50", "1.0", "iron", "7"]
+    - ["60", "1.0", "iron", "7"]
+  plot: {xcol: 0, ycol: 3}
+  look_for:
+    - "More turns lift more paperclips: roughly a straight line through the origin."
+    - "Points scatter by about one clip, so repeat each test and take the mean."
+    - "At 60 turns and 2.5 A the nail lifts about 18 clips; with no core only 0 to 1."
+differentiation:
+  support:
+    - "Keep the current at 1.0 A and the iron nail for every test. Change only the turns."
+    - "Count the clips that hang in the chain, then switch off and count again to check."
+    - "Sentence starter: When I added more turns, the number of paperclips ___."
+  challenge:
+    - "Use the model clips = 0.12 × turns × current to predict 40 turns at 2.0 A. Then test it."
+    - "Why is counting paperclips a rough way to measure strength? Suggest a better method."
+  eal:
+    - {word: "magnet", simple: "something that pulls iron towards it", icon: "🧲"}
+    - {word: "coil", simple: "wire wrapped round and round", icon: "🌀"}
+    - {word: "turns", simple: "how many times the wire goes round", icon: "🔄"}
+    - {word: "current", simple: "how much electricity flows", icon: "🔌"}

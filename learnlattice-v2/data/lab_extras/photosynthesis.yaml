@@ -1,0 +1,28 @@
+sample:
+  caption: "One count per distance, plenty of NaHCO₃, water at 25 °C"
+  columns: ["Distance (cm)", "Light intensity (relative)", "NaHCO₃", "Temp (°C)", "Bubbles per minute"]
+  rows:
+    - ["5", "4.00", "plenty", "25", "41"]
+    - ["10", "1.00", "plenty", "25", "26"]
+    - ["20", "0.25", "plenty", "25", "9"]
+    - ["30", "0.11", "plenty", "25", "7"]
+    - ["40", "0.06", "plenty", "25", "5"]
+    - ["50", "0.04", "plenty", "25", "4"]
+  plot: {xcol: 0, ycol: 4}
+  look_for:
+    - "Bubbles per minute fall as the lamp moves away, quickly at first, then slowly."
+    - "Twice as far away means only a quarter of the light."
+    - "Single counts are uneven, so repeat each distance and take a mean."
+differentiation:
+  support:
+    - "Hint: move only the lamp. Keep the pondweed, water temperature and NaHCO₃ the same."
+    - "Sentence starter: When the lamp was closer, the pondweed made … bubbles because …"
+    - "Count bubbles in tally marks of five so you do not lose count."
+  challenge:
+    - "Moving from 10 cm to 5 cm gives 4 times the light but not 4 times the bubbles. Why?"
+    - "Predict the bubble count at 10 cm with no NaHCO₃ added, then test your prediction."
+  eal:
+    - {word: "photosynthesis", simple: "how plants use light to make food", icon: "🌱"}
+    - {word: "oxygen", simple: "the gas in the bubbles that plants give out", icon: "🫧"}
+    - {word: "light intensity", simple: "how bright the light is", icon: "💡"}
+    - {word: "distance", simple: "how far apart two things are", icon: "📏"}

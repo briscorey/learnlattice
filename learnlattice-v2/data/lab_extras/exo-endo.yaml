@@ -1,0 +1,27 @@
+sample:
+  caption: "One student's results after 2 minutes, starting at 20 °C"
+  columns: ["Reaction", "Spatulas", "Container", "Final temp (°C)", "Biggest change (°C)", "Exo or endo?"]
+  rows:
+    - ["HCl + NaOH", "–", "polystyrene", "26.5", "+6.5", "exothermic"]
+    - ["Mg + HCl", "1", "polystyrene", "31.0", "+11.0", "exothermic"]
+    - ["Citric + NaHCO₃", "1", "polystyrene", "15.0", "-5.0", "endothermic"]
+    - ["NH₄NO₃ in water", "1", "polystyrene", "12.0", "-8.0", "endothermic"]
+    - ["NH₄NO₃ in water", "2", "polystyrene", "4.0", "-16.0", "endothermic"]
+    - ["Mg + HCl", "1", "glass", "25.0", "+6.0", "exothermic"]
+  look_for:
+    - "A rise in temperature means exothermic; a fall means endothermic."
+    - "Two spatulas of ammonium nitrate double the change, from -8.0 to -16.0 °C."
+    - "In the glass beaker the change is smaller, and the temperature drifts back towards 20 °C."
+differentiation:
+  support:
+    - "Write the start temperature first. Then the biggest change is final temperature minus 20 °C."
+    - "Hint: thermometer going up means exothermic. Thermometer going down means endothermic."
+    - "Sentence starter: This reaction is endothermic because the temperature ..."
+  challenge:
+    - "Predict the biggest change for three spatulas of ammonium nitrate. Would a real cup reach that? Explain."
+    - "Explain why the glass beaker reading for Mg + HCl peaks and then falls, using the idea of energy transfer."
+  eal:
+    - {word: "exothermic", simple: "gives out heat, so it gets warmer", icon: "🔥"}
+    - {word: "endothermic", simple: "takes in heat, so it gets colder", icon: "❄️"}
+    - {word: "surroundings", simple: "everything around the reaction, like the water and the air", icon: "🌍"}
+    - {word: "insulate", simple: "stop heat from getting in or out", icon: "🧤"}

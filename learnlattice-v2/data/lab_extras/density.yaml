@@ -1,0 +1,28 @@
+sample:
+  caption: "One student's objects in water and salt water"
+  columns: ["Object", "Mass (g)", "Volume (cm³)", "Density (g/cm³)", "Liquid", "Floats or sinks"]
+  rows:
+    - ["Pine wood block", "24.0", "48", "0.50", "Water", "floats"]
+    - ["Candle wax", "27.0", "30", "0.90", "Water", "floats"]
+    - ["Rubber stopper", "20.7", "18", "1.15", "Water", "sinks"]
+    - ["Rubber stopper", "20.7", "18", "1.15", "Salt water", "floats"]
+    - ["Granite pebble", "37.8", "14", "2.70", "Water", "sinks"]
+    - ["Steel bolt", "46.8", "6", "7.80", "Water", "sinks"]
+  plot: {xcol: 2, ycol: 1}
+  look_for:
+    - "Objects with density below 1.00 g/cm³ float in water; denser ones sink."
+    - "The rubber stopper sinks in water but floats in salt water (1.20 g/cm³)."
+    - "The steel bolt is lightest by volume but the densest: mass alone does not decide."
+differentiation:
+  support:
+    - "Density = mass ÷ volume. Try the wood first: 24.0 ÷ 48."
+    - "Read the measuring cylinder at eye level, at the bottom of the curved surface."
+    - "Sentence starter: It floats because its density is ___ than the liquid's."
+  challenge:
+    - "The granite pebble and the aluminium block have different masses but the same density. Explain how."
+    - "Predict which objects would float in a liquid of density 1.50 g/cm³."
+  eal:
+    - {word: "density", simple: "how tightly packed the mass is", icon: "🧱"}
+    - {word: "float", simple: "stay on top of the water", icon: "🛟"}
+    - {word: "sink", simple: "go down to the bottom", icon: "⚓"}
+    - {word: "volume", simple: "how much space something takes up", icon: "📦"}

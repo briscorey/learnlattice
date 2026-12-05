@@ -1,0 +1,25 @@
+sample:
+  caption: "One trial: 30 s stir, sand not rinsed, boiled dry"
+  columns: ["Step reached", "Iron (g)", "Sand, dried (g)", "Salt (g)", "Total (g)"]
+  rows:
+    - ["Iron removed", "5.00", "–", "–", "5.00"]
+    - ["Water added and stirred", "5.00", "–", "–", "5.00"]
+    - ["Filtered", "5.00", "11.09", "–", "16.09"]
+    - ["Filtrate evaporated", "5.00", "11.09", "3.68", "19.77"]
+  look_for:
+    - "The sand dish weighs 11.09 g, more than 10.00 g, so salt is still mixed in."
+    - "Only 3.68 g of salt (74%) came back: short stirring, no rinsing and spitting lose salt."
+    - "The total is close to 20.00 g, so little was lost overall."
+differentiation:
+  support:
+    - "Use the magnet first, while everything is dry. Then add water."
+    - "Percentage recovered = mass recovered ÷ starting mass × 100. Try it for salt."
+    - "Sentence starter: Salt can be separated from sand because salt ... and sand ..."
+  challenge:
+    - "Change one choice at a time. Which change recovers the most extra salt, and why?"
+    - "The iron dish reads 5.00 g. Is it pure iron? Explain how you could check."
+  eal:
+    - {word: "mixture", simple: "different things mixed together but not joined", icon: "🥣"}
+    - {word: "dissolve", simple: "when a solid mixes into water and seems to disappear", icon: "🧂"}
+    - {word: "filter", simple: "paper that lets water through but stops solid bits", icon: "🫖"}
+    - {word: "magnet", simple: "an object that pulls iron towards it", icon: "🧲"}

@@ -168,7 +168,7 @@ insulation:
     - {term: "Rate of cooling", def: "How fast the temperature falls, in °C per minute."}
   myth: "Insulators make things hot, like a coat warming you up."
   truth: "Insulators only slow heat transfer. They keep hot things hot and cold things cold."
-  expect: "No insulation cools fastest. Wool or foam with a lid cools slowest. A lid makes a big difference because it stops evaporation."
+  expect: "No insulation cools fastest. Cotton wool with a lid cools slowest, then bubble wrap, newspaper and foil. A lid makes a big difference because it stops evaporation."
   world: "Lofts, double glazing and winter coats all trap air to insulate."
 
 microscope:
@@ -432,7 +432,7 @@ natural-selection:
     - {term: "Camouflage", def: "Colours or patterns that help an organism blend into its surroundings."}
   myth: "The moths changed colour to match the soot."
   truth: "No moth changes colour. Dark moths already existed; more of them survived and bred, so the population changed."
-  expect: "On sooty bark, dark moths rise from 5% to over 90% in about 15–20 generations. On lichen bark, pale moths take over. Repeats differ slightly because of chance."
+  expect: "On sooty bark, dark moths rise from 5% to over 90% in about 10–12 generations. On lichen bark, pale moths take over. Repeats differ slightly because of chance."
   world: "Bacteria becoming resistant to antibiotics is natural selection happening today."
 
 bouncing-ball:

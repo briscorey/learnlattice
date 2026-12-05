@@ -1,0 +1,25 @@
+sample:
+  caption: "One student's end points, one tablet of each remedy"
+  columns: ["Remedy", "Acid added (cm³)", "pH", "Indicator colour", "Price per tablet ($)"]
+  rows:
+    - ["A (CaCO₃)", "20.0", "3.8", "orange", "0.08"]
+    - ["B (Mg(OH)₂)", "20.6", "3.8", "orange", "0.12"]
+    - ["C (NaHCO₃)", "14.4", "3.0", "orange", "0.05"]
+    - ["D (Al + Mg)", "29.2", "3.2", "orange", "0.15"]
+  look_for:
+    - "Each row is the first reading after the colour change, so the end point is just below it."
+    - "Remedy D neutralises the most acid per tablet; C neutralises the least."
+    - "C is the best value: about $0.0035 per cm³ of acid, against $0.0040 for A."
+differentiation:
+  support:
+    - "Add 5 cm³ at a time until the colour starts to change, then go back and use 0.2 cm³."
+    - "Sentence starter: Remedy ___ needed the most acid, so it neutralises ___."
+    - "Best value = price per tablet ÷ acid added. Try it for Remedy A first: 0.08 ÷ 20.0."
+  challenge:
+    - "Remedy D has only 400 mg of base but beats 500 mg of calcium carbonate. Explain why."
+    - "Why must you add 0.2 cm³ at a time near the end point? How would 5 cm³ steps change your results?"
+  eal:
+    - {word: "acid", simple: "a sour liquid; stomach acid can cause pain", icon: "🍋"}
+    - {word: "neutralise", simple: "cancel out an acid so it is not acid any more", icon: "⚖️"}
+    - {word: "end point", simple: "the moment the colour changes", icon: "🎯"}
+    - {word: "indicator", simple: "a dye that changes colour with acid", icon: "🌈"}

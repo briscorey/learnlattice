@@ -1,0 +1,28 @@
+sample:
+  caption: "0.10 mol/dm³ hydrochloric acid with universal indicator"
+  columns: ["Indicator", "NaOH added (cm³)", "pH", "Colour"]
+  rows:
+    - ["Universal indicator", "0.00", "1.00", "red"]
+    - ["Universal indicator", "20.00", "1.95", "red"]
+    - ["Universal indicator", "24.00", "2.69", "orange"]
+    - ["Universal indicator", "25.00", "7.00", "green"]
+    - ["Universal indicator", "26.00", "11.29", "indigo"]
+    - ["Universal indicator", "30.00", "11.96", "purple"]
+  plot: {xcol: 1, ycol: 2}
+  look_for:
+    - "The pH stays low for the first 24 cm³, then jumps sharply around 25 cm³."
+    - "Exactly 25.00 cm³ gives pH 7.00 and a green colour: the acid is neutralised."
+    - "After the end point the pH levels off high, above 11."
+differentiation:
+  support:
+    - "Hint: add 5 cm³ at a time, then switch to single drops between 24 and 26 cm³."
+    - "Sentence starter: The pH changed fastest when … because …"
+    - "Colour key: red and orange mean acid, green means neutral, blue and purple mean alkali."
+  challenge:
+    - "Predict the volume of alkali needed to neutralise 0.20 mol/dm³ acid. Explain using the amount of acid."
+    - "Phenolphthalein turns pink only above pH 8.2. Why is it still a good indicator for this reaction?"
+  eal:
+    - {word: "acid", simple: "a liquid with a pH below 7", icon: "🍋"}
+    - {word: "alkali", simple: "a liquid with a pH above 7", icon: "🧼"}
+    - {word: "neutral", simple: "pH 7, not acid and not alkali", icon: "⚖️"}
+    - {word: "indicator", simple: "a dye that changes colour with pH", icon: "🌈"}

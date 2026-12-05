@@ -1,0 +1,28 @@
+sample:
+  caption: "One student's results at pH 7, oxygen collected in 60 s"
+  columns: ["Temperature (°C)", "pH", "Oxygen in 60 s (cm³)"]
+  rows:
+    - ["10", "7", "6"]
+    - ["20", "7", "11"]
+    - ["30", "7", "20"]
+    - ["40", "7", "32"]
+    - ["50", "7", "33"]
+    - ["60", "7", "7"]
+  plot: {xcol: 0, ycol: 2}
+  look_for:
+    - "Oxygen roughly doubles for every 10 °C rise up to about 40 °C."
+    - "The peak is between 40 and 50 °C; test 45 °C to find the optimum more exactly."
+    - "Above 50 °C the volume drops sharply because the enzyme is denatured."
+differentiation:
+  support:
+    - "Start with 30 °C, then go up 10 °C at a time and write each volume straight away."
+    - "Sentence starter: As the temperature rises to 40 °C, the volume of oxygen ..."
+    - "Hint: draw a smooth curve through your points, not a dot-to-dot line, to find the peak."
+  challenge:
+    - "At 40 °C the pH 4 and pH 10 tubes both give about 6 cm³. Explain why pH 7 gives five times more."
+    - "Cooling the 60 °C tube back to 40 °C does not bring the rate back. What does this tell you about denaturing?"
+  eal:
+    - {word: "enzyme", simple: "a protein that makes a reaction in a living thing go faster", icon: "🧬"}
+    - {word: "optimum", simple: "the best temperature, where the enzyme works fastest", icon: "🎯"}
+    - {word: "denatured", simple: "changed shape so it stops working", icon: "🔥"}
+    - {word: "rate", simple: "how fast something happens", icon: "⏱️"}

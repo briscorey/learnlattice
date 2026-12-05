@@ -172,3 +172,38 @@ body.dk{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:var(--ink
   .dk-slide>.rtable,.dk-slide>.goals,.dk-slide>.words,.dk-slide>.vars,.dk-slide>.mission,.dk-slide>.plen,.dk-slide>.myth,.dk-slide>.truth,.dk-slide>.meet{width:100%}
   .s-hook,.s-predict{align-items:center!important}
 }
+
+/* Differentiation slide */
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:100%}
+.dcol{padding:22px 26px;border-radius:24px;background:#fff;box-shadow:0 8px 24px rgba(31,42,46,.08)}
+.dcol b{display:block;font:700 28px/1.1 'Atkinson Hyperlegible',sans-serif;margin-bottom:12px}
+.dcol ul{margin:0;padding-left:24px;display:grid;gap:10px}
+.dcol li{font-size:23px;line-height:1.35}
+.d-support{border-top:12px solid var(--green)}.d-support b{color:var(--green)}
+.d-challenge{border-top:12px solid var(--pink)}.d-challenge b{color:var(--pink)}
+.eal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%;margin-top:20px}
+.ew{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,var(--cw),#fff);border:2px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.ei{font-size:30px;line-height:1}
+.ew b{font-size:22px}.ew small{font-size:17px;line-height:1.3;color:var(--muted)}
+/* Sample results slide */
+.s-sample h2{font-size:38px!important;margin-bottom:18px!important}
+.smp{display:grid;grid-template-columns:1fr;gap:24px;width:100%;align-items:center}
+.smp--plot{grid-template-columns:1.15fr .85fr}
+.stable{width:100%;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(31,42,46,.1);font-size:20px;table-layout:fixed}
+.stable th{background:var(--c);color:#fff;padding:12px 8px;font-weight:700;line-height:1.2;font-size:17px}
+.stable td{padding:10px 8px;text-align:center;border-bottom:2px solid #E6ECE9;font-variant-numeric:tabular-nums}
+.stable tr:nth-child(even) td{background:#f7faf9}
+.sgraph{width:100%;background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(31,42,46,.1)}
+.sgraph .ax{stroke:#1F2A2E;stroke-width:2}.sgraph .zero{stroke:#94a3b8;stroke-dasharray:6 5}
+.sgraph .ln{fill:none;stroke:var(--c);stroke-width:3;stroke-opacity:.55}
+.sgraph .pt{fill:var(--c);stroke:#fff;stroke-width:2.5}
+.sgraph .at{font:700 15px 'Atkinson Hyperlegible',sans-serif;fill:#1F2A2E}.sgraph .tk{font:600 14px 'Atkinson Hyperlegible',sans-serif;fill:#5C6366}
+.lookfor{margin:20px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:12px;width:100%}
+.lookfor li{font-size:21px;line-height:1.3;padding:10px 18px;border-radius:999px;background:#fff;box-shadow:0 4px 12px rgba(31,42,46,.08)}
+.lookfor li::before{content:"✔ ";color:var(--green);font-weight:800}
+@media print{.diff,.eal,.smp,.lookfor{width:100%}}
+/* keep text-heavy sample tables on the slide */
+.stable{font-size:17px}.stable th{font-size:15px;padding:9px 6px}.stable td{padding:6px 6px;line-height:1.25}
+.s-sample h2{font-size:32px!important;margin-bottom:14px!important}
+.lookfor{margin-top:14px;gap:8px}.lookfor li{font-size:18px;padding:8px 14px}
+.s-sample.on{padding-top:44px;padding-bottom:40px}

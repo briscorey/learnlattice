@@ -1,0 +1,28 @@
+sample:
+  caption: "One student's control dish: 20 cress seeds, moist, 20 °C, light"
+  columns: ["Conditions", "Day", "Germinated (of 20)", "Germinated (%)"]
+  rows:
+    - ["moist, 20 °C, light", "1", "0", "0"]
+    - ["moist, 20 °C, light", "2", "7", "35"]
+    - ["moist, 20 °C, light", "3", "14", "70"]
+    - ["moist, 20 °C, light", "4", "16", "80"]
+    - ["moist, 20 °C, light", "5", "18", "90"]
+    - ["moist, 20 °C, light", "7", "18", "90"]
+  plot: {xcol: 1, ycol: 3}
+  look_for:
+    - "No seeds germinate on day 1; most germinate between day 2 and day 4."
+    - "The line levels off at about 90%: a few seeds never germinate, even in good conditions."
+    - "Compare other dishes with this control: change only one condition at a time."
+differentiation:
+  support:
+    - "Run the control dish first: moist, 20 °C, light. Then change only one thing."
+    - "Hint: to get a percentage, multiply the number germinated by 5 (because there are 20 seeds)."
+    - "Sentence starter: The seeds in the dry dish did not germinate because ..."
+  challenge:
+    - "Seeds in the fridge germinate more slowly. Predict when they would reach 90%, and explain why."
+    - "Flooded seeds have water but few germinate. Explain what else seeds need, and why."
+  eal:
+    - {word: "germinate", simple: "when a seed starts to grow a root and shoot", icon: "🌱"}
+    - {word: "seed", simple: "the small part of a plant that can grow into a new plant", icon: "🌰"}
+    - {word: "moist", simple: "a little bit wet", icon: "💧"}
+    - {word: "control", simple: "the normal set-up you compare the others with", icon: "⚖️"}

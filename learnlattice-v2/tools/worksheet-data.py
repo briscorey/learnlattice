@@ -7,6 +7,8 @@ def js_str(s): return s.replace("\\'", "'")
 for md in sorted(glob.glob(os.path.join(ROOT, "content/labs/*.md"))):
     if md.endswith("_index.md"): continue
     text = open(md, encoding="utf-8").read()
+    if re.search(r"^worksheet_lock:\s*true", text, re.M):
+        print(os.path.basename(md), "locked, skipped"); continue
     lab = re.search(r'^lab:\s*"?([\w-]+)', text, re.M).group(1)
     js = open(os.path.join(ROOT, "static/js/labs", lab + ".js"), encoding="utf-8").read()
     cols = re.search(r"columns:\s*\[(.*?)\]\s*[,}]", js, re.S)
