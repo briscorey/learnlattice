@@ -2,7 +2,6 @@
 {{ $resourceTypes := slice
   (dict "title" "Investigation Packs" "label" "Investigation Pack" "url" "/resources/")
   (dict "title" "Lab Activities" "label" "Lab Activity" "url" "/resources/")
-  (dict "title" "Interactive Games" "label" "Interactive Game" "url" "/games/")
   (dict "title" "Assessment Toolkit" "label" "Assessment" "url" "/assessment/")
 }}
 {{ $gradeLevels := slice
@@ -51,6 +50,8 @@
         <a href="{{ .url }}">{{ .title }}</a>
           {{ end }}
         {{ end }}
+        <a href="/labs/">Virtual Labs 🧪</a>
+        <a href="/games/">Classroom games (beta)</a>
       </div>
       <div class="footer-col">
         <h4>About</h4>

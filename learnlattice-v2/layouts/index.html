@@ -1,5 +1,7 @@
 {{ define "main" }}
 {{ $resources := where .Site.RegularPages "Section" "resources" }}
+{{ $labs := where .Site.RegularPages "Section" "labs" }}
+{{ $labPicks := slice "reaction-rates" "osmosis" "pendulum" "electrolysis" "microscope" "moon-phases" }}
 {{ $posts := first 2 (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
 
 {{/* Lessons for "What I'd teach this week": rotates one place each week the site rebuilds. */}}
@@ -14,7 +16,7 @@
   (dict "title" "Investigations" "url" "/investigations/" "icon" "magnifier")
   (dict "title" "Enhanced MYP" "url" "/enhanced-myp/" "icon" "compass")
   (dict "title" "Thinking task" "url" "/thinking-task/" "icon" "bulb")
-  (dict "title" "Games" "url" "/games/" "icon" "gamepad")
+  (dict "title" "Virtual Labs" "url" "/labs/" "icon" "flask")
 }}
 {{ $grades := slice
   (dict "n" "6" "url" "/year-levels/grade-6/" "topics" "Number sense, ecosystems, Earth systems" "tone" "copper")
@@ -29,9 +31,10 @@
   <div class="nb-hero-copy">
     <p class="nb-hello ll-hand">Hi, I'm Corey. Grab whatever helps.</p>
     <h1 id="nb-hero-h">Free MYP Science and Maths lessons, <mark class="nb-mark">tried in my classroom first.</mark></h1>
-    <p class="nb-lead">Investigations, assessment guides and games for Grades 6 to 9. Written by a middle school teacher. Free to use, no login.</p>
+    <p class="nb-lead">Investigations, assessment guides and {{ len $labs }} free virtual labs for Grades 6 to 9. Written by a middle school teacher. Free to use, no login.</p>
     <div class="nb-actions">
       <a class="btn-primary nb-btn" href="/resources/">Find a lesson for Monday</a>
+      <a class="btn-secondary nb-btn nb-btn-labs" href="/labs/">🧪 Try a virtual lab</a>
       <a class="btn-secondary nb-btn" href="/students/">I'm a student</a>
     </div>
   </div>
@@ -66,6 +69,27 @@
 <div class="nb-jump" role="navigation" aria-label="Jump to">
   {{ range $jump }}<a href="{{ .url }}">{{ partial "icon.html" .icon }}<span>{{ .title }}</span></a>{{ end }}
 </div>
+
+<section class="nb-labs" aria-labelledby="nb-labs-h">
+  <div class="nb-labs-head">
+    <div>
+      <p class="nb-labs-k">New · free · no login</p>
+      <h2 id="nb-labs-h"><span class="nb-labs-n">{{ len $labs }}</span> virtual science labs</h2>
+      <p class="nb-labs-lead">A real bench, the particles behind it, a results table and a live graph. Predict, run it, then explain.</p>
+    </div>
+    <a class="nb-labs-all" href="/labs/">See all {{ len $labs }} labs →</a>
+  </div>
+  <div class="nb-labs-row">
+    {{ range $i, $s := $labPicks }}{{ with $.Site.GetPage (printf "/labs/%s" $s) }}
+    {{ $t := lower (.Params.topic | default "") }}
+    {{ $c := cond (hasPrefix $t "chemistry") "chem" (cond (hasPrefix $t "biology") "bio" (cond (hasPrefix $t "earth") "earth" "phy")) }}
+    <a class="nb-lab nb-lab-{{ $c }}" href="{{ .RelPermalink }}">
+      <img src="/img/labs/{{ $s }}.webp" alt="The {{ .Title }} virtual lab" width="720" height="450" loading="lazy" decoding="async">
+      <span class="nb-lab-t"><small>{{ index (split (.Params.topic | default "") " · ") 0 }}</small>{{ .Title }}</span>
+    </a>
+    {{ end }}{{ end }}
+  </div>
+</section>
 
 <section class="nb-week" aria-labelledby="nb-week-h">
   <div class="nb-head">
