@@ -1,0 +1,404 @@
+# Regression checks for content agent B's pages (phase 0).
+# Each compute expression recomputes from data printed on the page.
+
+- page: resources/btc-crossing-the-river
+  what: Hook now matches the table (2 children, not 3)
+  contains: ["Three adults and two children need to cross a river"]
+  forbid: ["Three adults and three children need", "C₁, C₂, C₃"]
+- page: resources/btc-crossing-the-river
+  what: Minimum crossings for 3 adults and 2 children (4n + 1)
+  compute: "4*3 + 1"
+  expect: "13"
+  fmt: "d"
+  contains: ["**13 crossings**"]
+- page: resources/btc-crossing-the-river
+  what: Formula for n adults and 2 children
+  contains: ["4n + 1", "| 4 | 2 | 17 |"]
+
+- page: resources/how-far-is-a-light-year
+  what: Light-year in km (300,000 km/s x seconds in a 365-day year)
+  compute: "300000*60*60*24*365"
+  expect: "9,461,000,000,000"
+  tol: 1.0e+9
+  contains: ["9.461 × 10¹² km"]
+- page: resources/how-far-is-a-light-year
+  what: Years to Proxima Centauri (4.24 ly) at Parker Solar Probe record speed 690,000 km/h
+  compute: "round(4.24*9.461e12/690000/(24*365), -2)"
+  expect: "6,600"
+  fmt: ",.0f"
+  forbid: ["250,000 km/h", "about 18,000 years"]
+- page: resources/how-far-is-a-light-year
+  what: Years to Proxima at Voyager 1 speed (61,000 km/h) is over 70,000 (4.24*9.461e12/61000/8760 = 75,070)
+  contains: ["over 70,000 years", "about 61,000 km/h"]
+  forbid: ["fastest spacecraft (about 60,000 km/h)"]
+- page: resources/how-far-is-a-light-year
+  what: Nearest star distance on a 1 cm Sun-marble scale (Sun diameter 1.392 million km), in km
+  compute: "round(4.24*9.461e12/1.392e6/1e5, -1)"
+  expect: "290"
+  fmt: ".0f"
+  forbid: ["270 kilometres away", "270 km away", "fits in the first metre", "the light left when they were born"]
+
+- page: resources/grade-8-compound-interest-investigation
+  what: Doubling ¥1 (Day 1 = ¥1) is worth 2^29 on Day 30 (old hook was 100x too small)
+  compute: "2**29"
+  expect: "536,870,912"
+  fmt: ",d"
+  forbid: ["5,368,709", "¥5,243", "over 5 million"]
+- page: resources/grade-8-compound-interest-investigation
+  what: Day 20 amount of the doubling ¥1
+  compute: "2**19"
+  expect: "524,288"
+  fmt: ",d"
+- page: resources/grade-8-compound-interest-investigation
+  what: Credit card ¥5,000 at 18% after 5 years
+  compute: "5000*1.18**5"
+  expect: "11,439"
+  fmt: ",.0f"
+  forbid: ["¥11,436"]
+- page: resources/grade-8-compound-interest-investigation
+  what: Credit card ¥5,000 at 18% after 10 years
+  compute: "5000*1.18**10"
+  expect: "26,169"
+  fmt: ",.0f"
+  forbid: ["¥26,147"]
+- page: resources/grade-8-compound-interest-investigation
+  what: ¥10,000 at 8% compound after 10, 30, 50 years
+  compute: "10000*1.08**50"
+  expect: "469,016"
+  fmt: ",.0f"
+  contains: ["compound = ¥21,589", "compound = ¥100,627", "compound = ¥469,016"]
+- page: resources/grade-8-compound-interest-investigation
+  what: ¥1,000 at 8% for 40 years, compound
+  compute: "1000*1.08**40"
+  expect: "21,725"
+  fmt: ",.0f"
+- page: resources/grade-8-compound-interest-investigation
+  what: Formulas use KaTeX delimiters, not single dollars
+  contains: ["\\\\(A = P(1 + r)^n\\\\)"]
+  forbid: ["$A = P(1 + r)^n$", "$A = P + Prt"]
+- page: resources/grade-8-compound-interest-investigation
+  what: ¥10,000 at 18% for 5 years more than doubles (22,878), not "nearly doubles"
+  forbid: ["The debt nearly doubles"]
+
+- page: resources/idu-sound-and-harmony
+  what: 9:8 interval peaks coincide every lcm-based 8 cycles of the lower note (not 72)
+  compute: "9*8 // math.gcd(9, 8) // 9"
+  expect: "8"
+  fmt: "d"
+  contains: ["peaks align only every 8 cycles of the lower note (9 of the higher)"]
+  forbid: ["every 72 cycles"]
+- page: resources/idu-sound-and-harmony
+  what: Equal-tempered fifth 2^(7/12)
+  compute: "2**(7/12)"
+  expect: "1.4983"
+  fmt: ".4f"
+- page: resources/idu-sound-and-harmony
+  what: Em-dash damage in title and Lesson 3 heading repaired
+  forbid: ["Mathematics of Music. Sound", "Building a Scale. Pattern"]
+
+- page: resources/btc-the-rope-around-the-earth
+  what: Rope height h = 1/(2 pi) metres
+  compute: "1/(2*math.pi)"
+  expect: "0.159"
+  fmt: ".3f"
+- page: resources/btc-the-rope-around-the-earth
+  what: Pi-measurement template items removed; answer sits in a teacher-only block
+  contains: ["Solution (teacher only)"]
+  forbid: ["Why did every group get a slightly different value for pi?", "Measurement error means the experiment failed", "Pi is exactly 3.14"]
+- page: resources/btc-the-rope-around-the-earth
+  what: Quick check diameter from circumference 314 cm with pi = 3.14
+  compute: "314/3.14"
+  expect: "100"
+  fmt: ".0f"
+- page: resources/how-far-is-a-light-year
+  what: Teacher block closing tag not indented (indented closing div renders as a code block)
+  forbid: ["\n\n    </div>\n"]
+
+- page: resources/geometry-review-g6
+  what: Em-dash damage in title and stage headings repaired
+  contains: ['title: "Geometry Review: Grade 6"', "**Stage 1: Perimeter.**"]
+  forbid: ["Geometry Review. Grade 6", "**Stage 1. Perimeter**."]
+
+- page: resources/grade-6-place-value-detectives
+  what: Raw single-dollar maths removed; template hook replaced
+  forbid: ["$111$", "What makes place value detectives worth investigating?", "related to place value detectives"]
+- page: resources/grade-6-place-value-detectives
+  what: Largest 3-digit base-5 number 444 in base 10
+  compute: "4*5**2 + 4*5 + 4"
+  expect: "124"
+  fmt: "d"
+  contains: ["444₅ = 124", "777₈ = 511", "FF₁₆ = 15 × 16 + 15 = 255"]
+- page: resources/grade-6-place-value-detectives
+  what: Binary 10101 in base 10
+  compute: "2**4 + 2**2 + 1"
+  expect: "21"
+  fmt: "d"
+  contains: ["10101₂ = 21", "25 = 11001₂"]
+- page: resources/grade-6-place-value-detectives
+  what: Base b with b^2 + b + 1 = 100 is not whole (no such base)
+  compute: "(-1 + math.sqrt(1 + 4*99))/2"
+  expect: "9.46"
+  fmt: ".2f"
+
+- page: resources/idu-disease-detectives
+  what: Herd immunity threshold for R0 = 3
+  compute: "(1 - 1/3)*100"
+  expect: "67"
+  fmt: ".0f"
+  contains: ["1 - 1/3 = 67%"]
+- page: resources/idu-disease-detectives
+  what: New cases in round 5 for R = 4 (misconception text)
+  compute: "4**5"
+  expect: "1,024"
+  fmt: ",d"
+- page: resources/idu-disease-detectives
+  what: Template misconceptions/exit ticket and title em-dash damage removed
+  forbid: ["Disease Detectives. Epidemiology", "Checking a few cases proves a formula", "What is the key pattern or formula you discovered today?", '. "infected" cups']
+- page: resources/idu-water-quality-investigation
+  what: Title em-dash damage and template items removed
+  forbid: ["Is Our Water Safe?. A", "Checking a few cases proves a formula", "What is the key pattern or formula you discovered today?", "**Temperature**. affects"]
+
+- page: resources/btc-area-vs-perimeter
+  what: Largest perimeter of 12 tiles (11 shared edges)
+  compute: "4*12 - 2*11"
+  expect: "26"
+  fmt: "d"
+  contains: ["**largest perimeter is 48 − 22 = 26**"]
+- page: resources/btc-area-vs-perimeter
+  what: Smallest perimeter of 12 tiles, 2*ceil(2*sqrt(12))
+  compute: "2*math.ceil(2*math.sqrt(12))"
+  expect: "14"
+  fmt: "d"
+  contains: ["**smallest perimeter is 14**"]
+  forbid: ["isoperimetric inequality**. one of"]
+
+- page: resources/btc-always-sometimes-never
+  what: Answer key present; recipe-doubling misconceptions copied from another page removed
+  contains: ["| 7 | Sometimes | 2 is prime and even |", "| 6 | Sometimes | 4 − 1 = 3 is odd, but 9 − 1 = 8 is even |", "None of the 12 statements is Never True"]
+  forbid: ["To double a recipe, add the same amount again", "What is the key formula or rule you discovered?"]
+- page: resources/btc-always-sometimes-never
+  what: Statement 9 counterexample 3^2 + 1 = 10 is not prime
+  compute: "3**2 + 1"
+  expect: "10"
+  fmt: "d"
+- page: resources/btc-four-consecutive-numbers
+  what: Hook example 27 + 28 + 29 + 30
+  compute: "sum(range(27, 31))"
+  expect: "114"
+  fmt: "d"
+- page: resources/btc-four-consecutive-numbers
+  what: Sum of four consecutive numbers leaves remainder 2 mod 4 (4n + 6)
+  compute: "(sum(range(10, 14))) % 4"
+  expect: "2"
+  fmt: "d"
+  contains: ["**2(2n + 3)**", "all three Criterion B strands"]
+  forbid: ["all four Criterion B strands", "2 × an odd number**. always even", "divisible by 6. why"]
+
+- page: resources/btc-nim-game
+  what: AI drafting text and the wrong "Player 2 wins from 21" claim removed
+  contains: ["**Player 1 wins from 21 counters**"]
+  forbid: ["Wait —", "Wait:", "Player 2 wins from 21 counters", "actually **Player 1 wins"]
+- page: resources/btc-nim-game
+  what: Player 1's first move from 21 leaves a multiple of 4
+  compute: "21 % 4"
+  expect: "1"
+  fmt: "d"
+  contains: ["Player 1 takes 1 counter, leaving 20", "multiples of 6", "1, 5, 9, 13"]
+- page: resources/btc-how-many-squares-on-a-chessboard
+  what: Total squares on an 8x8 board
+  compute: "sum(k*k for k in range(1, 9))"
+  expect: "204"
+  fmt: "d"
+  contains: ["**204 squares**"]
+- page: resources/btc-how-many-squares-on-a-chessboard
+  what: 3x3 positions on 8x8 and em-dash damage in table
+  compute: "(8 - 3 + 1)**2"
+  expect: "36"
+  fmt: "d"
+  forbid: ["|. |", "**all sizes**. 1×1"]
+
+- page: resources/btc-the-broken-calculator
+  what: Most expensive number 1-30 is 24 at 15 presses (8 numbers, 7 operations)
+  compute: "2*len([5, 5, 5, 5, 1, 1, 1, 1]) - 1"
+  expect: "15"
+  fmt: "d"
+  contains: ["**15 presses, for 24**"]
+  forbid: ["Variables are always x", "The pattern is always in the differences", "What is the key formula or rule you discovered?"]
+- page: resources/btc-painting-the-cube
+  what: 10x10x10 painted cube, one-face cubes 6(n-2)^2 (categories sum to 1000)
+  compute: "6*(10 - 2)**2"
+  expect: "384"
+  fmt: "d"
+  contains: ["| 2 | Edge | 12(n−2) | 12 | 24 | 36 | 96 |", "| 1 | Face centre | 6(n−2)² | 6 | 24 | 54 | 384 |", "| 0 | Interior | (n−2)³ | 1 | 8 | 27 | 512 |"]
+
+- page: resources/btc-the-prison-problem
+  what: Josephus survivor for 41 prisoners, 2(n - 2^k) + 1
+  compute: "2*(41 - 2**math.floor(math.log2(41))) + 1"
+  expect: "19"
+  fmt: "d"
+  contains: ["**position 19**"]
+  forbid: ["powers of 2. known as", "**Josephus Problem**. studied"]
+- page: resources/btc-the-locker-problem
+  what: Open lockers out of 1000 = number of squares up to 1000
+  compute: "math.isqrt(1000)"
+  expect: "31"
+  fmt: "d"
+  contains: ["There are **31** open lockers"]
+  forbid: ["3×4. six factors", "3×3. the 3", "Variables are always x"]
+- page: resources/btc-the-locker-problem
+  what: Open lockers with 200 lockers
+  compute: "math.isqrt(200)"
+  expect: "14"
+  fmt: "d"
+  contains: ["14² = 196 ≤ 200 < 15² = 225"]
+
+- page: resources/btc-the-tax-collector
+  what: Optimal Tax Collector score for 1-20 (exhaustive search gives 124, not 130)
+  compute: "sum([19, 15, 10, 20, 16, 14, 12, 18])"
+  expect: "124"
+  fmt: "d"
+  contains: ["**The optimal score for 1-20 is 124 out of 210**", "Claim 19, 15, 10, 20, 16, 14, 12, 18"]
+  forbid: ["130 out of 210", "best early moves**. they", "Global Context. Fairness"]
+- page: resources/btc-the-tax-collector
+  what: Tax Collector's share in the optimal game
+  compute: "sum(range(1, 21)) - 124"
+  expect: "86"
+  fmt: "d"
+- page: resources/btc-the-tax-collector
+  what: Worked example, claiming 18 first
+  compute: "1 + 2 + 3 + 6 + 9"
+  expect: "21"
+  fmt: "d"
+  contains: ["1+2+3+6+9 = 21"]
+- page: resources/btc-the-water-jug-problem
+  what: Acid/pH misconceptions copied from a chemistry page removed; answers added
+  contains: ["6 steps is the shortest route to 4 litres"]
+  forbid: ["All acids are dangerous", "pH 7 is always neutral", "What is the key formula or rule you discovered?"]
+- page: resources/btc-the-water-jug-problem
+  what: Amounts with 6 L and 4 L jugs are multiples of hcf(6, 4)
+  compute: "math.gcd(6, 4)"
+  expect: "2"
+  fmt: "d"
+  contains: ["Only even amounts (2, 4, 6 litres)"]
+
+- page: resources/criterion-b-assessment-number-patterns
+  what: L-shape tiles T = 2n - 1 for Figure 100
+  compute: "2*100 - 1"
+  expect: "199"
+  fmt: "d"
+  contains: ["\\\\(T = 2(50) - 1 = 99\\\\)"]
+  forbid: ["related to criterion b assessment", "Describes observations about criterion b", "central question of Criterion B Assessment", "strand i: select and apply"]
+- page: resources/criterion-b-assessment-geometric-investigation
+  what: Decagon angle sum (the 3-4 student's 1800 guess is wrong, not "correct")
+  compute: "(10 - 2)*180"
+  expect: "1440"
+  fmt: "d"
+  forbid: ["The decagon prediction is correct", "related to criterion b assessment"]
+- page: resources/criterion-b-assessment-geometric-investigation
+  what: 20-gon angle sum
+  compute: "(20 - 2)*180"
+  expect: "3240"
+  fmt: "d"
+  contains: ["ANY convex polygon"]
+- page: resources/criterion-b-assessment-statistical-claims
+  what: Response B combined daily mean from weekday 4.8 and weekend 6.9
+  compute: "(5*4.8 + 2*6.9)/7"
+  expect: "5.4"
+  fmt: ".1f"
+  forbid: ["Student Response A. Achieving", "related to criterion b assessment"]
+- page: resources/criterion-b-assessment-data-investigation
+  what: Title-inserted template text removed
+  forbid: ["related to criterion b assessment", "Describes observations about criterion b", "central question of Criterion B Assessment"]
+- page: resources/criterion-b-exemplar-geometric-growth
+  what: 42 folds of 0.1 mm paper in km
+  compute: "0.1*2**42/1e6"
+  expect: "439,805"
+  fmt: ",.0f"
+- page: resources/criterion-b-exemplar-geometric-growth
+  what: 50 folds is 1.13 x 10^14 mm (old text said 10^11 km, a factor of 1000 out)
+  compute: "0.1*2**50/1e14"
+  expect: "1.13"
+  fmt: ".2f"
+  contains: ["\\approx 1.13 \\times 10^{14}\\\\) mm, which is about 113 million km"]
+  forbid: ["10^{11}\\\\) km", "(iii). 439,804 km. is", "related to what does level 7"]
+- page: resources/criterion-b-exemplar-number-patterns
+  what: 100th term of 3n + 1; strand wording matches MYP Year 3 (not Year 5) for a G7-8 task
+  compute: "3*100 + 1"
+  expect: "301"
+  fmt: "d"
+  forbid: ["Prove, or verify and justify", "Select and apply mathematical problem-solving techniques to discover complex", "related to what does level 7"]
+
+- page: resources/does-the-starting-number-matter
+  what: Sequence C (-3, -1, 1, ...) from y = 2x - 3 at x = 0, 1, 2; rules depend on numbering from 0
+  contains: ["y = 2x + 1, y = 2x + 5 and y = 2x − 3", "2n − 1, 2n + 3 and 2n − 5"]
+  forbid: ["If I flip heads 5 times, tails is due next", "Put a related but simpler version", "| Select a method |"]
+- page: resources/does-the-starting-number-matter
+  what: First term of y = 2x + 100 at x = 3
+  compute: "2*3 + 100"
+  expect: "106"
+  fmt: "d"
+  contains: ["100, 102, 104, 106"]
+
+- page: resources/does-height-predict-shoe-size
+  what: Em-dash damage and title-inserted template text repaired
+  contains: ["- Height (cm): measure", "(age: older children"]
+  forbid: ["correlated. not because", "(age. older", "Describes observations about does height", "central question of Does Height", "squared distances. it typically"]
+
+- page: resources/equation-quest-game
+  what: Em-dash damage in stage list repaired
+  contains: ["1. **Identify:** Name the parts"]
+  forbid: ["**Identify**. Name", "**Brackets**. Expand"]
+- page: resources/fraction-fighter-game
+  what: Em-dash damage in stage list repaired
+  contains: ["1. **See It:** Identify"]
+  forbid: ["**See It**. Identify", "**Real World**. Pizza"]
+
+- page: resources/grade-6-survey-your-school-investigation
+  what: Title-inserted template text removed
+  forbid: ["What makes survey your school worth investigating?", "related to survey your school", "central question of Survey Your School", "### Part A. Criterion"]
+- page: resources/grade-6-tessellation-explorer-investigation
+  what: Interior angle of a regular 11-gon in the answer list
+  compute: "(11 - 2)*180/11"
+  expect: "147.3"
+  fmt: ".1f"
+  contains: ["90° + 135° + 135°", "60° + 150° + 150°", "90° + 120° + 150°"]
+  forbid: ["What makes why do bees build hexagons?", "related to why do bees", "central question of Why Do Bees"]
+- page: resources/grade-6-tessellation-explorer-investigation
+  what: Regular pentagon angle (does not divide 360)
+  compute: "(5 - 2)*180/5"
+  expect: "108"
+  fmt: ".0f"
+- page: resources/grade-8-scatter-graphs-investigation
+  what: Quick-check interpolation on the line through (150, 148) and (180, 179) at 160 cm
+  compute: "148 + (179 - 148)/(180 - 150)*(160 - 150)"
+  expect: "158"
+  fmt: ".0f"
+  contains: ["At 160: approximately 158 cm"]
+
+- page: resources/how-many-grains-of-rice
+  what: Example classroom 10 m x 8 m x 3 m at 35 grains per cm3
+  compute: "35 * 10*8*3 * 100**3"
+  expect: "8,400,000,000"
+  fmt: ",d"
+  forbid: ["4,320,000,000", "feed approximately 200 people", "Bigger perimeter means bigger area"]
+- page: resources/how-many-grains-of-rice
+  what: Mass of 8.4 billion grains at 0.02 g each, in tonnes
+  compute: "8.4e9 * 0.02 / 1e6"
+  expect: "170"
+  tol: 5
+- page: resources/how-many-grains-of-rice
+  what: Cross-check, 240 m3 at bulk density 190 g per 240 mL, in tonnes
+  compute: "240 * (190/240)"
+  expect: "190"
+  fmt: ".0f"
+
+- page: resources/grade-9-statistical-sampling-investigation
+  what: Butterfly capture-recapture estimate N = M S / R
+  compute: "200*150/30"
+  expect: "1,000"
+  fmt: ",.0f"
+  contains: ["N = (200 × 150) / 30 = 1,000 butterflies."]
+- page: resources/grade-9-statistical-sampling-investigation
+  what: Marks from earlier trials must be cleared; outdated porpoise figure and em-dash damage removed
+  contains: ["wipe off the dots or use a different colour of mark"]
+  forbid: ["fewer than 1,000 individuals remain", "**Fisheries management**. setting"]

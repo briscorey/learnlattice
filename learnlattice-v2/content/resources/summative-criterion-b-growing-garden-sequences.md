@@ -120,7 +120,7 @@ The student explains why the rule works by connecting each part of the formula t
 
 ### Part B
 
-**Q4** (3 marks): T = 4n + 4 or any equivalent form such as T = 4(n + 1) (2 marks for correct rule, 1 mark for an attempt that shows understanding of the linear structure even if the constant is wrong).
+**Q4** (3 marks): T = 4n + 4 or any equivalent form such as T = 4(n + 1). 3 marks for a correct rule written as a formula. 2 marks for a correct rule given only in words (e.g. "four times the week number, add four"). 1 mark for an attempt that shows the linear structure (4n) even if the constant is wrong.
 
 **Q5** (2 marks): T = 4(20) + 4 = 84 border tiles (1 mark for substitution, 1 mark for correct answer).
 

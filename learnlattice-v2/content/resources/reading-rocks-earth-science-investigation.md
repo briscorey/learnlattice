@@ -198,8 +198,8 @@ The answer — that the ocean floor is continuously created at mid-ocean ridges 
   <p>"This is called plate tectonics" — let them build the model first, name it later. "Alfred Wegener proposed this in 1912" — the history is fascinating but comes after the science. "The answer is subduction" — the process should emerge from the evidence, not precede it.</p>
 </div>
 
-    </div>
-  </div>
+</div>
+</div>
 </div>
 
 
@@ -264,7 +264,7 @@ These measurements match the rates predicted from paleomagnetic data — confirm
 
 ## Investigation Tasks
 
-### Part A. The Evidence Builder
+### Part A: The Evidence Builder
 
 For each of the four lines of evidence below, complete the analysis table.
 
@@ -277,7 +277,7 @@ For each of the four lines of evidence below, complete the analysis table.
 
 **Discussion:** Why does each piece of evidence alone not "prove" plate tectonics? What is it about the *combination* of evidence that is more powerful than any single piece?
 
-### Part B. The Wegener Problem
+### Part B: The Wegener Problem
 
 Read the following account:
 
@@ -292,7 +292,7 @@ Read the following account:
 3. Wegener was right, but the scientific community was sceptical for decades. Does this represent a failure of science, or is it an example of science working correctly? Explain.
 4. Design a thought experiment: if you were a geologist in 1950, before seafloor spreading was discovered, what evidence would you need to see to change your mind and accept Wegener's theory?
 
-### Part C. The Subduction Investigation
+### Part C: The Subduction Investigation
 
 The Cascadia Subduction Zone runs off the coast of Washington, Oregon, and British Columbia. Here, the Juan de Fuca Plate is diving beneath the North American Plate. Geological evidence from buried coastal forests and tsunami deposits in lake sediments indicates a magnitude 9+ earthquake occurred on January 26, 1700. the date known from Japanese tsunami records.
 
@@ -304,7 +304,7 @@ Scientists estimate this zone is "locked" — building up stress — and will ev
 3. Compare Cascadia to the Himalayas: both are convergent zones. Why does Cascadia produce volcanoes and the Himalayas do not?
 4. A city planner asks: "Should we build earthquake-resistant infrastructure in Portland, 200 km from the subduction zone?" Using your knowledge of seismic waves and plate tectonics, write a justified recommendation.
 
-### Part D. The Evidence Assessment (Criterion D)
+### Part D: The Evidence Assessment (Criterion D)
 
 > *In 2021, a research team published seismic tomography images of the Earth's interior — using earthquake waves to "image" the mantle the way CT scans image the human body. The images showed cold, dense slabs of former ocean floor sinking into the mantle, some as deep as 2,900 km.*
 

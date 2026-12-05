@@ -1,0 +1,6 @@
+- page: resources/allowed
+  rule: em-dash-damage
+  reason: "fixture: allowlisted finding"
+- page: resources/allow*
+  rule: shell-thin
+  reason: "fixture: prefix match"

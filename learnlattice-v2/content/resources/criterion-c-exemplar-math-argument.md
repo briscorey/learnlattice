@@ -101,6 +101,14 @@ journal_prompts:
 - "If you had more time, what would you investigate next?"
 parent_summary: 'Your child is working on "What Does Level 7 Look Like? Mathematical Argument" — a mathematics investigation designed for Grade 8 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
 lastmod: 2026-12-04
+# Phase 0: empty shell. Hidden from every list, search index, sitemap and RSS (build.list: never)
+# and noindexed, but the URL still resolves. Rebuild or redirect in Phase 2, then remove these lines.
+shell: true
+noindex: true
+interactive: false
+build:
+  list: never
+  render: always
 ---
 
 ## The Task

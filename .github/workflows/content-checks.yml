@@ -1,0 +1,69 @@
+# Content checks: the antifragile loop for LearnLattice (see learnlattice-v2/tools/README-checks.md).
+# Every error found on the site gets a regression check (data/maths_checks/*.yaml) and, if it
+# is a pattern, a lint rule (tools/content_lint.py). This workflow runs them all, plus the lab
+# model tests and a real Hugo build checked by tools/check_built.py. No secrets needed.
+name: Content checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: content-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: learnlattice-v2
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML
+        run: python -m pip install --quiet pyyaml
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Tool self-tests
+        run: |
+          python3 tests/check_maths.test.py
+          python3 tests/content_lint.test.py
+
+      - name: Maths regression checks (data/maths_checks/*.yaml)
+        if: always()
+        run: python3 tools/check_maths.py
+
+      - name: Content lint (errors fail; warnings and ratchet baseline are reported)
+        if: always()
+        run: python3 tools/content_lint.py
+
+      - name: Lab model tests
+        if: always()
+        run: node tests/labs.test.js
+
+      - name: Set up Hugo 0.142.0 extended (same as the site)
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.142.0"
+          extended: true
+
+      - name: Hugo build (production settings, no future posts)
+        id: build
+        if: always()
+        run: hugo --quiet -d "$RUNNER_TEMP/public"
+
+      - name: Built-site checks (shells hidden, widgets off on assessments, KaTeX where maths is)
+        if: always() && steps.build.outcome == 'success'
+        run: python3 tools/check_built.py "$RUNNER_TEMP/public"

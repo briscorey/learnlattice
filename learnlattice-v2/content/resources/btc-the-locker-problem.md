@@ -40,15 +40,12 @@ teacher_moves:
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
 timeline: '0-5 min: Present the hook — let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation — students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion — compare approaches. | 40-48 min: Exit ticket and reflection.'
 misconceptions:
-- myth: "Checking a few cases proves a formula"
-  why: "If it works for 5 values it must always work"
-  truth: "Verification is not proof. A formula must work for ALL values, not just the ones tested."
-- myth: "The pattern is always in the differences"
-  why: "First differences are the first thing students calculate"
-  truth: "First differences tell you about the type of relationship but they are not the formula itself."
-- myth: "Variables are always x"
-  why: "Textbooks default to x"
-  truth: "Any letter can represent an unknown. Using n for number of sides or t for time helps students connect the variable to its meaning."
+- myth: "Every number has an even number of factors"
+  why: "Factors are usually listed in pairs"
+  truth: "Factors do come in pairs, except when a number is multiplied by itself. Square numbers have one factor paired with itself (6 × 6 = 36), so they have an odd number of factors."
+- myth: "The open lockers are the prime numbers"
+  why: "Primes are the special numbers students know best"
+  truth: "A prime locker is toggled exactly twice (by student 1 and by itself), so it ends up closed. Only lockers toggled an odd number of times stay open."
 self_check:
 - level: Getting started
   items:
@@ -87,19 +84,19 @@ listen_for:
 - level: "7-8"
   phrase: "States a general rule using algebra and can explain WHY it works, not just that it works"
 exit_ticket:
-- "What is the key pattern or formula you discovered today?"
-- "Give one example that shows your formula works and explain why."
+- "Is locker 50 open or closed at the end? Explain using factors."
+- "How many lockers would be open if there were 200 lockers and 200 students?"
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 quick_check:
 - type: recall
-  q: "What is the key formula or rule you discovered?"
-  a: "Students should state the generalisation from the investigation"
+  q: "Which kind of number has an odd number of factors?"
+  a: "Square numbers (1, 4, 9, 16, ...)"
 - type: apply
-  q: "Use your formula to solve a new case you did not investigate."
-  a: "Students should apply the formula correctly to a new example"
+  q: "Is locker 50 open or closed at the end?"
+  a: "Closed: 50 has 6 factors (1, 2, 5, 10, 25, 50), an even number, so it is toggled 6 times"
 - type: extend
-  q: "What would happen if you changed one condition? Predict and explain."
-  a: "Students should reason about how changing a variable affects the outcome"
+  q: "With 200 lockers and 200 students, how many lockers are open?"
+  a: "14, because 14² = 196 ≤ 200 < 15² = 225"
 differentiated:
   approaching: "Work through the guided version with scaffolded tables and sentence starters. Focus on describing the pattern you see."
   meeting: "Complete the investigation independently. Find the pattern, write a general formula, and verify it with new cases."
@@ -143,9 +140,9 @@ After all 1000 students have walked past, **which lockers are open?**
 
 ## The Mathematical Insight
 
-Most numbers have factors in pairs: 12 = 1×12, 2×6, 3×4. six factors (even).
+Most numbers have factors in pairs: 12 = 1×12, 2×6, 3×4, giving six factors (even).
 
-But **perfect squares** have one unpaired factor: 9 = 1×9, 3×3. the 3 appears once, giving three factors (odd).
+But **perfect squares** have one unpaired factor: 9 = 1×9, 3×3, and the 3 appears only once, giving three factors (odd).
 
 So the open lockers are: **1, 4, 9, 16, 25, 36, 49, 64, 81, 100, ..., 961**
 

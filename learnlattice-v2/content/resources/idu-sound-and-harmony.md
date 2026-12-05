@@ -1,5 +1,5 @@
 ---
-title: "IDU: The Mathematics of Music. Sound Waves Meet Number Patterns"
+title: "IDU: The Mathematics of Music (Sound Waves Meet Number Patterns)"
 date: 2025-09-22
 description: "Why do some musical notes sound good together and others clash? Students investigate the physics of sound waves and discover that musical harmony is built on simple mathematical ratios — connecting wave physics with fractions, ratios, and number patterns."
 subjects:
@@ -143,12 +143,12 @@ Record the string length fractions and the musical intervals they produce:
 
 Connect the mathematical ratios to physical wave behaviour:
 1. **Frequency** is the number of vibrations per second (Hz). A shorter string vibrates faster.
-2. **Consonance** occurs when wave peaks align frequently. For a 2:1 ratio, peaks align every cycle. For a 9:8 ratio, peaks align only every 72 cycles — the ear perceives this misalignment as roughness.
+2. **Consonance** occurs when wave peaks align frequently. For a 2:1 ratio, peaks align every cycle. For a 3:2 ratio, peaks align every 2 cycles of the lower note (3 of the higher). For a 9:8 ratio, peaks align only every 8 cycles of the lower note (9 of the higher), so for most of the time they are out of step: the ear perceives this misalignment as roughness.
 3. Use an oscilloscope app (phone) to visualise the wave patterns of consonant and dissonant intervals.
 
 **MYP Science Criterion A:** Students explain the relationship between string length, frequency, and wavelength.
 
-### Lesson 3: Building a Scale. Pattern Investigation
+### Lesson 3: Building a Scale: A Pattern Investigation
 
 Students investigate how the Western 12-note chromatic scale is constructed:
 1. Starting from a frequency of 440 Hz (A4), each semitone multiplies by ¹²√2 ≈ 1.0595
@@ -157,7 +157,7 @@ Students investigate how the Western 12-note chromatic scale is constructed:
 
 **MYP Maths Criterion B:** Students discover the pattern in the frequency sequence, describe the multiplicative relationship, and verify it produces an exact octave after 12 steps.
 
-**The twist:** The equal-tempered scale (¹²√2) does not produce perfect ratios. A "perfect fifth" should be 3:2 = 1.5, but 2⁷/¹² ≈ 1.4983. The difference is tiny but real — this is why piano tuning is an art as well as a science.
+**The twist:** The equal-tempered scale (¹²√2) does not produce perfect ratios. A "perfect fifth" should be 3:2 = 1.5, but \\(2^{7/12} \approx 1.4983\\). The difference is tiny but real — this is why piano tuning is an art as well as a science.
 
 ### Lesson 4: Cross-Cultural Connections and Evaluation
 

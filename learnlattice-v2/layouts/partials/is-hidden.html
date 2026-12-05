@@ -1,0 +1,9 @@
+{{- /*
+  is-hidden.html
+  Returns true for pages that must stay out of every list, count, search index,
+  sitemap and feed: empty shells (`shell: true`) and pages marked `noindex: true`.
+  Shells also carry `build: {list: never, render: always}`, which removes them from
+  Hugo's page collections; this partial is the belt-and-braces check for templates
+  that build their own lists (index.json, sitemap.xml, Pagefind markup).
+*/ -}}
+{{- return (or (eq .Params.shell true) (eq .Params.noindex true)) -}}

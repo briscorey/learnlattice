@@ -23,12 +23,16 @@ tags:
 - Criterion B
 key_concept: Relationships
 global_context: Scientific and Technical Innovation
+key-concepts:
+- Relationships
+global-contexts:
+- Scientific and Technical Innovation
 statement_of_inquiry: The relationship between two number systems reveals the structure hidden inside each of them.
 formula: Terminates if denominator has only factors 2 and 5
 download_url: ''
 download_label: Investigation Pack PDF
 hook: 1/3 = 0.333... but 1/4 = 0.25. What decides whether a fraction terminates or repeats?
-warmup: 'Show students a simple example related to which fractions terminate?. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
+warmup: 'Write 1/4 = 0.25 and 1/3 = 0.333... on the board. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
 timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
   approaches and findings.'
 self_check:
@@ -58,31 +62,31 @@ sentence_starters:
   - If we changed the variable...
   - The limitation of this approach is...
 misconceptions:
-- myth: Finding one example proves a rule
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: One example supports a conjecture but doesn't prove it. Look for a general argument.
-- myth: The pattern must continue forever
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Patterns can break. We need to test edge cases and justify why the pattern holds.
-- myth: There is only one correct method
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Mathematics values different approaches. The reasoning matters more than the method.
+- myth: Bigger denominators are more likely to repeat
+  why: Big numbers feel harder to divide into
+  truth: Only the prime factors matter. 1/64 terminates (64 = 2⁶) but 1/3 repeats.
+- myth: You check the denominator before simplifying
+  why: The rule is about the denominator, so any form seems fine
+  truth: Simplify first. 3/12 = 1/4 terminates even though 12 has a factor of 3.
+- myth: Repeating decimals are only approximations
+  why: We usually round them
+  truth: 0.142857142857... is exactly 1/7. The repeating decimal is an exact value.
 listen_for:
 - level: 3-4
-  phrase: Describes observations about which fractions terminate? without explanation
+  phrase: Halves, quarters and fifths stop, but thirds go on forever
 - level: 5-6
-  phrase: Explains patterns using evidence from the investigation
+  phrase: It terminates when the denominator only has 2s and 5s as prime factors
 - level: 7-8
-  phrase: Evaluates the method, identifies limitations, and connects to broader concepts
+  phrase: In lowest terms it terminates only if it can be written over a power of 10, and 10ⁿ = 2ⁿ × 5ⁿ, so any other prime factor makes it repeat
 quick_check:
-- q: What is the key question this investigation explores?
-  a: Students should reference the central question of Which Fractions Terminate?
+- q: Does 7/40 terminate or repeat?
+  a: Terminates. 40 = 2³ × 5, so 7/40 = 175/1000 = 0.175
   type: recall
-- q: What evidence supports your conclusion?
-  a: Students should cite specific data or observations from their investigation
+- q: Does 5/12 terminate or repeat? Explain using prime factors.
+  a: Repeats. 5/12 is in lowest terms and 12 = 2² × 3; the factor 3 makes it repeat (0.41666...)
   type: apply
-- q: How would your results change if you modified one variable?
-  a: Students should predict and justify based on their understanding
+- q: Write a fraction with denominator 60 that terminates.
+  a: Any numerator that is a multiple of 3, for example 3/60 = 1/20 = 0.05
   type: extend
 exit_ticket:
 - What is one thing you learned today that surprised you?
@@ -127,7 +131,7 @@ Give students three minutes to discuss before any instruction. Collect hypothese
 A **terminating decimal** has a finite number of digits: 0.25, 0.5, 0.125.
 A **repeating decimal** has a block of digits that repeats forever: 0.333..., 0.142857142857...
 
-Every fraction (rational number) is either one or the other — never random, never "irregular."
+Every fraction (rational number) is either one or the other: never random, never "irregular."
 
 ### Why Decimals Work the Way They Do
 
@@ -140,7 +144,7 @@ A fraction terminates if and only if you can write it as something/10ⁿ for som
 
 10ⁿ = 2ⁿ × 5ⁿ
 
-So: a fraction in lowest terms terminates if and only if the denominator has **only 2s and 5s as prime factors**. because those are the only prime factors of powers of 10.
+So: a fraction in lowest terms terminates if and only if the denominator has **only 2s and 5s as prime factors**, because those are the only prime factors of powers of 10.
 
 ### Testing the Rule
 
@@ -158,15 +162,15 @@ So: a fraction in lowest terms terminates if and only if the denominator has **o
 
 ### Why the Others Repeat (and Never Stop)
 
-A repeating decimal exists because the long division never reaches a remainder of 0. it cycles through remainders that it has seen before. The length of the repeating block is at most (denominator − 1) digits long.
+A repeating decimal exists because the long division never reaches a remainder of 0: it cycles through remainders that it has seen before. The length of the repeating block is at most (denominator − 1) digits long.
 
-1/7 has a repeating block of 6 digits (142857). This is not a coincidence — it is related to the order of 10 modulo 7, a concept from number theory.
+1/7 has a repeating block of 6 digits (142857). This is not a coincidence: it is related to the order of 10 modulo 7, a concept from number theory.
 
 ---
 
 ## Investigation Tasks
 
-### Part A. Predict, Then Verify
+### Part A: Predict, Then Verify
 
 For each fraction below, *predict* whether it will terminate or repeat based on the prime factors of its denominator. Then verify by long division or calculator.
 
@@ -181,13 +185,13 @@ For each fraction below, *predict* whether it will terminate or repeat based on 
 
 Record your predictions and whether they were correct.
 
-### Part B. Finding the Rule
+### Part B: Finding the Rule
 
 Fill in this table for denominators 1 through 20:
 
 | Denominator | Prime factorisation | Terminates? |
 |-------------|---------------------|-------------|
-| 1 |. | ✅ |
+| 1 | (none) | ✅ |
 | 2 | 2 | ✅ |
 | 3 | 3 | ❌ |
 | ... | | |
@@ -196,7 +200,7 @@ Once complete: write the rule in your own words. Be as precise as you can.
 
 **Challenge:** Write a fraction with denominator 60 that *terminates*. Is this possible? Explain.
 
-### Part C. Reverse Engineering
+### Part C: Reverse Engineering
 
 For each of the following terminating decimals, write them as a fraction in lowest terms. Show your working.
 
@@ -206,7 +210,7 @@ For each of the following terminating decimals, write them as a fraction in lowe
 4. 0.0625
 5. 2.48
 
-Now for repeating decimals — using the algebraic method:
+Now for repeating decimals, using the algebraic method:
 Let x = 0.333...
 Then 10x = 3.333...
 Subtract: 9x = 3, so x = 1/3.
@@ -214,9 +218,9 @@ Subtract: 9x = 3, so x = 1/3.
 Use this method to convert:
 6. 0.666...
 7. 0.090909...
-8. 0.142857142857... *(this one is harder — the block is 6 digits)*
+8. 0.142857142857... *(this one is harder: the block is 6 digits)*
 
-### Part D. The 1/7 Pattern (Extension)
+### Part D: The 1/7 Pattern (Extension)
 
 1/7 = 0.142857142857...
 
@@ -229,7 +233,7 @@ Notice something interesting about this repeating block: 142857.
 - 142857 × 5 = 714285
 - 142857 × 6 = 857142
 
-**What do you notice?** These are all cyclic permutations of the same six digits. This is not a coincidence — it is a consequence of the structure of division by 7.
+**What do you notice?** These are all cyclic permutations of the same six digits. This is not a coincidence: it is a consequence of the structure of division by 7.
 
 Investigate: Does 1/13 show a similar property? What about 1/17?
 
@@ -239,7 +243,7 @@ Investigate: Does 1/13 show a similar property? What about 1/17?
 
 | Belief | What's accurate |
 |--------|----------------|
-| "0.333... is not really equal to 1/3. it just gets closer" | 0.333... is exactly equal to 1/3. The "..." means the pattern continues forever, and the value it represents is exactly 1/3. |
+| "0.333... is not really equal to 1/3, it just gets closer" | 0.333... is exactly equal to 1/3. The "..." means the pattern continues forever, and the value it represents is exactly 1/3. |
 | "Bigger denominators are more likely to repeat" | What matters is the prime factors, not the size. 1/64 (denominator 64) terminates; 1/3 (denominator 3) repeats. |
 | "0.9999... is almost 1 but not quite" | 0.999... = 1 exactly. (This is proven in the companion investigation "0.999... = 1? Prove It.") |
 | "Repeating decimals are approximations" | Repeating decimals are exact values. 0.142857142857... is exactly equal to 1/7. |
@@ -249,11 +253,17 @@ Investigate: Does 1/13 show a similar property? What about 1/17?
 
 ## Teaching Notes
 
-**On the hook:** The table of conversions at the start is more effective than a question. Students look at it and something nags at them — the pattern is almost visible. The investigation is the process of making it fully visible.
+**On the hook:** The table of conversions at the start is more effective than a question. Students look at it and something nags at them: the pattern is almost visible. The investigation is the process of making it fully visible.
 
-**On prime factorisation:** This investigation is an excellent application of prime factorisation skills. If students haven't yet studied this, the investigation can be used to motivate it. "to answer this question, we need to be able to break any number into its prime components."
+**On prime factorisation:** This investigation is an excellent application of prime factorisation skills. If students haven't yet studied this, the investigation can be used to motivate it: "To answer this question, we need to be able to break any number into its prime components."
 
-**On Part D:** The cyclic permutation property of 142857 is genuinely beautiful and surprising. It comes from 7 being a prime with a particular relationship to 10. Not all primes show this property, but several do — and they are called "full reptend primes."
+**Answers for Part A:** terminate: 1/16, 7/20, 11/25, 1/125. Repeat: 3/7, 5/12, 17/48 (48 = 2⁴ × 3), 13/98 (98 = 2 × 7²).
+
+**Answers for Part B:** of the denominators 1 to 20, only 1, 2, 4, 5, 8, 10, 16 and 20 always terminate (for a fraction in lowest terms). For denominator 60, the fraction terminates only if the numerator is a multiple of 3, so that the 3 cancels: 3/60 = 1/20 = 0.05.
+
+**Answers for Part C:** 0.8 = 4/5, 0.36 = 9/25, 0.625 = 5/8, 0.0625 = 1/16, 2.48 = 62/25, 0.666... = 2/3, 0.090909... = 1/11, 0.142857142857... = 1/7.
+
+**On Part D:** 1/13 = 0.076923076923... has a 6-digit block, and its multiples split into two different cycles (076923 and 153846), so it does not show the full property. 1/17 has a 16-digit block, the longest possible, and does. The cyclic permutation property of 142857 is genuinely beautiful and surprising. It comes from 7 being a prime with a particular relationship to 10. Not all primes show this property, but several do, and they are called "full reptend primes."
 
 ---
 
@@ -267,4 +277,4 @@ Investigate: Does 1/13 show a similar property? What about 1/17?
 
 ---
 
-> **The bigger idea:** The fact that a number terminates or repeats depends on whether its denominator's prime factors divide evenly into 10. Our base-10 number system is built on 2 × 5. Any fraction whose denominator uses only those prime factors can be expressed exactly. Everything else becomes an infinite, repeating pattern. The decimal system is not neutral — it has a built-in preference for certain numbers.
+> **The bigger idea:** The fact that a number terminates or repeats depends on whether its denominator's prime factors divide evenly into 10. Our base-10 number system is built on 2 × 5. Any fraction whose denominator uses only those prime factors can be expressed exactly. Everything else becomes an infinite, repeating pattern. The decimal system is not neutral: it has a built-in preference for certain numbers.

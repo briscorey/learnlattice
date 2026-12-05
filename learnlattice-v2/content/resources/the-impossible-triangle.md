@@ -18,7 +18,7 @@ key-concepts:
   - "Form"
 global-contexts:
   - "Scientific and Technical Innovation"
-statement_of_inquiry: "Not all measurements can form a triangle — and the constraint that determines which ones work reveals a fundamental property of space."
+statement_of_inquiry: "Not all measurements can form a triangle, and the constraint that determines which ones work reveals a fundamental property of space."
 difficulty: "meeting"
 hook: "Can you build a triangle with sides 3cm, 4cm, and 10cm? Try it. You cannot. Why not? And can you find the rule that tells you which triangles are possible?"
 warmup: "Cut three strips of paper: 5cm, 5cm, and 5cm. Can you make a triangle? Now try 5cm, 5cm, and 1cm. Now try 5cm, 5cm, and 11cm. What happened?"
@@ -31,7 +31,7 @@ teacher_moves:
     description: "30 seconds silent thinking, then pair discussion, then whole-class share. This ensures every student engages with the central question, not just the confident ones."
   - title: "Vertical non-permanent surfaces"
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
-timeline: '0-5 min: Present the hook — let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation — students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion — compare approaches. | 40-48 min: Exit ticket and reflection.'
+timeline: '0-5 min: Present the hook, let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation, students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion, compare approaches. | 40-48 min: Exit ticket and reflection.'
 misconceptions:
 - myth: "Speed and velocity are the same thing"
   why: "In everyday language they are used interchangeably"
@@ -82,14 +82,14 @@ exit_ticket:
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 quick_check:
 - type: recall
-  q: "What is the key formula or rule you discovered?"
-  a: "Students should state the generalisation from the investigation"
+  q: "State the triangle inequality."
+  a: "The sum of any two sides must be greater than the third side."
 - type: apply
-  q: "Use your formula to solve a new case you did not investigate."
-  a: "Students should apply the formula correctly to a new example"
+  q: "Can strips of 4 cm, 6 cm and 11 cm make a triangle?"
+  a: "No. 4 + 6 = 10, which is not greater than 11, so the two short strips cannot meet."
 - type: extend
-  q: "What would happen if you changed one condition? Predict and explain."
-  a: "Students should reason about how changing a variable affects the outcome"
+  q: "Two sides of a triangle are 7 cm and 12 cm. What whole-number lengths can the third side be?"
+  a: "Any whole number from 6 cm to 18 cm: it must be greater than 12 − 7 = 5 and less than 12 + 7 = 19."
 differentiated:
   approaching: "Work through the guided version with scaffolded tables and sentence starters. Focus on describing the pattern you see."
   meeting: "Complete the investigation independently. Find the pattern, write a general formula, and verify it with new cases."
@@ -99,7 +99,7 @@ journal_prompts:
 - "What strategy did you use, and would you change it next time?"
 - "How does this investigation connect to something you already knew?"
 - "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "The Impossible Triangle" — a mathematics investigation designed for Grade 7 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+parent_summary: 'Your child is working on "The Impossible Triangle", a mathematics investigation designed for Grade 7 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
 ---
 ## The Hook
 
@@ -146,10 +146,10 @@ Test your rule against every combination above. Does it work every time?
 
 If two sides are 5cm and 8cm, what are the possible lengths for the third side?
 
-> It must be greater than 3cm (8-5) and less than 13cm (8+5). So any length from 3.01cm to 12.99cm works.
+> It must be greater than 3cm (8 − 5) and less than 13cm (8 + 5). So any length strictly between 3cm and 13cm works. Exactly 3cm or 13cm would make the three strips lie flat in a straight line, with no triangle.
 
 ---
 
 ## Teaching Notes
 
-This is concrete before abstract. Students physically manipulate strips and discover the rule through failure — the moment they cannot close the triangle is visceral and memorable. Only after discovering the rule do they formalise it as an inequality.
+This is concrete before abstract. Students physically manipulate strips and discover the rule through failure: the moment they cannot close the triangle is visceral and memorable. Only after discovering the rule do they formalise it as an inequality.

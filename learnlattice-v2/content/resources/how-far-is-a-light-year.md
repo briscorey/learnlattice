@@ -38,7 +38,7 @@ teacher_moves:
   - title: "Calculate together"
     description: "300,000 km/s × 60 s × 60 min × 24 hr × 365 days. Do this on whiteboards. Let students feel the number growing. The answer is about 9.5 trillion kilometres."
   - title: "The corridor model"
-    description: "If the Sun is a marble at one end of a corridor, the nearest star is another marble 270 kilometres away. That is the scale of interstellar space."
+    description: "If the Sun is a marble at one end of a corridor, the nearest star is another marble about 290 kilometres away. That is the scale of interstellar space."
 
 hints:
   - "How many seconds are in one year? Build it up: seconds in a minute, minutes in an hour, hours in a day, days in a year."
@@ -75,7 +75,7 @@ misconceptions:
   truth: "Even the nearest star beyond the Sun is 4.24 light-years away — about 40 trillion kilometres. The distances between stars are almost incomprehensibly vast."
 - myth: "We could travel to other stars if we built a fast enough spaceship"
   why: "Science fiction makes it seem feasible"
-  truth: "At the speed of our fastest spacecraft (about 60,000 km/h), reaching the nearest star would take over 70,000 years. The scale of interstellar space is the fundamental barrier."
+  truth: "At the speed of Voyager 1, the fastest spacecraft now leaving the solar system (about 61,000 km/h), reaching the nearest star would take over 70,000 years. Even at the record speed of the Parker Solar Probe (about 690,000 km/h, reached near the Sun in December 2024), it would take over 6,000 years. The scale of interstellar space is the fundamental barrier."
 timeline: "0-5 min: Light from that star left 4 years ago. What does that mean? | 5-15 min: Calculate the light-year on whiteboards — build from seconds to a year. | 15-25 min: Scale model — if the Sun is here, where is the nearest star? | 25-35 min: Travel time calculations — car, plane, rocket, light. | 35-45 min: The lookback time idea — every star you see is in the past."
 sentence_starters:
   describing:
@@ -140,7 +140,7 @@ This is the question. The answer is a light-year — and by the end of this inve
   <span class="tm-phase-time">0–5 min</span>
   <div class="tm-phase-body">
     <div class="tm-phase-title">The light travel time hook</div>
-    <p>Make it personal. "The light from that star left when you were in Grade 3." Adjust the number for your students. For Proxima Centauri (4.24 light-years), it works perfectly for Grade 7-8 students. For Sirius (8.6 light-years), the light left when they were born.</p>
+    <p>Make it personal. "The light from that star left when you were in Grade 3." Adjust the number for your students. For Proxima Centauri (4.24 light-years), it works perfectly for Grade 7-8 students. For Sirius (8.6 light-years), the light left when they were about four or five years old.</p>
   </div>
 </div>
 
@@ -156,7 +156,7 @@ This is the question. The answer is a light-year — and by the end of this inve
   <span class="tm-phase-time">15–25 min</span>
   <div class="tm-phase-body">
     <div class="tm-phase-title">Scale model</div>
-    <p>If the Sun is a marble (1cm), Earth is a grain of sand 1 metre away. The nearest star? Another marble 270 kilometres away. Let students try to place these on a map. The emptiness of space becomes visceral. "Our entire solar system — every planet, every moon — fits in the first metre. The nearest star is 270 km away."</p>
+    <p>If the Sun is a marble (1cm), Earth is a grain of sand 1 metre away. The nearest star? Another marble about 290 kilometres away. Let students try to place these on a map. The emptiness of space becomes visceral. "Earth is 1 metre from the Sun and Neptune, the farthest planet, is about 30 metres away. The nearest star is about 290 km away."</p>
   </div>
 </div>
 
@@ -164,7 +164,7 @@ This is the question. The answer is a light-year — and by the end of this inve
   <span class="tm-phase-time">25–35 min</span>
   <div class="tm-phase-body">
     <div class="tm-phase-title">Travel time challenge</div>
-    <p>Groups calculate: how long to reach the nearest star by car (100 km/h), by plane (900 km/h), by rocket (40,000 km/h), by the fastest spacecraft ever (250,000 km/h. Parker Solar Probe)? Even at Parker Probe speed: about 18,000 years. The scale of interstellar space defeats every technology we have.</p>
+    <p>Groups calculate: how long to reach the nearest star by car (100 km/h), by plane (900 km/h), by rocket (40,000 km/h), by the fastest spacecraft ever (about 690,000 km/h, the Parker Solar Probe's record speed near the Sun in December 2024)? Even at Parker Solar Probe speed: about 6,600 years. The scale of interstellar space defeats every technology we have.</p>
   </div>
 </div>
 
@@ -175,7 +175,7 @@ This is the question. The answer is a light-year — and by the end of this inve
 
 <div class="tm-callout tm-callout--eal">
   <strong>EAL scaffold</strong>
-  <p>The calculation is arithmetic — no language required beyond numbers and units. Write the chain on the board: 300,000 × 60 × 60 × 24 × 365 = ?. Students can use calculators. For the scale model, draw the school on the board, place the Sun marble, place Earth grain. "Where is the next star?" Point out the window. "Past the horizon." The physical demonstration communicates what words cannot.</p>
+  <p>The calculation is arithmetic — no language required beyond numbers and units. Write the chain on the board: 300,000 × 60 × 60 × 24 × 365 = ? Students can use calculators. For the scale model, draw the school on the board, place the Sun marble, place Earth grain. "Where is the next star?" Point out the window. "Past the horizon." The physical demonstration communicates what words cannot.</p>
 </div>
 
 <div class="tm-callout tm-callout--dontsay">
@@ -183,8 +183,8 @@ This is the question. The answer is a light-year — and by the end of this inve
   <p>"A light-year is about 10 trillion kilometres" — make them calculate it. The act of building the number is the learning. "Space is big" — meaninglessly vague. Make them feel HOW big with specific numbers. "We will never reach other stars" — frame it as an engineering challenge, not a limitation. "What speed would we need to reach Proxima Centauri in a human lifetime?"</p>
 </div>
 
-    </div>
-  </div>
+</div>
+</div>
 </div>
 
 
@@ -210,18 +210,18 @@ Because light travels at a finite speed, looking at distant objects means seeing
 
 ## Investigation Tasks
 
-**Part A. Calculate a light-year**
+**Part A: Calculate a light-year**
 
 Starting from the speed of light (300,000 km/s), calculate: the distance light travels in one minute, one hour, one day, one year. Show all working. Express the final answer in standard form.
 
-**Part B. Scale model**
+**Part B: Scale model**
 
 If the Sun is a 1cm marble, calculate the position of Earth, Jupiter, Neptune, and the nearest star at the same scale. Try to place them on a map of your city. What does this reveal about the emptiness of interstellar space?
 
-**Part C. Travel times**
+**Part C: Travel times**
 
-Calculate how long it would take to reach the nearest star at: walking speed (5 km/h), car speed (100 km/h), jet speed (900 km/h), ISS speed (28,000 km/h), fastest spacecraft speed (250,000 km/h). Present your results as a comparison table.
+Calculate how long it would take to reach the nearest star at: walking speed (5 km/h), car speed (100 km/h), jet speed (900 km/h), ISS speed (28,000 km/h), fastest spacecraft speed (690,000 km/h, the Parker Solar Probe's record). Present your results as a comparison table.
 
-**Part D. Lookback time**
+**Part D: Lookback time**
 
 If you look at a star 100 light-years away, when did the light you see leave that star? What was happening on Earth at that time? Research 5 astronomical objects at different distances and create a "lookback timeline."

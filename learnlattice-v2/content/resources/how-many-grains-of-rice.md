@@ -33,12 +33,12 @@ teacher_moves:
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
 timeline: '0-5 min: Present the hook — let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation — students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion — compare approaches. | 40-48 min: Exit ticket and reflection.'
 misconceptions:
-- myth: "Bigger perimeter means bigger area"
-  why: "Both measure size so they feel linked"
-  truth: "A long thin rectangle can have a large perimeter but small area. A circle maximises area for a given perimeter."
-- myth: "Doubling dimensions doubles the area"
+- myth: "Doubling the size of a room doubles the rice"
   why: "Doubling feels like multiplying by 2"
-  truth: "Doubling length and width multiplies area by 4, not 2. Area scales with the square of the linear dimension."
+  truth: "Doubling the length, width and height multiplies the volume, and the rice, by 2 × 2 × 2 = 8."
+- myth: "A billion is only a bit more than a million"
+  why: "Both sound like very big numbers"
+  truth: "A billion is a thousand millions. Guessing a few million for the classroom is out by a factor of about a thousand."
 self_check:
 - level: Getting started
   items:
@@ -77,19 +77,19 @@ listen_for:
 - level: "7-8"
   phrase: "States a general rule using algebra and can explain WHY it works, not just that it works"
 exit_ticket:
-- "What is the key pattern or formula you discovered today?"
-- "Give one example that shows your formula works and explain why."
+- "Write your estimate for the classroom in standard form, and show the three numbers you multiplied."
+- "Which measurement in your estimate has the biggest effect on the answer if it is slightly wrong? Why?"
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 quick_check:
 - type: recall
-  q: "What is the key formula or rule you discovered?"
-  a: "Students should state the generalisation from the investigation"
+  q: "What three steps turn the rice question into something you can measure?"
+  a: "Count the grains in 1 cm³, find the room's volume in cm³ (length × width × height), then multiply. For a 10 m × 8 m × 3 m room at about 35 grains per cm³: 35 × 240,000,000 = 8,400,000,000 grains."
 - type: apply
-  q: "Use your formula to solve a new case you did not investigate."
-  a: "Students should apply the formula correctly to a new example"
+  q: "Use your method for a new case: how many grains fill a cupboard 2 m × 1 m × 1 m?"
+  a: "2 m³ = 2,000,000 cm³. At about 35 grains per cm³ that is about 70,000,000 grains (70 million)."
 - type: extend
-  q: "What would happen if you changed one condition? Predict and explain."
-  a: "Students should reason about how changing a variable affects the outcome"
+  q: "What happens to your estimate if you counted 30 grains per cm³ instead of 35? Predict and explain."
+  a: "It falls by the same fraction, one seventh (from 8.4 billion to 7.2 billion for the example room): the estimate is proportional to every input, so the small count matters as much as the room measurements."
 differentiated:
   approaching: "Work through the guided version with scaffolded tables and sentence starters. Focus on describing the pattern you see."
   meeting: "Complete the investigation independently. Find the pattern, write a general formula, and verify it with new cases."
@@ -115,7 +115,7 @@ Do NOT calculate yet. Write down your gut estimate. Fold the paper. We will come
 
 You cannot count billions of grains. But you can:
 
-1. **Count a small amount:** How many grains in 1 cubic centimetre? (Fill a 1cm cube with rice and count — approximately 15-20 grains)
+1. **Count a small amount:** How many grains in 1 cubic centimetre? (Fill a 1 cm cube, or a 5 mL teaspoon, with rice and count: expect roughly 30-40 grains per cm³ for long-grain white rice)
 
 2. **Measure the classroom:** Length × Width × Height in cm
 
@@ -123,19 +123,19 @@ You cannot count billions of grains. But you can:
 
 ### Example
 - Classroom: 10m × 8m × 3m = 240 m³ = 240,000,000 cm³
-- Grains per cm³: approximately 18
-- Total: 18 × 240,000,000 = **4,320,000,000 grains**
+- Grains per cm³: approximately 35
+- Total: 35 × 240,000,000 = **8,400,000,000 grains**
 
-That is over **4 billion** grains of rice.
+That is over **8 billion** grains of rice.
 
 ---
 
 ## Putting It in Context
 
 - World rice production per year: about 500 million tonnes
-- Mass of 4.3 billion grains: approximately 100 tonnes
-- Your classroom of rice = about **4 truckloads**
-- It would feed approximately 200 people for a year
+- Mass of 8.4 billion grains (about 0.02 g each): approximately 170 tonnes. Check: a cup of uncooked rice (240 mL) weighs about 190 g, so 240 m³ of rice weighs roughly 190 tonnes
+- Your classroom of rice = about **7 truckloads** (at 25 tonnes per truck)
+- It would feed roughly 1,700 people for a year, at about 100 kg of rice per person per year (typical in countries where rice is the main food)
 
 ---
 
@@ -143,4 +143,4 @@ That is over **4 billion** grains of rice.
 
 This is a Fermi estimation — named after physicist Enrico Fermi, who was famous for making surprisingly accurate estimates from very little information. The skill is breaking an impossible question into measurable parts.
 
-The gut estimate vs calculated answer comparison is always dramatic. Students who guess "a million" are off by a factor of 4,000. This viscerally demonstrates that human intuition fails with large numbers — and that mathematics is the correction.
+The gut estimate vs calculated answer comparison is always dramatic. Students who guess "a million" are off by a factor of more than 8,000. This viscerally demonstrates that human intuition fails with large numbers — and that mathematics is the correction.

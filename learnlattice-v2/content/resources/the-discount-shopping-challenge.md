@@ -107,6 +107,14 @@ journal_prompts:
 - "How does this investigation connect to something you already knew?"
 - "If you had more time, what would you investigate next?"
 parent_summary: 'Your child is working on "The Discount Shopping Challenge" — a mathematics investigation designed for Grade 6 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+# Phase 0: empty shell. Hidden from every list, search index, sitemap and RSS (build.list: never)
+# and noindexed, but the URL still resolves. Rebuild or redirect in Phase 2, then remove these lines.
+shell: true
+noindex: true
+interactive: false
+build:
+  list: never
+  render: always
 ---
 
 ## Overview

@@ -40,12 +40,12 @@ teacher_moves:
     description: "Get students working on whiteboards or windows. Standing work is more collaborative and erasable surfaces lower the stakes of being wrong."
 timeline: '0-5 min: Present the hook. | 5-10 min: Warmup in pairs. | 10-30 min: Main investigation in groups. | 30-40 min: Gallery walk or class discussion. | 40-48 min: Exit ticket.'
 misconceptions:
-- myth: "Checking a few cases proves a formula"
-  why: "If it works for 5 values it must always work"
-  truth: "Verification is not proof. A formula must work for ALL values, not just the ones tested."
-- myth: "There is only one correct method"
-  why: "Textbooks typically show one approach"
-  truth: "Multiple methods can reach the same answer. Comparing methods deepens understanding."
+- myth: "Shapes with the same area have the same perimeter"
+  why: "Area and perimeter are often taught together and seem to grow together"
+  truth: "With the same 12 tiles the perimeter can be anything from 14 to 26 (always an even number). Area counts tiles; perimeter counts the exposed edges."
+- myth: "A zigzag or spiky shape must have a bigger perimeter than a straight line"
+  why: "Spiky shapes look as if they have more edge"
+  truth: "Any 12-tile shape where tiles share exactly 11 edges has perimeter 4 × 12 − 2 × 11 = 26, whether it is a straight line or a zigzag. You cannot beat 26."
 self_check:
 - level: Getting started
   items:
@@ -64,8 +64,8 @@ self_check:
   - I can generalise my findings to new contexts
   - I can evaluate limitations of my approach
 exit_ticket:
-- "What is the key pattern or formula you discovered today?"
-- "Give one example that shows your finding works and explain why."
+- "Can a shape made of 12 tiles have a perimeter of 21? Explain how you know."
+- "Draw a 12-tile shape with a perimeter of 20 and show how the shared edges explain it."
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 differentiated:
   approaching: "Work through the guided version with scaffolded tables. Focus on describing the pattern you see."
@@ -132,7 +132,7 @@ Build at least 6 different shapes with 12 tiles and record:
 
 ## Extend to Circles
 
-Why are bubbles round? Because a circle has the **minimum perimeter for a given area** (or equivalently, the maximum area for a given perimeter). This is the **isoperimetric inequality**. one of the deepest results in geometry.
+Why are bubbles round? Because a circle has the **minimum perimeter for a given area** (or equivalently, the maximum area for a given perimeter). This is the **isoperimetric inequality**, one of the deepest results in geometry.
 
 ---
 
@@ -143,5 +143,7 @@ Why are bubbles round? Because a circle has the **minimum perimeter for a given 
 **MYP Criterion B Connection:** Students investigate the relationship between shape and perimeter for fixed area, discover the pattern (compactness minimises perimeter), and justify using shared-edge reasoning.
 
 **MYP Criterion C Connection:** The systematic table recording and clear description of shapes require strong mathematical communication.
+
+**Answers:** Perimeter = 4 × (number of tiles) − 2 × (number of shared edges). A connected shape of 12 tiles needs at least 11 shared edges, so the **largest perimeter is 48 − 22 = 26**. A zigzag also gives 26, so no shape beats the 1 × 12 line. The **smallest perimeter is 14** (the 3 × 4 rectangle, with 17 shared edges): no arrangement of 12 tiles does better. Because each shared edge removes 2, every perimeter is even.
 
 **Common Misconception:** Many students (and adults) believe area and perimeter always increase together. This task directly confronts and corrects that misconception.

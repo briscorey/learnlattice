@@ -118,9 +118,9 @@ The key insight comes from thinking backwards:
 
 ## The Strategy
 
-**Player 2 wins from 21 counters.** Player 1 takes k counters; Player 2 takes (4 − k). After each pair of turns, exactly 4 counters are removed. After 5 rounds: 21 − 20 = 1 counter left, and it is Player 1's turn. Player 1 takes it and wins.
+**Player 1 wins from 21 counters**, because 21 is not a multiple of 4. Player 1 takes 1 counter, leaving 20. From then on, whenever Player 2 takes k counters, Player 1 takes (4 − k). Each pair of turns removes exactly 4 counters, so Player 2 always faces a multiple of 4: 20, 16, 12, 8, 4. When Player 2 faces 4, Player 1 takes whatever is left and wins.
 
-Wait — actually **Player 1 wins from 21!** (21 is not a multiple of 4.) Player 1 takes 1 counter, leaving 20 (a multiple of 4), and then mirrors the opponent's moves.
+If the game started with 20 counters, the same argument works the other way round: Player 2 wins by always taking (4 − k).
 
 > **The strategy:** always leave your opponent on a multiple of 4.
 
@@ -136,6 +136,8 @@ Wait — actually **Player 1 wins from 21!** (21 is not a multiple of 4.) Player
 ---
 
 ## Teaching Notes
+
+**Answers to the extensions:** With 1 to 5 counters per turn, the losing positions are the multiples of 6. In the misère version (taking the last counter loses), the losing positions are 1, 5, 9, 13, … (one more than a multiple of 4). Player 1 wins from any starting number that is not a multiple of 4. In general, if you can take 1 to k counters, the losing positions are the multiples of k + 1.
 
 **BTC Practices Used:** Game-based entry, random groups, vertical non-permanent surfaces. Students play before they analyse — the physical experience of winning and losing builds intuition.
 

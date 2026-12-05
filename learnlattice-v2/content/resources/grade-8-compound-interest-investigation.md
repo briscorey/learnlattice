@@ -24,7 +24,7 @@ global-contexts:
   - "Fairness and Development"
 statement_of_inquiry: "Repeated percentage change creates exponential growth that outpaces linear growth — a relationship with profound implications for savings, debt, and inequality."
 difficulty: "meeting"
-hook: "Would you rather receive ¥1,000,000 today or ¥1 that doubles every day for 30 days? The penny reaches ¥5,368,709. That is the power of exponential growth."
+hook: "Would you rather receive ¥1,000,000 today or ¥1 that doubles every day for 30 days? On Day 30 alone, the doubling ¥1 is worth ¥536,870,912. That is the power of exponential growth."
 warmup: "You deposit ¥1,000 at 10% interest per year. After 1 year you have ¥1,100. But what happens in Year 2? Do you earn interest on ¥1,000 or on ¥1,100? What is the difference — and does it matter?"
 timeline: "0-5 min: Warmup — simple vs compound Year 2 | 5-15 min: Build a comparison table for 10 years | 15-30 min: Graph both curves on the same axes | 30-40 min: Explore the effect of changing the rate | 40-48 min: Real-world application — student loans or savings goals"
 teacher_moves:
@@ -33,7 +33,7 @@ teacher_moves:
   - title: "The graph is where the learning happens"
     description: "The table alone does not create the 'wow' moment. It is when students plot both curves on the same axes and see the compound line pull away from the simple line that they grasp exponential growth. Insist on graphing."
   - title: "Connect to debt, not just savings"
-    description: "Compound interest works against you on loans. Show students what happens when they borrow ¥10,000 on a credit card at 18% and make no payments for 5 years. The debt nearly doubles. This makes the investigation feel real."
+    description: "Compound interest works against you on loans. Show students what happens when they borrow ¥10,000 on a credit card at 18% and make no payments for 5 years. The debt more than doubles. This makes the investigation feel real."
 listen_for:
   - level: "3-4"
     phrase: "Compound interest gives you more money because you earn interest on interest"
@@ -105,9 +105,9 @@ seo_description: "Free MYP Mathematics investigation for Grade 8-9. Students com
 
 Would you rather receive **¥1,000,000 today** or **¥1 that doubles every day for 30 days**?
 
-Most people take the million. But the doubling penny reaches **¥5,368,709** by Day 30.
+Most people take the million. But the doubling ¥1 is worth **¥536,870,912** on Day 30 (that is \\(2^{29}\\) yen, because Day 1 is ¥1).
 
-On Day 20, it was only ¥5,243. The final 10 days added over 5 million. That is exponential growth — it starts slowly, then explodes.
+On Day 20, it was only ¥524,288. The final 10 days added over 536 million. That is exponential growth — it starts slowly, then explodes.
 
 Compound interest works the same way. And understanding it might be the most valuable mathematics you ever learn.
 
@@ -142,9 +142,9 @@ When does the gap become noticeable? When does it become dramatic?
 
 ### Part 3: The Formula
 
-Simple interest: $A = P + Prt = P(1 + rt)$
+Simple interest: \\(A = P + Prt = P(1 + rt)\\)
 
-Compound interest: $A = P(1 + r)^n$
+Compound interest: \\(A = P(1 + r)^n\\)
 
 Where P = principal, r = rate (as decimal), t or n = time in years.
 
@@ -156,9 +156,9 @@ Use the formula to calculate the balance after 30 years, 40 years, 50 years. At 
 
 After 10 years: simple = ¥18,000, compound = ¥21,589. A 20% difference.
 
-After 30 years: simple = ¥34,000, compound = ¥100,627. **Triple** the simple amount.
+After 30 years: simple = ¥34,000, compound = ¥100,627. **Almost triple** the simple amount.
 
-After 50 years: simple = ¥50,000, compound = ¥469,016. **Nine times** the simple amount.
+After 50 years: simple = ¥50,000, compound = ¥469,016. **More than nine times** the simple amount.
 
 The lesson: time is the most powerful ingredient. Small differences compound into massive gaps.
 
@@ -170,8 +170,8 @@ This is not abstract. Every bank account, every student loan, every mortgage use
 
 A credit card charging 18% APR on an unpaid ¥5,000 balance:
 - After 1 year: ¥5,900
-- After 5 years: ¥11,436
-- After 10 years: ¥26,147
+- After 5 years: ¥11,439
+- After 10 years: ¥26,169
 
 The same mathematics that builds wealth in a savings account **destroys** wealth in debt.
 

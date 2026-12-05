@@ -36,17 +36,14 @@ teacher_moves:
   - title: "Vertical non-permanent surfaces"
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
 timeline: '0-5 min: Present the hook — let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation — students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion — compare approaches. | 40-48 min: Exit ticket and reflection.'
-warmup: "Put a related but simpler version of the problem on the board. Give students 2 minutes to discuss in pairs: What do you notice? What do you wonder?"
+warmup: "Write 10, 20, 30, 40 and 15, 25, 35, 45 on the board. Give students 2 minutes to discuss in pairs: What is the same? What is different?"
 misconceptions:
-- myth: "If I flip heads 5 times, tails is due next"
-  why: "Humans see patterns in randomness"
-  truth: "Each flip is independent. The coin has no memory. This is called the gambler's fallacy."
-- myth: "Fair means equal outcomes every time"
-  why: "Students confuse theoretical and experimental probability"
-  truth: "Fair means equal probability, not equal results. Short experiments can look unfair even with a fair game."
-- myth: "More trials always give exactly the right answer"
-  why: "The law of large numbers is often oversimplified"
-  truth: "More trials get CLOSER to the theoretical probability, but experimental results always vary."
+- myth: "The constant is the first term of the sequence"
+  why: "Students usually number terms from 1"
+  truth: "The constant is the value when x = 0. If you number the terms from 1, the sequence 1, 3, 5, 7, … has rule 2n − 1, not 2n + 1. Both are right for their own numbering."
+- myth: "Changing the constant changes the steepness"
+  why: "Bigger numbers in the rule feel like they should make the line steeper"
+  truth: "Only the coefficient of x (the gradient) changes the steepness. Changing the constant slides the whole line up or down, so the lines stay parallel."
 self_check:
 - level: Getting started
   items:
@@ -85,19 +82,19 @@ listen_for:
 - level: "7-8"
   phrase: "States a general rule using algebra and can explain WHY it works, not just that it works"
 exit_ticket:
-- "What is the key pattern or formula you discovered today?"
-- "Give one example that shows your formula works and explain why."
+- "Write the rule for a line parallel to y = 2x + 1 that crosses the y-axis at 7."
+- "Explain in one sentence what the constant in y = 2x + c tells you about the graph."
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 quick_check:
 - type: recall
-  q: "What is the key formula or rule you discovered?"
-  a: "Students should state the generalisation from the investigation"
+  q: "In y = 2x + 5, what do the 2 and the 5 tell you?"
+  a: "2 is the gradient (the sequence goes up by 2 each step); 5 is the y-intercept (the value when x = 0)"
 - type: apply
-  q: "Use your formula to solve a new case you did not investigate."
-  a: "Students should apply the formula correctly to a new example"
+  q: "Write the first four terms of y = 2x + 100, starting at x = 0."
+  a: "100, 102, 104, 106"
 - type: extend
-  q: "What would happen if you changed one condition? Predict and explain."
-  a: "Students should reason about how changing a variable affects the outcome"
+  q: "If two lines are parallel, what must be true about their rules?"
+  a: "They have the same coefficient of x (the same gradient); only the constant can differ"
 differentiated:
   approaching: "Work through the guided version with scaffolded tables and sentence starters. Focus on describing the pattern you see."
   meeting: "Complete the investigation independently. Find the pattern, write a general formula, and verify it with new cases."
@@ -117,23 +114,23 @@ A systematic investigation into the constant term in linear expressions. Student
 ## The Investigation
 
 ### Stimulus
-Present three sequences side by side:
+Present three sequences side by side. Use x = 0 for the first term of each sequence, so that the first term is where the line crosses the y-axis:
 - Sequence A: 1, 3, 5, 7, 9, ...
 - Sequence B: 5, 7, 9, 11, 13, ...
 - Sequence C: −3, −1, 1, 3, 5, ...
 
 **Question**: What is the same? What is different?
 
-### Phase 1. Tables and Rules
-Students create input-output tables for each sequence, find the algebraic rule, and confirm they all have a gradient of 2.
+### Phase 1: Tables and Rules
+Students create input-output tables for each sequence, find the algebraic rule, and confirm they all have a gradient of 2. Starting from x = 0 the rules are y = 2x + 1, y = 2x + 5 and y = 2x − 3. If some students number the terms from 1, they will get 2n − 1, 2n + 3 and 2n − 5 instead: comparing the two sets of rules is a valuable discussion about where the starting number really sits.
 
-### Phase 2. Graphing
+### Phase 2: Graphing
 Plot all three sequences on the same axes. Students observe:
 - All lines are parallel (same gradient)
 - They cross the y-axis at different points
-- The constant in the rule matches where the line starts
+- The constant in the rule matches where the line crosses the y-axis (the value at x = 0)
 
-### Phase 3. Generalisation
+### Phase 3: Generalisation
 - "What would y = 2x + 100 look like?"
 - "Can you write a rule that starts below the x-axis?"
 - "If two lines are parallel, what must be true about their rules?"
@@ -142,10 +139,9 @@ Plot all three sequences on the same axes. Students observe:
 
 | Strand | Evidence |
 |--------|----------|
-| Select a method | Systematic comparison of three related sequences |
-| Apply strategies | Use tables, graphing, and algebraic reasoning |
-| Describe patterns | Articulate the role of the constant term |
-| Verify | Test predictions by graphing new lines |
+| i. Apply problem-solving techniques to discover patterns | Systematic comparison of three related sequences using tables, graphs and algebra |
+| ii. Describe patterns as relationships or general rules | Articulate the role of the constant term: y = 2x + c crosses the y-axis at c |
+| iii. Verify and justify the rules | Test predictions by graphing new lines, and explain why changing c cannot change the gradient |
 
 ## EAL Scaffolds
 - **Sentence frame**: "When the constant changes from ___ to ___, the graph shifts ___"

@@ -1,7 +1,7 @@
 ---
-title: "IDU: Is Our Water Safe?. A Mathematical and Scientific Investigation"
+title: "IDU: Is Our Water Safe? A Mathematical and Scientific Investigation"
 date: 2026-03-02
-description: "Students test local water samples for pH, turbidity, dissolved solids, and bacterial contamination, then use statistical analysis to determine whether the water meets WHO safety standards. A genuine math-science interdisciplinary investigation connecting chemistry, ecology, and data analysis."
+description: "Students test local water samples for pH, turbidity and dissolved solids, then use statistical analysis to judge whether the water meets WHO drinking-water guidance. A genuine math-science interdisciplinary investigation connecting chemistry, ecology, and data analysis."
 subjects:
   - "Mathematics"
   - "Science"
@@ -47,19 +47,19 @@ teacher_moves:
   - title: "Teach the science and maths in parallel"
     description: "Lesson 2 covers pH, turbidity, and TDS measurement (science). Lesson 3 covers mean, range, and standard deviation of their data (maths). The connection is natural, not forced."
   - title: "The WHO standards create the Criterion D moment"
-    description: "When students compare their data to WHO drinking water guidelines, the mathematics becomes consequential. A pH of 6.2 is not just a number — it means the water may be unsafe."
+    description: "When students compare their data to WHO drinking water guidelines, the mathematics becomes consequential. A pH of 6.2 is not just a number: it falls outside the recommended range, and students must decide what that means and how sure they can be."
 btc_practices:
   - "Random groups for data collection teams"
   - "Vertical whiteboards for collaborative data analysis"
   - "Oral delivery of the initial ranking challenge"
 timeline: '0-5 min: Present the hook. | 5-10 min: Warmup in pairs. | 10-30 min: Main investigation in groups. | 30-40 min: Gallery walk or class discussion. | 40-48 min: Exit ticket.'
 misconceptions:
-- myth: "Checking a few cases proves a formula"
-  why: "If it works for 5 values it must always work"
-  truth: "Verification is not proof. A formula must work for ALL values, not just the ones tested."
-- myth: "There is only one correct method"
-  why: "Textbooks typically show one approach"
-  truth: "Multiple methods can reach the same answer. Comparing methods deepens understanding."
+- myth: "One measurement is enough to decide whether water is safe"
+  why: "A single reading from a meter looks precise"
+  truth: "Readings vary between samples and between measurements. Several measurements per source, summarised with a mean and a measure of spread, give a far more reliable picture."
+- myth: "Clear water is safe water"
+  why: "We judge water by how it looks"
+  truth: "Low turbidity only tells us the water is not cloudy. Bacteria and many dissolved chemicals are invisible, so clear water can still be unsafe to drink."
 self_check:
 - level: Getting started
   items:
@@ -78,8 +78,8 @@ self_check:
   - I can generalise my findings to new contexts
   - I can evaluate limitations of my approach
 exit_ticket:
-- "What is the key pattern or formula you discovered today?"
-- "Give one example that shows your finding works and explain why."
+- "Which water source had the most variable results? Which statistic shows this?"
+- "Name one reason your conclusion about a water source might be wrong, and how you would check it."
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 differentiated:
   approaching: "Work through the guided version with scaffolded tables. Focus on describing the pattern you see."
@@ -127,8 +127,10 @@ This investigation connects MYP Mathematics (statistics, data analysis) with MYP
 **Core (30 min):** Introduce the water quality indicators students will measure:
 - **pH** (acidity/alkalinity). WHO guideline: 6.5–8.5
 - **Turbidity** (cloudiness). WHO guideline: < 4 NTU
-- **Total Dissolved Solids (TDS)**. WHO guideline: < 600 mg/L
-- **Temperature**. affects dissolved oxygen and biological activity
+- **Total Dissolved Solids (TDS)**: WHO guideline: < 600 mg/L
+- **Temperature**: affects dissolved oxygen and biological activity
+
+*Note: the WHO gives these three values as guidance on acceptability (taste and appearance), not as health limits. Whether water is safe to drink also depends on microbial testing, which a school lab usually cannot do. This is a good limitation for students to discuss in Lesson 4.*
 
 Students design their data collection plan: How many samples from each source? How will they ensure fair testing? What equipment do they need? How will they record data?
 
@@ -191,7 +193,7 @@ A single student report can be assessed against both sets of criteria, with each
 ## Materials Needed
 
 - pH strips or digital pH meter
-- TDS meter (available for ~$10-15 online)
+- TDS meter (available for ~\$10-15 online)
 - Turbidity tube or Secchi disc
 - Thermometer
 - Sample collection bottles (clean, labelled)

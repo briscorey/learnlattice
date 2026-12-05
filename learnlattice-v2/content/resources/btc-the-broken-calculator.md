@@ -39,15 +39,12 @@ teacher_moves:
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
 timeline: '0-5 min: Present the hook — let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation — students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion — compare approaches. | 40-48 min: Exit ticket and reflection.'
 misconceptions:
-- myth: "Checking a few cases proves a formula"
-  why: "If it works for 5 values it must always work"
-  truth: "Verification is not proof. A formula must work for ALL values, not just the ones tested."
-- myth: "The pattern is always in the differences"
-  why: "First differences are the first thing students calculate"
-  truth: "First differences tell you about the type of relationship but they are not the formula itself."
-- myth: "Variables are always x"
-  why: "Textbooks default to x"
-  truth: "Any letter can represent an unknown. Using n for number of sides or t for time helps students connect the variable to its meaning."
+- myth: "Multiplying always gives the shortest route"
+  why: "Multiplication makes numbers grow quickly"
+  truth: "Multiplying by 1 changes nothing and wastes 2 presses. Multiplying by 5 only helps when the target is close to a multiple of 5 (or 25)."
+- myth: "Some numbers are impossible to make"
+  why: "Numbers like 24 take a long time to find"
+  truth: "Every whole number can be made, because you can always keep pressing + 1. The real question is how efficiently."
 self_check:
 - level: Getting started
   items:
@@ -86,19 +83,19 @@ listen_for:
 - level: "7-8"
   phrase: "States a general rule using algebra and can explain WHY it works, not just that it works"
 exit_ticket:
-- "What is the key pattern or formula you discovered today?"
-- "Give one example that shows your formula works and explain why."
+- "What is the fewest number of key presses for 19? Show your expression."
+- "Which numbers from 1 to 30 needed the most key presses, and why?"
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 quick_check:
 - type: recall
-  q: "What is the key formula or rule you discovered?"
-  a: "Students should state the generalisation from the investigation"
+  q: "How many key presses does an expression with 3 numbers in it need?"
+  a: "5: three number keys and two operation keys"
 - type: apply
-  q: "Use your formula to solve a new case you did not investigate."
-  a: "Students should apply the formula correctly to a new example"
+  q: "Make 30 in as few key presses as possible."
+  a: "5 × 5 + 5 uses 5 presses"
 - type: extend
-  q: "What would happen if you changed one condition? Predict and explain."
-  a: "Students should reason about how changing a variable affects the outcome"
+  q: "Which number from 1 to 30 needs the most key presses?"
+  a: "24: 5 + 5 + 5 + 5 + 1 + 1 + 1 + 1 uses 15 presses (if each key press enters a single digit)"
 differentiated:
   approaching: "Work through the guided version with scaffolded tables and sentence starters. Focus on describing the pattern you see."
   meeting: "Complete the investigation independently. Find the pattern, write a general formula, and verify it with new cases."
@@ -153,5 +150,9 @@ Can you make every number from 1 to 30?
 **MYP Criterion B Connection:** Students investigate which numbers are "expensive" (many key presses), discover patterns, and can generalise about the role of multiplication vs addition in efficient number construction.
 
 **MYP Criterion C Connection:** The table format requires systematic communication. The justification for which extra key is most useful requires clear mathematical argument.
+
+**Agree the rules first:** Can students press 1 then 1 to enter 11? On a real calculator they can, which makes 11, 15, 51 and 55 two-press numbers. The answers below assume each number key enters a single digit; the concatenation version is a good extension.
+
+**Answers (single digits only):** Every number from 1 to 30 can be made, so none is impossible. The fewest presses follow a pattern based on multiples of 5: 4, 9, 14, 19 and 24 are the "expensive" numbers because they sit just below a multiple of 5, and they need 7, 9, 11, 13 and 15 presses. The maximum for 1 to 30 is **15 presses, for 24** (5 + 5 + 5 + 5 + 1 + 1 + 1 + 1). 25 = 5 × 5 and 30 = 5 × 5 + 5 are cheap because of multiplication.
 
 **Low Floor:** Every student can make 1, 5, 6, 10 immediately. **High Ceiling:** Optimising key presses and proving impossibility/possibility leads to deep number theory reasoning.

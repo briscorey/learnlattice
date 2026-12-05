@@ -74,7 +74,7 @@ In a multilingual classroom, purely oral instructions create an immediate equity
 
 My adaptation: **oral-first, visual-second**. I give the task verbally with deliberate pacing and repetition. Then I write the core question on the board — in as few words as possible. Often this is a single sentence or even just a number and a question mark. The oral delivery carries the energy and context. The written version carries the specifics.
 
-For [The Million Dollar Question](/resources/the-million-dollar-question-number-sense/), the board reads: **$1,000,000. One dollar per second. How long?** Six words. Every student can access this regardless of English proficiency.
+For [The Million Dollar Question](/resources/the-million-dollar-question-number-sense/), the board reads: **\$1,000,000. One dollar per second. How long?** Six words. Every student can access this regardless of English proficiency.
 
 ### Levelling to the Bottom
 

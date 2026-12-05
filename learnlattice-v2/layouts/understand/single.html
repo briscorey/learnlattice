@@ -1,5 +1,5 @@
 {{ define "main" }}
-<article class="ll-hub ll-understand" data-pagefind-body>
+<article class="ll-hub ll-understand"{{ if not (partial "is-hidden.html" .) }} data-pagefind-body{{ end }}>
   <div data-pagefind-filter="type:Explainer"></div>
   {{ partial "visual/hub-hero.html" . }}
   <div class="ll-hub-body">

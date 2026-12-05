@@ -3,7 +3,7 @@ layout: "game"
 title: "Change Classifier"
 date: 2026-03-29
 description: "Classify physical and chemical changes using real-world examples from Chinese, Korean, and global cultures. Identify indicators, reason with evidence, and connect chemistry to everyday life."
-hook: "Classify physical and chemical changes using real-world examples from Chinese, Korean, and global cultures..."
+hook: "Classify physical and chemical changes using real-world examples from Chinese, Korean, and global cultures."
 subjects:
   - "Science"
   - "Chemistry"

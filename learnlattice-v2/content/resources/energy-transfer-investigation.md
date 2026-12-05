@@ -134,18 +134,18 @@ The total energy in the system has not changed. But the *useful* energy (kinetic
 
 ## Tiered Tasks
 
-### Part A. Criterion C: Communicating (Levels 1-4)
+### Part A: Criterion C: Communicating (Levels 1-4)
 
 Draw a Sankey diagram for the bouncing ball showing: gravitational potential energy → kinetic energy → (split into) kinetic energy + thermal energy + sound energy.
 
-### Part B. Criterion B: Investigating patterns (Levels 3-6)
+### Part B: Criterion B: Investigating patterns (Levels 3-6)
 
 Using your bounce height data from 5 different drop heights:
 1. Calculate the efficiency of each bounce
 2. Is the efficiency constant regardless of drop height? Describe the pattern.
 3. Predict the bounce height if you dropped the ball from 2 metres.
 
-### Part C. Criterion B: Justification (Levels 5-8)
+### Part C: Criterion B: Justification (Levels 5-8)
 
 A student says: "Eventually the ball stops bouncing, so the energy is destroyed." Using the law of conservation of energy, explain why this statement is wrong. Where has ALL the energy gone by the time the ball is stationary?
 

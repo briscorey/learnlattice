@@ -1,7 +1,7 @@
 ---
 title: "MYP Mathematics Criterion B: The Complete Teacher's Guide to Investigating Patterns"
 date: 2026-01-27
-description: "The definitive guide to MYP Criterion B in mathematics — from designing investigations that students actually want to do, to understanding the critical difference between verification and proof, with annotated exemplars and free investigation packs."
+description: "The definitive guide to MYP Criterion B in mathematics: from designing investigations that students actually want to do, to understanding the critical difference between verification and proof, with annotated exemplars and free investigation packs."
 seo_title: "What Is MYP Maths Criterion B? Investigating Patterns Guide"
 seo_description: "Complete free guide to MYP Mathematics Criterion B. Learn to design pattern investigations, distinguish verification from proof, and download free investigation packs."
 pillar: "Craft"
@@ -18,24 +18,35 @@ tags:
 
 ## Why Criterion B Is the Heart of MYP Mathematics
 
-Criterion B — Investigating Patterns — is where MYP mathematics becomes genuinely different from every other middle school curriculum. Instead of solving problems someone else has set up, students discover patterns, formulate general rules, and provide mathematical justification for why those rules work. This is what mathematicians actually do, and it is the criterion that most clearly demonstrates the IB's commitment to inquiry-based learning.
+Criterion B, Investigating Patterns, is where MYP mathematics becomes genuinely different from every other middle school curriculum. Instead of solving problems someone else has set up, students discover patterns, formulate general rules, and provide mathematical justification for why those rules work. This is what mathematicians actually do, and it is the criterion that most clearly demonstrates the IB's commitment to inquiry-based learning.
 
 It is also the criterion that most teachers find hardest to teach, hardest to assess, and hardest to find quality resources for. This guide addresses all three challenges.
 
-## The Four Strands of Criterion B
+## The Three Strands of Criterion B
 
-At MYP Year 3 and above, Criterion B assesses four connected skills:
+At MYP Year 3, Criterion B has three strands:
 
 1. **Select and apply** mathematical problem-solving techniques to discover complex patterns
-2. **Describe** patterns as relationships or general rules consistent with findings
-3. **Verify** the validity of these general rules
-4. **Prove, or verify and justify** these general rules
+2. **Describe** patterns as relationships and/or general rules consistent with findings
+3. **Verify and justify** relationships and/or general rules
 
-The progression from strand to strand maps directly onto the achievement levels. A student who can only identify patterns (strand 1-2) demonstrates levels 1-4. A student who can describe and verify (strands 1-3) demonstrates levels 5-6. A student who can prove or justify (all four strands) demonstrates levels 7-8.
+The wording shifts across the programme. In Year 1, strand 1 is "apply problem-solving techniques to recognise patterns" and strand 3 is simply "verify". In Year 5, strand 3 becomes "prove, or verify and justify".
+
+## The Level Bands
+
+Strands and levels are different things. The strands say *what* is assessed; the level bands say *how well*, and every band is judged across all three strands at once. Paraphrasing the Year 3 descriptors:
+
+- **Level 0:** the work does not reach any of the descriptors below.
+- **Levels 1-2:** with teacher support, the student applies problem-solving techniques to discover simple patterns and states predictions consistent with them.
+- **Levels 3-4:** the student applies techniques to discover simple patterns and suggests relationships or general rules consistent with the findings.
+- **Levels 5-6:** the student selects and applies techniques to discover complex patterns, describes them as relationships or general rules consistent with the findings, and verifies them.
+- **Levels 7-8:** as 5-6, but the rules are consistent with *correct* findings, and the student verifies *and justifies* them (Year 5: proves, or verifies and justifies).
+
+So the climb is: support to independence (1-2 to 3-4), simple to complex patterns with verification (3-4 to 5-6), and verification to justification (5-6 to 7-8).
 
 ## The Critical Distinction: Verification vs. Proof
 
-This is where most teacher confusion — and most student frustration — lives. The difference between levels 5-6 and levels 7-8 almost always comes down to whether the student *checked* that their rule works or *proved* why it must work.
+This is where most teacher confusion, and most student frustration, lives. The difference between levels 5-6 and levels 7-8 almost always comes down to whether the student *checked* that their rule works or *proved* why it must work.
 
 **Verification** means testing the rule against specific cases: "My rule is 3n + 1. I checked n = 10 and got 31, which matches the pattern." This is necessary but insufficient for levels 7-8.
 
@@ -43,7 +54,7 @@ This is where most teacher confusion — and most student frustration — lives.
 
 **Proof** means demonstrating algebraically or logically that the rule holds universally: "T(n+1) - T(n) = [3(n+1)+1] - [3n+1] = 3 for all n, confirming the common difference is always 3."
 
-Most students can learn to verify. Justification requires explicit teaching. Proof is where the highest-achieving students distinguish themselves — but only if the investigation is designed to make proof accessible.
+Most students can learn to verify. Justification requires explicit teaching. Proof is where the highest-achieving students distinguish themselves, but only if the investigation is designed to make proof accessible.
 
 ### Try it: the pattern from this section
 
@@ -61,9 +72,9 @@ Switch between bands and hover the highlights. The jump from 5–6 to 7–8 is t
 
 The best investigations share four characteristics:
 
-**1. A visual, tactile entry point.** Start with blocks, matchsticks, dots, or shapes — something students can draw and count. The pattern should be visible before any algebra is introduced. This creates the low floor: every student can participate by drawing the first few cases.
+**1. A visual, tactile entry point.** Start with blocks, matchsticks, dots, or shapes: something students can draw and count. The pattern should be visible before any algebra is introduced. This creates the low floor: every student can participate by drawing the first few cases.
 
-**2. A genuinely surprising rule.** Avoid investigations where the answer is obvious from the first three cases. If the pattern is "add 2 each time" and students can see that immediately, there is no investigation — only calculation. The best patterns involve quadratic or geometric growth, or rules with a non-obvious constant.
+**2. A genuinely surprising rule.** Avoid investigations where the answer is obvious from the first three cases. If the pattern is "add 2 each time" and students can see that immediately, there is no investigation, only calculation. The best patterns involve quadratic or geometric growth, or rules with a non-obvious constant.
 
 **3. A path from concrete to abstract.** The investigation should naturally lead students from specific cases → table → graph → verbal description → algebraic formula → justification. Each step should feel like a logical next move, not a teacher-imposed requirement.
 
@@ -92,13 +103,11 @@ We offer complete Criterion B assessment packs, each including the task, mark sc
 - [Criterion B Assessment: Number Patterns](/resources/criterion-b-assessment-number-patterns/). Grade 7, Grade 8
 - [Criterion B Assessment: Questioning Statistical Claims](/resources/criterion-b-assessment-statistical-claims/). Grade 8, Grade 9
 - [What Does Level 7 Look Like? Geometric Growth](/resources/criterion-b-exemplar-geometric-growth/). Grade 8, Grade 9
-- [What Does Level 7 Look Like? Geometric Properties](/resources/criterion-b-exemplar-geometry/). Grade 8, Grade 9
 - [What Does Level 7 Look Like? Number Patterns](/resources/criterion-b-exemplar-number-patterns/). Grade 7, Grade 8
-- [What Does Level 7 Look Like? Statistical Claims](/resources/criterion-b-exemplar-statistics/). Grade 8, Grade 9
 
 ## Criterion B Investigation Packs (Formative)
 
-These investigations are designed for classroom use — low-floor, high-ceiling, with teacher moves and warm-up activities:
+These investigations are designed for classroom use: low-floor, high-ceiling, with teacher moves and warm-up activities:
 
 - [How Many Grains of Rice Fill a Classroom?](/resources/how-many-grains-of-rice/). Grade 6, Grade 7
 - [The Growing Squares](/resources/the-growing-squares/). Grade 6, Grade 7
@@ -114,7 +123,7 @@ See also: [Criterion B Rubric Reference Card](/assessment/criterion-b/) for a pr
 
 ### What is Criterion B in MYP maths?
 
-It is the investigating patterns criterion. Students select problem-solving techniques to discover patterns, describe them as general rules, verify the rules and then prove or justify them.
+It is the investigating patterns criterion. Its three strands ask students to select and apply problem-solving techniques to discover patterns, describe them as relationships or general rules, and verify and justify (in Year 5, prove) those rules.
 
 ### What is the difference between verification and proof in Criterion B?
 

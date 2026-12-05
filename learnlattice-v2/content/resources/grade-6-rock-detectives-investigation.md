@@ -126,15 +126,15 @@ The classification system exists because the *process of formation* determines t
 
 ## Tiered Tasks
 
-### Part A. Criterion A (Levels 1-4)
+### Part A: Criterion A (Levels 1-4)
 1. Describe each of your rock samples using at least 3 observable properties (colour, texture, hardness, layering, crystal size, weight).
 2. Sort your rocks into the three categories: igneous, sedimentary, metamorphic. Explain which properties helped you classify each one.
 
-### Part B. Criterion B (Levels 3-6)
+### Part B: Criterion B (Levels 3-6)
 1. Create a dichotomous key that someone could use to classify any rock into one of the three types using only observable properties (no prior knowledge needed).
 2. Test your key: give it to another group with a rock they haven't seen. Does it work? Refine it.
 
-### Part C. Criterion B (Levels 5-8)
+### Part C: Criterion B (Levels 5-8)
 1. The rock cycle shows how rocks transform from one type to another through geological processes. Draw a complete rock cycle diagram showing all possible pathways.
 2. A student finds a rock with visible crystals AND layers. They say it must be two types at once. Explain why this observation is possible and what it reveals about the rock's history.
 

@@ -40,15 +40,15 @@ teacher_moves:
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
 timeline: '0-5 min: Present the hook — let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation — students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion — compare approaches. | 40-48 min: Exit ticket and reflection.'
 misconceptions:
-- myth: "Pi is exactly 3.14"
-  why: "Textbooks round pi to 2 decimal places"
-  truth: "Pi is irrational — it never terminates or repeats. 3.14 is an approximation. The true value has infinite decimal places."
-- myth: "Pi only appears in circle formulas"
-  why: "Students first meet pi in geometry"
-  truth: "Pi appears in probability, statistics, physics, and even number theory. It is one of the most fundamental constants in mathematics."
-- myth: "Measurement error means the experiment failed"
-  why: "Students expect exact answers"
-  truth: "Getting 3.1 or 3.2 instead of 3.14159 is normal. Discussing WHY measurements vary is itself valuable learning."
+- myth: "A bigger circle needs much more extra rope to lift it by the same height"
+  why: "Our intuition compares the extra 1 metre with the huge total length"
+  truth: "The gap depends only on the extra length: h = (extra length) ÷ 2π. The radius cancels out, so 1 metre lifts the rope about 16 cm around a basketball or around the Earth."
+- myth: "Adding 1 metre spreads out to almost nothing over 40,000 km"
+  why: "We think of the extra rope being shared out along the length"
+  truth: "The extra rope lifts the whole circle outwards, and every 1 cm of lift adds 2π cm (about 6.3 cm) of circumference, wherever it is on the planet."
+- myth: "You need the Earth's radius to solve this"
+  why: "Circle problems usually start from a known radius"
+  truth: "Writing the radius as a letter R shows that it cancels. Not needing the value is the whole point of the algebra."
 self_check:
 - level: Getting started
   items:
@@ -88,7 +88,7 @@ listen_for:
   phrase: "States a general rule using algebra and can explain WHY it works, not just that it works"
 exit_ticket:
 - "A wheel has diameter 50 cm. What is its circumference?"
-- "Why did every group get a slightly different value for pi?"
+- "If you added 2 metres of rope instead of 1, how high would the rope float? Explain without redoing all the algebra."
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 quick_check:
 - type: recall
@@ -123,7 +123,22 @@ Now add just **1 metre** of extra rope and redistribute it evenly so the rope fl
 
 ---
 
-## The Algebra
+## Your Task
+
+Work out the height h of the rope above the ground. Hint: write the length of the rope before and after in terms of the Earth's radius R. Does it matter what R is?
+
+---
+
+<div class="teacher-moves">
+  <button class="teacher-moves-toggle" aria-expanded="false">
+    <span class="tm-icon">🧭</span>
+    <span class="tm-label">Solution (teacher only)<small>The algebra and the big reveal</small></span>
+    <svg class="tm-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div class="teacher-moves-body">
+    <div class="teacher-moves-content">
+
+### The Algebra
 
 Let the Earth's radius = R (about 6,371 km, but it does not matter).
 
@@ -145,11 +160,15 @@ So: 2π(R + h) = 2πR + 1
 
 ---
 
-## Why This Is Shocking
+### Why This Is Shocking
 
 Our intuition says 1 metre is nothing compared to 40,000 km. But the algebra shows that the height depends **only on the extra rope length**, not on the radius. The same 1 metre of extra rope around a basketball, a football field, Jupiter, or the Sun would all give the same 16 cm gap.
 
 > **This is why algebra matters.** Our intuition about scale is unreliable. The formula reveals a truth we could never have guessed.
+
+</div>
+</div>
+</div>
 
 ---
 

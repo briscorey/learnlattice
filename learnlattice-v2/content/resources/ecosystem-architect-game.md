@@ -30,9 +30,9 @@ seo_description: "Build food chains, classify organisms, and predict what happen
 ---
 A 4-stage ecology game building from classification to systems thinking:
 
-1. **Classify**. Sort organisms as producer, consumer, or decomposer
-2. **Food Chains**. Build correct food chains by ordering organisms
-3. **Connections**. Identify predator-prey relationships in a food web
-4. **Predict**. What happens when a species is removed from the ecosystem?
+1. **Classify**: Sort organisms as producer, consumer, or decomposer
+2. **Food Chains**: Build correct food chains by ordering organisms
+3. **Connections**: Identify predator-prey relationships in a food web
+4. **Predict**: What happens when a species is removed from the ecosystem?
 
 Features 19 organisms across terrestrial and aquatic ecosystems. The final stage develops critical thinking by asking students to predict trophic cascades.

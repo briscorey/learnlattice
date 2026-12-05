@@ -23,7 +23,7 @@ key-concepts:
   - "Relationships"
 global-contexts:
   - "Scientific and Technical Innovation"
-statement_of_inquiry: "When dimensions change proportionally, related quantities change by predictable — but different — factors."
+statement_of_inquiry: "When dimensions change proportionally, related quantities change by predictable, but different, factors."
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "If you double every length of a box, does the volume double too? Your prediction is probably wrong."
@@ -36,7 +36,7 @@ teacher_moves:
     description: "30 seconds silent thinking, then pair discussion, then whole-class share. This ensures every student engages with the central question, not just the confident ones."
   - title: "Vertical non-permanent surfaces"
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
-timeline: '0-5 min: Present the hook — let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation — students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion — compare approaches. | 40-48 min: Exit ticket and reflection.'
+timeline: '0-5 min: Present the hook, let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation, students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion, compare approaches. | 40-48 min: Exit ticket and reflection.'
 warmup: "Put a related but simpler version of the problem on the board. Give students 2 minutes to discuss in pairs: What do you notice? What do you wonder?"
 misconceptions:
 - myth: "To double a recipe, add the same amount again"
@@ -88,14 +88,14 @@ exit_ticket:
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 quick_check:
 - type: recall
-  q: "What is the key formula or rule you discovered?"
-  a: "Students should state the generalisation from the investigation"
+  q: "A square is enlarged by scale factor 3. What happens to its area?"
+  a: "It is multiplied by 3² = 9"
 - type: apply
-  q: "Use your formula to solve a new case you did not investigate."
-  a: "Students should apply the formula correctly to a new example"
+  q: "A cube is enlarged by scale factor 4. By what factor does its volume increase?"
+  a: "4³ = 64"
 - type: extend
-  q: "What would happen if you changed one condition? Predict and explain."
-  a: "Students should reason about how changing a variable affects the outcome"
+  q: "A model car is 1:18 scale. The real car has 10 m² of paint. How much paint does the model need?"
+  a: "10 ÷ 18² = 10 ÷ 324 ≈ 0.031 m², about 309 cm²"
 differentiated:
   approaching: "Work through the guided version with scaffolded tables and sentence starters. Focus on describing the pattern you see."
   meeting: "Complete the investigation independently. Find the pattern, write a general formula, and verify it with new cases."
@@ -105,7 +105,7 @@ journal_prompts:
 - "What strategy did you use, and would you change it next time?"
 - "How does this investigation connect to something you already knew?"
 - "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "The Scaling Investigation" — a mathematics investigation designed for Grade 7 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+parent_summary: 'Your child is working on "The Scaling Investigation", a mathematics investigation designed for Grade 7 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
 ---
 
 ## Overview
@@ -114,7 +114,7 @@ Students build or draw scaled versions of shapes and solids, measure area and vo
 
 ## The Investigation
 
-### Phase 1. 2D Scaling
+### Phase 1: 2D Scaling
 Draw a 1cm × 1cm square. Scale by factors of 2, 3, 4, 5.
 Record: scale factor, side length, perimeter, area.
 
@@ -126,22 +126,21 @@ Record: scale factor, side length, perimeter, area.
 
 "What pattern connects the scale factor to the area?"
 
-### Phase 2. 3D Scaling
+### Phase 2: 3D Scaling
 Build cubes from unit cubes: 1×1×1, 2×2×2, 3×3×3.
 Record: scale factor, edge, surface area, volume.
 
 "Volume grows as the CUBE of the scale factor. Why?"
 
-### Phase 3. Real-World Connections
+### Phase 3: Real-World Connections
 - "A model car is 1:18 scale. If the real car's paint area is 10 m², what's the model's?"
-- "An ant scaled up to human size — would its legs support it?"
+- "An ant scaled up to human size: would its legs support it?"
 - Connect to biology: why can't insects grow to monster size?
 
 ## Criterion B Alignment
 
 | Strand | Evidence |
 |--------|----------|
-| Select a method | Systematic variation of scale factor |
-| Apply strategies | Build, measure, tabulate, find relationship |
-| Describe patterns | Articulate the square and cube relationships |
-| Verify | Test predictions with new scale factors and shapes |
+| Select and apply problem-solving techniques to discover patterns | Systematic variation of scale factor; build, measure and tabulate |
+| Describe patterns as general rules | Area scale factor = k², volume scale factor = k³ |
+| Verify (and justify) the general rules | Test predictions with new scale factors and shapes, and explain why the square and cube appear |

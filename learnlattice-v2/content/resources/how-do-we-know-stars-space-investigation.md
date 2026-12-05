@@ -195,8 +195,8 @@ This investigation is about learning to read light.
   <p>"Light carries information." · "What other secrets might light be hiding?" · "If you can read the light from one star, can you read it from any star?"</p>
 </div>
 
-    </div>
-  </div>
+</div>
+</div>
 </div>
 
 
@@ -246,6 +246,7 @@ where \\(b = 2.9 \times 10^{-3}\\) m·K (Wien's displacement constant) and \\(T\
 | Red | ~750 nm | ~3,500 K | Betelgeuse |
 
 > **Worked example:** The Sun has a surface temperature of ~5,778 K. What is its peak emission wavelength?
+>
 > $$\lambda_{\text{max}} = \frac{2.9 \times 10^{-3}}{5778} = 5.02 \times 10^{-7} \text{ m} = 502 \text{ nm}$$
 > 502 nm is green — which is why solar irradiance peaks in the green part of the spectrum, and why plants (which evolved under sunlight) absorb red and blue, reflecting green.
 
@@ -271,7 +272,7 @@ If a light source moves toward or away from an observer, the wavelength appears 
 
 ## Investigation Tasks
 
-### Part A. The Colour-Temperature Connection
+### Part A: The Colour-Temperature Connection
 
 Using Wien's Law (\\(\lambda_{\text{max}} = b/T\\) where \\(b = 2.9 \times 10^{-3}\\) m·K):
 
@@ -289,7 +290,7 @@ Using Wien's Law (\\(\lambda_{\text{max}} = b/T\\) where \\(b = 2.9 \times 10^{-
 
 3. Our eyes are most sensitive to green light (~555 nm). Calculate the surface temperature a star would need to have for its peak emission to be exactly 555 nm. What does this tell you about why human vision evolved at this wavelength?
 
-### Part B. The Spectral Detective
+### Part B: The Spectral Detective
 
 You are given four spectra (provided on the insert sheet): two unknown stellar spectra (Star X and Star Y) and the laboratory emission spectra of hydrogen, calcium, sodium, iron, and helium.
 
@@ -299,7 +300,7 @@ For each unknown star:
 3. Star X has strong hydrogen lines and weak calcium lines. Star Y has weak hydrogen lines and strong calcium and iron lines. What does this suggest about the relative temperatures of the two stars? (Hint: hydrogen absorption lines are strongest at intermediate temperatures ~10,000 K; calcium lines strengthen at cooler temperatures.)
 4. One of these stars is similar to the Sun. Which one? Justify your identification.
 
-### Part C. The Exoplanet Wobble
+### Part C: The Exoplanet Wobble
 
 The radial velocity method for detecting exoplanets works as follows: a planet's gravitational pull causes its host star to orbit the common centre of mass. This produces a measurable Doppler shift in the star's spectrum — the spectrum shifts blue when the star moves toward us, red when it moves away.
 
@@ -322,7 +323,7 @@ The radial velocity method for detecting exoplanets works as follows: a planet's
 4. This planet orbits its star every ~50 days. Using Kepler's Third Law (\\(T^2 \propto r^3\\)), compare this to Earth's 365-day orbit. Is this planet closer to or farther from its star than Earth is from the Sun?
 5. Given its orbital distance and assuming a star similar to the Sun: would liquid water be possible on the surface? Explain.
 
-### Part D. The Comte Problem (Criterion D)
+### Part D: The Comte Problem (Criterion D)
 
 Return to the Auguste Comte quote from the hook:
 

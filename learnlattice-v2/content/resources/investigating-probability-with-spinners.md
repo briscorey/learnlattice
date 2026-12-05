@@ -35,7 +35,7 @@ teacher_moves:
     description: "30 seconds silent thinking, then pair discussion, then whole-class share. This ensures every student engages with the central question, not just the confident ones."
   - title: "Vertical non-permanent surfaces"
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
-timeline: '0-5 min: Present the hook — let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation — students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion — compare approaches. | 40-48 min: Exit ticket and reflection.'
+timeline: '0-5 min: Present the hook, let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation, students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion, compare approaches. | 40-48 min: Exit ticket and reflection.'
 warmup: "Put a related but simpler version of the problem on the board. Give students 2 minutes to discuss in pairs: What do you notice? What do you wonder?"
 self_check:
 - level: Getting started
@@ -83,7 +83,7 @@ journal_prompts:
 - "What strategy did you use, and would you change it next time?"
 - "How does this investigation connect to something you already knew?"
 - "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "Investigating Probability with Spinners" — a mathematics investigation designed for Grade 6 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+parent_summary: 'Your child is working on "Investigating Probability with Spinners", a mathematics investigation designed for Grade 6 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
 lastmod: 2026-12-04
 ---
 
@@ -93,19 +93,19 @@ Students create spinners with different sector sizes, predict outcomes, run expe
 
 ## The Investigation
 
-### Phase 1. Equal Spinner
+### Phase 1: Equal Spinner
 Create a spinner with 4 equal sectors (red, blue, green, yellow).
 - Predict: each colour should appear 25% of the time
 - Spin 40 times and record results
 - Compare predictions to reality
 
-### Phase 2. Unequal Spinner
+### Phase 2: Unequal Spinner
 Create a spinner where red = 1/2, blue = 1/4, green = 1/8, yellow = 1/8.
 - Predict outcomes for 40 spins
 - Spin and record
 - "How close were your predictions? Why might they differ?"
 
-### Phase 3. Design Challenge
+### Phase 3: Design Challenge
 "Design a spinner where red appears twice as often as blue, and green appears three times as often as yellow."
 - Calculate the required sector angles
 - Build and test the spinner
@@ -113,9 +113,10 @@ Create a spinner where red = 1/2, blue = 1/4, green = 1/8, yellow = 1/8.
 
 ## Criterion B Alignment
 
+The three strands of MYP Criterion B (Investigating patterns):
+
 | Strand | Evidence |
 |--------|----------|
-| Select a method | Choose number of trials, design recording system |
-| Apply strategies | Connect sector angles to theoretical probability |
-| Describe patterns | Explain the relationship between geometry and likelihood |
-| Verify | Compare experimental data to theoretical predictions |
+| i. Select and apply problem-solving techniques to discover patterns | Choose number of trials, design recording system; connect sector angles to theoretical probability |
+| ii. Describe patterns as general rules consistent with findings | Explain the relationship between geometry and likelihood |
+| iii. Verify (and, from Year 3, justify) general rules | Compare experimental data to theoretical predictions |

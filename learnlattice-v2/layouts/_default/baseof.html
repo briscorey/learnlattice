@@ -26,8 +26,14 @@
   {{/* Self-hosted fonts: no Google Fonts request, so they load reliably in mainland China */}}
   <link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/fraunces-latin-soft-normal.woff2" as="font" type="font/woff2" crossorigin>
-  {{/* KaTeX: only on resource pages that actually contain maths notation */}}
-  {{ if and (eq .Section "resources") (not (eq (.Params.layout | default "") "game")) (or (in .RawContent "$$") (in .RawContent "\\(")) }}
+  {{/* KaTeX: on any page type (resources, blog, assessment, subjects, understand...) whose body
+       or front matter contains maths delimiters \( or $$. Kept conditional for performance.
+       Force with `math: true`, suppress with `math: false`. */}}
+  {{ $mathSrc := printf "%s %v" .RawContent .Params }}
+  {{ $hasMaths := and (not (eq (.Params.layout | default "") "game")) (or (in $mathSrc "$$") (in $mathSrc "\\(")) }}
+  {{ if eq .Params.math true }}{{ $hasMaths = true }}{{ else if eq .Params.math false }}{{ $hasMaths = false }}{{ end }}
+  {{ .Store.Set "hasMaths" $hasMaths }}
+  {{ if $hasMaths }}
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"></noscript>
   {{ end }}
@@ -81,8 +87,8 @@
   <script src="/js/micro-interactions.js?v=20260323" defer></script>
   {{ if eq .Section "resources" }}<script src="/js/curiosity.js?v=20261204" defer></script>{{ end }}
 
-  <!-- KaTeX auto-render (only on resource pages) -->
-  {{ if and (eq .Section "resources") (not (eq (.Params.layout | default "") "game")) (or (in .RawContent "$$") (in .RawContent "\\(")) }}
+  <!-- KaTeX auto-render (only on pages that contain maths) -->
+  {{ if .Store.Get "hasMaths" }}
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(', right:'\\)',display:false}],throwOnError:false});"></script>
   {{ end }}

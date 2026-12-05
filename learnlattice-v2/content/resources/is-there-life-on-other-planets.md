@@ -182,8 +182,8 @@ This is not science fiction. This is the research question driving a major branc
   <p>"There is probably life out there" — this is a scientific question, not a belief. The honest answer is: we do not know yet. "The habitable zone means it is habitable" — the name is misleading. Mars proves that zone membership is not enough. "Aliens look like humans" — there is no reason to expect this. If life exists elsewhere, it may be microbial, and it may use chemistry we do not recognise.</p>
 </div>
 
-    </div>
-  </div>
+</div>
+</div>
 </div>
 
 

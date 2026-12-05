@@ -182,8 +182,8 @@ The real answer: **the ISS falls toward Earth, but it is also moving sideways so
   <p>"There is no gravity in space" — there IS gravity. At ISS altitude, g is about 8.7 m/s². "The satellite is floating" — it is falling. "Astronauts are weightless" — use "in free fall" instead. Weight is the normal force from the floor, and there is none because both astronaut and floor are falling together.</p>
 </div>
 
-    </div>
-  </div>
+</div>
+</div>
 </div>
 
 

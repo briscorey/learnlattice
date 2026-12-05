@@ -19,7 +19,9 @@ tags:
   - "Communication"
   - "Graphs"
 key-concepts:
-  - "Communication"
+  - "Form"
+related_concepts:
+  - "Representation"
 global-contexts:
   - "Identities and Relationships"
 statement_of_inquiry: "The way we communicate data shapes the conclusions people draw, which is why the choice of representation is itself a mathematical decision."
@@ -32,8 +34,8 @@ teacher_moves:
     description: "Students who draw a beautiful bar chart but cannot explain WHY they chose a bar chart over a pie chart are stuck at levels 3-4. The reasoning behind the choice is what separates levels."
   - title: "Watch for label laziness"
     description: "Missing axis titles, no units, unlabelled scales. These are communication failures that directly cost marks at every level. Remind students before they start: if someone cannot read your graph without asking you a question, it is incomplete."
-  - title: "Push beyond description at higher levels"
-    description: "At levels 5-6, students describe what the data shows. At levels 7-8, they evaluate whether the data actually supports the claim being made and discuss limitations. Ask: what does this data NOT tell us?"
+  - title: "Push for complete, coherent reasoning at higher levels"
+    description: "At levels 5-6, students explain their answers in complete steps. At levels 7-8, every claim in their writing is backed by a number from the data or a feature of one of their graphs, and the points follow in a logical order. Ask: could a reader who has not seen the data follow your argument?"
 ---
 
 ## Student Task Sheet
@@ -68,32 +70,36 @@ The responses (in hours) were:
 
 5. Write one sentence explaining why you chose each type of graph. What does each one show that the other does not?
 
-### Part C: Analyse and Evaluate (Levels 5-8)
+### Part C: Interpret and Communicate (Levels 5-8)
 
 6. A school newspaper writes: "The average Grade 7 student spends 3 hours on screens every day."
 
-   a) Which "average" are they most likely using? Justify your answer.
+   a) Which "average" or averages give 3 hours? Use your calculations from Part A and correct statistical vocabulary to justify your answer.
 
-   b) Is this a fair summary of the data? Explain, referring to the shape of the data distribution.
+   b) Write a short paragraph (3 to 4 sentences) for the newspaper's readers that gives a more complete picture of the data than the headline. Include a measure of centre, the range, and a reference to the shape of the data shown in one of your graphs.
 
 7. A parent reads the article and says: "That means my child should have exactly 3 hours of screen time."
 
-   Explain at least two reasons why this conclusion is not valid based on the survey data alone. Use mathematical reasoning, not just opinions.
+   Write a short reply to the parent giving at least two reasons why the survey data alone do not support this conclusion. Organise your reply so that each reason is a separate point, and support each point with the data or the way the data were collected. Use correct mathematical vocabulary (for example: sample, average, range, individual).
+
+**Throughout the task:** set out your work in order, label each part, and show your working, so that a reader can follow every step.
 
 
 ## Task-Specific Rubric
 
+This task assesses the Criterion C strands: using appropriate mathematical language, using appropriate forms of mathematical representation, moving between different forms of representation, communicating lines of reasoning, and organising information using a logical structure.
+
 ### Levels 1-2
-The student attempts a frequency table but it may contain errors. Calculations of mean, median, or mode are attempted with limited accuracy. One graph is drawn but may lack labels, a title, or an appropriate scale.
+The student uses limited mathematical language (for example "average" without saying which one). A frequency table or one graph is attempted but may contain errors or lack a title, labels or an appropriate scale. Lines of reasoning are difficult to understand, and the work is not organised: calculations appear without working.
 
 ### Levels 3-4
-The student produces a correct frequency table. Mean, median, and mode are calculated with mostly correct working. Two graphs are drawn with titles and labelled axes. The choice of graph is stated but the explanation of why is superficial.
+The student uses some appropriate mathematical language (mean, median, mode, frequency), with some errors. The frequency table is correct and two graphs are drawn with titles and labelled axes, though the scale or plotting may contain errors. Lines of reasoning can be followed but have gaps: for example, the choice of graph is stated but not explained. The work has some organisation.
 
 ### Levels 5-6
-The student selects appropriate graph types and explains what each one reveals. Graphs are fully labelled with accurate scales and correct data. The student identifies which average the newspaper is using and evaluates whether it fairly represents the data, referring to the distribution.
+The student usually uses appropriate mathematical language and notation, naming each average correctly (including that the data have two modes). Both graphs are fully labelled with accurate scales and correct data, and the student moves between the raw data, the table and the graphs, explaining what each graph shows that the other does not. Answers to Questions 6 and 7 are complete lines of reasoning that link the headline to the calculated statistics. The work is usually organised logically.
 
 ### Levels 7-8
-The student discusses the limitations of the survey data with mathematical precision. Evaluates the parent's conclusion by identifying issues such as sample size, self-reporting bias, the difference between a sample statistic and an individual prescription, and the distinction between correlation and causation. Mathematical language is used consistently and correctly throughout.
+The student consistently uses appropriate mathematical language (for example bimodal, skewed, range, sample, individual). Representations are consistently appropriate, and the student moves between them effectively, using a graph as evidence in the written answers. The paragraph for readers (Q6b) and the reply to the parent (Q7) are complete and coherent: every claim is supported by a value from the data or by how the data were collected, and the points follow in a logical order. The work is consistently organised with a logical structure throughout.
 
 
 ## Marking Guide
@@ -105,16 +111,16 @@ The student discusses the limitations of the survey data with mathematical preci
 | Group | Frequency |
 |-------|-----------|
 | 0-1 hours | 4 |
-| 2-3 hours | 17 |
+| 2-3 hours | 16 |
 | 4-5 hours | 6 |
-| 6+ hours | 3 |
+| 6+ hours | 4 |
 
 (1 mark for correct groups, 1 mark for all frequencies correct. Total should be 30.)
 
 **Q2** (4 marks):
-- Mean: Sum = 92, Mean = 92/30 = 3.07 (1 mark for correct sum, 1 mark for dividing by 30)
-- Median: Data in order, middle values are 15th and 16th = 3 and 3, median = 3 (1 mark)
-- Mode: 3 appears 8 times, more than any other value (1 mark)
+- Mean: Sum = 97, Mean = 97/30 = 3.23 hours (to 2 decimal places) (1 mark for correct sum, 1 mark for dividing by 30)
+- Median: Data in order, middle values are 15th and 16th = 3 and 3, median = 3 hours (1 mark)
+- Mode: the data are bimodal. 2 hours and 3 hours each appear 8 times, more than any other value, so the modes are 2 and 3 (1 mark; both values needed)
 
 ### Part B
 
@@ -123,22 +129,27 @@ For each graph: correct type (1 mark), all labels and title present (1 mark), da
 
 Appropriate choices include: bar chart (shows frequency of each value), grouped bar chart, pie chart (shows proportions), histogram (shows grouped distribution), dot plot. Accept any reasonable choice if justified.
 
-**Q5** (2 marks): One clear reason per graph explaining what it shows. For example: "I chose a bar chart because it shows the exact frequency of each screen time value. I chose a pie chart because it shows the proportion of students in each group, making it easy to see that more than half the students are in the 2-3 hour range." (1 mark per explanation that goes beyond "it shows the data clearly")
+**Q5** (2 marks): One clear reason per graph explaining what it shows. For example: "I chose a bar chart because it shows the exact frequency of each screen time value. I chose a pie chart because it shows the proportion of students in each group, making it easy to see that just over half the students (16 out of 30) are in the 2-3 hour range." (1 mark per explanation that goes beyond "it shows the data clearly")
 
 ### Part C
 
-**Q6a** (2 marks): They are most likely using the mode or the median (both are 3). The mean is 3.07, which rounds to 3, so they could also be using the mean. (1 mark for identifying which average, 1 mark for justifying with calculation)
+**Q6a** (2 marks): The median is exactly 3 hours, so the newspaper is most likely using the median. The mean is 3.23 hours, which rounds to 3 hours to the nearest hour, so they could also be using the rounded mean. 3 is one of the two modes, so accept the mode only if the student notes that 2 is also a mode. (1 mark for naming an average that gives 3 hours, 1 mark for justifying it with the calculated values)
 
-**Q6b** (2 marks): The data is slightly skewed right (a few high values like 7 and 8 pull the mean up). The majority of students (17/30) are in the 2-3 hour range, so "3 hours" is a reasonable central tendency, but it hides the spread. Students range from 1 to 8 hours. (1 mark for referencing the distribution, 1 mark for evaluating fairness)
+**Q6b** (3 marks): Model answer: "The median screen time was 3 hours and the mean was about 3.2 hours, but answers ranged from 1 to 8 hours, a range of 7 hours. Just over half the students (16 out of 30) reported 2 to 3 hours. A few students reported 6 hours or more (4 out of 30), which pulls the mean above the median, so the data are skewed to the right, as the bar chart shows." (1 mark for a correctly named measure of centre, 1 mark for the range or another correct description of spread, 1 mark for correctly referring to the shape of the distribution in one of their own graphs)
 
-**Q7** (4 marks, 2 marks per valid reason):
-Valid reasons include:
-- This is a sample of 30 students, not the whole school. The average might be different for a larger group. (sample vs population)
-- The survey asks about one day, not typical behaviour. One day could be unusual. (sampling method)
-- An average describes a group, not an individual. Telling one child to match the group average is a misuse of statistics. (ecological fallacy)
-- The data is self-reported. Students may over- or under-estimate their screen time. (measurement reliability)
-- Correlation between screen time and outcomes is not established by this data. (causation vs correlation)
+**Q7** (4 marks, 2 marks per reason): Points students may make include:
+- An average describes a group, not an individual. Most students in the survey (22 out of 30) did not report exactly 3 hours, and the answers ranged from 1 to 8 hours, so 3 hours is not a target for any one child.
+- The survey asked about one day ("yesterday"), not every day, so the headline's "every day" is not supported.
+- This is a sample of 30 Grade 7 students, not every student, and it may not represent other groups.
+- The data are self-reported, so students may have over- or under-estimated their screen time.
+- The survey measured how much screen time students had, not how much they should have. It gives no information about what amount is healthy.
 
-Award 2 marks for each reason that uses mathematical reasoning, 1 mark if the point is valid but vaguely expressed.
+Award 2 marks for each reason that is clearly stated and supported with the data or the data collection method, using correct vocabulary. Award 1 mark if the point is valid but vaguely expressed.
 
-**Total: 22 marks**
+### Whole task
+
+**Organisation** (2 marks): Work is set out in order with each part labelled, calculations are shown step by step, and the answer to each question is easy to find (2 marks). Work is partly organised but some steps or answers are hard to locate (1 mark).
+
+**Total: 25 marks**
+
+Use the marks to gather evidence, then award the final Criterion C level (0-8) by best fit against the task-specific rubric above. Marks do not convert to a level automatically.

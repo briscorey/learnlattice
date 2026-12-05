@@ -15,6 +15,10 @@ summaryLength = 30
   support_platform = "Ko-fi"
   # Labs planned in the G6-9 catalogue, for the progress bar on /support/.
   labs_goal = 60
+  # Pages that must never show the topic-matched automatic widget (resources/single.html).
+  # Prefer `interactive: false` in the page's own front matter; summatives and pages tagged
+  # "Assessment" are switched off automatically (layouts/partials/auto-interactive-allowed.html).
+  no_auto_interactive = ["btc-nim-game"]
   description = "Free inquiry-based MYP Mathematics & Science investigations for Grades 6–9. Criterion-mapped, EAL-scaffolded, and classroom-tested by a working teacher."
 
   [[params.nav_dropdowns]]

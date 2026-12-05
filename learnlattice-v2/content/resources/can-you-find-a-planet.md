@@ -114,6 +114,7 @@ Use a lamp, a ping-pong ball on a stick, and a light sensor (phone with a light 
 4. Record the minimum light reading during transit
 
 > **Calculate the percentage dimming:**
+>
 > $$\text{Dimming} = \frac{\text{baseline} - \text{minimum}}{\text{baseline}} \times 100\%$$
 
 ### What Can You Learn?

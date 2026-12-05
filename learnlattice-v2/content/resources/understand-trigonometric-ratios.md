@@ -26,6 +26,14 @@ duration: "1–2 lessons"
 hook: "A visual step-by-step explainer for trigonometric ratios, designed for MYP students including EAL learners. Builds under"
 seo_title: "Understand Trigonometric Ratios | MYP Resource"
 seo_description: "A visual step-by-step explainer for trigonometric ratios, designed for MYP students including EAL learners."
+# Phase 0: empty shell. Hidden from every list, search index, sitemap and RSS (build.list: never)
+# and noindexed, but the URL still resolves. Rebuild or redirect in Phase 2, then remove these lines.
+shell: true
+noindex: true
+interactive: false
+build:
+  list: never
+  render: always
 ---
 
 ## Overview

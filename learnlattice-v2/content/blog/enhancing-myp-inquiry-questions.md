@@ -25,7 +25,7 @@ The Statement of Inquiry was the MYP's most divisive planning element. In princi
 
 The result was sentences like: "The relationship between form and function determines how systems process change through logical representations." Technically valid. Pedagogically useless. No student has ever been motivated by that sentence.
 
-The Enhanced MYP fixes this by allowing teachers to express the central inquiry as a **question** or a **statement**. and removes the requirement to reference specific concepts in the wording. The concepts still drive the unit; they just no longer need to be grammatically embedded in a single sentence.
+The Enhanced MYP fixes this by allowing teachers to express the central inquiry as a **question** or a **statement**, and removes the requirement to reference specific concepts in the wording. The concepts still drive the unit; they just no longer need to be grammatically embedded in a single sentence.
 
 Here are 20 real conversions. 10 for mathematics, 10 for sciences.
 

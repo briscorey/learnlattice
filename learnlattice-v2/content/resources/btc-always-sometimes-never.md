@@ -41,12 +41,12 @@ teacher_moves:
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
 timeline: '0-5 min: Present the hook — let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation — students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion — compare approaches. | 40-48 min: Exit ticket and reflection.'
 misconceptions:
-- myth: "To double a recipe, add the same amount again"
-  why: "Additive thinking feels natural"
-  truth: "Doubling means multiplying every ingredient by 2. Adding the same amount only works if the original was exactly half."
-- myth: "If one quantity doubles, the other always doubles"
-  why: "Students overgeneralise proportional reasoning"
-  truth: "This is only true for directly proportional relationships. Many real-world relationships are not proportional."
+- myth: "If it works for lots of examples, it is always true"
+  why: "Ten examples that work feel convincing"
+  truth: "Examples can only show a statement is sometimes true. To show it is always true you need an argument that covers every case, such as an algebraic proof."
+- myth: "One counterexample is not enough to rule a statement out"
+  why: "It feels unfair to reject a rule that usually works"
+  truth: "A single counterexample is enough to show a statement is not always true. For example, 2 is prime and even, so 'A prime number is odd' is only sometimes true."
 self_check:
 - level: Getting started
   items:
@@ -85,19 +85,19 @@ listen_for:
 - level: "7-8"
   phrase: "States a general rule using algebra and can explain WHY it works, not just that it works"
 exit_ticket:
-- "What is the key pattern or formula you discovered today?"
-- "Give one example that shows your formula works and explain why."
+- "Which statement did you change your mind about, and what made you change it?"
+- "Write your own Never True statement and explain why it can never be true."
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 quick_check:
 - type: recall
-  q: "What is the key formula or rule you discovered?"
-  a: "Students should state the generalisation from the investigation"
+  q: "What do you need to show that a statement is Sometimes True?"
+  a: "One example where it is true and one example where it is false"
 - type: apply
-  q: "Use your formula to solve a new case you did not investigate."
-  a: "Students should apply the formula correctly to a new example"
+  q: "Is 'The sum of three consecutive numbers is divisible by 3' always, sometimes or never true? Prove it."
+  a: "Always: n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1), which is a multiple of 3"
 - type: extend
-  q: "What would happen if you changed one condition? Predict and explain."
-  a: "Students should reason about how changing a variable affects the outcome"
+  q: "Is 'The sum of two irrational numbers is irrational' always, sometimes or never true?"
+  a: "Sometimes: √2 + √2 = 2√2 is irrational, but √2 + (−√2) = 0 is rational"
 differentiated:
   approaching: "Work through the guided version with scaffolded tables and sentence starters. Focus on describing the pattern you see."
   meeting: "Complete the investigation independently. Find the pattern, write a general formula, and verify it with new cases."
@@ -157,5 +157,24 @@ For **Always True** or **Never True**, examples are not enough. You need a **pro
 **MYP Criterion C Connection:** The mathematical arguments require precise language and logical structure.
 
 **Differentiation:** Remove statements 4, 6, 10, and 12 for Grade 6. Add "The sum of two irrational numbers is irrational" for Grade 9.
+
+**Answers (teacher only):**
+
+| # | Classification | Reason or counterexample |
+|---|---|---|
+| 1 | Always | (2a + 1) + (2b + 1) = 2(a + b + 1) |
+| 2 | Sometimes | 3 × 5 = 15 is odd, but 2 × 3 = 6 is even |
+| 3 | Always | Factors pair up (12 = 1 × 12 = 2 × 6 = 3 × 4), but in a square number one pair is a repeat (9 = 3 × 3) |
+| 4 | Always | n + (n + 1) + (n + 2) = 3(n + 1) |
+| 5 | Sometimes | 6 ÷ 2 = 3 is odd, but 8 ÷ 2 = 4 is even |
+| 6 | Sometimes | 4 − 1 = 3 is odd, but 9 − 1 = 8 is even |
+| 7 | Sometimes | 2 is prime and even |
+| 8 | Always | n × 0 = 0 for every number n |
+| 9 | Sometimes | 1 + 1 = 2 and 4 + 1 = 5 are prime, but 9 + 1 = 10 is not |
+| 10 | Always | A number and its digit sum leave the same remainder when divided by 9 (because 10, 100, 1000, … are each 1 more than a multiple of 9) |
+| 11 | Always | (2a + 1)(2b + 1) = 2(2ab + a + b) + 1 |
+| 12 | Always | (−n)³ = −n³, which is negative for n > 0 |
+
+None of the 12 statements is Never True. Ask students to write one of their own (for example, "The sum of two even numbers is odd").
 
 **Common Misconception:** Students often classify statement 2 as Always True (forgetting that 2 is prime and even, making 2 × 3 = 6 even). This is a powerful teaching moment about the danger of assuming patterns from insufficient examples.

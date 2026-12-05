@@ -97,6 +97,14 @@ differentiated:
 seo_title: "What Does Level 7 Look Like? Geometric Properties"
 seo_description: "Three student responses investigating the angle sum of polygons. From counting to algebraic proof through triangle decomposition. Free MYP Geometry resource."
 lastmod: 2026-12-04
+# Phase 0: empty shell. Hidden from every list, search index, sitemap and RSS (build.list: never)
+# and noindexed, but the URL still resolves. Rebuild or redirect in Phase 2, then remove these lines.
+shell: true
+noindex: true
+interactive: false
+build:
+  list: never
+  render: always
 ---
 
 

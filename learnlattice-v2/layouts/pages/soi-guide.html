@@ -271,7 +271,8 @@
             </dl>
           </details>
           <div class="ex-foot">
-            {{ if .link }}<a class="ex-link" href="{{ .link }}">Teach it: {{ .link_label }} →</a>{{ end }}
+            {{ $lk := .link }}{{ with .link }}{{ with site.GetPage (strings.TrimSuffix "/" .) }}{{ if partial "is-hidden.html" . }}{{ $lk = "" }}{{ end }}{{ end }}{{ end }}{{/* no link to hidden shells */}}
+            {{ if $lk }}<a class="ex-link" href="{{ $lk }}">Teach it: {{ .link_label }} →</a>{{ end }}
             <button type="button" class="ex-copy" data-copy="{{ .soi }}" aria-label="Copy this statement">⧉ Copy</button>
           </div>
         </article>

@@ -1,0 +1,371 @@
+# Regression checks for content agent C's pages (phase 0).
+# Each compute expression recomputes from data printed on the page.
+
+# --- summative-criterion-d-school-market-percentages ---
+- page: resources/summative-criterion-d-school-market-percentages
+  what: Drafting artefact removed and old over-budget plan gone
+  forbid: ["Wait: 50 x 6", "This is intentional", "80 popcorn bags", "¥620", "¥900", "¥280"]
+- page: resources/summative-criterion-d-school-market-percentages
+  what: Q1 total cost of 50 fruit cups (¥6) + 40 popcorn bags (¥3) + ¥80 stall fee fits the ¥500 budget
+  compute: "(50*6 + 40*3, 50*6 + 40*3 + 80)"
+  fmt: "Total cost = {0[0]} + 80 = ¥{0[1]}"
+  expect: "Total cost = 420 + 80 = ¥500"
+  contains: ["makes 50 fruit cups and 40 popcorn bags", "all** 40 popcorn bags"]
+- page: resources/summative-criterion-d-school-market-percentages
+  what: Q2 revenue at ¥10 and ¥5
+  compute: "50*10 + 40*5"
+  fmt: "¥{}"
+  expect: "¥700"
+- page: resources/summative-criterion-d-school-market-percentages
+  what: Q3 profit = revenue - cost
+  compute: "(50*10 + 40*5) - (50*6 + 40*3 + 80)"
+  fmt: "700 - 500 = ¥{}"
+  expect: "700 - 500 = ¥200"
+- page: resources/summative-criterion-d-school-market-percentages
+  what: Q4b percentage profit on a ¥12 fruit cup costing ¥6
+  compute: "(12-6)/6*100"
+  fmt: "{:.0f}%"
+  expect: "100%"
+- page: resources/summative-criterion-d-school-market-percentages
+  what: Q4c fruit-cup profit selling 40 at ¥12 vs 50 at ¥10
+  compute: "(40*12 - 40*6, 50*10 - 50*6)"
+  fmt: "(¥{0[0]} vs ¥{0[1]})"
+  expect: "(¥240 vs ¥200)"
+- page: resources/summative-criterion-d-school-market-percentages
+  what: Q5 popcorn bags affordable after 40 fruit cups from ¥420
+  compute: "(500 - 80 - 40*6)//3"
+  fmt: "{} bags"
+  expect: "60 bags"
+- page: resources/summative-criterion-d-school-market-percentages
+  what: Teacher-note example plan profit (50 cups at ¥12, 40 bags at ¥6)
+  compute: "50*12 + 40*6 - 500"
+  fmt: "profit ¥{}"
+  expect: "profit ¥340"
+- page: resources/summative-criterion-d-school-market-percentages
+  what: Example plan profit at 80% sales
+  compute: "round(0.8*50)*12 + round(0.8*40)*6 - 500"
+  fmt: "672 - 500 = ¥{}"
+  expect: "672 - 500 = ¥172"
+- page: resources/summative-criterion-d-school-market-percentages
+  what: Mark total (2+2+2+1+2+3+2+4+2+2+2) and degree-of-accuracy strand present
+  compute: "2+2+2+1+2+3+2+4+2+2+2"
+  fmt: "**Total: {} marks**"
+  expect: "**Total: 24 marks**"
+  contains: ["explain the degree of accuracy of the solution", "**Q7c** (2 marks): Degree of accuracy"]
+  forbid: ["Total: 22 marks"]
+
+# --- summative-criterion-a-fractions-decimals-percentages ---
+- page: resources/summative-criterion-a-fractions-decimals-percentages
+  what: Q2 order of 0.35, 1/3, 30%, 3/8
+  compute: "[n for v, n in sorted([(0.35, '0.35'), (1/3, '1/3'), (0.30, '30%'), (3/8, '3/8')])]"
+  fmt: "{0[0]}, {0[1]}, {0[2]}, {0[3]}"
+  expect: "30%, 1/3, 0.35, 3/8"
+- page: resources/summative-criterion-a-fractions-decimals-percentages
+  what: Q4 discount then surcharge on ¥480, vs a 15% discount
+  compute: "(480*0.75, 480*0.75*1.1, 480*0.85)"
+  fmt: "Mia actually paid ¥{0[1]:.0f}"
+  expect: "Mia actually paid ¥396"
+  contains: ["Mia pays 480 - 120 = ¥360", "Total = 360 + 36 = ¥396", "480 - 72 = ¥408"]
+- page: resources/summative-criterion-a-fractions-decimals-percentages
+  what: Q6 percentage increase after 2 hours of doubling
+  compute: "(2**2 - 1)*100"
+  fmt: "{}% increase"
+  expect: "300% increase"
+  contains: ["(2^n - 1) x 100%"]
+- page: resources/summative-criterion-a-fractions-decimals-percentages
+  what: Mark total
+  compute: "4+3+2+6+3+4"
+  fmt: "**Total: {} marks**"
+  expect: "**Total: 22 marks**"
+  contains: ["5/8 = 0.625 = 62.5%", "0.125 = 1/8 = 12.5%"]
+
+# --- summative-criterion-b-growing-garden-sequences ---
+- page: resources/summative-criterion-b-growing-garden-sequences
+  what: Q2 border tiles 4n + 4 for n = 1..5
+  compute: "[4*n + 4 for n in range(1, 6)]"
+  fmt: "Table values are {0[0]}, {0[1]}, {0[2]}, {0[3]}, {0[4]}."
+  expect: "Table values are 8, 12, 16, 20, 24."
+- page: resources/summative-criterion-b-growing-garden-sequences
+  what: Q5 week 20 and Q6 200 tiles
+  compute: "4*20 + 4"
+  fmt: "T = 4(20) + 4 = {} border tiles"
+  expect: "T = 4(20) + 4 = 84 border tiles"
+- page: resources/summative-criterion-b-growing-garden-sequences
+  what: Q6 largest garden from exactly 200 tiles
+  compute: "(200 - 4)//4"
+  fmt: "4n = 196, so n = {}"
+  expect: "4n = 196, so n = 49"
+- page: resources/summative-criterion-b-growing-garden-sequences
+  what: Mark total
+  compute: "2+3+2+3+2+3+2+3+2"
+  fmt: "**Total: {} marks**"
+  expect: "**Total: 22 marks**"
+
+# --- is-this-die-cheating-probability-investigation ---
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Sample-size table now compares the same proportion (8 in 30 = 26.7%) and the casino anecdote is gone
+  compute: "[round(8/30*n) for n in (30, 60, 300, 600)]"
+  fmt: "| 30 | 5 | 1–9 | {0[0]} |"
+  expect: "| 30 | 5 | 1–9 | 8 |"
+  contains: ["| 60 | 10 | 5–16 | 16 |", "| 300 | 50 | 38–63 | 80 |", "| 600 | 100 | 82–118 | 160 |", "4s at the same rate (26.7%)"]
+  forbid: ["Is 8 fours suspicious?", "Getting interesting", "Quite suspicious", "A casino in Las Vegas", "over $1 million", "84–116", "38–62"]
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Lower end of the central 95% binomial range for 300 rolls (fair die)
+  compute: "min([k for k in range(301) if sum(math.comb(300, i)*(1/6)**i*(5/6)**(300-i) for i in range(k+1)) > 0.025])"
+  fmt: "| 300 | 50 | {}–63 |"
+  expect: "| 300 | 50 | 38–63 |"
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Upper end of the central 95% binomial range for 600 rolls
+  compute: "min([k for k in range(601) if sum(math.comb(600, i)*(1/6)**i*(5/6)**(600-i) for i in range(k+1)) >= 0.975])"
+  fmt: "| 600 | 100 | 82–{} |"
+  expect: "| 600 | 100 | 82–118 |"
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Roulette expected count of 17 in 5,000 spins of a 38-pocket wheel
+  compute: "5000/38"
+  fmt: "Expected 5000 ÷ 38 ≈ {:.0f} times"
+  expect: "Expected 5000 ÷ 38 ≈ 132 times"
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Roulette normal range, mean ± 2 SD
+  compute: "(5000/38 - 2*math.sqrt(5000*(1/38)*(37/38)), 5000/38 + 2*math.sqrt(5000*(1/38)*(37/38)))"
+  fmt: "roughly {0[0]:.0f} to {0[1]:.0f}"
+  expect: "roughly 109 to 154"
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Science criterion names no longer used for maths criteria
+  forbid: ["Processing and evaluating", "Inquiring and designing"]
+
+# --- investigating-angle-sums-in-polygons ---
+- page: resources/investigating-angle-sums-in-polygons
+  what: Angle sums of a 10-gon and 20-gon
+  compute: "((10-2)*180, (20-2)*180)"
+  fmt: "8 × 180° = {0[0]}° and 18 × 180° = {0[1]}°"
+  expect: "8 × 180° = 1440° and 18 × 180° = 3240°"
+- page: resources/investigating-angle-sums-in-polygons
+  what: Regular polygon with 150° interior angles has 12 sides; heptagon 900°
+  compute: "[n for n in range(3, 100) if (n-2)*180 == 150*n][0]"
+  fmt: "n = {} sides"
+  expect: "n = 12 sides"
+  contains: ["5 × 180° = 900°"]
+- page: resources/investigating-angle-sums-in-polygons
+  what: Concave-polygon misconception corrected; key concept fixed; three IB strands
+  contains: ["works for every polygon whose sides do not cross, convex or concave", "related_concepts:\n  - \"Generalisation\""]
+  forbid: ["works for convex polygons. Concave polygons need more careful treatment", "| Select a method |"]
+- page: resources/investigating-angle-sums-in-polygons
+  what: Regular pentagon interior angle
+  compute: "540/5"
+  fmt: "540° ÷ 5 = {:.0f}°"
+  expect: "540° ÷ 5 = 108°"
+
+# --- investigating-circle-measurements ---
+- page: resources/investigating-circle-measurements
+  what: Diameter from circumference 314 cm using pi ~ 3.14
+  compute: "314/3.14"
+  fmt: "314 ÷ 3.14 = {:.0f} cm"
+  expect: "314 ÷ 3.14 = 100 cm"
+  contains: ["d = C ÷ π ≈ 314"]
+  forbid: ["| Select a method |"]
+
+# --- investigating-simultaneous-equations-through-balances ---
+- page: resources/investigating-simultaneous-equations-through-balances
+  what: Balance puzzle 2c + t = 10, c + 2t = 11
+  compute: "[(c, t) for c in range(11) for t in range(11) if 2*c + t == 10 and c + 2*t == 11][0]"
+  fmt: "circle = {0[0]}, triangle = {0[1]}"
+  expect: "circle = 3, triangle = 4"
+- page: resources/investigating-simultaneous-equations-through-balances
+  what: Notebooks and pens 3n + 2p = 13, n + 4p = 11
+  compute: "[(n, p) for n in range(14) for p in range(14) if 3*n + 2*p == 13 and n + 4*p == 11][0]"
+  fmt: "notebook = \\${0[0]}, pen = \\${0[1]}"
+  expect: "notebook = \\$3, pen = \\$2"  # \$ = escaped for the $...$ passthrough (Phase 0 rule unescaped-dollar)
+- page: resources/investigating-simultaneous-equations-through-balances
+  what: Hook burger + 2 drinks = 11, 2 burgers + drink = 13
+  compute: "[(b, d) for b in range(14) for d in range(14) if b + 2*d == 11 and 2*b + d == 13][0]"
+  fmt: "burger = \\${0[0]}, drink = \\${0[1]}"
+  expect: "burger = \\$5, drink = \\$3"
+
+# --- investigating-linear-growth-patterns ---
+- page: resources/investigating-linear-growth-patterns
+  what: Matchstick rule 2n + 1 at n = 100 and 1000; inverse for 201
+  compute: "(2*100 + 1, 2*1000 + 1, (201 - 1)//2)"
+  fmt: "pattern 100 needs {0[0]} and pattern 1000 needs {0[1]}. 201 matchsticks is pattern {0[2]}"
+  expect: "pattern 100 needs 201 and pattern 1000 needs 2001. 201 matchsticks is pattern 100"
+  contains: ["key-concepts:\n  - \"Relationships\"\nrelated_concepts:\n  - \"Patterns\""]
+
+# --- investigating-quadratic-patterns ---
+- page: resources/investigating-quadratic-patterns
+  what: Handshakes n(n-1)/2 for n = 1..5
+  compute: "[n*(n-1)//2 for n in range(1, 6)]"
+  fmt: "({0[0]}, {0[1]}, {0[2]}, {0[3]}, {0[4]}, ...:"
+  expect: "(0, 1, 3, 6, 10, ...:"
+  forbid: ["derive the quadratic formula"]
+
+# --- is-this-game-fair ---
+- page: resources/is-this-game-fair
+  what: Even/odd sum split and even-product count for two dice
+  compute: "(sum(1 for a in range(1,7) for b in range(1,7) if (a+b) % 2 == 0), sum(1 for a in range(1,7) for b in range(1,7) if (a*b) % 2 == 0))"
+  fmt: "Even sums: {0[0]}/36 = 50%"
+  expect: "Even sums: 18/36 = 50%"
+  contains: ["the product is even in 27 of the 36 outcomes"]
+
+# --- how-many-fish-in-the-lake ---
+- page: resources/how-many-fish-in-the-lake
+  what: Wolf estimate (12 collared, 8 seen, 3 collared) and minimum population
+  compute: "(12*8/3, 12 + (8 - 3))"
+  fmt: "N ≈ (12 × 8) / 3 = {0[0]:.0f} wolves. (2) The minimum is {0[1]}"
+  expect: "N ≈ (12 × 8) / 3 = 32 wolves. (2) The minimum is 17"
+  forbid: ["N = (50 × n) / m", "wolves in Yellowstone", "No. many animals"]
+
+# --- idu-earthquake-risk-mapping ---
+- page: resources/idu-earthquake-risk-mapping
+  what: Annual rate 15/50 and P(at least one in 10 years)
+  compute: "1 - (1 - 15/50)**10"
+  fmt: "1 − 0.7¹⁰ ≈ {:.2f}"
+  expect: "1 − 0.7¹⁰ ≈ 0.97"
+
+# --- idu-sustainable-packaging-design ---
+- page: resources/idu-sustainable-packaging-design
+  what: Max-volume cylinder from 600 cm² (h = 2r)
+  compute: "math.pi*math.sqrt(600/(6*math.pi))**2*2*math.sqrt(600/(6*math.pi))"
+  fmt: "volume ≈ {:.0f} cm³"
+  expect: "volume ≈ 1128 cm³"
+  forbid: ["1119 cm³", "40% less material per chip"]
+- page: resources/idu-sustainable-packaging-design
+  what: Sphere volume from 600 cm²
+  compute: "4/3*math.pi*math.sqrt(600/(4*math.pi))**3"
+  fmt: "volume ≈ {:.0f} cm³"
+  expect: "volume ≈ 1382 cm³"
+
+# --- nutrition-labels-do-the-numbers-add-up ---
+- page: resources/nutrition-labels-do-the-numbers-add-up
+  what: Cereal sugar per 100g (9g/30g vs 12g/55g) and relative difference
+  compute: "(9/30*100, 12/55*100, (9/30)/(12/55)*100 - 100)"
+  fmt: "{0[1]:.1f}g sugar per 100g"
+  expect: "21.8g sugar per 100g"
+  contains: ["**about 38% more sugar**"]
+- page: resources/nutrition-labels-do-the-numbers-add-up
+  what: kcal to kJ conversion stated correctly; 30g serving no longer called 6 crisps
+  contains: ["1 kcal = 4.184 kJ"]
+  forbid: ["1 cal = 4.184 kJ", "about 6 chips", "about **6 crisps.**", "This single serving provides about 33%"]
+- page: resources/nutrition-labels-do-the-numbers-add-up
+  what: Protein example 15g per 100g vs 0.9 g/kg for a 50 kg student
+  compute: "15/(0.9*50)*100"
+  fmt: "provides about {:.0f}% of that requirement"
+  expect: "provides about 33% of that requirement"
+
+# --- is-your-streaming-habit-sustainable ---
+- page: resources/is-your-streaming-habit-sustainable
+  what: Car comparison 10 km/day at ~170 g/km for a year
+  compute: "3650*0.17"
+  fmt: "3,650 km × 0.17 kg ≈ {:.0f} kg"
+  expect: "3,650 km × 0.17 kg ≈ 620 kg"
+  forbid: ["| Driving 10 km/day | ~1,500 |", "| Charging your phone for a year | ~8 |", "2 billion Netflix subscribers", "by a factor of 100", "closer to 0.4 kWh"]
+- page: resources/is-your-streaming-habit-sustainable
+  what: Table CO2 for HD streaming = 0.17 kWh x 450 g/kWh
+  compute: "0.17*450"
+  fmt: "| 0.17 | {:.0f} |"
+  expect: "| 0.17 | 76 |"
+- page: resources/is-your-streaming-habit-sustainable
+  what: 4K vs HD data ratio
+  compute: "7/1.5"
+  fmt: "7 ÷ 1.5 = {:.2f}"
+  expect: "7 ÷ 1.5 = 4.67"
+
+# --- pandemic-math-modeling-disease-transmission ---
+- page: resources/pandemic-math-modeling-disease-transmission
+  what: Day 30 new infections and running total for doubling from 1
+  compute: "(2**30, 2**31 - 1)"
+  fmt: "2³⁰ = **{0[0]:,}**"
+  expect: "2³⁰ = **1,073,741,824**"
+  contains: ["2³¹ − 1 = 2,147,483,647"]
+- page: resources/pandemic-math-modeling-disease-transmission
+  what: SIR parameters give R0 = 3 (old beta 0.0003 made S negative)
+  compute: "0.00003*10000/0.1"
+  fmt: "0.00003 × 10,000 ÷ 0.1 = {:.0f}"
+  expect: "0.00003 × 10,000 ÷ 0.1 = 3"
+  forbid: ["0.0003 (probability", "- R₀ = 0", "Increase β to 0.0005 ", "2ⁿ total infections"]
+- page: resources/pandemic-math-modeling-disease-transmission
+  what: Herd immunity thresholds 1 - 1/R0 and vaccination at 90% efficacy
+  compute: "((1-1/15)/0.9*100, (1-1/1.5)/0.9*100, (1-1/2.5)/0.9*100)"
+  fmt: "Measles: 93.3% ÷ 0.9 ≈ {0[0]:.0f}%"
+  expect: "Measles: 93.3% ÷ 0.9 ≈ 104%"
+  contains: ["33.3% ÷ 0.9 ≈ 37%", "60% ÷ 0.9 ≈ 67%", "1 - 1/15 = 93%"]
+- page: resources/pandemic-math-modeling-disease-transmission
+  what: Paper folded 42 times (0.1 mm) reaches past the Moon
+  compute: "0.1*2**42/1e6"
+  expect: "440,000"
+  tol: 1000
+  contains: ["0.1 × 2⁴² mm ≈ 440,000 km"]
+
+# --- population-prediction-idu ---
+- page: resources/population-prediction-idu
+  what: Mass of 2^72 bacteria at 1e-12 g each (was wrongly 4,700 kg)
+  compute: "2**72*1e-12/1e6"
+  expect: "4,700"
+  tol: 30
+  contains: ["about 4,700 tonnes"]
+  forbid: ["approximately 4,700 kg", "After 24 hours, the colony would weigh more than the Earth", "What makes population prediction worth investigating"]
+- page: resources/population-prediction-idu
+  what: Bacteria after 4 h and 8 h (20-minute doubling)
+  compute: "(2**12, 2**24)"
+  fmt: "2¹² = {0[0]:,} bacteria"
+  expect: "2¹² = 4,096 bacteria"
+  contains: ["= 16,777,216"]
+
+# --- ratio-recipe-investigation ---
+- page: resources/ratio-recipe-investigation
+  what: Description flour matches the 200g recipe; 7 people needs 350g and 3.5 eggs
+  compute: "(200*7/4, 2*7/4)"
+  fmt: "{0[1]} eggs (and {0[0]:.0f}g flour"
+  expect: "3.5 eggs (and 350g flour"
+  forbid: ["uses 300g of flour", "what do you do when serving 6?"]
+- page: resources/ratio-recipe-investigation
+  what: Butter-limited mixture for 4:2:3 with 450g butter
+  compute: "450/3*(4+2+3)"
+  fmt: "= {:.0f}g of mixture"
+  expect: "= 1350g of mixture"
+- page: resources/ratio-recipe-investigation
+  what: Cocoa comparison 1:4 vs 1:6 (per flour, and as share)
+  compute: "((1/4)/(1/6)*100 - 100, (1/5)/(1/7)*100 - 100)"
+  fmt: "so {0[0]:.0f}% more"
+  expect: "so 50% more"
+  contains: ["A is 40% more concentrated"]
+
+# --- scaling-the-solar-system-idu ---
+- page: resources/scaling-the-solar-system-idu
+  what: Neptune distance at basketball-Sun scale (24 cm to 1,392,000 km)
+  compute: "4495.1e9*0.24/1.392e9"
+  expect: "780"
+  tol: 10
+  contains: ["Neptune would be nearly 800 metres away"]
+  forbid: ["Neptune would be over 800 metres away", "proportional rea...\""]
+- page: resources/scaling-the-solar-system-idu
+  what: Proxima Centauri at the same scale
+  compute: "4.24*9.461e15*0.24/1.392e9/1000"
+  expect: "6,900"
+  tol: 50
+
+# --- impossible-shapes-geometry-investigation ---
+- page: resources/impossible-shapes-geometry-investigation
+  what: Building height from 24 m shadow vs 1 m stick with 1.5 m shadow
+  compute: "24/1.5"
+  fmt: "24 ÷ 1.5 = {:.0f} m"
+  expect: "24 ÷ 1.5 = 16 m"
+  forbid: ["| Any quadrilateral | 360° |. |", "Any pair of shapes with the same angles are similar"]
+- page: resources/impossible-shapes-geometry-investigation
+  what: Third angle when two angles are 40 and 70
+  compute: "180 - 40 - 70"
+  fmt: "the third angle must be {}° in both cases"
+  expect: "the third angle must be 70° in both cases"
+
+# --- speed-distance-time-investigation / light-and-shadows / reading-climate ---
+- page: resources/speed-distance-time-investigation
+  what: Truncated hook repaired
+  contains: ["hook: \"What if the goal wasn't to go fast"]
+  forbid: ["hook: \"What if the goal wasn\""]
+- page: resources/light-and-shadows-investigation
+  what: Shadow of a 1 m stick at 30 degrees; copied polygon misconceptions removed
+  compute: "1/math.tan(math.radians(30))"
+  fmt: "at 30° about {:.2f} m"
+  expect: "at 30° about 1.73 m"
+  forbid: ["Using n for number of sides"]
+- page: resources/reading-climate-data-idu
+  what: 1880-1920 no longer called pre-industrial; template hook replaced
+  forbid: ["(pre-industrial baseline)", "What makes reading climate data worth investigating"]

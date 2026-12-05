@@ -180,8 +180,8 @@ The answer is that craters are not just holes. They are recordings. Every crater
   <p>"The meteorite digs a hole" — it does not dig, it explodes. "Bigger rocks make bigger craters" — speed matters more than size. "Craters are old" — some are, some formed yesterday on the Moon. The key insight is that we can DATE them by counting overlapping craters and erosion.</p>
 </div>
 
-    </div>
-  </div>
+</div>
+</div>
 </div>
 
 

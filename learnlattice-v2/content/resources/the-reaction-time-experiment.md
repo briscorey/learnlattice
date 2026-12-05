@@ -1,7 +1,7 @@
 ---
 title: "How Fast Are You, Really?"
 date: 2026-01-19
-description: "Your partner drops a ruler. You catch it. The distance it falls tells you your reaction time — in milliseconds. But is your dominant hand actually faster? Only data can answer that."
+description: "Your partner drops a ruler. You catch it. The distance it falls tells you your reaction time, in milliseconds. But is your dominant hand actually faster? Only data can answer that."
 subjects:
   - "Mathematics"
 math_topic: Statistics
@@ -18,12 +18,12 @@ key-concepts:
   - "Relationships"
 global-contexts:
   - "Identities and Relationships"
-statement_of_inquiry: "Comparing two data sets requires more than looking at averages — the spread and overlap of the data determine whether a difference is meaningful."
+statement_of_inquiry: "Comparing two data sets requires more than looking at averages, the spread and overlap of the data determine whether a difference is meaningful."
 difficulty: "meeting"
-hook: "Your partner drops a ruler. You catch it. The distance it falls tells you your reaction time — in milliseconds. But is your dominant hand actually faster? Only data can answer that."
+hook: "Your partner drops a ruler. You catch it. The distance it falls tells you your reaction time, in milliseconds. But is your dominant hand actually faster? Only data can answer that."
 warmup: "Clap your hands. How fast was that? Now clap the instant your partner says 'go.' Is there a delay? Why?"
 seo_title: "How Fast Are You, Really? | MYP Maths | Grade 7-8"
-seo_description: "Your partner drops a ruler. You catch it. The distance it falls tells you your reaction time — in milliseconds. But is your dominant hand actually faster?"
+seo_description: "Your partner drops a ruler. You catch it. The distance it falls tells you your reaction time, in milliseconds. But is your dominant hand actually faster?"
 teacher_moves:
   - title: "Hook first, instructions second"
     description: "Present the problem or question before distributing any materials or worksheets. Let students sit with the question for 60 seconds before you say anything else."
@@ -31,17 +31,17 @@ teacher_moves:
     description: "30 seconds silent thinking, then pair discussion, then whole-class share. This ensures every student engages with the central question, not just the confident ones."
   - title: "Vertical non-permanent surfaces"
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
-timeline: '0-5 min: Present the hook — let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation — students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion — compare approaches. | 40-48 min: Exit ticket and reflection.'
+timeline: '0-5 min: Present the hook, let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation, students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion, compare approaches. | 40-48 min: Exit ticket and reflection.'
 misconceptions:
-- myth: "Checking a few cases proves a formula"
-  why: "If it works for 5 values it must always work"
-  truth: "Verification is not proof. A formula must work for ALL values, not just the ones tested."
-- myth: "The pattern is always in the differences"
-  why: "First differences are the first thing students calculate"
-  truth: "First differences tell you about the type of relationship but they are not the formula itself."
-- myth: "Variables are always x"
-  why: "Textbooks default to x"
-  truth: "Any letter can represent an unknown. Using n for number of sides or t for time helps students connect the variable to its meaning."
+- myth: "A different mean proves one hand is faster"
+  why: "Students compare averages only"
+  truth: "If the spread within each hand is large compared with the difference between the means, the difference may just be chance."
+- myth: "Reaction time is proportional to the catch distance"
+  why: "Further down the ruler feels like proportionally longer"
+  truth: "t = √(2d/g), so doubling the distance multiplies the time by √2, not 2. Use the conversion table."
+- myth: "Outliers should always be deleted"
+  why: "They spoil the pattern"
+  truth: "Only remove a trial if you know why it went wrong (for example, an early flinch). Say which trials you removed and why."
 self_check:
 - level: Getting started
   items:
@@ -85,14 +85,14 @@ exit_ticket:
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 quick_check:
 - type: recall
-  q: "What is the key formula or rule you discovered?"
-  a: "Students should state the generalisation from the investigation"
+  q: "What is the range of a set of reaction times?"
+  a: "The highest time minus the lowest time"
 - type: apply
-  q: "Use your formula to solve a new case you did not investigate."
-  a: "Students should apply the formula correctly to a new example"
+  q: "A ruler is caught at 12 cm. Use t = √(2d/g) with g = 9.8 m/s² to find the reaction time."
+  a: "t = √(2 × 0.12 ÷ 9.8) ≈ 0.156 s, about 156 ms"
 - type: extend
-  q: "What would happen if you changed one condition? Predict and explain."
-  a: "Students should reason about how changing a variable affects the outcome"
+  q: "Your dominant hand's mean is 15 ms faster, but the two box plots overlap almost completely. What can you conclude?"
+  a: "Not much: the difference between hands is small compared with the spread within each hand, so it could be due to chance. More trials would help."
 differentiated:
   approaching: "Work through the guided version with scaffolded tables and sentence starters. Focus on describing the pattern you see."
   meeting: "Complete the investigation independently. Find the pattern, write a general formula, and verify it with new cases."
@@ -102,7 +102,7 @@ journal_prompts:
 - "What strategy did you use, and would you change it next time?"
 - "How does this investigation connect to something you already knew?"
 - "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "How Fast Are You, Really?" — a mathematics investigation designed for Grade 7 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+parent_summary: 'Your child is working on "How Fast Are You, Really?", a mathematics investigation designed for Grade 7 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
 ---
 ## The Hook
 
@@ -158,6 +158,6 @@ For each hand, calculate:
 
 ## Teaching Notes
 
-This investigation teaches the most important idea in statistics: that comparing averages is not enough. Two means can differ by 15ms, but if the standard deviations are 30ms each, the difference is meaningless. The box plots make this visible.
+This investigation teaches the most important idea in statistics: that comparing averages is not enough. Two means can differ by 15ms, but if the standard deviations are 30ms each, the difference may be nothing more than chance. The box plots make this visible.
 
-Every student produces unique data from their own body — which creates ownership and motivation. The physics formula for converting distance to time is a bonus cross-curricular connection.
+Every student produces unique data from their own body, which creates ownership and motivation. The physics formula for converting distance to time is a bonus cross-curricular connection.

@@ -203,8 +203,8 @@ This is the entry point to ecological systems thinking — the idea that effects
   <p>"Which species did the otter never touch directly?" · "What would happen if we removed a different species?" · "Is any species more important than others in this web?"</p>
 </div>
 
-    </div>
-  </div>
+</div>
+</div>
 </div>
 
 
@@ -226,6 +226,7 @@ Students who understand this level of ecological complexity are prepared not jus
 ### Food Webs and Energy Flow
 
 A **food chain** is a linear sequence showing who eats whom.
+
 $$\text{phytoplankton} \rightarrow \text{zooplankton} \rightarrow \text{herring} \rightarrow \text{tuna} \rightarrow \text{shark}$$
 
 A **food web** shows the actual complexity — most organisms eat multiple things and are eaten by multiple predators.
@@ -276,7 +277,7 @@ Nitrogen is essential for protein and DNA synthesis in all living things. In mos
 
 ## Investigation Tasks
 
-### Part A. The Food Web Analysis
+### Part A: The Food Web Analysis
 
 You are given a food web diagram of a Pacific coastal ecosystem (provided on the insert sheet). It includes: phytoplankton, zooplankton, herring, salmon, orcas, sea otters, sea urchins, kelp, rockfish, harbor seals, and bald eagles.
 
@@ -292,7 +293,7 @@ For each scenario below, trace the cascade effects through the food web. For eac
 
 For each scenario, identify: **which effect surprised you most**, and explain why the indirect effects were larger or smaller than you expected.
 
-### Part B. The Nitrogen Detective
+### Part B: The Nitrogen Detective
 
 You are given population data from a lake over 15 years. The data shows algal bloom cycles — massive explosions of algae every 2–3 years that consume oxygen and cause fish kills.
 
@@ -314,7 +315,7 @@ You are given population data from a lake over 15 years. The data shows algal bl
 3. What is the likely source of the nitrogen spikes? (Consider: the lake is surrounded by farmland with annual spring fertiliser application)
 4. Propose two management strategies to reduce bloom frequency. For each, explain the ecological mechanism — not just what you would do, but *why* it would work.
 
-### Part C. The Rewilding Debate
+### Part C: The Rewilding Debate
 
 The Knepp Estate in England rewilded 3,500 acres of former farmland starting in 2001. reintroducing free-roaming cattle, pigs, ponies, and deer. By 2020, it had become one of the UK's most biodiverse areas, with populations of species not seen in the region for decades, including turtle doves, peregrine falcons, and purple emperor butterflies.
 
@@ -326,7 +327,7 @@ Proposals exist to reintroduce wolves and lynx to the Scottish Highlands, where 
 3. Write the strongest possible argument *for* reintroduction from the perspective of a conservation biologist.
 4. Design a monitoring programme that would, after 10 years, provide evidence to determine whether reintroduction was ecologically successful. What would you measure? How would you know it was working?
 
-### Part D. The Synthesis (Criterion D)
+### Part D: The Synthesis (Criterion D)
 
 > *In 2021, a scientific review estimated that wild marine fish populations globally have declined by approximately 35% since 1970. The review noted that even in areas where fishing is regulated, fish populations have not fully recovered.*
 

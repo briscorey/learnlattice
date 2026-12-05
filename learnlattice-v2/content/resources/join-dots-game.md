@@ -45,7 +45,7 @@ seo_description: "Connect 4 meets MYP revision. Answer questions from algebra, s
 
 **Join Dots** is Connect 4 with a twist: you have to answer a question correctly to earn your move. Get it wrong, and the AI plays instead.
 
-Pick your topic from the tabs on the right — you can focus on algebra, probability, forces, cells, or any other MYP topic. Or leave it on "All Topics" for a mixed challenge.
+Pick your topic from the tabs on the right: you can focus on algebra, probability, forces, cells, or any other MYP topic. Or leave it on "All Topics" for a mixed challenge.
 
 ### Rules
 

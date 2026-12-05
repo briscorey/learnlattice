@@ -3,7 +3,7 @@ layout: "game"
 title: "Particle Party"
 date: 2026-02-12
 description: "Identify states of matter from particle diagrams, predict state changes, explain properties using the particle model, and apply it to everyday phenomena."
-hook: "Identify states of matter from particle diagrams, predict state changes, explain properties using the particle model,..."
+hook: "Identify states of matter from particle diagrams, predict state changes, explain properties using the particle model, and apply it to everyday phenomena."
 subjects:
   - "Science"
   - "Chemistry"

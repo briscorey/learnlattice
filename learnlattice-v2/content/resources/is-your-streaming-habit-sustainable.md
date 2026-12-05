@@ -1,7 +1,7 @@
 ---
 title: "Is Your Streaming Habit Sustainable?"
 date: 2026-01-12
-description: "Students research the hidden energy cost of streaming video, calculate their personal streaming carbon footprint, and use multiple mathematical representations to compare digital habits — connecting familiar behaviour to invisible environmental impact."
+description: "Students research the hidden energy cost of streaming video, calculate their personal streaming carbon footprint, and use multiple mathematical representations to compare digital habits, connecting familiar behaviour to invisible environmental impact."
 subjects:
   - "Mathematics"
   - "Science"
@@ -37,12 +37,12 @@ flagship: true
 download_url: ""
 download_label: "Investigation Pack"
 duration: "2–3 lessons"
-hook: "You watched Netflix for 2 hours last night. How much electricity did that use? Most people guess wrong by a factor of 100."
-warmup: "Show a 60-second clip of a loading screen buffering. Ask: Where is this video right now? How did it get to your screen? Students sketch their best guess of the journey from server to screen. Compare sketches — most will miss the data centre, the undersea cable, the cooling system."
-timeline: "0-5 min: Hook — guess the energy cost of one hour of streaming | 5-15 min: Research phase — data centres, transmission networks, device energy | 15-30 min: Calculate personal streaming footprint using data sheet | 30-40 min: Create comparative displays — streaming vs driving vs lightbulbs | 40-50 min: Gallery walk and reflection — what surprised you?"
+hook: "You watched Netflix for 2 hours last night. How much electricity did that use? Most people's guesses are way off."
+warmup: "Show a 60-second clip of a loading screen buffering. Ask: Where is this video right now? How did it get to your screen? Students sketch their best guess of the journey from server to screen. Compare sketches, most will miss the data centre, the undersea cable, the cooling system."
+timeline: "0-5 min: Hook, guess the energy cost of one hour of streaming | 5-15 min: Research phase, data centres, transmission networks, device energy | 15-30 min: Calculate personal streaming footprint using data sheet | 30-40 min: Create comparative displays, streaming vs driving vs lightbulbs | 40-50 min: Gallery walk and reflection, what surprised you?"
 teacher_moves:
   - title: "Launch the cognitive conflict"
-    description: "Most students will guess streaming uses almost no energy. Show the IEA data: global data centres used ~460 TWh in 2022. more than France. Let the shock land before moving on."
+    description: "Most students will guess streaming uses almost no energy. Show the IEA data: global data centres (including cryptocurrency mining) used ~460 TWh in 2022, about as much electricity as the whole of France. Let the shock land before moving on."
   - title: "Scaffold the calculation"
     description: "Provide the conversion chain: hours watched → GB transferred → kWh at data centre → kWh in transmission → kWh at device → total kWh → kg CO₂. Students who struggle with multi-step unit conversion can work in pairs with a structured table."
   - title: "Push for Criterion D depth"
@@ -51,19 +51,19 @@ listen_for:
   - level: "Approaching"
     phrase: "It uses a lot of energy because... data centres."
   - level: "Meeting"
-    phrase: "One hour of HD streaming uses about 0.08 kWh at the device, but the total including data centres is closer to 0.4 kWh."
+    phrase: "One hour of HD streaming uses about 0.17 kWh in total, and most of that is used outside my phone, in the network and the data centre."
   - level: "Exceeding"
-    phrase: "The per-hour impact seems small, but multiplied across 2 billion Netflix subscribers, the aggregate is equivalent to a small country's electricity consumption."
+    phrase: "The per-hour impact seems small, but multiplied across hundreds of millions of viewers, the aggregate is equivalent to a small country's electricity consumption."
 misconceptions:
   - myth: "Streaming uses no energy because it's wireless"
     why: "Students associate 'wireless' with 'no infrastructure.' They don't see the physical network."
-    truth: "Every byte travels through copper, fibre optic cable, routers, and servers — all consuming electricity. Wireless just means the last few metres are radio waves."
+    truth: "Every byte travels through copper, fibre optic cable, routers, and servers, all consuming electricity. Wireless just means the last few metres are radio waves."
   - myth: "My phone barely uses any electricity"
-    why: "Students focus on device energy (which is tiny) and ignore network and data centre energy (which is 5-10x larger)."
-    truth: "Your phone uses ~0.003 kWh per hour of streaming. But the data centre serving that stream uses ~0.06 kWh, and the network in between uses another ~0.015 kWh. Most of the energy is invisible to you."
+    why: "Students focus on the energy their own device uses and ignore the network and data centre energy they cannot see."
+    truth: "A phone uses only a few watt-hours (a few thousandths of a kWh) per hour of streaming. The network that carries the data and the data centre that sends it also use electricity, so for a phone most of the energy is invisible to you. (On a big TV, the TV itself is often the largest part.)"
   - myth: "Higher quality video doesn't use more energy"
     why: "Students don't connect resolution to data volume."
-    truth: "4K streaming uses roughly 4x the data of HD, which means 4x the energy at every stage of the pipeline. Choosing SD over 4K is a genuine environmental decision."
+    truth: "4K streaming uses roughly 4 to 5 times the data of HD (7 GB vs 1.5 GB per hour in the table), which means more energy in the network and data centre. Choosing a lower quality on a small screen is a genuine environmental decision."
 sentence_starters:
   describing:
     - "The data shows that one hour of streaming uses approximately..."
@@ -95,7 +95,7 @@ self_check:
       - "I evaluated the limitations of my data and calculations"
       - "I compared multiple activities using consistent methodology"
       - "I made a justified recommendation supported by my mathematical analysis"
-      - "I discussed the nuance — streaming isn't simply 'good' or 'bad'"
+      - "I discussed the nuance, streaming isn't simply 'good' or 'bad'"
 exit_ticket:
   - "What was the most surprising number you calculated today?"
   - "Will this change your streaming behaviour? Why or why not?"
@@ -118,7 +118,7 @@ quick_check:
     a: "About 4.7 times more (7 ÷ 1.5 = 4.67)"
   - type: "extension"
     q: "Why might streaming actually be MORE sustainable than some alternatives, even though it uses significant energy?"
-    a: "It replaces physical media (DVDs, Blu-rays) that require manufacturing, packaging, and shipping — the total lifecycle cost of physical media may exceed streaming for frequently-watched content."
+    a: "It replaces physical media (DVDs, Blu-rays) that require manufacturing, packaging, and shipping, the total lifecycle cost of physical media may exceed streaming for frequently-watched content."
 btc_practices:
   - "Visibly Random Groups"
   - "Vertical Non-Permanent Surfaces"
@@ -135,7 +135,7 @@ You watched Netflix for 2 hours last night. You scrolled TikTok for another hour
 
 Write your guess on a sticky note. We'll come back to it.
 
-*(Most people guess wrong by a factor of 100. Not because they're bad at guessing — because the energy is invisible.)*
+*(Most people's guesses are way off. Not because they're bad at guessing, but because most of the energy is invisible.)*
 
 ---
 
@@ -143,9 +143,9 @@ Write your guess on a sticky note. We'll come back to it.
 
 When you press play on a video, here's what actually happens:
 
-1. **The data centre**. a warehouse the size of a football field, filled with thousands of servers, all cooled by massive air conditioning systems — finds your video and sends it as data packets
-2. **The network**. fibre optic cables (some running under the ocean), routers, switches, and cell towers relay those packets across potentially thousands of kilometres
-3. **Your device**. your phone, laptop, or TV receives the packets, decodes them, and displays the video
+1. **The data centre**: a warehouse the size of a football field, filled with thousands of servers and cooled by massive air conditioning systems, finds your video and sends it as data packets
+2. **The network**: fibre optic cables (some running under the ocean), routers, switches, and cell towers relay those packets across potentially thousands of kilometres
+3. **Your device**: your phone, laptop, or TV receives the packets, decodes them, and displays the video
 
 Every single stage uses electricity. Your phone's battery drain is the tiny, visible tip of an enormous invisible iceberg.
 
@@ -215,11 +215,13 @@ Your streaming habit produces ___ kg of CO₂ per year.
 | Activity | Annual CO₂ (kg) |
 |----------|----------------|
 | Your streaming (calculate) | ??? |
-| Driving 10 km/day | ~1,500 |
+| Driving a petrol car 10 km/day | ~600 |
 | One return flight London–New York | ~1,000 |
 | Eating meat daily vs vegetarian | ~600 |
-| Charging your phone for a year | ~8 |
-| One year of LED lighting (4 hrs/day) | ~20 |
+| Charging your phone for a year | ~1 |
+| One 10 W LED bulb, 4 hrs/day for a year | ~7 |
+
+*Rough figures. Electricity values use the same ~450 g CO₂/kWh as the table above (a phone charge is about 5 Wh a day; the bulb uses 10 W × 4 h × 365 = 14.6 kWh). The car assumes about 170 g CO₂ per km, so 3,650 km × 0.17 kg ≈ 620 kg.*
 
 ### The Reflection
 
@@ -230,15 +232,15 @@ Using your calculations and comparisons, write a response to this question:
 Your response must:
 - Use specific numbers from your investigation
 - Compare streaming to at least two other activities
-- Consider both individual and aggregate impact (you alone vs. all 2+ billion streamers worldwide)
+- Consider both individual and aggregate impact (you alone vs. the billions of people who stream worldwide)
 - Acknowledge limitations in your data or calculations
-- Arrive at a justified conclusion — not just "yes" or "no"
+- Arrive at a justified conclusion: not just "yes" or "no"
 
 ---
 
 ## Part C: The Design Challenge (Extension)
 
-**Design a "Streaming Sustainability Score"**. a simple metric that streaming platforms could display to users, similar to food nutrition labels.
+**Design a "Streaming Sustainability Score"**: a simple metric that streaming platforms could display to users, similar to food nutrition labels.
 
 What would it show? How would you calculate it? Would it actually change behaviour?
 
@@ -260,7 +262,7 @@ The comparison question in Part B is where Criterion D scores separate. Level 3-
 
 **Science (Criterion A):** Students explain how data centres work, how electricity is generated, and how CO₂ contributes to greenhouse warming.
 
-**Science (Criterion D):** Students evaluate the social and environmental implications of digital technology — connecting to broader discussions about sustainable development, digital equity (not everyone has the same access to streaming), and corporate responsibility.
+**Science (Criterion D):** Students evaluate the social and environmental implications of digital technology, connecting to broader discussions about sustainable development, digital equity (not everyone has the same access to streaming), and corporate responsibility.
 
 ### Adaptation for EAL Learners
 
@@ -274,4 +276,4 @@ The comparison question in Part B is where Criterion D scores separate. Level 3-
 - Calculator
 - Phone/device with Screen Time data
 - Graph paper or graphing software
-- Access to the data table (provided above — no internet research required for core investigation)
+- Access to the data table (provided above: no internet research required for core investigation)

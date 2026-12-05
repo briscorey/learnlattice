@@ -1,0 +1,29 @@
+- page: resources/demo
+  what: mean salary with thousands separator
+  compute: "statistics.mean([31000, 33000, 35000, 36000, 38000, 40000, 656000])"
+  fmt: ",.0f"
+  expect: "124,143"
+  forbid: ["121,286"]
+- page: resources/demo
+  what: template fmt with currency
+  compute: "statistics.mean([31000, 33000, 35000, 36000, 38000, 40000, 656000])"
+  fmt: "¥{:,.0f}"
+  expect: "¥124,143"
+- page: resources/demo
+  what: tolerance
+  compute: "1/6"
+  tol: 0.0005
+  expect: "0.167"
+- page: resources/demo
+  what: Fraction and genexp see safe names
+  compute: "str(Fraction(9, 2)) if sum(float(x) for x in [1, 2]) == 3.0 else 'no'"
+  expect: "9/2"
+  fmt: "s"
+  forbid: ["1/6"]
+- page: resources/demo
+  what: whitespace normalised; number boundaries respected
+  contains: ["¥124,143 per year", "4.5 times"]
+  forbid: ["92", "192", "Wait:"]
+- page: resources/demo
+  what: newline needle matched raw
+  forbid: ["\n    </div>\n"]

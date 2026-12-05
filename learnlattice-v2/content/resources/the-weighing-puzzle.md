@@ -1,7 +1,7 @@
 ---
 title: "The Weighing Puzzle"
 date: 2026-03-12
-description: "Two bags of marbles balance three pencil cases on a scale. One bag of marbles balances one pencil case plus one eraser. How heavy is the eraser? You just solved a simultaneous equation — without writi"
+description: "Two bags of marbles balance three pencil cases on a scale. One bag of marbles balances one pencil case plus one eraser. How many erasers does one pencil case weigh? You just solved a simultaneous equation, without writi"
 subjects:
   - "Mathematics"
 math_topic: Algebra
@@ -18,12 +18,12 @@ key-concepts:
   - "Logic"
 global-contexts:
   - "Scientific and Technical Innovation"
-statement_of_inquiry: "Equations are statements about balance — and the physical balance scale is the concrete model that makes algebraic manipulation intuitive."
+statement_of_inquiry: "Equations are statements about balance, and the physical balance scale is the concrete model that makes algebraic manipulation intuitive."
 difficulty: "meeting"
-hook: "Two bags of marbles balance three pencil cases on a scale. One bag of marbles balances one pencil case plus one eraser. How heavy is the eraser? You just solved a simultaneous equation — without writing one."
+hook: "Two bags of marbles balance three pencil cases on a scale. One bag of marbles balances one pencil case plus one eraser. How many erasers does one pencil case weigh? You just solved a simultaneous equation, without writing one."
 warmup: "A bag of marbles weighs the same as 5 erasers. Another bag weighs the same as 3 erasers. If I put both bags on one side, how many erasers balance them?"
 seo_title: "The Weighing Puzzle | Free MYP Maths Investigation"
-seo_description: "Two bags of marbles balance three pencil cases on a scale. One bag of marbles balances one pencil case plus one eraser. How heavy is the eraser?"
+seo_description: "Two bags of marbles balance three pencil cases on a scale. One bag of marbles balances one pencil case plus one eraser. How many erasers does one pencil case weigh?"
 teacher_moves:
   - title: "Hook first, instructions second"
     description: "Present the problem or question before distributing any materials or worksheets. Let students sit with the question for 60 seconds before you say anything else."
@@ -31,7 +31,7 @@ teacher_moves:
     description: "30 seconds silent thinking, then pair discussion, then whole-class share. This ensures every student engages with the central question, not just the confident ones."
   - title: "Vertical non-permanent surfaces"
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
-timeline: '0-5 min: Present the hook — let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation — students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion — compare approaches. | 40-48 min: Exit ticket and reflection.'
+timeline: '0-5 min: Present the hook, let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation, students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion, compare approaches. | 40-48 min: Exit ticket and reflection.'
 self_check:
 - level: Getting started
   items:
@@ -78,7 +78,7 @@ journal_prompts:
 - "What strategy did you use, and would you change it next time?"
 - "How does this investigation connect to something you already knew?"
 - "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "The Weighing Puzzle" — a mathematics investigation designed for Grade 7 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+parent_summary: 'Your child is working on "The Weighing Puzzle", a mathematics investigation designed for Grade 7 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
 lastmod: 2026-12-04
 ---
 ## The Hook
@@ -110,6 +110,8 @@ Substitute: 2(2 erasers) + 1 pencil case = 5 erasers → pencil case = 1 eraser
 - 1 apple + 1 cherry = 2 bananas
 
 Find the weight of each fruit if the cherry weighs 30g.
+
+*(Answer: subtracting gives 2 apples = 2 cherries, so an apple weighs 30g, and then 2 bananas = 60g, so a banana also weighs 30g. In the hook, 2 bags = 3 pencil cases and 1 bag = 1 pencil case + 1 eraser give 1 pencil case = 2 erasers.)*
 
 ---
 

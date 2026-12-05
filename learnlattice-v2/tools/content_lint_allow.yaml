@@ -1,0 +1,30 @@
+# content_lint allowlist: justified exceptions only. Every entry needs page, rule and reason.
+#   page:  path under content/ (with or without .md); a trailing * matches a prefix
+#   rule:  a rule id from `python3 tools/content_lint.py --rules`
+#   match: optional substring of the finding message, to allow one finding and not the whole rule
+#   reason: why this is not a problem, or which plan phase fixes it (name the phase)
+# The lint lists entries that no longer match anything as "stale": delete them.
+
+# Thin maths pages that are real (not template shells) and are scheduled for rewrite or
+# merge in the maths plan, so they stay public until then.
+- page: resources/investigating-angle-sums-in-polygons
+  rule: shell-thin
+  reason: "investigating-* outline; maths plan Phase 2 rewrites it into a full page (feeds the polygon-angles lab)"
+- page: resources/investigating-circle-measurements
+  rule: shell-thin
+  reason: "investigating-* outline; maths plan Phase 2 rewrites or merges the investigating-* outlines"
+- page: resources/investigating-golden-ratio-in-nature
+  rule: shell-thin
+  reason: "investigating-* outline; maths plan Phase 2 rewrites or merges the investigating-* outlines"
+- page: resources/investigating-probability-with-spinners
+  rule: shell-thin
+  reason: "investigating-* outline; maths plan Phase 2 rewrites or merges the investigating-* outlines"
+- page: resources/the-impossible-triangle
+  rule: shell-thin
+  reason: "maths plan Phase 1 merges it into impossible-shapes-geometry-investigation (301)"
+- page: resources/the-number-line-walk
+  rule: shell-thin
+  reason: "248 words of real task text, just under the threshold; review in Phase 2 de-templating"
+- page: resources/the-scaling-investigation
+  rule: shell-thin
+  reason: "short but real task; review in Phase 2 (area/volume scaling, pairs with designing-a-tiny-house rebuild)"

@@ -30,7 +30,7 @@ seo_description: "Identify, apply, and describe geometric transformations. Visua
 ---
 A 4-stage geometry transformations game with interactive coordinate grids:
 
-1. **Identify**. Name the transformation (translation, reflection, rotation) from visual examples
-2. **Translate**. Apply translation vectors to move points on a grid
-3. **Reflect**. Reflect points across the x-axis and y-axis
-4. **Describe**. Describe transformations using correct mathematical language, including combined transformations
+1. **Identify**: name the transformation (translation, reflection, rotation) from visual examples
+2. **Translate**: apply translation vectors to move points on a grid
+3. **Reflect**: reflect points across the x-axis and y-axis
+4. **Describe**: describe transformations using correct mathematical language, including combined transformations

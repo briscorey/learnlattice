@@ -145,12 +145,12 @@ Sound is a longitudinal wave — a pattern of compressions and rarefactions in a
 
 ## Tiered Tasks
 
-### Part A. Criterion A: Knowing and understanding (Levels 1-4)
+### Part A: Criterion A: Knowing and understanding (Levels 1-4)
 
 1. Define frequency, wavelength, and amplitude in your own words.
 2. A sound wave has a frequency of 440 Hz (the note A). The speed of sound in air is 343 m/s. Calculate the wavelength using \\(\lambda = \frac{v}{f}\\).
 
-### Part B. Criterion B: Investigating patterns (Levels 3-6)
+### Part B: Criterion B: Investigating patterns (Levels 3-6)
 
 Using a tone generator app and the salt-on-speaker setup:
 1. Test 5 different frequencies (e.g., 100 Hz, 200 Hz, 400 Hz, 800 Hz, 1600 Hz)
@@ -158,7 +158,7 @@ Using a tone generator app and the salt-on-speaker setup:
 3. Describe the pattern: as frequency increases, what happens to the number of nodes?
 4. State a general rule connecting frequency and the complexity of the pattern.
 
-### Part C. Criterion B: Generalisation (Levels 5-8)
+### Part C: Criterion B: Generalisation (Levels 5-8)
 
 The patterns you observed are called Chladni figures (named after Ernst Chladni, 1787). Research: these same patterns appear in vibrating metal plates, drum heads, and even the surface of stars.
 

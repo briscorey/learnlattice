@@ -140,13 +140,13 @@ The relationship is linear: \\(P = \rho g h\\), where \\(\rho\\) is the density 
 
 ## Tiered Tasks
 
-### Part A. Criterion D (Levels 1-4)
+### Part A: Criterion D (Levels 1-4)
 
 1. Explain why the bottom hole in the bottle demonstration shoots water the furthest.
 2. A diver is at 10 metres depth in seawater (density = 1025 kg/m³). Calculate the water pressure using \\(P = \rho g h\\).
 3. Why do deep-sea submarines need thicker walls than submarines designed for shallow water?
 
-### Part B. Criterion B (Levels 3-6)
+### Part B: Criterion B (Levels 3-6)
 
 Using the bottle with holes at 5 different heights:
 1. Measure how far the water stream travels horizontally from each hole
@@ -154,7 +154,7 @@ Using the bottle with holes at 5 different heights:
 3. Describe the pattern between water height and stream distance
 4. State a general rule
 
-### Part C. Criterion B (Levels 5-8)
+### Part C: Criterion B (Levels 5-8)
 
 The Mariana Trench is approximately 11,000 metres deep. Seawater density is 1025 kg/m³.
 1. Calculate the pressure at the bottom of the Mariana Trench

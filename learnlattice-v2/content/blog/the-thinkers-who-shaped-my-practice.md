@@ -55,7 +55,7 @@ Dylan Wiliam's work on formative assessment showed me that the problem wasn't my
 
 Wiliam's core insight is that assessment should happen during the learning, not after it — and that the purpose of a question isn't to check understanding, it's to create understanding. A well-designed question forces students to think in a specific way. A badly designed question lets them avoid thinking entirely.
 
-The technique that changed my teaching most was the "hinge question" — a question asked at the decision point of a lesson. If students get it right, you move forward. If they don't, you know exactly what to reteach. Not "do you understand percentages?" but "A shirt costs $80. It's 25% off. You have $65. Can you afford it? Show your reasoning."
+The technique that changed my teaching most was the "hinge question" — a question asked at the decision point of a lesson. If students get it right, you move forward. If they don't, you know exactly what to reteach. Not "do you understand percentages?" but "A shirt costs \$80. It's 25% off. You have \$65. Can you afford it? Show your reasoning."
 
 **What stuck in my practice:** I now plan my lessons backward from the hinge question. I decide what I need students to understand by minute 30, then design a question that will reveal whether they do. If more than a third get it wrong, I stop and reteach. This single habit has improved my teaching more than any other.
 

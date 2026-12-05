@@ -1,7 +1,7 @@
 ---
 title: What Does Level 7 Look Like? Geometric Growth
 date: 2025-10-09
-description: Fold a piece of paper in half. How many times can you fold it? Three student responses — annotated at levels 3-4, 5-6, and 7-8. explore the power of exponential growth through this deceptively
+description: Fold a piece of paper in half. How many times can you fold it? Three student responses — annotated at levels 3-4, 5-6, and 7-8. Explore the power of exponential growth through this deceptively
   simple question.
 subjects:
 - Mathematics
@@ -22,13 +22,17 @@ tags:
 - Annotated Student Work
 key_concept: Relationships
 global_context: Scientific and Technical Innovation
+key-concepts:
+  - "Relationships"
+global-contexts:
+  - "Scientific and Technical Innovation"
 statement_of_inquiry: Relationships that appear simple at first can produce results that defy human intuition — and mathematical reasoning is the only reliable tool for predicting them.
 formula: layers = 2^n · thickness = 0.1 × 2^n mm
 difficulty: exceeding
 download_url: ''
 download_label: Assessment Exemplar PDF
-hook: What makes what does level 7 look like? geometric growth worth investigating?
-warmup: 'Show students a simple example related to what does level 7 look like? geometric growth. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
+hook: 'A sheet of paper is 0.1 mm thick. If you could fold it in half 42 times, how thick would it be?'
+warmup: 'Give each pair a sheet of paper. How many times can you fold it in half? Predict first, then try. Give 2 minutes for pair discussion.'
 timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
   approaches and findings.'
 self_check:
@@ -69,14 +73,14 @@ misconceptions:
   truth: Mathematics values different approaches. The reasoning matters more than the method.
 listen_for:
 - level: 3-4
-  phrase: Describes observations about what does level 7 look like? geometric growth without explanation
+  phrase: 'Says each fold doubles the layers but does not write a formula or make sense of the size of the answer'
 - level: 5-6
   phrase: Explains patterns using evidence from the investigation
 - level: 7-8
   phrase: Evaluates the method, identifies limitations, and connects to broader concepts
 quick_check:
-- q: What is the key question this investigation explores?
-  a: Students should reference the central question of What Does Level 7 Look Like? Geometric Growth
+- q: 'Why is the thickness after n folds 0.1 × 2ⁿ mm?'
+  a: 'Each fold doubles the number of layers, so after n folds there are 2ⁿ layers, each 0.1 mm thick'
   type: recall
 - q: What evidence supports your conclusion?
   a: Students should cite specific data or observations from their investigation
@@ -89,7 +93,7 @@ exit_ticket:
 - What question do you still have about this topic?
 - Rate your confidence from 1-5 on the key concept.
 journal_prompts:
-- Explain what does level 7 look like? geometric growth to someone who hasn't studied it. What would you say?
+- 'Explain why 42 folds of a 0.1 mm sheet would reach past the Moon, even though it sounds impossible.'
 - What was the hardest part of today's investigation? How did you work through it?
 - How does this topic connect to something you already knew?
 - If you could investigate one more question about this topic, what would it be?
@@ -117,7 +121,7 @@ seo_description: "Fold a piece of paper in half. How many times can you fold it?
 
 ---
 
-## Student Response A. Achievement Level 3-4
+## Student Response A: Achievement Level 3-4
 
 ### What the student wrote:
 
@@ -131,13 +135,13 @@ seo_description: "Fold a piece of paper in half. How many times can you fold it?
 
 ### Annotation: Why This Is Level 3-4
 
-Correct pattern identification and calculation. However, the formula in (ii) is described in words, not written as \\(T = 0.1 \times 2^n\\). The extraordinary answer in (iii). 439,804 km. is stated without any sense-making. Is that a lot? Compared to what? The justification in (iv) is circular: "the formula is right because it's right."
+Correct pattern identification and calculation. However, the formula in (ii) is described in words, not written as \\(T = 0.1 \times 2^n\\). The extraordinary answer in (iii), 439,804 km, is stated without any sense-making. Is that a lot? Compared to what? The justification in (iv) is circular: "the formula is right because it's right."
 
 **Teaching move:** Ask "Is 439,804 km far? What else is that distance?" The student needs a reference frame.
 
 ---
 
-## Student Response B. Achievement Level 5-6
+## Student Response B: Achievement Level 5-6
 
 ### What the student wrote:
 
@@ -166,7 +170,7 @@ The table shows systematic data collection. The formula uses proper notation. Th
 
 ---
 
-## Student Response C. Achievement Level 7-8
+## Student Response C: Achievement Level 7-8
 
 ### What the student wrote:
 
@@ -178,9 +182,9 @@ The table shows systematic data collection. The formula uses proper notation. Th
 >
 > **(iii)** \\(T_{42} = 0.1 \times 2^{42} \approx 4.40 \times 10^{11}\\) mm = \\(4.40 \times 10^5\\) km = 440,000 km.
 >
-> This exceeds the Earth-Moon distance (384,400 km). After just 50 folds: \\(T_{50} = 0.1 \times 2^{50} \approx 1.13 \times 10^{11}\\) km, which is roughly the distance from Earth to the Sun.
+> This exceeds the Earth-Moon distance (384,400 km). After just 50 folds: \\(T_{50} = 0.1 \times 2^{50} \approx 1.13 \times 10^{14}\\) mm, which is about 113 million km, roughly three-quarters of the distance from Earth to the Sun.
 >
-> The reason this feels impossible is that humans are bad at estimating exponential growth. We expect linear growth (each fold adds the same amount), but exponential growth multiplies. The difference between \\(2^{10} = 1,024\\) and \\(2^{20} = 1,048,576\\) is a factor of 1,000 for just 10 additional folds.
+> The reason this feels impossible is that humans are bad at estimating exponential growth. We expect linear growth (each fold adds the same amount), but exponential growth multiplies. The difference between \\(2^{10} = 1,024\\) and \\(2^{20} = 1,048,576\\) is a factor of 1,024 (about 1,000) for just 10 additional folds.
 >
 > **(iv)** The physical limitation is that each fold halves the available area while doubling the thickness. After \\(n\\) folds, the area is \\(A_0 / 2^n\\) and the thickness is \\(0.1 \times 2^n\\) mm. The paper cannot be folded when its thickness exceeds its remaining length — roughly when \\(0.1 \times 2^n > L_0 / 2^{n/2}\\).
 >

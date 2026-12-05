@@ -22,14 +22,18 @@ tags:
 - Criterion C
 key_concept: Form
 global_context: Personal and Cultural Expression
+key-concepts:
+  - "Form"
+global-contexts:
+  - "Personal and Cultural Expression"
 statement_of_inquiry: The forms that fit together without gaps or overlaps follow strict mathematical rules — and those rules connect geometry to art, nature, and engineering.
 formula: Interior angle of regular polygon = (n-2) × 180° ÷ n
 download_url: ''
 download_label: Investigation Pack PDF
 difficulty: approaching
 duration: 2 lessons
-hook: What makes why do bees build hexagons? worth investigating?
-warmup: 'Show students a simple example related to why do bees build hexagons?. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
+hook: 'Bees, Islamic artists and M.C. Escher all fill surfaces with shapes that leave no gaps. Why can a hexagon tile a floor when an octagon cannot?'
+warmup: 'Give pairs a few pattern blocks or paper polygons. Ask: Which shapes can you fit together round a point with no gaps? What do you notice? Give 2 minutes for pair discussion.'
 timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
   approaches and findings.'
 self_check:
@@ -59,25 +63,25 @@ sentence_starters:
   - If we changed the variable...
   - The limitation of this approach is...
 misconceptions:
-- myth: Finding one example proves a rule
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: One example supports a conjecture but doesn't prove it. Look for a general argument.
-- myth: The pattern must continue forever
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Patterns can break. We need to test edge cases and justify why the pattern holds.
-- myth: There is only one correct method
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Mathematics values different approaches. The reasoning matters more than the method.
+- myth: Any regular polygon can tessellate if you arrange it cleverly
+  why: Pattern blocks seem to fit in many ways
+  truth: Regular polygons meet at a point only if their angles add to exactly 360°. Only 60°, 90° and 120° divide 360° exactly, so only triangles, squares and hexagons tessellate on their own.
+- myth: Bigger polygons with more sides cover space better
+  why: Shapes with more sides look closer to circles
+  truth: Regular polygons with more than six sides have interior angles above 120°, so only two could meet at a point, which leaves a gap. They cannot tessellate on their own.
+- myth: Irregular shapes cannot tessellate
+  why: Students only meet regular tessellations
+  truth: Every triangle and every quadrilateral tessellates, and Escher-style shapes made by translating cuts from one side to the opposite side do too.
 listen_for:
 - level: 3-4
-  phrase: Describes observations about why do bees build hexagons? without explanation
+  phrase: 'Says some shapes fit together and others leave gaps, without linking it to the angles'
 - level: 5-6
   phrase: Explains patterns using evidence from the investigation
 - level: 7-8
   phrase: Evaluates the method, identifies limitations, and connects to broader concepts
 quick_check:
-- q: What is the key question this investigation explores?
-  a: Students should reference the central question of Why Do Bees Build Hexagons?
+- q: 'Why does a regular pentagon not tessellate?'
+  a: 'Its interior angle is 108°, and 108° does not divide exactly into 360° (three make 324°, four make 432°)'
   type: recall
 - q: What evidence supports your conclusion?
   a: Students should cite specific data or observations from their investigation
@@ -90,7 +94,7 @@ exit_ticket:
 - What question do you still have about this topic?
 - Rate your confidence from 1-5 on the key concept.
 journal_prompts:
-- Explain why do bees build hexagons? to someone who hasn't studied it. What would you say?
+- 'Explain to someone who missed the lesson why only three regular polygons tessellate on their own.'
 - What was the hardest part of today's investigation? How did you work through it?
 - How does this topic connect to something you already knew?
 - If you could investigate one more question about this topic, what would it be?
@@ -99,7 +103,7 @@ differentiated:
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
 seo_title: "Why Do Bees Build Hexagons? | MYP Criterion B Maths"
-seo_description: "'Bees build hexagonal honeycombs. Islamic artists tile entire walls. M.C. Escher filled canvases."
+seo_description: "Bees build hexagonal honeycombs. Islamic artists tile entire walls. M.C. Escher filled canvases."
 ---
 
 
@@ -133,23 +137,25 @@ Only THREE regular polygons tessellate: triangle, square, hexagon. This is a bea
 
 ## Tiered Tasks
 
-### Part A. Criterion C (Levels 1-4)
+### Part A: Criterion C (Levels 1-4)
 1. Calculate the interior angle of every regular polygon from triangle (3 sides) to dodecagon (12 sides).
 2. For each, test whether the angle divides into 360°. Record in a table.
 3. Which regular polygons tessellate? Create a poster showing all three tessellation patterns.
 
-### Part B. Criterion B (Levels 3-6)
+### Part B: Criterion B (Levels 3-6)
 1. Semi-regular tessellations use TWO or more different regular polygons. The rule: the angles meeting at each vertex must sum to exactly 360°.
 2. Find at least two combinations that work (e.g., octagons + squares: 135° + 135° + 90° = 360°).
 3. State a general rule: what must be true about the angles at every vertex for a tessellation to work?
 
-### Part C. Criterion B (Levels 5-8)
+### Part C: Criterion B (Levels 5-8)
 1. Explain mathematically why the hexagon is the most efficient shape for covering a surface (hint: it has the smallest perimeter for a given area of any tessellating polygon). This is the answer to "why do bees build hexagons?"
 2. Escher created tessellations from irregular shapes by modifying regular polygons. Starting with a square, show how translating a cut from one side to the opposite side creates a new tessellating shape. Prove that your shape tessellates.
 
 ---
 
 ## Teaching Notes
+
+**Answers:** Interior angles from 3 to 12 sides: 60°, 90°, 108°, 120°, 128.6°, 135°, 140°, 144°, 147.3°, 150°. Only 60°, 90° and 120° divide exactly into 360°. Semi-regular combinations that work at a vertex include square, octagon, octagon (90° + 135° + 135°); triangle, dodecagon, dodecagon (60° + 150° + 150°); square, hexagon, dodecagon (90° + 120° + 150°); triangle, square, hexagon, square (60° + 90° + 120° + 90°); and triangle, hexagon, triangle, hexagon (60° + 120° + 60° + 120°).
 
 Give students physical polygon tiles if possible — pattern blocks work perfectly. Let them discover which shapes tessellate by TRYING, not by calculating. The calculation comes after to explain what they already found. This is inquiry: experience first, formalise second.
 

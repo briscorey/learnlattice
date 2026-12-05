@@ -1,7 +1,9 @@
 {{- $pages := where .Site.RegularPages "Section" "resources" -}}
 {{- $games := where .Site.RegularPages "Section" "games" -}}
 {{- $blog := where .Site.RegularPages "Section" "blog" -}}
-{{- $all := $pages | append $games | append $blog -}}
+{{- $all0 := $pages | append $games | append $blog -}}
+{{- /* Shells and noindex pages never go into the search index */ -}}
+{{- $all := slice -}}{{- range $all0 }}{{ if not (partial "is-hidden.html" .) }}{{ $all = $all | append . }}{{ end }}{{ end -}}
 [
 {{- range $i, $p := $all -}}
 {{- if $i }},{{ end }}

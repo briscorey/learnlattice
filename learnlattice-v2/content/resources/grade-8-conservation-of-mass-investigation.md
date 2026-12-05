@@ -148,11 +148,15 @@ Antoine Lavoisier established this law in 1789: **in a chemical reaction, the to
 
 Atoms are not created or destroyed. They are rearranged.
 
-Steel wool burning: $4\text{Fe} + 3\text{O}_2 \rightarrow 2\text{Fe}_2\text{O}_3$
+Steel wool burning:
+
+$$4\text{Fe} + 3\text{O}_2 \rightarrow 2\text{Fe}_2\text{O}_3$$
 
 The iron atoms are still there. But now oxygen atoms have joined them — that is the extra mass.
 
-Wood burning: $\text{C}_6\text{H}_{10}\text{O}_5 + 6\text{O}_2 \rightarrow 6\text{CO}_2 + 5\text{H}_2\text{O}$
+Wood burning:
+
+$$\text{C}_6\text{H}_{10}\text{O}_5 + 6\text{O}_2 \rightarrow 6\text{CO}_2 + 5\text{H}_2\text{O}$$
 
 The carbon and hydrogen leave as gases. The ash is just the minerals. If you collected ALL the gases, the total mass would equal the original wood + oxygen consumed.
 

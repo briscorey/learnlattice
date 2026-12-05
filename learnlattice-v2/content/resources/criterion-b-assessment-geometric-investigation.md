@@ -23,6 +23,10 @@ tags:
 - Annotated Responses
 key_concept: Form
 global_context: Scientific and Technical Innovation
+key-concepts:
+  - "Form"
+global-contexts:
+  - "Scientific and Technical Innovation"
 statement_of_inquiry: The forms of polygons follow mathematical rules that connect the number of sides to measurable properties — and discovering these rules requires systematic investigation.
 formula: Sum of interior angles = (n − 2) × 180°
 btc_practices:
@@ -41,7 +45,7 @@ teacher_moves:
   body: 'After students find the formula, ask: ''Predict the angle sum for a 20-sided polygon. Now predict for a 100-sided polygon. What would happen as n approaches infinity?'' This stretches thinking
     toward limits.'
 hook: A geometry investigation with annotated student work at three achievement levels.
-warmup: 'Show students a simple example related to criterion b assessment: geometric investigation. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
+warmup: 'Draw any quadrilateral, tear off its four corners and fit them together at a point. What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
 timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
   approaches and findings.'
 self_check:
@@ -82,14 +86,14 @@ misconceptions:
   truth: Mathematics values different approaches. The reasoning matters more than the method.
 listen_for:
 - level: 3-4
-  phrase: 'Describes observations about criterion b assessment: geometric investigation without explanation'
+  phrase: 'Measures angles with a protractor and says the sum goes up by 180° each time, without explaining why'
 - level: 5-6
   phrase: Explains patterns using evidence from the investigation
 - level: 7-8
   phrase: Evaluates the method, identifies limitations, and connects to broader concepts
 quick_check:
-- q: What is the key question this investigation explores?
-  a: 'Students should reference the central question of Criterion B Assessment: Geometric Investigation'
+- q: 'Why does the angle sum go up by 180° each time the polygon gains a side?'
+  a: 'Splitting the polygon into triangles from one vertex gives one more triangle for each extra side, and each triangle adds 180°'
   type: recall
 - q: What evidence supports your conclusion?
   a: Students should cite specific data or observations from their investigation
@@ -102,7 +106,7 @@ exit_ticket:
 - What question do you still have about this topic?
 - Rate your confidence from 1-5 on the key concept.
 journal_prompts:
-- 'Explain criterion b assessment: geometric investigation to someone who hasn''t studied it. What would you say?'
+- 'Explain to someone who missed the lesson why a polygon with n sides has an angle sum of (n − 2) × 180°.'
 - What was the hardest part of today's investigation? How did you work through it?
 - How does this topic connect to something you already knew?
 - If you could investigate one more question about this topic, what would it be?
@@ -146,7 +150,7 @@ seo_description: "A ready-to-use MYP Criterion B assessment task investigating t
 
 ### Why this is Level 3–4:
 
-Measuring with a protractor shows effort but is imprecise and doesn't reveal the mathematical structure. The recursive pattern ("add 180°") is correct but not a general formula. The decagon prediction is correct but the student shows no confidence in it and cannot justify it. The approach is appropriate but limited.
+Measuring with a protractor shows effort but is imprecise and doesn't reveal the mathematical structure. The recursive pattern ("add 180°") is correct but not a general formula. The decagon guess of about 1800° is wrong (the angle sum is 1440°): without a general rule, the student falls back on 10 × 180° and has no way to check it. The approach is appropriate but limited.
 
 ---
 
@@ -184,10 +188,10 @@ The table includes the triangle count — showing the student has identified the
 >
 > Since each triangle has an angle sum of 180°, and the triangles fill the entire polygon without overlap, the total angle sum must be \\((n - 2) \times 180°\\).
 >
-> This works for ANY polygon — regular or irregular — because the triangle decomposition depends only on the number of vertices, not on the shape of the polygon. Even a very irregular hexagon still decomposes into exactly 4 triangles from any vertex, giving \\(720°\\).
+> This works for ANY convex polygon, regular or irregular, because the triangle decomposition depends only on the number of vertices, not on the shape of the polygon. Even a very irregular convex hexagon still decomposes into exactly 4 triangles from any vertex, giving \\(720°\\).
 >
 > **Extension:** As \\(n\\) gets very large, the polygon approaches a circle. The angle sum \\((n - 2) \times 180°\\) grows without bound, but each individual interior angle approaches 180°. This makes sense geometrically — the sides of the polygon become nearly straight, and each 'corner' is barely a corner at all."
 
 ### Why this is Level 7–8:
 
-The justification is a mathematical proof: it explains why \\(n - 2\\) triangles are always formed (counting argument: \\(n\\) vertices, minus the starting vertex, minus 2 adjacent vertices = \\(n - 3\\) diagonals creating \\(n - 2\\) triangles). The student explicitly addresses generality ("regular or irregular"). The extension about approaching a circle demonstrates mathematical thinking beyond the task requirements.
+The justification is a mathematical proof: it explains why \\(n - 2\\) triangles are always formed (counting argument: \\(n\\) vertices, minus the starting vertex, minus 2 adjacent vertices = \\(n - 3\\) diagonals creating \\(n - 2\\) triangles). The student explicitly addresses generality ("regular or irregular"). For discussion: in a concave polygon (one with a reflex angle) some diagonals from a vertex fall outside the shape, but any polygon can still be cut into \\(n - 2\\) triangles by diagonals that stay inside it (with one reflex angle, draw them all from the reflex vertex), so the rule still holds. A student who spots and deals with this is working at the very top of the band. The extension about approaching a circle demonstrates mathematical thinking beyond the task requirements.

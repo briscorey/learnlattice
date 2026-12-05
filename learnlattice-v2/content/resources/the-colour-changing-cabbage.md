@@ -94,7 +94,7 @@ The cabbage juice is an **indicator**. it changes colour depending on whether a 
 
 ## The Investigation
 
-### Part A. Testing household substances
+### Part A: Testing household substances
 
 1. Pour 20mL of cabbage indicator into each of 8 test tubes
 2. Add 5 drops of each substance. Record the colour change
@@ -111,13 +111,13 @@ The cabbage juice is an **indicator**. it changes colour depending on whether a 
 | Cola | | |
 | Toothpaste in water | | |
 
-### Part B. The neutralisation challenge
+### Part B: The neutralisation challenge
 
 Mix an acid and a base together drop by drop. Can you make the indicator turn **exactly purple** (neutral)?
 
 This is harder than it sounds. The balance point is precise.
 
-### Part C. The pH scale
+### Part C: The pH scale
 
 Your colour gradient IS a pH scale. Map your colours to numbers 1-14. Compare with a commercial pH chart.
 

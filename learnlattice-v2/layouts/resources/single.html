@@ -19,7 +19,8 @@
 {{ if eq ($subject | urlize) "ecology" }}{{ $svgFile = "ecology" }}{{ end }}
 {{ if eq ($subject | urlize) "science" }}{{ $svgFile = "physics" }}{{ end }}
 
-<article class="resource-single rc-{{ $subjectColor }}" data-pagefind-body>
+{{ $hidden := partial "is-hidden.html" . }}{{ $autoOK := partial "auto-interactive-allowed.html" . }}
+<article class="resource-single rc-{{ $subjectColor }}"{{ if not $hidden }} data-pagefind-body{{ end }}>
   <div data-pagefind-filter="subject:{{ $subject }}"></div>
   {{ with index .Params.resource_types 0 }}<div data-pagefind-filter="type:{{ . }}"></div>{{ end }}
   {{ range .Params.year_levels }}<div data-pagefind-filter="grade:{{ . }}"></div>{{ end }}
@@ -71,7 +72,8 @@
           {{/* ── Automatic visuals matched to the topic ── */}}
           {{ $topic := lower (printf "%s %s %s" .Title (delimit (.Params.tags | default slice) " ") (.Params.math_topic | default "")) }}
           {{ $isGame := in (.Params.resource_types | default slice) "Interactive Game" }}
-          {{ if not $isGame }}
+          {{/* Switched off on summatives/assessments, shells and `interactive: false` pages: see partials/auto-interactive-allowed.html */}}
+          {{ if and (not $isGame) $autoOK }}
             {{ $isSci := not (in (.Params.subjects | default slice) "Mathematics") }}
             {{/* Waves 4–6: specific pictures first, so they win over the broader matches below */}}
             {{ if and (not $isSci) (findRE `crossing the river|water jug|broken calculator` $topic 1) }}
@@ -131,7 +133,7 @@
               {{ partial "visual/c-pull-one-thread.html" (dict "id" "auto-po") }}
             {{ else if and (not $isSci) (findRE `expanding|factoris|bracket|index law|equation|weighing|simultaneous|quadratic|handshake|consecutive|starting number` $topic 1) }}
               {{ partial "visual/c-algebra-tiles.html" (dict "id" "auto-at") }}
-            {{ else if and (not $isSci) (findRE `probab|monty|dice|\bdie\b|spinner|game fair|how many fish|nim game|chance` $topic 1) }}
+            {{ else if and (not $isSci) (findRE `probab|monty|dice|\bdie\b|spinner|game fair|how many fish|chance` $topic 1) }}
               {{ partial "visual/c-chance-machine.html" (dict "id" "auto-cm") }}
             {{ else if and (not $isSci) (findRE `doubling|fold paper|times can you fold|compound|population|pandemic|grains of rice|power of|geometric growth|savings race|million dollar|exponential` $topic 1) }}
               {{ partial "visual/c-growth-race.html" (dict "id" "auto-gr") }}
@@ -283,7 +285,7 @@
 
             {{/* ── VISUAL EXPLAINER ── */}}
             {{ $interactiveSidebar := partial "interactive-map.html" . }}
-            {{ if $interactiveSidebar.slug }}
+            {{ if and $autoOK $interactiveSidebar.slug }}
             <a href="/students/help/#{{ $interactiveSidebar.slug }}" class="rs-toolkit-card rs-sidebar-interactive" style="border-left-color:var(--border);text-decoration:none;display:flex;align-items:center;gap:10px">
               <span class="rs-si-icon"></span>
               <div>
@@ -343,7 +345,7 @@
 
 {{/* ═══ POINT 1: "Stuck?" floating button ═══ */}}
 {{ $interactive := partial "interactive-map.html" . }}
-{{ if $interactive.slug }}
+{{ if and $autoOK $interactive.slug }}
 <a href="/students/help/#{{ $interactive.slug }}" class="stuck-fab" title="Try the {{ $interactive.title }} visual explainer">
   <span class="stuck-fab-icon">?</span>
   <span class="stuck-fab-label">Stuck? Try the interactive</span>

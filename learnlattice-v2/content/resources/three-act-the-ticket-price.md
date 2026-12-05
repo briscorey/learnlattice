@@ -20,10 +20,12 @@ tags:
   - "Optimisation"
   - "Financial Literacy"
 key-concepts:
+  - "Relationships"
+related_concepts:
   - "Change"
 global-contexts:
   - "Fairness and Development"
-statement_of_inquiry: "Mathematical optimisation reveals that the best decision often lies between extremes — and understanding the relationship between variables allows us to find it."
+statement_of_inquiry: "Mathematical optimisation reveals that the best decision often lies between extremes, and understanding the relationship between variables allows us to find it."
 difficulty: "meeting"
 duration: "1-2 lessons"
 hook: "The school dance committee must set ticket prices. Higher prices = more money per ticket but fewer people come. What price makes the most money?"
@@ -97,8 +99,8 @@ journal_prompts:
 
 The school dance committee needs to set ticket prices. They surveyed students:
 
-- At $0 (free), approximately 200 students would attend.
-- For every $1 increase in price, 10 fewer students would come.
+- At \$0 (free), approximately 200 students would attend.
+- For every \$1 increase in price, 10 fewer students would come.
 
 > **The Question:** What ticket price will generate the MOST total revenue?
 
@@ -108,7 +110,7 @@ Write your estimate. What price feels right?
 
 ## Act 2: Build the Model
 
-| Price ($) | Attendees | Revenue ($) |
+| Price (\$) | Attendees | Revenue (\$) |
 |---|---|---|
 | 0 | 200 | 0 |
 | 2 | 180 | 360 |
@@ -123,24 +125,24 @@ Write your estimate. What price feels right?
 
 This is a **quadratic function** that opens downward. The maximum revenue occurs at the vertex.
 
-**Vertex:** p = −200 / (2 × −10) = **$10**
+**Vertex:** p = −200 / (2 × −10) = **\$10**
 
-Maximum revenue = 10 × 100 = **$1,000**
+Maximum revenue = 10 × 100 = **\$1,000**
 
 ---
 
 ## Act 3: The Reveal
 
-The optimal price is **$10**, generating **$1,000** in revenue with 100 attendees.
+The optimal price is **\$10**, generating **\$1,000** in revenue with 100 attendees.
 
-> **But is $10 the "right" price?** This is where the mathematics ends and the real-world thinking begins.
+> **But is \$10 the "right" price?** This is where the mathematics ends and the real-world thinking begins.
 
 ---
 
 ## The Sequel: When the Model Breaks
 
-- What if the venue costs $600 to rent? Now you need to maximise **profit** (revenue − cost), not just revenue. Does the optimal price change? (No. the fixed cost shifts the curve down but does not change the vertex.)
-- What if you add a $3 cost per attendee (food/drinks)? Now profit = 10(200 − 10p) × (p − 3). The optimal price DOES change. Find it.
+- What if the venue costs \$600 to rent? Now you need to maximise **profit** (revenue − cost), not just revenue. Does the optimal price change? (No: the fixed cost shifts the curve down but does not change the vertex.)
+- What if you add a \$3 cost per attendee (food/drinks)? Now profit = (p − 3)(200 − 10p). The optimal price DOES change. Find it. (Answer: the vertex moves to p = \$11.50, giving 85 attendees and a profit of 8.50 × 85 = \$722.50.)
 - Is it fair that some students cannot afford the optimal price? Should there be a sliding scale? Discuss the trade-off between revenue maximisation and accessibility.
 - Survey your actual classmates. Does the "10 fewer per dollar" model hold? What would a more accurate demand curve look like?
 
@@ -150,10 +152,10 @@ The optimal price is **$10**, generating **$1,000** in revenue with 100 attendee
 
 **3-Act Structure:** Act 1 poses a genuine decision. Act 2 builds the mathematical model. Act 3 reveals the optimal answer, then the sequel complicates it with real-world constraints.
 
-**MYP Criterion D Connection:** This is a textbook Criterion D task — students apply mathematics to a real decision, interpret the result, and evaluate the model's limitations. The fairness discussion pushes toward levels 7-8.
+**MYP Criterion D Connection:** This is a textbook Criterion D task: students apply mathematics to a real decision, interpret the result, and evaluate the model's limitations. The fairness discussion pushes toward levels 7-8.
 
 **MYP Criterion B Connection:** The relationship between price and revenue is quadratic. Students investigate the pattern, describe the general rule, and verify the optimum.
 
-**Global Context. Fairness and Development:** The sequel explicitly raises equity questions. Revenue maximisation may conflict with accessibility. This is a genuine tension that students can engage with mathematically and ethically.
+**Global Context (Fairness and Development):** The sequel explicitly raises equity questions. Revenue maximisation may conflict with accessibility. This is a genuine tension that students can engage with mathematically and ethically.
 
 **EAL Scaffold:** The table format makes the pattern visible without requiring extensive reading. Provide vocabulary: revenue, profit, optimal, maximise.

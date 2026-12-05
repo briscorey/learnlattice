@@ -35,7 +35,7 @@ teacher_moves:
     description: "30 seconds silent thinking, then pair discussion, then whole-class share. This ensures every student engages with the central question, not just the confident ones."
   - title: "Vertical non-permanent surfaces"
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
-timeline: '0-5 min: Present the hook — let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation — students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion — compare approaches. | 40-48 min: Exit ticket and reflection.'
+timeline: '0-5 min: Present the hook, let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation, students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion, compare approaches. | 40-48 min: Exit ticket and reflection.'
 warmup: "Put a related but simpler version of the problem on the board. Give students 2 minutes to discuss in pairs: What do you notice? What do you wonder?"
 misconceptions:
 - myth: "If I flip heads 5 times, tails is due next"
@@ -90,14 +90,14 @@ exit_ticket:
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 quick_check:
 - type: recall
-  q: "What is the key formula or rule you discovered?"
-  a: "Students should state the generalisation from the investigation"
+  q: "What makes the sum game fair?"
+  a: "Each player wins in the same number of equally likely outcomes: even and odd sums each happen in 18 of the 36 outcomes, so each player's probability is 1/2."
 - type: apply
-  q: "Use your formula to solve a new case you did not investigate."
-  a: "Students should apply the formula correctly to a new example"
+  q: "Is the product game (Player A wins if the product is even) fair? Use the sample space."
+  a: "No. The product is odd only when both dice are odd (3 × 3 = 9 outcomes), so it is even in 27 of the 36 outcomes: Player A wins 75% of the time."
 - type: extend
-  q: "What would happen if you changed one condition? Predict and explain."
-  a: "Students should reason about how changing a variable affects the outcome"
+  q: "What changes if you play both games with two four-sided dice? Predict and explain."
+  a: "The sum game stays fair (even in 8 of the 16 outcomes). The product game stays unfair: the product is odd only when both dice are odd, 2 × 2 = 4 of 16 outcomes (25%)."
 differentiated:
   approaching: "Work through the guided version with scaffolded tables and sentence starters. Focus on describing the pattern you see."
   meeting: "Complete the investigation independently. Find the pattern, write a general formula, and verify it with new cases."
@@ -107,7 +107,7 @@ journal_prompts:
 - "What strategy did you use, and would you change it next time?"
 - "How does this investigation connect to something you already knew?"
 - "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "Is This Game Fair?" — a mathematics investigation designed for Grade 6 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+parent_summary: 'Your child is working on "Is This Game Fair?", a mathematics investigation designed for Grade 6 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
 ---
 
 ## Overview
@@ -123,30 +123,31 @@ Two players take turns rolling two dice and adding the results.
 
 Play 36 rounds and record results.
 
-### Phase 1. Experimental Data
+### Phase 1: Experimental Data
 - Tally results: how many times did Player A win vs Player B?
 - Calculate experimental probability for each player
 - "Does this feel fair? What does the data say?"
 
-### Phase 2. Theoretical Analysis
+### Phase 2: Theoretical Analysis
 - Draw the complete 6×6 sample space (36 outcomes)
 - Count: how many outcomes give an even sum? How many give an odd sum?
 - Even sums: 18/36 = 50%. Odd sums: 18/36 = 50%.
 - "The game IS fair. Does your experimental data match?"
 
-### Phase 3. Design an Unfair Game
+### Phase 3: Design an Unfair Game
 - Modify the rules to create a game that LOOKS fair but ISN'T
 - Example: "Player A wins if the product is even, Player B wins if odd"
-- Students investigate the new sample space and prove the bias
+- Students investigate the new sample space and prove the bias (the product is even in 27 of the 36 outcomes, so Player A wins 75% of the time and Player B only 25%)
 
 ## Criterion B Alignment
 
+The three strands of MYP Criterion B (Investigating patterns):
+
 | Strand | Evidence |
 |--------|----------|
-| Select a method | Design data collection (number of trials, recording method) |
-| Apply strategies | Use sample space diagrams and experimental data |
-| Describe patterns | Compare experimental vs theoretical probabilities |
-| Verify | Test whether modified games match predicted fairness |
+| i. Select and apply problem-solving techniques to discover patterns | Design data collection (number of trials, recording method); use sample space diagrams and experimental data |
+| ii. Describe patterns as general rules consistent with findings | Compare experimental vs theoretical probabilities |
+| iii. Verify (and, from Year 3, justify) general rules | Test whether modified games match predicted fairness |
 
 ## EAL Scaffolds
 - **Sentence frame**: "The theoretical probability is ___, but our experiment gave ___. This is because..."

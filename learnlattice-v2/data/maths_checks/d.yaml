@@ -1,0 +1,618 @@
+# Regression checks for content agent D's pages (phase 0).
+# Each compute expression recomputes from data printed on the page itself.
+
+# --- summative-criterion-c-screen-time-data (published mark scheme) ---
+- page: resources/summative-criterion-c-screen-time-data
+  what: Sum of the 30 screen-time responses
+  compute: "sum([2, 4, 1, 3, 5, 2, 6, 3, 2, 1, 4, 3, 7, 2, 3, 1, 4, 2, 3, 5, 2, 3, 8, 1, 3, 4, 2, 3, 6, 2])"
+  expect: "97"
+  fmt: "d"
+  contains: ["Sum = 97", "97/30"]
+  forbid: ["Sum = 92", "92/30"]
+- page: resources/summative-criterion-c-screen-time-data
+  what: Mean screen time (2 d.p.)
+  compute: "statistics.mean([2, 4, 1, 3, 5, 2, 6, 3, 2, 1, 4, 3, 7, 2, 3, 1, 4, 2, 3, 5, 2, 3, 8, 1, 3, 4, 2, 3, 6, 2])"
+  expect: "3.23"
+  fmt: ".2f"
+  forbid: ["3.07"]
+- page: resources/summative-criterion-c-screen-time-data
+  what: Median screen time
+  compute: "statistics.median([2, 4, 1, 3, 5, 2, 6, 3, 2, 1, 4, 3, 7, 2, 3, 1, 4, 2, 3, 5, 2, 3, 8, 1, 3, 4, 2, 3, 6, 2])"
+  expect: "3"
+  fmt: ".0f"
+  contains: ["median = 3 hours"]
+- page: resources/summative-criterion-c-screen-time-data
+  what: Data are bimodal (2 and 3 each appear 8 times)
+  compute: "' and '.join(str(m) for m in statistics.multimode([2, 4, 1, 3, 5, 2, 6, 3, 2, 1, 4, 3, 7, 2, 3, 1, 4, 2, 3, 5, 2, 3, 8, 1, 3, 4, 2, 3, 6, 2]))"
+  expect: "2 and 3"
+  fmt: "s"
+  contains: ["the modes are 2 and 3", "bimodal"]
+  forbid: ["3 appears 8 times, more than any other"]
+- page: resources/summative-criterion-c-screen-time-data
+  what: Frequency of the 2-3 hours group
+  compute: "sum(1 for x in [2, 4, 1, 3, 5, 2, 6, 3, 2, 1, 4, 3, 7, 2, 3, 1, 4, 2, 3, 5, 2, 3, 8, 1, 3, 4, 2, 3, 6, 2] if 2 <= x <= 3)"
+  expect: "16"
+  fmt: "d"
+  contains: ["| 0-1 hours | 4 |", "| 2-3 hours | 16 |", "| 4-5 hours | 6 |", "| 6+ hours | 4 |"]
+  forbid: ["| 2-3 hours | 17 |", "| 6+ hours | 3 |", "17/30"]
+- page: resources/summative-criterion-c-screen-time-data
+  what: Frequency of the 6+ hours group
+  compute: "sum(1 for x in [2, 4, 1, 3, 5, 2, 6, 3, 2, 1, 4, 3, 7, 2, 3, 1, 4, 2, 3, 5, 2, 3, 8, 1, 3, 4, 2, 3, 6, 2] if x >= 6)"
+  expect: "4"
+  fmt: "d"
+  contains: ["(4 out of 30)"]
+- page: resources/summative-criterion-c-screen-time-data
+  what: Students not reporting exactly 3 hours (Q7 model reason)
+  compute: "sum(1 for x in [2, 4, 1, 3, 5, 2, 6, 3, 2, 1, 4, 3, 7, 2, 3, 1, 4, 2, 3, 5, 2, 3, 8, 1, 3, 4, 2, 3, 6, 2] if x != 3)"
+  expect: "22"
+  fmt: "d"
+  contains: ["(22 out of 30)"]
+- page: resources/summative-criterion-c-screen-time-data
+  what: Criterion C rubric no longer assesses evaluation content (correlation/causation) and covers organisation
+  contains: ["organising information using a logical structure", "**Total: 25 marks**", "best fit"]
+  forbid: ["correlation and causation", "causation vs correlation", "Analyse and Evaluate", "Total: 22 marks"]
+
+# --- the-misleading-graph-statistics-investigation ---
+- page: resources/the-misleading-graph-statistics-investigation
+  what: Mean of the seven salaries
+  compute: "statistics.mean([35000, 38000, 41000, 43000, 44000, 48000, 620000])"
+  expect: "124,143"
+  fmt: ",.0f"
+  forbid: ["121,286", "\\\\(35,000"]
+- page: resources/the-misleading-graph-statistics-investigation
+  what: Sum of the seven salaries
+  compute: "sum([35000, 38000, 41000, 43000, 44000, 48000, 620000])"
+  expect: "869,000"
+  fmt: ",.0f"
+- page: resources/the-misleading-graph-statistics-investigation
+  what: Median salary
+  compute: "statistics.median([35000, 38000, 41000, 43000, 44000, 48000, 620000])"
+  expect: "43,000"
+  fmt: ",.0f"
+- page: resources/the-misleading-graph-statistics-investigation
+  what: Truncated-axis bar ratio (axis from 70; 2019 = 72, 2023 = 79)
+  compute: "(79 - 70) / (72 - 70)"
+  expect: "4.5"
+  fmt: ".1f"
+  contains: ["4.5 times taller"]
+  forbid: ["about 7 times taller"]
+- page: resources/the-misleading-graph-statistics-investigation
+  what: Actual increase 72% to 79%
+  compute: "(79 / 72 - 1) * 100"
+  expect: "9.7"
+  fmt: ".1f"
+  contains: ["only 9.7% higher"]
+- page: resources/the-misleading-graph-statistics-investigation
+  what: Part B Dataset 1 mean (marathon times)
+  compute: "statistics.mean([218, 224, 231, 235, 240, 244, 251, 268, 612])"
+  expect: "280.3"
+  fmt: ".1f"
+- page: resources/the-misleading-graph-statistics-investigation
+  what: Part B Dataset 3 mean and median (rainfall)
+  compute: "statistics.mean([12, 18, 14, 22, 15, 19, 16, 21, 14, 17, 15, 220])"
+  expect: "33.6"
+  fmt: ".1f"
+  contains: ["median 16.5 mm"]
+- page: resources/the-misleading-graph-statistics-investigation
+  what: Part D minister's claim (mean 58 to 65 is a 12% rise)
+  compute: "(65 / 58 - 1) * 100"
+  expect: "12"
+  fmt: ".0f"
+  contains: ["rose 12%"]
+- page: resources/the-misleading-graph-statistics-investigation
+  what: Assessment table uses maths Criterion C wording, not science "Processing and evaluating"
+  forbid: ["Processing and evaluating"]
+
+# --- the-power-of-doubling ---
+- page: resources/the-power-of-doubling
+  what: Payment on day 30 (2^29 cents)
+  compute: "2**29 / 100"
+  expect: "5,368,709.12"
+  fmt: ",.2f"
+- page: resources/the-power-of-doubling
+  what: Running total after 30 days ((2^30 - 1) cents)
+  compute: "(2**30 - 1) / 100"
+  expect: "10,737,418.23"
+  fmt: ",.2f"
+- page: resources/the-power-of-doubling
+  what: Running total after 20 days ((2^20 - 1) cents)
+  compute: "(2**20 - 1) / 100"
+  expect: "10,485.75"
+  fmt: ",.2f"
+- page: resources/the-power-of-doubling
+  what: Hook and body both distinguish the day's payment from the running total
+  contains: ["On day 30 alone the penny pays over $5 million, and the running total passes $10 million", "Paid that day", "Total so far"]
+  forbid: ["The penny option is worth over $5 million by day 30", "on day 20, it was only worth $5,000", "\\\\(0.01"]
+- page: resources/the-power-of-doubling
+  what: Grains on square 64 of the chessboard
+  compute: "2**63"
+  expect: "9,223,372,036,854,775,808"
+  fmt: ","
+
+# --- the-staircase-problem-algebra-investigation ---
+- page: resources/the-staircase-problem-algebra-investigation
+  what: Blocks in a 100-step staircase, n(n+1)/2
+  compute: "100 * 101 // 2"
+  expect: "5050"
+  fmt: "d"
+- page: resources/the-staircase-problem-algebra-investigation
+  what: 50th triangular number
+  compute: "sum(range(1, 51))"
+  expect: "1275"
+  fmt: "d"
+- page: resources/the-staircase-problem-algebra-investigation
+  what: Square pyramid of 5 layers (1² + ... + 5²) matches n(n+1)(2n+1)/6, not n²
+  compute: "sum(k * k for k in range(1, 6)) if sum(k * k for k in range(1, 6)) == 5 * 6 * 11 // 6 else -1"
+  expect: "55"
+  fmt: "d"
+  contains: ["n(n+1)(2n+1)/6", "totals 1, 5, 14, 30, 55"]
+  forbid: ["[Answer: n²", "Answer: n² — this leads"]
+- page: resources/the-staircase-problem-algebra-investigation
+  what: Part C3 sequence 3, 7, 13, 21 has nth term n² + n + 1; 20th term
+  compute: "20**2 + 20 + 1"
+  expect: "421"
+  fmt: "d"
+  contains: ["n² + n + 1"]
+- page: resources/the-staircase-problem-algebra-investigation
+  what: Checkpoint table has first and second difference columns, no damaged "|. |" cell
+  contains: ["| n | Total blocks | First difference | Second difference |"]
+  forbid: ["| 1 | 1 |. |", "| n | Total blocks | Second differences |"]
+- page: resources/the-staircase-problem-algebra-investigation
+  what: Part D is aligned to Criterion B; only one in-page teacher layer
+  contains: ["| Part D | Criterion B |"]
+  forbid: ["| Part D | Criterion C |", "### Launch (Minutes 0–3)", "Steps 1, 2, 3. nothing else"]
+
+# --- the-mathematics-of-gerrymandering ---
+- page: resources/the-mathematics-of-gerrymandering
+  what: Polsby-Popper score of a square is pi/4
+  compute: "4 * math.pi * 100 / 40**2"
+  expect: "0.785"
+  fmt: ".3f"
+  contains: ["π/4 ≈ 0.785"]
+  forbid: ["PP = 0.5:** Roughly square"]
+- page: resources/the-mathematics-of-gerrymandering
+  what: Polsby-Popper of the 2 x 50 rectangle
+  compute: "4 * math.pi * 100 / 104**2"
+  expect: "0.116"
+  fmt: ".3f"
+- page: resources/the-mathematics-of-gerrymandering
+  what: Polsby-Popper of a 1 x 4 rectangle (the PP ≈ 0.5 reference shape)
+  compute: "4 * math.pi * 4 / 10**2"
+  expect: "0.5"
+  fmt: ".1f"
+  contains: ["**PP ≈ 0.5:** A rectangle about four times as long as it is wide"]
+- page: resources/the-mathematics-of-gerrymandering
+  what: Quick-check PP for area 50, perimeter 40
+  compute: "4 * math.pi * 50 / 40**2"
+  expect: "0.39"
+  fmt: ".2f"
+- page: resources/the-mathematics-of-gerrymandering
+  what: Grid has 15 Blue voters (60%)
+  compute: "'B B R B B B R R B B R B B R B B R B B R R R B R B'.split().count('B')"
+  expect: "15"
+  fmt: "d"
+  contains: ["15 total = 60%"]
+- page: resources/the-mathematics-of-gerrymandering
+  what: Efficiency gap for the gerrymandered grid map (Red wins 3) is 8 of 25 votes
+  compute: "8 / 25"
+  expect: "32%"
+  fmt: ".0%"
+  contains: ["gap = 2 ÷ 25 = 8%", "gap = 10 ÷ 25 = 40%", "gap = 8 ÷ 25 = 32%"]
+- page: resources/the-mathematics-of-gerrymandering
+  what: Retagged to Grade 9 only (Grade 10 is outside the site's remit)
+  forbid: ["  - \"Grade 10\"", "MYP Year 5"]
+
+# --- the-pizza-problem ---
+- page: resources/the-pizza-problem
+  what: Area of a 12-inch pizza
+  compute: "math.pi * 6**2"
+  expect: "113.1"
+  fmt: ".1f"
+- page: resources/the-pizza-problem
+  what: Area of a 16-inch pizza
+  compute: "math.pi * 8**2"
+  expect: "201.1"
+  fmt: ".1f"
+- page: resources/the-pizza-problem
+  what: Price per square inch, 12-inch at $12
+  compute: "12 / (math.pi * 6**2)"
+  expect: "0.106"
+  fmt: ".3f"
+- page: resources/the-pizza-problem
+  what: Price per square inch, 16-inch at $16
+  compute: "16 / (math.pi * 8**2)"
+  expect: "0.080"
+  fmt: ".3f"
+- page: resources/the-pizza-problem
+  what: 16-inch has 78% more food
+  compute: "((8 / 6)**2 - 1) * 100"
+  expect: "78"
+  fmt: ".0f"
+  contains: ["**78% more food**", "**33% more**"]
+- page: resources/the-pizza-problem
+  what: Quick-check area of a 14-inch pizza
+  compute: "math.pi * 7**2"
+  expect: "154"
+  fmt: ".0f"
+- page: resources/the-pizza-problem
+  what: Pi-measurement template items removed; currency no longer garbled into maths
+  forbid: ["Why did every group get a slightly different value for pi?", "Pi is exactly 3.14", "\\\\(12 (that is", "\\\\)0.106"]
+
+# --- the-bridges-of-konigsberg ---
+- page: resources/the-bridges-of-konigsberg
+  what: Königsberg degrees (5, 3, 3, 3) sum to twice the 7 bridges and give 4 odd vertices
+  compute: "sum(1 for d in [3, 3, 5, 3] if d % 2) if sum([3, 3, 5, 3]) == 2 * 7 else -1"
+  expect: "4"
+  fmt: "d"
+  contains: ["Four odd-degree vertices"]
+- page: resources/the-bridges-of-konigsberg
+  what: Part A1 graph (A-B, A-B, B-C, A-C) has two odd vertices
+  compute: "sum(1 for v in 'ABC' if ''.join(['AB', 'AB', 'BC', 'AC']).count(v) % 2)"
+  expect: "2"
+  fmt: "d"
+  contains: ["degrees A 3, B 3, C 2"]
+
+# --- the-fair-share-debate / the-chocolate-bar-problem ---
+- page: resources/the-fair-share-debate
+  what: 3/5 = 9/15 and 2/3 = 10/15, so 2/3 is bigger
+  compute: "str(Fraction(2, 3) * 15) + '/15 > ' + str(Fraction(3, 5) * 15) + '/15'"
+  expect: "10/15 > 9/15"
+  fmt: "s"
+  contains: ["so 2/3 > 3/5"]
+- page: resources/the-chocolate-bar-problem
+  what: Method 2 (half each, then share the last half) gives 2/3
+  compute: "str(Fraction(1, 2) + Fraction(1, 6))"
+  expect: "2/3"
+  fmt: "s"
+  contains: ["1/2 + 1/6 = 2/3"]
+
+# --- the-fairness-problem-fractions-inquiry ---
+- page: resources/the-fairness-problem-fractions-inquiry
+  what: Part D Club A completion rate 7/9
+  compute: "7 / 9 * 100"
+  expect: "77.8"
+  fmt: ".1f"
+- page: resources/the-fairness-problem-fractions-inquiry
+  what: Part D Club B completion rate 11/15
+  compute: "11 / 15 * 100"
+  expect: "73.3"
+  fmt: ".1f"
+  contains: ["Club A had the better rate", "35/45 against 33/45"]
+- page: resources/the-fairness-problem-fractions-inquiry
+  what: Part B Q2 (4 pies for 7 vs 2 pies for 3) Group B gets more
+  compute: "4 / 7"
+  expect: "0.57"
+  fmt: ".2f"
+  contains: ["so Group B gets more"]
+- page: resources/the-fairness-problem-fractions-inquiry
+  what: Comparing 2/3 and 3/4 via twelfths
+  compute: "str(Fraction(2, 3) * 12) + '/12 vs ' + str(Fraction(3, 4) * 12) + '/12'"
+  expect: "8/12 vs 9/12"
+  fmt: "s"
+
+# --- the-growing-squares / the-handshake-problem / the-impossible-triangle ---
+- page: resources/the-growing-squares
+  what: L-shaped border added to make the 3 x 3 square has 2n - 1 = 5 tiles
+  compute: "3**2 - 2**2"
+  expect: "5"
+  fmt: "d"
+  contains: ["there are 5 (two along the top, two down the right, one in the corner)"]
+  forbid: ["there are 3 (one on top, one on the right, one in the corner)"]
+- page: resources/the-handshake-problem
+  what: Handshakes for 30 people, n(n-1)/2
+  compute: "math.comb(30, 2)"
+  expect: "435"
+  fmt: "d"
+- page: resources/the-handshake-problem
+  what: Handshakes for 6 people (table row), n(n-1)/2
+  compute: "6 * 5 // 2"
+  expect: "15"
+  fmt: "d"
+  contains: ["| 6 | 15 |"]
+- page: resources/the-impossible-triangle
+  what: Third side with sides 5 and 8 lies strictly between 3 and 13
+  compute: "str(8 - 5) + 'cm and ' + str(8 + 5) + 'cm'"
+  expect: "3cm and 13cm"
+  fmt: "s"
+  forbid: ["3.01cm to 12.99cm"]
+- page: resources/the-impossible-triangle
+  what: Quick-check whole-number third sides for 7 and 12
+  compute: "str(min(c for c in range(1, 40) if 7 + 12 > c and 7 + c > 12)) + ' cm to ' + str(max(c for c in range(1, 40) if 7 + 12 > c and 7 + c > 12))"
+  expect: "6 cm to 18"
+  fmt: "s"
+
+# --- the-million-dollar-question-number-sense ---
+- page: resources/the-million-dollar-question-number-sense
+  what: A million seconds in days
+  compute: "1e6 / 86400"
+  expect: "11.6"
+  fmt: ".1f"
+  forbid: ["~11.5 days"]
+- page: resources/the-million-dollar-question-number-sense
+  what: A billion seconds in years
+  compute: "1e9 / (86400 * 365.25)"
+  expect: "31.7"
+  fmt: ".1f"
+- page: resources/the-million-dollar-question-number-sense
+  what: A trillion seconds in years
+  compute: "round(1e12 / (86400 * 365.25), -2)"
+  expect: "31,700"
+  fmt: ",.0f"
+- page: resources/the-million-dollar-question-number-sense
+  what: Part C ratio of $2.3 billion to $4.5 million
+  compute: "2.3e9 / 4.5e6"
+  expect: "511"
+  fmt: ".0f"
+- page: resources/the-million-dollar-question-number-sense
+  what: Part A2 share of $4 x 10^11 among 8 x 10^9 people
+  compute: "4e11 / 8e9"
+  expect: "50"
+  fmt: ".0f"
+  contains: ["= \\$50 each"]
+- page: resources/the-million-dollar-question-number-sense
+  what: Currency no longer garbled into maths delimiters
+  forbid: ["spends \\\\(1 every second", "costs \\\\(4.5 million"]
+
+# --- the-number-line-walk / the-monty-hall-problem ---
+- page: resources/the-number-line-walk
+  what: Subtracting a negative worked example
+  compute: "2 - (-3)"
+  expect: "+5"
+  fmt: "+d"
+  contains: ["+2 - (-3) = +5"]
+  contains: ["4 - 6 = -2"]
+- page: resources/the-monty-hall-problem
+  what: Standard game P(win | switch)
+  compute: "str(Fraction(2, 3))"
+  expect: "2/3"
+  fmt: "s"
+  contains: ["P(win | switch) = **2/3**", "P(win | stay) = **1/3**"]
+- page: resources/the-monty-hall-problem
+  what: 4 doors, host opens 1 goat door, P(win | switch)
+  compute: "str(Fraction(3, 4) * Fraction(1, 2))"
+  expect: "3/8"
+  fmt: "s"
+  contains: ["3/4 × 1/2 = 3/8"]
+- page: resources/the-monty-hall-problem
+  what: Random-host variation gives 1/2, and the misattributed professor quote is reframed
+  contains: ["switching gives you 50/50, not 2/3"]
+  forbid: ["was published by a professor of mathematics in 1990"]
+
+# --- the-number-that-broke-mathematics ---
+- page: resources/the-number-that-broke-mathematics
+  what: 1.414 squared (lower 3 d.p. bound for root 2)
+  compute: "1.414**2"
+  expect: "1.999396"
+  fmt: ".6f"
+- page: resources/the-number-that-broke-mathematics
+  what: 1.415 squared (upper 3 d.p. bound for root 2)
+  compute: "1.415**2"
+  expect: "2.002225"
+  fmt: ".6f"
+- page: resources/the-number-that-broke-mathematics
+  what: 0.171717... as a fraction
+  compute: "str(Fraction(17, 99))"
+  expect: "17/99"
+  fmt: "s"
+- page: resources/the-number-that-broke-mathematics
+  what: Generic template quick-check text replaced
+  forbid: ["Students should reference the central question", "Describes observations about the number that broke mathematics"]
+
+# --- which-fractions-terminate ---
+- page: resources/which-fractions-terminate
+  what: Denominators 1-20 that terminate (only prime factors 2 and 5)
+  compute: "', '.join(str(d) for d in range(1, 21) if all(p in (2, 5) for p in [q for q in range(2, d + 1) if d % q == 0 and all(q % r for r in range(2, q))])).replace(', 20', ' and 20')"
+  expect: "1, 2, 4, 5, 8, 10, 16 and 20"
+  fmt: "s"
+  contains: ["only 1, 2, 4, 5, 8, 10, 16 and 20 always terminate"]
+- page: resources/which-fractions-terminate
+  what: 2.48 as a fraction in lowest terms
+  compute: "str(Fraction('2.48'))"
+  expect: "62/25"
+  fmt: "s"
+- page: resources/which-fractions-terminate
+  what: 0.090909... = 1/11
+  compute: "str(Fraction(9, 99))"
+  expect: "1/11"
+  fmt: "s"
+- page: resources/which-fractions-terminate
+  what: 142857 x 6 is a cyclic permutation
+  compute: "142857 * 6"
+  expect: "857142"
+  fmt: "d"
+- page: resources/which-fractions-terminate
+  what: Damaged em-dash text repaired
+  forbid: ["| 1 |. |", "prime factors**. because", "remainder of 0. it cycles", "Students should reference the central question"]
+
+# --- why-does-dividing-by-half-make-you-bigger ---
+- page: resources/why-does-dividing-by-half-make-you-bigger
+  what: 6 divided by two thirds
+  compute: "Fraction(6) / Fraction(2, 3)"
+  expect: "9"
+  fmt: ""
+  contains: ["So 6 ÷ ⅔ = 9."]
+- page: resources/why-does-dividing-by-half-make-you-bigger
+  what: Part C 2½ ÷ ⅗
+  compute: "str(Fraction(5, 2) / Fraction(3, 5))"
+  expect: "25/6"
+  fmt: "s"
+- page: resources/why-does-dividing-by-half-make-you-bigger
+  what: Part A2 rope 5 m in pieces of 2/3 m
+  compute: "int(Fraction(5) / Fraction(2, 3))"
+  expect: "7"
+  fmt: "d"
+  contains: ["5 ÷ ⅔ = 7½, so 7 full pieces"]
+- page: resources/why-does-dividing-by-half-make-you-bigger
+  what: Template hook text removed
+  forbid: ["What makes why does dividing by a half make you bigger? worth investigating?"]
+
+# --- the-reaction-time-experiment / the-recipe-disaster / the-scaling-investigation ---
+- page: resources/the-reaction-time-experiment
+  what: Ruler-drop conversion table (5 to 30 cm) with t = sqrt(2d/g), g = 9.8
+  compute: "'| 30 | ' + str(round(1000 * math.sqrt(2 * 30 / 100 / 9.8))) + ' |'"
+  expect: "| 30 | 247 |"
+  fmt: "s"
+  contains: ["| 5 | 101 |", "| 10 | 143 |", "| 15 | 175 |", "| 20 | 202 |", "| 25 | 226 |", "| 30 | 247 |"]
+- page: resources/the-reaction-time-experiment
+  what: Quick-check reaction time for a 12 cm catch
+  compute: "1000 * math.sqrt(2 * 0.12 / 9.8)"
+  expect: "156"
+  fmt: ".0f"
+- page: resources/the-recipe-disaster
+  what: Milk for 10 people (3/4 cup x 5/2)
+  compute: "str(int(Fraction(3, 4) * Fraction(5, 2))) + {Fraction(7, 8): '⅞', Fraction(3, 4): '¾', Fraction(1, 2): '½'}[Fraction(3, 4) * Fraction(5, 2) % 1] + ' cups'"
+  expect: "1⅞ cups"
+  fmt: "s"
+- page: resources/the-recipe-disaster
+  what: Flour for 10 people (1 1/2 cups x 5/2)
+  compute: "str(int(Fraction(3, 2) * Fraction(5, 2))) + {Fraction(7, 8): '⅞', Fraction(3, 4): '¾', Fraction(1, 2): '½'}[Fraction(3, 2) * Fraction(5, 2) % 1] + ' cups'"
+  expect: "3¾ cups"
+  fmt: "s"
+- page: resources/the-recipe-disaster
+  what: People served by 2 cups of flour (whole people)
+  compute: "int(Fraction(2) / Fraction(3, 2) * 4)"
+  expect: "5"
+  fmt: "d"
+  contains: ["serves at most 5 people"]
+- page: resources/the-scaling-investigation
+  what: Paint for a 1:18 model of a car with 10 m² of paint, in cm²
+  compute: "10 / 18**2 * 10000"
+  expect: "309"
+  fmt: ".0f"
+
+# --- zero-point-nine-repeating-decimals-investigation ---
+- page: resources/zero-point-nine-repeating-decimals-investigation
+  what: Geometric series 9/10 / (1 - 1/10) = 1
+  compute: "Fraction(9, 10) / (1 - Fraction(1, 10))"
+  expect: "1"
+  fmt: ""
+- page: resources/zero-point-nine-repeating-decimals-investigation
+  what: 0.727272... = 8/11
+  compute: "'frac{' + str(Fraction(72, 99).numerator) + '}{' + str(Fraction(72, 99).denominator) + '}'"
+  expect: "frac{8}{11}"
+  fmt: "s"
+- page: resources/zero-point-nine-repeating-decimals-investigation
+  what: 0.58333... = 7/12
+  compute: "str(Fraction(525, 10) / 90)"
+  expect: "7/12"
+  fmt: "s"
+- page: resources/zero-point-nine-repeating-decimals-investigation
+  what: 0.272727... = 3/11
+  compute: "str(Fraction(27, 99))"
+  expect: "3/11"
+  fmt: "s"
+- page: resources/zero-point-nine-repeating-decimals-investigation
+  what: Single-dollar maths and em-dash damage removed
+  forbid: ["$0.444...$", "$0.666...$", "Most powerful. advanced", "they are the same real number expressed\" ", "Students C and D have correct conclusions via valid reasoning"]
+
+# --- the-taste-test-trap / the-weighing-puzzle / the-shadow-stick ---
+- page: resources/the-taste-test-trap
+  what: P(9 or more correct out of 10) by guessing
+  compute: "sum(math.comb(10, k) for k in range(9, 11)) / 2**10 * 100"
+  expect: "1.1"
+  fmt: ".1f"
+- page: resources/the-taste-test-trap
+  what: P(7 or more correct out of 10) by guessing (not "exactly 7")
+  compute: "sum(math.comb(10, k) for k in range(7, 11)) / 2**10 * 100"
+  expect: "17.2"
+  fmt: ".1f"
+  contains: ["**7 or more correct** has probability 17.2%"]
+  forbid: ["Getting **7 correct** has probability 17.2%"]
+- page: resources/the-taste-test-trap
+  what: P(15 or more correct out of 20) by guessing
+  compute: "sum(math.comb(20, k) for k in range(15, 21)) / 2**20 * 100"
+  expect: "2.1"
+  fmt: ".1f"
+- page: resources/the-weighing-puzzle
+  what: Puzzle 1 bag weight
+  compute: "str(4 * 20) + 'g'"
+  expect: "80g"
+  fmt: "s"
+- page: resources/the-weighing-puzzle
+  what: Hook no longer asks for an absolute weight that the equations cannot give
+  forbid: ["How heavy is the eraser?"]
+  contains: ["1 pencil case = 2 erasers"]
+- page: resources/the-shadow-stick
+  what: Eratosthenes' circumference (7.2 degrees, 800 km)
+  compute: "str(round(360 / 7.2 * 800) // 1000) + '{,}' + str(round(360 / 7.2 * 800) % 1000).zfill(3)"
+  expect: "40{,}000"
+  fmt: "s"
+
+# --- three-act tasks ---
+- page: resources/three-act-the-coin-jar
+  what: Jar volume, pi x 6^2 x 20
+  compute: "math.pi * 6**2 * 20"
+  expect: "2,262"
+  forbid: ["2,261 cm³"]
+  fmt: ",.0f"
+- page: resources/three-act-the-coin-jar
+  what: Estimated coins (60% packing, 1.2 cm^3 per coin)
+  compute: "math.pi * 6**2 * 20 * 0.6 / 1.2"
+  expect: "1,131"
+  fmt: ",.0f"
+- page: resources/three-act-the-leaning-tower
+  what: Complete layers from 100 cups (triangular numbers)
+  compute: "max(n for n in range(1, 50) if n * (n + 1) // 2 <= 100)"
+  expect: "13"
+  fmt: "d"
+  contains: ["100 cups build 13 complete layers with 9 cups left over"]
+- page: resources/three-act-the-basketball-court
+  what: Total run distance over the three segments
+  compute: "math.hypot(14, 9) + math.hypot(4, 4) + math.hypot(10, 0.5)"
+  expect: "32.3"
+  fmt: ".1f"
+- page: resources/three-act-the-basketball-court
+  what: Extra distance compared with the 28 m court
+  compute: "(32.3 / 28 - 1) * 100"
+  expect: "15"
+  fmt: ".0f"
+  contains: ["about 15% further"]
+- page: resources/three-act-the-folding-paper
+  what: Thickness after 42 folds of 0.1 mm paper, km
+  compute: "1e-4 * 2**42 / 1000"
+  expect: "439,805"
+  fmt: ",.0f"
+- page: resources/three-act-the-folding-paper
+  what: Thickness after 30 folds is about 107 km (not a quarter of the way to the Moon)
+  compute: "1e-4 * 2**30 / 1000"
+  expect: "107"
+  fmt: ".0f"
+  forbid: ["¼ of the way to the Moon"]
+- page: resources/three-act-the-shrinking-photo
+  what: Option C black bars each side
+  compute: "(1920 - 2400 * 0.6) / 2"
+  expect: "240"
+  fmt: ".0f"
+- page: resources/three-act-the-shrinking-photo
+  what: Option B cropped proportion
+  compute: "(1800 * 0.8 - 1080) / (1800 * 0.8)"
+  expect: "25%"
+  fmt: ".0%"
+- page: resources/three-act-the-water-tank
+  what: Fill time from volume and flow rate
+  compute: "(60 * 40 * 80) / (60 * 40 * 2 / 10)"
+  expect: "400"
+  fmt: ".0f"
+- page: resources/three-act-the-penny-pyramid
+  what: Day 30 value, 2^29 cents
+  compute: "2**29 / 100"
+  expect: "5,368,709.12"
+  fmt: ",.2f"
+- page: resources/three-act-the-penny-pyramid
+  what: First day above $1,000,000 is day 28
+  compute: "'Day ' + str(min(n for n in range(1, 31) if 2**(n - 1) / 100 > 1e6))"
+  expect: "Day 28"
+  fmt: "s"
+- page: resources/three-act-the-ticket-price
+  what: Revenue-maximising price
+  compute: "200 / (2 * 10)"
+  expect: "10"
+  fmt: ".0f"
+  contains: ["**\\$1,000**"]
+- page: resources/three-act-the-ticket-price
+  what: Profit-maximising price with $3 cost per attendee, profit (p - 3)(200 - 10p)
+  compute: "(200 + 10 * 3) / (2 * 10)"
+  expect: "11.50"
+  fmt: ".2f"
+  contains: ["profit of 8.50 × 85 = \\$722.50"]
+  forbid: ["10(200 − 10p) × (p − 3)"]

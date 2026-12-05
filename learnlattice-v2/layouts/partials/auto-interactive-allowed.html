@@ -1,0 +1,22 @@
+{{- /*
+  auto-interactive-allowed.html
+  Returns true when a resource page may show the topic-matched automatic widget
+  (the "Automatic visuals" block in resources/single.html) and the interactive-map
+  links (sidebar "Visual Explainer" card and the "Stuck? Try the interactive" button).
+
+  Off when any of these holds, so a widget can never creep back onto an assessment:
+    - front matter `interactive: false`          (the generic per-page switch)
+    - the slug is listed in hugo.toml params.no_auto_interactive
+    - resource_types contains "Summative Task"   (rule for summatives)
+    - tags contain "Assessment"                  (summatives and criterion-*-assessment-* packs)
+    - the page is a shell (`shell: true`)
+  Usage: {{ if partial "auto-interactive-allowed.html" . }} ... {{ end }}
+  See tools/README-checks.md.
+*/ -}}
+{{- $ok := true -}}
+{{- if eq .Params.interactive false }}{{ $ok = false }}{{ end -}}
+{{- if .Params.shell }}{{ $ok = false }}{{ end -}}
+{{- with .File }}{{ if in (site.Params.no_auto_interactive | default slice) .ContentBaseName }}{{ $ok = false }}{{ end }}{{ end -}}
+{{- if in (.Params.resource_types | default slice) "Summative Task" }}{{ $ok = false }}{{ end -}}
+{{- if in (.Params.tags | default slice) "Assessment" }}{{ $ok = false }}{{ end -}}
+{{- return $ok -}}

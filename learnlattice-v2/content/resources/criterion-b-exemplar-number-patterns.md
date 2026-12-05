@@ -21,13 +21,17 @@ tags:
 - Annotated Student Work
 key_concept: Logic
 global_context: Scientific and Technical Innovation
+key-concepts:
+  - "Logic"
+global-contexts:
+  - "Scientific and Technical Innovation"
 statement_of_inquiry: Logical reasoning allows us to move from observing specific cases to justifying general rules — and the quality of that justification defines mathematical achievement.
 formula: T_n = 3n + 1
 difficulty: meeting
 download_url: ''
 download_label: Assessment Exemplar PDF
-hook: What makes what does level 7 look like? number patterns worth investigating?
-warmup: 'Show students a simple example related to what does level 7 look like? number patterns. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
+hook: 'A pattern starts 4, 7, 10, 13, 16, … What separates checking a rule from proving it?'
+warmup: 'Write 4, 7, 10, 13, 16 on the board. Ask: What do you notice? What would the 10th term be? Give 2 minutes for pair discussion.'
 timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
   approaches and findings.'
 self_check:
@@ -68,14 +72,14 @@ misconceptions:
   truth: Mathematics values different approaches. The reasoning matters more than the method.
 listen_for:
 - level: 3-4
-  phrase: Describes observations about what does level 7 look like? number patterns without explanation
+  phrase: 'Says the rule works because it was checked on the given terms'
 - level: 5-6
   phrase: Explains patterns using evidence from the investigation
 - level: 7-8
   phrase: Evaluates the method, identifies limitations, and connects to broader concepts
 quick_check:
-- q: What is the key question this investigation explores?
-  a: Students should reference the central question of What Does Level 7 Look Like? Number Patterns
+- q: 'What is the difference between verifying a rule and justifying it?'
+  a: 'Verifying tests the rule on some cases; justifying explains why it must work for every case, for example by showing T(n+1) − T(n) = 3 for all n'
   type: recall
 - q: What evidence supports your conclusion?
   a: Students should cite specific data or observations from their investigation
@@ -88,7 +92,7 @@ exit_ticket:
 - What question do you still have about this topic?
 - Rate your confidence from 1-5 on the key concept.
 journal_prompts:
-- Explain what does level 7 look like? number patterns to someone who hasn't studied it. What would you say?
+- 'Explain to a friend why checking the first five terms of 4, 7, 10, 13, 16 does not prove the rule 3n + 1.'
 - What was the hardest part of today's investigation? How did you work through it?
 - How does this topic connect to something you already knew?
 - If you could investigate one more question about this topic, what would it be?
@@ -118,17 +122,17 @@ seo_description: "Three real student responses to the same Criterion B investiga
 
 ## Assessment Criteria
 
-This task assesses **Criterion B: Investigating Patterns**.
+This task assesses **Criterion B: Investigating Patterns**. The strands below use the MYP Year 3 wording, which suits Grades 7 and 8.
 
 | Strand | Descriptor |
 |--------|-----------|
-| B.i | Select and apply mathematical problem-solving techniques to discover complex patterns |
-| B.ii | Describe patterns as general rules consistent with findings |
-| B.iii | Prove, or verify and justify, general rules |
+| B.i | Apply mathematical problem-solving techniques to discover complex patterns |
+| B.ii | Describe patterns as relationships and/or general rules consistent with findings |
+| B.iii | Verify and justify relationships and/or general rules |
 
 ---
 
-## Student Response A. Achievement Level 3-4
+## Student Response A: Achievement Level 3-4
 
 ### What the student wrote:
 
@@ -157,7 +161,7 @@ The justification in (iv) is the critical weakness: "I checked it and it works" 
 
 ---
 
-## Student Response B. Achievement Level 5-6
+## Student Response B: Achievement Level 5-6
 
 ### What the student wrote:
 
@@ -190,7 +194,7 @@ The justification in (iv) is **stronger but still incomplete**. The student expl
 
 ---
 
-## Student Response C. Achievement Level 7-8
+## Student Response C: Achievement Level 7-8
 
 ### What the student wrote:
 

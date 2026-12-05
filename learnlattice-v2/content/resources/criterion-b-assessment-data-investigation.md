@@ -23,6 +23,10 @@ tags:
 - Annotated Responses
 key_concept: Relationships
 global_context: Identities and Relationships
+key-concepts:
+  - "Relationships"
+global-contexts:
+  - "Identities and Relationships"
 statement_of_inquiry: Statistical investigation of real data reveals relationships that are invisible to casual observation — and the strength of our conclusions depends on the rigour of our analysis.
 formula: mean, median, range, IQR
 btc_practices:
@@ -37,7 +41,7 @@ teacher_moves:
 - title: Peer review protocol
   body: 'Before submission, have students swap investigations and check: Is the question clear? Does the display match the question? Is the conclusion supported by the data? This builds assessment literacy.'
 hook: A real Criterion B data investigation with student exemplars at every level.
-warmup: 'Show students a simple example related to criterion b assessment: data investigation. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
+warmup: 'Show a small table of sleep and screen time for five students. Ask: What question could you investigate with data like this? What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
 timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
   approaches and findings.'
 self_check:
@@ -78,14 +82,14 @@ misconceptions:
   truth: Mathematics values different approaches. The reasoning matters more than the method.
 listen_for:
 - level: 3-4
-  phrase: 'Describes observations about criterion b assessment: data investigation without explanation'
+  phrase: 'Calculates a single average without comparing groups or exploring a relationship'
 - level: 5-6
   phrase: Explains patterns using evidence from the investigation
 - level: 7-8
   phrase: Evaluates the method, identifies limitations, and connects to broader concepts
 quick_check:
-- q: What is the key question this investigation explores?
-  a: 'Students should reference the central question of Criterion B Assessment: Data Investigation'
+- q: 'What makes a statistical question investigative rather than a single calculation?'
+  a: 'It compares groups or explores a relationship between variables, for example: Do students who sleep more spend less time on screens?'
   type: recall
 - q: What evidence supports your conclusion?
   a: Students should cite specific data or observations from their investigation
@@ -98,7 +102,7 @@ exit_ticket:
 - What question do you still have about this topic?
 - Rate your confidence from 1-5 on the key concept.
 journal_prompts:
-- 'Explain criterion b assessment: data investigation to someone who hasn''t studied it. What would you say?'
+- 'Explain why a relationship between sleep and screen time does not prove that one causes the other.'
 - What was the hardest part of today's investigation? How did you work through it?
 - How does this topic connect to something you already knew?
 - If you could investigate one more question about this topic, what would it be?
