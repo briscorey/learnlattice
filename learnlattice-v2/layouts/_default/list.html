@@ -97,6 +97,7 @@
     </div>
   </div>
 </div>
+<div class="subj-labs-wrap">{{ partial "labs-strip.html" (dict "title" "Virtual science labs" "lead" "Run the experiment, see the particles and graph your own results. Free, no login, works on Chromebooks.") }}</div>
 <section class="subj-grid-section">
   <div class="subj-grid">
     {{ range $scienceBranches }}
@@ -176,6 +177,8 @@
 {{ $matchedSlug := index $topicInteractiveMap .Title }}
 {{ $matchedTitle := index $topicInteractiveTitle .Title }}
 {{ if $matchedSlug }}
+{{ $labKey := index (dict "Biology" "biology" "Ecology" "biology" "Chemistry" "chemistry" "Physics" "physics" "Earth Science" "earth" "Space Science" "earth") .Title }}
+{{ with $labKey }}<div class="subj-labs-wrap">{{ partial "labs-strip.html" (dict "subject" . "title" (printf "%s virtual labs" $.Title) ) }}</div>{{ end }}
 <section class="subj-interactive-banner">
   <a href="/students/help/#{{ $matchedSlug }}" class="sib-link">
     <span class="sib-icon"></span>
