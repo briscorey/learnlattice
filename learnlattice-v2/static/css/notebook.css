@@ -208,3 +208,31 @@ html.dark, html.dark body, .dark body { background-color: var(--paper) !importan
 .newsletter-input { border: 1.5px solid var(--ink-pen) !important; border-radius: 3px !important; }
 html.dark nav, .dark nav { background: color-mix(in srgb, var(--paper) 94%, transparent) !important; border-bottom-color: var(--ink-pen) !important; }
 html.dark footer, .dark footer { background: var(--paper-deep) !important; border-top-color: var(--ink-pen) !important; }
+
+/* Homepage virtual labs strip */
+.nb-btn-labs{border-color:#C0186A!important;color:#C0186A!important;font-weight:700}
+.nb-labs{--chem:#C0186A;--bio:#2E7A4C;--phy:#1F6FB2;--earth:#A0550C;position:relative;margin:36px 0 8px;padding:30px 28px 28px;border-radius:28px;overflow:hidden;
+  background:radial-gradient(circle at 8% 10%,rgba(192,24,106,.16),transparent 40%),radial-gradient(circle at 95% 0%,rgba(31,111,178,.2),transparent 45%),radial-gradient(circle at 60% 110%,rgba(46,122,76,.18),transparent 45%),linear-gradient(135deg,#FFF8EE,#F1F7FD);
+  border:1px solid rgba(31,111,178,.14)}
+html.dark .nb-labs{--chem:#F39AC4;--bio:#8FD1A8;--phy:#8CBDEB;--earth:#EDB06A;background:linear-gradient(135deg,#141c26,#1a2433);border-color:#334155}
+.nb-labs-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px}
+.nb-labs-k{display:inline-block;margin:0 0 10px;font:700 12px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:7px 12px;border-radius:999px;background:linear-gradient(90deg,var(--chem),#7B3FBF,var(--phy))}
+.nb-labs h2{font-family:'Fraunces',serif;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;margin:0}
+.nb-labs-n{display:inline-block;padding:0 12px;border-radius:14px;color:#fff;background:var(--chem);transform:rotate(-3deg)}
+html.dark .nb-labs-n{color:#141c26}
+.nb-labs-lead{margin:8px 0 0;max-width:560px;color:var(--ink-muted);font-size:16px;line-height:1.55}
+.nb-labs-all{font-weight:700;color:var(--phy);text-decoration:none;padding:12px 20px;border-radius:999px;border:2px solid var(--phy);background:rgba(255,255,255,.7);white-space:nowrap}
+html.dark .nb-labs-all{background:transparent}
+.nb-labs-all:hover{background:var(--phy);color:#fff}
+.nb-labs-row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.nb-lab{--c:var(--phy);display:flex;flex-direction:column;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);background:#fff;border:1px solid rgba(0,0,0,.06);border-top:5px solid var(--c);box-shadow:0 6px 18px rgba(31,42,46,.08);transition:transform .2s,box-shadow .2s}
+html.dark .nb-lab{background:#1e293b;border-color:#334155;border-top-color:var(--c)}
+.nb-lab:nth-child(odd){transform:rotate(-1deg)}.nb-lab:nth-child(even){transform:rotate(1deg)}
+.nb-lab:hover{transform:translateY(-5px) rotate(0);box-shadow:0 16px 32px rgba(31,42,46,.16)}
+.nb-lab-chem{--c:var(--chem)}.nb-lab-bio{--c:var(--bio)}.nb-lab-earth{--c:var(--earth)}
+.nb-lab img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.nb-lab-t{padding:10px 12px 12px;font:600 15px/1.2 'Fraunces',serif}
+.nb-lab-t small{display:block;margin-bottom:3px;font:700 10px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+@media (max-width:1000px){.nb-labs-row{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.nb-labs{padding:22px 16px;margin-left:-4px;margin-right:-4px}.nb-labs-row{grid-template-columns:repeat(2,1fr);gap:10px}.nb-lab:nth-child(n+5){display:none}}
+@media (prefers-reduced-motion:reduce){.nb-lab{transition:none}}

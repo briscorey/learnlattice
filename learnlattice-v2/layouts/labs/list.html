@@ -1,19 +1,173 @@
-{{ define "head" }}<link rel="stylesheet" href="/css/labs.css?v=20261204a">{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="/css/labs-hub.css?v=20261205a">{{ end }}
 {{ define "main" }}
-<section class="labs-hero">
-  <h1>{{ .Title }}</h1>
-  <p>{{ .Description }}</p>
+{{ $labs := .Pages.ByWeight }}
+{{ $subjects := slice
+  (dict "key" "chemistry" "name" "Chemistry" "icon" "⚗️")
+  (dict "key" "biology" "name" "Biology" "icon" "🧬")
+  (dict "key" "physics" "name" "Physics" "icon" "⚡")
+  (dict "key" "earth" "name" "Earth & space" "icon" "🌙")
+}}
+{{ $counts := dict }}
+{{ range $subjects }}{{ $k := .key }}{{ $n := 0 }}{{ range $labs }}{{ if hasPrefix (lower (.Params.topic | default "")) $k }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ $counts = merge $counts (dict $k $n) }}{{ end }}
+{{ $featured := slice "reaction-rates" "osmosis" "pendulum" "electrolysis" "microscope" "moon-phases" }}
+
+<div class="lh">
+
+<section class="lh-hero" aria-labelledby="lh-h">
+  <div class="lh-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="lh-hero-copy">
+    <p class="lh-kicker">Free · no login · works on school Chromebooks</p>
+    <h1 id="lh-h">Virtual Science Labs <span class="lh-h-sub">for Grades 6 to 9</span></h1>
+    <p class="lh-lead">Run the experiment, record <em>your own</em> results and see the particles that explain them. Every lab has a real bench, a particle view, a results table and a live graph.</p>
+    <div class="lh-stats">
+      <div class="lh-stat s1"><b>{{ len $labs }}</b><span>virtual labs</span></div>
+      <div class="lh-stat s2"><b>4</b><span>sciences</span></div>
+      <div class="lh-stat s3"><b>6–9</b><span>grades</span></div>
+      <div class="lh-stat s4"><b>0</b><span>logins or adverts</span></div>
+    </div>
+    <div class="lh-actions">
+      <a class="lh-btn lh-btn-go" href="#lh-grid">Find a lab</a>
+      <a class="lh-btn" href="/labs/{{ index $featured 0 }}/">Try Reaction Rates ▶</a>
+    </div>
+  </div>
+  <div class="lh-hero-art" aria-hidden="true">
+    {{ range $i, $s := first 3 (after 1 $featured) }}
+    <img class="lh-float f{{ $i }}" src="/img/labs/{{ $s }}.webp" alt="" width="360" height="225">
+    {{ end }}
+  </div>
 </section>
-<main class="labs-main">
-  <div class="labs-grid">
-    {{ range .Pages.ByWeight }}
-    <a class="labs-card" href="{{ .RelPermalink }}">
-      <span class="labs-tag">{{ with .Params.grades }}{{ delimit . ", " }}{{ end }} · {{ .Params.topic }}</span>
-      <h2>{{ .Title }}</h2>
-      <p>{{ .Description }}</p>
+
+<ol class="lh-how" aria-label="How every lab works">
+  <li class="h1"><span class="lh-how-i">🤔</span><b>Predict</b><span>Write what you think will happen, and why.</span></li>
+  <li class="h2"><span class="lh-how-i">🧪</span><b>Run the bench</b><span>Change one variable. Press Start.</span></li>
+  <li class="h3"><span class="lh-how-i">🔍</span><b>See the particles</b><span>Zoom in to what is really going on.</span></li>
+  <li class="h4"><span class="lh-how-i">📈</span><b>Graph and explain</b><span>Your results plot live. Then explain them.</span></li>
+</ol>
+
+<section class="lh-browse" id="lh-grid" aria-labelledby="lh-browse-h">
+  <div class="lh-browse-head">
+    <h2 id="lh-browse-h">Choose a lab</h2>
+    <label class="lh-search"><span aria-hidden="true">🔎</span><input type="search" id="lh-q" placeholder="Search: osmosis, circuits, acids…" aria-label="Search the labs"></label>
+  </div>
+
+  <div class="lh-filters" role="group" aria-label="Filter by science">
+    <button type="button" class="lh-chip is-on" data-subject="all" aria-pressed="true">🌈 All <i>{{ len $labs }}</i></button>
+    {{ range $subjects }}
+    <button type="button" class="lh-chip c-{{ .key }}" data-subject="{{ .key }}" aria-pressed="false" id="{{ .key }}">{{ .icon }} {{ .name }} <i>{{ index $counts .key }}</i></button>
+    {{ end }}
+  </div>
+  <div class="lh-filters lh-grades" role="group" aria-label="Filter by grade">
+    <span class="lh-filter-label">Grade</span>
+    {{ range slice 6 7 8 9 }}<button type="button" class="lh-gchip" data-grade="Grade {{ . }}" aria-pressed="false">{{ . }}</button>{{ end }}
+  </div>
+
+  <p class="lh-count" aria-live="polite"><b id="lh-n">{{ len $labs }}</b> labs</p>
+
+  <div class="lh-grid">
+    {{ range $labs }}
+    {{ $topic := .Params.topic | default "" }}
+    {{ $subj := "physics" }}{{ range $subjects }}{{ if hasPrefix (lower $topic) .key }}{{ $subj = .key }}{{ end }}{{ end }}
+    {{ $slug := .File.ContentBaseName }}
+    {{ $parts := split $topic " · " }}
+    <a class="lh-card c-{{ $subj }}" href="{{ .RelPermalink }}" data-subject="{{ $subj }}" data-grades="{{ delimit (.Params.grades | default slice) "|" }}" data-text="{{ lower (printf "%s %s %s" .Title $topic .Description) }}">
+      <span class="lh-thumb">
+        <img src="/img/labs/{{ $slug }}.webp" alt="The {{ .Title }} virtual lab bench" width="720" height="450" loading="lazy" decoding="async">
+        <span class="lh-play" aria-hidden="true">▶</span>
+      </span>
+      <span class="lh-body">
+        <span class="lh-tags">
+          <span class="lh-subj">{{ index $parts 0 }}</span>
+          {{ range .Params.grades }}<span class="lh-grade">{{ replace . "Grade " "G" }}</span>{{ end }}
+        </span>
+        <h3>{{ .Title }}</h3>
+        {{ with .Params.question }}<p class="lh-q">{{ . }}</p>{{ else }}<p class="lh-q">{{ .Description | truncate 110 }}</p>{{ end }}
+        <span class="lh-foot">
+          {{ with .Params.criteria }}<span class="lh-crit">{{ range . }}<b class="cr-{{ lower . }}">{{ . }}</b>{{ end }}</span>{{ end }}
+          <span class="lh-open">Open lab →</span>
+        </span>
+      </span>
     </a>
     {{ end }}
   </div>
-  {{ .Content }}
-</main>
+  <p class="lh-empty" hidden>No lab matches that yet. <button type="button" id="lh-reset">Show all labs</button></p>
+</section>
+
+<section class="lh-teach" aria-labelledby="lh-teach-h">
+  <div class="lh-teach-card t1">
+    <h2 id="lh-teach-h">Built for real lessons</h2>
+    <ul>
+      <li>🎯 Each lab maps to MYP Criteria B and C, with a ready question and variables.</li>
+      <li>🔗 <b>Copy link</b> shares your exact settings, so a whole class starts from the same bench.</li>
+      <li>🖥️ <b>Full screen</b> for the board, and every lab runs on a Chromebook or tablet.</li>
+      <li>🔒 No accounts, no adverts and no student data collected.</li>
+    </ul>
+  </div>
+  <a class="lh-teach-card t2" href="/free-rubric-pack/">
+    <span class="lh-teach-k">Free for teachers</span>
+    <b>The MYP rubric pack</b>
+    <span>Student-friendly A–D rubrics to grade the lab write-ups. Free download.</span>
+    <span class="lh-open">Get the pack →</span>
+  </a>
+  <a class="lh-teach-card t3" href="/support/">
+    <span class="lh-teach-k">Keep the labs free</span>
+    <b>Support the labs ❤</b>
+    <span>{{ len $labs }} labs built so far. Help fund the next ones.</span>
+    <span class="lh-open">Find out how →</span>
+  </a>
+</section>
+
+{{ with .Content }}<div class="lh-content">{{ . }}</div>{{ end }}
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Virtual science labs for Grades 6 to 9",
+  "numberOfItems": {{ len $labs }},
+  "itemListElement": [
+    {{ range $i, $p := $labs }}{{ if $i }},{{ end }}
+    {"@type": "ListItem", "position": {{ add $i 1 }}, "url": {{ $p.Permalink | jsonify }}, "name": {{ $p.Title | jsonify }}}
+    {{ end }}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.lh-card'));
+  var chips=[].slice.call(document.querySelectorAll('.lh-chip'));
+  var gchips=[].slice.call(document.querySelectorAll('.lh-gchip'));
+  var q=document.getElementById('lh-q'), n=document.getElementById('lh-n'), empty=document.querySelector('.lh-empty');
+  var state={subject:'all',grade:'',text:''};
+  function apply(){
+    var shown=0;
+    cards.forEach(function(c){
+      var ok=(state.subject==='all'||c.dataset.subject===state.subject)
+        &&(!state.grade||c.dataset.grades.split('|').indexOf(state.grade)>-1)
+        &&(!state.text||c.dataset.text.indexOf(state.text)>-1);
+      c.hidden=!ok; if(ok) shown++;
+    });
+    n.textContent=shown; empty.hidden=shown>0;
+    chips.forEach(function(b){var on=b.dataset.subject===state.subject;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on);});
+    gchips.forEach(function(b){var on=b.dataset.grade===state.grade;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on);});
+  }
+  chips.forEach(function(b){b.addEventListener('click',function(){
+    state.subject=b.dataset.subject; apply();
+    try{history.replaceState(null,'',state.subject==='all'?location.pathname:'#'+state.subject);}catch(e){}
+  });});
+  gchips.forEach(function(b){b.addEventListener('click',function(){state.grade=state.grade===b.dataset.grade?'':b.dataset.grade;apply();});});
+  q.addEventListener('input',function(){state.text=q.value.trim().toLowerCase();apply();});
+  document.getElementById('lh-reset').addEventListener('click',function(){state={subject:'all',grade:'',text:''};q.value='';apply();});
+  function fromHash(){
+    var h=location.hash.slice(1);
+    if(['chemistry','biology','physics','earth'].indexOf(h)>-1){
+      state.subject=h; apply();
+      var g=document.getElementById('lh-grid'); if(g) g.scrollIntoView({block:'start'});
+    }
+  }
+  window.addEventListener('hashchange',fromHash); fromHash();
+})();
+</script>
 {{ end }}

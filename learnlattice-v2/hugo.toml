@@ -144,46 +144,31 @@ summaryLength = 30
       description = "{grade-9} resources · Statistics, chemistry, waves, space."
 
   [[params.nav_dropdowns]]
-    key = "games"
+    key = "labs"
     [[params.nav_dropdowns.items]]
-      title = "All Games"
-      url = "/games/"
-      description = "Browse all {games} interactive games."
-    [[params.nav_dropdowns.items]]
-      title = "Virtual Labs"
-      icon = "🧪"
+      title = "All virtual labs"
       url = "/labs/"
-      description = "Run chemistry experiments, record results and see the particles."
+      description = "{labs} free labs: a real bench, the particles, a results table and a live graph."
     [[params.nav_dropdowns.items]]
-      title = "Equation Quest"
-      icon = "⚡"
-      url = "/resources/equation-quest-game/"
-      description = "Five stages, from naming the parts of an equation to word problems."
+      title = "Chemistry labs"
+      url = "/labs/#chemistry"
+      description = "{labs-chemistry} labs · Reactions, acids, rates, separating mixtures."
     [[params.nav_dropdowns.items]]
-      title = "Probability Lab"
-      icon = "🎲"
-      url = "/resources/probability-lab-game/"
-      description = "Roll dice, run experiments, reason about chance."
+      title = "Biology labs"
+      url = "/labs/#biology"
+      description = "{labs-biology} labs · Cells, enzymes, plants, food tests."
     [[params.nav_dropdowns.items]]
-      title = "Ecosystem Architect"
-      icon = "🌿"
-      url = "/resources/ecosystem-architect-game/"
-      description = "Build food chains and predict what happens when species disappear."
+      title = "Physics labs"
+      url = "/labs/#physics"
+      description = "{labs-physics} labs · Forces, motion, density, circuits, light."
     [[params.nav_dropdowns.items]]
-      title = "Fraction Fighter"
-      icon = "🍕"
-      url = "/resources/fraction-fighter-game/"
-      description = "See, compare, calculate, and apply fractions."
+      title = "Earth & space labs"
+      url = "/labs/#earth"
+      description = "{labs-earth} lab · Moon phases and more on the way."
     [[params.nav_dropdowns.items]]
-      title = "Circuit Challenge"
-      icon = "🔌"
-      url = "/resources/circuit-challenge-game/"
-      description = "Identify, build, predict, and troubleshoot circuits."
-    [[params.nav_dropdowns.items]]
-      title = "Number Climber"
-      icon = "🧗"
-      url = "/resources/number-climber-game/"
-      description = "Platformer with MYP-level questions, enemies, and lives."
+      title = "Support the labs"
+      url = "/support/"
+      description = "Help keep every lab free, with no adverts and no logins."
 
   [[params.nav_dropdowns]]
     key = "students"
@@ -257,9 +242,9 @@ summaryLength = 30
     url = "/subjects/science/"
     weight = 2
   [[menu.main]]
-    name = "Games"
-    identifier = "games"
-    url = "/games/"
+    name = "Virtual Labs"
+    identifier = "labs"
+    url = "/labs/"
     weight = 3
   [[menu.main]]
     name = "EAL"

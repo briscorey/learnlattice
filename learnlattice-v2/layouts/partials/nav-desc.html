@@ -4,7 +4,14 @@
 {{- $games := len (where $res "Params.resource_types" "intersect" (slice "Interactive Game")) -}}
 {{- $sci := len (where $res "Params.subjects" "intersect" (slice "Science" "Biology" "Chemistry" "Physics" "Earth Science" "Space Science" "Ecology")) -}}
 {{- $maths := len (where $res "Params.subjects" "intersect" (slice "Mathematics")) -}}
+{{- $labs := where site.RegularPages "Section" "labs" -}}
 {{- $out := . -}}
+{{- $out = replace $out "{labs}" (string (len $labs)) -}}
+{{- range slice "chemistry" "biology" "physics" "earth" -}}
+  {{- $k := . -}}{{- $n := 0 -}}
+  {{- range $labs -}}{{- if hasPrefix (lower (.Params.topic | default "")) $k -}}{{- $n = add $n 1 -}}{{- end -}}{{- end -}}
+  {{- $out = replace $out (printf "{labs-%s}" $k) (string $n) -}}
+{{- end -}}
 {{- $out = replace $out "{games}" (string $games) -}}
 {{- $out = replace $out "{science}" (string $sci) -}}
 {{- $out = replace $out "{maths}" (string $maths) -}}

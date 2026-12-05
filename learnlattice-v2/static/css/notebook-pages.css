@@ -295,3 +295,6 @@ html.dark .rs-toolkit-warmup h4 { color: #1F2A2E !important; }
 html.dark .rs-toolkit-warmup h4 span, html.dark .rs-toolkit-warmup p { color: #1F2A2E !important; }
 html.dark .rs-meta-row > span, html.dark .rs-meta-row .resource-difficulty { background: none !important; color: var(--ink-muted) !important; }
 html.dark .rs-meta-row > .rs-subject { color: var(--acc, var(--copper)) !important; }
+.games-labs-note{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:9px 16px;border-radius:999px;background:linear-gradient(90deg,#E3EEF8,#F7EADB);border:1.5px dashed #1F6FB2;color:#134E4A;font-size:14px;text-decoration:none}
+.games-labs-note b{background:#C0186A;color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+html.dark .games-labs-note{background:linear-gradient(90deg,#1e293b,#2a2416);color:#e2e8f0}
