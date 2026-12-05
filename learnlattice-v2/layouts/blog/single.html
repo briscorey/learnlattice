@@ -30,6 +30,8 @@
 
   <div class="blog-spread">
   <div class="blog-single-body">
+    {{ $isCriterion := gt (len (intersect (.Params.tags | default slice) (slice "Criterion A" "Criterion B" "Criterion C" "Criterion D"))) 0 }}
+    {{ if $isCriterion }}{{ partial "rubric-pack-cta.html" (dict "variant" "slim") }}{{ end }}
     {{ .Content }}
     {{/* Criterion guides: the level ladder for that criterion */}}
     {{ with findRESubmatch `myp-(math|science)-criterion-([a-d])-complete-guide` .File.ContentBaseName 1 }}
@@ -39,6 +41,7 @@
       {{ $taSet := cond (eq (index $m 1) "math") (cond (eq (index $m 2) "b") "maths-b" "") (cond (eq (index $m 2) "c") "sci-c" (cond (eq (index $m 2) "b") "sci-b" "")) }}
       {{ with $taSet }}<h2>Three answers, side by side</h2>{{ partial "visual/c-three-answers.html" (dict "set" . "id" "blog-ta") }}{{ end }}
     {{ end }}
+    {{ if $isCriterion }}{{ partial "rubric-pack-cta.html" (dict "variant" "card" "id" "post") }}{{ end }}
     {{ partial "visual/share.html" . }}
   </div>
   <aside class="blog-margin" aria-label="In this post">
@@ -83,3 +86,6 @@
 </article>
 
 {{ end }}
+
+{{ define "head" }}{{ if gt (len (intersect (.Params.tags | default slice) (slice "Criterion A" "Criterion B" "Criterion C" "Criterion D"))) 0 }}<link rel="stylesheet" href="/css/rubric-pack.css?v=20261205a">{{ end }}{{ end }}
+{{ define "scripts" }}{{ if gt (len (intersect (.Params.tags | default slice) (slice "Criterion A" "Criterion B" "Criterion C" "Criterion D"))) 0 }}<script src="/js/rubric-pack.js?v=20261205a" defer></script>{{ end }}{{ end }}
