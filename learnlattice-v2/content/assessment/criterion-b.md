@@ -1,6 +1,8 @@
 ---
 title: "Criterion B: Investigating Patterns"
 description: "A plain-language rubric reference for MYP Criterion B — what 'investigating patterns' really means in mathematics, with examples of student work at every level from 1-2 to 7-8."
+seo_title: "MYP Maths Criterion B Rubric in Plain English (1–8)"
+seo_description: "MYP Maths Criterion B explained level by level, from 1–2 to 7–8, with student work examples and a free student-friendly checklist to download."
 url: "/assessment/criterion-b/"
 layout: "rubric-card"
 criterion: "B"
