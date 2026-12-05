@@ -14,7 +14,7 @@ summaryLength = 30
   support_url = ""
   support_platform = "Ko-fi"
   # Labs planned in the G6-9 catalogue, for the progress bar on /support/.
-  labs_goal = 44
+  labs_goal = 60
   description = "Free inquiry-based MYP Mathematics & Science investigations for Grades 6–9. Criterion-mapped, EAL-scaffolded, and classroom-tested by a working teacher."
 
   [[params.nav_dropdowns]]

@@ -446,3 +446,87 @@ bouncing-ball:
   truth: "Energy is never used up or destroyed. It is transferred to the surroundings as heat and sound."
   expect: "Bounce height is directly proportional to drop height: a straight line through the origin. Tennis ball about 55%, super ball about 80%, plasticine almost 0%. Carpet reduces every bounce by a quarter."
   world: "Sports governing bodies test ball bounce heights so every match ball behaves the same."
+
+sound-waves:
+  hook: "A violin and a double bass can play the same tune. Why does one sound high and the other low?"
+  big_idea: "Sound is a vibration that travels as a wave of compressions through the air. The frequency (vibrations per second) sets the pitch; the amplitude sets the loudness."
+  words:
+    - {term: "Frequency", def: "The number of waves each second, measured in hertz (Hz)."}
+    - {term: "Period", def: "The time for one complete wave. Period = 1 ÷ frequency."}
+    - {term: "Amplitude", def: "The height of the wave. A bigger amplitude sounds louder."}
+  myth: "A louder sound has a higher pitch."
+  truth: "Loudness depends on amplitude; pitch depends on frequency. You can play a loud low note or a quiet high one."
+  expect: "256 Hz: about 3.9 divisions (3.9 ms); 320 Hz: 3.1; 384 Hz: 2.6; 440 Hz: 2.3; 512 Hz: 2.0. Doubling the frequency halves the period. A hard strike doubles the amplitude but does not change the period."
+  world: "Doctors use ultrasound, at frequencies far too high for us to hear, to see babies before they are born."
+
+electromagnet:
+  hook: "Scrapyard cranes lift whole cars with a magnet, then drop them at the flick of a switch. How?"
+  big_idea: "A current in a coil of wire makes a magnetic field. More turns, more current, or an iron core make the field stronger, and switching off makes it disappear."
+  words:
+    - {term: "Electromagnet", def: "A coil of wire that becomes a magnet when a current flows."}
+    - {term: "Core", def: "The metal inside the coil. Iron makes the magnet much stronger."}
+    - {term: "Magnetic field", def: "The region around a magnet where it pushes or pulls magnetic materials."}
+  myth: "Any metal will be picked up by a magnet."
+  truth: "Only magnetic materials such as iron, steel, nickel and cobalt are attracted. Aluminium and copper are not."
+  expect: "With an iron core, clips lifted is proportional to turns × current: 20 turns at 1 A lifts about 2–3 clips, 60 turns at 2.5 A about 18. Steel is a little weaker; with no core only 0–2 clips."
+  world: "Electromagnets are in doorbells, speakers, MRI scanners and maglev trains."
+
+heart-rate:
+  hook: "Run up the stairs and your heart pounds. Why does it need to beat faster?"
+  big_idea: "Exercising muscles respire faster and need more oxygen and glucose. The heart beats faster to pump more blood to them, then slows down again during recovery."
+  words:
+    - {term: "Heart rate", def: "The number of heartbeats per minute (bpm)."}
+    - {term: "Pulse", def: "The beat you feel in an artery each time the heart pumps."}
+    - {term: "Recovery time", def: "How long the heart rate takes to return to resting after exercise."}
+  myth: "A very low resting heart rate always means something is wrong."
+  truth: "Trained athletes often have low resting rates because their hearts pump more blood with each beat."
+  expect: "Average student: resting about 72 bpm, jogging rises to about 136, sprinting to about 176. Recovery takes 4–5 minutes. The athlete starts lower (58), rises less and recovers in about 2–3 minutes."
+  world: "Fitness watches track heart rate to measure how hard you are training."
+
+crystals:
+  hook: "Granite has crystals you can see with your eyes. Basalt looks smooth. Both started as molten rock. What made the difference?"
+  big_idea: "As molten rock cools, particles lock into crystals. Fast cooling gives many tiny crystals; slow cooling gives a few large ones."
+  words:
+    - {term: "Igneous rock", def: "Rock that forms when magma or lava cools and becomes solid."}
+    - {term: "Crystal", def: "A solid with its particles arranged in a regular repeating pattern."}
+    - {term: "Cooling rate", def: "How quickly the temperature falls."}
+  myth: "Big crystals mean the rock is very old."
+  truth: "Crystal size tells you how fast the rock cooled, not how old it is."
+  expect: "Ice-cold slide: solid in about 30 s, about 60 crystals, mean length about 0.8 mm. Room temperature: about 18 crystals, 1.4 mm. Warm slide: slow, about 5 crystals, 2.7 mm."
+  world: "Geologists read crystal size to tell whether a rock cooled in a volcano or deep underground."
+
+planet-weight:
+  hook: "Astronauts on the Moon bounce around in heavy spacesuits. Did they lose mass on the way?"
+  big_idea: "Mass is the amount of matter in an object and is the same everywhere. Weight is the force of gravity on that mass: weight = mass × gravitational field strength."
+  words:
+    - {term: "Mass", def: "The amount of matter in an object, measured in kilograms (kg)."}
+    - {term: "Weight", def: "The force of gravity on an object, measured in newtons (N)."}
+    - {term: "Gravitational field strength", def: "How hard gravity pulls each kilogram, in N/kg (9.8 on Earth)."}
+  myth: "Mass and weight are the same thing."
+  truth: "Your mass stays the same on the Moon, but your weight is about one-sixth as big."
+  expect: "Straight lines through the origin. Gradients: Moon 1.6, Mars 3.7, Earth 9.8, Jupiter 24.8 N/kg. A 1 kg mass weighs 9.8 N on Earth and 1.6 N on the Moon."
+  world: "Space agencies plan rover landings using each planet's gravitational field strength."
+
+flame-tests:
+  hook: "Why are fireworks red, green, purple and gold?"
+  big_idea: "When metal ions are heated, their electrons gain energy and then release it as light of particular colours. Each metal gives its own colour, so flame colour can identify it."
+  words:
+    - {term: "Ion", def: "An atom that has gained or lost electrons, so it has a charge."}
+    - {term: "Flame test", def: "Holding a sample in a flame to identify the metal by its colour."}
+    - {term: "Contamination", def: "Unwanted traces of another substance that can spoil a test."}
+  myth: "The flame colour comes from the flame burning the metal."
+  truth: "The colour comes from electrons in the metal ions giving out energy as light."
+  expect: "Lithium crimson, sodium yellow-orange, potassium lilac, calcium orange-red, copper blue-green, strontium red. Unknown X is calcium, Y is copper. A dirty loop turns every result yellow (sodium)."
+  world: "Firework makers choose metal salts for their colours: strontium for red, copper for blue-green, sodium for gold."
+
+quadrats:
+  hook: "There are thousands of daisies on the school field. How could you estimate the number without counting them all?"
+  big_idea: "Ecologists count organisms in a few random squares (quadrats) and scale up. A bigger random sample gives a more reliable estimate of the whole population."
+  words:
+    - {term: "Quadrat", def: "A square frame used to mark out a sample area."}
+    - {term: "Random sampling", def: "Choosing sample positions by chance, so every spot has an equal chance."}
+    - {term: "Population", def: "All the organisms of one species living in an area."}
+  myth: "You should put quadrats where the organisms are, so you find plenty."
+  truth: "Choosing spots gives a biased sample and overestimates. Random coordinates give a fair estimate."
+  expect: "The true population is 8220. With random quadrats the estimate swings widely for the first 5–10 quadrats, then settles near 8000–8500. Placing by eye gives estimates around 14 000, far too high."
+  world: "Conservationists use sampling to estimate populations of endangered species and plan how to protect them."

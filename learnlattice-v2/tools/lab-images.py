@@ -24,6 +24,14 @@ def font(name):
     with open(os.path.join(FONT_DIR, name), "rb") as f:
         return "data:font/woff2;base64," + base64.b64encode(f.read()).decode()
 
+# Extra seconds to let slow labs develop before the bench is photographed
+WAIT = {"crystals": 32, "heart-rate": 4}
+# Buttons to press on step-by-step labs so the photo shows something happening
+ACT = {"sound-waves": ["Strike the fork"], "electromagnet": ["Switch on and dip in paperclips"],
+       "flame-tests": ["Hold the loop in the flame"], "planet-weight": ["Add a 100 g mass"] * 4,
+       "quadrats": ["Place 5 quadrats"] * 2, "inheritance": ["Grow 20 seeds"],
+       "antacid": ["Add 5 cm³ acid"] * 2, "gas-pressure": ["Push in 5 cm³"] * 3}
+
 COLOURS = {"chemistry": ("#C0186A", "#FCE4F0"), "biology": ("#2E7A4C", "#DFF3E6"),
            "physics": ("#1F6FB2", "#E3EEF8"), "earth": ("#A0550C", "#F7EADB")}
 
@@ -89,11 +97,14 @@ def main():
         card = b.new_page(viewport={"width": 1200, "height": 630})
         for s in slugs:
             pg.goto(f"{BASE}/labs/{s}/"); pg.wait_for_timeout(900)
-            go = pg.locator("button.lab-btn-go")
+            for label in ACT.get(s, []):
+                try: pg.get_by_role("button", name=label, exact=True).click(timeout=1500); pg.wait_for_timeout(150)
+                except Exception: pass
+            go = pg.locator("button.lab-btn-go") if s not in ACT else pg.locator("button.no-such-button")
             if go.count():
                 try: go.first.click(timeout=1500)
                 except Exception: pass
-            pg.wait_for_timeout(2600)
+            pg.wait_for_timeout(2600 + 1000 * WAIT.get(s, 0))
             im = Image.open(io.BytesIO(pg.locator("figure.lab-bench").first.screenshot())).convert("RGB")
             im.thumbnail((720, 720))
             im = im.crop((0, 0, im.width, min(im.height, int(im.width * 0.625))))
