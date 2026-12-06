@@ -1,0 +1,92 @@
+{{- /* Summary-first card for pages with a `summary_card` front-matter block (pack pilot).
+     Context: the page. Shows the animated idea diagram, chips, three "What students do" steps,
+     one line on a level 7–8 response and two buttons. The full page follows, folded, in
+     <details id="full-pack"> (layouts/resources/single.html); static/js/pack.js opens it for
+     the button, for deep links and for printing. Checked by content_lint `summary-card` and
+     check_built 15. */ -}}
+{{- $sc := .Params.summary_card -}}
+{{- $visual := $sc.visual -}}
+{{- $subject := index (.Params.subjects | default (slice "")) 0 -}}
+
+{{- /* Criterion chip: the criteria named in the title, else the page's Criterion tags */ -}}
+{{- $crit := slice -}}
+{{- with findRESubmatch `Criteri(?:on|a) ([A-D](?:(?:, | and )[A-D])*)` .Title 1 -}}
+  {{- range findRE `[A-D]` (index (index . 0) 1) }}{{ $crit = $crit | append . }}{{ end -}}
+{{- else -}}
+  {{- range .Params.tags }}{{ with findRESubmatch `^Criterion ([A-D])$` . 1 }}{{ $crit = $crit | append (index (index . 0) 1) }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $critText := "" -}}
+{{- if eq (len $crit) 1 }}{{ $critText = printf "Criterion %s" (index $crit 0) }}
+{{- else if gt (len $crit) 1 }}{{ $critText = printf "Criteria %s and %s" (delimit (first (sub (len $crit) 1) $crit) ", ") (index (last 1 $crit) 0) }}{{ end -}}
+
+{{- /* Grade chip: "Grade 7" or "Grades 7–9" from year_levels */ -}}
+{{- $grades := slice -}}
+{{- range .Params.year_levels }}{{ with findRESubmatch `^Grade (\d+)$` . 1 }}{{ $grades = $grades | append (int (index (index . 0) 1)) }}{{ end }}{{ end -}}
+{{- $grades = sort $grades -}}
+{{- $gradeText := "" -}}
+{{- if eq (len $grades) 1 }}{{ $gradeText = printf "Grade %d" (index $grades 0) }}
+{{- else if gt (len $grades) 1 }}{{ $gradeText = printf "Grades %d–%d" (index $grades 0) (index (last 1 $grades) 0) }}{{ end -}}
+
+{{- /* Title: name part large, the "MYP Criterion X (Grades n–m)" part small (still in the h1) */ -}}
+{{- $name := .Title -}}{{- $rest := "" -}}
+{{- with findRESubmatch `^(.+?): (MYP .+)$` .Title 1 }}{{ $name = index (index . 0) 1 }}{{ $rest = index (index . 0) 2 }}{{ end -}}
+
+{{- /* One-line lede: the hook if short, else its question, else the description's first sentence */ -}}
+{{- $lede := .Params.hook | default .Description | default "" -}}
+{{- if gt (len $lede) 170 -}}
+  {{- with findRE `[^.?!]*\?` $lede }}{{ $lede = trim (index (last 1 .) 0) " " }}{{ else }}{{ with findRE `^[^.?!]*[.?!]` $lede 1 }}{{ $lede = index . 0 }}{{ end }}{{ end -}}
+{{- end -}}
+
+{{- /* Word download: shown only when the file exists */ -}}
+{{- $docx := "" -}}{{- $size := "" -}}
+{{- with .Params.pack_docx -}}
+  {{- $f := printf "static/%s" (strings.TrimPrefix "/" .) -}}
+  {{- if fileExists $f -}}
+    {{- $docx = . -}}
+    {{- $b := (os.Stat $f).Size -}}
+    {{- if ge $b 1048576 }}{{ $size = printf "%.1f MB" (div (float $b) 1048576.0) }}{{ else }}{{ $size = printf "%d KB" (int (math.Ceil (div (float $b) 1024.0))) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $h2s := len (findRE `<h2[ >]` .Content) -}}
+{{- $mins := int (math.Round (div (float .WordCount) 200.0)) -}}
+
+<section class="pk pk--{{ $visual }}" aria-labelledby="pk-title" data-pack-summary>
+  <div class="pk-card">
+    <div class="pk-head">
+      <div class="pk-crumbs" role="navigation" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">›</span>
+        {{ with $subject }}<a href="/subjects/{{ . | urlize }}/">{{ . }}</a><span aria-hidden="true">›</span>{{ end }}
+        <span aria-current="page">{{ $name | truncate 40 }}</span>
+      </div>
+      <ul class="pk-chips" aria-label="At a glance">
+        {{ with $critText }}<li class="pk-chip pk-chip--crit">{{ . }}</li>{{ end }}
+        {{ with $gradeText }}<li class="pk-chip pk-chip--grade">{{ . }}</li>{{ end }}
+        {{ with .Params.duration }}<li class="pk-chip pk-chip--time">{{ . }}</li>{{ end }}
+      </ul>
+      <h1 class="pk-title" id="pk-title">{{ $name }}{{ with $rest }}<span class="pk-title-rest"><span class="pk-sr">: </span>{{ . }}</span>{{ end }}</h1>
+      {{ with $lede }}<p class="pk-lede">{{ . }}</p>{{ end }}
+    </div>
+    <div class="pk-body">
+      <h2 class="pk-label">What students do</h2>
+      <ol class="pk-steps">
+        {{ range $i, $s := $sc.steps }}<li><span class="pk-n" aria-hidden="true">{{ add $i 1 }}</span><span>{{ $s }}</span></li>{{ end }}
+      </ol>
+      {{ with $sc.level_top }}<p class="pk-top"><span class="pk-top-badge">Level 7–8</span><span>{{ . }}</span></p>{{ end }}
+
+      <div class="pk-actions">
+        {{ with $docx }}<a class="pk-btn pk-btn--dl" href="{{ . }}" download data-pack-download>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span><b>Download pack</b><small>Word document · .docx{{ with $size }} · {{ . }}{{ end }}</small></span>
+        </a>{{ end }}
+        <a class="pk-btn pk-btn--open" href="#full-pack" data-pack-open>
+          <span><b>Open full pack</b><small>{{ if gt $h2s 1 }}{{ $h2s }} sections{{ else }}Everything below{{ end }}{{ if gt $mins 1 }} · {{ $mins }} min read{{ end }}</small></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+      </div>
+    </div>
+    <figure class="pk-visual">
+      {{ partial (printf "pack-visuals/%s.html" $visual) . }}
+    </figure>
+  </div>
+</section>

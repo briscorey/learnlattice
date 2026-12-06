@@ -106,6 +106,14 @@ differentiated:
   exceeding: Complete the Grade 9 extension. Calculate percentage errors, compare sample sizes, and evaluate the method for migratory, endangered and marine populations.
 seo_title: "Capture-Recapture Investigation: MYP Criterion D (Grades 7–9)"
 seo_description: "You cannot count every fish in a lake. But you can estimate the total population using nothing but a bucket, some paint, and proportional reasoning."
+summary_card:
+  visual: fish-lake
+  steps:
+    - "Mark a sample of beans, mix, then take a second sample"
+    - "Use proportion to estimate the total: N ≈ M × n ÷ m"
+    - "Weigh up the sources of error and design a real study"
+  level_top: "Evaluates the method, names its limits and gives the estimate as a range, not one exact number"
+pack_docx: /downloads/packs/how-many-fish-in-the-lake.docx
 ---
 
 

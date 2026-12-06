@@ -38,6 +38,14 @@ teacher_moves:
     description: "Missing axis titles, no units, unlabelled scales. These are communication failures that directly cost marks at every level. Remind students before they start: if someone cannot read your graph without asking you a question, it is incomplete."
   - title: "Push for complete, coherent reasoning at higher levels"
     description: "At levels 5-6, students explain their answers in complete steps. At levels 7-8, every claim in their writing is backed by a number from the data or a feature of one of their graphs, and the points follow in a logical order. Ask: could a reader who has not seen the data follow your argument?"
+summary_card:
+  visual: screen-time
+  steps:
+    - "Organise 30 survey answers into a frequency table"
+    - "Find the mean, median and modes, then draw two graphs"
+    - "Explain what the headline and a parent get wrong"
+  level_top: "Uses precise language (bimodal, skewed, sample) and backs every claim with a value from the data"
+pack_docx: /downloads/packs/summative-criterion-c-screen-time-data.docx
 ---
 
 ## Student Task Sheet

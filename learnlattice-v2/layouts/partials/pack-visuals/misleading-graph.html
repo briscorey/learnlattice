@@ -1,0 +1,56 @@
+{{- /* Misleading graph: the page's test scores (2019–2023: 72, 73, 75, 76, 79%) on an axis from 70%,
+     where 2023 looks 4.5 times taller than 2019; then the axis drops to 0% and the bars settle to
+     their honest heights: only 9.7% higher.
+     pack-check: "| 2019 | 72% |" "| 2023 | 79% |" "4.5 times taller" "9.7% higher" */ -}}
+{{- $years := slice 2019 2020 2021 2022 2023 -}}
+{{- $vals := slice 72 73 75 76 79 -}}
+{{- $lo := 70 -}}{{- $hi := 80 -}}
+{{- $base := 222.0 -}}{{- $H := 168.0 -}}
+{{- $first := index $vals 0 -}}{{- $lastv := index $vals 4 -}}
+{{- $looks := div (float (sub $lastv $lo)) (float (sub $first $lo)) -}}
+{{- $real := mul 100.0 (div (float (sub $lastv $first)) (float $first)) -}}
+<div class="pv pv-misleading" data-pv>
+  <svg viewBox="0 0 400 296" role="img" aria-labelledby="pv-mg-t pv-mg-d">
+    <title id="pv-mg-t">Same data, two axes</title>
+    <desc id="pv-mg-d">Test scores of 72, 73, 75, 76 and 79% from 2019 to 2023. With the axis starting at 70%, the 2023 bar looks {{ printf "%.1f" $looks }} times taller than 2019. With the axis from 0%, the bars are almost level: 2023 is only {{ printf "%.1f" $real }}% higher.</desc>
+    <g class="pv-badges">
+      <g class="pv-b1">
+        <rect class="pv-badge pv-badge--warn" x="24" y="12" width="312" height="30" rx="15"/>
+        <text class="pv-badge-t" x="180" y="32" text-anchor="middle">Axis from 70%: 2023 looks {{ printf "%.1f" $looks }}× taller</text>
+      </g>
+      <g class="pv-b2">
+        <rect class="pv-badge pv-badge--ok" x="24" y="12" width="312" height="30" rx="15"/>
+        <text class="pv-badge-t" x="180" y="32" text-anchor="middle">Axis from 0%: only {{ printf "%.1f" $real }}% higher</text>
+      </g>
+    </g>
+    <g class="pv-grid">
+      {{- range $i := seq 0 2 }}{{ $y := sub $base (mul $i (div $H 2)) }}
+      <line x1="62" x2="386" y1="{{ $y }}" y2="{{ $y }}"/>
+      {{- end }}
+    </g>
+    <g class="pv-ax pv-ax-trunc">
+      <text x="54" y="{{ add $base 4 }}" text-anchor="end">{{ $lo }}%</text>
+      <text x="54" y="{{ add (sub $base (div $H 2)) 4 }}" text-anchor="end">{{ div (add $lo $hi) 2 }}%</text>
+      <text x="54" y="{{ add (sub $base $H) 4 }}" text-anchor="end">{{ $hi }}%</text>
+      <path class="pv-break" d="M56 {{ sub $base 10 }}l12 -5m-12 11l12 -5"/>
+    </g>
+    <g class="pv-ax pv-ax-honest">
+      <text x="54" y="{{ add $base 4 }}" text-anchor="end">0%</text>
+      <text x="54" y="{{ add (sub $base (div $H 2)) 4 }}" text-anchor="end">50%</text>
+      <text x="54" y="{{ add (sub $base $H) 4 }}" text-anchor="end">100%</text>
+    </g>
+    <g class="pv-bars">
+      {{- range $i, $v := $vals }}
+      {{- $h := mul $H (div (float $v) 100.0) -}}
+      {{- $s := div (mul $H (div (float (sub $v $lo)) (float (sub $hi $lo)))) $h -}}
+      {{- $x := add 80 (mul $i 61) }}
+      <rect class="pv-bar{{ if or (eq $i 0) (eq $i 4) }} pv-bar--key{{ end }}" style="--s:{{ printf "%.4f" $s }};--d:{{ mul $i 0.06 }}s" x="{{ $x }}" y="{{ sub $base $h }}" width="44" height="{{ $h }}" rx="5"/>
+      <text class="pv-small" x="{{ add $x 22 }}" y="{{ add $base 20 }}" text-anchor="middle">{{ index $years $i }}</text>
+      <text class="pv-val{{ if or (eq $i 0) (eq $i 4) }} pv-val--key{{ end }}" x="{{ add $x 22 }}" y="{{ add $base 38 }}" text-anchor="middle">{{ $v }}%</text>
+      {{- end }}
+    </g>
+    <line class="pv-axis" x1="62" x2="386" y1="{{ $base }}" y2="{{ $base }}"/>
+    <text class="pv-small pv-muted pv-a" style="--d:4.2s" x="200" y="286" text-anchor="middle">Starting the axis at {{ $lo }}% made 2023 look {{ printf "%.1f" $looks }}× taller.</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the graph animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

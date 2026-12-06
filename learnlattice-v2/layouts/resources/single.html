@@ -29,6 +29,21 @@
   {{ range .Params.tags }}{{ if hasPrefix . "Criterion" }}<div data-pagefind-filter="criterion:{{ . }}"></div>{{ end }}{{ end }}
   <div data-pagefind-meta="title:{{ .Title }}, description:{{ .Description | default "" | truncate 150 }}, subject:{{ $subject }}, image:/img/subjects/{{ $svgFile }}.svg"></div>
   <div class="reading-progress"><div class="reading-progress-fill" id="readingProgress"></div></div>
+  {{/* Pack pilot: pages with `summary_card` open on a summary card; the full page is folded below it (see partials/pack-summary.html) */}}
+  {{ $pack := .Params.summary_card }}
+  {{ if $pack }}
+  {{ partial "pack-summary.html" . }}
+  <details class="pk-full" id="full-pack">
+    <summary class="pk-full-summary"><span class="pk-full-icon" aria-hidden="true"></span><span class="pk-full-text"><b>Open the full teacher pack</b><small>The complete lesson, teacher notes, answers and student tools</small></span><svg class="pk-full-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="pk-full-body">
+    <div class="pk-tools">
+      <button class="classroom-mode-btn" id="classroomModeBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> Present</button>
+      <button onclick="window.print()" class="rs-print-btn">Print</button>
+      {{ with .Params.handout_url }}<a href="{{ . }}" target="_blank" rel="noopener" class="pk-tool-link">Printable handout</a>{{ end }}
+      {{ $here := strings.TrimSuffix "/" .RelPermalink }}
+      {{ range where (where site.RegularPages "Section" "labs") "Params.lessons" "intersect" (slice $here) }}<a class="pk-tool-link" href="{{ .RelPermalink }}">Try the virtual lab: {{ .Title }} &rarr;</a>{{ end }}
+    </div>
+  {{ else }}
   <div class="rs-header rc-{{ $subjectColor }}">
     <div class="rs-header-bg"><img src="/img/subjects/{{ $svgFile }}.svg" alt="" aria-hidden="true" loading="lazy"></div>
     <div class="rs-header-content">
@@ -62,6 +77,7 @@
       </div>
     </div>
   </div>
+  {{ end }}
 
   <div class="rs-layout">
     <div class="rs-main">
@@ -345,6 +361,10 @@
       {{ partial "teacher-notes-auto.html" . }}
     </div>
   </div>
+  {{ if $pack }}
+    </div>
+  </details>
+  {{ end }}
 </article>
 
 {{/* ═══ POINT 1: "Stuck?" floating button ═══ */}}
@@ -482,3 +502,6 @@
 </script>
 
 {{ end }}
+
+{{ define "head" }}{{ if .Params.summary_card }}<link rel="stylesheet" href="/css/pack.css?v=20261206a">{{ end }}{{ end }}
+{{ define "scripts" }}{{ if .Params.summary_card }}<script src="/js/pack.js?v=20261206a" defer></script>{{ end }}{{ end }}

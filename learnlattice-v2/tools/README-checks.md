@@ -22,7 +22,8 @@ CI (`.github/workflows/content-checks.yml`, on every pull request and push to `m
 | `python3 tools/check_maths.py` | every entry in `data/maths_checks/*.yaml` |
 | `python3 tools/content_lint.py` | all `content/**/*.md`; errors fail, warnings are reported |
 | `node tests/labs.test.js` | science in the virtual-lab models |
-| `python3 tests/check_maths.test.py`, `python3 tests/content_lint.test.py` | the tools' own tests |
+| `python3 tests/check_maths.test.py`, `python3 tests/content_lint.test.py`, `python3 tests/gen_packs.test.py` | the tools' own tests |
+| `python3 tools/check_packs.py` | every page with `pack_docx` has an up-to-date Word pack that agrees with its pinned answers |
 | `hugo` then `python3 tools/check_built.py PUBLIC_DIR` | the built site: shells hidden, no widget on assessments, KaTeX wherever maths appears, no unrenderable maths |
 
 Run them locally before you push (`pip install pyyaml` once).
@@ -155,6 +156,46 @@ The lint reports stale entries; delete them.
 backlog. Existing hits are shown as "baseline"; a page that gets *more* hits than its baseline fails.
 After cleaning pages, run `python3 tools/content_lint.py --update-baseline` to lock the lower counts in.
 The baseline never grows unless you pass `--force` (and explain why in the PR).
+
+## Word packs (`tools/gen_packs.py`, `tools/check_packs.py`)
+
+A page with `pack_docx: /downloads/packs/<slug>.docx` offers a teacher-ready Word file. The file is
+**generated from the page**, never edited by hand:
+
+```
+python3 tools/gen_packs.py <slug>      # build one pack (adds pack_docx to the page if missing)
+python3 tools/gen_packs.py             # rebuild every page that has pack_docx
+```
+
+Needs `pip install python-docx matplotlib` and `pandoc` (maths becomes real Word equations).
+
+What goes where (decided by the page's real headings, so keep them conventional):
+
+| Page | Word file |
+|---|---|
+| `## Student Task Sheet`, `## Investigation Tasks`, `## The Investigation`, `## ... Extension` | Part 1, student sheet, with an answer box after each `###` part (graph paper where a question says draw/plot/create a graph) |
+| `*[Answers: ...]*` or `(Answer: ...)` paragraphs, a trailing `? (answer)` in a question, `**On Part X (answers):**` in Teaching Notes, the teacher-moves "Answers" callout | Part 2, Answers (never on the student sheet) |
+| paragraphs in a task section that talk *about* students ("students who...", "This part replaces...", "It suits...") and `### What You Should Find` / `### Teacher Notes...` | Part 2, Teaching notes |
+| `## Task-Specific Rubric` | student sheet, "How your work will be assessed"; otherwise `self_check` becomes "Check your progress" |
+| `## Marking Guide`, `## Assessment Alignment`, `## The Hook`, teacher-moves widget, `## Teacher Moves`, `## Formative...`, `## Teaching Notes`, `## Core Concepts` / `## The Explanation`, `## Common Misconceptions` | Part 2 (mark scheme, task-specific clarification, running the lesson, notes, key ideas, misconceptions) |
+| front matter `duration`, `timeline`, `warm_up`, `quick_check`, `listen_for`, `teacher_moves`, `misconceptions`, `differentiated`, `exit_ticket` | at a glance, timings, answers, what to listen for, differentiation; the exit ticket goes on the student sheet |
+| `## Why This ...`, "The bigger idea" quote | left out (web framing) |
+
+A heading the generator does not recognise goes to teacher notes (safe: answers never leak) and is
+reported when you build. `PAGE_HINTS` in `gen_packs.py` holds tiny per-page hints (sentences that
+give the result away); `DIAGRAMS` adds a static picture drawn from the page's own data. Both fail the
+build if their anchor text or heading is no longer on the page.
+
+`check_packs.py` (CI) fails when: `pack_docx` is not `/downloads/packs/<slug>.docx` or the file is
+missing; the file is **out of date** (the source hash in its core properties no longer matches the
+page's front matter + body + `gen_packs.py`; editing `summary_card` or `pack_docx` does not count);
+the student sheet shows "Answer:"/"Mark scheme"; any leftover markup (`\(`, `$$`, `{{<`, `<div`, `**`,
+`\frac`, em dash) is in the text; a pinned `expect` from `data/maths_checks` for that page is missing
+from the Word file (or a plain-text `forbid` is present); or a `.docx` in `static/downloads/packs/` has
+no page. Fix an error on the page, then rebuild the pack: the maths checks then protect both.
+
+To look at a pack: `soffice --headless --convert-to pdf X.docx && pdftoppm -png -r 70 X.pdf page`
+(LibreOffice needs `libreoffice-math` to draw the equations).
 
 ## Front-matter switches honoured by the templates
 

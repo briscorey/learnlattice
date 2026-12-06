@@ -129,6 +129,14 @@ differentiated:
   approaching: "Work through Part A with a partner. For each item, name the technique used and redraw one graph with the y-axis starting at zero."
   meeting: "Complete Parts A to C independently. Calculate the mean and median for each dataset and justify which better represents the typical value."
   exceeding: "Complete Part D. Write a summary for a general audience that is accurate and fair to both politicians, and explain which statistics you chose to include and why."
+summary_card:
+  visual: misleading-graph
+  steps:
+    - "Spot how two graphs of the same data tell different stories"
+    - "Compare the mean and median when one value is extreme"
+    - "Make a misleading graph, then redraw it honestly"
+  level_top: "Measures the distortion (9.7% higher but drawn 4.5 times taller) and explains who it misleads and how"
+pack_docx: /downloads/packs/the-misleading-graph-statistics-investigation.docx
 ---
 
 ## The Hook

@@ -93,6 +93,7 @@ RULES = {
     "generic-differentiated": ("warning", "error", "Template text in differentiated (\"Work through the guided version with scaffolded tables...\"): write task-specific support and extension"),
     "physics-slip": ("error", "error", "Known physics slip stated as fact (\"kinetic energy converts to force\", \"weight is the normal force\", \"orbits in exactly 24 hours\"...)"),
     "retired-link": ("error", "error", "Link to a retired URL (hugo.toml params.retired_urls) or to the source of a static/_redirects rule: link the target"),
+    "summary-card": ("error", "error", "summary_card (pack pilot) is malformed: needs visual (an existing layouts/partials/pack-visuals/<visual>.html), exactly 3 short steps and level_top, and the page must still hold every value the diagram shows (its pack-check list)"),
 }
 
 # Rendering rules are errors on every blog post too (broken maths is broken anywhere public).
@@ -811,6 +812,50 @@ class Linter:
         # 11. mark totals
         self.lint_mark_total(page, lines, off)
 
+    # ---- Pack pilot: the summary card (layouts/partials/pack-summary.html)
+    SC_KEYS = {"visual", "steps", "level_top"}
+
+    def summary_card_problems(self, page, sc):
+        """Problems with a summary_card block. The diagram partial lists, in a `pack-check:` comment,
+        the values it draws from the page ("| 2019 | 72% |", "3.23 hours"...): each must still be in
+        the page, so an edit to the page's data cannot leave the diagram showing old numbers."""
+        if not isinstance(sc, dict):
+            return ["summary_card must be a mapping with visual, steps and level_top"]
+        out = []
+        extra = set(sc) - self.SC_KEYS
+        if extra:
+            out.append("summary_card has unknown key(s) %s (allowed: visual, steps, level_top)" % ", ".join(sorted(map(str, extra))))
+        visual = str(sc.get("visual") or "")
+        partial = os.path.join(self.root, "layouts", "partials", "pack-visuals", visual + ".html")
+        if not re.match(r"^[a-z0-9][a-z0-9-]*$", visual):
+            out.append("summary_card.visual '%s' must be a partial name such as staircase" % visual)
+        elif not os.path.exists(partial):
+            out.append("summary_card.visual '%s' has no layouts/partials/pack-visuals/%s.html (Hugo would fail)" % (visual, visual))
+        else:
+            with open(partial, encoding="utf-8") as fh:
+                src = fh.read()
+            m = re.search(r"pack-check:(.*?)\*/", src, re.S)
+            text = re.sub(r"\s+", " ", page.text)
+            for want in re.findall(r'"([^"]+)"', m.group(1)) if m else []:
+                if re.sub(r"\s+", " ", want) not in text:
+                    out.append("the %s diagram shows '%s' but the page no longer says it: update the diagram (layouts/partials/pack-visuals/%s.html) with the page" % (visual, want, visual))
+        steps = sc.get("steps")
+        if not isinstance(steps, list) or len(steps) != 3:
+            out.append("summary_card.steps must be a list of exactly 3 steps (has %s)" % (len(steps) if isinstance(steps, list) else "none"))
+        else:
+            for s in steps:
+                n = len(str(s or "").split())
+                if not isinstance(s, str) or not s.strip():
+                    out.append("summary_card.steps has an empty step")
+                elif n > 14:
+                    out.append("summary_card step has %d words (keep it under about 12): %s" % (n, s[:80]))
+        top = sc.get("level_top")
+        if not isinstance(top, str) or not top.strip():
+            out.append("summary_card.level_top is missing (one line on what a level 7–8 response does)")
+        elif len(top.split()) > 26:
+            out.append("summary_card.level_top has %d words (keep it to one line, about 20)" % len(top.split()))
+        return out
+
     # ---- Phase 1 consolidation rules (maths conventions, science, links)
     def lint_phase1(self, page):
         fm = page.fm
@@ -851,6 +896,9 @@ class Linter:
         for it in as_list(fm.get("teacher_moves")):
             if not isinstance(it, dict) or not str(it.get("description") or "").strip():
                 self.report(page, "teacher-moves-key", fm_line("teacher_moves"), "teacher_moves item without a description: %s" % str(it)[:80])
+        if "summary_card" in fm:
+            for msg in self.summary_card_problems(page, fm.get("summary_card")):
+                self.report(page, "summary-card", fm_line("summary_card"), msg)
         if page.section == "resources" and not page.is_index and page.subjects and all(s == "Science" for s in page.subjects):
             self.report(page, "fm-science-discipline", fm_line("subjects"), "subjects is only \"Science\": add the discipline (Physics, Chemistry, Biology, Ecology, Earth Science, Space Science)")
         diffd = fm.get("differentiated")

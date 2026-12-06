@@ -1,0 +1,50 @@
+{{- /* Reaction rates: the page's five beakers (≈ 5, 15, 22, 40, 60°C). A tablet fizzes in each; the
+     hotter the water, the faster it is gone (about 2 minutes in ice water, under 20 seconds in hot
+     water: the page's hook). Each beaker adds a point to a rate graph, which rises as a curve, not a
+     straight line. The in-between times are a smooth sketch between those two ends, so the graph has
+     no numbers on its rate axis.
+     pack-check: "≈ 5°C" "≈ 15°C" "≈ 22°C" "≈ 40°C" "≈ 60°C" "about 2 minutes" "under 20 seconds" "It is not a straight line" */ -}}
+{{- $temps := slice 5 15 22 40 60 -}}
+{{- $cols := slice "#4C9BE8" "#7DB8E8" "#A9C8D8" "#F0A35E" "#E4572E" -}}
+{{- $k := div (math.Log 8.0) 55.0 -}}{{- /* 120 s at 5°C to 15 s at 60°C */ -}}
+{{- $gx0 := 66.0 }}{{ $gw := 306.0 }}{{ $gy := 268.0 }}{{ $gh := 96.0 -}}
+<div class="pv pv-rates" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-rr-t pv-rr-d">
+    <title id="pv-rr-t">Hotter water, faster fizzing</title>
+    <desc id="pv-rr-d">Five beakers of water at about 5, 15, 22, 40 and 60°C. A tablet takes about 2 minutes to stop fizzing in ice water and under 20 seconds in hot water. Plotted against temperature, the rate rises as a curve, more steeply at higher temperatures.</desc>
+    {{- range $i, $T := $temps }}
+      {{- $x := add 30 (mul $i 70) -}}{{- $cx := add $x 26 -}}
+      {{- $time := mul 15.0 (math.Pow 2.718281828 (mul $k (float (sub 60 $T)))) -}}
+      {{- $D := div $time 30.0 -}}{{- $p := sub 1.0 (mul $i 0.15) -}}
+      {{- $reps := math.Ceil (div $D $p) }}
+    <g class="pv-beaker" style="--D:{{ printf "%.2f" $D }}s;--p:{{ printf "%.2f" $p }}s;--n:{{ $reps }}">
+      <rect class="pv-liquid" x="{{ add $x 3 }}" y="60" width="46" height="55" rx="5" fill="{{ index $cols $i }}"/>
+      <path class="pv-glass" d="M{{ $x }} 38 v74 q0 6 6 6 h40 q6 0 6 -6 v-74"/>
+      <rect class="pv-tablet" x="{{ sub $cx 11 }}" y="104" width="22" height="7" rx="3.5"/>
+      {{- range $j := seq 0 4 }}
+      <circle class="pv-bub" style="--j:{{ $j }}" cx="{{ add $cx (index (slice -12 -5 1 7 12) $j) }}" cy="102" r="{{ index (slice 2.2 3 2.5 3.2 2) $j }}"/>
+      {{- end }}
+      <text class="pv-text pv-strong" x="{{ $cx }}" y="137" text-anchor="middle">{{ $T }}°C</text>
+      {{- if eq $i 0 }}<text class="pv-small pv-done" x="{{ $cx }}" y="28" text-anchor="middle">about 2 min</text>
+      {{- else if eq $i 4 }}<text class="pv-small pv-done" x="{{ $cx }}" y="28" text-anchor="middle">under 20 s</text>
+      {{- else }}<path class="pv-tick pv-done" d="M{{ sub $cx 6 }} 24 l4 4 l8 -8"/>{{ end }}
+    </g>
+    {{- end }}
+
+    <line class="pv-axis" x1="{{ $gx0 }}" x2="{{ add $gx0 $gw 10 }}" y1="{{ $gy }}" y2="{{ $gy }}"/>
+    <line class="pv-axis" x1="{{ $gx0 }}" x2="{{ $gx0 }}" y1="{{ $gy }}" y2="{{ sub $gy $gh 8 }}"/>
+    <text class="pv-small pv-muted" x="{{ sub $gx0 10 }}" y="{{ sub $gy (div $gh 2) }}" text-anchor="middle" transform="rotate(-90 {{ sub $gx0 10 }} {{ sub $gy (div $gh 2) }})">rate</text>
+    {{- range $T := slice 0 20 40 60 }}
+    <text class="pv-small pv-muted" x="{{ add $gx0 (mul (float $T) (div $gw 65.0)) }}" y="{{ add $gy 16 }}" text-anchor="middle">{{ $T }}{{ if eq $T 60 }}°C{{ end }}</text>
+    {{- end }}
+    {{- $pts := slice -}}
+    {{- range $T := seq 5 60 }}{{ $r := math.Pow 2.718281828 (mul $k (float (sub $T 60))) }}{{ $pts = $pts | append (printf "%.1f %.1f" (add $gx0 (mul (float $T) (div $gw 65.0))) (sub $gy (mul $r $gh))) }}{{ end }}
+    <path class="pv-curve" pathLength="1" d="M{{ delimit $pts " L" }}"/>
+    {{- range $i, $T := $temps }}
+      {{- $r := math.Pow 2.718281828 (mul $k (float (sub $T 60))) -}}
+      {{- $time := mul 15.0 (math.Pow 2.718281828 (mul $k (float (sub 60 $T)))) }}
+    <circle class="pv-pt" style="--D:{{ printf "%.2f" (div $time 30.0) }}s;--c:{{ index $cols $i }}" cx="{{ add $gx0 (mul (float $T) (div $gw 65.0)) }}" cy="{{ sub $gy (mul $r $gh) }}" r="5.5"/>
+    {{- end }}
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the reaction animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

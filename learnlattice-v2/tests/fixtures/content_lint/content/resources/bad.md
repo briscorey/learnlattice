@@ -18,6 +18,11 @@ hook: "You can"
 misconceptions:
   - myth: "Pi is exactly 3.14"
   - myth: "Acids always burn your skin"
+summary_card:
+  visual: missing-diagram
+  steps:
+    - "Only one step"
+  colour: "pink"
 ---
 Wait: 50 x 6 = 300. Let me recompute that.
 The answer is 4 — obviously.
