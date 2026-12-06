@@ -1,0 +1,435 @@
+/* LearnLattice worksheet generator engine (shared by every skill page).
+ Plain JS, no libraries, no network, nothing stored: no cookies, no tracking.
+ Browser: window.LLWS. Node (tests): module.exports. Tests: tests/worksheets.test.js. */
+(root => {
+'use strict';
+var MINUS = '−';
+var LEVELS = ['bronze', 'silver', 'gold'];
+
+// Seeded random numbers: a sheet is rebuilt from its code
+var ALPHA = '23456789ABCDEFGHJKMNPQRSTVWXYZ'; // no 0/O, 1/I/L, U
+function hash(s) { // FNV-1a, 32 bit
+  var h = 2166136261;
+  for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function rng(seed) { // mulberry32
+  var a = typeof seed === 'number' ? seed >>> 0 : hash(String(seed));
+  function next() {
+    a = (a + 0x6D2B79F5) >>> 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  next.int = (lo, hi) => lo + Math.floor(next() * (hi - lo + 1));
+  next.pick = arr => arr[Math.floor(next() * arr.length)];
+  next.sign = pNeg => next() < pNeg ? -1 : 1;
+  next.weighted = items => { // [{w}, ...] -> index
+    var r = next() * items.reduce((t, x) => t + x.w, 0), i = 0;
+    while ((r -= items[i].w) >= 0 && i < items.length - 1) i++;
+    return i;
+  };
+  return next;
+}
+function newCode() {
+  return Array.from(root.crypto.getRandomValues(new Uint32Array(5)), x => ALPHA[x % 30]).join('');
+}
+function cleanSeed(s) {
+  s = String(s || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+  for (var i = 0; i < s.length; i++) if (ALPHA.indexOf(s[i]) < 0) return '';
+  return s.length >= 4 && s.length <= 8 ? s : '';
+}
+/* Full code printed on a sheet: SEED-L12-B (seed, level letter + questions, version letter). */
+function parseCode(s) {
+  var m = String(s || '').toUpperCase().replace(/\s+/g, '').match(/^([0-9A-Z]{4,8})(?:-([BSG])(\d{1,2}))?(?:-([A-D]))?$/);
+  if (!m || !cleanSeed(m[1])) return null;
+  var o = { seed: m[1] };
+  if (m[2]) { o.level = LEVELS[' BSG'.indexOf(m[2]) - 1]; o.n = clampN(+m[3]); }
+  if (m[4]) o.ver = m[4];
+  return o;
+}
+const clamp = (x, lo, hi, d) => Math.max(lo, Math.min(hi, Math.round(+x || d)));
+const clampN = n => clamp(n, 6, 30, 12), clampV = v => clamp(v, 1, 4, 1);
+
+// Polynomials: {monomialKey: integer coefficient}
+// key: variables sorted, each followed by its power if > 1, e.g. "x2y" = x²y; "" = constant
+function keyOf(vars) {
+  return Object.keys(vars).filter(v => vars[v]).sort()
+    .map(v => v + (vars[v] > 1 ? vars[v] : '')).join('');
+}
+function varsOf(key) {
+  var o = {}, re = /([a-z])(\d*)/g, m;
+  while ((m = re.exec(key))) o[m[1]] = m[2] ? +m[2] : 1;
+  return o;
+}
+var P = {
+  mono: (c, vars) => { var p = {}; if (c) p[keyOf(vars || {})] = c; return p; },
+  add: (a, b) => {
+    var p = {}, k;
+    for (k in a) p[k] = a[k];
+    for (k in b) { p[k] = (p[k] || 0) + b[k]; if (!p[k]) delete p[k]; }
+    return p;
+  },
+  scale: (a, s) => { var p = {}; for (var k in a) if (a[k] * s) p[k] = a[k] * s; return p; },
+  mul: (a, b) => {
+    var p = {};
+    for (var i in a) for (var j in b) {
+      var v = varsOf(i), w = varsOf(j);
+      for (var x in w) v[x] = (v[x] || 0) + w[x];
+      p = P.add(p, P.mono(a[i] * b[j], v));
+    }
+    return p;
+  },
+  pow: (a, n) => { var p = { '': 1 }; while (n-- > 0) p = P.mul(p, a); return p; },
+  eq: (a, b) => {
+    var k;
+    for (k in a) if ((b[k] || 0) !== a[k]) return false;
+    for (k in b) if ((a[k] || 0) !== b[k]) return false;
+    return true;
+  },
+  degree: key => { var v = varsOf(key), d = 0; for (var x in v) d += v[x]; return d; }
+};
+
+// Expression trees for prompts (data, rendered as HTML or text)
+// {t:'mono', c, v:{x:1}}   {t:'br', f:mono, terms:[mono]}   {t:'sum', items:[mono|br]}
+const mono = (c, vars) => ({ t: 'mono', c, v: vars || {} });
+function toPoly(n) {
+  if (n.t === 'mono') return P.mono(n.c, n.v);
+  if (n.t === 'br') return P.mul(toPoly(n.f), n.terms.reduce((s, t) => P.add(s, toPoly(t)), {}));
+  return n.items.reduce((s, t) => P.add(s, toPoly(t)), {});
+}
+function polyTerms(p, order) { // monomials in a sensible order
+  var keys = Object.keys(p), rank = {};
+  (order || []).forEach((k, i) => { if (!(k in rank)) rank[k] = i; });
+  keys.sort((a, b) => {
+    var ra = a in rank ? rank[a] : 1e3, rb = b in rank ? rank[b] : 1e3;
+    if (ra !== rb) return ra - rb;
+    return P.degree(b) - P.degree(a) || (a < b ? -1 : a > b ? 1 : 0);
+  });
+  return keys.map(k => mono(p[k], varsOf(k)));
+}
+function polyNode(p, order) {
+  var t = polyTerms(p, order);
+  return t.length ? { t: 'sum', items: t } : mono(0);
+}
+// Rendering: html=true gives <i>x</i><sup>2</sup> with true minus signs; false gives plain text (x², −).
+var SUP = { 2: '²', 3: '³' };
+function varsOut(v, html) {
+  return Object.keys(v).sort().map(x => {
+    var e = v[x];
+    if (html) return '<i>' + x + '</i>' + (e > 1 ? '<sup>' + e + '</sup>' : '');
+    return x + (e > 1 ? (SUP[e] || '^' + e) : '');
+  }).join('');
+}
+function monoOut(m, html, unsigned) { // unsigned: print |c| (sign handled by caller)
+  var c = unsigned ? Math.abs(m.c) : m.c, hasV = keyOf(m.v) !== '';
+  var num = hasV && Math.abs(c) === 1 ? (c < 0 ? '-' : '') : String(c);
+  return num.replace('-', MINUS) + (hasV ? varsOut(m.v, html) : '');
+}
+const lead = n => n.t === 'mono' ? n.c : n.t === 'br' ? n.f.c : lead(n.items[0]);
+function render(n, html, unsigned) {
+  if (n.t === 'mono') return monoOut(n, html, unsigned);
+  if (n.t === 'br') {
+    var f = n.f, inner = render({ t: 'sum', items: n.terms }, html);
+    var fo = keyOf(f.v) === '' && Math.abs(f.c) === 1 ? (f.c < 0 && !unsigned ? MINUS : '') : monoOut(f, html, unsigned);
+    return fo + '(' + inner + ')';
+  }
+  return n.items.map((it, i) => {
+    if (i === 0) return render(it, html);
+    return (lead(it) < 0 ? ' ' + MINUS + ' ' : ' + ') + render(it, html, true);
+  }).join('');
+}
+const html = n => '<span class="ws-m">' + render(n, true) + '</span>';
+const text = n => render(n, false);
+const polyHtml = (p, order) => html(polyNode(p, order));
+const polyText = (p, order) => text(polyNode(p, order));
+
+// The student-answer parser (never string matching alone)
+// Accepts integers, one-letter variables, + - * ^ ( ), implicit multiplication (2x, 3(x+1), x(x-2)),
+// ², ³, ×, ·, unicode minus. Returns the polynomial plus facts about the written form.
+function parse(input) {
+  if (/\d\s+\d/.test(input)) return { ok: false, error: 'Put a × between two numbers.' };
+  var s = String(input == null ? '' : input).trim().replace(/^=+/, '')
+    .replace(/[−–—﹣－]/g, '-').replace(/[×·⋅∙]/g, '*')
+    .replace(/²/g, '^2').replace(/³/g, '^3').replace(/[\[{]/g, '(').replace(/[\]}]/g, ')')
+    .replace(/\s+/g, '').toLowerCase();
+  if (!s) return { ok: false, error: 'Type your answer first.' };
+  if (s.length > 80) return { ok: false, error: 'That answer is too long. Try a shorter form.' };
+  var bad = s.match(/[^0-9a-z+\-*^()]/);
+  if (bad) return { ok: false, error: bad[0] === '/' ? 'Please write the answer without dividing.' : 'I can’t read the symbol “' + bad[0] + '”. Use numbers, letters, + and −.' };
+  var i = 0, brackets = false;
+  const peek = () => s[i];
+  function fail(msg) { throw new Error(msg); }
+  function expr() {
+    var terms = [], sign, t;
+    do {
+      sign = peek() === '-' ? -1 : 1;
+      if (/[+-]/.test(peek())) { i++; if (/[+-]/.test(peek())) fail('Two signs in a row: check your + and −.'); }
+      t = term(); terms.push({ p: P.scale(t.p, sign), info: t });
+    } while (/[+-]/.test(peek()));
+    return { p: terms.reduce((a, t) => P.add(a, t.p), {}), terms };
+  }
+  function term() {
+    var p = { '': 1 }, nums = 0, plain = true, f, c;
+    while (true) {
+      f = factor(); p = P.mul(p, f.p);
+      if (f.num) nums++;
+      if (f.br) plain = false;
+      c = peek();
+      if (c === '*') { i++; if (i >= s.length) fail('Something is missing after ×.'); continue; }
+      if (c && /[a-z(]/.test(c)) continue; // implicit multiplication
+      if (c && /[0-9]/.test(c)) fail('Write the number first: 2x, not x2.');
+      break;
+    }
+    return { p, nums, plain };
+  }
+  function factor() {
+    var c = peek(), b;
+    if (c === '-') { i++; b = factor(); b.p = P.scale(b.p, -1); return b; }
+    if (c && /[0-9]/.test(c)) { var j = i; while (/[0-9]/.test(s[i] || '')) i++; b = { p: P.mono(+s.slice(j, i), {}), num: true }; }
+    else if (c && /[a-z]/.test(c)) { i++; var v = {}; v[c] = 1; b = { p: P.mono(1, v) }; }
+    else if (c === '(') {
+      i++; brackets = true;
+      if (peek() === ')') fail('There is nothing inside the brackets.');
+      b = { p: expr().p, br: true };
+      if (peek() !== ')') fail('A bracket is not closed.');
+      i++;
+    } else if (c === ')') fail('There is a closing bracket without an opening one.');
+    else fail(c ? 'Something is missing before “' + c + '”.' : 'Your answer stops too early.');
+    while (peek() === '^') {
+      i++; var k = i; while (/[0-9]/.test(s[i] || '')) i++;
+      if (k === i) fail('Write a whole number after ^ (for example x^2).');
+      var e = +s.slice(k, i); if (e > 6) fail('That power is too big for this worksheet.');
+      b.p = P.pow(b.p, e); b.num = b.num && e === 1;
+    }
+    return b;
+  }
+  try {
+    var r = expr();
+    if (i < s.length) fail(s[i] === ')' ? 'There is a closing bracket without an opening one.' : 'I can’t read the end of your answer.');
+    for (var k in r.p) if (Math.abs(r.p[k]) > 1e7) fail('Those numbers are too big.');
+    // simplified = one term per kind (like terms collected), no zero terms, no 2×3x style products
+    var seen = {}, unsimplified = r.terms.some(t => {
+      var k = Object.keys(t.p);
+      return k.length !== 1 || !t.info.plain || t.info.nums > 1 || seen[k[0]] || !(seen[k[0]] = 1);
+    });
+    return { ok: true, poly: r.p, brackets, unsimplified, terms: r.terms.length };
+  } catch (e) { return { ok: false, error: e.message }; }
+}
+
+// Shared marking for "write it as a polynomial" skills. Skills add q.diagnose(studentPoly) for hints.
+function checkPoly(q, input) {
+  var r = parse(input);
+  if (!r.ok) return { correct: false, kind: 'parse', feedback: r.error };
+  var same = P.eq(r.poly, q.answer);
+  if (same && r.brackets) return { correct: false, kind: 'form', feedback: 'That has the same value, but the brackets are still there. Multiply every term inside the bracket by the term outside.' };
+  if (same && r.unsimplified) return { correct: false, kind: 'simplify', feedback: 'The value is right. Now simplify: collect the like terms so each kind of term appears only once.' };
+  if (same) return { correct: true, feedback: 'Correct!' };
+  var d = q.diagnose ? q.diagnose(r.poly) : null;
+  return { correct: false, kind: 'wrong', feedback: d ? d.text : 'Not quite. Look at the worked steps and try again.', step: d ? d.step : -1 };
+}
+
+// Skills and sheets
+var skills = {};
+function register(skill) { skills[skill.id] = skill; if (root.document && document.readyState !== 'loading') boot(); return skill; }
+function boot() { document.querySelectorAll('[data-ws-app]').forEach(el => { if (!el.ws && skills[el.dataset.skill]) { el.ws = 1; mount(el); } }); }
+// Same template at each position in every version (parallel difficulty), different numbers per version.
+function sheet(skill, o) {
+  var level = LEVELS.indexOf(o.level) >= 0 ? o.level : 'bronze', n = clampN(o.n);
+  var vi = Math.max(0, 'ABCD'.indexOf(o.ver || 'A'));
+  var gens = skill.levels[level].templates;
+  var tr = rng(o.seed + ':' + level + ':t'), r = rng(o.seed + ':' + level + ':' + vi);
+  var plan = [], qs = [], seen = {}, i, j;
+  for (i = 0; i < n; i++) plan.push(tr.weighted(gens));
+  for (i = 0; i < n; i++) {
+    var q = null, tries = 0;
+    while (tries < 200) {
+      var g = gens[tries < 60 ? plan[i] : r.weighted(gens)];
+      q = skill.make(g.make(r), level);
+      if (q && !seen[q.text]) break;
+      tries++;
+    }
+    seen[q.text] = 1; q.num = i + 1; qs.push(q);
+  }
+  var L = 'BSG'[LEVELS.indexOf(level)];
+  return { skill: skill.id, seed: o.seed, level, n, ver: 'ABCD'[vi], code: o.seed + '-' + L + n + '-' + 'ABCD'[vi], questions: qs };
+}
+function sheets(skill, o) {
+  var out = [];
+  for (var v = 0; v < clampV(o.v); v++) out.push(sheet(skill, { seed: o.seed, level: o.level, n: o.n, ver: 'ABCD'[v] }));
+  return out;
+}
+
+// Worked steps (data) -> HTML
+function wrapNeg(m) { var h = html(m); return m.c < 0 ? '(' + h + ')' : h; }
+function stepHtml(st) {
+  if (st.k === 'mul') {
+    var neg = st.f.c < 0 && st.t.c < 0, signed = (st.f.c < 0 || st.t.c < 0) && st.p.c > 0;
+    return html(st.f) + ' × ' + wrapNeg(st.t) + ' = ' + (signed ? '+' : '') + html(st.p) +
+      (neg ? ' <span class="ws-note">negative × negative = positive</span>' : '');
+  }
+  if (st.k === 'keep') return html(st.t) + ' <span class="ws-note">stays as it is</span>';
+  if (st.k === 'collect') {
+    var items = st.parts.map(c => mono(c, varsOf(st.key)));
+    return html({ t: 'sum', items }) + ' = ' + html(mono(st.sum, varsOf(st.key)));
+  }
+  if (st.k === 'note') return '<span class="ws-note">' + st.text + '</span>';
+  if (st.k === 'head') return '<b>' + st.text + '</b>';
+  return '';
+}
+
+// Page app (browser only)
+const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+const qn = n => `<span class="ws-qn">${n}</span>`;
+const VER = 'ABCD';
+function mount(el) {
+  const skill = skills[el.dataset.skill], online = el.dataset.mode === 'online';
+  const q = new URLSearchParams(location.search), code = parseCode(q.get('code')) || {};
+  const $ = s => el.querySelector(s), $$ = s => el.querySelectorAll(s), preview = $('[data-preview]');
+  const st = {
+    seed: cleanSeed(q.get('seed')) || code.seed || newCode(),
+    level: LEVELS.includes(q.get('level')) ? q.get('level') : code.level || 'bronze',
+    n: clampN(q.get('n') || code.n || (online ? 10 : 12)), v: clampV(q.get('v')),
+    ver: /^[A-D]$/.test(q.get('ver')) ? q.get('ver') : code.ver || 'A', view: 'sheet',
+    paper: /^(a4|letter)$/.test(q.get('paper')) ? q.get('paper') : /^(en|es)-(US|CA|MX)|^fr-CA/.test(navigator.language) ? 'letter' : 'a4'
+  };
+  let sets, marks, printRoot;
+  const vi = () => VER.indexOf(st.ver), cur = () => sets[vi()] || sets[0];
+  if (vi() >= st.v) st.v = vi() + 1;
+  function url(ver, base) {
+    return (base || location.pathname) + '?' + new URLSearchParams({ seed: st.seed, level: st.level, n: st.n, [ver ? 'ver' : 'v']: ver || st.v });
+  }
+  function set(sel, prop, val) { const x = $(sel); if (x) x[prop] = val; }
+  function sync() {
+    sets = sheets(skill, st);
+    try { history.replaceState(null, '', url(online && st.ver)); } catch (e) { /* file:// */ }
+    $$('[data-level-btn]').forEach(b => b.setAttribute('aria-pressed', b.value === st.level));
+    $$('[data-view-btn]').forEach(b => b.setAttribute('aria-pressed', b.value === st.view));
+    set('[name=n]', 'value', st.n); set('[data-n-out]', 'textContent', st.n); set('[name=v]', 'value', st.v);
+    set('[name=paper]', 'value', st.paper); set('[name=code]', 'value', cur().code);
+    const go = $('[data-online]'); if (go) go.href = url(st.ver, go.dataset.base);
+    const tabs = $('[data-vtabs]');
+    if (tabs) tabs.innerHTML = st.v > 1 ? sets.map(x => `<button type="button" data-ver="${x.ver}" aria-pressed="${x.ver === st.ver}">Version ${x.ver}</button>`).join('') : '';
+    const s = cur();
+    preview.innerHTML = online ? onlineHtml(s) : st.view === 'key' ? keyHtml([s]) : st.view === 'solutions' ? solHtml(s) : sheetHtml(s);
+  }
+  function head(s, kind) {
+    return `<div class="ws-sh-head"><div class="ws-sh-title"><b>${esc(skill.title)}</b><span class="ws-lv ws-lv-${s.level}">${skill.levels[s.level].label}</span>` +
+      (st.v > 1 ? `<span class="ws-ver">Version ${s.ver}</span>` : '') + (kind ? `<span class="ws-kind">${kind}</span></div>` :
+      `</div><div class="ws-sh-name"><span>Name <i></i></span><span>Date <i class="ws-short"></i></span><span>Score <i class="ws-short"></i> / ${s.n}</span></div>`) + '</div>';
+  }
+  const foot = s => `<div class="ws-sh-foot"><span>Sheet code <b>${s.code}</b></span><span>learnlattice.org/worksheets</span></div>`;
+  const instr = s => `<p class="ws-instr">${esc(skill.instruction[s.level])}`;
+  const sheetHtml = s => `<article class="ws-sheet">${head(s)}${instr(s)}</p><ol class="ws-qs">` +
+    s.questions.map(q => `<li>${qn(q.num)}<span class="ws-qp">${q.html} =</span><span class="ws-line"></span></li>`).join('') + `</ol>${foot(s)}</article>`;
+  const keyHtml = list => '<article class="ws-sheet ws-keysheet">' + list.map(s => head(s, 'Answer key') + '<ol class="ws-key">' +
+    s.questions.map(q => `<li>${qn(q.num)}<span>${q.answerHtml}</span></li>`).join('') + `</ol><p class="ws-sh-foot"><span>Sheet code <b>${s.code}</b></span></p>`).join('') + '</article>';
+  const solHtml = s => `<article class="ws-sheet ws-solsheet">${head(s, 'Worked solutions')}<ol class="ws-sols">` + s.questions.map(q =>
+    `<li><div class="ws-sol-q">${qn(q.num)}${q.html}</div><ul>${q.steps.map(x => `<li class="ws-st-${x.k}">${stepHtml(x)}</li>`).join('')}</ul><div class="ws-sol-a">= ${q.answerHtml}</div></li>`
+  ).join('') + `</ol>${foot(s)}</article>`;
+
+  /* online mode: type answers, instant marking, a hint showing the first wrong step, a score at the end */
+  function onlineHtml(s) {
+    marks = s.questions.map(() => ({ tries: 0, done: false }));
+    return `<div class="ws-online-head"><b>${esc(skill.title)}</b> <span class="ws-lv ws-lv-${s.level}">${skill.levels[s.level].label}</span> <span class="ws-code">Code ${s.code}</span></div>` +
+      `${instr(s)} Type each answer, then press Enter or Check. Type <kbd>x^2</kbd> for x².</p><ol class="ws-oq">` + s.questions.map((q, i) =>
+      `<li data-q="${i}"><div class="ws-oq-row">${qn(q.num)}<label for="ws-a${i}" class="ws-qp">${q.html} =</label></div><div class="ws-oq-in">` +
+      `<input id="ws-a${i}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="ws-f${i}"><button type="button" class="ws-check" data-check="${i}">Check</button></div>` +
+      `<div class="ws-echo" aria-hidden="true"></div><div class="ws-fb" id="ws-f${i}" role="status" aria-live="polite"></div></li>`).join('') +
+      `</ol><div class="ws-score"><span data-progress>0 of ${s.n} done</span><button type="button" class="ws-btn ws-btn-go" data-finish>Finish and see my score</button></div><div class="ws-result" data-result hidden></div>`;
+  }
+  function checkOne(i) {
+    const q = cur().questions[i], li = preview.querySelector(`[data-q="${i}"]`), inp = li.querySelector('input'), fb = li.querySelector('.ws-fb'), m = marks[i];
+    if (m.done) return;
+    const r = q.check(inp.value);
+    if (r.kind !== 'parse') m.tries++;
+    li.classList.remove('is-wrong', 'is-hint');
+    if (r.correct) {
+      m.done = true; li.classList.add('is-right'); inp.readOnly = true;
+      fb.innerHTML = `<b>${m.tries === 1 ? 'Correct, first time!' : 'Correct!'}</b> ${q.answerHtml}`;
+      const next = preview.querySelector(`[data-q="${i + 1}"] input`); if (next && !next.value) next.focus();
+    } else {
+      li.classList.add(r.kind === 'parse' ? 'is-hint' : 'is-wrong');
+      fb.innerHTML = (r.kind === 'parse' ? '' : '<b>Not yet.</b> ') + r.feedback;
+    }
+    const done = marks.filter(m => m.done).length;
+    preview.querySelector('[data-progress]').textContent = done + ' of ' + marks.length + ' done';
+    if (done === marks.length) finish();
+  }
+  function finish() {
+    const n = marks.length, first = marks.filter(m => m.done && m.tries === 1).length, later = marks.filter(m => m.done && m.tries > 1).length;
+    const box = preview.querySelector('[data-result]');
+    box.hidden = false;
+    box.innerHTML = `<p class="ws-big">${first} / ${n}</p><p>right first time${later ? ', plus ' + later + ' right after a hint' : ''}.</p><p>` +
+      (first === n ? 'Perfect! Every answer right first time.' : first + later === n ? 'All done, and you fixed every mistake. That is how you learn.' : 'Good effort. Go back to the ones you left, or try new questions.') +
+      '</p><button type="button" class="ws-btn ws-btn-go" data-act="new">New questions</button>';
+    box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function preparePrint() {
+    if (online) return;
+    if (!printRoot) { printRoot = document.createElement('div'); printRoot.id = 'ws-print-root'; document.body.appendChild(printRoot); }
+    const key = $('[name=key]');
+    printRoot.innerHTML = st.view === 'key' ? keyHtml(sets) : st.view === 'solutions' ? sets.map(solHtml).join('') : sets.map(sheetHtml).join('') + (key && key.checked ? keyHtml(sets) : '');
+    let css = document.getElementById('ws-page-size');
+    if (!css) { css = document.createElement('style'); css.id = 'ws-page-size'; document.head.appendChild(css); }
+    css.textContent = `@page{size:${st.paper === 'letter' ? 'letter' : 'A4'};margin:12mm 13mm}`;
+  }
+  root.addEventListener('beforeprint', preparePrint);
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const d = b.dataset;
+    if ('levelBtn' in d) st.level = b.value;
+    else if ('viewBtn' in d) st.view = b.value;
+    else if (d.ver) st.ver = d.ver;
+    else if (d.act === 'new') st.seed = newCode();
+    else if (d.act === 'print') { preparePrint(); return root.print(); }
+    else if (d.act === 'copy') {
+      const link = location.origin + url(st.ver, $('[data-online]').dataset.base);
+      const ask = () => root.prompt('Copy this link for your students:', link);
+      if (!navigator.clipboard) return ask();
+      return navigator.clipboard.writeText(link).then(() => { b.textContent = 'Link copied'; setTimeout(() => { b.textContent = 'Copy student link'; }, 2000); }, ask);
+    }
+    else if (d.check) return checkOne(+d.check);
+    else if ('finish' in d) return finish();
+    else return;
+    sync();
+    if (online && d.act === 'new') preview.querySelector('input').focus();
+  });
+  el.addEventListener('change', e => {
+    const t = e.target, c = t.name === 'code' && parseCode(t.value);
+    if (t.name === 'n') st.n = clampN(t.value);
+    else if (t.name === 'v') { st.v = clampV(t.value); if (vi() >= st.v) st.ver = 'A'; }
+    else if (t.name === 'paper') return (st.paper = t.value);
+    else if (c) { Object.assign(st, c); if (vi() >= st.v) st.v = vi() + 1; t.removeAttribute('aria-invalid'); }
+    else if (t.name === 'code') return t.setAttribute('aria-invalid', 'true');
+    else return;
+    sync();
+  });
+  el.addEventListener('input', e => {
+    const t = e.target, li = t.closest('[data-q]');
+    if (t.name === 'n') set('[data-n-out]', 'textContent', t.value);
+    if (!li) return;
+    // echo what was typed (x^2 as x², - as −) without simplifying it, so nothing is given away
+    li.querySelector('.ws-echo').innerHTML = t.value ? 'You typed: ' + esc(t.value).replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/-/g, MINUS).replace(/\*/g, '×') : '';
+    li.classList.remove('is-wrong', 'is-hint');
+  });
+  el.addEventListener('keydown', e => {
+    const li = e.target.closest('[data-q]');
+    if (e.key === 'Enter' && li) { e.preventDefault(); checkOne(+li.dataset.q); }
+  });
+  el.classList.add('is-ready');
+  sync();
+}
+
+var LLWS = {
+  MINUS, LEVELS, hash, rng, newCode, cleanSeed, parseCode,
+  P, keyOf, varsOf, mono, toPoly, polyNode, polyHtml, polyText,
+  html, text, parse, checkPoly, register, skills,
+  sheet, sheets, stepHtml, mount
+};
+if (typeof module !== 'undefined' && module.exports) module.exports = LLWS;
+else {
+  root.LLWS = LLWS;
+  document.addEventListener('DOMContentLoaded', boot);
+}
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -1,4 +1,4 @@
-{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261205e">{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a">{{ end }}
 {{ define "main" }}
 {{- $items := partial "maths/collect.html" "" -}}
 {{- $branches := slice
@@ -56,6 +56,21 @@
 {{ partial "maths/browser.html" (dict "items" $items "topics" true "heading" "Find a task") }}
 
 {{ partial "maths/tools.html" "" }}
+
+{{- with where site.Data.worksheets.skills "status" "live" }}
+<section class="mh-sec" id="worksheets" aria-labelledby="mh-ws-h">
+  <a class="mh-wsgen" href="/worksheets/">
+    <span class="mh-wsgen-copy">
+      <span class="mh-soon-badge">New · free · with answers</span>
+      <h2 class="mh-wsgen-h" id="mh-ws-h">Worksheet generators</h2>
+      <span class="mh-wsgen-p">A fresh printable worksheet every click, with an answer key, worked solutions and an online mode that marks as students type. Bronze, silver and gold levels.</span>
+      <span class="mh-wsgen-list">{{ range . }}<i>{{ .title }}</i>{{ end }}<i class="is-soon">more coming</i></span>
+      <b class="mh-wsgen-go">Open the generators →</b>
+    </span>
+    <span class="mh-wsgen-art" aria-hidden="true"><span>{{ (index . 0).sample }}</span><span>−3(2x − 5) = −6x + 15</span><span>2x(3x − 4) = 6x² − 8x</span></span>
+  </a>
+</section>
+{{- end }}
 
 <section class="mh-sec" aria-label="Maths labs and warm-up games">
   <div class="mh-duo">

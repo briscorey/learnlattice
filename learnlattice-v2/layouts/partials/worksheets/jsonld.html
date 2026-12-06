@@ -1,0 +1,43 @@
+{{- /* worksheets/jsonld.html: structured data for /worksheets/ (seo.html calls it instead of the generic WebPage). */ -}}
+{{- if eq .Kind "section" -}}
+{{- $live := where site.Data.worksheets.skills "status" "live" -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": {{ .Title | jsonify }},
+  "description": {{ .Description | jsonify }},
+  "url": {{ .Permalink | jsonify }},
+  "isPartOf": {"@type": "WebSite", "name": "LearnLattice", "url": {{ site.BaseURL | jsonify }}},
+  "mainEntity": {"@type": "ItemList", "itemListElement": [{{ range $i, $s := $live }}{{ if $i }}, {{ end }}{"@type": "ListItem", "position": {{ add $i 1 }}, "name": {{ $s.title | jsonify }}, "url": {{ (absURL $s.url) | jsonify }}}{{ end }}]}
+}
+</script>
+{{- else if .Params.skill -}}
+{{- $s := index (where site.Data.worksheets.skills "id" .Params.skill) 0 -}}
+{{- $al := slice -}}{{- range .Params.curriculum }}{{ if ne .label "Levels" }}{{ $al = $al | append (dict "@type" "AlignmentObject" "alignmentType" "teaches" "educationalFramework" .label "targetName" .value) }}{{ end }}{{ end -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["WebApplication", "LearningResource"],
+  "name": {{ .Title | jsonify }},
+  "description": {{ .Description | jsonify }},
+  "url": {{ .Permalink | jsonify }},
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any (runs in a web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "learningResourceType": ["Worksheet", "Answer key", "Practice problems"],
+  "interactivityType": "mixed",
+  "educationalLevel": {{ $s.grades | jsonify }},
+  "teaches": {{ $s.title | jsonify }},
+  "audience": [{"@type": "EducationalAudience", "educationalRole": "teacher"}, {"@type": "EducationalAudience", "educationalRole": "student"}],
+  "educationalAlignment": {{ $al | jsonify }},
+  "provider": {"@type": "Organization", "name": "LearnLattice", "url": {{ site.BaseURL | jsonify }}},
+  "author": {"@type": "Person", "name": "Corey Zocchi", "url": "{{ site.BaseURL }}about/"},
+  "datePublished": "{{ .Date.Format "2006-01-02" }}",
+  "dateModified": "{{ .Lastmod.Format "2006-01-02" }}"
+}
+</script>
+{{- end -}}

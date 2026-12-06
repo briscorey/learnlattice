@@ -351,6 +351,8 @@
 }
 </script>
 
+{{- else if and (eq .Section "worksheets") (not .Params.noindex) }}
+{{ partial "worksheets/jsonld.html" . }}
 {{- else }}
 <script type="application/ld+json">
 {
@@ -406,6 +408,18 @@
       "@type": "ListItem",
       "position": 3,
       "name": "{{ .Title }}"
+    }
+    {{- else if and (eq .Section "worksheets") .IsPage }},
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Worksheet generators",
+      "item": "{{ .Site.BaseURL }}worksheets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": {{ .Title | jsonify }}
     }
     {{- else }},
     {

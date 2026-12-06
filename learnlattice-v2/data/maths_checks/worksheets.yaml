@@ -1,0 +1,25 @@
+# Worked examples on the worksheet generator pages (the generated questions are checked by tests/worksheets.test.js).
+- page: worksheets/algebra/expanding-brackets
+  what: "Example 1 check: 4(x + 3) at x = 1"
+  compute: "4 * (1 + 3)"
+  fmt: "d"
+  expect: "16"
+  contains: ["So 4(x + 3) = 4x + 12.", "4 × 1 + 3 = 7"]
+- page: worksheets/algebra/expanding-brackets
+  what: "Example 2: −3(2x − 5) at x = 0 equals 15"
+  compute: "-3 * (0 - 5)"
+  fmt: "d"
+  expect: "15"
+  contains: ["So −3(2x − 5) = −6x + 15", "−3 × (−5) = +15"]
+- page: worksheets/algebra/expanding-brackets
+  what: "Example 3: 5(2a − 1) − 3(a − 4) at a = 1 equals 7a + 7 at a = 1"
+  compute: "5 * (2 * 1 - 1) - 3 * (1 - 4)"
+  fmt: "d"
+  expect: "14"
+  contains: ["= 7a + 7.", "Collect the a terms: 10a − 3a = 7a", "Collect the numbers: −5 + 12 = 7", "= 5 + 9 = 14"]
+- page: worksheets/algebra/expanding-brackets
+  what: "Example 3 common mistake: −5 − 12 gives the constant −17"
+  compute: "5 + 12"
+  fmt: "d"
+  expect: "17"
+  contains: ["10a − 5 − 3a − 12 = 7a − 17"]
