@@ -469,15 +469,21 @@ def _attr(tag, name):
 
 
 def _forms(html):
-    """[(attrs, tags)] for every form posting to Buttondown."""
+    """[(attrs, tags, hidden_tags)] for every form posting to Buttondown (tags include data-tag)."""
     out = []
     for m in FORM_RE.finditer(html):
         attrs, inner = m.group(1), m.group(2)
         if "buttondown" not in (_attr(attrs, "action") or ""):
             continue
-        tags = [_attr(t, "value") for t in re.findall(r"<input\b[^>]*>", inner) if _attr(t, "name") == "tag"]
-        out.append((attrs, tags))
+        hidden = [_attr(t, "value") for t in re.findall(r"<input\b[^>]*>", inner) if _attr(t, "name") == "tag"]
+        tags = hidden + ([_attr(attrs, "data-tag")] if _attr(attrs, "data-tag") else [])
+        out.append((attrs, list(dict.fromkeys(tags)), hidden))
     return out
+
+
+def _forms_compat(html):
+    return [(a, t) for a, t, _h in _forms(html)]
+
 
 
 def _main_text(html):
@@ -515,7 +521,9 @@ def check_offers(pub, sitemap_locs, root=None):
             continue
         rel = "/" + os.path.relpath(f, pub).replace(os.sep, "/")
         offer_forms = 0
-        for attrs, tags in _forms(html):
+        for attrs, tags, hidden in _forms(html):
+            if hidden and not shop.get("tags_enabled"):
+                fails.append("%s: a Buttondown form sends a hidden tag, but data/shop.yaml tags_enabled is false (tags need a paid Buttondown plan; the field could make sign-ups fail)" % rel)
             if _attr(attrs, "action") != endpoint:
                 fails.append("%s: a Buttondown form posts to %s, not %s" % (rel, _attr(attrs, "action"), endpoint))
             if (_attr(attrs, "method") or "").lower() != "post":
@@ -549,7 +557,7 @@ def check_offers(pub, sitemap_locs, root=None):
             html = page(url)
             if html is None:
                 continue
-            if not any(sp.get("tag") in tags for _, tags in _forms(html)):
+            if not any(sp.get("tag") in tags for _, tags in _forms_compat(html)):
                 fails.append("%s does not offer the sample pack with a Buttondown form tagged %r" % (url, sp.get("tag")))
             if not re.search(r'<a\b[^>]*href="%s"[^>]*>\s*Download without signing up' % re.escape(file_url), html):
                 fails.append("%s has no plain \"Download without signing up\" link to %s (the email must stay optional)" % (url, file_url))
@@ -576,7 +584,7 @@ def check_offers(pub, sitemap_locs, root=None):
     if packs and shop_html is None:
         fails.append("/shop/ is not built")
     if shop_html is not None:
-        forms = _forms(shop_html)
+        forms = _forms_compat(shop_html)
         text = _main_text(shop_html)
         for p in packs:
             if p.get("status") == "live":

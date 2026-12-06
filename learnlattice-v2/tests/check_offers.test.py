@@ -17,6 +17,7 @@ import gen_sample_pack as gsp  # noqa: E402
 
 EP = "https://buttondown.com/api/emails/embed-subscribe/learnlattice"
 SHOP = """buttondown: "%s"
+tags_enabled: true
 other_tags: ["rubric-pack"]
 sample_pack: {title: "Algebra starter pack", file: "/downloads/worksheets/pack.pdf", tag: "sample-pack", thanks_url: "/worksheets/thanks/"}
 packs:
@@ -117,6 +118,21 @@ class Offers(unittest.TestCase):
         self.put("data/shop.yaml",
             SHOP.replace("status: waitlist", "status: live").replace('price: ""', 'price: "US$8"').replace('buy_url: ""', 'buy_url: "https://shop.example/p1"'))
         self.write("shop/index.html", "<main>US$8 Buy the pack</main>")
+        self.assertEqual(self.run_check(), [])
+
+    def test_hidden_tag_refused_when_tags_disabled(self):
+        self.put("data/shop.yaml", SHOP.replace("tags_enabled: true", "tags_enabled: false"))
+        self.assertFails("tags_enabled is false")
+
+    def test_data_tag_counts_when_tags_disabled(self):
+        self.put("data/shop.yaml", SHOP.replace("tags_enabled: true", "tags_enabled: false"))
+        for rel, html in GOOD.items():
+            self.write(rel, html.replace('<input type="hidden" name="tag" value="sample-pack">', '').replace('<input type="hidden" name="tag" value="waitlist-pack-1">', '')
+                       .replace('class="wso-form" action="%s" method="post">' % EP, 'class="wso-form" action="%s" method="post" data-tag="TAG">' % EP))
+        # restore per-offer data-tag values
+        self.write("worksheets/index.html", GOOD["worksheets/index.html"].replace('<input type="hidden" name="tag" value="sample-pack">', '').replace('method="post">', 'method="post" data-tag="sample-pack">', 1))
+        self.write("worksheets/algebra/x/index.html", GOOD["worksheets/algebra/x/index.html"].replace('<input type="hidden" name="tag" value="sample-pack">', '').replace('method="post">', 'method="post" data-tag="sample-pack">', 1))
+        self.write("shop/index.html", GOOD["shop/index.html"].replace('<input type="hidden" name="tag" value="waitlist-pack-1">', '').replace('method="post">', 'method="post" data-tag="waitlist-pack-1">', 1))
         self.assertEqual(self.run_check(), [])
 
     def test_waitlist_pack_with_price_is_refused(self):

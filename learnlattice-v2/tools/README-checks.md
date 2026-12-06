@@ -262,6 +262,9 @@ SHA-256 of the PDF); the pages read the page count and size from it.
 
 `check_built.py` rule 17 (data in `data/shop.yaml`; tests in `tests/check_offers.test.py`):
 
+- Buttondown tags need a paid plan. While `tags_enabled: false` in `data/shop.yaml`, forms must send no hidden
+  `tag` field (it could make sign-ups fail); each form carries `data-tag="…"` instead so these checks still know which
+  offer it is. After upgrading and creating the tags in Buttondown, set `tags_enabled: true`.
 - every Buttondown form in the build posts (`method="post"`) to exactly `buttondown` in `data/shop.yaml`, with no tag or a
   tag listed there (`sample_pack.tag`, each pack's `tag`, `other_tags`); sample-pack and waitlist forms have a
   `.wso-privacy` note under them. Forms post straight to Buttondown: no third-party `<script src>` on the hub, skill
