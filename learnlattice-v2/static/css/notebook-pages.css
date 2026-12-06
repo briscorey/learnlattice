@@ -42,11 +42,11 @@
 .rs-meta-row > span + span::before { content: '·'; margin: 0 .55em; color: var(--ink-muted); }
 .rs-meta-row > .rs-subject { color: var(--acc, var(--copper)) !important; font-weight: 700 !important; }
 .rs-hero-main h1 { font-size: clamp(2rem, 4vw, 2.9rem) !important; line-height: 1.08 !important; letter-spacing: -.01em; }
-.rs-hero-main .rs-hook, .rs-hook { color: var(--ink-light) !important; font-style: italic; font-family: 'Fraunces', serif !important; font-size: 1.15rem !important; }
+.rs-hero-main .rs-hook, .rs-hook { color: var(--ink-light) !important; font-style: italic; font-family: 'Fraunces','Fraunces Fallback','Fraunces Fallback Times', serif !important; font-size: 1.15rem !important; }
 .rs-hero-actions { display: flex !important; flex-direction: row !important; flex-wrap: wrap; gap: 10px !important; width: auto !important; flex: 0 0 auto !important; }
 .rs-hero-actions > * { width: auto !important; flex: 0 0 auto !important; }
 .rs-hero-actions .classroom-mode-btn, .rs-print-btn, .rs-handout-link {
-  display: inline-flex !important; align-items: center; gap: 8px; padding: 10px 18px !important; border-radius: 4px !important; font: 700 14px/1 'Atkinson Hyperlegible', sans-serif !important;
+  display: inline-flex !important; align-items: center; gap: 8px; padding: 10px 18px !important; border-radius: 4px !important; font: 700 14px/1 'Atkinson Hyperlegible','Atkinson Fallback', sans-serif !important;
   background: var(--surface-card) !important; color: var(--ink-pen) !important; border: 1.5px solid var(--ink-pen) !important; box-shadow: 3px 3px 0 var(--acc, var(--copper)) !important; cursor: pointer; }
 .rs-hero-actions .classroom-mode-btn { background: var(--ink-pen) !important; color: var(--paper) !important; }
 .rs-hero-actions .classroom-mode-btn svg { stroke: currentColor; }
@@ -74,10 +74,10 @@ html.dark .ll-wyg { background: #E9DF9E !important; }
 
 /* section headings: plain, with the pen underline (no boxes) */
 .resource-content h2 { background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important;
-  margin: 2.6rem 0 1rem !important; font-family: 'Fraunces', serif !important; font-size: clamp(1.6rem, 2.6vw, 2rem) !important; color: var(--ink-pen) !important; }
+  margin: 2.6rem 0 1rem !important; font-family: 'Fraunces','Fraunces Fallback','Fraunces Fallback Times', serif !important; font-size: clamp(1.6rem, 2.6vw, 2rem) !important; color: var(--ink-pen) !important; }
 .resource-content h2::before { display: none !important; }
 .resource-content h3 { background: none !important; border: 0 !important; padding: 0 !important; margin: 1.8rem 0 .6rem !important;
-  font-family: 'Fraunces', serif !important; font-size: 1.3rem !important; color: var(--ink-pen) !important; }
+  font-family: 'Fraunces','Fraunces Fallback','Fraunces Fallback Times', serif !important; font-size: 1.3rem !important; color: var(--ink-pen) !important; }
 .resource-content h3::before { display: none !important; }
 .resource-content hr { height: 0 !important; background: none !important; border: 0 !important; border-top: 1.5px dashed color-mix(in srgb, var(--ink-pen) 30%, transparent) !important; margin: 2.4rem 0 !important; }
 .resource-content table { border: 1.5px solid var(--ink-pen) !important; border-radius: 0 !important; }
@@ -91,7 +91,7 @@ html.dark .ll-wyg { background: #E9DF9E !important; }
 .rs-toolkit-card { background: var(--surface-card) !important; border: 1px solid color-mix(in srgb, var(--ink-pen) 22%, transparent) !important; border-left: 1px solid color-mix(in srgb, var(--ink-pen) 22%, transparent) !important;
   border-radius: 3px !important; box-shadow: 2px 2px 0 color-mix(in srgb, var(--ink-pen) 10%, transparent) !important; }
 .rs-toolkit-card h4 { font: 600 23px/1.1 var(--hand) !important; color: var(--acc, var(--copper)) !important; letter-spacing: 0 !important; text-transform: none !important; }
-.rs-toolkit-card h4 span { font: 400 14px 'Atkinson Hyperlegible', sans-serif; color: var(--ink-muted); }
+.rs-toolkit-card h4 span { font: 400 14px 'Atkinson Hyperlegible','Atkinson Fallback', sans-serif; color: var(--ink-muted); }
 .rs-toolkit-warmup { background: #FFF7C2 !important; color: #1F2A2E; }
 html.dark .rs-toolkit-warmup { background: #E9DF9E !important; }
 html.dark .rs-toolkit-warmup p { color: #1F2A2E !important; }
@@ -116,7 +116,7 @@ html.dark .rs-toolkit-warmup p { color: #1F2A2E !important; }
 /* ---------- BLOG POST ---------- */
 .blog-single-header { max-width: 1120px !important; margin-left: auto !important; margin-right: auto !important; }
 .blog-single-title { font-size: clamp(2.1rem, 4.4vw, 3.2rem) !important; line-height: 1.06 !important; max-width: 22ch; }
-.blog-single-desc { font-family: 'Fraunces', serif; font-style: italic; font-size: 1.2rem !important; color: var(--ink-light) !important; max-width: 60ch; }
+.blog-single-desc { font-family: 'Fraunces','Fraunces Fallback','Fraunces Fallback Times', serif; font-style: italic; font-size: 1.2rem !important; color: var(--ink-light) !important; max-width: 60ch; }
 .blog-single-meta { gap: 0 !important; }
 .blog-single-meta > * + *::before { content: '·'; margin: 0 .55em; color: var(--ink-muted); }
 .blog-pillar, .bl-pillar { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; font-weight: 700 !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--pill, var(--copper)) !important; }
@@ -159,7 +159,7 @@ html.dark .rs-toolkit-warmup p { color: #1F2A2E !important; }
 .bl-hero { background: transparent !important; border: 0 !important; padding-bottom: 8px !important; }
 .bl-hero-inner { background: var(--surface-card) !important; border: 1.5px solid var(--ink-pen) !important; border-radius: 4px !important; box-shadow: 6px 6px 0 var(--chlorophyll) !important; position: relative; }
 .bl-hero-kicker { gap: 0 !important; align-items: baseline; flex-wrap: wrap; }
-.bl-hero-kicker > * + *::before { content: '·'; margin: 0 .55em; color: var(--ink-muted); font: 400 14px 'Atkinson Hyperlegible', sans-serif; }
+.bl-hero-kicker > * + *::before { content: '·'; margin: 0 .55em; color: var(--ink-muted); font: 400 14px 'Atkinson Hyperlegible','Atkinson Fallback', sans-serif; }
 .bl-kicker-label { background: none !important; border: 0 !important; padding: 0 !important; font: 600 26px/1 var(--hand) !important; color: var(--phenol) !important; letter-spacing: 0 !important; text-transform: none !important; }
 .bl-hero-title { font-size: clamp(2rem, 4.2vw, 3rem) !important; line-height: 1.06 !important; }
 .bl-hero-cta { display: inline-block; font-weight: 700; color: var(--ink-pen) !important; border-bottom: 2px solid var(--copper); padding-bottom: 2px; }
@@ -176,7 +176,7 @@ html.dark .rs-toolkit-warmup p { color: #1F2A2E !important; }
 .bl-card[data-hidden="true"] { display: none !important; }
 .bl-card:hover { background: color-mix(in srgb, var(--highlighter) 14%, transparent) !important; }
 .bl-card-date { font: 600 26px/1 var(--hand); color: var(--ink-pen); }
-.bl-card-date small { display: block; font: 400 13px 'Atkinson Hyperlegible', sans-serif; color: var(--ink-muted); margin-top: 4px; }
+.bl-card-date small { display: block; font: 400 13px 'Atkinson Hyperlegible','Atkinson Fallback', sans-serif; color: var(--ink-muted); margin-top: 4px; }
 .bl-card-title { font-size: 1.32rem !important; line-height: 1.22 !important; margin: 0 0 6px !important; color: var(--ink-pen) !important; }
 .bl-card-desc { margin: 0 !important; color: var(--ink-light) !important; font-size: 15px !important; -webkit-line-clamp: unset !important; display: block !important; }
 .bl-card-meta { display: flex !important; flex-direction: column; gap: 4px; font-size: 14px; color: var(--ink-muted); text-align: right; }
@@ -213,7 +213,7 @@ html.dark .rs-toolkit-warmup p { color: #1F2A2E !important; }
 .gcard:hover .gcard-screenshot, .gcard:focus-visible .gcard-screenshot { transform: rotate(0deg) scale(1.02); }
 .gcard-play-overlay { display: none !important; }
 .gcard-subject { position: absolute !important; left: 12px !important; bottom: -14px !important; top: auto !important; z-index: 3; background: var(--ink-pen) !important; color: var(--paper) !important;
-  border-radius: 2px !important; padding: 5px 10px !important; font: 700 13px/1 'Atkinson Hyperlegible', sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; }
+  border-radius: 2px !important; padding: 5px 10px !important; font: 700 13px/1 'Atkinson Hyperlegible','Atkinson Fallback', sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; }
 .gcard-body { padding: 26px 4px 0 !important; background: none !important; }
 .gcard-body h2 { color: var(--ink-pen) !important; font-size: 1.5rem !important; }
 .gcard-body p { color: var(--ink-light) !important; }
@@ -228,17 +228,17 @@ body:has(.games-showcase) { background-color: var(--paper) !important; }
 
 /* ---------- ABOUT ---------- */
 .abn { max-width: 1120px; margin: 0 auto; padding: 0 24px 40px; }
-.abn h2 { font-family: 'Fraunces', serif; font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.1; margin: 0 0 14px; color: var(--ink-pen); }
+.abn h2 { font-family: 'Fraunces','Fraunces Fallback','Fraunces Fallback Times', serif; font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.1; margin: 0 0 14px; color: var(--ink-pen); }
 .abn-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; padding: 56px 0 40px; border-bottom: 1.5px solid var(--ink-pen); }
 .abn-hi { font-size: 32px; color: var(--phenol); margin: 0 0 8px; }
-.abn-hero h1 { font-family: 'Fraunces', serif; font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.05; margin: 0 0 18px; color: var(--ink-pen); }
+.abn-hero h1 { font-family: 'Fraunces','Fraunces Fallback','Fraunces Fallback Times', serif; font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.05; margin: 0 0 18px; color: var(--ink-pen); }
 .abn-lead { font-size: 1.15rem; line-height: 1.6; color: var(--ink-light); max-width: 52ch; margin: 0; }
 .abn-desk { margin: 0; }
 .abn-desk figcaption, .abn-stairs figcaption { font-size: 24px; color: var(--chlorophyll); text-align: center; margin-top: 4px; transform: rotate(-1deg); }
 .abn-story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 48px; align-items: center; padding: 56px 0; --acc: var(--copper); }
 .abn-story-text p { font-size: 1.1rem; line-height: 1.65; margin: 0 0 12px; color: var(--ink-light); }
 .abn-story-text strong { color: var(--copper); }
-.abn-punch { font-family: 'Fraunces', serif; font-size: 1.35rem !important; color: var(--ink-pen) !important; margin-top: 18px !important; }
+.abn-punch { font-family: 'Fraunces','Fraunces Fallback','Fraunces Fallback Times', serif; font-size: 1.35rem !important; color: var(--ink-pen) !important; margin-top: 18px !important; }
 .abn-stairs { margin: 0; padding: 18px; background: var(--surface-card); border: 1.5px solid var(--ink-pen); box-shadow: 6px 6px 0 var(--copper); transform: rotate(.8deg); }
 .abn-link { display: inline-block; margin-top: 10px; font-weight: 700; color: var(--ink-pen); border-bottom: 2px solid var(--copper); padding-bottom: 2px; }
 .abn-link::after { content: ' →'; }
@@ -246,7 +246,7 @@ body:has(.games-showcase) { background-color: var(--paper) !important; }
 .abn-belief-list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; counter-reset: b; }
 .abn-belief-list li { counter-increment: b; position: relative; padding: 0 0 0 52px; }
 .abn-belief-list li::before { content: counter(b); position: absolute; left: 0; top: -6px; font: 700 48px/1 var(--hand); color: var(--tone); }
-.abn-belief-list h3 { font-family: 'Fraunces', serif; font-size: 1.25rem; margin: 0 0 6px; color: var(--ink-pen); }
+.abn-belief-list h3 { font-family: 'Fraunces','Fraunces Fallback','Fraunces Fallback Times', serif; font-size: 1.25rem; margin: 0 0 6px; color: var(--ink-pen); }
 .abn-belief-list p { margin: 0; color: var(--ink-light); line-height: 1.55; }
 .abn-why { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 48px; align-items: start; padding: 48px 0; border-top: 1px dashed color-mix(in srgb, var(--ink-pen) 35%, transparent); --acc: var(--iodine); }
 .abn-why-text p { font-size: 1.08rem; line-height: 1.65; color: var(--ink-light); margin: 0 0 12px; }
@@ -258,7 +258,7 @@ body:has(.games-showcase) { background-color: var(--paper) !important; }
 .abn-sub { color: var(--ink-light); font-style: italic; margin: 0 0 18px; }
 .abn-people-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin: 0 0 8px; }
 .abn-people-list > div { padding: 14px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink-pen) 20%, transparent); }
-.abn-people-list dt { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.15rem; color: var(--ink-pen); }
+.abn-people-list dt { font-family: 'Fraunces','Fraunces Fallback','Fraunces Fallback Times', serif; font-weight: 600; font-size: 1.15rem; color: var(--ink-pen); }
 .abn-people-list dt span { font: 600 21px var(--hand); color: var(--phenol); margin-left: 8px; }
 .abn-people-list dd { margin: 4px 0 0; color: var(--ink-light); }
 .abn-blog { padding: 48px 0; border-top: 1px dashed color-mix(in srgb, var(--ink-pen) 35%, transparent); --acc: var(--copper); max-width: 760px; }

@@ -1,4 +1,4 @@
-{{ define "head" }}<link rel="stylesheet" href="/css/rubric-pack.css?v=20261205a">{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/rubric-pack.css" "/css/rubric-pack.css" }}">{{ end }}
 {{ define "main" }}
 <div class="rpl">
   {{ partial "rubric-pack-cta.html" (dict "variant" "card" "id" "top") }}
@@ -19,4 +19,4 @@
   <p class="rpl-note">These are teacher-written, student-friendly descriptions to help students understand MYP assessment. They are not the official IB assessment criteria: always mark with the official criteria and task-specific clarifications for your year level. MYP and International Baccalaureate are trademarks of the International Baccalaureate Organization, which has not endorsed this resource.</p>
 </div>
 {{ end }}
-{{ define "scripts" }}<script src="/js/rubric-pack.js?v=20261205a" defer></script>{{ end }}
+{{ define "scripts" }}<script src="{{ partialCached "asset.html" "/js/rubric-pack.js" "/js/rubric-pack.js" }}" defer></script>{{ end }}

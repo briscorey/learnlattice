@@ -51,7 +51,7 @@ def card_html(title, topic, grades, bench_b64):
     c, w = COLOURS[key]
     g = ("Grades %s–%s" % (grades[0], grades[-1]) if len(grades) > 1 else "Grade %s" % grades[0]) if grades else "Grades 6–9"
     return f"""<!doctype html><html><head><style>
-@font-face{{font-family:F;src:url({font('fraunces-latin-soft-normal.woff2')})}}
+@font-face{{font-family:F;src:url({font('fraunces-latin-wght-normal.woff2')})}}
 @font-face{{font-family:A;font-weight:400;src:url({font('atkinson-hyperlegible-latin-400-normal.woff2')})}}
 @font-face{{font-family:A;font-weight:700;src:url({font('atkinson-hyperlegible-latin-700-normal.woff2')})}}
 @font-face{{font-family:C;src:url({font('caveat-latin-wght-normal.woff2')})}}

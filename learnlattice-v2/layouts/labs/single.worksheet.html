@@ -21,8 +21,8 @@
 <meta property="og:image" content="{{ .Site.BaseURL }}img/og/labs/{{ $slug }}.jpg">
 <meta property="og:url" content="{{ $wsURL }}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/fonts.css?v=20261204">
-<link rel="stylesheet" href="/css/worksheet.css?v=20261205a">
+<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/fonts.css" "/css/fonts.css" }}">
+<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet.css" "/css/worksheet.css" }}">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LearningResource","name":{{ printf "%s worksheet" .Title | jsonify }},"url":{{ $wsURL | jsonify }},
  "learningResourceType":["Worksheet","Lab report template"],"isAccessibleForFree":true,"educationalLevel":{{ .Params.grades | default slice | jsonify }},

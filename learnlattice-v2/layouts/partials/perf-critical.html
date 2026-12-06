@@ -1,0 +1,8 @@
+{{- /* The inlined critical CSS resource for this page, or nil. Disabled in `hugo -e critical-gen` (the build
+       tools/gen_critical_css.py measures, with every stylesheet render-blocking). */ -}}
+{{- $r := false -}}
+{{- if ne hugo.Environment "critical-gen" -}}
+  {{- $t := partial "perf-type.html" . -}}
+  {{- with $t -}}{{- with resources.Get (printf "critical/%s.css" .) -}}{{- $r = . -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- return $r -}}

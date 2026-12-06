@@ -1,6 +1,6 @@
 /* LearnLattice virtual labs */
 .lab{--lab-well:#f4f7fb;--lab-glass:#7aa6c9;--lab-ink:var(--ink,#134E4A);--lab-muted:var(--ink-muted,#5f8a82);--lab-card:var(--surface-card,#fff);--lab-line:var(--border,#d5e5e0);--lab-accent:var(--teal,#1F6FB2);
-  display:grid;gap:14px;color:var(--lab-ink);font-family:'Atkinson Hyperlegible',sans-serif}
+  display:grid;gap:14px;color:var(--lab-ink);font-family:'Atkinson Hyperlegible','Atkinson Fallback',sans-serif}
 html.dark .lab{--lab-well:#0b1424;--lab-glass:#8cbdeb}
 .lab-top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px}
 .lab-bench,.lab-particles,.lab-graph,.lab-table-wrap{margin:0;background:var(--lab-card);border:1px solid var(--lab-line);border-radius:12px;padding:12px}
@@ -206,7 +206,7 @@ html.dark .lab-ws{background:linear-gradient(120deg,rgba(243,154,196,.12),rgba(1
 .lab-ws-icon{font-size:30px;width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.08)}
 html.dark .lab-ws-icon{background:#1e293b}
 .lab-ws-text{flex:1 1 280px;display:grid;gap:3px}
-.lab-ws-text b{font-family:'Fraunces',serif;font-size:19px}
+.lab-ws-text b{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;font-size:19px}
 .lab-ws-text span{font-size:14px;color:var(--ink-muted);line-height:1.45}
 .lab-ws-btns{display:flex;flex-wrap:wrap;gap:8px}
 .lab-ws-btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;color:#fff;

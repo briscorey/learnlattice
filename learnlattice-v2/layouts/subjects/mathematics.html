@@ -1,4 +1,4 @@
-{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a">{{ end }}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/maths-hub.css") }}{{ end }}
 {{ define "main" }}
 {{- $items := partial "maths/collect.html" "" -}}
 {{- $branches := slice
@@ -94,5 +94,5 @@
 
 {{ with .Content }}<div class="mh-content">{{ . }}</div>{{ end }}
 </div>
-<script src="/js/maths-hub.js?v=20261205a" defer></script>
+<script src="{{ partialCached "asset.html" "/js/maths-hub.js" "/js/maths-hub.js" }}" defer></script>
 {{ end }}

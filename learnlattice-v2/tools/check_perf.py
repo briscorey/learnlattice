@@ -1,0 +1,307 @@
+#!/usr/bin/env python3
+"""Performance budget for the built site: python3 tools/check_perf.py PUBLIC_DIR [-v]
+
+Fails (exit 1) when a change makes pages slower in a way we have already fixed once:
+
+ 1. Byte budgets per page type (BUDGETS below): HTML, the CSS a page links (local files), the JS it loads
+    up front (local <script src>; lazy-loaded modules not counted), and the inlined critical CSS.
+ 2. No render-blocking third-party CSS (<link rel=stylesheet href=https://...> outside <noscript>) and no
+    third-party <script src> without async/defer. A preconnect only to an origin the page really uses.
+ 3. The pages each critical CSS file was sampled from inline it (<style data-critical>), and no page that
+    inlines critical CSS has a render-blocking local stylesheet (they load CSS with preload + swap).
+ 4. Every <img> has width and height (no layout shift while images load).
+ 5. Every local /css/ and /js/ file is referenced with a version that cannot go stale: a fingerprinted
+    file name (Hugo `fingerprint`) or ?v= equal to the first 10 hex of the file's SHA-256 (partial
+    asset.html). /css/*, /js/*, /fonts/* are cached for a year as immutable (static/_headers), so a
+    hand-typed ?v= that was not bumped serves the old file to returning visitors.
+    Exceptions: tools/check_perf_allow.yaml (page path glob + asset + reason), reported when stale.
+ 6. Font preloads use exactly a URL that the page's CSS uses (otherwise the font downloads twice).
+ 7. assets/critical/*.css are up to date: the source hash in each header equals the hash of the CSS it
+    was generated from (re-run python3 tools/gen_critical_css.py).
+ 8. static/_headers keeps the cache rules this relies on.
+
+Pages copied verbatim from static/ (games, interactives...) are skipped: they are not built by layouts.
+"""
+import fnmatch
+import glob
+import hashlib
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CRITICAL_DIR = os.path.join(ROOT, "assets", "critical")
+ALLOW_FILE = os.path.join(ROOT, "tools", "check_perf_allow.yaml")
+KB = 1024
+
+# Budgets in bytes (raw, before Brotli). Set ~15-25% above the December 2026 optimised build; raise one
+# only on purpose, in the same pull request as the change that needs it, and say why.
+BUDGETS = {
+    #              html (incl. inline critical)  css (linked)  js (upfront)  critical (inline)
+    "home":      dict(html=90 * KB, css=360 * KB, js=60 * KB, critical=40 * KB),
+    "maths-hub": dict(html=230 * KB, css=390 * KB, js=60 * KB, critical=48 * KB),
+    "resource":  dict(html=200 * KB, css=360 * KB, js=105 * KB, critical=64 * KB),
+    "pack":      dict(html=200 * KB, css=390 * KB, js=105 * KB, critical=72 * KB),
+    "blog":      dict(html=120 * KB, css=370 * KB, js=60 * KB, critical=40 * KB),
+    "lab":       dict(html=90 * KB, css=400 * KB, js=200 * KB, critical=40 * KB),
+    "worksheet": dict(html=80 * KB, css=430 * KB, js=110 * KB, critical=0),
+    "other":     dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=0),
+}
+
+
+def read_bytes(path):
+    with open(path, "rb") as fh:
+        return fh.read()
+
+
+def read_text(path, limit=-1):
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        return fh.read(limit)
+
+
+# ── shared with tools/gen_critical_css.py ──────────────────────────────────────────────────────────
+def bundle_files():
+    """The static/css files bundled by layouts/partials/critical-css.html, in order."""
+    src = read_text(os.path.join(ROOT, "layouts", "partials", "critical-css.html"))
+    m = re.search(r"\$files := slice ((?:\"[a-z0-9-]+\" ?)+)", src)
+    return re.findall(r'"([a-z0-9-]+)"', m.group(1))
+
+
+def page_css_tokens(hrefs):
+    """Stylesheet hrefs of a page -> tokens: 'bundle' for the site bundle, else the static/css file stem."""
+    out = []
+    for h in hrefs:
+        h = re.sub(r"\?.*$", "", h)
+        if not h.startswith("/css/"):
+            continue
+        tok = "bundle" if re.match(r"/css/site\.min(\.[0-9a-f]+)?\.css$", h) else h[len("/css/"):-len(".css")]
+        if tok not in out:
+            out.append(tok)
+    return out
+
+
+def critical_sources_hash(tokens):
+    h = hashlib.sha256()
+    for tok in tokens:
+        names = bundle_files() if tok == "bundle" else [tok]
+        for n in names:
+            h.update(n.encode() + b"\n")
+            h.update(read_bytes(os.path.join(ROOT, "static", "css", n + ".css")))
+    h.update(read_bytes(os.path.join(ROOT, "tools", "gen_critical_css.py")))
+    return h.hexdigest()[:16]
+
+
+# ── helpers ─────────────────────────────────────────────────────────────────────────────────────────
+def sha10(path):
+    return hashlib.sha256(read_bytes(path)).hexdigest()[:10]
+
+
+def load_allow():
+    if not os.path.exists(ALLOW_FILE):
+        return []
+    import yaml
+    return yaml.safe_load(read_text(ALLOW_FILE)) or []
+
+
+def page_type(rel, html):
+    m = re.search(r'<style data-critical="([a-z-]+)"', html)
+    if m:
+        return m.group(1)
+    if rel == "index.html":
+        return "home"
+    if rel.startswith("worksheets/"):
+        return "worksheet"
+    if re.match(r"resources/[^/]+/index\.html$", rel):
+        return "pack" if 'class="pack-' in html or "/css/pack.css" in html else "resource"
+    if re.match(r"blog/(?!page/)[^/]+/index\.html$", rel):
+        return "blog"
+    if re.match(r"labs/[^/]+/index\.html$", rel):
+        return "lab"
+    if re.match(r"subjects/(mathematics|algebra|geometry|statistics|fractions|number-sense)/index\.html$", rel):
+        return "maths-hub"
+    return "other"
+
+
+def attrs(tag):
+    """Attributes of one tag; quoted values are consumed whole, so rel="stylesheet" inside an onload='...' is not an attribute."""
+    return {k.lower(): (d if d is not None and q == '"' else s) for k, q, d, s in
+            ((m.group(1), m.group(2)[:1], m.group(3), m.group(4)) for m in
+             re.finditer(r'([a-zA-Z-]+)=("([^"]*)"|\'([^\']*)\')', tag))}
+
+
+def strip_noscript(html):
+    return re.sub(r"<noscript>.*?</noscript>", "", html, flags=re.S)
+
+
+def main(argv):
+    verbose = "-v" in argv
+    args = [a for a in argv if not a.startswith("-")]
+    if not args:
+        print(__doc__)
+        return 2
+    public = args[0]
+    errors, notes = [], []
+    allow = load_allow()
+    allow_used = set()
+    static_root = os.path.join(ROOT, "static")
+    sizes = {}
+    worst = {}
+
+    def local_file(url):
+        path = re.sub(r"[?#].*$", "", url)
+        f = os.path.join(public, path.lstrip("/"))
+        return f if os.path.isfile(f) else None
+
+    def allowed(rel, asset):
+        for i, a in enumerate(allow):
+            if fnmatch.fnmatch(rel, a["page"]) and asset == a["asset"]:
+                allow_used.add(i)
+                return True
+        return False
+
+    pages = sorted(glob.glob(os.path.join(public, "**", "*.html"), recursive=True))
+    checked = 0
+    for f in pages:
+        rel = os.path.relpath(f, public).replace(os.sep, "/")
+        if os.path.exists(os.path.join(static_root, rel)):
+            continue  # copied verbatim from static/
+        html = read_text(f)
+        if "<head" not in html or 'http-equiv="refresh"' in html[:600]:
+            continue  # alias / redirect stubs
+        checked += 1
+        ptype = page_type(rel, html)
+        live = strip_noscript(html)
+        head = live.split("</head>", 1)[0]
+
+        # 2. third-party CSS / JS / preconnect
+        for tag in re.findall(r"<link\b[^>]*>", live):
+            a = attrs(tag)
+            if a.get("rel") == "stylesheet" and a.get("href", "").startswith(("http:", "https:", "//")):
+                errors.append("%s: render-blocking third-party stylesheet %s (load it with preload + swap, or self-host)" % (rel, a["href"]))
+            if a.get("rel") == "preconnect":
+                origin = a.get("href", "").rstrip("/")
+                if origin and html.count(origin) < 2:
+                    errors.append("%s: preconnect to %s, which the page never uses" % (rel, origin))
+        for tag in re.findall(r"<script\b[^>]*\bsrc=\"(?:https?:)?//[^>]*>", head):
+            if not re.search(r"\s(async|defer)\b", tag) and 'type="module"' not in tag:
+                errors.append("%s: third-party script without async/defer in <head>: %s" % (rel, tag[:120]))
+
+        # collect local CSS/JS
+        css_urls, blocking_local, js_urls, preload_fonts = [], [], [], []
+        for tag in re.findall(r"<link\b[^>]*>", html):
+            a = attrs(tag)
+            href = a.get("href", "")
+            if not href.startswith("/"):
+                continue
+            if a.get("rel") == "stylesheet" or (a.get("rel") == "preload" and a.get("as") == "style"):
+                if href not in css_urls:
+                    css_urls.append(href)
+            if a.get("rel") == "preload" and a.get("as") == "font":
+                preload_fonts.append(href)
+        for tag in re.findall(r"<link\b[^>]*>", live):
+            a = attrs(tag)
+            if a.get("rel") == "stylesheet" and a.get("href", "").startswith("/") and a.get("media", "all") != "print":
+                blocking_local.append(a["href"])
+        for src in re.findall(r"<script\b[^>]*\bsrc=[\"'](/[^\"']+)[\"']", html):
+            js_urls.append(src)
+
+        # 5. versions
+        for url in css_urls + js_urls:
+            path = re.sub(r"[?#].*$", "", url)
+            if not path.startswith(("/css/", "/js/")):
+                continue
+            lf = local_file(url)
+            if not lf:
+                errors.append("%s: %s is missing from the build" % (rel, path))
+                continue
+            if re.search(r"\.[0-9a-f]{16,}\.(css|js)$", path):
+                continue  # fingerprinted name
+            m = re.search(r"[?&]v=([^&#]+)", url)
+            if m and m.group(1) == sha10(lf):
+                continue
+            if allowed(rel, path):
+                continue
+            errors.append("%s: %s has %s: use {{ partialCached \"asset.html\" \"%s\" \"%s\" }} (content version)" % (
+                rel, path, "a hand-typed version ?v=%s" % m.group(1) if m else "no version", path, path))
+
+        # 6. font preloads must match the CSS
+        css_text = "".join(read_text(local_file(u)) for u in css_urls if local_file(u))
+        css_text += "".join(re.findall(r"<style[^>]*>(.*?)</style>", html, re.S))
+        for fu in preload_fonts:
+            if "url(%s)" % fu not in css_text and "url('%s')" % fu not in css_text and 'url("%s")' % fu not in css_text:
+                errors.append("%s: font preload %s does not match any url() in the page's CSS (it would download twice)" % (rel, fu))
+
+        # 4. images
+        for tag in re.findall(r"<img\b[^>]*>", html):
+            a = attrs(tag)
+            if not (a.get("width") and a.get("height")):
+                errors.append("%s: <img src=\"%s\"> without width and height" % (rel, a.get("src", "?")[:80]))
+
+        # 3. critical CSS
+        crit = re.search(r'<style data-critical="[a-z-]+">(.*?)</style>', html, re.S)
+        crit_bytes = len(crit.group(1).encode()) if crit else 0
+        if crit and blocking_local:
+            errors.append("%s: render-blocking stylesheet(s) on a page with critical CSS: %s (use partial css.html)" % (rel, " ".join(blocking_local)))
+
+        # 1. budgets
+        b = BUDGETS[ptype]
+        meas = dict(
+            html=len(html.encode()),
+            css=sum(os.path.getsize(local_file(u)) for u in css_urls if local_file(u)),
+            js=sum(os.path.getsize(local_file(u)) for u in js_urls if local_file(u)),
+            critical=crit_bytes,
+        )
+        for k, v in meas.items():
+            if b[k] and v > b[k]:
+                errors.append("%s (%s): %s %d KB over the %d KB budget" % (rel, ptype, k, v // KB, b[k] // KB))
+            w = worst.setdefault(ptype, {})
+            if v > w.get(k, (0, ""))[0]:
+                w[k] = (v, rel)
+        sizes[ptype] = sizes.get(ptype, 0) + 1
+
+    # 7. critical files up to date
+    for cf in sorted(glob.glob(os.path.join(CRITICAL_DIR, "*.css"))):
+        head = read_text(cf, 2000)
+        ms, mh = re.search(r"sources: ([^\n]+)", head), re.search(r"source-hash: ([0-9a-f]+)", head)
+        name = os.path.basename(cf)
+        if not (ms and mh):
+            errors.append("assets/critical/%s: no generator header: run python3 tools/gen_critical_css.py" % name)
+            continue
+        try:
+            now = critical_sources_hash(ms.group(1).split())
+        except FileNotFoundError as e:
+            now = "missing %s" % e.filename
+        for url in (re.search(r"sampled: ([^*]+)\*/", head) or re.search("()", "")).group(1).split():
+            sp = os.path.join(public, url.strip("/"), "index.html")
+            if os.path.exists(sp) and '<style data-critical="%s">' % name[:-4] not in read_text(sp):
+                errors.append("%s: sampled %s page does not inline its critical CSS (layouts/partials/perf-type.html?)" % (url, name[:-4]))
+        if now != mh.group(1):
+            errors.append("assets/critical/%s is out of date (its CSS changed): run python3 tools/gen_critical_css.py %s" % (name, name[:-4]))
+
+    # 8. cache headers
+    hdr = read_text(os.path.join(ROOT, "static", "_headers"))
+    for path, must in (("/css/*", "immutable"), ("/js/*", "immutable"), ("/fonts/*", "immutable"), ("/*", "stale-while-revalidate")):
+        block = re.search(r"^%s\n((?:[ \t]+.*\n?)+)" % re.escape(path), hdr, re.M)
+        if not block or must not in block.group(1):
+            errors.append("static/_headers: %s must keep a Cache-Control with %s" % (path, must))
+
+    for i, a in enumerate(allow):
+        if i not in allow_used:
+            notes.append("stale allowlist entry in tools/check_perf_allow.yaml: %s %s (delete it)" % (a["page"], a["asset"]))
+
+    if verbose:
+        for t in sorted(worst):
+            print("  %-10s %4d pages  " % (t, sizes[t]) + "  ".join(
+                "%s max %d KB (%s)" % (k, v[0] // KB, v[1]) for k, v in worst[t].items() if v[0]))
+    for n in notes:
+        print("note: " + n)
+    for e in errors[:200]:
+        print("FAIL " + e)
+    if len(errors) > 200:
+        print("... and %d more" % (len(errors) - 200))
+    print("check_perf: %d pages, %d failure(s), %d note(s)" % (checked, len(errors), len(notes)))
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

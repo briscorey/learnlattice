@@ -77,6 +77,8 @@ Third, distinguish between language errors and mathematical errors when assessin
 - [Which Fractions Terminate?](/resources/which-fractions-terminate/). Grade 6, Grade 7
 - [Why Does Dividing by a Half Make You Bigger?](/resources/why-does-dividing-by-half-make-you-bigger/). Grade 6, Grade 7
 
+For the simple and more complex familiar problems in the lower bands, secure procedures still matter. The free [maths worksheet generators](/worksheets/) make a new practice sheet at bronze, silver or gold every click, with an answer key and worked solutions, so you can give each student the right level before a Criterion A task.
+
 See also: [Criterion A Rubric Reference Card](/assessment/criterion-a/) for a printable desk reference with student voice examples at every level.
 
 

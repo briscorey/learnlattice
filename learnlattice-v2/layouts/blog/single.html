@@ -7,7 +7,7 @@
   {{ $headerImgFile := printf "img/blog/%s.svg" $slug }}
   {{ if fileExists (printf "static/%s" $headerImgFile) }}
   <div class="blog-header-image">
-    <img src="/{{ $headerImgFile }}" alt="" loading="eager" aria-hidden="true">
+    <img src="/{{ $headerImgFile }}" alt="" width="1200" height="400" loading="lazy" decoding="async" aria-hidden="true">
   </div>
   {{ end }}
 
@@ -90,5 +90,5 @@
 
 {{ end }}
 
-{{ define "head" }}{{ if gt (len (intersect (.Params.tags | default slice) (slice "Criterion A" "Criterion B" "Criterion C" "Criterion D"))) 0 }}<link rel="stylesheet" href="/css/rubric-pack.css?v=20261205a">{{ end }}{{ end }}
-{{ define "scripts" }}{{ if gt (len (intersect (.Params.tags | default slice) (slice "Criterion A" "Criterion B" "Criterion C" "Criterion D"))) 0 }}<script src="/js/rubric-pack.js?v=20261205a" defer></script>{{ end }}{{ end }}
+{{ define "head" }}{{ if gt (len (intersect (.Params.tags | default slice) (slice "Criterion A" "Criterion B" "Criterion C" "Criterion D"))) 0 }}{{ partial "css.html" (dict "page" . "href" "/css/rubric-pack.css") }}{{ end }}{{ end }}
+{{ define "scripts" }}{{ if gt (len (intersect (.Params.tags | default slice) (slice "Criterion A" "Criterion B" "Criterion C" "Criterion D"))) 0 }}<script src="{{ partialCached "asset.html" "/js/rubric-pack.js" "/js/rubric-pack.js" }}" defer></script>{{ end }}{{ end }}

@@ -1,0 +1,9 @@
+{{- /* A page-specific stylesheet: (dict "page" . "href" "/css/pack.css"). Content-versioned. On pages with
+       inlined critical CSS it loads without blocking the first paint (preload + swap, <noscript> fallback);
+       elsewhere it is an ordinary render-blocking link. */ -}}
+{{- $url := partialCached "asset.html" .href .href -}}
+{{- if partial "perf-critical.html" .page -}}
+<link rel="preload" as="style" href="{{ $url }}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="{{ $url }}"></noscript>
+{{- else -}}
+<link rel="stylesheet" href="{{ $url }}">
+{{- end -}}

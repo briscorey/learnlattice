@@ -6,7 +6,8 @@
 (function () {
   'use strict';
   var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var V = '20261204c';
+  /* Version for lazy-loaded /js/ll/*.js: a content hash of that folder, set by baseof.html (data-ll-v). */
+  var V = (document.currentScript && document.currentScript.getAttribute('data-ll-v')) || '20261204c';
   window.LL = window.LL || { reducedMotion: RM, mods: {} };
 
   /* ── Flip cards (misconceptions) ── */

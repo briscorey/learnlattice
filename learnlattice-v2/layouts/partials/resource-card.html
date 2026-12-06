@@ -29,7 +29,7 @@
 <a class="resource-card" href="{{ .RelPermalink }}" data-subject="{{ $subjectColor }}">
   {{ if .Params.teacher_moves }}<span class="resource-tm-badge" title="Has Teacher Moves"></span>{{ end }}
   <div class="resource-thumb rc-{{ $subjectColor }}">
-    <img class="resource-thumb-svg" src="/img/subjects/{{ $svgFile }}.svg" alt="" loading="lazy" aria-hidden="true">
+    <img class="resource-thumb-svg" src="/img/subjects/{{ $svgFile }}.svg" alt="" width="200" height="200" loading="lazy" decoding="async" aria-hidden="true">
     {{ with .Params.formula }}<div class="formula">{{ . }}</div>{{ end }}
     <div class="resource-thumb-overlay">
       <span class="resource-thumb-type-icon">{{ partial "icon.html" $typeIcon }}</span>

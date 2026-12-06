@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Tests for tools/check_perf.py: each rule fires on a small fake build, and a clean page passes."""
+import contextlib
+import hashlib
+import io
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "tools"))
+import check_perf  # noqa: E402
+
+JS = b"console.log(1)\n"
+JSV = hashlib.sha256(JS).hexdigest()[:10]
+CSS = b"@font-face{font-family:X;src:url(/fonts/x.woff2?v=abc)}body{color:red}"
+CSSV = hashlib.sha256(CSS).hexdigest()[:10]
+
+
+def page(head="", body=""):
+    return ('<!DOCTYPE html><html><head><link rel="stylesheet" href="/css/site.min.css?v=%s">%s</head>'
+            '<body>%s<script src="/js/a.js?v=%s" defer></script></body></html>' % (CSSV, head, body, JSV))
+
+
+class CheckPerfTest(unittest.TestCase):
+    def setUp(self):
+        self.pub = tempfile.mkdtemp(prefix="perf-test-")
+        for rel, data in (("css/site.min.css", CSS), ("js/a.js", JS)):
+            os.makedirs(os.path.join(self.pub, os.path.dirname(rel)), exist_ok=True)
+            open(os.path.join(self.pub, rel), "wb").write(data)
+        self._allow = check_perf.load_allow
+        check_perf.load_allow = lambda: self.allow
+        self.allow = []
+
+    def tearDown(self):
+        check_perf.load_allow = self._allow
+        shutil.rmtree(self.pub)
+
+    def run_on(self, rel, html):
+        d = os.path.join(self.pub, "zz-test", os.path.dirname(rel))
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(self.pub, "zz-test", rel), "w").write(html)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = check_perf.main([self.pub])
+        return code, out.getvalue()
+
+    def test_clean_page_passes(self):
+        code, out = self.run_on("ok/index.html", page(body='<img src="/i.png" width="10" height="10" alt="">'))
+        self.assertEqual(code, 0, out)
+
+    def test_third_party_css_blocking(self):
+        code, out = self.run_on("a/index.html", page('<link rel="stylesheet" href="https://cdn.example/x.css">'))
+        self.assertIn("render-blocking third-party stylesheet", out)
+        # preload + swap with the onload quoted by the minifier is fine; so is the <noscript> fallback
+        code, out = self.run_on("a/index.html", page(
+            '<link rel="preload" as="style" href="https://cdn.example/x.css" onload=\'this.onload=null,this.rel="stylesheet"\'>'
+            '<noscript><link rel="stylesheet" href="https://cdn.example/x.css"></noscript>'))
+        self.assertEqual(code, 0, out)
+
+    def test_sync_third_party_script(self):
+        code, out = self.run_on("a/index.html", page('<script src="https://cdn.example/x.js"></script>'))
+        self.assertIn("without async/defer", out)
+
+    def test_unused_preconnect(self):
+        code, out = self.run_on("a/index.html", page('<link rel="preconnect" href="https://cdn.example">'))
+        self.assertIn("never uses", out)
+
+    def test_img_without_dimensions(self):
+        code, out = self.run_on("a/index.html", page(body='<img src="/i.png" alt="">'))
+        self.assertIn("without width and height", out)
+
+    def test_hand_typed_version_and_allowlist(self):
+        html = page().replace("?v=%s" % JSV, "?v=20261206a")
+        code, out = self.run_on("a/index.html", html)
+        self.assertIn("hand-typed version", out)
+        self.allow = [{"page": "zz-test/a/*", "asset": "/js/a.js", "reason": "test"}]
+        code, out = self.run_on("a/index.html", html)
+        self.assertEqual(code, 0, out)
+
+    def test_stale_allowlist_reported(self):
+        self.allow = [{"page": "nowhere/*", "asset": "/js/a.js", "reason": "test"}]
+        code, out = self.run_on("a/index.html", page())
+        self.assertIn("stale allowlist entry", out)
+
+    def test_missing_version(self):
+        code, out = self.run_on("a/index.html", page().replace("?v=%s" % JSV, ""))
+        self.assertIn("no version", out)
+
+    def test_font_preload_must_match_css(self):
+        code, out = self.run_on("a/index.html", page('<link rel="preload" href="/fonts/x.woff2" as="font" type="font/woff2" crossorigin>'))
+        self.assertIn("download twice", out)
+        code, out = self.run_on("a/index.html", page('<link rel="preload" href="/fonts/x.woff2?v=abc" as="font" type="font/woff2" crossorigin>'))
+        self.assertEqual(code, 0, out)
+
+    def test_blocking_css_with_critical(self):
+        code, out = self.run_on("a/index.html", page('<style data-critical="blog">body{}</style>'))
+        self.assertIn("render-blocking stylesheet(s) on a page with critical CSS", out)
+
+    def test_budget(self):
+        code, out = self.run_on("a/index.html", page(body="x" * (310 * 1024)))
+        self.assertIn("over the 300 KB budget", out)
+
+    def test_attrs_ignores_quoted_values(self):
+        a = check_perf.attrs('<link rel="preload" as="style" href="/x.css" onload=\'this.rel="stylesheet"\'>')
+        self.assertEqual(a["rel"], "preload")
+
+    def test_critical_files_current(self):
+        # the committed assets/critical/*.css must match today's CSS (re-run tools/gen_critical_css.py)
+        import glob
+        import re
+        for cf in glob.glob(os.path.join(check_perf.CRITICAL_DIR, "*.css")):
+            head = open(cf).read(2000)
+            toks = re.search(r"sources: ([^\n]+)", head).group(1).split()
+            self.assertEqual(re.search(r"source-hash: (\w+)", head).group(1), check_perf.critical_sources_hash(toks), cf)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

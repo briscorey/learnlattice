@@ -1,7 +1,24 @@
-{{- /* One bundled, minified, fingerprinted stylesheet instead of nine separate requests.
-       Source files stay in static/css/ (some pages still load single files); order matters. */ -}}
+{{- /* Site stylesheet: one bundled, minified, fingerprinted file built from static/css (order matters).
+       Font URLs inside it get a content version (?v=) so a changed font is never served stale from the
+       one-year immutable cache; the font preloads in baseof.html use the same URLs (partial asset.html).
+       Pages with a critical CSS file (assets/critical/<type>.css, see partial perf-type.html) get that
+       inlined and load the bundle without blocking the first paint; every other page links it normally.
+       Regenerate the critical files after changing CSS: python3 tools/gen_critical_css.py (CI checks). */ -}}
 {{- $files := slice "fonts" "main" "refresh" "visual" "calm" "notebook" "notebook-pages" "polish" "visuals" "nav-colour" -}}
 {{- $css := "" -}}
 {{- range $files -}}{{- $css = printf "%s\n/* %s.css */\n%s" $css . (os.ReadFile (printf "static/css/%s.css" .)) -}}{{- end -}}
-{{- $bundle := resources.FromString "css/site.css" $css | minify | fingerprint "sha256" -}}
-<link rel="stylesheet" href="{{ $bundle.RelPermalink }}">
+{{- range uniq (findRE `/fonts/[A-Za-z0-9._-]+\.woff2` $css) -}}
+  {{- $css = replace $css (printf "url(%s)" .) (printf "url(%s)" (partialCached "asset.html" . .)) -}}
+{{- end -}}
+{{- /* Stable path + content version (not a fingerprinted file name): a page cached from an older deploy
+       still finds /css/site.min.css (Pages keeps only the latest deploy's files), never a 404. */ -}}
+{{- $bundle := resources.FromString "css/site.css" $css | minify -}}
+{{- $url := printf "%s?v=%s" $bundle.RelPermalink (substr (sha256 $bundle.Content) 0 10) -}}
+{{- /* The plain preload (href + as only) is what Cloudflare Pages turns into a 103 Early Hint. */}}
+  <link rel="preload" href="{{ $url }}" as="style">
+{{- with partial "perf-critical.html" . }}
+  <style data-critical="{{ partial "perf-type.html" $ }}">{{ (. | minify).Content | safeCSS }}</style>
+  <link rel="preload" as="style" href="{{ $url }}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="{{ $url }}"></noscript>
+{{- else }}
+  <link rel="stylesheet" href="{{ $url }}">
+{{- end }}

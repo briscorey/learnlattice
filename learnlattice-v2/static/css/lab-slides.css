@@ -40,7 +40,7 @@ body.dk{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:var(--ink
 .s-title.on,.s-idea.on,.s-go.on{display:grid}
 .t-q{font:600 30px/1.35 'Fraunces',serif;color:var(--muted);margin:0}
 .t-bench{margin:0;transform:rotate(2.5deg)}
-.t-bench img,.idea-img img,.meet figure img{width:100%;display:block;border-radius:18px;border:10px solid #fff;box-shadow:0 26px 60px rgba(31,42,46,.25)}
+.t-bench img,.idea-img img,.meet figure img{width:100%;height:auto;display:block;border-radius:18px;border:10px solid #fff;box-shadow:0 26px 60px rgba(31,42,46,.25)}
 
 /* 2 hook */
 .s-hook{text-align:center}

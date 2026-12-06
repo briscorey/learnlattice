@@ -45,7 +45,7 @@
     </div>
   {{ else }}
   <div class="rs-header rc-{{ $subjectColor }}">
-    <div class="rs-header-bg"><img src="/img/subjects/{{ $svgFile }}.svg" alt="" aria-hidden="true" loading="lazy"></div>
+    <div class="rs-header-bg"><img src="/img/subjects/{{ $svgFile }}.svg" alt="" width="200" height="200" aria-hidden="true" loading="lazy"></div>
     <div class="rs-header-content">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Home</a><span class="bc-sep">›</span>
@@ -436,7 +436,7 @@
   </div>
   <div class="cm-hint">← → arrow keys · Space to advance · T for timer · V to toggle view · Esc to exit</div>
 </div>
-<script src="/js/classroom-mode.js?v=20261204t03" defer></script>
+<script src="{{ partialCached "asset.html" "/js/classroom-mode.js" "/js/classroom-mode.js" }}" defer></script>
 <script>(function(){function s(t,p){var T=document.getElementById(t),P=document.getElementById(p);if(!T||!P)return;T.addEventListener('click',function(e){var b=e.target.closest('button[data-tk],button[data-st]');if(!b)return;var k=b.dataset.tk||b.dataset.st;T.querySelectorAll('button').forEach(function(x){x.classList.remove('active')});P.querySelectorAll('[data-tk],[data-st]').forEach(function(x){x.classList.remove('active')});b.classList.add('active');var panel=P.querySelector('[data-tk="'+k+'"],[data-st="'+k+'"]');if(panel)panel.classList.add('active')})}s('toolkitTabs','toolkitPanels');s('studentTabs','studentPanels')})()</script>
 <script>
 (function(){
@@ -503,5 +503,5 @@
 
 {{ end }}
 
-{{ define "head" }}{{ if .Params.summary_card }}<link rel="stylesheet" href="/css/pack.css?v=20261206a">{{ end }}{{ end }}
-{{ define "scripts" }}{{ if .Params.summary_card }}<script src="/js/pack.js?v=20261206a" defer></script>{{ end }}{{ end }}
+{{ define "head" }}{{ if .Params.summary_card }}{{ partial "css.html" (dict "page" . "href" "/css/pack.css") }}{{ end }}{{ end }}
+{{ define "scripts" }}{{ if .Params.summary_card }}<script src="{{ partialCached "asset.html" "/js/pack.js" "/js/pack.js" }}" defer></script>{{ end }}{{ end }}

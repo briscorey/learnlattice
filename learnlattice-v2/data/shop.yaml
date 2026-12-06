@@ -1,0 +1,34 @@
+# Email sign-ups and the shop (/shop/). Forms post straight to Buttondown: no third-party script, no tracking.
+# tools/check_built.py reads this file: every Buttondown form must post to `buttondown` with a known tag,
+# and /shop/ may show a price or a "Buy" button only for a pack with status: live AND a price.
+buttondown: "https://buttondown.com/api/emails/embed-subscribe/learnlattice"
+# Tags used by other forms on the site (the rubric pack on /free-rubric-pack/ and /welcome/).
+other_tags: ["rubric-pack"]
+
+# Free sample pack. The PDF and data/worksheets_sample_pack.json are made by tools/gen_sample_pack.py.
+sample_pack:
+  title: "Algebra starter pack"
+  subtitle: "Expanding brackets: Bronze, Silver and Gold"
+  file: "/downloads/worksheets/algebra-starter-pack.pdf"
+  tag: "sample-pack"
+  thanks_url: "/worksheets/thanks/"
+
+# Paid packs. status: waitlist (coming soon, a waitlist form) or live (needs price and buy_url).
+# Leave price empty until it is decided: /shop/ then shows no price at all.
+packs:
+  - id: g7-algebra-expanding-factorising
+    title: "Grade 7 Algebra: Expanding and Factorising unit pack"
+    status: waitlist
+    available: "spring 2027"
+    tag: "waitlist-pack-1"
+    price: ""
+    buy_url: ""
+    grades: "Grade 7 (MYP Year 2)"
+    blurb: "Everything for a Grade 7 unit on expanding and factorising single brackets, planned around lessons taught in a real classroom."
+    contents:
+      - title: "Worksheets with answer keys"
+        note: "Expanding, factorising and equations with brackets, at Bronze, Silver and Gold, each with worked solutions."
+      - title: "Lesson slides"
+        note: "Editable slides for each lesson: starters, worked examples, common mistakes and exit tickets."
+      - title: "An MYP-style assessment"
+        note: "A summative task with a task-specific mark scheme, written for MYP Criterion A."

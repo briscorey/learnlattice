@@ -1,0 +1,29 @@
+{{- /* worksheets/sample-pack.html: the free "Algebra starter pack" offer. Call with an id ("hub", "skill").
+       The email is optional: the plain download link is always there (the site promise is free, no login).
+       Data: data/shop.yaml sample_pack + data/worksheets_sample_pack.json (written by tools/gen_sample_pack.py). */ -}}
+{{- $sp := site.Data.shop.sample_pack -}}
+{{- $meta := site.Data.worksheets_sample_pack -}}
+{{- $id := . | default "main" -}}
+<section class="wso wso-pack" id="starter-pack" aria-labelledby="wso-pack-h-{{ $id }}">
+  <div class="wso-art" aria-hidden="true">
+    {{- range $i, $s := $meta.sheets }}
+    <div class="wso-paper wso-paper-{{ $s.level }}">
+      <span class="wso-paper-lv">{{ title $s.level }}</span>
+      <ol>{{ range first 4 $s.questions }}<li>{{ .q }}</li>{{ end }}</ol>
+    </div>
+    {{- end }}
+  </div>
+  <div class="wso-copy">
+    <p class="wso-kick">Free download · PDF</p>
+    <h2 id="wso-pack-h-{{ $id }}">{{ $sp.title }} <span>{{ $sp.subtitle }}</span></h2>
+    <p class="wso-lead">Three ready-to-print worksheets of {{ $meta.pack.n }} questions, with an answer key for each and step-by-step worked solutions. Made by the same generator as this page, so every answer is computed, not typed.</p>
+    <ul class="wso-ticks">
+      <li><b>Bronze, Silver, Gold</b> {{ mul $meta.pack.n (len $meta.sheets) }} questions for mixed-ability classes</li>
+      <li><b>Answer keys</b> all three levels on one page</li>
+      <li><b>Worked solutions</b> for self-marking, step by step</li>
+    </ul>
+    <p class="wso-ask">Want it in your inbox, plus an email when each new generator goes live?</p>
+    {{ partial "worksheets/signup-form.html" (dict "id" $id "tag" $sp.tag "button" "Email me the pack" "next" $sp.thanks_url) }}
+    <p class="wso-or"><a class="wso-dl" href="{{ $sp.file }}" download>Download without signing up</a> <small>PDF, {{ $meta.pages }} pages, {{ printf "%.0f" (div $meta.bytes 1024.0) }} KB. Free, no login.</small></p>
+  </div>
+</section>

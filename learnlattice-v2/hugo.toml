@@ -412,7 +412,18 @@ summaryLength = 30
 
 
 [minify]
-  disableHTML = true
+  # Minify every build (CI's plain `hugo` and Cloudflare's `hugo --minify` give the same HTML). Template
+  # indentation made up ~65% of a resource page's HTML (295 KB -> ~100 KB). Conservative HTML options:
+  # attribute quotes, end tags, <html>/<head>/<body> and default attribute values are all kept, so the
+  # markup the checks and scripts look for is unchanged; whitespace runs collapse to one character and comments go.
+  minifyOutput = true
+  [minify.tdewolff.html]
+    keepQuotes = true
+    keepEndTags = true
+    keepDocumentTags = true
+    keepDefaultAttrVals = true
+    keepSpecialComments = true
+    keepWhitespace = true   # collapse runs to one space/newline but never delete one: tdewolff otherwise drops the space before an inline <svg> (nav carets moved)
 
   [[params.featured_subjects]]
     title = "Physics"

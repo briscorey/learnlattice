@@ -1,0 +1,6 @@
+{{- /* Content version for a whole directory of static files (e.g. /js/ll, lazy-loaded by ll.js):
+       first 10 hex of the SHA-256 of all its files' contents, in name order. */ -}}
+{{- $dir := printf "static%s" . -}}
+{{- $all := "" -}}
+{{- range os.ReadDir $dir -}}{{- if not .IsDir -}}{{- $all = printf "%s%s\n%s" $all .Name (os.ReadFile (printf "%s/%s" $dir .Name)) -}}{{- end -}}{{- end -}}
+{{- return substr (sha256 $all) 0 10 -}}

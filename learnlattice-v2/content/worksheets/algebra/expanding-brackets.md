@@ -33,10 +33,13 @@ related:
   - title: "All algebra tasks"
     url: "/subjects/algebra/"
     note: "Patterns, equations, functions"
-# A matching paid pack: the box shows only when paid_pack_url is set.
-paid_pack_url: ""
-paid_pack_title: ""
-paid_pack_blurb: ""
+# A matching paid pack: the box shows only when paid_pack_url is set. While the pack is not on sale it links the
+# /shop/ waitlist and the button says "Join the waitlist" (paid_pack_cta); tools/check_built.py fails on "Buy" here.
+paid_pack_url: "/shop/#pack-g7-algebra-expanding-factorising"
+paid_pack_title: "Grade 7 Algebra: Expanding and Factorising unit pack"
+paid_pack_blurb: "Worksheets with answer keys, lesson slides and an MYP-style assessment for the whole unit, ready to teach. Join the waitlist to hear first."
+paid_pack_when: "spring 2027"
+paid_pack_cta: "Join the waitlist"
 ---
 
 ## Worked examples

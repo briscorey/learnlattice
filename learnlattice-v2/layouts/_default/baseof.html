@@ -19,13 +19,12 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="LearnLattice | MYP Investigations" href="/index.xml">
   {{ partial "seo.html" . }}
-  {{/* Preconnect to external origins */}}
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  {{/* Critical CSS inline for instant first paint (~1KB) */}}
+  {{/* Site CSS: critical rules inlined on the main page types, the full bundle loaded without blocking (partial critical-css.html) */}}
   {{ partial "critical-css.html" . }}
-  {{/* Self-hosted fonts: no Google Fonts request, so they load reliably in mainland China */}}
-  <link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/fraunces-latin-soft-normal.woff2" as="font" type="font/woff2" crossorigin>
+  {{/* Self-hosted fonts: no Google Fonts request, so they load reliably in mainland China. Preload only the two
+       above-the-fold faces; the URLs must equal the ones in the CSS bundle (content-versioned), or they download twice. */}}
+  <link rel="preload" href="{{ partialCached "asset.html" "/fonts/atkinson-hyperlegible-latin-400-normal.woff2" "/fonts/atkinson-hyperlegible-latin-400-normal.woff2" }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ partialCached "asset.html" "/fonts/fraunces-latin-wght-normal.woff2" "/fonts/fraunces-latin-wght-normal.woff2" }}" as="font" type="font/woff2" crossorigin>
   {{/* KaTeX: on any page type (resources, blog, assessment, subjects, understand...) whose body
        or front matter contains maths delimiters \( or $$. Kept conditional for performance.
        Force with `math: true`, suppress with `math: false`. */}}
@@ -34,6 +33,8 @@
   {{ if eq .Params.math true }}{{ $hasMaths = true }}{{ else if eq .Params.math false }}{{ $hasMaths = false }}{{ end }}
   {{ .Store.Set "hasMaths" $hasMaths }}
   {{ if $hasMaths }}
+  {{/* Third-party origin only where it is used (a preconnect on every page wasted a connection on slow networks) */}}
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"></noscript>
   {{ end }}
@@ -84,8 +85,8 @@
   </div>
 
   {{ block "scripts" . }}{{ end }}
-  <script src="/js/micro-interactions.js?v=20260323" defer></script>
-  {{ if eq .Section "resources" }}<script src="/js/curiosity.js?v=20261204" defer></script>{{ end }}
+  <script src="{{ partialCached "asset.html" "/js/micro-interactions.js" "/js/micro-interactions.js" }}" defer></script>
+  {{ if eq .Section "resources" }}<script src="{{ partialCached "asset.html" "/js/curiosity.js" "/js/curiosity.js" }}" defer></script>{{ end }}
 
   <!-- KaTeX auto-render (only on pages that contain maths) -->
   {{ if .Store.Get "hasMaths" }}
@@ -93,8 +94,8 @@
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(', right:'\\)',display:false}],throwOnError:false});"></script>
   {{ end }}
 
-<script src="/js/site.js?v=20260323c" defer></script>
-<script src="/js/enhance.js?v=20261203" defer></script>
-<script src="/js/ll.js?v=20261204c" defer></script>
+<script src="{{ partialCached "asset.html" "/js/site.js" "/js/site.js" }}" defer></script>
+<script src="{{ partialCached "asset.html" "/js/enhance.js" "/js/enhance.js" }}" defer></script>
+<script src="{{ partialCached "asset.html" "/js/ll.js" "/js/ll.js" }}" data-ll-v="{{ partialCached "asset-dir-version.html" "/js/ll" "/js/ll" }}" defer></script>
 </body>
 </html>

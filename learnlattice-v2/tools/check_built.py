@@ -42,6 +42,14 @@ what Google, the search box and a teacher actually get.
      out of the sitemap, in online mode and have no ad slots. The hub links every live skill. No ad code or ad slot
      anywhere in the build unless hugo.toml params.ads_enabled is true, and even then only on teacher-facing
      /worksheets/ pages.
+ 17. Email sign-ups, the free sample pack and the shop (data/shop.yaml): every Buttondown form in the build posts
+     (method post) to exactly data/shop.yaml `buttondown`, with no tag or a known tag; sample-pack and waitlist forms
+     carry a privacy note (.wso-privacy). The /worksheets/ hub and every skill page offer the starter pack with a form
+     tagged `sample_pack.tag` AND a plain "Download without signing up" link to the PDF. The PDF is built and current
+     (tools/gen_sample_pack.py check: engine + skill + script hash, PDF SHA-256 and metadata). The thanks page is built,
+     noindex, out of the sitemap, links the PDF and has no form or ad. /shop/ has a waitlist form with each waitlist pack's
+     tag and "Coming <available>"; no price ($, £, € amounts) or "Buy" on /shop/ or in a skill page's pack box unless a
+     pack has status live AND a price. No third-party <script src> on these pages.
 
 Usage: python3 tools/check_built.py PUBLIC_DIR      (exit 1 on any failure)
 """
@@ -215,6 +223,8 @@ def main(argv):
     fails.extend(check_pack_pages(pub))
     # 16. worksheet generators and the advert rules
     fails.extend(check_worksheets(pub, params, locs))
+    # 17. sign-up forms, the sample pack, the thanks page and the shop
+    fails.extend(check_offers(pub, locs))
     # 14. qRange stages cover the question bank exactly
     for g in glob.glob(os.path.join(pub, "games", "**", "*.html"), recursive=True):
         msg = check_qranges(open(g, encoding="utf-8").read())
@@ -445,6 +455,157 @@ def check_worksheets(pub, params, sitemap_locs):
             fails.append("%s has ad code or an ad slot (%s) but params.ads_enabled is false" % (rel, m.group(0)))
         elif not teacher_ws:
             fails.append("%s has ad code (%s): ads are allowed only on teacher-facing /worksheets/ pages" % (rel, m.group(0)))
+    return fails
+
+
+# ── 17. sign-up forms, the free sample pack and the shop ─────────────────────
+FORM_RE = re.compile(r"<form\b([^>]*)>(.*?)</form>", re.S | re.I)
+PRICE_RE = re.compile(r"(?:US\$|A\$|C\$|\$|£|€)\s?\d|\b\d+(?:\.\d\d)?\s?(?:USD|GBP|EUR)\b")
+
+
+def _attr(tag, name):
+    m = re.search(r'\b%s="([^"]*)"' % name, tag)
+    return m.group(1) if m else None
+
+
+def _forms(html):
+    """[(attrs, tags)] for every form posting to Buttondown."""
+    out = []
+    for m in FORM_RE.finditer(html):
+        attrs, inner = m.group(1), m.group(2)
+        if "buttondown" not in (_attr(attrs, "action") or ""):
+            continue
+        tags = [_attr(t, "value") for t in re.findall(r"<input\b[^>]*>", inner) if _attr(t, "name") == "tag"]
+        out.append((attrs, tags))
+    return out
+
+
+def _main_text(html):
+    m = re.search(r"<main\b[^>]*>(.*?)</main>", html, re.S | re.I)
+    return re.sub(r"\s+", " ", visible(m.group(1) if m else html))
+
+
+def check_offers(pub, sitemap_locs, root=None):
+    root = root or ROOT
+    fails = []
+    path = os.path.join(root, "data", "shop.yaml")
+    if not os.path.exists(path):
+        return fails
+    shop = yaml.safe_load(open(path, encoding="utf-8")) or {}
+    endpoint = shop.get("buttondown", "")
+    sp = shop.get("sample_pack") or {}
+    packs = shop.get("packs") or []
+    known = {sp.get("tag")} | {p.get("tag") for p in packs} | set(shop.get("other_tags") or [])
+    known.discard(None)
+    selling = [p for p in packs if p.get("status") == "live" and p.get("price")]
+    for p in packs:
+        if p.get("status") == "live" and not (p.get("price") and p.get("buy_url")):
+            fails.append("data/shop.yaml: pack %s is live without both price and buy_url" % p.get("id"))
+        if p.get("status") != "live" and (p.get("price") or p.get("buy_url")):
+            fails.append("data/shop.yaml: pack %s is not live but has a price or buy_url (/shop/ must not sell it yet)" % p.get("id"))
+
+    def page(url):
+        f = os.path.join(pub, url.strip("/"), "index.html") if url.endswith("/") else os.path.join(pub, url.strip("/"))
+        return open(f, encoding="utf-8").read() if os.path.exists(f) else None
+
+    # every Buttondown form in the build
+    for f in glob.glob(os.path.join(pub, "**", "*.html"), recursive=True):
+        html = open(f, encoding="utf-8", errors="ignore").read()
+        if "buttondown" not in html:
+            continue
+        rel = "/" + os.path.relpath(f, pub).replace(os.sep, "/")
+        offer_forms = 0
+        for attrs, tags in _forms(html):
+            if _attr(attrs, "action") != endpoint:
+                fails.append("%s: a Buttondown form posts to %s, not %s" % (rel, _attr(attrs, "action"), endpoint))
+            if (_attr(attrs, "method") or "").lower() != "post":
+                fails.append("%s: a Buttondown form does not use method=\"post\"" % rel)
+            for t in tags:
+                if t not in known:
+                    fails.append("%s: a Buttondown form has unknown tag %r (add it to data/shop.yaml)" % (rel, t))
+            if any(t != "rubric-pack" for t in tags) and tags:
+                offer_forms += 1
+        if offer_forms and html.count('class="wso-privacy"') < offer_forms:
+            fails.append("%s: a sample-pack or waitlist form has no privacy note (.wso-privacy) under it" % rel)
+
+    # the free sample pack
+    file_url = sp.get("file")
+    offer_pages = ["/worksheets/"]
+    if file_url:
+        if not os.path.exists(os.path.join(pub, file_url.strip("/"))):
+            fails.append("sample pack %s is not in the build" % file_url)
+        try:
+            import gen_sample_pack
+            if os.path.abspath(root) == os.path.abspath(ROOT):
+                fails.extend(gen_sample_pack.check(root))
+        except ImportError:  # pragma: no cover
+            fails.append("tools/gen_sample_pack.py is missing")
+        offer_pages[:] = ["/worksheets/"]
+        for md in glob.glob(os.path.join(root, "content", "worksheets", "**", "*.md"), recursive=True):
+            fm = front_matter(md)
+            if fm.get("skill") and fm.get("url") and fm.get("layout") != "online":
+                offer_pages.append("/" + str(fm["url"]).strip("/") + "/")
+        for url in offer_pages:
+            html = page(url)
+            if html is None:
+                continue
+            if not any(sp.get("tag") in tags for _, tags in _forms(html)):
+                fails.append("%s does not offer the sample pack with a Buttondown form tagged %r" % (url, sp.get("tag")))
+            if not re.search(r'<a\b[^>]*href="%s"[^>]*>\s*Download without signing up' % re.escape(file_url), html):
+                fails.append("%s has no plain \"Download without signing up\" link to %s (the email must stay optional)" % (url, file_url))
+    thanks = sp.get("thanks_url")
+    if thanks:
+        html = page(thanks)
+        if html is None:
+            fails.append("sample pack thanks page %s is not built" % thanks)
+        else:
+            if not re.search(r'<meta name="robots" content="noindex', html):
+                fails.append("thanks page %s must be noindex" % thanks)
+            if thanks in sitemap_locs:
+                fails.append("thanks page %s is in sitemap.xml" % thanks)
+            if file_url and ('href="%s"' % file_url) not in html:
+                fails.append("thanks page %s does not link the sample pack %s" % (thanks, file_url))
+            mm = re.search(r"<main\b[^>]*>(.*?)</main>", html, re.S | re.I)
+            if "<form" in (mm.group(1) if mm else html):
+                fails.append("thanks page %s has a form (it is the end of the sign-up)" % thanks)
+            if "data-ad-slot" in html or AD_CODE.search(html):
+                fails.append("thanks page %s has an ad slot or ad code" % thanks)
+
+    # the shop
+    shop_html = page("/shop/")
+    if packs and shop_html is None:
+        fails.append("/shop/ is not built")
+    if shop_html is not None:
+        forms = _forms(shop_html)
+        text = _main_text(shop_html)
+        for p in packs:
+            if p.get("status") == "live":
+                continue
+            if not any(p.get("tag") in tags for _, tags in forms):
+                fails.append("/shop/: no waitlist form tagged %r for %s" % (p.get("tag"), p.get("id")))
+            if p.get("available") and ("coming %s" % p["available"]).lower() not in text.lower():
+                fails.append("/shop/: %s does not say \"Coming %s\"" % (p.get("id"), p.get("available")))
+        if not selling:
+            m = PRICE_RE.search(text) or re.search(r"\bBuy\b", text, re.I)
+            if m:
+                fails.append("/shop/ shows %r but no pack has status live and a price in data/shop.yaml" % m.group(0))
+    if not selling:
+        for md in glob.glob(os.path.join(root, "content", "worksheets", "**", "*.md"), recursive=True):
+            fm = front_matter(md)
+            if not fm.get("paid_pack_url") or not fm.get("url"):
+                continue
+            html = page("/" + str(fm["url"]).strip("/") + "/") or ""
+            m = re.search(r'<aside class="ws-pack".*?</aside>', html, re.S)
+            box = re.sub(r"\s+", " ", visible(m.group(0))) if m else ""
+            hit = PRICE_RE.search(box) or re.search(r"\bBuy\b", box, re.I)
+            if hit:
+                fails.append("%s: the pack box says %r but no pack is on sale (label it \"Join the waitlist\")" % (fm["url"], hit.group(0)))
+
+    # no third-party scripts where people type their email
+    for url in sorted(set(offer_pages + ["/shop/"] + ([thanks] if thanks else []))):
+        html = page(url) or ""
+        for src in re.findall(r'<script\b[^>]*\bsrc="(https?:)?//([^"/]+)', html):
+            fails.append("%s loads a third-party script from %s (sign-up pages load first-party scripts only)" % (url, src[1]))
     return fails
 
 

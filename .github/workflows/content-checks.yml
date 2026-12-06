@@ -43,10 +43,16 @@ jobs:
           python3 tests/check_maths.test.py
           python3 tests/content_lint.test.py
           python3 tests/gen_packs.test.py
+          python3 tests/check_offers.test.py
+          python3 tests/check_perf.test.py
 
       - name: Word packs match their pages (static/downloads/packs, tools/check_packs.py)
         if: always()
         run: python3 tools/check_packs.py -v
+
+      - name: Free sample pack PDF is current with the worksheet engine (tools/gen_sample_pack.py)
+        if: always()
+        run: python3 tools/gen_sample_pack.py --check
 
       - name: Maths regression checks (data/maths_checks/*.yaml)
         if: always()
@@ -78,3 +84,7 @@ jobs:
       - name: Built-site checks (shells hidden, widgets off on assessments, KaTeX where maths is, worksheet and ad rules)
         if: always() && steps.build.outcome == 'success'
         run: python3 tools/check_built.py "$RUNNER_TEMP/public"
+
+      - name: Performance budget (bytes per page type, no render-blocking third parties, image sizes, content-versioned assets, critical CSS current)
+        if: always() && steps.build.outcome == 'success'
+        run: python3 tools/check_perf.py -v "$RUNNER_TEMP/public"

@@ -1,5 +1,12 @@
-# Cloudflare Pages — optimised headers
+# Cloudflare Pages headers. Rules apply in file order and a request gets the headers of EVERY rule it
+# matches; the same header set twice is joined with a comma (two Cache-Controls would conflict). So /*
+# sets the default Cache-Control and every narrower rule below starts with "! Cache-Control" to drop it.
+# Limits: 100 rules, 2,000 characters a line. tools/check_perf.py checks the cache rules the site relies on.
 
+# Default, which is what HTML pages get: browsers may reuse a page for 5 minutes, then show the cached copy
+# once while they fetch the new one in the background (for up to a day). Pages' own CDN copy is replaced
+# on every deploy whatever this says. CSS/JS URLs carry a content version, so a stale page still loads
+# working assets.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
@@ -7,40 +14,75 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   X-Robots-Tag: index, follow, max-snippet:-1, max-image-preview:large
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
 
+# Versioned assets: every reference carries ?v=<content hash> (partial asset.html) or a fingerprinted
+# name, so a changed file always gets a new URL: cache for a year and never revalidate.
 /css/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /js/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
-
-/img/*
-  Cache-Control: public, max-age=2592000, immutable
 
 /fonts/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
+# Still referenced with a hand-typed ?v= by layouts/worksheets (see tools/check_perf_allow.yaml): a day,
+# not a year, so an edit without a version bump cannot stick for long. Make these immutable again once
+# those layouts use partial asset.html and the allowlist entries are gone.
+/js/worksheets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/css/worksheet-generator.css
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/css/worksheet-offers.css
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/css/maths-hub.css
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Images are not versioned (same name after an edit): a week fresh, then revalidated in the background.
+/img/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
 /favicon.ico
+  ! Cache-Control
   Cache-Control: public, max-age=2592000
 
 /favicon.svg
+  ! Cache-Control
   Cache-Control: public, max-age=2592000
 
 /apple-touch-icon.png
+  ! Cache-Control
   Cache-Control: public, max-age=2592000
 
+# Standalone HTML tools (games, interactives, handouts, explainers): unversioned and fixed from time to
+# time, so an hour fresh plus a week of background revalidation (was 7 days fresh: fixes took a week).
 /*.html
-  Cache-Control: public, max-age=3600
-  X-Content-Type-Options: nosniff
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
 
 /games/*
-  Cache-Control: public, max-age=604800
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
 
 /interactives/*
-  Cache-Control: public, max-age=604800
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
 
 /handouts/*
-  Cache-Control: public, max-age=604800
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
 
 
 # Raw game, interactive and explainer files: keep them out of Google's index
@@ -79,7 +121,9 @@
   ! X-Robots-Tag
   X-Robots-Tag: noindex
 
+# Word packs and PDFs are regenerated under the same name: a day fresh, a week of background revalidation.
 /downloads/*
   ! X-Robots-Tag
   X-Robots-Tag: noindex
-  Cache-Control: public, max-age=86400
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

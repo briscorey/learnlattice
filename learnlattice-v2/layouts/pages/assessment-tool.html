@@ -103,6 +103,6 @@
   }
   @page { margin: 12mm; }
 </style>
-<script src="/js/assessment-builder.js?v={{ now.Unix }}"></script>
+<script src="{{ partialCached "asset.html" "/js/assessment-builder.js" "/js/assessment-builder.js" }}"></script>
 
 {{ end }}
