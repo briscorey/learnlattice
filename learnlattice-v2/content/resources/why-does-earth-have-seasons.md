@@ -1,7 +1,7 @@
 ---
 title: "Why Does Earth Have Seasons?"
 date: 2025-10-14
-description: "Most adults believe seasons are caused by Earth's distance from the Sun. They are wrong. This investigation uses a torch and a globe to prove that axial tilt — not distance — drives the seasons, and confronts one of the most persistent misconceptions in all of science education."
+description: "Many adults believe seasons are caused by Earth's distance from the Sun. They are wrong. This investigation uses a torch and a globe to show that axial tilt, not distance, drives the seasons, and confronts one of the most persistent misconceptions in all of science education."
 subjects:
   - "Space Science"
   - "Science"
@@ -23,7 +23,7 @@ key-concepts:
 global-contexts:
   - "Orientation in Space and Time"
 statement_of_inquiry: "The behaviour of a system depends on the arrangement and orientation of its components, not just on the distances between them."
-formula: "Earth's axial tilt = 23.4° (this single number explains all seasonal variation)"
+formula: "Earth's axial tilt = 23.4° (the reason we have seasons)"
 
 btc_practices:
   - "Visibly Random Groups"
@@ -37,7 +37,7 @@ teacher_moves:
   - title: "The killer question"
     description: "When it is summer in Australia, it is winter in England. If distance caused seasons, the whole Earth would be hot at the same time. The fact that opposite hemispheres have opposite seasons proves distance is not the answer."
   - title: "Torch and globe"
-    description: "Shine a torch on a globe. Tilt the globe 23 degrees. Walk the globe around the torch. When the Northern Hemisphere tilts toward the torch, the light hits at a steep angle — concentrated and warm. When it tilts away, the same light is spread over a larger area — diffuse and cold."
+    description: "Shine a torch on a globe. Tilt the globe 23 degrees. Walk the globe around the torch. When the Northern Hemisphere tilts toward the torch, the light hits it more directly: concentrated and warm. When it tilts away, the same light is spread over a larger area: diffuse and cold."
 
 hints:
   - "When it is summer in London, what season is it in Sydney?"
@@ -47,7 +47,7 @@ hints:
 
 difficulty: "meeting"
 duration: "2 lessons"
-hook: "Most adults get this wrong. Can you do better?"
+hook: "Ask a room of adults why Earth has seasons and many will get it wrong. Can you do better?"
 self_check:
 - level: Getting started
   items:
@@ -67,15 +67,15 @@ self_check:
   - I can evaluate what would change if Earth's tilt were greater or less
 misconceptions:
 - myth: "Seasons are caused by Earth being closer to the Sun in summer"
-  why: "It is the most intuitive explanation — closer to a heat source means warmer"
-  truth: "Earth's orbit is nearly circular. The distance varies by only 3%. In fact, Earth is CLOSEST to the Sun in January — when the Northern Hemisphere has winter."
+  why: "It is the most intuitive explanation: closer to a heat source means warmer"
+  truth: "Earth's orbit is nearly circular. The distance varies by only about 3% (147 to 152 million km). In fact, Earth is CLOSEST to the Sun in early January, when the Northern Hemisphere has winter."
 - myth: "The Sun is higher in summer because Earth is closer"
   why: "Conflating two different phenomena"
   truth: "The Sun appears higher because your hemisphere is tilted TOWARD it, not because you are closer. The geometry of tilt, not distance, determines the Sun's angle."
-- myth: "Seasons would not exist without the tilt"
-  why: "Students accept this without thinking it through"
-  truth: "Correct — but worth testing with the model. An untilted Earth would have no seasons. Every day would be an equinox. Temperature would depend only on latitude, never on time of year."
-timeline: "0-5 min: Write down why Earth has seasons. Collect. Do NOT reveal answers. | 5-10 min: The killer question — if distance causes seasons, why are hemispheres opposite? | 10-20 min: Torch and globe demonstration. Walk globe around torch with 23° tilt. | 20-30 min: Groups investigate — vary the tilt angle, observe light concentration. | 30-40 min: The torch-on-paper test — shine a torch straight down vs at an angle. Measure the lit area. Same light, different energy concentration."
+- myth: "Summer happens because the tilted hemisphere is closer to the Sun"
+  why: "Students who have learned about tilt mix it up with the distance idea"
+  truth: "Tilting moves your hemisphere at most a few thousand kilometres closer, out of about 150 million: far too little to matter. What changes is the angle of the sunlight and the length of the day."
+timeline: "0-5 min: Write down why Earth has seasons. Collect. Do NOT reveal answers. | 5-10 min: The killer question: if distance causes seasons, why are hemispheres opposite? | 10-20 min: Torch and globe demonstration. Walk globe around torch with 23° tilt. | 20-30 min: Groups investigate: vary the tilt angle, observe light concentration. | 30-40 min: The torch-on-paper test: shine a torch straight down vs at an angle. Measure the lit area. Same light, different energy concentration."
 sentence_starters:
   describing:
   - "When the Northern Hemisphere tilts toward the Sun..."
@@ -93,7 +93,7 @@ listen_for:
 - level: 5-6
   phrase: "When the hemisphere tilts toward the Sun, light hits more directly, so more energy is concentrated on each square metre"
 - level: 7-8
-  phrase: "A 23-degree tilt means the same solar energy is spread over a much larger area in winter — the cosine of the angle determines the energy per unit area"
+  phrase: "The energy per square metre depends on the cosine of the angle between the sunlight and the vertical, so London's low winter Sun delivers only about a third as much per square metre at noon as its high summer Sun"
 journal_prompts:
 - "Why do you think the distance misconception is so common, even among adults?"
 - "What would Earth be like if its tilt were 0 degrees? What about 90 degrees?"
@@ -101,13 +101,13 @@ journal_prompts:
 seo_title: "Why Does Earth Have Seasons? | LearnLattice"
 seo_description: "Free MYP Space Science investigation that demolishes the most common misconception about seasons. Students use a torch and globe to prove axial tilt drives seasons."
 exit_ticket:
-- "What is the key pattern or formula you discovered today?"
-- "Give one example that shows your finding works and explain why."
+- "Give one piece of evidence that distance from the Sun does not cause the seasons."
+- "Explain, using the words angle and area, why sunlight heats the ground less in winter."
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 differentiated:
-  approaching: "Follow the guided procedure. Focus on careful observations and recording data accurately."
-  meeting: "Complete the investigation independently. Explain patterns using evidence and scientific reasoning."
-  exceeding: "Design an extension experiment. Evaluate your method and identify limitations."
+  approaching: "Complete Part A and explain, using the hemisphere argument, why distance cannot cause the seasons."
+  meeting: "Complete Parts A to C, including the torch-angle measurements, and explain the seasons using angle and day length."
+  exceeding: "Complete Part D and use the London worked example to calculate the noon sunlight ratio for your own city."
 ---
 
 ## The Hook
@@ -122,7 +122,7 @@ Winter. They know this.
 
 Silence. The whole planet would be hot at the same time. But that is not what happens. Opposite hemispheres have opposite seasons. Distance cannot be the explanation.
 
-Read out the sticky notes. Most will say "distance from the Sun." The class has just discovered that the most common answer is wrong — and they have already figured out why.
+Read out the sticky notes. Most will say "distance from the Sun." The class has just discovered that the most common answer is wrong, and they have already figured out why.
 
 Now: **"If it is not distance, what is it?"**
 
@@ -143,7 +143,7 @@ Now: **"If it is not distance, what is it?"**
   <span class="tm-phase-time">0–5 min</span>
   <div class="tm-phase-body">
     <div class="tm-phase-title">Sticky note misconception elicitation</div>
-    <p>Every student writes their answer. No discussion. Collect face-down. This is not a test — it is a prediction. You will return to these at the end and students will evaluate their own prior thinking. This is metacognition in action.</p>
+    <p>Every student writes their answer. No discussion. Collect face-down. This is not a test: it is a prediction. You will return to these at the end and students will evaluate their own prior thinking. This is metacognition in action.</p>
   </div>
 </div>
 
@@ -159,7 +159,7 @@ Now: **"If it is not distance, what is it?"**
   <span class="tm-phase-time">10–20 min</span>
   <div class="tm-phase-body">
     <div class="tm-phase-title">Torch and globe model</div>
-    <p>Darken the room. Shine a torch at a globe tilted 23°. Walk the globe around the torch (the globe always points the same direction — the tilt does not change, only the position in orbit). Students observe: sometimes the Northern Hemisphere leans toward the light, sometimes away. This IS the mechanism.</p>
+    <p>Darken the room. Shine a torch at a globe tilted 23°. Walk the globe around the torch (the axis always points the same direction: the tilt does not change, only the position in orbit). Students observe: sometimes the Northern Hemisphere leans toward the light, sometimes away. This IS the mechanism.</p>
   </div>
 </div>
 
@@ -167,13 +167,13 @@ Now: **"If it is not distance, what is it?"**
   <span class="tm-phase-time">20–30 min</span>
   <div class="tm-phase-body">
     <div class="tm-phase-title">The energy concentration test</div>
-    <p>Shine a torch straight down on a piece of graph paper from 30cm. Trace the lit circle. Now tilt the torch 45°. Trace the new ellipse. Count squares. Same light, but spread over 40% more area. This is why angled sunlight is weaker. "The Sun does not get dimmer in winter — its light just spreads out."</p>
+    <p>Shine a torch straight down on a piece of graph paper from 30cm. Trace the lit circle. Now tilt the torch 45°. Trace the new ellipse. Count squares. Same light, but spread over about 40% more area (1 ÷ cos 45° ≈ 1.41). This is why angled sunlight is weaker. "The Sun does not get dimmer in winter: its light just spreads out."</p>
   </div>
 </div>
 
 <div class="tm-callout tm-callout--listen">
   <strong>What you are listening for</strong>
-  <p>"It is not about distance, it is about angle" — the core insight. "When we tilt toward the Sun, the light hits us more directly" — correct mechanism. "At the equator, the angle barely changes, so it is always warm" — extending the model. "If there were no tilt, there would be no seasons" — testing the counterfactual.</p>
+  <p>"It is not about distance, it is about angle": the core insight. "When we tilt toward the Sun, the light hits us more directly": correct mechanism. "At the equator, the angle barely changes, so it is always warm": extending the model. "If there were no tilt, there would be no seasons": testing the counterfactual.</p>
 </div>
 
 <div class="tm-callout tm-callout--eal">
@@ -183,7 +183,7 @@ Now: **"If it is not distance, what is it?"**
 
 <div class="tm-callout tm-callout--dontsay">
   <strong>Do not say this</strong>
-  <p>"Earth is closer to the Sun in summer" — this is the misconception. "The Sun moves" — students should understand that the Sun appears to change position because Earth is tilted, not because the Sun actually moves. "It is obvious" — this misconception persists in university students. It is not obvious at all.</p>
+  <p>"Earth is closer to the Sun in summer": this is the misconception. "The Sun moves": students should understand that the Sun's noon height changes through the year because Earth is tilted, not because the Sun actually moves. "It is obvious": this misconception persists in university graduates. It is not obvious at all.</p>
 </div>
 
 </div>
@@ -193,38 +193,40 @@ Now: **"If it is not distance, what is it?"**
 
 ## Why This Investigation Matters
 
-The seasons misconception is one of the most studied in science education research. A famous 1987 Harvard study showed that graduating Harvard seniors — some of the best-educated people on the planet — could not correctly explain why Earth has seasons. The distance misconception is deeply intuitive and resistant to instruction.
+The seasons misconception is one of the most studied in science education research. In the famous 1987 documentary *A Private Universe*, most of the Harvard graduates interviewed at their graduation could not correctly explain why Earth has seasons. The distance misconception is deeply intuitive and resistant to instruction.
 
-This investigation works because it does not tell students the answer. It gives them the logical tools to disprove the wrong answer themselves, and the physical model to construct the right one. By the end, they own the understanding — it was not handed to them.
+This investigation works because it does not tell students the answer. It gives them the logical tools to disprove the wrong answer themselves, and the physical model to construct the right one. By the end, they own the understanding: it was not handed to them.
 
 ## Core Concepts
 
 ### Axial tilt
 
-Earth's axis is tilted 23.4° from perpendicular to its orbital plane. This tilt stays constant as Earth orbits — the North Pole always points toward Polaris. As Earth moves around the Sun, this fixed tilt means that sometimes the Northern Hemisphere leans toward the Sun (June) and sometimes away (December).
+Earth's axis is tilted 23.4° from perpendicular to its orbital plane. This tilt stays constant as Earth orbits: the North Pole always points toward Polaris. As Earth moves around the Sun, this fixed tilt means that sometimes the Northern Hemisphere leans toward the Sun (June) and sometimes away (December).
 
 ### Light angle and energy concentration
 
-When sunlight hits a surface directly (perpendicular), the energy is concentrated in a small area. When it hits at an angle, the same energy is spread over a larger area. This is why noon is warmer than dawn — the Sun is higher, so the light is more concentrated. The same principle explains why tilted hemispheres receive less energy per square metre.
+When sunlight hits a surface directly (perpendicular), the energy is concentrated in a small area. When it hits at an angle, the same energy is spread over a larger area. This is why noon is warmer than dawn: the Sun is higher, so the light is more concentrated. The same principle explains why the hemisphere tilted away from the Sun receives less energy per square metre.
+
+> **Worked example (London, 51.5°N):** the noon Sun is 90 − 51.5 + 23.4 = 61.9° above the horizon at the June solstice and 90 − 51.5 − 23.4 = 15.1° at the December solstice. The energy per square metre of ground is proportional to sin(Sun's height): sin 61.9° ÷ sin 15.1° ≈ 0.88 ÷ 0.26 ≈ 3.4. At noon, a square metre in London receives about 3.4 times as much sunlight in June as in December (before the effect of the atmosphere).
 
 ### Day length
 
-Tilt also affects how many hours of sunlight each hemisphere receives. In summer, days are longer because the tilted hemisphere is exposed to more of the Sun's path. Longer days mean more total energy received — a second mechanism reinforcing the temperature difference.
+Tilt also affects how many hours of sunlight each hemisphere receives. In summer, days are longer because the tilted hemisphere is exposed to more of the Sun's path. Longer days mean more total energy received: a second mechanism reinforcing the temperature difference.
 
 ## Investigation Tasks
 
-**Part A. Disproving the distance hypothesis**
+**Part A: Disproving the distance hypothesis**
 
-Research: When is Earth closest to the Sun? (January — perihelion.) When is it furthest? (July — aphelion.) If distance caused seasons, which hemisphere should be warmest in January? Is it? What does this tell you?
+Research: When is Earth closest to the Sun? (Early January: perihelion.) When is it furthest? (Early July: aphelion.) If distance caused seasons, which hemisphere should be warmest in January? Is it? What does this tell you?
 
-**Part B. The tilt model**
+**Part B: The tilt model**
 
 Using a torch and globe, demonstrate the four seasons. Photograph the globe at each position. For each position, describe the light angle hitting London, Nairobi, and Sydney. Explain why Nairobi (equator) has minimal seasonal variation.
 
-**Part C. The energy concentration experiment**
+**Part C: The energy concentration experiment**
 
-Shine a torch perpendicular to graph paper. Trace the lit area and count squares. Tilt the torch 23° and repeat. Tilt 45° and repeat. Calculate the energy per square (assume the torch output is constant). Plot energy concentration against angle.
+Shine a torch perpendicular to graph paper. Trace the lit area and count squares. Tilt the torch 23° and repeat. Tilt 45° and repeat. Calculate the energy per square (assume the torch output is constant). Plot energy concentration against angle. *(Expected: the lit area grows by a factor of 1 ÷ cos θ, about 1.09 at 23° and 1.41 at 45°, so the energy per square falls to about 92% and 71%.)*
 
-**Part D. Counterfactual reasoning**
+**Part D: Counterfactual reasoning**
 
-What would happen if Earth's tilt were 0°? What about 45°? What about 90° (like Uranus)? Use the model to predict, then research what Uranus's seasons actually look like.
+What would happen if Earth's tilt were 0°? What about 45°? What about 90° (Uranus is tilted by about 98°)? Use the model to predict, then research what Uranus's seasons actually look like.

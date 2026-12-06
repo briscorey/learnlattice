@@ -1,5 +1,5 @@
 ---
-title: "Understand Expanding Brackets"
+title: "Understand Expanding Brackets (Grades 7–8)"
 date: 2026-03-10
 description: "A visual step-by-step explainer for expanding brackets, designed for MYP students including EAL learners. Builds understanding through worked examples with clear diagrams."
 subjects:
@@ -11,13 +11,14 @@ year_levels:
   - "MYP Year 3"
 math_topic: "Algebra"
 resource_types:
-  - "Visual Explainer"
+  - "Explainer"
 tags:
   - "Criterion A"
   - "Algebra"
   - "Visual Explainer"
   - "EAL Friendly"
   - "Expanding Brackets"
+reasoning_branch: "Numerical and abstract reasoning"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -26,7 +27,7 @@ statement_of_inquiry: "Understanding expanding brackets provides tools for solvi
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "A visual step-by-step explainer for expanding brackets, designed for MYP students including EAL learners. Builds underst"
-seo_title: "Understand Expanding Brackets | MYP Resource | LearnLattice"
+seo_title: "Understand Expanding Brackets (Grades 7–8) | LearnLattice"
 seo_description: "A visual step-by-step explainer for expanding brackets, designed for MYP students including EAL learners."
 # Phase 0: empty shell. Hidden from every list, search index, sitemap and RSS (build.list: never)
 # and noindexed, but the URL still resolves. Rebuild or redirect in Phase 2, then remove these lines.

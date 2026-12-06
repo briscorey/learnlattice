@@ -1,5 +1,5 @@
 ---
-title: "Is Your Streaming Habit Sustainable?"
+title: "Streaming Energy Footprint: MYP Criteria C and D (Grades 7–8)"
 date: 2026-01-12
 description: "Students research the hidden energy cost of streaming video, calculate their personal streaming carbon footprint, and use multiple mathematical representations to compare digital habits, connecting familiar behaviour to invisible environmental impact."
 subjects:
@@ -12,7 +12,7 @@ year_levels:
   - "MYP Year 2"
   - "MYP Year 3"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion C"
   - "Criterion D"
@@ -23,6 +23,8 @@ tags:
   - "Percentages"
   - "Energy"
   - "Climate"
+  - "Statistics & Probability"
+reasoning_branch: "Reasoning with data"
 key-concepts:
   - "Relationships"
 related_concepts:
@@ -123,11 +125,11 @@ btc_practices:
   - "Visibly Random Groups"
   - "Vertical Non-Permanent Surfaces"
   - "Thinking Tasks"
-seo_title: "Is Your Streaming Habit Sustainable? | LearnLattice"
+seo_title: "Streaming Energy Footprint: MYP Criteria C and D (Grades 7–8)"
 seo_description: "Students research the hidden energy cost of streaming video, calculate their personal streaming carbon footprint, and use multiple mathematical…"
 ---
 
-## The Hook
+## The Hook: Is Your Streaming Habit Sustainable?
 
 You watched Netflix for 2 hours last night. You scrolled TikTok for another hour. You listened to Spotify while walking to school.
 

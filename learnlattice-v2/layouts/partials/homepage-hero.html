@@ -4,7 +4,7 @@
   Call: {{ partial "homepage-hero.html" . }}
 */}}
 
-{{ $gameCount := len (where .Site.RegularPages.ByTitle "Params.resource_types" "intersect" (slice "Interactive Game")) }}
+{{ $gameCount := len (where (partialCached "resources-live.html" site "live") "Params.resource_types" "intersect" (slice "Game" "Interactive Game")) }}
 {{ $subjectCount := len .Site.Taxonomies.subjects }}
 
 <section class="hero-refined">

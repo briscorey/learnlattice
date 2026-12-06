@@ -1,5 +1,5 @@
 ---
-title: "Understand Factorising Expressions"
+title: "Understand Factorising Expressions (Grades 8–9)"
 date: 2026-02-02
 description: "A visual step-by-step explainer for factorising expressions, designed for MYP students including EAL learners. Builds understanding through worked examples with clear diagrams."
 subjects:
@@ -11,13 +11,14 @@ year_levels:
   - "MYP Year 4"
 math_topic: "Algebra"
 resource_types:
-  - "Visual Explainer"
+  - "Explainer"
 tags:
   - "Criterion A"
   - "Algebra"
   - "Visual Explainer"
   - "EAL Friendly"
   - "Factorising Expressions"
+reasoning_branch: "Numerical and abstract reasoning"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -26,7 +27,7 @@ statement_of_inquiry: "Understanding factorising expressions provides tools for 
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "A visual step-by-step explainer for factorising expressions, designed for MYP students including EAL learners. Builds un"
-seo_title: "Understand Factorising Expressions | MYP Resource"
+seo_title: "Understand Factorising Expressions (Grades 8–9) | LearnLattice"
 seo_description: "A visual step-by-step explainer for factorising expressions, designed for MYP students including EAL learners."
 # Phase 0: empty shell. Hidden from every list, search index, sitemap and RSS (build.list: never)
 # and noindexed, but the URL still resolves. Rebuild or redirect in Phase 2, then remove these lines.

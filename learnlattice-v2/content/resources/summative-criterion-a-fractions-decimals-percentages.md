@@ -1,5 +1,5 @@
 ---
-title: "Summative Task: Fractions, Decimals, and Percentages"
+title: "Fractions, Decimals and Percentages: MYP Criterion A (Grade 7)"
 date: 2026-03-30
 description: "A ready-to-use MYP Criterion A summative assessment for Grade 7 mathematics. Covers converting between fractions, decimals, and percentages, ordering rational numbers, and applying understanding to unfamiliar problems."
 hook: "Can you move fluently between fractions, decimals, and percentages, and explain why they are different representations of the same value?"
@@ -18,6 +18,8 @@ tags:
   - "Decimals"
   - "Percentages"
   - "Number Sense"
+  - "Number"
+reasoning_branch: "Numerical and abstract reasoning"
 key-concepts:
   - "Form"
 global-contexts:
@@ -25,7 +27,7 @@ global-contexts:
 statement_of_inquiry: "The form in which a number is expressed changes how we interpret and use it, even when the underlying value stays the same."
 difficulty: "meeting"
 duration: "50 minutes"
-seo_title: "MYP Criterion A Summative Task | Fractions Decimals Percentages | Grade 7"
+seo_title: "Fractions, Decimals and Percentages: MYP Criterion A (Grade 7)"
 seo_description: "Free print-ready MYP Criterion A summative assessment for Grade 7 mathematics. Fractions, decimals, and percentages with task-specific rubric and marking guide."
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "IDU: Disease Detectives (Epidemiology Meets Statistics)"
+title: "Disease Detectives IDU: MYP Criteria B, C and D (Grades 8–9)"
 date: 2026-02-23
 description: "A mystery illness is spreading through the school. Students use contact tracing, statistical analysis, and biological knowledge to identify the source, model the spread, and propose interventions. A math-science IDU connecting statistics, probability, and infectious disease biology."
 subjects:
@@ -13,7 +13,7 @@ year_levels:
   - "MYP Year 3"
   - "MYP Year 4"
 resource_types:
-  - "Investigation Pack"
+  - "IDU"
 tags:
   - "Interdisciplinary"
   - "Criterion B"
@@ -24,6 +24,7 @@ tags:
   - "Biology"
   - "Epidemiology"
   - "Data Analysis"
+  - "Statistics & Probability"
 key-concepts:
   - "Systems"
 related_concepts:
@@ -33,11 +34,12 @@ related_concepts:
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Statistical patterns in disease data reveal the structure of transmission systems — and mathematical models allow us to predict and prevent outbreaks before they escalate."
+reasoning_branch: "Reasoning with data"
 difficulty: "exceeding"
 duration: "4–5 lessons"
 hook: "23 students in our school reported feeling ill this week. Is this an outbreak — or just normal? And if it is an outbreak, can you find patient zero?"
 warmup: "If one person in this room had a cold and shook hands with 3 people, and each of those people shook hands with 3 more, how many people would be 'infected' after 5 rounds?"
-seo_title: "IDU Disease Detectives | MYP Math-Science Epidemiology"
+seo_title: "Disease Detectives IDU: MYP Criteria B, C and D (Grades 8–9)"
 seo_description: "Free MYP interdisciplinary unit: students investigate a simulated disease outbreak using statistics and biology. Contact tracing, modelling, and data analysis."
 teacher_moves:
   - title: "The simulation makes it real"

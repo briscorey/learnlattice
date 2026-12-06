@@ -1,9 +1,9 @@
 {{ define "head" }}<link rel="stylesheet" href="/css/support.css?v=20261204a">{{ end }}
 {{ define "main" }}
 {{ $labs := len (where .Site.RegularPages "Section" "labs") }}
-{{ $resPages := where .Site.RegularPages "Section" "resources" }}
+{{ $resPages := partialCached "resources-live.html" site "live" }}
 {{ $res := len $resPages }}
-{{ $games := len (where $resPages "Params.resource_types" "intersect" (slice "Interactive Game")) }}
+{{ $games := len (where $resPages "Params.resource_types" "intersect" (slice "Game" "Interactive Game")) }}
 {{ $goal := .Site.Params.labs_goal | default 44 }}
 {{ $pct := math.Min 100 (div (mul $labs 100) $goal) }}
 {{ $url := .Site.Params.support_url }}

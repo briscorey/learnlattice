@@ -18,8 +18,13 @@ tags:
   - "Observation"
   - "Criterion B"
   - "Criterion C"
+  - "Criterion D"
 key-concepts:
   - "Systems"
+related_concepts:
+  - "Environment"
+  - "Interaction"
+  - "Evidence"
 global-contexts:
   - "Globalization and Sustainability"
 statement_of_inquiry: "Even the most familiar environments contain systems of interdependence that become visible only through careful, structured observation."
@@ -32,74 +37,76 @@ teacher_moves:
   - title: "Sketch, do not name"
     description: "Many organisms will not have names students know. That is fine. Sketch them. A careful drawing IS data. Naming comes later."
   - title: "Shady vs sunny is the question"
-    description: "The comparison between micro-habitats is where the science happens. Different areas give comparison. Same areas give replication. Both are valuable."
+    description: "The comparison between micro-habitats is where the science happens. Quadrats in different areas give the comparison; several quadrats in the same area give replication. Both are needed."
 difficulty: "approaching"
 duration: "2–3 lessons"
 seo_title: "What Lives in Our Schoolyard? | MYP Criterion B Ecology"
-seo_description: "Every schoolyard is an ecosystem. This investigation sends students outside with quadrats and observation logs to discover biodiversity they walk past…"
-timeline: '0-5 min: Present the phenomenon. Students predict. | 5-10 min: Warmup discussion. | 10-35 min: Main investigation. | 35-45 min: Share findings. | 45-50 min: Exit ticket.'
-warmup: "Put a simpler version of the problem on the board. Give students 2 minutes in pairs: What do you notice? What do you wonder?"
+seo_description: "Every schoolyard is an ecosystem. This investigation sends students outside with quadrats to measure species richness and compare micro-habitats."
+timeline: '0-5 min: Predict the number of species. | 5-10 min: Demonstrate placing a quadrat and recording. | 10-35 min: Fieldwork in two locations per group. | 35-45 min: Pool class data. | 45-50 min: Exit ticket. | Lesson 2: analysis and tiered tasks.'
+warmup: "How many different kinds of living thing do you think are in our schoolyard right now? Write a number. Then list every kind you can think of in one minute. Which groups did you forget (fungi? lichens? insects?)"
 misconceptions:
-- myth: "Getting the right answer means you understand"
-  why: "Students focus on answers rather than reasoning"
-  truth: "Understanding means being able to explain WHY and predict what happens when conditions change."
-- myth: "Scientific models are exact copies of reality"
-  why: "Models look precise"
-  truth: "Models are simplified representations that help us understand patterns. They always have limitations."
+- myth: "Concrete areas have no living things"
+  why: "Students look for large plants and animals"
+  truth: "Cracks in paving often hold mosses, small plants, ants and springtails. Lichens grow on bare walls. Looking closely with a hand lens changes the count."
+- myth: "More individuals means more biodiversity"
+  why: "Students count organisms, not kinds"
+  truth: "Species richness counts how many different kinds there are. A lawn with thousands of grass plants but only three species is less diverse than a flower bed with twelve species."
 self_check:
 - level: Getting started
   items:
-  - I understand what the investigation is asking
-  - I have started collecting data or working through the problem
+  - I recorded every organism in my quadrat, with a sketch if I did not know its name
 - level: Building understanding
   items:
-  - I can describe the pattern or relationship I found
-  - I used a systematic approach
+  - I calculated the species richness for each location
+  - I compared two locations using the class data
 - level: Going deeper
   items:
-  - I can explain WHY the pattern works
-  - I verified my findings with additional cases
+  - I can suggest an abiotic factor (light, moisture, trampling) that explains the difference
 - level: Pushing further
   items:
-  - I can generalise my findings to new contexts
-  - I can evaluate limitations of my approach
+  - I can use my data to argue for or against changing part of the schoolyard
 exit_ticket:
-- "What is the key pattern or formula you discovered today?"
-- "Give one example that shows your finding works and explain why."
-- "Rate your confidence: 1 (not sure) to 5 (totally got it)."
+- "Which location had the highest species richness in the class data? Give the number."
+- "Suggest one abiotic factor that could explain the difference between the shady and sunny locations."
+- "Why did we pool data from every group instead of using one quadrat?"
+quick_check:
+- type: recall
+  q: "What is species richness?"
+  a: "The number of different species in a defined area, such as a 1 m × 1 m quadrat."
+- type: apply
+  q: "A quadrat contains 40 grass plants, 6 daisies, 3 dandelions and 12 ants. What is its species richness?"
+  a: "4 (grass, daisy, dandelion and ant), assuming each is one species. The number of individuals does not change the richness."
+- type: extend
+  q: "Why might the species count be lower if you did this investigation in winter?"
+  a: "Many invertebrates are dormant or hidden, annual plants have died back and fewer flowers are open, so fewer species are visible, even though many are still present."
 differentiated:
-  approaching: "Follow the guided procedure. Focus on careful observations and recording data accurately."
-  meeting: "Complete the investigation independently. Explain patterns using evidence and scientific reasoning."
-  exceeding: "Design an extension experiment. Evaluate your method and identify limitations."
+  approaching: "Record organisms with sketches and counts. Complete Part A with the table template."
+  meeting: "Complete Parts A and B, including a hypothesis for the difference between shady and sunny locations."
+  exceeding: "Complete Part C, using specific species and numbers from the class data in your argument."
 sentence_starters:
   describing:
-  - "I observed that..."
-  - "The data shows..."
+  - "In the shady location we found..."
+  - "The species richness was highest in..."
   explaining:
-  - "This happens because..."
-  - "The evidence suggests..."
+  - "One reason for the difference could be..."
   justifying:
-  - "I can support this because..."
-  - "The limitation is..."
+  - "Our data support this because..."
+  - "One limitation of our sampling is..."
 listen_for:
 - level: "3-4"
-  phrase: "Describes observations without connecting to an explanation"
+  phrase: "We found more things in the garden than on the concrete"
 - level: "5-6"
-  phrase: "Explains the pattern using evidence from the investigation"
+  phrase: "The garden had a species richness of 9 but the concrete edge had 3, maybe because it is damper and less trampled"
 - level: "7-8"
-  phrase: "Evaluates the method and connects findings to broader principles"
-journal_prompts:
-- "What was the most surprising thing you discovered today?"
-- "What strategy did you use, and would you change it next time?"
-- "How does this connect to something you already knew?"
-- "If you had more time, what would you investigate next?"
+  phrase: "Our quadrats suggest shade and less trampling support more species, but we only sampled once in one season, so we would need repeat visits to be sure"
+lastmod: 2026-12-05
 ---
 
 ## The Hook
 
 Ask: **"How many different living things do you think are in our schoolyard right now?"**
 
-Write every guess on the board. Most students will guess between 5 and 20. The actual number — if you count plants, insects, birds, fungi, and micro-habitats — is typically 50-200+ in even a small urban schoolyard.
+Write every guess on the board. Most students will guess between 5 and 20. Once you count plants, insects, spiders, birds, fungi and lichens, even a small urban schoolyard usually holds dozens of species, and a green one can hold well over a hundred.
 
 **"Let's go find out."**
 
@@ -114,8 +121,8 @@ Write every guess on the board. Most students will guess between 5 and 20. The a
 
 ### Method
 1. Each group places their quadrat in a different area (shade, sun, concrete edge, garden, grass)
-2. Count and identify every living thing within the quadrat — every plant, insect, lichen, fungus
-3. Record observations with sketches (not just names — many organisms won't have names students know)
+2. Count and identify every living thing within the quadrat: every plant, insect, lichen and fungus
+3. Record observations with sketches (not just names: many organisms won't have names students know)
 4. Groups rotate to a second location and repeat
 
 ### Analysis
@@ -127,19 +134,25 @@ Write every guess on the board. Most students will guess between 5 and 20. The a
 
 ## Tiered Tasks
 
-### Part A: Criterion C (Levels 1-4)
+### Part A: Criterion C (Levels 1–4)
 Present your quadrat data in a clear table. Include a bar chart comparing species richness across locations. Write 2-3 sentences describing what you found.
 
-### Part B: Criterion B (Levels 3-6)
+### Part B: Criterion B (Levels 3–6)
 Compare the biodiversity of shaded vs. sunny locations. Is there a pattern? State a hypothesis for why one might have more biodiversity than the other. Describe what additional data you would need to test your hypothesis.
 
-### Part C: Criterion B (Levels 5-8)
-A construction company plans to pave over the grassy area of your schoolyard for a new car park. Using your data, write a scientific argument for or against this decision. Include: what species would be affected, what ecosystem services (shade, drainage, habitat) would be lost, and what the broader ecological impact might be.
+### Part C: Criterion D (Levels 5–8)
+A construction company plans to pave over the grassy area of your schoolyard for a new car park. Using your data, write a scientific argument for or against this decision. Include: what species would be affected, what ecosystem services (shade, drainage, habitat) would be lost, who would benefit from the car park, and what the wider ecological impact might be. Use scientific vocabulary accurately.
 
 ---
 
 ## Teaching Notes
 
-This investigation requires going outside. It takes one full lesson for data collection and one for analysis. The EAL scaffold is built in: students observe, sketch, and count. No reading required during the fieldwork phase. The sketches often reveal more than written descriptions — students draw organisms they cannot name, and the class identifies them together.
+This investigation requires going outside. It takes one full lesson for data collection and one for analysis. The EAL scaffold is built in: students observe, sketch, and count. No reading required during the fieldwork phase. The sketches often reveal more than written descriptions: students draw organisms they cannot name, and the class identifies them together.
 
-Best done in autumn or spring when invertebrate activity is highest.
+Best done in autumn or spring when invertebrate activity is highest. The [quadrat virtual lab](/labs/quadrats/) gives practice in random sampling before going outside.
+
+## Safety
+
+- Agree boundaries and stay in sight of the teacher. Avoid roads, car parks and water.
+- Wear gloves to turn over stones or logs, lift them away from you, and put them back carefully. Do not touch fungi, unknown berries or stinging plants.
+- Check medical notes for allergies to insect stings or plants. Wash hands after fieldwork.

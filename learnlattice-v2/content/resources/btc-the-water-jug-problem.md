@@ -1,5 +1,5 @@
 ---
-title: "The Water Jug Problem"
+title: "The Water Jug Problem: MYP Criterion C (Grades 6–7)"
 date: 2026-02-25
 description: "You have a 5-litre jug and a 3-litre jug. How can you measure exactly 4 litres? A classic problem-solving task that develops logical reasoning and systematic thinking at vertical whiteboards."
 subjects:
@@ -11,23 +11,25 @@ year_levels:
   - "MYP Year 1"
   - "MYP Year 2"
 resource_types:
-  - "Investigation Pack"
+  - "Thinking Task"
 tags:
   - "Criterion C"
   - "Building Thinking Classrooms"
   - "Logic"
   - "Problem Solving"
   - "Thinking Task"
+  - "Number"
 key-concepts:
   - "Logic"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Logical sequences of operations can solve problems that seem impossible when approached without a system."
+reasoning_branch: "Numerical and abstract reasoning"
 difficulty: "approaching"
 duration: "1 lesson"
 hook: "You have a 5-litre jug and a 3-litre jug. No markings. How can you measure EXACTLY 4 litres?"
 warmup: "Can you measure exactly 2 litres using a 5-litre jug and a 3-litre jug? How many steps?"
-seo_title: "The Water Jug Problem | BTC Thinking Task | MYP Maths"
+seo_title: "The Water Jug Problem: MYP Criterion C (Grades 6–7) | LearnLattice"
 seo_description: "Free MYP maths thinking task from Building Thinking Classrooms. You have a 5-litre jug and a 3-litre jug. How can you measure exactly 4 litres? "
 teacher_moves:
   - title: "Let them measure before you explain"

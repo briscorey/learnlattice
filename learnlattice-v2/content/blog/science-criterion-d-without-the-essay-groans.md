@@ -15,7 +15,7 @@ tags:
   - "EAL"
 ---
 
-> **Quick answer:** Criterion D asks students to explain how science is applied to a real issue, discuss and evaluate its implications, communicate with scientific language and document their sources. Any format that makes them do those four things counts. An essay is just one option, and often not the best one for Grade 6 to 8.
+> **Quick answer:** Criterion D asks students to describe how science is applied to a real issue, discuss and analyse its implications (in Grade 6, describe and summarise them), communicate with scientific language and document their sources. Any format that makes them do those four things counts. An essay is just one option, and often not the best one for Grade 6 to 8.
 
 Announce a Criterion D task and you can hear the room deflate. "Is it an essay?" It usually was. Introduction, three body paragraphs, conclusion, bibliography. Students who love science would produce three pages of copied-and-tweaked internet text and a conclusion that said "in conclusion, there are good and bad things".
 
@@ -32,7 +32,7 @@ The format was doing the opposite of what the criterion wants. So I changed the 
 </ul>
 {{< /figure-box >}}
 
-None of those says "essay". Strand ii is the heart of it, and the command terms there (*discuss and evaluate*) need a judgement. Most essays never get to one.
+None of those says "essay". Strand ii is the heart of it. By Grade 8 (MYP Year 3) the command terms there are *discuss and analyse*, and the descriptors ask for implications "interacting with a factor": environmental, economic, social, ethical and so on. That means weighing one side against another, which most essays never get round to. (In Year 5 it becomes *discuss and evaluate*, with a full judgement.)
 
 ## Five formats
 
@@ -58,7 +58,7 @@ The format I use when I want to see writing. One page, four headings: *The probl
 
 ## What 7–8 looks like in any format
 
-Whatever the format, the top band needs the same things: specific science, implications from more than one perspective, trade-offs and unintended consequences, and a justified conclusion that admits it's complicated. Here's the ladder I give students:
+Whatever the format, the top band needs the same things: the science described specifically, implications discussed and analysed against at least one factor (ideally from more than one perspective), scientific language used precisely throughout, and every source documented. A justified recommendation that admits it's complicated is how most of my formats get students there. Here's the ladder I give students:
 
 {{< level-ladder subject="science" criterion="D" >}}
 

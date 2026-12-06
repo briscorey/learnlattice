@@ -1,5 +1,5 @@
 ---
-title: "The Plastic Audit"
+title: "The Plastic Audit: MYP Criterion D (Grades 7–8)"
 date: 2026-02-24
 description: "Students collect data on single-use plastic in their school, analyse patterns, compare to community data, and propose reduction targets."
 subjects:
@@ -11,12 +11,14 @@ year_levels:
   - "MYP Year 3"
 math_topic: "Statistics"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion D"
   - "Statistics"
   - "Real-World Application"
   - "Modelling"
+  - "Statistics & Probability"
+reasoning_branch: "Reasoning with data"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -25,7 +27,7 @@ statement_of_inquiry: "Mathematics becomes powerful when applied to real situati
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Students collect data on single-use plastic in their school, analyse patterns, compare to community data, and propose re"
-seo_title: "The Plastic Audit | MYP Resource | LearnLattice"
+seo_title: "The Plastic Audit: MYP Criterion D (Grades 7–8) | LearnLattice"
 seo_description: "Students collect data on single-use plastic in their school, analyse patterns, compare to community data, and propose reduction targets."
 teacher_moves:
   - title: "Start with the table, not the formula"

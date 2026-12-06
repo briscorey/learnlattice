@@ -1,9 +1,11 @@
 ---
 title: "Investigating Indicators and pH"
 date: 2025-12-29
-description: "Students test natural indicators (red cabbage, turmeric, beetroot) against known acids and bases to create their own pH scale."
+description: "Students test three natural indicators (red cabbage, turmeric and beetroot) against solutions of known pH, build a colour chart for each, and decide which indicator is the most useful pH detector."
+hook: "Red cabbage, turmeric and beetroot all change colour in some solutions. But which one could actually tell you the pH? Test them against solutions of known pH and find out."
 subjects:
   - "Chemistry"
+  - "Science"
 year_levels:
   - "Grade 7"
   - "Grade 8"
@@ -13,56 +15,59 @@ resource_types:
   - "Investigation Pack"
 tags:
   - "Criterion B"
+  - "Criterion C"
   - "Chemistry"
+  - "Acids and Bases"
   - "Investigation"
   - "Variables"
-  - "Data Collection"
 key-concepts:
-  - "Form"
+  - "Relationships"
+related_concepts:
+  - "Evidence"
+  - "Patterns"
 global-contexts:
   - "Scientific and Technical Innovation"
-statement_of_inquiry: "Scientific investigation requires controlling variables, collecting reliable data, and drawing evidence-based conclusions."
+statement_of_inquiry: "Natural pigments respond to acidity in predictable ways, and testing them against known standards shows which can be trusted as evidence."
 difficulty: "meeting"
 duration: "1–2 lessons"
-hook: "Students test natural indicators (red cabbage, turmeric, beetroot) against known acids and bases to create their own pH "
-seo_title: "Investigating Indicators and pH | MYP Resource"
-seo_description: "Students test natural indicators (red cabbage, turmeric, beetroot) against known acids and bases to create their own pH scale."
+seo_title: "Investigating Natural Indicators and pH | MYP Chemistry Grades 7-8"
+seo_description: "Students test red cabbage, turmeric and beetroot against solutions of known pH, build colour charts and judge which is the best indicator. Free MYP Grades 7-8."
 teacher_moves:
-  - title: "Let them measure before you explain"
-    description: "Students should collect data first. The formula or concept should emerge from their measurements, not precede them. Resist the urge to front-load the theory."
-  - title: "Think-pair-share the key question"
-    description: "30 seconds silent thinking, then pair discussion, then whole-class share. This ensures every student engages with the central question, not just the confident ones."
-  - title: "Claim-evidence-reasoning"
-    description: "Push students beyond description. Ask: What is your claim? What evidence supports it? Why does that evidence support your claim? This structure separates 3-4 work from 5-6 work."
-timeline: '0-5 min: Present the phenomenon or question. Students predict. | 5-10 min: Warmup discussion in pairs. | 10-35 min: Main investigation — students collect data or work through the task. | 35-45 min: Class discussion — share findings, address misconceptions. | 45-50 min: Exit ticket.'
-warmup: "Show students a simple example related to the topic. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion."
+  - title: "Provide known standards"
+    description: "Students cannot judge an indicator without solutions of known pH. Use buffer solutions or the household set in the table, each checked beforehand with universal indicator or a pH meter."
+  - title: "Fair test the indicators"
+    description: "Ask groups how to make the comparison fair: same volume of solution, same number of drops of each indicator, same white background, same lighting. Their answers are the Criterion B evidence."
+  - title: "Separate observing from interpreting"
+    description: "Insist that students record the colour they see in words before deciding acid or base. Colour words differ between students: discuss how to make observations more objective."
+timeline: "0-5 min: Hook and prediction. | 5-15 min: Plan a fair test and safety. | 15-35 min: Test all three indicators against the pH standards. | 35-45 min: Build colour charts and compare. | 45-50 min: Exit ticket."
+warmup: "Turmeric stains on a tablecloth turn red when you wash them with soap. What might that tell you about soap?"
 misconceptions:
-- myth: "If I flip heads 5 times, tails is due next"
-  why: "Humans see patterns in randomness"
-  truth: "Each flip is independent. The coin has no memory. This is called the gambler's fallacy."
-- myth: "Fair means equal outcomes every time"
-  why: "Students confuse theoretical and experimental probability"
-  truth: "Fair means equal probability, not equal results. Short experiments can look unfair even with a fair game."
-- myth: "More trials always give exactly the right answer"
-  why: "The law of large numbers is often oversimplified"
-  truth: "More trials get CLOSER to the theoretical probability, but experimental results always vary."
+  - myth: "Any indicator that changes colour can measure pH"
+    why: "A colour change looks like a measurement"
+    truth: "Some indicators change colour only once, over a narrow range. Turmeric only tells you whether a solution is strongly alkaline or not; red cabbage shows many colours across the scale."
+  - myth: "pH 7 means pure water"
+    why: "Water is the usual example of neutral"
+    truth: "pH 7 means neutral. Many solutions, such as salt water or sugar water, are neutral too. Tap water is often slightly above or below 7."
+  - myth: "A stronger colour means a more acidic solution"
+    why: "Intensity seems to show strength"
+    truth: "The hue (which colour) shows the pH range. How strong the colour looks depends mostly on how much indicator you added."
 self_check:
 - level: Getting started
   items:
   - I understand what the investigation is asking
-  - I have started collecting data or working through the problem
+  - I have recorded my first results in the table
 - level: Building understanding
   items:
-  - I can describe the pattern or relationship I found
-  - I used a systematic approach to organise my work
+  - I can describe the pattern in my results
+  - I used a fair, systematic method
 - level: Going deeper
   items:
-  - I can explain WHY the pattern works, not just describe it
-  - I verified my findings with additional cases or evidence
+  - I can explain the pattern using scientific ideas
+  - I checked my results against other groups or repeats
 - level: Pushing further
   items:
-  - I can generalise my findings or connect them to other contexts
-  - I can evaluate limitations of my approach
+  - I can apply the idea to a new situation
+  - I can evaluate the limitations of my method
 sentence_starters:
   describing:
   - "I observed that..."
@@ -77,75 +82,114 @@ sentence_starters:
   - "This conclusion is valid because..."
   - "The limitation of this finding is..."
 listen_for:
-- level: "3-4"
-  phrase: "Describes observations without connecting them to an explanation"
-- level: "5-6"
-  phrase: "Explains the pattern or relationship using evidence from the investigation"
-- level: "7-8"
-  phrase: "Evaluates the method, identifies limitations, and connects findings to broader scientific principles"
+  - level: "3-4"
+    phrase: "Red cabbage changed colour the most"
+  - level: "5-6"
+    phrase: "Red cabbage gave a different colour for almost every pH, but turmeric only changed in the strongly alkaline solutions, so cabbage is the better pH indicator"
+  - level: "7-8"
+    phrase: "Our colour words were subjective and the lighting changed, so we photographed each tube against white card; we would need more standards between pH 8 and 12 to pin down where turmeric changes"
 exit_ticket:
-- "Is a game where Player A wins on 1-2-3 and Player B wins on 4-5-6 fair? Explain."
-- "If you flip a coin 10 times and get 8 heads, does that prove the coin is unfair? Why or why not?"
-- "Rate your confidence: 1 (not sure) to 5 (totally got it)."
+  - "Which indicator would you use to tell lemon juice from soap? Which would you use to estimate the pH of an unknown solution? Explain."
+  - "Name two variables you controlled to make the comparison fair."
+  - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 quick_check:
-- type: recall
-  q: "What was the main question this investigation explored?"
-  a: "Students should identify the central inquiry question"
-- type: apply
-  q: "What evidence from your investigation supports your conclusion?"
-  a: "Students should cite specific data or observations"
-- type: extend
-  q: "How would your results change if you modified one variable?"
-  a: "Students should predict and justify based on their understanding"
+  - type: "recall"
+    q: "What pH values are acidic, neutral and alkaline?"
+    a: "Below 7 is acidic, 7 is neutral, above 7 is alkaline."
+  - type: "apply"
+    q: "An unknown solution turns red cabbage indicator green and turmeric reddish. Estimate its pH."
+    a: "Strongly alkaline, roughly pH 10 to 11 (cabbage green, and turmeric has started to turn red)."
+  - type: "extend"
+    q: "Why do chemists use universal indicator or a pH meter rather than cabbage juice in the lab?"
+    a: "They give more consistent, calibrated results; cabbage colours vary with how the juice was made and how fresh it is."
 differentiated:
-  approaching: "Follow the guided procedure step by step. Focus on making careful observations and recording data accurately."
-  meeting: "Complete the investigation independently. Explain the patterns you find using evidence and scientific reasoning."
-  exceeding: "Design an extension experiment to test a related question. Evaluate your method and identify limitations."
-journal_prompts:
-- "What was the most surprising thing you discovered today?"
-- "What strategy did you use, and would you change it next time?"
-- "How does this investigation connect to something you already knew?"
-- "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "Investigating Indicators and pH" — a chemistry investigation designed for Grade 7 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+  approaching: "Test red cabbage indicator only against the six standards and build its colour chart."
+  meeting: "Test all three indicators, build three colour charts and decide which is most useful, with evidence."
+  exceeding: "Use your charts to estimate the pH of three unknown household solutions, then check them with a pH meter and evaluate your accuracy."
+parent_summary: "Your child tested red cabbage, turmeric and beetroot juice against solutions of known pH to find out which works best as an indicator. Ask them: which vegetable could tell you the most about how acidic something is?"
 ---
 
-## Overview
+## The Question
 
-Students test natural indicators (red cabbage, turmeric, beetroot) against known acids and bases to create their own pH scale.
+Many plant pigments change colour in acids and alkalis. **Which of red cabbage, turmeric and beetroot is the most useful indicator of pH?**
 
-## The Investigation
+---
 
-### Research Question
-Students formulate a testable research question and identify independent, dependent, and controlled variables.
+## Plan (Criterion B)
 
-### Method Design
-Students design a fair test, select appropriate equipment, plan data collection, and consider safety.
+Before you start, decide and write down:
 
-### Data Collection
-Students carry out the experiment, recording quantitative data in appropriate tables with units and repeats.
+1. Your prediction, with a reason, for which indicator will be most useful.
+2. The independent variable (the pH of the standard solution) and the dependent variable (the colour of each indicator).
+3. The control variables: volume of solution, number of drops of indicator, size of test tube, background, lighting.
+4. How you will record colours so that someone else could repeat your observations.
 
-### Processing and Analysis
-Students calculate averages, create appropriate graphs, identify trends, and draw evidence-based conclusions.
+### Equipment
+- Six standard solutions of known pH (checked beforehand with universal indicator or a pH meter)
+- Red cabbage extract, turmeric solution (a little turmeric powder shaken with water or ethanol, then filtered), beetroot extract
+- 18 test tubes in racks, dropping pipettes, white card, marker pen
 
-### Evaluation
-Students evaluate the reliability of their data, identify sources of error, and suggest improvements.
+### Standard solutions
 
-## Criterion Alignment
+| Standard | Example | Approximate pH |
+|---|---|---|
+| 1 | Lemon juice | 2 |
+| 2 | Vinegar | 3 |
+| 3 | Tap water (check yours) | 7 |
+| 4 | Baking soda solution | 8 to 9 |
+| 5 | Washing soda (sodium carbonate) solution | 11 |
+| 6 | Limewater (calcium hydroxide solution) | 12 |
 
-| Strand | What Students Do |
-|--------|-----------------|
-| Select a method | Formulate a testable research question and hypothesis |
-| Apply strategies | Design a method with controlled variables and appropriate measurements |
-| Describe patterns | Collect, organise, and process data accurately |
-| Verify | Draw evidence-based conclusions and evaluate methodology |
+### Safety
+- Wear eye protection throughout. Washing soda and limewater are irritants: rinse any splashes on skin or in eyes with plenty of water and tell your teacher.
+- Do not taste anything, even the food-based solutions.
+- If turmeric is dissolved in ethanol, keep it away from flames. Turmeric and beetroot stain skin and clothes.
+
+---
+
+## Method
+
+1. Put 2 cm depth of each standard into three test tubes (18 tubes in all).
+2. Add 5 drops of red cabbage extract to the first set, 5 drops of turmeric to the second set and 5 drops of beetroot to the third set.
+3. Hold each tube against white card and record the colour in words. Photograph each rack.
+4. Build a colour chart (pH against colour) for each indicator.
+
+---
+
+## Expected Results
+
+| pH | Red cabbage | Turmeric | Beetroot |
+|---|---|---|---|
+| 2 | Red | Yellow | Red-purple |
+| 3 | Pink | Yellow | Red-purple |
+| 7 | Purple | Yellow | Red-purple |
+| 8 to 9 | Blue | Yellow (may start to turn orange) | Red-purple |
+| 11 | Green | Red-brown | Purple, turning yellowish |
+| 12 | Yellow-green | Red-brown | Yellow-brown |
+
+Colours vary with how the extracts were made, so your own chart is the evidence that counts.
+
+---
+
+## Processing and Evaluating (Criterion C)
+
+1. Present your three colour charts side by side.
+2. Which indicator distinguishes the most pH values? Which only tells you "strongly alkaline or not"?
+3. Use your best indicator to estimate the pH of an unknown solution your teacher gives you.
+4. Evaluate: how reliable were your colour judgements? What would you change to make them more objective?
+
+---
+
+## MYP Alignment
+
+| Task | Criterion | Strand (Year 2) |
+|---|---|---|
+| Prediction | B: Inquiring and designing | ii (outline a testable prediction using scientific reasoning) |
+| Variables and fair-test plan | B: Inquiring and designing | iii (outline how to manipulate the variables and collect data), iv (design the investigation) |
+| Colour charts and comparison | C: Processing and evaluating | i (present collected data), ii (interpret data and outline results) |
+| Reliability of colour judgements | C: Processing and evaluating | iv (discuss the validity of the method), v (describe improvements) |
 
 ## EAL Scaffolds
 
-- **Sentence frame**: 'As the [IV] increases, the [DV] tends to... This suggests that...'
-- **Word bank**: independent variable, dependent variable, controlled variable, hypothesis, reliable, valid, anomaly, trend
-
-## Differentiation
-- **Approaching**: Given research question and method, focus on data collection and graphing
-- **Meeting**: Design own method from a given research question
-- **Exceeding**: Formulate own question, full experimental design, critical evaluation
-
+- **Sentence frame:** "At pH ___, red cabbage turned ___, but turmeric stayed ___. This means ___."
+- **Word bank:** indicator, acid, alkali, neutral, pH scale, standard, colour chart, fair test, control variable, reliable

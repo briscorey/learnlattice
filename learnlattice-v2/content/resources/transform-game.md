@@ -1,5 +1,5 @@
 ---
-title: "Transform!"
+title: "Transform! Transformations Game (Grades 6–8)"
 layout: "game"
 visual: "c-move-the-shape"
 date: 2025-10-06
@@ -16,16 +16,19 @@ year_levels:
   - "Grade 7"
   - "Grade 8"
 difficulty: "approaching"
+duration: "15 minutes"
 resource_types:
-  - "Interactive Game"
+  - "Game"
 tags:
   - "Transformations"
   - "Geometry"
   - "Translations"
   - "Reflections"
   - "Rotations"
+  - "Geometry & Trigonometry"
+reasoning_branch: "Spatial reasoning"
 game_url: "/games/transform.html?embed=1"
-seo_title: "Transform! | Free MYP Maths Game | Grade 6-8"
+seo_title: "Transform! Transformations Game (Grades 6–8) | LearnLattice"
 seo_description: "Identify, apply, and describe geometric transformations. Visual grid-based game covering translations, reflections, and rotations."
 ---
 A 4-stage geometry transformations game with interactive coordinate grids:

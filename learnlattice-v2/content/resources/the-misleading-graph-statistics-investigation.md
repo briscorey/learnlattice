@@ -1,5 +1,5 @@
 ---
-title: "The Misleading Graph"
+title: "The Misleading Graph: MYP Criterion C (Grades 8–9)"
 date: 2026-01-07
 description: "Two graphs show exactly the same data, one looks like a crisis, one looks like everything is fine. How? This investigation builds statistical literacy by putting students in the position of both the deceiver and the detective."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 3"
   - "MYP Year 4"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Statistics"
   - "Statistical Literacy"
@@ -19,6 +19,10 @@ tags:
   - "Mean and Median"
   - "Criterion C"
   - "Criterion D"
+  - "Statistics & Probability"
+  - "Sampling"
+  - "Probability"
+reasoning_branch: "Reasoning with data"
 key-concepts:
   - "Form"
 related_concepts:
@@ -49,7 +53,7 @@ hints:
   - "The misleading element is usually one of: truncated axis, 3D effects, cherry-picked time range, or inconsistent intervals."
 
 difficulty: "exceeding"
-duration: "2–3 lessons"
+duration: "2–4 lessons"
 warm_up:
   title: First impression
   activity: 'Show a graph with a truncated Y-axis that makes a small change look dramatic.
@@ -115,7 +119,7 @@ journal_prompts:
 - Will you look at graphs differently after this lesson?
 - Where do you see misleading graphs in your daily life?
 hook: "Same data, opposite conclusions. How?"
-seo_title: "The Misleading Graph | MYP Maths Crit C & Crit D | Grade 8-9"
+seo_title: "The Misleading Graph: MYP Criterion C (Grades 8–9) | LearnLattice"
 seo_description: "Two graphs show exactly the same data, one looks like a crisis, one looks like everything is fine. How?"
 exit_ticket:
 - "Name one way a graph can mislead without changing any of the numbers."
@@ -329,6 +333,61 @@ You are given the full dataset (provided on the insert sheet): test scores for 8
 3. Which statistical measure better represents what is happening for "most students"?
 4. Write a 150-word summary of the data for a general newspaper audience that is both accurate and fair to all parties.
 
+### Part E: The Survey That Lies (Designing an Honest Survey)
+
+This part replaces the old "Survey That Lies" page. Here are three survey results. All are technically true. All are misleading.
+
+1. **"90% of students love our school lunches!"** The survey asked 10 students, all from the school council, and the question was "Don't you agree the new menu is great?"
+2. **"Students spend an average of 4 hours on homework each night!"** Six students answered: 1, 1.5, 1.5, 1.5, 3.5 and 15 hours. The mean is 4 hours, pulled up by one student who reported 15 hours. The median is 1.5 hours.
+3. **"Screen time has exploded since 2010!"** The graph shows a rise from 1.8 to 2.1 hours a day, but its y-axis starts at 1.5 hours, so the later bar looks twice as tall. The real increase is about 17%.
+
+**The seven sins of surveys**
+
+1. **Biased sample:** only asking people who agree with you
+2. **Leading questions:** "Don't you think..." pushes towards yes
+3. **Small sample:** 10 people cannot represent a school
+4. **Mean vs median:** outliers distort the mean
+5. **Misleading graphs:** axes that do not start at zero, stretched scales
+6. **Cherry-picking:** reporting only the results you like
+7. **Correlation is not causation:** ice cream sales and drownings both rise in summer
+
+**Your task:** design a fair survey for your school on a topic you choose.
+
+- At least 30 respondents
+- A random sampling method (describe how you chose people)
+- Neutral question wording (test it on a partner first)
+- Report BOTH mean and median
+- Create an honest graph AND a deliberately misleading one, and write a paragraph explaining why the misleading one is wrong
+
+The survey design is itself the evidence of learning: students show understanding by building something honest, and critical thinking by building something misleading on purpose. For an assessed version, use the [Criterion B task: Questioning Statistical Claims](/resources/criterion-b-assessment-statistical-claims/), where students test a newspaper's screen-time claim with their own survey.
+
+### Part F: The Taste Test Trap (Could It Be Luck?)
+
+This part replaces the old "Taste Test Trap" page. It suits Grade 9 or a confident Grade 8 group, and it answers the question behind Item 2 in Part A: how big does a sample need to be?
+
+A friend says: "I can always tell Coke from Pepsi." You prepare 10 cups, 5 of each, in random order. They taste each one and guess. **They get 7 out of 10 correct.** Are they really tasting the difference, or did they just get lucky?
+
+If someone is **purely guessing** between two options, they have a 50% chance of being right each time, so in 10 trials we expect **5 correct by chance alone**. But a guesser does not always get exactly 5: sometimes 6, or 7, even 8.
+
+**Simulate it.** Flip 10 coins (heads = correct guess) and record the number of heads. Repeat 30 times and pool the class results.
+
+| Heads out of 10 | Tally | Frequency |
+|---|---|---|
+| 0–3 | | |
+| 4 | | |
+| 5 | | |
+| 6 | | |
+| 7 | | |
+| 8+ | | |
+
+1. How often did a "guesser" score 7 or more? If it happened about 15% of the time, is 7/10 impressive?
+2. Scientists often use a **5%** threshold: if a result has less than a 5% chance of happening by guessing, they call it **statistically significant**. How many correct out of 10 would your friend need?
+3. If 10 trials is not enough, how many would you use? What happens with 20 cups?
+
+*[Answers: for 10 trials with p = 0.5, getting **9 or more correct** has probability 1.1%, which is significant. Getting **7 or more correct** has probability 17.2% (exactly 7 has probability 11.7%): **not significant**. Even 8 or more (5.5%) just misses the 5% threshold. With 20 trials, scoring 15 or more out of 20 has a 2.1% probability by chance, so that IS significant. More trials give more power to detect a real difference.]*
+
+Students meet the idea of a p-value and significance through simulation, without the vocabulary. The task works because students WANT to believe their friend has a special ability: what feels impressive (7/10) turns out to be well within the range of luck.
+
 ---
 
 ## Formative Assessment Checkpoints
@@ -409,6 +468,8 @@ Give each group the same dataset. Challenge: "Make two graphs: one that makes th
 | Part B | Criterion C | Communicating: moving between raw data and summary statistics, and giving a coherent line of reasoning for the choice of average |
 | Part C | Criterion C | Communicating: using forms of mathematical representation deliberately and explaining the choices made |
 | Part D | Criterion D | Applying mathematics in real-life contexts: selecting and applying statistics to a real situation and explaining whether the conclusions make sense in context |
+| Part E: honest survey | Criterion C | Communicating: presenting the same data honestly and misleadingly, and explaining the difference |
+| Part F: taste test | Criterion D | Applying mathematics in real-life contexts: using a simulation to judge whether a result could be luck |
 
 ---
 

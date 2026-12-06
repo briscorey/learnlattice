@@ -1,5 +1,5 @@
 ---
-title: "Understand Scatter Graphs"
+title: "Understand Scatter Graphs (Grades 8–9)"
 date: 2025-11-03
 description: "A visual step-by-step explainer for scatter graphs, designed for MYP students including EAL learners. Builds understanding through worked examples with clear diagrams."
 subjects:
@@ -11,13 +11,15 @@ year_levels:
   - "MYP Year 4"
 math_topic: "Statistics"
 resource_types:
-  - "Visual Explainer"
+  - "Explainer"
 tags:
   - "Criterion A"
   - "Statistics"
   - "Visual Explainer"
   - "EAL Friendly"
   - "Scatter Graphs"
+  - "Statistics & Probability"
+reasoning_branch: "Reasoning with data"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -26,7 +28,7 @@ statement_of_inquiry: "Understanding scatter graphs provides tools for solving p
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "A visual step-by-step explainer for scatter graphs, designed for MYP students including EAL learners. Builds understandi"
-seo_title: "Understand Scatter Graphs | MYP Resource | LearnLattice"
+seo_title: "Understand Scatter Graphs (Grades 8–9) | LearnLattice"
 seo_description: "A visual step-by-step explainer for scatter graphs, designed for MYP students including EAL learners."
 # Phase 0: empty shell. Hidden from every list, search index, sitemap and RSS (build.list: never)
 # and noindexed, but the URL still resolves. Rebuild or redirect in Phase 2, then remove these lines.

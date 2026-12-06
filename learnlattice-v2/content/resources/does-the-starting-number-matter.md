@@ -1,5 +1,5 @@
 ---
-title: "Does the Starting Number Matter?"
+title: "Linear Sequences and Graphs: MYP Criterion B (Grades 7–8)"
 date: 2025-11-17
 description: "Students investigate how changing the constant in a linear expression affects the sequence. They compare y = 2x + 1, y = 2x + 5, and y = 2x − 3 to discover the role of the y-intercept."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 3"
 math_topic: "Algebra"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion B"
   - "Algebra"
@@ -23,10 +23,11 @@ key-concepts:
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Changing one part of a relationship reveals the role that part plays in the whole structure."
+reasoning_branch: "Thinking with models"
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Three sequences all grow by 2 each time, but they start at different places. What effect does that have?"
-seo_title: "Does the Starting Number Matter? | MYP Resource"
+seo_title: "Linear Sequences and Graphs: MYP Criterion B (Grades 7–8)"
 seo_description: "Students investigate how changing the constant in a linear expression affects the sequence."
 teacher_moves:
   - title: "Start with the table, not the formula"

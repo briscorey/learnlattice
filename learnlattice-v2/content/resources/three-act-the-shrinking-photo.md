@@ -1,5 +1,5 @@
 ---
-title: "3-Act: Why Does My Photo Look Stretched?"
+title: "The Shrinking Photo 3-Act Task: MYP Criteria C and D (Grades 6–7)"
 date: 2025-11-24
 description: "A student resizes a photo for a poster but it looks distorted. What went wrong? A 3-Act Task connecting ratio, proportion, scale factor, and the mathematics of digital images."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 1"
   - "MYP Year 2"
 resource_types:
-  - "Investigation Pack"
+  - "Three-Act Task"
 tags:
   - "Criterion D"
   - "Criterion C"
@@ -19,6 +19,8 @@ tags:
   - "Ratio"
   - "Proportion"
   - "Scale Factor"
+  - "Number"
+reasoning_branch: "Numerical and abstract reasoning"
 key-concepts:
   - "Form"
 global-contexts:
@@ -28,7 +30,7 @@ difficulty: "approaching"
 duration: "1 lesson"
 hook: "A student resizes a 4:3 photo to fit a 16:9 screen. It looks stretched. What went wrong, and how do you fix it?"
 warmup: "Draw a rectangle that is 4 cm × 3 cm. Now draw one that is 8 cm × 6 cm. Do they look the same shape? What if you drew 8 cm × 3 cm?"
-seo_title: "3-Act Task: Photo Ratios | MYP Maths Proportion & Ratio"
+seo_title: "The Shrinking Photo 3-Act Task: MYP Criteria C and D (Grades 6–7)"
 seo_description: "Free 3-Act maths task for MYP. Students investigate why resized photos look distorted using ratio, proportion, and scale factors. Criterion D."
 teacher_moves:
   - title: "Start with the table, not the formula"

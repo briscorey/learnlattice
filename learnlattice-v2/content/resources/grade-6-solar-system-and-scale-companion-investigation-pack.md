@@ -1,8 +1,8 @@
 ---
-title: "Grade 6 Solar System and Scale Companion Investigation Pack"
+title: "Pace Out the Solar System: Scale Model Investigation (Grade 6)"
 date: 2026-01-27
-description: "Companion investigation pack for grade 6 solar system and scale unit. Built for MYP curriculum alignment and MYP inquiry-based teaching."
-hook: "Companion investigation pack for grade 6 solar system and scale unit"
+description: "A Grade 6 space investigation. Students build a scale model of the Solar System on the school field, calculate the scaled distances and sizes, and discover how empty space really is. Data table, worked scaling and MYP Criteria A and C questions."
+hook: "If the Earth were the size of a grain of sand, how far away would Neptune be?"
 subjects:
   - "Space Science"
   - "Science"
@@ -15,105 +15,119 @@ tags:
   - "Grade 6"
   - "Space Science"
   - "Solar System"
-  - "Criterion B"
-  - "Criterion D"
+  - "Scale"
+  - "Criterion A"
+  - "Criterion C"
   - "Companion Resource"
   - "Investigation Pack"
-formula: "orbit ∝ distance and time"
+formula: "scaled distance = distance in AU × 2 m"
 download_url: ""
 download_label: "Companion Resource PDF"
 difficulty: "approaching"
+duration: "1–2 lessons"
 key-concepts:
   - "Relationships"
+related_concepts:
+  - "Models"
+  - "Patterns"
 global-contexts:
   - "Orientation in Space and Time"
-statement_of_inquiry: "Observing patterns in the cosmos reveals relationships that connect local and universal phenomena."
-seo_title: "Grade 6 Solar System and Scale Investigation Pack"
-seo_description: "Companion investigation pack for grade 6 solar system and scale unit. Built for MYP curriculum alignment and MYP inquiry-based teaching."
+statement_of_inquiry: "Scale models reveal relationships in the Solar System that pictures in books hide."
+seo_title: "Solar System Scale Model on the School Field: Grade 6 | MYP Science"
+seo_description: "Grade 6 Solar System scale model: 1 AU = 2 m, planet distances paced out on the field, scaled sizes of the Sun and Earth, and MYP Criteria A and C questions."
 teacher_moves:
-  - title: "Start with the table, not the formula"
-    description: "Students who build a table of values and look for patterns find the generalisation more meaningful than students who are given the formula first. Let them struggle with the pattern before offering structure."
-  - title: "Think-pair-share the key question"
-    description: "30 seconds silent thinking, then pair discussion, then whole-class share. This ensures every student engages with the central question, not just the confident ones."
-  - title: "Claim-evidence-reasoning"
-    description: "Push students beyond description. Ask: What is your claim? What evidence supports it? Why does that evidence support your claim? This structure separates 3-4 work from 5-6 work."
-timeline: '0-5 min: Present the phenomenon or question. Students predict. | 5-10 min: Warmup discussion in pairs. | 10-35 min: Main investigation — students collect data or work through the task. | 35-45 min: Class discussion — share findings, address misconceptions. | 45-50 min: Exit ticket.'
-warmup: "Show students a simple example related to the topic. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion."
-self_check:
-- level: Getting started
-  items:
-  - I understand what the investigation is asking
-  - I have started collecting data or working through the problem
-- level: Building understanding
-  items:
-  - I can describe the pattern or relationship I found
-  - I used a systematic approach to organise my work
-- level: Going deeper
-  items:
-  - I can explain WHY the pattern works, not just describe it
-  - I verified my findings with additional cases or evidence
-- level: Pushing further
-  items:
-  - I can generalise my findings or connect them to other contexts
-  - I can evaluate limitations of my approach
-sentence_starters:
-  describing:
-  - "I observed that..."
-  - "The data shows..."
-  - "When we compared ___ and ___..."
-  explaining:
-  - "This happens because..."
-  - "The relationship between ___ and ___ is..."
-  - "The evidence suggests that..."
-  justifying:
-  - "I can support this claim because..."
-  - "This conclusion is valid because..."
-  - "The limitation of this finding is..."
+  - title: "Show the textbook picture first"
+    description: "Start with a typical Solar System poster, with planets lined up close together and nearly the same size. Ask what is wrong with it. Students rarely notice until they have paced out the real scale."
+  - title: "Hold up the Earth"
+    description: "At this scale the Earth is 0.17 mm across, about the size of a grain of fine sand. Stick one grain on a card. Holding it up 2 m from a 2 cm Sun is the moment the class goes quiet."
+warmup: "Draw the Solar System from memory in two minutes. Then compare with a partner: how far apart did you put the planets? How big did you draw the Sun compared with the Earth?"
+misconceptions:
+  - myth: "The planets are evenly spaced"
+    why: "Diagrams squash them together to fit on a page"
+    truth: "The inner planets are close together, but the gaps grow quickly. Neptune is about 30 times as far from the Sun as the Earth, and 20 times as far as Mars."
+  - myth: "The Sun is a bit bigger than the planets"
+    why: "Posters draw the Sun as a large circle at the edge"
+    truth: "The Sun's diameter is about 109 times the Earth's and about 10 times Jupiter's. It contains more than 99% of the mass of the Solar System."
 listen_for:
-- level: "3-4"
-  phrase: "Describes observations without connecting them to an explanation"
-- level: "5-6"
-  phrase: "Explains the pattern or relationship using evidence from the investigation"
-- level: "7-8"
-  phrase: "Evaluates the method, identifies limitations, and connects findings to broader scientific principles"
+  - level: "3-4"
+    phrase: "Neptune was really far away"
+  - level: "5-6"
+    phrase: "At 2 m per AU, Neptune is 60.2 m away but the Earth is only 2 m from the Sun, and the Earth would be smaller than a grain of sand"
+  - level: "7-8"
+    phrase: "A poster cannot show sizes and distances at the same scale; our model shows distances well but the planets become too small to see, which is a limitation of any single model"
+exit_ticket:
+  - "Mars is 1.52 AU from the Sun. How far is it from the Sun in our model?"
+  - "Name one thing our model shows well and one thing it shows badly."
+  - "Why do books not draw the Solar System to scale?"
+quick_check:
+  - type: recall
+    q: "What is an astronomical unit (AU)?"
+    a: "The average distance from the Earth to the Sun, about 150 million km (149.6 million km)."
+  - type: apply
+    q: "Saturn is 9.54 AU from the Sun. How far away is it at 2 m per AU?"
+    a: "9.54 × 2 = 19.08 m, so about 19.1 m."
+  - type: extend
+    q: "The nearest star, Proxima Centauri, is about 268,000 AU away. Where would it be in our model?"
+    a: "268,000 × 2 m = 536 km away: a long day's drive. Space between stars is far emptier than space between planets."
 differentiated:
-  approaching: "Follow the guided procedure step by step. Focus on making careful observations and recording data accurately."
-  meeting: "Complete the investigation independently. Explain the patterns you find using evidence and scientific reasoning."
-  exceeding: "Design an extension experiment to test a related question. Evaluate your method and identify limitations."
-journal_prompts:
-- "What was the most surprising thing you discovered today?"
-- "What strategy did you use, and would you change it next time?"
-- "How does this investigation connect to something you already knew?"
-- "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "Grade 6 Solar System and Scale Companion Investigation Pack" — a space science investigation designed for Grade 6 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
-lastmod: 2026-12-04
+  approaching: "Use the completed table and place the planet cards on the field with a trundle wheel or measuring tape."
+  meeting: "Calculate every scaled distance yourself, then pace or measure them out."
+  exceeding: "Calculate the scaled diameter of each planet too, and explain why one scale cannot show both sizes and distances on a poster."
+lastmod: 2026-12-05
 ---
 
 ## Overview
 
-This companion investigation pack extends [Grade 6 Solar System and Scale Unit]() with a tighter evidence-collection cycle, student recording structures, and follow-up prompts that keep the inquiry focused on explanation rather than procedure.
+This investigation turns the numbers in [How Big Is the Solar System, Really?](/resources/how-big-is-the-solar-system-really/) into a model students can walk through. It pairs with the [Mass and Weight on Different Worlds virtual lab](/labs/planet-weight/), and the [Scaling the Solar System IDU](/resources/scaling-the-solar-system-idu/) takes the maths further.
 
-## What's Included
+**Question:** If the Sun and planets were shrunk so that the Earth is 2 m from the Sun, where would each planet be, and how big would it be?
 
-- A puzzling starter or phenomenon prompt that reconnects students to the central question of the unit.
-- Student recording tables or observation frames designed to surface patterns and anomalies.
-- Claim-evidence-reasoning prompts that require students to justify conclusions with data or models.
-- An extension task that pushes the science into a new context, design challenge, or local issue.
+## Equipment
 
-## Inquiry Prompts
+- Measuring tape or trundle wheel (at least 30 m; pace out the rest), nine labelled cards or cones
+- A 2 cm bead for the Sun, a grain of sand stuck to a card for the Earth
+- A field or long corridor about 60 m long
 
-**Factual:** What new evidence or pattern becomes visible when students work through this task carefully?
+## The data
 
-**Conceptual:** How does this companion task deepen the main relationship or system from the unit instead of repeating it?
+Scale: **1 AU = 2 m**. The Sun's diameter is 1.39 million km and 1 AU is 149.6 million km, so the Sun becomes 2 m × 1.39 ÷ 149.6 ≈ 1.9 cm across. The Earth (12,742 km across) becomes about 0.17 mm across.
 
-**Debatable:** What should count as a strong explanation or justified solution in this topic?
+| Planet | Average distance from Sun (AU) | Distance in the model (m) |
+|---|---|---|
+| Mercury | 0.39 | 0.78 |
+| Venus | 0.72 | 1.44 |
+| Earth | 1.00 | 2.00 |
+| Mars | 1.52 | 3.04 |
+| Jupiter | 5.20 | 10.40 |
+| Saturn | 9.54 | 19.08 |
+| Uranus | 19.2 | 38.4 |
+| Neptune | 30.1 | 60.2 |
 
-## MYP Alignment
+## Method
 
-This companion resource reinforces **MYP Criterion B** through investigative thinking and planning, with additional support for **Criterion C** or **Criterion D** depending on whether students are processing evidence or applying the science to a new context.
+1. Put the Sun bead at one end of the field.
+2. Measure out each planet's distance in a straight line and place its card.
+3. Walk from the Sun to Neptune. Count your steps between Mars and Jupiter, and between Uranus and Neptune.
+4. Stand at the Earth card and look back at the 2 cm Sun. Then hold up the grain of sand.
 
-## Suggested Use
+## Questions
 
-Use it mid-unit when students need a tighter practical cycle, or after the main unit as a focused performance task that surfaces misconceptions before summative assessment.
+**Criterion A (Knowing and understanding)**
 
-> **Teaching Tip:** Keep the written structure, but trim any repeated instructions once students show they can carry the inquiry routine independently.
+1. Use the model to describe how the spacing of the planets changes as you move away from the Sun.
+2. Apply the scale: Jupiter's diameter is 139,820 km. How big is Jupiter in the model? (Answer: about 1.9 mm.)
+3. The Moon is about 384,000 km from the Earth. How far is that in the model, and what does that tell you about the distance astronauts travelled? (Answer: about 5 mm, less than the width of a fingernail.)
+
+**Criterion C (Processing and evaluating)**
+
+4. Draw a bar chart of the planets' model distances. Describe the pattern you see.
+5. Evaluate the model: what does it show well, and what does it leave out? (Think about orbits, planet sizes, and the fact that the planets are never all in a line.)
+6. Suggest how you could change the model to show the planet sizes better, and explain what you would lose.
+
+**Answers for the teacher:** the inner four planets fit inside about 3 m; the outer four spread over the next 57 m, with the biggest gap (21.8 m) between Uranus and Neptune. The model shows distances well but the planets are too small to see, it shows a line rather than orbits, and the planets are never lined up like this in reality.
+
+## Safety
+
+Stay within the school grounds and in sight of the teacher. Watch for trip hazards when walking backwards while measuring. Use sunscreen and hats on a sunny day.
+
+> **Teaching Tip:** Leave the cards out over break time. Students who pass the Neptune card on their way to lunch remember the scale far longer than a worksheet answer.

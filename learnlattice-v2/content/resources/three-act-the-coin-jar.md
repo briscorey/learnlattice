@@ -1,5 +1,5 @@
 ---
-title: "3-Act: How Much Money in the Jar?"
+title: "The Coin Jar 3-Act Task: MYP Criteria B and D (Grades 6–7)"
 date: 2026-02-04
 description: "A large glass jar is full of mixed coins. Students estimate the total value using volume, density, and statistical sampling. A 3-Act Task connecting estimation, measurement, and proportional reasoning."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 1"
   - "MYP Year 2"
 resource_types:
-  - "Investigation Pack"
+  - "Three-Act Task"
 tags:
   - "Criterion D"
   - "Criterion B"
@@ -20,16 +20,18 @@ tags:
   - "Volume"
   - "Statistics"
   - "Sampling"
+  - "Number"
+reasoning_branch: "Thinking with models"
 key-concepts:
   - "Form"
 global-contexts:
   - "Personal and Cultural Expression"
 statement_of_inquiry: "Mathematical estimation combines measurement, sampling, and reasoning to make informed predictions about quantities that are too large to count directly."
 difficulty: "meeting"
-duration: "1-2 lessons"
+duration: "1–2 lessons"
 hook: "A jar is full of coins. How much money is in it?"
 warmup: "Without counting, how many coins are in your hand right now? Now count. How close were you?"
-seo_title: "3-Act Task: Coin Jar Estimation | MYP Maths Statistics"
+seo_title: "The Coin Jar 3-Act Task: MYP Criteria B and D (Grades 6–7)"
 seo_description: "Free 3-Act maths task for MYP. Students estimate the value of coins in a jar using sampling, volume, and proportional reasoning. Criterion D & B."
 teacher_moves:
   - title: "Start with the table, not the formula"

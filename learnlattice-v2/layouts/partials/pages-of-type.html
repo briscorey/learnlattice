@@ -1,0 +1,8 @@
+{{- /* pages-of-type.html: visible resource pages of a type (legacy names accepted), minus retired URLs.
+       Call: {{ $games := partial "pages-of-type.html" "Game" }} */ -}}
+{{- $names := index (dict "Game" (slice "Game" "Interactive Game" "Exam Revision") "Explainer" (slice "Explainer" "Visual Explainer") "Investigation" (slice "Investigation" "Investigation Pack")) . | default (slice .) -}}
+{{- $out := slice -}}
+{{- range where (where site.RegularPages "Section" "resources") "Params.resource_types" "intersect" $names -}}
+  {{- if not (in (site.Params.retired_urls | default slice) .RelPermalink) -}}{{- $out = $out | append . -}}{{- end -}}
+{{- end -}}
+{{- return $out -}}

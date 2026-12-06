@@ -16,8 +16,14 @@ year_levels:
   - "Grade 7"
   - "Grade 8"
 difficulty: "approaching"
+duration: "20 minutes"
 resource_types:
-  - "Interactive Game"
+  - "Game"
+key-concepts:
+  - "Change"
+related_concepts:
+  - "Models"
+  - "Energy"
 tags:
   - "Particles"
   - "States of Matter"

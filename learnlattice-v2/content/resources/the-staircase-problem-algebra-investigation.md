@@ -1,5 +1,5 @@
 ---
-title: "The Staircase Problem"
+title: "The Staircase Problem: MYP Criterion B (Grades 7–9)"
 date: 2025-12-29
 description: "How many blocks does it take to build a staircase 100 steps high? This investigation moves students from counting to pattern to formula to argument, the complete arc of algebraic thinking, using nothing but a question a six-year-old could understand."
 hook: "How many blocks does it take to build a staircase 100 steps high?"
@@ -14,7 +14,7 @@ year_levels:
   - "MYP Year 3"
   - "MYP Year 4"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Algebra"
   - "Sequences"
@@ -22,6 +22,7 @@ tags:
   - "Quadratic Patterns"
   - "Criterion B"
   - "Criterion C"
+reasoning_branch: "Numerical and abstract reasoning"
 key-concepts:
   - "Form"
 related_concepts:
@@ -54,6 +55,7 @@ hints:
 
 difficulty: "meeting"
 duration: "1–2 lessons"
+handout_url: "/handouts/staircase.html"
 self_check:
 - level: Getting started
   items:
@@ -147,7 +149,7 @@ journal_prompts:
 - Was writing the formula or proving it harder? Why?
 - Did working with a partner change how you approached this?
 - If you had to teach someone this formula, how would you explain it?
-seo_title: "The Staircase Problem | MYP Maths Crit B & Crit C"
+seo_title: "The Staircase Problem: MYP Criterion B (Grades 7–9) | LearnLattice"
 seo_description: "How many blocks does it take to build a staircase 100 steps high? This investigation moves students from counting to pattern to formula to argument…"
 ---
 
@@ -380,6 +382,29 @@ A different architect designs a staircase where each step is 2 blocks wide inste
 4. Explain how this formula relates to the original \\(\frac{n(n+1)}{2}\\) formula.
 5. Design your own variation. Write the formula for your design and explain where it comes from.
 
+### Part E: The Handshake Variant
+
+This part replaces the old "Handshake Problem" page. Use it as a second context for the same structure, as a homework transfer task, or as a one-lesson version for a class that has not built the staircase.
+
+At a party, 5 people each shake hands with everyone else. Count them: 10 handshakes. Now imagine 30 people. Do you want to count every pair?
+
+1. Act it out in groups of 3, 4 and 5, then complete the table.
+
+| People (n) | Handshakes |
+|---|---|
+| 2 | 1 |
+| 3 | 3 |
+| 4 | |
+| 5 | 10 |
+| 6 | |
+
+2. Describe the differences. Explain them using the people: what happens when one more person arrives?
+3. Find a formula for the number of handshakes with n people, and use it for 30 people.
+4. Explain why the formula works using the idea of counting every handshake twice.
+5. Explain the link to the staircase: the handshakes for n people equal the blocks in which staircase?
+
+*[Answers: 4 people, 6; 6 people, 15. The differences are 1, 2, 3, 4, 5...: a new person shakes hands with everyone already there. Person 1 shakes with n − 1 others, person 2 with n − 2 new people, and so on, so the total is (n − 1) + (n − 2) + ... + 1. Formula: \\(H = \frac{n(n-1)}{2}\\). For 30 people, 30 × 29 ÷ 2 = 435. Why it works: each of the n people shakes n − 1 hands, giving n(n − 1), but every handshake has been counted twice (once for each person), so divide by 2. Link: the handshakes for n people equal the blocks in the (n − 1)-step staircase, T(n-1) = \\(\frac{(n-1)n}{2}\\).]*
+
 ---
 
 ## Formative Assessment Checkpoints
@@ -412,6 +437,8 @@ A different architect designs a staircase where each step is 2 blocks wide inste
 
 **On the Gauss story:** After students have found the answer, tell them the story of the 10-year-old Gauss using this method in the 1780s. It didn't make him famous: he went on to make contributions to mathematics and physics that changed both fields. The story is motivational not because "even a child can do it" but because the impulse to find a smarter method rather than just grind through is exactly what mathematical thinking looks like.
 
+**On Part E:** start with physical handshakes in random groups, standing up. Students feel the counting explode as the group grows: 5 people is manageable, 30 is not, which creates a genuine need for a formula. Students who spot that the handshake table is the staircase table shifted by one have seen the structure, not just the numbers.
+
 **On extension to Part C:** The pyramid problem connects the staircase to perfect squares. Each layer is a square, and students who see that a square is "two triangular numbers stacked" (n² = T(n) + T(n−1)) are making a deep connection that recurs throughout mathematics. Watch for students who answer "n²" for the whole pyramid: that is only the bottom layer. The total, n(n+1)(2n+1)/6, is a cubic, so its third differences are constant: a good stretch for MYP Year 4.
 
 ---
@@ -424,6 +451,7 @@ A different architect designs a staircase where each step is 2 blocks wide inste
 | Part B | Criterion C | Communicating: moving between numerical, geometric and algebraic representations, and communicating a coherent line of reasoning |
 | Part C | Criterion B | Investigating patterns: describing patterns as general rules (extension) |
 | Part D | Criterion B | Investigating patterns: describing the pattern as a general rule consistent with findings, then verifying and justifying it |
+| Part E | Criterion B | Investigating patterns: transferring the rule to a new context and justifying it |
 
 ---
 

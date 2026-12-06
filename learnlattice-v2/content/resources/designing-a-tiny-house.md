@@ -1,5 +1,5 @@
 ---
-title: "Designing a Tiny House"
+title: "Designing a Tiny House: MYP Criterion D (Grades 8–9)"
 date: 2026-01-16
 description: "Students apply area, volume, and scale drawing to design a tiny house within specific constraints, calculating material costs and optimising space."
 subjects:
@@ -11,21 +11,23 @@ year_levels:
   - "MYP Year 4"
 math_topic: "Geometry"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion D"
   - "Geometry"
   - "Real-World Application"
   - "Modelling"
+  - "Geometry & Trigonometry"
 key-concepts:
   - "Relationships"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Mathematics becomes powerful when applied to real situations, requiring us to model, calculate, and reflect on our answers."
+reasoning_branch: "Thinking with models"
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Students apply area, volume, and scale drawing to design a tiny house within specific constraints, calculating material "
-seo_title: "Designing a Tiny House | MYP Resource | LearnLattice"
+seo_title: "Designing a Tiny House: MYP Criterion D (Grades 8–9) | LearnLattice"
 seo_description: "Students apply area, volume, and scale drawing to design a tiny house within specific constraints, calculating material costs and optimising space."
 teacher_moves:
   - title: "Hook first, instructions second"

@@ -1,5 +1,5 @@
 ---
-title: "The Carbon Footprint Calculator"
+title: "The Carbon Footprint Calculator: MYP Criterion D (Grades 8–9)"
 date: 2026-01-19
 description: "Students build a simple algebraic model to estimate their household carbon footprint, identifying which changes would have the biggest impact."
 subjects:
@@ -11,12 +11,13 @@ year_levels:
   - "MYP Year 4"
 math_topic: "Algebra"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion D"
   - "Algebra"
   - "Real-World Application"
   - "Modelling"
+reasoning_branch: "Thinking with models"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -25,7 +26,7 @@ statement_of_inquiry: "Mathematics becomes powerful when applied to real situati
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Students build a simple algebraic model to estimate their household carbon footprint, identifying which changes would ha"
-seo_title: "The Carbon Footprint Calculator | MYP Resource"
+seo_title: "The Carbon Footprint Calculator: MYP Criterion D (Grades 8–9)"
 seo_description: "Students build a simple algebraic model to estimate their household carbon footprint, identifying which changes would have the biggest impact."
 teacher_moves:
   - title: "Hook first, instructions second"

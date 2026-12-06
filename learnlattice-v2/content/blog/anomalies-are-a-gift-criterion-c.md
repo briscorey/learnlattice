@@ -65,7 +65,7 @@ Then the good answers come:
 - "We might have stirred less in that trial, because we swapped who was stirring."
 - "The sugar might have been in bigger lumps from the bottom of the bag."
 
-Every one of those is a real evaluation. Each one also tells the student exactly how to improve the method next time, which is the other half of Criterion C.
+Every one of those is a real evaluation of the method. Each one also tells the student exactly how to improve the method next time, which is another strand of Criterion C. (The last strand to remember is the hypothesis: does the trend support it across the whole range, apart from the anomaly? That is a separate sentence, and students often forget it.)
 
 ## Trend first, anomaly second
 

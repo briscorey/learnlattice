@@ -19,12 +19,13 @@
 {{ if eq ($subject | urlize) "ecology" }}{{ $svgFile = "ecology" }}{{ end }}
 {{ if eq ($subject | urlize) "science" }}{{ $svgFile = "physics" }}{{ end }}
 
+{{ $kcs := partial "fm-list.html" (dict "page" . "key" "key-concepts") }}{{ $gcs := partial "fm-list.html" (dict "page" . "key" "global-contexts") }}
 {{ $hidden := partial "is-hidden.html" . }}{{ $autoOK := partial "auto-interactive-allowed.html" . }}
 <article class="resource-single rc-{{ $subjectColor }}"{{ if not $hidden }} data-pagefind-body{{ end }}>
   <div data-pagefind-filter="subject:{{ $subject }}"></div>
   {{ with index .Params.resource_types 0 }}<div data-pagefind-filter="type:{{ . }}"></div>{{ end }}
   {{ range .Params.year_levels }}<div data-pagefind-filter="grade:{{ . }}"></div>{{ end }}
-  {{ with index .Params "key-concepts" }}{{ range . }}<div data-pagefind-filter="concept:{{ . }}"></div>{{ end }}{{ end }}
+  {{ with $kcs }}{{ range . }}<div data-pagefind-filter="concept:{{ . }}"></div>{{ end }}{{ end }}
   {{ range .Params.tags }}{{ if hasPrefix . "Criterion" }}<div data-pagefind-filter="criterion:{{ . }}"></div>{{ end }}{{ end }}
   <div data-pagefind-meta="title:{{ .Title }}, description:{{ .Description | default "" | truncate 150 }}, subject:{{ $subject }}, image:/img/subjects/{{ $svgFile }}.svg"></div>
   <div class="reading-progress"><div class="reading-progress-fill" id="readingProgress"></div></div>
@@ -51,7 +52,7 @@
         <div class="rs-hero-actions">
           <button class="classroom-mode-btn" id="classroomModeBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> Present</button>
           <button onclick="window.print()" class="rs-print-btn">Print</button>
-          {{ with .Params.handout_url }}<a href="{{ . }}" target="_blank" class="rs-handout-link">Handout</a>{{ end }}
+          {{ with .Params.handout_url }}<a href="{{ . }}" target="_blank" rel="noopener" class="rs-handout-link" style="display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--teal);background:var(--teal-wash);color:var(--ink);font-weight:700;text-decoration:none">🖨️ Printable handout</a>{{ end }}
         </div>
         {{/* Virtual labs that list this lesson in their `lessons` front matter */}}
         {{ $here := strings.TrimSuffix "/" .RelPermalink }}
@@ -71,7 +72,7 @@
           <div class="resource-content">{{ .Content }}</div>
           {{/* ── Automatic visuals matched to the topic ── */}}
           {{ $topic := lower (printf "%s %s %s" .Title (delimit (.Params.tags | default slice) " ") (.Params.math_topic | default "")) }}
-          {{ $isGame := in (.Params.resource_types | default slice) "Interactive Game" }}
+          {{ $isGame := partial "rtype.html" (dict "page" . "type" "Game") }}
           {{/* Switched off on summatives/assessments, shells and `interactive: false` pages: see partials/auto-interactive-allowed.html */}}
           {{ if and (not $isGame) $autoOK }}
             {{ $isSci := not (in (.Params.subjects | default slice) "Mathematics") }}
@@ -162,10 +163,13 @@
           {{ if not $isGame }}
             {{ $isMathsA := in (.Params.subjects | default slice) "Mathematics" }}
             {{ $crit := slice }}{{ range $tagsA }}{{ with findRESubmatch `^Criterion ([A-D])$` . 1 }}{{ $crit = $crit | append (index (index . 0) 1) }}{{ end }}{{ end }}
+            {{ $rtA := .Params.resource_types | default slice }}
+            {{ if in $rtA "Criterion B Pack" }}{{ $crit = $crit | append "B" }}{{ end }}
+            {{/* Science assessment packs still carry the criterion only in the title ("Criterion B Assessment: ...") */}}
             {{ with findRESubmatch `(?i)criterion ([a-d]) assessment` $.Title 1 }}{{ $crit = $crit | append (upper (index (index . 0) 1)) }}{{ end }}
             {{ $set := "" }}
             {{ if $isMathsA }}{{ if in $crit "B" }}{{ $set = "maths-b" }}{{ else if in $crit "C" }}{{ $set = "maths-c" }}{{ end }}{{ else if in $crit "C" }}{{ $set = "sci-c" }}{{ else if in $crit "B" }}{{ $set = "sci-b" }}{{ else if in $crit "D" }}{{ $set = "sci-d" }}{{ end }}
-            {{ if and $set (or (findRE `(?i)level 7|criterion [a-d] assessment` .Title 1) (in $tagsA "Exemplars") (in $tagsA "Annotated Student Work")) }}
+            {{ if and $set (or (findRE `(?i)level 7|criterion [a-d] assessment` .Title 1) (in $rtA "Criterion B Pack") (in $rtA "Exemplar") (in $tagsA "Exemplars") (in $tagsA "Annotated Student Work")) }}
               {{ partial "visual/c-three-answers.html" (dict "set" $set "id" "auto-ta") }}
             {{ else if and (not $isMathsA) (or (in $tagsA "Criterion B") (in $tagsA "Criterion C")) }}
               {{ partial "visual/c-question-to-conclusion.html" (dict "id" "auto-qc" "transfer" "this lesson") }}
@@ -260,7 +264,7 @@
             </div>
 
             {{/* ── AT A GLANCE ── */}}
-            <div class="rs-toolkit-card" style="border-left-color:var(--border)"><h4>At a Glance</h4><dl class="rs-glance">{{ with $subject }}<div class="rs-glance-row"><dt>Subject</dt><dd>{{ . }}</dd></div>{{ end }}{{ with index .Params.year_levels 0 }}<div class="rs-glance-row"><dt>Grade</dt><dd>{{ . }}{{ with index $.Params.year_levels 1 }} & {{ . }}{{ end }}</dd></div>{{ end }}{{ with index .Params "key-concepts" }}{{ range . }}<div class="rs-glance-row"><dt>Key Concept</dt><dd><a href="/key-concepts/{{ . | urlize }}/" style="color:var(--teal);font-weight:600;text-decoration:none">{{ . }}</a></dd></div>{{ end }}{{ end }}{{ with index .Params "global-contexts" }}{{ range . }}<div class="rs-glance-row"><dt>Global Context</dt><dd><a href="/global-contexts/{{ . | urlize }}/" style="color:var(--teal);text-decoration:none">{{ . }}</a></dd></div>{{ end }}{{ end }}</dl>{{ with .Params.formula }}<div class="rs-formula">{{ . }}</div>{{ end }}{{ with .Params.statement_of_inquiry }}<div class="rs-soi"><span class="rs-soi-label">Statement of Inquiry</span>{{ . }}</div>{{ end }}</div>
+            <div class="rs-toolkit-card" style="border-left-color:var(--border)"><h4>At a Glance</h4><dl class="rs-glance">{{ with $subject }}<div class="rs-glance-row"><dt>Subject</dt><dd>{{ . }}</dd></div>{{ end }}{{ with index .Params.year_levels 0 }}<div class="rs-glance-row"><dt>Grade</dt><dd>{{ . }}{{ with index $.Params.year_levels 1 }} & {{ . }}{{ end }}</dd></div>{{ end }}{{ with $kcs }}{{ range . }}<div class="rs-glance-row"><dt>Key Concept</dt><dd><a href="/key-concepts/{{ . | urlize }}/" style="color:var(--teal);font-weight:600;text-decoration:none">{{ . }}</a></dd></div>{{ end }}{{ end }}{{ with $gcs }}{{ range . }}<div class="rs-glance-row"><dt>Global Context</dt><dd><a href="/global-contexts/{{ . | urlize }}/" style="color:var(--teal);text-decoration:none">{{ . }}</a></dd></div>{{ end }}{{ end }}</dl>{{ with .Params.formula }}<div class="rs-formula">{{ . }}</div>{{ end }}{{ with .Params.statement_of_inquiry }}<div class="rs-soi"><span class="rs-soi-label">Statement of Inquiry</span>{{ . }}</div>{{ end }}</div>
 
             {{/* ── EAL SUPPORT ── */}}
             <div class="rs-toolkit-card rs-eal" style="border-left-color:var(--border)">
@@ -276,12 +280,12 @@
             </div>
 
             {{/* ── CONNECTED RESOURCES ── */}}
-            {{ $related := .Site.RegularPages.Related . | first 5 }}{{ if $related }}
+            {{ $related := first 5 (where (.Site.RegularPages.Related .) "RelPermalink" "not in" (site.Params.retired_urls | default slice)) }}{{ if $related }}
             <div class="rs-toolkit-card" style="border-left-color:var(--border)"><h4>Connected</h4><div class="rs-map-nodes">{{ range $related }}<a href="{{ .RelPermalink }}" class="rs-map-node" title="{{ .Title }}"><span class="rs-map-dot"></span><span>{{ .Title | truncate 35 "" }}</span></a>{{ end }}</div></div>
             {{ end }}
 
             {{/* ── TOPIC TAGS ── */}}
-            {{ $topicTags := slice }}{{ range .Params.tags }}{{ if not (or (hasPrefix . "Criterion") (hasPrefix . "Grade") (hasPrefix . "MYP") (eq . "Assessment") (eq . "Exemplars") (eq . "Annotated Student Work")) }}{{ $topicTags = $topicTags | append . }}{{ end }}{{ end }}{{ if $topicTags }}<div class="rs-toolkit-card" style="border-left-color:var(--border)"><div class="rs-topic-tags">{{ range first 6 $topicTags }}<a href="/tags/{{ . | urlize }}/" class="rs-topic-tag">{{ . }}</a>{{ end }}</div></div>{{ end }}
+            {{ $topicTags := slice }}{{ range .Params.tags }}{{ if not (or (hasPrefix . "Criterion") (hasPrefix . "Grade") (hasPrefix . "MYP") (eq . "Assessment") (eq . "Exemplars") (eq . "Annotated Student Work")) }}{{ $topicTags = $topicTags | append . }}{{ end }}{{ end }}{{ if $topicTags }}<div class="rs-toolkit-card" style="border-left-color:var(--border)"><div class="rs-topic-tags">{{ range first 6 $topicTags }}<a href="{{ partial "term-url.html" (dict "tax" "tags" "term" .) }}" class="rs-topic-tag">{{ . }}</a>{{ end }}</div></div>{{ end }}
 
             {{/* ── VISUAL EXPLAINER ── */}}
             {{ $interactiveSidebar := partial "interactive-map.html" . }}
@@ -315,7 +319,7 @@
               </div>
             </div>
 
-            <div class="rs-toolkit-card" style="border-left-color:var(--border)"><h4>At a Glance</h4><dl class="rs-glance">{{ with $subject }}<div class="rs-glance-row"><dt>Subject</dt><dd>{{ . }}</dd></div>{{ end }}{{ with index .Params.year_levels 0 }}<div class="rs-glance-row"><dt>Grade</dt><dd>{{ . }}{{ with index $.Params.year_levels 1 }} & {{ . }}{{ end }}</dd></div>{{ end }}{{ with index .Params "key-concepts" }}{{ range . }}<div class="rs-glance-row"><dt>Key Concept</dt><dd><a href="/key-concepts/{{ . | urlize }}/" style="color:var(--teal);font-weight:600;text-decoration:none">{{ . }}</a></dd></div>{{ end }}{{ end }}{{ with index .Params "global-contexts" }}{{ range . }}<div class="rs-glance-row"><dt>Global Context</dt><dd><a href="/global-contexts/{{ . | urlize }}/" style="color:var(--teal);text-decoration:none">{{ . }}</a></dd></div>{{ end }}{{ end }}</dl>{{ with .Params.formula }}<div class="rs-formula">{{ . }}</div>{{ end }}{{ with .Params.statement_of_inquiry }}<div class="rs-soi"><span class="rs-soi-label">Statement of Inquiry</span>{{ . }}</div>{{ end }}</div>
+            <div class="rs-toolkit-card" style="border-left-color:var(--border)"><h4>At a Glance</h4><dl class="rs-glance">{{ with $subject }}<div class="rs-glance-row"><dt>Subject</dt><dd>{{ . }}</dd></div>{{ end }}{{ with index .Params.year_levels 0 }}<div class="rs-glance-row"><dt>Grade</dt><dd>{{ . }}{{ with index $.Params.year_levels 1 }} & {{ . }}{{ end }}</dd></div>{{ end }}{{ with $kcs }}{{ range . }}<div class="rs-glance-row"><dt>Key Concept</dt><dd><a href="/key-concepts/{{ . | urlize }}/" style="color:var(--teal);font-weight:600;text-decoration:none">{{ . }}</a></dd></div>{{ end }}{{ end }}{{ with $gcs }}{{ range . }}<div class="rs-glance-row"><dt>Global Context</dt><dd><a href="/global-contexts/{{ . | urlize }}/" style="color:var(--teal);text-decoration:none">{{ . }}</a></dd></div>{{ end }}{{ end }}</dl>{{ with .Params.formula }}<div class="rs-formula">{{ . }}</div>{{ end }}{{ with .Params.statement_of_inquiry }}<div class="rs-soi"><span class="rs-soi-label">Statement of Inquiry</span>{{ . }}</div>{{ end }}</div>
 
             <div class="rs-toolkit-card rs-eal" style="border-left-color:var(--border)">
               <h4>EAL Support</h4>
@@ -329,7 +333,7 @@
               <a href="/vocabulary/" class="rs-eal-link">Full Visual Vocabulary →</a>
             </div>
 
-            {{ $related := .Site.RegularPages.Related . | first 5 }}{{ if $related }}
+            {{ $related := first 5 (where (.Site.RegularPages.Related .) "RelPermalink" "not in" (site.Params.retired_urls | default slice)) }}{{ if $related }}
             <div class="rs-toolkit-card" style="border-left-color:var(--border)"><h4>Connected</h4><div class="rs-map-nodes">{{ range $related }}<a href="{{ .RelPermalink }}" class="rs-map-node" title="{{ .Title }}"><span class="rs-map-dot"></span><span>{{ .Title | truncate 35 "" }}</span></a>{{ end }}</div></div>
             {{ end }}
           </div>
@@ -354,7 +358,8 @@
 
 {{ partial "related-resources.html" . }}
 
-<section class="engagement-strip"><div class="engagement-inner"><div id="random-curiosity"></div><div class="rs-related-games"><h3>Related Games</h3>{{ $games := where (where .Site.RegularPages "Section" "resources") "Params.resource_types" "intersect" (slice "Interactive Game") }}{{ $subjectGames := where $games "Params.subjects" "intersect" (slice $subject) }}{{ range first 3 $subjectGames }}<a href="{{ .RelPermalink }}" class="rs-game-link"><span></span><span>{{ .Title }}</span></a>{{ end }}{{ if not $subjectGames }}{{ range first 3 $games }}<a href="{{ .RelPermalink }}" class="rs-game-link"><span></span><span>{{ .Title }}</span></a>{{ end }}{{ end }}</div></div></section>
+{{/* Related Games strip: science pages only (maths dropped it in Phase 1), never a retired game */}}
+<section class="engagement-strip"><div class="engagement-inner"><div id="random-curiosity"></div>{{ if not (in (.Params.subjects | default slice) "Mathematics") }}{{ $games := partial "pages-of-type.html" "Game" }}{{ $subjectGames := where $games "Params.subjects" "intersect" (slice $subject) }}{{ with first 3 $subjectGames }}<div class="rs-related-games"><h3>Related Games</h3>{{ range . }}<a href="{{ .RelPermalink }}" class="rs-game-link"><span></span><span>{{ .Title }}</span></a>{{ end }}</div>{{ end }}{{ end }}</div></section>
 
 {{/* ── LESSON DATA. injected as JSON for Present mode ── */}}
 {{ $lessonData := dict
@@ -367,8 +372,8 @@
   "duration" (.Params.duration | default "")
   "difficulty" (.Params.difficulty | default "")
   "yearLevels" (.Params.year_levels | default (slice))
-  "keyConcepts" ((index .Params "key-concepts") | default (slice))
-  "globalContexts" ((index .Params "global-contexts") | default (slice))
+  "keyConcepts" $kcs
+  "globalContexts" $gcs
   "warmup" (.Params.warmup | default "")
   "timeline" (.Params.timeline | default "")
   "teacherMoves" (.Params.teacher_moves | default (slice))

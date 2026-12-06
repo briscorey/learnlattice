@@ -1,5 +1,5 @@
 ---
-title: "How Far Is a Light-Year?"
+title: "Light-Year Distances: MYP Criteria A and D (Grades 7–8)"
 date: 2025-12-08
 description: "A light-year sounds like a measurement of time. It is not. It is a distance — the distance light travels in one year — and it is so vast that no human analogy fully captures it. This investigation builds the concept from first principles using speed, time, and scale."
 subjects:
@@ -12,7 +12,7 @@ year_levels:
   - "MYP Year 2"
   - "MYP Year 3"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Light-Year"
   - "Scale"
@@ -20,6 +20,7 @@ tags:
   - "Measurement"
   - "Criterion A"
   - "Criterion D"
+  - "Number"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -31,7 +32,7 @@ btc_practices:
   - "Thinking Tasks"
   - "Vertical Non-Permanent Surfaces"
 download_url: ""
-download_label: "Investigation Pack PDF"
+download_label: "Investigation PDF"
 teacher_moves:
   - title: "Start with speed"
     description: "Light travels at 300,000 km/s. A bullet travels at about 1 km/s. Light is 300,000 times faster than a bullet. Let that number settle before continuing."
@@ -46,6 +47,7 @@ hints:
   - "The nearest star is 4.24 light-years away. Convert that to kilometres."
   - "If you could drive to the nearest star at 100 km/h, how many years would it take?"
 
+reasoning_branch: "Thinking with models"
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Light left that star four years ago. You are looking at the past. How far away is it?"
@@ -99,7 +101,7 @@ journal_prompts:
 - "What number in today's lesson surprised you the most?"
 - "If you could see Earth from a star 65 million light-years away, what would you see?"
 - "Why do you think humans struggle to understand very large numbers?"
-seo_title: "How Far Is a Light-Year? | MYP Space Science Investigation"
+seo_title: "Light-Year Distances: MYP Criteria A and D (Grades 7–8) | LearnLattice"
 seo_description: "Free MYP Space Science investigation where students calculate light-years from first principles, build scale models of interstellar distances, and discover why telescopes are time machines."
 exit_ticket:
 - "What is the key pattern or formula you discovered today?"

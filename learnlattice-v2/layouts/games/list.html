@@ -1,28 +1,10 @@
 {{ define "main" }}
-
-{{ $games := where .Site.RegularPages "Params.resource_types" "intersect" (slice "Interactive Game") }}
-
-{{ $screenshots := dict
-  "change-classifier-game" "change-classifier"
-  "cell-explorer-game" "cell-explorer"
-  "number-climber-game" "number-climber"
-  "pattern-lab-game" "pattern-lab"
-  "sequence-builder-game" "sequence-builder"
-  "tectonic-puzzle-game" "tectonic-puzzle"
-  "equation-quest-game" "equation-quest"
-  "ecosystem-architect-game" "ecosystem-architect"
-  "probability-lab-game" "probability-lab"
-  "fraction-fighter-game" "fraction-fighter"
-  "circuit-challenge-game" "circuit-challenge"
-  "transform-game" "transform"
-  "ratio-blaster-game" "ratio-blaster"
-  "density-dash-game" "density-dash"
-  "graph-detective-game" "graph-detective"
-  "particle-party-game" "particle-party"
-  "angle-hunter-game" "angle-hunter"
-  "join-dots-game" "join-dots"
-  "myp-quest-game" "myp-quest"
-}}
+{{- /* Phase 1: maths keeps four warm-up games (site.Params.maths_games_keep, each played in a headless
+       browser); the other maths games were retired and redirect to their topic hubs. Science games stay. */ -}}
+{{ $mathsGames := slice }}
+{{ range site.Params.maths_games_keep }}{{ with site.GetPage (printf "/resources/%s" .) }}{{ $mathsGames = $mathsGames | append . }}{{ end }}{{ end }}
+{{ $sciGames := slice }}
+{{ range partial "pages-of-type.html" "Game" }}{{ if not (in (.Params.subjects | default slice) "Mathematics") }}{{ $sciGames = $sciGames | append . }}{{ end }}{{ end }}
 
 {{ $subjectColors := dict
   "Mathematics" "#1F6FB2"
@@ -38,23 +20,25 @@
 <section class="games-hero">
   <div class="games-hero-inner">
     <p class="games-hero-kicker">every one runs in a browser, no login</p>
-    <h1>Games I use in class</h1>
-    <p>{{ len $games }} interactive tools that make the mathematics or science the game, not a distraction from it. Every game runs on any device with a browser.</p>
-    <a class="games-labs-note" href="/labs/"><b>Beta</b> These games are being rebuilt. For science, try the new <u>Virtual Labs</u> 🧪 →</a>
+    <h1>Warm-up games</h1>
+    <p>Short games for the first five or ten minutes of a lesson: {{ len $mathsGames }} for maths and {{ len $sciGames }} for science. For a full lesson, use a <a href="/subjects/mathematics/">maths task</a> or a <a href="/labs/">virtual science lab</a>.</p>
   </div>
 </section>
 
-<section class="games-showcase">
-  {{ if $games }}
+{{ range slice (dict "id" "maths" "h" "Maths warm-ups" "games" $mathsGames) (dict "id" "science" "h" "Science games" "games" $sciGames) }}
+{{ $sec := . }}
+{{ with .games }}
+<section class="games-showcase" id="{{ $sec.id }}">
+  <h2 class="section-title" style="max-width:1200px;margin:0 auto 18px;padding:0 24px">{{ $sec.h }}</h2>
   <div class="games-showcase-grid">
-    {{ range $games }}
+    {{ range . }}
     {{ $subject := "" }}
     {{ with .Params.subjects }}{{ $subject = index . 0 }}{{ end }}
     {{ $slug := .File.ContentBaseName }}
     {{ $gameTitle := .Title }}
-    {{ $screenshotSlug := index $screenshots $slug }}
+    {{ $png := strings.TrimSuffix "-game" $slug }}
+    {{ $screenshotSlug := cond (fileExists (printf "static/img/games/%s.png" $png)) $png "" }}
     {{ $color := index $subjectColors $subject | default "#1F6FB2" }}
-
     <a class="gcard" href="{{ .RelPermalink }}" style="--gc: {{ $color }}; --tilt: {{ index (slice "-1.4deg" "0.9deg" "-0.5deg" "1.6deg" "-1deg" "0.4deg") (mod (len $gameTitle) 6) }}">
       <div class="gcard-screen">
         {{ with $screenshotSlug }}
@@ -90,8 +74,9 @@
     </a>
     {{ end }}
   </div>
-  {{ end }}
 </section>
+{{ end }}
+{{ end }}
 
 <section class="games-howto">
   <aside class="nb-sticky games-sticky">

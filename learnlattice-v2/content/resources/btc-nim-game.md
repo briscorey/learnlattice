@@ -1,5 +1,5 @@
 ---
-title: "The Nim Game: Who Wins?"
+title: "The Nim Game: MYP Criterion B (Grades 6–8)"
 date: 2025-11-10
 description: "Place 21 counters on the table. Two players take turns removing 1, 2, or 3 counters. The player who takes the last counter wins. Is there a winning strategy? A classic thinking task connecting backward reasoning to modular arithmetic."
 subjects:
@@ -13,7 +13,7 @@ year_levels:
   - "MYP Year 2"
   - "MYP Year 3"
 resource_types:
-  - "Investigation Pack"
+  - "Thinking Task"
 tags:
   - "Criterion B"
   - "Building Thinking Classrooms"
@@ -21,16 +21,18 @@ tags:
   - "Strategy"
   - "Number Theory"
   - "Thinking Task"
+  - "Number"
 key-concepts:
   - "Logic"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Logical reasoning and backward analysis reveal guaranteed strategies hidden within seemingly uncertain situations."
+reasoning_branch: "Numerical and abstract reasoning"
 difficulty: "meeting"
 duration: "1 lesson"
 hook: "21 counters. Two players. Take 1, 2, or 3. Take the last one and you win. Is there a strategy that ALWAYS wins?"
 warmup: "Play with 5 counters first. Can the first player always win? What about 4 counters?"
-seo_title: "The Nim Game: Who Wins? | BTC Thinking Task | MYP Maths"
+seo_title: "The Nim Game: MYP Criterion B (Grades 6–8) | LearnLattice"
 seo_description: "Place 21 counters on the table. Two players take turns removing 1, 2, or 3 counters. The player who takes the last counter wins. Is there a winning strategy?"
 teacher_moves:
   - title: "Start with the table, not the formula"

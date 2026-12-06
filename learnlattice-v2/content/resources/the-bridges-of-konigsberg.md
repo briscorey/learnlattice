@@ -1,5 +1,5 @@
 ---
-title: The Bridges of Königsberg
+title: "The Bridges of Königsberg: MYP Criteria A and B (Grades 7–9)"
 date: 2025-09-22
 description: In 1736, Leonhard Euler was asked whether it was possible to walk through the city of Königsberg crossing each of its seven bridges exactly once. His answer, and the way he reached it, invented
   an entire branch of mathematics. This investigation recreates that discovery from scratch.
@@ -14,8 +14,9 @@ year_levels:
 - MYP Year 3
 - MYP Year 4
 difficulty: "exceeding"
+duration: "1–2 lessons"
 resource_types:
-- Investigation Pack
+- "Investigation"
 tags:
 - Geometry
 - Networks
@@ -24,15 +25,15 @@ tags:
 - Proof
 - Criterion A
 - Criterion B
-key_concept: Logic
-global_context: Scientific and Technical Innovation
+- "Geometry & Trigonometry"
+reasoning_branch: "Spatial reasoning"
 key-concepts:
-- Logic
+- "Logic"
 related_concepts:
 - System
 - Model
 global-contexts:
-- Scientific and Technical Innovation
+- "Scientific and Technical Innovation"
 statement_of_inquiry: Transforming a real-world problem into an abstract structure can reveal solutions, and impossibilities, that would be invisible otherwise.
 formula: 'Euler path: exactly 0 or 2 odd-degree vertices'
 download_url: ''
@@ -107,7 +108,7 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "The Bridges of Königsberg | MYP Maths Crit A & Crit B"
+seo_title: "The Bridges of Königsberg: MYP Criteria A and B (Grades 7–9)"
 seo_description: "In 1736, Leonhard Euler was asked whether it was possible to walk through the city of Königsberg crossing each of its seven bridges exactly once."
 ---
 

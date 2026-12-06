@@ -49,7 +49,7 @@ RULES = {
     "link-to-future": ("error", "warning", "Links to a page dated in the future (production builds omit it, so the link 404s until its date)"),
     "maths-strand-count": ("error", "warning", "Wrong number of strands for a maths criterion (MYP maths: A 3, B 3, C 5, D 5)"),
     "mixed-subject-wording": ("error", "warning", "\"mathematics or science\" style wording on a maths-only assessment guide (content/assessment, maths blog guides)"),
-    "non-ib-band-label": ("error", "warning", "Non-IB band labels (Limited/Adequate/Substantial/Excellent) next to level ranges"),
+    "non-ib-band-label": ("error", "error", "Non-IB band labels (Limited/Adequate/Substantial/Excellent) next to level ranges"),
     "punctuation-damage": ("error", "warning", "Broken punctuation such as \"word,.\" (a list item cut short)"),
     "hardcoded-count": ("warning", "warning", "Hard-coded resource count in prose (goes stale; templates compute live counts)"),
     "shell-missing-flags": ("error", "error", "Page has shell: true but is missing noindex: true or build.list: never"),
@@ -68,6 +68,31 @@ RULES = {
     "unit-slip": ("error", "warning", "Known unit or variable slip (\"1 cal = 4.184 kJ\" is 1 kcal; \"R₀ = 0\" clashes with the basic reproduction number)"),
     "mark-total": ("error", "error", "Question marks do not add up to the stated total (\"Total: N marks\")"),
     "fm-key-concept-maths": ("warning", "warning", "Maths-only page uses an MYP key concept other than Form, Logic or Relationships (allowed in some units, but check it is intended)"),
+    # ---- Phase 1 consolidation: maths front-matter conventions (tools/README-checks.md)
+    "fm-maths-type": ("error", "error", "Maths resource: resource_types[0] must be one of the 11 maths types; legacy Investigation Pack / Interactive Game / Visual Explainer are errors"),
+    "fm-legacy-type": ("error", "error", "Legacy resource type (Interactive Game, Exam Revision): layouts read \"Game\" now"),
+    "fm-difficulty": ("error", "error", "difficulty must be approaching, meeting or exceeding (required on maths resources); tier: standard|extended only on Grade 9/10 pages"),
+    "fm-duration": ("error", "error", "duration must read \"1 lesson\", \"N lessons\", \"N–M lessons\" (en dash) or \"N minutes\" (required on maths resources)"),
+    "fm-singular-taxonomy": ("error", "error", "Singular key_concept / global_context: retired, use the plural taxonomy keys key-concepts / global-contexts"),
+    "fm-branch": ("error", "error", "Maths-only resource needs a traditional branch tag (Number, Algebra, Geometry & Trigonometry, Statistics & Probability) and a valid reasoning_branch"),
+    "fm-maths-title": ("error", "error", "Maths resource title: '<Name>: MYP Criterion X (Grade n)' / 'Criteria A, B and C (Grades n–m)' or '<Name> (Grades n–m)'; <= 75 chars; grades = year_levels; criteria tagged"),
+    "seo-title-maths": ("error", "error", "Maths resource seo_title must start with the title's name part (old catchy names in seo_title override <title>)"),
+    # ---- Phase 1 consolidation: science (errors on science pages: science was cleaned in Phase 1)
+    "science-strand-count": ("error", "error", "Wrong number of strands for a sciences criterion (MYP sciences: A 3, B 4, C 5, D 4); also checks data/criteria.yaml"),
+    "science-strand-content": ("warning", "warning", "A sciences strand attributed to the wrong criterion (validity/improvements are C, hypothesis/variables/method design are B)"),
+    "science-maths-criterion": ("error", "error", "Maths criterion wording on a science page (Investigating patterns, Communicating, Applying ... in real-life contexts, Reflecting and evaluating, Math Criterion)"),
+    "science-year5-wording": ("warning", "warning", "Year 5 sciences command terms (explain scientific knowledge, evaluate the validity...) on a page tagged only Grades 6-8"),
+    "fm-key-concept-science": ("warning", "warning", "Science page with an MYP key concept other than Change, Relationships, Systems (the sciences key concepts)"),
+    "fm-science-discipline": ("error", "error", "Science resource carries only the subject \"Science\": add its discipline (Physics, Chemistry, Biology...) or it appears on no science branch hub"),
+    "teacher-moves-key": ("error", "error", "teacher_moves item without a description (the template renders an empty card)"),
+    "math-topic-on-science": ("error", "error", "math_topic on a science-only page (copied front matter: files it under a maths topic)"),
+    "empty-link": ("error", "error", "Empty Markdown link target \"]()\": renders a link to the page itself"),
+    "placeholder-student-work": ("error", "error", "Placeholder instead of real student work or data (\"[Table with ...]\", \"[Full response includes ...]\", \"[detailed method ...]\")"),
+    "unsafe-practical": ("warning", "warning", "Practical instruction that a safety review would reject (throwing quadrats over the shoulder, standing on chairs, tasting reagents...)"),
+    "stale-count": ("warning", "warning", "Question count in the text does not match the game file (\"43-question review\")"),
+    "generic-differentiated": ("warning", "error", "Template text in differentiated (\"Work through the guided version with scaffolded tables...\"): write task-specific support and extension"),
+    "physics-slip": ("error", "error", "Known physics slip stated as fact (\"kinetic energy converts to force\", \"weight is the normal force\", \"orbits in exactly 24 hours\"...)"),
+    "retired-link": ("error", "error", "Link to a retired URL (hugo.toml params.retired_urls) or to the source of a static/_redirects rule: link the target"),
 }
 
 # Rendering rules are errors on every blog post too (broken maths is broken anywhere public).
@@ -169,6 +194,133 @@ MARK_HEAD = re.compile(r"^\s*(?:#{2,6}\s+(?P<h>[^(\n]{1,40}?)|\*\*(?P<b>[^*\n]{1
 MARK_BRACKET = re.compile(r"^\s*(?P<q>(?:\d+[.)]|Q\d+[a-z]?)).*\[(?P<n>\d+)\]\s*$")
 MARK_TOTAL = re.compile(r"^\W*Total(?:\s+marks)?\W{0,4}(?P<n>\d+)\s*marks?\W*$|^\W*Total\b[^/\n]{0,20}/\s*(?P<m>\d+)\W*$", re.I)
 GRADES_6_8 = re.compile(r"^(?:Grade [678]|MYP Year [123]|Year [789])$", re.I)
+
+# ---- Phase 1 consolidation patterns
+SCIENCE_SUBJECTS = {"Science", "Biology", "Chemistry", "Physics", "Ecology", "Earth Science", "Space Science"}
+SCIENCE_KEY_CONCEPTS = {"Change", "Relationships", "Systems"}
+SCIENCE_STRANDS = {"A": 3, "B": 4, "C": 5, "D": 4}
+MATHS_TYPES = ["Thinking Task", "Three-Act Task", "Investigation", "Criterion B Pack", "Summative Task", "Exemplar",
+               "IDU", "Explainer", "Worked Example", "Maths Lab", "Game"]
+LEGACY_MATHS_TYPES = {"Investigation Pack", "Interactive Game", "Visual Explainer", "Exam Revision"}
+LEGACY_TYPES = {"Interactive Game", "Exam Revision"}
+DIFFICULTIES = {"approaching", "meeting", "exceeding"}
+TIERS = {"standard", "extended"}
+DURATION = re.compile(r"^(?:1 lesson|\d+ lessons|\d+–\d+ lessons|\d+(?:–\d+)? minutes)$")
+BRANCH_TAGS = {"Number", "Algebra", "Geometry & Trigonometry", "Statistics & Probability"}
+REASONING_BRANCHES = {"Numerical and abstract reasoning", "Thinking with models", "Spatial reasoning", "Reasoning with data"}
+TITLE_CRIT = re.compile(r"^(?P<name>.+): MYP Criteri(?:on (?P<one>[A-D])|a (?P<many>[A-D](?:, [A-D])* and [A-D])) \((?P<g>Grades? (?P<a>\d+)(?:–(?P<b>\d+))?)\)$")
+TITLE_PLAIN = re.compile(r"^(?P<name>.+) \((?P<g>Grades? (?P<a>\d+)(?:–(?P<b>\d+))?)\)$")
+TITLE_MAX = 75
+SCI_MATHS_CRITERION = re.compile(
+    r"\bCriterion [A-D]\s*[:(\u2013-]?\s*(?:Investigating patterns|Communicating\b|Applying (?:mathematics|maths|physics|science|chemistry|biology)? ?in real-life contexts|Generali[sz]ation|Justification)"
+    r"|\bInvestigating patterns\b|\bApplying (?:mathematics|maths|physics|science|chemistry|biology)? ?in real-life contexts\b"
+    r"|\bReflecting and evaluating\b|\bMaths? Criterion\b", re.I)
+SCI_STRAND_CONTENT = [
+    (re.compile(r"\bCriterion B\b[^.\n]{0,80}?\b(?:validity of the (?:method|hypothesis)|evaluat\w* (?:the|your) method|improvements? (?:to|of) the method)", re.I),
+     "validity and improvements belong to Criterion C (processing and evaluating)"),
+    (re.compile(r"\bCriterion C\b[^.\n]{0,60}?\b(?:design(?:s|ing)? (?:a|the|your) method|formulat\w* (?:a|the|your) (?:testable )?hypothesis|manipulat\w* the variables)", re.I),
+     "hypothesis, variables and method design belong to Criterion B (inquiring and designing)"),
+    (re.compile(r"\bCriterion A\b[^.\n]{0,60}?\b(?:document\w* (?:the work of others|sources)|referenc\w* sources)", re.I),
+     "documenting sources belongs to Criterion D"),
+]
+SCI_YEAR5 = re.compile(r"\b(?:explain scientific knowledge|formulate and explain a testable hypothesis|evaluate the validity of (?:the|a|your) (?:hypothesis|method|prediction)|analyse and evaluate information)\b", re.I)
+EMPTY_LINK = re.compile(r"\]\(\s*\)")
+PLACEHOLDER_WORK = re.compile(r"\[(?:Table (?:with|of|showing)|Graph (?:with|of|showing)|Diagram (?:of|showing)|Full response|Detailed|detailed|Student (?:response|work|answer)|Insert|Chart (?:of|showing)|Image of|Photo of|Sample (?:response|answer))[^\]\n]{0,120}\](?!\()")
+UNSAFE = [
+    re.compile(r"\bthrow\w* (?:the quadrats?|it|them) over (?:your|the|their) shoulders?", re.I),
+    re.compile(r"\bstand\w* on (?:a|the) (?:chair|desk|table)\b", re.I),
+    re.compile(r"\btast\w* (?:the|each|a) (?:solutions?|chemicals?|substances?|tablets?|samples?|reagents?|indicators?)\b", re.I),
+    re.compile(r"\brub\w* [^.\n]{0,20}between (?:your )?fingers", re.I),
+    re.compile(r"\blook (?:directly )?at the sun\b", re.I),
+    re.compile(r"\bheat\w* (?:a |the )?sealed (?:container|tube|can|bottle)\b", re.I),
+]
+NEGATED = re.compile(r"\b(?:do not|don't|never|rather than|instead of|not\b|avoid|myth|misconception)", re.I)
+GENERIC_DIFF = re.compile(
+    r"^(?:Work through the guided version with scaffolded tables|Complete the investigation independently\. Find the pattern, write a general"
+    r"|Extend the investigation with your own question|Extend with your own question\. Prove why"
+    r"|Complete the guided investigation with scaffolded questions|Complete the investigation independently\. Explain the patterns you find using evidence"
+    r"|Follow the guided procedure step by step|Design an extension experiment to test a related question)", re.I)
+PHYSICS_SLIPS = [
+    (re.compile(r"\bkinetic energy (?:converts|turns|is converted|changes) (?:in)?to force\b", re.I), "energy does not convert into force"),
+    (re.compile(r"\bweight is the normal (?:contact )?force\b", re.I), "weight is the gravitational pull of the Earth; the normal force is the surface pushing back"),
+    (re.compile(r"\bmass is measured in newtons\b|\bweight is measured in (?:kg|kilograms|grams)\b", re.I), "mass in kg, weight (a force) in N"),
+    (re.compile(r"\bspeed of light is (?:about |roughly |approximately )?300,?000 m/s\b", re.I), "300,000 km/s (3 x 10^8 m/s)"),
+    (re.compile(r"\borbits? (?:the Earth )?in exactly 24 hours\b", re.I), "a geostationary orbit takes one sidereal day (23 h 56 min)"),
+    (re.compile(r"\bone complete swing takes exactly one second\b", re.I), "a 1 m pendulum has a period of about 2 s"),
+    (re.compile(r"\bpitch (?:depends on|is set by|is determined by) (?:the )?(?:amplitude|loudness)\b", re.I), "pitch depends on frequency; amplitude sets loudness"),
+]
+GAME_QCOUNT = re.compile(r"\b(\d{1,3})[- ]question\b(?! per)|\b(\d{1,3}) questions\b(?! per| each| in each| a round)", re.I)
+
+
+def count_array_items(text, start):
+    """Number of top-level {...} items in the JS array literal that starts at text[start] == '['."""
+    depth, n, in_str, i = 0, 0, None, start
+    while i < len(text):
+        c = text[i]
+        if in_str:
+            if c == "\\":
+                i += 2
+                continue
+            if c == in_str:
+                in_str = None
+        elif c in "\"'`":
+            in_str = c
+        elif c in "[{":
+            if depth == 1 and c == "{":
+                n += 1
+            depth += 1
+        elif c in "]}":
+            depth -= 1
+            if depth == 0:
+                return n
+        i += 1
+    return None
+
+
+def game_question_count(html):
+    """Questions in a static game: a QUESTIONS=[...] bank, or the questions:[...] arrays of its STAGES."""
+    m = re.search(r"\bQUESTIONS\s*=\s*\[", html)
+    if m:
+        return count_array_items(html, m.end() - 1)
+    total, found = 0, False
+    for m in re.finditer(r"\bquestions\s*:\s*\[", html):
+        n = count_array_items(html, m.end() - 1)
+        if n:
+            total += n
+            found = True
+    return total if found else None
+
+
+def load_retired(root):
+    """URLs that must not be linked: hugo.toml params.retired_urls plus every static/_redirects source."""
+    out = set()
+    try:
+        import tomllib
+        with open(os.path.join(root, "hugo.toml"), "rb") as fh:
+            out |= set(tomllib.load(fh).get("params", {}).get("retired_urls", []))
+    except Exception:  # noqa: BLE001
+        pass
+    path = os.path.join(root, "static", "_redirects")
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
+            parts = line.split()
+            if len(parts) >= 2 and not line.lstrip().startswith("#") and "*" not in parts[0] and ":" not in parts[0]:
+                out.add(parts[0])
+    return {u.rstrip("/") for u in out if u.rstrip("/")}
+
+
+class DataFile:
+    """A non-content file (data/*.yaml) reported like a page; problems there are errors."""
+    def __init__(self, root, path):
+        self.path = path
+        self.rel = os.path.relpath(path, root)
+        self.slug = self.rel
+        self.maths = True
+        self.section = "data"
+        self.hidden = False
+        self.fm = {}
+        with open(path, encoding="utf-8") as fh:
+            self.text = fh.read()
 
 
 # ─────────────────────────────── helpers ───────────────────────────────
@@ -320,6 +472,10 @@ class Page:
         # maths-only criterion guides: /assessment/criterion-*/ and the myp-math-criterion-* blog guides
         self.maths_guide = bool(re.search(r"^(?:assessment/criterion-[a-d]|blog/myp-maths?-criterion-[a-d])", self.slug))
         self.maths_only = "Mathematics" in subjects and all(s == "Mathematics" for s in subjects)
+        self.science = any(s in SCIENCE_SUBJECTS for s in subjects)
+        # science-only scope: a science subject and no maths, or a science blog guide
+        self.science_only = (self.science and "Mathematics" not in subjects) or (
+            self.section == "blog" and bool(re.search(r"scien", self.slug)) and not re.search(r"math", self.slug))
         build = self.fm.get("build") or self.fm.get("_build") or {}
         self.hidden = bool(self.fm.get("noindex")) or bool(self.fm.get("shell")) or (isinstance(build, dict) and build.get("list") == "never")
         self.draft = bool(self.fm.get("draft"))
@@ -343,6 +499,8 @@ class Linter:
         self.allow_used = set()
         self.findings = []  # (rule, severity, rel, line, message)
         self.taxonomies = load_taxonomies(root)
+        self.retired = load_retired(root)
+        self.with_data = True
 
     def report(self, page, rule, line, msg, sev=None):
         strict = page.maths or (rule in RENDER_RULES and page.section == "blog")
@@ -407,7 +565,7 @@ class Linter:
                 m = MIXED_SUBJECT.search(text)
                 if m:
                     self.report(page, "mixed-subject-wording", ln, "'%s': %s" % (m.group(0), line.strip()[:110]))
-            if page.maths:
+            if True:  # site-wide since Phase 1 (science bands were cleaned too)
                 m = BAND_LABEL.search(text)
                 if m:
                     self.report(page, "non-ib-band-label", ln, "'%s': %s" % (m.group(0), line.strip()[:110]))
@@ -495,6 +653,9 @@ class Linter:
         allowed = MATHS_KEY_CONCEPTS if page.maths_only else MYP_KEY_CONCEPTS
         for v in keys:
             vt = v[:1].upper() + v[1:]
+            if page.science_only and vt in MYP_KEY_CONCEPTS and vt not in SCIENCE_KEY_CONCEPTS:
+                self.report(page, "fm-key-concept-science", 1, "'%s' is an MYP key concept but not one of the sciences three (Change, Relationships, Systems): intended?" % v)
+                continue
             if vt in allowed:
                 continue
             if page.maths_only and vt in MYP_KEY_CONCEPTS:
@@ -504,7 +665,9 @@ class Linter:
                 continue
             if vt in RELATED_CONCEPTS:
                 self.report(page, "fm-related-as-key", 1, "'%s' is a related concept, not a key concept%s" % (
-                    v, " (maths key concepts: Form, Logic, Relationships)" if page.maths_only else ""))
+                    v, " (maths key concepts: Form, Logic, Relationships)" if page.maths_only else
+                    " (sciences key concepts: Change, Relationships, Systems)" if page.science_only else ""),
+                    sev="error" if page.science_only else None)
             else:
                 self.report(page, "fm-key-concept", 1, "'%s' is not a valid key concept%s" % (
                     v, " for maths (use Form, Logic or Relationships)" if page.maths_only else ""))
@@ -523,9 +686,12 @@ class Linter:
             if not p.fm_error:
                 self.lint_text(p)
                 self.lint_phase0(p)
+                self.lint_phase1(p)
         self.lint_shells(pages, all_pages)
         self.lint_links(pages, all_pages)
         self.lint_repeated_myths(pages, all_pages)
+        if self.with_data:
+            self.lint_data()
 
     # ---- Phase 0 consolidation rules (each kind of mistake was found on the live site)
     def lint_phase0(self, page):
@@ -633,7 +799,7 @@ class Linter:
                 m = SCIENCE_CRITERIA.search(line)
                 if m:
                     self.report(page, "science-criterion-on-maths", ln, "'%s' is a sciences criterion: %s" % (m.group(0), line.strip()[:100]))
-            m = INVENTED_STRAND.search(line)
+            m = INVENTED_STRAND.search(line) if not page.science_only else None
             if m:
                 self.report(page, "invented-strand", ln, "'%s' (MYP maths B: (i) select and apply problem-solving techniques, (ii) describe patterns as general rules, (iii) verify and justify)" % m.group(0).strip())
             if junior_only and YEAR5_WORDING.search(line) and not re.search(r"Year 5|Grade 10|extended|Year 4", line, re.I):
@@ -644,6 +810,205 @@ class Linter:
 
         # 11. mark totals
         self.lint_mark_total(page, lines, off)
+
+    # ---- Phase 1 consolidation rules (maths conventions, science, links)
+    def lint_phase1(self, page):
+        fm = page.fm
+        fm_lines = page.fm_text.split("\n")
+
+        def fm_line(key):
+            return next((i + 2 for i, l in enumerate(fm_lines) if re.match(r"^%s\s*:" % re.escape(key), l)), 1)
+
+        types = [str(t) for t in as_list(fm.get("resource_types"))]
+        tags = [str(t) for t in as_list(fm.get("tags"))]
+        grades = [str(g).strip() for g in as_list(fm.get("year_levels"))]
+        maths_res = page.section == "resources" and not page.is_index and "Mathematics" in page.subjects
+
+        # site-wide front matter
+        for k in ("key_concept", "global_context"):
+            if k in fm:
+                self.report(page, "fm-singular-taxonomy", fm_line(k), "`%s` is retired: move the value to `%s` (a list)" % (
+                    k, "key-concepts" if k == "key_concept" else "global-contexts"))
+        for t in types:
+            if t in LEGACY_TYPES:
+                self.report(page, "fm-legacy-type", fm_line("resource_types"), "resource type '%s': use \"Game\"" % t)
+        diff = fm.get("difficulty")
+        if diff is not None and str(diff) not in DIFFICULTIES:
+            hint = " (MYP 4-5 tiers go in `tier: %s`)" % str(diff).lower() if str(diff).lower() in TIERS else \
+                " (lower case)" if str(diff).lower() in DIFFICULTIES else ""
+            self.report(page, "fm-difficulty", fm_line("difficulty"), "difficulty '%s' is not approaching, meeting or exceeding%s" % (diff, hint))
+        tier = fm.get("tier")
+        if tier is not None:
+            if str(tier) not in TIERS:
+                self.report(page, "fm-difficulty", fm_line("tier"), "tier '%s' is not standard or extended" % tier)
+            if not any(re.match(r"^(?:Grade (?:9|10)|MYP Year [45])$", g) for g in grades):
+                self.report(page, "fm-difficulty", fm_line("tier"), "tier (MYP 4-5 standard/extended) on a page not tagged Grade 9 or 10")
+        dur = fm.get("duration")
+        if dur is not None and not DURATION.match(str(dur)):
+            hint = " (use an en dash: '%s')" % re.sub(r"(\d)\s*-\s*(\d)", "\\1–\\2", str(dur)) if re.search(r"\d\s*-\s*\d", str(dur)) else ""
+            self.report(page, "fm-duration", fm_line("duration"), "duration '%s' does not match '1 lesson', 'N lessons', 'N–M lessons' or 'N minutes'%s" % (dur, hint))
+        for it in as_list(fm.get("teacher_moves")):
+            if not isinstance(it, dict) or not str(it.get("description") or "").strip():
+                self.report(page, "teacher-moves-key", fm_line("teacher_moves"), "teacher_moves item without a description: %s" % str(it)[:80])
+        if page.section == "resources" and not page.is_index and page.subjects and all(s == "Science" for s in page.subjects):
+            self.report(page, "fm-science-discipline", fm_line("subjects"), "subjects is only \"Science\": add the discipline (Physics, Chemistry, Biology, Ecology, Earth Science, Space Science)")
+        diffd = fm.get("differentiated")
+        if isinstance(diffd, dict):
+            for k, v in diffd.items():
+                for it in as_list(v):
+                    if GENERIC_DIFF.match(str(it).strip()):
+                        self.report(page, "generic-differentiated", fm_line("differentiated"), "differentiated.%s is template text: %s" % (k, str(it)[:70]))
+
+        # maths conventions
+        if maths_res:
+            if not types:
+                self.report(page, "fm-maths-type", fm_line("resource_types"), "no resource_types (first entry must be one of: %s)" % ", ".join(MATHS_TYPES))
+            elif types[0] not in MATHS_TYPES:
+                self.report(page, "fm-maths-type", fm_line("resource_types"), "resource_types[0] '%s' is not a maths type (%s)" % (types[0], ", ".join(MATHS_TYPES)))
+            for t in types:
+                if t in LEGACY_MATHS_TYPES and t not in LEGACY_TYPES:
+                    self.report(page, "fm-maths-type", fm_line("resource_types"), "legacy type '%s' on a maths page" % t)
+            if diff is None:
+                self.report(page, "fm-difficulty", 1, "maths resource without difficulty (approaching, meeting or exceeding)")
+            if dur is None:
+                self.report(page, "fm-duration", 1, "maths resource without duration (estimate it from the lesson structure)")
+            title = str(fm.get("title") or "")
+            m = TITLE_CRIT.match(title)
+            plain = TITLE_PLAIN.match(title)
+            if not m and not (plain and "Criteri" not in title):
+                hint = " (en dash in grade ranges)" if re.search(r"Grades? \d+-\d+", title) else ""
+                self.report(page, "fm-maths-title", fm_line("title"), "title '%s' does not follow '<Name>: MYP Criterion X (Grade n)' or '<Name> (Grades n–m)'%s" % (title, hint))
+            else:
+                mm = m or plain
+                if len(title) > TITLE_MAX:
+                    self.report(page, "fm-maths-title", fm_line("title"), "title is %d characters (max %d): %s" % (len(title), TITLE_MAX, title))
+                a, b = int(mm.group("a")), int(mm.group("b")) if mm.group("b") else None
+                plural = mm.group("g").startswith("Grades")
+                if plural != bool(b):
+                    self.report(page, "fm-maths-title", fm_line("title"), "'%s': use 'Grade n' for one grade and 'Grades n–m' for a range" % mm.group("g"))
+                nums = sorted(int(x) for g in grades for x in re.findall(r"^Grade (\d+)$", g))
+                if nums and (a, b or a) != (nums[0], nums[-1]):
+                    want = "Grade %d" % nums[0] if nums[0] == nums[-1] else "Grades %d–%d" % (nums[0], nums[-1])
+                    self.report(page, "fm-maths-title", fm_line("title"), "title says '%s' but year_levels give %s" % (mm.group("g"), want))
+                if m:
+                    letters = [m.group("one")] if m.group("one") else re.findall(r"[A-D]", m.group("many"))
+                    tagged = set(re.findall(r"^Criterion ([A-D])$", "\n".join(types + tags), re.M))
+                    missing = [x for x in letters if x not in tagged]
+                    if missing:
+                        self.report(page, "fm-maths-title", fm_line("title"), "title names Criterion %s but the page is not tagged \"Criterion %s\" (tags or resource_types)" % (
+                            "/".join(missing), missing[0]))
+                st = fm.get("seo_title")
+                if st:
+                    name = mm.group("name") if mm else title
+                    if not str(st).startswith(name):
+                        self.report(page, "seo-title-maths", fm_line("seo_title"), "seo_title '%s' does not start with the title's name '%s' (it overrides <title>)" % (st, name))
+            if page.maths_only:
+                branches = [t for t in tags if t in BRANCH_TAGS]
+                if not branches:
+                    self.report(page, "fm-branch", fm_line("tags"), "no traditional branch tag (one of: %s)" % ", ".join(sorted(BRANCH_TAGS)))
+                rb = fm.get("reasoning_branch")
+                if rb not in REASONING_BRANCHES:
+                    self.report(page, "fm-branch", fm_line("reasoning_branch") if rb else 1, "reasoning_branch %r is not one of: %s" % (rb, ", ".join(sorted(REASONING_BRANCHES))))
+
+        # science pages
+        if page.science_only and "math_topic" in fm:
+            self.report(page, "math-topic-on-science", fm_line("math_topic"), "math_topic: %s on a science-only page (use science_topic, or drop it)" % fm.get("math_topic"))
+        junior_only = bool(grades) and all(GRADES_6_8.match(g) for g in grades)
+        masked = mask_code(page.body)
+        html_lines = html_block_lines(page.body)
+        off = page.body_line
+        game_n = None
+        gu = str(fm.get("game_url") or "").split("?")[0]
+        if gu.startswith("/") and gu.endswith(".html"):
+            gp = os.path.join(self.root, "static", gu.lstrip("/"))
+            if os.path.exists(gp):
+                game_n = game_question_count(open(gp, encoding="utf-8").read())
+        all_lines = [(i + 2, l, True) for i, l in enumerate(fm_lines)] + [(i + off, l, False) for i, l in enumerate(masked.split("\n"))]
+        for ln, line, is_fm in all_lines:
+            if is_fm and re.match(r"^\s*(?:url|aliases|layout|lab|tool_src|game_url|download_url|handout_url|image|og_image)\s*:", line):
+                continue
+            text = mask_tags(line) if not is_fm else line
+            if page.science_only:
+                for mt in STRAND_COUNT.finditer(text):
+                    n = mt.group(2).lower()
+                    n = NUM_WORDS.get(n, int(n) if n.isdigit() else 0)
+                    want = SCIENCE_STRANDS[mt.group(1).upper()]
+                    if n != want and not re.search(r"\bmath", text, re.I):
+                        self.report(page, "science-strand-count", ln, "Criterion %s has %d strands in MYP sciences, text says %d: %s" % (mt.group(1).upper(), want, n, line.strip()[:100]))
+                mt = SCI_MATHS_CRITERION.search(text)
+                # a line that names both subjects is a comparison ("unlike Maths Criterion B (Investigating patterns)")
+                if mt and not (is_fm and re.match(r"^\s*-?\s*myth:", line)) and not (re.search(r"\bscien", text, re.I) and re.search(r"\bmath", text, re.I)):
+                    self.report(page, "science-maths-criterion", ln, "'%s' is maths criterion wording (sciences: Knowing and understanding, Inquiring and designing, Processing and evaluating, Reflecting on the impacts of science): %s" % (mt.group(0), line.strip()[:90]))
+                for rx, why in SCI_STRAND_CONTENT:
+                    if rx.search(text):
+                        self.report(page, "science-strand-content", ln, "%s: %s" % (why, line.strip()[:100]))
+                if junior_only and SCI_YEAR5.search(text) and not re.search(r"Year 5|Grade 10|Year 4|Grade 9", text, re.I):
+                    self.report(page, "science-year5-wording", ln, "'%s' is Year 5 wording on a Grades 6-8 page (Year 1: outline/interpret; Year 3: describe/discuss): %s" % (
+                        SCI_YEAR5.search(text).group(0), line.strip()[:80]))
+            if is_fm:
+                continue
+            if EMPTY_LINK.search(line):
+                self.report(page, "empty-link", ln, "empty link target: %s" % line.strip()[:100])
+            mt = PLACEHOLDER_WORK.search(line)
+            if mt:
+                self.report(page, "placeholder-student-work", ln, "'%s': write the real table, response or method" % mt.group(0)[:70])
+            if not NEGATED.search(line):
+                for rx in UNSAFE:
+                    mt = rx.search(line)
+                    if mt:
+                        self.report(page, "unsafe-practical", ln, "'%s': %s" % (mt.group(0), line.strip()[:90]))
+            if not re.search(r"myth|misconception|\"|“|'[^']+'", line, re.I):
+                for rx, why in PHYSICS_SLIPS:
+                    mt = rx.search(line)
+                    if mt:
+                        self.report(page, "physics-slip", ln, "'%s' (%s): %s" % (mt.group(0), why, line.strip()[:80]))
+        if game_n:
+            for ln, line, is_fm in all_lines:
+                if re.search(r"\bStage \d|\b(?:per|each) (?:stage|round|level)", line, re.I):
+                    continue  # per-stage counts are parts of the total
+                for mt in GAME_QCOUNT.finditer(line):
+                    n = int(mt.group(1) or mt.group(2))
+                    if n != game_n and n > 10:
+                        self.report(page, "stale-count", ln, "text says %d questions, %s has %d: %s" % (n, gu, game_n, line.strip()[:80]))
+        # links to retired URLs and redirect sources (front matter link fields and body)
+        self.lint_retired_links(page, page.text)
+
+    def lint_retired_links(self, page, text):
+        if not self.retired:
+            return
+        rx = re.compile(r"""(?:\]\(|href=["']|(?:link|url|u)\s*:\s*["']?)(?:https?://learnlattice\.org)?(/[^)"'\s#?]+)""")
+        for n, line in enumerate(text.split("\n"), 1):
+            for m in rx.finditer(line):
+                u = m.group(1).rstrip("/")
+                if u in self.retired:
+                    self.report(page, "retired-link", n, "links to %s, which is retired or redirected: link the target" % m.group(1))
+
+    def lint_data(self):
+        """Checks on data/*.yaml: band labels, criteria strand counts, links to retired URLs."""
+        for path in sorted(glob.glob(os.path.join(self.root, "data", "*.yaml"))):
+            df = DataFile(self.root, path)
+            for n, line in enumerate(df.text.split("\n"), 1):
+                if line.lstrip().startswith("#"):
+                    continue
+                m = BAND_LABEL.search(line) or re.search(r"\blabel:\s*[\"']?(?:Limited|Adequate|Substantial|Excellent|Some, adequate)\b", line)
+                if m:
+                    self.report(df, "non-ib-band-label", n, "'%s': use an IB-style band summary: %s" % (m.group(0), line.strip()[:90]))
+            self.lint_retired_links(df, df.text)
+            if os.path.basename(path) == "criteria.yaml":
+                try:
+                    data = yaml.safe_load(df.text) or {}
+                except yaml.YAMLError as e:
+                    self.report(df, "fm-yaml", 1, "data/criteria.yaml does not parse: %s" % e)
+                    continue
+                for subject, want, rule in (("science", SCIENCE_STRANDS, "science-strand-count"), ("math", MATHS_STRANDS, "maths-strand-count")):
+                    for c in data.get(subject) or []:
+                        got = len(c.get("strands") or [])
+                        if got != want.get(c.get("criterion"), got):
+                            self.report(df, rule, 1, "%s Criterion %s has %d strands, MYP has %d" % (subject, c.get("criterion"), got, want[c.get("criterion")]))
+                        for b in c.get("bands") or []:
+                            for k in ("label", "student_friendly", "ib", "example"):
+                                if k in b and "—" in str(b[k]):
+                                    self.report(df, "em-dash", 1, "%s Criterion %s band %s %s has an em dash" % (subject, c.get("criterion"), b.get("level"), k))
 
     def lint_mark_total(self, page, lines, off):
         marks = {}  # question label -> marks (last one wins, so a repeated student/teacher list is not double-counted)
@@ -700,7 +1065,7 @@ class Linter:
         def candidate(p):
             # /understand/ pages are shortcode-driven explainers, so word counts mislead there
             return (p.section in ("resources", "blog") and not p.is_index and not p.hidden and not p.draft
-                    and "Interactive Game" not in [str(x) for x in as_list(p.fm.get("resource_types"))]
+                    and "Game" not in [str(x) for x in as_list(p.fm.get("resource_types"))]
                     and not p.fm.get("game_url") and str(p.fm.get("layout", "")) not in ("game",))
         cands = [p for p in all_pages if candidate(p)]
         targets = {p.rel for p in pages}
@@ -816,6 +1181,7 @@ def main(argv=None):
     if args.maths_only:
         pages = [p for p in pages if p.maths]
     lint = Linter(root, allow)
+    lint.with_data = not args.paths and not args.maths_only
     lint.run(pages, all_pages)
 
     baseline_path = os.path.join(root, "tools", "content_lint_baseline.yaml")

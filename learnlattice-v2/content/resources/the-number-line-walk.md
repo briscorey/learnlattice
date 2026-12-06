@@ -1,5 +1,5 @@
 ---
-title: "The Number Line Walk"
+title: "The Number Line Walk (Grades 6–7)"
 date: 2025-12-18
 description: "Stand in the middle of the room. That is zero. Walk 3 steps right, you are at +3. Walk 5 steps left, you are at -2. You just did subtraction with your feet. Now: what is -3 + 5?"
 subjects:
@@ -11,18 +11,21 @@ year_levels:
   - "MYP Year 1"
   - "MYP Year 2"
 resource_types:
-  - "Investigation Pack"
+  - "Thinking Task"
 tags:
   - "Mathematics"
+  - "Number"
+reasoning_branch: "Numerical and abstract reasoning"
 key-concepts:
   - "Form"
 global-contexts:
   - "Orientation in Space and Time"
 statement_of_inquiry: "Numbers are not just symbols, they are positions and movements, and walking the number line makes arithmetic physical."
 difficulty: "approaching"
+duration: "1 lesson"
 hook: "Stand in the middle of the room. That is zero. Walk 3 steps right, you are at +3. Walk 5 steps left, you are at -2. You just did subtraction with your feet. Now: what is -3 + 5?"
 warmup: "I am thinking of a number. If I add 3 to it, I get 1. What is my number? Stand up and walk it."
-seo_title: "The Number Line Walk | Free MYP Maths Investigation"
+seo_title: "The Number Line Walk (Grades 6–7) | LearnLattice"
 seo_description: "Stand in the middle of the room. That is zero. Walk 3 steps right, you are at +3. Walk 5 steps left, you are at -2. You just did subtraction with your feet."
 teacher_moves:
   - title: "Hook first, instructions second"

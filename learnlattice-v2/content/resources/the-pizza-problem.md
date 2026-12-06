@@ -1,5 +1,5 @@
 ---
-title: "The Pizza Problem"
+title: "The Pizza Problem (Grades 8–9)"
 date: 2025-12-05
 description: "A 12-inch pizza costs $12. A 16-inch pizza costs $16. Which is the better deal? It is not even close, and the answer reveals why area grows faster than you think."
 subjects:
@@ -11,18 +11,21 @@ year_levels:
   - "MYP Year 3"
   - "MYP Year 4"
 resource_types:
-  - "Investigation Pack"
+  - "Thinking Task"
 tags:
   - "Mathematics"
+  - "Geometry & Trigonometry"
+reasoning_branch: "Spatial reasoning"
 key-concepts:
   - "Relationships"
 global-contexts:
   - "Fairness and Development"
 statement_of_inquiry: "When dimensions scale linearly, area scales quadratically, and this non-linear relationship leads to deeply counterintuitive results."
 difficulty: "meeting"
+duration: "1 lesson"
 hook: "A 12-inch pizza costs $12. A 16-inch pizza costs $16. Which is the better deal? It is not even close, and the answer reveals why area grows faster than you think."
 warmup: "Double the length of a square's sides. Does the area double? Draw it and count the squares."
-seo_title: "The Pizza Problem | Free MYP Maths Investigation | Grade 8-9"
+seo_title: "The Pizza Problem (Grades 8–9) | LearnLattice"
 seo_description: "A 12-inch pizza costs $12. A 16-inch pizza costs $16. Which is the better deal? It is not even close, and the answer reveals why area grows faster…"
 teacher_moves:
   - title: "Let them measure before you explain"

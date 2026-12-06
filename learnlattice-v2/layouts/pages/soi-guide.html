@@ -271,7 +271,7 @@
             </dl>
           </details>
           <div class="ex-foot">
-            {{ $lk := .link }}{{ with .link }}{{ with site.GetPage (strings.TrimSuffix "/" .) }}{{ if partial "is-hidden.html" . }}{{ $lk = "" }}{{ end }}{{ end }}{{ end }}{{/* no link to hidden shells */}}
+            {{ $lk := .link }}{{ with .link }}{{ with site.GetPage (strings.TrimSuffix "/" .) }}{{ if partial "is-hidden.html" . }}{{ $lk = "" }}{{ end }}{{ end }}{{ end }}{{ if in (site.Params.retired_urls | default slice) $lk }}{{ $lk = "" }}{{ end }}{{/* no link to hidden shells or retired pages */}}
             {{ if $lk }}<a class="ex-link" href="{{ $lk }}">Teach it: {{ .link_label }} →</a>{{ end }}
             <button type="button" class="ex-copy" data-copy="{{ .soi }}" aria-label="Copy this statement">⧉ Copy</button>
           </div>
@@ -366,7 +366,7 @@
         <a href="/blog/myp-science-criterion-b-complete-guide/" style="--c:var(--ll-sky)">Science Criterion B guide</a>
         <a href="/blog/myp-science-criterion-d-complete-guide/" style="--c:var(--ll-violet)">Science Criterion D guide</a>
         <a href="/assessment/" style="--c:var(--ll-pink)">Assessment toolkit</a>
-        <a href="/resources/" style="--c:var(--ll-sun)">All {{ len (where site.RegularPages "Section" "resources") }} resources</a>
+        <a href="/resources/" style="--c:var(--ll-sun)">All {{ len (partialCached "resources-live.html" site "live") }} resources</a>
       </div>
       <p class="soi-sources"><b>Sources:</b> IB, <em>MYP: From principles into practice</em> and the MYP unit planner guidance (key concepts, related concepts, global contexts and statements of inquiry); the MYP Mathematics and Sciences subject guides (key and related concepts). Examples on this page are original and written by LearnLattice. Last updated {{ .Lastmod.Format "2 January 2006" }}.</p>
     </div>

@@ -1,7 +1,7 @@
 ---
-title: "The Shadow Stick"
+title: "The Shadow Stick: Similar Triangles Investigation (Grades 8–9)"
 date: 2025-11-03
-description: "2,200 years ago, a Greek librarian measured the circumference of the Earth using a stick and its shadow. His answer was within 2% of the modern value. You can repeat his experiment today."
+description: "2,200 years ago, a Greek librarian measured the circumference of the Earth using a stick and its shadow. His answer was remarkably close to the modern value. You can repeat his experiment today."
 subjects:
   - "Mathematics"
 math_topic: Geometry
@@ -11,19 +11,23 @@ year_levels:
   - "MYP Year 3"
   - "MYP Year 4"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Mathematics"
+  - "Geometry & Trigonometry"
+  - "Similar Triangles"
+reasoning_branch: "Spatial reasoning"
 key-concepts:
   - "Relationships"
 global-contexts:
   - "Orientation in Space and Time"
 statement_of_inquiry: "Similar triangles connect the geometry of shadows to the measurement of objects too large to measure directly."
 difficulty: "meeting"
-hook: "2,200 years ago, a Greek librarian measured the circumference of the Earth using a stick and its shadow. His answer was within 2% of the modern value. You can repeat his experiment today."
+duration: "1–2 lessons"
+hook: "2,200 years ago, a Greek librarian measured the circumference of the Earth using a stick and its shadow. His answer was remarkably close to the modern value. You can repeat his experiment today."
 warmup: "Go outside. Measure your height and the length of your shadow. Measure a flagpole's shadow. Can you calculate the flagpole's height?"
-seo_title: "The Shadow Stick | Free MYP Maths Investigation | Grade 8-9"
-seo_description: "2,200 years ago, a Greek librarian measured the circumference of the Earth using a stick and its shadow. His answer was within 2% of the modern value."
+seo_title: "The Shadow Stick: Similar Triangles Investigation (Grades 8–9)"
+seo_description: "2,200 years ago, a Greek librarian measured the circumference of the Earth using a stick and its shadow. His answer was remarkably close to the modern value."
 teacher_moves:
   - title: "Let them measure before you explain"
     description: "Students should collect data first. The formula or concept should emerge from their measurements, not precede them. Resist the urge to front-load the theory."
@@ -116,7 +120,13 @@ From this single measurement, one shadow, one angle, he calculated the circumfer
 
 $$C = \frac{360°}{7.2°} \times 800 \text{ km} = 40{,}000 \text{ km}$$
 
-**The modern value is 40,075 km.** He was off by less than 2%.
+**The modern value is 40,075 km.** With these rounded figures the answer is within 0.2% of the modern value. Eratosthenes worked in stadia, and historians still argue about how long his stadion was, so his own answer was probably within a few per cent.
+
+---
+
+## Before This Task
+
+This is the Grade 8–9 extension of [Shadow Detectives](/resources/light-and-shadows-investigation/), where Grade 6–7 students record how a shadow changes through the day and graph shadow length against the Sun's angle. If your class has not done that, spend ten minutes on its hook first: three shadow measurements at different times of day.
 
 ---
 

@@ -6,11 +6,13 @@
 {{ with .Params.subjects }}{{ $subject = index . 0 }}{{ end }}
 {{ $yearLevels := .Params.year_levels | default slice }}
 {{ $tags := .Params.tags | default slice }}
-{{ $keyConcept := .Params.key_concept | default "" }}
+{{ $keyConcepts := partial "fm-list.html" (dict "page" . "key" "key-concepts") }}
+{{ $retired := site.Params.retired_urls | default slice }}
 
 {{/* Score all other resources by relevance */}}
 {{ $scored := slice }}
-{{ range where (where .Site.RegularPages "Section" "resources") "Permalink" "ne" $current.Permalink }}
+{{ range where (partialCached "resources-live.html" site "live") "Permalink" "ne" $current.Permalink }}
+  {{ if not (in $retired .RelPermalink) }}
   {{ $score := 0 }}
   {{/* +3 for same subject */}}
   {{ $rSubjects := .Params.subjects | default slice }}
@@ -34,11 +36,12 @@
     {{ end }}
   {{ end }}
   {{/* +2 for same key concept */}}
-  {{ if and (ne $keyConcept "") (eq (.Params.key_concept | default "") $keyConcept) }}
+  {{ if gt (len (intersect $keyConcepts (partial "fm-list.html" (dict "page" . "key" "key-concepts")))) 0 }}
     {{ $score = add $score 2 }}
   {{ end }}
   {{ if gt $score 2 }}
     {{ $scored = $scored | append (dict "page" . "score" $score) }}
+  {{ end }}
   {{ end }}
 {{ end }}
 

@@ -1,5 +1,5 @@
 ---
-title: "3-Act: How Far Did She Run?"
+title: "The Basketball Court 3-Act Task: MYP Criteria C and D (Grades 8–9)"
 date: 2025-12-26
 description: "A basketball player runs a fast break from one baseline to the other and back. But how far did she actually run, including the curved path around defenders? A 3-Act Task connecting Pythagoras, distance, and real-world estimation."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 3"
   - "MYP Year 4"
 resource_types:
-  - "Investigation Pack"
+  - "Three-Act Task"
 tags:
   - "Criterion D"
   - "Criterion C"
@@ -19,6 +19,8 @@ tags:
   - "Pythagoras"
   - "Distance"
   - "Measurement"
+  - "Geometry & Trigonometry"
+reasoning_branch: "Spatial reasoning"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -28,7 +30,7 @@ difficulty: "meeting"
 duration: "1 lesson"
 hook: "A basketball player runs a full-court fast break. How far did she actually run?"
 warmup: "A basketball court is 28m long. If you run from one end to the other and back, how far is that? But what if you do not run in a straight line?"
-seo_title: "3-Act Task: Basketball Distance | MYP Maths Pythagoras"
+seo_title: "The Basketball Court 3-Act Task: MYP Criteria C and D (Grades 8–9)"
 seo_description: "Free 3-Act maths task for MYP. Students calculate real running distance on a basketball court using Pythagoras' theorem. Criterion D application."
 teacher_moves:
   - title: "Start with the table, not the formula"

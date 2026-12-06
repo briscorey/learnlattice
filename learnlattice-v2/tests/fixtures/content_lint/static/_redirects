@@ -1,0 +1,2 @@
+# fixture redirects
+/resources/moved-page/ /resources/live-page/ 301

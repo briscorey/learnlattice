@@ -1,6 +1,8 @@
 {{ define "main" }}
 
-{{ $revisions := where .Site.RegularPages "Params.resource_types" "intersect" (slice "Exam Revision") }}
+{{/* Revision games: legacy type "Exam Revision", or a Game whose game_url is under /games/revision/ */}}
+{{ $revisions := slice }}
+{{ range partialCached "resources-live.html" site "live" }}{{ if or (in (.Params.resource_types | default slice) "Exam Revision") (and (in (.Params.resource_types | default slice) "Game") (strings.Contains (.Params.game_url | default "") "/games/revision/")) }}{{ $revisions = $revisions | append . }}{{ end }}{{ end }}
 
 {{ $subjectColors := dict
   "Mathematics" "#1F6FB2"
@@ -95,7 +97,7 @@
           <h3 class="er-card-title">{{ .Title }}</h3>
           <p class="er-card-desc">{{ .Params.hook | default (.Description | truncate 120) }}</p>
           <div class="er-card-meta">
-            {{ with .Params.key_concepts }}
+            {{ with partial "fm-list.html" (dict "page" . "key" "key-concepts") }}
             {{ range . }}
             <span class="er-card-concept">{{ . }}</span>
             {{ end }}

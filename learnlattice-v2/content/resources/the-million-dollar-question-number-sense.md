@@ -1,5 +1,5 @@
 ---
-title: "The Million Dollar Question"
+title: "The Million Dollar Question: MYP Criteria A, B and D (Grades 6–7)"
 date: 2025-11-20
 description: "If you spent one million dollars at one dollar per second, how long would it take? This investigation uses a single provocative question to build scale reasoning, estimation fluency, and scientific notation across number sense."
 hook: "If you spent one million dollars at one dollar per second, how long would it take?"
@@ -12,13 +12,16 @@ year_levels:
   - "MYP Year 1"
   - "MYP Year 2"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Number Sense"
   - "Scientific Notation"
   - "Estimation"
   - "Criterion B"
   - "Criterion D"
+  - "Number"
+  - "Criterion A"
+reasoning_branch: "Numerical and abstract reasoning"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -32,6 +35,7 @@ btc_practices:
   - "Thinking Tasks"
 download_url: ""
 download_label: "Investigation Pack PDF"
+handout_url: "/handouts/million-dollar.html"
 teacher_moves:
   - title: "Don't give the answer"
     description: "When students ask 'how much does a million dollars weigh?' say 'I don't know. How would you find out?' The investigation IS the finding out."
@@ -143,7 +147,7 @@ journal_prompts:
 - Where in your calculation did you feel most uncertain?
 - What real-world comparison helped you check your answer?
 - What new question does this investigation make you want to ask?
-seo_title: "The Million Dollar Question | MYP Criterion B Maths"
+seo_title: "The Million Dollar Question: MYP Criteria A, B and D (Grades 6–7)"
 seo_description: "If you spent one million dollars at one dollar per second, how long would it take? This investigation uses a single provocative question to build scale…"
 ---
 

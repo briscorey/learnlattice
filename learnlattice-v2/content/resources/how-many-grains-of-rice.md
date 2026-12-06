@@ -1,5 +1,5 @@
 ---
-title: "How Many Grains of Rice Fill a Classroom?"
+title: "How Many Grains of Rice Fill a Classroom? (Grades 6–7)"
 date: 2025-12-29
 description: "How many grains of rice would it take to fill your classroom from floor to ceiling? Most people guess a few million. The real answer is in the billions. How far off is your intuition?"
 subjects:
@@ -11,18 +11,22 @@ year_levels:
   - "MYP Year 1"
   - "MYP Year 2"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Mathematics"
+  - "Number"
+  - "Estimation"
+reasoning_branch: "Thinking with models"
 key-concepts:
   - "Relationships"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Large numbers only make sense when connected to physical quantities we can see, touch, and measure."
 difficulty: "approaching"
+duration: "1 lesson"
 hook: "How many grains of rice would it take to fill your classroom from floor to ceiling? Most people guess a few million. The real answer is in the billions. How far off is your intuition?"
 warmup: "Guess: how many grains of rice are in a teaspoon? Now count them. How close were you?"
-seo_title: "How Many Grains of Rice Fill a Classroom? | MYP Maths"
+seo_title: "How Many Grains of Rice Fill a Classroom? (Grades 6–7) | LearnLattice"
 seo_description: "How many grains of rice would it take to fill your classroom from floor to ceiling? Most people guess a few million. The real answer is in the billions."
 teacher_moves:
   - title: "Let them measure before you explain"
@@ -31,7 +35,7 @@ teacher_moves:
     description: "30 seconds silent thinking, then pair discussion, then whole-class share. This ensures every student engages with the central question, not just the confident ones."
   - title: "Vertical non-permanent surfaces"
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
-timeline: '0-5 min: Present the hook — let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation — students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion — compare approaches. | 40-48 min: Exit ticket and reflection.'
+timeline: '0-5 min: Present the hook: let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation: students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion, compare approaches. | 40-48 min: Exit ticket and reflection.'
 misconceptions:
 - myth: "Doubling the size of a room doubles the rice"
   why: "Doubling feels like multiplying by 2"
@@ -99,11 +103,11 @@ journal_prompts:
 - "What strategy did you use, and would you change it next time?"
 - "How does this investigation connect to something you already knew?"
 - "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "How Many Grains of Rice Fill a Classroom?" — a mathematics investigation designed for Grade 6 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+parent_summary: 'Your child is working on "How Many Grains of Rice Fill a Classroom?", a mathematics investigation designed for Grade 6 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
 ---
 ## The Hook
 
-Look around your classroom. Imagine filling it — floor to ceiling, wall to wall — with grains of rice.
+Look around your classroom. Imagine filling it, floor to ceiling and wall to wall, with grains of rice.
 
 **How many grains would that take?**
 
@@ -141,6 +145,12 @@ That is over **8 billion** grains of rice.
 
 ## Teaching Notes
 
-This is a Fermi estimation — named after physicist Enrico Fermi, who was famous for making surprisingly accurate estimates from very little information. The skill is breaking an impossible question into measurable parts.
+This is a Fermi estimation, named after physicist Enrico Fermi, who was famous for making surprisingly accurate estimates from very little information. The skill is breaking an impossible question into measurable parts.
 
-The gut estimate vs calculated answer comparison is always dramatic. Students who guess "a million" are off by a factor of more than 8,000. This viscerally demonstrates that human intuition fails with large numbers — and that mathematics is the correction.
+The gut estimate vs calculated answer comparison is always dramatic. Students who guess "a million" are off by a factor of more than 8,000. This viscerally demonstrates that human intuition fails with large numbers, and that mathematics is the correction.
+
+---
+
+## Related Tasks
+
+- [The Power of Doubling](/resources/the-power-of-doubling/): the chessboard legend asks for \\(2^{63}\\) grains on the last square, far more rice than this classroom holds. A good follow-up once students trust their large-number sense.

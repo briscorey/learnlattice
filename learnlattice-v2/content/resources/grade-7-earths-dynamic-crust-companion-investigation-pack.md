@@ -1,205 +1,179 @@
 ---
-title: Grade 7 Earth's Dynamic Crust Companion Investigation Pack
+title: "Earth's Dynamic Crust: Locate the Earthquake and Rate the Evidence (Grade 7)"
 date: 2025-09-04
-description: Companion investigation pack for grade 7 earth's dynamic crust unit. Built for MYP curriculum alignment and MYP inquiry-based teaching.
+description: "A Grade 7 earth science pack with two investigations: locate an earthquake epicentre from P-wave and S-wave arrival times, then rank five pieces of evidence for plate tectonics. Data, worked answers and MYP Criteria A and C questions."
+hook: "The ground beneath your feet is moving right now. Can you prove it?"
 subjects:
-- Earth Science
-- Science
+  - "Earth Science"
+  - "Science"
 year_levels:
-- Grade 7
-- MYP Year 2
+  - "Grade 7"
+  - "MYP Year 2"
 difficulty: "exceeding"
+duration: "2 lessons"
 resource_types:
-- Investigation Pack
+  - "Investigation Pack"
 tags:
-- Grade 7
-- Earth Science
-- Plate Tectonics
-- Criterion B
-- Criterion C
-- Companion Resource
-- Investigation Pack
-formula: plate motion -> earthquakes + volcanoes + mountains
-download_url: ''
-download_label: Companion Resource PDF
-key_concept: Change
-global_context: Orientation in Space and Time
-statement_of_inquiry: Evidence of change in Earth systems reveals processes that operate across vast timescales.
-hook: The ground beneath your feet is moving right now. Can you prove it?
-warmup: 'Show students a simple example related to grade 7 earth''s dynamic crust companion investigation pack. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
-timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
-  approaches and findings.'
-self_check:
-- level: Getting started
-  items:
-  - I can describe what we investigated
-- level: Making progress
-  items:
-  - I can explain the key patterns or relationships
-- level: Going deeper
-  items:
-  - I can use evidence to justify my conclusions
-- level: Extending
-  items:
-  - I can connect this to other topics or real-world situations
-sentence_starters:
-  approaching:
-  - I noticed that...
-  - The pattern I see is...
-  - My prediction was...
-  meeting:
-  - The evidence shows that...
-  - I can explain this because...
-  - Comparing the results...
-  exceeding:
-  - This connects to... because...
-  - If we changed the variable...
-  - The limitation of this approach is...
+  - "Grade 7"
+  - "Earth Science"
+  - "Plate Tectonics"
+  - "Earthquakes"
+  - "Criterion A"
+  - "Criterion C"
+  - "Companion Resource"
+  - "Investigation Pack"
+formula: "distance to epicentre (km) ≈ S–P time gap (s) × 8.4"
+download_url: ""
+download_label: "Companion Resource PDF"
+key-concepts:
+  - "Change"
+related_concepts:
+  - "Evidence"
+  - "Models"
+  - "Movement"
+global-contexts:
+  - "Orientation in Space and Time"
+statement_of_inquiry: "Evidence of change in Earth systems reveals processes that operate across vast timescales."
+warmup: "Two friends set off from school at the same time, one walking and one cycling. The cyclist arrives at the park 10 minutes before the walker. How could you use that gap to work out how far away the park is?"
+timeline: "0-10 min: Warmup and P-wave and S-wave demonstration | 10-35 min: Investigation 1, locate the earthquake | 35-50 min: Analysis questions | Lesson 2: Investigation 2, rank the evidence and write the claim-evidence-reasoning paragraph"
+teacher_moves:
+  - title: "Act out the two waves"
+    description: "Line up students along the corridor. A 'P-wave' runner and an 'S-wave' walker start together; the further the finish line, the bigger the gap between their arrivals. Students then see why the gap gives the distance."
+  - title: "String, not software"
+    description: "Use string and a ruler on a printed map. Drawing the arcs by hand shows why one station gives a circle, two give two possible points, and three give one answer."
 misconceptions:
-- myth: Scientific models are exact copies of reality
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Models are simplified representations. They help us understand but have limitations.
-- myth: Evidence always gives a clear answer
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Evidence can be ambiguous. Scientists interpret evidence and sometimes disagree.
-- myth: Bigger changes need bigger causes
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Small changes can accumulate over time to produce enormous effects.
+  - myth: "The epicentre is where the earthquake starts underground"
+    why: "The words focus and epicentre are often swapped"
+    truth: "The focus (hypocentre) is the point underground where the rock breaks. The epicentre is the point on the surface directly above it."
+  - myth: "Each magnitude step is twice as strong"
+    why: "Students assume the scale goes up evenly"
+    truth: "Each whole step in magnitude releases about 32 times more energy. Two steps is about 1,000 times more energy."
+  - myth: "One kind of evidence proves plate tectonics"
+    why: "Textbooks often show just the jigsaw fit of the continents"
+    truth: "The theory is accepted because many independent kinds of evidence (fossils, rock types, seafloor magnetism, GPS) all point the same way. The coastline fit on its own is the weakest."
 listen_for:
-- level: 3-4
-  phrase: Describes observations about grade 7 earth's dynamic crust companion investigation pack without explanation
-- level: 5-6
-  phrase: Explains patterns using evidence from the investigation
-- level: 7-8
-  phrase: Evaluates the method, identifies limitations, and connects to broader concepts
-quick_check:
-- q: What is the key question this investigation explores?
-  a: Students should reference the central question of Grade 7 Earth's Dynamic Crust Companion Investigation Pack
-  type: recall
-- q: What evidence supports your conclusion?
-  a: Students should cite specific data or observations from their investigation
-  type: apply
-- q: How would your results change if you modified one variable?
-  a: Students should predict and justify based on their understanding
-  type: extend
+  - level: "3-4"
+    phrase: "The closer station got the waves first"
+  - level: "5-6"
+    phrase: "Victoria had a 9 s gap, so it was about 76 km away; the three circles meet near Bellingham"
+  - level: "7-8"
+    phrase: "GPS and seafloor magnetism are the strongest evidence because they are direct measurements that other explanations cannot easily account for; the coastline fit could be coincidence on its own"
 exit_ticket:
-- What is one thing you learned today that surprised you?
-- What question do you still have about this topic?
-- Rate your confidence from 1-5 on the key concept.
-journal_prompts:
-- Explain grade 7 earth's dynamic crust companion investigation pack to someone who hasn't studied it. What would you say?
-- What was the hardest part of today's investigation? How did you work through it?
-- How does this topic connect to something you already knew?
-- If you could investigate one more question about this topic, what would it be?
+  - "A station records a 20 s gap between the P-wave and the S-wave. How far away is the epicentre?"
+  - "Why do you need at least three stations to locate an epicentre?"
+  - "Which piece of evidence for plate tectonics do you find most convincing? Give one reason."
+quick_check:
+  - type: recall
+    q: "Which seismic waves arrive first, P-waves or S-waves? Why?"
+    a: "P-waves, because they travel faster (about 6 km/s in the crust, compared with about 3.5 km/s for S-waves)."
+  - type: apply
+    q: "Seattle recorded a 15 s gap. Use distance ≈ gap × 8.4 to find its distance from the epicentre."
+    a: "15 × 8.4 = 126 km."
+  - type: extend
+    q: "How many times more energy does a magnitude 9 earthquake release than a magnitude 5?"
+    a: "Each step is about 31.6 times (10 to the power 1.5), so four steps is 10 to the power 6: about 1,000,000 times more energy."
 differentiated:
-  approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
-  meeting: Complete the investigation independently. Explain the patterns you find using evidence.
-  exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "Grade 7 Earth's Dynamic Crust Investigation Pack"
-seo_description: "Companion investigation pack for grade 7 earth's dynamic crust unit. Built for MYP curriculum alignment and MYP inquiry-based teaching."
+  approaching: "Use the completed distance column and focus on drawing the three circles accurately."
+  meeting: "Calculate the distances, draw the circles and answer the analysis questions."
+  exceeding: "Show where the factor 8.4 comes from using the two wave speeds, and explain what would happen to your answer if the S-wave speed were really 3.2 km/s."
+seo_title: "Locate an Earthquake and Rank Plate Tectonics Evidence | Grade 7 MYP"
+seo_description: "Grade 7 earth science pack: triangulate an earthquake epicentre from P and S wave arrival times, then rank five pieces of evidence for plate tectonics. Data, answers and MYP Criteria A and C questions."
+lastmod: 2026-12-05
 ---
-
-
 
 ## Overview
 
-This investigation pack gives students hands-on practice with the core skill of geology: building an explanation from incomplete, indirect evidence. It extends the [Grade 7 Earth's Dynamic Crust Unit]() with two structured investigations — one focused on earthquake triangulation, one on evaluating tectonic evidence quality.
+This pack practises the core skill of geology: building an explanation from indirect evidence. Investigation 1 locates an earthquake from seismograph data. Investigation 2 asks students to weigh up the evidence for plate tectonics. The [Reading the Seafloor pack](/resources/grade-8-plate-tectonic-theory-companion-investigation-pack/) extends the seafloor evidence with real calculations, and [The Earthquake Detective](/resources/the-earthquake-detective/) is a good follow-on.
 
 ---
 
 ## Investigation 1: Locate the Earthquake
 
-### Phenomenon Prompt
+### Phenomenon prompt
 
-> *On 28 April 2024, a magnitude 5.0 earthquake was felt across southern BC and the Pacific Northwest. Hundreds of people reported shaking, but no one could see where it came from. Seismologists located it in under 10 minutes using data from stations across the region. How?*
+> *A moderate earthquake shakes the Pacific Northwest of North America. People feel it in Victoria, Seattle and Portland, but nobody can see where it started. Within minutes, seismologists announce the location. How?*
 
-This investigation replicates that process.
+This is a training scenario with realistic data, built the same way seismologists locate real earthquakes.
 
-### Background: P-waves vs S-waves
+### Background: P-waves and S-waves
 
-When rock ruptures along a fault, it sends out two types of seismic waves. P-waves (pressure waves) travel faster — approximately 6 km/s through crustal rock. S-waves (shear waves) travel slower — approximately 3.5 km/s. Because they leave the focus at the same time but travel at different speeds, the time gap between their arrival at a seismograph station tells you how far the station is from the epicentre.
+When rock breaks along a fault, it sends out two kinds of body wave at the same moment. P-waves (pressure waves) travel at about 6 km/s through the crust. S-waves (shear waves) travel at about 3.5 km/s. The further a station is from the earthquake, the bigger the gap between the two arrivals.
 
-**The formula:**
-Distance (km) = Time gap (seconds) × 34.3
+For these speeds, every second of gap means about 8.4 km of distance:
 
-*(This simplified constant assumes average crustal velocity and P/S wave speed ratio. Good enough for Grade 7 scale.)*
+**Distance (km) ≈ time gap (s) × 8.4**
 
-### The Data
+*(Where 8.4 comes from: in one second of gap, the S-wave falls behind by 1 ÷ (1/3.5 − 1/6) = 8.4 km. Real seismologists use travel-time tables because wave speeds change with depth.)*
 
-Three seismograph stations recorded the following arrival times for a mystery earthquake:
+### The data
 
 | Station | P-wave arrival | S-wave arrival | Time gap (s) | Distance (km) |
-|---------|---------------|---------------|-------------|---------------|
-| Station A (Victoria, BC) | 14:32:08 | 14:32:22 | **14 s** | **480 km** |
-| Station B (Seattle, WA) | 14:32:05 | 14:32:17 | **12 s** | **412 km** |
-| Station C (Portland, OR) | 14:32:11 | 14:32:27 | **16 s** | **549 km** |
+|---|---|---|---|---|
+| A: Victoria, BC | 14:32:13 | 14:32:22 | 9 | 76 |
+| B: Seattle, WA | 14:32:21 | 14:32:36 | ? | ? |
+| C: Portland, OR | 14:33:00 | 14:33:43 | ? | ? |
 
 ### Task
-1. On the provided map of the Pacific Northwest, use a compass or string to draw a circle around each station with the calculated radius.
-2. Where do the three circles intersect? Mark this as your estimated epicentre.
-3. Compare your result with the reported epicentre: **48.7°N, 122.5°W** (near Bellingham, WA).
 
-### Analysis Questions
+1. Complete the table. (Station A is done for you: 9 × 8.4 = 75.6, about 76 km.)
+2. On a printed map of the Pacific Northwest, draw a circle around each station with the calculated radius (use the map scale).
+3. Mark the point where the three circles meet. This is your estimated epicentre.
+4. Compare your answer with the epicentre used to make the data: 48.75°N, 122.48°W, near Bellingham, Washington.
 
-**Q1:** Why do we need data from at least 3 stations? What would go wrong with only 2?
+### Analysis questions (Criterion C)
 
-**Q2:** Station A is farther from the epicentre than Station B, but recorded the P-wave only 3 seconds later. What does this tell you about how seismic wave speed can vary with rock type?
+**Q1:** Why do you need data from at least three stations? What goes wrong with only two?
 
-**Q3:** The earthquake was felt at "intensity VI" in some areas — rattling dishes, cracking plaster — but caused no deaths. A 1700 Cascadia megathrust earthquake was estimated at magnitude 9+. Magnitude 9 releases approximately 1,000 times more energy than magnitude 7, and about **31,600 times** more energy than magnitude 5. Using this scale: if 1 magnitude-5 earthquake = 1 unit of energy, how many magnitude-5 equivalent earthquakes would the 1700 Cascadia event equal?
+**Q2:** Which station recorded the P-wave first? What does the order of arrival tell you, even before you calculate anything?
+
+**Q3:** Your circles probably do not meet at exactly one point. Give two reasons why.
+
+**Q4:** The Cascadia earthquake of January 1700 is estimated at about magnitude 9. Each whole step in magnitude releases about 31.6 times more energy. If a magnitude 5 earthquake is 1 unit of energy, how many units did the 1700 earthquake release?
+
+**Answers for the teacher:** Seattle: 15 s, 126 km. Portland: 43 s, 361 km. Two stations give two circles that cross at two points, so the location is ambiguous; a third circle picks one. Victoria is closest because its P-wave arrived first and it had the smallest gap. Circles miss each other because wave speeds vary with rock type and depth, arrival times are read to the nearest second, and drawing radii on a map adds error. Q4: four steps, so 31.6 × 31.6 × 31.6 × 31.6 ≈ 1,000,000 units (10 to the power 6).
 
 ---
 
 ## Investigation 2: Rate the Evidence
 
-### The Challenge
+### The challenge
 
-Geologists don't use just one type of evidence to support plate tectonics — they use many. But not all evidence is equally strong. This investigation asks students to evaluate a set of evidence pieces and justify a quality ranking.
+Geologists accept plate tectonics because of many kinds of evidence, not one. But not all evidence is equally strong. Rank these five cards and justify your ranking.
 
-### Evidence Cards (for printing or display)
+### Evidence cards
 
-**Card 1. Continental fit**
-When South America and Africa are placed next to each other on a globe (not a flat map), their coastlines align closely, especially if you use the edge of the continental shelf rather than the shoreline itself. Fit is not perfect, but the match is striking.
-*Type of evidence: geometric/observational. Date first noted: 1596 (Abraham Ortelius).*
+**Card 1: Continental fit.** When South America and Africa are placed side by side on a globe, their coastlines match closely, especially if you use the edge of the continental shelf rather than the shoreline. The fit is not perfect. *Type: geometric observation. First noted by Abraham Ortelius in 1596.*
 
-**Card 2. Matching fossils**
-Fossils of *Glossopteris* (a fern) have been found in South America, Africa, Antarctica, India, and Australia — all southern continents. *Glossopteris* produced heavy seeds that could not float or be wind-dispersed across oceans. All specimens date to 300–250 million years ago.
-*Type of evidence: palaeontological. Cross-verified by multiple independent fossil surveys.*
+**Card 2: Matching fossils.** Fossils of *Glossopteris*, an extinct seed fern, are found in South America, Africa, Antarctica, India and Australia. Its large seeds could not have crossed oceans by floating or blowing in the wind. The fossils are about 300 to 250 million years old. *Type: palaeontological. Confirmed by many independent fossil surveys.*
 
-**Card 3. Rock age and type matching**
-The Appalachian Mountains (eastern North America) and the Caledonian Mountains (Scotland/Scandinavia) share the same rock types, metamorphic grades, and radiometric ages (~400–450 million years). They appear to be remnants of a single mountain range split by the opening of the Atlantic.
-*Type of evidence: geological/radiometric. Requires precise dating technology.*
+**Card 3: Matching rocks and mountains.** The Appalachian Mountains of eastern North America and the Caledonian Mountains of Scotland and Scandinavia have the same rock types and similar ages (roughly 400 to 450 million years). They look like parts of one mountain range split apart when the Atlantic opened. *Type: geological, using radiometric dating.*
 
-**Card 4. Seafloor magnetic striping**
-As magma solidifies at mid-ocean ridges, iron-rich minerals align with Earth's magnetic field. Earth's magnetic field has reversed many times. This produces symmetrical bands of normal and reversed magnetism on either side of the ridge — a direct record of spreading rate and direction.
-*Type of evidence: geophysical. First mapped systematically in the 1950s–60s.*
+**Card 4: Seafloor magnetic stripes.** As lava cools at mid-ocean ridges, iron-rich minerals line up with Earth's magnetic field. The field has reversed many times, which leaves matching bands of normal and reversed magnetism on both sides of the ridge, getting older with distance from it. *Type: geophysical. Mapped systematically in the 1950s and 1960s.*
 
-**Card 5. GPS measurement**
-Since the early 1990s, GPS networks have directly measured plate velocities. The Eurasian and North American plates are moving apart at 2.3–2.5 cm/year. Hawaii is moving northwest toward Japan at ~7.5 cm/year.
-*Type of evidence: direct measurement. Updated continuously.*
+**Card 5: GPS measurement.** Since the early 1990s, GPS networks have measured plate movement directly. In Iceland, the North American and Eurasian plates are moving apart at about 2 cm per year. The Pacific Plate under Hawaii moves north-west at about 7 cm per year. *Type: direct measurement, updated continuously.*
 
-### Task
+### Task (Criterion A, strand iii)
 
-Rank the five evidence types from **strongest (most convincing)** to **weakest (least convincing)**. For each, write one sentence justifying your ranking. Consider: How direct is the measurement? How easy would it be for another explanation to account for the same evidence?
+Rank the cards from **strongest** to **weakest** evidence. For each, write one sentence explaining your ranking. Consider: how direct is the measurement, and could another explanation account for it?
 
-### Claim–Evidence–Reasoning
+### Claim, evidence, reasoning
 
-Using your ranked evidence, write a paragraph that answers:
+> *"A student claims that the continents just happen to look similar by coincidence. Using at least three pieces of evidence, explain why this is not a reasonable scientific position."*
 
-> *"A student claims that all these continents just happen to look similar by coincidence. Using at least three pieces of evidence, explain why this is not a reasonable scientific position."*
+Your paragraph needs a clear claim, at least two specific data points from the cards and a reasoning sentence that explains *why* the evidence rules out coincidence.
 
-Your paragraph must include a specific claim, at least two concrete data points, and a reasoning statement that explains *why* the evidence rules out coincidence.
+**Teacher note:** there is no single correct ranking, but strong answers usually put GPS and seafloor stripes at the top (direct, measurable, hard to explain any other way) and coastline fit at the bottom (could be coincidence on its own). The key Level 7–8 move is noticing that independent kinds of evidence agreeing is stronger than any one card.
 
 ---
 
 ## MYP Alignment
 
 | Section | Criterion | Strand |
-|---------|-----------|--------|
-| Triangulation task | Criterion C | i, ii, iii |
-| Evidence ranking justification | Criterion B | i, ii |
-| Claim–Evidence–Reasoning paragraph | Criterion C | iv; Criterion D | i |
+|---|---|---|
+| Triangulation task and analysis questions | Criterion C: Processing and evaluating | i (present data), ii (interpret data) |
+| Evidence ranking | Criterion A: Knowing and understanding | iii (analyse information to make scientifically supported judgements) |
+| Claim, evidence, reasoning paragraph | Criterion A: Knowing and understanding | i (describe scientific knowledge), iii |
 
 ---
 
-> **Teaching Tip:** For the triangulation task, have students use string and a ruler on a printed map rather than a digital tool. The physical act of measuring radius and drawing arcs builds far better spatial intuition about how the method works. Digital accuracy is not the point — the *logic* of triangulation is.
-
+> **Teaching Tip:** For the triangulation, students who finish early can work out the time the earthquake started. Victoria is 76 km away and P-waves travel at 6 km/s, so the P-wave took about 13 s: the earthquake started at about 14:32:00.

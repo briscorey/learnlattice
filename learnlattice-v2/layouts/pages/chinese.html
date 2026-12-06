@@ -1,6 +1,6 @@
 {{ define "main" }}
 
-{{ $allResources := where .Site.RegularPages "Section" "resources" }}
+{{ $allResources := partialCached "resources-live.html" site "live" }}
 
 <section class="zh-hero">
   <div class="zh-hero-inner">
@@ -30,22 +30,22 @@
     <div class="zh-games">
       <a href="/resources/pattern-lab-game/" class="zh-game-card">
         <img src="/img/games/pattern-lab.png" alt="" loading="lazy">
-        <div class="zh-game-info"><strong>概率模拟器</strong><span>掷骰子，比较实验概率和理论概率</span></div>
+        <div class="zh-game-info"><strong>规律实验室</strong><span>找出输入和输出之间的规则</span></div>
       </a>
-      <a href="/resources/number-climber-game/" class="zh-game-card">
-        <img src="/img/games/number-climber.png" alt="" loading="lazy">
-        <div class="zh-game-info"><strong>方程式配平器</strong><span>拖动系数配平化学方程式</span></div>
+      <a href="/resources/probability-lab-game/" class="zh-game-card">
+        <img src="/img/games/probability-lab.png" alt="" loading="lazy">
+        <div class="zh-game-info"><strong>概率实验室</strong><span>掷骰子，比较实验概率和理论概率</span></div>
       </a>
       <a href="/resources/cell-explorer-game/" class="zh-game-card">
         <img src="/img/games/cell-explorer.png" alt="" loading="lazy">
         <div class="zh-game-info"><strong>细胞探索者</strong><span>探索动物细胞的结构</span></div>
       </a>
-      <a href="/resources/sequence-builder-game/" class="zh-game-card">
-        <img src="/img/games/sequence-builder.png" alt="" loading="lazy">
+      <a href="/resources/transform-game/" class="zh-game-card">
+        <img src="/img/games/transform.png" alt="" loading="lazy">
         <div class="zh-game-info"><strong>几何变换器</strong><span>平移、旋转、反射和放大图形</span></div>
       </a>
-      <a href="/resources/cell-explorer-game/" class="zh-game-card">
-        <img src="/img/games/cell-explorer.png" alt="" loading="lazy">
+      <a href="/resources/circuit-challenge-game/" class="zh-game-card">
+        <img src="/img/games/circuit-challenge.png" alt="" loading="lazy">
         <div class="zh-game-info"><strong>电路构建器</strong><span>拖放组件建造电路</span></div>
       </a>
       <a href="/resources/tectonic-puzzle-game/" class="zh-game-card">
@@ -105,12 +105,12 @@
   <div class="zh-section-inner">
     <h2>🔗 快速导航</h2>
     <div class="zh-links">
-      <a href="/explore/" class="zh-link-card"><span>🎲</span><div><strong>探索</strong><span>选择学科或获取随机探究活动</span></div></a>
-      <a href="/games/" class="zh-link-card"><span>🎮</span><div><strong>所有游戏</strong><span>10个互动教学游戏</span></div></a>
+      <a href="/resources/" class="zh-link-card"><span>🎲</span><div><strong>所有资源</strong><span>按学科、年级和类型浏览</span></div></a>
+      <a href="/games/" class="zh-link-card"><span>🎮</span><div><strong>所有游戏</strong><span>课堂热身小游戏</span></div></a>
       <a href="/assessment/" class="zh-link-card"><span>📋</span><div><strong>评估工具</strong><span>评分标准、报告评语、学生范例</span></div></a>
       <a href="/vocabulary/" class="zh-link-card"><span>🔤</span><div><strong>词汇表</strong><span>30个关键术语的视觉解释</span></div></a>
       <a href="/concept-map/" class="zh-link-card"><span>🗺️</span><div><strong>概念地图</strong><span>262个节点的互动概念网络</span></div></a>
-      <a href="/resources/understand-density/" class="zh-link-card"><span>💡</span><div><strong>理解密度</strong><span>互动可视化：拖动物体进入水中</span></div></a>
+      <a href="/understand/density.html" class="zh-link-card"><span>💡</span><div><strong>理解密度</strong><span>互动可视化：拖动物体进入水中</span></div></a>
     </div>
   </div>
 </section>

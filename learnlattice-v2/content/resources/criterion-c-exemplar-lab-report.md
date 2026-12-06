@@ -1,8 +1,8 @@
 ---
-title: "What Does Level 7 Look Like? Lab Report Communication"
+title: "What Does Level 7 Look Like? Processing and Evaluating a Lab Report"
 date: 2025-10-01
-description: "Three student lab reports on the same experiment — annotated at levels 3-4, 5-6, and 7-8. See exactly what separates a disorganised report from clear, precise scientific communication."
-hook: "Three student lab reports on the same experiment — annotated at levels 3-4, 5-6, and 7-8"
+description: "Three annotated student lab reports on temperature and dissolving, at levels 3-4, 5-6 and 7-8. See what separates a bare results list from data that are presented, interpreted and evaluated well under MYP Criterion C."
+hook: "Same experiment, same class, three lab reports. Only one of them would convince another scientist. Can you see why?"
 subjects:
   - "Science"
   - "Chemistry"
@@ -12,93 +12,73 @@ year_levels:
   - "MYP Year 3"
   - "MYP Year 4"
 resource_types:
-  - "Investigation Pack"
+  - "Exemplar"
 tags:
   - "Criterion C"
   - "Assessment"
   - "Exemplars"
-  - "Communication"
   - "Lab Reports"
   - "Annotated Student Work"
 key-concepts:
-  - "Communication"
+  - "Relationships"
+related_concepts:
+  - "Evidence"
+  - "Patterns"
 global-contexts:
   - "Scientific and Technical Innovation"
-statement_of_inquiry: "The clarity of scientific communication determines whether findings can be understood, evaluated, and built upon by others."
+statement_of_inquiry: "How we present and evaluate data determines whether a relationship can be trusted, checked and built on by others."
 formula: ""
 difficulty: "meeting"
 download_url: ""
 download_label: "Assessment Exemplar PDF"
-seo_title: "What Does Level 7 Look Like? Lab Report Communication"
-seo_description: "Three student lab reports on the same experiment — annotated at levels 3-4, 5-6, and 7-8. See exactly what separates a disorganised report from clear…"
+seo_title: "What Does Level 7 Look Like? Processing and Evaluating a Lab Report"
+seo_description: "Three annotated MYP Criterion C lab reports on temperature and dissolving, from Level 3-4 to Level 7-8: data tables, graphs, interpretation and evaluation."
 teacher_moves:
-  - title: "Predictions before data"
-    description: "Have every student commit to a prediction before any data is collected. Write predictions on the board. The gap between prediction and reality is where learning happens."
-  - title: "Think-pair-share the key question"
-    description: "30 seconds silent thinking, then pair discussion, then whole-class share. This ensures every student engages with the central question."
-  - title: "Claim-evidence-reasoning"
-    description: "Push students beyond description. What is your claim? What evidence supports it? Why? This structure separates 3-4 work from 5-6 work."
-timeline: '0-5 min: Present the phenomenon. Students predict. | 5-10 min: Warmup discussion. | 10-35 min: Main investigation. | 35-45 min: Share findings. | 45-50 min: Exit ticket.'
-warmup: "Put a simpler version of the problem on the board. Give students 2 minutes in pairs: What do you notice? What do you wonder?"
+  - title: "Hide the levels"
+    description: "Hand out the three reports without levels. Pairs rank them and name the strand where each one is weakest, then compare with the annotations."
+  - title: "Ask 'could I repeat it?'"
+    description: "For each report, ask whether another student could repeat the experiment and check the results. Reports that cannot be checked cannot be evaluated either."
+warmup: "Here are two results: 'hot water was fast' and 'at 80°C the sugar dissolved in 19 s, compared with 145 s at 20°C'. Which would you trust more, and why?"
 misconceptions:
-- myth: "Getting the right answer means you understand"
-  why: "Students focus on answers rather than reasoning"
-  truth: "Understanding means being able to explain WHY and predict what happens when conditions change."
-- myth: "Scientific models are exact copies of reality"
-  why: "Models look precise"
-  truth: "Models are simplified representations that help us understand patterns. They always have limitations."
-self_check:
-- level: Getting started
-  items:
-  - I understand what the investigation is asking
-  - I have started collecting data or working through the problem
-- level: Building understanding
-  items:
-  - I can describe the pattern or relationship I found
-  - I used a systematic approach
-- level: Going deeper
-  items:
-  - I can explain WHY the pattern works
-  - I verified my findings with additional cases
-- level: Pushing further
-  items:
-  - I can generalise my findings to new contexts
-  - I can evaluate limitations of my approach
-exit_ticket:
-- "What is the key pattern or formula you discovered today?"
-- "Give one example that shows your finding works and explain why."
-- "Rate your confidence: 1 (not sure) to 5 (totally got it)."
-differentiated:
-  approaching: "Follow the guided procedure. Focus on careful observations and recording data accurately."
-  meeting: "Complete the investigation independently. Explain patterns using evidence and scientific reasoning."
-  exceeding: "Design an extension experiment. Evaluate your method and identify limitations."
-sentence_starters:
-  describing:
-  - "I observed that..."
-  - "The data shows..."
-  explaining:
-  - "This happens because..."
-  - "The evidence suggests..."
-  justifying:
-  - "I can support this because..."
-  - "The limitation is..."
+  - myth: "A line graph means joining the dots"
+    why: "Students learn to draw line graphs by connecting points"
+    truth: "When both variables are continuous, scientists plot the points and draw a smooth line or curve of best fit. Joining dot to dot suggests we know exactly what happens between measurements, which we do not."
+  - myth: "One result per temperature is enough if the pattern is clear"
+    why: "The trend looks obvious"
+    truth: "Without repeats you cannot see how much results vary, spot an anomaly or judge how reliable the pattern is. Repeats and ranges are what make evaluation possible."
 listen_for:
-- level: "3-4"
-  phrase: "Describes observations without connecting to an explanation"
-- level: "5-6"
-  phrase: "Explains the pattern using evidence from the investigation"
-- level: "7-8"
-  phrase: "Evaluates the method and connects findings to broader principles"
-journal_prompts:
-- "What was the most surprising thing you discovered today?"
-- "What strategy did you use, and would you change it next time?"
-- "How does this connect to something you already knew?"
-- "If you had more time, what would you investigate next?"
+  - level: "3-4"
+    phrase: "Hot water dissolves sugar faster"
+  - level: "5-6"
+    phrase: "As temperature increased from 20°C to 80°C, the dissolving time fell from 145 s to 19 s, because particles move faster"
+  - level: "7-8"
+    phrase: "The time falls steeply at first and then levels off, so the relationship is a curve; the range at 20°C was much larger than at 80°C, which suggests stirring had more effect on the slow trials"
+exit_ticket:
+  - "Name one thing Response B does that Response A does not."
+  - "Why did Response C draw a curve of best fit instead of joining the points?"
+  - "What does a large range tell you about a set of repeat results?"
+quick_check:
+  - type: recall
+    q: "List the five strands of MYP science Criterion C."
+    a: "Present collected and transformed data; interpret data and describe results using scientific reasoning; discuss the validity of a hypothesis; discuss the validity of the method; describe improvements or extensions to the method."
+  - type: apply
+    q: "Response C's three times at 20°C were 145 s, 152 s and 138 s. What are the mean and range?"
+    a: "Mean = (145 + 152 + 138) ÷ 3 = 145 s. Range = 152 − 138 = 14 s."
+  - type: extend
+    q: "Why do the investigators stop at 80°C rather than using boiling water?"
+    a: "Water near 100°C is a scald hazard and is hard to keep at a steady temperature while you time the dissolving. 80°C is enough to show the pattern."
+differentiated:
+  approaching: "Compare Responses A and B only. List three things B includes that A does not."
+  meeting: "Annotate Response B with the Criterion C strand each section addresses, and say what is missing for Level 7-8."
+  exceeding: "Rewrite Response B's conclusion and evaluation so that it reaches Level 7-8."
+lastmod: 2026-12-05
 ---
 
 ## The Task
 
-Students investigated the effect of temperature on the rate of dissolving sugar in water. They must present their findings as a lab report.
+Students investigated the effect of temperature on the rate of dissolving sugar in water and wrote up the processing and evaluation sections of a lab report. The task is assessed with **Criterion C: Processing and evaluating**: presenting collected and transformed data (strand i), interpreting data and describing results with scientific reasoning (ii), discussing the validity of the hypothesis (iii) and of the method (iv), and describing improvements or extensions (v).
+
+**Safety note for the practical:** water is heated to no more than 80°C, using a kettle or water bath operated by the teacher. Use heat-resistant beakers and eye protection, and keep hot water away from the edge of the bench.
 
 ---
 
@@ -114,7 +94,7 @@ Students investigated the effect of temperature on the rate of dissolving sugar 
 
 ### Annotation: Why This Is Level 3-4
 
-The report has a structure (method, results, conclusion) but every section is incomplete. The method lacks quantities, equipment, and controlled variables. The results are qualitative. "fast" and "slow" instead of measured times. The conclusion is correct but unsupported by specific data.
+The report has a structure (method, results, conclusion) but every section is incomplete. The results are qualitative ("fast" and "slow" instead of measured times), so there are no data to present or transform (strand i). The conclusion is correct but is not supported by specific values (strand ii), and there is no discussion of the hypothesis, the method or improvements (strands iii to v).
 
 **Teaching move:** Ask "If I wanted to repeat your experiment, could I? What information would I need?"
 
@@ -126,7 +106,7 @@ The report has a structure (method, results, conclusion) but every section is in
 
 > **Aim:** To investigate how temperature affects the time taken for 10g of sugar to dissolve in 200mL of water.
 >
-> **Method:** We heated water to 5 different temperatures (20°C, 40°C, 60°C, 80°C, 100°C). For each temperature, we added 10g of sugar and timed how long it took to dissolve completely. We stirred at the same speed each time.
+> **Method:** We used water at 4 different temperatures (20°C, 40°C, 60°C, 80°C). For each temperature, we added 10 g of sugar and timed how long it took to dissolve completely. We stirred at the same speed each time.
 >
 > **Results:**
 >
@@ -136,15 +116,14 @@ The report has a structure (method, results, conclusion) but every section is in
 > | 40 | 78 |
 > | 60 | 42 |
 > | 80 | 19 |
-> | 100 | 8 |
 >
-> [Graph: line graph showing temperature vs. time]
+> *(The student drew a line graph of time against temperature, joining the four points with straight lines.)*
 >
 > **Conclusion:** As temperature increases, the time to dissolve decreases. This is because higher temperature gives particles more kinetic energy, so they collide more frequently and with more force, breaking apart the sugar crystals faster.
 
 ### Annotation: Why This Is Level 5-6
 
-The report is well-structured with correct terminology. The method includes quantities and controlled variables. Data is presented in a table AND a graph. The conclusion connects to particle theory. Missing: no discussion of reliability (only 1 trial per temperature), no evaluation of the graph type choice, no units on axis labels mentioned.
+The report is well structured. Data are presented in a table with units and in a graph (strand i), and the conclusion describes the trend and links it to particle theory (strand ii). Missing for Level 7–8: only one trial per temperature, so reliability cannot be judged; the graph joins dot to dot instead of showing a line of best fit; the hypothesis is not discussed; and there is no evaluation of the method or suggested improvement (strands iii to v).
 
 ---
 
@@ -152,18 +131,31 @@ The report is well-structured with correct terminology. The method includes quan
 
 ### What the student wrote:
 
-> **Aim:** To determine the relationship between water temperature and the dissolution rate of sucrose.
+> **Aim:** To determine how water temperature affects the time taken for 10 g of sucrose to dissolve in 200 mL of water, stirred at a constant rate.
 >
-> **Method:** [detailed method with 3 trials per temperature, controlled variables listed, equipment specified]
+> **Hypothesis (from our plan):** As temperature increases, dissolving time will decrease, because water particles move faster and collide with the sugar surface more often and with more energy.
 >
-> **Results:** [table with mean times and range for each temperature]
+> **Results:**
 >
-> I chose a scatter plot rather than a line graph because the data points represent discrete measurements, not a continuous function. The curve of best fit suggests an exponential decay relationship rather than a linear one.
+> | Temperature (°C) | Trial 1 (s) | Trial 2 (s) | Trial 3 (s) | Mean (s) | Range (s) |
+> |---|---|---|---|---|---|
+> | 20 | 145 | 152 | 138 | 145 | 14 |
+> | 40 | 80 | 74 | 80 | 78 | 6 |
+> | 60 | 44 | 40 | 42 | 42 | 4 |
+> | 80 | 18 | 19 | 20 | 19 | 2 |
 >
-> **Evaluation:** The range of results at 20°C (145s, 152s, 138s) was larger than at 100°C (8s, 9s, 8s), which suggests that at lower temperatures, factors like inconsistent stirring have a greater effect on the outcome. Future improvements: use a magnetic stirrer for consistent agitation and increase to 5 trials per temperature.
+> I plotted mean time against temperature as a scatter graph with a smooth curve of best fit, rather than joining the points, because temperature is continuous and each point is a mean with some uncertainty. I added range bars to show the spread of each set of trials.
+>
+> **Interpretation:** Dissolving time falls as temperature rises, from a mean of 145 s at 20°C to 19 s at 80°C. The fall is steepest at low temperatures (67 s between 20°C and 40°C) and smaller at high temperatures (23 s between 60°C and 80°C), so the relationship is a curve, not a straight line. At higher temperatures the water particles have more kinetic energy, so they collide with the sugar crystals more often and with more energy, and dissolved sugar moves away from the crystal surface faster.
+>
+> **Hypothesis:** The data support my hypothesis across the whole range I tested. I can't say what happens below 20°C or above 80°C.
+>
+> **Evaluation:** The range at 20°C (14 s) was much larger than at 80°C (2 s). The slow trials give more time for small differences in stirring to add up, so stirring by hand had the biggest effect at low temperatures. Judging "completely dissolved" by eye is also harder when the last crystals dissolve slowly.
+>
+> **Improvements:** Use a magnetic stirrer set to one speed, view the beaker against a black card to judge the end point, and do five trials at 20°C and 40°C, where the spread was largest. An extension would be to test whether stirring speed matters more at low temperatures.
 
 ### Annotation: Why This Is Level 7-8
 
-The student justifies their choice of graph type ("scatter plot rather than line graph because..."). They evaluate the reliability of their own data by comparing ranges across temperatures. They identify a specific source of error and propose a concrete improvement. The communication is precise enough that another scientist could repeat the experiment exactly.
+Every Criterion C strand is addressed at a high level. The data are presented with means, ranges and a justified graph choice (strand i). The interpretation quantifies the trend, notices that it is a curve and explains it with particle theory (ii). The hypothesis is judged with its limits stated (iii). The evaluation uses the student's own ranges to identify where the method was weakest (iv), and the improvements are targeted at that weakness (v).
 
-**The sentence that makes it Level 7:** *"I chose a scatter plot rather than a line graph because the data points represent discrete measurements, not a continuous function."* This shows the student choosing the representation, not just using the one they were told to use.
+**The sentence that makes it Level 7:** *"The slow trials give more time for small differences in stirring to add up, so stirring by hand had the biggest effect at low temperatures."* The student uses their own data to find out where their method is weakest, then targets the improvements at exactly that point.

@@ -1,7 +1,7 @@
 {{- /* Concept galaxy: every key concept as a star sized by how many resources use it,
        arranged on rings around the library. Static SVG; only the rings drift. */ -}}
 {{- $terms := index site.Taxonomies "key-concepts" -}}
-{{- $res := where site.RegularPages "Section" "resources" -}}
+{{- $res := partialCached "resources-live.html" site "live" -}}
 {{- $subjects := slice (dict "n" "Mathematics" "u" "/subjects/mathematics/" "c" "#C0186A") (dict "n" "Biology" "u" "/subjects/biology/" "c" "#2E7A4C") (dict "n" "Chemistry" "u" "/subjects/chemistry/" "c" "#C0186A") (dict "n" "Physics" "u" "/subjects/physics/" "c" "#1F6FB2") (dict "n" "Earth & Space" "u" "/subjects/earth-science/" "c" "#A0550C") (dict "n" "Ecology" "u" "/subjects/ecology/" "c" "#1F6FB2") -}}
 {{- $palette := slice "#1F6FB2" "#1F6FB2" "#C0186A" "#C0186A" "#A0550C" "#2E7A4C" "#C0186A" "#C0186A" -}}
 {{- $cx := 450.0 -}}{{- $cy := 270.0 -}}

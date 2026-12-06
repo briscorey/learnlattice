@@ -1,8 +1,20 @@
 ---
-title: "Good maths page"
+title: "Good Staircase Task: MYP Criterion B (Grade 9)"
+seo_title: "Good Staircase Task: MYP Criterion B (Grade 9) | LearnLattice"
 subjects: ["Mathematics"]
 key-concepts: ["Form", "Logic"]
 year_levels: ["Grade 9", "MYP Year 4", "MYP Year 5"]
+resource_types: ["Investigation", "Criterion B"]
+difficulty: "exceeding"
+tier: "extended"
+duration: "1–2 lessons"
+tags: ["Algebra"]
+reasoning_branch: "Numerical and abstract reasoning"
+teacher_moves:
+  - title: "Launch"
+    description: "Show the 3-step staircase and ask for the 4th."
+differentiated:
+  approaching: "Count the blocks for steps 1 to 6 with cubes and record them in the table."
 description: "How many blocks build a staircase 100 steps high? Students move from counting to a formula."
 hook: "How many blocks build a staircase 100 steps high?"
 ---
@@ -41,3 +53,6 @@ b) Second part (2 marks)
 **Total: 6 marks**
 
 Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table Students explore the pattern carefully and record what they notice in a table
+
+Taste test with care: never taste the solutions in a lab. A quadrat is placed at random coordinates rather than thrown over the shoulder.
+See [the staircase](/resources/live-page/) and the [glossary](/glossary/).

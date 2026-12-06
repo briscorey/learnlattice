@@ -29,9 +29,11 @@
 {{ $mathTopic := index $mathTopicMap .Title }}
 {{ $subjectResources := slice }}
 {{ if $mathTopic }}
-  {{ $subjectResources = where (where .Site.RegularPages "Section" "resources") "Params.math_topic" $mathTopic }}
+  {{ $subjectResources = where (partialCached "resources-live.html" site "live") "Params.math_topic" $mathTopic }}
 {{ else }}
-  {{ $subjectResources = where (where .Site.RegularPages "Section" "resources") "Params.subjects" "intersect" (slice .Title) }}
+  {{/* Subject tag, or a science page tagged only "Science" whose science_topic names this discipline */}}
+  {{ $t := .Title }}
+  {{ range partialCached "resources-live.html" site "live" }}{{ if or (in (.Params.subjects | default slice) $t) (eq (.Params.science_topic | default .Params.Science_topic | default "") $t) }}{{ $subjectResources = $subjectResources | append . }}{{ end }}{{ end }}
 {{ end }}
 
 {{/* For main Mathematics page, show branch links instead of all 70 */}}
@@ -46,7 +48,7 @@
   (dict "title" "Number Sense" "slug" "number-sense" "icon" "abacus" "desc" "Place value, estimation, systems")
 }}
 {{/* Counts exclude hidden shells: they also carry build.list never, this is belt and braces */}}
-{{ $allMath := where (where (where .Site.RegularPages "Section" "resources") "Params.subjects" "intersect" (slice "Mathematics")) "Params.shell" "!=" true }}
+{{ $allMath := where (where (partialCached "resources-live.html" site "live") "Params.subjects" "intersect" (slice "Mathematics")) "Params.shell" "!=" true }}
 <div class="subj-hero" data-color="{{ $color }}">
   <div class="subj-hero-inner">
     <div class="subj-hero-left">
@@ -85,7 +87,7 @@
   (dict "title" "Earth Science" "slug" "earth-science" "icon" "globe" "desc" "Rocks, tectonics, earthquakes, volcanoes")
   (dict "title" "Space Science" "slug" "space-science" "icon" "planet" "desc" "Orbits, stars, planets, exploration")
 }}
-{{ $allScience := where (where .Site.RegularPages "Section" "resources") "Params.subjects" "intersect" (slice "Biology" "Chemistry" "Physics" "Ecology" "Earth Science" "Space Science" "Science") }}
+{{ $allScience := where (partialCached "resources-live.html" site "live") "Params.subjects" "intersect" (slice "Biology" "Chemistry" "Physics" "Ecology" "Earth Science" "Space Science" "Science") }}
 <div class="subj-hero" data-color="{{ $color }}">
   <div class="subj-hero-inner">
     <div class="subj-hero-left">
@@ -102,7 +104,8 @@
 <section class="subj-grid-section">
   <div class="subj-grid">
     {{ range $scienceBranches }}
-    {{ $branchResources := where (where $.Site.RegularPages "Section" "resources") "Params.subjects" "intersect" (slice .title) }}
+    {{ $bt := .title }}{{ $branchResources := slice }}
+    {{ range partialCached "resources-live.html" site "live" }}{{ if or (in (.Params.subjects | default slice) $bt) (eq (.Params.science_topic | default .Params.Science_topic | default "") $bt) }}{{ $branchResources = $branchResources | append . }}{{ end }}{{ end }}
     <a class="subj-card subj-card--branch" href="/subjects/{{ .slug }}/">
       <div class="subj-card-top">
         <span class="subj-card-branch-icon">{{ partial "icon.html" .icon }}</span>
@@ -184,7 +187,7 @@
   <a href="/students/help/#{{ $matchedSlug }}" class="sib-link">
     <span class="sib-icon"></span>
     <div class="sib-text">
-      <strong>Before you start</strong>. Make sure you understand <em>{{ $matchedTitle }}</em>
+      <strong>Before you start:</strong> make sure you understand <em>{{ $matchedTitle }}</em>
     </div>
     <span class="sib-arrow">Try the interactive →</span>
   </a>
@@ -193,7 +196,7 @@
 
 <section class="subj-grid-section">
   <div class="subj-grid" id="subjGrid">
-    {{ range $subjectResources.ByDate.Reverse }}
+    {{ range sort $subjectResources "Date" "desc" }}
     {{ $rType := "" }}{{ with .Params.resource_types }}{{ $rType = index . 0 }}{{ end }}
     {{ $grades := "" }}{{ range .Params.year_levels }}{{ $grades = printf "%s %s" $grades (. | urlize) }}{{ end }}
     <a class="subj-card" href="{{ .RelPermalink }}" data-grades="{{ $grades }}" data-type="{{ $rType | urlize }}">
@@ -277,7 +280,7 @@ function filterGrade(grade, btn) {
 
 {{ else }}
 {{/* Individual grade page */}}
-{{ $pages := where (where .Site.RegularPages "Section" "resources") "Params.year_levels" "intersect" (slice .Title) }}
+{{ $pages := where (partialCached "resources-live.html" site "live") "Params.year_levels" "intersect" (slice .Title) }}
 <div class="subj-hero" data-color="teal">
   <div class="subj-hero-inner">
     <div class="subj-hero-left">
@@ -307,7 +310,7 @@ function filterGrade(grade, btn) {
   <h1>{{ .Title }}</h1>
   {{ with .Description }}<p>{{ . }}</p>{{ end }}
 </div>
-{{ $pages := .Pages.ByDate.Reverse }}
+{{ $pages := where .Pages.ByDate.Reverse "RelPermalink" "not in" (site.Params.retired_urls | default slice) }}
 {{ if $pages }}
 <section class="section">
   <div class="resources-grid">
@@ -317,6 +320,20 @@ function filterGrade(grade, btn) {
       {{ end }}
     {{ end }}
   </div>
+  {{/* Blog posts, labs and other pages that share this term */}}
+  {{ $other := where $pages "Section" "!=" "resources" }}
+  {{ with $other }}
+  <h2 class="section-title" style="margin:40px 0 16px">Articles and other pages</h2>
+  <div class="taxonomy-grid">
+    {{ range . }}
+    <a class="taxonomy-card" href="{{ .RelPermalink }}">
+      <div class="taxonomy-card-count">{{ cond (eq .Section "blog") "Blog" (humanize .Section) }}</div>
+      <h2 style="font-size:22px">{{ .Title }}</h2>
+      <p>{{ .Description | default .Summary | plainify | truncate 140 }}</p>
+    </a>
+    {{ end }}
+  </div>
+  {{ end }}
 </section>
 {{ end }}
 {{ end }}

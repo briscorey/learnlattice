@@ -18,10 +18,14 @@ tags:
 - Particles
 - Forces
 - Fluids
+- Criterion A
 - Criterion B
+- Criterion C
 - Criterion D
-key_concept: Relationships
-global_context: Scientific and Technical Innovation
+key-concepts:
+- Relationships
+global-contexts:
+- Scientific and Technical Innovation
 statement_of_inquiry: The relationship between depth and pressure follows a predictable pattern that explains phenomena from ear pain to engineering design.
 formula: P = ρgh (pressure = density × gravitational field strength × height)
 download_url: ''
@@ -32,11 +36,11 @@ teacher_moves:
 - title: Three images, one word
   description: Show the swimmer, the chip bag, and the submersible. What do these have in common? Do not accept pressure immediately. Make them explain the connection.
 - title: The Mariana Trench calculation
-  description: After the demonstration, the P = rho g h calculation for the Mariana Trench makes the concept concrete. 1100 atmospheres. Students need a number to grasp the extremity.
+  description: After the demonstration, the P = rho g h calculation for the Mariana Trench makes the concept concrete, giving about 1,100 times atmospheric pressure. Students need a number to grasp the extremity.
 difficulty: exceeding
 duration: 2–3 lessons
-hook: What makes why do your ears pop? worth investigating?
-warmup: 'Show students a simple example related to why do your ears pop?. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
+hook: Dive underwater and your ears hurt. Fly in a plane and they pop. What do the two have in common?
+warmup: 'Push a drawing pin into a cork with your thumb, point first. Now try it head first. Same force, different result. In pairs, explain why (2 minutes).'
 timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
   approaches and findings.'
 self_check:
@@ -66,35 +70,35 @@ sentence_starters:
   - If we changed the variable...
   - The limitation of this approach is...
 misconceptions:
-- myth: Heavier objects fall faster
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: In a vacuum, all objects fall at the same rate. Air resistance affects lighter objects more.
-- myth: Forces only exist when things move
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Forces act on stationary objects too. Balanced forces keep things still.
-- myth: Energy is used up
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Energy is transferred and transformed, never created or destroyed.
+- myth: Pressure in water only pushes downward
+  why: We think of the weight of water pressing down from above
+  truth: At any depth, fluid pressure acts equally in all directions. The side holes in the bottle squirt sideways.
+- myth: The shape or width of the container changes the pressure at the bottom
+  why: A wide tank holds more water, so it seems it must press harder
+  truth: Pressure depends only on the depth and the density of the fluid (P = ρgh). A narrow tube and a wide tank filled to the same depth have the same pressure at the bottom.
+- myth: Air has no pressure because it has no weight
+  why: We do not feel the air pressing on us
+  truth: Air pressure at sea level is about 101 kPa. We do not feel it because the fluids in our bodies push back equally; we notice it only when it changes, as when our ears pop.
 listen_for:
 - level: 3-4
-  phrase: Describes observations about why do your ears pop? without explanation
+  phrase: The water from the bottom hole goes furthest
 - level: 5-6
-  phrase: Explains patterns using evidence from the investigation
+  phrase: There is more water above the bottom hole, so the pressure there is greater and it pushes the water out faster
 - level: 7-8
-  phrase: Evaluates the method, identifies limitations, and connects to broader concepts
+  phrase: Pressure rises in proportion to depth, but the stream distance also depends on how high each hole is above the table, so distance is not a direct measure of pressure
 quick_check:
-- q: What is the key question this investigation explores?
-  a: Students should reference the central question of Why Do Your Ears Pop?
+- q: Write the equation for pressure in a fluid and name each quantity.
+  a: P = ρgh, where ρ is the density of the fluid, g the gravitational field strength and h the depth.
   type: recall
-- q: What evidence supports your conclusion?
-  a: Students should cite specific data or observations from their investigation
+- q: Calculate the water pressure on a diver at 10 m in seawater (density 1025 kg/m³, g = 9.8 N/kg).
+  a: P = 1025 × 9.8 × 10 = 100,450 Pa, about 100 kPa (on top of the atmosphere's 101 kPa).
   type: apply
-- q: How would your results change if you modified one variable?
-  a: Students should predict and justify based on their understanding
+- q: Why do your ears pop on a plane but not in a lift in a short building?
+  a: A plane climbs thousands of metres, so the air pressure outside the eardrum falls noticeably; a few storeys make only a tiny pressure change.
   type: extend
 exit_ticket:
-- What is one thing you learned today that surprised you?
-- What question do you still have about this topic?
+- Explain, using the word pressure, why the bottom hole squirts water furthest.
+- Calculate the pressure from the water at 5 m depth in fresh water (density 1000 kg/m³, g = 9.8 N/kg).
 - Rate your confidence from 1-5 on the key concept.
 journal_prompts:
 - Explain why do your ears pop? to someone who hasn't studied it. What would you say?
@@ -102,10 +106,10 @@ journal_prompts:
 - How does this topic connect to something you already knew?
 - If you could investigate one more question about this topic, what would it be?
 differentiated:
-  approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
-  meeting: Complete the investigation independently. Explain the patterns you find using evidence.
-  exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "Why Do Your Ears Pop? | MYP Physics Crit B & Crit D"
+  approaching: "Use the bottle demonstration and a labelled diagram of the three holes. Rank the streams from furthest to shortest and complete the sentence frame: the deeper the hole, the ___ the pressure, because ___."
+  meeting: "Measure the stream distance for all five holes, plot it against depth, and use the particle model to explain the pattern. Calculate the pressure on a diver at 10 m with P = ρgh."
+  exceeding: "Calculate the pressure at the bottom of the Mariana Trench, explain why P = ρgh makes pressure rise linearly with depth, and evaluate whether stream distance is a fair measure of pressure when the holes sit at different heights above the table."
+seo_title: "Why Do Your Ears Pop? | Pressure and Depth | MYP Physics"
 seo_description: "Dive underwater and your ears hurt. Fly in a plane and they pop. Climb a mountain and a sealed bag of chips inflates."
 ---
 
@@ -115,8 +119,8 @@ seo_description: "Dive underwater and your ears hurt. Fly in a plane and they po
 
 Show three images side by side:
 1. A swimmer holding their nose underwater
-2. A sealed bag of chips on an aeroplane — inflated like a balloon
-3. A deep-sea submersible with walls 15 cm thick
+2. A sealed bag of chips on an aeroplane, inflated like a balloon
+3. A deep-sea submersible with a thick-walled metal crew sphere
 
 Ask: **"What do these three situations have in common?"**
 
@@ -134,32 +138,37 @@ The relationship is linear: \\(P = \rho g h\\), where \\(\rho\\) is the density 
 
 **Demonstration:** Take a plastic bottle with three holes at different heights. Fill with water. The bottom hole shoots water furthest. **"Why?"** More water above = more pressure = more force pushing the water out.
 
-**Key insight:** Pressure acts in ALL directions at any given depth — not just downward. This is why your ears hurt equally whether you tilt your head sideways or stay upright underwater.
+**Key insight:** Pressure acts in ALL directions at any given depth, not just downward. This is why your ears hurt equally whether you tilt your head sideways or stay upright underwater.
 
 ---
 
 ## Tiered Tasks
 
-### Part A: Criterion D (Levels 1-4)
+### Part A: Criterion A, Knowing and understanding (Levels 1-4)
 
 1. Explain why the bottom hole in the bottle demonstration shoots water the furthest.
-2. A diver is at 10 metres depth in seawater (density = 1025 kg/m³). Calculate the water pressure using \\(P = \rho g h\\).
+2. A diver is at 10 metres depth in seawater (density = 1025 kg/m³). Calculate the water pressure using \\(P = \rho g h\\). *(Answer: 1025 × 9.8 × 10 = 100,450 Pa, about 100 kPa.)*
 3. Why do deep-sea submarines need thicker walls than submarines designed for shallow water?
 
-### Part B: Criterion B (Levels 3-6)
+### Part B: Criteria B and C, Inquiring and designing, Processing and evaluating (Levels 3-6)
 
 Using the bottle with holes at 5 different heights:
-1. Measure how far the water stream travels horizontally from each hole
-2. Record the height of water above each hole
-3. Describe the pattern between water height and stream distance
-4. State a general rule
+1. Write a prediction, with a reason, for which hole will squirt furthest
+2. Keep the bottle topped up so the water level stays the same, and measure how far the water stream travels horizontally from each hole
+3. Record the depth of water above each hole
+4. Describe and explain the pattern between depth and stream distance
+5. Evaluate: the holes are at different heights above the table. How does this affect whether stream distance is a fair measure of pressure?
 
-### Part C: Criterion B (Levels 5-8)
+Work on a tray or outside, and mop up spills straight away: wet floors are slippery.
+
+### Part C: Criteria A and D, applying the science to deep-sea engineering (Levels 5-8)
 
 The Mariana Trench is approximately 11,000 metres deep. Seawater density is 1025 kg/m³.
 1. Calculate the pressure at the bottom of the Mariana Trench
 2. Atmospheric pressure at sea level is approximately 101,325 Pa. How many times greater is the pressure at the bottom of the trench compared to atmospheric pressure?
-3. Explain why the relationship \\(P = \rho g h\\) means that pressure increases linearly with depth, and justify why this makes engineering deep-sea vehicles exponentially more difficult (hint: think about what "linear pressure" means for wall thickness and material strength)
+3. Explain why the relationship \\(P = \rho g h\\) means that pressure increases linearly with depth. Then calculate the force on each square centimetre (0.0001 m²) of a submersible's hull at the bottom of the trench, and explain why vehicles for the deepest ocean need much stronger hulls and materials than vehicles for shallow water.
+
+> **Teacher answers:** (1) P = 1025 × 9.8 × 11,000 ≈ 1.1 × 10⁸ Pa (110,495,000 Pa). (2) 110,495,000 ÷ 101,325 ≈ 1,091 times atmospheric pressure (about 1,100). (3) Doubling the depth doubles the pressure. Force on 1 cm² = 1.1 × 10⁸ × 0.0001 ≈ 11,000 N, roughly the weight of a small car on every square centimetre.
 
 ---
 
@@ -173,4 +182,4 @@ The Mariana Trench is approximately 11,000 metres deep. Seawater density is 1025
 
 ## Teaching Notes
 
-The three-hole bottle is the essential demonstration. Prepare it before class — use a nail to make clean holes. Have a tray underneath. The visual is immediate and requires no English to interpret. For EAL students, draw the bottle on the board and label the heights. The pattern is visible before any calculation.
+The three-hole bottle is the essential demonstration. Prepare it before class: use a nail to make clean holes. Have a tray underneath. The visual is immediate and requires no English to interpret. For EAL students, draw the bottle on the board and label the heights. The pattern is visible before any calculation.

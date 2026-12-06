@@ -11,6 +11,7 @@ year_levels:
 - MYP Year 2
 - MYP Year 3
 difficulty: "exceeding"
+duration: "3 lessons"
 resource_types:
 - Investigation Pack
 tags:
@@ -18,84 +19,76 @@ tags:
 - Cells
 - Homeostasis
 - Criterion B
+- Criterion C
 formula: cell -> tissue -> organ
 download_url: ''
 download_label: Investigation Pack PDF
-key_concept: Systems
-global_context: Identities and Relationships
+key-concepts:
+  - "Systems"
+related_concepts:
+  - "Form"
+  - "Function"
+  - "Balance"
+global-contexts:
+  - "Identities and Relationships"
 statement_of_inquiry: Living systems maintain balance through interconnected processes that sustain life.
-hook: You've never seen a cell with your own eyes. Today you will.
-warmup: 'Show students a simple example related to cell systems and microscopy inquiry. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
-timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
-  approaches and findings.'
+hook: "You've never seen a cell with your own eyes. Today you will."
+warmup: "Hold up a slice of onion and a potato. Ask: both are made of cells, so why does one peel in thin see-through layers and the other not? What would you need to see to find out?"
+timeline: '0-10 min: Warmup and microscope safety check. | 10-35 min: Part A, prepare and observe onion epidermis; compare with prepared slides. | 35-50 min: Annotate drawings and compare plant and animal cells. | Lessons 2 and 3: Part B case cards, then Part C osmosis investigation.'
 self_check:
 - level: Getting started
   items:
-  - I can describe what we investigated
+  - I can focus a microscope on low power and then on high power
 - level: Making progress
   items:
-  - I can explain the key patterns or relationships
+  - I can label the nucleus, cell membrane, cytoplasm and cell wall on my drawing
 - level: Going deeper
   items:
-  - I can use evidence to justify my conclusions
+  - I can explain how the shape of a specialised cell helps it do its job
 - level: Extending
   items:
-  - I can connect this to other topics or real-world situations
-sentence_starters:
-  approaching:
-  - I noticed that...
-  - The pattern I see is...
-  - My prediction was...
-  meeting:
-  - The evidence shows that...
-  - I can explain this because...
-  - Comparing the results...
-  exceeding:
-  - This connects to... because...
-  - If we changed the variable...
-  - The limitation of this approach is...
+  - I can explain how osmosis helps a plant cell stay firm, and link it to homeostasis
 misconceptions:
-- myth: Correlation means causation
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Just because two things happen together doesn't mean one causes the other.
-- myth: More data always means better results
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Data quality matters more than quantity. Controlled variables are essential.
-- myth: Living things always behave predictably
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Biological systems have natural variation. Repeat trials help account for this.
+- myth: "Plant cells do not have mitochondria because they have chloroplasts"
+  why: "Students think chloroplasts replace mitochondria"
+  truth: "Plant cells have both. Chloroplasts make glucose by photosynthesis; mitochondria release energy from glucose by respiration, day and night."
+- myth: "All plant cells have chloroplasts"
+  why: "Leaf cells are the plant cells drawn most often"
+  truth: "Onion epidermis and root hair cells have no chloroplasts because they get no light. Cells only have the structures their job needs."
+- myth: "Water moves into a cell to fill it up because the cell needs water"
+  why: "Students describe osmosis as a choice"
+  truth: "Water moves by osmosis from a dilute solution to a more concentrated one across a partially permeable membrane. It is a result of random particle movement, not the cell's need."
 listen_for:
 - level: 3-4
-  phrase: Describes observations about cell systems and microscopy inquiry without explanation
+  phrase: "The onion cells look like bricks and have a dot in them"
 - level: 5-6
-  phrase: Explains patterns using evidence from the investigation
+  phrase: "The onion cells have a cell wall and a nucleus but no chloroplasts, because the onion bulb grows underground"
 - level: 7-8
-  phrase: Evaluates the method, identifies limitations, and connects to broader concepts
+  phrase: "A root hair cell's long extension gives a large surface area for water to enter by osmosis, which helps the whole plant keep its cells turgid"
 quick_check:
-- q: What is the key question this investigation explores?
-  a: Students should reference the central question of Cell Systems and Microscopy Inquiry
+- q: Why do we start focusing a microscope with the lowest-power objective?
+  a: It has the widest field of view and the most space between lens and slide, so the specimen is easy to find and the lens will not crack the slide.
   type: recall
-- q: What evidence supports your conclusion?
-  a: Students should cite specific data or observations from their investigation
+- q: A root hair cell has a long, thin extension. How does this shape help it?
+  a: It gives a large surface area for absorbing water by osmosis and mineral ions from the soil.
   type: apply
-- q: How would your results change if you modified one variable?
-  a: Students should predict and justify based on their understanding
+- q: A potato cylinder gains mass in pure water. Explain why using the idea of a partially permeable membrane.
+  a: The water outside is more dilute than the cell sap, so there is a net movement of water into the cells by osmosis across their membranes, and the cylinder gains mass.
   type: extend
 exit_ticket:
-- What is one thing you learned today that surprised you?
-- What question do you still have about this topic?
-- Rate your confidence from 1-5 on the key concept.
+- Name one structure you saw in onion cells and one you did not, and explain why.
+- How does the shape of a red blood cell help it carry oxygen?
+- Predict what happens to a potato cylinder left in very salty water.
 journal_prompts:
-- Explain cell systems and microscopy inquiry to someone who hasn't studied it. What would you say?
-- What was the hardest part of today's investigation? How did you work through it?
-- How does this topic connect to something you already knew?
-- If you could investigate one more question about this topic, what would it be?
+- Which cell surprised you most under the microscope, and why?
+- How is a cell like a system? Name its parts and what each one does for the whole.
 differentiated:
-  approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
-  meeting: Complete the investigation independently. Explain the patterns you find using evidence.
-  exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
+  approaching: Use the labelled photo card to help you find and draw the structures. Focus on the nucleus, membrane, wall and cytoplasm.
+  meeting: Draw and label plant and animal cells at the correct magnification, and explain two differences.
+  exceeding: Design a fair test for Part C, including how you will make your results reliable, and explain how osmosis links to homeostasis.
 seo_title: "Cell Systems and Microscopy Inquiry | LearnLattice"
 seo_description: "A guided biology investigation that links organelles, specialised cells, transport, and homeostasis through microscope work and modelling tasks."
+lastmod: 2026-12-05
 ---
 
 
@@ -123,7 +116,7 @@ This inquiry sequence helps students explain how cells function as coordinated s
 
 ### Part A: Looking closely
 
-Students practise microscope setup and observe onion skin, cheek cells, and prepared slides of specialised cells. They annotate observations and compare what can and cannot be seen directly.
+Students practise microscope setup and prepare an onion epidermis slide stained with iodine, then observe prepared slides of animal cells (such as human cheek cells) and specialised cells. They annotate observations and compare what can and cannot be seen directly at each magnification. The [Cells Under the Microscope virtual lab](/labs/microscope/) is a good rehearsal before the real thing.
 
 ### Part B: Cells with jobs
 
@@ -131,10 +124,18 @@ Using case cards, students analyse red blood cells, root hair cells, nerve cells
 
 ### Part C: Transport and balance
 
-Students test osmosis using potato cylinders or gummy-bear models, then use particle diagrams to explain movement across membranes. The final task asks them to connect membrane transport to survival in changing environments.
+Students test osmosis using potato cylinders in sugar solutions (see the [Osmosis in Potato Cells investigation](/resources/grade-8-cells-and-life-processes-companion-investigation-pack/) for a full method and sample data), then use particle diagrams to explain movement across membranes. The final task asks them to connect membrane transport to survival in changing environments.
 
 ## Assessment Opportunities
 
 This pack is built around **MYP Criterion B** with extension prompts for **Criterion C**. Students design a fair test for one transport question, collect observations, and communicate conclusions with labelled diagrams and evidence-based explanations.
+
+## Safety
+
+- Microscopes: carry with two hands (one under the base). Never use direct sunlight as a light source with a mirror microscope, as it can damage the eyes.
+- Iodine solution stains skin and clothes and is an irritant: wear eye protection and wash off splashes.
+- Coverslips and slides break easily: lower coverslips with a mounted needle, and report breakages rather than picking up glass.
+- Use prepared slides for human cells. If your school allows students to make cheek cell slides, follow your local guidance: each student uses only their own cotton bud, and used buds and slides go straight into disinfectant.
+- Cork borers and knives for Part C: cut onto a tile, away from your hand.
 
 > **Teaching Tip:** Delay the vocabulary quiz until after students have compared real and modelled cells. The concept load is lower when names are attached to structures students already noticed.

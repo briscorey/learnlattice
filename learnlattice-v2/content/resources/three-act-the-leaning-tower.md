@@ -1,5 +1,5 @@
 ---
-title: "3-Act: Will the Tower of Cups Fall?"
+title: "The Cup Tower 3-Act Task: MYP Criteria B and D (Grades 6–8)"
 date: 2025-11-17
 description: "Students stack cups into a pyramid and predict the maximum height before collapse. A 3-Act Task connecting linear relationships, measurement, and structural reasoning, with a live classroom build."
 subjects:
@@ -14,7 +14,7 @@ year_levels:
   - "MYP Year 2"
   - "MYP Year 3"
 resource_types:
-  - "Investigation Pack"
+  - "Three-Act Task"
 tags:
   - "Criterion B"
   - "Criterion D"
@@ -22,6 +22,8 @@ tags:
   - "Linear Relationships"
   - "Measurement"
   - "Cross-Disciplinary"
+  - "Algebra"
+reasoning_branch: "Thinking with models"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -31,7 +33,7 @@ difficulty: "approaching"
 duration: "1 lesson"
 hook: "Stack cups into a pyramid. How many layers can you build before it collapses?"
 warmup: "Stack 3 cups. Measure the height. Now stack 6 cups the same way. Is the height exactly doubled?"
-seo_title: "3-Act Task: Cup Tower | MYP Maths Linear Relationships"
+seo_title: "The Cup Tower 3-Act Task: MYP Criteria B and D (Grades 6–8)"
 seo_description: "Free 3-Act maths task for MYP. Students build a cup pyramid, model height with a linear equation, and predict when it collapses. Criterion B & D."
 teacher_moves:
   - title: "Start with the table, not the formula"

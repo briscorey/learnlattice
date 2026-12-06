@@ -11,32 +11,38 @@ year_levels:
   - "MYP Year 2"
   - "MYP Year 3"
 difficulty: "approaching"
+duration: "2 lessons"
 resource_types:
   - "Investigation Pack"
 tags:
   - "Chemistry"
   - "Acids and Bases"
   - "Chemical Reactions"
+  - "Criterion B"
   - "Criterion C"
 formula: "acid + base -> salt + water"
 download_url: ""
 download_label: "Investigation Pack PDF"
 key-concepts:
   - "Change"
+related_concepts:
+  - "Evidence"
+  - "Interaction"
+  - "Consequences"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Understanding how matter changes at the particle level explains the transformations we observe."
 seo_title: "Acids, Bases, and Neutralisation Investigation"
 seo_description: "A chemistry investigation into pH, indicators, neutralisation, and real-world applications of acid-base reactions. Free MYP Chemistry resource."
 teacher_moves:
-  - title: "Let them measure before you explain"
-    description: "Students should collect data first. The formula or concept should emerge from their measurements, not precede them. Resist the urge to front-load the theory."
+  - title: "Let them test before you explain"
+    description: "Students test the household substances before you introduce the pH scale. The scale then organises colours they have already seen, rather than being a list to memorise."
   - title: "Think-pair-share the key question"
     description: "30 seconds silent thinking, then pair discussion, then whole-class share. This ensures every student engages with the central question, not just the confident ones."
   - title: "Claim-evidence-reasoning"
     description: "Push students beyond description. Ask: What is your claim? What evidence supports it? Why does that evidence support your claim? This structure separates 3-4 work from 5-6 work."
-timeline: '0-5 min: Present the phenomenon or question. Students predict. | 5-10 min: Warmup discussion in pairs. | 10-35 min: Main investigation — students collect data or work through the task. | 35-45 min: Class discussion — share findings, address misconceptions. | 45-50 min: Exit ticket.'
-warmup: "Show students a simple example related to the topic. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion."
+timeline: '0-5 min: Red cabbage colour-change demo, students predict. | 5-25 min: Part A, test eight substances with three indicators. | 25-40 min: Part B, neutralise dilute acid drop by drop. | 40-50 min: Share results and exit ticket. | Lesson 2: Part C real-world recommendation.'
+warmup: "Pour red cabbage juice into three clear cups containing vinegar, water and a little baking soda solution. Ask: what do you notice? What do you think the colours are telling us about the three liquids?"
 misconceptions:
 - myth: "All acids are dangerous and burn through things"
   why: "Students usually meet acids first as hazard symbols and in films"
@@ -50,40 +56,22 @@ misconceptions:
 self_check:
 - level: Getting started
   items:
-  - I understand what the investigation is asking
-  - I have started collecting data or working through the problem
+  - I tested every substance with at least one indicator and recorded the colour
 - level: Building understanding
   items:
-  - I can describe the pattern or relationship I found
-  - I used a systematic approach to organise my work
+  - I can sort the substances into acidic, neutral and alkaline using my results
+  - I can explain why universal indicator gives more information than litmus
 - level: Going deeper
   items:
-  - I can explain WHY the pattern works, not just describe it
-  - I verified my findings with additional cases or evidence
-- level: Pushing further
-  items:
-  - I can generalise my findings or connect them to other contexts
-  - I can evaluate limitations of my approach
-sentence_starters:
-  describing:
-  - "I observed that..."
-  - "The data shows..."
-  - "When we compared ___ and ___..."
-  explaining:
-  - "This happens because..."
-  - "The relationship between ___ and ___ is..."
-  - "The evidence suggests that..."
-  justifying:
-  - "I can support this claim because..."
-  - "This conclusion is valid because..."
-  - "The limitation of this finding is..."
+  - I can write the word equation for neutralising an acid with an alkali
+  - I can explain why adding the alkali drop by drop matters near neutral
 listen_for:
 - level: "3-4"
-  phrase: "Describes observations without connecting them to an explanation"
+  phrase: "Vinegar went red so it is an acid"
 - level: "5-6"
-  phrase: "Explains the pattern or relationship using evidence from the investigation"
+  phrase: "Vinegar is about pH 3 and soap is about pH 10; litmus only told us acid or alkali, but universal indicator showed how strong"
 - level: "7-8"
-  phrase: "Evaluates the method, identifies limitations, and connects findings to broader scientific principles"
+  phrase: "Our endpoint was hard to judge because the colour changes quickly near pH 7, so we added the last drops one at a time and repeated to check"
 exit_ticket:
 - "Name the two products when an acid neutralises an alkali."
 - "Universal indicator turns purple in a solution. What does that tell you about its pH?"
@@ -99,46 +87,67 @@ quick_check:
   q: "Why do farmers spread lime on acidic soil?"
   a: "Lime (calcium carbonate or calcium hydroxide) is a base. It neutralises acid in the soil and raises the pH towards neutral, which suits most crops."
 differentiated:
-  approaching: "Follow the guided procedure step by step. Focus on making careful observations and recording data accurately."
-  meeting: "Complete the investigation independently. Explain the patterns you find using evidence and scientific reasoning."
-  exceeding: "Design an extension experiment to test a related question. Evaluate your method and identify limitations."
-journal_prompts:
-- "What was the most surprising thing you discovered today?"
-- "What strategy did you use, and would you change it next time?"
-- "How does this investigation connect to something you already knew?"
-- "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "Acids, Bases, and Neutralisation Investigation" — a chemistry investigation designed for MYP Year 2 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
-lastmod: 2026-12-04
+  approaching: "Use the colour chart and the results table. Test the substances with universal indicator only and sort them into acid, neutral and alkali."
+  meeting: "Use all three indicators, explain which is most useful and why, and complete the neutralisation with a word equation."
+  exceeding: "Count the drops needed to neutralise 10 mL of acid, repeat three times, and evaluate how precise your endpoint was."
+parent_summary: 'Your child is testing household substances with indicators to find out which are acids and which are alkalis, and then neutralising an acid. Ask them: what colour does universal indicator turn in vinegar, and why do farmers put lime on fields?'
+lastmod: 2026-12-05
 ---
 
 ## Overview
 
-This resource introduces acids and bases through observable changes, indicator use, and neutralisation reactions. Students investigate pH patterns first, then connect those observations to practical decisions in household, environmental, and industrial contexts.
+This investigation introduces acids and alkalis through colour changes students can see. They test household substances with three indicators, neutralise a dilute acid drop by drop, and then use what they found to make a practical recommendation. It pairs with the [neutralisation virtual lab](/labs/neutralisation/).
 
 ## Inquiry Focus
 
-**Factual:** What do indicators show? What happens during neutralisation?
+**Factual:** What does an indicator show? What is made when an acid reacts with an alkali?
 
-**Conceptual:** Why is pH a useful model for comparing substances? How can a reaction be both practical and potentially hazardous?
+**Conceptual:** Why is the pH scale a more useful model than "acid or not acid"? How can the same reaction be useful in one setting and hazardous in another?
 
-**Debatable:** Is numerical precision more important than visible evidence when students first learn about acids and bases?
+**Debatable:** Should products such as cleaning sprays and antacids carry their pH on the label?
 
 ## Investigation Parts
 
 ### Part A: Indicator comparison
 
-Students test common substances with universal indicator, litmus, and one natural indicator. They compare the strengths and limits of each method.
+Students test eight substances with universal indicator, litmus paper and red cabbage indicator, and record the colour each time.
+
+| Substance | Expected universal indicator colour | Approximate pH |
+|---|---|---|
+| Lemon juice | red | 2 |
+| Vinegar | red/orange | 3 |
+| Fizzy water | orange/yellow | 4–5 |
+| Tap water | green | 7 |
+| Salt solution | green | 7 |
+| Baking soda solution | blue-green | 8–9 |
+| Soap solution | blue | 9–10 |
+| Dilute sodium hydroxide (0.1 mol/dm³, teacher-prepared) | purple | 13 |
+
+Litmus only shows acid (red) or alkali (blue). Universal indicator shows how acidic or alkaline a solution is. Red cabbage also changes through several colours, which makes it a good natural indicator. (Tap water can read 6.5–8 depending on where you live.)
 
 ### Part B: Neutralisation challenge
 
-Students combine acidic and basic solutions in controlled amounts to reach neutral conditions. They interpret colour changes and explain the reaction using simple symbolic language.
+Students add dilute sodium hydroxide drop by drop to 10 mL of dilute hydrochloric acid containing universal indicator, swirling after each drop, until the solution turns green.
+
+Word equation: hydrochloric acid + sodium hydroxide → sodium chloride + water
+
+Students record the number of drops needed, repeat the test, and explain the colour changes in terms of the acid being used up.
 
 ### Part C: Real-world application
 
-Students evaluate one acid-base scenario such as treating a wasp sting, managing soil pH, or neutralising a chemical spill. They decide which evidence matters most for a practical recommendation.
+Students choose one scenario: treating indigestion with an antacid tablet, managing acidic soil with lime, or dealing with a small acid spill in the lab. They decide which evidence matters most and write a short recommendation that uses their results.
 
 ## Assessment
 
-This investigation targets **MYP Criterion C** through labelled observations, explanation of evidence, and a short written recommendation tied to a real-world scenario.
+**Criterion B (Inquiring and designing):** before Part B, students write a prediction for how the colour will change as the alkali is added, and plan how they will make their endpoint fair (same volume of acid, same drop size, swirling after each drop).
 
-> **Teaching Tip:** Let students compare conflicting indicator results before resolving them. The tension helps them understand that measurement tools have limits.
+**Criterion C (Processing and evaluating):** students present their Part A results in a table, interpret the pattern on the pH scale, and evaluate how reliably they could judge the endpoint in Part B.
+
+## Safety
+
+- Wear eye protection throughout. Use only dilute acid and alkali (no stronger than 0.5 mol/dm³ hydrochloric acid and 0.1 mol/dm³ sodium hydroxide). Sodium hydroxide is more harmful to eyes than an acid of the same concentration.
+- The teacher or technician prepares and dispenses the sodium hydroxide. Students do not handle solid sodium hydroxide or concentrated acids.
+- Wash any splash off skin with plenty of water and tell the teacher. Wipe up spills straight away.
+- Do not taste anything, including the household substances, once they are in lab glassware.
+
+> **Teaching Tip:** Let students compare conflicting indicator results before resolving them (for example, litmus says "alkali" for both baking soda and sodium hydroxide). The tension helps them see why a scale is more useful than a yes/no test.

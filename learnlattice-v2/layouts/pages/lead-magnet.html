@@ -1,6 +1,6 @@
 {{ define "main" }}
 
-{{ $exemplars := where (where .Site.RegularPages "Section" "resources") "Params.tags" "intersect" (slice "Annotated Student Work") }}
+{{ $exemplars := where (partialCached "resources-live.html" site "live") "Params.tags" "intersect" (slice "Annotated Student Work") }}
 
 <section class="lm-hero">
   <div class="lm-hero-inner">

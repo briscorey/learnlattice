@@ -1,4 +1,4 @@
-{{- $pages := where .Site.RegularPages "Section" "resources" -}}
+{{- $pages := partialCached "resources-live.html" site "live" -}}
 {{- $games := where .Site.RegularPages "Section" "games" -}}
 {{- $blog := where .Site.RegularPages "Section" "blog" -}}
 {{- $all0 := $pages | append $games | append $blog -}}

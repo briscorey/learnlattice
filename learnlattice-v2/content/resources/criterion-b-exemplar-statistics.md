@@ -1,5 +1,5 @@
 ---
-title: "What Does Level 7 Look Like? Statistical Claims"
+title: "Statistical Claims Exemplar: MYP Criterion B (Grades 8–9)"
 date: 2025-09-22
 description: "Three student responses to a statistics investigation asking whether a newspaper headline is supported by the data. From accepting the claim at face value to critically evaluating sample size and methodology."
 hook: "Three student responses to a statistics investigation asking whether a newspaper headline is supported by the data"
@@ -12,22 +12,25 @@ year_levels:
   - "MYP Year 3"
   - "MYP Year 4"
 resource_types:
-  - "Investigation Pack"
+  - "Exemplar"
 tags:
   - "Criterion B"
   - "Assessment"
   - "Exemplars"
   - "Annotated Student Work"
+  - "Statistics & Probability"
 key-concepts:
   - "Logic"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "The quality of reasoning determines the quality of the conclusion."
 formula: ""
+reasoning_branch: "Reasoning with data"
 difficulty: "meeting"
+duration: "1 lesson"
 download_url: ""
 download_label: "Assessment Exemplar PDF"
-seo_title: "What Does Level 7 Look Like? Statistical Claims"
+seo_title: "Statistical Claims Exemplar: MYP Criterion B (Grades 8–9)"
 seo_description: "Three student responses to a statistics investigation asking whether a newspaper headline is supported by the data."
 teacher_moves:
   - title: "Start with the table, not the formula"

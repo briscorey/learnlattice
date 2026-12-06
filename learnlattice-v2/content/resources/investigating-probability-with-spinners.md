@@ -1,5 +1,5 @@
 ---
-title: "Investigating Probability with Spinners"
+title: "Probability with Spinners: MYP Criterion B (Grades 6–7)"
 date: 2026-01-19
 description: "Students design, test, and modify spinners to investigate the relationship between sector size and experimental probability, building understanding of theoretical probability models."
 subjects:
@@ -11,22 +11,24 @@ year_levels:
   - "MYP Year 2"
 math_topic: "Statistics"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion B"
   - "Probability"
   - "Spinners"
   - "Experimental"
   - "Proportional Reasoning"
+  - "Statistics & Probability"
 key-concepts:
   - "Relationships"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "The proportion of space allocated to an outcome determines the likelihood of that outcome occurring."
+reasoning_branch: "Reasoning with data"
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Can you design a spinner where red comes up exactly twice as often as blue?"
-seo_title: "Investigating Probability with Spinners | MYP Resource"
+seo_title: "Probability with Spinners: MYP Criterion B (Grades 6–7) | LearnLattice"
 seo_description: "Students design, test, and modify spinners to investigate the relationship between sector size and experimental probability, building understanding of…"
 teacher_moves:
   - title: "Start with the table, not the formula"

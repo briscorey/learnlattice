@@ -28,7 +28,10 @@
 
 <section class="concept-resources-section">
   <div class="concept-resources-inner">
-    {{ $pages := .Pages }}
+    {{/* Taxonomy pages, plus pages still using the retired singular key (fm-list.html fallback) */}}
+    {{ $pages := where .Pages "RelPermalink" "not in" (site.Params.retired_urls | default slice) }}
+    {{ $here := .Title }}
+    {{ range partialCached "resources-live.html" site "live" }}{{ if and (in (partial "fm-list.html" (dict "page" . "key" "global-contexts")) $here) (not (in $pages .)) }}{{ $pages = $pages | append . }}{{ end }}{{ end }}
     <div class="concept-resources-status">
       <span class="concept-resources-count">{{ len $pages }} resource{{ if ne (len $pages) 1 }}s{{ end }}</span>
       <span class="concept-resources-label">in the context of {{ $concept }}</span>

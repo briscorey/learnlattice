@@ -1,5 +1,5 @@
 ---
-title: "Always, Sometimes, Never: Number Properties"
+title: "Always, Sometimes, Never: MYP Criterion B (Grades 6–8)"
 date: 2026-02-05
 description: "Sort 12 mathematical statements into Always True, Sometimes True, or Never True — then PROVE your classification. A thinking task that develops mathematical reasoning and the critical distinction between examples and proof."
 subjects:
@@ -13,7 +13,7 @@ year_levels:
   - "MYP Year 2"
   - "MYP Year 3"
 resource_types:
-  - "Investigation Pack"
+  - "Thinking Task"
 tags:
   - "Criterion B"
   - "Criterion C"
@@ -21,16 +21,18 @@ tags:
   - "Number Theory"
   - "Proof"
   - "Thinking Task"
+  - "Number"
 key-concepts:
   - "Logic"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Logical reasoning requires distinguishing between what is sometimes true, always true, and never true — and proving which is which."
+reasoning_branch: "Numerical and abstract reasoning"
 difficulty: "meeting"
 duration: "1 lesson"
 hook: "Is this ALWAYS true, SOMETIMES true, or NEVER true: 'The sum of two odd numbers is even'? Can you PROVE it?"
 warmup: "The sum of two even numbers is ___? Test with 5 examples. Is that enough to be sure?"
-seo_title: "Always, Sometimes, Never: Number Properties | LearnLattice"
+seo_title: "Always, Sometimes, Never: MYP Criterion B (Grades 6–8) | LearnLattice"
 seo_description: "Sort 12 mathematical statements into Always True, Sometimes True, or Never True — then PROVE your classification."
 teacher_moves:
   - title: "Start with the table, not the formula"

@@ -7,7 +7,7 @@
 
 # Old URLs that Google still requests (from Search Console 404 report, Dec 2026)
 /resources/understand-density/ /understand/density 301
-/resources/understand-algebra/ /understand/algebra 301
+/resources/understand-algebra/ /interactives/algebra.html 301
 /resources/staircase-problem-patterns-investigation/ /resources/the-staircase-problem-algebra-investigation/ 301
 /resources/the-recipe-problem-ratio-investigation/ /resources/ratio-recipe-investigation/ 301
 /resources/worked-example-mean-from-table/ /worked-examples/mean-from-table 301
@@ -24,3 +24,59 @@
 /wp-content/* /404.html 404
 /xmlrpc.php /404.html 404
 /interactives/assessment-builder.html /assessment/builder/ 301
+
+# Phase 1 maths cluster merges (agent G, Dec 2026): absorbed pages -> main page of each cluster
+/resources/three-act-the-penny-pyramid/ /resources/the-power-of-doubling/ 301
+/resources/grade-9-statistical-sampling-investigation/ /resources/how-many-fish-in-the-lake/ 301
+/resources/the-recipe-disaster/ /resources/ratio-recipe-investigation/ 301
+/resources/the-recipe-scaling-problem/ /resources/ratio-recipe-investigation/ 301
+/resources/the-shadow-length-problem/ /resources/light-and-shadows-investigation/ 301
+/resources/the-packaging-redesign-challenge/ /resources/idu-sustainable-packaging-design/ 301
+/resources/the-impossible-triangle/ /resources/impossible-shapes-geometry-investigation/ 301
+/resources/the-fair-share-debate/ /resources/the-fairness-problem-fractions-inquiry/ 301
+/resources/the-chocolate-bar-problem/ /resources/the-fairness-problem-fractions-inquiry/ 301
+/resources/does-height-predict-shoe-size/ /resources/grade-8-scatter-graphs-investigation/ 301
+/resources/the-survey-that-lies/ /resources/the-misleading-graph-statistics-investigation/ 301
+/resources/the-taste-test-trap/ /resources/the-misleading-graph-statistics-investigation/ 301
+/resources/analysing-advertising-claims/ /resources/the-misleading-graph-statistics-investigation/ 301
+/resources/the-screen-time-report/ /resources/summative-criterion-c-screen-time-data/ 301
+/resources/the-handshake-problem/ /resources/the-staircase-problem-algebra-investigation/ 301
+
+# Phase 1 navigation (agent F, Dec 2026): retired maths games, legacy explainers, orphan pages
+/resources/angle-hunter-game/ /subjects/geometry/ 301
+/resources/equation-quest-game/ /subjects/algebra/ 301
+/resources/graph-detective-game/ /subjects/statistics/ 301
+/resources/ratio-blaster-game/ /subjects/fractions/ 301
+/resources/sequence-builder-game/ /resources/pattern-lab-game/ 301
+/resources/number-climber-game/ /subjects/number-sense/ 301
+/resources/join-dots-game/ /games/ 301
+/resources/myp-quest-game/ /games/ 301
+/games/angle-hunter.html /subjects/geometry/ 301
+/games/angle-hunter /subjects/geometry/ 301
+/games/equation-quest.html /subjects/algebra/ 301
+/games/equation-quest /subjects/algebra/ 301
+/games/graph-detective.html /subjects/statistics/ 301
+/games/graph-detective /subjects/statistics/ 301
+/games/ratio-blaster.html /subjects/fractions/ 301
+/games/ratio-blaster /subjects/fractions/ 301
+/games/sequence-builder.html /resources/pattern-lab-game/ 301
+/games/sequence-builder /resources/pattern-lab-game/ 301
+/games/number-climber.html /subjects/number-sense/ 301
+/games/number-climber /subjects/number-sense/ 301
+# Legacy static explainers: older copies of the /interactives/ versions (files deleted)
+/understand/algebra.html /interactives/algebra.html 301
+/understand/algebra /interactives/algebra.html 301
+/understand/fractions.html /interactives/fractions.html 301
+/understand/fractions /interactives/fractions.html 301
+/understand/graph-reading.html /interactives/graph-reading.html 301
+/understand/graph-reading /interactives/graph-reading.html 301
+/understand/negative-numbers.html /interactives/negative-numbers.html 301
+/understand/negative-numbers /interactives/negative-numbers.html 301
+/understand/probability.html /interactives/probability.html 301
+/understand/probability /interactives/probability.html 301
+# Orphan page retired
+/explore/ /resources/ 301
+# Related concepts that had key-concept pages with no resources (MYP key concepts only)
+/key-concepts/patterns/ /key-concepts/ 301
+/key-concepts/fairness/ /key-concepts/ 301
+/key-concepts/evidence/ /key-concepts/ 301

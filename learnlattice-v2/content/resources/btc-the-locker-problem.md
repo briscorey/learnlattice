@@ -1,5 +1,5 @@
 ---
-title: "The Locker Problem"
+title: "The Locker Problem: MYP Criterion B (Grades 7–9)"
 date: 2026-03-09
 description: "1000 students walk past 1000 lockers. Student 1 opens every locker. Student 2 closes every 2nd locker. Student 3 changes every 3rd. Which lockers are open at the end? A legendary thinking task connecting factors, multiples, and perfect squares."
 subjects:
@@ -13,23 +13,25 @@ year_levels:
   - "MYP Year 3"
   - "MYP Year 4"
 resource_types:
-  - "Investigation Pack"
+  - "Thinking Task"
 tags:
   - "Criterion B"
   - "Building Thinking Classrooms"
   - "Factors"
   - "Number Theory"
   - "Thinking Task"
+  - "Number"
 key-concepts:
   - "Relationships"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "The relationship between factors and perfect squares reveals surprising mathematical truths hidden in everyday situations."
+reasoning_branch: "Numerical and abstract reasoning"
 difficulty: "exceeding"
 duration: "1 lesson"
 hook: "1000 students walk past 1000 lockers. Student 1 opens them all. Student 2 closes every second one. Student 3 changes every third. Which lockers end up open?"
 warmup: "Start with 10 lockers and 10 students. Use O and C on your whiteboard to track the state of each locker."
-seo_title: "The Locker Problem | BTC Thinking Task | MYP Maths"
+seo_title: "The Locker Problem: MYP Criterion B (Grades 7–9) | LearnLattice"
 seo_description: "1000 students walk past 1000 lockers. Student 1 opens every locker. Student 2 closes every 2nd locker. Student 3 changes every 3rd."
 teacher_moves:
   - title: "Start with the table, not the formula"

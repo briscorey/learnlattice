@@ -1,5 +1,5 @@
 ---
-title: "The Discount Shopping Challenge"
+title: "The Discount Shopping Challenge: MYP Criterion D (Grades 6–7)"
 date: 2025-11-21
 description: "Students compare percentage discounts, buy-one-get-one deals, and bulk pricing to determine which offers genuinely save the most money."
 subjects:
@@ -11,12 +11,14 @@ year_levels:
   - "MYP Year 2"
 math_topic: "Fractions"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion D"
   - "Fractions"
   - "Real-World Application"
   - "Modelling"
+  - "Number"
+reasoning_branch: "Thinking with models"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -25,7 +27,7 @@ statement_of_inquiry: "Mathematics becomes powerful when applied to real situati
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Students compare percentage discounts, buy-one-get-one deals, and bulk pricing to determine which offers genuinely save "
-seo_title: "The Discount Shopping Challenge | MYP Resource"
+seo_title: "The Discount Shopping Challenge: MYP Criterion D (Grades 6–7)"
 seo_description: "Students compare percentage discounts, buy-one-get-one deals, and bulk pricing to determine which offers genuinely save the most money."
 teacher_moves:
   - title: "Hook first, instructions second"

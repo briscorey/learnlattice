@@ -2,3 +2,6 @@
   tag = "tags"
   subject = "subjects"
   key_concepts = "key-concepts"
+
+[params]
+  retired_urls = ["/resources/old-game/"]

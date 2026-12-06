@@ -1,0 +1,10 @@
+# fixture: wrong strand count and a label-style band
+science:
+  - criterion: "C"
+    strands: ["Present data", "Interpret data", "Evaluate"]
+    bands:
+      - level: "1–2"
+        label: "Limited"
+math:
+  - criterion: "B"
+    strands: ["Select", "Describe", "Verify"]

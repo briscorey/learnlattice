@@ -65,7 +65,7 @@ For separating mixtures, the five might be *mixture, filter, dissolve, magnet, e
 {{< figure-box title="Language I accept in week two" kind="Assessment for learning" color="#2E7A4C" >}}
 <ul class="ll-mini-grid">
 <li style="--mc:#64748b"><b>A labelled drawing</b>Funnel, filter paper, arrows. That's an explanation.</li>
-<li style="--mc:#3D86C6"><b>Key words only</b>"sand → filter. water → down." Understanding, shown.</li>
+<li style="--mc:#3D86C6"><b>Key words only</b>"sand → filter, water → down." Understanding, shown.</li>
 <li style="--mc:#C0186A"><b>Home language</b>Ideas first, English later. A translation tool is fine.</li>
 <li style="--mc:#2E7A4C"><b>A short sentence</b>"The filter stops the sand." Celebrate this one.</li>
 </ul>

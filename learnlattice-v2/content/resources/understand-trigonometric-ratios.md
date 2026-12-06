@@ -1,5 +1,5 @@
 ---
-title: "Understand Trigonometric Ratios"
+title: "Understand Trigonometric Ratios (Grade 9)"
 date: 2026-01-19
 description: "A visual step-by-step explainer for trigonometric ratios, designed for MYP students including EAL learners. Builds understanding through worked examples with clear diagrams."
 subjects:
@@ -9,13 +9,15 @@ year_levels:
   - "MYP Year 4"
 math_topic: "Geometry"
 resource_types:
-  - "Visual Explainer"
+  - "Explainer"
 tags:
   - "Criterion A"
   - "Geometry"
   - "Visual Explainer"
   - "EAL Friendly"
   - "Trigonometric Ratios"
+  - "Geometry & Trigonometry"
+reasoning_branch: "Spatial reasoning"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -24,7 +26,7 @@ statement_of_inquiry: "Understanding trigonometric ratios provides tools for sol
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "A visual step-by-step explainer for trigonometric ratios, designed for MYP students including EAL learners. Builds under"
-seo_title: "Understand Trigonometric Ratios | MYP Resource"
+seo_title: "Understand Trigonometric Ratios (Grade 9) | LearnLattice"
 seo_description: "A visual step-by-step explainer for trigonometric ratios, designed for MYP students including EAL learners."
 # Phase 0: empty shell. Hidden from every list, search index, sitemap and RSS (build.list: never)
 # and noindexed, but the URL still resolves. Rebuild or redirect in Phase 2, then remove these lines.

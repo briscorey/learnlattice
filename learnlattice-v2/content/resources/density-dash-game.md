@@ -7,7 +7,7 @@ hook: "Predict float or sink, calculate density, rearrange D=M/V, and apply dens
 subjects:
   - "Science"
   - "Physics"
-Science_topic: Physics
+science_topic: Physics
 year_levels:
   - "MYP Year 1"
   - "MYP Year 2"
@@ -17,7 +17,7 @@ year_levels:
   - "Grade 8"
 difficulty: "approaching"
 resource_types:
-  - "Interactive Game"
+  - "Game"
 tags:
   - "Density"
   - "Mass"
@@ -26,6 +26,7 @@ tags:
 game_url: "/games/density-dash.html?embed=1"
 seo_title: "Density Dash | Free MYP Science Game | Grade 6-8"
 seo_description: "Predict float or sink, calculate density, rearrange D=M/V, and apply density to real-world scenarios like submarines and hot air balloons."
+lastmod: 2026-12-05
 ---
 
 Density Dash builds from intuition to calculation. Students first predict whether objects will float or sink, then calculate density with D = M/V, rearrange the formula to find mass or volume, and finally apply density to real situations like submarines and hot air balloons.

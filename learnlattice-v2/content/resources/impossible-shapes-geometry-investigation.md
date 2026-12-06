@@ -1,5 +1,5 @@
 ---
-title: "Impossible Shapes"
+title: "Impossible Shapes: MYP Criterion B (Grades 7–8)"
 date: 2026-02-02
 description: "Can you draw a triangle where all three angles are 90°? On a football, you can. This investigation uses the geometry of spheres, impossible objects, and non-Euclidean space to reveal that the rules of geometry aren't universal: they depend on where you are."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 2"
   - "MYP Year 3"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Geometry"
   - "Angle Properties"
@@ -19,6 +19,8 @@ tags:
   - "Non-Euclidean Geometry"
   - "Criterion A"
   - "Criterion B"
+  - "Geometry & Trigonometry"
+reasoning_branch: "Spatial reasoning"
 key-concepts:
   - "Form"
 global-contexts:
@@ -132,7 +134,7 @@ journal_prompts:
 - What is the difference between checking cases and proving a rule?
 - Could this pattern ever break? What would that mean?
 hook: "Can you predict a polygon's angle sum without measuring a single angle?"
-seo_title: "Impossible Shapes | MYP Maths Crit A & Crit B | Grade 7-8"
+seo_title: "Impossible Shapes: MYP Criterion B (Grades 7–8) | LearnLattice"
 seo_description: "Can you draw a triangle where all three angles are 90°? On a football, you can. This investigation uses the geometry of spheres, impossible objects…"
 differentiated:
   approaching: "Work through the guided version with scaffolded tables. Focus on describing the pattern you see."
@@ -322,6 +324,33 @@ A building casts a shadow 24 m long at the same time that a metre stick casts a 
 
 **Part D2:** Artists like M.C. Escher built entire worlds with impossible geometry. Choose one Escher work from the provided images and write 150 words identifying: which Euclidean rules are being violated, and what type of space *would* make the image geometrically consistent.
 
+### Part E: The Impossible Triangle (Triangle Inequality)
+
+A second kind of impossible triangle, this time one you can test with card. (This part replaces the old "Impossible Triangle" page. It works as a 15-minute starter for Grade 6–7 or as a standalone lesson.)
+
+Cut three strips from card: 3 cm, 4 cm and 10 cm. Try to form a triangle. **You cannot.** The two short sides do not reach each other. Now try 3 cm, 4 cm and 6 cm. It works.
+
+**E1.** Test these combinations. Record which form triangles and which do not, and why.
+
+| Sides | Triangle? | Why? |
+|---|---|---|
+| 3, 4, 5 | | |
+| 3, 4, 7 | | |
+| 3, 4, 8 | | |
+| 5, 5, 5 | | |
+| 2, 3, 6 | | |
+| 5, 5, 9 | | |
+| 1, 1, 2 | | |
+| 6, 7, 8 | | |
+
+**E2.** Write a rule that tells you, before you cut anything, whether three lengths make a triangle. Test it against every row.
+
+**E3.** Two sides are 5 cm and 8 cm. What lengths can the third side be?
+
+**E4.** Two sides are 7 cm and 12 cm. What whole-number lengths can the third side be?
+
+*[The Triangle Inequality: the sum of any two sides must be **greater than** the third side, so \\(a + b > c\\), \\(a + c > b\\) and \\(b + c > a\\). In practice, check that the two shortest sides add to more than the longest. E1: triangles are 3, 4, 5; 5, 5, 5; 5, 5, 9; 6, 7, 8. Not triangles: 3, 4, 7 and 1, 1, 2 (the sum equals the third side, so the strips lie flat in a straight line); 3, 4, 8 and 2, 3, 6 (the short sides cannot meet). E3: any length strictly between 3cm and 13cm (8 − 5 and 8 + 5). Exactly 3 cm or 13 cm makes a flat line, not a triangle. E4: any whole number from 6 cm to 18 cm: it must be greater than 12 − 7 = 5 and less than 12 + 7 = 19.]*
+
 ---
 
 ## Common Misconceptions
@@ -343,6 +372,8 @@ A building casts a shadow 24 m long at the same time that a metre stick casts a 
 **On Part B:** Students often measure angles greater than 90° because they're physically fitting a protractor to a curved surface awkwardly. Have them measure as best they can and acknowledge that their measurement has error: this is a good place to discuss the difference between *theoretical* and *measured* geometry.
 
 **On the Escher task:** Some students will want to simply describe what they see. Push for geometric precision: "Which Euclidean rule specifically is being broken?" This requires them to know the rules well enough to identify violations, which is a deeper understanding than being able to apply them.
+
+**On Part E:** this is concrete before abstract. Students discover the rule through failure: the moment they cannot close the triangle is visceral and memorable. Only after discovering the rule do they write it as an inequality. The "flat" cases (3, 4, 7 and 1, 1, 2) are the ones worth arguing about.
 
 **On the bigger story:** The historical narrative is genuinely exciting and worth sharing: mathematicians tried for 2,000 years to prove Euclid's parallel postulate, failed, and discovered entirely new geometries in the process. Einstein's general relativity describes gravity as a curvature of space-time, meaning the universe itself may be non-Euclidean. The geometry students learn in school is not *the* geometry. It's the geometry of flat surfaces, which is a special case.
 
@@ -392,6 +423,7 @@ Create two columns on the board: "Flat Surface Rules" and "Curved Surface Rules.
 | Part B: sphere investigation | Criterion B | Investigating patterns: testing geometric rules in non-standard contexts |
 | Part C: similarity calculation | Criterion A | Knowing and understanding: applying similar triangles to real-world measurement |
 | Part D: impossible objects | Criterion B | Investigating patterns: identifying which geometric rules are and aren't violated |
+| Part E: triangle inequality | Criterion B | Investigating patterns: testing cases and stating a general rule |
 
 ---
 

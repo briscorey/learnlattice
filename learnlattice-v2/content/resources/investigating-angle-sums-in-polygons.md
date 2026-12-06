@@ -1,5 +1,5 @@
 ---
-title: "Investigating Angle Sums in Polygons"
+title: "Angle Sums in Polygons: MYP Criterion B (Grades 7–8)"
 date: 2025-12-17
 description: "Students measure and calculate angle sums for polygons with 3, 4, 5, 6... sides, discover the pattern, and develop a general formula using triangulation."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 3"
 math_topic: "Geometry"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion B"
   - "Geometry"
@@ -19,6 +19,7 @@ tags:
   - "Polygons"
   - "Pattern"
   - "Formula"
+  - "Geometry & Trigonometry"
 key-concepts:
   - "Form"
 related_concepts:
@@ -26,10 +27,11 @@ related_concepts:
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Systematic investigation of geometric properties reveals general rules that apply to all shapes in a category."
+reasoning_branch: "Spatial reasoning"
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "A triangle has 180°. A quadrilateral has 360°. A pentagon? A hexagon? A 100-gon? Can you find the pattern WITHOUT measuring?"
-seo_title: "Investigating Angle Sums in Polygons | MYP Resource"
+seo_title: "Angle Sums in Polygons: MYP Criterion B (Grades 7–8) | LearnLattice"
 seo_description: "Students measure and calculate angle sums for polygons with 3, 4, 5, 6... sides, discover the pattern, and develop a general formula using triangulation."
 teacher_moves:
   - title: "Let them measure before you explain"

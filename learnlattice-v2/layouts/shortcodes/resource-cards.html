@@ -1,5 +1,5 @@
 {{- /* {{< resource-cards tag="Criterion B" subject="Mathematics" type="Unit Plan" limit="6" >}} */ -}}
-{{- $pages := where site.RegularPages "Section" "resources" -}}
+{{- $pages := partialCached "resources-live.html" site "live" -}}
 {{- with .Get "tag" }}{{ $pages = where $pages "Params.tags" "intersect" (slice .) }}{{ end -}}
 {{- with .Get "subject" }}{{ $pages = where $pages "Params.subjects" "intersect" (slice .) }}{{ end -}}
 {{- with .Get "type" }}{{ $pages = where $pages "Params.resource_types" "intersect" (slice .) }}{{ end -}}

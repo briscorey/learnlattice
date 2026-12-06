@@ -4,7 +4,7 @@
 {{ with .Params.subjects }}{{ $subject = index . 0 | urlize }}{{ $subjectLabel = index . 0 }}{{ end }}
 {{ with .Params.resource_types }}{{ $resourceType = index . 0 }}{{ end }}
 
-{{ $typeIcons := dict "Investigation Pack" "magnifier" "Unit Plan" "clipboard" "Worksheet" "note" "Lab Activity" "beaker" "Interactive Game" "gamepad" "Simulation Activity" "atom" "Fieldwork Study" "leaf" "Observation Log" "book" "Data Analysis" "graph" "Case Study" "globe" "Comparison Task" "ruler" }}
+{{ $typeIcons := dict "Investigation" "magnifier" "Thinking Task" "magnifier" "Three-Act Task" "magnifier" "Criterion B Pack" "clipboard" "Summative Task" "clipboard" "Exemplar" "note" "IDU" "globe" "Game" "gamepad" "Explainer" "graph" "Worked Example" "note" "Investigation Pack" "magnifier" "Unit Plan" "clipboard" "Worksheet" "note" "Lab Activity" "beaker" "Interactive Game" "gamepad" "Simulation Activity" "atom" "Fieldwork Study" "leaf" "Observation Log" "book" "Data Analysis" "graph" "Case Study" "globe" "Comparison Task" "ruler" }}
 {{ $typeIcon := index $typeIcons $resourceType | default "note" }}
 
 {{ $subjectColor := "teal" }}

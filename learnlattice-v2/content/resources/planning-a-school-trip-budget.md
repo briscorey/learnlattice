@@ -1,5 +1,5 @@
 ---
-title: "Planning a School Trip Budget"
+title: "Planning a School Trip Budget: MYP Criterion D (Grades 7–8)"
 date: 2025-10-28
 description: "Students use algebra to model the cost of a school trip with fixed and variable costs, determine break-even points, and recommend pricing to the school council."
 subjects:
@@ -11,12 +11,13 @@ year_levels:
   - "MYP Year 3"
 math_topic: "Algebra"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion D"
   - "Algebra"
   - "Real-World Application"
   - "Modelling"
+reasoning_branch: "Thinking with models"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -25,7 +26,7 @@ statement_of_inquiry: "Mathematics becomes powerful when applied to real situati
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Students use algebra to model the cost of a school trip with fixed and variable costs, determine break-even points, and "
-seo_title: "Planning a School Trip Budget | MYP Resource | LearnLattice"
+seo_title: "Planning a School Trip Budget: MYP Criterion D (Grades 7–8)"
 seo_description: "Students use algebra to model the cost of a school trip with fixed and variable costs, determine break-even points, and recommend pricing to the school…"
 teacher_moves:
   - title: "Hook first, instructions second"

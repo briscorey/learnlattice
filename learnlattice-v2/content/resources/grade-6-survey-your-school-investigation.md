@@ -1,5 +1,5 @@
 ---
-title: Survey Your School
+title: "Survey Your School: MYP Criteria B, C and D (Grades 6–7)"
 date: 2025-11-06
 description: What's the most popular lunch option? How far do students travel to school? What time do they go to sleep? This investigation teaches data collection, display, and analysis through a survey
   that students design themselves about a question they actually care about.
@@ -12,17 +12,16 @@ year_levels:
 - MYP Year 1
 - MYP Year 2
 resource_types:
-- Investigation Pack
+  - "Investigation"
 tags:
-- Statistics
-- Data
-- Surveys
-- Mean Median Mode
-- Criterion B
-- Criterion C
-- Criterion D
-key_concept: Form
-global_context: Identities and Relationships
+  - "Statistics"
+  - "Data"
+  - "Surveys"
+  - "Mean Median Mode"
+  - "Criterion B"
+  - "Criterion C"
+  - "Criterion D"
+  - "Statistics & Probability"
 key-concepts:
   - "Form"
 global-contexts:
@@ -30,7 +29,8 @@ global-contexts:
 statement_of_inquiry: The form in which we collect and present data determines what patterns we can see — and the questions we ask shape the answers we find.
 formula: mean = sum of values ÷ number of values
 download_url: ''
-download_label: Investigation Pack PDF
+download_label: Investigation PDF
+reasoning_branch: "Reasoning with data"
 difficulty: approaching
 duration: 2 lessons
 hook: 'If you could find out one thing about every student in this school, what would you want to know?'
@@ -103,7 +103,7 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "Survey Your School | MYP Maths Crit B & Crit C | Grade 6-7"
+seo_title: "Survey Your School: MYP Criteria B, C and D (Grades 6–7)"
 seo_description: "What's the most popular lunch option? How far do students travel to school? What time do they go to sleep?"
 ---
 

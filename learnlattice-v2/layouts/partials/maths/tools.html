@@ -1,0 +1,31 @@
+{{- /* maths/tools.html: "Worked examples & explainers" section. Call with a branch key ("" = all branches).
+       Static worked examples and interactive explainers were each loaded in a browser in Phase 1 (no console
+       errors); the older copies in static/understand/*.html were retired in favour of /interactives/. */ -}}
+{{- $branch := . -}}
+{{- $st := partialCached "maths/static-tools.html" site "st" -}}
+{{- $worked := slice -}}{{- range $st.worked -}}{{- if ne .b "science" -}}{{- $worked = $worked | append . -}}{{- end -}}{{- end -}}
+{{- $inter := $st.inter -}}
+{{- /* Visible Explainer / Worked Example resource pages join the lists automatically when they are rebuilt */ -}}
+{{- range partial "maths/collect.html" $branch -}}
+  {{- if eq .info.type "Worked Example" -}}{{- $worked = $worked | append (dict "u" .page.RelPermalink "t" .page.Title "d" (.page.Description | plainify | truncate 40) "b" .info.branch) -}}{{- end -}}
+  {{- if eq .info.type "Explainer" -}}{{- $inter = $inter | append (dict "u" .page.RelPermalink "t" .page.Title "d" (.page.Description | plainify | truncate 40) "b" .info.branch) -}}{{- end -}}
+{{- end -}}
+{{- $w := slice -}}{{- range $worked -}}{{- if or (eq $branch "") (eq .b $branch) -}}{{- $w = $w | append . -}}{{- end -}}{{- end -}}
+{{- $x := slice -}}{{- range $inter -}}{{- if or (eq $branch "") (eq .b $branch) -}}{{- $x = $x | append . -}}{{- end -}}{{- end -}}
+{{- if or $w $x }}
+<section class="mh-sec" id="worked-examples" aria-labelledby="mh-we-h">
+  <div class="mh-sec-head"><div>
+    <span class="mh-sec-k">Teach the method</span>
+    <h2 id="mh-we-h">Worked examples &amp; explainers</h2>
+    <p class="mh-sec-lead">Step-by-step worked examples to model a method on the board, and interactive explainers students can try for themselves. Free, no login, each opens on its own page.</p>
+  </div></div>
+  {{- with $w }}
+  <h3 class="mh-sub">Worked examples · reveal one step at a time</h3>
+  <div class="mh-tools">{{ range . }}<a class="mh-tool b-{{ .b }}" href="{{ .u }}"><span class="mh-tool-i" aria-hidden="true">✏️</span><span><b>{{ .t }}</b><small>{{ .d }}</small></span></a>{{ end }}</div>
+  {{- end }}
+  {{- with $x }}
+  <h3 class="mh-sub">Interactive explainers · predict, try, explain</h3>
+  <div class="mh-tools">{{ range . }}<a class="mh-tool b-{{ .b }}" href="{{ .u }}"><span class="mh-tool-i" aria-hidden="true">💡</span><span><b>{{ .t }}</b><small>{{ .d }}</small></span></a>{{ end }}</div>
+  {{- end }}
+</section>
+{{- end -}}

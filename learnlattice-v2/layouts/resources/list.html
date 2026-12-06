@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ $allPages := .Pages.ByDate.Reverse }}
+{{ $allPages := where .Pages.ByDate.Reverse "RelPermalink" "not in" (site.Params.retired_urls | default slice) }}
 
 {{- /* Collect unique subjects and types for filter buttons */ -}}
 {{ $subjects := slice }}
@@ -22,10 +22,10 @@
 <div class="resources-page-counts reveal">
   <div class="resources-page-counts-inner">
     {{ $labs := len (where $allPages "Params.resource_types" "intersect" (slice "Lab Activity")) }}
-    {{ $invPacks := len (where $allPages "Params.resource_types" "intersect" (slice "Investigation Pack")) }}
-    {{ $games := len (where $allPages "Params.resource_types" "intersect" (slice "Interactive Game")) }}
+    {{ $invPacks := len (where $allPages "Params.resource_types" "intersect" (slice "Investigation" "Investigation Pack" "Thinking Task" "Three-Act Task" "IDU" "Criterion B Pack" "Summative Task")) }}
+    {{ $games := len (where $allPages "Params.resource_types" "intersect" (slice "Game" "Interactive Game")) }}
     {{ $exemplars := len (where $allPages "Params.tags" "intersect" (slice "Annotated Student Work")) }}
-    {{ $explainers := len (where $allPages "Params.resource_types" "intersect" (slice "Visual Explainer")) }}
+    {{ $explainers := len (where $allPages "Params.resource_types" "intersect" (slice "Explainer" "Visual Explainer")) }}
     <div class="rpc-stat"><span class="rpc-num">{{ len $allPages }}</span><span class="rpc-label">Total resources</span></div>
     <div class="rpc-divider"></div>
     <div class="rpc-stat"><span class="rpc-num">{{ add $labs $invPacks }}</span><span class="rpc-label">Investigations</span></div>
@@ -34,7 +34,7 @@
     <div class="rpc-divider"></div>
     <div class="rpc-stat"><span class="rpc-num">{{ $exemplars }}</span><span class="rpc-label">Annotated Exemplars</span></div>
     <div class="rpc-divider"></div>
-    <div class="rpc-stat"><span class="rpc-num">{{ $explainers }}</span><span class="rpc-label">Visual Explainers</span></div>
+    <div class="rpc-stat"><span class="rpc-num">{{ $explainers }}</span><span class="rpc-label">Explainers</span></div>
   </div>
 </div>
 

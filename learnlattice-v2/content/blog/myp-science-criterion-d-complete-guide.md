@@ -1,7 +1,7 @@
 ---
 title: "MYP Sciences Criterion D: The Complete Teacher's Guide to Reflecting on the Impacts of Science"
 date: 2026-03-10
-description: "The definitive guide to MYP Science Criterion D — teaching students to evaluate the real-world implications of scientific knowledge, consider ethical dimensions, and propose evidence-based courses of action. The most interdisciplinary of all MYP criteria."
+description: "The definitive guide to MYP Science Criterion D: teaching students to describe how science is applied to a real issue, discuss and analyse its implications, use scientific language and document sources. The most interdisciplinary of the MYP science criteria."
 seo_title: "MYP Science Criterion D: Levels 1–8 With Examples"
 seo_description: "See what MYP Science Criterion D (reflecting on the impacts of science) looks like at every level, with example answers and a free student checklist."
 pillar: "Craft"
@@ -14,77 +14,93 @@ tags:
   - "Pillar Guide"
 ---
 
-> **Quick answer: what is MYP Science Criterion D?** Criterion D in MYP Sciences, *Reflecting on the Impacts of Science*, assesses whether students can explain how science is applied to a real problem and evaluate its implications from different perspectives. It is marked on the MYP scale of 0 to 8, and the top levels reward weighing trade-offs and reaching a justified, nuanced conclusion.
+> **Quick answer: what is MYP Science Criterion D?** Criterion D in MYP Sciences, *Reflecting on the Impacts of Science*, assesses whether students can describe how science is applied to a specific problem or issue, discuss and analyse its implications (moral, ethical, social, economic, political, cultural or environmental), apply scientific language effectively and document their sources. It is marked in bands from 0 to 8, and the top band rewards discussing and analysing the implications with precise language and complete referencing.
 
 ## Why Criterion D Is Where Science Meets the Real World
 
-Criterion D — Reflecting on the Impacts of Science — is the most distinctive and powerful of the four MYP science criteria. While Criteria A-C focus on understanding and practising science as a discipline, Criterion D asks students to step back and consider: What are the consequences of this scientific knowledge? Who benefits? Who is harmed? What should we do about it?
+Criterion D, Reflecting on the Impacts of Science, is the most distinctive of the four MYP science criteria. While Criteria A to C focus on understanding and practising science as a discipline, Criterion D asks students to step back and consider: what are the consequences of using this science? Who benefits? Who is harmed? What should we do about it?
 
-The strands are: explaining the ways in which science is applied and used to address a specific problem or issue, discussing and evaluating the various implications of using science and its application to solve a specific problem or issue, applying scientific language to communicate understanding, and documenting sources of information.
+There are four strands. In the Year 3 wording (the end of Grade 8), students should be able to:
 
-This is the criterion that connects most naturally to MYP Global Contexts, interdisciplinary learning, and the IB's mission to develop internationally minded learners who recognise that other people, with their differences, can also be right.
+1. **describe** the ways in which science is applied and used to address a specific problem or issue
+2. **discuss and analyse** the various implications of using science and its application to solve a specific problem or issue
+3. **apply** scientific language effectively
+4. **document** the work of others and sources of information used.
+
+In Year 1 (Grade 6) students *summarise* the ways science is applied and *describe and summarise* the implications. In Year 5 (Grade 10) they *explain* the ways science is applied and *discuss and evaluate* the implications. At every year the band descriptors for strand ii add "interacting with a factor": the implications have to be tied to at least one moral, ethical, social, economic, political, cultural or environmental factor.
+
+This is the criterion that connects most naturally to MYP global contexts, interdisciplinary learning, and the IB's mission to develop internationally minded learners who recognise that other people, with their differences, can also be right.
 
 ## The Achievement Levels in Plain Language
 
-**Levels 1-2 (Limited):** The student states that science has impacts on society but cannot identify specific examples. May write "pollution is bad" without connecting to specific scientific processes or evidence. Sources are absent or incorrectly cited.
+These paraphrase the IB descriptors for Year 3. Choose the band that fits best across all four strands.
 
-**Levels 3-4 (Adequate):** The student describes how a specific scientific application affects people or the environment. Identifies one or two implications (economic, environmental, ethical, social) but discusses them superficially. Uses some scientific language. Acknowledges sources but citations may be incomplete.
+**0:** The work does not reach any of the descriptors below.
 
-**Levels 5-6 (Substantial):** The student explains how science is applied to a specific problem, discusses multiple implications from different perspectives (economic AND environmental AND social), and uses scientific language accurately. Evaluates implications to reach a reasoned conclusion. Sources are correctly documented.
+**1–2:** The student *states* the ways science is used to address the problem or issue and states its implications, interacting with a factor. Scientific language and documentation of sources are used with limited success.
 
-**Levels 7-8 (Excellent):** The student provides a detailed, evidence-based analysis of how science addresses a specific issue. Evaluates implications from multiple stakeholder perspectives, considering trade-offs and unintended consequences. Applies scientific language precisely. Proposes a justified course of action or reaches a nuanced conclusion that acknowledges complexity. Sources are comprehensively and accurately documented.
+**3–4:** The student *outlines* the ways science is used and outlines the implications, interacting with a factor. The student *sometimes* applies scientific language to communicate understanding and *sometimes* documents sources correctly.
 
-### The Critical Jump: Discussing vs. Evaluating
+**5–6:** The student *summarises* the ways science is used and *describes* the implications, interacting with a factor. The student *usually* applies scientific language clearly and precisely and *usually* documents sources correctly.
 
-At levels 3-4, a student *discusses* implications: "Nuclear power reduces carbon emissions but produces radioactive waste." At levels 5-6, a student *evaluates*: "While nuclear power produces 70g CO₂/kWh compared to coal's 820g, the long-term storage of radioactive waste poses risks for thousands of years. The economic cost of decommissioning must also be considered." At levels 7-8, a student *synthesises and proposes*: "For a developing nation with high energy demand, nuclear power may represent the optimal balance of low carbon emissions and reliable baseload capacity, provided the regulatory infrastructure exists to manage waste safely. However, the high capital cost means renewable alternatives may be more appropriate where grid flexibility is less critical."
+**7–8:** The student *describes* the ways science is used and *discusses and analyses* the implications, interacting with a factor. The student *consistently* applies scientific language clearly and precisely and documents sources *completely*.
+
+
+### The Critical Jump: Describing Implications vs. Discussing and Analysing Them
+
+At 5–6, a student *describes* implications: "Nuclear power produces very little carbon dioxide while it runs, so it can reduce emissions. However, it produces radioactive waste that must be stored safely for thousands of years."
+
+At 7–8, a student *discusses and analyses* them, weighing one factor against another with evidence: "Over its whole life cycle, nuclear power emits about 12 g of CO₂-equivalent per kWh, compared with about 820 g for coal (IPCC, 2014), so replacing a coal plant cuts emissions sharply. The environmental case is strong, but the economic one is weaker: plants are expensive and slow to build, and waste storage costs continue long after the plant closes. For a country with high energy demand and a stable regulator, the environmental benefit may outweigh the cost; where building would take fifteen years, cheaper renewables could cut emissions sooner."
+
+Year 5 students go one step further and *evaluate*: they reach and justify a judgement about which option is better, and for whom.
 
 ## Designing Criterion D Tasks Around Global Contexts
 
-Criterion D tasks work best when anchored in genuine dilemmas — situations where the science is clear but the best course of action is not. The six MYP Global Contexts provide natural framing:
+Criterion D tasks work best when anchored in genuine dilemmas: situations where the science is clear but the best course of action is not. The six MYP global contexts provide natural framing:
 
-**Globalization and Sustainability:** Climate change policy, biodiversity conservation vs. economic development, water resource management, plastic pollution solutions.
+**Globalization and sustainability:** climate change policy, biodiversity conservation vs. economic development, water resource management, plastic pollution solutions.
 
-**Fairness and Development:** Access to vaccines, genetic testing ethics, food security and GMOs, environmental justice (who bears the burden of pollution?).
+**Fairness and development:** access to vaccines, genetic testing ethics, food security and GM crops, environmental justice (who bears the burden of pollution?).
 
-**Scientific and Technical Innovation:** AI in medicine, gene editing (CRISPR), space exploration priorities, nuclear energy decisions.
+**Scientific and technical innovation:** AI in medicine, gene editing (CRISPR), space exploration priorities, nuclear energy decisions.
 
-**Identities and Relationships:** Mental health and neuroscience, genetic identity, body image and nutrition science.
+**Identities and relationships:** mental health and neuroscience, genetic identity, body image and nutrition science.
 
-**Orientation in Space and Time:** Evolution and cultural beliefs, geological time and resource depletion, astronomical discoveries and worldview.
+**Orientation in space and time:** evolution and cultural beliefs, geological time and resource depletion, astronomical discoveries and worldview.
 
-**Personal and Cultural Expression:** Biomimicry in design, science and art intersections, traditional ecological knowledge.
+**Personal and cultural expression:** biomimicry in design, science and art intersections, traditional ecological knowledge.
 
 ## Common Criterion D Mistakes
 
-**Mistake 1: Making Criterion D an essay about opinions.** Students must base their arguments on scientific evidence. "I think nuclear power is bad" is not Criterion D. "The evidence suggests nuclear power produces significantly less atmospheric carbon than fossil fuels, but the risk-benefit analysis depends on geological stability, regulatory capacity, and time horizon" is Criterion D.
+**Mistake 1: Making Criterion D an essay about opinions.** Students must base their arguments on scientific evidence. "I think nuclear power is bad" is not Criterion D. "The evidence suggests nuclear power produces far less carbon dioxide than fossil fuels, but whether it is the right choice depends on cost, regulation and how quickly it can be built" is Criterion D.
 
-**Mistake 2: Only considering one perspective.** Levels 7-8 require evaluation from multiple stakeholder perspectives. Build this into the task: "Consider the perspective of the local community, the national government, the energy company, and future generations."
+**Mistake 2: Leaving out the factor.** Every band of strand ii asks for implications "interacting with a factor". Name the factors in the task: "Consider the environmental and economic implications for the local community, the national government, the energy company and future generations."
 
-**Mistake 3: Ignoring source documentation.** The IB explicitly includes "documenting sources" in the Criterion D descriptors. Teach proper citation practice early and consistently — it is both a Criterion D requirement and an ATL skill (research).
+**Mistake 3: Ignoring source documentation.** Documenting the work of others and sources of information is one of the four strands, not an optional extra. Teach proper citation practice early and consistently: it is both a Criterion D requirement and an ATL skill (research).
 
 ## Free Criterion D Science Resources on LearnLattice
 
-- [Adaptation and Natural Selection Case Study](/resources/adaptation-and-natural-selection-case-study/). MYP Year 4
-- [What Does Level 7 Look Like? Ecosystem Impact](/resources/criterion-d-exemplar-ecosystem-impact/). Grade 8, Grade 9
-- [What Does Level 7 Look Like? Physics in Engineering](/resources/criterion-d-exemplar-physics-application/). Grade 8, Grade 9
-- [Dead or Alive? The Criteria Problem](/resources/dead-or-alive-biology-investigation/). Grade 6, Grade 7
-- [Ecosystem Energy and Biodiversity Study](/resources/ecosystem-energy-and-biodiversity-study/). MYP Year 3, MYP Year 4
-- [The Circuit Detective](/resources/electricity-and-circuits-investigation/). Grade 8, Grade 9
-- [The Feather and the Hammer](/resources/forces-and-falling-investigation/). Grade 7, Grade 8
-- [Grade 6 Body Systems Inquiry Companion Investigation Pack](/resources/grade-6-body-systems-inquiry-companion-investigation-pack/). Grade 6, MYP Year 1
+- [Adaptation and Natural Selection Case Study](/resources/adaptation-and-natural-selection-case-study/): Grade 9
+- [What Does Level 7 Look Like? Ecosystem Impact](/resources/criterion-d-exemplar-ecosystem-impact/): Grades 8–9
+- [What Does Level 7 Look Like? Physics in Engineering](/resources/criterion-d-exemplar-physics-application/): Grades 8–9
+- [Dead or Alive? The Criteria Problem](/resources/dead-or-alive-biology-investigation/): Grades 6–8
+- [Ecosystem Energy and Biodiversity Study](/resources/ecosystem-energy-and-biodiversity-study/): Grades 8–9
+- [The Circuit Detective](/resources/electricity-and-circuits-investigation/): Grades 8–9
+- [The Feather and the Hammer](/resources/forces-and-falling-investigation/): Grades 7–8
+- [Grade 6 Body Systems Inquiry Companion Investigation Pack](/resources/grade-6-body-systems-inquiry-companion-investigation-pack/): Grade 6
 
-See also: [Criterion D Rubric Reference Card](/assessment/criterion-d/) for a printable desk reference, and our [blog post on designing Criterion D tasks](/blog/five-myp-science-investigations/) for detailed examples.
+See also: the [level ladders on the Assessment hub](/assessment/#ladders) for student-friendly versions of every band.
 
 ## Frequently Asked Questions
 
 ### What does Criterion D assess in MYP Sciences?
 
-Explaining how science is applied to a specific problem or issue, discussing and evaluating its implications, using scientific language, and documenting sources.
+Four strands: describing how science is applied to a specific problem or issue, discussing and analysing its implications, applying scientific language effectively, and documenting sources (Year 3 wording; Year 1 uses summarise and describe, Year 5 uses explain and evaluate).
 
-### What is the difference between discussing and evaluating in Criterion D?
+### What does "interacting with a factor" mean?
 
-Discussing lists implications. Evaluating weighs them against each other from different stakeholders' perspectives, considers trade-offs and unintended consequences, and reaches a reasoned conclusion.
+The implications must be linked to at least one factor: moral, ethical, social, economic, political, cultural or environmental. "It is bad" is not an implication; "it raises the price of food for low-income families" is an economic one.
 
 ### Do students need to cite sources for Criterion D?
 
-Yes. Documenting sources of information is one of the strands, and the top levels expect sources to be documented comprehensively and accurately.
+Yes. Documenting the work of others and sources of information is one of the four strands, and the top band expects sources to be documented completely.

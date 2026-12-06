@@ -1,7 +1,7 @@
 {{ define "main" }}
 
-{{ $resources := where .Site.RegularPages "Section" "resources" }}
-{{ $games := where $resources "Params.resource_types" "intersect" (slice "Interactive Game") }}
+{{ $resources := partialCached "resources-live.html" site "live" }}
+{{ $games := where $resources "Params.resource_types" "intersect" (slice "Game" "Interactive Game") }}
 {{ $exemplars := where $resources "Params.tags" "intersect" (slice "Annotated Student Work") }}
 {{ $withMoves := where $resources "Params.teacher_moves" "ne" nil }}
 {{ $withHints := where $resources "Params.hints" "ne" nil }}

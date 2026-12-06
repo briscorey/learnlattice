@@ -1,5 +1,5 @@
 ---
-title: "0.999... = 1? Prove It."
+title: "Recurring Decimals and Proof: MYP Criteria A and C (Grades 7–8)"
 date: 2025-10-21
 description: "Is 0.999... (zero point nine repeating forever) equal to 1, or just very close? This deceptively simple question opens into the deepest ideas in decimal representation, and four completely different proofs that all arrive at the same answer."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 2"
   - "MYP Year 3"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Decimals"
   - "Number Systems"
@@ -19,6 +19,8 @@ tags:
   - "Fractions"
   - "Criterion A"
   - "Criterion C"
+  - "Number"
+reasoning_branch: "Numerical and abstract reasoning"
 key-concepts:
   - "Logic"
 global-contexts:
@@ -110,7 +112,7 @@ journal_prompts:
 - How did other people's arguments change your thinking?
 - What does this teach you about infinity?
 hook: "0.999... = 1. Not approximately. Exactly. Can you break the proof?"
-seo_title: "0.999... = 1? Prove It. | MYP Maths Crit A & Crit C"
+seo_title: "Recurring Decimals and Proof: MYP Criteria A and C (Grades 7–8)"
 seo_description: "Is 0.999... (zero point nine repeating forever) equal to 1, or just very close? This deceptively simple question opens into the deepest ideas in…"
 exit_ticket:
 - "What is the key pattern or formula you discovered today?"
@@ -122,7 +124,7 @@ differentiated:
   exceeding: "Extend with your own question. Prove why your formula must work. Connect to another area of mathematics."
 ---
 
-## The Hook
+## The Hook: 0.999... = 1? Prove It.
 
 Write this on the board:
 

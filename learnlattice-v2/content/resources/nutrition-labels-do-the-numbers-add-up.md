@@ -1,5 +1,5 @@
 ---
-title: "Nutrition Labels: Do the Numbers Add Up?"
+title: "Nutrition Labels: MYP Criteria A, C and D (Grades 6–7)"
 date: 2026-03-02
 description: "Students analyse real nutrition labels from foods across different countries, calculate percentages and ratios, compare energy content, and explain the biological role of macronutrients, connecting the mathematics of proportional reasoning to the science of nutrition through something they hold in their hands every day."
 subjects:
@@ -12,7 +12,7 @@ year_levels:
   - "MYP Year 1"
   - "MYP Year 2"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion C"
   - "Criterion D"
@@ -24,6 +24,7 @@ tags:
   - "Nutrition"
   - "Biology"
   - "Data Analysis"
+  - "Number"
 key-concepts:
   - "Relationships"
 related_concepts:
@@ -34,10 +35,11 @@ related_concepts:
 global-contexts:
   - "Identities and Relationships"
 statement_of_inquiry: "Understanding the mathematical relationships hidden in everyday objects helps us make informed choices about who we are and how we live."
-difficulty: "standard"
+reasoning_branch: "Thinking with models"
+difficulty: "meeting"
 flagship: true
 download_url: ""
-download_label: "Investigation Pack"
+download_label: "Investigation PDF"
 duration: "2–3 lessons"
 hook: "Your favourite snack says it has 150 calories per serving. But the serving size is 30 grams, about 15 chips. When was the last time you ate only 15 chips?"
 warmup: "Bring 5 packaged food items to class (or photos of nutrition labels). Without looking at the labels, students rank them from most to least energy (calories). Then reveal the labels. Were they right? The most common surprise: fruit juice can have as much sugar per 100ml as cola, or even more."
@@ -125,7 +127,7 @@ btc_practices:
   - "Visibly Random Groups"
   - "Vertical Non-Permanent Surfaces"
   - "Thinking Tasks"
-seo_title: "Nutrition Labels: Do the Numbers Add Up? | LearnLattice"
+seo_title: "Nutrition Labels: MYP Criteria A, C and D (Grades 6–7) | LearnLattice"
 seo_description: "Students analyse real nutrition labels from foods across different countries, calculate percentages and ratios, compare energy content, and explain the…"
 ---
 

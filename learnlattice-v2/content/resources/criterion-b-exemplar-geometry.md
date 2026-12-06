@@ -1,5 +1,5 @@
 ---
-title: What Does Level 7 Look Like? Geometric Properties
+title: "Geometric Properties Exemplar: MYP Criterion B (Grades 8–9)"
 date: 2025-10-07
 description: Three student responses investigating the angle sum of polygons. From counting to algebraic proof through triangle decomposition.
 subjects:
@@ -11,17 +11,22 @@ year_levels:
 - MYP Year 3
 - MYP Year 4
 resource_types:
-- Investigation Pack
+  - "Exemplar"
 tags:
-- Criterion B
-- Assessment
-- Exemplars
-- Annotated Student Work
-key_concept: Logic
-global_context: Scientific and Technical Innovation
+  - "Criterion B"
+  - "Assessment"
+  - "Exemplars"
+  - "Annotated Student Work"
+  - "Geometry & Trigonometry"
+global-contexts:
+  - "Scientific and Technical Innovation"
+key-concepts:
+  - "Logic"
 statement_of_inquiry: The quality of reasoning determines the quality of the conclusion.
 formula: ''
+reasoning_branch: "Spatial reasoning"
 difficulty: meeting
+duration: "1 lesson"
 download_url: ''
 download_label: Assessment Exemplar PDF
 hook: What makes what does level 7 look like? geometric properties worth investigating?
@@ -94,7 +99,7 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "What Does Level 7 Look Like? Geometric Properties"
+seo_title: "Geometric Properties Exemplar: MYP Criterion B (Grades 8–9)"
 seo_description: "Three student responses investigating the angle sum of polygons. From counting to algebraic proof through triangle decomposition. Free MYP Geometry resource."
 lastmod: 2026-12-04
 # Phase 0: empty shell. Hidden from every list, search index, sitemap and RSS (build.list: never)

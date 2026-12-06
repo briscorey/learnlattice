@@ -1,5 +1,5 @@
 ---
-title: 'Criterion B Assessment: Data Investigation'
+title: "Data Investigation Assessment: MYP Criterion B (Grades 8–9)"
 date: 2025-10-15
 description: A ready-to-use MYP Criterion B assessment task on statistical investigation with annotated student responses at levels 3-4, 5-6, and 7-8. Students design and carry out their own data investigation
   from a provided dataset.
@@ -11,18 +11,20 @@ year_levels:
 - Grade 9
 - MYP Year 3
 - MYP Year 4
+reasoning_branch: "Reasoning with data"
 difficulty: "exceeding"
+duration: "1 lesson"
 resource_types:
-- Investigation Pack
+  - "Criterion B Pack"
 tags:
-- Criterion B
-- Assessment
-- Statistics
-- Data Analysis
-- Student Work
-- Annotated Responses
-key_concept: Relationships
-global_context: Identities and Relationships
+  - "Criterion B"
+  - "Assessment"
+  - "Statistics"
+  - "Data Analysis"
+  - "Student Work"
+  - "Annotated Responses"
+  - "Statistics & Probability"
+  - "Annotated Student Work"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -35,11 +37,11 @@ download_url: ''
 download_label: Assessment Task PDF
 teacher_moves:
 - title: Provide the dataset
-  body: Give students the class survey data (or use the sample dataset provided). Emphasise that they must formulate their OWN question — the investigation is not prescribed.
+  description: Give students the class survey data (or use the sample dataset provided). Emphasise that they must formulate their OWN question — the investigation is not prescribed.
 - title: Question quality check
-  body: 'If a student''s question can be answered with a single number (''What is the average screen time?''), redirect: ''Can you ask a question that COMPARES two groups or looks for a RELATIONSHIP?'''
+  description: 'If a student''s question can be answered with a single number (''What is the average screen time?''), redirect: ''Can you ask a question that COMPARES two groups or looks for a RELATIONSHIP?'''
 - title: Peer review protocol
-  body: 'Before submission, have students swap investigations and check: Is the question clear? Does the display match the question? Is the conclusion supported by the data? This builds assessment literacy.'
+  description: 'Before submission, have students swap investigations and check: Is the question clear? Does the display match the question? Is the conclusion supported by the data? This builds assessment literacy.'
 hook: A real Criterion B data investigation with student exemplars at every level.
 warmup: 'Show a small table of sleep and screen time for five students. Ask: What question could you investigate with data like this? What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
 timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
@@ -110,7 +112,7 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "Criterion B Assessment: Data Investigation | LearnLattice"
+seo_title: "Data Investigation Assessment: MYP Criterion B (Grades 8–9)"
 seo_description: "A ready-to-use MYP Criterion B assessment task on statistical investigation with annotated student responses at levels 3-4, 5-6, and 7-8."
 ---
 

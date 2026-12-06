@@ -1,5 +1,5 @@
 ---
-title: "Four Consecutive Numbers"
+title: "Four Consecutive Numbers: MYP Criterion B (Grades 7–8)"
 date: 2025-11-13
 description: "Pick any four consecutive numbers and add them. Try again. What do you notice? Can you prove it always works? A low-floor, high-ceiling thinking task that leads to algebraic proof."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 2"
   - "MYP Year 3"
 resource_types:
-  - "Investigation Pack"
+  - "Thinking Task"
 tags:
   - "Criterion B"
   - "Criterion C"
@@ -27,11 +27,12 @@ related_concepts:
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Patterns in numbers reveal algebraic structures that can be proved to hold universally."
+reasoning_branch: "Numerical and abstract reasoning"
 difficulty: "meeting"
 duration: "1 lesson"
 hook: "Pick any four consecutive numbers. Add them. Try again. And again. What do you notice?"
 warmup: "Add 1 + 2 + 3 + 4. Now add 5 + 6 + 7 + 8. What is special about each answer?"
-seo_title: "Four Consecutive Numbers | BTC Thinking Task | MYP Maths"
+seo_title: "Four Consecutive Numbers: MYP Criterion B (Grades 7–8) | LearnLattice"
 seo_description: "Pick any four consecutive numbers and add them. Try again. What do you notice? Can you prove it always works?"
 teacher_moves:
   - title: "Start with the table, not the formula"

@@ -1,7 +1,7 @@
-{{- /* Replaces {games}, {science}, {maths}, {grade-6}…{grade-9} tokens in a menu description with live counts.
+{{- /* Replaces {games}, {science}, {maths}, {maths-assessment}, {grade-6}…{grade-9} tokens in a menu description with live counts.
        Call: {{ partial "nav-desc.html" .description }} */ -}}
-{{- $res := where site.RegularPages "Section" "resources" -}}
-{{- $games := len (where $res "Params.resource_types" "intersect" (slice "Interactive Game")) -}}
+{{- $res := partialCached "resources-live.html" site "live" -}}
+{{- $games := len (where $res "Params.resource_types" "intersect" (slice "Game" "Interactive Game")) -}}
 {{- $sci := len (where $res "Params.subjects" "intersect" (slice "Science" "Biology" "Chemistry" "Physics" "Earth Science" "Space Science" "Ecology")) -}}
 {{- $maths := len (where $res "Params.subjects" "intersect" (slice "Mathematics")) -}}
 {{- $labs := where site.RegularPages "Section" "labs" -}}
@@ -15,6 +15,8 @@
 {{- $out = replace $out "{games}" (string $games) -}}
 {{- $out = replace $out "{science}" (string $sci) -}}
 {{- $out = replace $out "{maths}" (string $maths) -}}
+{{- $mAssess := len (where (where $res "Params.subjects" "intersect" (slice "Mathematics")) "Params.resource_types" "intersect" (slice "Summative Task" "Criterion B Pack")) -}}
+{{- $out = replace $out "{maths-assessment}" (string $mAssess) -}}
 {{- range slice 6 7 8 9 -}}
   {{- $g := printf "Grade %d" . -}}
   {{- $n := len (where $res "Params.year_levels" "intersect" (slice $g)) -}}

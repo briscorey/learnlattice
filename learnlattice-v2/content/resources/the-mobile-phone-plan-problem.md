@@ -1,5 +1,5 @@
 ---
-title: "The Mobile Phone Plan Problem"
+title: "The Mobile Phone Plan Problem: MYP Criterion D (Grades 7–8)"
 date: 2026-03-13
 description: "Students compare different phone plans with monthly fees and per-minute charges, setting up linear equations to determine which plan is cheapest."
 subjects:
@@ -11,12 +11,13 @@ year_levels:
   - "MYP Year 3"
 math_topic: "Algebra"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion D"
   - "Algebra"
   - "Real-World Application"
   - "Modelling"
+reasoning_branch: "Thinking with models"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -25,7 +26,7 @@ statement_of_inquiry: "Mathematics becomes powerful when applied to real situati
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Students compare different phone plans with monthly fees and per-minute charges, setting up linear equations to determin"
-seo_title: "The Mobile Phone Plan Problem | MYP Resource | LearnLattice"
+seo_title: "The Mobile Phone Plan Problem: MYP Criterion D (Grades 7–8)"
 seo_description: "Students compare different phone plans with monthly fees and per-minute charges, setting up linear equations to determine which plan is cheapest."
 teacher_moves:
   - title: "Hook first, instructions second"

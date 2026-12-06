@@ -1,5 +1,5 @@
 ---
-title: "IDU: The Packaging Problem. Geometry Meets Sustainability"
+title: "Sustainable Packaging IDU: MYP Criterion D (Grades 7–8)"
 date: 2025-11-13
 description: "Students design product packaging that minimises material waste while maximising volume. They calculate surface area to volume ratios, test structural integrity, and evaluate environmental impact. A math-science IDU connecting geometry, materials science, and sustainability."
 subjects:
@@ -13,7 +13,7 @@ year_levels:
   - "MYP Year 2"
   - "MYP Year 3"
 resource_types:
-  - "Investigation Pack"
+  - "IDU"
 tags:
   - "Interdisciplinary"
   - "Criterion B"
@@ -24,6 +24,8 @@ tags:
   - "Volume"
   - "Sustainability"
   - "Design"
+  - "Geometry & Trigonometry"
+reasoning_branch: "Thinking with models"
 key-concepts:
   - "Form"
 related_concepts:
@@ -37,7 +39,7 @@ difficulty: "meeting"
 duration: "4–5 lessons"
 hook: "A crisp tube, a cereal box and a drink can all hold food, but each uses a different amount of material for the space inside. Why are most products still sold in boxes? Is the most mathematically efficient shape always the best design?"
 warmup: "You have exactly 600 cm² of cardboard. What is the biggest box you can make? What about the biggest cylinder? Which holds more?"
-seo_title: "IDU Sustainable Packaging Design | LearnLattice"
+seo_title: "Sustainable Packaging IDU: MYP Criterion D (Grades 7–8) | LearnLattice"
 seo_description: "Free MYP interdisciplinary unit: students design sustainable packaging using geometry and materials science. Surface area, volume, environmental impact."
 teacher_moves:
   - title: "Start with real packaging"

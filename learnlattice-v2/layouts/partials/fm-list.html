@@ -1,0 +1,14 @@
+{{- /* fm-list.html: a front-matter list read from the plural key, falling back to the retired singular key.
+       Call: {{ partial "fm-list.html" (dict "page" . "key" "key-concepts") }}  (or "global-contexts")
+       key-concepts falls back to key_concept / key_concepts; global-contexts to global_context / global_contexts. */ -}}
+{{- $p := .page -}}
+{{- $alts := index (dict "key-concepts" (slice "key-concepts" "key_concepts" "key_concept") "global-contexts" (slice "global-contexts" "global_contexts" "global_context")) .key | default (slice .key) -}}
+{{- $out := slice -}}
+{{- range $alts -}}
+  {{- if not $out -}}
+    {{- with index $p.Params . -}}
+      {{- if reflect.IsSlice . -}}{{- $out = . -}}{{- else -}}{{- $out = slice . -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

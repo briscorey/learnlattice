@@ -81,7 +81,7 @@
     <h2>Annotated Student Work</h2>
     <p>Real student responses at levels 3-4, 5-6, and 7-8, with detailed annotations explaining every level.</p>
 
-    {{ $allExemplars := where (where .Site.RegularPages "Section" "resources") "Params.tags" "intersect" (slice "Annotated Student Work") }}
+    {{ $allExemplars := where (partialCached "resources-live.html" site "live") "Params.tags" "intersect" (slice "Annotated Student Work") }}
 
     {{ range $criterion := slice "A" "B" "C" "D" }}
       {{ $tag := printf "Criterion %s" $criterion }}

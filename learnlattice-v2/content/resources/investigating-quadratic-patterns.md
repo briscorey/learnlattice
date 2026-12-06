@@ -1,5 +1,5 @@
 ---
-title: "Investigating Quadratic Patterns"
+title: "Quadratic Patterns: MYP Criterion B (Grades 8–9)"
 date: 2026-01-05
 description: "Students explore growth patterns where the second differences are constant, discovering quadratic relationships through hands-on pattern building and systematic tabulation."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 4"
 math_topic: "Algebra"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion B"
   - "Algebra"
@@ -25,10 +25,11 @@ related_concepts:
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Non-linear patterns reveal more complex relationships that require new mathematical tools to describe."
+reasoning_branch: "Numerical and abstract reasoning"
 difficulty: "exceeding"
 duration: "1–2 lessons"
 hook: "The first differences keep changing. But what about the differences OF the differences?"
-seo_title: "Investigating Quadratic Patterns | MYP Resource"
+seo_title: "Quadratic Patterns: MYP Criterion B (Grades 8–9) | LearnLattice"
 seo_description: "Students explore growth patterns where the second differences are constant, discovering quadratic relationships through hands-on pattern building and…"
 teacher_moves:
   - title: "Start with the table, not the formula"

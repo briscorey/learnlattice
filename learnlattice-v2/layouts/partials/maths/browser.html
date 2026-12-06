@@ -1,0 +1,45 @@
+{{- /* maths/browser.html: grade, criterion, type (and topic) filters over a grid of maths cards.
+       Call with (dict "items" (partial "maths/collect.html" "") "topics" true "heading" "Find a task")
+       Filtering is client-side in /js/maths-hub.js; the URL keeps the state (?grade=7&crit=B&type=exemplar&topic=algebra). */ -}}
+{{- $items := .items -}}
+{{- $types := slice "Thinking Task" "Three-Act Task" "Investigation" "Criterion B Pack" "Summative Task" "Exemplar" "IDU" "Explainer" "Worked Example" "Maths Lab" "Game" -}}
+{{- $branches := slice (dict "k" "number-sense" "n" "Number" "i" "🔢") (dict "k" "fractions" "n" "Fractions & ratios" "i" "½") (dict "k" "algebra" "n" "Algebra" "i" "𝑥") (dict "k" "geometry" "n" "Geometry" "i" "📐") (dict "k" "statistics" "n" "Statistics & probability" "i" "🎲") -}}
+<section class="mh-browse" id="browse" aria-labelledby="mh-browse-h" data-mh-browser>
+  <div class="mh-browse-head">
+    <h2 id="mh-browse-h">{{ .heading | default "Find a task" }}</h2>
+    <label class="mh-search"><span aria-hidden="true">🔎</span><input type="search" data-mh-q placeholder="Search: patterns, Pythagoras, survey…" aria-label="Search these tasks"></label>
+  </div>
+  <div class="mh-filterbox">
+  {{- if .topics }}
+  <div class="mh-frow" role="group" aria-label="Filter by topic">
+    <span class="mh-flabel">Topic</span>
+    {{- range $branches }}{{ $k := .k }}{{ $n := 0 }}{{ range $items }}{{ if eq .info.branch $k }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+    {{- if $n }}<button type="button" class="mh-chip b-{{ .k }}" data-f="topic" data-v="{{ .k }}" aria-pressed="false"><span aria-hidden="true">{{ .i }}</span> {{ .n }} <i>{{ $n }}</i></button>{{ end }}
+    {{- end }}
+  </div>
+  {{- end }}
+  <div class="mh-frow" role="group" aria-label="Filter by grade">
+    <span class="mh-flabel">Grade</span>
+    {{- range slice "6" "7" "8" "9" }}{{ $g := . }}{{ $n := 0 }}{{ range $items }}{{ if in .info.grades $g }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+    {{- if $n }}<button type="button" class="mh-gchip" data-f="grade" data-v="{{ . }}" aria-pressed="false" aria-label="Grade {{ . }} ({{ $n }})">{{ . }}</button>{{ end }}
+    {{- end }}
+  </div>
+  <div class="mh-frow" role="group" aria-label="Filter by MYP criterion">
+    <span class="mh-flabel">Criterion</span>
+    {{- range slice "A" "B" "C" "D" }}{{ $c := . }}{{ $n := 0 }}{{ range $items }}{{ if in .info.crit $c }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+    {{- if $n }}<button type="button" class="mh-cchip cr-{{ lower . }}" data-f="crit" data-v="{{ . }}" aria-pressed="false" aria-label="Criterion {{ . }} ({{ $n }})"><b>{{ . }}</b> <i>{{ $n }}</i></button>{{ end }}
+    {{- end }}
+  </div>
+  <div class="mh-frow" role="group" aria-label="Filter by type of task">
+    <span class="mh-flabel">Type</span>
+    {{- range $types }}{{ $t := . }}{{ $n := 0 }}{{ range $items }}{{ if eq .info.type $t }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+    {{- if $n }}<button type="button" class="mh-tchip" data-f="type" data-v="{{ urlize . }}" aria-pressed="false">{{ cond (eq . "Game") "Warm-up game" . }} <i>{{ $n }}</i></button>{{ end }}
+    {{- end }}
+  </div>
+  </div>
+  <p class="mh-count" aria-live="polite"><b data-mh-n>{{ len $items }}</b> <span data-mh-noun>tasks</span> <button type="button" class="mh-clear" data-mh-reset hidden>Clear filters</button></p>
+  <div class="mh-grid">
+    {{- range $items }}{{ partial "maths/card.html" . }}{{ end }}
+  </div>
+  <p class="mh-empty" hidden>No task matches all of those filters yet. <button type="button" data-mh-reset>Clear filters</button></p>
+</section>

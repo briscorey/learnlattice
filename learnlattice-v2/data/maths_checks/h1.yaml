@@ -1,0 +1,26 @@
+# Agent H1 (Phase 1 maths structure): front-matter conventions pinned on pages that had a specific fault.
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Orphaned print handout linked from the page (static/handouts/probability-die.html)
+  contains: ['handout_url: "/handouts/probability-die.html"']
+
+- page: resources/nutrition-labels-do-the-numbers-add-up
+  what: MYP 4-5 tier word "standard" was used as difficulty on a Grade 6-7 page
+  contains: ['difficulty: "meeting"']
+  forbid: ['difficulty: "standard"', "Investigation Pack"]
+
+- page: resources/criterion-b-exemplar-geometry
+  what: Singular key_concept/global_context moved to the plural taxonomy keys
+  contains: ["key-concepts:", "global-contexts:"]
+  forbid: ["key_concept:", "global_context:"]
+
+- page: resources/criterion-b-assessment-data-investigation
+  what: Retitled away from "Criterion B Assessment" (title regex in single.html); tag keeps the three-answers visual
+  contains: ['- "Annotated Student Work"']
+
+- page: resources/criterion-b-assessment-geometric-investigation
+  what: Retitled away from "Criterion B Assessment"; tag keeps the three-answers visual
+  contains: ['- "Annotated Student Work"']
+
+- page: resources/criterion-b-assessment-number-patterns
+  what: Retitled away from "Criterion B Assessment"; tag keeps the three-answers visual
+  contains: ['- "Annotated Student Work"']

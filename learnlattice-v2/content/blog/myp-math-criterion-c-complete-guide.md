@@ -68,7 +68,7 @@ Hours of practice, Test score (%)
 
 ## Free Criterion C Resources on LearnLattice
 
-- [Does Height Predict Shoe Size?](/resources/does-height-predict-shoe-size/). Grade 8, Grade 9
+- [Height vs Armspan Scatter Graphs](/resources/grade-8-scatter-graphs-investigation/). Grade 8, Grade 9
 - [Survey Your School](/resources/grade-6-survey-your-school-investigation/). Grade 6, Grade 7
 - [Why Do Bees Build Hexagons?](/resources/grade-6-tessellation-explorer-investigation/). Grade 6, Grade 7
 - [Is This Die Cheating?](/resources/is-this-die-cheating-probability-investigation/). Grade 7, Grade 8

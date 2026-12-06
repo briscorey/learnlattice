@@ -24,8 +24,8 @@ key-concepts:
   - "Systems"
 global-contexts:
   - "Scientific and Technical Innovation"
-statement_of_inquiry: "An object in orbit is governed by a single force — gravity. yet it never falls to the ground, because its forward motion curves its path at the same rate as the surface curves away."
-formula: "v = √(GM/r) — orbital velocity depends on altitude, not on the mass of the satellite"
+statement_of_inquiry: "An object in orbit is acted on by a single force, gravity, yet it never reaches the ground, because the surface curves away beneath its forward motion as fast as it falls."
+formula: "v = √(GM/r): orbital speed depends on the orbit radius, not on the mass of the satellite"
 
 btc_practices:
   - "Visibly Random Groups"
@@ -35,9 +35,9 @@ download_url: ""
 download_label: "Investigation Pack PDF"
 teacher_moves:
   - title: "Newton's cannonball"
-    description: "Draw a mountain with a cannon on top. Fire horizontally. The ball falls and hits the ground. Fire faster — it falls further before hitting. Fire fast enough — it falls around the curve of the Earth. It never stops falling. It is in orbit."
+    description: "Draw a mountain with a cannon on top. Fire horizontally. The ball falls and hits the ground. Fire faster: it lands further away. Fire fast enough: it falls around the curve of the Earth. It never stops falling. It is in orbit."
   - title: "The ISS is falling"
-    description: "The International Space Station falls toward Earth at the same rate as a dropped ball. But it is also moving sideways at 28,000 km/h. So it falls around Earth rather than into it. Astronauts float because they are in free fall — not because there is no gravity."
+    description: "The International Space Station falls toward Earth at the same rate as a dropped ball. But it is also moving sideways at 28,000 km/h. So it falls around Earth rather than into it. Astronauts float because they are in free fall, not because there is no gravity."
   - title: "Use the ISS tracker"
     description: "Show the live ISS position (spotthestation.nasa.gov). It orbits every 92 minutes. That is real. Students can watch it move."
 
@@ -49,7 +49,7 @@ hints:
 
 difficulty: "exceeding"
 duration: "2 lessons"
-hook: "The ISS is falling toward Earth right now. It has been falling for 25 years. Why has it not hit the ground?"
+hook: "The ISS is falling toward Earth right now. It has been falling for more than 25 years. Why has it not hit the ground?"
 self_check:
 - level: Getting started
   items:
@@ -70,14 +70,14 @@ self_check:
 misconceptions:
 - myth: "There is no gravity in space"
   why: "Astronauts float, so there must be no gravity"
-  truth: "At ISS altitude (400 km), gravity is about 89% as strong as on Earth's surface. Astronauts float because they are in free fall — the station and everything in it is falling at the same rate."
+  truth: "At ISS altitude (400 km), gravity is about 89% as strong as on Earth's surface. Astronauts float because they are in free fall: the station and everything in it is falling at the same rate."
 - myth: "Satellites need engines to stay in orbit"
   why: "Things on Earth slow down and stop"
-  truth: "In the vacuum of space, there is no air resistance. Once an object reaches orbital velocity, no engine is needed. It will orbit indefinitely. Newton's first law."
+  truth: "Once an object reaches orbital speed, no engine is needed to keep it going round: gravity bends its path and Newton's first law does the rest. Low satellites such as the ISS skim the very thin upper atmosphere, so drag slowly lowers them and they need an occasional boost, but the boost only replaces what drag removes."
 - myth: "Higher satellites move faster"
   why: "You need more energy to get higher"
-  truth: "Higher satellites orbit MORE SLOWLY. The ISS at 400 km orbits in 92 minutes. GPS satellites at 20,200 km orbit in 12 hours. Geostationary satellites at 35,786 km orbit in exactly 24 hours."
-timeline: "0-5 min: The ISS is falling. It has been falling for 25 years. Discuss. | 5-15 min: Newton's cannonball — draw on whiteboards, increase speed progressively. | 15-25 min: Ball-drop vs horizontal throw — demonstrate that vertical fall rate is identical. | 25-35 min: ISS tracker — observe the real orbit. Calculate orbital speed from circumference and period. | 35-45 min: Why do astronauts float? Construct the free-fall explanation."
+  truth: "Higher satellites orbit MORE SLOWLY. The ISS at 400 km orbits in 92 minutes. GPS satellites at 20,200 km orbit in 12 hours. Geostationary satellites at 35,786 km orbit once every 23 hours 56 minutes (one turn of Earth relative to the stars), so they stay above the same point."
+timeline: "0-5 min: The ISS is falling. It has been falling for more than 25 years. Discuss. | 5-15 min: Newton's cannonball: draw on whiteboards, increase speed progressively. | 15-25 min: Ball-drop vs horizontal throw: demonstrate that vertical fall rate is identical. | 25-35 min: ISS tracker: observe the real orbit. Calculate orbital speed from circumference and period. | 35-45 min: Why do astronauts float? Construct the free-fall explanation."
 sentence_starters:
   describing:
   - "When a ball is thrown horizontally, gravity causes it to..."
@@ -95,7 +95,7 @@ listen_for:
 - level: 5-6
   phrase: "It IS falling, but Earth curves away at the same rate, so it keeps missing the ground"
 - level: 7-8
-  phrase: "Orbital velocity is the speed at which the rate of falling matches the curvature of the planet — it depends on the radius of the orbit and the strength of gravity at that distance"
+  phrase: "Orbital velocity is the speed at which the rate of falling matches the curvature of the planet; it depends on the radius of the orbit and the strength of gravity at that distance"
 journal_prompts:
 - "What is the most counterintuitive thing you learned today?"
 - "If the ISS suddenly stopped moving forward, what would happen?"
@@ -103,22 +103,22 @@ journal_prompts:
 seo_title: "What Keeps Satellites in Orbit? | LearnLattice"
 seo_description: "Free MYP Space Science investigation exploring orbital mechanics through Newton's cannonball, ISS tracking data, and the counterintuitive insight that orbiting means perpetually falling."
 exit_ticket:
-- "What is the key pattern or formula you discovered today?"
-- "Give one example that shows your finding works and explain why."
+- "Explain in two sentences why the ISS does not crash into Earth, using the words falling and sideways."
+- "Astronauts float on the ISS. Is there gravity there? Explain what is really happening."
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 differentiated:
-  approaching: "Follow the guided procedure. Focus on careful observations and recording data accurately."
-  meeting: "Complete the investigation independently. Explain patterns using evidence and scientific reasoning."
-  exceeding: "Design an extension experiment. Evaluate your method and identify limitations."
+  approaching: "Draw Newton's cannonball at three speeds and explain in one sentence why the ISS does not fall to the ground."
+  meeting: "Complete the ISS calculation in Part C and explain why astronauts float using the idea of free fall."
+  exceeding: "Complete Part D and explain, using the calculations, why higher satellites move more slowly."
 ---
 
 ## The Hook
 
-Show the live position of the International Space Station. It is moving at 28,000 kilometres per hour. It orbits Earth every 92 minutes. Six humans live on it.
+Show the live position of the International Space Station. It is moving at about 28,000 kilometres per hour. It orbits Earth every 92 minutes. A crew of around seven people lives on it.
 
-Now say: **"The ISS is falling toward Earth. Right now. It has been falling since 1998. It never stops falling. Why has it not hit the ground?"**
+Now say: **"The ISS is falling toward Earth. Right now. It has been falling since its first module was launched in 1998. It never stops falling. Why has it not hit the ground?"**
 
-Let students discuss for 60 seconds. Most will say "no gravity in space" or "it is too high." Both are wrong. There IS gravity at ISS altitude — about 89% of surface gravity. And it is not too high — it is only 400 km up, about the distance from Beijing to Jinan.
+Let students discuss for 60 seconds. Most will say "no gravity in space" or "it is too high." Both are wrong. There IS gravity at ISS altitude: about 89% of surface gravity. And it is not too high: it is only about 400 km up, roughly the distance from Beijing to Jinan.
 
 The real answer: **the ISS falls toward Earth, but it is also moving sideways so fast that the ground curves away at the same rate it falls. An orbit is not about escaping gravity. It is about falling and missing.**
 
@@ -139,7 +139,7 @@ The real answer: **the ISS falls toward Earth, but it is also moving sideways so
   <span class="tm-phase-time">0–5 min</span>
   <div class="tm-phase-body">
     <div class="tm-phase-title">The falling ISS</div>
-    <p>Show the live tracker. Students see the dot moving in real time. "That dot represents 420 tonnes of metal with 6 humans inside, moving at 28,000 km/h, falling toward Earth continuously. Why does it not crash?"</p>
+    <p>Show the live tracker. Students see the dot moving in real time. "That dot represents 420 tonnes of metal with people inside, moving at 28,000 km/h, falling toward Earth continuously. Why does it not crash?"</p>
   </div>
 </div>
 
@@ -147,7 +147,7 @@ The real answer: **the ISS falls toward Earth, but it is also moving sideways so
   <span class="tm-phase-time">5–15 min</span>
   <div class="tm-phase-body">
     <div class="tm-phase-title">Newton's cannonball</div>
-    <p>On whiteboards: draw a tall mountain with a cannon on top. Fire horizontally at low speed — the ball arcs and hits nearby. Faster — lands further. Faster still — the ball travels so far that Earth's curvature matters. At one specific speed, the ball falls at the same rate as the ground curves away. It falls forever. That speed is orbital velocity.</p>
+    <p>On whiteboards: draw a tall mountain with a cannon on top. Fire horizontally at low speed: the ball arcs and hits nearby. Faster: it lands further away. Faster still: the ball travels so far that Earth's curvature matters. At one specific speed, the ball falls at the same rate as the ground curves away. It falls forever. That speed is orbital velocity.</p>
   </div>
 </div>
 
@@ -163,23 +163,23 @@ The real answer: **the ISS falls toward Earth, but it is also moving sideways so
   <span class="tm-phase-time">25–35 min</span>
   <div class="tm-phase-body">
     <div class="tm-phase-title">Calculate orbital speed</div>
-    <p>The ISS orbits in 92 minutes at 400 km altitude. Radius of orbit = 6371 + 400 = 6771 km. Circumference = 2πr = 42,544 km. Speed = 42,544 / (92/60) = 27,744 km/h. Students compute this themselves and discover that the published ISS speed (27,600 km/h) matches. The physics works.</p>
+    <p>The ISS orbits in 92 minutes at 400 km altitude. Radius of orbit = 6371 + 400 = 6771 km. Circumference = 2πr = 42,544 km. Speed = 42,544 / (92/60) ≈ 27,746 km/h. Students compute this themselves and discover that it is within about 1% of the published ISS speed (about 27,600 km/h). The physics works.</p>
   </div>
 </div>
 
 <div class="tm-callout tm-callout--listen">
   <strong>What you are listening for</strong>
-  <p>"It is falling but keeps missing" — they have the core insight. "There IS gravity in space — astronauts float because they are falling" — profound understanding. "If you stopped the ISS, it would fall straight down" — correct consequence. "The Moon is falling toward Earth too" — brilliant extension.</p>
+  <p>"It is falling but keeps missing": they have the core insight. "There IS gravity in space; astronauts float because they are falling": profound understanding. "If you stopped the ISS, it would fall straight down": correct consequence. "The Moon is falling toward Earth too": brilliant extension.</p>
 </div>
 
 <div class="tm-callout tm-callout--eal">
   <strong>EAL scaffold</strong>
-  <p>The cannonball drawing is universal. Draw it step by step: mountain, cannon, arc — low speed. Arc — medium speed. Arc — curve matches Earth. Circle — orbit. The simultaneous ball drop is physical — watch, do not read. For the calculation, the formula 2πr ÷ t uses only numbers. Write the ISS orbit data on the board as a table: altitude, period, circumference, speed.</p>
+  <p>The cannonball drawing is universal. Draw it step by step: mountain, cannon, short arc (low speed), longer arc (medium speed), arc that matches Earth's curve, then a circle (orbit). The simultaneous ball drop is physical: watch, do not read. For the calculation, the formula 2πr ÷ t uses only numbers. Write the ISS orbit data on the board as a table: altitude, period, circumference, speed.</p>
 </div>
 
 <div class="tm-callout tm-callout--dontsay">
   <strong>Do not say this</strong>
-  <p>"There is no gravity in space" — there IS gravity. At ISS altitude, g is about 8.7 m/s². "The satellite is floating" — it is falling. "Astronauts are weightless" — use "in free fall" instead. Weight is the normal force from the floor, and there is none because both astronaut and floor are falling together.</p>
+  <p>"There is no gravity in space": there IS gravity. At ISS altitude, g is about 8.7 m/s². "The satellite is floating": it is falling. "Astronauts are weightless": use "in free fall" instead. Their weight (the pull of gravity on them) is still about 89% of its value on the ground. What disappears is the support force from the floor, because astronaut and floor are falling together, so nothing pushes back on them.</p>
 </div>
 
 </div>
@@ -197,7 +197,7 @@ This investigation builds the concept from a physical demonstration (two balls h
 
 ### Projectile motion
 
-A horizontally thrown object falls at the same rate as a dropped object. Horizontal velocity and vertical acceleration are independent. This principle — the independence of perpendicular motions — is one of the most important in physics.
+A horizontally thrown object falls at the same rate as a dropped object. Horizontal velocity and vertical acceleration are independent. This principle, the independence of perpendicular motions, is one of the most important in physics (ignoring air resistance).
 
 ### Orbital velocity
 
@@ -205,22 +205,24 @@ At any given altitude, there is exactly one speed at which an object will mainta
 
 ### Free fall
 
-Everything in orbit is in free fall — falling toward Earth continuously. Astronauts float not because gravity is absent, but because they and their spacecraft are falling at the same rate. There is no contact force pushing them against the floor, so they experience what we call "weightlessness."
+Everything in orbit is in free fall, falling toward Earth continuously. Astronauts float not because gravity is absent, but because they and their spacecraft are falling at the same rate. There is no contact force pushing them against the floor, so they experience what we call "weightlessness."
 
 ## Investigation Tasks
 
-**Part A. The simultaneous fall**
+**Part A: The simultaneous fall**
 
-Drop one ball from a measured height. Simultaneously launch another ball horizontally from the same height. Time both falls. What do you observe? Repeat with different horizontal speeds. Does horizontal speed affect the time to hit the ground?
+Drop one ball from a measured height (a desk top is enough: nobody stands on chairs or tables). Simultaneously launch another ball horizontally from the same height. Time both falls. What do you observe? Repeat with different horizontal speeds. Does horizontal speed affect the time to hit the ground?
 
-**Part B. Newton's cannonball on whiteboards**
+**Part B: Newton's cannonball on whiteboards**
 
 Draw the Earth (circle) with a mountain. Show the trajectory of a cannonball at increasing speeds. At what point does the trajectory become an orbit? What would happen at even faster speeds? (Elliptical orbit, then escape velocity.)
 
-**Part C. ISS orbital calculation**
+**Part C: ISS orbital calculation**
 
 The ISS orbits at approximately 400 km altitude with a period of 92 minutes. Calculate: the orbital radius, the orbital circumference, and the orbital speed. Compare your calculated speed to published values.
 
-**Part D. Satellite comparison**
+**Part D: Satellite comparison**
 
 Research three real satellites at different altitudes: ISS (400 km), GPS (20,200 km), and geostationary (35,786 km). For each, find the orbital period and speed. What pattern do you notice? Why do higher satellites orbit more slowly?
+
+> **Teacher answers (Parts C and D):** ISS: r = 6,371 + 400 = 6,771 km, circumference ≈ 42,544 km, speed ≈ 27,746 km/h (published about 27,600 km/h). GPS: period about 12 hours, speed about 14,000 km/h. Geostationary: period 23 h 56 min, speed about 11,100 km/h. Higher orbits are slower because gravity is weaker further out, so less sideways speed is needed to keep "falling and missing", and the path is longer too.

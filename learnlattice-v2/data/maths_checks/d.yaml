@@ -253,13 +253,13 @@
   contains: ["degrees A 3, B 3, C 2"]
 
 # --- the-fair-share-debate / the-chocolate-bar-problem ---
-- page: resources/the-fair-share-debate
+- page: resources/the-fairness-problem-fractions-inquiry  # moved from the-fair-share-debate (merged by G)
   what: 3/5 = 9/15 and 2/3 = 10/15, so 2/3 is bigger
   compute: "str(Fraction(2, 3) * 15) + '/15 > ' + str(Fraction(3, 5) * 15) + '/15'"
   expect: "10/15 > 9/15"
   fmt: "s"
   contains: ["so 2/3 > 3/5"]
-- page: resources/the-chocolate-bar-problem
+- page: resources/the-fairness-problem-fractions-inquiry  # moved from the-chocolate-bar-problem (merged by G)
   what: Method 2 (half each, then share the last half) gives 2/3
   compute: "str(Fraction(1, 2) + Fraction(1, 6))"
   expect: "2/3"
@@ -298,24 +298,24 @@
   fmt: "d"
   contains: ["there are 5 (two along the top, two down the right, one in the corner)"]
   forbid: ["there are 3 (one on top, one on the right, one in the corner)"]
-- page: resources/the-handshake-problem
+- page: resources/the-staircase-problem-algebra-investigation  # moved from the-handshake-problem (merged by G)
   what: Handshakes for 30 people, n(n-1)/2
   compute: "math.comb(30, 2)"
   expect: "435"
   fmt: "d"
-- page: resources/the-handshake-problem
+- page: resources/the-staircase-problem-algebra-investigation  # moved from the-handshake-problem (merged by G)
   what: Handshakes for 6 people (table row), n(n-1)/2
   compute: "6 * 5 // 2"
   expect: "15"
   fmt: "d"
-  contains: ["| 6 | 15 |"]
-- page: resources/the-impossible-triangle
+  contains: ["4 people, 6; 6 people, 15"]
+- page: resources/impossible-shapes-geometry-investigation  # moved from the-impossible-triangle (merged by G)
   what: Third side with sides 5 and 8 lies strictly between 3 and 13
   compute: "str(8 - 5) + 'cm and ' + str(8 + 5) + 'cm'"
   expect: "3cm and 13cm"
   fmt: "s"
   forbid: ["3.01cm to 12.99cm"]
-- page: resources/the-impossible-triangle
+- page: resources/impossible-shapes-geometry-investigation  # moved from the-impossible-triangle (merged by G)
   what: Quick-check whole-number third sides for 7 and 12
   compute: "str(min(c for c in range(1, 40) if 7 + 12 > c and 7 + c > 12)) + ' cm to ' + str(max(c for c in range(1, 40) if 7 + 12 > c and 7 + c > 12))"
   expect: "6 cm to 18"
@@ -458,17 +458,17 @@
   compute: "1000 * math.sqrt(2 * 0.12 / 9.8)"
   expect: "156"
   fmt: ".0f"
-- page: resources/the-recipe-disaster
+- page: resources/ratio-recipe-investigation  # moved from the-recipe-disaster (merged by G)
   what: Milk for 10 people (3/4 cup x 5/2)
   compute: "str(int(Fraction(3, 4) * Fraction(5, 2))) + {Fraction(7, 8): '⅞', Fraction(3, 4): '¾', Fraction(1, 2): '½'}[Fraction(3, 4) * Fraction(5, 2) % 1] + ' cups'"
   expect: "1⅞ cups"
   fmt: "s"
-- page: resources/the-recipe-disaster
+- page: resources/ratio-recipe-investigation  # moved from the-recipe-disaster (merged by G)
   what: Flour for 10 people (1 1/2 cups x 5/2)
   compute: "str(int(Fraction(3, 2) * Fraction(5, 2))) + {Fraction(7, 8): '⅞', Fraction(3, 4): '¾', Fraction(1, 2): '½'}[Fraction(3, 2) * Fraction(5, 2) % 1] + ' cups'"
   expect: "3¾ cups"
   fmt: "s"
-- page: resources/the-recipe-disaster
+- page: resources/ratio-recipe-investigation  # moved from the-recipe-disaster (merged by G)
   what: People served by 2 cups of flour (whole people)
   compute: "int(Fraction(2) / Fraction(3, 2) * 4)"
   expect: "5"
@@ -506,19 +506,19 @@
   forbid: ["$0.444...$", "$0.666...$", "Most powerful. advanced", "they are the same real number expressed\" ", "Students C and D have correct conclusions via valid reasoning"]
 
 # --- the-taste-test-trap / the-weighing-puzzle / the-shadow-stick ---
-- page: resources/the-taste-test-trap
+- page: resources/the-misleading-graph-statistics-investigation  # moved from the-taste-test-trap (merged by G)
   what: P(9 or more correct out of 10) by guessing
   compute: "sum(math.comb(10, k) for k in range(9, 11)) / 2**10 * 100"
   expect: "1.1"
   fmt: ".1f"
-- page: resources/the-taste-test-trap
+- page: resources/the-misleading-graph-statistics-investigation  # moved from the-taste-test-trap (merged by G)
   what: P(7 or more correct out of 10) by guessing (not "exactly 7")
   compute: "sum(math.comb(10, k) for k in range(7, 11)) / 2**10 * 100"
   expect: "17.2"
   fmt: ".1f"
   contains: ["**7 or more correct** has probability 17.2%"]
   forbid: ["Getting **7 correct** has probability 17.2%"]
-- page: resources/the-taste-test-trap
+- page: resources/the-misleading-graph-statistics-investigation  # moved from the-taste-test-trap (merged by G)
   what: P(15 or more correct out of 20) by guessing
   compute: "sum(math.comb(20, k) for k in range(15, 21)) / 2**20 * 100"
   expect: "2.1"
@@ -593,12 +593,12 @@
   compute: "(60 * 40 * 80) / (60 * 40 * 2 / 10)"
   expect: "400"
   fmt: ".0f"
-- page: resources/three-act-the-penny-pyramid
+- page: resources/the-power-of-doubling  # moved from three-act-the-penny-pyramid (merged by G)
   what: Day 30 value, 2^29 cents
   compute: "2**29 / 100"
   expect: "5,368,709.12"
   fmt: ",.2f"
-- page: resources/three-act-the-penny-pyramid
+- page: resources/the-power-of-doubling  # moved from three-act-the-penny-pyramid (merged by G)
   what: First day above $1,000,000 is day 28
   compute: "'Day ' + str(min(n for n in range(1, 31) if 2**(n - 1) / 100 > 1e6))"
   expect: "Day 28"

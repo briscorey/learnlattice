@@ -1,5 +1,5 @@
 ---
-title: "Investigating Simultaneous Equations Through Balances"
+title: "Simultaneous Equations with Balances: MYP Criterion B (Grades 8–9)"
 date: 2026-03-13
 description: "Students use balance puzzles and systematic trial to investigate when two linear relationships are simultaneously true, building intuition for solving simultaneous equations."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 4"
 math_topic: "Algebra"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion B"
   - "Algebra"
@@ -24,10 +24,11 @@ related_concepts:
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "When multiple constraints operate together, the solution space narrows to reveal specific relationships."
+reasoning_branch: "Numerical and abstract reasoning"
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "A burger and two drinks cost $11. Two burgers and a drink cost $13. What does each item cost?"
-seo_title: "Investigating Simultaneous Equations Through Balances"
+seo_title: "Simultaneous Equations with Balances: MYP Criterion B (Grades 8–9)"
 seo_description: "Students use balance puzzles and systematic trial to investigate when two linear relationships are simultaneously true, building intuition for solving…"
 teacher_moves:
   - title: "Start with the table, not the formula"

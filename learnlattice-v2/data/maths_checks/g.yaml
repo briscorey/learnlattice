@@ -1,0 +1,138 @@
+# Agent G (Phase 1 cluster merges). Checks for content moved into the main page of each
+# merged cluster. Checks that already existed on absorbed pages were retargeted in place
+# (in b/c/d/z.yaml) with a "moved from" comment.
+
+# --- the-power-of-doubling (absorbed three-act-the-penny-pyramid) ---
+- page: resources/the-power-of-doubling
+  what: Running total first passes $1,000,000 on day 27, (2^27 - 1) cents
+  compute: "(2**27 - 1) / 100"
+  expect: "1,342,177.27"
+  fmt: ",.2f"
+  contains: ["on day 27"]
+- page: resources/the-power-of-doubling
+  what: Tripling sequel, day-30 payment 3^29 cents
+  compute: "3**29 / 100"
+  expect: "686,303,773,648.83"
+  fmt: ",.2f"
+- page: resources/the-power-of-doubling
+  what: Tripled answer is more than 100,000 times the doubled one (1.5^29)
+  compute: "'more than 100,000 times' if 1.5**29 > 100000 else 'no'"
+  expect: "more than 100,000 times"
+  fmt: "s"
+- page: resources/the-power-of-doubling
+  what: Exact doubling time at 7% a year
+  compute: "math.log(2) / math.log(1.07)"
+  expect: "10.2"
+  fmt: ".1f"
+- page: resources/the-power-of-doubling
+  what: Bacteria after 72 doublings, about 4.7 x 10^21
+  compute: "2**72 / 1e21"
+  expect: "4.7"
+  fmt: ".1f"
+- page: resources/the-power-of-doubling
+  what: Days for doubling infections to pass one million from 1 person
+  compute: "min(n for n in range(1, 40) if 2**n >= 10**6)"
+  expect: "20"
+  fmt: "d"
+  contains: ["1,048,576, so about 20 days"]
+
+- page: resources/the-power-of-doubling
+  what: Misconception truth, the last ten days produce over 99.9% of the running total
+  compute: "'over 99.9%' if ((2**30 - 1) - (2**20 - 1)) / (2**30 - 1) > 0.999 else 'no'"
+  expect: "over 99.9%"
+  fmt: "s"
+
+# --- how-many-fish-in-the-lake (absorbed grade-9-statistical-sampling-investigation) ---
+- page: resources/how-many-fish-in-the-lake
+  what: Grade 9 warm-up bead estimate (20 marked, 20 drawn, 4 marked)
+  compute: "20 * 20 / 4"
+  expect: "100"
+  fmt: ".0f"
+  contains: ["\\frac{20 \\times 20}{4} = 100"]
+- page: resources/how-many-fish-in-the-lake
+  what: Exit ticket question data (50 marked, 40 recaptured, 8 marked) gives 250, and the 2017/2022 porpoise survey figures
+  compute: "50 * 40 / 8"
+  expect: "250"
+  fmt: ".0f"
+  contains: ["recapture 40 fish, of which 8 are marked", "about 1,012", "about 1,249 in 2022"]
+
+# --- ratio-recipe-investigation (absorbed the-recipe-disaster; shell the-recipe-scaling-problem deleted) ---
+- page: resources/ratio-recipe-investigation
+  what: Part D answers for 7 people (factor 7/4) from 1 1/2 cups flour and 3/4 cup milk
+  compute: "str(int(Fraction(3, 2) * Fraction(7, 4))) + {Fraction(1, 8): '⅛', Fraction(3, 8): '⅜', Fraction(5, 8): '⅝', Fraction(1, 4): '¼', Fraction(1, 2): '½', Fraction(3, 4): '¾', Fraction(5, 16): ' 5/16', Fraction(13, 16): ' 13/16'}[Fraction(3, 2) * Fraction(7, 4) % 1] + ' cups flour, 3½ eggs, ' + str(int(Fraction(3, 4) * Fraction(7, 4))) + {Fraction(1, 8): '⅛', Fraction(3, 8): '⅜', Fraction(5, 8): '⅝', Fraction(1, 4): '¼', Fraction(1, 2): '½', Fraction(3, 4): '¾', Fraction(5, 16): ' 5/16', Fraction(13, 16): ' 13/16'}[Fraction(3, 4) * Fraction(7, 4) % 1] + ' cups milk'"
+  expect: "2⅝ cups flour, 3½ eggs, 1 5/16 cups milk"
+  fmt: "s"
+- page: resources/ratio-recipe-investigation
+  what: Part D answers for 15 people (factor 15/4)
+  compute: "str(int(Fraction(3, 2) * Fraction(15, 4))) + {Fraction(1, 8): '⅛', Fraction(3, 8): '⅜', Fraction(5, 8): '⅝', Fraction(1, 4): '¼', Fraction(1, 2): '½', Fraction(3, 4): '¾', Fraction(5, 16): ' 5/16', Fraction(13, 16): ' 13/16'}[Fraction(3, 2) * Fraction(15, 4) % 1] + ' cups flour, 7½ eggs, ' + str(int(Fraction(3, 4) * Fraction(15, 4))) + {Fraction(1, 8): '⅛', Fraction(3, 8): '⅜', Fraction(5, 8): '⅝', Fraction(1, 4): '¼', Fraction(1, 2): '½', Fraction(3, 4): '¾', Fraction(5, 16): ' 5/16', Fraction(13, 16): ' 13/16'}[Fraction(3, 4) * Fraction(15, 4) % 1] + ' cups milk'"
+  expect: "5⅝ cups flour, 7½ eggs, 2 13/16 cups milk"
+  fmt: "s"
+- page: resources/ratio-recipe-investigation
+  what: Part D answers for 100 people (factor 25)
+  compute: "str(int(Fraction(3, 2) * 25)) + {Fraction(1, 8): '⅛', Fraction(3, 8): '⅜', Fraction(5, 8): '⅝', Fraction(1, 4): '¼', Fraction(1, 2): '½', Fraction(3, 4): '¾', Fraction(5, 16): ' 5/16', Fraction(13, 16): ' 13/16'}[Fraction(3, 2) * 25 % 1] + ' cups flour, 50 eggs, ' + str(int(Fraction(3, 4) * 25)) + {Fraction(1, 8): '⅛', Fraction(3, 8): '⅜', Fraction(5, 8): '⅝', Fraction(1, 4): '¼', Fraction(1, 2): '½', Fraction(3, 4): '¾', Fraction(5, 16): ' 5/16', Fraction(13, 16): ' 13/16'}[Fraction(3, 4) * 25 % 1] + ' cups milk'"
+  expect: "37½ cups flour, 50 eggs, 18¾ cups milk"
+  fmt: "s"
+
+# --- the-shadow-stick (G8-9 extension of light-and-shadows-investigation) ---
+- page: resources/the-shadow-stick
+  what: Rounded Eratosthenes figures (40,000 km) are within 0.2% of 40,075 km; old "within 2%" claim gone
+  compute: "(40075 - 360 / 7.2 * 800) / 40075 * 100"
+  fmt: "within {:.1f}%"
+  expect: "within 0.2%"
+  forbid: ["He was off by less than 2%", "within 2% of the modern value"]
+
+# --- impossible-shapes-geometry-investigation (absorbed the-impossible-triangle) ---
+- page: resources/impossible-shapes-geometry-investigation
+  what: Part E1 answers, which side sets satisfy the strict triangle inequality
+  compute: "'; '.join(', '.join(map(str, t)) for t in [(3, 4, 5), (3, 4, 7), (3, 4, 8), (5, 5, 5), (2, 3, 6), (5, 5, 9), (1, 1, 2), (6, 7, 8)] if sorted(t)[0] + sorted(t)[1] > sorted(t)[2])"
+  expect: "3, 4, 5; 5, 5, 5; 5, 5, 9; 6, 7, 8"
+  fmt: "s"
+  contains: ["Not triangles: 3, 4, 7 and 1, 1, 2"]
+
+# --- the-fairness-problem-fractions-inquiry (absorbed the-fair-share-debate, the-chocolate-bar-problem) ---
+- page: resources/the-fairness-problem-fractions-inquiry
+  what: Part A2 shares (3 bars/4, 5 bars/2, 1 bar/5, 4 bars/6 simplified)
+  compute: "'(4) 4/6 = ' + str(Fraction(4, 6)) + ' each'"
+  expect: "(4) 4/6 = 2/3 each"
+  fmt: "s"
+  contains: ["(1) 3/4 each", "(2) 5/2 = 2½ bars each", "1/3 = 2/6 = 3/9 = 4/12; 2/5 = 4/10 = 6/15 = 8/20; 3/4 = 6/8 = 9/12 = 12/16"]
+
+# --- grade-8-scatter-graphs-investigation (absorbed does-height-predict-shoe-size) ---
+- page: resources/grade-8-scatter-graphs-investigation
+  what: Headline study r = 0.73 falls in the page's own "strong" band (0.7 to 1)
+  compute: "'strong' if 0.7 <= 0.73 < 1 else 'not strong'"
+  expect: "strong"
+  fmt: "s"
+  contains: ["(r = 0.73)", "0.7 ≤ |r| < 1: strong"]
+
+# --- the-misleading-graph-statistics-investigation (absorbed the-survey-that-lies, the-taste-test-trap; shell analysing-advertising-claims deleted) ---
+- page: resources/the-misleading-graph-statistics-investigation
+  what: Part E homework survey, mean 4 and median 1.5 of the six answers
+  compute: "(statistics.mean([1, 1.5, 1.5, 1.5, 3.5, 15]), statistics.median([1, 1.5, 1.5, 1.5, 3.5, 15]))"
+  fmt: "The mean is {0[0]:.0f} hours, pulled up by one student who reported 15 hours. The median is {0[1]} hours."
+  expect: "The mean is 4 hours, pulled up by one student who reported 15 hours. The median is 1.5 hours."
+  forbid: ["The median was 1.5 hours."]
+- page: resources/the-misleading-graph-statistics-investigation
+  what: Part E screen-time graph, 1.8 to 2.1 hours is about a 17% rise
+  compute: "(2.1 - 1.8) / 1.8 * 100"
+  fmt: "The real increase is about {:.0f}%."
+  expect: "The real increase is about 17%."
+  forbid: ["Screen time has increased 300% since 2010"]
+- page: resources/the-misleading-graph-statistics-investigation
+  what: Part E, bars measured from a 1.5-hour baseline look twice as tall
+  compute: "'twice' if round((2.1 - 1.5) / (1.8 - 1.5), 6) == 2 else 'not twice'"
+  fmt: "so the later bar looks {} as tall"
+  expect: "so the later bar looks twice as tall"
+- page: resources/the-misleading-graph-statistics-investigation
+  what: Part F, P(exactly 7 of 10) and P(8 or more of 10) by guessing
+  compute: "(math.comb(10, 7) / 2**10 * 100, sum(math.comb(10, k) for k in range(8, 11)) / 2**10 * 100)"
+  fmt: "exactly 7 has probability {0[0]:.1f}%): **not significant**. Even 8 or more ({0[1]:.1f}%)"
+  expect: "exactly 7 has probability 11.7%): **not significant**. Even 8 or more (5.5%)"
+
+# --- the-staircase-problem-algebra-investigation (absorbed the-handshake-problem as Part E) ---
+- page: resources/the-staircase-problem-algebra-investigation
+  what: Handshakes for n people equal the (n-1)-step staircase, T(n-1) = n(n-1)/2, for n = 2..30
+  compute: "'staircase, T(n-1)' if all(n * (n - 1) // 2 == sum(range(1, n)) for n in range(2, 31)) else 'no'"
+  fmt: "s"
+  expect: "staircase, T(n-1)"
+  contains: ["4 people, 6; 6 people, 15", "30 × 29 ÷ 2 = 435"]

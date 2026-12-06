@@ -1,0 +1,12 @@
+# Agent F (Phase 1 navigation): hub prose must not point at merged or retired pages.
+- page: subjects/statistics/_index
+  what: Statistics hub is titled for both strands and links no merged page
+  contains: ['title: "Statistics & Probability"', "/resources/criterion-b-assessment-statistical-claims/"]
+  forbid: ["/resources/the-survey-that-lies/", "The Survey That Lies"]
+- page: subjects/geometry/_index
+  what: Geometry hub links the merged impossible-shapes page, not the old triangle page
+  contains: ["/resources/impossible-shapes-geometry-investigation/"]
+  forbid: ["/resources/the-impossible-triangle/", "non-Euclidean thinking"]
+- page: subjects/number-sense/_index
+  what: Number sense hub no longer links the retired Number Climber game
+  forbid: ["/resources/number-climber-game/", "Number Climber"]

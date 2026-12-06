@@ -1,5 +1,5 @@
 ---
-title: Population Prediction
+title: "Population Prediction IDU: MYP Criteria B and D (Grades 8–9)"
 date: 2025-09-09
 description: A single bacterium divides every 20 minutes. Within two days, the colony would weigh more than the Earth. But it doesn't. Why not? This investigation connects exponential growth to ecological
   limits, and asks whether human population growth faces the same constraints.
@@ -14,7 +14,7 @@ year_levels:
 - MYP Year 3
 - MYP Year 4
 resource_types:
-- Investigation Pack
+- "IDU"
 tags:
 - Exponential Growth
 - Ecology
@@ -23,8 +23,11 @@ tags:
 - Interdisciplinary
 - Criterion B
 - Criterion D
-key_concept: Systems
-global_context: Globalization and Sustainability
+reasoning_branch: "Thinking with models"
+key-concepts:
+- "Systems"
+global-contexts:
+- "Globalization and Sustainability"
 statement_of_inquiry: Exponential patterns in natural systems eventually encounter limits, and understanding those limits requires both mathematical models and ecological thinking.
 formula: N = N₀ × 2^(t/d) where d = doubling time
 download_url: ''
@@ -108,7 +111,7 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "Population Prediction | MYP Ecology Crit B & Crit D"
+seo_title: "Population Prediction IDU: MYP Criteria B and D (Grades 8–9)"
 seo_description: "A single bacterium divides every 20 minutes. Within two days, the colony would weigh more than the Earth. But it doesn't. Why not?"
 ---
 

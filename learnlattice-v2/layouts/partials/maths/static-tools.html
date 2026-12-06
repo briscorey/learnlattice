@@ -1,0 +1,34 @@
+{{- /* maths/static-tools.html: the static worked examples (/worked-examples/) and interactive explainers
+       (/interactives/, /understand/) as (dict "worked" … "inter" …). Each entry: u url, t title, d line, b branch.
+       Every page was loaded in a headless browser in Phase 1 with no console errors. Shared by the maths hubs,
+       /students/practise/ and the student dashboard counts. Science worked examples have b = "science". */ -}}
+{{- $worked := slice
+  (dict "u" "/worked-examples/nth-term.html" "t" "Finding the nth term" "d" "Linear sequences, step by step" "b" "algebra")
+  (dict "u" "/worked-examples/solving-linear-equation.html" "t" "Solving a linear equation" "d" "One line of working at a time" "b" "algebra")
+  (dict "u" "/worked-examples/substitution.html" "t" "Substituting into a formula" "d" "Order of operations, every step shown" "b" "algebra")
+  (dict "u" "/worked-examples/distance-time-graphs.html" "t" "Reading distance-time graphs" "d" "Gradient as speed" "b" "algebra")
+  (dict "u" "/worked-examples/speed-distance-time.html" "t" "Speed, distance and time" "d" "Rearranging a formula" "b" "algebra")
+  (dict "u" "/worked-examples/percentage-change.html" "t" "Percentage change" "d" "Increase, decrease and reverse" "b" "fractions")
+  (dict "u" "/worked-examples/unit-conversion.html" "t" "Converting units" "d" "The chain method" "b" "number-sense")
+  (dict "u" "/worked-examples/pythagoras.html" "t" "Pythagoras' theorem" "d" "Finding a missing side" "b" "geometry")
+  (dict "u" "/worked-examples/mean-from-table.html" "t" "Mean from a frequency table" "d" "Grouped and ungrouped data" "b" "statistics")
+  (dict "u" "/worked-examples/line-of-best-fit.html" "t" "Drawing a line of best fit" "d" "Scatter graphs and prediction" "b" "statistics")
+-}}
+{{- $inter := slice
+  (dict "u" "/understand/growing-patterns/" "t" "Growing patterns" "d" "Figure, table and graph together" "b" "algebra")
+  (dict "u" "/interactives/algebra.html" "t" "Equations as a balance" "d" "Do the same to both sides" "b" "algebra")
+  (dict "u" "/interactives/sequences.html" "t" "Sequences: find the rule" "d" "Predict the next term" "b" "algebra")
+  (dict "u" "/interactives/graph-reading.html" "t" "Reading graphs" "d" "What each section tells you" "b" "algebra")
+  (dict "u" "/interactives/negative-numbers.html" "t" "Negative numbers" "d" "Walk the number line" "b" "number-sense")
+  (dict "u" "/interactives/fractions.html" "t" "Comparing fractions" "d" "See them side by side" "b" "fractions")
+  (dict "u" "/interactives/percentages.html" "t" "Percentages" "d" "See the change on a bar" "b" "fractions")
+  (dict "u" "/interactives/ratio.html" "t" "Ratio" "d" "Split a total in a ratio" "b" "fractions")
+  (dict "u" "/interactives/area-perimeter.html" "t" "Area and perimeter" "d" "Drag the sliders" "b" "geometry")
+  (dict "u" "/interactives/coordinates.html" "t" "Coordinates" "d" "Plot the point" "b" "geometry")
+  (dict "u" "/interactives/transformations.html" "t" "Transformations" "d" "Translate, reflect, rotate" "b" "geometry")
+  (dict "u" "/interactives/mean-median-mode.html" "t" "Mean, median and mode" "d" "Add data, watch the averages" "b" "statistics")
+  (dict "u" "/interactives/probability.html" "t" "Does probability work?" "d" "Flip a coin many times" "b" "statistics")
+  (dict "u" "/understand/graphs-and-anomalies/" "t" "Graphs and anomalies" "d" "Lines of best fit and outliers" "b" "statistics")
+-}}
+{{- $worked = $worked | append (dict "u" "/worked-examples/balancing-equations.html" "t" "Balancing chemical equations" "d" "Count atoms on both sides" "b" "science") (dict "u" "/worked-examples/calculating-density.html" "t" "Calculating density" "d" "Mass divided by volume" "b" "science") (dict "u" "/worked-examples/punnett-squares.html" "t" "Punnett squares" "d" "Predicting inheritance" "b" "science") -}}
+{{- return (dict "worked" $worked "inter" $inter) -}}

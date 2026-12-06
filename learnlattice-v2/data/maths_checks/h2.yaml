@@ -1,0 +1,23 @@
+# Agent H2 (Phase 1 maths structure). Pins front-matter facts that were set or corrected in Phase 1.
+- page: resources/the-million-dollar-question-number-sense
+  what: Million Dollar handout is linked from the page
+  contains: ['handout_url: "/handouts/million-dollar.html"']
+- page: resources/the-million-dollar-question-number-sense
+  what: Title names the criteria in the assessment-alignment table (A, B, D), not the old "Criterion B" SEO title
+  contains: ["MYP Criteria A, B and D (Grades 6–7)"]
+  forbid: ["MYP Criterion B Maths"]
+- page: resources/speed-distance-time-investigation
+  what: Maths page no longer advertised as a physics criterion task in its SEO title
+  forbid: ["MYP Physics Crit B"]
+- page: resources/which-fractions-terminate
+  what: Companion link points at the retitled 0.999... page, not its old title
+  contains: ["/resources/zero-point-nine-repeating-decimals-investigation/"]
+  forbid: ['"0.999... = 1? Prove It."']
+- page: resources/the-mathematics-of-gerrymandering
+  what: MYP 4-5 tier lives in tier, not difficulty
+  contains: ['tier: "extended"']
+  forbid: ['difficulty: "extended"']
+- page: resources/pandemic-math-modeling-disease-transmission
+  what: MYP 4-5 tier lives in tier, not difficulty
+  contains: ['tier: "extended"']
+  forbid: ['difficulty: "extended"']

@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ $resources := where .Site.RegularPages "Section" "resources" }}
+{{ $resources := partialCached "resources-live.html" site "live" }}
 {{ $labs := where .Site.RegularPages "Section" "labs" }}
 {{ $labPicks := slice "reaction-rates" "osmosis" "pendulum" "electrolysis" "microscope" "moon-phases" }}
 {{ $posts := first 2 (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}

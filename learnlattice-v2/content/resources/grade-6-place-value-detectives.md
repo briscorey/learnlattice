@@ -1,5 +1,5 @@
 ---
-title: Place Value Detectives
+title: "Place Value Detectives: MYP Criteria A and B (Grade 6)"
 date: 2025-11-10
 description: The number 111 means something completely different in base 10, base 2, and base 5. This investigation explores place value by building numbers in unfamiliar bases — revealing that our number
   system is a design choice, not a mathematical necessity.
@@ -10,16 +10,15 @@ year_levels:
 - Grade 6
 - MYP Year 1
 resource_types:
-- Investigation Pack
+  - "Investigation"
 tags:
-- Place Value
-- Number Systems
-- Number Sense
-- Binary
-- Criterion A
-- Criterion B
-key_concept: Form
-global_context: Scientific and Technical Innovation
+  - "Place Value"
+  - "Number Systems"
+  - "Number Sense"
+  - "Binary"
+  - "Criterion A"
+  - "Criterion B"
+  - "Number"
 key-concepts:
 - Form
 global-contexts:
@@ -27,7 +26,8 @@ global-contexts:
 statement_of_inquiry: The form of our number system is a human invention — and understanding different bases reveals the structure hidden inside every number we use.
 formula: 'In base b: d₂b² + d₁b¹ + d₀b⁰'
 download_url: ''
-download_label: Investigation Pack PDF
+download_label: Investigation PDF
+reasoning_branch: "Numerical and abstract reasoning"
 difficulty: approaching
 duration: 2 lessons
 hook: "Write 111 on the board. In base 10 it is one hundred and eleven, in base 2 it is 7 and in base 5 it is 31. Same digits, different numbers: why?"
@@ -100,7 +100,7 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "Place Value Detectives | MYP Maths Crit A & Crit B | Grade 6"
+seo_title: "Place Value Detectives: MYP Criteria A and B (Grade 6) | LearnLattice"
 seo_description: "The number 111 means something completely different in base 10, base 2, and base 5. This investigation explores place value by building numbers in…"
 ---
 

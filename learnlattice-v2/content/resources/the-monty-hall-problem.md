@@ -1,5 +1,5 @@
 ---
-title: The Monty Hall Problem
+title: "The Monty Hall Problem: MYP Criteria B and D (Grades 8–9)"
 date: 2025-09-08
 description: There are three doors. Behind one is a car. You pick Door 1. The host opens Door 3 and shows a goat. Should you switch? The correct answer has triggered arguments among mathematicians, letters
   to newspapers, and a genuine crisis in probabilistic reasoning. Run the simulation. Prove the answer. Survive the argument.
@@ -12,8 +12,9 @@ year_levels:
 - MYP Year 3
 - MYP Year 4
 difficulty: "exceeding"
+duration: "1–2 lessons"
 resource_types:
-- Investigation Pack
+- "Investigation"
 tags:
 - Probability
 - Conditional Probability
@@ -21,12 +22,12 @@ tags:
 - Tree Diagrams
 - Criterion B
 - Criterion D
-key_concept: Logic
-global_context: Fairness and Development
+- "Statistics & Probability"
+reasoning_branch: "Reasoning with data"
 key-concepts:
-- Logic
+- "Logic"
 global-contexts:
-- Fairness and Development
+- "Fairness and Development"
 statement_of_inquiry: Human intuition about probability is systematically biased, understanding why is as important as knowing the correct answer.
 formula: P(win|switch) = 2/3
 download_url: ''
@@ -98,7 +99,7 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "The Monty Hall Problem | MYP Maths Crit B & Crit D"
+seo_title: "The Monty Hall Problem: MYP Criteria B and D (Grades 8–9)"
 seo_description: "There are three doors. Behind one is a car. You pick Door 1. The host opens Door 3 and shows a goat. Should you switch?"
 ---
 

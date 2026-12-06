@@ -1,5 +1,5 @@
 ---
-title: Why Do Bees Build Hexagons?
+title: "Tessellations and Bee Hexagons: MYP Criteria B and C (Grades 6–7)"
 date: 2025-11-03
 description: 'Bees build hexagonal honeycombs. Islamic artists tile entire walls. M.C. Escher filled canvases. All of them discovered the same mathematical secret: only certain shapes tessellate. This investigation
   explores why — and challenges students to create their own.'
@@ -12,16 +12,15 @@ year_levels:
 - MYP Year 1
 - MYP Year 2
 resource_types:
-- Investigation Pack
+  - "Investigation"
 tags:
-- Geometry
-- Tessellations
-- Patterns
-- Angles
-- Criterion B
-- Criterion C
-key_concept: Form
-global_context: Personal and Cultural Expression
+  - "Geometry"
+  - "Tessellations"
+  - "Patterns"
+  - "Angles"
+  - "Criterion B"
+  - "Criterion C"
+  - "Geometry & Trigonometry"
 key-concepts:
   - "Form"
 global-contexts:
@@ -29,7 +28,8 @@ global-contexts:
 statement_of_inquiry: The forms that fit together without gaps or overlaps follow strict mathematical rules — and those rules connect geometry to art, nature, and engineering.
 formula: Interior angle of regular polygon = (n-2) × 180° ÷ n
 download_url: ''
-download_label: Investigation Pack PDF
+download_label: Investigation PDF
+reasoning_branch: "Spatial reasoning"
 difficulty: approaching
 duration: 2 lessons
 hook: 'Bees, Islamic artists and M.C. Escher all fill surfaces with shapes that leave no gaps. Why can a hexagon tile a floor when an octagon cannot?'
@@ -102,7 +102,7 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "Why Do Bees Build Hexagons? | MYP Criterion B Maths"
+seo_title: "Tessellations and Bee Hexagons: MYP Criteria B and C (Grades 6–7)"
 seo_description: "Bees build hexagonal honeycombs. Islamic artists tile entire walls. M.C. Escher filled canvases."
 ---
 

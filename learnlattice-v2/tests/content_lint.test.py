@@ -42,9 +42,48 @@ class ContentLintTest(unittest.TestCase):
                 # Phase 0 consolidation rules
                 "html-code-block", "display-maths-paragraph", "unescaped-dollar", "template-text",
                 "copied-front-matter", "truncated-front-matter", "heading-damage",
-                "science-criterion-on-maths", "invented-strand", "year5-wording", "unit-slip", "mark-total"}
+                "science-criterion-on-maths", "invented-strand", "year5-wording", "unit-slip", "mark-total",
+                # Phase 1 consolidation rules
+                "fm-maths-type", "fm-legacy-type", "fm-difficulty", "fm-duration", "fm-singular-taxonomy", "fm-branch",
+                "fm-maths-title", "teacher-moves-key", "empty-link", "placeholder-student-work", "unsafe-practical",
+                "generic-differentiated", "physics-slip", "retired-link"}
         got = rules_hit(out, "resources/bad.md")
         self.assertEqual(want - got, set(), out)
+
+    def test_maths_front_matter_conventions(self):
+        code, out = run("resources/bad-maths-fm.md")
+        self.assertEqual(code, 1, out)
+        self.assertEqual({"fm-maths-title", "seo-title-maths", "fm-branch"} - rules_hit(out, "resources/bad-maths-fm.md"), set(), out)
+        self.assertIn("title says 'Grade 7' but year_levels give Grades 7–8", out)
+        self.assertIn("title names Criterion C but the page is not tagged", out)
+        self.assertIn("use an en dash: '1–2 lessons'", run("resources/bad.md")[1])
+
+    def test_science_rules(self):
+        code, out = run("resources/bad-science.md")
+        self.assertEqual(code, 1, out)
+        want = {"science-strand-count", "science-strand-content", "science-maths-criterion", "science-year5-wording",
+                "fm-key-concept-science", "fm-science-discipline", "math-topic-on-science", "stale-count",
+                "generic-differentiated", "non-ib-band-label", "fm-related-as-key"}
+        self.assertEqual(want - rules_hit(out, "resources/bad-science.md"), set(), out)
+        self.assertIn("text says 40 questions, /games/quiz.html has 3", out)
+        # on science pages these are errors, not warnings
+        self.assertIn("E content/resources/bad-science.md:12: differentiated.approaching is template text", out)
+        self.assertIn("E content/resources/bad-science.md:1: 'Energy' is a related concept", out)
+
+    def test_good_science_page_is_clean(self):
+        code, out = run("resources/good-science.md")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(rules_hit(out, "resources/good-science.md"), set(), out)
+
+    def test_data_files(self):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            cl.main(["--root", FIX])
+        out = buf.getvalue()
+        self.assertIn("science Criterion C has 3 strands, MYP has 5", out)
+        self.assertIn("data/criteria.yaml:7: 'label: \"Limited'", out)
+        self.assertIn("data/links.yaml:1: links to /resources/old-game/", out)
+        self.assertNotIn("data/links.yaml:2", out)
 
     def test_mark_total_messages(self):
         code, out = run("resources/bad.md")

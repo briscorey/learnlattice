@@ -1,4 +1,4 @@
-{{- $res := where site.RegularPages "Section" "resources" -}}
+{{- $res := partialCached "resources-live.html" site "live" -}}
 {{- $rows := slice -}}{{- $subs := slice -}}{{- $grades := slice -}}{{- $types := slice -}}
 {{- range $res -}}
   {{- $crit := slice }}{{ range .Params.tags }}{{ if hasPrefix . "Criterion " }}{{ $crit = $crit | append . }}{{ end }}{{ end -}}
