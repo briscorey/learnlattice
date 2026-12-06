@@ -2,6 +2,10 @@
 # tools/check_built.py reads this file: every Buttondown form must post to `buttondown` with a known tag,
 # and /shop/ may show a price or a "Buy" button only for a pack with status: live AND a price.
 buttondown: "https://buttondown.com/api/emails/embed-subscribe/learnlattice"
+# Buttondown tags need a paid plan (Basic, $9/month). While false, forms send NO hidden tag field
+# (each form still carries data-tag="…" so the site checks know which offer it is). Set true after upgrading
+# and creating the tags in Buttondown.
+tags_enabled: false
 # Tags used by other forms on the site (the rubric pack on /free-rubric-pack/ and /welcome/).
 other_tags: ["rubric-pack"]
 

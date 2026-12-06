@@ -20,8 +20,8 @@
       <li><span style="background:#15803D">C</span>Communicating · Processing and evaluating</li>
       <li><span style="background:#7E22CE">D</span>Real-life contexts · Impacts of science</li>
     </ul>
-    <form class="rp-form" action="https://buttondown.com/api/emails/embed-subscribe/learnlattice" method="post" target="_blank" data-rp-form>
-      <input type="hidden" name="tag" value="rubric-pack">
+    <form class="rp-form" action="https://buttondown.com/api/emails/embed-subscribe/learnlattice" method="post" target="_blank" data-rp-form data-tag="rubric-pack">
+      {{- if site.Data.shop.tags_enabled }}<input type="hidden" name="tag" value="rubric-pack">{{ end }}
       <label class="rp-sr" for="rp-email-{{ .id | default "main" }}">Email address</label>
       <input id="rp-email-{{ .id | default "main" }}" type="email" name="email" placeholder="your@school-email.org" required>
       <button type="submit">Send me the pack</button>
