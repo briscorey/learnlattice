@@ -1,62 +1,14 @@
-# Agent A (infrastructure) checks. Pins the Phase 0 decision that these empty shells (22 after the
-# Phase 1 merges and the two algebra explainers rebuilt in December 2026) stay hidden (noindex, out of
+# Agent A (infrastructure) checks. Pins the Phase 0 decision that these empty shells (6 after the
+# Phase 1 merges, the explainers and the Criterion D tasks rebuilt in December 2026) stay hidden (noindex, out of
 # every list) until Phase 2 rebuilds or redirects them. When a page is rebuilt into a real page, delete its entry here in
 # the same change. See tools/README-checks.md.
-- page: resources/currency-exchange-for-a-trip
-  what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
-  contains: ["shell: true", "noindex: true", "list: never"]
-- page: resources/designing-a-tiny-house
-  what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
-  contains: ["shell: true", "noindex: true", "list: never"]
-- page: resources/estimating-crowd-sizes
-  what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
-  contains: ["shell: true", "noindex: true", "list: never"]
-- page: resources/is-our-school-canteen-healthy
-  what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
-  contains: ["shell: true", "noindex: true", "list: never"]
 - page: resources/mapping-our-school
-  what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
-  contains: ["shell: true", "noindex: true", "list: never"]
-- page: resources/modelling-taxi-fares
-  what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
-  contains: ["shell: true", "noindex: true", "list: never"]
-- page: resources/planning-a-school-trip-budget
-  what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
-  contains: ["shell: true", "noindex: true", "list: never"]
-- page: resources/the-carbon-footprint-calculator
-  what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
-  contains: ["shell: true", "noindex: true", "list: never"]
-- page: resources/the-discount-shopping-challenge
-  what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
-  contains: ["shell: true", "noindex: true", "list: never"]
-- page: resources/the-mobile-phone-plan-problem
   what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
   contains: ["shell: true", "noindex: true", "list: never"]
 - page: resources/the-plastic-audit
   what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
   contains: ["shell: true", "noindex: true", "list: never"]
-- page: resources/the-savings-goal-calculator
-  what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
-  contains: ["shell: true", "noindex: true", "list: never"]
 - page: resources/the-sleep-investigation
-  what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
-  contains: ["shell: true", "noindex: true", "list: never"]
-- page: resources/understand-compound-interest
-  what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
-  contains: ["shell: true", "noindex: true", "list: never"]
-- page: resources/understand-fractions-decimals-and-percentages
-  what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
-  contains: ["shell: true", "noindex: true", "list: never"]
-- page: resources/understand-index-laws
-  what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
-  contains: ["shell: true", "noindex: true", "list: never"]
-- page: resources/understand-scatter-graphs
-  what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
-  contains: ["shell: true", "noindex: true", "list: never"]
-- page: resources/understand-standard-form
-  what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
-  contains: ["shell: true", "noindex: true", "list: never"]
-- page: resources/understand-trigonometric-ratios
   what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
   contains: ["shell: true", "noindex: true", "list: never"]
 - page: resources/criterion-b-exemplar-geometry

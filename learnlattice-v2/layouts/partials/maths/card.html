@@ -6,7 +6,7 @@
 {{- $short = replaceRE `:\s*MYP Criteri(on|a)\b.*$` "" $short -}}
 {{- $g := $i.grades -}}
 {{- $gl := "" -}}{{- if $g -}}{{- $gl = printf "G%s" (index $g 0) -}}{{- if gt (len $g) 1 -}}{{- $gl = printf "%s–%s" $gl (index $g (sub (len $g) 1)) -}}{{- end -}}{{- end -}}
-<a class="mh-card b-{{ $i.branch | default "mixed" }}" href="{{ $p.RelPermalink }}" title="{{ $p.Title }}" data-grades="{{ delimit $g " " }}" data-crit="{{ delimit $i.crit " " }}" data-type="{{ $i.typeKey }}" data-branch="{{ $i.branch }}" data-text="{{ lower (printf "%s %s %s" $p.Title ($p.Description | default "") (delimit ($p.Params.tags | default slice) " ")) }}">
+<a class="mh-card b-{{ $i.branch | default "mixed" }}" href="{{ $p.RelPermalink }}" title="{{ $p.Title }}" data-grades="{{ delimit $g " " }}" data-crit="{{ delimit $i.crit " " }}" data-type="{{ $i.typeKey }}" data-branch="{{ $i.branch }}" data-text="{{ lower (printf "%s %s %s" $short ($p.Description | default "" | plainify | truncate 90 "") (delimit ($p.Params.tags | default slice) " ")) }}">
   <span class="mh-card-top"><span class="mh-type t-{{ $i.typeKey }}"><span aria-hidden="true">{{ index $icons $i.type }}</span> {{ $label }}</span>{{ with $gl }}<span class="mh-g">{{ . }}</span>{{ end }}</span>
   <h3>{{ $short }}</h3>
   <p>{{ with $p.Params.hook }}{{ . | plainify | truncate 130 }}{{ else }}{{ $p.Description | plainify | truncate 130 }}{{ end }}</p>

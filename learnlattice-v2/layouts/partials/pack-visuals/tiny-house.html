@@ -1,0 +1,74 @@
+{{- /* Tiny house: the model design (Plan 3, 6 m by 4.5 m) draws itself to scale on a 1 m grid, the three
+     rooms fill in with their areas, then the cost builds up: 27 m² × 1,500 + 21 m × 95 + 4,500 = US$46,995,
+     about US$1,741 per m². Page-specific CSS is scoped to .pv-th and .pk--tiny-house.
+     pack-check: "6 m by 4.5 m" "7.5 m²" "3.75 m²" "15.75 m²" "46,995" "1,741 per m²" */ -}}
+{{- $u := 32 -}}{{- $x0 := 34 -}}{{- $y0 := 58 -}}
+{{- $w := mul 6 $u -}}{{- $h := 144 -}}
+<style>
+.pk--tiny-house{--pk-c:#2E7A4C;--pk-c2:#E07A1F;--pk-w:#DFF3E6}
+html.dark .pk--tiny-house{--pk-c:#8FD1A8;--pk-c2:#F3A35A;--pk-w:rgba(143,209,168,.14)}
+.pv-th .th-grid line{stroke:var(--pv-line);stroke-width:1}
+.pv-th .th-wall{fill:none;stroke:var(--pv-ink);stroke-width:5;stroke-linejoin:miter}
+.pv-th .th-in{stroke:var(--pv-ink);stroke-width:2.5}
+.pv-th .th-r1{fill:color-mix(in srgb,var(--pv-a) 26%,var(--pv-paper))}
+.pv-th .th-r2{fill:color-mix(in srgb,var(--pv-d) 28%,var(--pv-paper))}
+.pv-th .th-r3{fill:color-mix(in srgb,var(--pv-b) 26%,var(--pv-paper))}
+.pv-th .th-lab{font-size:12.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-th .th-area{font-size:12px;fill:var(--pv-ink)}
+.pv-th .th-dim{stroke:var(--pv-e);stroke-width:1.6}
+.pv-th .th-dimt{font-size:13px;font-weight:700;fill:var(--pv-e)}
+.pv-th .th-cost{font-size:13.5px;fill:var(--pv-ink)}
+.pv-th .th-k{font-weight:700}
+.pv-th .th-tot{font:700 22px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;fill:var(--pv-e)}
+.pv-th .pv-pill{fill:var(--pv-e)}
+.pv-th .th-ok{font-size:12.5px;fill:var(--pv-muted)}
+.pv.is-armed .th-wall{stroke-dasharray:1;animation:thDraw 1.5s cubic-bezier(.5,0,.3,1) .35s both}
+.pv.is-armed .th-pen{animation:thPen 1.5s cubic-bezier(.5,0,.3,1) .35s both}
+@keyframes thDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes thPen{0%{opacity:1;offset-distance:0%}92%{opacity:1}100%{opacity:0;offset-distance:100%}}
+.pv-th .th-pen{opacity:0;offset-path:path('M{{ $x0 }} {{ $y0 }}h{{ $w }}v{{ $h }}h-{{ $w }}z');offset-rotate:0deg;fill:var(--pv-b)}
+</style>
+<div class="pv pv-th" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-th-t pv-th-d">
+    <title id="pv-th-t">A tiny house floor plan drawn to scale and costed</title>
+    <desc id="pv-th-d">A rectangle 6 m by 4.5 m, drawn on a 1 m grid, is split into a sleeping area of 7.5 m², a bathroom of 3.75 m² and a kitchen and living space of 15.75 m², 27 m² in total with a perimeter of 21 m. The cost is 27 × 1,500 plus 21 × 95 plus 4,500, which is US$46,995, about US$1,741 per square metre, inside the US$48,000 budget.</desc>
+    <text class="pv-small pv-muted" x="{{ $x0 }}" y="30">Scale 1:50 · each square is 1 m</text>
+    <g class="th-grid pv-a" style="--d:.05s">
+      {{- range $i := seq 0 6 }}<line x1="{{ add $x0 (mul $i $u) }}" x2="{{ add $x0 (mul $i $u) }}" y1="{{ $y0 }}" y2="{{ add $y0 $h }}"/>{{ end -}}
+      {{- range $j := seq 0 4 }}<line x1="{{ $x0 }}" x2="{{ add $x0 $w }}" y1="{{ add $y0 (mul $j $u) }}" y2="{{ add $y0 (mul $j $u) }}"/>{{ end }}
+      <line x1="{{ $x0 }}" x2="{{ add $x0 $w }}" y1="{{ add $y0 $h }}" y2="{{ add $y0 $h }}"/>
+    </g>
+    <g class="th-rooms">
+      <rect class="th-r1 pv-a" style="--d:1.8s" x="{{ $x0 }}" y="{{ $y0 }}" width="80" height="96"/>
+      <rect class="th-r2 pv-a" style="--d:2.1s" x="{{ $x0 }}" y="{{ add $y0 96 }}" width="80" height="48"/>
+      <rect class="th-r3 pv-a" style="--d:2.4s" x="{{ add $x0 80 }}" y="{{ $y0 }}" width="112" height="{{ $h }}"/>
+      <g class="pv-a" style="--d:2.0s"><text class="th-lab" x="{{ add $x0 40 }}" y="{{ add $y0 44 }}" text-anchor="middle">Sleep</text><text class="th-area" x="{{ add $x0 40 }}" y="{{ add $y0 61 }}" text-anchor="middle">7.5 m²</text></g>
+      <g class="pv-a" style="--d:2.3s"><text class="th-lab" x="{{ add $x0 40 }}" y="{{ add $y0 117 }}" text-anchor="middle">Bath</text><text class="th-area" x="{{ add $x0 40 }}" y="{{ add $y0 133 }}" text-anchor="middle">3.75 m²</text></g>
+      <g class="pv-a" style="--d:2.6s"><text class="th-lab" x="{{ add $x0 136 }}" y="{{ add $y0 66 }}" text-anchor="middle">Kitchen + living</text><text class="th-area" x="{{ add $x0 136 }}" y="{{ add $y0 84 }}" text-anchor="middle">15.75 m²</text></g>
+    </g>
+    <g class="pv-a" style="--d:1.75s">
+      <line class="th-in" x1="{{ add $x0 80 }}" x2="{{ add $x0 80 }}" y1="{{ $y0 }}" y2="{{ add $y0 $h }}"/>
+      <line class="th-in" x1="{{ $x0 }}" x2="{{ add $x0 80 }}" y1="{{ add $y0 96 }}" y2="{{ add $y0 96 }}"/>
+    </g>
+    <path class="th-wall" pathLength="1" d="M{{ $x0 }} {{ $y0 }}h{{ $w }}v{{ $h }}h-{{ $w }}z"/>
+    <circle class="th-pen" r="6"/>
+    <g class="pv-a" style="--d:1.25s">
+      <path class="th-dim" d="M{{ $x0 }} {{ add $y0 $h 16 }}h{{ $w }}M{{ $x0 }} {{ add $y0 $h 10 }}v12M{{ add $x0 $w }} {{ add $y0 $h 10 }}v12"/>
+      <text class="th-dimt" x="{{ add $x0 (div $w 2) }}" y="{{ add $y0 $h 34 }}" text-anchor="middle">6 m (12 cm on paper)</text>
+      <path class="th-dim" d="M{{ sub $x0 14 }} {{ $y0 }}v{{ $h }}M{{ sub $x0 20 }} {{ $y0 }}h12M{{ sub $x0 20 }} {{ add $y0 $h }}h12"/>
+      {{ $lx := sub $x0 22 }}{{ $ly := add $y0 (div $h 2) }}<text class="th-dimt" x="{{ $lx }}" y="{{ $ly }}" text-anchor="middle" transform="rotate(-90 {{ $lx }} {{ $ly }})">4.5 m</text>
+    </g>
+    <g>
+      <text class="th-cost pv-a" style="--d:3.0s" x="250" y="76"><tspan class="th-k">Floor</tspan><tspan dx="7">27 m² × 1,500</tspan></text>
+      <text class="th-cost pv-a" style="--d:3.35s" x="250" y="100"><tspan class="th-k">Walls</tspan><tspan dx="7">21 m × 95</tspan></text>
+      <text class="th-cost pv-a" style="--d:3.7s" x="250" y="124"><tspan class="th-k">Fixed</tspan><tspan dx="7">4,500</tspan></text>
+      <text class="th-tot pv-a" style="--d:4.05s" x="250" y="160">US$46,995</text>
+      <text class="th-ok pv-a" style="--d:4.3s" x="250" y="182">Budget US$48,000 ✓</text>
+      <g class="pv-a pv-pop" style="--d:4.6s">
+        <rect class="pv-pill" x="242" y="204" width="146" height="40" rx="20"/>
+        <text class="pv-formula pv-formula--sm" x="315" y="230" text-anchor="middle">≈ $1,741 per m²</text>
+      </g>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the floor plan animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

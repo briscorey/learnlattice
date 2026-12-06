@@ -1,0 +1,130 @@
+{{- /* explainer-visuals/standard-form.html (agent X1), on Standard Form Explained.
+   mode "slide" (default): the decimal point hops along digit cells: 4 600 000 = 4.6 × 10⁶ (6 hops left) and
+     0.000 72 = 7.2 × 10⁻⁴ (4 hops right). Four steps, Back / Next / Replay; without JS or with reduced motion the
+     final still frame.
+   mode "scale": atoms to galaxies on a powers-of-ten bar, with each size in standard form and written out.
+     Sizes are rounded; the page names the sources. Numbers pinned in data/maths_checks/x1-explainers.yaml.
+   Generated from a small script; edit here directly. */ -}}
+{{- $id := .id | default "xv" -}}
+{{- partial "explainer-visuals/explainer-css.html" . -}}
+{{- if eq .mode "scale" }}
+<style>
+.x1-scale{margin:28px 0;padding:18px 18px 16px;border-radius:18px;border:1.5px solid var(--xline);background:linear-gradient(90deg,var(--cff),var(--okf) 45%,var(--c1f) 75%,rgba(91,75,196,.14)),var(--xcard)}
+.x1-scale .xv-head{margin-bottom:8px}
+.x1-bar10{position:relative;height:74px;margin:26px 10px 30px}
+.x1-bar10::before{content:"";position:absolute;left:0;right:0;top:30px;height:12px;border-radius:6px;background:linear-gradient(90deg,#C0186A,#A0550C,#2E7A4C,#1F6FB2,#5B4BC4,#7A2E9C)}
+.x1-tick{position:absolute;top:44px;width:1.5px;height:6px;background:var(--xmuted);transform:translateX(-50%)}
+.x1-tick--lab{height:12px;width:2px;background:var(--xink)}
+.x1-tlab{position:absolute;top:58px;transform:translateX(-50%);font-size:.78rem;font-weight:700;color:var(--xink);white-space:nowrap}
+.x1-dot{position:absolute;top:0;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:800;color:#fff;background:var(--k);box-shadow:0 0 0 3px var(--xcard)}
+.x1-dot::after{content:"";position:absolute;top:26px;left:50%;width:2px;height:8px;background:var(--k);transform:translateX(-50%)}
+.resource-content .x1-ladder{list-style:none;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.resource-content .x1-ladder li{position:relative;margin:0;padding:12px 12px 10px 52px;border-radius:14px;background:var(--xcard);border:1.5px solid var(--xline);border-left:6px solid var(--k);color:var(--xink)}
+.x1-num{position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.85rem;font-weight:800;color:#fff;background:var(--k)}
+.x1-ladder b{display:block;font-size:.95rem}
+.x1-sfv{display:block;font-size:1.25rem;font-weight:800;color:var(--k)}
+html.dark .x1-sfv{filter:brightness(1.6)}
+.x1-wo{display:block;font-size:.8rem;color:var(--xmuted);font-weight:600;word-break:break-all}
+.x1-js .x1-ladder li,.x1-js .x1-dot{opacity:0;transform:translateY(10px)}
+.x1-js .x1-dot{transform:translate(-50%,10px)}
+.x1-js.x1-in .x1-ladder li,.x1-js.x1-in .x1-dot{opacity:1;transform:none;transition:opacity .5s ease calc(var(--i)*.28s),transform .6s ease calc(var(--i)*.28s)}
+.x1-js.x1-in .x1-dot{transform:translateX(-50%)}
+.resource-content .x1-span{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--xcard);border:1.5px dashed var(--cf);font-weight:700;color:var(--xink);text-align:center}
+@media (prefers-reduced-motion: reduce){.x1-js .x1-ladder li,.x1-js .x1-dot{opacity:1!important;transition:none!important}.x1-js .x1-ladder li{transform:none!important}.x1-js .x1-dot{transform:translateX(-50%)!important}}
+@media (max-width:560px){.x1-scale{padding:14px 10px;margin:22px -6px}.x1-tlab{font-size:.66rem}.x1-dot{width:22px;height:22px;font-size:.68rem}.x1-tick--lab:nth-of-type(odd){}}
+</style>
+<figure class="x1-scale" id="{{ $id }}" aria-labelledby="{{ $id }}-t">
+  <div class="xv-head"><p class="xv-kind">Powers of ten</p><h3 class="xv-title" id="{{ $id }}-t">From atoms to galaxies: every step on the bar is × 10</h3></div>
+  <div class="x1-bar10" role="img" aria-label="A bar from 10 to the minus 10 metres to 10 to the 21 metres. In order: a hydrogen atom, a red blood cell, an ant, a person, Mount Everest, the Earth, the distance from the Earth to the Sun and the Milky Way."><span class="x1-tick x1-tick--lab" style="left:0.00%"></span><span class="x1-tick" style="left:3.23%"></span><span class="x1-tick" style="left:6.45%"></span><span class="x1-tick" style="left:9.68%"></span><span class="x1-tick" style="left:12.90%"></span><span class="x1-tick x1-tick--lab" style="left:16.13%"></span><span class="x1-tick" style="left:19.35%"></span><span class="x1-tick" style="left:22.58%"></span><span class="x1-tick" style="left:25.81%"></span><span class="x1-tick" style="left:29.03%"></span><span class="x1-tick x1-tick--lab" style="left:32.26%"></span><span class="x1-tick" style="left:35.48%"></span><span class="x1-tick" style="left:38.71%"></span><span class="x1-tick" style="left:41.94%"></span><span class="x1-tick" style="left:45.16%"></span><span class="x1-tick x1-tick--lab" style="left:48.39%"></span><span class="x1-tick" style="left:51.61%"></span><span class="x1-tick" style="left:54.84%"></span><span class="x1-tick" style="left:58.06%"></span><span class="x1-tick" style="left:61.29%"></span><span class="x1-tick x1-tick--lab" style="left:64.52%"></span><span class="x1-tick" style="left:67.74%"></span><span class="x1-tick" style="left:70.97%"></span><span class="x1-tick" style="left:74.19%"></span><span class="x1-tick" style="left:77.42%"></span><span class="x1-tick x1-tick--lab" style="left:80.65%"></span><span class="x1-tick" style="left:83.87%"></span><span class="x1-tick" style="left:87.10%"></span><span class="x1-tick" style="left:90.32%"></span><span class="x1-tick" style="left:93.55%"></span><span class="x1-tick x1-tick--lab" style="left:96.77%"></span><span class="x1-tick" style="left:100.00%"></span><span class="x1-tlab" style="left:0.00%">10<sup>−10</sup></span><span class="x1-tlab" style="left:16.13%">10<sup>−5</sup></span><span class="x1-tlab" style="left:32.26%">10<sup>0</sup></span><span class="x1-tlab" style="left:48.39%">10<sup>5</sup></span><span class="x1-tlab" style="left:64.52%">10<sup>10</sup></span><span class="x1-tlab" style="left:80.65%">10<sup>15</sup></span><span class="x1-tlab" style="left:96.77%">10<sup>20</sup></span><span class="x1-dot" style="left:0.0%;--k:#C0186A;--i:0">1</span><span class="x1-dot" style="left:15.8%;--k:#B4232A;--i:1">2</span><span class="x1-dot" style="left:24.8%;--k:#A0550C;--i:2">3</span><span class="x1-dot" style="left:33.0%;--k:#2E7A4C;--i:3">4</span><span class="x1-dot" style="left:45.0%;--k:#0F7C7A;--i:4">5</span><span class="x1-dot" style="left:55.2%;--k:#1F6FB2;--i:5">6</span><span class="x1-dot" style="left:68.3%;--k:#5B4BC4;--i:6">7</span><span class="x1-dot" style="left:99.9%;--k:#7A2E9C;--i:7">8</span></div>
+  <ol class="x1-ladder"><li style="--k:#C0186A;--i:0"><span class="x1-num">1</span><b>Hydrogen atom (width)</b><span class="x1-sfv">1 × 10<sup>−10</sup> m</span><span class="x1-wo">0.000 000 000 1 m</span></li><li style="--k:#B4232A;--i:1"><span class="x1-num">2</span><b>Red blood cell (width)</b><span class="x1-sfv">8 × 10<sup>−6</sup> m</span><span class="x1-wo">0.000 008 m</span></li><li style="--k:#A0550C;--i:2"><span class="x1-num">3</span><b>Ant (length)</b><span class="x1-sfv">5 × 10<sup>−3</sup> m</span><span class="x1-wo">0.005 m</span></li><li style="--k:#2E7A4C;--i:3"><span class="x1-num">4</span><b>Adult human (height)</b><span class="x1-sfv">1.7 × 10<sup>0</sup> m</span><span class="x1-wo">1.7 m</span></li><li style="--k:#0F7C7A;--i:4"><span class="x1-num">5</span><b>Mount Everest (height)</b><span class="x1-sfv">8.849 × 10<sup>3</sup> m</span><span class="x1-wo">8849 m</span></li><li style="--k:#1F6FB2;--i:5"><span class="x1-num">6</span><b>Earth (diameter)</b><span class="x1-sfv">1.27 × 10<sup>7</sup> m</span><span class="x1-wo">12 700 000 m</span></li><li style="--k:#5B4BC4;--i:6"><span class="x1-num">7</span><b>Earth to the Sun</b><span class="x1-sfv">1.5 × 10<sup>11</sup> m</span><span class="x1-wo">150 000 000 000 m</span></li><li style="--k:#7A2E9C;--i:7"><span class="x1-num">8</span><b>Milky Way (across)</b><span class="x1-sfv">9.5 × 10<sup>20</sup> m</span><span class="x1-wo">950 000 000 000 000 000 000 m</span></li></ol>
+  <p class="x1-span">From the atom (10<sup>−10</sup> m) to the galaxy (about 10<sup>21</sup> m) is 31 powers of ten.</p>
+</figure>
+<script>
+(function(){var f=document.getElementById({{ $id }});if(!f||f.x1Init)return;f.x1Init=1;
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce||!('IntersectionObserver' in window))return;f.classList.add('x1-js');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){f.classList.add('x1-in');io.disconnect();}});},{threshold:0.25});io.observe(f);})();
+</script>
+{{- else }}
+<style>
+.x1-sf .x1-cell rect{fill:var(--xcard);stroke:var(--xink);stroke-width:2.5}
+.x1-sf .x1-cell text{font-size:40px;font-weight:700;fill:var(--xink)}
+.x1-sf .x1-sup{font-size:.62em}
+.x1-sf .x1-small{font-size:19px;font-weight:600;fill:var(--xmuted)}
+.x1-sf .x1-pt{fill:var(--cf);stroke:var(--xcard);stroke-width:3}
+.x1-sf .x1-hop path{fill:none;stroke:var(--cf);stroke-width:2.5;stroke-dasharray:5 5}
+.x1-sf .x1-hop text{font-size:17px;font-weight:800;fill:var(--cf)}
+.x1-sf .x1-fadeA,.x1-sf .x1-fadeB{opacity:.25}
+.x1-sf .x1-ptA{transform:translateX(-384px)}.x1-sf .x1-ptB{transform:translateX(256px)}
+.x1-sf.xv-js .x1-pt{transition:transform 2.4s steps(6,end) .3s}
+.x1-sf.xv-js .x1-ptB{transition:transform 1.6s steps(4,end) .3s}
+.x1-sf.xv-js[data-step="0"] .x1-ptA,.x1-sf.xv-js[data-step="2"] .x1-ptB{transform:none;transition:none}
+.x1-sf.xv-js[data-step="0"] .x1-fadeA,.x1-sf.xv-js[data-step="2"] .x1-fadeB{opacity:1;transition:none}
+.x1-sf.xv-js[data-step="0"] .x1-hopA,.x1-sf.xv-js[data-step="2"] .x1-hopB{opacity:0;transition:none}
+.x1-sf.xv-js .x1-hop{transition:opacity .3s ease var(--d)}
+.x1-sf.xv-js .x1-fadeA{transition:opacity .5s ease 2.9s}.x1-sf.xv-js .x1-fadeB{transition:opacity .5s ease 2.1s}
+.x1-sf.xv-js .x1-late{opacity:0}
+.x1-sf.xv-js .on .x1-late{opacity:1;transition:opacity .5s ease 2.6s}
+@media (prefers-reduced-motion: reduce){.x1-sf.xv-js *{transition:none!important}}
+@media (max-width:560px){.x1-sf .x1-small{font-size:22px}}
+/* page blocks for Standard Form Explained */
+.x1-hopbox{display:flex;flex-wrap:wrap;align-items:flex-end;gap:3px;max-width:290px}
+.x1-hopbox span{display:inline-grid;place-items:center;width:28px;height:38px;border-radius:8px;border:1.5px solid var(--xline);background:var(--xcard);font-size:1.15rem;font-weight:800;color:var(--xink)}
+.x1-hopbox i{width:11px;height:11px;border-radius:50%;margin-bottom:2px}
+.x1-hopbox .x1-new{background:var(--cf)}.x1-hopbox .x1-old{border:2px dashed var(--xmuted)}
+.x1-hopbox b{flex-basis:100%;font-size:.8rem;color:var(--xmuted);margin-top:4px}
+.x1-work{display:grid;gap:6px;min-width:150px}
+.resource-content .x1-work p{margin:0;padding:8px 12px;border-radius:12px;border:1.5px solid var(--xline);background:rgba(127,127,127,.05);font-size:1.12rem;font-weight:700;color:var(--xink);white-space:nowrap}
+.resource-content .x1-src{font-size:.85rem;line-height:1.55;color:var(--xmuted);border-left:3px solid var(--xline);padding-left:12px}
+.resource-content .xe-rule-icon{font-size:1.2rem}
+</style>
+<figure class="xv x1-sf xv-done" id="{{ $id }}" data-xv data-steps="4" data-ms="3900" aria-labelledby="{{ $id }}-t">
+  <div class="xv-head"><p class="xv-kind">Sliding point</p><h3 class="xv-title" id="{{ $id }}-t">Count the hops: the power of ten</h3></div>
+  <svg class="xv-svg" viewBox="0 0 640 330" role="img" aria-labelledby="{{ $id }}-alt">
+    <title id="{{ $id }}-alt">Digit cells show 4 600 000. The decimal point hops 6 places left to sit after the 4, so 4 600 000 = 4.6 × 10⁶. Then 0.000 72: the point hops 4 places right to sit after the 7, so 0.000 72 = 7.2 × 10⁻⁴.</title>
+    <g class="xv-a" data-at="0" data-until="1"><g class="x1-cell"><rect x="96" y="104" width="58" height="72" rx="10"/><text x="125" y="142">4</text></g><g class="x1-cell"><rect x="160" y="104" width="58" height="72" rx="10"/><text x="189" y="142">6</text></g><g class="x1-cell x1-fadeA"><rect x="224" y="104" width="58" height="72" rx="10"/><text x="253" y="142">0</text></g><g class="x1-cell x1-fadeA"><rect x="288" y="104" width="58" height="72" rx="10"/><text x="317" y="142">0</text></g><g class="x1-cell x1-fadeA"><rect x="352" y="104" width="58" height="72" rx="10"/><text x="381" y="142">0</text></g><g class="x1-cell x1-fadeA"><rect x="416" y="104" width="58" height="72" rx="10"/><text x="445" y="142">0</text></g><g class="x1-cell x1-fadeA"><rect x="480" y="104" width="58" height="72" rx="10"/><text x="509" y="142">0</text></g><g class="x1-hop x1-hopA" style="--d:0.35s"><path d="M541 196 Q509 236 477 196"/><text x="509" y="244">1</text></g><g class="x1-hop x1-hopA" style="--d:0.75s"><path d="M477 196 Q445 236 413 196"/><text x="445" y="244">2</text></g><g class="x1-hop x1-hopA" style="--d:1.15s"><path d="M413 196 Q381 236 349 196"/><text x="381" y="244">3</text></g><g class="x1-hop x1-hopA" style="--d:1.55s"><path d="M349 196 Q317 236 285 196"/><text x="317" y="244">4</text></g><g class="x1-hop x1-hopA" style="--d:1.95s"><path d="M285 196 Q253 236 221 196"/><text x="253" y="244">5</text></g><g class="x1-hop x1-hopA" style="--d:2.35s"><path d="M221 196 Q189 236 157 196"/><text x="189" y="244">6</text></g><circle class="x1-pt x1-ptA" cx="541" cy="170" r="8"/><text class="xv-mid xv-ink" x="320" y="62" text-anchor="middle" data-at="0" data-until="0"><tspan>4&#160;600&#160;000:&#160;where&#160;must&#160;the&#160;point&#160;go?</tspan></text><text class="xv-mid xv-ink" x="320" y="62" text-anchor="middle" data-at="1" data-until="1"><tspan>between&#160;1&#160;and&#160;10:&#160;&#160;</tspan><tspan class="xv-t1">4.6</tspan></text><g data-at="1" data-until="1"><text class="xv-eq x1-late" x="320" y="282" text-anchor="middle"><tspan>4&#160;600&#160;000&#160;=&#160;</tspan><tspan class="xv-t1">4.6</tspan><tspan>&#160;×&#160;10</tspan><tspan class="x1-sup xv-tf" baseline-shift="super">6</tspan></text><text class="x1-small x1-late" x="320" y="318" text-anchor="middle"><tspan>6&#160;hops&#160;left,&#160;so&#160;the&#160;power&#160;is&#160;+6:&#160;&#160;4.6&#160;×&#160;1&#160;000&#160;000&#160;=&#160;4&#160;600&#160;000</tspan></text></g></g>
+    <g class="xv-a" data-at="2"><g class="x1-cell x1-fadeB"><rect x="128" y="104" width="58" height="72" rx="10"/><text x="157" y="142">0</text></g><g class="x1-cell x1-fadeB"><rect x="192" y="104" width="58" height="72" rx="10"/><text x="221" y="142">0</text></g><g class="x1-cell x1-fadeB"><rect x="256" y="104" width="58" height="72" rx="10"/><text x="285" y="142">0</text></g><g class="x1-cell x1-fadeB"><rect x="320" y="104" width="58" height="72" rx="10"/><text x="349" y="142">0</text></g><g class="x1-cell"><rect x="384" y="104" width="58" height="72" rx="10"/><text x="413" y="142">7</text></g><g class="x1-cell"><rect x="448" y="104" width="58" height="72" rx="10"/><text x="477" y="142">2</text></g><g class="x1-hop x1-hopB" style="--d:0.35s"><path d="M189 196 Q221 236 253 196"/><text x="221" y="244">1</text></g><g class="x1-hop x1-hopB" style="--d:0.75s"><path d="M253 196 Q285 236 317 196"/><text x="285" y="244">2</text></g><g class="x1-hop x1-hopB" style="--d:1.15s"><path d="M317 196 Q349 236 381 196"/><text x="349" y="244">3</text></g><g class="x1-hop x1-hopB" style="--d:1.55s"><path d="M381 196 Q413 236 445 196"/><text x="413" y="244">4</text></g><circle class="x1-pt x1-ptB" cx="189" cy="170" r="8"/><text class="xv-mid xv-ink" x="320" y="62" text-anchor="middle" data-at="2" data-until="2"><tspan>0.000&#160;72:&#160;a&#160;small&#160;number</tspan></text><text class="xv-mid xv-ink" x="320" y="62" text-anchor="middle" data-at="3"><tspan>between&#160;1&#160;and&#160;10:&#160;&#160;</tspan><tspan class="xv-t1">7.2</tspan></text><g data-at="3"><text class="xv-eq x1-late" x="320" y="282" text-anchor="middle"><tspan>0.000&#160;72&#160;=&#160;</tspan><tspan class="xv-t1">7.2</tspan><tspan>&#160;×&#160;10</tspan><tspan class="x1-sup xv-tf" baseline-shift="super">−4</tspan></text><text class="x1-small x1-late" x="320" y="318" text-anchor="middle"><tspan>4&#160;hops&#160;right,&#160;so&#160;the&#160;power&#160;is&#160;−4:&#160;&#160;7.2&#160;÷&#160;10&#160;000&#160;=&#160;0.000&#160;72</tspan></text></g></g>
+  </svg>
+  <ol class="xv-caps" aria-live="polite">
+    <li data-cap="0">A big number: 4 600 000. The decimal point sits at the end, after the last 0.</li>
+    <li data-cap="1">Slide the point left until one digit, <b class="xv-c1">4</b>, is in front of it. That took <b class="xv-cf">6</b> hops, so 4 600 000 = 4.6 × 10<sup>6</sup>.</li>
+    <li data-cap="2">A small number: 0.000 72. The point sits after the first 0.</li>
+    <li data-cap="3">Slide the point right until one non-zero digit, <b class="xv-c1">7</b>, is in front of it. That took <b class="xv-cf">4</b> hops the other way, so 0.000 72 = 7.2 × 10<sup>−4</sup>.</li>
+  </ol>
+  <div class="xv-bar">
+    <div class="xv-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="xv-btns">
+      <button type="button" class="xv-btn" data-xv-back aria-label="Previous step">&larr; Back</button>
+      <button type="button" class="xv-btn" data-xv-next aria-label="Next step">Next &rarr;</button>
+      <button type="button" class="xv-btn xv-btn--solid" data-xv-play>&#x21bb; Replay</button>
+    </div>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById({{ $id }});if(!f||f.xvInit)return;f.xvInit=1;
+  var n=+f.getAttribute('data-steps')||5,ms=+f.getAttribute('data-ms')||1050,step=n-1,timer=null,played=false;
+  var els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]'),dots=f.querySelectorAll('.xv-dots span');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++){var a=+els[i].getAttribute('data-at'),u=els[i].getAttribute('data-until');
+      els[i].classList.toggle('on',a<=step&&(u===null||step<=+u));}
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    for(var k=0;k<dots.length;k++)dots[k].classList.toggle('on',k<=step);
+    f.setAttribute('data-step',step);f.classList.toggle('xv-done',step===n-1);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}show(0);
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},ms);})();}
+  f.classList.add('xv-js');show(n-1);
+  f.querySelector('[data-xv-play]').addEventListener('click',play);
+  f.querySelector('[data-xv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-xv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.55});
+    io.observe(f);
+  }
+})();
+</script>
+{{- end }}

@@ -1,0 +1,85 @@
+{{- /* Taxi meter: a taxi drives along the distance axis while the meter ticks through the page's CityCab
+     receipts (2.0 km €7.60, 5.5 km €13.90, 9.0 km €20.20, 14.5 km €30.10); the points pop onto the graph,
+     the line F = 4 + 1.8d draws, the heavy-traffic receipt (6.0 km €16.40) sits above it, then RideNow's
+     off-peak line F = 2.5 + 1.95d crosses at 10 km.
+     Scale: x = 56 + 20 × km, y = 250 − 6 × €.
+     pack-check: "| 2 | 5.5 | 13.90 | |" "| 3 | 6.0 | 16.40 | heavy traffic, waiting 4 min |" "| 5 | 14.5 | 30.10 | |" "**CityCab: F = 4 + 1.8d.**" "**RideNow off-peak: F = 2.5 + (1.20 + 0.75)d = 2.5 + 1.95d.**" "so 1.5 = 0.15d and **d = 10 km**" */ -}}
+<style>
+.pk--taxi-meter{--pk-c:#B45309;--pk-c2:#7B3FBF;--pk-w:#FDF0D5}
+html.dark .pk--taxi-meter{--pk-c:#F6C35A;--pk-c2:#C4A3F0;--pk-w:rgba(246,195,90,.14)}
+.pv-tx{--tx-y:#F5B800}
+.pv-tx-meter{fill:#0f172a;stroke:var(--tx-y);stroke-width:2.5}
+.pv-tx-lcd{font:700 22px ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;fill:#7CFFB2}
+.pv-tx-lcd2{font:600 12px ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;fill:#9FB3C8}
+.pv-tx-f{opacity:0}
+.pv-tx-f--last{opacity:1}
+.pv-tx-car rect{fill:var(--tx-y);stroke:var(--pv-ink);stroke-width:1.3}
+.pv-tx-car circle{fill:var(--pv-ink)}
+.pv-tx-pt{fill:var(--pv-a);stroke:var(--pv-paper);stroke-width:2}
+.pv-tx-odd{fill:var(--pv-b);stroke:var(--pv-paper);stroke-width:2}
+.pv-tx-l{fill:none;stroke:var(--pv-a);stroke-width:3;stroke-linecap:round;stroke-dasharray:1}
+.pv-tx-r{fill:none;stroke:var(--pv-e);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1}
+.pv-tx-lab{font-size:12.5px;font-weight:700}
+.pv.is-armed .pv-tx-f{animation:pvTxOn var(--w) step-end var(--d)}
+.pv.is-armed .pv-tx-f--last{animation:pvFadeIn .01s var(--d) both}
+.pv.is-armed .pv-tx-car{animation:pvTxDrive 2.8s linear .1s both}
+.pv.is-armed .pv-tx-l,.pv.is-armed .pv-tx-r{animation:pvDraw .8s ease-out var(--d) both}
+@keyframes pvTxOn{0%,100%{opacity:1}}
+@keyframes pvTxDrive{0%{transform:translateX(-290px)}21%{transform:translateX(-250px)}46%{transform:translateX(-180px)}71%{transform:translateX(-110px)}100%{transform:none}}
+</style>
+<div class="pv pv-tx" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-tx-t pv-tx-d">
+    <title id="pv-tx-t">A taxi meter becomes a straight-line graph</title>
+    <desc id="pv-tx-d">CityCab receipts: 2.0 km €7.60, 5.5 km €13.90, 9.0 km €20.20 and 14.5 km €30.10 lie on the line fare = 4 + 1.8 × distance: €4 to start and €1.80 per km. A 6.0 km trip in heavy traffic cost €16.40, above the line. The ride app's off-peak line, 2.5 + 1.95 × distance, starts lower but is steeper and crosses at 10 km.</desc>
+    <rect class="pv-tx-meter" x="16" y="6" width="132" height="48" rx="10"/>
+    <g class="pv-tx-lcd">
+      <text class="pv-tx-f" style="--d:0s;--w:.65s" x="82" y="32" text-anchor="middle">€ 4.00</text>
+      <text class="pv-tx-f" style="--d:.65s;--w:.7s" x="82" y="32" text-anchor="middle">€ 7.60</text>
+      <text class="pv-tx-f" style="--d:1.35s;--w:.7s" x="82" y="32" text-anchor="middle">€13.90</text>
+      <text class="pv-tx-f" style="--d:2.05s;--w:.85s" x="82" y="32" text-anchor="middle">€20.20</text>
+      <text class="pv-tx-f pv-tx-f--last" style="--d:2.9s" x="82" y="32" text-anchor="middle">€30.10</text>
+    </g>
+    <g class="pv-tx-lcd2">
+      <text class="pv-tx-f" style="--d:0s;--w:.65s" x="82" y="47" text-anchor="middle">0.0 km</text>
+      <text class="pv-tx-f" style="--d:.65s;--w:.7s" x="82" y="47" text-anchor="middle">2.0 km</text>
+      <text class="pv-tx-f" style="--d:1.35s;--w:.7s" x="82" y="47" text-anchor="middle">5.5 km</text>
+      <text class="pv-tx-f" style="--d:2.05s;--w:.85s" x="82" y="47" text-anchor="middle">9.0 km</text>
+      <text class="pv-tx-f pv-tx-f--last" style="--d:2.9s" x="82" y="47" text-anchor="middle">14.5 km</text>
+    </g>
+    <text class="pv-small pv-muted" x="160" y="26">CityCab receipts</text>
+    <text class="pv-small pv-strong pv-a" style="--d:3.6s;fill:var(--pv-a)" x="160" y="46">F = 4 + 1.8d</text>
+    <text class="pv-small pv-strong pv-a" style="--d:4.4s;fill:var(--pv-e)" x="262" y="46">app: 2.5 + 1.95d</text>
+    <g class="pv-grid">
+      <line x1="56" x2="376" y1="190" y2="190"/><line x1="56" x2="376" y1="130" y2="130"/><line x1="56" x2="376" y1="70" y2="70"/>
+    </g>
+    <g class="pv-ax">
+      <text x="50" y="254" text-anchor="end">€0</text><text x="50" y="194" text-anchor="end">€10</text>
+      <text x="50" y="134" text-anchor="end">€20</text><text x="50" y="74" text-anchor="end">€30</text>
+      <text x="56" y="292" text-anchor="middle">0</text><text x="136" y="292" text-anchor="middle">4</text>
+      <text x="216" y="292" text-anchor="middle">8</text><text x="296" y="292" text-anchor="middle">12</text>
+      <text x="376" y="292" text-anchor="middle">16 km</text>
+    </g>
+    <line class="pv-tx-r" style="--d:4.2s" pathLength="1" x1="56" y1="235" x2="376" y2="47.8"/>
+    <line class="pv-tx-l" style="--d:3.1s" pathLength="1" x1="56" y1="226" x2="376" y2="53.2"/>
+    <line class="pv-axis" x1="56" x2="376" y1="250" y2="250"/>
+    <circle class="pv-tx-pt pv-a pv-pop" style="--d:.65s" cx="96" cy="204.4" r="6"/>
+    <circle class="pv-tx-pt pv-a pv-pop" style="--d:1.35s" cx="166" cy="166.6" r="6"/>
+    <circle class="pv-tx-pt pv-a pv-pop" style="--d:2.05s" cx="236" cy="128.8" r="6"/>
+    <circle class="pv-tx-pt pv-a pv-pop" style="--d:2.9s" cx="346" cy="69.4" r="6"/>
+    <g class="pv-a" style="--d:3.4s">
+      <text class="pv-tx-lab" style="fill:var(--pv-a)" x="64" y="245">€4 start</text>
+    </g>
+    <g class="pv-a pv-pop" style="--d:3.9s">
+      <circle class="pv-tx-odd" cx="176" cy="151.6" r="6"/>
+      <text class="pv-tx-lab" style="fill:var(--pv-b)" x="168" y="140" text-anchor="end">traffic</text>
+    </g>
+    <circle class="pv-tx-pt pv-a pv-pop" style="--d:5s;fill:var(--pv-e)" cx="256" cy="118" r="7"/>
+    <text class="pv-tx-lab pv-a" style="--d:5s;fill:var(--pv-e)" x="266" y="140">equal at 10 km</text>
+    <g class="pv-tx-car">
+      <rect x="330" y="258" width="34" height="14" rx="4"/>
+      <rect x="337" y="252" width="18" height="8" rx="3"/>
+      <circle cx="338" cy="273" r="3.5"/><circle cx="356" cy="273" r="3.5"/>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the taxi meter animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

@@ -1,0 +1,509 @@
+# Agent D1: Criterion D real-life tasks (December 2026). Every number, worked answer, mark-scheme
+# figure and sample-response calculation on the five pages is recomputed here from the page's own data.
+
+# ---------------------------------------------------------------- the-mobile-phone-plan-problem
+- page: resources/the-mobile-phone-plan-problem
+  what: Break-even of Plan A (5 + 1.50g) and Plan B (11 + 0.75g)
+  compute: "(11 - 5) / (1.50 - 0.75)"
+  fmt: ".0f"
+  expect: "8"
+  contains: ["so 0.75g = 6 and g = 8. At 8 GB both plans cost £17", "lines A and B cross at (8, 17)"]
+- page: resources/the-mobile-phone-plan-problem
+  what: Cost at the A/B break-even point
+  compute: "5 + 1.50 * 8"
+  fmt: "£{:.0f}"
+  expect: "£17"
+- page: resources/the-mobile-phone-plan-problem
+  what: Plan B meets Plan C (£20)
+  compute: "(20 - 11) / 0.75"
+  fmt: "{:.0f} GB (both £20)"
+  expect: "12 GB (both £20)"
+- page: resources/the-mobile-phone-plan-problem
+  what: Plan A meets Plan C, and Plan B is cheaper there
+  compute: "(20 - 5) / 1.50"
+  fmt: "{:.0f} GB (both £20)"
+  expect: "10 GB (both £20)"
+  contains: ["Plan B is cheaper still (£18.50)", "at 10 GB B is only £18.50"]
+- page: resources/the-mobile-phone-plan-problem
+  what: Plan B at 10 GB
+  compute: "11 + 0.75 * 10"
+  fmt: "£{:.2f}"
+  expect: "£18.50"
+- page: resources/the-mobile-phone-plan-problem
+  what: Cost table row for Plan A at 0, 4, 8, 12, 16 GB
+  compute: "' | '.join('%.2f' % (5 + 1.5 * g) for g in [0, 4, 8, 12, 16])"
+  expect: "5.00 | 11.00 | 17.00 | 23.00 | 29.00"
+- page: resources/the-mobile-phone-plan-problem
+  what: Cost table row for Plan B
+  compute: "' | '.join('%.2f' % (11 + 0.75 * g) for g in [0, 4, 8, 12, 16])"
+  expect: "11.00 | 14.00 | 17.00 | 20.00 | 23.00"
+- page: resources/the-mobile-phone-plan-problem
+  what: Maya's total data over six months
+  compute: "sum([6.2, 9.8, 7.4, 11.4, 8.2, 13.0])"
+  fmt: "{:.1f} GB"
+  expect: "56.0 GB"
+- page: resources/the-mobile-phone-plan-problem
+  what: Six-month total, Plan A
+  compute: "6 * 5 + 1.50 * sum([6.2, 9.8, 7.4, 11.4, 8.2, 13.0])"
+  fmt: "£{:.2f}"
+  expect: "£114.00"
+- page: resources/the-mobile-phone-plan-problem
+  what: Six-month total, Plan B
+  compute: "6 * 11 + 0.75 * sum([6.2, 9.8, 7.4, 11.4, 8.2, 13.0])"
+  fmt: "£{:.2f}"
+  expect: "£108.00"
+- page: resources/the-mobile-phone-plan-problem
+  what: Six-month total, Plan C
+  compute: "6 * 20"
+  fmt: "£{:.2f}"
+  expect: "£120.00"
+- page: resources/the-mobile-phone-plan-problem
+  what: Month-by-month costs on Plan A
+  compute: "', '.join('£%.2f' % (5 + 1.5 * g) for g in [6.2, 9.8, 7.4, 11.4, 8.2]) + ' and £%.2f' % (5 + 1.5 * 13.0)"
+  expect: "£14.30, £19.70, £16.10, £22.10, £17.30 and £24.50"
+- page: resources/the-mobile-phone-plan-problem
+  what: Month-by-month costs on Plan B (no half pennies)
+  compute: "', '.join('£%.2f' % (11 + 0.75 * g) for g in [6.2, 9.8, 7.4, 11.4, 8.2]) + ' and £%.2f' % (11 + 0.75 * 13.0)"
+  expect: "£15.65, £18.35, £16.55, £19.55, £17.15 and £20.75"
+- page: resources/the-mobile-phone-plan-problem
+  what: Data rounded up to whole GB
+  compute: "sum(-int(-g // 1) for g in [6.2, 9.8, 7.4, 11.4, 8.2, 13.0])"
+  fmt: "{:.0f} GB"
+  expect: "59 GB"
+  contains: ["7, 10, 8, 12, 9 and 13 GB"]
+- page: resources/the-mobile-phone-plan-problem
+  what: Six-month total with rounding up, Plan A
+  compute: "6 * 5 + 1.50 * 59"
+  fmt: "£{:.2f}"
+  expect: "£118.50"
+- page: resources/the-mobile-phone-plan-problem
+  what: Six-month total with rounding up, Plan B
+  compute: "6 * 11 + 0.75 * 59"
+  fmt: "£{:.2f}"
+  expect: "£110.25"
+- page: resources/the-mobile-phone-plan-problem
+  what: Rounding up adds this much to Plan A and to Plan B
+  compute: "'£%.2f to Plan A and £%.2f to Plan B' % (118.50 - 114.00, 110.25 - 108.00)"
+  expect: "£4.50 to Plan A and £2.25 to Plan B"
+- page: resources/the-mobile-phone-plan-problem
+  what: Mean monthly data
+  compute: "statistics.mean([6.2, 9.8, 7.4, 11.4, 8.2, 13.0])"
+  fmt: ".3f"
+  expect: "9.333"
+- page: resources/the-mobile-phone-plan-problem
+  what: Using the mean gives the same Plan B total (linear model)
+  compute: "6 * (11 + 0.75 * statistics.mean([6.2, 9.8, 7.4, 11.4, 8.2, 13.0]))"
+  fmt: "£{:.2f}"
+  expect: "£108.00"
+  contains: ["6 × (11 + 0.75 × 9.333) = £108.00"]
+- page: resources/the-mobile-phone-plan-problem
+  what: Quick check, 19 GB a month on Plans A and B
+  compute: "'£%.2f and B 11 + 0.75 × 19 = £%.2f' % (5 + 1.5 * 19, 11 + 0.75 * 19)"
+  expect: "£33.50 and B 11 + 0.75 × 19 = £25.25"
+- page: resources/the-mobile-phone-plan-problem
+  what: Exit ticket and quick check, £8 + £1/GB meets Plan C
+  compute: "(20 - 8) / 1"
+  fmt: "g = {:.0f} GB"
+  expect: "g = 12 GB"
+- page: resources/the-mobile-phone-plan-problem
+  what: Challenge, capped plan (£16 for 10 GB) undercuts Plan A from about 7.3 GB
+  compute: "(16 - 5) / 1.5"
+  fmt: "about {:.1f} GB"
+  expect: "about 7.3 GB"
+- page: resources/the-mobile-phone-plan-problem
+  what: Challenge, capped plan above 10 GB (16 + 2(g - 10)) meets Plans B and C at 12 GB
+  compute: "(20 - 16) / 2 + 10"
+  fmt: "up to {:.0f} GB"
+  expect: "up to 12 GB"
+  contains: ["from about 7.3 GB up to 12 GB"]
+
+# ---------------------------------------------------------------- planning-a-school-trip-budget
+- page: resources/planning-a-school-trip-budget
+  what: Seats needed and adults required by the 1 in 10 rule
+  compute: "45 + 5"
+  fmt: "= {:.0f} seats"
+  expect: "= 50 seats"
+- page: resources/planning-a-school-trip-budget
+  what: Adults required by the 1 adult for every 10 students rule
+  compute: "math.ceil(45 / 10)"
+  fmt: "rounded up to {:.0f} adults"
+  expect: "rounded up to 5 adults"
+- page: resources/planning-a-school-trip-budget
+  what: Cheapest combination with at least 50 seats (minibus 16 €230, small 33 €470, large 49 €640)
+  compute: "min(230 * a + 470 * b + 640 * c for a in range(5) for b in range(3) for c in range(3) if 16 * a + 33 * b + 49 * c >= 50)"
+  fmt: "€{:.0f}"
+  expect: "€870"
+  contains: ["large coach + minibus = 65 seats for €870", "two small coaches = 66 seats for €940", "small coach + two minibuses = 65 seats for €930", "four minibuses = 64 seats for €920"]
+- page: resources/planning-a-school-trip-budget
+  what: Forgetting the teachers would wrongly give one large coach
+  compute: "min(230 * a + 470 * b + 640 * c for a in range(5) for b in range(3) for c in range(3) if 16 * a + 33 * b + 49 * c >= 45)"
+  fmt: "€{:.0f}"
+  expect: "€640"
+- page: resources/planning-a-school-trip-budget
+  what: Entry tickets (4 free adults, 1 pays)
+  compute: "45 * 12 + (5 - 45 // 10) * 18"
+  fmt: "€{:.0f}"
+  expect: "€558"
+- page: resources/planning-a-school-trip-budget
+  what: Workshop groups and cost
+  compute: "math.ceil(45 / 12) * 90"
+  fmt: "€{:.0f}"
+  expect: "€360"
+  contains: ["45 ÷ 12 = 3.75, so 4 groups"]
+- page: resources/planning-a-school-trip-budget
+  what: Total before the contingency
+  compute: "870 + 558 + 360"
+  fmt: "€{:,.0f}"
+  expect: "€1,788"
+- page: resources/planning-a-school-trip-budget
+  what: 5% contingency
+  compute: "1788 * 0.05"
+  fmt: "€{:.2f}"
+  expect: "€89.40"
+- page: resources/planning-a-school-trip-budget
+  what: Total with contingency
+  compute: "1788 * 1.05"
+  fmt: "€{:,.2f}"
+  expect: "€1,877.40"
+- page: resources/planning-a-school-trip-budget
+  what: School's 25% share
+  compute: "1877.40 * 0.25"
+  fmt: "€{:.2f}"
+  expect: "€469.35"
+- page: resources/planning-a-school-trip-budget
+  what: Families' 75% share
+  compute: "1788 * 1.05 * 0.75"
+  fmt: "€{:,.2f}"
+  expect: "€1,408.05"
+- page: resources/planning-a-school-trip-budget
+  what: Price per student before rounding
+  compute: "1408.05 / 45"
+  fmt: "€{:.2f}"
+  expect: "€31.29"
+- page: resources/planning-a-school-trip-budget
+  what: Price per student rounded up to whole euros
+  compute: "math.ceil(1408.05 / 45)"
+  fmt: "**€{:.0f}** per student"
+  expect: "**€32** per student"
+- page: resources/planning-a-school-trip-budget
+  what: Shortfall if rounded down to €31
+  compute: "1408.05 - 45 * 31"
+  fmt: "€{:.2f} short"
+  expect: "€13.05 short"
+  contains: ["45 × €31 = €1,395"]
+- page: resources/planning-a-school-trip-budget
+  what: Collected at €32 and left over
+  compute: "'€%s − €1,408.05 = €%.2f' % ('{:,}'.format(45 * 32), 45 * 32 - 1408.05)"
+  expect: "€1,440 − €1,408.05 = €31.95"
+- page: resources/planning-a-school-trip-budget
+  what: Option, drop the workshop
+  compute: "'€{:,.2f}; families pay 75%, €{:,.2f}; €{:,.2f} ÷ 45 = €{:.2f}'.format(1428 * 1.05, 1428 * 1.05 * 0.75, 1428 * 1.05 * 0.75, 1428 * 1.05 * 0.75 / 45)"
+  expect: "€1,499.40; families pay 75%, €1,124.55; €1,124.55 ÷ 45 = €24.99"
+  forbid: ["€1499.40"]
+- page: resources/planning-a-school-trip-budget
+  what: Option, drop the workshop (unformatted thousands check)
+  compute: "math.ceil(1428 * 1.05 * 0.75 / 45)"
+  fmt: "so €{:.0f} per student"
+  expect: "so €25 per student"
+  contains: ["with 5% it is €1,499.40"]
+- page: resources/planning-a-school-trip-budget
+  what: School share needed to keep the €30 limit
+  compute: "(1877.40 - 45 * 30) / 1877.40 * 100"
+  fmt: "{:.2f}%"
+  expect: "28.09%"
+  contains: ["the school pays €1,877.40 − €1,350 = €527.40"]
+- page: resources/planning-a-school-trip-budget
+  what: 28% is not enough (families 72%)
+  compute: "'€%s, €%.2f each' % ('{:,.2f}'.format(round(1877.40 * 0.72, 2)), 1877.40 * 0.72 / 45)"
+  expect: "€1,351.73, €30.04 each"
+- page: resources/planning-a-school-trip-budget
+  what: 29% works (families 71%)
+  compute: "'€%s, which is €%.2f each' % ('{:,.2f}'.format(round(1877.40 * 0.71, 2)), 1877.40 * 0.71 / 45)"
+  expect: "€1,332.95, which is €29.62 each"
+- page: resources/planning-a-school-trip-budget
+  what: Option, remove the contingency
+  compute: "'€1,788 × 0.75 = €%s, and €%s ÷ 45 = €%.2f' % ('{:,.0f}'.format(1788 * 0.75), '{:,.0f}'.format(1788 * 0.75), 1788 * 0.75 / 45)"
+  expect: "€1,788 × 0.75 = €1,341, and €1,341 ÷ 45 = €29.80"
+- page: resources/planning-a-school-trip-budget
+  what: Teaching note, subtracting 20% also rounds up to €32 (so the error hides)
+  compute: "math.ceil(1788 * 0.80 / 45)"
+  fmt: "€{:.0f}"
+  expect: "€32"
+  contains: ["1.05 × 0.75 = 0.7875"]
+- page: resources/planning-a-school-trip-budget
+  what: Sample 3-4 (teachers and paying adult forgotten)
+  compute: "'Total €%s. Add 5%% = €%s. The school pays 25%% so families pay €%s. Each student pays €%.2f' % ('{:,}'.format(640 + 540 + 360), '{:,.0f}'.format(1540 * 1.05), '{:,.2f}'.format(1540 * 1.05 * 0.75), 1540 * 1.05 * 0.75 / 45)"
+  expect: "Total €1,540. Add 5% = €1,617. The school pays 25% so families pay €1,212.75. Each student pays €26.95"
+- page: resources/planning-a-school-trip-budget
+  what: Challenge, 3 students drop out (42) entry
+  compute: "42 * 12 + (5 - 42 // 10) * 18"
+  fmt: "€{:.0f}"
+  expect: "€522"
+  contains: ["entry falls to €504 + €18 = €522"]
+- page: resources/planning-a-school-trip-budget
+  what: Quick check (€1,200, school 25%, 40 students)
+  compute: "1200 * 0.75 / 40"
+  fmt: "€{:.2f}"
+  expect: "€22.50"
+
+# ---------------------------------------------------------------- modelling-taxi-fares
+- page: resources/modelling-taxi-fares
+  what: CityCab gradient from receipts 1 and 4
+  compute: "(20.20 - 7.60) / (9.0 - 2.0)"
+  fmt: ".2f"
+  expect: "1.80"
+  contains: ["12.60 ÷ 7 = 1.80"]
+- page: resources/modelling-taxi-fares
+  what: CityCab intercept
+  compute: "7.60 - 1.80 * 2.0"
+  fmt: ".2f"
+  expect: "4.00"
+- page: resources/modelling-taxi-fares
+  what: Receipts 1, 2, 4 and 5 lie exactly on F = 4 + 1.8d
+  compute: "max(abs(4 + 1.8 * d - f) for d, f in [(2.0, 7.60), (5.5, 13.90), (9.0, 20.20), (14.5, 30.10)]) < 1e-9 and 4 + 1.8 * 5.5"
+  fmt: "| 5.5 | {:.2f} |"
+  expect: "| 5.5 | 13.90 |"
+  contains: ["4 + 1.8 × 14.5 = 30.10", "| 1 | 2.0 | 7.60 | |", "| 4 | 9.0 | 20.20 | |"]
+- page: resources/modelling-taxi-fares
+  what: Receipt 3 predicted fare and waiting charge per minute
+  compute: "'€%.2f for 6.0 km. The note says the taxi waited 4 minutes in heavy traffic: the extra €%.2f is a waiting charge, about €%.2f per minute' % (4 + 1.8 * 6, 16.40 - (4 + 1.8 * 6), (16.40 - (4 + 1.8 * 6)) / 4)"
+  expect: "€14.80 for 6.0 km. The note says the taxi waited 4 minutes in heavy traffic: the extra €1.60 is a waiting charge, about €0.40 per minute"
+- page: resources/modelling-taxi-fares
+  what: RideNow off-peak per-km rate (24 km/h, €0.30/min)
+  compute: "1.20 + 0.30 * 60 / 24"
+  fmt: ".2f"
+  expect: "1.95"
+  contains: ["60 ÷ 24 = 2.5 minutes, which costs 2.5 × €0.30 = €0.75"]
+- page: resources/modelling-taxi-fares
+  what: Off-peak break-even distance and fare
+  compute: "(4 - 2.5) / (1.95 - 1.8)"
+  fmt: "d = {:.0f} km"
+  expect: "d = 10 km"
+  contains: ["Both fares are €22.00 at 10 km"]
+- page: resources/modelling-taxi-fares
+  what: Fare at the off-peak break-even point
+  compute: "4 + 1.8 * 10"
+  fmt: "€{:.2f}"
+  expect: "€22.00"
+- page: resources/modelling-taxi-fares
+  what: Station trip (4 km) off-peak
+  compute: "'CityCab 4 + 1.8 × 4 = €%.2f; RideNow 2.5 + 1.95 × 4 = €%.2f. RideNow is €%.2f cheaper' % (4 + 1.8 * 4, 2.5 + 1.95 * 4, (4 + 1.8 * 4) - (2.5 + 1.95 * 4))"
+  expect: "CityCab 4 + 1.8 × 4 = €11.20; RideNow 2.5 + 1.95 × 4 = €10.30. RideNow is €0.90 cheaper"
+- page: resources/modelling-taxi-fares
+  what: Airport trip (16 km) off-peak
+  compute: "'CityCab 4 + 1.8 × 16 = €%.2f; RideNow 2.5 + 1.95 × 16 = €%.2f. CityCab is €%.2f cheaper' % (4 + 1.8 * 16, 2.5 + 1.95 * 16, (2.5 + 1.95 * 16) - (4 + 1.8 * 16))"
+  expect: "CityCab 4 + 1.8 × 16 = €32.80; RideNow 2.5 + 1.95 × 16 = €33.70. CityCab is €0.90 cheaper"
+- page: resources/modelling-taxi-fares
+  what: Graph end points at 20 km
+  compute: "'(20, %g); RideNow from (0, 2.5) to (20, %g)' % (4 + 1.8 * 20, 2.5 + 1.95 * 20)"
+  expect: "(20, 40); RideNow from (0, 2.5) to (20, 41.5)"
+- page: resources/modelling-taxi-fares
+  what: Rush hour (12 km/h) RideNow rate and break-even
+  compute: "'F = 2.5 + %.1fd. Break-even: 4 + 1.8d = 2.5 + 2.7d, so d = 1.5 ÷ 0.9 = %.2f km' % (1.2 + 0.3 * 60 / 12, 1.5 / (1.2 + 0.3 * 60 / 12 - 1.8))"
+  expect: "F = 2.5 + 2.7d. Break-even: 4 + 1.8d = 2.5 + 2.7d, so d = 1.5 ÷ 0.9 = 1.67 km"
+- page: resources/modelling-taxi-fares
+  what: Rush-hour 4 km trip on RideNow
+  compute: "2.5 + 2.7 * 4"
+  fmt: "€{:.2f}"
+  expect: "€13.30"
+- page: resources/modelling-taxi-fares
+  what: 20 km/h break-even distance
+  compute: "1.5 / (1.2 + 0.3 * 60 / 20 - 1.8)"
+  fmt: "{:.0f} km"
+  expect: "5 km"
+  contains: ["F = 2.5 + 2.1d and the break-even distance is 1.5 ÷ 0.3 = 5 km"]
+- page: resources/modelling-taxi-fares
+  what: At 30 km/h the lines are parallel (RideNow always €1.50 cheaper)
+  compute: "18 / (1.8 - 1.2)"
+  fmt: "v = {:.0f} km/h"
+  expect: "v = 30 km/h"
+- page: resources/modelling-taxi-fares
+  what: Parallel lines at 30 km/h, gap between the intercepts
+  compute: "4 - 2.5"
+  fmt: "always €{:.2f} cheaper"
+  expect: "always €1.50 cheaper"
+- page: resources/modelling-taxi-fares
+  what: Minimum fare thresholds off-peak (RideNow €6 below 1.8 km; CityCab under €6 below 1.1 km)
+  compute: "(6 - 2.5) / 1.95"
+  fmt: "below about {:.1f} km"
+  expect: "below about 1.8 km"
+- page: resources/modelling-taxi-fares
+  what: CityCab is under the €6 minimum for trips under about 1.1 km
+  compute: "(6 - 4) / 1.8"
+  fmt: "trips under about {:.1f} km"
+  expect: "trips under about 1.1 km"
+- page: resources/modelling-taxi-fares
+  what: Sample 3-4, both trips by time and distance
+  compute: "'2.50 + %.2f + %.2f = €%.2f' % (1.2 * 4, 0.3 * 4 / 24 * 60, 2.5 + 1.2 * 4 + 0.3 * 4 / 24 * 60)"
+  expect: "2.50 + 4.80 + 3.00 = €10.30"
+  contains: ["2.50 + 19.20 + 12.00 = €33.70"]
+- page: resources/modelling-taxi-fares
+  what: Quick check, distance for €25
+  compute: "(25 - 4) / 1.8"
+  fmt: "{:.1f} km"
+  expect: "11.7 km"
+
+# ---------------------------------------------------------------- currency-exchange-for-a-trip
+- page: resources/currency-exchange-for-a-trip
+  what: Airport kiosk, £400 at ¥176, no fee
+  compute: "400 * 176"
+  fmt: "¥{:,.0f}"
+  expect: "¥70,400"
+- page: resources/currency-exchange-for-a-trip
+  what: High-street bureau, 2.5% commission then ¥188
+  compute: "400 * (1 - 0.025) * 188"
+  fmt: "¥{:,.0f}"
+  expect: "¥73,320"
+- page: resources/currency-exchange-for-a-trip
+  what: Bank, £8 fee then ¥190
+  compute: "(400 - 8) * 190"
+  fmt: "¥{:,.0f}"
+  expect: "¥74,480"
+- page: resources/currency-exchange-for-a-trip
+  what: Travel card, 1% fee then ¥193
+  compute: "400 * 0.99 * 193"
+  fmt: "¥{:,.0f}"
+  expect: "¥76,428"
+- page: resources/currency-exchange-for-a-trip
+  what: Best minus worst
+  compute: "396 * 193 - 400 * 176"
+  fmt: "¥{:,.0f}"
+  expect: "¥6,028"
+  contains: ["about £31 at the travel card's rate"]
+- page: resources/currency-exchange-for-a-trip
+  what: Best minus worst in pounds at the card's rate
+  compute: "(396 * 193 - 400 * 176) / 193"
+  fmt: "£{:.0f}"
+  expect: "£31"
+- page: resources/currency-exchange-for-a-trip
+  what: Spending plan for 7 days
+  compute: "7 * (4500 + 2000) + 6000 + 20000"
+  fmt: "¥{:,.0f}"
+  expect: "¥71,500"
+  contains: ["7 × ¥6,500 = ¥45,500"]
+- page: resources/currency-exchange-for-a-trip
+  what: Short or left over against the plan
+  compute: "'A (¥70,400 is ¥%s short). Enough: B leaves ¥%s, C leaves ¥%s, D leaves ¥%s' % tuple('{:,}'.format(abs(v - 71500)) for v in [70400, 73320, 74480, 76428])"
+  expect: "A (¥70,400 is ¥1,100 short). Enough: B leaves ¥1,820, C leaves ¥2,980, D leaves ¥4,928"
+- page: resources/currency-exchange-for-a-trip
+  what: Selling ¥5,000 back at ¥212
+  compute: "5000 / 212"
+  fmt: "£{:.2f}"
+  expect: "£23.58"
+- page: resources/currency-exchange-for-a-trip
+  what: Cost of ¥5,000 on the travel card
+  compute: "5000 / 193"
+  fmt: "£{:.2f}"
+  expect: "£25.91"
+- page: resources/currency-exchange-for-a-trip
+  what: Ramen ¥1,000 at the card's rate
+  compute: "1000 / 193"
+  fmt: "£{:.2f}"
+  expect: "£5.18"
+- page: resources/currency-exchange-for-a-trip
+  what: Changing £100 at each provider
+  compute: "'A gives ¥%s; B gives £97.50 × 188 = ¥%s; C gives £92 × 190 = ¥%s; D gives £99 × 193 = ¥%s' % tuple('{:,}'.format(round(v)) for v in [100 * 176, 97.5 * 188, 92 * 190, 99 * 193])"
+  expect: "A gives ¥17,600; B gives £97.50 × 188 = ¥18,330; C gives £92 × 190 = ¥17,480; D gives £99 × 193 = ¥19,107"
+- page: resources/currency-exchange-for-a-trip
+  what: Bank and bureau give the same yen at about £227
+  compute: "8 * 190 / (190 - 0.975 * 188)"
+  fmt: "about £{:.0f}"
+  expect: "about £227"
+  contains: ["x = 1,520 ÷ 6.7", "0.975 × 188 = 183.3"]
+- page: resources/currency-exchange-for-a-trip
+  what: Gap between bureau and bank for £400
+  compute: "74480 - 73320"
+  fmt: "(¥{:,})"
+  expect: "(¥1,160)"
+- page: resources/currency-exchange-for-a-trip
+  what: Cost of choosing the bank over the card
+  compute: "76428 - 74480"
+  fmt: "(¥{:,} fewer yen)"
+  expect: "(¥1,948 fewer yen)"
+- page: resources/currency-exchange-for-a-trip
+  what: Sample 3-4 gross conversions (fees not yet taken off)
+  compute: "'400 × 188 = ¥{:,} then take 2.5% off. Bank: 400 × 190 = ¥{:,}, minus £8. Travel card: 400 × 193 = ¥{:,}'.format(400 * 188, 400 * 190, 400 * 193)"
+  expect: "400 × 188 = ¥75,200 then take 2.5% off. Bank: 400 × 190 = ¥76,000, minus £8. Travel card: 400 × 193 = ¥77,200"
+- page: resources/currency-exchange-for-a-trip
+  what: Quick check, £10 at ¥188
+  compute: "10 * 188"
+  fmt: "¥{:,.0f}"
+  expect: "¥1,880"
+
+# ---------------------------------------------------------------- the-discount-shopping-challenge
+- page: resources/the-discount-shopping-challenge
+  what: TechZone, 30% off then 10% off
+  compute: "450 * 0.7 * 0.9"
+  fmt: "£{:.2f}"
+  expect: "£283.50"
+  contains: ["£450 × 0.7 = £315"]
+  forbid: ["TechZone £270"]
+- page: resources/the-discount-shopping-challenge
+  what: PC Direct, £239 plus 20% VAT
+  compute: "239 * 1.2"
+  fmt: "£{:.2f}"
+  expect: "£286.80"
+- page: resources/the-discount-shopping-challenge
+  what: ShopSmart, 35% off £420 plus £12.99 delivery
+  compute: "420 * 0.65 + 12.99"
+  fmt: "£{:.2f}"
+  expect: "£285.99"
+  contains: ["£420 × 0.65 = £273"]
+- page: resources/the-discount-shopping-challenge
+  what: MegaStore, 15% off then £50 voucher
+  compute: "399 * 0.85 - 50"
+  fmt: "£{:.2f}"
+  expect: "£289.15"
+  contains: ["£399 × 0.85 = £339.15"]
+- page: resources/the-discount-shopping-challenge
+  what: MegaStore, voucher first, and the difference
+  compute: "'£%.2f, which is £%.2f more' % ((399 - 50) * 0.85, (399 - 50) * 0.85 - (399 * 0.85 - 50))"
+  expect: "£296.65, which is £7.50 more"
+- page: resources/the-discount-shopping-challenge
+  what: Overall discount from successive 30% and 10%
+  compute: "(1 - 0.7 * 0.9) * 100"
+  fmt: "{:.0f}%"
+  expect: "37%"
+- page: resources/the-discount-shopping-challenge
+  what: A true 40% off
+  compute: "450 * 0.6"
+  fmt: "£{:.0f}"
+  expect: "£270"
+- page: resources/the-discount-shopping-challenge
+  what: VAT inside £283.50
+  compute: "'£283.50 ÷ 1.2 = £%.2f. VAT = £283.50 − £%.2f = **£%.2f**' % (283.50 / 1.2, 283.50 / 1.2, 283.50 - 283.50 / 1.2)"
+  expect: "£283.50 ÷ 1.2 = £236.25. VAT = £283.50 − £236.25 = **£47.25**"
+- page: resources/the-discount-shopping-challenge
+  what: The wrong VAT answer (20% of the inclusive price)
+  compute: "283.50 * 0.2"
+  fmt: "£{:.2f}"
+  expect: "£56.70"
+- page: resources/the-discount-shopping-challenge
+  what: Cheapest vs second cheapest, as a percentage
+  compute: "'£285.99 − £283.50 = £%.2f. As a percentage of £283.50: 2.49 ÷ 283.50 × 100 = %.2f%%' % (285.99 - 283.50, (285.99 - 283.50) / 283.50 * 100)"
+  expect: "£285.99 − £283.50 = £2.49. As a percentage of £283.50: 2.49 ÷ 283.50 × 100 = 0.88%"
+- page: resources/the-discount-shopping-challenge
+  what: Gap between cheapest and most expensive shop
+  compute: "289.15 - 283.50"
+  fmt: "£{:.2f}"
+  expect: "£5.65"
+- page: resources/the-discount-shopping-challenge
+  what: Real discount from the usual £375
+  compute: "(1 - 283.50 / 375) * 100"
+  fmt: "{:.1f}%"
+  expect: "24.4%"
+  contains: ["283.50 ÷ 375 = 0.756"]
+- page: resources/the-discount-shopping-challenge
+  what: Challenge, discount PC Direct needs to beat TechZone
+  compute: "(1 - 283.50 / 286.80) * 100"
+  fmt: "{:.2f}%"
+  expect: "1.15%"
+- page: resources/the-discount-shopping-challenge
+  what: Quick check, £60 game 20% then 25% off
+  compute: "'60 × 0.8 × 0.75 = £%g, which is %g%% off overall' % (60 * 0.8 * 0.75, round((1 - 0.8 * 0.75) * 100))"
+  expect: "60 × 0.8 × 0.75 = £36, which is 40% off overall"
+- page: resources/the-discount-shopping-challenge
+  what: Quick check, £240 including VAT
+  compute: "240 / 1.2"
+  fmt: "£{:.0f}"
+  expect: "£200"

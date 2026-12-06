@@ -1,0 +1,222 @@
+# Agent X1: three Grades 8–9 explainers rebuilt from Phase 0 shells in December 2026 (index laws, standard form,
+# trigonometric ratios). Every hook, worked example, check, mistake and self-check answer is pinned, plus the
+# numbers drawn in the visuals (layouts/partials/explainer-visuals/index-laws.html, standard-form.html,
+# trig-ratios.html: the visual pages' text and the partials agree because the page states the same numbers).
+# Index laws: compute = "<check value> if <the law holds for the page's base> else None".
+# Trig values: tol pins the rounded answer against the calculator value (3 s.f. for sides, 1 d.p. for angles).
+
+# ---------------- Index laws ----------------
+- page: resources/understand-index-laws
+  what: "Hook: 2³ × 2⁴ = 8 × 16 = 128 = 2⁷ (Amira's 2¹² is 4096)"
+  compute: "2**3 * 2**4 if 2**3 * 2**4 == 2**7 and 2**12 == 4096 else None"
+  fmt: "d"
+  expect: "128"
+  contains: ["8 × 16 = 128", "Amira's 2<sup>12</sup> is 4096", "Ben's 2<sup>7</sup> is 128"]
+- page: resources/understand-index-laws
+  what: "Halving pattern: 2⁻³ = 1/8 = 0.125, 2⁰ = 1"
+  compute: "2**-3 if 2**0 == 1 else None"
+  fmt: "g"
+  expect: "0.125"
+  contains: ["<b>2<sup>0</sup></b><span>1</span>", "<b>2<sup>−3</sup></b><span>⅛</span>", "2<sup>−3</sup> = 1 ÷ 2<sup>3</sup> = ⅛ = 0.125"]
+- page: resources/understand-index-laws
+  what: "Visual checks: 2⁶ ÷ 2² = 64 ÷ 4 = 16 = 2⁴ and (3²)³ = 9³ = 729 = 3⁶ (in the index-laws partial; the page states 5³ = 125)"
+  compute: "5**3 if 2**6 // 2**2 == 16 == 2**4 and (3**2)**3 == 9**3 == 729 == 3**6 else None"
+  fmt: "d"
+  expect: "125"
+  contains: ["5 × 5 × 5 = 125"]
+- page: resources/understand-index-laws
+  what: "Example 1: 5⁴ × 5³ = 5⁷ = 625 × 125 = 78125"
+  compute: "5**4 * 5**3 if 5**4 == 625 and 5**3 == 125 and 5**4 * 5**3 == 5**7 else None"
+  fmt: "d"
+  expect: "78125"
+  contains: ["So 5<sup>4</sup> × 5<sup>3</sup> = 5<sup>7</sup>", "625 × 125 = 78125, and 5<sup>7</sup> = 78125"]
+- page: resources/understand-index-laws
+  what: "Example 2: 12x⁸ ÷ 4x³ = 3x⁵, check x = 2 gives 96"
+  compute: "(12 * 2**8) // (4 * 2**3) if all(12 * x**8 == 3 * x**5 * 4 * x**3 for x in range(1, 8)) and 12 * 2**8 == 3072 else None"
+  fmt: "d"
+  expect: "96"
+  contains: ["So 12x<sup>8</sup> ÷ 4x<sup>3</sup> = 3x<sup>5</sup>", "12 × 256 = 3072", "3072 ÷ 32 = 96", "3 × 32 = 96"]
+- page: resources/understand-index-laws
+  what: "Example 3: (2y³)⁴ = 16y¹², check y = 2 gives 65536"
+  compute: "(2 * 2**3)**4 if all((2 * y**3)**4 == 16 * y**12 for y in range(-6, 7)) and 2**12 == 4096 else None"
+  fmt: "d"
+  expect: "65536"
+  contains: ["So (2y<sup>3</sup>)<sup>4</sup> = 16y<sup>12</sup>", "16<sup>4</sup> = 65536", "16 × 4096 = 65536"]
+- page: resources/understand-index-laws
+  what: "Example 4: (m⁶ × m²) ÷ m¹⁰ = m⁻² = 1/m², check m = 2 gives 0.25"
+  compute: "(2**6 * 2**2) / 2**10 if all(Fraction(m**6 * m**2, m**10) == Fraction(1, m**2) for m in range(1, 8)) and 2**6 * 2**2 == 256 else None"
+  fmt: "g"
+  expect: "0.25"
+  contains: ["= m<sup>−2</sup> = 1/m<sup>2</sup>", "64 × 4 = 256", "256 ÷ 1024 = 0.25", "1 ÷ 4 = 0.25"]
+- page: resources/understand-index-laws
+  what: "Mistakes: x³ × x⁴ = x⁷ (not x¹²); 2⁷ = 128 but 4⁷ = 16384, 128 times too big; 2⁻³ = 0.125 not −8"
+  compute: "4**7 if 4**7 == 128 * 2**7 and 2**3 * 2**4 == 2**7 else None"
+  fmt: "d"
+  expect: "16384"
+  contains: ["x<sup>3</sup> × x<sup>4</sup> = x<sup>7</sup>", "which is 128 times too big", "2<sup>−3</sup> = 1 ÷ 2<sup>3</sup> = ⅛ = 0.125"]
+- page: resources/understand-index-laws
+  what: "Self-check 1: 7⁵ × 7² = 7⁷ = 16807 × 49 = 823543"
+  compute: "7**7 if 7**5 == 16807 and 7**2 == 49 and 16807 * 49 == 7**7 else None"
+  fmt: "d"
+  expect: "823543"
+  contains: ["16807 × 49 = 823543"]
+- page: resources/understand-index-laws
+  what: "Self-check 2 and 3: y⁹ ÷ y⁴ = y⁵ (512 ÷ 16 = 32); (x³)⁵ = x¹⁵ (8⁵ = 32768 = 2¹⁵)"
+  compute: "8**5 if 8**5 == 2**15 and 2**9 // 2**4 == 32 == 2**5 else None"
+  fmt: "d"
+  expect: "32768"
+  contains: ["512 ÷ 16 = 32", "<p>y<sup>5</sup>", "<p>x<sup>15</sup>"]
+- page: resources/understand-index-laws
+  what: "Self-check 4: (3p²)³ = 27p⁶, check p = 2: 12³ = 1728 = 27 × 64"
+  compute: "12**3 if all((3 * p**2)**3 == 27 * p**6 for p in range(-6, 7)) and 27 * 64 == 1728 else None"
+  fmt: "d"
+  expect: "1728"
+  contains: ["<p>27p<sup>6</sup>", "27 × 64 = 1728"]
+- page: resources/understand-index-laws
+  what: "Self-check 5: 5⁻² = 1/25 = 0.04"
+  compute: "5**-2"
+  tol: 0.0000001
+  expect: "0.04"
+  contains: ["<p>1/25 = 0.04"]
+
+# ---------------- Standard form ----------------
+- page: resources/understand-standard-form
+  what: "Hook: 15 × 10¹⁰ = 1.5 × 10¹¹ = 150 000 000 000 (only 1.5 × 10¹¹ is standard form)"
+  compute: "f'{15 * 10**10:,}'.replace(',', ' ') if 15 * 10**10 == 15 * 10**11 // 10 else None"
+  fmt: "{}"
+  expect: "150 000 000 000"
+  contains: ["15 × 10 000 000 000 = 150 000 000 000", "1.5 × 100 000 000 000 = 150 000 000 000"]
+- page: resources/understand-standard-form
+  what: "Sliding point visual: 4 600 000 = 4.6 × 10⁶ (6 hops), 0.000 72 = 7.2 × 10⁻⁴ (4 hops) (drawn in standard-form.html; the page names the rule)"
+  compute: "6 if 46 * 10**5 == 4600000 and Fraction(72, 10**5) == Fraction(72, 10) / 10**4 else None"
+  fmt: "d"
+  expect: "6"
+  contains: ["1 ≤ A &lt; 10"]
+- page: resources/understand-standard-form
+  what: "Scale bar: atom 10⁻¹⁰ m to Milky Way about 9.5 × 10²⁰ m (100 000 light-years × 9.46 × 10¹⁵ m) spans 31 powers of ten; ratio about 9.5 × 10³⁰; 21 digits"
+  compute: "round(100000 * 9.46e15 / 1e20, 1) if round(9.5e20 / 1e-10 / 1e30, 1) == 9.5 and len(str(950 * 10**18)) == 21 and 21 - (-10) == 31 else None"
+  fmt: "g"
+  expect: "9.5"
+  contains: ["9.5 × 10<sup>20</sup> m", "about 9.5 × 10<sup>30</sup> times", "the Milky Way needs 21 digits", "about 9.46 × 10<sup>15</sup> m"]
+- page: resources/understand-standard-form
+  what: "Source values on the page: Earth 12 742 km, 1 au = 149 597 870.7 km, Everest 8848.86 m; the bar rounds them to 1.27 × 10⁷ m, 1.5 × 10¹¹ m, 8.849 × 10³ m (in the partial)"
+  compute: "f'{12742:,}'.replace(',', ' ') if round(12742e3 / 1e7, 2) == 1.27 and round(149597870.7e3 / 1e11, 1) == 1.5 and round(8848.86) == 8849 else None"
+  fmt: "{}"
+  expect: "12 742"
+  contains: ["12 742 km", "149 597 870.7 km", "8848.86 m"]
+- page: resources/understand-standard-form
+  what: "Example 1: 3 700 000 = 3.7 × 10⁶"
+  compute: "f'{37 * 10**5:,}'.replace(',', ' ')"
+  fmt: "{}"
+  expect: "3 700 000"
+  contains: ["So 3 700 000 = 3.7 × 10<sup>6</sup>", "3.7 × 1 000 000 = 3 700 000"]
+- page: resources/understand-standard-form
+  what: "Example 2: 0.000 046 = 4.6 × 10⁻⁵"
+  compute: "'0.000 046' if Fraction(46, 10**6) == Fraction(46, 10) / 10**5 else None"
+  fmt: "{}"
+  expect: "0.000 046"
+  contains: ["So 0.000 046 = 4.6 × 10<sup>−5</sup>", "4.6 ÷ 100 000 = 0.000 046"]
+- page: resources/understand-standard-form
+  what: "Example 3: (3 × 10⁴) × (5 × 10⁷) = 15 × 10¹¹ = 1.5 × 10¹² = 1 500 000 000 000"
+  compute: "f'{3 * 10**4 * 5 * 10**7:,}'.replace(',', ' ') if 3 * 10**4 * 5 * 10**7 == 15 * 10**12 // 10 else None"
+  fmt: "{}"
+  expect: "1 500 000 000 000"
+  contains: ["= 1.5 × 10<sup>12</sup></p>", "30 000 × 50 000 000 = 1 500 000 000 000"]
+- page: resources/understand-standard-form
+  what: "Example 4: 1.5 × 10¹¹ ÷ 3 × 10⁸ = 5 × 10² s = 500 s = 8 min 20 s; exact values about 499 s"
+  compute: "Fraction(15 * 10**10, 3 * 10**8) if divmod(500, 60) == (8, 20) and round(149597870700 / 299792458) == 499 else None"
+  fmt: "{}"
+  expect: "500"
+  contains: ["0.5 × 10<sup>3</sup> = 5 × 10<sup>2</sup> = 500 seconds", "8 minutes 20 seconds", "about 499 s", "500 × 300 000 000 = 150 000 000 000 m"]
+- page: resources/understand-standard-form
+  what: "Mistakes: 45 000 = 4.5 × 10⁴; 6.3 × 10³ = 6300 so 0.0063 = 6.3 × 10⁻³; 20 000 + 3000 = 23 000 = 2.3 × 10⁴"
+  compute: "f'{2 * 10**4 + 3 * 10**3:,}'.replace(',', ' ') if 45 * 10**3 == 45000 and Fraction(63, 10**4) == Fraction(63, 10) / 10**3 else None"
+  fmt: "{}"
+  expect: "23 000"
+  contains: ["45 000 = 4.5 × 10<sup>4</sup>", "0.0063 = 6.3 × 10<sup>−3</sup>", "20 000 + 3000 = 23 000 = 2.3 × 10<sup>4</sup>", "6.3 × 10<sup>3</sup> is 6300"]
+- page: resources/understand-standard-form
+  what: "Self-check: 52 000 = 5.2 × 10⁴; 0.009 = 9 × 10⁻³; 6.1 × 10⁵ = 610 000; 2 × 10³ × 4 × 10⁵ = 8 × 10⁸"
+  compute: "f'{61 * 10**4:,}'.replace(',', ' ') if 52 * 10**3 == 52000 and 2000 * 400000 == 8 * 10**8 else None"
+  fmt: "{}"
+  expect: "610 000"
+  contains: ["<p>5.2 × 10<sup>4</sup>", "<p>9 × 10<sup>−3</sup>", "<p>610 000", "<p>8 × 10<sup>8</sup>", "2000 × 400 000 = 800 000 000"]
+- page: resources/understand-standard-form
+  what: "Self-check 5: (9 × 10⁸) ÷ (3 × 10⁻²) = 3 × 10¹⁰ = 30 000 000 000"
+  compute: "f'{int(Fraction(9 * 10**8) / Fraction(3, 100)):,}'.replace(',', ' ')"
+  fmt: "{}"
+  expect: "30 000 000 000"
+  contains: ["<p>3 × 10<sup>10</sup>", "900 000 000 ÷ 0.03 = 30 000 000 000"]
+
+# ---------------- Trigonometric ratios ----------------
+- page: resources/understand-trigonometric-ratios
+  what: "Hook and visual: 3 ÷ 5 = 6 ÷ 10 = 0.6, the angle about 36.9° (visual also shows cos 0.8, tan 0.75 for 9-12-15)"
+  compute: "math.degrees(math.asin(0.6)) if 3 / 5 == 6 / 10 == 9 / 15 and 12 / 15 == 0.8 and 9 / 12 == 0.75 else None"
+  tol: 0.05
+  expect: "36.9"
+  contains: ["3 ÷ 5 = 0.6", "6 ÷ 10 = 0.6", "about 36.9°"]
+- page: resources/understand-trigonometric-ratios
+  what: "Example 1: 5 sin 70° = 4.698... ≈ 4.70 m"
+  compute: "5 * math.sin(math.radians(70))"
+  tol: 0.005
+  expect: "4.70"
+  contains: ["5 × sin 70° = 5 × 0.9397 = 4.698", "about 4.70 m up the wall"]
+- page: resources/understand-trigonometric-ratios
+  what: "Example 1 check: adjacent 5 cos 70° ≈ 1.71, 4.70² + 1.71² = 22.09 + 2.92 = 25.01"
+  compute: "round(4.70**2, 2) + round(1.71**2, 2) if abs(5 * math.cos(math.radians(70)) - 1.71) < 0.005 else None"
+  tol: 0.0001
+  expect: "25.01"
+  contains: ["22.09 + 2.92 = 25.01"]
+- page: resources/understand-trigonometric-ratios
+  what: "Example 2: 12 tan 35° = 8.402... ≈ 8.40 m (tan 35° = 0.7002)"
+  compute: "12 * math.tan(math.radians(35)) if round(math.tan(math.radians(35)), 4) == 0.7002 else None"
+  tol: 0.005
+  expect: "8.40"
+  contains: ["12 × tan 35° = 12 × 0.7002 = 8.402", "about 8.40 m above eye level"]
+- page: resources/understand-trigonometric-ratios
+  what: "Example 3: 8 ÷ cos 40° = 10.44... ≈ 10.4 cm; check 10.44 × 0.766 = 8.00"
+  compute: "8 / math.cos(math.radians(40)) if round(10.44 * 0.766, 2) == 8.00 else None"
+  tol: 0.05
+  expect: "10.4"
+  contains: ["8 ÷ cos 40° = 8 ÷ 0.7660 = 10.44", "So h ≈ 10.4 cm", "10.44 × 0.766 = 8.00"]
+- page: resources/understand-trigonometric-ratios
+  what: "Example 4: tan⁻¹(0.7) = 34.99... ≈ 35.0°"
+  compute: "math.degrees(math.atan(7 / 10))"
+  tol: 0.05
+  expect: "35.0"
+  contains: ["θ = 34.99", "So θ ≈ 35.0°", "tan 35.0° = 0.700"]
+- page: resources/understand-trigonometric-ratios
+  what: "Mistakes: sin 30 in radians = −0.988; 8 × cos 40° = 6.13 (the wrong answer)"
+  compute: "-math.sin(30) if abs(8 * math.cos(math.radians(40)) - 6.13) < 0.005 else None"
+  fmt: "−{:.3f}"
+  expect: "−0.988"
+  contains: ["sin 30 = −0.988", "h = 8 × cos 40° = 6.13 cm", "h = 8 ÷ cos 40° = 10.4 cm"]
+- page: resources/understand-trigonometric-ratios
+  what: "Self-check 1: sin θ = 5 ÷ 13 ≈ 0.385"
+  compute: "5 / 13"
+  tol: 0.0005
+  expect: "0.385"
+  contains: ["sin θ = 5 ÷ 13 ≈ 0.385"]
+- page: resources/understand-trigonometric-ratios
+  what: "Self-check 2: 10 sin 30° = 5 cm"
+  compute: "10 * math.sin(math.radians(30))"
+  tol: 0.000001
+  expect: "5"
+  contains: ["x = 10 × sin 30° = 5 cm"]
+- page: resources/understand-trigonometric-ratios
+  what: "Self-check 3: 6 tan 50° ≈ 7.15 m (tan 50° = 1.19)"
+  compute: "6 * math.tan(math.radians(50)) if round(math.tan(math.radians(50)), 2) == 1.19 else None"
+  tol: 0.005
+  expect: "7.15"
+  contains: ["x = 6 × tan 50° ≈ 7.15 m"]
+- page: resources/understand-trigonometric-ratios
+  what: "Self-check 4: 9 ÷ sin 25° ≈ 21.3 cm; check 21.3 sin 25° = 9.00"
+  compute: "9 / math.sin(math.radians(25)) if round(21.3 * math.sin(math.radians(25)), 2) == 9.00 else None"
+  tol: 0.05
+  expect: "21.3"
+  contains: ["h = 9 ÷ sin 25° ≈ 21.3 cm", "21.3 × sin 25° = 9.00"]
+- page: resources/understand-trigonometric-ratios
+  what: "Self-check 5: cos⁻¹(4/9) ≈ 63.6°; cos 63.6° = 0.444"
+  compute: "math.degrees(math.acos(4 / 9)) if abs(math.cos(math.radians(63.6)) - 4 / 9) < 0.001 else None"
+  tol: 0.05
+  expect: "63.6"
+  contains: ["θ = cos<sup>−1</sup>(4 ÷ 9) ≈ 63.6°", "4 ÷ 9 = 0.444"]

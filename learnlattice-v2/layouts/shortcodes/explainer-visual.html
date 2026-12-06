@@ -1,3 +1,5 @@
 {{- /* {{< explainer-visual mode="expand" >}} or mode="factorise": the animated area model on the algebra explainers.
-       The visual and the page's explainer styles live in layouts/partials/explainer-visuals/. */ -}}
-{{ partial "explainer-visuals/area-model.html" (dict "mode" (.Get "mode") "id" (printf "xv%d" .Ordinal)) }}
+       The visual and the page's explainer styles live in layouts/partials/explainer-visuals/.
+       Other explainers: visual="<name>" calls layouts/partials/explainer-visuals/<name>.html (default area-model). */ -}}
+{{- $v := .Get "visual" | default "area-model" -}}
+{{ partial (printf "explainer-visuals/%s.html" $v) (dict "mode" (.Get "mode") "id" (printf "xv%d" .Ordinal)) }}

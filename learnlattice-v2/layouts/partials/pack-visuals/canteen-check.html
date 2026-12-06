@@ -1,0 +1,63 @@
+{{- /* Canteen check: five lunch bars rise to their salt as a percentage of the 6 g reference intake
+     (Mon 35%, Tue 50%, Wed 25%, Thu 40%, Fri 20%), the council's 30% line slides in, then each day gets a tick
+     or cross for meeting every part of the rule: only Friday passes. Page-specific CSS is scoped to .pv-cn.
+     pack-check: "| Mon | Chicken curry with rice | 650 | 18 | 6 | 9 | 2.1 |" "| Tue | Cheese pizza (2 slices) with chips | 820 | 36 | 14 | 7 | 3.0 |" "| Wed | Vegetable pasta bake | 540 | 15 | 7 | 11 | 1.5 |" "| Thu | Beef burger in a bun with salad | 700 | 30 | 11 | 8 | 2.4 |" "| Fri | Baked fish, potatoes and peas | 590 | 20 | 3 | 4 | 1.2 |" "Only **Friday** meets every part" */ -}}
+{{- $days := slice (slice "Mon" 2.1 false) (slice "Tue" 3.0 false) (slice "Wed" 1.5 false) (slice "Thu" 2.4 false) (slice "Fri" 1.2 true) -}}
+{{- $base := 222.0 -}}{{- $top := 52.0 -}}{{- $x0 := 70.0 -}}{{- $bw := 44.0 -}}{{- $gap := 62.0 -}}
+{{- $per := div (sub $base $top) 60.0 -}}
+<style>
+.pk--canteen-check{--pk-c:#C2410C;--pk-c2:#2E7A4C;--pk-w:#FDE9DD}
+html.dark .pk--canteen-check{--pk-c:#F4A06B;--pk-c2:#8FD1A8;--pk-w:rgba(244,160,107,.14)}
+.pv-cn .cn-grid line{stroke:var(--pv-line);stroke-width:1}
+.pv-cn .cn-ax{font-size:12px;fill:var(--pv-muted)}
+.pv-cn .cn-bar{transform-box:fill-box;transform-origin:50% 100%}
+.pv-cn .cn-over{fill:var(--pv-c)}
+.pv-cn .cn-under{fill:var(--pv-e)}
+.pv-cn .cn-val{font-size:13px;font-weight:700;fill:var(--pv-ink)}
+.pv-cn .cn-day{font-size:14px;font-weight:700;fill:var(--pv-ink)}
+.pv-cn .cn-line{stroke:var(--pv-b);stroke-width:2.6;stroke-dasharray:7 5}
+.pv-cn .cn-line-t{font-size:13px;font-weight:700;fill:var(--pv-b)}
+.pv-cn .cn-yes{fill:none;stroke:var(--pv-e);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.pv-cn .cn-no{fill:none;stroke:var(--pv-c);stroke-width:3;stroke-linecap:round}
+.pv-cn .cn-plate{fill:color-mix(in srgb,var(--pv-muted) 10%,var(--pv-paper));stroke:var(--pv-line)}
+.pv-cn .pv-pill{fill:var(--pv-e)}
+.pv.is-armed .cn-bar{animation:cnRise .9s cubic-bezier(.3,.9,.3,1) var(--d) both}
+.pv.is-armed .cn-line{animation:cnLine .8s ease-out 2.2s both}
+@keyframes cnRise{from{transform:scaleY(0)}to{transform:none}}
+@keyframes cnLine{from{stroke-dashoffset:300;opacity:0}to{stroke-dashoffset:0;opacity:1}}
+</style>
+<div class="pv pv-cn" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-cn-t pv-cn-d">
+    <title id="pv-cn-t">Salt in a week of school lunches</title>
+    <desc id="pv-cn-d">Salt in each main meal as a percentage of the 6 g reference intake: Monday 35%, Tuesday 50%, Wednesday 25%, Thursday 40%, Friday 20%. The student council's limit is 30%. Checking every part of the rule (energy, fat, saturates, sugars and salt), only Friday's meal passes.</desc>
+    <text class="pv-small pv-muted" x="20" y="28">Salt per lunch, % of the 6 g daily guideline</text>
+    <g class="cn-grid">
+      {{- range $k := seq 0 6 }}
+        {{- $y := sub $base (mul (float (mul $k 10)) $per) }}
+      <line x1="{{ sub $x0 14 }}" x2="384" y1="{{ $y }}" y2="{{ $y }}"/><text class="cn-ax" x="{{ sub $x0 20 }}" y="{{ add $y 4 }}" text-anchor="end">{{ mul $k 10 }}%</text>
+      {{- end }}
+    </g>
+    {{- range $i, $d := $days }}
+      {{- $pct := mul (div (index $d 1) 6.0) 100.0 -}}
+      {{- $h := mul $pct $per -}}
+      {{- $x := add $x0 (mul (float $i) $gap) -}}
+      {{- $cx := add $x (div $bw 2.0) }}
+    <rect class="cn-bar {{ if gt $pct 30.0 }}cn-over{{ else }}cn-under{{ end }}" style="--d:{{ add 0.3 (mul $i 0.3) }}s" x="{{ $x }}" y="{{ sub $base $h }}" width="{{ $bw }}" height="{{ $h }}" rx="6"/>
+    <text class="cn-val pv-a" style="--d:{{ add 1.0 (mul $i 0.3) }}s" x="{{ $cx }}" y="{{ sub $base $h 7 }}" text-anchor="middle">{{ printf "%.0f" $pct }}%</text>
+    <text class="cn-day" x="{{ $cx }}" y="{{ add $base 20 }}" text-anchor="middle">{{ index $d 0 }}</text>
+    <g class="pv-a pv-pop" style="--d:{{ add 3.1 (mul $i 0.22) }}s">
+      <circle class="cn-plate" cx="{{ $cx }}" cy="{{ add $base 44 }}" r="14"/>
+      {{- if index $d 2 }}
+      <path class="cn-yes" d="M{{ sub $cx 6 }} {{ add $base 44 }}l4 5 9-10"/>
+      {{- else }}
+      <path class="cn-no" d="M{{ sub $cx 5 }} {{ add $base 39 }}l10 10M{{ add $cx 5 }} {{ add $base 39 }}l-10 10"/>
+      {{- end }}
+    </g>
+    {{- end }}
+    {{- $ly := sub $base (mul 30.0 $per) }}
+    <line class="cn-line" x1="{{ sub $x0 14 }}" x2="384" y1="{{ $ly }}" y2="{{ $ly }}"/>
+    <text class="cn-line-t pv-a" style="--d:2.6s" x="384" y="{{ sub $ly 8 }}" text-anchor="end">limit 30%</text>
+    <text class="pv-small pv-muted pv-a" style="--d:3.0s" x="20" y="{{ add $base 48 }}">All rules:</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the canteen animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

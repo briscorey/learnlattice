@@ -1,0 +1,340 @@
+# Agent D2: five Criterion D real-life tasks rebuilt from Phase 0 shells (December 2026):
+# designing-a-tiny-house, the-carbon-footprint-calculator, estimating-crowd-sizes,
+# is-our-school-canteen-healthy, the-savings-goal-calculator.
+# Every number in the task data, mark scheme, sample responses and challenge answers is pinned.
+# The data in each compute line is copied from the page. The pack-visuals partials list the values
+# they draw in a `pack-check:` comment (content_lint summary-card).
+
+# ---------------- Designing a Tiny House ----------------
+- page: resources/designing-a-tiny-house
+  what: "Q2: space for the house after a 2 m gap on a 12 m by 9 m plot"
+  compute: "(12 - 2 - 2, 9 - 2 - 2)"
+  fmt: "{0[0]} m by {0[1]} m"
+  expect: "8 m by 5 m"
+  contains: ["Length 12 − 2 − 2 = 8 m", "Width 9 − 2 − 2 = 5 m", "**8 m by 5 m**"]
+  forbid: ["10 m by 7 m rectangle"]
+- page: resources/designing-a-tiny-house
+  what: "Q3: Plan 1 (7.5 m by 4 m) area 30, perimeter 23, cost 51,685, over budget by 3,685"
+  compute: "7.5 * 4 * 1500 + 2 * (7.5 + 4) * 95 + 4500"
+  fmt: ",.0f"
+  expect: "51,685"
+  contains: ["Area = 7.5 × 4 = **30 m²**", "2 × (7.5 + 4) = **23 m**", "45,000 + 2,185 + 4,500", "**US\\$3,685 over budget**"]
+- page: resources/designing-a-tiny-house
+  what: "Q3: Plan 1 over budget by 51,685 − 48,000"
+  compute: "7.5 * 4 * 1500 + 23 * 95 + 4500 - 48000"
+  fmt: ",.0f"
+  expect: "3,685"
+- page: resources/designing-a-tiny-house
+  what: "Q4: 7.5 m at 1:50 is 15 cm; 9 cm at 1:50 is 4.5 m"
+  compute: "750 / 50 if 9 * 50 == 450 else None"
+  fmt: ".0f"
+  expect: "15"
+  contains: ["750 ÷ 50 = **15 cm**", "9 × 50 = 450 cm = **4.5 m**"]
+- page: resources/designing-a-tiny-house
+  what: "Q5: Plan 2 (L-shape) costs 47,280; both plans 27 m²"
+  compute: "(6 * 4 + 2 * 1.5) * 1500 + 2 * (8 + 4) * 95 + 4500 if 6 * 4 + 2 * 1.5 == 6 * 4.5 else None"
+  fmt: ",.0f"
+  expect: "47,280"
+  contains: ["24 + 3 = **27 m²**", "6 × 4.5 = **27 m²**", "2 × (8 + 4) = **24 m**", "2 × (6 + 4.5) = **21 m**", "40,500 + 2,280 + 4,500"]
+- page: resources/designing-a-tiny-house
+  what: "Q5/Q6: Plan 3 (6 m by 4.5 m) costs 46,995, US$285 less than Plan 2"
+  compute: "27 * 1500 + 21 * 95 + 4500"
+  fmt: ",.0f"
+  expect: "46,995"
+  contains: ["40,500 + 1,995 + 4,500", "Plan 2 costs US\\$285 more"]
+- page: resources/designing-a-tiny-house
+  what: "Q6: model design room areas add to 27 m² and cost per m² 1,740.56"
+  compute: "46995 / 27 if 2.5 * 3 + 2.5 * 1.5 + 3.5 * 4.5 == 27 else None"
+  fmt: ",.2f"
+  expect: "1,740.56"
+  contains: ["2.5 × 3 = 7.5 m²", "2.5 × 1.5 = 3.75 m²", "3.5 × 4.5 = 15.75 m²", "about US\\$1,741 per m²", "US\\$3,005 under budget"]
+- page: resources/designing-a-tiny-house
+  what: "Q7c: 10% contingency on 46,995 and the largest base cost 48,000 ÷ 1.1"
+  compute: "46995 * 1.1"
+  fmt: ",.2f"
+  expect: "51,694.50"
+  contains: ["48,000 ÷ 1.1 ≈ **US\\$43,636**"]
+- page: resources/designing-a-tiny-house
+  what: "Q7c: revised design 5 m by 4.8 m costs 42,362 (46,598.20 with 10%)"
+  compute: "5 * 4.8 * 1500 + 2 * (5 + 4.8) * 95 + 4500"
+  fmt: ",.0f"
+  expect: "42,362"
+  contains: ["perimeter 19.6 m", "US\\$46,598.20 with the contingency"]
+- page: resources/designing-a-tiny-house
+  what: "Q7b: 1 mm on a 1:50 drawing is 5 cm"
+  compute: "1 * 50 / 10"
+  fmt: ".0f"
+  expect: "5"
+  contains: ["1 mm × 50 = 50 mm = **5 cm**"]
+- page: resources/designing-a-tiny-house
+  what: "Q8: inside area with 15 cm walls is 5.7 × 4.2 = 23.94 m²; sleeping area inside 6.70 m²"
+  compute: "(6 - 0.3) * (4.5 - 0.3)"
+  fmt: ".2f"
+  expect: "23.94"
+  contains: ["2.35 m by 2.85 m = 6.70 m²", "3 + 7 + 12 = 22 m²"]
+- page: resources/designing-a-tiny-house
+  what: "Sample 3: moving the wall 20 cm gives 2.55 × 2.85 = 7.27 m²; about US$3,700 short with 10%"
+  compute: "2.55 * 2.85 if round(46995 * 1.1 - 48000, -2) == 3700 else None"
+  fmt: ".2f"
+  expect: "7.27"
+  contains: ["need about US\\$3,700 more"]
+- page: resources/designing-a-tiny-house
+  what: "Sample 1 leaves out the fixed cost: 45,000 + 2,185 = 47,185"
+  compute: "30 * 1500 + 23 * 95"
+  fmt: ",.0f"
+  expect: "47,185"
+- page: resources/designing-a-tiny-house
+  what: "Challenge: width 5 m, length L reaches US$48,000 at L ≈ 5.53 m, area about 27.7 m²"
+  compute: "(48000 - 4500 - 95 * 10) / (7500 + 190)"
+  fmt: ".2f"
+  expect: "5.53"
+  contains: ["an area of about 27.7 m²"]
+
+# ---------------- The Carbon Footprint Calculator ----------------
+- page: resources/the-carbon-footprint-calculator
+  what: "Q2: Maya's car, 4 trips × 6.5 km × 190 days × 187 g = 923.78 kg"
+  compute: "4 * 6.5 * 190 * 187 / 1000"
+  fmt: ".2f"
+  expect: "923.78"
+  contains: ["4 × 6.5 = **26 km**", "26 × 190 = **4,940 km**", "**923,780 g = 923.78 kg**"]
+- page: resources/the-carbon-footprint-calculator
+  what: "Q2 common error (13 km a day) gives 461.89 kg; sample 1 writes 461,890"
+  compute: "13 * 190 * 187 / 1000"
+  fmt: ".2f"
+  expect: "461.89"
+  contains: ["2,470 × 187 = 461,890 kg"]
+- page: resources/the-carbon-footprint-calculator
+  what: "Q3a: bus 13 km × 190 × 101 g = 249.47 kg"
+  compute: "13 * 190 * 101 / 1000"
+  fmt: ".2f"
+  expect: "249.47"
+  contains: ["2,470 × 101 = 249,470 g = **249.47 kg**"]
+- page: resources/the-carbon-footprint-calculator
+  what: "Q3b: car-share, 923.78 ÷ 3 = 307.93 kg"
+  compute: "4 * 6.5 * 190 * 187 / 1000 / 3"
+  fmt: ".2f"
+  expect: "307.93"
+- page: resources/the-carbon-footprint-calculator
+  what: "Q4: Leo, 4 miles × 1.609 = 6.436 km; 16 miles a day; about 220 kg a year"
+  compute: "16 * 1.609 * 190 * 45 / 1000"
+  fmt: ".0f"
+  expect: "220"
+  contains: ["4 miles × 1.609 = **6.436 km**", "16 × 1.609 = 25.744 km", "25.744 × 190 = 4,891.36 km", "4,891.36 × 45 = 220,111 g"]
+- page: resources/the-carbon-footprint-calculator
+  what: "Q5: flight 140,400 passenger-km × 246 g = 34.5384 t"
+  compute: "540 * 2 * 130 * 246 / 1e6"
+  fmt: ".4f"
+  expect: "34.5384"
+  contains: ["1,080 × 130 = 140,400 passenger-km", "34,538,400 g = **34.5 tonnes**"]
+- page: resources/the-carbon-footprint-calculator
+  what: "Q5: train 161,200 passenger-km × 35 g = 5.642 t; flight ≈ 6.1 times"
+  compute: "(540 * 2 * 246) / (620 * 2 * 35)"
+  fmt: ".1f"
+  expect: "6.1"
+  contains: ["1,240 × 130 = 161,200 passenger-km", "5,642,000 g = **5.64 tonnes**", "34.5384 ÷ 5.642"]
+- page: resources/the-carbon-footprint-calculator
+  what: "Q6: one return flight 265.68 kg ÷ 4.862 kg a day ≈ 54.6, about 55 school days"
+  compute: "(1080 * 246 / 1000) / (26 * 187 / 1000)"
+  fmt: ".1f"
+  expect: "54.6"
+  contains: ["1,080 × 246 = 265,680 g = **265.68 kg**", "26 × 187 = 4,862 g = 4.862 kg", "about **55 school days**"]
+- page: resources/the-carbon-footprint-calculator
+  what: "Sample 3: the bus saves about 670 kg a year, over 70%"
+  compute: "round(923.78 - 249.47, -1) if (923.78 - 249.47) / 923.78 > 0.7 else None"
+  fmt: ".0f"
+  expect: "670"
+  contains: ["save about 670 kg a year, over 70%"]
+- page: resources/the-carbon-footprint-calculator
+  what: "Sample 1: Leo's distance used as km, 4 × 2 × 190 × 45 = 68,400"
+  compute: "4 * 2 * 190 * 45"
+  fmt: ",d"
+  expect: "68,400"
+- page: resources/the-carbon-footprint-calculator
+  what: "Challenge: 4 children before each share is below the bus (923.78 ÷ 249.47 ≈ 3.7)"
+  compute: "923.78 / 249.47"
+  fmt: ".1f"
+  expect: "3.7"
+  contains: ["so 4 children", "about 120 g per km"]
+
+# ---------------- Estimating Crowd Sizes ----------------
+- page: resources/estimating-crowd-sizes
+  what: "Grid counts: D 14 full + 4 half, M 20 + 4, L 23 + 8 (rows copied from the page's table); total 65 squares = 26,000 m²"
+  compute: "sum({'D': 1, 'M': 1, 'L': 1, 'd': 0.5, 'm': 0.5, 'l': 0.5}.get(c, 0) for c in '...dSSSSd...' '..dDDDDDDd..' '.mDDDDDDDDm.' 'mMMMMMMMMMMm' 'lMMMMMMMMMMl' 'lLLLLLLLLLLl' '.lLLLTLLLLl.' '..lLLLLLLl..') * 400"
+  fmt: ",.0f"
+  expect: "26,000"
+  contains: ["| 1 | · | · | · | ½D | Stage | Stage | Stage | Stage | ½D | · | · | · |", "| 2 | · | · | ½D | D | D | D | D | D | D | ½D | · | · |", "| 3 | · | ½M | D | D | D | D | D | D | D | D | ½M | · |", "| 4 | ½M | M | M | M | M | M | M | M | M | M | M | ½M |", "| 5 | ½L | M | M | M | M | M | M | M | M | M | M | ½L |", "| 6 | ½L | L | L | L | L | L | L | L | L | L | L | ½L |", "| 7 | · | ½L | L | L | L | Tent | L | L | L | L | ½L | · |", "| 8 | · | · | ½L | L | L | L | L | L | L | ½L | · | · |", "14 full + 4 half = 16 squares = **6,400 m²**", "20 full + 4 half = 22 squares = **8,800 m²**", "23 full + 8 half = 27 squares = **10,800 m²**"]
+- page: resources/estimating-crowd-sizes
+  what: "Q2: sample densities 74/25, 51/25, 87/100"
+  compute: "74 / 25 if (51 / 25, 87 / 100) == (2.04, 0.87) else None"
+  fmt: ".2f"
+  expect: "2.96"
+  contains: ["74 ÷ 25 = **2.96 per m²**", "51 ÷ 25 = **2.04 per m²**", "87 ÷ 100 = **0.87 per m²**"]
+- page: resources/estimating-crowd-sizes
+  what: "Q4: estimate with densities 3, 2, 1 is 47,600"
+  compute: "6400 * 3 + 8800 * 2 + 10800 * 1"
+  fmt: ",d"
+  expect: "47,600"
+  contains: ["Total **47,600 people**"]
+- page: resources/estimating-crowd-sizes
+  what: "Q4: estimate with unrounded densities is 46,292"
+  compute: "round(6400 * 2.96 + 8800 * 2.04 + 10800 * 0.87)"
+  fmt: ",d"
+  expect: "46,292"
+  contains: ["18,944 + 17,952 + 9,396"]
+- page: resources/estimating-crowd-sizes
+  what: "Q5: police 5.5% below; organisers about 110% above; 100,000 needs 3.85 per m²"
+  compute: "100000 / 26000 if (round(2600 / 47600 * 100, 1), round(52400 / 47600 * 100)) == (5.5, 110) else None"
+  fmt: ".2f"
+  expect: "3.85"
+  contains: ["2,600 ÷ 47,600 ≈ **5.5%**", "about **110%** above"]
+- page: resources/estimating-crowd-sizes
+  what: "Q6a: lowest 34,600 with densities 2.5, 1.5, 0.5"
+  compute: "6400 * 2.5 + 8800 * 1.5 + 10800 * 0.5"
+  fmt: ",.0f"
+  expect: "34,600"
+  contains: ["16,000 + 13,200 + 5,400"]
+- page: resources/estimating-crowd-sizes
+  what: "Q6a: highest 60,600 with densities 3.5, 2.5, 1.5"
+  compute: "6400 * 3.5 + 8800 * 2.5 + 10800 * 1.5"
+  fmt: ",.0f"
+  expect: "60,600"
+  contains: ["22,400 + 22,000 + 16,200"]
+- page: resources/estimating-crowd-sizes
+  what: "Listen-for 3-4 and sample 1: one density of 2 over 26,000 m² gives 52,000"
+  compute: "26000 * 2"
+  fmt: ",d"
+  expect: "52,000"
+- page: resources/estimating-crowd-sizes
+  what: "Challenge: widest range 30,600 to 67,800 (part squares as 0 or 1)"
+  compute: "(14 * 400 * 2.5 + 20 * 400 * 1.5 + 23 * 400 * 0.5, 18 * 400 * 3.5 + 24 * 400 * 2.5 + 31 * 400 * 1.5)[1]"
+  fmt: ",.0f"
+  expect: "67,800"
+  contains: ["14,000 + 12,000 + 4,600 = 30,600", "25,200 + 24,000 + 18,600 = 67,800"]
+- page: resources/estimating-crowd-sizes
+  what: "Challenge: semicircle of area 26,000 m² has radius about 129 m"
+  compute: "math.sqrt(2 * 26000 / math.pi)"
+  fmt: ".0f"
+  expect: "129"
+
+# ---------------- School Canteen Health Check ----------------
+- page: resources/is-our-school-canteen-healthy
+  what: "Q2: 30% limits 21 g, 6 g, 27 g, 1.8 g; energy 500 to 700 kcal"
+  compute: "round(0.3 * 6, 2) if [round(0.3 * x, 6) for x in (70, 20, 90, 2000, 2000)] == [21, 6, 27, 600, 600] and (0.25 * 2000, 0.35 * 2000) == (500, 700) else None"
+  fmt: ".1f"
+  expect: "1.8"
+  contains: ["30% of 70 = **21 g**", "30% of 20 = **6 g**", "30% of 90 = **27 g**", "30% of 6 = **1.8 g**", "**500 kcal**", "**700 kcal**"]
+- page: resources/is-our-school-canteen-healthy
+  what: "Q3: energy percentages 32.5, 41, 27, 35, 29.5 (menu copied from the page)"
+  compute: "590 / 2000 * 100 if [e / 2000 * 100 for e in [650, 820, 540, 700]] == [32.5, 41, 27, 35] else None"
+  fmt: ".1f"
+  expect: "29.5"
+  contains: ["650 ÷ 2,000 × 100 = 32.5%", "| Tue | 41% | 50% |", "| Wed | 27% | 25% |", "| Thu | 35% | 40% |", "| Fri | 29.5% | 20% |"]
+- page: resources/is-our-school-canteen-healthy
+  what: "Q3: Monday salt 2.1 ÷ 6 = 35%"
+  compute: "2.1 / 6 * 100"
+  fmt: ".0f"
+  expect: "35"
+  contains: ["2.1 ÷ 6 × 100 = 35%"]
+- page: resources/is-our-school-canteen-healthy
+  what: "Q4: only Friday meets every part of the rule"
+  compute: "[d for d, e, f, s, su, sa in [('Mon', 650, 18, 6, 9, 2.1), ('Tue', 820, 36, 14, 7, 3.0), ('Wed', 540, 15, 7, 11, 1.5), ('Thu', 700, 30, 11, 8, 2.4), ('Fri', 590, 20, 3, 4, 1.2)] if 500 <= e <= 700 and f <= 21 and s <= 6 and su <= 27 and sa <= 1.8][0]"
+  fmt: "{}"
+  expect: "Fri"
+  contains: ["Only **Friday** meets every part", "| Mon | Chicken curry with rice | 650 | 18 | 6 | 9 | 2.1 |", "| Tue | Cheese pizza (2 slices) with chips | 820 | 36 | 14 | 7 | 3.0 |", "| Wed | Vegetable pasta bake | 540 | 15 | 7 | 11 | 1.5 |", "| Thu | Beef burger in a bun with salad | 700 | 30 | 11 | 8 | 2.4 |", "| Fri | Baked fish, potatoes and peas | 590 | 20 | 3 | 4 | 1.2 |"]
+- page: resources/is-our-school-canteen-healthy
+  what: "Q5: mean salt 2.04 g, median 2.1 g, range 1.8 g, mean 34% of 6 g"
+  compute: "statistics.mean([2.1, 3.0, 1.5, 2.4, 1.2]) if (statistics.median([2.1, 3.0, 1.5, 2.4, 1.2]), round(3.0 - 1.2, 1), round(2.04 / 6 * 100)) == (2.1, 1.8, 34) else None"
+  fmt: ".2f"
+  expect: "2.04"
+  contains: ["10.2 ÷ 5 = **2.04 g**", "the median is **2.1 g**", "3.0 − 1.2 = **1.8 g**", "2.04 ÷ 6 × 100 = **34%**"]
+- page: resources/is-our-school-canteen-healthy
+  what: "Q7: curry + muffin + juice: sugars 65 g (72%), energy 1,180 kcal (59%)"
+  compute: "(9 + 34 + 22) / 90 * 100 if (650 + 420 + 110) / 2000 * 100 == 59 else None"
+  fmt: ".0f"
+  expect: "72"
+  contains: ["9 + 34 + 22 = **65 g**", "650 + 420 + 110 = **1,180 kcal**", "**59%** of 2,000 kcal"]
+- page: resources/is-our-school-canteen-healthy
+  what: "Q8b: Thursday ±10%: 770 kcal = 38.5%, 630 kcal = 31.5%"
+  compute: "700 * 1.1 / 2000 * 100 if round(700 * 0.9 / 2000 * 100, 1) == 31.5 else None"
+  fmt: ".1f"
+  expect: "38.5"
+  contains: ["770 kcal, which is 38.5%", "630 kcal, 31.5%"]
+- page: resources/is-our-school-canteen-healthy
+  what: "Sample 3: muffin and orange juice give 56 g of sugars against the 30 g free-sugars limit"
+  compute: "34 + 22"
+  fmt: "d"
+  expect: "56"
+  contains: ["no more than **30 g of free sugars** a day"]
+
+# ---------------- The Savings Goal Calculator ----------------
+- page: resources/the-savings-goal-calculator
+  what: "Q2: Steady Saver 1,575, 1,650, 1,725, 1,800 (B = 1,500 + 75n)"
+  compute: "', '.join('{:,}'.format(1500 + 75 * n) for n in range(1, 4)) + ', **' + '{:,}'.format(1500 + 75 * 4) + '**'"
+  fmt: "{}"
+  expect: "1,575, 1,650, 1,725, **1,800**"
+  contains: ["B = 1,500 + 75n"]
+- page: resources/the-savings-goal-calculator
+  what: "Q2: Growth Saver 1,567.50, 1,638.04, 1,711.75, 1,788.78"
+  compute: "', '.join('{:,.2f}'.format(1500 * 1.045 ** n) for n in range(1, 4)) + ', **' + '{:,.2f}'.format(1500 * 1.045 ** 4) + '**'"
+  fmt: "{}"
+  expect: "1,567.50, 1,638.04, 1,711.75, **1,788.78**"
+- page: resources/the-savings-goal-calculator
+  what: "Q3: Growth Saver first ahead in year 6 (1,953.39 against 1,950); year 5 1,869.27; year 10 2,329.45"
+  compute: "min(n for n in range(1, 11) if 1500 * 1.045 ** n > 1500 + 75 * n)"
+  fmt: "d"
+  expect: "6"
+  contains: ["**1,953.39**", "1,875 and 1,869.27", "2,250 and 2,329.45", "**Growth Saver is ahead from year 6**"]
+- page: resources/the-savings-goal-calculator
+  what: "Q3: Growth Saver's yearly interest first passes US$75 in year 4"
+  compute: "min(n for n in range(1, 11) if 1500 * 1.045 ** (n - 1) * 0.045 > 75)"
+  fmt: "d"
+  expect: "4"
+  contains: ["(it passes US\\$75 in year 4)"]
+  forbid: ["(it passes US\\$75 in year 3)"]
+- page: resources/the-savings-goal-calculator
+  what: "Q4: both accounts first reach US$2,000 in year 7 (n ≥ 6.67 and n ≥ 6.54)"
+  compute: "min(n for n in range(1, 20) if 1500 * 1.045 ** n >= 2000) if min(n for n in range(1, 20) if 1500 + 75 * n >= 2000) == 7 and round(math.log(4 / 3) / math.log(1.045), 2) == 6.54 else None"
+  fmt: "d"
+  expect: "7"
+  contains: ["n ≥ 6.67", "n ≥ 6.54", "(US\\$2,041.29)"]
+- page: resources/the-savings-goal-calculator
+  what: "Q5: with US$480 a year, balances 2,047.50, 2,619.64, 3,217.52, 3,842.31; year 5 4,495.21"
+  compute: "1500 * 1.045 ** 4 + sum(480 * 1.045 ** j for j in range(4)) if ['{:,.2f}'.format(1500 * 1.045 ** n + sum(480 * 1.045 ** j for j in range(n))) for n in (1, 2, 3, 5)] == ['2,047.50', '2,619.64', '3,217.52', '4,495.21'] else None"
+  fmt: ",.2f"
+  expect: "3,842.31"
+  contains: ["year 1 US\\$2,047.50", "year 2 US\\$2,619.64", "year 3 US\\$3,217.52", "year 4 **US\\$3,842.31**", "(US\\$4,495.21)"]
+- page: resources/the-savings-goal-calculator
+  what: "Q6: monthly saving needed is US$43.07 (yearly 516.86; factor 4.2782)"
+  compute: "(4000 - 1500 * 1.045 ** 4) / sum(1.045 ** j for j in range(4)) / 12"
+  fmt: ".2f"
+  expect: "43.07"
+  contains: ["= 4.2782P", "P ≈ US\\$516.86 a year", "**US\\$43.07 a month**", "**US\\$44 a month**"]
+- page: resources/the-savings-goal-calculator
+  what: "Q6: US$43 a month gives 3,996.32 (short), US$44 gives 4,047.66"
+  compute: "1500 * 1.045 ** 4 + 516 * sum(1.045 ** j for j in range(4))"
+  fmt: ",.2f"
+  expect: "3,996.32"
+  contains: ["US\\$4,047.66"]
+  forbid: ["3,996.33"]
+- page: resources/the-savings-goal-calculator
+  what: "Q6: US$44 a month gives 4,047.66"
+  compute: "1500 * 1.045 ** 4 + 528 * sum(1.045 ** j for j in range(4))"
+  fmt: ",.2f"
+  expect: "4,047.66"
+- page: resources/the-savings-goal-calculator
+  what: "Q8: 4,000 with 3% inflation for 4 years is 4,502.04"
+  compute: "4000 * 1.03 ** 4"
+  fmt: ",.2f"
+  expect: "4,502.04"
+- page: resources/the-savings-goal-calculator
+  what: "Challenge and Q8 advice: inflation-adjusted goal needs US$52.85 a month, so US$53"
+  compute: "(4000 * 1.03 ** 4 - 1500 * 1.045 ** 4) / sum(1.045 ** j for j in range(4)) / 12"
+  fmt: ".2f"
+  expect: "52.85"
+  contains: ["so US\\$53.)", "save about US\\$53 a month"]
+  forbid: ["53.53", "US\\$54 a month"]
+- page: resources/the-savings-goal-calculator
+  what: "Sample 2: US$517 a year is US$43.08 a month and reaches the goal"
+  compute: "517 / 12 if 1500 * 1.045 ** 4 + 517 * sum(1.045 ** j for j in range(4)) >= 4000 else None"
+  fmt: ".2f"
+  expect: "43.08"

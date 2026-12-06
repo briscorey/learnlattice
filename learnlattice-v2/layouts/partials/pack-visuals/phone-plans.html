@@ -1,0 +1,68 @@
+{{- /* Phone plans: the page's three plans drawn as lines (A £5 + £1.50/GB, B £11 + £0.75/GB, C £20 flat)
+     on 0–16 GB, the A/B break-even point (8 GB, £17) and the B/C point (12 GB) pop in, then the cheapest
+     path is traced and the strip underneath shows which plan is cheapest where.
+     Scale: x = 64 + 20 × GB, y = 244 − 7 × £.
+     pack-check: "£1.50 per GB used" "£0.75 per GB used" "no charge, unlimited data" "so 0.75g = 6 and g = 8. At 8 GB both plans cost £17" "so g = 12 GB (both £20)" */ -}}
+<style>
+.pk--phone-plans{--pk-c:#7B3FBF;--pk-c2:#E07A1F;--pk-w:#EFE6FB}
+html.dark .pk--phone-plans{--pk-c:#C4A3F0;--pk-c2:#F3A35A;--pk-w:rgba(196,163,240,.14)}
+.pv-pp-l{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:1}
+.pv-pp-A{stroke:var(--pv-a)}.pv-pp-B{stroke:var(--pv-b)}.pv-pp-C{stroke:var(--pv-d)}
+.pv-pp-env{fill:none;stroke:var(--pv-e);stroke-width:11;stroke-linecap:round;stroke-linejoin:round;opacity:.28;stroke-dasharray:1}
+.pv-pp-sw{stroke-width:4;stroke-linecap:round}
+.pv-pp-leg{font-size:12.5px;fill:var(--pv-ink)}
+.pv-pp-leg b,.pv-pp-k{font-weight:700}
+.pv-pp-dot{stroke:var(--pv-paper);stroke-width:2.5}
+.pv-pp-drop{stroke:var(--pv-muted);stroke-width:1.5;stroke-dasharray:4 4}
+.pv-pp-call{fill:color-mix(in srgb,var(--pv-e) 14%,var(--pv-paper));stroke:var(--pv-e);stroke-width:1.3}
+.pv-pp-callt{font-size:13px;font-weight:700;fill:var(--pv-ink)}
+.pv-pp-seg{transform-box:fill-box;transform-origin:0 50%}
+.pv-pp-segt{font-size:12px;font-weight:700;fill:#fff}
+html.dark .pv-pp-segt{fill:#0f172a}
+.pv.is-armed .pv-pp-l,.pv.is-armed .pv-pp-env{animation:pvDraw 1s cubic-bezier(.4,0,.2,1) var(--d) both}
+.pv.is-armed .pv-pp-seg{animation:pvPpGrow .45s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes pvPpGrow{from{transform:scaleX(0)}to{transform:none}}
+</style>
+<div class="pv pv-phone" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-pp-t pv-pp-d">
+    <title id="pv-pp-t">Three phone plans as straight lines</title>
+    <desc id="pv-pp-d">Monthly cost against data used from 0 to 16 GB. Plan A, £5 plus £1.50 per GB, is the steepest line. Plan B, £11 plus £0.75 per GB, crosses it at 8 GB where both cost £17. Plan C is flat at £20 and meets Plan B at 12 GB. Plan A is cheapest below 8 GB, Plan B from 8 to 12 GB and Plan C above 12 GB.</desc>
+    <g class="pv-pp-legend">
+      <line class="pv-pp-sw pv-pp-A" x1="14" x2="30" y1="16" y2="16"/><text class="pv-pp-leg" x="35" y="20"><tspan class="pv-pp-k">A</tspan>&#160;£5 + £1.50/GB</text>
+      <line class="pv-pp-sw pv-pp-B" x1="146" x2="162" y1="16" y2="16"/><text class="pv-pp-leg" x="167" y="20"><tspan class="pv-pp-k">B</tspan>&#160;£11 + £0.75/GB</text>
+      <line class="pv-pp-sw pv-pp-C" x1="286" x2="302" y1="16" y2="16"/><text class="pv-pp-leg" x="307" y="20"><tspan class="pv-pp-k">C</tspan>&#160;£20 flat</text>
+    </g>
+    <g class="pv-grid">
+      <line x1="64" x2="384" y1="174" y2="174"/><line x1="64" x2="384" y1="104" y2="104"/><line x1="64" x2="384" y1="34" y2="34"/>
+    </g>
+    <g class="pv-ax">
+      <text x="56" y="248" text-anchor="end">£0</text><text x="56" y="178" text-anchor="end">£10</text>
+      <text x="56" y="108" text-anchor="end">£20</text><text x="56" y="38" text-anchor="end">£30</text>
+      <text x="64" y="262" text-anchor="middle">0</text><text x="144" y="262" text-anchor="middle">4</text>
+      <text x="224" y="262" text-anchor="middle">8</text><text x="304" y="262" text-anchor="middle">12</text>
+      <text x="384" y="262" text-anchor="middle">16 GB</text>
+    </g>
+    <polyline class="pv-pp-env" style="--d:3.2s" pathLength="1" points="64,209 224,125 304,104 384,104"/>
+    <line class="pv-pp-l pv-pp-A" style="--d:.25s" pathLength="1" x1="64" y1="209" x2="384" y2="41"/>
+    <line class="pv-pp-l pv-pp-B" style="--d:.6s" pathLength="1" x1="64" y1="167" x2="384" y2="83"/>
+    <line class="pv-pp-l pv-pp-C" style="--d:.95s" pathLength="1" x1="64" y1="104" x2="384" y2="104"/>
+    <line class="pv-axis" x1="64" x2="384" y1="244" y2="244"/>
+    <line class="pv-pp-drop pv-a" style="--d:2.1s" x1="224" x2="224" y1="131" y2="242"/>
+    <g class="pv-a" style="--d:2.35s">
+      <rect class="pv-pp-call" x="108" y="62" width="150" height="28" rx="14"/>
+      <text class="pv-pp-callt" x="183" y="81" text-anchor="middle">Break-even: 8 GB, £17</text>
+    </g>
+    <circle class="pv-pp-dot pv-a pv-pop" style="--d:2.05s;fill:var(--pv-e)" cx="224" cy="125" r="7"/>
+    <circle class="pv-pp-dot pv-a pv-pop" style="--d:2.8s;fill:var(--pv-d)" cx="304" cy="104" r="6"/>
+    <text class="pv-pp-callt pv-a" style="--d:2.85s" x="312" y="126">12 GB</text>
+    <g>
+      <rect class="pv-pp-seg pv-a" style="--d:3.4s;fill:var(--pv-a)" x="64" y="271" width="160" height="22" rx="6"/>
+      <rect class="pv-pp-seg pv-a" style="--d:3.75s;fill:var(--pv-b)" x="226" y="271" width="76" height="22" rx="6"/>
+      <rect class="pv-pp-seg pv-a" style="--d:4.1s;fill:var(--pv-d)" x="304" y="271" width="80" height="22" rx="6"/>
+      <text class="pv-pp-segt pv-a" style="--d:3.6s" x="144" y="286" text-anchor="middle">A cheapest</text>
+      <text class="pv-pp-segt pv-a" style="--d:3.95s" x="264" y="286" text-anchor="middle">B</text>
+      <text class="pv-pp-segt pv-a" style="--d:4.3s" x="344" y="286" text-anchor="middle">C</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the phone plans animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
