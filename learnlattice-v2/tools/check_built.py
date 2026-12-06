@@ -35,6 +35,13 @@ what Google, the search box and a teacher actually get.
      <details id="full-pack"> and still in the HTML (.resource-content and every ## heading of the source
      inside it), the Download pack button shows when pack_docx exists and links a built file. Pages
      without summary_card keep the old layout.
+ 16. Worksheet generators (/worksheets/, data/worksheets.yaml): every skill page (content/worksheets/**.md with
+     `skill:`) carries the generator markup (app, preview, three levels, questions, versions, Print, Answer key,
+     Worked solutions, Do it online) and loads engine.js plus its skill script, which exist; its canonical URL has
+     no query string and it has WebApplication JSON-LD. Online (student) pages (`layout: online`) are noindexed,
+     out of the sitemap, in online mode and have no ad slots. The hub links every live skill. No ad code or ad slot
+     anywhere in the build unless hugo.toml params.ads_enabled is true, and even then only on teacher-facing
+     /worksheets/ pages.
 
 Usage: python3 tools/check_built.py PUBLIC_DIR      (exit 1 on any failure)
 """
@@ -206,6 +213,8 @@ def main(argv):
     fails.extend(check_quoted_paths(pub, params))
     # 15. summary-first pack pages: card, diagram, folded pack still holding the whole page
     fails.extend(check_pack_pages(pub))
+    # 16. worksheet generators and the advert rules
+    fails.extend(check_worksheets(pub, params, locs))
     # 14. qRange stages cover the question bank exactly
     for g in glob.glob(os.path.join(pub, "games", "**", "*.html"), recursive=True):
         msg = check_qranges(open(g, encoding="utf-8").read())
@@ -355,6 +364,88 @@ class _PackScan(__import__("html.parser").parser.HTMLParser):
     def handle_data(self, data):
         if self.pack_at and not self.skip:
             self.text.append(data)
+
+
+AD_CODE = re.compile(r"adsbygoogle|googlesyndication|googleadservices|doubleclick\.net|data-ad-client|pagead2|class=\"ws-ad\"", re.I)
+
+
+def check_worksheets(pub, params, sitemap_locs):
+    fails = []
+    ads_on = params.get("ads_enabled") is True
+    skills, online = {}, {}
+    for md in glob.glob(os.path.join(ROOT, "content", "worksheets", "**", "*.md"), recursive=True):
+        fm = front_matter(md)
+        if not fm.get("skill") or not fm.get("url"):
+            continue
+        url = "/" + str(fm["url"]).strip("/") + "/"
+        (online if fm.get("layout") == "online" else skills)[url] = fm
+    for url, fm in skills.items():
+        page = os.path.join(pub, url.strip("/"), "index.html")
+        if not os.path.exists(page):
+            fails.append("worksheet page %s is not built" % url)
+            continue
+        html = open(page, encoding="utf-8").read()
+        sk = fm["skill"]
+        need = ["data-ws-app", 'data-skill="%s"' % sk, "data-preview", 'value="bronze"', 'value="silver"', 'value="gold"',
+                'name="n"', 'name="v"', 'data-act="print"', 'data-view-btn value="key"', 'data-view-btn value="solutions"',
+                "data-online", "/js/worksheets/engine.js", "/js/worksheets/%s.js" % sk]
+        for n in need:
+            if n not in html:
+                fails.append("worksheet page %s lacks generator markup: %s" % (url, n))
+        for js in ("engine.js", sk + ".js"):
+            if not os.path.exists(os.path.join(pub, "js", "worksheets", js)):
+                fails.append("worksheet page %s loads /js/worksheets/%s, which is not built" % (url, js))
+        m = re.search(r'<link rel="canonical" href="([^"]+)"', html)
+        if not m or "?" in m.group(1) or not m.group(1).endswith(url):
+            fails.append("worksheet page %s: canonical must be the page URL without query params (%s)" % (url, m and m.group(1)))
+        if '"WebApplication"' not in html:
+            fails.append("worksheet page %s has no WebApplication JSON-LD" % url)
+        if fm.get("online_url") and ("/" + str(fm["online_url"]).strip("/") + "/") not in online:
+            fails.append("worksheet page %s: online_url %s has no online page" % (url, fm["online_url"]))
+    for url in online:
+        page = os.path.join(pub, url.strip("/"), "index.html")
+        if not os.path.exists(page):
+            fails.append("online worksheet page %s is not built" % url)
+            continue
+        html = open(page, encoding="utf-8").read()
+        if not re.search(r'<meta name="robots" content="noindex', html):
+            fails.append("online worksheet page %s must be noindex" % url)
+        if url in sitemap_locs:
+            fails.append("online worksheet page %s is in sitemap.xml" % url)
+        if 'data-mode="online"' not in html:
+            fails.append("online worksheet page %s is not in online mode (data-mode=\"online\")" % url)
+        if "ws-ad" in html or "data-ad-slot" in html or AD_CODE.search(html):
+            fails.append("online worksheet page %s has an ad slot or ad code (students use it: never)" % url)
+        if "newsletter-form" in html:
+            fails.append("online worksheet page %s shows the newsletter sign-up (student page)" % url)
+    hub = os.path.join(pub, "worksheets", "index.html")
+    data = os.path.join(ROOT, "data", "worksheets.yaml")
+    if os.path.exists(data):
+        listed = (yaml.safe_load(open(data, encoding="utf-8")) or {}).get("skills") or []
+        hub_html = open(hub, encoding="utf-8").read() if os.path.exists(hub) else ""
+        if not hub_html:
+            fails.append("/worksheets/ hub is not built")
+        for sk in listed:
+            if sk.get("status") == "live":
+                if not sk.get("url") or ('href="%s"' % sk["url"]) not in hub_html:
+                    fails.append("/worksheets/ hub does not link live skill %s" % sk.get("id"))
+            elif sk.get("url"):
+                fails.append("data/worksheets.yaml: %s is not live but has a url (coming-soon items must not link)" % sk.get("id"))
+    for f in glob.glob(os.path.join(pub, "**", "*"), recursive=True):
+        if not f.endswith((".html", ".js", ".xml", ".json")) or os.sep + "pagefind" + os.sep in f:
+            continue
+        rel = "/" + os.path.relpath(f, pub).replace(os.sep, "/")
+        text = open(f, encoding="utf-8", errors="ignore").read()
+        m = AD_CODE.search(text) or (re.search(r"data-ad-slot", text) if f.endswith(".html") else None)
+        if not m:
+            continue
+        own = rel[: -len("index.html")] if rel.endswith("/index.html") else rel
+        teacher_ws = own.startswith("/worksheets/") and own not in online
+        if not ads_on:
+            fails.append("%s has ad code or an ad slot (%s) but params.ads_enabled is false" % (rel, m.group(0)))
+        elif not teacher_ws:
+            fails.append("%s has ad code (%s): ads are allowed only on teacher-facing /worksheets/ pages" % (rel, m.group(0)))
+    return fails
 
 
 def check_pack_pages(pub):

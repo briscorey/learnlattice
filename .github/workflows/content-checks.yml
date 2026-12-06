@@ -60,6 +60,10 @@ jobs:
         if: always()
         run: node tests/labs.test.js
 
+      - name: Worksheet generator tests (every generated answer verified, parser, reproducible sheets)
+        if: always()
+        run: node tests/worksheets.test.js
+
       - name: Set up Hugo 0.142.0 extended (same as the site)
         uses: peaceiris/actions-hugo@v3
         with:
@@ -71,6 +75,6 @@ jobs:
         if: always()
         run: hugo --quiet -d "$RUNNER_TEMP/public"
 
-      - name: Built-site checks (shells hidden, widgets off on assessments, KaTeX where maths is)
+      - name: Built-site checks (shells hidden, widgets off on assessments, KaTeX where maths is, worksheet and ad rules)
         if: always() && steps.build.outcome == 'success'
         run: python3 tools/check_built.py "$RUNNER_TEMP/public"

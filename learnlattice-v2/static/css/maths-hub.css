@@ -218,3 +218,22 @@ html.dark .mh-step{color:#141c26}
 .mh .breadcrumbs a{color:var(--mh-muted)}
 .mh .breadcrumbs a:hover{color:var(--mh-ink);text-decoration:underline}
 .mh .bc-sep{opacity:.6}
+
+/* ── Worksheet generators card (maths hub) ──────── */
+.mh-wsgen{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center;padding:26px 30px;border-radius:26px;color:var(--mh-ink);
+  background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(31,111,178,.07) 27px 28px),linear-gradient(135deg,var(--num-w),var(--alg-w) 60%,var(--frac-w));
+  border:2px solid var(--alg);box-shadow:0 10px 28px rgba(123,63,191,.12);transition:transform .2s,box-shadow .2s}
+.mh-wsgen:hover,.mh-wsgen:focus-visible{transform:translateY(-3px);box-shadow:0 18px 38px rgba(123,63,191,.2)}
+.mh-wsgen-copy{display:grid;gap:8px;justify-items:start}
+.mh-wsgen-h{font-family:'Fraunces',serif;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;line-height:1.1;margin:4px 0 0}
+.mh-wsgen-p{font-size:15.5px;line-height:1.55;color:var(--mh-muted);max-width:560px}
+.mh-wsgen-list{display:flex;flex-wrap:wrap;gap:6px}
+.mh-wsgen-list i{font-style:normal;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--mh-card);border:1px solid var(--mh-line)}
+.mh-wsgen-list i.is-soon{border-style:dashed;color:var(--mh-muted)}
+.mh-wsgen-go{font-size:15px;color:var(--alg)}
+.mh-wsgen-art{display:grid;gap:10px}
+.mh-wsgen-art span{font:600 19px/1.2 'Fraunces',serif;font-style:italic;padding:10px 14px;border-radius:14px;background:var(--mh-card);border:1px solid var(--mh-line);border-left:5px solid #B4570C;box-shadow:0 4px 12px rgba(31,42,46,.06)}
+.mh-wsgen-art span:nth-child(2){border-left-color:#52637A;transform:translateX(14px)}
+.mh-wsgen-art span:nth-child(3){border-left-color:#A16207}
+html.dark .mh-wsgen-art span:nth-child(1){border-left-color:#EDB06A}html.dark .mh-wsgen-art span:nth-child(2){border-left-color:#B9C7D8}html.dark .mh-wsgen-art span:nth-child(3){border-left-color:#F2CC5B}
+@media (max-width:760px){.mh-wsgen{grid-template-columns:1fr;padding:22px 18px}.mh-wsgen-art span:nth-child(2){transform:none}}

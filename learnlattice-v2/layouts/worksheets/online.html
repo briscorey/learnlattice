@@ -1,0 +1,32 @@
+{{- /* "Do it online" (student) page for a worksheet skill. Students, many under 13, use it: no ad slots, no newsletter,
+       no tracking, nothing stored, noindex (front matter). The sheet comes from the URL (?seed=&level=&n=&ver=), so a
+       teacher can share one link and the class gets the same questions. tools/check_built.py guards all of this. */ -}}
+{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a">{{ end }}
+{{ define "main" }}
+{{- $s := index (where site.Data.worksheets.skills "id" .Params.skill) 0 -}}
+<div class="mh ws ws-onlinepage b-algebra">
+<section class="ws-gen ws-gen--online" aria-labelledby="ws-on-h" data-ws-app data-skill="{{ $s.id }}" data-mode="online">
+  <header class="ws-on-top">
+    <div>
+      <p class="mh-kicker">Practise online · nothing is saved</p>
+      <h1 id="ws-on-h">{{ $s.title }}</h1>
+      <p class="ws-promise">Type each answer. You get a tick, or a hint that shows the first step to fix.</p>
+    </div>
+    <div class="ws-on-tools">
+      <div class="ws-levels ws-levels--sm" role="group" aria-label="Level">
+        <button type="button" class="ws-lvbtn lv-bronze" data-level-btn value="bronze" aria-pressed="true"><b>Bronze</b></button>
+        <button type="button" class="ws-lvbtn lv-silver" data-level-btn value="silver" aria-pressed="false"><b>Silver</b></button>
+        <button type="button" class="ws-lvbtn lv-gold" data-level-btn value="gold" aria-pressed="false"><b>Gold</b></button>
+      </div>
+      <button type="button" class="ws-btn" data-act="new"><span aria-hidden="true">🎲</span> New questions</button>
+    </div>
+  </header>
+  <div class="ws-preview ws-preview--online" data-preview>
+    <noscript><p class="ws-noscript">This page needs JavaScript switched on. It runs in your browser and sends nothing anywhere.</p></noscript>
+  </div>
+  <p class="ws-on-foot">Teacher? <a href="{{ .Params.teacher_url }}">Make a printable worksheet with an answer key</a>.</p>
+</section>
+</div>
+<script src="/js/worksheets/engine.js?v=20261206a" defer></script>
+<script src="/js/worksheets/{{ .Params.skill }}.js?v=20261206a" defer></script>
+{{ end }}

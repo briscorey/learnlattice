@@ -1,0 +1,62 @@
+{{- /* A worksheet generator skill page (/worksheets/<branch>/<skill>/), in the order of the plan's "Anatomy of a
+       worksheet page": title, promise, generator, ad slot 1, worked examples, curriculum tags, ad slot 2, related
+       skills and the paid pack box, newsletter. Data: front matter + data/worksheets.yaml. */ -}}
+{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a">{{ end }}
+{{ define "main" }}
+{{- $s := index (where site.Data.worksheets.skills "id" .Params.skill) 0 -}}
+<div class="mh ws b-algebra">
+<div class="ws-wrap">
+  <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="/subjects/mathematics/">Mathematics</a><span class="bc-sep" aria-hidden="true">›</span><a href="/worksheets/">Worksheet generators</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">{{ $s.title }}</span></div>
+  <header class="ws-hero">
+    <div class="mh-symbols" aria-hidden="true"><i>𝑥</i><i>( )</i><i>×</i><i>−</i><i>²</i><i>=</i></div>
+    <p class="mh-kicker">Free generator · {{ $s.grades }} · no login</p>
+    <h1>{{ .Title }}</h1>
+    <p class="ws-promise">{{ .Params.promise }}</p>
+    <ul class="ws-chips" aria-label="Curriculum">{{ range $s.tags }}<li>{{ . }}</li>{{ end }}<li class="ws-chip-lv">Bronze · Silver · Gold</li></ul>
+  </header>
+</div>
+
+{{ partial "worksheets/generator.html" (dict "page" . "skill" $s) }}
+
+<div class="ws-wrap">
+  {{ partial "worksheets/ad-slot.html" "below-generator" }}
+
+  <section class="ws-examples" aria-label="Worked examples and common mistakes" data-pagefind-body>
+    {{ .Content }}
+  </section>
+
+  <section class="ws-curr" aria-labelledby="ws-curr-h">
+    <h2 id="ws-curr-h">Curriculum tags</h2>
+    <dl class="ws-curr-list">{{ range .Params.curriculum }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}</dl>
+  </section>
+
+  {{ partial "worksheets/ad-slot.html" "before-related" }}
+
+  <section class="ws-related" aria-labelledby="ws-rel-h">
+    <h2 id="ws-rel-h">Related skills</h2>
+    <div class="ws-rel-grid">
+      {{- range .Params.related }}
+      <a class="ws-rel" href="{{ .url }}"><b>{{ .title }}</b><small>{{ .note }}</small></a>
+      {{- end }}
+    </div>
+    {{- $soon := where site.Data.worksheets.skills "status" "soon" }}
+    {{- with $soon }}
+    <h3 class="mh-sub">More generators coming</h3>
+    <ul class="ws-soon">{{ range first 4 . }}<li>{{ .title }} <span>coming soon</span></li>{{ end }}</ul>
+    {{- end }}
+    {{- with .Params.paid_pack_url }}
+    <aside class="ws-pack" aria-label="Matching paid pack">
+      <span class="mh-soon-badge">Ready-made pack</span>
+      <h3>{{ $.Params.paid_pack_title | default "The full unit pack" }}</h3>
+      <p>{{ $.Params.paid_pack_blurb | default "Worksheets, answer keys, slides and an MYP-style assessment for the whole unit." }}</p>
+      <a class="ws-btn ws-btn-go" href="{{ . }}">See the pack</a>
+    </aside>
+    {{- end }}
+  </section>
+</div>
+
+{{ partial "newsletter.html" . }}
+</div>
+<script src="/js/worksheets/engine.js?v=20261206a" defer></script>
+<script src="/js/worksheets/{{ .Params.skill }}.js?v=20261206a" defer></script>
+{{ end }}

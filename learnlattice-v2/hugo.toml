@@ -35,6 +35,10 @@ summaryLength = 30
     "/beijing-2026/",
     "/resources/geometry-review-g6/", "/games/revision/geometry-g6.html",
   ]
+  # Adverts (worksheet generator pages only, never online/student pages, labs or the homepage). Keep false until
+  # AdSense is approved: while false, layouts/partials/worksheets/ad-slot.html renders nothing and
+  # tools/check_built.py fails if any ad markup or ad script appears anywhere in the build.
+  ads_enabled = false
   description = "Free inquiry-based MYP Mathematics & Science investigations for Grades 6–9. Criterion-mapped, EAL-scaffolded, and classroom-tested by a working teacher."
 
   [[params.nav_dropdowns]]
@@ -124,6 +128,12 @@ summaryLength = 30
       color = "#4F46E5"
       url = "/subjects/mathematics/#worked-examples"
       description = "Step-by-step methods and interactive tools."
+    [[params.nav_dropdowns.items]]
+      title = "Worksheet generators"
+      icon = "🖨️"
+      color = "#0E7490"
+      url = "/worksheets/"
+      description = "Free printable worksheets with answer keys."
 
   [[params.nav_dropdowns]]
     key = "science"

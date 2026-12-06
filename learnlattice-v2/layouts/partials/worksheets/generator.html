@@ -1,0 +1,55 @@
+{{- /* worksheets/generator.html: the generator controls and the paper preview. (dict "page" . "skill" $skill)
+       static/js/worksheets/engine.js mounts on [data-ws-app] and fills [data-preview]; everything is built in the
+       browser from a seed, nothing is stored or sent. tools/check_built.py checks this markup on every skill page. */ -}}
+{{- $p := .page -}}{{- $s := .skill -}}
+<section class="ws-gen" id="generator" aria-labelledby="ws-gen-h" data-ws-app data-skill="{{ $s.id }}">
+  <div class="ws-panel">
+    <h2 id="ws-gen-h" class="ws-panel-h">Make a worksheet</h2>
+    <fieldset class="ws-field">
+      <legend>Level</legend>
+      <div class="ws-levels">
+        <button type="button" class="ws-lvbtn lv-bronze" data-level-btn value="bronze" aria-pressed="true"><b>Bronze</b><small>{{ index $s.levels 0 }}</small></button>
+        <button type="button" class="ws-lvbtn lv-silver" data-level-btn value="silver" aria-pressed="false"><b>Silver</b><small>{{ index $s.levels 1 }}</small></button>
+        <button type="button" class="ws-lvbtn lv-gold" data-level-btn value="gold" aria-pressed="false"><b>Gold</b><small>{{ index $s.levels 2 }}</small></button>
+      </div>
+    </fieldset>
+    <div class="ws-row">
+      <div class="ws-field ws-field-n">
+        <label for="ws-n">Questions <output data-n-out for="ws-n">12</output></label>
+        <input type="range" id="ws-n" name="n" min="6" max="30" step="1" value="12">
+      </div>
+      <div class="ws-field">
+        <label for="ws-v">Versions</label>
+        <select id="ws-v" name="v"><option value="1">1</option><option value="2">2 (A, B)</option><option value="3">3 (A to C)</option><option value="4">4 (A to D)</option></select>
+      </div>
+      <div class="ws-field">
+        <label for="ws-paper">Paper</label>
+        <select id="ws-paper" name="paper"><option value="a4">A4</option><option value="letter">US Letter</option></select>
+      </div>
+    </div>
+    <p class="ws-help">Versions have different numbers at the same difficulty, so neighbours cannot copy.</p>
+    <div class="ws-actions">
+      <button type="button" class="ws-btn ws-btn-go" data-act="print"><span aria-hidden="true">🖨️</span> Print</button>
+      <button type="button" class="ws-btn" data-act="new"><span aria-hidden="true">🎲</span> New questions</button>
+    </div>
+    <div class="ws-views" role="group" aria-label="Show on screen and print">
+      <button type="button" data-view-btn value="sheet" aria-pressed="true">Worksheet</button>
+      <button type="button" data-view-btn value="key" aria-pressed="false">Answer key</button>
+      <button type="button" data-view-btn value="solutions" aria-pressed="false">Worked solutions</button>
+    </div>
+    <label class="ws-tick"><input type="checkbox" name="key" checked> Print the answer key on its own page at the end</label>
+    <a class="ws-online-link" data-online data-base="{{ $p.Params.online_url }}" href="{{ $p.Params.online_url }}"><span aria-hidden="true">💻</span> <b>Do it online</b><small>Students type answers and get instant marking. No login, nothing saved.</small></a>
+    <div class="ws-coderow">
+      <label for="ws-code">Sheet code</label>
+      <input id="ws-code" name="code" type="text" autocomplete="off" spellcheck="false" aria-describedby="ws-code-help">
+      <button type="button" class="ws-mini" data-act="copy">Copy student link</button>
+    </div>
+    <p class="ws-help" id="ws-code-help">The code on every sheet rebuilds it exactly. Type a code here to get a sheet back.</p>
+  </div>
+  <div class="ws-stage">
+    <div class="ws-vtabs" data-vtabs></div>
+    <div class="ws-preview" data-preview aria-live="polite" aria-label="Worksheet preview">
+      <noscript><p class="ws-noscript">The generator needs JavaScript switched on. It runs in your browser and sends nothing anywhere.</p></noscript>
+    </div>
+  </div>
+</section>

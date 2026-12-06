@@ -1,0 +1,7 @@
+{{- /* worksheets/ad-slot.html: a reserved advert position on teacher-facing /worksheets/ pages. Call with a slot name.
+       Renders NOTHING unless hugo.toml params.ads_enabled = true (AdSense is not approved yet). Even then it holds no ad
+       code: the network's script is added later, lazily, below the generator. Never used on online (student) pages,
+       /labs/, student pages or the homepage; tools/check_built.py fails if ad markup appears anywhere else. */ -}}
+{{- if site.Params.ads_enabled -}}
+<aside class="ws-ad" data-ad-slot="{{ . }}" aria-label="Advertisement"><span class="ws-ad-label">Advertisement</span></aside>
+{{- end -}}

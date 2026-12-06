@@ -1,0 +1,52 @@
+{{- /* /worksheets/ hub. Honest about size: lists live generators and planned ones from data/worksheets.yaml. */ -}}
+{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a">{{ end }}
+{{ define "main" }}
+{{- $live := where site.Data.worksheets.skills "status" "live" -}}
+{{- $soon := where site.Data.worksheets.skills "status" "soon" -}}
+<div class="mh ws b-algebra">
+<div class="ws-wrap">
+  <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="/subjects/mathematics/">Mathematics</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">Worksheet generators</span></div>
+  <header class="ws-hero ws-hero--hub">
+    <div class="mh-symbols" aria-hidden="true"><i>𝑥</i><i>( )</i><i>×</i><i>−</i><i>²</i><i>=</i></div>
+    <p class="mh-kicker">Free · printable · no login</p>
+    <h1>Maths worksheet generators</h1>
+    <p class="ws-promise">A new worksheet every click, with an answer key and step-by-step worked solutions computed by code, so the answers are always right.</p>
+    <p class="ws-honest">{{ if eq (len $live) 1 }}One generator is ready so far.{{ else }}{{ len $live }} generators are ready so far.{{ end }} More are coming, one at a time, each tested in a real classroom before it goes up.</p>
+  </header>
+
+  <section class="ws-hub-sec" aria-labelledby="ws-live-h">
+    <h2 id="ws-live-h" class="ws-h2">Ready to use</h2>
+    <div class="ws-cards">
+      {{- range $live }}
+      <a class="ws-card" href="{{ .url }}">
+        <span class="ws-card-top"><span class="mh-type">{{ .branch }}</span><span class="mh-g">{{ .grades }}</span></span>
+        <b class="ws-card-t">{{ .title }}</b>
+        <span class="ws-card-sample" aria-hidden="true">{{ .sample }}</span>
+        <span class="ws-card-p">{{ .blurb }}</span>
+        <span class="ws-card-tags">{{ range .tags }}<i>{{ . }}</i>{{ end }}</span>
+        <span class="ws-card-go">Make a worksheet →</span>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+
+  {{- with $soon }}
+  <section class="ws-hub-sec" aria-labelledby="ws-soon-h">
+    <h2 id="ws-soon-h" class="ws-h2">Coming next</h2>
+    <ul class="ws-soon ws-soon--hub">{{ range . }}<li>{{ .title }} <small>{{ .grades }}</small> <span>coming soon</span></li>{{ end }}</ul>
+  </section>
+  {{- end }}
+
+  <section class="ws-hub-sec ws-how" aria-labelledby="ws-how-h">
+    <h2 id="ws-how-h" class="ws-h2">How it works</h2>
+    <ol>
+      <li><b>Pick a level.</b> Bronze, silver or gold, so every student in the room gets the right challenge.</li>
+      <li><b>Print it.</b> A4 or US Letter, two columns, a name and date line, up to four versions so neighbours cannot copy, and the answer key on its own page.</li>
+      <li><b>Or do it online.</b> Students type their answers and get marked straight away, with a hint that points to the first wrong step. No login, nothing saved, no adverts.</li>
+    </ol>
+    <p>Every sheet has a short code. Type it back in to rebuild the same sheet, for a retake or a lost copy. Looking for investigations, thinking tasks and MYP assessment tasks instead? <a href="/subjects/mathematics/">Browse the Mathematics hub</a>.</p>
+  </section>
+</div>
+{{ partial "newsletter.html" . }}
+</div>
+{{ end }}

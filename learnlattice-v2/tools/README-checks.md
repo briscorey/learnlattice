@@ -22,9 +22,10 @@ CI (`.github/workflows/content-checks.yml`, on every pull request and push to `m
 | `python3 tools/check_maths.py` | every entry in `data/maths_checks/*.yaml` |
 | `python3 tools/content_lint.py` | all `content/**/*.md`; errors fail, warnings are reported |
 | `node tests/labs.test.js` | science in the virtual-lab models |
+| `node tests/worksheets.test.js` | worksheet generators: every generated answer, the answer parser, reproducible sheets (see below) |
 | `python3 tests/check_maths.test.py`, `python3 tests/content_lint.test.py`, `python3 tests/gen_packs.test.py` | the tools' own tests |
 | `python3 tools/check_packs.py` | every page with `pack_docx` has an up-to-date Word pack that agrees with its pinned answers |
-| `hugo` then `python3 tools/check_built.py PUBLIC_DIR` | the built site: shells hidden, no widget on assessments, KaTeX wherever maths appears, no unrenderable maths |
+| `hugo` then `python3 tools/check_built.py PUBLIC_DIR` | the built site: shells hidden, no widget on assessments, KaTeX wherever maths appears, no unrenderable maths, worksheet generator markup, no adverts where they must not be |
 
 Run them locally before you push (`pip install pyyaml` once).
 
@@ -196,6 +197,41 @@ no page. Fix an error on the page, then rebuild the pack: the maths checks then 
 
 To look at a pack: `soffice --headless --convert-to pdf X.docx && pdftoppm -png -r 70 X.pdf page`
 (LibreOffice needs `libreoffice-math` to draw the equations).
+
+## Worksheet generators (`/worksheets/`, `static/js/worksheets/`, `tests/worksheets.test.js`)
+
+One shared engine (`engine.js`: seeded RNG, polynomial maths, answer parser, print, answer key, worked solutions,
+online mode) and one small file per skill (`expanding-brackets.js`). Every answer is computed by code, never typed.
+A sheet is rebuilt from its code (`7K3QF-S12-A` = seed, level and number of questions, version) or its URL
+(`?seed=&level=&n=&v=`), so a teacher can reprint the same sheet. Nothing is stored or sent; no login, no tracking.
+
+`node tests/worksheets.test.js` (CI) generates about 29,000 questions (160 seeds x 2 versions x 30 questions per level)
+and checks each one **independently of the engine**: the question tree, the printed question text and the printed
+answer text are each evaluated at five random points with code in the test file and must agree. It also checks
+that the working adds up, each level keeps its rules (bronze positive, silver has a negative, gold has a letter
+outside or two parts to simplify, no letter term cancels), no question repeats within a sheet, sheets and codes
+rebuild identically, versions differ, the parser accepts equivalent forms (`15 + 6x`, `6*x+15`, unicode minus,
+`x^2`, `x²`) and rejects wrong ones, including the classic mistakes (3(x + 2) = 3x + 2 gets "multiply every term";
+the brackets still there; right value but not simplified), 4,000 fuzzed inputs never crash it, the engine plus
+skill stay under 30 KB, and the code never touches storage or the network.
+
+**Adding a skill:** add it to `data/worksheets.yaml` (`status: soon` shows "coming soon" with no link; `live`
+needs `url`), write `static/js/worksheets/<id>.js` (register levels with `templates: [{w, make(rng)}]` and a
+`make(tree)` that returns `{prompt, text, html, answer, answerText, answerHtml, steps, check}`), add a page in
+`content/worksheets/` with `skill:` and `online_url:`, plus its online page (`layout: online`, `noindex: true`),
+and extend the test with the skill's level rules and common mistakes. When a teacher reports a wrong answer or a
+hint that misleads, add that exact case to the test first.
+
+`check_built.py` rule 16: skill pages carry the generator markup and load their scripts, canonical URLs have no
+query string, online pages are noindex, out of the sitemap and free of ad slots and the newsletter, the hub links
+every live skill, and **no ad code or ad slot appears anywhere unless `params.ads_enabled = true`** (then only on
+teacher-facing `/worksheets/` pages: never online mode, labs, student pages or the homepage). Ad slots are
+`layouts/partials/worksheets/ad-slot.html`, which renders nothing while ads are off. AdSense / Google ad
+code makes this rule fail until `ads_enabled` is switched on, on purpose. The Grow by Mediavine widget is not
+matched (the plan installs it site-wide to start Journey's 30-day clock); when Journey ads go live, add its ad
+markers to `AD_CODE` in `check_built.py` so they too stay off labs, student pages and online mode.
+
+The worked examples on the skill page are pinned in `data/maths_checks/worksheets.yaml`.
 
 ## Front-matter switches honoured by the templates
 
