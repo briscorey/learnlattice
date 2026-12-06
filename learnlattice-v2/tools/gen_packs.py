@@ -361,6 +361,8 @@ TEACHER_H2 = [
     (re.compile(r"teacher moves|pacing", re.I), "run"),
     (re.compile(r"formative", re.I), "run"),
     (re.compile(r"teaching notes|teacher notes", re.I), "notes"),
+    (re.compile(r"annotated sample responses|sample responses", re.I), "notes"),
+    (re.compile(r"differentiation", re.I), "notes"),
     (re.compile(r"marking guide|mark scheme|markscheme", re.I), "marks"),
     (re.compile(r"task-specific rubric|rubric", re.I), "rubric"),
     (re.compile(r"assessment alignment", re.I), "align"),

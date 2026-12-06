@@ -1,0 +1,57 @@
+{{- /* Discount tags: TechZone's £450 bar shrinks by × 0.7 to £315 and by × 0.9 to £283.50; a dashed marker
+     shows where the £270 of a real 40% off would end; 0.7 × 0.9 = 0.63, so 37% off, not 40%.
+     Scale: 1 px = £1.50 (x from 40).
+     pack-check: "TechZone: £450 × 0.7 = £315, then £315 × 0.9 = **£283.50**." "so you pay 63% of £450 and the overall discount is **37%**, not 40%. (40% off would be £270.)" */ -}}
+<style>
+.pk--discount-tags{--pk-c:#2E7A4C;--pk-c2:#C0186A;--pk-w:#DFF3E6}
+html.dark .pk--discount-tags{--pk-c:#8FD1A8;--pk-c2:#F39AC4;--pk-w:rgba(143,209,168,.14)}
+.pv-dt-bar{transform-box:fill-box;transform-origin:0 50%}
+.pv-dt-in{font:700 17px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;fill:#fff}
+html.dark .pv-dt-in{fill:#0f172a}
+.pv-dt-hole{fill:var(--pv-paper)}
+.pv-dt-m{font-size:14px;font-weight:700}
+.pv-dt-arrow{fill:none;stroke:var(--pv-muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pv-dt-ghost{fill:none;stroke:var(--pv-c);stroke-width:2;stroke-dasharray:6 4}
+.pv-dt-gt{font-size:12.5px;font-weight:700;fill:var(--pv-c)}
+.pv-dt-x{stroke:var(--pv-c);stroke-width:2.2}
+.pv.is-armed .pv-dt-shrink{animation:pvDtShrink .9s cubic-bezier(.5,0,.2,1) var(--d) both}
+@keyframes pvDtShrink{from{transform:scaleX(var(--from))}to{transform:none}}
+</style>
+<div class="pv pv-dt" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-dt-t pv-dt-d">
+    <title id="pv-dt-t">30% off, then 10% off</title>
+    <desc id="pv-dt-d">A £450 laptop: 30% off makes £315, then 10% off the new price makes £283.50. A true 40% off would be £270. Multiplying 0.7 by 0.9 gives 0.63, so the overall discount is 37%, not 40%.</desc>
+    <text class="pv-small pv-muted" x="40" y="24">TechZone: "30% off + extra 10% at checkout"</text>
+    <g class="pv-a" style="--d:.2s">
+      <rect class="pv-dt-bar" style="fill:var(--pv-d)" x="40" y="38" width="300" height="42" rx="8"/>
+      <circle class="pv-dt-hole" cx="56" cy="59" r="5"/>
+      <text class="pv-dt-in" x="324" y="66" text-anchor="end">£450</text>
+    </g>
+    <path class="pv-dt-arrow pv-a" style="--d:.7s" d="M60 86v18m-6-6 6 6 6-6"/>
+    <text class="pv-dt-m pv-a" style="--d:.7s;fill:var(--pv-b)" x="74" y="101">× 0.7 (30% off)</text>
+    <g class="pv-a" style="--d:1s">
+      <rect class="pv-dt-bar pv-dt-shrink" style="--d:1s;--from:1.4286;fill:var(--pv-b)" x="40" y="110" width="210" height="42" rx="8"/>
+      <circle class="pv-dt-hole" cx="56" cy="131" r="5"/>
+      <text class="pv-dt-in pv-a" style="--d:1.8s" x="234" y="138" text-anchor="end">£315</text>
+    </g>
+    <path class="pv-dt-arrow pv-a" style="--d:2s" d="M60 158v18m-6-6 6 6 6-6"/>
+    <text class="pv-dt-m pv-a" style="--d:2s;fill:var(--pv-a)" x="74" y="173">× 0.9 (10% off £315)</text>
+    
+    <g class="pv-a" style="--d:2.3s">
+      <rect class="pv-dt-bar pv-dt-shrink" style="--d:2.3s;--from:1.1111;fill:var(--pv-e)" x="40" y="182" width="189" height="42" rx="8"/>
+      <circle class="pv-dt-hole" cx="56" cy="203" r="5"/>
+      <text class="pv-dt-in pv-a" style="--d:3.1s" x="213" y="210" text-anchor="end">£283.50</text>
+    </g>
+    <line class="pv-dt-ghost pv-a" style="--d:3.3s" x1="220" x2="220" y1="176" y2="230"/>
+    <g class="pv-a" style="--d:3.4s">
+      <text class="pv-dt-gt" x="240" y="200">40% off would be £270</text>
+      <line class="pv-dt-x" x1="240" x2="368" y1="196" y2="196"/>
+      <text class="pv-small pv-muted" x="240" y="218">not what you pay</text>
+    </g>
+    <g class="pv-a pv-pop" style="--d:4s">
+      <rect class="pv-pill" style="fill:var(--pv-e)" x="40" y="242" width="320" height="40" rx="20"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="268" text-anchor="middle">0.7 × 0.9 = 0.63 → 37% off</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the discount animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

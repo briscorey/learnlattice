@@ -1,0 +1,71 @@
+{{- /* Savings growth: Aisha's Growth Saver (4.5% compound) with US$480 added each year. Each year's bar rises,
+     split into money paid in (1,500 + 480n) and interest earned, which grows every year (compound interest).
+     After 4 years the balance is 3,842.31, short of the US$4,000 goal line; a second bar for US$44 a month
+     (US$528 a year) reaches 4,047.66. The exact need is US$43.07 a month, so round up to US$44.
+     Bars are computed here from the page's model. Page-specific CSS is scoped to .pv-sv.
+     pack-check: "2,047.50" "2,619.64" "3,217.52" "3,842.31" "4,047.66" "43.07 a month" */ -}}
+{{- $yb := 238.0 -}}{{- $k := 0.0425 -}}{{- $x0 := 66.0 -}}{{- $gap := 52.0 -}}{{- $bw := 34.0 -}}
+{{- $s := newScratch -}}{{- $s.Set "b" 1500.0 -}}
+<style>
+.pk--savings-growth{--pk-c:#7B3FBF;--pk-c2:#1F6FB2;--pk-w:#EFE6FB}
+html.dark .pk--savings-growth{--pk-c:#C4A3F0;--pk-c2:#8CBDEB;--pk-w:rgba(196,163,240,.14)}
+.pv-sv .sv-grid line{stroke:var(--pv-line);stroke-width:1}
+.pv-sv .sv-ax{font-size:12px;fill:var(--pv-muted)}
+.pv-sv .sv-bar{transform-box:fill-box;transform-origin:50% 100%}
+.pv-sv .sv-paid{fill:color-mix(in srgb,var(--pv-d) 70%,var(--pv-paper))}
+.pv-sv .sv-int{fill:var(--pv-a)}
+.pv-sv .sv-v{font-size:12px;font-weight:700;fill:var(--pv-ink)}
+.pv-sv .sv-goal{stroke:var(--pv-b);stroke-width:2.4;stroke-dasharray:7 5}
+.pv-sv .sv-goal-t{font-size:13px;font-weight:700;fill:var(--pv-b)}
+.pv-sv .sv-44{fill:color-mix(in srgb,var(--pv-e) 20%,transparent);stroke:var(--pv-e);stroke-width:2.4;stroke-dasharray:5 4}
+.pv-sv .sv-44t{font-size:12px;font-weight:700;fill:var(--pv-e)}
+.pv-sv .sv-short{font-size:12px;font-weight:700;fill:var(--pv-c)}
+.pv-sv .sv-key{font-size:12.5px;fill:var(--pv-ink)}
+.pv-sv .pv-pill{fill:var(--pv-a)}
+.pv.is-armed .sv-bar{animation:svRise .8s cubic-bezier(.3,.9,.3,1) var(--d) both}
+@keyframes svRise{from{transform:scaleY(0)}to{transform:none}}
+</style>
+<div class="pv pv-sv" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-sv-t pv-sv-d">
+    <title id="pv-sv-t">Saving towards a goal with compound interest</title>
+    <desc id="pv-sv-d">Aisha starts with US$1,500 at 4.5% compound interest and adds US$480 a year. Her balance is US$2,047.50 after 1 year, US$2,619.64 after 2, US$3,217.52 after 3 and US$3,842.31 after 4, short of the US$4,000 goal. The interest part of each bar grows every year. Saving US$44 a month instead gives US$4,047.66. The exact amount needed is US$43.07 a month, so she should round up to US$44.</desc>
+    <text class="pv-small pv-muted" x="20" y="24">Growth Saver balance (US$), US$40 a month</text>
+    <g class="sv-grid">
+      {{- range $v := slice 0 1000 2000 3000 4000 }}
+        {{- $y := sub $yb (mul (float $v) $k) }}
+      <line x1="{{ sub $x0 14 }}" x2="378" y1="{{ $y }}" y2="{{ $y }}"/><text class="sv-ax" x="{{ sub $x0 18 }}" y="{{ add $y 4 }}" text-anchor="end">{{ if eq $v 0 }}0{{ else }}{{ div $v 1000 }},000{{ end }}</text>
+      {{- end }}
+    </g>
+    {{- range $n := seq 0 4 }}
+      {{- $bal := $s.Get "b" -}}
+      {{- if gt $n 0 }}{{ $bal = add (mul $bal 1.045) 480.0 }}{{ $s.Set "b" $bal }}{{ end -}}
+      {{- $paid := add 1500.0 (mul 480.0 (float $n)) -}}
+      {{- $x := add $x0 (mul (float $n) $gap) -}}
+      {{- $hp := mul $paid $k -}}{{- $hb := mul $bal $k -}}
+      {{- $d := add 0.3 (mul (float $n) 0.45) }}
+    <g class="sv-bar" style="--d:{{ $d }}s">
+      <rect class="sv-int" x="{{ $x }}" y="{{ sub $yb $hb }}" width="{{ $bw }}" height="{{ $hb }}" rx="5"/>
+      <rect class="sv-paid" x="{{ $x }}" y="{{ sub $yb $hp }}" width="{{ $bw }}" height="{{ $hp }}" rx="5"/>
+    </g>
+    <text class="sv-v pv-a" style="--d:{{ add $d 0.6 }}s" x="{{ add $x (div $bw 2.0) }}" y="{{ sub $yb $hb 6 }}" text-anchor="middle">{{ lang.FormatNumber 0 (math.Round $bal) }}</text>
+    <text class="sv-ax" x="{{ add $x (div $bw 2.0) }}" y="{{ add $yb 16 }}" text-anchor="middle">{{ if eq $n 0 }}now{{ else }}yr {{ $n }}{{ end }}</text>
+    {{- end }}
+    {{- $gy := sub $yb (mul 4000.0 $k) }}
+    <line class="sv-goal pv-a" style="--d:.1s" x1="{{ sub $x0 14 }}" x2="378" y1="{{ $gy }}" y2="{{ $gy }}"/>
+    <text class="sv-goal-t pv-a" style="--d:.2s" x="{{ sub $x0 10 }}" y="{{ sub $gy 7 }}">Goal US$4,000</text>
+    {{- $x5 := add $x0 (mul 5.0 $gap) -}}{{- $h44 := mul 4047.66 $k }}
+    <g class="sv-bar" style="--d:2.9s"><rect class="sv-44" x="{{ $x5 }}" y="{{ sub $yb $h44 }}" width="{{ $bw }}" height="{{ $h44 }}" rx="5"/></g>
+    <text class="sv-44t pv-a" style="--d:3.4s" x="{{ add $x5 (div $bw 2.0) }}" y="{{ add $yb 16 }}" text-anchor="middle">$44/mo</text>
+    <text class="sv-44t pv-a" style="--d:3.4s" x="{{ add $x5 (div $bw 2.0) }}" y="{{ sub $yb $h44 -18 }}" text-anchor="middle">4,048</text>
+    <text class="sv-short pv-a" style="--d:2.6s" x="{{ add $x0 (mul 4.0 $gap) 19 }}" y="{{ sub $gy 20 }}" text-anchor="middle">$158 short</text>
+    <g class="pv-a" style="--d:3.6s">
+      <rect class="sv-paid" x="22" y="262" width="12" height="12" rx="3"/><text class="sv-key" x="40" y="273">paid in</text>
+      <rect class="sv-int" x="22" y="280" width="12" height="12" rx="3"/><text class="sv-key" x="40" y="291">interest</text>
+    </g>
+    <g class="pv-a pv-pop" style="--d:4.0s">
+      <rect class="pv-pill" x="150" y="258" width="238" height="36" rx="18"/>
+      <text class="pv-formula pv-formula--sm" x="269" y="282" text-anchor="middle">$43.07/mo → save $44</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the savings animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

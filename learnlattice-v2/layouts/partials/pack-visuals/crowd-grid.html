@@ -1,0 +1,76 @@
+{{- /* Crowd grid: the page's 12 × 8 grid of 20 m squares fills with dots row by row from the stage, densest
+     at the front (D 3 per m², M 2, L 1; part squares drawn as half). Then the zone totals add up:
+     19,200 + 17,600 + 10,800 = 47,600 people at 2 pm, against the organisers' 100,000.
+     Rows are copied from the page's table (one letter per square: . empty, S stage, T tent, D M L full, d m l half).
+     pack-check: "| 1 | · | · | · | ½D | Stage | Stage | Stage | Stage | ½D | · | · | · |" "| 7 | · | ½L | L | L | L | Tent | L | L | L | L | ½L | · |" "19,200" "17,600" "10,800" "47,600 people" */ -}}
+{{- $rows := slice "...dSSSSd..." "..dDDDDDDd.." ".mDDDDDDDDm." "mMMMMMMMMMMm" "lMMMMMMMMMMl" "lLLLLLLLLLLl" ".lLLLTLLLLl." "..lLLLLLLl.." -}}
+{{- $s := 26 -}}{{- $x0 := 44 -}}{{- $y0 := 34 -}}
+<style>
+.pk--crowd-grid{--pk-c:#C0186A;--pk-c2:#E07A1F;--pk-w:#FCE4F0}
+html.dark .pk--crowd-grid{--pk-c:#F39AC4;--pk-c2:#F3A35A;--pk-w:rgba(243,154,196,.14)}
+.pv-cg .cg-grass{fill:color-mix(in srgb,var(--pv-e) 12%,var(--pv-paper))}
+.pv-cg .cg-lines line{stroke:color-mix(in srgb,var(--pv-ink) 16%,transparent);stroke-width:1}
+.pv-cg .cg-D{fill:color-mix(in srgb,var(--pv-c) 22%,var(--pv-paper))}
+.pv-cg .cg-M{fill:color-mix(in srgb,var(--pv-b) 22%,var(--pv-paper))}
+.pv-cg .cg-L{fill:color-mix(in srgb,var(--pv-d) 18%,var(--pv-paper))}
+.pv-cg .cg-dD{fill:var(--pv-c)}.pv-cg .cg-dM{fill:var(--pv-b)}.pv-cg .cg-dL{fill:var(--pv-d)}
+.pv-cg .cg-stage{fill:var(--pv-ink)}
+.pv-cg .cg-stage-t{font-size:12px;font-weight:700;letter-spacing:.12em;fill:var(--pv-paper)}
+.pv-cg .cg-tent{fill:color-mix(in srgb,var(--pv-muted) 45%,var(--pv-paper))}
+.pv-cg .cg-key{font-size:13px;font-weight:700}
+.pv-cg .cg-kD{fill:var(--pv-c)}.pv-cg .cg-kM{fill:var(--pv-b)}.pv-cg .cg-kL{fill:var(--pv-d)}
+.pv-cg .cg-sum{font-size:13.5px;fill:var(--pv-ink)}
+.pv-cg .cg-no{font-size:13px;fill:var(--pv-muted)}
+.pv-cg .cg-no tspan{text-decoration:line-through}
+.pv-cg .pv-pill{fill:var(--pv-c)}
+.pv.is-armed .cg-row{animation:cgFill .7s ease-out var(--d) both}
+@keyframes cgFill{from{opacity:0}to{opacity:1}}
+</style>
+<div class="pv pv-cg" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-cg-t pv-cg-d">
+    <title id="pv-cg-t">Estimating a concert crowd on a grid</title>
+    <desc id="pv-cg-d">An aerial grid of 20 m squares over a park. The crowd is densest by the stage (3 people per square metre), medium in the middle (2) and loose at the back (1). Zone by zone: 19,200 plus 17,600 plus 10,800 is about 47,600 people at 2 pm, far fewer than the organisers' claim of 100,000.</desc>
+    <defs>
+      <pattern id="cg-pD" width="6" height="6" patternUnits="userSpaceOnUse"><circle class="cg-dD" cx="3" cy="3" r="1.7"/></pattern>
+      <pattern id="cg-pM" width="8.5" height="8.5" patternUnits="userSpaceOnUse"><circle class="cg-dM" cx="4.25" cy="4.25" r="1.7"/></pattern>
+      <pattern id="cg-pL" width="13" height="13" patternUnits="userSpaceOnUse"><circle class="cg-dL" cx="6.5" cy="6.5" r="1.7"/></pattern>
+    </defs>
+    <rect class="cg-grass" x="{{ $x0 }}" y="{{ $y0 }}" width="{{ mul 12 $s }}" height="{{ mul 8 $s }}" rx="6"/>
+    {{- range $r, $row := $rows }}
+    <g class="cg-row" style="--d:{{ add 0.3 (mul $r 0.4) }}s">
+      {{- range $c := seq 0 11 }}
+        {{- $ch := substr $row $c 1 -}}
+        {{- $x := add $x0 (mul $c $s) -}}{{- $y := add $y0 (mul $r $s) -}}
+        {{- $z := upper $ch -}}
+        {{- if in (slice "D" "M" "L") $ch }}
+      <rect class="cg-{{ $z }}" x="{{ $x }}" y="{{ $y }}" width="{{ $s }}" height="{{ $s }}"/><rect fill="url(#cg-p{{ $z }})" x="{{ $x }}" y="{{ $y }}" width="{{ $s }}" height="{{ $s }}"/>
+        {{- else if in (slice "d" "m" "l") $ch }}
+          {{- $pts := cond (lt $c 6) (printf "%d,%d %d,%d %d,%d" (add $x $s) $y (add $x $s) (add $y $s) $x (add $y $s)) (printf "%d,%d %d,%d %d,%d" $x $y (add $x $s) (add $y $s) $x (add $y $s)) }}
+      <polygon class="cg-{{ $z }}" points="{{ $pts }}"/><polygon fill="url(#cg-p{{ $z }})" points="{{ $pts }}"/>
+        {{- else if eq $ch "T" }}
+      <rect class="cg-tent" x="{{ add $x 2 }}" y="{{ add $y 2 }}" width="{{ sub $s 4 }}" height="{{ sub $s 4 }}" rx="4"/>
+        {{- end -}}
+      {{- end }}
+    </g>
+    {{- end }}
+    <rect class="cg-stage" x="{{ add $x0 (mul 4 $s) }}" y="{{ $y0 }}" width="{{ mul 4 $s }}" height="{{ $s }}" rx="4"/>
+    <text class="cg-stage-t" x="{{ add $x0 (mul 6 $s) }}" y="{{ add $y0 17 }}" text-anchor="middle">STAGE</text>
+    <g class="cg-lines">
+      {{- range $c := seq 0 12 }}<line x1="{{ add $x0 (mul $c $s) }}" x2="{{ add $x0 (mul $c $s) }}" y1="{{ $y0 }}" y2="{{ add $y0 (mul 8 $s) }}"/>{{ end -}}
+      {{- range $r := seq 0 8 }}<line x1="{{ $x0 }}" x2="{{ add $x0 (mul 12 $s) }}" y1="{{ add $y0 (mul $r $s) }}" y2="{{ add $y0 (mul $r $s) }}"/>{{ end }}
+    </g>
+    <text class="pv-small pv-muted" x="{{ $x0 }}" y="22">Each square is 20 m by 20 m = 400 m²</text>
+    <g class="pv-a" style="--d:3.5s">
+      <text class="cg-key cg-kD" x="20" y="268">D 3/m²</text>
+      <text class="cg-key cg-kM" x="20" y="286">M 2/m²</text>
+      <text class="cg-key cg-kL" x="84" y="268">L 1/m²</text>
+    </g>
+    <text class="cg-sum pv-a" style="--d:3.9s" x="84" y="286">19,200 + 17,600 + 10,800</text>
+    <g class="pv-a pv-pop" style="--d:4.4s">
+      <rect class="pv-pill" x="250" y="250" width="140" height="34" rx="17"/>
+      <text class="pv-formula pv-formula--sm" x="320" y="273" text-anchor="middle">≈ 47,600</text>
+    </g>
+    <text class="cg-no pv-a" style="--d:4.8s" x="320" y="298" text-anchor="middle">at 2 pm, not<tspan dx="5">100,000</tspan></text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the crowd animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

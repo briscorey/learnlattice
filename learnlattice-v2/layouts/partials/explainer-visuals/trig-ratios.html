@@ -1,0 +1,109 @@
+{{- /* explainer-visuals/trig-ratios.html (agent X1), on Trigonometric Ratios Explained.
+   Six steps: label hypotenuse, opposite, adjacent relative to θ; move θ to the other acute angle and the labels swap;
+   similar 3-4-5, 6-8-10, 9-12-15 triangles keep opposite ÷ hypotenuse = 0.6; SOH CAH TOA for the 9-12-15 triangle
+   (sin 0.6, cos 0.8, tan 0.75, θ ≈ 36.9°). Colours: opposite blue (c1), adjacent amber (c2), hypotenuse rose (cf).
+   Numbers pinned in data/maths_checks/x1-explainers.yaml. Without JS or with reduced motion: the final still frame. */ -}}
+{{- $id := .id | default "xv" -}}
+{{- partial "explainer-visuals/explainer-css.html" . -}}
+<style>
+.x1-tr .x1-side{stroke-width:6;stroke-linecap:round}
+.x1-tr .x1-sAB{stroke:var(--cf)}.x1-tr .x1-sBC{stroke:var(--c1)}.x1-tr .x1-sAC{stroke:var(--c2)}
+.x1-tr.xv-js .x1-side{transition:stroke .5s ease}
+.x1-tr[data-step="0"] .x1-sBC,.x1-tr[data-step="0"] .x1-sAC,.x1-tr[data-step="1"] .x1-sAC{stroke:var(--xmuted)}
+.x1-tr[data-step="3"] .x1-sAC{stroke:var(--c1)}.x1-tr[data-step="3"] .x1-sBC{stroke:var(--c2)}
+.x1-tr .x1-nside{stroke:var(--c1);stroke-width:3;stroke-dasharray:7 6}
+.x1-tr .x1-ra{fill:none;stroke:var(--xink);stroke-width:2.5}
+.x1-tr .x1-arc{fill:none;stroke:var(--ok);stroke-width:3.5}
+.x1-tr .x1-theta{font-size:26px;font-weight:700;font-style:italic;fill:var(--ok)}
+.x1-tr .x1-lab{font-size:23px;font-weight:800}
+.x1-tr .x1-num{font-size:24px;font-weight:800;paint-order:stroke;stroke:var(--xcard);stroke-width:6px}
+.x1-tr .x1-lH{fill:var(--cf)}.x1-tr .x1-lO{fill:var(--c1)}.x1-tr .x1-lA{fill:var(--c2)}.x1-tr .x1-lF{fill:var(--ok)}
+.x1-tr .x1-pk{font-size:34px;font-weight:800}.x1-tr .x1-pk2{font-size:22px;font-weight:800;letter-spacing:.06em}
+.x1-tr .x1-pt{font-size:18.5px;font-weight:700;fill:var(--xink)}.x1-tr .x1-pt2{font-size:17px;font-weight:600;fill:var(--xmuted)}
+.x1-tr .x1-pr{font-size:27px;font-weight:800;fill:var(--xink)}.x1-tr .x1-pr2{font-size:22px;font-weight:800;fill:var(--ok)}
+.x1-tr .xv-svg text[text-anchor="start"]{text-anchor:start}
+.x1-tr.xv-js .x1-nest{opacity:0}
+.x1-tr.xv-js .on .x1-nest{opacity:1;transition:opacity .5s ease var(--d)}
+@media (prefers-reduced-motion: reduce){.x1-tr.xv-js *{transition:none!important}}
+@media (max-width:560px){.x1-tr .x1-pt2{font-size:18px}.x1-tr .x1-lab{font-size:26px}}
+/* page blocks for Trigonometric Ratios Explained */
+.x1-soh{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:18px 0 6px}
+.x1-soh-c{padding:14px;border-radius:16px;border:2px solid var(--lc);background:linear-gradient(160deg,var(--lf),var(--xcard) 75%);color:var(--xink)}
+.x1-soh-c i{display:inline-block;font-style:normal;font-size:1rem;font-weight:800;letter-spacing:.16em;padding:3px 12px;border-radius:999px;background:var(--lc);color:#fff;margin-bottom:6px}
+html.dark .x1-soh-c i{color:#0f172a}
+.x1-soh-c b{display:block;font-size:1.3rem;line-height:1.5}
+.x1-soh-c>span{display:block;font-size:.88rem;color:var(--xmuted);font-weight:600}
+.x1-soh--s{--lc:var(--c1);--lf:var(--c1f)}.x1-soh--c{--lc:var(--c2);--lf:var(--c2f)}.x1-soh--t{--lc:var(--cf);--lf:var(--cff)}
+.x1-tri{display:block;max-width:100%;height:auto;font-family:inherit;overflow:visible}
+.x1-tri line{stroke-width:4;stroke-linecap:round}
+.x1-tri .x1-sO{stroke:var(--c1)}.x1-tri .x1-sA{stroke:var(--c2)}.x1-tri .x1-sH{stroke:var(--cf)}
+.x1-tri .x1-sR{fill:none;stroke:var(--xink);stroke-width:2}.x1-tri .x1-sArc{fill:none;stroke:var(--ok);stroke-width:2.5}
+.x1-tri text{font-size:17px;font-weight:800;text-anchor:middle}.x1-tri text[text-anchor="start"]{text-anchor:start}.x1-tri text[text-anchor="end"]{text-anchor:end}
+.x1-tri .x1-tO{fill:var(--c1)}.x1-tri .x1-tA{fill:var(--c2)}.x1-tri .x1-tH{fill:var(--cf)}.x1-tri .x1-tG{fill:var(--ok);font-size:15px}
+.xe-quiz .x1-tri{margin:8px 0 0}
+</style>
+<figure class="xv x1-tr xv-done" id="{{ $id }}" data-xv data-steps="6" data-ms="3000" aria-labelledby="{{ $id }}-t">
+  <div class="xv-head"><p class="xv-kind">Right triangle</p><h3 class="xv-title" id="{{ $id }}-t">Name the sides from the angle, then the ratios never change</h3></div>
+  <svg class="xv-svg" viewBox="0 64 640 280" role="img" aria-labelledby="{{ $id }}-alt">
+    <title id="{{ $id }}-alt">A right triangle with angle theta at the bottom left. The hypotenuse is the longest side, opposite the right angle. The opposite side is across from theta and the adjacent side is next to it. Moving theta to the top angle swaps opposite and adjacent. Similar triangles with sides 3, 4, 5 and 6, 8, 10 and 9, 12, 15 all have opposite divided by hypotenuse equal to 0.6. So sin theta = 0.6, cos theta = 0.8, tan theta = 0.75 and theta is about 36.9 degrees.</title>
+    <line class="x1-side x1-sAC" x1="50" y1="300" x2="314" y2="300"/><line class="x1-side x1-sBC" x1="314" y1="300" x2="314" y2="102"/><line class="x1-side x1-sAB" x1="50" y1="300" x2="314" y2="102"/>
+    <path class="x1-ra" d="M296 300 v-18 h18"/>
+    <g data-at="0" data-until="2"><path class="x1-arc" d="M92 300 A42 42 0 0 0 83.6 274.8"/><text class="x1-theta" x="112" y="281">θ</text></g>
+    <g data-at="3" data-until="3"><path class="x1-arc" d="M314 144 A42 42 0 0 1 280.4 127.2"/><text class="x1-theta" x="287" y="160">θ</text></g>
+    <g data-at="4"><path class="x1-arc" d="M92 300 A42 42 0 0 0 83.6 274.8"/><text class="x1-theta" x="112" y="281">θ</text></g>
+    <g data-at="0" data-until="3"><text class="x1-lab x1-lH" x="160" y="180" transform="rotate(-36.87 160 180)">hypotenuse</text></g>
+    <g class="xv-pop" data-at="1" data-until="2"><text class="x1-lab x1-lO" x="340" y="201" transform="rotate(90 340 201)">opposite</text></g>
+    <g class="xv-pop" data-at="2" data-until="2"><text class="x1-lab x1-lA" x="182" y="326">adjacent</text></g>
+    <g class="xv-pop" data-at="3" data-until="3"><text class="x1-lab x1-lO" x="182" y="326">opposite</text><text class="x1-lab x1-lA" x="340" y="201" transform="rotate(90 340 201)">adjacent</text></g>
+    <g data-at="4"><g class="x1-nest" style="--d:0.30s"><line class="x1-nside x1-sBC2" x1="138" y1="300" x2="138" y2="234"/><text class="x1-num x1-lO" x="153" y="267.0">3</text><text class="x1-num x1-lH" x="114.8" y="220.4">5</text></g><g class="x1-nest" style="--d:0.90s"><line class="x1-nside x1-sBC2" x1="226" y1="300" x2="226" y2="168"/><text class="x1-num x1-lO" x="241" y="234.0">6</text><text class="x1-num x1-lH" x="202.8" y="154.4">10</text></g><g class="x1-nest" style="--d:1.5s"><text class="x1-num x1-lO" x="332" y="201">9</text><text class="x1-num x1-lH" x="296" y="84">15</text></g><text class="x1-num x1-lA" x="182" y="326">12</text></g>
+    <g data-at="0" data-until="3"><text class="x1-pk x1-lH" x="392" y="110">H</text><text class="x1-pt" x="424" y="110" text-anchor="start">hypotenuse: the longest</text><text class="x1-pt2" x="424" y="134" text-anchor="start">side, opposite the right angle</text></g>
+    <g class="xv-pop" data-at="1" data-until="3"><text class="x1-pk x1-lO" x="392" y="178">O</text><text class="x1-pt" x="424" y="178" text-anchor="start">opposite: across from θ</text></g>
+    <g class="xv-pop" data-at="2" data-until="3"><text class="x1-pk x1-lA" x="392" y="232">A</text><text class="x1-pt" x="424" y="232" text-anchor="start">adjacent: next to θ,</text><text class="x1-pt2" x="424" y="256" text-anchor="start">but not the hypotenuse</text></g>
+    <g class="xv-pop" data-at="3" data-until="3"><text class="x1-pt x1-lF" x="505" y="300">θ moved: O and A swap</text></g>
+    <g data-at="4" data-until="4"><text class="x1-pt" x="505" y="92">opposite ÷ hypotenuse</text><g class="x1-nest" style="--d:0.30s"><text class="x1-pr" x="505" y="140">3 ÷ 5 = 0.6</text></g><g class="x1-nest" style="--d:0.90s"><text class="x1-pr" x="505" y="186">6 ÷ 10 = 0.6</text></g><g class="x1-nest" style="--d:1.50s"><text class="x1-pr" x="505" y="232">9 ÷ 15 = 0.6</text></g><g class="x1-nest" style="--d:2.1s"><text class="x1-pt x1-lF" x="505" y="292">bigger triangle, same ratio</text></g></g>
+    <g data-at="5"><g class="x1-nest" style="--d:0.20s"><text class="x1-pk2 x1-lO" x="404" y="100">SOH</text><text class="x1-pt" x="440" y="100" text-anchor="start">sin θ = 9 ÷ 15 = 0.6</text></g><g class="x1-nest" style="--d:0.70s"><text class="x1-pk2 x1-lA" x="404" y="156">CAH</text><text class="x1-pt" x="440" y="156" text-anchor="start">cos θ = 12 ÷ 15 = 0.8</text></g><g class="x1-nest" style="--d:1.20s"><text class="x1-pk2 x1-lH" x="404" y="212">TOA</text><text class="x1-pt" x="440" y="212" text-anchor="start">tan θ = 9 ÷ 12 = 0.75</text></g><g class="x1-nest" style="--d:1.8s"><text class="x1-pr2" x="505" y="284">θ = tan⁻¹ 0.75 ≈ 36.9°</text></g></g>
+  </svg>
+  <ol class="xv-caps" aria-live="polite">
+    <li data-cap="0">The <b class="xv-cf">hypotenuse</b> is the longest side. It is always opposite the right angle.</li>
+    <li data-cap="1">Mark the angle you are using, θ. The <b class="xv-c1">opposite</b> side is across the triangle from θ.</li>
+    <li data-cap="2">The <b class="xv-c2">adjacent</b> side is next to θ, and it is not the hypotenuse.</li>
+    <li data-cap="3">Use the other angle instead and the labels swap: <b class="xv-c1">opposite</b> and <b class="xv-c2">adjacent</b> depend on where θ is. The hypotenuse never moves.</li>
+    <li data-cap="4">Scale the triangle up: 3, 4, 5 then 6, 8, 10 then 9, 12, 15. The angle stays the same, and so does <b class="xv-c1">opposite</b> ÷ <b class="xv-cf">hypotenuse</b> = 0.6.</li>
+    <li data-cap="5">Each ratio has a name: <b>SOH CAH TOA</b>. Sine = O ÷ H, cosine = A ÷ H, tangent = O ÷ A. For this angle they are 0.6, 0.8 and 0.75.</li>
+  </ol>
+  <div class="xv-bar">
+    <div class="xv-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="xv-btns">
+      <button type="button" class="xv-btn" data-xv-back aria-label="Previous step">&larr; Back</button>
+      <button type="button" class="xv-btn" data-xv-next aria-label="Next step">Next &rarr;</button>
+      <button type="button" class="xv-btn xv-btn--solid" data-xv-play>&#x21bb; Replay</button>
+    </div>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById({{ $id }});if(!f||f.xvInit)return;f.xvInit=1;
+  var n=+f.getAttribute('data-steps')||5,ms=+f.getAttribute('data-ms')||1050,step=n-1,timer=null,played=false;
+  var els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]'),dots=f.querySelectorAll('.xv-dots span');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++){var a=+els[i].getAttribute('data-at'),u=els[i].getAttribute('data-until');
+      els[i].classList.toggle('on',a<=step&&(u===null||step<=+u));}
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    for(var k=0;k<dots.length;k++)dots[k].classList.toggle('on',k<=step);
+    f.setAttribute('data-step',step);f.classList.toggle('xv-done',step===n-1);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}show(0);
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},ms);})();}
+  f.classList.add('xv-js');show(n-1);
+  f.querySelector('[data-xv-play]').addEventListener('click',play);
+  f.querySelector('[data-xv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-xv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.55});
+    io.observe(f);
+  }
+})();
+</script>

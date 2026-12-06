@@ -1,0 +1,57 @@
+{{- /* Currency exchange: £400 becomes yen at the page's four providers (A ¥70,400, B ¥73,320, C ¥74,480,
+     D ¥76,428). Bars start at ¥0 (an honest axis: the differences are small), the ¥71,500 spending plan is
+     marked, the "0% commission" kiosk falls ¥1,100 short and the travel card gives ¥6,028 more.
+     Scale: x = 110 + 0.003375 × ¥.
+     pack-check: "| A: Airport kiosk | £1 = ¥176 | 0% commission |" "| D: Prepaid travel card | £1 = ¥193 | 1% fee when you load the card |" "A: no fee, 400 × 176 = **¥70,400**." "390 × 188 = **¥73,320**." "392 × 190 = **¥74,480**." "396 × 193 = **¥76,428**." "Total: ¥45,500 + ¥6,000 + ¥20,000 = **¥71,500**." "¥1,100 short" "¥6,028 more" */ -}}
+<style>
+.pk--currency-exchange{--pk-c:#C0186A;--pk-c2:#1F6FB2;--pk-w:#FCE4F0}
+html.dark .pk--currency-exchange{--pk-c:#F39AC4;--pk-c2:#8CBDEB;--pk-w:rgba(243,154,196,.14)}
+.pv-cx-bar{transform-box:fill-box;transform-origin:0 50%}
+.pv-cx-in{font-size:13px;font-weight:700;fill:#fff}
+html.dark .pv-cx-in{fill:#0f172a}
+.pv-cx-name{font-size:13px;font-weight:700;fill:var(--pv-ink)}
+.pv-cx-fee{font-size:11.5px;fill:var(--pv-muted)}
+.pv-cx-plan{stroke:var(--pv-ink);stroke-width:2;stroke-dasharray:5 4}
+.pv-cx-short{fill:none;stroke:var(--pv-c);stroke-width:2.2}
+.pv-cx-star{fill:#F5B800;stroke:var(--pv-ink);stroke-width:1}
+.pv.is-armed .pv-cx-bar{animation:pvCxGrow 1s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes pvCxGrow{from{transform:scaleX(0)}to{transform:none}}
+</style>
+<div class="pv pv-cx" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-cx-t pv-cx-d">
+    <title id="pv-cx-t">How many yen does £400 buy?</title>
+    <desc id="pv-cx-d">Yen received for £400. A, the airport kiosk with 0% commission: ¥70,400. B, the high-street bureau: ¥73,320. C, the bank: ¥74,480. D, the travel card: ¥76,428. The week's spending plan needs ¥71,500, so the airport kiosk is ¥1,100 short and the travel card gives ¥6,028 more than the kiosk.</desc>
+    <text class="pv-small pv-muted" x="14" y="24">Changing £400 into yen</text>
+    <g class="pv-ax">
+      <text x="110" y="258" text-anchor="middle">¥0</text><text x="245" y="258" text-anchor="middle">¥40,000</text><text x="380" y="258" text-anchor="end">¥80,000</text>
+    </g>
+    <g class="pv-grid"><line x1="245" x2="245" y1="44" y2="236"/><line x1="380" x2="380" y1="44" y2="236"/></g>
+    <text class="pv-cx-name" x="14" y="68">A Airport</text><text class="pv-cx-fee" x="14" y="82">0% commission</text>
+    <text class="pv-cx-name" x="14" y="114">B Bureau</text><text class="pv-cx-fee" x="14" y="128">2.5% commission</text>
+    <text class="pv-cx-name" x="14" y="160">C Bank</text><text class="pv-cx-fee" x="14" y="174">£8 fee</text>
+    <text class="pv-cx-name" x="14" y="206">D Travel card</text><text class="pv-cx-fee" x="14" y="220">1% fee</text>
+    <rect class="pv-cx-bar pv-a" style="--d:.2s;fill:var(--pv-c)" x="110" y="56" width="237.6" height="32" rx="6"/>
+    <rect class="pv-cx-bar pv-a" style="--d:.65s;fill:var(--pv-b)" x="110" y="102" width="247.5" height="32" rx="6"/>
+    <rect class="pv-cx-bar pv-a" style="--d:1.1s;fill:var(--pv-d)" x="110" y="148" width="251.4" height="32" rx="6"/>
+    <rect class="pv-cx-bar pv-a" style="--d:1.55s;fill:var(--pv-e)" x="110" y="194" width="257.9" height="32" rx="6"/>
+    <text class="pv-cx-in pv-a" style="--d:1s" x="300" y="77" text-anchor="end">¥70,400</text>
+    <text class="pv-cx-in pv-a" style="--d:1.45s" x="300" y="123" text-anchor="end">¥73,320</text>
+    <text class="pv-cx-in pv-a" style="--d:1.9s" x="300" y="169" text-anchor="end">¥74,480</text>
+    <text class="pv-cx-in pv-a" style="--d:2.35s" x="300" y="215" text-anchor="end">¥76,428</text>
+    <g class="pv-a" style="--d:2.9s">
+      <line class="pv-cx-plan" x1="351.3" x2="351.3" y1="44" y2="238"/>
+      <text class="pv-small pv-strong" x="346" y="40" text-anchor="end">Plan ¥71,500</text>
+    </g>
+    <rect class="pv-cx-short pv-a pv-pop" style="--d:3.4s" x="344" y="52" width="12" height="40" rx="4"/>
+    <path class="pv-cx-star pv-a pv-pop" style="--d:4s" d="M386 210l3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3 1.2-6.9-5-4.9 6.9-1z"/>
+    <g class="pv-a pv-pop" style="--d:3.8s">
+      <rect class="pv-badge pv-badge--warn" x="14" y="266" width="182" height="28" rx="14"/>
+      <text class="pv-badge-t" style="font-size:12.5px" x="105" y="285" text-anchor="middle">0% commission: ¥1,100 short</text>
+    </g>
+    <g class="pv-a pv-pop" style="--d:4.2s">
+      <rect class="pv-badge pv-badge--ok" x="204" y="266" width="182" height="28" rx="14"/>
+      <text class="pv-badge-t" style="font-size:12.5px" x="295" y="285" text-anchor="middle">Travel card: ¥6,028 more</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the currency animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

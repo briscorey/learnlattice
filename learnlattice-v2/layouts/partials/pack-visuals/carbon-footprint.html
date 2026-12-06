@@ -1,0 +1,61 @@
+{{- /* Carbon footprint: Maya's four ways to school race as bars (kg CO₂e in one school year of 190 days):
+     car alone 923.78, car-share 307.93, bus 249.47, bike 0. Puffs rise from the car bar, then the class-trip
+     comparison pops up: the flight is about 6.1 times the train. Page-specific CSS is scoped to .pv-cf.
+     pack-check: "923.78 kg" "307.93 kg" "249.47 kg" "6.1 times" "190 school days" */ -}}
+{{- $rows := slice (slice "Car, alone" 923.78 "cf-b1" "924 kg") (slice "Car-share (3)" 307.93 "cf-b2" "308 kg") (slice "Bus" 249.47 "cf-b3" "249 kg") (slice "Bike" 0.0 "cf-b4" "0 kg") -}}
+{{- $x0 := 126.0 -}}{{- $scale := 0.215 -}}
+<style>
+.pk--carbon-footprint{--pk-c:#1F6FB2;--pk-c2:#2E7A4C;--pk-w:#E3EEF8}
+html.dark .pk--carbon-footprint{--pk-c:#8CBDEB;--pk-c2:#8FD1A8;--pk-w:rgba(140,189,235,.14)}
+.pv-cf .cf-lab{font-size:14px;font-weight:700;fill:var(--pv-ink)}
+.pv-cf .cf-val{font-size:14px;font-weight:700;fill:var(--pv-ink)}
+.pv-cf .cf-bar{transform-box:fill-box;transform-origin:0 50%}
+.pv-cf .cf-b1{fill:var(--pv-c)}
+.pv-cf .cf-b2{fill:var(--pv-b)}
+.pv-cf .cf-b3{fill:var(--pv-d)}
+.pv-cf .cf-b4{fill:var(--pv-e)}
+.pv-cf .cf-in{fill:#fff}
+html.dark .pv-cf .cf-in{fill:#0f172a}
+.pv-cf .cf-track{fill:color-mix(in srgb,var(--pv-line) 70%,transparent)}
+.pv-cf .cf-puff{fill:color-mix(in srgb,var(--pv-muted) 70%,transparent)}
+.pv-cf .cf-leaf{fill:var(--pv-e)}
+.pv-cf .cf-cmp{font-size:14px;fill:var(--pv-ink)}
+.pv-cf .cf-fl{fill:var(--pv-c)}
+.pv-cf .cf-tr{fill:var(--pv-e)}
+.pv-cf .pv-pill{fill:var(--pv-d)}
+.pv.is-armed .cf-bar{animation:cfGrow 1.1s cubic-bezier(.3,.9,.3,1) var(--d) both}
+.pv.is-armed .cf-puff{animation:cfPuff 2.2s ease-out var(--d) both}
+@keyframes cfGrow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes cfPuff{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:.9}100%{opacity:0;transform:translate(14px,-34px) scale(1.4)}}
+.pv-cf .cf-puff{opacity:0;transform-box:fill-box;transform-origin:center}
+</style>
+<div class="pv pv-cf" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-cf-t pv-cf-d">
+    <title id="pv-cf-t">Maya's school journeys compared by CO₂e</title>
+    <desc id="pv-cf-d">CO₂e for one school year of 190 school days: being driven alone 923.78 kg, a three-child car-share 307.93 kg each, the bus 249.47 kg and cycling 0 kg. For the class trip, flying produces about 6.1 times the CO₂e of the train.</desc>
+    <text class="pv-small pv-muted" x="20" y="30">Maya's CO₂e in one school year (190 days)</text>
+    {{- range $i, $r := $rows }}
+      {{- $y := add 50 (mul $i 44) -}}
+      {{- $w := mul (index $r 1) $scale }}
+    <text class="cf-lab pv-a" style="--d:{{ add 0.1 (mul $i 0.15) }}s" x="20" y="{{ add $y 21 }}">{{ index $r 0 }}</text>
+    <rect class="cf-track" x="{{ $x0 }}" y="{{ $y }}" width="{{ mul 923.78 $scale }}" height="30" rx="8"/>
+    {{- if gt $w 0.0 }}
+    <rect class="cf-bar {{ index $r 2 }}" style="--d:{{ add 0.5 (mul $i 0.35) }}s" x="{{ $x0 }}" y="{{ $y }}" width="{{ $w }}" height="30" rx="8"/>
+    {{- end }}
+    {{- $in := gt $w 120.0 }}
+    <text class="cf-val pv-a{{ if $in }} cf-in{{ end }}" style="--d:{{ add 1.3 (mul $i 0.35) }}s" x="{{ if $in }}{{ sub (add $x0 $w) 10 }}{{ else }}{{ add $x0 $w 10 }}{{ end }}" y="{{ add $y 21 }}"{{ if $in }} text-anchor="end"{{ end }}>{{ index $r 3 }}</text>
+    {{- end }}
+    {{- range $k := seq 0 4 }}
+    <circle class="cf-puff" style="--d:{{ add 1.2 (mul $k 0.45) }}s" cx="{{ add $x0 (mul 923.78 $scale) -6 }}" cy="56" r="{{ add 7 (mul 2 (mod $k 3)) }}"/>
+    {{- end }}
+    <path class="cf-leaf pv-a pv-pop" style="--d:2.2s" d="M{{ add $x0 72 }} {{ add 50 (mul 3 44) 26 }}c-14 0-18-12-14-24c10 0 20 6 14 24z"/>
+    <g class="pv-a" style="--d:3.2s">
+      <text class="cf-cmp" x="20" y="250"><tspan font-weight="700">Class trip:</tspan><tspan dx="6">plane 34.5 t, train 5.64 t</tspan></text>
+    </g>
+    <g class="pv-a pv-pop" style="--d:3.8s">
+      <rect class="pv-pill" x="214" y="262" width="176" height="34" rx="17"/>
+      <text class="pv-formula pv-formula--sm" x="302" y="285" text-anchor="middle">Plane ≈ 6.1 × train</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the journeys animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

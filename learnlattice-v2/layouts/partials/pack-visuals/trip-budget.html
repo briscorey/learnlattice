@@ -1,0 +1,61 @@
+{{- /* Trip budget: 50 people need a 49-seat coach and a 16-seat minibus; the costs stack into one bar
+     (coach €870, entry €558, workshop €360), the 5% contingency is added (€1,877.40), the school's 25% is
+     split off, and €1,408.05 ÷ 45 = €31.29 rounds UP to €32: €2 over the €30 limit.
+     Bar scale: 1 px = €6 (x from 40).
+     pack-check: "Cheapest: **large coach + minibus, €870**" "Entry = 45 × €12 + 1 × €18 = €540 + €18 = €558" "Workshop = 4 × €90 = €360" "so the total is €1,877.40" "Families: €1,877.40 − €469.35 = €1,408.05" "so the price is **€32** per student" "no family pays more than €30" */ -}}
+<style>
+.pk--trip-budget{--pk-c:#1F6FB2;--pk-c2:#2E7A4C;--pk-w:#E3EEF8}
+html.dark .pk--trip-budget{--pk-c:#8CBDEB;--pk-c2:#8FD1A8;--pk-w:rgba(140,189,235,.14)}
+.pv-tb{--tb-gold:#C99A06}
+html.dark .pv-tb{--tb-gold:#F6CF7A}
+.pv-tb-seg{transform-box:fill-box;transform-origin:0 50%}
+.pv-tb-in{font-size:12.5px;font-weight:700;fill:#fff}
+html.dark .pv-tb-in{fill:#0f172a}
+.pv-tb-veh{stroke:var(--pv-ink);stroke-width:1.6}
+.pv-tb-wh{fill:var(--pv-ink)}
+.pv-tb-res{font:700 25px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;fill:var(--pv-ink)}
+.pv-tb-up{fill:var(--pv-c);font-weight:700}
+.pv-tb-brace{fill:none;stroke:var(--pv-muted);stroke-width:1.5}
+.pv.is-armed .pv-tb-seg{animation:pvTbGrow .6s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes pvTbGrow{from{transform:scaleX(0)}to{transform:none}}
+</style>
+<div class="pv pv-tb" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-tb-t pv-tb-d">
+    <title id="pv-tb-t">Building the trip budget</title>
+    <desc id="pv-tb-d">45 students and 5 teachers need 50 seats: a 49-seat coach and a 16-seat minibus, €870. Entry tickets €558 and the workshop €360 make €1,788. Adding the 5% contingency gives €1,877.40. The school pays 25% and families pay €1,408.05, which is €31.29 per student, rounded up to €32: €2 over the €30 limit.</desc>
+    <text class="pv-small pv-muted" x="20" y="24">45 students + 5 teachers = 50 seats</text>
+    <g class="pv-a pv-pop" style="--d:.2s">
+      <rect class="pv-tb-veh" style="fill:color-mix(in srgb,var(--pv-b) 30%,var(--pv-paper))" x="20" y="34" width="126" height="30" rx="7"/>
+      <circle class="pv-tb-wh" cx="44" cy="66" r="5"/><circle class="pv-tb-wh" cx="122" cy="66" r="5"/>
+      <text class="pv-small pv-strong" x="83" y="54" text-anchor="middle">49 seats</text>
+    </g>
+    <g class="pv-a pv-pop" style="--d:.5s">
+      <rect class="pv-tb-veh" style="fill:color-mix(in srgb,var(--pv-b) 30%,var(--pv-paper))" x="156" y="40" width="58" height="24" rx="6"/>
+      <circle class="pv-tb-wh" cx="170" cy="66" r="4.5"/><circle class="pv-tb-wh" cx="200" cy="66" r="4.5"/>
+      <text class="pv-small pv-strong" x="185" y="57" text-anchor="middle">16</text>
+    </g>
+    <text class="pv-small pv-a" style="--d:.8s" x="226" y="57"><tspan class="pv-strong">€870</tspan>&#160;cheapest fit</text>
+    <rect class="pv-tb-seg pv-a" style="--d:1s;fill:var(--pv-b)" x="40" y="90" width="145" height="40" rx="6"/>
+    <rect class="pv-tb-seg pv-a" style="--d:1.45s;fill:var(--pv-d)" x="185" y="90" width="93" height="40"/>
+    <rect class="pv-tb-seg pv-a" style="--d:1.9s;fill:var(--pv-a)" x="278" y="90" width="60" height="40"/>
+    <rect class="pv-tb-seg pv-a" style="--d:2.4s;fill:var(--tb-gold)" x="338" y="90" width="15" height="40" rx="3"/>
+    <text class="pv-tb-in pv-a" style="--d:1.3s" x="112" y="115" text-anchor="middle">Coach €870</text>
+    <text class="pv-tb-in pv-a" style="--d:1.75s" x="231" y="115" text-anchor="middle">Entry €558</text>
+    <text class="pv-tb-in pv-a" style="--d:2.2s" x="308" y="115" text-anchor="middle">Lab €360</text>
+    <text class="pv-small pv-strong pv-a" style="--d:2.5s;fill:var(--tb-gold)" x="358" y="84" text-anchor="middle">+5%</text>
+    <text class="pv-small pv-a" style="--d:2.7s" x="40" y="150">Total with 5% extra:&#160;<tspan class="pv-strong">€1,877.40</tspan></text>
+    <rect class="pv-tb-seg pv-a" style="--d:3s;fill:var(--pv-e)" x="40" y="162" width="78" height="30" rx="6"/>
+    <rect class="pv-tb-seg pv-a" style="--d:3.3s;fill:var(--pv-c)" x="120" y="162" width="233" height="30" rx="6"/>
+    <text class="pv-tb-in pv-a" style="--d:3.2s" x="79" y="182" text-anchor="middle">School 25%</text>
+    <text class="pv-tb-in pv-a" style="--d:3.5s" x="236" y="182" text-anchor="middle">Families 75%: €1,408.05</text>
+    <g class="pv-a" style="--d:3.8s">
+      <text class="pv-small pv-muted" x="40" y="222">÷ 45 students</text>
+      <text class="pv-tb-res" x="40" y="252">€31.29&#160;<tspan class="pv-tb-up" font-size="20">→ round up</tspan>&#160;€32</text>
+    </g>
+    <g class="pv-a pv-pop" style="--d:4.4s">
+      <rect class="pv-badge pv-badge--warn" x="20" y="264" width="340" height="28" rx="14"/>
+      <text class="pv-badge-t" x="190" y="283" text-anchor="middle">Limit €30: €2 over. What would you change?</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the trip budget animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
