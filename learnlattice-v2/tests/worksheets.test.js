@@ -188,6 +188,26 @@ for (let s = 0; s < 60; s++) for (const level of L.LEVELS) {
   }
 }
 
+// ── 4b. the free sample pack PDF (tools/gen_sample_pack.py) holds exactly what the engine makes from its seeds ──
+{
+  const side = path.join(__dirname, '../data/worksheets_sample_pack.json');
+  if (ok(fs.existsSync(side), 'sample pack: data/worksheets_sample_pack.json exists (run python3 tools/gen_sample_pack.py)')) {
+    const meta = JSON.parse(fs.readFileSync(side, 'utf8'));
+    ok(meta.sheets.length === meta.pack.levels.length, 'sample pack: one sheet per level');
+    for (const s of meta.sheets) {
+      const now = L.sheet(L.skills[meta.pack.skill], { seed: meta.pack.seed, level: s.level, n: meta.pack.n, ver: 'A' });
+      ok(now.code === s.code, `sample pack: ${s.code} has code ${now.code} now`);
+      now.questions.forEach((q, i) => {
+        const was = s.questions[i] || {};
+        ok(q.text === was.q && q.answerText === was.a, `sample pack: ${s.code} Q${i + 1} is now "${q.text} = ${q.answerText}", the PDF says "${was.q} = ${was.a}": run python3 tools/gen_sample_pack.py`);
+        let same = true;
+        for (let k = 0; k < 5; k++) { const e = point(); if (evalText(was.q || '', e) !== evalText(was.a || '', e)) same = false; }
+        ok(same, `sample pack: ${s.code} Q${i + 1} printed answer ${was.a} equals ${was.q} at 5 random points`);
+      });
+    }
+  }
+}
+
 // ── 5. small, private, offline ────────────────────────────────────────────
 const src = ['engine.js', 'expanding-brackets.js'].map(f => fs.readFileSync(path.join(DIR, f), 'utf8'));
 const bytes = src.reduce((a, s) => a + Buffer.byteLength(s), 0);

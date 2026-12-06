@@ -49,7 +49,7 @@ html.dark {
 /* ── Paper ─────────────────────────────────────────────────────────────── */
 html, body { background-color: var(--paper); }
 body {
-  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; color: var(--ink-pen);
+  font-family: 'Atkinson Hyperlegible','Atkinson Fallback', system-ui, sans-serif; color: var(--ink-pen);
   background-image:
     repeating-linear-gradient(0deg, var(--grid-line) 0 1px, transparent 1px 28px),
     repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px 28px);
@@ -59,7 +59,7 @@ body {
 pre, code, kbd, samp { font-family: ui-monospace, Menlo, Consolas, monospace !important; }
 
 /* ── Type ──────────────────────────────────────────────────────────────── */
-h1, h2, h3, .section-title, .blog-single-title, .rs-hero-main h1 { font-family: 'Fraunces', Georgia, serif; letter-spacing: -.02em; }
+h1, h2, h3, .section-title, .blog-single-title, .rs-hero-main h1 { font-family: 'Fraunces','Fraunces Fallback','Fraunces Fallback Times', Georgia, serif; letter-spacing: -.02em; }
 h1 { font-weight: 700; } h2, h3 { font-weight: 650; }
 .ll-note, .ll-hand { font-family: 'Caveat', cursive; font-weight: 600; line-height: 1.15; }
 
@@ -169,7 +169,7 @@ html.dark .nb-mark { background: linear-gradient(transparent 62%, rgba(255, 228,
 .nb-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .nb-tab { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--ink-pen); padding: 16px 20px 18px; border: 1.5px solid var(--ink-pen); margin-right: -1.5px; background: color-mix(in srgb, var(--tone) 14%, var(--surface-card)); border-top: 6px solid var(--tone); }
 .nb-tab:first-child { border-radius: 10px 0 0 0; } .nb-tab:last-child { border-radius: 0 10px 0 0; margin-right: 0; }
-.nb-tab b { font-family: 'Fraunces', serif; font-size: 24px; }
+.nb-tab b { font-family: 'Fraunces','Fraunces Fallback','Fraunces Fallback Times', serif; font-size: 24px; }
 .nb-tab span { font-size: 15px; color: var(--ink-light); }
 .nb-tab:hover { background: color-mix(in srgb, var(--tone) 24%, var(--surface-card)); }
 .nb-notebook { display: flex; flex-wrap: wrap; gap: 40px; padding: 0 0 72px; }
@@ -178,7 +178,7 @@ html.dark .nb-mark { background: linear-gradient(transparent 62%, rgba(255, 228,
 .nb-posts a { display: block; text-decoration: none; color: var(--ink-pen); padding: 14px 0; border-top: 1.5px solid var(--ink-pen); }
 .nb-posts a.nb-all { border-bottom: 1.5px solid var(--ink-pen); font-weight: 700; color: var(--copper); }
 .nb-meta { font-size: 14px; color: var(--ink-muted); }
-.nb-post-title { display: block; font-family: 'Fraunces', serif; font-size: 23px; font-weight: 600; line-height: 1.25; }
+.nb-post-title { display: block; font-family: 'Fraunces','Fraunces Fallback','Fraunces Fallback Times', serif; font-size: 23px; font-weight: 600; line-height: 1.25; }
 .nb-sticky { flex: 0 1 380px; background: #FFF7C2; color: #1F2A2E; padding: 26px 28px 20px; box-shadow: 0 8px 18px rgba(31, 42, 46, .14); transform: rotate(-1.2deg); align-self: flex-start; }
 .nb-sticky h2 { font-size: 24px; margin: 0 0 10px; color: #1F2A2E; }
 .nb-sticky p { margin: 0 0 10px; font-size: 17px; }
@@ -216,8 +216,8 @@ html.dark footer, .dark footer { background: var(--paper-deep) !important; borde
   border:1px solid rgba(31,111,178,.14)}
 html.dark .nb-labs{--chem:#F39AC4;--bio:#8FD1A8;--phy:#8CBDEB;--earth:#EDB06A;background:linear-gradient(135deg,#141c26,#1a2433);border-color:#334155}
 .nb-labs-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px}
-.nb-labs-k{display:inline-block;margin:0 0 10px;font:700 12px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:7px 12px;border-radius:999px;background:linear-gradient(90deg,var(--chem),#7B3FBF,var(--phy))}
-.nb-labs h2{font-family:'Fraunces',serif;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;margin:0}
+.nb-labs-k{display:inline-block;margin:0 0 10px;font:700 12px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:7px 12px;border-radius:999px;background:linear-gradient(90deg,var(--chem),#7B3FBF,var(--phy))}
+.nb-labs h2{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;margin:0}
 .nb-labs-n{display:inline-block;padding:0 12px;border-radius:14px;color:#fff;background:var(--chem);transform:rotate(-3deg)}
 html.dark .nb-labs-n{color:#141c26}
 .nb-labs-lead{margin:8px 0 0;max-width:560px;color:var(--ink-muted);font-size:16px;line-height:1.55}
@@ -231,8 +231,8 @@ html.dark .nb-lab{background:#1e293b;border-color:#334155;border-top-color:var(-
 .nb-lab:hover{transform:translateY(-5px) rotate(0);box-shadow:0 16px 32px rgba(31,42,46,.16)}
 .nb-lab-chem{--c:var(--chem)}.nb-lab-bio{--c:var(--bio)}.nb-lab-earth{--c:var(--earth)}
 .nb-lab img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-.nb-lab-t{padding:10px 12px 12px;font:600 15px/1.2 'Fraunces',serif}
-.nb-lab-t small{display:block;margin-bottom:3px;font:700 10px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.nb-lab-t{padding:10px 12px 12px;font:600 15px/1.2 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif}
+.nb-lab-t small{display:block;margin-bottom:3px;font:700 10px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
 @media (max-width:1000px){.nb-labs-row{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:560px){.nb-labs{padding:22px 16px;margin-left:-4px;margin-right:-4px}.nb-labs-row{grid-template-columns:repeat(2,1fr);gap:10px}.nb-lab:nth-child(n+5){display:none}}
 @media (prefers-reduced-motion:reduce){.nb-lab{transition:none}}

@@ -1,4 +1,4 @@
-{{ define "head" }}<link rel="stylesheet" href="/css/labs-hub.css?v=20261205a">{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/labs-hub.css" "/css/labs-hub.css" }}">{{ end }}
 {{ define "main" }}
 {{ $labs := .Pages.ByWeight }}
 {{ $subjects := slice

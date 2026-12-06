@@ -22,8 +22,8 @@
 <meta property="og:title" content="{{ .Title }}: free lesson slides for the virtual lab">
 <meta property="og:image" content="{{ .Site.BaseURL }}img/og/labs/{{ $slug }}.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/fonts.css?v=20261204">
-<link rel="stylesheet" href="/css/lab-slides.css?v=20261205a">
+<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/fonts.css" "/css/fonts.css" }}">
+<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/lab-slides.css" "/css/lab-slides.css" }}">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LearningResource","name":{{ printf "%s lesson slides" .Title | jsonify }},"url":{{ printf "%sslides.html" .Permalink | jsonify }},
  "learningResourceType":["Presentation","Lesson starter"],"isAccessibleForFree":true,"educationalLevel":{{ .Params.grades | default slice | jsonify }},
@@ -44,7 +44,7 @@
       <h1>{{ .Title }}</h1>
       <p class="t-q">{{ .Params.question }}</p>
     </div>
-    <figure class="t-bench"><img src="{{ $bench }}" alt="The {{ .Title }} virtual lab bench"></figure>
+    <figure class="t-bench"><img src="{{ $bench }}" alt="The {{ .Title }} virtual lab bench" width="720" height="450"></figure>
     <p class="dk-brand">LearnLattice · free MYP science labs</p>
   </section>
 
@@ -87,7 +87,7 @@
   <section class="dk-slide s-idea" data-notes="Keep this short: it is the model students will test. Ask: what would you expect to see on the bench if this is true?">
     <p class="dk-chip">💡 The big idea</p>
     <p class="idea">{{ . }}</p>
-    <figure class="idea-img"><img src="{{ $bench }}" alt=""></figure>
+    <figure class="idea-img"><img src="{{ $bench }}" alt="" width="720" height="450"></figure>
   </section>
   {{ end }}
 
@@ -126,7 +126,7 @@
   <section class="dk-slide s-meet" data-notes="Demonstrate on the board: open the lab, change one setting, press Start, show the particle view and the graph. Point out Copy link (shares settings) and Full screen.">
     <p class="dk-chip">🧪 Meet the virtual lab</p>
     <div class="meet">
-      <figure><img src="{{ $bench }}" alt="The {{ .Title }} virtual lab bench"></figure>
+      <figure><img src="{{ $bench }}" alt="The {{ .Title }} virtual lab bench" width="720" height="450"></figure>
       <ol class="flow">
         <li class="f1"><b>Predict</b><span>Type your prediction in the lab</span></li>
         <li class="f2"><b>Run</b><span>Change one setting, press Start</span></li>
@@ -186,7 +186,7 @@
       <p class="url">{{ $short }}</p>
       <p class="go-sub">No login · works on Chromebooks and tablets{{ with $wsLink }} · worksheet ready{{ end }}</p>
     </div>
-    <figure class="go-qr"><img src="{{ $qr.RelPermalink }}" alt="QR code to open the {{ .Title }} lab"><figcaption>Scan me</figcaption></figure>
+    <figure class="go-qr"><img src="{{ $qr.RelPermalink }}" width="{{ $qr.Width }}" height="{{ $qr.Height }}" alt="QR code to open the {{ .Title }} lab"><figcaption>Scan me</figcaption></figure>
   </section>
 
   {{ with $x.sample }}

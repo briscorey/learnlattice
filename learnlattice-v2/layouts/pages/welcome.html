@@ -1,4 +1,4 @@
-{{ define "head" }}<meta name="robots" content="noindex"><link rel="stylesheet" href="/css/rubric-pack.css?v=20261205b">{{ end }}
+{{ define "head" }}<meta name="robots" content="noindex"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/rubric-pack.css" "/css/rubric-pack.css" }}">{{ end }}
 {{ define "main" }}
 {{ $ok := eq .Params.step "confirmed" }}
 <div class="wel">
@@ -25,6 +25,9 @@
         <a class="rp-dl" href="/downloads/learnlattice-myp-rubric-pack.pdf" download>⬇ Download the pack (PDF, 10 pages)</a>
       </div>
     </div>
+    {{- with site.Data.shop.sample_pack }}
+    <p class="wel-also">Signed up for the {{ .title }}? <a href="{{ .file }}" download>Download the {{ .title }} (PDF)</a>.</p>
+    {{- end }}
   </section>
   <section class="wel-next">
     <h2>{{ if $ok }}Where to start{{ else }}While you wait{{ end }}</h2>

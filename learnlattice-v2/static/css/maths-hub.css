@@ -43,7 +43,7 @@ html.dark .mh-hero{background:
     radial-gradient(circle at 75% 98%,rgba(243,154,196,.12),transparent 45%),
     linear-gradient(135deg,#141c26,#1c2236);border-color:#334155}
 .mh-hero--branch{grid-template-columns:1fr auto;padding:40px 44px}
-.mh-symbols{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;font:700 28px/1 'Fraunces',serif}
+.mh-symbols{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;font:700 28px/1 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif}
 .mh-symbols i{position:absolute;font-style:normal;opacity:.13;animation:mhDrift 14s ease-in-out infinite}
 .mh-symbols i:nth-child(1){left:4%;top:70%;color:var(--num)}
 .mh-symbols i:nth-child(2){left:40%;top:8%;color:var(--alg);font-size:40px;animation-delay:-3s}
@@ -53,10 +53,10 @@ html.dark .mh-hero{background:
 .mh-symbols i:nth-child(6){left:70%;top:20%;color:var(--num);font-size:24px;animation-delay:-7s}
 @keyframes mhDrift{50%{transform:translateY(-12px) rotate(8deg)}}
 .mh-hero-copy,.mh-hero-art{position:relative;z-index:1}
-.mh-kicker{display:inline-block;font:600 13px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;
+.mh-kicker{display:inline-block;font:600 13px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.08em;text-transform:uppercase;
   color:#fff;background:linear-gradient(90deg,var(--num),var(--alg),var(--stat));padding:8px 14px;border-radius:999px;margin:0 0 18px}
 html.dark .mh-kicker{color:#141c26}
-.mh-hero h1{font-family:'Fraunces',serif;font-size:clamp(36px,5vw,60px);line-height:1.02;letter-spacing:-.03em;margin:0 0 14px}
+.mh-hero h1{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;font-size:clamp(36px,5vw,60px);line-height:1.02;letter-spacing:-.03em;margin:0 0 14px}
 .mh-hero--branch h1{font-size:clamp(32px,4.4vw,50px)}
 .mh-h-sub{display:block;font:600 clamp(24px,3vw,32px)/1.1 'Caveat',cursive;color:var(--alg);letter-spacing:0;margin-top:6px}
 .mh-hero--branch .mh-h-sub{color:var(--c)}
@@ -65,7 +65,7 @@ html.dark .mh-kicker{color:#141c26}
 .mh-stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
 .mh-stat{display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-radius:16px;background:var(--mh-card);
   box-shadow:0 2px 0 rgba(0,0,0,.04),0 6px 18px rgba(31,42,46,.06);border:2px solid var(--c,var(--num))}
-.mh-stat b{font:700 26px/1 'Fraunces',serif;color:var(--c,var(--num))}
+.mh-stat b{font:700 26px/1 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;color:var(--c,var(--num))}
 .mh-stat span{font-size:13px;color:var(--mh-muted)}
 .mh-stat.s1{--c:var(--num)}.mh-stat.s2{--c:var(--alg)}.mh-stat.s3{--c:var(--geo)}.mh-stat.s4{--c:var(--stat)}
 .mh-actions{display:flex;flex-wrap:wrap;gap:12px}
@@ -83,22 +83,22 @@ html.dark .mh-btn-go{color:#141c26}
 .mh-branch:nth-child(odd){transform:rotate(-.6deg)}.mh-branch:nth-child(even){transform:rotate(.6deg)}
 .mh-branch:hover,.mh-branch:focus-visible{transform:translateY(-3px) rotate(0);box-shadow:0 14px 30px rgba(31,42,46,.14)}
 .mh-branches .mh-branch:last-child:nth-child(odd){grid-column:1/-1}
-.mh-branch-i{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--cw);color:var(--c);font:700 20px/1 'Fraunces',serif}
-.mh-branch b{font-family:'Fraunces',serif;font-size:19px;line-height:1.15}
+.mh-branch-i{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--cw);color:var(--c);font:700 20px/1 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif}
+.mh-branch b{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;font-size:19px;line-height:1.15}
 .mh-branch span:last-child{font-size:13px;color:var(--mh-muted)}
 .mh-branch em{position:absolute;top:14px;right:14px;font-style:normal;font-weight:700;font-size:12px;color:var(--c);background:var(--cw);padding:4px 9px;border-radius:999px}
 
 /* ── Section heads ──────────────────────────────── */
 .mh-sec{max-width:1200px;margin:52px auto 0;padding:0 24px;scroll-margin-top:84px}
 .mh-sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 20px;margin-bottom:18px}
-.mh-sec h2,.mh-browse h2{font-family:'Fraunces',serif;font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:0}
+.mh-sec h2,.mh-browse h2{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:0}
 .mh-sec-k{display:block;font:600 22px/1 'Caveat',cursive;color:var(--alg);margin-bottom:4px}
 .mh-sec-lead{margin:6px 0 0;color:var(--mh-muted);font-size:15px;max-width:640px;line-height:1.55}
 .mh-sec-link{font-weight:700;font-size:15px;color:var(--alg)}
 
 /* Start here: flagship and assessment rows */
 .mh-start{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.mh-sub{font:700 13px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mh-muted);margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+.mh-sub{font:700 13px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mh-muted);margin:26px 0 12px;display:flex;align-items:center;gap:10px}
 .mh-sub::after{content:"";flex:1;height:2px;background:var(--mh-line);border-radius:2px}
 .mh-sub:first-of-type{margin-top:0}
 
@@ -111,7 +111,7 @@ html.dark .mh-btn-go{color:#141c26}
 .mh-filterbox{display:grid;gap:10px;padding:16px 18px;border-radius:22px;background:var(--mh-soft);border:1px solid var(--mh-line)}
 .mh-frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .mh-flabel{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mh-muted);width:78px;flex:none}
-.mh-chip,.mh-gchip,.mh-cchip,.mh-tchip{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;cursor:pointer;border-radius:999px;border:2px solid var(--mh-line);
+.mh-chip,.mh-gchip,.mh-cchip,.mh-tchip{font:600 14px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;cursor:pointer;border-radius:999px;border:2px solid var(--mh-line);
   background:var(--mh-card);color:var(--mh-ink);min-height:40px;transition:transform .15s,background .15s,border-color .15s,color .15s}
 .mh-chip:hover,.mh-gchip:hover,.mh-cchip:hover,.mh-tchip:hover{transform:translateY(-1px)}
 .mh-chip,.mh-tchip,.mh-cchip{padding:8px 14px;display:inline-flex;align-items:center;gap:7px}
@@ -144,7 +144,7 @@ html.dark .mh-tchip.is-on i,html.dark .mh-gchip.is-on i{background:rgba(0,0,0,.2
 .mh-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .mh-type{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c);background:var(--cw);padding:5px 9px;border-radius:999px}
 .mh-g{font-size:11px;font-weight:700;color:var(--mh-muted);border:1px solid var(--mh-line);padding:3px 8px;border-radius:999px;white-space:nowrap}
-.mh-card h3{font-family:'Fraunces',serif;font-size:20px;line-height:1.18;letter-spacing:-.01em;margin:2px 0 0;color:var(--mh-ink)}
+.mh-card h3{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;font-size:20px;line-height:1.18;letter-spacing:-.01em;margin:2px 0 0;color:var(--mh-ink)}
 .mh-card p{font-size:14px;line-height:1.5;color:var(--mh-muted);margin:0;flex:1}
 .mh-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;min-height:22px}
 .mh-crit{display:flex;gap:4px}
@@ -168,9 +168,9 @@ html.dark .mh-crit b{color:#141c26}
 .mh-duo{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
 .mh-soon,.mh-games{position:relative;padding:26px 28px;border-radius:24px;border:1px solid var(--mh-line);overflow:hidden}
 .mh-soon{background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(123,63,191,.05) 22px 44px),linear-gradient(135deg,var(--alg-w),var(--num-w))}
-.mh-soon-badge{display:inline-block;font:700 12px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--alg);padding:7px 12px;border-radius:999px}
+.mh-soon-badge{display:inline-block;font:700 12px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--alg);padding:7px 12px;border-radius:999px}
 html.dark .mh-soon-badge{color:#141c26}
-.mh-soon h2,.mh-games h2{font-family:'Fraunces',serif;font-size:28px;margin:12px 0 6px}
+.mh-soon h2,.mh-games h2{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;font-size:28px;margin:12px 0 6px}
 .mh-soon p,.mh-games p{margin:0 0 12px;color:var(--mh-muted);line-height:1.55;font-size:15px}
 .mh-soon ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .mh-soon li{font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--mh-card);border:1px dashed var(--mh-line);color:var(--mh-muted)}
@@ -179,7 +179,7 @@ html.dark .mh-soon-badge{color:#141c26}
 .mh-games-row a{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:9px 13px;border-radius:999px;background:var(--mh-card);color:var(--mh-ink);border:2px solid var(--mh-line);min-height:44px}
 .mh-games-row a:hover{border-color:var(--frac)}
 .mh-content{max-width:780px;margin:52px auto 0;padding:0 24px;line-height:1.7}
-.mh-content h2{font-family:"Fraunces",serif}
+.mh-content h2{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif}
 .mh-content a{color:var(--alg);text-decoration:underline;text-underline-offset:3px}
 
 /* ── Responsive ─────────────────────────────────── */
@@ -225,14 +225,14 @@ html.dark .mh-step{color:#141c26}
   border:2px solid var(--alg);box-shadow:0 10px 28px rgba(123,63,191,.12);transition:transform .2s,box-shadow .2s}
 .mh-wsgen:hover,.mh-wsgen:focus-visible{transform:translateY(-3px);box-shadow:0 18px 38px rgba(123,63,191,.2)}
 .mh-wsgen-copy{display:grid;gap:8px;justify-items:start}
-.mh-wsgen-h{font-family:'Fraunces',serif;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;line-height:1.1;margin:4px 0 0}
+.mh-wsgen-h{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;line-height:1.1;margin:4px 0 0}
 .mh-wsgen-p{font-size:15.5px;line-height:1.55;color:var(--mh-muted);max-width:560px}
 .mh-wsgen-list{display:flex;flex-wrap:wrap;gap:6px}
 .mh-wsgen-list i{font-style:normal;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--mh-card);border:1px solid var(--mh-line)}
 .mh-wsgen-list i.is-soon{border-style:dashed;color:var(--mh-muted)}
 .mh-wsgen-go{font-size:15px;color:var(--alg)}
 .mh-wsgen-art{display:grid;gap:10px}
-.mh-wsgen-art span{font:600 19px/1.2 'Fraunces',serif;font-style:italic;padding:10px 14px;border-radius:14px;background:var(--mh-card);border:1px solid var(--mh-line);border-left:5px solid #B4570C;box-shadow:0 4px 12px rgba(31,42,46,.06)}
+.mh-wsgen-art span{font:600 19px/1.2 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;font-style:italic;padding:10px 14px;border-radius:14px;background:var(--mh-card);border:1px solid var(--mh-line);border-left:5px solid #B4570C;box-shadow:0 4px 12px rgba(31,42,46,.06)}
 .mh-wsgen-art span:nth-child(2){border-left-color:#52637A;transform:translateX(14px)}
 .mh-wsgen-art span:nth-child(3){border-left-color:#A16207}
 html.dark .mh-wsgen-art span:nth-child(1){border-left-color:#EDB06A}html.dark .mh-wsgen-art span:nth-child(2){border-left-color:#B9C7D8}html.dark .mh-wsgen-art span:nth-child(3){border-left-color:#F2CC5B}

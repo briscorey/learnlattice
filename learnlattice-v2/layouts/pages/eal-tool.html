@@ -15,7 +15,7 @@
 
 <section style="max-width:{{ $maxWidth }};margin:0 auto;padding:0 20px 40px">
   <div style="border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#0a0f1a">
-    <iframe src="{{ .Params.tool_src }}?v=20260316c" style="width:100%;height:{{ .Params.tool_height | default 700 }}px;border:none;display:block" loading="lazy" title="{{ .Title }}"></iframe>
+    <iframe src="{{ if fileExists (printf "static%s" .Params.tool_src) }}{{ partialCached "asset.html" .Params.tool_src .Params.tool_src }}{{ else }}{{ .Params.tool_src }}{{ end }}" style="width:100%;height:{{ .Params.tool_height | default 700 }}px;border:none;display:block" loading="lazy" title="{{ .Title }}"></iframe>
   </div>
 </section>
 

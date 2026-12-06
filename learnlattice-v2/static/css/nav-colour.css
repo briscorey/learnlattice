@@ -18,8 +18,8 @@ html.dark .nav-dd-icon{background:color-mix(in srgb,var(--dd) 22%,#1e293b)}
   background:linear-gradient(150deg,#FCE4F0,#F1E6FF 50%,#E3EEF8);border:1.5px solid rgba(123,63,191,.22);transition:transform .18s}
 .nav-dd-feature:hover{transform:translateY(-2px)}
 .nav-dd-feature img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;border:4px solid #fff;box-shadow:0 6px 16px rgba(31,42,46,.15)}
-.nav-dd-feature-k{align-self:flex-start;font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;padding:5px 9px;border-radius:999px;background:linear-gradient(90deg,#C0186A,#7B3FBF)}
-.nav-dd-feature b{font-family:'Fraunces',serif;font-size:16px;line-height:1.2}
+.nav-dd-feature-k{align-self:flex-start;font:700 11px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;padding:5px 9px;border-radius:999px;background:linear-gradient(90deg,#C0186A,#7B3FBF)}
+.nav-dd-feature b{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;font-size:16px;line-height:1.2}
 .nav-dd-feature>span:last-child{font-size:12px;line-height:1.45;color:var(--ink-muted)}
 html.dark .nav-dd-feature{background:linear-gradient(150deg,rgba(243,154,196,.14),rgba(140,189,235,.12));border-color:#334155;color:#e2e8f0}
 html.dark .nav-dd-feature img{border-color:#1e293b}

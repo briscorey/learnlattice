@@ -1,0 +1,13 @@
+{{- /* worksheets/signup-form.html: an email sign-up that posts STRAIGHT to Buttondown (data/shop.yaml `buttondown`).
+       No third-party script. Call: (dict "id" "pack-hub" "tag" "sample-pack" "button" "Email me the pack" "next" "/worksheets/thanks/")
+       The form opens Buttondown in a new tab (it shows the confirmation step there); with JavaScript on,
+       /js/worksheets/signup.js then takes this tab to `next`. tools/check_built.py checks the endpoint, tag and privacy note. */ -}}
+{{- $id := .id | default "signup" -}}
+<form class="wso-form" action="{{ site.Data.shop.buttondown }}" method="post" target="_blank" data-wso-form{{ with .next }} data-next="{{ . }}"{{ end }}>
+  <input type="hidden" name="tag" value="{{ .tag }}">
+  <input type="hidden" name="embed" value="1">
+  <label class="wso-sr" for="wso-email-{{ $id }}">Email address</label>
+  <input class="wso-input" id="wso-email-{{ $id }}" type="email" name="email" placeholder="you@school.org" autocomplete="email" required>
+  <button class="wso-btn" type="submit">{{ .button | default "Sign up" }}</button>
+</form>
+<p class="wso-privacy"><span aria-hidden="true">🔒</span> Your email goes straight to Buttondown, the service that sends LearnLattice emails. It is never sold or shared, and every email has a one-click unsubscribe.{{ if not site.Params.ads_enabled }} No ads, no trackers on this site.{{ end }}</p>

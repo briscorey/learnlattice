@@ -23,9 +23,11 @@ CI (`.github/workflows/content-checks.yml`, on every pull request and push to `m
 | `python3 tools/content_lint.py` | all `content/**/*.md`; errors fail, warnings are reported |
 | `node tests/labs.test.js` | science in the virtual-lab models |
 | `node tests/worksheets.test.js` | worksheet generators: every generated answer, the answer parser, reproducible sheets (see below) |
-| `python3 tests/check_maths.test.py`, `python3 tests/content_lint.test.py`, `python3 tests/gen_packs.test.py` | the tools' own tests |
+| `python3 tests/check_maths.test.py`, `python3 tests/content_lint.test.py`, `python3 tests/gen_packs.test.py`, `python3 tests/check_offers.test.py` | the tools' own tests |
+| `python3 tools/gen_sample_pack.py --check` | the free Algebra starter pack PDF is current with the worksheet engine (see below) |
 | `python3 tools/check_packs.py` | every page with `pack_docx` has an up-to-date Word pack that agrees with its pinned answers |
 | `hugo` then `python3 tools/check_built.py PUBLIC_DIR` | the built site: shells hidden, no widget on assessments, KaTeX wherever maths appears, no unrenderable maths, worksheet generator markup, no adverts where they must not be |
+| `python3 tools/check_perf.py PUBLIC_DIR` (and `python3 tests/check_perf.test.py`) | performance budget on the same build: see "Page speed" below |
 
 Run them locally before you push (`pip install pyyaml` once).
 
@@ -243,3 +245,68 @@ The worked examples on the skill page are pinned in `data/maths_checks/worksheet
 | `math: true` / `math: false` | Force KaTeX on or off. By default KaTeX loads on any page (any section) whose body or front matter contains `\(` or `$$`. |
 
 Rubric cards on `/assessment/criterion-*/` render from `data/rubric_cards.yaml`; edit the data, not the template.
+
+### Sample pack, sign-up forms and the shop (worksheets plan, December 2026)
+
+The free **Algebra starter pack** (`static/downloads/worksheets/algebra-starter-pack.pdf`) is printed from the real
+generator, never edited by hand: `python3 tools/gen_sample_pack.py` builds the site with Hugo, opens the expanding
+brackets page in Chrome (Playwright) with the fixed seed `EXPAND` (sheet codes `EXPAND-B12-A`, `-S12-A`, `-G12-A`),
+takes the engine's own print view for each level (sheet, answer key, worked solutions), adds a cover and prints one PDF.
+It writes the sidecar `data/worksheets_sample_pack.json` (source hash, seeds, every question and answer, pages, size,
+SHA-256 of the PDF); the pages read the page count and size from it.
+
+| Check | Fails when | Fix |
+|---|---|---|
+| `gen_sample_pack.py --check` (also run by `check_built.py`) | `engine.js`, `expanding-brackets.js` or the script changed since the PDF was built; the PDF is not the file in the sidecar; no `/LLSourceHash` in its metadata | `python3 tools/gen_sample_pack.py` (needs Hugo, Playwright for Python, Chrome, pypdf), commit the PDF and the JSON |
+| `tests/worksheets.test.js` (4b) | a sheet rebuilt from its seed differs from the sidecar, or a printed answer is wrong at random points | same |
+
+`check_built.py` rule 17 (data in `data/shop.yaml`; tests in `tests/check_offers.test.py`):
+
+- every Buttondown form in the build posts (`method="post"`) to exactly `buttondown` in `data/shop.yaml`, with no tag or a
+  tag listed there (`sample_pack.tag`, each pack's `tag`, `other_tags`); sample-pack and waitlist forms have a
+  `.wso-privacy` note under them. Forms post straight to Buttondown: no third-party `<script src>` on the hub, skill
+  pages, thanks page or `/shop/`;
+- the `/worksheets/` hub and every skill page offer the pack with a form tagged `sample-pack` **and** a plain
+  "Download without signing up" link (the site promise is free with no login: the email is optional);
+- `/worksheets/thanks/` is built, `noindex`, out of the sitemap, links the PDF, has no form and no ad;
+- `/shop/` has a waitlist form with each waitlist pack's tag and says "Coming <available>"; it shows no price
+  (`$`, `US$`, `£`, `€` amounts) and no "Buy", and a skill page's pack box has no "Buy", unless a pack has
+  `status: live` with a `price` (and `buy_url`). A waitlist pack with a price is itself an error.
+
+To open sales later: set the pack's `status: live`, `price` and `buy_url` in `data/shop.yaml`, and set the skill page's
+`paid_pack_cta` (for example "Get the pack").
+
+## Page speed (`tools/check_perf.py`, `tools/gen_critical_css.py`)
+
+Every slow-page fix from the December 2026 speed pass is pinned by `check_perf.py` (CI, after `check_built.py`):
+
+| Rule | Fails when | Fix |
+|---|---|---|
+| byte budgets | a page's HTML, linked CSS, up-front JS or inlined critical CSS is over `BUDGETS` for its type (home, maths-hub, resource, pack, blog, lab, worksheet, other) | make it smaller; raise a budget only on purpose, in the same PR, and say why |
+| third parties | `<link rel="stylesheet" href="https://...">` outside `<noscript>`, a third-party `<script src>` without `async`/`defer`, a `preconnect` to an origin the page never uses | preload + swap (as KaTeX does), defer, drop the preconnect |
+| asset versions | a local `/css/` or `/js/` file without a version that follows its content | `{{ partialCached "asset.html" "/js/x.js" "/js/x.js" }}` gives `/js/x.js?v=<sha256 prefix>`; dynamic names: `{{ $js := printf "/js/labs/%s.js" .Params.lab }}{{ partialCached "asset.html" $js $js }}` |
+| images | an `<img>` without `width` and `height` | add the intrinsic size (CSS still sets the shown size; add `height:auto` where CSS sets only the width) |
+| font preloads | a `rel=preload as=font` URL that is not exactly a `url()` in the page's CSS (downloads twice) | preload through `asset.html`: the bundle's font URLs are versioned the same way |
+| critical CSS | `assets/critical/*.css` older than the CSS it was made from, a sampled page that does not inline it, or a page that inlines it but still has a render-blocking local stylesheet | `python3 tools/gen_critical_css.py`; page CSS through `{{ partial "css.html" (dict "page" . "href" "/css/x.css") }}` |
+| `_headers` | the year-long immutable caching of `/css/*`, `/js/*`, `/fonts/*` or the HTML default with `stale-while-revalidate` is gone | restore it |
+
+Exceptions go in `tools/check_perf_allow.yaml` (page glob, asset, reason); stale entries are reported. The only ones
+are the hand-typed `?v=` in `layouts/worksheets/**` (to convert to `asset.html`).
+
+**How the CSS loads.** `layouts/partials/critical-css.html` bundles the site CSS into `/css/site.min.css?v=<hash>`
+(a stable path, so a page cached from an older deploy never asks for a deleted file). On the main page types
+(`layouts/partials/perf-type.html`: home, resource, pack, maths-hub, lab, blog) it inlines `assets/critical/<type>.css`
+and loads the bundle and the page CSS without blocking the first paint; every other page links the bundle normally.
+**After changing anything in `static/css/` that those pages use, or the markup at the top of those pages, run
+`python3 tools/gen_critical_css.py`** (Playwright + Chrome; about 3 minutes; `gen_critical_css.py pack` for one type).
+It builds with `hugo -e critical-gen`, opens sample pages at five screen sizes in light and dark, and keeps the rules
+that style anything visible before scrolling. To check it by eye, block `/css/` in the browser's network panel:
+the top of the page must look the same.
+
+**Fonts.** Fraunces is the fontsource "soft" file instanced at SOFT=0 with `fonttools varLib.instancer` (40% smaller,
+same outlines). `fonts.css` also defines metric-matched fallbacks (`Fraunces Fallback`, `Atkinson Fallback`, limited
+to the web fonts' own characters) so text does not jump when the web fonts arrive. Only Atkinson 400 and Fraunces
+are preloaded.
+
+**HTML** is minified on every build (`[minify] minifyOutput` in `hugo.toml`, whitespace runs collapsed, never removed).
+

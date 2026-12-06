@@ -1,5 +1,5 @@
 {{- /* /worksheets/ hub. Honest about size: lists live generators and planned ones from data/worksheets.yaml. */ -}}
-{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a">{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-offers.css?v=20261206a">{{ end }}
 {{ define "main" }}
 {{- $live := where site.Data.worksheets.skills "status" "live" -}}
 {{- $soon := where site.Data.worksheets.skills "status" "soon" -}}
@@ -30,10 +30,15 @@
     </div>
   </section>
 
+  {{ partial "worksheets/sample-pack.html" "hub" }}
+
   {{- with $soon }}
   <section class="ws-hub-sec" aria-labelledby="ws-soon-h">
     <h2 id="ws-soon-h" class="ws-h2">Coming next</h2>
     <ul class="ws-soon ws-soon--hub">{{ range . }}<li>{{ .title }} <small>{{ .grades }}</small> <span>coming soon</span></li>{{ end }}</ul>
+    {{- with index site.Data.shop.packs 0 }}
+    <p class="ws-hub-pack">Also coming in {{ .available }}: a ready-made <a href="/shop/">{{ .title }}</a>, with worksheets, slides and an MYP-style assessment. <a href="/shop/">Join the waitlist</a> to hear first.</p>
+    {{- end }}
   </section>
   {{- end }}
 
@@ -49,4 +54,5 @@
 </div>
 {{ partial "newsletter.html" . }}
 </div>
+<script src="/js/worksheets/signup.js?v=20261206a" defer></script>
 {{ end }}

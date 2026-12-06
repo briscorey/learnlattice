@@ -83,5 +83,5 @@
 {{ partial "newsletter.html" . }}
 {{ end }}
 
-{{ define "head" }}<link rel="stylesheet" href="/css/rubric-pack.css?v=20261205a">{{ end }}
-{{ define "scripts" }}<script src="/js/rubric-pack.js?v=20261205a" defer></script>{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/rubric-pack.css" "/css/rubric-pack.css" }}">{{ end }}
+{{ define "scripts" }}<script src="{{ partialCached "asset.html" "/js/rubric-pack.js" "/js/rubric-pack.js" }}" defer></script>{{ end }}

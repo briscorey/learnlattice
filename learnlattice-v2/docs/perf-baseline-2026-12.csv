@@ -1,0 +1,65 @@
+# Throttled mobile (Slow 4G: 562.5 ms RTT, 1.44 Mbit/s down; 4x CPU; 412x823), cold cache, median of 3; local server with Brotli q4; cdnjs (KaTeX) stubbed. Measured by Playwright/Chrome, December 2026.
+page,path,metric,before,after
+home,/,bytes,353311,336224
+home,/,requests,16,16
+home,/,html,48711,76423
+home,/,fcp,2136,896
+home,/,lcp,2136,896
+home,/,cls,0.022,0.022
+home,/,tbt,3,0
+home,/,load,3837.7,2676.6
+home,/,render_blocking,1,0
+maths hub,/subjects/mathematics/,bytes,372881,343393
+maths hub,/subjects/mathematics/,requests,14,15
+maths hub,/subjects/mathematics/,html,170266,201511
+maths hub,/subjects/mathematics/,fcp,2256,1080
+maths hub,/subjects/mathematics/,lcp,2256,1080
+maths hub,/subjects/mathematics/,cls,0,0.002
+maths hub,/subjects/mathematics/,tbt,0,0
+maths hub,/subjects/mathematics/,load,3946.5,3116.9
+maths hub,/subjects/mathematics/,render_blocking,2,0
+resource,/resources/acids-bases-and-neutralisation-investigation/,bytes,418309,365237
+resource,/resources/acids-bases-and-neutralisation-investigation/,requests,17,17
+resource,/resources/acids-bases-and-neutralisation-investigation/,html,229715,141350
+resource,/resources/acids-bases-and-neutralisation-investigation/,fcp,2228,1012
+resource,/resources/acids-bases-and-neutralisation-investigation/,lcp,2228,1012
+resource,/resources/acids-bases-and-neutralisation-investigation/,cls,0,0
+resource,/resources/acids-bases-and-neutralisation-investigation/,tbt,0,0
+resource,/resources/acids-bases-and-neutralisation-investigation/,load,4284.1,3169
+resource,/resources/acids-bases-and-neutralisation-investigation/,render_blocking,1,0
+pilot pack,/resources/how-many-fish-in-the-lake/,bytes,430034,333361
+pilot pack,/resources/how-many-fish-in-the-lake/,requests,22,21
+pilot pack,/resources/how-many-fish-in-the-lake/,html,295653,170767
+pilot pack,/resources/how-many-fish-in-the-lake/,fcp,2156,1020
+pilot pack,/resources/how-many-fish-in-the-lake/,lcp,2184,1020
+pilot pack,/resources/how-many-fish-in-the-lake/,cls,0,0
+pilot pack,/resources/how-many-fish-in-the-lake/,tbt,0,0
+pilot pack,/resources/how-many-fish-in-the-lake/,load,4369.7,3182.3
+pilot pack,/resources/how-many-fish-in-the-lake/,render_blocking,2,0
+lab,/labs/chromatography/,bytes,240420,223635
+lab,/labs/chromatography/,requests,16,16
+lab,/labs/chromatography/,html,42475,71128
+lab,/labs/chromatography/,fcp,2192,852
+lab,/labs/chromatography/,lcp,2192,852
+lab,/labs/chromatography/,cls,0.043,0.043
+lab,/labs/chromatography/,tbt,99,44
+lab,/labs/chromatography/,load,4153.6,3463.1
+lab,/labs/chromatography/,render_blocking,3,0
+blog post,/blog/five-criterion-b-mistakes/,bytes,369898,320547
+blog post,/blog/five-criterion-b-mistakes/,requests,17,16
+blog post,/blog/five-criterion-b-mistakes/,html,53455,81479
+blog post,/blog/five-criterion-b-mistakes/,fcp,2224,896
+blog post,/blog/five-criterion-b-mistakes/,lcp,2224,896
+blog post,/blog/five-criterion-b-mistakes/,cls,0.001,0.0
+blog post,/blog/five-criterion-b-mistakes/,tbt,0,0
+blog post,/blog/five-criterion-b-mistakes/,load,3786.4,2819.4
+blog post,/blog/five-criterion-b-mistakes/,render_blocking,2,0
+worksheet skill,/worksheets/algebra/expanding-brackets/,bytes,300671,242908
+worksheet skill,/worksheets/algebra/expanding-brackets/,requests,17,17
+worksheet skill,/worksheets/algebra/expanding-brackets/,html,51587,42808
+worksheet skill,/worksheets/algebra/expanding-brackets/,fcp,2316,2096
+worksheet skill,/worksheets/algebra/expanding-brackets/,lcp,2316,2128
+worksheet skill,/worksheets/algebra/expanding-brackets/,cls,0.073,0.073
+worksheet skill,/worksheets/algebra/expanding-brackets/,tbt,0,0
+worksheet skill,/worksheets/algebra/expanding-brackets/,load,3805.2,3408.6
+worksheet skill,/worksheets/algebra/expanding-brackets/,render_blocking,4,4

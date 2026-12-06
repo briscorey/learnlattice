@@ -54,7 +54,7 @@ This is where most teacher confusion, and most student frustration, lives. The d
 
 **Proof** means demonstrating algebraically or logically that the rule holds universally: "T(n+1) - T(n) = [3(n+1)+1] - [3n+1] = 3 for all n, confirming the common difference is always 3."
 
-Most students can learn to verify. Justification requires explicit teaching. Proof is where the highest-achieving students distinguish themselves, but only if the investigation is designed to make proof accessible.
+Most students can learn to verify. Justification requires explicit teaching. Proof is where the highest-achieving students distinguish themselves, but only if the investigation is designed to make proof accessible. A proof like the one above also needs fluent algebra: a student who still writes 3(n + 1) as 3n + 1 cannot finish it. If that is where your class stumbles, ten minutes with the free [expanding brackets worksheet generator](/worksheets/algebra/expanding-brackets/), which shows a worked solution for every question, clears the way before the investigation.
 
 ### Try it: the pattern from this section
 

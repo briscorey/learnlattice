@@ -1,7 +1,7 @@
 {{- /* A worksheet generator skill page (/worksheets/<branch>/<skill>/), in the order of the plan's "Anatomy of a
        worksheet page": title, promise, generator, ad slot 1, worked examples, curriculum tags, ad slot 2, related
        skills and the paid pack box, newsletter. Data: front matter + data/worksheets.yaml. */ -}}
-{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a">{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-offers.css?v=20261206a">{{ end }}
 {{ define "main" }}
 {{- $s := index (where site.Data.worksheets.skills "id" .Params.skill) 0 -}}
 <div class="mh ws b-algebra">
@@ -30,6 +30,8 @@
     <dl class="ws-curr-list">{{ range .Params.curriculum }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}</dl>
   </section>
 
+  {{ partial "worksheets/sample-pack.html" "skill" }}
+
   {{ partial "worksheets/ad-slot.html" "before-related" }}
 
   <section class="ws-related" aria-labelledby="ws-rel-h">
@@ -45,11 +47,11 @@
     <ul class="ws-soon">{{ range first 4 . }}<li>{{ .title }} <span>coming soon</span></li>{{ end }}</ul>
     {{- end }}
     {{- with .Params.paid_pack_url }}
-    <aside class="ws-pack" aria-label="Matching paid pack">
-      <span class="mh-soon-badge">Ready-made pack</span>
+    <aside class="ws-pack" aria-label="Matching unit pack">
+      <span class="mh-soon-badge">Ready-made pack</span>{{ with $.Params.paid_pack_when }}<span class="wso-badge wso-badge-soon">Coming {{ . }}</span>{{ end }}
       <h3>{{ $.Params.paid_pack_title | default "The full unit pack" }}</h3>
       <p>{{ $.Params.paid_pack_blurb | default "Worksheets, answer keys, slides and an MYP-style assessment for the whole unit." }}</p>
-      <a class="ws-btn ws-btn-go" href="{{ . }}">See the pack</a>
+      <a class="ws-btn ws-btn-go" href="{{ . }}">{{ $.Params.paid_pack_cta | default "Join the waitlist" }}</a>
     </aside>
     {{- end }}
   </section>
@@ -59,4 +61,5 @@
 </div>
 <script src="/js/worksheets/engine.js?v=20261206a" defer></script>
 <script src="/js/worksheets/{{ .Params.skill }}.js?v=20261206a" defer></script>
+<script src="/js/worksheets/signup.js?v=20261206a" defer></script>
 {{ end }}

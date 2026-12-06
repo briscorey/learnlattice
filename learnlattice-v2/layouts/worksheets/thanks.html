@@ -1,0 +1,31 @@
+{{- /* /worksheets/thanks/: where the starter pack sign-up form takes this tab (static/js/worksheets/signup.js), while
+       Buttondown's confirmation opens in a new tab. noindex (front matter); no ads, no forms, no third-party scripts. */ -}}
+{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-offers.css?v=20261206a">{{ end }}
+{{ define "main" }}
+{{- $sp := site.Data.shop.sample_pack -}}
+{{- $meta := site.Data.worksheets_sample_pack -}}
+<div class="mh ws b-algebra">
+<div class="ws-wrap">
+  <div class="wso-thanks">
+    <section class="wso-hero" aria-labelledby="wso-th-h">
+      <ol class="wso-steps" aria-label="Sign-up progress">
+        <li class="done">1 · Signed up</li>
+        <li class="now">2 · Confirm your email</li>
+        <li class="done">3 · Pack ready</li>
+      </ol>
+      <p class="wso-emoji" aria-hidden="true">🎉</p>
+      <h1 id="wso-th-h">Thank you! Your starter pack is ready</h1>
+      <p class="wso-lead">Download it now, no waiting. Buttondown has opened a new tab: if it asks you to <b>confirm your email</b>, click the link in the email it sends, and you will hear when each new generator goes live. Nothing arrived? Check your spam or promotions folder.</p>
+      <a class="wso-big-dl" href="{{ $sp.file }}" download><span aria-hidden="true">⬇</span> Download the {{ $sp.title }}</a>
+      <p class="wso-meta">PDF, {{ $meta.pages }} pages, {{ printf "%.0f" (div $meta.bytes 1024.0) }} KB · {{ mul $meta.pack.n (len $meta.sheets) }} questions at Bronze, Silver and Gold, answer keys and worked solutions</p>
+    </section>
+    <div class="wso-next">
+      <a href="/worksheets/algebra/expanding-brackets/"><b>Make a fresh sheet</b><small>New expanding brackets questions every click, up to four versions, and an online mode for students.</small></a>
+      <a href="/worksheets/"><b>All worksheet generators</b><small>See what is ready and what is coming next.</small></a>
+      <a href="/shop/"><b>Unit pack waitlist</b><small>{{ with index site.Data.shop.packs 0 }}{{ .title }}, coming {{ .available }}.{{ end }}</small></a>
+    </div>
+    <p class="wso-note">Changed your mind about emails? Every email has a one-click unsubscribe, and the pack stays free whatever you choose.</p>
+  </div>
+</div>
+</div>
+{{ end }}

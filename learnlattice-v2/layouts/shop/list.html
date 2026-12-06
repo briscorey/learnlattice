@@ -1,0 +1,61 @@
+{{- /* /shop/: paid unit packs (data/shop.yaml). Honest: a pack with status waitlist shows "coming <when>" and a waitlist
+       form (Buttondown tag), never a price or a buy button. A price and a buy link appear only for status: live with a
+       price set. tools/check_built.py enforces this. No ads, no third-party scripts. */ -}}
+{{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/maths-hub.css" "/css/maths-hub.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-generator.css" "/css/worksheet-generator.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-offers.css" "/css/worksheet-offers.css" }}">{{ end }}
+{{ define "main" }}
+{{- $packs := site.Data.shop.packs -}}
+{{- $live := where $packs "status" "live" -}}
+<div class="mh ws wso-shop b-algebra">
+<div class="ws-wrap">
+  <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="/worksheets/">Worksheet generators</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">Unit packs</span></div>
+  <header class="ws-hero">
+    <div class="mh-symbols" aria-hidden="true"><i>𝑥</i><i>( )</i><i>×</i><i>−</i><i>²</i><i>=</i></div>
+    <p class="mh-kicker">Ready-made unit packs · {{ if $live }}now available{{ else }}coming soon{{ end }}</p>
+    <h1>Unit packs for MYP maths</h1>
+    <p class="ws-promise">Everything for a whole unit in one download: worksheets with answer keys, lesson slides and an MYP-style assessment, written by a working MYP maths teacher, each one tried in a real classroom before it goes on sale.</p>
+    {{- if not $live }}
+    <p class="wso-honest"><span aria-hidden="true">🌱</span><span><b>Nothing is on sale yet.</b> The first pack is being written now. Join the waitlist and you will get one email when it is ready. The worksheet generators and the starter pack stay free, with no login.</span></p>
+    {{- end }}
+  </header>
+
+  {{- range $packs }}
+  {{- $isLive := and (eq .status "live") .price .buy_url }}
+  <article class="wso-product" id="pack-{{ .id }}" aria-labelledby="pack-h-{{ .id }}">
+    <div class="wso-product-main">
+      <div class="wso-badges">{{ if $isLive }}<span class="wso-badge wso-badge-g">Available now</span>{{ else }}<span class="wso-badge wso-badge-soon">Coming {{ .available }}</span>{{ end }}<span class="wso-badge wso-badge-g">{{ .grades }}</span></div>
+      <h2 id="pack-h-{{ .id }}" class="ws-h2">{{ .title }}</h2>
+      <p class="wso-lead">{{ .blurb }}</p>
+      <h3 class="mh-sub">{{ if $isLive }}What is inside{{ else }}Planned contents{{ end }}</h3>
+      <ul class="wso-incl">
+        {{- range $i, $c := .contents }}
+        <li><i aria-hidden="true">{{ index (slice "📝" "🖥️" "🎯" "📦") (mod $i 4) }}</i><b>{{ $c.title }}</b><small>{{ $c.note }}</small></li>
+        {{- end }}
+      </ul>
+    </div>
+    <div class="wso-product-side">
+      {{- if $isLive }}
+      <h3>Get the pack</h3>
+      <p class="wso-price">{{ .price }}</p>
+      <a class="wso-big-dl" href="{{ .buy_url }}" rel="noopener">Buy the pack</a>
+      {{- else }}
+      <div class="wso-when"><b>{{ .available | humanize }}</b><small>planned release.<br>Price not set yet.</small></div>
+      <h3>Join the waitlist</h3>
+      <p>One email when the pack is ready, and nothing else unless you ask for it.</p>
+      {{ partial "worksheets/signup-form.html" (dict "id" .id "tag" .tag "button" "Join the waitlist") }}
+      {{- end }}
+    </div>
+  </article>
+  {{- end }}
+
+  <section class="wso-shop-more" aria-labelledby="wso-free-h">
+    <h2 id="wso-free-h" class="ws-h2">Free while you wait</h2>
+    <div class="ws-rel-grid">
+      <a class="ws-rel" href="/worksheets/algebra/expanding-brackets/"><b>Expanding brackets generator</b><small>New questions every click, answer key and worked solutions</small></a>
+      <a class="ws-rel" href="{{ site.Data.shop.sample_pack.file }}" download><b>{{ site.Data.shop.sample_pack.title }} (PDF)</b><small>{{ with site.Data.worksheets_sample_pack }}{{ mul .pack.n (len .sheets) }}{{ end }} questions at Bronze, Silver and Gold, no sign-up needed</small></a>
+      <a class="ws-rel" href="/worksheets/"><b>All worksheet generators</b><small>Free, printable, no login</small></a>
+    </div>
+  </section>
+</div>
+</div>
+<script src="{{ partialCached "asset.html" "/js/worksheets/signup.js" "/js/worksheets/signup.js" }}" defer></script>
+{{ end }}

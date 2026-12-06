@@ -37,12 +37,12 @@
     {{ $slug := .File.ContentBaseName }}
     {{ $gameTitle := .Title }}
     {{ $png := strings.TrimSuffix "-game" $slug }}
-    {{ $screenshotSlug := cond (fileExists (printf "static/img/games/%s.png" $png)) $png "" }}
+    {{ $screenshotSlug := cond (fileExists (printf "static/img/games/%s.webp" $png)) $png "" }}
     {{ $color := index $subjectColors $subject | default "#1F6FB2" }}
     <a class="gcard" href="{{ .RelPermalink }}" style="--gc: {{ $color }}; --tilt: {{ index (slice "-1.4deg" "0.9deg" "-0.5deg" "1.6deg" "-1deg" "0.4deg") (mod (len $gameTitle) 6) }}">
       <div class="gcard-screen">
         {{ with $screenshotSlug }}
-        <img class="gcard-screenshot" src="/img/games/{{ . }}.png" alt="Screenshot of the {{ $gameTitle }} game" loading="lazy">
+        {{ $shot := imageConfig (printf "static/img/games/%s.webp" .) }}<img class="gcard-screenshot" src="/img/games/{{ . }}.webp" alt="Screenshot of the {{ $gameTitle }} game" width="{{ $shot.Width }}" height="{{ $shot.Height }}" loading="lazy" decoding="async">
         {{ end }}
         <div class="gcard-play-overlay">
           <div class="gcard-play-btn">

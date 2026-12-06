@@ -1,0 +1,9 @@
+{{- /* Versioned URL for a file in static/: "/js/site.js" -> "/js/site.js?v=<first 10 hex of its SHA-256>".
+       The version comes from the file's content, so it changes exactly when the file changes and can never
+       go stale (static/_headers caches /css/* /js/* /fonts/* for a year, immutable).
+       Use:  <script src="{{ partialCached "asset.html" "/js/site.js" "/js/site.js" }}" defer></script>
+       tools/check_perf.py fails the build if a local CSS/JS file is referenced without this version. */ -}}
+{{- $path := . -}}
+{{- $file := printf "static%s" $path -}}
+{{- if not (fileExists $file) -}}{{- errorf "asset.html: %s does not exist" $file -}}{{- end -}}
+{{- return printf "%s?v=%s" $path (substr (os.ReadFile $file | sha256) 0 10) -}}
