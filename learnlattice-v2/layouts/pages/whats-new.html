@@ -1,6 +1,6 @@
 {{ define "main" }}
 
-{{ $allResources := where .Site.RegularPages "Section" "resources" }}
+{{ $allResources := partialCached "resources-live.html" site "live" }}
 {{ $recent := first 30 ($allResources.ByDate.Reverse) }}
 
 {{/* Group by month */}}

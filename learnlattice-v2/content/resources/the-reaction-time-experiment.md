@@ -1,5 +1,5 @@
 ---
-title: "How Fast Are You, Really?"
+title: "The Reaction Time Experiment (Grades 7–8)"
 date: 2026-01-19
 description: "Your partner drops a ruler. You catch it. The distance it falls tells you your reaction time, in milliseconds. But is your dominant hand actually faster? Only data can answer that."
 subjects:
@@ -11,18 +11,21 @@ year_levels:
   - "MYP Year 2"
   - "MYP Year 3"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Mathematics"
+  - "Statistics & Probability"
+reasoning_branch: "Reasoning with data"
 key-concepts:
   - "Relationships"
 global-contexts:
   - "Identities and Relationships"
 statement_of_inquiry: "Comparing two data sets requires more than looking at averages, the spread and overlap of the data determine whether a difference is meaningful."
 difficulty: "meeting"
+duration: "1 lesson"
 hook: "Your partner drops a ruler. You catch it. The distance it falls tells you your reaction time, in milliseconds. But is your dominant hand actually faster? Only data can answer that."
 warmup: "Clap your hands. How fast was that? Now clap the instant your partner says 'go.' Is there a delay? Why?"
-seo_title: "How Fast Are You, Really? | MYP Maths | Grade 7-8"
+seo_title: "The Reaction Time Experiment (Grades 7–8) | LearnLattice"
 seo_description: "Your partner drops a ruler. You catch it. The distance it falls tells you your reaction time, in milliseconds. But is your dominant hand actually faster?"
 teacher_moves:
   - title: "Hook first, instructions second"
@@ -104,7 +107,7 @@ journal_prompts:
 - "If you had more time, what would you investigate next?"
 parent_summary: 'Your child is working on "How Fast Are You, Really?", a mathematics investigation designed for Grade 7 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
 ---
-## The Hook
+## The Hook: How Fast Are You, Really?
 
 Your brain takes time to process information. The delay between seeing something and responding is called your **reaction time**.
 

@@ -109,8 +109,8 @@
   f: "Which operations keep an equation balanced?"
   c: "Why must we do the same thing to both sides of an equation?"
   d: "Is there ever only one right way to solve an equation?"
-  link: /resources/equation-quest-game/
-  link_label: Equation Quest game
+  link: /worked-examples/solving-linear-equation.html
+  link_label: Solving a linear equation (worked example)
 
 - id: m9
   subject: Mathematics
@@ -151,8 +151,8 @@
   f: "How do we calculate a percentage increase?"
   c: "Why can a percentage change be misleading without the original value?"
   d: "Should advertisers be allowed to use percentages without the numbers behind them?"
-  link: /resources/analysing-advertising-claims/
-  link_label: Analysing Advertising Claims
+  link: /resources/the-misleading-graph-statistics-investigation/
+  link_label: The Misleading Graph
 
 - id: m12
   subject: Mathematics
@@ -179,8 +179,8 @@
   f: "What do the gradient and the y-intercept represent?"
   c: "How do tables, graphs and equations show the same relationship?"
   d: "How far into the future should we trust a linear model?"
-  link: /resources/graph-detective-game/
-  link_label: Graph Detective game
+  link: /resources/the-mobile-phone-plan-problem/
+  link_label: The Mobile Phone Plan Problem
 
 - id: m14
   subject: Mathematics
@@ -261,8 +261,8 @@
   f: "What makes a sample random?"
   c: "How does sample size affect how far we can generalise?"
   d: "Can a survey ever speak for everyone?"
-  link: /resources/grade-9-statistical-sampling-investigation/
-  link_label: Statistical Sampling investigation
+  link: /resources/how-many-fish-in-the-lake/
+  link_label: Capture-Recapture investigation (Grade 9 extension)
 
 - id: m20
   subject: Mathematics

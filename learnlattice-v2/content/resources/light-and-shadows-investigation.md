@@ -1,5 +1,5 @@
 ---
-title: "Shadow Detectives"
+title: "Shadow Detectives: MYP Criterion B (Grades 6–7)"
 date: 2026-01-19
 description: "Your shadow is longer in the morning and shorter at noon. Why? This investigation uses shadow measurements to discover the relationship between the angle of a light source and the length of a shadow, connecting geometry to the motion of the Earth."
 hook: "Your shadow is longer in the morning and shorter at noon"
@@ -15,7 +15,7 @@ year_levels:
   - "MYP Year 1"
   - "MYP Year 2"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Light"
   - "Shadows"
@@ -23,6 +23,8 @@ tags:
   - "Measurement"
   - "Criterion B"
   - "Criterion C"
+  - "Geometry & Trigonometry"
+reasoning_branch: "Spatial reasoning"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -33,7 +35,7 @@ download_url: ""
 download_label: "Investigation Pack PDF"
 difficulty: "approaching"
 duration: "1–2 lessons"
-seo_title: "Shadow Detectives | MYP Physics Crit B & Crit C | Grade 6-7"
+seo_title: "Shadow Detectives: MYP Criterion B (Grades 6–7) | LearnLattice"
 seo_description: "Your shadow is longer in the morning and shorter at noon. Why? This investigation uses shadow measurements to discover the relationship between the…"
 teacher_moves:
   - title: "Let them measure before you explain"
@@ -161,3 +163,9 @@ Plot shadow length against time. Plot shadow length against Sun angle. The relat
 ## Teaching Notes
 
 This investigation bridges Physics, Mathematics, and Earth Science. The outdoor data collection takes 5 minutes per measurement: set alarms and send two students out each time. The rest of the class can work on other tasks between measurements. By the end of the day, you have a complete dataset from the real world.
+
+---
+
+## Going Further: The Shadow Stick (Grades 8–9)
+
+Part C2 is the bridge to the Grade 8–9 extension, [The Shadow Stick](/resources/the-shadow-stick/). There students use similar triangles to measure a tree or building from its shadow, then repeat Eratosthenes' calculation of the Earth's circumference, ideally with a partner school in another city. Use it as a follow-up with older classes, or as the exceeding task for confident Grade 7 students.

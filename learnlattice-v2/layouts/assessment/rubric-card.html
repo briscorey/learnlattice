@@ -68,7 +68,7 @@
     <div class="resources-grid">
       {{ $tag := printf "Criterion %s" $criterion }}
       {{/* Maths cards: only maths exemplars (never a science exemplar on a maths card) */}}
-      {{ $annotated := where (where (where .Site.RegularPages "Section" "resources") "Params.tags" "intersect" (slice "Annotated Student Work")) "Params.subjects" "intersect" (slice "Mathematics") }}
+      {{ $annotated := where (where (partialCached "resources-live.html" site "live") "Params.tags" "intersect" (slice "Annotated Student Work")) "Params.subjects" "intersect" (slice "Mathematics") }}
       {{ $critExemplars := where $annotated "Params.tags" "intersect" (slice $tag) }}
       {{ range first 6 $critExemplars }}
         {{ partial "resource-card.html" . }}

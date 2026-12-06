@@ -14,13 +14,17 @@ resource_types:
 tags:
   - "Physics"
 key-concepts:
+  - "Relationships"
+related_concepts:
   - "Form"
+  - "Function"
 global-contexts:
   - "Scientific and Technical Innovation"
-statement_of_inquiry: "The strength of a structure depends not just on the material, but on its form — and engineers use this principle to build bridges from surprisingly weak materials."
+statement_of_inquiry: "The strength of a structure depends not just on the material but on its form, and engineers use this relationship to build bridges from surprisingly weak materials."
 difficulty: "approaching"
+duration: "1 lesson"
 hook: "A flat sheet of paper cannot support a pencil. But fold it the right way and it holds a textbook. The material did not change. The shape did. How much weight can your paper bridge hold?"
-warmup: "Hold a sheet of paper flat between two books (30cm gap). Place a pencil on it. It collapses. Now fold the paper. Can you make it support the pencil? What about 10 pencils?"
+warmup: "Lay a sheet of paper flat across two books (20 cm gap). Place a pencil on it. It collapses. Now fold the paper. Can you make it support the pencil? What about 10 pencils?"
 seo_title: "The Paper Bridge Challenge | MYP Physics | Grade 6-7"
 seo_description: "A flat sheet of paper cannot support a pencil. But fold it the right way and it holds a textbook. The material did not change. The shape did."
 teacher_moves:
@@ -30,14 +34,17 @@ teacher_moves:
     description: "Use random grouping (cards, sticks, app). Students who always work with friends miss the productive discomfort of explaining their thinking to someone new."
   - title: "Claim-evidence-reasoning"
     description: "Push students beyond description. Ask: What is your claim? What evidence supports it? Why does that evidence support your claim? This structure separates 3-4 work from 5-6 work."
-timeline: '0-5 min: Present the phenomenon or question. Students predict. | 5-10 min: Warmup discussion in pairs. | 10-35 min: Main investigation — students collect data or work through the task. | 35-45 min: Class discussion — share findings, address misconceptions. | 45-50 min: Exit ticket.'
+timeline: "0-5 min: Flat sheet vs folded sheet. | 5-15 min: Round 1, individual bridges. | 15-30 min: Round 2, team bridges. | 30-40 min: Weigh-in. | 40-50 min: Why shape matters, exit ticket."
 misconceptions:
-- myth: "Speed and velocity are the same thing"
-  why: "In everyday language they are used interchangeably"
-  truth: "Speed is a scalar (magnitude only). Velocity is a vector (magnitude and direction)."
-- myth: "Faster always means further"
-  why: "Speed and distance feel proportional"
-  truth: "Distance depends on both speed AND time. A slow object moving for a long time can travel further than a fast object moving briefly."
+- myth: "A stronger bridge needs more material"
+  why: "In everyday life, thicker usually means stronger"
+  truth: "Every bridge uses exactly one sheet. Folding the same paper into a deeper shape makes it far stiffer: form, not amount, makes the difference."
+- myth: "Paper is weak, so paper bridges can only hold a few coins"
+  why: "A flat sheet sags under its own weight"
+  truth: "Folded or rolled paper can hold hundreds of times its own 5 g mass, because the shape puts the material where it resists bending."
+- myth: "The bridge breaks in the middle because that is where it is thinnest"
+  why: "The middle is where it visibly sags"
+  truth: "The middle is where the bending effect of the load is greatest. The top of a beam is squashed (compression) and the bottom is stretched (tension); a good design resists both."
 self_check:
 - level: Getting started
   items:
@@ -70,35 +77,35 @@ sentence_starters:
   - "The limitation of this finding is..."
 listen_for:
 - level: "3-4"
-  phrase: "Describes observations without connecting them to an explanation"
+  phrase: "The folded bridge held more coins than the flat one"
 - level: "5-6"
-  phrase: "Explains the pattern or relationship using evidence from the investigation"
+  phrase: "The zigzag folds gave the paper depth, so the top could resist being squashed and the bottom could resist being stretched"
 - level: "7-8"
-  phrase: "Evaluates the method, identifies limitations, and connects findings to broader scientific principles"
+  phrase: "Our tube held 60 coins but buckled where the coins were stacked, so spreading the load and repeating each test would make the comparison fairer"
 exit_ticket:
-- "What is the most important thing you learned today?"
-- "What evidence supports your main conclusion?"
+- "Sketch the cross-section of your strongest bridge and explain why that shape resisted bending."
+- "Your bridge and the flat sheet used the same paper. What was different, and what does that tell you about form and strength?"
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 quick_check:
 - type: recall
-  q: "What was the main question this investigation explored?"
-  a: "Students should identify the central inquiry question"
+  q: "What happens to the top and the bottom of a beam when a load presses down on its middle?"
+  a: "The top is squashed (compression) and the bottom is stretched (tension)."
 - type: apply
-  q: "What evidence from your investigation supports your conclusion?"
-  a: "Students should cite specific data or observations"
+  q: "A sheet of A4 paper (80 gsm) measures 21.0 cm by 29.7 cm. What is its mass?"
+  a: "0.210 m × 0.297 m = 0.0624 m², and 0.0624 × 80 g ≈ 5.0 g."
 - type: extend
-  q: "How would your results change if you modified one variable?"
-  a: "Students should predict and justify based on their understanding"
+  q: "For a solid rectangular beam, bending strength is proportional to depth squared. How much stronger is a beam twice as deep?"
+  a: "2² = 4 times stronger (for the same width and material)."
 differentiated:
-  approaching: "Follow the guided procedure step by step. Focus on making careful observations and recording data accurately."
-  meeting: "Complete the investigation independently. Explain the patterns you find using evidence and scientific reasoning."
-  exceeding: "Design an extension experiment to test a related question. Evaluate your method and identify limitations."
+  approaching: "Build a folded bridge from a choice of three example shapes and test how many coins it holds."
+  meeting: "Design your own bridge, test it fairly and explain its strength using compression, tension and depth."
+  exceeding: "Test the same shape at two different depths and compare your results with the rule that strength depends on depth squared."
 journal_prompts:
 - "What was the most surprising thing you discovered today?"
 - "What strategy did you use, and would you change it next time?"
 - "How does this investigation connect to something you already knew?"
 - "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "The Paper Bridge Challenge" — a physics investigation designed for Grade 6 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+parent_summary: 'Your child folded single sheets of paper into bridges and tested how much load each shape could hold. Ask them: why does the same sheet of paper hold so much more when it is folded?'
 ---
 ## The Hook
 
@@ -130,22 +137,22 @@ Test every bridge. Record the results on the board. Crown the winner.
 
 ## The Science: Why Shape Matters
 
-A flat sheet bends because all the material is at the same height — there is nothing resisting the downward force.
+A flat sheet bends easily because it is extremely thin: it has almost no depth, so there is very little material above and below the middle to resist bending.
 
 A **corrugated** sheet (zigzag folds) is strong because the peaks and valleys create depth. The top of each fold resists compression while the bottom resists tension.
 
-A **tube** is even stronger. Roll the paper into a cylinder and it can support remarkable loads — because force is distributed around the entire circumference.
+A **tube** is even stronger. Roll the paper into a cylinder and it can support remarkable loads, because force is distributed around the entire circumference.
 
 This is why bridges use **I-beams** (shaped like the letter I) rather than flat bars. The top and bottom flanges resist bending while the thin web between them saves material.
 
 $$\text{Strength} \propto \text{depth}^2$$
 
-Doubling the depth of a beam makes it **four times** stronger.
+For a solid rectangular beam of fixed width, doubling the depth makes it **four times** stronger (and eight times stiffer, because stiffness grows with depth cubed).
 
 ---
 
 ## Teaching Notes
 
-This is a Liljedahl vertical-surface investigation — groups should be random, working standing up, testing and iterating physically. The competition element drives genuine engineering thinking: students who fail learn from the winning designs.
+This is a Liljedahl-style investigation: groups should be random, working standing up, testing and iterating physically. The competition element drives genuine engineering thinking: students who fail learn from the winning designs.
 
-No equipment needed beyond paper, coins, and two books. It works in any classroom in any school. The mathematical relationship (strength ∝ depth²) is an extension for high-achieving students — the core lesson is that form affects function.
+No equipment needed beyond paper, coins, and two books. It works in any classroom in any school. The mathematical relationship (strength ∝ depth²) is an extension for high-achieving students; the core lesson is that form affects function. For a fair weigh-in, agree in advance where the load goes (the centre of the span) and add coins one at a time.

@@ -1,5 +1,5 @@
 ---
-title: "The Rope Around the Earth"
+title: "The Rope Around the Earth: MYP Criterion B (Grades 8–9)"
 date: 2026-03-02
 description: "A rope fits snugly around the Earth's equator. You add just 1 metre of extra rope and redistribute it evenly. How high does the rope now float? The answer will shock your students — and teach them about the power of algebra over intuition."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 3"
   - "MYP Year 4"
 resource_types:
-  - "Investigation Pack"
+  - "Thinking Task"
 tags:
   - "Criterion B"
   - "Criterion D"
@@ -20,16 +20,18 @@ tags:
   - "Circumference"
   - "Algebra"
   - "Thinking Task"
+  - "Geometry & Trigonometry"
 key-concepts:
   - "Relationships"
 global-contexts:
   - "Orientation in Space and Time"
 statement_of_inquiry: "The relationship between circumference and radius reveals counter-intuitive truths that challenge our everyday assumptions about scale."
+reasoning_branch: "Spatial reasoning"
 difficulty: "meeting"
 duration: "1 lesson"
 hook: "A rope fits perfectly around the Earth's equator (~40,000 km). You add just 1 metre of extra rope and lift it evenly all around. How high off the ground is the rope?"
 warmup: "A rope fits around a basketball. Add 1 metre. How high does the rope now float above the basketball?"
-seo_title: "The Rope Around the Earth | BTC Thinking Task | MYP Maths"
+seo_title: "The Rope Around the Earth: MYP Criterion B (Grades 8–9) | LearnLattice"
 seo_description: "A rope fits snugly around the Earth's equator. You add just 1 metre of extra rope and redistribute it evenly. How high does the rope now float?"
 teacher_moves:
   - title: "Start with the table, not the formula"

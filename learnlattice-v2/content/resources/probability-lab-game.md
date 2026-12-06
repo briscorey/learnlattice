@@ -1,5 +1,5 @@
 ---
-title: "Probability Lab"
+title: "Probability Lab: Probability Game (Grades 6–8)"
 layout: "game"
 date: 2026-01-22
 description: "From probability language to running experiments to critical reasoning about chance. Roll dice, flip coins, and discover why feelings don't change the maths."
@@ -15,15 +15,18 @@ year_levels:
   - "Grade 7"
   - "Grade 8"
 difficulty: "approaching"
+duration: "15 minutes"
 resource_types:
-  - "Interactive Game"
+  - "Game"
 tags:
   - "Probability"
   - "Statistics"
   - "Chance"
   - "Data"
+  - "Statistics & Probability"
+reasoning_branch: "Reasoning with data"
 game_url: "/games/probability-lab.html?embed=1"
-seo_title: "Probability Lab | Free MYP Maths Game | Grade 6-8"
+seo_title: "Probability Lab: Probability Game (Grades 6–8) | LearnLattice"
 seo_description: "From probability language to running experiments to critical reasoning about chance. Roll dice, flip coins, and discover why feelings don't change the maths."
 ---
 A 4-stage probability game from language to critical reasoning:

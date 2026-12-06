@@ -1,7 +1,7 @@
 {{ define "main" }}
 
 {{ $gradeTitle := .Title }}
-{{ $allResources := where (where .Site.RegularPages "Section" "resources") "Params.year_levels" "intersect" (slice $gradeTitle) }}
+{{ $allResources := where (partialCached "resources-live.html" site "live") "Params.year_levels" "intersect" (slice $gradeTitle) }}
 {{ $totalCount := len $allResources }}
 
 {{/* ── Subject config ── */}}
@@ -26,9 +26,12 @@
   "Ecology" "Ecosystems, food webs, biodiversity, and fieldwork"
   "Science" "Cross-disciplinary science investigations"
 }}
-{{ $typeOrder := slice "Investigation Pack" "Lab Activity" "Interactive Game" "Visual Explainer" "Worked Example" "Case Study" }}
-{{ $typeIcons := dict "Investigation Pack" "🔍" "Lab Activity" "🧪" "Interactive Game" "🎮" "Visual Explainer" "📊" "Worked Example" "✏️" "Case Study" "📂" "Simulation Activity" "🧪" "Fieldwork Study" "🌿" "Observation Log" "👁" "Data Analysis" "📊" "Comparison Task" "⚖️" }}
-{{ $typeLabels := dict "Investigation Pack" "Investigations" "Lab Activity" "Lab Activities" "Interactive Game" "Games" "Visual Explainer" "Visual Explainers" "Worked Example" "Worked Examples" "Case Study" "Case Studies" }}
+{{ $typeOrder := slice "Investigation" "Thinking Task" "Three-Act Task" "Criterion B Pack" "Summative Task" "Exemplar" "IDU" "Lab Activity" "Game" "Explainer" "Worked Example" "Case Study" "Simulation Activity" "Fieldwork Study" "Comparison Task" }}
+{{ $legacy := dict "Interactive Game" "Game" "Exam Revision" "Game" "Visual Explainer" "Explainer" "Investigation Pack" "Investigation" }}
+{{/* Primary type = first resource_types entry, legacy names mapped to the Phase 1 names */}}
+{{ $typed := slice }}{{ range $allResources }}{{ $t0 := index (.Params.resource_types | default (slice "Investigation")) 0 }}{{ $typed = $typed | append (dict "p" . "t" (index $legacy $t0 | default $t0)) }}{{ end }}
+{{ $typeIcons := dict "Investigation" "🔍" "Thinking Task" "🧠" "Three-Act Task" "🎬" "Criterion B Pack" "🎯" "Summative Task" "🏁" "Exemplar" "📝" "IDU" "🔗" "Game" "🎮" "Explainer" "💡" "Maths Lab" "🧪" "Investigation Pack" "🔍" "Lab Activity" "🧪" "Interactive Game" "🎮" "Visual Explainer" "📊" "Worked Example" "✏️" "Case Study" "📂" "Simulation Activity" "🧪" "Fieldwork Study" "🌿" "Observation Log" "👁" "Data Analysis" "📊" "Comparison Task" "⚖️" }}
+{{ $typeLabels := dict "Investigation" "Investigations" "Thinking Task" "Thinking Tasks" "Three-Act Task" "Three-Act Tasks" "Criterion B Pack" "Criterion B Packs" "Summative Task" "Summative Tasks" "Exemplar" "Exemplars" "IDU" "Interdisciplinary Units" "Game" "Games" "Explainer" "Explainers" "Investigation Pack" "Investigations" "Lab Activity" "Lab Activities" "Interactive Game" "Games" "Visual Explainer" "Visual Explainers" "Worked Example" "Worked Examples" "Case Study" "Case Studies" }}
 
 {{/* ── Count subjects with resources ── */}}
 {{ $activeSubjects := slice }}
@@ -66,7 +69,7 @@
   <div class="gl-type-strip-inner">
     {{ range $typeOrder }}
       {{ $t := . }}
-      {{ $tc := len (where $allResources "Params.resource_types" "intersect" (slice $t)) }}
+      {{ $tc := len (where $typed "t" $t) }}
       {{ if gt $tc 0 }}
       <span class="gl-type-chip">
         {{ partial "icon.html" (index $typeIcons $t) }} <strong>{{ $tc }}</strong> {{ index $typeLabels $t }}
@@ -114,11 +117,10 @@
   {{/* ── Resources grouped by type ── */}}
   {{ range $typeOrder }}
     {{ $typeName := . }}
-    {{ $typeResources := where $subjResources "Params.resource_types" "intersect" (slice $typeName) }}
     {{ $displayResources := slice }}
-    {{ range $typeResources }}
-      {{ if not .Params.teacher_moves }}
-        {{ $displayResources = $displayResources | append . }}
+    {{ range where $typed "t" $typeName }}
+      {{ if and (in $subjResources .p) (not .p.Params.teacher_moves) }}
+        {{ $displayResources = $displayResources | append .p }}
       {{ end }}
     {{ end }}
 

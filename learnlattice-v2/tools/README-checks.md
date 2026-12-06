@@ -88,8 +88,63 @@ Run them locally before you push (`pip install pyyaml` once).
 worked examples: use `:` or ` | `); Markdown emphasis inside inline maths (two `_` in `\\( \\)` became `<em>`:
 use `$$` or `\_`); literal `**bold**` in visible text (a bare `$` pair swallowed the Markdown).
 
+`check_built.py` navigation rules (Phase 1): every subject hub and every taxonomy term page that has a
+visible page lists it; no zero type counts ("0 games", "0 explainers") on list pages; the maths hub keeps
+its grade/criterion/type/topic filter markup and each maths branch hub its grade/criterion/type filters;
+`/sequences/` steps are 4+ (a missing step fails the Hugo build); maths pages have no Related Games strip;
+no internal link to a URL in `hugo.toml params.retired_urls`, to the source of a `static/_redirects` rule,
+or to a path missing from the build. Retire a URL by adding it to `params.retired_urls` (layouts then skip
+it everywhere) and writing the redirect.
+
+### Rules added in the Phase 1 consolidation (maths structure and science accuracy, December 2026)
+
+Maths front-matter conventions (on `content/resources` pages whose `subjects` include Mathematics; all errors):
+
+| Rule | Checks |
+|---|---|
+| `fm-maths-type` | `resource_types[0]` is one of the 11 maths types (Thinking Task, Three-Act Task, Investigation, Criterion B Pack, Summative Task, Exemplar, IDU, Explainer, Worked Example, Maths Lab, Game); no Investigation Pack / Visual Explainer |
+| `fm-legacy-type` | `Interactive Game` / `Exam Revision` anywhere on the site: layouts read `Game` (revision games are found by `game_url` under `/games/revision/`) |
+| `fm-difficulty` | `approaching`, `meeting` or `exceeding` (required on maths pages); `tier: standard\|extended` only on Grade 9/10 pages |
+| `fm-duration` | required on maths pages; `1 lesson`, `N lessons`, `N–M lessons` (en dash, the message suggests it) or `N minutes` |
+| `fm-singular-taxonomy` | `key_concept` / `global_context` (site-wide): use `key-concepts` / `global-contexts` |
+| `fm-branch` | maths-only pages: a branch tag (Number, Algebra, Geometry & Trigonometry, Statistics & Probability) and a valid `reasoning_branch` |
+| `fm-maths-title` | `<Name>: MYP Criterion X (Grade n)`, `<Name>: MYP Criteria A, B and C (Grades n–m)` or `<Name> (Grades n–m)`; max 75 characters; the grade range equals min–max of `year_levels`; `Grade`/`Grades` agrees; every criterion letter is tagged `Criterion X` |
+| `seo-title-maths` | `seo_title` starts with the title's name part (it overrides `<title>`): use the title, plus ` \| LearnLattice` if that stays within 70 characters |
+
+Science (errors on science pages, which were cleaned in Phase 1; warnings where marked):
+
+| Rule | Checks |
+|---|---|
+| `science-strand-count` | prose "Criterion X has N strands" on science pages (A 3, B 4, C 5, D 4), and the strand lists in `data/criteria.yaml` (maths lists too, as `maths-strand-count`) |
+| `science-strand-content` (warning) | a strand under the wrong criterion: validity/improvements under B, hypothesis/variables/method design under C, documenting sources under A |
+| `science-maths-criterion` | maths criterion wording on a science page: Investigating patterns, Communicating, Applying ... in real-life contexts, Reflecting and evaluating, Math Criterion. A line naming both subjects (a comparison) is fine |
+| `science-year5-wording` (warning) | Year 5 command terms (explain scientific knowledge, evaluate the validity...) on Grades 6-8 pages |
+| `fm-key-concept-science` (warning) | a key concept other than Change, Relationships, Systems; a related concept as key concept is the error `fm-related-as-key` |
+| `fm-science-discipline` | a resource with only `subjects: ["Science"]` appears on no science branch hub: add Physics, Chemistry, Biology... |
+| `math-topic-on-science` | `math_topic` on a science-only page |
+| `generic-differentiated` | template text in `differentiated` (error on science pages; warning on maths pages, Phase 2 de-templating backlog) |
+| `physics-slip` | known slips stated as fact (kinetic energy converts to force, weight is the normal force, 300,000 m/s for light, orbits in exactly 24 hours...) |
+| `unsafe-practical` (warning) | throwing quadrats over the shoulder, standing on chairs, tasting reagents (negated lines are fine) |
+| `stale-count` (warning) | "N-question" in a game page that does not match the questions in its `game_url` file |
+
+Site-wide: `teacher-moves-key` (a `teacher_moves` item without `description`: the templates print an empty card; three pages used `body`),
+`empty-link` (`[text]()`), `placeholder-student-work` (`[Table with ...]`, `[Full response includes ...]`), `non-ib-band-label` (now an
+error everywhere, content and `data/*.yaml`, including `label: "Limited"` / `"Some, adequate"` in rubric data), and `retired-link`
+(a link in content or `data/*.yaml` to a URL in `params.retired_urls` or to a `static/_redirects` source: link the target).
+
+`data/*.yaml` is linted on whole-tree runs (band labels, retired links, criteria strand counts, em dashes in band text).
+
+`check_built.py`, added in the Phase 1 consolidation:
+11. `static/_redirects`: no duplicate source, no source still built, every target built, no chains (A→B→C: point A at C), and every
+    `params.retired_urls` entry has a rule and is gone from the build.
+12. Quoted internal paths in built `.html`/`.js`/`.json` (JS arrays such as `{u:"/resources/x/"}`, `link:` data emitted as JSON)
+    exist and are not retired or redirected: href checks cannot see these (the student help page had 20 dead links this way).
+13. `/interactives/criterion-self-assessment.html` holds exactly the data generated from `data/criteria.yaml`. After editing the
+    criteria, run `python3 tools/gen_criteria_js.py` (it rewrites the `var CRITERIA=` block; `--check` reports drift).
+14. Static games with `qRange:[first,last]` stages cover the question bank exactly (the Grade 7 forces review ran one past the end).
+
 Severity: on maths pages (and for rendering rules, on every blog post) problems are **errors**; on other
-pages they are warnings, so science pages are reported without blocking CI. `html-code-block`,
+pages the Phase 0 rules are warnings. The Phase 1 science rules above are errors on science pages. `html-code-block`,
 `display-maths-paragraph` and `mark-total` are errors everywhere (they lose or garble text on any page).
 
 **Allowlist** (`tools/content_lint_allow.yaml`): only for justified exceptions, each with `page`, `rule`,

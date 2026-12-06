@@ -1,5 +1,5 @@
 ---
-title: "Painting the Cube"
+title: "Painting the Cube: MYP Criterion B (Grades 7–9)"
 date: 2026-01-12
 description: "A 3×3×3 cube is painted red on all faces then cut into 27 small cubes. How many small cubes have 3 red faces? 2? 1? 0? What about a 10×10×10 cube? A spatial thinking task connecting geometry, patterns, and algebraic generalisation."
 subjects:
@@ -13,7 +13,7 @@ year_levels:
   - "MYP Year 3"
   - "MYP Year 4"
 resource_types:
-  - "Investigation Pack"
+  - "Thinking Task"
 tags:
   - "Criterion B"
   - "Criterion C"
@@ -22,16 +22,18 @@ tags:
   - "3D Shapes"
   - "Algebra"
   - "Thinking Task"
+  - "Geometry & Trigonometry"
 key-concepts:
   - "Form"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Three-dimensional form can be analysed systematically by understanding how position determines properties."
+reasoning_branch: "Spatial reasoning"
 difficulty: "meeting"
 duration: "1 lesson"
 hook: "A 3×3×3 cube is painted red on all faces, then cut into 27 small cubes. How many small cubes have 3 red faces? 2 red faces? 1 red face? 0 red faces?"
 warmup: "Start with a 2×2×2 painted cube cut into 8 pieces. How many red faces does each small cube have?"
-seo_title: "Painting the Cube | BTC Thinking Task | MYP Maths"
+seo_title: "Painting the Cube: MYP Criterion B (Grades 7–9) | LearnLattice"
 seo_description: "A 3×3×3 cube is painted red on all faces then cut into 27 small cubes. How many small cubes have 3 red faces? 2? 1? 0? What about a 10×10×10 cube?"
 teacher_moves:
   - title: "Start with the table, not the formula"

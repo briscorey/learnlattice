@@ -1,5 +1,5 @@
 ---
-title: The Number That Broke Mathematics
+title: "Proving √2 Is Irrational: MYP Criteria A, B and C (Grades 8–9)"
 date: 2025-09-23
 description: The Pythagoreans believed all numbers were ratios of whole numbers. Then someone calculated the diagonal of a unit square and found a number that isn't. This investigation uses that 2500-year-old
   crisis to build genuine understanding of irrational numbers, and what it means for a number to be 'real'.
@@ -12,8 +12,9 @@ year_levels:
 - MYP Year 3
 - MYP Year 4
 difficulty: "exceeding"
+duration: "1–2 lessons"
 resource_types:
-- Investigation Pack
+- "Investigation"
 tags:
 - Number Sense
 - Irrational Numbers
@@ -22,12 +23,13 @@ tags:
 - Number Systems
 - Criterion A
 - Criterion B
-key_concept: Logic
-global_context: Scientific and Technical Innovation
+- "Number"
+- "Criterion C"
+reasoning_branch: "Numerical and abstract reasoning"
 key-concepts:
-- Logic
+- "Logic"
 global-contexts:
-- Scientific and Technical Innovation
+- "Scientific and Technical Innovation"
 statement_of_inquiry: The structure of a number system determines what kinds of problems it can solve, and what problems it cannot.
 formula: √2 ≠ p/q
 download_url: ''
@@ -102,13 +104,13 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "The Number That Broke Mathematics | MYP Criterion A Maths"
+seo_title: "Proving √2 Is Irrational: MYP Criteria A, B and C (Grades 8–9)"
 seo_description: "The Pythagoreans believed all numbers were ratios of whole numbers. Then someone calculated the diagonal of a unit square and found a number that isn't."
 ---
 
 
 
-## The Hook
+## The Hook: The Number That Broke Mathematics
 
 Draw a square on the board with sides of length 1. Ask: *What is the length of the diagonal?*
 

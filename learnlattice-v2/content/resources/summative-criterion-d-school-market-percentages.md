@@ -1,5 +1,5 @@
 ---
-title: "Summative Task: The School Market"
+title: "The School Market Summative: MYP Criterion D (Grade 7)"
 date: 2026-03-30
 description: "A ready-to-use MYP Criterion D summative assessment for Grade 7 mathematics. Students apply percentage calculations to a realistic school market scenario involving pricing, profit, and budgeting decisions."
 hook: "Your class is running a market stall at the school fair. You have a budget, a price list, and a profit target. Can you make the numbers work?"
@@ -18,6 +18,8 @@ tags:
   - "Profit"
   - "Budgeting"
   - "Real-World"
+  - "Number"
+reasoning_branch: "Thinking with models"
 key-concepts:
   - "Logic"
 global-contexts:
@@ -25,7 +27,7 @@ global-contexts:
 statement_of_inquiry: "Logical reasoning with percentages allows us to make fair financial decisions, but the same numbers can lead to different conclusions depending on what we choose to prioritise."
 difficulty: "meeting"
 duration: "55 minutes"
-seo_title: "MYP Criterion D Summative Task | Percentages Real Life | Grade 7"
+seo_title: "The School Market Summative: MYP Criterion D (Grade 7) | LearnLattice"
 seo_description: "Free print-ready MYP Criterion D summative assessment for Grade 7 mathematics. Apply percentages to pricing, profit, and budgeting in a real-world context."
 teacher_moves:
   - title: "Let them make real decisions"

@@ -1,0 +1,338 @@
+# Regression checks for science agent S1's pages (science Phase 0).
+# Each compute expression recomputes from data printed on the page.
+
+# --- grade-7-earths-dynamic-crust-companion-investigation-pack ---
+- page: resources/grade-7-earths-dynamic-crust-companion-investigation-pack
+  what: Distance factor from P (6 km/s) and S (3.5 km/s) wave speeds; old wrong factor 34.3 and fabricated 2024 event gone
+  compute: "1/(1/3.5 - 1/6)"
+  fmt: "{:.1f}"
+  expect: "8.4"
+  forbid: ["34.3", "28 April 2024", "31,600 times", "480 km", "412 km", "549 km"]
+- page: resources/grade-7-earths-dynamic-crust-companion-investigation-pack
+  what: Victoria station, 9 s gap
+  compute: "9*8.4"
+  fmt: "9 × 8.4 = {:.1f}"
+  expect: "9 × 8.4 = 75.6"
+- page: resources/grade-7-earths-dynamic-crust-companion-investigation-pack
+  what: Seattle and Portland gaps and distances from the arrival times
+  compute: "((36-21), round((36-21)*8.4), (43+60-60), round(43*8.4))"
+  fmt: "Seattle: {0[0]} s, {0[1]} km. Portland: {0[2]} s, {0[3]} km."
+  expect: "Seattle: 15 s, 126 km. Portland: 43 s, 361 km."
+- page: resources/grade-7-earths-dynamic-crust-companion-investigation-pack
+  what: Magnitude 9 vs magnitude 5 energy (31.6 times per step, four steps)
+  compute: "10**(1.5*4)"
+  fmt: "{:,.0f}"
+  expect: "1,000,000"
+
+# --- grade-8-plate-tectonic-theory-companion-investigation-pack ---
+- page: resources/grade-8-plate-tectonic-theory-companion-investigation-pack
+  what: Spreading rates for rocks B, C, D (km per million years)
+  compute: "(round(32/2.6,1), 63/5.0, 125/10.0)"
+  fmt: "B = 32 ÷ 2.6 ≈ {0[0]}, C = 63 ÷ 5.0 = {0[1]}, D = 125 ÷ 10.0 = {0[2]}"
+  expect: "B = 32 ÷ 2.6 ≈ 12.3, C = 63 ÷ 5.0 = 12.6, D = 125 ÷ 10.0 = 12.5"
+- page: resources/grade-8-plate-tectonic-theory-companion-investigation-pack
+  what: Width of an ocean opening at 2.5 cm per year for 180 million years
+  compute: "2.5*180e6/1e5"
+  fmt: "{:,.0f} km"
+  expect: "4,500 km"
+
+# --- grade-7-ecosystems-and-evolution-companion-investigation-pack ---
+- page: resources/grade-7-ecosystems-and-evolution-companion-investigation-pack
+  what: Finch beak depth change (9.2 mm to 9.7 mm); unverified 751/90 figures gone; marmot count verified (Marmot Recovery Foundation, 2025 season)
+  compute: "9.7 - 9.2"
+  fmt: "about {:.1f} mm deeper"
+  expect: "about 0.5 mm deeper"
+  contains: ["about 1,400 medium ground finches", "427 wild marmots", "about 22 were left"]
+  forbid: ["751 medium ground finches", "only 90 birds survived", "approximately 200 by 2020"]
+
+# --- grade-6-force-and-motion-companion-lab ---
+- page: resources/grade-6-force-and-motion-companion-lab
+  what: Mean friction force on carpet
+  compute: "(2.8 + 3.1 + 2.8)/3"
+  fmt: "{:.1f} N"
+  expect: "2.9 N"
+- page: resources/grade-6-force-and-motion-companion-lab
+  what: Friction / weight for the table top
+  compute: "1.2/4.9"
+  fmt: "1.2 ÷ 4.9 ≈ {:.2f}"
+  expect: "1.2 ÷ 4.9 ≈ 0.24"
+
+# --- grade-6-mixtures-and-separation-companion-lab ---
+- page: resources/grade-6-mixtures-and-separation-companion-lab
+  what: Salt percentage recovered
+  compute: "4.3/5.0*100"
+  fmt: "4.3 ÷ 5.0 × 100 = {:.0f}%"
+  expect: "4.3 ÷ 5.0 × 100 = 86%"
+- page: resources/grade-6-mixtures-and-separation-companion-lab
+  what: Total recovered and overall percentage
+  compute: "((4.8+9.6+4.3), (4.8+9.6+4.3)/20.0*100)"
+  fmt: "| 20.0 | {0[0]:.1f} | {0[1]:.1f}% |"
+  expect: "| 20.0 | 18.7 | 93.5% |"
+
+# --- grade-8-light-and-optical-systems-companion-lab ---
+- page: resources/grade-8-light-and-optical-systems-companion-lab
+  what: Refraction angles in glass (n = 1.5) for 20 to 60 degrees
+  compute: "' | '.join('%.1f' % math.degrees(math.asin(math.sin(math.radians(i))/1.5)) for i in (20,30,40,50,60))"
+  fmt: "| Angle in glass (°) | {} |"
+  expect: "| Angle in glass (°) | 13.2 | 19.5 | 25.4 | 30.7 | 35.3 |"
+
+# --- grade-6-body-systems-inquiry-companion-investigation-pack ---
+- page: resources/grade-6-body-systems-inquiry-companion-investigation-pack
+  what: Heart rate from 33 beats in 15 s, and rise above resting
+  compute: "(33*4, 33*4 - 78)"
+  fmt: "{0[0]} − 78 = {0[1]} bpm"
+  expect: "132 − 78 = 54 bpm"
+
+# --- grade-8-cells-and-life-processes-companion-investigation-pack ---
+- page: resources/grade-8-cells-and-life-processes-companion-investigation-pack
+  what: Percentage change in mass in distilled water
+  compute: "(2.78-2.50)/2.50*100"
+  fmt: "+{:.1f}"
+  expect: "+11.2"
+- page: resources/grade-8-cells-and-life-processes-companion-investigation-pack
+  what: Isotonic point by interpolation between 0.2 (+3.6%) and 0.4 (-4.0%)
+  compute: "0.2 + 0.2*3.6/7.6"
+  fmt: "about {:.2f} mol/dm³"
+  expect: "about 0.29 mol/dm³"
+
+# --- grade-6-solar-system-and-scale-companion-investigation-pack ---
+- page: resources/grade-6-solar-system-and-scale-companion-investigation-pack
+  what: Neptune at 2 m per AU, and the Uranus-Neptune gap
+  compute: "(30.1*2, 30.1*2 - 19.2*2)"
+  fmt: "| Neptune | 30.1 | {0[0]:.1f} |"
+  expect: "| Neptune | 30.1 | 60.2 |"
+- page: resources/grade-6-solar-system-and-scale-companion-investigation-pack
+  what: Earth diameter at this scale (12,742 km, 1 AU = 149.6 million km = 2 m)
+  compute: "2*12742/149.6e6*1000"
+  fmt: "about {:.2f} mm across"
+  expect: "about 0.17 mm across"
+- page: resources/grade-6-solar-system-and-scale-companion-investigation-pack
+  what: Uranus-Neptune gap in the model
+  compute: "60.2 - 38.4"
+  fmt: "({:.1f} m)"
+  expect: "(21.8 m)"
+
+# --- electricity-and-circuits-investigation ---
+- page: resources/electricity-and-circuits-investigation
+  what: Lighting design current (20 lamps of 960 ohm on 240 V); impossible 6 ohm lamps gone
+  compute: "(240/960, 20*240/960)"
+  fmt: "I = 240 ÷ 960 = {0[0]} A per lamp and 20 × 0.25 = {0[1]:.0f} A in total"
+  expect: "I = 240 ÷ 960 = 0.25 A per lamp and 20 × 0.25 = 5 A in total"
+  forbid: ["6Ω lights", "Heavier objects fall faster"]
+- page: resources/electricity-and-circuits-investigation
+  what: Ohm's law quick check
+  compute: "12/4"
+  fmt: "I = V ÷ R = 12 ÷ 4 = {:.0f} A"
+  expect: "I = V ÷ R = 12 ÷ 4 = 3 A"
+- page: resources/electricity-and-circuits-investigation
+  what: Binary search tests for 100 bulbs
+  compute: "math.ceil(math.log2(100))"
+  fmt: "at most {} tests"
+  expect: "at most 7 tests"
+
+# --- criterion-b-exemplar-bouncing-ball ---
+- page: resources/criterion-b-exemplar-bouncing-ball
+  what: Response B gradient through first and last points
+  compute: "(59-12)/(100-20)"
+  fmt: "47 ÷ 80 = {}"
+  expect: "47 ÷ 80 = 0.5875"
+- page: resources/criterion-b-exemplar-bouncing-ball
+  what: Response B intercept
+  compute: "12 - 0.5875*20"
+  fmt: "c = {:.2f}"
+  expect: "c = 0.25"
+- page: resources/criterion-b-exemplar-bouncing-ball
+  what: Response B prediction at 150 cm
+  compute: "0.5875*150 + 0.25"
+  fmt: "0.5875(150) + 0.25 = {:.1f} cm"
+  expect: "0.5875(150) + 0.25 = 88.4 cm"
+- page: resources/criterion-b-exemplar-bouncing-ball
+  what: Response C proportional model at 150 cm
+  compute: "0.59*150"
+  fmt: '0.59 \times 150 = {:.1f}'
+  expect: '0.59 \times 150 = 88.5'
+- page: resources/criterion-b-exemplar-bouncing-ball
+  what: Coefficient of restitution is the square root of the height ratio, not the ratio itself
+  compute: "math.sqrt(0.59)"
+  fmt: "about {:.2f} here"
+  expect: "about 0.77 here"
+  forbid: ["0.591", "88.7", "Investigating Patterns", "The constant ratio IS the coefficient of restitution"]
+
+# --- criterion-b-exemplar-plant-growth ---
+- page: resources/criterion-b-exemplar-plant-growth
+  what: Growth rates of A and B over 14 days
+  compute: "((15.2-3.0)/14, (11.1-3.0)/14)"
+  fmt: "A = {0[0]:.2f} cm/day, B = {0[1]:.2f} cm/day"
+  expect: "A = 0.87 cm/day, B = 0.58 cm/day"
+- page: resources/criterion-b-exemplar-plant-growth
+  what: Plant C rate in week 1
+  compute: "(8.3-3.0)/7"
+  fmt: "(rate = {:.2f} cm/day,"
+  expect: "(rate = 0.76 cm/day,"
+- page: resources/criterion-b-exemplar-plant-growth
+  what: Plant C rate in week 2
+  compute: "(9.2-8.3)/7"
+  fmt: "(rate = {:.2f} cm/day)"
+  expect: "(rate = 0.13 cm/day)"
+- page: resources/criterion-b-exemplar-plant-growth
+  what: Plant A rate in week 1 (Plant C was faster, not 'nearly as fast')
+  compute: "(7.5-3.0)/7"
+  fmt: "Plant A's {:.2f} cm/day"
+  expect: "Plant A's 0.64 cm/day"
+  forbid: ["Plant B grew the least", "nearly as fast as Plant A", "roughly matches the ratio of light hours"]
+
+# --- criterion-b-assessment-experimental-science ---
+- page: resources/criterion-b-assessment-experimental-science
+  what: Sample data means and ranges; impossible colorimeter improvement gone
+  compute: "(sum([38,41,62])/3, 62-38)"
+  fmt: "| Crushed | 38 | 41 | 62 | {0[0]:.0f} | {0[1]} |"
+  expect: "| Crushed | 38 | 41 | 62 | 47 | 24 |"
+  forbid: ["use a colorimeter instead"]
+- page: resources/criterion-b-assessment-experimental-science
+  what: Sample data means for whole, halved and quartered sugar
+  compute: "(sum([140,149,158])/3, 158-140)"
+  fmt: "| Halved | 140 | 149 | 158 | {0[0]:.0f} | {0[1]} |"
+  expect: "| Halved | 140 | 149 | 158 | 149 | 18 |"
+  contains: ["| Whole cube | 189 | 195 | 201 | 195 | 12 |", "| Quartered | 96 | 104 | 109 | 103 | 13 |"]
+
+# --- criterion-b-assessment-plant-growth / bouncing-ball: Criterion B tasks assess the B strands only ---
+- page: resources/criterion-b-assessment-plant-growth
+  what: Task parts map to the four Criterion B strands; dark-grown plants are not shown as shorter
+  contains: ["Part (i): The problem (strand i)", "Part (iv): Method (strand iv)", "Criterion C follow-up"]
+  forbid: ["grew to 4 cm and was yellow", "[Table with"]
+- page: resources/criterion-b-assessment-bouncing-ball
+  what: Task parts map to the four Criterion B strands; placeholder tables gone
+  contains: ["Part (ii): Hypothesis (strand ii)", "Criterion C follow-up"]
+  forbid: ["[Table with", "\\\\(R^2\\\\) value is 0.997"]
+
+# --- criterion-c-exemplar-lab-report ---
+- page: resources/criterion-c-exemplar-lab-report
+  what: Response C means and ranges; no boiling water; wrong graph reasoning gone
+  compute: "((145+152+138)/3, 152-138, (80+74+80)/3, (18+19+20)/3)"
+  fmt: "| 20 | 145 | 152 | 138 | {0[0]:.0f} | {0[1]} |"
+  expect: "| 20 | 145 | 152 | 138 | 145 | 14 |"
+  forbid: ["100°C)", "| 100 | 8 |", "discrete measurements, not a continuous function", "[detailed method"]
+
+# --- criterion-a-exemplar-biology-systems ---
+- page: resources/criterion-a-exemplar-biology-systems
+  what: Blood glucose rise in the first 30 minutes
+  compute: "7.8 - 5.0"
+  fmt: "rises by {:.1f} mmol/L"
+  expect: "rises by 2.8 mmol/L"
+
+# --- criterion-a-exemplar-particle-theory ---
+- page: resources/criterion-a-exemplar-particle-theory
+  what: Fraction of an iceberg underwater (ice 0.917, seawater 1.025); copied recipe misconceptions gone
+  compute: "0.917/1.025"
+  fmt: "0.917 ÷ 1.025 ≈ {:.2f}"
+  expect: "0.917 ÷ 1.025 ≈ 0.89"
+  forbid: ["To double a recipe", "Logic"]
+
+# --- criterion-d-exemplar-ecosystem-impact ---
+- page: resources/criterion-d-exemplar-ecosystem-impact
+  what: Share of homes provided by the brownfield site; placeholder Level 7-8 response gone
+  compute: "(180/300*100, 300-180)"
+  fmt: "{0[0]:.0f}% of the homes"
+  expect: "60% of the homes"
+  forbid: ["[Full response includes"]
+
+# --- can-you-find-a-planet ---
+- page: resources/can-you-find-a-planet
+  what: Relative planet radii from transit dimming (sqrt of area ratio)
+  compute: "(math.sqrt(0.008/0.003), math.sqrt(0.012/0.003))"
+  fmt: "√(0.008 ÷ 0.003) ≈ {0[0]:.1f}"
+  expect: "√(0.008 ÷ 0.003) ≈ 1.6"
+  contains: ["about 40 light-years", "February 2017"]
+  forbid: ["Not even through the most powerful telescopes", "Logic"]
+- page: resources/can-you-find-a-planet
+  what: Earth transiting the Sun dims it by about 0.01%
+  compute: "(6371/696340)**2*100"
+  fmt: "{:.2f}%"
+  expect: "0.01%"
+
+# --- grade-6-moon-journal-investigation ---
+- page: resources/grade-6-moon-journal-investigation
+  what: Lunar year length; 28-night journal (shorter than the 29.5-day cycle) gone
+  compute: "12*29.5"
+  fmt: "12 × 29.5 ≈ {:.0f} days"
+  expect: "12 × 29.5 ≈ 354 days"
+  forbid: ["28 circles", "next 28 days", "28-day Moon Journal"]
+
+# --- grade-8-conservation-of-mass-investigation ---
+- page: resources/grade-8-conservation-of-mass-investigation
+  what: Maximum mass gain when 2 g of iron becomes iron(III) oxide; exaggerated 1-3 g gain gone
+  compute: "2*(159.69/111.69 - 1)"
+  fmt: "about {:.2f} g for 2 g"
+  expect: "about 0.86 g for 2 g"
+  forbid: ["typically 1-3 grams"]
+- page: resources/grade-8-conservation-of-mass-investigation
+  what: Carbon + oxygen mass check
+  compute: "12 + 32"
+  fmt: "(12 + 32 = {})"
+  expect: "(12 + 32 = 44)"
+
+# --- grade-6-mystery-powders-investigation ---
+- page: resources/grade-6-mystery-powders-investigation
+  what: Minimum yes/no tests for 5 powders (3, since 2 tests give only 4 outcomes)
+  contains: ["(3) Three.", "two tests give at most 4 outcomes"]
+  forbid: ["Rub between fingers", "Chemical reactions destroy matter"]
+
+# --- grade-6-seed-race-investigation ---
+- page: resources/grade-6-seed-race-investigation
+  what: Percentage difference from control (90 mm vs 120 mm); waterlogging volumes gone
+  compute: "abs((90-120)/120*100)"
+  fmt: "(90 − 120) ÷ 120 × 100 = −{:.0f}%"
+  expect: "(90 − 120) ÷ 120 × 100 = −25%"
+  forbid: ["200mL daily", "kidney beans both work well"]
+
+# --- energy / density / forces pages ---
+- page: resources/energy-transfer-investigation
+  what: Percentage of drop height reached (150 cm to 90 cm); maths criterion names gone
+  compute: "90/150*100"
+  fmt: "90 ÷ 150 × 100 = {:.0f}%"
+  expect: "90 ÷ 150 × 100 = 60%"
+  forbid: ["Criterion C: Communicating", "Investigating patterns", "Criterion B: Justification"]
+- page: resources/density-and-floating-investigation
+  what: Density quick check
+  compute: "60/20"
+  fmt: "Density = 60 ÷ 20 = {:.1f} g/cm³"
+  expect: "Density = 60 ÷ 20 = 3.0 g/cm³"
+- page: resources/forces-and-falling-investigation
+  what: Fall time from 2 m; maths criterion names gone
+  compute: "math.sqrt(2*2/9.8)"
+  fmt: "about {:.2f} s"
+  expect: "about 0.64 s"
+  forbid: ["Applying physics in real-life contexts", "Investigating patterns", "Generalisation and justification", "at exactly the same time"]
+
+# --- acids-bases / volcano: balanced equations ---
+- page: resources/build-a-volcano
+  what: Balanced baking soda and vinegar equation
+  contains: ["NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂"]
+  forbid: ["Build a Volcano. Then"]
+- page: resources/acids-bases-and-neutralisation-investigation
+  what: Neutralisation word equation; wasp-sting folk remedy gone
+  contains: ["hydrochloric acid + sodium hydroxide → sodium chloride + water"]
+  forbid: ["wasp sting", "Show students a simple example"]
+
+# --- game pages: counts match the games ---
+- page: resources/earth-science-review-g6
+  what: Earth science review question count = 9+9+11+9+12 from the game file
+  compute: "9+9+11+9+12"
+  fmt: "Interactive {}-question review"
+  expect: "Interactive 50-question review"
+  forbid: ["40-question", "Review. Grade 6"]
+- page: resources/forces-motion-review-g7
+  what: Forces review question count from the game file (43 questions, 5 types)
+  contains: ["Interactive 43-question review", "5 question types"]
+  forbid: ["39-question", "Review. Grade 7", "Terminal velocity"]
+
+# --- dead-or-alive-biology-investigation ---
+- page: resources/dead-or-alive-biology-investigation
+  what: Fabricated 2023 prion announcement gone; verified 2010 Scripps result and 1997 Nobel stated
+  contains: ["In 2010, researchers at the Scripps Research Institute", "Nobel Prize in 1997"]
+  forbid: ["In 2023, scientists announced", "one method in one clade of animals", "Reflecting and evaluating"]
+
+# --- grade-6-habitats-investigation ---
+- page: resources/grade-6-habitats-investigation
+  what: Science page no longer filed under the maths Statistics hub; no lifting drain covers
+  forbid: ["math_topic: Statistics", "vs. a drain cover"]

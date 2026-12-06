@@ -1,8 +1,7 @@
 ---
 title: Mystery Powders
 date: 2025-09-19
-description: Five white powders. They all look the same. How do you tell them apart without tasting them? This investigation builds systematic testing skills through a forensic challenge that makes the
-  scientific method feel like detective work.
+description: Five white powders. They all look the same. How do you tell them apart without tasting them? A forensic challenge that builds systematic testing skills, with an expected-results key and safety notes.
 subjects:
 - Chemistry
 - Science
@@ -18,9 +17,15 @@ tags:
 - Observation
 - Criterion B
 - Criterion C
-key_concept: Form
-global_context: Scientific and Technical Innovation
-statement_of_inquiry: The form and properties of substances can be revealed through systematic testing — and careful observation distinguishes what appears identical.
+key-concepts:
+  - "Relationships"
+related_concepts:
+  - "Form"
+  - "Evidence"
+  - "Interaction"
+global-contexts:
+  - "Scientific and Technical Innovation"
+statement_of_inquiry: The properties of substances can be revealed through systematic testing, and careful observation tells apart things that look identical.
 formula: ''
 download_url: ''
 download_label: Investigation Pack PDF
@@ -30,81 +35,76 @@ teacher_moves:
 - title: The mixture is the extension
   description: Fast finishers get a mystery mixture of two powders. Now they use their data table to work backwards. This is forensic thinking.
 - title: Safety first
-  description: No tasting. Lab coats for iodine. Small quantities of plaster of Paris. Say it before you start and enforce it during.
+  description: No tasting and no touching the powders. Eye protection throughout. Lab coats for iodine. Small quantities of plaster of Paris. Say it before you start and enforce it during.
 difficulty: approaching
-duration: 2–3 lessons
-hook: What makes mystery powders worth investigating?
-warmup: 'Show students a simple example related to mystery powders. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
-timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
-  approaches and findings.'
+duration: "2 lessons"
+hook: "Five white powders. They all look the same. How do you tell them apart without tasting them?"
+warmup: "Show two clear cups of water. Stir a spoonful of salt into one and a spoonful of cornflour into the other. Ask: what is different? What other tests could tell two white powders apart?"
+timeline: '0-5 min: Hook and safety rules. | 5-10 min: Warmup demonstration. | 10-40 min: Five tests on five powders, recording in the table. | 40-50 min: Identify the powders and compare with known samples. | Lesson 2: mystery mixture and dichotomous key.'
 self_check:
 - level: Getting started
   items:
-  - I can describe what we investigated
+  - I carried out every test on every powder and recorded what I saw
 - level: Making progress
   items:
-  - I can explain the key patterns or relationships
+  - I identified each powder and named the test that gave it away
 - level: Going deeper
   items:
-  - I can use evidence to justify my conclusions
+  - I designed a test sequence to identify the two powders in a mixture
 - level: Extending
   items:
-  - I can connect this to other topics or real-world situations
+  - I made a dichotomous key that uses the fewest tests possible
 sentence_starters:
   approaching:
-  - I noticed that...
-  - The pattern I see is...
-  - My prediction was...
+  - When we added ___, powder A...
+  - Powder ___ is ___ because...
   meeting:
-  - The evidence shows that...
-  - I can explain this because...
-  - Comparing the results...
+  - The test that told us the most was ___ because...
+  - The evidence that the mixture contains ___ is...
   exceeding:
-  - This connects to... because...
-  - If we changed the variable...
-  - The limitation of this approach is...
+  - The fewest tests needed is ___ because...
+  - Testing against known samples matters because...
 misconceptions:
-- myth: Chemical reactions destroy matter
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Mass is conserved in chemical reactions. Atoms rearrange but are not created or destroyed.
-- myth: Gases have no mass
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Gases have mass. When a substance produces gas, the gas still has mass even though we cannot see it.
-- myth: Mixing is the same as reacting
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: A mixture can be separated; a chemical reaction creates new substances with different properties.
+- myth: Dissolving is the same as melting
+  why: The powder seems to turn into liquid
+  truth: Melting needs heat and turns one substance from solid to liquid. Dissolving happens when a solid's particles spread out between water particles to form a solution. Salt and sugar dissolve in cold water without melting.
+- myth: Fizzing means the powder is dissolving
+  why: Both happen in liquid at the same time
+  truth: Fizzing is a sign of a chemical reaction making a gas. Baking soda and vinegar react to make carbon dioxide. Salt dissolves without any fizzing.
+- myth: If two powders look the same, they are the same substance
+  why: Appearance is the first thing students notice
+  truth: Substances are identified by their properties and reactions, not their colour. Five identical-looking white powders here behave in five different ways.
 listen_for:
 - level: 3-4
-  phrase: Describes observations about mystery powders without explanation
+  phrase: Powder B fizzed so it is baking soda
 - level: 5-6
-  phrase: Explains patterns using evidence from the investigation
+  phrase: Powder C turned blue-black with iodine, so it contains starch and must be cornflour; salt and sugar both dissolved, so we needed the heat test to tell them apart
 - level: 7-8
-  phrase: Evaluates the method, identifies limitations, and connects to broader concepts
+  phrase: With yes or no tests, five powders need at least three tests in the worst case, because two tests can only separate four outcomes
 quick_check:
-- q: What is the key question this investigation explores?
-  a: Students should reference the central question of Mystery Powders
+- q: Which powder turns blue-black with iodine solution, and why?
+  a: Cornflour (cornstarch), because iodine turns blue-black in the presence of starch.
   type: recall
-- q: What evidence supports your conclusion?
-  a: Students should cite specific data or observations from their investigation
+- q: Powders A and D both dissolve in water. How could you tell salt from sugar without tasting?
+  a: Heat a small amount on foil. Sugar melts and caramelises (turns brown and then black); salt does not change.
   type: apply
-- q: How would your results change if you modified one variable?
-  a: Students should predict and justify based on their understanding
+- q: Why can two yes/no tests never be enough to identify one of five powders?
+  a: Two yes/no tests give at most 2 × 2 = 4 different outcomes, but there are five powders, so at least one pair would give identical results. Three tests give up to 8 outcomes.
   type: extend
 exit_ticket:
-- What is one thing you learned today that surprised you?
-- What question do you still have about this topic?
-- Rate your confidence from 1-5 on the key concept.
+- Which test identified the cornflour?
+- Name one test result that shows a chemical change and one that shows a physical change.
+- Why must you never taste or touch an unknown powder in the lab?
 journal_prompts:
-- Explain mystery powders to someone who hasn't studied it. What would you say?
-- What was the hardest part of today's investigation? How did you work through it?
-- How does this topic connect to something you already knew?
-- If you could investigate one more question about this topic, what would it be?
+- Which test was most useful, and which was least useful? Why?
+- How is this like the work of a forensic scientist?
 differentiated:
-  approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
-  meeting: Complete the investigation independently. Explain the patterns you find using evidence.
-  exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
+  approaching: Use the results table with picture prompts. Carry out the water, vinegar and iodine tests.
+  meeting: Carry out all five tests, identify every powder and explain which test was most useful for each.
+  exceeding: Complete Part C, including the minimum number of tests and your justification.
 seo_title: "Mystery Powders | MYP Chemistry Crit B & Crit C | Grade 6"
-seo_description: "Five white powders. They all look the same. How do you tell them apart without tasting them?"
+seo_description: "Five white powders that look the same. Students design and carry out tests (water, vinegar, iodine, heat) to identify each one, with an expected-results key and safety notes. MYP Criteria B and C, Grade 6."
+lastmod: 2026-12-05
 ---
 
 
@@ -113,9 +113,9 @@ seo_description: "Five white powders. They all look the same. How do you tell th
 
 Place 5 small containers of white powder on each group's table, labelled only A, B, C, D, E.
 
-The powders are: baking soda, cornstarch, salt, sugar, plaster of Paris (or chalk powder).
+The powders are: baking soda, cornflour (cornstarch), salt, sugar and plaster of Paris. (If you use chalk powder instead of plaster of Paris, note that chalk also fizzes with vinegar, so two powders will fizz.)
 
-Ask: **"They all look the same. How would you figure out which is which. WITHOUT tasting any of them?"**
+Ask: **"They all look the same. How would you figure out which is which, WITHOUT tasting or touching any of them?"**
 
 ---
 
@@ -125,8 +125,18 @@ Ask: **"They all look the same. How would you figure out which is which. WITHOUT
 1. **Water test:** Add a small amount to water. Does it dissolve? Partially? Not at all?
 2. **Vinegar test:** Add drops of vinegar. Does it fizz? (Acid-base reaction indicator)
 3. **Iodine test:** Add a drop of iodine solution. Does it turn dark blue/black? (Starch indicator)
-4. **Touch test:** Rub between fingers. Gritty? Smooth? Powdery?
-5. **Heat test:** Place a small amount on aluminium foil over a candle. Does it melt? Burn? Change colour?
+4. **Look test:** Spread a little on a black tile and examine it with a hand lens. Crystals or fine powder? Shiny or dull? (Do not touch the powders: in a lab, unknown substances are never handled with bare hands.)
+5. **Heat test:** Place a pea-sized amount on a small foil dish held with tongs over a tea light. Does it melt? Burn? Change colour?
+
+### Expected results (teacher key)
+
+| Powder | Water | Vinegar | Iodine | Hand lens | Heat |
+|---|---|---|---|---|---|
+| Baking soda | dissolves | fizzes | no change (stays orange-brown) | fine powder | little visible change |
+| Cornflour | does not dissolve; cloudy | no fizz | blue-black | very fine, squeaky powder | browns and chars |
+| Salt | dissolves | no fizz | no change | small cube-shaped crystals | no change |
+| Sugar | dissolves | no fizz | no change | larger, glassy crystals | melts and caramelises |
+| Plaster of Paris | does not dissolve; thickens and warms | no fizz | no change | fine powder | no change |
 
 ### Process:
 1. Test each powder with each test
@@ -138,28 +148,35 @@ Ask: **"They all look the same. How would you figure out which is which. WITHOUT
 
 ## Tiered Tasks
 
-### Part A: Criterion C (Levels 1-4)
+### Part A: Criterion C (Levels 1–4)
 1. Record your observations for all 5 powders across all 5 tests in a clear data table.
 2. Identify each powder. Explain which test was most useful for each identification.
 
-### Part B: Criterion B (Levels 3-6)
-Your teacher gives you a "mystery mixture" — two of the powders combined. Using your data table from Part A:
+### Part B: Criterion B (Levels 3–6)
+Your teacher gives you a "mystery mixture": two of the powders combined. Using your data table from Part A:
 1. Design a testing sequence to identify which two powders are in the mixture
 2. Carry out your tests
 3. Identify the components and explain your reasoning
 
-### Part C: Criterion B (Levels 5-8)
-Forensic scientists identify unknown substances using exactly this method — systematic testing against known properties.
+### Part C: Criterion C (Levels 5–8)
+Forensic scientists identify unknown substances using exactly this method: systematic testing against known properties.
 1. Why is it important to test against KNOWN samples rather than relying on descriptions from a textbook?
 2. Design a dichotomous key for the 5 powders that uses the minimum number of tests possible to identify any one powder
 3. What is the maximum number of tests needed if your key is optimally designed? Justify your answer mathematically.
+
+**Answers for the teacher:** (1) Real samples can differ from textbook descriptions (impurities, particle size, how fresh they are), so comparing side by side with known samples under the same conditions is a fairer test. (3) Three. Each yes/no test splits the powders into two groups, so two tests give at most 4 outcomes, which is not enough for 5 powders; three tests give up to 8. One optimal key: water (dissolves: baking soda, salt, sugar; does not: cornflour, plaster) → for the soluble three, vinegar (fizzes: baking soda) then heat (melts: sugar; no change: salt); for the insoluble two, iodine (blue-black: cornflour; no change: plaster). No powder needs more than three tests.
 
 ---
 
 ## Teaching Notes
 
-This is one of the most reliable Grade 6 science lessons. Students are immediately engaged because it feels like forensic investigation. The EAL scaffold is the data table itself — students observe and record without needing to write paragraphs.
+This is one of the most reliable Grade 6 science lessons. Students are immediately engaged because it feels like forensic investigation. The EAL scaffold is the data table itself: students observe and record without needing to write paragraphs.
 
-Safety: ensure plaster of Paris does not get wet in large quantities (it heats as it sets). Small amounts in test tubes are fine. No tasting. Iodine stains — use lab coats or old shirts.
+## Safety
 
-The dichotomous key in Part C connects directly to the classification skills in the Rock Detectives investigation — building a throughline of inquiry skills across Grade 6 science.
+- Wear eye protection throughout. No tasting, and no touching the powders: use spatulas.
+- Plaster of Paris gets hot as it sets. Use only small amounts, never put fingers or hands into setting plaster, and do not pour it down the sink (it blocks drains): let it set and put it in the bin.
+- Iodine solution stains skin and clothes and is an irritant: use lab coats or old shirts, and use droppers.
+- Heat test: use a tea light on a heatproof mat, hold the foil dish with tongs, tie back long hair and let everything cool before touching. Melted sugar is very hot and sticks to skin.
+
+The dichotomous key in Part C connects directly to the classification skills in the Rock Detectives investigation, building a throughline of inquiry skills across Grade 6 science.

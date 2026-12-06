@@ -1,5 +1,5 @@
 ---
-title: "The Weighing Puzzle"
+title: "The Weighing Puzzle (Grades 7–8)"
 date: 2026-03-12
 description: "Two bags of marbles balance three pencil cases on a scale. One bag of marbles balances one pencil case plus one eraser. How many erasers does one pencil case weigh? You just solved a simultaneous equation, without writi"
 subjects:
@@ -11,18 +11,21 @@ year_levels:
   - "MYP Year 2"
   - "MYP Year 3"
 resource_types:
-  - "Investigation Pack"
+  - "Thinking Task"
 tags:
   - "Mathematics"
+  - "Algebra"
+reasoning_branch: "Numerical and abstract reasoning"
 key-concepts:
   - "Logic"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Equations are statements about balance, and the physical balance scale is the concrete model that makes algebraic manipulation intuitive."
 difficulty: "meeting"
+duration: "1 lesson"
 hook: "Two bags of marbles balance three pencil cases on a scale. One bag of marbles balances one pencil case plus one eraser. How many erasers does one pencil case weigh? You just solved a simultaneous equation, without writing one."
 warmup: "A bag of marbles weighs the same as 5 erasers. Another bag weighs the same as 3 erasers. If I put both bags on one side, how many erasers balance them?"
-seo_title: "The Weighing Puzzle | Free MYP Maths Investigation"
+seo_title: "The Weighing Puzzle (Grades 7–8) | LearnLattice"
 seo_description: "Two bags of marbles balance three pencil cases on a scale. One bag of marbles balances one pencil case plus one eraser. How many erasers does one pencil case weigh?"
 teacher_moves:
   - title: "Hook first, instructions second"

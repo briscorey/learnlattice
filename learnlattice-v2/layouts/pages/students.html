@@ -1,10 +1,12 @@
 {{ define "main" }}
 
-{{ $allResources := where .Site.RegularPages "Section" "resources" }}
-{{ $explainers := where $allResources "Params.resource_types" "intersect" (slice "Visual Explainer") }}
-{{ $workedExamples := where $allResources "Params.resource_types" "intersect" (slice "Worked Example") }}
-{{ $games := where $allResources "Params.resource_types" "intersect" (slice "Interactive Game") }}
-{{ $examRevisions := where $allResources "Params.resource_types" "intersect" (slice "Exam Revision") }}
+{{ $allResources := partialCached "resources-live.html" site "live" }}
+{{ $st := partialCached "maths/static-tools.html" site "st" }}
+{{ $explainers := (where $allResources "Params.resource_types" "intersect" (slice "Explainer" "Visual Explainer")) | append $st.inter }}
+{{ $workedExamples := (where $allResources "Params.resource_types" "intersect" (slice "Worked Example")) | append $st.worked }}
+{{ $games := where $allResources "Params.resource_types" "intersect" (slice "Game" "Interactive Game") }}
+{{ $examRevisions := slice }}
+{{ range $allResources }}{{ if or (in (.Params.resource_types | default slice) "Exam Revision") (strings.Contains (.Params.game_url | default "") "/games/revision/") }}{{ $examRevisions = $examRevisions | append . }}{{ end }}{{ end }}
 
 <div class="sd">
 

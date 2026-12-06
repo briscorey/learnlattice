@@ -1,5 +1,5 @@
 ---
-title: "IDU: The Body in Motion. Biomechanics Meets Kinematics"
+title: "Body in Motion IDU: MYP Criteria B, C and D (Grades 8–9)"
 date: 2026-03-13
 description: "Students measure their own sprinting speed, reaction time, and jump height, then use physics equations and statistical analysis to investigate human performance limits. A math-science IDU connecting kinematics, biology, and data analysis through personal measurement."
 subjects:
@@ -14,7 +14,7 @@ year_levels:
   - "MYP Year 3"
   - "MYP Year 4"
 resource_types:
-  - "Investigation Pack"
+  - "IDU"
 tags:
   - "Interdisciplinary"
   - "Criterion B"
@@ -25,6 +25,7 @@ tags:
   - "Biology"
   - "Data Collection"
   - "Fieldwork"
+  - "Algebra"
 key-concepts:
   - "Relationships"
 related_concepts:
@@ -34,11 +35,12 @@ related_concepts:
 global-contexts:
   - "Identities and Relationships"
 statement_of_inquiry: "The relationship between physical variables in human movement can be modelled mathematically, but the models reveal as much about their limitations as they do about the body."
+reasoning_branch: "Thinking with models"
 difficulty: "meeting"
 duration: "4–5 lessons"
 hook: "Usain Bolt ran 100m in 9.58 seconds. His top speed was 44.72 km/h. But his average speed was only 37.6 km/h. Why the difference, and what does your own speed-time graph look like?"
 warmup: "Sprint 20 metres as fast as you can. Time it. Now calculate your average speed. Is that your top speed? Why not?"
-seo_title: "IDU Body in Motion | MYP Math-Science Biomechanics"
+seo_title: "Body in Motion IDU: MYP Criteria B, C and D (Grades 8–9)"
 seo_description: "Free MYP interdisciplinary unit: students investigate human performance using kinematics and statistics. 5-lesson investigation with criterion mapping."
 teacher_moves:
   - title: "Use their own data"

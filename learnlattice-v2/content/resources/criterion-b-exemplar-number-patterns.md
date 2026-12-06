@@ -1,5 +1,5 @@
 ---
-title: What Does Level 7 Look Like? Number Patterns
+title: "Number Patterns Exemplar: MYP Criterion B (Grades 7–8)"
 date: 2025-10-23
 description: Three real student responses to the same Criterion B investigation — annotated at levels 3-4, 5-6, and 7-8. See exactly what separates a surface-level answer from genuine mathematical justification.
 subjects:
@@ -11,7 +11,7 @@ year_levels:
 - MYP Year 2
 - MYP Year 3
 resource_types:
-- Investigation Pack
+  - "Exemplar"
 tags:
 - Criterion B
 - Assessment
@@ -19,15 +19,15 @@ tags:
 - Patterns
 - Algebra
 - Annotated Student Work
-key_concept: Logic
-global_context: Scientific and Technical Innovation
 key-concepts:
   - "Logic"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: Logical reasoning allows us to move from observing specific cases to justifying general rules — and the quality of that justification defines mathematical achievement.
 formula: T_n = 3n + 1
+reasoning_branch: "Numerical and abstract reasoning"
 difficulty: meeting
+duration: "1 lesson"
 download_url: ''
 download_label: Assessment Exemplar PDF
 hook: 'A pattern starts 4, 7, 10, 13, 16, … What separates checking a rule from proving it?'
@@ -100,7 +100,7 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "What Does Level 7 Look Like? Number Patterns | LearnLattice"
+seo_title: "Number Patterns Exemplar: MYP Criterion B (Grades 7–8) | LearnLattice"
 seo_description: "Three real student responses to the same Criterion B investigation — annotated at levels 3-4, 5-6, and 7-8."
 ---
 

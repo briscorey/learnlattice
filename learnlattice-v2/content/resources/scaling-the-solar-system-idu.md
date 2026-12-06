@@ -1,5 +1,5 @@
 ---
-title: "Scaling the Solar System"
+title: "Scaling the Solar System IDU: MYP Criteria B, C and D (Grades 6–7)"
 date: 2026-01-05
 description: "If Earth were a peppercorn, how far away would Neptune be? This interdisciplinary investigation uses proportional reasoning to build a scale model of the solar system, and reveals why our intuitions about space are always wrong."
 hook: "If Earth were a peppercorn, how far away would Neptune be?"
@@ -14,7 +14,7 @@ year_levels:
   - "MYP Year 1"
   - "MYP Year 2"
 resource_types:
-  - "Investigation Pack"
+  - "IDU"
 tags:
   - "Scale"
   - "Proportional Reasoning"
@@ -24,6 +24,8 @@ tags:
   - "Criterion B"
   - "Criterion C"
   - "Criterion D"
+  - "Number"
+reasoning_branch: "Thinking with models"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -113,7 +115,7 @@ journal_prompts:
 - Why is it important to use a consistent scale?
 - Which planet's distance was most shocking?
 - How does understanding scale change how you think about space travel?
-seo_title: "Scaling the Solar System | MYP Criterion B Space Science"
+seo_title: "Scaling the Solar System IDU: MYP Criteria B, C and D (Grades 6–7)"
 seo_description: "If Earth were a peppercorn, how far away would Neptune be? This interdisciplinary investigation uses proportional reasoning to build a scale model of…"
 differentiated:
   approaching: "Work through the guided version with scaffolded tables. Focus on describing the pattern you see."

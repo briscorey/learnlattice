@@ -1,5 +1,5 @@
 ---
-title: "Summative Task: Screen Time Survey"
+title: "Screen Time Survey Summative: MYP Criterion C (Grade 7)"
 date: 2026-03-30
 description: "A ready-to-use MYP Criterion C summative assessment for Grade 7 mathematics. Students analyse survey data about screen time, choose appropriate representations, and communicate their findings using correct mathematical language."
 hook: "You have raw survey data about how much screen time students in your year group get. How do you turn numbers into a story that people can actually understand?"
@@ -18,6 +18,8 @@ tags:
   - "Data Representation"
   - "Communication"
   - "Graphs"
+  - "Statistics & Probability"
+reasoning_branch: "Reasoning with data"
 key-concepts:
   - "Form"
 related_concepts:
@@ -27,7 +29,7 @@ global-contexts:
 statement_of_inquiry: "The way we communicate data shapes the conclusions people draw, which is why the choice of representation is itself a mathematical decision."
 difficulty: "meeting"
 duration: "55 minutes"
-seo_title: "MYP Criterion C Summative Task | Data Representation | Grade 7"
+seo_title: "Screen Time Survey Summative: MYP Criterion C (Grade 7) | LearnLattice"
 seo_description: "Free print-ready MYP Criterion C summative assessment for Grade 7 mathematics. Data representation and statistical communication with rubric and marking guide."
 teacher_moves:
   - title: "Emphasise representation choice, not just drawing skill"

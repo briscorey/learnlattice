@@ -1,5 +1,5 @@
 ---
-title: "IDU: Earthquake Risk. Where Should We Build?"
+title: "Earthquake Risk IDU: MYP Criteria B, C and D (Grades 7–8)"
 date: 2025-12-01
 description: "Students analyse real seismic data to map earthquake risk zones, calculate statistical probabilities of future events, and evaluate where it is safe to build infrastructure. A math-science IDU connecting earth science, statistics, and real-world decision making."
 subjects:
@@ -13,7 +13,7 @@ year_levels:
   - "MYP Year 2"
   - "MYP Year 3"
 resource_types:
-  - "Investigation Pack"
+  - "IDU"
 tags:
   - "Interdisciplinary"
   - "Criterion B"
@@ -24,6 +24,7 @@ tags:
   - "Plate Tectonics"
   - "Data Analysis"
   - "Risk Assessment"
+  - "Statistics & Probability"
 key-concepts:
   - "Systems"
 related_concepts:
@@ -33,11 +34,12 @@ related_concepts:
 global-contexts:
   - "Orientation in Space and Time"
 statement_of_inquiry: "Statistical analysis of historical data reveals patterns in Earth systems that allow us to assess risk, but the uncertainty inherent in natural systems means our predictions are always probabilistic, never certain."
+reasoning_branch: "Reasoning with data"
 difficulty: "meeting"
 duration: "4–5 lessons"
 hook: "In 2011, a magnitude 9.0 earthquake struck Japan, the fourth most powerful ever recorded. Scientists had predicted a major earthquake in the region, but not this big. Could mathematics have predicted it better?"
 warmup: "Here are earthquake magnitudes for a region over the past 100 years. Plot them on a timeline. Do you see a pattern, or is it random?"
-seo_title: "IDU Earthquake Risk Mapping | MYP Math-Science Statistics"
+seo_title: "Earthquake Risk IDU: MYP Criteria B, C and D (Grades 7–8)"
 seo_description: "Free MYP interdisciplinary unit: students analyse real seismic data to map earthquake risk using statistics and earth science. 5-lesson investigation pack."
 teacher_moves:
   - title: "Use real USGS data"

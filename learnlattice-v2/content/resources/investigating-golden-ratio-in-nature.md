@@ -1,5 +1,5 @@
 ---
-title: "Investigating Golden Ratio in Nature"
+title: "Golden Ratio in Nature: MYP Criterion B (Grades 8–9)"
 date: 2026-03-04
 description: "Students measure real objects, flowers, shells, body proportions, to investigate whether the golden ratio (≈ 1.618) genuinely appears in nature or whether the claim is overstated."
 subjects:
@@ -11,22 +11,24 @@ year_levels:
   - "MYP Year 4"
 math_topic: "Fractions"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion B"
   - "Ratio"
   - "Golden Ratio"
   - "Measurement"
   - "Nature"
+  - "Number"
 key-concepts:
   - "Relationships"
 global-contexts:
   - "Personal and Cultural Expression"
 statement_of_inquiry: "Mathematical relationships in nature can be investigated through careful measurement and critical analysis of claims."
+reasoning_branch: "Reasoning with data"
 difficulty: "exceeding"
 duration: "1–2 lessons"
 hook: "People say the golden ratio appears everywhere in nature. Is that actually true, or are we seeing what we want to see?"
-seo_title: "Investigating Golden Ratio in Nature | MYP Resource"
+seo_title: "Golden Ratio in Nature: MYP Criterion B (Grades 8–9) | LearnLattice"
 seo_description: "Students measure real objects, flowers, shells, body proportions, to investigate whether the golden ratio (≈ 1.618) genuinely appears in nature or…"
 teacher_moves:
   - title: "Let them measure before you explain"

@@ -1,5 +1,5 @@
 ---
-title: Why Does Dividing by a Half Make You Bigger?
+title: "Dividing by Fractions: MYP Criteria A, B and C (Grades 6–7)"
 date: 2025-10-23
 description: Most students can execute fraction division. Almost none can explain why it works. This investigation dismantles the 'flip and multiply' rule and rebuilds it from scratch, through measurement,
   grouping, and the question that should have been asked years earlier.
@@ -12,8 +12,9 @@ year_levels:
 - MYP Year 1
 - MYP Year 2
 difficulty: "approaching"
+duration: "1–2 lessons"
 resource_types:
-- Investigation Pack
+- "Investigation"
 tags:
 - Fractions
 - Division
@@ -21,12 +22,13 @@ tags:
 - Multiple Representations
 - Criterion A
 - Criterion C
-key_concept: Relationships
-global_context: Scientific and Technical Innovation
+- "Number"
+- "Criterion B"
+reasoning_branch: "Numerical and abstract reasoning"
 key-concepts:
-- Relationships
+- "Relationships"
 global-contexts:
-- Scientific and Technical Innovation
+- "Scientific and Technical Innovation"
 statement_of_inquiry: Understanding why an operation works is more powerful than knowing how to perform it.
 formula: a ÷ b = a × (1/b)
 download_url: ''
@@ -101,13 +103,13 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "Why Does Dividing by a Half Make You Bigger? | LearnLattice"
+seo_title: "Dividing by Fractions: MYP Criteria A, B and C (Grades 6–7)"
 seo_description: "Most students can execute fraction division. Almost none can explain why it works. This investigation dismantles the 'flip and multiply' rule and…"
 ---
 
 
 
-## The Hook
+## The Hook: Why Does Dividing by a Half Make You Bigger?
 
 Write on the board:
 

@@ -1,5 +1,5 @@
 ---
-title: "Pandemic Math: Modeling Disease Transmission"
+title: "Modelling Disease Spread: MYP Criteria B, C and D (Grades 8–9)"
 date: 2026-02-09
 description: "Students use real WHO epidemiological data to explore how diseases spread exponentially, build SIR models in spreadsheets, and evaluate how mathematical models informed public health decisions, discovering that exponential growth is the most dangerous pattern humans consistently fail to understand."
 subjects:
@@ -12,7 +12,7 @@ year_levels:
   - "MYP Year 3"
   - "MYP Year 4"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion B"
   - "Criterion D"
@@ -23,6 +23,9 @@ tags:
   - "Modelling"
   - "Public Health"
   - "Statistics"
+  - "Algebra"
+  - "Criterion C"
+reasoning_branch: "Thinking with models"
 key-concepts:
   - "Change"
 related_concepts:
@@ -33,7 +36,8 @@ related_concepts:
 global-contexts:
   - "Globalization and Sustainability"
 statement_of_inquiry: "Mathematical models of change reveal patterns that intuition cannot detect, empowering communities to act before it is too late."
-difficulty: "extended"
+difficulty: "exceeding"
+tier: "extended"
 flagship: true
 download_url: ""
 download_label: "Investigation Pack"
@@ -124,7 +128,7 @@ btc_practices:
   - "Visibly Random Groups"
   - "Vertical Non-Permanent Surfaces"
   - "Thinking Tasks"
-seo_title: "Pandemic Math: Modeling Disease Transmission | LearnLattice"
+seo_title: "Modelling Disease Spread: MYP Criteria B, C and D (Grades 8–9)"
 seo_description: "Students use real WHO epidemiological data to explore how diseases spread exponentially, build SIR models in spreadsheets, and evaluate how…"
 ---
 

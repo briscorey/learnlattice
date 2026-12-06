@@ -12,7 +12,7 @@ year_levels:
 - MYP Year 1
 - MYP Year 2
 resource_types:
-- Investigation Pack
+- Summative Task
 tags:
 - Criterion B
 - Assessment
@@ -20,166 +20,147 @@ tags:
 - Experimental Design
 - Annotated Student Work
 - Variables
-key_concept: Change
-global_context: Scientific and Technical Innovation
+key-concepts:
+  - "Change"
+related_concepts:
+  - "Evidence"
+  - "Function"
+global-contexts:
+  - "Scientific and Technical Innovation"
 statement_of_inquiry: Systematic investigation of the conditions that drive change in living things requires careful control of variables and honest evaluation of evidence.
 formula: growth rate = change in height ÷ number of days
 download_url: ''
 download_label: Assessment Pack PDF
-difficulty: Meeting
-duration: 1 lesson + homework
-hook: 'What makes criterion b assessment: what do plants need? worth investigating?'
-warmup: 'Show students a simple example related to criterion b assessment: what do plants need?. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
-timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
-  approaches and findings.'
-self_check:
-- level: Getting started
-  items:
-  - I can describe what we investigated
-- level: Making progress
-  items:
-  - I can explain the key patterns or relationships
-- level: Going deeper
-  items:
-  - I can use evidence to justify my conclusions
-- level: Extending
-  items:
-  - I can connect this to other topics or real-world situations
-sentence_starters:
-  approaching:
-  - I noticed that...
-  - The pattern I see is...
-  - My prediction was...
-  meeting:
-  - The evidence shows that...
-  - I can explain this because...
-  - Comparing the results...
-  exceeding:
-  - This connects to... because...
-  - If we changed the variable...
-  - The limitation of this approach is...
+difficulty: "meeting"
+duration: "1 lesson"
+hook: "A student claims that plants only need water and sunlight to grow. How would you design an experiment to find out?"
+warmup: "Show two bean seedlings grown for a week, one on a windowsill and one in a cupboard. The cupboard one is taller but pale. Ask: which plant grew 'better'? What would you need to measure to decide?"
+timeline: '0-10 min: Warmup and the claim. | 10-40 min: Students write their design (parts i to iv) individually. | 40-50 min: Peer check against the strand list. | Homework or later lessons: carry out the experiment for the Criterion C follow-up.'
+teacher_moves:
+- title: "Assess the plan, not the plant"
+  description: "Criterion B is about the design. Mark parts (i) to (iv) before anyone plants a seed. The two-week experiment then becomes the data for a separate Criterion C task."
+- title: "Ask 'how will you measure it?'"
+  description: "Most Level 3-4 plans say 'see which grows best'. One question, 'what number will you write down?', moves students towards a measurable dependent variable."
 misconceptions:
-- myth: Correlation means causation
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Just because two things happen together doesn't mean one causes the other.
-- myth: More data always means better results
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Data quality matters more than quantity. Controlled variables are essential.
-- myth: Living things always behave predictably
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Biological systems have natural variation. Repeat trials help account for this.
+- myth: "Plants grown in the dark grow less"
+  why: "Students expect light to make plants taller"
+  truth: "Seedlings in the dark often grow taller at first, using food stored in the seed to stretch towards light (etiolation), but they are pale and weak. Height alone can therefore mislead, which is why strong designs also measure leaf colour, leaf number or dry mass."
+- myth: "Plants get their food from the soil"
+  why: "Roots take things in, so soil looks like food"
+  truth: "Plants make their own food (glucose) by photosynthesis using light, water and carbon dioxide. From the soil they take water and small amounts of mineral ions, such as nitrates, that they need to make proteins."
 listen_for:
-- level: 3-4
-  phrase: 'Describes observations about criterion b assessment: what do plants need? without explanation'
-- level: 5-6
-  phrase: Explains patterns using evidence from the investigation
-- level: 7-8
-  phrase: Evaluates the method, identifies limitations, and connects to broader concepts
+- level: "3-4"
+  phrase: "I will grow one plant in the light and one in the dark and see which grows best"
+- level: "5-6"
+  phrase: "My independent variable is which condition is removed, I will measure height every 3 days, and I will keep the pot size, seed type and amount of water the same"
+- level: "7-8"
+  phrase: "Height alone could mislead because plants in the dark grow tall and pale, so I will also record leaf colour and dry mass at the end, with 5 plants per group to allow for variation"
 quick_check:
-- q: What is the key question this investigation explores?
-  a: 'Students should reference the central question of Criterion B Assessment: What Do Plants Need?'
-  type: recall
-- q: What evidence supports your conclusion?
-  a: Students should cite specific data or observations from their investigation
-  type: apply
-- q: How would your results change if you modified one variable?
-  a: Students should predict and justify based on their understanding
-  type: extend
+- type: recall
+  q: "What is the difference between the independent and the dependent variable?"
+  a: "The independent variable is the one you change on purpose (here, which condition the plants get). The dependent variable is the one you measure (for example, height or dry mass)."
+- type: apply
+  q: "Why does Response B use 3 plants per group instead of 1?"
+  a: "Individual plants vary naturally. Using several plants per group lets you calculate a mean and see whether differences between groups are bigger than the variation within a group."
+- type: extend
+  q: "Why might measuring dry mass be a better dependent variable than height?"
+  a: "Dry mass measures the actual amount of new material the plant has made. Height can be misleading because a plant in the dark grows tall and thin without making much new material."
 exit_ticket:
-- What is one thing you learned today that surprised you?
-- What question do you still have about this topic?
-- Rate your confidence from 1-5 on the key concept.
-journal_prompts:
-- 'Explain criterion b assessment: what do plants need? to someone who hasn''t studied it. What would you say?'
-- What was the hardest part of today's investigation? How did you work through it?
-- How does this topic connect to something you already knew?
-- If you could investigate one more question about this topic, what would it be?
+- "Write one testable question about what plants need."
+- "Name the independent variable, the dependent variable and two controlled variables for your question."
+- "Why can't you test 'water and sunlight' with only one plant in each condition?"
 differentiated:
-  approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
-  meeting: Complete the investigation independently. Explain the patterns you find using evidence.
-  exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
+  approaching: "Use the planning frame: question, prediction (I think... because...), variables table, numbered method."
+  meeting: "Write your plan without the frame, including how many plants you will use and how often you will measure."
+  exceeding: "Explain how you will make sure height does not mislead you, and how you will keep the no-water group from receiving any moisture."
 seo_title: "Criterion B Assessment: What Do Plants Need? | LearnLattice"
-seo_description: "A Criterion B science assessment for Grade 6 where students design an experiment to test what conditions plants need to grow."
+seo_description: "A Grade 6 MYP science Criterion B task: design an experiment to test what plants need to grow. Three annotated student plans at Levels 3-4, 5-6 and 7-8, plus a Criterion C follow-up."
+lastmod: 2026-12-05
 ---
-
-
 
 ## The Assessment Task
 
 ### What Do Plants Need to Grow?
 
-A student claims: "Plants only need water and sunlight to grow."
+A student claims: **"Plants only need water and sunlight to grow."**
 
-**Part (i):** Design an experiment to test whether this claim is true. Identify the variable you will test, and explain what you will keep the same.
+Design an experiment to test this claim. Your plan will be assessed using **Criterion B: Inquiring and designing**.
 
-**Part (ii):** Carry out your experiment over 2 weeks. Collect data by measuring plant height every 3 days. Present your data in a table and a graph.
+**Part (i): The problem (strand i).** Outline the question your experiment will test.
 
-**Part (iii):** Describe the pattern in your results. Does your data support the student's claim?
+**Part (ii): Prediction (strand ii).** Outline a testable prediction and explain it using what you know about plants.
 
-**Part (iv):** Evaluate your experiment. What could you do differently to make your results more reliable?
+**Part (iii): Variables and data (strand iii).** Outline how you will change the independent variable, what you will measure, what you will keep the same, and how you will collect enough data.
 
----
+**Part (iv): Method (strand iv).** Write a step-by-step method that someone else could follow, including the equipment and any safety points.
 
-## Student Response A. Achieving Level 3-4
-
-> **Design:** I grew one plant with water and sunlight, and one plant with just water (no sunlight). I measured them every 3 days.
->
-> **Data:** The plant with sunlight grew to 12 cm. The plant without sunlight grew to 4 cm and was yellow.
->
-> **Conclusion:** Plants need sunlight to grow properly.
->
-> **Evaluation:** I could use more plants next time.
-
-### Commentary
-
-The student designs a valid comparison but tests only one variable (light). The data is collected but presented without a proper table or graph. The conclusion follows from the evidence but doesn't address the full claim (which also mentions "only" water and sunlight — what about soil/nutrients?). The evaluation is minimal.
-
-**What would move this to 5-6:** Use a proper data table with multiple measurements. Test more than one variable. Present a graph. Explain what "more reliable" means specifically (replication).
+**Criterion C follow-up (after the experiment):** present your results in a table and a graph, describe the pattern, say whether your prediction was supported, and suggest improvements. This part is assessed separately with Criterion C.
 
 ---
 
-## Student Response B. Achieving Level 5-6
+## Student Response A. Achieving Level 3–4
 
-> **Design:** I set up 4 groups of plants (3 plants each):
-> - Group A: Water + sunlight + soil (control)
-> - Group B: Water + sunlight + no soil (grown in cotton wool)
-> - Group C: Water + no sunlight + soil
-> - Group D: No water + sunlight + soil
+> **(i)** Do plants need sunlight?
 >
-> **Independent variable:** The condition removed (soil, light, or water)
-> **Dependent variable:** Plant height after 14 days
-> **Controlled variables:** Same seed type, same pot size, same amount of water (for groups A, B, C), same location (for groups A, B, D)
+> **(ii)** I think the plant with sunlight will grow better.
 >
-> **Data:** [Table with measurements at day 0, 3, 6, 9, 12, 14 for all groups. Line graph with 4 series.]
+> **(iii)** I will change the sunlight. I will measure how tall they get.
 >
-> **Conclusion:** Group A (all conditions) grew tallest. Group B (no soil) grew but was smaller and weaker. Group C (no light) grew slightly but was pale and thin. Group D (no water) died by day 6. Plants need water, light, AND soil/nutrients to grow well — the student's claim is partially incorrect.
->
-> **Evaluation:** 3 plants per group is better than 1, but I should have used more to calculate a meaningful average. Some plants in the same group grew at different rates, which suggests natural variation.
+> **(iv)** Put one plant on the windowsill and one in the cupboard. Water them. Measure them every 3 days for 2 weeks.
 
 ### Commentary
 
-Excellent experimental design testing the full claim systematically. The control group is identified. Multiple data points create a clear growth curve. The conclusion directly addresses the original claim with evidence. The evaluation demonstrates understanding of sample size and natural variation.
+The question is testable but only covers part of the claim (light), and says nothing about soil or nutrients, even though the claim says "only". The prediction has no reason. The variables are partly identified: the dependent variable is clear, but there are no controlled variables and only one plant per condition. The method could be followed, but "water them" does not say how much, so it would not be a fair test.
+
+**What would move this to 5–6:** test the whole claim (include soil), add a reason to the prediction ("because plants need light for photosynthesis"), list controlled variables, and use several plants per group.
 
 ---
 
-## Student Response C. Achieving Level 7-8
+## Student Response B. Achieving Level 5–6
 
-> [Includes everything from Response B, plus:]
+> **(i)** Do plants need anything other than water and sunlight to grow well, for example soil?
 >
-> **Extended analysis:** I calculated the growth rate for each group (cm per day) and found that Group A grew at 0.86 cm/day while Group B (no soil) grew at 0.54 cm/day. 63% of the control rate. This suggests soil contributes to growth but is not strictly necessary for germination.
+> **(ii)** I predict that plants with water, sunlight and soil will grow tallest, because plants use light to make food by photosynthesis and get minerals from the soil.
 >
-> The claim "plants only need water and sunlight" is an oversimplification. Plants can germinate and grow short-term without soil (hydroponics proves this), but they need mineral nutrients for sustained healthy growth. My experiment only lasted 14 days — a longer experiment might show Group B declining further.
+> **(iii)** Independent variable: which condition is removed (soil, light or water). Dependent variable: plant height in cm, measured every 3 days for 14 days. Controlled variables: same type of seed, same pot size, same amount of water (20 mL every 2 days, except the no-water group), same room temperature. I will use 3 plants in each group so I can work out an average.
 >
-> **Evaluation:** My biggest source of error was measuring height. I wasn't sure whether to measure to the top of the stem or the top of the highest leaf. I should have defined this before starting. Also, Group D (no water) was next to the other groups and may have received some humidity. Next time I would isolate it completely.
+> **(iv)** Method:
+> 1. Plant 12 bean seeds in identical pots, 3 per group.
+> 2. Group A: water + light + soil (control). Group B: water + light, cotton wool instead of soil. Group C: water + soil, in a dark cupboard. Group D: light + soil, no water.
+> 3. Water groups A, B and C with 20 mL every 2 days.
+> 4. Measure each plant's height with a ruler every 3 days and record it in a table.
+> 5. Wash hands after handling soil.
 
 ### Commentary
 
-This response demonstrates scientific maturity: calculating growth rates allows quantitative comparison between groups. The critique of the original claim is nuanced — distinguishing between germination and sustained growth, and connecting to real-world hydroponics. The evaluation identifies specific, non-obvious sources of error (measurement definition, humidity contamination) and proposes practical solutions.
+A systematic design that tests the full claim, with a control group, a reasoned prediction, clear variables and replication (3 plants per group). The method is repeatable. It falls short of 7–8 because the student has not defined how height will be measured, has not considered that dark-grown plants may grow tall and pale (so height could mislead), and does not explain why 3 plants is enough.
+
+---
+
+## Student Response C. Achieving Level 7–8
+
+> **(i)** The claim says plants need *only* water and sunlight. So my question is: does removing soil, light or water affect the healthy growth of bean seedlings over 14 days? I am testing each part of the claim separately, with a control that has everything.
+>
+> **(ii)** I predict the control group will make the most new growth. Light is needed for photosynthesis to make glucose; water is needed for photosynthesis and to keep cells firm; soil provides mineral ions such as nitrates, which plants need to make proteins. However, I predict the no-soil group will still grow for the first two weeks, because the seed contains a food store, so the claim may *look* true in a short experiment. I also predict the dark group will grow **taller** than expected but pale, because seedlings stretch towards light using their food store.
+>
+> **(iii)** Independent variable: the condition removed (none, soil, light, water). Dependent variables: height (cm, from the soil surface to the tip of the stem, measured every 3 days), number of leaves, leaf colour (using a green-to-yellow colour card), and dry mass at day 14. I am measuring more than height because height alone could mislead for the dark group. Controlled variables: seed variety and size, pot size, volume of water (20 mL every 2 days), temperature, the position of the light groups on the same windowsill. I will use 5 plants per group so one unusual plant does not distort the mean, and so I can see whether differences between groups are bigger than the variation within each group.
+>
+> **(iv)** Method:
+> 1. Choose 20 bean seeds of similar size and soak them overnight.
+> 2. Plant 5 per group: A control (soil, light, water); B cotton wool instead of soil (light, water); C soil and water in a dark cupboard at the same temperature; D soil and light, no water, with the pots on a separate tray so they do not take up water from the others.
+> 3. Water A, B and C with 20 mL every 2 days using a measuring cylinder.
+> 4. Every 3 days, measure height with a ruler, count leaves and match leaf colour against the colour card.
+> 5. On day 14, remove each plant, wash off the soil, dry it in a low oven or on a warm windowsill for several days, and weigh it.
+> 6. Safety: wash hands after handling soil and seeds (some packet seeds are treated with fungicide), and wipe up water spills.
+
+### Commentary
+
+This plan addresses every strand at the highest level. The question tests the claim part by part. The prediction is reasoned with scientific knowledge and even anticipates results that could mislead (the seed's food store, etiolation). The choice of several dependent variables is justified, the measurement of height is defined, replication is justified, and the method controls a subtle variable (the no-water group taking up moisture from neighbouring trays). Someone else could repeat it exactly.
 
 ---
 
 ## Teaching Notes
 
-This task is ideal for Grade 6 because the science is accessible (plants grow) and the experimental design skills transfer to every future investigation. The annotated responses show students that "designing an experiment" is not about following a recipe — it's about making decisions about variables, controls, and reliability.
+This task suits Grade 6 because the science is accessible and the design decisions transfer to every later investigation. Mark parts (i) to (iv) as the Criterion B task, then run the experiment and use the data for a Criterion C task. The annotated plans show students that "designing an experiment" is about making decisions, not following a recipe.
 
-Pairs with: "The Seed Race" germination investigation.
+Pairs with: [The Seed Race](/resources/grade-6-seed-race-investigation/) germination investigation and the [germination virtual lab](/labs/germination/).

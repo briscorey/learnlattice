@@ -116,7 +116,7 @@
 
 - page: resources/geometry-review-g6
   what: Em-dash damage in title and stage headings repaired
-  contains: ['title: "Geometry Review: Grade 6"', "**Stage 1: Perimeter.**"]
+  contains: ['title: "Geometry Review Game: MYP Criterion A (Grade 6)"', "**Stage 1: Perimeter.**"]
   forbid: ["Geometry Review. Grade 6", "**Stage 1. Perimeter**."]
 
 - page: resources/grade-6-place-value-detectives
@@ -339,15 +339,11 @@
   fmt: "d"
   contains: ["100, 102, 104, 106"]
 
-- page: resources/does-height-predict-shoe-size
+- page: resources/grade-8-scatter-graphs-investigation  # moved from does-height-predict-shoe-size (merged by G)
   what: Em-dash damage and title-inserted template text repaired
-  contains: ["- Height (cm): measure", "(age: older children"]
+  contains: ["- Foot length (cm): trace", "(age: older children"]
   forbid: ["correlated. not because", "(age. older", "Describes observations about does height", "central question of Does Height", "squared distances. it typically"]
 
-- page: resources/equation-quest-game
-  what: Em-dash damage in stage list repaired
-  contains: ["1. **Identify:** Name the parts"]
-  forbid: ["**Identify**. Name", "**Brackets**. Expand"]
 - page: resources/fraction-fighter-game
   what: Em-dash damage in stage list repaired
   contains: ["1. **See It:** Identify"]
@@ -392,13 +388,13 @@
   expect: "190"
   fmt: ".0f"
 
-- page: resources/grade-9-statistical-sampling-investigation
+- page: resources/how-many-fish-in-the-lake  # moved from grade-9-statistical-sampling-investigation (merged by G)
   what: Butterfly capture-recapture estimate N = M S / R
   compute: "200*150/30"
   expect: "1,000"
   fmt: ",.0f"
-  contains: ["N = (200 × 150) / 30 = 1,000 butterflies."]
-- page: resources/grade-9-statistical-sampling-investigation
+  contains: ["N ≈ (200 × 150) / 30 = 1,000 butterflies."]
+- page: resources/how-many-fish-in-the-lake  # moved from grade-9-statistical-sampling-investigation (merged by G)
   what: Marks from earlier trials must be cleared; outdated porpoise figure and em-dash damage removed
   contains: ["wipe off the dots or use a different colour of mark"]
   forbid: ["fewer than 1,000 individuals remain", "**Fisheries management**. setting"]

@@ -1,5 +1,5 @@
 ---
-title: What Does Level 7 Look Like? Geometric Growth
+title: "Geometric Growth Exemplar: MYP Criterion B (Grades 8–9)"
 date: 2025-10-09
 description: Fold a piece of paper in half. How many times can you fold it? Three student responses — annotated at levels 3-4, 5-6, and 7-8. Explore the power of exponential growth through this deceptively
   simple question.
@@ -12,7 +12,7 @@ year_levels:
 - MYP Year 3
 - MYP Year 4
 resource_types:
-- Investigation Pack
+  - "Exemplar"
 tags:
 - Criterion B
 - Assessment
@@ -20,15 +20,15 @@ tags:
 - Exponential Growth
 - Algebra
 - Annotated Student Work
-key_concept: Relationships
-global_context: Scientific and Technical Innovation
 key-concepts:
   - "Relationships"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: Relationships that appear simple at first can produce results that defy human intuition — and mathematical reasoning is the only reliable tool for predicting them.
 formula: layers = 2^n · thickness = 0.1 × 2^n mm
+reasoning_branch: "Thinking with models"
 difficulty: exceeding
+duration: "1 lesson"
 download_url: ''
 download_label: Assessment Exemplar PDF
 hook: 'A sheet of paper is 0.1 mm thick. If you could fold it in half 42 times, how thick would it be?'
@@ -101,7 +101,7 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "What Does Level 7 Look Like? Geometric Growth | LearnLattice"
+seo_title: "Geometric Growth Exemplar: MYP Criterion B (Grades 8–9) | LearnLattice"
 seo_description: "Fold a piece of paper in half. How many times can you fold it? Three student responses — annotated at levels 3-4, 5-6, and 7-8."
 ---
 

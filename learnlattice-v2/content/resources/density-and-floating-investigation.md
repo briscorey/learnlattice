@@ -20,11 +20,16 @@ tags:
   - "Measurement"
   - "Criterion B"
   - "Criterion C"
+  - "Criterion A"
 key-concepts:
   - "Relationships"
+related_concepts:
+  - "Form"
+  - "Patterns"
+  - "Evidence"
 global-contexts:
   - "Scientific and Technical Innovation"
-statement_of_inquiry: "The relationship between mass and volume determines whether objects float or sink — and appearances can be misleading."
+statement_of_inquiry: "The relationship between mass and volume determines whether objects float or sink, and appearances can be misleading."
 formula: "density = mass ÷ volume (ρ = m/V)"
 download_url: ""
 download_label: "Investigation Pack PDF"
@@ -67,13 +72,14 @@ misconceptions:
     including air inside is less than water.
 - myth: All metals sink
   why: Most metals we encounter are dense and do sink
-  truth: Aluminium foil can be shaped into a boat that floats. Sodium metal actually
-    floats on water because its density is 0.97.
+  truth: Aluminium foil can be shaped into a boat that floats. Sodium metal has a density
+    of only 0.97 g/cm³ and floats on water (it also reacts violently with water, so this
+    is a fact to discuss, never a demonstration for students).
 - myth: Water always has density 1.0
   why: Pure water at room temperature is approximately 1.0 g per cm cubed
   truth: Salt water is denser than fresh water, which is why you float more easily
     in the sea. Temperature also changes water density.
-timeline: '0-5 min: Predict — will the peeled orange float? | 5-10 min: Demo — test
+timeline: '0-5 min: Predict: will the peeled orange float? | 5-10 min: Demo: test
   the prediction. | 10-25 min: Groups measure mass and volume of 5 objects, calculate
   density. | 25-35 min: Predict float or sink for each, then test. | 35-45 min: Why
   does shape matter? The aluminium foil boat. | 45-50 min: Exit reflection.'
@@ -93,10 +99,10 @@ listen_for:
 - level: 3-4
   phrase: The heavy ones sink
 - level: 5-6
-  phrase: It is not about mass, it is about density — mass divided by volume
+  phrase: It is not about mass, it is about density, mass divided by volume
 - level: 7-8
-  phrase: The density ratio determines how much of the object sits below the surface
-   . an object with density 0.6 will be 60 percent submerged
+  phrase: The density ratio determines how much of the object sits below the surface,
+    so an object with density 0.6 g/cm³ floats 60 percent submerged in fresh water
 warm_up:
   title: Heavy or light?
   activity: 'Rank these 5 objects from heaviest to lightest: a brick, a football,
@@ -113,11 +119,11 @@ quick_check:
   a: Density = mass ÷ volume
 - type: apply
   q: A block has mass 60g and volume 20cm³. Will it float in water?
-  a: Density = 3.0 g/cm³ — it sinks (greater than 1.0)
+  a: Density = 60 ÷ 20 = 3.0 g/cm³, so it sinks (greater than 1.0 g/cm³)
 - type: extend
   q: Why does ice float on water even though both are H₂O?
   a: Ice is less dense because water molecules form a crystal structure with gaps
-parent_summary: 'Your child is learning about density — why some objects float and
+parent_summary: 'Your child is learning about density: why some objects float and
   others sink. They will measure mass and volume, calculate density, and predict whether
   objects float before testing. Ask them: why does a peeled orange sink when the whole
   orange floats?'
@@ -140,6 +146,7 @@ journal_prompts:
 hook: "An orange floats. Peel it, and it sinks. Same orange. Why?"
 seo_title: "The Sinking Orange | MYP Physics Crit B & Crit C | Grade 6-7"
 seo_description: "An orange floats in water. Peel it and it sinks. Why would removing material make something heavier?"
+lastmod: 2026-12-05
 ---
 
 ## The Hook
@@ -158,7 +165,7 @@ The room goes quiet. Then the theories start. This is the investigation.
 
 Density is the relationship between mass and volume: \\(\rho = \frac{m}{V}\\).
 
-The orange peel is full of tiny air pockets — it acts like a life jacket. The peel is less dense than water. The fruit inside is denser than water. With the peel on, the average density of the whole orange is slightly less than water, so it floats. Remove the peel and the remaining fruit is denser than water, so it sinks.
+The orange peel is full of tiny air pockets, so it acts like a life jacket. The peel is less dense than water. The fruit inside is denser than water. With the peel on, the average density of the whole orange is slightly less than water, so it floats. Remove the peel and the remaining fruit is denser than water, so it sinks.
 
 ### Why this matters:
 An object floats if its density is **less** than the fluid it's in. It sinks if its density is **greater**. This is why steel ships float (they contain enough air to make their average density less than water) and why a solid steel ball sinks.
@@ -167,24 +174,24 @@ An object floats if its density is **less** than the fluid it's in. It sinks if 
 
 ## Tiered Tasks
 
-### Part A: Criterion C (Levels 1-4)
+### Part A: Criterion C (Levels 1–4)
 
 1. Measure the mass and volume of 5 different objects (use a balance and water displacement).
 2. Calculate the density of each: \\(\rho = \frac{m}{V}\\).
 3. Predict whether each will float or sink in water (density of water = 1.0 g/cm³). Test your predictions.
 
-### Part B: Criterion B (Levels 3-6)
+### Part B: Criterion B (Levels 3–6)
 
-Create 5 different salt solutions with increasing concentration (e.g., 0g, 10g, 20g, 30g, 40g of salt per 200mL of water).
-1. Test whether a grape (or small potato) floats or sinks in each solution
-2. Record your results
+You will make 5 salt solutions with increasing concentration (for example, 0 g, 10 g, 20 g, 30 g and 40 g of salt in 200 mL of water) and test whether a grape (or a small piece of potato) floats or sinks in each.
+1. Before you start, write a testable prediction with a scientific reason, and list your independent, dependent and controlled variables
+2. Carry out the test and record your results
 3. Describe the pattern between salt concentration and floating/sinking
 4. State a general rule about how dissolved salt affects the density of water
 
-### Part C: Criterion B (Levels 5-8)
+### Part C: Criterion A (Levels 5–8)
 
-The Dead Sea has a salt concentration of approximately 34%. Regular seawater is about 3.5%.
-1. Using your experimental data, predict the density of Dead Sea water
+The Dead Sea has a salt concentration of about 34%. Ordinary seawater is about 3.5%.
+1. Using your experimental results, predict whether Dead Sea water is more or less dense than seawater, and explain why. (Its measured density is about 1.24 g/cm³, compared with about 1.03 g/cm³ for seawater.)
 2. A person with an average body density of 1.01 g/cm³ will float in the Dead Sea but might sink in a freshwater lake. Explain why, using the concept of density
 3. Justify why the relationship between density and floating/sinking is a general principle that applies to ALL fluids, not just water (give an example from a different context)
 
@@ -192,6 +199,8 @@ The Dead Sea has a salt concentration of approximately 34%. Regular seawater is 
 
 ## Teaching Notes
 
-Buy oranges for this lesson. It costs almost nothing and the demonstration is genuinely surprising — even teachers are often caught off guard by it. Have students predict before you peel. Write predictions on the board. The reveal is the lesson.
+Buy oranges for this lesson. It costs almost nothing and the demonstration is genuinely surprising: even teachers are often caught off guard by it. Have students predict before you peel. Write predictions on the board. The reveal is the lesson.
 
-This investigation is ideal for Grade 6-7 because it connects mathematics (measurement, calculation, division) to science (density, buoyancy) without requiring advanced concepts. The salt solution experiment in Part B works well as a lab activity with minimal equipment.
+This investigation is ideal for Grade 6-7 because it connects mathematics (measurement, calculation, division) to science (density, buoyancy) without requiring advanced concepts. The salt solution experiment in Part B works well as a lab activity with minimal equipment. The [Density Dash game](/resources/density-dash-game/) and the [density virtual lab](/labs/density/) give extra practice with the calculation.
+
+**Safety:** this is a low-risk practical. Wipe up water spills straight away so nobody slips, take care with glass measuring cylinders (lower objects in gently rather than dropping them), and do not eat the fruit or vegetables used in the lab.

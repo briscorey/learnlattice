@@ -1,5 +1,5 @@
 ---
-title: "The Heat Island Effect: Mapping Temperature in Our Community"
+title: "The Heat Island Effect: MYP Criteria B, C and D (Grades 7–8)"
 date: 2025-11-17
 description: "Students measure temperatures across their school and local community (asphalt, grass, shade, buildings) to map urban heat islands, analyse patterns with statistics, and evaluate how urban planning decisions impact local climate and equity."
 subjects:
@@ -12,7 +12,7 @@ year_levels:
   - "MYP Year 2"
   - "MYP Year 3"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion B"
   - "Criterion C"
@@ -23,6 +23,8 @@ tags:
   - "Cross-Disciplinary"
   - "Data Collection"
   - "Fieldwork"
+  - "Statistics & Probability"
+reasoning_branch: "Reasoning with data"
 key-concepts:
   - "Relationships"
 related_concepts:
@@ -123,7 +125,7 @@ btc_practices:
   - "Visibly Random Groups"
   - "Vertical Non-Permanent Surfaces"
   - "Thinking Tasks"
-seo_title: "The Heat Island Effect: Mapping Temperature in Our Community"
+seo_title: "The Heat Island Effect: MYP Criteria B, C and D (Grades 7–8)"
 seo_description: "Students measure temperatures across their school and local community (asphalt, grass, shade, buildings) to map urban heat islands, analyse patterns…"
 ---
 

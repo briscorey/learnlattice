@@ -1,9 +1,11 @@
 ---
 title: "Investigating Biodiversity in Two Habitats"
 date: 2025-12-30
-description: "Students use quadrats and transects to compare species richness and abundance between two habitats, calculating Simpson's diversity index."
+description: "Students design a fair comparison of a mown lawn and an unmown field margin using quadrats, then calculate species richness and Simpson's diversity index to decide which habitat is more biodiverse."
+hook: "The school lawn is green from edge to edge, and the scruffy strip by the fence looks messy. Which one holds more life? Design a fair test to find out."
 subjects:
   - "Ecology"
+  - "Science"
 year_levels:
   - "Grade 7"
   - "Grade 8"
@@ -13,56 +15,59 @@ resource_types:
   - "Investigation Pack"
 tags:
   - "Criterion B"
+  - "Criterion C"
   - "Ecology"
   - "Investigation"
   - "Variables"
   - "Data Collection"
 key-concepts:
   - "Relationships"
+related_concepts:
+  - "Environment"
+  - "Interaction"
 global-contexts:
-  - "Scientific and Technical Innovation"
-statement_of_inquiry: "Scientific investigation requires controlling variables, collecting reliable data, and drawing evidence-based conclusions."
+  - "Globalization and Sustainability"
+statement_of_inquiry: "The way humans manage land changes the relationships between organisms, and careful sampling lets us measure that change."
 difficulty: "meeting"
-duration: "1–2 lessons"
-hook: "Students use quadrats and transects to compare species richness and abundance between two habitats, calculating Simpson'"
-seo_title: "Investigating Biodiversity in Two Habitats | LearnLattice"
-seo_description: "Students use quadrats and transects to compare species richness and abundance between two habitats, calculating Simpson's diversity index."
+duration: "2 lessons"
+seo_title: "Biodiversity in Two Habitats | Quadrats and Simpson's Index | MYP Criterion B"
+seo_description: "Students design a quadrat survey comparing a mown lawn and an unmown margin, then calculate species richness and Simpson's index. Free MYP Grades 7-8."
 teacher_moves:
-  - title: "Let them measure before you explain"
-    description: "Students should collect data first. The formula or concept should emerge from their measurements, not precede them. Resist the urge to front-load the theory."
-  - title: "Think-pair-share the key question"
-    description: "30 seconds silent thinking, then pair discussion, then whole-class share. This ensures every student engages with the central question, not just the confident ones."
-  - title: "Claim-evidence-reasoning"
-    description: "Push students beyond description. Ask: What is your claim? What evidence supports it? Why does that evidence support your claim? This structure separates 3-4 work from 5-6 work."
-timeline: '0-5 min: Present the phenomenon or question. Students predict. | 5-10 min: Warmup discussion in pairs. | 10-35 min: Main investigation — students collect data or work through the task. | 35-45 min: Class discussion — share findings, address misconceptions. | 45-50 min: Exit ticket.'
-warmup: "Show students a simple example related to the topic. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion."
+  - title: "Let them design the sampling"
+    description: "Give the question and the equipment, not the method. Groups must decide how many quadrats, where to put them and how to make placement random. Comparing their plans is the Criterion B lesson."
+  - title: "Identify to 'species A, B, C' if needed"
+    description: "Students do not need Latin names. A photo card of the ten commonest plants, or simply labelling unknown plants 'species A, B, C' consistently, is enough for a valid comparison."
+  - title: "Pool the class data"
+    description: "Five quadrats per group is a small sample. Combining groups shows how much single quadrats vary and makes the comparison more convincing."
+timeline: "Lesson 1: 0-10 min: The question and predictions. | 10-25 min: Groups plan the sampling and safety. | 25-50 min: Fieldwork in both habitats. | Lesson 2: Pool data, calculate richness and Simpson's index, evaluate."
+warmup: "Look at two photos: a golf-course lawn and a wildflower meadow. Predict which has more kinds of plants and insects, and write one reason."
 misconceptions:
-- myth: "If I flip heads 5 times, tails is due next"
-  why: "Humans see patterns in randomness"
-  truth: "Each flip is independent. The coin has no memory. This is called the gambler's fallacy."
-- myth: "Fair means equal outcomes every time"
-  why: "Students confuse theoretical and experimental probability"
-  truth: "Fair means equal probability, not equal results. Short experiments can look unfair even with a fair game."
-- myth: "More trials always give exactly the right answer"
-  why: "The law of large numbers is often oversimplified"
-  truth: "More trials get CLOSER to the theoretical probability, but experimental results always vary."
+  - myth: "Green and tidy means healthy and full of life"
+    why: "Neat lawns look well cared for"
+    truth: "Frequent mowing removes flowers and favours a few grasses, so a lawn usually has fewer species than an unmown margin."
+  - myth: "More individuals means more biodiversity"
+    why: "A crowded quadrat looks rich"
+    truth: "Biodiversity depends on how many species there are and how evenly the individuals are spread among them. 150 grass plants of one species is not diverse."
+  - myth: "One quadrat is enough to describe a habitat"
+    why: "Sampling feels like counting everything"
+    truth: "Single quadrats vary a lot. Several random quadrats per habitat give a more representative sample."
 self_check:
 - level: Getting started
   items:
   - I understand what the investigation is asking
-  - I have started collecting data or working through the problem
+  - I have recorded my first results in the table
 - level: Building understanding
   items:
-  - I can describe the pattern or relationship I found
-  - I used a systematic approach to organise my work
+  - I can describe the pattern in my results
+  - I used a fair, systematic method
 - level: Going deeper
   items:
-  - I can explain WHY the pattern works, not just describe it
-  - I verified my findings with additional cases or evidence
+  - I can explain the pattern using scientific ideas
+  - I checked my results against other groups or repeats
 - level: Pushing further
   items:
-  - I can generalise my findings or connect them to other contexts
-  - I can evaluate limitations of my approach
+  - I can apply the idea to a new situation
+  - I can evaluate the limitations of my method
 sentence_starters:
   describing:
   - "I observed that..."
@@ -77,75 +82,106 @@ sentence_starters:
   - "This conclusion is valid because..."
   - "The limitation of this finding is..."
 listen_for:
-- level: "3-4"
-  phrase: "Describes observations without connecting them to an explanation"
-- level: "5-6"
-  phrase: "Explains the pattern or relationship using evidence from the investigation"
-- level: "7-8"
-  phrase: "Evaluates the method, identifies limitations, and connects findings to broader scientific principles"
+  - level: "3-4"
+    phrase: "There were more kinds of plants in the long grass"
+  - level: "5-6"
+    phrase: "The margin had 8 species and a Simpson's index of 0.78, the lawn 4 species and 0.34, so the margin is more diverse because it is not mown"
+  - level: "7-8"
+    phrase: "We used random coordinates and five quadrats per habitat, but the margin is also shadier, so mowing is not the only variable that differs"
 exit_ticket:
-- "Is a game where Player A wins on 1-2-3 and Player B wins on 4-5-6 fair? Explain."
-- "If you flip a coin 10 times and get 8 heads, does that prove the coin is unfair? Why or why not?"
-- "Rate your confidence: 1 (not sure) to 5 (totally got it)."
+  - "Which habitat was more biodiverse? Give two numbers from your results as evidence."
+  - "Name one variable, apart from mowing, that differs between the two habitats and could affect your conclusion."
+  - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 quick_check:
-- type: recall
-  q: "What was the main question this investigation explored?"
-  a: "Students should identify the central inquiry question"
-- type: apply
-  q: "What evidence from your investigation supports your conclusion?"
-  a: "Students should cite specific data or observations"
-- type: extend
-  q: "How would your results change if you modified one variable?"
-  a: "Students should predict and justify based on their understanding"
+  - type: "recall"
+    q: "What is the difference between species richness and species diversity?"
+    a: "Richness is the number of different species; diversity also takes into account how evenly the individuals are spread among those species."
+  - type: "apply"
+    q: "A quadrat holds 120 grass, 15 clover, 10 daisy and 5 dandelion plants. Calculate Simpson's index."
+    a: "N = 150; D = 1 - [(120/150)² + (15/150)² + (10/150)² + (5/150)²] = 1 - 0.656 ≈ 0.34."
+  - type: "extend"
+    q: "The council wants to mow road verges less often. What evidence from an investigation like yours would support or oppose this?"
+    a: "Higher richness and Simpson's index in unmown verges would support it; students should also consider safety, sight lines and how to make the comparison fair."
 differentiated:
-  approaching: "Follow the guided procedure step by step. Focus on making careful observations and recording data accurately."
-  meeting: "Complete the investigation independently. Explain the patterns you find using evidence and scientific reasoning."
-  exceeding: "Design an extension experiment to test a related question. Evaluate your method and identify limitations."
-journal_prompts:
-- "What was the most surprising thing you discovered today?"
-- "What strategy did you use, and would you change it next time?"
-- "How does this investigation connect to something you already knew?"
-- "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "Investigating Biodiversity in Two Habitats" — a ecology investigation designed for Grade 7 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+  approaching: "Use the given method and the sample data. Calculate species richness for each habitat and state which is more diverse."
+  meeting: "Design your own sampling method, collect data and calculate Simpson's index for both habitats."
+  exceeding: "Add a transect from lawn into margin, plot how diversity changes along it, and evaluate which other variables (light, trampling, soil moisture) you would need to measure."
+parent_summary: "Your child compared the plant life in a mown lawn and an unmown strip using square frames called quadrats, then calculated a diversity index. Ask them: which habitat had more species, and why might mowing make a difference?"
 ---
 
-## Overview
+## The Question
 
-Students use quadrats and transects to compare species richness and abundance between two habitats, calculating Simpson's diversity index.
+**Does mowing reduce plant biodiversity?** Compare a regularly mown lawn with an unmown field margin, verge or wild strip on the school grounds.
 
-## The Investigation
+Before you start, write a prediction and a scientific reason for it.
 
-### Research Question
-Students formulate a testable research question and identify independent, dependent, and controlled variables.
+---
 
-### Method Design
-Students design a fair test, select appropriate equipment, plan data collection, and consider safety.
+## Plan Your Investigation (Criterion B)
 
-### Data Collection
-Students carry out the experiment, recording quantitative data in appropriate tables with units and repeats.
+Your plan must answer these questions:
 
-### Processing and Analysis
-Students calculate averages, create appropriate graphs, identify trends, and draw evidence-based conclusions.
+1. **Variables.** What is your independent variable? What will you measure (dependent variable)? Which variables can you keep the same, and which (such as shade or trampling) can you only record?
+2. **Sampling.** How many quadrats will you place in each habitat? How will you make placement random? (Hint: lay two tape measures along the edges and use random numbers as coordinates.)
+3. **Recording.** In each quadrat, will you count individual plants, or estimate percentage cover? How will you identify plants you do not know?
+4. **Safety.** What hazards are there outdoors, and how will you manage them?
 
-### Evaluation
-Students evaluate the reliability of their data, identify sources of error, and suggest improvements.
+### Equipment
+- 0.5 m × 0.5 m quadrats
+- Two long tape measures and a random number generator
+- Plant identification sheet or app, clipboard, camera
 
-## Criterion Alignment
+### Safety
+- Check the area first for broken glass, animal waste, nettles and thorny plants; wear closed shoes.
+- Tell your teacher about bee or wasp allergies, and carry any prescribed medication.
+- Do not pick or taste plants, and wash your hands after fieldwork.
 
-| Strand | What Students Do |
-|--------|-----------------|
-| Select a method | Formulate a testable research question and hypothesis |
-| Apply strategies | Design a method with controlled variables and appropriate measurements |
-| Describe patterns | Collect, organise, and process data accurately |
-| Verify | Draw evidence-based conclusions and evaluate methodology |
+---
+
+## Sample Data
+
+Totals from five random quadrats in each habitat:
+
+| Mown lawn | Count | | Unmown margin | Count |
+|---|---|---|---|---|
+| Grass | 120 | | Grass | 60 |
+| White clover | 15 | | White clover | 20 |
+| Daisy | 10 | | Buttercup | 18 |
+| Dandelion | 5 | | Ribwort plantain | 15 |
+| | | | Dandelion | 12 |
+| | | | Yarrow | 10 |
+| | | | Daisy | 8 |
+| | | | Selfheal | 7 |
+| **Total** | **150** | | **Total** | **150** |
+
+### Processing (Criterion C)
+
+**Species richness** is the number of species. **Simpson's diversity index** takes evenness into account:
+
+$$D = 1 - \sum\left(\frac{n}{N}\right)^2$$
+
+where n is the number of individuals of one species and N is the total. D near 0 means one species dominates; D near 1 means high diversity.
+
+1. Calculate species richness for each habitat.
+2. Calculate D for each habitat.
+3. Present your results in a suitable table and bar chart.
+4. Write a conclusion that answers the question, using your numbers as evidence.
+5. Evaluate your method: was the sample big enough? Which uncontrolled variables could also explain the difference?
+
+> **Teacher answers:** richness: lawn 4, margin 8. Lawn: D = 1 − (0.640 + 0.010 + 0.004 + 0.001) ≈ **0.34**. Margin: D ≈ **0.78**. The margin is more diverse, but students should notice that mowing is not the only difference between the two habitats.
+
+---
+
+## MYP Alignment
+
+| Task | Criterion | Strand (Year 3) |
+|---|---|---|
+| Question and prediction | B: Inquiring and designing | i (explain a problem or question to be tested), ii (formulate a testable hypothesis using scientific reasoning) |
+| Variables, sampling plan, safety | B: Inquiring and designing | iii (explain how to manipulate the variables and how data will be collected), iv (design scientific investigations) |
+| Tables, chart, Simpson's index | C: Processing and evaluating | i (present collected and transformed data), ii (interpret data and explain results) |
+| Conclusion and evaluation | C: Processing and evaluating | iii (discuss the validity of the hypothesis), iv (discuss the validity of the method), v (describe improvements) |
 
 ## EAL Scaffolds
 
-- **Sentence frame**: 'As the [IV] increases, the [DV] tends to... This suggests that...'
-- **Word bank**: independent variable, dependent variable, controlled variable, hypothesis, reliable, valid, anomaly, trend
-
-## Differentiation
-- **Approaching**: Given research question and method, focus on data collection and graphing
-- **Meeting**: Design own method from a given research question
-- **Exceeding**: Formulate own question, full experimental design, critical evaluation
-
+- **Sentence frame:** "The margin had ___ species and the lawn had ___. This suggests that mowing ___ because ___."
+- **Word bank:** quadrat, random, species, richness, diversity, abundance, independent variable, dependent variable, controlled variable, valid, reliable

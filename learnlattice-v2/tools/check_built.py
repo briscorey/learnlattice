@@ -11,6 +11,25 @@ what Google, the search box and a teacher actually get.
   3. Every page whose visible text contains \\( or $$ loads KaTeX.
   4. No maths is left unrenderable in visible text: no doubled \\\\( and no $...$ holding
      LaTeX commands.
+  9. Navigation (Phase 1): every subject hub and every taxonomy term page lists at least one
+     resource and shows no zero count; the maths hub and maths branch hubs carry their filter
+     markup; teaching sequences have 4+ steps; maths pages have no Related Games strip; no page
+     shows a zero type count ("0 games", "0 explainers"...).
+ 10. Links: no internal link to a retired URL (hugo.toml params.retired_urls), to the source of a
+     redirect in static/_redirects, or to a path that does not exist in the build.
+ 11. Redirects (static/_redirects): no duplicate source; every source is gone from the build (a built
+     page would shadow or contradict the rule); every target exists in the build; no chains or loops
+     (a target that is itself a source: point straight at the final target). Every retired URL in
+     params.retired_urls has a redirect and is not built.
+ 12. Links held in scripts and data (JS arrays such as {u:"/resources/x/"}, link: fields emitted as
+     JSON, curiosity cards...): every quoted internal path in built .html/.js/.json exists and is not
+     a retired URL or a redirect source. href checks (10) cannot see these.
+ 13. The Criterion Self-Assessment Explorer (/interactives/criterion-self-assessment.html) holds
+     exactly the data generated from data/criteria.yaml (tools/gen_criteria_js.py), so its strands
+     and band wording cannot drift from the rubric data.
+ 14. Static games that split QUESTIONS into STAGES with qRange:[first,last] cover every question
+     exactly once: ranges contiguous from 0, last index = number of questions - 1 (an off-by-one
+     made the last stage of the Grade 7 forces review unwinnable as a "perfect stage").
 
 Usage: python3 tools/check_built.py PUBLIC_DIR      (exit 1 on any failure)
 """
@@ -172,6 +191,26 @@ def main(argv):
         if 'class="stuck-fab"' in html:
             fails.append("%s shows the 'Stuck? Try the interactive' button (must be off here)" % slug)
 
+
+    # 9-10. navigation, hubs, retired and dead links
+    nav_fails = check_navigation(pub, params)
+    fails.extend(nav_fails)
+    # 11. redirects
+    fails.extend(check_redirects(pub, params))
+    # 12. quoted paths in scripts and data
+    fails.extend(check_quoted_paths(pub, params))
+    # 14. qRange stages cover the question bank exactly
+    for g in glob.glob(os.path.join(pub, "games", "**", "*.html"), recursive=True):
+        msg = check_qranges(open(g, encoding="utf-8").read())
+        if msg:
+            fails.append("/%s: %s" % (os.path.relpath(g, pub).replace(os.sep, "/"), msg))
+    # 13. self-assessment data generated from data/criteria.yaml
+    import gen_criteria_js
+    csa = os.path.join(pub, "interactives", "criterion-self-assessment.html")
+    if os.path.exists(csa):
+        msg = gen_criteria_js.check_file(csa)
+        if msg:
+            fails.append(msg)
     for w in warns:
         print("warn " + w)
     for f in fails:
@@ -179,6 +218,265 @@ def main(argv):
     print("check_built: %d HTML pages, %d hidden shells, %d widget-off pages, %d failure(s), %d warning(s)" % (
         n_html, len(hidden), len(auto_off), len(fails), len(warns)))
     return 1 if fails else 0
+
+
+# ── 9-10. navigation and links ───────────────────────────────────────────────
+RUNTIME_PATHS = ("/pagefind/", "/cdn-cgi/", "/admin/")   # created at deploy time, not by Hugo
+ZERO_COUNT = re.compile(r"(?<![\d.,/])\b0\s+(resources?|games?|explainers?|worked examples?|examples?|reviews?|tasks?|investigations?|labs?)\b", re.I)
+
+
+def redirect_sources(root):
+    out = {}
+    path = os.path.join(root, "static", "_redirects")
+    if not os.path.exists(path):
+        return out
+    for line in open(path, encoding="utf-8"):
+        parts = line.split()
+        if len(parts) >= 2 and not line.lstrip().startswith("#") and "*" not in parts[0] and ":" not in parts[0]:
+            out[parts[0]] = parts[1]
+    return out
+
+
+def built(pub, u):
+    p = os.path.join(pub, u.split("?")[0].split("#")[0].lstrip("/"))
+    return os.path.isfile(p) or os.path.isfile(os.path.join(p, "index.html")) or os.path.isfile(p.rstrip("/") + ".html")
+
+
+def check_redirects(pub, params):
+    fails = []
+    path = os.path.join(ROOT, "static", "_redirects")
+    if not os.path.exists(path):
+        return fails
+    rules = {}
+    for n, line in enumerate(open(path, encoding="utf-8"), 1):
+        parts = line.split()
+        if not parts or line.lstrip().startswith("#"):
+            continue
+        if len(parts) < 2:
+            fails.append("_redirects line %d is malformed: %s" % (n, line.strip()))
+            continue
+        src, dst = parts[0], parts[1]
+        status = parts[2] if len(parts) > 2 else "301"
+        if src in rules:
+            fails.append("_redirects line %d: duplicate source %s (first rule wins on Cloudflare)" % (n, src))
+            continue
+        rules[src] = (dst, status, n)
+    for src, (dst, status, n) in rules.items():
+        if "*" in src or ":" in src:
+            continue
+        if not status.startswith("30"):
+            continue
+        if built(pub, src) and src != "/":
+            fails.append("_redirects line %d: source %s is still built (delete the page or drop the rule)" % (n, src))
+        if dst.startswith("http"):
+            continue
+        if dst in rules or dst.rstrip("/") + "/" in rules:
+            fails.append("_redirects line %d: chain %s -> %s -> %s (point it at the final target)" % (
+                n, src, dst, (rules.get(dst) or rules.get(dst.rstrip("/") + "/"))[0]))
+        elif not built(pub, dst):
+            fails.append("_redirects line %d: target %s of %s does not exist in the build" % (n, dst, src))
+    for r in params.get("retired_urls", []):
+        if r not in rules and r.rstrip("/") + "/" not in rules:
+            fails.append("retired URL %s (hugo.toml params.retired_urls) has no rule in static/_redirects" % r)
+        if built(pub, r):
+            fails.append("retired URL %s is still built (delete the page/file)" % r)
+    return fails
+
+
+def count_array_items(text, start):
+    """Number of top-level {...} items in the JS array literal starting at text[start] == '['."""
+    depth, n, in_str, i = 0, 0, None, start
+    while i < len(text):
+        c = text[i]
+        if in_str:
+            if c == "\\":
+                i += 2
+                continue
+            if c == in_str:
+                in_str = None
+        elif c in "\"'`":
+            in_str = c
+        elif c in "[{":
+            if depth == 1 and c == "{":
+                n += 1
+            depth += 1
+        elif c in "]}":
+            depth -= 1
+            if depth == 0:
+                return n
+        i += 1
+    return None
+
+
+def check_qranges(html):
+    ranges = [(int(a), int(b)) for a, b in re.findall(r"qRange:\[(\d+),(\d+)\]", html)]
+    if not ranges:
+        return None
+    m = re.search(r"QUESTIONS\s*=\s*\[", html)
+    if not m:
+        return "has qRange stages but no QUESTIONS array"
+    n = count_array_items(html, m.end() - 1)
+    expect = 0
+    for a, b in ranges:
+        if a != expect or b < a:
+            return "stage qRange [%d,%d] should start at %d (ranges must be contiguous)" % (a, b, expect)
+        expect = b + 1
+    if expect != n:
+        return "stages cover questions 0-%d but there are %d questions (last index %d)" % (expect - 1, n, n - 1)
+    return None
+
+
+QUOTED_PATH = re.compile(r'''["'`](/(?:resources|blog|labs|understand|worked-examples|interactives|games|subjects|assessment|key-concepts|global-contexts|tags|resource-types|year-levels|sequences)/[A-Za-z0-9._/-]*)["'`]''')
+
+
+def check_quoted_paths(pub, params):
+    fails = []
+    retired = {r.rstrip("/") for r in params.get("retired_urls", [])}
+    redirects = {k.rstrip("/") for k in redirect_sources(ROOT)}
+    for f in glob.glob(os.path.join(pub, "**", "*"), recursive=True):
+        if not f.endswith((".html", ".js", ".json")) or os.sep + "pagefind" + os.sep in f:
+            continue
+        rel = "/" + os.path.relpath(f, pub).replace(os.sep, "/")
+        text = open(f, encoding="utf-8", errors="ignore").read()
+        for u in sorted(set(QUOTED_PATH.findall(text))):
+            if u.endswith("/") and u.count("/") <= 2:
+                continue  # a bare prefix such as "/resources/" used to build URLs in code
+            key = u.rstrip("/")
+            if key in retired:
+                fails.append("%s holds a link to retired URL %s (in a script or data)" % (rel, u))
+            elif key in redirects:
+                fails.append("%s holds a link to %s, a redirect source (in a script or data): link the target" % (rel, u))
+            elif not built(pub, u):
+                fails.append("%s holds a link to %s (in a script or data), which does not exist in the build" % (rel, u))
+    return fails
+
+
+def resource_links(html):
+    body = re.sub(r"<(nav|header|footer)\b.*?</\1>", " ", html, flags=re.S | re.I)
+    return set(re.findall(r'href="(/resources/[^"/#?]+/)"', body))
+
+
+def content_links(html):
+    body = re.sub(r"<(nav|header|footer)\b.*?</\1>", " ", html, flags=re.S | re.I)
+    return set(re.findall(r'href="(/(?:resources|blog|labs|understand)/[^"#?]+/)"', body))
+
+
+def term_slug(term):
+    """Hugo's path for a term: lower case, punctuation dropped, spaces to hyphens."""
+    return re.sub(r"[^\w\s-]", "", str(term).lower()).replace(" ", "-")
+
+
+def term_counts(retired):
+    keys = {"resource_types": "resource-types", "key-concepts": "key-concepts", "global-contexts": "global-contexts",
+            "tags": "tags", "subjects": "subjects"}
+    out = {}
+    for md in glob.glob(os.path.join(ROOT, "content", "**", "*.md"), recursive=True):
+        if os.path.basename(md) == "_index.md":
+            continue
+        fm = front_matter(md)
+        if not fm or fm.get("shell") or fm.get("noindex") or fm.get("draft"):
+            continue
+        rel = os.path.relpath(md, os.path.join(ROOT, "content"))[:-3]
+        if "/resources/%s/" % os.path.basename(rel) in retired:
+            continue
+        for k, tax in keys.items():
+            vals = fm.get(k) or []
+            for v in (vals if isinstance(vals, list) else [vals]):
+                out[(tax, term_slug(v))] = out.get((tax, term_slug(v)), 0) + 1
+    return out
+
+
+def check_navigation(pub, params):
+    fails = []
+    retired = set(params.get("retired_urls", []))
+    redirects = redirect_sources(ROOT)
+
+    def page(url):
+        f = os.path.join(pub, url.strip("/"), "index.html")
+        return open(f, encoding="utf-8").read() if os.path.exists(f) else None
+
+    # subject hubs
+    for md in sorted(glob.glob(os.path.join(ROOT, "content", "subjects", "*", "_index.md"))):
+        slug = os.path.basename(os.path.dirname(md))
+        url = "/subjects/%s/" % slug
+        html = page(url)
+        if html is None:
+            fails.append("subject hub %s does not render" % url)
+            continue
+        counts = [int(n) for n in re.findall(r'(?:subj-hero-count|subj-card-count|mh-stat s1|mh-stat)"?>\s*(?:<b>)?(\d+)', html)]
+        if not resource_links(html) and not any(counts):
+            fails.append("subject hub %s lists no resources" % url)
+        m = re.search(r'subj-card-count">0 resources|subj-hero-count">0<', html)
+        if m:
+            fails.append("subject hub %s shows a zero count (%s)" % (url, m.group(0)))
+    # maths hub filters
+    maths = page("/subjects/mathematics/") or ""
+    for f in ("data-mh-browser", 'data-f="grade"', 'data-f="crit"', 'data-f="type"', 'data-f="topic"', 'id="assessment"', 'id="worked-examples"'):
+        if f not in maths:
+            fails.append("maths hub /subjects/mathematics/ lacks %s" % f)
+    for b in ("number-sense", "fractions", "algebra", "geometry", "statistics"):
+        html = page("/subjects/%s/" % b) or ""
+        for f in ('data-f="crit"', 'data-f="type"', 'data-f="grade"'):
+            if f not in html:
+                fails.append("maths branch hub /subjects/%s/ lacks the %s filter" % (b, f))
+        n = len(re.findall(r'<a class="mh-card ', html))
+        if n == 0:
+            fails.append("maths branch hub /subjects/%s/ lists no tasks" % b)
+    # taxonomy terms: every term that has at least one visible, non-retired page must list it
+    expected = term_counts(retired)
+    for tax in ("resource-types", "key-concepts", "global-contexts", "year-levels", "tags", "subjects"):
+        if not os.path.isdir(os.path.join(pub, tax)):
+            fails.append("taxonomy /%s/ was not built" % tax)
+            continue
+        terms = [d for d in os.listdir(os.path.join(pub, tax)) if os.path.isdir(os.path.join(pub, tax, d))]
+        if not terms:
+            fails.append("taxonomy /%s/ has no term pages" % tax)
+        for t in terms:
+            if tax not in ("subjects", "year-levels") and not expected.get((tax, t)):
+                continue  # only hidden or retired pages carry this term: nothing to list
+            html = page("/%s/%s/" % (tax, t)) or ""
+            if not content_links(html) and not (tax == "subjects" and re.search(r'subj-card-count">[1-9]', html)):
+                fails.append("taxonomy term /%s/%s/ lists nothing (%d visible page(s) carry it)" % (tax, t, expected.get((tax, t), 0)))
+    # sequences
+    seq = page("/sequences/")
+    if seq:
+        for sec in re.findall(r'<ol class="mh-seq-steps">(.*?)</ol>', seq, re.S):
+            if sec.count("<li>") < 4:
+                fails.append("/sequences/ has a sequence with fewer than 4 steps")
+    # site-wide: retired links, redirect sources, dead internal links, zero type counts, maths Related Games
+    href = re.compile(r'(?:href|src)="(/[^"#?]*)')
+    exists_cache = {}
+
+    def exists(u):
+        if u not in exists_cache:
+            p = os.path.join(pub, u.lstrip("/"))
+            exists_cache[u] = os.path.isfile(p) or os.path.isfile(os.path.join(p, "index.html")) or os.path.isfile(p + ".html")
+        return exists_cache[u]
+
+    retired_norm = {r if r.endswith(".html") else r.rstrip("/") + "/" for r in retired}
+    for f in glob.glob(os.path.join(pub, "**", "*.html"), recursive=True):
+        rel = "/" + os.path.relpath(f, pub).replace(os.sep, "/")
+        own = rel[: -len("index.html")] if rel.endswith("/index.html") else rel
+        if own in retired_norm:
+            continue
+        html = open(f, encoding="utf-8").read()
+        for u in set(href.findall(html)):
+            if u.startswith("//") or u.startswith(RUNTIME_PATHS):
+                continue
+            uu = u if (u.endswith("/") or "." in u.rsplit("/", 1)[-1]) else u + "/"
+            if uu in retired_norm:
+                fails.append("%s links to retired URL %s" % (own, uu))
+            elif u in redirects or uu in redirects:
+                fails.append("%s links to %s, which is a redirect (to %s): link the target" % (own, u, redirects.get(u) or redirects.get(uu)))
+            elif not exists(u):
+                fails.append("%s links to %s, which does not exist in the build" % (own, u))
+        vis = visible(html)
+        m = ZERO_COUNT.search(vis)
+        if m and not own.startswith(("/blog/", "/resources/")):
+            fails.append("%s shows a zero count: '%s' (a list filtering on a type came up empty)" % (own, m.group(0)))
+        if own.startswith("/resources/") and "rs-related-games" in html and re.search(r'rs-subject[^>]*>MATHEMATICS<', html):
+            fails.append("%s (maths) shows the Related Games strip" % own)
+    return fails
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 ---
-title: "3-Act: How Long to Fill the Tank?"
+title: "The Water Tank 3-Act Task: MYP Criteria C and D (Grades 6–7)"
 date: 2025-12-16
 description: "A tap runs into a large tank. Students watch it fill for 10 seconds, then estimate how long it will take to fill completely. A Dan Meyer-style 3-Act Task connecting rates, proportional reasoning, and real-world estimation."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 1"
   - "MYP Year 2"
 resource_types:
-  - "Investigation Pack"
+  - "Three-Act Task"
 tags:
   - "Criterion D"
   - "Criterion C"
@@ -19,6 +19,8 @@ tags:
   - "Proportional Reasoning"
   - "Rates"
   - "Estimation"
+  - "Algebra"
+reasoning_branch: "Thinking with models"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -28,7 +30,7 @@ difficulty: "approaching"
 duration: "1 lesson"
 hook: "A tap fills a tank. You watch 10 seconds. How long for the whole thing?"
 warmup: "How long does it take to fill a glass of water? Now estimate: how long for a bathtub? What information do you need?"
-seo_title: "3-Act Task: Fill the Tank | MYP Maths Rates & Proportion"
+seo_title: "The Water Tank 3-Act Task: MYP Criteria C and D (Grades 6–7)"
 seo_description: "Free 3-Act maths task for MYP. Students estimate tank fill time using proportional reasoning and rate calculations. Criterion D real-world application."
 teacher_moves:
   - title: "Start with the table, not the formula"

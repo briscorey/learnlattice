@@ -5,6 +5,7 @@ date: 2026-01-02
 description: "From naming components to troubleshooting faults. Build your understanding of electrical circuits through 4 stages of increasing challenge."
 hook: "From naming components to troubleshooting faults"
 subjects:
+  - "Physics"
   - "Science"
 science_topic: Physics
 year_levels:
@@ -16,7 +17,7 @@ year_levels:
   - "Grade 8"
 difficulty: "approaching"
 resource_types:
-  - "Interactive Game"
+  - "Game"
 tags:
   - "Circuits"
   - "Electricity"

@@ -1,6 +1,6 @@
 ---
 layout: "game"
-title: "Geometry Review: Grade 6"
+title: "Geometry Review Game: MYP Criterion A (Grade 6)"
 date: 2026-03-18
 description: "Interactive review covering perimeter, area, surface area, volume, and capacity of 2D and 3D shapes. 5 scaffolded stages with procedurally generated questions, a searchable formula sheet, and a built-in calculator."
 hook: "Review perimeter, area, volume and capacity with a formula sheet and calculator built in"
@@ -9,9 +9,11 @@ subjects:
 year_levels:
   - "MYP Year 1"
   - "Grade 6"
+reasoning_branch: "Spatial reasoning"
 difficulty: "meeting"
+duration: "25 minutes"
 resource_types:
-  - "Exam Revision"
+  - "Game"
 tags:
   - "Mathematics"
   - "Geometry"
@@ -20,13 +22,14 @@ tags:
   - "Volume"
   - "Revision"
   - "Criterion A"
+  - "Geometry & Trigonometry"
 key-concepts:
   - "Form"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Understanding the form of shapes allows us to measure, compare, and design the world around us."
 game_url: "/games/revision/geometry-g6.html?embed=1"
-seo_title: "MYP Geometry Revision Quiz | Grade 6 | Free Perimeter Area Volume Review"
+seo_title: "Geometry Review Game: MYP Criterion A (Grade 6) | LearnLattice"
 seo_description: "Free interactive MYP Grade 6 Geometry revision quiz. Perimeter, area, surface area, volume, and capacity with built-in formula sheet and calculator. Procedurally generated questions."
 revision: true
 ---

@@ -1,0 +1,32 @@
+{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261205e">{{ end }}
+{{ define "main" }}
+{{- /* Maths branch hub. Front matter: layout: maths-branch, branch: number-sense|fractions|algebra|geometry|statistics */ -}}
+{{- $b := .Params.branch | default "" -}}
+{{- $items := partial "maths/collect.html" $b -}}
+{{- $icons := dict "number-sense" "123" "fractions" "½" "algebra" "𝑥" "geometry" "△" "statistics" "σ" -}}
+{{- $nA := 0 -}}{{- range $items -}}{{- if in (slice "Summative Task" "Criterion B Pack") .info.type -}}{{- $nA = add $nA 1 -}}{{- end -}}{{- end -}}
+{{- $crit := slice -}}{{- range $items -}}{{- range .info.crit -}}{{- if not (in $crit .) -}}{{- $crit = $crit | append . -}}{{- end -}}{{- end -}}{{- end -}}
+<div class="mh">
+<section class="mh-hero mh-hero--branch b-{{ $b }}" aria-labelledby="mh-h">
+  <div class="mh-symbols" aria-hidden="true"><i>π</i><i>𝑥²</i><i>△</i><i>σ</i><i>¾</i><i>√</i></div>
+  <div class="mh-hero-copy">
+    <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep">›</span><a href="/subjects/mathematics/">Mathematics</a><span class="bc-sep">›</span><span aria-current="page">{{ .Title }}</span></div>
+    <h1 id="mh-h">{{ .Title }} <span class="mh-h-sub">MYP maths, Grades 6 to 9</span></h1>
+    {{ with .Description }}<p class="mh-lead">{{ . }}</p>{{ end }}
+    <div class="mh-stats">
+      <div class="mh-stat"><b>{{ len $items }}</b><span>tasks</span></div>
+      {{ if $nA }}<div class="mh-stat s2"><b>{{ $nA }}</b><span>assessment tasks</span></div>{{ end }}
+      <div class="mh-stat s3"><b>{{ len $crit }}</b><span>criteria covered</span></div>
+    </div>
+  </div>
+  <a class="mh-branch b-{{ $b }}" href="/subjects/mathematics/" style="min-width:220px"><span class="mh-branch-i" aria-hidden="true">{{ index $icons $b }}</span><b>All mathematics</b><span>Every topic, with the same filters</span></a>
+</section>
+
+{{ partial "maths/browser.html" (dict "items" $items "topics" false "heading" (printf "%s tasks" .Title)) }}
+
+{{ partial "maths/tools.html" $b }}
+
+{{ with .Content }}<div class="mh-content">{{ . }}</div>{{ end }}
+</div>
+<script src="/js/maths-hub.js?v=20261205a" defer></script>
+{{ end }}

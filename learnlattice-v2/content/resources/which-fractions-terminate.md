@@ -1,5 +1,5 @@
 ---
-title: Which Fractions Terminate?
+title: "Terminating Decimals: MYP Criteria A and B (Grades 6–7)"
 date: 2025-10-28
 description: 1/2 = 0.5. 1/3 = 0.333... 1/4 = 0.25. 1/6 = 0.1666... Why do some fractions end and others go on forever? This investigation finds the rule, connects it to the structure of 10, and builds genuine
   fluency between fraction and decimal representations.
@@ -12,8 +12,9 @@ year_levels:
 - MYP Year 1
 - MYP Year 2
 difficulty: "approaching"
+duration: "1–2 lessons"
 resource_types:
-- Investigation Pack
+- "Investigation"
 tags:
 - Decimals
 - Fractions
@@ -21,12 +22,12 @@ tags:
 - Number Systems
 - Criterion A
 - Criterion B
-key_concept: Relationships
-global_context: Scientific and Technical Innovation
+- "Number"
+reasoning_branch: "Numerical and abstract reasoning"
 key-concepts:
-- Relationships
+- "Relationships"
 global-contexts:
-- Scientific and Technical Innovation
+- "Scientific and Technical Innovation"
 statement_of_inquiry: The relationship between two number systems reveals the structure hidden inside each of them.
 formula: Terminates if denominator has only factors 2 and 5
 download_url: ''
@@ -101,13 +102,13 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "Which Fractions Terminate? | MYP Criterion A Maths"
+seo_title: "Terminating Decimals: MYP Criteria A and B (Grades 6–7) | LearnLattice"
 seo_description: "1/2 = 0.5. 1/3 = 0.333... 1/4 = 0.25. 1/6 = 0.1666... Why do some fractions end and others go on forever?"
 ---
 
 
 
-## The Hook
+## The Hook: Which Fractions Terminate?
 
 Write these conversions on the board without explanation:
 
@@ -245,7 +246,7 @@ Investigate: Does 1/13 show a similar property? What about 1/17?
 |--------|----------------|
 | "0.333... is not really equal to 1/3, it just gets closer" | 0.333... is exactly equal to 1/3. The "..." means the pattern continues forever, and the value it represents is exactly 1/3. |
 | "Bigger denominators are more likely to repeat" | What matters is the prime factors, not the size. 1/64 (denominator 64) terminates; 1/3 (denominator 3) repeats. |
-| "0.9999... is almost 1 but not quite" | 0.999... = 1 exactly. (This is proven in the companion investigation "0.999... = 1? Prove It.") |
+| "0.9999... is almost 1 but not quite" | 0.999... = 1 exactly. (This is proven in the companion investigation [Recurring Decimals and Proof](/resources/zero-point-nine-repeating-decimals-investigation/).) |
 | "Repeating decimals are approximations" | Repeating decimals are exact values. 0.142857142857... is exactly equal to 1/7. |
 | "You can't convert repeating decimals back to fractions" | Any repeating decimal can be converted to a fraction using the algebraic method shown in Part C. |
 

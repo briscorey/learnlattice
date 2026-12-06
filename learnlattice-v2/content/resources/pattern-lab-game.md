@@ -1,6 +1,6 @@
 ---
 layout: "game"
-title: "Pattern Lab"
+title: "Pattern Lab: Algebra Rules Game (Grades 6–9)"
 date: 2025-11-21
 description: "A logic simulator for algebraic thinking. Observe input-output pairs, discover the hidden rule, then predict new outputs. 15 levels, from linear to exponential, that test pattern recognition and formula writing."
 hook: "A logic simulator for algebraic thinking"
@@ -18,11 +18,12 @@ year_levels:
   - "MYP Year 3"
   - "MYP Year 4"
 resource_types:
-  - "Interactive Game"
+  - "Game"
 tags:
   - "Algebra"
   - "Interactive"
   - "Game"
+reasoning_branch: "Numerical and abstract reasoning"
 key-concepts:
   - "Logic"
 global-contexts:
@@ -30,10 +31,11 @@ global-contexts:
 statement_of_inquiry: "Interactive exploration reveals patterns that static observation cannot."
 formula: ""
 difficulty: "meeting"
+duration: "15 minutes"
 download_url: ""
 download_label: ""
 game_url: "/games/pattern-lab.html?embed=1"
-seo_title: "Pattern Lab | Free MYP Maths Game | Grade 6-9"
+seo_title: "Pattern Lab: Algebra Rules Game (Grades 6–9) | LearnLattice"
 seo_description: "A logic simulator for algebraic thinking. Observe input-output pairs, discover the hidden rule, then predict new outputs."
 ---
 

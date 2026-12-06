@@ -1,15 +1,17 @@
 ---
 title: "Number Sense"
-description: "Free MYP number sense investigations for Grades 6-8. Inquiry-based tasks covering place value, exponents, scientific notation, irrational numbers, and number systems — aligned to IB MYP criteria."
+description: "Free MYP number sense investigations for Grades 6-8. Inquiry-based tasks covering place value, exponents, scientific notation, irrational numbers, and number systems, aligned to IB MYP criteria."
+layout: "maths-branch"
+branch: "number-sense"
 ---
 
 ## Free MYP Number Sense Resources
 
-Number sense is the foundation of mathematical thinking. Our resources build deep understanding of how numbers work — not just fluency with procedures.
+Number sense is the foundation of mathematical thinking. Our resources build deep understanding of how numbers work, not just fluency with procedures.
 
 ### Topics Covered
 
-Our number sense resources cover place value and estimation, operations with integers and decimals, exponents and powers, scientific notation ([The Million Dollar Question](/resources/the-million-dollar-question-number-sense/) and [How Many Grains of Rice](/resources/how-many-grains-of-rice/)), irrational numbers ([The Number That Broke Mathematics](/resources/the-number-that-broke-mathematics/)), prime numbers ([Number Climber game](/resources/number-climber-game/)), and number systems including binary.
+Our number sense resources cover place value and estimation, operations with integers and decimals, exponents and powers, scientific notation ([The Million Dollar Question](/resources/the-million-dollar-question-number-sense/) and [How Many Grains of Rice](/resources/how-many-grains-of-rice/)), irrational numbers ([The Number That Broke Mathematics](/resources/the-number-that-broke-mathematics/)), factors and square numbers ([The Locker Problem](/resources/btc-the-locker-problem/)), and number systems including binary.
 
 ### Making Big Numbers Real
 

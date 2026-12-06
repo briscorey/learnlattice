@@ -1,5 +1,5 @@
 ---
-title: 'Criterion B Assessment: Geometric Investigation'
+title: "Polygon Angles Assessment: MYP Criterion B (Grades 7–8)"
 date: 2025-10-06
 description: A ready-to-use MYP Criterion B assessment task investigating the relationship between the number of sides of a polygon and the sum of its interior angles. Annotated responses at levels 3-4,
   5-6, and 7-8.
@@ -11,18 +11,20 @@ year_levels:
 - Grade 8
 - MYP Year 2
 - MYP Year 3
+reasoning_branch: "Spatial reasoning"
 difficulty: "exceeding"
+duration: "1 lesson"
 resource_types:
-- Investigation Pack
+  - "Criterion B Pack"
 tags:
-- Criterion B
-- Assessment
-- Geometry
-- Angles
-- Student Work
-- Annotated Responses
-key_concept: Form
-global_context: Scientific and Technical Innovation
+  - "Criterion B"
+  - "Assessment"
+  - "Geometry"
+  - "Angles"
+  - "Student Work"
+  - "Annotated Responses"
+  - "Geometry & Trigonometry"
+  - "Annotated Student Work"
 key-concepts:
   - "Form"
 global-contexts:
@@ -36,13 +38,13 @@ download_url: ''
 download_label: Assessment Task PDF
 teacher_moves:
 - title: Start with what they know
-  body: 'Ask: ''What is the sum of angles in a triangle?'' (180°). Then: ''What about a square?'' (360°). Write both on the board. ''What about a pentagon? Can you figure it out WITHOUT being told?'' This
+  description: 'Ask: ''What is the sum of angles in a triangle?'' (180°). Then: ''What about a square?'' (360°). Write both on the board. ''What about a pentagon? Can you figure it out WITHOUT being told?'' This
     launches the investigation.'
 - title: Drawing triangles inside polygons
-  body: 'If students are stuck, suggest: ''Can you divide the pentagon into triangles by drawing lines from ONE vertex?'' This is the key insight. Don''t tell them the formula — let the triangle decomposition
+  description: 'If students are stuck, suggest: ''Can you divide the pentagon into triangles by drawing lines from ONE vertex?'' This is the key insight. Don''t tell them the formula — let the triangle decomposition
     lead them to it.'
 - title: Predict then verify
-  body: 'After students find the formula, ask: ''Predict the angle sum for a 20-sided polygon. Now predict for a 100-sided polygon. What would happen as n approaches infinity?'' This stretches thinking
+  description: 'After students find the formula, ask: ''Predict the angle sum for a 20-sided polygon. Now predict for a 100-sided polygon. What would happen as n approaches infinity?'' This stretches thinking
     toward limits.'
 hook: A geometry investigation with annotated student work at three achievement levels.
 warmup: 'Draw any quadrilateral, tear off its four corners and fit them together at a point. What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
@@ -114,7 +116,7 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "Criterion B Assessment: Geometric Investigation"
+seo_title: "Polygon Angles Assessment: MYP Criterion B (Grades 7–8) | LearnLattice"
 seo_description: "A ready-to-use MYP Criterion B assessment task investigating the relationship between the number of sides of a polygon and the sum of its interior angles."
 ---
 

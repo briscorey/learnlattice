@@ -1,5 +1,5 @@
 ---
-title: "Crossing the River"
+title: "Crossing the River: MYP Criterion B (Grades 6–7)"
 date: 2025-12-26
 description: "Three adults and two children need to cross a river in a boat that holds one adult OR two children. Can your group find the minimum number of crossings? A classic BTC thinking task that builds logical reasoning."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 1"
   - "MYP Year 2"
 resource_types:
-  - "Investigation Pack"
+  - "Thinking Task"
 tags:
   - "Criterion B"
   - "Criterion C"
@@ -19,16 +19,18 @@ tags:
   - "Logic"
   - "Problem Solving"
   - "Thinking Task"
+  - "Algebra"
 key-concepts:
   - "Logic"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Logical reasoning allows us to find efficient solutions to complex problems by identifying patterns in our strategies."
+reasoning_branch: "Numerical and abstract reasoning"
 difficulty: "meeting"
 duration: "1 lesson"
 hook: "Three adults and two children need to cross a river. The boat holds one adult OR two children. What is the fewest number of crossings?"
 warmup: "If there is 1 adult and 2 children, how many crossings? Act it out with your group."
-seo_title: "Crossing the River | BTC Thinking Task | MYP Maths"
+seo_title: "Crossing the River: MYP Criterion B (Grades 6–7) | LearnLattice"
 seo_description: "Free MYP maths thinking task from Building Thinking Classrooms. Students find the minimum river crossings using logic and pattern recognition. Grade 6-7."
 teacher_moves:
   - title: "Start with the table, not the formula"

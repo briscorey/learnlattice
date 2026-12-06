@@ -1,5 +1,5 @@
 ---
-title: "Fraction Fighter"
+title: "Fraction Fighter: Fractions Game (Grades 6–7)"
 layout: "game"
 date: 2026-03-02
 description: "See fractions, find equivalents, compare them, calculate with them, and use them in real life. Five stages, each with pictures."
@@ -12,15 +12,17 @@ year_levels:
   - "MYP Year 2"
   - "Grade 6"
   - "Grade 7"
+reasoning_branch: "Numerical and abstract reasoning"
 difficulty: "approaching"
+duration: "15 minutes"
 resource_types:
-  - "Interactive Game"
+  - "Game"
 tags:
   - "Fractions"
   - "Equivalent Fractions"
   - "Number"
 game_url: "/games/fraction-fighter.html?embed=1"
-seo_title: "Fraction Fighter | Free MYP Maths Game | Grade 6-7"
+seo_title: "Fraction Fighter: Fractions Game (Grades 6–7) | LearnLattice"
 seo_description: "See fractions, find equivalents, compare them, calculate with them, and use them in real life. Five stages, each with pictures."
 ---
 A 5-stage fraction mastery game with visual bar models:

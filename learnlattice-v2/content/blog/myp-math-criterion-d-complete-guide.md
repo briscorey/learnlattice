@@ -79,7 +79,7 @@ Criterion D tasks naturally connect to MYP Global Contexts. The strongest pairin
 
 ## Free Criterion D Resources on LearnLattice
 
-- [Does Height Predict Shoe Size?](/resources/does-height-predict-shoe-size/). Grade 8, Grade 9
+- [Height vs Armspan Scatter Graphs](/resources/grade-8-scatter-graphs-investigation/). Grade 8, Grade 9
 - [Survey Your School](/resources/grade-6-survey-your-school-investigation/). Grade 6, Grade 7
 - [How Many Fish in the Lake?](/resources/how-many-fish-in-the-lake/). Grade 7, Grade 8
 - [Is Your Streaming Habit Sustainable?](/resources/is-your-streaming-habit-sustainable/). Grade 7, Grade 8

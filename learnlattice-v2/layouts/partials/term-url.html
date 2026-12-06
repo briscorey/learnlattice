@@ -1,0 +1,3 @@
+{{- /* term-url.html: URL of a taxonomy term page, matching Hugo's path sanitising ("Geometry & Trigonometry" -> geometry--trigonometry).
+       Call: {{ partial "term-url.html" (dict "tax" "tags" "term" .) }} */ -}}
+{{- return printf "/%s/%s/" .tax (replace (replaceRE `[^\p{L}\p{N}\s_-]` "" (lower .term)) " " "-") -}}

@@ -29,7 +29,7 @@
   <section class="wel-next">
     <h2>{{ if $ok }}Where to start{{ else }}While you wait{{ end }}</h2>
     <div class="wel-cards">
-      <a class="wel-card c1" href="/labs/"><span>🧪</span><b>31 free virtual labs</b><em>Grade 6–9 practicals with live graphs and a particle view.</em></a>
+      <a class="wel-card c1" href="/labs/"><span>🧪</span><b>{{ len (where site.RegularPages "Section" "labs") }} free virtual labs</b><em>Grade 6–9 practicals with live graphs and a zoom-in model view.</em></a>
       <a class="wel-card c2" href="/blog/myp-math-criterion-b-complete-guide/"><span>📐</span><b>Criterion guides</b><em>Every MYP Maths and Science criterion, level by level.</em></a>
       <a class="wel-card c3" href="/resources/"><span>📚</span><b>Classroom resources</b><em>Investigations, tasks and games, free and ready for Monday.</em></a>
       <a class="wel-card c4" href="/support/"><span>💜</span><b>Support the labs</b><em>Help one teacher keep everything free for students.</em></a>

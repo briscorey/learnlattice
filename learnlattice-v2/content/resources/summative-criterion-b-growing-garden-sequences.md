@@ -1,5 +1,5 @@
 ---
-title: "Summative Task: The Growing Garden"
+title: "The Growing Garden Summative: MYP Criterion B (Grade 7)"
 date: 2026-03-30
 description: "A ready-to-use MYP Criterion B summative assessment for Grade 7 mathematics. Students investigate a growing garden bed pattern, identify the linear rule, and justify whether their general rule works for any term."
 hook: "A gardener adds tiles to a garden border each week. Can you predict how many tiles she needs for week 50 without drawing all 50 diagrams?"
@@ -18,6 +18,7 @@ tags:
   - "Linear Patterns"
   - "Algebra"
   - "Generalisation"
+reasoning_branch: "Numerical and abstract reasoning"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -26,7 +27,7 @@ statement_of_inquiry: "Identifying the relationship between position and value i
 formula: "T_n = 4n + 4"
 difficulty: "meeting"
 duration: "55 minutes"
-seo_title: "MYP Criterion B Summative Task | Linear Sequences | Grade 7"
+seo_title: "The Growing Garden Summative: MYP Criterion B (Grade 7) | LearnLattice"
 seo_description: "Free print-ready MYP Criterion B summative assessment for Grade 7 mathematics. Linear sequences investigation with task-specific rubric and marking guide."
 teacher_moves:
   - title: "Do not front-load the rule"

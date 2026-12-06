@@ -1,16 +1,18 @@
 ---
 title: "Geometry"
 seo_title: "MYP Geometry Lessons and Investigations | LearnLattice"
-description: "Free MYP geometry investigations for Grades 6-9. Visual, hands-on tasks covering angles, transformations, tessellations, similarity, and measurement — aligned to IB MYP criteria."
+description: "Free MYP geometry investigations for Grades 6-9. Visual, hands-on tasks covering angles, transformations, tessellations, similarity, and measurement, aligned to IB MYP criteria."
+layout: "maths-branch"
+branch: "geometry"
 ---
 
 ## Free MYP Geometry Resources
 
-Geometry on LearnLattice is visual and hands-on. Students explore spatial relationships through construction, transformation, and proof — not just formula application.
+Geometry on LearnLattice is visual and hands-on. Students explore spatial relationships through construction, transformation, and proof, not just formula application.
 
 ### Topics Covered
 
-Our geometry resources cover angle properties, coordinate geometry, transformations (reflection, rotation, translation), tessellations and symmetry, similarity and scale, circle geometry, and measurement (area, volume, surface area). The [Transform! game](/resources/transform-game/) lets students explore transformations interactively, and [The Impossible Triangle](/resources/the-impossible-triangle/) introduces non-Euclidean thinking.
+Our geometry resources cover angle properties, coordinate geometry, transformations (reflection, rotation, translation), tessellations and symmetry, similarity and scale, circle geometry, and measurement (area, volume, surface area). The [Transform! game](/resources/transform-game/) lets students explore transformations interactively, and [Impossible Shapes](/resources/impossible-shapes-geometry-investigation/) asks whether the angle rules still hold on a sphere.
 
 ### Geometry as Investigation
 

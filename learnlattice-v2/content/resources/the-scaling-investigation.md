@@ -1,5 +1,5 @@
 ---
-title: "The Scaling Investigation"
+title: "The Scaling Investigation: MYP Criterion B (Grades 7–8)"
 date: 2025-10-06
 description: "Students investigate what happens to area and volume when linear dimensions are scaled by different factors, discovering the square-cube relationship through systematic experimentation."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 3"
 math_topic: "Geometry"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion B"
   - "Geometry"
@@ -19,6 +19,8 @@ tags:
   - "Area"
   - "Volume"
   - "Proportional Reasoning"
+  - "Geometry & Trigonometry"
+reasoning_branch: "Spatial reasoning"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -27,7 +29,7 @@ statement_of_inquiry: "When dimensions change proportionally, related quantities
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "If you double every length of a box, does the volume double too? Your prediction is probably wrong."
-seo_title: "The Scaling Investigation | MYP Resource | LearnLattice"
+seo_title: "The Scaling Investigation: MYP Criterion B (Grades 7–8) | LearnLattice"
 seo_description: "Students investigate what happens to area and volume when linear dimensions are scaled by different factors, discovering the square-cube relationship…"
 teacher_moves:
   - title: "Let them measure before you explain"

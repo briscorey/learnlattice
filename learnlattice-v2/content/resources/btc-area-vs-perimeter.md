@@ -1,5 +1,5 @@
 ---
-title: "Same Area, Different Perimeter"
+title: "Same Area, Different Perimeter: MYP Criterion B (Grades 6–7)"
 date: 2025-09-11
 description: "Can two shapes have the same area but different perimeters? What is the largest perimeter you can make with exactly 12 square units of area? A visual thinking task that challenges a deep misconception about area and perimeter."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 1"
   - "MYP Year 2"
 resource_types:
-  - "Investigation Pack"
+  - "Thinking Task"
 tags:
   - "Criterion B"
   - "Criterion C"
@@ -20,16 +20,18 @@ tags:
   - "Perimeter"
   - "Geometry"
   - "Thinking Task"
+  - "Geometry & Trigonometry"
 key-concepts:
   - "Form"
 global-contexts:
   - "Personal and Cultural Expression"
 statement_of_inquiry: "Form and measurement are independent properties — shapes that look different can share hidden mathematical relationships."
+reasoning_branch: "Spatial reasoning"
 difficulty: "approaching"
 duration: "1 lesson"
 hook: "Using exactly 12 square tiles, what is the LARGEST perimeter you can make? What about the SMALLEST?"
 warmup: "Build a shape with 6 square tiles. Find its perimeter. Now rearrange the same 6 tiles into a different shape. Did the perimeter change?"
-seo_title: "Same Area, Different Perimeter | Thinking Task"
+seo_title: "Same Area, Different Perimeter: MYP Criterion B (Grades 6–7)"
 seo_description: "Can two shapes have the same area but different perimeters? What is the largest perimeter you can make with exactly 12 square units of area?"
 teacher_moves:
   - title: "Start with the table, not the formula"

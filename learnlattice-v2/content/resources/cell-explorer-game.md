@@ -11,7 +11,7 @@ year_levels:
   - "Grade 8"
 difficulty: "meeting"
 resource_types:
-  - "Interactive Game"
+  - "Game"
 tags:
   - "Cells"
   - "Organelles"
@@ -23,38 +23,51 @@ download_url: ""
 download_label: ""
 key-concepts:
   - "Systems"
+related_concepts:
+  - "Form"
+  - "Function"
 global-contexts:
   - "Identities and Relationships"
 statement_of_inquiry: "Living systems maintain balance through interconnected processes that sustain life."
 game_url: "/games/cell-explorer.html?embed=1"
 seo_title: "Cell Explorer: Interactive Animal Cell Game | LearnLattice"
 seo_description: "Free interactive animal cell game. Explore 10 organelles, take a 10-question quiz, then build a cell from scratch. Made for MYP and Grade 8 biology."
+lastmod: 2026-12-05
 ---
 
 ## How to Use This Game
+
 **Cell Explorer** is a fully interactive animal cell you can explore, quiz yourself on, and build from scratch. Switch between three modes using the tabs at the top.
+
 ### Three Modes
-**🔬 Explore**. Click any part of the cell to learn its name, function, real-world analogy, and a surprising fact. Hover to highlight organelles, click to lock in.
-**🧠 Quiz**. A random organelle glows and you identify it from four options. 10 questions per round, scored live. Start here after you've explored.
-**🏗️ Build**. Drag organelles from the sidebar and drop them onto the correct location inside the cell. Build the complete cell to win.
+
+- **Explore:** click any part of the cell to learn its name, function, real-world analogy and a surprising fact. Hover to highlight organelles, click to lock in.
+- **Quiz:** a random organelle glows and you identify it from four options. 10 questions per round, scored live. Start here after you've explored.
+- **Build:** drag organelles from the sidebar and drop them onto the correct location inside the cell. Build the complete cell to win.
+
 ## Organelles in This Game
+
 | Organelle | Function |
 |-----------|---------|
 | Cell Membrane | Controls what enters and exits the cell |
-| Nucleus | Control centre — contains DNA |
-| Mitochondria | Produces ATP energy |
+| Nucleus | Control centre: contains the DNA |
+| Mitochondria | Site of aerobic respiration, which releases energy from glucose and uses it to make ATP |
 | Rough ER | Manufactures and folds proteins |
 | Golgi Apparatus | Sorts and ships proteins |
 | Ribosomes | Builds proteins from amino acids |
 | Lysosomes | Digests waste and foreign material |
-| Vacuole | Stores water and nutrients |
+| Vacuole | Stores water, nutrients and waste (small and temporary in animal cells; plant cells have one large permanent vacuole) |
 | Centrosome | Organises cell division |
-| Cytoplasm | Fluid medium for all reactions |
+| Cytoplasm | Jelly-like fluid where many of the cell's reactions happen |
+
 ## MYP Connection
+
 This game supports **Criterion A (Knowing and Understanding)** by developing factual knowledge of organelle names and functions. After exploring the game, students should be able to:
 - Name at least 8 organelles in an animal cell
 - Describe the function of each organelle in their own words
 - Explain how organelles work together as a system
 - Use real-world analogies to explain cell structure to others
+
 ## What to Do Next
+
 After mastering the game, check out the **[Photosynthesis and Cellular Respiration Comparison](/resources/photosynthesis-and-cellular-respiration-comparison/)** to connect organelle function to energy systems, or the **[Investigating Biodiversity in Two Habitats](/resources/investigating-biodiversity-in-two-habitats/)** for broader biology contexts.

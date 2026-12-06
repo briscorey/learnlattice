@@ -1,5 +1,5 @@
 ---
-title: "Is This Die Cheating?"
+title: "Is This Die Cheating: MYP Criteria B and C (Grades 7–8)"
 date: 2025-11-25
 description: "You suspect a die is unfair. How would you find out? This investigation uses a genuinely uncertain question to build experimental probability, sample size reasoning, and the logic of statistical argument, without a single formula until the reasoning demands one."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 2"
   - "MYP Year 3"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Probability"
   - "Experimental Probability"
@@ -19,6 +19,7 @@ tags:
   - "Sample Size"
   - "Criterion B"
   - "Criterion C"
+  - "Statistics & Probability"
 key-concepts:
   - "Logic"
 global-contexts:
@@ -31,7 +32,7 @@ btc_practices:
   - "Vertical Non-Permanent Surfaces"
   - "Thinking Tasks"
 download_url: ""
-download_label: "Investigation Pack PDF"
+download_label: "Investigation PDF"
 teacher_moves:
   - title: "Roll before you calculate"
     description: "30 rolls per group. Results on the board. THEN ask: do these look fair? Students must form an opinion before the statistics tell them the answer."
@@ -46,6 +47,8 @@ hints:
   - "The chi-squared test compares observed frequencies to expected frequencies. Big differences = suspicious."
   - "Try the Probability Simulator game to test with 1000+ rolls: the pattern becomes much clearer."
 
+reasoning_branch: "Reasoning with data"
+handout_url: "/handouts/probability-die.html"
 difficulty: "exceeding"
 duration: "2–3 lessons"
 self_check:
@@ -147,7 +150,7 @@ journal_prompts:
 - What does this investigation teach you about trusting small samples?
 - Where in real life do people draw conclusions from too little data?
 hook: "You rolled a 6 five times in a row. Is the die fair? How would you know?"
-seo_title: "Is This Die Cheating? | MYP Maths Crit B & Crit C"
+seo_title: "Is This Die Cheating: MYP Criteria B and C (Grades 7–8) | LearnLattice"
 seo_description: "You suspect a die is unfair. How would you find out? This investigation uses a genuinely uncertain question to build experimental probability, sample…"
 ---
 

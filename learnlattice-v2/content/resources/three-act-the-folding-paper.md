@@ -1,5 +1,5 @@
 ---
-title: "3-Act: How Many Times Can You Fold Paper?"
+title: "Folding Paper 3-Act: MYP Criterion D (Grades 6–8)"
 date: 2026-02-25
 description: "Can you fold a piece of paper in half more than 7 times? What if you could fold it 42 times, how thick would it be? A 3-Act Task connecting powers of 2, exponential growth, and the difference between mathematical models and physical constraints."
 subjects:
@@ -13,7 +13,7 @@ year_levels:
   - "MYP Year 2"
   - "MYP Year 3"
 resource_types:
-  - "Investigation Pack"
+  - "Three-Act Task"
 tags:
   - "Criterion D"
   - "Criterion B"
@@ -21,6 +21,8 @@ tags:
   - "Exponential Growth"
   - "Powers"
   - "Measurement"
+  - "Number"
+reasoning_branch: "Thinking with models"
 key-concepts:
   - "Relationships"
 related_concepts:
@@ -32,7 +34,7 @@ difficulty: "approaching"
 duration: "1 lesson"
 hook: "How many times can you fold a piece of paper in half? What if you COULD fold it 42 times?"
 warmup: "Fold a piece of paper in half. How many layers? Fold again. How many layers now? What is the pattern?"
-seo_title: "3-Act Task: Paper Folding | MYP Maths Powers & Exponential"
+seo_title: "Folding Paper 3-Act: MYP Criterion D (Grades 6–8) | LearnLattice"
 seo_description: "Free 3-Act maths task for MYP. Students investigate exponential growth through paper folding, how thick after 42 folds? Surprising real-world connections."
 teacher_moves:
   - title: "Start with the table, not the formula"
@@ -158,3 +160,9 @@ After 42 folds, the paper would be approximately **440,000 km thick**, further t
 **Global Context (Orientation in Space and Time):** The comparison to astronomical distances gives students a visceral sense of scale and the power of exponential growth.
 
 **EAL Scaffold:** The physical folding activity requires no English. The table structure makes the mathematical pattern visible. Provide a reference card with km equivalents (height of school, aeroplane, Moon).
+
+---
+
+## Related Tasks
+
+- [The Power of Doubling](/resources/the-power-of-doubling/): the doubling penny and the chessboard legend, the same powers of 2 as money, with a 3-Act version and sequel questions.

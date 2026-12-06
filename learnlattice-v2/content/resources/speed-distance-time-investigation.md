@@ -1,5 +1,5 @@
 ---
-title: "The Slow Race"
+title: "Speed, Distance and Time: MYP Criteria B and C (Grades 6–7)"
 date: 2026-01-14
 description: "What if the goal wasn't to go fast, but to go as slowly as possible in a straight line without stopping? This investigation builds speed-distance-time relationships from a competition that inverts the usual expectation."
 hook: "What if the goal wasn't to go fast, but to go as slowly as possible without stopping?"
@@ -15,7 +15,7 @@ year_levels:
   - "MYP Year 1"
   - "MYP Year 2"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Motion"
   - "Speed"
@@ -23,6 +23,8 @@ tags:
   - "Data"
   - "Criterion B"
   - "Criterion C"
+  - "Algebra"
+reasoning_branch: "Thinking with models"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -33,7 +35,7 @@ download_url: ""
 download_label: "Investigation Pack PDF"
 difficulty: "approaching"
 duration: "2 lessons"
-seo_title: "The Slow Race | MYP Physics Crit B & Crit C | Grade 6-7"
+seo_title: "Speed, Distance and Time: MYP Criteria B and C (Grades 6–7)"
 seo_description: "What if the goal wasn't to go fast, but to go as slowly as possible in a straight line without stopping?"
 teacher_moves:
   - title: "Let them measure before you explain"

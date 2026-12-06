@@ -1,8 +1,8 @@
 {{ $featuredSubjects := .Site.Params.featured_subjects }}
 {{ $resourceTypes := slice
-  (dict "title" "Investigation Packs" "label" "Investigation Pack" "url" "/resources/")
-  (dict "title" "Lab Activities" "label" "Lab Activity" "url" "/resources/")
-  (dict "title" "Assessment Toolkit" "label" "Assessment" "url" "/assessment/")
+  (dict "title" "Investigations" "labels" (slice "Investigation" "Investigation Pack") "url" "/resources/")
+  (dict "title" "Lab Activities" "labels" (slice "Lab Activity") "url" "/resources/")
+  (dict "title" "Assessment Toolkit" "labels" (slice "Assessment" "Summative Task" "Criterion B Pack") "url" "/assessment/")
 }}
 {{ $gradeLevels := slice
   (dict "title" "Grade 6" "url" "/year-levels/grade-6/")
@@ -45,13 +45,14 @@
       <div class="footer-col">
         <h4>Resources</h4>
         {{ range $resourceTypes }}
-          {{ $count := len (where (where $.Site.RegularPages "Section" "resources") "Params.resource_types" "intersect" (slice .label)) }}
+          {{ $count := len (where (partialCached "resources-live.html" site "live") "Params.resource_types" "intersect" .labels) }}
           {{ if gt $count 0 }}
         <a href="{{ .url }}">{{ .title }}</a>
           {{ end }}
         {{ end }}
         <a href="/labs/">Virtual Labs 🧪</a>
-        <a href="/games/">Classroom games (beta)</a>
+        <a href="/games/">Warm-up games</a>
+        <a href="/sequences/">Maths teaching sequences</a>
       </div>
       <div class="footer-col">
         <h4>About</h4>

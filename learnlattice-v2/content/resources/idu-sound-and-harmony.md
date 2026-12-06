@@ -1,5 +1,5 @@
 ---
-title: "IDU: The Mathematics of Music (Sound Waves Meet Number Patterns)"
+title: "Mathematics of Music IDU: MYP Criteria B, C and D (Grades 6–7)"
 date: 2025-09-22
 description: "Why do some musical notes sound good together and others clash? Students investigate the physics of sound waves and discover that musical harmony is built on simple mathematical ratios — connecting wave physics with fractions, ratios, and number patterns."
 subjects:
@@ -13,7 +13,7 @@ year_levels:
   - "MYP Year 1"
   - "MYP Year 2"
 resource_types:
-  - "Investigation Pack"
+  - "IDU"
 tags:
   - "Interdisciplinary"
   - "Criterion B"
@@ -24,6 +24,7 @@ tags:
   - "Waves"
   - "Sound"
   - "Frequency"
+  - "Number"
 key-concepts:
   - "Relationships"
 related_concepts:
@@ -33,11 +34,12 @@ related_concepts:
 global-contexts:
   - "Personal and Cultural Expression"
 statement_of_inquiry: "The relationship between mathematical ratios and physical frequencies explains why music sounds the way it does — and reveals that beauty has a mathematical structure."
+reasoning_branch: "Numerical and abstract reasoning"
 difficulty: "meeting"
 duration: "3–4 lessons"
 hook: "Pythagoras discovered that when you cut a string exactly in half, the note goes up by one octave. When you cut it to two-thirds, you get a perfect fifth. Music is built on fractions."
 warmup: "Stretch a rubber band between two fingers. Pluck it. Now press the middle and pluck one half. What happened to the pitch? Why?"
-seo_title: "IDU Sound & Music | MYP Math-Science Waves & Ratios"
+seo_title: "Mathematics of Music IDU: MYP Criteria B, C and D (Grades 6–7)"
 seo_description: "Free MYP interdisciplinary unit: students discover that musical harmony is built on mathematical ratios. Connects wave physics with fractions and patterns."
 teacher_moves:
   - title: "Start with sound, not theory"

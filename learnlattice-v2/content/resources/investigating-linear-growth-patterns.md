@@ -1,5 +1,5 @@
 ---
-title: "Investigating Linear Growth Patterns"
+title: "Linear Growth Patterns: MYP Criterion B (Grades 7–8)"
 date: 2025-12-15
 description: "Students investigate matchstick and tile patterns, organise results in tables, identify linear relationships, and write general rules using algebraic notation."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 3"
 math_topic: "Algebra"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion B"
   - "Algebra"
@@ -25,10 +25,11 @@ related_concepts:
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Identifying patterns in numerical relationships enables us to make predictions and generalisations."
+reasoning_branch: "Numerical and abstract reasoning"
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "How many matchsticks would you need for the 100th shape? Can you find a shortcut without drawing them all?"
-seo_title: "Investigating Linear Growth Patterns | MYP Resource"
+seo_title: "Linear Growth Patterns: MYP Criterion B (Grades 7–8) | LearnLattice"
 seo_description: "Students investigate matchstick and tile patterns, organise results in tables, identify linear relationships, and write general rules using algebraic…"
 teacher_moves:
   - title: "Start with the table, not the formula"

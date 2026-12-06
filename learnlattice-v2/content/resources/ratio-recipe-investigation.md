@@ -1,5 +1,5 @@
 ---
-title: The Recipe Problem
+title: "The Recipe Problem: MYP Criterion D (Grades 6–7)"
 date: 2025-10-08
 description: A recipe for 4 people uses 200g of flour. You need to feed 7. How much flour? This investigation builds proportional reasoning through cooking, the most natural context for ratios that exists.
 subjects:
@@ -11,22 +11,26 @@ year_levels:
 - MYP Year 1
 - MYP Year 2
 resource_types:
-- Investigation Pack
+  - "Investigation"
 tags:
-- Ratios
-- Proportional Reasoning
-- Fractions
-- Real-World Mathematics
-- Criterion B
-- Criterion D
-key_concept: Relationships
-global_context: Identities and Relationships
+  - "Ratios"
+  - "Proportional Reasoning"
+  - "Fractions"
+  - "Real-World Mathematics"
+  - "Criterion B"
+  - "Criterion D"
+  - "Number"
+reasoning_branch: "Thinking with models"
+global-contexts:
+  - "Identities and Relationships"
+key-concepts:
+  - "Relationships"
 statement_of_inquiry: Proportional relationships allow us to scale quantities while preserving the essential ratios, and this principle connects mathematics to everyday decisions.
 formula: scale factor = new amount ÷ original amount
 download_url: ''
 download_label: Investigation Pack PDF
-difficulty: approaching
-duration: 1–2 lessons
+difficulty: "approaching"
+duration: "2 lessons"
 hook: A pancake recipe serves 4. Your class has 28 students. How much of each ingredient do you need, and what about 7 people?
 warmup: 'Show a recipe for 2 people and the same recipe for 6 people with one ingredient wrong. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
 timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
@@ -58,15 +62,15 @@ sentence_starters:
   - If we changed the variable...
   - The limitation of this approach is...
 misconceptions:
-- myth: Finding one example proves a rule
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: One example supports a conjecture but doesn't prove it. Look for a general argument.
-- myth: The pattern must continue forever
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Patterns can break. We need to test edge cases and justify why the pattern holds.
-- myth: There is only one correct method
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Mathematics values different approaches. The reasoning matters more than the method.
+- myth: "To feed more people, add the same amount to every ingredient"
+  why: "Additive thinking: 4 people to 7 people is 'add 3', so add 3 of everything"
+  truth: "Scaling multiplies every quantity by the same scale factor (7/4 here), which keeps the ratios the same. Adding the same amount changes the taste."
+- myth: "Scaling only works with whole-number factors"
+  why: "Doubling and tripling feel natural, 7/4 or 3/4 do not"
+  truth: "Any scale factor works, including fractions less than 1. Scaling 4 servings to 3 uses the factor 3/4."
+- myth: "A scaled recipe must be followed exactly"
+  why: "Students trust the calculation over the context"
+  truth: "3.5 eggs is mathematically correct but not practical. Rounding sensibly, and saying why, is part of applying maths to a real situation."
 listen_for:
 - level: 3-4
   phrase: "Scales by doubling or halving but gets stuck on an awkward scale factor such as 3/4 or 7/4"
@@ -97,7 +101,7 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "The Recipe Problem | MYP Maths Crit B & Crit D | Grade 6-7"
+seo_title: "The Recipe Problem: MYP Criterion D (Grades 6–7) | LearnLattice"
 seo_description: "A recipe for 4 people uses 200g of flour. You need to feed 7. How much flour? This investigation builds proportional reasoning through cooking, the…"
 ---
 
@@ -143,6 +147,40 @@ A bakery sells three sizes of the same cake recipe:
 
 ---
 
+### Part D: Fractions in the Kitchen (Grade 6 fraction practice)
+
+This part replaces the old "Recipe Disaster" page. Same idea, but the recipe uses cup measures, so every scaled amount is a fraction calculation.
+
+A second pancake recipe for 4 people:
+
+- 1½ cups flour
+- 2 eggs
+- ¾ cup milk
+- 2 tablespoons sugar
+- 1 tablespoon butter
+
+**Scale it for 10 people.** The scale factor is \\(\frac{10}{4} = \frac{5}{2} = 2.5\\).
+
+| Ingredient | For 4 | × 2.5 | For 10 |
+|---|---|---|---|
+| Flour | 1½ cups | 1.5 × 2.5 | 3¾ cups |
+| Eggs | 2 | 2 × 2.5 | 5 |
+| Milk | ¾ cup | 0.75 × 2.5 | 1⅞ cups |
+| Sugar | 2 tbsp | 2 × 2.5 | 5 tbsp |
+| Butter | 1 tbsp | 1 × 2.5 | 2½ tbsp |
+
+**Challenge rounds**
+
+1. Scale for 7 people (scale factor \\(\frac{7}{4}\\)).
+2. Scale for 1 person (divide everything by 4).
+3. Scale for 15 people (multiply by \\(\frac{15}{4}\\)).
+4. Scale for 100 people: a school event!
+5. You only have 2 cups of flour. What is the maximum number of people you can serve?
+
+Round 5 is the hardest: students work **backwards** from a constraint.
+
+---
+
 ## Teaching Notes
 
 If your school has a kitchen, actually make the pancakes. Scaling a recipe and then eating the result is the most authentic mathematics lesson possible. If not, the calculation alone is sufficient, but the motivation is weaker.
@@ -150,5 +188,7 @@ If your school has a kitchen, actually make the pancakes. Scaling a recipe and t
 **Answers.** Part A: for 8 people, 400g flour, 4 eggs, 600mL milk, 2 tbsp sugar; for 12, 600g, 6 eggs, 900mL, 3 tbsp; for 2, 100g, 1 egg, 150mL, ½ tbsp; for 6, 300g, 3 eggs, 450mL, 1½ tbsp. For 7 people the recipe needs 3.5 eggs (and 350g flour, 525mL milk). The hook: 28 students is 7 × 4, so 1400g flour, 14 eggs, 2100mL milk, 7 tbsp sugar; for 3 people, 150g flour, 1.5 eggs, 225mL milk, ¾ tbsp sugar.
 
 Part B: a perfectly scaled medium would be 400g flour, 200g sugar, 300g butter, so the medium is 20g, 5g and 10g short. A perfectly scaled large would be 600g, 300g, 450g, so it is 20g, 10g and 10g short. Part C: (1) flour 4/9, sugar 2/9, butter 3/9 = 1/3. (2) 450g butter is 3 parts, so 1 part = 150g: 600g flour + 300g sugar + 450g butter = 1350g of mixture. (3) Recipe A is more chocolatey. Per gram of flour, A has 1/4 ÷ 1/6 = 1.5 times the cocoa, so 50% more. Measured as a share of cocoa plus flour (1/5 = 20% vs 1/7 ≈ 14.3%), A is 40% more concentrated. Both answers are valid if the student says which comparison they used.
+
+Part D (cup recipe): for 7 people, 2⅝ cups flour, 3½ eggs, 1 5/16 cups milk, 3½ tbsp sugar, 1¾ tbsp butter. For 1 person, ⅜ cup flour, ½ egg, 3/16 cup milk, ½ tbsp sugar, ¼ tbsp butter. For 15 people, 5⅝ cups flour, 7½ eggs, 2 13/16 cups milk, 7½ tbsp sugar, 3¾ tbsp butter. For 100 people (× 25), 37½ cups flour, 50 eggs, 18¾ cups milk, 50 tbsp sugar, 25 tbsp butter. Round 5: 2 ÷ 1½ = 4/3, and 4/3 × 4 = 5⅓, so the flour serves at most 5 people. Students who groan at "multiply 3/4 by 5/2" will happily calculate it when the answer decides how much milk they need.
 
 The bakery problem in Part B is deliberately designed to NOT scale perfectly. Real-world ratios are messy. This is an important mathematical lesson: proportional reasoning is a model, and models have limits.

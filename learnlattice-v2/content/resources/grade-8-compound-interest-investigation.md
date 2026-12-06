@@ -1,5 +1,5 @@
 ---
-title: "The Savings Race"
+title: "Compound Interest Savings Race: MYP Criteria B and D (Grades 8–9)"
 date: 2026-03-28
 description: "Two students each save ¥10,000. One earns simple interest. The other earns compound interest. After 10 years, who has more — and by how much? Students build spreadsheets, graph both curves, and discover why Einstein supposedly called compound interest the eighth wonder of the world."
 subjects:
@@ -11,19 +11,22 @@ year_levels:
   - "MYP Year 3"
   - "MYP Year 4"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Compound Interest"
   - "Exponential Growth"
   - "Percentages"
   - "Criterion B"
   - "Criterion D"
+  - "Number"
 key-concepts:
   - "Relationships"
 global-contexts:
   - "Fairness and Development"
 statement_of_inquiry: "Repeated percentage change creates exponential growth that outpaces linear growth — a relationship with profound implications for savings, debt, and inequality."
+reasoning_branch: "Thinking with models"
 difficulty: "meeting"
+duration: "2 lessons"
 hook: "Would you rather receive ¥1,000,000 today or ¥1 that doubles every day for 30 days? On Day 30 alone, the doubling ¥1 is worth ¥536,870,912. That is the power of exponential growth."
 warmup: "You deposit ¥1,000 at 10% interest per year. After 1 year you have ¥1,100. But what happens in Year 2? Do you earn interest on ¥1,000 or on ¥1,100? What is the difference — and does it matter?"
 timeline: "0-5 min: Warmup — simple vs compound Year 2 | 5-15 min: Build a comparison table for 10 years | 15-30 min: Graph both curves on the same axes | 30-40 min: Explore the effect of changing the rate | 40-48 min: Real-world application — student loans or savings goals"
@@ -97,7 +100,7 @@ journal_prompts:
   - "Why do financial advisors say 'start saving early' rather than 'save more later'? Use mathematics to support your answer."
   - "Is compound interest fair? Who benefits most from it — savers or borrowers? Explain."
 parent_summary: "Your child is investigating compound interest — how money grows when interest is earned on previous interest. They compared simple and compound growth, graphed both curves, and discovered why starting to save early matters so much. Ask them: would you rather have ¥1,000,000 today or ¥1 that doubles every day for 30 days?"
-seo_title: "The Savings Race | Compound Interest Investigation | MYP Math Grade 8-9"
+seo_title: "Compound Interest Savings Race: MYP Criteria B and D (Grades 8–9)"
 seo_description: "Free MYP Mathematics investigation for Grade 8-9. Students compare simple and compound interest, graph exponential growth, and explore real-world financial applications."
 ---
 

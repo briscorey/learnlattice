@@ -1,5 +1,5 @@
 ---
-title: "Is Our School Canteen Healthy?"
+title: "Is Our School Canteen Healthy: MYP Criterion D (Grades 7–8)"
 date: 2026-02-25
 description: "Students collect and analyse nutritional data from the school canteen, compare to recommended daily intakes, and present findings with recommendations."
 subjects:
@@ -11,21 +11,23 @@ year_levels:
   - "MYP Year 3"
 math_topic: "Statistics"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion D"
   - "Statistics"
   - "Real-World Application"
   - "Modelling"
+  - "Statistics & Probability"
 key-concepts:
   - "Relationships"
 global-contexts:
   - "Identities and Relationships"
 statement_of_inquiry: "Mathematics becomes powerful when applied to real situations, requiring us to model, calculate, and reflect on our answers."
+reasoning_branch: "Reasoning with data"
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Students collect and analyse nutritional data from the school canteen, compare to recommended daily intakes, and present"
-seo_title: "Is Our School Canteen Healthy? | MYP Resource | LearnLattice"
+seo_title: "Is Our School Canteen Healthy: MYP Criterion D (Grades 7–8)"
 seo_description: "Students collect and analyse nutritional data from the school canteen, compare to recommended daily intakes, and present findings with recommendations."
 teacher_moves:
   - title: "Hook first, instructions second"

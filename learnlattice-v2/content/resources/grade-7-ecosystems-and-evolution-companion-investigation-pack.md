@@ -1,187 +1,175 @@
 ---
-title: Grade 7 Ecosystems and Evolution Companion Investigation Pack
+title: "Beaks, Seeds and Drought: Natural Selection Simulation (Grade 7)"
 date: 2026-03-06
-description: Companion investigation pack for grade 7 ecosystems and evolution unit. Built for MYP curriculum alignment and MYP inquiry-based teaching.
+description: "A Grade 7 ecosystems and evolution pack. Students run a hands-on beak simulation, change the food supply mid-way to mimic the 1977 Galápagos drought, and explain the results using natural selection. Recording table, real finch data, claim-evidence-reasoning prompts and a Criterion D extension."
+hook: "In one dry year, the average beak of a Galápagos finch population got deeper. Nobody's beak grew. So what changed?"
 subjects:
-- Ecology
-- Biology
-- Science
+  - "Ecology"
+  - "Biology"
+  - "Science"
 year_levels:
-- Grade 7
-- MYP Year 2
+  - "Grade 7"
+  - "MYP Year 2"
 difficulty: "exceeding"
+duration: "2 lessons"
 resource_types:
-- Investigation Pack
+  - "Investigation Pack"
 tags:
-- Grade 7
-- Ecology
-- Evolution
-- Criterion B
-- Criterion D
-- Companion Resource
-- Investigation Pack
-formula: variation + selection -> change over time
-download_url: ''
-download_label: Companion Resource PDF
-key_concept: Systems
-global_context: Globalization and Sustainability
-statement_of_inquiry: Ecosystems demonstrate how interconnected relationships sustain or disrupt environmental balance.
-hook: Remove one species. Watch the whole ecosystem change.
-warmup: 'Show students a simple example related to grade 7 ecosystems and evolution companion investigation pack. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
-timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
-  approaches and findings.'
-self_check:
-- level: Getting started
-  items:
-  - I can describe what we investigated
-- level: Making progress
-  items:
-  - I can explain the key patterns or relationships
-- level: Going deeper
-  items:
-  - I can use evidence to justify my conclusions
-- level: Extending
-  items:
-  - I can connect this to other topics or real-world situations
-sentence_starters:
-  approaching:
-  - I noticed that...
-  - The pattern I see is...
-  - My prediction was...
-  meeting:
-  - The evidence shows that...
-  - I can explain this because...
-  - Comparing the results...
-  exceeding:
-  - This connects to... because...
-  - If we changed the variable...
-  - The limitation of this approach is...
+  - "Grade 7"
+  - "Ecology"
+  - "Evolution"
+  - "Natural Selection"
+  - "Criterion B"
+  - "Criterion C"
+  - "Criterion D"
+  - "Companion Resource"
+  - "Investigation Pack"
+formula: "variation + selection + inheritance -> change over generations"
+download_url: ""
+download_label: "Companion Resource PDF"
+key-concepts:
+  - "Systems"
+related_concepts:
+  - "Environment"
+  - "Interaction"
+  - "Evidence"
+global-contexts:
+  - "Globalization and Sustainability"
+statement_of_inquiry: "Changes in an ecosystem can change which traits help organisms survive and reproduce."
+warmup: "Look at three pairs of pliers, chopsticks and a clothes peg. Which would you choose to pick up rice grains? Walnuts? Why? Keep your answer: it is about to matter."
+timeline: "Lesson 1: 0-10 min phenomenon prompt and hypothesis | 10-40 min simulation, generations 1 to 5 | 40-50 min graph the results | Lesson 2: reveal the real finch data, claim-evidence-reasoning, evaluation of the model, extension task"
+teacher_moves:
+  - title: "Reveal the real data last"
+    description: "Run the simulation and graph it before you show the Galápagos results. The match between the model and the real finches is what makes the idea land."
+  - title: "Nobody's beak changes"
+    description: "Keep asking: did any single bird's beak change during its life? No. The population changed because birds with some beaks survived and left more offspring. This one question fixes most misconceptions."
 misconceptions:
-- myth: Correlation means causation
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Just because two things happen together doesn't mean one causes the other.
-- myth: More data always means better results
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Data quality matters more than quantity. Controlled variables are essential.
-- myth: Living things always behave predictably
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Biological systems have natural variation. Repeat trials help account for this.
+  - myth: "Animals change their bodies because they need to"
+    why: "Everyday language: 'the finches adapted to the drought'"
+    truth: "Individuals do not develop new traits because they need them. Birds that already had deeper beaks survived and bred more, so the next generation had deeper beaks on average."
+  - myth: "Natural selection makes organisms perfect"
+    why: "Adaptations look well designed"
+    truth: "Selection only works on the variation that already exists, and the 'best' trait depends on the environment. When the rains returned and small seeds were common again, deep beaks were no longer an advantage."
+  - myth: "Evolution always takes millions of years"
+    why: "Fossil timescales dominate how evolution is taught"
+    truth: "Measurable change can happen in one generation when selection is strong, as the Daphne Major finches showed in 1977 and 1978."
 listen_for:
-- level: 3-4
-  phrase: Describes observations about grade 7 ecosystems and evolution companion investigation pack without explanation
-- level: 5-6
-  phrase: Explains patterns using evidence from the investigation
-- level: 7-8
-  phrase: Evaluates the method, identifies limitations, and connects to broader concepts
-quick_check:
-- q: What is the key question this investigation explores?
-  a: Students should reference the central question of Grade 7 Ecosystems and Evolution Companion Investigation Pack
-  type: recall
-- q: What evidence supports your conclusion?
-  a: Students should cite specific data or observations from their investigation
-  type: apply
-- q: How would your results change if you modified one variable?
-  a: Students should predict and justify based on their understanding
-  type: extend
+  - level: "3-4"
+    phrase: "The pliers birds won after the small seeds were removed"
+  - level: "5-6"
+    phrase: "After the drought round, pliers rose from 3 to 7 birds because only they could pick up the large seeds, so they survived and reproduced"
+  - level: "7-8"
+    phrase: "The model shows selection changing a population, but real beaks vary continuously and are inherited through genes, not copied exactly, so the model exaggerates how fast and cleanly the change happens"
 exit_ticket:
-- What is one thing you learned today that surprised you?
-- What question do you still have about this topic?
-- Rate your confidence from 1-5 on the key concept.
-journal_prompts:
-- Explain grade 7 ecosystems and evolution companion investigation pack to someone who hasn't studied it. What would you say?
-- What was the hardest part of today's investigation? How did you work through it?
-- How does this topic connect to something you already knew?
-- If you could investigate one more question about this topic, what would it be?
+  - "Did any 'bird' change its beak during the simulation? So what actually changed?"
+  - "Name the environmental change at generation 3 and the beak type it favoured."
+  - "Give one way the simulation is different from real natural selection."
+quick_check:
+  - type: recall
+    q: "List the steps of natural selection."
+    a: "Variation within a population, more offspring than can survive, competition, survival and reproduction of the best-suited individuals, and inheritance of their traits by the next generation."
+  - type: apply
+    q: "In 1977 most small, soft seeds disappeared on Daphne Major. Predict what happened to the average beak depth of the next generation."
+    a: "It increased. Birds with deeper beaks could crack the large, hard seeds, so more of them survived and bred. Their offspring inherited deeper beaks (about 0.5 mm deeper on average)."
+  - type: extend
+    q: "Why might the average beak depth fall again after several wet years?"
+    a: "With plenty of small seeds, deep beaks give no advantage and smaller birds need less food, so selection can favour smaller beaks again. The direction of selection depends on the environment."
 differentiated:
-  approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
-  meeting: Complete the investigation independently. Explain the patterns you find using evidence.
-  exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "Grade 7 Ecosystems and Evolution Investigation Pack"
-seo_description: "Companion investigation pack for grade 7 ecosystems and evolution unit. Built for MYP curriculum alignment and MYP inquiry-based teaching."
+  approaching: "Use the recording table and graph template. Write the claim and evidence sentences with the sentence starters."
+  meeting: "Complete the full claim-evidence-reasoning response, linking your data to each step of natural selection."
+  exceeding: "Complete the evaluation and the Vancouver Island marmot extension."
+seo_title: "Natural Selection Beak Simulation with Galápagos Finch Data | Grade 7 MYP"
+seo_description: "Grade 7 natural selection simulation: chopstick, peg and plier beaks, a drought twist based on the 1977 Galápagos finch data, claim-evidence-reasoning prompts and a Criterion D extension."
+lastmod: 2026-12-05
 ---
-
-
 
 ## Overview
 
-This investigation pack gives students a structured but open-ended inquiry into how a real population's traits change when its environment shifts. It extends the [Grade 7 Ecosystems and Evolution Unit]() by moving students from understanding natural selection conceptually to applying it to data they collect and interpret themselves.
+This pack moves students from knowing the steps of natural selection to applying them to data they generate themselves. It pairs with the [natural selection virtual lab](/labs/natural-selection/) and the [Adaptation and Natural Selection Case Study](/resources/adaptation-and-natural-selection-case-study/).
 
 ---
 
-## Phenomenon Prompt (Lesson Starter)
+## Phenomenon prompt (lesson starter)
 
-Display this image or scenario to students without explanation:
+Show this without explanation:
 
-> *In the 1970s, researchers on Daphne Major island in the Galápagos measured the beak depth of 751 medium ground finches. In 1977, a severe drought wiped out most small, soft seeds. Only large, hard seeds remained. By 1978, only 90 birds survived. When researchers re-measured beak depths of survivors, the average beak depth had increased by 0.5 mm.*
+> *In 1976 about 1,400 medium ground finches lived on Daphne Major, a small island in the Galápagos. In 1977 a severe drought meant very few small, soft seeds; mostly large, hard seeds were left. By the end of the drought only a few hundred birds survived. Their offspring, hatched in 1978, had beaks about 0.5 mm deeper on average than the population before the drought (about 9.7 mm compared with 9.2 mm).*
 
-Ask students: **Why would a drought change beak size in one year?**
+Ask: **Why would a drought change the average beak size in a single generation?**
 
-Let students discuss in pairs for 3 minutes before taking whole-class responses. Do not confirm or deny. The investigation below builds toward the answer.
+Pairs discuss for 3 minutes. Then each pair writes a testable question and a hypothesis with a reason (Criterion B). Do not confirm or deny anything yet.
 
----
-
-## Investigation: Simulated Natural Selection
-
-### What you need
-- 200 "seeds" = a mix of small beads (60%), medium beads (30%), and large beads (10%)
-- 3 types of "beaks" per group: chopsticks (narrow), clothes pegs (medium grip), pliers (wide, strong)
-- Stopwatch, graph paper or plotting tool
-- Recording sheet (below)
-
-### The setup
-Each group represents a population of 10 birds. At the start, assign 3–4 birds each beak type. Scatter seeds on a flat surface. Each "bird" has 30 seconds to collect as many seeds as possible. Birds that collect fewer than 5 seeds in a round **do not survive** to reproduce. Birds with 8+ seeds produce one offspring with the same beak type.
-
-### Running the simulation (5 generations)
-
-| Generation | Beak type A count | Beak type B count | Beak type C count | Total survivors |
-|------------|-------------------|-------------------|-------------------|-----------------|
-| Start      |                   |                   |                   | 10              |
-| Gen 1      |                   |                   |                   |                 |
-| Gen 2      |                   |                   |                   |                 |
-| Gen 3      |                   |                   |                   |                 |
-| Gen 4      |                   |                   |                   |                 |
-| Gen 5      |                   |                   |                   |                 |
-
-**Mid-investigation twist:** At generation 3, remove all small beads from the environment (simulating the 1977 drought). Continue for 2 more generations. Students observe what happens to beak-type frequencies.
+*Source: the long-term study by Peter and Rosemary Grant and colleagues on Daphne Major.*
 
 ---
 
-## Claim–Evidence–Reasoning Prompts
+## Investigation: simulated natural selection
 
-After completing the simulation and graphing results, students answer:
+### What you need (per group)
 
-**1. Claim:** Write one sentence describing the pattern you observed in beak-type frequency over 5 generations.
+- 200 "seeds": small beads (60%), medium beads (30%) and large beads such as dried beans or marbles (10%)
+- Three types of "beak": chopsticks, clothes pegs and small pliers
+- A tray or a marked area of table, a stopwatch, a cup for each bird's "stomach"
 
-**2. Evidence:** Cite specific numbers from your data table. Which beak type increased? By how much between generation 1 and generation 5?
+### Rules
 
-**3. Reasoning:** Explain *why* this pattern occurred using the four steps of natural selection (overproduction, variation, competition, differential survival). Connect your reasoning to what changed in the environment at generation 3.
+- Each group is a population of 10 birds. Start with 3 or 4 birds of each beak type.
+- Each round, every bird has 30 seconds to collect seeds into its cup, one seed at a time.
+- Fewer than 5 seeds: the bird dies. 5 to 7 seeds: the bird survives but has no offspring. 8 or more seeds: the bird survives and has one offspring with the same beak type.
+- Return the seeds to the tray between rounds.
+- **Drought at generation 3:** remove all the small beads and continue for two more generations.
 
-**4. Evaluation:** Your simulation is a model. Identify one way it oversimplifies real natural selection, and explain how the real process would differ.
+### Recording table
+
+| Generation | Chopsticks | Pegs | Pliers | Total birds |
+|---|---|---|---|---|
+| Start | | | | 10 |
+| Gen 1 | | | | |
+| Gen 2 | | | | |
+| Gen 3 (drought begins) | | | | |
+| Gen 4 | | | | |
+| Gen 5 | | | | |
+
+**Example class results** (one group, for checking): Start 4, 3, 3 (10 birds); Gen 5: 1, 4, 7 (12 birds). The number of plier birds rose from 3 to 7 after the drought.
 
 ---
 
-## Extension: The Vancouver Island Marmot Case
+## Claim, evidence, reasoning (Criterion C)
 
-The Vancouver Island marmot is one of the world's most endangered mammals — endemic to BC and found nowhere else on Earth. Populations dropped to around 30 individuals in the early 2000s. A captive breeding program raised numbers to approximately 200 by 2020.
+1. **Claim:** In one sentence, describe how the beak types changed over five generations.
+2. **Evidence:** Quote numbers from your table. Which beak type increased, and by how much between the start and generation 5?
+3. **Reasoning:** Explain the pattern using the steps of natural selection: variation, overproduction, competition, survival and reproduction of the best-suited, and inheritance. Link your reasoning to the change at generation 3.
+4. **Evaluation:** Your simulation is a model. Identify one way it oversimplifies real natural selection, and explain how the real process differs.
 
-**Research question for extension students:** The marmot evolved in an environment with wolves and cougars as predators. Both predators still exist in its range. Some biologists argue that reintroduced captive-bred marmots lack the predator-wariness behaviour of wild-born individuals and are easier prey.
+**Teacher note for question 4:** good answers mention that real beak depth varies continuously rather than in three types; offspring inherit genes from two parents, so they are not exact copies; real birds can also eat insects or other foods; and chance (luck in finding seeds) plays a bigger part in a small group of 10.
 
-> Should we continue reintroductions even if captive-bred individuals have lower survival rates than wild-born ones? What does natural selection predict will happen to predator-awareness behaviour across multiple reintroduced generations?
+---
 
-Students write a 200-word evidence-based response.
+## Extension: the Vancouver Island marmot (Criterion D)
+
+The Vancouver Island marmot lives only in the mountains of Vancouver Island, Canada. By 2003 only about 22 were left in the wild. A captive breeding and release programme followed, and field teams counted 427 wild marmots at the end of the 2025 field season, the highest count on record (Marmot Recovery Foundation).
+
+The marmot's natural predators include wolves, cougars and golden eagles. Some biologists worry that marmots raised in captivity are less wary of predators than wild-born ones, so more of them are caught after release.
+
+> Should reintroductions continue if captive-bred marmots survive less well than wild-born ones? What does natural selection predict will happen to predator-wariness in the wild population over several generations?
+
+Write a 200-word evidence-based response. Discuss at least one benefit and one risk of the programme, and use scientific language accurately.
 
 ---
 
 ## MYP Alignment
 
 | Section | Criterion | Strand |
-|---------|-----------|--------|
-| Phenomenon prompt + question framing | Criterion B | i, ii |
-| Simulation data collection + table | Criterion C | i, ii |
-| Claim–Evidence–Reasoning | Criterion C | iii, iv |
-| Extension response | Criterion D | i, ii, iii |
+|---|---|---|
+| Testable question and hypothesis from the phenomenon | Criterion B: Inquiring and designing | i, ii |
+| Recording table and graph | Criterion C: Processing and evaluating | i, ii |
+| Claim, evidence, reasoning and model evaluation | Criterion C: Processing and evaluating | iii, iv |
+| Marmot extension | Criterion D: Reflecting on the impacts of science | i, ii, iii |
 
 ---
 
-> **Teaching Tip:** The beak simulation works best when students *don't* know the Galápagos outcome in advance. Run the simulation first, graph results, then reveal the real finch data. The match between model and reality is what makes the science feel real.
+## Safety
 
+Small beads and beans are a choking hazard: no seeds in mouths, and sweep up dropped beads so nobody slips. Pliers can pinch: point them at the tray, never at a classmate.
+
+> **Teaching Tip:** The beak simulation works best when students *don't* know the Galápagos outcome in advance. Run the simulation first, graph the results, then reveal the real finch data.

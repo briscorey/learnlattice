@@ -1,8 +1,7 @@
 ---
 title: Rock Detectives
 date: 2025-09-23
-description: Every rock tells a story. This investigation gives students a set of mystery rocks and the tools to classify them — without being told the categories first. The classification system emerges
-  from observation.
+description: Every rock tells a story. Students get a set of mystery rocks and the tools to classify them, without being told the categories first. The classification system emerges from observation.
 subjects:
 - Earth Science
 - Science
@@ -18,86 +17,87 @@ tags:
 - Earth Science
 - Criterion A
 - Criterion B
-key_concept: Form
-global_context: Orientation in Space and Time
-statement_of_inquiry: The form and structure of rocks reveal the processes that created them — and systematic observation allows us to classify the unknown.
-formula: ''
+key-concepts:
+  - "Change"
+related_concepts:
+  - "Form"
+  - "Evidence"
+  - "Transformation"
+global-contexts:
+  - "Orientation in Space and Time"
+statement_of_inquiry: The form and structure of rocks reveal the processes that created them, and systematic observation lets us classify the unknown.
+formula: 'how a rock formed -> its properties'
 download_url: ''
 download_label: Investigation Pack PDF
 difficulty: approaching
 duration: 2–3 lessons
-hook: What makes rock detectives worth investigating?
-warmup: 'Show students a simple example related to rock detectives. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
-timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
-  approaches and findings.'
+hook: "Nine rocks, no labels. Can you work out how each one was made just by looking closely?"
+warmup: "Pass round one rock per pair. In two minutes, write down as many observations as you can without naming it. Which of your observations could be measured or tested?"
+timeline: '0-10 min: Free sort of unlabelled rocks. | 10-20 min: Groups explain their systems. | 20-35 min: Introduce the three rock types; re-sort with evidence. | 35-50 min: Part A observations and classification. | Lessons 2-3: dichotomous key, porosity test and rock cycle tasks.'
 self_check:
 - level: Getting started
   items:
-  - I can describe what we investigated
+  - I described each rock using at least three observable properties
 - level: Making progress
   items:
-  - I can explain the key patterns or relationships
+  - I sorted my rocks into igneous, sedimentary and metamorphic and gave evidence for each
 - level: Going deeper
   items:
-  - I can use evidence to justify my conclusions
+  - I made a dichotomous key that another group could use
 - level: Extending
   items:
-  - I can connect this to other topics or real-world situations
+  - I can explain how one rock could change into another type in the rock cycle
 sentence_starters:
   approaching:
-  - I noticed that...
-  - The pattern I see is...
-  - My prediction was...
+  - This rock has...
+  - I think it is ___ because...
   meeting:
-  - The evidence shows that...
-  - I can explain this because...
-  - Comparing the results...
+  - The evidence that this rock is ___ is...
+  - The crystals are large/small, which suggests...
   exceeding:
-  - This connects to... because...
-  - If we changed the variable...
-  - The limitation of this approach is...
+  - This rock probably formed when...
+  - In the rock cycle, this rock could become...
 misconceptions:
-- myth: Scientific models are exact copies of reality
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Models are simplified representations. They help us understand but have limitations.
-- myth: Evidence always gives a clear answer
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Evidence can be ambiguous. Scientists interpret evidence and sometimes disagree.
-- myth: Bigger changes need bigger causes
-  why: This is a common intuition but leads to incorrect conclusions.
-  truth: Small changes can accumulate over time to produce enormous effects.
+- myth: Rocks never change
+  why: Rocks look permanent on a human timescale
+  truth: Rocks are constantly, slowly changing through weathering, erosion, burial, heating and melting. The rock cycle takes millions of years, which is why we rarely see it.
+- myth: Crystals only form in igneous rocks
+  why: Granite's crystals are the classic example
+  truth: Metamorphic rocks such as marble and gneiss contain crystals that grew in solid rock under heat and pressure, and some sedimentary rocks (such as rock salt) are made of crystals left when water evaporated.
+- myth: Heavy rocks are metamorphic
+  why: Students link 'changed by pressure' with 'heavy'
+  truth: How heavy a rock feels depends on its size and density, not its type. Basalt (igneous) is denser than many metamorphic rocks.
 listen_for:
 - level: 3-4
-  phrase: Describes observations about rock detectives without explanation
+  phrase: This one is igneous because it is shiny
 - level: 5-6
-  phrase: Explains patterns using evidence from the investigation
+  phrase: The granite has large interlocking crystals, so it cooled slowly underground; the sandstone has grains and layers, so it is sedimentary
 - level: 7-8
-  phrase: Evaluates the method, identifies limitations, and connects to broader concepts
+  phrase: Crystal size tells us how fast the magma cooled, so the same magma can make granite or basalt depending on where it cooled
 quick_check:
-- q: What is the key question this investigation explores?
-  a: Students should reference the central question of Rock Detectives
+- q: What is the difference between how igneous and sedimentary rocks form?
+  a: Igneous rocks form when magma or lava cools and crystallises. Sedimentary rocks form when layers of sediment are compacted and cemented together.
   type: recall
-- q: What evidence supports your conclusion?
-  a: Students should cite specific data or observations from their investigation
+- q: Granite has large crystals and basalt has tiny ones. Both are igneous. Explain the difference.
+  a: Granite cooled slowly underground, giving crystals time to grow large. Basalt cooled quickly from lava at or near the surface, so the crystals stayed small.
   type: apply
-- q: How would your results change if you modified one variable?
-  a: Students should predict and justify based on their understanding
+- q: Why are fossils found in sedimentary rocks but almost never in igneous rocks?
+  a: Sediments bury remains gently at low temperatures, so they can be preserved. Igneous rocks form from molten rock, which would destroy any remains.
   type: extend
 exit_ticket:
-- What is one thing you learned today that surprised you?
-- What question do you still have about this topic?
-- Rate your confidence from 1-5 on the key concept.
+- Name one property that helped you identify a sedimentary rock.
+- Why do granite and obsidian look so different if both are igneous?
+- Draw one arrow of the rock cycle and label the process.
 journal_prompts:
-- Explain rock detectives to someone who hasn't studied it. What would you say?
-- What was the hardest part of today's investigation? How did you work through it?
-- How does this topic connect to something you already knew?
-- If you could investigate one more question about this topic, what would it be?
+- Which rock was hardest to classify, and what evidence finally decided it?
+- How was your first sorting system different from the scientific one?
 differentiated:
-  approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
-  meeting: Complete the investigation independently. Explain the patterns you find using evidence.
-  exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
+  approaching: Use the property card (crystals, grains, layers, banding, fossils) and classify five rocks.
+  meeting: Classify all the rocks, justify each with two properties, and build a dichotomous key.
+  exceeding: Complete Part C and explain the rock with crystals and layers.
 seo_title: "Rock Detectives | MYP Earth Science Crit A & Crit B"
-seo_description: "Every rock tells a story. This investigation gives students a set of mystery rocks and the tools to classify them — without being told the categories first."
+seo_description: "Every rock tells a story. Students classify mystery rocks from their own observations, build a dichotomous key and plan a porosity test. MYP Criteria A and B, Grade 6."
+lastmod: 2026-12-05
 ---
 
 
@@ -110,7 +110,7 @@ Ask: **"Sort these into groups. Any groups you want. You decide the categories."
 
 Give them 5 minutes. Then ask each group to explain their system.
 
-Some will sort by colour. Some by texture. Some by weight. Some by whether they can scratch glass. Each system reveals different properties. **None are wrong.** But one system — based on how the rocks formed — turns out to be more useful than the others. That's what they'll discover.
+Some will sort by colour. Some by texture. Some by weight. Some by hardness (whether a steel nail scratches them). Each system reveals different properties. **None are wrong.** But one system, based on how the rocks formed, turns out to be more useful than the others. That's what they'll discover.
 
 ---
 
@@ -126,22 +126,30 @@ The classification system exists because the *process of formation* determines t
 
 ## Tiered Tasks
 
-### Part A: Criterion A (Levels 1-4)
+### Part A: Criterion A (Levels 1–4)
 1. Describe each of your rock samples using at least 3 observable properties (colour, texture, hardness, layering, crystal size, weight).
 2. Sort your rocks into the three categories: igneous, sedimentary, metamorphic. Explain which properties helped you classify each one.
 
-### Part B: Criterion B (Levels 3-6)
-1. Create a dichotomous key that someone could use to classify any rock into one of the three types using only observable properties (no prior knowledge needed).
-2. Test your key: give it to another group with a rock they haven't seen. Does it work? Refine it.
+### Part B: Criterion B (Levels 3–6)
+1. Create a dichotomous key that someone could use to classify any rock into one of the three types using only observable properties (no prior knowledge needed). Test it on another group with a rock they haven't seen, and refine it.
+2. **Design an investigation:** which of your rocks soaks up the most water (porosity)? Write a testable question, a prediction with a reason (think about grains and gaps), and a method: which variable you will change, what you will measure (for example, mass before and after soaking for 10 minutes), and what you will keep the same.
 
-### Part C: Criterion B (Levels 5-8)
+### Part C: Criterion A (Levels 5–8)
 1. The rock cycle shows how rocks transform from one type to another through geological processes. Draw a complete rock cycle diagram showing all possible pathways.
 2. A student finds a rock with visible crystals AND layers. They say it must be two types at once. Explain why this observation is possible and what it reveals about the rock's history.
+
+**Teacher answer for Part C, question 2:** the rock is most likely metamorphic, such as gneiss. Heat and pressure made new crystals grow in solid rock and squeezed them into bands, so it shows crystals and layering at once. Its history might be: an igneous or sedimentary rock was buried deep, heated and squeezed, but did not melt. It is one rock type with a two-stage history, not two types at once.
 
 ---
 
 ## Teaching Notes
 
-Rock kits can be purchased cheaply or assembled from garden centres and geological supply websites. If you don't have rocks, high-resolution photographs work — but physical rocks are dramatically more engaging.
+Rock kits can be bought cheaply or assembled from garden centres and geological suppliers. If you don't have rocks, high-resolution photographs work, but physical rocks are far more engaging. The [crystals virtual lab](/labs/crystals/) shows why cooling rate controls crystal size.
 
-The key pedagogical move is letting students create their OWN classification system before introducing the scientific one. When they discover that "how it formed" is a more useful organising principle than "what colour it is," they understand why scientists classify the way they do. This is genuine inquiry — not discovery learning theatre.
+## Safety
+
+- Hardness testing: scratch rocks with a steel nail or a coin on a tray, not on glass plates, and wear eye protection in case chips fly.
+- If you add the limestone test (a drop of dilute hydrochloric acid fizzes on limestone and marble), it should be a teacher demonstration or done with eye protection and a dropper of dilute acid (0.5 mol/dm³ or weaker). Rinse the rock and any spills with water.
+- Wash hands after handling rocks and soil samples.
+
+The key teaching move is letting students create their OWN classification system before introducing the scientific one. When they discover that "how it formed" is a more useful organising principle than "what colour it is", they understand why scientists classify the way they do.

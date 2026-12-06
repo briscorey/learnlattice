@@ -19,9 +19,6 @@
 - page: resources/investigating-probability-with-spinners
   rule: shell-thin
   reason: "investigating-* outline; maths plan Phase 2 rewrites or merges the investigating-* outlines"
-- page: resources/the-impossible-triangle
-  rule: shell-thin
-  reason: "maths plan Phase 1 merges it into impossible-shapes-geometry-investigation (301)"
 - page: resources/the-number-line-walk
   rule: shell-thin
   reason: "248 words of real task text, just under the threshold; review in Phase 2 de-templating"

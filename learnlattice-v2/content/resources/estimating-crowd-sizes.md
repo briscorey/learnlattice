@@ -1,5 +1,5 @@
 ---
-title: "Estimating Crowd Sizes"
+title: "Estimating Crowd Sizes: MYP Criterion D (Grades 7–8)"
 date: 2025-12-10
 description: "Students investigate methods for estimating large quantities (crowd sizes at events), applying sampling and proportional reasoning to aerial photos."
 subjects:
@@ -11,21 +11,23 @@ year_levels:
   - "MYP Year 3"
 math_topic: "Number Sense"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion D"
   - "Number Sense"
   - "Real-World Application"
   - "Modelling"
+  - "Number"
 key-concepts:
   - "Relationships"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Mathematics becomes powerful when applied to real situations, requiring us to model, calculate, and reflect on our answers."
+reasoning_branch: "Thinking with models"
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Students investigate methods for estimating large quantities (crowd sizes at events), applying sampling and proportional"
-seo_title: "Estimating Crowd Sizes | MYP Resource | LearnLattice"
+seo_title: "Estimating Crowd Sizes: MYP Criterion D (Grades 7–8) | LearnLattice"
 seo_description: "Students investigate methods for estimating large quantities (crowd sizes at events), applying sampling and proportional reasoning to aerial photos."
 teacher_moves:
   - title: "Hook first, instructions second"

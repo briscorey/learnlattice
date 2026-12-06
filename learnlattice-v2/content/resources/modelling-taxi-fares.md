@@ -1,5 +1,5 @@
 ---
-title: "Modelling Taxi Fares"
+title: "Modelling Taxi Fares: MYP Criterion D (Grades 6–7)"
 date: 2025-12-22
 description: "Students investigate taxi pricing structures (flag fall plus per-km rate), compare companies, and advise which is cheapest for different distances."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 2"
 math_topic: "Algebra"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion D"
   - "Algebra"
@@ -22,10 +22,11 @@ key-concepts:
 global-contexts:
   - "Fairness and Development"
 statement_of_inquiry: "Mathematics becomes powerful when applied to real situations, requiring us to model, calculate, and reflect on our answers."
+reasoning_branch: "Thinking with models"
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Students investigate taxi pricing structures (flag fall plus per-km rate), compare companies, and advise which is cheape"
-seo_title: "Modelling Taxi Fares | MYP Resource | LearnLattice"
+seo_title: "Modelling Taxi Fares: MYP Criterion D (Grades 6–7) | LearnLattice"
 seo_description: "Students investigate taxi pricing structures (flag fall plus per-km rate), compare companies, and advise which is cheapest for different distances."
 teacher_moves:
   - title: "Hook first, instructions second"

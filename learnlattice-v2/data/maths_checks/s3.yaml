@@ -1,0 +1,82 @@
+# Regression checks for science agent S3 (phase 1): science criterion guides,
+# science blog posts, science subject hubs. Strand and band wording follows the
+# IB MYP Sciences criteria (Year 3 wording, Year 1 and 5 command terms noted).
+# data/criteria.yaml (science) is not a content page: see the proposed lint
+# rules science-strand-count and non-ib-band-label for it.
+
+# ---- Criterion A guide ----
+- page: blog/myp-science-criterion-a-complete-guide
+  what: Criterion A strands (Year 3) include familiar and unfamiliar situations; bands 0 to 7-8
+  contains:
+    - "solve problems set in familiar and unfamiliar situations"
+    - "**analyse** information to make scientifically supported judgements"
+    - "**0:** The work does not reach"
+    - "**5–6:** The student *outlines* scientific knowledge"
+    - "**7–8:** The student *describes* scientific knowledge, *solves* problems set in both familiar and unfamiliar situations"
+  forbid: ["(Limited)", "(Adequate)", "(Substantial)", "(Excellent)", "At levels 7-8, a student *evaluates*"]
+
+# ---- Criterion B guide ----
+- page: blog/myp-science-criterion-b-complete-guide
+  what: Criterion B has four strands, strand iii includes how sufficient, relevant data will be collected
+  contains:
+    - "There are four strands."
+    - "**describe** how to manipulate the variables, and **describe** how sufficient, relevant data will be collected"
+    - "designs a *logical, complete and safe* method"
+    - "*outline a testable prediction* using scientific reasoning"
+  forbid: ["(Limited)", "(Adequate)", "(Substantial)", "(Excellent)", "Math Criterion B", "Level 1. Topic question"]
+
+# ---- Criterion C guide ----
+- page: blog/myp-science-criterion-c-complete-guide
+  what: Criterion C has five strands, including validity of the hypothesis and of the method
+  contains:
+    - "There are five strands."
+    - "**discuss** the validity of a hypothesis based on the outcome of the investigation"
+    - "**discuss** the validity of the method"
+    - "**describe** improvements or extensions to the method"
+    - "correctly collects, organises, *transforms* and presents data"
+  forbid: ["(Limited)", "(Adequate)", "(Substantial)", "(Excellent)", "represents a 2.5% error at 20°C"]
+- page: blog/myp-science-criterion-c-complete-guide
+  what: 50 C anomaly (86 s) sits about 25 s above the 40-60 C trend (midpoint of 74 s and 49 s)
+  compute: "86 - (74 + 49) / 2"
+  tol: 1
+  expect: "25"
+  contains: ["about 25 s slower than the trend predicts", "A hand-timing uncertainty of about ±1 s cannot explain a gap that large"]
+
+# ---- Criterion D guide ----
+- page: blog/myp-science-criterion-d-complete-guide
+  what: Criterion D strands (Year 3) and the "interacting with a factor" requirement
+  contains:
+    - "**discuss and analyse** the various implications of using science"
+    - "**document** the work of others and sources of information used"
+    - "interacting with a factor"
+    - "documents sources *completely*"
+  forbid: ["(Limited)", "(Adequate)", "(Substantial)", "(Excellent)"]
+- page: blog/myp-science-criterion-d-complete-guide
+  what: Life-cycle emissions use IPCC AR5 medians (nuclear 12, coal 820 g CO2-eq per kWh), not 70 g
+  contains: ["about 12 g of CO₂-equivalent per kWh, compared with about 820 g for coal"]
+  forbid: ["70g CO₂/kWh"]
+
+# ---- Other science posts ----
+- page: blog/science-criterion-d-without-the-essay-groans
+  what: Grade 6-8 strand ii command terms are discuss and analyse (Year 3), not Year 5 discuss and evaluate
+  contains: ["the command terms there are *discuss and analyse*"]
+  forbid: ["the command terms there (*discuss and evaluate*) need a judgement"]
+- page: blog/five-myp-science-investigations
+  what: No invented species count or wavelength claim; no em dashes
+  forbid: ["typically 50-200+", "pitch and wavelength", " — "]
+
+# ---- Science hubs ----
+- page: subjects/science/_index
+  what: Science hub names the key concepts and strand counts, links science guides, no hard-coded count
+  contains: ["Change, Relationships and Systems", "(three strands)", "(four strands)", "(five strands)", "/blog/myp-science-criterion-c-complete-guide/"]
+  forbid: ["over 100 free", "(/assessment/criterion-a/)"]
+- page: subjects/physics/_index
+  what: Science Criterion B is Inquiring and Designing, not investigating patterns
+  contains: ["(Inquiring and Designing: planning how to manipulate the variables"]
+  forbid: ["Students practise [Criterion B](/assessment/criterion-b/) (investigating patterns)", "25 free MYP physics"]
+- page: subjects/biology/_index
+  what: No hard-coded resource count; em-dash damage repaired
+  forbid: ["20 free MYP biology", "Is a virus?."]
+- page: subjects/chemistry/_index
+  what: No hard-coded resource count
+  forbid: ["20 free MYP chemistry"]

@@ -1,5 +1,5 @@
 ---
-title: 'Criterion B Assessment: Number Patterns'
+title: "Number Patterns Assessment: MYP Criterion B (Grades 7–8)"
 date: 2025-12-29
 description: A ready-to-use MYP Criterion B assessment task on number patterns with annotated student responses at levels 3-4, 5-6, and 7-8. Includes the task, marking notes, and analysis of what distinguishes
   each achievement level.
@@ -11,18 +11,19 @@ year_levels:
 - Grade 8
 - MYP Year 2
 - MYP Year 3
+reasoning_branch: "Numerical and abstract reasoning"
 difficulty: "exceeding"
+duration: "1 lesson"
 resource_types:
-- Investigation Pack
+  - "Criterion B Pack"
 tags:
-- Criterion B
-- Assessment
-- Patterns
-- Algebra
-- Student Work
-- Annotated Responses
-key_concept: Logic
-global_context: Scientific and Technical Innovation
+  - "Criterion B"
+  - "Assessment"
+  - "Patterns"
+  - "Algebra"
+  - "Student Work"
+  - "Annotated Responses"
+  - "Annotated Student Work"
 key-concepts:
   - "Logic"
 global-contexts:
@@ -36,14 +37,14 @@ download_url: ''
 download_label: Assessment Task PDF
 teacher_moves:
 - title: Establish the norm
-  body: Before distributing the task, remind students that Criterion B is about showing their thinking process, not just getting the answer. A correct generalisation with no working scores lower than a
+  description: Before distributing the task, remind students that Criterion B is about showing their thinking process, not just getting the answer. A correct generalisation with no working scores lower than a
     partially correct one with clear reasoning.
 - title: Monitor without rescuing
-  body: 'If a student is stuck on the pattern, ask: ''What do you notice changes from one figure to the next?'' Do not point to the answer. The struggle IS the assessment.'
+  description: 'If a student is stuck on the pattern, ask: ''What do you notice changes from one figure to the next?'' Do not point to the answer. The struggle IS the assessment.'
 - title: Encourage multiple representations
-  body: 'If a student has found the pattern numerically, prompt: ''Can you show this another way? A table? A graph? A diagram?'' Multiple representations strengthen justification.'
+  description: 'If a student has found the pattern numerically, prompt: ''Can you show this another way? A table? A graph? A diagram?'' Multiple representations strengthen justification.'
 - title: Annotated response review
-  body: Use the three annotated responses below as a class calibration activity. Show all three (anonymised) and ask students to rank them. Then reveal the levels and discuss what makes each one stronger
+  description: Use the three annotated responses below as a class calibration activity. Show all three (anonymised) and ask students to rank them. Then reveal the levels and discuss what makes each one stronger
     or weaker.
 hook: A real Criterion B task with annotated student responses at levels 3-4, 5-6, and 7-8.
 warmup: 'Show Figures 1 to 3 of a growing L-shape made of square tiles (1, 3 and 5 tiles). Ask: What do you notice? What do you wonder? How many tiles would Figure 10 have? Give 2 minutes for pair discussion.'
@@ -115,7 +116,7 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "Criterion B Assessment: Number Patterns | LearnLattice"
+seo_title: "Number Patterns Assessment: MYP Criterion B (Grades 7–8)"
 seo_description: "A ready-to-use MYP Criterion B assessment task on number patterns with annotated student responses at levels 3-4, 5-6, and 7-8."
 ---
 

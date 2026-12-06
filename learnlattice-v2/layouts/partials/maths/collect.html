@@ -1,0 +1,12 @@
+{{- /* maths/collect.html: all listable maths resources as a slice of (dict "page" "info"), sorted by lowest grade then title.
+       Pass a branch key to keep one branch, or "" for all. Shells and retired URLs are left out. */ -}}
+{{- $branch := . -}}
+{{- $out := slice -}}
+{{- range where (where site.RegularPages "Section" "resources") "Params.subjects" "intersect" (slice "Mathematics") -}}
+  {{- $i := partial "maths/info.html" . -}}
+  {{- if and (not $i.skip) (or (eq $branch "") (eq $i.branch $branch)) -}}
+    {{- $g := index ($i.grades | default (slice "9")) 0 -}}
+    {{- $out = $out | append (dict "page" . "info" $i "key" (printf "%s %s" $g (lower .Title))) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (sort $out "key") -}}

@@ -1,0 +1,83 @@
+{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261205e">{{ end }}
+{{ define "main" }}
+{{- $items := partial "maths/collect.html" "" -}}
+{{- $branches := slice
+  (dict "k" "number-sense" "n" "Number Sense" "i" "123" "d" "Place value, powers, number systems")
+  (dict "k" "fractions" "n" "Fractions & Ratios" "i" "½" "d" "Parts, wholes, proportion")
+  (dict "k" "algebra" "n" "Algebra" "i" "𝑥" "d" "Patterns, equations, functions")
+  (dict "k" "geometry" "n" "Geometry" "i" "△" "d" "Shape, angle, similarity")
+  (dict "k" "statistics" "n" "Statistics & Probability" "i" "σ" "d" "Data, chance, inference")
+-}}
+{{- $flag := slice -}}{{- $assess := slice -}}
+{{- range $items -}}
+  {{- if .page.Params.flagship -}}{{- $flag = $flag | append . -}}{{- end -}}
+  {{- if in (slice "Summative Task" "Criterion B Pack") .info.type -}}{{- $assess = $assess | append . -}}{{- end -}}
+{{- end -}}
+<div class="mh">
+
+<section class="mh-hero" aria-labelledby="mh-h">
+  <div class="mh-symbols" aria-hidden="true"><i>π</i><i>𝑥²</i><i>△</i><i>σ</i><i>¾</i><i>√</i></div>
+  <div class="mh-hero-copy">
+    <p class="mh-kicker">Free MYP maths · Grades 6 to 9 · no login</p>
+    <h1 id="mh-h">MYP Mathematics <span class="mh-h-sub">tasks that make students think</span></h1>
+    <p class="mh-lead">Investigations, thinking tasks and <em>ready-to-use assessment tasks</em>, each tagged by grade, MYP criterion and topic. Filter below, or start with a summative.</p>
+    <div class="mh-stats">
+      <div class="mh-stat s1"><b>{{ len $items }}</b><span>tasks</span></div>
+      <div class="mh-stat s2"><b>{{ len $assess }}</b><span>assessment tasks</span></div>
+      <div class="mh-stat s3"><b>A–D</b><span>criteria</span></div>
+      <div class="mh-stat s4"><b>6–9</b><span>grades</span></div>
+    </div>
+    <div class="mh-actions">
+      <a class="mh-btn mh-btn-go" href="#browse">Find a task</a>
+      <a class="mh-btn" href="#assessment">Assessment tasks</a>
+    </div>
+  </div>
+  <div class="mh-hero-art mh-branches" role="navigation" aria-label="Maths topics">
+    {{- range $branches }}{{ $k := .k }}{{ $n := 0 }}{{ range $items }}{{ if eq .info.branch $k }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+    <a class="mh-branch b-{{ .k }}" href="/subjects/{{ .k }}/"><span class="mh-branch-i" aria-hidden="true">{{ .i }}</span><b>{{ .n }}</b><span>{{ .d }}</span><em>{{ $n }}</em></a>
+    {{- end }}
+  </div>
+</section>
+
+<section class="mh-sec" id="start" aria-labelledby="mh-start-h">
+  <div class="mh-sec-head"><div>
+    <span class="mh-sec-k">New here?</span>
+    <h2 id="mh-start-h">Start here</h2>
+    <p class="mh-sec-lead">The strongest full lessons first, then the assessment tasks with task-specific clarifications and mark schemes.</p>
+  </div><a class="mh-sec-link" href="/sequences/">Six ready-made teaching sequences →</a></div>
+  {{- with $flag }}
+  <h3 class="mh-sub">Flagship tasks</h3>
+  <div class="mh-start">{{ range . }}{{ partial "maths/card.html" . }}{{ end }}</div>
+  {{- end }}
+  <h3 class="mh-sub" id="assessment">Assessment tasks · summatives and Criterion B packs</h3>
+  <div class="mh-start mh-start--assess">{{ range sort $assess "info.type" "desc" }}{{ partial "maths/card.html" . }}{{ end }}</div>
+</section>
+
+{{ partial "maths/browser.html" (dict "items" $items "topics" true "heading" "Find a task") }}
+
+{{ partial "maths/tools.html" "" }}
+
+<section class="mh-sec" aria-label="Maths labs and warm-up games">
+  <div class="mh-duo">
+    <div class="mh-soon" id="maths-labs">
+      <span class="mh-soon-badge">Maths Labs · coming 2027</span>
+      <h2>Maths Labs are on the way</h2>
+      <p>Login-free maths labs in the style of the science labs: conjecture, test, generalise and justify, each with slides, a worksheet and a linked criterion task. The first ones are planned for 2027.</p>
+      <ul aria-label="Planned first labs"><li>Pattern &amp; sequence builder</li><li>Linear graphs &amp; gradient</li><li>Pythagoras</li><li>Probability simulator</li><li>Fraction bar model</li></ul>
+    </div>
+    {{- $keep := slice -}}{{- range site.Params.maths_games_keep -}}{{- with site.GetPage (printf "/resources/%s" .) -}}{{- $keep = $keep | append . -}}{{- end -}}{{- end -}}
+    {{- with $keep }}
+    <div class="mh-games">
+      <span class="mh-sec-k">Five-minute starters</span>
+      <h2>Warm-up games</h2>
+      <p>Four short games we still use as lesson warm-ups. Each one runs in the browser.</p>
+      <div class="mh-games-row">{{ range . }}<a href="{{ .RelPermalink }}">🎮 {{ replaceRE `:.*$` "" .Title }}</a>{{ end }}</div>
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+{{ with .Content }}<div class="mh-content">{{ . }}</div>{{ end }}
+</div>
+<script src="/js/maths-hub.js?v=20261205a" defer></script>
+{{ end }}

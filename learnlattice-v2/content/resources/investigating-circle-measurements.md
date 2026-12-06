@@ -1,5 +1,5 @@
 ---
-title: "Investigating Circle Measurements"
+title: "Circle Measurements and Pi: MYP Criterion B (Grades 6–7)"
 date: 2026-03-04
 description: "Students measure the circumference and diameter of circular objects, calculate ratios, and discover pi through experimental data collection and analysis."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 2"
 math_topic: "Geometry"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion B"
   - "Geometry"
@@ -19,15 +19,17 @@ tags:
   - "Pi"
   - "Measurement"
   - "Ratio"
+  - "Geometry & Trigonometry"
 key-concepts:
   - "Relationships"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Consistent mathematical relationships emerge when we systematically measure and compare properties of similar shapes."
+reasoning_branch: "Spatial reasoning"
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Wrap string around 10 different circles. Measure the circumference and diameter of each. What do you notice when you divide?"
-seo_title: "Investigating Circle Measurements | MYP Resource"
+seo_title: "Circle Measurements and Pi: MYP Criterion B (Grades 6–7)"
 seo_description: "Students measure the circumference and diameter of circular objects, calculate ratios, and discover pi through experimental data collection and analysis."
 teacher_moves:
   - title: "Let them measure before you explain"

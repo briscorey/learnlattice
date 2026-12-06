@@ -1,5 +1,5 @@
 ---
-title: "Currency Exchange for a Trip"
+title: "Currency Exchange for a Trip: MYP Criterion D (Grades 7–8)"
 date: 2026-02-18
 description: "Students plan a travel budget using real exchange rates, commission fees, and proportional reasoning to maximise spending power."
 subjects:
@@ -11,21 +11,23 @@ year_levels:
   - "MYP Year 3"
 math_topic: "Fractions"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion D"
   - "Fractions"
   - "Real-World Application"
   - "Modelling"
+  - "Number"
 key-concepts:
   - "Relationships"
 global-contexts:
   - "Globalization and Sustainability"
 statement_of_inquiry: "Mathematics becomes powerful when applied to real situations, requiring us to model, calculate, and reflect on our answers."
+reasoning_branch: "Thinking with models"
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Students plan a travel budget using real exchange rates, commission fees, and proportional reasoning to maximise spendin"
-seo_title: "Currency Exchange for a Trip | MYP Resource | LearnLattice"
+seo_title: "Currency Exchange for a Trip: MYP Criterion D (Grades 7–8)"
 seo_description: "Students plan a travel budget using real exchange rates, commission fees, and proportional reasoning to maximise spending power."
 teacher_moves:
   - title: "Hook first, instructions second"

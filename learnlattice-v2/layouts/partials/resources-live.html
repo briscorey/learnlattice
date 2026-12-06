@@ -1,0 +1,3 @@
+{{- /* resources-live.html: every listable resource page (page.Pages), minus retired URLs (site.Params.retired_urls).
+       Shells are already out of RegularPages (build.list never). Call: {{ $all := partialCached "resources-live.html" site "live" }} */ -}}
+{{- return where (where site.RegularPages "Section" "resources") "RelPermalink" "not in" (site.Params.retired_urls | default slice) -}}

@@ -1,8 +1,8 @@
 ---
-title: "Grade 9 Cell Division and Reproduction Companion Investigation Pack"
+title: "Catching Cells in the Act: Mitosis in an Onion Root Tip (Grade 9)"
 date: 2026-03-09
-description: "Companion investigation pack for grade 9 cell division and reproduction unit. Built for MYP curriculum alignment and MYP inquiry-based teaching."
-hook: "Companion investigation pack for grade 9 cell division and reproduction unit"
+description: "Look down a microscope at an onion root tip and you can catch cells in every stage of division. Students count cells in each stage and use the counts to estimate how long each stage of the cell cycle lasts."
+hook: "A root tip grows a few millimetres a day by dividing its cells. You cannot watch one cell divide for a day, but you can photograph hundreds at once. Can a snapshot tell you how long each stage takes?"
 subjects:
   - "Biology"
   - "Science"
@@ -10,52 +10,65 @@ year_levels:
   - "Grade 9"
   - "MYP Year 4"
 difficulty: "exceeding"
+duration: "1–2 lessons"
 resource_types:
   - "Investigation Pack"
 tags:
   - "Grade 9"
   - "Biology"
   - "Reproduction"
-  - "Criterion B"
+  - "Cell Division"
+  - "Microscopy"
   - "Criterion C"
-  - "Companion Resource"
-  - "Investigation Pack"
-formula: "mitosis -> growth + repair"
+formula: "time in a stage = (cells in that stage / total cells) x length of cell cycle"
 download_url: ""
-download_label: "Companion Resource PDF"
+download_label: "Investigation Pack PDF"
 key-concepts:
   - "Systems"
+related_concepts:
+  - "Patterns"
+  - "Evidence"
 global-contexts:
   - "Identities and Relationships"
-statement_of_inquiry: "Living systems maintain balance through interconnected processes that sustain life."
-seo_title: "Grade 9 Cell Division and Reproduction Investigation Pack"
-seo_description: "Companion investigation pack for grade 9 cell division and reproduction unit. Built for MYP curriculum alignment and MYP inquiry-based teaching."
+statement_of_inquiry: "Living systems grow and repair themselves through a controlled cycle of cell division, and a single snapshot of many cells can reveal the timing of that cycle."
+seo_title: "Mitosis in an Onion Root Tip | Cell Cycle Counts | MYP Biology Grade 9"
+seo_description: "Students count onion root tip cells in each stage of mitosis, calculate the mitotic index and estimate the length of each stage. Free MYP Biology Grade 9."
 teacher_moves:
-  - title: "Start with the table, not the formula"
-    description: "Students who build a table of values and look for patterns find the generalisation more meaningful than students who are given the formula first. Let them struggle with the pattern before offering structure."
-  - title: "Think-pair-share the key question"
-    description: "30 seconds silent thinking, then pair discussion, then whole-class share. This ensures every student engages with the central question, not just the confident ones."
-  - title: "Claim-evidence-reasoning"
-    description: "Push students beyond description. Ask: What is your claim? What evidence supports it? Why does that evidence support your claim? This structure separates 3-4 work from 5-6 work."
-timeline: '0-5 min: Present the phenomenon or question. Students predict. | 5-10 min: Warmup discussion in pairs. | 10-35 min: Main investigation — students collect data or work through the task. | 35-45 min: Class discussion — share findings, address misconceptions. | 45-50 min: Exit ticket.'
-warmup: "Show students a simple example related to the topic. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion."
+  - title: "Use prepared slides for counting"
+    description: "Commercial prepared slides of onion (Allium) root tip give clear, consistent results and avoid the hot acid and stain steps. If students make their own squashes, follow the safety box and supervise closely."
+  - title: "Agree the rules for counting"
+    description: "Before counting, agree as a class how to classify borderline cells (for example late prophase or early metaphase). Different rules are a source of disagreement worth discussing in the evaluation."
+  - title: "Pool the data"
+    description: "One student's count of 50 cells is noisy. Add the class totals on the board: the proportions settle down, which is a good lesson about sample size."
+timeline: "0-5 min: The snapshot puzzle. | 5-15 min: Recognise the stages from labelled images. | 15-35 min: Count 50 cells per student at high power. | 35-45 min: Pool data and calculate. | 45-50 min: Exit ticket."
+warmup: "A photograph of a school car park at 8:00 shows 90 cars parked and 10 driving in. What can you work out about how long people take to park? What do you need to assume?"
+misconceptions:
+  - myth: "Most cells in a growing root are dividing"
+    why: "The root tip is where growth happens"
+    truth: "Even in the fastest-growing region, most cells are in interphase. Only about one cell in ten is visibly dividing at any moment."
+  - myth: "Interphase is a resting stage"
+    why: "Nothing visible happens to the chromosomes"
+    truth: "During interphase the cell grows, makes new organelles and copies its DNA. It is the busiest stage of the cycle."
+  - myth: "Mitosis halves the number of chromosomes"
+    why: "Students confuse mitosis with meiosis"
+    truth: "Mitosis makes two cells with the same number of chromosomes as the parent cell. Meiosis halves the number when gametes form."
 self_check:
 - level: Getting started
   items:
   - I understand what the investigation is asking
-  - I have started collecting data or working through the problem
+  - I have recorded my first results in the table
 - level: Building understanding
   items:
-  - I can describe the pattern or relationship I found
-  - I used a systematic approach to organise my work
+  - I can describe the pattern in my results
+  - I used a fair, systematic method
 - level: Going deeper
   items:
-  - I can explain WHY the pattern works, not just describe it
-  - I verified my findings with additional cases or evidence
+  - I can explain the pattern using scientific ideas
+  - I checked my results against other groups or repeats
 - level: Pushing further
   items:
-  - I can generalise my findings or connect them to other contexts
-  - I can evaluate limitations of my approach
+  - I can apply the idea to a new situation
+  - I can evaluate the limitations of my method
 sentence_starters:
   describing:
   - "I observed that..."
@@ -70,50 +83,97 @@ sentence_starters:
   - "This conclusion is valid because..."
   - "The limitation of this finding is..."
 listen_for:
-- level: "3-4"
-  phrase: "Describes observations without connecting them to an explanation"
-- level: "5-6"
-  phrase: "Explains the pattern or relationship using evidence from the investigation"
-- level: "7-8"
-  phrase: "Evaluates the method, identifies limitations, and connects findings to broader scientific principles"
+  - level: "3-4"
+    phrase: "Most of the cells were in interphase"
+  - level: "5-6"
+    phrase: "90% of cells were in interphase, so interphase must take about 90% of the cell cycle, about 21.6 hours of 24"
+  - level: "7-8"
+    phrase: "The estimate assumes the cells divide out of step with each other and that the cycle is 24 hours; our anaphase count was only 2, so that time is very uncertain"
+exit_ticket:
+  - "Name the four stages of mitosis in order and describe what the chromosomes do in one of them."
+  - "In a count of 100 cells, 6 are in metaphase. If the cell cycle lasts 24 hours, estimate how long metaphase lasts."
+  - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
+quick_check:
+  - type: "recall"
+    q: "Why is the root tip a good place to look for dividing cells?"
+    a: "It is a growing region, so many cells are dividing to make the root longer."
+  - type: "apply"
+    q: "20 of 200 cells are in a stage of mitosis. What is the mitotic index?"
+    a: "20 / 200 x 100 = 10%."
+  - type: "extend"
+    q: "Cancer cells divide out of control. How might the mitotic index of a tumour compare with normal tissue, and why could doctors find this useful?"
+    a: "It would usually be higher, because more cells are dividing; a high mitotic index can help doctors judge how fast a tumour is growing."
 differentiated:
-  approaching: "Follow the guided procedure step by step. Focus on making careful observations and recording data accurately."
-  meeting: "Complete the investigation independently. Explain the patterns you find using evidence and scientific reasoning."
-  exceeding: "Design an extension experiment to test a related question. Evaluate your method and identify limitations."
-journal_prompts:
-- "What was the most surprising thing you discovered today?"
-- "What strategy did you use, and would you change it next time?"
-- "How does this investigation connect to something you already knew?"
-- "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "Grade 9 Cell Division and Reproduction Companion Investigation Pack" — a biology investigation designed for Grade 9 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
-lastmod: 2026-12-04
+  approaching: "Use labelled photos to identify five cells in different stages, then count interphase and dividing cells only."
+  meeting: "Count all stages, pool the class data and calculate the time spent in each stage."
+  exceeding: "Evaluate the assumptions behind the calculation and design an improved method to test whether the cell cycle is really 24 hours."
+parent_summary: "Your child looked at onion root tip cells under a microscope, counted how many were at each stage of cell division, and used the counts to estimate how long each stage takes. Ask them: why are most cells not dividing at any one moment?"
 ---
 
-## Overview
+## The Hook
 
-This companion investigation pack extends [Grade 9 Cell Division and Reproduction Unit]() with a tighter evidence-collection cycle, student recording structures, and follow-up prompts that keep the inquiry focused on explanation rather than procedure.
+An onion root grows a few millimetres every day by making new cells at its tip. Each cell takes about a day to go once through its cycle of growing and dividing.
 
-## What's Included
+You cannot sit at a microscope for 24 hours watching one cell. But a single slide holds hundreds of cells, all caught at different moments. **If a stage is long, you will catch many cells in it. If it is short, you will catch few.**
 
-- A puzzling starter or phenomenon prompt that reconnects students to the central question of the unit.
-- Student recording tables or observation frames designed to surface patterns and anomalies.
-- Claim-evidence-reasoning prompts that require students to justify conclusions with data or models.
-- An extension task that pushes the science into a new context, design challenge, or local issue.
+---
 
-## Inquiry Prompts
+## The Investigation
 
-**Factual:** What new evidence or pattern becomes visible when students work through this task carefully?
+### Equipment
+- Prepared slides of onion (Allium) root tip, longitudinal section
+- Light microscope with ×10 and ×40 objectives
+- Labelled reference images of interphase, prophase, metaphase, anaphase and telophase
+- Tally sheet
 
-**Conceptual:** How does this companion task deepen the main relationship or system from the unit instead of repeating it?
+### Method
+1. Find the root tip at low power, then switch to high power just behind the very tip, where the cells are small and square.
+2. Choose a field of view and classify every cell in it. Count at least 50 cells.
+3. Record a tally for each stage.
+4. Add your counts to the class total.
 
-**Debatable:** What should count as a strong explanation or justified solution in this topic?
+### What to look for
+
+| Stage | What you see |
+|---|---|
+| Interphase | Clear round nucleus, no separate chromosomes visible |
+| Prophase | Chromosomes become visible as threads; the nucleus starts to disappear |
+| Metaphase | Chromosomes line up across the middle of the cell |
+| Anaphase | Chromatids pulled apart to opposite ends of the cell |
+| Telophase | Two new nuclei form; a new cell wall begins to divide the cell |
+
+---
+
+## Sample Class Data
+
+| Stage | Interphase | Prophase | Metaphase | Anaphase | Telophase | Total |
+|---|---|---|---|---|---|---|
+| Number of cells | 180 | 12 | 4 | 2 | 2 | 200 |
+
+**Assume** the whole cell cycle in onion root tip cells lasts about 24 hours, and that the cells divide independently of each other.
+
+$$\text{time in a stage} = \frac{\text{cells in that stage}}{\text{total cells}} \times 24 \text{ hours}$$
+
+### Questions
+1. Calculate the time spent in each stage, in hours or minutes.
+2. Calculate the mitotic index: the percentage of cells in any stage of mitosis.
+3. Which stage is shortest? How confident are you in that estimate?
+4. Evaluate the assumptions. What would happen to your answers if the cycle really took 20 hours?
+
+> **Teacher answers:** interphase 180/200 × 24 = 21.6 h; prophase 1.44 h (about 86 min); metaphase 0.48 h (about 29 min); anaphase and telophase 0.24 h each (about 14 min). Mitotic index = 20/200 × 100 = 10%. Anaphase and telophase are based on only 2 cells each, so those times are very uncertain: pooling more counts would help.
+
+---
+
+## Safety
+
+Using prepared slides avoids chemical hazards. If students prepare their own root tip squashes, the hydrochloric acid used to soften the tips is corrosive and is used warm: the teacher prepares and dispenses it, and students wear eye protection and gloves. Stains such as toluidine blue or acetic orcein mark skin and clothing and acetic orcein is an irritant. Handle glass slides and cover slips carefully and report breakages.
+
+---
 
 ## MYP Alignment
 
-This companion resource reinforces **MYP Criterion B** through investigative thinking and planning, with additional support for **Criterion C** or **Criterion D** depending on whether students are processing evidence or applying the science to a new context.
-
-## Suggested Use
-
-Use it mid-unit when students need a tighter practical cycle, or after the main unit as a focused performance task that surfaces misconceptions before summative assessment.
-
-> **Teaching Tip:** Keep the written structure, but trim any repeated instructions once students show they can carry the inquiry routine independently.
+| Task | Criterion | Strand (Year 4) |
+|---|---|---|
+| Counting, tally, class table | C: Processing and evaluating | i (present collected and transformed data) |
+| Time and mitotic index calculations | C: Processing and evaluating | ii (interpret data and explain results using scientific reasoning) |
+| Questions 3 and 4 | C: Processing and evaluating | iv (evaluate the validity of the method), v (explain improvements) |

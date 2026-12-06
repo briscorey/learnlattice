@@ -1,0 +1,6 @@
+{{- /* rtype.html: true when a page has a resource type, accepting legacy names as a fallback.
+       Call: {{ if partial "rtype.html" (dict "page" . "type" "Game") }}
+       Game = Game | Interactive Game | Exam Revision; Explainer = Explainer | Visual Explainer. */ -}}
+{{- $rt := .page.Params.resource_types | default slice -}}
+{{- $names := index (dict "Game" (slice "Game" "Interactive Game" "Exam Revision") "Explainer" (slice "Explainer" "Visual Explainer") "Investigation" (slice "Investigation" "Investigation Pack")) .type | default (slice .type) -}}
+{{- return (gt (len (intersect $rt $names)) 0) -}}

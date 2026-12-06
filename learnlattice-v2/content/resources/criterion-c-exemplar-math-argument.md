@@ -1,5 +1,5 @@
 ---
-title: "What Does Level 7 Look Like? Mathematical Argument"
+title: "Mathematical Argument Exemplar: MYP Criterion C (Grades 8–9)"
 date: 2025-12-23
 description: "Three student presentations of a geometric proof. From informal description to structured logical argument with diagrams."
 hook: "Three student presentations of a geometric proof"
@@ -12,16 +12,19 @@ year_levels:
   - "MYP Year 3"
   - "MYP Year 4"
 resource_types:
-  - "Investigation Pack"
+  - "Exemplar"
 tags:
   - "Criterion C"
   - "Assessment"
   - "Exemplars"
   - "Annotated Student Work"
+  - "Algebra"
+reasoning_branch: "Numerical and abstract reasoning"
 difficulty: "meeting"
+duration: "1 lesson"
 download_url: ""
 download_label: "Assessment Exemplar PDF"
-seo_title: "What Does Level 7 Look Like? Mathematical Argument"
+seo_title: "Mathematical Argument Exemplar: MYP Criterion C (Grades 8–9)"
 seo_description: "Three student presentations of a geometric proof. From informal description to structured logical argument with diagrams. Free MYP Mathematics resource."
 teacher_moves:
   - title: "Hook first, instructions second"

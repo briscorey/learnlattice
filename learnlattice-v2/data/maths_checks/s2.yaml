@@ -1,0 +1,556 @@
+# Science agent S2 checks (science Phase 0). Pins recomputed numbers, balanced equations,
+# safety fixes and removed template text on the S2 science resource pages.
+# See tools/README-checks.md for the format.
+
+# ---- grade-7-electromagnetism-and-circuits-companion-lab ----
+- page: resources/grade-7-electromagnetism-and-circuits-companion-lab
+  what: Maglev claim is the verified 2015 test record, not an operating speed; no empty unit link
+  contains: ["reached 603 km/h in 2015"]
+  forbid: ["travel at over 600 km/h", "Circuits Unit]()", "Unwind to 30 turns"]
+- page: resources/grade-7-electromagnetism-and-circuits-companion-lab
+  what: Safety notes on coil heating and the shorted-cell fault
+  contains: ["Connect for a few seconds only", "would short-circuit the cell"]
+
+# ---- grade-8-human-impact-investigation ----
+- page: resources/grade-8-human-impact-investigation
+  what: Percentage decrease in bird species 45 -> 28
+  compute: "(45 - 28) / 45 * 100"
+  fmt: ".1f"
+  expect: "37.8"
+- page: resources/grade-8-human-impact-investigation
+  what: Three Gorges figures verified (relocations, villages, capacity); unsupported 60 million claim removed
+  contains: ["22,500 MW", "1,350 villages", "1.13 to 1.4 million"]
+  forbid: ["clean electricity to 60 million people", "6,000+ plant species affected"]
+
+# ---- grade-8-reaction-rates-temperature ----
+- page: resources/grade-8-reaction-rates-temperature
+  what: 20 -> 60 C under the 10 C doubling rule is 2^4 = 16 times
+  compute: "2 ** ((60 - 20) // 10)"
+  fmt: "d"
+  expect: "16"
+- page: resources/grade-8-reaction-rates-temperature
+  what: 80 s at 30 C -> about 20 s at 50 C (two halvings)
+  compute: "80 / 2 ** ((50 - 30) / 10)"
+  fmt: ".0f"
+  expect: "20"
+- page: resources/grade-8-reaction-rates-temperature
+  what: Safety section (hot water, aspirin tablets) and em-dash damage fixed
+  contains: ["Water at 60°C can scald", "contains aspirin"]
+  forbid: ["**More frequent collisions**. particles", "single most powerful factor"]
+
+# ---- grade-9-electrolysis-investigation ----
+- page: resources/grade-9-electrolysis-investigation
+  what: Balanced overall equation and 2:1 hydrogen to oxygen volume (20 cm3 O2 -> 40 cm3 H2)
+  compute: "20 * 2"
+  fmt: "d"
+  expect: "40"
+  contains: ["2H₂O → 2H₂ + O₂", "2\\text{H}_2\\text{O} \\xrightarrow{\\text{electricity}} 2\\text{H}_2 + \\text{O}_2"]
+- page: resources/grade-9-electrolysis-investigation
+  what: Electrolyte safety (no sodium chloride, chlorine) and no "water is two gases" misconception
+  contains: ["Never use sodium chloride", "sodium sulfate"]
+  forbid: ["two gases fused together", "It is made of two gases."]
+
+# ---- heat-transfer-investigation ----
+- page: resources/heat-transfer-investigation
+  what: Infrared thermometers misread shiny metal; generic misconceptions and Criterion D mislabel replaced
+  contains: ["matt black tape", "### Part A: Criterion A, Knowing and understanding", "Cold flows into things"]
+  forbid: ["### Part A: Criterion D", "Scientific models are exact copies of reality", "Poor conductors — insulators. transfer"]
+
+# ---- how-do-we-know-stars-space-investigation ----
+- page: resources/how-do-we-know-stars-space-investigation
+  what: Wien peak wavelength of the Sun (5778 K)
+  compute: "2.9e-3 / 5778 * 1e9"
+  fmt: ".0f"
+  expect: "502"
+- page: resources/how-do-we-know-stars-space-investigation
+  what: Wien table recomputed (Betelgeuse 3500 K, old table said 750 nm)
+  compute: "2.9e-3 / 3500 * 1e9"
+  fmt: ".0f"
+  expect: "829"
+  forbid: ["~750 nm", "~300 nm (UV) | ~30,000 K | Rigel", "~400 nm | ~10,000 K"]
+- page: resources/how-do-we-know-stars-space-investigation
+  what: Wien, Sirius 10000 K
+  compute: "2.9e-3 / 10000 * 1e9"
+  fmt: ".0f"
+  expect: "290"
+- page: resources/how-do-we-know-stars-space-investigation
+  what: Wien, Rigel 12000 K
+  compute: "2.9e-3 / 12000 * 1e9"
+  fmt: ".0f"
+  expect: "242"
+- page: resources/how-do-we-know-stars-space-investigation
+  what: Temperature for a 555 nm peak
+  compute: "2.9e-3 / 555e-9"
+  fmt: ",.0f"
+  expect: "5,225"
+- page: resources/how-do-we-know-stars-space-investigation
+  what: Kepler III distance for a 50-day orbit, in Earth-Sun distances
+  compute: "(50 / 365) ** (2 / 3)"
+  fmt: ".2f"
+  expect: "0.27"
+- page: resources/how-do-we-know-stars-space-investigation
+  what: Wobble dataset now really has a 50-day period (old data flipped sign every 50 days, a 100-day period)
+  contains: ["| 60 | +19 | 140 | -18 |", "about a third of Jupiter's mass"]
+  forbid: ["| 50 | -18 | 450 | -20 |", "over 4 years", "a cold blue star", "2024 version of Comte", "The positive knowledge of stars will always remain inaccessible"]
+
+# ---- moon-journal ----
+- page: resources/moon-journal
+  what: Hemisphere note, morning observing for waning phases, real misconceptions
+  contains: ["Southern Hemisphere left and right are swapped", "switch to the morning sky", "Earth's shadow falling on the Moon"]
+  forbid: ["known for 30,000 years", "Getting the right answer means you understand"]
+
+# ---- simple-machines-investigation ----
+- page: resources/simple-machines-investigation
+  what: Mechanical advantage of a 2 m effort arm and 0.5 m load arm
+  compute: "2 / 0.5"
+  fmt: "g"
+  expect: "4"
+  contains: ["*(Answer: 2 ÷ 0.5 = 4.)*"]
+- page: resources/simple-machines-investigation
+  what: Minimum MA to lift 50 kg with 100 N (g = 9.8)
+  compute: "50 * 9.8 / 100"
+  fmt: ".1f"
+  expect: "4.9"
+- page: resources/simple-machines-investigation
+  what: Lift-the-teacher safety, no rolling fulcrum, maths criterion names removed, hook matches activity
+  contains: ["cannot roll", "no student stands or jumps on the plank"]
+  forbid: ["sturdy cylinder", "Criterion B: Investigating patterns", "Criterion D: Applying in real-life contexts", "rope and a stick"]
+
+# ---- tectonic-puzzle-game ----
+- page: resources/tectonic-puzzle-game
+  what: Empty heading and heading damage removed; Glossopteris is a seed fern
+  contains: ["**Fossils:** Identical species", "extinct seed fern"]
+  forbid: ["## The Game", "**Fossils**. Identical", "requiring tropical forests"]
+
+# ---- the-decomposition-race ----
+- page: resources/the-decomposition-race
+  what: Outdated claim that no enzymes digest plastic, and the unsourced 450-year figure stated as fact, corrected; safety added
+  contains: ["Ideonella sakaiensis", "are estimates, not measurements", "Wear gardening gloves"]
+  forbid: ["There are no enzymes that can break", "There is nothing alive that can eat it", "Check back in two weeks", "**Bacteria**. break"]
+
+# ---- the-egg-drop-challenge ----
+- page: resources/the-egg-drop-challenge
+  what: Egg impact speed from 3 m
+  compute: "math.sqrt(2 * 9.8 * 3)"
+  fmt: ".1f"
+  expect: "7.7"
+- page: resources/the-egg-drop-challenge
+  what: Average stopping force in 0.001 s and 0.05 s for a 0.06 kg egg (momentum 0.46)
+  compute: "round(0.06 * 7.7, 2) / 0.001"
+  fmt: ".0f"
+  expect: "460"
+- page: resources/the-egg-drop-challenge
+  what: Stopping force in 0.05 s
+  compute: "round(0.06 * 7.7, 2) / 0.05"
+  fmt: ".1f"
+  expect: "9.2"
+- page: resources/the-egg-drop-challenge
+  what: No "teacher on a chair" drop, no "energy converts to force", raw-egg hygiene
+  contains: ["Nobody stands on chairs", "Salmonella", "change in momentum"]
+  forbid: ["teacher standing on a chair", "kinetic energy converts to force", "paper and ta\""]
+
+# ---- the-paper-bridge-challenge ----
+- page: resources/the-paper-bridge-challenge
+  what: Mass of an A4 80 gsm sheet
+  compute: "0.210 * 0.297 * 80"
+  fmt: ".1f"
+  expect: "5.0"
+- page: resources/the-paper-bridge-challenge
+  what: Copied speed/velocity myths removed; warm-up gap fits an A4 sheet; science key concept
+  contains: ["(20 cm gap)", "key-concepts:\n  - \"Relationships\""]
+  forbid: ["Speed and velocity are the same thing", "(30cm gap)"]
+
+# ---- how-big-is-the-solar-system-really ----
+- page: resources/how-big-is-the-solar-system-really
+  what: Scale factor for a 30 cm Sun (rounded on the page)
+  compute: "round(1391000000 / 0.3, -6)"
+  fmt: ",.0f"
+  expect: "4,637,000,000"
+- page: resources/how-big-is-the-solar-system-really
+  what: Model distance of Earth (150 million km)
+  compute: "150e9 / (1391e6 / 0.3)"
+  fmt: ".1f"
+  expect: "32.4"
+- page: resources/how-big-is-the-solar-system-really
+  what: Model distance of Saturn (1,434 million km)
+  compute: "1434e9 / (1391e6 / 0.3)"
+  fmt: ".1f"
+  expect: "309.3"
+- page: resources/how-big-is-the-solar-system-really
+  what: Model size of Jupiter (139,820 km) in mm
+  compute: "139820e6 / (1391e6 / 0.3)"
+  fmt: ".1f"
+  expect: "30.2"
+- page: resources/how-big-is-the-solar-system-really
+  what: Neptune (4,495 million km) is under a kilometre at this scale; marble-Earth hook (2 cm) puts the Sun about 235 m away
+  compute: "0.02 / 12742e3 * 149.6e9"
+  fmt: ".0f"
+  expect: "235"
+  contains: ["about 970 m"]
+  forbid: ["Over a kilometre", "the Sun would be over a kilometre away", "tiny grain of sand"]
+
+# ---- the-quadrat-investigation ----
+- page: resources/the-quadrat-investigation
+  what: Simpson's index worked example, shaded quadrat (12, 8, 5, 3, 2)
+  compute: "1 - sum((x / 30) ** 2 for x in [12, 8, 5, 3, 2])"
+  fmt: ".2f"
+  expect: "0.73"
+- page: resources/the-quadrat-investigation
+  what: Simpson's index worked example, lawn quadrat (26, 2, 1, 1)
+  compute: "1 - sum((x / 30) ** 2 for x in [26, 2, 1, 1])"
+  fmt: ".2f"
+  expect: "0.24"
+- page: resources/the-quadrat-investigation
+  what: Random coordinates replace throwing the quadrat over the shoulder (safety and bias)
+  contains: ["random numbers", "a flying metal or wooden frame can hurt someone"]
+  forbid: ["throw it over your shoulder", "Throwing the quadrat over the shoulder is the standard"]
+
+# ---- is-there-life-on-other-planets ----
+- page: resources/is-there-life-on-other-planets
+  what: Exoplanet count verified (NASA archive, 3 Dec 2026) and habitable zone that actually contains Mars (Kopparapu 2013)
+  contains: ["6,476", "0.99 to 1.70 AU", "**Part A: Define habitability criteria**"]
+  forbid: ["5,786", "0.95 to 1.37 AU", "Mars is at the outer edge", "0.95-1.37 AU"]
+
+# ---- the-rock-story ----
+- page: resources/the-rock-story
+  what: Template listen-for and parent summary replaced; scratch-test safety
+  contains: ["never taste or lick them", "You can classify a rock by its colour"]
+  forbid: ["a earth science investigation", "Start with the table, not the formula"]
+
+# ---- the-population-crash ----
+- page: resources/the-population-crash
+  what: Doubling from 10 at year 0 gives 10,240 at year 10 (old description started at year 1)
+  compute: "10 * 2 ** 10"
+  fmt: ",d"
+  expect: "10,240"
+  forbid: ["Year 1: 10. Year 2: 20. Year 3: 40. Year 10: 10,240"]
+- page: resources/the-population-crash
+  what: Year 5 of the doubling table
+  compute: "10 * 2 ** 5"
+  fmt: "d"
+  expect: "320"
+- page: resources/the-population-crash
+  what: 2,000 is passed between year 7 and year 8
+  compute: "10 * 2 ** 7"
+  fmt: ",d"
+  expect: "1,280"
+  contains: ["year 8 (2,560)"]
+- page: resources/the-population-crash
+  what: Dice simulation now tracks lichen and can crash (old rules kept growing above K)
+  contains: ["hungry year", "1,000 units of lichen"]
+  forbid: ["lichen regrows by 10% of what was consumed", "| 0 | 10 |. |"]
+- page: resources/the-population-crash
+  what: Paper folded 50 times (0.1 mm) is further than the Sun (1.5e11 m)
+  contains: ["further than the distance to the Sun"]
+
+# ---- magnetism-and-fields-investigation ----
+- page: resources/magnetism-and-fields-investigation
+  what: Generic myths replaced; Criterion B relabel; magnet and filings safety
+  contains: ["Magnets attract all metals", "pacemaker", "### Part B: Criterion C, Processing and evaluating"]
+  forbid: ["Scientific models are exact copies of reality", "difficulty: \"Approaching\""]
+
+# ---- pressure-and-depth-investigation ----
+- page: resources/pressure-and-depth-investigation
+  what: Pressure at 10 m in seawater
+  compute: "1025 * 9.8 * 10"
+  fmt: ",.0f"
+  expect: "100,450"
+- page: resources/pressure-and-depth-investigation
+  what: Pressure at the bottom of the Mariana Trench (11,000 m)
+  compute: "1025 * 9.8 * 11000"
+  fmt: ",.0f"
+  expect: "110,495,000"
+- page: resources/pressure-and-depth-investigation
+  what: Trench pressure as a multiple of atmospheric pressure
+  compute: "1025 * 9.8 * 11000 / 101325"
+  fmt: ",.0f"
+  expect: "1,091"
+- page: resources/pressure-and-depth-investigation
+  what: Template hook, warm-up, quick check and copied forces myths removed; plural taxonomy keys
+  contains: ["key-concepts:\n- Relationships"]
+  forbid: ["What makes why do your ears pop? worth investigating?", "simple example related to", "Students should reference the central question", "Heavier objects fall faster", "key_concept:", "exponentially more difficult"]
+
+# ---- what-keeps-satellites-in-orbit ----
+- page: resources/what-keeps-satellites-in-orbit
+  what: ISS orbital speed from r = 6771 km and T = 92 min (was 27,744)
+  compute: "2 * math.pi * 6771 / (92 / 60)"
+  fmt: ",.0f"
+  expect: "27,746"
+  forbid: ["27,744"]
+- page: resources/what-keeps-satellites-in-orbit
+  what: Gravity at 400 km as a fraction of surface gravity
+  compute: "(6371 / 6771) ** 2 * 100"
+  fmt: ".0f"
+  expect: "89"
+- page: resources/what-keeps-satellites-in-orbit
+  what: Weight is not the normal force; ISS drag; geostationary period is a sidereal day
+  contains: ["23 hours 56 minutes", "What disappears is the support force"]
+  forbid: ["Weight is the normal force", "orbit in exactly 24 hours", "It will orbit indefinitely", "gravity. yet"]
+
+# ---- why-do-craters-look-like-that ----
+- page: resources/why-do-craters-look-like-that
+  what: Crater scaling (not cube root, not velocity-squared reasoning for height); flour safety; no throwing
+  contains: ["fourth root of the energy", "Flour dust can catch fire", "roll the marble off a ramp (no throwing)"]
+  forbid: ["cube root of energy", "throw sideways", "hit at 20-70 km/s"]
+
+# ---- reading-rocks-earth-science-investigation ----
+- page: resources/reading-rocks-earth-science-investigation
+  what: Spreading rate from a 25 km stripe formed in 1 million years (cm per year)
+  compute: "25 * 100000 / 1000000"
+  fmt: ".1f"
+  expect: "2.5"
+- page: resources/reading-rocks-earth-science-investigation
+  what: Juan de Fuca plate movement 1700-2026 at 4 cm/yr (cm)
+  compute: "(2026 - 1700) * 4"
+  fmt: ",d"
+  expect: "1,304"
+- page: resources/reading-rocks-earth-science-investigation
+  what: Atlantic 100 million years at 2.5 cm/yr (km)
+  compute: "2.5 * 100000000 / 100000"
+  fmt: ",.0f"
+  expect: "2,500"
+- page: resources/reading-rocks-earth-science-investigation
+  what: Rock-ID front matter copied from another page replaced; quote attribution, Cascadia odds (USGS 2025), Wegener dates
+  contains: ["William Berryman Scott", "10-15% chance", "died in 1930", "liquid on the outside and solid at the centre"]
+  forbid: ["one British geologist", "37% probability", "Wegener had been dead for 35 years", "Blind sorting", "basite", "the core is solid iron", "Mumbai has moved"]
+
+# ---- the-breathing-rate-mystery ----
+- page: resources/the-breathing-rate-mystery
+  what: 14 to 28 breaths per minute is a 100% increase
+  compute: "(28 - 14) / 14 * 100"
+  fmt: ".0f"
+  expect: "100"
+- page: resources/the-breathing-rate-mystery
+  what: Mismatched "orange investigation" move removed; exercise safety; chemoreceptor location
+  contains: ["Connect to burning", "asthma", "brainstem"]
+  forbid: ["Connect to the orange investigation", "chemoreceptors** in your blood vessels"]
+
+# ---- the-colour-changing-cabbage ----
+- page: resources/the-colour-changing-cabbage
+  what: pH scale 0-14, small test-tube volumes, corrosive cleaners excluded
+  contains: ["numbers 0-14", "about 5 mL", "Do not test bleach, drain cleaner or oven cleaner"]
+  forbid: ["numbers 1-14", "Pour 20mL of cabbage indicator", "**indicator**. it changes"]
+
+# ---- the-disappearing-candle-chemistry-investigation ----
+- page: resources/the-disappearing-candle-chemistry-investigation
+  what: Wax equation balanced (C25H52 + 38 O2 -> 25 CO2 + 26 H2O), oxygen atoms 76 each side
+  compute: "38 * 2"
+  fmt: "d"
+  expect: "76"
+  contains: ["\\mathrm{C_{25}H_{52} + 38\\,O_2 \\rightarrow 25\\,CO_2 + 26\\,H_2O}"]
+- page: resources/the-disappearing-candle-chemistry-investigation
+  what: Products from 12 g of wax (molar masses 352 g wax, 1568 g products)
+  compute: "12 * (25 * 44 + 26 * 18) / (25 * 12 + 52)"
+  fmt: ".0f"
+  expect: "53"
+- page: resources/the-disappearing-candle-chemistry-investigation
+  what: Gases given off when 0.8 g of wax burns
+  compute: "0.8 * 1568 / 352"
+  fmt: ".1f"
+  expect: "3.6"
+- page: resources/the-disappearing-candle-chemistry-investigation
+  what: Mass of CO2 per gram of carbon
+  compute: "44 / 12"
+  fmt: ".2f"
+  expect: "3.67"
+- page: resources/the-disappearing-candle-chemistry-investigation
+  what: Annual emissions as a percentage of atmospheric CO2 (36.3 of 3,300 Gt); old figure 8.2e17 kg was 250 times too big
+  compute: "36.3 / 3300 * 100"
+  fmt: ".1f"
+  expect: "1.1"
+  forbid: ["8.2 \\times 10^{17}"]
+- page: resources/the-disappearing-candle-chemistry-investigation
+  what: Template hook, warm-up, quick check and copied myths removed; plural taxonomy keys; sealed-jar timing realistic
+  contains: ["key-concepts:\n- Change", "within a minute or so"]
+  forbid: ["What makes the disappearing candle worth investigating?", "simple example related to", "Students should reference the central question", "key_concept:", "| 8 (out) |", "16 g of candle wax burns and the balance shows"]
+
+# ---- the-earthquake-detective ----
+- page: resources/the-earthquake-detective
+  what: Epicentre distances from S-P gaps (8 km per second of gap)
+  compute: "8 * 25"
+  fmt: "d"
+  expect: "200"
+  contains: ["A 200 km (5 cm), B 240 km (6 cm), C 320 km (8 cm)", "**(300, 400)**"]
+- page: resources/the-earthquake-detective
+  what: Station A at (420, 560) is 200 km from (300, 400)
+  compute: "math.dist((420, 560), (300, 400))"
+  fmt: ".0f"
+  expect: "200"
+- page: resources/the-earthquake-detective
+  what: Station C at (300, 80) is 320 km from (300, 400)
+  compute: "math.dist((300, 80), (300, 400))"
+  fmt: ".0f"
+  expect: "320"
+- page: resources/the-earthquake-detective
+  what: Origin of the 8 km rule (vP 6, vS 3.5 km/s)
+  compute: "1 / (1 / 3.5 - 1 / 6)"
+  fmt: ".1f"
+  expect: "8.4"
+  forbid: ["Tokyo: 14:03:22", "If Station A detected the earthquake 50 seconds before Station B"]
+
+# ---- the-fizzing-tablet-race ----
+- page: resources/the-fizzing-tablet-race
+  what: Safety (aspirin, eye protection) and real misconceptions
+  contains: ["contain aspirin", "The tablet is just dissolving, not reacting"]
+  forbid: ["Antacid tablets are cheap, dramatic, and safe.", "y = mx + b"]
+
+# ---- the-invisible-thread-ecology-investigation ----
+- page: resources/the-invisible-thread-ecology-investigation
+  what: Energy pyramid 10,000 kJ to 10 kJ is a factor of 1,000
+  compute: "10000 / 10"
+  fmt: ",.0f"
+  expect: "1,000"
+- page: resources/the-invisible-thread-ecology-investigation
+  what: Unverifiable 2021 review claim and overstated Yellowstone story replaced; lake data spans 9 years
+  contains: ["Living Planet Index", "Ecologists still debate", "over 9 years"]
+  forbid: ["In 2021, a scientific review estimated", "over 15 years", "Bald eagle populations along the coast fell", "2001. reintroducing"]
+
+# ---- the-hand-bacteria-experiment ----
+- page: resources/the-hand-bacteria-experiment
+  what: Bacteria-count claim corrected; plate incubation and disposal safety
+  contains: ["no warmer than 25°C", "Do not tape all the way round"]
+  forbid: ["more bacteria on your two hands right now than there are people on Earth", "than people in your city"]
+
+# ---- the-pendulum-question ----
+- page: resources/the-pendulum-question
+  what: Period of a 1.00 m pendulum
+  compute: "2 * math.pi * math.sqrt(1.0 / 9.81)"
+  fmt: ".2f"
+  expect: "2.01"
+- page: resources/the-pendulum-question
+  what: Period of a 0.20 m pendulum
+  compute: "2 * math.pi * math.sqrt(0.2 / 9.81)"
+  fmt: ".2f"
+  expect: "0.90"
+- page: resources/the-pendulum-question
+  what: Seconds pendulum length (2 s period)
+  compute: "9.81 * (2 / (2 * math.pi)) ** 2"
+  fmt: ".2f"
+  expect: "0.99"
+  forbid: ["one complete swing takes exactly one second"]
+
+# ---- waves-and-sound-investigation ----
+- page: resources/waves-and-sound-investigation
+  what: Wavelength of 440 Hz in air at 343 m/s
+  compute: "343 / 440"
+  fmt: ".2f"
+  expect: "0.78"
+- page: resources/waves-and-sound-investigation
+  what: Maths criterion names removed; description no longer promises water and flame
+  forbid: ["Criterion B: Investigating patterns", "Criterion B: Generalisation", "water, salt, and flame"]
+
+# ---- the-rusting-race ----
+- page: resources/the-rusting-race
+  what: Rusting equation balanced (4Fe + 3O2 + 6H2O -> 4Fe(OH)3, oxygen 12 each side); boiled water in the no-air tube
+  contains: ["4\\text{Fe} + 3\\text{O}_2 + 6\\text{H}_2\\text{O} \\rightarrow 4\\text{Fe(OH)}_3", "Boiled, cooled water"]
+  forbid: ["Iron nails in water, oil, vinegar, and salt water"]
+
+# ---- why-do-we-look-like-our-parents ----
+- page: resources/why-do-we-look-like-our-parents
+  what: Gamete combinations from chromosome sorting (2^23 per parent, about 70 trillion for two)
+  compute: "2 ** 46 / 1e12"
+  fmt: ".0f"
+  expect: "70"
+  contains: ["about 8.4 million"]
+  forbid: ["Over 8 million from chromosome sorting alone", "Siblings share only 50%", "(e.g. brown eyes)"]
+- page: resources/why-do-we-look-like-our-parents
+  what: Two genes give 9 genotype combinations, three give 27
+  compute: "3 ** 3"
+  fmt: "d"
+  expect: "27"
+
+# ---- why-does-earth-have-seasons ----
+- page: resources/why-does-earth-have-seasons
+  what: London noon sunlight ratio June/December (51.5 N, tilt 23.4)
+  compute: "math.sin(math.radians(90 - 51.5 + 23.4)) / math.sin(math.radians(90 - 51.5 - 23.4))"
+  fmt: ".1f"
+  expect: "3.4"
+- page: resources/why-does-earth-have-seasons
+  what: Lit area at 45 degrees grows by 1/cos 45
+  compute: "1 / math.cos(math.radians(45))"
+  fmt: ".2f"
+  expect: "1.41"
+  forbid: ["Seasons would not exist without the tilt", "1987 Harvard study"]
+
+# ---- Rebuilt template shells (were 170-235-word generator bodies) ----
+- page: resources/grade-8-matter-cycle-and-kinetic-theory-companion-investigation-pack
+  what: Rate of temperature rise 7-12 min in the heating-curve sample data
+  compute: "(77 - 20) / (12 - 7)"
+  fmt: ".1f"
+  expect: "11.4"
+  forbid: ["Companion investigation pack for grade 8", "Kinetic Theory Unit]()", "simple example related to"]
+- page: resources/grade-9-atomic-theory-and-periodic-patterns-companion-investigation-pack
+  what: Group 1 and Group 7 data and safety (students never handle alkali metals)
+  contains: ["| Caesium | 2, 8, 18, 18, 8, 1 | 28 | 265 |", "| Bromine | -7 | 59 | Liquid |", "Students do not handle alkali metals"]
+  forbid: ["Companion investigation pack for grade 9", "Periodic Patterns Unit]()"]
+- page: resources/grade-9-cell-division-and-reproduction-companion-investigation-pack
+  what: Time in interphase from 180 of 200 cells over 24 h
+  compute: "180 / 200 * 24"
+  fmt: ".1f"
+  expect: "21.6"
+- page: resources/grade-9-cell-division-and-reproduction-companion-investigation-pack
+  what: Mitotic index from 20 of 200 cells
+  compute: "(12 + 4 + 2 + 2) / 200 * 100"
+  fmt: ".0f"
+  expect: "10"
+  forbid: ["Companion investigation pack for grade 9", "Reproduction Unit]()"]
+- page: resources/grade-9-stars-and-space-exploration-companion-investigation-pack
+  what: Inverse square law, 1600 lux at 0.25 m gives about 178 lux at 0.75 m
+  compute: "1600 * (0.25 / 0.75) ** 2"
+  fmt: ".0f"
+  expect: "178"
+  forbid: ["Companion investigation pack for grade 9", "Exploration Unit]()"]
+- page: resources/grade-9-electric-principles-and-energy-companion-lab
+  what: Lamp resistance at 6 V and 0.28 A
+  compute: "6 / 0.28"
+  fmt: ".1f"
+  expect: "21.4"
+- page: resources/grade-9-electric-principles-and-energy-companion-lab
+  what: Kettle energy, 2.0 kW for 3 minutes, in kWh
+  compute: "2.0 * 3 / 60"
+  fmt: ".1f"
+  expect: "0.1"
+  forbid: ["Companion lab activity for grade 9", "Energy Unit]()"]
+- page: resources/investigating-biodiversity-in-two-habitats
+  what: Simpson's index, mown lawn (120, 15, 10, 5)
+  compute: "1 - sum((x / 150) ** 2 for x in [120, 15, 10, 5])"
+  fmt: ".2f"
+  expect: "0.34"
+- page: resources/investigating-biodiversity-in-two-habitats
+  what: Simpson's index, unmown margin (60, 20, 18, 15, 12, 10, 8, 7)
+  compute: "1 - sum((x / 150) ** 2 for x in [60, 20, 18, 15, 12, 10, 8, 7])"
+  fmt: ".2f"
+  expect: "0.78"
+  forbid: ["| Select a method |", "| Apply strategies |", "| Describe patterns |", "If I flip heads 5 times", "simple example related to"]
+- page: resources/investigating-indicators-and-ph
+  what: Maths strand rows, probability myths and coin exit tickets removed; real indicator task with safety
+  contains: ["Limewater (calcium hydroxide solution)", "Wear eye protection throughout"]
+  forbid: ["| Select a method |", "| Apply strategies |", "| Describe patterns |", "If I flip heads 5 times", "Player A wins on 1-2-3", "simple example related to"]
+- page: resources/planetary-data-and-habitable-zones-investigation
+  what: TRAPPIST-1 habitable zone inner edge (L = 0.00055)
+  compute: "0.99 * math.sqrt(0.00055)"
+  fmt: ".3f"
+  expect: "0.023"
+- page: resources/planetary-data-and-habitable-zones-investigation
+  what: TRAPPIST-1 habitable zone outer edge
+  compute: "1.70 * math.sqrt(0.00055)"
+  fmt: ".3f"
+  expect: "0.040"
+- page: resources/planetary-data-and-habitable-zones-investigation
+  what: Habitable zone for L = 0.25 (inner edge)
+  compute: "0.99 * math.sqrt(0.25)"
+  tol: 0.006
+  expect: "0.50"
+  forbid: ["What is the most important thing you learned today?", "simple example related to"]
+- page: resources/photosynthesis-and-cellular-respiration-comparison
+  what: Balanced photosynthesis equation; Criterion C is processing and evaluating, not communication
+  contains: ["\\mathrm{6\\,CO_2 + 6\\,H_2O \\xrightarrow{\\text{light}} C_6H_{12}O_6 + 6\\,O_2}", "6 carbon, 12 hydrogen and 18 oxygen"]
+  forbid: ["Criterion C** through scientific communication"]
+- page: resources/reaction-rates-and-collision-theory-lab
+  what: Rate 1000/t for the 18 s run
+  compute: "1000 / 18"
+  fmt: ".1f"
+  expect: "55.6"
+- page: resources/reaction-rates-and-collision-theory-lab
+  what: Thiosulfate equation and sulfur dioxide safety
+  contains: ["\\mathrm{Na_2S_2O_3(aq) + 2\\,HCl(aq) \\rightarrow 2\\,NaCl(aq) + SO_2(g) + S(s) + H_2O(l)}", "Sulfur dioxide:"]

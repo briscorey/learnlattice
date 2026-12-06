@@ -1,4 +1,5 @@
 ---
-title: "Games & Simulations"
-description: "Interactive games for MYP Grades 6–9. The best games here do the same thing the best lessons do: put students in a situation where they need to think, not just perform. No login. No app. Runs in any browser."
+title: "Warm-up Games"
+seo_title: "Free Maths and Science Warm-up Games for MYP | LearnLattice"
+description: "Short browser games for MYP Grades 6–9 lesson starters: four maths warm-ups (fractions, probability, transformations, patterns) and a set of science games. No login, no app."
 ---

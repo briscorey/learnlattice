@@ -1,7 +1,7 @@
 ---
 title: "MYP Sciences Criterion C: The Complete Teacher's Guide to Processing and Evaluating"
 date: 2026-03-03
-description: "A comprehensive guide to MYP Science Criterion C — teaching students to process data, interpret results, evaluate experimental validity, and draw evidence-based conclusions. Includes annotated exemplars showing what each level looks like."
+description: "A comprehensive guide to MYP Science Criterion C: teaching students to present and transform data, interpret results, and discuss the validity of the hypothesis and the method. Includes annotated exemplars showing what each level looks like."
 seo_title: "MYP Science Criterion C: Levels 1–8 + Free Checklist"
 seo_description: "What MYP Science Criterion C asks at every level, from data tables and graphs to evaluating the method, with example answers and a free student checklist."
 pillar: "Craft"
@@ -14,35 +14,52 @@ tags:
   - "Pillar Guide"
 ---
 
-> **Quick answer: what is MYP Science Criterion C?** Criterion C in MYP Sciences, *Processing and Evaluating*, assesses whether students can present and process data, interpret it with scientific reasoning, evaluate the hypothesis and method, and suggest improvements. It is marked on the MYP scale of 0 to 8, and the top levels reward explaining *how* each improvement would make results more reliable or valid.
+> **Quick answer: what is MYP Science Criterion C?** Criterion C in MYP Sciences, *Processing and Evaluating*, assesses whether students can present collected and transformed data, interpret it and describe the results using scientific reasoning, discuss the validity of the hypothesis and of the method, and describe improvements or extensions. It has five strands and is marked in bands from 0 to 8. The top band rewards *discussing* validity using the results, not just stating whether the hypothesis was right.
 
 ## What MYP Sciences Criterion C Assesses
 
-Criterion C — Processing and Evaluating — is where scientific investigation produces meaning from data. Students collect raw data (from Criterion B's designed method), process it into forms that reveal patterns, interpret what those patterns mean scientifically, evaluate the reliability and validity of their method, and suggest improvements.
+Criterion C, Processing and Evaluating, is where scientific investigation produces meaning from data. Students collect raw data (from the method designed in Criterion B), process it into forms that reveal patterns, interpret what those patterns mean scientifically, judge how far the hypothesis and the method can be trusted, and suggest how to improve or extend the investigation.
 
-The strands are: presenting collected and transformed data, interpreting data and explaining results using scientific reasoning, evaluating the validity of a hypothesis based on the outcome, evaluating the validity of the method based on the outcome, and explaining improvements or extensions to the method.
+There are five strands. In the Year 3 wording (the end of Grade 8), students should be able to:
 
-This criterion bridges the experimental design of Criterion B and the real-world reflection of Criterion D. It is where students learn that data does not speak for itself — it must be processed, represented, interpreted, and critically evaluated.
+1. **present** collected and transformed data
+2. **interpret** data and **describe** results using scientific reasoning
+3. **discuss** the validity of a hypothesis based on the outcome of the investigation
+4. **discuss** the validity of the method
+5. **describe** improvements or extensions to the method.
+
+In Year 1 (Grade 6) students *outline* results, discuss the validity of a *prediction* rather than a hypothesis, and describe improvements. In Year 5 (Grade 10) they *explain* results, *evaluate* the validity of the hypothesis and the method, and *explain* improvements or extensions. Strands iii and iv are separate: "my hypothesis was supported" says nothing about whether the method was a fair test, and many students only write the first.
+
+This criterion bridges the experimental design of Criterion B and the real-world reflection of Criterion D. It is where students learn that data does not speak for itself: it must be processed, represented, interpreted and critically evaluated.
 
 ## The Achievement Levels in Plain Language
 
-**Levels 1-2 (Limited):** The student presents raw data in a basic table. Attempts a graph but it may be incorrectly constructed (wrong graph type, missing labels, inconsistent scale). States a conclusion that may not be supported by the data. Does not evaluate the method.
+These paraphrase the IB descriptors for Year 3. Choose the band that fits best across all five strands.
 
-**Levels 3-4 (Adequate):** Data is presented in an organised table with headers and units. Graphs are mostly correct but may have minor errors. The conclusion states what happened and links it to the hypothesis. The student identifies that there were "some errors" but cannot specify what they were or how they affected results.
+**0:** The work does not reach any of the descriptors below.
 
-**Levels 5-6 (Substantial):** Data is processed correctly (means calculated, appropriate transformations applied). Graphs are well-constructed and the correct type is chosen. The conclusion interprets the data using scientific reasoning and evaluates the hypothesis. The student identifies specific sources of error and suggests concrete improvements.
+**1–2:** The student collects and *presents* data in numerical and/or visual forms and interprets it, and *states* the validity of the hypothesis, the validity of the method and improvements, with limited reference to the investigation.
 
-**Levels 7-8 (Excellent):** Data processing is sophisticated (error bars, percentage uncertainty, appropriate significant figures). The student explains anomalous data points rather than ignoring them. The conclusion integrates scientific theory with experimental evidence. Evaluation of the method is specific, realistic, and explains *how* each improvement would increase reliability or validity. Extensions are scientifically justified.
+**3–4:** The student *correctly* collects and presents data, accurately interprets it and *describes* the results, and states the validity of the hypothesis and of the method *based on the outcome*, with improvements or extensions that would benefit the investigation.
 
-### The Critical Jump: Identifying Errors vs. Evaluating Impact
+**5–6:** The student correctly collects, *organises* and presents data, describes the results using *scientific reasoning*, and *outlines* the validity of the hypothesis, the validity of the method and improvements or extensions.
 
-At levels 3-4, a student writes: "There may have been some errors in our experiment." At levels 5-6: "The thermometer had an uncertainty of ±0.5°C, which could have affected our temperature readings." At levels 7-8: "The ±0.5°C uncertainty in temperature measurement represents a 2.5% error at 20°C but only 1.0% at 50°C. This means our lower temperature data points are proportionally less reliable, which may explain the greater scatter in Figure 1 below 25°C."
+**7–8:** The student correctly collects, organises, *transforms* and presents data, describes the results using *correct* scientific reasoning, *discusses* the validity of the hypothesis and of the method based on the outcome, and *describes* improvements or extensions that would benefit the investigation.
+
+
+### The Critical Jump: Stating, Outlining, Discussing
+
+The command term for the two validity strands climbs from *state* to *outline* to *discuss*. Using the dissolving data below:
+
+- *States* (3–4): "My hypothesis was supported because the time went down as the temperature went up. The method was mostly fair."
+- *Outlines* (5–6): "My hypothesis was supported from 20 °C to 70 °C, except at 50 °C. The method was fair for most trials, but the water in the 50 °C trial may have cooled before we added the sugar, so that result is less valid."
+- *Discusses* (7–8): "Five of the six results fit a smooth downward curve, so the data supports the hypothesis that particles moving faster at higher temperatures dissolve the sugar more quickly. The 50 °C result (86 s) is about 25 s slower than the trend predicts. A hand-timing uncertainty of about ±1 s cannot explain a gap that large, so a variable we meant to control probably changed: the kettle water was carried from another bench and we did not check its temperature at the start. One trial per temperature also means I cannot tell whether any single result is typical. Using a water bath and three repeats per temperature would test whether the anomaly is real."
 
 ## Teaching Data Processing Skills
 
 **Raw data tables** should include: a descriptive title, column headers with units, independent variable in the first column, dependent variable readings in subsequent columns, and repeated trials clearly labelled.
 
-**Processed data** means calculating means from repeated trials, applying relevant transformations (rates, percentages, ratios), and determining uncertainty where appropriate. At levels 7-8, students should be able to calculate percentage error or use range/2 as a measure of uncertainty.
+**Transformed data** means calculating means from repeated trials and applying relevant transformations (rates, percentages, ratios). "Transforms" is one of the words that separates 7–8 from 5–6 in strand i. Older students (Years 4 and 5) can add uncertainty, for example half the range of the repeats.
 
 **Graph selection** is a key differentiator. Teach students to choose rather than default:
 - Line graph: continuous independent variable, showing a trend
@@ -50,7 +67,7 @@ At levels 3-4, a student writes: "There may have been some errors in our experim
 - Bar chart: categorical independent variable
 - Histogram: frequency distribution of continuous data
 
-A student who always draws a line graph regardless of data type is capped at levels 5-6. A student who explains *why* they chose a scatter plot over a line graph demonstrates level 7-8 communication about their processing choices.
+A student who always draws a line graph regardless of the data has not *organised* the data for its purpose, which matters from 5–6 upwards. Asking students to say *why* they chose a scatter plot over a line graph is a quick way to check.
 
 ### Try it: process real-looking data
 
@@ -68,25 +85,25 @@ Temperature (°C), Time (s)
 
 ## Free Criterion C Science Resources on LearnLattice
 
-- [Acids, Bases, and Neutralisation Investigation](/resources/acids-bases-and-neutralisation-investigation/). MYP Year 2, MYP Year 3
-- [What Does Level 7 Look Like? Lab Report Communication](/resources/criterion-c-exemplar-lab-report/). Grade 8, Grade 9
-- [The Sinking Orange](/resources/density-and-floating-investigation/). Grade 6, Grade 7
-- [Where Does the Energy Go?](/resources/energy-transfer-investigation/). Grade 7, Grade 8
-- [Grade 6 Force and Motion Companion Lab Activity](/resources/grade-6-force-and-motion-companion-lab/). Grade 6, MYP Year 1
-- [Grade 6 Mixtures and Separation Companion Lab Activity](/resources/grade-6-mixtures-and-separation-companion-lab/). Grade 6, MYP Year 1
-- [The Moon Journal](/resources/grade-6-moon-journal-investigation/). Grade 6, MYP Year 1
+- [Acids, Bases, and Neutralisation Investigation](/resources/acids-bases-and-neutralisation-investigation/): Grades 7–8
+- [What Does Level 7 Look Like? Lab Report Communication](/resources/criterion-c-exemplar-lab-report/): Grades 8–9
+- [The Sinking Orange](/resources/density-and-floating-investigation/): Grades 6–7
+- [Where Does the Energy Go?](/resources/energy-transfer-investigation/): Grades 7–8
+- [Grade 6 Force and Motion Companion Lab Activity](/resources/grade-6-force-and-motion-companion-lab/): Grade 6
+- [Grade 6 Mixtures and Separation Companion Lab Activity](/resources/grade-6-mixtures-and-separation-companion-lab/): Grade 6
+- [The Moon Journal](/resources/grade-6-moon-journal-investigation/): Grade 6
 
-See also: [Criterion C Rubric Reference Card](/assessment/criterion-c/) for a printable desk reference.
+See also: the [level ladders on the Assessment hub](/assessment/#ladders) for student-friendly versions of every band.
 
 ## Frequently Asked Questions
 
 ### What does Criterion C assess in MYP Sciences?
 
-Presenting collected and transformed data, interpreting it using scientific reasoning, evaluating the hypothesis and the method, and explaining improvements or extensions.
+Five strands: presenting collected and transformed data, interpreting data and describing results using scientific reasoning, discussing the validity of the hypothesis, discussing the validity of the method, and describing improvements or extensions (Year 3 wording; Year 5 uses explain and evaluate).
 
-### What separates level 5–6 from level 7–8 in science Criterion C?
+### What separates 5–6 from 7–8 in science Criterion C?
 
-At levels 5–6 students identify specific sources of error and suggest concrete improvements. At levels 7–8 they explain anomalies, handle uncertainty, and explain how each improvement would increase reliability or validity.
+At 5–6 students organise their data and *outline* the validity of the hypothesis and the method. At 7–8 they also *transform* the data, use correct scientific reasoning, *discuss* validity using the outcome (including anomalies), and *describe* improvements that would benefit the investigation.
 
 ### How does Criterion C connect to Criteria B and D?
 

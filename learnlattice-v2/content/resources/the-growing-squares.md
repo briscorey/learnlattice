@@ -1,5 +1,5 @@
 ---
-title: "The Growing Squares"
+title: "The Growing Squares (Grades 6–7)"
 date: 2026-02-26
 description: "Build a square from tiles. Now build a bigger square around it. How many tiles did you add? Build another layer. See the pattern? You just discovered something mathematicians call the difference of sq"
 subjects:
@@ -11,18 +11,21 @@ year_levels:
   - "MYP Year 1"
   - "MYP Year 2"
 resource_types:
-  - "Investigation Pack"
+  - "Thinking Task"
 tags:
   - "Mathematics"
+  - "Algebra"
+reasoning_branch: "Numerical and abstract reasoning"
 key-concepts:
   - "Relationships"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Patterns in how shapes grow reveal algebraic relationships that connect geometry to number."
 difficulty: "approaching"
+duration: "1 lesson"
 hook: "Build a square from tiles. Now build a bigger square around it. How many tiles did you add? Build another layer. See the pattern? You just discovered something mathematicians call the difference of squares."
 warmup: "Using square tiles or grid paper, build squares with side lengths 1, 2, 3, 4. Count the tiles in each. What pattern do you see in the totals? What about in the DIFFERENCES?"
-seo_title: "The Growing Squares | Free MYP Maths Investigation"
+seo_title: "The Growing Squares (Grades 6–7) | LearnLattice"
 seo_description: "Build a square from tiles. Now build a bigger square around it. How many tiles did you add? Build another layer. See the pattern?"
 teacher_moves:
   - title: "Start with the table, not the formula"

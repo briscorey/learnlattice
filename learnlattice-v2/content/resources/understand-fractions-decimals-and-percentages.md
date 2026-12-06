@@ -1,5 +1,5 @@
 ---
-title: "Understand Fractions, Decimals, and Percentages"
+title: "Understand Fractions, Decimals and Percentages (Grades 6–7)"
 date: 2026-03-10
 description: "A visual step-by-step explainer for fractions, decimals, and percentages, designed for MYP students including EAL learners. Builds understanding through worked examples with clear diagrams."
 subjects:
@@ -11,13 +11,15 @@ year_levels:
   - "MYP Year 2"
 math_topic: "Fractions"
 resource_types:
-  - "Visual Explainer"
+  - "Explainer"
 tags:
   - "Criterion A"
   - "Fractions"
   - "Visual Explainer"
   - "EAL Friendly"
   - "Fractions, Decimals, and Percentages"
+  - "Number"
+reasoning_branch: "Numerical and abstract reasoning"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -26,7 +28,7 @@ statement_of_inquiry: "Understanding fractions, decimals, and percentages provid
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "A visual step-by-step explainer for fractions, decimals, and percentages, designed for MYP students including EAL learne"
-seo_title: "Understand Fractions, Decimals, and Percentages"
+seo_title: "Understand Fractions, Decimals and Percentages (Grades 6–7)"
 seo_description: "A visual step-by-step explainer for fractions, decimals, and percentages, designed for MYP students including EAL learners."
 # Phase 0: empty shell. Hidden from every list, search index, sitemap and RSS (build.list: never)
 # and noindexed, but the URL still resolves. Rebuild or redirect in Phase 2, then remove these lines.

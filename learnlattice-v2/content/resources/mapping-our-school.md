@@ -1,5 +1,5 @@
 ---
-title: "Mapping Our School"
+title: "Mapping Our School: MYP Criterion D (Grades 6–7)"
 date: 2025-09-24
 description: "Students create a scale map of their school using measurement, scale factor, and coordinate geometry, applying mathematics to a real spatial problem."
 subjects:
@@ -11,12 +11,14 @@ year_levels:
   - "MYP Year 2"
 math_topic: "Geometry"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion D"
   - "Geometry"
   - "Real-World Application"
   - "Modelling"
+  - "Geometry & Trigonometry"
+reasoning_branch: "Spatial reasoning"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -25,7 +27,7 @@ statement_of_inquiry: "Mathematics becomes powerful when applied to real situati
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Students create a scale map of their school using measurement, scale factor, and coordinate geometry, applying mathemati"
-seo_title: "Mapping Our School | MYP Resource | LearnLattice"
+seo_title: "Mapping Our School: MYP Criterion D (Grades 6–7) | LearnLattice"
 seo_description: "Students create a scale map of their school using measurement, scale factor, and coordinate geometry, applying mathematics to a real spatial problem."
 teacher_moves:
   - title: "Let them measure before you explain"

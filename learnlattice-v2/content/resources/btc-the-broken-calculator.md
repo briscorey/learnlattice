@@ -1,5 +1,5 @@
 ---
-title: "The Broken Calculator"
+title: "The Broken Calculator: MYP Criterion B (Grades 6–7)"
 date: 2025-12-01
 description: "Your calculator only has the 1, 5, +, and × keys working. Can you make every number from 1 to 30? What is the fewest key presses for each? A thinking task that develops number sense and systematic reasoning."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 1"
   - "MYP Year 2"
 resource_types:
-  - "Investigation Pack"
+  - "Thinking Task"
 tags:
   - "Criterion B"
   - "Criterion C"
@@ -19,16 +19,18 @@ tags:
   - "Number Sense"
   - "Problem Solving"
   - "Thinking Task"
+  - "Number"
 key-concepts:
   - "Logic"
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Constraints force creative problem solving and reveal the structure of our number system."
+reasoning_branch: "Numerical and abstract reasoning"
 difficulty: "approaching"
 duration: "1 lesson"
 hook: "Your calculator is broken. Only the 1, 5, +, and × keys work. Can you make every number from 1 to 30?"
 warmup: "Using only 1, 5, +, and ×, how would you make 7? How about 12? Which uses fewer key presses?"
-seo_title: "The Broken Calculator | BTC Thinking Task | MYP Maths"
+seo_title: "The Broken Calculator: MYP Criterion B (Grades 6–7) | LearnLattice"
 seo_description: "Your calculator only has the 1, 5, +, and × keys working. Can you make every number from 1 to 30? What is the fewest key presses for each?"
 teacher_moves:
   - title: "Start with the table, not the formula"

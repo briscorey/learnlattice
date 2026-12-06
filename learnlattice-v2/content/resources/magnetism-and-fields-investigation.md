@@ -20,11 +20,12 @@ tags:
   - "Electromagnetism"
   - "Criterion A"
   - "Criterion B"
+  - "Criterion C"
 key-concepts:
   - "Relationships"
 global-contexts:
   - "Scientific and Technical Innovation"
-statement_of_inquiry: "Invisible forces follow predictable spatial patterns — and mapping those patterns allows us to predict behaviour we cannot directly observe."
+statement_of_inquiry: "Invisible forces follow predictable spatial patterns, and mapping those patterns lets us predict behaviour we cannot directly observe."
 formula: "Field lines: N → S (outside the magnet)"
 download_url: ""
 download_label: "Investigation Pack PDF"
@@ -41,19 +42,22 @@ teacher_moves:
     description: "Iron filing patterns are temporary. Have students photograph each pattern immediately. These photos become the data for the investigation."
   - title: "The compass tells the story"
     description: "After filings reveal the shape, a compass reveals the direction. Walk a compass around the magnet slowly. The needle always follows the field lines."
-difficulty: "Approaching"
+difficulty: "approaching"
 duration: "2 lessons"
 seo_title: "The Invisible Force Field | MYP Criterion A Physics"
 seo_description: "You can't see a magnetic field. But scatter iron filings on a sheet of paper above a magnet and suddenly the invisible becomes visible."
-timeline: '0-5 min: Present the phenomenon. Students predict. | 5-10 min: Warmup discussion. | 10-35 min: Main investigation. | 35-45 min: Share findings. | 45-50 min: Exit ticket.'
-warmup: "Put a simpler version of the problem on the board. Give students 2 minutes in pairs: What do you notice? What do you wonder?"
+timeline: "0-5 min: Iron filing reveal. | 5-10 min: What are you looking at? | 10-35 min: Map single and paired magnets, add compass directions. | 35-45 min: Share patterns and field rules. | 45-50 min: Exit ticket."
+warmup: "Hold a paper clip near a magnet without touching it. It moves. In pairs, list everything you think is happening in the gap between them (2 minutes)."
 misconceptions:
-- myth: "Getting the right answer means you understand"
-  why: "Students focus on answers rather than reasoning"
-  truth: "Understanding means being able to explain WHY and predict what happens when conditions change."
-- myth: "Scientific models are exact copies of reality"
-  why: "Models look precise"
-  truth: "Models are simplified representations that help us understand patterns. They always have limitations."
+- myth: "Magnets attract all metals"
+  why: "Fridge magnets stick to steel, and most metal objects at home are steel"
+  truth: "Only a few metals are magnetic: iron, nickel, cobalt and alloys such as steel. Aluminium, copper and gold are not attracted."
+- myth: "The field lines are real strings or rays coming out of the magnet"
+  why: "The iron filings line up in visible lines"
+  truth: "Field lines are a model. The field exists everywhere around the magnet; the lines show its direction and how strong it is (closer lines, stronger field)."
+- myth: "A bigger magnet is always a stronger magnet"
+  why: "Size feels like strength"
+  truth: "Strength depends on the material and how it was magnetised. A small neodymium magnet can be far stronger than a large ceramic one."
 self_check:
 - level: Getting started
   items:
@@ -72,13 +76,13 @@ self_check:
   - I can generalise my findings to new contexts
   - I can evaluate limitations of my approach
 exit_ticket:
-- "What is the key pattern or formula you discovered today?"
-- "Give one example that shows your finding works and explain why."
+- "Sketch the field around a bar magnet with arrows. Where is it strongest, and how does your sketch show that?"
+- "Two magnets have their north poles facing. Describe the field pattern between them."
 - "Rate your confidence: 1 (not sure) to 5 (totally got it)."
 differentiated:
-  approaching: "Follow the guided procedure. Focus on careful observations and recording data accurately."
-  meeting: "Complete the investigation independently. Explain patterns using evidence and scientific reasoning."
-  exceeding: "Design an extension experiment. Evaluate your method and identify limitations."
+  approaching: "Sketch the field around one bar magnet using filings and add arrows with a compass."
+  meeting: "Map all three arrangements in Part B and explain how the arrangement of poles changes the field."
+  exceeding: "Plan the Part C electromagnet investigation in full, including how you will keep the coil from overheating and how you will test whether strength is proportional to current."
 sentence_starters:
   describing:
   - "I observed that..."
@@ -91,11 +95,11 @@ sentence_starters:
   - "The limitation is..."
 listen_for:
 - level: "3-4"
-  phrase: "Describes observations without connecting to an explanation"
+  phrase: "The filings make curved lines from one end of the magnet to the other"
 - level: "5-6"
-  phrase: "Explains the pattern using evidence from the investigation"
+  phrase: "The filings crowd together at the poles, so the field is strongest there, and the compass shows the lines go from north to south outside the magnet"
 - level: "7-8"
-  phrase: "Evaluates the method and connects findings to broader principles"
+  phrase: "Between two north poles the lines push apart and there is a point with almost no field; filings only show shape, so we needed the compass for direction"
 journal_prompts:
 - "What was the most surprising thing you discovered today?"
 - "What strategy did you use, and would you change it next time?"
@@ -138,28 +142,28 @@ The concept of a "field" is one of the most powerful ideas in physics. It explai
 2. Use a compass to trace the field lines around a bar magnet. Draw at least 6 field lines.
 3. Where is the magnetic field strongest? How can you tell from the field line pattern?
 
-### Part B: Criterion B (Levels 3-6)
+### Part B: Criterion C, Processing and evaluating (Levels 3-6)
 
 Map the magnetic field of three different arrangements:
 1. A single bar magnet
 2. Two magnets with like poles facing each other (N-N)
 3. Two magnets with unlike poles facing each other (N-S)
 
-Sketch each field pattern. Describe how the patterns differ. State a general rule about how the arrangement of poles affects the shape of the field.
+Sketch each field pattern. Describe how the patterns differ, and explain how the arrangement of poles affects the shape of the field. Which features of your sketches are you confident about, and which could the filings not show?
 
-### Part C: Criterion B (Levels 5-8)
+### Part C: Criterion B, Inquiring and designing (Levels 5-8)
 
 An electromagnet is a magnet created by running electric current through a coil of wire.
 1. Research: how does increasing the current affect the strength of the magnetic field?
-2. Design an experiment to test the relationship between current and field strength (you could use the number of paper clips an electromagnet can hold as a measure of field strength)
+2. Design an experiment to test the relationship between current and field strength (you could use the number of paper clips an electromagnet can hold as a measure of field strength). Use a low-voltage supply (no more than 6 V) with an ammeter and a variable resistor, and include safety in your plan: the coil gets hot.
 3. Predict the shape of the graph you would expect if field strength is proportional to current. Justify your prediction.
 
 ---
 
 ## Teaching Notes
 
-Iron filings are the single best investment for teaching magnetism. The visual is immediate, stunning, and requires zero reading. For EAL students, the demonstration IS the instruction — the field lines speak for themselves.
+Iron filings are the single best investment for teaching magnetism. The visual is immediate, stunning, and requires zero reading. For EAL students, the demonstration IS the instruction: the field lines speak for themselves.
 
-Safety: iron filings are difficult to clean up if they stick to the magnets directly. Always use a sheet of paper or plastic between the filings and the magnet. Have students work in pairs so one holds the paper while the other taps.
+Safety and practicalities: iron filings are difficult to clean up if they stick to the magnets directly, so always use a sheet of paper or plastic between the filings and the magnet (or use a sealed filings box). Filings irritate eyes: no rubbing eyes, and wash hands afterwards. Strong neodymium magnets can snap together and pinch fingers, and must be kept away from phones, bank cards and anyone with a pacemaker. Have students work in pairs so one holds the paper while the other taps.
 
-Photograph the field patterns — they make excellent material for student work galleries and proof-of-practice documentation.
+Photograph the field patterns: they make excellent material for student work galleries and proof-of-practice documentation.

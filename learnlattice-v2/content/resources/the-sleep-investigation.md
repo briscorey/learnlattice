@@ -1,5 +1,5 @@
 ---
-title: "The Sleep Investigation"
+title: "The Sleep Investigation: MYP Criterion D (Grades 7–8)"
 date: 2025-10-13
 description: "Students survey classmates about sleep habits, analyse the data, compare to health guidelines, and make evidence-based recommendations."
 subjects:
@@ -11,12 +11,14 @@ year_levels:
   - "MYP Year 3"
 math_topic: "Statistics"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion D"
   - "Statistics"
   - "Real-World Application"
   - "Modelling"
+  - "Statistics & Probability"
+reasoning_branch: "Reasoning with data"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -25,7 +27,7 @@ statement_of_inquiry: "Mathematics becomes powerful when applied to real situati
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Students survey classmates about sleep habits, analyse the data, compare to health guidelines, and make evidence-based r"
-seo_title: "The Sleep Investigation | MYP Resource | LearnLattice"
+seo_title: "The Sleep Investigation: MYP Criterion D (Grades 7–8) | LearnLattice"
 seo_description: "Students survey classmates about sleep habits, analyse the data, compare to health guidelines, and make evidence-based recommendations."
 teacher_moves:
   - title: "Hook first, instructions second"

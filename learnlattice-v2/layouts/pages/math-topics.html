@@ -1,6 +1,6 @@
 {{ define "main" }}
 
-{{ $allResources := where .Site.RegularPages "Section" "resources" }}
+{{ $allResources := partialCached "resources-live.html" site "live" }}
 {{ $mathResources := where $allResources "Params.subjects" "intersect" (slice "Mathematics") }}
 
 {{ $topics := slice

@@ -1,5 +1,5 @@
 ---
-title: "How Many Squares on a Chessboard?"
+title: "Squares on a Chessboard: MYP Criterion B (Grades 6–8)"
 date: 2025-11-10
 description: "A chessboard has 64 small squares. But how many squares of ALL sizes? This visual thinking task leads to the sum of square numbers and a surprising connection to algebraic proof."
 subjects:
@@ -13,7 +13,7 @@ year_levels:
   - "MYP Year 2"
   - "MYP Year 3"
 resource_types:
-  - "Investigation Pack"
+  - "Thinking Task"
 tags:
   - "Criterion B"
   - "Criterion C"
@@ -21,6 +21,7 @@ tags:
   - "Geometry"
   - "Number Patterns"
   - "Thinking Task"
+  - "Algebra"
 key-concepts:
   - "Relationships"
 related_concepts:
@@ -29,11 +30,12 @@ related_concepts:
 global-contexts:
   - "Personal and Cultural Expression"
 statement_of_inquiry: "Looking beyond the obvious reveals hidden mathematical structures in familiar objects."
+reasoning_branch: "Numerical and abstract reasoning"
 difficulty: "meeting"
 duration: "1 lesson"
 hook: "A chessboard has 64 small squares. But how many squares of ALL sizes can you find?"
 warmup: "How many squares on a 2×2 grid? Draw it. Count carefully — there are more than you think."
-seo_title: "How Many Squares on a Chessboard? | Thinking Task"
+seo_title: "Squares on a Chessboard: MYP Criterion B (Grades 6–8) | LearnLattice"
 seo_description: "A chessboard has 64 small squares. But how many squares of ALL sizes? This visual thinking task leads to the sum of square numbers and a surprising…"
 teacher_moves:
   - title: "Start with the table, not the formula"

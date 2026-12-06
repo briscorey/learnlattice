@@ -111,7 +111,7 @@ These investigations are designed for classroom use: low-floor, high-ceiling, wi
 
 - [How Many Grains of Rice Fill a Classroom?](/resources/how-many-grains-of-rice/). Grade 6, Grade 7
 - [The Growing Squares](/resources/the-growing-squares/). Grade 6, Grade 7
-- [The Handshake Problem](/resources/the-handshake-problem/). Grade 7, Grade 8
+- [The Staircase Problem](/resources/the-staircase-problem-algebra-investigation/). Grade 7, Grade 8, Grade 9
 
 ## The Connection to Building Thinking Classrooms
 

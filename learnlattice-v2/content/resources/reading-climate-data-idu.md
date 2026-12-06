@@ -1,5 +1,5 @@
 ---
-title: Reading Climate Data
+title: "Reading Climate Data IDU: MYP Criteria B, C and D (Grades 8–9)"
 date: 2025-09-18
 description: Temperature records show the planet has warmed by at least 1.1°C since pre-industrial times. That sounds small. This investigation teaches students to read, analyse, and interpret real climate
   datasets, and to understand why 1.1°C is not a small number.
@@ -14,7 +14,7 @@ year_levels:
 - MYP Year 3
 - MYP Year 4
 resource_types:
-- Investigation Pack
+- "IDU"
 tags:
 - Data Analysis
 - Statistics
@@ -24,8 +24,12 @@ tags:
 - Criterion B
 - Criterion C
 - Criterion D
-key_concept: Change
-global_context: Globalization and Sustainability
+- "Statistics & Probability"
+reasoning_branch: "Reasoning with data"
+key-concepts:
+- "Change"
+global-contexts:
+- "Globalization and Sustainability"
 statement_of_inquiry: Statistical analysis of real-world data reveals patterns of change that are invisible to casual observation, and the significance of those patterns depends on context, not just magnitude.
 formula: mean anomaly = observed temperature − baseline average
 download_url: ''
@@ -102,7 +106,7 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "Reading Climate Data | MYP Criterion B Earth Science"
+seo_title: "Reading Climate Data IDU: MYP Criteria B, C and D (Grades 8–9)"
 seo_description: "Temperature records show the planet has warmed by at least 1.1°C since pre-industrial times. That sounds small."
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "The Savings Goal Calculator"
+title: "The Savings Goal Calculator: MYP Criterion D (Grades 6–7)"
 date: 2026-02-16
 description: "Students calculate how long it takes to save for a specific item using different saving strategies, comparing simple saving to earning interest."
 subjects:
@@ -11,12 +11,14 @@ year_levels:
   - "MYP Year 2"
 math_topic: "Number Sense"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion D"
   - "Number Sense"
   - "Real-World Application"
   - "Modelling"
+  - "Number"
+reasoning_branch: "Thinking with models"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -25,7 +27,7 @@ statement_of_inquiry: "Mathematics becomes powerful when applied to real situati
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Students calculate how long it takes to save for a specific item using different saving strategies, comparing simple sav"
-seo_title: "The Savings Goal Calculator | MYP Resource | LearnLattice"
+seo_title: "The Savings Goal Calculator: MYP Criterion D (Grades 6–7)"
 seo_description: "Students calculate how long it takes to save for a specific item using different saving strategies, comparing simple saving to earning interest."
 teacher_moves:
   - title: "Hook first, instructions second"

@@ -1,5 +1,5 @@
 ---
-title: "The Circular Prison Problem"
+title: "The Circular Prison Problem: MYP Criterion B (Grades 8–9)"
 date: 2025-09-03
 description: "Prisoners standing in a circle eliminate every second person. Where should you stand to survive? A thinking task connecting patterns, modular arithmetic, and powers of 2, known as the Josephus problem."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 3"
   - "MYP Year 4"
 resource_types:
-  - "Investigation Pack"
+  - "Thinking Task"
 tags:
   - "Criterion B"
   - "Building Thinking Classrooms"
@@ -19,6 +19,7 @@ tags:
   - "Powers"
   - "Sequences"
   - "Thinking Task"
+  - "Number"
 key-concepts:
   - "Logic"
 related_concepts:
@@ -27,11 +28,12 @@ related_concepts:
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Mathematical patterns emerge in unexpected contexts when we investigate systematically and look for underlying structure."
+reasoning_branch: "Numerical and abstract reasoning"
 difficulty: "exceeding"
 duration: "1 lesson"
 hook: "41 prisoners stand in a circle. Starting from prisoner 1, every second prisoner is eliminated. Where would you stand to be the last one remaining?"
 warmup: "Try with 5 prisoners. Number them 1-5 in a circle. Eliminate every second one. Who survives?"
-seo_title: "The Circular Prison Problem | BTC Thinking Task | MYP Maths"
+seo_title: "The Circular Prison Problem: MYP Criterion B (Grades 8–9)"
 seo_description: "Prisoners standing in a circle eliminate every second person. Where should you stand to survive?"
 teacher_moves:
   - title: "Start with the table, not the formula"

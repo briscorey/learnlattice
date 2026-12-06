@@ -1,5 +1,5 @@
 ---
-title: "The Fairness Problem"
+title: "The Fairness Problem: MYP Criterion D (Grades 6–7)"
 date: 2025-12-11
 description: "Three people share 2 pizzas. Two people share 1 pizza. Who gets more? This single question opens an investigation into fractions as division, fair sharing, and the multiple representations that make fractions so powerful, and so confusing."
 hook: "Three people share 2 pizzas. Two people share 1 pizza. Who gets more pizza per person?"
@@ -12,13 +12,15 @@ year_levels:
   - "MYP Year 1"
   - "MYP Year 2"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Fractions"
   - "Proportional Reasoning"
   - "Multiple Representations"
   - "Criterion A"
   - "Criterion D"
+  - "Number"
+reasoning_branch: "Numerical and abstract reasoning"
 key-concepts:
   - "Form"
 global-contexts:
@@ -47,7 +49,7 @@ hints:
   - "Try comparing 2/6 and 1/3. Are they the same share? How can you prove it?"
 
 difficulty: "meeting"
-duration: "1–2 lessons"
+duration: "2 lessons"
 warmup: Give each pair 2 paper circles. Ask them to divide one into thirds and one
   into fifths. Which piece is bigger? How do you know without measuring?
 listen_for:
@@ -126,7 +128,7 @@ journal_prompts:
 - What method did you find most reliable for comparing?
 - When in real life do you need to compare fractions?
 - What would you tell someone who thinks 1/3 is less than 1/4?
-seo_title: "The Fairness Problem | MYP Maths Crit A & Crit D | Grade 6-7"
+seo_title: "The Fairness Problem: MYP Criterion D (Grades 6–7) | LearnLattice"
 seo_description: "Three people share 2 pizzas. Two people share 1 pizza. Who gets more? This single question opens an investigation into fractions as division, fair…"
 differentiated:
   approaching: "Work through the guided version with scaffolded tables. Focus on describing the pattern you see."
@@ -299,6 +301,26 @@ Complete this table without a calculator. Show drawings for the first four rows.
 
 **Discuss:** Which rows gave you exactly one whole? Exactly half? What determines whether each person gets more than 1 or less than 1?
 
+### Part A2: The Chocolate Bar: Four Ways to Cut
+
+(This part replaces the old "Chocolate Bar Problem" page.) You have 2 chocolate bars and 3 friends who want to share equally. The answer is 2/3 of a bar each, but the interesting question is: **how do you actually cut them?**
+
+- **Method 1: cut each bar into thirds.** Cut both bars into 3 pieces (6 pieces in total). Each person takes 2 pieces, so 2/3.
+- **Method 2: half each, then share what is left.** Give each person half a bar (using 1½ bars). The remaining half bar splits into 3 pieces. Each person gets 1/2 + 1/6 = 2/3.
+- **Method 3: stack and cut.** Stack the two bars. Make 2 cuts to create 3 equal columns. Each person takes one column, which is a third of each bar.
+- **Method 4: the calculation.** 2 ÷ 3 = 2/3.
+
+All four methods give the same answer. This is not a coincidence: 2/3 means "2 divided into 3 equal parts".
+
+Now use paper rectangles as bars. For each problem, find **at least two** different ways to cut:
+
+1. 3 bars shared among 4 people
+2. 5 bars shared among 2 people
+3. 1 bar shared among 5 people
+4. 4 bars shared among 6 people (simplify!)
+
+**General rule:** when you share *a* bars among *b* people, each person gets \\(\frac{a}{b}\\) of a bar. A fraction is a division that might not work out evenly, frozen mid-calculation.
+
 ### Part B: The Comparison Challenge
 
 Each pair of groups below is sharing food. For each, determine which group gets more per person. Show your reasoning in more than one way.
@@ -308,6 +330,14 @@ Each pair of groups below is sharing food. For each, determine which group gets 
 3. Group A: 10 people share 7 melons. Group B: 8 people share 5 melons.
 
 **Extension:** Can you find two groups that get *exactly the same* amount per person, even though the numbers are different? What do you notice about those pairs?
+
+### Part B2: Same Amount, Different Fractions
+
+(This part replaces the old "Fair Share Debate" page and supports the Part B extension.) Two friends share a pizza. Friend A cuts it into **6 pieces** and takes **3**. Friend B cuts it into **8 pieces** and takes **4**. Both say: "I took exactly half." Are they both right?
+
+1. **Paper folding.** Take 4 identical strips of paper. Fold strip 1 in half and colour 1 part (1/2). Fold strip 2 into quarters and colour 2 parts (2/4). Fold strip 3 into sixths and colour 3 parts (3/6). Fold strip 4 into eighths and colour 4 parts (4/8). Line them up: the coloured lengths are identical.
+2. **Find three equivalents** for each fraction, using folding or diagrams: 1/3, 2/5, 3/4.
+3. **Compare** 3/5 and 2/3 by rewriting both with the same denominator.
 
 ### Part C: The Representation Web
 
@@ -372,6 +402,10 @@ This metacognitive question reveals which meaning of fraction students are still
 
 **Answers for Part B:** (1) Group A gets 3/5 = 0.6 and Group B gets 2/4 = 0.5, so Group A gets more. (2) Group A gets 4/7 ≈ 0.57 and Group B gets 2/3 ≈ 0.67, so Group B gets more. (3) Group A gets 7/10 = 0.7 and Group B gets 5/8 = 0.625, so Group A gets more.
 
+**Answers for Part A2:** (1) 3/4 each, for example cut every bar into quarters, or give everyone half a bar and then a quarter. (2) 5/2 = 2½ bars each. (3) 1/5 each. (4) 4/6 = 2/3 each. Students who find two different cutting methods for the same share are showing exactly the flexibility this unit is about. Start with paper and scissors, not symbols.
+
+**Answers for Part B2:** both friends are right: 3/6 = 4/8 = 1/2. Equivalents: 1/3 = 2/6 = 3/9 = 4/12; 2/5 = 4/10 = 6/15 = 8/20; 3/4 = 6/8 = 9/12 = 12/16. Comparison: 3/5 = 9/15 and 2/3 = 10/15. Since 10/15 > 9/15, so 2/3 > 3/5. Do not skip to "multiply top and bottom by the same number": students who see that 2/4 and 3/6 cover the same length understand the rule when it comes (concrete, then pictorial, then abstract).
+
 **Answers for Part D:** The reporter's statement is true (11 > 7), but it is not a fair comparison because the clubs are different sizes. Club A's completion rate is 7/9 ≈ 77.8% and Club B's is 11/15 ≈ 73.3%, so Club A had the better rate (common denominator: 35/45 against 33/45).
 
 **On Part D:** This task deliberately gives students a statement that is technically true but functionally misleading: exactly the kind of thing they'll encounter in media, sport, and later in statistics. The mathematics and the communication are inseparable here.
@@ -383,7 +417,8 @@ This metacognitive question reveals which meaning of fraction students are still
 | Task | MYP Criterion | Descriptor |
 |------|--------------|-----------|
 | Parts A and B | Criterion A | Knowing and understanding: demonstrating knowledge of fraction concepts in context |
-| Part B extension | Criterion B | Investigating patterns: identifying equivalent fractions as a structural relationship |
+| Part A2: four ways to cut | Criterion B | Investigating patterns: generalising a shared among b as a/b |
+| Part B extension and Part B2 | Criterion B | Investigating patterns: identifying equivalent fractions as a structural relationship |
 | Part D | Criterion D | Applying in real-world contexts: interpreting and evaluating mathematical results for a non-mathematical audience |
 
 ---

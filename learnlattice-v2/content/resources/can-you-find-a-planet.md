@@ -1,7 +1,7 @@
 ---
 title: "Can You Find a Planet You Cannot See?"
 date: 2026-01-15
-description: "In 2017, NASA discovered 7 Earth-sized planets orbiting a star 40 light-years away. Nobody has ever seen them. How do you discover a planet you cannot see?"
+description: "In 2017, astronomers announced seven Earth-sized planets orbiting the star TRAPPIST-1, about 40 light-years away. Nobody has ever photographed them. Students model the transit method with a lamp and a ball, then use real-style dimming data to compare planet sizes."
 subjects:
   - "Space Science"
 year_levels:
@@ -13,86 +13,96 @@ resource_types:
   - "Investigation Pack"
 tags:
   - "Space Science"
+  - "Exoplanets"
+  - "Criterion B"
+  - "Criterion C"
 key-concepts:
-  - "Logic"
+  - "Relationships"
+related_concepts:
+  - "Evidence"
+  - "Models"
+  - "Patterns"
 global-contexts:
   - "Scientific and Technical Innovation"
-statement_of_inquiry: "When direct observation is impossible, scientists use indirect evidence — and the quality of the inference depends on the quality of the data."
+statement_of_inquiry: "When direct observation is impossible, scientists use indirect evidence, and the quality of the inference depends on the quality of the data."
 difficulty: "exceeding"
-hook: "In 2017, NASA discovered 7 Earth-sized planets orbiting a star 40 light-years away. Nobody has ever seen them. How do you discover a planet you cannot see?"
+duration: "2 lessons"
+hook: "In 2017, astronomers announced seven Earth-sized planets orbiting a star 40 light-years away. Nobody has ever photographed them. How do you discover a planet you cannot see?"
 warmup: "You cannot see inside a wrapped present. How many different ways can you figure out what is inside WITHOUT opening it? List as many methods as you can in 2 minutes."
 seo_title: "Can You Find a Planet You Cannot See? | MYP Space Science"
-seo_description: "In 2017, NASA discovered 7 Earth-sized planets orbiting a star 40 light-years away. Nobody has ever seen them. How do you discover a planet you cannot see?"
+seo_description: "Model the exoplanet transit method with a lamp, a ball and a light sensor, calculate percentage dimming, and compare planet sizes from transit data. MYP Grades 8-9."
 teacher_moves:
   - title: "Predictions before data"
-    description: "Have every student commit to a prediction before any data is collected. Write predictions on the board. The gap between prediction and reality is where learning happens."
-  - title: "Think-pair-share the key question"
-    description: "30 seconds silent thinking, then pair discussion, then whole-class share. This ensures every student engages with the central question."
-  - title: "Claim-evidence-reasoning"
-    description: "Push students beyond description. What is your claim? What evidence supports it? Why? This structure separates 3-4 work from 5-6 work."
-timeline: '0-5 min: Present the phenomenon. Students predict. | 5-10 min: Warmup discussion. | 10-35 min: Main investigation. | 35-45 min: Share findings. | 45-50 min: Exit ticket.'
+    description: "Before the first transit, ask students to predict whether a bigger ball will cause a bigger or a smaller dip, and by how much. Doubling the diameter quadruples the dip, which surprises most of them."
+  - title: "Use two ball sizes"
+    description: "Give each group a table-tennis ball and a tennis ball. Comparing the two dips is what lets students discover that dimming depends on area, not diameter."
+  - title: "Link the model to the real method"
+    description: "After the simulation, show a real transit light curve (NASA publishes TRAPPIST-1 curves). Ask students to point out the baseline, the dip and the time between dips."
+timeline: '0-5 min: Wrapped present warmup. | 5-15 min: Hook and the transit idea. | 15-35 min: Lamp and ball simulation, two ball sizes. | 35-45 min: Calculate percentage dimming. | 45-50 min: Exit ticket. | Lesson 2: extension data and the wobble method.'
 misconceptions:
-- myth: "Getting the right answer means you understand"
-  why: "Students focus on answers rather than reasoning"
-  truth: "Understanding means being able to explain WHY and predict what happens when conditions change."
-- myth: "Scientific models are exact copies of reality"
-  why: "Models look precise"
-  truth: "Models are simplified representations that help us understand patterns. They always have limitations."
+- myth: "Astronomers find exoplanets by photographing them"
+  why: "Space news is full of planet pictures"
+  truth: "Almost all exoplanet pictures are artists' impressions. Most exoplanets have been found indirectly, mainly by the transit method (a dip in starlight) and the wobble (radial velocity) method."
+- myth: "A planet twice as wide blocks twice as much light"
+  why: "Students assume dimming is proportional to diameter"
+  truth: "The dip depends on the area of the planet's disc compared with the star's disc. Area depends on radius squared, so a planet twice as wide blocks four times as much light."
+- myth: "Every planet passes in front of its star as seen from Earth"
+  why: "Diagrams show orbits edge-on"
+  truth: "A transit only happens if the planet's orbit is lined up almost edge-on to us. Most planetary systems are tilted the wrong way, so we never see their transits."
 self_check:
 - level: Getting started
   items:
-  - I understand what the investigation is asking
-  - I have started collecting data or working through the problem
+  - I recorded a baseline reading and a minimum reading for each transit
 - level: Building understanding
   items:
-  - I can describe the pattern or relationship I found
-  - I used a systematic approach
+  - I calculated the percentage dimming for two different balls
 - level: Going deeper
   items:
-  - I can explain WHY the pattern works
-  - I verified my findings with additional cases
+  - I can explain why a ball twice as wide gives about four times the dip
 - level: Pushing further
   items:
-  - I can generalise my findings to new contexts
-  - I can evaluate limitations of my approach
+  - I can explain what the transit method cannot tell us about a planet
 exit_ticket:
-- "What is the key pattern or formula you discovered today?"
-- "Give one example that shows your finding works and explain why."
-- "Rate your confidence: 1 (not sure) to 5 (totally got it)."
+- "A lamp reads 800 lux, and 760 lux during a transit. Calculate the percentage dimming."
+- "Planet X causes four times the dimming of planet Y. How many times wider is planet X?"
+- "Name one thing the transit method tells us and one thing it cannot."
 differentiated:
-  approaching: "Follow the guided procedure. Focus on careful observations and recording data accurately."
-  meeting: "Complete the investigation independently. Explain patterns using evidence and scientific reasoning."
-  exceeding: "Design an extension experiment. Evaluate your method and identify limitations."
+  approaching: "Use one ball. Record the baseline and minimum readings and calculate the dimming with the formula card."
+  meeting: "Compare two balls and explain the difference using area."
+  exceeding: "Complete the extension table and explain why the transit method finds large planets close to their stars most easily."
 sentence_starters:
   describing:
-  - "I observed that..."
-  - "The data shows..."
+  - "The light reading dropped from ___ to ___..."
   explaining:
-  - "This happens because..."
-  - "The evidence suggests..."
+  - "The bigger ball caused a bigger dip because..."
   justifying:
-  - "I can support this because..."
-  - "The limitation is..."
+  - "This model is like a real transit because... but different because..."
 listen_for:
 - level: "3-4"
-  phrase: "Describes observations without connecting to an explanation"
+  phrase: "The light went down when the ball went in front"
 - level: "5-6"
-  phrase: "Explains the pattern using evidence from the investigation"
+  phrase: "The tennis ball gave about four times the dip of the table-tennis ball because it covers more area"
 - level: "7-8"
-  phrase: "Evaluates the method and connects findings to broader principles"
-journal_prompts:
-- "What was the most surprising thing you discovered today?"
-- "What strategy did you use, and would you change it next time?"
-- "How does this connect to something you already knew?"
-- "If you had more time, what would you investigate next?"
+  phrase: "Our lamp is much closer than a real star and our sensor is not a telescope, so the percentages are far bigger than a real 0.01% dip, but the area relationship is the same"
+quick_check:
+- type: recall
+  q: "What is a transit?"
+  a: "When a planet passes between its star and the observer, blocking a small fraction of the star's light."
+- type: apply
+  q: "Planet b dims its star by 0.008% and planet d by 0.003%. How many times wider is planet b?"
+  a: "Dimming depends on radius squared, so the ratio of radii is √(0.008 ÷ 0.003) ≈ 1.6."
+- type: extend
+  q: "Why can the transit method alone not tell us the mass of a planet?"
+  a: "The dip depends on the planet's size, not its mass. Mass needs another method, such as measuring the star's wobble (radial velocity) or the timing of transits in multi-planet systems."
+lastmod: 2026-12-05
 ---
 ## The Hook
 
-TRAPPIST-1 is a small, cool star 40 light-years away. It is too dim to see with the naked eye.
+TRAPPIST-1 is a small, cool star about 40 light-years away. It is far too dim to see with the naked eye.
 
-In 2017, astronomers announced that **seven Earth-sized planets** orbit this star. Some might have liquid water. Some might have atmospheres.
+In February 2017, astronomers using NASA's Spitzer Space Telescope and telescopes on the ground announced that **seven Earth-sized planets** orbit this star. Three of them orbit in the zone where liquid water could exist on the surface.
 
-**Nobody has ever seen these planets.** Not even through the most powerful telescopes. They are too small and too far away.
+**Nobody has ever photographed these planets.** They are too small, too close to their star and too far away. Every picture you have seen of them is an artist's impression.
 
 So how do we know they exist?
 
@@ -102,16 +112,19 @@ So how do we know they exist?
 
 When a planet passes in front of its star (from our perspective), it blocks a tiny fraction of the star's light. This is called a **transit**.
 
-For Earth-sized planets around Sun-sized stars, the dimming is about **0.01%**. one part in ten thousand. Incredibly small. But detectable.
+For an Earth-sized planet crossing a Sun-sized star, the dimming is about **0.01%**: roughly one part in ten thousand. Incredibly small, but detectable. (TRAPPIST-1 is a much smaller star than the Sun, so its Earth-sized planets block a larger fraction of its light, which made them easier to find.)
 
 ### The Simulation
 
 Use a lamp, a ping-pong ball on a stick, and a light sensor (phone with a light meter app).
 
-1. Place the lamp 2 metres from the sensor
+1. Place the lamp 2 metres from the sensor, in a darkened room
 2. Record the baseline light reading
-3. Slowly pass the ball between the lamp and sensor
+3. Slowly pass the ball between the lamp and sensor, about 30 cm in front of the lamp
 4. Record the minimum light reading during transit
+5. Repeat three times, then repeat with a ball of a different size
+
+**Safety:** lamps get hot. Use an LED or low-wattage bulb, keep the ball and stick from touching it, and tape cables down so nobody trips in the darkened room. Never look at the Sun, with or without a phone camera, to try this outdoors.
 
 > **Calculate the percentage dimming:**
 >
@@ -122,13 +135,13 @@ Use a lamp, a ping-pong ball on a stick, and a light sensor (phone with a light 
 From the transit data alone, astronomers can determine:
 - **Planet size** (bigger planet = more dimming)
 - **Orbital period** (time between transits)
-- **Distance from star** (from the period, using Kepler's third law)
+- **Distance from star** (from the period and the star's mass, using Kepler's third law)
 
 ---
 
 ## The Wobble Method
 
-A planet's gravity pulls on its star, causing a tiny wobble. We detect this wobble by measuring shifts in the star's light spectrum (Doppler effect).
+A planet's gravity pulls on its star, causing a tiny wobble. We detect this wobble by measuring shifts in the star's light spectrum (the Doppler effect). The size of the wobble tells us about the planet's mass, which the transit method cannot.
 
 > **Think of it this way:** A parent spinning a child on a merry-go-round also moves slightly. The child has a big orbit, the parent a tiny wobble. But both are real.
 
@@ -146,10 +159,18 @@ Given the transit data below, calculate the relative sizes of three exoplanets:
 
 > Hint: Dimming is proportional to the cross-sectional area of the planet. Area ∝ radius².
 
+**Answers for the teacher:** compare each planet with planet d. Ratio of radii = √(dimming ratio). Planet b: √(0.008 ÷ 0.003) ≈ 1.6 times planet d's radius. Planet c: √(0.012 ÷ 0.003) = √4 = 2 times. Planet d: 1. So planet c is twice as wide as planet d but blocks four times as much light.
+
+## MYP alignment
+
+**Criterion B (Inquiring and designing):** before the simulation, students write a hypothesis about how ball size affects the dip and explain how they will control the distances and collect repeat readings.
+
+**Criterion C (Processing and evaluating):** students calculate percentage dimming, interpret the pattern between ball size and dip, and evaluate how well the lamp model represents a real transit.
+
 ---
 
 ## Teaching Notes
 
-This investigation connects proportion, percentages, and area calculations to the way astronomers find planets today. The transit simulation with a lamp and ping-pong ball makes the method concrete and testable — students see their light sensor dip and understand exactly what Kepler and TESS detect from space.
+This investigation connects proportion, percentages, and area calculations to the way astronomers find planets today. The transit simulation with a lamp and table-tennis ball makes the method concrete and testable: students see their light sensor dip and understand what the Kepler and TESS space telescopes detect.
 
 The key pedagogical insight: we are teaching indirect evidence. Most of science relies on inferring things we cannot directly see. This is true for atoms, genes, black holes, and exoplanets. The habit of reasoning from evidence to conclusion is more important than any specific fact about TRAPPIST-1.

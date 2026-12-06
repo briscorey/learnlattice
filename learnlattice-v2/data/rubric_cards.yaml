@@ -104,7 +104,7 @@ C:
       label: "Not yet"
       ib: "The student does not reach a standard described by any of the descriptors below."
     - level: "1–2"
-      label: "Limited"
+      label: "Reasoning hard to follow"
       ib: "The student uses a limited range of appropriate mathematical language and forms of representation; lines of reasoning are difficult to interpret."
       practice:
         - "Uses everyday language instead of mathematical terms"
@@ -112,7 +112,7 @@ C:
         - "Work is disorganised and hard to follow"
       voice: "I timesed the numbers and got the answer."
     - level: "3–4"
-      label: "Some, adequate"
+      label: "Complete, adequately organised"
       ib: "The student uses some appropriate mathematical language and forms of representation; lines of reasoning can be understood but are not always clear; information is adequately organised."
       practice:
         - "Uses some correct terminology but inconsistently"
@@ -120,7 +120,7 @@ C:
         - "Steps are shown but the reader has to fill gaps"
       voice: "I plotted the data on a graph. The line goes up, so the cost goes up."
     - level: "5–6"
-      label: "Usually appropriate, clear"
+      label: "Complete and coherent"
       ib: "The student usually uses appropriate mathematical language and forms of representation, moves between forms of representation with some success, and communicates lines of reasoning that are clear though not always coherent or complete; information is usually organised logically."
       practice:
         - "Terminology and notation are usually correct"
@@ -128,7 +128,7 @@ C:
         - "Links a table, a graph and a formula, with some gaps"
       voice: "The table shows the fare rises by ¥150 for each extra kilometre, so the graph is a straight line and the formula is C = 150d + 400."
     - level: "7–8"
-      label: "Consistently appropriate, complete and coherent"
+      label: "Complete, coherent and concise"
       ib: "The student consistently uses appropriate mathematical language and forms of representation, moves effectively between forms of representation, and communicates complete and coherent lines of reasoning; information is consistently organised logically."
       practice:
         - "Language and notation are correct throughout"

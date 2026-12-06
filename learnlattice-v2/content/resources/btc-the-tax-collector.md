@@ -1,5 +1,5 @@
 ---
-title: "The Tax Collector"
+title: "The Tax Collector: MYP Criterion B (Grades 6–7)"
 date: 2025-10-20
 description: "A strategy game where you claim numbers 1-20, but the 'tax collector' takes all factors of your number. Can you beat the tax collector? A thinking task connecting factors, strategy, and optimisation."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 1"
   - "MYP Year 2"
 resource_types:
-  - "Investigation Pack"
+  - "Thinking Task"
 tags:
   - "Criterion B"
   - "Building Thinking Classrooms"
@@ -19,16 +19,18 @@ tags:
   - "Number Theory"
   - "Strategy"
   - "Thinking Task"
+  - "Number"
 key-concepts:
   - "Relationships"
 global-contexts:
   - "Fairness and Development"
 statement_of_inquiry: "Understanding the relationships between numbers allows us to make strategic decisions that optimise outcomes."
+reasoning_branch: "Numerical and abstract reasoning"
 difficulty: "meeting"
 duration: "1 lesson"
 hook: "You play against the Tax Collector. Claim any number 1-20, but the tax collector gets ALL its remaining factors. Can you keep more than the tax collector?"
 warmup: "List all factors of 12. Now list all factors of 13. Which number is 'cheaper' to claim?"
-seo_title: "The Tax Collector | BTC Thinking Task | MYP Maths"
+seo_title: "The Tax Collector: MYP Criterion B (Grades 6–7) | LearnLattice"
 seo_description: "A strategy game where you claim numbers 1-20, but the 'tax collector' takes all factors of your number. Can you beat the tax collector?"
 teacher_moves:
   - title: "Start with the table, not the formula"

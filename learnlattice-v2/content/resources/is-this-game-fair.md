@@ -1,5 +1,5 @@
 ---
-title: "Is This Game Fair?"
+title: "Is This Game Fair: MYP Criterion B (Grades 6–7)"
 date: 2025-12-08
 description: "Students investigate fairness in simple games by collecting experimental data, comparing to theoretical probability, and determining whether a game is biased."
 subjects:
@@ -11,22 +11,24 @@ year_levels:
   - "MYP Year 2"
 math_topic: "Statistics"
 resource_types:
-  - "Investigation Pack"
+  - "Investigation"
 tags:
   - "Criterion B"
   - "Probability"
   - "Fairness"
   - "Experimental Data"
   - "Theoretical Probability"
+  - "Statistics & Probability"
 key-concepts:
   - "Relationships"
 global-contexts:
   - "Fairness and Development"
 statement_of_inquiry: "Mathematical investigation reveals whether systems that appear fair actually give equal opportunity to all participants."
+reasoning_branch: "Reasoning with data"
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "Player A wins if the sum is even. Player B wins if the sum is odd. Is this fair? How do you KNOW?"
-seo_title: "Is This Game Fair? | MYP Resource | LearnLattice"
+seo_title: "Is This Game Fair: MYP Criterion B (Grades 6–7) | LearnLattice"
 seo_description: "Students investigate fairness in simple games by collecting experimental data, comparing to theoretical probability, and determining whether a game is biased."
 teacher_moves:
   - title: "Start with the table, not the formula"

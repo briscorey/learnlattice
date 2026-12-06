@@ -78,7 +78,7 @@
 {{/* Investigations. ALL resources, flagships get larger size */}}
 {{ $flagshipSlugs := slice "the-million-dollar-question-number-sense" "the-fairness-problem-fractions-inquiry" "zero-point-nine-repeating-decimals-investigation" "impossible-shapes-geometry-investigation" "the-staircase-problem-algebra-investigation" "is-this-die-cheating-probability-investigation" "the-misleading-graph-statistics-investigation" "dead-or-alive-biology-investigation" "the-invisible-thread-ecology-investigation" "reading-rocks-earth-science-investigation" "how-do-we-know-stars-space-investigation" "the-disappearing-candle-chemistry-investigation" }}
 
-{{ $allResources := where .Site.RegularPages "Section" "resources" }}
+{{ $allResources := partialCached "resources-live.html" site "live" }}
 {{ range $allResources }}
   {{ $slug := .File.ContentBaseName }}
   {{ $isFlagship := in $flagshipSlugs $slug }}
@@ -98,16 +98,17 @@
     {{ end }}
   {{ end }}
 
-  {{/* Link to key concept */}}
-  {{ with .Params.key_concept }}
+  {{/* Link to key concepts (plural key, singular fallback) */}}
+  {{ range partial "fm-list.html" (dict "page" . "key" "key-concepts") }}
+    {{ $kc := . }}
     {{ $conceptExists := false }}
     {{ range $nodes }}
-      {{ if and (eq .group "concept") (eq .id $.Params.key_concept) }}{{ $conceptExists = true }}{{ end }}
+      {{ if and (eq .group "concept") (eq .id $kc) }}{{ $conceptExists = true }}{{ end }}
     {{ end }}
     {{ if not $conceptExists }}
-      {{ $nodes = $nodes | append (dict "id" . "label" . "group" "concept" "size" 15) }}
+      {{ $nodes = $nodes | append (dict "id" $kc "label" $kc "group" "concept" "size" 15) }}
     {{ end }}
-    {{ $links = $links | append (dict "source" $slug "target" . "type" "concept") }}
+    {{ $links = $links | append (dict "source" $slug "target" $kc "type" "concept") }}
   {{ end }}
 {{ end }}
 

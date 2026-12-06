@@ -1,5 +1,5 @@
 ---
-title: "Understand Standard Form"
+title: "Understand Standard Form (Grades 8–9)"
 date: 2025-09-15
 description: "A visual step-by-step explainer for standard form, designed for MYP students including EAL learners. Builds understanding through worked examples with clear diagrams."
 subjects:
@@ -11,13 +11,15 @@ year_levels:
   - "MYP Year 4"
 math_topic: "Number Sense"
 resource_types:
-  - "Visual Explainer"
+  - "Explainer"
 tags:
   - "Criterion A"
   - "Number Sense"
   - "Visual Explainer"
   - "EAL Friendly"
   - "Standard Form"
+  - "Number"
+reasoning_branch: "Numerical and abstract reasoning"
 key-concepts:
   - "Relationships"
 global-contexts:
@@ -26,7 +28,7 @@ statement_of_inquiry: "Understanding standard form provides tools for solving pr
 difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "A visual step-by-step explainer for standard form, designed for MYP students including EAL learners. Builds understandin"
-seo_title: "Understand Standard Form | MYP Resource | LearnLattice"
+seo_title: "Understand Standard Form (Grades 8–9) | LearnLattice"
 seo_description: "A visual step-by-step explainer for standard form, designed for MYP students including EAL learners."
 # Phase 0: empty shell. Hidden from every list, search index, sitemap and RSS (build.list: never)
 # and noindexed, but the URL still resolves. Rebuild or redirect in Phase 2, then remove these lines.

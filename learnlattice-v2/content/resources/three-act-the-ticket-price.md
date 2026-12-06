@@ -1,5 +1,5 @@
 ---
-title: "3-Act: What Should We Charge for Tickets?"
+title: "The Ticket Price 3-Act Task: MYP Criteria B and D (Grades 8–9)"
 date: 2025-12-01
 description: "The school dance needs to set ticket prices. Higher prices mean more revenue per ticket but fewer attendees. What price maximises total revenue? A 3-Act Task connecting quadratics, optimisation, and genuine decision-making."
 subjects:
@@ -11,7 +11,7 @@ year_levels:
   - "MYP Year 3"
   - "MYP Year 4"
 resource_types:
-  - "Investigation Pack"
+  - "Three-Act Task"
 tags:
   - "Criterion D"
   - "Criterion B"
@@ -19,6 +19,8 @@ tags:
   - "Quadratics"
   - "Optimisation"
   - "Financial Literacy"
+  - "Algebra"
+reasoning_branch: "Thinking with models"
 key-concepts:
   - "Relationships"
 related_concepts:
@@ -27,10 +29,10 @@ global-contexts:
   - "Fairness and Development"
 statement_of_inquiry: "Mathematical optimisation reveals that the best decision often lies between extremes, and understanding the relationship between variables allows us to find it."
 difficulty: "meeting"
-duration: "1-2 lessons"
+duration: "1–2 lessons"
 hook: "The school dance committee must set ticket prices. Higher prices = more money per ticket but fewer people come. What price makes the most money?"
 warmup: "If tickets are free, how many people come? If tickets cost $100, how many come? What happens in between?"
-seo_title: "3-Act Task: Ticket Pricing | MYP Maths Quadratics"
+seo_title: "The Ticket Price 3-Act Task: MYP Criteria B and D (Grades 8–9)"
 seo_description: "Free 3-Act maths task for MYP. Students optimise ticket prices using quadratic relationships and real-world decision making. Criterion D & B."
 teacher_moves:
   - title: "Start with the table, not the formula"

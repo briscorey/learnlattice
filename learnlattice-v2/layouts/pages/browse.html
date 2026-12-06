@@ -1,6 +1,6 @@
 {{ define "main" }}
 
-{{ $allResources := where .Site.RegularPages "Section" "resources" }}
+{{ $allResources := partialCached "resources-live.html" site "live" }}
 {{ $totalCount := len $allResources }}
 
 {{/* Collect all filter values with counts */}}
@@ -8,7 +8,7 @@
 {{ $grades := dict }}
 {{ $types := dict }}
 {{ $criteria := slice "Criterion A" "Criterion B" "Criterion C" "Criterion D" }}
-{{ $contexts := .Site.Taxonomies.global_contexts }}
+{{ $contexts := (index .Site.Taxonomies "global-contexts") }}
 
 {{ range $allResources }}
   {{ range .Params.subjects }}
@@ -111,7 +111,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="browse-filter-options" style="display:none">
-            {{ range .Site.Taxonomies.global_contexts }}
+            {{ range (index .Site.Taxonomies "global-contexts") }}
               {{ $name := .Page.Title }}
               {{ $count := .Count }}
               <label class="browse-filter-option">
@@ -149,7 +149,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="browse-filter-options" style="display:none">
-            {{ range .Site.Taxonomies.key_concepts }}
+            {{ range (index .Site.Taxonomies "key-concepts") }}
               {{ $name := .Page.Title }}
               {{ $count := .Count }}
               <label class="browse-filter-option">
@@ -202,8 +202,8 @@
                data-grades="{{ delimit (.Params.year_levels | default slice) "," }}"
                data-types="{{ delimit (.Params.resource_types | default slice) "," }}"
                data-tags="{{ delimit (.Params.tags | default slice) "," }}"
-               data-contexts="{{ delimit (.Params.global_contexts | default slice) "," }}"
-               data-concepts="{{ delimit ((.Params.key_concepts) | default slice) "," }}"
+               data-contexts="{{ delimit (partial "fm-list.html" (dict "page" . "key" "global-contexts")) "," }}"
+               data-concepts="{{ delimit (partial "fm-list.html" (dict "page" . "key" "key-concepts")) "," }}"
                data-title="{{ .Title | lower }}"
                data-desc="{{ .Description | lower }}"
             >

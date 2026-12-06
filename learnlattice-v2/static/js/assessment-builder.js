@@ -60,11 +60,11 @@
         low: 'Records some data but it is incomplete or unorganised, with little or no interpretation.',
         1: [
           { t: 'Present the data in a table with headings and units.', s: 'Presents data in a table with headings and units.' },
-          { t: 'Describe the pattern in the data and say whether your prediction was supported.', s: 'Describes the pattern and says whether the prediction was supported.' },
-          { t: 'Suggest one way to improve the investigation and one way to extend it.', s: 'Suggests an improvement and an extension.' }],
+          { t: 'Describe the pattern in the data, explain it using science, and discuss whether your prediction was valid based on the results.', s: 'Outlines the results with scientific reasoning and discusses the validity of the prediction.' },
+          { t: 'Discuss how far you can trust your method (its validity), then describe one way to improve it and one way to extend it.', s: 'Discusses the validity of the method and describes an improvement and an extension.' }],
         3: [
           { t: 'Present the collected data and any transformed data (for example averages) in a table and an appropriate graph.', s: 'Presents collected and transformed data correctly in a table and graph.' },
-          { t: 'Interpret the data and explain the results using scientific reasoning. Discuss whether the hypothesis was supported.', s: 'Interprets data and explains results with scientific reasoning; discusses the hypothesis.' },
+          { t: 'Interpret the data and explain the results using scientific reasoning. Discuss the validity of your hypothesis based on the outcome.', s: 'Interprets data and explains results with scientific reasoning; discusses the validity of the hypothesis.' },
           { t: 'Discuss the validity of the method (sources of error, how reliable the repeats were) and explain improvements or extensions.', s: 'Discusses the validity of the method and explains improvements or extensions.' }],
         5: [
           { t: 'Present the collected data and correctly transformed data in an appropriate table and graph.', s: 'Presents collected and correctly transformed data.' },
@@ -138,7 +138,7 @@
         1: [
           { t: 'Identify the parts of the scenario that matter mathematically and do the key calculations, with units.', s: 'Identifies relevant elements and performs key calculations.' },
           { t: 'Choose a mathematical strategy to find a solution to the real problem, and use it.', s: 'Selects and applies mathematical strategies to reach a solution.' },
-          { t: 'Explain whether your answer makes sense in the real situation.', s: 'Explains whether the solution makes sense.' }],
+          { t: 'Describe how accurate your answer is, and whether it makes sense in the real situation.', s: 'Describes the degree of accuracy and whether the solution makes sense.' }],
         3: [
           { t: 'Identify the relevant elements of the scenario and represent them mathematically.', s: 'Identifies relevant elements of authentic real-life situations.' },
           { t: 'Select appropriate strategies and apply them to reach a valid solution to the real problem.', s: 'Selects and applies strategies to reach a valid solution.' },
