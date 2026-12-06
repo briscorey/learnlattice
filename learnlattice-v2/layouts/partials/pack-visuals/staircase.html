@@ -1,0 +1,44 @@
+{{- /* Staircase: a 4-step staircase grows column by column (1 + 2 + 3 + 4 = 10, the page's table),
+     a second staircase slides in to make a 4 × 5 rectangle, half of it is n(n + 1) ÷ 2.
+     pack-check: "| 4 | 4 | 10 |" "n(n+1)/2" */ -}}
+{{- $n := 4 -}}{{- $p := 36 -}}{{- $x0 := 34 -}}{{- $base := 250 -}}
+<div class="pv pv-staircase" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-st-t pv-st-d">
+    <title id="pv-st-t">Two staircases make a rectangle</title>
+    <desc id="pv-st-d">A staircase 4 steps high is built from 1, 2, 3 and 4 cubes, 10 in total. A second staircase turned upside down fits on top to make a rectangle 4 cubes wide and 5 high, 20 cubes. One staircase is half: 20 ÷ 2 = 10, so n steps need n(n + 1) ÷ 2 cubes.</desc>
+    <g class="pv-cubes">
+      {{- range $k := seq 0 (sub $n 1) -}}
+        {{- range $j := seq 0 $k }}
+      <rect class="pv-cube pv-a" style="--d:{{ add 0.2 (mul $k 0.55) (mul $j 0.08) }}s" x="{{ add $x0 (mul $k $p) }}" y="{{ sub $base (mul (add $j 1) $p) }}" width="32" height="32" rx="6"/>
+        {{- end -}}
+      {{- end }}
+    </g>
+    <g class="pv-copy pv-a" style="--d:2.75s">
+      {{- range $k := seq 0 (sub $n 1) -}}
+        {{- range $j := seq (add $k 1) $n }}
+      <rect class="pv-cube2" x="{{ add $x0 (mul $k $p) }}" y="{{ sub $base (mul (add $j 1) $p) }}" width="32" height="32" rx="6"/>
+        {{- end -}}
+      {{- end }}
+    </g>
+    <g class="pv-dims pv-a" style="--d:3.5s">
+      <path class="pv-dim" d="M{{ $x0 }} {{ add $base 12 }}h{{ sub (mul $n $p) 4 }}"/>
+      <text class="pv-small" x="{{ add $x0 (div (mul $n $p) 2) }}" y="{{ add $base 30 }}" text-anchor="middle">n = 4</text>
+      <path class="pv-dim" d="M{{ add $x0 (mul $n $p) 8 }} {{ sub $base (mul (add $n 1) $p) }}v{{ sub (mul (add $n 1) $p) 4 }}"/>
+      {{ $lx := add $x0 (mul $n $p) 22 }}{{ $ly := sub $base (div (mul (add $n 1) $p) 2) }}<text class="pv-small" x="{{ $lx }}" y="{{ $ly }}" text-anchor="middle" transform="rotate(-90 {{ $lx }} {{ $ly }})">n + 1 = 5</text>
+    </g>
+    <g class="pv-sums">
+      <text class="pv-text" x="226" y="62">
+        <tspan class="pv-a" style="--d:0.45s">1</tspan><tspan class="pv-a" style="--d:1s"> + 2</tspan><tspan class="pv-a" style="--d:1.55s"> + 3</tspan><tspan class="pv-a" style="--d:2.1s"> + 4</tspan>
+      </text>
+      <text class="pv-big pv-a" style="--d:2.4s" x="226" y="98">= 10 cubes</text>
+      <text class="pv-text pv-a" style="--d:3.6s" x="226" y="150">Two staircases:</text>
+      <text class="pv-text pv-b2 pv-a" style="--d:3.6s" x="226" y="174">4 × 5 = 20</text>
+      <text class="pv-text pv-a" style="--d:4.05s" x="226" y="204">One is half: 10</text>
+      <g class="pv-a pv-pop" style="--d:4.5s">
+        <rect class="pv-pill" x="218" y="222" width="168" height="44" rx="22"/>
+        <text class="pv-formula" x="302" y="251" text-anchor="middle">n(n + 1) ÷ 2</text>
+      </g>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the staircase animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

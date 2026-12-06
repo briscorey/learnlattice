@@ -30,6 +30,11 @@ what Google, the search box and a teacher actually get.
  14. Static games that split QUESTIONS into STAGES with qRange:[first,last] cover every question
      exactly once: ranges contiguous from 0, last index = number of questions - 1 (an off-by-one
      made the last stage of the Grade 7 forces review unwinnable as a "perfect stage").
+ 15. Summary-first pack pages (front matter `summary_card`): the card and its animated diagram (with a
+     replay button) are there, pack.css/pack.js load, there is one <h1>, the full page is folded in
+     <details id="full-pack"> and still in the HTML (.resource-content and every ## heading of the source
+     inside it), the Download pack button shows when pack_docx exists and links a built file. Pages
+     without summary_card keep the old layout.
 
 Usage: python3 tools/check_built.py PUBLIC_DIR      (exit 1 on any failure)
 """
@@ -199,6 +204,8 @@ def main(argv):
     fails.extend(check_redirects(pub, params))
     # 12. quoted paths in scripts and data
     fails.extend(check_quoted_paths(pub, params))
+    # 15. summary-first pack pages: card, diagram, folded pack still holding the whole page
+    fails.extend(check_pack_pages(pub))
     # 14. qRange stages cover the question bank exactly
     for g in glob.glob(os.path.join(pub, "games", "**", "*.html"), recursive=True):
         msg = check_qranges(open(g, encoding="utf-8").read())
@@ -306,6 +313,101 @@ def count_array_items(text, start):
                 return n
         i += 1
     return None
+
+
+# ── 15. summary-first pack pages (front matter `summary_card`) ─────────────────
+class _PackScan(__import__("html.parser").parser.HTMLParser):
+    """Text inside <details id="full-pack">, whether .resource-content sits inside it, and h1 count."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.depth = 0          # <details> nesting depth
+        self.pack_at = None     # depth of the full-pack <details>, while inside it
+        self.found = self.closed = self.content_inside = self.content_outside = False
+        self.text = []
+        self.h1 = 0
+        self.skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "details":
+            self.depth += 1
+            if a.get("id") == "full-pack":
+                self.found, self.pack_at = True, self.depth
+        elif tag == "h1":
+            self.h1 += 1
+        elif tag in ("script", "style"):
+            self.skip += 1
+        if "resource-content" in (a.get("class") or "").split():
+            if self.pack_at:
+                self.content_inside = True
+            else:
+                self.content_outside = True
+
+    def handle_endtag(self, tag):
+        if tag == "details":
+            if self.pack_at == self.depth:
+                self.pack_at, self.closed = None, True
+            self.depth -= 1
+        elif tag in ("script", "style"):
+            self.skip = max(0, self.skip - 1)
+
+    def handle_data(self, data):
+        if self.pack_at and not self.skip:
+            self.text.append(data)
+
+
+def check_pack_pages(pub):
+    """Pages with summary_card open on the card, its diagram has a replay button, the full page is
+    folded in <details id="full-pack"> and still in the HTML (every ## heading of the source is
+    inside it, so search engines and find-in-page still see it), the Word download is shown when
+    pack_docx exists and links a built file. Pages without summary_card keep the old layout."""
+    out = []
+    for md in sorted(glob.glob(os.path.join(ROOT, "content", "resources", "*.md"))):
+        slug = os.path.basename(md)[:-3]
+        if slug == "_index":
+            continue
+        text = open(md, encoding="utf-8").read()
+        fm = front_matter(md)
+        url = "/" + str(fm["url"]).strip("/") + "/" if fm.get("url") else "/resources/%s/" % slug
+        page = os.path.join(pub, url.strip("/"), "index.html")
+        if not os.path.exists(page):
+            continue
+        html = open(page, encoding="utf-8").read()
+        if not fm.get("summary_card"):
+            if "data-pack-summary" in html or 'id="full-pack"' in html:
+                out.append("%s has no summary_card but shows the pack summary layout" % slug)
+            continue
+        if "data-pack-summary" not in html:
+            out.append("%s has summary_card but no summary card in the built page" % slug)
+            continue
+        scan = _PackScan()
+        scan.feed(html)
+        if not scan.found or not scan.closed:
+            out.append("%s: the full pack <details id=\"full-pack\"> is missing or never closed" % slug)
+            continue
+        if not scan.content_inside or scan.content_outside:
+            out.append("%s: the page content (.resource-content) is not inside the folded full pack (unbalanced HTML in the page?)" % slug)
+        if scan.h1 != 1:
+            out.append("%s: %d <h1> elements on a pack page (the card's title must be the only one)" % (slug, scan.h1))
+        inside = re.sub(r"\s+", " ", " ".join(scan.text))
+        _, body, _, _ = split_front_matter(text)
+        for h in re.findall(r"^##\s+(.+?)\s*#*\s*$", body, re.M):
+            h = re.sub(r"[*_`]|\\\\?\(|\\\\?\)", "", h).strip()
+            h = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", h)
+            if h and re.sub(r"\s+", " ", h) not in inside:
+                out.append("%s: heading '%s' is not inside the folded full pack" % (slug, h[:60]))
+        if not re.search(r"<div class=\"pv [^\"]*\" data-pv>.*?<svg.*?data-pv-replay", html, re.S):
+            out.append("%s: the pack diagram (data-pv svg with a replay button) is missing" % slug)
+        if "/css/pack.css" not in html or "/js/pack.js" not in html:
+            out.append("%s: pack.css / pack.js not loaded" % slug)
+        docx = fm.get("pack_docx")
+        m = re.search(r'class="pk-btn pk-btn--dl" href="([^"]+)"', html)
+        if docx and os.path.exists(os.path.join(ROOT, "static", str(docx).lstrip("/"))) and not m:
+            out.append("%s: pack_docx exists but the Download pack button is missing" % slug)
+        if m and not os.path.exists(os.path.join(pub, m.group(1).lstrip("/"))):
+            out.append("%s: Download pack links %s, which is not in the build" % (slug, m.group(1)))
+    return out
 
 
 def check_qranges(html):

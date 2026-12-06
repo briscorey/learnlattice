@@ -151,6 +151,14 @@ journal_prompts:
 - If you had to teach someone this formula, how would you explain it?
 seo_title: "The Staircase Problem: MYP Criterion B (Grades 7–9) | LearnLattice"
 seo_description: "How many blocks does it take to build a staircase 100 steps high? This investigation moves students from counting to pattern to formula to argument…"
+summary_card:
+  visual: staircase
+  steps:
+    - "Build staircases from cubes and count the blocks"
+    - "Spot the pattern in a table and write a rule"
+    - "Show why two staircases make an n by (n+1) rectangle"
+  level_top: "Finds n(n+1)/2, tests it on new cases and explains why the rectangle proves it"
+pack_docx: /downloads/packs/the-staircase-problem-algebra-investigation.docx
 ---
 
 ## The Hook

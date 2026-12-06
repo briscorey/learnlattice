@@ -1,0 +1,58 @@
+{{- /* Screen time: the page's 30 survey answers drop, in order, into a dot plot; the grouped
+     frequency table fills in; the mean (97 ÷ 30 = 3.23 h) and the two modes (2 and 3) are labelled.
+     pack-check: "2, 4, 1, 3, 5, 2, 6, 3, 2, 1, 4, 3, 7, 2, 3, 1, 4, 2, 3, 5, 2, 3, 8, 1, 3, 4, 2, 3, 6, 2" "3.23 hours" "the modes are 2 and 3" */ -}}
+{{- $raw := "2, 4, 1, 3, 5, 2, 6, 3, 2, 1, 4, 3, 7, 2, 3, 1, 4, 2, 3, 5, 2, 3, 8, 1, 3, 4, 2, 3, 6, 2" -}}
+{{- $data := split $raw ", " -}}
+{{- $s := newScratch -}}
+{{- $sum := 0 -}}
+{{- range $data }}{{ $sum = add $sum (int .) }}{{ end -}}
+{{- $n := len $data -}}
+{{- $mean := div (float $sum) (float $n) -}}
+{{- $x0 := 64.0 -}}{{- $dx := 38.0 -}}{{- $base := 222 -}}
+{{- $groups := slice (slice "0–1 h" 0 1) (slice "2–3 h" 2 3) (slice "4–5 h" 4 5) (slice "6+ h" 6 99) -}}
+<div class="pv pv-screen" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-sc-t pv-sc-d">
+    <title id="pv-sc-t">{{ $n }} survey answers become a dot plot</title>
+    <desc id="pv-sc-d">{{ $n }} students' screen time yesterday, one dot each, from 1 to 8 hours. 2 and 3 hours are the modes, with 8 dots each. The mean is {{ $sum }} ÷ {{ $n }} = {{ printf "%.2f" $mean }} hours.</desc>
+    <text class="pv-small pv-muted" x="20" y="28">{{ $n }} students, one dot each</text>
+    <g class="pv-dots">
+      {{- range $i, $v := $data }}
+        {{- $v = int $v -}}
+        {{- $k := $s.Get (printf "c%d" $v) | default 0 -}}
+        {{- $s.Set (printf "c%d" $v) (add $k 1) -}}
+        {{- $cx := add $x0 (mul (float (sub $v 1)) $dx) -}}
+        {{- $cy := sub (sub $base 11) (mul $k 15) }}
+      <circle class="pv-dot{{ if or (eq $v 2) (eq $v 3) }} pv-dot--mode{{ end }}" style="--d:{{ printf "%.2f" (add 0.15 (mul $i 0.06)) }}s;--fall:{{ sub $cy 10 }}px" cx="{{ $cx }}" cy="{{ $cy }}" r="6.5"/>
+      {{- end }}
+    </g>
+    <line class="pv-axis" x1="{{ sub $x0 20 }}" x2="{{ add $x0 (mul 7.0 $dx) 20 }}" y1="{{ $base }}" y2="{{ $base }}"/>
+    {{- range $v := seq 1 8 }}
+    <text class="pv-small" x="{{ add $x0 (mul (float (sub $v 1)) $dx) }}" y="{{ add $base 18 }}" text-anchor="middle">{{ $v }}</text>
+    {{- end }}
+    <text class="pv-small pv-muted" x="{{ add $x0 (mul 3.5 $dx) }}" y="{{ add $base 38 }}" text-anchor="middle">hours of screen time yesterday</text>
+
+    {{- $mx := add $x0 (mul (sub $mean 1.0) $dx) }}
+    <g class="pv-a" style="--d:2.4s">
+      <line class="pv-mean" x1="{{ $mx }}" x2="{{ $mx }}" y1="{{ $base }}" y2="96"/>
+      <text class="pv-text pv-mean-t" x="{{ add $mx 7 }}" y="108">mean {{ printf "%.2f" $mean }} h</text>
+    </g>
+    <g class="pv-a" style="--d:2.9s">
+      {{- $m2 := add $x0 $dx }}{{- $m3 := add $x0 (mul 2.0 $dx) }}
+      <path class="pv-brace" d="M{{ sub $m2 8 }} 90 v-6 h{{ add (sub $m3 $m2) 16 }} v6"/>
+      <text class="pv-text pv-mode-t" x="{{ div (add $m2 $m3) 2 }}" y="74" text-anchor="middle">modes: 2 and 3</text>
+    </g>
+    <g class="pv-table">
+      <rect class="pv-card" x="262" y="44" width="124" height="128" rx="12"/>
+      <text class="pv-small pv-muted" x="276" y="66">Hours</text>
+      <text class="pv-small pv-muted" x="372" y="66" text-anchor="end">Freq.</text>
+      {{- range $gi, $g := $groups }}
+        {{- $f := 0 }}{{ range $data }}{{ $v := int . }}{{ if and (ge $v (index $g 1)) (le $v (index $g 2)) }}{{ $f = add $f 1 }}{{ end }}{{ end }}
+      <g class="pv-a" style="--d:{{ add 3.3 (mul $gi 0.25) }}s">
+        <text class="pv-text" x="276" y="{{ add 92 (mul $gi 22) }}">{{ index $g 0 }}</text>
+        <text class="pv-text pv-strong" x="372" y="{{ add 92 (mul $gi 22) }}" text-anchor="end">{{ $f }}</text>
+      </g>
+      {{- end }}
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the survey animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

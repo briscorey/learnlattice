@@ -46,7 +46,9 @@ class ContentLintTest(unittest.TestCase):
                 # Phase 1 consolidation rules
                 "fm-maths-type", "fm-legacy-type", "fm-difficulty", "fm-duration", "fm-singular-taxonomy", "fm-branch",
                 "fm-maths-title", "teacher-moves-key", "empty-link", "placeholder-student-work", "unsafe-practical",
-                "generic-differentiated", "physics-slip", "retired-link"}
+                "generic-differentiated", "physics-slip", "retired-link",
+                # pack pilot
+                "summary-card"}
         got = rules_hit(out, "resources/bad.md")
         self.assertEqual(want - got, set(), out)
 
@@ -152,6 +154,19 @@ class ContentLintTest(unittest.TestCase):
         code, out = run("resources/broken-yaml.md")
         self.assertEqual(code, 1)
         self.assertIn("file line 4", out)
+
+    def test_summary_card(self):
+        out = run("resources/bad.md")[1]
+        self.assertIn("summary_card.visual 'missing-diagram' has no layouts/partials/pack-visuals/missing-diagram.html", out)
+        self.assertIn("summary_card.steps must be a list of exactly 3 steps (has 1)", out)
+        self.assertIn("unknown key(s) colour", out)
+        code, out = run("resources/pack-stale.md")
+        self.assertEqual(code, 1, out)
+        # the diagram draws "100 steps high" from the page, which now says 50: the diagram is stale
+        self.assertIn("the demo diagram shows '100 steps high' but the page no longer says it", out)
+        self.assertNotIn("Criterion B has three strands' but", out)
+        self.assertIn("summary_card step has 15 words", out)
+        self.assertIn("summary_card.level_top is missing", out)
 
     def test_maths_guide_wording(self):
         code, out = run("assessment/criterion-c.md")

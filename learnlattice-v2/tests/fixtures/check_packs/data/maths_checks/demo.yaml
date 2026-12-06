@@ -1,0 +1,5 @@
+- page: resources/demo-pack
+  what: Squares on a chessboard
+  compute: "sum(k*k for k in range(1, 9))"
+  expect: "204"
+  forbid: ["208 squares"]

@@ -17,6 +17,13 @@ differentiated:
   approaching: "Count the blocks for steps 1 to 6 with cubes and record them in the table."
 description: "How many blocks build a staircase 100 steps high? Students move from counting to a formula."
 hook: "How many blocks build a staircase 100 steps high?"
+summary_card:
+  visual: demo
+  steps:
+    - "Build staircases and count the blocks"
+    - "Write a rule"
+    - "Prove it works"
+  level_top: "Finds the formula and explains why it works"
 ---
 The answer is \\(x = 4\\), e.g. by substitution. It costs \$12 or US\$5. pH is 7. Check: 3. Then stop.
 1. first item in a list

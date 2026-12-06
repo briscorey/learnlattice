@@ -107,6 +107,14 @@ journal_prompts:
 parent_summary: "Your child investigated how temperature affects reaction rate by timing fizzing tablets at five different temperatures. They discovered that hotter water dramatically speeds up reactions and learned to explain this using particle theory: faster particles collide more often with more energy. Ask them: why do we refrigerate food?"
 seo_title: "Temperature and Reaction Rate | MYP Chemistry Grade 8-9 | Free Investigation"
 seo_description: "Free MYP Chemistry investigation for Grade 8-9. Students time reactions at 5 temperatures, graph the results, and explain using collision theory."
+summary_card:
+  visual: reaction-rates
+  steps:
+    - "Time a tablet fizzing in water at five temperatures"
+    - "Plot temperature against time and describe the curve"
+    - "Explain the pattern with particles and collision theory"
+  level_top: "Explains the curve with collision frequency and activation energy, and names the end point as a limitation"
+pack_docx: /downloads/packs/grade-8-reaction-rates-temperature.docx
 ---
 
 ## The Hook
