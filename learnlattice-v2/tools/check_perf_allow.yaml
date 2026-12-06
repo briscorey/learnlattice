@@ -9,6 +9,4 @@
 - {page: "worksheets/*", asset: /css/maths-hub.css, reason: "layouts/worksheets not yet on partial asset.html"}
 - {page: "worksheets/*", asset: /css/worksheet-generator.css, reason: "layouts/worksheets not yet on partial asset.html"}
 - {page: "worksheets/*", asset: /css/worksheet-offers.css, reason: "layouts/worksheets not yet on partial asset.html"}
-- {page: "worksheets/*", asset: /js/worksheets/engine.js, reason: "layouts/worksheets not yet on partial asset.html"}
-- {page: "worksheets/*", asset: /js/worksheets/expanding-brackets.js, reason: "layouts/worksheets not yet on partial asset.html"}
 - {page: "worksheets/*", asset: /js/worksheets/signup.js, reason: "layouts/worksheets not yet on partial asset.html"}

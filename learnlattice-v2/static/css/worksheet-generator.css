@@ -24,6 +24,11 @@ html.dark .ws-hero{background:radial-gradient(circle at 8% 20%,rgba(140,189,235,
 .ws-chips li{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--mh-card);border:2px solid var(--alg-w);color:var(--alg)}
 .ws-chips li:nth-child(2){color:var(--num);border-color:var(--num-w)}.ws-chips li:nth-child(3){color:var(--geo);border-color:var(--geo-w)}
 .ws-chips .ws-chip-lv{background:linear-gradient(90deg,var(--bronze-w),var(--silver-w),var(--gold-w));color:var(--mh-ink);border-color:transparent}
+/* hero with an animated diagram (layouts/partials/worksheets/visual-<skill>.html adds .ws-vis; styles in ws-<skill>.css) */
+.ws-hero--vis{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,430px);column-gap:36px;align-items:center}
+.ws-hero--vis>*:not(.ws-vis):not(.mh-symbols){grid-column:1}
+.ws-hero--vis>.ws-vis{grid-column:2;grid-row:1/span 4}
+@media (max-width:900px){.ws-hero--vis{display:block}.ws-hero--vis>.ws-vis{margin-top:20px}}
 
 /* ── Generator: controls panel + paper stage ───── */
 .ws-gen{max-width:1200px;margin:22px auto 0;padding:0 24px;display:grid;grid-template-columns:minmax(300px,370px) 1fr;gap:24px;align-items:start}

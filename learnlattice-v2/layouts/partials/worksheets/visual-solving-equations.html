@@ -1,0 +1,87 @@
+{{- /* worksheets/visual-solving-equations.html: the balance scale at the top of the solving equations page.
+   2x + 3 = 9: take 3 off both sides (2x = 6), halve both sides (x = 3), and the scale stays level all the way.
+   Inline SVG + CSS (static/css/ws-solving-equations.css) + a few lines of JS, no libraries. Plays once when it
+   scrolls into view (about 4 s), then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows
+   the finished still frame (x = 3) and every step is still reachable with Back / Next. Same pattern as
+   explainer-visuals/area-model.html. */ -}}
+<figure class="wsv ws-vis" id="wsv-balance" data-step="3" aria-labelledby="wsv-t">
+  <figcaption class="wsv-head"><span class="wsv-kind">Balance model</span><b id="wsv-t">Do the same to both sides</b></figcaption>
+  <svg class="wsv-svg" viewBox="0 0 400 252" role="img" aria-labelledby="wsv-alt">
+    <title id="wsv-alt">A balance scale. The left pan holds two x blocks and three unit cubes, the right pan nine unit cubes, so 2x + 3 = 9. Three cubes come off each side: 2x = 6. Then half of each side comes off: x = 3. The scale stays level the whole time.</title>
+    <g class="wsv-eqs" aria-hidden="true">
+      <text class="wsv-eq" x="200" y="34" data-at="0" data-until="0">2<tspan class="wsv-x">x</tspan><tspan dx="7">+ 3 = 9</tspan></text>
+      <text class="wsv-eq" x="200" y="34" data-at="1" data-until="1">2<tspan class="wsv-x">x</tspan><tspan dx="7">= 6</tspan></text>
+      <text class="wsv-eq wsv-eq-end" x="200" y="34" data-at="2"><tspan class="wsv-x">x</tspan><tspan dx="7">= 3</tspan></text>
+    </g>
+    <rect class="wsv-stand" x="150" y="230" width="100" height="10" rx="5"/>
+    <rect class="wsv-stand" x="196" y="84" width="8" height="148" rx="4"/>
+    <g class="wsv-beam">
+      <rect class="wsv-bar" x="58" y="76" width="284" height="8" rx="4"/>
+      <circle class="wsv-pivot" cx="200" cy="80" r="9"/>
+      <g class="wsv-pan wsv-pan-l">
+        <path class="wsv-str" d="M75 82 L24 150 M75 82 L126 150"/>
+        <circle class="wsv-hook" cx="75" cy="81" r="4"/>
+        <g class="wsv-load">
+          <g class="wsv-xb wsv-xb1"><rect x="24" y="121" width="28" height="28" rx="6"/><text x="38" y="141">x</text></g>
+          <g class="wsv-xb wsv-off" data-until="1"><rect x="56" y="121" width="28" height="28" rx="6"/><text x="70" y="141">x</text></g>
+          <g class="wsv-c wsv-off" data-until="0"><rect x="88" y="133" width="16" height="16" rx="3"/><rect x="106" y="133" width="16" height="16" rx="3"/><rect x="97" y="116" width="16" height="16" rx="3"/></g>
+        </g>
+        <path class="wsv-dish" d="M16 150 H134 Q131 168 112 170 H38 Q19 168 16 150 Z"/>
+      </g>
+      <g class="wsv-pan wsv-pan-r">
+        <path class="wsv-str" d="M325 82 L274 150 M325 82 L376 150"/>
+        <circle class="wsv-hook" cx="325" cy="81" r="4"/>
+        <g class="wsv-load wsv-c">
+          <rect x="280" y="133" width="16" height="16" rx="3"/><rect x="297" y="133" width="16" height="16" rx="3"/><rect x="314" y="133" width="16" height="16" rx="3"/>
+          <g class="wsv-off" data-until="1"><rect x="331" y="133" width="16" height="16" rx="3"/><rect x="348" y="133" width="16" height="16" rx="3"/><rect x="288" y="116" width="16" height="16" rx="3"/></g>
+          <g class="wsv-off" data-until="0"><rect x="305" y="116" width="16" height="16" rx="3"/><rect x="322" y="116" width="16" height="16" rx="3"/><rect x="339" y="116" width="16" height="16" rx="3"/></g>
+        </g>
+        <path class="wsv-dish" d="M266 150 H384 Q381 168 362 170 H288 Q269 168 266 150 Z"/>
+      </g>
+    </g>
+    <g class="wsv-chips" aria-hidden="true">
+      <g class="wsv-chip wsv-sub" data-at="1" data-until="1"><rect x="45" y="50" width="60" height="26" rx="13"/><text x="75" y="68">− 3</text></g>
+      <g class="wsv-chip wsv-sub" data-at="1" data-until="1"><rect x="295" y="50" width="60" height="26" rx="13"/><text x="325" y="68">− 3</text></g>
+      <g class="wsv-chip wsv-div" data-at="2" data-until="2"><rect x="45" y="50" width="60" height="26" rx="13"/><text x="75" y="68">÷ 2</text></g>
+      <g class="wsv-chip wsv-div" data-at="2" data-until="2"><rect x="295" y="50" width="60" height="26" rx="13"/><text x="325" y="68">÷ 2</text></g>
+      <g class="wsv-chip wsv-ok" data-at="3"><rect x="150" y="186" width="100" height="26" rx="13"/><text x="200" y="204">level ✓</text></g>
+    </g>
+  </svg>
+  <p class="wsv-cap" aria-live="polite">
+    <span data-cap="0">Both sides weigh the same, so the scale is level.</span>
+    <span data-cap="1"><b class="wsv-k wsv-sub">− 3</b> Take 3 off <em>both</em> sides. Still level.</span>
+    <span data-cap="2"><b class="wsv-k wsv-div">÷ 2</b> Halve <em>both</em> sides. Still level.</span>
+    <span data-cap="3">One <i>x</i> balances 3 cubes, so <b><i>x</i> = 3</b>. Check: 2 × 3 + 3 = 9.</span>
+  </p>
+  <div class="wsv-btns" hidden>
+    <button type="button" class="wsv-btn" data-wsv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wsv-btn" data-wsv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wsv-btn wsv-btn--go" data-wsv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wsv-balance');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=3,timer=null,played=false,els=f.querySelectorAll('[data-at],[data-until]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++){var a=+(els[i].getAttribute('data-at')||0),u=els[i].getAttribute('data-until');
+      els[i].classList.toggle('on',a<=step&&(u===null||step<=+u));}
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.remove('wsv-wobble');show(0);void f.offsetWidth;f.classList.add('wsv-wobble');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},1100);})();}
+  f.classList.add('wsv-js');f.querySelector('.wsv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wsv-play]').addEventListener('click',play);
+  f.querySelector('[data-wsv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wsv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

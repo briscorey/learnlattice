@@ -1,7 +1,7 @@
 {{- /* "Do it online" (student) page for a worksheet skill. Students, many under 13, use it: no ad slots, no newsletter,
        no tracking, nothing stored, noindex (front matter). The sheet comes from the URL (?seed=&level=&n=&ver=), so a
        teacher can share one link and the class gets the same questions. tools/check_built.py guards all of this. */ -}}
-{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a">{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a">{{ partial "worksheets/skill-css.html" . }}{{ end }}
 {{ define "main" }}
 {{- $s := index (where site.Data.worksheets.skills "id" .Params.skill) 0 -}}
 <div class="mh ws ws-onlinepage b-algebra">
@@ -27,6 +27,6 @@
   <p class="ws-on-foot">Teacher? <a href="{{ .Params.teacher_url }}">Make a printable worksheet with an answer key</a>.</p>
 </section>
 </div>
-<script src="/js/worksheets/engine.js?v=20261206a" defer></script>
-<script src="/js/worksheets/{{ .Params.skill }}.js?v=20261206a" defer></script>
+<script src="{{ partialCached "asset.html" "/js/worksheets/engine.js" "/js/worksheets/engine.js" }}" defer></script>
+{{ $js := printf "/js/worksheets/%s.js" .Params.skill }}<script src="{{ partialCached "asset.html" $js $js }}" defer></script>
 {{ end }}

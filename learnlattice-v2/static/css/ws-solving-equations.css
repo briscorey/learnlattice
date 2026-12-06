@@ -1,0 +1,107 @@
+/* Solving equations generator (/worksheets/algebra/solving-equations/ and its online page). Loaded only there,
+   after worksheet-generator.css. Balance-scale hero (layouts/partials/worksheets/visual-solving-equations.html),
+   equation sheets, worked solutions as balance moves (static/js/worksheets/solving-equations.js), print. */
+
+/* ── maths bits ── */
+.wse-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.08;margin:0 .12em;font-style:normal}
+.wse-fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .18em .04em}
+.wse-fr>span:last-child{padding-top:.06em}
+.wse-fr i{font-style:italic}
+.wse-al{display:none}
+
+/* ── worksheet: equation, then room for working, then the answer line ── */
+.ws-qs li:has(.wse-q){position:relative;padding-bottom:2.1em}
+.ws-qs li:has(.wse-q) .ws-line{border-bottom:0;min-height:2.6em}
+.ws-qs .wse-al{display:flex;align-items:baseline;gap:.35em;position:absolute;right:0;bottom:.45em;font-size:.86em}
+.ws-qs .wse-al::after{content:"";width:6em;border-bottom:1.5px solid #9AA5A8}
+
+/* ── worked solutions: number badge, then the moves aligned on the equals sign ── */
+.ws-sols>li:has(.wse-row){display:grid;grid-template-columns:auto 1fr;column-gap:.6em;align-items:start}
+.ws-sols>li:has(.wse-row) .ws-sol-q{margin:0;font-size:1em}
+.ws-sols>li:has(.wse-row) .ws-sol-q .wse-q{display:none}
+.ws-sols ul:has(.wse-row){padding:0;display:grid;grid-template-columns:max-content auto 1fr;column-gap:.4em;row-gap:.16em;align-items:baseline}
+.ws-sols li.ws-st-eq,.wse-row:not(.wse-fin):not(.wse-ck),.wse-eq{display:contents}
+.ws-sols .wse-l{grid-column:1;justify-self:end;text-align:right}
+.ws-sols .wse-r{grid-column:3;justify-self:start}
+.wse-eq,.ws-sols .wse-l,.ws-sols .wse-r{font-size:1.12em}
+.wse-row.wse-first .wse-l,.wse-row.wse-first .wse-r{font-weight:600}
+.wse-chip{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:.45em;margin:.28em 0 .06em;padding:.1em .7em .1em .14em;border-radius:999px;
+  font:600 .8em/1.25 'Atkinson Hyperlegible',sans-serif;background:var(--cw);color:var(--c);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wse-chip b{font:700 1.1em/1.2 'Fraunces',Georgia,serif;background:var(--c);color:#fff;border-radius:999px;padding:.08em .55em;white-space:nowrap}
+.wse-chip small{font-size:1em}
+.wse-sub{--c:#C2185B;--cw:#FCE4EE}.wse-add{--c:#2E7A4C;--cw:#DFF3E6}.wse-mul{--c:#7B3FBF;--cw:#EFE6FB}.wse-div{--c:#1F6FB2;--cw:#E3EEF8}
+.wse-fin{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2em .5em;margin-top:.3em}
+.wse-ck{grid-column:1/-1;display:block;margin-top:.35em;line-height:1.5}
+.wse-fin small{font-size:.8em;color:#5C6366}
+.wse-fin .wse-ans{font-weight:700;color:#2E7A4C;font-size:1.12em}
+.ws-sols li.ws-st-eq:nth-last-child(2) .wse-r,.ws-sols li.ws-st-eq:nth-last-child(2) .wse-l{font-weight:700;color:#2E7A4C}
+.wse-ck{padding:.25em .6em;border-radius:.6em;background:#fff;border:1px dashed #9CC9AE;font-size:.9em;color:#2B3437;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wse-ck b{font-family:'Atkinson Hyperlegible',sans-serif;color:#2E7A4C}
+.wse-ck .ws-m{white-space:normal}
+.wse-tick{color:#2E7A4C;font-weight:700}
+
+/* ── online feedback ── */
+.ws-oq .wse-q{white-space:nowrap}
+.wse-sub-ck{display:block;margin-top:.3em}
+.wse-sub-ck .ws-m{font-size:1.05em}
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+
+/* ── hero visual (the hero grid itself is .ws-hero--vis in worksheet-generator.css) ── */
+.wsv{--beam:#3F4B5C;--stand:#7A8796;--dish:#CBD5E1;--xb:#7B3FBF;--xbt:#fff;--cube:#E07B16;--cube-s:#B4570C;--card:rgba(255,255,255,.82);--ink:#1F2A2E;--sub:#C2185B;--div:#1F6FB2;--ok:#2E7A4C;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(123,63,191,.16);box-shadow:0 10px 30px rgba(60,40,120,.1)}
+html.dark .wsv{--beam:#C9D3E0;--stand:#8B98A8;--dish:#475569;--xb:#C4A3F0;--xbt:#1C1630;--cube:#EDB06A;--cube-s:#C98A3E;--card:rgba(20,28,38,.82);--ink:#E8EEF4;--sub:#F39AC4;--div:#8CBDEB;--ok:#8FD1A8;border-color:#334155;box-shadow:none}
+.wsv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wsv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--xb);background:color-mix(in srgb,var(--xb) 14%,transparent);padding:5px 9px;border-radius:999px}
+.wsv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wsv-svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}
+.wsv-eq{font:600 30px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wsv-x{font-style:italic;fill:var(--xb)}
+.wsv-eq-end{fill:var(--ok)}
+.wsv-eq-end .wsv-x{fill:var(--ok)}
+.wsv-stand{fill:var(--stand)}
+.wsv-bar{fill:var(--beam)}
+.wsv-pivot{fill:var(--beam);stroke:var(--card);stroke-width:3}
+.wsv-hook{fill:var(--beam)}
+.wsv-str{stroke:var(--stand);stroke-width:2;fill:none}
+.wsv-dish{fill:var(--dish)}
+.wsv-xb rect{fill:var(--xb)}
+.wsv-xb text{font:italic 600 19px 'Fraunces',Georgia,serif;fill:var(--xbt);text-anchor:middle}
+.wsv-c rect{fill:var(--cube);stroke:var(--cube-s);stroke-width:1.5}
+.wsv-chip text{font:700 15px 'Atkinson Hyperlegible',sans-serif;fill:#fff;text-anchor:middle}
+.wsv-sub rect{fill:var(--sub)}.wsv-div rect{fill:var(--div)}.wsv-ok rect{fill:var(--ok)}
+html.dark .wsv-chip text{fill:#141c26}
+.wsv-beam,.wsv-pan{transform-box:view-box}
+.wsv-beam{transform-origin:200px 80px}
+.wsv-pan-l{transform-origin:75px 82px}.wsv-pan-r{transform-origin:325px 82px}
+.wsv-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wsv-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif}
+.wsv-k.wsv-sub{background:var(--sub)}.wsv-k.wsv-div{background:var(--div)}
+html.dark .wsv-k{color:#141c26}
+.wsv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wsv-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wsv-btn:hover{border-color:var(--xb)}
+.wsv-btn:focus-visible{outline:3px solid var(--xb);outline-offset:2px}
+.wsv-btn--go{margin-left:auto;background:var(--xb);border-color:var(--xb);color:var(--xbt)}
+/* steps: without JS the finished frame; with JS only the elements switched on for this step */
+.wsv:not(.wsv-js) [data-until]{opacity:0}
+.wsv:not(.wsv-js) [data-cap]:not([data-cap="3"]){display:none}
+.wsv-js [data-at],.wsv-js [data-until]{opacity:0;transition:opacity .45s ease,transform .55s cubic-bezier(.3,1.4,.5,1)}
+.wsv-js .on{opacity:1}
+.wsv-off,.wsv-chip{transform-box:fill-box;transform-origin:center}
+.wsv-js .wsv-off:not(.on){transform:translateY(-34px)}
+.wsv-js .wsv-chip:not(.on){transform:scale(.6)}
+.wsv-js [data-cap]{display:none}
+.wsv-js [data-cap].on{display:inline}
+.wsv[data-step="3"] .wsv-xb1 rect{stroke:var(--ok);stroke-width:4;paint-order:stroke}
+.wsv[data-step="3"] .wsv-pan-r .wsv-load rect{stroke:var(--ok);stroke-width:2.5}
+.wsv-wobble .wsv-beam{animation:wsv-settle 1.1s ease-out}
+.wsv-wobble .wsv-pan{animation:wsv-hang 1.1s ease-out}
+@keyframes wsv-settle{0%{transform:rotate(-7deg)}35%{transform:rotate(4deg)}65%{transform:rotate(-1.5deg)}100%{transform:rotate(0)}}
+@keyframes wsv-hang{0%{transform:rotate(7deg)}35%{transform:rotate(-4deg)}65%{transform:rotate(1.5deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.wsv-js [data-at],.wsv-js [data-until]{transition:none}.wsv-wobble .wsv-beam,.wsv-wobble .wsv-pan{animation:none}}
+/* ── print ── */
+@media print{
+  #ws-print-root .ws-qs li:has(.wse-q){padding-bottom:16pt}
+  #ws-print-root .wse-chip b{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #ws-print-root .ws-sols>li:has(.wse-row){padding:5pt 7pt}
+}

@@ -1,0 +1,47 @@
+{{- /* worksheets/visual-factorising.html: animated area model for the factorising generator (single.html puts it in the hero).
+       6x + 15 is a rectangle in two parts with the same height, 3. Split into rows, each row is 2x + 5; the 3 slides out to
+       the side and the bracket forms: 6x + 15 = 3(2x + 5). About 4 s, plays once when in view, Replay button.
+       Inline SVG + CSS (static/css/ws-factorising.css), no libraries. Without JS or with reduced motion: the last frame. */ -}}
+<figure class="ws-vis wsv-fact" id="wsv-fact" aria-labelledby="wsv-fact-cap">
+  <svg viewBox="0 0 440 268" role="img" aria-labelledby="wsv-fact-t" focusable="false">
+    <title id="wsv-fact-t">Area model: a rectangle of height 3 split into a 2x part and a 5 part, so 6x + 15 = 3(2x + 5)</title>
+    <g class="v-top" aria-hidden="true">
+      <path class="v-dim" d="M124 30h168M300 30h102"/>
+      <text class="v-lbl" x="208" y="22"><tspan>2</tspan><tspan class="v-it">x</tspan></text>
+      <text class="v-lbl" x="351" y="22">5</text>
+    </g>
+    <g class="v-rects">
+      <rect class="v-rect v-ra" x="120" y="44" width="176" height="126" rx="6"/>
+      <rect class="v-rect v-rb" x="300" y="44" width="106" height="126" rx="6"/>
+    </g>
+    <g class="v-divs" aria-hidden="true">
+      <path class="v-div" d="M120 86h176M120 128h176"/>
+      <path class="v-div v-div2" d="M300 86h106M300 128h106"/>
+    </g>
+    <g class="v-rows" aria-hidden="true">
+      <g class="v-row v-row1"><text x="208" y="72"><tspan>2</tspan><tspan class="v-it">x</tspan></text><text x="353" y="72">5</text></g>
+      <g class="v-row v-row2"><text x="208" y="114"><tspan>2</tspan><tspan class="v-it">x</tspan></text><text x="353" y="114">5</text></g>
+      <g class="v-row v-row3"><text x="208" y="156"><tspan>2</tspan><tspan class="v-it">x</tspan></text><text x="353" y="156">5</text></g>
+    </g>
+    <g class="v-area" aria-hidden="true">
+      <text x="208" y="118"><tspan>6</tspan><tspan class="v-it">x</tspan></text>
+      <text x="353" y="118">15</text>
+    </g>
+    <g class="v-k" aria-hidden="true">
+      <path class="v-kline" d="M70 46v122M64 46h12M64 168h12"/>
+      <circle class="v-kdot" cx="44" cy="107" r="19"/>
+      <text class="v-ktxt" x="44" y="116">3</text>
+    </g>
+    <g class="v-eq" aria-hidden="true">
+      <text x="248" y="238"><tspan class="v-eq1">6<tspan class="v-it">x</tspan>&#160;+&#160;15</tspan><tspan class="v-eq2">&#160;=&#160;<tspan class="v-hcf">3</tspan><tspan class="v-brk">(</tspan>2<tspan class="v-it">x</tspan>&#160;+&#160;5<tspan class="v-brk">)</tspan></tspan></text>
+    </g>
+  </svg>
+  <figcaption id="wsv-fact-cap">
+    <span class="wsv-steps">Both parts are <b class="ws-hcf">3</b> tall, so 3 is a common factor. Each row is <span class="wsv-n">2<i>x</i> + 5</span>, so <span class="wsv-n">6<i>x</i> + 15 = <b class="ws-hcf">3</b>(2<i>x</i> + 5)</span>.</span>
+    <button type="button" class="wsv-replay" data-replay aria-label="Replay the animation"><span aria-hidden="true">↻</span> Replay</button>
+  </figcaption>
+</figure>
+<script>(function(){var v=document.getElementById('wsv-fact');if(!v||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+v.classList.add('is-armed');function play(){v.classList.remove('is-play');void v.getBoundingClientRect();v.classList.add('is-play');}
+v.querySelector('[data-replay]').addEventListener('click',play);
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();play();}},{threshold:.35});io.observe(v);}else play();})();</script>

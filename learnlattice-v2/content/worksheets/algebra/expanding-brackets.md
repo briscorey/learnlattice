@@ -21,6 +21,12 @@ curriculum:
   - label: "Levels"
     value: "Bronze a(x + b), silver negatives and subtraction, gold a letter outside and expand and simplify"
 related:
+  - title: "Understand expanding brackets"
+    url: "/resources/understand-expanding-brackets/"
+    note: "Explainer: the area model and four worked examples, step by step"
+  - title: "Factorising generator"
+    url: "/worksheets/algebra/factorising/"
+    note: "The reverse skill: take out the highest common factor"
   - title: "Four Consecutive Numbers"
     url: "/resources/btc-four-consecutive-numbers/"
     note: "Criterion B: expand and factorise to prove a pattern"
@@ -30,9 +36,6 @@ related:
   - title: "Substituting into a formula"
     url: "/worked-examples/substitution.html"
     note: "Worked example: check an expansion with a number"
-  - title: "All algebra tasks"
-    url: "/subjects/algebra/"
-    note: "Patterns, equations, functions"
 # A matching paid pack: the box shows only when paid_pack_url is set. While the pack is not on sale it links the
 # /shop/ waitlist and the button says "Join the waitlist" (paid_pack_cta); tools/check_built.py fails on "Buy" here.
 paid_pack_url: "/shop/#pack-g7-algebra-expanding-factorising"

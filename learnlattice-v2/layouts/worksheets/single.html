@@ -1,18 +1,21 @@
 {{- /* A worksheet generator skill page (/worksheets/<branch>/<skill>/), in the order of the plan's "Anatomy of a
        worksheet page": title, promise, generator, ad slot 1, worked examples, curriculum tags, ad slot 2, related
        skills and the paid pack box, newsletter. Data: front matter + data/worksheets.yaml. */ -}}
-{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-offers.css?v=20261206a">{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-offers.css?v=20261206a">{{ partial "worksheets/skill-css.html" . }}{{ end }}
 {{ define "main" }}
 {{- $s := index (where site.Data.worksheets.skills "id" .Params.skill) 0 -}}
+{{- /* optional animated diagram for the skill: layouts/partials/worksheets/visual-<skill>.html */ -}}
+{{- $vis := printf "worksheets/visual-%s.html" .Params.skill -}}{{- $hasVis := templates.Exists (printf "partials/%s" $vis) -}}
 <div class="mh ws b-algebra">
 <div class="ws-wrap">
   <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="/subjects/mathematics/">Mathematics</a><span class="bc-sep" aria-hidden="true">›</span><a href="/worksheets/">Worksheet generators</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">{{ $s.title }}</span></div>
-  <header class="ws-hero">
+  <header class="ws-hero{{ if $hasVis }} ws-hero--vis{{ end }}">
     <div class="mh-symbols" aria-hidden="true"><i>𝑥</i><i>( )</i><i>×</i><i>−</i><i>²</i><i>=</i></div>
     <p class="mh-kicker">Free generator · {{ $s.grades }} · no login</p>
     <h1>{{ .Title }}</h1>
     <p class="ws-promise">{{ .Params.promise }}</p>
     <ul class="ws-chips" aria-label="Curriculum">{{ range $s.tags }}<li>{{ . }}</li>{{ end }}<li class="ws-chip-lv">Bronze · Silver · Gold</li></ul>
+    {{- if $hasVis }}{{ partial $vis . }}{{ end }}
   </header>
 </div>
 
@@ -59,7 +62,7 @@
 
 {{ partial "newsletter.html" . }}
 </div>
-<script src="/js/worksheets/engine.js?v=20261206a" defer></script>
-<script src="/js/worksheets/{{ .Params.skill }}.js?v=20261206a" defer></script>
+<script src="{{ partialCached "asset.html" "/js/worksheets/engine.js" "/js/worksheets/engine.js" }}" defer></script>
+{{ $js := printf "/js/worksheets/%s.js" .Params.skill }}<script src="{{ partialCached "asset.html" $js $js }}" defer></script>
 <script src="/js/worksheets/signup.js?v=20261206a" defer></script>
 {{ end }}
