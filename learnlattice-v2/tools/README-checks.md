@@ -215,7 +215,7 @@ outside or two parts to simplify, no letter term cancels), no question repeats w
 rebuild identically, versions differ, the parser accepts equivalent forms (`15 + 6x`, `6*x+15`, unicode minus,
 `x^2`, `x²`) and rejects wrong ones, including the classic mistakes (3(x + 2) = 3x + 2 gets "multiply every term";
 the brackets still there; right value but not simplified), 4,000 fuzzed inputs never crash it, the engine plus
-skill stay under 30 KB, and the code never touches storage or the network.
+skill stay under budget (engine.js ≤ 32 KB, each skill file ≤ 14 KB, unminified; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
 
 **Adding a skill:** add it to `data/worksheets.yaml` (`status: soon` shows "coming soon" with no link; `live`
 needs `url`), write `static/js/worksheets/<id>.js` (register levels with `templates: [{w, make(rng)}]` and a

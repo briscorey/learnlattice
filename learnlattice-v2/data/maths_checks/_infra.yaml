@@ -1,6 +1,6 @@
-# Agent A (infrastructure) checks. Pins the Phase 0 decision that these empty shells (24 after
-# the Phase 1 merges, December 2026) stay hidden (noindex, out of every list) until Phase 2
-# rebuilds or redirects them. When a page is rebuilt into a real page, delete its entry here in
+# Agent A (infrastructure) checks. Pins the Phase 0 decision that these empty shells (22 after the
+# Phase 1 merges and the two algebra explainers rebuilt in December 2026) stay hidden (noindex, out of
+# every list) until Phase 2 rebuilds or redirects them. When a page is rebuilt into a real page, delete its entry here in
 # the same change. See tools/README-checks.md.
 - page: resources/currency-exchange-for-a-trip
   what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
@@ -42,12 +42,6 @@
   what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
   contains: ["shell: true", "noindex: true", "list: never"]
 - page: resources/understand-compound-interest
-  what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
-  contains: ["shell: true", "noindex: true", "list: never"]
-- page: resources/understand-expanding-brackets
-  what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
-  contains: ["shell: true", "noindex: true", "list: never"]
-- page: resources/understand-factorising-expressions
   what: Phase 0 shell stays hidden until rebuilt (shell + noindex + build.list never)
   contains: ["shell: true", "noindex: true", "list: never"]
 - page: resources/understand-fractions-decimals-and-percentages

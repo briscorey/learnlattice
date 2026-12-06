@@ -165,14 +165,14 @@ function parse(input) {
     do {
       sign = peek() === '-' ? -1 : 1;
       if (/[+-]/.test(peek())) { i++; if (/[+-]/.test(peek())) fail('Two signs in a row: check your + and −.'); }
-      t = term(); terms.push({ p: P.scale(t.p, sign), info: t });
+      t = term(); terms.push({ p: P.scale(t.p, sign), info: t, sign });
     } while (/[+-]/.test(peek()));
     return { p: terms.reduce((a, t) => P.add(a, t.p), {}), terms };
   }
   function term() {
-    var p = { '': 1 }, nums = 0, plain = true, f, c;
+    var p = { '': 1 }, nums = 0, plain = true, f, c, fs = [];
     while (true) {
-      f = factor(); p = P.mul(p, f.p);
+      f = factor(); p = P.mul(p, f.p); fs.push(f);
       if (f.num) nums++;
       if (f.br) plain = false;
       c = peek();
@@ -181,7 +181,7 @@ function parse(input) {
       if (c && /[0-9]/.test(c)) fail('Write the number first: 2x, not x2.');
       break;
     }
-    return { p, nums, plain };
+    return { p, nums, plain, fs };
   }
   function factor() {
     var c = peek(), b;
@@ -191,7 +191,7 @@ function parse(input) {
     else if (c === '(') {
       i++; brackets = true;
       if (peek() === ')') fail('There is nothing inside the brackets.');
-      b = { p: expr().p, br: true };
+      var e = expr(); b = { p: e.p, br: true, messy: messy(e.terms) };
       if (peek() !== ')') fail('A bracket is not closed.');
       i++;
     } else if (c === ')') fail('There is a closing bracket without an opening one.');
@@ -200,7 +200,7 @@ function parse(input) {
       i++; var k = i; while (/[0-9]/.test(s[i] || '')) i++;
       if (k === i) fail('Write a whole number after ^ (for example x^2).');
       var e = +s.slice(k, i); if (e > 6) fail('That power is too big for this worksheet.');
-      b.p = P.pow(b.p, e); b.num = b.num && e === 1;
+      b.p = P.pow(b.p, e); b.num = b.num && e === 1; b.pow = e !== 1;
     }
     return b;
   }
@@ -208,13 +208,77 @@ function parse(input) {
     var r = expr();
     if (i < s.length) fail(s[i] === ')' ? 'There is a closing bracket without an opening one.' : 'I can’t read the end of your answer.');
     for (var k in r.p) if (Math.abs(r.p[k]) > 1e7) fail('Those numbers are too big.');
-    // simplified = one term per kind (like terms collected), no zero terms, no 2×3x style products
-    var seen = {}, unsimplified = r.terms.some(t => {
-      var k = Object.keys(t.p);
-      return k.length !== 1 || !t.info.plain || t.info.nums > 1 || seen[k[0]] || !(seen[k[0]] = 1);
-    });
-    return { ok: true, poly: r.p, brackets, unsimplified, terms: r.terms.length };
+    // factorised form: one term that is (number and letters) × one bracket of two or more terms
+    var t0 = r.terms[0], fs = t0.info.fs, brs = fs.filter(f => f.br && Object.keys(f.p).length > 1), factored = null;
+    if (r.terms.length === 1 && brs.length === 1 && !brs[0].pow) {
+      var out = P.scale(fs.filter(f => f !== brs[0]).reduce((a, f) => P.mul(a, f.p), { '': 1 }), t0.sign), ok = Object.keys(out);
+      if (ok.length === 1) factored = { out: mono(out[ok[0]], varsOf(ok[0])), inner: brs[0].p, innerMessy: brs[0].messy, outMessy: t0.info.nums > 1 };
+    }
+    return { ok: true, poly: r.p, brackets, unsimplified: messy(r.terms), terms: r.terms.length, factored };
   } catch (e) { return { ok: false, error: e.message }; }
+}
+
+// simplified = one term per kind (like terms collected), no zero terms, no 2×3x style products
+function messy(terms) {
+  var seen = {};
+  return terms.some(t => {
+    var k = Object.keys(t.p);
+    return k.length !== 1 || !t.info.plain || t.info.nums > 1 || seen[k[0]] || !(seen[k[0]] = 1);
+  });
+}
+
+// Factorising: highest common factor of the terms (positive number, lowest power of each letter in every term)
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+function hcf(p) {
+  var c = 0, v = null, k, x;
+  for (k in p) {
+    c = gcd(c, p[k]); var w = varsOf(k);
+    if (!v) v = w; else for (x in v) v[x] = Math.min(v[x], w[x] || 0);
+  }
+  var o = {}; for (x in v) if (v[x]) o[x] = v[x];
+  return mono(c, o);
+}
+function divide(p, m) { // polynomial ÷ monomial, or null if it does not go exactly
+  var out = {};
+  for (var k in p) {
+    var w = varsOf(k);
+    if (!m.c || p[k] % m.c) return null;
+    for (var x in m.v) { if ((w[x] || 0) < m.v[x]) return null; w[x] -= m.v[x]; }
+    out[keyOf(w)] = p[k] / m.c;
+  }
+  return out;
+}
+/* Marking for "factorise" skills. q.target = the expanded expression (the question), q.order = its term order.
+ Any fully factorised form of the right value is accepted, in any order (3x(2x + 3), 3x(3 + 2x), (2x + 3)×3x), and
+ for a negative first term both −2(2x + 5) and 2(−2x − 5) count (the key shows the first). */
+function checkFactor(q, input) {
+  var r = parse(input);
+  if (!r.ok) return { correct: false, kind: 'parse', feedback: r.error };
+  var T = q.target, f = r.factored, h = hcf(T), Q = polyHtml(T, q.order);
+  if (f && keyOf(f.out.v) === '' && f.out.c === 1) f = null; // (6x + 15) alone is not factorised
+  if (P.eq(r.poly, T)) {
+    if (!f) return { correct: false, kind: 'form', feedback: r.brackets ?
+      'That equals the question, but it is not factorised yet: write it as one factor × one bracket, like ' + html(h) + '( … ).' :
+      'That is the question multiplied out, so it is not factorised yet. Find the highest common factor of the terms and write it outside a bracket.' };
+    var g = hcf(f.inner);
+    if (g.c > 1 || keyOf(g.v)) return { correct: false, kind: 'partial', feedback: 'Partly factorised: there is still a common factor of ' + html(g) + ' inside the bracket. Take it outside too.' };
+    if (f.innerMessy || f.outMessy) return { correct: false, kind: 'simplify', feedback: 'Fully factorised, now tidy it: ' + (f.outMessy ? 'multiply the numbers outside the bracket together.' : 'collect the like terms inside the bracket.') };
+    return { correct: true, feedback: 'Correct!' };
+  }
+  if (!f) return { correct: false, kind: 'wrong', feedback: 'Not quite: that is not equal to ' + Q + '. Find the highest common factor of the terms, then divide every term by it.' };
+  var msg = 'The bracket expands to ' + polyHtml(r.poly, Object.keys(r.poly).every(k => q.order.includes(k)) && q.order) + ', not ' + Q + '.', o = f.out, want = divide(T, o);
+  var keys = polyTerms(T, q.order).map(m => keyOf(m.v)), one = k => mono(T[k], varsOf(k));
+  if (!want) {
+    var k = keys.filter(k => !divide({ [k]: T[k] }, o))[0];
+    return { correct: false, kind: 'wrong', feedback: msg + ' ' + html(o) + ' is not a factor of ' + html(one(k)) + '. Use the highest common factor, ' + html(h) + '.' };
+  }
+  var got = f.inner, ik = Object.keys(want), signs = ik.length === Object.keys(got).length && ik.every(k => Math.abs(got[k] || 0) === Math.abs(want[k]));
+  for (var i = 0; i < keys.length; i++) {
+    var d = divide({ [keys[i]]: T[keys[i]] }, o), dk = Object.keys(d)[0];
+    if ((got[dk] || 0) !== d[dk]) return { correct: false, kind: signs ? 'sign' : 'wrong', feedback: (signs ? 'Check the sign inside the bracket. ' : msg + ' Divide every term by ' + html(o) + ': ') +
+      html(one(keys[i])) + ' ÷ ' + (o.c < 0 ? '(' + html(o) + ')' : html(o)) + ' = ' + html(mono(d[dk], varsOf(dk))) + '.' };
+  }
+  return { correct: false, kind: 'wrong', feedback: msg };
 }
 
 // Shared marking for "write it as a polynomial" skills. Skills add q.diagnose(studentPoly) for hints.
@@ -263,6 +327,7 @@ function sheets(skill, o) {
 // Worked steps (data) -> HTML
 function wrapNeg(m) { var h = html(m); return m.c < 0 ? '(' + h + ')' : h; }
 function stepHtml(st) {
+  if (st.html) return st.html; // a skill's own step, already rendered
   if (st.k === 'mul') {
     var neg = st.f.c < 0 && st.t.c < 0, signed = (st.f.c < 0 || st.t.c < 0) && st.p.c > 0;
     return html(st.f) + ' × ' + wrapNeg(st.t) + ' = ' + (signed ? '+' : '') + html(st.p) +
@@ -321,19 +386,19 @@ function mount(el) {
   const foot = s => `<div class="ws-sh-foot"><span>Sheet code <b>${s.code}</b></span><span>learnlattice.org/worksheets</span></div>`;
   const instr = s => `<p class="ws-instr">${esc(skill.instruction[s.level])}`;
   const sheetHtml = s => `<article class="ws-sheet">${head(s)}${instr(s)}</p><ol class="ws-qs">` +
-    s.questions.map(q => `<li>${qn(q.num)}<span class="ws-qp">${q.html} =</span><span class="ws-line"></span></li>`).join('') + `</ol>${foot(s)}</article>`;
+    s.questions.map(q => `<li>${qn(q.num)}<span class="ws-qp">${q.html}${skill.equation ? '' : ' ='}</span><span class="ws-line"></span></li>`).join('') + `</ol>${foot(s)}</article>`;
   const keyHtml = list => '<article class="ws-sheet ws-keysheet">' + list.map(s => head(s, 'Answer key') + '<ol class="ws-key">' +
     s.questions.map(q => `<li>${qn(q.num)}<span>${q.answerHtml}</span></li>`).join('') + `</ol><p class="ws-sh-foot"><span>Sheet code <b>${s.code}</b></span></p>`).join('') + '</article>';
   const solHtml = s => `<article class="ws-sheet ws-solsheet">${head(s, 'Worked solutions')}<ol class="ws-sols">` + s.questions.map(q =>
-    `<li><div class="ws-sol-q">${qn(q.num)}${q.html}</div><ul>${q.steps.map(x => `<li class="ws-st-${x.k}">${stepHtml(x)}</li>`).join('')}</ul><div class="ws-sol-a">= ${q.answerHtml}</div></li>`
+    `<li><div class="ws-sol-q">${qn(q.num)}${q.html}</div><ul>${q.steps.map(x => `<li class="ws-st-${x.k}">${stepHtml(x)}</li>`).join('')}</ul>${skill.equation ? '' : `<div class="ws-sol-a">= ${q.answerHtml}</div>`}</li>`
   ).join('') + `</ol>${foot(s)}</article>`;
 
   /* online mode: type answers, instant marking, a hint showing the first wrong step, a score at the end */
   function onlineHtml(s) {
     marks = s.questions.map(() => ({ tries: 0, done: false }));
     return `<div class="ws-online-head"><b>${esc(skill.title)}</b> <span class="ws-lv ws-lv-${s.level}">${skill.levels[s.level].label}</span> <span class="ws-code">Code ${s.code}</span></div>` +
-      `${instr(s)} Type each answer, then press Enter or Check. Type <kbd>x^2</kbd> for x².</p><ol class="ws-oq">` + s.questions.map((q, i) =>
-      `<li data-q="${i}"><div class="ws-oq-row">${qn(q.num)}<label for="ws-a${i}" class="ws-qp">${q.html} =</label></div><div class="ws-oq-in">` +
+      `${instr(s)} Type each answer, then press Enter or Check. ${skill.tip || 'Type <kbd>x^2</kbd> for x².'}</p><ol class="ws-oq">` + s.questions.map((q, i) =>
+      `<li data-q="${i}"><div class="ws-oq-row">${qn(q.num)}<label for="ws-a${i}" class="ws-qp">${q.html}${skill.equation ? '' : ' ='}</label></div><div class="ws-oq-in">` +
       `<input id="ws-a${i}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="ws-f${i}"><button type="button" class="ws-check" data-check="${i}">Check</button></div>` +
       `<div class="ws-echo" aria-hidden="true"></div><div class="ws-fb" id="ws-f${i}" role="status" aria-live="polite"></div></li>`).join('') +
       `</ol><div class="ws-score"><span data-progress>0 of ${s.n} done</span><button type="button" class="ws-btn ws-btn-go" data-finish>Finish and see my score</button></div><div class="ws-result" data-result hidden></div>`;
@@ -424,7 +489,7 @@ function mount(el) {
 var LLWS = {
   MINUS, LEVELS, hash, rng, newCode, cleanSeed, parseCode,
   P, keyOf, varsOf, mono, toPoly, polyNode, polyHtml, polyText,
-  html, text, parse, checkPoly, register, skills,
+  html, text, parse, checkPoly, gcd, hcf, divide, checkFactor, register, skills,
   sheet, sheets, stepHtml, mount
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = LLWS;

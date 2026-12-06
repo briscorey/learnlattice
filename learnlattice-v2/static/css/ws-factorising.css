@@ -1,0 +1,70 @@
+/* Factorising generator only (loaded by layouts/partials/worksheets/skill-css.html): the common factor colour used in
+   answers, keys, worked solutions and hints, and the animated area model (layouts/partials/worksheets/visual-factorising.html). */
+.ws,#ws-print-root{--hcf:#C2255C;--hcf-w:#FDE2EC;--fa:#7B3FBF;--fa-w:#EFE6FB;--fb:#13806E;--fb-w:#DDF3EE}
+html.dark .ws{--hcf:#FF8FB6;--hcf-w:rgba(255,143,182,.16);--fa:#C4A3F0;--fa-w:rgba(196,163,240,.16);--fb:#5ED6BE;--fb-w:rgba(94,214,190,.14)}
+.ws-hcf{color:var(--hcf);font-weight:700}
+.ws-m .ws-hcf{font-weight:700}
+.ws-st-hcf u{text-decoration:underline 2px;text-decoration-color:var(--hcf);text-underline-offset:3px}
+.ws-sols .ws-st-hcf,.ws-sols .ws-st-div{font-family:'Atkinson Hyperlegible',sans-serif}
+.ws-sols .ws-st-div .ws-m{font-size:1.06em}
+.ws-sols .ws-st-head:first-child{margin-top:0}
+.ws-key .ws-hcf,.ws-sol-a .ws-hcf,.ws-fb .ws-hcf{color:var(--hcf)}
+@media print{#ws-print-root .ws-hcf,#ws-print-root .ws-st-hcf u{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* ── animated area model ── */
+.wsv-fact{margin:0;padding:14px 16px 12px;border-radius:22px;background:color-mix(in srgb,var(--mh-card) 82%,transparent);
+  border:1px solid var(--mh-line);box-shadow:0 12px 30px rgba(31,42,46,.08)}
+html.dark .wsv-fact{box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.wsv-fact svg{display:block;width:100%;height:auto;overflow:visible}
+.wsv-fact text{font-family:'Fraunces',Georgia,serif;font-size:21px;fill:var(--mh-ink);text-anchor:middle}
+.wsv-fact .v-eq text{font-size:28px}
+.wsv-fact .v-it{font-style:italic}
+.wsv-fact .v-hcf,.wsv-fact .v-brk{fill:var(--hcf);font-weight:700}
+.wsv-fact .v-ra{fill:var(--fa-w);stroke:var(--fa);stroke-width:2.5}
+.wsv-fact .v-rb{fill:var(--fb-w);stroke:var(--fb);stroke-width:2.5}
+.wsv-fact .v-div{stroke:var(--fa);stroke-width:1.5;stroke-dasharray:5 5;fill:none}
+.wsv-fact .v-div2{stroke:var(--fb)}
+.wsv-fact .v-row text{font-size:17px;opacity:.9}
+.wsv-fact .v-row text:nth-child(1){fill:var(--fa)}.wsv-fact .v-row text:nth-child(2){fill:var(--fb)}
+.wsv-fact .v-area{opacity:0}
+.wsv-fact .v-area text{font-size:30px;font-weight:600}
+.wsv-fact .v-top .v-lbl{font-size:19px;font-weight:600}
+.wsv-fact .v-top text:nth-of-type(1){fill:var(--fa)}.wsv-fact .v-top text:nth-of-type(2){fill:var(--fb)}
+.wsv-fact .v-dim{stroke:var(--mh-muted);stroke-width:1.2;opacity:.6;fill:none}
+.wsv-fact .v-kline{stroke:var(--hcf);stroke-width:3;fill:none;stroke-linecap:round}
+.wsv-fact .v-kdot{fill:var(--hcf-w);stroke:var(--hcf);stroke-width:2.5}
+.wsv-fact .v-ktxt{fill:var(--hcf);font-size:26px;font-weight:700}
+.wsv-fact figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;font-size:14px;line-height:1.4;color:var(--mh-muted)}
+.wsv-fact figcaption b{color:var(--mh-ink)}.wsv-fact figcaption .ws-hcf{color:var(--hcf)}
+.wsv-replay{flex:none;font:700 13px/1 inherit;font-family:inherit;padding:8px 12px;min-height:36px;border-radius:999px;cursor:pointer;
+  color:var(--hcf);background:var(--hcf-w);border:2px solid transparent}
+.wsv-replay:hover{border-color:var(--hcf)}
+.wsv-replay:focus-visible{outline:3px solid var(--hcf);outline-offset:2px}
+.wsv-fact:not(.is-armed) .wsv-replay{display:none}
+
+/* timeline (about 4 s): parts grow, rows appear, the 3 slides out to the side, the bracket forms */
+.wsv-fact .v-rect,.wsv-fact .v-div{transform-box:fill-box;transform-origin:0 50%}
+.wsv-fact.is-armed:not(.is-play) :is(.v-rect,.v-div,.v-row,.v-k,.v-top){opacity:0}
+.wsv-fact.is-armed:not(.is-play) :is(.v-eq1,.v-eq2){fill-opacity:0}
+.wsv-fact.is-play .v-ra{animation:wsvGrow .7s cubic-bezier(.2,.8,.2,1) both}
+.wsv-fact.is-play .v-rb{animation:wsvGrow .7s .15s cubic-bezier(.2,.8,.2,1) both}
+.wsv-fact.is-play .v-eq1{animation:wsvInk .4s .2s both}
+.wsv-fact.is-play .v-area{animation:wsvArea 1.9s .3s both}
+.wsv-fact.is-play .v-div{animation:wsvGrow .5s 1.25s ease-out both}
+.wsv-fact.is-play .v-div2{animation-delay:1.35s}
+.wsv-fact.is-play .v-row1{animation:wsvFade .4s 1.6s both}
+.wsv-fact.is-play .v-row2{animation:wsvFade .4s 1.75s both}
+.wsv-fact.is-play .v-row3{animation:wsvFade .4s 1.9s both}
+.wsv-fact.is-play .v-k{animation:wsvK 1.3s 2.1s cubic-bezier(.3,.7,.2,1) both}
+.wsv-fact.is-play .v-top{animation:wsvFade .5s 2.4s both}
+.wsv-fact.is-play .v-eq2{animation:wsvInk .7s 3.2s ease-out both}
+.wsv-fact.is-play .v-kdot{transform-box:fill-box;transform-origin:50% 50%;animation:wsvPop .5s 3.6s both}
+@keyframes wsvGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes wsvFade{from{opacity:0}to{opacity:1}}
+@keyframes wsvArea{0%{opacity:0}18%{opacity:1}72%{opacity:1}100%{opacity:0}}
+@keyframes wsvK{0%{opacity:0;transform:translateX(50px)}25%{opacity:1;transform:translateX(50px)}100%{opacity:1;transform:translateX(0)}}
+@keyframes wsvInk{from{fill-opacity:0}to{fill-opacity:1}}
+@keyframes wsvPop{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.wsv-fact *{animation:none!important}}
+@media (max-width:640px){.wsv-fact{padding:10px 10px 10px}.wsv-fact figcaption{font-size:13px}}
+.wsv-n{white-space:nowrap}

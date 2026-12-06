@@ -16,14 +16,24 @@ skills:
     levels: ["a(x + b), all positive", "Negatives and subtraction", "Letter outside, simplify"]
   - id: factorising
     title: Factorising (common factor)
-    status: soon
+    status: live
+    url: /worksheets/algebra/factorising/
     branch: Algebra
     grades: "Grades 7–8"
+    tags: ["MYP Years 2–3", "GCSE", "Common Core 6.EE.A.3"]
+    blurb: "From 6x + 15 to 3x³ + 6x² − 9x: take out the highest common factor, in bronze, silver and gold."
+    sample: "6x + 15 = 3(2x + 5)"
+    levels: ["Take out a number", "Negatives, letters in the HCF", "Powers and three terms"]
   - id: solving-equations
     title: Solving one-step and two-step equations
-    status: soon
+    status: live
+    url: /worksheets/algebra/solving-equations/
     branch: Algebra
     grades: "Grades 6–8"
+    tags: ["MYP Years 1–3", "GCSE", "Common Core 6.EE.B.7, 7.EE.B.4a"]
+    blurb: "From x + 7 = 12 to 5x + 3 = 2x + 18, with balance-step worked solutions."
+    sample: "3x + 5 = 20, so x = 5"
+    levels: ["One step, whole-number answers", "Two steps, negatives too", "Letter on both sides, fractions"]
   - id: equations-with-brackets
     title: Equations with brackets
     status: soon

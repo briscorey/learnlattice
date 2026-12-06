@@ -69,6 +69,12 @@ jobs:
       - name: Worksheet generator tests (every generated answer verified, parser, reproducible sheets)
         if: always()
         run: node tests/worksheets.test.js
+      - name: Factorising generator tests
+        if: always()
+        run: node tests/worksheets-factorising.test.js
+      - name: Solving equations generator tests
+        if: always()
+        run: node tests/worksheets-equations.test.js
 
       - name: Set up Hugo 0.142.0 extended (same as the site)
         uses: peaceiris/actions-hugo@v3

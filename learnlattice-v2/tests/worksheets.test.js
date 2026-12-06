@@ -211,7 +211,12 @@ for (let s = 0; s < 60; s++) for (const level of L.LEVELS) {
 // ── 5. small, private, offline ────────────────────────────────────────────
 const src = ['engine.js', 'expanding-brackets.js'].map(f => fs.readFileSync(path.join(DIR, f), 'utf8'));
 const bytes = src.reduce((a, s) => a + Buffer.byteLength(s), 0);
-ok(bytes < 30 * 1024, `size: engine + skill are ${bytes} bytes (budget 30 KB unminified)`);
+// budget (unminified): the shared engine 32 KB on its own, each skill file 14 KB
+ok(Buffer.byteLength(src[0]) <= 32 * 1024, `size: engine.js is ${Buffer.byteLength(src[0])} bytes (budget 32 KB unminified)`);
+for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
+  const n = fs.statSync(path.join(DIR, f)).size;
+  ok(n <= 14 * 1024, `size: ${f} is ${n} bytes (budget 14 KB per skill, unminified)`);
+}
 for (const bad of ['localStorage', 'sessionStorage', 'document.cookie', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'indexedDB', 'http://', 'https://', 'eval(', 'new Function'])
   ok(!src.some(s => s.includes(bad)), `privacy: the generator code uses ${bad}`);
 

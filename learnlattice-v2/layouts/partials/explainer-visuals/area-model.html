@@ -1,0 +1,123 @@
+{{- /* explainer-visuals/area-model.html: the animated area model on the two algebra explainers.
+   dict: mode ("expand" | "factorise"), id (unique on the page).
+   expand:    a 3 by (x + 5) rectangle splits into 3x and 15, so 3(x + 5) = 3x + 15.
+   factorise: the areas 6x and 15 join, the common height 3 (the HCF) slides out, so 6x + 15 = 3(2x + 5).
+   Inline SVG + CSS + a few lines of JS, no libraries. Plays once when it scrolls into view (about 4 s),
+   then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished still frame.
+   The styles for the rest of the explainer page come from explainer-visuals/explainer-css.html. */ -}}
+{{- $mode := .mode | default "expand" -}}
+{{- $id := .id | default "xv" -}}
+{{- partial "explainer-visuals/explainer-css.html" . -}}
+{{- if eq $mode "factorise" }}
+<figure class="xv xv--factorise xv-done" id="{{ $id }}" data-xv data-steps="5" aria-labelledby="{{ $id }}-t">
+  <div class="xv-head"><p class="xv-kind">Area model</p><h3 class="xv-title" id="{{ $id }}-t">Packing 6x + 15 back into a bracket</h3></div>
+  <svg class="xv-svg" viewBox="0 0 640 340" role="img" aria-labelledby="{{ $id }}-alt">
+    <title id="{{ $id }}-alt">Two rectangles with areas 6x and 15 join side by side. Their shared height is 3, the highest common factor. Their widths are 2x and 5. Taking the 3 outside gives 6x + 15 = 3(2x + 5).</title>
+    <g class="xv-a xv-slide-l" data-at="0">
+      <rect class="xv-p1" x="120" y="92" width="300" height="150" rx="6"/>
+      <text class="xv-big xv-t1 xv-swap-out" x="270" y="178" data-at="0" data-until="1">6x</text>
+      <text class="xv-mid xv-t1 xv-swap-in" x="270" y="178" data-at="2">3 × 2x</text>
+    </g>
+    <g class="xv-a xv-slide-r" data-at="0">
+      <rect class="xv-p2" x="420" y="92" width="150" height="150" rx="6"/>
+      <text class="xv-big xv-t2 xv-swap-out" x="495" y="178" data-at="0" data-until="1">15</text>
+      <text class="xv-mid xv-t2 xv-swap-in" x="495" y="178" data-at="2">3 × 5</text>
+    </g>
+    <g class="xv-a" data-at="1"><line class="xv-join" x1="420" y1="92" x2="420" y2="242"/></g>
+    <g class="xv-a xv-pop" data-at="2">
+      <path class="xv-brace xv-b1" d="M128 78 q0 -12 12 -12 h118 l12 -10 l12 10 h118 q12 0 12 12"/>
+      <text class="xv-mid xv-t1" x="270" y="44">2x</text>
+      <path class="xv-brace xv-b2" d="M428 78 q0 -12 12 -12 h43 l12 -10 l12 10 h43 q12 0 12 12"/>
+      <text class="xv-mid xv-t2" x="495" y="44">5</text>
+    </g>
+    <g class="xv-a xv-factor" data-at="2">
+      <path class="xv-brace xv-bf" d="M106 98 q-12 0 -12 12 v52 l-10 5 l10 5 v52 q0 12 12 12"/>
+      <text class="xv-big xv-tf" x="62" y="178">3</text>
+    </g>
+    <g class="xv-a" data-at="3">
+      <text class="xv-eq" x="318" y="310"><tspan class="xv-ghost">3</tspan><tspan>(</tspan><tspan class="xv-t1">2x</tspan><tspan>&#160;+&#160;</tspan><tspan class="xv-t2">5</tspan><tspan>)</tspan></text>
+    </g>
+    <text class="xv-a xv-eq xv-tf xv-fly" x="318" y="310" data-at="3">3</text>
+    <g class="xv-a" data-at="4">
+      <text class="xv-eq" x="306" y="310" text-anchor="end"><tspan class="xv-t1">6x</tspan><tspan>&#160;+&#160;</tspan><tspan class="xv-t2">15</tspan><tspan>&#160;=</tspan></text>
+    </g>
+  </svg>
+  <ol class="xv-caps" aria-live="polite">
+    <li data-cap="0">Start with two areas: <b class="xv-c1">6x</b> and <b class="xv-c2">15</b>.</li>
+    <li data-cap="1">Put them side by side. To make one rectangle they must share the same height.</li>
+    <li data-cap="2">The highest common factor of 6x and 15 is <b class="xv-cf">3</b>. That is the shared height, so the widths are <b class="xv-c1">2x</b> and <b class="xv-c2">5</b>.</li>
+    <li data-cap="3">Take the <b class="xv-cf">3</b> outside. The widths go inside the bracket: <b class="xv-cf">3</b>(<b class="xv-c1">2x</b> + <b class="xv-c2">5</b>).</li>
+    <li data-cap="4">Same rectangle, two ways of writing its area: 6x + 15 = 3(2x + 5).</li>
+  </ol>
+{{- else }}
+<figure class="xv xv--expand xv-done" id="{{ $id }}" data-xv data-steps="5" aria-labelledby="{{ $id }}-t">
+  <div class="xv-head"><p class="xv-kind">Area model</p><h3 class="xv-title" id="{{ $id }}-t">Why 3(x + 5) is 3x + 15</h3></div>
+  <svg class="xv-svg" viewBox="0 0 640 340" role="img" aria-labelledby="{{ $id }}-alt">
+    <title id="{{ $id }}-alt">A rectangle 3 high and x + 5 long. A line splits it into a 3 by x part with area 3x and a 3 by 5 part with area 15, so 3(x + 5) = 3x + 15.</title>
+    <rect class="xv-whole" x="120" y="92" width="450" height="150" rx="6"/>
+    <g class="xv-a" data-at="0" data-until="0">
+      <text class="xv-mid xv-ink" x="345" y="178" text-anchor="middle">area = 3(x + 5)</text>
+    </g>
+    <g class="xv-a xv-fill" data-at="2"><rect class="xv-p1" x="120" y="92" width="300" height="150" rx="6"/><text class="xv-mid xv-t1" x="270" y="160">3 × x</text><text class="xv-big xv-t1" x="270" y="206">3x</text></g>
+    <g class="xv-a xv-fill" data-at="3"><rect class="xv-p2" x="420" y="92" width="150" height="150" rx="6"/><text class="xv-mid xv-t2" x="495" y="160">3 × 5</text><text class="xv-big xv-t2" x="495" y="206">15</text></g>
+    <g class="xv-a xv-draw" data-at="1"><line class="xv-split" x1="420" y1="92" x2="420" y2="242"/></g>
+    <g class="xv-a" data-at="0" data-until="0">
+      <path class="xv-brace" d="M128 78 q0 -12 12 -12 h193 l12 -10 l12 10 h193 q12 0 12 12"/>
+      <text class="xv-mid xv-ink" x="345" y="44" text-anchor="middle">x + 5</text>
+    </g>
+    <g class="xv-a xv-pop" data-at="1">
+      <path class="xv-brace xv-b1" d="M128 78 q0 -12 12 -12 h118 l12 -10 l12 10 h118 q12 0 12 12"/>
+      <text class="xv-mid xv-t1" x="270" y="44">x</text>
+      <path class="xv-brace xv-b2" d="M428 78 q0 -12 12 -12 h43 l12 -10 l12 10 h43 q12 0 12 12"/>
+      <text class="xv-mid xv-t2" x="495" y="44">5</text>
+    </g>
+    <path class="xv-brace xv-bf" d="M106 98 q-12 0 -12 12 v52 l-10 5 l10 5 v52 q0 12 12 12"/>
+    <text class="xv-big xv-tf" x="62" y="178">3</text>
+    <g class="xv-a" data-at="4">
+      <text class="xv-eq" x="320" y="310" text-anchor="middle"><tspan class="xv-tf">3</tspan><tspan>(</tspan><tspan class="xv-t1">x</tspan><tspan>&#160;+&#160;</tspan><tspan class="xv-t2">5</tspan><tspan>)&#160;=&#160;</tspan><tspan class="xv-t1">3x</tspan><tspan>&#160;+&#160;</tspan><tspan class="xv-t2">15</tspan></text>
+    </g>
+  </svg>
+  <ol class="xv-caps" aria-live="polite">
+    <li data-cap="0">A rectangle is <b class="xv-cf">3</b> high and <b>x + 5</b> long. Its area is 3(x + 5).</li>
+    <li data-cap="1">The length is made of two parts: <b class="xv-c1">x</b> and <b class="xv-c2">5</b>. Split the rectangle there.</li>
+    <li data-cap="2">The first part is <b class="xv-cf">3</b> by <b class="xv-c1">x</b>: its area is <b class="xv-c1">3x</b>.</li>
+    <li data-cap="3">The second part is <b class="xv-cf">3</b> by <b class="xv-c2">5</b>: its area is <b class="xv-c2">15</b>.</li>
+    <li data-cap="4">Same rectangle, two ways of writing its area: 3(x + 5) = 3x + 15.</li>
+  </ol>
+{{- end }}
+  <div class="xv-bar">
+    <div class="xv-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="xv-btns">
+      <button type="button" class="xv-btn" data-xv-back aria-label="Previous step">&larr; Back</button>
+      <button type="button" class="xv-btn" data-xv-next aria-label="Next step">Next &rarr;</button>
+      <button type="button" class="xv-btn xv-btn--solid" data-xv-play>&#x21bb; Replay</button>
+    </div>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById({{ $id }});if(!f||f.xvInit)return;f.xvInit=1;
+  var n=+f.getAttribute('data-steps')||5,step=n-1,timer=null,played=false;
+  var els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]'),dots=f.querySelectorAll('.xv-dots span');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++){var a=+els[i].getAttribute('data-at'),u=els[i].getAttribute('data-until');
+      els[i].classList.toggle('on',a<=step&&(u===null||step<=+u));}
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    for(var k=0;k<dots.length;k++)dots[k].classList.toggle('on',k<=step);
+    f.setAttribute('data-step',step);f.classList.toggle('xv-done',step===n-1);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}show(0);
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},1050);})();}
+  f.classList.add('xv-js');show(n-1);
+  f.querySelector('[data-xv-play]').addEventListener('click',play);
+  f.querySelector('[data-xv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-xv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.55});
+    io.observe(f);
+  }
+})();
+</script>
