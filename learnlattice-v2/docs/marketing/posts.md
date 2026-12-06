@@ -1,0 +1,245 @@
+# Ready-to-paste posts for the worksheet generators
+
+For the plan's **Friday sharing** (one post in an MYP or maths teacher group each week, plus pins from
+`pins.md`). Written as Corey, a practising MYP maths teacher. Nothing here has been posted anywhere.
+
+Before posting, every time:
+
+- **Read the group's rules on the day.** Many Facebook groups only allow links on a set promo day or not at all.
+- **Say you made it.** Every post below already does; keep that line.
+- **Rewrite a line or two in your own words.** It reads better, and r/Teachers removes posts that read as
+  AI-generated (their rule 7).
+- **One group per day, never the same text in many groups at once.** Answer every comment.
+- Examples below are the generators' own output (the same questions as the pins), so they are correct; if the
+  engine changes, rerun `python3 tools/gen_pins.py` and take the new examples from `pins.md`.
+- Links carry tracking so Cloudflare / Search Console can tell channels apart:
+  `?utm_source=<facebook|linkedin|x|reddit>&utm_medium=social&utm_campaign=worksheets`.
+
+Base links (add the tracking above):
+
+| Generator | Link |
+|---|---|
+| All generators (hub) | https://learnlattice.org/worksheets/ |
+| Expanding brackets | https://learnlattice.org/worksheets/algebra/expanding-brackets/ |
+| Factorising | https://learnlattice.org/worksheets/algebra/factorising/ |
+| Solving equations | https://learnlattice.org/worksheets/algebra/solving-equations/ |
+| Simplifying expressions | https://learnlattice.org/worksheets/algebra/simplifying-expressions/ |
+
+---
+
+## 1. Launch post (the set)
+
+### Facebook (MYP / maths teacher groups)
+
+> I teach MYP maths and got tired of hunting for algebra practice with answer keys I could trust, so I built
+> some generators for my own classes and have made them free for everyone.
+>
+> Expanding brackets, factorising, solving equations and simplifying expressions so far. Each one makes a fresh sheet at bronze,
+> silver or gold, with an answer key and worked solutions, and prints on A4 or US Letter. You can make up to
+> four versions of the same sheet for a test, and the sheet code rebuilds the exact sheet later. There is an
+> online mode where students type answers and get a hint aimed at their mistake (it stores nothing about
+> them and needs no login).
+>
+> Every answer is computed by code and checked by automated tests, not typed by hand or guessed by AI.
+>
+> Full disclosure: it is my own site. Free, no sign-up needed. I would really value hearing what breaks or
+> what you would want next.
+> https://learnlattice.org/worksheets/?utm_source=facebook&utm_medium=social&utm_campaign=worksheets
+
+### LinkedIn
+
+> A small thing I have been building alongside teaching: free algebra worksheet generators for Grades 6–8.
+>
+> Expanding brackets, factorising, solving equations and simplifying expressions, each at three levels, with answer keys, worked
+> solutions and an online mode that gives students a hint matched to their mistake. The answers are computed
+> by code and every generator is tested against thousands of questions, because a worksheet with a wrong
+> answer in the key costs a teacher more time than it saves.
+>
+> Built for my MYP classes, tagged for MYP, GCSE and Common Core. No login, and the student mode collects no
+> data. Feedback from other maths teachers very welcome.
+>
+> https://learnlattice.org/worksheets/?utm_source=linkedin&utm_medium=social&utm_campaign=worksheets
+>
+> #MathsEducation #MYP #IBMYP #Algebra #MathTeachers
+
+### X (@learnlattice), 267 characters as X counts them (a link counts as 23)
+
+> Free algebra worksheet generators: expanding brackets, factorising, solving equations, simplifying. Bronze,
+> silver and gold, answer key and worked solutions, print or online. Answers computed by code, not guessed. Made by an
+> MYP maths teacher.
+> https://learnlattice.org/worksheets/?utm_source=x&utm_medium=social&utm_campaign=worksheets
+
+---
+
+## 2. Expanding brackets
+
+### Facebook
+
+> Quick one for anyone teaching expanding brackets this term. The mistake I see most is 2(a + 4) = 2a + 4:
+> the 2 never reaches the second term. The area model fixes it for a lot of my Grade 7s: a rectangle 2 high,
+> split into a and 4, so the areas are 2a and 8.
+>
+> I made a free generator that builds sheets on this at bronze (a(x + b)), silver (negatives) and gold
+> (letter outside, expand and simplify), with answer keys and worked steps. In online mode, if a student
+> types 2a + 4 it tells them "Multiply every term inside the bracket by 2". My own site, free, no login.
+> https://learnlattice.org/worksheets/algebra/expanding-brackets/?utm_source=facebook&utm_medium=social&utm_campaign=worksheets
+
+### LinkedIn
+
+> Expanding brackets is where many students first meet the distributive property, and where "forgot to
+> multiply the second term" starts. I built a free generator for it: three levels, answer keys, worked
+> solutions, and online feedback that names the exact step that went wrong. Built and tested for my own MYP
+> classes.
+> https://learnlattice.org/worksheets/algebra/expanding-brackets/?utm_source=linkedin&utm_medium=social&utm_campaign=worksheets
+
+### X, 210 characters as X counts them (a link counts as 23)
+
+> 2(a + 4) = 2a + 4? The 2 has to reach every term. Free expanding brackets worksheets at bronze, silver and
+> gold, with answer key, worked steps and an online mode that spots that mistake.
+> https://learnlattice.org/worksheets/algebra/expanding-brackets/?utm_source=x&utm_medium=social&utm_campaign=worksheets
+
+---
+
+## 3. Factorising
+
+### Facebook
+
+> For anyone on factorising: my students' favourite trap is stopping early. 12 + 6t = 3(4 + 2t) is true, but
+> there is still a 2 inside the bracket; the full answer is 6(2 + t). I now ask "can anything else come out?"
+> every single time.
+>
+> I made a free factorising generator (take out the HCF) at bronze, silver and gold: numbers first, then
+> negatives and letters in the HCF, then powers and three terms. Answer key, worked solutions that list the
+> factors and highlight the HCF, and an online mode that says "Partly factorised" when a student stops early.
+> It is my own site; free and no login.
+> https://learnlattice.org/worksheets/algebra/factorising/?utm_source=facebook&utm_medium=social&utm_campaign=worksheets
+
+### LinkedIn
+
+> "Partly factorised" is one of the most useful pieces of feedback a Grade 8 student can get, and one of the
+> hardest to give 28 times in a lesson. My free factorising generator gives it automatically in online mode,
+> alongside printable sheets with answer keys at three levels. Built for MYP, tagged for GCSE and Common Core
+> (factoring with the GCF).
+> https://learnlattice.org/worksheets/algebra/factorising/?utm_source=linkedin&utm_medium=social&utm_campaign=worksheets
+
+### X, 202 characters as X counts them (a link counts as 23)
+
+> 12 + 6t = 3(4 + 2t)? Not finished: 6(2 + t). Free factorising (factoring) worksheets with the HCF
+> highlighted in every worked solution. Three levels, answer key, print or online.
+> https://learnlattice.org/worksheets/algebra/factorising/?utm_source=x&utm_medium=social&utm_campaign=worksheets
+
+---
+
+## 4. Solving equations
+
+### Facebook
+
+> Balance-method fans: I built a free equation generator whose worked solutions are written as balance moves
+> ("subtract 4 from both sides", "multiply both sides by 2"), finished with a substitution check.
+>
+> Bronze is one step, silver two steps with negatives, gold letters on both sides and fraction answers. With
+> x/2 + 4 = 8, a common slip is x = 2 (dividing instead of multiplying); in online mode the hint says "x/2 means
+> x ÷ 2. To undo it, multiply both sides by 2" and shows the substitution that does not work. My own site, free,
+> no login, nothing stored about students.
+> https://learnlattice.org/worksheets/algebra/solving-equations/?utm_source=facebook&utm_medium=social&utm_campaign=worksheets
+
+### LinkedIn
+
+> I like students to see an equation as a balance before they see it as a procedure. My free solving-equations
+> generator writes every worked solution as balance moves and ends with a substitution check. Three levels, from
+> one-step equations to letters on both sides, with answer keys and an online mode with mistake-specific hints.
+> https://learnlattice.org/worksheets/algebra/solving-equations/?utm_source=linkedin&utm_medium=social&utm_campaign=worksheets
+
+### X, 220 characters as X counts them (a link counts as 23)
+
+> Solve it like a balance: free one-step and two-step equation worksheets, worked solutions as balance moves,
+> a substitution check on every answer. Bronze, silver, gold, answer key, print or online.
+> https://learnlattice.org/worksheets/algebra/solving-equations/?utm_source=x&utm_medium=social&utm_campaign=worksheets
+
+---
+
+## 5. Simplifying expressions (collecting like terms)
+
+### Facebook
+
+> Collecting like terms tip from my Grade 6s: 4 + 5x + x is not 5x + 4. The lone x is 1x, so it is 6x + 4.
+> What helped most was colouring each family of like terms with a highlighter before combining anything.
+>
+> I built a free generator that does exactly that in its worked solutions: every family gets its own colour.
+> Bronze is one letter and numbers, silver two or three letters with negatives, gold x² and x, ab and ba, and
+> a × or ÷ to work out first. Answer key, A4 or Letter, and an online mode whose hint for 5x + 4 is "x on its
+> own means 1x, so it counts as one x". My own site, free, no login.
+> https://learnlattice.org/worksheets/algebra/simplifying-expressions/?utm_source=facebook&utm_medium=social&utm_campaign=worksheets
+
+### LinkedIn
+
+> Simplifying expressions looks easy until students meet x on its own, negatives and ab next to ba. My free
+> generator colours each family of like terms in the worked solutions, so students see why 4 + 5x + x is 6x + 4.
+> Three levels, answer keys, and online feedback aimed at the mistake. Built for MYP Years 1–3, tagged for GCSE
+> and Common Core (combining like terms).
+> https://learnlattice.org/worksheets/algebra/simplifying-expressions/?utm_source=linkedin&utm_medium=social&utm_campaign=worksheets
+
+### X, 222 characters as X counts them (a link counts as 23)
+
+> 4 + 5x + x = 5x + 4? The lone x is 1x: 6x + 4. Free collecting like terms worksheets that colour each family
+> of like terms in the worked solutions. Bronze, silver, gold, answer key, print or online.
+> https://learnlattice.org/worksheets/algebra/simplifying-expressions/?utm_source=x&utm_medium=social&utm_campaign=worksheets
+
+---
+
+## 6. Drafts for the generators still being built (post only once each is live)
+
+Check each example against the live page first (the engine may still change), then use the same shape as above.
+
+- **Equations with brackets** (`/worksheets/algebra/equations-with-brackets/`): "8(n − 7) = 64: expand first
+  (8n − 56 = 64), add 56, divide by 8, n = 15, then check it in the original. Free generator, bronze to gold,
+  brackets on both sides at gold, answer key and worked solutions."
+- **Substitution** (`/worksheets/algebra/substitution/`): "(p + q)² when p = −5 and q = 2: brackets first,
+  (−3)² = 9. Free substitution generator with negatives in brackets and formulae at gold."
+
+---
+
+## 7. Reddit: read this first
+
+Rules checked 6 December 2026 from copies of the subreddits' rule pages (Reddit itself could not be reached
+from here, so re-read the sidebar before posting).
+
+- **r/Teachers** (rule 3, "We Hate Spam"): "Add value through ideas, not links to products, blogs, video
+  channels...". Free does not matter ("We do not care if it is free... do not post it"), and asking for feedback
+  on a tool you built "is still promotion". Rule 7 removes AI-generated posts. **So: no link and no site name.
+  Share the teaching idea only.** If someone asks where the sheets come from, you may answer, saying it is
+  yours; do not go fishing for that question.
+- **r/matheducation**: "not a subreddit to self-promote your blog, website, or YouTube channel", but useful
+  resources and "an innovative way to teach a concept" are welcome. **So: lead with the teaching idea; no link
+  in the post.** A link in a reply when asked, with "I made this", is the safe limit.
+- Reddit-wide: an account that only posts its own site gets treated as spam. Comment and help in both
+  subreddits for a few weeks before posting.
+
+### r/matheducation (no link)
+
+**Title:** The "partly factorised" problem: how do you get students to take out the *highest* common factor?
+
+> In my Grade 8 MYP class the most common factorising error is not a wrong answer, it is an unfinished one:
+> 12 + 6t = 3(4 + 2t). True, but there is still a 2 inside the bracket.
+>
+> Two things that have helped me: (1) an area model, where the HCF is the shared height of two rectangles, so a
+> "taller" common height is visibly better; (2) a routine question after every factorisation, "can anything
+> else come out?", and marking 3(4 + 2t) as "partly factorised" rather than wrong, so they know the work so
+> far is right.
+>
+> I have also started giving three tiers of practice (numbers only, then negatives and letters in the HCF,
+> then powers and three terms). What else works for you? Do you introduce the HCF through listing factors,
+> prime factorisation, or something else?
+
+### r/Teachers (no link, no site name)
+
+**Title:** Maths teachers: a small feedback change that cut my marking
+
+> Instead of marking algebra answers right or wrong, I started naming the kind of mistake: "partly factorised",
+> "the 2 has to reach every term in the bracket", "you found the value of x/2, not x: one more step". Students
+> fix most of these themselves once they know which kind it is, and I only sit down with the ones still stuck.
+>
+> For equations I also ask them to substitute their answer back before handing in. If 8 ÷ 2 + 4 does not give 8,
+> they know before I do.
+>
+> Anyone else do something like this in other subjects? I would love ideas for writing or science.

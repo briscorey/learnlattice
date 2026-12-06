@@ -1,0 +1,67 @@
+{{- /* worksheets/visual-substitution.html: the animated diagram at the top of the substitution page.
+   x² − 3x when x = −2: each x is a box, the value −2 drops into every box in brackets, then the expression is worked out
+   one BIDMAS stage per line: powers (4 − 3 × (−2)), multiply (4 − (−6)), subtract (10). About 4 s. Inline SVG + CSS
+   (static/css/ws-substitution.css) + a few lines of JS, no libraries. Plays once when it scrolls into view, then
+   Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished still frame. */ -}}
+<figure class="wsx ws-vis" id="wsx" data-step="4" aria-labelledby="wsx-t">
+  <figcaption class="wsx-head"><span class="wsx-kind">Substitute, then BIDMAS</span><b id="wsx-t">Every letter gets the value, in brackets</b></figcaption>
+  <svg class="wsx-svg" viewBox="0 0 400 272" role="img" aria-labelledby="wsx-alt">
+    <title id="wsx-alt">The expression x squared minus 3x, with each x drawn as a box. The value minus 2 drops into both boxes, in brackets: (−2)² − 3 × (−2). Powers first gives 4 − 3 × (−2), then multiplying gives 4 − (−6), then subtracting gives 10.</title>
+    <g class="wsx-val" aria-hidden="true"><rect x="146" y="6" width="108" height="34" rx="17"/><text x="200" y="30"><tspan class="wsx-it">x</tspan>&#160;=&#160;−2</text></g>
+    <g class="wsx-expr" aria-hidden="true">
+      <rect class="wsx-box" x="58" y="56" width="80" height="52" rx="10"/>
+      <text class="wsx-sup" x="146" y="70">2</text>
+      <text class="wsx-op" x="178" y="94">−</text>
+      <text class="wsx-op" x="208" y="94">3</text>
+      <text class="wsx-op wsx-times" x="234" y="94" data-at="1">×</text>
+      <rect class="wsx-box" x="256" y="56" width="80" height="52" rx="10"/>
+      <text class="wsx-let" x="98" y="94" data-until="0">x</text>
+      <text class="wsx-let" x="296" y="94" data-until="0">x</text>
+      <text class="wsx-drop" x="98" y="94" data-at="1">(−2)</text>
+      <text class="wsx-drop wsx-d2" x="296" y="94" data-at="1">(−2)</text>
+    </g>
+    <g class="wsx-lines" aria-hidden="true">
+      <g class="wsx-ln" data-at="2"><circle class="wsx-I" cx="40" cy="146" r="15"/><text class="wsx-l" x="40" y="152">I</text><text class="wsx-t" x="76" y="154">=&#160;<tspan class="wsx-hi wsx-hI">4</tspan>&#160;−&#160;3&#160;×&#160;(−2)</text></g>
+      <g class="wsx-ln" data-at="3"><circle class="wsx-M" cx="40" cy="190" r="15"/><text class="wsx-l" x="40" y="196">M</text><text class="wsx-t" x="76" y="198">=&#160;4&#160;−&#160;<tspan class="wsx-hi wsx-hM">(−6)</tspan></text></g>
+      <g class="wsx-ln" data-at="4"><circle class="wsx-A" cx="40" cy="234" r="15"/><text class="wsx-l" x="40" y="240">A</text><text class="wsx-t wsx-end" x="76" y="242">=&#160;4&#160;+&#160;6&#160;=&#160;10&#160;✓</text></g>
+    </g>
+  </svg>
+  <p class="wsx-cap" aria-live="polite">
+    <span data-cap="0">Each <i>x</i> is a box waiting for its value.</span>
+    <span data-cap="1">Drop −2 into <em>every</em> box, in brackets: (−2)² − 3 × (−2).</span>
+    <span data-cap="2"><b class="wsx-k wsx-kI">I</b> Powers first: (−2)² = 4.</span>
+    <span data-cap="3"><b class="wsx-k wsx-kM">M</b> Then multiply: 3 × (−2) = −6.</span>
+    <span data-cap="4"><b class="wsx-k wsx-kA">A</b> Subtracting −6 is adding 6, so <b><i>x</i>² − 3<i>x</i> = 10</b>.</span>
+  </p>
+  <div class="wsx-btns" hidden>
+    <button type="button" class="wsx-btn" data-wsx-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wsx-btn" data-wsx-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wsx-btn wsx-btn--go" data-wsx-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wsx');if(!f||f.wsv)return;f.wsv=1;
+  var n=5,step=4,timer=null,played=false,els=f.querySelectorAll('[data-at],[data-until]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++){var a=+(els[i].getAttribute('data-at')||0),u=els[i].getAttribute('data-until');
+      els[i].classList.toggle('on',a<=step&&(u===null||step<=+u));}
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wsx-nt');show(0);void f.offsetWidth;f.classList.remove('wsx-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?850:700);})();}
+  f.classList.add('wsx-js');f.querySelector('.wsx-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wsx-play]').addEventListener('click',play);
+  f.querySelector('[data-wsx-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wsx-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

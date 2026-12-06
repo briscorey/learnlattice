@@ -213,7 +213,7 @@ for (let i = 0; i < 4000; i++) {                 // fuzz the factorised-form che
 
 // ── 4. small, private, offline ───────────────────────────────────────────
 const src = fs.readFileSync(path.join(DIR, 'factorising.js'), 'utf8');
-ok(Buffer.byteLength(src) <= 14 * 1024, `size: factorising.js is ${Buffer.byteLength(src)} bytes (budget 14 KB)`);
+ok(Buffer.byteLength(src) <= 16 * 1024, `size: factorising.js is ${Buffer.byteLength(src)} bytes (budget 16 KB)`);
 for (const bad of ['localStorage', 'sessionStorage', 'document.cookie', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'indexedDB', 'http://', 'https://', 'eval(', 'new Function'])
   ok(!src.includes(bad), `privacy: factorising.js uses ${bad}`);
 

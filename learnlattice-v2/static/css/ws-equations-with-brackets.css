@@ -1,0 +1,83 @@
+/* Equations with brackets generator (/worksheets/algebra/equations-with-brackets/ and its online page). Loaded after
+   ws-solving-equations.css (front matter skill_css_also), whose balance-move styles (.wse-*) the worked solutions reuse.
+   Here: the multiplier colour, the expand and collect steps, and the unpack-then-balance hero
+   (layouts/partials/worksheets/visual-equations-with-brackets.html). */
+
+/* ── worked solutions: expand (multiplier coloured), collect, then balance moves ── */
+.web-k{color:#C2255C;font-weight:700}
+html.dark .web-k{color:#F783AC}
+.wse-exp{--c:#C2255C;--cw:#FDE7EF}.wse-col{--c:#0B7285;--cw:#E0F4F7}
+.web-mults{grid-column:1/-1;justify-self:start;display:flex;flex-wrap:wrap;gap:.15em .9em;margin:.1em 0 .2em .2em;padding:.2em .7em;border-left:3px solid #F3B4C9;
+  font-size:.98em;color:#2B3437;background:#FFF7FA;border-radius:0 .5em .5em 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.web-sep{display:none}
+html.dark .web-mults{background:rgba(247,131,172,.08);color:inherit;border-color:#9C3B62}
+.ws-sols li.ws-st-eq:has(.wse-expd) .wse-l,.ws-sols li.ws-st-eq:has(.wse-expd) .wse-r{color:#8A1C48}
+html.dark .ws-sols li.ws-st-eq:has(.wse-expd) .wse-l,html.dark .ws-sols li.ws-st-eq:has(.wse-expd) .wse-r{color:#FBB7CF}
+.wse-ck{max-width:100%}
+
+/* ── hero visual ── */
+.wbv{--ink:#1F2A2E;--card:rgba(255,255,255,.84);--k:#C2255C;--xb:#7B3FBF;--xbt:#fff;--two:#E07B16;--two-s:#B4570C;--beam:#3F4B5C;--stand:#7A8796;--dish:#CBD5E1;--num:#1F6FB2;--ok:#2E7A4C;--sub:#C2185B;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(194,37,92,.16);box-shadow:0 10px 30px rgba(120,30,70,.1)}
+html.dark .wbv{--ink:#E8EEF4;--card:rgba(20,28,38,.84);--k:#F783AC;--xb:#C4A3F0;--xbt:#1C1630;--two:#EDB06A;--two-s:#C98A3E;--beam:#C9D3E0;--stand:#8B98A8;--dish:#475569;--num:#8CBDEB;--ok:#8FD1A8;--sub:#F39AC4;border-color:#334155;box-shadow:none}
+.wbv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wbv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--k);background:color-mix(in srgb,var(--k) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wbv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wbv-svg{display:block;width:100%;height:auto;max-height:310px;overflow:visible}
+.wbv-eq{font:600 28px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wbv-eq .wbv-k{fill:var(--k);font-weight:700}
+.wbv-x{font-style:italic;fill:var(--xb)}
+.wbv-eq-end,.wbv-eq-end .wbv-x{fill:var(--ok)}
+.wbv-stand{fill:var(--stand)}.wbv-bar,.wbv-pivot{fill:var(--beam)}.wbv-pivot{stroke:var(--card);stroke-width:3}
+.wbv-str{stroke:var(--stand);stroke-width:2;fill:none}.wbv-dish{fill:var(--dish)}
+.wbv-num rect{fill:var(--num)}
+.wbv-num text{font:700 21px 'Fraunces',Georgia,serif;fill:#fff;text-anchor:middle}
+html.dark .wbv-num text{fill:#141c26}
+.wbv-px{fill:var(--xb)}
+.wbv-p2{fill:var(--two);stroke:var(--two-s);stroke-width:1.5}
+.wbv-rows{stroke:rgba(255,255,255,.75);stroke-width:2;stroke-dasharray:5 4;fill:none}
+.wbv-lab{font:600 24px 'Fraunces',Georgia,serif;fill:#fff;text-anchor:middle}
+html.dark .wbv-lab{fill:#1C1630}
+.wbv-xi{font-style:italic}
+.wbv-dim{font:600 20px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wbv-kdot{fill:var(--k)}
+.wbv-ktxt{font:700 20px 'Fraunces',Georgia,serif;fill:#fff;text-anchor:middle}
+html.dark .wbv-ktxt{fill:#141c26}
+.wbv-chip text{font:700 15px 'Atkinson Hyperlegible',sans-serif;fill:#fff;text-anchor:middle}
+html.dark .wbv-chip text{fill:#141c26}
+.wbv-c-k rect{fill:var(--k)}.wbv-c-sub rect{fill:var(--sub)}
+.wbv-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wbv-kk{color:var(--k)}
+.wbv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wbv-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wbv-btn:hover{border-color:var(--k)}
+.wbv-btn:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+.wbv-btn--go{margin-left:auto;background:var(--k);border-color:var(--k);color:#fff}
+html.dark .wbv-btn--go{color:#141c26}
+/* the steps: 0 packed bracket, 1 unpacked area model, 2 on the balance, 3 six off both sides (the still frame) */
+.wbv-area,.wbv-scale,.wbv-px,.wbv-p2,.wbv-dims,.wbv-in,.wbv-packed,.wbv-rows{transition:transform .8s cubic-bezier(.45,0,.2,1),opacity .45s ease}
+.wbv-px,.wbv-p2{transform-box:fill-box;transform-origin:top}
+.wbv-area{transform-box:view-box;transform-origin:222px 140px}
+.wbv-beam{transform-box:view-box;transform-origin:200px 172px}
+.wbv[data-step="0"] .wbv-px,.wbv[data-step="0"] .wbv-p2{transform:scaleY(.3333)}
+.wbv-packed{opacity:0}.wbv[data-step="0"] .wbv-packed{opacity:1}
+.wbv[data-step="0"] .wbv-in,.wbv[data-step="0"] .wbv-rows,.wbv[data-step="0"] .wbv-dims{opacity:0}
+.wbv[data-step="2"] .wbv-dims,.wbv[data-step="3"] .wbv-dims,.wbv[data-step="2"] .wbv-rows,.wbv[data-step="3"] .wbv-rows{opacity:0}
+.wbv[data-step="2"] .wbv-area{transform:translate(-127px,98px) scale(.55)}
+.wbv[data-step="3"] .wbv-area{transform:translate(-109px,98px) scale(.55)}
+.wbv-scale{opacity:.16}
+.wbv[data-step="2"] .wbv-scale,.wbv[data-step="3"] .wbv-scale{opacity:1}
+.wbv[data-step="2"] .wbv-beam{animation:wbv-settle 1s ease-out .35s}
+@keyframes wbv-settle{0%{transform:rotate(0)}30%{transform:rotate(-4deg)}60%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+.wbv:not(.wbv-js) [data-until]{opacity:0}
+.wbv:not(.wbv-js) [data-cap]:not([data-cap="3"]){display:none}
+.wbv-js [data-at],.wbv-js [data-until]{opacity:0;transition:opacity .45s ease,transform .55s cubic-bezier(.3,1.4,.5,1)}
+.wbv-js .on{opacity:1}
+.wbv-off,.wbv-chip{transform-box:fill-box;transform-origin:center}
+.wbv-js .wbv-off:not(.on){transform:translateY(-40px)}
+.wbv-js .wbv-chip:not(.on){transform:scale(.6)}
+.wbv-js [data-cap]{display:none}
+.wbv-js [data-cap].on{display:inline}
+.wbv[data-step="3"] .wbv-px{stroke:var(--ok);stroke-width:5;paint-order:stroke}
+.wbv-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wbv *{transition:none!important;animation:none!important}}
+@media print{.wbv{display:none}}

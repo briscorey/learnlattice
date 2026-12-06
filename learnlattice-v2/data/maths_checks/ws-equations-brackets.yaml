@@ -1,0 +1,56 @@
+# Worked examples on the equations with brackets generator page (agent E). The generated questions are checked by
+# tests/worksheets-equations-brackets.test.js; these pin the page text.
+- page: worksheets/algebra/equations-with-brackets
+  what: "Example 1: 3(x + 2) = 21 gives x = 5 (3x + 6 = 21, 3x = 15)"
+  compute: "(21 - 3 * 2) // 3"
+  fmt: "d"
+  expect: "5"
+  contains: ["3 × x = 3x and 3 × 2 = 6, so 3x + 6 = 21", "3x = 15", "3(5 + 2) = 3 × 7 = 21", "x + 2 = 7"]
+- page: worksheets/algebra/equations-with-brackets
+  what: "Example 1 common mistake: 3x + 2 = 21 gives 19/3, and 3(19/3 + 2) = 25"
+  compute: "int(3 * (Fraction(19, 3) + 2))"
+  fmt: "d"
+  expect: "25"
+  contains: ["3x + 2 = 21, then 3x = 19 and x = 19/3", "3(19/3 + 2) = 19 + 6 = 25, not 21"]
+- page: worksheets/algebra/equations-with-brackets
+  what: "Example 2: −2(x + 4) = 6 gives x = −7, check −2 × (−3) = 6"
+  compute: "(-2) * (-7 + 4)"
+  fmt: "d"
+  expect: "6"
+  contains: ["−2 × x = −2x and −2 × 4 = −8, so −2x − 8 = 6", "−2x = 14", "x = −7", "−2(−7 + 4) = −2 × (−3) = 6"]
+- page: worksheets/algebra/equations-with-brackets
+  what: "Example 2 common mistake: −2x + 8 = 6 gives x = 1, and −2(1 + 4) = −10"
+  compute: "abs((-2) * (1 + 4))"
+  fmt: "d"
+  expect: "10"
+  contains: ["−2x + 8 = 6, so −2x = −2 and x = 1", "−2(1 + 4) = −10, not 6"]
+- page: worksheets/algebra/equations-with-brackets
+  what: "2(x + 3) + 4 = 20 gives x = 5; 5(2x − 3) = 25 gives x = 4"
+  compute: "2 * (5 + 3) + 4 if 5 * (2 * 4 - 3) == 25 else 0"
+  fmt: "d"
+  expect: "20"
+  contains: ["2x + 6 + 4 = 20", "2x + 10 = 20", "2(5 + 3) + 4 = 16 + 4 = 20", "10x − 15 = 25, so 10x = 40 and x = 4", "5(2 × 4 − 3) = 5 × 5 = 25"]
+- page: worksheets/algebra/equations-with-brackets
+  what: "Example 3: 3(x + 1) = 2(x + 5) gives x = 7, both sides 24"
+  compute: "3 * (7 + 1)"
+  fmt: "d"
+  expect: "24"
+  contains: ["3x + 3 = 2x + 10", "x + 3 = 10", "left side 3(7 + 1) = 24, right side 2(7 + 5) = 24"]
+- page: worksheets/algebra/equations-with-brackets
+  what: "Example 3 common mistake: 5x + 3 = 10 gives 7/5; then the sides are 36/5 and 64/5"
+  compute: "str(3 * (Fraction(7, 5) + 1)) if 2 * (Fraction(7, 5) + 5) == Fraction(64, 5) else 'no'"
+  expect: "36/5"
+  contains: ["5x + 3 = 10 and x = 7/5", "the left side is 36/5 and the right side is 64/5"]
+  fmt: "s"
+- page: worksheets/algebra/equations-with-brackets
+  what: "4(2x − 1) = 3(x + 2) + 1 gives x = 11/5 = 2.2, both sides 68/5"
+  compute: "str(4 * (2 * Fraction(11, 5) - 1)) if 4 * (2 * Fraction(11, 5) - 1) == 3 * (Fraction(11, 5) + 2) + 1 else 'unequal'"
+  fmt: "s"
+  expect: "68/5"
+  contains: ["8x − 4 = 3x + 7", "5x = 11, so x = 11/5, which is also 2 1/5 or 2.2", "both sides come to 68/5"]
+- page: worksheets/algebra/equations-with-brackets
+  what: "20 − 3(x − 2) = 5 gives x = 7; the sign slip gives x = 3 and 17"
+  compute: "20 - 3 * (3 - 2)"
+  fmt: "d"
+  expect: "17"
+  contains: ["20 − 3x + 6 = 5, then 26 − 3x = 5 and x = 7", "20 − 3(3 − 2) = 17, not 5"]

@@ -1,0 +1,96 @@
+{
+ "design": 3,
+ "seed": "SHARE",
+ "skills": {
+  "equations-with-brackets": {
+   "pins": {
+    "equations-with-brackets-1.png": {
+     "bytes": 65307,
+     "model": "f4255b6b9118cfd6",
+     "png": "d8580b508f2c8c4b"
+    },
+    "equations-with-brackets-2.png": {
+     "bytes": 56970,
+     "model": "3da388abb906d595",
+     "png": "375812e0f2223162"
+    }
+   },
+   "url": "/worksheets/algebra/equations-with-brackets/"
+  },
+  "expanding-brackets": {
+   "pins": {
+    "expanding-brackets-1.png": {
+     "bytes": 66092,
+     "model": "0e9ee0934e5caf62",
+     "png": "a1f787c0f46283fb"
+    },
+    "expanding-brackets-2.png": {
+     "bytes": 54968,
+     "model": "c0ca21c525764226",
+     "png": "d2e2ce3b839ef613"
+    }
+   },
+   "url": "/worksheets/algebra/expanding-brackets/"
+  },
+  "factorising": {
+   "pins": {
+    "factorising-1.png": {
+     "bytes": 63464,
+     "model": "a19c55b1aa8db58c",
+     "png": "5dd34082365c01af"
+    },
+    "factorising-2.png": {
+     "bytes": 55598,
+     "model": "5542df48f7ff3680",
+     "png": "1c2a37dd74039238"
+    }
+   },
+   "url": "/worksheets/algebra/factorising/"
+  },
+  "simplifying-expressions": {
+   "pins": {
+    "simplifying-expressions-1.png": {
+     "bytes": 66731,
+     "model": "1e88848d77e3ea52",
+     "png": "176dad63ff888028"
+    },
+    "simplifying-expressions-2.png": {
+     "bytes": 56631,
+     "model": "791bbb1d2a0ac694",
+     "png": "c54124142dc9a6cd"
+    }
+   },
+   "url": "/worksheets/algebra/simplifying-expressions/"
+  },
+  "solving-equations": {
+   "pins": {
+    "solving-equations-1.png": {
+     "bytes": 61977,
+     "model": "c070e3525e38df31",
+     "png": "4923a79039955150"
+    },
+    "solving-equations-2.png": {
+     "bytes": 54073,
+     "model": "c215a566fe02aaed",
+     "png": "ff7995c01d562d05"
+    }
+   },
+   "url": "/worksheets/algebra/solving-equations/"
+  },
+  "substitution": {
+   "pins": {
+    "substitution-1.png": {
+     "bytes": 63920,
+     "model": "ccda0d93d6b6e5bf",
+     "png": "e0a677f644a89320"
+    },
+    "substitution-2.png": {
+     "bytes": 56430,
+     "model": "e876eb218d2f9707",
+     "png": "8dc9f5dd90d759d0"
+    }
+   },
+   "url": "/worksheets/algebra/substitution/"
+  }
+ }
+}

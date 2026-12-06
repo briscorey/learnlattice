@@ -1,5 +1,10 @@
 {{- /* worksheets/skill-css.html: a skill's own stylesheet, static/css/ws-<skill>.css, if it has one (versioned by asset.html).
-       Used by layouts/worksheets/single.html and online.html, so skill-specific styles stay out of the shared CSS. */ -}}
+       Used by layouts/worksheets/single.html and online.html, so skill-specific styles stay out of the shared CSS.
+       Front matter skill_css_also: ["solving-equations"] links another skill's sheet first (equations with brackets reuses
+       the balance-move styles of solving equations). */ -}}
+{{- range .Params.skill_css_also -}}{{- $css := printf "/css/ws-%s.css" . -}}
+{{- if fileExists (printf "static%s" $css) }}<link rel="stylesheet" href="{{ partialCached "asset.html" $css $css }}">{{ end -}}
+{{- end -}}
 {{- with .Params.skill -}}{{- $css := printf "/css/ws-%s.css" . -}}
 {{- if fileExists (printf "static%s" $css) }}<link rel="stylesheet" href="{{ partialCached "asset.html" $css $css }}">{{ end -}}
 {{- end -}}

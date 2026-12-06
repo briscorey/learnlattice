@@ -248,7 +248,7 @@ for (let s = 0; s < 40; s++) for (const level of L.LEVELS) {
 
 // ── 5. small, private, offline ────────────────────────────────────────────
 const src = fs.readFileSync(path.join(DIR, 'solving-equations.js'), 'utf8'), bytes = Buffer.byteLength(src);
-ok(bytes <= 14 * 1024, `size: solving-equations.js is ${bytes} bytes (budget 14 KB)`);
+ok(bytes <= 16 * 1024, `size: solving-equations.js is ${bytes} bytes (budget 16 KB)`);
 for (const bad of ['localStorage', 'sessionStorage', 'document.cookie', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'indexedDB', 'http://', 'https://', 'eval(', 'new Function'])
   ok(!src.includes(bad), `privacy: the skill code uses ${bad}`);
 

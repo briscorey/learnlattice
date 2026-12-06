@@ -1,0 +1,91 @@
+/* Substitution generator (/worksheets/algebra/substitution/ and its online page). Loaded only there, after
+   worksheet-generator.css. Questions with their values, worked solutions as BIDMAS stages
+   (static/js/worksheets/substitution.js), the boxes-and-values hero (layouts/partials/worksheets/visual-substitution.html). */
+
+/* ── maths bits ── */
+.wsu-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1;margin:0 .12em;font-style:normal}
+.wsu-fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em .05em}
+.wsu-fr>span:last-child{padding-top:.06em}
+.wsu-when{display:inline-block;margin-left:.35em;padding:.02em .55em;border-radius:999px;font-size:.84em;background:#EEF2FF;color:#3B3F9E;white-space:nowrap;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .wsu-when{background:rgba(129,140,248,.16);color:#C7D2FE}
+.wsu-al{display:none}
+.wsu-val{color:#C2255C;font-weight:700}
+html.dark .wsu-val{color:#F783AC}
+.wsu-ans{color:#2E7A4C}
+html.dark .wsu-ans{color:#8FD1A8}
+
+/* ── worksheet: question, room for working, then the answer line ── */
+.ws-qs li:has(.wsu-q){position:relative;padding-bottom:2.1em}
+.ws-qs li:has(.wsu-q) .ws-line{border-bottom:0;min-height:2.4em}
+.ws-qs .wsu-al{display:flex;align-items:baseline;gap:.35em;position:absolute;right:0;bottom:.45em;font-size:.86em}
+.ws-qs .wsu-al::after{content:"";width:6em;border-bottom:1.5px solid #9AA5A8}
+
+/* ── worked solutions: a coloured BIDMAS chip, then the line ── */
+.ws-sols ul:has(.wsu-row){padding:0;display:grid;grid-template-columns:max-content max-content minmax(0,1fr);column-gap:.6em;row-gap:.22em;align-items:center}
+.ws-sols li.ws-st-su,.wsu-row:not(.wsu-fin){display:contents}
+.wsu-chip{justify-self:start;display:inline-flex;align-items:center;gap:.4em;padding:.08em .65em .08em .1em;border-radius:999px;font:600 .78em/1.25 'Atkinson Hyperlegible',sans-serif;
+  background:var(--cw);color:var(--c);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wsu-chip b{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;border-radius:999px;background:var(--c);color:#fff;font:700 1em/1 'Fraunces',Georgia,serif}
+.wsu-line{font-size:1.1em;white-space:normal!important;min-width:0}
+.ws-sols .wsu-lhs{justify-self:end;font-size:1.1em}
+.wsu-lhs{color:#5C6366}
+.wsu-S{--c:#4F46E5;--cw:#EEF2FF}.wsu-B{--c:#7B3FBF;--cw:#EFE6FB}.wsu-I{--c:#C2410C;--cw:#FFEDD5}.wsu-M,.wsu-D{--c:#1F6FB2;--cw:#E3EEF8}.wsu-A{--c:#2E7A4C;--cw:#DFF3E6}
+.wsu-fin{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2em .5em;margin-top:.25em;font-size:1.08em;font-weight:600}
+.wsu-fin small{font-size:.76em;font-weight:400;color:#5C6366}
+html.dark .wsu-lhs,html.dark .wsu-fin small{color:#A9B4BC}
+
+/* ── online ── */
+.ws-oq .wsu-q{white-space:normal}
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+
+/* ── hero visual ── */
+.wsx{--ink:#1F2A2E;--card:rgba(255,255,255,.84);--box:#4F46E5;--boxw:#EEF2FF;--val:#C2255C;--I:#C2410C;--M:#1F6FB2;--A:#2E7A4C;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(79,70,229,.16);box-shadow:0 10px 30px rgba(50,40,140,.1)}
+html.dark .wsx{--ink:#E8EEF4;--card:rgba(20,28,38,.84);--box:#A5B4FC;--boxw:rgba(129,140,248,.12);--val:#F783AC;--I:#FDBA74;--M:#8CBDEB;--A:#8FD1A8;border-color:#334155;box-shadow:none}
+.wsx-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wsx-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--box);background:color-mix(in srgb,var(--box) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wsx-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wsx-svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}
+.wsx-val rect{fill:var(--val)}
+.wsx-val text{font:700 19px 'Fraunces',Georgia,serif;fill:#fff;text-anchor:middle}
+html.dark .wsx-val text,html.dark .wsx-l{fill:#141c26}
+.wsx-it{font-style:italic}
+.wsx-box{fill:var(--boxw);stroke:var(--box);stroke-width:2.5;stroke-dasharray:7 5}
+.wsx-let{font:italic 600 34px 'Fraunces',Georgia,serif;fill:var(--box);text-anchor:middle}
+.wsx-drop{font:700 27px 'Fraunces',Georgia,serif;fill:var(--val);text-anchor:middle}
+.wsx-op{font:600 32px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wsx-sup{font:600 20px 'Fraunces',Georgia,serif;fill:var(--ink)}
+.wsx-t{font:600 25px 'Fraunces',Georgia,serif;fill:var(--ink)}
+.wsx-end{fill:var(--A)}
+.wsx-l{font:700 15px 'Atkinson Hyperlegible',sans-serif;fill:#fff;text-anchor:middle}
+.wsx-I{fill:var(--I)}.wsx-M{fill:var(--M)}.wsx-A{fill:var(--A)}
+.wsx-hI{fill:var(--I)}.wsx-hM{fill:var(--M)}
+.wsx-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wsx-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif}
+.wsx-kI{background:var(--I)}.wsx-kM{background:var(--M)}.wsx-kA{background:var(--A)}
+html.dark .wsx-k{color:#141c26}
+.wsx-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wsx-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wsx-btn:hover{border-color:var(--box)}
+.wsx-btn:focus-visible{outline:3px solid var(--box);outline-offset:2px}
+.wsx-btn--go{margin-left:auto;background:var(--box);border-color:var(--box);color:#fff}
+html.dark .wsx-btn--go{color:#141c26}
+/* steps: without JS the finished frame; with JS only what is switched on for this step */
+.wsx:not(.wsx-js) [data-until]{opacity:0}
+.wsx:not(.wsx-js) [data-cap]:not([data-cap="4"]){display:none}
+.wsx-js [data-at],.wsx-js [data-until]{opacity:0;transition:opacity .4s ease,transform .6s cubic-bezier(.3,1.5,.5,1)}
+.wsx-js .on{opacity:1}
+.wsx-drop,.wsx-ln{transform-box:fill-box;transform-origin:center}
+.wsx-js .wsx-drop:not(.on){transform:translateY(-64px) scale(.8)}
+.wsx-js .wsx-d2{transition-delay:.12s}
+.wsx-js .wsx-ln:not(.on){transform:translateX(-14px)}
+.wsx-js .wsx-let:not(.on){transform:scale(.4)}
+.wsx-let{transform-box:fill-box;transform-origin:center}
+.wsx-js [data-cap]{display:none}
+.wsx-js [data-cap].on{display:inline}
+.wsx[data-step="0"] .wsx-box{animation:wsx-pulse 1s ease-in-out}
+@keyframes wsx-pulse{50%{stroke-width:4}}
+.wsx-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wsx *{transition:none!important;animation:none!important}}
+@media print{.wsx{display:none}#ws-print-root .ws-sols ul:has(.wsu-row){row-gap:2pt}}
