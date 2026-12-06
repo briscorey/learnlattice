@@ -4,7 +4,7 @@ subjects: ["Science"]
 year_levels: ["Grade 7", "MYP Year 2"]
 resource_types: ["Investigation Pack"]
 difficulty: "meeting"
-duration: "2 lessons"
+duration: "over 3-4 weeks"
 math_topic: "Statistics"
 key-concepts: ["Energy", "Form"]
 game_url: "/games/quiz.html?embed=1"

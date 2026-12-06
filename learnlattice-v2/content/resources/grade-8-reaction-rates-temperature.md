@@ -53,6 +53,12 @@ misconceptions:
   - myth: "Stirring is the same as heating"
     why: "Both speed up dissolving"
     truth: "Stirring brings fresh solvent to the surface (increases contact). Heating increases particle energy. They affect rate through different mechanisms. Dissolving is also a physical change, not a chemical reaction."
+  - myth: "The tablet is just dissolving, not reacting"
+    why: "It disappears into the water like sugar"
+    truth: "The fizzing is a chemical reaction: an acid (citric acid) and sodium hydrogencarbonate in the tablet react once they dissolve, making carbon dioxide gas."
+  - myth: "Hot water has more particles, so it reacts faster"
+    why: "Hot feels like more of something"
+    truth: "Hot and cold water contain the same number of particles. In hot water the particles move faster, so they collide more often and more energetically."
 sentence_starters:
   approaching:
     - "At ___°C, the reaction took ___ seconds"
@@ -93,7 +99,7 @@ quick_check:
 differentiated:
   approaching: "Time the reaction at 5 temperatures. Plot a bar chart of temperature vs reaction time. Describe the pattern you see."
   meeting: "Plot a scatter graph with line of best fit. Explain the pattern using collision theory. Identify and explain whether the relationship is linear or non-linear."
-  exceeding: "Research the Arrhenius equation. Explain what activation energy means and why not ALL collisions lead to reactions. Calculate the rate change for a 20°C increase and compare with your experimental data."
+  exceeding: "Research the Arrhenius equation. Explain what activation energy means and why not ALL collisions lead to reactions. Calculate the rate change for a 20°C increase and compare with your experimental data. Then carry out the surface area extension and compare which factor changed the time more."
 journal_prompts:
   - "Why do we store food in the fridge? Connect your answer to today's investigation."
   - "If you wanted a glow stick to last all night at a concert, what would you do? Why?"
@@ -137,6 +143,12 @@ Prepare five beakers with 100 mL of water at different temperatures:
 - Water at 60°C can scald. The teacher prepares and carries the hot beaker; students do not handle boiling water.
 - Alka-Seltzer contains aspirin. Do not taste the tablets or the solution, and pour the solutions away at the end.
 
+### Variables
+
+- **Independent:** temperature of the water
+- **Dependent:** time for the fizzing to stop
+- **Controlled:** volume of water (100 mL), brand and size of tablet (whole tablets only), beaker size, no stirring
+
 ### Method
 
 1. Measure the **exact** temperature of each beaker
@@ -175,6 +187,21 @@ Both effects combine to dramatically increase the rate. This is **collision theo
 
 A useful rule of thumb: for every **10°C increase**, the reaction rate approximately **doubles**. This is why the graph curves: it follows an exponential pattern, not a linear one.
 
+Watch for students who reason "40°C is twice 20°C, so it should be twice as fast". The Celsius scale starts at an arbitrary zero (the freezing point of water), so doubling a °C number does not double the particles' energy.
+
+---
+
+## Extension: Surface Area
+
+Once the temperature data is in, keep the temperature fixed (room temperature water) and change the surface area instead:
+
+- a whole tablet
+- a tablet broken in half
+- a tablet broken into quarters
+- a crushed tablet
+
+Time each one in the same way. **The crushed tablet reacts fastest.** More surface area means more particles are exposed to the water at once, so there are more collisions per second. Groups that finish early can compare which factor, temperature or surface area, changed the time more, and how fair each test was.
+
 ---
 
 ## Teaching Notes
@@ -183,6 +210,10 @@ This is one of the cleanest investigations in MYP Chemistry. The results are rel
 
 The most common student error is measuring temperature AFTER the reaction starts, by which time the tablet has changed the water temperature. Measure temperature just before adding the tablet.
 
-Use whole Alka-Seltzer tablets, not halves. If tablets are broken unevenly, surface area becomes a confounding variable. For the same reason, do not crush them.
+Use whole Alka-Seltzer tablets, not halves, in the temperature test. If tablets are broken unevenly, surface area becomes a confounding variable. For the same reason, do not crush them; save broken and crushed tablets for the surface area extension, where surface area is the variable being changed.
+
+Judging when the fizzing "stops" is subjective. Agree a clear end point as a class (for example, the moment the last piece of tablet disappears) and discuss it in the evaluation. Strong Criterion C answers name this as a limitation.
+
+The fizzing is visible, audible and timed: three channels of data. Students build their understanding of reaction rates from direct experience before meeting collision theory, which is Papert's constructionism in action. Because the graph is reliably non-linear, students who expect a straight line (y = mx + c) are surprised, and that surprise creates a genuine need to understand why.
 
 The extension to everyday life is rich: refrigeration, cooking, glow sticks (cool them to make them last longer), hand warmers, and engine design.

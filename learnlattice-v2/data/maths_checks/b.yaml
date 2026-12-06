@@ -114,11 +114,6 @@
   what: Teacher block closing tag not indented (indented closing div renders as a code block)
   forbid: ["\n\n    </div>\n"]
 
-- page: resources/geometry-review-g6
-  what: Em-dash damage in title and stage headings repaired
-  contains: ['title: "Geometry Review Game: MYP Criterion A (Grade 6)"', "**Stage 1: Perimeter.**"]
-  forbid: ["Geometry Review. Grade 6", "**Stage 1. Perimeter**."]
-
 - page: resources/grade-6-place-value-detectives
   what: Raw single-dollar maths removed; template hook replaced
   forbid: ["$111$", "What makes place value detectives worth investigating?", "related to place value detectives"]

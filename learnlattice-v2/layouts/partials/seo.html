@@ -203,7 +203,11 @@
 {{- $isoDuration := "" -}}
 {{- with .Params.duration -}}
   {{- $d := . | lower -}}
-  {{- if in $d "1 lesson" }}{{ $isoDuration = "PT50M" }}
+  {{- if hasPrefix $d "over " }}
+    {{- /* multi-week investigations: "over 3 weeks", "over 2–4 weeks" (first number), "over several weeks" (3) */ -}}
+    {{- $w := "3" -}}{{- with findRE `\d+` $d 1 }}{{ $w = index . 0 }}{{ end -}}
+    {{- $isoDuration = printf "P%sW" $w -}}
+  {{- else if in $d "1 lesson" }}{{ $isoDuration = "PT50M" }}
   {{- else if in $d "1–2" }}{{ $isoDuration = "PT90M" }}
   {{- else if in $d "2 lesson" }}{{ $isoDuration = "PT100M" }}
   {{- else if in $d "2–3" }}{{ $isoDuration = "PT130M" }}
@@ -348,47 +352,6 @@
 </script>
 
 {{- else }}
-{{/* Check for conference page */}}
-{{- $isConference := in .RelPermalink "beijing-2026" -}}
-{{- if $isConference }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "EducationEvent",
-  "name": "AI in Action 2026 | How One Teacher Built 222 MYP Investigations",
-  "description": "{{ $desc | truncate 300 }}",
-  "url": "{{ $url }}",
-  "startDate": "2026-05-09T09:00:00+08:00",
-  "endDate": "2026-05-09T17:00:00+08:00",
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "location": {
-    "@type": "Place",
-    "name": "International School of Beijing",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Beijing",
-      "addressCountry": "CN"
-    }
-  },
-  "organizer": {
-    "@type": "Organization",
-    "name": "EARCOS",
-    "url": "https://www.earcos.org/"
-  },
-  "performer": {
-    "@type": "Person",
-    "name": "Corey Zocchi",
-    "jobTitle": "MYP Mathematics & Science Teacher"
-  },
-  "about": {
-    "@type": "WebSite",
-    "name": "LearnLattice",
-    "url": "{{ .Site.BaseURL }}"
-  }
-}
-</script>
-{{- else }}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -403,7 +366,6 @@
   }
 }
 </script>
-{{- end }}
 {{- end }}
 
 {{/* ── BreadcrumbList structured data (all non-home pages) ── */}}

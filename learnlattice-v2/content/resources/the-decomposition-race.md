@@ -19,7 +19,7 @@ global-contexts:
   - "Globalization and Sustainability"
 statement_of_inquiry: "Decomposition is a biological process driven by living organisms, and materials that decomposers cannot break down accumulate in the environment."
 difficulty: "meeting"
-duration: "1 lesson"
+duration: "over 6 weeks"
 hook: "Bury a banana peel and a plastic bag side by side. Check back every week for six weeks. One shrinks away to almost nothing. The other looks exactly the same. Why?"
 warmup: "Sort these items by how long you think they take to decompose: banana peel, newspaper, plastic bottle, aluminium can, glass bottle, apple core, cotton t-shirt."
 seo_title: "The Decomposition Race | MYP Ecology | Grade 7-8"

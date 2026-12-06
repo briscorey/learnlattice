@@ -36,7 +36,7 @@ teacher_moves:
 - title: Measure on the same days
   description: Set a class schedule for measurements. Consistent timing makes data comparable. Inconsistent timing makes it worthless.
 difficulty: approaching
-duration: "2 lessons"
+duration: "over 2 weeks"
 hook: "Same seeds, same day, different results. What happened?"
 warmup: "Show two bean seedlings from the same packet: one tall, pale and thin, one shorter, green and sturdy. Ask: which one is 'winning'? What do you think each one was given?"
 timeline: '0-10 min: Hook and the race rules. | 10-20 min: Groups choose their variable and write a prediction. | 20-45 min: Plant seeds and label pots. | 45-50 min: Set the measuring schedule. | Every 2 days for 2 weeks: 10-minute measurements. | Final lesson: pool data and tiered tasks.'

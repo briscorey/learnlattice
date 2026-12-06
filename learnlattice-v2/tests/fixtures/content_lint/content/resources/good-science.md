@@ -4,7 +4,7 @@ subjects: ["Physics", "Science"]
 year_levels: ["Grade 9", "MYP Year 4"]
 resource_types: ["Investigation Pack"]
 difficulty: "approaching"
-duration: "20 minutes"
+duration: "over 2–4 weeks"
 key-concepts: ["Systems"]
 game_url: "/games/quiz.html?embed=1"
 description: "A 3-question review of forces."

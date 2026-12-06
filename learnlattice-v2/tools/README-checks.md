@@ -105,7 +105,7 @@ Maths front-matter conventions (on `content/resources` pages whose `subjects` in
 | `fm-maths-type` | `resource_types[0]` is one of the 11 maths types (Thinking Task, Three-Act Task, Investigation, Criterion B Pack, Summative Task, Exemplar, IDU, Explainer, Worked Example, Maths Lab, Game); no Investigation Pack / Visual Explainer |
 | `fm-legacy-type` | `Interactive Game` / `Exam Revision` anywhere on the site: layouts read `Game` (revision games are found by `game_url` under `/games/revision/`) |
 | `fm-difficulty` | `approaching`, `meeting` or `exceeding` (required on maths pages); `tier: standard\|extended` only on Grade 9/10 pages |
-| `fm-duration` | required on maths pages; `1 lesson`, `N lessons`, `N–M lessons` (en dash, the message suggests it) or `N minutes` |
+| `fm-duration` | required on maths pages, checked wherever it is set; `1 lesson`, `N lessons`, `N–M lessons` (en dash, the message suggests it) or `N minutes`; for investigations that genuinely run over several weeks or across days of observation (daily observations, cultures, rusting, decomposition) `over 1 week`, `over N weeks`, `over N–M weeks` or `over several weeks` (the schema.org `timeRequired` becomes `PnW`) |
 | `fm-singular-taxonomy` | `key_concept` / `global_context` (site-wide): use `key-concepts` / `global-contexts` |
 | `fm-branch` | maths-only pages: a branch tag (Number, Algebra, Geometry & Trigonometry, Statistics & Probability) and a valid `reasoning_branch` |
 | `fm-maths-title` | `<Name>: MYP Criterion X (Grade n)`, `<Name>: MYP Criteria A, B and C (Grades n–m)` or `<Name> (Grades n–m)`; max 75 characters; the grade range equals min–max of `year_levels`; `Grade`/`Grades` agrees; every criterion letter is tagged `Criterion X` |

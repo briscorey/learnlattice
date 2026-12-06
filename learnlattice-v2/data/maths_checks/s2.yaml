@@ -189,18 +189,18 @@
   contains: ["about 970 m"]
   forbid: ["Over a kilometre", "the Sun would be over a kilometre away", "tiny grain of sand"]
 
-# ---- the-quadrat-investigation ----
-- page: resources/the-quadrat-investigation
+# ---- the-quadrat-investigation (merged into investigating-biodiversity-in-two-habitats, Dec 2026) ----
+- page: resources/investigating-biodiversity-in-two-habitats
   what: Simpson's index worked example, shaded quadrat (12, 8, 5, 3, 2)
   compute: "1 - sum((x / 30) ** 2 for x in [12, 8, 5, 3, 2])"
   fmt: ".2f"
   expect: "0.73"
-- page: resources/the-quadrat-investigation
+- page: resources/investigating-biodiversity-in-two-habitats
   what: Simpson's index worked example, lawn quadrat (26, 2, 1, 1)
   compute: "1 - sum((x / 30) ** 2 for x in [26, 2, 1, 1])"
   fmt: ".2f"
   expect: "0.24"
-- page: resources/the-quadrat-investigation
+- page: resources/investigating-biodiversity-in-two-habitats
   what: Random coordinates replace throwing the quadrat over the shoulder (safety and bias)
   contains: ["random numbers", "a flying metal or wooden frame can hurt someone"]
   forbid: ["throw it over your shoulder", "Throwing the quadrat over the shoulder is the standard"]
@@ -388,10 +388,10 @@
   expect: "8.4"
   forbid: ["Tokyo: 14:03:22", "If Station A detected the earthquake 50 seconds before Station B"]
 
-# ---- the-fizzing-tablet-race ----
-- page: resources/the-fizzing-tablet-race
-  what: Safety (aspirin, eye protection) and real misconceptions
-  contains: ["contain aspirin", "The tablet is just dissolving, not reacting"]
+# ---- the-fizzing-tablet-race (merged into grade-8-reaction-rates-temperature, Dec 2026) ----
+- page: resources/grade-8-reaction-rates-temperature
+  what: Absorbed fizzing-tablet page, real misconceptions, variables and surface area extension kept, old errors stay out
+  contains: ["The tablet is just dissolving, not reacting", "Hot water has more particles, so it reacts faster", "## Extension: Surface Area", "**Dependent:** time for the fizzing to stop"]
   forbid: ["Antacid tablets are cheap, dramatic, and safe.", "y = mx + b"]
 
 # ---- the-invisible-thread-ecology-investigation ----
