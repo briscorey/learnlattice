@@ -215,7 +215,7 @@ outside or two parts to simplify, no letter term cancels), no question repeats w
 rebuild identically, versions differ, the parser accepts equivalent forms (`15 + 6x`, `6*x+15`, unicode minus,
 `x^2`, `x²`) and rejects wrong ones, including the classic mistakes (3(x + 2) = 3x + 2 gets "multiply every term";
 the brackets still there; right value but not simplified), 4,000 fuzzed inputs never crash it, the engine plus
-skill stay under budget (engine.js ≤ 32 KB, each skill file ≤ 14 KB, unminified; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
+skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
 
 **Adding a skill:** add it to `data/worksheets.yaml` (`status: soon` shows "coming soon" with no link; `live`
 needs `url`), write `static/js/worksheets/<id>.js` (register levels with `templates: [{w, make(rng)}]` and a
@@ -278,6 +278,25 @@ SHA-256 of the PDF); the pages read the page count and size from it.
 
 To open sales later: set the pack's `status: live`, `price` and `buy_url` in `data/shop.yaml`, and set the skill page's
 `paid_pack_cta` (for example "Get the pack").
+
+### Pinterest pins (`tools/gen_pins.py`, `static/img/pins/`, `docs/marketing/`)
+
+Two 1000×1500 pins per live generator, made from the generator itself: `<id>-1.png` ("Free … worksheet generator",
+a real question and answer at bronze, silver and gold) and `<id>-2.png` (a worked example in the engine's own steps,
+drawn as an area model or a balance when the question allows, plus a common mistake with the exact hint the online
+mode gives for it). The engine runs in Node at the fixed seed `SHARE`; the pins are HTML with the site fonts, colours
+and the skill's `ws-<id>.css`, screenshotted with Playwright + Chrome. The script also writes `docs/marketing/pins.md`
+(title, description, tracked link, alt text and boards for each pin). `docs/marketing/posts.md` is hand-written.
+
+- **New generator:** flip it to `status: live` in `data/worksheets.yaml`, then `python3 tools/gen_pins.py` (or
+  `--only <id> --shots /tmp/pins-shots` to look first). Commit the PNGs, `static/img/pins/pins.json` and `pins.md`.
+  Optional nicer headline and keywords: the `COPY` table at the top of the script.
+- **After an engine or skill change** the check names the stale pins; rerun the script.
+
+| Check | Fails when | Fix |
+|---|---|---|
+| `python3 tools/gen_pins.py --check [PUBLIC_DIR]` | a live skill has no pin, a pin is stale (what it would show, hashed in `pins.json`, changed: engine, skill, yaml entry or design), a PNG was edited by hand, is not 1000×1500 or is over 400 KB, a pin exists for a skill that is not live, the pin URL is not a page (in `PUBLIC_DIR` if given, otherwise in `content/`), or `pins.md` lacks the pin, a title ≤ 100, a description ≤ 500 or the `utm_source=pinterest&utm_medium=social&utm_campaign=worksheets` link | `python3 tools/gen_pins.py` (needs Node, Playwright for Python, Chrome, Pillow) |
+| `python3 tests/gen_pins.test.py` | the check itself misses a broken fake site (Node, Pillow; no browser) | fix `gen_pins.py` |
 
 ## Page speed (`tools/check_perf.py`, `tools/gen_critical_css.py`)
 

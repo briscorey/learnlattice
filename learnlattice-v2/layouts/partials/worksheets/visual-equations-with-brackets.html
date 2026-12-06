@@ -1,0 +1,90 @@
+{{- /* worksheets/visual-equations-with-brackets.html: the animated diagram at the top of the equations with brackets page.
+   3(x + 2) = 21: the bracket unpacks into an area model (3 rows of x + 2, so 3x and 6), the two pieces land on a balance
+   scale against 21, then 6 comes off both sides: 3x = 15, x = 5. About 4 s. Inline SVG + CSS
+   (static/css/ws-equations-with-brackets.css) + a few lines of JS, no libraries. Plays once when it scrolls into view,
+   then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished still frame and every
+   step is still reachable with Back / Next. Same pattern as visual-solving-equations.html. */ -}}
+<figure class="wbv ws-vis" id="wbv" data-step="3" aria-labelledby="wbv-t">
+  <figcaption class="wbv-head"><span class="wbv-kind">Unpack, then balance</span><b id="wbv-t">Expand the bracket first</b></figcaption>
+  <svg class="wbv-svg" viewBox="0 0 400 286" role="img" aria-labelledby="wbv-alt">
+    <title id="wbv-alt">3(x + 2) = 21. The bracket unpacks into a rectangle 3 tall and x + 2 wide, made of a 3x piece and a 6 piece, so 3(x + 2) = 3x + 6. The two pieces drop onto a balance scale against 21. Taking 6 off both sides leaves 3x = 15, so x = 5.</title>
+    <g class="wbv-eqs" aria-hidden="true">
+      <text class="wbv-eq" x="200" y="32" data-at="0" data-until="0"><tspan class="wbv-k">3</tspan>(<tspan class="wbv-x">x</tspan>&#160;+&#160;2)&#160;=&#160;21</text>
+      <text class="wbv-eq" x="200" y="32" data-at="1" data-until="1"><tspan class="wbv-k">3</tspan>(<tspan class="wbv-x">x</tspan>&#160;+&#160;2)&#160;=&#160;<tspan class="wbv-k">3</tspan><tspan class="wbv-x">x</tspan>&#160;+&#160;6</text>
+      <text class="wbv-eq" x="200" y="32" data-at="2" data-until="2">3<tspan class="wbv-x">x</tspan>&#160;+&#160;6&#160;=&#160;21</text>
+      <text class="wbv-eq wbv-eq-end" x="200" y="32" data-at="3">3<tspan class="wbv-x">x</tspan>&#160;=&#160;15,&#160;so&#160;<tspan class="wbv-x">x</tspan>&#160;=&#160;5</text>
+    </g>
+    <g class="wbv-scale">
+      <rect class="wbv-stand" x="150" y="270" width="100" height="10" rx="5"/>
+      <rect class="wbv-stand" x="196" y="176" width="8" height="96" rx="4"/>
+      <g class="wbv-beam">
+        <rect class="wbv-bar" x="50" y="168" width="300" height="8" rx="4"/>
+        <circle class="wbv-pivot" cx="200" cy="172" r="9"/>
+        <g class="wbv-pan wbv-pan-l"><path class="wbv-str" d="M95 174 L50 240 M95 174 L140 240"/><path class="wbv-dish" d="M40 240 H150 Q147 256 128 258 H62 Q43 256 40 240 Z"/></g>
+        <g class="wbv-pan wbv-pan-r">
+          <path class="wbv-str" d="M305 174 L260 240 M305 174 L350 240"/><path class="wbv-dish" d="M250 240 H360 Q357 256 338 258 H272 Q253 256 250 240 Z"/>
+          <g class="wbv-num"><rect x="277" y="204" width="56" height="36" rx="8"/><text x="305" y="229" data-at="2" data-until="2">21</text><text x="305" y="229" data-at="3">15</text></g>
+        </g>
+      </g>
+    </g>
+    <g class="wbv-area">
+      <g class="wbv-dims" aria-hidden="true">
+        <text class="wbv-dim" x="190" y="60"><tspan class="wbv-x">x</tspan></text>
+        <text class="wbv-dim" x="284" y="60">2</text>
+        <circle class="wbv-kdot" cx="104" cy="104" r="17"/><text class="wbv-ktxt" x="104" y="111">3</text>
+      </g>
+      <g class="wbv-rx"><rect class="wbv-px" x="130" y="68" width="120" height="72" rx="6"/></g>
+      <g class="wbv-r2 wbv-off" data-until="2"><rect class="wbv-p2" x="254" y="68" width="60" height="72" rx="6"/></g>
+      <path class="wbv-rows" d="M130 92h120M130 116h120M254 92h60M254 116h60" aria-hidden="true"/>
+      <g class="wbv-in" aria-hidden="true">
+        <text class="wbv-lab" x="190" y="112">3<tspan class="wbv-xi">x</tspan></text>
+        <text class="wbv-lab wbv-off" x="284" y="112" data-until="2">6</text>
+      </g>
+      <g class="wbv-packed" aria-hidden="true">
+        <text class="wbv-lab" x="190" y="86"><tspan class="wbv-xi">x</tspan></text><text class="wbv-lab" x="284" y="86">2</text>
+      </g>
+    </g>
+    <g class="wbv-chips" aria-hidden="true">
+      <g class="wbv-chip wbv-c-k" data-at="0" data-until="0"><rect x="70" y="66" width="52" height="26" rx="13"/><text x="96" y="84">3 ×</text></g>
+      <g class="wbv-chip wbv-c-sub" data-at="3"><rect x="66" y="132" width="58" height="26" rx="13"/><text x="95" y="150">− 6</text></g>
+      <g class="wbv-chip wbv-c-sub" data-at="3"><rect x="276" y="132" width="58" height="26" rx="13"/><text x="305" y="150">− 6</text></g>
+    </g>
+  </svg>
+  <p class="wbv-cap" aria-live="polite">
+    <span data-cap="0"><b class="wbv-kk">3</b>(<i>x</i> + 2) means 3 lots of <i>x</i> + 2.</span>
+    <span data-cap="1">Unpack it: the <b class="wbv-kk">3</b> multiplies <em>both</em> parts. 3 × <i>x</i> = 3<i>x</i> and 3 × 2 = 6.</span>
+    <span data-cap="2">Now it is a balance: 3<i>x</i> + 6 = 21.</span>
+    <span data-cap="3">Take 6 off both sides: 3<i>x</i> = 15, so <b><i>x</i> = 5</b>. Check: 3(5 + 2) = 21.</span>
+  </p>
+  <div class="wbv-btns" hidden>
+    <button type="button" class="wbv-btn" data-wbv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wbv-btn" data-wbv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wbv-btn wbv-btn--go" data-wbv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wbv');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=3,timer=null,played=false,els=f.querySelectorAll('[data-at],[data-until]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++){var a=+(els[i].getAttribute('data-at')||0),u=els[i].getAttribute('data-until');
+      els[i].classList.toggle('on',a<=step&&(u===null||step<=+u));}
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wbv-nt');show(0);void f.offsetWidth;f.classList.remove('wbv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},1050);})();}
+  f.classList.add('wbv-js');f.querySelector('.wbv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wbv-play]').addEventListener('click',play);
+  f.querySelector('[data-wbv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wbv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

@@ -31,7 +31,7 @@ jobs:
           python-version: "3.12"
       - name: Install PyYAML (and python-docx, matplotlib, pandoc for the Word pack tests)
         run: |
-          python -m pip install --quiet pyyaml python-docx matplotlib
+          python -m pip install --quiet pyyaml python-docx matplotlib pillow
           sudo apt-get install -y --no-install-recommends pandoc >/dev/null
 
       - uses: actions/setup-node@v4
@@ -45,6 +45,7 @@ jobs:
           python3 tests/gen_packs.test.py
           python3 tests/check_offers.test.py
           python3 tests/check_perf.test.py
+          python3 tests/gen_pins.test.py
 
       - name: Word packs match their pages (static/downloads/packs, tools/check_packs.py)
         if: always()
@@ -75,6 +76,15 @@ jobs:
       - name: Solving equations generator tests
         if: always()
         run: node tests/worksheets-equations.test.js
+      - name: Simplifying expressions generator tests
+        if: always()
+        run: node tests/worksheets-simplifying.test.js
+      - name: Equations with brackets generator tests
+        if: always()
+        run: node tests/worksheets-equations-brackets.test.js
+      - name: Substitution generator tests
+        if: always()
+        run: node tests/worksheets-substitution.test.js
 
       - name: Set up Hugo 0.142.0 extended (same as the site)
         uses: peaceiris/actions-hugo@v3
@@ -94,3 +104,7 @@ jobs:
       - name: Performance budget (bytes per page type, no render-blocking third parties, image sizes, content-versioned assets, critical CSS current)
         if: always() && steps.build.outcome == 'success'
         run: python3 tools/check_perf.py -v "$RUNNER_TEMP/public"
+
+      - name: Pinterest pins match the generators (static/img/pins, tools/gen_pins.py)
+        if: always() && steps.build.outcome == 'success'
+        run: python3 tools/gen_pins.py --check "$RUNNER_TEMP/public"

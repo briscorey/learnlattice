@@ -36,19 +36,34 @@ skills:
     levels: ["One step, whole-number answers", "Two steps, negatives too", "Letter on both sides, fractions"]
   - id: equations-with-brackets
     title: Equations with brackets
-    status: soon
+    status: live
+    url: /worksheets/algebra/equations-with-brackets/
     branch: Algebra
     grades: "Grades 7–9"
+    tags: ["MYP Years 2–4", "GCSE", "Common Core 7.EE.B.4a, 8.EE.C.7b"]
+    blurb: "From 3(x + 2) = 21 to 4(2x − 1) = 3(x + 2) + 1: expand, balance and check, in bronze, silver and gold."
+    sample: "3(x + 2) = 21, so x = 5"
+    levels: ["a(x + b) = c, whole-number answers", "Negatives, a step after expanding", "Brackets on both sides, fractions"]
   - id: simplifying-expressions
     title: Simplifying expressions (collecting like terms)
-    status: soon
+    status: live
+    url: /worksheets/algebra/simplifying-expressions/
     branch: Algebra
     grades: "Grades 6–8"
+    tags: ["MYP Years 1–3", "GCSE", "Common Core 6.EE.A.3, 7.EE.A.1"]
+    blurb: "From 3a + 5a to 3x² + 2x − x² + 5x: collect like terms, with worked solutions that colour each family."
+    sample: "4x + 7 + 2x − 3 = 6x + 4"
+    levels: ["One letter and numbers", "Two or three letters, negatives", "Powers, ab and ba, × and ÷"]
   - id: substitution
     title: Substitution into expressions
-    status: soon
+    status: live
+    url: /worksheets/algebra/substitution/
     branch: Algebra
     grades: "Grades 6–8"
+    tags: ["MYP Years 1–3", "GCSE", "Common Core 6.EE.A.2c"]
+    blurb: "From 3x + 4 when x = 5 to v = u + at: negatives in brackets, BIDMAS step by step, exact answers."
+    sample: "x² − 3x when x = −2 is 10"
+    levels: ["Positive whole numbers", "Negatives, powers, BIDMAS", "Formulas, decimals, fractions"]
   - id: expanding-double-brackets
     title: Expanding double brackets
     status: soon

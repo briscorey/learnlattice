@@ -1,0 +1,88 @@
+/* Simplifying expressions generator only (loaded by layouts/partials/worksheets/skill-css.html). Each family of like
+   terms gets a highlighter colour (sx-f0 to sx-f5, from static/js/worksheets/simplifying-expressions.js) in worked
+   solutions, answers and hints; the animated tiles are layouts/partials/worksheets/visual-simplifying-expressions.html.
+   The paper preview stays light in dark mode, so the paper keeps the light highlighters; online mode and the hero
+   switch to the dark set. */
+.ws,#ws-print-root{
+  --sx0:#FFE873;--sx0i:#7A5A00;--sx1:#FFC7DC;--sx1i:#A3184F;--sx2:#BFE3FF;--sx2i:#1B5594;
+  --sx3:#C3F0CC;--sx3i:#17703A;--sx4:#FFD2AE;--sx4i:#A3460B;--sx5:#E2D4FF;--sx5i:#5D35B0}
+html.dark .ws-gen--online,html.dark .wsv-simp{
+  --sx0:rgba(255,224,90,.30);--sx0i:#FFE57A;--sx1:rgba(255,140,185,.28);--sx1i:#FF9FC4;--sx2:rgba(110,185,255,.28);--sx2i:#9CCBFF;
+  --sx3:rgba(110,220,140,.26);--sx3i:#8FE3A6;--sx4:rgba(255,160,90,.28);--sx4i:#FFB98A;--sx5:rgba(180,150,255,.30);--sx5i:#CDB8FF}
+.sx-f0{--sx:var(--sx0);--sxi:var(--sx0i)}.sx-f1{--sx:var(--sx1);--sxi:var(--sx1i)}.sx-f2{--sx:var(--sx2);--sxi:var(--sx2i)}
+.sx-f3{--sx:var(--sx3);--sxi:var(--sx3i)}.sx-f4{--sx:var(--sx4);--sxi:var(--sx4i)}.sx-f5{--sx:var(--sx5);--sxi:var(--sx5i)}
+
+/* a highlighter stroke: slightly ragged ends, the ink stays readable on top */
+mark.sx-t{color:inherit;padding:.04em .3em .02em;margin:0 .02em;border-radius:.42em .28em .46em .3em;white-space:nowrap;
+  background:linear-gradient(100deg,transparent 0,var(--sx) .18em,var(--sx) calc(100% - .18em),transparent 100%),var(--sx);
+  background-size:100% 86%;background-position:0 70%;background-repeat:no-repeat;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* worked solutions: highlighter tiles, the family's ink for the result */
+.ws-sols .ws-st-col,.ws-sols .ws-st-grp,.ws-sols .ws-st-pre{font-size:1.06em;line-height:1.75}
+.ws-sols .ws-st-cmb{line-height:1.75}
+.ws-sols .ws-st-cmb mark:last-of-type{font-weight:700;color:var(--sxi)}
+.ws-sols .ws-st-cmb .ws-note{margin-left:.2em}
+.ws-sols .ws-st-note{font-family:'Atkinson Hyperlegible',sans-serif;font-size:.86em;color:#5C6366;font-style:italic}
+.ws-sols .ws-st-note::before{content:"💡 ";font-style:normal}
+.ws-sols .ws-st-head:first-child{margin-top:0}
+.ws-sols>li:has(.ws-st-col){border-left-color:#E0A800}
+.ws-sol-a mark.sx-t{font-weight:700;color:var(--sxi)}
+/* answer key: coloured ink only (calmer on a full page of answers) */
+.ws-key mark.sx-t{background:none;padding:0;margin:0;color:var(--sxi);font-weight:700}
+/* online feedback */
+.ws-fb mark.sx-t{font-weight:700;color:var(--sxi)}
+
+/* ── animated tiles: colour, group, combine ── */
+.wsv-simp{margin:0;padding:14px 16px 12px;border-radius:22px;background:color-mix(in srgb,var(--mh-card) 82%,transparent);
+  border:1px solid var(--mh-line);box-shadow:0 12px 30px rgba(31,42,46,.08)}
+html.dark .wsv-simp{box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.wsv-simp svg{display:block;width:100%;height:auto;overflow:visible}
+.wsv-simp text{font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:600;fill:var(--mh-ink);text-anchor:middle}
+.wsv-simp .v-it{font-style:italic}
+.wsv-simp .v-t rect{stroke-width:2}
+.wsv-simp .v-a rect{fill:var(--sx0);stroke:var(--sx0i)}.wsv-simp .v-a text{fill:var(--sx0i)}
+.wsv-simp .v-b rect{fill:var(--sx1);stroke:var(--sx1i)}.wsv-simp .v-b text{fill:var(--sx1i)}
+.wsv-simp .v-n rect{fill:var(--sx2);stroke:var(--sx2i)}.wsv-simp .v-n text{fill:var(--sx2i)}
+.wsv-simp .v-tray rect{fill:none;stroke-width:2;stroke-dasharray:6 6;opacity:.8}
+.wsv-simp .v-tray text{font:700 15px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;stroke:none}
+.wsv-simp .v-tray .v-it{font-family:'Fraunces',Georgia,serif;font-size:17px}
+.wsv-simp .v-tray.v-a rect{fill:none}.wsv-simp .v-tray.v-b rect{fill:none}.wsv-simp .v-tray.v-n rect{fill:none}
+.wsv-simp .v-m text{font-size:24px;font-weight:700}
+.wsv-simp .v-m rect{stroke-width:3}
+.wsv-simp .v-cp{opacity:0}
+.wsv-simp .v-eq text{font-size:30px;font-weight:600}
+.wsv-simp .v-eq .v-ea{fill:var(--sx0i)}.wsv-simp .v-eq .v-eb{fill:var(--sx1i)}.wsv-simp .v-eq .v-en{fill:var(--sx2i)}
+.wsv-simp .v-arrow{stroke:var(--mh-muted);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.wsv-simp figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;font-size:14px;line-height:1.45;color:var(--mh-muted)}
+.wsv-simp figcaption mark.sx-t{color:var(--mh-ink);font-weight:700}
+.wsv-simp .wsv-replay{flex:none;font:700 13px/1 'Atkinson Hyperlegible',sans-serif;padding:8px 12px;min-height:36px;border-radius:999px;cursor:pointer;
+  color:var(--sx1i);background:var(--sx1);border:2px solid transparent}
+.wsv-simp .wsv-replay:hover{border-color:var(--sx1i)}
+.wsv-simp .wsv-replay:focus-visible{outline:3px solid var(--sx1i);outline-offset:2px}
+.wsv-simp:not(.is-armed) .wsv-replay{display:none}
+.wsv-n{white-space:nowrap}
+
+/* timeline (about 4 s): tiles drop in grey, take their colours, copies fly into the trays, pairs merge, the answer inks in */
+.wsv-simp .v-rt,.wsv-simp .v-m{transform-box:fill-box;transform-origin:50% 50%}
+.wsv-simp.is-armed:not(.is-play) :is(.v-rt,.v-tray,.v-m,.v-arrow){opacity:0}
+.wsv-simp.is-armed:not(.is-play) .v-eq text{fill-opacity:0}
+.wsv-simp.is-play .v-rt{animation:sxIn .45s calc(var(--i) * .07s) cubic-bezier(.2,.8,.2,1) both}
+.wsv-simp.is-play .v-rt rect{animation:sxTintR .45s calc(.6s + var(--i) * .06s) both}
+.wsv-simp.is-play .v-rt text{animation:sxTintT .45s calc(.6s + var(--i) * .06s) both}
+.wsv-simp.is-play .v-rt>g{animation:sxDim 2.3s 1.25s forwards}
+.wsv-simp.is-play .v-tray{animation:sxFade .45s 1.05s both}
+.wsv-simp.is-play .v-arrow{animation:sxFade .4s 1.1s both}
+.wsv-simp.is-play .v-cp{animation:sxFly 2s calc(1.25s + var(--f) * .1s) cubic-bezier(.45,.05,.25,1) both}
+.wsv-simp.is-play .v-m{animation:sxPop .5s calc(3.05s + var(--f) * .1s) cubic-bezier(.3,1.6,.5,1) both}
+.wsv-simp.is-play .v-eq text{animation:sxInk .6s 3.45s ease-out both}
+@keyframes sxIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes sxTintR{from{fill:var(--mh-line);stroke:var(--mh-muted)}}
+@keyframes sxTintT{from{fill:var(--mh-ink)}}
+@keyframes sxDim{0%{opacity:1}10%{opacity:.4}85%{opacity:.4}100%{opacity:1}}
+@keyframes sxFade{from{opacity:0}to{opacity:1}}
+@keyframes sxFly{0%{opacity:0;transform:none}6%{opacity:1;transform:none}50%{opacity:1;transform:translate(var(--dx),var(--dy))}
+  70%{opacity:1;transform:translate(var(--dx),var(--dy))}100%{opacity:0;transform:translate(calc(var(--dx) + var(--mx)),var(--dy))}}
+@keyframes sxPop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes sxInk{from{fill-opacity:0}to{fill-opacity:1}}
+@media (prefers-reduced-motion:reduce){.wsv-simp *{animation:none!important}}
+@media (max-width:640px){.wsv-simp{padding:10px}.wsv-simp figcaption{font-size:13px}}

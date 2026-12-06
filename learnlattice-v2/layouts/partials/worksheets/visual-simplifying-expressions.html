@@ -1,0 +1,46 @@
+{{- /* worksheets/visual-simplifying-expressions.html: animated like-term tiles for the simplifying generator (single.html
+       puts it in the hero). 3a + 5b + 4 + 2a − 2b + 3: the six tiles drop in, take a highlighter colour per family
+       (a terms, b terms, numbers), copies fly into three trays, each pair merges, and 5a + 3b + 7 inks in. The sign
+       travels with its tile. About 4 s, plays once when in view, Replay button. Inline SVG + CSS
+       (static/css/ws-simplifying-expressions.css), no libraries. Without JS or with reduced motion: the last frame. */ -}}
+<figure class="ws-vis wsv-simp" id="wsv-simp" aria-labelledby="wsv-simp-cap">
+  <svg viewBox="0 0 440 250" role="img" aria-labelledby="wsv-simp-t" focusable="false">
+    <title id="wsv-simp-t">Like terms as coloured tiles: 3a + 5b + 4 + 2a − 2b + 3 sorted into a terms, b terms and numbers, which combine to 5a + 3b + 7</title>
+    <g class="v-trays" aria-hidden="true">
+      <g class="v-tray v-a"><rect x="10" y="104" width="136" height="62" rx="14"/><text x="78" y="94"><tspan class="v-it">a</tspan>&#160;terms</text></g>
+      <g class="v-tray v-b"><rect x="152" y="104" width="136" height="62" rx="14"/><text x="220" y="94"><tspan class="v-it">b</tspan>&#160;terms</text></g>
+      <g class="v-tray v-n"><rect x="294" y="104" width="136" height="62" rx="14"/><text x="362" y="94">numbers</text></g>
+    </g>
+    <g class="v-row" aria-hidden="true">
+      <g class="v-rt v-t v-a" style="--i:0"><g><rect x="20" y="18" width="60" height="40" rx="10"/><text x="50" y="45">3<tspan class="v-it">a</tspan></text></g></g>
+      <g class="v-rt v-t v-b" style="--i:1"><g><rect x="88" y="18" width="60" height="40" rx="10"/><text x="118" y="45">+ 5<tspan class="v-it">b</tspan></text></g></g>
+      <g class="v-rt v-t v-n" style="--i:2"><g><rect x="156" y="18" width="60" height="40" rx="10"/><text x="186" y="45">+ 4</text></g></g>
+      <g class="v-rt v-t v-a" style="--i:3"><g><rect x="224" y="18" width="60" height="40" rx="10"/><text x="254" y="45">+ 2<tspan class="v-it">a</tspan></text></g></g>
+      <g class="v-rt v-t v-b" style="--i:4"><g><rect x="292" y="18" width="60" height="40" rx="10"/><text x="322" y="45">− 2<tspan class="v-it">b</tspan></text></g></g>
+      <g class="v-rt v-t v-n" style="--i:5"><g><rect x="360" y="18" width="60" height="40" rx="10"/><text x="390" y="45">+ 3</text></g></g>
+    </g>
+    <g class="v-merged" aria-hidden="true">
+      <g class="v-m v-t v-a" style="--f:0"><rect x="48" y="115" width="60" height="40" rx="10"/><text x="78" y="143">5<tspan class="v-it">a</tspan></text></g>
+      <g class="v-m v-t v-b" style="--f:1"><rect x="190" y="115" width="60" height="40" rx="10"/><text x="220" y="143">3<tspan class="v-it">b</tspan></text></g>
+      <g class="v-m v-t v-n" style="--f:2"><rect x="332" y="115" width="60" height="40" rx="10"/><text x="362" y="143">7</text></g>
+    </g>
+    <g class="v-cps" aria-hidden="true">
+      <g class="v-cp v-t v-a" style="--f:0;--dx:-4px;--dy:97px;--mx:32px"><rect x="20" y="18" width="60" height="40" rx="10"/><text x="50" y="45">3<tspan class="v-it">a</tspan></text></g>
+      <g class="v-cp v-t v-b" style="--f:1;--dx:70px;--dy:97px;--mx:32px"><rect x="88" y="18" width="60" height="40" rx="10"/><text x="118" y="45">+ 5<tspan class="v-it">b</tspan></text></g>
+      <g class="v-cp v-t v-n" style="--f:2;--dx:144px;--dy:97px;--mx:32px"><rect x="156" y="18" width="60" height="40" rx="10"/><text x="186" y="45">+ 4</text></g>
+      <g class="v-cp v-t v-a" style="--f:0;--dx:-144px;--dy:97px;--mx:-32px"><rect x="224" y="18" width="60" height="40" rx="10"/><text x="254" y="45">+ 2<tspan class="v-it">a</tspan></text></g>
+      <g class="v-cp v-t v-b" style="--f:1;--dx:-70px;--dy:97px;--mx:-32px"><rect x="292" y="18" width="60" height="40" rx="10"/><text x="322" y="45">− 2<tspan class="v-it">b</tspan></text></g>
+      <g class="v-cp v-t v-n" style="--f:2;--dx:4px;--dy:97px;--mx:-32px"><rect x="360" y="18" width="60" height="40" rx="10"/><text x="390" y="45">+ 3</text></g>
+    </g>
+    <path class="v-arrow" aria-hidden="true" d="M78 174v22m-6 -7l6 7 6 -7 M220 174v22m-6 -7l6 7 6 -7 M362 174v22m-6 -7l6 7 6 -7"/>
+    <g class="v-eq" aria-hidden="true"><text x="78" y="236" class="v-ea">5<tspan class="v-it">a</tspan></text><text x="149" y="236">+</text><text x="220" y="236" class="v-eb">3<tspan class="v-it">b</tspan></text><text x="291" y="236">+</text><text x="362" y="236" class="v-en">7</text></g>
+  </svg>
+  <figcaption id="wsv-simp-cap">
+    <span class="wsv-steps">Colour the like terms, group them, then combine each colour: <span class="wsv-n">3<i>a</i> + 5<i>b</i> + 4 + 2<i>a</i> − 2<i>b</i> + 3</span> = <span class="wsv-n"><mark class="sx-t sx-f0">5<i>a</i></mark> + <mark class="sx-t sx-f1">3<i>b</i></mark> + <mark class="sx-t sx-f2">7</mark></span>.</span>
+    <button type="button" class="wsv-replay" data-replay aria-label="Replay the animation"><span aria-hidden="true">↻</span> Replay</button>
+  </figcaption>
+</figure>
+<script>(function(){var v=document.getElementById('wsv-simp');if(!v||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+v.classList.add('is-armed');function play(){v.classList.remove('is-play');void v.getBoundingClientRect();v.classList.add('is-play');}
+v.querySelector('[data-replay]').addEventListener('click',play);
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();play();}},{threshold:.35});io.observe(v);}else play();})();</script>

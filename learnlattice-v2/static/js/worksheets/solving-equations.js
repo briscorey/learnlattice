@@ -4,19 +4,11 @@
 (()=>{
 'use strict';
 var L=typeof module!=='undefined'&&module.exports?require('./engine.js'):window.LLWS;
-var MI=L.MINUS,ONE=[1,1],ab=Math.abs;
-const gcd=(a,b)=>b?gcd(b,a%b):ab(a);
-function F(n,d){if(Array.isArray(n)) return n;d=d||1;if(d<0){n=-n;d=-d;} var g=gcd(n,d)||1;return [n/g,d/g];}
-const add=(a,b)=>F(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),neg=a=>[-a[0],a[1]],sub=(a,b)=>add(a,neg(b));
-const mul=(a,b)=>F(a[0]*b[0],a[1]*b[1]),div=(a,b)=>F(a[0]*b[1],a[1]*b[0]);
-const eq=(a,b)=>a[0]===b[0]&&a[1]===b[1],Z=a=>!a[0],abs=a=>[ab(a[0]),a[1]],val=a=>a[0]/a[1];
-function ends(a){var d=a[1];while(d%2===0) d /= 2;while(d%5===0) d /= 5;return d===1;} // terminating decimal
+var MI=L.MINUS,ONE=[1,1],ab=Math.abs,Fr=L.frac,gcd=L.gcd;
+// exact fractions [n, d] and the answer reader live in the engine (LLWS.frac, LLWS.readSolution, LLWS.checkNumber)
+const {F,add,neg,sub,mul,div,eq,Z,abs,val,ends}=Fr;
 const sg=a=>a[0]<0?MI:'',dc=(a,D)=>a[1]===1||(D&&ends(a)); // dc: printed without a fraction bar
-function nt(a,D){ // 3, −3, 5/2, or 2.5 when D (decimals shown)
-  var s=ab(a[0])+'',k=0;
-  if(a[1]>1&&D&&ends(a)){while(Math.pow(10,k)%a[1]) k++;s=ab(val(a)).toFixed(k);}else if(a[1]>1) s+='/'+a[1];
-  return sg(a)+s;
-}
+const nt=Fr.text;
 const fr=(t,b)=>`<span class="wse-fr"><span>${t}</span><span>${b}</span></span>`;
 const nh=(a,D)=>dc(a,D)?nt(a,D):sg(a)+fr(ab(a[0]),a[1]);
 const unit=(a,D)=>!dc(a,D)&&ab(a[0])===1; // x/d
@@ -76,28 +68,7 @@ function steps(q){
   return out;
 }
 
-// marking: x = 5, 5, 5 = x, −3, 5/2, 2 1/2, 2½, 2.5 (exact decimals only)
-function read(input,v){
-  var s=String(input == null?'':input).toLowerCase().replace(/[−–—﹣－]/g,'-').replace(/½/g,' 1/2').replace(/\s*\/\s*/g,'/').replace(/\s+/g,' ').trim(),p,m,y,eg=', for example '+v+' = 5.';
-  if(!s) return {err: 'Type your answer first.'};
-  if(s.length>30) return {err: 'That answer is too long. Type just the value'+eg};
-  if(s.indexOf('=')>=0){
-    p=s.split('=').map(t=>t.trim());
-    if(p.length>2) return {err: 'Use one equals sign'+eg};
-    if(/^[a-z]$/.test(p[0])){y=p[0];s=p[1];}else if(/^[a-z]$/.test(p[1])){y=p[1];s=p[0];}else if(!p[0]) s=p[1];
-    else return {err: 'Write the letter on one side and the number on the other'+eg};
-    if(y&&y!==v) return {err: 'This equation uses the letter '+v+'. Write '+v+' = your answer.'};
- }
-  if(/[a-z]/.test(s)) return {err: 'Give the value of '+v+eg};
-  if(/\.\.|…|\.$/.test(s)) return {err: 'Give the exact answer: write a fraction such as 1/3, not a recurring decimal.'};
-  var sn=s[0]==='-'?-1:1;
-  if((m=s.match(/^[+-]?(\d*)(?:\.(\d+))?$/))&&(m[1]||m[2])) return {n: F(sn*+(m[1]+(m[2]||'')),Math.pow(10,(m[2]||'').length)),d: !!m[2]};
-  if((m=s.match(/^[+-]?(?:(\d+) )?(\d+)\/(\d+)$/))){
-    var w=+(m[1]||0),t=+m[2],b=+m[3];
-    return b?{n: F(sn*(w*b+t),b),u: gcd(t,b)>1||(m[1]&&t>=b)}:{err: 'A fraction cannot have 0 on the bottom.'};
- }
-  return {err: 'Write a whole number, a fraction like 5/2 or a decimal like 2.5.'};
-}
+// marking: x = 5, 5, 5 = x, −3, 5/2, 2 1/2, 2½, 2.5 (exact decimals only): LLWS.readSolution
 // the usual mistakes, read from the equation once the letter is on one side: A·x + B = C
 function diagnose(q,x,Dx){
   var e=q.prompt,l=e.l,r=e.r,D=e.D||Dx,both=!Z(l.a)&&!Z(r.a),s=solve(e),st=s.list,h=[];
@@ -122,13 +93,7 @@ function diagnose(q,x,Dx){
   return (h[0]?h[0]+' ':'')+`<span class="wse-sub-ck">Substitute to check: if <i>${q.v}</i> = ${nh(x,D)}, the `+(both?`left side is ${nh(P.v,D)} but the right side is ${nh(R.v,D)}, so the scale is not level.`
    :`${X === P ? 'left' : 'right'} side is <span class="ws-m">${X.t} = ${nh(X.v,D)}</span>, not ${nh((X===P?R:P).v,D)}.`)+'</span>';
 }
-function check(q,input){
-  var r=read(input,q.v),no=(kind,feedback)=>({correct: false,kind,feedback});
-  if(r.err) return no('parse',r.err);
-  if(eq(r.n,q.answer)) return r.u?no('simplify','The value is right. Now simplify the fraction.'):{correct: true,feedback: 'Correct!'};
-  if(r.d&&!ends(q.answer)&&ab(val(r.n)-val(q.answer))<0.051) return no('round','Very close, but that decimal is rounded. This answer never stops as a decimal: write it as a fraction or a mixed number.');
-  return no('wrong',diagnose(q,r.n,r.d));
-}
+const check=(q,input)=>L.checkNumber(q.answer,L.readSolution(input,q.v),(x,d)=>diagnose(q,x,d));
 
 // levels: each template picks the solution first
 const S=(a,b,o)=>({a: F(a),b: F(b||0),o: o?1:0}),E=(l,r,v,D)=>({l,r,v: v||'x',D: D?1:0});
@@ -170,7 +135,7 @@ L.register({
   equation: true,
   tip: 'Type <kbd>x = 5</kbd>, <kbd>-3</kbd>, <kbd>5/2</kbd> or <kbd>2.5</kbd>.',
   instruction: {bronze: 'Solve each equation.',silver: 'Solve each equation.',gold: 'Solve each equation. Give exact answers: fractions are fine.'},
-  levels,util: {F,read,solve},
+  levels,util: {F,read: L.readSolution,solve},
   make: (e,level)=>{
     var dA=sub(e.l.a,e.r.a);
     if(Z(dA)) return null;

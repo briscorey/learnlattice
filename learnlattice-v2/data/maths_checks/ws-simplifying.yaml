@@ -1,0 +1,57 @@
+# Worked examples on the simplifying expressions generator page (agent S). The generated questions are checked by
+# tests/worksheets-simplifying.test.js; these pin the page text.
+- page: worksheets/algebra/simplifying-expressions
+  what: "Example 1: 4x + 2x = 6x and 7 − 3 = 4, so 4x + 7 + 2x − 3 = 6x + 4"
+  compute: "7 - 3"
+  fmt: "d"
+  expect: "4"
+  contains: ["So 4x + 7 + 2x − 3 = 6x + 4.", "4x + 2x = 6x", "7 − 3 = 4", "3a + 5a = 8a"]
+- page: worksheets/algebra/simplifying-expressions
+  what: "Example 1 common mistake: at x = 2 the question is 16, 6x + 4 is 16, 10x is 20"
+  compute: "4 * 2 + 7 + 2 * 2 - 3"
+  fmt: "d"
+  expect: "16"
+  contains: ["8 + 7 + 4 − 3 = 16", "12 + 4 = 16", "but 10x gives 20"]
+- page: worksheets/algebra/simplifying-expressions
+  what: "Example 2: x terms 5 + 2 − 1 = 6 and y terms −3 + 8 = 5, so 6x + 5y"
+  compute: "5 + 2 - 1"
+  fmt: "d"
+  expect: "6"
+  contains: ["So 5x − 3y + 2x + 8y − x = 6x + 5y.", "5x + 2x − x = 6x", "−3y + 8y = 5y", "writing 8x + 5y", "Writing 7x + 5y"]
+- page: worksheets/algebra/simplifying-expressions
+  what: "Example 2 negatives: 7 + 4 = 11 and −2 − 6 = −8, so 7 − 2m + 4 − 6m = 11 − 8m (the slip 2 − 6 gives −4)"
+  compute: "abs(-2 - 6)"
+  fmt: "d"
+  expect: "8"
+  contains: ["7 − 2m + 4 − 6m = 11 − 8m", "−2m − 6m = −8m", "writing 11 − 4m"]
+- page: worksheets/algebra/simplifying-expressions
+  what: "Example 3: 3 − 1 = 2 and 2 + 5 = 7, so 3x² + 2x − x² + 5x = 2x² + 7x"
+  compute: "3 - 1"
+  fmt: "d"
+  expect: "2"
+  contains: ["So 3x² + 2x − x² + 5x = 2x² + 7x.", "3x² − x² = 2x²", "2x + 5x = 7x"]
+- page: worksheets/algebra/simplifying-expressions
+  what: "Example 3 check at x = 2: the question and 2x² + 7x are 22, but 9x² is 36"
+  compute: "3 * 2**2 + 2 * 2 - 2**2 + 5 * 2"
+  fmt: "d"
+  expect: "22"
+  contains: ["12 + 4 − 4 + 10 = 22", "8 + 14 = 22", "9x² gives 36"]
+- page: worksheets/algebra/simplifying-expressions
+  what: "Example 3 ab and ba: 4 + 3 = 7 and −2 + 7 = 5, so 4ab − 2a + 3ba + 7a = 7ab + 5a"
+  compute: "-2 + 7"
+  fmt: "d"
+  expect: "5"
+  contains: ["4ab − 2a + 3ba + 7a = 7ab + 5a", "4ab + 3ba = 7ab"]
+- page: worksheets/algebra/simplifying-expressions
+  what: "Example 3 hidden ×: 2 × 3 = 6 and 4 + 6 = 10, so 4x + 2x × 3 − 5 = 10x − 5 (reading × as + gives 6x − 2)"
+  compute: "4 + 2 * 3"
+  fmt: "d"
+  expect: "10"
+  contains: ["4x + 2x × 3 − 5 = 4x + 6x − 5 = 10x − 5", "which gives 6x − 2"]
+- page: worksheets/algebra/simplifying-expressions
+  what: "Example 3 hidden ÷: 6 ÷ 2 = 3 and 3 + 5 = 8, so 6x ÷ 2 + 5x − 4 = 8x − 4"
+  compute: "6 // 2 + 5"
+  fmt: "d"
+  expect: "8"
+  contains: ["6x ÷ 2 + 5x − 4 = 3x + 5x − 4 = 8x − 4"]
+  forbid: ["9x² + 7x"]
