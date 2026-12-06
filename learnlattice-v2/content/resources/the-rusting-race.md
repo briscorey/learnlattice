@@ -23,7 +23,7 @@ global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Chemical change is not random: it depends on specific conditions that can be identified, controlled and predicted."
 difficulty: "approaching"
-duration: "1 lesson"
+duration: "over 1 week"
 hook: "A brand-new iron nail and a rusty one weigh different amounts. The rusty one is heavier. Where did the extra mass come from?"
 warmup: "Look at these two nails: one shiny, one rusty. What happened? Where did the rust come from? Did anything get added or removed?"
 timeline: "0-5 min: Warmup: observe the two nails | 5-15 min: Set up 5 test tubes with different conditions | 15-25 min: Predict which will rust fastest | 25-35 min: Discuss variables and controls | 35-45 min: Record Day 1 observations | Day 2-5: Daily 5-min observations | Day 5: Analyse results and conclude"

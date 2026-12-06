@@ -69,7 +69,7 @@
 
 /* ── Page banners and homepage glows (from refresh.css) → flat ─────────── */
 .hp-hero::before { display: none !important; }
-.subj-hero, .pf-hero, .eal-hero, .assess-hero, .bl-hero, .abt-hero, .gl-hero, .ab-hero, .concept-hero, .rubric-hero, .cmap-hero, .conf-hero {
+.subj-hero, .pf-hero, .eal-hero, .assess-hero, .bl-hero, .abt-hero, .gl-hero, .ab-hero, .concept-hero, .rubric-hero, .cmap-hero {
   background-image: none !important; background-color: var(--surface-warm) !important;
 }
 .hp-start-grid .hp-start-card { background: color-mix(in srgb, var(--tint) 7%, var(--surface-card)) !important; }

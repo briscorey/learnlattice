@@ -22,7 +22,7 @@ global-contexts:
   - "Identities and Relationships"
 statement_of_inquiry: "Microorganisms are invisible but their effects are measurable, and understanding them changes our daily behaviour."
 difficulty: "approaching"
-duration: "1 lesson"
+duration: "over 1 week"
 hook: "Your hands look clean right now. But each hand carries thousands to millions of bacteria. Can soap actually remove them?"
 warmup: "Look at your hands. Are they clean? How do you know? What would 'clean' mean to a scientist?"
 timeline: "0-5 min: Warmup: what does clean mean? | 5-15 min: Swab hands BEFORE washing onto agar plate | 15-20 min: Wash hands with soap for 20 seconds | 20-25 min: Swab hands AFTER washing onto second plate | 25-35 min: Label plates, predict results, tape the lids | 35-45 min: Discussion: what variables matter? | 45-50 min: Exit ticket"

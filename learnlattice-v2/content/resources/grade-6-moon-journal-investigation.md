@@ -32,7 +32,7 @@ formula: "Lunar cycle ≈ 29.5 days"
 download_url: ""
 download_label: "Investigation Pack PDF"
 difficulty: "approaching"
-duration: "2 lessons"
+duration: "over 4–5 weeks"
 seo_title: "The Moon Journal | MYP Space Science Crit B & Crit C"
 seo_description: "A month-long Moon journal for Grade 6: observe and draw the Moon, discover the cycle of phases, predict future phases and explain them with a Sun-Earth-Moon model."
 teacher_moves:

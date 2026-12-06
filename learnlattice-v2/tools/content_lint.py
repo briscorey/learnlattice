@@ -72,7 +72,7 @@ RULES = {
     "fm-maths-type": ("error", "error", "Maths resource: resource_types[0] must be one of the 11 maths types; legacy Investigation Pack / Interactive Game / Visual Explainer are errors"),
     "fm-legacy-type": ("error", "error", "Legacy resource type (Interactive Game, Exam Revision): layouts read \"Game\" now"),
     "fm-difficulty": ("error", "error", "difficulty must be approaching, meeting or exceeding (required on maths resources); tier: standard|extended only on Grade 9/10 pages"),
-    "fm-duration": ("error", "error", "duration must read \"1 lesson\", \"N lessons\", \"N–M lessons\" (en dash) or \"N minutes\" (required on maths resources)"),
+    "fm-duration": ("error", "error", "duration must read \"1 lesson\", \"N lessons\", \"N–M lessons\" (en dash), \"N minutes\", or for work spread over days or weeks \"over 1 week\", \"over N weeks\", \"over N–M weeks\" or \"over several weeks\" (required on maths resources)"),
     "fm-singular-taxonomy": ("error", "error", "Singular key_concept / global_context: retired, use the plural taxonomy keys key-concepts / global-contexts"),
     "fm-branch": ("error", "error", "Maths-only resource needs a traditional branch tag (Number, Algebra, Geometry & Trigonometry, Statistics & Probability) and a valid reasoning_branch"),
     "fm-maths-title": ("error", "error", "Maths resource title: '<Name>: MYP Criterion X (Grade n)' / 'Criteria A, B and C (Grades n–m)' or '<Name> (Grades n–m)'; <= 75 chars; grades = year_levels; criteria tagged"),
@@ -205,7 +205,7 @@ LEGACY_MATHS_TYPES = {"Investigation Pack", "Interactive Game", "Visual Explaine
 LEGACY_TYPES = {"Interactive Game", "Exam Revision"}
 DIFFICULTIES = {"approaching", "meeting", "exceeding"}
 TIERS = {"standard", "extended"}
-DURATION = re.compile(r"^(?:1 lesson|\d+ lessons|\d+–\d+ lessons|\d+(?:–\d+)? minutes)$")
+DURATION = re.compile(r"^(?:1 lesson|\d+ lessons|\d+–\d+ lessons|\d+(?:–\d+)? minutes|over 1 week|over (?!1 weeks)(?:several|\d+(?:–\d+)?) weeks)$")
 BRANCH_TAGS = {"Number", "Algebra", "Geometry & Trigonometry", "Statistics & Probability"}
 REASONING_BRANCHES = {"Numerical and abstract reasoning", "Thinking with models", "Spatial reasoning", "Reasoning with data"}
 TITLE_CRIT = re.compile(r"^(?P<name>.+): MYP Criteri(?:on (?P<one>[A-D])|a (?P<many>[A-D](?:, [A-D])* and [A-D])) \((?P<g>Grades? (?P<a>\d+)(?:–(?P<b>\d+))?)\)$")
@@ -845,8 +845,9 @@ class Linter:
                 self.report(page, "fm-difficulty", fm_line("tier"), "tier (MYP 4-5 standard/extended) on a page not tagged Grade 9 or 10")
         dur = fm.get("duration")
         if dur is not None and not DURATION.match(str(dur)):
-            hint = " (use an en dash: '%s')" % re.sub(r"(\d)\s*-\s*(\d)", "\\1–\\2", str(dur)) if re.search(r"\d\s*-\s*\d", str(dur)) else ""
-            self.report(page, "fm-duration", fm_line("duration"), "duration '%s' does not match '1 lesson', 'N lessons', 'N–M lessons' or 'N minutes'%s" % (dur, hint))
+            hint = " (use an en dash: '%s')" % re.sub(r"(\d)\s*-\s*(\d)", "\\1–\\2", str(dur)) if re.search(r"\d\s*-\s*\d", str(dur)) else \
+                " (work spread over weeks reads 'over 1 week', 'over N weeks', 'over N–M weeks' or 'over several weeks')" if "week" in str(dur).lower() else ""
+            self.report(page, "fm-duration", fm_line("duration"), "duration '%s' does not match '1 lesson', 'N lessons', 'N–M lessons', 'N minutes' or 'over N weeks'%s" % (dur, hint))
         for it in as_list(fm.get("teacher_moves")):
             if not isinstance(it, dict) or not str(it.get("description") or "").strip():
                 self.report(page, "teacher-moves-key", fm_line("teacher_moves"), "teacher_moves item without a description: %s" % str(it)[:80])

@@ -32,6 +32,8 @@ summaryLength = 30
     "/understand/algebra.html", "/understand/fractions.html", "/understand/graph-reading.html",
     "/understand/negative-numbers.html", "/understand/probability.html",
     "/explore/",
+    "/beijing-2026/",
+    "/resources/geometry-review-g6/", "/games/revision/geometry-g6.html",
   ]
   description = "Free inquiry-based MYP Mathematics & Science investigations for Grades 6–9. Criterion-mapped, EAL-scaffolded, and classroom-tested by a working teacher."
 

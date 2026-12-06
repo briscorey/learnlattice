@@ -63,12 +63,26 @@ class ContentLintTest(unittest.TestCase):
         self.assertEqual(code, 1, out)
         want = {"science-strand-count", "science-strand-content", "science-maths-criterion", "science-year5-wording",
                 "fm-key-concept-science", "fm-science-discipline", "math-topic-on-science", "stale-count",
-                "generic-differentiated", "non-ib-band-label", "fm-related-as-key"}
+                "generic-differentiated", "non-ib-band-label", "fm-related-as-key", "fm-duration"}
         self.assertEqual(want - rules_hit(out, "resources/bad-science.md"), set(), out)
         self.assertIn("text says 40 questions, /games/quiz.html has 3", out)
         # on science pages these are errors, not warnings
         self.assertIn("E content/resources/bad-science.md:12: differentiated.approaching is template text", out)
         self.assertIn("E content/resources/bad-science.md:1: 'Energy' is a related concept", out)
+
+    def test_duration_convention(self):
+        ok = ["1 lesson", "3 lessons", "1–2 lessons", "20 minutes", "15–20 minutes",
+              "over 1 week", "over 3 weeks", "over 2–4 weeks", "over several weeks"]
+        bad = ["1-2 lessons", "3 weeks", "over 2-4 weeks", "over a few weeks", "several weeks",
+               "over 3 week", "over 1 weeks", "over 2 week", "Over 3 weeks", "over several days"]
+        for d in ok:
+            self.assertTrue(cl.DURATION.match(d), d)
+        for d in bad:
+            self.assertFalse(cl.DURATION.match(d), d)
+        # a hyphen in the multi-week form gets the en dash hint
+        out = run("resources/bad-science.md")[1]
+        self.assertIn("fm-duration", rules_hit(out, "resources/bad-science.md"))
+        self.assertIn("use an en dash: 'over 3–4 weeks'", out)
 
     def test_good_science_page_is_clean(self):
         code, out = run("resources/good-science.md")

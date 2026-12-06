@@ -210,7 +210,7 @@ footer::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; 
 .footer-col h4 { color: var(--ll-violet); }
 
 /* ── Page banners: the same soft colour glow as the homepage ───────────── */
-.subj-hero, .pf-hero, .eal-hero, .assess-hero, .bl-hero, .abt-hero, .gl-hero, .ab-hero, .concept-hero, .rubric-hero, .cmap-hero, .conf-hero {
+.subj-hero, .pf-hero, .eal-hero, .assess-hero, .bl-hero, .abt-hero, .gl-hero, .ab-hero, .concept-hero, .rubric-hero, .cmap-hero {
   background:
     radial-gradient(40% 80% at 6% 10%, color-mix(in srgb, var(--ll-teal) 16%, transparent), transparent 70%),
     radial-gradient(36% 80% at 96% 0%, color-mix(in srgb, var(--ll-violet) 14%, transparent), transparent 70%),
