@@ -66,6 +66,21 @@ skills:
     levels: ["Positive whole numbers", "Negatives, powers, BIDMAS", "Formulas, decimals, fractions"]
   - id: expanding-double-brackets
     title: Expanding double brackets
-    status: soon
+    status: live
+    url: /worksheets/algebra/expanding-double-brackets/
     branch: Algebra
     grades: "Grades 8–10"
+    tags: ["MYP Years 3–5", "GCSE", "Common Core HSA-APR.A.1, HSA-SSE.A.2"]
+    blurb: "From (x + 3)(x + 5) to (2x − 3)(3x + 4) and (x + 4)²: the grid method and FOIL in colour, in bronze, silver and gold."
+    sample: "(x + 3)(x + 5) = x² + 8x + 15"
+    levels: ["(x + a)(x + b) and (x + a)², positive", "Negatives, (x − a)², (x − a)(x + a)", "(ax + b)(cx + d), squares, two letters"]
+  - id: rearranging-formulas
+    title: Rearranging formulas (changing the subject)
+    status: live
+    url: /worksheets/algebra/rearranging-formulas/
+    branch: Algebra
+    grades: "Grades 8–10"
+    tags: ["MYP Years 3–5", "GCSE", "Common Core HSA-CED.A.4"]
+    blurb: "From y = x + 5 and A = lw to v² = u² + 2as and ax + b = cx + d: undo in reverse order, any equivalent answer accepted."
+    sample: "y = 3x + 5, so x = (y − 5)/3"
+    levels: ["One step: y = x + 5, A = lw", "Two steps: y = 3x + 5, v = u + at", "Roots, (ax + b)/c, subject twice"]

@@ -39,6 +39,9 @@ related:
   - title: "Equations with brackets generator"
     url: "/worksheets/algebra/equations-with-brackets/"
     note: "Substitute to check the answer in the original bracket"
+  - title: "Rearranging formulas generator"
+    url: "/worksheets/algebra/rearranging-formulas/"
+    note: "Change the subject, then substitute to check"
 ---
 
 ## Worked examples

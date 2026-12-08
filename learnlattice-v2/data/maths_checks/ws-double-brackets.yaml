@@ -1,0 +1,45 @@
+# Worked examples on the expanding double brackets generator page. The generated questions are checked by
+# tests/worksheets-double-brackets.test.js; these pin the page text. Each compute checks the expansion at x = 3
+# (and y = 2) and returns the number the page states, or 0 if the expansion is wrong.
+- page: worksheets/algebra/expanding-double-brackets
+  what: "Example 1: (x + 3)(x + 5) = x² + 8x + 15; at x = 1 both are 24, x² + 15 is 16"
+  compute: "(1 + 3) * (1 + 5) if (3 + 3) * (3 + 5) == 9 + 24 + 15 and 1 + 8 + 15 == 24 and 1 + 15 == 16 else 0"
+  fmt: "d"
+  expect: "24"
+  contains: ["So (x + 3)(x + 5) = x² + 8x + 15.", "(1 + 3)(1 + 5) = 4 × 6 = 24", "x² + 15 gives only 16"]
+- page: worksheets/algebra/expanding-double-brackets
+  what: "(x + 4)² = x² + 8x + 16; at x = 1 the bracket is 25, x² + 16 is 17"
+  compute: "(1 + 4) ** 2 if (3 + 4) ** 2 == 9 + 24 + 16 and 1 + 8 + 16 == 25 and 1 + 16 == 17 else 0"
+  fmt: "d"
+  expect: "25"
+  contains: ["(x + 4)² = (x + 4)(x + 4) = x² + 4x + 4x + 16 = x² + 8x + 16", "x² + 16 is 17"]
+- page: worksheets/algebra/expanding-double-brackets
+  what: "Example 2: (x + 5)(x − 2) = x² + 3x − 10; at x = 1 both are −6"
+  compute: "abs((1 + 5) * (1 - 2)) if (3 + 5) * (3 - 2) == 9 + 9 - 10 and 1 + 3 - 10 == -6 else 0"
+  fmt: "d"
+  expect: "6"
+  contains: ["So (x + 5)(x − 2) = x² + 3x − 10.", "(1 + 5)(1 − 2) = −6, and 1 + 3 − 10 = −6", "5 × (−2) = −10"]
+- page: worksheets/algebra/expanding-double-brackets
+  what: "(x − 5)(x + 5) = x² − 25"
+  compute: "abs((3 - 5) * (3 + 5) - 9) if (7 - 5) * (7 + 5) == 49 - 25 else 0"
+  fmt: "d"
+  expect: "25"
+  contains: ["(x − 5)(x + 5) = x² + 5x − 5x − 25 = x² − 25", "difference of two squares"]
+- page: worksheets/algebra/expanding-double-brackets
+  what: "(x − 3)² = x² − 6x + 9"
+  compute: "(0 - 3) ** 2 if (5 - 3) ** 2 == 25 - 30 + 9 else 0"
+  fmt: "d"
+  expect: "9"
+  contains: ["(x − 3)² = x² − 3x − 3x + 9 = x² − 6x + 9", "−3 × (−3) = +9"]
+- page: worksheets/algebra/expanding-double-brackets
+  what: "Example 3: (2x − 3)(3x + 4) = 6x² − x − 12; at x = 1 both are −7"
+  compute: "abs((2 - 3) * (3 + 4)) if (6 - 3) * (9 + 4) == 54 - 3 - 12 and 6 - 1 - 12 == -7 else 0"
+  fmt: "d"
+  expect: "7"
+  contains: ["So (2x − 3)(3x + 4) = 6x² − x − 12.", "(2 − 3)(3 + 4) = −7, and 6 − 1 − 12 = −7", "8x − 9x = −x"]
+- page: worksheets/algebra/expanding-double-brackets
+  what: "Gold extras: (3x − 2)² = 9x² − 12x + 4, (2x + 1)(3 − x) = −2x² + 5x + 3, (x + 2y)(x − 3y) = x² − xy − 6y²"
+  compute: "(0 - 2) ** 2 if (9 - 2) ** 2 == 81 - 36 + 4 and (6 + 1) * (3 - 3) == -18 + 15 + 3 and (3 + 4) * (3 - 6) == 9 - 6 - 24 else 0"
+  fmt: "d"
+  expect: "4"
+  contains: ["(3x − 2)² = 9x² − 6x − 6x + 4 = 9x² − 12x + 4", "(2x + 1)(3 − x) = 6x − 2x² + 3 − x = −2x² + 5x + 3", "(x + 2y)(x − 3y) = x² − 3xy + 2xy − 6y² = x² − xy − 6y²"]

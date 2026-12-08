@@ -215,7 +215,7 @@ outside or two parts to simplify, no letter term cancels), no question repeats w
 rebuild identically, versions differ, the parser accepts equivalent forms (`15 + 6x`, `6*x+15`, unicode minus,
 `x^2`, `x²`) and rejects wrong ones, including the classic mistakes (3(x + 2) = 3x + 2 gets "multiply every term";
 the brackets still there; right value but not simplified), 4,000 fuzzed inputs never crash it, the engine plus
-skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
+skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π: `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
 
 **Adding a skill:** add it to `data/worksheets.yaml` (`status: soon` shows "coming soon" with no link; `live`
 needs `url`), write `static/js/worksheets/<id>.js` (register levels with `templates: [{w, make(rng)}]` and a
@@ -234,6 +234,17 @@ matched (the plan installs it site-wide to start Journey's 30-day clock); when J
 markers to `AD_CODE` in `check_built.py` so they too stay off labs, student pages and online mode.
 
 The worked examples on the skill page are pinned in `data/maths_checks/worksheets.yaml`.
+
+**Algebraic answers beyond polynomials** (rearranging formulas): the engine's parser reads polynomials only, so
+`rearranging-formulas.js` has its own small parser (`/`, `÷`, `^`, `²`, `√` or `sqrt( )`, `π` or `pi`; side by side
+binds before `/`, so `v^2/2s` is v²/(2s), but a bracket after a fraction multiplies it: `1/3(y − 5)`). An answer is
+marked **by value**: it is right when it gives the subject's value at six random points where the model answer is
+defined (NaN only matches NaN, ∞ never matches), so every equivalent form counts. Before the numeric test it
+rejects an answer that still contains the subject and names unknown letters. `tests/worksheets-rearranging.test.js`
+checks every printed answer by putting it back into the printed formula with its own evaluator, every balance step
+and both rows of the function machine, equivalent forms (accepted) and the listed slips (each with its own hint).
+Double brackets use the engine's `checkPoly` (any term order, like terms must be collected) plus a FOIL diagnosis;
+`tests/worksheets-double-brackets.test.js` re-reads the printed grid from the HTML and checks every cell.
 
 ## Front-matter switches honoured by the templates
 

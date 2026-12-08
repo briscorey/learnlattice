@@ -85,6 +85,12 @@ jobs:
       - name: Substitution generator tests
         if: always()
         run: node tests/worksheets-substitution.test.js
+      - name: Expanding double brackets generator tests
+        if: always()
+        run: node tests/worksheets-double-brackets.test.js
+      - name: Rearranging formulas generator tests
+        if: always()
+        run: node tests/worksheets-rearranging.test.js
 
       - name: Set up Hugo 0.142.0 extended (same as the site)
         uses: peaceiris/actions-hugo@v3

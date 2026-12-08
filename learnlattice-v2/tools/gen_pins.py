@@ -69,6 +69,10 @@ COPY = {
                                 "board": "Simplifying expressions (combining like terms)"},
     "substitution": {"how": "How to substitute", "keywords": "evaluating expressions, substitution into formulae",
                      "board": "Substitution and evaluating expressions"},
+    "expanding-double-brackets": {"how": "FOIL and the grid method", "keywords": "multiplying binomials, FOIL method, box method, expanding double brackets",
+                                  "board": "Expanding brackets and the distributive property"},
+    "rearranging-formulas": {"how": "Change the subject", "keywords": "literal equations, solving for a variable",
+                             "board": "Solving equations"},
 }
 
 # ── the engine, run in Node ──────────────────────────────────────────────────────────────────────────────────
@@ -225,11 +229,13 @@ def pick_example(d):
     for li, lv in enumerate(LEVELS):
         for q in d["levels"][lv]["questions"]:
             balance = any("wse-row" in s["html"] for s in q["steps"])
+            machine = any("wrf-mach" in s["html"] for s in q["steps"])   # rearranging: a function machine is drawn too
             moves = [s for s in q["steps"] if s["k"] != "head" and "wse-first" not in s["html"] and "wse-ck" not in s["html"]]
-            if any("wse-chip" in x["html"] for x in moves):   # equation working: only the balance moves count
-                moves = [x for x in moves if "wse-chip" in x["html"]]
+            for chip in ("wse-chip", "wrf-chip"):   # equation working: only the balance moves count
+                if any(chip in x["html"] for x in moves):
+                    moves = [x for x in moves if chip in x["html"]]
             mk = q["mistake"]
-            score = (100 if not mk else 60 if mk.get("generic") else 0) + (0 if (q["area"] or balance) else 30) + \
+            score = (100 if not mk else 60 if mk.get("generic") else 0) + (0 if (q["area"] or balance or machine) else 30) + \
                 (12 if len(moves) < 2 else 0) + max(0, len(moves) - 4) * 6 + li * 4 + \
                 (len(q["text"]) + len(q["answerText"])) / 10.0
             if mk:
@@ -627,6 +633,8 @@ def titlecase(s):
 
 
 def example(m, qt, at):
+    if qt.startswith("Make "):   # rearranging formulas: the question already says what to do
+        return "%s: %s" % (qt, at)
     return ("solve %s, so %s" % (qt, at)) if m.get("equation") else "%s = %s" % (qt, at)
 
 

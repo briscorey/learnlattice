@@ -196,6 +196,13 @@ Check each example against the live page first (the engine may still change), th
   brackets on both sides at gold, answer key and worked solutions."
 - **Substitution** (`/worksheets/algebra/substitution/`): "(p + q)² when p = −5 and q = 2: brackets first,
   (−3)² = 9. Free substitution generator with negatives in brackets and formulae at gold."
+- **Expanding double brackets** (`/worksheets/algebra/expanding-double-brackets/`): "(x + 4)² is not x² + 16.
+  Write it as (x + 4)(x + 4): four products, x² + 4x + 4x + 16 = x² + 8x + 16. Free generator whose worked
+  solutions draw the grid in FOIL colours, from (x + 3)(x + 5) to (2x − 3)(3x + 4); the online hint names the
+  product a student missed."
+- **Rearranging formulas** (`/worksheets/algebra/rearranging-formulas/`): "Make x the subject of y = 3x + 5. Run
+  the machine backwards: − 5, then ÷ 3, so x = (y − 5)/3. Free generator from A = lw to v² = u² + 2as and the
+  subject twice; the online mode marks any equivalent answer right, so y/3 − 5/3 counts too."
 
 ---
 
