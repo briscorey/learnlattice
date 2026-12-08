@@ -1,0 +1,113 @@
+/* Percentages generator (/worksheets/number/percentages/ and its online page). Loaded only there, after
+   worksheet-generator.css. The 100% bar of ten 10% cells in the worked solutions, the colour of each build-up block
+   (10% purple, 5% orange, 1% green), the chips beside each step (static/js/worksheets/percentages.js) and the
+   animated hero (layouts/partials/worksheets/visual-percentages.html). */
+:root{--pc-t:#7B3FBF;--pc-f:#E8590C;--pc-o:#2B9348;--pc-h:#D6336C;--pc-k:#1F6FB2;--pc-x:#E03131;--pc-s:#0C8599;--pc-a:#2E7A4C;--pc-m:#A16207;--pc-b:#5F3DC4;--pc-g:#5C6366;--pc-ink:#1F2A2E}
+html.dark .ws-preview--online{--pc-t:#C4A3F0;--pc-f:#FFA472;--pc-o:#8FD1A8;--pc-h:#F39AC4;--pc-k:#8CBDEB;--pc-x:#FF8787;--pc-s:#66D9E8;--pc-a:#8FD1A8;--pc-m:#F2C14E;--pc-b:#B197FC;--pc-g:#A9B4BC;--pc-ink:#E8EEF4}
+.wpc-t,.wpc-rt{--k:var(--pc-t)}.wpc-f,.wpc-rf{--k:var(--pc-f)}.wpc-o,.wpc-ro,.wpc-n,.wpc-rn{--k:var(--pc-o)}.wpc-h,.wpc-rh{--k:var(--pc-h)}
+.wpc-k{--k:var(--pc-k)}.wpc-x,.wpc-rx{--k:var(--pc-x)}.wpc-s,.wpc-rs{--k:var(--pc-s)}.wpc-a,.wpc-ra{--k:var(--pc-a)}.wpc-rm{--k:var(--pc-m)}.wpc-rb{--k:var(--pc-b)}.wpc-rg{--k:var(--pc-g)}
+
+/* ── question, answer ── */
+.wpc-q{white-space:normal;line-height:1.45}
+.wpc-pc{display:inline-block;padding:0 .38em;border-radius:.45em;background:#F3EBFC;color:var(--pc-t);font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wpc-am{font-weight:700}
+.wpc-al{display:none}
+.ws-key .wpc-a,.wpc-a{color:var(--pc-a);font-weight:700}
+.wpc-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;font-size:.84em;line-height:1.08;margin:0 .12em;font-style:normal}
+.wpc-fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em .05em}
+.wpc-fr>span:last-child{padding-top:.06em}
+html.dark .ws-oq .wpc-pc{background:rgba(196,163,240,.16)}
+
+/* worksheet: room for working, then the answer line */
+.ws-qs li:has(.wpc-q){position:relative;padding-bottom:2.2em}
+.ws-qs li:has(.wpc-q) .ws-line{border-bottom:0;min-height:2.4em}
+.ws-qs .wpc-al{display:flex;align-items:baseline;gap:.35em;position:absolute;right:0;bottom:.45em;font:600 .8em 'Atkinson Hyperlegible',sans-serif;color:#5C6366}
+.ws-qs .wpc-al::after{content:"";width:6.5em;border-bottom:1.5px solid #9AA5A8}
+
+/* ── worked solutions: a chip per step, coloured like its blocks ── */
+.ws-sols ul:has(.wpc-row){padding-left:1.1em;gap:.32em}
+.wpc-row{display:grid;grid-template-columns:5.6em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wpc-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;
+  background:color-mix(in srgb,var(--k,#5C6366) 14%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wpc-line{white-space:normal}
+.wpc-line small{font-family:'Atkinson Hyperlegible',sans-serif;color:#5C6366;font-size:.78em}
+.wpc-pl{display:inline-block;padding:0 .4em;border-radius:.4em;background:var(--k);color:#fff;font-weight:700;font-size:.92em;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wpc-v{color:var(--k);font-weight:700}
+.wpc-vis,.wpc-fin{display:block}
+.wpc-fin .ws-m{font-size:1.08em;font-weight:700}
+.wpc-fin .wpc-v{padding:0 .3em;border-radius:.35em;background:#DFF3E6}
+
+/* the bar: ten 10% cells, filled left to right; cells past 100% are dashed; 0%, 50%, 100% ticks underneath */
+.wpc-bar{display:block;margin:.15em 0 1.05em;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wpc-cap{display:block;width:calc(100% * 10 / var(--n,10));box-sizing:border-box;text-align:center;font-size:.76em;font-weight:700;color:var(--pc-ink);margin-bottom:.2em;
+  padding:.05em 0 .3em;border:2px solid #5C6366;border-bottom:0;border-radius:.5em .5em 0 0}
+.wpc-cells{display:flex;height:2em;border:2px solid var(--pc-ink);border-radius:.4em;background:#fff}
+.wpc-c{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;border-left:1.5px solid rgba(31,42,46,.4)}
+.wpc-c:first-child{border-left:0}
+.wpc-c:nth-child(11){border-left:3px solid var(--pc-ink)}
+.wpc-cx{background:repeating-linear-gradient(90deg,transparent 0 4px,rgba(43,147,72,.07) 4px 8px)}
+.wpc-fl{position:absolute;inset:0;display:flex;overflow:hidden}
+.wpc-c:first-child .wpc-fl{border-radius:.25em 0 0 .25em}
+.wpc-fl i{display:block;height:100%;background:var(--k);flex:none}
+.wpc-fl i+i{box-shadow:inset 1.5px 0 0 rgba(255,255,255,.7)}
+.wpc-fl i.wpc-x{background:repeating-linear-gradient(135deg,var(--pc-x) 0 4px,#FFC9C9 4px 8px)}
+.wpc-c em{position:relative;font-style:normal;font-weight:700;font-size:.6em;line-height:1.2;color:var(--pc-ink);background:rgba(255,255,255,.88);border-radius:.4em;padding:0 .2em;
+  max-width:100%;overflow:hidden;white-space:nowrap}
+.wpc-c:nth-child(1)::before,.wpc-c:nth-child(5)::after,.wpc-c:nth-child(10)::after{position:absolute;top:calc(100% + 3px);font-size:.55em;font-weight:700;color:#5C6366;white-space:nowrap}
+.wpc-c:nth-child(1)::before{content:"0%";left:-.2em}
+.wpc-c:nth-child(5)::after{content:"50%";right:0;transform:translateX(50%)}
+.wpc-c:nth-child(10)::after{content:"100%";right:0;transform:translateX(50%)}
+html.dark .ws-preview--online .wpc-cells{background:#1e293b}
+
+/* ── online ── */
+.ws-oq .wpc-q{white-space:normal}
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+
+/* ── hero: 35% of £80 built from 10% blocks ── */
+.wpv{--ink:#1F2A2E;--card:rgba(255,255,255,.88);--t:#7B3FBF;--f:#E8590C;--o:#2B9348;--b:#1F6FB2;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(31,111,178,.18);box-shadow:0 10px 30px rgba(31,111,178,.12)}
+html.dark .wpv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--t:#C4A3F0;--f:#FFA472;--o:#8FD1A8;--b:#8CBDEB;border-color:#334155;box-shadow:none}
+.wpv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wpv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--b);background:color-mix(in srgb,var(--b) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wpv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wpv-svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}
+.wpv-cell{fill:#fff;stroke:var(--ink);stroke-width:2}
+html.dark .wpv-cell{fill:#1e293b}
+.wpv-t{fill:var(--t)}.wpv-f{fill:var(--f)}.wpv-o{fill:var(--o)}
+.wpv-lab{font:700 13px 'Atkinson Hyperlegible',sans-serif;fill:var(--ink);text-anchor:middle}
+.wpv-on .wpv-lab{fill:#fff}
+.wpv-cap{font:700 15px 'Atkinson Hyperlegible',sans-serif;fill:var(--ink);text-anchor:middle}
+.wpv-brace{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.wpv-tick{font:600 11px 'Atkinson Hyperlegible',sans-serif;fill:#5C6366;text-anchor:middle}
+html.dark .wpv-tick{fill:#A9B4BC}
+.wpv-pill{font:700 15px 'Atkinson Hyperlegible',sans-serif;text-anchor:middle;fill:#fff}
+.wpv-eq{font:700 24px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wpv-eq .wpv-ans{fill:var(--o)}
+.wpv-cap2{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wpv-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif}
+.wpv-kt{background:var(--t)}.wpv-kf{background:var(--f)}.wpv-ko{background:var(--o)}.wpv-kb{background:var(--b)}
+html.dark .wpv-k{color:#141c26}
+.wpv-ct{color:var(--t)}.wpv-cf{color:var(--f)}.wpv-co{color:var(--o)}
+.wpv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wpv-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wpv-btn:hover{border-color:var(--b)}
+.wpv-btn:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.wpv-btn--go{margin-left:auto;background:var(--b);border-color:var(--b);color:#fff}
+html.dark .wpv-btn--go{color:#141c26}
+/* without JS the finished frame; with JS only what is switched on for this step */
+.wpv:not(.wpv-js) [data-cap]:not([data-cap="4"]){display:none}
+.wpv-js [data-at]{opacity:0;transition:opacity .4s ease,transform .55s cubic-bezier(.3,1.5,.5,1)}
+.wpv-js .on{opacity:1}
+.wpv-grow{transform-box:fill-box;transform-origin:0 50%}
+.wpv-js .wpv-grow:not(.on){transform:scaleX(.1)}
+.wpv-js [data-cap]{display:none}
+.wpv-js [data-cap].on{display:inline}
+.wpv-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wpv *{transition:none!important;animation:none!important}}
+
+/* ── print ── */
+@media print{
+  .wpv{display:none}
+  #ws-print-root .wpc-chip,#ws-print-root .wpc-bar,#ws-print-root .wpc-pl,#ws-print-root .wpc-pc{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #ws-print-root .ws-qs li:has(.wpc-q){padding-bottom:16pt}
+}

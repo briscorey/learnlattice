@@ -100,6 +100,12 @@ jobs:
       - name: Rearranging formulas generator tests
         if: always()
         run: node tests/worksheets-rearranging.test.js
+      - name: Percentages generator tests
+        if: always()
+        run: node tests/worksheets-percentages.test.js
+      - name: Ratio generator tests
+        if: always()
+        run: node tests/worksheets-ratio.test.js
 
       - name: Set up Hugo 0.142.0 extended (same as the site)
         uses: peaceiris/actions-hugo@v3

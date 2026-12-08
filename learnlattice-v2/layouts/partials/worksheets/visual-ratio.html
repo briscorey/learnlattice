@@ -1,0 +1,57 @@
+{{- /* worksheets/visual-ratio.html: the animated diagram at the top of the ratio page.
+   Share £40 in the ratio 3 : 5 as a bar model: Amy's 3 blue blocks and Ben's 5 orange blocks pop in, then 8 parts,
+   one part = £40 ÷ 8 = £5 in every block, then the shares £15 and £25. Four steps, about 4 s. Inline SVG + CSS
+   (static/css/ws-ratio.css) + a few lines of JS, no libraries. Plays once when it scrolls into view, then Replay /
+   Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished still frame. */ -}}
+<figure class="wrv ws-vis" id="wrv" data-step="3" aria-labelledby="wrv-t">
+  <figcaption class="wrv-head"><span class="wrv-kind">Bar model</span><b id="wrv-t">Find one part first</b></figcaption>
+  <svg class="wrv-svg" viewBox="0 0 400 236" role="img" aria-labelledby="wrv-alt">
+    <title id="wrv-alt">A bar model for sharing £40 in the ratio 3 : 5. Amy has 3 blue blocks and Ben has 5 orange blocks, all the same size: 8 parts in all, so one part is £40 ÷ 8 = £5. Amy gets 3 × £5 = £15 and Ben gets 5 × £5 = £25.</title>
+    <text class="wrv-rat" x="12" y="32">Share £40 in the ratio&#160;<tspan class="wrv-ta">3</tspan>&#160;:&#160;<tspan class="wrv-tb">5</tspan></text>
+    <g aria-hidden="true">
+    <text class="wrv-nm" x="58" y="86">Amy</text><text class="wrv-nm" x="58" y="144">Ben</text>
+    <g class="wrv-pop" data-at="0"><rect class="wrv-a wrv-blk" x="66" y="58" width="38" height="44" rx="6"/></g><g class="wrv-pop" data-at="0"><rect class="wrv-a wrv-blk" x="106" y="58" width="38" height="44" rx="6"/></g><g class="wrv-pop" data-at="0"><rect class="wrv-a wrv-blk" x="146" y="58" width="38" height="44" rx="6"/></g><g class="wrv-pop" data-at="0"><rect class="wrv-b wrv-blk" x="66" y="116" width="38" height="44" rx="6"/></g><g class="wrv-pop" data-at="0"><rect class="wrv-b wrv-blk" x="106" y="116" width="38" height="44" rx="6"/></g><g class="wrv-pop" data-at="0"><rect class="wrv-b wrv-blk" x="146" y="116" width="38" height="44" rx="6"/></g><g class="wrv-pop" data-at="0"><rect class="wrv-b wrv-blk" x="186" y="116" width="38" height="44" rx="6"/></g><g class="wrv-pop" data-at="0"><rect class="wrv-b wrv-blk" x="226" y="116" width="38" height="44" rx="6"/></g>
+    <g data-at="1"><text class="wrv-n" x="85" y="74">1</text><text class="wrv-n" x="125" y="74">2</text><text class="wrv-n" x="165" y="74">3</text><text class="wrv-n" x="85" y="132">4</text><text class="wrv-n" x="125" y="132">5</text><text class="wrv-n" x="165" y="132">6</text><text class="wrv-n" x="205" y="132">7</text><text class="wrv-n" x="245" y="132">8</text></g>
+    <g data-at="2"><text class="wrv-lab" x="85" y="94">£5</text><text class="wrv-lab" x="125" y="94">£5</text><text class="wrv-lab" x="165" y="94">£5</text><text class="wrv-lab" x="85" y="152">£5</text><text class="wrv-lab" x="125" y="152">£5</text><text class="wrv-lab" x="165" y="152">£5</text><text class="wrv-lab" x="205" y="152">£5</text><text class="wrv-lab" x="245" y="152">£5</text></g>
+    <g data-at="1"><path class="wrv-brace" d="M66 170q0 8 8 8H158q8 0 8 8q0-8 8-8H256q8 0 8-8"/><text class="wrv-tot" x="166" y="206">3 + 5 = 8 parts = £40</text></g>
+    <text class="wrv-tot" x="166" y="228" data-at="2">one part = £40 ÷ 8 = £5</text>
+    <g data-at="3"><text class="wrv-sum wrv-sa" x="192" y="87">= £15</text><text class="wrv-sum wrv-sb" x="272" y="145">= £25</text></g>
+    </g>
+  </svg>
+  <p class="wrv-cap" aria-live="polite">
+    <span data-cap="0"><b class="wrv-k wrv-kp">3 : 5</b> Amy gets <b class="wrv-ca">3</b> blocks and Ben gets <b class="wrv-cb">5</b>. Every block is the same size.</span>
+    <span data-cap="1"><b class="wrv-k wrv-kp">8 parts</b> 3 + 5 = 8 parts share the £40.</span>
+    <span data-cap="2"><b class="wrv-k wrv-kp">£5</b> One part is £40 ÷ 8 = £5. Write it in every block.</span>
+    <span data-cap="3"><b class="wrv-k wrv-ko">shares</b> Amy gets 3 × £5 = <b class="wrv-ca">£15</b> and Ben gets 5 × £5 = <b class="wrv-cb">£25</b>. Check: £15 + £25 = £40.</span>
+  </p>
+  <div class="wrv-btns" hidden>
+    <button type="button" class="wrv-btn" data-wrv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wrv-btn" data-wrv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wrv-btn wrv-btn--go" data-wrv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wrv');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wrv-nt');show(0);void f.offsetWidth;f.classList.remove('wrv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1300:1000);})();}
+  f.classList.add('wrv-js');f.querySelector('.wrv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wrv-play]').addEventListener('click',play);
+  f.querySelector('[data-wrv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wrv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

@@ -1,0 +1,50 @@
+# Worked examples on the percentages generator page. The generated questions are checked by
+# tests/worksheets-percentages.test.js; these pin the page text.
+- page: worksheets/number/percentages
+  what: "Example 1: 25% of 80 is 80 ÷ 4 = 20 (halve twice: 40, 20); 80 ÷ 25 = 3.2 is the slip"
+  compute: "int(80 * Fraction(25, 100))"
+  fmt: "d"
+  expect: "20"
+  contains: ["80 ÷ 4 = 20", "80 ÷ 2 = 40, then 40 ÷ 2 = 20", "each block is worth 8", "80 ÷ 25 = 3.2"]
+- page: worksheets/number/percentages
+  what: "Example 2: 35% of £80 = £8 + £8 + £8 + £4 = £28; 30% is £24; 65% is £52"
+  compute: "int(80 * Fraction(35, 100) if 3 * 8 + 4 == 28 and 80 * Fraction(65, 100) == 52 else 0)"
+  fmt: "d"
+  expect: "28"
+  contains: ["£80 ÷ 10 = £8", "£8 ÷ 2 = £4", "35% = 10% + 10% + 10% + 5%", "£8 + £8 + £8 + £4 = £28", "**Common mistake:** £24", "**Common mistake:** £52. That is 65% of £80"]
+- page: worksheets/number/percentages
+  what: "12% of 800 g = 80 + 8 + 8 = 96 g"
+  compute: "int(800 * Fraction(12, 100))"
+  fmt: "d"
+  expect: "96"
+  contains: ["10% = 80 g and 1% = 800 ÷ 100 = 8 g, so 12% = 80 + 8 + 8 = 96 g"]
+- page: worksheets/number/percentages
+  what: "Example 3: £60 reduced by 15% is £51 (£6 + £3 = £9 off; × 0.85); £45 takes off 15 pounds"
+  compute: "int(60 - 60 * Fraction(15, 100) if 60 * 0.85 == 51 else 0)"
+  fmt: "d"
+  expect: "51"
+  contains: ["10% of £60 is £6 and 5% is £3, so 15% is £9", "£60 − £9 = £51", "£60 × 0.85 = £51", "**Common mistake:** £9", "**Common mistake:** £45"]
+- page: worksheets/number/percentages
+  what: "Increase £30 by 8%: £1.50 + £0.30 × 3 = £2.40, new amount £32.40"
+  compute: "30 + 30 * Fraction(8, 100)"
+  fmt: ".2f"
+  expect: "32.40"
+  contains: ["8% = £1.50 + £0.30 + £0.30 + £0.30 = £2.40", "£32.40 (or £30 × 1.08)"]
+- page: worksheets/number/percentages
+  what: "68 out of 80 = 17/20 = 85/100 = 85%"
+  compute: "int(Fraction(68, 80) * 100)"
+  fmt: "d"
+  expect: "85"
+  contains: ["68/80 = 17/20, and 17/20 = 85/100, so she scored 85%"]
+- page: worksheets/number/percentages
+  what: "30% of a number is 24: one block 8, the number 80; 30% of 24 = 7.2 is the slip"
+  compute: "int(Fraction(24, 3) * 10 if 24 * Fraction(30, 100) == Fraction(72, 10) else 0)"
+  fmt: "d"
+  expect: "80"
+  contains: ["one block is 24 ÷ 3 = 8, and 100% is 8 × 10 = 80", "**Common mistake:** 7.2. That is 30% of 24"]
+- page: worksheets/number/percentages
+  what: "3/8 = 0.375 = 37.5%; 35% = 7/20; 7% = 0.07"
+  compute: "float(Fraction(3, 8) * 100) if Fraction(35, 100) == Fraction(7, 20) and Fraction(7, 100) == Fraction(7, 100) else 0"
+  fmt: ".1f"
+  expect: "37.5"
+  contains: ["3 ÷ 8 = 0.375, and 0.375 × 100 = 37.5%", "35/100, then divide top and bottom by 5 to get 7/20", "7 ÷ 100 = 0.07, not 0.7"]

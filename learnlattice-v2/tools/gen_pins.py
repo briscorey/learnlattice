@@ -79,7 +79,13 @@ COPY = {
                                   "board": "Expanding brackets and the distributive property"},
     "rearranging-formulas": {"how": "Change the subject", "keywords": "literal equations, solving for a variable",
                              "board": "Solving equations"},
+    "percentages": {"how": "Build it from 10% blocks", "keywords": "percent of a number, percentage of an amount, percent increase and decrease, fractions decimals percents",
+                    "board": "Percentages"},
+    "ratio": {"how": "Find one part first", "keywords": "ratios, simplifying ratios, sharing in a ratio, bar model, tape diagram, ratio tables",
+              "board": "Ratio and proportion"},
 }
+# Pinterest board for each branch in data/worksheets.yaml (Mixed revision is algebra revision)
+BRANCH_BOARD = {"Number": "Middle school math: number, percent and ratio"}
 
 # ── the engine, run in Node ──────────────────────────────────────────────────────────────────────────────────
 NODE = r"""
@@ -657,6 +663,8 @@ def titlecase(s):
 def example(m, qt, at):
     if qt.startswith("Make "):   # rearranging formulas: the question already says what to do
         return "%s: %s" % (qt, at)
+    if m.get("equation") and BRANCH_BOARD.get(m.get("branch")):   # number skills: "35% of £80: £28", "Simplify 12 : 18: 2 : 3"
+        return "%s%s%s" % (qt.rstrip("."), " " if qt.endswith("?") else ": ", at)
     return ("solve %s, so %s" % (qt, at)) if m.get("equation") else "%s = %s" % (qt, at)
 
 
@@ -667,6 +675,7 @@ def sentence(t):
 
 def pin_copy(m, sk):
     """Title (<= 100), description (<= 500), alt text, boards for one pin."""
+    m = dict(m, branch=sk.get("branch"))   # copy only (not part of the hashed pin model)
     name, grades, sid = m["name"], m["grades"], m["id"]
     extra = COPY.get(sid, {})
     kw = extra.get("keywords", "")
@@ -696,7 +705,7 @@ def pin_copy(m, sk):
         if len(desc) > 500 and mk:   # keep the mistake, drop the hint text
             desc = desc.replace("; the online mode's hint: " + sentence(plain(mk["feedback"])), ". The online mode explains why.")
         alt = "Worked example in steps: %s%s" % (example(m, m["qt"], m["at"]), (", with the common mistake %s" % mk["wrong"]) if mk else "")
-    boards = ["Free maths worksheets with answer keys", "Middle school algebra", "MYP Mathematics"]
+    boards = ["Free maths worksheets with answer keys", BRANCH_BOARD.get(sk.get("branch"), "Middle school algebra"), "MYP Mathematics"]
     if extra.get("board"):
         boards.insert(1, extra["board"])
     return {"title": clip(title, 100), "desc": clip(desc, 500), "alt": clip(alt, 500), "boards": boards}

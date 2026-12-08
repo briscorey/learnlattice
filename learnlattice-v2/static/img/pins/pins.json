@@ -107,6 +107,36 @@
    },
    "url": "/worksheets/algebra/nth-term/"
   },
+  "percentages": {
+   "pins": {
+    "percentages-1.png": {
+     "bytes": 67410,
+     "model": "72c60b0156dfcedd",
+     "png": "eeda8601f2c5e204"
+    },
+    "percentages-2.png": {
+     "bytes": 59560,
+     "model": "fe04d25305be8f18",
+     "png": "31af7fc68fe199bd"
+    }
+   },
+   "url": "/worksheets/number/percentages/"
+  },
+  "ratio": {
+   "pins": {
+    "ratio-1.png": {
+     "bytes": 64731,
+     "model": "653604db7fe2f7f0",
+     "png": "3759fc4f2baf6bb5"
+    },
+    "ratio-2.png": {
+     "bytes": 65458,
+     "model": "af5d19e6173fa46b",
+     "png": "1a6b45255e0cebc9"
+    }
+   },
+   "url": "/worksheets/number/ratio/"
+  },
   "rearranging-formulas": {
    "pins": {
     "rearranging-formulas-1.png": {

@@ -4,7 +4,9 @@
 {{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a">{{ partial "worksheets/skill-css.html" . }}{{ end }}
 {{ define "main" }}
 {{- $s := index (where site.Data.worksheets.skills "id" .Params.skill) 0 -}}
-<div class="mh ws ws-onlinepage b-algebra">
+{{- /* branch colours: Number pages blue (b-number-sense), Algebra and Mixed revision purple (b-algebra) */ -}}
+{{- $bk := cond (eq $s.branch "Number") "number-sense" "algebra" -}}
+<div class="mh ws ws-onlinepage b-{{ $bk }}">
 <section class="ws-gen ws-gen--online" aria-labelledby="ws-on-h" data-ws-app data-skill="{{ $s.id }}" data-mode="online">
   <header class="ws-on-top">
     <div>
