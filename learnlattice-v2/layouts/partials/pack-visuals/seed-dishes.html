@@ -1,0 +1,74 @@
+{{- /* Seed dishes: three dishes of 20 cress seeds at 20 °C on a windowsill: dry cotton wool, moist cotton wool and
+     under water. A day counter runs from day 1 to day 7 while seeds sprout: about 19 out of 20 on moist cotton
+     wool, about 4 under water (little oxygen), none on dry cotton wool (the virtual lab's expected values in
+     static/js/labs/germination.js: 95%, 20% and 0% can germinate). The link opens the page's lab (`lab`).
+     pack-check: "about 19 out of 20" "about 4" "none on dry cotton wool" */ -}}
+<style>
+.pk--seed-dishes{--pk-c:#2E7A4C;--pk-c2:#1F6FB2;--pk-w:#DFF3E6}
+html.dark .pk--seed-dishes{--pk-c:#8FD1A8;--pk-c2:#8CBDEB;--pk-w:rgba(143,209,168,.14)}
+.pv-sd-rim{fill:none;stroke:#94A3B8;stroke-width:3}
+.pv-sd-seed{fill:#8B5A2B;stroke:#5B3A1A;stroke-width:.8}
+.pv-sd-root{fill:none;stroke:#F5F5F0;stroke-width:2.2;stroke-linecap:round}
+html.dark .pv-sd-root{stroke:#e5e7eb}
+.pv-sd-leaf{fill:#3DBE5C;stroke:#1E7B38;stroke-width:.8}
+.pv-sd-day{font:700 15px 'Atkinson Hyperlegible',system-ui,sans-serif;fill:#fff}
+.pv-sd-dayf{opacity:0}
+.pv-sd-dayf--last{opacity:1}
+.pv.is-armed .pv-sd-dayf{animation:pvSdOn .55s step-end var(--d)}
+.pv.is-armed .pv-sd-dayf--last{animation:pvFadeIn .01s var(--d) both}
+@keyframes pvSdOn{0%,100%{opacity:1}}
+.pv-sd-bar{transform-box:fill-box;transform-origin:0 50%}
+.pv.is-armed .pv-sd-bar{animation:pvSdBar 3.2s ease-out .4s both}
+@keyframes pvSdBar{from{transform:scaleX(0)}to{transform:none}}
+.pv-sd-count{font:700 20px 'Fraunces','Fraunces Fallback',serif}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-sd" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-sd-t pv-sd-d">
+    <title id="pv-sd-t">Do seeds need water, and can they have too much?</title>
+    <desc id="pv-sd-d">Three dishes of 20 cress seeds kept for 7 days at 20 °C: on dry cotton wool none germinate, on moist cotton wool about 19 out of 20 germinate, and under water only about 4 germinate because the seeds get little oxygen.</desc>
+    <rect x="132" y="6" width="136" height="30" rx="15" fill="#2E7A4C"/>
+    <g class="pv-sd-day">
+      {{- range $d := seq 1 7 }}
+      <text class="pv-sd-dayf{{ if eq $d 7 }} pv-sd-dayf--last{{ end }}" style="--d:{{ mul (float (sub $d 1)) 0.55 }}s" x="200" y="26" text-anchor="middle">Day {{ $d }} of 7</text>
+      {{- end }}
+    </g>
+    {{- $dishes := slice
+        (dict "x" 72 "name" "dry" "bg" "#F6EFDD" "n" 0 "col" "#B7791F")
+        (dict "x" 200 "name" "moist" "bg" "#E6F2FB" "n" 19 "col" "#2E7A4C")
+        (dict "x" 328 "name" "under water" "bg" "#7DB9E8" "n" 4 "col" "#1F6FB2") -}}
+    {{- $grow4 := slice 1 6 11 15 -}}
+    {{- range $k, $dish := $dishes }}{{ $cx := $dish.x }}
+    <g>
+      <circle cx="{{ $cx }}" cy="108" r="56" fill="{{ $dish.bg }}"/>
+      {{- if eq $k 2 }}<path d="M{{ sub $cx 40 }} 92 q10 -6 20 0 t20 0 t20 0 t20 0 M{{ sub $cx 44 }} 124 q10 -6 20 0 t20 0 t20 0 t20 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".7"/>{{ end }}
+      {{- if eq $k 1 }}{{ range $j := seq 0 6 }}<circle cx="{{ add (sub $cx 36) (mul $j 12) }}" cy="{{ add 100 (mul (mod $j 2) 16) }}" r="10" fill="#fff" opacity=".55"/>{{ end }}{{ end }}
+      {{- range $i := seq 0 19 }}
+        {{- $a := mul (float $i) 0.3142 -}}{{- $r := cond (lt $i 12) 38.0 20.0 -}}
+        {{- if ge $i 12 }}{{ $a = add 0.4 (mul (float (sub $i 12)) 0.785) }}{{ end -}}
+        {{- $sx := add (float $cx) (mul $r (math.Cos $a)) -}}{{- $sy := add 108.0 (mul $r (math.Sin $a)) -}}
+        {{- $grows := or (and (eq $k 1) (ne $i 7)) (and (eq $k 2) (in $grow4 $i)) -}}
+      <ellipse class="pv-sd-seed" cx="{{ printf "%.1f" $sx }}" cy="{{ printf "%.1f" $sy }}" rx="3.2" ry="2.2"/>
+        {{- if $grows }}
+      <g class="pv-a pv-pop" style="--d:{{ printf "%.2f" (add 0.6 (mul (float (mod (mul $i 7) 20)) 0.15)) }}s">
+        <path class="pv-sd-root" d="M{{ printf "%.1f" $sx }} {{ printf "%.1f" $sy }} q4 5 1 10"/>
+        <ellipse class="pv-sd-leaf" cx="{{ printf "%.1f" (sub $sx 3.5) }}" cy="{{ printf "%.1f" (sub $sy 5) }}" rx="3.6" ry="2.2"/>
+        <ellipse class="pv-sd-leaf" cx="{{ printf "%.1f" (add $sx 3.5) }}" cy="{{ printf "%.1f" (sub $sy 5) }}" rx="3.6" ry="2.2"/>
+      </g>
+        {{- end }}
+      {{- end }}
+      <circle class="pv-sd-rim" cx="{{ $cx }}" cy="108" r="56"/>
+      <text class="pv-small pv-strong" x="{{ $cx }}" y="186" text-anchor="middle">{{ $dish.name }}</text>
+      <text class="pv-sd-count pv-a" style="--d:3.8s;fill:{{ $dish.col }}" x="{{ $cx }}" y="214" text-anchor="middle">{{ $dish.n }} / 20</text>
+    </g>
+    {{- end }}
+    <g class="pv-small pv-muted"><text x="20" y="248">germinated by day 7</text></g>
+    {{- range $k, $dish := $dishes }}{{ $y := add 256 (mul $k 13) }}
+    <rect x="20" y="{{ $y }}" width="360" height="9" rx="4.5" fill="var(--pv-line)"/>
+    {{- if gt $dish.n 0 }}<rect class="pv-sd-bar" x="20" y="{{ $y }}" width="{{ mul $dish.n 18 }}" height="9" rx="4.5" fill="{{ $dish.col }}"/>{{ end }}
+    {{- end }}
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the seed dishes animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

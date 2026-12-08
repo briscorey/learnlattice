@@ -1,0 +1,89 @@
+{{- /* Science assessment task bank hub (/assessment/myp-science-assessment-tasks/).
+     Lists every live resource page with `task_bank: "science-bc"`, grouped by `bank_criterion` ("B", "C"),
+     so a new task appears here by its own front matter alone: nobody edits this page to add one.
+     Each card shows the task's summary_card diagram (pack-visuals/<visual>.html) when it has one,
+     its criterion, grades and subject, and links to the task, its Word pack and its virtual lab (`lab`). */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/pack.css") }}{{ partial "css.html" (dict "page" . "href" "/css/task-bank.css") }}{{ end }}
+{{ define "main" }}
+{{- $bank := .Params.bank | default "science-bc" -}}
+{{- $all := where (partialCached "resources-live.html" site "live") "Params.task_bank" $bank -}}
+{{- $crits := slice
+      (dict "c" "B" "name" "Inquiring and designing" "col" "#2E7A4C" "what" "Students turn a real problem into a research question, write a hypothesis with scientific reasoning, decide how to change, measure and control the variables, and design a safe method that collects enough data. Then they can run their own design in the virtual lab.")
+      (dict "c" "C" "name" "Processing and evaluating" "col" "#B4570C" "what" "Students collect and present data from the virtual lab, interpret it with scientific reasoning, judge how far it supports the hypothesis and how valid the method was, and suggest improvements.") -}}
+<article class="tb" data-pagefind-body>
+  <header class="tb-hero">
+    <div class="tb-hero-inner">
+      <div class="tb-crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/assessment/">Assessment</a><span aria-hidden="true">›</span><span aria-current="page">Science task bank</span></div>
+      <p class="tb-kick">MYP Sciences · Free summative tasks</p>
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.lede }}<p class="tb-lede">{{ . }}</p>{{ end }}
+      <ul class="tb-stats" aria-label="In this bank">
+        {{- range $crits }}{{ $n := len (where $all "Params.bank_criterion" .c) }}
+        <li style="--c:{{ .col }}"><a href="#criterion-{{ lower .c }}"><b>{{ $n }}</b> Criterion {{ .c }} task{{ if ne $n 1 }}s{{ end }}</a></li>
+        {{- end }}
+        {{- $labs := slice }}{{ range $all }}{{ with .Params.lab }}{{ $labs = $labs | append . }}{{ end }}{{ end }}{{ $labs = uniq $labs }}
+        <li style="--c:#7B3FBF"><span><b>{{ len $labs }}</b> virtual lab{{ if ne (len $labs) 1 }}s{{ end }} to run them in</span></li>
+      </ul>
+    </div>
+  </header>
+
+  {{- range $crits }}
+  {{- $c := .c -}}
+  {{- $tasks := where $all "Params.bank_criterion" $c -}}
+  <section class="tb-sec" id="criterion-{{ lower $c }}" style="--c:{{ .col }}">
+    <div class="tb-sec-head">
+      <span class="tb-badge" aria-hidden="true">{{ $c }}</span>
+      <div>
+        <h2>Criterion {{ $c }}: {{ .name }}</h2>
+        <p>{{ .what }}</p>
+      </div>
+    </div>
+    {{- if $tasks }}
+    {{- $rows := slice -}}
+    {{- range $tasks }}
+      {{- $g := 99 -}}{{- range .Params.year_levels }}{{ with findRESubmatch `^Grade (\d+)$` . 1 }}{{ $v := int (index (index . 0) 1) }}{{ if lt $v $g }}{{ $g = $v }}{{ end }}{{ end }}{{ end -}}
+      {{- $rows = $rows | append (dict "k" (printf "%02d %s" $g .Title) "p" .) -}}
+    {{- end }}
+    <div class="tb-grid">
+      {{- range sort $rows "k" }}{{ $p := .p }}
+      {{- $subject := "Science" }}{{ range $p.Params.subjects }}{{ if in (slice "Physics" "Biology" "Chemistry" "Earth Science" "Ecology" "Space Science") . }}{{ $subject = . }}{{ end }}{{ end -}}
+      {{- $grades := slice }}{{ range $p.Params.year_levels }}{{ with findRESubmatch `^Grade (\d+)$` . 1 }}{{ $grades = $grades | append (int (index (index . 0) 1)) }}{{ end }}{{ end }}{{ $grades = sort $grades -}}
+      {{- $gradeText := "" }}{{ if eq (len $grades) 1 }}{{ $gradeText = printf "Grade %d" (index $grades 0) }}{{ else if gt (len $grades) 1 }}{{ $gradeText = printf "Grades %d–%d" (index $grades 0) (index (last 1 $grades) 0) }}{{ end -}}
+      {{- $name := $p.Title }}{{ with findRESubmatch `^(.+?): MYP .+$` $p.Title 1 }}{{ $name = index (index . 0) 1 }}{{ end -}}
+      {{- $docx := "" }}{{ with $p.Params.pack_docx }}{{ if fileExists (printf "static/%s" (strings.TrimPrefix "/" .)) }}{{ $docx = . }}{{ end }}{{ end }}
+      <article class="tb-card tb-card--{{ $subject | urlize }}">
+        {{- with $p.Params.summary_card }}{{ with .visual }}
+        <div class="tb-vis">{{ partial (printf "pack-visuals/%s.html" .) $p }}</div>
+        {{- end }}{{ else }}
+        <div class="tb-vis tb-vis--plain" aria-hidden="true"><span>{{ $c }}</span></div>
+        {{- end }}
+        <div class="tb-body">
+          <ul class="tb-chips">
+            <li class="tb-chip tb-chip--crit">Criterion {{ $c }}</li>
+            {{ with $gradeText }}<li class="tb-chip tb-chip--grade">{{ . }}</li>{{ end }}
+            <li class="tb-chip tb-chip--subj">{{ $subject }}</li>
+            {{ with $p.Params.duration }}<li class="tb-chip">{{ . }}</li>{{ end }}
+          </ul>
+          <h3><a href="{{ $p.RelPermalink }}">{{ $name }}</a></h3>
+          {{ with $p.Params.hook | default $p.Description }}<p class="tb-hook">{{ . }}</p>{{ end }}
+          <div class="tb-actions">
+            <a class="tb-btn tb-btn--open" href="{{ $p.RelPermalink }}">Open the task <span aria-hidden="true">&rarr;</span></a>
+            {{ with $p.Params.lab }}<a class="tb-btn tb-btn--lab" href="{{ . }}">Run it in the virtual lab</a>{{ end }}
+            {{ with $docx }}<a class="tb-btn tb-btn--dl" href="{{ . }}" download>Word pack</a>{{ end }}
+          </div>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+    {{- else }}
+    <div class="tb-empty">
+      <p><b>Criterion {{ $c }} tasks are on their way.</b> They will appear here as soon as they are published. Meanwhile, every task in this bank runs in a free virtual lab, and the lab's results table is a ready-made data set to process.</p>
+    </div>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  {{ with .Content }}<section class="tb-about">{{ . }}</section>{{ end }}
+</article>
+{{ end }}
+{{ define "scripts" }}<script src="{{ partialCached "asset.html" "/js/pack.js" "/js/pack.js" }}" defer></script>{{ end }}

@@ -26,6 +26,8 @@ Science in the MYP is assessed against four criteria, each marked in bands from 
 
 The strand wording above is for MYP Year 3 (Grade 8). Each guide also gives the Year 1 and Year 5 command terms.
 
+For ready-made summatives, the [MYP science assessment task bank](/assessment/myp-science-assessment-tasks/) has Criterion B and C tasks built around the virtual labs, each with a task-specific rubric, annotated samples and a Word pack.
+
 ## Browse by Discipline
 
 Our science resources are organised by discipline: [Biology](/subjects/biology/) (cells, body systems, genetics, evolution), [Chemistry](/subjects/chemistry/) (particle theory, reactions, acids and bases, separating mixtures), [Physics](/subjects/physics/) (forces, energy, electricity, waves, motion), [Earth Science](/subjects/earth-science/) (rocks, plate tectonics, weather, climate), [Ecology](/subjects/ecology/) (ecosystems, food webs, biodiversity, human impact) and [Space Science](/subjects/space-science/) (solar system, Moon phases, seasons, stars).

@@ -1,0 +1,49 @@
+{{- /* Electromagnet clips: six iron-nail electromagnets with 10 to 60 turns of wire at 2.0 A. Each switches on (the
+     field glows) and a chain of paperclips grows under it: 2, 5, 7, 10, 12 and 14 clips, the virtual lab's model
+     (static/js/labs/electromagnet.js: clips = 0.12 × turns × current with an iron core, rounded; each real test
+     varies by about one clip). The link opens the page's lab (front matter `lab`).
+     pack-check: "about 2 to 14 clips" "2.0 A" "| 10 | 2.4 |" "| 60 | 14.4 |" */ -}}
+<style>
+.pk--electromagnet-clips{--pk-c:#B45309;--pk-c2:#1F6FB2;--pk-w:#FDF0D5}
+html.dark .pk--electromagnet-clips{--pk-c:#F6C35A;--pk-c2:#8CBDEB;--pk-w:rgba(246,195,90,.14)}
+.pv-em-nail{fill:#9CA3AF;stroke:#4B5563;stroke-width:1.2}
+.pv-em-coil{fill:none;stroke:#D97706;stroke-width:2.6}
+.pv-em-glow{fill:#7C3AED}
+.pv.is-armed .pv-em-glow{animation:pvEmGlow 1.2s ease-out var(--d) both}
+.pv-em-glow{opacity:.16}
+@keyframes pvEmGlow{0%{opacity:0}50%{opacity:.4}100%{opacity:.16}}
+.pv-em-clip{fill:none;stroke-width:2;stroke-linecap:round}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-em" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-em-t pv-em-d">
+    <title id="pv-em-t">More turns, more paperclips</title>
+    <desc id="pv-em-d">Six electromagnets made by coiling wire round an iron nail, with 10, 20, 30, 40, 50 and 60 turns and a current of 2.0 A. They lift chains of about 2, 5, 7, 10, 12 and 14 paperclips: about 2 to 14 clips, rising steadily with the number of turns.</desc>
+    {{- $k := slice 2 5 7 10 12 14 -}}
+    {{- $cols := slice "#E8590C" "#E0A800" "#2E9E5B" "#0F9D8A" "#1F6FB2" "#7B3FBF" -}}
+    {{- range $i, $n := $k }}{{ $x := add 50 (mul $i 60) }}{{ $turns := mul (add $i 1) 10 }}{{ $d := add 0.3 (mul (float $i) 0.55) }}
+    <g>
+      <text class="pv-small pv-strong" x="{{ $x }}" y="16" text-anchor="middle" style="fill:{{ index $cols $i }}">{{ $turns }}</text>
+      <ellipse class="pv-em-glow" style="--d:{{ $d }}s" cx="{{ $x }}" cy="64" rx="24" ry="44"/>
+      <rect class="pv-em-nail" x="{{ sub $x 4 }}" y="24" width="8" height="76" rx="2"/>
+      <path d="M{{ sub $x 4 }} 100 l4 8 l4 -8z" fill="#6B7280"/>
+      {{- $loops := mul (add $i 1) 2 -}}
+      {{- range $j := seq 1 $loops }}
+      <ellipse class="pv-em-coil" cx="{{ $x }}" cy="{{ add 30 (mul (float $j) (div 64.0 (float (add $loops 1)))) }}" rx="9" ry="2.6"/>
+      {{- end }}
+      {{- range $j := seq 1 $n }}
+      <rect class="pv-em-clip pv-a" style="--d:{{ printf "%.2f" (add $d (mul (float $j) 0.05)) }}s;stroke:{{ index $cols $i }}" x="{{ sub $x 4 }}" y="{{ add 100 (mul $j 12) }}" width="8" height="13" rx="4"/>
+      {{- end }}
+      <text class="pv-small pv-strong pv-a" style="--d:{{ add $d 0.8 }}s;fill:{{ index $cols $i }}" x="{{ add $x 9 }}" y="{{ add 122 (mul $n 12) }}">{{ $n }}</text>
+    </g>
+    {{- end }}
+    <g class="pv-a" style="--d:4.2s">
+      <text class="pv-small pv-strong" x="20" y="246" style="fill:var(--pv-ink)">turns of wire on top,</text>
+      <text class="pv-small pv-strong" x="20" y="262" style="fill:var(--pv-ink)">paperclips lifted below</text>
+      <text class="pv-small pv-muted" x="20" y="280">iron nail, 2.0 A</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the electromagnet animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

@@ -37,7 +37,7 @@
 {{ $activeSubjects := slice }}
 {{ range $subjectOrder }}
   {{ $subj := . }}
-  {{ $count := len (where $allResources "Params.subjects" "intersect" (slice $subj)) }}
+  {{ $count := len (partial "year-subject-pages.html" (dict "all" $allResources "subj" $subj)) }}
   {{ if gt $count 0 }}
     {{ $activeSubjects = $activeSubjects | append $subj }}
   {{ end }}
@@ -53,7 +53,7 @@
     <div class="gl-pills" role="navigation" aria-label="Jump to subject">
       {{ range $activeSubjects }}
         {{ $subj := . }}
-        {{ $count := len (where $allResources "Params.subjects" "intersect" (slice $subj)) }}
+        {{ $count := len (partial "year-subject-pages.html" (dict "all" $allResources "subj" $subj)) }}
         <a href="#{{ $subj | urlize }}" class="gl-pill">
           <span class="gl-pill-icon">{{ partial "icon.html" (index $subjectIcons $subj) }}</span>
           {{ $subj }}
@@ -82,7 +82,7 @@
 {{/* ── SUBJECT SECTIONS ── */}}
 {{ range $activeSubjects }}
   {{ $subj := . }}
-  {{ $subjResources := where $allResources "Params.subjects" "intersect" (slice $subj) }}
+  {{ $subjResources := partial "year-subject-pages.html" (dict "all" $allResources "subj" $subj) }}
   {{ $count := len $subjResources }}
 
 <section class="gl-subject" id="{{ $subj | urlize }}">
