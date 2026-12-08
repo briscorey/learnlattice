@@ -2,8 +2,8 @@
 title: "MYP Mathematics Criterion B: The Complete Teacher's Guide to Investigating Patterns"
 date: 2026-01-27
 description: "The definitive guide to MYP Criterion B in mathematics: from designing investigations that students actually want to do, to understanding the critical difference between verification and proof, with annotated exemplars and free investigation packs."
-seo_title: "What Is MYP Maths Criterion B? Investigating Patterns Guide"
-seo_description: "Complete free guide to MYP Mathematics Criterion B. Learn to design pattern investigations, distinguish verification from proof, and download free investigation packs."
+seo_title: "MYP Maths Criterion B: Investigating Patterns + Examples"
+seo_description: "MYP Maths Criterion B explained: the strands, levels 1–8 and the verify-vs-prove jump, with annotated student examples and free editable Word investigation packs."
 pillar: "Craft"
 reading_time: 14
 tags:
@@ -15,6 +15,8 @@ tags:
 ---
 
 > **Quick answer: what is MYP Maths Criterion B?** Criterion B, *Investigating Patterns*, assesses whether students can discover patterns, describe them as general rules, verify those rules and justify or prove why they work. It is marked on the MYP scale of 0 to 8, and the jump to levels 7–8 comes from justifying or proving a rule rather than just checking it.
+
+*Teaching science? See the [MYP Science Criterion B guide](/blog/myp-science-criterion-b-complete-guide/) for Inquiring and Designing.*
 
 ## Why Criterion B Is the Heart of MYP Mathematics
 
@@ -111,7 +113,7 @@ These investigations are designed for classroom use: low-floor, high-ceiling, wi
 
 - [How Many Grains of Rice Fill a Classroom?](/resources/how-many-grains-of-rice/). Grade 6, Grade 7
 - [The Growing Squares](/resources/the-growing-squares/). Grade 6, Grade 7
-- [The Staircase Problem](/resources/the-staircase-problem-algebra-investigation/). Grade 7, Grade 8, Grade 9
+- [The Staircase Problem](/resources/the-staircase-problem-algebra-investigation/). Grade 7, Grade 8, Grade 9 · [download the editable Word pack](/downloads/packs/the-staircase-problem-algebra-investigation.docx)
 
 ## The Connection to Building Thinking Classrooms
 

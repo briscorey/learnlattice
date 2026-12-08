@@ -30,7 +30,7 @@ global-contexts:
   - "Identities and Relationships"
 statement_of_inquiry: "Living systems maintain balance through interconnected processes that sustain life."
 game_url: "/games/cell-explorer.html?embed=1"
-seo_title: "Cell Explorer: Interactive Animal Cell Game | LearnLattice"
+seo_title: "Cell Explorer Game: Free Interactive Animal Cell Organelles"
 seo_description: "Free interactive animal cell game. Explore 10 organelles, take a 10-question quiz, then build a cell from scratch. Made for MYP and Grade 8 biology."
 lastmod: 2026-12-05
 ---
@@ -44,6 +44,13 @@ lastmod: 2026-12-05
 - **Explore:** click any part of the cell to learn its name, function, real-world analogy and a surprising fact. Hover to highlight organelles, click to lock in.
 - **Quiz:** a random organelle glows and you identify it from four options. 10 questions per round, scored live. Start here after you've explored.
 - **Build:** drag organelles from the sidebar and drop them onto the correct location inside the cell. Build the complete cell to win.
+
+## A 20-Minute Lesson With Cell Explorer
+
+1. **Explore in pairs (8 minutes).** Each pair picks three organelles and writes its own real-world analogy for each one, then checks it against the analogy in the game.
+2. **Quiz on your own (5 minutes).** Students play one 10-question round and write down their score. Anyone under 7 goes back to Explore for the organelles they missed.
+3. **Build race (5 minutes).** Who can build the complete cell fastest with no wrong drops?
+4. **Exit ticket (2 minutes).** *Which organelles work together to make a protein and send it out of the cell?* (Ribosomes on the rough ER make it, the Golgi apparatus packages and ships it.)
 
 ## Organelles in This Game
 
