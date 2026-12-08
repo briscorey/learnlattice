@@ -205,7 +205,7 @@
                data-contexts="{{ delimit (partial "fm-list.html" (dict "page" . "key" "global-contexts")) "," }}"
                data-concepts="{{ delimit (partial "fm-list.html" (dict "page" . "key" "key-concepts")) "," }}"
                data-title="{{ .Title | lower }}"
-               data-desc="{{ .Description | lower }}"
+               data-desc="{{ .Description | default "" | plainify | truncate 90 "" | lower }}"
             >
               <div class="browse-card-head">
                 <span class="browse-card-subject rc-text-{{ $subjectColor }}">{{ $subjectLabel }}</span>

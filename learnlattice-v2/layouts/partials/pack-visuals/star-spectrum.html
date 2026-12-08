@@ -1,0 +1,75 @@
+{{- /* Stars: the page's Star Y spectrum (a rainbow from 380 to 700 nm) with its dark lines drawn in, strong lines
+     thicker. Then the laboratory lines of hydrogen, calcium, sodium and iron from the Part B table line up under
+     them, the matching step of the spectral detective. Below, four stars from the Wien table with their surface
+     temperatures and peak wavelengths (2.9 × 10⁻³ ÷ T). Scale: x = 30 + (nm − 380) × 340 ÷ 320.
+     pack-check: "| Star Y | 393.4, 396.8, 422.7, 527.0, 589.0, 589.6 | 404.6, 438.4, 486.1, 532.8, 656.3 |" "| Hydrogen | 410.2, 434.0, 486.1, 656.3 |" "| Calcium | 393.4, 396.8, 422.7 |" "| Sodium | 589.0, 589.6 |" "| Iron | 404.6, 438.4, 495.8, 527.0, 532.8 |" "| Betelgeuse | 3,500 |" "| Sun | 5,778 |" "| Sirius | 10,000 |" "| Rigel | 12,000 |" "= 829 nm" "= 502 nm" "= 290 nm" "= 242 nm" */ -}}
+<style>
+.pk--star-spectrum{--pk-c:#4338CA;--pk-c2:#DB2777;--pk-w:#E7E8FB}
+html.dark .pk--star-spectrum{--pk-c:#A5B4FC;--pk-c2:#F39AC4;--pk-w:rgba(165,180,252,.14)}
+.pv-ss .ss-bg{fill:#0B1026}
+.pv-ss .ss-strip{stroke:rgba(255,255,255,.4);stroke-width:1}
+.pv-ss .ss-line{fill:#05060f;transform-box:fill-box;transform-origin:50% 0}
+.pv-ss .ss-h{font-size:13px;font-weight:700;fill:var(--pv-ink)}
+.pv-ss .ss-tick{font-size:11px;fill:var(--pv-muted)}
+.pv-ss .ss-el{font-size:12.5px;font-weight:700}
+.pv-ss .ss-row{stroke:var(--pv-line);stroke-width:1}
+.pv-ss .ss-star{filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}
+.pv-ss .ss-sky{fill:#0B1026}
+.pv-ss .ss-sn{font-size:13px;font-weight:700;fill:#fff}
+.pv-ss .ss-st{font-size:12px;fill:#E2E8F0}
+.pv-ss .ss-sp{font-size:11.5px;fill:#A5B4FC}
+.pv.is-armed .ss-line{animation:ssLine .4s ease-out var(--d) both}
+@keyframes ssLine{from{transform:scaleY(0)}to{transform:none}}
+</style>
+<div class="pv pv-ss" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-ss-t pv-ss-d">
+    <title id="pv-ss-t">Reading the light from a star</title>
+    <desc id="pv-ss-d">The spectrum of Star Y, a rainbow from 380 to 700 nanometres crossed by dark absorption lines. Underneath, the laboratory lines of hydrogen, calcium, sodium and iron line up with the dark lines, showing which elements are in the star. Below, four stars by colour: Betelgeuse, 3,500 K, peak 829 nm; the Sun, 5,778 K, peak 502 nm; Sirius, 10,000 K, peak 290 nm; Rigel, 12,000 K, peak 242 nm.</desc>
+    <defs><linearGradient id="ss-rb" x1="0" x2="1"><stop offset="0" stop-color="#7A00FF"/><stop offset=".19" stop-color="#0040FF"/><stop offset=".34" stop-color="#00E0FF"/><stop offset=".41" stop-color="#22DD00"/><stop offset=".62" stop-color="#FFF200"/><stop offset=".75" stop-color="#FF8000"/><stop offset="1" stop-color="#D00000"/></linearGradient></defs>
+    <text class="ss-h" x="30" y="32">Star Y: dark lines in its light</text>
+    <rect class="ss-strip" x="30" y="42" width="340" height="36" rx="4" fill="url(#ss-rb)"/>
+    <text class="ss-tick" x="51.2" y="92" text-anchor="middle">400</text>
+    <text class="ss-tick" x="157.5" y="92" text-anchor="middle">500</text>
+    <text class="ss-tick" x="263.8" y="92" text-anchor="middle">600</text>
+    <text class="ss-tick" x="370.0" y="92" text-anchor="middle">700</text>
+    <rect class="ss-line" style="--d:0.30s" x="43.0" y="42" width="2.4" height="36"/>
+    <rect class="ss-line" style="--d:0.42s" x="46.7" y="42" width="2.4" height="36"/>
+    <rect class="ss-line" style="--d:0.54s" x="55.5" y="42" width="1.3" height="36"/>
+    <rect class="ss-line" style="--d:0.66s" x="74.2" y="42" width="2.4" height="36"/>
+    <rect class="ss-line" style="--d:0.78s" x="91.4" y="42" width="1.3" height="36"/>
+    <rect class="ss-line" style="--d:0.90s" x="142.1" y="42" width="1.3" height="36"/>
+    <rect class="ss-line" style="--d:1.02s" x="185.0" y="42" width="2.4" height="36"/>
+    <rect class="ss-line" style="--d:1.14s" x="191.7" y="42" width="1.3" height="36"/>
+    <rect class="ss-line" style="--d:1.26s" x="250.9" y="42" width="2.4" height="36"/>
+    <rect class="ss-line" style="--d:1.38s" x="251.5" y="42" width="2.4" height="36"/>
+    <rect class="ss-line" style="--d:1.50s" x="322.9" y="42" width="1.3" height="36"/>
+    <g class="pv-a" style="--d:2.00s"><text class="ss-el" x="22" y="104" text-anchor="end" style="fill:#E11D48">H</text><line class="ss-row" x1="30" x2="370" y1="100" y2="100"/>
+    <rect x="60.9" y="94" width="2.4" height="12" rx="1" style="fill:#E11D48"/>
+    <rect x="86.2" y="94" width="2.4" height="12" rx="1" style="fill:#E11D48"/>
+    <rect x="141.5" y="94" width="2.4" height="12" rx="1" style="fill:#E11D48"/>
+    <rect x="322.4" y="94" width="2.4" height="12" rx="1" style="fill:#E11D48"/>
+    </g>
+    <g class="pv-a" style="--d:2.30s"><text class="ss-el" x="22" y="124" text-anchor="end" style="fill:#7C3AED">Ca</text><line class="ss-row" x1="30" x2="370" y1="120" y2="120"/>
+    <rect x="43.0" y="114" width="2.4" height="12" rx="1" style="fill:#7C3AED"/>
+    <rect x="46.7" y="114" width="2.4" height="12" rx="1" style="fill:#7C3AED"/>
+    <rect x="74.2" y="114" width="2.4" height="12" rx="1" style="fill:#7C3AED"/>
+    </g>
+    <g class="pv-a" style="--d:2.60s"><text class="ss-el" x="22" y="144" text-anchor="end" style="fill:#D97706">Na</text><line class="ss-row" x1="30" x2="370" y1="140" y2="140"/>
+    <rect x="250.9" y="134" width="2.4" height="12" rx="1" style="fill:#D97706"/>
+    <rect x="251.5" y="134" width="2.4" height="12" rx="1" style="fill:#D97706"/>
+    </g>
+    <g class="pv-a" style="--d:2.90s"><text class="ss-el" x="22" y="164" text-anchor="end" style="fill:#0F766E">Fe</text><line class="ss-row" x1="30" x2="370" y1="160" y2="160"/>
+    <rect x="54.9" y="154" width="2.4" height="12" rx="1" style="fill:#0F766E"/>
+    <rect x="90.8" y="154" width="2.4" height="12" rx="1" style="fill:#0F766E"/>
+    <rect x="151.8" y="154" width="2.4" height="12" rx="1" style="fill:#0F766E"/>
+    <rect x="185.0" y="154" width="2.4" height="12" rx="1" style="fill:#0F766E"/>
+    <rect x="191.1" y="154" width="2.4" height="12" rx="1" style="fill:#0F766E"/>
+    </g>
+    <rect class="ss-sky" x="6" y="190" width="388" height="104" rx="14"/>
+    <g class="pv-a pv-pop" style="--d:3.40s"><circle cx="58" cy="218" r="11" fill="#FF7A59" class="ss-star"/><text class="ss-sn" x="58" y="252" text-anchor="middle">Betelgeuse</text><text class="ss-st" x="58" y="268" text-anchor="middle">3,500 K</text><text class="ss-sp" x="58" y="284" text-anchor="middle">peak 829 nm</text></g>
+    <g class="pv-a pv-pop" style="--d:3.70s"><circle cx="153" cy="218" r="9" fill="#FFE7A3" class="ss-star"/><text class="ss-sn" x="153" y="252" text-anchor="middle">Sun</text><text class="ss-st" x="153" y="268" text-anchor="middle">5,778 K</text><text class="ss-sp" x="153" y="284" text-anchor="middle">peak 502 nm</text></g>
+    <g class="pv-a pv-pop" style="--d:4.00s"><circle cx="248" cy="218" r="10" fill="#F1F5FF" class="ss-star"/><text class="ss-sn" x="248" y="252" text-anchor="middle">Sirius</text><text class="ss-st" x="248" y="268" text-anchor="middle">10,000 K</text><text class="ss-sp" x="248" y="284" text-anchor="middle">peak 290 nm</text></g>
+    <g class="pv-a pv-pop" style="--d:4.30s"><circle cx="343" cy="218" r="12" fill="#A9C8FF" class="ss-star"/><text class="ss-sn" x="343" y="252" text-anchor="middle">Rigel</text><text class="ss-st" x="343" y="268" text-anchor="middle">12,000 K</text><text class="ss-sp" x="343" y="284" text-anchor="middle">peak 242 nm</text></g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the spectrum animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

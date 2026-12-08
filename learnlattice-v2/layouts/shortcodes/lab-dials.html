@@ -1,0 +1,52 @@
+{{- /* lab-dials: what a virtual lab lets students change and measure, as a colourful panel with a
+     "Run it in the virtual lab" button. Data: data/lab_dials.yaml (read from the lab's own controls).
+     Usage (science task bank pages, inside a web-only section): {{< lab-dials lab="pendulum" >}} */ -}}
+{{- $id := .Get "lab" -}}
+{{- $d := index site.Data.lab_dials $id -}}
+{{- if not $d }}{{ errorf "lab-dials: no entry %q in data/lab_dials.yaml (%s)" $id .Position }}{{ end -}}
+{{- $cols := slice "#E8590C" "#C0186A" "#7B3FBF" "#1F6FB2" "#0F9D8A" -}}
+{{- if not (.Page.Store.Get "ldCSS") }}{{ .Page.Store.Set "ldCSS" true -}}
+<style>
+.ld{--ld-ink:#1F2A2E;--ld-mut:#55606A;--ld-card:#fff;margin:28px 0;border-radius:22px;padding:22px;
+  background:linear-gradient(135deg,#FFF4E6 0%,#FCE4F0 45%,#E8F1FB 100%);border:1px solid #E7DCEB;box-shadow:0 14px 38px -26px rgba(60,30,90,.45)}
+html.dark .ld{--ld-ink:#EEF2F6;--ld-mut:#B4BFCC;--ld-card:#172131;background:linear-gradient(135deg,#2a1d14 0%,#2a1424 45%,#13233a 100%);border-color:#334155}
+.ld-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ld-kick{font:700 .72rem/1 'Atkinson Hyperlegible',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#C0186A}
+html.dark .ld-kick{color:#F39AC4}
+.ld-title{font:700 1.2rem/1.2 'Fraunces',serif;color:var(--ld-ink);margin:2px 0 0}
+.ld-grid{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+@media (max-width:720px){.ld-grid{grid-template-columns:1fr}}
+.ld-box{background:var(--ld-card);border-radius:16px;padding:14px 16px}
+.ld-box h4{margin:0 0 10px;font:700 .8rem/1 'Atkinson Hyperlegible',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ld-mut)}
+.ld-row{margin:0 0 12px}.ld-row:last-child{margin:0}
+.ld-name{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ld-ink);margin-bottom:6px}
+.ld-dot{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.ld-chips{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
+.ld-chips li{margin:0;padding:3px 10px;border-radius:999px;font-size:.85rem;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--ld-card));border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+html.dark .ld-chips li{color:color-mix(in srgb,var(--c) 55%,#fff)}
+.ld-meas{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px}
+.ld-meas b{display:block;color:var(--ld-ink)}.ld-meas small{color:var(--ld-mut);font-size:.85rem}
+.ld-gauge{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(135deg,#1F6FB2,#0F9D8A)}
+.ld-note{margin:12px 2px 0;font-size:.9rem;color:var(--ld-mut)}
+.ld-btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:11px 18px;min-height:44px;border-radius:12px;font-weight:700;color:#fff!important;text-decoration:none!important;
+  background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF);box-shadow:0 10px 22px -12px rgba(192,24,106,.8)}
+.ld-btn:hover{filter:brightness(1.07)}
+</style>
+{{- end }}
+<aside class="ld" aria-label="What the virtual lab lets you change and measure">
+  <div class="ld-head"><div><div class="ld-kick">Inside the virtual lab</div><p class="ld-title">{{ $d.title }}</p></div></div>
+  <div class="ld-grid">
+    <div class="ld-box"><h4>Dials you can turn</h4>
+      {{- range $i, $c := $d.controls }}
+      <div class="ld-row" style="--c:{{ index $cols (mod $i (len $cols)) }}"><div class="ld-name"><span class="ld-dot" aria-hidden="true"></span>{{ $c.name }}</div><ul class="ld-chips">{{ range $c.values }}<li>{{ . }}</li>{{ end }}</ul></div>
+      {{- end }}
+    </div>
+    <div class="ld-box"><h4>What you can measure</h4>
+      {{- range $i, $m := $d.measures }}
+      <div class="ld-meas"><span class="ld-gauge" aria-hidden="true">{{ add $i 1 }}</span><span><b>{{ $m.name }}</b><small>{{ $m.detail }}</small></span></div>
+      {{- end }}
+    </div>
+  </div>
+  {{ with $d.note }}<p class="ld-note">{{ . }}</p>{{ end }}
+  <a class="ld-btn" href="{{ $d.url }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>
+</aside>

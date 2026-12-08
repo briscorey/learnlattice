@@ -1,0 +1,62 @@
+{{- /* Cooling curves: five beakers of water at 80 °C (nothing, aluminium foil, newspaper, bubble wrap, cotton wool),
+     steaming, then the virtual lab's cooling curves for 20 minutes in a 20 °C room draw one after another
+     (Newton's law of cooling, T = 20 + 60e^(−kt), k from static/js/labs/insulation.js, no lid). After 20 minutes
+     the unwrapped beaker is at 46.5 °C and the cotton wool one at 61.5 °C.
+     Scale: x = 56 + 15 × min, y = 278 − 2.8 × (T − 20). The link opens the page's lab (front matter `lab`).
+     pack-check: "80 °C" "46.5 °C" "61.5 °C" "20 °C room" */ -}}
+<style>
+.pk--cooling-curves{--pk-c:#C2410C;--pk-c2:#1F6FB2;--pk-w:#FDE9DD}
+html.dark .pk--cooling-curves{--pk-c:#F3A35A;--pk-c2:#8CBDEB;--pk-w:rgba(243,163,90,.14)}
+.pv-cc-glass{fill:none;stroke:#94A3B8;stroke-width:2}
+.pv-cc-water{fill:#FF8A5B;opacity:.75}
+.pv-cc-steam{fill:none;stroke:#94A3B8;stroke-width:2;stroke-linecap:round;opacity:.0}
+.pv.is-armed .pv-cc-steam{animation:pvCcSteam 1.6s ease-out var(--d) 3 both}
+@keyframes pvCcSteam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
+.pv-cc-curve{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+.pv.is-armed .pv-cc-curve{animation:pvDraw 1s ease-out var(--d) both}
+.pv-cc-name{font-size:11px;font-weight:700}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-cc" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-cc-t pv-cc-d">
+    <title id="pv-cc-t">Which wrapping keeps the water hottest?</title>
+    <desc id="pv-cc-d">Five beakers of water start at 80 °C: one unwrapped, one in aluminium foil, one in newspaper, one in bubble wrap and one in cotton wool. Their cooling curves over 20 minutes in a 20 °C room separate: after 20 minutes the unwrapped beaker is at 46.5 °C and the cotton wool beaker at 61.5 °C. Materials that trap air keep the water hottest.</desc>
+    {{- $b := slice
+        (dict "n" "nothing" "c" "#E4572E" "p" "M56.0 110.0 L71.0 116.7 L86.0 123.2 L101.0 129.4 L116.0 135.3 L131.0 141.0 L146.0 146.5 L161.0 151.7 L176.0 156.8 L191.0 161.6 L206.0 166.3 L221.0 170.7 L236.0 175.0 L251.0 179.2 L266.0 183.1 L281.0 186.9 L296.0 190.5 L311.0 194.0 L326.0 197.4 L341.0 200.6 L356.0 203.7")
+        (dict "n" "foil" "c" "#7B3FBF" "p" "M56.0 110.0 L71.0 115.7 L86.0 121.3 L101.0 126.6 L116.0 131.8 L131.0 136.7 L146.0 141.6 L161.0 146.2 L176.0 150.7 L191.0 155.0 L206.0 159.2 L221.0 163.3 L236.0 167.2 L251.0 171.0 L266.0 174.6 L281.0 178.1 L296.0 181.5 L311.0 184.8 L326.0 188.0 L341.0 191.1 L356.0 194.0")
+        (dict "n" "newspaper" "c" "#D99A00" "p" "M56.0 110.0 L71.0 115.1 L86.0 120.0 L101.0 124.7 L116.0 129.4 L131.0 133.8 L146.0 138.2 L161.0 142.4 L176.0 146.5 L191.0 150.4 L206.0 154.3 L221.0 158.0 L236.0 161.6 L251.0 165.1 L266.0 168.5 L281.0 171.8 L296.0 175.0 L311.0 178.1 L326.0 181.1 L341.0 184.1 L356.0 186.9")
+        (dict "n" "bubble wrap" "c" "#1F9BD7" "p" "M56.0 110.0 L71.0 113.7 L86.0 117.4 L101.0 120.9 L116.0 124.4 L131.0 127.8 L146.0 131.2 L161.0 134.4 L176.0 137.6 L191.0 140.7 L206.0 143.8 L221.0 146.7 L236.0 149.7 L251.0 152.5 L266.0 155.3 L281.0 158.0 L296.0 160.7 L311.0 163.3 L326.0 165.8 L341.0 168.3 L356.0 170.7")
+        (dict "n" "cotton wool" "c" "#2E9E5B" "p" "M56.0 110.0 L71.0 113.1 L86.0 116.1 L101.0 119.0 L116.0 121.9 L131.0 124.7 L146.0 127.5 L161.0 130.3 L176.0 132.9 L191.0 135.6 L206.0 138.2 L221.0 140.7 L236.0 143.2 L251.0 145.7 L266.0 148.1 L281.0 150.4 L296.0 152.8 L311.0 155.0 L326.0 157.3 L341.0 159.5 L356.0 161.6") -}}
+    {{- range $i, $m := $b }}{{ $x := add 40 (mul $i 72) }}{{ $cx := add $x 24 }}
+    <g>
+      <path class="pv-cc-steam" style="--d:{{ mul (float $i) 0.15 }}s" d="M{{ sub $cx 6 }} 28 q-5 -7 0 -12 q5 -5 0 -11"/>
+      <path class="pv-cc-steam" style="--d:{{ add 0.5 (mul (float $i) 0.15) }}s" d="M{{ add $cx 6 }} 28 q-5 -7 0 -12 q5 -5 0 -11"/>
+      <rect class="pv-cc-water" x="{{ add $x 3 }}" y="44" width="42" height="32" rx="4"/>
+      {{- if eq $i 1 }}<rect x="{{ sub $x 3 }}" y="34" width="54" height="46" rx="7" fill="#CBD5E1" stroke="{{ $m.c }}" stroke-width="2.5"/><path d="M{{ $x }} 46 l48 4 M{{ $x }} 60 l48 -3 M{{ $x }} 70 l48 3" stroke="#F8FAFC" stroke-width="2"/>
+      {{- else if eq $i 2 }}<rect x="{{ sub $x 3 }}" y="34" width="54" height="46" rx="5" fill="#F1EBDD" stroke="{{ $m.c }}" stroke-width="2.5"/>{{ range $k := seq 0 4 }}<line x1="{{ add $x 3 }}" x2="{{ add $x 45 }}" y1="{{ add 42 (mul $k 8) }}" y2="{{ add 42 (mul $k 8) }}" stroke="#9CA3AF" stroke-width="1.6" stroke-dasharray="6 3"/>{{ end }}
+      {{- else if eq $i 3 }}<rect x="{{ sub $x 3 }}" y="34" width="54" height="46" rx="7" fill="#E0F2FE" stroke="{{ $m.c }}" stroke-width="2.5"/>{{ range $r := seq 0 3 }}{{ range $k := seq 0 4 }}<circle cx="{{ add $x 4 (mul $k 10) (mul (mod $r 2) 5) }}" cy="{{ add 41 (mul $r 11) }}" r="4" fill="#fff" stroke="#7DD3FC"/>{{ end }}{{ end }}
+      {{- else if eq $i 4 }}<rect x="{{ sub $x 3 }}" y="34" width="54" height="46" rx="12" fill="#FAFAF5" stroke="{{ $m.c }}" stroke-width="2.5"/>{{ range $k := seq 0 4 }}<circle cx="{{ add $x 4 (mul $k 10) }}" cy="{{ add 44 (mul (mod $k 2) 12) }}" r="7" fill="#fff" stroke="#E5E7EB"/><circle cx="{{ add $x 5 (mul $k 9) }}" cy="68" r="6" fill="#fff" stroke="#E5E7EB"/>{{ end }}
+      {{- end }}
+      <path class="pv-cc-glass" d="M{{ $x }} 30 v46 q0 4 4 4 h40 q4 0 4 -4 v-46"/>
+      <text class="pv-cc-name" x="{{ $cx }}" y="96" text-anchor="middle" style="fill:{{ $m.c }}">{{ $m.n }}</text>
+    </g>
+    {{- end }}
+    <g class="pv-grid"><line x1="56" x2="360" y1="194" y2="194"/><line x1="56" x2="360" y1="110" y2="110"/></g>
+    <line class="pv-axis" x1="56" x2="362" y1="278" y2="278"/>
+    <line class="pv-axis" x1="56" x2="56" y1="278" y2="104"/>
+    <g class="pv-small pv-muted">
+      <text x="50" y="114" text-anchor="end">80 °C</text><text x="50" y="198" text-anchor="end">50</text><text x="50" y="282" text-anchor="end">20 °C</text>
+      <text x="56" y="294" text-anchor="middle">0</text><text x="206" y="294" text-anchor="middle">10</text><text x="356" y="294" text-anchor="middle">20 min</text>
+    </g>
+    {{- range $i, $m := $b }}
+    <path class="pv-cc-curve" pathLength="1" style="--d:{{ add 0.9 (mul (float $i) 0.6) }}s;stroke:{{ $m.c }}" d="{{ $m.p }}"/>
+    {{- end }}
+    <g class="pv-a" style="--d:4s">
+      <text class="pv-small pv-strong" x="356" y="138" text-anchor="end" style="fill:#2E9E5B">cotton wool 61.5 °C</text>
+      <text class="pv-small pv-strong" x="356" y="220" text-anchor="end" style="fill:#E4572E">nothing 46.5 °C</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the cooling curves animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

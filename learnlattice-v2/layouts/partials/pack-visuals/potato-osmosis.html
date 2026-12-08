@@ -1,0 +1,69 @@
+{{- /* Potato osmosis: six beakers of sucrose solution (0.0 to 1.0 mol/dm³, darker amber = more concentrated), each
+     with a potato cylinder that swells or shrinks as water moves in or out. Under each beaker its point drops onto
+     the graph of percentage change in mass after 2 hours (the virtual lab's model in static/js/labs/osmosis.js:
+     +13.7% in water, −21.7% at 1.0 mol/dm³), and the curve crosses zero at about 0.3 mol/dm³.
+     Scale: x = 60 + 280 × concentration, y = 205 − 3.2 × % change. The link opens the page's lab (front matter `lab`).
+     pack-check: "+13.7%" "−21.7%" "about 0.3 mol/dm³" "2 hours" */ -}}
+<style>
+.pk--potato-osmosis{--pk-c:#2E7A4C;--pk-c2:#B45309;--pk-w:#DFF3E6}
+html.dark .pk--potato-osmosis{--pk-c:#8FD1A8;--pk-c2:#F6C35A;--pk-w:rgba(143,209,168,.14)}
+.pv-po-glass{fill:none;stroke:#94A3B8;stroke-width:2}
+.pv-po-chip{fill:#F2D58A;stroke:#B7791F;stroke-width:1.5;transform-box:fill-box;transform-origin:center}
+.pv.is-armed .pv-po-chip{animation:pvPoSize 1.4s ease-in-out var(--d) both}
+@keyframes pvPoSize{from{transform:none}to{transform:scale(var(--s))}}
+.pv-po-chip{transform:scale(var(--s))}
+.pv.is-armed .pv-po-chip{transform:none}
+.pv-po-arrow{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pv-po-curve{fill:none;stroke:#2E7A4C;stroke-width:3;stroke-linecap:round;stroke-dasharray:1}
+html.dark .pv-po-curve{stroke:#8FD1A8}
+.pv.is-armed .pv-po-curve{animation:pvDraw 1s ease-out 3.4s both}
+.pv-po-zero{stroke:var(--pv-muted);stroke-width:1.4;stroke-dasharray:5 4}
+.pv-po-pt{stroke:var(--pv-paper);stroke-width:2}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-po" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-po-t pv-po-d">
+    <title id="pv-po-t">Potato cylinders gain or lose water by osmosis</title>
+    <desc id="pv-po-d">Six beakers hold sucrose solution from 0.0 (pure water) to 1.0 mol/dm³. In water and weak solutions the potato cylinders swell as water moves in; in strong solutions they shrink as water moves out. After 2 hours the change in mass runs from +13.7% in water to −21.7% at 1.0 mol/dm³, and the curve crosses zero at about 0.3 mol/dm³, where the solution matches the inside of the potato cells.</desc>
+    {{- $c := slice "0.0" "0.2" "0.4" "0.6" "0.8" "1.0" -}}
+    {{- $fill := slice "#CFE8FB" "#E8EDC8" "#F5DFA0" "#F2C66E" "#E9A94A" "#D98A2B" -}}
+    {{- $pc := slice 13.7 5.1 -5.1 -13.7 -19.0 -21.7 -}}
+    {{- $pt := slice 161.0 188.5 221.5 249.0 265.9 274.3 -}}
+    {{- $pcol := slice "#1F6FB2" "#0F9D8A" "#5FA83A" "#E0A800" "#E8590C" "#C0186A" -}}
+    {{- range $i, $v := $c }}{{ $x := add 60 (mul $i 56) }}{{ $p := index $pc $i }}
+    <g>
+      <rect x="{{ sub $x 19 }}" y="34" width="38" height="50" rx="4" fill="{{ index $fill $i }}"/>
+      <rect class="pv-po-chip" style="--d:{{ add 0.3 (mul (float $i) 0.15) }}s;--s:{{ printf "%.3f" (add 1.0 (div $p 45.0)) }}" x="{{ sub $x 7 }}" y="46" width="14" height="30" rx="5"/>
+      {{- if gt $p 0.0 }}
+      <path class="pv-po-arrow pv-a" style="--d:{{ add 0.5 (mul (float $i) 0.15) }}s;stroke:#1F6FB2" d="M{{ sub $x 14 }} 40 v12 m-4 -4 l4 4 l4 -4"/>
+      {{- else }}
+      <path class="pv-po-arrow pv-a" style="--d:{{ add 0.5 (mul (float $i) 0.15) }}s;stroke:#C0186A" d="M{{ sub $x 14 }} 56 v-14 m-4 4 l4 -4 l4 4"/>
+      {{- end }}
+      <path class="pv-po-glass" d="M{{ sub $x 21 }} 22 v60 q0 4 4 4 h34 q4 0 4 -4 v-60"/>
+      <text class="pv-small pv-strong" x="{{ $x }}" y="104" text-anchor="middle">{{ $v }}</text>
+    </g>
+    {{- end }}
+    <text class="pv-small pv-muted" x="200" y="122" text-anchor="middle">sucrose (mol/dm³)</text>
+    <line class="pv-axis" x1="40" x2="40" y1="148" y2="282"/>
+    <line class="pv-po-zero" x1="40" x2="352" y1="205" y2="205"/>
+    <g class="pv-small pv-muted">
+      <text x="36" y="166" text-anchor="end">+10</text><text x="36" y="209" text-anchor="end">0</text><text x="36" y="270" text-anchor="end">−20</text>
+      <text x="48" y="146">% change in mass after 2 hours</text>
+    </g>
+    <path class="pv-po-curve" pathLength="1" d="M60.0 161.0 L74.0 167.0 L88.0 173.6 L102.0 180.8 L116.0 188.5 L130.0 196.7 L144.0 205.0 L158.0 213.3 L172.0 221.5 L186.0 229.2 L200.0 236.4 L214.0 243.0 L228.0 249.0 L242.0 254.2 L256.0 258.7 L270.0 262.6 L284.0 265.9 L298.0 268.6 L312.0 270.9 L326.0 272.8 L340.0 274.3"/>
+    {{- range $i, $y := $pt }}
+    <circle class="pv-po-pt pv-a pv-pop" style="--d:{{ add 1.6 (mul (float $i) 0.25) }}s;fill:{{ index $pcol $i }}" cx="{{ add 60 (mul $i 56) }}" cy="{{ $y }}" r="6"/>
+    {{- end }}
+    <g class="pv-a" style="--d:2.4s">
+      <text class="pv-small pv-strong" x="72" y="158" style="fill:#1F6FB2">+13.7%</text>
+      <text class="pv-small pv-strong" x="334" y="292" text-anchor="end" style="fill:#C0186A">−21.7%</text>
+    </g>
+    <g class="pv-a" style="--d:4.4s">
+      <circle cx="144" cy="205" r="7" fill="none" stroke="#7B3FBF" stroke-width="2.5"/>
+      <text class="pv-small pv-strong" x="160" y="188" style="fill:#7B3FBF">no change at about 0.3</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the osmosis animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

@@ -1,0 +1,11 @@
+{{- /* The resources a grade page (layouts/year-levels/term.html) lists under one subject. A page tagged with a
+       science discipline (Physics, Biology...) and also "Science" is listed under its discipline only, so the
+       grade page does not show the same card twice. Call: partial "year-subject-pages.html" (dict "all" $pages "subj" "Physics") */ -}}
+{{- $disc := slice "Biology" "Chemistry" "Physics" "Earth Science" "Space Science" "Ecology" -}}
+{{- $out := where .all "Params.subjects" "intersect" (slice .subj) -}}
+{{- if eq .subj "Science" -}}
+  {{- $only := slice -}}
+  {{- range $out }}{{ if not (intersect (.Params.subjects | default slice) $disc) }}{{ $only = $only | append . }}{{ end }}{{ end -}}
+  {{- $out = $only -}}
+{{- end -}}
+{{- return $out -}}

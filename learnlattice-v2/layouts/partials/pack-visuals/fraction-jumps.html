@@ -1,0 +1,91 @@
+{{- /* Fraction jumps: on a number line from 0 to 3, six hops of ½ are counted (3 ÷ ½ = 6). Below, 6 wholes are cut
+     into 18 thirds that pop in as 9 coloured pairs: 6 ÷ ⅔ = 9 (count the thirds, then group them in twos).
+     pack-check: "3 ÷ ½ = 6 = 3 × 2" "Step 1: How many thirds fit in 6? → 6 × 3 = 18 thirds." "So 6 ÷ ⅔ = 9." */ -}}
+<style>
+.pk--fraction-jumps{--pk-c:#C0186A;--pk-c2:#7B3FBF;--pk-w:#FCE4F0}
+html.dark .pk--fraction-jumps{--pk-c:#F39AC4;--pk-c2:#C4A3F0;--pk-w:rgba(243,154,196,.14)}
+.pv-fj .fj-tick{stroke:var(--pv-ink);stroke-width:2}
+.pv-fj .fj-tick2{stroke:var(--pv-muted);stroke-width:1.6}
+.pv-fj .fj-n{font-size:15px;font-weight:700;fill:var(--pv-ink)}
+.pv-fj .fj-h{font-size:12px;fill:var(--pv-muted)}
+.pv-fj .fj-arc{fill:none;stroke:var(--pv-c);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1}
+.pv-fj .fj-c{fill:var(--pv-c)}
+.pv-fj .fj-ct{font-size:12px;font-weight:700;fill:#fff}
+html.dark .pv-fj .fj-ct{fill:#0f172a}
+.pv-fj .fj-q{font-size:14px;fill:var(--pv-ink)}
+.pv-fj .fj-ans{font:700 20px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;fill:var(--pv-c)}
+.pv-fj .fj-ans2{font:700 20px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;fill:var(--pv-a)}
+.pv-fj .fj-whole{stroke:var(--pv-ink);stroke-width:2}
+.pv-fj .fj-g{font-size:11px;font-weight:700;fill:var(--pv-muted)}
+.pv-fj .pv-pill{fill:var(--pv-c)}
+.pv.is-armed .fj-arc{animation:pvDraw .38s ease-out var(--d) both}
+</style>
+<div class="pv pv-fj" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-fj-t pv-fj-d">
+    <title id="pv-fj-t">Dividing by a fraction is counting groups</title>
+    <desc id="pv-fj-d">A number line from 0 to 3 with a hop for every half: six hops, so 3 ÷ ½ = 6. Below, six wholes are cut into 18 thirds, which are grouped in pairs of two thirds: 9 groups, so 6 ÷ ⅔ = 9. Count the thirds by multiplying by 3, then group them by dividing by 2: the same as multiplying by 3/2.</desc>
+    <text class="fj-q" x="30" y="26">How many halves fit in 3?</text>
+    <text class="fj-ans pv-a" style="--d:3s" x="384" y="110" text-anchor="end">= 6</text>
+    <line class="pv-axis" x1="24" x2="338" y1="104" y2="104"/>
+    <line class="fj-tick" x1="30" x2="30" y1="97" y2="111"/><text class="fj-n" x="30" y="128" text-anchor="middle">0</text>
+    <line class="fj-tick" x1="130" x2="130" y1="97" y2="111"/><text class="fj-n" x="130" y="128" text-anchor="middle">1</text>
+    <line class="fj-tick" x1="230" x2="230" y1="97" y2="111"/><text class="fj-n" x="230" y="128" text-anchor="middle">2</text>
+    <line class="fj-tick" x1="330" x2="330" y1="97" y2="111"/><text class="fj-n" x="330" y="128" text-anchor="middle">3</text>
+    <line class="fj-tick2" x1="80" x2="80" y1="100" y2="108"/><text class="fj-h" x="80" y="126" text-anchor="middle">½</text>
+    <line class="fj-tick2" x1="180" x2="180" y1="100" y2="108"/><text class="fj-h" x="180" y="126" text-anchor="middle">½</text>
+    <line class="fj-tick2" x1="280" x2="280" y1="100" y2="108"/><text class="fj-h" x="280" y="126" text-anchor="middle">½</text>
+    <path class="fj-arc" style="--d:0.40s" pathLength="1" d="M30 101 Q55 58 80 101"/>
+    <g class="pv-a pv-pop" style="--d:0.70s"><circle class="fj-c" cx="55" cy="68" r="10"/><text class="fj-ct" x="55" y="72" text-anchor="middle">1</text></g>
+    <path class="fj-arc" style="--d:0.82s" pathLength="1" d="M80 101 Q105 58 130 101"/>
+    <g class="pv-a pv-pop" style="--d:1.12s"><circle class="fj-c" cx="105" cy="68" r="10"/><text class="fj-ct" x="105" y="72" text-anchor="middle">2</text></g>
+    <path class="fj-arc" style="--d:1.24s" pathLength="1" d="M130 101 Q155 58 180 101"/>
+    <g class="pv-a pv-pop" style="--d:1.54s"><circle class="fj-c" cx="155" cy="68" r="10"/><text class="fj-ct" x="155" y="72" text-anchor="middle">3</text></g>
+    <path class="fj-arc" style="--d:1.66s" pathLength="1" d="M180 101 Q205 58 230 101"/>
+    <g class="pv-a pv-pop" style="--d:1.96s"><circle class="fj-c" cx="205" cy="68" r="10"/><text class="fj-ct" x="205" y="72" text-anchor="middle">4</text></g>
+    <path class="fj-arc" style="--d:2.08s" pathLength="1" d="M230 101 Q255 58 280 101"/>
+    <g class="pv-a pv-pop" style="--d:2.38s"><circle class="fj-c" cx="255" cy="68" r="10"/><text class="fj-ct" x="255" y="72" text-anchor="middle">5</text></g>
+    <path class="fj-arc" style="--d:2.50s" pathLength="1" d="M280 101 Q305 58 330 101"/>
+    <g class="pv-a pv-pop" style="--d:2.80s"><circle class="fj-c" cx="305" cy="68" r="10"/><text class="fj-ct" x="305" y="72" text-anchor="middle">6</text></g>
+    <rect class="fj-third pv-a" style="--d:3.20s;fill:var(--pv-a)" x="30.8" y="178" width="15.1" height="22" rx="3"/>
+    <rect class="fj-third pv-a" style="--d:3.20s;fill:var(--pv-a)" x="47.5" y="178" width="15.1" height="22" rx="3"/>
+    <text class="fj-g pv-a" style="--d:3.35s" x="46.7" y="216" text-anchor="middle">1</text>
+    <rect class="fj-third pv-a" style="--d:3.30s;fill:var(--pv-b)" x="64.1" y="178" width="15.1" height="22" rx="3"/>
+    <rect class="fj-third pv-a" style="--d:3.30s;fill:var(--pv-b)" x="80.8" y="178" width="15.1" height="22" rx="3"/>
+    <text class="fj-g pv-a" style="--d:3.45s" x="80" y="216" text-anchor="middle">2</text>
+    <rect class="fj-third pv-a" style="--d:3.40s;fill:var(--pv-a)" x="97.5" y="178" width="15.1" height="22" rx="3"/>
+    <rect class="fj-third pv-a" style="--d:3.40s;fill:var(--pv-a)" x="114.1" y="178" width="15.1" height="22" rx="3"/>
+    <text class="fj-g pv-a" style="--d:3.55s" x="113.3" y="216" text-anchor="middle">3</text>
+    <rect class="fj-third pv-a" style="--d:3.50s;fill:var(--pv-b)" x="130.8" y="178" width="15.1" height="22" rx="3"/>
+    <rect class="fj-third pv-a" style="--d:3.50s;fill:var(--pv-b)" x="147.5" y="178" width="15.1" height="22" rx="3"/>
+    <text class="fj-g pv-a" style="--d:3.65s" x="146.7" y="216" text-anchor="middle">4</text>
+    <rect class="fj-third pv-a" style="--d:3.60s;fill:var(--pv-a)" x="164.1" y="178" width="15.1" height="22" rx="3"/>
+    <rect class="fj-third pv-a" style="--d:3.60s;fill:var(--pv-a)" x="180.8" y="178" width="15.1" height="22" rx="3"/>
+    <text class="fj-g pv-a" style="--d:3.75s" x="180" y="216" text-anchor="middle">5</text>
+    <rect class="fj-third pv-a" style="--d:3.70s;fill:var(--pv-b)" x="197.5" y="178" width="15.1" height="22" rx="3"/>
+    <rect class="fj-third pv-a" style="--d:3.70s;fill:var(--pv-b)" x="214.1" y="178" width="15.1" height="22" rx="3"/>
+    <text class="fj-g pv-a" style="--d:3.85s" x="213.3" y="216" text-anchor="middle">6</text>
+    <rect class="fj-third pv-a" style="--d:3.80s;fill:var(--pv-a)" x="230.8" y="178" width="15.1" height="22" rx="3"/>
+    <rect class="fj-third pv-a" style="--d:3.80s;fill:var(--pv-a)" x="247.5" y="178" width="15.1" height="22" rx="3"/>
+    <text class="fj-g pv-a" style="--d:3.95s" x="246.7" y="216" text-anchor="middle">7</text>
+    <rect class="fj-third pv-a" style="--d:3.90s;fill:var(--pv-b)" x="264.1" y="178" width="15.1" height="22" rx="3"/>
+    <rect class="fj-third pv-a" style="--d:3.90s;fill:var(--pv-b)" x="280.8" y="178" width="15.1" height="22" rx="3"/>
+    <text class="fj-g pv-a" style="--d:4.05s" x="280" y="216" text-anchor="middle">8</text>
+    <rect class="fj-third pv-a" style="--d:4.00s;fill:var(--pv-a)" x="297.5" y="178" width="15.1" height="22" rx="3"/>
+    <rect class="fj-third pv-a" style="--d:4.00s;fill:var(--pv-a)" x="314.1" y="178" width="15.1" height="22" rx="3"/>
+    <text class="fj-g pv-a" style="--d:4.15s" x="313.3" y="216" text-anchor="middle">9</text>
+    <line class="fj-whole" x1="30" x2="30" y1="173" y2="205"/>
+    <line class="fj-whole" x1="80" x2="80" y1="173" y2="205"/>
+    <line class="fj-whole" x1="130" x2="130" y1="173" y2="205"/>
+    <line class="fj-whole" x1="180" x2="180" y1="173" y2="205"/>
+    <line class="fj-whole" x1="230" x2="230" y1="173" y2="205"/>
+    <line class="fj-whole" x1="280" x2="280" y1="173" y2="205"/>
+    <line class="fj-whole" x1="330" x2="330" y1="173" y2="205"/>
+    <text class="fj-q pv-a" style="--d:3s" x="30" y="164">6 ÷ ⅔: count 18 thirds, group them in twos</text>
+    <text class="fj-ans2 pv-a" style="--d:4.2s" x="384" y="196" text-anchor="end">= 9</text>
+    <g class="pv-a pv-pop" style="--d:4.5s">
+      <rect class="pv-pill" x="40" y="242" width="320" height="44" rx="22"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="270" text-anchor="middle">÷ ⅔ means × 3 then ÷ 2, so × 3/2</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the fraction animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

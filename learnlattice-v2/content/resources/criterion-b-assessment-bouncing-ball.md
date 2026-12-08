@@ -73,30 +73,112 @@ differentiated:
   approaching: "Use the planning frame: question, hypothesis (If... then... because...), variables table and numbered method."
   meeting: "Write the plan independently, including how many heights and repeats you will use and why."
   exceeding: "Explain how you will test whether the relationship is proportional, not just positive, and how you will reduce the error in reading the bounce height."
-seo_title: "Criterion B Assessment: The Bouncing Ball | LearnLattice"
-seo_description: "An MYP science Criterion B task: design an investigation into drop height and bounce height. Three annotated student plans at Levels 3-4, 5-6 and 7-8, with a Criterion C follow-up."
+seo_title: "Criterion B Assessment: The Bouncing Ball Investigation (MYP Sciences Task, Rubric and Exemplars)"
+seo_description: "Free MYP Sciences Criterion B assessment for Grades 7–8: design a drop height vs bounce height investigation. Task sheet, task-specific rubric for all four strands, three annotated plans (levels 3–4 to 7–8), Word pack."
+owner_review: true
+self_check:
+- level: "Strand i"
+  items:
+  - "My question names both variables and the ball and surface I will use"
+- level: "Strand ii"
+  items:
+  - "My hypothesis says what will happen and explains why using energy"
+- level: "Strand iii"
+  items:
+  - "I described how I will change, measure and control each variable"
+  - "I said how many heights and repeats I will use, and why"
+- level: "Strand iv"
+  items:
+  - "Someone else could follow my method, and it includes equipment and safety"
+sentence_starters:
+  approaching:
+  - "My question is: how does ___ affect ___?"
+  - "If I drop the ball from higher, then ___ because..."
+  meeting:
+  - "The independent variable is ___; I will change it by..."
+  - "I will repeat each height ___ times because..."
+  exceeding:
+  - "If the same fraction of energy is transferred at each bounce, then..."
+  - "To reduce parallax error, I will..."
+journal_prompts:
+- "Which strand was hardest for you to write, and why?"
+- "How would your plan change for a ball made of a different material?"
+- "What did the level 7–8 plan do that yours did not?"
+summary_card:
+  visual: bounce-plan
+  steps:
+    - "Read the claim: higher drops give higher bounces"
+    - "Plan a question, hypothesis, variables and method"
+    - "Compare your plan with three annotated levels"
+  level_top: "Tests for proportionality, explains the hypothesis with energy, justifies heights and repeats, and films against a rule to cut parallax"
+  materials:
+    - "Tennis ball"
+    - "Metre rules"
+    - "Phone with slow motion"
+    - "Tripod or stand"
 lastmod: 2026-12-05
+pack_docx: /downloads/packs/criterion-b-assessment-bouncing-ball.docx
 ---
 
-## The Assessment Task
+## Why This Task Works
 
-### The Bouncing Ball Investigation
+Everyone can drop a ball, so the science never gets in the way of the planning. The claim looks obvious, which is exactly what makes it a good Criterion B task: the marks come from turning an obvious idea into a precise question, a reasoned hypothesis, a data plan and a method someone else could follow.
 
-A student claims: **"The higher you drop a ball, the higher it bounces."** Design an investigation to test this claim. Your plan is assessed using **Criterion B: Inquiring and designing**.
+## Student Task Sheet
 
-**Part (i): The problem (strand i).** Describe the question your investigation will test.
+**MYP Criterion B: Inquiring and designing.** A student claims: **"The higher you drop a ball, the higher it bounces."** Design an investigation to test this claim. Write your plan in four parts, one for each strand.
 
-**Part (ii): Hypothesis (strand ii).** Write a testable hypothesis and explain it using scientific reasoning.
+### Equipment you may use
 
-**Part (iii): Variables and data (strand iii).** Describe how you will change the independent variable, measure the dependent variable and control other variables. Describe how you will collect sufficient, relevant data (how many heights, how many trials).
+- A tennis ball (or another ball, if you say which)
+- Two metre rules and tape, or a tape measure fixed to the wall
+- A phone or tablet that records slow-motion video, and a tripod or stand
+- A clear area of hard floor
 
-**Part (iv): Method (strand iv).** Write a method that someone else could follow, with the equipment and any safety points.
+### Safety
 
-**Criterion C follow-up (after the investigation):** present and process your data, describe the relationship, discuss whether your hypothesis is supported and evaluate your method. This part is assessed separately with Criterion C.
+- Keep the floor around the drop zone clear, and pick the ball up straight away so nobody steps on it.
+- For high drops, use a stable step or ask a taller partner; never climb on chairs or desks.
+
+### Part (i): The problem (strand i)
+
+Describe the question your investigation will test.
+
+### Part (ii): Hypothesis (strand ii)
+
+Write a testable hypothesis and explain it using scientific reasoning.
+
+### Part (iii): Variables and data (strand iii)
+
+Describe how you will change the independent variable, measure the dependent variable and control other variables. Describe how you will collect sufficient, relevant data (how many heights, how many trials).
+
+### Part (iv): Method (strand iv)
+
+Write a method that someone else could follow, with the equipment and any safety points.
+
+### Criterion C follow-up
+
+After the investigation, present and process your data, describe the relationship, discuss whether your hypothesis is supported and evaluate your method. This part is assessed separately with Criterion C.
 
 ---
 
-## Student Response A. Achieving Level 3–4
+## Task-Specific Rubric
+
+This task is assessed with MYP Criterion B, Inquiring and designing. Criterion B has four strands: (i) describe a problem or question to be tested, (ii) outline and explain a testable hypothesis using scientific reasoning, (iii) describe how to manipulate the variables and how sufficient, relevant data will be collected, (iv) design a logical, complete and safe method. Your teacher finds the level that best fits your plan as a whole.
+
+| Level | In this task, your plan... |
+|---|---|
+| 0 | does not reach any of the descriptions below. |
+| 1–2 | states a question or a prediction about dropping a ball; names a variable; the method is incomplete or would not work. |
+| 3–4 | asks a testable question about drop height and bounce height; gives a hypothesis with a simple reason; names the independent and dependent variables; a safe method with some steps missing. |
+| 5–6 | describes a precise question (ball, surface, range of heights); explains the hypothesis with gravitational potential and kinetic energy; describes how each variable is changed, measured or controlled, with enough heights and repeats; a complete, safe method. |
+| 7–8 | describes a question that goes beyond the claim (for example, is the relationship proportional?) and why it matters; explains the hypothesis fully and predicts where it may break down; justifies the number of heights and trials and how the data will test the hypothesis; a logical, complete, safe method that deals with subtle variables such as parallax and ball temperature. |
+
+---
+
+## Annotated Sample Responses
+
+### Response A: Level 3–4
 
 > **(i)** Does the height you drop a ball from change how high it bounces?
 >
@@ -106,15 +188,13 @@ A student claims: **"The higher you drop a ball, the higher it bounces."** Desig
 >
 > **(iv)** Drop a tennis ball from 20, 40, 60, 80 and 100 cm next to a metre rule and look at how high it bounces.
 
-### Commentary
-
-The question and hypothesis are testable, but the reasoning ("because of more energy") is vague: what kind of energy, and why does it lead to a higher bounce? The independent and dependent variables are named, and repeats are planned, which is good. There are no controlled variables, and the method does not say how the bounce height will be read accurately, so someone else could not repeat it reliably.
+**Commentary.** The question and hypothesis are testable, but the reasoning ("because of more energy") is vague: what kind of energy, and why does it lead to a higher bounce? The independent and dependent variables are named, and repeats are planned, which is good. There are no controlled variables, and the method does not say how the bounce height will be read accurately, so someone else could not repeat it reliably.
 
 **What would move this to 5–6:** explain the hypothesis using gravitational potential and kinetic energy, list controlled variables and describe how the bounce height will be measured.
 
 ---
 
-## Student Response B. Achieving Level 5–6
+### Response B: Level 5–6
 
 > **(i)** How does the drop height affect the bounce height of a tennis ball on a tiled floor?
 >
@@ -129,13 +209,11 @@ The question and hypothesis are testable, but the reasoning ("because of more en
 > 4. Pause the video at the highest point and read the bounce height.
 > 5. Repeat 5 times at each height.
 
-### Commentary
-
-A strong, repeatable design. The hypothesis is explained with energy ideas, all variables are described, the data plan (5 heights, 5 trials, mean and range) is sufficient, and filming solves the main measurement problem. It falls short of 7–8 because the hypothesis only predicts a positive relationship; it does not consider what *kind* of relationship to expect or how the data would test it, and the camera position (which causes parallax error) is not justified.
+**Commentary.** A strong, repeatable design. The hypothesis is explained with energy ideas, all variables are described, the data plan (5 heights, 5 trials, mean and range) is sufficient, and filming solves the main measurement problem. It falls short of 7–8 because the hypothesis only predicts a positive relationship; it does not consider what *kind* of relationship to expect or how the data would test it, and the camera position (which causes parallax error) is not justified.
 
 ---
 
-## Student Response C. Achieving Level 7–8
+### Response C: Level 7–8
 
 > **(i)** The claim says only that higher drops give higher bounces. I want to test whether the bounce height is *proportional* to the drop height for a tennis ball on a tiled floor between 20 cm and 120 cm, because that tells us whether the ball loses the same fraction of its energy at every height.
 >
@@ -151,9 +229,7 @@ A strong, repeatable design. The hypothesis is explained with energy ideas, all 
 > 5. Repeat 5 times at each height. If one result differs from the others by more than 5 cm, repeat it.
 > 6. Safety: keep the floor clear so nobody steps on the ball, and use a stable step for the 120 cm drops rather than standing on a chair.
 
-### Commentary
-
-Every strand is at the highest level. The question goes beyond the claim to a more precise relationship, and explains why that matters. The hypothesis is fully reasoned with energy ideas and even predicts where it might break down. The data plan is justified (six heights to show shape, five trials to see spread, a rule for anomalies, and a ratio to test proportionality), and the method deals with subtle variables (ball temperature, parallax) and safety.
+**Commentary.** Every strand is at the highest level. The question goes beyond the claim to a more precise relationship, and explains why that matters. The hypothesis is fully reasoned with energy ideas and even predicts where it might break down. The data plan is justified (six heights to show shape, five trials to see spread, a rule for anomalies, and a ratio to test proportionality), and the method deals with subtle variables (ball temperature, parallax) and safety.
 
 ---
 

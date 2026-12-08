@@ -1,0 +1,274 @@
+# Science task bank, Criterion C (December 2026): five processing-and-evaluating tasks built on the
+# virtual labs (spring, resistance, yeast, heart-rate, dissolving). Every mean, extension, gradient,
+# ratio and percentage in the answer keys, sample responses and teacher notes is pinned here, computed
+# from the raw data table copied from the page. The pack-visuals/sci-c-*.html and
+# sci-task-graphs/*.html partials list the values they draw in a `pack-check:` comment.
+
+# ---------------- Stretching a Spring (Spring B, k = 50 N/m in the lab) ----------------
+- page: resources/stretching-a-spring-criterion-c
+  what: "Force for each 100 g mass (g = 9.8 N/kg), raw table rows"
+  compute: "round(12 * 0.1 * 9.8, 2)"
+  fmt: ".2f"
+  expect: "11.76"
+  contains: ["| 100 | 0.98 | 7.0 | 6.9 | 7.1 |", "| 1000 | 9.80 | 24.5 | 24.6 | 24.5 |", "| 1200 | 11.76 | 30.0 | 30.1 | 30.1 |", "| 600 | 5.88 | 16.7 | 17.9 | 16.9 |"]
+- page: resources/stretching-a-spring-criterion-c
+  what: "Answer key table rebuilt from the raw lengths: mean length, mean extension, range (600 g without 17.9)"
+  compute: "' '.join('| %d | %.2f | %.1f | %.1f | %.1f |' % (100 * i, round(i * 0.98, 2), sum(u) / len(u), sum(u) / len(u) - 5.0, max(u) - min(u)) for i, u in enumerate([[5.0, 5.0, 5.0], [7.0, 6.9, 7.1], [8.9, 8.9, 9.0], [11.0, 10.9, 10.8], [12.7, 12.8, 12.9], [14.8, 14.8, 14.7], [16.7, 16.9], [18.7, 18.6, 18.7], [20.6, 20.7, 20.7], [22.6, 22.6, 22.6], [24.5, 24.6, 24.5], [27.0, 26.9, 26.9], [30.0, 30.1, 30.1]]))"
+  fmt: "{}"
+  expect: "| 0 | 0.00 | 5.0 | 0.0 | 0.0 | | 100 | 0.98 | 7.0 | 2.0 | 0.2 | | 200 | 1.96 | 8.9 | 3.9 | 0.1 | | 300 | 2.94 | 10.9 | 5.9 | 0.2 | | 400 | 3.92 | 12.8 | 7.8 | 0.2 | | 500 | 4.90 | 14.8 | 9.8 | 0.1 | | 600 | 5.88 | 16.8 | 11.8 | 0.2 | | 700 | 6.86 | 18.7 | 13.7 | 0.1 | | 800 | 7.84 | 20.7 | 15.7 | 0.1 | | 900 | 8.82 | 22.6 | 17.6 | 0.0 | | 1000 | 9.80 | 24.5 | 19.5 | 0.1 | | 1100 | 10.78 | 26.9 | 21.9 | 0.1 | | 1200 | 11.76 | 30.1 | 25.1 | 0.1 |"
+- page: resources/stretching-a-spring-criterion-c
+  what: "Worked mean at 200 g: (8.9 + 8.9 + 9.0) ÷ 3 = 8.93 cm"
+  compute: "(8.9 + 8.9 + 9.0) / 3"
+  fmt: ".2f"
+  expect: "8.93"
+  contains: ["(8.9 + 8.9 + 9.0) ÷ 3 = 8.93 cm", "(16.7 + 16.9) ÷ 2 = 16.8 cm"]
+- page: resources/stretching-a-spring-criterion-c
+  what: "With the anomaly the 600 g mean is 17.17 cm, extension 12.2 cm"
+  compute: "(16.7 + 17.9 + 16.9) / 3"
+  fmt: ".2f"
+  expect: "17.17"
+  contains: ["(16.7 + 17.9 + 16.9) ÷ 3 = 17.17 cm and the extension 12.2 cm", "the 600 g point is plotted at 12.2 cm"]
+- page: resources/stretching-a-spring-criterion-c
+  what: "Least-squares gradient through the origin, 0.98 to 9.80 N, from the raw lengths: 1.996 cm/N"
+  compute: "(lambda F, E: sum(f * e for f, e in zip(F, E)) / sum(f * f for f in F))([round(i * 0.98, 2) for i in range(1, 11)], [sum(u) / len(u) - 5.0 for u in [[7.0, 6.9, 7.1], [8.9, 8.9, 9.0], [11.0, 10.9, 10.8], [12.7, 12.8, 12.9], [14.8, 14.8, 14.7], [16.7, 16.9], [18.7, 18.6, 18.7], [20.6, 20.7, 20.7], [22.6, 22.6, 22.6], [24.5, 24.6, 24.5]]])"
+  fmt: ".3f"
+  expect: "1.996"
+  contains: ["(16.0 − 4.0) ÷ (8.0 − 2.0) = 12.0 ÷ 6.0 = **2.0 cm/N**", "**k = 1 ÷ 0.020 = 50 N/m**"]
+- page: resources/stretching-a-spring-criterion-c
+  what: "Line value at 2.0 N and 8.0 N for the gradient triangle (4.0 and 16.0 cm)"
+  compute: "(round(1.996 * 2.0, 1), round(1.996 * 8.0, 1))"
+  fmt: "({0[1]} − {0[0]})"
+  expect: "(16.0 − 4.0)"
+  forbid: ["gradient = 12.0 ÷ 5.0"]
+- page: resources/stretching-a-spring-criterion-c
+  what: "Line predicts 23.5 cm at 11.76 N; measured 25.1, 1.6 cm more; 16 × resolution, 8 × largest range"
+  compute: "round(1.996 * 11.76, 1) if round(25.1 - 23.5, 1) == 1.6 and round(1.6 / 0.1) == 16 and round(1.6 / 0.2) == 8 else None"
+  fmt: "1.996 × 11.76 = {:.1f} cm"
+  expect: "1.996 × 11.76 = 23.5 cm"
+  contains: ["1.6 cm higher", "sixteen times the ruler's resolution", "eight times the largest range in the table"]
+- page: resources/stretching-a-spring-criterion-c
+  what: "Line predicts 21.5 cm at 10.78 N against 21.9 measured (0.4 cm)"
+  compute: "round(1.996 * 10.78, 1)"
+  fmt: ".1f"
+  expect: "21.5"
+  contains: ["predicts 21.5 cm against 21.9 cm measured, 0.4 cm higher"]
+- page: resources/stretching-a-spring-criterion-c
+  what: "11.76 N extension is 2.13 times the 5.88 N extension"
+  compute: "25.1 / 11.8"
+  fmt: ".2f"
+  expect: "2.13"
+  contains: ["2.13 times as much", "25.1 cm, 2.13 times"]
+- page: resources/stretching-a-spring-criterion-c
+  what: "Steps beyond the limit: 2.4 cm (9.80 to 10.78 N) and 3.2 cm (10.78 to 11.76 N)"
+  compute: "(round(21.9 - 19.5, 1), round(25.1 - 21.9, 1))"
+  fmt: "{0[0]} cm from 9.80 to 10.78 N and {0[1]} cm from 10.78 to 11.76 N"
+  expect: "2.4 cm from 9.80 to 10.78 N and 3.2 cm from 10.78 to 11.76 N"
+- page: resources/stretching-a-spring-criterion-c
+  what: "Ruler resolution is 5% of 2.0 cm and 0.5% of 19.5 cm"
+  compute: "(0.1 / 2.0 * 100, 0.1 / 19.5 * 100)"
+  fmt: "is {0[0]:.0f}% of the smallest extension (2.0 cm) but only {0[1]:.1f}% of the extension at 9.80 N (19.5 cm)"
+  expect: "is 5% of the smallest extension (2.0 cm) but only 0.5% of the extension at 9.80 N (19.5 cm)"
+- page: resources/stretching-a-spring-criterion-c
+  what: "Quick check: x = 3.0 ÷ 50 = 0.060 m = 6.0 cm; exit ticket 1.5 N over 3.0 cm is 50 N/m"
+  compute: "3.0 / 50 * 100 if abs(1.5 / 0.030 - 50) < 1e-9 else None"
+  fmt: ".1f"
+  expect: "6.0"
+  contains: ["x = F ÷ k = 3.0 ÷ 50 = 0.060 m = 6.0 cm", "k = 25 N/m"]
+
+# ---------------- Resistance of a Wire (constantan, 0.40 mm and 0.25 mm) ----------------
+- page: resources/resistance-of-a-wire-criterion-c
+  what: "Answer key table rebuilt from the raw V and I: R per trial, thick mean (80 cm trial 2 is the anomaly), thin R"
+  compute: "(lambda t1, t2, thin: ' '.join('| %d | %.2f | %s | %.2f | %s |' % (L, round(a[0] / a[1], 2), ('%.2f (anomaly)' % round(b[0] / b[1], 2)) if L == 80 else '%.2f' % round(b[0] / b[1], 2), round(a[0] / a[1], 2) if L == 80 else (round(a[0] / a[1], 2) + round(b[0] / b[1], 2)) / 2, ('%.2f' % round(thin[L][0] / thin[L][1], 2)) if L in thin else '') for L, a, b in zip(range(10, 101, 10), t1, t2)))([(0.59, 1.52), (0.85, 1.09), (0.99, 0.85), (1.08, 0.69), (1.15, 0.59), (1.19, 0.51), (1.23, 0.45), (1.26, 0.40), (1.28, 0.37), (1.30, 0.33)], [(0.59, 1.51), (0.86, 1.10), (1.00, 0.86), (1.07, 0.69), (1.14, 0.59), (1.20, 0.51), (1.22, 0.45), (1.34, 0.30), (1.28, 0.36), (1.30, 0.33)], {20: (1.15, 0.58), 40: (1.30, 0.33), 60: (1.36, 0.23), 80: (1.40, 0.17), 100: (1.41, 0.14)}).replace('|  |', '| |')"
+  fmt: "{}"
+  expect: "| 10 | 0.39 | 0.39 | 0.39 | | | 20 | 0.78 | 0.78 | 0.78 | 1.98 | | 30 | 1.16 | 1.16 | 1.16 | | | 40 | 1.57 | 1.55 | 1.56 | 3.94 | | 50 | 1.95 | 1.93 | 1.94 | | | 60 | 2.33 | 2.35 | 2.34 | 5.91 | | 70 | 2.73 | 2.71 | 2.72 | | | 80 | 3.15 | 4.47 (anomaly) | 3.15 | 8.24 | | 90 | 3.46 | 3.56 | 3.51 | | | 100 | 3.94 | 3.94 | 3.94 | 10.07 |"
+  contains: ["| 10 | 0.59 | 1.52 | 0.59 | 1.51 |", "| 80 | 1.26 | 0.40 | 1.34 | 0.30 |", "| 100 | 1.41 | 0.14 |"]
+- page: resources/resistance-of-a-wire-criterion-c
+  what: "Worked example: 40 cm trial 1 is 1.565... so 1.57 Ω, trial 2 1.55 Ω, mean 1.56 Ω; thin 100 cm 10.07 Ω"
+  compute: "(1.08 / 0.69, 1.07 / 0.69, 1.41 / 0.14)"
+  fmt: "1.08 ÷ 0.69 = {0[0]:.3f}..., so {0[0]:.2f} Ω; trial 2: 1.07 ÷ 0.69 = {0[1]:.2f} Ω; mean 1.56 Ω. Thin wire, 100 cm: 1.41 ÷ 0.14 = {0[2]:.2f} Ω"
+  expect: "1.08 ÷ 0.69 = 1.565..., so 1.57 Ω; trial 2: 1.07 ÷ 0.69 = 1.55 Ω; mean 1.56 Ω. Thin wire, 100 cm: 1.41 ÷ 0.14 = 10.07 Ω"
+- page: resources/resistance-of-a-wire-criterion-c
+  what: "Anomaly 1.34 ÷ 0.30 = 4.47 Ω; with it the 80 cm mean is 3.81 Ω"
+  compute: "(3.15 + round(1.34 / 0.30, 2)) / 2"
+  fmt: "(3.15 + 4.47) ÷ 2 = {:.2f} Ω"
+  expect: "(3.15 + 4.47) ÷ 2 = 3.81 Ω"
+  contains: ["1.34 ÷ 0.30 = 4.47 Ω", "given as 3.81 Ω"]
+- page: resources/resistance-of-a-wire-criterion-c
+  what: "Least-squares gradients through the origin: thick 0.0391, thin 0.1008 Ω/cm; ratio 2.6; areas 2.56"
+  compute: "(lambda a, b: (a, b, b / a))(sum(l * r for l, r in zip(range(10, 101, 10), [0.39, 0.78, 1.16, 1.56, 1.94, 2.34, 2.72, 3.15, 3.51, 3.94])) / sum(l * l for l in range(10, 101, 10)), sum(l * r for l, r in zip(range(20, 101, 20), [1.98, 3.94, 5.91, 8.24, 10.07])) / sum(l * l for l in range(20, 101, 20)))"
+  fmt: "÷ {0[0]:.4f} = **{0[2]:.1f}**"
+  expect: "÷ 0.0391 = **2.6**"
+  contains: ["gives 0.0391 Ω/cm", "least squares 0.1008 Ω/cm"]
+- page: resources/resistance-of-a-wire-criterion-c
+  what: "Area ratio (0.40 ÷ 0.25)² = 2.56"
+  compute: "(0.40 / 0.25) ** 2"
+  fmt: "(0.40 \\div 0.25)^2 = {:.2f}"
+  expect: "(0.40 \\div 0.25)^2 = 2.56"
+- page: resources/resistance-of-a-wire-criterion-c
+  what: "Two-point gradients from 100 cm: 0.0394 and 0.1007 Ω/cm"
+  compute: "(3.94 / 100, 10.07 / 100)"
+  fmt: "3.94 ÷ 100 = {0[0]:.4f} Ω/cm = **3.9 Ω per metre** (a least-squares line through the origin gives 0.0391 Ω/cm). Thin: 10.07 ÷ 100 = {0[1]:.4f} Ω/cm"
+  expect: "3.94 ÷ 100 = 0.0394 Ω/cm = **3.9 Ω per metre** (a least-squares line through the origin gives 0.0391 Ω/cm). Thin: 10.07 ÷ 100 = 0.1007 Ω/cm"
+- page: resources/resistance-of-a-wire-criterion-c
+  what: "Doubling tests: 1.94 → 3.94 is 2.03 times; thin 1.98 → 3.94 is 1.99; 3.94 → 8.24 is 2.09"
+  compute: "(3.94 / 1.94, 3.94 / 1.98, 8.24 / 3.94)"
+  fmt: "1.98 Ω and 40 cm → 3.94 Ω ({0[1]:.2f} times); 40 cm → 3.94 Ω and 80 cm → 8.24 Ω ({0[2]:.2f} times)"
+  expect: "1.98 Ω and 40 cm → 3.94 Ω (1.99 times); 40 cm → 3.94 Ω and 80 cm → 8.24 Ω (2.09 times)"
+  contains: ["50 cm → 1.94 Ω and 100 cm → 3.94 Ω (2.03 times)"]
+- page: resources/resistance-of-a-wire-criterion-c
+  what: "Free line of best fit for the thick wire crosses the axis at about −0.01 Ω"
+  compute: "abs((lambda xs, ys: sum(ys) / 10 - sum((x - 55) * (y - sum(ys) / 10) for x, y in zip(xs, ys)) / sum((x - 55) ** 2 for x in xs) * 55)(list(range(10, 101, 10)), [0.39, 0.78, 1.16, 1.56, 1.94, 2.34, 2.72, 3.15, 3.51, 3.94]))"
+  fmt: "crosses the y-axis at about −{:.2f} Ω"
+  expect: "crosses the y-axis at about −0.01 Ω"
+- page: resources/resistance-of-a-wire-criterion-c
+  what: "Ammeter resolution: 0.17 A could be 0.165 to 0.175 A, so R 8.0 to 8.5 Ω; line 8.1 Ω"
+  compute: "(1.40 / 0.175, 1.40 / 0.165, 0.1008 * 80)"
+  fmt: "1.40 ÷ 0.175 = {0[0]:.1f} Ω and 1.40 ÷ 0.165 = {0[1]:.1f} Ω. The line predicts about {0[2]:.1f} Ω"
+  expect: "1.40 ÷ 0.175 = 8.0 Ω and 1.40 ÷ 0.165 = 8.5 Ω. The line predicts about 8.1 Ω"
+- page: resources/resistance-of-a-wire-criterion-c
+  what: "Resolution about 7% at 0.14 A, under 1% at 1.52 A; about 0.9 W in 10 cm of wire"
+  compute: "(0.01 / 0.14 * 100, 0.01 / 1.52 * 100, 0.59 * 1.52)"
+  fmt: "about {0[0]:.0f}% (0.01 ÷ 0.14 at 100 cm), against under 1% at 10 cm on the thick wire (0.01 ÷ 1.52)"
+  expect: "about 7% (0.01 ÷ 0.14 at 100 cm), against under 1% at 10 cm on the thick wire (0.01 ÷ 1.52)"
+  contains: ["about 0.9 W in the wire"]
+- page: resources/resistance-of-a-wire-criterion-c
+  what: "Resistivity: area of a 0.40 mm wire 1.26 × 10⁻⁷ m², 3.91 Ω/m × area ≈ 4.9 × 10⁻⁷ Ω m"
+  compute: "(math.pi * 0.20e-3 ** 2 * 1e7, 3.91 * math.pi * 0.20e-3 ** 2 * 1e7)"
+  fmt: "= {0[0]:.2f} \\times 10^{{-7}} \\\\) m², \\\\( \\rho \\approx {0[1]:.1f} \\times 10^{{-7}}"
+  expect: "= 1.26 \\times 10^{-7} \\\\) m², \\\\( \\rho \\approx 4.9 \\times 10^{-7}"
+  contains: ["≈ 4.9 × 10⁻⁷ Ω m"]
+- page: resources/resistance-of-a-wire-criterion-c
+  what: "Quick checks: 3.9 × 2.5 = 9.75 Ω; 0.80 mm wire: 3.9 ÷ 4 ≈ 0.98 Ω per metre"
+  compute: "3.9 * 2.5 if (0.80 / 0.40) ** 2 == 4 and round(3.9 / 4 + 1e-9, 2) == 0.98 else None"
+  fmt: "3.9 × 2.5 = {:.2f} Ω"
+  expect: "3.9 × 2.5 = 9.75 Ω"
+  contains: ["3.9 ÷ 4 ≈ 0.98 Ω per metre"]
+
+# ---------------- Yeast Respiration and Temperature ----------------
+- page: resources/yeast-respiration-criterion-c
+  what: "Answer key rebuilt from the counts: mean (1 d.p., anomaly 4 at 30 °C left out) and range"
+  compute: "' '.join('| %s | %.1f | %d |' % (T, sum(u) / len(u), max(u) - min(u)) for T, u in [('10', [7, 5, 6]), ('20', [14, 10, 13]), ('30', [21, 27]), ('35', [36, 29, 35]), ('40', [45, 37, 41]), ('45', [37, 30, 36]), ('50', [13, 18, 16]), ('60', [2, 0, 1]), ('35, no sugar', [2, 1, 1])])"
+  fmt: "{}"
+  expect: "| 10 | 6.0 | 2 | | 20 | 12.3 | 4 | | 30 | 24.0 | 6 | | 35 | 33.3 | 7 | | 40 | 41.0 | 8 | | 45 | 34.3 | 7 | | 50 | 15.7 | 5 | | 60 | 1.0 | 2 | | 35, no sugar | 1.3 | 1 |"
+  contains: ["| 30 | 21 | 27 | 4 |", "| 40 | 45 | 37 | 41 |", "| 35, no sugar (control) | 2 | 1 | 1 |"]
+- page: resources/yeast-respiration-criterion-c
+  what: "With the anomaly the 30 °C mean is 17.3"
+  compute: "(21 + 27 + 4) / 3"
+  fmt: "(21 + 27 + 4) ÷ 3 = {:.1f}"
+  expect: "(21 + 27 + 4) ÷ 3 = 17.3"
+  contains: ["(14 + 10 + 13) ÷ 3 = 12.3", "(21 + 27) ÷ 2 = 24.0", "given as 17.3"]
+- page: resources/yeast-respiration-criterion-c
+  what: "Rate ratios per 10 °C from the rounded means: 2.05, 1.95, then 1.7"
+  compute: "(12.3 / 6.0, 24.0 / 12.3, 41.0 / 24.0)"
+  fmt: "÷ 6.0 = {0[0]:.2f} from 10 to 20 °C, and 24.0 ÷ 12.3 = {0[1]:.2f} from 20 to 30 °C"
+  expect: "÷ 6.0 = 2.05 from 10 to 20 °C, and 24.0 ÷ 12.3 = 1.95 from 20 to 30 °C"
+  contains: ["41.0 ÷ 24.0 = 1.7", "(12.3 ÷ 6.0 = 2.05; 24.0 ÷ 12.3 = 1.95)"]
+- page: resources/yeast-respiration-criterion-c
+  what: "Drop of about 62% from 40 °C to 50 °C"
+  compute: "(41.0 - 15.7) / 41.0 * 100"
+  fmt: "drops by about {:.0f}%"
+  expect: "drops by about 62%"
+  contains: ["(62% lower by 50 °C)"]
+- page: resources/yeast-respiration-criterion-c
+  what: "Range at 40 °C is about 20% (a fifth) of the mean"
+  compute: "8 / 41.0 * 100"
+  fmt: "about {:.0f}% of the mean at 40 °C"
+  expect: "about 20% of the mean at 40 °C"
+  contains: ["a range of 2 at 10 °C is a third of the mean", "about a fifth of the mean"]
+- page: resources/yeast-respiration-criterion-c
+  what: "Quick check: mean of 16, 19, 17 is 17.3, range 3"
+  compute: "(16 + 19 + 17) / 3"
+  fmt: "(16 + 19 + 17) ÷ 3 = {:.1f} bubbles per minute"
+  expect: "(16 + 19 + 17) ÷ 3 = 17.3 bubbles per minute"
+  contains: ["range = 19 − 16 = 3"]
+
+# ---------------- Exercise and Heart Rate ----------------
+- page: resources/exercise-and-heart-rate-criterion-c
+  what: "Heart-rate table rebuilt from the 15 s counts (× 4); jogging 6 min in brackets"
+  compute: "' '.join('| %s (bpm) | %s |' % (n, ' | '.join(('(%d)' % (4 * c)) if (n == 'Jogging' and t == 6) else str(4 * c) for t, c in enumerate(r))) for n, r in [('Walking', [18, 24, 25, 26, 21, 19, 19, 18, 18]), ('Jogging', [18, 32, 34, 35, 24, 20, 12, 18, 18]), ('Sprinting', [19, 41, 44, 44, 28, 22, 19, 18, 18])])"
+  fmt: "{}"
+  expect: "| Walking (bpm) | 72 | 96 | 100 | 104 | 84 | 76 | 76 | 72 | 72 | | Jogging (bpm) | 72 | 128 | 136 | 140 | 96 | 80 | (48) | 72 | 72 | | Sprinting (bpm) | 76 | 164 | 176 | 176 | 112 | 88 | 76 | 72 | 72 |"
+  contains: ["| Walking | 18 | 24 | 25 | 26 | 21 | 19 | 19 | 18 | 18 |", "| Jogging | 18 | 32 | 34 | 35 | 24 | 20 | 12 | 18 | 18 |", "| Sprinting | 19 | 41 | 44 | 44 | 28 | 22 | 19 | 18 | 18 |"]
+- page: resources/exercise-and-heart-rate-criterion-c
+  what: "Resting, peak and rise for each exercise (recovery text from the next entry)"
+  compute: "' '.join('| %s | %d | %d | %d | %s |' % (n, 4 * r[0], 4 * max(r), 4 * max(r) - 4 * r[0], rec) for n, r, rec in [('Walking', [18, 24, 25, 26, 21, 19, 19, 18, 18], '5 min, so 2 minutes after stopping'), ('Jogging', [18, 32, 34, 35, 24, 20, 12, 18, 18], 'by 7 min (6 min is the anomaly), so 2 to 4 minutes after stopping'), ('Sprinting', [19, 41, 44, 44, 28, 22, 19, 18, 18], '6 min, so 3 minutes after stopping')])"
+  fmt: "{}"
+  expect: "| Walking | 72 | 104 | 32 | 5 min, so 2 minutes after stopping | | Jogging | 72 | 140 | 68 | by 7 min (6 min is the anomaly), so 2 to 4 minutes after stopping | | Sprinting | 76 | 176 | 100 | 6 min, so 3 minutes after stopping |"
+- page: resources/exercise-and-heart-rate-criterion-c
+  what: "Recovery: first reading within 4 bpm of that day's resting rate (walking 5 min, sprinting 6 min; jogging 6 min is the anomaly, so 7 min)"
+  compute: "[min(t for t in range(4, 9) if abs(4 * r[t] - 4 * r[0]) <= 4 and not (k == 'j' and t == 6)) for k, r in [('w', [18, 24, 25, 26, 21, 19, 19, 18, 18]), ('j', [18, 32, 34, 35, 24, 20, 12, 18, 18]), ('s', [19, 41, 44, 44, 28, 22, 19, 18, 18])]]"
+  fmt: "by {0[1]} min (6 min is the anomaly)"
+  expect: "by 7 min (6 min is the anomaly)"
+  contains: ["| Walking | 72 | 104 | 32 | 5 min, so 2 minutes after stopping |", "| Sprinting | 76 | 176 | 100 | 6 min, so 3 minutes after stopping |"]
+- page: resources/exercise-and-heart-rate-criterion-c
+  what: "Mean resting rate (72 + 72 + 76) ÷ 3 = 73.3 bpm"
+  compute: "(72 + 72 + 76) / 3"
+  fmt: "(72 + 72 + 76) ÷ 3 = {:.1f} bpm"
+  expect: "(72 + 72 + 76) ÷ 3 = 73.3 bpm"
+- page: resources/exercise-and-heart-rate-criterion-c
+  what: "First-minute falls in recovery: 20, 44, 64 bpm"
+  compute: "(104 - 84, 140 - 96, 176 - 112)"
+  fmt: "{0[0]} bpm for walking, {0[1]} for jogging and {0[2]} for sprinting"
+  expect: "20 bpm for walking, 44 for jogging and 64 for sprinting"
+- page: resources/exercise-and-heart-rate-criterion-c
+  what: "Anomaly: 12 beats in 10 s would be 72 bpm"
+  compute: "12 * 6"
+  fmt: "12 beats in 10 seconds would be {} bpm"
+  expect: "12 beats in 10 seconds would be 72 bpm"
+- page: resources/exercise-and-heart-rate-criterion-c
+  what: "Percentage rises 44%, 94%, 132%"
+  compute: "(32 / 72 * 100, 68 / 72 * 100, 100 / 76 * 100)"
+  fmt: "walking 32 ÷ 72 = {0[0]:.0f}%, jogging 68 ÷ 72 = {0[1]:.0f}%, sprinting 100 ÷ 76 = {0[2]:.0f}%"
+  expect: "walking 32 ÷ 72 = 44%, jogging 68 ÷ 72 = 94%, sprinting 100 ÷ 76 = 132%"
+- page: resources/exercise-and-heart-rate-criterion-c
+  what: "Quick check rise 152 − 68 = 84 bpm"
+  compute: "152 - 68"
+  fmt: "152 − 68 = {} bpm"
+  expect: "152 − 68 = 84 bpm"
+
+# ---------------- Dissolving Sugar ----------------
+- page: resources/dissolving-sugar-criterion-c
+  what: "Answer key rebuilt from the timings: mean (1 d.p., anomaly 61 s left out) and range"
+  compute: "' '.join('| %d | %.1f | %d |' % (T, sum(u) / len(u), max(u) - min(u)) for T, u in [(10, [85, 79, 82]), (20, [60, 58, 63]), (30, [44, 46, 45]), (40, [31, 33, 34]), (50, [24, 25]), (60, [19, 18, 17]), (70, [14, 13, 14]), (80, [10, 11, 10])])"
+  fmt: "{}"
+  expect: "| 10 | 82.0 | 6 | | 20 | 60.3 | 5 | | 30 | 45.0 | 2 | | 40 | 32.7 | 3 | | 50 | 24.5 | 1 | | 60 | 18.0 | 2 | | 70 | 13.7 | 1 | | 80 | 10.3 | 1 |"
+  contains: ["| 50 | 24 | 25 | 61 |", "| 80 | 10 | 11 | 10 |"]
+- page: resources/dissolving-sugar-criterion-c
+  what: "With the anomaly the 50 °C mean is 36.7 s"
+  compute: "(24 + 25 + 61) / 3"
+  fmt: "(24 + 25 + 61) ÷ 3 = {:.1f} s"
+  expect: "(24 + 25 + 61) ÷ 3 = 36.7 s"
+  contains: ["(60 + 58 + 63) ÷ 3 = 60.3 s", "(24 + 25) ÷ 2 = 24.5 s", "the 50 °C mean is 36.7 s"]
+- page: resources/dissolving-sugar-criterion-c
+  what: "Falls of 21.7 s (10 to 20 °C) and 3.4 s (70 to 80 °C)"
+  compute: "(82.0 - 60.3, 13.7 - 10.3)"
+  fmt: "falls by {0[0]:.1f} s, but from 70 to 80 °C by only {0[1]:.1f} s"
+  expect: "falls by 21.7 s, but from 70 to 80 °C by only 3.4 s"
+  contains: ["(21.7 s from 10 to 20 °C)", "(3.4 s from 70 to 80 °C)"]
+- page: resources/dissolving-sugar-criterion-c
+  what: "Doubling tests: half of 60.3 ≈ 30 (measured 32.7); half of 32.7 ≈ 16 (measured 10.3); half of 82.0 = 41.0"
+  compute: "(60.3 / 2, 32.7 / 2, 82.0 / 2)"
+  fmt: "half of 60.3 s is about {0[0]:.0f} s, and the measured time was 32.7 s"
+  expect: "half of 60.3 s is about 30 s, and the measured time was 32.7 s"
+  contains: ["half of 32.7 s is about 16 s, but the measured time was 10.3 s", "half of 82.0 s is 41.0 s, but the time was 60.3 s", "half of 60.3 is about 30", "half of 32.7 is about 16"]
+- page: resources/dissolving-sugar-criterion-c
+  what: "Table 2 means: cube 197.0 s (about 6 times granulated at 40 °C), icing 9.7 s"
+  compute: "((190 + 195 + 206) / 3, (10 + 10 + 9) / 3, (190 + 195 + 206) / 3 / ((31 + 33 + 34) / 3))"
+  fmt: "sugar cube (190 + 195 + 206) ÷ 3 = {0[0]:.1f} s; icing sugar (10 + 10 + 9) ÷ 3 = {0[1]:.1f} s"
+  expect: "sugar cube (190 + 195 + 206) ÷ 3 = 197.0 s; icing sugar (10 + 10 + 9) ÷ 3 = 9.7 s"
+  contains: ["| Sugar cube | 190 | 195 | 206 |", "about 6 times as long as granulated sugar", "six times as long as granulated sugar"]
+- page: resources/dissolving-sugar-criterion-c
+  what: "Rate of dissolving 5 g × 60 ÷ mean time: 3.7, 9.2 and 29.0 g per minute"
+  compute: "(300 / 82.0, 300 / ((31 + 33 + 34) / 3), 300 / ((10 + 11 + 10) / 3))"
+  fmt: "{0[0]:.1f} g per minute at 10 °C, {0[1]:.1f} at 40 °C and {0[2]:.1f} at 80 °C"
+  expect: "3.7 g per minute at 10 °C, 9.2 at 40 °C and 29.0 at 80 °C"
+- page: resources/dissolving-sugar-criterion-c
+  what: "Quick check: 5 g in 45 s is 6.7 g per minute"
+  compute: "5 * 60 / 45"
+  fmt: "5 × 60 ÷ 45 = {:.1f} g per minute"
+  expect: "5 × 60 ÷ 45 = 6.7 g per minute"
+- page: resources/dissolving-sugar-criterion-c
+  what: "1 s is about 10% of the time at 80 °C"
+  compute: "1 / 10.3 * 100"
+  fmt: "1 s is about {:.0f}% of the time"
+  expect: "1 s is about 10% of the time"

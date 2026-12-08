@@ -187,7 +187,7 @@
             {{ if $isMathsA }}{{ if in $crit "B" }}{{ $set = "maths-b" }}{{ else if in $crit "C" }}{{ $set = "maths-c" }}{{ end }}{{ else if in $crit "C" }}{{ $set = "sci-c" }}{{ else if in $crit "B" }}{{ $set = "sci-b" }}{{ else if in $crit "D" }}{{ $set = "sci-d" }}{{ end }}
             {{ if and $set (or (findRE `(?i)level 7|criterion [a-d] assessment` .Title 1) (in $rtA "Criterion B Pack") (in $rtA "Exemplar") (in $tagsA "Exemplars") (in $tagsA "Annotated Student Work")) }}
               {{ partial "visual/c-three-answers.html" (dict "set" $set "id" "auto-ta") }}
-            {{ else if and (not $isMathsA) (or (in $tagsA "Criterion B") (in $tagsA "Criterion C")) }}
+            {{ else if and $autoOK (not $isMathsA) (or (in $tagsA "Criterion B") (in $tagsA "Criterion C")) }}
               {{ partial "visual/c-question-to-conclusion.html" (dict "id" "auto-qc" "transfer" "this lesson") }}
             {{ end }}
           {{ end }}

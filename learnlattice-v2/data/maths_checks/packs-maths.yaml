@@ -1,0 +1,317 @@
+# Pins for the batch 2 maths packs (summary card + Word pack on nine thinking-task and
+# investigation pages). Every value is recomputed from the page's own data.
+
+# --- btc-the-locker-problem ---
+- page: resources/btc-the-locker-problem
+  what: Part A, open lockers after 10 students (odd number of factors)
+  compute: "[k for k in range(1, 11) if len([d for d in range(1, k + 1) if k % d == 0]) % 2 == 1]"
+  fmt: "Lockers {0[0]}, {0[1]} and {0[2]}."
+  expect: "Lockers 1, 4 and 9."
+- page: resources/btc-the-locker-problem
+  what: Part B, open lockers after 20 students
+  compute: "[k for k in range(1, 21) if len([d for d in range(1, k + 1) if k % d == 0]) % 2 == 1]"
+  fmt: "Lockers {0[0]}, {0[1]}, {0[2]} and {0[3]}."
+  expect: "Lockers 1, 4, 9 and 16."
+- page: resources/btc-the-locker-problem
+  what: Part C, students who change locker 36 (9 factors, open)
+  compute: "', '.join(str(d) for d in range(1, 36) if 36 % d == 0) + ' and 36 (' + str(len([d for d in range(1, 37) if 36 % d == 0])) + ' times)'"
+  fmt: "s"
+  expect: "1, 2, 3, 4, 6, 9, 12, 18 and 36 (9 times)"
+- page: resources/btc-the-locker-problem
+  what: Part C, students who change locker 48 (10 factors, closed)
+  compute: "', '.join(str(d) for d in range(1, 48) if 48 % d == 0) + ' and 48 (' + str(len([d for d in range(1, 49) if 48 % d == 0])) + ' times)'"
+  fmt: "s"
+  expect: "1, 2, 3, 4, 6, 8, 12, 16, 24 and 48 (10 times)"
+- page: resources/btc-the-locker-problem
+  what: Part D, last open locker of 1000
+  compute: "math.isqrt(1000) ** 2"
+  fmt: "Locker {} (31 × 31)"
+  expect: "Locker 961 (31 × 31)"
+- page: resources/btc-the-locker-problem
+  what: Part E, lockers changed exactly three times (squares of primes) up to 1000
+  compute: "[k for k in range(1, 1001) if len([d for d in range(1, k + 1) if k % d == 0]) == 3]"
+  fmt: "{0[0]}, {0[1]}, {0[2]}, {0[3]}, {0[4]}, {0[5]}, {0[6]}, {0[7]}, {0[8]}, {0[9]} and {0[10]}. That is 11 lockers"
+  expect: "4, 9, 25, 49, 121, 169, 289, 361, 529, 841 and 961. That is 11 lockers"
+- page: resources/btc-the-locker-problem
+  what: Part E, primes up to 1000 (lockers changed exactly twice)
+  compute: "len([k for k in range(2, 1001) if all(k % d for d in range(2, math.isqrt(k) + 1))])"
+  fmt: "(Up to 1000 there are {}.)"
+  expect: "(Up to 1000 there are 168.)"
+- page: resources/btc-the-locker-problem
+  what: Part E, most-toggled locker up to 1000 is 840 with 32 factors (and it is the only one)
+  compute: "(lambda c: [k for k in range(1, 1001) if c[k - 1] == max(c)])([len([d for d in range(1, j + 1) if j % d == 0]) for j in range(1, 1001)])"
+  fmt: "Locker {0[0]} (= 2³ × 3 × 5 × 7), changed 32 times"
+  expect: "Locker 840 (= 2³ × 3 × 5 × 7), changed 32 times"
+  contains: ["No other locker up to 1000 has as many factors"]
+
+# --- btc-the-tax-collector ---
+- page: resources/btc-the-tax-collector
+  what: Best score on the board 1 to 6, by exhaustive search (recursive lambda)
+  compute: "(lambda f: f(f, set(range(1, 7))))(lambda f, a: max([x + f(f, a - {x} - {d for d in a if d < x and x % d == 0}) for x in a if any(d < x and x % d == 0 for d in a)] + [0]))"
+  fmt: "The best score is {} out of 21"
+  expect: "The best score is 15 out of 21"
+  contains: ["claim 5 (the Tax Collector takes 1), then 4 (takes 2), then 6 (takes 3)"]
+- page: resources/btc-the-tax-collector
+  what: Best score on the board 1 to 10, by exhaustive search
+  compute: "(lambda f: f(f, set(range(1, 11))))(lambda f, a: max([x + f(f, a - {x} - {d for d in a if d < x and x % d == 0}) for x in a if any(d < x and x % d == 0 for d in a)] + [0]))"
+  fmt: "The best score is {} out of 55"
+  expect: "The best score is 40 out of 55"
+- page: resources/btc-the-tax-collector
+  what: The 1 to 10 example game 7, 9, 6, 10, 8 and the Tax Collector's 15
+  compute: "(sum([7, 9, 6, 10, 8]), 55 - sum([7, 9, 6, 10, 8]))"
+  fmt: "8 (takes 4). The Tax Collector gets {0[1]}."
+  expect: "8 (takes 4). The Tax Collector gets 15."
+- page: resources/btc-the-tax-collector
+  what: Part E best scores for boards 1 to 2 ... 1 to 9 (exhaustive search)
+  compute: "[(lambda f: f(f, set(range(1, n + 1))))(lambda f, a: max([x + f(f, a - {x} - {d for d in a if d < x and x % d == 0}) for x in a if any(d < x and x % d == 0 for d in a)] + [0])) for n in range(2, 10)]"
+  fmt: "1 to 2: {0[0]}; 1 to 3: {0[1]}; 1 to 4: {0[2]}; 1 to 5: {0[3]}; 1 to 6: {0[4]}; 1 to 7: {0[5]}; 1 to 8: {0[6]}; 1 to 9: {0[7]}"
+  expect: "1 to 2: 2; 1 to 3: 3; 1 to 4: 7; 1 to 5: 9; 1 to 6: 15; 1 to 7: 17; 1 to 8: 21; 1 to 9: 30"
+- page: resources/btc-the-tax-collector
+  what: Greedy 'always claim the biggest' game on 1 to 20 (20, 18, 16, 14) scores 68
+  compute: "(sum([20, 18, 16, 14]), 210 - sum([20, 18, 16, 14]))"
+  fmt: "They score {0[0]} and the Tax Collector {0[1]}."
+  expect: "They score 68 and the Tax Collector 142."
+  contains: ["scores only 68 out of 210"]
+- page: resources/btc-the-tax-collector
+  what: Claiming 20 first hands over 1, 2, 4, 5 and 10
+  compute: "sum(d for d in range(1, 20) if 20 % d == 0)"
+  fmt: "which is {} points for your 20"
+  expect: "which is 22 points for your 20"
+- page: resources/btc-the-tax-collector
+  what: Upper bound, 1 + 11 + 13 + 17 always lost
+  compute: "(1 + 11 + 13 + 17, 210 - (1 + 11 + 13 + 17))"
+  fmt: "{0[0]} points, so no game can score more than {0[1]}"
+  expect: "42 points, so no game can score more than 168"
+- page: resources/btc-the-tax-collector
+  what: Share the Tax Collector keeps under best play
+  compute: "86 / 210"
+  fmt: "at least 86, about {:.0%}"
+  expect: "at least 86, about 41%"
+
+# --- how-many-grains-of-rice ---
+- page: resources/how-many-grains-of-rice
+  what: Group 4 teaspoon counts give 35 grains per cm3
+  compute: "(168 + 177 + 180) / 3 / 5"
+  fmt: "so 175 ÷ 5 = {:.0f} grains per cm³"
+  expect: "so 175 ÷ 5 = 35 grains per cm³"
+- page: resources/how-many-grains-of-rice
+  what: Estimate with 30 grains per cm3
+  compute: "30 * 10 * 8 * 3 * 100**3"
+  fmt: ",d"
+  expect: "7,200,000,000"
+- page: resources/how-many-grains-of-rice
+  what: Spread of the teaspoon counts as a percentage of the mean
+  compute: "(180 - 168) / 175"
+  fmt: "varied by 12 grains between teaspoons, about {:.0%}"
+  expect: "varied by 12 grains between teaspoons, about 7%"
+- page: resources/how-many-grains-of-rice
+  what: Room 10 cm bigger in every direction
+  compute: "(10.1 * 8.1 * 3.1, 10.1 * 8.1 * 3.1 / 240 - 1)"
+  fmt: "10.1 × 8.1 × 3.1 = {0[0]:.1f} m³, about {0[1]:.0%} more"
+  expect: "10.1 × 8.1 × 3.1 = 253.6 m³, about 6% more"
+- page: resources/how-many-grains-of-rice
+  what: Lorry loads and people fed for a year (170 tonnes)
+  compute: "(170 / 25, 170000 / 100)"
+  fmt: "About 7 lorry loads, because 170 ÷ 25 = {0[0]:.1f}"
+  expect: "About 7 lorry loads, because 170 ÷ 25 = 6.8"
+  contains: ["170,000 kg ÷ 100 kg = 1,700 people"]
+- page: resources/how-many-grains-of-rice
+  what: Standard form and guess ratios
+  compute: "(8.4e9 / 1e6, 8.4e9 / 1e7)"
+  fmt: "out by a factor of {0[0]:,.0f}; a guess of ten million by a factor of {0[1]:,.0f}"
+  expect: "out by a factor of 8,400; a guess of ten million by a factor of 840"
+  contains: ["\\\\(8.4 \\times 10^9\\\\)"]
+- page: resources/how-many-grains-of-rice
+  what: World rice harvest in classrooms of 170 tonnes
+  compute: "500e6 / 170 / 1e6"
+  fmt: "enough to fill roughly {:.0f} million classrooms"
+  expect: "enough to fill roughly 3 million classrooms"
+
+# --- ratio-recipe-investigation ---
+- page: resources/ratio-recipe-investigation
+  what: Part B medium cake shortfalls against an exact doubling of the small cake
+  compute: "(200 * 2 - 380, 100 * 2 - 195, 150 * 2 - 290)"
+  fmt: "The medium is {0[0]}g, {0[1]}g and {0[2]}g short."
+  expect: "The medium is 20g, 5g and 10g short."
+- page: resources/ratio-recipe-investigation
+  what: Part B large cake shortfalls against an exact tripling
+  compute: "(200 * 3 - 580, 100 * 3 - 290, 150 * 3 - 440)"
+  fmt: "The large is {0[0]}g, {0[1]}g and {0[2]}g short."
+  expect: "The large is 20g, 10g and 10g short."
+- page: resources/ratio-recipe-investigation
+  what: Part C maximum mixture from 450 g butter in 4:2:3
+  compute: "450 / 3 * (4 + 2 + 3)"
+  fmt: "= {:.0f}g of mixture"
+  expect: "= 1350g of mixture"
+- page: resources/ratio-recipe-investigation
+  what: Part C cocoa comparison, per gram of flour (50%) and as a share (40%)
+  compute: "(float(Fraction(1, 4) / Fraction(1, 6) - 1), float(Fraction(1, 5) / Fraction(1, 7) - 1))"
+  fmt: "1.5 times the cocoa, so {0[0]:.0%} more. Measured as a share of cocoa plus flour (1/5 = 20% vs 1/7 ≈ 14.3%), A is {0[1]:.0%} more concentrated"
+  expect: "1.5 times the cocoa, so 50% more. Measured as a share of cocoa plus flour (1/5 = 20% vs 1/7 ≈ 14.3%), A is 40% more concentrated"
+- page: resources/ratio-recipe-investigation
+  what: Hook, 28 students is 7 times the recipe
+  compute: "[x * 28 // 4 for x in (200, 2, 300, 1)]"
+  fmt: "so {0[0]}g flour, {0[1]} eggs, {0[2]}mL milk, {0[3]} tbsp sugar"
+  expect: "so 1400g flour, 14 eggs, 2100mL milk, 7 tbsp sugar"
+- page: resources/ratio-recipe-investigation
+  what: Part D mixed numbers for 7 and 15 people (milk)
+  compute: "((Fraction(21, 16) - 1).numerator, (Fraction(45, 16) - 2).numerator)"
+  fmt: "{0[0]}/16 cups milk, 3½ tbsp sugar"
+  expect: "5/16 cups milk, 3½ tbsp sugar"
+  contains: ["2 13/16 cups milk"]
+- page: resources/ratio-recipe-investigation
+  what: Quick check, milk for 10 people and butter for 500 g flour
+  compute: "(300 * 10 / 4, 500 / 4 * 3)"
+  fmt: "300 × 2.5 = {0[0]:.0f} mL"
+  expect: "300 × 2.5 = 750 mL"
+  contains: ["butter is 3 parts: 375 g"]
+
+# --- is-this-game-fair ---
+- page: resources/is-this-game-fair
+  what: Part B pooled class data, Player A wins out of 360
+  compute: "(sum([16, 19, 23, 17, 15, 20, 18, 14, 19, 17]), sum([16, 19, 23, 17, 15, 20, 18, 14, 19, 17]) / 360)"
+  fmt: "{0[0]} wins out of 360, an experimental probability of {0[0]}/360 ≈ {0[1]:.3f}, or {0[1]:.1%}"
+  expect: "178 wins out of 360, an experimental probability of 178/360 ≈ 0.494, or 49.4%"
+- page: resources/is-this-game-fair
+  what: Chance of an exact 18-18 split in 36 rounds of a fair game, and of 12 to 24 wins
+  compute: "(math.comb(36, 18) / 2**36, sum(math.comb(36, k) for k in range(12, 25)) / 2**36)"
+  fmt: "only about {0[0]:.0%} of the time, and Player A's wins fall between 12 and 24 about {0[1]:.0%} of the time"
+  expect: "only about 13% of the time, and Player A's wins fall between 12 and 24 about 97% of the time"
+- page: resources/is-this-game-fair
+  what: Difference game, differences 0-2 against 3-5
+  compute: "[sum(1 for a in range(1, 7) for b in range(1, 7) if abs(a - b) == k) for k in range(6)]"
+  fmt: "{0[0]} + {0[1]} + {0[2]} = 24 times; differences of 3, 4 and 5 happen {0[3]} + {0[4]} + {0[5]} = 12 times"
+  expect: "6 + 10 + 8 = 24 times; differences of 3, 4 and 5 happen 6 + 4 + 2 = 12 times"
+- page: resources/is-this-game-fair
+  what: Middle game, sums 6, 7 and 8
+  compute: "sum(1 for a in range(1, 7) for b in range(1, 7) if 6 <= a + b <= 8)"
+  fmt: "5 + 6 + 5 = {0} times, so Player A wins {0}/36 and Player B 20/36"
+  expect: "5 + 6 + 5 = 16 times, so Player A wins 16/36 and Player B 20/36"
+- page: resources/is-this-game-fair
+  what: Prime game, prime sums 2, 3, 5, 7, 11
+  compute: "sum(1 for a in range(1, 7) for b in range(1, 7) if a + b in (2, 3, 5, 7, 11))"
+  fmt: "1 + 2 + 4 + 6 + 2 = {0} times, so Player A wins {0}/36 and Player B 21/36"
+  expect: "1 + 2 + 4 + 6 + 2 = 15 times, so Player A wins 15/36 and Player B 21/36"
+- page: resources/is-this-game-fair
+  what: Exit ticket, 8 or more heads in 10 fair flips
+  compute: "(sum(math.comb(10, k) for k in (8, 9, 10)), sum(math.comb(10, k) for k in (8, 9, 10)) / 1024)"
+  fmt: "happens {0[0]} times in 1024, about {0[1]:.1%} of the time"
+  expect: "happens 56 times in 1024, about 5.5% of the time"
+
+# --- three-act-the-folding-paper ---
+- page: resources/three-act-the-folding-paper
+  what: Thickness after 41 folds (not yet past the Moon)
+  compute: "1e-4 * 2**41 / 1000"
+  fmt: "After 41 folds the stack is about {:,.0f} km"
+  expect: "After 41 folds the stack is about 219,902 km"
+- page: resources/three-act-the-folding-paper
+  what: Folds to pass the Moon (first n with 0.1 mm x 2^n > 384,400 km)
+  compute: "min(n for n in range(60) if 0.1 * 2**n > 384400 * 1e6)"
+  fmt: "So {} is the first fold that passes the Moon"
+  expect: "So 42 is the first fold that passes the Moon"
+- page: resources/three-act-the-folding-paper
+  what: Burj Khalifa (828 m) needs 23 folds
+  compute: "(min(n for n in range(60) if 0.1 * 2**n / 1000 > 828), 0.1 * 2**23 / 1000, 0.1 * 2**22 / 1000)"
+  fmt: "(b) {0[0]} folds (about {0[1]:.0f} m; 22 folds give about {0[2]:.0f} m)"
+  expect: "(b) 23 folds (about 839 m; 22 folds give about 419 m)"
+- page: resources/three-act-the-folding-paper
+  what: Cruising aeroplane (11 km) needs 27 folds
+  compute: "(min(n for n in range(60) if 0.1 * 2**n / 1e6 > 11), 0.1 * 2**27 / 1e6, 0.1 * 2**26 / 1e6)"
+  fmt: "(c) {0[0]} folds (about {0[1]:.1f} km; 26 folds give about {0[2]:.1f} km)"
+  expect: "(c) 27 folds (about 13.4 km; 26 folds give about 6.7 km)"
+- page: resources/three-act-the-folding-paper
+  what: A 15 m school needs 18 folds
+  compute: "(min(n for n in range(60) if 0.1 * 2**n / 1000 > 15), 0.1 * 2**18 / 1000, 0.1 * 2**17 / 1000)"
+  fmt: "a 15 m building needs {0[0]} folds (about {0[1]:.0f} m), because 17 folds give only about {0[2]:.0f} m"
+  expect: "a 15 m building needs 18 folds (about 26 m), because 17 folds give only about 13 m"
+- page: resources/three-act-the-folding-paper
+  what: Gallivan length, rounded, as stated on the page
+  compute: "round(math.pi * 0.1 / 6 * (2**12 + 4) * (2**12 - 1) / 1000, -1)"
+  fmt: "about {:.0f} m"
+  expect: "about 880 m"
+- page: resources/three-act-the-folding-paper
+  what: 1 cm halved 42 times
+  compute: "0.01 / 2**42 * 1e15"
+  fmt: "({:.1f} × 10⁻¹⁵ m in standard form"
+  expect: "(2.3 × 10⁻¹⁵ m in standard form"
+- page: resources/three-act-the-folding-paper
+  what: 42-fold stack in millimetres
+  compute: "0.1 * 2**42"
+  fmt: "A stack of {:,.0f} mm"
+  expect: "A stack of 439,804,651,110 mm"
+- page: resources/three-act-the-folding-paper
+  what: A4 folded 7 times (alternate halving of 297 x 210 mm)
+  compute: "(210 / 2**3 / 10, 297 / 2**4 / 10)"
+  fmt: "only about {0[0]:.1f} cm by {0[1]:.1f} cm"
+  expect: "only about 2.6 cm by 1.9 cm"
+
+# --- btc-always-sometimes-never ---
+- page: resources/btc-always-sometimes-never
+  what: Statement 8 is Never True (sum of consecutive numbers is odd)
+  compute: "'Never' if all((n + n + 1) % 2 == 1 for n in range(-1000, 1000)) else 'Sometimes'"
+  fmt: "| 8 | {} |"
+  expect: "| 8 | Never |"
+- page: resources/btc-always-sometimes-never
+  what: Statement 11 is Never True (last digits of squares)
+  compute: "sorted(set(k * k % 10 for k in range(10)))"
+  fmt: "squares ending in {0[0]}, {0[1]}, {0[2]}, {0[3]}, {0[4]} or {0[5]}"
+  expect: "squares ending in 0, 1, 4, 5, 6 or 9"
+  contains: ["| 11 | Never |"]
+- page: resources/btc-always-sometimes-never
+  what: Category counts in the answer key (2 Never True cards replace the trivial 'n × 0 = 0' and the repeat 'odd × odd')
+  contains: ["| 1 | Always |", "| 3 | Always |", "| 4 | Always |", "| 10 | Always |", "| 12 | Always |", "| 2 | Sometimes |", "| 5 | Sometimes |", "| 9 | Sometimes |"]
+  forbid: ["The product of any number and zero is zero", "An odd number multiplied by an odd number gives an odd number"]
+- page: resources/btc-always-sometimes-never
+  what: Consecutive squares differ by an odd number, 2n + 1
+  compute: "'((n + 1)² − n² = 2n + 1)' if all((n + 1)**2 - n**2 == 2 * n + 1 for n in range(1000)) else 'identity fails'"
+  fmt: "s"
+  expect: "((n + 1)² − n² = 2n + 1)"
+
+# --- criterion-b-assessment-geometric-investigation ---
+- page: resources/criterion-b-assessment-geometric-investigation
+  what: Quick check, 12-gon angle sum
+  compute: "(12 - 2) * 180"
+  fmt: "(12 − 2) × 180° = {}°"
+  expect: "(12 − 2) × 180° = 1800°"
+- page: resources/criterion-b-assessment-geometric-investigation
+  what: Quick check, polygon with angle sum 2340 degrees
+  compute: "2340 // 180 + 2"
+  fmt: "the polygon has {} sides"
+  expect: "the polygon has 15 sides"
+- page: resources/criterion-b-assessment-geometric-investigation
+  what: Each angle of a regular 20-gon
+  compute: "(20 - 2) * 180 / 20"
+  fmt: "3240° \\div 20 = {:.0f}°"
+  expect: "3240° \\div 20 = 162°"
+- page: resources/criterion-b-assessment-geometric-investigation
+  what: Table continuation to the decagon
+  compute: "[(n - 2) * 180 for n in range(6, 11)]"
+  fmt: "({0[0]}°, {0[1]}°, {0[2]}°, {0[3]}°, {0[4]}°)"
+  expect: "(720°, 900°, 1080°, 1260°, 1440°)"
+
+# --- why-does-dividing-by-half-make-you-bigger ---
+- page: resources/why-does-dividing-by-half-make-you-bigger
+  what: Part A question 6, jug two thirds full holds 12 litres
+  compute: "Fraction(12) / Fraction(2, 3)"
+  fmt: "the whole jug is {} litres, and 12 ÷ ⅔ = 18"
+  expect: "the whole jug is 18 litres, and 12 ÷ ⅔ = 18"
+- page: resources/why-does-dividing-by-half-make-you-bigger
+  what: Part A question 5, three friends share three quarters
+  compute: "'¼' if Fraction(3, 4) / 3 == Fraction(1, 4) else str(Fraction(3, 4) / 3)"
+  fmt: "¾ ÷ 3 = {} of a pizza each"
+  expect: "¾ ÷ 3 = ¼ of a pizza each"
+- page: resources/why-does-dividing-by-half-make-you-bigger
+  what: Part B answers
+  compute: "[Fraction(2) / Fraction(1, 2), Fraction(3) / Fraction(1, 4), Fraction(3, 2) / Fraction(1, 2), Fraction(4) / Fraction(2, 3)]"
+  fmt: "2 ÷ ½ = {0[0]}, 3 ÷ ¼ = {0[1]}, 1½ ÷ ½ = {0[2]}, 4 ÷ ⅔ = {0[3]}"
+  expect: "2 ÷ ½ = 4, 3 ÷ ¼ = 12, 1½ ÷ ½ = 3, 4 ÷ ⅔ = 6"
+- page: resources/why-does-dividing-by-half-make-you-bigger
+  what: Part C answers
+  compute: "[Fraction(6) / Fraction(1, 3), Fraction(6) / Fraction(3, 4), Fraction(4) / Fraction(2, 5)]"
+  fmt: "6 ÷ ⅓ = 18 thirds ÷ 1 = {0[0]}; 6 ÷ ¾ = 24 quarters ÷ 3 = {0[1]}; 4 ÷ ⅖ = 20 fifths ÷ 2 = {0[2]}"
+  expect: "6 ÷ ⅓ = 18 thirds ÷ 1 = 18; 6 ÷ ¾ = 24 quarters ÷ 3 = 8; 4 ÷ ⅖ = 20 fifths ÷ 2 = 10"
+- page: resources/why-does-dividing-by-half-make-you-bigger
+  what: Part D, dividing by 3/2 shrinks 6 to 4
+  compute: "Fraction(6) / Fraction(3, 2)"
+  fmt: "6 ÷ 3/2 = {}."
+  expect: "6 ÷ 3/2 = 4."

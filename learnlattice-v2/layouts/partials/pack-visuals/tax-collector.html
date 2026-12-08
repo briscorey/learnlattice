@@ -1,0 +1,66 @@
+{{- /* Tax Collector: the board 1 to 20 plays out the page's optimal game. Your claims (19, 15, 10, 20, 16, 14, 12, 18,
+     numbered in order) turn purple and the factors the Tax Collector takes turn orange; 11, 13 and 17 go to the Tax Collector
+     at the end. The bars rise to the final score, 124 against 86.
+     pack-check: "Claim 19, 15, 10, 20, 16, 14, 12, 18" "Your total is 124 and the Tax Collector's is 86" "**The optimal score for 1-20 is 124 out of 210**" */ -}}
+<style>
+.pk--tax-collector{--pk-c:#7B3FBF;--pk-c2:#E07A1F;--pk-w:#EFE6FB}
+html.dark .pk--tax-collector{--pk-c:#C4A3F0;--pk-c2:#F3A35A;--pk-w:rgba(196,163,240,.14)}
+.pv-tx2 .tx-tile{fill:color-mix(in srgb,var(--pv-ink) 5%,var(--pv-paper));stroke:var(--pv-line);stroke-width:1.4}
+.pv-tx2 .tx-you{fill:var(--pv-a)}
+.pv-tx2 .tx-tc{fill:var(--pv-b)}
+.pv-tx2 .tx-num{font-size:17px;font-weight:700;fill:#fff}
+html.dark .pv-tx2 .tx-num{fill:#0f172a}
+.pv-tx2 .tx-ord{fill:var(--pv-paper);stroke:var(--pv-a);stroke-width:1.6}
+.pv-tx2 .tx-ordt{font-size:10.5px;font-weight:700;fill:var(--pv-a)}
+.pv-tx2 .tx-bar{transform-box:fill-box;transform-origin:50% 100%}
+.pv-tx2 .tx-bar--you{fill:var(--pv-a)}.pv-tx2 .tx-bar--tc{fill:var(--pv-b)}
+.pv-tx2 .tx-score{font:700 20px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif}
+.pv-tx2 .tx-score--you{fill:var(--pv-a)}.pv-tx2 .tx-score--tc{fill:var(--pv-b)}
+.pv-tx2 .tx-lab{font-size:12px;font-weight:700;fill:var(--pv-ink)}
+.pv-tx2 .tx-key{font-size:12.5px;fill:var(--pv-ink)}
+.pv-tx2 .pv-pill{fill:var(--pv-a)}
+.pv.is-armed .tx-bar{animation:txGrow .9s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes txGrow{from{transform:scaleY(0)}to{transform:none}}
+</style>
+<div class="pv pv-tx2" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-tx2-t pv-tx2-d">
+    <title id="pv-tx2-t">The best possible Tax Collector game</title>
+    <desc id="pv-tx2-d">The numbers 1 to 20 on a board. You claim 19, 15, 10, 20, 16, 14, 12 and 18 in that order; each time the Tax Collector takes the factors still on the board: 1, then 3 and 5, then 2, 4, 8, 7, 6 and 9. The Tax Collector also gets the leftover 11, 13 and 17. Final score: you 124, the Tax Collector 86, the best possible result.</desc>
+    <g class="tx-legend">
+      <rect class="tx-you" x="16" y="13" width="14" height="14" rx="4"/><text class="tx-key" x="36" y="25">You claim (in order)</text>
+      <rect class="tx-tc" x="168" y="13" width="14" height="14" rx="4"/><text class="tx-key" x="188" y="25">Tax Collector</text>
+    </g>
+      <g><rect class="tx-tile" x="16" y="40" width="46" height="38" rx="9"/><rect class="tx-fill tx-tc pv-a" style="--d:0.72s" x="16" y="40" width="46" height="38" rx="9"/><text class="tx-num" x="39" y="65" text-anchor="middle">1</text></g>
+      <g><rect class="tx-tile" x="68" y="40" width="46" height="38" rx="9"/><rect class="tx-fill tx-tc pv-a" style="--d:1.52s" x="68" y="40" width="46" height="38" rx="9"/><text class="tx-num" x="91" y="65" text-anchor="middle">2</text></g>
+      <g><rect class="tx-tile" x="120" y="40" width="46" height="38" rx="9"/><rect class="tx-fill tx-tc pv-a" style="--d:1.12s" x="120" y="40" width="46" height="38" rx="9"/><text class="tx-num" x="143" y="65" text-anchor="middle">3</text></g>
+      <g><rect class="tx-tile" x="172" y="40" width="46" height="38" rx="9"/><rect class="tx-fill tx-tc pv-a" style="--d:1.92s" x="172" y="40" width="46" height="38" rx="9"/><text class="tx-num" x="195" y="65" text-anchor="middle">4</text></g>
+      <g><rect class="tx-tile" x="224" y="40" width="46" height="38" rx="9"/><rect class="tx-fill tx-tc pv-a" style="--d:1.12s" x="224" y="40" width="46" height="38" rx="9"/><text class="tx-num" x="247" y="65" text-anchor="middle">5</text></g>
+      <g><rect class="tx-tile" x="16" y="84" width="46" height="38" rx="9"/><rect class="tx-fill tx-tc pv-a" style="--d:3.12s" x="16" y="84" width="46" height="38" rx="9"/><text class="tx-num" x="39" y="109" text-anchor="middle">6</text></g>
+      <g><rect class="tx-tile" x="68" y="84" width="46" height="38" rx="9"/><rect class="tx-fill tx-tc pv-a" style="--d:2.72s" x="68" y="84" width="46" height="38" rx="9"/><text class="tx-num" x="91" y="109" text-anchor="middle">7</text></g>
+      <g><rect class="tx-tile" x="120" y="84" width="46" height="38" rx="9"/><rect class="tx-fill tx-tc pv-a" style="--d:2.32s" x="120" y="84" width="46" height="38" rx="9"/><text class="tx-num" x="143" y="109" text-anchor="middle">8</text></g>
+      <g><rect class="tx-tile" x="172" y="84" width="46" height="38" rx="9"/><rect class="tx-fill tx-tc pv-a" style="--d:3.52s" x="172" y="84" width="46" height="38" rx="9"/><text class="tx-num" x="195" y="109" text-anchor="middle">9</text></g>
+      <g><rect class="tx-tile" x="224" y="84" width="46" height="38" rx="9"/><rect class="tx-fill tx-you pv-a" style="--d:1.30s" x="224" y="84" width="46" height="38" rx="9"/><text class="tx-num" x="247" y="109" text-anchor="middle">10</text><g class="pv-a pv-pop" style="--d:1.40s"><circle class="tx-ord" cx="266" cy="88" r="8.5"/><text class="tx-ordt" x="266" y="92" text-anchor="middle">3</text></g></g>
+      <g><rect class="tx-tile" x="16" y="128" width="46" height="38" rx="9"/><rect class="tx-fill tx-tc pv-a" style="--d:3.80s" x="16" y="128" width="46" height="38" rx="9"/><text class="tx-num" x="39" y="153" text-anchor="middle">11</text></g>
+      <g><rect class="tx-tile" x="68" y="128" width="46" height="38" rx="9"/><rect class="tx-fill tx-you pv-a" style="--d:2.90s" x="68" y="128" width="46" height="38" rx="9"/><text class="tx-num" x="91" y="153" text-anchor="middle">12</text><g class="pv-a pv-pop" style="--d:3.00s"><circle class="tx-ord" cx="110" cy="132" r="8.5"/><text class="tx-ordt" x="110" y="136" text-anchor="middle">7</text></g></g>
+      <g><rect class="tx-tile" x="120" y="128" width="46" height="38" rx="9"/><rect class="tx-fill tx-tc pv-a" style="--d:3.80s" x="120" y="128" width="46" height="38" rx="9"/><text class="tx-num" x="143" y="153" text-anchor="middle">13</text></g>
+      <g><rect class="tx-tile" x="172" y="128" width="46" height="38" rx="9"/><rect class="tx-fill tx-you pv-a" style="--d:2.50s" x="172" y="128" width="46" height="38" rx="9"/><text class="tx-num" x="195" y="153" text-anchor="middle">14</text><g class="pv-a pv-pop" style="--d:2.60s"><circle class="tx-ord" cx="214" cy="132" r="8.5"/><text class="tx-ordt" x="214" y="136" text-anchor="middle">6</text></g></g>
+      <g><rect class="tx-tile" x="224" y="128" width="46" height="38" rx="9"/><rect class="tx-fill tx-you pv-a" style="--d:0.90s" x="224" y="128" width="46" height="38" rx="9"/><text class="tx-num" x="247" y="153" text-anchor="middle">15</text><g class="pv-a pv-pop" style="--d:1.00s"><circle class="tx-ord" cx="266" cy="132" r="8.5"/><text class="tx-ordt" x="266" y="136" text-anchor="middle">2</text></g></g>
+      <g><rect class="tx-tile" x="16" y="172" width="46" height="38" rx="9"/><rect class="tx-fill tx-you pv-a" style="--d:2.10s" x="16" y="172" width="46" height="38" rx="9"/><text class="tx-num" x="39" y="197" text-anchor="middle">16</text><g class="pv-a pv-pop" style="--d:2.20s"><circle class="tx-ord" cx="58" cy="176" r="8.5"/><text class="tx-ordt" x="58" y="180" text-anchor="middle">5</text></g></g>
+      <g><rect class="tx-tile" x="68" y="172" width="46" height="38" rx="9"/><rect class="tx-fill tx-tc pv-a" style="--d:3.80s" x="68" y="172" width="46" height="38" rx="9"/><text class="tx-num" x="91" y="197" text-anchor="middle">17</text></g>
+      <g><rect class="tx-tile" x="120" y="172" width="46" height="38" rx="9"/><rect class="tx-fill tx-you pv-a" style="--d:3.30s" x="120" y="172" width="46" height="38" rx="9"/><text class="tx-num" x="143" y="197" text-anchor="middle">18</text><g class="pv-a pv-pop" style="--d:3.40s"><circle class="tx-ord" cx="162" cy="176" r="8.5"/><text class="tx-ordt" x="162" y="180" text-anchor="middle">8</text></g></g>
+      <g><rect class="tx-tile" x="172" y="172" width="46" height="38" rx="9"/><rect class="tx-fill tx-you pv-a" style="--d:0.50s" x="172" y="172" width="46" height="38" rx="9"/><text class="tx-num" x="195" y="197" text-anchor="middle">19</text><g class="pv-a pv-pop" style="--d:0.60s"><circle class="tx-ord" cx="214" cy="176" r="8.5"/><text class="tx-ordt" x="214" y="180" text-anchor="middle">1</text></g></g>
+      <g><rect class="tx-tile" x="224" y="172" width="46" height="38" rx="9"/><rect class="tx-fill tx-you pv-a" style="--d:1.70s" x="224" y="172" width="46" height="38" rx="9"/><text class="tx-num" x="247" y="197" text-anchor="middle">20</text><g class="pv-a pv-pop" style="--d:1.80s"><circle class="tx-ord" cx="266" cy="176" r="8.5"/><text class="tx-ordt" x="266" y="180" text-anchor="middle">4</text></g></g>
+    <line class="pv-axis" x1="286" x2="394" y1="214" y2="214"/>
+    <rect class="tx-bar tx-bar--you" style="--d:3.80s" x="300" y="125.4" width="34" height="88.6" rx="5"/>
+    <rect class="tx-bar tx-bar--tc" style="--d:3.95s" x="346" y="152.6" width="34" height="61.4" rx="5"/>
+    <text class="tx-score tx-score--you pv-a" style="--d:4.60s" x="317" y="117.4" text-anchor="middle">124</text>
+    <text class="tx-score tx-score--tc pv-a" style="--d:4.75s" x="363" y="144.6" text-anchor="middle">86</text>
+    <text class="tx-lab" x="317" y="230" text-anchor="middle">You</text>
+    <text class="tx-lab" x="363" y="230" text-anchor="middle">Tax C.</text>
+    <g class="pv-a pv-pop" style="--d:5.00s">
+      <rect class="pv-pill" x="40" y="246" width="320" height="42" rx="21"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="273" text-anchor="middle">Best possible: 124 out of 210</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the Tax Collector animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

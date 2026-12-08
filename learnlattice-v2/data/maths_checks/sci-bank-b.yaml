@@ -1,0 +1,154 @@
+# Science task bank, Criterion B (December 2026): five design tasks built on the virtual labs.
+# the-pendulum-clock-challenge, keep-it-hot-insulation-challenge, thirsty-cells-osmosis-challenge,
+# seeds-after-the-flood, the-scrapyard-electromagnet.
+# Each number the pages quote from a lab is recomputed here from the lab's own model
+# (static/js/labs/<lab>.js), so a change to a model or a page cannot leave them disagreeing.
+# The pack-visuals partials list the values they draw in a `pack-check:` comment.
+
+# ---------------- The Pendulum Clock Challenge (static/js/labs/pendulum.js) ----------------
+- page: resources/the-pendulum-clock-challenge
+  what: "Lab period at 10 cm, 10° release: 2π√(L/g)(1 + θ²/16)"
+  compute: "2 * math.pi * math.sqrt(0.10 / 9.81) * (1 + (10 * math.pi / 180) ** 2 / 16)"
+  fmt: "{:.2f} s"
+  expect: "0.64 s"
+- page: resources/the-pendulum-clock-challenge
+  what: "Lab period at 100 cm, 10° release"
+  compute: "2 * math.pi * math.sqrt(1.00 / 9.81) * (1 + (10 * math.pi / 180) ** 2 / 16)"
+  fmt: "{:.2f} s"
+  expect: "2.01 s"
+- page: resources/the-pendulum-clock-challenge
+  what: "Four times the length gives twice the period (25 cm about 1.0 s, 100 cm about 2.0 s)"
+  compute: "(2 * math.pi * math.sqrt(1.00 / 9.81)) / (2 * math.pi * math.sqrt(0.25 / 9.81))"
+  fmt: ".1f"
+  expect: "2.0"
+  contains: ["25 cm gives about 1.0 s and 100 cm about 2.0 s", "four times the length (25 cm to 100 cm) gives twice the period"]
+- page: resources/the-pendulum-clock-challenge
+  what: "A 40° release lengthens each swing by about 3% compared with 10°"
+  compute: "((1 + (40 * math.pi / 180) ** 2 / 16) / (1 + (10 * math.pi / 180) ** 2 / 16) - 1) * 100"
+  fmt: "about {:.0f}%"
+  expect: "about 3%"
+- page: resources/the-pendulum-clock-challenge
+  what: "Seconds pendulum: period 2 s needs L = g (T / 2π)² = 99.4 cm"
+  compute: "9.81 * (2 / (2 * math.pi)) ** 2 * 100"
+  fmt: "{:.1f} cm"
+  expect: "99.4 cm"
+- page: resources/the-pendulum-clock-challenge
+  what: "Losing 6 min a day: each swing 0.4% too long; shorten by about 8 mm"
+  compute: "9.81 * (2 / (2 * math.pi)) ** 2 * 1000 * ((86400 / (86400 - 360)) ** 2 - 1)"
+  fmt: "about {:.0f} mm"
+  expect: "about 8 mm"
+  contains: ["about 0.4% too long"]
+- page: resources/the-pendulum-clock-challenge
+  what: "Quick check: 10 swings in 14.2 s"
+  compute: "14.2 / 10"
+  fmt: "{:.2f} s"
+  expect: "1.42 s"
+- page: resources/the-pendulum-clock-challenge
+  what: "Ten swings take about 6 to 20 s across the lab's range (10 cm to 100 cm)"
+  compute: "(round(10 * 2 * math.pi * math.sqrt(0.10 / 9.81)), round(10 * 2 * math.pi * math.sqrt(1.00 / 9.81)))"
+  fmt: "about {0[0]} to {0[1]} s"
+  expect: "about 6 to 20 s"
+
+# ---------------- Keep the Soup Hot (static/js/labs/insulation.js) ----------------
+# T = 20 + 60 e^(-k t), k = 6.8e-4 per s x wrap factor (x 0.75 with a lid); thermometer reads to 0.5 °C.
+- page: resources/keep-it-hot-insulation-challenge
+  what: "Temperatures after 10 minutes, no lid: nothing, foil, newspaper, bubble wrap, cotton wool"
+  compute: "[round((20 + 60 * math.exp(-6.8e-4 * f * 600)) * 2) / 2 for f in (1, 0.85, 0.75, 0.55, 0.45)]"
+  fmt: "{0[0]:.1f} °C, foil {0[1]:.1f} °C, newspaper {0[2]:.1f} °C, bubble wrap {0[3]:.1f} °C and cotton wool {0[4]:.1f} °C"
+  expect: "60.0 °C, foil 62.5 °C, newspaper 64.0 °C, bubble wrap 68.0 °C and cotton wool 70.0 °C"
+- page: resources/keep-it-hot-insulation-challenge
+  what: "After 20 minutes: unwrapped 46.5 °C, cotton wool 61.5 °C"
+  compute: "[round((20 + 60 * math.exp(-6.8e-4 * f * 1200)) * 2) / 2 for f in (1, 0.45)]"
+  fmt: "unwrapped beaker is at {0[0]:.1f} °C and cotton wool at {0[1]:.1f} °C"
+  expect: "unwrapped beaker is at 46.5 °C and cotton wool at 61.5 °C"
+- page: resources/keep-it-hot-insulation-challenge
+  what: "Cotton wool with a lid after 20 minutes"
+  compute: "round((20 + 60 * math.exp(-6.8e-4 * 0.45 * 0.75 * 1200)) * 2) / 2"
+  fmt: "{:.1f} °C after 20 minutes"
+  expect: "65.5 °C after 20 minutes"
+- page: resources/keep-it-hot-insulation-challenge
+  what: "Quick check: drop from 80 °C to 61.5 °C"
+  compute: "80 - 61.5"
+  fmt: "{:.1f} °C"
+  expect: "18.5 °C"
+- page: resources/keep-it-hot-insulation-challenge
+  what: "Sample 7-8: readings every 2 minutes for 20 minutes give 11 readings"
+  compute: "len(range(0, 21, 2))"
+  fmt: "{} readings"
+  expect: "11 readings"
+
+# ---------------- Thirsty Cells (static/js/labs/osmosis.js) ----------------
+# full change = 25 tanh(2.2 (0.30 − C)) %, share reached after t min = 1 − e^(−t/40)
+- page: resources/thirsty-cells-osmosis-challenge
+  what: "Mean % change after 2 hours at 0.0, 0.2, 0.4, 0.6, 0.8, 1.0 mol/dm³"
+  compute: "[abs(round(25 * math.tanh(2.2 * (0.30 - C)) * (1 - math.exp(-120 / 40)), 1)) for C in (0.0, 0.2, 0.4, 0.6, 0.8, 1.0)]"
+  fmt: "about +{0[0]:.1f}% in water, +{0[1]:.1f}% at 0.2, −{0[2]:.1f}% at 0.4, −{0[3]:.1f}% at 0.6, −{0[4]:.1f}% at 0.8 and −{0[5]:.1f}% at 1.0 mol/dm³"
+  expect: "about +13.7% in water, +5.1% at 0.2, −5.1% at 0.4, −13.7% at 0.6, −19.0% at 0.8 and −21.7% at 1.0 mol/dm³"
+- page: resources/thirsty-cells-osmosis-challenge
+  what: "Share of the full change reached after 30 minutes and after 2 hours"
+  compute: "(round((1 - math.exp(-30 / 40)) * 100), round((1 - math.exp(-120 / 40)) * 100))"
+  fmt: "only about {0[0]}% of their full change, and after 2 hours about {0[1]}%"
+  expect: "only about 53% of their full change, and after 2 hours about 95%"
+- page: resources/thirsty-cells-osmosis-challenge
+  what: "No change where 0.30 − C = 0"
+  compute: "0.30"
+  fmt: "no change in mass at about {:.1f} mol/dm³"
+  expect: "no change in mass at about 0.3 mol/dm³"
+- page: resources/thirsty-cells-osmosis-challenge
+  what: "Quick check: 2.50 g to 2.84 g"
+  compute: "(2.84 - 2.50) / 2.50 * 100"
+  fmt: "+{:.1f}%"
+  expect: "+13.6%"
+- page: resources/thirsty-cells-osmosis-challenge
+  what: "Six concentrations x three cylinders"
+  compute: "6 * 3"
+  fmt: "{} cylinders"
+  expect: "18 cylinders"
+
+# ---------------- Seeds After the Flood (static/js/labs/germination.js) ----------------
+# expected germinated by day d = 20 x share x (1 − e^(−(d − 1.5/f) f)); share moist 0.95, flooded 0.20, dry 0;
+# temperature factor f: 4 °C 0.3, 20 °C 1.0, 30 °C 1.2
+- page: resources/seeds-after-the-flood
+  what: "Day 7 at 20 °C: moist, under water, dry"
+  compute: "[round(20 * w * (1 - math.exp(-(7 - 1.5) * 1.0))) for w in (0.95, 0.20, 0)]"
+  fmt: "about {0[0]} out of 20 seeds germinated by day 7 on moist cotton wool, about {0[1]} under water and none"
+  expect: "about 19 out of 20 seeds germinated by day 7 on moist cotton wool, about 4 under water and none"
+  contains: ["none on dry cotton wool"]
+- page: resources/seeds-after-the-flood
+  what: "Fridge (4 °C): no germination until day 1.5 / 0.3 = 5; about 9 by day 7"
+  compute: "(round(1.5 / 0.3), round(20 * 0.95 * (1 - math.exp(-(7 - 1.5 / 0.3) * 0.3))))"
+  fmt: "take about {0[0]} days to start and only about {0[1]} have germinated by day 7"
+  expect: "take about 5 days to start and only about 9 have germinated by day 7"
+- page: resources/seeds-after-the-flood
+  what: "Quick check: 15 out of 20"
+  compute: "15 / 20 * 100"
+  fmt: "{:.0f}%"
+  expect: "75%"
+- page: resources/seeds-after-the-flood
+  what: "Sample 7-8: two dishes for each of three conditions, 20 seeds each"
+  compute: "2 * 3 * 20"
+  fmt: "({} seeds)"
+  expect: "(120 seeds)"
+
+# ---------------- The Scrapyard Electromagnet (static/js/labs/electromagnet.js) ----------------
+# clips = min(30, k x turns x current), k: iron 0.12, steel 0.09, none 0.012; each test +/- 1 clip
+- page: resources/the-scrapyard-electromagnet
+  what: "Model table: iron core at 2.0 A and 1.0 A for 10 to 60 turns"
+  compute: "' '.join('| %d | %.1f | %.1f |' % (n, min(30, 0.12 * n * 2.0), min(30, 0.12 * n * 1.0)) for n in range(10, 61, 10))"
+  fmt: "{}"
+  expect: "| 10 | 2.4 | 1.2 | | 20 | 4.8 | 2.4 | | 30 | 7.2 | 3.6 | | 40 | 9.6 | 4.8 | | 50 | 12.0 | 6.0 | | 60 | 14.4 | 7.2 |"
+- page: resources/the-scrapyard-electromagnet
+  what: "At 2.0 A the counts run from about 2 to 14 clips (rounded)"
+  compute: "(round(0.12 * 10 * 2.0), round(0.12 * 60 * 2.0))"
+  fmt: "about {0[0]} to {0[1]} clips"
+  expect: "about 2 to 14 clips"
+- page: resources/the-scrapyard-electromagnet
+  what: "Steel bolt 75% of iron; no core one tenth"
+  compute: "(round(0.09 / 0.12 * 100), round(0.12 / 0.012))"
+  fmt: "{0[0]}% of the iron count, and no core gives one tenth"
+  expect: "75% of the iron count, and no core gives one tenth"
+- page: resources/the-scrapyard-electromagnet
+  what: "Quick check: 20 turns lift 5, so 60 turns about 15 if proportional"
+  compute: "5 * 60 / 20"
+  fmt: "about 3 × 5 = {:.0f} clips"
+  expect: "about 3 × 5 = 15 clips"

@@ -1,0 +1,87 @@
+{{- /* Paper bridge: the page's 20 cm gap between two books. First the flat 5 g sheet sags into the gap under
+     one coin; then the same sheet, folded, spans the gap and coins stack up on the load card, while arrows
+     show the top squashed (compression) and the bottom stretched (tension). Below, the three cross-sections
+     the fair test compares: flat, zigzag and tube. No numbers of coins are claimed (results vary).
+     pack-check: "(20 cm gap)" "weighs 5 grams" "compression" "tension" */ -}}
+<style>
+.pk--paper-bridge{--pk-c:#1F6FB2;--pk-c2:#E07A1F;--pk-w:#E3EEF8}
+html.dark .pk--paper-bridge{--pk-c:#8CBDEB;--pk-c2:#F3A35A;--pk-w:rgba(140,189,235,.14)}
+.pv-pb .pb-book1{fill:#E4572E}.pv-pb .pb-book2{fill:#7B3FBF}
+.pv-pb .pb-page{fill:#FFF8E7}
+.pv-pb .pb-table{fill:color-mix(in srgb,var(--pv-b) 25%,var(--pv-paper))}
+.pv-pb .pb-flat{fill:none;stroke:#94A3B8;stroke-width:3;stroke-linecap:round}
+.pv-pb .pb-band{fill:#DBEAFE;stroke:#1F6FB2;stroke-width:1.6}
+html.dark .pv-pb .pb-band{fill:#1e3a5f}
+.pv-pb .pb-fold{fill:none;stroke:#1F6FB2;stroke-width:1.2;opacity:.6}
+.pv-pb .pb-card{fill:#fff;stroke:var(--pv-ink);stroke-width:1}
+.pv-pb .pb-coin{fill:#F2B705;stroke:#A16207;stroke-width:1}
+.pv-pb .pb-x{stroke:#DC2626;stroke-width:3.5;stroke-linecap:round}
+.pv-pb .pb-dim{stroke:var(--pv-muted);stroke-width:1.4;fill:none}
+.pv-pb .pb-dimt{font-size:13px;font-weight:700;fill:var(--pv-ink)}
+.pv-pb .pb-c{stroke:#DC2626;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pv-pb .pb-t{stroke:#0F9D8A;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pv-pb .pb-ct{font-size:12px;font-weight:700;fill:#DC2626}
+html.dark .pv-pb .pb-ct{fill:#F87171}
+.pv-pb .pb-tt{font-size:12px;font-weight:700;fill:#0F9D8A}
+html.dark .pv-pb .pb-tt{fill:#5EC8B8}
+.pv-pb .pb-cs{fill:color-mix(in srgb,var(--pv-d) 8%,var(--pv-paper));stroke:var(--pv-line)}
+.pv-pb .pb-shape{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pv-pb .pb-s1{stroke:#94A3B8}.pv-pb .pb-s2{stroke:#E07A1F}.pv-pb .pb-s3{stroke:#7B3FBF}
+.pv-pb .pb-cap{font-size:12.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-pb .pb-sub{font-size:11.5px;fill:var(--pv-muted)}
+.pv-pb .pb-phase1{opacity:0}
+.pv.is-armed .pb-phase1{animation:pbP1 2.4s ease both}
+.pv.is-armed .pb-sag{animation:pbSag 1.2s ease-in .5s both}
+.pv.is-armed .pb-phase2{animation:pvFadeIn .5s 2.3s both}
+.pv.is-armed .pb-coin{animation:pbDrop .35s cubic-bezier(.3,.9,.4,1) var(--d) both}
+@keyframes pbP1{0%,85%{opacity:1}100%{opacity:0}}
+@keyframes pbSag{from{d:path("M40 116 L110 116 Q200 116 290 116 L360 116")}to{d:path("M40 116 L110 116 Q200 176 290 116 L360 116")}}
+@keyframes pbDrop{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+</style>
+<div class="pv pv-pb" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-pb-t pv-pb-d">
+    <title id="pv-pb-t">Same sheet, different shape</title>
+    <desc id="pv-pb-d">A sheet of paper laid flat across a 20 cm gap between two books sags under one coin. The same sheet folded into a zigzag spans the gap and holds a stack of coins on a card in the middle. The top of the folded bridge is squashed (compression) and the bottom is stretched (tension). Below, the three shapes in the fair test: flat, zigzag and tube.</desc>
+    <rect class="pb-table" x="6" y="190" width="388" height="8" rx="3"/>
+    <rect class="pb-book1" x="30" y="128" width="80" height="62" rx="4"/><rect class="pb-page" x="34" y="132" width="72" height="8" rx="2"/>
+    <rect class="pb-book2" x="290" y="128" width="80" height="62" rx="4"/><rect class="pb-page" x="294" y="132" width="72" height="8" rx="2"/>
+    <path class="pb-dim" d="M110 172 h180 M110 170 v12 M290 170 v12"/>
+    <text class="pb-dimt" x="200" y="188" text-anchor="middle">20 cm gap</text>
+
+    <g class="pb-phase1">
+      <path class="pb-flat pb-sag" d="M40 116 L110 116 Q200 176 290 116 L360 116"/>
+      <ellipse class="pb-coin" cx="200" cy="140" rx="12" ry="4"/>
+      <path class="pb-x" d="M190 50 l20 20 M210 50 l-20 20"/>
+      <text class="pb-sub" x="200" y="92" text-anchor="middle">flat: 5 g of paper, sags</text>
+    </g>
+
+    <g class="pb-phase2">
+      <rect class="pb-band" x="40" y="110" width="320" height="18" rx="2"/>
+      <path class="pb-fold" d="M40 119 H360"/>
+      <path class="pb-c" d="M150 98 h32 m-6 -5 l6 5 l-6 5 M250 98 h-32 m6 -5 l-6 5 l6 5"/>
+      <text class="pb-ct" x="104" y="102" text-anchor="middle">squashed</text>
+      <path class="pb-t" d="M182 142 h-32 m6 -5 l-6 5 l6 5 M218 142 h32 m-6 -5 l6 5 l-6 5"/>
+      <text class="pb-tt" x="200" y="160" text-anchor="middle">stretched</text>
+      <rect class="pb-card" x="186" y="106" width="28" height="4" rx="1"/>
+      {{- range $k := seq 0 7 }}
+      <ellipse class="pb-coin" style="--d:{{ printf "%.2f" (add 2.8 (mul 0.22 (float $k))) }}s" cx="200" cy="{{ sub 102 (mul $k 6) }}" rx="12" ry="4"/>
+      {{- end }}
+    </g>
+
+    <g class="pv-a" style="--d:4.8s">
+      <rect class="pb-cs" x="14" y="210" width="118" height="82" rx="12"/>
+      <rect class="pb-cs" x="141" y="210" width="118" height="82" rx="12"/>
+      <rect class="pb-cs" x="268" y="210" width="118" height="82" rx="12"/>
+      <path class="pb-shape pb-s1" d="M38 252 h70"/>
+      <path class="pb-shape pb-s2" d="M163 262 l12 -22 l12 22 l12 -22 l12 22 l12 -22 l12 22"/>
+      <circle class="pb-shape pb-s3" cx="327" cy="251" r="16"/>
+      <text class="pb-cap" x="73" y="230" text-anchor="middle">Flat</text>
+      <text class="pb-cap" x="200" y="230" text-anchor="middle">Zigzag</text>
+      <text class="pb-cap" x="327" y="230" text-anchor="middle">Tube</text>
+      <text class="pb-sub" x="73" y="284" text-anchor="middle">no depth</text>
+      <text class="pb-sub" x="200" y="284" text-anchor="middle">paper above and below</text>
+      <text class="pb-sub" x="327" y="284" text-anchor="middle">depth all round</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the bridge animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

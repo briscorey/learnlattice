@@ -1,0 +1,46 @@
+{{- /* Exercise and Heart Rate: a beating heart and a pulse trace; the three heart-rate lines from the page's table draw one after another (walking, jogging, sprinting) and the jogging 6-minute reading is ringed.
+     pack-check: "| Sprinting | 19 | 41 | 44 | 44 | 28 | 22 | 19 | 18 | 18 |" "| Jogging | 18 | 32 | 34 | 35 | 24 | 20 | 12 | 18 | 18 |" "| Walking | 18 | 24 | 25 | 26 | 21 | 19 | 19 | 18 | 18 |" */ -}}
+<style>
+.pv-heart{--g1:#2E7A4C;--g2:#E07A1F;--g3:#D92D20;--godd:#7B3FBF}
+html.dark .pv-heart{--g1:#8FD1A8;--g2:#F3A35A;--g3:#FF8A80;--godd:#C4A3F0}
+.pv-g-line{fill:none;stroke:var(--g1);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.pv-g-line2{fill:none;stroke:var(--g2);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.pv-g-dash{fill:none;stroke:var(--pv-muted);stroke-width:1.8;stroke-dasharray:6 5}.pv-g-p1{fill:var(--g1);stroke:var(--pv-paper);stroke-width:2}.pv-g-p2{fill:var(--g2);stroke:var(--pv-paper);stroke-width:2}.pv-g-p3{fill:var(--g3);stroke:var(--pv-paper);stroke-width:2}.pv-g-odd{fill:var(--pv-paper);stroke:var(--godd);stroke-width:2.6}.pv-g-ring{fill:none;stroke:var(--godd);stroke-width:2;stroke-dasharray:4 3}.pv-g-bar{fill:none;stroke:var(--pv-muted);stroke-width:1.6}.pv-g-tri{fill:color-mix(in srgb,var(--g2) 14%,transparent);stroke:var(--g2);stroke-width:1.8;stroke-dasharray:5 4}.pv-g-lab{font-size:13px;font-weight:700}.pv-g-zone{fill:color-mix(in srgb,var(--g3) 12%,transparent)}.pv.is-armed .pv-g-line,.pv.is-armed .pv-g-line2{animation:pvFadeIn .9s ease-out var(--d) both}
+.pv-hr-heart{transform-box:fill-box;transform-origin:center}.pv.is-armed .pv-hr-heart{animation:pvHrBeat .6s ease-in-out 6}
+@keyframes pvHrBeat{0%,100%{transform:none}30%{transform:scale(1.12)}}
+.pk--sci-c-heart-rate{--pk-c:#D92D20;--pk-c2:#2E7A4C;--pk-w:#FDE4E1}
+html.dark .pk--sci-c-heart-rate{--pk-c:#FF8A80;--pk-c2:#8FD1A8;--pk-w:rgba(255,138,128,.14)}
+</style>
+<div class="pv pv-heart" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-hr-t pv-hr-d">
+    <title id="pv-hr-t">Harder exercise, higher heart rate</title>
+    <desc id="pv-hr-d">A beating heart and a pulse count. Heart rate rises during 3 minutes of walking, jogging and sprinting, highest for sprinting, then falls back towards resting. One reading while recovering from jogging is ringed as an anomaly.</desc>
+<g class="pv-grid">
+<line x1="176" x2="376" y1="236" y2="236"/>
+<line x1="176" x2="376" y1="164" y2="164"/>
+<line x1="176" x2="376" y1="92" y2="92"/>
+<line x1="176" x2="176" y1="236" y2="56"/>
+<line x1="251" x2="251" y1="236" y2="56"/>
+<line x1="376" x2="376" y1="236" y2="56"/>
+</g><g class="pv-ax">
+<text x="169" y="240" text-anchor="end">40</text>
+<text x="169" y="168" text-anchor="end">100</text>
+<text x="169" y="96" text-anchor="end">160</text>
+<text x="176" y="253" text-anchor="middle">0</text>
+<text x="251" y="253" text-anchor="middle">3</text>
+<text x="376" y="253" text-anchor="middle">8</text>
+</g>
+<line class="pv-axis" x1="176" x2="376" y1="236" y2="236"/>
+<line class="pv-axis" x1="176" x2="176" y1="236" y2="56"/>
+<text class="pv-small pv-muted" style="font-size:12px" x="276" y="269" text-anchor="middle">time (min)</text>
+<text class="pv-small pv-muted" style="font-size:12px" x="182" y="51">bpm</text>
+<rect class="pv-g-zone" x="176" y="56" width="75" height="180" style="fill:color-mix(in srgb,var(--g2) 10%,transparent)"/>
+<g class="pv-hr-heart"><path d="M80 186 C 30 150, 14 112, 40 92 C 60 78, 76 90, 80 104 C 84 90, 100 78, 120 92 C 146 112, 130 150, 80 186 Z" fill="var(--g3)"/><path d="M52 104 C 56 96, 64 94, 70 98" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/></g>
+<path d="M14 230 h30 l8 -18 l10 34 l10 -44 l8 28 h70" fill="none" stroke="var(--g3)" stroke-width="2.4" stroke-linejoin="round"/>
+<text class="pv-small pv-strong" x="80" y="60" text-anchor="middle" style="fill:var(--g3)">beats in 15 s × 4</text>
+<path class="pv-g-line" style="--d:0.4s;stroke:var(--g1)" d="M176 197.6 L201 168.8 L226 164 L251 159.2 L276 183.2 L301 192.8 L326 192.8 L351 197.6 L376 197.6"/>
+<path class="pv-g-line" style="--d:1.2s;stroke:var(--g2)" d="M176 197.6 L201 130.4 L226 120.8 L251 116 L276 168.8 L301 188 L351 197.6 L376 197.6"/>
+<path class="pv-g-line" style="--d:2.0s;stroke:var(--g3)" d="M176 192.8 L201 87.2 L226 72.8 L251 72.8 L276 149.6 L301 178.4 L326 192.8 L351 197.6 L376 197.6"/>
+<g class="pv-a pv-pop" style="--d:2.9s"><circle class="pv-g-odd" cx="326" cy="226.4" r="4.5"/><circle class="pv-g-ring" cx="326" cy="226.4" r="10"/></g>
+<text class="pv-small pv-strong pv-a" style="--d:3.2s;fill:var(--g3)" x="190" y="20">sprint</text><text class="pv-small pv-strong pv-a" style="--d:3.3s;fill:var(--g2)" x="244" y="20">jog</text><text class="pv-small pv-strong pv-a" style="--d:3.4s;fill:var(--g1)" x="282" y="20">walk</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the heart rate animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

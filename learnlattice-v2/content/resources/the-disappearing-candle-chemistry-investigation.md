@@ -52,34 +52,36 @@ difficulty: exceeding
 duration: 2–3 lessons
 hook: A burning candle gets lighter. A rusting nail gets heavier. Both are reacting with oxygen. How can that be?
 warmup: 'A puddle dries up on a sunny day. Has the water been destroyed? Where is it now? Discuss in pairs for 2 minutes.'
-timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
-  approaches and findings.'
+timeline: 'Lesson 1, 0-10 min: Candle on the balance, predictions and the candle-or-nail puzzle | Lesson 1, 10-30 min: Part A sealed-jar demonstration and questions; set up the Part B steel wool | Lesson 1, 30-50 min: Part C balancing challenge | Lesson 2, 0-45 min: Part D design and run the tablet investigation | Lesson 2, 45-50 min: Weigh the Part B steel wool (daily for 7 days) | Lesson 3: Part B conclusions and the Part E carbon task'
 self_check:
 - level: Getting started
   items:
-  - I can describe what we investigated
+  - I can name the products of burning wax (carbon dioxide and water)
+  - I can say what happened to the balance reading in the open and the sealed jar
 - level: Making progress
   items:
-  - I can explain the key patterns or relationships
+  - I can explain the open and sealed results using the idea of a system boundary
+  - I can balance an equation by changing numbers in front, never the formulas
 - level: Going deeper
   items:
-  - I can use evidence to justify my conclusions
+  - I can calculate a missing mass from a balanced equation
+  - I can explain why the products of burning weigh more than the wax that burned
 - level: Extending
   items:
-  - I can connect this to other topics or real-world situations
+  - I can design a test of conservation of mass that traps the gas safely
+  - I can use the 44 to 12 ratio to explain carbon emissions
 sentence_starters:
   approaching:
-  - I noticed that...
-  - The pattern I see is...
-  - My prediction was...
+  - The balance reading went ___ because...
+  - When the candle burns, the wax joins with ___ to make...
   meeting:
-  - The evidence shows that...
-  - I can explain this because...
-  - Comparing the results...
+  - In the sealed jar the mass stayed the same because...
+  - The open candle seems to lose mass because the gases...
+  - The extra mass in the rust came from...
   exceeding:
-  - This connects to... because...
-  - If we changed the variable...
-  - The limitation of this approach is...
+  - The products weigh more than the wax because...
+  - Our balance showed a small change, which is experimental error because...
+  - Every 12 g of carbon burned makes 44 g of carbon dioxide, so...
 misconceptions:
 - myth: A burning candle turns into heat and light
   why: Heat and light are what we notice about a flame
@@ -90,6 +92,9 @@ misconceptions:
 - myth: Rusting creates new matter
   why: The rusty nail is heavier than the shiny one
   truth: Oxygen atoms from the air join the iron atoms. The extra mass was in the air all along.
+- myth: The candle in the jar goes out because it has used up all the oxygen
+  why: The flame stops, so the fuel or the oxygen must have run out
+  truth: A candle flame goes out while there is still plenty of oxygen left, at roughly 15 to 16% instead of the usual 21%. The air left in the jar is mostly nitrogen, some oxygen, and the carbon dioxide and water vapour the flame made.
 listen_for:
 - level: 3-4
   phrase: The candle got lighter because it burned
@@ -112,16 +117,31 @@ exit_ticket:
 - Balance this equation and check it by counting atoms. Mg + O₂ → MgO
 - Rate your confidence from 1-5 on the key concept.
 journal_prompts:
-- Explain the disappearing candle to someone who hasn't studied it. What would you say?
-- What was the hardest part of today's investigation? How did you work through it?
-- How does this topic connect to something you already knew?
-- If you could investigate one more question about this topic, what would it be?
+- Explain the disappearing candle to a younger student in five sentences. Where does the wax go?
+- A log fire leaves a small pile of ash. Where is the rest of the log now?
+- Which result surprised you more: the sealed jar or the rusting steel wool? Why?
+- If every atom is conserved, what does it really mean to throw something away?
 differentiated:
   approaching: "Use the closed-jar data table and the particle diagrams. Say whether the total mass changed and finish the frame: the candle seems to disappear because its particles ___ and join with ___ from the air."
   meeting: "Explain the sealed and open jar readings with the particle model, balance the magnesium equation and calculate the mass of magnesium oxide from 24 g of magnesium and 16 g of oxygen."
   exceeding: "Design the effervescent tablet investigation so that the gas is trapped safely, explain any mass loss your balance shows, and balance the iron and hydrogen equations to predict the mass gained by a rusting nail."
-seo_title: "The Disappearing Candle | MYP Criterion B Chemistry"
-seo_description: "A burning candle gets lighter and a rusting nail gets heavier. Students use sealed and open systems to discover conservation of mass. Free MYP Chemistry."
+seo_title: "The Disappearing Candle: Burning Candle Conservation of Mass Investigation | MYP Chemistry"
+seo_description: "Free MYP Chemistry investigation (Grades 7–9): why does a burning candle lose mass? Sealed-jar demo, steel wool rusting, balancing equations, rubric, answers and an editable Word pack."
+owner_review: true
+summary_card:
+  visual: candle-mass
+  steps:
+    - "Weigh a candle burning in open air and in a sealed jar"
+    - "Track rusting steel wool and balance the equations"
+    - "Design a fair test that traps the gas from a fizzing tablet"
+  level_top: "Explains both readings with a system boundary, calculates product masses from equations and names balance error as a limitation"
+  materials:
+    - "Tea light and jar"
+    - "Balance (0.01 g)"
+    - "Steel wool"
+    - "Effervescent tablets"
+    - "Zip bags, balloons"
+pack_docx: /downloads/packs/the-disappearing-candle-chemistry-investigation.docx
 ---
 
 
@@ -290,9 +310,27 @@ If 16 g of CH₄ burns (one mole), it reacts with 64 g of O₂ to produce 44 g o
 
 ## Investigation Tasks
 
+**The big question.** A burning candle gets lighter, but rusting iron gets heavier, and both react with oxygen. Your task is to find out whether mass is ever really lost or gained in a chemical reaction.
+
+### Equipment
+
+- Tea light in a metal holder, heatproof mat, large heat-resistant glass jar with a lid (for example a 1 L preserving jar)
+- Digital balance reading to 0.01 g (0.1 g works for Parts B and D)
+- Fine steel wool (two equal pads, about 2 g each), salty water, a zip bag and a shallow dish
+- Effervescent tablets (for example vitamin C), a conical flask, a balloon or zip bag, measuring cylinder
+- Eye protection for everyone
+
+### Safety
+
+- Wear eye protection, tie long hair back and keep paper and sleeves away from flames.
+- Stand the tea light in its metal holder on a heatproof mat; protect the balance pan with the mat as well. Keep a fire blanket or a beaker of water to hand.
+- The jar and lid get hot. Let them cool before anyone touches or opens them.
+- Never trap the gas from a fizzing tablet in a rigid bottle with a screw cap: it can burst. Use a balloon or a zip bag.
+- Do not eat or drink the tablets or the solutions. Wash your hands after handling steel wool.
+
 ### Part A: The Closed System Experiment
 
-**Setup (teacher demonstration):** A tea light stands on a heatproof mat inside a large heat-resistant glass jar, all on a balance. Light the tea light, put the lid on loosely, then close it as soon as the reading settles, and record the total mass (tea light + jar + air inside). The flame goes out within a minute or so when the oxygen runs low. Keep recording until the jar has cooled. Do not open the jar while it is hot.
+**Setup (teacher demonstration):** A tea light stands on a heatproof mat inside a large heat-resistant glass jar, all on a balance. Light the tea light, screw the lid on, and record the total mass straight away (tea light + jar + air inside). The flame goes out within a minute or so, long before all the oxygen is gone. Keep recording until the jar has cooled. Do not open the jar while it is hot.
 
 **Data table:**
 
@@ -306,7 +344,7 @@ If 16 g of CH₄ burns (one mole), it reacts with 64 g of O₂ to produce 44 g o
 
 **Questions:**
 1. Plot mass vs time. Describe the pattern.
-2. Why does the candle go out in the sealed jar? (What has been used up?)
+2. Why does the candle go out in the sealed jar? Has all the oxygen been used up?
 3. Did the total mass of the system change? Why or why not?
 4. Compare: if you repeated the experiment with the jar open to air, how would the balance reading change? Explain using the particle model.
 
@@ -327,26 +365,24 @@ Write your predictions and justifications before collecting data.
 
 ### Part C: The Balancing Challenge
 
-Balance each equation and calculate the mass of the missing product:
+Each equation below is unbalanced. Balance it, then calculate the mass asked for.
 
 **Equation 1:** Magnesium burns in oxygen:
 
-$$\text{Mg} + \text{O}_2 \rightarrow \text{MgO (unbalanced)}$$
+$$\text{Mg} + \text{O}_2 \rightarrow \text{MgO}$$
 If 24 g of magnesium reacts with 16 g of oxygen, what mass of magnesium oxide is produced?
 
 **Equation 2:** Iron reacts with oxygen to form iron oxide (rust):
 
-$$\text{Fe} + \text{O}_2 \rightarrow \text{Fe}_2\text{O}_3 \text{ (unbalanced)}$$
+$$\text{Fe} + \text{O}_2 \rightarrow \text{Fe}_2\text{O}_3$$
 If a 56 g iron nail rusts completely, how much mass does it gain?
 
 **Equation 3:** Hydrogen reacts with oxygen to form water:
 
-$$\text{H}_2 + \text{O}_2 \rightarrow \text{H}_2\text{O (unbalanced)}$$
+$$\text{H}_2 + \text{O}_2 \rightarrow \text{H}_2\text{O}$$
 This reaction powers hydrogen fuel cells in some vehicles. If a fuel cell uses 2 g of hydrogen, how much oxygen does it consume? What mass of water is produced?
 
 **Reflection:** In Equation 1, you made a solid that weighed more than the starting magnesium. Where did the extra mass come from?
-
-> **Teacher answers:** (1) 2Mg + O₂ → 2MgO; 24 + 16 = 40 g of magnesium oxide. (2) 4Fe + 3O₂ → 2Fe₂O₃; 56 g of iron (1 mole) joins with 24 g of oxygen, so the nail gains 24 g (80 g of rust). (3) 2H₂ + O₂ → 2H₂O; 2 g of hydrogen uses 16 g of oxygen and makes 18 g of water.
 
 ### Part D: The Mass Balance Investigation (Criterion B)
 
@@ -374,11 +410,56 @@ The main components of fossil fuels are hydrocarbons (compounds of carbon and hy
 
 2. The atmosphere contains approximately \\(3.3 \times 10^{15}\\) kg (3,300 billion tonnes) of CO₂: about 427 ppm in 2025, rising by 2 to 3 ppm per year. Express the annual 36.3 billion tonnes of emissions as a percentage of atmospheric CO₂. Only about half of each year's emissions stays in the air: where does the rest go?
 
-> **Teacher answers:** (1) 44 ÷ 12 ≈ 3.67 g of CO₂ per gram of carbon. (2) 36.3 ÷ 3,300 × 100 ≈ 1.1% a year. The rest is taken up mainly by the oceans and by plants and soils.
-
 3. A news article claims: "Burning coal releases stored carbon back into the atmosphere: it was there before, we're just returning it." Is this statement chemically accurate? Is it an accurate argument against concern about emissions? Explain the distinction.
 
 4. Conservation of mass means that every carbon atom burned as fossil fuel *must* end up somewhere. List the possible "sinks" where carbon atoms from combustion could end up. Which sinks are temporary and which are effectively permanent on human timescales?
+
+---
+
+## Task-Specific Rubric
+
+Each part is marked with one MYP sciences criterion. Your teacher finds the level that best fits your work for that criterion as a whole.
+
+| Level | Criterion A (Part C, Part E Q1–2) | Criterion B (Part D) | Criterion C (Parts A and B) | Criterion D (Part E Q3–4) |
+|---|---|---|---|---|
+| 1–2 | Recalls that burning makes gases; balances one equation with help | States a question and a prediction; the method would not trap the gas | Records some masses; says whether mass changed | Names one way fossil fuel use affects the air |
+| 3–4 | Balances the equations; finds the magnesium oxide mass | Testable hypothesis with a simple reason; names the variables; a safe method | Correct table and graph; says whether mass was conserved, using the readings | Describes how carbon from fuels ends up as CO₂; gives one sink |
+| 5–6 | All three equations and masses correct; uses 44 ÷ 12 | Hypothesis explained with particles; a complete method that traps the gas; repeats planned | Explains open and sealed results with a system boundary; suggests one improvement | Explains the coal claim's chemistry and lists temporary and permanent sinks |
+| 7–8 | Correct masses with reasons; explains where the extra mass comes from in each case | Logical, safe method that someone else could follow; justifies how much data; predicts both outcomes | Separates real change from balance error; discusses how valid the conclusion is; improvements that would help | Discusses why the claim is accurate chemistry but a weak argument, using the rate of change; cites the data sources |
+
+## Marking Guide
+
+### Part A: the sealed jar
+
+1. The graph is a flat line: the total mass stays the same, within the balance's resolution (for example ±0.01 g). Small drift is usually air currents rising from the warm jar.
+2. The flame goes out when the oxygen in the jar falls to roughly 15 to 16%, not when it is all used up. The products (carbon dioxide and water vapour) stay in the jar.
+3. No. Nothing entered or left the jar, so the atoms inside were only rearranged. This is a closed system.
+4. Open to the air, the reading falls steadily: the carbon dioxide and water vapour rise away from the balance. Oxygen joins the wax, but more mass leaves as gas than arrives as oxygen on the balance.
+
+### Part B: rusting steel wool
+
+1. The sealed bag stays the same mass (within balance error): oxygen inside the bag joins the iron, but nothing crosses the bag. The open dish gains mass because oxygen from the room joins the iron and stays on the dish as rust.
+2. The open dish may show a smaller gain, or even a loss, because water evaporates. Allow for it with a control dish of damp, rust-free material (for example damp sand) and subtract its loss, or dry both pads before the final weighing.
+3. Rust is a solid that stays on the balance, so the oxygen it gains is weighed. The candle's products are gases that escape.
+
+### Part C: the balancing challenge
+
+1. 2Mg + O₂ → 2MgO. 24 + 16 = 40 g of magnesium oxide.
+2. 4Fe + 3O₂ → 2Fe₂O₃. 56 g of iron (1 mole) joins with 24 g of oxygen, so the nail gains 24 g (80 g of rust).
+3. 2H₂ + O₂ → 2H₂O. 2 g of hydrogen uses 16 g of oxygen and makes 18 g of water.
+
+Reflection: the extra mass is oxygen from the air, now bonded to the magnesium.
+
+### Part D: the tablet investigation
+
+A strong plan weighs flask, water and tablet together before and after, with a balloon or zip bag trapping the carbon dioxide. Expect the open flask to lose a few tenths of a gram and the trapped version to stay the same within error. Even when the gas is trapped, the reading can fall by a tenth of a gram or two as the balloon or bag swells: the bigger volume pushes aside more air and is buoyed up, just as a boat floats in water. Strong evaluations spot this and reduce it by using a smaller piece of tablet, so less gas is made.
+
+### Part E: carbon emissions
+
+1. 44 ÷ 12 ≈ 3.67 g of CO₂ per gram of carbon.
+2. 36.3 ÷ 3,300 × 100 ≈ 1.1% a year. The rest is taken up mainly by the oceans and by plants and soils.
+3. The chemistry is accurate: the carbon in coal was taken from the air by plants millions of years ago. It is not a sound argument against concern, because that carbon was removed over millions of years and is being returned in a couple of centuries, far faster than the oceans and plants can take it up. The rate of change is the problem, not the existence of the carbon.
+4. Temporary sinks: the air, plants and soils, the surface ocean. Effectively permanent on human timescales: the deep ocean, ocean sediments and carbonate rocks.
 
 ---
 
@@ -411,7 +492,7 @@ The main components of fossil fuels are hydrocarbons (compounds of carbon and hy
 
 **On the hook:** The rusting-vs-burning comparison is the most productive cognitive conflict in this investigation. Students who say "combustion means losing mass" are not wrong: the system on the balance loses mass because gaseous products escape. But students need to articulate *why* the nail does the opposite. The answer (solid products vs gaseous products) is the particle model applied to reaction products.
 
-**On Part A:** The closed system experiment is the key experiment. In a sealed jar, total mass should not change (the candle goes out, but all CO₂ and H₂O remain inside). In practice, the balance may drift slightly as the warm jar cools (air currents and buoyancy): a productive source of error discussion.
+**On Part A:** The closed system experiment is the key experiment. In a sealed jar, total mass should not change (the candle goes out, but all CO₂ and H₂O remain inside). In practice, the reading may wobble while the jar is warm, because rising warm air pushes on the balance pan: a productive source of error discussion. Avoid the classic "candle in a jar over water" demonstration here. The water rises mainly because the hot gas cools and contracts, not because oxygen is "used up", and it muddles the mass story.
 
 **On Part D:** The effervescent tablet investigation is designed specifically because students almost always see "mass loss" when they don't seal the system, and this is real, measurable evidence that gas escapes. The redesign challenge is where the real learning happens: students must propose a method (sealed bag, balloon over container, etc.) that captures the gas.
 
@@ -423,7 +504,7 @@ The main components of fossil fuels are hydrocarbons (compounds of carbon and hy
 
 ### Launch (Minutes 0–3)
 
-Light a candle. Place it on a digital balance. Ask: **"If I leave this burning for 10 minutes, will the mass go up, down, or stay the same?"**
+Light a candle. Place it on a digital balance. Ask: **"If I leave this burning for 5 minutes, will the mass go up, down, or stay the same?"**
 
 Have students vote. Record the votes visibly. Then: **"Where does the candle go?"**
 

@@ -1,0 +1,211 @@
+{{- /* Dice grid: two 6 × 6 sample spaces pop in. Left, the sum game: even sums (green) and odd sums (blue) make a
+     chequerboard, 18 against 18, fair. Right, the product game: the product is odd only when both dice are odd, so
+     orange (even) fills 27 cells and blue only 9: Player A wins 75% of the time.
+     pack-check: "Even sums: 18/36 = 50%" "the product is even in 27 of the 36 outcomes" "Player A wins 75% of the time" */ -}}
+<style>
+.pk--dice-grid{--pk-c:#2E7A4C;--pk-c2:#E07A1F;--pk-w:#DFF3E6}
+html.dark .pk--dice-grid{--pk-c:#8FD1A8;--pk-c2:#F3A35A;--pk-w:rgba(143,209,168,.14)}
+.pv-dg .dg-h{font-size:11.5px;font-weight:700;fill:var(--pv-muted)}
+.pv-dg .dg-even{fill:var(--pv-e)}
+.pv-dg .dg-even2{fill:var(--pv-b)}
+.pv-dg .dg-odd{fill:var(--pv-d)}
+.pv-dg .dg-v{font-size:10.5px;font-weight:700;fill:#fff;pointer-events:none}
+html.dark .pv-dg .dg-v{fill:#0f172a}
+.pv-dg .dg-title{font-size:14.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-dg .dg-sub{font-size:12px;fill:var(--pv-muted)}
+.pv-dg .dg-res{font:700 19px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif}
+.pv-dg .dg-fair{fill:var(--pv-e)}.pv-dg .dg-unfair{fill:var(--pv-b)}
+.pv-dg .dg-badge--ok{fill:color-mix(in srgb,var(--pv-e) 16%,var(--pv-paper));stroke:var(--pv-e);stroke-width:1.3}
+.pv-dg .dg-badge--no{fill:color-mix(in srgb,var(--pv-b) 16%,var(--pv-paper));stroke:var(--pv-b);stroke-width:1.3}
+.pv-dg .dg-bt{font-size:13px;font-weight:700;fill:var(--pv-ink)}
+.pv-dg .pv-pill{fill:var(--pv-e)}
+</style>
+<div class="pv pv-dg" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-dg-t pv-dg-d">
+    <title id="pv-dg-t">Two dice games: one fair, one not</title>
+    <desc id="pv-dg-d">Two 6 by 6 grids of the 36 outcomes for two dice. In the sum game, even and odd sums form a chequerboard: 18 even and 18 odd, so the game is fair. In the product game, the product is odd only when both dice are odd, 9 outcomes, so it is even in 27 of the 36: Player A wins 75% of the time.</desc>
+    <text class="dg-title" x="36" y="24">Sum: A wins if even</text>
+    <text class="dg-title" x="232" y="24">Product: A wins if even</text>
+    <text class="dg-h" x="46.5" y="58" text-anchor="middle">1</text>
+    <text class="dg-h" x="30" y="78.5" text-anchor="end">1</text>
+    <text class="dg-h" x="67.5" y="58" text-anchor="middle">2</text>
+    <text class="dg-h" x="30" y="99.5" text-anchor="end">2</text>
+    <text class="dg-h" x="88.5" y="58" text-anchor="middle">3</text>
+    <text class="dg-h" x="30" y="120.5" text-anchor="end">3</text>
+    <text class="dg-h" x="109.5" y="58" text-anchor="middle">4</text>
+    <text class="dg-h" x="30" y="141.5" text-anchor="end">4</text>
+    <text class="dg-h" x="130.5" y="58" text-anchor="middle">5</text>
+    <text class="dg-h" x="30" y="162.5" text-anchor="end">5</text>
+    <text class="dg-h" x="151.5" y="58" text-anchor="middle">6</text>
+    <text class="dg-h" x="30" y="183.5" text-anchor="end">6</text>
+    <rect class="dg-c dg-even pv-a pv-pop" style="--d:0.30s" x="37" y="65" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.30s" x="46.5" y="78.5" text-anchor="middle">2</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:0.37s" x="58" y="65" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.37s" x="67.5" y="78.5" text-anchor="middle">3</text>
+    <rect class="dg-c dg-even pv-a pv-pop" style="--d:0.44s" x="79" y="65" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.44s" x="88.5" y="78.5" text-anchor="middle">4</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:0.51s" x="100" y="65" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.51s" x="109.5" y="78.5" text-anchor="middle">5</text>
+    <rect class="dg-c dg-even pv-a pv-pop" style="--d:0.58s" x="121" y="65" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.58s" x="130.5" y="78.5" text-anchor="middle">6</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:0.65s" x="142" y="65" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.65s" x="151.5" y="78.5" text-anchor="middle">7</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:0.37s" x="37" y="86" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.37s" x="46.5" y="99.5" text-anchor="middle">3</text>
+    <rect class="dg-c dg-even pv-a pv-pop" style="--d:0.44s" x="58" y="86" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.44s" x="67.5" y="99.5" text-anchor="middle">4</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:0.51s" x="79" y="86" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.51s" x="88.5" y="99.5" text-anchor="middle">5</text>
+    <rect class="dg-c dg-even pv-a pv-pop" style="--d:0.58s" x="100" y="86" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.58s" x="109.5" y="99.5" text-anchor="middle">6</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:0.65s" x="121" y="86" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.65s" x="130.5" y="99.5" text-anchor="middle">7</text>
+    <rect class="dg-c dg-even pv-a pv-pop" style="--d:0.72s" x="142" y="86" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.72s" x="151.5" y="99.5" text-anchor="middle">8</text>
+    <rect class="dg-c dg-even pv-a pv-pop" style="--d:0.44s" x="37" y="107" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.44s" x="46.5" y="120.5" text-anchor="middle">4</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:0.51s" x="58" y="107" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.51s" x="67.5" y="120.5" text-anchor="middle">5</text>
+    <rect class="dg-c dg-even pv-a pv-pop" style="--d:0.58s" x="79" y="107" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.58s" x="88.5" y="120.5" text-anchor="middle">6</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:0.65s" x="100" y="107" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.65s" x="109.5" y="120.5" text-anchor="middle">7</text>
+    <rect class="dg-c dg-even pv-a pv-pop" style="--d:0.72s" x="121" y="107" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.72s" x="130.5" y="120.5" text-anchor="middle">8</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:0.79s" x="142" y="107" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.79s" x="151.5" y="120.5" text-anchor="middle">9</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:0.51s" x="37" y="128" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.51s" x="46.5" y="141.5" text-anchor="middle">5</text>
+    <rect class="dg-c dg-even pv-a pv-pop" style="--d:0.58s" x="58" y="128" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.58s" x="67.5" y="141.5" text-anchor="middle">6</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:0.65s" x="79" y="128" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.65s" x="88.5" y="141.5" text-anchor="middle">7</text>
+    <rect class="dg-c dg-even pv-a pv-pop" style="--d:0.72s" x="100" y="128" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.72s" x="109.5" y="141.5" text-anchor="middle">8</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:0.79s" x="121" y="128" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.79s" x="130.5" y="141.5" text-anchor="middle">9</text>
+    <rect class="dg-c dg-even pv-a pv-pop" style="--d:0.86s" x="142" y="128" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.86s" x="151.5" y="141.5" text-anchor="middle">10</text>
+    <rect class="dg-c dg-even pv-a pv-pop" style="--d:0.58s" x="37" y="149" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.58s" x="46.5" y="162.5" text-anchor="middle">6</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:0.65s" x="58" y="149" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.65s" x="67.5" y="162.5" text-anchor="middle">7</text>
+    <rect class="dg-c dg-even pv-a pv-pop" style="--d:0.72s" x="79" y="149" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.72s" x="88.5" y="162.5" text-anchor="middle">8</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:0.79s" x="100" y="149" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.79s" x="109.5" y="162.5" text-anchor="middle">9</text>
+    <rect class="dg-c dg-even pv-a pv-pop" style="--d:0.86s" x="121" y="149" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.86s" x="130.5" y="162.5" text-anchor="middle">10</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:0.93s" x="142" y="149" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.93s" x="151.5" y="162.5" text-anchor="middle">11</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:0.65s" x="37" y="170" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.65s" x="46.5" y="183.5" text-anchor="middle">7</text>
+    <rect class="dg-c dg-even pv-a pv-pop" style="--d:0.72s" x="58" y="170" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.72s" x="67.5" y="183.5" text-anchor="middle">8</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:0.79s" x="79" y="170" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.79s" x="88.5" y="183.5" text-anchor="middle">9</text>
+    <rect class="dg-c dg-even pv-a pv-pop" style="--d:0.86s" x="100" y="170" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.86s" x="109.5" y="183.5" text-anchor="middle">10</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:0.93s" x="121" y="170" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:0.93s" x="130.5" y="183.5" text-anchor="middle">11</text>
+    <rect class="dg-c dg-even pv-a pv-pop" style="--d:1.00s" x="142" y="170" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:1.00s" x="151.5" y="183.5" text-anchor="middle">12</text>
+    <text class="dg-h" x="242.5" y="58" text-anchor="middle">1</text>
+    <text class="dg-h" x="226" y="78.5" text-anchor="end">1</text>
+    <text class="dg-h" x="263.5" y="58" text-anchor="middle">2</text>
+    <text class="dg-h" x="226" y="99.5" text-anchor="end">2</text>
+    <text class="dg-h" x="284.5" y="58" text-anchor="middle">3</text>
+    <text class="dg-h" x="226" y="120.5" text-anchor="end">3</text>
+    <text class="dg-h" x="305.5" y="58" text-anchor="middle">4</text>
+    <text class="dg-h" x="226" y="141.5" text-anchor="end">4</text>
+    <text class="dg-h" x="326.5" y="58" text-anchor="middle">5</text>
+    <text class="dg-h" x="226" y="162.5" text-anchor="end">5</text>
+    <text class="dg-h" x="347.5" y="58" text-anchor="middle">6</text>
+    <text class="dg-h" x="226" y="183.5" text-anchor="end">6</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:2.00s" x="233" y="65" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.00s" x="242.5" y="78.5" text-anchor="middle">1</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.07s" x="254" y="65" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.07s" x="263.5" y="78.5" text-anchor="middle">2</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:2.14s" x="275" y="65" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.14s" x="284.5" y="78.5" text-anchor="middle">3</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.21s" x="296" y="65" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.21s" x="305.5" y="78.5" text-anchor="middle">4</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:2.28s" x="317" y="65" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.28s" x="326.5" y="78.5" text-anchor="middle">5</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.35s" x="338" y="65" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.35s" x="347.5" y="78.5" text-anchor="middle">6</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.07s" x="233" y="86" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.07s" x="242.5" y="99.5" text-anchor="middle">2</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.14s" x="254" y="86" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.14s" x="263.5" y="99.5" text-anchor="middle">4</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.21s" x="275" y="86" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.21s" x="284.5" y="99.5" text-anchor="middle">6</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.28s" x="296" y="86" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.28s" x="305.5" y="99.5" text-anchor="middle">8</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.35s" x="317" y="86" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.35s" x="326.5" y="99.5" text-anchor="middle">10</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.42s" x="338" y="86" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.42s" x="347.5" y="99.5" text-anchor="middle">12</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:2.14s" x="233" y="107" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.14s" x="242.5" y="120.5" text-anchor="middle">3</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.21s" x="254" y="107" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.21s" x="263.5" y="120.5" text-anchor="middle">6</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:2.28s" x="275" y="107" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.28s" x="284.5" y="120.5" text-anchor="middle">9</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.35s" x="296" y="107" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.35s" x="305.5" y="120.5" text-anchor="middle">12</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:2.42s" x="317" y="107" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.42s" x="326.5" y="120.5" text-anchor="middle">15</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.49s" x="338" y="107" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.49s" x="347.5" y="120.5" text-anchor="middle">18</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.21s" x="233" y="128" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.21s" x="242.5" y="141.5" text-anchor="middle">4</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.28s" x="254" y="128" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.28s" x="263.5" y="141.5" text-anchor="middle">8</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.35s" x="275" y="128" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.35s" x="284.5" y="141.5" text-anchor="middle">12</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.42s" x="296" y="128" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.42s" x="305.5" y="141.5" text-anchor="middle">16</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.49s" x="317" y="128" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.49s" x="326.5" y="141.5" text-anchor="middle">20</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.56s" x="338" y="128" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.56s" x="347.5" y="141.5" text-anchor="middle">24</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:2.28s" x="233" y="149" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.28s" x="242.5" y="162.5" text-anchor="middle">5</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.35s" x="254" y="149" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.35s" x="263.5" y="162.5" text-anchor="middle">10</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:2.42s" x="275" y="149" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.42s" x="284.5" y="162.5" text-anchor="middle">15</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.49s" x="296" y="149" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.49s" x="305.5" y="162.5" text-anchor="middle">20</text>
+    <rect class="dg-c dg-odd pv-a pv-pop" style="--d:2.56s" x="317" y="149" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.56s" x="326.5" y="162.5" text-anchor="middle">25</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.63s" x="338" y="149" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.63s" x="347.5" y="162.5" text-anchor="middle">30</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.35s" x="233" y="170" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.35s" x="242.5" y="183.5" text-anchor="middle">6</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.42s" x="254" y="170" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.42s" x="263.5" y="183.5" text-anchor="middle">12</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.49s" x="275" y="170" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.49s" x="284.5" y="183.5" text-anchor="middle">18</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.56s" x="296" y="170" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.56s" x="305.5" y="183.5" text-anchor="middle">24</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.63s" x="317" y="170" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.63s" x="326.5" y="183.5" text-anchor="middle">30</text>
+    <rect class="dg-c dg-even2 pv-a pv-pop" style="--d:2.70s" x="338" y="170" width="19" height="19" rx="4"/>
+    <text class="dg-v pv-a" style="--d:2.70s" x="347.5" y="183.5" text-anchor="middle">36</text>
+    <g class="pv-a pv-pop" style="--d:1.7s">
+      <rect class="dg-badge--ok" x="36" y="198" width="126" height="30" rx="15"/>
+      <text class="dg-bt" x="99" y="218" text-anchor="middle">18 : 18  fair</text>
+    </g>
+    <g class="pv-a pv-pop" style="--d:3.4s">
+      <rect class="dg-badge--no" x="232" y="198" width="126" height="30" rx="15"/>
+      <text class="dg-bt" x="295" y="218" text-anchor="middle">27 : 9  unfair</text>
+    </g>
+    <g class="pv-a pv-pop" style="--d:3.9s">
+      <rect class="pv-pill" x="30" y="244" width="340" height="44" rx="22"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="272" text-anchor="middle">Same dice: 50% becomes 75%</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the dice animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

@@ -1,0 +1,76 @@
+{{- /* Seasons: Earth's orbit drawn to scale (a circle with the Sun almost exactly in the middle: 147 million km
+     in early January, 152 million km in early July). The axis is tilted 23.4° and points the same way all year,
+     so in June the north leans towards the Sun and in December away. Below, the page's torch test: the same
+     beam lights 1.41 times the area at 45°, so each square gets about 71% as much.
+     pack-check: "23.4°" "(about 147 million km) in early January" "(about 152 million km) in early July" "1.41 at 45°" "92% and 71%" */ -}}
+{{- $ax := 0.397 -}}{{- $ay := 0.918 -}}
+<style>
+.pk--seasons-orbit{--pk-c:#0369A1;--pk-c2:#EA580C;--pk-w:#E0F2FE}
+html.dark .pk--seasons-orbit{--pk-c:#7DD3FC;--pk-c2:#FDBA74;--pk-w:rgba(125,211,252,.14)}
+.pv-so .so-space{fill:#0B1026}
+.pv-so .so-orbit{fill:none;stroke:#64748B;stroke-width:1.4;stroke-dasharray:4 5}
+.pv-so .so-sun{fill:#FDB813}
+.pv-so .so-glow{fill:#FDE68A;opacity:.35;transform-box:fill-box;transform-origin:center}
+.pv-so .so-sea{fill:#3B82F6}
+.pv-so .so-land{fill:#22C55E}
+.pv-so .so-night{fill:#020617;opacity:.62}
+.pv-so .so-axis{stroke:#fff;stroke-width:2;stroke-linecap:round}
+.pv-so .so-eq{stroke:#FDE68A;stroke-width:1.2;stroke-dasharray:3 2}
+.pv-so .so-t{font-size:12.5px;font-weight:700;fill:#fff}
+.pv-so .so-s{font-size:11.5px;fill:#CBD5E1}
+.pv-so .so-hot{fill:#FDBA74}.pv-so .so-cold{fill:#7DD3FC}
+.pv-so .so-ground{fill:color-mix(in srgb,var(--pv-e) 25%,var(--pv-paper))}
+.pv-so .so-torch{fill:var(--pv-ink)}
+.pv-so .so-beam{fill:#FDE047;opacity:.5}
+.pv-so .so-patch{fill:#F59E0B}
+.pv-so .so-k{font-size:12.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-so .so-m{font-size:11.5px;fill:var(--pv-muted)}
+.pv.is-armed .so-glow{animation:soPulse 1.6s ease-in-out 3 alternate both}
+.pv.is-armed .so-e1{animation:pvFade .6s ease .5s both}
+.pv.is-armed .so-e2{animation:pvFade .6s ease 1.6s both}
+@keyframes soPulse{from{transform:scale(.85)}to{transform:scale(1.15)}}
+</style>
+<div class="pv pv-so" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-so-t pv-so-d">
+    <title id="pv-so-t">Tilt, not distance</title>
+    <desc id="pv-so-d">Earth's orbit drawn to scale is almost a circle: Earth is about 147 million km from the Sun in early January and about 152 million km in early July. Earth's axis is tilted 23.4 degrees and always points the same way, so in June the Northern Hemisphere leans towards the Sun and in December it leans away. Below, a torch shining straight down lights a small patch; tilted to 45 degrees the same light covers 1.41 times the area, so each square gets about 71 percent as much energy.</desc>
+    <rect class="so-space" x="4" y="4" width="392" height="176" rx="14"/>
+    <circle class="so-orbit" cx="200" cy="94" r="78"/>
+    <circle class="so-glow" cx="201" cy="94" r="24"/>
+    <circle class="so-sun" cx="201" cy="94" r="15"/>
+    <text class="so-s" x="201" y="128" text-anchor="middle">Sun</text>
+    {{- range $i, $e := slice (dict "x" 278 "lit" "left" "t" "June" "s1" "north leans in:" "s2" "northern summer" "d" "152 million km (July)") (dict "x" 122 "lit" "right" "t" "December" "s1" "north leans away:" "s2" "northern winter" "d" "147 million km (January)") }}
+    <g class="so-e{{ add $i 1 }}">
+      <clipPath id="so-c{{ $i }}"><circle cx="{{ $e.x }}" cy="94" r="17"/></clipPath>
+      <circle class="so-sea" cx="{{ $e.x }}" cy="94" r="17"/>
+      <g clip-path="url(#so-c{{ $i }})" transform="rotate(-23.4 {{ $e.x }} 94)">
+        <ellipse class="so-land" cx="{{ sub $e.x 5 }}" cy="84" rx="9" ry="6"/>
+        <ellipse class="so-land" cx="{{ add $e.x 7 }}" cy="101" rx="6" ry="7"/>
+        <line class="so-eq" x1="{{ sub $e.x 17 }}" x2="{{ add $e.x 17 }}" y1="94" y2="94"/>
+        <rect class="so-night" x="{{ if eq $e.lit "left" }}{{ $e.x }}{{ else }}{{ sub $e.x 17 }}{{ end }}" y="70" width="17" height="48" transform="rotate(23.4 {{ $e.x }} 94)"/>
+      </g>
+      <line class="so-axis" x1="{{ printf "%.1f" (sub (float $e.x) (mul 27.0 $ax)) }}" y1="{{ printf "%.1f" (sub 94.0 (mul 27.0 $ay)) }}" x2="{{ printf "%.1f" (add (float $e.x) (mul 27.0 $ax)) }}" y2="{{ printf "%.1f" (add 94.0 (mul 27.0 $ay)) }}"/>
+      <text class="so-t" x="{{ $e.x }}" y="{{ if eq $i 0 }}146{{ else }}146{{ end }}" text-anchor="middle">{{ $e.t }}</text>
+      <text class="so-s {{ if eq $i 0 }}so-hot{{ else }}so-cold{{ end }}" x="{{ $e.x }}" y="160" text-anchor="middle">{{ $e.s2 }}</text>
+      <text class="so-s" x="{{ $e.x }}" y="174" text-anchor="middle">{{ $e.d }}</text>
+    </g>
+    {{- end }}
+    <text class="so-t pv-a" style="--d:2.3s" x="200" y="24" text-anchor="middle">Axis tilted 23.4°, always the same way</text>
+
+    <!-- torch test -->
+    <g class="pv-a" style="--d:2.8s">
+      <rect class="so-ground" x="10" y="272" width="380" height="12" rx="4"/>
+      <polygon class="so-beam" points="92,214 108,214 130,272 70,272"/>
+      <rect class="so-torch" x="88" y="196" width="24" height="18" rx="4"/>
+      <rect class="so-patch" x="70" y="268" width="60" height="5" rx="2"/>
+      <text class="so-k" x="100" y="296" text-anchor="middle">straight down: 1 × area</text>
+      <polygon class="so-beam" points="246,204 258,216 330,272 245,272"/>
+      <rect class="so-torch" x="232" y="188" width="24" height="18" rx="4" transform="rotate(-45 244 197)"/>
+      <rect class="so-patch" x="245" y="268" width="85" height="5" rx="2"/>
+      <text class="so-k" x="290" y="296" text-anchor="middle">at 45°: 1.41 × area</text>
+      <text class="so-m" x="200" y="230" text-anchor="middle">same light,</text>
+      <text class="so-m" x="200" y="244" text-anchor="middle">71% per square</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the seasons animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

@@ -1,0 +1,215 @@
+# Science packs batch 2 (December 2026): summary cards and Word packs for 10 science investigation pages.
+# Every number on the pages, in their diagrams and in their Word packs is recomputed here, and the safety and
+# misconception fixes are pinned so they cannot drift back.
+
+# ---------------------------------------------------------------- the-disappearing-candle-chemistry-investigation
+- page: resources/the-disappearing-candle-chemistry-investigation
+  what: Oxygen that joins 0.8 g of wax (C25H52 + 38 O2; 352 g wax uses 1,216 g O2)
+  compute: "0.8 * 38 * 32 / 352"
+  fmt: "about {:.1f} g of oxygen"
+  expect: "about 2.8 g of oxygen"
+- page: resources/the-disappearing-candle-chemistry-investigation
+  what: Oxygen that joins 12 g of wax
+  compute: "12 * 38 * 32 / 352"
+  fmt: "about {:.0f} g of oxygen"
+  expect: "about 41 g of oxygen"
+- page: resources/the-disappearing-candle-chemistry-investigation
+  what: "Rust from a 56 g nail (4Fe + 3O2 -> 2Fe2O3): gains 24 g of oxygen, 80 g of rust"
+  compute: "56 / 56 * 3 / 4 * 32"
+  fmt: "nail gains {:.0f} g"
+  expect: "nail gains 24 g"
+- page: resources/the-disappearing-candle-chemistry-investigation
+  what: Hydrogen fuel cell, 2 g H2 uses 16 g O2 and makes 18 g water
+  compute: "(2 / 2 / 2 * 32, 2 + 2 / 2 / 2 * 32)"
+  fmt: "{0[0]:.0f} g of oxygen and makes {0[1]:.0f} g of water"
+  expect: "16 g of oxygen and makes 18 g of water"
+- page: resources/the-disappearing-candle-chemistry-investigation
+  what: Candle goes out before the oxygen is used up; no misleading water-rise demo; balloon buoyancy noted
+  contains: ["roughly 15 to 16%", "long before all the oxygen is gone", "is buoyed up", "Never trap the gas from a fizzing tablet in a rigid bottle"]
+  forbid: ["air currents and buoyancy", "(What has been used up?)", "(unbalanced)", "Teacher answers:", "10 minutes, will the mass go up"]
+
+# ---------------------------------------------------------------- the-rusting-race
+- page: resources/the-rusting-race
+  what: Same steel wool pad weighed before and after (not two different nails); boiled water tube rusts a little; greased-nail barrier replaces cling film
+  contains: ["Weigh the same steel wool pad before and after", "boiling removes most, not all, of the dissolved oxygen", "Nail coated in petroleum jelly, in tap water", "Fe_2O_3 \\cdot xH_2O"]
+  forbid: ["Nail wrapped in cling film", "Put them on a balance. **The rusty nail is heavier.**", "A nail in boiled water (no dissolved oxygen) with oil on top will not rust"]
+- page: resources/the-rusting-race
+  what: Salt water about 5 g per 100 mL (one level teaspoon), not two teaspoons
+  contains: ["1 level teaspoon, about 5 g, per 100 mL"]
+  forbid: ["2 teaspoons per 100mL"]
+
+# ---------------------------------------------------------------- the-paper-bridge-challenge
+- page: resources/the-paper-bridge-challenge
+  what: Strength grows with depth squared; twice as deep is up to 4 times as strong
+  compute: "2 ** 2"
+  fmt: "{} times stronger (for the same width and material)"
+  expect: "4 times stronger (for the same width and material)"
+  contains: ["up to about four times as strong", "(and eight times stiffer"]
+- page: resources/the-paper-bridge-challenge
+  what: No unsupported load claims (holds a textbook, hundreds of times); task-specific criteria and moves
+  contains: ["Criterion B", "Criterion C", "Ask 'where is the paper?'"]
+  forbid: ["it holds a textbook", "hundreds of times its own", "Start with the table, not the formula"]
+
+# ---------------------------------------------------------------- the-hand-bacteria-experiment
+- page: resources/the-hand-bacteria-experiment
+  what: Class mean colonies before washing
+  compute: "statistics.mean([64, 120, 38, 85, 47, 150, 72, 29])"
+  fmt: "605 ÷ 8 = {:.1f}"
+  expect: "605 ÷ 8 = 75.6"
+- page: resources/the-hand-bacteria-experiment
+  what: Class mean colonies after washing
+  compute: "statistics.mean([12, 35, 41, 20, 9, 44, 15, 6])"
+  fmt: "182 ÷ 8 = {:.1f}"
+  expect: "182 ÷ 8 = 22.8"
+- page: resources/the-hand-bacteria-experiment
+  what: Percentage reduction of the class mean
+  compute: "round((605 / 8 - 182 / 8) / (605 / 8) * 100)"
+  fmt: "a reduction of about {:.0f}%"
+  expect: "a reduction of about 70%"
+- page: resources/the-hand-bacteria-experiment
+  what: Student 1 percentage reduction
+  compute: "(64 - 12) / 64 * 100"
+  fmt: "× 100 = {:.0f}% reduction"
+  expect: "× 100 = 81% reduction"
+- page: resources/the-hand-bacteria-experiment
+  what: Microbiology safety (label the base, two short strips, never above 25 degrees C, never open, control plate, teacher disposal)
+  contains: ["Labels go on the **base** of the plate", "Tape each lid on with **two short strips**", "no warmer than 25°C", "**never open the plates**", "1 unopened control plate"]
+  forbid: ["Swab between your fingers", "zigzag it across the plate"]
+
+# ---------------------------------------------------------------- heat-transfer-investigation
+- page: resources/heat-transfer-investigation
+  what: Mean ice melting times from the example class results
+  compute: "tuple(statistics.mean(t) for t in [[6, 7, 6], [11, 12, 10], [19, 21, 18], [23, 22, 25], [28, 31, 30]])"
+  fmt: "metal tray {0[0]:.1f} min, ceramic tile {0[1]:.1f} min, plastic plate {0[2]:.1f} min, wooden board {0[3]:.1f} min, fabric {0[4]:.1f} min"
+  expect: "metal tray 6.3 min, ceramic tile 11.0 min, plastic plate 19.3 min, wooden board 23.3 min, fabric 29.7 min"
+  forbid: ["plastic plate 19.0 min", "4 minutes on metal and 15 on fabric"]
+- page: resources/heat-transfer-investigation
+  what: Vacuum flask physics (vacuum stops conduction and convection, silvering reduces radiation)
+  contains: ["stops conduction and convection across the gap", "reflect infrared, reducing radiation"]
+
+# ---------------------------------------------------------------- grade-8-conservation-of-mass-investigation
+- page: resources/grade-8-conservation-of-mass-investigation
+  what: Changes in mass from the example class results
+  compute: "tuple(abs(round(a - b, 2)) for b, a in [(157.60, 157.60), (158.35, 157.93), (212.46, 212.44), (64.12, 64.43)])"
+  fmt: "Station 1, {0[0]:.2f} g; open beaker, −{0[1]:.2f} g; sealed bag, −{0[2]:.2f} g; steel wool, +{0[3]:.2f} g"
+  expect: "Station 1, 0.00 g; open beaker, −0.42 g; sealed bag, −0.02 g; steel wool, +0.31 g"
+- page: resources/grade-8-conservation-of-mass-investigation
+  what: Steel wool gain within the 43% maximum for 2 g of iron
+  compute: "48 / 112 * 100"
+  fmt: "iron can gain at most {:.0f}% of its mass"
+  expect: "iron can gain at most 43% of its mass"
+- page: resources/grade-8-conservation-of-mass-investigation
+  what: Station results moved out of the student sheet; gas has mass example corrected
+  forbid: ["**Result:** The mass of the solution", "A balloon full of CO₂ is heavier than an empty balloon"]
+  contains: ["A litre of carbon dioxide has a mass of nearly 2 g"]
+
+# ---------------------------------------------------------------- how-do-we-know-stars-space-investigation
+- page: resources/how-do-we-know-stars-space-investigation
+  what: Wien peaks for Eta Carinae A (35,000 K) and the blue star in the table (25,000 K)
+  compute: "2.9e-3 / 35000 * 1e9"
+  fmt: "= {:.0f} nm (ultraviolet)"
+  expect: "= 83 nm (ultraviolet)"
+  contains: ["~116 nm (UV)"]
+- page: resources/how-do-we-know-stars-space-investigation
+  what: Planet distance in Earth distances and times closer (Kepler III, 50-day orbit)
+  compute: "1 / (50 / 365) ** (2 / 3)"
+  fmt: "roughly {:.1f} times closer"
+  expect: "roughly 3.8 times closer"
+- page: resources/how-do-we-know-stars-space-investigation
+  what: Wobble speed-up for a 50-day orbit versus Jupiter (4,332 days), same planet mass
+  compute: "(4332 / 50) ** (1 / 3)"
+  fmt: "about {:.1f} times faster"
+  expect: "about 4.4 times faster"
+- page: resources/how-do-we-know-stars-space-investigation
+  what: Nearest star distance in km (Proxima, 4.24 light-years)
+  compute: "4.24 * 9.461e12 / 1e12"
+  fmt: "{:.0f} trillion"
+  expect: "40 trillion"
+- page: resources/how-do-we-know-stars-space-investigation
+  what: Real spectral line data replaces the missing insert sheet (Balmer, Na D, Ca II H and K, Fe I)
+  contains: ["| Hydrogen | 410.2, 434.0, 486.1, 656.3 |", "| Sodium | 589.0, 589.6 |", "| Calcium | 393.4, 396.8, 422.7 |", "Never look at the Sun"]
+  forbid: ["provided on the insert sheet", "In 1929, Edwin Hubble discovered that almost all distant galaxies show red-shifted spectra", "Teacher answers (Part"]
+
+# ---------------------------------------------------------------- why-does-earth-have-seasons
+- page: resources/why-does-earth-have-seasons
+  what: Best solar panel tilt in London, June (90 - 61.9)
+  compute: "90 - (90 - 51.5 + 23.4)"
+  fmt: "90° − 61.9° = {:.1f}°"
+  expect: "90° − 61.9° = 28.1°"
+- page: resources/why-does-earth-have-seasons
+  what: Best solar panel tilt in London, December (90 - 15.1)
+  compute: "90 - (90 - 51.5 - 23.4)"
+  fmt: "90° − 15.1° = {:.1f}°"
+  expect: "90° − 15.1° = 74.9°"
+- page: resources/why-does-earth-have-seasons
+  what: Lit area at 23 degrees grows by 1/cos 23; energy per square 92% and 71%
+  compute: "(1 / math.cos(math.radians(23)), math.cos(math.radians(23)) * 100, math.cos(math.radians(45)) * 100)"
+  fmt: "about {0[0]:.2f} at 23° and 1.41 at 45°, so the energy per square falls to about {0[1]:.0f}% and {0[2]:.0f}%"
+  expect: "about 1.09 at 23° and 1.41 at 45°, so the energy per square falls to about 92% and 71%"
+- page: resources/why-does-earth-have-seasons
+  what: How far tilt moves a hemisphere towards the Sun (Earth radius x sin 23.4) is a few thousand km
+  contains: ["at most a few thousand kilometres closer"]
+- page: resources/why-does-earth-have-seasons
+  what: Distance myth corrected with the real orbit (perihelion in January)
+  contains: ["Earth is closest to the Sun (about 147 million km) in early January", "The Sun is only ever directly overhead between the tropics"]
+
+# ---------------------------------------------------------------- how-far-is-a-light-year
+- page: resources/how-far-is-a-light-year
+  what: Light in one hour and one day
+  compute: "(300000 * 3600 / 1e9, 300000 * 86400 / 1e10)"
+  fmt: "One hour: {0[0]:.2f} × 10⁹ km. One day: {0[1]:.3f} × 10¹⁰ km"
+  expect: "One hour: 1.08 × 10⁹ km. One day: 2.592 × 10¹⁰ km"
+- page: resources/how-far-is-a-light-year
+  what: Proxima Centauri in km
+  compute: "4.24 * 300000 * 3600 * 24 * 365 / 1e13"
+  fmt: "≈ {:.2f} × 10¹³ km"
+  expect: "≈ 4.01 × 10¹³ km"
+- page: resources/how-far-is-a-light-year
+  what: "Marble model distances (1 cm = 1,392,000 km): Earth about 107 cm, Jupiter about 559 cm, Neptune about 3,229 cm"
+  compute: "tuple(d / 1392000 for d in [149600000, 778500000, 4495000000])"
+  fmt: "≈ {0[0]:.0f} cm, about 1.1 m. Jupiter: about {0[1]:.0f} cm, about 5.6 m. Neptune: about {0[2]:,.0f} cm, about 32 m"
+  expect: "≈ 107 cm, about 1.1 m. Jupiter: about 559 cm, about 5.6 m. Neptune: about 3,229 cm, about 32 m"
+- page: resources/how-far-is-a-light-year
+  what: Travel time walking (5 km/h)
+  compute: "round(4.24 * 9.4608e12 / 5 / 8760 / 1e6, -1)"
+  fmt: "about {:.0f} million years"
+  expect: "about 920 million years"
+- page: resources/how-far-is-a-light-year
+  what: Travel time by car (100 km/h)
+  compute: "4.24 * 9.4608e12 / 100 / 8760 / 1e6"
+  fmt: "about {:.0f} million years"
+  expect: "about 46 million years"
+- page: resources/how-far-is-a-light-year
+  what: Travel time by jet (900 km/h)
+  compute: "4.24 * 9.4608e12 / 900 / 8760 / 1e6"
+  fmt: "about {:.1f} million years"
+  expect: "about 5.1 million years"
+- page: resources/how-far-is-a-light-year
+  what: Travel time at ISS speed (28,000 km/h)
+  compute: "round(4.24 * 9.4608e12 / 28000 / 8760, -4)"
+  fmt: "about {:,.0f} years"
+  expect: "about 160,000 years"
+- page: resources/how-far-is-a-light-year
+  what: Travel time at Voyager 1 speed (61,000 km/h)
+  compute: "round(4.24 * 9.4608e12 / 61000 / 8760, -3)"
+  fmt: "about {:,.0f} years"
+  expect: "about 75,000 years"
+- page: resources/how-far-is-a-light-year
+  what: Speed to reach Proxima in 50 years, as a share of light speed
+  compute: "(4.24 * 9.4608e12 / (50 * 8760) / 1e6, 4.24 / 50 * 100)"
+  fmt: "about {0[0]:.0f} million km/h, roughly {0[1]:.1f}% of the speed of light"
+  expect: "about 92 million km/h, roughly 8.5% of the speed of light"
+- page: resources/how-far-is-a-light-year
+  what: Precise light-year (299,792 km/s, 365.25 days) agrees to four significant figures
+  compute: "299792 * 60 * 60 * 24 * 365.25 / 1e12"
+  fmt: "≈ {:.4f} × 10¹² km"
+  expect: "≈ 9.4607 × 10¹² km"
+- page: resources/how-far-is-a-light-year
+  what: Em dashes and the 13-billion-light-years distance slip removed; Neptune 32 m not 30 m
+  forbid: ["—", "13 billion light-years away", "Neptune, the farthest planet, is about 30 metres away"]
+
+# ---------------------------------------------------------------- criterion-b-assessment-bouncing-ball
+- page: resources/criterion-b-assessment-bouncing-ball
+  what: Task-specific rubric covers the four Criterion B strands; each part has its own heading and answer space
+  contains: ["Criterion B has four strands", "### Part (iii): Variables and data (strand iii)\n\nDescribe how you will change", "## Annotated Sample Responses"]
+  forbid: ["## Student Response A. Achieving Level 3–4"]

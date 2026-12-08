@@ -1,0 +1,73 @@
+# What each virtual lab lets students change and measure, read from static/js/labs/<lab>.js
+# (controls, readings and columns). Drawn by the `lab-dials` shortcode on the science task bank
+# pages (content/resources, task_bank: science-bc). Update this file when a lab's controls change.
+pendulum:
+  title: "The Pendulum"
+  url: "/labs/pendulum/"
+  controls:
+    - name: "Length of string"
+      values: ["10 cm", "20 cm", "30 cm", "40 cm", "50 cm", "60 cm", "70 cm", "80 cm", "90 cm", "100 cm"]
+    - name: "Mass of the bob"
+      values: ["20 g", "50 g", "100 g"]
+    - name: "Release angle"
+      values: ["10°", "20°", "40°"]
+  measures:
+    - name: "Time for 10 swings"
+      detail: "hand-held stopwatch, to 0.01 s"
+    - name: "Period"
+      detail: "time for one complete swing (s)"
+  note: "The stopwatch is started and stopped by hand, so repeat timings differ, just as in a real lab."
+insulation:
+  title: "Insulation and Cooling"
+  url: "/labs/insulation/"
+  controls:
+    - name: "Wrapping"
+      values: ["Nothing", "Newspaper", "Aluminium foil", "Bubble wrap", "Cotton wool"]
+    - name: "Lid"
+      values: ["No lid", "Cardboard lid"]
+  measures:
+    - name: "Temperature of the water"
+      detail: "every minute for 20 minutes, to 0.5 °C"
+  note: "The water always starts at 80 °C in a 20 °C room, in the same beaker."
+osmosis:
+  title: "Osmosis in Potato"
+  url: "/labs/osmosis/"
+  controls:
+    - name: "Sucrose solution"
+      values: ["0.0 (water)", "0.2", "0.4", "0.6", "0.8", "1.0 mol/dm³"]
+    - name: "Time in the solution"
+      values: ["30 minutes", "2 hours", "Overnight (24 h)"]
+  measures:
+    - name: "Mass before and after"
+      detail: "balance to 0.01 g, after blotting"
+    - name: "Change in mass"
+      detail: "in g and as a percentage"
+  note: "Every cylinder you cut is a little different, so repeats differ."
+germination:
+  title: "Seed Germination"
+  url: "/labs/germination/"
+  controls:
+    - name: "Water"
+      values: ["Dry cotton wool", "Moist cotton wool", "Under water"]
+    - name: "Temperature"
+      values: ["4 °C (fridge)", "20 °C (room)", "30 °C (warm)"]
+    - name: "Light"
+      values: ["Windowsill (light)", "Cupboard (dark)"]
+  measures:
+    - name: "Seeds germinated"
+      detail: "out of 20, counted once a day for 7 days"
+  note: "Each dish is a fresh set of 20 cress seeds, so two dishes in the same conditions differ a little."
+electromagnet:
+  title: "How Strong Is an Electromagnet?"
+  url: "/labs/electromagnet/"
+  controls:
+    - name: "Turns of wire"
+      values: ["10", "20", "30", "40", "50", "60"]
+    - name: "Current"
+      values: ["0.5 A", "1.0 A", "1.5 A", "2.0 A", "2.5 A"]
+    - name: "Core"
+      values: ["Iron nail", "Steel bolt", "No core (air)"]
+  measures:
+    - name: "Paperclips lifted"
+      detail: "a whole number; each test varies by about one clip"
+  note: "Switch off between tests in a real lab: the coil gets warm."
