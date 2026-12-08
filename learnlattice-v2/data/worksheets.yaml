@@ -80,3 +80,23 @@ skills:
     status: soon
     branch: Algebra
     grades: "Grades 8–10"
+  - id: nth-term
+    title: The nth term of linear sequences
+    status: live
+    url: /worksheets/algebra/nth-term/
+    branch: Algebra
+    grades: "Grades 7–9"
+    tags: ["MYP Years 2–4", "GCSE", "Common Core 8.F.B.4, HSF-BF.A.2"]
+    blurb: "From 5, 8, 11, 14 to working back from two terms: the common difference and the zero term, coloured in every worked solution."
+    sample: "5, 8, 11, 14, … has nth term 3n + 2"
+    levels: ["Increasing, whole numbers", "Decreasing, a given term, is 100 in it?", "Decimals, two terms, term-to-term rules"]
+  - id: inequalities
+    title: Solving inequalities
+    status: live
+    url: /worksheets/algebra/inequalities/
+    branch: Algebra
+    grades: "Grades 7–9"
+    tags: ["MYP Years 2–4", "GCSE", "Common Core 7.EE.B.4b, HSA-REI.B.3"]
+    blurb: "From x + 4 < 9 to −3 < 2x + 1 ≤ 9: balance steps, the sign flip shown, and a number line with open and filled circles."
+    sample: "−2x < 8, so x > −4"
+    levels: ["One and two steps", "Negatives, the sign flip, x on both sides", "Double inequalities, integer solutions"]

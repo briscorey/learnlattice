@@ -1,0 +1,125 @@
+/* Inequalities generator (/worksheets/algebra/inequalities/ and its online page). Loaded only there, after
+   worksheet-generator.css. Inequality questions, worked solutions as coloured balance moves (a flip shouted in red)
+   ending in a number line with open and filled circles (static/js/worksheets/inequalities.js), and the
+   "why the sign flips" hero (layouts/partials/worksheets/visual-inequalities.html). */
+:root{--wi-op:#C2255C;--wi-on:#0B7285;--wi-onw:#DDF3F7;--wi-flip:#E03131;--wi-flipw:#FFE3E3;--wi-dot:#E8590C;--wi-ok:#2E7A4C;--wi-okw:#DFF3E6}
+html.dark .ws-preview--online{--wi-op:#F783AC;--wi-on:#66D9E8;--wi-onw:rgba(102,217,232,.14);--wi-flip:#FF8787;--wi-flipw:rgba(255,135,135,.14);--wi-ok:#8FD1A8;--wi-okw:rgba(143,209,168,.14)}
+
+/* ── maths bits ── */
+.wsi-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;font-size:.82em;line-height:1.08;margin:0 .12em;font-style:normal}
+.wsi-fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em .05em}
+.wsi-fr>span:last-child{padding-top:.06em}
+.wsi-fr i{font-style:italic}
+.wsi-op{color:var(--wi-op);font-weight:700;padding:0 .04em}
+.wsi-ask{font-family:'Atkinson Hyperlegible',sans-serif;font-size:.84em;color:#4A5558;white-space:normal}
+html.dark .ws-oq .wsi-ask{color:#A9B4BC}
+.wsi-q{white-space:normal}
+.wsi-eq{white-space:nowrap}
+.wsi-al{display:none}
+.ws-key .wsi-a,.wsi-a{color:var(--wi-ok)}
+.ws-key .wsi-a .wsi-op{color:var(--wi-op)}
+
+/* ── worksheet: question, room for working, then the answer line ── */
+.ws-qs li:has(.wsi-q){position:relative;padding-bottom:2.2em}
+.ws-qs li:has(.wsi-q) .ws-line{border-bottom:0;min-height:2.6em}
+.ws-qs .wsi-al{display:flex;align-items:baseline;gap:.35em;position:absolute;right:0;bottom:.45em;font:600 .8em 'Atkinson Hyperlegible',sans-serif;color:#5C6366}
+.ws-qs .wsi-al::after{content:"";width:7em;border-bottom:1.5px solid #9AA5A8}
+
+/* ── worked solutions: a coloured chip for each balance move, then the line ── */
+.ws-sols ul:has(.wsi-row){padding-left:1.2em;gap:.28em}
+.wsi-row{display:flex;flex-wrap:wrap;align-items:center;gap:.15em .55em}
+.wsi-row .wsi-eq{font-size:1.1em}
+.wsi-chip{flex:none;display:inline-flex;flex-direction:row;align-items:center;gap:.4em;padding:.08em .65em .08em .12em;border-radius:999px;font:600 .78em/1.25 'Atkinson Hyperlegible',sans-serif;
+  background:var(--cw);color:var(--c);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wsi-chip b{font:700 1.1em/1.2 'Fraunces',Georgia,serif;background:var(--c);color:#fff;border-radius:999px;padding:.06em .55em;white-space:nowrap}
+.wsi-chip small{font-size:1em}
+.wsi-chip em{font-style:normal;font-weight:700;background:#fff;color:var(--wi-flip);border-radius:999px;padding:0 .5em;margin-left:.1em}
+.wsi-sub{--c:#C2185B;--cw:#FCE4EE}.wsi-add{--c:#2E7A4C;--cw:#DFF3E6}.wsi-mul{--c:#7B3FBF;--cw:#EFE6FB}.wsi-div{--c:#1F6FB2;--cw:#E3EEF8}
+.wsi-flip{--c:var(--wi-flip);--cw:var(--wi-flipw)}.wsi-turn{--c:#B4570C;--cw:#FBEBDC}
+.wsi-flip .wsi-eq .wsi-op{background:var(--wi-flipw);border-radius:.3em;padding:0 .15em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wsi-why{flex-basis:100%;font:600 .82em/1.35 'Atkinson Hyperlegible',sans-serif;color:var(--wi-flip);padding-left:.2em}
+.wsi-fin{font-size:1.05em}
+.wsi-ans{color:var(--wi-ok)}
+.wsi-fin small{font-family:'Atkinson Hyperlegible',sans-serif;color:#5C6366;font-size:.8em}
+.wsi-ck{display:flex;flex-wrap:wrap;gap:.2em .9em;padding:.25em .6em;border-radius:.6em;background:#fff;border:1px dashed #9CC9AE;font-size:.9em;color:#2B3437;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wsi-ck>b{font-family:'Atkinson Hyperlegible',sans-serif;color:var(--wi-ok)}
+.wsi-ck .ws-m{white-space:normal}
+.wsi-no{color:#7A8487}
+.wsi-tick{color:var(--wi-ok);font-weight:700}
+.wsi-cross{color:var(--wi-flip);font-weight:700}
+/* the number line */
+.wsi-nl{display:block;width:100%;max-width:21em;height:auto;margin:.15em 0 .1em;overflow:visible;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wsi-nl-ax{stroke:#8A9599;stroke-width:1.6;fill:#8A9599}
+.wsi-nl-tk{stroke:#8A9599;stroke-width:1.4}
+.wsi-nl-n{font:600 11px 'Atkinson Hyperlegible',sans-serif;fill:#4A5558;text-anchor:middle}
+.wsi-nl-on{stroke:var(--wi-on);stroke-width:6;stroke-linecap:round}
+.wsi-nl-ar{fill:var(--wi-on)}
+.wsi-nl-o{fill:#fff;stroke:var(--wi-on);stroke-width:3}
+.wsi-nl-c{fill:var(--wi-on);stroke:var(--wi-on);stroke-width:3}
+.wsi-nl-dot{fill:var(--wi-dot);stroke:#fff;stroke-width:1.5}
+.wsi-nl-f{font:700 11px 'Fraunces',Georgia,serif;fill:var(--wi-on);text-anchor:middle}
+
+/* ── Pinterest pins (tools/gen_pins.py renders the worked steps in an ol.steps inside .pin) ── */
+.pin .wsi-nl{width:560px;max-width:none}
+
+/* ── online ── */
+.ws-oq .wsi-q{white-space:normal;line-height:1.5}
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+
+/* ── hero visual: why × or ÷ by a negative turns the sign round ── */
+.wiv{--ink:#1F2A2E;--card:rgba(255,255,255,.86);--a:#1F6FB2;--b:#2E7A4C;--op:#C2255C;--on:#0B7285;--flip:#E03131;--ax:#8A9599;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(194,37,92,.16);box-shadow:0 10px 30px rgba(140,30,70,.1)}
+html.dark .wiv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--a:#8CBDEB;--b:#8FD1A8;--op:#F783AC;--on:#66D9E8;--flip:#FF8787;--ax:#7C8A99;border-color:#334155;box-shadow:none}
+.wiv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wiv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--op);background:color-mix(in srgb,var(--op) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wiv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wiv-svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}
+.wiv-ax{stroke:var(--ax);stroke-width:2;fill:var(--ax)}
+.wiv-tk{stroke:var(--ax);stroke-width:1.6}
+.wiv-n{font:600 12px 'Atkinson Hyperlegible',sans-serif;fill:var(--ink);text-anchor:middle;opacity:.75}
+.wiv-zero{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 4;opacity:.5}
+.wiv-pt circle{stroke:#fff;stroke-width:2.5}
+.wiv-pA circle{fill:var(--a)}.wiv-pB circle{fill:var(--b)}
+.wiv-pt text{font:700 15px 'Fraunces',Georgia,serif;text-anchor:middle}
+.wiv-pA text{fill:var(--a)}.wiv-pB text{fill:var(--b)}
+.wiv-pt{transition:transform .9s cubic-bezier(.5,0,.3,1)}
+.wiv[data-step="1"] .wiv-pA,.wiv[data-step="2"] .wiv-pA,.wiv[data-step="3"] .wiv-pA{transform:translateX(-104px)}
+.wiv[data-step="1"] .wiv-pB,.wiv[data-step="2"] .wiv-pB,.wiv[data-step="3"] .wiv-pB{transform:translateX(-260px)}
+.wiv-hop{fill:none;stroke-width:2;stroke-dasharray:5 4}
+.wiv-hA{stroke:var(--a)}.wiv-hB{stroke:var(--b)}
+.wiv-eq{font:700 30px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wiv-op{fill:var(--op)}
+.wiv-eq .wiv-cA{fill:var(--a)}.wiv-eq .wiv-cB{fill:var(--b)}
+.wiv-flipop{fill:var(--flip)}
+.wiv-x{font-style:italic}
+.wiv-tag{font:700 13px 'Atkinson Hyperlegible',sans-serif;fill:var(--flip);text-anchor:middle;letter-spacing:.04em}
+.wiv-sol{stroke:var(--on);stroke-width:7;stroke-linecap:round}
+.wiv-sola{fill:var(--on)}
+.wiv-open{fill:var(--card);stroke:var(--on);stroke-width:3.5}
+.wiv-sline{font:600 18px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wiv-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wiv-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--op)}
+.wiv-kf{background:var(--flip)}
+html.dark .wiv-k{color:#141c26}
+.wiv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wiv-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wiv-btn:hover{border-color:var(--op)}
+.wiv-btn:focus-visible{outline:3px solid var(--op);outline-offset:2px}
+.wiv-btn--go{margin-left:auto;background:var(--op);border-color:var(--op);color:#fff}
+html.dark .wiv-btn--go{color:#141c26}
+/* steps: without JS the finished frame; with JS only what is switched on for this step */
+.wiv:not(.wiv-js) [data-until]{opacity:0}
+.wiv:not(.wiv-js) [data-cap]:not([data-cap="3"]){display:none}
+.wiv-js [data-at],.wiv-js [data-until]{opacity:0;transition:opacity .45s ease}
+.wiv-js .on{opacity:1}
+.wiv-js [data-cap]{display:none}
+.wiv-js [data-cap].on{display:inline}
+.wiv-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wiv *{transition:none!important;animation:none!important}}
+
+/* ── print ── */
+@media print{
+  .wiv{display:none}
+  #ws-print-root .wsi-chip,#ws-print-root .wsi-chip b,#ws-print-root .wsi-nl{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #ws-print-root .ws-qs li:has(.wsi-q){padding-bottom:16pt}
+}

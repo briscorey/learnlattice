@@ -42,6 +42,9 @@ related:
   - title: "Substitution generator"
     url: "/worksheets/algebra/substitution/"
     note: "The skill behind every check"
+  - title: "Inequalities generator"
+    url: "/worksheets/algebra/inequalities/"
+    note: "The same balance moves, with < and ≤"
 # The matching paid pack (waitlist only for now; tools/check_built.py fails on "Buy" here).
 paid_pack_url: "/shop/#pack-g7-algebra-expanding-factorising"
 paid_pack_title: "Grade 7 Algebra: Expanding and Factorising unit pack"

@@ -157,3 +157,47 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Link:** https://learnlattice.org/worksheets/algebra/mixed-algebra-practice/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=mixed-2
 - **Alt text:** Worked example in steps: 9(x + 8) = 9x + 72, with the common mistake 9x + 8
 - **Boards:** Free maths worksheets with answer keys; Algebra revision and mixed practice; Middle school algebra; MYP Mathematics
+
+## The nth term
+
+### nth-term-1.png
+
+![The nth term worksheet generator: a bronze, silver and gold question with answers, for example solve nth term of 8, 13, 18, 23, …, so 5n + 3](../../static/img/pins/nth-term-1.png)
+
+- **Title** (66/100): Free The Nth Term Worksheet Generator with Answer Key (Grades 7–9)
+- **Description** (494/500): Free the nth term worksheets in one click, at three levels (Bronze: Increasing, whole numbers; Silver: Decreasing, a given term, is 100 in it?; Gold: Decimals, two terms, term-to-term rules). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve nth term of 8, 13, 18, 23, …, so 5n + 3. Grades 7–9. MYP Years 2–4, GCSE, Common Core 8.F.B.4, HSF-BF.A.2. Also: nth term, arithmetic sequences, linear.
+- **Link:** https://learnlattice.org/worksheets/algebra/nth-term/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=nth-term-1
+- **Alt text:** The nth term worksheet generator: a bronze, silver and gold question with answers, for example solve nth term of 8, 13, 18, 23, …, so 5n + 3
+- **Boards:** Free maths worksheets with answer keys; Sequences and the nth term; Middle school algebra; MYP Mathematics
+
+### nth-term-2.png
+
+![Worked example in steps: solve nth term of 1, 4, 7, 10, …, so 3n − 2, with the common mistake 3n − 1](../../static/img/pins/nth-term-2.png)
+
+- **Title** (76/100): Difference, Then Zero Term: Worked Example and a Common Mistake (Grades 7–9)
+- **Description** (464/500): Difference, then zero term: a worked example, step by step. Solve nth term of 1, 4, 7, 10, …, so 3n − 2. A common mistake is 3n − 1; the online mode's hint: The 3n part is right. Now find the zero term: go back one step from the first term. Test: n = 1 gives 2, not 1. From a free the nth term worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 7–9. Nth term, arithmetic sequences, linear sequences, explicit formula.
+- **Link:** https://learnlattice.org/worksheets/algebra/nth-term/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=nth-term-2
+- **Alt text:** Worked example in steps: solve nth term of 1, 4, 7, 10, …, so 3n − 2, with the common mistake 3n − 1
+- **Boards:** Free maths worksheets with answer keys; Sequences and the nth term; Middle school algebra; MYP Mathematics
+
+## Solving inequalities
+
+### inequalities-1.png
+
+![Solving inequalities worksheet generator: a bronze, silver and gold question with answers, for example solve y − 4 ≤ 3, so y ≤ 7](../../static/img/pins/inequalities-1.png)
+
+- **Title** (74/100): Free Solving Inequalities Worksheet Generator with Answer Key (Grades 7–9)
+- **Description** (498/500): Free solving inequalities worksheets in one click, at three levels (Bronze: One and two steps; Silver: Negatives, the sign flip, x on both sides; Gold: Double inequalities, integer solutions). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve y − 4 ≤ 3, so y ≤ 7. Grades 7–9. MYP Years 2–4, GCSE, Common Core 7.EE.B.4b, HSA-REI.B.3. Also: solving inequalities, linear inequalities, inequalities on.
+- **Link:** https://learnlattice.org/worksheets/algebra/inequalities/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=inequalities-1
+- **Alt text:** Solving inequalities worksheet generator: a bronze, silver and gold question with answers, for example solve y − 4 ≤ 3, so y ≤ 7
+- **Boards:** Free maths worksheets with answer keys; Solving inequalities; Middle school algebra; MYP Mathematics
+
+### inequalities-2.png
+
+![Worked example in steps: solve 5t &gt; 10, so t &gt; 2, with the common mistake t &gt; 5](../../static/img/pins/inequalities-2.png)
+
+- **Title** (72/100): Solve It, Then Draw It: Worked Example and a Common Mistake (Grades 7–9)
+- **Description** (467/500): Solve it, then draw it: a worked example, step by step. Solve 5t > 10, so t > 2. A common mistake is t > 5; the online mode's hint: Find the boundary first: solve it as if the sign were =. Your answer leaves out 3, but it works. With t = 3: 15 > 10 is true. From a free solving inequalities worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 7–9. Solving inequalities, linear inequalities, inequalities on a number line.
+- **Link:** https://learnlattice.org/worksheets/algebra/inequalities/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=inequalities-2
+- **Alt text:** Worked example in steps: solve 5t > 10, so t > 2, with the common mistake t > 5
+- **Boards:** Free maths worksheets with answer keys; Solving inequalities; Middle school algebra; MYP Mathematics

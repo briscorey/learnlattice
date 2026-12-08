@@ -47,6 +47,21 @@
    },
    "url": "/worksheets/algebra/factorising/"
   },
+  "inequalities": {
+   "pins": {
+    "inequalities-1.png": {
+     "bytes": 62054,
+     "model": "af3fe6e3e85b66c1",
+     "png": "292a6485d8b3ac9b"
+    },
+    "inequalities-2.png": {
+     "bytes": 59008,
+     "model": "4ec1f4f2c2e311a7",
+     "png": "4a362456716b8160"
+    }
+   },
+   "url": "/worksheets/algebra/inequalities/"
+  },
   "mixed": {
    "pins": {
     "mixed-1.png": {
@@ -61,6 +76,21 @@
     }
    },
    "url": "/worksheets/algebra/mixed-algebra-practice/"
+  },
+  "nth-term": {
+   "pins": {
+    "nth-term-1.png": {
+     "bytes": 59745,
+     "model": "bbcaaff34fc33409",
+     "png": "53633acda64e6013"
+    },
+    "nth-term-2.png": {
+     "bytes": 62076,
+     "model": "735d4a4b8840e3c3",
+     "png": "1a067ba7fa09ff4d"
+    }
+   },
+   "url": "/worksheets/algebra/nth-term/"
   },
   "simplifying-expressions": {
    "pins": {
