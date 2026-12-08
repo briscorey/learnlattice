@@ -39,6 +39,9 @@ related:
   - title: "Equations with brackets generator"
     url: "/worksheets/algebra/equations-with-brackets/"
     note: "Substitute to check the answer in the original bracket"
+  - title: "nth term generator"
+    url: "/worksheets/algebra/nth-term/"
+    note: "Substitute n to find any term of a sequence"
 ---
 
 ## Worked examples

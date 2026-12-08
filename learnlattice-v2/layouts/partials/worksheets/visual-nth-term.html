@@ -1,0 +1,61 @@
+{{- /* worksheets/visual-nth-term.html: the animated diagram at the top of the nth term page.
+   5, 8, 11, 14 as a growing staircase of squares: each term is a row of 2 (orange, the zero term) plus n rows of 3
+   (purple, the common difference; the row each step adds is lighter). Steps: term 1, then each step adds 3, then go
+   back to n = 0 (the zero term, 2), then the rule 3n + 2. About 4 s. Inline SVG + CSS (static/css/ws-nth-term.css) +
+   a few lines of JS, no libraries. Plays once when it scrolls into view, then Replay / Back / Next. Without JS, and
+   with prefers-reduced-motion, it shows the finished still frame. */ -}}
+<figure class="wnv ws-vis" id="wnv" data-step="4" aria-labelledby="wnv-t">
+  <figcaption class="wnv-head"><span class="wnv-kind">Difference and zero term</span><b id="wnv-t">Every step adds the same number</b></figcaption>
+  <svg class="wnv-svg" viewBox="0 0 400 236" role="img" aria-labelledby="wnv-alt">
+    <title id="wnv-alt">The sequence 5, 8, 11, 14 drawn as columns of squares. Each column has a bottom row of 2 orange squares and then one row of 3 purple squares for each step: 1 row for term 1, 2 rows for term 2, and so on. Going back one step gives a column of just the 2 orange squares, the zero term. So the nth term is 3n + 2.</title>
+    <text class="wnv-rule" x="12" y="34" data-at="4">nth&#160;term&#160;=&#160;<tspan class="wnv-rd">3<tspan class="wnv-it">n</tspan></tspan>&#160;+&#160;<tspan class="wnv-rz">2</tspan></text>
+    <g aria-hidden="true">
+    <g data-at="3"><g class="wnv-col"><rect class="wnv-g" x="25" y="180" width="20" height="20" rx="3"/><rect class="wnv-g" x="47" y="180" width="20" height="20" rx="3"/></g><text class="wnv-v wnv-v0" x="47" y="170">2</text><text class="wnv-n" x="47" y="219"><tspan class="wnv-it">n</tspan>&#160;=&#160;0</text></g>
+    <g data-at="0"><g class="wnv-col"><rect class="wnv-o" x="103" y="180" width="20" height="20" rx="3"/><rect class="wnv-o" x="125" y="180" width="20" height="20" rx="3"/><rect class="wnv-new" x="92" y="158" width="20" height="20" rx="3"/><rect class="wnv-new" x="114" y="158" width="20" height="20" rx="3"/><rect class="wnv-new" x="136" y="158" width="20" height="20" rx="3"/></g><text class="wnv-v" x="125" y="148">5</text><text class="wnv-n" x="125" y="219"><tspan class="wnv-it">n</tspan>&#160;=&#160;1</text></g>
+    <g data-at="1"><g class="wnv-col"><rect class="wnv-o" x="181" y="180" width="20" height="20" rx="3"/><rect class="wnv-o" x="203" y="180" width="20" height="20" rx="3"/><rect class="wnv-p" x="170" y="158" width="20" height="20" rx="3"/><rect class="wnv-p" x="192" y="158" width="20" height="20" rx="3"/><rect class="wnv-p" x="214" y="158" width="20" height="20" rx="3"/><rect class="wnv-new" x="170" y="136" width="20" height="20" rx="3"/><rect class="wnv-new" x="192" y="136" width="20" height="20" rx="3"/><rect class="wnv-new" x="214" y="136" width="20" height="20" rx="3"/></g><text class="wnv-v" x="203" y="126">8</text><text class="wnv-n" x="203" y="219"><tspan class="wnv-it">n</tspan>&#160;=&#160;2</text></g>
+    <g data-at="2"><g class="wnv-col"><rect class="wnv-o" x="259" y="180" width="20" height="20" rx="3"/><rect class="wnv-o" x="281" y="180" width="20" height="20" rx="3"/><rect class="wnv-p" x="248" y="158" width="20" height="20" rx="3"/><rect class="wnv-p" x="270" y="158" width="20" height="20" rx="3"/><rect class="wnv-p" x="292" y="158" width="20" height="20" rx="3"/><rect class="wnv-p" x="248" y="136" width="20" height="20" rx="3"/><rect class="wnv-p" x="270" y="136" width="20" height="20" rx="3"/><rect class="wnv-p" x="292" y="136" width="20" height="20" rx="3"/><rect class="wnv-new" x="248" y="114" width="20" height="20" rx="3"/><rect class="wnv-new" x="270" y="114" width="20" height="20" rx="3"/><rect class="wnv-new" x="292" y="114" width="20" height="20" rx="3"/></g><text class="wnv-v" x="281" y="104">11</text><text class="wnv-n" x="281" y="219"><tspan class="wnv-it">n</tspan>&#160;=&#160;3</text></g>
+    <g data-at="2"><g class="wnv-col"><rect class="wnv-o" x="337" y="180" width="20" height="20" rx="3"/><rect class="wnv-o" x="359" y="180" width="20" height="20" rx="3"/><rect class="wnv-p" x="326" y="158" width="20" height="20" rx="3"/><rect class="wnv-p" x="348" y="158" width="20" height="20" rx="3"/><rect class="wnv-p" x="370" y="158" width="20" height="20" rx="3"/><rect class="wnv-p" x="326" y="136" width="20" height="20" rx="3"/><rect class="wnv-p" x="348" y="136" width="20" height="20" rx="3"/><rect class="wnv-p" x="370" y="136" width="20" height="20" rx="3"/><rect class="wnv-p" x="326" y="114" width="20" height="20" rx="3"/><rect class="wnv-p" x="348" y="114" width="20" height="20" rx="3"/><rect class="wnv-p" x="370" y="114" width="20" height="20" rx="3"/><rect class="wnv-new" x="326" y="92" width="20" height="20" rx="3"/><rect class="wnv-new" x="348" y="92" width="20" height="20" rx="3"/><rect class="wnv-new" x="370" y="92" width="20" height="20" rx="3"/></g><text class="wnv-v" x="359" y="82">14</text><text class="wnv-n" x="359" y="219"><tspan class="wnv-it">n</tspan>&#160;=&#160;4</text></g>
+    <g class="wnv-hop" data-at="3"><path class="wnv-arc wnv-arc0" d="M59 148Q86 104 113 126"/><text class="wnv-j wnv-j0" x="86" y="110">+3</text></g>
+    <g class="wnv-hop" data-at="1"><path class="wnv-arc" d="M137 126Q164 82 191 104"/><text class="wnv-j" x="164" y="88">+3</text></g>
+    <g class="wnv-hop" data-at="2"><path class="wnv-arc" d="M215 104Q242 60 269 82"/><text class="wnv-j" x="242" y="66">+3</text></g>
+    <g class="wnv-hop" data-at="2"><path class="wnv-arc" d="M293 82Q320 38 347 60"/><text class="wnv-j" x="320" y="44">+3</text></g>
+    </g>
+  </svg>
+  <p class="wnv-cap" aria-live="polite">
+    <span data-cap="0">Term 1 is 5 squares: a row of <b class="wnv-cz">2</b> and a row of <b class="wnv-cd">3</b>.</span>
+    <span data-cap="1"><b class="wnv-k wnv-kd">+3</b> Term 2 adds a new row of 3 (the light squares). The <b class="wnv-cd">common difference</b> is 3.</span>
+    <span data-cap="2"><b class="wnv-k wnv-kd">+3</b> Every step adds 3 more. Term <i>n</i> has <i>n</i> rows of 3, plus the same 2 at the bottom.</span>
+    <span data-cap="3"><b class="wnv-k wnv-kz">n = 0</b> Go back one step: 5 − 3 = 2. That is the <b class="wnv-cz">zero term</b>.</span>
+    <span data-cap="4"><b class="wnv-k wnv-kr">rule</b> So the nth term is <b><span class="wnv-cd">3<i>n</i></span> + <span class="wnv-cz">2</span></b>: the difference in front of <i>n</i>, the zero term on the end.</span>
+  </p>
+  <div class="wnv-btns" hidden>
+    <button type="button" class="wnv-btn" data-wnv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wnv-btn" data-wnv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wnv-btn wnv-btn--go" data-wnv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wnv');if(!f||f.wsv)return;f.wsv=1;
+  var n=5,step=4,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wnv-nt');show(0);void f.offsetWidth;f.classList.remove('wnv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1100:900);})();}
+  f.classList.add('wnv-js');f.querySelector('.wnv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wnv-play]').addEventListener('click',play);
+  f.querySelector('[data-wnv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wnv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

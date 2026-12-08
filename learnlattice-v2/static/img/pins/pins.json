@@ -47,6 +47,36 @@
    },
    "url": "/worksheets/algebra/factorising/"
   },
+  "inequalities": {
+   "pins": {
+    "inequalities-1.png": {
+     "bytes": 61921,
+     "model": "d19e63b07af0b30f",
+     "png": "cc68475f359c16c8"
+    },
+    "inequalities-2.png": {
+     "bytes": 59081,
+     "model": "6c54a6a26338cdf2",
+     "png": "209223714f63614d"
+    }
+   },
+   "url": "/worksheets/algebra/inequalities/"
+  },
+  "nth-term": {
+   "pins": {
+    "nth-term-1.png": {
+     "bytes": 60290,
+     "model": "022654f8b061e018",
+     "png": "9d77e27177a9abff"
+    },
+    "nth-term-2.png": {
+     "bytes": 62047,
+     "model": "21ac89edef131752",
+     "png": "11a869ff67796541"
+    }
+   },
+   "url": "/worksheets/algebra/nth-term/"
+  },
   "simplifying-expressions": {
    "pins": {
     "simplifying-expressions-1.png": {

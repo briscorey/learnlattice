@@ -1,0 +1,119 @@
+/* nth term generator (/worksheets/algebra/nth-term/ and its online page). Loaded only there, after
+   worksheet-generator.css. Sequence questions, worked solutions as a strip of terms with the common difference
+   (purple) and the zero term (orange) coloured (static/js/worksheets/nth-term.js), and the growing-staircase hero
+   (layouts/partials/worksheets/visual-nth-term.html). */
+:root{--wn-d:#7B3FBF;--wn-dw:#EFE6FB;--wn-z:#D9480F;--wn-zw:#FFE8D9;--wn-t:#1F6FB2;--wn-tw:#E3EEF8;--wn-ok:#2E7A4C;--wn-okw:#DFF3E6}
+html.dark .ws-preview--online{--wn-d:#C4A3F0;--wn-dw:rgba(196,163,240,.14);--wn-z:#FFA472;--wn-zw:rgba(255,164,114,.14);--wn-t:#8CBDEB;--wn-tw:rgba(140,189,235,.14);--wn-ok:#8FD1A8;--wn-okw:rgba(143,209,168,.14)}
+
+/* ── maths bits ── */
+.wsn-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;font-size:.84em;line-height:1.08;margin:0 .12em;font-style:normal}
+.wsn-fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em .05em}
+.wsn-fr>span:last-child{padding-top:.06em}
+.wsn-hd{color:var(--wn-d);font-weight:700}
+.wsn-hz{color:var(--wn-z);font-weight:700}
+.wsn-ask{font-family:'Atkinson Hyperlegible',sans-serif;font-size:.86em;color:#4A5558;white-space:normal}
+.wsn-ask b{font-family:'Fraunces',Georgia,serif;font-size:1.12em;color:var(--paper-ink,#1F2A2E)}
+html.dark .ws-oq .wsn-ask{color:#A9B4BC}
+html.dark .ws-oq .wsn-ask b,html.dark .ws-preview--online .wsn-c b{color:inherit}
+.wsn-sq{display:inline-block;padding:.02em .5em;border-radius:.45em;background:var(--wn-tw);color:var(--wn-t);font-weight:700;letter-spacing:.01em;white-space:nowrap;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wsn-q{white-space:normal}
+.wsn-al{display:none}
+.ws-key .wsn-a,.wsn-a{color:var(--wn-ok)}
+.ws-key .wsn-a .wsn-hd{color:var(--wn-d)}.ws-key .wsn-a .wsn-hz{color:var(--wn-z)}
+
+/* ── worksheet: question, room for working, then the answer line ── */
+.ws-qs li:has(.wsn-q){position:relative;padding-bottom:2.2em}
+.ws-qs li:has(.wsn-q) .ws-line{border-bottom:0;min-height:2.6em}
+.ws-qs .wsn-al{display:flex;align-items:baseline;gap:.35em;position:absolute;right:0;bottom:.45em;font:600 .8em 'Atkinson Hyperlegible',sans-serif;color:#5C6366}
+.ws-qs .wsn-al::after{content:"";width:6.5em;border-bottom:1.5px solid #9AA5A8}
+
+/* ── worked solutions ── */
+.ws-sols ul:has(.wsn-row){padding-left:1.2em;gap:.3em}
+.wsn-row{display:grid;grid-template-columns:6.9em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wsn-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .6em;border-radius:999px;font:700 .74em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;text-transform:uppercase;
+  background:var(--cw,#EEF2F2);color:var(--c,#4A5558);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wsn-line{white-space:normal;font-size:1.04em}
+.wsn-line small{font-family:'Atkinson Hyperlegible',sans-serif;color:#5C6366;font-size:.8em}
+.wsn-row.wsn-d{--c:var(--wn-d);--cw:var(--wn-dw)}
+.wsn-row.wsn-z{--c:var(--wn-z);--cw:var(--wn-zw)}
+.wsn-row.wsn-r{--c:#fff;--cw:var(--wn-d)}
+.wsn-row.wsn-s{--c:var(--wn-t);--cw:var(--wn-tw)}
+.wsn-row.wsn-a{--c:#fff;--cw:var(--wn-ok)}
+.wsn-row.wsn-ck{--c:var(--wn-ok);--cw:var(--wn-okw)}
+.wsn-rule{font-size:1.18em;font-weight:700}
+.wsn-ans{color:var(--wn-ok)}
+.wsn-tick{color:var(--wn-ok);font-weight:700}
+.wsn-sp{display:inline-block;width:.8em}
+/* the strip: n = 0 (the zero term, dashed orange), then the terms, with a purple jump between each */
+.wsn-strip{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.15em 0;margin:.2em 0 .35em;font-family:'Fraunces',Georgia,serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wsn-c{display:inline-flex;flex-direction:column;align-items:center;min-width:2.5em;padding:.22em .35em .12em;border-radius:.55em;background:var(--wn-tw);border:1.5px solid color-mix(in srgb,var(--wn-t) 35%,transparent)}
+.wsn-c b{font-size:1.08em;font-weight:700;color:var(--paper-ink,#1F2A2E);line-height:1.15}
+.wsn-c small{font:600 .66em 'Atkinson Hyperlegible',sans-serif;color:#5C6366;white-space:nowrap}
+.wsn-c0{background:var(--wn-zw);border:1.5px dashed var(--wn-z)}
+.wsn-c0 b{color:var(--wn-z)}
+.wsn-cq{background:#F4F6F6;border-style:dashed}
+.wsn-cq b{color:#9AA5A8}
+.wsn-j{position:relative;align-self:flex-start;padding:.15em .25em 0;margin:0 .05em;font:700 .76em 'Atkinson Hyperlegible',sans-serif;color:var(--wn-d);white-space:nowrap}
+.wsn-j::before{content:"";position:absolute;left:-.4em;right:-.4em;top:-.35em;height:.5em;border:2px solid currentColor;border-bottom:0;border-radius:1em 1em 0 0;opacity:.6}
+.wsn-j0{color:var(--wn-z)}
+.wsn-j0::before{border-style:dashed}
+.wsn-tst{display:block;margin-top:.3em}
+
+/* ── online ── */
+.ws-oq .wsn-q{white-space:normal;line-height:1.5}
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+.ws-fb .wsn-c,.ws-fb .wsn-sq{font-size:.95em}
+
+/* ── hero visual: a growing staircase, 2 + 3n squares ── */
+.wnv{--ink:#1F2A2E;--card:rgba(255,255,255,.86);--d:#7B3FBF;--dn:#A06BE0;--z:#E8590C;--zw:#FFE8D9;--t:#1F6FB2;--ok:#2E7A4C;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(123,63,191,.16);box-shadow:0 10px 30px rgba(80,40,140,.1)}
+html.dark .wnv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--d:#B48AE8;--dn:#D3B8F5;--z:#FFA472;--zw:rgba(255,164,114,.12);--t:#8CBDEB;--ok:#8FD1A8;border-color:#334155;box-shadow:none}
+.wnv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wnv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--d);background:color-mix(in srgb,var(--d) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wnv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wnv-svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}
+.wnv-p{fill:var(--d)}
+.wnv-new{fill:var(--dn);stroke:var(--d);stroke-width:2}
+.wnv-o{fill:var(--z)}
+.wnv-g{fill:var(--zw);stroke:var(--z);stroke-width:2;stroke-dasharray:4 3}
+.wnv-v{font:700 20px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wnv-v0{fill:var(--z)}
+.wnv-n{font:600 13px 'Atkinson Hyperlegible',sans-serif;fill:#5C6366;text-anchor:middle}
+html.dark .wnv-n{fill:#A9B4BC}
+.wnv-arc{fill:none;stroke:var(--d);stroke-width:2.5;stroke-linecap:round}
+.wnv-arc0{stroke:var(--z);stroke-dasharray:5 4}
+.wnv-j{font:700 14px 'Atkinson Hyperlegible',sans-serif;fill:var(--d);text-anchor:middle}
+.wnv-j0{fill:var(--z)}
+.wnv-rule{font:700 26px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:start}
+.wnv-rule .wnv-rd{fill:var(--d)}.wnv-rule .wnv-rz{fill:var(--z)}
+.wnv-it{font-style:italic}
+.wnv-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wnv-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif}
+.wnv-kd{background:var(--d)}.wnv-kz{background:var(--z)}.wnv-kr{background:var(--ok)}
+html.dark .wnv-k{color:#141c26}
+.wnv-cd{color:var(--d)}.wnv-cz{color:var(--z)}
+.wnv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wnv-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wnv-btn:hover{border-color:var(--d)}
+.wnv-btn:focus-visible{outline:3px solid var(--d);outline-offset:2px}
+.wnv-btn--go{margin-left:auto;background:var(--d);border-color:var(--d);color:#fff}
+html.dark .wnv-btn--go{color:#141c26}
+/* steps: without JS the finished frame; with JS only what is switched on for this step */
+.wnv:not(.wnv-js) [data-cap]:not([data-cap="4"]){display:none}
+.wnv-js [data-at]{opacity:0;transition:opacity .4s ease,transform .6s cubic-bezier(.3,1.5,.5,1)}
+.wnv-js .on{opacity:1}
+.wnv-col,.wnv-hop{transform-box:fill-box;transform-origin:50% 100%}
+.wnv-js [data-at]:not(.on) .wnv-col{transform:scaleY(.2)}
+.wnv-js .wnv-hop:not(.on){transform:translateY(-10px)}
+.wnv-js [data-cap]{display:none}
+.wnv-js [data-cap].on{display:inline}
+.wnv-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wnv *{transition:none!important;animation:none!important}}
+
+/* ── print ── */
+@media print{
+  .wnv{display:none}
+  #ws-print-root .wsn-c,#ws-print-root .wsn-chip,#ws-print-root .wsn-sq{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #ws-print-root .ws-qs li:has(.wsn-q){padding-bottom:16pt}
+}

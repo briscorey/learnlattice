@@ -69,6 +69,10 @@ COPY = {
                                 "board": "Simplifying expressions (combining like terms)"},
     "substitution": {"how": "How to substitute", "keywords": "evaluating expressions, substitution into formulae",
                      "board": "Substitution and evaluating expressions"},
+    "nth-term": {"how": "Difference, then zero term", "keywords": "nth term, arithmetic sequences, linear sequences, explicit formula",
+                 "board": "Sequences and the nth term"},
+    "inequalities": {"how": "Solve it, then draw it", "keywords": "solving inequalities, linear inequalities, inequalities on a number line",
+                     "board": "Solving inequalities"},
 }
 
 # ── the engine, run in Node ──────────────────────────────────────────────────────────────────────────────────
@@ -541,7 +545,7 @@ def pin2_html(root, m):
     if m["mistake"]:
         oops = """<div class="card oops last"><div class="t"><i>&#10007;</i>Common mistake</div>
 <div class="w ws-m"><s>%s</s></div><div class="fb">%s</div><div class="src">The hint the online mode gives</div></div>""" % (
-            re.sub(r"([a-z])", r"<i>\1</i>", esc(m["mistake"]["wrong"])), m["mistake"]["feedback"])
+            re.sub(r"&[a-z]+;|([a-z])", lambda x: "<i>%s</i>" % x.group(1) if x.group(1) else x.group(0), esc(m["mistake"]["wrong"])), m["mistake"]["feedback"])
     ans = "" if m["equation"] else '<div class="ans"><em class="lab">Answer</em><span class="ws-m">%s</span></div>' % m["a"]
     if m["equation"]:
         ans = '<div class="ans"><em class="lab">Answer</em><span class="ws-m">%s</span></div>' % m["a"]

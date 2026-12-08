@@ -196,6 +196,12 @@ Check each example against the live page first (the engine may still change), th
   brackets on both sides at gold, answer key and worked solutions."
 - **Substitution** (`/worksheets/algebra/substitution/`): "(p + q)² when p = −5 and q = 2: brackets first,
   (−3)² = 9. Free substitution generator with negatives in brackets and formulae at gold."
+- **nth term** (`/worksheets/algebra/nth-term/`): "5, 8, 11, 14: the difference is 3, so 3n; go back one step
+  for the zero term, 5 − 3 = 2; nth term 3n + 2. The classic slip is n + 3. Free generator with the difference and
+  the zero term coloured in every worked solution, decreasing sequences at silver, two terms and decimals at gold."
+- **Inequalities** (`/worksheets/algebra/inequalities/`): "−2x < 8: divide by −2 and flip, x > −4. Test it: x = −5
+  gives 10, which is not less than 8. Free inequalities generator with balance steps, a number line on every answer
+  (open and filled circles) and double inequalities with integer lists at gold."
 
 ---
 
