@@ -224,6 +224,18 @@ needs `url`), write `static/js/worksheets/<id>.js` (register levels with `templa
 and extend the test with the skill's level rules and common mistakes. When a teacher reports a wrong answer or a
 hint that misleads, add that exact case to the test first.
 
+**Mixed practice** (`static/js/worksheets/mixed.js`, page `mixed-algebra-practice`) has no maths of its own: its
+`sheet()` (the engine's `skill.sheet` hook) deals questions from the six skills in rounds, so neighbours never share
+a skill, and calls each skill's own templates and `make()` at the same level. Questions carry `q.tag` (the coloured
+skill tag) and `q.equation`; the sheet carries `intro` (the "In this mix" line). The skill choice is `?mix=135` in
+links and `-135` at the end of the sheet code (`parseCode` → `mix`). The page loads only engine + mixed.js up front;
+mixed.js then loads the six skill scripts and stylesheets from `data-mix-files` (versioned URLs from
+`layouts/partials/worksheets/mix-files.html`), which keeps the page inside the worksheet JS and CSS budgets of
+`check_perf.py`. Adding a seventh skill to the mix: append it to `PARTS` in mixed.js and to `mix:` in both
+mixed pages' front matter (same order: the position is the code digit and the tag colour, `.wsm-t7` in
+`static/css/ws-mixed.css`). `tests/worksheets-mixed.test.js` checks the dealing, codes, the wiring and that each
+question's own checker accepts its own answer.
+
 `check_built.py` rule 16: skill pages carry the generator markup and load their scripts, canonical URLs have no
 query string, online pages are noindex, out of the sitemap and free of ad slots and the newsletter, the hub links
 every live skill, and **no ad code or ad slot appears anywhere unless `params.ads_enabled = true`** (then only on

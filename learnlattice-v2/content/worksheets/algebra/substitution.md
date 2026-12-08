@@ -21,6 +21,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze positive whole numbers, silver negatives, powers and the order of operations, gold formulas with decimals and fractions and exact answers"
 related:
+  - title: "Mixed algebra practice generator"
+    url: "/worksheets/algebra/mixed-algebra-practice/"
+    note: "Revision: this skill shuffled with five others"
   - title: "Substituting into a formula"
     url: "/worked-examples/substitution.html"
     note: "Worked example, one step at a time"

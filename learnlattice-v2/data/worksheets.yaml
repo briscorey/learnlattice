@@ -64,6 +64,17 @@ skills:
     blurb: "From 3x + 4 when x = 5 to v = u + at: negatives in brackets, BIDMAS step by step, exact answers."
     sample: "x² − 3x when x = −2 is 10"
     levels: ["Positive whole numbers", "Negatives, powers, BIDMAS", "Formulas, decimals, fractions"]
+  # Mixed revision: no maths of its own; it deals questions from the six skills above (static/js/worksheets/mixed.js).
+  - id: mixed
+    title: Mixed algebra practice
+    status: live
+    url: /worksheets/algebra/mixed-algebra-practice/
+    branch: Mixed revision
+    grades: "Grades 6–9"
+    tags: ["MYP Years 1–4", "GCSE", "Interleaved practice"]
+    blurb: "All six algebra skills on one shuffled sheet, each question colour-tagged: expand, factorise, solve, simplify, substitute."
+    sample: "3(x + 4) · 6x + 15 · 2x + 5 = 11"
+    levels: ["Each skill at bronze", "Each skill at silver", "Each skill at gold"]
   - id: expanding-double-brackets
     title: Expanding double brackets
     status: soon

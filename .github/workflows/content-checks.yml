@@ -85,6 +85,9 @@ jobs:
       - name: Substitution generator tests
         if: always()
         run: node tests/worksheets-substitution.test.js
+      - name: Mixed algebra practice generator tests
+        if: always()
+        run: node tests/worksheets-mixed.test.js
 
       - name: Set up Hugo 0.142.0 extended (same as the site)
         uses: peaceiris/actions-hugo@v3

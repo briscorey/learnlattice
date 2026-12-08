@@ -21,6 +21,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze take out a number, silver negatives and letters in the HCF, gold powers and three terms"
 related:
+  - title: "Mixed algebra practice generator"
+    url: "/worksheets/algebra/mixed-algebra-practice/"
+    note: "Revision: this skill shuffled with five others"
   - title: "Expanding brackets generator"
     url: "/worksheets/algebra/expanding-brackets/"
     note: "The reverse skill: expand first, then factorise"

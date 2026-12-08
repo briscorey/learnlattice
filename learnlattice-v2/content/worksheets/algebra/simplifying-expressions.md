@@ -21,6 +21,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze one letter and numbers, silver two or three letters with negatives and subtraction, gold powers, ab and ba, and a × or ÷ to work out first"
 related:
+  - title: "Mixed algebra practice generator"
+    url: "/worksheets/algebra/mixed-algebra-practice/"
+    note: "Revision: this skill shuffled with five others"
   - title: "Expanding brackets generator"
     url: "/worksheets/algebra/expanding-brackets/"
     note: "Next step: expand, then collect like terms"

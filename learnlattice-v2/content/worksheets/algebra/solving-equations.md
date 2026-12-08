@@ -21,6 +21,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze one step with whole-number answers, silver two steps with negative answers too, gold the letter on both sides, fraction answers and decimals"
 related:
+  - title: "Mixed algebra practice generator"
+    url: "/worksheets/algebra/mixed-algebra-practice/"
+    note: "Revision: this skill shuffled with five others"
   - title: "The Weighing Puzzle"
     url: "/resources/the-weighing-puzzle/"
     note: "Balance reasoning before any algebra"

@@ -1,0 +1,97 @@
+/* Mixed algebra practice generator only (loaded by layouts/partials/worksheets/skill-css.html). One colour per skill,
+   the same order as static/js/worksheets/mixed.js and the Pinterest pins: 1 Expand blue, 2 Factorise pink, 3 Solve green,
+   4 Expand and solve orange, 5 Simplify purple, 6 Substitute teal. The tag always carries its word too, so the colour
+   is never the only clue. The six skills' own stylesheets are loaded by mixed.js for their worked solutions. The
+   animated hero is layouts/partials/worksheets/visual-mixed.html. */
+.wsm-t1{--t:#1F6FB2;--tw:#E3EEF8}.wsm-t2{--t:#C2255C;--tw:#FCE4EF}.wsm-t3{--t:#2E7A4C;--tw:#DFF3E6}
+.wsm-t4{--t:#B4570C;--tw:#FBEBDC}.wsm-t5{--t:#6D3FC0;--tw:#EEE7FB}.wsm-t6{--t:#0E7490;--tw:#DDF3F7}
+
+/* ── the tag ── */
+.wsm-tag{display:inline-block;vertical-align:.18em;margin-right:.2em;padding:.22em .62em .2em;border-radius:999px;background:var(--t);color:#fff;
+  font:700 .6rem/1.15 'Atkinson Hyperlegible',sans-serif;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;font-style:normal;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wsm-tag b{font-weight:700;opacity:.85;margin-left:.25em}
+
+/* each question's number badge and left edge take its skill's colour */
+:is(.ws-qs,.ws-key,.ws-sols,.ws-oq) li:has(.wsm-t1){--t:#1F6FB2;--tw:#E3EEF8}
+:is(.ws-qs,.ws-key,.ws-sols,.ws-oq) li:has(.wsm-t2){--t:#C2255C;--tw:#FCE4EF}
+:is(.ws-qs,.ws-key,.ws-sols,.ws-oq) li:has(.wsm-t3){--t:#2E7A4C;--tw:#DFF3E6}
+:is(.ws-qs,.ws-key,.ws-sols,.ws-oq) li:has(.wsm-t4){--t:#B4570C;--tw:#FBEBDC}
+:is(.ws-qs,.ws-key,.ws-sols,.ws-oq) li:has(.wsm-t5){--t:#6D3FC0;--tw:#EEE7FB}
+:is(.ws-qs,.ws-key,.ws-sols,.ws-oq) li:has(.wsm-t6){--t:#0E7490;--tw:#DDF3F7}
+:is(.ws,#ws-print-root) :is(.ws-qs,.ws-key,.ws-sols,.ws-oq) li:has(.wsm-tag) .ws-qn{background:var(--t);color:#fff;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* worksheet: the tag sits at the start of the question line */
+.ws-qs .wsm-tag{font-size:.52em}
+/* answer key: the coloured number says which skill; the words would crowd three columns */
+.ws-key .wsm-tag{display:none}
+/* worked solutions: the tag heads each card, the card's edge in the skill's colour */
+:is(.ws,#ws-print-root) .ws-sols>li:has(.wsm-tag){position:relative;padding-top:2.05em;border-left-color:var(--t);background:linear-gradient(90deg,var(--tw),#F6F8F7 4.5em)}
+.ws-sols>li .ws-sol-q .wsm-tag{position:absolute;left:.95em;top:.6em;font-size:.6rem}
+/* online: tag above the question, the card edge in colour */
+.ws-oq .wsm-tag{display:table;margin:0 0 6px;font-size:.66rem}
+.ws-oq>li:has(.wsm-tag):not(.is-right):not(.is-wrong){border-left:6px solid var(--t)}
+
+/* the "In this mix" line under the instruction */
+.wsm-legend{display:flex;flex-wrap:wrap;align-items:center;gap:.35em .4em;margin:-.15em 0 .7em;font-size:.92em}
+.wsm-legend-h{font:700 .62rem/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5C6366;margin-right:.2em}
+.wsm-legend .wsm-tag{vertical-align:0;font-size:.6rem}
+
+/* ── the skill picker in the generator panel ── */
+.wsm-pick legend small{font-weight:400;letter-spacing:0;text-transform:none}
+.wsm-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ws-field label.wsm-chk{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:5px 8px;margin:0;padding:9px 10px 8px;
+  border-radius:14px;cursor:pointer;border:2px solid var(--mh-line,#D9E0E1);background:var(--mh-card,#fff);
+  font:400 12px/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:0;text-transform:none;color:var(--mh-muted,#5C6366);
+  transition:border-color .15s,background-color .15s,transform .15s}
+.wsm-chk:hover{transform:translateY(-1px)}
+.wsm-chk input{width:18px;height:18px;margin:0;accent-color:var(--t)}
+.wsm-chk .wsm-tag{justify-self:start;font-size:.66rem;vertical-align:0;margin:0;white-space:normal;max-width:100%}
+.wsm-chk small{grid-column:1/-1;font-size:12px;line-height:1.25}
+.wsm-chk:has(input:checked){border-color:var(--t);background:color-mix(in srgb,var(--tw) 70%,var(--mh-card,#fff))}
+.wsm-chk:has(input:not(:checked)) .wsm-tag{background:#9AA5A8}
+.wsm-chk:has(input:focus-visible){outline:3px solid var(--t);outline-offset:2px}
+html.dark .wsm-chk:has(input:checked){background:color-mix(in srgb,var(--t) 22%,transparent)}
+html.dark .wsm-chk:has(input:not(:checked)) .wsm-tag{background:#4B5563}
+
+/* ── animated hero: blocked to mixed, then the trial's result ── */
+.wsv-mix{margin:0;padding:14px 16px 12px;border-radius:22px;background:color-mix(in srgb,var(--mh-card) 82%,transparent);
+  border:1px solid var(--mh-line);box-shadow:0 12px 30px rgba(31,42,46,.08)}
+html.dark .wsv-mix{box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.wsv-mix svg{display:block;width:100%;height:auto;overflow:visible}
+.wsv-mix .v-lab text{font:700 15px 'Atkinson Hyperlegible',sans-serif;fill:var(--mh-ink)}
+.wsv-mix .v-lab .v-sub{font-weight:400;font-size:12.5px;fill:var(--mh-muted,#5C6366)}
+.wsv-mix .v-tile rect{fill:var(--t)}
+.wsv-mix .v-tile text{font:700 19px 'Fraunces',Georgia,serif;fill:#fff;text-anchor:middle}
+.wsv-mix .v-arrow{fill:none;stroke:var(--mh-muted,#5C6366);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.wsv-mix .v-rh{font:700 12px 'Atkinson Hyperlegible',sans-serif;letter-spacing:.06em;text-transform:uppercase;fill:var(--mh-muted,#5C6366)}
+.wsv-mix .v-bl{font:700 15px 'Atkinson Hyperlegible',sans-serif;fill:var(--mh-ink)}
+.wsv-mix .v-track{fill:var(--mh-soft,#EEF2F1)}
+.wsv-mix .v-bar-m{fill:#7B3FBF}
+.wsv-mix .v-bar-b{fill:#8A969A}
+.wsv-mix .v-val{font:800 17px 'Fraunces',Georgia,serif;fill:var(--mh-ink)}
+html.dark .wsv-mix .v-bar-m{fill:#A97BE6}
+html.dark .wsv-mix .v-track{fill:rgba(255,255,255,.08)}
+.wsv-mix figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px;font-size:14px;line-height:1.4;color:var(--mh-ink)}
+.wsv-keys{display:flex;gap:6px;flex-wrap:wrap}
+.wsv-keys .wsm-tag{vertical-align:0;font-size:11px}
+.wsv-steps{flex:1 1 220px}
+.wsv-steps a{color:inherit;text-decoration-color:#7B3FBF;text-underline-offset:3px}
+.wsv-mix .wsv-replay{margin-left:auto}
+/* animation: only once armed (JS, no reduced motion); otherwise the last frame shows */
+.wsv-mix .v-bar{transform-box:fill-box;transform-origin:0 50%}
+.wsv-mix.is-armed:not(.is-play) .v-mixed .v-tile,.wsv-mix.is-armed:not(.is-play) .v-val{opacity:0}
+.wsv-mix.is-armed:not(.is-play) .v-bar{transform:scaleX(0)}
+.wsv-mix.is-play .v-blocked .v-tile{animation:wsm-pop .45s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i) * 60ms)}
+.wsv-mix.is-play .v-mixed .v-tile{animation:wsm-fly .75s cubic-bezier(.3,.75,.3,1) both;animation-delay:calc(.9s + var(--i) * 170ms)}
+.wsv-mix.is-play .v-bar{animation:wsm-grow .9s cubic-bezier(.3,.8,.3,1) both;animation-delay:2.7s}
+.wsv-mix.is-play .v-bar-b{animation-delay:2.9s}
+.wsv-mix.is-play .v-val{animation:wsm-fade .4s ease both;animation-delay:3.5s}
+@keyframes wsm-pop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes wsm-fly{from{opacity:.25;transform:translate(var(--dx),var(--dy))}20%{opacity:1}to{opacity:1;transform:none}}
+@keyframes wsm-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes wsm-fade{from{opacity:0}to{opacity:1}}
+
+@media (max-width:560px){.wsm-chk small{display:none}}
+@media print{.wsm-tag{border:.6pt solid var(--t)}}

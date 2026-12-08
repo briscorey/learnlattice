@@ -21,6 +21,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze a(x + b), silver negatives and subtraction, gold a letter outside and expand and simplify"
 related:
+  - title: "Mixed algebra practice generator"
+    url: "/worksheets/algebra/mixed-algebra-practice/"
+    note: "Revision: this skill shuffled with five others"
   - title: "Understand expanding brackets"
     url: "/resources/understand-expanding-brackets/"
     note: "Explainer: the area model and four worked examples, step by step"

@@ -135,3 +135,25 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Link:** https://learnlattice.org/worksheets/algebra/substitution/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=substitution-2
 - **Alt text:** Worked example in steps: solve (p + q)² when p = −5, q = 2, so 9, with the common mistake −9
 - **Boards:** Free maths worksheets with answer keys; Substitution and evaluating expressions; Middle school algebra; MYP Mathematics
+
+## Mixed algebra practice
+
+### mixed-1.png
+
+![Mixed algebra practice worksheet generator: a bronze, silver and gold question with answers, for example 5x + 3x + 7 = 8x + 7](../../static/img/pins/mixed-1.png)
+
+- **Title** (76/100): Free Mixed Algebra Practice Worksheet Generator with Answer Key (Grades 6–9)
+- **Description** (452/500): Free mixed algebra practice worksheets in one click, at three levels (Bronze: Each skill at bronze; Silver: Each skill at silver; Gold: Each skill at gold). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: 5x + 3x + 7 = 8x + 7. Grades 6–9. MYP Years 1–4, GCSE, Interleaved practice. Also: interleaved practice, mixed review, spiral review, algebra revision.
+- **Link:** https://learnlattice.org/worksheets/algebra/mixed-algebra-practice/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=mixed-1
+- **Alt text:** Mixed algebra practice worksheet generator: a bronze, silver and gold question with answers, for example 5x + 3x + 7 = 8x + 7
+- **Boards:** Free maths worksheets with answer keys; Algebra revision and mixed practice; Middle school algebra; MYP Mathematics
+
+### mixed-2.png
+
+![Worked example in steps: 9(x + 8) = 9x + 72, with the common mistake 9x + 8](../../static/img/pins/mixed-2.png)
+
+- **Title** (71/100): One Sheet, Six Skills: Worked Example and a Common Mistake (Grades 6–9)
+- **Description** (390/500): One sheet, six skills: a worked example, step by step. 9(x + 8) = 9x + 72. A common mistake is 9x + 8; the online mode's hint: Multiply every term inside the bracket by 9: 9 × 8 = 72. From a free mixed algebra practice worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–9. Interleaved practice, mixed review, spiral review, algebra revision.
+- **Link:** https://learnlattice.org/worksheets/algebra/mixed-algebra-practice/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=mixed-2
+- **Alt text:** Worked example in steps: 9(x + 8) = 9x + 72, with the common mistake 9x + 8
+- **Boards:** Free maths worksheets with answer keys; Algebra revision and mixed practice; Middle school algebra; MYP Mathematics

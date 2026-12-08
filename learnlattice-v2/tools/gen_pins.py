@@ -69,6 +69,8 @@ COPY = {
                                 "board": "Simplifying expressions (combining like terms)"},
     "substitution": {"how": "How to substitute", "keywords": "evaluating expressions, substitution into formulae",
                      "board": "Substitution and evaluating expressions"},
+    "mixed": {"how": "One sheet, six skills", "keywords": "interleaved practice, mixed review, spiral review, algebra revision",
+              "board": "Algebra revision and mixed practice"},
 }
 
 # ── the engine, run in Node ──────────────────────────────────────────────────────────────────────────────────
@@ -143,7 +145,8 @@ for (const id of ids) {
     levels[lv] = { label: sk.levels[lv].label, instruction: (sk.instruction || {})[lv] || '', code: s.code,
       questions: s.questions.map(q => ({ num: q.num, text: q.text, html: q.html, answerText: q.answerText,
         answerHtml: q.answerHtml, steps: (q.steps || []).map(st => ({ k: st.k || '', html: L.stepHtml(st) })),
-        area: area(q), mistake: mistake(q, sk) })) };
+        area: area(q), mistake: mistake(q, sk),
+        ...(q.tag ? { tag: q.tagText, part: q.part, src: q.skill, equation: q.equation } : {}) })) };
   }
   out[id] = { title: sk.title, equation: !!sk.equation, levels };
 }
@@ -254,11 +257,15 @@ def models(sk, d):
         rows.append({"level": lv, "label": d["levels"][lv]["label"], "instruction": d["levels"][lv]["instruction"],
                      "q": q["html"], "a": q["answerHtml"], "qt": q["text"], "at": q["answerText"],
                      "about": (sk.get("levels") or ["", "", ""])[LEVELS.index(lv)] if len(sk.get("levels") or []) == 3 else ""})
+        if q.get("tag"):   # mixed practice: the question's coloured skill tag and its own skill's equation flag
+            rows[-1].update(tag=q["tag"], part=q["part"], equation=q["equation"])
     p1 = dict(base, pin=1, rows=rows, equation=d["equation"])
     lv, q, balance = pick_example(d)
     p2 = dict(base, pin=2, how=copy.get("how") or name + ", step by step", level=lv, label=d["levels"][lv]["label"],
               instruction=d["levels"][lv]["instruction"], q=q["html"], a=q["answerHtml"], qt=q["text"], at=q["answerText"],
               steps=q["steps"], area=q["area"], balance=balance, mistake=q["mistake"], equation=d["equation"])
+    if q.get("tag"):
+        p2.update(tag=q["tag"], part=q["part"], src=q["src"], equation=q["equation"])
     return [p1, p2]
 
 
@@ -476,9 +483,20 @@ SKILL_BASE = """
 """
 
 
-def skill_css(root, sid):
-    rel = "static/css/ws-%s.css" % sid
-    return '<link rel="stylesheet" href="%s">' % furl(root, rel) if os.path.exists(os.path.join(root, rel)) else ""
+def skill_css(root, sid, src=None):
+    """The skill's own stylesheet; for a mixed-practice pin also the stylesheet(s) of the skill the example comes from."""
+    ids = [sid] + (["solving-equations"] if src == "equations-with-brackets" else []) + ([src] if src else [])
+    rels = ["static/css/ws-%s.css" % i for i in ids]
+    return "".join('<link rel="stylesheet" href="%s">' % furl(root, rel) for rel in rels if os.path.exists(os.path.join(root, rel)))
+
+
+TAG_CSS = """<style>.ptag{display:inline-flex;align-items:center;font:700 21px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.07em;
+text-transform:uppercase;color:#fff;background:var(--t);border-radius:999px;padding:8px 16px;white-space:nowrap}
+.qline .ptag{font-size:19px}</style>"""
+
+
+def ptag(m):
+    return '<span class="ptag wsm-t%d">%s</span>' % (m["part"], esc(m["tag"])) if m.get("tag") else ""
 
 
 def shell(root, m, body, css, fit):
@@ -487,7 +505,7 @@ def shell(root, m, body, css, fit):
 <body><div class="bg"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span></div>
 <div class="pin ws"><div class="top">%s<span class="brand">Learn<b>Lattice</b></span><span class="pill">%s</span></div>%s</div>
 <div class="foot"><div class="u"><small>%s</small><b>learnlattice.org%s</b></div><span class="go">%s</span></div>
-</body></html>""" % (json.dumps(fit), page_css(root, acc, wash), SKILL_BASE, skill_css(root, m["id"]), css, LOGO,
+</body></html>""" % (json.dumps(fit), page_css(root, acc, wash), SKILL_BASE, skill_css(root, m["id"], m.get("src")) + (TAG_CSS if (m.get("tag") or any(r.get("tag") for r in m.get("rows", []))) else ""), css, LOGO,
                      "Free · no login" if m["pin"] == 1 else "Worked example", body,
                      "Free generator · answer key" if m["pin"] == 2 else "Make a sheet in one click",
                      htmlmod.escape(m["url"].rstrip("/")), "Try it &rarr;" if m["pin"] == 1 else "Practise &rarr;")
@@ -500,9 +518,9 @@ def esc(s):
 def pin1_html(root, m):
     name = m["name"]
     rows = "".join(
-        '<div class="row"><span class="lv lv-%s">%s</span><div class="qa fitw"><span class="q ws-m">%s</span>'
+        '<div class="row"><span class="lv lv-%s">%s</span><div class="qa fitw">%s<span class="q ws-m">%s</span>'
         '<span class="a"><span class="tick">&#10003;</span><span class="ws-m">%s</span></span></div></div>' % (
-            r["level"], esc(r["label"]), r["q"], r["a"]) for r in m["rows"])
+            r["level"], esc(r["label"]), ptag(r), r["q"], r["a"]) for r in m["rows"])
     tags = "".join('<span class="tag%s">%s</span>' % (" g" if i == 0 else "", esc(t))
                    for i, t in enumerate([m["grades"]] + m["tags"]) if t)
     h1 = 104 if len(name) <= 18 else 92 if len(name) <= 24 else 78
@@ -546,9 +564,9 @@ def pin2_html(root, m):
     if m["equation"]:
         ans = '<div class="ans"><em class="lab">Answer</em><span class="ws-m">%s</span></div>' % m["a"]
     body = """<div class="head"><span class="kick">%s</span><h1>%s</h1></div>
-<div class="card ex%s"><div class="qline"><span class="lv lv-%s">%s</span><span class="ins">%s</span></div>
+<div class="card ex%s"><div class="qline"><span class="lv lv-%s">%s</span>%s<span class="ins">%s</span></div>
 %s%s<ol class="steps">%s</ol>%s</div>%s""" % (
-        esc(m["name"]), esc(m["how"]), "" if oops else " last", m["level"], esc(m["label"]), esc(m["instruction"]),
+        esc(m["name"]), esc(m["how"]), "" if oops else " last", m["level"], esc(m["label"]), ptag(m), esc(m["instruction"]) if not m.get("tag") else "",
         "" if m["balance"] else '<span class="big ws-m">%s</span>' % m["q"], vis, steps, ans, oops)
     fit = {"h1": [88 if len(m["how"]) <= 22 else 76, 66], "q": [60, 50], "st": [36, 22], "an": [46, 38], "fb": [29, 22], "am": [44, 30]}
     return shell(root, m, body, PIN2_CSS, fit)
@@ -642,6 +660,7 @@ def pin_copy(m, sk):
     kw = extra.get("keywords", "")
     tags = ", ".join(sk.get("tags") or [])
     if m["pin"] == 1:
+        m1 = dict(m, equation=m["rows"][0].get("equation", m.get("equation")))
         title = titlecase("Free %s worksheet generator with answer key (%s)" % (name, grades))
         if len(title) > 100:
             title = titlecase("Free %s worksheet generator with answers" % name)
@@ -649,9 +668,9 @@ def pin_copy(m, sk):
         desc = ("Free %s worksheets in one click, at three levels (%s). Every sheet has an answer key and worked "
                 "solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. "
                 "Example: %s. %s. %s.%s" % (lc(name), lv or "bronze, silver and gold",
-                                             example(m, m["rows"][0]["qt"], m["rows"][0]["at"]), grades, tags, (" Also: " + kw + ".") if kw else ""))
+                                             example(m1, m["rows"][0]["qt"], m["rows"][0]["at"]), grades, tags, (" Also: " + kw + ".") if kw else ""))
         alt = "%s worksheet generator: a bronze, silver and gold question with answers, for example %s" % (
-            name, example(m, m["rows"][0]["qt"], m["rows"][0]["at"]))
+            name, example(m1, m["rows"][0]["qt"], m["rows"][0]["at"]))
     else:
         title = titlecase("%s: worked example and a common mistake (%s)" % (m["how"], grades))
         if len(title) > 100:
