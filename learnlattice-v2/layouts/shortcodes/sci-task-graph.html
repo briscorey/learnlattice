@@ -1,0 +1,8 @@
+{{- /* {{< sci-task-graph name="spring" caption="..." >}}: the worked graph of a science task-bank page
+       (layouts/partials/sci-task-graphs/<name>.html, drawn from the page's own data table; styles come
+       from pack.css, which summary-card pages load). Used only in a page's "Why This Task Works"
+       section, which the Word pack leaves out. */ -}}
+<figure class="sci-tg" style="margin:22px 0 26px">
+  {{ partial (printf "sci-task-graphs/%s.html" (.Get "name")) . }}
+  {{ with .Get "caption" }}<figcaption style="margin-top:10px;font-size:.92rem;color:var(--ink-soft,#55606A)">{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

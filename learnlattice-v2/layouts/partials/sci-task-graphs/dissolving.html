@@ -1,0 +1,82 @@
+{{- /* Dissolving Sugar worked graph: mean time to dissolve against temperature from the page's table (anomaly 61 s left out), smooth curve, ranges and the two doubling tests. */ -}}
+<style>
+.pv-dissolve{--g1:#0E7490;--g2:#C0186A;--g3:#E07A1F;--godd:#D92D20}
+html.dark .pv-dissolve{--g1:#67D4E8;--g2:#F39AC4;--g3:#F3A35A;--godd:#FF8A80}
+.pv-g-line{fill:none;stroke:var(--g1);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.pv-g-line2{fill:none;stroke:var(--g2);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.pv-g-dash{fill:none;stroke:var(--pv-muted);stroke-width:1.8;stroke-dasharray:6 5}.pv-g-p1{fill:var(--g1);stroke:var(--pv-paper);stroke-width:2}.pv-g-p2{fill:var(--g2);stroke:var(--pv-paper);stroke-width:2}.pv-g-p3{fill:var(--g3);stroke:var(--pv-paper);stroke-width:2}.pv-g-odd{fill:var(--pv-paper);stroke:var(--godd);stroke-width:2.6}.pv-g-ring{fill:none;stroke:var(--godd);stroke-width:2;stroke-dasharray:4 3}.pv-g-bar{fill:none;stroke:var(--pv-muted);stroke-width:1.6}.pv-g-tri{fill:color-mix(in srgb,var(--g2) 14%,transparent);stroke:var(--g2);stroke-width:1.8;stroke-dasharray:5 4}.pv-g-lab{font-size:13px;font-weight:700}.pv-g-zone{fill:color-mix(in srgb,var(--g3) 12%,transparent)}.pv.is-armed .pv-g-line,.pv.is-armed .pv-g-line2{animation:pvFadeIn .9s ease-out var(--d) both}
+</style>
+<div class="pv pv-dissolve pv-graph" data-pv>
+  <svg viewBox="0 0 640 390" role="img" aria-labelledby="tg-di-t tg-di-d">
+    <title id="tg-di-t">Time for sugar to dissolve against water temperature</title>
+    <desc id="tg-di-d">The mean time falls from 82.0 s at 10 °C to 10.3 s at 80 °C along a curve that levels off. Doubling the temperature from 20 to 40 °C takes the time from 60.3 s to 32.7 s, close to half; from 40 to 80 °C it falls to 10.3 s, much less than half. A time of 61 s at 50 °C is an anomaly.</desc>
+<g class="pv-grid">
+<line x1="78" x2="598" y1="330" y2="330"/>
+<line x1="78" x2="598" y1="297.8" y2="297.8"/>
+<line x1="78" x2="598" y1="265.6" y2="265.6"/>
+<line x1="78" x2="598" y1="233.3" y2="233.3"/>
+<line x1="78" x2="598" y1="201.1" y2="201.1"/>
+<line x1="78" x2="598" y1="168.9" y2="168.9"/>
+<line x1="78" x2="598" y1="136.7" y2="136.7"/>
+<line x1="78" x2="598" y1="104.4" y2="104.4"/>
+<line x1="78" x2="598" y1="72.2" y2="72.2"/>
+<line x1="78" x2="598" y1="40" y2="40"/>
+<line x1="78" x2="78" y1="330" y2="40"/>
+<line x1="143" x2="143" y1="330" y2="40"/>
+<line x1="208" x2="208" y1="330" y2="40"/>
+<line x1="273" x2="273" y1="330" y2="40"/>
+<line x1="338" x2="338" y1="330" y2="40"/>
+<line x1="403" x2="403" y1="330" y2="40"/>
+<line x1="468" x2="468" y1="330" y2="40"/>
+<line x1="533" x2="533" y1="330" y2="40"/>
+<line x1="598" x2="598" y1="330" y2="40"/>
+</g><g class="pv-ax">
+<text x="71" y="334" text-anchor="end">0</text>
+<text x="71" y="301.8" text-anchor="end">10</text>
+<text x="71" y="269.6" text-anchor="end">20</text>
+<text x="71" y="237.3" text-anchor="end">30</text>
+<text x="71" y="205.1" text-anchor="end">40</text>
+<text x="71" y="172.9" text-anchor="end">50</text>
+<text x="71" y="140.7" text-anchor="end">60</text>
+<text x="71" y="108.4" text-anchor="end">70</text>
+<text x="71" y="76.2" text-anchor="end">80</text>
+<text x="71" y="44" text-anchor="end">90</text>
+<text x="78" y="347" text-anchor="middle">0</text>
+<text x="143" y="347" text-anchor="middle">10</text>
+<text x="208" y="347" text-anchor="middle">20</text>
+<text x="273" y="347" text-anchor="middle">30</text>
+<text x="338" y="347" text-anchor="middle">40</text>
+<text x="403" y="347" text-anchor="middle">50</text>
+<text x="468" y="347" text-anchor="middle">60</text>
+<text x="533" y="347" text-anchor="middle">70</text>
+<text x="598" y="347" text-anchor="middle">80</text>
+</g>
+<line class="pv-axis" x1="78" x2="598" y1="330" y2="330"/>
+<line class="pv-axis" x1="78" x2="78" y1="330" y2="40"/>
+<text class="pv-small pv-muted" style="font-size:13px" x="338" y="366" text-anchor="middle">Water temperature (°C)</text>
+<text class="pv-small pv-muted" style="font-size:13px" x="34" y="185" text-anchor="middle" transform="rotate(-90 34 185)">Mean time to dissolve (s)</text>
+<path class="pv-g-line" style="--d:1.2s" d="M143 65.8 L146.1 69.2 L150.1 73.6 L154.7 78.8 L159.9 84.6 L165.5 91 L171.4 97.6 L177.6 104.4 L183.9 111.2 L190.2 117.9 L196.4 124.3 L202.4 130.3 L208 135.6 L213.4 140.5 L218.8 145.1 L224.2 149.6 L229.7 153.9 L235.1 158.1 L240.5 162.2 L245.9 166.1 L251.3 170 L256.8 173.8 L262.2 177.6 L267.6 181.3 L273 185 L278.4 188.7 L283.8 192.3 L289.2 195.9 L294.7 199.5 L300.1 202.9 L305.5 206.3 L310.9 209.6 L316.3 212.8 L321.8 216 L327.2 219 L332.6 221.9 L338 224.7 L343.4 227.4 L348.8 230 L354.2 232.4 L359.7 234.7 L365.1 236.9 L370.5 239.1 L375.9 241.2 L381.3 243.2 L386.8 245.2 L392.2 247.1 L397.6 249.1 L403 251.1 L408.4 253 L413.8 254.9 L419.2 256.8 L424.7 258.7 L430.1 260.5 L435.5 262.3 L440.9 264 L446.3 265.7 L451.8 267.4 L457.2 269 L462.6 270.5 L468 272 L473.4 273.4 L478.8 274.8 L484.2 276.1 L489.7 277.3 L495.1 278.5 L500.5 279.6 L505.9 280.7 L511.3 281.8 L516.8 282.9 L522.2 283.9 L527.6 284.9 L533 286 L538.6 287 L544.6 288.1 L550.8 289.1 L557.1 290.2 L563.4 291.2 L569.6 292.2 L575.5 293.2 L581.1 294 L586.3 294.8 L590.9 295.6 L594.9 296.2 L598 296.7"/>
+<path class="pv-g-bar" d="M143 75.4 V56.1 M139 75.4 h8 M139 56.1 h8"/>
+<path class="pv-g-bar" d="M208 143.1 V127 M204 143.1 h8 M204 127 h8"/>
+<path class="pv-g-bar" d="M273 188.2 V181.8 M269 188.2 h8 M269 181.8 h8"/>
+<path class="pv-g-bar" d="M338 230.1 V220.4 M334 230.1 h8 M334 220.4 h8"/>
+<path class="pv-g-bar" d="M403 252.7 V249.4 M399 252.7 h8 M399 249.4 h8"/>
+<path class="pv-g-bar" d="M468 275.2 V268.8 M464 275.2 h8 M464 268.8 h8"/>
+<path class="pv-g-bar" d="M533 288.1 V284.9 M529 288.1 h8 M529 284.9 h8"/>
+<path class="pv-g-bar" d="M598 297.8 V294.6 M594 297.8 h8 M594 294.6 h8"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.10s" cx="143" cy="65.8" r="6"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.20s" cx="208" cy="135.6" r="6"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.30s" cx="273" cy="185" r="6"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.40s" cx="338" cy="224.7" r="6"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.50s" cx="403" cy="251.1" r="6"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.60s" cx="468" cy="272" r="6"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.70s" cx="533" cy="286" r="6"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.80s" cx="598" cy="296.7" r="6"/>
+<g class="pv-a pv-pop" style="--d:2.6s"><circle class="pv-g-odd" cx="403" cy="133.4" r="6"/><circle class="pv-g-ring" cx="403" cy="133.4" r="13"/></g>
+<text class="pv-g-lab pv-a" style="--d:2.7s;fill:var(--godd)" x="421" y="138.4">anomaly: 61 s (50 °C, trial 3)</text>
+<g class="pv-a" style="--d:3.2s"><path d="M208 135.6 H338 V224.7" fill="none" stroke="var(--g2)" stroke-width="2" stroke-dasharray="5 4"/></g>
+<g class="pv-a" style="--d:3.6s"><path d="M338 224.7 H598 V296.7" fill="none" stroke="var(--g3)" stroke-width="2" stroke-dasharray="5 4"/></g>
+<text class="pv-g-lab pv-a" style="--d:3.3s;fill:var(--g2)" x="214.5" y="125.7">20 → 40 °C: 60.3 s → 32.7 s</text>
+<text class="pv-g-lab pv-a" style="--d:3.7s;fill:var(--g3)" x="351" y="214.6">40 → 80 °C: 32.7 s → 10.3 s</text>
+<g class="pv-a" style="--d:4s"><rect x="377" y="46.4" width="200" height="50" rx="12" fill="var(--pv-paper)" stroke="var(--g1)" stroke-width="1.6"/><text class="pv-g-lab" style="fill:var(--g1)" x="389" y="67.4">hotter is always faster,</text><text class="pv-g-lab" style="fill:var(--g1)" x="389" y="86.4">but not "double = half"</text></g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the graph animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

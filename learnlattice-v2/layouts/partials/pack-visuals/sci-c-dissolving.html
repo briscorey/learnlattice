@@ -1,0 +1,55 @@
+{{- /* Dissolving Sugar: sugar crystals vanish in a stirred beaker; the mean times from the page's table pop onto a graph that curves down and levels off; the 61 s time at 50 °C is ringed.
+     pack-check: "| 50 | 24 | 25 | 61 |" "| 80 | 10 | 11 | 10 |" "60.3" "10.3" */ -}}
+<style>
+.pv-dissolve{--g1:#0E7490;--g2:#C0186A;--g3:#E07A1F;--godd:#D92D20}
+html.dark .pv-dissolve{--g1:#67D4E8;--g2:#F39AC4;--g3:#F3A35A;--godd:#FF8A80}
+.pv-g-line{fill:none;stroke:var(--g1);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.pv-g-line2{fill:none;stroke:var(--g2);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.pv-g-dash{fill:none;stroke:var(--pv-muted);stroke-width:1.8;stroke-dasharray:6 5}.pv-g-p1{fill:var(--g1);stroke:var(--pv-paper);stroke-width:2}.pv-g-p2{fill:var(--g2);stroke:var(--pv-paper);stroke-width:2}.pv-g-p3{fill:var(--g3);stroke:var(--pv-paper);stroke-width:2}.pv-g-odd{fill:var(--pv-paper);stroke:var(--godd);stroke-width:2.6}.pv-g-ring{fill:none;stroke:var(--godd);stroke-width:2;stroke-dasharray:4 3}.pv-g-bar{fill:none;stroke:var(--pv-muted);stroke-width:1.6}.pv-g-tri{fill:color-mix(in srgb,var(--g2) 14%,transparent);stroke:var(--g2);stroke-width:1.8;stroke-dasharray:5 4}.pv-g-lab{font-size:13px;font-weight:700}.pv-g-zone{fill:color-mix(in srgb,var(--g3) 12%,transparent)}.pv.is-armed .pv-g-line,.pv.is-armed .pv-g-line2{animation:pvFadeIn .9s ease-out var(--d) both}
+.pv-di-x{transform-box:fill-box;transform-origin:center}.pv.is-armed .pv-di-x{animation:pvDis 2.2s ease-in calc(.4s + var(--j) * .12s) both}
+.pv-di-rod{transform-box:fill-box;transform-origin:50% 0}.pv.is-armed .pv-di-rod{animation:pvDiStir .5s ease-in-out 5 alternate}
+@keyframes pvDiStir{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.pk--sci-c-dissolving{--pk-c:#0E7490;--pk-c2:#C0186A;--pk-w:#DDF4F8}
+html.dark .pk--sci-c-dissolving{--pk-c:#67D4E8;--pk-c2:#F39AC4;--pk-w:rgba(103,212,232,.14)}
+</style>
+<div class="pv pv-dissolve" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-di-t pv-di-d">
+    <title id="pv-di-t">Hotter water, faster dissolving</title>
+    <desc id="pv-di-d">Granulated sugar dissolves in a stirred beaker of water. The mean time to dissolve falls as the water gets hotter, quickly at first and then more slowly, so the graph is a curve. One time of 61 seconds at 50 °C is ringed as an anomaly.</desc>
+<g class="pv-grid">
+<line x1="176" x2="376" y1="236" y2="236"/>
+<line x1="176" x2="376" y1="176" y2="176"/>
+<line x1="176" x2="376" y1="116" y2="116"/>
+<line x1="176" x2="376" y1="56" y2="56"/>
+<line x1="176" x2="176" y1="236" y2="56"/>
+<line x1="276" x2="276" y1="236" y2="56"/>
+<line x1="376" x2="376" y1="236" y2="56"/>
+</g><g class="pv-ax">
+<text x="169" y="240" text-anchor="end">0</text>
+<text x="169" y="180" text-anchor="end">30</text>
+<text x="169" y="120" text-anchor="end">60</text>
+<text x="169" y="60" text-anchor="end">90</text>
+<text x="176" y="253" text-anchor="middle">0</text>
+<text x="276" y="253" text-anchor="middle">40</text>
+<text x="376" y="253" text-anchor="middle">80</text>
+</g>
+<line class="pv-axis" x1="176" x2="376" y1="236" y2="236"/>
+<line class="pv-axis" x1="176" x2="176" y1="236" y2="56"/>
+<text class="pv-small pv-muted" style="font-size:12px" x="276" y="269" text-anchor="middle">temperature (°C)</text>
+<text class="pv-small pv-muted" style="font-size:12px" x="182" y="51">time (s)</text>
+<path d="M28 96 v108 q0 10 10 10 h84 q10 0 10 -10 v-108" fill="color-mix(in srgb,var(--g1) 18%,var(--pv-paper))" stroke="var(--pv-ink)" stroke-width="2.2"/>
+<line x1="80" x2="96" y1="60" y2="196" stroke="#94A3B8" stroke-width="5" stroke-linecap="round" class="pv-di-rod"/>
+<rect class="pv-di-x" style="--j:0" x="50" y="198" width="7" height="7" rx="1.5" fill="#fff" stroke="var(--g1)" stroke-width="1.2" transform="rotate(12 50 198)"/><rect class="pv-di-x" style="--j:1" x="62" y="202" width="7" height="7" rx="1.5" fill="#fff" stroke="var(--g1)" stroke-width="1.2" transform="rotate(-20 62 202)"/><rect class="pv-di-x" style="--j:2" x="74" y="196" width="7" height="7" rx="1.5" fill="#fff" stroke="var(--g1)" stroke-width="1.2" transform="rotate(30 74 196)"/><rect class="pv-di-x" style="--j:3" x="104" y="200" width="7" height="7" rx="1.5" fill="#fff" stroke="var(--g1)" stroke-width="1.2" transform="rotate(8 104 200)"/><rect class="pv-di-x" style="--j:4" x="114" y="194" width="7" height="7" rx="1.5" fill="#fff" stroke="var(--g1)" stroke-width="1.2" transform="rotate(-14 114 194)"/><rect class="pv-di-x" style="--j:5" x="88" y="204" width="7" height="7" rx="1.5" fill="#fff" stroke="var(--g1)" stroke-width="1.2" transform="rotate(22 88 204)"/><rect class="pv-di-x" style="--j:6" x="58" y="186" width="7" height="7" rx="1.5" fill="#fff" stroke="var(--g1)" stroke-width="1.2" transform="rotate(40 58 186)"/>
+<text class="pv-small pv-strong" x="80" y="240" text-anchor="middle" style="fill:var(--g1)">5 g sugar, stirred</text>
+<path class="pv-g-line" style="--d:1.9s" d="M201 72 L202.2 74.1 L203.7 76.9 L205.5 80.1 L207.5 83.7 L209.6 87.6 L211.9 91.8 L214.3 96 L216.7 100.2 L219.2 104.4 L221.5 108.3 L223.8 112 L226 115.3 L228.1 118.4 L230.2 121.2 L232.2 124 L234.3 126.7 L236.4 129.3 L238.5 131.8 L240.6 134.3 L242.7 136.7 L244.8 139.1 L246.8 141.4 L248.9 143.7 L251 146 L253.1 148.3 L255.2 150.6 L257.2 152.8 L259.3 155 L261.4 157.1 L263.5 159.2 L265.6 161.3 L267.7 163.3 L269.8 165.2 L271.8 167.1 L273.9 168.9 L276 170.7 L278.1 172.3 L280.2 173.9 L282.2 175.4 L284.3 176.9 L286.4 178.2 L288.5 179.6 L290.6 180.9 L292.7 182.1 L294.8 183.3 L296.8 184.6 L298.9 185.8 L301 187 L303.1 188.2 L305.2 189.4 L307.2 190.6 L309.3 191.7 L311.4 192.9 L313.5 194 L315.6 195.1 L317.7 196.1 L319.8 197.1 L321.8 198.1 L323.9 199.1 L326 200 L328.1 200.9 L330.2 201.7 L332.2 202.5 L334.3 203.3 L336.4 204 L338.5 204.7 L340.6 205.4 L342.7 206.1 L344.8 206.7 L346.8 207.4 L348.9 208 L351 208.7 L353.2 209.3 L355.5 210 L357.8 210.6 L360.3 211.3 L362.7 211.9 L365.1 212.5 L367.4 213.1 L369.5 213.7 L371.5 214.2 L373.3 214.6 L374.8 215 L376 215.3"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.30s" cx="201" cy="72" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.47s" cx="226" cy="115.3" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.64s" cx="251" cy="146" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.81s" cx="276" cy="170.7" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.98s" cx="301" cy="187" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:1.15s" cx="326" cy="200" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:1.32s" cx="351" cy="208.7" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:1.49s" cx="376" cy="215.3" r="4.5"/>
+<g class="pv-a pv-pop" style="--d:2.6s"><circle class="pv-g-odd" cx="301" cy="114" r="4.5"/><circle class="pv-g-ring" cx="301" cy="114" r="10"/></g>
+<text class="pv-small pv-strong pv-a" style="--d:3s;fill:var(--g2)" x="190" y="20">does double = half?</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the dissolving animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
