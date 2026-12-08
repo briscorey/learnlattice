@@ -1,0 +1,71 @@
+{{- /* Yeast Respiration worked graph: mean bubbles per minute against temperature from the page's table (anomaly 4 at 30 °C left out), smooth curve through the means, ranges, the no-sugar control and the optimum. */ -}}
+<style>
+.pv-yeast{--g1:#C2410C;--g2:#2E7A4C;--g3:#E0A100;--godd:#7B3FBF}
+html.dark .pv-yeast{--g1:#F3A35A;--g2:#8FD1A8;--g3:#F6C35A;--godd:#C4A3F0}
+.pv-g-line{fill:none;stroke:var(--g1);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.pv-g-line2{fill:none;stroke:var(--g2);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.pv-g-dash{fill:none;stroke:var(--pv-muted);stroke-width:1.8;stroke-dasharray:6 5}.pv-g-p1{fill:var(--g1);stroke:var(--pv-paper);stroke-width:2}.pv-g-p2{fill:var(--g2);stroke:var(--pv-paper);stroke-width:2}.pv-g-p3{fill:var(--g3);stroke:var(--pv-paper);stroke-width:2}.pv-g-odd{fill:var(--pv-paper);stroke:var(--godd);stroke-width:2.6}.pv-g-ring{fill:none;stroke:var(--godd);stroke-width:2;stroke-dasharray:4 3}.pv-g-bar{fill:none;stroke:var(--pv-muted);stroke-width:1.6}.pv-g-tri{fill:color-mix(in srgb,var(--g2) 14%,transparent);stroke:var(--g2);stroke-width:1.8;stroke-dasharray:5 4}.pv-g-lab{font-size:13px;font-weight:700}.pv-g-zone{fill:color-mix(in srgb,var(--g3) 12%,transparent)}.pv.is-armed .pv-g-line,.pv.is-armed .pv-g-line2{animation:pvFadeIn .9s ease-out var(--d) both}
+</style>
+<div class="pv pv-yeast pv-graph" data-pv>
+  <svg viewBox="0 0 640 390" role="img" aria-labelledby="tg-ye-t tg-ye-d">
+    <title id="tg-ye-t">Rate of yeast respiration against temperature</title>
+    <desc id="tg-ye-d">Mean bubbles of carbon dioxide per minute rise from 6.0 at 10 °C to a peak of 41.0 at 40 °C, then fall steeply to 1.0 at 60 °C as the yeast's enzymes denature. From 10 to 30 °C the rate about doubles for every 10 °C. The tube with no sugar gave 1.3 bubbles per minute. One count of 4 at 30 °C is an anomaly.</desc>
+<rect class="pv-g-zone" x="468" y="40" width="130" height="290"/>
+<text class="pv-g-lab" style="fill:var(--g1)" x="533" y="57.4" text-anchor="middle">enzymes denature</text>
+<g class="pv-grid">
+<line x1="78" x2="598" y1="330" y2="330"/>
+<line x1="78" x2="598" y1="272" y2="272"/>
+<line x1="78" x2="598" y1="214" y2="214"/>
+<line x1="78" x2="598" y1="156" y2="156"/>
+<line x1="78" x2="598" y1="98" y2="98"/>
+<line x1="78" x2="598" y1="40" y2="40"/>
+<line x1="78" x2="78" y1="330" y2="40"/>
+<line x1="164.7" x2="164.7" y1="330" y2="40"/>
+<line x1="251.3" x2="251.3" y1="330" y2="40"/>
+<line x1="338" x2="338" y1="330" y2="40"/>
+<line x1="424.7" x2="424.7" y1="330" y2="40"/>
+<line x1="511.3" x2="511.3" y1="330" y2="40"/>
+<line x1="598" x2="598" y1="330" y2="40"/>
+</g><g class="pv-ax">
+<text x="71" y="334" text-anchor="end">0</text>
+<text x="71" y="276" text-anchor="end">10</text>
+<text x="71" y="218" text-anchor="end">20</text>
+<text x="71" y="160" text-anchor="end">30</text>
+<text x="71" y="102" text-anchor="end">40</text>
+<text x="71" y="44" text-anchor="end">50</text>
+<text x="78" y="347" text-anchor="middle">0</text>
+<text x="164.7" y="347" text-anchor="middle">10</text>
+<text x="251.3" y="347" text-anchor="middle">20</text>
+<text x="338" y="347" text-anchor="middle">30</text>
+<text x="424.7" y="347" text-anchor="middle">40</text>
+<text x="511.3" y="347" text-anchor="middle">50</text>
+<text x="598" y="347" text-anchor="middle">60</text>
+</g>
+<line class="pv-axis" x1="78" x2="598" y1="330" y2="330"/>
+<line class="pv-axis" x1="78" x2="78" y1="330" y2="40"/>
+<text class="pv-small pv-muted" style="font-size:13px" x="338" y="366" text-anchor="middle">Temperature of water bath (°C)</text>
+<text class="pv-small pv-muted" style="font-size:13px" x="34" y="185" text-anchor="middle" transform="rotate(-90 34 185)">Mean bubbles of CO₂ per minute</text>
+<path class="pv-g-line" style="--d:1.2s" d="M164.7 295.2 L168.9 293.5 L174.1 291.6 L180.2 289.3 L187.1 286.8 L194.6 284.1 L202.6 281.1 L210.8 277.8 L219.2 274.4 L227.6 270.7 L235.9 266.8 L243.8 262.7 L251.3 258.5 L258.7 253.9 L266.3 248.8 L274 243.4 L281.8 237.7 L289.6 231.8 L297.4 225.7 L305 219.6 L312.3 213.5 L319.4 207.5 L326.1 201.7 L332.3 196.1 L338 190.8 L343.1 185.8 L347.7 180.9 L351.9 176.1 L355.7 171.4 L359.1 166.8 L362.4 162.3 L365.5 157.9 L368.5 153.5 L371.5 149.2 L374.6 145 L377.9 140.8 L381.3 136.7 L384.9 132.4 L388.6 127.7 L392.2 122.9 L395.8 118 L399.4 113.2 L403 108.6 L406.6 104.3 L410.2 100.5 L413.8 97.2 L417.4 94.7 L421.1 93 L424.7 92.2 L428.3 92.3 L431.9 93 L435.5 94.4 L439.1 96.4 L442.7 98.9 L446.3 102 L449.9 105.6 L453.6 109.7 L457.2 114.4 L460.8 119.4 L464.4 124.9 L468 130.9 L471.5 137.5 L474.7 145.2 L477.8 153.6 L480.8 162.7 L483.9 172.2 L487 182.1 L490.2 192.1 L493.7 202.2 L497.5 212.1 L501.6 221.6 L506.2 230.7 L511.3 239.1 L517.3 247.3 L524.3 255.6 L532 264 L540.2 272.4 L548.8 280.5 L557.4 288.4 L565.8 296 L573.9 303 L581.4 309.5 L588.1 315.2 L593.7 320.2 L598 324.2"/>
+<path class="pv-g-bar" d="M164.7 301 V289.4 M160.7 301 h8 M160.7 289.4 h8"/>
+<path class="pv-g-bar" d="M251.3 272 V248.8 M247.3 272 h8 M247.3 248.8 h8"/>
+<path class="pv-g-bar" d="M338 208.2 V173.4 M334 208.2 h8 M334 173.4 h8"/>
+<path class="pv-g-bar" d="M381.3 161.8 V121.2 M377.3 161.8 h8 M377.3 121.2 h8"/>
+<path class="pv-g-bar" d="M424.7 115.4 V69 M420.7 115.4 h8 M420.7 69 h8"/>
+<path class="pv-g-bar" d="M468 156 V115.4 M464 156 h8 M464 115.4 h8"/>
+<path class="pv-g-bar" d="M511.3 254.6 V225.6 M507.3 254.6 h8 M507.3 225.6 h8"/>
+<path class="pv-g-bar" d="M598 330 V318.4 M594 330 h8 M594 318.4 h8"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.10s" cx="164.7" cy="295.2" r="6"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.20s" cx="251.3" cy="258.5" r="6"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.30s" cx="338" cy="190.8" r="6"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.40s" cx="381.3" cy="136.7" r="6"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.50s" cx="424.7" cy="92.2" r="6"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.60s" cx="468" cy="130.9" r="6"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.70s" cx="511.3" cy="239.1" r="6"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.80s" cx="598" cy="324.2" r="6"/>
+<g class="pv-a pv-pop" style="--d:2.6s"><circle class="pv-g-odd" cx="338" cy="306.8" r="6"/><circle class="pv-g-ring" cx="338" cy="306.8" r="13"/></g>
+<text class="pv-g-lab pv-a" style="--d:2.7s;fill:var(--godd)" x="320" y="311.8" text-anchor="end">anomaly: 4 (30 °C)</text>
+<g class="pv-a pv-pop" style="--d:3s"><rect x="375.3" y="316.3" width="12" height="12" fill="var(--g2)" stroke="var(--pv-paper)" stroke-width="2"/></g>
+<text class="pv-g-lab pv-a" style="--d:3.1s;fill:var(--g2)" x="393.3" y="314.3">no sugar: 1.3</text>
+<g class="pv-a" style="--d:3.4s"><line x1="424.7" x2="424.7" y1="330" y2="51.6" stroke="var(--g3)" stroke-width="2" stroke-dasharray="3 4"/><text class="pv-g-lab" style="fill:var(--g3)" x="416.7" y="57.4" text-anchor="end">optimum about 40 °C</text></g>
+<g class="pv-a" style="--d:3.8s"><rect x="86.7" y="69" width="202" height="50" rx="12" fill="var(--pv-paper)" stroke="var(--g1)" stroke-width="1.6"/><text class="pv-g-lab" style="fill:var(--g1)" x="98.7" y="90">10 to 30 °C: the rate about</text><text class="pv-g-lab" style="fill:var(--g1)" x="98.7" y="109">doubles for every 10 °C</text></g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the graph animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

@@ -1,0 +1,62 @@
+{{- /* Stretching a Spring: 100 g masses hang on Spring B; the mean extensions from the page's table pop onto a graph, the straight line draws, then the curve beyond the limit; the 17.9 cm reading is ringed.
+     pack-check: "| 600 | 5.88 | 16.7 | 17.9 | 16.9 |" "| 1200 | 11.76 | 30.0 | 30.1 | 30.1 |" "k ≈ 50 N/m" "limit of proportionality" */ -}}
+<style>
+.pv-spring{--g1:#1F6FB2;--g2:#E07A1F;--g3:#0E9F8E;--godd:#D92D20}
+html.dark .pv-spring{--g1:#8CBDEB;--g2:#F3A35A;--g3:#5ED3C3;--godd:#FF8A80}
+.pv-g-line{fill:none;stroke:var(--g1);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.pv-g-line2{fill:none;stroke:var(--g2);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.pv-g-dash{fill:none;stroke:var(--pv-muted);stroke-width:1.8;stroke-dasharray:6 5}.pv-g-p1{fill:var(--g1);stroke:var(--pv-paper);stroke-width:2}.pv-g-p2{fill:var(--g2);stroke:var(--pv-paper);stroke-width:2}.pv-g-p3{fill:var(--g3);stroke:var(--pv-paper);stroke-width:2}.pv-g-odd{fill:var(--pv-paper);stroke:var(--godd);stroke-width:2.6}.pv-g-ring{fill:none;stroke:var(--godd);stroke-width:2;stroke-dasharray:4 3}.pv-g-bar{fill:none;stroke:var(--pv-muted);stroke-width:1.6}.pv-g-tri{fill:color-mix(in srgb,var(--g2) 14%,transparent);stroke:var(--g2);stroke-width:1.8;stroke-dasharray:5 4}.pv-g-lab{font-size:13px;font-weight:700}.pv-g-zone{fill:color-mix(in srgb,var(--g3) 12%,transparent)}.pv.is-armed .pv-g-line,.pv.is-armed .pv-g-line2{animation:pvFadeIn .9s ease-out var(--d) both}
+.pk--sci-c-spring{--pk-c:#1F6FB2;--pk-c2:#E07A1F;--pk-w:#E3EEF8}
+html.dark .pk--sci-c-spring{--pk-c:#8CBDEB;--pk-c2:#F3A35A;--pk-w:rgba(140,189,235,.14)}
+</style>
+<div class="pv pv-spring" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-sp-t pv-sp-d">
+    <title id="pv-sp-t">A spring stretches, then stops obeying Hooke's law</title>
+    <desc id="pv-sp-d">Masses of 100 g hang on a spring next to a ruler. The mean extensions lie on a straight line through the origin, so the spring constant is about 50 N/m; above about 10 N the graph curves upwards. One reading of 17.9 cm is ringed as a possible anomaly.</desc>
+<g class="pv-grid">
+<line x1="176" x2="376" y1="236" y2="236"/>
+<line x1="176" x2="376" y1="162.9" y2="162.9"/>
+<line x1="176" x2="376" y1="89.8" y2="89.8"/>
+<line x1="176" x2="176" y1="236" y2="46"/>
+<line x1="242.7" x2="242.7" y1="236" y2="46"/>
+<line x1="309.3" x2="309.3" y1="236" y2="46"/>
+<line x1="376" x2="376" y1="236" y2="46"/>
+</g><g class="pv-ax">
+<text x="169" y="240" text-anchor="end">0</text>
+<text x="169" y="166.9" text-anchor="end">10</text>
+<text x="169" y="93.8" text-anchor="end">20</text>
+<text x="176" y="253" text-anchor="middle">0</text>
+<text x="242.7" y="253" text-anchor="middle">4</text>
+<text x="309.3" y="253" text-anchor="middle">8</text>
+<text x="376" y="253" text-anchor="middle">12</text>
+</g>
+<line class="pv-axis" x1="176" x2="376" y1="236" y2="236"/>
+<line class="pv-axis" x1="176" x2="176" y1="236" y2="46"/>
+<text class="pv-small pv-muted" style="font-size:12px" x="276" y="269" text-anchor="middle">force (N)</text>
+<text class="pv-small pv-muted" style="font-size:12px" x="182" y="41">extension (cm)</text>
+<rect x="20" y="22" width="120" height="8" rx="3" fill="var(--pv-muted)"/>
+<g class="pv-sp-spring"><path d="M80 30 l0 8 l14 6 l-28 6 l28 6 l-28 6 l28 6 l-28 6 l28 6 l-28 6 l28 6 l-28 6 l28 6 l-28 6 l28 6 l-28 6 l28 6 l-28 6 l14 0 l0 8" fill="none" stroke="var(--g1)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g class="pv-sp-mass"><rect x="62" y="148" width="36" height="12" rx="3" fill="#D4A017" stroke="#7a5c08" stroke-width="1"/><rect x="62" y="161" width="36" height="12" rx="3" fill="#D4A017" stroke="#7a5c08" stroke-width="1"/><rect x="62" y="174" width="36" height="12" rx="3" fill="#D4A017" stroke="#7a5c08" stroke-width="1"/><rect x="62" y="187" width="36" height="12" rx="3" fill="#D4A017" stroke="#7a5c08" stroke-width="1"/></g>
+<line x1="80" x2="80" y1="142" y2="148" stroke="var(--pv-ink)" stroke-width="2"/>
+<rect x="118" y="34" width="20" height="200" rx="3" fill="#FDE68A" stroke="#CA8A04"/>
+<line x1="118" x2="128" y1="34" y2="34" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="42" y2="42" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="50" y2="50" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="58" y2="58" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="66" y2="66" stroke="#713f12" stroke-width="1"/><line x1="118" x2="128" y1="74" y2="74" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="82" y2="82" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="90" y2="90" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="98" y2="98" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="106" y2="106" stroke="#713f12" stroke-width="1"/><line x1="118" x2="128" y1="114" y2="114" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="122" y2="122" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="130" y2="130" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="138" y2="138" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="146" y2="146" stroke="#713f12" stroke-width="1"/><line x1="118" x2="128" y1="154" y2="154" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="162" y2="162" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="170" y2="170" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="178" y2="178" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="186" y2="186" stroke="#713f12" stroke-width="1"/><line x1="118" x2="128" y1="194" y2="194" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="202" y2="202" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="210" y2="210" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="218" y2="218" stroke="#713f12" stroke-width="1"/><line x1="118" x2="123" y1="226" y2="226" stroke="#713f12" stroke-width="1"/><line x1="118" x2="128" y1="234" y2="234" stroke="#713f12" stroke-width="1"/>
+<text class="pv-small pv-strong" x="80" y="214" text-anchor="middle" style="fill:var(--g2)">100 g each</text>
+<path class="pv-g-line" style="--d:1.6s" d="M176 236 L339.3 93"/>
+<path class="pv-g-line2" style="--d:2.4s" d="M323 107.4 L323.8 106.7 L324.8 105.9 L325.9 104.9 L327.2 103.8 L328.6 102.7 L330.1 101.4 L331.7 100.1 L333.3 98.7 L334.9 97.4 L336.4 96 L337.9 94.6 L339.3 93.3 L340.7 91.9 L342.1 90.6 L343.4 89.2 L344.8 87.9 L346.1 86.5 L347.5 85 L348.9 83.6 L350.2 82.1 L351.6 80.6 L352.9 79 L354.3 77.4 L355.7 75.7 L357.1 73.9 L358.6 71.9 L360.1 69.8 L361.7 67.6 L363.3 65.4 L364.9 63.2 L366.4 61 L367.8 59 L369.1 57.1 L370.2 55.4 L371.2 53.9 L372 52.8"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.20s" cx="192.3" cy="221.4" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.33s" cx="208.7" cy="207.3" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.46s" cx="225" cy="192.9" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.59s" cx="241.3" cy="179" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.72s" cx="257.7" cy="164.6" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.85s" cx="274" cy="149.8" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.98s" cx="290.3" cy="136.1" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:1.11s" cx="306.7" cy="121.5" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:1.24s" cx="323" cy="107.4" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:1.37s" cx="339.3" cy="93.3" r="4.5"/>
+<circle class="pv-g-p2 pv-a pv-pop" style="--d:1.50s" cx="355.7" cy="75.7" r="4.5"/>
+<circle class="pv-g-p2 pv-a pv-pop" style="--d:1.65s" cx="372" cy="52.8" r="4.5"/>
+<g class="pv-a pv-pop" style="--d:2.9s"><circle class="pv-g-odd" cx="274" cy="141.7" r="4.5"/><circle class="pv-g-ring" cx="274" cy="141.7" r="10"/></g>
+<text class="pv-small pv-strong pv-a" style="--d:3s;fill:var(--godd)" x="262" y="135.7" text-anchor="end">anomaly?</text>
+<text class="pv-small pv-strong pv-a" style="--d:3.4s;fill:var(--g1)" x="190" y="20">k ≈ 50 N/m</text>
+<text class="pv-small pv-strong pv-a" style="--d:3.6s;fill:var(--g2)" x="350" y="20" text-anchor="end">then it curves</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the spring animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
