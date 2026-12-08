@@ -18,6 +18,8 @@ tags:
 
 {{< myp-update note="Conference reports in 2026 call the replacement for the statement of inquiry the **central idea**." >}}
 
+> **Looking for what a statement of inquiry is, or how to write one?** Our [Statement of Inquiry guide](/statement-of-inquiry/) has the meaning, a visual formula, a builder and 40 Maths and Science examples. This post is about the next step: turning those statements into inquiry questions.
+
 
 ## Why This Matters
 

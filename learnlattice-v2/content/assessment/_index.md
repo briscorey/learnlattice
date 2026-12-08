@@ -2,6 +2,8 @@
 title: "Assessment Toolkit"
 description: "Free MYP assessment resources: rubric cards, annotated student exemplars, comment banks, and moderation guides for all four IB MYP criteria. Designed for mathematics and science teachers."
 url: "/assessment/"
+seo_title: "MYP Criteria A–D for Maths and Science | Assessment Toolkit"
+seo_description: "The four MYP Maths and MYP Sciences criteria in plain language: rubric cards, levels 1–8, annotated student examples and a comment bank. Free for teachers."
 layout: "assessment-hub"
 ---
 
@@ -12,6 +14,17 @@ Assessment in the IB Middle Years Programme can feel overwhelming: four criteria
 ### What You Will Find Here
 
 This toolkit includes rubric reference cards for all four MYP criteria ([A](/assessment/criterion-a/), [B](/assessment/criterion-b/), [C](/assessment/criterion-c/), [D](/assessment/criterion-d/)), each with plain-language descriptors and example student phrases at every level. We also provide annotated student exemplars showing real work at levels 3-4, 5-6, and 7-8, and a [comment bank](/assessment/comments/) for writing criterion-referenced feedback. The four rubric cards describe the **MYP Mathematics** criteria; MYP Sciences uses different criteria B, C and D (Inquiring and designing, Processing and evaluating, Reflecting on the impacts of science).
+
+### The MYP Criteria at a Glance
+
+| | MYP Mathematics | MYP Sciences |
+|---|---|---|
+| **A** | [Knowing and understanding](/blog/myp-math-criterion-a-complete-guide/) | [Knowing and understanding](/blog/myp-science-criterion-a-complete-guide/) |
+| **B** | [Investigating patterns](/blog/myp-math-criterion-b-complete-guide/) | [Inquiring and designing](/blog/myp-science-criterion-b-complete-guide/) |
+| **C** | [Communicating](/blog/myp-math-criterion-c-complete-guide/) | [Processing and evaluating](/blog/myp-science-criterion-c-complete-guide/) |
+| **D** | [Applying mathematics in real-life contexts](/blog/myp-math-criterion-d-complete-guide/) | [Reflecting on the impacts of science](/blog/myp-science-criterion-d-complete-guide/) |
+
+Each criterion is marked from 0 to 8. Each link opens a full teacher's guide with the strands, what each level looks like and example tasks.
 
 ### Why This Matters
 
