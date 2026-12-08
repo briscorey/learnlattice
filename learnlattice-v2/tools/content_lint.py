@@ -813,7 +813,7 @@ class Linter:
         self.lint_mark_total(page, lines, off)
 
     # ---- Pack pilot: the summary card (layouts/partials/pack-summary.html)
-    SC_KEYS = {"visual", "steps", "level_top"}
+    SC_KEYS = {"visual", "steps", "level_top", "materials"}  # materials: optional, a short list (science packs)
 
     def summary_card_problems(self, page, sc):
         """Problems with a summary_card block. The diagram partial lists, in a `pack-check:` comment,
@@ -824,7 +824,7 @@ class Linter:
         out = []
         extra = set(sc) - self.SC_KEYS
         if extra:
-            out.append("summary_card has unknown key(s) %s (allowed: visual, steps, level_top)" % ", ".join(sorted(map(str, extra))))
+            out.append("summary_card has unknown key(s) %s (allowed: visual, steps, level_top, materials)" % ", ".join(sorted(map(str, extra))))
         visual = str(sc.get("visual") or "")
         partial = os.path.join(self.root, "layouts", "partials", "pack-visuals", visual + ".html")
         if not re.match(r"^[a-z0-9][a-z0-9-]*$", visual):
@@ -849,6 +849,14 @@ class Linter:
                     out.append("summary_card.steps has an empty step")
                 elif n > 14:
                     out.append("summary_card step has %d words (keep it under about 12): %s" % (n, s[:80]))
+        mats = sc.get("materials")
+        if mats is not None:
+            if not isinstance(mats, list) or not 1 <= len(mats) <= 8 or not all(isinstance(x, str) and x.strip() for x in mats):
+                out.append("summary_card.materials must be a list of 1 to 8 short items")
+            else:
+                for x in mats:
+                    if len(x.split()) > 6:
+                        out.append("summary_card.materials item has %d words (keep each to about 4): %s" % (len(x.split()), x[:60]))
         top = sc.get("level_top")
         if not isinstance(top, str) or not top.strip():
             out.append("summary_card.level_top is missing (one line on what a level 7–8 response does)")

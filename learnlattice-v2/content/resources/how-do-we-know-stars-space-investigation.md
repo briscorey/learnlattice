@@ -83,11 +83,7 @@ misconceptions:
   why: We cannot visit them to check
   truth: Spectroscopy analyses the light from a star. Each element absorbs specific
     wavelengths, leaving a unique fingerprint. We KNOW what stars are made of.
-timeline: '0-5 min: Hold a torch at the end of the playground. Is it dim because it
-  is far or because it is weak? | 5-15 min: Star data table: what can we measure
-  vs what must we infer? | 15-30 min: Groups investigate the distance-brightness relationship.
-  | 30-40 min: Colour equals temperature: the glowing wire demonstration. | 40-50
-  min: How do we know what we cannot visit?'
+timeline: 'Lesson 1, 0-10 min: The Comte quote and the prism or grating demonstration | Lesson 1, 10-20 min: Colour and temperature: the glowing wire | Lesson 1, 20-50 min: Part A Wien calculations | Lesson 2, 0-25 min: Part B spectral detective | Lesson 2, 25-50 min: Part C exoplanet wobble graph | Lesson 3, 0-40 min: Part D the Comte problem (Criterion D) | Lesson 3, 40-50 min: Exit ticket'
 sentence_starters:
   describing:
   - From Earth we can observe...
@@ -109,20 +105,34 @@ listen_for:
   phrase: Apparent brightness follows an inverse square law; doubling the distance
     quarters the brightness, so we can calculate distance if we know the true luminosity
 journal_prompts:
-- What impressed you most about how scientists study stars?
-- Why is it remarkable that we know what stars are made of?
-- What assumptions do astronomers have to make?
-- What question about space do you most want answered?
-seo_title: "How Do We Know What Stars Are Made Of? | LearnLattice"
-seo_description: "The nearest star beyond our Sun is 40 trillion kilometres away. We will never visit it. Yet we know its temperature, its age, its chemical composition…"
+- Comte said we could never know what stars are made of. What do people say is impossible to know today?
+- Helium was found in the Sun before it was found on Earth. How could that happen?
+- Which is stronger evidence for a planet you will never see: a photo or a wobble graph? Why?
+- What assumption about light do astronomers make when they compare starlight with a laboratory lamp?
+seo_title: "How Do We Know What Stars Are Made Of? Spectroscopy and Star Colour Investigation | MYP Grades 8–9"
+seo_description: "Free MYP space science investigation for Grades 8–9: Wien's law star colours, matching absorption lines to elements, an exoplanet wobble graph and the Comte problem. Rubric, answers and a Word pack."
+owner_review: true
+summary_card:
+  visual: star-spectrum
+  steps:
+    - "Use Wien's law to link a star's colour to its temperature"
+    - "Match dark lines in starlight to elements"
+    - "Graph a star's wobble to find a hidden planet"
+  level_top: "Reads spectra as evidence, explains why a missing line is not a missing element, and judges what the wobble can and cannot tell us"
+  materials:
+    - "Calculator"
+    - "Diffraction grating or prism"
+    - "Spectrum data tables"
+    - "Graph paper"
 exit_ticket:
 - "A star looks red. Another looks blue-white. Which is hotter, and how do you know without visiting either?"
 - "Explain in two sentences how a dark line in the Sun's spectrum tells us an element is there."
-- "Rate your confidence: 1 (not sure) to 5 (totally got it)."
+- "A planet makes its star wobble every 20 days. What can you say about the planet's orbit?"
 differentiated:
   approaching: "Complete Part A for the Sun and Betelgeuse only, using the worked example as a model, and match two element spectra in Part B."
   meeting: "Complete Parts A to C, including the Wien calculations and the wobble graph, and explain each result in a sentence."
   exceeding: "Complete all parts, then explain why Q3 of Part C cannot give the planet's exact mass and what extra observation would."
+pack_docx: /downloads/packs/how-do-we-know-stars-space-investigation.docx
 ---
 
 ## The Hook
@@ -272,13 +282,26 @@ When light from a hot source passes through a cool gas, specific wavelengths are
 
 If a light source moves toward or away from an observer, the wavelength appears compressed (blue-shifted) or stretched (red-shifted).
 
-**Cosmological implication:** In 1929, Edwin Hubble discovered that almost all distant galaxies show red-shifted spectra: they are moving away from us. The farther they are, the faster they recede. This is the evidence that the universe is expanding.
+**Cosmological implication:** Astronomers in the 1910s and 1920s found that almost all distant galaxies show red-shifted spectra: they are moving away from us. In 1929 Edwin Hubble showed that the farther they are, the faster they recede. This is key evidence that the universe is expanding.
 
 **Exoplanet detection:** When a planet orbits a star, the star "wobbles" slightly. This wobble produces a rhythmic Doppler shift in the star's spectrum. By measuring this shift, astronomers can detect planets they have never directly seen: inferring mass, orbital period, and minimum distance.
 
 ---
 
 ## Investigation Tasks
+
+**The big question.** No one has ever visited a star. Your task is to work out what starlight can tell us about a star's temperature, what it is made of and whether it has planets.
+
+### Equipment
+
+- Calculator and graph paper
+- A diffraction grating or prism, and a filament lamp; your teacher may also show sodium or hydrogen lamps
+- The spectrum data tables in Part B
+
+### Safety
+
+- Never look at the Sun, with or without a prism, grating, binoculars or telescope: it can blind you in seconds. Use lamps or printed solar spectra instead.
+- Gas discharge lamps use high voltage: only your teacher sets them up and switches them on.
 
 ### Part A: The Colour-Temperature Connection
 
@@ -300,13 +323,29 @@ Using Wien's Law (\\(\lambda_{\text{max}} = b/T\\) where \\(b = 2.9 \times 10^{-
 
 ### Part B: The Spectral Detective
 
-You are given four spectra (provided on the insert sheet): two unknown stellar spectra (Star X and Star Y) and the laboratory emission spectra of hydrogen, calcium, sodium, iron, and helium.
+Each element absorbs and emits light only at its own set of wavelengths. These are measured in the laboratory (wavelengths in nanometres, nm):
 
-For each unknown star:
-1. Match the absorption lines in the stellar spectrum to the laboratory emission spectra.
+| Element | Laboratory lines (nm) |
+|---|---|
+| Hydrogen | 410.2, 434.0, 486.1, 656.3 |
+| Helium | 447.1, 501.6, 587.6, 667.8 |
+| Sodium | 589.0, 589.6 |
+| Calcium | 393.4, 396.8, 422.7 |
+| Iron | 404.6, 438.4, 495.8, 527.0, 532.8 |
+
+These are the dark (absorption) lines measured in the light from two stars:
+
+| Star | Strong dark lines (nm) | Weak dark lines (nm) |
+|---|---|---|
+| Star X | 410.2, 434.0, 486.1, 656.3 | 393.4 |
+| Star Y | 393.4, 396.8, 422.7, 527.0, 589.0, 589.6 | 404.6, 438.4, 486.1, 532.8, 656.3 |
+
+For each star:
+1. Match the dark lines in the stellar spectrum to the laboratory lines.
 2. List which elements are present in each star's atmosphere.
-3. Star X has strong hydrogen lines and weak calcium lines. Star Y has weak hydrogen lines and strong calcium and iron lines. What does this suggest about the relative temperatures of the two stars? (Hint: hydrogen absorption lines are strongest at intermediate temperatures ~10,000 K; calcium lines strengthen at cooler temperatures.)
+3. Star X has strong hydrogen lines and weak calcium lines. Star Y has weak hydrogen lines and strong calcium and iron lines. What does this suggest about the relative temperatures of the two stars? (Hint: hydrogen absorption lines are strongest at about 10,000 K; calcium lines strengthen at cooler temperatures.)
 4. One of these stars is similar to the Sun. Which one? Justify your identification.
+5. Neither star shows helium lines, yet helium is the second most common element in stars. Suggest why there are no helium lines. What does this tell you about using a missing line as evidence?
 
 ### Part C: The Exoplanet Wobble
 
@@ -331,10 +370,6 @@ The radial velocity method for detecting exoplanets works as follows: a planet's
 4. Using Kepler's Third Law (\\(T^2 \propto r^3\\)), compare this planet's orbital period with Earth's 365 days. Is this planet closer to or farther from its star than Earth is from the Sun? Estimate how many times closer.
 5. Given its orbital distance and a star similar to the Sun: would liquid water be possible on the surface? Explain.
 
-> **Teacher answers (Part A):** Betelgeuse 8.29 × 10⁻⁷ m = 829 nm (infrared, looks red); Sun 5.02 × 10⁻⁷ m = 502 nm (visible, blue-green); Sirius 2.90 × 10⁻⁷ m = 290 nm (ultraviolet, looks white); Rigel 2.42 × 10⁻⁷ m = 242 nm (ultraviolet, looks blue-white); Eta Carinae A 8.29 × 10⁻⁸ m = 83 nm (ultraviolet). Q2: Betelgeuse still emits plenty of red visible light either side of its infrared peak. Q3: T = 2.9 × 10⁻³ ÷ 555 × 10⁻⁹ ≈ 5,225 K, close to the Sun's temperature.
->
-> **Teacher answers (Part C):** the velocity repeats every 50 days, so the period is 50 days: the planet's orbital period. Q3: no. For the same planet mass, a 50-day orbit produces a wobble about 4.4 times faster than Jupiter's 12-year orbit, so 19 m/s means only about a third of Jupiter's mass (and that is a minimum, because we may see the orbit tilted). Q4: r is proportional to T to the power 2/3: (50/365)^(2/3) ≈ 0.27, so the planet is about 0.27 times Earth's distance, roughly 3.8 times closer, and inside Mercury's orbit (0.39). Q5: no, far too hot for liquid water at that distance from a Sun-like star.
-
 ### Part D: The Comte Problem (Criterion D)
 
 Return to the Auguste Comte quote from the hook:
@@ -345,6 +380,49 @@ Return to the Auguste Comte quote from the hook:
 2. The discovery that proved Comte wrong, spectroscopy, came from laboratory physics and chemistry, not astronomy. What does this suggest about the relationship between different scientific disciplines?
 3. We now know the chemical composition, temperature, age, distance, mass, luminosity, and rotational speed of thousands of stars: all without ever leaving Earth. Choose one of these properties and explain in detail how it is determined from light analysis.
 4. Reflect: what might a present-day version of Comte's statement look like? What do we currently believe is "permanently beyond our reach" in understanding the universe? Is there a good reason to be sceptical of such claims?
+
+---
+
+## Task-Specific Rubric
+
+Parts A and B are marked with Criterion A, Part C with Criterion C and Part D with Criterion D. Your teacher finds the level that best fits your work for each criterion.
+
+| Level | Criterion A (Parts A and B) | Criterion C (Part C) | Criterion D (Part D) |
+|---|---|---|---|
+| 1–2 | Recalls that hotter stars look bluer; matches some lines | Plots some points; says the velocity goes up and down | States how spectroscopy is used; names one effect of the discovery |
+| 3–4 | Most Wien calculations correct; identifies the elements in both stars | Correct graph; finds the period; says what it represents | Describes how a laboratory technique was used for stars; outlines one implication |
+| 5–6 | All calculations with units and regions; links line strengths to temperature; picks the Sun-like star with a reason | Explains the period and the size of the wobble; outlines why the planet's mass is uncertain | Discusses Comte's reasoning and the link between disciplines; uses scientific language accurately |
+| 7–8 | Applies the ideas to unfamiliar cases (the missing helium lines, the 555 nm star) and makes supported judgements | Uses Kepler's third law to estimate the orbit; discusses the limits of the data (sampling, minimum mass, tilt) | Explains in detail how one property is found from light; evaluates a present-day claim of the impossible; cites sources |
+
+## Marking Guide
+
+### Part A
+
+1. Betelgeuse 8.29 × 10⁻⁷ m = 829 nm (infrared, looks red); Sun 5.02 × 10⁻⁷ m = 502 nm (visible, blue-green); Sirius 2.90 × 10⁻⁷ m = 290 nm (ultraviolet, looks white); Rigel 2.42 × 10⁻⁷ m = 242 nm (ultraviolet, looks blue-white); Eta Carinae A 8.29 × 10⁻⁸ m = 83 nm (ultraviolet).
+2. Betelgeuse still emits plenty of red visible light either side of its infrared peak.
+3. T = 2.9 × 10⁻³ ÷ 555 × 10⁻⁹ ≈ 5,225 K, close to the Sun's temperature. Our eyes are most sensitive where the Sun gives the most light, which makes sense for eyes that evolved in sunlight (strong answers note this is a suggestion, not proof).
+
+### Part B
+
+- **Questions 1 and 2:** Star X: hydrogen (410.2, 434.0, 486.1, 656.3) and a little calcium (393.4). Star Y: calcium (393.4, 396.8, 422.7), iron (404.6, 438.4, 527.0, 532.8), sodium (589.0, 589.6) and hydrogen (486.1, 656.3).
+3. Star X is hotter (about 10,000 K, where hydrogen lines are strongest). Star Y is cooler: its calcium, iron and sodium lines are strong and its hydrogen lines weak.
+4. Star Y: like the Sun, it shows strong calcium, sodium and iron lines with weaker hydrogen lines.
+5. Helium only makes visible absorption lines in hotter stars (above roughly 11,000 K, strongest at about 20,000 K), so in cooler stars it is there but makes no visible lines. A missing line does not prove a missing element: the conditions must be right for the line to form. (Helium was first found in 1868 from a bright line in light from the Sun's outer layers, seen during a solar eclipse.)
+
+### Part C
+
+1. A repeating up-and-down (wave-shaped) pattern between about +19 and −19 m/s.
+2. The velocity repeats every 50 days, so the period is 50 days: the planet's orbital period.
+3. No. For the same planet mass, a 50-day orbit produces a wobble about 4.4 times faster than Jupiter's 12-year orbit, so 19 m/s means only about a third of Jupiter's mass (and that is a minimum, because we may see the orbit tilted).
+4. r is proportional to T to the power 2/3: (50/365)^(2/3) ≈ 0.27, so the planet is about 0.27 times Earth's distance, roughly 3.8 times closer, and inside Mercury's orbit (0.39).
+5. No: at that distance from a Sun-like star it is far too hot for liquid water.
+
+### Part D
+
+1. Comte assumed that knowing composition needs a sample. That was reasonable in 1835: no method could analyse anything without touching it.
+2. Discoveries in one science (laboratory spectroscopy, physics and chemistry) can transform another (astronomy).
+3. For example temperature (colour and Wien's law), composition (absorption lines), motion (Doppler shift of the lines), distance (parallax). Strong answers describe the measurement step by step.
+4. Accept reasoned examples: what dark matter is, the first moments of the universe, the inside of black holes, life on exoplanets. Strong answers distinguish "not possible yet" from "impossible in principle".
 
 ---
 
@@ -367,7 +445,7 @@ Return to the Auguste Comte quote from the hook:
 |-----------------------------|----------------|
 | "We can see stars because they're bright" | We see stars because they emit electromagnetic radiation in visible wavelengths. Stars also emit strongly at wavelengths we cannot see (ultraviolet, X-ray, infrared), and some are best studied outside the visible spectrum |
 | "Redshift means the light is actually red" | Redshift means the spectral lines have been shifted to longer wavelengths. A blue star moving away from us at ordinary speeds is redshifted by a tiny amount: it still looks blue, but its lines sit at slightly longer wavelengths than in a laboratory |
-| "Telescopes make things look bigger" | Larger telescopes primarily collect more light (enabling detection of fainter objects): the resolution increase is secondary |
+| "Telescopes are mainly for making things look bigger" | Stars are so far away that even large telescopes show most of them as points. A bigger telescope's main job is to collect more light, so fainter objects can be seen and their light split into a spectrum; it also shows finer detail |
 | "We can see what stars look like right now" | Light takes time to travel. When we observe a star 100 light-years away, we see it as it was 100 years ago. The Andromeda Galaxy appears as it was 2.5 million years ago. |
 | "Scientists are making assumptions about star composition: they might be wrong" | Spectroscopic identification of elements is done by matching precise wavelengths to laboratory measurements. Hydrogen in a star absorbs at exactly the same wavelengths as hydrogen in a laboratory tube on Earth. This is reproducible, universal physics. |
 

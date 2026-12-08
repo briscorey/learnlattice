@@ -1,0 +1,73 @@
+{{- /* Bouncing ball: the level 7–8 plan from the page. A metre rule with the six drop heights (20 to 120 cm),
+     a ball released from 100 cm that falls and bounces back up part of the way (the bounce height is drawn as a
+     sketch, no value claimed), a phone on a tripod level with the bounce to cut parallax, and the four Criterion B
+     strands lighting up in turn: problem, hypothesis, variables and data, method.
+     pack-check: "Part (i): The problem (strand i)" "Part (ii): Hypothesis (strand ii)" "Part (iii): Variables and data (strand iii)" "Part (iv): Method (strand iv)" "20, 40, 60, 80, 100 and 120 cm" "to reduce parallax error" */ -}}
+{{- $y0 := 236.0 -}}{{- $k := 1.6 -}}
+<style>
+.pk--bounce-plan{--pk-c:#2E7A4C;--pk-c2:#1F6FB2;--pk-w:#DFF3E6}
+html.dark .pk--bounce-plan{--pk-c:#8FD1A8;--pk-c2:#8CBDEB;--pk-w:rgba(143,209,168,.14)}
+.pv-bp .bp-wall{fill:color-mix(in srgb,var(--pv-d) 7%,var(--pv-paper))}
+.pv-bp .bp-floor{fill:color-mix(in srgb,var(--pv-b) 30%,var(--pv-paper))}
+.pv-bp .bp-rule{fill:#FDE68A;stroke:#B45309;stroke-width:1}
+.pv-bp .bp-tick{stroke:#92400E;stroke-width:1.2}
+.pv-bp .bp-num{font-size:11px;font-weight:700;fill:#92400E}
+html.dark .pv-bp .bp-num{fill:#FCD34D}
+.pv-bp .bp-mark{fill:#2E7A4C}
+.pv-bp .bp-ball{fill:#C6E03A;stroke:#6B8E00;stroke-width:1.4}
+.pv-bp .bp-seam{fill:none;stroke:#fff;stroke-width:1.4}
+.pv-bp .bp-ghost{fill:none;stroke:#6B8E00;stroke-width:1.2;stroke-dasharray:3 3;opacity:.7}
+.pv-bp .bp-path{fill:none;stroke:var(--pv-muted);stroke-width:1.4;stroke-dasharray:4 4}
+.pv-bp .bp-phone{fill:var(--pv-ink)}
+.pv-bp .bp-lens{fill:#38BDF8}
+.pv-bp .bp-sight{stroke:#38BDF8;stroke-width:1.4;stroke-dasharray:5 4}
+.pv-bp .bp-s{font-size:11.5px;fill:var(--pv-muted)}
+.pv-bp .bp-chip{stroke-width:1.4}
+.pv-bp .bp-ct{font-size:12.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-bp .bp-cn{font-size:12px;font-weight:700;fill:#fff}
+.pv.is-armed .bp-drop{animation:bpDrop 2.2s cubic-bezier(.45,0,.55,1) .3s both}
+@keyframes bpDrop{0%{transform:translateY(0)}38%{transform:translateY({{ printf "%.0f" (mul 100.0 $k) }}px);animation-timing-function:cubic-bezier(.2,.6,.4,1)}100%{transform:translateY({{ printf "%.0f" (mul 41.0 $k) }}px)}}
+</style>
+<div class="pv pv-bp" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-bp-t pv-bp-d">
+    <title id="pv-bp-t">Planning the bouncing ball investigation</title>
+    <desc id="pv-bp-d">A metre rule on a wall marked at the six drop heights, 20 to 120 cm. A tennis ball is released from 100 cm, hits the floor and bounces back up part of the way. A phone on a tripod films the bounce level with it, to reduce parallax error. Four chips show the Criterion B strands: i the problem, ii the hypothesis, iii variables and data, iv the method.</desc>
+    <rect class="bp-wall" x="4" y="4" width="232" height="{{ $y0 }}" rx="12"/>
+    <rect class="bp-floor" x="4" y="{{ $y0 }}" width="232" height="10" rx="3"/>
+    <rect class="bp-rule" x="30" y="{{ sub $y0 (mul 125.0 $k) }}" width="18" height="{{ mul 125.0 $k }}"/>
+    {{- range $h := slice 20 40 60 80 100 120 }}
+      {{- $y := sub $y0 (mul (float $h) $k) }}
+    <line class="bp-tick" x1="40" x2="48" y1="{{ $y }}" y2="{{ $y }}"/>
+    <text class="bp-num" x="26" y="{{ add $y 4 }}" text-anchor="end">{{ $h }}</text>
+    <circle class="bp-mark pv-a pv-pop" style="--d:{{ printf "%.2f" (div (float $h) 300.0) }}s" cx="54" cy="{{ $y }}" r="3"/>
+    {{- end }}
+    {{- $top := sub $y0 (mul 100.0 $k) }}
+    <path class="bp-path" d="M100 {{ add $top 8 }} V{{ sub $y0 8 }} M110 {{ sub $y0 8 }} V{{ sub $y0 (mul 59.0 $k) }}"/>
+    <circle class="bp-ghost" cx="110" cy="{{ printf "%.0f" (sub (sub $y0 (mul 59.0 $k)) 8.0) }}" r="8"/>
+    <g class="bp-drop">
+      <circle class="bp-ball" cx="100" cy="{{ sub $top 0 }}" r="8"/>
+      <path class="bp-seam" d="M93 {{ sub $top 3 }} q7 5 14 0"/>
+    </g>
+    <text class="bp-s" x="118" y="{{ add $top 4 }}">drop: 100 cm</text>
+    <text class="bp-s" x="122" y="{{ printf "%.0f" (sub (sub $y0 (mul 59.0 $k)) 22.0) }}">bounce height</text>
+    <!-- camera -->
+    <line class="bp-sight pv-a" style="--d:2.4s" x1="54" x2="200" y1="{{ printf "%.0f" (sub $y0 (mul 59.0 $k)) }}" y2="{{ printf "%.0f" (sub $y0 (mul 59.0 $k)) }}"/>
+    <rect class="bp-phone" x="200" y="{{ printf "%.0f" (sub (sub $y0 (mul 59.0 $k)) 12.0) }}" width="14" height="24" rx="3"/>
+    <circle class="bp-lens" cx="204" cy="{{ printf "%.0f" (sub $y0 (mul 59.0 $k)) }}" r="2.6"/>
+    <path class="bp-tick" d="M207 {{ printf "%.0f" (add (sub $y0 (mul 59.0 $k)) 12.0) }} L196 {{ $y0 }} M207 {{ printf "%.0f" (add (sub $y0 (mul 59.0 $k)) 12.0) }} L218 {{ $y0 }}"/>
+    <text class="bp-s" x="120" y="266">camera level with the bounce</text>
+    <text class="bp-s" x="120" y="282">cuts parallax error</text>
+
+    {{- range $i, $c := slice (slice "i" "Problem" "#1F6FB2") (slice "ii" "Hypothesis" "#7B3FBF") (slice "iii" "Variables, data" "#C0186A") (slice "iv" "Method" "#2E7A4C") }}
+      {{- $y := add 30 (mul $i 58) }}
+    <g class="pv-a" style="--d:{{ printf "%.2f" (add 2.8 (mul 0.45 (float $i))) }}s">
+      <rect class="bp-chip" x="248" y="{{ $y }}" width="144" height="44" rx="12" style="fill:color-mix(in srgb,{{ index $c 2 }} 12%,var(--pv-paper));stroke:{{ index $c 2 }}"/>
+      <circle cx="270" cy="{{ add $y 22 }}" r="13" style="fill:{{ index $c 2 }}"/>
+      <text class="bp-cn" x="270" y="{{ add $y 26 }}" text-anchor="middle">{{ index $c 0 }}</text>
+      <text class="bp-ct" x="290" y="{{ add $y 26 }}">{{ index $c 1 }}</text>
+    </g>
+    {{- end }}
+    <text class="bp-s" x="320" y="18" text-anchor="middle">Criterion B strands</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the bouncing ball animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

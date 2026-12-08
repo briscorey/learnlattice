@@ -1,0 +1,90 @@
+{{- /* Rusting race: the page's five tubes (tap water; boiled water under oil, bunged; dry air over calcium
+     chloride, bunged; salt water; greased nail in tap water). The days tick from 1 to 5 while rust spreads on
+     the nails, then a bar chart of the Day 5 rust scores grows. The scores are the typical result described in
+     "What you should find" (salt most, tap water clearly, boiled water and oil a little, dry air and greased
+     nail none), on the page's 0 to 4 rust scale.
+     pack-check: "Tap water (half-filled)" "Boiled, cooled water" "anhydrous calcium chloride" "Salt water (1 level teaspoon, about 5 g, per 100 mL)" "Nail coated in petroleum jelly, in tap water" "| 4 | Covered in rust, flakes in the tube |" */ -}}
+{{- $names := slice "Tap water" "Boiled + oil" "Dry air" "Salt water" "Greased" -}}
+{{- $score := slice 3 1 0 4 0 -}}
+{{- $cols := slice "#3B82F6" "#0EA5E9" "#A3A3A3" "#14B8A6" "#8B5CF6" -}}
+<style>
+.pk--rust-tubes{--pk-c:#B45309;--pk-c2:#0F766E;--pk-w:#FEF0DC}
+html.dark .pk--rust-tubes{--pk-c:#F5B062;--pk-c2:#5EC8B8;--pk-w:rgba(245,176,98,.14)}
+.pv-rt .rt-glass{fill:color-mix(in srgb,#fff 55%,transparent);stroke:var(--pv-ink);stroke-width:2}
+html.dark .pv-rt .rt-glass{fill:rgba(255,255,255,.04)}
+.pv-rt .rt-water{fill:#7CC4F2;opacity:.75}
+.pv-rt .rt-salt{fill:#5ED3C3;opacity:.75}
+.pv-rt .rt-oil{fill:#F5C542}
+.pv-rt .rt-cacl{fill:#F1F5F9;stroke:#CBD5E1}
+.pv-rt .rt-cotton{fill:#fff;stroke:#CBD5E1}
+html.dark .pv-rt .rt-cacl{fill:#334155}html.dark .pv-rt .rt-cotton{fill:#475569}
+.pv-rt .rt-bung{fill:#7C2D12}
+.pv-rt .rt-nail{fill:#94A3B8;stroke:#64748B;stroke-width:1}
+.pv-rt .rt-grease{fill:none;stroke:#C4B5FD;stroke-width:4;opacity:.8}
+.pv-rt .rt-rust{fill:#C2410C}
+.pv-rt .rt-n{font-size:12px;font-weight:700;fill:var(--pv-ink)}
+.pv-rt .rt-num{font-size:12px;font-weight:700;fill:#fff}
+.pv-rt .rt-day{font:700 15px 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;fill:var(--pv-b)}
+.pv-rt .rt-bar{transform-box:fill-box;transform-origin:50% 100%}
+.pv-rt .rt-sc{font-size:13px;font-weight:700;fill:var(--pv-ink)}
+.pv-rt .rt-key{font-size:12px;fill:var(--pv-muted)}
+.pv.is-armed .rt-rust{animation:rtRust 3.2s linear .3s both}
+.pv.is-armed .rt-bar{animation:rtGrow .6s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes rtRust{from{opacity:0}to{opacity:var(--o)}}
+@keyframes rtGrow{from{transform:scaleY(0)}to{transform:none}}
+.pv.is-armed .rt-d1{animation:rtD1 3.4s linear .3s both}
+.pv.is-armed .rt-d2{animation:rtD2 3.4s linear .3s both}
+.pv.is-armed .rt-d3{animation:rtD3 3.4s linear .3s both}
+.pv.is-armed .rt-d4{animation:rtD4 3.4s linear .3s both}
+.pv.is-armed .rt-d5{animation:rtD5 3.4s linear .3s both}
+@keyframes rtD1{0%,19%{opacity:1}20%,100%{opacity:0}}
+@keyframes rtD2{0%,19%{opacity:0}20%,39%{opacity:1}40%,100%{opacity:0}}
+@keyframes rtD3{0%,39%{opacity:0}40%,59%{opacity:1}60%,100%{opacity:0}}
+@keyframes rtD4{0%,59%{opacity:0}60%,79%{opacity:1}80%,100%{opacity:0}}
+@keyframes rtD5{0%,79%{opacity:0}80%,100%{opacity:1}}
+</style>
+<div class="pv pv-rt" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-rt-t pv-rt-d">
+    <title id="pv-rt-t">Five nails, five conditions, one week</title>
+    <desc id="pv-rt-d">Five test tubes, each with an iron nail: tap water; boiled water under a layer of oil with a bung; dry air above calcium chloride with a bung; salt water; and a nail coated in petroleum jelly in tap water. Over five days the nails in tap water and salt water rust, salt water most. A bar chart of Day 5 rust scores on a 0 to 4 scale shows tap water 3, boiled water and oil 1, dry air 0, salt water 4 and the greased nail 0.</desc>
+    <text class="rt-day rt-d1" x="18" y="20" opacity="0">Day 1</text>
+    <text class="rt-day rt-d2" x="18" y="20" opacity="0">Day 2</text>
+    <text class="rt-day rt-d3" x="18" y="20" opacity="0">Day 3</text>
+    <text class="rt-day rt-d4" x="18" y="20" opacity="0">Day 4</text>
+    <text class="rt-day rt-d5" x="18" y="20">Day 5</text>
+    {{- range $i, $n := $names }}
+      {{- $x := add 26 (mul $i 76) -}}{{- $cx := add $x 18 -}}{{- $s := index $score $i }}
+    <g>
+      {{- if ne $i 2 }}
+      <rect class="{{ if eq $i 3 }}rt-salt{{ else }}rt-water{{ end }}" x="{{ add $x 2 }}" y="{{ if eq $i 1 }}92{{ else }}86{{ end }}" width="32" height="{{ if eq $i 1 }}66{{ else }}72{{ end }}" rx="2"/>
+      {{- end }}
+      {{- if eq $i 1 }}<rect class="rt-oil" x="{{ add $x 2 }}" y="82" width="32" height="10"/>{{ end }}
+      {{- if eq $i 2 }}<rect class="rt-cacl" x="{{ add $x 2 }}" y="132" width="32" height="26"/><rect class="rt-cotton" x="{{ add $x 2 }}" y="120" width="32" height="12" rx="5"/>{{ end }}
+      {{- $top := cond (eq $i 2) 56 50 -}}{{- $bot := cond (eq $i 2) 118 152 }}
+      <rect class="rt-nail" x="{{ sub $cx 3 }}" y="{{ $top }}" width="6" height="{{ sub $bot $top }}" rx="1.5"/>
+      <rect class="rt-nail" x="{{ sub $cx 8 }}" y="{{ sub $top 4 }}" width="16" height="5" rx="2"/>
+      {{- if eq $i 4 }}<rect class="rt-grease" x="{{ sub $cx 4 }}" y="{{ $top }}" width="8" height="{{ sub $bot $top }}" rx="3"/>{{ end }}
+      {{- if gt $s 0 }}
+      <g class="rt-rust" style="--o:{{ printf "%.2f" (add 0.35 (mul 0.16 (float $s))) }}">
+        {{- range $k := seq 1 (mul $s 3) }}
+        <circle cx="{{ add (sub $cx 4) (mod (mul $k 5) 9) }}" cy="{{ sub $bot (mul $k 8) }}" r="{{ add 2 (mod $k 3) }}"/>
+        {{- end }}
+      </g>
+      {{- end }}
+      <path class="rt-glass" d="M{{ $x }} 34 v118 a18 18 0 0 0 36 0 v-118"/>
+      {{- if or (eq $i 1) (eq $i 2) }}<rect class="rt-bung" x="{{ sub $x 3 }}" y="24" width="42" height="14" rx="3"/>{{ end }}
+      <text class="rt-n" x="{{ $cx }}" y="188" text-anchor="middle">{{ $n }}</text>
+    </g>
+    {{- end }}
+    <line class="pv-axis" x1="18" x2="392" y1="286" y2="286"/>
+    <text class="rt-key" x="18" y="206">Day 5 rust score (0 to 4)</text>
+    {{- range $i, $n := $names }}
+      {{- $x := add 26 (mul $i 76) -}}{{- $s := index $score $i }}
+      {{- if gt $s 0 }}
+    <rect class="rt-bar" style="--d:{{ printf "%.2f" (add 3.8 (mul 0.15 (float $i))) }}s;fill:{{ index $cols $i }}" x="{{ sub $x 2 }}" y="{{ sub 286 (mul $s 17) }}" width="40" height="{{ mul $s 17 }}" rx="5"/>
+      {{- end }}
+    <text class="rt-sc pv-a" style="--d:{{ printf "%.2f" (add 4.2 (mul 0.15 (float $i))) }}s" x="{{ add $x 18 }}" y="{{ sub 280 (mul $s 17) }}" text-anchor="middle">{{ $s }}</text>
+    {{- end }}
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the rusting animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

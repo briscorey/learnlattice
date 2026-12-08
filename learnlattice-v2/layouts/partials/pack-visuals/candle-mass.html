@@ -1,0 +1,103 @@
+{{- /* Disappearing candle: the page's two balances. In open air the candle burns for 5 minutes, carbon
+     dioxide and water vapour rise away, oxygen comes in, and the reading falls by 0.8 g. In the sealed jar
+     the flame goes out and the reading does not move. Then the mass ledger from Checkpoint 1: 0.8 g of
+     wax + about 2.8 g of oxygen = about 3.6 g of gases (bars drawn to scale, 40 px per gram).
+     pack-check: "The candle lost 0.8 g in 5 minutes" "about 3.6 g" "about 2.8 g of oxygen" "within a minute or so" */ -}}
+<style>
+.pk--candle-mass{--pk-c:#C2410C;--pk-c2:#7B3FBF;--pk-w:#FDE9DD}
+html.dark .pk--candle-mass{--pk-c:#F4A06B;--pk-c2:#C4A3F0;--pk-w:rgba(244,160,107,.14)}
+.pv-cm .cm-panel{stroke-width:1.4}
+.pv-cm .cm-open{fill:color-mix(in srgb,var(--pv-b) 9%,var(--pv-paper));stroke:color-mix(in srgb,var(--pv-b) 40%,transparent)}
+.pv-cm .cm-seal{fill:color-mix(in srgb,var(--pv-d) 9%,var(--pv-paper));stroke:color-mix(in srgb,var(--pv-d) 40%,transparent)}
+.pv-cm .cm-h{font-size:14px;font-weight:700}
+.pv-cm .cm-h1{fill:var(--pv-b)}.pv-cm .cm-h2{fill:var(--pv-d)}
+.pv-cm .cm-bal{fill:var(--pv-ink)}
+.pv-cm .cm-pan{fill:color-mix(in srgb,var(--pv-ink) 70%,var(--pv-paper))}
+.pv-cm .cm-lcd{fill:#E9F8EC;stroke:#2E7A4C;stroke-width:1.2}
+html.dark .pv-cm .cm-lcd{fill:#0d2a18}
+.pv-cm .cm-num{font:700 14px ui-monospace,Menlo,Consolas,monospace;fill:#14532D}
+html.dark .pv-cm .cm-num{fill:#8FD1A8}
+.pv-cm .cm-num--down{fill:#B42318}
+html.dark .pv-cm .cm-num--down{fill:#F59E8B}
+.pv-cm .cm-wax{fill:#FFF4D6;stroke:#E0B84F;stroke-width:1.4}
+html.dark .pv-cm .cm-wax{fill:#5a4a1e;stroke:#E0B84F}
+.pv-cm .cm-tin{fill:#B8C2CC}
+.pv-cm .cm-wick{stroke:var(--pv-ink);stroke-width:1.6}
+.pv-cm .cm-fl1{fill:#F59E0B}.pv-cm .cm-fl2{fill:#FDE047}
+.pv-cm .cm-flame{transform-box:fill-box;transform-origin:50% 100%}
+.pv-cm .cm-jar{fill:color-mix(in srgb,var(--pv-d) 10%,transparent);stroke:var(--pv-d);stroke-width:2}
+.pv-cm .cm-lid{fill:var(--pv-d)}
+.pv-cm .cm-gas{font-size:12.5px;font-weight:700}
+.pv-cm .cm-co2{fill:#475569}.pv-cm .cm-h2o{fill:#0E7490}.pv-cm .cm-o2{fill:#1F6FB2}
+html.dark .pv-cm .cm-co2{fill:#CBD5E1}html.dark .pv-cm .cm-h2o{fill:#67E8F9}html.dark .pv-cm .cm-o2{fill:#8CBDEB}
+.pv-cm .cm-arr{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pv-cm .cm-arr-out{stroke:#64748B}.pv-cm .cm-arr-in{stroke:#1F6FB2}
+.pv-cm .cm-bar-w{fill:#F2B705}.pv-cm .cm-bar-o{fill:#3B82F6}.pv-cm .cm-bar-g{fill:#0F9D8A}
+.pv-cm .cm-bt{font-size:12.5px;font-weight:700;fill:#fff}
+.pv-cm .cm-op{font-size:17px;font-weight:700;fill:var(--pv-ink)}
+.pv-cm .cm-cap{font-size:12.5px;fill:var(--pv-muted)}
+.pv.is-armed .cm-flame{animation:cmFlick .5s ease-in-out .2s 12 alternate both}
+.pv.is-armed .cm-out{animation:cmFlick .5s ease-in-out .2s 4 alternate both,cmOut .6s ease-in 2.2s forwards}
+.pv.is-armed .cm-rise{animation:cmRise 1.4s ease-out var(--d) both}
+.pv.is-armed .cm-sink{animation:cmSink 1.4s ease-out var(--d) both}
+.pv.is-armed .cm-n0{animation:cmHide .3s 3.6s forwards}
+.pv.is-armed .cm-n1{animation:pvFadeIn .3s 3.6s both}
+.pv.is-armed .cm-bar{animation:cmGrow .6s cubic-bezier(.2,.8,.2,1) var(--d) both;transform-box:fill-box;transform-origin:0 50%}
+@keyframes cmFlick{from{transform:scale(1,1)}to{transform:scale(.9,1.12)}}
+@keyframes cmOut{to{opacity:0;transform:scale(.2)}}
+@keyframes cmRise{0%{opacity:0;transform:translateY(26px)}30%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes cmSink{0%{opacity:0;transform:translateX(-18px)}30%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes cmHide{to{opacity:0}}
+@keyframes cmGrow{from{transform:scaleX(0)}to{transform:none}}
+</style>
+<div class="pv pv-cm" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-cm-t pv-cm-d">
+    <title id="pv-cm-t">Where does the candle's mass go?</title>
+    <desc id="pv-cm-d">Two candles on balances. In open air the candle burns for 5 minutes; carbon dioxide and water vapour rise away, oxygen comes in, and the balance reading falls by 0.8 g. In a sealed jar the flame goes out within a minute and the reading does not change. Below, the mass ledger: 0.8 g of wax plus about 2.8 g of oxygen makes about 3.6 g of gases.</desc>
+    <rect class="cm-panel cm-open" x="6" y="6" width="190" height="196" rx="16"/>
+    <rect class="cm-panel cm-seal" x="204" y="6" width="190" height="196" rx="16"/>
+    <text class="cm-h cm-h1" x="101" y="27" text-anchor="middle">Open air</text>
+    <text class="cm-h cm-h2" x="299" y="27" text-anchor="middle">Sealed jar</text>
+
+    <!-- open: candle, gases leaving, oxygen arriving -->
+    <g class="cm-rise" style="--d:.4s"><path class="cm-arr cm-arr-out" d="M88 76 v-22 m-5 6 l5 -6 l5 6"/><text class="cm-gas cm-co2" x="72" y="46" text-anchor="middle">CO₂</text></g>
+    <g class="cm-rise" style="--d:.9s"><path class="cm-arr cm-arr-out" d="M114 76 v-22 m-5 6 l5 -6 l5 6"/><text class="cm-gas cm-h2o" x="132" y="46" text-anchor="middle">H₂O</text></g>
+    <g class="cm-sink" style="--d:.6s"><path class="cm-arr cm-arr-in" d="M40 104 h26 m-6 -5 l6 5 l-6 5"/><text class="cm-gas cm-o2" x="36" y="96" text-anchor="middle">O₂</text></g>
+    <g class="cm-flame"><path class="cm-fl1" d="M101 104 q-9 -12 0 -26 q9 14 0 26z"/><path class="cm-fl2" d="M101 103 q-4 -7 0 -14 q4 7 0 14z"/></g>
+    <line class="cm-wick" x1="101" y1="104" x2="101" y2="110"/>
+    <rect class="cm-wax" x="83" y="110" width="36" height="20" rx="3"/>
+    <rect class="cm-tin" x="80" y="126" width="42" height="7" rx="2"/>
+    <rect class="cm-pan" x="56" y="133" width="90" height="6" rx="3"/>
+    <rect class="cm-bal" x="36" y="139" width="130" height="38" rx="9"/>
+    <rect class="cm-lcd" x="62" y="146" width="78" height="24" rx="5"/>
+    <text class="cm-num cm-n0" x="101" y="163" text-anchor="middle">0.00 g</text>
+    <text class="cm-num cm-num--down cm-n1" x="101" y="163" text-anchor="middle">−0.80 g</text>
+    <text class="cm-cap" x="101" y="194" text-anchor="middle">5 minutes: lighter</text>
+
+    <!-- sealed: jar, flame goes out, reading stays -->
+    <rect class="cm-lid" x="250" y="48" width="98" height="9" rx="3"/>
+    <path class="cm-jar" d="M256 57 h86 v70 q0 6 -6 6 h-74 q-6 0 -6 -6z"/>
+    <g class="cm-flame cm-out"><path class="cm-fl1" d="M299 104 q-9 -12 0 -26 q9 14 0 26z"/><path class="cm-fl2" d="M299 103 q-4 -7 0 -14 q4 7 0 14z"/></g>
+    <line class="cm-wick" x1="299" y1="104" x2="299" y2="110"/>
+    <rect class="cm-wax" x="281" y="110" width="36" height="17" rx="3"/>
+    <rect class="cm-tin" x="278" y="124" width="42" height="7" rx="2"/>
+    <rect class="cm-pan" x="254" y="133" width="90" height="6" rx="3"/>
+    <rect class="cm-bal" x="234" y="139" width="130" height="38" rx="9"/>
+    <rect class="cm-lcd" x="260" y="146" width="78" height="24" rx="5"/>
+    <text class="cm-num" x="299" y="163" text-anchor="middle">0.00 g</text>
+    <text class="cm-cap" x="299" y="194" text-anchor="middle">no change: atoms stay in</text>
+
+    <!-- ledger, 40 px per gram -->
+    <text class="cm-cap" x="200" y="224" text-anchor="middle">Nothing is destroyed: the gases weigh more than the wax</text>
+    <rect class="cm-bar cm-bar-w" style="--d:4.1s" x="14" y="236" width="32" height="30" rx="6"/>
+    <text class="cm-bt pv-a" style="--d:4.4s;fill:#5a3b00" x="30" y="256" text-anchor="middle">wax</text>
+    <text class="cm-op pv-a" style="--d:4.5s" x="56" y="257" text-anchor="middle">+</text>
+    <rect class="cm-bar cm-bar-o" style="--d:4.6s" x="66" y="236" width="112" height="30" rx="6"/>
+    <text class="cm-bt pv-a" style="--d:4.9s" x="122" y="256" text-anchor="middle">2.8 g oxygen</text>
+    <text class="cm-op pv-a" style="--d:5s" x="190" y="257" text-anchor="middle">=</text>
+    <rect class="cm-bar cm-bar-g" style="--d:5.1s" x="202" y="236" width="144" height="30" rx="6"/>
+    <text class="cm-bt pv-a" style="--d:5.4s" x="274" y="256" text-anchor="middle">3.6 g CO₂ + H₂O</text>
+    <text class="cm-cap pv-a" style="--d:4.4s" x="30" y="284" text-anchor="middle">0.8 g</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the candle animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

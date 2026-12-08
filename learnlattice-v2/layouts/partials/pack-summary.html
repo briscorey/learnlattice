@@ -1,5 +1,6 @@
 {{- /* Summary-first card for pages with a `summary_card` front-matter block (pack pilot).
      Context: the page. Shows the animated idea diagram, chips, three "What students do" steps,
+     an optional "You need" materials list (summary_card.materials),
      one line on a level 7–8 response and two buttons. The full page follows, folded, in
      <details id="full-pack"> (layouts/resources/single.html); static/js/pack.js opens it for
      the button, for deep links and for printing. Checked by content_lint `summary-card` and
@@ -72,6 +73,8 @@
       <ol class="pk-steps">
         {{ range $i, $s := $sc.steps }}<li><span class="pk-n" aria-hidden="true">{{ add $i 1 }}</span><span>{{ $s }}</span></li>{{ end }}
       </ol>
+      {{ with $sc.materials }}<h2 class="pk-label pk-label--mats">You need</h2>
+      <ul class="pk-mats" aria-label="Materials">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
       {{ with $sc.level_top }}<p class="pk-top"><span class="pk-top-badge">Level 7–8</span><span>{{ . }}</span></p>{{ end }}
 
       <div class="pk-actions">
