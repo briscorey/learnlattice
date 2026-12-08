@@ -1,0 +1,81 @@
+{{- /* Rice room: a classroom box fills with rice from the floor up, while the three steps of the page's method
+     appear: one level teaspoon (5 cm³) holds 175 grains, so 35 per cm³; the 10 m × 8 m × 3 m room is 240,000,000 cm³;
+     35 × 240,000,000 = 8,400,000,000, about 8.4 billion. A gut guess of a million is crossed out.
+     pack-check: "so 175 ÷ 5 = 35 grains per cm³" "so the room is 240,000,000 cm³" "35 × 240,000,000 = **8,400,000,000 grains**" */ -}}
+<style>
+.pk--rice-room{--pk-c:#2E7A4C;--pk-c2:#C9861A;--pk-w:#DFF3E6}
+html.dark .pk--rice-room{--pk-c:#8FD1A8;--pk-c2:#F3C26B;--pk-w:rgba(143,209,168,.14)}
+.pv-rc{--rc-rice:#F4E7C5;--rc-grain:#C9A35A}
+html.dark .pv-rc{--rc-rice:#5b4f33;--rc-grain:#d9bd7a}
+.pv-rc .rc-wall{fill:color-mix(in srgb,var(--pv-e) 6%,var(--pv-paper));stroke:var(--pv-ink);stroke-width:1.8;stroke-linejoin:round}
+.pv-rc .rc-edge{fill:none;stroke:var(--pv-ink);stroke-width:1.8;stroke-linejoin:round}
+.pv-rc .rc-back{fill:none;stroke:var(--pv-muted);stroke-width:1.2;stroke-dasharray:4 4}
+.pv-rc .rc-fill{fill:url(#rc-grains)}
+.pv-rc .rc-fill2{fill:color-mix(in srgb,var(--rc-grain) 45%,var(--rc-rice))}
+.pv-rc .rc-g{fill:var(--rc-grain)}
+.pv-rc .rc-dim{font-size:12.5px;font-weight:700;fill:var(--pv-muted)}
+.pv-rc .rc-step{font-size:13px;fill:var(--pv-muted);font-weight:700;letter-spacing:.06em}
+.pv-rc .rc-t{font-size:14.5px;fill:var(--pv-ink)}
+.pv-rc .rc-t b,.pv-rc .rc-b{font-weight:700}
+.pv-rc .rc-n{fill:var(--pv-e);font-weight:700}
+.pv-rc .rc-guess{font-size:13px;fill:var(--pv-muted)}
+.pv-rc .rc-x{stroke:var(--pv-c);stroke-width:2.4;stroke-linecap:round}
+.pv-rc .rc-big{font:700 23px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;fill:var(--pv-e)}
+.pv-rc .pv-pill{fill:var(--pv-e)}
+.pv-rc .rc-rise{transform-box:fill-box;transform-origin:50% 100%}
+.pv.is-armed .rc-rise{animation:rcRise 3.2s cubic-bezier(.35,.1,.25,1) .4s both}
+.pv.is-armed .rc-top{animation:pvFadeIn .4s 3.5s both}
+.pv.is-armed .rc-x{stroke-dasharray:60;animation:rcStrike .4s ease-out 4s both}
+@keyframes rcRise{from{transform:scaleY(0)}to{transform:none}}
+@keyframes rcStrike{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+</style>
+<div class="pv pv-rc" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-rc-t pv-rc-d">
+    <title id="pv-rc-t">Filling a classroom with rice</title>
+    <desc id="pv-rc-d">A box-shaped classroom, 10 m by 8 m by 3 m, fills with rice. One level teaspoon, 5 cubic centimetres, holds about 175 grains, so 35 grains per cubic centimetre. The room is 240 cubic metres, which is 240,000,000 cubic centimetres. 35 times 240,000,000 is 8,400,000,000 grains: about 8.4 billion, thousands of times more than a gut guess of one million.</desc>
+    <defs>
+      <pattern id="rc-grains" width="10" height="7" patternUnits="userSpaceOnUse">
+        <rect width="10" height="7" fill="var(--rc-rice)"/>
+        <ellipse class="rc-g" cx="3" cy="2" rx="2.6" ry="1.05" transform="rotate(-25 3 2)"/>
+        <ellipse class="rc-g" cx="8" cy="5.4" rx="2.6" ry="1.05" transform="rotate(30 8 5.4)"/>
+      </pattern>
+      <clipPath id="rc-clipf"><rect x="22" y="104" width="132" height="100"/></clipPath>
+    </defs>
+    <g transform="translate(12 0)">
+    <path class="rc-wall" d="M52 80 H184 V180 L154 204 H22 V104 Z"/>
+    <path class="rc-back" d="M52 80 V180 H184 M52 180 L22 204"/>
+    <g clip-path="url(#rc-clipf)"><rect class="rc-fill rc-rise" x="22" y="104" width="132" height="100"/></g>
+    <path class="rc-fill2 rc-rise" d="M154 104 L184 80 V180 L154 204 Z"/>
+    <path class="rc-fill2 rc-top" d="M22 104 L52 80 H184 L154 104 Z" opacity=".9"/>
+    <path class="rc-edge" d="M22 104 H154 V204 H22 Z M22 104 L52 80 H184 L154 104 M154 204 L184 180 V80"/>
+    <text class="rc-dim" x="88" y="221" text-anchor="middle">10 m</text>
+    <text class="rc-dim" x="14" y="158" text-anchor="end">3 m</text>
+    <text class="rc-dim" x="174" y="88">8 m</text>
+    </g>
+    <g class="pv-a" style="--d:3.8s">
+      <text class="rc-guess" x="22" y="40">Gut guess:</text>
+      <text class="rc-guess rc-b" x="22" y="58">1,000,000</text>
+      <line class="rc-x" x1="20" y1="53" x2="92" y2="53"/>
+    </g>
+    <g class="pv-a" style="--d:.5s">
+      <text class="rc-step" x="210" y="34">1  COUNT</text>
+      <text class="rc-t" x="210" y="53">Teaspoon (5 cm³): 175 grains</text>
+      <text class="rc-t" x="210" y="71">→&#160;<tspan class="rc-n">35</tspan>&#160;grains per cm³</text>
+    </g>
+    <g class="pv-a" style="--d:1.5s">
+      <text class="rc-step" x="210" y="102">2  MEASURE</text>
+      <text class="rc-t" x="210" y="121">10 × 8 × 3 = 240 m³</text>
+      <text class="rc-t" x="210" y="139">=&#160;<tspan class="rc-n">240,000,000</tspan>&#160;cm³</text>
+    </g>
+    <g class="pv-a" style="--d:2.5s">
+      <text class="rc-step" x="210" y="170">3  MULTIPLY</text>
+      <text class="rc-t" x="210" y="189">35 × 240,000,000</text>
+      <text class="rc-big" x="210" y="216">≈ 8.4 billion</text>
+    </g>
+    <g class="pv-a pv-pop" style="--d:4.3s">
+      <rect class="pv-pill" x="40" y="244" width="320" height="44" rx="22"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="272" text-anchor="middle">About 8.4 × 10⁹ grains of rice</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the rice animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

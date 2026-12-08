@@ -1,0 +1,95 @@
+{{- /* Folding paper: one bar per fold from 0 to 42, on a scale where every fold adds the same height (a log
+     scale for thickness, because each fold doubles it). Milestones pop up at 10 folds (about 10 cm), 20 folds
+     (about 105 m, Big Ben) and 30 folds (about 107 km, past the edge of space). The dashed line is the Moon,
+     384,400 km away: only the 42nd bar crosses it, at about 439,805 km.
+     pack-check: "| 10 | 1,024 | ~10 cm |" "| 20 | 1,048,576 | ~105 m (taller than Big Ben) |" "| 30 | ~1 billion | ~107 km (past the edge of space, about 100 km up) |" "≈ **439,805 km**" "So 42 is the first fold that passes the Moon" */ -}}
+<style>
+.pk--folding-paper{--pk-c:#1F6FB2;--pk-c2:#7B3FBF;--pk-w:#E3EEF8}
+html.dark .pk--folding-paper{--pk-c:#8CBDEB;--pk-c2:#C4A3F0;--pk-w:rgba(140,189,235,.14)}
+.pv-fp .fp-bar{fill:color-mix(in srgb,var(--pv-a) calc(var(--h) * 100%),var(--pv-d));transform-box:fill-box;transform-origin:50% 100%}
+.pv-fp .fp-bar--moon{fill:var(--pv-c)}
+.pv-fp .fp-grid{stroke:var(--pv-line);stroke-width:1.1;stroke-dasharray:3 5}
+.pv-fp .fp-ax{font-size:11.5px;fill:var(--pv-muted)}
+.pv-fp .fp-moonl{stroke:var(--pv-c);stroke-width:1.8;stroke-dasharray:6 4}
+.pv-fp .fp-moon{fill:#E8E4D8;stroke:color-mix(in srgb,var(--pv-ink) 30%,transparent);stroke-width:1}
+html.dark .pv-fp .fp-moon{fill:#cfc9b8}
+.pv-fp .fp-crater{fill:color-mix(in srgb,var(--pv-ink) 14%,transparent)}
+.pv-fp .fp-mt{font-size:12.5px;font-weight:700;fill:var(--pv-c)}
+.pv-fp .fp-dot{fill:var(--pv-paper);stroke:var(--pv-ink);stroke-width:1.6}
+.pv-fp .fp-lab{font-size:12px;font-weight:700;fill:var(--pv-ink)}
+.pv-fp .fp-x{font-size:11.5px;fill:var(--pv-muted)}
+.pv-fp .pv-pill{fill:var(--pv-d)}
+.pv.is-armed .fp-bar{animation:fpUp .35s ease-out var(--d) both}
+@keyframes fpUp{from{transform:scaleY(0)}to{transform:none}}
+</style>
+<div class="pv pv-fp" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-fp-t pv-fp-d">
+    <title id="pv-fp-t">Folding paper 42 times reaches the Moon</title>
+    <desc id="pv-fp-d">Bars for 0 to 42 folds of paper 0.1 mm thick, drawn so that each fold adds the same height, because each fold doubles the thickness. 10 folds make about 10 cm, 20 folds about 105 m, taller than Big Ben, and 30 folds about 107 km, past the edge of space. The Moon is 384,400 km away: only the 42nd fold passes it, at about 439,805 km.</desc>
+    <line class="fp-grid" x1="52" x2="384" y1="231.1" y2="231.1"/><text class="fp-ax" x="46" y="235.1" text-anchor="end">1 mm</text>
+    <line class="fp-grid" x1="52" x2="384" y1="183.2" y2="183.2"/><text class="fp-ax" x="46" y="187.2" text-anchor="end">1 m</text>
+    <line class="fp-grid" x1="52" x2="384" y1="135.3" y2="135.3"/><text class="fp-ax" x="46" y="139.3" text-anchor="end">1 km</text>
+    <line class="fp-grid" x1="52" x2="384" y1="87.3" y2="87.3"/><text class="fp-ax" x="46" y="91.3" text-anchor="end">1000 km</text>
+    <line class="fp-moonl pv-a" style="--d:.2s" x1="52" x2="364" y1="46.0" y2="46.0"/>
+    <g class="pv-a" style="--d:.2s"><circle class="fp-moon" cx="382" cy="46.0" r="13"/><circle class="fp-crater" cx="378" cy="42.0" r="3"/><circle class="fp-crater" cx="386" cy="50.0" r="2.2"/></g>
+    <text class="fp-mt pv-a" style="--d:.2s" x="56" y="39.0">Moon: 384,400 km</text>
+    <text class="fp-lab pv-a" style="--d:3.6s" x="56" y="63.0">Only fold 42 gets past it</text>
+    <rect class="fp-bar" style="--d:0.30s;--h:0.000" x="52.6" y="247.1" width="6.5" height="2.9" rx="1.5"/>
+    <rect class="fp-bar" style="--d:0.38s;--h:0.024" x="60.3" y="242.3" width="6.5" height="7.7" rx="1.5"/>
+    <rect class="fp-bar" style="--d:0.45s;--h:0.048" x="68.0" y="237.5" width="6.5" height="12.5" rx="1.5"/>
+    <rect class="fp-bar" style="--d:0.52s;--h:0.071" x="75.8" y="232.7" width="6.5" height="17.3" rx="1.5"/>
+    <rect class="fp-bar" style="--d:0.60s;--h:0.095" x="83.5" y="227.9" width="6.5" height="22.1" rx="1.5"/>
+    <rect class="fp-bar" style="--d:0.68s;--h:0.119" x="91.2" y="223.1" width="6.5" height="26.9" rx="1.5"/>
+    <rect class="fp-bar" style="--d:0.75s;--h:0.143" x="98.9" y="218.3" width="6.5" height="31.7" rx="1.5"/>
+    <rect class="fp-bar" style="--d:0.82s;--h:0.167" x="106.6" y="213.4" width="6.5" height="36.6" rx="1.5"/>
+    <rect class="fp-bar" style="--d:0.90s;--h:0.190" x="114.4" y="208.6" width="6.5" height="41.4" rx="1.5"/>
+    <rect class="fp-bar" style="--d:0.97s;--h:0.214" x="122.1" y="203.8" width="6.5" height="46.2" rx="1.5"/>
+    <rect class="fp-bar" style="--d:1.05s;--h:0.238" x="129.8" y="199.0" width="6.5" height="51.0" rx="1.5"/>
+    <rect class="fp-bar" style="--d:1.12s;--h:0.262" x="137.5" y="194.2" width="6.5" height="55.8" rx="1.5"/>
+    <rect class="fp-bar" style="--d:1.20s;--h:0.286" x="145.3" y="189.4" width="6.5" height="60.6" rx="1.5"/>
+    <rect class="fp-bar" style="--d:1.27s;--h:0.310" x="153.0" y="184.6" width="6.5" height="65.4" rx="1.5"/>
+    <rect class="fp-bar" style="--d:1.35s;--h:0.333" x="160.7" y="179.8" width="6.5" height="70.2" rx="1.5"/>
+    <rect class="fp-bar" style="--d:1.43s;--h:0.357" x="168.4" y="175.0" width="6.5" height="75.0" rx="1.5"/>
+    <rect class="fp-bar" style="--d:1.50s;--h:0.381" x="176.1" y="170.2" width="6.5" height="79.8" rx="1.5"/>
+    <rect class="fp-bar" style="--d:1.57s;--h:0.405" x="183.9" y="165.4" width="6.5" height="84.6" rx="1.5"/>
+    <rect class="fp-bar" style="--d:1.65s;--h:0.429" x="191.6" y="160.5" width="6.5" height="89.5" rx="1.5"/>
+    <rect class="fp-bar" style="--d:1.73s;--h:0.452" x="199.3" y="155.7" width="6.5" height="94.3" rx="1.5"/>
+    <rect class="fp-bar" style="--d:1.80s;--h:0.476" x="207.0" y="150.9" width="6.5" height="99.1" rx="1.5"/>
+    <rect class="fp-bar" style="--d:1.88s;--h:0.500" x="214.7" y="146.1" width="6.5" height="103.9" rx="1.5"/>
+    <rect class="fp-bar" style="--d:1.95s;--h:0.524" x="222.5" y="141.3" width="6.5" height="108.7" rx="1.5"/>
+    <rect class="fp-bar" style="--d:2.02s;--h:0.548" x="230.2" y="136.5" width="6.5" height="113.5" rx="1.5"/>
+    <rect class="fp-bar" style="--d:2.10s;--h:0.571" x="237.9" y="131.7" width="6.5" height="118.3" rx="1.5"/>
+    <rect class="fp-bar" style="--d:2.17s;--h:0.595" x="245.6" y="126.9" width="6.5" height="123.1" rx="1.5"/>
+    <rect class="fp-bar" style="--d:2.25s;--h:0.619" x="253.3" y="122.1" width="6.5" height="127.9" rx="1.5"/>
+    <rect class="fp-bar" style="--d:2.32s;--h:0.643" x="261.1" y="117.3" width="6.5" height="132.7" rx="1.5"/>
+    <rect class="fp-bar" style="--d:2.40s;--h:0.667" x="268.8" y="112.4" width="6.5" height="137.6" rx="1.5"/>
+    <rect class="fp-bar" style="--d:2.47s;--h:0.690" x="276.5" y="107.6" width="6.5" height="142.4" rx="1.5"/>
+    <rect class="fp-bar" style="--d:2.55s;--h:0.714" x="284.2" y="102.8" width="6.5" height="147.2" rx="1.5"/>
+    <rect class="fp-bar" style="--d:2.62s;--h:0.738" x="291.9" y="98.0" width="6.5" height="152.0" rx="1.5"/>
+    <rect class="fp-bar" style="--d:2.70s;--h:0.762" x="299.7" y="93.2" width="6.5" height="156.8" rx="1.5"/>
+    <rect class="fp-bar" style="--d:2.77s;--h:0.786" x="307.4" y="88.4" width="6.5" height="161.6" rx="1.5"/>
+    <rect class="fp-bar" style="--d:2.85s;--h:0.810" x="315.1" y="83.6" width="6.5" height="166.4" rx="1.5"/>
+    <rect class="fp-bar" style="--d:2.92s;--h:0.833" x="322.8" y="78.8" width="6.5" height="171.2" rx="1.5"/>
+    <rect class="fp-bar" style="--d:3.00s;--h:0.857" x="330.6" y="74.0" width="6.5" height="176.0" rx="1.5"/>
+    <rect class="fp-bar" style="--d:3.07s;--h:0.881" x="338.3" y="69.2" width="6.5" height="180.8" rx="1.5"/>
+    <rect class="fp-bar" style="--d:3.15s;--h:0.905" x="346.0" y="64.4" width="6.5" height="185.6" rx="1.5"/>
+    <rect class="fp-bar" style="--d:3.22s;--h:0.929" x="353.7" y="59.5" width="6.5" height="190.5" rx="1.5"/>
+    <rect class="fp-bar" style="--d:3.30s;--h:0.952" x="361.4" y="54.7" width="6.5" height="195.3" rx="1.5"/>
+    <rect class="fp-bar" style="--d:3.37s;--h:0.976" x="369.2" y="49.9" width="6.5" height="200.1" rx="1.5"/>
+    <rect class="fp-bar fp-bar--moon" style="--d:3.45s;--h:1.000" x="376.9" y="45.1" width="6.5" height="204.9" rx="1.5"/>
+    <g class="pv-a" style="--d:0.9s"><circle class="fp-dot" cx="133.1" cy="193.0" r="4"/><text class="fp-lab" x="125.1" y="185.0" text-anchor="end">10 cm</text></g>
+    <g class="pv-a" style="--d:1.8s"><circle class="fp-dot" cx="210.3" cy="144.9" r="4"/><text class="fp-lab" x="202.3" y="136.9" text-anchor="end">105 m · Big Ben</text></g>
+    <g class="pv-a" style="--d:2.6s"><circle class="fp-dot" cx="287.5" cy="96.8" r="4"/><text class="fp-lab" x="279.5" y="88.8" text-anchor="end">107 km · space</text></g>
+    <line class="pv-axis" x1="52" x2="384" y1="250" y2="250"/>
+    <text class="fp-x" x="55.9" y="265" text-anchor="middle">0</text>
+    <text class="fp-x" x="133.1" y="265" text-anchor="middle">10</text>
+    <text class="fp-x" x="210.3" y="265" text-anchor="middle">20</text>
+    <text class="fp-x" x="287.5" y="265" text-anchor="middle">30</text>
+    <text class="fp-x" x="380.1" y="265" text-anchor="middle">42 folds</text>
+    <g class="pv-a pv-pop" style="--d:3.8s">
+      <rect class="pv-pill" x="60" y="272" width="280" height="26" rx="13"/>
+      <text class="pv-formula" style="font-size:15px" x="200" y="290" text-anchor="middle">0.1 mm × 2⁴² ≈ 439,805 km</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the folding paper animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
