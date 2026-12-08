@@ -1,0 +1,12 @@
+{{- /* worksheets/mix-files.html: for a page with front matter `mix:` (the mixed practice generator), the versioned URLs of
+       each mixed skill's script and stylesheet as JSON, for <script data-mix-files>. static/js/worksheets/mixed.js loads
+       them after the page (so the page's up-front JS and CSS stay inside tools/check_perf.py's worksheet budget) and
+       registers once they are in. Versions come from asset.html, so the year-long immutable cache never goes stale. */ -}}
+{{- $m := dict -}}
+{{- range .Params.mix -}}
+{{- $js := printf "/js/worksheets/%s.js" .id -}}{{- $css := printf "/css/ws-%s.css" .id -}}
+{{- $e := dict "js" (partialCached "asset.html" $js $js) -}}
+{{- if fileExists (printf "static%s" $css) }}{{ $e = merge $e (dict "css" (partialCached "asset.html" $css $css)) }}{{ end -}}
+{{- $m = merge $m (dict .id $e) -}}
+{{- end -}}
+{{- return ($m | jsonify) -}}

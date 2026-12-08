@@ -21,6 +21,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze one step with whole-number answers, silver two steps with negative answers too, gold the letter on both sides, fraction answers and decimals"
 related:
+  - title: "Mixed algebra practice generator"
+    url: "/worksheets/algebra/mixed-algebra-practice/"
+    note: "Revision: this skill shuffled with five others"
   - title: "The Weighing Puzzle"
     url: "/resources/the-weighing-puzzle/"
     note: "Balance reasoning before any algebra"
@@ -39,6 +42,12 @@ related:
   - title: "Substitution generator"
     url: "/worksheets/algebra/substitution/"
     note: "The skill behind every check"
+  - title: "Inequalities generator"
+    url: "/worksheets/algebra/inequalities/"
+    note: "The same balance moves, with < and ≤"
+  - title: "Rearranging formulas generator"
+    url: "/worksheets/algebra/rearranging-formulas/"
+    note: "The same balance moves, with letters"
 # The matching paid pack (waitlist only for now; tools/check_built.py fails on "Buy" here).
 paid_pack_url: "/shop/#pack-g7-algebra-expanding-factorising"
 paid_pack_title: "Grade 7 Algebra: Expanding and Factorising unit pack"

@@ -13,15 +13,15 @@
   ],
   "paper": "a4"
  },
- "source_hash": "3490b7f685a9a2ec83364e1b074120ddecadba4438ed104cc3b5b6b8f92c32fa",
+ "source_hash": "2833d9b58691e2916b27858583aa1fa341a9bceb45fde1886eccb1f76c928df2",
  "sources": [
   "static/js/worksheets/engine.js",
   "static/js/worksheets/expanding-brackets.js",
   "tools/gen_sample_pack.py"
  ],
  "pages": 9,
- "bytes": 646139,
- "pdf_sha256": "63bba57fc4e3ba2de59c7297103e9ea0aa914ae2fce4d64aa9f34144748a2f97",
+ "bytes": 646128,
+ "pdf_sha256": "977b06830c0fce296e88a52ae972b732fcc7d6bce24c6303ddd8d72990b858de",
  "sheets": [
   {
    "code": "EXPAND-B12-A",

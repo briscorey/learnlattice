@@ -23,6 +23,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze a(x + b) = c with whole-number answers, silver negative multipliers and a second step after expanding, gold brackets on both sides, minus a bracket and fraction answers"
 related:
+  - title: "Mixed algebra practice generator"
+    url: "/worksheets/algebra/mixed-algebra-practice/"
+    note: "Revision: this skill shuffled with five others"
   - title: "Understand expanding brackets"
     url: "/resources/understand-expanding-brackets/"
     note: "Explainer: the area model behind every first step here"

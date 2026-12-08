@@ -85,6 +85,21 @@ jobs:
       - name: Substitution generator tests
         if: always()
         run: node tests/worksheets-substitution.test.js
+      - name: Mixed algebra practice generator tests
+        if: always()
+        run: node tests/worksheets-mixed.test.js
+      - name: nth term generator tests
+        if: always()
+        run: node tests/worksheets-nth-term.test.js
+      - name: Inequalities generator tests
+        if: always()
+        run: node tests/worksheets-inequalities.test.js
+      - name: Expanding double brackets generator tests
+        if: always()
+        run: node tests/worksheets-double-brackets.test.js
+      - name: Rearranging formulas generator tests
+        if: always()
+        run: node tests/worksheets-rearranging.test.js
 
       - name: Set up Hugo 0.142.0 extended (same as the site)
         uses: peaceiris/actions-hugo@v3

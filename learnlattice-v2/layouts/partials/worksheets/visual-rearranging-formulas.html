@@ -1,0 +1,78 @@
+{{- /* worksheets/visual-rearranging-formulas.html: the animated diagram at the top of the rearranging formulas page.
+   y = 3x + 5 as a function machine: x goes in, × 3, then + 5, and y comes out. To make x the subject, run it
+   backwards: undo the last thing first (− 5), then ÷ 3, so x = (y − 5)/3. Each operation sits above its inverse in
+   the same colour. About 5 s. Inline SVG + CSS (static/css/ws-rearranging-formulas.css) + a few lines of JS, no
+   libraries. Plays once when it scrolls into view, then Replay / Back / Next. Without JS, and with
+   prefers-reduced-motion, it shows the finished still frame. Same pattern as visual-equations-with-brackets.html. */ -}}
+<figure class="wrv ws-vis" id="wrv" data-step="4" aria-labelledby="wrv-t">
+  <figcaption class="wrv-head"><span class="wrv-kind">Undo in reverse order</span><b id="wrv-t">Run the machine backwards</b></figcaption>
+  <svg class="wrv-svg" viewBox="0 0 400 286" role="img" aria-labelledby="wrv-alt">
+    <title id="wrv-alt">y = 3x + 5 as a function machine: x goes in, is multiplied by 3, then has 5 added, and y comes out. Running it backwards undoes the last step first: y take away 5, then divide by 3, gives x. So x = (y − 5)/3.</title>
+    <g aria-hidden="true">
+      <text class="wrv-eq" x="200" y="38" data-at="0" data-until="1"><tspan font-style="italic">y</tspan>&#160;=&#160;3<tspan class="wrv-x">x</tspan>&#160;+&#160;5</text>
+      <text class="wrv-eq" x="200" y="38" data-at="2" data-until="2"><tspan font-style="italic">y</tspan>&#160;−&#160;5&#160;=&#160;3<tspan class="wrv-x">x</tspan></text>
+      <g data-at="3" data-until="3"><text class="wrv-eq" x="166" y="22" font-size="22"><tspan font-style="italic">y</tspan>&#160;−&#160;5</text><path d="M134 30h64" stroke="currentColor" class="wrv-arr" style="stroke:var(--ink)"/><text class="wrv-eq" x="166" y="52" font-size="22">3</text><text class="wrv-eq" x="246" y="38">=&#160;<tspan class="wrv-x">x</tspan></text></g>
+      <g data-at="4"><text class="wrv-eq wrv-ok" x="150" y="38"><tspan class="wrv-x">x</tspan>&#160;=</text><text class="wrv-eq wrv-ok" x="216" y="22" font-size="22"><tspan font-style="italic">y</tspan>&#160;−&#160;5</text><path d="M184 30h64" class="wrv-arr" style="stroke:#2E7A4C"/><text class="wrv-eq wrv-ok" x="216" y="52" font-size="22">3</text><text class="wrv-eq wrv-ok" x="276" y="38">✓</text></g>
+      <text class="wrv-lab" x="14" y="88">BUILD</text>
+      <text class="wrv-lab" x="14" y="192" data-at="1">UNDO</text>
+    </g>
+    <g class="wrv-build" aria-hidden="true">
+      <g class="wrv-box wrv-s"><rect x="18" y="98" width="48" height="42" rx="9"/><text x="42" y="127" font-style="italic">x</text></g>
+      <path class="wrv-arr" d="M70 119h26m-7-6 7 6-7 6"/>
+      <g class="wrv-op wrf-md"><rect x="100" y="100" width="76" height="38" rx="19"/><text x="138" y="126">×&#160;3</text></g>
+      <path class="wrv-arr" d="M180 119h26m-7-6 7 6-7 6"/>
+      <g class="wrv-op wrf-as"><rect x="210" y="100" width="76" height="38" rx="19"/><text x="248" y="126">+&#160;5</text></g>
+      <path class="wrv-arr" d="M290 119h26m-7-6 7 6-7 6"/>
+      <g class="wrv-box"><rect x="320" y="98" width="48" height="42" rx="9"/><text x="344" y="127" font-style="italic">y</text></g>
+    </g>
+    <path class="wrv-turn" data-at="1" d="M370 128 C 398 150 398 200 372 216" aria-hidden="true"/>
+    <g class="wrv-back" aria-hidden="true">
+      <g class="wrv-box" data-at="1"><rect x="320" y="200" width="48" height="42" rx="9"/><text x="344" y="229" font-style="italic">y</text></g>
+      <path class="wrv-arr" d="M316 221h-26m7-6-7 6 7 6" data-at="2"/>
+      <g class="wrv-op wrf-as" data-at="2"><rect x="210" y="202" width="76" height="38" rx="19"/><text x="248" y="228">−&#160;5</text></g>
+      <path class="wrv-arr" d="M206 221h-26m7-6-7 6 7 6" data-at="3"/>
+      <g class="wrv-op wrf-md" data-at="3"><rect x="100" y="202" width="76" height="38" rx="19"/><text x="138" y="228">÷&#160;3</text></g>
+      <path class="wrv-arr" d="M96 221h-26m7-6-7 6 7 6" data-at="4"/>
+      <g class="wrv-box wrv-s" data-at="4"><rect x="18" y="200" width="48" height="42" rx="9"/><text x="42" y="229" font-style="italic">x</text></g>
+    </g>
+    <text class="wrv-lab" x="200" y="276" text-anchor="middle" data-at="2" aria-hidden="true">EACH STEP UNDOES THE ONE ABOVE IT</text>
+  </svg>
+  <p class="wrv-cap" aria-live="polite">
+    <span data-cap="0"><i>y</i> = 3<i>x</i> + 5 is a machine: <i>x</i> goes in, × 3, then + 5, and <i>y</i> comes out.</span>
+    <span data-cap="1">To make <i>x</i> the subject, run the machine backwards, starting from <i>y</i>.</span>
+    <span data-cap="2">Undo the <em>last</em> thing first: + 5 is undone by − 5 on both sides. <i>y</i> − 5 = 3<i>x</i>.</span>
+    <span data-cap="3">Then × 3 is undone by ÷ 3: (<i>y</i> − 5)/3 = <i>x</i>.</span>
+    <span data-cap="4">So <b><i>x</i> = (<i>y</i> − 5)/3</b>. Check with <i>x</i> = 4: <i>y</i> = 17, and (17 − 5)/3 = 4.</span>
+  </p>
+  <div class="wrv-btns" hidden>
+    <button type="button" class="wrv-btn" data-wrv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wrv-btn" data-wrv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wrv-btn wrv-btn--go" data-wrv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wrv');if(!f||f.wsv)return;f.wsv=1;
+  var n=5,step=4,timer=null,played=false,els=f.querySelectorAll('[data-at],[data-until]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++){var a=+(els[i].getAttribute('data-at')||0),u=els[i].getAttribute('data-until');
+      els[i].classList.toggle('on',a<=step&&(u===null||step<=+u));}
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wrv-nt');show(0);void f.offsetWidth;f.classList.remove('wrv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},1150);})();}
+  f.classList.add('wrv-js');f.querySelector('.wrv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wrv-play]').addEventListener('click',play);
+  f.querySelector('[data-wrv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wrv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

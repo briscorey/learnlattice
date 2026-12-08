@@ -1,0 +1,65 @@
+{{- /* worksheets/visual-inequalities.html: the animated diagram at the top of the inequalities page: why the sign flips.
+   2 < 5 on a number line; multiply both by −1 and each point jumps to the other side of 0 (a mirror), so now
+   −2 > −5: the order has turned round. Then the same on −2x < 8: divide by −2, flip, x > −4 (open circle, arrow).
+   About 4 s. Inline SVG + CSS (static/css/ws-inequalities.css) + a few lines of JS, no libraries. Plays once when it
+   scrolls into view, then Replay / Back / Next. Without JS, and with prefers-reduced-motion, the finished frame. */ -}}
+<figure class="wiv ws-vis" id="wiv" data-step="3" aria-labelledby="wiv-t">
+  <figcaption class="wiv-head"><span class="wiv-kind">The sign flip</span><b id="wiv-t">Times a negative turns the order round</b></figcaption>
+  <svg class="wiv-svg" viewBox="0 0 400 240" role="img" aria-labelledby="wiv-alt">
+    <title id="wiv-alt">A number line with 2 and 5 marked, so 2 is less than 5. Multiplying both by minus 1 sends 2 to minus 2 and 5 to minus 5, mirrored across zero. Now minus 5 is on the left, so minus 2 is greater than minus 5: the inequality sign has turned round. Below, minus 2x is less than 8 becomes x greater than minus 4 after dividing by minus 2, shown with an open circle at minus 4 and an arrow to the right.</title>
+    <g aria-hidden="true">
+      <text class="wiv-eq" x="200" y="40" data-until="1"><tspan class="wiv-cA">2</tspan>&#160;<tspan class="wiv-op">&lt;</tspan>&#160;<tspan class="wiv-cB">5</tspan></text>
+      <text class="wiv-eq" x="200" y="40" data-at="2"><tspan class="wiv-cA">−2</tspan>&#160;<tspan class="wiv-flipop">&gt;</tspan>&#160;<tspan class="wiv-cB">−5</tspan></text>
+      <text class="wiv-tag" x="320" y="36" data-at="2">⇄ SIGN FLIPPED</text>
+      <path class="wiv-ax" d="M24 112H376M24 112l8-5v10zM376 112l-8-5v10z"/><path class="wiv-tk" d="M44 106v12"/><text class="wiv-n" x="44" y="134">−6</text><path class="wiv-tk" d="M70 106v12"/><text class="wiv-n" x="70" y="134">−5</text><path class="wiv-tk" d="M96 106v12"/><text class="wiv-n" x="96" y="134">−4</text><path class="wiv-tk" d="M122 106v12"/><text class="wiv-n" x="122" y="134">−3</text><path class="wiv-tk" d="M148 106v12"/><text class="wiv-n" x="148" y="134">−2</text><path class="wiv-tk" d="M174 106v12"/><text class="wiv-n" x="174" y="134">−1</text><path class="wiv-tk" d="M200 106v12"/><text class="wiv-n" x="200" y="134">0</text><path class="wiv-tk" d="M226 106v12"/><text class="wiv-n" x="226" y="134">1</text><path class="wiv-tk" d="M252 106v12"/><text class="wiv-n" x="252" y="134">2</text><path class="wiv-tk" d="M278 106v12"/><text class="wiv-n" x="278" y="134">3</text><path class="wiv-tk" d="M304 106v12"/><text class="wiv-n" x="304" y="134">4</text><path class="wiv-tk" d="M330 106v12"/><text class="wiv-n" x="330" y="134">5</text><path class="wiv-tk" d="M356 106v12"/><text class="wiv-n" x="356" y="134">6</text>
+      <path class="wiv-zero" d="M200 84v40" data-at="1"/>
+      <path class="wiv-hop wiv-hA" d="M252 100Q200 66 148 100" data-at="1"/>
+      <path class="wiv-hop wiv-hB" d="M330 100Q200 40 70 100" data-at="1"/>
+      <g class="wiv-pt wiv-pA"><circle cx="252" cy="112" r="8"/><text x="252" y="95" data-until="0">2</text><text x="252" y="95" data-at="1">−2</text></g>
+      <g class="wiv-pt wiv-pB"><circle cx="330" cy="112" r="8"/><text x="330" y="95" data-until="0">5</text><text x="330" y="95" data-at="1">−5</text></g>
+      <g data-at="3">
+        <text class="wiv-sline" x="200" y="174"><tspan>−2<tspan class="wiv-x">x</tspan>&#160;&lt;&#160;8</tspan>&#160;&#160;÷&#160;(−2),&#160;<tspan class="wiv-flipop">flip</tspan>&#160;&#160;<tspan><tspan class="wiv-x">x</tspan>&#160;<tspan class="wiv-flipop">&gt;</tspan>&#160;−4</tspan></text>
+        <path class="wiv-ax" d="M24 206H376M24 206l8-5v10zM376 206l-8-5v10z"/><path class="wiv-tk" d="M44 200v12"/><text class="wiv-n" x="44" y="228">−6</text><path class="wiv-tk" d="M70 200v12"/><text class="wiv-n" x="70" y="228">−5</text><path class="wiv-tk" d="M96 200v12"/><text class="wiv-n" x="96" y="228">−4</text><path class="wiv-tk" d="M122 200v12"/><text class="wiv-n" x="122" y="228">−3</text><path class="wiv-tk" d="M148 200v12"/><text class="wiv-n" x="148" y="228">−2</text><path class="wiv-tk" d="M174 200v12"/><text class="wiv-n" x="174" y="228">−1</text><path class="wiv-tk" d="M200 200v12"/><text class="wiv-n" x="200" y="228">0</text><path class="wiv-tk" d="M226 200v12"/><text class="wiv-n" x="226" y="228">1</text><path class="wiv-tk" d="M252 200v12"/><text class="wiv-n" x="252" y="228">2</text><path class="wiv-tk" d="M278 200v12"/><text class="wiv-n" x="278" y="228">3</text><path class="wiv-tk" d="M304 200v12"/><text class="wiv-n" x="304" y="228">4</text><path class="wiv-tk" d="M330 200v12"/><text class="wiv-n" x="330" y="228">5</text><path class="wiv-tk" d="M356 200v12"/><text class="wiv-n" x="356" y="228">6</text>
+        <path class="wiv-sol" d="M96 206H360"/><path class="wiv-sola" d="M378 206l-14-9v18z"/>
+        <circle class="wiv-open" cx="96" cy="206" r="8"/>
+      </g>
+    </g>
+  </svg>
+  <p class="wiv-cap" aria-live="polite">
+    <span data-cap="0"><b class="wiv-k">&lt;</b> 2 &lt; 5: on the number line, 2 is to the left of 5.</span>
+    <span data-cap="1"><b class="wiv-k">× (−1)</b> Multiply both by −1. Each number jumps to the other side of 0, like a mirror.</span>
+    <span data-cap="2"><b class="wiv-k wiv-kf">⇄</b> Now −5 is on the left, so −2 &gt; −5. The order turned round, so the sign must flip.</span>
+    <span data-cap="3"><b class="wiv-k wiv-kf">÷ (−2)</b> The same in any inequality: −2<i>x</i> &lt; 8, divide both sides by −2 and flip: <b><i>x</i> &gt; −4</b>.</span>
+  </p>
+  <div class="wiv-btns" hidden>
+    <button type="button" class="wiv-btn" data-wiv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wiv-btn" data-wiv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wiv-btn wiv-btn--go" data-wiv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wiv');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=3,timer=null,played=false,els=f.querySelectorAll('[data-at],[data-until]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++){var a=+(els[i].getAttribute('data-at')||0),u=els[i].getAttribute('data-until');
+      els[i].classList.toggle('on',a<=step&&(u===null||step<=+u));}
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wiv-nt');show(0);void f.offsetWidth;f.classList.remove('wiv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1500:1000);})();}
+  f.classList.add('wiv-js');f.querySelector('.wiv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wiv-play]').addEventListener('click',play);
+  f.querySelector('[data-wiv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wiv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

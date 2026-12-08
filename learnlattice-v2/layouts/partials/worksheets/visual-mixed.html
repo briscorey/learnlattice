@@ -1,0 +1,56 @@
+{{- /* worksheets/visual-mixed.html: why mixed practice works, for the mixed algebra practice generator (single.html puts it
+       in the hero). Top: a blocked sheet (Expand, Expand, Expand, Factorise...). The tiles fly down into a mixed order where
+       no two neighbours match, then the result of Rohrer, Dedrick, Hartwig and Cheung (2020, Journal of Educational
+       Psychology, doi:10.1037/edu0000367) grows in: 61% interleaved v 38% blocked on an unannounced test one month after a
+       final review. Plays once when in view, Replay button; reduced motion or no JS: the last frame. Inline SVG + CSS
+       (static/css/ws-mixed.css), no libraries. */ -}}
+<figure class="ws-vis wsv-mix" id="wsv-mix" aria-labelledby="wsv-mix-cap">
+  <svg viewBox="0 0 460 330" role="img" aria-labelledby="wsv-mix-t" focusable="false">
+    <title id="wsv-mix-t">Blocked practice puts three Expand, then three Factorise, then three Solve questions together. Mixed practice shuffles them so no two neighbours match. In a randomised trial with 54 Grade 7 classes, mixed practice scored 61% and blocked practice 38% on a test one month after a final review.</title>
+    <g class="v-lab" aria-hidden="true"><text x="18" y="32"><tspan class="v-k">Blocked</tspan><tspan class="v-sub" dx="10">the method is given away by the last question</tspan></text>
+      <text x="18" y="138"><tspan class="v-k">Mixed</tspan><tspan class="v-sub" dx="10">choose the method for every question</tspan></text></g>
+    <g class="v-blocked" aria-hidden="true">
+      <g class="v-tile wsm-t1" style="--i:0"><rect x="18" y="44" width="38" height="38" rx="10"/><text x="37.0" y="70">E</text></g>
+      <g class="v-tile wsm-t1" style="--i:1"><rect x="62" y="44" width="38" height="38" rx="10"/><text x="81.0" y="70">E</text></g>
+      <g class="v-tile wsm-t1" style="--i:2"><rect x="106" y="44" width="38" height="38" rx="10"/><text x="125.0" y="70">E</text></g>
+      <g class="v-tile wsm-t2" style="--i:3"><rect x="164" y="44" width="38" height="38" rx="10"/><text x="183.0" y="70">F</text></g>
+      <g class="v-tile wsm-t2" style="--i:4"><rect x="208" y="44" width="38" height="38" rx="10"/><text x="227.0" y="70">F</text></g>
+      <g class="v-tile wsm-t2" style="--i:5"><rect x="252" y="44" width="38" height="38" rx="10"/><text x="271.0" y="70">F</text></g>
+      <g class="v-tile wsm-t3" style="--i:6"><rect x="310" y="44" width="38" height="38" rx="10"/><text x="329.0" y="70">S</text></g>
+      <g class="v-tile wsm-t3" style="--i:7"><rect x="354" y="44" width="38" height="38" rx="10"/><text x="373.0" y="70">S</text></g>
+      <g class="v-tile wsm-t3" style="--i:8"><rect x="398" y="44" width="38" height="38" rx="10"/><text x="417.0" y="70">S</text></g>
+    </g>
+    <path class="v-arrow" aria-hidden="true" d="M230 92v22m-7 -8l7 8 7 -8"/>
+    <g class="v-mixed" aria-hidden="true">
+      <g class="v-tile wsm-t1" style="--i:0;--dx:-9px;--dy:-106px"><rect x="27" y="150" width="38" height="38" rx="10"/><text x="46.0" y="176">E</text></g>
+      <g class="v-tile wsm-t2" style="--i:1;--dx:91px;--dy:-106px"><rect x="73" y="150" width="38" height="38" rx="10"/><text x="92.0" y="176">F</text></g>
+      <g class="v-tile wsm-t3" style="--i:2;--dx:191px;--dy:-106px"><rect x="119" y="150" width="38" height="38" rx="10"/><text x="138.0" y="176">S</text></g>
+      <g class="v-tile wsm-t2" style="--i:3;--dx:43px;--dy:-106px"><rect x="165" y="150" width="38" height="38" rx="10"/><text x="184.0" y="176">F</text></g>
+      <g class="v-tile wsm-t1" style="--i:4;--dx:-149px;--dy:-106px"><rect x="211" y="150" width="38" height="38" rx="10"/><text x="230.0" y="176">E</text></g>
+      <g class="v-tile wsm-t3" style="--i:5;--dx:97px;--dy:-106px"><rect x="257" y="150" width="38" height="38" rx="10"/><text x="276.0" y="176">S</text></g>
+      <g class="v-tile wsm-t1" style="--i:6;--dx:-197px;--dy:-106px"><rect x="303" y="150" width="38" height="38" rx="10"/><text x="322.0" y="176">E</text></g>
+      <g class="v-tile wsm-t3" style="--i:7;--dx:49px;--dy:-106px"><rect x="349" y="150" width="38" height="38" rx="10"/><text x="368.0" y="176">S</text></g>
+      <g class="v-tile wsm-t2" style="--i:8;--dx:-143px;--dy:-106px"><rect x="395" y="150" width="38" height="38" rx="10"/><text x="414.0" y="176">F</text></g>
+    </g>
+    <g class="v-res" aria-hidden="true">
+      <text class="v-rh" x="18" y="232">Unannounced test, one month after a final review</text>
+      <text class="v-bl" x="18" y="263">Mixed</text>
+      <rect class="v-track" x="118" y="248" width="300" height="22" rx="4"/>
+      <rect class="v-bar v-bar-m" x="118" y="248" width="183" height="22" rx="4"/>
+      <text class="v-val" x="309" y="264">61%</text>
+      <text class="v-bl" x="18" y="299">Blocked</text>
+      <rect class="v-track" x="118" y="284" width="300" height="22" rx="4"/>
+      <rect class="v-bar v-bar-b" x="118" y="284" width="114" height="22" rx="4"/>
+      <text class="v-val" x="240" y="300">38%</text>
+    </g>
+  </svg>
+  <figcaption id="wsv-mix-cap">
+    <span class="wsv-keys"><span class="wsm-tag wsm-t1">E Expand</span><span class="wsm-tag wsm-t2">F Factorise</span><span class="wsm-tag wsm-t3">S Solve</span></span>
+    <span class="wsv-steps">Same questions, different order: mixed practice scored <b>61%</b>, blocked <b>38%</b>, in a <a href="https://doi.org/10.1037/edu0000367">randomised trial with 54 Grade 7 maths classes</a>.</span>
+    <button type="button" class="wsv-replay" data-replay aria-label="Replay the animation"><span aria-hidden="true">↻</span> Replay</button>
+  </figcaption>
+</figure>
+<script>(function(){var v=document.getElementById('wsv-mix');if(!v||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+v.classList.add('is-armed');function play(){v.classList.remove('is-play');void v.getBoundingClientRect();v.classList.add('is-play');}
+v.querySelector('[data-replay]').addEventListener('click',play);
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();play();}},{threshold:.35});io.observe(v);}else play();})();</script>
