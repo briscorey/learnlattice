@@ -258,6 +258,18 @@ and both rows of the function machine, equivalent forms (accepted) and the liste
 Double brackets use the engine's `checkPoly` (any term order, like terms must be collected) plus a FOIL diagnosis;
 `tests/worksheets-double-brackets.test.js` re-reads the printed grid from the HTML and checks every cell.
 
+**Number skills** (`percentages`, `ratio`, branch `Number`, pages under `/worksheets/number/`): answers are amounts,
+percentages, fractions, decimals, ratios or lists, so each skill reads its own answers with `LLWS.readNumber` after
+stripping units, currency signs, `%` and labels (`£12`, `12`, `12.00`, `12 kg`, `sale price = 51`, `35%` or `35`).
+Ratios need a colon or "to" (`2:3`, `2 : 3`, `2 to 3`); an equivalent ratio not in simplest form (or with decimals)
+gets "simplify", the right ratio reversed gets "check the order". Lists (two or three shares) are read as the
+numbers in order (`12 and 18`, `12, 18`, `Amy 12, Ben 18`). Money answers print to 2 decimal places; one decimal
+place (24.5) is accepted. `tests/worksheets-percentages.test.js` re-reads the 100% bar (its coloured widths must add
+up to the percentage) and the build-up line; `tests/worksheets-ratio.test.js` re-reads every bar model (one block per
+part, every block the same value, row sums, the striped difference). The branch sets the page colours: `Number` is
+the maths hub's Number blue (`b-number-sense`), every other branch purple (`b-algebra`); the hub groups cards by
+branch (Mixed revision with Algebra).
+
 ## Front-matter switches honoured by the templates
 
 | Key | Effect |

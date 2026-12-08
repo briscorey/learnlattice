@@ -267,3 +267,9 @@ html.dark .ws-how li::before{color:#141c26}
   #ws-print-root .ws-keysheet .ws-sh-head~.ws-sh-head{break-before:auto}
   #ws-print-root .ws-key{grid-template-columns:repeat(4,1fr)}
 }
+
+/* branches: Number pages and hub cards take the maths hub's Number blue (layouts/worksheets/*.html set b-<branch>) */
+.mh.ws.b-number-sense,.ws-card.b-number-sense,.ws-branch-nav .b-number-sense{--alg:var(--num);--alg-w:var(--num-w)}
+.ws-branch-nav{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.ws-branch-nav a{font-weight:700;font-size:15px;padding:7px 16px;border-radius:999px;color:var(--alg);background:var(--alg-w);border:1.5px solid color-mix(in srgb,var(--alg) 35%,transparent)}
+.ws-branch-h{margin-top:30px}

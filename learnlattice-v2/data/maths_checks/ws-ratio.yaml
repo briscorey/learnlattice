@@ -1,0 +1,38 @@
+# Worked examples on the ratio generator page. The generated questions are checked by
+# tests/worksheets-ratio.test.js; these pin the page text.
+- page: worksheets/number/ratio
+  what: "Example 1: 12 : 18, HCF 6, so 2 : 3 (6 : 9 still divides by 3)"
+  compute: "math.gcd(12, 18) if (12 // 6, 18 // 6) == (2, 3) and math.gcd(6, 9) == 3 else 0"
+  fmt: "d"
+  expect: "6"
+  contains: ["12 is 2 blocks of 6 and 18 is 3 blocks of 6", "12 ÷ 6 = 2 and 18 ÷ 6 = 3, so 12 : 18 = 2 : 3", "**Common mistake:** 6 : 9"]
+- page: worksheets/number/ratio
+  what: "Example 2: share 40 in 3 : 5: 8 parts, one part 5, shares 15 and 25"
+  compute: "40 // (3 + 5) if 3 * 5 + 5 * 5 == 40 else 0"
+  fmt: "d"
+  expect: "5"
+  contains: ["3 + 5 = 8 parts", "40 ÷ 8 = 5", "3 × 5 = 15 and 5 × 5 = 25", "15 + 25 = 40"]
+- page: worksheets/number/ratio
+  what: "3 : 5 = 12 : 20 (× 4, not + 9); 2 : 3 with 12 boys gives 18 girls"
+  compute: "5 * (12 // 3) if 3 * (12 // 2) == 18 else 0"
+  fmt: "d"
+  expect: "20"
+  contains: ["so the 5 becomes 5 × 4 = 20 (not 5 + 9 = 14)", "one part is 6 and there are 3 × 6 = 18 girls"]
+- page: worksheets/number/ratio
+  what: "Example 3: 7 : 4 with Amy 15 more: 3 parts = 15, one part 5, Ben 20, Amy 35"
+  compute: "4 * (15 // (7 - 4)) if 7 * 5 - 4 * 5 == 15 else 0"
+  fmt: "d"
+  expect: "20"
+  contains: ["The difference is 7 − 4 = 3 parts, worth 15, so one part is 15 ÷ 3 = 5", "Ben gets 4 × 5 = 20 and Amy gets 7 × 5 = 35 (check: 35 − 20 = 15)"]
+- page: worksheets/number/ratio
+  what: "£120 in 1 : 2 : 3 is £20, £40 and £60"
+  compute: "120 // (1 + 2 + 3)"
+  fmt: "d"
+  expect: "20"
+  contains: ["1 + 2 + 3 = 6 parts, one part is £120 ÷ 6 = £20, so the shares are £20, £40 and £60"]
+- page: worksheets/number/ratio
+  what: "40 cm : 2 m = 40 : 200 = 1 : 5 (not 20 : 1); 1.5 : 2.5 = 15 : 25 = 3 : 5"
+  compute: "200 // math.gcd(40, 200) if (15 // math.gcd(15, 25), 25 // math.gcd(15, 25)) == (3, 5) else 0"
+  fmt: "d"
+  expect: "5"
+  contains: ["2 m = 200 cm, so the ratio is 40 : 200, and dividing by 40 gives 1 : 5", "**Common mistake:** 20 : 1, from 40 : 2", "Multiply both by 10 to get 15 : 25, then divide by 5: 3 : 5"]
