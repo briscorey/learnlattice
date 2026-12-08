@@ -594,6 +594,7 @@ html.dark .pv-formula { fill: rgb(15, 23, 42); }
 }
 .pv-replay:hover { opacity: 1; color: var(--pv-ink); border-color: var(--pv-muted); }
 .pv-rates .pv-replay { inset: auto auto 10px 10px; }
+.pv.is-armed:not(.is-play) * { animation-play-state: paused !important; }
 .pv.is-armed .pv-a { animation: pvFade .5s cubic-bezier(.2,.8,.2,1) var(--d,0s) both; }
 .pv.is-armed tspan.pv-a { animation-name: pvFill; }
 .pv.is-armed .pv-pop { animation-name: pvPop; transform-box: fill-box; transform-origin: center center; }

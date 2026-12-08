@@ -1,0 +1,93 @@
+/* Expanding double brackets generator (/worksheets/algebra/expanding-double-brackets/ and its online page). Loaded
+   only there, after worksheet-generator.css. Worked solutions (static/js/worksheets/expanding-double-brackets.js):
+   FOIL arrows over the brackets, the grid (area model) with each product in its FOIL colour, the four products in a
+   row, then collecting. Hero: the (x + 3)(x + 5) area model (layouts/partials/worksheets/visual-expanding-double-brackets.html).
+   FOIL colours: First blue, Outer green, Inner orange, Last pink (the same in the grid, the arrows, the hints). */
+
+:root{--wdF:#1F6FB2;--wdFw:#E3EEF8;--wdO:#2E7A4C;--wdOw:#DFF3E6;--wdI:#B4570C;--wdIw:#FBEBDC;--wdL:#C2255C;--wdLw:#FCE4EF}
+html.dark .ws-oq,html.dark .wdv{--wdF:#8CBDEB;--wdFw:rgba(140,189,235,.14);--wdO:#8FD1A8;--wdOw:rgba(143,209,168,.14);--wdI:#EDB06A;--wdIw:rgba(237,176,106,.14);--wdL:#F783AC;--wdLw:rgba(247,131,172,.14)}
+.wdb-F{--c:var(--wdF);--cw:var(--wdFw)}.wdb-O{--c:var(--wdO);--cw:var(--wdOw)}.wdb-I{--c:var(--wdI);--cw:var(--wdIw)}.wdb-L{--c:var(--wdL);--cw:var(--wdLw)}
+
+/* ── worked solutions ── */
+.ws-sols ul:has(.wdb-grid){gap:.45em;padding-left:2.2em}
+.ws-sols li.ws-st-foil,.ws-sols li.ws-st-grid{line-height:1}
+/* FOIL arrows: 12.2em wide, the four terms in fixed columns so the arcs (viewBox units = 0.1em) land on them */
+.wdb-foil{position:relative;display:inline-block;width:12.2em;height:5.2em;font-size:1.02em;vertical-align:top}
+.wdb-foil svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wdb-foil path{fill:none;stroke:var(--c);stroke-width:1.15;stroke-linecap:round}
+.wdb-foil circle{fill:var(--c);stroke:none}
+.wdb-foil text{fill:var(--c);font:700 6.4px 'Atkinson Hyperlegible',sans-serif;text-anchor:middle}
+.wdb-fr{position:absolute;left:0;top:1.8em;height:1.6em;display:grid;grid-template-columns:.45em 2.6em 2.6em .9em 2.6em 2.6em .45em;align-items:center;text-align:center;font-size:1em}
+.wdb-fr b{font-weight:400;font-size:1.2em;line-height:1}
+.wdb-t{display:inline-block;justify-self:center;min-width:1.9em;padding:.04em .25em;border-radius:.45em;background:#fff;border:1px solid #C9D2D4;font-size:1.05em;line-height:1.3;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* the grid: an area model, the x row and column drawn bigger than the number ones */
+.wdb-grid{border-collapse:separate;border-spacing:.22em;margin:.05em 0 .1em -.22em;font-size:1em}
+.wdb-grid th{font:600 1.05em 'Fraunces',Georgia,serif;color:#2B3437;padding:.15em .4em;text-align:center}
+.wdb-grid tr:first-child th:not(.wdb-x){border-bottom:2px solid #9AA5A8}
+.wdb-grid tr th:first-child:not(.wdb-x){border-right:2px solid #9AA5A8;text-align:right}
+.wdb-x{color:#7A8796!important;font-family:'Atkinson Hyperlegible',sans-serif!important}
+.wdb-grid td{position:relative;min-width:3.1em;padding:.5em .7em .55em;text-align:center;border-radius:.45em;background:var(--cw);border:2px solid var(--c);color:var(--c);
+  font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wdb-grid tr:nth-child(2) td{padding-top:.75em;padding-bottom:.8em}
+.wdb-grid td:nth-child(2){min-width:4em}
+.wdb-grid td .ws-m{font-size:1.1em}
+.wdb-grid td small{position:absolute;top:.15em;right:.3em;font:700 .62em/1 'Atkinson Hyperlegible',sans-serif;opacity:.85}
+.wdb-four{display:inline-flex;flex-wrap:wrap;gap:.1em .35em;font-size:1.08em;white-space:normal}
+.wdb-four>span{color:var(--c);font-weight:700;white-space:nowrap}
+/* hints in the online mode name the product in its colour */
+[class^="wdb-h"]{font-family:'Atkinson Hyperlegible',sans-serif;font-size:.85em;padding:.05em .45em;border-radius:999px;color:#fff;white-space:nowrap}
+.wdb-hF{background:var(--wdF)}.wdb-hO{background:var(--wdO)}.wdb-hI{background:var(--wdI)}.wdb-hL{background:var(--wdL)}
+.ws-fb b[class^="wdb-h"]{color:#fff!important}
+html.dark [class^="wdb-h"],html.dark .ws-fb b[class^="wdb-h"]{color:#141c26!important}
+.ws-key li .ws-m{white-space:normal}
+@media print{.wdb-grid td,.wdb-t,[class^="wdb-h"]{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* ── the grid in the worked examples below the generator (a Markdown table) ── */
+.ws-examples table{border-collapse:separate;border-spacing:5px;margin:.4em 0 1em -5px;font-family:'Fraunces',Georgia,serif;font-size:1.08em}
+.ws-examples th,.ws-examples td{padding:.45em 1.1em;text-align:center;border-radius:10px}
+.ws-examples thead th{border-bottom:2px solid #9AA5A8;border-radius:0}
+.ws-examples tbody td:first-child{border-right:2px solid #9AA5A8;border-radius:0}
+.ws-examples tbody td:not(:first-child){font-weight:700;color:var(--c);background:var(--cw);border:2px solid var(--c)}
+.ws-examples tbody tr:first-child td:nth-child(2){--c:var(--wdF);--cw:var(--wdFw)}.ws-examples tbody tr:first-child td:nth-child(3){--c:var(--wdO);--cw:var(--wdOw)}
+.ws-examples tbody tr:nth-child(2) td:nth-child(2){--c:var(--wdI);--cw:var(--wdIw)}.ws-examples tbody tr:nth-child(2) td:nth-child(3){--c:var(--wdL);--cw:var(--wdLw)}
+html.dark .ws-examples{--wdF:#8CBDEB;--wdFw:rgba(140,189,235,.14);--wdO:#8FD1A8;--wdOw:rgba(143,209,168,.14);--wdI:#EDB06A;--wdIw:rgba(237,176,106,.14);--wdL:#F783AC;--wdLw:rgba(247,131,172,.14)}
+
+/* ── hero: (x + 3)(x + 5) as a rectangle; the four parts appear one at a time, then the like terms join ── */
+.wdv{--ink:#1F2A2E;--card:rgba(255,255,255,.84);position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);
+  border:1px solid rgba(31,111,178,.16);box-shadow:0 10px 30px rgba(31,70,120,.1)}
+html.dark .wdv{--ink:#E8EEF4;--card:rgba(20,28,38,.84);border-color:#334155;box-shadow:none}
+.wdv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wdv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--wdF);background:color-mix(in srgb,var(--wdF) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wdv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wdv-svg{display:block;width:100%;height:auto;max-height:320px;overflow:visible}
+.wdv-eq{font:600 26px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wdv-eq .wdv-x,.wdv-dim .wdv-x{font-style:italic}
+.wdv-dim{font:600 21px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wdv-br{fill:none;stroke:#7A8796;stroke-width:2;stroke-linecap:round}
+.wdv-part rect{fill:var(--cw);stroke:var(--c);stroke-width:2.5}
+.wdv-part text{font:700 22px 'Fraunces',Georgia,serif;fill:var(--c);text-anchor:middle}
+.wdv-part .wdv-tag{font:700 12px 'Atkinson Hyperlegible',sans-serif}
+.wdv-eq .wdb-F,.wdv-eq .wdb-O,.wdv-eq .wdb-I,.wdv-eq .wdb-L{fill:var(--c)}
+.wdv-ok{fill:#2E7A4C}
+html.dark .wdv-ok{fill:#8FD1A8}
+.wdv-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wdv-cap b[class^="wdb-"]{color:var(--c)}
+.wdv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wdv-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wdv-btn:hover{border-color:var(--wdF)}
+.wdv-btn:focus-visible{outline:3px solid var(--wdF);outline-offset:2px}
+.wdv-btn--go{margin-left:auto;background:var(--wdF);border-color:var(--wdF);color:#fff}
+html.dark .wdv-btn--go{color:#141c26}
+.wdv:not(.wdv-js) [data-until]{opacity:0}
+.wdv:not(.wdv-js) [data-cap]:not([data-cap="5"]){display:none}
+.wdv-js [data-at],.wdv-js [data-until]{opacity:0;transition:opacity .45s ease,transform .55s cubic-bezier(.3,1.4,.5,1)}
+.wdv-js .on{opacity:1}
+.wdv-part{transform-box:fill-box;transform-origin:center}
+.wdv-js .wdv-part:not(.on){transform:scale(.4)}
+.wdv-js [data-cap]{display:none}
+.wdv-js [data-cap].on{display:inline}
+.wdv[data-step="5"] .wdv-join{stroke:#2E7A4C;stroke-width:3;stroke-dasharray:6 5;fill:none}
+.wdv-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wdv *{transition:none!important;animation:none!important}}
+@media print{.wdv{display:none}}

@@ -187,6 +187,40 @@ Base links (add the tracking above):
 
 ---
 
+## 5b. Mixed algebra practice (interleaved revision)
+
+Link: https://learnlattice.org/worksheets/algebra/mixed-algebra-practice/ (add the tracking above). The research
+figures are from Rohrer, Dedrick, Hartwig and Cheung (2020), Journal of Educational Psychology 112(1), 40–52,
+https://doi.org/10.1037/edu0000367: 61% v 38% on an unannounced test one month after a final review. Quote them
+exactly like that (not 62%, not "six weeks").
+
+### Facebook
+
+> Revision idea that changed my end-of-unit lessons: mix the question types. When a sheet is twenty expanding
+> questions in a row, students never have to decide what to do. Mixed sheets make them choose every time, and in
+> a big classroom trial (54 Grade 7 maths classes, Rohrer and colleagues, 2020) the mixed classes scored 61% and
+> the blocked classes 38% on a surprise test a month after the final review.
+>
+> I built a free generator for it: expanding, factorising, equations, equations with brackets, simplifying and
+> substitution on one sheet, shuffled so no two neighbours match, each question with a coloured tag saying what
+> to do. Bronze, silver or gold, pick which skills to include, answer key and worked solutions, and an online
+> mode. My own site, free, no login.
+> https://learnlattice.org/worksheets/algebra/mixed-algebra-practice/?utm_source=facebook&utm_medium=social&utm_campaign=worksheets
+
+### LinkedIn
+
+> Interleaved practice is one of the best-tested ideas in maths teaching: in a randomised trial with 54 Grade 7
+> classes, mixed practice beat blocked practice 61% to 38% on a test one month after a final review
+> (Rohrer et al., 2020, Journal of Educational Psychology). I have made a free mixed algebra generator for
+> revision, starters and weekly retrieval: six skills, three levels, answer keys and worked solutions.
+> https://learnlattice.org/worksheets/algebra/mixed-algebra-practice/?utm_source=linkedin&utm_medium=social&utm_campaign=worksheets
+
+### X, 246 characters as X counts them (a link counts as 23)
+
+> Blocked practice: 20 of one kind. Mixed: you choose the method every time. In a trial with 54 Grade 7 classes, mixed scored 61% v 38% on a test a month later. Free mixed algebra worksheets, colour-tagged, with answer keys. https://learnlattice.org/worksheets/algebra/mixed-algebra-practice/?utm_source=x&utm_medium=social&utm_campaign=worksheets
+
+---
+
 ## 6. Drafts for the generators still being built (post only once each is live)
 
 Check each example against the live page first (the engine may still change), then use the same shape as above.
@@ -196,6 +230,19 @@ Check each example against the live page first (the engine may still change), th
   brackets on both sides at gold, answer key and worked solutions."
 - **Substitution** (`/worksheets/algebra/substitution/`): "(p + q)² when p = −5 and q = 2: brackets first,
   (−3)² = 9. Free substitution generator with negatives in brackets and formulae at gold."
+- **nth term** (`/worksheets/algebra/nth-term/`): "5, 8, 11, 14: the difference is 3, so 3n; go back one step
+  for the zero term, 5 − 3 = 2; nth term 3n + 2. The classic slip is n + 3. Free generator with the difference and
+  the zero term coloured in every worked solution, decreasing sequences at silver, two terms and decimals at gold."
+- **Inequalities** (`/worksheets/algebra/inequalities/`): "−2x < 8: divide by −2 and flip, x > −4. Test it: x = −5
+  gives 10, which is not less than 8. Free inequalities generator with balance steps, a number line on every answer
+  (open and filled circles) and double inequalities with integer lists at gold."
+- **Expanding double brackets** (`/worksheets/algebra/expanding-double-brackets/`): "(x + 4)² is not x² + 16.
+  Write it as (x + 4)(x + 4): four products, x² + 4x + 4x + 16 = x² + 8x + 16. Free generator whose worked
+  solutions draw the grid in FOIL colours, from (x + 3)(x + 5) to (2x − 3)(3x + 4); the online hint names the
+  product a student missed."
+- **Rearranging formulas** (`/worksheets/algebra/rearranging-formulas/`): "Make x the subject of y = 3x + 5. Run
+  the machine backwards: − 5, then ÷ 3, so x = (y − 5)/3. Free generator from A = lw to v² = u² + 2as and the
+  subject twice; the online mode marks any equivalent answer right, so y/3 − 5/3 counts too."
 
 ---
 

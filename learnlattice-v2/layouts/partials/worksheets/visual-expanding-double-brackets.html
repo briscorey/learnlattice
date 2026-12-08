@@ -1,0 +1,70 @@
+{{- /* worksheets/visual-expanding-double-brackets.html: the animated diagram at the top of the double brackets page.
+   (x + 3)(x + 5) as the area of a rectangle x + 3 tall and x + 5 wide: the four parts appear one at a time in their
+   FOIL colours (First x², Outer 5x, Inner 3x, Last 15), then the two x parts join: x² + 8x + 15. About 6 s. Inline
+   SVG + CSS (static/css/ws-expanding-double-brackets.css) + a few lines of JS, no libraries. Plays once when it
+   scrolls into view, then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished
+   still frame and every step is still reachable with Back / Next. Same pattern as visual-equations-with-brackets.html. */ -}}
+<figure class="wdv ws-vis" id="wdv" data-step="5" aria-labelledby="wdv-t">
+  <figcaption class="wdv-head"><span class="wdv-kind">Grid method · FOIL</span><b id="wdv-t">Four products, one rectangle</b></figcaption>
+  <svg class="wdv-svg" viewBox="0 0 400 300" role="img" aria-labelledby="wdv-alt">
+    <title id="wdv-alt">(x + 3)(x + 5) drawn as a rectangle x + 3 tall and x + 5 wide. It splits into four parts: x times x is x squared (first), x times 5 is 5x (outer), 3 times x is 3x (inner) and 3 times 5 is 15 (last). The two x parts add to 8x, so (x + 3)(x + 5) = x² + 8x + 15.</title>
+    <g aria-hidden="true">
+      <text class="wdv-eq" x="200" y="32" data-at="0" data-until="0">(<tspan class="wdv-x">x</tspan>&#160;+&#160;3)(<tspan class="wdv-x">x</tspan>&#160;+&#160;5)</text>
+      <text class="wdv-eq" x="200" y="32" data-at="1" data-until="1"><tspan class="wdb-F"><tspan class="wdv-x">x</tspan>²</tspan></text>
+      <text class="wdv-eq" x="200" y="32" data-at="2" data-until="2"><tspan class="wdb-F"><tspan class="wdv-x">x</tspan>²</tspan>&#160;+&#160;<tspan class="wdb-O">5<tspan class="wdv-x">x</tspan></tspan></text>
+      <text class="wdv-eq" x="200" y="32" data-at="3" data-until="3"><tspan class="wdb-F"><tspan class="wdv-x">x</tspan>²</tspan>&#160;+&#160;<tspan class="wdb-O">5<tspan class="wdv-x">x</tspan></tspan>&#160;+&#160;<tspan class="wdb-I">3<tspan class="wdv-x">x</tspan></tspan></text>
+      <text class="wdv-eq" x="200" y="32" data-at="4" data-until="4"><tspan class="wdb-F"><tspan class="wdv-x">x</tspan>²</tspan>&#160;+&#160;<tspan class="wdb-O">5<tspan class="wdv-x">x</tspan></tspan>&#160;+&#160;<tspan class="wdb-I">3<tspan class="wdv-x">x</tspan></tspan>&#160;+&#160;<tspan class="wdb-L">15</tspan></text>
+      <text class="wdv-eq wdv-ok" x="200" y="32" data-at="5"><tspan class="wdv-x">x</tspan>²&#160;+&#160;8<tspan class="wdv-x">x</tspan>&#160;+&#160;15&#160;✓</text>
+      <text class="wdv-dim" x="175" y="62"><tspan class="wdv-x">x</tspan></text>
+      <text class="wdv-dim" x="284" y="62">+5</text>
+      <text class="wdv-dim" x="88" y="142"><tspan class="wdv-x">x</tspan></text>
+      <text class="wdv-dim" x="88" y="235">+3</text>
+      <path class="wdv-br" d="M112 70h210M108 72v178" stroke-dasharray="4 5"/>
+    </g>
+    <g class="wdv-part wdb-F" data-at="1"><rect x="110" y="70" width="130" height="130" rx="8"/><text x="175" y="143"><tspan class="wdv-x" font-style="italic">x</tspan>²</text><text class="wdv-tag" x="226" y="88">F</text></g>
+    <g class="wdv-part wdb-O" data-at="2"><rect x="244" y="70" width="80" height="130" rx="8"/><text x="284" y="143">5<tspan font-style="italic">x</tspan></text><text class="wdv-tag" x="312" y="88">O</text></g>
+    <g class="wdv-part wdb-I" data-at="3"><rect x="110" y="204" width="130" height="48" rx="8"/><text x="175" y="236">3<tspan font-style="italic">x</tspan></text><text class="wdv-tag" x="226" y="220">I</text></g>
+    <g class="wdv-part wdb-L" data-at="4"><rect x="244" y="204" width="80" height="48" rx="8"/><text x="284" y="236">15</text><text class="wdv-tag" x="312" y="220">L</text></g>
+    <path class="wdv-join" data-at="5" d="M330 140 C 372 150 372 262 240 266 C 200 268 180 262 175 256" aria-hidden="true"/>
+    <text class="wdv-dim wdv-ok" x="300" y="292" data-at="5" aria-hidden="true">5<tspan class="wdv-x">x</tspan>&#160;+&#160;3<tspan class="wdv-x">x</tspan>&#160;=&#160;8<tspan class="wdv-x">x</tspan></text>
+  </svg>
+  <p class="wdv-cap" aria-live="polite">
+    <span data-cap="0">(<i>x</i> + 3)(<i>x</i> + 5) is the area of a rectangle <i>x</i> + 3 tall and <i>x</i> + 5 wide.</span>
+    <span data-cap="1"><b class="wdb-F">First:</b> <i>x</i> × <i>x</i> = <i>x</i>²</span>
+    <span data-cap="2"><b class="wdb-O">Outer:</b> <i>x</i> × 5 = 5<i>x</i></span>
+    <span data-cap="3"><b class="wdb-I">Inner:</b> 3 × <i>x</i> = 3<i>x</i></span>
+    <span data-cap="4"><b class="wdb-L">Last:</b> 3 × 5 = 15. Four parts, four products.</span>
+    <span data-cap="5">The two <i>x</i> parts are like terms: 5<i>x</i> + 3<i>x</i> = 8<i>x</i>. So <b>(<i>x</i> + 3)(<i>x</i> + 5) = <i>x</i>² + 8<i>x</i> + 15</b>.</span>
+  </p>
+  <div class="wdv-btns" hidden>
+    <button type="button" class="wdv-btn" data-wdv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wdv-btn" data-wdv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wdv-btn wdv-btn--go" data-wdv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wdv');if(!f||f.wsv)return;f.wsv=1;
+  var n=6,step=5,timer=null,played=false,els=f.querySelectorAll('[data-at],[data-until]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++){var a=+(els[i].getAttribute('data-at')||0),u=els[i].getAttribute('data-until');
+      els[i].classList.toggle('on',a<=step&&(u===null||step<=+u));}
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wdv-nt');show(0);void f.offsetWidth;f.classList.remove('wdv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},1050);})();}
+  f.classList.add('wdv-js');f.querySelector('.wdv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wdv-play]').addEventListener('click',play);
+  f.querySelector('[data-wdv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wdv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

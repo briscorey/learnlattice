@@ -63,6 +63,6 @@
 {{ partial "newsletter.html" . }}
 </div>
 <script src="{{ partialCached "asset.html" "/js/worksheets/engine.js" "/js/worksheets/engine.js" }}" defer></script>
-{{ $js := printf "/js/worksheets/%s.js" .Params.skill }}<script src="{{ partialCached "asset.html" $js $js }}" defer></script>
+{{ $js := printf "/js/worksheets/%s.js" .Params.skill }}<script src="{{ partialCached "asset.html" $js $js }}" defer{{ with .Params.mix }} data-mix-files="{{ partial "worksheets/mix-files.html" $ }}"{{ end }}></script>
 <script src="/js/worksheets/signup.js?v=20261206a" defer></script>
 {{ end }}

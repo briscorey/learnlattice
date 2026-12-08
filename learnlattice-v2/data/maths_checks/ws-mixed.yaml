@@ -1,0 +1,34 @@
+# Mixed algebra practice generator page. The generated questions are checked by tests/worksheets-mixed.test.js (each
+# skill's own checker) and the six skill tests; these pin the page text: the research figures (verified against the
+# paper, doi:10.1037/edu0000367: 60.7% v 37.6%, reported as 61% v 38%, test one month after a final review) and the
+# worked examples.
+- page: worksheets/algebra/mixed-algebra-practice
+  what: "Rohrer et al. (2020): interleaved 60.7% rounds to 61%, blocked 37.6% to 38%; not the 62% / six weeks of the brief"
+  compute: "round(60.7)"
+  fmt: "d"
+  expect: "61"
+  contains: ["scored **61%** and the blocked classes **38%**", "unannounced test one month after a final review", "54 Grade 7 maths classes (787 students analysed)", "112(1), 40–52", "https://doi.org/10.1037/edu0000367"]
+  forbid: ["62%", "six weeks"]
+- page: worksheets/algebra/mixed-algebra-practice
+  what: "Blocked score 37.6% rounds to 38%"
+  compute: "round(37.6)"
+  fmt: "d"
+  expect: "38"
+- page: worksheets/algebra/mixed-algebra-practice
+  what: "Expand: −3(2x − 5) = −6x + 15 (checked at x = 4: −3 × 3 = −9 and −24 + 15 = −9)"
+  compute: "(-3) * (-5) if -3 * (2 * 4 - 5) == -6 * 4 + 15 else 0"
+  fmt: "d"
+  expect: "15"
+  contains: ["−3(2x − 5) = −6x + 15", "−3 × −5 = +15"]
+- page: worksheets/algebra/mixed-algebra-practice
+  what: "Factorise: 12x − 18 = 6(2x − 3); the wrong-skill slip 12x = 18 gives x = 1.5"
+  compute: "18 / 12 if math.gcd(12, 18) == 6 and 6 * 2 == 12 and 6 * 3 == 18 else 0"
+  fmt: "g"
+  expect: "1.5"
+  contains: ["12x − 18 = 6(2x − 3)", "12x = 18, so x = 1.5"]
+- page: worksheets/algebra/mixed-algebra-practice
+  what: "Simplify: 4x + 7 + 2x − 3 = 6x + 4; Substitute: x² − 3x at x = −2 is 10"
+  compute: "(-2) ** 2 - 3 * (-2)"
+  fmt: "d"
+  expect: "10"
+  contains: ["4x + 7 + 2x − 3 = 6x + 4", "(−2)² − 3 × (−2) = 4 + 6 = 10"]

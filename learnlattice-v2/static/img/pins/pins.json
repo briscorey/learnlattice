@@ -32,6 +32,21 @@
    },
    "url": "/worksheets/algebra/expanding-brackets/"
   },
+  "expanding-double-brackets": {
+   "pins": {
+    "expanding-double-brackets-1.png": {
+     "bytes": 65411,
+     "model": "29e742050d7d345e",
+     "png": "936cf6eec26786f1"
+    },
+    "expanding-double-brackets-2.png": {
+     "bytes": 52028,
+     "model": "6ebca369d3c54723",
+     "png": "3ebbaef8e57082cd"
+    }
+   },
+   "url": "/worksheets/algebra/expanding-double-brackets/"
+  },
   "factorising": {
    "pins": {
     "factorising-1.png": {
@@ -46,6 +61,66 @@
     }
    },
    "url": "/worksheets/algebra/factorising/"
+  },
+  "inequalities": {
+   "pins": {
+    "inequalities-1.png": {
+     "bytes": 62054,
+     "model": "af3fe6e3e85b66c1",
+     "png": "292a6485d8b3ac9b"
+    },
+    "inequalities-2.png": {
+     "bytes": 59008,
+     "model": "4ec1f4f2c2e311a7",
+     "png": "4a362456716b8160"
+    }
+   },
+   "url": "/worksheets/algebra/inequalities/"
+  },
+  "mixed": {
+   "pins": {
+    "mixed-1.png": {
+     "bytes": 65407,
+     "model": "39e845b0b14004ed",
+     "png": "fb7b1323b7ca0a9d"
+    },
+    "mixed-2.png": {
+     "bytes": 54342,
+     "model": "9862d6d73043741e",
+     "png": "943942c1373fb614"
+    }
+   },
+   "url": "/worksheets/algebra/mixed-algebra-practice/"
+  },
+  "nth-term": {
+   "pins": {
+    "nth-term-1.png": {
+     "bytes": 59745,
+     "model": "bbcaaff34fc33409",
+     "png": "53633acda64e6013"
+    },
+    "nth-term-2.png": {
+     "bytes": 62076,
+     "model": "735d4a4b8840e3c3",
+     "png": "1a067ba7fa09ff4d"
+    }
+   },
+   "url": "/worksheets/algebra/nth-term/"
+  },
+  "rearranging-formulas": {
+   "pins": {
+    "rearranging-formulas-1.png": {
+     "bytes": 66150,
+     "model": "1302ab435881e389",
+     "png": "d0f648b6ad0f7b2c"
+    },
+    "rearranging-formulas-2.png": {
+     "bytes": 63875,
+     "model": "4cdd12edd814ced4",
+     "png": "3a3da438b7761a8d"
+    }
+   },
+   "url": "/worksheets/algebra/rearranging-formulas/"
   },
   "simplifying-expressions": {
    "pins": {

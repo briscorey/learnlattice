@@ -13,6 +13,16 @@
         <button type="button" class="ws-lvbtn lv-gold" data-level-btn value="gold" aria-pressed="false"><b>Gold</b><small>{{ index $s.levels 2 }}</small></button>
       </div>
     </fieldset>
+    {{- with $p.Params.mix }}
+    <fieldset class="ws-field wsm-pick">
+      <legend>Skills to mix <small>(the coloured tag on each question)</small></legend>
+      <div class="wsm-picks">
+        {{- range $i, $m := . }}{{ $sk := index (where site.Data.worksheets.skills "id" $m.id) 0 }}
+        <label class="wsm-chk wsm-t{{ add $i 1 }}"><input type="checkbox" name="mix" value="{{ add $i 1 }}" checked><span class="wsm-tag wsm-t{{ add $i 1 }}">{{ $m.tag }}</span><small>{{ $sk.title }}</small></label>
+        {{- end }}
+      </div>
+    </fieldset>
+    {{- end }}
     <div class="ws-row">
       <div class="ws-field ws-field-n">
         <label for="ws-n">Questions <output data-n-out for="ws-n">12</output></label>

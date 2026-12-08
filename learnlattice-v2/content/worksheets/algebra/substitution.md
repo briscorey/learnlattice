@@ -21,6 +21,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze positive whole numbers, silver negatives, powers and the order of operations, gold formulas with decimals and fractions and exact answers"
 related:
+  - title: "Mixed algebra practice generator"
+    url: "/worksheets/algebra/mixed-algebra-practice/"
+    note: "Revision: this skill shuffled with five others"
   - title: "Substituting into a formula"
     url: "/worked-examples/substitution.html"
     note: "Worked example, one step at a time"
@@ -39,6 +42,12 @@ related:
   - title: "Equations with brackets generator"
     url: "/worksheets/algebra/equations-with-brackets/"
     note: "Substitute to check the answer in the original bracket"
+  - title: "nth term generator"
+    url: "/worksheets/algebra/nth-term/"
+    note: "Substitute n to find any term of a sequence"
+  - title: "Rearranging formulas generator"
+    url: "/worksheets/algebra/rearranging-formulas/"
+    note: "Change the subject, then substitute to check"
 ---
 
 ## Worked examples
