@@ -24,6 +24,7 @@ Base links (add the tracking above):
 | Factorising | https://learnlattice.org/worksheets/algebra/factorising/ |
 | Solving equations | https://learnlattice.org/worksheets/algebra/solving-equations/ |
 | Simplifying expressions | https://learnlattice.org/worksheets/algebra/simplifying-expressions/ |
+| Fractions | https://learnlattice.org/worksheets/number/fractions/ |
 
 ---
 
@@ -218,6 +219,39 @@ exactly like that (not 62%, not "six weeks").
 ### X, 246 characters as X counts them (a link counts as 23)
 
 > Blocked practice: 20 of one kind. Mixed: you choose the method every time. In a trial with 54 Grade 7 classes, mixed scored 61% v 38% on a test a month later. Free mixed algebra worksheets, colour-tagged, with answer keys. https://learnlattice.org/worksheets/algebra/mixed-algebra-practice/?utm_source=x&utm_medium=social&utm_campaign=worksheets
+
+---
+
+## 5c. Fractions (Grade 6, the first Number generator)
+
+Link: https://learnlattice.org/worksheets/number/fractions/ (add the tracking above). The first generator for
+younger classes: post it in primary-to-secondary transition and Grade 5–6 groups too, not only MYP maths.
+
+### Facebook
+
+> Fractions question for the group: how many of your Grade 6s still write 1/3 + 1/4 = 2/7? Mine did, until we
+> drew it. Cut both bars into twelfths and it is 4/12 + 3/12 = 7/12, and 2/7 is obviously smaller than 1/3.
+>
+> I built a free fractions generator whose worked solutions are all pictures like that: fraction bars for common
+> denominators, an area model for ×, and "how many ½ in 3?" counted out on a bar before keep-change-flip. Bronze
+> is equivalent fractions, simplifying and same denominators, silver different denominators and ÷ fractions, gold
+> mixed numbers with carrying and borrowing. Answer key, A4 or Letter, and an online mode that says "simplify"
+> for 6/8 instead of marking it wrong. My own site, free, no login.
+> https://learnlattice.org/worksheets/number/fractions/?utm_source=facebook&utm_medium=social&utm_campaign=worksheets
+
+### LinkedIn
+
+> Fractions are where many students first decide maths is a set of tricks. My new free generator shows why each
+> rule works: fraction bars cut into same-size pieces, area models for multiplying, and "how many halves are in
+> 3?" before keep, change, flip. Three levels, answer keys, online marking that accepts 3/4, ¾, 0.75 and 1 1/2.
+> Built for MYP Year 1, tagged for KS3 and Common Core 6.NS.A.1.
+> https://learnlattice.org/worksheets/number/fractions/?utm_source=linkedin&utm_medium=social&utm_campaign=worksheets
+
+### X, 208 characters as X counts them (a link counts as 23)
+
+> 1/3 + 1/4 is not 2/7. Cut both into twelfths: 4/12 + 3/12 = 7/12. Free fractions worksheets with fraction-bar
+> worked solutions, keep-change-flip drawn out, answer keys, bronze to gold.
+> https://learnlattice.org/worksheets/number/fractions/?utm_source=x&utm_medium=social&utm_campaign=worksheets
 
 ---
 

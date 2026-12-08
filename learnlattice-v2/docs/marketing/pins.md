@@ -245,3 +245,25 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Link:** https://learnlattice.org/worksheets/algebra/mixed-algebra-practice/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=mixed-2
 - **Alt text:** Worked example in steps: 9(x + 8) = 9x + 72, with the common mistake 9x + 8
 - **Boards:** Free maths worksheets with answer keys; Algebra revision and mixed practice; Middle school algebra; MYP Mathematics
+
+## Fractions
+
+### fractions-1.png
+
+![Fractions worksheet generator: a bronze, silver and gold question with answers, for example 3/4 = ?/12, so ? = 9](../../static/img/pins/fractions-1.png)
+
+- **Title** (63/100): Free Fractions Worksheet Generator with Answer Key (Grades 5–7)
+- **Description** (495/500): Free fractions worksheets in one click, at three levels (Bronze: Equivalent, same bottoms, how many ½ in 3?; Silver: Different bottoms, × and ÷ fractions; Gold: Mixed numbers, all four operations). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: 3/4 = ?/12, so ? = 9. Grades 5–7. MYP Years 1–2, KS3 / GCSE, Common Core 6.NS.A.1, 5.NF. Also: unlike denominators, dividing fractions, keep change flip.
+- **Link:** https://learnlattice.org/worksheets/number/fractions/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=fractions-1
+- **Alt text:** Fractions worksheet generator: a bronze, silver and gold question with answers, for example 3/4 = ?/12, so ? = 9
+- **Boards:** Free maths worksheets with answer keys; Fractions; Middle school number and fractions; MYP Mathematics
+
+### fractions-2.png
+
+![Worked example in steps: 4 ÷ 1/4 = 16, with the common mistake 1](../../static/img/pins/fractions-2.png)
+
+- **Title** (68/100): See It, Then Do It: Worked Example and a Common Mistake (Grades 5–7)
+- **Description** (379/500): See it, then do it: a worked example, step by step. 4 ÷ 1/4 = 16. A common mistake is 1; the online mode's hint: Flip the fraction you divide by, then multiply: keep, change, flip. From a free fractions worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 5–7. Unlike denominators, dividing fractions, keep change flip, mixed numbers.
+- **Link:** https://learnlattice.org/worksheets/number/fractions/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=fractions-2
+- **Alt text:** Worked example in steps: 4 ÷ 1/4 = 16, with the common mistake 1
+- **Boards:** Free maths worksheets with answer keys; Fractions; Middle school number and fractions; MYP Mathematics

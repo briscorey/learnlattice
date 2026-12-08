@@ -6,11 +6,11 @@
 {{- $s := index (where site.Data.worksheets.skills "id" .Params.skill) 0 -}}
 {{- /* optional animated diagram for the skill: layouts/partials/worksheets/visual-<skill>.html */ -}}
 {{- $vis := printf "worksheets/visual-%s.html" .Params.skill -}}{{- $hasVis := templates.Exists (printf "partials/%s" $vis) -}}
-<div class="mh ws b-algebra">
+<div class="mh ws b-{{ $s.branch | default "Algebra" | urlize }}">
 <div class="ws-wrap">
   <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="/subjects/mathematics/">Mathematics</a><span class="bc-sep" aria-hidden="true">›</span><a href="/worksheets/">Worksheet generators</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">{{ $s.title }}</span></div>
   <header class="ws-hero{{ if $hasVis }} ws-hero--vis{{ end }}">
-    <div class="mh-symbols" aria-hidden="true"><i>𝑥</i><i>( )</i><i>×</i><i>−</i><i>²</i><i>=</i></div>
+    <div class="mh-symbols" aria-hidden="true">{{ if eq $s.branch "Number" }}<i>½</i><i>¾</i><i>÷</i><i>×</i><i>%</i><i>=</i>{{ else }}<i>𝑥</i><i>( )</i><i>×</i><i>−</i><i>²</i><i>=</i>{{ end }}</div>
     <p class="mh-kicker">Free generator · {{ $s.grades }} · no login</p>
     <h1>{{ .Title }}</h1>
     <p class="ws-promise">{{ .Params.promise }}</p>
@@ -42,6 +42,13 @@
     <div class="ws-rel-grid">
       {{- range .Params.related }}
       <a class="ws-rel" href="{{ .url }}"><b>{{ .title }}</b><small>{{ .note }}</small></a>
+      {{- end }}
+      {{- /* other live generators in the same branch that the front matter does not already link */ -}}
+      {{- $linked := slice -}}{{- range .Params.related }}{{ $linked = $linked | append .url }}{{ end -}}
+      {{- range where (where site.Data.worksheets.skills "status" "live") "branch" $s.branch }}
+      {{- if and (ne .id $s.id) (not (in $linked .url)) }}
+      <a class="ws-rel" href="{{ .url }}"><b>{{ .title }} generator</b><small>{{ .grades }} · also in {{ .branch }}</small></a>
+      {{- end }}
       {{- end }}
     </div>
     {{- $soon := where site.Data.worksheets.skills "status" "soon" }}

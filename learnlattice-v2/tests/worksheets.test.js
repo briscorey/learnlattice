@@ -215,7 +215,9 @@ const bytes = src.reduce((a, s) => a + Buffer.byteLength(s), 0);
 ok(Buffer.byteLength(src[0]) <= 36 * 1024, `size: engine.js is ${Buffer.byteLength(src[0])} bytes (budget 36 KB unminified)`);
 // Exceptions (KB): rearranging-formulas.js carries its own expression parser (fractions, roots, π), which the
 // polynomial-only engine parser cannot read; tests/worksheets-rearranging.test.js holds it to the same figure.
-const SKILL_KB = { 'rearranging-formulas.js': 21 };
+// fractions.js draws its own pictures in every worked solution (fraction bars, area models, "how many ½ in 3?"
+// groups) and explains each step in words; tests/worksheets-fractions.test.js holds it to 20 KB too.
+const SKILL_KB = { 'rearranging-formulas.js': 21, 'fractions.js': 20 };
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);

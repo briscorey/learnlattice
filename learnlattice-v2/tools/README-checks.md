@@ -215,7 +215,7 @@ outside or two parts to simplify, no letter term cancels), no question repeats w
 rebuild identically, versions differ, the parser accepts equivalent forms (`15 + 6x`, `6*x+15`, unicode minus,
 `x^2`, `x²`) and rejects wrong ones, including the classic mistakes (3(x + 2) = 3x + 2 gets "multiply every term";
 the brackets still there; right value but not simplified), 4,000 fuzzed inputs never crash it, the engine plus
-skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π: `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
+skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, and `fractions.js` at 20 KB because it draws its own fraction bars and area models: `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
 
 **Adding a skill:** add it to `data/worksheets.yaml` (`status: soon` shows "coming soon" with no link; `live`
 needs `url`), write `static/js/worksheets/<id>.js` (register levels with `templates: [{w, make(rng)}]` and a
@@ -257,6 +257,20 @@ checks every printed answer by putting it back into the printed formula with its
 and both rows of the function machine, equivalent forms (accepted) and the listed slips (each with its own hint).
 Double brackets use the engine's `checkPoly` (any term order, like terms must be collected) plus a FOIL diagnosis;
 `tests/worksheets-double-brackets.test.js` re-reads the printed grid from the HTML and checks every cell.
+
+**Branches** (`branch:` in `data/worksheets.yaml`): skills live at `/worksheets/<branch>/<skill>/` (Algebra and
+Mixed revision under `algebra/`, Number under `number/`). The hub groups the live cards by branch (Number, Algebra,
+Mixed revision first, then any new branch in data order) and colours them from `static/css/ws-branches.css`
+(`b-<branch | urlize>`); a skill page links the other live generators of its branch that its `related:` does not
+already list, and gen_pins.py picks the middle-school board from `BRANCH_BOARDS`. Nothing else assumes a branch.
+
+**Fractions** (`fractions.js`, Number branch): exact answers with `LLWS.frac` and `readNumber`, after turning ¾, ⅔
+and the fraction slash into `3/4`. Calculation answers count as a simplified fraction, an improper fraction, a mixed
+number or an exact decimal; a right value not in its simplest form (6/8, 1 5/4) gets "simplify" with the common
+factor named; "Simplify 12/18" wants a fraction; "3/4 = ?/20" takes 15 or 15/20. `tests/worksheets-fractions.test.js`
+re-reads every question and every worked line (stacked fractions and mixed numbers in the HTML) with its own BigInt
+rationals, counts the shaded parts of every fraction bar and area model against its label, and checks the
+"how many ½ in 3?" groups.
 
 ## Front-matter switches honoured by the templates
 

@@ -1,0 +1,9 @@
+/* Worksheet hub (/worksheets/): one colour per branch of data/worksheets.yaml (`branch`, urlized into b-<branch>
+   on each card and branch heading), from the maths hub palette (maths-hub.css). Algebra keeps the purple the cards
+   always had; a branch with no rule here falls back to it. */
+.ws-branch-h{display:flex;align-items:baseline;gap:.6em;margin:26px 0 12px;font:700 21px/1.2 'Fraunces',Georgia,serif;color:var(--c,var(--alg))}
+.ws-branch-h::before{content:"";align-self:center;width:14px;height:14px;border-radius:4px;background:var(--c,var(--alg))}
+.ws-branch-h small{font:600 13px 'Atkinson Hyperlegible',sans-serif;color:var(--mh-muted)}
+.mh .b-number{--c:var(--num);--cw:var(--num-w)}
+.mh .b-mixed-revision{--c:var(--mh-muted);--cw:var(--mh-soft)}
+.ws-card.b-number{--alg:var(--num);--alg-w:var(--num-w)}

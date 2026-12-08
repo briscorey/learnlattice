@@ -67,7 +67,7 @@
       <span class="mh-wsgen-list">{{ range . }}<i>{{ .title }}</i>{{ end }}<i class="is-soon">more coming</i></span>
       <b class="mh-wsgen-go">Open the generators →</b>
     </span>
-    <span class="mh-wsgen-art" aria-hidden="true"><span>{{ (index . 0).sample }}</span><span>−3(2x − 5) = −6x + 15</span><span>2x(3x − 4) = 6x² − 8x</span></span>
+    <span class="mh-wsgen-art" aria-hidden="true"><span>{{ (index . 0).sample }}</span>{{ with where . "branch" "Number" }}<span>{{ (index . 0).sample }}</span>{{ else }}<span>−3(2x − 5) = −6x + 15</span>{{ end }}<span>2x(3x − 4) = 6x² − 8x</span></span>
   </a>
 </section>
 {{- end }}

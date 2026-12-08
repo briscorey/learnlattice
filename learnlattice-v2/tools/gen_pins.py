@@ -79,7 +79,11 @@ COPY = {
                                   "board": "Expanding brackets and the distributive property"},
     "rearranging-formulas": {"how": "Change the subject", "keywords": "literal equations, solving for a variable",
                              "board": "Solving equations"},
+    "fractions": {"how": "See it, then do it", "keywords": "unlike denominators, dividing fractions, keep change flip, mixed numbers",
+                  "board": "Fractions"},
 }
+# The middle-school board for each branch of data/worksheets.yaml (`branch`); any other branch uses the algebra one.
+BRANCH_BOARDS = {"Number": "Middle school number and fractions"}
 
 # ── the engine, run in Node ──────────────────────────────────────────────────────────────────────────────────
 NODE = r"""
@@ -657,6 +661,8 @@ def titlecase(s):
 def example(m, qt, at):
     if qt.startswith("Make "):   # rearranging formulas: the question already says what to do
         return "%s: %s" % (qt, at)
+    if re.search(r"= \?/|/\?$", qt):   # fractions: a missing number, 3/4 = ?/20
+        return "%s, so ? = %s" % (qt, at)
     return ("solve %s, so %s" % (qt, at)) if m.get("equation") else "%s = %s" % (qt, at)
 
 
@@ -696,7 +702,7 @@ def pin_copy(m, sk):
         if len(desc) > 500 and mk:   # keep the mistake, drop the hint text
             desc = desc.replace("; the online mode's hint: " + sentence(plain(mk["feedback"])), ". The online mode explains why.")
         alt = "Worked example in steps: %s%s" % (example(m, m["qt"], m["at"]), (", with the common mistake %s" % mk["wrong"]) if mk else "")
-    boards = ["Free maths worksheets with answer keys", "Middle school algebra", "MYP Mathematics"]
+    boards = ["Free maths worksheets with answer keys", BRANCH_BOARDS.get(sk.get("branch"), "Middle school algebra"), "MYP Mathematics"]
     if extra.get("board"):
         boards.insert(1, extra["board"])
     return {"title": clip(title, 100), "desc": clip(desc, 500), "alt": clip(alt, 500), "boards": boards}

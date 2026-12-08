@@ -1,8 +1,12 @@
 {{- /* /worksheets/ hub. Honest about size: lists live generators and planned ones from data/worksheets.yaml. */ -}}
-{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-offers.css?v=20261206a">{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-offers.css?v=20261206a"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/ws-branches.css" "/css/ws-branches.css" }}">{{ end }}
 {{ define "main" }}
 {{- $live := where site.Data.worksheets.skills "status" "live" -}}
 {{- $soon := where site.Data.worksheets.skills "status" "soon" -}}
+{{- /* Live skills grouped by branch (data/worksheets.yaml `branch`): known branches in this order, then any other
+       branch in the order it first appears, so a new branch shows up without a template change. */ -}}
+{{- $branches := slice -}}{{- range slice "Number" "Algebra" "Mixed revision" -}}{{- if where $live "branch" . -}}{{- $branches = $branches | append . -}}{{- end -}}{{- end -}}
+{{- range $live -}}{{- if not (in $branches .branch) -}}{{- $branches = $branches | append .branch -}}{{- end -}}{{- end -}}
 <div class="mh ws b-algebra">
 <div class="ws-wrap">
   <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="/subjects/mathematics/">Mathematics</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">Worksheet generators</span></div>
@@ -16,9 +20,13 @@
 
   <section class="ws-hub-sec" aria-labelledby="ws-live-h">
     <h2 id="ws-live-h" class="ws-h2">Ready to use</h2>
+    {{- range $branches }}{{ $b := . }}{{ $in := where $live "branch" $b }}
+    {{- if gt (len $branches) 1 }}
+    <h3 class="ws-branch-h b-{{ $b | urlize }}" id="branch-{{ $b | urlize }}">{{ $b }} <small>{{ len $in }} generator{{ if ne (len $in) 1 }}s{{ end }}</small></h3>
+    {{- end }}
     <div class="ws-cards">
-      {{- range $live }}
-      <a class="ws-card" href="{{ .url }}">
+      {{- range $in }}
+      <a class="ws-card b-{{ .branch | urlize }}" href="{{ .url }}">
         <span class="ws-card-top"><span class="mh-type">{{ .branch }}</span><span class="mh-g">{{ .grades }}</span></span>
         <b class="ws-card-t">{{ .title }}</b>
         <span class="ws-card-sample" aria-hidden="true">{{ .sample }}</span>
@@ -28,6 +36,7 @@
       </a>
       {{- end }}
     </div>
+    {{- end }}
   </section>
 
   {{ partial "worksheets/sample-pack.html" "hub" }}

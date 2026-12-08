@@ -115,3 +115,13 @@ skills:
     blurb: "All six algebra skills on one shuffled sheet, each question colour-tagged: expand, factorise, solve, simplify, substitute."
     sample: "3(x + 4) · 6x + 15 · 2x + 5 = 11"
     levels: ["Each skill at bronze", "Each skill at silver", "Each skill at gold"]
+  - id: fractions
+    title: Fractions
+    status: live
+    url: /worksheets/number/fractions/
+    branch: Number
+    grades: "Grades 5–7"
+    tags: ["MYP Years 1–2", "KS3 / GCSE", "Common Core 6.NS.A.1, 5.NF"]
+    blurb: "From 3/4 = ?/20 to 3 1/4 − 1 2/3: equivalent fractions, all four operations and mixed numbers, with fraction-bar worked solutions."
+    sample: "1/3 + 1/4 = 7/12"
+    levels: ["Equivalent, same bottoms, how many ½ in 3?", "Different bottoms, × and ÷ fractions", "Mixed numbers, all four operations"]
