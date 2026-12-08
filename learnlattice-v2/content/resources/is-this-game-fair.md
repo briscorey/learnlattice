@@ -27,18 +27,19 @@ statement_of_inquiry: "Mathematical investigation reveals whether systems that a
 reasoning_branch: "Reasoning with data"
 difficulty: "meeting"
 duration: "1–2 lessons"
+owner_review: true
 hook: "Player A wins if the sum is even. Player B wins if the sum is odd. Is this fair? How do you KNOW?"
 seo_title: "Is This Game Fair: MYP Criterion B (Grades 6–7) | LearnLattice"
-seo_description: "Students investigate fairness in simple games by collecting experimental data, comparing to theoretical probability, and determining whether a game is biased."
+seo_description: "Free MYP Criterion B probability investigation: play two-dice games, pool the class data, build the 6×6 sample space and decide which games are fair. Answers and a Word pack."
 teacher_moves:
-  - title: "Start with the table, not the formula"
-    description: "Students who build a table of values and look for patterns find the generalisation more meaningful than students who are given the formula first. Let them struggle with the pattern before offering structure."
-  - title: "Think-pair-share the key question"
-    description: "30 seconds silent thinking, then pair discussion, then whole-class share. This ensures every student engages with the central question, not just the confident ones."
-  - title: "Vertical non-permanent surfaces"
-    description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
-timeline: '0-5 min: Present the hook, let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation, students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion, compare approaches. | 40-48 min: Exit ticket and reflection.'
-warmup: "Put a related but simpler version of the problem on the board. Give students 2 minutes to discuss in pairs: What do you notice? What do you wonder?"
+  - title: "Vote before you roll"
+    description: "Ask every student to vote fair or unfair for the sum game and for the product game before any dice come out. Most vote 'fair' for both. Keep the votes on the board: the product game's 27 to 9 split is far more striking when the class predicted 50:50."
+  - title: "Pool the data on the board"
+    description: "Each group's 36 rounds go into one class table. Single groups often get results like 23 to 13 that look unfair. The pooled total sits close to half, and the spread between groups becomes a lesson in its own right."
+  - title: "Make the grid do the arguing"
+    description: "When groups disagree, ask for the 6 by 6 sample space and two colours. Counting coloured cells settles the argument and is the justification Criterion B asks for."
+timeline: '0–5 min: Hook and the fair or unfair vote. | 5–20 min: Part A, play 36 rounds in pairs. | 20–28 min: Part B, pool the class data. | 28–40 min: Part C, the sample space. | 40–60 min: Part D, test four more games. | 60–80 min: Part E, design a game, gallery walk and exit ticket.'
+warmup: "One coin is tossed. Player A wins on heads, Player B on tails. Is it fair? Now two coins: A wins if they match, B wins if they are different. Fair? Give 2 minutes in pairs to decide and explain."
 misconceptions:
 - myth: "If I flip heads 5 times, tails is due next"
   why: "Humans see patterns in randomness"
@@ -49,43 +50,43 @@ misconceptions:
 - myth: "More trials always give exactly the right answer"
   why: "The law of large numbers is often oversimplified"
   truth: "More trials get CLOSER to the theoretical probability, but experimental results always vary."
+- myth: "Each sum from 2 to 12 is equally likely"
+  why: "There are 11 possible sums, so students give each a chance of 1 in 11"
+  truth: "The 36 ordered outcomes are equally likely, not the sums. A sum of 7 can be made 6 ways, a sum of 2 only 1 way, so the sums have different probabilities."
 self_check:
-- level: Getting started
+- level: Collect
   items:
-  - I understand what the investigation is asking
-  - I have started collecting data or working through the problem
-- level: Building understanding
+  - I played 36 rounds and recorded every result
+  - I found the experimental probability of each player winning
+- level: Compare
   items:
-  - I can describe the pattern or relationship I found
-  - I used a systematic approach to organise my work
-- level: Going deeper
+  - I drew the full 6 by 6 sample space and counted the outcomes for each player
+  - I compared the experimental and theoretical probabilities and explained the difference
+- level: Decide
   items:
-  - I can explain WHY the pattern works, not just describe it
-  - I verified my findings with additional cases or evidence
-- level: Pushing further
+  - I decided which games are fair using the sample space, not just my results
+  - I explained why a single group's results can look unfair in a fair game
+- level: Design
   items:
-  - I can generalise my findings or connect them to other contexts
-  - I can evaluate limitations of my approach
+  - I designed a game that looks fair but is not, and proved it with a sample space
+  - I made an unfair game fair by changing the points
 sentence_starters:
   describing:
-  - "I noticed that..."
-  - "The pattern shows..."
-  - "When I changed ___, the result..."
+  - "In our 36 rounds, Player A won ___ times, so the experimental probability is..."
+  - "The sample space has ___ outcomes, and ___ of them give..."
   explaining:
-  - "This works because..."
-  - "The relationship between ___ and ___ is..."
-  - "I can generalise this as..."
+  - "The theoretical probability is ___, but our experiment gave ___. This is because..."
+  - "The product is odd only when..."
   justifying:
-  - "I know my formula is correct because..."
-  - "This must always be true because..."
-  - "My evidence for this claim is..."
+  - "The game is fair because each player wins in ___ of the 36 equally likely outcomes."
+  - "One group's result does not prove the game is unfair because..."
 listen_for:
 - level: "3-4"
-  phrase: "Describes what they see in the numbers or shapes but cannot explain the pattern"
+  phrase: "We got 20 to 16, so Player A is luckier."
 - level: "5-6"
-  phrase: "Identifies the pattern and can predict the next case but cannot write a general formula"
+  phrase: "There are 18 even sums and 18 odd sums out of 36, so it is fair. Our results were close to half."
 - level: "7-8"
-  phrase: "States a general rule using algebra and can explain WHY it works, not just that it works"
+  phrase: "The product is odd only if both dice are odd, 3 times 3 is 9 outcomes, so A wins 27 out of 36. Our class total matches the theory better than any single group because it has more rounds."
 exit_ticket:
 - "Is a game where Player A wins on 1-2-3 and Player B wins on 4-5-6 fair? Explain."
 - "If you flip a coin 10 times and get 8 heads, does that prove the coin is unfair? Why or why not?"
@@ -101,61 +102,149 @@ quick_check:
   q: "What changes if you play both games with two four-sided dice? Predict and explain."
   a: "The sum game stays fair (even in 8 of the 16 outcomes). The product game stays unfair: the product is odd only when both dice are odd, 2 × 2 = 4 of 16 outcomes (25%)."
 differentiated:
-  approaching: "Work through the guided version with scaffolded tables and sentence starters. Focus on describing the pattern you see."
-  meeting: "Complete the investigation independently. Find the pattern, write a general formula, and verify it with new cases."
-  exceeding: "Extend the investigation with your own question. Can you prove why your formula must work? Connect it to another area of mathematics."
+  approaching: "Give a printed 6 by 6 grid with the sums already filled in. Students colour even and odd sums in two colours and count them, then compare with their 36 rounds. Use only the sum game and the product game."
+  meeting: "Complete Parts A to D: play, pool the class data, build the sample space and decide which of the five games are fair, with a count for each."
+  exceeding: "Part E: make the difference game fair by changing the points, design a game that looks fair but is not, and explain why a fair game ends exactly 18 to 18 only about 13% of the time."
 journal_prompts:
-- "What was the most surprising thing you discovered today?"
-- "What strategy did you use, and would you change it next time?"
-- "How does this investigation connect to something you already knew?"
-- "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "Is This Game Fair?", a mathematics investigation designed for Grade 6 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+- "Which game surprised you most, and why?"
+- "Why can a fair game give unfair-looking results?"
+- "Where in real life does it matter whether something is fair, and how could you test it?"
+- "If you had more time, what game would you investigate next?"
+parent_summary: 'Your child is investigating whether dice games are fair, by playing them, collecting data and listing every possible outcome. Ask them which of the games they tested is unfair, and how they proved it.'
+summary_card:
+  visual: dice-grid
+  steps:
+    - "Play 36 rounds, then pool the class results"
+    - "Build the 6 × 6 sample space and count outcomes"
+    - "Decide which games are fair and design an unfair one"
+  level_top: "Proves fairness by counting the 36 outcomes, explains why single results vary, and makes an unfair game fair by changing the points"
+pack_docx: /downloads/packs/is-this-game-fair.docx
 ---
 
-## Overview
+## The Hook
 
-Students play a simple two-dice game, collect experimental data, then compare it to the theoretical sample space to determine fairness.
+Write the rules on the board: two dice are rolled and added. **Player A scores a point if the sum is even. Player B scores a point if the sum is odd.**
 
-## The Investigation
+Ask: **"Is this fair? How do you KNOW?"** Take a vote. Then change one word: Player A wins if the **product** is even. Vote again. Most classes vote "fair" both times. The investigation finds out who is right.
+
+---
+
+## Why This Task Works
+
+Students play a simple two-dice game, collect experimental data, then compare it with the theoretical sample space to determine fairness. The sum game is fair and the product game is not, although they look almost identical. Pooling the class data shows why short experiments mislead, and the 6 by 6 grid turns "I think" into "I can prove".
+
+---
+
+## Student Task Sheet
+
+**MYP Criterion B: Investigating patterns.** Work in pairs with two ordinary dice. Record every result and explain your reasoning in sentences.
 
 ### The Game
+
 Two players take turns rolling two dice and adding the results.
+
 - Player A scores a point if the sum is **even**
 - Player B scores a point if the sum is **odd**
 
-Play 36 rounds and record results.
+**Key words:** outcome (one possible result), sample space (the list of every possible outcome), experimental probability (how often something happened in your trials), theoretical probability (how often it should happen, from the sample space), fair (every player has the same chance of winning).
 
-### Phase 1: Experimental Data
-- Tally results: how many times did Player A win vs Player B?
-- Calculate experimental probability for each player
-- "Does this feel fair? What does the data say?"
+### Part A: Play and Record
 
-### Phase 2: Theoretical Analysis
-- Draw the complete 6×6 sample space (36 outcomes)
-- Count: how many outcomes give an even sum? How many give an odd sum?
-- Even sums: 18/36 = 50%. Odd sums: 18/36 = 50%.
-- "The game IS fair. Does your experimental data match?"
+1. Play 36 rounds. Keep a tally of the rounds won by Player A and by Player B.
+2. Calculate the experimental probability of each player winning.
+3. Does the game feel fair? What does your data say?
 
-### Phase 3: Design an Unfair Game
-- Modify the rules to create a game that LOOKS fair but ISN'T
-- Example: "Player A wins if the product is even, Player B wins if odd"
-- Students investigate the new sample space and prove the bias (the product is even in 27 of the 36 outcomes, so Player A wins 75% of the time and Player B only 25%)
+### Part B: Pool the Class Data
 
-## Criterion B Alignment
+Here are the results of one class. Each group played 36 rounds.
+
+| Group | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Player A wins | 16 | 19 | 23 | 17 | 15 | 20 | 18 | 14 | 19 | 17 |
+
+4. Which group's result looks most unfair? Does that group's result prove the game is unfair?
+5. Find Player A's total number of wins for the whole class and the experimental probability for all 360 rounds.
+6. Which gives a more reliable estimate of the probability: one group's result or the class total? Explain.
+
+### Part C: The Sample Space
+
+7. Draw the complete 6 by 6 sample space for two dice, with the sum in each cell.
+8. Count the outcomes with an even sum and the outcomes with an odd sum.
+9. Write the theoretical probability of each player winning. Is the game fair? Do your results from Parts A and B match?
+10. Describe the pattern of even and odd sums in your grid. Explain why it happens.
+
+### Part D: Fair or Not?
+
+For each game, use a sample space to find each player's chance of winning. Decide whether the game is fair.
+
+11. **Product game:** Player A wins if the product of the two dice is even, Player B if it is odd.
+12. **Difference game:** Player A wins if the difference between the dice is 0, 1 or 2, Player B if it is 3, 4 or 5.
+13. **Middle game:** Player A wins if the sum is 6, 7 or 8, Player B wins on any other sum.
+14. **Prime game:** Player A wins if the sum is a prime number, Player B if it is not.
+15. Which of the games looks fair but is not? Explain why it fools people.
+
+### Part E: Design Your Own
+
+16. Change the scoring in the difference game so that it becomes fair, without changing which player wins each roll.
+17. Design a new two-dice game that looks fair but is not. Prove it with a sample space, then swap with another pair and see if they can spot the bias.
+
+## Answers and Marking Guide
+
+Use the answers to check the mathematics, then judge the level against the Criterion B strands: (i) apply problem-solving techniques to discover patterns, (ii) describe patterns as general rules consistent with findings, (iii) verify (and from Year 3, justify) those rules.
+
+### Part A (strand i)
+
+1–3. Any recorded results. Typical results are close to 18 each but rarely exactly 18: in a fair game of 36 rounds, an exact 18 to 18 split happens only about 13% of the time, and Player A's wins fall between 12 and 24 about 97% of the time.
+
+### Part B (strand ii)
+
+4. Group 3 (23 wins, about 64%). No: 23 is well inside the normal spread for 36 rounds of a fair game, so one group's result is weak evidence.
+5. 16 + 19 + 23 + 17 + 15 + 20 + 18 + 14 + 19 + 17 = 178 wins out of 360, an experimental probability of 178/360 ≈ 0.494, or 49.4%.
+6. The class total: more trials give an experimental probability closer to the theoretical one, although it still varies.
+
+### Part C (strand ii and iii)
+
+7–9. Draw the complete 6×6 sample space (36 outcomes). Even sums: 18/36 = 50%. Odd sums: 18/36 = 50%. The game IS fair, and the pooled data (49.4%) agrees closely.
+10. Even and odd sums form a chequerboard. An even sum comes from even + even or odd + odd, an odd sum from even + odd or odd + even. Each die has 3 even and 3 odd faces, so each case has 3 × 3 = 9 outcomes: 9 + 9 = 18 even and 9 + 9 = 18 odd.
+
+### Part D (strand iii)
+
+11. Unfair. The product is odd only when both dice are odd (3 × 3 = 9 outcomes), so the product is even in 27 of the 36 outcomes. Player A wins 75% of the time and Player B only 25%.
+12. Unfair. Differences of 0, 1 and 2 happen 6 + 10 + 8 = 24 times; differences of 3, 4 and 5 happen 6 + 4 + 2 = 12 times. Player A wins 24/36 = 2/3 of the time.
+13. Unfair, in Player B's favour. Sums of 6, 7 and 8 happen 5 + 6 + 5 = 16 times, so Player A wins 16/36 and Player B 20/36. It looks generous to A because 6, 7 and 8 are the most likely sums.
+14. Unfair. Prime sums (2, 3, 5, 7, 11) happen 1 + 2 + 4 + 6 + 2 = 15 times, so Player A wins 15/36 and Player B 21/36.
+15. The product game, because "even or odd" sounds like a 50:50 split, exactly like the fair sum game.
+
+### Part E (strand iii)
+
+16. Player A wins 24 of 36 rolls and Player B 12, so give Player B 2 points for each win and Player A 1 point. Each player then expects \\(\frac{24}{36} \times 1 = \frac{12}{36} \times 2 = \frac{2}{3}\\) of a point per roll.
+17. Any game with a correct sample-space proof. Strong answers explain why the game looks fair (equal-sounding categories, or equal numbers of sums rather than equal numbers of outcomes).
+
+## Teaching Notes
+
+**On Part A:** half the class will "discover" that the fair game is unfair. That is the point. Do not correct groups during play; the pooled data in Part B corrects them.
+
+**On the coin exit ticket:** 8 or more heads in 10 flips of a fair coin happens 56 times in 1024, about 5.5% of the time (and 8 or more of either face about 11%). It is unusual, but not proof: a good answer asks for more flips.
+
+**On the most common error:** students list the 11 sums (2 to 12) as equally likely. Ask them to roll for a sum of 2 and for a sum of 7 and count how long each takes. The grid shows why: one cell makes 2, six cells make 7.
+
+**EAL scaffolds:**
+
+- **Sentence frame:** "The theoretical probability is ___, but our experiment gave ___. This is because..."
+- **Word bank:** fair, biased, sample space, experimental, theoretical, outcome, equally likely
+
+## Differentiation
+
+- **Approaching:** use the provided sample space grid with the sums filled in, and focus on counting.
+- **Meeting:** create your own sample space and compare experimental with theoretical probability for all five games.
+- **Exceeding:** design and prove an unfair game, fix the difference game with points, and explain the discrepancy between one group's results and the theory.
+
+## Assessment Alignment
 
 The three strands of MYP Criterion B (Investigating patterns):
 
 | Strand | Evidence |
 |--------|----------|
-| i. Select and apply problem-solving techniques to discover patterns | Design data collection (number of trials, recording method); use sample space diagrams and experimental data |
-| ii. Describe patterns as general rules consistent with findings | Compare experimental vs theoretical probabilities |
-| iii. Verify (and, from Year 3, justify) general rules | Test whether modified games match predicted fairness |
-
-## EAL Scaffolds
-- **Sentence frame**: "The theoretical probability is ___, but our experiment gave ___. This is because..."
-- **Word bank**: fair, biased, sample space, experimental, theoretical, outcome, equally likely
-
-## Differentiation
-- **Approaching**: Use the provided sample space grid, focus on counting
-- **Meeting**: Create own sample space, compare experimental to theoretical
-- **Exceeding**: Design and prove an unfair game, explain the discrepancy mathematically
+| i. Select and apply problem-solving techniques to discover patterns | Collect data systematically (36 rounds, pooled results); use sample space diagrams |
+| ii. Describe patterns as general rules consistent with findings | Compare experimental and theoretical probabilities; describe the chequerboard of even and odd sums |
+| iii. Verify (and, from Year 3, justify) general rules | Test whether each game in Part D is fair, and prove a designed game's bias |

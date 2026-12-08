@@ -1,0 +1,70 @@
+{{- /* Polygon fan: a triangle, quadrilateral, pentagon and hexagon split into triangles from one vertex (1, 2, 3 and
+     4 triangles: 180°, 360°, 540°, 720°, the page's table), then a decagon splits into 8 triangles: 8 × 180° = 1440°,
+     and the rule (n − 2) × 180° appears.
+     pack-check: "(3, 1, 180°), (4, 2, 360°), (5, 3, 540°), (6, 4, 720°)" "(720°, 900°, 1080°, 1260°, 1440°)" */ -}}
+<style>
+.pk--polygon-fan{--pk-c:#2E7A4C;--pk-c2:#7B3FBF;--pk-w:#DFF3E6}
+html.dark .pk--polygon-fan{--pk-c:#8FD1A8;--pk-c2:#C4A3F0;--pk-w:rgba(143,209,168,.14)}
+.pv-pf .pf-tri{fill-opacity:.82;stroke:var(--pv-paper);stroke-width:1.6;stroke-linejoin:round}
+.pv-pf .pf-edge{fill:none;stroke:var(--pv-ink);stroke-width:2;stroke-linejoin:round}
+.pv-pf .pf-v{fill:var(--pv-ink)}
+.pv-pf .pf-k{font-size:13px;fill:var(--pv-muted)}
+.pv-pf .pf-s{font-size:15px;font-weight:700;fill:var(--pv-ink)}
+.pv-pf .pf-t{font-size:15px;fill:var(--pv-ink)}
+.pv-pf .pf-b{font-weight:700}
+.pv-pf .pf-big{font:700 22px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;fill:var(--pv-e)}
+.pv-pf .pv-pill{fill:var(--pv-e)}
+.pv.is-armed .pf-tri{animation:pfIn .45s cubic-bezier(.2,.8,.2,1) var(--d) both;transform-box:view-box}
+@keyframes pfIn{from{opacity:0}to{opacity:1}}
+</style>
+<div class="pv pv-pf" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-pf-t pv-pf-d">
+    <title id="pv-pf-t">Splitting polygons into triangles</title>
+    <desc id="pv-pf-d">Diagonals drawn from one vertex split a triangle into 1 triangle, a quadrilateral into 2, a pentagon into 3 and a hexagon into 4, so their angles add to 180°, 360°, 540° and 720°. A decagon splits into 8 triangles, so its angles add to 8 × 180° = 1440°. An n-sided polygon always splits into n − 2 triangles: the angle sum is (n − 2) × 180°.</desc>
+    <path class="pf-tri pv-a" style="--d:0.30s;fill:var(--pv-a)" d="M52 42 L83.2 96 L20.8 96 Z"/>
+    <polygon class="pf-edge" points="52,42 83.2,96 20.8,96"/>
+    <circle class="pf-v" cx="52" cy="42" r="3.6"/>
+    <text class="pf-k pv-a" style="--d:0.50s" x="52" y="140" text-anchor="middle">1 × 180°</text>
+    <text class="pf-s pv-a" style="--d:0.60s" x="52" y="158" text-anchor="middle">= 180°</text>
+    <path class="pf-tri pv-a" style="--d:0.85s;fill:var(--pv-a)" d="M148 42 L184 78 L148 114 Z"/>
+    <path class="pf-tri pv-a" style="--d:1.07s;fill:var(--pv-b)" d="M148 42 L148 114 L112 78 Z"/>
+    <polygon class="pf-edge" points="148,42 184,78 148,114 112,78"/>
+    <circle class="pf-v" cx="148" cy="42" r="3.6"/>
+    <text class="pf-k pv-a" style="--d:1.25s" x="148" y="140" text-anchor="middle">2 × 180°</text>
+    <text class="pf-s pv-a" style="--d:1.35s" x="148" y="158" text-anchor="middle">= 360°</text>
+    <path class="pf-tri pv-a" style="--d:1.40s;fill:var(--pv-a)" d="M248 42 L282.2 66.9 L269.2 107.1 Z"/>
+    <path class="pf-tri pv-a" style="--d:1.62s;fill:var(--pv-b)" d="M248 42 L269.2 107.1 L226.8 107.1 Z"/>
+    <path class="pf-tri pv-a" style="--d:1.84s;fill:var(--pv-e)" d="M248 42 L226.8 107.1 L213.8 66.9 Z"/>
+    <polygon class="pf-edge" points="248,42 282.2,66.9 269.2,107.1 226.8,107.1 213.8,66.9"/>
+    <circle class="pf-v" cx="248" cy="42" r="3.6"/>
+    <text class="pf-k pv-a" style="--d:2.00s" x="248" y="140" text-anchor="middle">3 × 180°</text>
+    <text class="pf-s pv-a" style="--d:2.10s" x="248" y="158" text-anchor="middle">= 540°</text>
+    <path class="pf-tri pv-a" style="--d:1.95s;fill:var(--pv-a)" d="M346 42 L377.2 60 L377.2 96 Z"/>
+    <path class="pf-tri pv-a" style="--d:2.17s;fill:var(--pv-b)" d="M346 42 L377.2 96 L346 114 Z"/>
+    <path class="pf-tri pv-a" style="--d:2.39s;fill:var(--pv-e)" d="M346 42 L346 114 L314.8 96 Z"/>
+    <path class="pf-tri pv-a" style="--d:2.61s;fill:var(--pv-d)" d="M346 42 L314.8 96 L314.8 60 Z"/>
+    <polygon class="pf-edge" points="346,42 377.2,60 377.2,96 346,114 314.8,96 314.8,60"/>
+    <circle class="pf-v" cx="346" cy="42" r="3.6"/>
+    <text class="pf-k pv-a" style="--d:2.75s" x="346" y="140" text-anchor="middle">4 × 180°</text>
+    <text class="pf-s pv-a" style="--d:2.85s" x="346" y="158" text-anchor="middle">= 720°</text>
+    <path class="pf-tri pv-a" style="--d:2.75s;fill:var(--pv-a)" d="M78 168 L109.7 178.3 L129.4 205.3 Z"/>
+    <path class="pf-tri pv-a" style="--d:2.88s;fill:var(--pv-b)" d="M78 168 L129.4 205.3 L129.4 238.7 Z"/>
+    <path class="pf-tri pv-a" style="--d:3.01s;fill:var(--pv-e)" d="M78 168 L129.4 238.7 L109.7 265.7 Z"/>
+    <path class="pf-tri pv-a" style="--d:3.14s;fill:var(--pv-d)" d="M78 168 L109.7 265.7 L78 276 Z"/>
+    <path class="pf-tri pv-a" style="--d:3.27s;fill:var(--pv-c)" d="M78 168 L78 276 L46.3 265.7 Z"/>
+    <path class="pf-tri pv-a" style="--d:3.40s;fill:var(--pv-a)" d="M78 168 L46.3 265.7 L26.6 238.7 Z"/>
+    <path class="pf-tri pv-a" style="--d:3.53s;fill:var(--pv-b)" d="M78 168 L26.6 238.7 L26.6 205.3 Z"/>
+    <path class="pf-tri pv-a" style="--d:3.66s;fill:var(--pv-e)" d="M78 168 L26.6 205.3 L46.3 178.3 Z"/>
+    <polygon class="pf-edge" points="78,168 109.7,178.3 129.4,205.3 129.4,238.7 109.7,265.7 78,276 46.3,265.7 26.6,238.7 26.6,205.3 46.3,178.3"/>
+    <circle class="pf-v" cx="78" cy="168" r="3.6"/>
+    <g class="pv-a" style="--d:3.9s">
+      <text class="pf-t" x="160" y="196"><tspan class="pf-b">10 sides</tspan>&#160;→ 8 triangles</text>
+      <text class="pf-big" x="160" y="226">8 × 180° = 1440°</text>
+    </g>
+    <g class="pv-a pv-pop" style="--d:4.4s">
+      <rect class="pv-pill" x="156" y="242" width="228" height="44" rx="22"/>
+      <text class="pv-formula" x="270" y="271" text-anchor="middle">(n − 2) × 180°</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the polygon animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

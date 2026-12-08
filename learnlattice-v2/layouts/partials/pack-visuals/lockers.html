@@ -1,0 +1,99 @@
+{{- /* Lockers: twenty lockers appear, then the doors of lockers 1, 4, 9 and 16 swing open (the page's Part B
+     answer). Underneath, the factor pairs of 48 and 36 show why: 48's ten factors pair up, 36's 6 × 6 does not,
+     so locker 36 is changed 9 times and stays open. The pill gives the full corridor: 31 open lockers of 1000.
+     pack-check: "Lockers 1, 4, 9 and 16." "1, 2, 3, 4, 6, 8, 12, 16, 24 and 48 (10 times)" "1, 2, 3, 4, 6, 9, 12, 18 and 36 (9 times)" "There are **31** open lockers" */ -}}
+<style>
+.pk--lockers{--pk-c:#1F6FB2;--pk-c2:#E07A1F;--pk-w:#E3EEF8}
+html.dark .pk--lockers{--pk-c:#8CBDEB;--pk-c2:#F3A35A;--pk-w:rgba(140,189,235,.14)}
+.pv-lk .lk-shut{fill:color-mix(in srgb,var(--pv-d) 16%,var(--pv-paper));stroke:color-mix(in srgb,var(--pv-d) 45%,var(--pv-paper));stroke-width:1.4}
+.pv-lk .lk-vent{stroke:color-mix(in srgb,var(--pv-d) 40%,var(--pv-paper));stroke-width:1.6;stroke-linecap:round}
+.pv-lk .lk-in{fill:color-mix(in srgb,var(--pv-b) 22%,var(--pv-paper));stroke:var(--pv-b);stroke-width:2}
+.pv-lk .lk-door{fill:var(--pv-b);stroke:color-mix(in srgb,var(--pv-ink) 30%,var(--pv-b));stroke-width:1.2;transform-box:fill-box;transform-origin:100% 50%}
+.pv-lk .lk-n{font-size:13px;font-weight:700;fill:color-mix(in srgb,var(--pv-d) 75%,var(--pv-ink))}
+.pv-lk .lk-n--open{font-size:16px;fill:var(--pv-ink)}
+.pv-lk .lk-row{font-size:13px;fill:var(--pv-ink)}
+.pv-lk .lk-k{font-weight:700}
+.pv-lk .lk-pair{fill:color-mix(in srgb,var(--pv-d) 12%,var(--pv-paper));stroke:color-mix(in srgb,var(--pv-d) 40%,var(--pv-paper))}
+.pv-lk .lk-pair--odd{fill:color-mix(in srgb,var(--pv-b) 22%,var(--pv-paper));stroke:var(--pv-b);stroke-width:1.6}
+.pv-lk .lk-pt{font-size:12.5px;fill:var(--pv-ink)}
+.pv-lk .lk-res{font-size:12.5px;font-weight:700}
+.pv-lk .lk-res--c{fill:var(--pv-d)}.pv-lk .lk-res--o{fill:var(--pv-b)}
+.pv-lk .pv-pill{fill:var(--pv-d)}
+.pv.is-armed .lk-cell{animation:pvFade .4s ease-out var(--d) both}
+.pv.is-armed .lk-door.pv-a{animation:lkSwing .7s cubic-bezier(.3,1.4,.5,1) var(--d) both}
+@keyframes lkSwing{0%{opacity:1;transform:scaleX(-3.3)}100%{opacity:1;transform:none}}
+</style>
+<div class="pv pv-lk" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-lk-t pv-lk-d">
+    <title id="pv-lk-t">Which lockers stay open?</title>
+    <desc id="pv-lk-d">Twenty lockers in two rows. After every student has passed, only lockers 1, 4, 9 and 16 are open: the square numbers. The factors of 48 pair up (1 × 48, 2 × 24, 3 × 16, 4 × 12, 6 × 8), ten factors, so locker 48 ends closed. The factors of 36 include 6 × 6, a pair with itself, so 36 has nine factors and stays open. With 1000 lockers, 31 stay open.</desc>
+    <text class="pv-small pv-muted" x="23" y="22">Lockers 1 to 20 after every student has passed</text>
+      <g class="lk-cell" style="--d:0.15s"><rect class="lk-in" x="23" y="34" width="30" height="50" rx="4"/>
+        <path class="lk-door pv-a" style="--d:1.70s" d="M23 34 L14 39 L14 79 L23 84 Z"/>
+        <text class="lk-n lk-n--open" x="38" y="64" text-anchor="middle">1</text></g>
+      <g class="lk-cell" style="--d:0.22s"><rect class="lk-shut" x="59" y="34" width="30" height="50" rx="4"/><line class="lk-vent" x1="67" x2="81" y1="43" y2="43"/><line class="lk-vent" x1="67" x2="81" y1="48" y2="48"/>
+        <text class="lk-n" x="74" y="70" text-anchor="middle">2</text></g>
+      <g class="lk-cell" style="--d:0.29s"><rect class="lk-shut" x="95" y="34" width="30" height="50" rx="4"/><line class="lk-vent" x1="103" x2="117" y1="43" y2="43"/><line class="lk-vent" x1="103" x2="117" y1="48" y2="48"/>
+        <text class="lk-n" x="110" y="70" text-anchor="middle">3</text></g>
+      <g class="lk-cell" style="--d:0.36s"><rect class="lk-in" x="131" y="34" width="30" height="50" rx="4"/>
+        <path class="lk-door pv-a" style="--d:2.05s" d="M131 34 L122 39 L122 79 L131 84 Z"/>
+        <text class="lk-n lk-n--open" x="146" y="64" text-anchor="middle">4</text></g>
+      <g class="lk-cell" style="--d:0.43s"><rect class="lk-shut" x="167" y="34" width="30" height="50" rx="4"/><line class="lk-vent" x1="175" x2="189" y1="43" y2="43"/><line class="lk-vent" x1="175" x2="189" y1="48" y2="48"/>
+        <text class="lk-n" x="182" y="70" text-anchor="middle">5</text></g>
+      <g class="lk-cell" style="--d:0.50s"><rect class="lk-shut" x="203" y="34" width="30" height="50" rx="4"/><line class="lk-vent" x1="211" x2="225" y1="43" y2="43"/><line class="lk-vent" x1="211" x2="225" y1="48" y2="48"/>
+        <text class="lk-n" x="218" y="70" text-anchor="middle">6</text></g>
+      <g class="lk-cell" style="--d:0.57s"><rect class="lk-shut" x="239" y="34" width="30" height="50" rx="4"/><line class="lk-vent" x1="247" x2="261" y1="43" y2="43"/><line class="lk-vent" x1="247" x2="261" y1="48" y2="48"/>
+        <text class="lk-n" x="254" y="70" text-anchor="middle">7</text></g>
+      <g class="lk-cell" style="--d:0.64s"><rect class="lk-shut" x="275" y="34" width="30" height="50" rx="4"/><line class="lk-vent" x1="283" x2="297" y1="43" y2="43"/><line class="lk-vent" x1="283" x2="297" y1="48" y2="48"/>
+        <text class="lk-n" x="290" y="70" text-anchor="middle">8</text></g>
+      <g class="lk-cell" style="--d:0.71s"><rect class="lk-in" x="311" y="34" width="30" height="50" rx="4"/>
+        <path class="lk-door pv-a" style="--d:2.40s" d="M311 34 L302 39 L302 79 L311 84 Z"/>
+        <text class="lk-n lk-n--open" x="326" y="64" text-anchor="middle">9</text></g>
+      <g class="lk-cell" style="--d:0.78s"><rect class="lk-shut" x="347" y="34" width="30" height="50" rx="4"/><line class="lk-vent" x1="355" x2="369" y1="43" y2="43"/><line class="lk-vent" x1="355" x2="369" y1="48" y2="48"/>
+        <text class="lk-n" x="362" y="70" text-anchor="middle">10</text></g>
+      <g class="lk-cell" style="--d:0.85s"><rect class="lk-shut" x="23" y="98" width="30" height="50" rx="4"/><line class="lk-vent" x1="31" x2="45" y1="107" y2="107"/><line class="lk-vent" x1="31" x2="45" y1="112" y2="112"/>
+        <text class="lk-n" x="38" y="134" text-anchor="middle">11</text></g>
+      <g class="lk-cell" style="--d:0.92s"><rect class="lk-shut" x="59" y="98" width="30" height="50" rx="4"/><line class="lk-vent" x1="67" x2="81" y1="107" y2="107"/><line class="lk-vent" x1="67" x2="81" y1="112" y2="112"/>
+        <text class="lk-n" x="74" y="134" text-anchor="middle">12</text></g>
+      <g class="lk-cell" style="--d:0.99s"><rect class="lk-shut" x="95" y="98" width="30" height="50" rx="4"/><line class="lk-vent" x1="103" x2="117" y1="107" y2="107"/><line class="lk-vent" x1="103" x2="117" y1="112" y2="112"/>
+        <text class="lk-n" x="110" y="134" text-anchor="middle">13</text></g>
+      <g class="lk-cell" style="--d:1.06s"><rect class="lk-shut" x="131" y="98" width="30" height="50" rx="4"/><line class="lk-vent" x1="139" x2="153" y1="107" y2="107"/><line class="lk-vent" x1="139" x2="153" y1="112" y2="112"/>
+        <text class="lk-n" x="146" y="134" text-anchor="middle">14</text></g>
+      <g class="lk-cell" style="--d:1.13s"><rect class="lk-shut" x="167" y="98" width="30" height="50" rx="4"/><line class="lk-vent" x1="175" x2="189" y1="107" y2="107"/><line class="lk-vent" x1="175" x2="189" y1="112" y2="112"/>
+        <text class="lk-n" x="182" y="134" text-anchor="middle">15</text></g>
+      <g class="lk-cell" style="--d:1.20s"><rect class="lk-in" x="203" y="98" width="30" height="50" rx="4"/>
+        <path class="lk-door pv-a" style="--d:2.75s" d="M203 98 L194 103 L194 143 L203 148 Z"/>
+        <text class="lk-n lk-n--open" x="218" y="128" text-anchor="middle">16</text></g>
+      <g class="lk-cell" style="--d:1.27s"><rect class="lk-shut" x="239" y="98" width="30" height="50" rx="4"/><line class="lk-vent" x1="247" x2="261" y1="107" y2="107"/><line class="lk-vent" x1="247" x2="261" y1="112" y2="112"/>
+        <text class="lk-n" x="254" y="134" text-anchor="middle">17</text></g>
+      <g class="lk-cell" style="--d:1.34s"><rect class="lk-shut" x="275" y="98" width="30" height="50" rx="4"/><line class="lk-vent" x1="283" x2="297" y1="107" y2="107"/><line class="lk-vent" x1="283" x2="297" y1="112" y2="112"/>
+        <text class="lk-n" x="290" y="134" text-anchor="middle">18</text></g>
+      <g class="lk-cell" style="--d:1.41s"><rect class="lk-shut" x="311" y="98" width="30" height="50" rx="4"/><line class="lk-vent" x1="319" x2="333" y1="107" y2="107"/><line class="lk-vent" x1="319" x2="333" y1="112" y2="112"/>
+        <text class="lk-n" x="326" y="134" text-anchor="middle">19</text></g>
+      <g class="lk-cell" style="--d:1.48s"><rect class="lk-shut" x="347" y="98" width="30" height="50" rx="4"/><line class="lk-vent" x1="355" x2="369" y1="107" y2="107"/><line class="lk-vent" x1="355" x2="369" y1="112" y2="112"/>
+        <text class="lk-n" x="362" y="134" text-anchor="middle">20</text></g>
+    <g class="pv-a" style="--d:2.9s">
+      <text class="lk-row lk-k" x="23" y="180">48</text>
+      <rect class="lk-pair" x="50" y="165" width="40" height="21" rx="10.5"/><text class="lk-pt" x="70" y="180" text-anchor="middle">1×48</text>
+      <rect class="lk-pair" x="94" y="165" width="40" height="21" rx="10.5"/><text class="lk-pt" x="114" y="180" text-anchor="middle">2×24</text>
+      <rect class="lk-pair" x="138" y="165" width="40" height="21" rx="10.5"/><text class="lk-pt" x="158" y="180" text-anchor="middle">3×16</text>
+      <rect class="lk-pair" x="182" y="165" width="40" height="21" rx="10.5"/><text class="lk-pt" x="202" y="180" text-anchor="middle">4×12</text>
+      <rect class="lk-pair" x="226" y="165" width="34" height="21" rx="10.5"/><text class="lk-pt" x="243" y="180" text-anchor="middle">6×8</text>
+      <text class="lk-res lk-res--c" x="268" y="180">10 factors: closed</text>
+    </g>
+    <g class="pv-a" style="--d:3.35s">
+      <text class="lk-row lk-k" x="23" y="210">36</text>
+      <rect class="lk-pair" x="50" y="195" width="40" height="21" rx="10.5"/><text class="lk-pt" x="70" y="210" text-anchor="middle">1×36</text>
+      <rect class="lk-pair" x="94" y="195" width="40" height="21" rx="10.5"/><text class="lk-pt" x="114" y="210" text-anchor="middle">2×18</text>
+      <rect class="lk-pair" x="138" y="195" width="40" height="21" rx="10.5"/><text class="lk-pt" x="158" y="210" text-anchor="middle">3×12</text>
+      <rect class="lk-pair" x="182" y="195" width="34" height="21" rx="10.5"/><text class="lk-pt" x="199" y="210" text-anchor="middle">4×9</text>
+      <rect class="lk-pair lk-pair--odd" x="220" y="195" width="34" height="21" rx="10.5"/><text class="lk-pt" x="237" y="210" text-anchor="middle">6×6</text>
+      <text class="lk-res lk-res--o" x="262" y="210">9 factors: open</text>
+    </g>
+    <g class="pv-a pv-pop" style="--d:3.9s">
+      <rect class="pv-pill" x="40" y="242" width="320" height="44" rx="22"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="270" text-anchor="middle">1000 lockers: 31 open (1² to 31²)</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the lockers animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

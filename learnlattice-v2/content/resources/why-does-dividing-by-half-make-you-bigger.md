@@ -13,6 +13,7 @@ year_levels:
 - MYP Year 2
 difficulty: "approaching"
 duration: "1–2 lessons"
+owner_review: true
 resource_types:
 - "Investigation"
 tags:
@@ -35,34 +36,41 @@ download_url: ''
 download_label: Investigation Pack PDF
 hook: 12 ÷ ½ = 24. How can dividing make a number bigger?
 warmup: 'Write 12 ÷ 3 = 4 and 12 ÷ ½ = 24 on the board. Ask: What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
-timeline: '10 min: Introduce the problem. Students predict before investigating. | 25 min: Students work through the investigation in pairs or small groups. | 15 min: Gallery walk or class discussion. Compare
-  approaches and findings.'
+timeline: '0–10 min: Hook, the two meanings of 12 ÷ 3 and the puzzle of 12 ÷ ½. | 10–25 min: Part A, which meaning works? | 25–45 min: Part B, number lines. | 45–65 min: Part C, derive the rule. | 65–85 min: Part D, the conceptual challenge. | 85–100 min: Share explanations and exit ticket.'
+teacher_moves:
+- title: "Ask what division means before you divide"
+  description: "Write 12 ÷ 3 and ask for a story. Collect a sharing story and a grouping story before anyone sees a fraction. Students who have both meanings on the board can test them on 12 ÷ ½ themselves."
+- title: "Insist on number lines"
+  description: "Until the pattern is visible, every answer needs a number line with the jumps drawn. Students who jump to flip and multiply skip the insight that dividing by a fraction is counting, not shrinking."
+- title: "Say the two steps aloud"
+  description: "For 6 ÷ ⅔, ask: how many thirds are in 6? Now how many groups of two thirds? Saying 'count the thirds, then group them' every time is what turns the rule into something students can rebuild."
 self_check:
-- level: Getting started
+- level: Meanings
   items:
-  - I can describe what we investigated
-- level: Making progress
+  - I can explain the sharing and the grouping meaning of division
+  - I decided which meaning fits each problem in Part A
+- level: Number lines
   items:
-  - I can explain the key patterns or relationships
-- level: Going deeper
+  - I used a number line to count how many groups fit
+  - I said whether each answer was bigger or smaller than the starting number, and why
+- level: The rule
   items:
-  - I can use evidence to justify my conclusions
-- level: Extending
+  - I completed the table by counting unit fractions and then grouping them
+  - I explained why my rule and "flip and multiply" are the same rule
+- level: Explain
   items:
-  - I can connect this to other topics or real-world situations
+  - I wrote an explanation for a confused student using the grouping meaning
+  - I found when dividing by a fraction gives a smaller answer
 sentence_starters:
   approaching:
-  - I noticed that...
-  - The pattern I see is...
-  - My prediction was...
+  - "How many ___ fit in ___? I counted ___."
+  - "The answer is bigger because each group is smaller than 1."
   meeting:
-  - The evidence shows that...
-  - I can explain this because...
-  - Comparing the results...
+  - "First I count the ___ (multiply by the denominator), then I..."
+  - "Dividing by ⅔ is the same as multiplying by 3/2 because..."
   exceeding:
-  - This connects to... because...
-  - If we changed the variable...
-  - The limitation of this approach is...
+  - "The answer is smaller than the start only when the divisor is..."
+  - "Flip and multiply works because it does two steps at once:..."
 misconceptions:
 - myth: Division always makes things smaller
   why: With whole numbers bigger than 1, it always has
@@ -91,25 +99,33 @@ quick_check:
   a: Any fraction greater than 1, for example 6 ÷ 3/2 = 4
   type: extend
 exit_ticket:
-- What is one thing you learned today that surprised you?
-- What question do you still have about this topic?
-- Rate your confidence from 1-5 on the key concept.
+- "Work out 4 ÷ ⅓ on a number line. Is the answer bigger or smaller than 4? Why?"
+- "Explain in one sentence why 6 ÷ ⅔ = 9 without saying 'flip and multiply'."
+- "Rate your confidence from 1-5 on the key concept."
 journal_prompts:
-- Explain why does dividing by a half make you bigger? to someone who hasn't studied it. What would you say?
+- Explain to someone who hasn't studied it why dividing by a half makes a number bigger. What would you say?
 - What was the hardest part of today's investigation? How did you work through it?
 - How does this topic connect to something you already knew?
 - If you could investigate one more question about this topic, what would it be?
 differentiated:
-  approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
-  meeting: Complete the investigation independently. Explain the patterns you find using evidence.
-  exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
+  approaching: "Use fraction strips or a paper number line marked in halves, thirds and quarters. Work through Part A questions 1 to 4 and Part B by counting jumps, and record each answer as 'how many ___ fit in ___'."
+  meeting: "Complete Parts A to D. In Part C, write the two steps (count the unit fractions, then group them) for every row before comparing with flip and multiply."
+  exceeding: "Explain the 'how much for one whole?' meaning with the jug problem in Part A, then use the grouping model to explain why (3x) ÷ (x/2) = 6 and why dividing by a fraction greater than 1 shrinks the answer."
 seo_title: "Dividing by Fractions: MYP Criteria A, B and C (Grades 6–7)"
-seo_description: "Most students can execute fraction division. Almost none can explain why it works. This investigation dismantles the 'flip and multiply' rule and…"
+seo_description: "Why does dividing by a half make a number bigger? Free MYP investigation: number lines, the grouping meaning and why flip and multiply works. Answers and an editable Word pack."
+summary_card:
+  visual: fraction-jumps
+  steps:
+    - "Decide which meaning of division fits each problem"
+    - "Count fraction jumps on number lines"
+    - "Derive flip and multiply, then explain it in words"
+  level_top: "Explains division by a fraction as counting groups: multiply by the denominator, divide by the numerator, which is multiplying by the reciprocal"
+pack_docx: /downloads/packs/why-does-dividing-by-half-make-you-bigger.docx
 ---
 
+## The Hook
 
-
-## The Hook: Why Does Dividing by a Half Make You Bigger?
+**Why does dividing by a half make you bigger?**
 
 Write on the board:
 
@@ -128,7 +144,7 @@ Now write:
 
 Ask: *Which interpretation makes sense here? Which one still works?*
 
-The sharing interpretation breaks down immediately. You cannot share among half a person. But grouping works perfectly: *How many groups of ½ fit inside 12?* Answer: 24 groups. Count by halves from 0 to 12.
+The everyday sharing picture breaks down immediately. You cannot share among half a person. But grouping works perfectly: *How many groups of ½ fit inside 12?* Answer: 24 groups. Count by halves from 0 to 12.
 
 The flip-and-multiply rule is a shortcut for *grouping*. Most students have never been told which interpretation of division fraction work belongs to.
 
@@ -152,8 +168,10 @@ This investigation does not replace the procedure. It builds the conceptual foun
 
 | Interpretation | Language | Example (whole numbers) | Does it work with fractions? |
 |---------------|----------|------------------------|------------------------------|
-| Sharing (partitive) | Divided among | 12 ÷ 3: shared among 3 people | ❌ (Can't share among ½ a person) |
+| Sharing (partitive) | Divided among | 12 ÷ 3: shared among 3 people | Only as "how much for one whole?": 12 ÷ ½ asks "12 is half of what?" (24). You cannot share among ½ a person |
 | Grouping (quotitive) | How many groups of | 12 ÷ 3: how many groups of 3 in 12? | ✅ (How many halves in 12?) |
+
+Grouping is the easier way in, and it is the meaning that explains flip and multiply. The "how much for one whole?" form of sharing is worth meeting too (Part A question 6), because it is how fraction division appears in recipes, speeds and prices.
 
 ### The Measurement Model
 
@@ -174,7 +192,7 @@ Now try 3 ÷ ¼. How many quarters fit in 3? Mark every ¼. Count: 12.
 
 ### Why the Reciprocal?
 
-If dividing by ½ means "how many halves fit in this?", and each whole contains 2 halves, then every time the denominator doubles, you get twice as many groups.
+If dividing by ½ means "how many halves fit in this?", and each whole contains 2 halves, then every whole gives 2 groups. Dividing by ¼ gives 4 groups per whole: the smaller the unit fraction, the more groups fit.
 
 The denominator of the divisor becomes the multiplier. The numerator of the divisor becomes the new denominator. This is exactly what "flip and multiply" does: it captures this counting-groups logic in a single operation.
 
@@ -195,14 +213,18 @@ The procedure is doing step 1 (multiply by the denominator) and step 2 (divide b
 
 ## Investigation Tasks
 
+**Investigate how division by a fraction works.** Draw a diagram or number line for every answer, and explain your thinking in sentences.
+
 ### Part A: Which Interpretation Works?
 
-For each of the following, decide whether *sharing* or *grouping* is the interpretation that makes sense. Draw a diagram or number line to show your reasoning.
+For each of the following, decide whether *sharing* or *grouping* is the interpretation that makes sense. Draw a diagram or number line to show your reasoning, then find the answer.
 
 1. How many half-cup servings are in 3 cups of juice?
 2. A rope 5 metres long is cut into pieces of ⅔ metre each. How many pieces?
 3. I have 2½ pizzas. I want to give everyone ¼ of a pizza. How many people can I feed?
 4. How many times does ⅕ go into 4?
+5. Three friends share ¾ of a pizza equally. How much pizza does each friend get?
+6. A jug is ⅔ full and holds 12 litres of water. How much does the jug hold when it is full?
 
 ### Part B: The Number Line Method
 
@@ -217,11 +239,11 @@ For each one: *Did your answer get bigger or smaller than the starting number? W
 
 ### Part C: Deriving the Rule
 
-Complete this table without using flip-and-multiply. Use the grouping method.
+Complete this table without using flip-and-multiply. Use the grouping method: first count how many unit fractions are in the total (multiply by the denominator), then put them into groups (divide by the numerator).
 
-| Problem | Groups of (denominator) in total | ÷ by numerator | Answer |
+| Problem | Count the unit fractions (× denominator) | Group them (÷ numerator) | Answer |
 |---------|----------------------------------|----------------|--------|
-| 6 ÷ ½ | 6 × 2 = 12 | ÷ 1 = 12 | 12 |
+| 6 ÷ ½ | 6 × 2 = 12 halves | 12 ÷ 1 = 12 | 12 |
 | 6 ÷ ⅓ | | | |
 | 6 ÷ ¾ | | | |
 | 4 ÷ ⅖ | | | |
@@ -241,14 +263,26 @@ A student says: *"Dividing by a fraction less than 1 always gives you a bigger a
 
 ---
 
+## Answers and Marking Guide
+
+Use the answers to check the mathematics. Part A is evidence for Criterion A (knowing and understanding), Parts B and C for Criterion B (investigating patterns) and Part D for Criterion C (communicating).
+
+**Part A:** questions 1 to 4 are grouping problems. (1) 3 ÷ ½ = 6 servings. (2) 5 ÷ ⅔ = 7½, so 7 full pieces with half a piece left over. (3) 2½ ÷ ¼ = 10 people. (4) 4 ÷ ⅕ = 20. Question 5 is sharing, with a whole-number divisor: ¾ ÷ 3 = ¼ of a pizza each. Question 6 is the "how much for one whole?" form of sharing: ⅔ of the jug is 12 litres, so ⅓ is 6 litres and the whole jug is 18 litres, and 12 ÷ ⅔ = 18. A level 7–8 response notices that question 6 is still a division by ⅔, even though nothing is being grouped.
+
+**Part B:** 2 ÷ ½ = 4, 3 ÷ ¼ = 12, 1½ ÷ ½ = 3, 4 ÷ ⅔ = 6. Every answer is bigger than the starting number, because each group is smaller than 1, so more than one group fits in every whole.
+
+**Part C:** 6 ÷ ⅓ = 18 thirds ÷ 1 = 18; 6 ÷ ¾ = 24 quarters ÷ 3 = 8; 4 ÷ ⅖ = 20 fifths ÷ 2 = 10; 2½ ÷ ⅗ = 12½ fifths ÷ 3 = 25/6 = 4⅙. The rule in words: multiply by the denominator, then divide by the numerator. That is the same as multiplying by the denominator over the numerator, which is the reciprocal of the divisor: flip and multiply.
+
+**Part D:** (1) The student is right that dividing by a positive fraction less than 1 always gives a bigger answer (for a positive starting number). (2) A strong explanation: division asks how many groups fit; if each group is smaller than 1, more than one group fits in every whole, so the answer is bigger. (3) The answer to question 3 is a fraction greater than 1 (an improper fraction). Dividing by 3/2, for instance, gives a smaller answer than you started with: 6 ÷ 3/2 = 4.
+
 ## Common Misconceptions
 
 | Belief | What's accurate |
 |--------|----------------|
 | "Division always makes things smaller" | Division means finding how many groups fit. If the group size is small, you get many groups: a larger answer. |
 | "Flip and multiply is a trick" | It is a compressed version of two logical steps: multiply by the denominator, divide by the numerator. |
-| "You can share cookies among half a person" | The sharing model genuinely breaks down for fractional divisors. Grouping is the correct interpretation for fraction division. |
-| "The rule only works for proper fractions" | Flip and multiply works for any rational divisor: proper fractions, improper fractions, and whole numbers (where the reciprocal is simply 1/n). |
+| "You can share cookies among half a person" | The share-between-people picture breaks down for fractional divisors. What survives is "how much for one whole?" (12 is half of what?), and grouping (how many halves in 12?) is the meaning that explains the rule. |
+| "The rule only works for proper fractions" | Flip and multiply works for any non-zero divisor: proper fractions, improper fractions, and whole numbers (where the reciprocal is simply 1/n). |
 | "4 ÷ ⅔ should be less than 4" | 4 divided by something less than 1 always produces more than 4, because you are fitting small groups into a larger whole. |
 
 ---
@@ -259,11 +293,13 @@ A student says: *"Dividing by a fraction less than 1 always gives you a bigger a
 
 **On number lines:** Physical drawing matters here. Students who jump to the algorithm miss the key insight: that division by a fraction is *counting up*, not *making smaller*. Insist on number lines until the pattern is visible.
 
-**Answers for Parts A to C:** Part A: all four are grouping problems. (1) 3 ÷ ½ = 6 servings. (2) 5 ÷ ⅔ = 7½, so 7 full pieces with half a piece left over. (3) 2½ ÷ ¼ = 10 people. (4) 4 ÷ ⅕ = 20. Part B: 4, 12, 3, 6. Part C: 6 ÷ ⅓ = 18; 6 ÷ ¾ = 24 ÷ 3 = 8; 4 ÷ ⅖ = 20 ÷ 2 = 10; 2½ ÷ ⅗ = 12½ ÷ 3 = 25/6 = 4⅙.
+**On Part A question 6:** this is the problem that rescues sharing. "⅔ of the jug is 12 litres, so how much is the whole jug?" is division by ⅔ without any grouping. Students who solve it by finding ⅓ first (6 litres) and then the whole (18 litres) are doing exactly the two steps of flip and multiply in the other order: divide by the numerator, then multiply by the denominator.
 
-**On Part D:** The answer to question 3 is a fraction greater than 1 (an improper fraction). Dividing by 3/2, for instance, gives a smaller answer than you started with. This is counterintuitive and worth spending time on.
+**On Part D:** The answer to question 3 is a fraction greater than 1. Dividing by 3/2, for instance, gives a smaller answer than you started with. This is counterintuitive and worth spending time on.
 
 **On connecting to later algebra:** When students encounter expressions like \\((3x) \div (x/2)\\), they need the conceptual model. The rule "flip and multiply" without understanding produces errors in algebraic contexts that are very difficult to diagnose later.
+
+**EAL scaffold:** the number lines carry most of the meaning. Give a word bank (divide, group, share, half, third, quarter, reciprocal) and the frame "How many ___ fit in ___? ___, so ___ ÷ ___ = ___."
 
 ---
 

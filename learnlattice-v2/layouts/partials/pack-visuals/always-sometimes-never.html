@@ -1,0 +1,51 @@
+{{- /* Always, sometimes, never: three columns fill with cards from the page. Always: odd + odd is even, proved by
+     2(a + b + 1); three consecutive numbers add to a multiple of 3. Sometimes: a prime is odd (but 2), a square plus 1
+     is prime (but 9 + 1 = 10). Never: the sum of two consecutive numbers is even (it is 2n + 1), a square ends in 7
+     (last digits 0, 1, 4, 5, 6, 9 only).
+     pack-check: "| 1 | Always | (2a + 1) + (2b + 1) = 2(a + b + 1) |" "| 7 | Sometimes | 2 is prime and even |" "| 9 | Sometimes | 1 + 1 = 2 and 4 + 1 = 5 are prime, but 9 + 1 = 10 is not |" "| 8 | Never | n + (n + 1) = 2n + 1, which is always odd |" "squares ending in 0, 1, 4, 5, 6 or 9" */ -}}
+<style>
+.pk--always-sometimes-never{--pk-c:#7B3FBF;--pk-c2:#2E7A4C;--pk-w:#EFE6FB}
+html.dark .pk--always-sometimes-never{--pk-c:#C4A3F0;--pk-c2:#8FD1A8;--pk-w:rgba(196,163,240,.14)}
+.pv-asn .asn-a{fill:var(--pv-e)}.pv-asn .asn-s{fill:var(--pv-b)}.pv-asn .asn-n{fill:var(--pv-c)}
+.pv-asn .asn-ht{font-size:13px;font-weight:700;letter-spacing:.1em;fill:#fff}
+html.dark .pv-asn .asn-ht{fill:#0f172a}
+.pv-asn .asn-a-col{fill:color-mix(in srgb,var(--pv-e) 10%,var(--pv-paper))}
+.pv-asn .asn-s-col{fill:color-mix(in srgb,var(--pv-b) 10%,var(--pv-paper))}
+.pv-asn .asn-n-col{fill:color-mix(in srgb,var(--pv-c) 10%,var(--pv-paper))}
+.pv-asn .asn-cr{fill:var(--pv-paper);stroke:var(--pv-line);stroke-width:1.2}
+.pv-asn .asn-t{font-size:11.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-asn .asn-t2{font-size:11.5px;font-weight:700}
+.pv-asn .asn-a-t{fill:var(--pv-e)}.pv-asn .asn-s-t{fill:color-mix(in srgb,var(--pv-b) 80%,var(--pv-ink))}.pv-asn .asn-n-t{fill:var(--pv-c)}
+.pv-asn .asn-proof{font-size:14px;fill:var(--pv-ink)}
+.pv-asn .asn-pb{fill:color-mix(in srgb,var(--pv-e) 12%,var(--pv-paper));stroke:var(--pv-e);stroke-width:1.2}
+.pv-asn .pv-pill{fill:var(--pv-a)}
+.pv.is-armed .asn-card{animation:asnDeal .55s cubic-bezier(.2,.9,.3,1.2) var(--d) both}
+@keyframes asnDeal{from{opacity:0;transform:translateY(-26px) rotate(-4deg)}to{opacity:1;transform:none}}
+</style>
+<div class="pv pv-asn" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-asn-t pv-asn-d">
+    <title id="pv-asn-t">Sorting statements: always, sometimes or never true</title>
+    <desc id="pv-asn-d">Three columns. Always true: the sum of two odd numbers is even, because (2a + 1) + (2b + 1) = 2(a + b + 1); three consecutive numbers add to a multiple of 3. Sometimes true: a prime is odd, but 2 is prime and even; a square plus 1 is prime, but 9 + 1 = 10. Never true: two consecutive numbers add to an even number, because their sum is 2n + 1; a square ends in 7, because squares only end in 0, 1, 4, 5, 6 or 9.</desc>
+    <g class="pv-a" style="--d:.1s"><rect class="asn-h asn-a" x="10" y="14" width="120" height="30" rx="15"/><text class="asn-ht" x="70" y="34" text-anchor="middle">ALWAYS</text></g>
+    <rect class="asn-col asn-a-col" x="10" y="52" width="120" height="136" rx="12"/>
+    <g class="pv-a" style="--d:.1s"><rect class="asn-h asn-s" x="140" y="14" width="120" height="30" rx="15"/><text class="asn-ht" x="200" y="34" text-anchor="middle">SOMETIMES</text></g>
+    <rect class="asn-col asn-s-col" x="140" y="52" width="120" height="136" rx="12"/>
+    <g class="pv-a" style="--d:.1s"><rect class="asn-h asn-n" x="270" y="14" width="120" height="30" rx="15"/><text class="asn-ht" x="330" y="34" text-anchor="middle">NEVER</text></g>
+    <rect class="asn-col asn-n-col" x="270" y="52" width="120" height="136" rx="12"/>
+    <g class="asn-card pv-a" style="--d:0.40s"><rect class="asn-cr" x="15" y="60" width="110" height="56" rx="9"/><rect class="asn-strip asn-a" x="15" y="60" width="6" height="56" rx="3"/><text class="asn-t" x="27" y="82">odd + odd: even</text><text class="asn-t2 asn-a-t" x="27" y="102">= 2(a + b + 1)</text></g>
+    <g class="asn-card pv-a" style="--d:0.85s"><rect class="asn-cr" x="145" y="60" width="110" height="56" rx="9"/><rect class="asn-strip asn-s" x="145" y="60" width="6" height="56" rx="3"/><text class="asn-t" x="157" y="82">primes are odd</text><text class="asn-t2 asn-s-t" x="157" y="102">but 2 is prime</text></g>
+    <g class="asn-card pv-a" style="--d:1.30s"><rect class="asn-cr" x="275" y="60" width="110" height="56" rx="9"/><rect class="asn-strip asn-n" x="275" y="60" width="6" height="56" rx="3"/><text class="asn-t" x="287" y="82">n + (n+1): even</text><text class="asn-t2 asn-n-t" x="287" y="102">= 2n + 1, odd</text></g>
+    <g class="asn-card pv-a" style="--d:1.75s"><rect class="asn-cr" x="15" y="124" width="110" height="56" rx="9"/><rect class="asn-strip asn-a" x="15" y="124" width="6" height="56" rx="3"/><text class="asn-t" x="27" y="146">3 in a row: ÷ 3</text><text class="asn-t2 asn-a-t" x="27" y="166">= 3(n + 1)</text></g>
+    <g class="asn-card pv-a" style="--d:2.20s"><rect class="asn-cr" x="145" y="124" width="110" height="56" rx="9"/><rect class="asn-strip asn-s" x="145" y="124" width="6" height="56" rx="3"/><text class="asn-t" x="157" y="146">n² + 1 is prime</text><text class="asn-t2 asn-s-t" x="157" y="166">3² + 1 = 10</text></g>
+    <g class="asn-card pv-a" style="--d:2.65s"><rect class="asn-cr" x="275" y="124" width="110" height="56" rx="9"/><rect class="asn-strip asn-n" x="275" y="124" width="6" height="56" rx="3"/><text class="asn-t" x="287" y="146">n² ends in 7</text><text class="asn-t2 asn-n-t" x="287" y="166">0,1,4,5,6,9 only</text></g>
+    <g class="pv-a" style="--d:3.3s">
+      <rect class="asn-pb" x="34" y="198" width="332" height="34" rx="10"/>
+      <text class="asn-proof" x="200" y="220" text-anchor="middle">(2a + 1) + (2b + 1) = 2(a + b + 1): always even</text>
+    </g>
+    <g class="pv-a pv-pop" style="--d:3.9s">
+      <rect class="pv-pill" x="40" y="246" width="320" height="42" rx="21"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="273" text-anchor="middle">Examples suggest. Proof decides.</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the sorting animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
