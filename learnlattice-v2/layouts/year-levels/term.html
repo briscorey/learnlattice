@@ -98,12 +98,10 @@
     </a>
   </div>
 
-  {{/* ── Flagships ── (not in the umbrella "Science" section: its pages already show as cards under their
-       discipline above, so there they are listed as compact rows, which keeps grade pages inside the
-       check_perf HTML budget) */}}
+  {{/* ── Flagships ── */}}
   {{ $flagships := slice }}
   {{ range $subjResources }}
-    {{ if and .Params.teacher_moves (ne $subj "Science") }}
+    {{ if .Params.teacher_moves }}
       {{ $flagships = $flagships | append . }}
     {{ end }}
   {{ end }}
@@ -121,7 +119,7 @@
     {{ $typeName := . }}
     {{ $displayResources := slice }}
     {{ range where $typed "t" $typeName }}
-      {{ if and (in $subjResources .p) (or (eq $subj "Science") (not .p.Params.teacher_moves)) }}
+      {{ if and (in $subjResources .p) (not .p.Params.teacher_moves) }}
         {{ $displayResources = $displayResources | append .p }}
       {{ end }}
     {{ end }}
