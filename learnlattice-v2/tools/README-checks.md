@@ -23,7 +23,7 @@ CI (`.github/workflows/content-checks.yml`, on every pull request and push to `m
 | `python3 tools/content_lint.py` | all `content/**/*.md`; errors fail, warnings are reported |
 | `node tests/labs.test.js` | science in the virtual-lab models |
 | `node tests/worksheets.test.js` | worksheet generators: every generated answer, the answer parser, reproducible sheets (see below) |
-| `python3 tests/check_maths.test.py`, `python3 tests/content_lint.test.py`, `python3 tests/gen_packs.test.py`, `python3 tests/check_offers.test.py` | the tools' own tests |
+| `python3 tests/check_maths.test.py`, `python3 tests/content_lint.test.py`, `python3 tests/gen_packs.test.py`, `python3 tests/check_offers.test.py`, `python3 tests/check_lab_assess.test.py` | the tools' own tests |
 | `python3 tools/gen_sample_pack.py --check` | the free Algebra starter pack PDF is current with the worksheet engine (see below) |
 | `python3 tools/check_packs.py` | every page with `pack_docx` has an up-to-date Word pack that agrees with its pinned answers |
 | `hugo` then `python3 tools/check_built.py PUBLIC_DIR` | the built site: shells hidden, no widget on assessments, KaTeX wherever maths appears, no unrenderable maths, worksheet generator markup, no adverts where they must not be |
@@ -301,6 +301,19 @@ SHA-256 of the PDF); the pages read the page count and size from it.
 
 To open sales later: set the pack's `status: live`, `price` and `buy_url` in `data/shop.yaml`, and set the skill page's
 `paid_pack_cta` (for example "Get the pack").
+
+### Lab to marked task (`check_built.py` rule 18, `tests/check_lab_assess.test.py`)
+
+Every virtual lab page shows a 4-step strip (Explore the lab, Lesson slides, Worksheet, Marked task) and an
+"Assess it" panel (`layouts/partials/lab-assess.html`) with up to 3 tasks. Tasks come, in order, from any resource
+whose `lab: "/labs/<slug>/"` names the lab (the science task bank pages), then from the lab's own
+`assessments: ["/resources/<slug>"]` list. Link a task only when it really assesses the lab's science; a lab with no
+task links the science task bank instead. Task pages link back ("Run it in the virtual lab") through
+`layouts/partials/lab-backlinks.html`.
+
+| Check | Fails when | Fix |
+|---|---|---|
+| rule 18 | a lab page has no `section.lab-assess[data-lab-assess]`, the panel has no link to a built page, or a link in it is dead | fix the lab's `assessments` paths or the task's `lab` |
 
 ### Pinterest pins (`tools/gen_pins.py`, `static/img/pins/`, `docs/marketing/`)
 

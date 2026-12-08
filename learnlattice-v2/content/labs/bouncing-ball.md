@@ -19,6 +19,7 @@ steps:
   - "Try carpet. Where does the extra energy go?"
 safety: "Clear the floor around the drop zone. Stand on the floor, not on a chair, to reach the highest drops."
 lessons: ["/resources/criterion-b-assessment-bouncing-ball", "/resources/energy-transfer-investigation"]
+assessments: ["/resources/criterion-b-assessment-bouncing-ball", "/resources/criterion-b-exemplar-bouncing-ball"]
 worksheet:
   table: ["Ball", "Floor", "Drop height (cm)", "Bounce height (cm)", "Energy kept (%)"]
   xaxis: "Drop height (cm)"

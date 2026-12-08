@@ -50,6 +50,10 @@ what Google, the search box and a teacher actually get.
      noindex, out of the sitemap, links the PDF and has no form or ad. /shop/ has a waitlist form with each waitlist pack's
      tag and "Coming <available>"; no price ($, £, € amounts) or "Buy" on /shop/ or in a skill page's pack box unless a
      pack has status live AND a price. No third-party <script src> on these pages.
+ 18. Virtual labs (content/labs/*.md): every lab page has the "Assess it" panel (partials/lab-assess.html,
+     section.lab-assess[data-lab-assess]) with at least one link to a page in the build, and no link in it is dead.
+     Tasks come from resources whose `lab` names the lab and the lab's own `assessments` list; with none, the panel
+     links the science task bank. Self-test: python3 tests/check_lab_assess.test.py
 
 Usage: python3 tools/check_built.py PUBLIC_DIR      (exit 1 on any failure)
 """
@@ -225,6 +229,8 @@ def main(argv):
     fails.extend(check_worksheets(pub, params, locs))
     # 17. sign-up forms, the sample pack, the thanks page and the shop
     fails.extend(check_offers(pub, locs))
+    # 18. every virtual lab has an "Assess it" panel that links a real page
+    fails.extend(check_lab_assess(pub))
     # 14. qRange stages cover the question bank exactly
     for g in glob.glob(os.path.join(pub, "games", "**", "*.html"), recursive=True):
         msg = check_qranges(open(g, encoding="utf-8").read())
@@ -667,6 +673,47 @@ def check_pack_pages(pub):
             out.append("%s: pack_docx exists but the Download pack button is missing" % slug)
         if m and not os.path.exists(os.path.join(pub, m.group(1).lstrip("/"))):
             out.append("%s: Download pack links %s, which is not in the build" % (slug, m.group(1)))
+    return out
+
+
+# ── 18. "Assess it" panel on every virtual lab ──────────────────────────────
+LAB_ASSESS = re.compile(r'<section class="lab-assess"[^>]*\bdata-lab-assess\b[^>]*>(.*?)</section>', re.S)
+
+
+def _built_target(pub, u):
+    """True when the site-relative URL u (no query or fragment) is a file in the build."""
+    path = os.path.join(pub, u.lstrip("/"))
+    return os.path.isfile(path) or os.path.isfile(os.path.join(path, "index.html"))
+
+
+def check_lab_assess(pub, root=None):
+    """Each content/labs/<slug>.md page shows the Assess-it panel (partials/lab-assess.html) with at least
+    one link to a page in the build (a task, or the science task bank when the lab has no task yet), and
+    every link in the panel resolves."""
+    out = []
+    root = root or ROOT
+    for md in sorted(glob.glob(os.path.join(root, "content", "labs", "*.md"))):
+        slug = os.path.basename(md)[:-3]
+        if slug == "_index":
+            continue
+        fm = front_matter(md)
+        if fm.get("draft") or fm.get("layout"):
+            continue
+        page = os.path.join(pub, "labs", slug, "index.html")
+        if not os.path.exists(page):
+            out.append("lab %s: /labs/%s/ is not in the build" % (slug, slug))
+            continue
+        m = LAB_ASSESS.search(open(page, encoding="utf-8").read())
+        if not m:
+            out.append("lab %s has no Assess-it panel (section.lab-assess data-lab-assess)" % slug)
+            continue
+        links = [re.sub(r"[?#].*$", "", h) for h in re.findall(r'href="(?:https?://learnlattice\.org)?(/[^"]*)"', m.group(1))]
+        good = [u for u in links if u and _built_target(pub, u)]
+        for u in links:
+            if u and not _built_target(pub, u):
+                out.append("lab %s: Assess-it panel links %s, which is not in the build" % (slug, u))
+        if not good:
+            out.append("lab %s: Assess-it panel has no link to a real page (a task or the science task bank)" % slug)
     return out
 
 

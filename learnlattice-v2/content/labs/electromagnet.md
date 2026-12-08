@@ -19,6 +19,7 @@ steps:
   - "Plot paperclips against turns. Is the relationship proportional?"
 safety: "Use a low-voltage supply and switch off between tests: the coil and wires can get hot."
 lessons: ["/resources/grade-7-electromagnetism-and-circuits-companion-lab", "/resources/magnetism-and-fields-investigation"]
+assessments: ["/resources/grade-7-electromagnetism-and-circuits-companion-lab"]
 worksheet:
   table: ["Turns", "Current (A)", "Core", "Paperclips lifted"]
   xaxis: "Number of turns"

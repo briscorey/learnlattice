@@ -19,6 +19,7 @@ steps:
   - "Use the prices to find the best value per cm³ of acid neutralised."
 safety: "Wear eye protection. Hydrochloric acid is an irritant. Clamp the burette below eye level and fill it with a funnel removed."
 lessons: ["/resources/acids-bases-and-neutralisation-investigation", "/resources/investigating-indicators-and-ph"]
+assessments: ["/resources/acids-bases-and-neutralisation-investigation"]
 worksheet:
   table: ["Remedy", "Acid added (cm³)", "pH", "Indicator colour", "Price per tablet ($)"]
   xaxis: "Volume of acid added (cm³)"

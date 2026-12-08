@@ -19,6 +19,7 @@ steps:
   - "From the graph, how many days are there between one full moon and the next?"
 safety: "Never look directly at the Sun, even when observing the Moon in daytime."
 lessons: ["/resources/moon-journal", "/resources/grade-6-moon-journal-investigation"]
+assessments: ["/resources/grade-6-moon-journal-investigation"]
 worksheet:
   table: ["Day", "Phase", "Disc lit (%)"]
   xaxis: "Day of the lunar cycle"

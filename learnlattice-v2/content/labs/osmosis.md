@@ -7,6 +7,7 @@ weight: 14
 grades: ["Grade 8", "Grade 9"]
 topic: "Biology · cells"
 criteria: ["B", "C"]
+assessments: ["/resources/grade-8-cells-and-life-processes-companion-investigation-pack"]
 question: "How does the concentration of sucrose solution affect the change in mass of potato cylinders?"
 variables:
   independent: "Sucrose concentration (0 to 1.0 mol/dm³)"

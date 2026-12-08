@@ -19,6 +19,7 @@ steps:
   - "Run again with salt water or a different heater power. What changes on the graph?"
 safety: "Boiling water and steam scald. Keep the beaker on a stable surface, use tongs or heat-proof gloves, and let it cool before you move it."
 lessons: ["/resources/grade-8-matter-cycle-and-kinetic-theory-companion-investigation-pack"]
+assessments: ["/resources/grade-8-matter-cycle-and-kinetic-theory-companion-investigation-pack"]
 worksheet:
   table: ["Time (s)", "Temperature (°C)", "What you see", "Mass left (g)"]
   xaxis: "Time (s)"

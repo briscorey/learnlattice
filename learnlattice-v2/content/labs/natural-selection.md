@@ -19,6 +19,7 @@ steps:
   - "Run the same settings twice. Why are the results not identical?"
 safety: "If you study real moths, release them where you found them and handle them gently by the edge of a container, never by the wings."
 lessons: ["/resources/adaptation-and-natural-selection-case-study", "/resources/grade-7-ecosystems-and-evolution-companion-investigation-pack"]
+assessments: ["/resources/grade-7-ecosystems-and-evolution-companion-investigation-pack"]
 worksheet:
   table: ["Bark", "Generation", "Dark moths", "Pale moths", "Dark moths (%)"]
   xaxis: "Generation"

@@ -7,6 +7,7 @@ weight: 15
 grades: ["Grade 8", "Grade 9"]
 topic: "Physics · electricity"
 criteria: ["B", "C"]
+assessments: ["/resources/grade-9-electric-principles-and-energy-companion-lab"]
 question: "How does the length of a constantan wire affect its resistance?"
 variables:
   independent: "Length of wire (10 to 100 cm)"

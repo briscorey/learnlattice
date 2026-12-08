@@ -19,6 +19,7 @@ steps:
   - "Why is mass the same everywhere but weight is not?"
 safety: "Keep your feet clear of hanging masses and do not overload the newtonmeter or the clamp stand."
 lessons: ["/resources/grade-6-solar-system-and-scale-companion-investigation-pack", "/resources/planetary-data-and-habitable-zones-investigation"]
+assessments: ["/resources/forces-and-falling-investigation"]
 worksheet:
   table: ["World", "Mass (kg)", "Weight (N)", "Weight ÷ mass (N/kg)"]
   xaxis: "Mass (kg)"

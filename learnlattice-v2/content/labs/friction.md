@@ -7,6 +7,7 @@ weight: 26
 grades: ["Grade 6", "Grade 7"]
 topic: "Physics · forces"
 criteria: ["B", "C"]
+assessments: ["/resources/grade-6-force-and-motion-companion-lab"]
 question: "How does the type of surface affect the force needed to start a block moving?"
 variables:
   independent: "The surface, and the weight of the block"

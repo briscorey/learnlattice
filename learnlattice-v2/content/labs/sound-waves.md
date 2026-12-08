@@ -19,6 +19,7 @@ steps:
   - "Plot period against frequency. Describe the shape of the graph."
 safety: "Do not strike tuning forks on hard surfaces or bring them close to anyone's ears. Keep sound levels comfortable."
 lessons: ["/resources/idu-sound-and-harmony"]
+assessments: ["/resources/waves-and-sound-investigation"]
 worksheet:
   table: ["Fork label (Hz)", "Strike", "Divisions per wave", "Period (ms)", "Calculated frequency (Hz)", "Amplitude (div)"]
   xaxis: "Frequency of the fork (Hz)"
