@@ -21,6 +21,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze (x + a)(x + b) and (x + a)² with positive numbers, silver negatives, (x − a)² and the difference of two squares, gold (ax + b)(cx + d), (ax + b)², (2x + 1)(3 − x) and two letters"
 related:
+  - title: "Algebra unit: expressions, equations and sequences"
+    url: "/sequences/algebra-unit/#week-2"
+    note: "Week 2 of a free seven-week Grades 7–8 unit, lesson by lesson"
   - title: "Expanding brackets generator"
     url: "/worksheets/algebra/expanding-brackets/"
     note: "Single brackets first: the same idea with one product per term"

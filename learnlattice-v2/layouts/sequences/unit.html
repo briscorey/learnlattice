@@ -1,0 +1,263 @@
+{{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/maths-hub.css" "/css/maths-hub.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-offers.css" "/css/worksheet-offers.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/unit.css" "/css/unit.css" }}">{{ end }}
+{{ define "main" }}
+{{- /* A full teaching unit (content/sequences/<unit>.md, layout: unit): MYP framing, a route map, weeks -> lessons ->
+       step cards that link real pages, and a preview of the matching paid pack (data/shop.yaml) with its waitlist form.
+       Every step is checked here: a missing, hidden or retired page, a generator that is not a live skill in
+       data/worksheets.yaml, or a static file that does not exist FAILS THE BUILD, so the unit cannot show a dead card.
+       tools/check_built.py then checks every link in the built page and keeps the pack box honest (no price, no "Buy"). */ -}}
+{{- $kinds := dict
+  "hook"          (dict "label" "Hook" "icon" "bulb" "stage" "explain")
+  "explainer"     (dict "label" "Explainer" "icon" "book" "stage" "explain")
+  "worked"        (dict "label" "Worked example" "icon" "pen" "stage" "explain")
+  "interactive"   (dict "label" "Interactive" "icon" "gear" "stage" "explain")
+  "generator"     (dict "label" "Generator" "icon" "note" "stage" "practise")
+  "checkpoint"    (dict "label" "Checkpoint" "icon" "tick" "stage" "practise")
+  "investigation" (dict "label" "Investigation" "icon" "magnifier" "stage" "investigate")
+  "exemplar"      (dict "label" "Exemplar" "icon" "eye" "stage" "investigate")
+  "practice"      (dict "label" "Practice task" "icon" "target" "stage" "investigate")
+  "task"          (dict "label" "Criterion D task" "icon" "globe" "stage" "apply")
+  "summative"     (dict "label" "Summative" "icon" "cap" "stage" "assess")
+  "reflect"       (dict "label" "Reflect" "icon" "mirror" "stage" "assess")
+-}}
+{{- $stages := slice
+  (dict "k" "explain" "n" "Explain" "d" "Hooks, explainers, worked examples" "i" "book")
+  (dict "k" "practise" "n" "Practise" "d" "Generators and checkpoints" "i" "note")
+  (dict "k" "investigate" "n" "Investigate" "d" "Criterion B investigations" "i" "magnifier")
+  (dict "k" "apply" "n" "Apply" "d" "The Criterion D task" "i" "globe")
+  (dict "k" "assess" "n" "Assess" "d" "Summative and self-assessment" "i" "cap")
+-}}
+{{- $lvIdx := dict "bronze" 0 "silver" 1 "gold" 2 -}}
+{{- $mixNames := dict "1" "Expand" "2" "Factorise" "3" "Solve" "4" "Expand and solve" "5" "Simplify" "6" "Substitute" -}}
+{{- $retired := site.Params.retired_urls | default slice -}}
+
+{{- /* Pass 1: resolve and check every step; count lessons, cards and stages. */ -}}
+{{- $weeks := slice -}}{{- $nLessons := 0 -}}{{- $nCards := 0 -}}{{- $pages := slice -}}{{- $gens := slice -}}
+{{- $stageN := dict -}}
+{{- range $wi, $w := .Params.weeks -}}
+  {{- $lessons := slice -}}{{- $marks := slice -}}
+  {{- range $li, $l := $w.lessons -}}
+    {{- $span := int ($l.span | default 1) -}}
+    {{- $label := cond (gt $span 1) (printf "Lessons %d–%d" (add $nLessons 1) (add $nLessons $span)) (printf "Lesson %d" (add $nLessons 1)) -}}
+    {{- $nLessons = add $nLessons $span -}}
+    {{- $cards := slice -}}
+    {{- range $l.steps -}}
+      {{- $st := . -}}
+      {{- $k := index $kinds $st.kind -}}
+      {{- if not $k }}{{ errorf "unit %s: unknown step kind %q (%s)" $.File.Path $st.kind $st.page }}{{ end -}}
+      {{- $u := $st.page -}}{{- $title := $st.title | default "" -}}{{- $crit := slice -}}{{- $meta := "" -}}{{- $levels := slice -}}
+      {{- if hasPrefix $u "/worksheets/" -}}
+        {{- $sk := false }}{{ range first 1 (where site.Data.worksheets.skills "url" $u) }}{{ $sk = . }}{{ end -}}
+        {{- if not $sk }}{{ errorf "unit %s: generator %s is not in data/worksheets.yaml" $.File.Path $u }}{{ end -}}
+        {{- if ne $sk.status "live" }}{{ errorf "unit %s: generator %s is not live" $.File.Path $u }}{{ end -}}
+        {{- if not (site.GetPage (strings.TrimSuffix "/" $u)) }}{{ errorf "unit %s: generator page %s does not exist" $.File.Path $u }}{{ end -}}
+        {{- $title = $title | default $sk.title -}}
+        {{- range slice $st.level $st.level_to -}}{{- if . -}}
+          {{- $i := index $lvIdx . -}}{{- if eq $i nil }}{{ errorf "unit %s: level %q on %s (use bronze, silver or gold)" $.File.Path . $u }}{{ end -}}
+          {{- $levels = $levels | append (dict "k" . "d" (index $sk.levels $i)) -}}
+        {{- end -}}{{- end -}}
+        {{- if $st.level }}{{ $u = printf "%s?level=%s" $u $st.level }}{{ end -}}
+        {{- with $st.mix }}{{ $u = printf "%s&mix=%s" $u . }}{{ end -}}
+        {{- $meta = $sk.grades -}}{{- $crit = slice "A" -}}
+        {{- if not (in $gens $sk.id) }}{{ $gens = $gens | append $sk.id }}{{ end -}}
+      {{- else if hasSuffix $u ".html" -}}
+        {{- if not (fileExists (printf "static%s" $u)) }}{{ errorf "unit %s: static page %s does not exist" $.File.Path $u }}{{ end -}}
+        {{- if not $title }}{{ errorf "unit %s: give the static page %s a title" $.File.Path $u }}{{ end -}}
+      {{- else -}}
+        {{- $p := site.GetPage (strings.TrimSuffix "/" $u) -}}
+        {{- if not $p }}{{ range where site.Pages "RelPermalink" $u }}{{ $p = . }}{{ end }}{{ end -}}
+        {{- if not $p }}{{ errorf "unit %s: step %s does not exist" $.File.Path $u }}{{ end -}}
+        {{- if or (partial "is-hidden.html" $p) (in $retired $p.RelPermalink) }}{{ errorf "unit %s: step %s is hidden or retired" $.File.Path $u }}{{ end -}}
+        {{- if hasPrefix $u "/resources/" -}}
+          {{- $info := partial "maths/info.html" $p -}}
+          {{- $title = $title | default (replaceRE `:\s*MYP Criteri(on|a)\b.*$` "" (replaceRE `\s*\(Grades? [^)]*\)\s*$` "" $p.Title)) -}}
+          {{- $crit = $info.crit -}}
+          {{- with $p.Params.duration }}{{ $meta = . }}{{ end -}}
+        {{- else -}}
+          {{- $title = $title | default (replaceRE `:.*$` "" $p.Title) -}}
+        {{- end -}}
+        {{- $u = $p.RelPermalink -}}
+      {{- end -}}
+      {{- if not (in $pages $st.page) }}{{ $pages = $pages | append $st.page }}{{ end -}}
+      {{- $stageN = merge $stageN (dict $k.stage (add (index $stageN $k.stage | default 0) 1)) -}}
+      {{- if in (slice "checkpoint" "task" "summative") $st.kind }}{{ if not $st.stretch }}{{ $marks = $marks | append $k.label }}{{ end }}{{ end -}}
+      {{- $cards = $cards | append (dict "st" $st "k" $k "url" $u "title" $title "crit" $crit "meta" $meta "levels" $levels) -}}
+      {{- $nCards = add $nCards 1 -}}
+    {{- end -}}
+    {{- $lessons = $lessons | append (dict "l" $l "label" $label "cards" $cards) -}}
+  {{- end -}}
+  {{- $weeks = $weeks | append (dict "w" $w "n" (add $wi 1) "lessons" $lessons "marks" (uniq $marks)) -}}
+{{- end -}}
+
+{{- $pack := false }}{{ range first 1 (where site.Data.shop.packs "id" (.Params.pack_id | default "")) }}{{ $pack = . }}{{ end -}}
+{{- if and .Params.pack_id (not $pack) }}{{ errorf "unit %s: pack_id %q is not in data/shop.yaml" .File.Path .Params.pack_id }}{{ end -}}
+
+<div class="mh au b-algebra" data-unit>
+<section class="mh-hero au-hero" aria-labelledby="mh-h">
+  <div class="mh-symbols" aria-hidden="true"><i>𝑥</i><i>( )</i><i>=</i><i>n</i><i>+</i><i>²</i></div>
+  <div class="mh-hero-copy">
+    <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="/subjects/algebra/">Algebra</a><span class="bc-sep" aria-hidden="true">›</span><a href="/sequences/">Teaching sequences</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">Algebra unit</span></div>
+    <p class="mh-kicker">Free MYP unit · {{ .Params.grades }} · {{ .Params.length | lower }}</p>
+    <h1 id="mh-h">{{ .Params.card_title | default .Title }} <span class="mh-h-sub">a complete MYP algebra unit, lesson by lesson</span></h1>
+    <p class="mh-lead">From <em>3(x + 4) = 3x + 12</em> to the nth term and a real modelling task: every lesson links a free explainer, generator, investigation or assessment, in teaching order.</p>
+    <div class="mh-stats">
+      <div class="mh-stat s1"><b>{{ len $weeks }}</b><span>weeks</span></div>
+      <div class="mh-stat s2"><b>{{ $nLessons }}</b><span>lessons</span></div>
+      <div class="mh-stat s3"><b>{{ len $pages }}</b><span>free resources</span></div>
+      <div class="mh-stat s4"><b>{{ len $gens }}</b><span>generators</span></div>
+    </div>
+    <div class="mh-actions">
+      <a class="mh-btn mh-btn-go" href="#route">See the route</a>
+      <a class="mh-btn" href="#overview">MYP framing</a>
+      {{ with $pack }}<a class="mh-btn au-btn-pack" href="#pack">{{ $.Params.pack_label }} preview</a>{{ end }}
+    </div>
+  </div>
+  <div class="au-hero-art" aria-hidden="true">
+    <span class="au-tile t1">3(x + 4) = 3x + 12</span>
+    <span class="au-tile t2">6x + 15 = 3(2x + 5)</span>
+    <span class="au-tile t3">2x + 5 = 11 → x = 3</span>
+    <span class="au-tile t4">5, 8, 11, 14 → 3n + 2</span>
+    <span class="au-tile t5">C = 10 + 0.5d</span>
+  </div>
+</section>
+
+<section class="mh-sec au-route-sec" id="route" aria-labelledby="au-route-h">
+  <div class="mh-sec-head"><div>
+    <span class="mh-sec-k">The route at a glance</span>
+    <h2 id="au-route-h">{{ len $weeks }} weeks, {{ $nCards }} steps, one big idea</h2>
+    <p class="mh-sec-lead">Every week moves through the same five stages. Tap a week to jump to its lessons.</p>
+  </div></div>
+  <ol class="au-stages" aria-label="The five stages">
+    {{- range $stages }}
+    <li class="au-stage st-{{ .k }}">{{ partial "icon.html" .i }}<b>{{ .n }}</b><small>{{ .d }}</small><em>{{ index $stageN .k | default 0 }} steps</em></li>
+    {{- end }}
+  </ol>
+  <ol class="au-route">
+    {{- range $weeks }}
+    <li class="au-stop w{{ .n }}"><a href="#week-{{ .n }}">
+      <span class="au-stop-n"><small>Week</small>{{ .n }}</span>
+      <span class="au-stop-i">{{ partial "icon.html" .w.icon }}</span>
+      <b>{{ .w.title }}</b>
+      <small class="au-stop-q">{{ .w.question }}</small>
+      {{- with .marks }}<span class="au-stop-marks">{{ range . }}<i>{{ . }}</i>{{ end }}</span>{{ end }}
+    </a></li>
+    {{- end }}
+  </ol>
+</section>
+
+<section class="mh-sec" id="overview" aria-labelledby="au-ov-h">
+  <div class="mh-sec-head"><div>
+    <span class="mh-sec-k">Unit overview</span>
+    <h2 id="au-ov-h">MYP framing</h2>
+    <p class="mh-sec-lead">{{ .Params.grades }} ({{ .Params.myp_years }}), {{ .Params.length | lower }}, {{ .Params.lessons_per_week }}. Adapt the concepts and questions to your own unit planner.</p>
+  </div></div>
+  <div class="au-frame">
+    <a class="au-fcard f-kc" href="{{ partial "term-url.html" (dict "tax" "key-concepts" "term" .Params.myp_key_concept) }}">
+      <span class="au-fk">Key concept</span><b>{{ .Params.myp_key_concept }}</b><small>{{ .Params.myp_key_concept_why }}</small></a>
+    <div class="au-fcard f-rc">
+      <span class="au-fk">Related concepts</span>
+      <span class="au-chips">{{ range .Params.related_concepts }}<i>{{ . }}</i>{{ end }}</span>
+      <small>Equivalent forms in weeks 1 to 4, general rules in weeks 5 and 6, a model in the Criterion D task.</small></div>
+    <a class="au-fcard f-gc" href="{{ partial "term-url.html" (dict "tax" "global-contexts" "term" .Params.myp_global_context) }}">
+      <span class="au-fk">Global context</span><b>{{ .Params.myp_global_context }}</b><small>{{ .Params.myp_global_context_why }}</small></a>
+  </div>
+  <figure class="au-soi">
+    <span class="au-fk">Statement of inquiry</span>
+    <blockquote>{{ .Params.soi }}</blockquote>
+    <figcaption>Key concept + related concepts + global context in one transferable sentence. <a href="/statement-of-inquiry/">How to write your own, with the builder and 40 examples →</a></figcaption>
+  </figure>
+  <div class="au-iq">
+    {{- range slice (dict "k" "factual" "n" "Factual") (dict "k" "conceptual" "n" "Conceptual") (dict "k" "debatable" "n" "Debatable") }}
+    <div class="au-iq-col iq-{{ .k }}"><h3>{{ .n }} questions</h3><ul>{{ range index $.Params.inquiry_questions .k }}<li>{{ . }}</li>{{ end }}</ul></div>
+    {{- end }}
+  </div>
+  <h3 class="mh-sub au-sub">Assessment criteria in this unit</h3>
+  <div class="au-crit">
+    {{- range .Params.criteria }}
+    <div class="au-crit-c cr-{{ lower .letter }}"><b>{{ .letter }}</b><span><strong>{{ .name }}</strong>{{ .how }}</span></div>
+    {{- end }}
+  </div>
+</section>
+
+{{- range $weeks }}
+{{- $wk := . }}
+<section class="mh-sec au-week w{{ .n }}" id="week-{{ .n }}" aria-labelledby="au-w{{ .n }}-h">
+  <header class="au-week-head">
+    <span class="au-week-n"><small>Week</small>{{ .n }}</span>
+    <div>
+      <h2 id="au-w{{ .n }}-h">{{ .w.title }}</h2>
+      <p class="au-week-q">{{ partial "icon.html" .w.icon }}<span>Big question: {{ .w.question }}</span></p>
+    </div>
+    {{- with .marks }}<span class="au-stop-marks">{{ range . }}<i>{{ . }}</i>{{ end }}</span>{{ end }}
+  </header>
+  <ol class="au-lessons">
+    {{- range .lessons }}
+    <li class="au-lesson">
+      <p class="au-lesson-h"><b>{{ .label }}</b> {{ .l.focus }}</p>
+      {{- range .cards }}
+      <a class="au-card k-{{ .st.kind }}{{ if .st.stretch }} is-stretch{{ end }}" href="{{ .url }}">
+        <span class="au-card-top"><span class="au-kind">{{ partial "icon.html" .k.icon }}{{ .k.label }}</span>{{ if .st.stretch }}<span class="au-stretch">Stretch</span>{{ end }}</span>
+        <h3>{{ .title }}</h3>
+        {{- with .levels }}
+        <span class="au-levels">{{ range $i, $lv := . }}{{ if $i }}<span class="au-lv-to" aria-hidden="true">→</span>{{ end }}<span class="au-lv lv-{{ $lv.k }}" title="{{ $lv.d }}">{{ humanize $lv.k }}</span>{{ end }}</span>
+        <small class="au-lv-d">{{ (index . 0).d }}{{ if gt (len .) 1 }}{{ $d := (index . 1).d }}, then {{ lower (substr $d 0 1) }}{{ substr $d 1 }}{{ end }}</small>
+        {{- end }}
+        {{- with .st.mix }}<span class="au-mix">{{ range split . "" }}<i class="t{{ . }}">{{ index $mixNames . }}</i>{{ end }}</span>{{ end }}
+        <p>{{ .st.why }}</p>
+        <span class="au-card-foot">
+          <span class="mh-crit">{{ range .crit }}<b class="cr-{{ lower . }}">{{ . }}</b>{{ end }}</span>
+          {{ with .meta }}<small>{{ . }}</small>{{ end }}
+          <span class="au-go" aria-hidden="true">→</span>
+        </span>
+      </a>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ol>
+</section>
+{{- end }}
+
+{{- with $pack }}
+{{- $isLive := and (eq .status "live") .price .buy_url }}
+<section class="mh-sec" id="pack" aria-labelledby="au-pack-h">
+  <aside class="au-pack" data-unit-pack aria-labelledby="au-pack-h">
+    <div class="au-pack-main">
+      <div class="wso-badges"><span class="wso-badge wso-badge-soon">{{ if $isLive }}Available now{{ else }}Coming {{ .available }}{{ end }}</span><span class="wso-badge wso-badge-g">{{ .grades }}</span></div>
+      <h2 id="au-pack-h"><span class="au-pack-k">{{ $.Params.pack_label }} ({{ if $isLive }}available now{{ else }}coming {{ .available }}{{ end }})</span>{{ .title }}</h2>
+      <p class="au-pack-lead">This unit is free and stays free. {{ $.Params.pack_label }} is the first paid pack: it follows {{ $.Params.pack_weeks }} of this unit. {{ .blurb }}</p>
+      <h3 class="mh-sub au-sub">What the pack will add</h3>
+      <ul class="au-pack-list">
+        {{- range $i, $c := .contents }}
+        <li class="pc{{ $i }}">{{ partial "icon.html" (index (slice "note" "palette" "target" "folder") (mod $i 4)) }}<span><b>{{ $c.title }}</b><small>{{ $c.note }}</small></span></li>
+        {{- end }}
+      </ul>
+      {{- if not $isLive }}
+      <p class="au-pack-honest">{{ partial "icon.html" "seedling" }}<span><b>Nothing is on sale yet and no price is set.</b> The planned contents may change while the pack is tested in class.</span></p>
+      {{- end }}
+    </div>
+    <div class="au-pack-side">
+      {{- if $isLive }}
+      <h3>Get the pack</h3>
+      <a class="wso-big-dl" href="/shop/#pack-{{ .id }}">See the pack on the shop page</a>
+      {{- else }}
+      <h3>Join the waitlist</h3>
+      <p>One email when the pack is ready, and nothing else unless you ask for it.</p>
+      {{ partial "worksheets/signup-form.html" (dict "id" (printf "unit-%s" .id) "tag" .tag "button" "Join the waitlist") }}
+      <a class="au-pack-more" href="/shop/#pack-{{ .id }}">More about the pack on the shop page →</a>
+      {{- end }}
+    </div>
+  </aside>
+</section>
+{{- end }}
+
+{{ with .Content }}<div class="mh-content au-content">{{ . }}</div>{{ end }}
+
+<section class="mh-sec" aria-label="More planning">
+  <div class="au-more">
+    <a href="/sequences/">{{ partial "icon.html" "clipboard" }}<b>Shorter sequences</b><small>Six 2 to 3 week sequences for other topics</small></a>
+    <a href="/worksheets/">{{ partial "icon.html" "note" }}<b>All worksheet generators</b><small>Free, printable, with answer keys</small></a>
+    <a href="/unit-planning/">{{ partial "icon.html" "compass" }}<b>Unit planning hub</b><small>Concepts, contexts and unit plans</small></a>
+  </div>
+</section>
+</div>
+<script src="{{ partialCached "asset.html" "/js/worksheets/signup.js" "/js/worksheets/signup.js" }}" defer></script>
+{{ end }}

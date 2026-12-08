@@ -21,6 +21,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze take out a number, silver negatives and letters in the HCF, gold powers and three terms"
 related:
+  - title: "Algebra unit: expressions, equations and sequences"
+    url: "/sequences/algebra-unit/#week-3"
+    note: "Week 3 of a free seven-week Grades 7–8 unit, lesson by lesson"
   - title: "Mixed algebra practice generator"
     url: "/worksheets/algebra/mixed-algebra-practice/"
     note: "Revision: this skill shuffled with five others"

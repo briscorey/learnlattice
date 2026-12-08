@@ -21,6 +21,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze a(x + b), silver negatives and subtraction, gold a letter outside and expand and simplify"
 related:
+  - title: "Algebra unit: expressions, equations and sequences"
+    url: "/sequences/algebra-unit/#week-2"
+    note: "Week 2 of a free seven-week Grades 7–8 unit, lesson by lesson"
   - title: "Mixed algebra practice generator"
     url: "/worksheets/algebra/mixed-algebra-practice/"
     note: "Revision: this skill shuffled with five others"
