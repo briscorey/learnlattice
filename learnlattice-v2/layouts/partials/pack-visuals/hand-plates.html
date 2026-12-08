@@ -1,0 +1,117 @@
+{{- /* Hand bacteria: the page's BEFORE and AFTER plates, taped with two short strips and stored upside down at
+     room temperature. Colonies appear over 48 to 72 hours: many on BEFORE, fewer (never none) on AFTER. The
+     dots are illustrative; the numbers below are the page's class data (mean 75.6 before, 22.8 after, about
+     70% fewer). Safety chips: no warmer than 25°C, never opened.
+     pack-check: "no warmer than 25°C" "48 to 72 hours" "Mean before = 605 ÷ 8 = 75.6" "22.8 colonies" "a reduction of about 70%" "Do not tape all the way round" "| Colonies before washing | 64 | 120 | 38 | 85 | 47 | 150 | 72 | 29 |" */ -}}
+<style>
+.pk--hand-plates{--pk-c:#0F766E;--pk-c2:#C0186A;--pk-w:#DDF2EF}
+html.dark .pk--hand-plates{--pk-c:#5EC8B8;--pk-c2:#F39AC4;--pk-w:rgba(94,200,184,.14)}
+.pv-hp .hp-dish{fill:#fff;stroke:#94A3B8;stroke-width:3}
+html.dark .pv-hp .hp-dish{fill:#1e293b}
+.pv-hp .hp-agar{fill:#F6D88A}
+html.dark .pv-hp .hp-agar{fill:#8a6d24}
+.pv-hp .hp-col{stroke:rgba(120,72,0,.55);stroke-width:1;transform-box:fill-box;transform-origin:center}
+.pv-hp .hp-tape{fill:rgba(226,232,240,.85);stroke:#94A3B8;stroke-width:.8}
+.pv-hp .hp-lab{font-size:14px;font-weight:700}
+.pv-hp .hp-l1{fill:#C0186A}.pv-hp .hp-l2{fill:#0F766E}
+html.dark .pv-hp .hp-l1{fill:#F39AC4}html.dark .pv-hp .hp-l2{fill:#5EC8B8}
+.pv-hp .hp-soap{fill:#C4B5FD}
+.pv-hp .hp-arrow{fill:none;stroke:var(--pv-muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pv-hp .hp-chip{stroke-width:1.2}
+.pv-hp .hp-c1{fill:#FEE2E2;stroke:#F87171}.pv-hp .hp-c2{fill:#E0F2FE;stroke:#38BDF8}.pv-hp .hp-c3{fill:#EDE9FE;stroke:#A78BFA}
+html.dark .pv-hp .hp-c1{fill:rgba(248,113,113,.15)}html.dark .pv-hp .hp-c2{fill:rgba(56,189,248,.15)}html.dark .pv-hp .hp-c3{fill:rgba(167,139,250,.15)}
+.pv-hp .hp-ct{font-size:12px;font-weight:700;fill:var(--pv-ink)}
+.pv-hp .hp-big{font:700 20px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;fill:var(--pv-ink)}
+.pv-hp .hp-res{font-size:13px;fill:var(--pv-muted)}
+.pv-hp .hp-down{fill:#0F766E;font-weight:700}
+html.dark .pv-hp .hp-down{fill:#5EC8B8}
+.pv.is-armed .hp-col{animation:pvPop .45s cubic-bezier(.2,.8,.2,1) var(--d) both}
+</style>
+<div class="pv pv-hp" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-hp-t pv-hp-d">
+    <title id="pv-hp-t">Before and after washing</title>
+    <desc id="pv-hp-d">Two agar plates touched by the same fingertips, before and after washing with soap for 20 seconds. After 48 to 72 hours at no warmer than 25 degrees Celsius, with the lids taped by two short strips and never opened, the BEFORE plate has many colonies and the AFTER plate has fewer but still some. In the class data the mean falls from 75.6 to 22.8 colonies, about 70% fewer.</desc>
+    <text class="hp-lab hp-l1" x="102" y="28" text-anchor="middle">Before washing</text>
+    <text class="hp-lab hp-l2" x="298" y="28" text-anchor="middle">After washing</text>
+    <circle class="hp-dish" cx="102" cy="108" r="70"/><circle class="hp-agar" cx="102" cy="108" r="64"/>
+    <circle class="hp-dish" cx="298" cy="108" r="70"/><circle class="hp-agar" cx="298" cy="108" r="64"/>
+    <g>
+      <circle class="hp-col" style="--d:0.60s;fill:#FDBA74" cx="108.0" cy="106.7" r="2.2"/>
+      <circle class="hp-col" style="--d:0.66s;fill:#F5D0FE" cx="96.0" cy="116.7" r="4.2"/>
+      <circle class="hp-col" style="--d:0.71s;fill:#FDE68A" cx="102.2" cy="95.5" r="4.2"/>
+      <circle class="hp-col" style="--d:0.77s;fill:#FDE68A" cx="108.2" cy="121.9" r="5.0"/>
+      <circle class="hp-col" style="--d:0.83s;fill:#FCA5A5" cx="85.8" cy="103.1" r="2.8"/>
+      <circle class="hp-col" style="--d:0.89s;fill:#FDE68A" cx="121.8" cy="101.9" r="2.2"/>
+      <circle class="hp-col" style="--d:0.94s;fill:#F5D0FE" cx="102.5" cy="129.2" r="4.2"/>
+      <circle class="hp-col" style="--d:1.00s;fill:#FCA5A5" cx="88.5" cy="90.2" r="2.2"/>
+      <circle class="hp-col" style="--d:1.06s;fill:#FCA5A5" cx="125.5" cy="112.4" r="4.2"/>
+      <circle class="hp-col" style="--d:1.11s;fill:#FEF3C7" cx="81.2" cy="120.8" r="2.8"/>
+      <circle class="hp-col" style="--d:1.17s;fill:#FCA5A5" cx="120.7" cy="86.2" r="4.2"/>
+      <circle class="hp-col" style="--d:1.23s;fill:#FDE68A" cx="103.3" cy="134.2" r="3.4"/>
+      <circle class="hp-col" style="--d:1.29s;fill:#FEF3C7" cx="77.6" cy="88.6" r="5.0"/>
+      <circle class="hp-col" style="--d:1.34s;fill:#FDBA74" cx="133.7" cy="101.2" r="2.8"/>
+      <circle class="hp-col" style="--d:1.40s;fill:#FCA5A5" cx="86.2" cy="138.1" r="4.2"/>
+      <circle class="hp-col" style="--d:1.46s;fill:#FFFFFF" cx="95.4" cy="74.2" r="4.2"/>
+      <circle class="hp-col" style="--d:1.51s;fill:#FDBA74" cx="123.9" cy="132.8" r="2.8"/>
+      <circle class="hp-col" style="--d:1.57s;fill:#FDE68A" cx="66.2" cy="108.4" r="3.4"/>
+      <circle class="hp-col" style="--d:1.63s;fill:#FCA5A5" cx="126.3" cy="81.9" r="2.8"/>
+      <circle class="hp-col" style="--d:1.69s;fill:#FEF3C7" cx="93.1" cy="142.7" r="2.2"/>
+      <circle class="hp-col" style="--d:1.74s;fill:#FCA5A5" cx="70.1" cy="86.1" r="5.0"/>
+      <circle class="hp-col" style="--d:1.80s;fill:#FCA5A5" cx="140.7" cy="115.1" r="2.8"/>
+      <circle class="hp-col" style="--d:1.86s;fill:#FCA5A5" cx="76.1" cy="133.2" r="2.8"/>
+      <circle class="hp-col" style="--d:1.91s;fill:#FCA5A5" cx="120.4" cy="72.0" r="4.2"/>
+      <circle class="hp-col" style="--d:1.97s;fill:#FEF3C7" cx="126.9" cy="143.4" r="3.4"/>
+      <circle class="hp-col" style="--d:2.03s;fill:#F5D0FE" cx="65.5" cy="85.4" r="5.0"/>
+      <circle class="hp-col" style="--d:2.09s;fill:#FFFFFF" cx="135.2" cy="78.3" r="5.0"/>
+      <circle class="hp-col" style="--d:2.14s;fill:#FDE68A" cx="84.6" cy="148.3" r="4.2"/>
+      <circle class="hp-col" style="--d:2.20s;fill:#FFFFFF" cx="86.9" cy="67.5" r="5.0"/>
+      <circle class="hp-col" style="--d:2.26s;fill:#FEF3C7" cx="134.5" cy="138.2" r="3.4"/>
+      <circle class="hp-col" style="--d:2.31s;fill:#FCA5A5" cx="58.8" cy="123.8" r="5.0"/>
+      <circle class="hp-col" style="--d:2.37s;fill:#F5D0FE" cx="123.4" cy="65.9" r="2.8"/>
+      <circle class="hp-col" style="--d:2.43s;fill:#FCA5A5" cx="119.0" cy="152.7" r="2.2"/>
+      <circle class="hp-col" style="--d:2.49s;fill:#FDE68A" cx="68.3" cy="70.6" r="3.4"/>
+      <circle class="hp-col" style="--d:2.54s;fill:#FDE68A" cx="151.6" cy="114.1" r="2.2"/>
+      <circle class="hp-col" style="--d:2.60s;fill:#FFFFFF" cx="68.2" cy="146.7" r="3.4"/>
+      <circle class="hp-col" style="--d:2.66s;fill:#FDBA74" cx="95.0" cy="56.0" r="2.8"/>
+      <circle class="hp-col" style="--d:2.71s;fill:#FCA5A5" cx="138.4" cy="139.2" r="3.4"/>
+      <circle class="hp-col" style="--d:2.77s;fill:#FEF3C7" cx="52.8" cy="89.3" r="3.4"/>
+      <circle class="hp-col" style="--d:2.83s;fill:#FDE68A" cx="146.9" cy="81.8" r="2.2"/>
+      <circle class="hp-col" style="--d:2.89s;fill:#FDBA74" cx="98.6" cy="159.2" r="2.8"/>
+      <circle class="hp-col" style="--d:2.94s;fill:#FFFFFF" cx="61.4" cy="68.3" r="5.0"/>
+    </g>
+    <g>
+      <circle class="hp-col" style="--d:0.60s;fill:#FDE68A" cx="309.8" cy="111.3" r="2.2"/>
+      <circle class="hp-col" style="--d:0.82s;fill:#FDBA74" cx="286.6" cy="125.5" r="3.4"/>
+      <circle class="hp-col" style="--d:1.04s;fill:#F5D0FE" cx="301.9" cy="82.3" r="5.0"/>
+      <circle class="hp-col" style="--d:1.25s;fill:#F5D0FE" cx="320.7" cy="127.5" r="4.2"/>
+      <circle class="hp-col" style="--d:1.47s;fill:#FCA5A5" cx="266.2" cy="94.9" r="3.4"/>
+      <circle class="hp-col" style="--d:1.69s;fill:#FDE68A" cx="334.2" cy="96.6" r="2.2"/>
+      <circle class="hp-col" style="--d:1.91s;fill:#FEF3C7" cx="290.1" cy="151.4" r="4.2"/>
+      <circle class="hp-col" style="--d:2.13s;fill:#FFFFFF" cx="287.3" cy="64.8" r="5.0"/>
+      <circle class="hp-col" style="--d:2.35s;fill:#FFFFFF" cx="340.7" cy="116.3" r="3.4"/>
+      <circle class="hp-col" style="--d:2.56s;fill:#F5D0FE" cx="257.1" cy="136.6" r="5.0"/>
+      <circle class="hp-col" style="--d:2.78s;fill:#FEF3C7" cx="323.8" cy="57.6" r="4.2"/>
+    </g>
+    <rect class="hp-tape" x="30" y="100" width="22" height="16" rx="2" transform="rotate(-8 41 108)"/>
+    <rect class="hp-tape" x="152" y="100" width="22" height="16" rx="2" transform="rotate(8 163 108)"/>
+    <rect class="hp-tape" x="226" y="100" width="22" height="16" rx="2" transform="rotate(-8 237 108)"/>
+    <rect class="hp-tape" x="348" y="100" width="22" height="16" rx="2" transform="rotate(8 359 108)"/>
+    <path class="hp-arrow" d="M182 108 h34 m-7 -6 l7 6 l-7 6"/>
+    <circle class="hp-soap" cx="199" cy="62" r="5"/><circle class="hp-soap" cx="191" cy="54" r="3.5"/><circle class="hp-soap" cx="206" cy="52" r="3"/>
+    <text class="hp-res" x="200" y="86" text-anchor="middle">soap,</text><text class="hp-res" x="200" y="100" text-anchor="middle">20 s</text>
+
+    <g class="pv-a" style="--d:3.3s">
+      <rect class="hp-chip hp-c1" x="12" y="196" width="118" height="30" rx="15"/>
+      <text class="hp-ct" x="71" y="215" text-anchor="middle">25°C or cooler</text>
+      <rect class="hp-chip hp-c2" x="141" y="196" width="118" height="30" rx="15"/>
+      <text class="hp-ct" x="200" y="215" text-anchor="middle">48 to 72 hours</text>
+      <rect class="hp-chip hp-c3" x="270" y="196" width="118" height="30" rx="15"/>
+      <text class="hp-ct" x="329" y="215" text-anchor="middle">never opened</text>
+    </g>
+    <g class="pv-a" style="--d:3.8s">
+      <text class="hp-res" x="200" y="252" text-anchor="middle">Class mean colonies</text>
+      <text class="hp-big" x="200" y="280" text-anchor="middle">75.6 → 22.8 <tspan dx="6" class="hp-down" font-size="16">(about 70% fewer)</tspan></text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the agar plate animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

@@ -1,0 +1,76 @@
+{{- /* Metal seat: a metal and a wooden bench seat, both with a thermometer at the same reading (room
+     temperature). A warm hand on each: energy arrows stream out of the hand fast into the metal, slowly into the
+     wood. Below, the ice race from the page's example class results: each cube shrinks over a time scaled to
+     its mean (6.3, 11.0, 19.3, 23.3 and 29.7 min, 0.15 s of animation per minute) and the mean appears.
+     pack-check: "| Metal tray | 6 | 7 | 6 | |" "| Ceramic tile | 11 | 12 | 10 | |" "| Plastic plate | 19 | 21 | 18 | |" "| Wooden board | 23 | 22 | 25 | |" "| Fabric | 28 | 31 | 30 | |" "plastic plate 19.3 min" "matt black tape" */ -}}
+{{- $rows := slice (slice "Metal" 6.3 "#64748B") (slice "Ceramic" 11.0 "#0EA5E9") (slice "Plastic" 19.3 "#8B5CF6") (slice "Wood" 23.3 "#B45309") (slice "Fabric" 29.7 "#DB2777") -}}
+<style>
+.pk--metal-seat{--pk-c:#1F6FB2;--pk-c2:#DC2626;--pk-w:#E3EEF8}
+html.dark .pk--metal-seat{--pk-c:#8CBDEB;--pk-c2:#F87171;--pk-w:rgba(140,189,235,.14)}
+.pv-ms .ms-metal{fill:url(#ms-steel)}
+.pv-ms .ms-wood{fill:#C68642}
+.pv-ms .ms-grain{fill:none;stroke:#8B5A2B;stroke-width:1.4;opacity:.6}
+.pv-ms .ms-leg{fill:var(--pv-muted)}
+.pv-ms .ms-hand{fill:#F8C9A0;stroke:#C98B5E;stroke-width:1.2}
+.pv-ms .ms-heat{fill:none;stroke:#EF4444;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pv-ms .ms-therm{fill:#fff;stroke:var(--pv-ink);stroke-width:1.4}
+.pv-ms .ms-merc{fill:#EF4444}
+.pv-ms .ms-t{font-size:13px;font-weight:700;fill:var(--pv-ink)}
+.pv-ms .ms-s{font-size:12px;fill:var(--pv-muted)}
+.pv-ms .ms-same{fill:#DCFCE7;stroke:#16A34A;stroke-width:1.2}
+html.dark .pv-ms .ms-same{fill:rgba(22,163,74,.18)}
+.pv-ms .ms-samet{font-size:12.5px;font-weight:700;fill:#15803D}
+html.dark .pv-ms .ms-samet{fill:#86EFAC}
+.pv-ms .ms-track{fill:color-mix(in srgb,var(--pv-line) 60%,var(--pv-paper))}
+.pv-ms .ms-ice{fill:#BAE6FD;stroke:#38BDF8;stroke-width:1.2;transform-box:fill-box;transform-origin:50% 100%}
+.pv-ms .ms-lab{font-size:12.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-ms .ms-min{font-size:12.5px;font-weight:700}
+.pv.is-armed .ms-heat{animation:msFlow 1s ease-in var(--d) var(--n) both}
+.pv.is-armed .ms-ice{animation:msMelt var(--D) linear 1.2s both}
+.pv.is-armed .ms-bar{animation:msGrow var(--D) linear 1.2s both;transform-box:fill-box;transform-origin:0 50%}
+.pv.is-armed .ms-min{animation:pvFadeIn .3s calc(1.2s + var(--D)) both}
+@keyframes msFlow{0%{opacity:0;transform:translateY(-8px)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+@keyframes msMelt{from{transform:none;opacity:1}to{transform:scale(.15);opacity:0}}
+@keyframes msGrow{from{transform:scaleX(0)}to{transform:none}}
+</style>
+<div class="pv pv-ms" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-ms-t pv-ms-d">
+    <title id="pv-ms-t">Same temperature, different feel</title>
+    <desc id="pv-ms-d">A metal seat and a wooden seat, each with a thermometer showing the same room temperature. A warm hand on each: energy flows out of the hand quickly into the metal and slowly into the wood, so the metal feels colder. Below, identical ice cubes melt on five surfaces. Mean melting times from the example class results: metal 6.3 minutes, ceramic 11.0, plastic 19.3, wood 23.3 and fabric 29.7.</desc>
+    <defs><linearGradient id="ms-steel" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E2E8F0"/><stop offset=".5" stop-color="#94A3B8"/><stop offset="1" stop-color="#CBD5E1"/></linearGradient></defs>
+    <text class="ms-t" x="95" y="20" text-anchor="middle">Metal seat</text>
+    <text class="ms-t" x="290" y="20" text-anchor="middle">Wooden seat</text>
+    <rect class="ms-metal" x="30" y="92" width="130" height="16" rx="4"/>
+    <rect class="ms-leg" x="42" y="108" width="6" height="22"/><rect class="ms-leg" x="142" y="108" width="6" height="22"/>
+    <rect class="ms-wood" x="225" y="92" width="130" height="16" rx="4"/>
+    <path class="ms-grain" d="M232 98 q30 -4 60 0 t56 0 M236 104 q34 3 70 0"/>
+    <rect class="ms-leg" x="237" y="108" width="6" height="22"/><rect class="ms-leg" x="337" y="108" width="6" height="22"/>
+    <!-- hands -->
+    <path class="ms-hand" d="M70 90 q-4 -26 6 -40 q4 -5 8 0 v-8 q4 -6 8 0 v-2 q4 -6 8 0 v4 q4 -5 8 0 l-2 46z"/>
+    <path class="ms-hand" d="M265 90 q-4 -26 6 -40 q4 -5 8 0 v-8 q4 -6 8 0 v-2 q4 -6 8 0 v4 q4 -5 8 0 l-2 46z"/>
+    {{- range $k := seq 0 4 }}
+    <path class="ms-heat" style="--d:{{ printf "%.2f" (mul 0.2 (float $k)) }}s;--n:3" d="M{{ add 72 (mul $k 6) }} 112 v12 m-3 -4 l3 4 l3 -4"/>
+    {{- end }}
+    <path class="ms-heat" style="--d:.3s;--n:2" d="M281 112 v12 m-3 -4 l3 4 l3 -4"/>
+    <text class="ms-s" x="95" y="146" text-anchor="middle">energy leaves the hand fast</text>
+    <text class="ms-s" x="290" y="146" text-anchor="middle">energy leaves slowly</text>
+    <!-- thermometers -->
+    <rect class="ms-therm" x="140" y="34" width="10" height="50" rx="5"/><circle class="ms-therm" cx="145" cy="86" r="8"/>
+    <rect class="ms-merc" x="142.5" y="58" width="5" height="28"/><circle class="ms-merc" cx="145" cy="86" r="5.5"/>
+    <rect class="ms-therm" x="335" y="34" width="10" height="50" rx="5"/><circle class="ms-therm" cx="340" cy="86" r="8"/>
+    <rect class="ms-merc" x="337.5" y="58" width="5" height="28"/><circle class="ms-merc" cx="340" cy="86" r="5.5"/>
+    <rect class="ms-same pv-a" style="--d:.9s" x="152" y="52" width="82" height="24" rx="12"/>
+    <text class="ms-samet pv-a" style="--d:.9s" x="193" y="68" text-anchor="middle">same temp</text>
+
+    <text class="ms-s" x="12" y="172">Ice race: mean time to melt</text>
+    {{- range $i, $r := $rows }}
+      {{- $y := add 184 (mul $i 22) -}}{{- $t := index $r 1 -}}{{- $D := mul $t 0.15 -}}{{- $w := mul $t 8.5 }}
+    <text class="ms-lab" x="12" y="{{ add $y 14 }}">{{ index $r 0 }}</text>
+    <rect class="ms-track" x="76" y="{{ add $y 3 }}" width="256" height="12" rx="6"/>
+    <rect class="ms-bar" style="--D:{{ printf "%.2f" $D }}s;fill:{{ index $r 2 }}" x="76" y="{{ add $y 3 }}" width="{{ printf "%.1f" $w }}" height="12" rx="6"/>
+    <rect class="ms-ice" style="--D:{{ printf "%.2f" $D }}s" x="{{ printf "%.1f" (add 70.0 $w) }}" y="{{ $y }}" width="14" height="14" rx="3"/>
+    <text class="ms-min" style="--D:{{ printf "%.2f" $D }}s;fill:{{ index $r 2 }}" x="392" y="{{ add $y 14 }}" text-anchor="end">{{ printf "%.1f" $t }} min</text>
+    {{- end }}
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the heat transfer animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
