@@ -21,6 +21,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze one and two steps with positive numbers, silver negatives, the sign flip, letters on both sides and the largest or smallest integer, gold double inequalities, fraction answers and listing the integer solutions"
 related:
+  - title: "Algebra unit: expressions, equations and sequences"
+    url: "/sequences/algebra-unit/#week-4"
+    note: "Week 4 of a free seven-week Grades 7–8 unit, lesson by lesson"
   - title: "Solving equations generator"
     url: "/worksheets/algebra/solving-equations/"
     note: "The same balance moves, with an equals sign"

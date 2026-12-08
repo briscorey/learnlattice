@@ -21,6 +21,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze one step (y = x + 5, A = lw, s = d/t), silver two steps (y = 3x + 5, v = u + at, A = ½bh), gold powers and roots (v² = u² + 2as, A = πr²), y = (ax + b)/c and the subject twice"
 related:
+  - title: "Algebra unit: expressions, equations and sequences"
+    url: "/sequences/algebra-unit/#week-6"
+    note: "Week 6 of a free seven-week Grades 7–8 unit, lesson by lesson"
   - title: "Solving equations generator"
     url: "/worksheets/algebra/solving-equations/"
     note: "The same balance moves, with numbers"

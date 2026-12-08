@@ -23,6 +23,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze a(x + b) = c with whole-number answers, silver negative multipliers and a second step after expanding, gold brackets on both sides, minus a bracket and fraction answers"
 related:
+  - title: "Algebra unit: expressions, equations and sequences"
+    url: "/sequences/algebra-unit/#week-4"
+    note: "Week 4 of a free seven-week Grades 7–8 unit, lesson by lesson"
   - title: "Mixed algebra practice generator"
     url: "/worksheets/algebra/mixed-algebra-practice/"
     note: "Revision: this skill shuffled with five others"

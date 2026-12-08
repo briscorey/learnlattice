@@ -615,8 +615,26 @@ def check_offers(pub, sitemap_locs, root=None):
             if hit:
                 fails.append("%s: the pack box says %r but no pack is on sale (label it \"Join the waitlist\")" % (fm["url"], hit.group(0)))
 
+    # unit pages (/sequences/<unit>/, layouts/sequences/unit.html): the paid-pack preview box is as honest as the
+    # generator pack boxes: no price or "Buy" while nothing is on sale, and a waitlist form tagged for a waitlist pack
+    waitlist_tags = {p.get("tag") for p in packs if p.get("status") != "live"}
+    unit_pages = []
+    for f in sorted(glob.glob(os.path.join(pub, "sequences", "*", "index.html"))):
+        html = open(f, encoding="utf-8").read()
+        rel = "/" + os.path.relpath(os.path.dirname(f), pub).replace(os.sep, "/") + "/"
+        for m in re.finditer(r'<aside class="au-pack"[^>]*>.*?</aside>', html, re.S):
+            unit_pages.append(rel)
+            if selling:
+                continue
+            box = re.sub(r"\s+", " ", visible(m.group(0)))
+            hit = PRICE_RE.search(box) or re.search(r"\bBuy\b", box, re.I)
+            if hit:
+                fails.append("%s: the unit's pack preview says %r but no pack is on sale (label it \"Join the waitlist\")" % (rel, hit.group(0)))
+            if not any(t in waitlist_tags for _, tags in _forms_compat(m.group(0)) for t in tags):
+                fails.append("%s: the unit's pack preview has no waitlist form tagged for a pack in data/shop.yaml" % rel)
+
     # no third-party scripts where people type their email
-    for url in sorted(set(offer_pages + ["/shop/"] + ([thanks] if thanks else []))):
+    for url in sorted(set(offer_pages + ["/shop/"] + ([thanks] if thanks else []) + unit_pages)):
         html = page(url) or ""
         for src in re.findall(r'<script\b[^>]*\bsrc="(https?:)?//([^"/]+)', html):
             fails.append("%s loads a third-party script from %s (sign-up pages load first-party scripts only)" % (url, src[1]))

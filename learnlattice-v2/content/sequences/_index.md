@@ -63,4 +63,6 @@ sequences:
       - { page: "/resources/three-act-the-basketball-court", why: "Apply it in a 3-Act task (Criteria C and D)." }
 ---
 
+**New: a whole unit.** [Expressions, equations and sequences](/sequences/algebra-unit/) strings the algebra explainers, worksheet generators, investigations and assessment tasks into a seven-week Grades 7–8 unit, lesson by lesson, with the MYP framing done for you.
+
 Each sequence starts with a task every student can begin, builds the idea over a few lessons and ends with an assessed task or an extension. Swap steps to fit your unit; every task works on its own too. For more tasks, use the filters on the [Mathematics hub](/subjects/mathematics/).
