@@ -213,9 +213,12 @@ const src = ['engine.js', 'expanding-brackets.js'].map(f => fs.readFileSync(path
 const bytes = src.reduce((a, s) => a + Buffer.byteLength(s), 0);
 // budget (unminified): the shared engine 36 KB on its own, each skill file 16 KB
 ok(Buffer.byteLength(src[0]) <= 36 * 1024, `size: engine.js is ${Buffer.byteLength(src[0])} bytes (budget 36 KB unminified)`);
+// Exceptions (KB): rearranging-formulas.js carries its own expression parser (fractions, roots, π), which the
+// polynomial-only engine parser cannot read; tests/worksheets-rearranging.test.js holds it to the same figure.
+const SKILL_KB = { 'rearranging-formulas.js': 21 };
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
-  const n = fs.statSync(path.join(DIR, f)).size;
-  ok(n <= 16 * 1024, `size: ${f} is ${n} bytes (budget 16 KB per skill, unminified)`);
+  const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
+  ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);
 }
 for (const bad of ['localStorage', 'sessionStorage', 'document.cookie', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'indexedDB', 'http://', 'https://', 'eval(', 'new Function'])
   ok(!src.some(s => s.includes(bad)), `privacy: the generator code uses ${bad}`);

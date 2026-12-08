@@ -136,27 +136,49 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Alt text:** Worked example in steps: solve (p + q)² when p = −5, q = 2, so 9, with the common mistake −9
 - **Boards:** Free maths worksheets with answer keys; Substitution and evaluating expressions; Middle school algebra; MYP Mathematics
 
-## Mixed algebra practice
+## Expanding double brackets
 
-### mixed-1.png
+### expanding-double-brackets-1.png
 
-![Mixed algebra practice worksheet generator: a bronze, silver and gold question with answers, for example 5x + 3x + 7 = 8x + 7](../../static/img/pins/mixed-1.png)
+![Expanding double brackets worksheet generator: a bronze, silver and gold question with answers, for example (x + 7)(x + 2) = x² + 9x + 14](../../static/img/pins/expanding-double-brackets-1.png)
 
-- **Title** (76/100): Free Mixed Algebra Practice Worksheet Generator with Answer Key (Grades 6–9)
-- **Description** (452/500): Free mixed algebra practice worksheets in one click, at three levels (Bronze: Each skill at bronze; Silver: Each skill at silver; Gold: Each skill at gold). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: 5x + 3x + 7 = 8x + 7. Grades 6–9. MYP Years 1–4, GCSE, Interleaved practice. Also: interleaved practice, mixed review, spiral review, algebra revision.
-- **Link:** https://learnlattice.org/worksheets/algebra/mixed-algebra-practice/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=mixed-1
-- **Alt text:** Mixed algebra practice worksheet generator: a bronze, silver and gold question with answers, for example 5x + 3x + 7 = 8x + 7
-- **Boards:** Free maths worksheets with answer keys; Algebra revision and mixed practice; Middle school algebra; MYP Mathematics
+- **Title** (80/100): Free Expanding Double Brackets Worksheet Generator with Answer Key (Grades 8–10)
+- **Description** (493/500): Free expanding double brackets worksheets in one click, at three levels (Bronze: (x + a)(x + b) and (x + a)², positive; Silver: Negatives, (x − a)², (x − a)(x + a); Gold: (ax + b)(cx + d), squares, two letters). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: (x + 7)(x + 2) = x² + 9x + 14. Grades 8–10. MYP Years 3–5, GCSE, Common Core HSA-APR.A.1, HSA-SSE.A.2. Also: multiplying binomials, FOIL.
+- **Link:** https://learnlattice.org/worksheets/algebra/expanding-double-brackets/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=expanding-double-brackets-1
+- **Alt text:** Expanding double brackets worksheet generator: a bronze, silver and gold question with answers, for example (x + 7)(x + 2) = x² + 9x + 14
+- **Boards:** Free maths worksheets with answer keys; Expanding brackets and the distributive property; Middle school algebra; MYP Mathematics
 
-### mixed-2.png
+### expanding-double-brackets-2.png
 
-![Worked example in steps: 9(x + 8) = 9x + 72, with the common mistake 9x + 8](../../static/img/pins/mixed-2.png)
+![Worked example in steps: (x + 1)(x + 3) = x² + 4x + 3, with the common mistake x² + 4x + 1](../../static/img/pins/expanding-double-brackets-2.png)
 
-- **Title** (71/100): One Sheet, Six Skills: Worked Example and a Common Mistake (Grades 6–9)
-- **Description** (390/500): One sheet, six skills: a worked example, step by step. 9(x + 8) = 9x + 72. A common mistake is 9x + 8; the online mode's hint: Multiply every term inside the bracket by 9: 9 × 8 = 72. From a free mixed algebra practice worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–9. Interleaved practice, mixed review, spiral review, algebra revision.
-- **Link:** https://learnlattice.org/worksheets/algebra/mixed-algebra-practice/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=mixed-2
-- **Alt text:** Worked example in steps: 9(x + 8) = 9x + 72, with the common mistake 9x + 8
-- **Boards:** Free maths worksheets with answer keys; Algebra revision and mixed practice; Middle school algebra; MYP Mathematics
+- **Title** (75/100): FOIL and the Grid Method: Worked Example and a Common Mistake (Grades 8–10)
+- **Description** (404/500): FOIL and the grid method: a worked example, step by step. (x + 1)(x + 3) = x² + 4x + 3. A common mistake is x² + 4x + 1; the online mode's hint: The number term comes from Last 1 × 3 = 3. From a free expanding double brackets worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 8–10. Multiplying binomials, FOIL method, box method, expanding double brackets.
+- **Link:** https://learnlattice.org/worksheets/algebra/expanding-double-brackets/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=expanding-double-brackets-2
+- **Alt text:** Worked example in steps: (x + 1)(x + 3) = x² + 4x + 3, with the common mistake x² + 4x + 1
+- **Boards:** Free maths worksheets with answer keys; Expanding brackets and the distributive property; Middle school algebra; MYP Mathematics
+
+## Rearranging formulas
+
+### rearranging-formulas-1.png
+
+![Rearranging formulas worksheet generator: a bronze, silver and gold question with answers, for example Make t the subject of Q = It: t = Q/I](../../static/img/pins/rearranging-formulas-1.png)
+
+- **Title** (75/100): Free Rearranging Formulas Worksheet Generator with Answer Key (Grades 8–10)
+- **Description** (479/500): Free rearranging formulas worksheets in one click, at three levels (Bronze: One step: y = x + 5, A = lw; Silver: Two steps: y = 3x + 5, v = u + at; Gold: Roots, (ax + b)/c, subject twice). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: Make t the subject of Q = It: t = Q/I. Grades 8–10. MYP Years 3–5, GCSE, Common Core HSA-CED.A.4. Also: literal equations, solving for a variable.
+- **Link:** https://learnlattice.org/worksheets/algebra/rearranging-formulas/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=rearranging-formulas-1
+- **Alt text:** Rearranging formulas worksheet generator: a bronze, silver and gold question with answers, for example Make t the subject of Q = It: t = Q/I
+- **Boards:** Free maths worksheets with answer keys; Solving equations; Middle school algebra; MYP Mathematics
+
+### rearranging-formulas-2.png
+
+![Worked example in steps: Make n the subject of m = 5n² − 1: n = √((m + 1)/5), with the common mistake n = √((m + 5)/5)](../../static/img/pins/rearranging-formulas-2.png)
+
+- **Title** (69/100): Change the Subject: Worked Example and a Common Mistake (Grades 8–10)
+- **Description** (493/500): Change the subject: a worked example, step by step. Make n the subject of m = 5n² − 1: n = √((m + 1)/5). A common mistake is n = √((m + 5)/5); the online mode's hint: Undo in reverse order: the last thing done to n is undone first. So add 1 to both sides, then divide both sides by 5, then square root both sides. From a free rearranging formulas worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 8–10. Literal equations, solving for a variable.
+- **Link:** https://learnlattice.org/worksheets/algebra/rearranging-formulas/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=rearranging-formulas-2
+- **Alt text:** Worked example in steps: Make n the subject of m = 5n² − 1: n = √((m + 1)/5), with the common mistake n = √((m + 5)/5)
+- **Boards:** Free maths worksheets with answer keys; Solving equations; Middle school algebra; MYP Mathematics
 
 ## The nth term
 
@@ -201,3 +223,25 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Link:** https://learnlattice.org/worksheets/algebra/inequalities/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=inequalities-2
 - **Alt text:** Worked example in steps: solve 5t > 10, so t > 2, with the common mistake t > 5
 - **Boards:** Free maths worksheets with answer keys; Solving inequalities; Middle school algebra; MYP Mathematics
+
+## Mixed algebra practice
+
+### mixed-1.png
+
+![Mixed algebra practice worksheet generator: a bronze, silver and gold question with answers, for example 5x + 3x + 7 = 8x + 7](../../static/img/pins/mixed-1.png)
+
+- **Title** (76/100): Free Mixed Algebra Practice Worksheet Generator with Answer Key (Grades 6–9)
+- **Description** (452/500): Free mixed algebra practice worksheets in one click, at three levels (Bronze: Each skill at bronze; Silver: Each skill at silver; Gold: Each skill at gold). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: 5x + 3x + 7 = 8x + 7. Grades 6–9. MYP Years 1–4, GCSE, Interleaved practice. Also: interleaved practice, mixed review, spiral review, algebra revision.
+- **Link:** https://learnlattice.org/worksheets/algebra/mixed-algebra-practice/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=mixed-1
+- **Alt text:** Mixed algebra practice worksheet generator: a bronze, silver and gold question with answers, for example 5x + 3x + 7 = 8x + 7
+- **Boards:** Free maths worksheets with answer keys; Algebra revision and mixed practice; Middle school algebra; MYP Mathematics
+
+### mixed-2.png
+
+![Worked example in steps: 9(x + 8) = 9x + 72, with the common mistake 9x + 8](../../static/img/pins/mixed-2.png)
+
+- **Title** (71/100): One Sheet, Six Skills: Worked Example and a Common Mistake (Grades 6–9)
+- **Description** (390/500): One sheet, six skills: a worked example, step by step. 9(x + 8) = 9x + 72. A common mistake is 9x + 8; the online mode's hint: Multiply every term inside the bracket by 9: 9 × 8 = 72. From a free mixed algebra practice worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–9. Interleaved practice, mixed review, spiral review, algebra revision.
+- **Link:** https://learnlattice.org/worksheets/algebra/mixed-algebra-practice/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=mixed-2
+- **Alt text:** Worked example in steps: 9(x + 8) = 9x + 72, with the common mistake 9x + 8
+- **Boards:** Free maths worksheets with answer keys; Algebra revision and mixed practice; Middle school algebra; MYP Mathematics

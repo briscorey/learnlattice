@@ -45,6 +45,9 @@ related:
   - title: "nth term generator"
     url: "/worksheets/algebra/nth-term/"
     note: "Substitute n to find any term of a sequence"
+  - title: "Rearranging formulas generator"
+    url: "/worksheets/algebra/rearranging-formulas/"
+    note: "Change the subject, then substitute to check"
 ---
 
 ## Worked examples

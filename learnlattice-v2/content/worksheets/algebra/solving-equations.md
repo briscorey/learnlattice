@@ -45,6 +45,9 @@ related:
   - title: "Inequalities generator"
     url: "/worksheets/algebra/inequalities/"
     note: "The same balance moves, with < and ≤"
+  - title: "Rearranging formulas generator"
+    url: "/worksheets/algebra/rearranging-formulas/"
+    note: "The same balance moves, with letters"
 # The matching paid pack (waitlist only for now; tools/check_built.py fails on "Buy" here).
 paid_pack_url: "/shop/#pack-g7-algebra-expanding-factorising"
 paid_pack_title: "Grade 7 Algebra: Expanding and Factorising unit pack"

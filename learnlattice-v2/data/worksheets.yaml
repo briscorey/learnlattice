@@ -65,21 +65,26 @@ skills:
     sample: "x² − 3x when x = −2 is 10"
     levels: ["Positive whole numbers", "Negatives, powers, BIDMAS", "Formulas, decimals, fractions"]
   # Mixed revision: no maths of its own; it deals questions from the six skills above (static/js/worksheets/mixed.js).
-  - id: mixed
-    title: Mixed algebra practice
-    status: live
-    url: /worksheets/algebra/mixed-algebra-practice/
-    branch: Mixed revision
-    grades: "Grades 6–9"
-    tags: ["MYP Years 1–4", "GCSE", "Interleaved practice"]
-    blurb: "All six algebra skills on one shuffled sheet, each question colour-tagged: expand, factorise, solve, simplify, substitute."
-    sample: "3(x + 4) · 6x + 15 · 2x + 5 = 11"
-    levels: ["Each skill at bronze", "Each skill at silver", "Each skill at gold"]
   - id: expanding-double-brackets
     title: Expanding double brackets
-    status: soon
+    status: live
+    url: /worksheets/algebra/expanding-double-brackets/
     branch: Algebra
     grades: "Grades 8–10"
+    tags: ["MYP Years 3–5", "GCSE", "Common Core HSA-APR.A.1, HSA-SSE.A.2"]
+    blurb: "From (x + 3)(x + 5) to (2x − 3)(3x + 4) and (x + 4)²: the grid method and FOIL in colour, in bronze, silver and gold."
+    sample: "(x + 3)(x + 5) = x² + 8x + 15"
+    levels: ["(x + a)(x + b) and (x + a)², positive", "Negatives, (x − a)², (x − a)(x + a)", "(ax + b)(cx + d), squares, two letters"]
+  - id: rearranging-formulas
+    title: Rearranging formulas (changing the subject)
+    status: live
+    url: /worksheets/algebra/rearranging-formulas/
+    branch: Algebra
+    grades: "Grades 8–10"
+    tags: ["MYP Years 3–5", "GCSE", "Common Core HSA-CED.A.4"]
+    blurb: "From y = x + 5 and A = lw to v² = u² + 2as and ax + b = cx + d: undo in reverse order, any equivalent answer accepted."
+    sample: "y = 3x + 5, so x = (y − 5)/3"
+    levels: ["One step: y = x + 5, A = lw", "Two steps: y = 3x + 5, v = u + at", "Roots, (ax + b)/c, subject twice"]
   - id: nth-term
     title: The nth term of linear sequences
     status: live
@@ -100,3 +105,13 @@ skills:
     blurb: "From x + 4 < 9 to −3 < 2x + 1 ≤ 9: balance steps, the sign flip shown, and a number line with open and filled circles."
     sample: "−2x < 8, so x > −4"
     levels: ["One and two steps", "Negatives, the sign flip, x on both sides", "Double inequalities, integer solutions"]
+  - id: mixed
+    title: Mixed algebra practice
+    status: live
+    url: /worksheets/algebra/mixed-algebra-practice/
+    branch: Mixed revision
+    grades: "Grades 6–9"
+    tags: ["MYP Years 1–4", "GCSE", "Interleaved practice"]
+    blurb: "All six algebra skills on one shuffled sheet, each question colour-tagged: expand, factorise, solve, simplify, substitute."
+    sample: "3(x + 4) · 6x + 15 · 2x + 5 = 11"
+    levels: ["Each skill at bronze", "Each skill at silver", "Each skill at gold"]

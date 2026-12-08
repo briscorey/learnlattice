@@ -236,6 +236,13 @@ Check each example against the live page first (the engine may still change), th
 - **Inequalities** (`/worksheets/algebra/inequalities/`): "−2x < 8: divide by −2 and flip, x > −4. Test it: x = −5
   gives 10, which is not less than 8. Free inequalities generator with balance steps, a number line on every answer
   (open and filled circles) and double inequalities with integer lists at gold."
+- **Expanding double brackets** (`/worksheets/algebra/expanding-double-brackets/`): "(x + 4)² is not x² + 16.
+  Write it as (x + 4)(x + 4): four products, x² + 4x + 4x + 16 = x² + 8x + 16. Free generator whose worked
+  solutions draw the grid in FOIL colours, from (x + 3)(x + 5) to (2x − 3)(3x + 4); the online hint names the
+  product a student missed."
+- **Rearranging formulas** (`/worksheets/algebra/rearranging-formulas/`): "Make x the subject of y = 3x + 5. Run
+  the machine backwards: − 5, then ÷ 3, so x = (y − 5)/3. Free generator from A = lw to v² = u² + 2as and the
+  subject twice; the online mode marks any equivalent answer right, so y/3 − 5/3 counts too."
 
 ---
 

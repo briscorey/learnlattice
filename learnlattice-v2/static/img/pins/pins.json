@@ -32,6 +32,21 @@
    },
    "url": "/worksheets/algebra/expanding-brackets/"
   },
+  "expanding-double-brackets": {
+   "pins": {
+    "expanding-double-brackets-1.png": {
+     "bytes": 65411,
+     "model": "29e742050d7d345e",
+     "png": "936cf6eec26786f1"
+    },
+    "expanding-double-brackets-2.png": {
+     "bytes": 52028,
+     "model": "6ebca369d3c54723",
+     "png": "3ebbaef8e57082cd"
+    }
+   },
+   "url": "/worksheets/algebra/expanding-double-brackets/"
+  },
   "factorising": {
    "pins": {
     "factorising-1.png": {
@@ -65,14 +80,14 @@
   "mixed": {
    "pins": {
     "mixed-1.png": {
-     "bytes": 64997,
-     "model": "bbefc97dea47e0dd",
-     "png": "d7799602a793b408"
+     "bytes": 65407,
+     "model": "39e845b0b14004ed",
+     "png": "fb7b1323b7ca0a9d"
     },
     "mixed-2.png": {
-     "bytes": 53782,
-     "model": "8adee525a4dedbbf",
-     "png": "2f5d6d8ab46f8413"
+     "bytes": 54342,
+     "model": "9862d6d73043741e",
+     "png": "943942c1373fb614"
     }
    },
    "url": "/worksheets/algebra/mixed-algebra-practice/"
@@ -91,6 +106,21 @@
     }
    },
    "url": "/worksheets/algebra/nth-term/"
+  },
+  "rearranging-formulas": {
+   "pins": {
+    "rearranging-formulas-1.png": {
+     "bytes": 66150,
+     "model": "1302ab435881e389",
+     "png": "d0f648b6ad0f7b2c"
+    },
+    "rearranging-formulas-2.png": {
+     "bytes": 63875,
+     "model": "4cdd12edd814ced4",
+     "png": "3a3da438b7761a8d"
+    }
+   },
+   "url": "/worksheets/algebra/rearranging-formulas/"
   },
   "simplifying-expressions": {
    "pins": {
