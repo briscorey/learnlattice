@@ -1,0 +1,46 @@
+{{- /* Animated visual for the Ecosystem Architect teacher guide: a land food chain and an ocean food chain from the
+     game, coloured by role (producer, primary, secondary, top predator), energy arrows flowing up each chain, and
+     decomposers recycling nutrients back to the producers. */ -}}
+<svg viewBox="0 0 420 300" role="img" aria-labelledby="gg-eco-t gg-eco-d">
+  <title id="gg-eco-t">Food chains and decomposers in Ecosystem Architect</title>
+  <desc id="gg-eco-d">Two food chains from the game. On land: grass, then grasshopper, then frog, then hawk. In the ocean: phytoplankton, then zooplankton, then small fish, then shark. Arrows point the way energy moves, from the organism eaten to the organism that eats it. Producers are green, primary consumers yellow, secondary consumers orange and top predators red. Underneath, decomposers (mushroom, bacteria, earthworm) return nutrients from dead organisms to the soil and water, so producers can use them again.</desc>
+  <style>
+    .ge-flow{stroke-dasharray:6 6;animation:geFlow 1.2s linear infinite}
+    @keyframes geFlow{to{stroke-dashoffset:-24}}
+    .ge-pop{animation:gePop 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .ge-d1{animation-delay:.5s}.ge-d2{animation-delay:1s}.ge-d3{animation-delay:1.5s}
+    @keyframes gePop{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+    .ge-t{font:700 12px 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif}
+    .ge-s{font:400 10.5px 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif}
+    @media (prefers-reduced-motion:reduce){.ge-flow,.ge-pop{animation:none}}
+  </style>
+  <defs><marker id="ge-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10z" fill="#334155"/></marker></defs>
+  <rect x="4" y="4" width="412" height="92" rx="16" fill="#ECFCCB"/>
+  <rect x="4" y="104" width="412" height="92" rx="16" fill="#DBEAFE"/>
+  <text x="16" y="22" class="ge-t" fill="#3F6212">ON LAND</text>
+  <text x="16" y="122" class="ge-t" fill="#1E40AF">IN THE OCEAN</text>
+  <g class="ge-t" text-anchor="middle">
+    <g class="ge-pop"><rect x="14" y="34" width="82" height="44" rx="12" fill="#22C55E"/><text x="55" y="61" fill="#fff">Grass</text></g>
+    <g class="ge-pop ge-d1"><rect x="118" y="34" width="82" height="44" rx="12" fill="#EAB308"/><text x="159" y="61" fill="#422006">Grasshopper</text></g>
+    <g class="ge-pop ge-d2"><rect x="222" y="34" width="82" height="44" rx="12" fill="#F97316"/><text x="263" y="61" fill="#fff">Frog</text></g>
+    <g class="ge-pop ge-d3"><rect x="326" y="34" width="82" height="44" rx="12" fill="#DC2626"/><text x="367" y="61" fill="#fff">Hawk</text></g>
+    <g class="ge-pop"><rect x="14" y="134" width="82" height="44" rx="12" fill="#16A34A"/><text x="55" y="152" fill="#fff">Phyto-</text><text x="55" y="166" fill="#fff">plankton</text></g>
+    <g class="ge-pop ge-d1"><rect x="118" y="134" width="82" height="44" rx="12" fill="#EAB308"/><text x="159" y="152" fill="#422006">Zoo-</text><text x="159" y="166" fill="#422006">plankton</text></g>
+    <g class="ge-pop ge-d2"><rect x="222" y="134" width="82" height="44" rx="12" fill="#F97316"/><text x="263" y="161" fill="#fff">Small fish</text></g>
+    <g class="ge-pop ge-d3"><rect x="326" y="134" width="82" height="44" rx="12" fill="#DC2626"/><text x="367" y="161" fill="#fff">Shark</text></g>
+  </g>
+  <g stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#ge-arr)" class="ge-flow">
+    <path d="M98 56h16"/><path d="M202 56h16"/><path d="M306 56h16"/>
+    <path d="M98 156h16"/><path d="M202 156h16"/><path d="M306 156h16"/>
+  </g>
+  <rect x="4" y="204" width="412" height="56" rx="16" fill="#F5E8DA"/>
+  <text x="210" y="224" text-anchor="middle" class="ge-t" fill="#7C2D12">DECOMPOSERS: mushroom · bacteria · earthworm</text>
+  <text x="210" y="244" text-anchor="middle" class="ge-s" fill="#7C2D12">break down dead organisms and return nutrients for producers</text>
+  <path d="M30 202V184" stroke="#92400E" stroke-width="2.5" fill="none" marker-end="url(#ge-arr)" class="ge-flow"/>
+  <g class="ge-s" text-anchor="middle">
+    <rect x="8" y="268" width="98" height="24" rx="12" fill="#22C55E"/><text x="57" y="284" fill="#fff">producer</text>
+    <rect x="112" y="268" width="98" height="24" rx="12" fill="#EAB308"/><text x="161" y="284" fill="#422006">primary</text>
+    <rect x="216" y="268" width="98" height="24" rx="12" fill="#F97316"/><text x="265" y="284" fill="#fff">secondary</text>
+    <rect x="320" y="268" width="94" height="24" rx="12" fill="#DC2626"/><text x="367" y="284" fill="#fff">top predator</text>
+  </g>
+</svg>

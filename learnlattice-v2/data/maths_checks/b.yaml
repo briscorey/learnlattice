@@ -336,7 +336,7 @@
 
 - page: resources/fraction-fighter-game
   what: Em-dash damage in stage list repaired
-  contains: ["1. **See It:** Identify"]
+  contains: ["**Stage 1, See It:**"]
   forbid: ["**See It**. Identify", "**Real World**. Pizza"]
 
 - page: resources/grade-6-survey-your-school-investigation
