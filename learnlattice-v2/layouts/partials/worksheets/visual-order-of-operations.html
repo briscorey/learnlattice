@@ -1,0 +1,66 @@
+{{- /* worksheets/visual-order-of-operations.html: the animated diagram at the top of the order of operations page.
+   2 + 3 × (7 − 4)² one BIDMAS step at a time: the letter lights up, the part being worked is underlined in its colour
+   (B purple, I orange, M blue, A green), the next line appears; then the left-to-right slip (45) is crossed out.
+   Six steps, about 7 s. HTML + CSS (static/css/ws-order-of-operations.css) + a few lines of JS, no libraries. Plays
+   once when it scrolls into view, then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows
+   the finished frame. */ -}}
+<figure class="wbv ws-vis" id="wbv" data-step="5" aria-labelledby="wbv-t">
+  <figcaption class="wbv-head"><span class="wbv-kind">BIDMAS, one step at a time</span><b id="wbv-t">2 + 3 × (7 − 4)² = 29</b></figcaption>
+  <ol class="wbv-lad" aria-label="BIDMAS: Brackets, Indices, Division and Multiplication, Addition and Subtraction">
+    <li class="wbv-B" data-lit="1"><b>B</b><small>brackets</small></li>
+    <li class="wbv-I" data-lit="2"><b>I</b><small>indices</small></li>
+    <li class="wbv-D"><b>D</b><small>÷</small></li>
+    <li class="wbv-M" data-lit="3"><b>M</b><small>×</small></li>
+    <li class="wbv-A" data-lit="4"><b>A</b><small>+</small></li>
+    <li class="wbv-S"><b>S</b><small>−</small></li>
+  </ol>
+  <ol class="wbv-lines" aria-label="Working">
+    <li><i></i><span>2 + 3 × <u class="wbv-B" data-u="1"><span class="br">(</span>7 − 4<span class="br">)</span></u><sup>2</sup></span></li>
+    <li data-at="1"><i>=</i><span>2 + 3 × <u class="wbv-I" data-u="2">3<sup>2</sup></u></span></li>
+    <li data-at="2"><i>=</i><span>2 + <u class="wbv-M" data-u="3">3 × 9</u></span></li>
+    <li data-at="3"><i>=</i><span><u class="wbv-A" data-u="4">2 + 27</u></span></li>
+    <li data-at="4"><i>=</i><span class="wbv-ans">29</span></li>
+  </ol>
+  <p class="wbv-slip" data-at="5"><b>&#10007; Left to right?</b> <s>2 + 3 = 5, then 5 × 9 = 45</s>. × comes before +.</p>
+  <p class="wbv-cap" aria-live="polite">
+    <span data-cap="0">Four operations in one line. Which comes first? Follow <b>BIDMAS</b> (BODMAS, or PEMDAS in the US: the same order).</span>
+    <span data-cap="1"><b class="wbv-k wbv-B">B</b> Brackets first: 7 − 4 = 3.</span>
+    <span data-cap="2"><b class="wbv-k wbv-I">I</b> Then indices (powers): 3² = 3 × 3 = 9, not 3 × 2.</span>
+    <span data-cap="3"><b class="wbv-k wbv-M">M</b> Then × and ÷, left to right: 3 × 9 = 27.</span>
+    <span data-cap="4"><b class="wbv-k wbv-A">A</b> Last + and −, left to right: 2 + 27 = <b>29</b>.</span>
+    <span data-cap="5"><b class="wbv-k wbv-A">29</b> Working left to right gives 45: the most common slip. D and M share a step, and so do A and S.</span>
+  </p>
+  <div class="wbv-btns" hidden>
+    <button type="button" class="wbv-btn" data-wbv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wbv-btn" data-wbv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wbv-btn wbv-btn--go" data-wbv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wbv');if(!f||f.wsv)return;f.wsv=1;
+  var n=6,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),us=f.querySelectorAll('[data-u]'),lit=f.querySelectorAll('[data-lit]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function each(l,fn){for(var i=0;i<l.length;i++)fn(l[i]);}
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    each(els,function(e){e.classList.toggle('on',+e.getAttribute('data-at')<=step);});
+    each(us,function(e){e.classList.toggle('on',+e.getAttribute('data-u')<=step);});
+    each(lit,function(e){e.classList.toggle('lit',+e.getAttribute('data-lit')===step);});
+    each(caps,function(e){e.classList.toggle('on',+e.getAttribute('data-cap')===step);});
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wbv-nt');show(0);void f.offsetWidth;f.classList.remove('wbv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1400:1500);})();}
+  f.classList.add('wbv-js');f.querySelector('.wbv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wbv-play]').addEventListener('click',play);
+  f.querySelector('[data-wbv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wbv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

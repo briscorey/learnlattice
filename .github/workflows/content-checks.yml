@@ -110,6 +110,12 @@ jobs:
       - name: Fractions generator tests
         if: always()
         run: node tests/worksheets-fractions.test.js
+      - name: Order of operations generator tests
+        if: always()
+        run: node tests/worksheets-order-of-operations.test.js
+      - name: Factors and multiples generator tests
+        if: always()
+        run: node tests/worksheets-factors-and-multiples.test.js
 
       - name: Set up Hugo 0.142.0 extended (same as the site)
         uses: peaceiris/actions-hugo@v3

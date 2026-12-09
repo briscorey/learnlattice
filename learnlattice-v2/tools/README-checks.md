@@ -215,7 +215,7 @@ outside or two parts to simplify, no letter term cancels), no question repeats w
 rebuild identically, versions differ, the parser accepts equivalent forms (`15 + 6x`, `6*x+15`, unicode minus,
 `x^2`, `x²`) and rejects wrong ones, including the classic mistakes (3(x + 2) = 3x + 2 gets "multiply every term";
 the brackets still there; right value but not simplified), 4,000 fuzzed inputs never crash it, the engine plus
-skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, and `fractions.js` at 20 KB because it draws its own fraction bars and area models: `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
+skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, `fractions.js` at 20 KB because it draws its own fraction bars and area models, and `factors-and-multiples.js` at 20 KB for its factor trees, Venn diagrams, rainbows and hops: `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
 
 **Adding a skill:** add it to `data/worksheets.yaml` (`status: soon` shows "coming soon" with no link; `live`
 needs `url`), write `static/js/worksheets/<id>.js` (register levels with `templates: [{w, make(rng)}]` and a
@@ -282,6 +282,22 @@ factor named; "Simplify 12/18" wants a fraction; "3/4 = ?/20" takes 15 or 15/20.
 re-reads every question and every worked line (stacked fractions and mixed numbers in the HTML) with its own BigInt
 rationals, counts the shaded parts of every fraction bar and area model against its label, and checks the
 "how many ½ in 3?" groups.
+
+**Order of operations** (`order-of-operations.js`, Number branch): questions are built from a small source language
+(`3+4*2`, `(6-2)^2/4`, `2*[3+(8-2)/3]`, `{12+6|5-2}` for a fraction bar) parsed into a tree; the worked solution does
+one operation per line (innermost bracket first, then powers, then × ÷ and + − left to right) and recomputes the
+classic slips by reparsing with other precedences (left to right, × before ÷, + before −, powers as × 2, brackets or
+fraction bar ignored). Answers are a number (`readNumber`), or for "insert brackets" the calculation itself: any
+placement of brackets with the same numbers and signs that makes the target counts. `tests/worksheets-order-of-operations.test.js`
+re-reads every line with its own parser, checks each line still equals the answer and that the underlined step is
+the one BIDMAS picks next.
+
+**Factors and multiples** (`factors-and-multiples.js`, Number branch, 20 KB because it draws factor trees, Venn
+diagrams, factor-pair rainbows and multiple hops): lists are read as sets of whole numbers (any order, any
+separators), products of primes as a multiset (`2^2 x 3 x 5`, `2²·3·5`, any order), HCF and LCM answers as a number,
+a unit or a product, bus times as `9:36` or `9.36`. `tests/worksheets-factors-and-multiples.test.js` recomputes every
+answer by trial division and reads back every factor tree (leaves prime, product right), every Venn diagram (regions,
+colours, middle = HCF, all = LCM) and every rainbow (pairs cover the factors).
 
 ## Front-matter switches honoured by the templates
 
