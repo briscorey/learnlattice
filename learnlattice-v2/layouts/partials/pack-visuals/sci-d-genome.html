@@ -1,0 +1,58 @@
+{{- /* Reading Every Baby's Genome (Criterion D, inheritance lab): a Punnett square for two carrier parents
+     (Ff x Ff, cystic fibrosis) fills cell by cell: FF, Ff, Ff, ff; the ff cell glows (1 in 4). A DNA ladder
+     twists beside it. Then three facts pop up: 1 in 25 people carry the CF allele (CF Trust), 1 in 2,500 is
+     the chance for a baby of two random parents in this model, and the Generation Study looks for over 200
+     conditions (NHS England, 2024), against 9 for the heel prick test.
+     pack-check: "1 in 25" "1 in 2,500" "200" "1 in 4" "nine" */ -}}
+<style>
+.pk--sci-d-genome{--pk-c:#7B3FBF;--pk-c2:#0F9D8A;--pk-w:#EFE5FB}
+html.dark .pk--sci-d-genome{--pk-c:#B98CF0;--pk-c2:#63D2C2;--pk-w:rgba(185,140,240,.14)}
+.pv-gen .gn-cell{stroke:var(--pv-ink);stroke-width:2}
+.pv-gen .gn-hd{font:700 17px 'Fraunces','Fraunces Fallback',serif;fill:var(--pv-ink)}
+.pv-gen .gn-g{font:700 18px 'Fraunces','Fraunces Fallback',serif;fill:#fff}
+.pv-gen .gn-rung{stroke-width:4;stroke-linecap:round}
+.pv-gen .gn-strand{fill:none;stroke:var(--pv-ink);stroke-width:2.2}
+.pv-gen .gn-f{font:700 17px 'Fraunces','Fraunces Fallback',serif}
+.pv-gen .gn-fl{font-size:11.5px;fill:var(--pv-muted)}
+.pv.is-armed .gn-ff .gn-cell{animation:gnGlow 1.2s ease-in-out 2.4s 2 alternate both}
+@keyframes gnGlow{from{filter:none}to{filter:drop-shadow(0 0 8px #F783AC)}}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-gen" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-gen-t pv-gen-d">
+    <title id="pv-gen-t">Two carriers, a 1 in 4 chance</title>
+    <desc id="pv-gen-d">A Punnett square for two parents who each carry one cystic fibrosis allele (Ff): the children can be FF, Ff, Ff or ff, so each child has a 1 in 4 chance of having cystic fibrosis (ff). Beside it a twisting DNA ladder. About 1 in 25 people carry the allele, so in this model the chance for a baby of two random parents is 1 in 2,500. The Generation Study reads newborns' genomes for over 200 conditions; the heel prick test looks for nine.</desc>
+    <text class="gn-hd" x="86" y="34" text-anchor="middle">F</text><text class="gn-hd" x="146" y="34" text-anchor="middle">f</text>
+    <text class="gn-hd" x="38" y="78" text-anchor="middle">F</text><text class="gn-hd" x="38" y="138" text-anchor="middle">f</text>
+    <text class="pv-small pv-muted" x="116" y="16" text-anchor="middle">carrier parent (Ff)</text>
+    {{- $cells := slice (slice 56 46 "FF" "#2E9E5B") (slice 116 46 "Ff" "#1F6FB2") (slice 56 106 "Ff" "#1F6FB2") (slice 116 106 "ff" "#C0186A") -}}
+    {{- range $i, $c := $cells }}
+    <g class="pv-a pv-pop{{ if eq $i 3 }} gn-ff{{ end }}" style="--d:{{ add 0.4 (mul $i 0.4) }}s">
+      <rect class="gn-cell" x="{{ index $c 0 }}" y="{{ index $c 1 }}" width="60" height="60" rx="8" style="fill:{{ index $c 3 }}"/>
+      <text class="gn-g" x="{{ add (index $c 0) 30 }}" y="{{ add (index $c 1) 37 }}" text-anchor="middle">{{ index $c 2 }}</text>
+    </g>
+    {{- end }}
+    <text class="pv-small pv-strong pv-a" style="--d:2.2s;fill:#C0186A" x="116" y="190" text-anchor="middle">ff: cystic fibrosis, 1 in 4</text>
+    {{- $cols := slice "#E8590C" "#2E9E5B" "#1F6FB2" "#C0186A" -}}
+    {{- $l := "" }}{{ $r := "" }}
+    {{- range $k := seq 0 40 }}{{ $y := add 24 (mul $k 4) }}{{ $s := math.Sin (mul (float $k) 0.31) }}
+      {{- $l = printf "%s%s%.1f %d" $l (cond (eq $k 0) "M" "L") (add 300.0 (mul $s 26.0)) $y -}}
+      {{- $r = printf "%s%s%.1f %d" $r (cond (eq $k 0) "M" "L") (sub 300.0 (mul $s 26.0)) $y -}}
+    {{- end }}
+    {{- range $k := seq 1 13 }}{{ $kk := mul $k 3 }}{{ $y := add 24 (mul $kk 4) }}{{ $s := math.Sin (mul (float $kk) 0.31) }}
+    <line class="gn-rung pv-a" style="--d:{{ printf "%.2f" (mul (float $k) 0.12) }}s;stroke:{{ index $cols (mod $k 4) }}" x1="{{ printf "%.1f" (add 300.0 (mul $s 26.0)) }}" y1="{{ $y }}" x2="{{ printf "%.1f" (sub 300.0 (mul $s 26.0)) }}" y2="{{ $y }}"/>
+    {{- end }}
+    <path class="gn-strand" d="{{ $l }}"/><path class="gn-strand" d="{{ $r }}"/>
+    {{- $facts := slice (slice 16 "1 in 25" "people carry it" "#1F6FB2") (slice 142 "1 in 2,500" "chance per baby" "#C0186A") (slice 268 "200+" "conditions, not nine" "#7B3FBF") -}}
+    {{- range $i, $f := $facts }}{{ $x := index $f 0 }}
+    <g class="pv-a pv-pop" style="--d:{{ add 3.2 (mul $i 0.45) }}s">
+      <rect x="{{ $x }}" y="222" width="116" height="66" rx="14" style="fill:color-mix(in srgb,{{ index $f 3 }} 14%,var(--pv-paper));stroke:{{ index $f 3 }}"/>
+      <text class="gn-f" x="{{ add $x 58 }}" y="250" text-anchor="middle" style="fill:{{ index $f 3 }}">{{ index $f 1 }}</text>
+      <text class="gn-fl" x="{{ add $x 58 }}" y="272" text-anchor="middle">{{ index $f 2 }}</text>
+    </g>
+    {{- end }}
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the inheritance animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

@@ -1,0 +1,58 @@
+{{- /* The Sugar Detectives (Criterion D, food-tests lab): four canteen drinks race as bars of sugar per
+     bottle (Source C of the page): cola 35.0 g, sports drink 30.0 g, flavoured milk 24.0 g, water 0 g. Sugar
+     cubes (one per 4 g teaspoon, rounded) drop into each bar, then the WHO line at 25 g a day appears and a
+     Benedict's tube turns from blue to brick red. The link opens the page's lab (front matter `lab`).
+     pack-check: "35.0 g" "30.0 g" "24.0 g" "25 g" "brick red" "| Fizzy cola | 330 |" */ -}}
+{{- $rows := slice (slice "Fizzy cola" 35.0 "#C0186A" 9) (slice "Sports drink" 30.0 "#E8590C" 8) (slice "Flavoured milk" 24.0 "#7B3FBF" 6) (slice "Water" 0.0 "#1F6FB2" 0) -}}
+{{- $x0 := 120.0 -}}{{- $sc := 5.6 -}}
+<style>
+.pk--sci-d-sugar{--pk-c:#C0186A;--pk-c2:#E8590C;--pk-w:#FCE4F0}
+html.dark .pk--sci-d-sugar{--pk-c:#F39AC4;--pk-c2:#F3A35A;--pk-w:rgba(243,154,196,.14)}
+.pv-sug .sg-lab{font-size:13.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-sug .sg-val{font-size:13px;font-weight:700;fill:var(--pv-ink)}
+.pv-sug .sg-track{fill:color-mix(in srgb,var(--pv-line) 70%,transparent)}
+.pv-sug .sg-bar{transform-box:fill-box;transform-origin:0 50%}
+.pv-sug .sg-cube{fill:#fff;stroke:rgba(0,0,0,.18);stroke-width:1}
+.pv-sug .sg-who{stroke:var(--pv-e);stroke-width:2.5;stroke-dasharray:6 5}
+.pv-sug .sg-whot{font-size:12.5px;font-weight:700;fill:var(--pv-e)}
+.pv-sug .sg-tube{fill:none;stroke:var(--pv-ink);stroke-width:2}
+.pv-sug .sg-liq{fill:#3d7fd6}
+.pv.is-armed .sg-bar{animation:sgGrow 1s cubic-bezier(.3,.9,.3,1) var(--d) both}
+.pv.is-armed .sg-liq{animation:sgBen 3s ease-in-out 3.4s both}
+@keyframes sgGrow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes sgBen{0%{fill:#3d7fd6}35%{fill:#5aa05a}65%{fill:#e0a52a}100%{fill:#b5401c}}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-sug" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-sug-t pv-sug-d">
+    <title id="pv-sug-t">How much sugar is in each canteen drink?</title>
+    <desc id="pv-sug-d">Sugar in one bottle or can of four canteen drinks: fizzy cola 35.0 g (about 9 teaspoons), sports drink 30.0 g, flavoured milk 24.0 g and water 0 g. A dashed line marks 25 g, the WHO's extra-benefit limit for a whole day. A Benedict's test tube heated with the cola turns from blue through green and orange to brick red.</desc>
+    <text class="pv-small pv-muted" x="16" y="24">Sugar in one bottle or can (g)</text>
+    {{- range $i, $r := $rows }}
+      {{- $y := add 42 (mul $i 46) -}}{{- $w := mul (index $r 1) $sc -}}{{- $d := add 0.3 (mul $i 0.35) }}
+    <text class="sg-lab pv-a" style="--d:{{ $d }}s" x="16" y="{{ add $y 21 }}">{{ index $r 0 }}</text>
+    <rect class="sg-track" x="{{ $x0 }}" y="{{ $y }}" width="{{ mul 35.0 $sc }}" height="30" rx="8"/>
+    {{- if gt $w 0.0 }}
+    <rect class="sg-bar" style="--d:{{ $d }}s;fill:{{ index $r 2 }}" x="{{ $x0 }}" y="{{ $y }}" width="{{ $w }}" height="30" rx="8"/>
+    {{- range $k := seq 1 (index $r 3) }}
+    <rect class="sg-cube pv-a pv-pop" style="--d:{{ printf "%.2f" (add $d 0.6 (mul (float $k) 0.12)) }}s" x="{{ add $x0 (mul (sub $k 1) 20.5) 5 }}" y="{{ add $y 8 }}" width="14" height="14" rx="3"/>
+    {{- end }}
+    {{- end }}
+    <text class="sg-val pv-a" style="--d:{{ add $d 1.4 }}s" x="{{ add $x0 $w 8 }}" y="{{ add $y 21 }}">{{ printf "%.1f" (index $r 1) }} g</text>
+    {{- end }}
+    {{- $wx := add $x0 (mul 25.0 $sc) }}
+    <g class="pv-a" style="--d:2.8s">
+      <line class="sg-who" x1="{{ $wx }}" y1="36" x2="{{ $wx }}" y2="222"/>
+      <text class="sg-whot" x="{{ sub $wx 4 }}" y="240" text-anchor="middle">WHO: below 25 g a day</text>
+      <text class="pv-small pv-muted" x="{{ sub $wx 4 }}" y="256" text-anchor="middle">gives extra health benefits</text>
+    </g>
+    <g class="pv-a" style="--d:3.2s">
+      <path class="sg-liq" d="M352 238h20v26a10 10 0 0 1-20 0z"/>
+      <path class="sg-tube" d="M350 206v58a12 12 0 0 0 24 0v-58"/>
+      <text class="pv-small pv-strong" x="362" y="292" text-anchor="middle">Benedict's</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the sugar animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

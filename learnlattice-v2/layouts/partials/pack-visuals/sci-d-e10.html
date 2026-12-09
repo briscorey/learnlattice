@@ -1,0 +1,43 @@
+{{- /* Is E10 Petrol Greener? (Criterion D, fuels lab): energy per gram as flames growing out of five burners:
+     octane (a main part of petrol) 47.9 kJ/g, butan-1-ol 36.1, propan-1-ol 33.6, ethanol 29.7, methanol 22.7
+     (data-book values; the alcohols are the lab's four fuels, static/js/labs/fuels.js). Then a fuel pump pill:
+     E10 is up to 10% ethanol and could cut CO2 by 750,000 tonnes a year (GOV.UK, 2021).
+     pack-check: "47.9 kJ/g" "36.1" "33.6" "29.7 kJ/g" "22.7" "750,000 tonnes" "up to 10%" */ -}}
+{{- $fuels := slice (slice "Octane" 47.9 "#E8590C" "petrol") (slice "Butan-1-ol" 36.1 "#7B3FBF" "C₄") (slice "Propan-1-ol" 33.6 "#1F6FB2" "C₃") (slice "Ethanol" 29.7 "#2E9E5B" "C₂") (slice "Methanol" 22.7 "#0F9D8A" "C₁") -}}
+<style>
+.pk--sci-d-e10{--pk-c:#E8590C;--pk-c2:#2E7A4C;--pk-w:#FFE8D9}
+html.dark .pk--sci-d-e10{--pk-c:#FFA94D;--pk-c2:#8FD1A8;--pk-w:rgba(255,169,77,.14)}
+.pv-e10 .e1-bar{transform-box:fill-box;transform-origin:50% 100%}
+.pv-e10 .e1-fl{fill:#FFD43B;transform-box:fill-box;transform-origin:50% 100%}
+.pv-e10 .e1-burner{fill:#868E96;stroke:var(--pv-ink);stroke-width:1.5}
+.pv-e10 .e1-v{font:700 14px 'Fraunces','Fraunces Fallback',serif;fill:var(--pv-ink)}
+.pv-e10 .e1-n{font-size:11.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-e10 .e1-c{font-size:11px;fill:var(--pv-muted)}
+.pv.is-armed .e1-bar{animation:e1Grow 1.1s cubic-bezier(.3,.9,.3,1) var(--d) both}
+.pv.is-armed .e1-fl{animation:e1Flick .5s ease-in-out 8 alternate}
+@keyframes e1Grow{from{transform:scaleY(0)}to{transform:none}}
+@keyframes e1Flick{from{transform:scaleY(.85)}to{transform:scaleY(1.1)}}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-e10" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-e10-t pv-e10-d">
+    <title id="pv-e10-t">Energy per gram: petrol against the alcohols</title>
+    <desc id="pv-e10-d">Bars of energy released per gram when each fuel burns completely (data-book values): octane, a main part of petrol, 47.9 kJ/g; butan-1-ol 36.1 kJ/g; propan-1-ol 33.6 kJ/g; ethanol 29.7 kJ/g; methanol 22.7 kJ/g. Ethanol releases about 62% as much energy per gram as octane. E10 petrol is up to 10% renewable ethanol, and the UK government said it could cut transport carbon dioxide by 750,000 tonnes a year.</desc>
+    <text class="pv-small pv-muted" x="16" y="20">Energy released per gram (kJ/g)</text>
+    {{- range $i, $f := $fuels }}{{ $x := add 48 (mul $i 66) }}{{ $h := mul 3.4 (index $f 1) }}{{ $d := add 0.3 (mul $i 0.25) }}
+    <rect class="e1-bar" style="--d:{{ $d }}s;fill:{{ index $f 2 }}" x="{{ sub $x 20 }}" y="{{ sub 208 $h }}" width="40" height="{{ $h }}" rx="8"/>
+    <text class="e1-v pv-a" style="--d:{{ add $d 0.9 }}s" x="{{ $x }}" y="{{ sub 202 $h }}" text-anchor="middle">{{ index $f 1 }}</text>
+    <rect class="e1-burner" x="{{ sub $x 12 }}" y="212" width="24" height="12" rx="3"/>
+    <path class="e1-fl" d="M{{ $x }} 214c-6 0-8-6-4-12c2 4 3 4 4 0c3 4 6 8 0 12z" style="animation-delay:{{ mul $i 0.13 }}s"/>
+    <text class="e1-n" x="{{ $x }}" y="240" text-anchor="middle">{{ index $f 0 }}</text>
+    <text class="e1-c" x="{{ $x }}" y="254" text-anchor="middle">{{ index $f 3 }}</text>
+    {{- end }}
+    <g class="pv-a pv-pop" style="--d:2.6s">
+      <rect x="40" y="262" width="320" height="34" rx="17" style="fill:var(--pv-e)"/>
+      <text x="200" y="284" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#fff">E10: up to 10% ethanol · 750,000 t CO₂ a year</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the fuels animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>
