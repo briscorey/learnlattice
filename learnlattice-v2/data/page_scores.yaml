@@ -254,8 +254,8 @@ pages:
 - {page: "resources/catalase-and-temperature-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/cell-explorer-game", type: game, score: 77, missing: [next, covers, kitlite]}
 - {page: "resources/cell-systems-and-microscopy-inquiry", type: task, score: 24, missing: [pack, rubric, samples, sheet, summary]}
-- {page: "resources/change-classifier-game", type: game, score: 29, missing: [lesson, how, next, covers, myths]}
-- {page: "resources/circuit-challenge-game", type: game, score: 31, missing: [lesson, how, next, words, covers]}
+- {page: "resources/change-classifier-game", type: game, score: 100, missing: []}
+- {page: "resources/circuit-challenge-game", type: game, score: 100, missing: []}
 - {page: "resources/clean-water-for-riverside-criterion-d", type: task, score: 100, missing: []}
 - {page: "resources/copper-plating-electrolysis-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/criterion-a-exemplar-biology-systems", type: exemplar, score: 62, missing: [criteria, visual, pack, summary, kit]}
@@ -277,12 +277,12 @@ pages:
 - {page: "resources/currency-exchange-for-a-trip", type: task, score: 100, missing: []}
 - {page: "resources/dead-or-alive-biology-investigation", type: task, score: 98, missing: [seo]}
 - {page: "resources/density-and-floating-investigation", type: task, score: 98, missing: [seo]}
-- {page: "resources/density-dash-game", type: game, score: 32, missing: [lesson, how, next, words, covers]}
+- {page: "resources/density-dash-game", type: game, score: 100, missing: []}
 - {page: "resources/designing-a-tiny-house", type: task, score: 88, missing: [kit, hook, why]}
 - {page: "resources/dissolving-sugar-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/does-the-starting-number-matter", type: task, score: 32, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/earth-science-review-g6", type: game, score: 49, missing: [lesson, next, covers, myths, kitlite]}
-- {page: "resources/ecosystem-architect-game", type: game, score: 31, missing: [lesson, how, next, words, covers]}
+- {page: "resources/ecosystem-architect-game", type: game, score: 100, missing: []}
 - {page: "resources/ecosystem-energy-and-biodiversity-study", type: task, score: 12, missing: [kit, pack, rubric, samples, sheet]}
 - {page: "resources/electricity-and-circuits-investigation", type: task, score: 43, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/energy-transfer-investigation", type: task, score: 40, missing: [pack, rubric, samples, summary, visual]}
@@ -293,7 +293,7 @@ pages:
 - {page: "resources/food-web-disruption-simulation", type: task, score: 14, missing: [kit, pack, rubric, samples, sheet]}
 - {page: "resources/forces-and-falling-investigation", type: task, score: 98, missing: [seo]}
 - {page: "resources/forces-motion-review-g7", type: game, score: 54, missing: [lesson, next, covers, myths, kitlite]}
-- {page: "resources/fraction-fighter-game", type: game, score: 31, missing: [lesson, how, next, words, covers]}
+- {page: "resources/fraction-fighter-game", type: game, score: 100, missing: []}
 - {page: "resources/grade-6-body-systems-inquiry-companion-investigation-pack", type: task, score: 20, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/grade-6-force-and-motion-companion-lab", type: task, score: 20, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/grade-6-habitats-investigation", type: task, score: 33, missing: [pack, rubric, samples, summary, visual]}
