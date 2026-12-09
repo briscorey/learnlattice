@@ -1,0 +1,79 @@
+{{- /* The Sinking Orange: a whole orange floats; its peel falls away and the peeled orange sinks. A density bar
+     for each object from the page's answer key grows against a dashed water line at 1.00 g/cm³ (blue bars float,
+     orange bars sink). Below, five salt solutions from Table 2 (0 to 40 g of salt in 200 cm³) get bluer and the
+     grape rises in the 30 g and 40 g beakers. Bar scale: 60 px per g/cm³ from x = 230.
+     pack-check: "| Cork | 0.24 | Floats |" "| Whole orange | 0.85 | Floats |" "| Candle stub | 0.90 | Floats |" "| Peeled orange | 1.04 | Sinks |" "| Grape | 1.07 | Sinks |" "| Modelling clay ball | 1.50 | Sinks |" "| Glass marble | 2.50 | Sinks |" "0 g 1.00 g/cm³; 10 g 1.03 g/cm³; 20 g 1.06 g/cm³; 30 g 1.09 g/cm³; 40 g 1.12 g/cm³" "| 20 | 53.1 | Sinks |" "| 30 | 54.6 | Floats |" */ -}}
+{{- $names := slice "Cork" "Whole orange" "Candle" "Peeled orange" "Grape" "Clay" "Marble" -}}
+{{- $dens := slice 0.24 0.85 0.90 1.04 1.07 1.50 2.50 -}}
+{{- $salt := slice 0 10 20 30 40 -}}
+{{- $sd := slice "1.00" "1.03" "1.06" "1.09" "1.12" -}}
+{{- $liq := slice "#BAE6FD" "#93D5F5" "#67C3EE" "#38A8E0" "#1D8BCB" -}}
+<style>
+.pk--sinking-orange{--pk-c:#EA580C;--pk-c2:#0284C7;--pk-w:#FFF1E6}
+html.dark .pk--sinking-orange{--pk-c:#FB923C;--pk-c2:#7DD3FC;--pk-w:rgba(251,146,60,.14)}
+.pv-so .so-water{fill:#7DD3FC;opacity:.55}
+.pv-so .so-glass{fill:none;stroke:var(--pv-ink);stroke-width:2;stroke-linejoin:round}
+.pv-so .so-surface{stroke:#0284C7;stroke-width:1.6}
+.pv-so .so-whole{fill:#F97316;stroke:#C2410C;stroke-width:1.6}
+.pv-so .so-dimple{fill:#FDBA74;opacity:.7}
+.pv-so .so-peeled{fill:#FED7AA;stroke:#EA580C;stroke-width:1.4}
+.pv-so .so-seg{stroke:#F59E0B;stroke-width:1;fill:none}
+.pv-so .so-peel{fill:#F97316;stroke:#C2410C;stroke-width:1}
+.pv-so .so-lab{font-size:11px;font-weight:700}
+.pv-so .so-float{fill:#0284C7}.pv-so .so-sink{fill:#EA580C}
+html.dark .pv-so .so-float{fill:#7DD3FC}html.dark .pv-so .so-sink{fill:#FB923C}
+.pv-so .so-bar{transform-box:fill-box;transform-origin:0 50%}
+.pv-so .so-wl{stroke:#0284C7;stroke-width:2;stroke-dasharray:5 4}
+.pv-so .so-grape{fill:#7C3AED;stroke:#5B21B6;stroke-width:1.2}
+.pv.is-armed .so-whole-g{animation:soGone .3s linear 1.3s both}
+@keyframes soGone{to{opacity:0}}
+.pv.is-armed .so-down{animation:soDown 1.4s cubic-bezier(.4,0,.6,1) 1.5s both}
+@keyframes soDown{from{transform:none}to{transform:translateY(60px)}}
+.pv.is-armed .so-peel-g{animation:soPeel .6s ease-out 1.3s both}
+@keyframes soPeel{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pv.is-armed .so-bob{animation:soBob 1.3s ease-in-out .1s both}
+@keyframes soBob{0%{transform:translateY(-14px)}60%{transform:translateY(3px)}100%{transform:none}}
+.pv.is-armed .so-bar{animation:soGrow .6s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes soGrow{from{transform:scaleX(0)}to{transform:none}}
+.pv.is-armed .so-rise{animation:soRise 1s cubic-bezier(.3,.9,.3,1) var(--d) both}
+@keyframes soRise{from{transform:translateY(33px)}to{transform:none}}
+</style>
+<div class="pv pv-so" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-so-t pv-so-d">
+    <title id="pv-so-t">Lighter, but it sinks</title>
+    <desc id="pv-so-d">A whole orange floats in a tank of water. Its peel comes off and floats away, and the peeled orange sinks to the bottom. A bar chart shows each object's density against a dashed line for water at 1.00 grams per cubic centimetre: cork 0.24, whole orange 0.85 and candle 0.90 float; peeled orange 1.04, grape 1.07, modelling clay 1.50 and glass marble 2.50 sink. Below, five beakers hold 0, 10, 20, 30 and 40 grams of salt in 200 cubic centimetres of water, with densities 1.00, 1.03, 1.06, 1.09 and 1.12. The grape sinks in the first three and rises to float in the 30 gram and 40 gram solutions.</desc>
+    <rect class="so-water" x="16" y="58" width="118" height="92" rx="3"/>
+    <line class="so-surface" x1="16" x2="134" y1="58" y2="58"/>
+    <path class="so-glass" d="M14 24 V150 q0 4 4 4 H132 q4 0 4 -4 V24"/>
+    <g class="so-down"><circle class="so-peeled" cx="75" cy="72" r="17"/><path class="so-seg" d="M75 55 V89 M61 63 L89 81 M61 81 L89 63"/></g>
+    <g class="so-bob"><g class="so-whole-g"><circle class="so-whole" cx="75" cy="62" r="22"/><circle class="so-dimple" cx="67" cy="55" r="2"/><circle class="so-dimple" cx="82" cy="60" r="1.6"/><circle class="so-dimple" cx="72" cy="70" r="1.8"/><circle class="so-dimple" cx="86" cy="50" r="1.5"/><path d="M75 40 q3 -6 9 -6" fill="none" stroke="#15803D" stroke-width="2.4" stroke-linecap="round"/></g></g>
+    <g class="so-peel-g"><path class="so-peel" d="M24 56 q10 -8 20 0 q-10 4 -20 0z"/><path class="so-peel" d="M106 56 q10 -8 22 0 q-11 4 -22 0z"/></g>
+    <text class="so-lab so-float" x="75" y="168" text-anchor="middle">whole 0.85 g/cm³: floats</text>
+    <text class="so-lab so-sink pv-a" style="--d:2.6s" x="75" y="182" text-anchor="middle">peeled 1.04 g/cm³: sinks</text>
+
+    <text class="pv-small pv-strong" x="300" y="16" text-anchor="middle" style="font-size:12px">Density (g/cm³)</text>
+    {{- range $i, $n := $names }}
+      {{- $d := index $dens $i -}}{{- $y := add 26 (mul $i 19) -}}{{- $w := mul 60.0 $d -}}{{- $fl := lt $d 1.0 }}
+    <text class="pv-small" x="226" y="{{ add $y 10 }}" text-anchor="end" style="font-size:11px">{{ $n }}</text>
+    <rect class="so-bar" style="--d:{{ printf "%.2f" (add 0.4 (mul 0.18 (float $i))) }}s;fill:{{ if $fl }}#38BDF8{{ else }}#FB923C{{ end }}" x="230" y="{{ $y }}" width="{{ printf "%.1f" $w }}" height="13" rx="4"/>
+    {{- if gt $w 100.0 }}
+    <text class="pv-small pv-strong pv-a" style="--d:{{ printf "%.2f" (add 0.8 (mul 0.18 (float $i))) }}s;font-size:10.5px;fill:#fff" x="{{ printf "%.1f" (add 226.0 $w) }}" y="{{ add $y 10 }}" text-anchor="end">{{ printf "%.2f" $d }}</text>
+    {{- else }}
+    <text class="pv-small pv-strong pv-a" style="--d:{{ printf "%.2f" (add 0.8 (mul 0.18 (float $i))) }}s;font-size:10.5px;paint-order:stroke;stroke:var(--pv-paper);stroke-width:3px" x="{{ printf "%.1f" (add 234.0 $w) }}" y="{{ add $y 10 }}">{{ printf "%.2f" $d }}</text>
+    {{- end }}
+    {{- end }}
+    <line class="so-wl" x1="290" x2="290" y1="22" y2="162"/>
+    <text class="pv-small pv-strong" x="290" y="174" text-anchor="middle" style="font-size:10.5px;fill:#0284C7">water 1.00</text>
+
+    <text class="pv-small pv-strong" x="200" y="200" text-anchor="middle" style="font-size:12px">Salt in 200 cm³ of water: the grape rises</text>
+    {{- range $i, $s := $salt }}
+      {{- $cx := add 50 (mul $i 75) -}}{{- $up := ge $s 30 }}
+    <path class="so-glass" d="M{{ sub $cx 22 }} 210 V262 q0 6 6 6 H{{ add $cx 16 }} q6 0 6 -6 V210"/>
+    <rect x="{{ sub $cx 21 }}" y="222" width="42" height="45" rx="4" style="fill:{{ index $liq $i }};opacity:.75"/>
+    <circle class="so-grape{{ if $up }} so-rise{{ end }}" style="--d:{{ printf "%.2f" (add 3.0 (mul 0.3 (float (sub $i 3)))) }}s" cx="{{ $cx }}" cy="{{ if $up }}229{{ else }}261{{ end }}" r="7"/>
+    <text class="pv-small pv-strong" x="{{ $cx }}" y="283" text-anchor="middle" style="font-size:11px">{{ $s }} g</text>
+    <text class="pv-small pv-muted" x="{{ $cx }}" y="296" text-anchor="middle" style="font-size:10.5px">{{ index $sd $i }}</text>
+    {{- end }}
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the sinking orange animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
