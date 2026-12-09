@@ -71,3 +71,60 @@ electromagnet:
     - name: "Paperclips lifted"
       detail: "a whole number; each test varies by about one clip"
   note: "Switch off between tests in a real lab: the coil gets warm."
+crystals:
+  title: "Cooling Rate and Crystal Size"
+  url: "/labs/crystals/"
+  controls:
+    - name: "Microscope slide"
+      values: ["Ice-cold (0 °C)", "Room temperature (20 °C)", "Warm (38 °C)"]
+  measures:
+    - name: "Crystallised"
+      detail: "percentage of the melt that is solid, as time passes"
+    - name: "Number of crystals"
+      detail: "counted in a 10 mm × 6 mm field of view"
+    - name: "Mean crystal length"
+      detail: "eyepiece scale, to 0.1 mm"
+  note: "The same few drops of melted salol go on each slide; each reading of the scale can be 0.1 mm out."
+exo-endo:
+  title: "Exothermic and Endothermic Reactions"
+  url: "/labs/exo-endo/"
+  controls:
+    - name: "Reaction"
+      values: ["HCl + NaOH", "Mg + HCl", "Zn + CuSO₄", "Citric acid + NaHCO₃", "NH₄Cl dissolving", "NH₄NO₃ dissolving"]
+    - name: "Amount of solid"
+      values: ["One spatula", "Two spatulas"]
+    - name: "Container"
+      values: ["Polystyrene cup with lid", "Glass beaker"]
+  measures:
+    - name: "Temperature"
+      detail: "for 2 minutes, to 0.5 °C, from 20 °C"
+    - name: "Biggest change"
+      detail: "highest rise or lowest fall (°C)"
+  note: "Every run uses 25 cm³ of liquid at 20 °C."
+flame-tests:
+  title: "Flame Tests for Metal Ions"
+  url: "/labs/flame-tests/"
+  controls:
+    - name: "Sample"
+      values: ["Lithium chloride", "Sodium chloride", "Potassium chloride", "Calcium chloride", "Copper(II) chloride", "Strontium chloride", "Unknown X", "Unknown Y"]
+    - name: "Wire loop"
+      values: ["Cleaned in acid", "Not cleaned (used before)"]
+  measures:
+    - name: "Flame colour"
+      detail: "as seen in a blue Bunsen flame"
+    - name: "Main wavelength"
+      detail: "of the light given out (nm)"
+  note: "A loop that has not been cleaned carries sodium, whose bright yellow hides weaker colours."
+food-tests:
+  title: "Food Tests"
+  url: "/labs/food-tests/"
+  controls:
+    - name: "Food"
+      values: ["Bread", "Apple", "Egg white", "Milk", "Cooking oil", "Glucose drink", "Potato"]
+    - name: "Test"
+      values: ["Iodine (starch)", "Benedict's, heated (sugar)", "Biuret (protein)", "Ethanol emulsion (fat)"]
+  measures:
+    - name: "Colour seen"
+      detail: "for example blue-black, brick red, purple, milky white"
+    - name: "Strength of result"
+      detail: "0 (none) to 3 (strong), for the bar chart"
