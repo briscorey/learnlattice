@@ -3,8 +3,8 @@
   what: Million Dollar handout is linked from the page
   contains: ['handout_url: "/handouts/million-dollar.html"']
 - page: resources/the-million-dollar-question-number-sense
-  what: Title names the criteria in the assessment-alignment table (A, B, D), not the old "Criterion B" SEO title
-  contains: ["MYP Criteria A, B and D (Grades 6–7)"]
+  what: Title names the criterion the task sheet is marked on (D, rebuilt as a Criterion D task by W1D), not the old "Criterion B" SEO title
+  contains: ["MYP Criterion D (Grades 6–7)"]
   forbid: ["MYP Criterion B Maths"]
 - page: resources/speed-distance-time-investigation
   what: Maths page no longer advertised as a physics criterion task in its SEO title

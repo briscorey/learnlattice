@@ -1,0 +1,269 @@
+# Agent W1D (batch 5, December 2026): five high-impression pages rebuilt to flagship level:
+# the-million-dollar-question-number-sense, zero-point-nine-repeating-decimals-investigation,
+# nutrition-labels-do-the-numbers-add-up, the-pizza-problem, the-weighing-puzzle.
+# Every number in the task data, mark scheme, samples and extensions is computed here from the page's own data.
+# The pack-visuals partials list the values they draw in a `pack-check:` comment (content_lint summary-card).
+
+# ---------------- The Million Dollar Question ----------------
+- page: resources/the-million-dollar-question-number-sense
+  what: "Seconds in a day and a million seconds in days (Q3)"
+  compute: "1e6 / (60 * 60 * 24)"
+  fmt: ".1f"
+  expect: "11.6"
+  contains: ["60 × 60 × 24 = 86,400 seconds", "about **11.6 days**", "about 11.6 days"]
+- page: resources/the-million-dollar-question-number-sense
+  what: "Q3: a million seconds is 11 days 13 hours 46 minutes 40 seconds"
+  compute: "(divmod(10**6, 86400)[0], divmod(10**6 % 86400, 3600)[0], divmod(10**6 % 3600, 60)[0], 10**6 % 60)"
+  fmt: "{0[0]} days {0[1]} hours {0[2]} minutes {0[3]} seconds"
+  expect: "11 days 13 hours 46 minutes 40 seconds"
+  contains: ["1,000,000 − 950,400 = 49,600 seconds", "13 hours (46,800 s), 46 minutes (2,760 s)"]
+- page: resources/the-million-dollar-question-number-sense
+  what: "Q4: a billion seconds in days and years (365.25-day years); exactly 1,000 times as long"
+  compute: "(1e9 / 86400, 1e9 / 86400 / 365.25)"
+  fmt: "{0[0]:,.0f} days, and {0[0]:,.0f} ÷ 365.25 ≈ **{0[1]:.1f} years**"
+  expect: "11,574 days, and 11,574 ÷ 365.25 ≈ **31.7 years**"
+  contains: ["about 31.7 years"]
+- page: resources/the-million-dollar-question-number-sense
+  what: "Core table: a thousand seconds is about 17 minutes; a trillion seconds about 31,700 years"
+  compute: "(round(1000 / 60), round(1e12 / (86400 * 365.25), -2))"
+  fmt: "about {0[0]} minutes"
+  expect: "about 17 minutes"
+  contains: ["about 31,700 years"]
+- page: resources/the-million-dollar-question-number-sense
+  what: "Q6: doubling cent, payment on day 10 and total after 10 days"
+  compute: "(2**9, 2**10 - 1, (2**10 - 1) / 100)"
+  fmt: "{0[0]} cents. Totals: 1, 3, 7, 15, 31, 63, 127, 255, 511, {0[1]:,} cents. After 10 days the total is only \\${0[2]:.2f}"
+  expect: "512 cents. Totals: 1, 3, 7, 15, 31, 63, 127, 255, 511, 1,023 cents. After 10 days the total is only \\$10.23"
+  contains: ["Payments: 1, 2, 4, 8, 16, 32, 64, 128, 256, 512 cents"]
+- page: resources/the-million-dollar-question-number-sense
+  what: "Q8: day 30 payment 2^29 cents and 30-day total 2^30 - 1 cents"
+  compute: "(2**29, 2**29 / 100, 2**30 - 1, (2**30 - 1) / 100)"
+  fmt: "{0[0]:,} cents = **\\${0[1]:,.2f}**. The total after 30 days is \\\\(2^{{30}} - 1\\\\) = {0[2]:,} cents = **\\${0[3]:,.2f}**"
+  expect: "536,870,912 cents = **\\$5,368,709.12**. The total after 30 days is \\\\(2^{30} - 1\\\\) = 1,073,741,823 cents = **\\$10,737,418.23**"
+- page: resources/the-million-dollar-question-number-sense
+  what: "Q9: total after 26 days is under a million; after 27 days it first passes $1,000,000"
+  compute: "min(n for n in range(1, 31) if 2**n - 1 >= 10**8)"
+  fmt: "d"
+  expect: "27"
+  contains: ["67,108,863 cents = \\$671,088.63", "134,217,727 cents = **\\$1,342,177.27**", "on **day 27**"]
+- page: resources/the-million-dollar-question-number-sense
+  what: "Q11: scientific notation of the 30-day total"
+  compute: "((2**30 - 1) / 1e9, (2**30 - 1) / 100 / 1e7)"
+  fmt: "{0[0]:.2f} \\times 10^9"
+  expect: "1.07 \\times 10^9"
+  contains: ["\\\\(1.07 \\times 10^7\\\\) dollars", "about 10.7 times Offer A"]
+- page: resources/the-million-dollar-question-number-sense
+  what: "Q12/Q13: total after 20 days, and 28- and 31-day months"
+  compute: "((2**20 - 1) / 100, (2**28 - 1) / 100, (2**31 - 1) / 100)"
+  fmt: "${0[0]:,.2f} after 20 days"
+  expect: "$10,485.75 after 20 days"
+  contains: ["**\\$2,684,354.55**", "\\$21,474,836.47"]
+- page: resources/the-million-dollar-question-number-sense
+  what: "Q16: a million $1 coins at about 8 g is 8 tonnes"
+  compute: "1e6 * 8 / 1e6"
+  fmt: ".0f"
+  expect: "8"
+  contains: ["1,000,000 × 8 g = 8,000,000 g = 8,000 kg = **8 tonnes**"]
+
+# ---------------- Does 0.999... Equal 1? ----------------
+- page: resources/zero-point-nine-repeating-decimals-investigation
+  what: "Partial sums and gaps: n nines leave a gap of 1/10^n (table rows 1, 2, 3 and 6)"
+  compute: "float(1 - Fraction(10**6 - 1, 10**6)) if all(1 - Fraction(10**n - 1, 10**n) == Fraction(1, 10**n) for n in range(1, 7)) else None"
+  fmt: ".6f"
+  expect: "0.000001"
+  contains: ["| 1 | 0.9 | 0.1 |", "| 2 | 0.99 | 0.01 |", "| 3 | 0.999 | 0.001 |", "| 6 | 0.999999 | 0.000001 |"]
+- page: resources/zero-point-nine-repeating-decimals-investigation
+  what: "Gap argument example: a gap of 0.00003 is beaten by 1/10^5 = 0.00001 (smallest n)"
+  compute: "min(n for n in range(1, 20) if Fraction(1, 10**n) < Fraction(3, 100000))"
+  fmt: "d"
+  expect: "5"
+  contains: ["if g = 0.00003, then \\\\(\\frac{1}{10^5}\\\\) = 0.00001 is smaller", "(c) n = 5:"]
+- page: resources/zero-point-nine-repeating-decimals-investigation
+  what: "Part B (a), (b): 0.444... = 4/9 and 0.181818... = 18/99 = 2/11"
+  compute: "(Fraction(4, 9), Fraction(18, 99))"
+  fmt: "{0[0]}. (b) 100x − x = 18, so x = 18/99 = {0[1]}"
+  expect: "4/9. (b) 100x − x = 18, so x = 18/99 = 2/11"
+- page: resources/zero-point-nine-repeating-decimals-investigation
+  what: "Part B (c), (d): 0.272727... = 3/11 and 0.58333... = 52.5/90 = 7/12"
+  compute: "(Fraction(27, 99), Fraction(525, 900))"
+  fmt: "x = 27/99 = {0[0]}"
+  expect: "x = 27/99 = 3/11"
+  contains: ["so 90x = 52.5 and x = \\\\(\\frac{52.5}{90}\\\\) = 7/12"]
+- page: resources/zero-point-nine-repeating-decimals-investigation
+  what: "Quick check: 0.777... = 7/9 and 0.4545... = 45/99 = 5/11"
+  compute: "(Fraction(7, 9), Fraction(45, 99))"
+  fmt: "45/99 = {0[1]}"
+  expect: "45/99 = 5/11"
+- page: resources/zero-point-nine-repeating-decimals-investigation
+  what: "Part F: 0.4999... = 0.4 + 0.1 x 0.999... = 0.5 and 9x = 4.5"
+  compute: "float(Fraction(45, 10) / 9) if Fraction(4, 10) + Fraction(1, 10) * 1 == Fraction(45, 10) / 9 else None"
+  fmt: ".1f"
+  expect: "0.5"
+  contains: ["0.4 + 0.1 × 0.999... = 0.4 + 0.1 = 0.5", "9x = 4.5, so x = 0.5"]
+  forbid: ["There is no such number. You cannot write one down, even in principle."]
+
+# ---------------- Nutrition Label Maths ----------------
+- page: resources/nutrition-labels-do-the-numbers-add-up
+  what: "Q4: Label 1 energy per 100 g with fibre, 9F + 4C + 4P + 2B"
+  compute: "9 * 18 + 4 * 60 + 4 * 8 + 2 * 6"
+  fmt: "d"
+  expect: "446"
+  contains: ["9 × 18 + 4 × 60 + 4 × 8 + 2 × 6 = 162 + 240 + 32 + 12 = **446 kcal**", "| Energy | 1,870 kJ / 446 kcal | 748 kJ / 178 kcal |"]
+- page: resources/nutrition-labels-do-the-numbers-add-up
+  what: "Q5: Label 1 energy in kJ with 37/17/17/8"
+  compute: "37 * 18 + 17 * 60 + 17 * 8 + 8 * 6"
+  fmt: ",d"
+  expect: "1,870"
+  contains: ["666 + 1,020 + 136 + 48 = **1,870 kJ**"]
+- page: resources/nutrition-labels-do-the-numbers-add-up
+  what: "Q6: Sam leaves out fibre (434); Lee counts sugars again (446 + 112 = 558)"
+  compute: "(9 * 18 + 4 * 60 + 4 * 8, 446 + 4 * 28)"
+  fmt: "{0[0]} kcal, 12 kcal short"
+  expect: "434 kcal, 12 kcal short"
+  contains: ["446 + 4 × 28 = 446 + 112 = 558 kcal"]
+- page: resources/nutrition-labels-do-the-numbers-add-up
+  what: "Q7: one 40 g bar is 0.4 of 100 g: 178.4 kcal and 748 kJ; per-bar column is 0.4 x per 100 g"
+  compute: "(446 * 0.4, 1870 * 0.4) if [round(x * 0.4, 2) for x in (18, 6.5, 60, 6, 8, 0.3)] == [7.2, 2.6, 24, 2.4, 3.2, 0.12] and round(28 * 0.4) == 11 else None"
+  fmt: "{0[0]:.1f}, about **178 kcal**, and 1,870 × 0.4 = **{0[1]:.0f} kJ**"
+  expect: "178.4, about **178 kcal**, and 1,870 × 0.4 = **748 kJ**"
+- page: resources/nutrition-labels-do-the-numbers-add-up
+  what: "Q8: naive 4/4/9 on US total carbohydrate gives 249 (would round to 250)"
+  compute: "4 * 36 + 4 * 6 + 9 * 9"
+  fmt: "d"
+  expect: "249"
+  contains: ["144 + 24 + 81 = **249 kcal**"]
+- page: resources/nutrition-labels-do-the-numbers-add-up
+  what: "Q9: US carbohydrate includes 4 g fibre at 2 kcal/g: 241, rounds to 240 (nearest 10)"
+  compute: "4 * (36 - 4) + 2 * 4 + 4 * 6 + 9 * 9 if round((4 * (36 - 4) + 2 * 4 + 4 * 6 + 9 * 9) / 10) * 10 == 240 else None"
+  fmt: "d"
+  expect: "241"
+  contains: ["128 + 8 + 24 + 81 = **241 kcal**"]
+- page: resources/nutrition-labels-do-the-numbers-add-up
+  what: "Q10: largest rounding effect of +-0.5 g on fat, carbohydrate and protein"
+  compute: "9 * 0.5 + 4 * 0.5 + 4 * 0.5"
+  fmt: ".1f"
+  expect: "8.5"
+  contains: ["up to about **8.5 kcal** out"]
+- page: resources/nutrition-labels-do-the-numbers-add-up
+  what: "Q11: 1,870 kJ / 4.184 = 446.94, about 447 kcal; 17/4 = 4.25 and 37/9 = 4.11"
+  compute: "(1870 / 4.184, 17 / 4, 37 / 9)"
+  fmt: "{0[0]:.2f}..., about {0[0]:.0f} kcal"
+  expect: "446.94..., about 447 kcal"
+  contains: ["17 ÷ 4 = 4.25 and 37 ÷ 9 = 4.11"]
+- page: resources/nutrition-labels-do-the-numbers-add-up
+  what: "Part F Q15: kJ check 1,589 and kcal 378 (1,580 / 4.184 = 377.6)"
+  compute: "(37 * 12 + 17 * 55 + 8 * 5 + 17 * 10, 1580 / 4.184, 9 * 12 + 4 * 55 + 2 * 5 + 4 * 10)"
+  fmt: "{0[0]:,} kJ"
+  expect: "1,589 kJ"
+  contains: ["1,580 ÷ 4.184 ≈ 378 kcal", "108 + 220 + 10 + 40 = 378 kcal"]
+- page: resources/nutrition-labels-do-the-numbers-add-up
+  what: "Part F Q16 and quick check: 90% fat-free yoghurt gets about 82% of its energy from fat"
+  compute: "9 * 10 / (9 * 10 + 4 * 5) * 100"
+  fmt: ".0f"
+  expect: "82"
+  contains: ["90 ÷ 110 ≈ 82%"]
+
+# ---------------- The Pizza Problem ----------------
+- page: resources/the-pizza-problem
+  what: "Q1: areas of the 8, 12 and 16-inch pizzas"
+  compute: "(math.pi * 4**2, math.pi * 6**2, math.pi * 8**2)"
+  fmt: "Small: π × 4² = {0[0]:.1f} sq in. Medium: π × 6² = {0[1]:.1f} sq in. Large: π × 8² = {0[2]:.1f} sq in"
+  expect: "Small: π × 4² = 50.3 sq in. Medium: π × 6² = 113.1 sq in. Large: π × 8² = 201.1 sq in"
+- page: resources/the-pizza-problem
+  what: "Q2: price per square inch, £6 small, £12 medium, £16 large"
+  compute: "(6 / (math.pi * 16), 6 / (math.pi * 16) * 100)"
+  fmt: "£6 ÷ 50.3 = £{0[0]:.3f} ({0[1]:.1f}p) per sq in"
+  expect: "£6 ÷ 50.3 = £0.119 (11.9p) per sq in"
+  contains: ["Medium: £12 ÷ 113.1 = £0.106 (10.6p)", "Large: £16 ÷ 201.1 = £0.080 (8.0p)"]
+- page: resources/the-pizza-problem
+  what: "Q3/Q7: area ratio 16/9 = 1.78 for a diameter ratio 4/3; two mediums 226.2 sq in"
+  compute: "(math.pi * 64) / (math.pi * 36)"
+  fmt: ".2f"
+  expect: "1.78"
+  contains: ["201.1 ÷ 113.1 ≈ 1.78", "Two medium pizzas (£24, 226.2 sq in)"]
+- page: resources/the-pizza-problem
+  what: "Q4: areas for diameters 2 to 16 in terms of π and as decimals"
+  compute: "[round(math.pi * (d / 2)**2, 1) for d in (2, 4, 6, 8, 10, 12, 16)]"
+  fmt: "{0[0]}, {0[1]}, {0[2]}, {0[3]}, {0[4]}, {0[5]} and {0[6]} sq in"
+  expect: "3.1, 12.6, 28.3, 50.3, 78.5, 113.1 and 201.1 sq in"
+  contains: ["π, 4π, 9π, 16π, 25π, 36π, 64π"]
+- page: resources/the-pizza-problem
+  what: "Q10: fair large price 12 x 16/9 = £21.33"
+  compute: "12 * 16 / 9"
+  fmt: "£{:.2f}"
+  expect: "£21.33"
+  contains: ["underpriced by about £5.33"]
+- page: resources/the-pizza-problem
+  what: "Q11/Q14: fair diameter for £16 is 12 x sqrt(4/3) = sqrt(192) = 13.9 in"
+  compute: "12 * math.sqrt(16 / 12) if abs(12 * math.sqrt(16 / 12) - math.sqrt(12 * 16)) < 1e-9 else None"
+  fmt: ".1f"
+  expect: "13.9"
+  contains: ["≈ 1.155 times as big: 12 × 1.155 ≈ 13.9 inches", "\\\\(\\sqrt{192}\\\\) ≈ 13.9"]
+- page: resources/the-pizza-problem
+  what: "Q12: crust share of 1-inch crust on 12 and 16-inch pizzas"
+  compute: "((1 - (10 / 12)**2) * 100, (1 - (14 / 16)**2) * 100)"
+  fmt: "{0[0]:.1f}% of the area"
+  expect: "30.6% of the area"
+  contains: ["≈ 23.4%"]
+- page: resources/the-pizza-problem
+  what: "Q13: square pizza is 4/pi = 1.27 times the round one"
+  compute: "144 / (math.pi * 36)"
+  fmt: ".2f"
+  expect: "1.27"
+  contains: ["144 ÷ 113.1 ≈ 1.27 times"]
+- page: resources/the-pizza-problem
+  what: "Exit ticket check: 10-inch £10 is 12.7p, 20-inch £30 is 9.5p per sq in (20-inch better)"
+  compute: "(10 / (math.pi * 25) * 100, 30 / (math.pi * 100) * 100)"
+  fmt: "{0[0]:.1f}p per sq in; 20-inch: 314.2 sq in, {0[1]:.1f}p per sq in"
+  expect: "12.7p per sq in; 20-inch: 314.2 sq in, 9.5p per sq in"
+  contains: ["10-inch: 78.5 sq in"]
+
+# ---------------- The Weighing Puzzle ----------------
+- page: resources/the-weighing-puzzle
+  what: "Puzzle 2: 2b + p = 5e with b = 2e gives p = e"
+  compute: "5 - 2 * 2"
+  fmt: "d"
+  expect: "1"
+  contains: ["4e + p = 5e, so p = e"]
+- page: resources/the-weighing-puzzle
+  what: "Puzzle 3 (the hook): 2b = 3p and b = p + e give p = 2e and b = 3e"
+  compute: "(Fraction(2, 1), Fraction(2, 1) + 1) if all(2 * (p + 1) == 3 * p for p in [Fraction(2, 1)]) else None"
+  fmt: "{0[1]}e"
+  expect: "3e"
+  contains: ["1 pencil case = 2 erasers", "b = p + e = 3e"]
+- page: resources/the-weighing-puzzle
+  what: "Puzzle 4: 3a = 2b + c and b = a + 2c with c = 10 g give a = 50 g, b = 70 g"
+  compute: "[(a, a + 20) for a in range(1, 200) if 3 * a == 2 * (a + 20) + 10][0]"
+  fmt: "a = 5c = {0[0]} g. Then b = 50 + 20 = {0[1]} g"
+  expect: "a = 5c = 50 g. Then b = 50 + 20 = 70 g"
+  contains: ["3 × 50 = 150 and 2 × 70 + 10 = 150"]
+- page: resources/the-weighing-puzzle
+  what: "Exit ticket and quick check: 2b + p = 8e with b = 3e gives p = 2e; 4 x 20 = 80 g"
+  compute: "8 - 2 * 3"
+  fmt: "d"
+  expect: "2"
+  contains: ["4 × 20 = 80 g"]
+- page: resources/the-weighing-puzzle
+  what: "Most coins with n weighings is 3^n (table 3, 9, 27, 81; 243 for 5 weighings)"
+  compute: "[3**n for n in range(1, 6)]"
+  fmt: "| Most coins | {0[0]} | {0[1]} | {0[2]} | {0[3]} |"
+  expect: "| Most coins | 3 | 9 | 27 | 81 |"
+  contains: ["\\\\(3^5 = 243\\\\) coins"]
+- page: resources/the-weighing-puzzle
+  what: "Q14: two weighings give 3 x 3 = 9 results, fewer than 10 possible fakes"
+  compute: "3 * 3"
+  fmt: "d"
+  expect: "9"
+  contains: ["only give 3 × 3 = 9 different results"]
+- page: resources/the-weighing-puzzle
+  what: "Q16: weights 1, 3, 9 (either pan) reach 13 g; 1, 3, 9, 27 reach 40 g = (3^4 - 1)/2"
+  compute: "((3**3 - 1) // 2, (3**4 - 1) // 2)"
+  fmt: "from 1 g to {0[1]} g"
+  expect: "from 1 g to 40 g"
+  contains: ["every whole mass from 1 g to 13 g", "2 = 3 − 1 and 5 = 9 − 3 − 1"]
+- page: resources/the-weighing-puzzle
+  what: "Q15: 12-coin puzzle; second weighing 1, 2, 5 against 3, 6, 9 splits the 8 suspects 3/2/3"
+  compute: "len([s for s in ['1H', '2H', '6L']]) + len(['3H', '5L']) + len(['4H', '7L', '8L'])"
+  fmt: "d"
+  expect: "8"
+  contains: ["**Weighing 2:** 1, 2, 5 against 3, 6, 9", "it is 1 or 2 heavy or 6 light", "it is 3 heavy or 5 light", "it is 4 heavy or 7 or 8 light"]
