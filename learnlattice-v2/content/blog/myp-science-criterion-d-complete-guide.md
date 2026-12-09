@@ -80,6 +80,8 @@ Criterion D tasks work best when anchored in genuine dilemmas: situations where 
 
 ## Free Criterion D Science Resources on LearnLattice
 
+Start with the [Criterion D section of the science task bank](/assessment/myp-science-assessment-tasks/#criterion-d): complete summative tasks for Grades 6 to 9, each built around a free virtual lab, with real referenced data, task-specific band descriptors, annotated samples at three levels and an editable Word pack.
+
 - [Adaptation and Natural Selection Case Study](/resources/adaptation-and-natural-selection-case-study/): Grade 9
 - [What Does Level 7 Look Like? Ecosystem Impact](/resources/criterion-d-exemplar-ecosystem-impact/): Grades 8–9
 - [What Does Level 7 Look Like? Physics in Engineering](/resources/criterion-d-exemplar-physics-application/): Grades 8–9

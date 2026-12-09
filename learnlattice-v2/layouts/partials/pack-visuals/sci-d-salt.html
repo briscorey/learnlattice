@@ -1,0 +1,72 @@
+{{- /* Salt in the Fields (Criterion D, osmosis lab): a root hair cell sits in soil. Fresh soil water: blue
+     arrows flow in. Then salt grains pile into the soil and the arrows turn round: water leaves the root by
+     osmosis and the plant wilts. Below, bars of the lab's potato cylinders after 2 hours (model values,
+     static/js/labs/osmosis.js): pure water +13.7%, 1.0 mol/dm³ sucrose −21.7%. A strip shows the FAO figure:
+     1,381 million hectares of salt-affected soil, 10.7% of the world's land.
+     pack-check: "+13.7%" "−21.7%" "1,381 million hectares" "10.7%" */ -}}
+<style>
+.pk--sci-d-salt{--pk-c:#2E7A4C;--pk-c2:#E8590C;--pk-w:#E3F4EA}
+html.dark .pk--sci-d-salt{--pk-c:#8FD1A8;--pk-c2:#F3A35A;--pk-w:rgba(143,209,168,.14)}
+.pv-salt .st-soil{fill:#C8A27A}
+html.dark .pv-salt .st-soil{fill:#5c4630}
+.pv-salt .st-root{fill:#FFF3BF;stroke:#B08900;stroke-width:2}
+html.dark .pv-salt .st-root{fill:#5c4d12}
+.pv-salt .st-stem{fill:none;stroke:#2F9E44;stroke-width:5;stroke-linecap:round}
+.pv-salt .st-leaf{fill:#40C057}
+.pv-salt .st-in{fill:none;stroke:#1C7ED6;stroke-width:3;stroke-linecap:round}
+.pv-salt .st-out{fill:none;stroke:#E03131;stroke-width:3;stroke-linecap:round;opacity:0}
+.pv-salt .st-grain{fill:#fff;stroke:#868E96;stroke-width:.8;opacity:0}
+.pv-salt .st-bar{transform-box:fill-box}
+.pv-salt .st-v{font:700 15px 'Fraunces','Fraunces Fallback',serif}
+.pv.is-armed .st-in{animation:stIn 2.6s ease-in-out .2s both}
+.pv.is-armed .st-out{animation:stOut 1.4s ease-in-out 2.6s both}
+.pv.is-armed .st-grain{animation:stGrain .4s ease-out var(--d) both}
+.pv.is-armed .st-plant{animation:stWilt 1.4s ease-in-out 3s both;transform-box:fill-box;transform-origin:50% 100%}
+.pv.is-armed .st-bar{animation:stBar 1s cubic-bezier(.3,.9,.3,1) var(--d) both}
+@keyframes stIn{0%{opacity:0}20%,70%{opacity:1}100%{opacity:0}}
+@keyframes stOut{from{opacity:0}to{opacity:1}}
+@keyframes stGrain{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes stWilt{from{transform:none}to{transform:rotate(-16deg) scaleY(.9)}}
+@keyframes stBar{from{transform:scaleX(0)}to{transform:none}}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-salt" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-salt-t pv-salt-d">
+    <title id="pv-salt-t">Salty soil pulls water out of roots</title>
+    <desc id="pv-salt-d">A young plant with a root hair cell in the soil. In fresh soil water, blue arrows show water moving into the root. Then salt builds up in the soil, the arrows reverse in red, water leaves the root by osmosis and the plant wilts. In the virtual lab, potato cylinders gain 13.7% of their mass in pure water (+13.7%) and lose 21.7% in 1.0 mol/dm³ sucrose solution (−21.7%) after 2 hours. FAO: 1,381 million hectares, 10.7% of the world's land, is salt-affected.</desc>
+    <rect class="st-soil" x="10" y="92" width="190" height="112" rx="10"/>
+    <g class="st-plant">
+      <path class="st-stem" d="M70 96V40"/>
+      <path class="st-leaf" d="M70 58c-22-4-30-18-28-26c14 0 26 10 28 26z"/>
+      <path class="st-leaf" d="M70 48c20-4 30-16 30-26c-16 0-28 10-30 26z"/>
+    </g>
+    <path class="st-root" d="M64 96h12v40c0 6 40 10 70 12c8 0 8 12 0 12c-36-2-82-6-82-22z"/>
+    {{- range $i, $p := slice (slice 110 186) (slice 150 186) (slice 186 140) }}
+    <path class="st-in" d="M{{ index $p 0 }} {{ index $p 1 }}l0 -22m-6 6l6 -6l6 6"/>
+    <path class="st-out" d="M{{ index $p 0 }} {{ sub (index $p 1) 22 }}l0 22m-6 -6l6 6l6 -6"/>
+    {{- end }}
+    {{- range $k := seq 0 13 }}
+    <rect class="st-grain" style="--d:{{ printf "%.2f" (add 2 (mul (float $k) 0.05)) }}s" x="{{ add 20 (mul $k 13) }}" y="{{ add 168 (mul (mod $k 3) 10) }}" width="6" height="6" rx="1"/>
+    {{- end }}
+    <text class="pv-small pv-strong pv-a" style="--d:.4s;fill:#1C7ED6" x="210" y="134">fresh: water in</text>
+    <text class="pv-small pv-strong pv-a" style="--d:2.8s;fill:#E03131" x="210" y="154">salty: water out</text>
+    <text class="pv-small pv-muted pv-a" style="--d:2.8s" x="210" y="172">the plant wilts</text>
+    <text class="pv-small pv-muted" x="206" y="26">Lab: potato after 2 hours</text>
+    {{- $z := 300.0 -}}
+    <rect class="st-bar" style="--d:3.6s;fill:#1C7ED6;transform-origin:0 50%" x="{{ $z }}" y="38" width="{{ mul 13.7 3.6 }}" height="22" rx="5"/>
+    <text class="st-v pv-a" style="--d:4.2s;fill:#1C7ED6" x="{{ sub $z 6 }}" y="55" text-anchor="end">+13.7%</text>
+    <text class="pv-small pv-muted" x="{{ add $z 54 }}" y="54">water</text>
+    <rect class="st-bar" style="--d:4s;fill:#E03131;transform-origin:100% 50%" x="{{ sub $z (mul 21.7 3.6) }}" y="66" width="{{ mul 21.7 3.6 }}" height="22" rx="5"/>
+    <text class="st-v pv-a" style="--d:4.6s;fill:#E03131" x="{{ add $z 6 }}" y="83">−21.7%</text>
+    <line x1="{{ $z }}" y1="32" x2="{{ $z }}" y2="94" stroke="var(--pv-ink)" stroke-width="2"/>
+    <text class="pv-small pv-muted" x="{{ sub $z 82 }}" y="104">1.0 mol/dm³ sucrose</text>
+    <g class="pv-a pv-pop" style="--d:5s">
+      <rect x="14" y="222" width="372" height="66" rx="16" style="fill:color-mix(in srgb,var(--pv-b) 16%,var(--pv-paper));stroke:var(--pv-b)"/>
+      <text x="200" y="250" text-anchor="middle" style="font:700 17px 'Fraunces','Fraunces Fallback',serif;fill:var(--pv-ink)">1,381 million hectares</text>
+      <text class="pv-small pv-muted" x="200" y="272" text-anchor="middle">of salt-affected soil: 10.7% of the world's land (FAO, 2024)</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the osmosis animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

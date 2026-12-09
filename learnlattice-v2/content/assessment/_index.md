@@ -24,7 +24,7 @@ This toolkit includes rubric reference cards for all four MYP criteria ([A](/ass
 | **C** | [Communicating](/blog/myp-math-criterion-c-complete-guide/) | [Processing and evaluating](/blog/myp-science-criterion-c-complete-guide/) |
 | **D** | [Applying mathematics in real-life contexts](/blog/myp-math-criterion-d-complete-guide/) | [Reflecting on the impacts of science](/blog/myp-science-criterion-d-complete-guide/) |
 
-Each criterion is marked from 0 to 8. Each link opens a full teacher's guide with the strands, what each level looks like and example tasks. For complete science summatives, see the [MYP science assessment task bank](/assessment/myp-science-assessment-tasks/): Criterion B and C tasks built around the virtual labs.
+Each criterion is marked from 0 to 8. Each link opens a full teacher's guide with the strands, what each level looks like and example tasks. For complete science summatives, see the [MYP science assessment task bank](/assessment/myp-science-assessment-tasks/): Criterion B, C and D tasks built around the virtual labs.
 
 ### Why This Matters
 

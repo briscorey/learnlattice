@@ -1,0 +1,74 @@
+{{- /* Superbugs (Criterion D, natural-selection lab): left, a Petri dish of bacteria, mostly blue (killed by
+     the antibiotic) with a few red resistant cells. The antibiotic washes in, the blue cells fade and the red
+     ones multiply. Right, the lab's moth curve on sooty bark from 5% dark moths: 46.3% after 5 generations and
+     93.4% after 10 (expected values of the model, static/js/labs/natural-selection.js). The same pattern,
+     different selection pressure. Below: 1.27 million deaths in 2019 directly caused by resistant bacteria and
+     a forecast of 39 million between 2025 and 2050 (GRAM, The Lancet).
+     pack-check: "5%" "46.3%" "93.4%" "1.27 million" "39 million" */ -}}
+<style>
+.pk--sci-d-superbugs{--pk-c:#C0186A;--pk-c2:#7B3FBF;--pk-w:#FCE4F0}
+html.dark .pk--sci-d-superbugs{--pk-c:#F39AC4;--pk-c2:#B98CF0;--pk-w:rgba(243,154,196,.14)}
+.pv-sb .sb-dish{fill:#FFF9DB;stroke:var(--pv-ink);stroke-width:2}
+html.dark .pv-sb .sb-dish{fill:#3a3414}
+.pv-sb .sb-s{fill:#4DABF7}
+.pv-sb .sb-r{fill:#E03131}
+.pv-sb .sb-ab{fill:#B197FC;opacity:0}
+.pv-sb .sb-line{fill:none;stroke:var(--pv-c);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400}
+.pv-sb .sb-dot{fill:var(--pv-c)}
+.pv-sb .sb-ax{stroke:var(--pv-ink);stroke-width:1.6}
+.pv.is-armed .sb-ab{animation:sbAb 1.2s ease-out .6s both}
+.pv.is-armed .sb-s{animation:sbDie 1s ease-in var(--d) both}
+.pv.is-armed .sb-new{animation:sbNew .5s cubic-bezier(.3,1.4,.5,1) var(--d) both}
+.pv.is-armed .sb-line{animation:sbLine 2.2s linear 2.2s both}
+@keyframes sbAb{0%{opacity:0}40%{opacity:.35}100%{opacity:.12}}
+@keyframes sbDie{from{opacity:1}to{opacity:.08}}
+@keyframes sbNew{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@keyframes sbLine{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+.pv-sb .sb-new{transform-box:fill-box;transform-origin:center}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-sb" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-sb-t pv-sb-d">
+    <title id="pv-sb-t">Antibiotics select the resistant bacteria</title>
+    <desc id="pv-sb-d">A Petri dish of bacteria: most are blue and are killed when the antibiotic is added, but a few red resistant bacteria survive and multiply until the dish is mostly red. Beside it, the virtual lab's peppered moths on sooty bark: dark moths rise from 5% to 46.3% after 5 generations and 93.4% after 10. The same process, natural selection, with a different selection pressure. Resistant bacteria directly caused 1.27 million deaths in 2019, and 39 million deaths are forecast between 2025 and 2050.</desc>
+    <circle class="sb-dish" cx="96" cy="110" r="78"/>
+    <circle class="sb-ab" cx="96" cy="110" r="74"/>
+    {{- range $k := seq 0 38 }}{{ $a := mul (float $k) 2.4 }}{{ $rad := mul 9.6 (math.Sqrt (add (float $k) 0.6)) }}
+      {{- $x := add 96 (mul $rad (math.Cos $a)) }}{{ $y := add 110 (mul $rad (math.Sin $a)) }}
+      {{- if eq (mod $k 9) 4 }}
+    <ellipse class="sb-r" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" rx="6" ry="3.6" transform="rotate({{ mul $k 37 }} {{ printf "%.1f" $x }} {{ printf "%.1f" $y }})"/>
+      {{- else }}
+    <ellipse class="sb-s" style="--d:{{ printf "%.2f" (add 0.9 (mul (float (mod $k 7)) 0.1)) }}s" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" rx="6" ry="3.6" transform="rotate({{ mul $k 37 }} {{ printf "%.1f" $x }} {{ printf "%.1f" $y }})"/>
+        {{- if eq (mod $k 2) 0 }}
+    <ellipse class="sb-r sb-new" style="--d:{{ printf "%.2f" (add 1.8 (mul (float (mod $k 5)) 0.12)) }}s" cx="{{ printf "%.1f" (add $x 3) }}" cy="{{ printf "%.1f" (add $y 2) }}" rx="6" ry="3.6"/>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    <text class="pv-small pv-strong" x="96" y="208" text-anchor="middle" style="fill:#E03131">resistant ones survive</text>
+    {{- /* moth curve: generations 0 to 10, x 212..380; % 0..100, y 170..40 */ -}}
+    {{- $pc := slice 5.0 8.4 13.9 22.0 33.0 46.3 60.2 72.6 82.2 89.0 93.4 -}}
+    {{- $d := "" }}{{ range $g, $v := $pc }}{{ $d = printf "%s%s%.1f %.1f" $d (cond (eq $g 0) "M" "L") (add 212.0 (mul (float $g) 16.8)) (sub 170.0 (mul $v 1.3)) }}{{ end }}
+    <line class="sb-ax" x1="212" y1="170" x2="384" y2="170"/><line class="sb-ax" x1="212" y1="170" x2="212" y2="36"/>
+    <path class="sb-line" d="{{ $d }}"/>
+    <text class="pv-small pv-strong pv-a" style="--d:2.2s;fill:var(--pv-c)" x="218" y="160">5%</text>
+    <circle class="sb-dot pv-a pv-pop" style="--d:3.2s" cx="296" cy="{{ sub 170.0 (mul 46.3 1.3) }}" r="5"/>
+    <text class="pv-small pv-strong pv-a" style="--d:3.2s;fill:var(--pv-c)" x="304" y="{{ sub 170.0 (mul 46.3 1.3) 6 }}">46.3%</text>
+    <circle class="sb-dot pv-a pv-pop" style="--d:4.4s" cx="380" cy="{{ sub 170.0 (mul 93.4 1.3) }}" r="5"/>
+    <text class="pv-small pv-strong pv-a" style="--d:4.4s;fill:var(--pv-c)" x="372" y="68" text-anchor="end">93.4%</text>
+    <text class="pv-small pv-muted" x="298" y="190" text-anchor="middle">Lab: dark moths on sooty bark,</text>
+    <text class="pv-small pv-muted" x="298" y="206" text-anchor="middle">generations 0 to 10</text>
+    <g class="pv-a pv-pop" style="--d:4.8s">
+      <rect x="14" y="226" width="180" height="62" rx="14" style="fill:color-mix(in srgb,#E03131 14%,var(--pv-paper));stroke:#E03131"/>
+      <text x="104" y="252" text-anchor="middle" style="font:700 18px 'Fraunces','Fraunces Fallback',serif;fill:#E03131">1.27 million</text>
+      <text class="pv-small pv-muted" x="104" y="274" text-anchor="middle">deaths caused in 2019</text>
+    </g>
+    <g class="pv-a pv-pop" style="--d:5.2s">
+      <rect x="206" y="226" width="180" height="62" rx="14" style="fill:color-mix(in srgb,var(--pv-a) 14%,var(--pv-paper));stroke:var(--pv-a)"/>
+      <text x="296" y="252" text-anchor="middle" style="font:700 18px 'Fraunces','Fraunces Fallback',serif;fill:var(--pv-a)">39 million</text>
+      <text class="pv-small pv-muted" x="296" y="274" text-anchor="middle">forecast, 2025 to 2050</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the superbug animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

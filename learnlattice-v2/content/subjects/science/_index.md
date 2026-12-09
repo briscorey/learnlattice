@@ -26,7 +26,7 @@ Science in the MYP is assessed against four criteria, each marked in bands from 
 
 The strand wording above is for MYP Year 3 (Grade 8). Each guide also gives the Year 1 and Year 5 command terms.
 
-For ready-made summatives, the [MYP science assessment task bank](/assessment/myp-science-assessment-tasks/) has Criterion B and C tasks built around the virtual labs, each with a task-specific rubric, annotated samples and a Word pack.
+For ready-made summatives, the [MYP science assessment task bank](/assessment/myp-science-assessment-tasks/) has Criterion B, C and D tasks built around the virtual labs, each with a task-specific rubric, annotated samples and a Word pack.
 
 ## Browse by Discipline
 

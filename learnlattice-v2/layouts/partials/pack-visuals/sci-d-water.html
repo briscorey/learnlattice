@@ -1,0 +1,59 @@
+{{- /* Clean Water for Riverside (Criterion D, water-filter lab): three jars of the same river water clear in
+     turn: poured straight in 400 NTU, through gravel / coarse sand / fine sand 104.7 NTU, alum and settling
+     first then the same filter 9.8 NTU (the lab's model, static/js/labs/water-filter.js). A target pill shows
+     the WHO aim (ideally below 1 NTU before disinfection), and a strip shows 2.2 billion people without safely
+     managed drinking water at home.
+     pack-check: "400 NTU" "104.7 NTU" "9.8 NTU" "below 1 NTU" "2.2 billion" */ -}}
+{{- $jars := slice (slice "River water" "400 NTU" 0.85 "#8C6437") (slice "Sand filter" "104.7 NTU" 0.55 "#A87B45") (slice "Alum + filter" "9.8 NTU" 0.16 "#B99364") -}}
+<style>
+.pk--sci-d-water{--pk-c:#0F7C9D;--pk-c2:#2E7A4C;--pk-w:#DFF3FA}
+html.dark .pk--sci-d-water{--pk-c:#7FD0EA;--pk-c2:#8FD1A8;--pk-w:rgba(127,208,234,.14)}
+.pv-wat .wt-jar{fill:color-mix(in srgb,#fff 50%,transparent);stroke:var(--pv-ink);stroke-width:2}
+html.dark .pv-wat .wt-jar{fill:rgba(255,255,255,.05)}
+.pv-wat .wt-clean{fill:#9ED8F0}
+.pv-wat .wt-mud{transform-box:fill-box}
+.pv-wat .wt-lab{font-size:13px;font-weight:700;fill:var(--pv-ink)}
+.pv-wat .wt-ntu{font:700 17px 'Fraunces','Fraunces Fallback',serif}
+.pv-wat .wt-arrow{fill:none;stroke:var(--pv-muted);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.pv-wat .wt-goal{fill:var(--pv-e)}
+.pv-wat .wt-goalt{font-size:13px;font-weight:700;fill:#fff}
+.pv-wat .wt-pp{fill:var(--pv-d)}
+.pv-wat .wt-pp--x{fill:color-mix(in srgb,var(--pv-c) 85%,#fff)}
+.pv.is-armed .wt-mud{animation:wtMud 1.6s ease-out var(--d) both}
+@keyframes wtMud{from{opacity:.9}to{opacity:var(--o)}}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-wat" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-wat-t pv-wat-d">
+    <title id="pv-wat-t">Cleaning muddy river water</title>
+    <desc id="pv-wat-d">Three jars of the same river water. Poured straight in it is 400 NTU. Through a gravel, coarse sand and fine sand filter it is 104.7 NTU. With alum added and left to settle first, the same filter gives 9.8 NTU. The WHO says turbidity should ideally be below 1 NTU before disinfection. About 2.2 billion people, 1 in 4, lack safely managed drinking water at home: one person in every four in a row of figures is highlighted.</desc>
+    {{- range $i, $j := $jars }}
+      {{- $x := add 24 (mul $i 128) -}}{{- $d := add 0.3 (mul $i 0.7) }}
+    <g>
+      <rect class="wt-clean" x="{{ add $x 4 }}" y="58" width="80" height="104" rx="6"/>
+      <rect class="wt-mud" style="--d:{{ $d }}s;--o:{{ index $j 2 }};fill:{{ index $j 3 }};opacity:{{ index $j 2 }}" x="{{ add $x 4 }}" y="58" width="80" height="104" rx="6"/>
+      <path class="wt-jar" d="M{{ $x }} 40h88v118a10 10 0 0 1-10 10h-68a10 10 0 0 1-10-10z"/>
+      <text class="wt-lab pv-a" style="--d:{{ $d }}s" x="{{ add $x 44 }}" y="26" text-anchor="middle">{{ index $j 0 }}</text>
+      <text class="wt-ntu pv-a pv-pop" style="--d:{{ add $d 0.8 }}s;fill:{{ if eq $i 2 }}var(--pv-e){{ else }}var(--pv-c){{ end }}" x="{{ add $x 44 }}" y="192" text-anchor="middle">{{ index $j 1 }}</text>
+      {{- if lt $i 2 }}
+      <path class="wt-arrow pv-a" style="--d:{{ add $d 0.5 }}s" d="M{{ add $x 94 }} 104h26m-7-7l7 7l-7 7"/>
+      {{- end }}
+    </g>
+    {{- end }}
+    <g class="pv-a pv-pop" style="--d:2.6s">
+      <rect class="wt-goal" x="72" y="206" width="256" height="30" rx="15"/>
+      <text class="wt-goalt" x="200" y="226" text-anchor="middle">WHO aim: ideally below 1 NTU</text>
+    </g>
+    <g class="pv-a" style="--d:3.2s">
+      {{- range $k := seq 0 11 }}{{ $px := add 40 (mul $k 20) }}
+      <g class="{{ if eq (mod $k 4) 3 }}wt-pp--x{{ else }}wt-pp{{ end }}"><circle cx="{{ $px }}" cy="256" r="5"/><path d="M{{ sub $px 6 }} 276a6 9 0 0 1 12 0z"/></g>
+      {{- end }}
+      <text class="pv-small pv-strong" x="282" y="262">2.2 billion</text>
+      <text class="pv-small pv-muted" x="282" y="278">people (1 in 4)</text>
+      <text class="pv-small pv-muted" x="40" y="294">lack safely managed drinking water</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the water animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

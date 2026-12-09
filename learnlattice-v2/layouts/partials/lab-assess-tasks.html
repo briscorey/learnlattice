@@ -1,7 +1,7 @@
 {{- /* lab-assess-tasks.html: the assessment tasks for one virtual lab (context: the lab page), at most 3.
        Sources, in order:
          1. automatic: every live resource whose `lab` front matter points at this lab ("/labs/<slug>/"),
-            task-bank tasks first (Criterion B before C), so a new bank task appears by its own front matter;
+            task-bank tasks first (Criterion B, then C, then D), so a new bank task appears by its own front matter;
          2. hand-picked: the lab's optional `assessments: ["/resources/<slug>"]` list.
        Missing, hidden and retired pages are skipped. Used by lab-assess.html. Returns a slice of pages. */ -}}
 {{- $lab := . -}}
