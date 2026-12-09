@@ -373,7 +373,7 @@ Look first at Parts B and C. A student who completes the tables and describes th
 
 **EAL scaffold.** Drawing on a ball needs no English, and angles are universal. Word bank: triangle, angle, sum, polygon, flat, curved, sphere, great circle, impossible. Use the flat desk and the ball as physical anchors: point at each surface when discussing the rules.
 
-**Links.** [Angle Sums in Polygons](/resources/investigating-angle-sums-in-polygons/) goes deeper into Part B. The [Transform! game](/resources/transform-game/) practises flat-plane transformations. For another result about spheres that surprises everyone, try [The Rope Around the Earth](/resources/btc-the-rope-around-the-earth/). The real Penrose sculpture in Perth is described in the [Western Australian Government's 1999 unveiling statement](https://www.wa.gov.au/government/media-statements/Court%20Coalition%20Government/Unveiling-of-East-Perth-redevelopment's-latest-piece-of-public-art-19991105).
+**Links.** [The Polygon Angle Investigation](/resources/criterion-b-assessment-geometric-investigation/) is the assessed task where students discover the rule used in Part B. The [Transform! game](/resources/transform-game/) practises flat-plane transformations. For another result about spheres that surprises everyone, try [The Rope Around the Earth](/resources/btc-the-rope-around-the-earth/). The real Penrose sculpture in Perth is described in the [Western Australian Government's 1999 unveiling statement](https://www.wa.gov.au/government/media-statements/Court%20Coalition%20Government/Unveiling-of-East-Perth-redevelopment's-latest-piece-of-public-art-19991105).
 
 ## Assessment Alignment
 
