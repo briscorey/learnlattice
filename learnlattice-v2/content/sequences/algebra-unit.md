@@ -162,10 +162,10 @@ weeks:
           - { kind: checkpoint, page: "/worksheets/algebra/mixed-algebra-practice/", level: gold, why: "All six skills at gold, shuffled. Versions A to D give neighbouring tables different numbers on the same kinds of question." }
       - focus: "Practise Criterion B"
         steps:
-          - { kind: practice, page: "/resources/criterion-b-assessment-number-patterns/", why: "A one-lesson Criterion B task with marking notes: a dress rehearsal for the summative." }
+          - { kind: practice, page: "/resources/criterion-b-assessment-number-patterns/", why: "Growing L-shapes in the same five parts as the summative, with a rubric and three annotated samples: a dress rehearsal." }
       - focus: "Summative"
         steps:
-          - { kind: summative, page: "/resources/summative-criterion-b-growing-garden-sequences/", why: "Predict the tiles for week 50 without drawing 50 diagrams, then justify the rule. Task-specific clarifications included." }
+          - { kind: summative, page: "/resources/summative-criterion-b-growing-garden-sequences/", why: "Predict the tiles for week 50 without drawing 50 diagrams, then justify the rule. Rubric, mark scheme and annotated samples included." }
       - focus: "Reflect"
         steps:
           - { kind: reflect, page: "/students/criteria/", title: "Criterion self-assessment", why: "Students rate their own work against student-friendly descriptors and set one target for the next unit." }
