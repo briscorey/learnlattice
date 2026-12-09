@@ -20,7 +20,7 @@ summaryLength = 30
   # "Assessment" are switched off automatically (layouts/partials/auto-interactive-allowed.html).
   no_auto_interactive = ["btc-nim-game"]
   # Maths warm-up games kept after the Phase 1 review (each played in a headless browser, no console errors).
-  maths_games_keep = ["fraction-fighter-game", "probability-lab-game", "transform-game", "pattern-lab-game"]
+  maths_games_keep = ["factor-frenzy-game", "fraction-fighter-game", "probability-lab-game", "transform-game", "pattern-lab-game"]
   # URLs retired in Phase 1. Layouts never link to them (hubs, related strips, game lists) and
   # tools/check_built.py fails if any built page links to one. Redirects live in static/_redirects.
   retired_urls = [
