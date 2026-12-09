@@ -53,6 +53,10 @@ what Google, the search box and a teacher actually get.
  19. Owner review queue (/review/, content/pages/review.md): built, robots noindex, no data-pagefind-body, absent from
      sitemap.xml, index.json and every feed, linked from no other page, and it lists exactly the source pages with
      `owner_review: true` (tools/review_status.py), each once, in the group review_status gives it.
+ 20. Listing pages stay small and complete (the guard against size is tools/check_perf.py, rule 9): /browse/ and its
+     pages /browse/page/N/ render at most pager_size cards each and, together, link every resource in the browse JSON
+     index (so every resource is reachable without JavaScript); the index exists and decodes. The maths hub's JSON
+     (data-mh-src) holds exactly as many cards as the hub counts. Grade pages' "Show all" links point at the index.
  18. Virtual labs (content/labs/*.md): every lab page has the "Assess it" panel (partials/lab-assess.html,
      section.lab-assess[data-lab-assess]) with at least one link to a page in the build, and no link in it is dead.
      Tasks come from resources whose `lab` names the lab and the lab's own `assessments` list; with none, the panel
@@ -236,6 +240,8 @@ def main(argv):
     fails.extend(check_lab_assess(pub))
     # 19. the owner review queue is private and complete
     fails.extend(check_review(pub, locs, idx_urls, feeds))
+    # 20. listing pages: small pages, every resource still linked without JavaScript
+    fails.extend(check_listings(pub))
     # 14. qRange stages cover the question bank exactly
     for g in glob.glob(os.path.join(pub, "games", "**", "*.html"), recursive=True):
         msg = check_qranges(open(g, encoding="utf-8").read())
@@ -751,6 +757,60 @@ def check_review(pub, locs, idx_urls, feeds, root=None):
     if not m or int(m.group(1)) != len(want):
         out.append("review queue: /review/ counts %s waiting, the source has %d" % (m.group(1) if m else "?", len(want)))
     return out
+
+
+def check_listings(pub):
+    """20. /browse/ pages and the JSON indexes behind the listing pages."""
+    fails = []
+    home = os.path.join(pub, "browse", "index.html")
+    if not os.path.exists(home):
+        return ["/browse/ is not built"]
+    html = open(home, encoding="utf-8").read()
+    m = re.search(r'data-browse data-src="([^"]+)" data-total="(\d+)" data-size="(\d+)"', html)
+    if not m:
+        return ["/browse/ lacks its data-browse root (data-src, data-total, data-size)"]
+    src, total, size = m.group(1), int(m.group(2)), int(m.group(3))
+    try:
+        idx = json.load(open(os.path.join(pub, src.lstrip("/")), encoding="utf-8"))
+        urls = [r[1] for r in idx["r"]]
+    except (OSError, ValueError, KeyError, IndexError) as e:
+        return ["/browse/ JSON index %s does not load: %s" % (src, e)]
+    if len(urls) != total:
+        fails.append("/browse/ says %d resources but its JSON index holds %d" % (total, len(urls)))
+    linked = set()
+    pages = [home] + sorted(glob.glob(os.path.join(pub, "browse", "page", "*", "index.html")))
+    for f in pages:
+        h = open(f, encoding="utf-8").read()
+        if 'http-equiv="refresh"' in h[:600]:
+            continue
+        n = len(re.findall(r'<a class="browse-card bx-card ', h))
+        rel = "/" + os.path.relpath(os.path.dirname(f), pub).replace(os.sep, "/") + "/"
+        if n == 0 or n > size:
+            fails.append("%s renders %d cards (expected 1 to %d per page)" % (rel, n, size))
+        linked |= set(re.findall(r'<a class="browse-card bx-card [^"]*" href="([^"]+)"', h))
+    missing = [u for u in urls if u not in linked]
+    if missing:
+        fails.append("%d resource(s) in the browse index are on no /browse/ page (no link without JavaScript), e.g. %s" % (
+            len(missing), ", ".join(missing[:3])))
+    # grade pages: "Show all" rows load from the same index
+    for f in glob.glob(os.path.join(pub, "year-levels", "*", "index.html")):
+        for u in set(re.findall(r'data-gl-more="([^"]+)"', open(f, encoding="utf-8").read())):
+            if u != src:
+                fails.append("/year-levels/%s/ loads rows from %s, not the browse index %s" % (os.path.basename(os.path.dirname(f)), u, src))
+    # maths hub: the JSON behind "Show all" holds every task the hub counts
+    mh = os.path.join(pub, "subjects", "mathematics", "index.html")
+    if os.path.exists(mh):
+        h = open(mh, encoding="utf-8").read()
+        ms = re.search(r'data-mh-src="([^"]+)"', h)
+        n = re.search(r'mh-stat s1"><b>(\d+)</b>', h)
+        if ms and n:
+            try:
+                cards = json.load(open(os.path.join(pub, ms.group(1).lstrip("/")), encoding="utf-8"))["cards"]
+                if len(cards) != int(n.group(1)):
+                    fails.append("maths hub counts %s tasks but %s holds %d cards" % (n.group(1), ms.group(1), len(cards)))
+            except (OSError, ValueError, KeyError) as e:
+                fails.append("maths hub JSON %s does not load: %s" % (ms.group(1), e))
+    return fails
 
 
 def check_lab_assess(pub, root=None):

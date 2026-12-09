@@ -1,10 +1,14 @@
 {{- /* maths/browser.html: grade, criterion, type (and topic) filters over a grid of maths cards.
        Call with (dict "items" (partial "maths/collect.html" "") "topics" true "heading" "Find a task")
+       Optional "limit" 24 and "src" (partial maths/index.html): render only the first 24 cards; the rest load from
+       the JSON index on first use (static/js/maths-hub.js), and without JavaScript the topic pages list every task.
        Filtering is client-side in /js/maths-hub.js; the URL keeps the state (?grade=7&crit=B&type=exemplar&topic=algebra). */ -}}
 {{- $items := .items -}}
 {{- $types := slice "Thinking Task" "Three-Act Task" "Investigation" "Criterion B Pack" "Summative Task" "Exemplar" "IDU" "Explainer" "Worked Example" "Maths Lab" "Game" -}}
 {{- $branches := slice (dict "k" "number-sense" "n" "Number" "i" "🔢") (dict "k" "fractions" "n" "Fractions & ratios" "i" "½") (dict "k" "algebra" "n" "Algebra" "i" "𝑥") (dict "k" "geometry" "n" "Geometry" "i" "📐") (dict "k" "statistics" "n" "Statistics & probability" "i" "🎲") -}}
-<section class="mh-browse" id="browse" aria-labelledby="mh-browse-h" data-mh-browser>
+{{- $limit := .limit | default 0 -}}
+{{- $cut := and $limit .src (gt (len $items) $limit) -}}
+<section class="mh-browse" id="browse" aria-labelledby="mh-browse-h" data-mh-browser{{ if $cut }} data-mh-src="{{ .src }}"{{ end }}>
   <div class="mh-browse-head">
     <h2 id="mh-browse-h">{{ .heading | default "Find a task" }}</h2>
     <label class="mh-search"><span aria-hidden="true">🔎</span><input type="search" data-mh-q placeholder="Search: patterns, Pythagoras, survey…" aria-label="Search these tasks"></label>
@@ -39,7 +43,12 @@
   </div>
   <p class="mh-count" aria-live="polite"><b data-mh-n>{{ len $items }}</b> <span data-mh-noun>tasks</span> <button type="button" class="mh-clear" data-mh-reset hidden>Clear filters</button></p>
   <div class="mh-grid">
-    {{- range $items }}{{ partial "maths/card.html" . }}{{ end }}
+    {{- range (cond $cut (first $limit $items) $items) }}{{ partial "maths/card.html" . }}{{ end }}
   </div>
+  {{- if $cut }}
+  <p class="mh-count mh-more" data-mh-more>Showing the first {{ $limit }} of {{ len $items }} tasks.
+    <button type="button" class="mh-clear" data-mh-all hidden>Show all {{ len $items }}</button>
+    <span>Every task by topic:{{ range $i, $b := $branches }}{{ if $i }} ·{{ end }} <a class="mh-sec-link" href="/subjects/{{ $b.k }}/">{{ $b.n }}</a>{{ end }}</span></p>
+  {{- end }}
   <p class="mh-empty" hidden>No task matches all of those filters yet. <button type="button" data-mh-reset>Clear filters</button></p>
 </section>

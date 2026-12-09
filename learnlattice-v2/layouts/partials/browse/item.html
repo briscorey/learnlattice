@@ -1,0 +1,26 @@
+{{- /* browse/item.html: the facts one browse card shows and filters on, shared by the server-rendered card
+       (browse/card.html) and the JSON index (browse/index.html) so both always agree.
+       "MYP Year N" grades are folded into "Grade N+5". Call: {{ $it := partial "browse/item.html" $page }} */ -}}
+{{- $p := . -}}
+{{- $grades := slice -}}
+{{- range $p.Params.year_levels | default slice -}}
+  {{- $g := . -}}
+  {{- with findRESubmatch `^MYP Year (\d+)$` . 1 -}}{{- $g = printf "Grade %d" (add (int (index (index . 0) 1)) 5) -}}{{- end -}}
+  {{- if not (in $grades $g) -}}{{- $grades = $grades | append $g -}}{{- end -}}
+{{- end -}}
+{{- $crit := slice -}}
+{{- range $p.Params.tags | default slice -}}{{- with findRESubmatch `^Criterion ([A-D])$` . 1 -}}{{- $crit = $crit | append (index (index . 0) 1) -}}{{- end -}}{{- end -}}
+{{- $desc := $p.Description | default $p.Summary | plainify | htmlUnescape | truncate 110 | htmlUnescape -}}
+{{- return dict
+  "title" $p.Title
+  "url" $p.RelPermalink
+  "desc" $desc
+  "subjects" ($p.Params.subjects | default slice)
+  "grades" $grades
+  "types" ($p.Params.resource_types | default slice)
+  "crit" (sort (uniq $crit))
+  "contexts" (partial "fm-list.html" (dict "page" $p "key" "global-contexts"))
+  "concepts" (partial "fm-list.html" (dict "page" $p "key" "key-concepts"))
+  "tags" ($p.Params.tags | default slice)
+  "diff" ($p.Params.difficulty | default "")
+-}}
