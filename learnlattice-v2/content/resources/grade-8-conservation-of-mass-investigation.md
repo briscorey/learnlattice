@@ -103,6 +103,9 @@ seo_title: "Where Did the Mass Go? Conservation of Mass Experiment (Open vs Clos
 seo_description: "Free conservation of mass practical for Grade 8: dissolving, fizzing tablets in open and sealed systems, burning steel wool. Class data, Criterion B and C rubric, answers and an editable Word pack."
 lastmod: 2026-12-05
 owner_review: true
+review_notes:
+  - "Safety: Station 3 burns steel wool on a balance (teacher demonstration)"
+  - "Expected readings, e.g. the 204 g dissolved sugar mass in the warm-up"
 summary_card:
   visual: mass-stations
   steps:

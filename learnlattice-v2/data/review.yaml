@@ -1,0 +1,40 @@
+# Owner review queue: the groups on /review/ (layouts/pages/review.html) and in tools/review_status.py.
+# A page joins the queue with `owner_review: true` in its front matter and leaves it when that is false or gone.
+# Group rules (same order in both places): worksheets section -> generators; task_bank set -> tasks;
+# sequences section -> units; understand section or an "Explainer" resource type -> explainers;
+# summary_card or pack_docx -> packs; anything else -> other.
+# check: what to read for, as comma-separated items. science: used instead when the page is not maths-only.
+groups:
+  - key: generators
+    label: Worksheet generators
+    icon: "🧮"
+    colour: "#7c3aed"
+    check: "Worked examples, common mistakes and hints, answer checking, curriculum codes"
+  - key: tasks
+    label: Science task bank
+    icon: "🧪"
+    colour: "#0891b2"
+    check: "Science facts, safety advice, rubric wording, sample answers, lab numbers"
+  - key: packs
+    label: Packs and investigations
+    icon: "📦"
+    colour: "#ea580c"
+    check: "Worked answers, rubric wording, summary card, Word pack"
+    science: "Science facts, safety advice, rubric wording, answers, summary card, Word pack"
+  - key: explainers
+    label: Explainers
+    icon: "💡"
+    colour: "#ca8a04"
+    check: "Maths facts and diagrams, student-friendly wording"
+    science: "Science facts and diagrams, student-friendly wording"
+  - key: units
+    label: Unit pages
+    icon: "🗺️"
+    colour: "#2563eb"
+    check: "Lesson order and timings, curriculum codes, links to each step"
+  - key: other
+    label: Other pages
+    icon: "📄"
+    colour: "#db2777"
+    check: "Worked examples, wording, curriculum codes"
+    science: "Science facts, safety advice, wording"

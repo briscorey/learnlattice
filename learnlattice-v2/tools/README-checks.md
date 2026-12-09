@@ -212,7 +212,7 @@ and checks each one **independently of the engine**: the question tree, the prin
 answer text are each evaluated at five random points with code in the test file and must agree. It also checks
 that the working adds up, each level keeps its rules (bronze positive, silver has a negative, gold has a letter
 outside or two parts to simplify, no letter term cancels), no question repeats within a sheet, sheets and codes
-rebuild identically, versions differ, the parser accepts equivalent forms (`15 + 6x`, `6*x+15`, unicode minus,
+rebuild identically, versions differ (the engine never lets version B, C or D repeat an earlier version's question at the same position; version A is built exactly as before, so printed codes still rebuild), the parser accepts equivalent forms (`15 + 6x`, `6*x+15`, unicode minus,
 `x^2`, `x²`) and rejects wrong ones, including the classic mistakes (3(x + 2) = 3x + 2 gets "multiply every term";
 the brackets still there; right value but not simplified), 4,000 fuzzed inputs never crash it, the engine plus
 skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, and `fractions.js` at 20 KB because it draws its own fraction bars and area models: `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
@@ -290,6 +290,9 @@ rationals, counts the shaded parts of every fraction bar and area model against 
 | `shell: true` | Empty placeholder page. Always together with `noindex: true` and `build: {list: never, render: always}`: the URL still resolves, but the page is out of every list, count, hub, related strip, `index.json`, Pagefind, sitemap and RSS, and carries `robots: noindex`. Remove all four lines when the page is rebuilt (and its `_infra.yaml` entry). |
 | `noindex: true` | `robots: noindex` meta, and out of `sitemap.xml`, `index.json` and Pagefind. |
 | `interactive: false` | No topic-matched automatic widget and no "Stuck? Try the interactive" / Visual Explainer links. Applied automatically to `resource_types: Summative Task`, pages tagged `Assessment`, shells, and slugs in `hugo.toml` `params.no_auto_interactive` (see `layouts/partials/auto-interactive-allowed.html`). |
+| `owner_review: true` | The page waits for the site owner's review: it is listed on the private `/review/` queue. Approve it with `owner_review: false` (or delete the line) plus `reviewed: YYYY-MM-DD`, or `python3 tools/review_status.py --approve content/...md`. |
+| `review_notes:` | Optional list of specific things to check (a figure, a safety step, a quoted study), shown in orange on `/review/`. Only for real flags from whoever drafted the page. |
+| `reviewed: YYYY-MM-DD` | The day the owner approved the page; it counts towards the `/review/` progress bar. |
 | `math: true` / `math: false` | Force KaTeX on or off. By default KaTeX loads on any page (any section) whose body or front matter contains `\(` or `$$`. |
 
 Rubric cards on `/assessment/criterion-*/` render from `data/rubric_cards.yaml`; edit the data, not the template.
@@ -326,6 +329,20 @@ SHA-256 of the PDF); the pages read the page count and size from it.
 
 To open sales later: set the pack's `status: live`, `price` and `buy_url` in `data/shop.yaml`, and set the skill page's
 `paid_pack_cta` (for example "Get the pack").
+
+### Owner review queue (`/review/`, `tools/review_status.py`, `check_built.py` rule 19)
+
+`/review/` (`content/pages/review.md`, `layouts/pages/review.html`) lists every page with `owner_review: true`,
+grouped by `data/review.yaml` (generators, science task bank, packs, explainers, unit pages, other; the group rule is
+`layouts/partials/review-group.html`, mirrored by `group_of()` in the script), oldest first, with what to check, any
+`review_notes`, and the approve command. It is private: `noindex`, `sitemap.disable`, `build.list: never`, no
+Pagefind body, and nothing links to it. `python3 tools/review_status.py` prints the same queue; `--approve FILE`
+flips the flag and adds `reviewed:` without touching any other line.
+
+| Check | Fails when | Fix |
+|---|---|---|
+| rule 19 | `/review/` is missing, indexable, in the sitemap, search or a feed, linked from a page, or does not list exactly the source pages with `owner_review: true` in the group the script gives them | keep the page's front matter; keep the partial and `group_of()` in step |
+| `fm-review` (content_lint) | `owner_review` is not true/false, `reviewed` is not YYYY-MM-DD, `review_notes` is not a list of short strings, or a review key is misspelt | fix the front matter |
 
 ### Lab to marked task (`check_built.py` rule 18, `tests/check_lab_assess.test.py`)
 

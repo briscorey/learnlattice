@@ -50,6 +50,9 @@ what Google, the search box and a teacher actually get.
      noindex, out of the sitemap, links the PDF and has no form or ad. /shop/ has a waitlist form with each waitlist pack's
      tag and "Coming <available>"; no price ($, £, € amounts) or "Buy" on /shop/ or in a skill page's pack box unless a
      pack has status live AND a price. No third-party <script src> on these pages.
+ 19. Owner review queue (/review/, content/pages/review.md): built, robots noindex, no data-pagefind-body, absent from
+     sitemap.xml, index.json and every feed, linked from no other page, and it lists exactly the source pages with
+     `owner_review: true` (tools/review_status.py), each once, in the group review_status gives it.
  18. Virtual labs (content/labs/*.md): every lab page has the "Assess it" panel (partials/lab-assess.html,
      section.lab-assess[data-lab-assess]) with at least one link to a page in the build, and no link in it is dead.
      Tasks come from resources whose `lab` names the lab and the lab's own `assessments` list; with none, the panel
@@ -231,6 +234,8 @@ def main(argv):
     fails.extend(check_offers(pub, locs))
     # 18. every virtual lab has an "Assess it" panel that links a real page
     fails.extend(check_lab_assess(pub))
+    # 19. the owner review queue is private and complete
+    fails.extend(check_review(pub, locs, idx_urls, feeds))
     # 14. qRange stages cover the question bank exactly
     for g in glob.glob(os.path.join(pub, "games", "**", "*.html"), recursive=True):
         msg = check_qranges(open(g, encoding="utf-8").read())
@@ -702,6 +707,50 @@ def _built_target(pub, u):
     """True when the site-relative URL u (no query or fragment) is a file in the build."""
     path = os.path.join(pub, u.lstrip("/"))
     return os.path.isfile(path) or os.path.isfile(os.path.join(path, "index.html"))
+
+
+def check_review(pub, locs, idx_urls, feeds, root=None):
+    """/review/: hidden like a shell, and it lists exactly the pages waiting for owner review."""
+    import review_status
+    out, url = [], "/review/"
+    page = os.path.join(pub, "review", "index.html")
+    if not os.path.exists(page):
+        return ["review queue: /review/ is not built (content/pages/review.md, layouts/pages/review.html)"]
+    html = open(page, encoding="utf-8").read()
+    if not re.search(r'<meta name="robots" content="noindex', html):
+        out.append("review queue: /review/ lacks the robots noindex meta")
+    if "data-pagefind-body" in html:
+        out.append("review queue: /review/ is marked data-pagefind-body (Pagefind would index it)")
+    if url in locs:
+        out.append("review queue: /review/ is in sitemap.xml")
+    if url in idx_urls:
+        out.append("review queue: /review/ is in index.json (search)")
+    for f, links in feeds.items():
+        if url in links:
+            out.append("review queue: /review/ is in feed %s" % f)
+    for f in glob.glob(os.path.join(pub, "**", "*.html"), recursive=True):
+        if os.path.abspath(f) == os.path.abspath(page):
+            continue
+        if re.search(r'href="(?:https?://learnlattice\.org)?/review/?["#?]', open(f, encoding="utf-8").read()):
+            out.append("review queue: %s links to the private /review/ page" % os.path.relpath(f, pub))
+    built = re.findall(r'data-review-src="([^"]+)" data-review-group="([^"]+)"', html)
+    srcs = [b[0] for b in built]
+    for s_ in sorted({x for x in srcs if srcs.count(x) > 1}):
+        out.append("review queue: %s is listed more than once" % s_)
+    pending, _ = review_status.queue(with_git=False)
+    want = {p["path"]: p["group"] for p in pending}
+    got = dict(built)
+    for pth in sorted(set(want) - set(got)):
+        out.append("review queue: %s has owner_review: true but is not on /review/ (a shell or build.list never page?)" % pth)
+    for pth in sorted(set(got) - set(want)):
+        out.append("review queue: /review/ lists %s, which is not waiting for review" % pth)
+    for pth in sorted(set(want) & set(got)):
+        if want[pth] != got[pth]:
+            out.append("review queue: %s is in group %s on /review/ but %s in tools/review_status.py (keep partials/review-group.html and group_of() in step)" % (pth, got[pth], want[pth]))
+    m = re.search(r'data-pending="(\d+)"', html)
+    if not m or int(m.group(1)) != len(want):
+        out.append("review queue: /review/ counts %s waiting, the source has %d" % (m.group(1) if m else "?", len(want)))
+    return out
 
 
 def check_lab_assess(pub, root=None):

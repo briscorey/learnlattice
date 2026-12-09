@@ -128,6 +128,9 @@ differentiated:
 seo_title: "The Disappearing Candle: Burning Candle Conservation of Mass Investigation | MYP Chemistry"
 seo_description: "Free MYP Chemistry investigation (Grades 7–9): why does a burning candle lose mass? Sealed-jar demo, steel wool rusting, balancing equations, rubric, answers and an editable Word pack."
 owner_review: true
+review_notes:
+  - "Safety box for every candle activity (eye protection, heatproof mat, fire blanket)"
+  - "Sealed jar result: mass the same within the balance's precision"
 summary_card:
   visual: candle-mass
   steps:

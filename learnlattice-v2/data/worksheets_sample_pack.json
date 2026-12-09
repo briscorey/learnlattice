@@ -13,7 +13,7 @@
   ],
   "paper": "a4"
  },
- "source_hash": "2833d9b58691e2916b27858583aa1fa341a9bceb45fde1886eccb1f76c928df2",
+ "source_hash": "ff5372b1789066d52f771493654f805d9d914c36eff444444029aff92c123818",
  "sources": [
   "static/js/worksheets/engine.js",
   "static/js/worksheets/expanding-brackets.js",
@@ -21,7 +21,7 @@
  ],
  "pages": 9,
  "bytes": 646128,
- "pdf_sha256": "977b06830c0fce296e88a52ae972b732fcc7d6bce24c6303ddd8d72990b858de",
+ "pdf_sha256": "2506a0a7b8a6f7552d00dfa5b0d5b4142e8e39ff50b4974075e238aba34d8033",
  "sheets": [
   {
    "code": "EXPAND-B12-A",

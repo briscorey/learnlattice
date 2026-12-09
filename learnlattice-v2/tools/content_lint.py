@@ -16,6 +16,7 @@ Usage:
   python3 tools/content_lint.py --update-baseline   # after fixing ratchet backlog (em dashes...)
 """
 import argparse
+import datetime
 import glob
 import os
 import re
@@ -93,6 +94,7 @@ RULES = {
     "generic-differentiated": ("warning", "error", "Template text in differentiated (\"Work through the guided version with scaffolded tables...\"): write task-specific support and extension"),
     "physics-slip": ("error", "error", "Known physics slip stated as fact (\"kinetic energy converts to force\", \"weight is the normal force\", \"orbits in exactly 24 hours\"...)"),
     "retired-link": ("error", "error", "Link to a retired URL (hugo.toml params.retired_urls) or to the source of a static/_redirects rule: link the target"),
+    "fm-review": ("error", "error", "Owner review keys are malformed: owner_review must be true or false, reviewed a YYYY-MM-DD date, review_notes a list of short strings (see /review/ and tools/review_status.py)"),
     "summary-card": ("error", "error", "summary_card (pack pilot) is malformed: needs visual (an existing layouts/partials/pack-visuals/<visual>.html), exactly 3 short steps and level_top, and the page must still hold every value the diagram shows (its pack-check list)"),
 }
 
@@ -878,6 +880,7 @@ class Linter:
         maths_res = page.section == "resources" and not page.is_index and "Mathematics" in page.subjects
 
         # site-wide front matter
+        self.lint_review_keys(page, fm, fm_line)
         for k in ("key_concept", "global_context"):
             if k in fm:
                 self.report(page, "fm-singular-taxonomy", fm_line(k), "`%s` is retired: move the value to `%s` (a list)" % (
@@ -1118,6 +1121,27 @@ class Linter:
                         self.report(p, "repeated-myth", 1, "'%s' is on %d pages (%s)" % (myth[:60], len(ps), ", ".join(sorted(topics))[:80]))
 
     # ---- shells
+    # Owner review queue (/review/, tools/review_status.py): known keys, checked so a typo cannot hide a page
+    REVIEW_KEYS = ("owner_review", "reviewed", "review_notes")
+
+    def lint_review_keys(self, page, fm, fm_line):
+        for k in fm:
+            low = str(k).lower().replace("-", "_")
+            if low != k and low in self.REVIEW_KEYS:
+                self.report(page, "fm-review", fm_line(k), "`%s`: spell it `%s` or the review queue will not see it" % (k, low))
+            elif re.match(r"^(owner_?reviews?|reviews?_?notes?|review(ed)?_?(on|date)?)$", low) and low not in self.REVIEW_KEYS:
+                self.report(page, "fm-review", fm_line(k), "`%s` is not a review key (use %s)" % (k, ", ".join(self.REVIEW_KEYS)))
+        if "owner_review" in fm and not isinstance(fm["owner_review"], bool):
+            self.report(page, "fm-review", fm_line("owner_review"), "owner_review must be true or false, not %r" % fm["owner_review"])
+        if "reviewed" in fm:
+            v = fm["reviewed"]
+            if not (isinstance(v, datetime.date) or re.match(r"^\d{4}-\d{2}-\d{2}$", str(v))):
+                self.report(page, "fm-review", fm_line("reviewed"), "reviewed must be a date written YYYY-MM-DD, not %r" % (v,))
+        if "review_notes" in fm:
+            v = fm["review_notes"]
+            if not isinstance(v, list) or not v or any(not isinstance(x, str) or not x.strip() or len(x) > 200 for x in v):
+                self.report(page, "fm-review", fm_line("review_notes"), "review_notes must be a non-empty list of short strings (one thing to check each, under 200 characters)")
+
     def lint_shells(self, pages, all_pages):
         def candidate(p):
             # /understand/ pages are shortcode-driven explainers, so word counts mislead there

@@ -10,6 +10,9 @@ layout: "unit"
 math: false
 # The week-by-week plan below was drafted for the owner to check before launch.
 owner_review: true
+review_notes:
+  - "Week-by-week plan: the order of lessons and the level named for each generator"
+  - "Algebra pack 1 preview (weeks 2 to 4) and its waitlist wording"
 grades: "Grades 7–8"
 myp_years: "MYP Years 2–3"
 length: "About 7 weeks"

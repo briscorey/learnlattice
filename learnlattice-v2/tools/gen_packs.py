@@ -42,8 +42,9 @@ CONTENT = os.path.join(ROOT, "content")
 PACK_DIR = os.path.join(ROOT, "static", "downloads", "packs")
 PACK_URL = "/downloads/packs/{slug}.docx"
 HASH_PREFIX = "learnlattice-pack source="
-# Front-matter keys that only affect the web page, never the Word file.
-WEB_ONLY_KEYS = ("pack_docx", "summary_card")
+# Front-matter keys that only affect the web page, never the Word file. The owner review keys are here so that
+# approving a page (tools/review_status.py --approve) does not make its Word pack stale.
+WEB_ONLY_KEYS = ("pack_docx", "summary_card", "owner_review", "reviewed", "review_notes")
 
 # --------------------------------------------------------------------------- source
 
