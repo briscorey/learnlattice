@@ -240,3 +240,9 @@
   fmt: "s"
   expect: "10, 15, 16, 13, 6"
   forbid: ["Checking a few cases proves a formula", "Variables are always x", "Put a related but simpler version of the problem"]
+
+# ---------------------------------------------------------------- title protection (Dec 2026)
+- page: resources/which-fractions-terminate
+  what: Title and seo_title lead with the search phrase "Which Fractions Terminate?" (the page was briefly retitled "Terminating and Recurring Decimals")
+  contains: ['title: "Which Fractions Terminate? Terminating and Recurring Decimals', 'seo_title: "Which Fractions Terminate? Terminating and Recurring Decimals']
+  forbid: ['title: "Terminating and Recurring Decimals']

@@ -1,5 +1,5 @@
 ---
-title: "Terminating and Recurring Decimals: MYP Criterion B (Grades 6–7)"
+title: "Which Fractions Terminate? Terminating and Recurring Decimals (Grades 6–7)"
 date: 2025-10-28
 description: "1/4 = 0.25 stops, but 1/3 = 0.333... goes on forever. Which fractions terminate? Students convert the unit fractions to decimals, factorise the denominators, find the rule (only 2s and 5s) and explain it with 10 = 2 × 5. Criterion B rubric, answers, samples and a Word pack."
 subjects:
@@ -107,8 +107,8 @@ differentiated:
   meeting: "Complete Parts A to D as written: the table up to 1/20, the rule, the tests including the simplifying trap, and the explanation using 10 = 2 × 5."
   exceeding: "Part E: predict the number of decimal places from the prime factors, count the terminating denominators up to 100, and investigate the recurring blocks of 1/7, 1/13 and 1/17."
 parent_summary: "Your child is investigating why some fractions become decimals that stop (1/4 = 0.25) and others go on forever (1/3 = 0.333...). They look for a rule using prime factors. Ask them: does 1/40 stop? How do you know without dividing?"
-seo_title: "Terminating and Recurring Decimals: MYP Criterion B (Grades 6–7) | LearnLattice"
-seo_description: "Terminating and recurring decimals investigation: which fractions terminate and why? Prime factors of the denominator, the 10 = 2 × 5 explanation, Criterion B rubric, answers and Word pack."
+seo_title: "Which Fractions Terminate? Terminating and Recurring Decimals (Grades 6–7)"
+seo_description: "Which fractions terminate? A terminating and recurring decimals investigation: prime factors of the denominator, the 10 = 2 × 5 explanation, Criterion B rubric, answers and Word pack."
 summary_card:
   visual: terminating-decimals
   steps:

@@ -133,27 +133,15 @@
   what: Science criterion names no longer used for maths criteria
   forbid: ["Processing and evaluating", "Inquiring and designing"]
 
-# --- investigating-angle-sums-in-polygons ---
-- page: resources/investigating-angle-sums-in-polygons
-  what: Angle sums of a 10-gon and 20-gon
-  compute: "((10-2)*180, (20-2)*180)"
-  fmt: "8 × 180° = {0[0]}° and 18 × 180° = {0[1]}°"
-  expect: "8 × 180° = 1440° and 18 × 180° = 3240°"
-- page: resources/investigating-angle-sums-in-polygons
-  what: Regular polygon with 150° interior angles has 12 sides; heptagon 900°
-  compute: "[n for n in range(3, 100) if (n-2)*180 == 150*n][0]"
-  fmt: "n = {} sides"
-  expect: "n = 12 sides"
-  contains: ["5 × 180° = 900°"]
-- page: resources/investigating-angle-sums-in-polygons
-  what: Concave-polygon misconception corrected; key concept fixed; three IB strands
-  contains: ["works for every polygon whose sides do not cross, convex or concave", "related_concepts:\n  - \"Generalisation\""]
-  forbid: ["works for convex polygons. Concave polygons need more careful treatment", "| Select a method |"]
-- page: resources/investigating-angle-sums-in-polygons
-  what: Regular pentagon interior angle
+# --- investigating-angle-sums-in-polygons (merged into criterion-b-assessment-geometric-investigation, Dec 2026) ---
+# The target's own pins (packs-maths.yaml) cover its decagon and 20-gon values; the regular-pentagon
+# tiling question was carried over as extension (g).
+- page: resources/criterion-b-assessment-geometric-investigation
+  what: Regular pentagon interior angle (extension g, carried over from investigating-angle-sums-in-polygons)
   compute: "540/5"
   fmt: "540° ÷ 5 = {:.0f}°"
   expect: "540° ÷ 5 = 108°"
+  contains: ["three make 324°, leaving a gap; four make 432°"]
 
 # --- investigating-circle-measurements ---
 - page: resources/investigating-circle-measurements

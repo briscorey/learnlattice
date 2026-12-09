@@ -93,10 +93,10 @@
   contains: ["| 60 | +19 | 140 | -18 |", "about a third of Jupiter's mass"]
   forbid: ["| 50 | -18 | 450 | -20 |", "over 4 years", "a cold blue star", "2024 version of Comte", "The positive knowledge of stars will always remain inaccessible"]
 
-# ---- moon-journal ----
-- page: resources/moon-journal
-  what: Hemisphere note, morning observing for waning phases, real misconceptions
-  contains: ["Southern Hemisphere left and right are swapped", "switch to the morning sky", "Earth's shadow falling on the Moon"]
+# ---- moon-journal (merged into grade-6-moon-journal-investigation, Dec 2026) ----
+- page: resources/grade-6-moon-journal-investigation
+  what: Carried over from moon-journal - hemisphere note, morning observing for waning phases, month from Moon
+  contains: ["In the Southern Hemisphere left and right are swapped", "switch to the morning sky", "the word \"month\" comes from \"Moon\"", "| Day | Date | Time | Draw what you see | Direction of bright side | Position in sky |"]
   forbid: ["known for 30,000 years", "Getting the right answer means you understand"]
 
 # ---- simple-machines-investigation ----
@@ -160,28 +160,28 @@
   contains: ["(20 cm gap)", "key-concepts:\n  - \"Relationships\""]
   forbid: ["Speed and velocity are the same thing", "(30cm gap)"]
 
-# ---- how-big-is-the-solar-system-really ----
-- page: resources/how-big-is-the-solar-system-really
+# ---- how-big-is-the-solar-system-really (merged into grade-6-solar-system-and-scale-companion-investigation-pack, Dec 2026) ----
+- page: resources/grade-6-solar-system-and-scale-companion-investigation-pack
   what: Scale factor for a 30 cm Sun (rounded on the page)
   compute: "round(1391000000 / 0.3, -6)"
   fmt: ",.0f"
   expect: "4,637,000,000"
-- page: resources/how-big-is-the-solar-system-really
+- page: resources/grade-6-solar-system-and-scale-companion-investigation-pack
   what: Model distance of Earth (150 million km)
   compute: "150e9 / (1391e6 / 0.3)"
   fmt: ".1f"
   expect: "32.4"
-- page: resources/how-big-is-the-solar-system-really
+- page: resources/grade-6-solar-system-and-scale-companion-investigation-pack
   what: Model distance of Saturn (1,434 million km)
   compute: "1434e9 / (1391e6 / 0.3)"
   fmt: ".1f"
   expect: "309.3"
-- page: resources/how-big-is-the-solar-system-really
+- page: resources/grade-6-solar-system-and-scale-companion-investigation-pack
   what: Model size of Jupiter (139,820 km) in mm
   compute: "139820e6 / (1391e6 / 0.3)"
   fmt: ".1f"
   expect: "30.2"
-- page: resources/how-big-is-the-solar-system-really
+- page: resources/grade-6-solar-system-and-scale-companion-investigation-pack
   what: Neptune (4,495 million km) is under a kilometre at this scale; marble-Earth hook (2 cm) puts the Sun about 235 m away
   compute: "0.02 / 12742e3 * 149.6e9"
   fmt: ".0f"
@@ -211,10 +211,10 @@
   contains: ["6,476", "0.99 to 1.70 AU", "**Part A: Define habitability criteria**"]
   forbid: ["5,786", "0.95 to 1.37 AU", "Mars is at the outer edge", "0.95-1.37 AU"]
 
-# ---- the-rock-story ----
-- page: resources/the-rock-story
-  what: Template listen-for and parent summary replaced; scratch-test safety
-  contains: ["never taste or lick them", "You can classify a rock by its colour"]
+# ---- the-rock-story (merged into grade-6-rock-detectives-investigation, Dec 2026) ----
+- page: resources/grade-6-rock-detectives-investigation
+  what: Carried over from the-rock-story - rock biography writing task and scratch-test safety
+  contains: ["never taste or lick them", "### Part D: Write the Rock's Story", "do NOT tell students the rock types"]
   forbid: ["a earth science investigation", "Start with the table, not the formula"]
 
 # ---- the-population-crash ----
@@ -364,24 +364,24 @@
   contains: ["key-concepts:\n- Change", "within a minute or so"]
   forbid: ["What makes the disappearing candle worth investigating?", "simple example related to", "Students should reference the central question", "key_concept:", "| 8 (out) |", "16 g of candle wax burns and the balance shows"]
 
-# ---- the-earthquake-detective ----
-- page: resources/the-earthquake-detective
+# ---- the-earthquake-detective (merged into grade-7-earths-dynamic-crust-companion-investigation-pack, Dec 2026) ----
+- page: resources/grade-7-earths-dynamic-crust-companion-investigation-pack
   what: Epicentre distances from S-P gaps (8 km per second of gap)
   compute: "8 * 25"
   fmt: "d"
   expect: "200"
   contains: ["A 200 km (5 cm), B 240 km (6 cm), C 320 km (8 cm)", "**(300, 400)**"]
-- page: resources/the-earthquake-detective
+- page: resources/grade-7-earths-dynamic-crust-companion-investigation-pack
   what: Station A at (420, 560) is 200 km from (300, 400)
   compute: "math.dist((420, 560), (300, 400))"
   fmt: ".0f"
   expect: "200"
-- page: resources/the-earthquake-detective
+- page: resources/grade-7-earths-dynamic-crust-companion-investigation-pack
   what: Station C at (300, 80) is 320 km from (300, 400)
   compute: "math.dist((300, 80), (300, 400))"
   fmt: ".0f"
   expect: "320"
-- page: resources/the-earthquake-detective
+- page: resources/grade-7-earths-dynamic-crust-companion-investigation-pack
   what: Origin of the 8 km rule (vP 6, vS 3.5 km/s)
   compute: "1 / (1 / 3.5 - 1 / 6)"
   fmt: ".1f"

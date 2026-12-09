@@ -7,9 +7,6 @@
 
 # Thin maths pages that are real (not template shells) and are scheduled for rewrite or
 # merge in the maths plan, so they stay public until then.
-- page: resources/investigating-angle-sums-in-polygons
-  rule: shell-thin
-  reason: "investigating-* outline; maths plan Phase 2 rewrites it into a full page (feeds the polygon-angles lab)"
 - page: resources/investigating-circle-measurements
   rule: shell-thin
   reason: "investigating-* outline; maths plan Phase 2 rewrites or merges the investigating-* outlines"

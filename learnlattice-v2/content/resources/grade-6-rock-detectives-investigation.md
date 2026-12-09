@@ -33,7 +33,7 @@ difficulty: approaching
 duration: 2–3 lessons
 hook: "Nine rocks, no labels. Can you work out how each one was made just by looking closely?"
 warmup: "Pass round one rock per pair. In two minutes, write down as many observations as you can without naming it. Which of your observations could be measured or tested?"
-timeline: '0-10 min: Free sort of unlabelled rocks. | 10-20 min: Groups explain their systems. | 20-35 min: Introduce the three rock types; re-sort with evidence. | 35-50 min: Part A observations and classification. | Lessons 2-3: dichotomous key, porosity test and rock cycle tasks.'
+timeline: '0-10 min: Free sort of unlabelled rocks. | 10-20 min: Groups explain their systems. | 20-35 min: Introduce the three rock types; re-sort with evidence. | 35-50 min: Part A observations and classification. | Lessons 2-3: dichotomous key, porosity test, rock cycle tasks and the rock biography.'
 self_check:
 - level: Getting started
   items:
@@ -97,7 +97,7 @@ differentiated:
   exceeding: Complete Part C and explain the rock with crystals and layers.
 seo_title: "Rock Detectives | MYP Earth Science Crit A & Crit B"
 seo_description: "Every rock tells a story. Students classify mystery rocks from their own observations, build a dichotomous key and plan a porosity test. MYP Criteria A and B, Grade 6."
-lastmod: 2026-12-05
+lastmod: 2026-12-09
 ---
 
 
@@ -138,18 +138,24 @@ The classification system exists because the *process of formation* determines t
 1. The rock cycle shows how rocks transform from one type to another through geological processes. Draw a complete rock cycle diagram showing all possible pathways.
 2. A student finds a rock with visible crystals AND layers. They say it must be two types at once. Explain why this observation is possible and what it reveals about the rock's history.
 
+### Part D: Write the Rock's Story (Criterion A, writing task)
+Choose one rock from your set. Write its biography, from its origin to how it ended up on your desk. Use the rock cycle to trace at least three stages in its journey, and name the process at each step (for example: "I was born in a volcano... I was worn into grains by a river... I was buried and squeezed..."). For each stage, say what evidence you would expect to see in the rock today.
+
 **Teacher answer for Part C, question 2:** the rock is most likely metamorphic, such as gneiss. Heat and pressure made new crystals grow in solid rock and squeezed them into bands, so it shows crystals and layering at once. Its history might be: an igneous or sedimentary rock was buried deep, heated and squeezed, but did not melt. It is one rock type with a two-stage history, not two types at once.
 
 ---
 
 ## Teaching Notes
 
-Rock kits can be bought cheaply or assembled from garden centres and geological suppliers. If you don't have rocks, high-resolution photographs work, but physical rocks are far more engaging. The [crystals virtual lab](/labs/crystals/) shows why cooling rate controls crystal size.
+Rock kits can be bought cheaply or assembled from garden centres and geological suppliers. Label the samples with letters (A, B, C...) and do NOT tell students the rock types: let them discover the categories through observation, so classification is a thinking skill, not a vocabulary exercise. If you don't have rocks, high-resolution photographs work, but physical rocks are far more engaging. The [crystals virtual lab](/labs/crystals/) shows why cooling rate controls crystal size.
 
 ## Safety
 
-- Hardness testing: scratch rocks with a steel nail or a coin on a tray, not on glass plates, and wear eye protection in case chips fly.
+- Hardness testing: scratch rocks with a steel nail or a coin on a tray, not on glass plates, scratching away from your body, and wear eye protection in case chips fly. Handle the nail point carefully.
+- Do not hit or break the rocks, and never taste or lick them.
 - If you add the limestone test (a drop of dilute hydrochloric acid fizzes on limestone and marble), it should be a teacher demonstration or done with eye protection and a dropper of dilute acid (0.5 mol/dm³ or weaker). Rinse the rock and any spills with water.
 - Wash hands after handling rocks and soil samples.
 
 The key teaching move is letting students create their OWN classification system before introducing the scientific one. When they discover that "how it formed" is a more useful organising principle than "what colour it is", they understand why scientists classify the way they do.
+
+**EAL scaffold:** the rock biography in Part D is a strong task for EAL students. It turns technical knowledge into a story, which is far more accessible than labelling a diagram, and "I was born in a volcano..." is more memorable than "igneous rocks form from cooling magma".

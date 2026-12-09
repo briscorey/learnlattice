@@ -265,3 +265,9 @@
   what: Hofmann spelling, electrode equations in sodium sulfate, safer electrolyte advice
   contains: ["Hofmann voltameter", "\\mathrm{2H_2O + 2e^- \\rightarrow H_2 + 2OH^-}", "\\mathrm{2H_2O \\rightarrow O_2 + 4H^+ + 4e^-}", "Avoid sodium hydroxide solution", "Test only one test tube of gas at a time"]
   forbid: ["Hoffman", "or dilute sodium hydroxide (NaOH) also work", "sulfuric acid or sodium hydroxide (about 0.5 mol/dm³)"]
+
+# ---------------------------------------------------------------- title protection (Dec 2026)
+- page: resources/density-and-floating-investigation
+  what: Title and seo_title lead with the search phrase "Density and Floating" (the page was briefly retitled "The Sinking Orange")
+  contains: ['title: "Density and Floating: The Sinking Orange', 'seo_title: "Density and Floating: The Sinking Orange']
+  forbid: ['title: "The Sinking Orange"']
