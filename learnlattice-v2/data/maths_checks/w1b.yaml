@@ -1,0 +1,192 @@
+# Batch 5 (w1b) flagship upgrades: craters, dead or alive, feather and hammer, bouncing ball exemplar,
+# scaling the solar system IDU. Numbers are recomputed from the data printed on each page.
+
+# ---- why-do-craters-look-like-that ----
+- page: resources/why-do-craters-look-like-that
+  what: Class crater means (20 to 100 cm), with the packed-flour anomaly (4.6 cm at 80 cm) left out
+  compute: "[round(sum(t)/len(t), 1) for t in ([4.1, 3.9, 4.0], [4.7, 4.9, 4.7], [5.3, 5.2, 5.3], [5.7, 5.7], [6.0, 5.9, 6.1])]"
+  fmt: "Means: 20 cm {0[0]} cm; 40 cm {0[1]} cm; 60 cm {0[2]} cm; 80 cm {0[3]} cm; 100 cm {0[4]} cm"
+  expect: "Means: 20 cm 4.0 cm; 40 cm 4.8 cm; 60 cm 5.3 cm; 80 cm 5.7 cm; 100 cm 6.0 cm"
+  contains: ["| 80 | 5.7 | 5.7 | 4.6 |", "fourth root of the energy"]
+- page: resources/why-do-craters-look-like-that
+  what: With the anomaly included the 80 cm mean drops to 5.3 cm (the dip in the level 3-4 sample)
+  compute: "round((5.7 + 5.7 + 4.6) / 3, 1)"
+  fmt: "80 cm gives {} cm"
+  expect: "80 cm gives 5.3 cm"
+- page: resources/why-do-craters-look-like-that
+  what: Doubling the height widens the crater about 1.2 times (20 to 40 cm, 40 to 80 cm)
+  compute: "(round(4.8 / 4.0, 2), round(5.7 / 4.8, 2))"
+  fmt: "4.8 ÷ 4.0 = {0[0]} times wider. 40 to 80 cm: 5.7 ÷ 4.8 = {0[1]} times wider"
+  expect: "4.8 ÷ 4.0 = 1.2 times wider. 40 to 80 cm: 5.7 ÷ 4.8 = 1.19 times wider"
+- page: resources/why-do-craters-look-like-that
+  what: Five times the height (energy) gives 1.5 times the diameter, the fourth root of 5
+  compute: "(6.0 / 4.0, round(5 ** 0.25, 1))"
+  fmt: "Diameter: 6.0 ÷ 4.0 = {0[0]} times bigger"
+  expect: "Diameter: 6.0 ÷ 4.0 = 1.5 times bigger"
+  contains: ["5^{1/4} \\approx 1.5"]
+- page: resources/why-do-craters-look-like-that
+  what: Energy of a 5 g marble dropped 1.00 m, E = mgh
+  compute: "0.005 * 9.8 * 1.00"
+  fmt: "= {:.3f} J (49 mJ)"
+  expect: "= 0.049 J (49 mJ)"
+- page: resources/why-do-craters-look-like-that
+  what: Landing speeds from 100 cm and 20 cm, v = sqrt(2gh)
+  compute: "(round(math.sqrt(2 * 9.8 * 1.00), 1), round(math.sqrt(2 * 9.8 * 0.20), 1))"
+  fmt: "it lands at about {0[0]} m/s. From 20 cm it lands at about {0[1]} m/s with 9.8 mJ"
+  expect: "it lands at about 4.4 m/s. From 20 cm it lands at about 2.0 m/s with 9.8 mJ"
+- page: resources/why-do-craters-look-like-that
+  what: A 20 km/s impact is about 4,500 times faster than the marble, so about 20 million times the energy per kilogram
+  compute: "(round(20000 / 4.4, -2), round((20000 / 4.4) ** 2 / 1e6, -1))"
+  fmt: "20,000 ÷ 4.4 ≈ {0[0]:,.0f} times faster"
+  expect: "20,000 ÷ 4.4 ≈ 4,500 times faster"
+  contains: ["4,500² ≈ 20 million times more energy"]
+- page: resources/why-do-craters-look-like-that
+  what: Prediction from 200 cm, one more doubling of 6.0 cm
+  compute: "round(6.0 * 1.19)"
+  fmt: "about 6.0 × 1.19 ≈ {} cm"
+  expect: "about 6.0 × 1.19 ≈ 7 cm"
+  forbid: ["Students drop from 4+ heights", "a 85 km crater"]
+
+# ---- forces-and-falling-investigation ----
+- page: resources/forces-and-falling-investigation
+  what: Apollo 15 hammer (1.32 kg) weight on Earth and the Moon
+  compute: "(round(1.32 * 9.8, 1), round(1.32 * 1.6, 1))"
+  fmt: "W = 1.32 \\times 1.6 \\approx {0[1]}"
+  expect: "W = 1.32 \\times 1.6 \\approx 2.1"
+  contains: ["W = 1.32 \\times 9.8 \\approx 12.9"]
+- page: resources/forces-and-falling-investigation
+  what: Class means for the balls (Table 1)
+  compute: "[round(sum(t)/3, 2) for t in ([0.64, 0.65, 0.63], [0.63, 0.64, 0.65], [0.64, 0.63, 0.65], [0.67, 0.66, 0.68])]"
+  fmt: "golf ball {0[0]:.2f} s; small plasticine {0[1]:.2f} s; large plasticine {0[2]:.2f} s; table-tennis ball {0[3]:.2f} s"
+  expect: "golf ball 0.64 s; small plasticine 0.64 s; large plasticine 0.64 s; table-tennis ball 0.67 s"
+- page: resources/forces-and-falling-investigation
+  what: Class means for the nested paper cases (Table 2)
+  compute: "[round(sum(t)/3, 2) for t in ([2.21, 2.15, 2.20], [1.60, 1.57, 1.62], [1.34, 1.36, 1.32], [1.19, 1.21, 1.18])]"
+  fmt: "1 case {0[0]:.2f} s; 2 cases {0[1]:.2f} s; 3 cases {0[2]:.2f} s; 4 cases {0[3]:.2f} s"
+  expect: "1 case 2.19 s; 2 cases 1.60 s; 3 cases 1.34 s; 4 cases 1.19 s"
+- page: resources/forces-and-falling-investigation
+  what: No-air fall time for 2.00 m on Earth
+  compute: "math.sqrt(2 * 2.00 / 9.8)"
+  fmt: "t = \\sqrt{{2 \\times 2.00 \\div 9.8}} \\approx {:.2f}"
+  expect: "t = \\sqrt{2 \\times 2.00 \\div 9.8} \\approx 0.64"
+- page: resources/forces-and-falling-investigation
+  what: Fall time for 2.00 m on the Moon (g = 1.6 N/kg)
+  compute: "math.sqrt(2 * 2.00 / 1.6)"
+  fmt: "√(2 × 2.00 ÷ 1.6) = √2.5 ≈ {:.2f} s"
+  expect: "√(2 × 2.00 ÷ 1.6) = √2.5 ≈ 1.58 s"
+- page: resources/forces-and-falling-investigation
+  what: Golf ball is about 17 times the mass of the table-tennis ball; quick-check weights
+  compute: "(round(46 / 2.7), 2 * 9.8, 0.5 * 9.8)"
+  fmt: "its weight is {0[0]} times smaller"
+  expect: "its weight is 17 times smaller"
+  contains: ["2 × 9.8 = 19.6 N and 0.5 × 9.8 = 4.9 N"]
+- page: resources/forces-and-falling-investigation
+  what: Rough terminal velocity of one paper case from Table 2
+  compute: "2.00 / 2.19"
+  fmt: "about 2.00 ÷ 2.19 ≈ {:.1f} m/s"
+  expect: "about 2.00 ÷ 2.19 ≈ 0.9 m/s"
+  forbid: ["Part C: Criterion A: Knowing and understanding (Levels 5–8)", "Tiered Tasks"]
+
+# ---- criterion-b-exemplar-bouncing-ball ----
+- page: resources/criterion-b-exemplar-bouncing-ball
+  what: Means of the three trials keep the original means (12, 23, 36, 47, 59 cm)
+  compute: "[sum(t) // 3 for t in ([11, 12, 13], [22, 24, 23], [35, 37, 36], [46, 49, 46], [58, 61, 58])]"
+  fmt: "Means: {0[0]}, {0[1]}, {0[2]}, {0[3]}, {0[4]} cm. Ranges: 2, 2, 2, 3, 3 cm."
+  expect: "Means: 12, 23, 36, 47, 59 cm. Ranges: 2, 2, 2, 3, 3 cm."
+- page: resources/criterion-b-exemplar-bouncing-ball
+  what: Ranges of the trials
+  compute: "[max(t) - min(t) for t in ([11, 12, 13], [22, 24, 23], [35, 37, 36], [46, 49, 46], [58, 61, 58])]"
+  fmt: "Ranges: {0[0]}, {0[1]}, {0[2]}, {0[3]}, {0[4]} cm."
+  expect: "Ranges: 2, 2, 2, 3, 3 cm."
+- page: resources/criterion-b-exemplar-bouncing-ball
+  what: Bounce ratios in the answer key
+  compute: "[round(b / d, 3) for d, b in ((20, 12), (40, 23), (60, 36), (80, 47), (100, 59))]"
+  fmt: "| 40 | 23 | 2 | {0[1]:.3f} |"
+  expect: "| 40 | 23 | 2 | 0.575 |"
+  contains: ["| 20 | 12 | 2 | 0.600 |", "| 60 | 36 | 2 | 0.600 |", "| 80 | 47 | 3 | 0.588 |", "| 100 | 59 | 3 | 0.590 |", "they span 0.575 to 0.600 (a range of 0.025)"]
+- page: resources/criterion-b-exemplar-bouncing-ball
+  what: Least-squares gradient through the origin, sum(xy) / sum(x^2)
+  compute: "(sum(d * b for d, b in ((20, 12), (40, 23), (60, 36), (80, 47), (100, 59))), sum(d * d for d in (20, 40, 60, 80, 100)))"
+  fmt: "\\frac{{{0[0]}}}{{{0[1]}}} = 0.59"
+  expect: "\\frac{12980}{22000} = 0.59"
+- page: resources/criterion-b-exemplar-bouncing-ball
+  what: A 1 cm reading error at the 20 cm drop changes the ratio by 0.05
+  compute: "1 / 20"
+  fmt: "changes the ratio by {:.2f}"
+  expect: "changes the ratio by 0.05"
+  forbid: ["0.591", "Part (i):** Describe the relationship"]
+
+# ---- dead-or-alive-biology-investigation ----
+- page: resources/dead-or-alive-biology-investigation
+  what: Mean bubbles per minute for the class yeast tubes
+  compute: "[round(sum(t)/3, 1) for t in ([31, 35, 33], [2, 1, 2], [0, 0, 0], [0, 1, 0], [0, 0, 0], [12, 11, 13])]"
+  fmt: "Means: A {0[0]:.0f} bubbles per minute; B {0[1]} (about 2); C {0[2]:.0f}; D {0[3]} (about 0); E {0[4]:.0f}; A at 20 °C {0[5]:.0f}."
+  expect: "Means: A 33 bubbles per minute; B 1.7 (about 2); C 0; D 0.3 (about 0); E 0; A at 20 °C 12."
+- page: resources/dead-or-alive-biology-investigation
+  what: Class counts agree with the yeast virtual lab model (12 x 2^((T-20)/10) / (1 + e^((T-45)/3))) at 20 and 35 degrees C
+  compute: "(round(12 * 2 ** 0 / (1 + math.exp(-25 / 3))), round(12 * 2 ** 1.5 / (1 + math.exp(-10 / 3))))"
+  fmt: "a mean of {0[1]} bubbles a minute"
+  expect: "a mean of 33 bubbles a minute"
+  contains: ["12 a minute at 20 °C against 33 at 35 °C"]
+- page: resources/dead-or-alive-biology-investigation
+  what: Sugar solution 5 g in 50 cm3 is 10%
+  compute: "100 * 5 / 50"
+  fmt: "in 50 cm³ of {:.0f}% sugar solution"
+  expect: "in 50 cm³ of 10% sugar solution"
+  contains: ["In 2010, researchers at the Scripps Research Institute", "Nobel Prize in 1997", "germinated in 2005"]
+  forbid: ["A stopped heart that will restart with a defibrillator", "Reflecting and evaluating"]
+
+# ---- scaling-the-solar-system-idu ----
+- page: resources/scaling-the-solar-system-idu
+  what: Basketball-Sun scale factor and scale
+  compute: "(0.24 / 1.392e9, 1.392e9 / 0.24 / 1e9)"
+  fmt: "a scale of about 1 to {0[1]:.1f} billion"
+  expect: "a scale of about 1 to 5.8 billion"
+  contains: ["\\approx 1.72 \\times 10^{-10}"]
+- page: resources/scaling-the-solar-system-idu
+  what: Model diameters (mm) from the page's diameters
+  compute: "[round(d * 1000 * 0.24 / 1.392e9 * 1000, 2) for d in (4879, 12104, 12756, 6792, 142984, 120536, 51118, 49528)]"
+  fmt: "| Mercury | {0[0]} mm |"
+  expect: "| Mercury | 0.84 mm |"
+  contains: ["| Venus | 2.1 mm |", "| Earth | 2.2 mm |", "| Mars | 1.2 mm |", "| Jupiter | 24.7 mm |", "| Saturn | 20.8 mm |", "| Uranus | 8.8 mm |", "| Neptune | 8.5 mm |"]
+- page: resources/scaling-the-solar-system-idu
+  what: Model distances (m) from the page's distances
+  compute: "[round(d * 1e9 * 0.24 / 1.392e9, 1) for d in (57.9, 108.2, 149.6, 227.9, 778.6, 1433.5, 2872.5, 4495.1)]"
+  fmt: "| 0.84 mm | {0[0]:.1f} m |"
+  expect: "| 0.84 mm | 10.0 m |"
+  contains: ["| 2.1 mm | 18.7 m |", "| 2.2 mm | 25.8 m |", "| 1.2 mm | 39.3 m |", "| 24.7 mm | 134.2 m |", "| 20.8 mm | 247.2 m |", "| 8.8 mm | 495.3 m |", "| 8.5 mm | 775.0 m |", "about 780 m to 2 significant figures"]
+- page: resources/scaling-the-solar-system-idu
+  what: Distances in AU and the ratios of successive distances
+  compute: "([round(d / 149.6, 2) for d in (57.9, 108.2, 149.6, 227.9, 778.6, 1433.5, 2872.5, 4495.1)], [round(b / a, 2) for a, b in zip((57.9, 108.2, 149.6, 227.9, 778.6, 1433.5, 2872.5), (108.2, 149.6, 227.9, 778.6, 1433.5, 2872.5, 4495.1))])"
+  fmt: "Venus {0[1][0]}, Earth {0[1][1]}, Mars {0[1][2]}, Jupiter {0[1][3]}, Saturn {0[1][4]}, Uranus {0[1][5]:.2f}, Neptune {0[1][6]}"
+  expect: "Venus 1.87, Earth 1.38, Mars 1.52, Jupiter 3.42, Saturn 1.84, Uranus 2.00, Neptune 1.56"
+  contains: ["Mercury 0.39, Venus 0.72, Earth 1.00, Mars 1.52, Jupiter 5.20, Saturn 9.58, Uranus 19.20, Neptune 30.05"]
+- page: resources/scaling-the-solar-system-idu
+  what: Titius-Bode values and Ceres at 414 million km
+  compute: "([(n + 4) / 10 for n in (0, 3, 6, 12, 24, 48, 96, 192, 384)], round(414 / 149.6, 2))"
+  fmt: "Ceres: 414 ÷ 149.6 ≈ {0[1]} AU"
+  expect: "Ceres: 414 ÷ 149.6 ≈ 2.77 AU"
+  contains: ["The rule gives 0.4, 0.7, 1.0, 1.6, 2.8, 5.2, 10.0, 19.6, 38.8"]
+- page: resources/scaling-the-solar-system-idu
+  what: Light time to Earth, and the speed of light in the model
+  compute: "(149.6e9 / 2.998e8, 299792458 * 0.24 / 1.392e9)"
+  fmt: "≈ {0[0]:.0f} s, about 8 minutes 19 seconds. In the model light moves about {0[1]:.2f} m/s"
+  expect: "≈ 499 s, about 8 minutes 19 seconds. In the model light moves about 0.05 m/s"
+- page: resources/scaling-the-solar-system-idu
+  what: Earth drawn on a 28 cm page with Neptune at the edge
+  compute: "(0.28 / 4495.1e9, 0.28 / 4495.1e9 * 12756e3 * 1000)"
+  fmt: "so Earth would be about {0[1]:.4f} mm across"
+  expect: "so Earth would be about 0.0008 mm across"
+- page: resources/scaling-the-solar-system-idu
+  what: Proxima Centauri in the model, and compared with Mars
+  compute: "(round(4.24 * 9.461e15 * 0.24 / 1.392e9 / 1000, -2), round(4.24 * 9.461e15 / 227.9e9, -3))"
+  fmt: "about {0[1]:,.0f} times further away than Mars"
+  expect: "about 176,000 times further away than Mars"
+  contains: ["≈ 6,900 km", "Neptune would be nearly 800 metres away"]
+- page: resources/scaling-the-solar-system-idu
+  what: Sun is about 109 Earths wide, about 1.3 million Earths by volume; 100 m field scale
+  compute: "(round(1392000 / 12756), round((1392000 / 12756) ** 3 / 1e6, 1), 100 / 4495.1e9 * 12756e3 * 1000)"
+  fmt: "about {0[1]} million Earths would fit inside it"
+  expect: "about 1.3 million Earths would fit inside it"
+  contains: ["Sun is about 109 Earths wide", "Earth about 0.3 mm"]
+  forbid: ["Extend with your own question. Prove why your formula must work"]

@@ -1,0 +1,89 @@
+{{- /* Dead or alive: four cards from the page's suggested matrix (dried yeast, candle flame, virus, growing salt
+     crystal) are checked against M R S G R E N and cells; ticks, crosses and question marks pop in row by row and a
+     verdict badge appears. Beside them two tubes from Part C: dried yeast + sugar solution at 35 °C streams bubbles
+     (class mean 33 per minute) and turns limewater cloudy; boiled yeast + sugar solution stays still (0).
+     pack-check: "| Dried yeast | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Alive (dormant) |" "| Candle flame | ? | ✗ | ? | ? | ? | ? | ? | ✗ | Not alive |" "| Virus | ✗ | ✗ | ✗ | ✗ | ? | ✗ | ✗ | ✗ | Uncertain or not alive |" "| Growing salt crystal | ✗ | ✗ | ✗ | ? | ✗ | ✗ | ✗ | ✗ | Not alive |" "| A | Dried yeast + sugar solution, 35 °C | 31 | 35 | 33 |" "| D | Boiled yeast + sugar solution, 35 °C | 0 | 1 | 0 |" "A 33 bubbles per minute" */ -}}
+{{- $cols := slice "M" "R" "S" "G" "R" "E" "N" "Cells" -}}
+{{- $rows := slice
+  (slice "Dried yeast" "x y y y y y y y" "Alive" "#16A34A" "🍞")
+  (slice "Candle flame" "q x q q q q q x" "Not alive" "#DC2626" "🕯️")
+  (slice "Virus" "x x x x q x x x" "Uncertain" "#D97706" "🦠")
+  (slice "Salt crystal" "x x x q x x x x" "Not alive" "#DC2626" "🧂") -}}
+<style>
+.pk--alive-check{--pk-c:#15803D;--pk-c2:#DB2777;--pk-w:#DCFCE7}
+html.dark .pk--alive-check{--pk-c:#86EFAC;--pk-c2:#F9A8D4;--pk-w:rgba(134,239,172,.14)}
+.pv-ac .ac-panel{fill:color-mix(in srgb,#22C55E 6%,var(--pv-paper))}
+.pv-ac .ac-col{font-size:12px;font-weight:700;fill:#fff}
+.pv-ac .ac-name{font-size:11px;font-weight:700;fill:var(--pv-ink)}
+.pv-ac .ac-y{fill:#16A34A}.pv-ac .ac-x{fill:#DC2626}.pv-ac .ac-q{fill:#F59E0B}
+.pv-ac .ac-mk{font-size:13px;font-weight:700;fill:#fff}
+.pv-ac .ac-ver{font-size:10.5px;font-weight:700;fill:#fff}
+.pv-ac .ac-head{font-size:12.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-ac .ac-sm{font-size:10.5px;fill:var(--pv-muted)}
+.pv-ac .ac-glass{fill:color-mix(in srgb,#fff 50%,transparent);stroke:var(--pv-ink);stroke-width:1.8}
+html.dark .pv-ac .ac-glass{fill:rgba(255,255,255,.05)}
+.pv-ac .ac-live{fill:#FCD34D}
+.pv-ac .ac-dead{fill:#D6D3D1}
+.pv-ac .ac-froth{fill:#FEF3C7;stroke:#F59E0B;stroke-width:.8}
+.pv-ac .ac-bath{fill:#7DD3FC;opacity:.35}
+.pv-ac .ac-bub{fill:#fff;stroke:#0EA5E9;stroke-width:1}
+.pv-ac .ac-lime{fill:#E0F2FE;stroke:#64748B;stroke-width:1.4}
+.pv-ac .ac-cloud{fill:#F8FAFC}
+.pv-ac .ac-count{font-size:15px;font-weight:700}
+.pv.is-armed .ac-bub{animation:acRise 1.4s linear var(--d) 3 both}
+@keyframes acRise{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-70px)}}
+.pv.is-armed .ac-cloud{animation:acCloud 2.5s ease-in 2.2s both}
+@keyframes acCloud{from{opacity:0}to{opacity:.95}}
+</style>
+<div class="pv pv-ac" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-ac-t pv-ac-d">
+    <title id="pv-ac-t">Alive or not? Checking cards against MRS GREN and cells</title>
+    <desc id="pv-ac-d">A grid checks four cards against movement, respiration, sensitivity, growth, reproduction, excretion, nutrition and cells. Dried yeast: no movement, every other characteristic yes, made of cells: alive. Candle flame: partly shows most, no respiration, no cells: not alive. Virus: only partly reproduces, no cells: uncertain. Salt crystal: only partly grows: not alive. Beside the grid, a tube of dried yeast in warm sugar solution streams bubbles, a mean of 33 per minute, and turns limewater cloudy; a tube of boiled yeast makes no bubbles.</desc>
+    <rect class="ac-panel" x="4" y="4" width="252" height="292" rx="16"/>
+    {{- range $j, $c := $cols }}
+      {{- $x := add 86 (mul $j 19) }}
+    <rect x="{{ sub $x 9 }}" y="14" width="{{ if eq $j 7 }}30{{ else }}18{{ end }}" height="20" rx="6" style="fill:{{ index (slice "#7C3AED" "#DB2777" "#EA580C" "#16A34A" "#0EA5E9" "#CA8A04" "#2563EB" "#0F766E") $j }}"/>
+    <text class="ac-col" x="{{ if eq $j 7 }}{{ add $x 6 }}{{ else }}{{ $x }}{{ end }}" y="28" text-anchor="middle" style="{{ if eq $j 7 }}font-size:9.5px{{ end }}">{{ $c }}</text>
+    {{- end }}
+    {{- range $i, $r := $rows }}
+      {{- $y := add 46 (mul $i 62) }}
+    <text x="12" y="{{ add $y 19 }}" style="font-size:17px">{{ index $r 4 }}</text>
+    <text class="ac-name" x="34" y="{{ add $y 16 }}">{{ index (split (index $r 0) " ") 0 }}</text>
+    <text class="ac-name" x="34" y="{{ add $y 29 }}">{{ delimit (after 1 (split (index $r 0) " ")) " " }}</text>
+    <g class="pv-a" style="--d:{{ printf "%.2f" (add 0.3 (mul 0.55 (float $i))) }}s">
+      {{- range $j, $m := split (index $r 1) " " }}
+        {{- $x := add 86 (mul $j 19) }}{{ if eq $j 7 }}{{ $x = add $x 6 }}{{ end }}
+      <circle class="ac-{{ $m }}" cx="{{ $x }}" cy="{{ add $y 12 }}" r="8"/><text class="ac-mk" x="{{ $x }}" y="{{ add $y 16 }}" text-anchor="middle">{{ cond (eq $m "y") "✓" (cond (eq $m "x") "✗" "?") }}</text>
+      {{- end }}
+    </g>
+    <g class="pv-a" style="--d:{{ printf "%.2f" (add 0.8 (mul 0.55 (float $i))) }}s">
+      <rect x="{{ if eq $i 0 }}92{{ else }}86{{ end }}" y="{{ add $y 26 }}" width="{{ if eq $i 0 }}56{{ else }}68{{ end }}" height="18" rx="9" style="fill:{{ index $r 3 }}"/>
+      <text class="ac-ver" x="{{ if eq $i 0 }}120{{ else }}120{{ end }}" y="{{ add $y 39 }}" text-anchor="middle">{{ index $r 2 }}</text>
+    </g>
+    {{- end }}
+
+    <text class="ac-head" x="312" y="22" text-anchor="middle">Yeast at 35 °C</text>
+    <rect class="ac-bath" x="262" y="150" width="132" height="94" rx="10"/>
+    {{- range $k, $t := slice (slice 284 "ac-live" "A: yeast|+ sugar" "33" "#16A34A") (slice 348 "ac-dead" "D: boiled|yeast" "0" "#64748B") }}
+      {{- $x := index $t 0 }}
+    <rect class="{{ index $t 1 }}" x="{{ sub $x 13 }}" y="150" width="26" height="70"/>
+      {{- if eq $k 0 }}<rect class="ac-froth" x="{{ sub $x 13 }}" y="143" width="26" height="9" rx="3"/>{{ end }}
+    <path class="ac-glass" d="M{{ sub $x 14 }} 96 v124 a14 14 0 0 0 28 0 v-124"/>
+    <rect x="{{ sub $x 16 }}" y="88" width="32" height="10" rx="2" fill="#7C2D12"/>
+      {{- if eq $k 0 }}
+        {{- range $q := seq 0 7 }}
+    <circle class="ac-bub" style="--d:{{ printf "%.2f" (add 0.6 (mul 0.18 (float $q))) }}s" cx="{{ add (sub $x 7) (mul (mod $q 3) 7) }}" cy="{{ sub 214 (mul (mod $q 4) 6) }}" r="{{ add 2 (mod $q 2) }}"/>
+        {{- end }}
+      {{- end }}
+    <text class="ac-sm" x="{{ $x }}" y="256" text-anchor="middle">{{ index (split (index $t 2) "|") 0 }}</text><text class="ac-sm" x="{{ $x }}" y="268" text-anchor="middle">{{ index (split (index $t 2) "|") 1 }}</text>
+    <text class="ac-count pv-a" style="--d:3.0s;fill:{{ index $t 4 }}" x="{{ $x }}" y="288" text-anchor="middle">{{ index $t 3 }}/min</text>
+    {{- end }}
+    <!-- limewater for tube A -->
+    <path d="M298 92 q20 -40 66 -40" fill="none" stroke="var(--pv-muted)" stroke-width="2"/>
+    <rect class="ac-lime" x="364" y="40" width="24" height="44" rx="6"/>
+    <rect class="ac-cloud" x="366" y="56" width="20" height="26" rx="4"/>
+    <text class="ac-sm" x="376" y="36" text-anchor="middle">limewater</text>
+    <text class="ac-sm pv-a" style="--d:4.2s;font-weight:700;fill:#0F766E" x="300" y="56" text-anchor="middle">cloudy: CO₂!</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the alive or not animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

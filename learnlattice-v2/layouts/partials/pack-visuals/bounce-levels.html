@@ -1,0 +1,69 @@
+{{- /* Bouncing ball exemplar: the page's mean bounce heights (12, 23, 36, 47 and 59 cm for drops of 20 to 100 cm)
+     pop onto a graph, each with its ratio chip (0.600, 0.575, 0.600, 0.588, 0.590), then the proportional line
+     through the origin draws in (gradient 0.59). Three response cards light up in turn: A 3–4 "higher, higher",
+     B 5–6 the y = mx + c model with its 0.25 cm intercept, C 7–8 the ratio for every row.
+     pack-check: "| 20 | 11 | 12 | 13 |" "| 40 | 22 | 24 | 23 |" "| 60 | 35 | 37 | 36 |" "| 80 | 46 | 49 | 46 |" "| 100 | 58 | 61 | 58 |" "| 40 | 23 | 2 | 0.575 |" "| 80 | 47 | 3 | 0.588 |" "47 ÷ 80 = 0.5875" "bounce height ≈ 0.59 × drop height" */ -}}
+{{- $h := slice 20 40 60 80 100 -}}
+{{- $b := slice 12 23 36 47 59 -}}
+{{- $r := slice "0.600" "0.575" "0.600" "0.588" "0.590" -}}
+{{- $ox := 40.0 -}}{{- $oy := 262.0 -}}{{- $sx := 1.85 -}}{{- $sy := 2.9 -}}
+<style>
+.pk--bounce-levels{--pk-c:#16A34A;--pk-c2:#2563EB;--pk-w:#DCFCE7}
+html.dark .pk--bounce-levels{--pk-c:#86EFAC;--pk-c2:#93C5FD;--pk-w:rgba(134,239,172,.14)}
+.pv-bl .bl-panel{fill:color-mix(in srgb,#22C55E 7%,var(--pv-paper))}
+.pv-bl .bl-grid line{stroke:var(--pv-line);stroke-width:1;stroke-dasharray:3 4}
+.pv-bl .bl-lab{font-size:10.5px;fill:var(--pv-muted)}
+.pv-bl .bl-pt{fill:#C6E03A;stroke:#4D7C0F;stroke-width:1.6}
+.pv-bl .bl-line{fill:none;stroke:#16A34A;stroke-width:3;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:0}
+.pv-bl .bl-chip{fill:#FEF3C7;stroke:#D97706;stroke-width:1}
+html.dark .pv-bl .bl-chip{fill:rgba(217,119,6,.25)}
+.pv-bl .bl-rt{font-size:10px;font-weight:700;fill:#92400E}
+html.dark .pv-bl .bl-rt{fill:#FDE68A}
+.pv-bl .bl-head{font-size:12.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-bl .bl-card{stroke-width:1.6}
+.pv-bl .bl-badge{font-size:12px;font-weight:700;fill:#fff}
+.pv-bl .bl-ct{font-size:11px;fill:var(--pv-ink)}
+.pv-bl .bl-ctb{font-size:11px;font-weight:700;fill:var(--pv-ink)}
+.pv-bl .bl-eq{font-size:11.5px;font-weight:700;fill:#16A34A}
+html.dark .pv-bl .bl-eq{fill:#86EFAC}
+.pv.is-armed .bl-line{animation:blDraw 1.2s ease-out 2.1s both}
+@keyframes blDraw{from{stroke-dashoffset:240}to{stroke-dashoffset:0}}
+</style>
+<div class="pv pv-bl" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-bl-t pv-bl-d">
+    <title id="pv-bl-t">One data set, three levels of processing</title>
+    <desc id="pv-bl-d">A graph of mean bounce height against drop height: 12, 23, 36, 47 and 59 cm for drops of 20, 40, 60, 80 and 100 cm. Above each point a chip shows the bounce ratio: 0.600, 0.575, 0.600, 0.588 and 0.590. A straight line through the origin with gradient 0.59 draws through the points. Three response cards: A at level 3–4 says higher drops give higher bounces; B at level 5–6 fits y = 0.5875x + 0.25; C at level 7–8 tests the ratio for every row and finds it is about 0.59.</desc>
+    <rect class="bl-panel" x="4" y="4" width="236" height="292" rx="16"/>
+    <text class="bl-head" x="122" y="24" text-anchor="middle">Mean bounce vs drop (cm)</text>
+    <g class="bl-grid">
+      {{- range $v := slice 20 40 60 }}<line x1="{{ $ox }}" x2="232" y1="{{ sub $oy (mul (float $v) $sy) }}" y2="{{ sub $oy (mul (float $v) $sy) }}"/>{{ end }}
+    </g>
+    {{- range $v := slice 0 20 40 60 }}<text class="bl-lab" x="{{ sub $ox 5 }}" y="{{ add (sub $oy (mul (float $v) $sy)) 4 }}" text-anchor="end">{{ $v }}</text>{{ end }}
+    {{- range $v := $h }}<text class="bl-lab" x="{{ add $ox (mul (float $v) $sx) }}" y="{{ add $oy 15 }}" text-anchor="middle">{{ $v }}</text>{{ end }}
+    <line class="pv-axis" x1="{{ $ox }}" x2="232" y1="{{ $oy }}" y2="{{ $oy }}"/>
+    <line class="pv-axis" x1="{{ $ox }}" x2="{{ $ox }}" y1="{{ $oy }}" y2="40"/>
+    <text class="bl-lab" x="138" y="292" text-anchor="middle">drop height</text>
+    <path class="bl-line" d="M{{ $ox }} {{ $oy }} L{{ add $ox (mul 110.0 $sx) }} {{ sub $oy (mul 64.9 $sy) }}"/>
+    <text class="bl-eq pv-a" style="--d:3.2s" x="60" y="70">bounce ≈ 0.59 × drop</text>
+    {{- range $i, $v := $h }}
+      {{- $x := add $ox (mul (float $v) $sx) }}{{ $y := sub $oy (mul (float (index $b $i)) $sy) }}
+    <circle class="bl-pt pv-a pv-pop" style="--d:{{ printf "%.2f" (add 0.5 (mul 0.2 (float $i))) }}s" cx="{{ $x }}" cy="{{ $y }}" r="6"/>
+    <g class="pv-a" style="--d:{{ printf "%.2f" (add 1.3 (mul 0.15 (float $i))) }}s">
+      <rect class="bl-chip" x="{{ sub $x 17 }}" y="{{ add $y 10 }}" width="34" height="16" rx="8"/>
+      <text class="bl-rt" x="{{ $x }}" y="{{ add $y 22 }}" text-anchor="middle">{{ index $r $i }}</text>
+    </g>
+    {{- end }}
+
+    {{- range $i, $c := slice (slice "A" "3–4" "#F97316" "Higher drop," "higher bounce.") (slice "B" "5–6" "#2563EB" "y = 0.5875x + 0.25" "checked at 1 point") (slice "C" "7–8" "#16A34A" "Ratio for every row:" "≈ 0.59, so ∝") }}
+      {{- $y := add 8 (mul $i 96) }}
+    <g class="pv-a" style="--d:{{ printf "%.2f" (add 3.6 (mul 0.5 (float $i))) }}s">
+      <rect class="bl-card" x="248" y="{{ $y }}" width="148" height="86" rx="14" style="fill:color-mix(in srgb,{{ index $c 2 }} 12%,var(--pv-paper));stroke:{{ index $c 2 }}"/>
+      <rect x="258" y="{{ add $y 10 }}" width="66" height="22" rx="11" style="fill:{{ index $c 2 }}"/>
+      <text class="bl-badge" x="291" y="{{ add $y 25 }}" text-anchor="middle">{{ index $c 0 }} · {{ index $c 1 }}</text>
+      <text class="bl-ctb" x="260" y="{{ add $y 52 }}">{{ index $c 3 }}</text>
+      <text class="bl-ct" x="260" y="{{ add $y 70 }}">{{ index $c 4 }}</text>
+    </g>
+    {{- end }}
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the bouncing ball exemplar animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

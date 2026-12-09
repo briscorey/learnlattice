@@ -158,7 +158,7 @@ Write a method that someone else could follow, with the equipment and any safety
 
 ### Criterion C follow-up
 
-After the investigation, present and process your data, describe the relationship, discuss whether your hypothesis is supported and evaluate your method. This part is assessed separately with Criterion C.
+After the investigation, present and process your data, describe the relationship, discuss whether your hypothesis is supported and evaluate your method. This part is assessed separately with Criterion C. To see what that processing looks like at levels 3–4, 5–6 and 7–8, read the annotated exemplar [What Does Level 7 Look Like? Bouncing Ball](/resources/criterion-b-exemplar-bouncing-ball/).
 
 ---
 

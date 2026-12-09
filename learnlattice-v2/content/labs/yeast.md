@@ -18,7 +18,7 @@ steps:
   - "Run a tube with no sugar. Why is it needed?"
   - "Evaluate: why is counting bubbles less accurate than collecting the gas in a syringe?"
 safety: "Hot water baths can scald. Wash hands after handling yeast mixtures."
-lessons: ["/resources/photosynthesis-and-cellular-respiration-comparison"]
+lessons: ["/resources/photosynthesis-and-cellular-respiration-comparison", "/resources/dead-or-alive-biology-investigation"]
 worksheet:
   table: ["Temperature (°C)", "Sugar", "Bubbles per minute"]
   xaxis: "Temperature (°C)"

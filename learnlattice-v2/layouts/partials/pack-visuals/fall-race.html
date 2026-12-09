@@ -1,0 +1,91 @@
+{{- /* Feather and hammer: a 2.00 m drop race. On Earth a golf ball, a table-tennis ball, a stack of four paper cases
+     and a single paper case fall side by side at their class mean times (0.64, 0.67, 1.19 and 2.19 s, from Part C),
+     the animation running at 1.6 times real time; each time pops up as it lands. Beside them, on the Moon, the hammer
+     and the feather fall together and land at the same moment (1.58 s for 2.00 m, Part D).
+     pack-check: "| Golf ball | 46 | 0.64 | 0.65 | 0.63 |" "| Table-tennis ball | 2.7 | 0.67 | 0.66 | 0.68 |" "| 1 | 0.45 | 2.21 | 2.15 | 2.20 |" "| 4 | 1.80 | 1.19 | 1.21 | 1.18 |" "golf ball 0.64 s" "table-tennis ball 0.67 s" "1 case 2.19 s" "4 cases 1.19 s" "1.58 s" */ -}}
+{{- $k := 1.6 -}}
+{{- $lanes := slice (slice "Golf ball" 0.64 "ball" "#F97316" 44) (slice "Table-tennis" 0.67 "ball" "#FACC15" 104) (slice "4 cases" 1.19 "case4" "#EC4899" 164) (slice "1 case" 2.19 "case1" "#A855F7" 224) -}}
+<style>
+.pk--fall-race{--pk-c:#0E7490;--pk-c2:#7C3AED;--pk-w:#DFF7FB}
+html.dark .pk--fall-race{--pk-c:#67E8F9;--pk-c2:#C4B5FD;--pk-w:rgba(103,232,249,.14)}
+.pv-fr .fr-earth{fill:url(#fr-sky)}
+.pv-fr .fr-moon{fill:#0B1020}
+.pv-fr .fr-grass{fill:#22C55E}
+.pv-fr .fr-regolith{fill:#9CA3AF}
+.pv-fr .fr-lane{stroke:#fff;stroke-width:1.2;stroke-dasharray:3 5;opacity:.7}
+.pv-fr .fr-rule{fill:#FDE68A;stroke:#B45309;stroke-width:1}
+.pv-fr .fr-num{font-size:10px;font-weight:700;fill:#92400E}
+.pv-fr .fr-name{font-size:11px;font-weight:700;fill:#0F172A}
+.pv-fr .fr-t{font-size:12.5px;font-weight:700;fill:#fff}
+.pv-fr .fr-tag{stroke:#fff;stroke-width:1.2}
+.pv-fr .fr-head{font-size:13px;font-weight:700;fill:#0F172A}
+.pv-fr .fr-headm{font-size:13px;font-weight:700;fill:#F8FAFC}
+.pv-fr .fr-sm{font-size:10.5px;fill:#CBD5E1}
+.pv-fr .fr-case{stroke:#fff;stroke-width:.8}
+.pv-fr .fr-hammer{fill:#64748B}
+.pv-fr .fr-handle{fill:#B45309}
+.pv-fr .fr-feather{fill:#F1F5F9;stroke:#94A3B8;stroke-width:.8}
+.pv-fr .fr-star{fill:#FDE68A}
+.pv.is-armed .fr-drop{animation:frDrop var(--t) var(--e) .4s both}
+@keyframes frDrop{from{transform:translateY(-190px)}to{transform:none}}
+.pv.is-armed .fr-time{animation:pvPop .4s cubic-bezier(.2,.8,.2,1) var(--d) both;transform-box:fill-box;transform-origin:center}
+</style>
+<div class="pv pv-fr" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-fr-t pv-fr-d">
+    <title id="pv-fr-t">The 2-metre fall race, on Earth and on the Moon</title>
+    <desc id="pv-fr-d">On Earth four objects fall 2.00 m side by side. The golf ball lands first at a mean of 0.64 s, the table-tennis ball just after at 0.67 s, a stack of four paper cases at 1.19 s and a single paper case last at 2.19 s. On the Moon, with no air, a hammer and a feather fall 2.00 m together and land at the same moment, after 1.58 s.</desc>
+    <defs>
+      <linearGradient id="fr-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#E0F2FE"/></linearGradient>
+    </defs>
+    <rect class="fr-earth" x="4" y="4" width="260" height="292" rx="16"/>
+    <rect class="fr-grass" x="4" y="262" width="260" height="34" rx="0"/>
+    <path class="fr-grass" d="M4 262 H264 V280 a16 16 0 0 1 -16 16 H20 a16 16 0 0 1 -16 -16 Z"/>
+    <text class="fr-head" x="134" y="22" text-anchor="middle">Earth, in air: 2.00 m</text>
+    <rect class="fr-rule" x="12" y="62" width="12" height="200"/>
+    {{- range $i, $v := slice "2.0" "1.5" "1.0" "0.5" "0" }}
+    <text class="fr-num" x="28" y="{{ add 66 (mul $i 49) }}">{{ $v }}</text>
+    {{- end }}
+    {{- range $l := $lanes }}
+      {{- $x := index $l 4 }}{{ $t := index $l 1 }}{{ $kind := index $l 2 }}{{ $c := index $l 3 }}
+    <line class="fr-lane" x1="{{ add $x 18 }}" x2="{{ add $x 18 }}" y1="62" y2="260"/>
+    <g class="fr-drop" style="--t:{{ printf "%.2f" (mul $t $k) }}s;--e:{{ if eq $kind "ball" }}cubic-bezier(.5,0,1,.5){{ else }}cubic-bezier(.35,.15,.75,.95){{ end }}">
+      {{- if eq $kind "ball" }}
+      <circle cx="{{ add $x 18 }}" cy="250" r="{{ if eq $x 44 }}9{{ else }}8.5{{ end }}" style="fill:{{ $c }};stroke:#fff;stroke-width:1.5"/>
+      {{- if eq $x 44 }}<circle cx="{{ add $x 15 }}" cy="247" r="1.3" fill="#fff"/><circle cx="{{ add $x 21 }}" cy="250" r="1.3" fill="#fff"/><circle cx="{{ add $x 17 }}" cy="254" r="1.3" fill="#fff"/>{{ end }}
+      {{- else }}
+        {{- $n := cond (eq $kind "case4") 4 1 }}
+        {{- range $j := seq $n }}
+      <path class="fr-case" d="M{{ add $x 4 }} {{ sub 246 (mul $j 2) }} h28 l-5 12 h-18 z" style="fill:{{ $c }};opacity:{{ printf "%.2f" (sub 1.0 (mul 0.15 (float (sub $j 1)))) }}"/>
+        {{- end }}
+      {{- end }}
+    </g>
+    {{- $dl := add 0.4 (mul $t $k) }}
+    <g class="fr-time" style="--d:{{ printf "%.2f" $dl }}s">
+      <rect class="fr-tag" x="{{ add $x 1 }}" y="{{ if eq $x 104 }}198{{ else }}222{{ end }}" width="36" height="20" rx="10" style="fill:{{ $c }}"/>
+      <text class="fr-t" x="{{ add $x 19 }}" y="{{ if eq $x 104 }}212{{ else }}236{{ end }}" text-anchor="middle">{{ printf "%.2f" $t }}</text>
+    </g>
+    <text class="fr-name" x="{{ add $x 18 }}" y="{{ if eq (mod (div (sub $x 44) 60) 2) 0 }}54{{ else }}42{{ end }}" text-anchor="middle">{{ index $l 0 }}</text>
+    {{- end }}
+    <text class="fr-head" x="134" y="290" text-anchor="middle" style="fill:#F0FDF4">mean time (s)</text>
+
+    <rect class="fr-moon" x="270" y="4" width="126" height="292" rx="16"/>
+    {{- range $s := slice (slice 290 40) (slice 380 56) (slice 330 90) (slice 372 130) (slice 300 160) (slice 352 30) }}
+    <circle class="fr-star" cx="{{ index $s 0 }}" cy="{{ index $s 1 }}" r="1.2"/>
+    {{- end }}
+    <path class="fr-regolith" d="M270 262 H396 V280 a16 16 0 0 1 -16 16 H286 a16 16 0 0 1 -16 -16 Z"/>
+    <text class="fr-headm" x="333" y="22" text-anchor="middle">Moon, no air</text>
+    <g class="fr-drop" style="--t:{{ printf "%.2f" (mul 1.58 $k) }}s;--e:cubic-bezier(.5,0,1,.5)">
+      <rect class="fr-handle" x="301" y="226" width="5" height="34" rx="2"/>
+      <rect class="fr-hammer" x="292" y="222" width="24" height="11" rx="2"/>
+      <path class="fr-feather" d="M352 260 q-10 -18 2 -38 q12 18 -2 38 z"/>
+      <line x1="352" y1="262" x2="354" y2="224" stroke="#94A3B8" stroke-width="1"/>
+    </g>
+    <g class="fr-time" style="--d:{{ printf "%.2f" (add 0.4 (mul 1.58 $k)) }}s">
+      <rect class="fr-tag" x="303" y="190" width="60" height="22" rx="11" style="fill:#0EA5E9"/>
+      <text class="fr-t" x="333" y="205" text-anchor="middle">1.58 s</text>
+    </g>
+    <text class="fr-sm" x="333" y="44" text-anchor="middle">hammer + feather</text>
+    <text class="fr-sm" x="333" y="290" text-anchor="middle" style="fill:#0F172A;font-weight:700">land together</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the falling race"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
