@@ -1,0 +1,49 @@
+# Worked examples on the decimals generator page. The generated questions are checked by
+# tests/worksheets-decimals.test.js; these pin the page text.
+- page: worksheets/number/decimals
+  what: "Example 1: 0.5, 0.45, 0.405, 0.054 in order is 0.054, 0.405, 0.45, 0.5; the 'longer is bigger' order sorts 5, 45, 54, 405"
+  compute: "', '.join(str(float(x)) for x in sorted([Fraction('0.5'), Fraction('0.45'), Fraction('0.405'), Fraction('0.054')]))"
+  expect: "0.054, 0.405, 0.45, 0.5"
+  contains: ["0.500, 0.450, 0.405, 0.054", "**Order:** 0.054, 0.405, 0.45, 0.5", "**Common mistake:** 0.5, 0.45, 0.054, 0.405", "(5, 45, 54, 405)"]
+- page: worksheets/number/decimals
+  what: "12.5 + 3.78 = 16.28; lining up the last digits gives 125 + 378 = 503, 5.03"
+  compute: "float(Fraction('12.5') + Fraction('3.78')) if 125 + 378 == 503 else 0"
+  fmt: ".2f"
+  expect: "16.28"
+  contains: ["write 12.5 as 12.50", "5 + 7 = 12 (write 2, carry 1), 2 + 3 + 1 = 6", "So 12.5 + 3.78 = 16.28", "**Common mistake:** 5.03", "(125 + 378 = 503)"]
+- page: worksheets/number/decimals
+  what: "7 − 2.35 = 4.65 by exchanging (6 ones, 9 tenths, 10 hundredths); 5.35 is the smaller-from-larger slip"
+  compute: "float(7 - Fraction('2.35')) if (10 - 5, 9 - 3, 6 - 2) == (5, 6, 4) and (7 - 2, 3 - 0, 5 - 0) == (5, 3, 5) else 0"
+  fmt: ".2f"
+  expect: "4.65"
+  contains: ["write 7 as 7.00", "6 ones, 9 tenths and 10 hundredths", "10 − 5 = 5, 9 − 3 = 6, 6 − 2 = 4: 7 − 2.35 = 4.65", "**Common mistake:** 5.35"]
+- page: worksheets/number/decimals
+  what: "3.4 × 100 = 340; 0.36 ÷ 10 = 0.036"
+  compute: "int(Fraction('3.4') * 100) if Fraction('0.36') / 10 == Fraction('0.036') else 0"
+  fmt: "d"
+  expect: "340"
+  contains: ["**3.4 × 100 = 340.**", "**0.36 ÷ 10 = 0.036.**", "**Common mistake:** 3.400"]
+- page: worksheets/number/decimals
+  what: "3.4 × 6: 34 × 6 = 180 + 24 = 204, 1 decimal place, 20.4; estimate 18; 18.24 is the slip"
+  compute: "float(Fraction('3.4') * 6) if 30 * 6 + 4 * 6 == 204 and Fraction('0.4') * 6 == Fraction('2.4') else 0"
+  fmt: ".1f"
+  expect: "20.4"
+  contains: ["34 × 6 = 30 × 6 + 4 × 6 = 180 + 24 = 204", "Put the point back 1 place from the right: 20.4", "Estimate: 3 × 6 = 18", "**Common mistake:** 18.24", "0.4 × 6 = 2.4, so 3.4 × 6 = 18 + 2.4 = 20.4"]
+- page: worksheets/number/decimals
+  what: "8.46 ÷ 3 = 2.82 (8 ÷ 3 = 2 r 2, 24 ÷ 3 = 8, 6 ÷ 3 = 2); 7.5 ÷ 2 = 3.75"
+  compute: "float(Fraction('8.46') / 3) if divmod(8, 3) == (2, 2) and 24 // 3 == 8 and Fraction('7.5') / 2 == Fraction('3.75') else 0"
+  fmt: ".2f"
+  expect: "2.82"
+  contains: ["8 ÷ 3 = 2 remainder 2", "24 ÷ 3 = 8; then 6 ÷ 3 = 2", "8.46 ÷ 3 = 2.82. Check: 2.82 × 3 = 8.46", "7.5 ÷ 2 = 3.75"]
+- page: worksheets/number/decimals
+  what: "0.3 × 0.4 = 0.12; 2.5 × 1.2 = 3 (25 × 12 = 300, 2 places)"
+  compute: "float(Fraction('0.3') * Fraction('0.4')) if Fraction('2.5') * Fraction('1.2') == 3 and 25 * 12 == 300 else 0"
+  fmt: ".2f"
+  expect: "0.12"
+  contains: ["3 × 4 = 12, and there are 1 + 1 = 2 decimal places, so 0.12", "25 × 12 = 300", "3.00, which is 3", "**Common mistake:** 1.2 for 0.3 × 0.4"]
+- page: worksheets/number/decimals
+  what: "4.8 ÷ 0.6 = 48 ÷ 6 = 8; 4.8 ÷ 6 = 0.8 is the slip"
+  compute: "int(Fraction('4.8') / Fraction('0.6')) if Fraction('4.8') / 6 == Fraction('0.8') else 0"
+  fmt: "d"
+  expect: "8"
+  contains: ["4.8 ÷ 0.6 = 48 ÷ 6 = 8", "Check: 8 × 0.6 = 4.8", "**Common mistake:** 0.8"]

@@ -1,0 +1,320 @@
+# Science task bank, Criterion D (December 2026): ten reflecting-on-the-impacts tasks built on the virtual
+# labs (food-tests, water-filter, insulation, sound-waves, electromagnet, osmosis, rusting, natural-selection,
+# fuels, inheritance). Every calculation in the task sheets, answer keys, sample responses and teacher notes is
+# pinned here; lab values are recomputed from the model in static/js/labs/<lab>.js. Where one line of a page
+# holds several results, `compute` returns the stated value only if every other result in the line is right
+# (`... if <checks> else None`). Real-source figures are pinned with `contains`, so an edit cannot silently
+# change a quoted number. The pack-visuals/sci-d-*.html partials list the values they draw in `pack-check:`.
+
+# ---------------- The Sugar Detectives (food-tests) ----------------
+- page: resources/the-sugar-detectives-criterion-d
+  what: "Cola sugar per can: 330 ÷ 100 × 10.6 = 34.98, about 35.0 g"
+  compute: "330 / 100 * 10.6"
+  fmt: ".2f"
+  expect: "34.98"
+  contains: ["about 35.0 g", "| Fizzy cola | 330 | 10.6 | £1.20 | 140 |"]
+- page: resources/the-sugar-detectives-criterion-d
+  what: "Sugar per bottle for the other drinks: 30.0, 24.0, 17.6 g"
+  compute: "(500 / 100 * 6.0, 250 / 100 * 9.6, 200 / 100 * 8.8)"
+  fmt: "sports drink {0[0]:.1f} g, flavoured milk {0[1]:.1f} g, orange juice {0[2]:.1f} g"
+  expect: "sports drink 30.0 g, flavoured milk 24.0 g, orange juice 17.6 g"
+- page: resources/the-sugar-detectives-criterion-d
+  what: "Cola against the WHO 25 g: 1.4, 140%"
+  compute: "round(330 / 100 * 10.6, 1) / 25 * 100"
+  fmt: "{:.0f}%"
+  expect: "140%"
+  contains: ['\\( 35.0 \div 25 = 1.4 \\)', "One can of cola is 140% of the 25 g daily limit"]
+- page: resources/the-sugar-detectives-criterion-d
+  what: "Teaspoons at 4 g: 8.75 (about 9), 7.5, 6, 4.4"
+  compute: "(35.0 / 4, 30.0 / 4, 24.0 / 4, 17.6 / 4)"
+  fmt: "about {0[0]:.0f}, {0[1]:.1f}, {0[2]:.0f} and {0[3]:.1f}"
+  expect: "about 9, 7.5, 6 and 4.4"
+- page: resources/the-sugar-detectives-criterion-d
+  what: "Weekly drink sales £463, cola £168 = 36.3%"
+  compute: "(lambda c, t: c / t * 100 if round(t, 2) == 463 else None)(140 * 1.20, 140 * 1.20 + 60 * 1.50 + 80 * 1.10 + 70 * 0.90 + 90 * 0.60)"
+  fmt: "{:.1f}%"
+  expect: "36.3%"
+  contains: ["£463", "£168"]
+- page: resources/the-sugar-detectives-criterion-d
+  what: "Cola sugar per week 140 × 35.0 = 4900 g (4.9 kg); levy 0.33 × 24 = 7.92p"
+  compute: "0.33 * 24 if 140 * 35.0 == 4900 else None"
+  fmt: ".2f"
+  expect: "7.92"
+  contains: ['\\( 140 \times 35.0 = 4900 \\) g, 4.9 kg', '\\( 0.33 \times 24 = 7.92 \\)p, about 8p']
+- page: resources/the-sugar-detectives-criterion-d
+  what: "Bandy et al. 2020: 15.5 to 10.8 g per person per day is a 30% fall; volume 351 to 367 ml is a 5% rise"
+  compute: "(15.5 - 10.8) / 15.5 * 100 if round((367 - 351) / 351 * 100) == 5 else None"
+  fmt: "fell by {:.0f}%"
+  expect: "fell by 30%"
+  contains: ["**15.5 g per person per day in 2015 to 10.8 g in 2018**", "rose by 5%, from 351 to 367 ml per person per day", "More than 8 g per 100 ml | 24p per litre", "roughly 25 g (6 teaspoons) per day"]
+
+# ---------------- Clean Water for Riverside (water-filter) ----------------
+- page: resources/clean-water-for-riverside-criterion-d
+  what: "Lab model, gravel / coarse / fine, poured straight in: 104.7 NTU (static/js/labs/water-filter.js)"
+  compute: "40 * 1 * 0.10 * 0.02 * 0.01 + 200 * 1 * 0.90 * 0.50 * 0.15 + 160 * 1 * 1.0 * 0.95 * 0.60"
+  fmt: ".1f"
+  expect: "104.7"
+  contains: ["Design 2: 104.7 NTU, 126 s", "Design 3 (upside down): 104.7 NTU, 437 s"]
+- page: resources/clean-water-for-riverside-criterion-d
+  what: "Lab model, settle first: 87.5 NTU; alum first: 9.8 NTU"
+  compute: "160 * 0.10 * 1.0 * 0.95 * 0.60 + 200 * 0.05 * 0.90 * 0.50 * 0.15 + 40 * 0.05 * 0.10 * 0.02 * 0.01 if round(40 * 0.10 * 0.10 * 0.02 * 0.01 + 200 * 0.40 * 0.90 * 0.50 * 0.15 + 160 * 0.90 * 1.0 * 0.95 * 0.60, 1) == 87.5 else None"
+  fmt: ".1f"
+  expect: "9.8"
+  contains: ["Settling alone gives 87.5 NTU", "Design 4 (alum): 9.8 NTU, 125 s"]
+- page: resources/clean-water-for-riverside-criterion-d
+  what: "Best design alum + gravel + fine sand + charcoal: 2.9 NTU"
+  compute: "40 * 0.05 * 0.10 * 0.01 * 0.05 + 200 * 0.05 * 0.90 * 0.15 * 0.40 + 160 * 0.10 * 1.0 * 0.60 * 0.25"
+  fmt: ".1f"
+  expect: "2.9"
+  contains: ["reaches 2.9 NTU in 152 s"]
+- page: resources/clean-water-for-riverside-criterion-d
+  what: "Percentage removed by the standard filter and the best design: 73.8%, 99.3%"
+  compute: "(400 - 104.7) / 400 * 100 if round((400 - 2.9) / 400 * 100, 1) == 99.3 else None"
+  fmt: ".1f"
+  expect: "73.8"
+  contains: ["295.3 ÷ 400 × 100 = 73.8%", '= 99.3\% \\)']
+- page: resources/clean-water-for-riverside-criterion-d
+  what: "Percentage removed with alum: 97.55, stated as 97.6%"
+  compute: "(400 - 9.8) / 400 * 100"
+  tol: 0.06
+  expect: "97.6"
+- page: resources/clean-water-for-riverside-criterion-d
+  what: "Cost per person per year: 1.00, 3.04, 6.08, 4.58 USD (chlorine 100 homes × 365 × 0.05 = 1,825)"
+  compute: "(6000 / 10 / 600, 1825 / 600, 3650 / 600, (25000 / 20 + 1500) / 600) if 100 * 365 * 0.05 == 1825 else None"
+  fmt: "sand filters {0[0]:.2f} USD, chlorine {0[1]:.2f} USD, station {0[3]:.2f} USD, boiling {0[2]:.2f} USD"
+  expect: "sand filters 1.00 USD, chlorine 3.04 USD, station 4.58 USD, boiling 6.08 USD"
+- page: resources/clean-water-for-riverside-criterion-d
+  what: "Real figures quoted from UNICEF/WHO 2023 and WHO 2017"
+  contains: ["around 2.2 billion people, or 1 in 4", "**1.8 billion people**", "**7 out of 10**", "**4 NTU and above**", "should ideally be kept below 1 NTU", "**below 5 NTU**"]
+
+# ---------------- Warm Homes for Winter (insulation) ----------------
+- page: resources/warm-homes-for-winter-criterion-d
+  what: "Lab after 20 min (T = 20 + 60 e^(-k t), k = 6.8e-4 × material), read to 0.5 °C, no lid"
+  compute: "'Nothing %.1f °C; newspaper %.1f °C; foil %.1f °C; bubble wrap %.1f °C; cotton wool %.1f °C' % tuple(round((20 + 60 * math.exp(-6.8e-4 * f * 1200)) * 2) / 2 for f in (1, 0.75, 0.85, 0.55, 0.45))"
+  fmt: "{}"
+  expect: "Nothing 46.5 °C; newspaper 52.5 °C; foil 50.0 °C; bubble wrap 58.5 °C; cotton wool 61.5 °C"
+- page: resources/warm-homes-for-winter-criterion-d
+  what: "Lab after 20 min with a lid (× 0.75)"
+  compute: "'cotton wool %.1f °C, bubble wrap %.1f °C, nothing %.1f °C' % tuple(round((20 + 60 * math.exp(-6.8e-4 * f * 0.75 * 1200)) * 2) / 2 for f in (0.45, 0.55, 1))"
+  fmt: "{}"
+  expect: "cotton wool 65.5 °C, bubble wrap 63.0 °C, nothing 52.5 °C"
+- page: resources/warm-homes-for-winter-criterion-d
+  what: "Both plans cost £30,000; savings £7,600 and £850 a year"
+  compute: "40 * 190 if 40 * 750 == 30000 and 50 * 600 == 30000 and 50 * 17 == 850 else None"
+  fmt: "40 × £190 = £{:,} a year"
+  expect: "40 × £190 = £7,600 a year"
+  contains: ["50 × £17 = £850 a year", "(40 × £750 and 50 × £600)"]
+- page: resources/warm-homes-for-winter-criterion-d
+  what: "Payback 750 ÷ 190 = 3.9 years; 600 ÷ 17 = 35.3 years; Plan A saves about nine times as much"
+  compute: "600 / 17 if round(750 / 190, 1) == 3.9 and round(7600 / 850) == 9 else None"
+  fmt: "600 ÷ 17 = {:.1f} years"
+  expect: "600 ÷ 17 = 35.3 years"
+  contains: ["750 ÷ 190 = 3.9 years", "about nine times as much", "750 ÷ 190 = 3.9, so about 4 years"]
+- page: resources/warm-homes-for-winter-criterion-d
+  what: "Energy Saving Trust figures quoted"
+  contains: ["around 25% of its heat through the roof", "at least **270 mm** deep", "around 40 years", "| 0 mm to 270 mm | about £750 | about £190 |", "| 120 mm to 270 mm | about £600 | about £17 |"]
+
+# ---------------- Noise Next to the School (sound-waves) ----------------
+- page: resources/noise-next-to-the-school-criterion-d
+  what: "Periods 1000 ÷ f: 3.9, 3.1, 2.6, 2.3, 2.0 ms"
+  compute: "[round(1000 / f, 1) for f in (256, 320, 384, 440, 512)]"
+  fmt: "{0[0]}, {0[1]}, {0[2]}, {0[3]} and {0[4]:.1f} ms"
+  expect: "3.9, 3.1, 2.6, 2.3 and 2.0 ms"
+- page: resources/noise-next-to-the-school-criterion-d
+  what: "Playground 68 − 53 = 15 dB over; 10^1.5 ≈ 32 times the intensity; 2^1.5 ≈ 2.8 times as loud"
+  compute: "2 ** ((68 - 53) / 10) if round(10 ** ((68 - 53) / 10)) == 32 else None"
+  fmt: ".1f"
+  expect: "2.8"
+  contains: ['\\( 68 - 53 = 15 \\)', '\approx 32 \\)', '\approx 2.8 \\)', "about 30 times the intensity"]
+- page: resources/noise-next-to-the-school-criterion-d
+  what: "Wall: 68 − 10 = 58 dB, still 5 dB over; open windows 62 dB is 9 dB over"
+  compute: "68 - 10 - 53 if 62 - 53 == 9 else None"
+  fmt: "still {} dB over"
+  expect: "still 5 dB over"
+  contains: ['\\( 68 - 10 = 58 \\) dB, still 5 dB over', "(62 dB) are 9 dB over"]
+- page: resources/noise-next-to-the-school-criterion-d
+  what: "Quick check: 1000 ÷ 2.0 = 500 Hz"
+  compute: "1000 / 2.0"
+  fmt: "1000 ÷ 2.0 = {:.0f} Hz"
+  expect: "1000 ÷ 2.0 = 500 Hz"
+- page: resources/noise-next-to-the-school-criterion-d
+  what: "WHO figures quoted"
+  contains: ["| Road traffic | below 53 dB | below 45 dB |", "| Railways | below 54 dB | below 44 dB |", "| Aircraft | below 45 dB | below 40 dB |", "**1.1 billion teenagers and young adults**", "**85 dB** is safe for up to **8 hours**", "**100 dB** for **no more than 15 minutes**"]
+
+# ---------------- Magnets at the Recycling Centre (electromagnet) ----------------
+- page: resources/magnets-at-the-recycling-centre-criterion-d
+  what: "Lab clips = 0.12 × turns × current: 7.2, 14.4, 18.0; bolt 75% (13.5); air 10% (1.8)"
+  compute: "'%.1f (about 7); 60 turns, 2.0 A: %.1f (about 14); 60 turns, 2.5 A: %.1f (about 18)' % (0.12 * 30 * 2.0, 0.12 * 60 * 2.0, 0.12 * 60 * 2.5) if round(0.75 * 18.0, 1) == 13.5 and round(0.1 * 18.0, 1) == 1.8 else None"
+  fmt: "{}"
+  expect: "7.2 (about 7); 60 turns, 2.0 A: 14.4 (about 14); 60 turns, 2.5 A: 18.0 (about 18)"
+  contains: ["(13.5)", "(1.8)"]
+- page: resources/magnets-at-the-recycling-centre-criterion-d
+  what: "Extra steel 1200 × 0.35 = 420 t; CO₂ 630 t; ore 588 t; coal 310.8 t"
+  compute: "420 * 0.74 if round(1200 * (0.95 - 0.60)) == 420 and 420 * 1.5 == 630 and round(420 * 1.4) == 588 else None"
+  fmt: ".1f"
+  expect: "310.8"
+  contains: ["420 t more", "about 630 t of CO₂", "588 t of iron ore", "about 311 t", "95% of 1,200 t (1,140 t) instead of 60% (720 t)"]
+- page: resources/magnets-at-the-recycling-centre-criterion-d
+  what: "Income £63,000, electricity £7,500, net £55,500, payback 4.5 years"
+  compute: "250000 / (420 * 150 - 30000 * 0.25) if 420 * 150 == 63000 and 30000 * 0.25 == 7500 else None"
+  fmt: "250,000 ÷ 55,500 = {:.1f} years"
+  expect: "250,000 ÷ 55,500 = 4.5 years"
+  contains: ["420 × £150 = £63,000", "about £55,500 a year"]
+- page: resources/magnets-at-the-recycling-centre-criterion-d
+  what: "Sensitivity: at £100 a tonne net £34,500, payback 7.2 years; at 85% the extra steel is 300 t"
+  compute: "250000 / (420 * 100 - 7500) if 420 * 100 - 7500 == 34500 and round(1200 * (0.85 - 0.60)) == 300 else None"
+  fmt: "payback about {:.1f} years"
+  expect: "payback about 7.2 years"
+  contains: ["£34,500 a year and the payback about 7.2 years", "the extra steel would be 300 t"]
+- page: resources/magnets-at-the-recycling-centre-criterion-d
+  what: "worldsteel 2021 figures quoted"
+  contains: ["| Carbon dioxide (CO₂) emissions | 1.5 t |", "| Iron ore | 1.4 t |", "| Coal | 740 kg |", "| Limestone | 120 kg |", "Around **650 million tonnes**"]
+
+# ---------------- Salt in the Fields (osmosis) ----------------
+- page: resources/salt-in-the-fields-criterion-d
+  what: "Lab after 2 h: 25 tanh(2.2(0.30 − C)) × (1 − e^(−120/40)); the page writes minus as U+2212"
+  compute: "('0.0: %+.1f%%; 0.2: %+.1f%%; 0.4: %+.1f%%; 0.6: %+.1f%%; 0.8: %+.1f%%; 1.0: %+.1f%%' % tuple(25 * math.tanh(2.2 * (0.30 - c)) * (1 - math.exp(-3)) for c in (0.0, 0.2, 0.4, 0.6, 0.8, 1.0))).replace('-', '−')"
+  fmt: "{}"
+  expect: "0.0: +13.7%; 0.2: +5.1%; 0.4: −5.1%; 0.6: −13.7%; 0.8: −19.0%; 1.0: −21.7%"
+- page: resources/salt-in-the-fields-criterion-d
+  what: "Overnight (full change): +14.5% and −22.8%"
+  compute: "(25 * math.tanh(2.2 * 0.30), -25 * math.tanh(2.2 * (0.30 - 1.0)))"
+  fmt: "+{0[0]:.1f}% in water and −{0[1]:.1f}%"
+  expect: "+14.5% in water and −22.8%"
+- page: resources/salt-in-the-fields-criterion-d
+  what: "Harvest 58 t and 86 t; 28 t more; £8,400 less £2,000 seed = £6,400"
+  compute: "(4.3 - 2.9) * 20 * 300 - 20 * 100 if round(2.9 * 20) == 58 and round(4.3 * 20) == 86 else None"
+  fmt: "£{:,.0f}"
+  expect: "£6,400"
+  contains: ["2.9 × 20 = 58 t", "4.3 × 20 = 86 t", "28 × £300 = £8,400"]
+- page: resources/salt-in-the-fields-criterion-d
+  what: "Flushing 20 ha needs 30,000 m³; quick check (2.15 − 2.50) ÷ 2.50 × 100 = −14%"
+  compute: "1500 * 20 if round((2.15 - 2.50) / 2.50 * 100) == -14 else None"
+  fmt: "20 ha needs {:,} m³"
+  expect: "20 ha needs 30,000 m³"
+  contains: ["× 100 = −14%"]
+- page: resources/salt-in-the-fields-criterion-d
+  what: "FAO 2024 figures quoted"
+  contains: ["**1,381 million hectares**", "**10.7% of the world's total land area**", "about **10% of irrigated cropland**"]
+
+# ---------------- The Cost of Rust (rusting) ----------------
+- page: resources/the-cost-of-rust-criterion-d
+  what: "Lab readings rounded to 5%: A 6%/day, D 13%/day on days 1, 3, 5, 7"
+  compute: "'Day 1: A %d, B 0, C 0, D %d, E 0. Day 3: A %d, D %d. Day 5: A %d, D %d. Day 7: A %d, D %d' % tuple(round(r * d / 5) * 5 for d in (1, 3, 5, 7) for r in (6, 13))"
+  fmt: "{}"
+  expect: "Day 1: A 5, B 0, C 0, D 15, E 0. Day 3: A 20, D 40. Day 5: A 30, D 65. Day 7: A 40, D 90"
+  contains: ["6 × 7 = 42%, about 40%"]
+- page: resources/the-cost-of-rust-criterion-d
+  what: "40-year costs: paint £200,000 (15 weeks), galvanise £140,000 (10 weeks); differences £60,000 and £210,000"
+  compute: "5 * 40000 - (120000 + 20000) if 350000 - 140000 == 210000 and 5 * 3 == 15 and 8 + 2 == 10 else None"
+  fmt: "£{:,} cheaper than repainting"
+  expect: "£60,000 cheaper than repainting"
+  contains: ["5 × £40,000 = £200,000, closed 5 × 3 = 15 weeks", "£120,000 + £20,000 = £140,000, closed 10 weeks", "£210,000 cheaper than replacement"]
+- page: resources/the-cost-of-rust-criterion-d
+  what: "Sensitivity: 6-year paint needs 7 jobs (£280,000); galvanising +40% gives £168,000 now, £188,000 total"
+  compute: "120000 * 1.4 + 20000 if len(range(0, 40, 6)) * 40000 == 280000 else None"
+  fmt: "its total of £{:,.0f}"
+  expect: "its total of £188,000"
+  contains: ["7 repaints (years 0, 6, 12, 18, 24, 30 and 36), £280,000", "(£168,000 now)"]
+- page: resources/the-cost-of-rust-criterion-d
+  what: "NACE: 15% and 35% of USD 2.5 trillion = 375 and 875 billion"
+  compute: "0.35 * 2500 if 0.15 * 2500 == 375 else None"
+  fmt: "USD {:.0f} billion"
+  expect: "USD 875 billion"
+  contains: ["**USD 375 billion and USD 875 billion**", "about **USD 2.5 trillion a year**, about **3.4% of global GDP**"]
+
+# ---------------- Superbugs (natural-selection) ----------------
+- page: resources/superbugs-antibiotic-resistance-criterion-d
+  what: "Lab expected % dark on soot from 5%: odds × 0.7/0.4 each generation (gens 5, 10, 15)"
+  compute: "'generation 5 about %.1f%%, generation 10 about %.1f%%, generation 15 about %.1f%%' % tuple(100 / (1 + 19 / 1.75 ** g) for g in (5, 10, 15))"
+  fmt: "{}"
+  expect: "generation 5 about 46.3%, generation 10 about 93.4%, generation 15 about 99.6%"
+- page: resources/superbugs-antibiotic-resistance-criterion-d
+  what: "Lab expected % dark on lichen from 95%: gens 5 and 10"
+  compute: "'generation 5 about %.1f%%, generation 10 about %.1f%%' % tuple(100 / (1 + 1.75 ** g / 19) for g in (5, 10))"
+  fmt: "{}"
+  expect: "generation 5 about 53.7%, generation 10 about 6.6%"
+- page: resources/superbugs-antibiotic-resistance-criterion-d
+  what: "Forecast rise 1.14 → 1.91 million = 67.5% (about 68%); associated 4.71 → 8.22 = 74.5%"
+  compute: "(1.91 - 1.14) / 1.14 * 100 if round((8.22 - 4.71) / 4.71 * 100, 1) == 74.5 else None"
+  fmt: ".1f"
+  expect: "67.5"
+  contains: ['= 67.5\% \\), about 68%', '= 74.5\% \\)', "about 68% more"]
+- page: resources/superbugs-antibiotic-resistance-criterion-d
+  what: "39 million over 26 years = 1.5 million a year; 1.27 / 0.86 = 1.5 times HIV"
+  compute: "39 / 26 if round(1.27 / 0.86, 1) == 1.5 else None"
+  fmt: ".1f"
+  expect: "1.5"
+  contains: ['\\( 39 \div 26 = 1.5 \\)', '\\( 1.27 \div 0.86 = 1.5 \\)']
+- page: resources/superbugs-antibiotic-resistance-criterion-d
+  what: "GRAM figures quoted"
+  contains: ["**1.27 million deaths directly attributable**", "**4.95 million deaths associated**", "about **860,000**", "about **640,000**", "**39 million** people", "**1.14 million in 2021 to 1.91 million in 2050**", "**4.71 million to 8.22 million**"]
+
+# ---------------- Is E10 Petrol Greener? (fuels) ----------------
+- page: resources/is-e10-petrol-greener-criterion-d
+  what: "Energy to water 100 × 4.18 × 20 = 8,360 J"
+  compute: "100 * 4.18 * 20"
+  fmt: "{:,.0f} J = 8.36 kJ"
+  expect: "8,360 J = 8.36 kJ"
+- page: resources/is-e10-petrol-greener-criterion-d
+  what: "Mass burned and measured kJ/g at 30% (no shield)"
+  compute: "'methanol %.2f g burned (%.1f kJ/g), ethanol %.2f g (%.1f kJ/g), propan-1-ol %.2f g (%.1f kJ/g), butan-1-ol %.2f g (%.1f kJ/g)' % tuple(v for k in (22.7, 29.7, 33.6, 36.1) for v in (8.36 / (k * 0.30), k * 0.30))"
+  fmt: "{}"
+  expect: "methanol 1.23 g burned (6.8 kJ/g), ethanol 0.94 g (8.9 kJ/g), propan-1-ol 0.83 g (10.1 kJ/g), butan-1-ol 0.77 g (10.8 kJ/g)"
+- page: resources/is-e10-petrol-greener-criterion-d
+  what: "Ethanol with a draught shield (45%)"
+  compute: "(8.36 / (29.7 * 0.45), 29.7 * 0.45)"
+  fmt: "ethanol {0[0]:.2f} g ({0[1]:.1f} kJ/g)"
+  expect: "ethanol 0.63 g (13.4 kJ/g)"
+- page: resources/is-e10-petrol-greener-criterion-d
+  what: "kJ/g from kJ/mol: octane 5470/114.23 = 47.9; ethanol 1367/46.07 = 29.7"
+  compute: "5470 / (8 * 12.011 + 18 * 1.008) if round(1367 / (2 * 12.011 + 6 * 1.008 + 15.999), 1) == 29.7 else None"
+  fmt: "| C₈H₁₈ | 5,470 | {:.1f} |"
+  expect: "| C₈H₁₈ | 5,470 | 47.9 |"
+  contains: ["| Ethanol | C₂H₅OH | 1,367 | 29.7 |"]
+- page: resources/is-e10-petrol-greener-criterion-d
+  what: "Ethanol is 62% of octane per gram"
+  compute: "29.7 / 47.9 * 100"
+  fmt: "29.7 ÷ 47.9 = {:.0f}%"
+  expect: "29.7 ÷ 47.9 = 62%"
+  contains: ['= 0.620 \\), 62%']
+- page: resources/is-e10-petrol-greener-criterion-d
+  what: "Model: E5 46.99 kJ/g, E10 46.08 kJ/g, 1.9% lower"
+  compute: "(0.95 * 47.9 + 0.05 * 29.7, 0.90 * 47.9 + 0.10 * 29.7, (0.05 * (47.9 - 29.7)) / (0.95 * 47.9 + 0.05 * 29.7) * 100)"
+  fmt: "= {0[0]:.1f} kJ/g and E10 {0[1]:.1f} kJ/g, about {0[2]:.1f}% less"
+  expect: "= 47.0 kJ/g and E10 46.1 kJ/g, about 1.9% less"
+  contains: ['= 46.99 \\) kJ/g', '= 46.08 \\) kJ/g', '= 1.9\% \\) lower']
+- page: resources/is-e10-petrol-greener-criterion-d
+  what: "Per-litre version (ethanol 0.79, petrol 0.74 g/cm³): about 1.7%"
+  compute: "(lambda p, e: (0.05 * (p - e)) / (0.95 * p + 0.05 * e) * 100)(47.9 * 0.74, 29.7 * 0.79)"
+  fmt: "about {:.1f}%"
+  expect: "about 1.7%"
+- page: resources/is-e10-petrol-greener-criterion-d
+  what: "750,000 t ÷ 350,000 cars = 2.1 t per car per year"
+  compute: "750000 / 350000"
+  fmt: "about {:.1f} tonnes per car"
+  expect: "about 2.1 tonnes per car"
+  contains: ["could cut transport CO₂ emissions by 750,000 tonnes per year**", "**over 95% of petrol vehicles**", "**may reduce fuel economy by around 1%**"]
+
+# ---------------- Reading Every Baby's Genome (inheritance) ----------------
+- page: resources/reading-every-babys-genome-criterion-d
+  what: "Both carriers 1/625; affected 1/2,500; 40 in 100,000; 4,000 carriers"
+  compute: "100000 * Fraction(1, 25) ** 2 / 4 if Fraction(1, 25) ** 2 == Fraction(1, 625) and 100000 / 25 == 4000 else None"
+  fmt: "about {} babies in 100,000"
+  expect: "about 40 babies in 100,000"
+  contains: ["1/25 × 1/25 = 1/625", "1/625 × 1/4 = 1/2,500", '\div 2500 = 40 \\)', '\div 25 = 4000 \\)']
+- page: resources/reading-every-babys-genome-criterion-d
+  what: "Survey: 700/1000 = 70%, 18% unsure, 12% decline"
+  compute: "700 / 1000 * 100 if 180 / 1000 * 100 == 18 and 120 / 1000 * 100 == 12 else None"
+  fmt: ".0f"
+  expect: "70"
+  contains: ['= 70\% \\) accept, 18% unsure, 12% decline']
+- page: resources/reading-every-babys-genome-criterion-d
+  what: "Sample lab results 16/20 = 80%, 91/120 = 76%; expected Tt × Tt 75%, Tt × tt 50%"
+  compute: "91 / 120 * 100 if 16 / 20 == 0.8 and 1 - 0.5 * 0.5 == 0.75 and 1 - 0.5 * 1 == 0.5 else None"
+  fmt: "91 out of 120 ({:.0f}%)"
+  expect: "91 out of 120 (76%)"
+  contains: ["16 tall and 4 short out of 20 (80% tall)", "Tt × Tt predicts 75% tall (3:1); Tt × tt predicts 50% (1:1)"]
+- page: resources/reading-every-babys-genome-criterion-d
+  what: "CF Trust and Genomics England figures quoted"
+  contains: ["**more than 10,500 people**", "carried by **1 in 25 people**", "**up to 100,000 newborns**", "**over 200 rare genetic conditions**", "detects **nine** rare but serious conditions"]

@@ -136,6 +136,35 @@ class ContentLintTest(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("cut off mid-word", out)
 
+    def test_review_keys(self):
+        """owner_review / reviewed / review_notes (the /review/ queue): well-formed keys pass, typos and bad values fail."""
+        import shutil
+        import tempfile
+        tmp = tempfile.mkdtemp()
+        try:
+            root = os.path.join(tmp, "site")
+            shutil.copytree(FIX, root)
+            with open(os.path.join(FIX, "content", "resources", "good.md"), encoding="utf-8") as fh:
+                good = fh.read()
+            assert good.startswith("---\n")
+            ok = good.replace("---\n", "---\nowner_review: false\nreviewed: 2026-12-09\nreview_notes:\n  - \"Check the worked example in Part B\"\n", 1)
+            bad = good.replace("---\n", "---\nowner_review: \"yes\"\nreviewed: next week\nreview_notes: \"one string\"\nOwner-Review: true\nreview_date: 2026-12-09\n", 1)
+            for name, text in (("review-ok.md", ok), ("review-bad.md", bad)):
+                with open(os.path.join(root, "content", "resources", name), "w", encoding="utf-8") as fh:
+                    fh.write(text)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                code = cl.main(["--root", root] + [os.path.join(root, "content", "resources", n) for n in ("review-ok.md", "review-bad.md")])
+            out = buf.getvalue()
+            self.assertEqual(code, 1, out)
+            self.assertNotIn("fm-review", rules_hit(out, "resources/review-ok.md"), out)
+            self.assertIn("fm-review", rules_hit(out, "resources/review-bad.md"), out)
+            for msg in ("owner_review must be true or false", "reviewed must be a date", "review_notes must be a non-empty list",
+                        "spell it `owner_review`", "`review_date` is not a review key"):
+                self.assertIn(msg, out)
+        finally:
+            shutil.rmtree(tmp)
+
     def test_good_page_is_clean(self):
         code, out = run("resources/good.md")
         self.assertEqual(code, 0, out)

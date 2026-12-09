@@ -1,7 +1,7 @@
 {{- /* Science assessment task bank hub (/assessment/myp-science-assessment-tasks/).
-     Lists every live resource page with `task_bank: "science-bc"`, grouped by `bank_criterion` ("B", "C"),
+     Lists every live resource page with `task_bank: "science-bc"`, grouped by `bank_criterion` ("B", "C", "D"),
      so a new task appears here by its own front matter alone: nobody edits this page to add one.
-     Each card shows the task's summary_card diagram (pack-visuals/<visual>.html) when it has one,
+     Each card shows a light criterion tile (diagrams stay on the task pages to keep the hub under its size budget),
      its criterion, grades and subject, and links to the task, its Word pack and its virtual lab (`lab`). */ -}}
 {{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/pack.css") }}{{ partial "css.html" (dict "page" . "href" "/css/task-bank.css") }}{{ end }}
 {{ define "main" }}
@@ -9,7 +9,8 @@
 {{- $all := where (partialCached "resources-live.html" site "live") "Params.task_bank" $bank -}}
 {{- $crits := slice
       (dict "c" "B" "name" "Inquiring and designing" "col" "#2E7A4C" "what" "Students turn a real problem into a research question, write a hypothesis with scientific reasoning, decide how to change, measure and control the variables, and design a safe method that collects enough data. Then they can run their own design in the virtual lab.")
-      (dict "c" "C" "name" "Processing and evaluating" "col" "#B4570C" "what" "Students collect and present data from the virtual lab, interpret it with scientific reasoning, judge how far it supports the hypothesis and how valid the method was, and suggest improvements.") -}}
+      (dict "c" "C" "name" "Processing and evaluating" "col" "#B4570C" "what" "Students collect and present data from the virtual lab, interpret it with scientific reasoning, judge how far it supports the hypothesis and how valid the method was, and suggest improvements.")
+      (dict "c" "D" "name" "Reflecting on the impacts of science" "col" "#C0186A" "what" "Students meet the science first hand in a virtual lab, then use real, referenced data and a real-world dilemma to describe how science is applied, discuss its implications for health, money, people and the environment, write with precise scientific language and document every source.") -}}
 <article class="tb" data-pagefind-body>
   <header class="tb-hero">
     <div class="tb-hero-inner">
@@ -52,11 +53,8 @@
       {{- $name := $p.Title }}{{ with findRESubmatch `^(.+?): MYP .+$` $p.Title 1 }}{{ $name = index (index . 0) 1 }}{{ end -}}
       {{- $docx := "" }}{{ with $p.Params.pack_docx }}{{ if fileExists (printf "static/%s" (strings.TrimPrefix "/" .)) }}{{ $docx = . }}{{ end }}{{ end }}
       <article class="tb-card tb-card--{{ $subject | urlize }}">
-        {{- with $p.Params.summary_card }}{{ with .visual }}
-        <div class="tb-vis">{{ partial (printf "pack-visuals/%s.html" .) $p }}</div>
-        {{- end }}{{ else }}
-        <div class="tb-vis tb-vis--plain" aria-hidden="true"><span>{{ $c }}</span></div>
-        {{- end }}
+        {{- $icon := index (dict "physics" "⚡" "biology" "🌿" "chemistry" "⚗️" "earth-science" "🌋" "ecology" "🐝" "space-science" "🪐") ($subject | urlize) | default "🔬" }}
+        <div class="tb-vis tb-vis--plain" aria-hidden="true"><span>{{ $c }}</span><b>{{ $icon }}</b></div>
         <div class="tb-body">
           <ul class="tb-chips">
             <li class="tb-chip tb-chip--crit">Criterion {{ $c }}</li>

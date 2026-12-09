@@ -1,0 +1,121 @@
+/* Factors, multiples and primes generator (/worksheets/number/factors-and-multiples/ and its online page). Loaded
+   only there, after worksheet-generator.css. Every prime keeps one colour everywhere (2 pink, 3 blue, 5 green,
+   7 orange, 11 purple, 13 teal, bigger primes grey): in factor trees, Venn diagrams, products and index form. Factor
+   pairs and multiple hops cycle through six rainbow colours. Markup: static/js/worksheets/factors-and-multiples.js;
+   the animated hero: layouts/partials/worksheets/visual-factors-and-multiples.html. Colours sit on :root so printed
+   sheets keep them. */
+:root{--fm-2:#D6336C;--fm-3:#1F6FB2;--fm-5:#2B9348;--fm-7:#E8590C;--fm-11:#7B3FBF;--fm-13:#0C8599;--fm-z:#5C6366;
+  --fm-c0:#E03131;--fm-c1:#E8590C;--fm-c2:#D4A017;--fm-c3:#2B9348;--fm-c4:#1F6FB2;--fm-c5:#7B3FBF;--fm-ink:#1F2A2E;--fm-mute:#5C6366;--fm-x:#E03131}
+@media screen{html.dark{--fm-2:#F783AC;--fm-3:#8CBDEB;--fm-5:#8FD1A8;--fm-7:#FFA472;--fm-11:#C4A3F0;--fm-13:#66D9E8;--fm-z:#A9B4BC;
+  --fm-c0:#FF8787;--fm-c1:#FFA472;--fm-c2:#F2C14E;--fm-c3:#8FD1A8;--fm-c4:#8CBDEB;--fm-c5:#C4A3F0;--fm-ink:#E8EEF4;--fm-mute:#A9B4BC}}
+.wfm-p2{--k:var(--fm-2)}.wfm-p3{--k:var(--fm-3)}.wfm-p5{--k:var(--fm-5)}.wfm-p7{--k:var(--fm-7)}.wfm-p11{--k:var(--fm-11)}.wfm-p13{--k:var(--fm-13)}.wfm-pz{--k:var(--fm-z)}
+.wfm-c0{--k:var(--fm-c0)}.wfm-c1{--k:var(--fm-c1)}.wfm-c2{--k:var(--fm-c2)}.wfm-c3{--k:var(--fm-c3)}.wfm-c4{--k:var(--fm-c4)}.wfm-c5{--k:var(--fm-c5)}
+
+/* ── question, answer ── */
+.wfm-q{white-space:normal;line-height:1.5}
+.wfm-al{display:none}
+.wfm-a{color:var(--fm-ink);font-weight:700}
+.wfm-a .wfm-ix,.wfm-a [class*="wfm-c"]{color:var(--k)}
+.wfm-ix{color:var(--k);font-weight:700}
+.wfm-pr{color:var(--k);font-weight:800}
+.ws-key .wfm-a{white-space:normal}
+/* worksheet: room for working (trees and Venn diagrams), then the answer line */
+.ws-qs li:has(.wfm-q){position:relative;padding-bottom:2.4em}
+.ws-qs li:has(.wfm-q) .ws-line{border-bottom:0;min-height:2.8em}
+.ws-qs .wfm-al{display:flex;align-items:baseline;gap:.35em;position:absolute;right:0;bottom:.45em;font:600 .8em 'Atkinson Hyperlegible',sans-serif;color:#5C6366}
+.ws-qs .wfm-al::after{content:"";width:9em;border-bottom:1.5px solid #9AA5A8}
+
+/* ── worked solutions ── */
+.ws-sols ul:has(.wfm-row){padding-left:1.1em;gap:.35em}
+.wfm-row{display:grid;grid-template-columns:5.6em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wfm-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;text-align:center;
+  background:color-mix(in srgb,var(--k,#5C6366) 14%,#fff);color:var(--k,#5C6366);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wfm-ra,.wfm-rt{--k:var(--fm-c4)}.wfm-rp{--k:var(--fm-2)}.wfm-ri{--k:var(--fm-11)}.wfm-rv{--k:var(--fm-13)}.wfm-rh{--k:var(--fm-5)}.wfm-rl{--k:var(--fm-7)}
+.wfm-rk{--k:var(--fm-c5)}.wfm-rm,.wfm-rd{--k:var(--fm-3)}
+.wfm-say{min-width:0;font-family:'Atkinson Hyperlegible',sans-serif;font-size:.94em;color:var(--fm-ink);line-height:1.55;white-space:normal}
+.wfm-say small{color:var(--fm-mute);font-size:.84em}
+.wfm-other{opacity:.6}
+.wfm-other .wfm-say::before{content:"compare: ";font-size:.8em;color:var(--fm-mute)}
+.wfm-pair{display:inline-block;margin:.1em .12em;padding:0 .45em;border-radius:.5em;background:var(--k);color:#fff;font-weight:700;font-size:.9em;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wfm-no{color:var(--fm-mute);text-decoration-color:var(--fm-x);text-decoration-thickness:2px}
+.wfm-viz{display:block;margin:.25em 0 .4em;min-width:0}
+.wfm-row.wfm-fin{display:block;margin-top:.15em}
+.wfm-fin .ws-m{font-size:1.08em;font-weight:700;white-space:normal}
+/* primes test: a chip per number */
+.wfm-sieve{display:flex;flex-wrap:wrap;gap:.3em}
+.wfm-sieve>*{display:inline-flex;flex-direction:column;align-items:center;min-width:2.6em;padding:.15em .4em;border-radius:.55em;font:800 .95em/1.2 'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wfm-sieve small{font-weight:600;font-size:.68em}
+.wfm-yes{background:#E6F6EC;color:#1E6B37;border:2px solid var(--fm-c3)}
+.wfm-sieve .wfm-no{background:#F3F4F4;border:2px dashed #C3CACC}
+/* diagrams */
+.wfm-svg{display:block;max-width:100%;height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wfm-svg text{font:700 13px 'Atkinson Hyperlegible',sans-serif;text-anchor:middle;fill:var(--fm-ink)}
+.wfm-svg circle[class^="wfm-p"]{fill:var(--k);stroke:#fff;stroke-width:1.5}
+.wfm-svg .wfm-tp{fill:#fff}
+.wfm-tree line{stroke:#9AA5A8;stroke-width:2;stroke-linecap:round}
+.wfm-tn{fill:#fff;stroke:var(--fm-ink);stroke-width:1.5}
+.wfm-trees{display:flex;flex-wrap:wrap;gap:.6em 2.2em;align-items:flex-start}
+.wfm-va{fill:rgba(214,51,108,.08);stroke:var(--fm-2);stroke-width:2.5}
+.wfm-vb{fill:rgba(31,111,178,.08);stroke:var(--fm-3);stroke-width:2.5}
+.wfm-svg .wfm-vl{font:800 15px 'Fraunces',Georgia,serif}
+.wfm-rain path,.wfm-hops path{fill:none;stroke:var(--k);stroke-width:3;stroke-linecap:round}
+.wfm-rain circle{fill:none;stroke:var(--k);stroke-width:3}
+.wfm-svg .wfm-pn{font-size:14px;fill:var(--k,var(--fm-ink))}
+.wfm-nl{stroke:var(--fm-ink);stroke-width:2}
+.wfm-svg .wfm-hl{font-size:11px;fill:var(--fm-mute)}
+html.dark .ws-preview--online .wfm-tn{fill:#1e293b}
+html.dark .ws-preview--online .wfm-yes{background:rgba(143,209,168,.14);color:#8FD1A8}
+html.dark .ws-preview--online .wfm-sieve .wfm-no{background:transparent}
+@media (max-width:560px){.wfm-row{grid-template-columns:minmax(0,1fr)}}
+
+/* ── online ── */
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+
+/* ── hero: a factor tree for 60, then a Venn diagram of 60 and 72 ── */
+.wfv{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--b:#1F6FB2;--p2:#D6336C;--p3:#1F6FB2;--p5:#2B9348;--g:#2B9348;--o:#E8590C;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(31,111,178,.18);box-shadow:0 10px 30px rgba(31,111,178,.12);color:var(--ink)}
+html.dark .wfv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--b:#8CBDEB;--p2:#F783AC;--p3:#8CBDEB;--p5:#8FD1A8;--g:#8FD1A8;--o:#FFA472;border-color:#334155;box-shadow:none}
+.wfv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px}
+.wfv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--b);background:color-mix(in srgb,var(--b) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wfv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wfv-svg{display:block;width:100%;height:auto;max-height:320px;overflow:visible}
+.wfv-svg text{font:700 15px 'Atkinson Hyperlegible',sans-serif;text-anchor:middle;fill:var(--ink)}
+.wfv-svg .wfv-w{fill:#fff}
+.wfv-svg .wfv-big{font:700 18px 'Fraunces',Georgia,serif}
+.wfv-svg .wfv-res{font:700 15px 'Fraunces',Georgia,serif}
+.wfv-ln{stroke:#9AA5A8;stroke-width:2.5;stroke-linecap:round}
+.wfv-node{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.wfv-2{fill:var(--p2)}.wfv-3{fill:var(--p3)}.wfv-5{fill:var(--p5)}
+.wfv-ca{fill:rgba(214,51,108,.08);stroke:var(--p2);stroke-width:3}
+.wfv-cb{fill:rgba(31,111,178,.08);stroke:var(--p3);stroke-width:3}
+.wfv-mid{fill:none;stroke:var(--g);stroke-width:4;stroke-dasharray:6 5}
+.wfv-all{fill:none;stroke:var(--o);stroke-width:4;stroke-dasharray:6 5}
+.wfv-hcf{fill:var(--g)}.wfv-lcm{fill:var(--o)}
+.wfv-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45}
+.wfv-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--b)}
+.wfv-kg{background:var(--g)}.wfv-ko{background:var(--o)}
+html.dark .wfv-k{color:#141c26}
+.wfv-c2{color:var(--p2)}.wfv-c3{color:var(--p3)}.wfv-c5{color:var(--p5)}
+.wfv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wfv-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wfv-btn:hover{border-color:var(--b)}
+.wfv-btn:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.wfv-btn--go{margin-left:auto;background:var(--b);border-color:var(--b);color:#fff}
+html.dark .wfv-btn--go{color:#141c26}
+.wfv:not(.wfv-js) [data-cap]:not([data-cap="5"]){display:none}
+.wfv-js [data-at]{opacity:0;transition:opacity .45s ease,transform .55s cubic-bezier(.3,1.5,.5,1)}
+.wfv-js [data-at].on{opacity:1}
+.wfv-pop{transform-box:fill-box;transform-origin:50% 50%}
+.wfv-js .wfv-pop:not(.on){transform:scale(.3)}
+.wfv-js [data-cap]{display:none}
+.wfv-js [data-cap].on{display:inline}
+.wfv-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wfv *{transition:none!important;animation:none!important}}
+
+/* ── print ── */
+@media print{
+  .wfv{display:none}
+  #ws-print-root .wfm-svg,#ws-print-root .wfm-row{break-inside:avoid}
+  #ws-print-root .ws-qs li:has(.wfm-q){padding-bottom:18pt}
+}
+.ws-sols ul:has(.wfm-row)>li{min-width:0}

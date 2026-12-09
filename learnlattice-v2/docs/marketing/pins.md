@@ -246,6 +246,50 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Alt text:** Worked example in steps: 9(x + 8) = 9x + 72, with the common mistake 9x + 8
 - **Boards:** Free maths worksheets with answer keys; Algebra revision and mixed practice; Middle school algebra; MYP Mathematics
 
+## Fractions
+
+### fractions-1.png
+
+![Fractions worksheet generator: a bronze, silver and gold question with answers, for example 3/4 = ?/12, so ? = 9](../../static/img/pins/fractions-1.png)
+
+- **Title** (63/100): Free Fractions Worksheet Generator with Answer Key (Grades 5–7)
+- **Description** (495/500): Free fractions worksheets in one click, at three levels (Bronze: Equivalent, same bottoms, how many ½ in 3?; Silver: Different bottoms, × and ÷ fractions; Gold: Mixed numbers, all four operations). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: 3/4 = ?/12, so ? = 9. Grades 5–7. MYP Years 1–2, KS3 / GCSE, Common Core 6.NS.A.1, 5.NF. Also: unlike denominators, dividing fractions, keep change flip.
+- **Link:** https://learnlattice.org/worksheets/number/fractions/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=fractions-1
+- **Alt text:** Fractions worksheet generator: a bronze, silver and gold question with answers, for example 3/4 = ?/12, so ? = 9
+- **Boards:** Free maths worksheets with answer keys; Fractions; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+### fractions-2.png
+
+![Worked example in steps: 4 ÷ 1/4 = 16, with the common mistake 1](../../static/img/pins/fractions-2.png)
+
+- **Title** (68/100): See It, Then Do It: Worked Example and a Common Mistake (Grades 5–7)
+- **Description** (379/500): See it, then do it: a worked example, step by step. 4 ÷ 1/4 = 16. A common mistake is 1; the online mode's hint: Flip the fraction you divide by, then multiply: keep, change, flip. From a free fractions worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 5–7. Unlike denominators, dividing fractions, keep change flip, mixed numbers.
+- **Link:** https://learnlattice.org/worksheets/number/fractions/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=fractions-2
+- **Alt text:** Worked example in steps: 4 ÷ 1/4 = 16, with the common mistake 1
+- **Boards:** Free maths worksheets with answer keys; Fractions; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+## Decimals
+
+### decimals-1.png
+
+![Decimals worksheet generator: a bronze, silver and gold question with answers, for example 9.9 ÷ 100 = 0.099](../../static/img/pins/decimals-1.png)
+
+- **Title** (62/100): Free Decimals Worksheet Generator with Answer Key (Grades 5–7)
+- **Description** (496/500): Free decimals worksheets in one click, at three levels (Bronze: Place value, order, + −, × ÷ 10; Silver: Different lengths, × and ÷ a whole number; Gold: Decimal × decimal, ÷ a decimal). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: 9.9 ÷ 100 = 0.099. Grades 5–7. MYP Years 1–2, GCSE, Common Core 6.NS.B.3. Also: decimal place value, adding and subtracting decimals, multiplying decimals, dividing.
+- **Link:** https://learnlattice.org/worksheets/number/decimals/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=decimals-1
+- **Alt text:** Decimals worksheet generator: a bronze, silver and gold question with answers, for example 9.9 ÷ 100 = 0.099
+- **Boards:** Free maths worksheets with answer keys; Decimals; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+### decimals-2.png
+
+![Worked example in steps: What is the value of the 5 in 24.156? 0.05, with the common mistake 0.5](../../static/img/pins/decimals-2.png)
+
+- **Title** (78/100): Think in Place-value Columns: Worked Example and a Common Mistake (Grades 5–7)
+- **Description** (395/500): Think in place-value columns: a worked example, step by step. What is the value of the 5 in 24.156? 0.05. A common mistake is 0.5. The online mode explains why. From a free decimals worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 5–7. Decimal place value, adding and subtracting decimals, multiplying decimals, dividing decimals, short division.
+- **Link:** https://learnlattice.org/worksheets/number/decimals/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=decimals-2
+- **Alt text:** Worked example in steps: What is the value of the 5 in 24.156? 0.05, with the common mistake 0.5
+- **Boards:** Free maths worksheets with answer keys; Decimals; Middle school math: fractions, percent and ratio; MYP Mathematics
+
 ## Percentages
 
 ### percentages-1.png
@@ -290,24 +334,68 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Alt text:** Worked example in steps: The ratio of cats to dogs in an animal shelter is 4 : 9. There are 8 cats. How many dogs are there? 18, with the common mistake 8
 - **Boards:** Free maths worksheets with answer keys; Ratio and proportion; Middle school math: fractions, percent and ratio; MYP Mathematics
 
-## Fractions
+## Negative numbers
 
-### fractions-1.png
+### negative-numbers-1.png
 
-![Fractions worksheet generator: a bronze, silver and gold question with answers, for example 3/4 = ?/12, so ? = 9](../../static/img/pins/fractions-1.png)
+![Negative numbers worksheet generator: a bronze, silver and gold question with answers, for example 9 − 12 = −3](../../static/img/pins/negative-numbers-1.png)
 
-- **Title** (63/100): Free Fractions Worksheet Generator with Answer Key (Grades 5–7)
-- **Description** (495/500): Free fractions worksheets in one click, at three levels (Bronze: Equivalent, same bottoms, how many ½ in 3?; Silver: Different bottoms, × and ÷ fractions; Gold: Mixed numbers, all four operations). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: 3/4 = ?/12, so ? = 9. Grades 5–7. MYP Years 1–2, KS3 / GCSE, Common Core 6.NS.A.1, 5.NF. Also: unlike denominators, dividing fractions, keep change flip.
-- **Link:** https://learnlattice.org/worksheets/number/fractions/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=fractions-1
-- **Alt text:** Fractions worksheet generator: a bronze, silver and gold question with answers, for example 3/4 = ?/12, so ? = 9
-- **Boards:** Free maths worksheets with answer keys; Fractions; Middle school math: fractions, percent and ratio; MYP Mathematics
+- **Title** (70/100): Free Negative Numbers Worksheet Generator with Answer Key (Grades 6–7)
+- **Description** (492/500): Free negative numbers worksheets in one click, at three levels (Bronze: Order, + and − across zero; Silver: Add and subtract negatives, × ÷ signs; Gold: Order of operations, real contexts). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: 9 − 12 = −3. Grades 6–7. MYP Years 1–2, GCSE, Common Core 6.NS.C.5–7, 7.NS.A.1–2. Also: integers, adding and subtracting integers, integer rules, number line.
+- **Link:** https://learnlattice.org/worksheets/number/negative-numbers/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=negative-numbers-1
+- **Alt text:** Negative numbers worksheet generator: a bronze, silver and gold question with answers, for example 9 − 12 = −3
+- **Boards:** Free maths worksheets with answer keys; Integers and negative numbers; Middle school math: fractions, percent and ratio; MYP Mathematics
 
-### fractions-2.png
+### negative-numbers-2.png
 
-![Worked example in steps: 4 ÷ 1/4 = 16, with the common mistake 1](../../static/img/pins/fractions-2.png)
+![Worked example in steps: −5 + 8 = 3, with the common mistake −3](../../static/img/pins/negative-numbers-2.png)
 
-- **Title** (68/100): See It, Then Do It: Worked Example and a Common Mistake (Grades 5–7)
-- **Description** (379/500): See it, then do it: a worked example, step by step. 4 ÷ 1/4 = 16. A common mistake is 1; the online mode's hint: Flip the fraction you divide by, then multiply: keep, change, flip. From a free fractions worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 5–7. Unlike denominators, dividing fractions, keep change flip, mixed numbers.
-- **Link:** https://learnlattice.org/worksheets/number/fractions/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=fractions-2
-- **Alt text:** Worked example in steps: 4 ÷ 1/4 = 16, with the common mistake 1
-- **Boards:** Free maths worksheets with answer keys; Fractions; Middle school math: fractions, percent and ratio; MYP Mathematics
+- **Title** (76/100): Jump Along the Number Line: Worked Example and a Common Mistake (Grades 6–7)
+- **Description** (426/500): Jump along the number line: a worked example, step by step. −5 + 8 = 3. A common mistake is −3; the online mode's hint: Check the sign of your answer. Start at −5 on the number line and move 8 right. From a free negative numbers worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–7. Integers, adding and subtracting integers, integer rules, number line, subtracting a negative.
+- **Link:** https://learnlattice.org/worksheets/number/negative-numbers/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=negative-numbers-2
+- **Alt text:** Worked example in steps: −5 + 8 = 3, with the common mistake −3
+- **Boards:** Free maths worksheets with answer keys; Integers and negative numbers; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+## Order of operations (BIDMAS)
+
+### order-of-operations-1.png
+
+![Order of operations (BIDMAS) worksheet generator: a bronze, silver and gold question with answers, for example 7 + 5 × 11 = 62](../../static/img/pins/order-of-operations-1.png)
+
+- **Title** (82/100): Free Order of Operations (BIDMAS) Worksheet Generator with Answer Key (Grades 5–7)
+- **Description** (493/500): Free order of operations (BIDMAS) worksheets in one click, at three levels (Bronze: Two operations, left to right; Silver: Brackets and powers; Gold: Nested brackets, fraction bars, insert brackets). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: 7 + 5 × 11 = 62. Grades 5–7. MYP Years 1–2, GCSE, Common Core 5.OA.A.1, 6.EE.A.1. Also: order of operations, BIDMAS, BODMAS, PEMDAS, parentheses and.
+- **Link:** https://learnlattice.org/worksheets/number/order-of-operations/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=order-of-operations-1
+- **Alt text:** Order of operations (BIDMAS) worksheet generator: a bronze, silver and gold question with answers, for example 7 + 5 × 11 = 62
+- **Boards:** Free maths worksheets with answer keys; Order of operations (PEMDAS, BIDMAS); Middle school math: fractions, percent and ratio; MYP Mathematics
+
+### order-of-operations-2.png
+
+![Worked example in steps: 10 − 4 + 2 = 8, with the common mistake 4](../../static/img/pins/order-of-operations-2.png)
+
+- **Title** (79/100): One Step at a Time, in Colour: Worked Example and a Common Mistake (Grades 5–7)
+- **Description** (447/500): One step at a time, in colour: a worked example, step by step. 10 − 4 + 2 = 8. A common mistake is 4; the online mode's hint: You did + before −. A and S share a step: work + and − left to right. Start with 10 − 4. From a free order of operations (BIDMAS) worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 5–7. Order of operations, BIDMAS, BODMAS, PEMDAS, parentheses and exponents, insert brackets.
+- **Link:** https://learnlattice.org/worksheets/number/order-of-operations/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=order-of-operations-2
+- **Alt text:** Worked example in steps: 10 − 4 + 2 = 8, with the common mistake 4
+- **Boards:** Free maths worksheets with answer keys; Order of operations (PEMDAS, BIDMAS); Middle school math: fractions, percent and ratio; MYP Mathematics
+
+## Factors, multiples and primes
+
+### factors-and-multiples-1.png
+
+![Factors, multiples and primes worksheet generator: a bronze, silver and gold question with answers, for example List all the factors of 48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48](../../static/img/pins/factors-and-multiples-1.png)
+
+- **Title** (83/100): Free Factors, Multiples and Primes Worksheet Generator with Answer Key (Grades 5–7)
+- **Description** (498/500): Free factors, multiples and primes worksheets in one click, at three levels (Bronze: Factors, multiples, primes; Silver: Factor trees, HCF and LCM; Gold: Word problems, HCF and LCM backwards). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: List all the factors of 48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48. Grades 5–7. MYP Years 1–2, GCSE, Common Core 4.OA.B.4, 6.NS.B.4. Also: prime factorization, factor.
+- **Link:** https://learnlattice.org/worksheets/number/factors-and-multiples/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=factors-and-multiples-1
+- **Alt text:** Factors, multiples and primes worksheet generator: a bronze, silver and gold question with answers, for example List all the factors of 48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48
+- **Boards:** Free maths worksheets with answer keys; Factors, multiples, GCF and LCM; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+### factors-and-multiples-2.png
+
+![Worked example in steps: List the multiples of 5 between 25 and 45: 30, 35, 40, with the common mistake 5, 35, 40](../../static/img/pins/factors-and-multiples-2.png)
+
+- **Title** (79/100): Every Prime in Its Own Colour: Worked Example and a Common Mistake (Grades 5–7)
+- **Description** (432/500): Every prime in its own colour: a worked example, step by step. List the multiples of 5 between 25 and 45: 30, 35, 40. A common mistake is 5, 35, 40. The online mode explains why. From a free factors, multiples and primes worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 5–7. Prime factorization, factor trees, greatest common factor (GCF), least common multiple (LCM), prime numbers.
+- **Link:** https://learnlattice.org/worksheets/number/factors-and-multiples/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=factors-and-multiples-2
+- **Alt text:** Worked example in steps: List the multiples of 5 between 25 and 45: 30, 35, 40, with the common mistake 5, 35, 40
+- **Boards:** Free maths worksheets with answer keys; Factors, multiples, GCF and LCM; Middle school math: fractions, percent and ratio; MYP Mathematics

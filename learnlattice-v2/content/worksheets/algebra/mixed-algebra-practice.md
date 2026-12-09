@@ -20,6 +20,9 @@ mix:
   - {id: "substitution", tag: "Substitute"}
 # The research summary and classroom advice below were drafted for the owner to check before launch.
 owner_review: true
+review_notes:
+  - "Research summary: the Rohrer et al. (2020) trial figures quoted on the page (54 classes, 787 students, 61% v 38% one month later)"
+  - "Classroom advice on blocked v mixed practice (drafted for you to check)"
 curriculum:
   - label: "MYP"
     value: "Year 1 (Grade 6) to Year 4 (Grade 9), Criterion A: Knowing and understanding, as revision across an algebra unit"

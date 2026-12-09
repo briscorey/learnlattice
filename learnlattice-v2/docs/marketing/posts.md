@@ -27,6 +27,10 @@ Base links (add the tracking above):
 | Percentages | https://learnlattice.org/worksheets/number/percentages/ |
 | Ratio | https://learnlattice.org/worksheets/number/ratio/ |
 | Fractions | https://learnlattice.org/worksheets/number/fractions/ |
+| Order of operations | https://learnlattice.org/worksheets/number/order-of-operations/ |
+| Factors and multiples | https://learnlattice.org/worksheets/number/factors-and-multiples/ |
+| Decimals | https://learnlattice.org/worksheets/number/decimals/ |
+| Negative numbers | https://learnlattice.org/worksheets/number/negative-numbers/ |
 
 ---
 
@@ -299,6 +303,106 @@ younger classes: post it in primary-to-secondary transition and Grade 5–6 grou
 > 1/3 + 1/4 is not 2/7. Cut both into twelfths: 4/12 + 3/12 = 7/12. Free fractions worksheets with fraction-bar
 > worked solutions, keep-change-flip drawn out, answer keys, bronze to gold.
 > https://learnlattice.org/worksheets/number/fractions/?utm_source=x&utm_medium=social&utm_campaign=worksheets
+
+---
+
+## 5d. Order of operations and factors (Number branch, Grades 5–7)
+
+Links: https://learnlattice.org/worksheets/number/order-of-operations/ and
+https://learnlattice.org/worksheets/number/factors-and-multiples/ (add the tracking above). Good for US groups too:
+the page says PEMDAS as well as BIDMAS, and the pins use GCF and LCM.
+
+### Facebook (order of operations)
+
+> Quick poll for the group: what does 24 ÷ 4 × 2 come to in your class? Mine split between 12 and 3. The 3s had
+> read BIDMAS (or PEMDAS) as a queue, "M before D", when D and M share a step and go left to right.
+>
+> I built a free order of operations generator whose worked solutions do one operation per line, underline it in
+> its BIDMAS colour (brackets purple, powers orange, × and ÷ blue, + and − green) and then cross out the slip: "Left
+> to right? 3 + 4 = 7, then 7 × 2 = 14. Wrong." Bronze is two operations, silver brackets and powers, gold nested
+> brackets, fraction bars and "insert brackets to make it true". Answer key, A4 or Letter, and an online mode whose
+> hint names the slip. My own site, free, no login.
+> https://learnlattice.org/worksheets/number/order-of-operations/?utm_source=facebook&utm_medium=social&utm_campaign=worksheets
+
+### Facebook (factors and multiples)
+
+> Two buses leave at 9:00, one every 12 minutes and one every 18. When do they next leave together? Half my Grade 6s
+> said 11:36 (12 × 18 minutes). A Venn diagram of the prime factors fixes it: 12 and 18 share 2 × 3, the LCM is
+> 2 × 2 × 3 × 3 = 36, so 9:36.
+>
+> My new free generator draws that Venn diagram in every HCF and LCM solution, with a factor tree for each number and
+> every prime in its own colour (2 pink, 3 blue, 5 green). Bronze is factors in pairs, multiples and primes; silver
+> factor trees, HCF and LCM; gold word problems and "the HCF is 6, the LCM is 72, one number is 18". The online mode
+> accepts 2^2 x 3 x 5 or 2 × 2 × 3 × 5 in any order, and says "1 is not prime" when it sees one.
+> https://learnlattice.org/worksheets/number/factors-and-multiples/?utm_source=facebook&utm_medium=social&utm_campaign=worksheets
+
+### LinkedIn
+
+> Two more free generators for the start of secondary maths: order of operations (BIDMAS, BODMAS, PEMDAS) and
+> factors, multiples and primes. Every worked solution is a picture: the step being worked underlined in its BIDMAS
+> colour, and factor trees and Venn diagrams of prime factors for the HCF and LCM. The classic slips (left to right,
+> HCF and LCM swapped, 1 counted as prime) are shown and get their own hint online. Tagged for MYP Years 1–2, GCSE N3
+> and N4, and Common Core 5.OA.A.1, 6.EE.A.1 and 6.NS.B.4.
+> https://learnlattice.org/worksheets/number/factors-and-multiples/?utm_source=linkedin&utm_medium=social&utm_campaign=worksheets
+
+### X (order of operations), 175 characters as X counts them (a link counts as 23)
+
+> 3 + 4 × 2 is 11, not 14. Free BIDMAS / PEMDAS worksheets: one step per line in colour, the slip crossed out, nested
+> brackets and fraction bars at gold.
+> https://learnlattice.org/worksheets/number/order-of-operations/?utm_source=x&utm_medium=social&utm_campaign=worksheets
+
+### X (factors and multiples), 205 characters as X counts them (a link counts as 23)
+
+> HCF of 60 and 72: put the shared primes 2, 2, 3 in the middle of a Venn diagram, 12. LCM: everything, 360. Free
+> factor tree and Venn diagram worksheets, bronze to gold, answer keys.
+> https://learnlattice.org/worksheets/number/factors-and-multiples/?utm_source=x&utm_medium=social&utm_campaign=worksheets
+## 5e. Decimals and negative numbers (Number branch, Grades 6–7)
+
+Examples are the pages' own worked examples (pinned by `data/maths_checks/ws-decimals.yaml` and
+`ws-negative-numbers.yaml`). Both are good fits for Grade 5–6 transition groups as well as MYP maths.
+
+### Facebook (decimals)
+
+> Decimals question for the group: how many of your Grade 6s put 0.5, 0.45 and 0.405 in this order, smallest
+> first? "More digits must be bigger" is the most stubborn decimal myth I know. Fill the gaps with zeros (0.500,
+> 0.450, 0.405) and it falls apart.
+>
+> I built a free decimals generator whose worked solutions are all in coloured place-value columns: one colour per
+> column, the decimal point a red dot on a dashed line, so every point lines up. For × 10 the coloured digits slide
+> past the point (the point never moves), for 3.4 × 6 numbered tiles count the decimal places, and short division
+> keeps the answer's point straight above the point. Bronze is place value, ordering, + and − and × ÷ 10, silver
+> different lengths and × ÷ a whole number, gold decimal × decimal and ÷ a decimal. Answer key, A4 or Letter, and
+> an online mode that spots "3.400" for 3.4 × 100. My own site, free, no login.
+> https://learnlattice.org/worksheets/number/decimals/?utm_source=facebook&utm_medium=social&utm_campaign=worksheets
+
+### Facebook (negative numbers)
+
+> Negative numbers tip: ban "two negatives make a positive" until you reach × and ÷. Students apply it to
+> −4 − 3 and write 7. On a number line it is obvious: start at −4, take away 3, move left: −7.
+>
+> My free negative numbers generator draws a number line in every worked solution (negatives blue, positives
+> orange), with jump arrows that split at zero ("3 to reach 0, then 2 more"). For 5 − (−3) the two minus signs turn
+> into a plus, with zero-pair counters for small numbers, and × and ÷ show the sign table and the "+3 each time"
+> pattern that explains why −3 × (−2) = 6. Gold has order of operations, temperatures, bank balances and the mean.
+> The online mode names the slip, including "two negatives" used for adding. My own site, free, no login.
+> https://learnlattice.org/worksheets/number/negative-numbers/?utm_source=facebook&utm_medium=social&utm_campaign=worksheets
+
+### LinkedIn
+
+> Two more free generators for Grade 6–7 maths: decimals (place-value columns with the points lined up, digits
+> sliding for × 10, the bus stop for division) and negative numbers (number-line jumps split at zero, the sign
+> rules, real contexts). Bronze, silver and gold, answer keys, colourful worked solutions and an online mode with
+> hints aimed at the mistake. Built for MYP Years 1–2, tagged for GCSE (N1, N2, N3) and Common Core (6.NS.B.3,
+> 6.NS.C.5–7, 7.NS.A.1–2).
+> https://learnlattice.org/worksheets/?utm_source=linkedin&utm_medium=social&utm_campaign=worksheets
+
+### X (decimals), 193 characters as X counts them (a link counts as 23)
+
+> 3.4 × 100 is not 3.400. The digits move two places left, the point stays still: 340. Free decimals worksheets with coloured place-value columns in every worked solution. https://learnlattice.org/worksheets/number/decimals/?utm_source=x&utm_medium=social&utm_campaign=worksheets
+
+### X (negative numbers), 196 characters as X counts them (a link counts as 23)
+
+> −4 − 3 is not 7. "Two negatives make a positive" is for × and ÷. Start at −4, move 3 left: −7. Free negative numbers worksheets with a number line in every worked solution. https://learnlattice.org/worksheets/number/negative-numbers/?utm_source=x&utm_medium=social&utm_campaign=worksheets
 
 ---
 

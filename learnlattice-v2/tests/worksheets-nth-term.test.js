@@ -230,9 +230,37 @@ for (let s = 0; s < 200; s++) {
   for (let v = 1; v < 4; v++) {
     const sm = a[v].questions.filter((q, i) => q.text === a[0].questions[i].text).length;
     ok(sm <= Math.ceil(n / 3), `versions: version ${a[v].ver} copies version A (${sm} of ${n}) ${seed}`);
+    for (let w = 0; w < v; w++) {
+      const at = a[v].questions.findIndex((q, i) => q.text === a[w].questions[i].text);
+      ok(at < 0, `versions: ${a[v].code} repeats version ${a[w].ver}'s question ${at + 1} at the same position`);
+    }
   }
   const c = L.parseCode(a[2].code);
   ok(c && L.sheet(SK, c).questions.map(q => q.text).join() === a[2].questions.map(q => q.text).join(), `code: sheet from code ${a[2].code} differs`);
+}
+
+// Regression (flaky in about 1 run in 100): the engine gave each version independent numbers, so on Bronze, whose pool
+// is small (about 130 questions, two templates with only 11), a 6-question version could repeat 3 of version A's
+// questions at the same positions, e.g. S2222-B6-C (questions 2, 3 and 4). Versions now never repeat an earlier
+// version's question at the same position. These seeds failed before the fix; the sweep keeps it deterministic.
+{
+  const sameAt = (x, y) => x.questions.filter((q, i) => q.text === y.questions[i].text).length;
+  for (const [seed, ver] of [['S2222', 'C'], ['ZB222', 'B'], ['R4322', 'B'], ['8B322', 'D'], ['QG322', 'C']]) {
+    const a = L.sheets(SK, { seed, level: 'bronze', n: 6, v: 4 }), b = a['ABCD'.indexOf(ver)];
+    ok(sameAt(b, a[0]) === 0, `regression: ${b.code} repeats ${sameAt(b, a[0])} of version A's questions at the same positions`);
+    ok(a[0].questions.map(q => q.text).join() === L.sheet(SK, { seed, level: 'bronze', n: 6, ver: 'A' }).questions.map(q => q.text).join(), `regression: version A of ${seed} is not built on its own as in the set`);
+  }
+  ok(L.sheet(SK, { seed: 'S2222', level: 'bronze', n: 6, ver: 'A' }).questions.map(q => q.text).join(' | ') ===
+    'nth term of 5, 10, 15, 20, … | nth term of 3, 11, 19, 27, … | nth term of 2, 4, 6, 8, … | nth term of 4, 8, 12, 16, … | nth term of 12, 19, 26, 33, … | nth term of 17, 25, 33, 41, …',
+    'regression: version A of S2222-B6 changed (version A must stay as it was, so printed codes still rebuild the same sheet)');
+  const A30 = '23456789ABCDEFGHJKMNPQRSTVWXYZ';
+  for (let s = 0; s < 1500; s++) {
+    const seed = 'R' + A30[s % 30] + A30[Math.floor(s / 30) % 30] + A30[Math.floor(s / 900) % 30];
+    for (const level of L.LEVELS) {
+      const a = L.sheets(SK, { seed, level, n: 6, v: 4 });
+      for (let v = 1; v < 4; v++) for (let w = 0; w < v; w++) ok(sameAt(a[v], a[w]) === 0, `regression: ${a[v].code} repeats version ${a[w].ver} at the same position`);
+    }
+  }
 }
 
 // ── 3. the brief's examples, the accepted forms and the classic mistakes ──

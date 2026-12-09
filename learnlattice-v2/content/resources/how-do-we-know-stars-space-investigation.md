@@ -112,6 +112,8 @@ journal_prompts:
 seo_title: "How Do We Know What Stars Are Made Of? Spectroscopy and Star Colour Investigation | MYP Grades 8–9"
 seo_description: "Free MYP space science investigation for Grades 8–9: Wien's law star colours, matching absorption lines to elements, an exoplanet wobble graph and the Comte problem. Rubric, answers and a Word pack."
 owner_review: true
+review_notes:
+  - "Wien's law calculations (star colour and temperature) and the absorption lines matched to elements"
 summary_card:
   visual: star-spectrum
   steps:

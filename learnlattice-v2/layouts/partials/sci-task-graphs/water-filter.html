@@ -1,0 +1,54 @@
+{{- /* Filter Layer Order worked chart: mean time to filter (left) and mean turbidity (right) for the four designs, from
+     the page's answer key (design 2's anomalous trial left out). */ -}}
+<style>
+.pv-wf{--g1:#C0186A;--g2:#1F6FB2;--g3:#E0A100;--godd:#7B3FBF}
+html.dark .pv-wf{--g1:#F39AC4;--g2:#8CBDEB;--g3:#F6C35A;--godd:#C4A3F0}
+.pv-g-line{fill:none;stroke:var(--g1);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.pv-g-line2{fill:none;stroke:var(--g2);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.pv-g-dash{fill:none;stroke:var(--pv-muted);stroke-width:1.8;stroke-dasharray:6 5}.pv-g-p1{fill:var(--g1);stroke:var(--pv-paper);stroke-width:2}.pv-g-p2{fill:var(--g2);stroke:var(--pv-paper);stroke-width:2}.pv-g-p3{fill:var(--g3);stroke:var(--pv-paper);stroke-width:2}.pv-g-odd{fill:var(--pv-paper);stroke:var(--godd);stroke-width:2.6}.pv-g-ring{fill:none;stroke:var(--godd);stroke-width:2;stroke-dasharray:4 3}.pv-g-bar{fill:none;stroke:var(--pv-muted);stroke-width:1.6}.pv-g-lab{font-size:13px;font-weight:700}.pv-g-zone{fill:color-mix(in srgb,var(--g3) 14%,transparent)}.pv.is-armed .pv-g-line,.pv.is-armed .pv-g-line2{animation:pvFadeIn .9s ease-out var(--d) both}
+.pv-wf-bar{transform-box:fill-box;transform-origin:50% 100%}
+.pv.is-armed .pv-wf-bar{animation:pvWfBar 1s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes pvWfBar{from{transform:scaleY(0)}}
+</style>
+<div class="pv pv-wf pv-graph" data-pv>
+  <svg viewBox="0 0 640 390" role="img" aria-labelledby="tg-wf-t tg-wf-d">
+    <title id="tg-wf-t">Mean time and mean turbidity for four filter designs</title>
+    <desc id="tg-wf-d">Mean time to filter 200 cm³: design 1 126.7 s, design 2 (upside down) 438.5 s, design 3 (settled) 124.7 s, design 4 (alum) 125.3 s. Mean turbidity: 105.0, 104.8, 87.8 and 9.9 NTU. Turning the layers upside down made the filter about 3.5 times slower without changing the clarity; alum made the water far clearer without slowing it.</desc>
+<g class="pv-grid"><line x1="76" x2="300" y1="320" y2="320"/><line x1="76" x2="300" y1="266" y2="266"/><line x1="76" x2="300" y1="212" y2="212"/><line x1="76" x2="300" y1="158" y2="158"/><line x1="76" x2="300" y1="104" y2="104"/><line x1="76" x2="300" y1="50" y2="50"/></g>
+<g class="pv-ax"><text x="69" y="324" text-anchor="end">0</text><text x="69" y="270" text-anchor="end">100</text><text x="69" y="216" text-anchor="end">200</text><text x="69" y="162" text-anchor="end">300</text><text x="69" y="108" text-anchor="end">400</text><text x="69" y="54" text-anchor="end">500</text></g>
+<line class="pv-axis" x1="76" x2="300" y1="320" y2="320"/><line class="pv-axis" x1="76" x2="76" y1="320" y2="44"/>
+<text class="pv-small pv-muted" style="font-size:13px" x="46" y="36">Mean time to filter 200 cm³ (s)</text>
+<text class="pv-small pv-muted" style="font-size:13px" x="188" y="358" text-anchor="middle">Design</text>
+<g class="pv-grid"><line x1="386" x2="610" y1="320" y2="320"/><line x1="386" x2="610" y1="275" y2="275"/><line x1="386" x2="610" y1="230" y2="230"/><line x1="386" x2="610" y1="185" y2="185"/><line x1="386" x2="610" y1="140" y2="140"/><line x1="386" x2="610" y1="95" y2="95"/><line x1="386" x2="610" y1="50" y2="50"/></g>
+<g class="pv-ax"><text x="379" y="324" text-anchor="end">0</text><text x="379" y="279" text-anchor="end">20</text><text x="379" y="234" text-anchor="end">40</text><text x="379" y="189" text-anchor="end">60</text><text x="379" y="144" text-anchor="end">80</text><text x="379" y="99" text-anchor="end">100</text><text x="379" y="54" text-anchor="end">120</text></g>
+<line class="pv-axis" x1="386" x2="610" y1="320" y2="320"/><line class="pv-axis" x1="386" x2="386" y1="320" y2="44"/>
+<text class="pv-small pv-muted" style="font-size:13px" x="356" y="36">Mean turbidity (NTU)</text>
+<text class="pv-small pv-muted" style="font-size:13px" x="498" y="358" text-anchor="middle">Design</text>
+<rect class="pv-wf-bar" style="--d:0.50s;fill:#1F6FB2" x="86" y="251.6" width="36" height="68.4" rx="3"/>
+<text class="pv-g-lab pv-a" style="--d:1.30s;fill:#1F6FB2;font-size:13px" x="104" y="246.6" text-anchor="middle">126.7</text>
+<text class="pv-g-lab" style="fill:#1F6FB2;font-size:13px" x="104" y="336" text-anchor="middle">1</text>
+<rect class="pv-wf-bar" style="--d:0.70s;fill:#C0186A" x="142" y="83.2" width="36" height="236.8" rx="3"/>
+<text class="pv-g-lab pv-a" style="--d:1.50s;fill:#C0186A;font-size:13px" x="160" y="78.2" text-anchor="middle">438.5</text>
+<text class="pv-g-lab" style="fill:#C0186A;font-size:13px" x="160" y="336" text-anchor="middle">2</text>
+<rect class="pv-wf-bar" style="--d:0.90s;fill:#E0A100" x="198" y="252.7" width="36" height="67.3" rx="3"/>
+<text class="pv-g-lab pv-a" style="--d:1.70s;fill:#E0A100;font-size:13px" x="216" y="247.7" text-anchor="middle">124.7</text>
+<text class="pv-g-lab" style="fill:#E0A100;font-size:13px" x="216" y="336" text-anchor="middle">3</text>
+<rect class="pv-wf-bar" style="--d:1.10s;fill:#0F9D8A" x="254" y="252.3" width="36" height="67.7" rx="3"/>
+<text class="pv-g-lab pv-a" style="--d:1.90s;fill:#0F9D8A;font-size:13px" x="272" y="247.3" text-anchor="middle">125.3</text>
+<text class="pv-g-lab" style="fill:#0F9D8A;font-size:13px" x="272" y="336" text-anchor="middle">4</text>
+<rect class="pv-wf-bar" style="--d:1.50s;fill:#1F6FB2" x="396" y="83.8" width="36" height="236.2" rx="3"/>
+<text class="pv-g-lab pv-a" style="--d:2.30s;fill:#1F6FB2;font-size:13px" x="414" y="78.8" text-anchor="middle">105.0</text>
+<text class="pv-g-lab" style="fill:#1F6FB2;font-size:13px" x="414" y="336" text-anchor="middle">1</text>
+<rect class="pv-wf-bar" style="--d:1.70s;fill:#C0186A" x="452" y="84.2" width="36" height="235.8" rx="3"/>
+<text class="pv-g-lab pv-a" style="--d:2.50s;fill:#C0186A;font-size:13px" x="470" y="79.2" text-anchor="middle">104.8</text>
+<text class="pv-g-lab" style="fill:#C0186A;font-size:13px" x="470" y="336" text-anchor="middle">2</text>
+<rect class="pv-wf-bar" style="--d:1.90s;fill:#E0A100" x="508" y="122.4" width="36" height="197.6" rx="3"/>
+<text class="pv-g-lab pv-a" style="--d:2.70s;fill:#E0A100;font-size:13px" x="526" y="117.4" text-anchor="middle">87.8</text>
+<text class="pv-g-lab" style="fill:#E0A100;font-size:13px" x="526" y="336" text-anchor="middle">3</text>
+<rect class="pv-wf-bar" style="--d:2.10s;fill:#0F9D8A" x="564" y="297.7" width="36" height="22.3" rx="3"/>
+<text class="pv-g-lab pv-a" style="--d:2.90s;fill:#0F9D8A;font-size:13px" x="582" y="292.7" text-anchor="middle">9.9</text>
+<text class="pv-g-lab" style="fill:#0F9D8A;font-size:13px" x="582" y="336" text-anchor="middle">4</text>
+<g class="pv-a" style="--d:3s"><text class="pv-g-lab" style="fill:var(--g1)" x="244" y="158" text-anchor="middle">about 3.5 times as long</text></g>
+<g class="pv-a" style="--d:3.3s"><text class="pv-g-lab" style="fill:#0F9D8A;font-size:12px" x="594" y="253.7" text-anchor="middle">alum:</text><text class="pv-g-lab" style="fill:#0F9D8A;font-size:12px" x="594" y="269.7" text-anchor="middle">97.5% removed</text></g>
+<text class="pv-small pv-muted" style="font-size:11.5px" x="320" y="382" text-anchor="middle">1 gravel/coarse/fine · 2 upside down · 3 settled first · 4 alum, then settled</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the chart animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

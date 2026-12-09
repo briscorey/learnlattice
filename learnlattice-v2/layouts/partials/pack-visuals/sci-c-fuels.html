@@ -1,0 +1,63 @@
+{{- /* Camping Stove Fuels: a spirit burner flickers under a can while the thermometer climbs 20 °C; the page's mean energies per gram (no shield, with shield, data book) pop onto a graph against carbon atoms and the three curves draw, each rising in shrinking steps; the 6.69 kJ/g ethanol anomaly is ringed. Scale: x = 232 + 38 × carbons, y = 236 − 4.5 × kJ/g.
+     pack-check: "6.80" "8.91" "10.16" "10.90" "13.27" "16.39" "22.7" "36.1" "6.69" */ -}}
+<style>
+.pk--sci-c-fuels{--pk-c:#C2410C;--pk-c2:#7B3FBF;--pk-w:#FFF0E3}
+html.dark .pk--sci-c-fuels{--pk-c:#F3A35A;--pk-c2:#C4A2F0;--pk-w:rgba(243,163,90,.14)}
+.pv-fu-fl{transform-box:fill-box;transform-origin:50% 100%}
+.pv.is-armed .pv-fu-fl{animation:pvFuFl .35s ease-in-out 14 alternate}
+@keyframes pvFuFl{from{transform:scale(1,1)}to{transform:scale(.9,1.12)}}
+.pv-fu-merc{fill:#D92D20;transform-box:fill-box;transform-origin:50% 100%}
+.pv.is-armed .pv-fu-merc{animation:pvFuT 4s ease-out .2s both}
+@keyframes pvFuT{from{transform:scaleY(.35)}to{transform:none}}
+.pv-fu-heat{fill:none;stroke:#F08C00;stroke-width:2;stroke-linecap:round;opacity:.7}
+.pv.is-armed .pv-fu-heat{animation:pvFuH 1.4s ease-out var(--d) 3 both}
+@keyframes pvFuH{from{transform:translate(0,6px);opacity:0}50%{opacity:.8}to{transform:translate(var(--hx),-10px);opacity:0}}
+.pv-fu-line{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:1}
+.pv.is-armed .pv-fu-line{animation:pvDraw 1s ease-out var(--d) both}
+.pv-fu-pt{stroke:var(--pv-paper);stroke-width:2}
+.pv-fu-ring{fill:none;stroke:#D92D20;stroke-width:2;stroke-dasharray:4 3}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-fu" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-fu-t pv-fu-d">
+    <title id="pv-fu-t">More carbon, more energy per gram, in shrinking steps</title>
+    <desc id="pv-fu-d">A spirit burner heats a copper can of water by 20 °C and is weighed before and after. On the graph, energy per gram rises from methanol (1 carbon atom) to butan-1-ol (4) in shrinking steps: 6.80 to 10.90 kJ/g with no draught shield, 10.20 to 16.39 kJ/g with a shield, and 22.7 to 36.1 kJ/g in the data book, so only about 30% of the energy reached the water without a shield. One ethanol trial of 6.69 kJ/g is ringed as an anomaly.</desc>
+    <rect x="14" y="20" width="8" height="250" rx="3" fill="#94A3B8"/><rect x="14" y="70" width="60" height="7" rx="3" fill="#94A3B8"/>
+    <path d="M60 72 h70 v74 q0 8 -8 8 h-54 q-8 0 -8 -8z" fill="#D9853B" stroke="#8A4B1C" stroke-width="2"/><rect x="62" y="92" width="66" height="54" rx="4" fill="#8EC5F0" opacity=".85"/>
+    <rect x="112" y="24" width="9" height="112" rx="4.5" fill="#fff" stroke="#64748B" stroke-width="1.4"/><circle cx="116.5" cy="138" r="7" fill="#D92D20"/><rect class="pv-fu-merc" x="114.5" y="56" width="4" height="80" rx="2"/>
+    <text class="pv-small pv-strong" x="128" y="44" style="fill:#D92D20;font-size:11px">+20 °C</text>
+    <g class="pv-fu-fl"><path d="M95 232 C78 214 86 192 95 168 C104 192 112 214 95 232z" fill="#F5B800"/><path d="M95 230 C87 219 90 204 95 190 C100 204 103 219 95 230z" fill="#3B82F6" opacity=".8"/></g>
+    <path class="pv-fu-heat" style="--d:0.3s;--hx:-28px" d="M81 164 q4 -6 0 -12 q-4 -6 0 -12"/>
+    <path class="pv-fu-heat" style="--d:0.7s;--hx:0px" d="M95 164 q4 -6 0 -12 q-4 -6 0 -12"/>
+    <path class="pv-fu-heat" style="--d:1.1s;--hx:28px" d="M109 164 q4 -6 0 -12 q-4 -6 0 -12"/>
+    <path d="M76 236 h38 l6 34 h-50z" fill="#E0F2FE" stroke="#64748B" stroke-width="1.6"/><rect x="88" y="230" width="14" height="8" rx="2" fill="#64748B"/><rect x="74" y="252" width="42" height="16" rx="2" fill="#F08C00" opacity=".55"/>
+    <text class="pv-small pv-strong" x="95" y="290" text-anchor="middle" style="fill:var(--pv-ink);font-size:11px">weigh before and after</text>
+    <g class="pv-grid"><line x1="232" x2="390" y1="191" y2="191"/><line x1="232" x2="390" y1="146" y2="146"/><line x1="232" x2="390" y1="101" y2="101"/><line x1="232" x2="390" y1="56" y2="56"/></g>
+    <line class="pv-axis" x1="232" x2="392" y1="236" y2="236"/><line class="pv-axis" x1="232" x2="232" y1="236" y2="50"/>
+    <g class="pv-ax"><text x="227" y="240" text-anchor="end">0</text><text x="227" y="150" text-anchor="end">20</text><text x="227" y="60" text-anchor="end">40</text><text x="270" y="252" text-anchor="middle">1</text><text x="308" y="252" text-anchor="middle">2</text><text x="346" y="252" text-anchor="middle">3</text><text x="384" y="252" text-anchor="middle">4</text></g>
+    <text class="pv-small pv-muted" x="327" y="268" text-anchor="middle" style="font-size:12px">carbon atoms</text><text class="pv-small pv-muted" x="238" y="46" style="font-size:12px">kJ/g</text>
+    <path class="pv-fu-line" pathLength="1" style="--d:1.6s;stroke:#7B3FBF" d="M270.0 133.8 L272.9 131.3 L276.8 127.9 L281.5 123.7 L286.6 119.2 L292.1 114.5 L297.6 110.0 L303.0 105.8 L308.0 102.3 L312.8 99.4 L317.5 96.8 L322.2 94.5 L327.0 92.3 L331.8 90.3 L336.5 88.4 L341.2 86.6 L346.0 84.8 L351.0 83.0 L356.4 81.3 L361.9 79.6 L367.4 78.1 L372.5 76.7 L377.2 75.4 L381.1 74.4 L384.0 73.6"/>
+    <circle class="pv-fu-pt pv-a pv-pop" style="--d:0.40s;fill:#7B3FBF" cx="270" cy="133.8" r="5"/>
+    <circle class="pv-fu-pt pv-a pv-pop" style="--d:0.55s;fill:#7B3FBF" cx="308" cy="102.3" r="5"/>
+    <circle class="pv-fu-pt pv-a pv-pop" style="--d:0.70s;fill:#7B3FBF" cx="346" cy="84.8" r="5"/>
+    <circle class="pv-fu-pt pv-a pv-pop" style="--d:0.85s;fill:#7B3FBF" cx="384" cy="73.6" r="5"/>
+    <text class="pv-small pv-strong pv-a" style="--d:2.2s;fill:#7B3FBF;font-size:11.5px" x="384" y="64.6" text-anchor="end">data book</text>
+    <path class="pv-fu-line" pathLength="1" style="--d:2.1s;stroke:#C0186A" d="M270.0 190.1 L272.9 189.0 L276.8 187.5 L281.5 185.7 L286.6 183.7 L292.1 181.7 L297.6 179.7 L303.0 177.9 L308.0 176.3 L312.8 174.9 L317.5 173.7 L322.2 172.5 L327.0 171.4 L331.8 170.4 L336.5 169.4 L341.2 168.5 L346.0 167.6 L351.0 166.7 L356.4 165.9 L361.9 165.1 L367.4 164.4 L372.5 163.7 L377.2 163.1 L381.1 162.6 L384.0 162.2"/>
+    <circle class="pv-fu-pt pv-a pv-pop" style="--d:1.00s;fill:#C0186A" cx="270" cy="190.1" r="5"/>
+    <circle class="pv-fu-pt pv-a pv-pop" style="--d:1.15s;fill:#C0186A" cx="308" cy="176.3" r="5"/>
+    <circle class="pv-fu-pt pv-a pv-pop" style="--d:1.30s;fill:#C0186A" cx="346" cy="167.6" r="5"/>
+    <circle class="pv-fu-pt pv-a pv-pop" style="--d:1.45s;fill:#C0186A" cx="384" cy="162.2" r="5"/>
+    <text class="pv-small pv-strong pv-a" style="--d:2.7s;fill:#C0186A;font-size:11.5px" x="384" y="153.2" text-anchor="end">with shield</text>
+    <path class="pv-fu-line" pathLength="1" style="--d:2.6s;stroke:#E8590C" d="M270.0 205.4 L272.9 204.6 L276.8 203.6 L281.5 202.4 L286.6 201.0 L292.1 199.6 L297.6 198.2 L303.0 197.0 L308.0 195.9 L312.8 195.0 L317.5 194.2 L322.2 193.4 L327.0 192.7 L331.8 192.1 L336.5 191.4 L341.2 190.8 L346.0 190.3 L351.0 189.7 L356.4 189.2 L361.9 188.7 L367.4 188.3 L372.5 187.9 L377.2 187.5 L381.1 187.2 L384.0 186.9"/>
+    <circle class="pv-fu-pt pv-a pv-pop" style="--d:1.60s;fill:#E8590C" cx="270" cy="205.4" r="5"/>
+    <circle class="pv-fu-pt pv-a pv-pop" style="--d:1.75s;fill:#E8590C" cx="308" cy="195.9" r="5"/>
+    <circle class="pv-fu-pt pv-a pv-pop" style="--d:1.90s;fill:#E8590C" cx="346" cy="190.3" r="5"/>
+    <circle class="pv-fu-pt pv-a pv-pop" style="--d:2.05s;fill:#E8590C" cx="384" cy="186.9" r="5"/>
+    <text class="pv-small pv-strong pv-a" style="--d:3.2s;fill:#E8590C;font-size:11.5px" x="384" y="202.9" text-anchor="end">no shield</text>
+    <g class="pv-a pv-pop" style="--d:3.2s"><circle cx="308" cy="205.9" r="4" fill="var(--pv-paper)" stroke="#D92D20" stroke-width="2"/><circle class="pv-fu-ring" cx="308" cy="205.9" r="9"/></g>
+    <g class="pv-a" style="--d:3.8s"><rect x="212" y="8" width="184" height="24" rx="12" fill="#E8590C"/><text class="pv-small pv-strong" x="304" y="25" text-anchor="middle" style="fill:#fff;font-size:12px">only 30% reaches the water</text></g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the fuels animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

@@ -15,7 +15,7 @@ variables:
 steps:
   - "Predict which nutrients each food contains before you test it."
   - "Do all four tests on each food. Record the colour you see."
-  - "Use the bar chart to compare foods. Which food contains three nutrients?"
+  - "Use the bar chart to compare foods. Two foods test positive for three nutrients each: which two, and which nutrient does each one lack?"
   - "Why is glucose drink a good control for the Benedict's test?"
 safety: "Wear eye protection. Biuret contains sodium hydroxide (corrosive). Ethanol is highly flammable: no flames nearby. Heat Benedict's in a water bath, not a flame."
 lessons: ["/resources/nutrition-labels-do-the-numbers-add-up"]

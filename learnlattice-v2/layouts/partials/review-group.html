@@ -1,0 +1,13 @@
+{{- /*
+  review-group.html: the owner review queue group of a page (see data/review.yaml).
+  Same rules, in the same order, as group_of() in tools/review_status.py: keep the two in step.
+*/ -}}
+{{- $types := delimit (.Params.resource_types | default slice) "|" -}}
+{{- $g := "other" -}}
+{{- if eq .Section "worksheets" }}{{ $g = "generators" -}}
+{{- else if .Params.task_bank }}{{ $g = "tasks" -}}
+{{- else if eq .Section "sequences" }}{{ $g = "units" -}}
+{{- else if or (eq .Section "understand") (in $types "Explainer") }}{{ $g = "explainers" -}}
+{{- else if or .Params.summary_card .Params.pack_docx }}{{ $g = "packs" -}}
+{{- end -}}
+{{- return $g -}}

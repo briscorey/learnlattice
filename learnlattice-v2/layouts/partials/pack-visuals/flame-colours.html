@@ -1,0 +1,47 @@
+{{- /* The Mystery Fireworks: six Bunsen flames flicker in the virtual lab's colours (static/js/labs/flame-tests.js: Li 671, Na 589, K 766, Ca 622, Cu 515, Sr 650 nm), then unknowns X and Y burn and are matched to calcium and copper(II), as the lab sets them.
+     pack-check: "671 nm" "589 nm" "515 nm" "Unknown X is calcium chloride and unknown Y is copper(II) chloride" */ -}}
+<style>
+.pk--flame-colours{--pk-c:#C2410C;--pk-c2:#059669;--pk-w:#FFF1E6}
+html.dark .pk--flame-colours{--pk-c:#F3A35A;--pk-c2:#6EE7B7;--pk-w:rgba(243,163,90,.14)}
+.pv-ft-f{transform-box:fill-box;transform-origin:50% 100%}
+.pv.is-armed .pv-ft-f{animation:pvFtF .3s ease-in-out var(--d) 16 alternate}
+@keyframes pvFtF{from{transform:scale(1,1)}to{transform:scale(.88,1.1)}}
+.pv-ft-b{fill:#94A3B8;stroke:#64748B;stroke-width:1}
+.pv-ft-q{font-size:20px;font-weight:800}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-ft" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-ft-t pv-ft-d">
+    <title id="pv-ft-t">Every metal ion has its own flame colour</title>
+    <desc id="pv-ft-d">Six Bunsen flames show the colours of six metal chlorides with a clean loop: lithium crimson (671 nm), sodium yellow-orange (589 nm), potassium lilac (766 nm), calcium orange-red (622 nm), copper blue-green (515 nm) and strontium red (650 nm). Below, the two unknown firework salts burn orange-red and blue-green, matching calcium (X) and copper (Y).</desc>
+    <g class="pv-ft-f" style="--d:0.00s"><path d="M35 120 C17 99 27 71 35 50 C43 71 53 99 35 120z" fill="#DC143C" opacity=".92"/><path d="M35 120 C28 112 31 100 35 94 C39 100 42 112 35 120z" fill="#60A5FA" opacity=".85"/></g>
+    <rect class="pv-ft-b" x="30" y="120" width="10" height="30" rx="2"/><rect class="pv-ft-b" x="21" y="150" width="28" height="7" rx="3"/>
+    <text class="pv-small pv-strong" x="35" y="174" text-anchor="middle" style="fill:#DC143C">Li</text><text class="pv-small pv-muted" x="35" y="190" text-anchor="middle" style="font-size:10.5px">671 nm</text>
+    <g class="pv-ft-f" style="--d:0.05s"><path d="M101 120 C83 99 93 71 101 50 C109 71 119 99 101 120z" fill="#FFB300" opacity=".92"/><path d="M101 120 C94 112 97 100 101 94 C105 100 108 112 101 120z" fill="#60A5FA" opacity=".85"/></g>
+    <rect class="pv-ft-b" x="96" y="120" width="10" height="30" rx="2"/><rect class="pv-ft-b" x="87" y="150" width="28" height="7" rx="3"/>
+    <text class="pv-small pv-strong" x="101" y="174" text-anchor="middle" style="fill:#FFB300">Na</text><text class="pv-small pv-muted" x="101" y="190" text-anchor="middle" style="font-size:10.5px">589 nm</text>
+    <g class="pv-ft-f" style="--d:0.10s"><path d="M167 120 C149 99 159 71 167 50 C175 71 185 99 167 120z" fill="#C084FC" opacity=".92"/><path d="M167 120 C160 112 163 100 167 94 C171 100 174 112 167 120z" fill="#60A5FA" opacity=".85"/></g>
+    <rect class="pv-ft-b" x="162" y="120" width="10" height="30" rx="2"/><rect class="pv-ft-b" x="153" y="150" width="28" height="7" rx="3"/>
+    <text class="pv-small pv-strong" x="167" y="174" text-anchor="middle" style="fill:#C084FC">K</text><text class="pv-small pv-muted" x="167" y="190" text-anchor="middle" style="font-size:10.5px">766 nm</text>
+    <g class="pv-ft-f" style="--d:0.15s"><path d="M233 120 C215 99 225 71 233 50 C241 71 251 99 233 120z" fill="#FF5A1F" opacity=".92"/><path d="M233 120 C226 112 229 100 233 94 C237 100 240 112 233 120z" fill="#60A5FA" opacity=".85"/></g>
+    <rect class="pv-ft-b" x="228" y="120" width="10" height="30" rx="2"/><rect class="pv-ft-b" x="219" y="150" width="28" height="7" rx="3"/>
+    <text class="pv-small pv-strong" x="233" y="174" text-anchor="middle" style="fill:#FF5A1F">Ca</text><text class="pv-small pv-muted" x="233" y="190" text-anchor="middle" style="font-size:10.5px">622 nm</text>
+    <g class="pv-ft-f" style="--d:0.20s"><path d="M299 120 C281 99 291 71 299 50 C307 71 317 99 299 120z" fill="#10B981" opacity=".92"/><path d="M299 120 C292 112 295 100 299 94 C303 100 306 112 299 120z" fill="#60A5FA" opacity=".85"/></g>
+    <rect class="pv-ft-b" x="294" y="120" width="10" height="30" rx="2"/><rect class="pv-ft-b" x="285" y="150" width="28" height="7" rx="3"/>
+    <text class="pv-small pv-strong" x="299" y="174" text-anchor="middle" style="fill:#10B981">Cu</text><text class="pv-small pv-muted" x="299" y="190" text-anchor="middle" style="font-size:10.5px">515 nm</text>
+    <g class="pv-ft-f" style="--d:0.25s"><path d="M365 120 C347 99 357 71 365 50 C373 71 383 99 365 120z" fill="#EF1F3B" opacity=".92"/><path d="M365 120 C358 112 361 100 365 94 C369 100 372 112 365 120z" fill="#60A5FA" opacity=".85"/></g>
+    <rect class="pv-ft-b" x="360" y="120" width="10" height="30" rx="2"/><rect class="pv-ft-b" x="351" y="150" width="28" height="7" rx="3"/>
+    <text class="pv-small pv-strong" x="365" y="174" text-anchor="middle" style="fill:#EF1F3B">Sr</text><text class="pv-small pv-muted" x="365" y="190" text-anchor="middle" style="font-size:10.5px">650 nm</text>
+    <line x1="14" x2="386" y1="204" y2="204" stroke="var(--pv-line)" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text class="pv-small pv-strong" x="200" y="22" text-anchor="middle" style="fill:var(--pv-ink)">six known metal chlorides, clean loop</text>
+    <g class="pv-ft-f" style="--d:0.10s"><path d="M110 282 C92 264 102 241 110 224 C118 241 128 264 110 282z" fill="#FF5A1F" opacity=".92"/><path d="M110 282 C103 274 106 262 110 256 C114 262 117 274 110 282z" fill="#60A5FA" opacity=".85"/></g>
+    <text class="pv-ft-q" x="132" y="262" style="fill:#FF5A1F">X</text>
+    <g class="pv-a pv-pop" style="--d:2.2s"><rect x="156" y="236" width="58" height="26" rx="13" fill="#FF5A1F"/><text class="pv-small pv-strong" x="185" y="254" text-anchor="middle" style="fill:#fff">= Ca²⁺</text></g>
+    <g class="pv-ft-f" style="--d:0.15s"><path d="M290 282 C272 264 282 241 290 224 C298 241 308 264 290 282z" fill="#10B981" opacity=".92"/><path d="M290 282 C283 274 286 262 290 256 C294 262 297 274 290 282z" fill="#60A5FA" opacity=".85"/></g>
+    <text class="pv-ft-q" x="312" y="262" style="fill:#10B981">Y</text>
+    <g class="pv-a pv-pop" style="--d:2.8s"><rect x="336" y="236" width="58" height="26" rx="13" fill="#10B981"/><text class="pv-small pv-strong" x="365" y="254" text-anchor="middle" style="fill:#fff">= Cu²⁺</text></g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the flame test animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

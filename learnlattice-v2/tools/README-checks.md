@@ -212,10 +212,11 @@ and checks each one **independently of the engine**: the question tree, the prin
 answer text are each evaluated at five random points with code in the test file and must agree. It also checks
 that the working adds up, each level keeps its rules (bronze positive, silver has a negative, gold has a letter
 outside or two parts to simplify, no letter term cancels), no question repeats within a sheet, sheets and codes
-rebuild identically, versions differ, the parser accepts equivalent forms (`15 + 6x`, `6*x+15`, unicode minus,
+rebuild identically, versions differ (the engine never lets version B, C or D repeat an earlier version's question at the same position; version A is built exactly as before, so printed codes still rebuild), the parser accepts equivalent forms (`15 + 6x`, `6*x+15`, unicode minus,
 `x^2`, `x²`) and rejects wrong ones, including the classic mistakes (3(x + 2) = 3x + 2 gets "multiply every term";
 the brackets still there; right value but not simplified), 4,000 fuzzed inputs never crash it, the engine plus
-skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, and `fractions.js` at 20 KB because it draws its own fraction bars and area models: `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
+skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, `fractions.js` at 20 KB because it draws its own fraction bars and area models, and `factors-and-multiples.js` at 20 KB for its factor trees, Venn diagrams, rainbows and hops: `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
+skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, `fractions.js` at 20 KB because it draws its own fraction bars and area models, `decimals.js` at 20 KB (place-value columns, the bus stop, decimal-place tiles) and `negative-numbers.js` at 18 KB (SVG number lines, counters, the sign table): `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
 
 **Adding a skill:** add it to `data/worksheets.yaml` (`status: soon` shows "coming soon" with no link; `live`
 needs `url`), write `static/js/worksheets/<id>.js` (register levels with `templates: [{w, make(rng)}]` and a
@@ -283,6 +284,41 @@ re-reads every question and every worked line (stacked fractions and mixed numbe
 rationals, counts the shaded parts of every fraction bar and area model against its label, and checks the
 "how many ½ in 3?" groups.
 
+**Order of operations** (`order-of-operations.js`, Number branch): questions are built from a small source language
+(`3+4*2`, `(6-2)^2/4`, `2*[3+(8-2)/3]`, `{12+6|5-2}` for a fraction bar) parsed into a tree; the worked solution does
+one operation per line (innermost bracket first, then powers, then × ÷ and + − left to right) and recomputes the
+classic slips by reparsing with other precedences (left to right, × before ÷, + before −, powers as × 2, brackets or
+fraction bar ignored). Answers are a number (`readNumber`), or for "insert brackets" the calculation itself: any
+placement of brackets with the same numbers and signs that makes the target counts. `tests/worksheets-order-of-operations.test.js`
+re-reads every line with its own parser, checks each line still equals the answer and that the underlined step is
+the one BIDMAS picks next.
+
+**Factors and multiples** (`factors-and-multiples.js`, Number branch, 20 KB because it draws factor trees, Venn
+diagrams, factor-pair rainbows and multiple hops): lists are read as sets of whole numbers (any order, any
+separators), products of primes as a multiset (`2^2 x 3 x 5`, `2²·3·5`, any order), HCF and LCM answers as a number,
+a unit or a product, bus times as `9:36` or `9.36`. `tests/worksheets-factors-and-multiples.test.js` recomputes every
+answer by trial division and reads back every factor tree (leaves prime, product right), every Venn diagram (regions,
+colours, middle = HCF, all = LCM) and every rainbow (pairs cover the factors).
+**Decimals** (`decimals.js`, Number branch, budget 20 KB): answers are exact decimals read with `LLWS.readNumber`
+(0.5, .5, 0.50, +4.65; money with or without £; a place value also as 7/100 or "7 hundredths"); a decimal comma (2,5)
+gets "use a decimal point" (1,250 is read as a thousands separator unless 1.25 is the answer); a right value typed as
+a fraction gets "write it as a decimal". Ordering answers are lists, smallest first. Named hints: points not lined up
+(the misaligned sum), a forgotten carry, smaller-from-larger in every column, a 0 written on the end for × 10, the
+wrong direction or the wrong number of places, miscounted decimal places, 18.24 for 3.4 × 6, only one number scaled
+when dividing by a decimal, the cost instead of the change, "longer is bigger" ordering. `tests/worksheets-decimals.test.js`
+recomputes every answer with BigInt micro-units and reads every place-value grid back under its column headers: the
+rows, the carries and exchanges, the slid digits (same colour, k columns along), the bus stop's carried remainders,
+the decimal-place tiles and the ranked rows of an ordering.
+
+**Negative numbers** (`negative-numbers.js`, Number branch, budget 18 KB): integers, typed −3, -3, − 3, "minus 3" or
+"negative 3", units optional (−3 °C, -3C, −£21, £-21, -11 m, "3 below zero"). Named hints: "two negatives make a
+positive" used for + and −, a − (−c) taken as a − c, a + (−c) taken as a + c, the wrong direction on the line, a
+sign-rule slip, working left to right instead of × first, (−4)² as −16, a temperature rise as 8 − 5, the freezer's
+fall for one hour only, the total instead of the mean, negatives ordered by size. `tests/worksheets-negative-numbers.test.js`
+evaluates every question with its own BigInt parser and reads every SVG number line back: evenly spaced labels,
+jumps chained from the start dot to the answer dot, split at zero, labelled with their signed size; it also counts
+the zero-pair counters, the highlighted cell of the sign table and the rows of the × pattern.
+
 ## Front-matter switches honoured by the templates
 
 | Key | Effect |
@@ -290,6 +326,9 @@ rationals, counts the shaded parts of every fraction bar and area model against 
 | `shell: true` | Empty placeholder page. Always together with `noindex: true` and `build: {list: never, render: always}`: the URL still resolves, but the page is out of every list, count, hub, related strip, `index.json`, Pagefind, sitemap and RSS, and carries `robots: noindex`. Remove all four lines when the page is rebuilt (and its `_infra.yaml` entry). |
 | `noindex: true` | `robots: noindex` meta, and out of `sitemap.xml`, `index.json` and Pagefind. |
 | `interactive: false` | No topic-matched automatic widget and no "Stuck? Try the interactive" / Visual Explainer links. Applied automatically to `resource_types: Summative Task`, pages tagged `Assessment`, shells, and slugs in `hugo.toml` `params.no_auto_interactive` (see `layouts/partials/auto-interactive-allowed.html`). |
+| `owner_review: true` | The page waits for the site owner's review: it is listed on the private `/review/` queue. Approve it with `owner_review: false` (or delete the line) plus `reviewed: YYYY-MM-DD`, or `python3 tools/review_status.py --approve content/...md`. |
+| `review_notes:` | Optional list of specific things to check (a figure, a safety step, a quoted study), shown in orange on `/review/`. Only for real flags from whoever drafted the page. |
+| `reviewed: YYYY-MM-DD` | The day the owner approved the page; it counts towards the `/review/` progress bar. |
 | `math: true` / `math: false` | Force KaTeX on or off. By default KaTeX loads on any page (any section) whose body or front matter contains `\(` or `$$`. |
 
 Rubric cards on `/assessment/criterion-*/` render from `data/rubric_cards.yaml`; edit the data, not the template.
@@ -326,6 +365,20 @@ SHA-256 of the PDF); the pages read the page count and size from it.
 
 To open sales later: set the pack's `status: live`, `price` and `buy_url` in `data/shop.yaml`, and set the skill page's
 `paid_pack_cta` (for example "Get the pack").
+
+### Owner review queue (`/review/`, `tools/review_status.py`, `check_built.py` rule 19)
+
+`/review/` (`content/pages/review.md`, `layouts/pages/review.html`) lists every page with `owner_review: true`,
+grouped by `data/review.yaml` (generators, science task bank, packs, explainers, unit pages, other; the group rule is
+`layouts/partials/review-group.html`, mirrored by `group_of()` in the script), oldest first, with what to check, any
+`review_notes`, and the approve command. It is private: `noindex`, `sitemap.disable`, `build.list: never`, no
+Pagefind body, and nothing links to it. `python3 tools/review_status.py` prints the same queue; `--approve FILE`
+flips the flag and adds `reviewed:` without touching any other line.
+
+| Check | Fails when | Fix |
+|---|---|---|
+| rule 19 | `/review/` is missing, indexable, in the sitemap, search or a feed, linked from a page, or does not list exactly the source pages with `owner_review: true` in the group the script gives them | keep the page's front matter; keep the partial and `group_of()` in step |
+| `fm-review` (content_lint) | `owner_review` is not true/false, `reviewed` is not YYYY-MM-DD, `review_notes` is not a list of short strings, or a review key is misspelt | fix the front matter |
 
 ### Lab to marked task (`check_built.py` rule 18, `tests/check_lab_assess.test.py`)
 

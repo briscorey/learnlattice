@@ -1,0 +1,56 @@
+{{- /* Instant Cold Pack: snowflakes drift round a polystyrene cup while its thermometer falls; bars hang down to the virtual lab's biggest drops in a lidded polystyrene cup (static/js/labs/exo-endo.js: −5, −6, −8 °C for one spatula, doubled for two) against the 10 °C target. Ammonium nitrate is marked 'lab only' (oxidiser).
+     pack-check: "5.0 °C for citric acid" "6.0 °C for ammonium chloride" "8.0 °C for ammonium nitrate" "to 10.0, 12.0 and 16.0 °C" "at least 10 °C colder" */ -}}
+<style>
+.pk--cold-pack{--pk-c:#1D4ED8;--pk-c2:#7C3AED;--pk-w:#E6F0FF}
+html.dark .pk--cold-pack{--pk-c:#93B4F5;--pk-c2:#C4A2F0;--pk-w:rgba(147,180,245,.14)}
+.pv-cp-col{fill:#D92D20;transform-box:fill-box;transform-origin:50% 100%}
+.pv.is-armed .pv-cp-col{animation:pvCpDrop 3s ease-out .4s both}
+@keyframes pvCpDrop{from{transform:scaleY(1.6)}to{transform:none}}
+.pv-cp-snow{fill:#fff;stroke:#7DD3FC;stroke-width:1}
+.pv.is-armed .pv-cp-snow{animation:pvCpSnow 2.4s linear var(--d) 2 both}
+@keyframes pvCpSnow{from{transform:translateY(-30px);opacity:0}20%{opacity:1}to{transform:translateY(40px);opacity:0}}
+.pv-cp-bar{transform-box:fill-box;transform-origin:50% 0}
+.pv.is-armed .pv-cp-bar{animation:pvCpBar 1s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes pvCpBar{from{transform:scaleY(0)}to{transform:none}}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-cp" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-cp-t pv-cp-d">
+    <title id="pv-cp-t">Endothermic changes make a cold pack</title>
+    <desc id="pv-cp-d">A polystyrene cup of water cools as a solid dissolves and takes in energy; the thermometer falls. A bar chart shows the biggest temperature drop in the virtual lab: citric acid with sodium hydrogencarbonate 5 °C for one spatula and 10 °C for two, ammonium chloride 6 and 12 °C, ammonium nitrate 8 and 16 °C. A dashed line marks the cold pack's target of 10 °C colder.</desc>
+    <path d="M24 110 L36 250 h76 L124 110z" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/><rect x="20" y="100" width="108" height="12" rx="4" fill="#CBD5E1"/>
+    <path d="M30 150 L37 246 h74 L118 150z" fill="#BAE6FD" opacity=".9"/>
+    <rect x="64" y="34" width="12" height="190" rx="6" fill="#fff" stroke="#64748B" stroke-width="1.4"/><circle cx="70" cy="228" r="10" fill="#D92D20"/><rect class="pv-cp-col" x="67" y="150" width="6" height="76" rx="3"/>
+    <text class="pv-small pv-strong" x="84" y="60" style="fill:#64748B;font-size:11px">20 °C</text><text class="pv-small pv-strong pv-a" style="--d:3s;fill:#1D4ED8;font-size:12px" x="84" y="160">8 °C</text>
+    <path class="pv-cp-snow" style="--d:0.2s" d="M40 90 l0 -8 m0 8 l7 -4 m-7 4 l7 4 m-7 -4 l0 8 m0 -8 l-7 4 m7 -4 l-7 -4" stroke="#38BDF8" stroke-width="2" fill="none"/>
+    <path class="pv-cp-snow" style="--d:0.7s" d="M108 80 l0 -8 m0 8 l7 -4 m-7 4 l7 4 m-7 -4 l0 8 m0 -8 l-7 4 m7 -4 l-7 -4" stroke="#38BDF8" stroke-width="2" fill="none"/>
+    <path class="pv-cp-snow" style="--d:1.1s" d="M128 140 l0 -8 m0 8 l7 -4 m-7 4 l7 4 m-7 -4 l0 8 m0 -8 l-7 4 m7 -4 l-7 -4" stroke="#38BDF8" stroke-width="2" fill="none"/>
+    <path class="pv-cp-snow" style="--d:1.6s" d="M16 170 l0 -8 m0 8 l7 -4 m-7 4 l7 4 m-7 -4 l0 8 m0 -8 l-7 4 m7 -4 l-7 -4" stroke="#38BDF8" stroke-width="2" fill="none"/>
+    <path class="pv-cp-snow" style="--d:2.0s" d="M138 210 l0 -8 m0 8 l7 -4 m-7 4 l7 4 m-7 -4 l0 8 m0 -8 l-7 4 m7 -4 l-7 -4" stroke="#38BDF8" stroke-width="2" fill="none"/>
+    <text class="pv-small pv-strong" x="74" y="276" text-anchor="middle" style="fill:#1D4ED8">energy taken in</text>
+    <line class="pv-axis" x1="160" x2="392" y1="66" y2="66"/>
+    <text class="pv-small pv-muted" x="158" y="70" text-anchor="end" style="font-size:11px">0</text>
+    <line x1="160" x2="392" y1="176" y2="176" stroke="#C0186A" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect class="pv-cp-bar" style="--d:0.6s" x="172" y="66" width="28" height="55" rx="5" fill="#22C55E" fill-opacity=".55"/>
+    <text class="pv-small pv-strong pv-a" style="--d:1.2s;font-size:11px;fill:#22C55E" x="186" y="134" text-anchor="middle">−5</text>
+    <rect class="pv-cp-bar" style="--d:0.9s" x="204" y="66" width="28" height="110" rx="5" fill="#22C55E" fill-opacity="1"/>
+    <text class="pv-small pv-strong pv-a" style="--d:1.5s;font-size:11px;fill:#22C55E" x="218" y="189" text-anchor="middle">−10</text>
+    <text class="pv-small pv-strong" x="202" y="34" text-anchor="middle" style="fill:#22C55E;font-size:11.5px">citric acid +</text>
+    <text class="pv-small pv-strong" x="202" y="50" text-anchor="middle" style="fill:#22C55E;font-size:11px">NaHCO₃</text>
+    <rect class="pv-cp-bar" style="--d:1.3s" x="248" y="66" width="28" height="66" rx="5" fill="#0EA5E9" fill-opacity=".55"/>
+    <text class="pv-small pv-strong pv-a" style="--d:1.9s;font-size:11px;fill:#0EA5E9" x="262" y="145" text-anchor="middle">−6</text>
+    <rect class="pv-cp-bar" style="--d:1.6s" x="280" y="66" width="28" height="132" rx="5" fill="#0EA5E9" fill-opacity="1"/>
+    <text class="pv-small pv-strong pv-a" style="--d:2.2s;font-size:11px;fill:#0EA5E9" x="294" y="211" text-anchor="middle">−12</text>
+    <text class="pv-small pv-strong" x="278" y="34" text-anchor="middle" style="fill:#0EA5E9;font-size:11.5px">NH₄Cl</text>
+    <rect class="pv-cp-bar" style="--d:2.0s" x="324" y="66" width="28" height="88" rx="5" fill="#7C3AED" fill-opacity=".55"/>
+    <text class="pv-small pv-strong pv-a" style="--d:2.6s;font-size:11px;fill:#7C3AED" x="338" y="167" text-anchor="middle">−8</text>
+    <rect class="pv-cp-bar" style="--d:2.4s" x="356" y="66" width="28" height="176" rx="5" fill="#7C3AED" fill-opacity="1"/>
+    <text class="pv-small pv-strong pv-a" style="--d:3.0s;font-size:11px;fill:#7C3AED" x="370" y="255" text-anchor="middle">−16</text>
+    <text class="pv-small pv-strong" x="354" y="34" text-anchor="middle" style="fill:#7C3AED;font-size:11.5px">NH₄NO₃</text>
+    <text class="pv-small pv-strong" x="354" y="50" text-anchor="middle" style="fill:#7C3AED;font-size:11px">lab only</text>
+    <line x1="166" x2="190" y1="268" y2="268" stroke="#C0186A" stroke-width="2" stroke-dasharray="6 4"/><text class="pv-small pv-strong" x="196" y="272" style="fill:#C0186A;font-size:11px">target: 10 °C colder</text><text class="pv-small pv-muted" x="166" y="290" style="font-size:11px">°C drop: 1 spatula pale, 2 bold</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the cold pack animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

@@ -1,0 +1,67 @@
+{{- /* Magnets at the Recycling Centre (Criterion D, electromagnet lab): cans ride a conveyor under an overband
+     electromagnet. The coil glows, the steel cans jump up to the magnet and the aluminium cans ride on to their
+     own bin. Counters then pop up: each tonne of steel scrap used avoids 1.5 t of CO2 (worldsteel), the magnet
+     line would recover 420 t more steel a year, avoiding 630 t of CO2 (Source B of the page).
+     pack-check: "1.5 t" "420 t" "630 t" "aluminium" */ -}}
+<style>
+.pk--sci-d-recycling{--pk-c:#1F6FB2;--pk-c2:#C0186A;--pk-w:#E3EEF8}
+html.dark .pk--sci-d-recycling{--pk-c:#8CBDEB;--pk-c2:#F39AC4;--pk-w:rgba(140,189,235,.14)}
+.pv-rec .rc-belt{fill:#495057}
+.pv-rec .rc-roll{fill:#ADB5BD;stroke:#343A40;stroke-width:1.5}
+.pv-rec .rc-mag{fill:#343A40}
+.pv-rec .rc-coil{fill:none;stroke:#F08C00;stroke-width:3}
+.pv-rec .rc-glow{fill:#7B3FBF;opacity:0}
+.pv-rec .rc-steel{fill:#868E96;stroke:#343A40;stroke-width:1.2}
+.pv-rec .rc-alu{fill:#E9ECEF;stroke:#C92A2A;stroke-width:1.6}
+.pv-rec .rc-bin{stroke:var(--pv-ink);stroke-width:1.5}
+.pv-rec .rc-n{font:700 18px 'Fraunces','Fraunces Fallback',serif}
+.pv-rec .rc-l{font-size:11.5px;fill:var(--pv-muted)}
+.pv.is-armed .rc-glow{animation:rcGlow 1s ease-out .3s both}
+.pv.is-armed .rc-up{animation:rcUp .7s cubic-bezier(.3,1.4,.5,1) var(--d) both}
+.pv.is-armed .rc-on{animation:rcOn 1.8s ease-in-out var(--d) both}
+@keyframes rcGlow{from{opacity:0}to{opacity:.28}}
+@keyframes rcUp{from{transform:translateY(0)}to{transform:translateY(-40px)}}
+@keyframes rcOn{from{transform:translateX(0)}to{transform:translateX(170px)}}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-rec" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-rec-t pv-rec-d">
+    <title id="pv-rec-t">An electromagnet pulls the steel out of the waste</title>
+    <desc id="pv-rec-d">Mixed cans travel along a conveyor belt under an electromagnet. When it is switched on, the steel cans are pulled up to the magnet, while the aluminium cans are not attracted and carry on to their own bin. Each tonne of steel scrap used to make new steel avoids about 1.5 t of carbon dioxide. A magnet line at the town's recycling centre would recover 420 t more steel a year, avoiding about 630 t of carbon dioxide.</desc>
+    <ellipse class="rc-glow" cx="150" cy="84" rx="70" ry="34"/>
+    <rect class="rc-mag" x="96" y="30" width="108" height="34" rx="6"/>
+    {{- range $k := seq 0 6 }}<ellipse class="rc-coil" cx="{{ add 108 (mul $k 14) }}" cy="47" rx="5" ry="19"/>{{ end }}
+    <text class="pv-small pv-strong" x="150" y="22" text-anchor="middle" style="fill:var(--pv-ink)">electromagnet: ON</text>
+    <rect class="rc-belt" x="20" y="140" width="290" height="12" rx="6"/>
+    <circle class="rc-roll" cx="26" cy="146" r="9"/><circle class="rc-roll" cx="304" cy="146" r="9"/>
+    {{- $cans := slice (slice 112 "s") (slice 134 "a") (slice 156 "s") (slice 178 "a") (slice 200 "s") -}}
+    {{- range $i, $c := $cans }}{{ $x := index $c 0 }}
+      {{- if eq (index $c 1) "s" }}
+    <rect class="rc-steel rc-up" style="--d:{{ add 1 (mul $i 0.12) }}s" x="{{ sub $x 8 }}" y="112" width="16" height="26" rx="3"/>
+      {{- else }}
+    <rect class="rc-alu rc-on" style="--d:{{ add 1.6 (mul $i 0.1) }}s" x="{{ sub $x 8 }}" y="112" width="16" height="26" rx="3"/>
+      {{- end }}
+    {{- end }}
+    <path class="rc-bin" style="fill:#FFD8A8" d="M312 160h70l-8 48h-54z"/>
+    <text class="rc-l" x="347" y="226" text-anchor="middle">aluminium</text>
+    <text class="pv-small pv-muted" x="60" y="128" text-anchor="middle">mixed cans</text>
+    <g class="pv-a pv-pop" style="--d:3s">
+      <rect x="14" y="238" width="120" height="54" rx="12" style="fill:color-mix(in srgb,var(--pv-e) 14%,var(--pv-paper));stroke:var(--pv-e)"/>
+      <text class="rc-n" x="74" y="262" text-anchor="middle" style="fill:var(--pv-e)">1.5 t</text>
+      <text class="rc-l" x="74" y="282" text-anchor="middle">CO₂ per t of scrap</text>
+    </g>
+    <g class="pv-a pv-pop" style="--d:3.4s">
+      <rect x="140" y="238" width="120" height="54" rx="12" style="fill:color-mix(in srgb,var(--pv-d) 14%,var(--pv-paper));stroke:var(--pv-d)"/>
+      <text class="rc-n" x="200" y="262" text-anchor="middle" style="fill:var(--pv-d)">420 t</text>
+      <text class="rc-l" x="200" y="282" text-anchor="middle">more steel a year</text>
+    </g>
+    <g class="pv-a pv-pop" style="--d:3.8s">
+      <rect x="266" y="238" width="120" height="54" rx="12" style="fill:color-mix(in srgb,var(--pv-c) 14%,var(--pv-paper));stroke:var(--pv-c)"/>
+      <text class="rc-n" x="326" y="262" text-anchor="middle" style="fill:var(--pv-c)">630 t</text>
+      <text class="rc-l" x="326" y="282" text-anchor="middle">CO₂ avoided a year</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the recycling animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

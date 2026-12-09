@@ -1,0 +1,54 @@
+{{- /* The Cost of Rust (Criterion D, rusting lab): the lab's five tubes after 7 days as rust bars (readings
+     rounded to 5%, static/js/labs/rusting.js): A air + tap water 40%, B boiled water under oil 0%, C dry air 0%,
+     D salt water 90%, E galvanised 0%. Then a steel footbridge appears with rust spots, and the NACE IMPACT
+     estimate pops up: US$2.5 trillion a year, about 3.4% of global GDP.
+     pack-check: "40%" "90%" "USD 2.5 trillion" "3.4%" */ -}}
+{{- $tubes := slice (slice "A" 40 "air + water") (slice "B" 0 "no air") (slice "C" 0 "no water") (slice "D" 90 "salt water") (slice "E" 0 "zinc") -}}
+<style>
+.pk--sci-d-rust{--pk-c:#C2410C;--pk-c2:#0F9D8A;--pk-w:#FEEBDC}
+html.dark .pk--sci-d-rust{--pk-c:#FB923C;--pk-c2:#63D2C2;--pk-w:rgba(251,146,60,.14)}
+.pv-rst .rs-track{fill:color-mix(in srgb,var(--pv-line) 70%,transparent)}
+.pv-rst .rs-bar{fill:#C2410C;transform-box:fill-box;transform-origin:50% 100%}
+.pv-rst .rs-bar--e{fill:#0F9D8A}
+.pv-rst .rs-k{font:700 15px 'Fraunces','Fraunces Fallback',serif;fill:var(--pv-ink)}
+.pv-rst .rs-l{font-size:11px;fill:var(--pv-muted)}
+.pv-rst .rs-v{font-size:13px;font-weight:700;fill:var(--pv-ink)}
+.pv-rst .rs-deck{fill:#64748B}
+.pv-rst .rs-truss{fill:none;stroke:#475569;stroke-width:3;stroke-linejoin:round}
+.pv-rst .rs-spot{fill:#C2410C;opacity:0}
+.pv.is-armed .rs-bar{animation:rsGrow 1s cubic-bezier(.3,.9,.3,1) var(--d) both}
+.pv.is-armed .rs-spot{animation:rsSpot .5s ease-out var(--d) both}
+@keyframes rsGrow{from{transform:scaleY(0)}to{transform:none}}
+@keyframes rsSpot{from{opacity:0;transform:scale(.3)}to{opacity:.85;transform:none}}
+.pv-rst .rs-spot{transform-box:fill-box;transform-origin:center}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-rst" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-rst-t pv-rst-d">
+    <title id="pv-rst-t">What rust needs, and what it costs</title>
+    <desc id="pv-rst-d">Bars show how much of each iron nail had rusted after 7 days in the virtual lab: tube A, air and tap water, 40%; tube B, boiled water under oil, 0%; tube C, dry air, 0%; tube D, salt water, 90%; tube E, a galvanised (zinc-coated) nail, 0%. Rust needs both oxygen and water, and salt speeds it up. Below, a steel footbridge with rust spots. The NACE IMPACT study estimated the global cost of corrosion at US$2.5 trillion a year, about 3.4% of global GDP.</desc>
+    <text class="pv-small pv-muted" x="16" y="20">Lab: nail surface rusted after 7 days</text>
+    {{- range $i, $t := $tubes }}{{ $x := add 36 (mul $i 72) }}{{ $v := index $t 1 }}{{ $h := mul 1.1 (float $v) }}{{ $d := add 0.3 (mul $i 0.25) }}
+    <rect class="rs-track" x="{{ sub $x 16 }}" y="32" width="32" height="99" rx="6"/>
+    {{- if gt $v 0 }}
+    <rect class="rs-bar" style="--d:{{ $d }}s" x="{{ sub $x 16 }}" y="{{ sub 131 $h }}" width="32" height="{{ $h }}" rx="6"/>
+    {{- end }}
+    <text class="rs-v pv-a" style="--d:{{ add $d 0.7 }}s;{{ if eq $i 4 }}fill:#0F9D8A{{ end }}" x="{{ add $x 0 }}" y="{{ if gt $v 0 }}{{ sub 122 $h }}{{ else }}124{{ end }}" text-anchor="middle">{{ $v }}%</text>
+    <text class="rs-k" x="{{ $x }}" y="150" text-anchor="middle">{{ index $t 0 }}</text>
+    <text class="rs-l" x="{{ $x }}" y="164" text-anchor="middle">{{ index $t 2 }}</text>
+    {{- end }}
+    <rect class="rs-deck" x="30" y="214" width="340" height="10" rx="3"/>
+    <path class="rs-truss" d="M30 214L70 184H330L370 214M70 184L110 214L150 184L190 214L230 184L270 214L310 184L330 214"/>
+    {{- range $k, $p := slice (slice 96 196) (slice 168 201) (slice 252 194) (slice 318 206) (slice 132 218) (slice 290 219) }}
+    <circle class="rs-spot" style="--d:{{ add 2 (mul $k 0.15) }}s" cx="{{ index $p 0 }}" cy="{{ index $p 1 }}" r="{{ add 4 (mod $k 3) }}"/>
+    {{- end }}
+    <g class="pv-a pv-pop" style="--d:3.2s">
+      <rect class="pv-pill" style="fill:#C2410C" x="54" y="242" width="292" height="48" rx="24"/>
+      <text x="200" y="263" text-anchor="middle" style="font:700 17px 'Fraunces','Fraunces Fallback',serif;fill:#fff">US$2.5 trillion a year</text>
+      <text x="200" y="281" text-anchor="middle" style="font-size:12px;fill:#fff">global cost of corrosion, about 3.4% of GDP</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the rust animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

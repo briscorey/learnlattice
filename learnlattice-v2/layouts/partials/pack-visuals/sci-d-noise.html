@@ -1,0 +1,52 @@
+{{- /* Noise Next to the School (Criterion D, sound-waves lab): two oscilloscope traces from the lab draw
+     themselves, a soft strike (amplitude 1.5 divisions) and a hard strike (3 divisions) of the same 256 Hz fork:
+     same pitch, louder. Then a decibel ladder rises: WHO road-traffic guideline 53 dB, the school playground
+     68 dB (Source C of the page) and the 85 dB workplace limit for 8 hours.
+     pack-check: "1.5 divisions" "3 divisions" "53 dB" "68 dB" "85 dB" */ -}}
+<style>
+.pk--sci-d-noise{--pk-c:#7B3FBF;--pk-c2:#0F9D8A;--pk-w:#EFE5FB}
+html.dark .pk--sci-d-noise{--pk-c:#B98CF0;--pk-c2:#63D2C2;--pk-w:rgba(185,140,240,.14)}
+.pv-noi .no-scr{fill:#0B2B26;stroke:#0F9D8A;stroke-width:2}
+.pv-noi .no-grid{stroke:#1D5C52;stroke-width:1}
+.pv-noi .no-wave{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:0}
+.pv-noi .no-wl{font-size:12px;font-weight:700}
+.pv-noi .no-bar{transform-box:fill-box;transform-origin:50% 100%}
+.pv-noi .no-db{font:700 15px 'Fraunces','Fraunces Fallback',serif;fill:var(--pv-ink)}
+.pv-noi .no-dl{font-size:11.5px;fill:var(--pv-muted)}
+.pv.is-armed .no-wave{animation:noDraw 1.8s linear var(--d) both}
+.pv.is-armed .no-bar{animation:noGrow 1s cubic-bezier(.3,.9,.3,1) var(--d) both}
+@keyframes noDraw{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+@keyframes noGrow{from{transform:scaleY(0)}to{transform:none}}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-noi" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-noi-t pv-noi-d">
+    <title id="pv-noi-t">Louder means a bigger wave</title>
+    <desc id="pv-noi-d">Two oscilloscope traces of the same 256 hertz tuning fork. A soft strike gives a wave 1.5 divisions high; a hard strike gives a wave 3 divisions high, with the same spacing between peaks: louder, same pitch. Beside them a decibel chart: the WHO guideline for road traffic noise is 53 dB, the school playground measures 68 dB, and 85 dB is the limit for up to 8 hours a day.</desc>
+    <rect class="no-scr" x="14" y="24" width="200" height="210" rx="10"/>
+    {{- range $k := seq 1 9 }}<line class="no-grid" x1="{{ add 14 (mul $k 20) }}" y1="28" x2="{{ add 14 (mul $k 20) }}" y2="230"/>{{ end }}
+    <line class="no-grid" x1="18" y1="80" x2="210" y2="80"/><line class="no-grid" x1="18" y1="182" x2="210" y2="182"/>
+    {{- $soft := "" }}{{ $hard := "" }}
+    {{- range $k := seq 0 96 }}{{ $x := add 18 (mul $k 2) }}{{ $s := math.Sin (mul (float $k) 0.2454) }}
+      {{- $soft = printf "%s%s%d %.1f" $soft (cond (eq $k 0) "M" "L") $x (sub 80.0 (mul $s 15.0)) -}}
+      {{- $hard = printf "%s%s%d %.1f" $hard (cond (eq $k 0) "M" "L") $x (sub 182.0 (mul $s 30.0)) -}}
+    {{- end }}
+    <path class="no-wave" style="--d:.3s;stroke:#63E6BE" d="{{ $soft }}"/>
+    <path class="no-wave" style="--d:1.4s;stroke:#FFD43B" d="{{ $hard }}"/>
+    <text class="no-wl pv-a" style="--d:.9s;fill:#63E6BE" x="22" y="42">soft strike: 1.5 divisions</text>
+    <text class="no-wl pv-a" style="--d:2s;fill:#FFD43B" x="22" y="226">hard strike: 3 divisions</text>
+    <text class="pv-small pv-muted pv-a" style="--d:2.4s" x="114" y="256" text-anchor="middle">same 256 Hz fork: same pitch,</text>
+    <text class="pv-small pv-strong pv-a" style="--d:2.4s" x="114" y="272" text-anchor="middle">bigger amplitude = louder</text>
+    {{- $bars := slice (slice 252 53 "#2E7A4C" "WHO road" "guideline") (slice 306 68 "#E8590C" "school" "playground") (slice 360 85 "#C0186A" "8-hour" "limit") -}}
+    {{- range $i, $b := $bars }}{{ $x := index $b 0 }}{{ $h := mul 2.0 (float (index $b 1)) }}
+    <rect class="no-bar" style="--d:{{ add 2.8 (mul $i 0.45) }}s;fill:{{ index $b 2 }}" x="{{ sub $x 20 }}" y="{{ sub 236 $h }}" width="40" height="{{ $h }}" rx="8"/>
+    <text class="no-db pv-a" style="--d:{{ add 3.4 (mul $i 0.45) }}s" x="{{ $x }}" y="{{ sub 228 $h }}" text-anchor="middle">{{ index $b 1 }} dB</text>
+    <text class="no-dl pv-a" style="--d:{{ add 3.4 (mul $i 0.45) }}s" x="{{ $x }}" y="254" text-anchor="middle">{{ index $b 3 }}</text>
+    <text class="no-dl pv-a" style="--d:{{ add 3.4 (mul $i 0.45) }}s" x="{{ $x }}" y="268" text-anchor="middle">{{ index $b 4 }}</text>
+    {{- end }}
+    <line x1="228" y1="236" x2="388" y2="236" stroke="var(--pv-ink)" stroke-width="2"/>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the sound animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

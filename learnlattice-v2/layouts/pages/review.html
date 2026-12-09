@@ -1,0 +1,146 @@
+{{- /*
+  /review/: the owner review queue (content/pages/review.md). Private: noindex, out of the sitemap, search and every
+  list (build.list never). Lists every page whose front matter has `owner_review: true`, grouped as data/review.yaml
+  says (partials/review-group.html), oldest first, and the pages already approved (`reviewed:` set, flag off).
+  CLI twin: python3 tools/review_status.py. check_built (19) checks it lists exactly the pages in the source.
+*/ -}}
+{{ define "head" }}
+<style>
+.rq{--rq-ink:#1e1b4b;max-width:1080px;margin:0 auto;padding:1.5rem 1rem 4rem;color:var(--rq-ink);font-size:1rem}
+.rq a{color:inherit}
+.rq-hero{border-radius:28px;padding:2rem 1.6rem 1.6rem;color:#fff;background:linear-gradient(120deg,#ec4899 0%,#f97316 22%,#eab308 42%,#22c55e 62%,#06b6d4 80%,#8b5cf6 100%);box-shadow:0 14px 40px -18px #7c3aed}
+.rq-hero h1{margin:0;font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.rq-hero p{margin:.5rem 0 0;font-size:1.1rem;font-weight:600;text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.rq-big{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
+.rq-big span{background:rgba(255,255,255,.95);color:var(--rq-ink);border-radius:999px;padding:.35rem .9rem;font-weight:800}
+.rq-bar{display:flex;height:30px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.55);margin-top:1.2rem;border:3px solid #fff}
+.rq-bar i{display:block;height:100%}
+.rq-bar .rq-done{background:repeating-linear-gradient(45deg,#16a34a 0 12px,#22c55e 12px 24px)}
+.rq-key{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:.6rem;font-size:.9rem;font-weight:700}
+.rq-key b{display:inline-block;width:.85em;height:.85em;border-radius:3px;margin-right:.3em;vertical-align:-.05em;border:2px solid #fff}
+.rq-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;margin:1.4rem 0}
+.rq .rq-tile{display:block;position:static;border-radius:20px;padding:.9rem 1rem;color:#fff;text-decoration:none;background:var(--c);box-shadow:0 8px 0 -3px color-mix(in srgb,var(--c) 60%,#000)}
+.rq .rq-tile:hover{transform:translateY(-2px)}
+.rq-tile strong{color:#fff;display:block;font-size:2.2rem;line-height:1}
+.rq-tile span{font-weight:700;font-size:.92rem}
+.rq-tile.rq-zero{opacity:.45}
+.rq-how{border:3px dashed #8b5cf6;background:#f5f3ff;border-radius:22px;padding:1rem 1.2rem;margin:1.2rem 0}
+.rq-how h2{margin:0 0 .4rem;font-size:1.25rem}
+.rq-how ol{margin:.2rem 0 .3rem 1.2rem;padding:0}
+.rq-how li{margin:.3rem 0}
+.rq code{background:#1e1b4b;color:#fde68a;border-radius:8px;padding:.1rem .45rem;font-size:.86em;word-break:break-all}
+.rq-grp{margin-top:2rem}
+.rq-grp>h2{display:flex;align-items:center;gap:.6rem;font-size:1.45rem;margin:0 0 .7rem;padding:.55rem 1rem;border-radius:16px;color:#fff;background:var(--c)}
+.rq-grp>h2 .rq-n{margin-left:auto;background:#fff;color:var(--c);border-radius:999px;padding:.05rem .7rem;font-size:1.1rem}
+.rq-list{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.rq-item{background:#fff;border-radius:18px;padding:.85rem 1rem;border:2px solid color-mix(in srgb,var(--c) 35%,#fff);border-left:10px solid var(--c);box-shadow:0 4px 14px -10px var(--c)}
+.rq-top{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.rq-top a{font-weight:800;font-size:1.08rem;margin-right:auto;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:3px}
+.rq-pill{border-radius:999px;padding:.2rem .75rem;font-weight:800;font-size:.82rem;white-space:nowrap}
+.rq-todo{background:linear-gradient(90deg,#f0abfc,#fde047);color:#701a75;box-shadow:0 0 0 2px #d946ef inset}
+.rq-ok{background:#bbf7d0;color:#14532d;box-shadow:0 0 0 2px #16a34a inset}
+.rq-age{background:#e0f2fe;color:#075985}
+.rq-old{background:#fee2e2;color:#991b1b}
+.rq-meta{margin:.45rem 0 0;font-size:.9rem;color:#4c1d95}
+.rq-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem}
+.rq-chips span{display:inline-block;background:color-mix(in srgb,var(--c) 14%,#fff);border:1.5px solid color-mix(in srgb,var(--c) 55%,#fff);border-radius:10px;padding:.12rem .55rem;font-size:.86rem;font-weight:600}
+.rq-notes{margin:.5rem 0 0;padding:.5rem .8rem .5rem 1.8rem;background:#fff7ed;border:2px solid #fb923c;border-radius:12px;font-size:.9rem}
+.rq-chips span::first-letter{text-transform:uppercase}
+.rq-notes li{margin:.15rem 0}
+.rq-cmd{margin:.5rem 0 0;font-size:.85rem}
+.rq-empty{text-align:center;font-size:1.3rem;font-weight:800;padding:2rem;border-radius:22px;background:linear-gradient(120deg,#bbf7d0,#a5f3fc,#ddd6fe)}
+.dark .rq{--rq-ink:#ede9fe}
+.dark .rq-item{background:#1e1b2e}
+.dark .rq-how{background:#2e1065}
+.dark .rq-meta{color:#ddd6fe}
+.dark .rq-notes{background:#431407}
+</style>
+{{ end }}
+{{ define "main" }}
+{{- $groups := site.Data.review.groups -}}
+{{- $pending := slice -}}{{- $approved := slice -}}
+{{- range site.AllPages -}}
+  {{- if eq .Params.owner_review true }}{{ $pending = $pending | append . }}
+  {{- else if .Params.reviewed }}{{ $approved = $approved | append . }}{{ end -}}
+{{- end -}}
+{{- $nP := len $pending -}}{{- $nA := len $approved -}}{{- $tot := add $nP $nA -}}
+{{- $pct := 100 -}}{{- if gt $tot 0 }}{{ $pct = int (math.Floor (div (mul $nA 100.0) $tot)) }}{{ end -}}
+{{- $oldest := 0 -}}
+{{- range $pending }}{{ $d := .Date }}{{ if $d.IsZero }}{{ $d = .Lastmod }}{{ end }}{{ $age := int (math.Floor (div (now.Sub $d).Hours 24)) }}{{ if gt $age $oldest }}{{ $oldest = $age }}{{ end }}{{ end -}}
+<div class="rq" data-pagefind-ignore="all" data-review-queue data-pending="{{ $nP }}" data-approved="{{ $nA }}">
+  <section class="rq-hero">
+    <h1>🚦 Owner review queue</h1>
+    <p>{{ if $nP }}{{ $nP }} page{{ if ne $nP 1 }}s{{ end }} to read and approve. Oldest first, one group at a time.{{ else }}Everything is approved. 🎉{{ end }}</p>
+    <div class="rq-bar" role="img" aria-label="{{ $nA }} of {{ $tot }} pages approved ({{ $pct }}%)">
+      {{- if $tot }}<i class="rq-done" style="width:{{ printf "%.3f" (div (mul $nA 100.0) $tot) }}%"></i>{{ end -}}
+      {{- range $groups }}{{ $k := .key }}{{ $n := 0 }}{{ range $pending }}{{ if eq (partial "review-group.html" .) $k }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ if $n }}<i style="width:{{ printf "%.3f" (div (mul $n 100.0) $tot) }}%;background:{{ .colour }}" title="{{ .label }}: {{ $n }}"></i>{{ end }}{{ end -}}
+    </div>
+    <div class="rq-key"><span><b style="background:#22c55e"></b>Approved {{ $nA }}</span>{{ range $groups }}{{ $k := .key }}{{ $n := 0 }}{{ range $pending }}{{ if eq (partial "review-group.html" .) $k }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ if $n }}<span><b style="background:{{ .colour }}"></b>{{ .label }} {{ $n }}</span>{{ end }}{{ end }}</div>
+    <div class="rq-big"><span>✅ {{ $nA }} approved</span><span>📝 {{ $nP }} waiting</span><span>📊 {{ $pct }}% done</span>{{ if $nP }}<span>⏳ oldest waiting {{ $oldest }} day{{ if ne $oldest 1 }}s{{ end }}</span>{{ end }}</div>
+  </section>
+
+  <section class="rq-how">
+    <h2>✍️ How to approve a page</h2>
+    <ol>
+      <li><strong>Open it</strong> and read for the things in its coloured chips (and any orange notes). Fix what is wrong in its <code>.md</code> file.</li>
+      <li><strong>Approve it</strong>: in its front matter change <code>owner_review: true</code> to <code>owner_review: false</code> (or delete the line) and add <code>reviewed: YYYY-MM-DD</code> (that date is what moves the progress bar). Or run the command on its card: <code>python3 tools/review_status.py --approve content/...md</code> does both and changes nothing else.</li>
+      <li><strong>Commit and push.</strong> On the next build the page leaves this list and the bar goes up. <code>python3 tools/review_status.py</code> shows the same queue in a terminal.</li>
+    </ol>
+    <p class="rq-meta">This page is private: it is noindexed and not in the sitemap, search or any list, and nothing on the site links to it. New pages with <code>owner_review: true</code> join it automatically.</p>
+  </section>
+
+  <div class="rq-tiles" role="group" aria-label="Groups">
+    {{- range $groups }}{{ $k := .key }}{{ $n := 0 }}{{ range $pending }}{{ if eq (partial "review-group.html" .) $k }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+    <a class="rq-tile{{ if not $n }} rq-zero{{ end }}" style="--c:{{ .colour }}" href="#rq-{{ .key }}"><strong>{{ $n }}</strong><span>{{ .icon }} {{ .label }}</span></a>
+    {{- end }}
+    <a class="rq-tile" style="--c:#16a34a" href="#rq-approved"><strong>{{ $nA }}</strong><span>✅ Approved</span></a>
+  </div>
+
+  {{- if not $nP }}<p class="rq-empty">🎉 Nothing to review. Every flagged page has been approved.</p>{{ end }}
+
+  {{- range $groups }}
+  {{- $g := . }}{{ $items := slice }}
+  {{- range sort $pending "Date" }}{{ if eq (partial "review-group.html" .) $g.key }}{{ $items = $items | append . }}{{ end }}{{ end }}
+  {{- if $items }}
+  <section class="rq-grp" id="rq-{{ $g.key }}" style="--c:{{ $g.colour }}">
+    <h2><span aria-hidden="true">{{ $g.icon }}</span> {{ $g.label }} <span class="rq-n">{{ len $items }}</span></h2>
+    <ol class="rq-list">
+      {{- range $items }}
+      {{- $d := .Date }}{{ if $d.IsZero }}{{ $d = .Lastmod }}{{ end }}
+      {{- $age := int (math.Floor (div (now.Sub $d).Hours 24)) }}
+      {{- $sci := false }}{{ range .Params.subjects }}{{ if ne . "Mathematics" }}{{ $sci = true }}{{ end }}{{ end }}
+      {{- $check := $g.check }}{{ if and $sci $g.science }}{{ $check = $g.science }}{{ end }}
+      {{- $src := printf "content/%s" (strings.TrimPrefix "/" (replace .File.Path "\\" "/")) }}
+      <li class="rq-item" data-review-src="{{ $src }}" data-review-group="{{ $g.key }}">
+        <div class="rq-top">
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <span class="rq-pill {{ if gt $age 60 }}rq-old{{ else }}rq-age{{ end }}">{{ if gt $age 60 }}🔥{{ else }}⏳{{ end }} {{ $age }} day{{ if ne $age 1 }}s{{ end }}</span>
+          <span class="rq-pill rq-todo">👀 To review</span>
+        </div>
+        <p class="rq-meta">📅 Added {{ $d.Format "2 Jan 2006" }} · <code>{{ $src }}</code></p>
+        <div class="rq-chips" aria-label="What to check">{{ range split $check ", " }}<span>{{ . }}</span>{{ end }}</div>
+        {{- with .Params.review_notes }}
+        <ul class="rq-notes" aria-label="Flagged for checking">{{ range . }}<li>⚠️ {{ . }}</li>{{ end }}</ul>
+        {{- end }}
+        <p class="rq-cmd">Approve: <code>python3 tools/review_status.py --approve {{ $src }}</code></p>
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+  {{- end }}
+
+  <section class="rq-grp" id="rq-approved" style="--c:#16a34a">
+    <h2><span aria-hidden="true">✅</span> Approved <span class="rq-n">{{ $nA }}</span></h2>
+    {{- if $approved }}
+    <ol class="rq-list">
+      {{- range sort $approved "Params.reviewed" "desc" }}
+      <li class="rq-item"><div class="rq-top"><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="rq-pill rq-ok">✅ Approved {{ time.Format "2 Jan 2006" .Params.reviewed }}</span></div></li>
+      {{- end }}
+    </ol>
+    {{- else }}
+    <p class="rq-meta">None yet. Approved pages (<code>reviewed:</code> set, <code>owner_review</code> off) collect here, newest first.</p>
+    {{- end }}
+  </section>
+</div>
+{{ end }}

@@ -1,0 +1,46 @@
+{{- /* Granite or Basalt? Salol crystallises in three microscope views at the virtual lab's numbers (static/js/labs/crystals.js: 60, 18 and 5 crystals; mean length √(60/N) × 0.8 mm = 0.8, 1.5 and 2.8 mm), drawn at 10 px per mm; colder slides fill faster with more, smaller crystals.
+     pack-check: "about 0.8 mm" "about 1.5 mm" "about 2.8 mm" "60 crystals form" "only 5 crystals form" */ -}}
+<style>
+.pk--crystal-slides{--pk-c:#0E7490;--pk-c2:#E8590C;--pk-w:#E0F4F7}
+html.dark .pk--crystal-slides{--pk-c:#67D4E8;--pk-c2:#F3A35A;--pk-w:rgba(103,212,232,.14)}
+.pv-cr-view{fill:#141B2D;stroke:var(--pv-ink);stroke-width:3}
+.pv-cr-x{fill:none;stroke-width:2.2;stroke-linecap:round;transform-box:fill-box;transform-origin:center}
+.pv.is-armed .pv-cr-x{animation:pvCrGrow var(--t) cubic-bezier(.3,.6,.3,1) .3s both}
+@keyframes pvCrGrow{from{transform:scale(0);opacity:0}15%{opacity:1}to{transform:none}}
+.pv-cr-pill{stroke:none}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-cr" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-cr-t pv-cr-d">
+    <title id="pv-cr-t">Slow cooling grows fewer, bigger crystals</title>
+    <desc id="pv-cr-d">Melted salol crystallises on three microscope slides. On the ice-cold slide (0 °C) it cools fast and about 60 tiny crystals form, about 0.8 mm long, like basalt. On the room-temperature slide (20 °C) about 18 crystals form, about 1.5 mm long. On the warm slide (38 °C) it cools slowly and only about 5 crystals grow, about 2.8 mm long, like granite.</desc>
+    <defs><clipPath id="pv-cr-c0"><circle cx="70" cy="128" r="54"/></clipPath><clipPath id="pv-cr-c1"><circle cx="200" cy="128" r="54"/></clipPath><clipPath id="pv-cr-c2"><circle cx="330" cy="128" r="54"/></clipPath></defs>
+    <rect x="36" y="29" width="328" height="10" rx="5" fill="url(#pv-cr-g)"/><defs><linearGradient id="pv-cr-g"><stop offset="0" stop-color="#38BDF8"/><stop offset=".5" stop-color="#22C55E"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs>
+    <text class="pv-small pv-strong" x="40" y="22" style="fill:#0E7490">cools fast</text><text class="pv-small pv-strong" x="360" y="22" text-anchor="end" style="fill:#C2410C">cools slowly</text>
+    <circle class="pv-cr-view" cx="70" cy="128" r="56"/>
+    <path class="pv-cr-x" clip-path="url(#pv-cr-c0)" style="--t:1.2s;stroke:#67E8F9" d="M55 91l-4 7M57 94l-8 0M55 98l-4 -7M60 86l8 2M63 83l2 8M67 84l-6 6M81 118l-8 1M80 121l-5 -7M76 122l3 -7M76 138l3 7M80 138l-5 6M82 142l-8 -1M52 132l1 8M55 134l-6 5M56 138l-7 -3M104 147l5 6M108 146l-3 7M110 149l-8 1M99 133l-7 3M99 137l-6 -5M95 139l1 -8M115 122l-4 7M117 125l-8 0M115 129l-4 -7M21 122l7 4M24 120l-0 8M28 122l-7 4M69 131l-7 3M68 135l-6 -5M64 137l1 -8M36 100l6 5M40 98l-2 8M43 101l-8 2M79 168l-5 7M80 172l-8 -1M78 175l-3 -7M56 117l8 3M59 114l2 8M63 116l-6 5M61 81l-7 3M60 85l-6 -5M56 86l1 -8M63 125l8 2M66 123l2 8M70 124l-6 6M110 129l7 4M113 127l1 8M117 128l-7 4M38 150l-1 8M42 152l-7 3M41 156l-6 -5M93 98l-0 8M97 100l-7 4M96 104l-7 -4M118 122l-8 2M116 126l-5 -6M113 127l3 -8M71 140l-6 5M72 144l-7 -3M68 147l-1 -8"/>
+    <path class="pv-cr-x" clip-path="url(#pv-cr-c0)" style="--t:1.2s;stroke:#F472B6" d="M27 128l3 7M31 128l-5 6M33 132l-8 -1M59 158l7 3M62 155l1 8M66 157l-6 5M46 92l7 3M49 90l1 8M53 91l-6 5M71 85l8 1M73 82l3 8M77 83l-5 6M53 153l-5 6M55 157l-8 -1M52 160l-3 -7M59 151l7 4M62 149l0 8M66 151l-7 4M53 143l-2 8M56 146l-8 2M55 150l-5 -6M30 144l-4 7M32 147l-8 0M30 151l-4 -7M93 90l6 6M97 89l-2 8M100 91l-8 2M98 160l5 6M102 159l-3 8M105 162l-8 1M66 134l5 6M70 133l-2 8M72 136l-8 2M74 136l-4 7M75 139l-8 -0M73 143l-4 -7M79 85l8 2M82 82l2 8M86 83l-5 6M78 91l6 6M82 90l-2 8M85 93l-8 2M29 110l5 6M33 109l-2 8M36 112l-8 2M74 79l-1 8M78 81l-7 3M77 85l-7 -5M94 109l6 5M97 108l-1 8M101 110l-8 3M52 82l8 1M54 79l3 7M58 80l-5 7M54 99l6 5M58 97l-2 8M61 100l-8 3M34 142l-8 2M33 146l-6 -6M29 147l2 -8"/>
+    <path class="pv-cr-x" clip-path="url(#pv-cr-c0)" style="--t:1.2s;stroke:#FDE047" d="M24 128l8 1M26 125l3 7M30 126l-5 6M47 140l-8 1M46 143l-5 -6M42 144l3 -7M48 156l7 4M52 154l-0 8M55 157l-7 4M41 141l2 8M45 143l-6 5M46 146l-8 -2M46 131l-1 8M49 133l-7 3M49 137l-7 -5M71 80l-4 7M73 84l-8 -0M71 87l-4 -7M81 122l-7 4M81 126l-7 -4M78 128l0 -8M51 114l-4 7M53 117l-8 -0M51 121l-4 -7M56 163l8 2M58 160l2 8M62 161l-6 6M66 113l-7 3M65 117l-6 -5M61 118l1 -8M21 117l3 7M25 117l-5 6M26 121l-8 -1M100 162l-6 5M101 166l-7 -3M97 168l-1 -8M40 92l4 7M44 92l-4 7M46 96l-8 -0M52 113l7 3M55 111l1 8M59 113l-6 5M98 95l8 1M100 92l3 7M104 92l-4 7M87 101l3 7M91 102l-5 6M93 105l-8 -1M107 155l-7 4M107 159l-7 -4M104 161l-0 -8M51 102l-5 7M53 105l-8 -1M51 108l-3 -7M42 96l-3 7M45 99l-8 1M43 103l-5 -6M97 148l1 8M100 150l-7 4M101 154l-7 -4"/>
+    <rect class="pv-cr-pill" x="26" y="196" width="88" height="22" rx="11" fill="#38BDF8"/><text class="pv-small pv-strong" x="70" y="212" text-anchor="middle" style="fill:#fff">0 °C</text>
+    <text class="pv-small pv-strong pv-a" style="--d:1.4s" x="70" y="240" text-anchor="middle">60 crystals</text>
+    <text class="pv-small pv-strong pv-a" style="--d:1.6s;fill:#0284C7" x="70" y="258" text-anchor="middle">about 0.8 mm</text>
+    <circle class="pv-cr-view" cx="200" cy="128" r="56"/>
+    <path class="pv-cr-x" clip-path="url(#pv-cr-c1)" style="--t:2.4s;stroke:#67E8F9" d="M157 146l14 4M162 140l4 15M169 142l-11 11M185 117l-14 5M183 124l-11 -10M176 126l3 -15M184 139l0 15M191 143l-13 8M191 150l-13 -7M248 130l-10 11M250 137l-15 -3M245 143l-5 -14M226 168l-13 7M226 175l-13 -8M219 179l0 -15M243 123l-9 12M246 130l-15 -2M242 136l-6 -14"/>
+    <path class="pv-cr-x" clip-path="url(#pv-cr-c1)" style="--t:2.4s;stroke:#F472B6" d="M171 134l2 15M178 137l-12 9M179 145l-14 -6M183 85l10 11M191 84l-4 14M196 89l-15 4M216 159l-4 15M222 165l-14 4M220 172l-11 -11M233 101l7 14M241 101l-8 12M244 108l-15 -1M194 96l13 7M200 91l1 15M207 95l-13 8M166 103l15 1M170 97l7 13M177 97l-8 13"/>
+    <path class="pv-cr-x" clip-path="url(#pv-cr-c1)" style="--t:2.4s;stroke:#FDE047" d="M189 123l12 9M196 120l-1 15M202 124l-14 6M215 110l-7 13M219 116l-15 0M215 123l-8 -13M237 123l12 9M243 119l-1 15M250 124l-14 6M230 83l-8 12M233 90l-15 -1M229 96l-7 -14M195 127l15 3M201 122l4 14M208 123l-10 11M183 98l4 15M190 100l-11 10M192 108l-14 -4"/>
+    <rect class="pv-cr-pill" x="156" y="196" width="88" height="22" rx="11" fill="#22C55E"/><text class="pv-small pv-strong" x="200" y="212" text-anchor="middle" style="fill:#fff">20 °C</text>
+    <text class="pv-small pv-strong pv-a" style="--d:2.3s" x="200" y="240" text-anchor="middle">18 crystals</text>
+    <text class="pv-small pv-strong pv-a" style="--d:2.5s;fill:#22C55E" x="200" y="258" text-anchor="middle">about 1.5 mm</text>
+    <circle class="pv-cr-view" cx="330" cy="128" r="56"/>
+    <path class="pv-cr-x" clip-path="url(#pv-cr-c2)" style="--t:4s;stroke:#67E8F9" d="M314 110l25 12M325 102l2 28M338 108l-23 16M316 134l4 28M329 139l-22 17M331 153l-26 -10"/>
+    <path class="pv-cr-x" clip-path="url(#pv-cr-c2)" style="--t:4s;stroke:#F472B6" d="M317 163l27 7M327 153l7 27M340 156l-20 20M341 86l21 19M355 81l-6 27M365 91l-27 8"/>
+    <path class="pv-cr-x" clip-path="url(#pv-cr-c2)" style="--t:4s;stroke:#FDE047" d="M321 137l28 4M330 126l11 26M344 128l-17 22"/>
+    <rect class="pv-cr-pill" x="286" y="196" width="88" height="22" rx="11" fill="#F97316"/><text class="pv-small pv-strong" x="330" y="212" text-anchor="middle" style="fill:#fff">38 °C</text>
+    <text class="pv-small pv-strong pv-a" style="--d:3.2s" x="330" y="240" text-anchor="middle">5 crystals</text>
+    <text class="pv-small pv-strong pv-a" style="--d:3.4s;fill:#F97316" x="330" y="258" text-anchor="middle">about 2.8 mm</text>
+    <g class="pv-a" style="--d:4.4s"><rect x="18" y="270" width="104" height="22" rx="11" fill="#334155"/><text class="pv-small pv-strong" x="70" y="286" text-anchor="middle" style="fill:#fff">like basalt</text><rect x="278" y="270" width="104" height="22" rx="11" fill="#9F5F80"/><text class="pv-small pv-strong" x="330" y="286" text-anchor="middle" style="fill:#fff">like granite</text></g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the crystals animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

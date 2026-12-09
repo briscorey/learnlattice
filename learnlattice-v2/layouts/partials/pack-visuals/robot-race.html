@@ -1,0 +1,87 @@
+{{- /* Robot race: a robot trolley on a tilted runway is pulled by masses over a pulley through two light gates and
+     speeds up; the virtual lab's accelerations (static/js/labs/newtons-second-law.js, friction cancelled, worked out from
+     its gate times) for 1 to 6 masses of 20 g pop onto an acceleration-force graph: 0.50 kg trolley 0.38, 0.73, 1.05, 1.35, 1.64, 1.87 m/s²,
+     1.00 kg trolley 0.19, 0.38, 0.56, 0.73, 0.90, 1.05 m/s². Scale: x = 206 + 148.3 × F, y = 276 − 60 × a.
+     pack-check: "0.38 m/s² with one mass (0.20 N) and 1.87 m/s² with six (1.18 N)" "the 1.00 kg trolley gives 1.05 m/s²" */ -}}
+<style>
+.pk--robot-race{--pk-c:#7B3FBF;--pk-c2:#0F9D8A;--pk-w:#F0E8FB}
+html.dark .pk--robot-race{--pk-c:#C4A3F0;--pk-c2:#5ED3C3;--pk-w:rgba(196,163,240,.14)}
+.pv-rr-run{fill:#D6B98C;stroke:#8A6238;stroke-width:1.5}
+html.dark .pv-rr-run{fill:#5a4630;stroke:#a5835a}
+.pv-rr-bot{transform-box:view-box}
+.pv.is-armed .pv-rr-bot{animation:pvRrGo 2.4s cubic-bezier(.55,0,1,.45) .4s both}
+@keyframes pvRrGo{from{transform:translateX(0)}to{transform:translateX(212px)}}
+.pv.is-armed .pv-rr-hang{animation:pvRrDrop 2.4s cubic-bezier(.55,0,1,.45) .4s both}
+@keyframes pvRrDrop{from{transform:translateY(0)}to{transform:translateY(14px)}}
+.pv-rr-str{transform-box:view-box;transform-origin:354px 62px}
+.pv.is-armed .pv-rr-str{animation:pvRrStr 2.4s cubic-bezier(.55,0,1,.45) .4s both}
+@keyframes pvRrStr{to{transform:scaleX(.232)}}
+.pv-rr-beam{stroke:#D9311F;stroke-width:2;stroke-dasharray:3 3}
+.pv-rr-p1{fill:#7B3FBF;stroke:var(--pv-paper);stroke-width:2}.pv-rr-p2{fill:#0F9D8A;stroke:var(--pv-paper);stroke-width:2}
+html.dark .pv-rr-p1{fill:#C4A3F0}html.dark .pv-rr-p2{fill:#5ED3C3}
+.pv-rr-l1{fill:none;stroke:#7B3FBF;stroke-width:2.6;opacity:.55}.pv-rr-l2{fill:none;stroke:#0F9D8A;stroke-width:2.6;opacity:.55}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-rr" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-rr-t pv-rr-d">
+    <title id="pv-rr-t">More pull, more acceleration; more mass, less</title>
+    <desc id="pv-rr-d">A robot trolley is pulled along a runway by hanging masses and speeds up through two light gates. In the virtual lab, with friction cancelled, the 0.50 kg trolley's acceleration rises from 0.38 m/s² with one 20 g mass to 1.87 m/s² with six; the 1.00 kg trolley reaches only 1.05 m/s² with six.</desc>
+    <rect class="pv-rr-run" x="14" y="66" width="340" height="10" rx="3"/>
+    <circle cx="362" cy="70" r="9" fill="#64748B"/><circle cx="362" cy="70" r="3" fill="#E2E8F0"/>
+    <rect x="340" y="76" width="12" height="30" fill="#94A3B8"/>
+    <rect x="126" y="22" width="8" height="44" rx="3" fill="#E8590C"/><line class="pv-rr-beam" x1="130" x2="130" y1="30" y2="64"/>
+    <rect x="246" y="22" width="8" height="44" rx="3" fill="#C0186A"/><line class="pv-rr-beam" x1="250" x2="250" y1="30" y2="64"/>
+    <text class="pv-small pv-muted" x="130" y="16" text-anchor="middle">gate 1</text><text class="pv-small pv-muted" x="250" y="16" text-anchor="middle">gate 2</text>
+    <line class="pv-rr-str" x1="78" y1="58" x2="354" y2="62" stroke="#475569" stroke-width="1.5"/>
+    <g class="pv-rr-bot">
+      <rect x="24" y="38" width="54" height="26" rx="8" fill="#7B3FBF"/>
+      <rect x="36" y="26" width="30" height="16" rx="5" fill="#B98CF0"/>
+      <circle cx="45" cy="34" r="3" fill="#fff"/><circle cx="57" cy="34" r="3" fill="#fff"/>
+      <rect x="42" y="30" width="18" height="8" rx="2" fill="#F6B500" opacity=".85"/>
+      <circle cx="36" cy="65" r="5" fill="#1F2A2E"/><circle cx="66" cy="65" r="5" fill="#1F2A2E"/>
+    </g>
+    <g class="pv-rr-hang"><line x1="370" y1="70" x2="370" y2="96" stroke="#475569" stroke-width="1.5"/>
+      <rect x="361" y="96" width="18" height="7" rx="2" fill="#D4A017" stroke="#7a5c08"/><rect x="361" y="104" width="18" height="7" rx="2" fill="#D4A017" stroke="#7a5c08"/><rect x="361" y="112" width="18" height="7" rx="2" fill="#D4A017" stroke="#7a5c08"/></g>
+    <text class="pv-small pv-strong" x="20" y="100" style="fill:#7B3FBF">20 g masses pull the robot;</text>
+    <text class="pv-small pv-muted" x="20" y="118">two light gates time a 10 cm card</text>
+<g class="pv-grid">
+<line x1="206" x2="384" y1="276" y2="276"/>
+<line x1="206" x2="384" y1="216" y2="216"/>
+<line x1="206" x2="384" y1="156" y2="156"/>
+<line x1="206" x2="206" y1="276" y2="156"/>
+<line x1="295" x2="295" y1="276" y2="156"/>
+<line x1="384" x2="384" y1="276" y2="156"/>
+</g><g class="pv-ax">
+<text x="199" y="280" text-anchor="end">0</text>
+<text x="199" y="220" text-anchor="end">1</text>
+<text x="199" y="160" text-anchor="end">2</text>
+<text x="206" y="293" text-anchor="middle">0</text>
+<text x="295" y="293" text-anchor="middle"></text>
+<text x="384" y="293" text-anchor="middle">1.2 N</text>
+</g>
+<line class="pv-axis" x1="206" x2="384" y1="276" y2="276"/>
+<line class="pv-axis" x1="206" x2="206" y1="276" y2="156"/>
+<text class="pv-small pv-muted" style="font-size:12px" x="295" y="293" text-anchor="middle">pulling force</text>
+<text class="pv-small pv-muted" style="font-size:12px" x="212" y="150">a (m/s²)</text>
+    <path class="pv-rr-l1 pv-a" style="--d:2.4s" d="M206 276 L235.7 253.2 L263.9 232.2 L293.5 213 L321.7 195 L351.4 177.6 L381 163.8"/>
+    <path class="pv-rr-l2 pv-a" style="--d:3.2s" d="M206 276 L235.7 264.6 L263.9 253.2 L293.5 242.4 L321.7 232.2 L351.4 222 L381 213"/>
+    <circle class="pv-rr-p1 pv-a pv-pop" style="--d:1.00s" cx="235.7" cy="253.2" r="5"/>
+    <circle class="pv-rr-p1 pv-a pv-pop" style="--d:1.20s" cx="263.9" cy="232.2" r="5"/>
+    <circle class="pv-rr-p1 pv-a pv-pop" style="--d:1.40s" cx="293.5" cy="213" r="5"/>
+    <circle class="pv-rr-p1 pv-a pv-pop" style="--d:1.60s" cx="321.7" cy="195" r="5"/>
+    <circle class="pv-rr-p1 pv-a pv-pop" style="--d:1.80s" cx="351.4" cy="177.6" r="5"/>
+    <circle class="pv-rr-p1 pv-a pv-pop" style="--d:2.00s" cx="381" cy="163.8" r="5"/>
+    <circle class="pv-rr-p2 pv-a pv-pop" style="--d:2.40s" cx="235.7" cy="264.6" r="5"/>
+    <circle class="pv-rr-p2 pv-a pv-pop" style="--d:2.55s" cx="263.9" cy="253.2" r="5"/>
+    <circle class="pv-rr-p2 pv-a pv-pop" style="--d:2.70s" cx="293.5" cy="242.4" r="5"/>
+    <circle class="pv-rr-p2 pv-a pv-pop" style="--d:2.85s" cx="321.7" cy="232.2" r="5"/>
+    <circle class="pv-rr-p2 pv-a pv-pop" style="--d:3.00s" cx="351.4" cy="222" r="5"/>
+    <circle class="pv-rr-p2 pv-a pv-pop" style="--d:3.15s" cx="381" cy="213" r="5"/>
+    <g class="pv-a" style="--d:3.6s"><text class="pv-small pv-strong" x="20" y="166" style="fill:#7B3FBF">0.50 kg trolley</text><text class="pv-small pv-strong" x="20" y="183" style="fill:#7B3FBF">6 masses: 1.87 m/s²</text>
+    <text class="pv-small pv-strong" x="20" y="210" style="fill:#0F9D8A">1.00 kg trolley</text><text class="pv-small pv-strong" x="20" y="227" style="fill:#0F9D8A">6 masses: 1.05 m/s²</text>
+    <text class="pv-small pv-muted" x="20" y="260">same pull, double</text><text class="pv-small pv-muted" x="20" y="276">the mass: less speed-up</text></g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the robot race animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

@@ -1,0 +1,27 @@
+# Worked examples on the order of operations generator page. The generated questions are checked by
+# tests/worksheets-order-of-operations.test.js; these pin the page text.
+- page: worksheets/number/order-of-operations
+  what: "Example 1: 3 + 4 × 2 = 3 + 8 = 11; left to right gives (3 + 4) × 2 = 14"
+  compute: "3 + 4 * 2 if (3 + 4) * 2 == 14 else 0"
+  expect: "11"
+  contains: ["4 × 2 = 8", "3 + 8 = 11", "**Common mistake:** 14. Left to right gives 3 + 4 = 7, then 7 × 2 = 14"]
+- page: worksheets/number/order-of-operations
+  what: "Example 2: 24 ÷ 4 × 2 = 12 (left to right); × before ÷ gives 24 ÷ 8 = 3"
+  compute: "int(Fraction(24, 4) * 2) if Fraction(24, 4 * 2) == 3 else 0"
+  expect: "12"
+  contains: ["24 ÷ 4 = 6, then 6 × 2 = 12", "**Common mistake:** 3", "4 × 2 = 8, then 24 ÷ 8 = 3"]
+- page: worksheets/number/order-of-operations
+  what: "10 − 3 + 2 = 9; + before − gives 10 − 5 = 5"
+  compute: "10 - 3 + 2 if 10 - (3 + 2) == 5 else 0"
+  expect: "9"
+  contains: ["10 − 3 + 2 = 7 + 2 = 9, not 10 − 5 = 5"]
+- page: worksheets/number/order-of-operations
+  what: "Example 3: 2 + 3 × (7 − 4)² = 29; left to right after B and I gives 45; 3² read as 3 × 2 gives 20"
+  compute: "2 + 3 * (7 - 4) ** 2 if (2 + 3) * 9 == 45 and 2 + 3 * (7 - 4) * 2 == 20 else 0"
+  expect: "29"
+  contains: ["7 − 4 = 3, so it becomes 2 + 3 × 3²", "3² = 3 × 3 = 9", "3 × 9 = 27", "2 + 27 = 29", "**Common mistake:** 45", "**Common mistake:** 20"]
+- page: worksheets/number/order-of-operations
+  what: "Example 4: 2 × [3 + (8 − 2) ÷ 3] = 10; (12 + 6) over (5 − 2) = 6; (3 + 4) × 2 = 14 and 3 + 4 × 2 = 11"
+  compute: "int(2 * (3 + Fraction(8 - 2, 3))) if Fraction(12 + 6, 5 - 2) == 6 and (3 + 4) * 2 == 14 and 3 + (4 * 2) == 11 else 0"
+  expect: "10"
+  contains: ["8 − 2 = 6", "6 ÷ 3 = 2, then 3 + 2 = 5. Last, 2 × 5 = 10", "18 over 3, and 18 ÷ 3 = 6", "(3 + 4) × 2 = 14 works, and 3 + (4 × 2) is still 11"]

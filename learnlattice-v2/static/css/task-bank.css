@@ -28,7 +28,7 @@ html.dark .tb-card--physics{--sc:#8CBDEB}html.dark .tb-card--biology{--sc:#8FD1A
 .tb-vis{padding:14px 14px 0;background:linear-gradient(180deg,color-mix(in srgb,var(--sc) 10%,var(--tb-card)),var(--tb-card))}
 .tb-vis .pv{box-shadow:none}
 .tb .pv-lablink{display:none}
-.tb-vis--plain{display:grid;place-items:center;height:180px}
+.tb-vis--plain{display:flex;align-items:center;justify-content:center;gap:14px;height:110px}.tb-vis--plain b{font-size:2.6rem;line-height:1}
 .tb-vis--plain span{font:700 4rem/1 'Fraunces',serif;color:var(--sc)}
 .tb-body{display:flex;flex-direction:column;flex:1;padding:16px 20px 20px}
 .tb-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}

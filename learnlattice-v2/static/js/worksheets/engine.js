@@ -349,26 +349,35 @@ var skills = {};
 function register(skill) { skills[skill.id] = skill; if (root.document && document.readyState !== 'loading') boot(); return skill; }
 function boot() { document.querySelectorAll('[data-ws-app]').forEach(el => { if (!el.ws && skills[el.dataset.skill]) { el.ws = 1; mount(el); } }); }
 // Same template at each position in every version (parallel difficulty), different numbers per version.
+// Versions B, C and D are built after the ones before them and never repeat an earlier version's question at the
+// same position (neighbours swapping sheets would see the same question): small pools (Bronze nth term has ~130
+// questions, some templates 11) used to collide by chance, about 1 sheet in 1000 at 6 questions. Version A is
+// built exactly as before, so its codes and the sample pack are unchanged.
 function sheet(skill, o) {
   if (skill.sheet) return skill.sheet(o); // a skill that builds its own sheets (mixed practice)
   var level = LEVELS.indexOf(o.level) >= 0 ? o.level : 'bronze', n = clampN(o.n);
   var vi = Math.max(0, 'ABCD'.indexOf(o.ver || 'A'));
   var gens = skill.levels[level].templates;
-  var tr = rng(o.seed + ':' + level + ':t'), r = rng(o.seed + ':' + level + ':' + vi);
-  var plan = [], qs = [], seen = {}, i, j;
+  var tr = rng(o.seed + ':' + level + ':t');
+  var plan = [], i, j, before = [], qs;
   for (i = 0; i < n; i++) plan.push(tr.weighted(gens));
-  for (i = 0; i < n; i++) {
-    var q = null, tries = 0;
+  for (j = 0; j <= vi; j++) { qs = versionQs(skill, gens, plan, rng(o.seed + ':' + level + ':' + j), level, before); before.push(qs.map(q => q.text)); }
+  var L = 'BSG'[LEVELS.indexOf(level)];
+  return { skill: skill.id, seed: o.seed, level, n: plan.length, ver: 'ABCD'[vi], code: o.seed + '-' + L + plan.length + '-' + 'ABCD'[vi], questions: qs };
+}
+function versionQs(skill, gens, plan, r, level, before) {
+  var qs = [], seen = {};
+  for (var i = 0; i < plan.length; i++) {
+    var q = null, tries = 0, taken = before.map(t => t[i]);
     while (tries < 200) {
       var g = gens[tries < 60 ? plan[i] : r.weighted(gens)];
       q = skill.make(g.make(r), level);
-      if (q && !seen[q.text]) break;
+      if (q && !seen[q.text] && (tries >= 150 || taken.indexOf(q.text) < 0)) break;
       tries++;
     }
     seen[q.text] = 1; q.num = i + 1; qs.push(q);
   }
-  var L = 'BSG'[LEVELS.indexOf(level)];
-  return { skill: skill.id, seed: o.seed, level, n, ver: 'ABCD'[vi], code: o.seed + '-' + L + n + '-' + 'ABCD'[vi], questions: qs };
+  return qs;
 }
 function sheets(skill, o) {
   var out = [];

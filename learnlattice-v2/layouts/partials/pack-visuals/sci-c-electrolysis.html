@@ -1,0 +1,64 @@
+{{- /* Plating With Copper: Cu²⁺ ions drift to the cathode and a copper layer grows; the eight mean masses from the page's answer key (coloured by current) pop onto a mass-charge graph with the line through the origin of gradient 0.000329 g/C; the 0.15 g anomaly at 360 C is ringed. Scale: x = 232 + 0.1975 × C, y = 236 − 720 × g.
+     pack-check: "0.000329 g/C" "| 0.40 | 15 | 0.12 | 0.15 | 0.11 |" "| 0.60 | 20 | 720 | 0.237 | 0.01 |" */ -}}
+<style>
+.pk--sci-c-electrolysis{--pk-c:#B45309;--pk-c2:#1F6FB2;--pk-w:#FDF0E3}
+html.dark .pk--sci-c-electrolysis{--pk-c:#F3A35A;--pk-c2:#8CBDEB;--pk-w:rgba(243,163,90,.14)}
+.pv-el-sol{fill:#4F9BE0;opacity:.55}
+.pv-el-cu{fill:#C87533;stroke:#8A4B1C;stroke-width:1.2}
+.pv-el-dep{fill:#E0855A;transform-box:fill-box;transform-origin:100% 50%}
+.pv.is-armed .pv-el-dep{animation:pvElGrow 3.2s ease-out .3s both}
+@keyframes pvElGrow{from{transform:scaleX(0)}to{transform:none}}
+.pv-el-ion{fill:#2563EB;stroke:#fff;stroke-width:1.4}
+.pv.is-armed .pv-el-mv{animation:pvElIon 1.6s linear var(--d) 2 both}
+@keyframes pvElIon{from{transform:translateX(70px);opacity:0}20%{opacity:1}to{transform:none;opacity:0}}
+.pv-el-e{fill:#F5B800}
+.pv.is-armed .pv-el-e{animation:pvElE 1.2s linear var(--d) 3 both}
+@keyframes pvElE{from{transform:translateX(-48px)}to{transform:none}}
+.pv-el-line{fill:none;stroke:var(--pv-ink);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1}
+.pv.is-armed .pv-el-line{animation:pvDraw 1s ease-out 2.6s both}
+.pv-el-pt{stroke:var(--pv-paper);stroke-width:2}
+.pv-el-ring{fill:none;stroke:#D92D20;stroke-width:2;stroke-dasharray:4 3}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-el" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-el-t pv-el-d">
+    <title id="pv-el-t">More charge, more copper</title>
+    <desc id="pv-el-d">A current passes through blue copper sulfate solution between two copper electrodes. Copper ions move to the cathode, gain two electrons each and coat it with copper. On the graph, the mean mass of copper gained rises in a straight line through the origin as the charge increases from 60 C to 720 C, for currents of 0.20, 0.40 and 0.60 A alike: about 0.000329 g of copper per coulomb. One reading of 0.15 g at 360 C is ringed as an anomaly.</desc>
+    <rect x="62" y="14" width="76" height="30" rx="7" fill="#334155"/><text class="pv-small pv-strong" x="100" y="34" text-anchor="middle" style="fill:#fff;font-size:12px">− 0.40 A +</text>
+    <path d="M74 44 V70 H58 V96" fill="none" stroke="#1F2A2E" stroke-width="2.4"/><path d="M126 44 V70 H142 V96" fill="none" stroke="#D92D20" stroke-width="2.4"/>
+    <circle class="pv-el-e" style="--d:0.3s" cx="58" cy="70" r="3.2"/>
+    <circle class="pv-el-e" style="--d:0.7s" cx="58" cy="70" r="3.2"/>
+    <circle class="pv-el-e" style="--d:1.1s" cx="58" cy="70" r="3.2"/>
+    <path d="M20 96 V250 q0 10 10 10 h140 q10 0 10 -10 V96" fill="none" stroke="var(--pv-ink)" stroke-width="2.2"/>
+    <rect class="pv-el-sol" x="22" y="120" width="156" height="138" rx="6"/>
+    <rect class="pv-el-cu" x="52" y="96" width="12" height="140" rx="2"/><rect class="pv-el-dep" x="64" y="122" width="7" height="112" rx="3"/>
+    <rect class="pv-el-cu" x="136" y="96" width="12" height="140" rx="2"/>
+    <text class="pv-small pv-strong" x="58" y="274" text-anchor="middle" style="fill:var(--pv-ink)">cathode −</text><text class="pv-small pv-strong" x="142" y="274" text-anchor="middle" style="fill:#D92D20">anode +</text>
+    <g class="pv-el-mv" style="--d:0.2s"><circle class="pv-el-ion" cx="84" cy="150" r="9"/><text x="84" y="153" text-anchor="middle" style="font-size:7.5px;font-weight:700;fill:#fff">Cu²⁺</text></g>
+    <g class="pv-el-mv" style="--d:0.6s"><circle class="pv-el-ion" cx="92" cy="190" r="9"/><text x="92" y="193" text-anchor="middle" style="font-size:7.5px;font-weight:700;fill:#fff">Cu²⁺</text></g>
+    <g class="pv-el-mv" style="--d:1.0s"><circle class="pv-el-ion" cx="86" cy="222" r="9"/><text x="86" y="225" text-anchor="middle" style="font-size:7.5px;font-weight:700;fill:#fff">Cu²⁺</text></g>
+    <g class="pv-el-mv" style="--d:1.4s"><circle class="pv-el-ion" cx="100" cy="168" r="9"/><text x="100" y="171" text-anchor="middle" style="font-size:7.5px;font-weight:700;fill:#fff">Cu²⁺</text></g>
+    <text class="pv-small pv-strong" x="100" y="292" text-anchor="middle" style="fill:#1F6FB2;font-size:11px">Cu²⁺ + 2e⁻ → Cu</text>
+    <g class="pv-grid"><line x1="232" x2="390" y1="164" y2="164"/><line x1="232" x2="390" y1="92" y2="92"/></g>
+    <line class="pv-axis" x1="232" x2="390" y1="236" y2="236"/><line class="pv-axis" x1="232" x2="232" y1="236" y2="50"/>
+    <g class="pv-ax"><text x="227" y="240" text-anchor="end">0</text><text x="227" y="168" text-anchor="end">0.1</text><text x="227" y="96" text-anchor="end">0.2 g</text><text x="311" y="252" text-anchor="middle">400</text><text x="382" y="252" text-anchor="middle">800 C</text></g>
+    <text class="pv-small pv-muted" x="311" y="268" text-anchor="middle" style="font-size:12px">charge passed</text>
+    <path class="pv-el-line" pathLength="1" d="M232 236 L382.1 56"/>
+    <circle class="pv-el-pt pv-a pv-pop" style="--d:0.60s;fill:#0F9D8A" cx="243.8" cy="219.4" r="5.5"/>
+    <circle class="pv-el-pt pv-a pv-pop" style="--d:0.80s;fill:#0F9D8A" cx="255.7" cy="209.4" r="5.5"/>
+    <circle class="pv-el-pt pv-a pv-pop" style="--d:1.00s;fill:#E8590C" cx="255.7" cy="205" r="5.5"/>
+    <circle class="pv-el-pt pv-a pv-pop" style="--d:1.20s;fill:#E8590C" cx="279.4" cy="180.6" r="5.5"/>
+    <circle class="pv-el-pt pv-a pv-pop" style="--d:1.40s;fill:#E8590C" cx="303.1" cy="153.2" r="5.5"/>
+    <circle class="pv-el-pt pv-a pv-pop" style="--d:1.60s;fill:#E8590C" cx="326.8" cy="118.6" r="5.5"/>
+    <circle class="pv-el-pt pv-a pv-pop" style="--d:1.80s;fill:#C0186A" cx="338.6" cy="108.6" r="5.5"/>
+    <circle class="pv-el-pt pv-a pv-pop" style="--d:2.00s;fill:#C0186A" cx="374.2" cy="65.4" r="5.5"/>
+    <g class="pv-a pv-pop" style="--d:2.4s"><circle cx="303.1" cy="128" r="4.5" fill="var(--pv-paper)" stroke="#D92D20" stroke-width="2.2"/><circle class="pv-el-ring" cx="303.1" cy="128" r="10"/></g>
+    <g class="pv-a" style="--d:3.3s"><rect x="236" y="22" width="150" height="26" rx="13" fill="#B45309"/><text class="pv-small pv-strong" x="311" y="40" text-anchor="middle" style="fill:#fff">0.000329 g per C</text></g>
+    <circle cx="236" cy="288" r="5" fill="#0F9D8A"/><text class="pv-small pv-strong" x="244" y="292" style="fill:#0F9D8A;font-size:11px">0.20 A</text>
+    <circle cx="292" cy="288" r="5" fill="#E8590C"/><text class="pv-small pv-strong" x="300" y="292" style="fill:#E8590C;font-size:11px">0.40 A</text>
+    <circle cx="348" cy="288" r="5" fill="#C0186A"/><text class="pv-small pv-strong" x="356" y="292" style="fill:#C0186A;font-size:11px">0.60 A</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the electrolysis animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

@@ -100,6 +100,8 @@ parent_summary: "Your child grew bacteria from their own hands, safely and at ro
 seo_title: "The Hand Bacteria Experiment: Handwashing Agar Plate Investigation (Safe Method) | MYP Biology"
 seo_description: "Free handwashing agar plate experiment for Grades 6–7: before and after plates, safe room-temperature incubation and disposal, colony counts, class data to process, Criterion C rubric and a Word pack."
 owner_review: true
+review_notes:
+  - "Safety: incubate sealed at room temperature (no warmer than 25°C), plates never opened, disposal by autoclave or disinfectant: match your school's microbiology rules"
 summary_card:
   visual: hand-plates
   steps:
