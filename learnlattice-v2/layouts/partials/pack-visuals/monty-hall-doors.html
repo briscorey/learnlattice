@@ -1,0 +1,82 @@
+{{- /* Monty Hall: three doors. You pick door 1 (tagged), the host opens door 3 to show a goat, and an arrow offers
+     the switch to door 2. Below, the page's simulation of 10,000 games grows as two bars: staying wins 3,332
+     times (33.3%), switching wins 6,668 times (66.7%). The pill gives the exact answer, 2/3.
+     pack-check: "| 10,000 | 3,332 | 6,668 | 66.7% |" "P(win | switch) = **2/3**" "P(win | stay) = **1/3**" */ -}}
+<style>
+.pk--monty-hall-doors{--pk-c:#7B3FBF;--pk-c2:#E07A1F;--pk-w:#EFE6FB}
+html.dark .pk--monty-hall-doors{--pk-c:#B98CF0;--pk-c2:#F3A35A;--pk-w:rgba(185,140,240,.14)}
+.pv-mh .mh-frame{fill:color-mix(in srgb,var(--pv-ink) 10%,var(--pv-paper));stroke:color-mix(in srgb,var(--pv-ink) 30%,var(--pv-paper));stroke-width:1.5}
+.pv-mh .mh-door{stroke:color-mix(in srgb,var(--pv-ink) 35%,transparent);stroke-width:1.5;transform-box:fill-box;transform-origin:0 50%}
+.pv-mh .mh-d1{fill:var(--pv-d)}.pv-mh .mh-d2{fill:var(--pv-a)}.pv-mh .mh-d3{fill:var(--pv-b)}
+.pv-mh .mh-num{font:700 30px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;fill:#fff}
+.pv-mh .mh-knob{fill:#F5C518}
+.pv-mh .mh-goatbg{fill:color-mix(in srgb,var(--pv-e) 18%,var(--pv-paper))}
+.pv-mh .mh-goat{fill:var(--pv-e)}
+.pv-mh .mh-goatt{font-size:12px;font-weight:700;fill:var(--pv-e)}
+.pv-mh .mh-tag{fill:var(--pv-d)}
+.pv-mh .mh-tagt{font-size:11.5px;font-weight:700;fill:#fff}
+html.dark .pv-mh .mh-tagt{fill:#0f172a}
+.pv-mh .mh-arc{fill:none;stroke:var(--pv-c);stroke-width:2.6;stroke-dasharray:6 4;marker-end:url(#mh-arr)}
+.pv-mh .mh-arct{font-size:12px;font-weight:700;fill:var(--pv-c)}
+.pv-mh .mh-bar{transform-box:fill-box;transform-origin:0 50%}
+.pv-mh .mh-stay{fill:var(--pv-d)}.pv-mh .mh-sw{fill:var(--pv-c)}
+.pv-mh .mh-track{fill:color-mix(in srgb,var(--pv-muted) 12%,var(--pv-paper))}
+.pv-mh .mh-lab{font-size:12.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-mh .mh-val{font-size:12px;font-weight:700;fill:#fff}
+.pv-mh .pv-pill{fill:var(--pv-c)}
+.pv.is-armed .mh-open{animation:mhOpen .9s cubic-bezier(.4,0,.2,1) var(--d) both}
+.pv.is-armed .mh-bar{animation:mhGrow 1.4s cubic-bezier(.3,.9,.3,1) var(--d) both}
+@keyframes mhOpen{from{transform:none}to{transform:scaleX(.16)}}
+@keyframes mhGrow{from{transform:scaleX(0)}to{transform:none}}
+.pv-mh .mh-open{transform:scaleX(.16)}
+</style>
+<div class="pv pv-mh" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-mh-t pv-mh-d">
+    <title id="pv-mh-t">Stay or switch?</title>
+    <desc id="pv-mh-d">Three doors. You pick door 1. The host, who knows where the car is, opens door 3 and shows a goat, then offers you door 2. In a computer simulation of 10,000 games, staying won 3,332 times (33.3%) and switching won 6,668 times (66.7%). Switching wins two thirds of the time.</desc>
+    <defs><marker id="mh-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#C0186A"/></marker></defs>
+    <g class="pv-a" style="--d:.1s">
+      <rect class="mh-frame" x="52" y="46" width="76" height="108" rx="6"/>
+      <rect class="mh-door mh-d1" x="56" y="50" width="68" height="104" rx="4"/><circle class="mh-knob" cx="114" cy="104" r="4"/>
+      <text class="mh-num" x="90" y="113" text-anchor="middle">1</text>
+    </g>
+    <g class="pv-a" style="--d:.25s">
+      <rect class="mh-frame" x="162" y="46" width="76" height="108" rx="6"/>
+      <rect class="mh-door mh-d2" x="166" y="50" width="68" height="104" rx="4"/><circle class="mh-knob" cx="224" cy="104" r="4"/>
+      <text class="mh-num" x="200" y="113" text-anchor="middle">2</text>
+    </g>
+    <g class="pv-a" style="--d:.4s">
+      <rect class="mh-frame" x="272" y="46" width="76" height="108" rx="6"/>
+      <rect class="mh-goatbg" x="276" y="50" width="68" height="104" rx="4"/>
+      <g class="mh-goat">
+        <ellipse cx="312" cy="108" rx="20" ry="12"/>
+        <rect x="296" y="116" width="5" height="18" rx="2"/><rect x="319" y="116" width="5" height="18" rx="2"/>
+        <ellipse cx="333" cy="92" rx="8" ry="7"/>
+        <path d="M330 86 L326 74 L333 84 Z M336 86 L338 74 L340 86 Z"/>
+      </g>
+      <text class="mh-goatt" x="310" y="148" text-anchor="middle">goat</text>
+      <rect class="mh-door mh-d3 mh-open" style="--d:1.3s" x="276" y="50" width="68" height="104" rx="4"/>
+    </g>
+    <g class="pv-a pv-pop" style="--d:.9s">
+      <rect class="mh-tag" x="54" y="22" width="72" height="20" rx="10"/><text class="mh-tagt" x="90" y="36" text-anchor="middle">your pick</text>
+    </g>
+    <g class="pv-a" style="--d:2.2s">
+      <path class="mh-arc" d="M104 48 Q148 8 194 44"/>
+      <text class="mh-arct" x="150" y="20" text-anchor="middle">switch?</text>
+    </g>
+    <text class="pv-small pv-muted pv-a" style="--d:2.6s" x="20" y="182">10,000 simulated games</text>
+    <text class="mh-lab pv-a" style="--d:2.6s" x="20" y="207">Stay</text>
+    <rect class="mh-track" x="74" y="192" width="306" height="22" rx="11"/>
+    <rect class="mh-bar mh-stay" style="--d:2.8s" x="74" y="192" width="102" height="22" rx="11"/>
+    <text class="mh-val pv-a" style="--d:3.6s" x="125" y="207" text-anchor="middle">3,332 · 33.3%</text>
+    <text class="mh-lab pv-a" style="--d:2.6s" x="20" y="239">Switch</text>
+    <rect class="mh-track" x="74" y="224" width="306" height="22" rx="11"/>
+    <rect class="mh-bar mh-sw" style="--d:2.9s" x="74" y="224" width="204" height="22" rx="11"/>
+    <text class="mh-val pv-a" style="--d:3.8s" x="176" y="239" text-anchor="middle">6,668 · 66.7%</text>
+    <g class="pv-a pv-pop" style="--d:4.2s">
+      <rect class="pv-pill" x="96" y="258" width="208" height="34" rx="17"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="281" text-anchor="middle">Switching wins 2/3</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the Monty Hall animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
