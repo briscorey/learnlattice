@@ -1,0 +1,230 @@
+# Batch 6 (w2c): companion labs rebuilt to flagship level. Every value recomputed from the page's own tables.
+# See tools/README-checks.md for the format.
+
+# ---- grade-6-force-and-motion-companion-lab ----
+- page: resources/grade-6-force-and-motion-companion-lab
+  what: Table 1 means (sandpaper without the 2.6 N anomaly)
+  compute: "(sum([0.5,0.4,0.6])/3, sum([0.8,0.7,0.9])/3, sum([1.2,1.1,1.3])/3, (1.7+1.9)/2, sum([2.0,1.9,2.1])/3)"
+  fmt: "glass {0[0]:.1f} N, wood {0[1]:.1f} N, carpet {0[2]:.1f} N, sandpaper {0[3]:.1f} N, rubber {0[4]:.1f} N"
+  expect: "glass 0.5 N, wood 0.8 N, carpet 1.2 N, sandpaper 1.8 N, rubber 2.0 N"
+  contains: ["| Sandpaper | 1.7 | 2.6 | 1.9 |", "(1.7 + 1.9) ÷ 2 = 1.8 N"]
+  forbid: ["1.2 ÷ 4.9 ≈ 0.24", "(2.8 + 3.1 + 2.8)"]
+- page: resources/grade-6-force-and-motion-companion-lab
+  what: Sandpaper mean if the anomaly is wrongly included
+  compute: "(1.7 + 2.6 + 1.9) / 3"
+  fmt: "sandpaper mean would be {:.1f} N"
+  expect: "sandpaper mean would be 2.1 N"
+- page: resources/grade-6-force-and-motion-companion-lab
+  what: Table 2 means on carpet
+  compute: "[sum(r)/3 for r in ([1.2,1.1,1.3],[1.8,1.7,1.9],[2.5,2.3,2.4],[2.9,3.1,3.0])]"
+  fmt: "{0[0]:.1f}, {0[1]:.1f}, {0[2]:.1f} and {0[3]:.1f} N"
+  expect: "1.2, 1.8, 2.4 and 3.0 N"
+- page: resources/grade-6-force-and-motion-companion-lab
+  what: Weight with 6 extra 100 g masses (g = 9.8 N/kg); table weights for 0 to 3 masses
+  compute: "(0.2 + 0.1*6)*9.8"
+  fmt: "(weight {:.2f} N)"
+  expect: "(weight 7.84 N)"
+  contains: ["| 0 | 1.96 |", "| 1 | 2.94 |", "| 2 | 3.92 |", "| 3 | 4.90 |"]
+- page: resources/grade-6-force-and-motion-companion-lab
+  what: Force / weight on carpet for each row, and the prediction for 6 extra masses
+  compute: "(1.2/1.96, 1.8/2.94, 2.4/3.92, 3.0/4.90, 0.61*7.84)"
+  fmt: "1.2 ÷ 1.96 = {0[0]:.2f}, 1.8 ÷ 2.94 = {0[1]:.2f}, 2.4 ÷ 3.92 = {0[2]:.2f}, 3.0 ÷ 4.90 = {0[3]:.2f}. Prediction for 6 extra masses: 0.61 × 7.84 = {0[4]:.1f} N"
+  expect: "1.2 ÷ 1.96 = 0.61, 1.8 ÷ 2.94 = 0.61, 2.4 ÷ 3.92 = 0.61, 3.0 ÷ 4.90 = 0.61. Prediction for 6 extra masses: 0.61 × 7.84 = 4.8 N"
+- page: resources/grade-6-force-and-motion-companion-lab
+  what: Force / weight per surface (extension) and the lab model forces for a 200 g block
+  compute: "(0.5/1.96, 0.8/1.96, 1.2/1.96, 1.8/1.96, 2.0/1.96)"
+  fmt: "glass 0.5 ÷ 1.96 = {0[0]:.2f}, wood {0[1]:.2f}, carpet {0[2]:.2f}, sandpaper {0[3]:.2f}, rubber {0[4]:.2f}"
+  expect: "glass 0.5 ÷ 1.96 = 0.26, wood 0.41, carpet 0.61, sandpaper 0.92, rubber 1.02"
+- page: resources/grade-6-force-and-motion-companion-lab
+  what: Lab model forces (coefficient x 1.96 N)
+  compute: "[m*1.96 for m in (0.25, 0.40, 0.60, 0.90, 1.00)]"
+  fmt: "that gives {0[0]:.2f}, {0[1]:.2f}, {0[2]:.2f}, {0[3]:.2f} and {0[4]:.2f} N"
+  expect: "that gives 0.49, 0.78, 1.18, 1.76 and 1.96 N"
+
+# ---- grade-6-mixtures-and-separation-companion-lab ----
+- page: resources/grade-6-mixtures-and-separation-companion-lab
+  what: Salt recovered (% of 5.00 g) for Runs 1 to 5
+  compute: "[m/5.00*100 for m in (3.68, 4.32, 3.96, 3.87, 4.90)]"
+  fmt: "{0[0]:.1f}%, {0[1]:.1f}%, {0[2]:.1f}%, {0[3]:.1f}% and {0[4]:.1f}%"
+  expect: "73.6%, 86.4%, 79.2%, 77.4% and 98.0%"
+  contains: ["| 1 | nothing (standard method) | 30 s | no | boil dry | 5.00 | 11.09 | 3.68 |", "3.68 ÷ 5.00 × 100 = 73.6%"]
+  forbid: ["4.3 ÷ 5.0 × 100 = 86%", "93.5%"]
+- page: resources/grade-6-mixtures-and-separation-companion-lab
+  what: Gains on Run 1 and their sum; combined gain of Run 5
+  compute: "(4.32-3.68, 3.96-3.68, 3.87-3.68, (4.32-3.68)+(3.96-3.68)+(3.87-3.68), 4.90-3.68)"
+  fmt: "0.64 + 0.28 + 0.19 = {0[3]:.2f} g, because with a long stir"
+  expect: "0.64 + 0.28 + 0.19 = 1.11 g, because with a long stir"
+  contains: ["| 2 | 86.4% | +0.64 g |", "| 3 | 79.2% | +0.28 g |", "| 4 | 77.4% | +0.19 g |", "| 5 | 98.0% | +1.22 g |", "4.90 − 3.68 = 1.22 g"]
+- page: resources/grade-6-mixtures-and-separation-companion-lab
+  what: Answer key row for Run 1 (salt %, gain, sand dish %, total of the three dishes)
+  compute: "(3.68/5.00*100, 11.09/10.00*100, 5.0+11.09+3.68)"
+  fmt: "| 1 | {0[0]:.1f}% | – | {0[1]:.1f}% | {0[2]:.2f} g |"
+  expect: "| 1 | 73.6% | – | 110.9% | 19.77 g |"
+- page: resources/grade-6-mixtures-and-separation-companion-lab
+  what: Answer key row for Run 2 (salt %, gain, sand dish %, total of the three dishes)
+  compute: "(4.32/5.00*100, 4.32-3.68, 10.4/10.00*100, 5.0+10.4+4.32)"
+  fmt: "| 2 | {0[0]:.1f}% | {0[1]:+.2f} g | {0[2]:.1f}% | {0[3]:.2f} g |"
+  expect: "| 2 | 86.4% | +0.64 g | 104.0% | 19.72 g |"
+- page: resources/grade-6-mixtures-and-separation-companion-lab
+  what: Answer key row for Run 3 (salt %, gain, sand dish %, total of the three dishes)
+  compute: "(3.96/5.00*100, 3.96-3.68, 10.79/10.00*100, 5.0+10.79+3.96)"
+  fmt: "| 3 | {0[0]:.1f}% | {0[1]:+.2f} g | {0[2]:.1f}% | {0[3]:.2f} g |"
+  expect: "| 3 | 79.2% | +0.28 g | 107.9% | 19.75 g |"
+- page: resources/grade-6-mixtures-and-separation-companion-lab
+  what: Answer key row for Run 4 (salt %, gain, sand dish %, total of the three dishes)
+  compute: "(3.87/5.00*100, 3.87-3.68, 11.09/10.00*100, 5.0+11.09+3.87)"
+  fmt: "| 4 | {0[0]:.1f}% | {0[1]:+.2f} g | {0[2]:.1f}% | {0[3]:.2f} g |"
+  expect: "| 4 | 77.4% | +0.19 g | 110.9% | 19.96 g |"
+- page: resources/grade-6-mixtures-and-separation-companion-lab
+  what: Answer key row for Run 5 (salt %, gain, sand dish %, total of the three dishes)
+  compute: "(4.9/5.00*100, 4.9-3.68, 10.05/10.00*100, 5.0+10.05+4.9)"
+  fmt: "| 5 | {0[0]:.1f}% | {0[1]:+.2f} g | {0[2]:.1f}% | {0[3]:.2f} g |"
+  expect: "| 5 | 98.0% | +1.22 g | 100.5% | 19.95 g |"
+- page: resources/grade-6-mixtures-and-separation-companion-lab
+  what: Answer key row for Run 6 (salt %, gain, sand dish %, total of the three dishes)
+  compute: "(3.68/5.00*100, 3.68-3.68, 11.19/10.00*100, 4.9+11.19+3.68)"
+  fmt: "| 6 | {0[0]:.1f}% | {0[1]:+.2f} g | {0[2]:.1f}% | {0[3]:.2f} g |"
+  expect: "| 6 | 73.6% | +0.00 g | 111.9% | 19.77 g |"
+- page: resources/grade-6-mixtures-and-separation-companion-lab
+  what: Mass lost overall in Run 1 and Run 4
+  compute: "(20.00 - 19.77, 20.00 - 19.96)"
+  fmt: "20.00 − 19.77 = {0[0]:.2f} g"
+  expect: "20.00 − 19.77 = 0.23 g"
+  contains: ["Run 4: 19.96 g (0.04 g lost)"]
+
+# ---- grade-7-electromagnetism-and-circuits-companion-lab ----
+- page: resources/grade-7-electromagnetism-and-circuits-companion-lab
+  what: Table 1 means (turns, iron, 1.0 A)
+  compute: "[sum(t)/3 for t in ([1,2,1],[3,2,2],[4,3,4],[5,4,6],[6,7,6],[7,8,7])]"
+  fmt: "{0[0]:.1f}, {0[1]:.1f}, {0[2]:.1f}, {0[3]:.1f}, {0[4]:.1f} and {0[5]:.1f} clips"
+  expect: "1.3, 2.3, 3.7, 5.0, 6.3 and 7.3 clips"
+  contains: ["| 30 | 4 | 3 | 4 |", "10 turns (1 + 2 + 1) ÷ 3 = 1.3"]
+- page: resources/grade-7-electromagnetism-and-circuits-companion-lab
+  what: Table 2 means (current, 30 turns)
+  compute: "[sum(t)/3 for t in ([2,1,2],[4,4,3],[5,6,5],[7,8,7],[9,10,9])]"
+  fmt: "current {0[0]:.1f}, {0[1]:.1f}, {0[2]:.1f}, {0[3]:.1f}, {0[4]:.1f} clips"
+  expect: "current 1.7, 3.7, 5.3, 7.3, 9.3 clips"
+  contains: ["0.5 A 1.7; 1.0 A 3.7; 1.5 A 5.3; 2.0 A 7.3; 2.5 A 9.3 clips"]
+- page: resources/grade-7-electromagnetism-and-circuits-companion-lab
+  what: Table 3 core means
+  compute: "[sum(t)/3 for t in ([4,3,4],[3,2,3],[0,0,1])]"
+  fmt: "iron {0[0]:.1f}; steel {0[1]:.1f}; no core {0[2]:.1f} clips"
+  expect: "iron 3.7; steel 2.7; no core 0.3 clips"
+- page: resources/grade-7-electromagnetism-and-circuits-companion-lab
+  what: Doubling ratios from the rounded means
+  compute: "(5.0/2.3, 7.3/3.7, 3.7/1.7, 7.3/3.7)"
+  fmt: "turns 20 → 40: 2.3 → 5.0 (×{0[0]:.1f}); 30 → 60: 3.7 → 7.3 (×{0[1]:.1f}). Current 0.5 → 1.0 A: 1.7 → 3.7 (×{0[2]:.1f}); 1.0 → 2.0 A: 3.7 → 7.3 (×{0[3]:.1f})"
+  expect: "turns 20 → 40: 2.3 → 5.0 (×2.2); 30 → 60: 3.7 → 7.3 (×2.0). Current 0.5 → 1.0 A: 1.7 → 3.7 (×2.2); 1.0 → 2.0 A: 3.7 → 7.3 (×2.0)"
+- page: resources/grade-7-electromagnetism-and-circuits-companion-lab
+  what: Gradients and the prediction for 40 turns at 2.0 A; iron vs air
+  compute: "(7.3/60, 9.3/2.5, 0.12*40*2.0, 3.7/0.3)"
+  fmt: "about 7.3 ÷ 60 = {0[0]:.2f} clips per turn at 1.0 A; about 9.3 ÷ 2.5 = {0[1]:.1f} clips per amp at 30 turns. Prediction for 40 turns at 2.0 A: 0.12 × 40 × 2.0 = {0[2]:.1f}"
+  expect: "about 7.3 ÷ 60 = 0.12 clips per turn at 1.0 A; about 9.3 ÷ 2.5 = 3.7 clips per amp at 30 turns. Prediction for 40 turns at 2.0 A: 0.12 × 40 × 2.0 = 9.6"
+  contains: ["3.7 ÷ 0.3 = 12"]
+
+# ---- grade-8-cells-and-life-processes-companion-investigation-pack ----
+- page: resources/grade-8-cells-and-life-processes-companion-investigation-pack
+  what: Percentage change for all 18 cylinders in Table 1, from the masses (1 dp)
+  compute: "[abs(round((e-s)/s*100, 1)) for s, e in ((2.45,2.66),(2.61,2.79),(2.52,2.71),(2.58,2.67),(2.47,2.52),(2.66,2.74),(2.50,2.45),(2.63,2.54),(2.44,2.37),(2.55,2.34),(2.49,2.45),(2.57,2.39),(2.62,2.32),(2.51,2.26),(2.47,2.21),(2.48,2.16),(2.57,2.28),(2.66,2.34))]"
+  fmt: "0.0: {0[0]:+.1f}, {0[1]:+.1f}, {0[2]:+.1f}. 0.2: {0[3]:+.1f}, {0[4]:+.1f}, {0[5]:+.1f}. 0.4: −{0[6]:.1f}, −{0[7]:.1f}, −{0[8]:.1f}. 0.6: −{0[9]:.1f}, −{0[10]:.1f}, −{0[11]:.1f}. 0.8: −{0[12]:.1f}, −{0[13]:.1f}, −{0[14]:.1f}. 1.0: −{0[15]:.1f}, −{0[16]:.1f}, −{0[17]:.1f}."
+  expect: "0.0: +8.6, +6.9, +7.5. 0.2: +3.5, +2.0, +3.0. 0.4: −2.0, −3.4, −2.9. 0.6: −8.2, −1.6, −7.0. 0.8: −11.5, −10.0, −10.5. 1.0: −12.9, −11.3, −12.0."
+- page: resources/grade-8-cells-and-life-processes-companion-investigation-pack
+  what: Means without the anomaly, and the 0.6 mean with it
+  compute: "([abs(sum(r)/len(r)) for r in ([8.6,6.9,7.5],[3.5,2.0,3.0],[-2.0,-3.4,-2.9],[-8.2,-7.0],[-11.5,-10.0,-10.5],[-12.9,-11.3,-12.0])], abs((-8.2-1.6-7.0)/3))"
+  fmt: "Means without it: +{0[0][0]:.1f}, +{0[0][1]:.1f}, −{0[0][2]:.1f}, −{0[0][3]:.1f}, −{0[0][4]:.1f} and −{0[0][5]:.1f}%"
+  expect: "Means without it: +7.7, +2.8, −2.8, −7.6, −10.7 and −12.1%"
+  contains: ["the 0.6 mol/dm³ mean would be −5.6%", "| 0.6 | −8.2 | −1.6 (anomaly) | −7.0 | −7.6 |"]
+- page: resources/grade-8-cells-and-life-processes-companion-investigation-pack
+  what: Crossing points by interpolation (30 minutes and overnight)
+  compute: "(0.2 + 0.2*2.8/(2.8+2.8), 0.2 + 0.2*5.0/(5.0+5.8))"
+  fmt: "30 minutes: 0.2 + 0.2 × 2.8 ÷ (2.8 + 2.8) = {0[0]:.2f} mol/dm³. Overnight: 0.2 + 0.2 × 5.0 ÷ (5.0 + 5.8) = {0[1]:.2f} mol/dm³"
+  expect: "30 minutes: 0.2 + 0.2 × 2.8 ÷ (2.8 + 2.8) = 0.30 mol/dm³. Overnight: 0.2 + 0.2 × 5.0 ÷ (5.0 + 5.8) = 0.29 mol/dm³"
+  forbid: ["+11.2", "0.2 + 0.2 × 3.6 ÷ 7.6"]
+- page: resources/grade-8-cells-and-life-processes-companion-investigation-pack
+  what: Overnight vs 30-minute ratios, and the lab model's share after 30 minutes
+  compute: "(14.9/7.7, 22.3/12.1, 1 - math.exp(-30/40))"
+  fmt: "14.9 ÷ 7.7 = {0[0]:.1f} in water; 22.3 ÷ 12.1 = {0[1]:.1f} at 1.0 mol/dm³"
+  expect: "14.9 ÷ 7.7 = 1.9 in water; 22.3 ÷ 12.1 = 1.8 at 1.0 mol/dm³"
+  contains: ["about 53% of it after 30 minutes"]
+- page: resources/grade-8-cells-and-life-processes-companion-investigation-pack
+  what: Overnight means follow the lab model 25 tanh(2.2 (0.30 - C)) within the stated 1.5 points
+  compute: "max(abs(m - 25*math.tanh(2.2*(0.30-c))) for c, m in ((0,14.9),(0.2,5.0),(0.4,-5.8),(0.6,-14.0),(0.8,-20.6),(1.0,-22.3))) <= 1.5 and 1.5"
+  fmt: "up to {:.1f} percentage points"
+  expect: "up to 1.5 percentage points"
+  contains: ["| Mean change (%) | +14.9 | +5.0 | −5.8 | −14.0 | −20.6 | −22.3 |"]
+
+# ---- grade-8-light-and-optical-systems-companion-lab ----
+- page: resources/grade-8-light-and-optical-systems-companion-lab
+  what: Exact glass angles from Snell's law (n = 1.50), 0 to 80 degrees
+  compute: "[math.degrees(math.asin(math.sin(math.radians(i))/1.5)) for i in range(0, 90, 10)]"
+  fmt: "0, {0[1]:.1f}, {0[2]:.1f}, {0[3]:.1f}, {0[4]:.1f}, {0[5]:.1f}, {0[6]:.1f}, {0[7]:.1f} and {0[8]:.1f}°"
+  expect: "0, 6.6, 13.2, 19.5, 25.4, 30.7, 35.3, 38.8 and 41.0°"
+  forbid: ["| Angle in glass (°) | 13.2 | 19.5 |"]
+- page: resources/grade-8-light-and-optical-systems-companion-lab
+  what: Glass and water readings are within the stated 1 degree of the lab's Snell's-law values (n = 1.50, 1.33)
+  compute: "max(max(abs(r - math.degrees(math.asin(math.sin(math.radians(i))/n))) for i, r in zip(range(0, 90, 10), rs)) for n, rs in ((1.5, (0, 7, 13, 19, 26, 31, 35, 39, 41)), (1.33, (0, 8, 15, 22, 29, 35, 41, 45, 48)))) <= 1 and 1"
+  fmt: "with up to {}° of reading error"
+  expect: "with up to 1° of reading error"
+  contains: ["| Angle of refraction (°) | 0 | 7 | 13 | 19 | 26 | 31 | 35 | 39 | 41 |", "| Angle of refraction (°) | 0 | 8 | 15 | 22 | 29 | 35 | 41 | 45 | 48 |"]
+- page: resources/grade-8-light-and-optical-systems-companion-lab
+  what: Answer key row at 10 degrees (two-thirds prediction, measured minus prediction, i - r for glass and water)
+  compute: "(10, 7, 2*10/3, abs(7 - 2*10/3), 10 - 7, 8, 10 - 8)"
+  fmt: "| {0[0]} | {0[1]} | {0[2]:.1f} | +{0[3]:.1f} | {0[4]} | {0[5]} | {0[6]} |"
+  expect: "| 10 | 7 | 6.7 | +0.3 | 3 | 8 | 2 |"
+- page: resources/grade-8-light-and-optical-systems-companion-lab
+  what: Answer key row at 20 degrees (two-thirds prediction, measured minus prediction, i - r for glass and water)
+  compute: "(20, 13, 2*20/3, abs(13 - 2*20/3), 20 - 13, 15, 20 - 15)"
+  fmt: "| {0[0]} | {0[1]} | {0[2]:.1f} | −{0[3]:.1f} | {0[4]} | {0[5]} | {0[6]} |"
+  expect: "| 20 | 13 | 13.3 | −0.3 | 7 | 15 | 5 |"
+- page: resources/grade-8-light-and-optical-systems-companion-lab
+  what: Answer key row at 30 degrees (two-thirds prediction, measured minus prediction, i - r for glass and water)
+  compute: "(30, 19, 2*30/3, abs(19 - 2*30/3), 30 - 19, 22, 30 - 22)"
+  fmt: "| {0[0]} | {0[1]} | {0[2]:.1f} | −{0[3]:.1f} | {0[4]} | {0[5]} | {0[6]} |"
+  expect: "| 30 | 19 | 20.0 | −1.0 | 11 | 22 | 8 |"
+- page: resources/grade-8-light-and-optical-systems-companion-lab
+  what: Answer key row at 40 degrees (two-thirds prediction, measured minus prediction, i - r for glass and water)
+  compute: "(40, 26, 2*40/3, abs(26 - 2*40/3), 40 - 26, 29, 40 - 29)"
+  fmt: "| {0[0]} | {0[1]} | {0[2]:.1f} | −{0[3]:.1f} | {0[4]} | {0[5]} | {0[6]} |"
+  expect: "| 40 | 26 | 26.7 | −0.7 | 14 | 29 | 11 |"
+- page: resources/grade-8-light-and-optical-systems-companion-lab
+  what: Answer key row at 50 degrees (two-thirds prediction, measured minus prediction, i - r for glass and water)
+  compute: "(50, 31, 2*50/3, abs(31 - 2*50/3), 50 - 31, 35, 50 - 35)"
+  fmt: "| {0[0]} | {0[1]} | {0[2]:.1f} | −{0[3]:.1f} | {0[4]} | {0[5]} | {0[6]} |"
+  expect: "| 50 | 31 | 33.3 | −2.3 | 19 | 35 | 15 |"
+- page: resources/grade-8-light-and-optical-systems-companion-lab
+  what: Answer key row at 60 degrees (two-thirds prediction, measured minus prediction, i - r for glass and water)
+  compute: "(60, 35, 2*60/3, abs(35 - 2*60/3), 60 - 35, 41, 60 - 41)"
+  fmt: "| {0[0]} | {0[1]} | {0[2]:.1f} | −{0[3]:.1f} | {0[4]} | {0[5]} | {0[6]} |"
+  expect: "| 60 | 35 | 40.0 | −5.0 | 25 | 41 | 19 |"
+- page: resources/grade-8-light-and-optical-systems-companion-lab
+  what: Answer key row at 70 degrees (two-thirds prediction, measured minus prediction, i - r for glass and water)
+  compute: "(70, 39, 2*70/3, abs(39 - 2*70/3), 70 - 39, 45, 70 - 45)"
+  fmt: "| {0[0]} | {0[1]} | {0[2]:.1f} | −{0[3]:.1f} | {0[4]} | {0[5]} | {0[6]} |"
+  expect: "| 70 | 39 | 46.7 | −7.7 | 31 | 45 | 25 |"
+- page: resources/grade-8-light-and-optical-systems-companion-lab
+  what: Answer key row at 80 degrees (two-thirds prediction, measured minus prediction, i - r for glass and water)
+  compute: "(80, 41, 2*80/3, abs(41 - 2*80/3), 80 - 41, 48, 80 - 48)"
+  fmt: "| {0[0]} | {0[1]} | {0[2]:.1f} | −{0[3]:.1f} | {0[4]} | {0[5]} | {0[6]} |"
+  expect: "| 80 | 41 | 53.3 | −12.3 | 39 | 48 | 32 |"
+- page: resources/grade-8-light-and-optical-systems-companion-lab
+  what: sin i / sin r for the glass and water readings (extension)
+  compute: "[math.sin(math.radians(i))/math.sin(math.radians(r)) for i, r in zip(range(10, 90, 10), (7, 13, 19, 26, 31, 35, 39, 41))]"
+  fmt: "glass {0[0]:.2f}, {0[1]:.2f}, {0[2]:.2f}, {0[3]:.2f}, {0[4]:.2f}, {0[5]:.2f}, {0[6]:.2f} and {0[7]:.2f}"
+  expect: "glass 1.42, 1.52, 1.54, 1.47, 1.49, 1.51, 1.49 and 1.50"
+- page: resources/grade-8-light-and-optical-systems-companion-lab
+  what: sin i / sin r for water, and the means
+  compute: "([math.sin(math.radians(i))/math.sin(math.radians(r)) for i, r in zip(range(10, 90, 10), (8, 15, 22, 29, 35, 41, 45, 48))], statistics.mean(math.sin(math.radians(i))/math.sin(math.radians(r)) for i, r in zip(range(10, 90, 10), (7, 13, 19, 26, 31, 35, 39, 41))), statistics.mean(math.sin(math.radians(i))/math.sin(math.radians(r)) for i, r in zip(range(20, 90, 10), (15, 22, 29, 35, 41, 45, 48))))"
+  fmt: "water {0[0][0]:.2f}, {0[0][1]:.2f}, {0[0][2]:.2f}, {0[0][3]:.2f}, {0[0][4]:.2f}, {0[0][5]:.2f}, {0[0][6]:.2f} and {0[0][7]:.2f} (mean of 20° to 80°: {0[2]:.2f})"
+  expect: "water 1.25, 1.32, 1.33, 1.33, 1.34, 1.32, 1.33 and 1.33 (mean of 20° to 80°: 1.33)"
+  contains: ["(10° to 80°, mean 1.49)"]
+- page: resources/grade-8-light-and-optical-systems-companion-lab
+  what: Reflection differences and their mean; r / i at 10 and 80 degrees
+  compute: "(statistics.mean([abs(a-b) for a, b in ((10,11),(20,20),(30,29),(40,41),(50,50),(60,61))]), 7/10, 41/80)"
+  fmt: "r ÷ i falls from {0[1]:.2f} at 10° to {0[2]:.2f} at 80°"
+  expect: "r ÷ i falls from 0.70 at 10° to 0.51 at 80°"
+  contains: ["differences 1, 0, 1, 1, 0 and 1°; mean difference 0.7°"]
+- page: resources/grade-8-light-and-optical-systems-companion-lab
+  what: Water at 50 degrees from the mean index (challenge)
+  compute: "math.degrees(math.asin(math.sin(math.radians(50))/1.33))"
+  fmt: "r ≈ {:.0f}°"
+  expect: "r ≈ 35°"

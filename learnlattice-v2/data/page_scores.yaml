@@ -295,9 +295,9 @@ pages:
 - {page: "resources/forces-motion-review-g7", type: game, score: 54, missing: [lesson, next, covers, myths, kitlite]}
 - {page: "resources/fraction-fighter-game", type: game, score: 31, missing: [lesson, how, next, words, covers]}
 - {page: "resources/grade-6-body-systems-inquiry-companion-investigation-pack", type: task, score: 20, missing: [pack, rubric, samples, sheet, summary]}
-- {page: "resources/grade-6-force-and-motion-companion-lab", type: task, score: 20, missing: [pack, rubric, samples, sheet, summary]}
+- {page: "resources/grade-6-force-and-motion-companion-lab", type: task, score: 100, missing: []}
 - {page: "resources/grade-6-habitats-investigation", type: task, score: 33, missing: [pack, rubric, samples, summary, visual]}
-- {page: "resources/grade-6-mixtures-and-separation-companion-lab", type: task, score: 20, missing: [pack, rubric, samples, sheet, summary]}
+- {page: "resources/grade-6-mixtures-and-separation-companion-lab", type: task, score: 100, missing: []}
 - {page: "resources/grade-6-moon-journal-investigation", type: task, score: 35, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/grade-6-mystery-powders-investigation", type: task, score: 97, missing: [seo, kit]}
 - {page: "resources/grade-6-place-value-detectives", type: task, score: 41, missing: [pack, rubric, samples, summary, visual]}
@@ -309,12 +309,12 @@ pages:
 - {page: "resources/grade-6-tessellation-explorer-investigation", type: task, score: 36, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/grade-7-earths-dynamic-crust-companion-investigation-pack", type: task, score: 19, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/grade-7-ecosystems-and-evolution-companion-investigation-pack", type: task, score: 22, missing: [pack, rubric, samples, sheet, summary]}
-- {page: "resources/grade-7-electromagnetism-and-circuits-companion-lab", type: task, score: 14, missing: [kit, pack, rubric, samples, sheet]}
-- {page: "resources/grade-8-cells-and-life-processes-companion-investigation-pack", type: task, score: 20, missing: [pack, rubric, samples, sheet, summary]}
+- {page: "resources/grade-7-electromagnetism-and-circuits-companion-lab", type: task, score: 100, missing: []}
+- {page: "resources/grade-8-cells-and-life-processes-companion-investigation-pack", type: task, score: 100, missing: []}
 - {page: "resources/grade-8-compound-interest-investigation", type: task, score: 43, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/grade-8-conservation-of-mass-investigation", type: task, score: 88, missing: [samples, seo, words]}
 - {page: "resources/grade-8-human-impact-investigation", type: task, score: 39, missing: [pack, rubric, samples, summary, visual]}
-- {page: "resources/grade-8-light-and-optical-systems-companion-lab", type: task, score: 20, missing: [pack, rubric, samples, sheet, summary]}
+- {page: "resources/grade-8-light-and-optical-systems-companion-lab", type: task, score: 100, missing: []}
 - {page: "resources/grade-8-matter-cycle-and-kinetic-theory-companion-investigation-pack", type: task, score: 31, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/grade-8-plate-tectonic-theory-companion-investigation-pack", type: task, score: 17, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/grade-8-reaction-rates-temperature", type: task, score: 60, missing: [rubric, samples, marking, words, sheet]}

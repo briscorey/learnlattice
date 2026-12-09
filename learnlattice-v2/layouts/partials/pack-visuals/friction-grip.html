@@ -1,0 +1,66 @@
+{{- /* Friction grip: five surface strips (glass, varnished wood, carpet, sandpaper, rubber) as a bar chart of the
+     mean force to start a 200 g block moving (Table 1, anomaly left out). Each strip's three pulls pop up as dots;
+     the 2.6 N sandpaper pull is ringed as the anomaly. A block slides along the top with its newtonmeter. Bottom:
+     carpet with 0 to 3 extra masses, mean force against weight on a straight line, with force ÷ weight = 0.61.
+     Scale: bars x = 112 + 100 × force; carpet graph x = 130 + 60 × (weight − 1.96), y = 290 − 25 × (force − 1.2).
+     pack-check: "| Sandpaper | 1.7 | 2.6 | 1.9 |" "glass 0.5 N, wood 0.8 N, carpet 1.2 N, sandpaper 1.8 N, rubber 2.0 N" "1.2, 1.8, 2.4 and 3.0 N" "3.0 ÷ 4.90 = 0.61" */ -}}
+{{- $names := slice "Glass" "Wood" "Carpet" "Sandpaper" "Rubber" -}}
+{{- $means := slice 0.5 0.8 1.2 1.8 2.0 -}}
+{{- $pulls := slice (slice 0.5 0.4 0.6) (slice 0.8 0.7 0.9) (slice 1.2 1.1 1.3) (slice 1.7 2.6 1.9) (slice 2.0 1.9 2.1) -}}
+{{- $cols := slice "#38BDF8" "#D97706" "#E11D48" "#A16207" "#16A34A" -}}
+{{- $carpet := slice (slice 1.96 1.2) (slice 2.94 1.8) (slice 3.92 2.4) (slice 4.90 3.0) -}}
+<style>
+.pk--friction-grip{--pk-c:#E11D48;--pk-c2:#16A34A;--pk-w:#FFE4E6}
+html.dark .pk--friction-grip{--pk-c:#FDA4AF;--pk-c2:#86EFAC;--pk-w:rgba(253,164,175,.14)}
+.pv-fg .fg-bar{transform-box:fill-box;transform-origin:0 50%}
+.pv.is-armed .fg-bar{animation:fgGrow .9s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes fgGrow{from{transform:scaleX(0)}to{transform:none}}
+.pv-fg .fg-blk{animation:none}
+.pv.is-armed .fg-blk{animation:fgSlide 2.6s ease-in-out .2s 2 alternate both}
+@keyframes fgSlide{0%,30%{transform:none}100%{transform:translateX(100px)}}
+.pv-fg .fg-ring{fill:none;stroke:#DC2626;stroke-width:2;stroke-dasharray:3 3}
+.pv-fg .fg-line{fill:none;stroke:#E11D48;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1}
+html.dark .pv-fg .fg-line{stroke:#FDA4AF}
+.pv.is-armed .fg-line{animation:pvDraw 1s ease-out 3.6s both}
+.pv-fg .fg-lab{font-size:11.5px;font-weight:700}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-fg" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-fg-t pv-fg-d">
+    <title id="pv-fg-t">Which surface grips best?</title>
+    <desc id="pv-fg-d">A bar chart of the mean force needed to start a 200 g block moving: glass 0.5 N, varnished wood 0.8 N, carpet 1.2 N, sandpaper 1.8 N and rubber 2.0 N. The 2.6 N sandpaper pull is ringed as an anomaly and left out. Below, on carpet, the force rises in a straight line as masses are added (1.2, 1.8, 2.4 and 3.0 N), and force divided by weight stays at 0.61.</desc>
+    <g class="fg-blk">
+      <rect x="22" y="14" width="34" height="18" rx="3" fill="#B45309"/><rect x="22" y="14" width="34" height="5" rx="2" fill="#F59E0B"/>
+      <line x1="56" y1="23" x2="70" y2="23" stroke="var(--pv-ink)" stroke-width="1.6"/>
+      <rect x="70" y="17" width="40" height="12" rx="6" fill="#0EA5E9"/><path d="M76 23 h28" stroke="#fff" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <text x="90" y="40" text-anchor="middle" class="pv-small pv-muted" style="font-size:9.5px">newtonmeter</text>
+    </g>
+    <line x1="14" x2="220" y1="33" y2="33" stroke="var(--pv-muted)" stroke-width="1.4"/>
+    <text class="pv-small pv-strong" x="388" y="56" text-anchor="end" style="font-size:11.5px">mean force to start it moving (N)</text>
+    <line class="pv-axis" x1="112" x2="112" y1="62" y2="206"/>
+    <g class="pv-ax pv-small pv-muted" style="font-size:10.5px">
+      {{- range $k := slice 0 1 2 }}<text x="{{ add 112 (mul $k 100) }}" y="218" text-anchor="middle">{{ $k }}</text><line x1="{{ add 112 (mul $k 100) }}" x2="{{ add 112 (mul $k 100) }}" y1="206" y2="210" stroke="var(--pv-ink)"/>{{ end }}
+    </g>
+    {{- range $i, $m := $means }}{{ $y := add 66 (mul $i 28) }}{{ $c := index $cols $i }}
+    <text class="fg-lab" x="106" y="{{ add $y 12 }}" text-anchor="end" style="fill:{{ $c }}">{{ index $names $i }}</text>
+    <rect class="fg-bar" style="--d:{{ printf "%.2f" (add 0.4 (mul 0.25 (float $i))) }}s;fill:{{ $c }}" x="112" y="{{ $y }}" width="{{ mul $m 100.0 }}" height="16" rx="4" opacity=".85"/>
+    <text class="pv-small pv-strong pv-a" style="--d:{{ printf "%.2f" (add 1.2 (mul 0.25 (float $i))) }}s;font-size:11px" x="{{ add 118.0 (mul $m 100.0) }}" y="{{ add $y 12 }}">{{ printf "%.1f" $m }}</text>
+    {{- range $j, $f := index $pulls $i }}
+    <circle class="pv-a pv-pop" style="--d:{{ printf "%.2f" (add 2.0 (add (mul 0.2 (float $i)) (mul 0.08 (float $j)))) }}s;fill:var(--pv-paper);stroke:{{ $c }};stroke-width:1.8" cx="{{ add 112.0 (mul $f 100.0) }}" cy="{{ add $y 21 }}" r="2.6"/>
+    {{- end }}
+    {{- end }}
+    <g class="pv-a pv-pop" style="--d:3.2s"><circle class="fg-ring" cx="372" cy="171" r="7"/></g>
+    <text class="pv-a fg-lab" style="--d:3.3s;fill:#DC2626" x="372" y="158" text-anchor="middle">2.6? jerk</text>
+
+    <text class="pv-small pv-strong" x="128" y="236" style="font-size:11.5px">Carpet + masses: force (N) vs weight (N)</text>
+    <line class="pv-axis" x1="122" x2="330" y1="294" y2="294"/><line class="pv-axis" x1="122" x2="122" y1="294" y2="242"/>
+    <path class="fg-line" pathLength="1" d="M130 290 L306.4 245"/>
+    {{- range $i, $pt := $carpet }}{{ $w := index $pt 0 }}{{ $f := index $pt 1 }}
+    <circle class="pv-a pv-pop" style="--d:{{ printf "%.2f" (add 3.4 (mul 0.15 (float $i))) }}s;fill:#E11D48;stroke:var(--pv-paper);stroke-width:1.5" cx="{{ printf "%.1f" (add 130.0 (mul 60.0 (sub $w 1.96))) }}" cy="{{ printf "%.1f" (sub 290.0 (mul 25.0 (sub $f 1.2))) }}" r="4.5"/>
+    {{- end }}
+    <g class="pv-a pv-pop" style="--d:4.6s"><rect x="300" y="250" width="94" height="40" rx="12" fill="#16A34A"/><text x="347" y="266" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#fff">force ÷ weight</text><text x="347" y="283" text-anchor="middle" style="font-size:14px;font-weight:800;fill:#fff">= 0.61</text></g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the friction animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>
