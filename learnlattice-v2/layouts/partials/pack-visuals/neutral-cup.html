@@ -1,0 +1,66 @@
+{{- /* Acids, Bases, and Neutralisation: a burette drips alkali into a polystyrene cup of acid and red cabbage
+     juice. The cup stays red, then turns purple and green; meanwhile the page's mean temperature rises pop onto a
+     graph (x = 180 + 4.8 × cm³, y = 250 − 48 × °C), peaking at 2.5 °C at 25.0 cm³, the same as the concordant
+     titre. Salt crystals (0.55 g, a 95% yield) appear last.
+     pack-check: "| 25.0 | 23.5 | 23.3 | purple |" "| 30.0 | 23.2 | 24.0 | green |" "| 25.0 | 2.5 | 2.5 | 2.5 |" "= **25.0 cm³**" "0.55 ÷ 0.58 × 100 ≈ **95%**" */ -}}
+<style>
+.pk--neutral-cup{--pk-c:#9C36B5;--pk-c2:#2F9E44;--pk-w:#F6EAFB}
+html.dark .pk--neutral-cup{--pk-c:#D8A6E8;--pk-c2:#8CE99A;--pk-w:rgba(216,166,232,.14)}
+.pv-nc-liq{fill:#E03131}
+.pv.is-armed .pv-nc-liq{animation:pvNcCol 4.2s linear .3s both}
+@keyframes pvNcCol{0%,62%{fill:#E03131}70%,76%{fill:#9C36B5}86%,100%{fill:#2F9E44}}
+.pv-nc-drop{fill:#7DB8E8;opacity:0;transform-box:fill-box}
+.pv.is-armed .pv-nc-drop{animation:pvNcDrop .5s ease-in var(--d) 8 both}
+@keyframes pvNcDrop{0%{opacity:0;transform:none}20%{opacity:1}100%{opacity:0;transform:translateY(34px)}}
+.pv-nc-line{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:1}
+.pv.is-armed .pv-nc-line{animation:pvDraw .9s ease-out var(--d) both}
+.pv-nc-pt{stroke:var(--pv-paper);stroke-width:1.6}
+.pv-nc-merc{fill:#E03131;transform-box:fill-box;transform-origin:50% 100%}
+.pv.is-armed .pv-nc-merc{animation:pvNcT 3.4s ease-out .3s both}
+@keyframes pvNcT{from{transform:scaleY(.45)}to{transform:none}}
+</style>
+<div class="pv pv-nc" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-nc-t pv-nc-d">
+    <title id="pv-nc-t">Red, red, red, then purple: the end point</title>
+    <desc id="pv-nc-d">Alkali drips from a burette into a cup of acid coloured red by red cabbage juice. The cup stays red until about 25 cm³, turns purple, then green. On the graph the mean temperature rise climbs from 0 to a peak of 2.5 °C at 25.0 cm³ and then falls to 1.8 °C at 40 cm³, matching the titration end point of 25.0 cm³. Evaporating the neutral solution gives 0.55 g of salt crystals, a 95% yield.</desc>
+    <rect x="72" y="6" width="14" height="96" rx="3" fill="#EEF6FC" stroke="var(--pv-muted)" stroke-width="1.4"/>
+    <rect x="74" y="20" width="10" height="80" rx="2" fill="#7DB8E8" opacity=".7"/>
+    <rect x="66" y="100" width="26" height="6" rx="2" fill="var(--pv-muted)"/>
+    <path d="M79 106 v8" stroke="var(--pv-muted)" stroke-width="2.5"/>
+    <circle class="pv-nc-drop" style="--d:0.30s" cx="79" cy="118" r="2.6"/>
+    <circle class="pv-nc-drop" style="--d:0.47s" cx="79" cy="118" r="2.6"/>
+    <circle class="pv-nc-drop" style="--d:0.64s" cx="79" cy="118" r="2.6"/>
+    <path d="M40 140 h78 l-8 98 q-1 8 -9 8 h-44 q-8 0 -9 -8z" fill="#F8FAFC" stroke="var(--pv-muted)" stroke-width="2"/>
+    <path class="pv-nc-liq" d="M43.5 168 h71 l-5.5 68 q-1 6 -7 6 h-46 q-6 0 -7 -6z"/>
+    <rect x="98" y="118" width="7" height="112" rx="3.5" fill="#fff" stroke="#64748B" stroke-width="1.2"/>
+    <circle cx="101.5" cy="232" r="5.5" fill="#E03131"/>
+    <rect class="pv-nc-merc" x="99.5" y="170" width="4" height="60" rx="2"/>
+    <text class="pv-small pv-strong pv-a" style="--d:3.2s;fill:#E03131;font-size:12px" x="110" y="132">+2.5 °C</text>
+    <rect class="pv-a pv-pop" style="--d:4.4s" x="30" y="266" width="9" height="9" rx="1.5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+    <rect class="pv-a pv-pop" style="--d:4.5s" x="42" y="262" width="11" height="11" rx="1.5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+    <rect class="pv-a pv-pop" style="--d:4.6s" x="56" y="268" width="8" height="8" rx="1.5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+    <rect class="pv-a pv-pop" style="--d:4.7s" x="68" y="263" width="10" height="10" rx="1.5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+    <rect class="pv-a pv-pop" style="--d:4.8s" x="80" y="267" width="9" height="9" rx="1.5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+    <text class="pv-small pv-strong pv-a" style="--d:4.9s;font-size:12px" x="96" y="276">0.55 g salt (95%)</text>
+    <g class="pv-grid"><line x1="180" x2="372" y1="202.0" y2="202.0"/><line x1="180" x2="372" y1="154.0" y2="154.0"/><line x1="276.0" x2="276.0" y1="250" y2="96"/></g>
+    <g class="pv-ax"><text x="174" y="254" text-anchor="end">0</text><text x="174" y="206.0" text-anchor="end">1</text><text x="174" y="158.0" text-anchor="end">2</text><text x="180" y="266" text-anchor="middle">0</text><text x="276.0" y="266" text-anchor="middle">20</text><text x="372.0" y="266" text-anchor="middle">40</text></g>
+    <line class="pv-axis" x1="180" x2="376" y1="250" y2="250"/><line class="pv-axis" x1="180" x2="180" y1="250" y2="92"/>
+    <text class="pv-small pv-muted" x="276" y="284" text-anchor="middle" style="font-size:12px">alkali added (cm³)</text>
+    <text class="pv-small pv-muted" x="186" y="88" style="font-size:12px">temperature rise (°C)</text>
+    <polyline class="pv-nc-line" pathLength="1" style="--d:2.2s;stroke:#E8590C" points="180.0,250.0 204.0,206.8 228.0,182.8 252.0,158.8 276.0,144.4 300.0,130.0"/>
+    <polyline class="pv-nc-line" pathLength="1" style="--d:3.4s;stroke:#1F6FB2" points="300.0,130.0 324.0,144.4 348.0,154.0 372.0,163.6"/>
+    <circle class="pv-nc-pt pv-a pv-pop" style="--d:0.40s;fill:#E03131" cx="180.0" cy="250.0" r="5"/>
+    <circle class="pv-nc-pt pv-a pv-pop" style="--d:0.75s;fill:#E03131" cx="204.0" cy="206.8" r="5"/>
+    <circle class="pv-nc-pt pv-a pv-pop" style="--d:1.10s;fill:#E03131" cx="228.0" cy="182.8" r="5"/>
+    <circle class="pv-nc-pt pv-a pv-pop" style="--d:1.45s;fill:#E03131" cx="252.0" cy="158.8" r="5"/>
+    <circle class="pv-nc-pt pv-a pv-pop" style="--d:1.80s;fill:#E03131" cx="276.0" cy="144.4" r="5"/>
+    <circle class="pv-nc-pt pv-a pv-pop" style="--d:2.15s;fill:#9C36B5" cx="300.0" cy="130.0" r="5"/>
+    <circle class="pv-nc-pt pv-a pv-pop" style="--d:2.50s;fill:#2F9E44" cx="324.0" cy="144.4" r="5"/>
+    <circle class="pv-nc-pt pv-a pv-pop" style="--d:2.85s;fill:#2F9E44" cx="348.0" cy="154.0" r="5"/>
+    <circle class="pv-nc-pt pv-a pv-pop" style="--d:3.20s;fill:#82C91E" cx="372.0" cy="163.6" r="5"/>
+    <line class="pv-a" style="--d:3.6s" x1="300.0" x2="300.0" y1="130.0" y2="250" stroke="#9C36B5" stroke-width="1.8" stroke-dasharray="4 4"/>
+    <g class="pv-a pv-pop" style="--d:3.8s"><rect x="166.0" y="34" width="128" height="26" rx="13" fill="#9C36B5"/><text x="230.0" y="52" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:800">end point 25.0 cm³</text></g>
+    <path class="pv-a" style="--d:3.8s" d="M294.0 47 h6 v75.0" fill="none" stroke="#9C36B5" stroke-width="1.8" stroke-dasharray="4 4"/>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the neutralisation animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

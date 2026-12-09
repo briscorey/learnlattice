@@ -246,7 +246,7 @@
 # ---- magnetism-and-fields-investigation ----
 - page: resources/magnetism-and-fields-investigation
   what: Generic myths replaced; Criterion B relabel; magnet and filings safety
-  contains: ["Magnets attract all metals", "pacemaker", "### Part B: Criterion C, Processing and evaluating"]
+  contains: ["Magnets attract all metals", "pacemaker", "### Part B: Plan the Distance Investigation (Criterion B)"]
   forbid: ["Scientific models are exact copies of reality", "difficulty: \"Approaching\""]
 
 # ---- pressure-and-depth-investigation ----
@@ -524,7 +524,7 @@
   forbid: ["| Select a method |", "| Apply strategies |", "| Describe patterns |", "If I flip heads 5 times", "simple example related to"]
 - page: resources/investigating-indicators-and-ph
   what: Maths strand rows, probability myths and coin exit tickets removed; real indicator task with safety
-  contains: ["Limewater (calcium hydroxide solution)", "Wear eye protection throughout"]
+  contains: ["| Bromothymol blue | yellow | 6.0 to 7.6 | blue |", "Wear eye protection throughout"]
   forbid: ["| Select a method |", "| Apply strategies |", "| Describe patterns |", "If I flip heads 5 times", "Player A wins on 1-2-3", "simple example related to"]
 - page: resources/planetary-data-and-habitable-zones-investigation
   what: TRAPPIST-1 habitable zone inner edge (L = 0.00055)
@@ -547,10 +547,10 @@
   contains: ["\\mathrm{6\\,CO_2 + 6\\,H_2O \\xrightarrow{\\text{light}} C_6H_{12}O_6 + 6\\,O_2}", "6 carbon, 12 hydrogen and 18 oxygen"]
   forbid: ["Criterion C** through scientific communication"]
 - page: resources/reaction-rates-and-collision-theory-lab
-  what: Rate 1000/t for the 18 s run
-  compute: "1000 / 18"
+  what: Rate 1000/t for the 50 cm³ run (mean 18.3 s)
+  compute: "1000 / 18.3"
   fmt: ".1f"
-  expect: "55.6"
+  expect: "54.6"
 - page: resources/reaction-rates-and-collision-theory-lab
   what: Thiosulfate equation and sulfur dioxide safety
   contains: ["\\mathrm{Na_2S_2O_3(aq) + 2\\,HCl(aq) \\rightarrow 2\\,NaCl(aq) + SO_2(g) + S(s) + H_2O(l)}", "Sulfur dioxide:"]

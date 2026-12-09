@@ -1,0 +1,81 @@
+{{- /* The Invisible Force Field: a bar magnet's field lines draw themselves from N to S, two plotting compasses
+     swing round to follow them, then Kai's mean magnetometer readings drop in as bars at 5, 10 and 20 cm
+     (2500, 200 and 22.7 µT, bar height 0.04 px per µT) next to the dashed bar Kai's hypothesis predicted at
+     10 cm (half of 2500 = 1250 µT). The labels show the page's doubling ratios, 12.5 and 8.8.
+     pack-check: "| 5 | 2480 | 2530 | 2490 |" "| 10 | 202 | 197 | 201 |" "| 20 | 23 | 22 | 23 |" "2500 ÷ 200 = **12.5**" "200 ÷ 22.7 ≈ **8.8**" "2500 ÷ 2 = 1250 µT" */ -}}
+<style>
+.pk--magnet-field{--pk-c:#D92D20;--pk-c2:#1F6FB2;--pk-w:#FDECEA}
+html.dark .pk--magnet-field{--pk-c:#FF8A80;--pk-c2:#8CBDEB;--pk-w:rgba(255,138,128,.14)}
+.pv-mf{--mfN:#E03131;--mfS:#1C7ED6;--mfL1:#7B3FBF;--mfL2:#0E9F8E;--mfL3:#E8590C}
+html.dark .pv-mf{--mfN:#FF8787;--mfS:#74C0FC;--mfL1:#C4A2F0;--mfL2:#5ED3C3;--mfL3:#F3A35A}
+.pv-mf-line{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1}
+.pv.is-armed .pv-mf-line{animation:pvDraw 1.1s ease-out var(--d) both}
+.pv-mf-arrow{stroke:none}
+.pv-mf-needle{transform-box:fill-box;transform-origin:center}
+.pv.is-armed .pv-mf-needle{animation:pvMfSpin 1.5s cubic-bezier(.3,1.4,.5,1) var(--d) both}
+@keyframes pvMfSpin{from{transform:rotate(var(--r0))}to{transform:rotate(0deg)}}
+.pv-mf-bar{transform-box:fill-box;transform-origin:50% 100%}
+.pv.is-armed .pv-mf-bar{animation:pvMfGrow .8s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes pvMfGrow{from{transform:scaleY(0)}to{transform:none}}
+.pv-mf-ghost{fill:none;stroke:var(--pv-muted);stroke-width:1.8;stroke-dasharray:5 4}
+.pv-mf-fil{fill:var(--pv-muted);opacity:.55}
+</style>
+<div class="pv pv-mf" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-mf-t pv-mf-d">
+    <title id="pv-mf-t">A magnet's field, mapped and then measured</title>
+    <desc id="pv-mf-d">Field lines loop from the north pole to the south pole of a bar magnet, and two compasses turn to follow them. Below, Kai's mean readings: 2500 µT at 5 cm, 200 µT at 10 cm and 22.7 µT at 20 cm. Doubling the distance from 5 to 10 cm divides the field by 12.5, not by 2 as the hypothesis predicted (a dashed bar at 1250 µT), and from 10 to 20 cm it divides it by 8.8.</desc>
+    {{- /* filings: short dashes scattered along the field */ -}}
+    <g class="pv-mf-fil">
+      {{- range $i, $p := slice "148,60" "138,44" "262,60" "252,44" "150,112" "140,128" "250,112" "262,126" "200,36" "200,22" "200,128" "200,142" "120,82" "280,82" "175,40" "225,40" "175,122" "225,122" }}
+      {{- $xy := split $p "," }}<rect x="{{ index $xy 0 }}" y="{{ index $xy 1 }}" width="5" height="1.6" rx=".8"/>
+      {{- end }}
+    </g>
+    {{- /* field lines above and below, N (left) to S (right) */ -}}
+    <path class="pv-mf-line" pathLength="1" style="--d:.2s;stroke:var(--mfL1)" d="M160 76 C140 46 260 46 240 76"/>
+    <path class="pv-mf-line" pathLength="1" style="--d:.35s;stroke:var(--mfL2)" d="M160 74 C118 26 282 26 240 74"/>
+    <path class="pv-mf-line" pathLength="1" style="--d:.5s;stroke:var(--mfL3)" d="M160 72 C96 2 304 2 240 72"/>
+    <path class="pv-mf-line" pathLength="1" style="--d:.2s;stroke:var(--mfL1)" d="M160 92 C140 122 260 122 240 92"/>
+    <path class="pv-mf-line" pathLength="1" style="--d:.35s;stroke:var(--mfL2)" d="M160 94 C118 142 282 142 240 94"/>
+    <path class="pv-mf-line" pathLength="1" style="--d:.5s;stroke:var(--mfL3)" d="M160 96 C96 166 304 166 240 96"/>
+    <path class="pv-mf-line" pathLength="1" style="--d:.65s;stroke:var(--mfN)" d="M156 84 L104 84"/>
+    <path class="pv-mf-line" pathLength="1" style="--d:.65s;stroke:var(--mfS)" d="M296 84 L244 84"/>
+    {{- /* arrowheads pointing right: N (left) to S (right) along every arc */ -}}
+    <g class="pv-a" style="--d:1.4s">
+      <path class="pv-mf-arrow" style="fill:var(--mfL1)" d="M196 49 l8 4 l-8 4z"/>
+      <path class="pv-mf-arrow" style="fill:var(--mfL3)" d="M196 20 l8 4 l-8 4z"/>
+      <path class="pv-mf-arrow" style="fill:var(--mfL1)" d="M196 111 l8 4 l-8 4z"/>
+      <path class="pv-mf-arrow" style="fill:var(--mfL3)" d="M196 140 l8 4 l-8 4z"/>
+    </g>
+    {{- /* the magnet */ -}}
+    <rect x="160" y="72" width="40" height="24" rx="4" style="fill:var(--mfN)"/>
+    <rect x="200" y="72" width="40" height="24" rx="4" style="fill:var(--mfS)"/>
+    <text x="180" y="89" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:800">N</text>
+    <text x="220" y="89" text-anchor="middle" style="fill:#fff;font-size:15px;font-weight:800">S</text>
+    {{- /* compasses: the red end points along the field (away from N, towards S) */ -}}
+    {{- range $i, $c := slice "72,84,140,1.2,180" "330,84,-120,1.4,180" }}
+    {{- $v := split $c "," }}
+    <g transform="translate({{ index $v 0 }} {{ index $v 1 }})">
+      <circle r="13" fill="var(--pv-paper)" stroke="var(--pv-muted)" stroke-width="1.6"/>
+      <g transform="rotate({{ index $v 4 }})"><g class="pv-mf-needle" style="--r0:{{ index $v 2 }}deg;--d:{{ index $v 3 }}s"><path d="M-10 0 L0 -3 L0 3z" fill="#9CA3AF"/><path d="M10 0 L0 -3 L0 3z" fill="#E03131"/></g></g>
+    </g>
+    {{- end }}
+    {{- /* the measurements */ -}}
+    <line class="pv-axis" x1="36" x2="384" y1="282" y2="282"/>
+    <text class="pv-small pv-strong" x="20" y="176" style="font-size:12px">Kai's mean readings (µT)</text>
+    <rect class="pv-mf-bar" style="--d:2.0s;fill:var(--mfN)" x="58" y="182" width="44" height="100" rx="4"/>
+    <text class="pv-small pv-strong pv-a" style="--d:2.3s" x="80" y="200" text-anchor="middle" fill="#fff">2500</text>
+    <text class="pv-small pv-muted" x="80" y="297" text-anchor="middle" style="font-size:12px">5 cm</text>
+    <rect class="pv-mf-ghost pv-a" style="--d:2.6s" x="150" y="232" width="44" height="50" rx="4"/>
+    <text class="pv-small pv-muted pv-a" style="--d:2.6s;font-size:11px" x="172" y="226" text-anchor="middle">guess: half</text>
+    <text class="pv-small pv-muted pv-a" style="--d:2.6s;font-size:11px" x="172" y="252" text-anchor="middle">1250</text>
+    <rect class="pv-mf-bar" style="--d:3.0s;fill:var(--mfL1)" x="200" y="274" width="44" height="8" rx="3"/>
+    <text class="pv-small pv-strong pv-a" style="--d:3.2s;fill:var(--mfL1)" x="222" y="266" text-anchor="middle">200</text>
+    <text class="pv-small pv-muted" x="198" y="297" text-anchor="middle" style="font-size:12px">10 cm</text>
+    <rect class="pv-mf-bar" style="--d:3.6s;fill:var(--mfL2)" x="306" y="280" width="44" height="2" rx="1"/>
+    <text class="pv-small pv-strong pv-a" style="--d:3.8s;fill:var(--mfL2)" x="328" y="272" text-anchor="middle">22.7</text>
+    <text class="pv-small pv-muted" x="328" y="297" text-anchor="middle" style="font-size:12px">20 cm</text>
+    <g class="pv-a pv-pop" style="--d:3.4s"><rect x="236" y="184" width="74" height="26" rx="13" style="fill:var(--mfN)"/><text x="273" y="202" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:800">÷ 12.5</text></g>
+    <g class="pv-a pv-pop" style="--d:4.0s"><rect x="316" y="214" width="66" height="26" rx="13" style="fill:var(--mfL2)"/><text x="349" y="232" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:800">÷ 8.8</text></g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the magnetic field animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
