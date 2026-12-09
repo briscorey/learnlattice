@@ -1,7 +1,8 @@
 ---
-title: "Recurring Decimals and Proof: MYP Criteria A and C (Grades 7–8)"
+title: "Does 0.999... Equal 1? Recurring Decimals: MYP Criterion C (Grades 7–8)"
 date: 2025-10-21
-description: "Is 0.999... (zero point nine repeating forever) equal to 1, or just very close? This deceptively simple question opens into the deepest ideas in decimal representation, and four completely different proofs that all arrive at the same answer."
+lastmod: 2026-12-09
+description: "MYP Criterion C task on 0.999... = 1: partial sums, zooming number lines, recurring decimals to fractions, five student arguments to judge and a letter to a sceptic. Rubric, answers, samples, Word pack."
 subjects:
   - "Mathematics"
 math_topic: Fractions
@@ -14,10 +15,10 @@ resource_types:
   - "Investigation"
 tags:
   - "Decimals"
+  - "Recurring Decimals"
   - "Number Systems"
   - "Proof"
   - "Fractions"
-  - "Criterion A"
   - "Criterion C"
   - "Number"
 reasoning_branch: "Numerical and abstract reasoning"
@@ -25,8 +26,11 @@ key-concepts:
   - "Logic"
 global-contexts:
   - "Scientific and Technical Innovation"
-statement_of_inquiry: "The logical structure of our number system determines which representations are equivalent, even when intuition disagrees."
-formula: "1/3 = 0.333... → 3 × 0.333... = 0.999... = 1"
+statement_of_inquiry: "The logical structure of our number system decides which representations are equivalent, even when intuition disagrees."
+formula: "0.999... = 1, because 1 − 0.999... < 1/10ⁿ for every n"
+owner_review: true
+review_notes:
+  - "The gap argument is the main proof; the 1/3 and 10x arguments are labelled as consistency arguments, not proofs from scratch"
 
 btc_practices:
   - "Visibly Random Groups"
@@ -36,95 +40,103 @@ download_url: ""
 download_label: "Investigation Pack PDF"
 teacher_moves:
   - title: "Let them be uncomfortable"
-    description: "Most students will say 0.999... is close to 1 but not equal. Do not correct them immediately. The algebraic proof should change their mind, not your authority."
-  - title: "The algebra is the proof"
-    description: "x = 0.999... → 10x = 9.999... → 9x = 9 → x = 1. Walk through this slowly. Each step is valid. The conclusion follows logically."
-  - title: "Challenge them to find the gap"
-    description: "If 0.999... is not 1, ask: what number is between them? There is no number between them. That is the proof."
+    description: "Most students say 0.999... is close to 1 but not equal. Do not correct them. Ask them to write down the gap between 0.999... and 1. Trying to write 0.000...1 and finding there is no last zero changes more minds than any proof you show."
+  - title: "Ask what the dots mean"
+    description: "Every argument depends on what 0.999... means. Pin it down early: the nines never stop, so 0.999... is bigger than 0.9, than 0.99, than 0.999, and than every number with a finite string of nines. The gap argument is built on that sentence."
+  - title: "Judge arguments, not answers"
+    description: "Part C has two arguments with the right answer and a weak reason. Ask 'would this argument convince someone who disagrees?' Criterion C rewards complete, coherent lines of reasoning, not the conclusion."
 
 hints:
-  - "Let x = 0.999... Write this down."
-  - "Now multiply both sides by 10: 10x = 9.999..."
-  - "Subtract the first equation from the second: 10x - x = 9.999... - 0.999..."
-  - "This gives 9x = 9, so x = 1. Therefore 0.999... = 1. Does this feel wrong? That feeling is the investigation."
+  - "Write the first few nines as fractions: 0.9 = 9/10, 0.99 = 99/100. How far is each one from 1?"
+  - "Make a table: number of nines, the decimal, and the gap to 1. What happens to the gap?"
+  - "If 0.999... were less than 1, the gap would be a positive number. Could it be smaller than 0.1? 0.01? 0.000001?"
+  - "A positive number cannot be smaller than every one of 0.1, 0.01, 0.001, ... So what must the gap be?"
 
 difficulty: "meeting"
-duration: "2–3 lessons"
-warmup: Write 1/3 as a decimal. Now multiply it by 3. What do you get? Is 0.333...
-  × 3 the same as 3/3?
+duration: "2 lessons"
+warmup: "Write 1/3 as a decimal. Now multiply your decimal by 3. What do you get? Is that the same as 3/3?"
 listen_for:
 - level: 3-4
-  phrase: 0.999 is close to 1 but not quite 1
+  phrase: "0.999 is close to 1 but not quite 1."
 - level: 5-6
-  phrase: The algebra shows x = 1, so they must be equal, even though it feels wrong
+  phrase: "The gap after three nines is 0.001 and after six nines 0.000001, so the gap keeps getting smaller."
 - level: 7-8
-  phrase: There is no number between 0.999... and 1, which proves they are the same
-    number written two different ways
+  phrase: "The gap is smaller than one over ten to the n for every n, and the only number that small that isn't negative is zero, so 0.999... and 1 are the same number."
 self_check:
-- level: Getting started
+- level: Language
   items:
-  - I know that 1/3 = 0.333...
-  - I multiplied 0.333... by 3 and got 0.999...
-- level: Building understanding
+  - I used the words recurring, partial sum and gap correctly
+  - I wrote recurring decimals with dots and as fractions
+- level: Representation
   items:
-  - 'I followed the algebraic proof: if x = 0.999... then 10x = 9.999...'
-  - I arrived at the conclusion that x = 1
-- level: Going deeper
+  - I showed the gap on a zoomed number line and in a table
+  - I changed recurring decimals into fractions and checked by dividing
+- level: Reasoning
   items:
-  - I can explain why the algebra is valid at every step
-  - I understand that two different representations can equal the same number
-- level: Pushing further
+  - I found the flaw in at least two student arguments and said exactly where it is
+  - I wrote the gap argument as a complete chain of steps
+- level: Organisation
   items:
-  - I can argue that there is no number between 0.999... and 1
-  - I explored other infinite decimals like 0.4999... = 0.5
-timeline: '0-3 min: 1/3 × 3 warm-up on whiteboards. | 3-10 min: Silent thinking.
-  is 0.999... equal to 1? Vote. | 10-20 min: The algebraic proof, work through together.
-  | 20-30 min: Groups try to find a flaw in the proof. | 30-40 min: The gap argument
- . what number is between them? | 40-50 min: What about 0.4999...? Does this equal
-  0.5?'
+  - My letter acknowledges the objection, gives two arguments and answers "infinitely close"
+  - My work is in a logical order that someone else can follow
+timeline: '0–5 min: Warm-up, 1/3 × 3 on whiteboards. | 5–10 min: Vote, is 0.999... equal to 1? Silent written reason. | 10–25 min: Part A, partial sums and zoomed number lines. | 25–45 min: Part B, recurring decimals to fractions. | Lesson 2: 0–15 min Part C, judge five arguments. | 15–25 min: Part D, the gap argument. | 25–45 min: Part E, the letter. | 45–50 min: Revote and reflect.'
 sentence_starters:
   describing:
-  - When I multiply 0.333... by 3, I get...
-  - The algebra shows that x equals...
+  - "With n nines, the gap to 1 is..."
+  - "On the number line, each zoom shows..."
   explaining:
-  - Each step of the proof is valid because...
-  - 0.999... equals 1 because...
+  - "This argument is incomplete because it assumes..."
+  - "The flaw is in the step where..."
   justifying:
-  - I can prove they are the same number because there is no number between them
-  - This challenges my intuition because...
+  - "The gap cannot be positive because..."
+  - "So 0.999... and 1 are two ways of writing the same number, because..."
 misconceptions:
-- myth: 0.999... is close to 1 but not equal
-  why: It looks like there is always a tiny gap
-  truth: There is no gap. If two numbers are different, you can always find a number
-    between them. Try to find a number between 0.999... and 1. You cannot. They are
-    the same number.
-- myth: The proof is a trick
-  why: The algebra feels like it is hiding something
-  truth: Every step is valid. Let x = 0.999... Then 10x = 9.999... Then 10x - x =
-    9. So 9x = 9 and x = 1. No trick, just logic.
-- myth: Infinity is not real so the proof does not apply
-  why: We cannot write infinitely many 9s
-  truth: 0.999... is a precisely defined mathematical object. The ellipsis means the
-    pattern continues without end. Mathematics handles infinity rigorously.
+- myth: "0.999... is close to 1 but not equal"
+  why: "Every decimal you can write down with a finite number of nines is less than 1"
+  truth: "0.999... has no last nine. It is bigger than every finite string of nines, so its gap to 1 is smaller than 0.1, 0.01, 0.001 and every 1/10ⁿ. The only gap that small is 0."
+- myth: "0.999... is a process that never finishes"
+  why: "We imagine someone writing nines forever"
+  truth: "0.999... is a number, not an activity. The dots say the nines go on for ever, and the number they describe is the value the partial sums 0.9, 0.99, 0.999, ... get closer to: exactly 1."
+- myth: "The 1/3 argument proves it from scratch"
+  why: "It looks short and convincing"
+  truth: "It shows consistency: if you accept that 1/3 = 0.333..., then you must accept 0.999... = 1. A sceptic who doubts 0.999... can doubt 0.333... for the same reason, so the gap argument is the stronger proof."
 journal_prompts:
-- Do you believe 0.999... = 1 now? What convinced you (or didn't)?
-- Which step of the proof felt the most uncomfortable?
-- How did other people's arguments change your thinking?
-- What does this teach you about infinity?
-hook: "0.999... = 1. Not approximately. Exactly. Can you break the proof?"
-seo_title: "Recurring Decimals and Proof: MYP Criteria A and C (Grades 7–8)"
-seo_description: "Is 0.999... (zero point nine repeating forever) equal to 1, or just very close? This deceptively simple question opens into the deepest ideas in…"
+- Do you believe 0.999... = 1 now? What convinced you, or what still does not?
+- Which step of which argument felt most uncomfortable?
+- How did someone else's argument change your thinking?
+- What does this teach you about what a decimal with "..." means?
+hook: "0.999... = 1. Not approximately. Exactly. Can you break the argument?"
+seo_title: "Does 0.999... Equal 1? Recurring Decimals Proof Task, MYP Criterion C (Grades 7–8)"
+seo_description: "Does 0.999... equal 1? A recurring decimals proof task: the gap argument, 1/3 and 10x arguments, converting recurring decimals to fractions, student arguments to judge. MYP Criterion C rubric, Word pack."
 exit_ticket:
-- "What is the key pattern or formula you discovered today?"
-- "Give one example that shows your finding works and explain why."
-- "Rate your confidence: 1 (not sure) to 5 (totally got it)."
+- "What is the gap between 0.99999 (five nines) and 1? Write it as a decimal and as a power of ten."
+- "Convert 0.363636... to a fraction in its simplest form."
+- "In one or two sentences, explain why the gap between 0.999... and 1 must be 0."
+quick_check:
+- type: recall
+  q: "Write 0.777... as a fraction."
+  a: "7/9 (x = 0.777..., 10x = 7.777..., so 9x = 7)"
+- type: apply
+  q: "Convert 0.454545... to a fraction in its simplest form."
+  a: "x = 0.4545..., 100x = 45.4545..., so 99x = 45 and x = 45/99 = 5/11"
+- type: extend
+  q: "Does 0.4999... equal 0.5? Explain."
+  a: "Yes: 0.4999... = 0.4 + 0.0999... = 0.4 + 0.1 × 0.999... = 0.4 + 0.1 = 0.5. Every terminating decimal has a second form ending in recurring nines."
 differentiated:
-  approaching: "Work through the guided version with scaffolded tables. Focus on describing the pattern you see."
-  meeting: "Complete the investigation independently. Find the pattern, write a general rule, and verify it."
-  exceeding: "Extend with your own question. Prove why your formula must work. Connect to another area of mathematics."
+  approaching: "Give the partial-sums table with the first two rows filled and three pre-drawn zoomed number lines. Students complete the gaps for up to six nines, convert 0.444... and 0.666... to fractions with a guided ×10 template, and judge Students A and B using the frame 'This is wrong because...'."
+  meeting: "Complete Parts A to E: the table and number lines, all four conversions, all five student arguments, the gap argument and the letter."
+  exceeding: "Part F: prove 0.4999... = 0.5 two ways, use the average argument to show no number lies between 0.999... and 1, and sum the geometric series 9/10 + 9/100 + ... as a limit."
+summary_card:
+  visual: nines-gap
+  steps:
+    - "Zoom in on 0.9, 0.99, 0.999 and measure the gap to 1"
+    - "Turn recurring decimals into fractions and judge five arguments"
+    - "Write a letter that convinces a sceptic"
+  level_top: "Shows the gap is below every 1/10ⁿ so must be 0, and explains what the 1/3 and 10x arguments assume"
+pack_docx: /downloads/packs/zero-point-nine-repeating-decimals-investigation.docx
 ---
 
-## The Hook: 0.999... = 1? Prove It.
+## The Hook
 
 Write this on the board:
 
@@ -132,9 +144,9 @@ $$0.999... = 1$$
 
 Ask: "True or false?"
 
-Expect a room divided. Most students will say "false: it's *almost* 1, but not quite." Some will say "it must be true but I can't explain why." Very few will be confident.
+Expect a room divided. Most students say "false: it is *almost* 1, but not quite." Some say "it must be true but I can't explain why." Very few are confident.
 
-Tell them: "By the end of this investigation, you'll be able to prove this is true in four completely different ways. And more importantly, you'll understand *why* the answer surprises people, and what it tells us about how our number system works."
+Tell them: "By the end of this task you will be able to explain exactly what 0.999... means, judge other people's arguments about it, and write an argument that would convince a sceptic."
 
 ---
 
@@ -150,174 +162,156 @@ Tell them: "By the end of this investigation, you'll be able to prove this is tr
 <h3>Pacing Guide</h3>
 
 <div class="tm-phase">
-  <span class="tm-phase-time">0–1 min</span>
+  <span class="tm-phase-time">Lesson 1, 0–10 min</span>
   <div class="tm-phase-body">
-    <div class="tm-phase-title">Launch</div>
-    <p>Write on the board: 0.999... = 1. Ask: "True or false?" Show of hands: count and write the split on the board. This becomes data you'll return to at the end.</p>
+    <div class="tm-phase-title">Vote and commit</div>
+    <p>Warm-up 1/3 × 3, then the vote: true or false? Count hands and write the split on the board. Two minutes of silent writing: why do you believe what you believe? This forces every student to commit before groupthink takes over.</p>
   </div>
 </div>
 
 <div class="tm-phase">
-  <span class="tm-phase-time">1–3 min</span>
+  <span class="tm-phase-time">Lesson 1, 10–25 min</span>
   <div class="tm-phase-body">
-    <div class="tm-phase-title">Silent justification</div>
-    <p>Two minutes: write down WHY you believe what you believe. No discussion yet. This forces every student to commit to a position before groupthink takes over.</p>
+    <div class="tm-phase-title">Shrinking gaps</div>
+    <p>Part A in random groups at whiteboards. The table and the zoomed number lines make the gap visible: 0.1, 0.01, 0.001. Ask one question: "Is there any number of nines where the gap is zero?" Then: "And what about when the nines never stop?"</p>
   </div>
 </div>
 
 <div class="tm-phase">
-  <span class="tm-phase-time">3–5 min</span>
+  <span class="tm-phase-time">Lesson 1, 25–50 min</span>
   <div class="tm-phase-body">
-    <div class="tm-phase-title">Groups: first proof attempt</div>
-    <p>Random groups to whiteboards. "Can you prove your position?" Let them struggle. Most groups will hit a wall: their intuition says false, but they can't disprove it either. This productive frustration is essential. Do not rescue them.</p>
+    <div class="tm-phase-title">Recurring decimals to fractions</div>
+    <p>Part B. Seed the ×10 method on one group's board ("let x = 0.444...") and let it spread. Groups check each fraction by dividing on a calculator. Watch for 0.583333...: only the 3 recurs, so it needs ×100 and ×10.</p>
   </div>
 </div>
 
 <div class="tm-phase">
-  <span class="tm-phase-time">5–10 min</span>
+  <span class="tm-phase-time">Lesson 2, 0–45 min</span>
   <div class="tm-phase-body">
-    <div class="tm-phase-title">Guided discovery</div>
-    <p>If no group has found a proof path, offer one seed: write ⅓ = 0.333... on the board. Then write ⅓ × 3 = ? Walk away. The algebraic proof (let x = 0.999..., 10x = 9.999..., subtract) can be seeded by writing "let x = 0.999..." on one stuck group's board.</p>
+    <div class="tm-phase-title">Arguments and the letter</div>
+    <p>Part C in pairs, Part D as a class, Part E individually if this is a summative. Revote at the end and compare with the first vote.</p>
   </div>
 </div>
 
 <div class="tm-callout tm-callout--listen">
   <strong>What you're listening for</strong>
-  <p>"There's always a gap": this is the key misconception to surface, not suppress. "If ⅓ is 0.333... then three thirds is 0.999..." means they've found the fraction proof. "What number goes between 0.999... and 1?": this is the topological argument forming. Celebrate this question loudly.</p>
+  <p>"There's always a gap": the misconception to surface, not suppress. "The gap gets ten times smaller every time": the table has done its work. "It's smaller than any number you can name": the gap argument is forming. Celebrate that sentence loudly.</p>
 </div>
 
 <div class="tm-callout tm-callout--eal">
   <strong>EAL scaffold</strong>
-  <p>The notation is the language here. 0.999... is readable across all languages. Write the fraction proof as a chain: ⅓ = 0.333... → ⅓ × 3 = 0.999... → but ⅓ × 3 = 1. Use arrows, not words. The algebraic proof can be shown as: x = 0.999..., 10x = 9.999..., 10x - x = 9, 9x = 9, x = 1. Pure symbols.</p>
+  <p>The notation is the language here. Write the zoom as a chain: 0.9 → gap 0.1, 0.99 → gap 0.01, 0.999 → gap 0.001. Pre-teach four words with the number line: recurring, gap, between, equal. The ×10 method can be shown in pure symbols: x = 0.444..., 10x = 4.444..., 9x = 4.</p>
+</div>
+
+<div class="tm-callout tm-callout--say">
+  <strong>Say this</strong>
+  <p>"What is the gap? Write it down." · "Which step do you not trust? Point to it." · "Would this convince someone who disagrees?"</p>
 </div>
 
 <div class="tm-callout tm-callout--dontsay">
   <strong>Don't say this</strong>
-  <p>"It's true because mathematicians say so": authority is not proof. "You just have to accept it": understanding is the goal, not compliance. "It's obvious if you think about it": it is genuinely non-obvious and that's what makes it beautiful.</p>
+  <p>"It's true because mathematicians say so": authority is not proof. "You just have to accept it": understanding is the goal. "It's obvious": it is genuinely not obvious, and that is what makes it worth arguing about.</p>
 </div>
 
 </div>
 </div>
 </div>
 
+## Why This Task Works
 
-## Why This Investigation Matters
-
-The question 0.999... = 1 is a perfect vehicle for deep decimal understanding because:
-
-1. It forces students to confront what an infinite decimal *means*
-2. It requires reasoning about limits and convergence (implicitly, without calculus)
-3. It has multiple valid proof paths that illuminate different aspects of number
-4. It destroys a common misconception, that there are "gaps" between numbers in the real number system, that will otherwise persist into algebra and calculus
-
-The correct answer, that 0.999... equals 1 exactly, not approximately, is counterintuitive to almost everyone the first time they encounter it. That counterintuition is productive. It means something genuinely interesting is happening.
+The question is one line long, everyone has an opinion, and the evidence is all in decimals students already know. Answering it well needs exactly what Criterion C asks for: precise language (what do the dots mean?), several representations (decimal, fraction, number line, table), and a complete, coherent line of reasoning that a sceptic cannot pick apart. Judging other people's arguments teaches students what a gap in reasoning looks like before they write their own.
 
 ---
 
 ## Core Concepts
 
-### What does an infinite decimal mean?
+### What does 0.999... mean?
 
 $$0.999... = 0.9 + 0.09 + 0.009 + 0.0009 + ...$$
 
-This is an infinite sum. It keeps going forever. The key question is: what value does this sum *approach* as we add more and more terms?
+The dots mean the nines never stop. The finite decimals 0.9, 0.99, 0.999, ... are called **partial sums**. Each one is less than 1, and each gap to 1 is ten times smaller than the one before.
 
-| Terms included | Partial sum |
-|----------------|-------------|
-| 1 term | 0.9 |
-| 2 terms | 0.99 |
-| 3 terms | 0.999 |
-| 10 terms | 0.9999999999 |
-| 100 terms | 0.9999...9 (100 nines) |
-| ∞ terms | ? |
+| Number of nines | Partial sum | Gap to 1 |
+|---|---|---|
+| 1 | 0.9 | 0.1 |
+| 2 | 0.99 | 0.01 |
+| 3 | 0.999 | 0.001 |
+| 6 | 0.999999 | 0.000001 |
+| n | 0.99...9 (n nines) | \\(\frac{1}{10^n}\\) |
 
-Each partial sum gets closer to 1 but never (in finite terms) reaches it. The question is whether the *limit* of this process, what it approaches indefinitely, equals 1.
+0.999... is bigger than **every** partial sum, because it has all their nines and more. That single fact settles the question.
 
-The answer depends on what we mean by the "..." in 0.999..., and in our real number system, it means exactly 1.
+### The gap argument (the main proof)
 
----
+1. 0.999... is never more than 1, because no partial sum is more than 1.
+2. For any number of nines n, 0.999... is at least the partial sum with n nines, so the gap \\(1 - 0.999...\\) is at most \\(\frac{1}{10^n}\\).
+3. So the gap is at most 0.1, at most 0.01, at most 0.001, and at most \\(\frac{1}{10^n}\\) for every n.
+4. A positive number cannot do that: if the gap were a positive number g, some \\(\frac{1}{10^n}\\) would be smaller than g (for example, if g = 0.00003, then \\(\frac{1}{10^5}\\) = 0.00001 is smaller).
+5. So the gap is not positive, and it is not negative. The gap is 0, and \\(0.999... = 1\\).
 
-## Four Proofs
+This argument uses only what the dots mean, so it does not assume the answer.
 
-### Proof 1: The Fraction Argument (most accessible)
+### Two consistency arguments
 
-We know:
+**The fraction argument.** We know:
 
 $$\frac{1}{3} = 0.333...$$
 
-We can verify: \\(0.333... \times 3 = 0.999...\\)
+Multiply both sides by 3: \\(1 = 0.999...\\). This is convincing for anyone who already accepts \\(\frac{1}{3} = 0.333...\\). But a sceptic who doubts 0.999... can doubt 0.333... for exactly the same reason (every finite string of threes is less than \\(\frac{1}{3}\\)), so it shows our decimals are consistent rather than proving the result from scratch.
 
-But also: \\(\frac{1}{3} \times 3 = \frac{3}{3} = 1\\)
+**The ×10 argument.** Let \\(x = 0.999...\\). Then \\(10x = 9.999...\\), and subtracting, \\(10x - x = 9\\), so \\(9x = 9\\) and \\(x = 1\\). This assumes that infinite decimals can be multiplied by 10 (shift every digit) and subtracted digit by digit, just like finite ones. That is true, but proving it needs the same idea as the gap argument. The method is very useful for turning recurring decimals into fractions, as in Part B.
 
-Therefore: \\(0.999... = 1\\)
+### For Grade 9: a geometric series
 
-*Why this proof works:* If 0.333... is a valid representation of ⅓, and multiplication must give consistent results, then 0.999... must equal 1.
+$$0.999... = \frac{9}{10} + \frac{9}{100} + \frac{9}{1000} + ...$$
 
-### Proof 2: The Algebraic Argument (most elegant)
-
-Let \\(x = 0.999...\\)
-
-Then \\(10x = 9.999...\\)
-
-Subtract: \\(10x - x = 9.999... - 0.999...\\)
-
-$$9x = 9$$
-
-$$x = 1$$
-
-Therefore \\(0.999... = 1\\).
-
-*Why this proof works:* Multiplying an infinitely repeating decimal by 10 shifts all the digits, allowing subtraction to cancel the repeating part. This technique generalises to expressing any repeating decimal as a fraction.
-
-> **Formative checkpoint:** Use this method to prove that \\(0.111... = \frac{1}{9}\\) and that \\(0.727272... = \frac{72}{99} = \frac{8}{11}\\).
-
-### Proof 3: The Number Line Argument (most geometric)
-
-Between any two distinct real numbers, there must be a number between them. (This is the *density* of the real numbers.)
-
-If 0.999... < 1, then there must be some real number between 0.999... and 1.
-
-**Can you name a number between 0.999... and 1?**
-
-There is no such number. You cannot write one down, even in principle. Therefore, 0.999... and 1 are not two distinct real numbers: they are the same real number expressed in two different ways.
-
-### Proof 4: The Geometric Series (most powerful, advanced)
-
-$$0.999... = \sum_{n=1}^{\infty} \frac{9}{10^n} = \frac{9}{10} + \frac{9}{100} + \frac{9}{1000} + ...$$
-
-This is a geometric series with first term \\(a = \frac{9}{10}\\) and common ratio \\(r = \frac{1}{10}\\).
-
-Sum of an infinite geometric series (when \\(|r| < 1\\)):
+This is a geometric series with first term \\(a = \frac{9}{10}\\) and common ratio \\(r = \frac{1}{10}\\). When \\(|r| < 1\\), its sum is the limit of the partial sums:
 
 $$S = \frac{a}{1-r} = \frac{9/10}{1 - 1/10} = \frac{9/10}{9/10} = 1$$
 
-Therefore \\(0.999... = 1\\).
-
 ---
 
-## Investigation Tasks
+## Student Task Sheet
 
-### Part A: The Proofs in Your Own Words
+**MYP Criterion C: Communicating.** Use correct notation and mathematical words, show your reasoning in full, and organise your work so that someone else can follow it.
 
-1. Write Proof 1 (the fraction argument) in your own words, as if explaining it to a student in the year below you.
-2. Work through Proof 2 (the algebraic argument) for 0.444... Does it equal \\(\frac{4}{9}\\)? Check your answer.
-3. Apply the algebraic method to 0.181818... What fraction does this equal?
-4. Which of the four proofs do you find most convincing? Why?
+### The Question
 
-### Part B: Converting Repeating Decimals to Fractions
+Your class is split. Half say 0.999... (zero point nine recurring, the nines never stop) equals 1. Half say it is just very close to 1. You are going to decide, and then write an argument that would convince the other half.
 
-Use the algebraic method (Proof 2) to convert each repeating decimal to a fraction in simplest form.
+**Key words:** recurring (repeats for ever), partial sum (the decimal you get by stopping after a number of nines, such as 0.999), gap (how far a number is from 1), equal (the same number, perhaps written in a different way), counterexample (one case that shows a claim is false).
 
-1. 0.666...
-2. 0.272727...
-3. 0.583333... (the 3 repeats, not the 58)
-4. 0.142857142857...
+### Part A: Say It in Symbols, Show It in Pictures
 
-*Challenge:* What fraction produces 0.142857142857...? What do you notice if you multiply that fraction by 2, 3, 4, 5, and 6?
+1. Write 0.999... as a sum of fractions with denominators 10, 100, 1000, and so on.
+2. Copy and complete the table for 1, 2, 3, 4, 5 and 6 nines.
+
+| Number of nines | Partial sum | Gap to 1 (decimal) | Gap to 1 (fraction) |
+|---|---|---|---|
+| 1 | 0.9 | 0.1 | \\(\frac{1}{10}\\) |
+| 2 | 0.99 | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 6 | | | |
+
+3. Draw three zoomed number lines: from 0.9 to 1, from 0.99 to 1, and from 0.999 to 1. Mark the partial sum and label the gap on each one.
+4. Describe in words what happens to the gap as you add more nines. Write a general rule for the gap with n nines.
+
+### Part B: Move Between Decimals and Fractions
+
+Use the ×10 method. For example, for 0.777...: let x = 0.777..., then 10x = 7.777..., so 10x − x = 7, 9x = 7 and x = \\(\frac{7}{9}\\).
+
+5. Convert each recurring decimal to a fraction in its simplest form. Check each answer by dividing on a calculator.
+   - (a) 0.444...
+   - (b) 0.181818...
+   - (c) 0.272727...
+   - (d) 0.583333... (only the 3 recurs)
+6. Use the same method on 0.999... What do you get? Write one sentence on what the method assumes.
 
 ### Part C: What the Students Said
 
-Here are five student responses to "Is 0.999... = 1?" Evaluate each one. Which argument is correct? Which is flawed? Identify the flaw precisely.
+Here are five answers to "Is 0.999... equal to 1?" For each one, decide whether the reasoning is correct, correct but incomplete, or flawed. If there is a flaw, say exactly which step or idea is wrong.
 
 **Student A:** "It can't equal 1 because 1 is a whole number and 0.999... isn't."
 
@@ -325,102 +319,172 @@ Here are five student responses to "Is 0.999... = 1?" Evaluate each one. Which a
 
 **Student C:** "If there's an infinite number of 9s, then the gap between 0.999... and 1 is infinitely small, which means it's zero, which means they're equal."
 
-**Student D:** "They're equal because ⅓ = 0.333... and if you multiply both sides by 3 you get 1 = 0.999..."
+**Student D:** "They're equal because 1/3 = 0.333... and if you multiply both sides by 3 you get 1 = 0.999..."
 
 **Student E:** "0.999... is always getting closer to 1 but never reaches it, so it's not equal, it's just the limit."
 
-*[Note: Student D's reasoning is valid. Student C reaches the correct conclusion with an informal argument that is sound in spirit (there is no positive gap). Student E has the most common misconception: confusing a limit process with an inequality. Students A and B have flawed reasoning.]*
+7. Judge each argument and explain your judgement.
+8. Which argument is the strongest? What would you add to make it complete?
 
-### Part D: Writing the Explanation
+### Part D: The Gap Argument
 
-Write a letter to a sceptical friend who refuses to believe that 0.999... = 1. Your letter must:
-- Acknowledge why the result seems wrong
-- Present at least two of the proofs from this investigation
-- Address the specific objection "but it's only infinitely close, not exactly equal"
-- Use precise mathematical language
+9. Complete the argument. Fill in each blank and give a reason for each step.
+   - (a) For every number of nines n, 0.999... is at least the partial sum 0.99...9 with n nines, because ___.
+   - (b) So the gap \\(1 - 0.999...\\) is at most ___ for every n.
+   - (c) Suppose the gap were a positive number such as 0.00003. Find a value of n for which \\(\frac{1}{10^n}\\) is smaller than 0.00003. Why does this contradict (b)?
+   - (d) Explain why the same contradiction happens for any positive gap, and write the conclusion.
 
----
+### Part E: Write to a Sceptic
 
-## Formative Assessment Checkpoints
+10. Write a letter to a friend who refuses to believe that 0.999... = 1. Your letter must:
+    - acknowledge why the result seems wrong;
+    - present at least two arguments from this task, one of them the gap argument;
+    - answer the objection "it's only infinitely close, not exactly equal";
+    - use correct notation and at least one representation (a table or a number line);
+    - be organised so that each point follows from the one before.
 
-**Checkpoint 1:** Early in Part A. "Before we look at proofs, what is your instinct? Why might 0.999... NOT equal 1?" This surfaces the misconception explicitly so it can be addressed.
+### Part F: Extension
 
-**Checkpoint 2:** After Proof 2. "Using the same algebraic method, what does 0.333... equal? Show your working." Students who get ⅓ are using the method correctly.
+11. Show that 0.4999... = 0.5 in two different ways.
+12. The average of two different numbers lies between them. Work out the average of 0.999... and 1, digit by digit. What does your answer tell you?
+13. Is 0.999... a rational number? Explain using your work in Part B.
 
-**Checkpoint 3:** After Part B. "Is 0.999... a rational number? How do you know?" Students who have completed Part B should recognise that any infinitely repeating decimal is rational: it can be expressed as a ratio of integers.
+## Task-Specific Rubric
 
----
+This task is assessed with MYP Criterion C, Communicating, using the MYP Year 3 descriptors. Criterion C has five strands: (i) use appropriate mathematical language (notation, symbols and terminology) in both oral and written explanations, (ii) use appropriate forms of mathematical representation to present information, (iii) move between different forms of mathematical representation, (iv) communicate complete and coherent mathematical lines of reasoning, and (v) organise information using a logical structure. Your teacher finds the level that best fits your work as a whole.
+
+| Level | The student... | In this task, that looks like... |
+|---|---|---|
+| 0 | does not reach a standard described by any of the descriptors below. | No relevant work on 0.999... |
+| 1–2 | uses limited mathematical language; uses limited forms of mathematical representation to present information; communicates through lines of reasoning that are difficult to understand. | Some partial sums or a vote with a reason such as "it's close"; few symbols; no table or number line, or one with errors. |
+| 3–4 | uses some appropriate mathematical language; uses appropriate forms of mathematical representation to present information adequately; communicates through lines of reasoning that are complete; adequately organises information using a logical structure. | Completes the table and number lines; converts some decimals correctly; judges Students A and B; the letter states an argument (often the 1/3 one) but does not answer "infinitely close". |
+| 5–6 | usually uses appropriate mathematical language; usually uses appropriate forms of mathematical representation to present information correctly; usually moves between different forms of mathematical representation; communicates through lines of reasoning that are complete and coherent; presents work that is usually organised using a logical structure. | Correct table with gaps as decimals and as \\(\frac{1}{10^n}\\); all four conversions with checks; finds the precise flaw in A, B and E; completes the gap argument; the letter has two arguments in a sensible order and uses a representation. |
+| 7–8 | consistently uses appropriate mathematical language; uses appropriate forms of mathematical representation to consistently present information correctly; moves effectively between different forms of mathematical representation; communicates through lines of reasoning that are complete, coherent and concise; presents work that is consistently organised using a logical structure. | Everything at 5–6, precise throughout (recurring, partial sum, gap); explains why the 1/3 and ×10 arguments are only consistency arguments; the letter answers "infinitely close" with the gap argument, links table, number line and fractions, and every step follows from the one before. |
+
+## Marking Guide
+
+Use the worked answers to check the mathematics, then decide the level by best fit against the rubric. Criterion C rewards the communication: a correct conclusion with a hard-to-follow argument stays at 3–4; a clear, complete argument with one small slip can reach 7–8.
+
+### Part A (strands i and ii)
+
+1. \\(0.999... = \frac{9}{10} + \frac{9}{100} + \frac{9}{1000} + ...\\)
+2. Partial sums 0.9, 0.99, 0.999, 0.9999, 0.99999, 0.999999 with gaps 0.1, 0.01, 0.001, 0.0001, 0.00001, 0.000001, that is \\(\frac{1}{10}, \frac{1}{100}, ..., \frac{1}{1000000}\\).
+3. Each line from \\(1 - \frac{1}{10^{n-1}}\\) to 1, cut into ten equal parts, with the partial sum one part below 1. The picture looks the same at every zoom: there is always a gap for a finite number of nines.
+4. Each extra nine makes the gap ten times smaller. With n nines the gap is \\(\frac{1}{10^n}\\), or 0.00...01 with the 1 in the nth decimal place.
+
+### Part B (strand iii)
+
+5. (a) 10x − x = 4, so x = 4/9. (b) 100x − x = 18, so x = 18/99 = 2/11. (c) 100x − x = 27, so x = 27/99 = 3/11. (d) Let x = 0.58333...; 100x = 58.333... and 10x = 5.8333..., so 90x = 52.5 and x = \\(\frac{52.5}{90}\\) = 7/12. Calculator checks: 4 ÷ 9 = 0.444..., 2 ÷ 11 = 0.1818..., 3 ÷ 11 = 0.2727..., 7 ÷ 12 = 0.58333...
+6. 9x = 9, so x = 1. The method assumes that a recurring decimal can be multiplied by 10 by shifting its digits and that the infinite tails cancel when subtracted. Other examples work the same way: 0.727272... = 72/99 = 8/11.
+
+### Part C (strand iv)
+
+7. **A:** flawed. A whole number can be written in more than one way (1 = 1.0 = 3/3); the question is whether 0.999... is another way of writing 1, so the argument assumes what it claims. **B:** flawed. Rounding gives an approximation, and nothing is being rounded: 0.999... is exact. "Eventually" suggests the nines stop, but they do not. **C:** correct conclusion, incomplete reasoning. "Infinitely small" is not a number; the precise version is that the gap is smaller than every \\(\frac{1}{10^n}\\), so it must be 0. **D:** correct but incomplete. It is valid if you accept 1/3 = 0.333..., but someone who doubts 0.999... can doubt 0.333... for the same reason. **E:** flawed. It confuses the partial sums (which get closer to 1 and never reach it) with 0.999... itself, which is the number they get closer to: the limit is 1, so 0.999... is 1.
+8. C or D, completed with the gap argument: "the gap is at most \\(\frac{1}{10^n}\\) for every n, and no positive number is that small, so the gap is 0."
+
+### Part D (strand iv)
+
+9. (a) 0.999... has all the nines of the partial sum and more, so it is at least as big. (b) \\(\frac{1}{10^n}\\). (c) n = 5: \\(\frac{1}{10^5}\\) = 0.00001, which is smaller than 0.00003, but (b) says the gap is at most 0.00001: a contradiction. (d) However small a positive gap is, it has a first non-zero decimal digit, say in place k; then \\(\frac{1}{10^{k+1}}\\) is smaller still, which contradicts (b). So the gap is not positive. It is not negative either, because 0.999... is not more than 1. So the gap is 0 and 0.999... = 1.
+
+### Part E (strands iv and v)
+
+10. A strong letter: (1) admits that every decimal you can write with finitely many nines is less than 1, which is why it feels wrong; (2) explains what the dots mean; (3) gives the gap argument with the table or number line; (4) adds the 1/3 or ×10 argument as a second view, saying what it assumes; (5) answers "infinitely close" directly: two different numbers have a positive gap, and this gap is smaller than every positive number, so it is zero; "infinitely close" is the same as "equal". Judge it against strands iv and v: is every step there, does each step follow, is it concise?
+
+### Part F: Extension (strands iii and iv)
+
+11. (i) 0.4999... = 0.4 + 0.0999... = 0.4 + 0.1 × 0.999... = 0.4 + 0.1 = 0.5. (ii) The gap from 0.4999... to 0.5 is at most \\(\frac{1}{10^n}\\) for every n, so it is 0. A third way: 10x − x with x = 0.4999... gives 9x = 4.5, so x = 0.5.
+12. The average is \\(\frac{0.999... + 1}{2}\\). Every digit you work out is a 9, so the average is 0.999... itself. If the two numbers were different, their average would lie strictly between them, so they must be the same number.
+13. Yes. Part B shows 0.999... = \\(\frac{9}{9}\\) = 1, a ratio of two integers. Every recurring decimal can be written as a fraction by the ×10 method, so every recurring decimal is rational.
+
+### Finding the level
+
+- **1–2:** an opinion with little notation; the table or number lines missing or wrong.
+- **3–4:** table and some conversions correct; one argument stated; the objection "infinitely close" not answered.
+- **5–6:** correct representations and conversions; precise flaws found in A, B and E; the gap argument completed; a two-argument letter in a sensible order.
+- **7–8:** precise language throughout; the letter links several representations, explains what the consistency arguments assume, and answers "infinitely close" with the gap argument concisely.
+
+## Annotated Sample Responses
+
+### Sample response at level 3–4
+
+> Dear Sam, I know it looks like 0.999... is smaller than 1. But 1/3 = 0.333... and if you times it by 3 you get 0.999... = 1. Also my table shows 0.9, 0.99, 0.999 and the gap is 0.1, 0.01, 0.001 so it gets really small. So they are equal. From Alex
+
+**Why this level:** some appropriate language and a correct representation (the table), and a complete but short line of reasoning. The 1/3 argument is used without saying what it assumes, the shrinking gap is described but never turned into "the gap is zero", and the objection "it's only infinitely close" is not answered. Best fit: 4.
+
+### Sample response at level 5–6
+
+> Dear Sam, it feels wrong because every number like 0.999 or 0.999999 really is less than 1. But 0.999... is different: the nines never stop.
+>
+> Look at the gaps: 1 nine, gap 0.1; 2 nines, gap 0.01; 3 nines, gap 0.001. With n nines the gap is 1/10ⁿ. 0.999... has more nines than any of these, so its gap is smaller than all of them. If the gap were something like 0.00003, it would have to be smaller than 0.00001, which is impossible. So the gap is 0.
+>
+> Another way: 1/3 = 0.333..., and 3 × 0.333... = 0.999..., but 3 × 1/3 = 1.
+>
+> So 0.999... = 1. They are the same number written two ways, like 1/2 and 0.5.
+
+**Why this level:** usually precise language, a correct table moved into a general rule (1/10ⁿ), and a complete, coherent gap argument in a logical order, with a second argument. The objection "infinitely close" is answered only by implication, and the letter does not say what the 1/3 argument assumes. Best fit: 6.
+
+### Sample response at level 7–8
+
+> Dear Sam,
+>
+> You're right that 0.9, 0.99 and 0.999999 are all less than 1. Every decimal you can write down with a last nine falls short. But 0.999... has no last nine, and that changes everything.
+>
+> **The gap.** With n nines the gap to 1 is \\(\frac{1}{10^n}\\): 0.1, 0.01, 0.001 (see my number lines, which look the same at every zoom). 0.999... is at least as big as every one of these partial sums, so its gap is at most \\(\frac{1}{10^n}\\) for every n.
+>
+> **Why the gap is zero.** Suppose the gap were positive, say 0.00003. Then \\(\frac{1}{10^5}\\) = 0.00001 is smaller than it, but the gap must be at most 0.00001: impossible. The same happens for any positive gap, however small. The gap is not negative either, so it is 0.
+>
+> **"But it's only infinitely close!"** Two different numbers always have a positive gap between them. "Infinitely close" means the gap is smaller than every positive number, and that is exactly what zero is. So infinitely close is equal.
+>
+> **A second view.** If you accept 1/3 = 0.333..., then 3 × 0.333... = 0.999... must be 3 × 1/3 = 1. (This only works if you already trust 0.333..., so the gap argument is the real proof.)
+>
+> So 0.999... and 1 are one number written two ways, just like 1/2 and 0.5.
+>
+> Alex
+
+**Why this level:** consistently precise language; the table, the number lines and the general rule \\(\frac{1}{10^n}\\) are linked; the gap argument is complete, coherent and concise; the objection is answered head-on; and the student knows the limits of the 1/3 argument. Each paragraph follows from the one before. Best fit: 8.
 
 ## Common Misconceptions
 
 | What students often believe | What's accurate |
 |-----------------------------|----------------|
-| "0.999... is just extremely close to 1, but not equal" | In the real number system, there are no infinitely small gaps. If two numbers have no number between them, they are the same number. |
-| "Infinity is a process, not a destination, so 0.999... never 'finishes'" | The notation 0.999... represents the *limit* of the process (the value the partial sums converge to), which is exactly 1 |
-| "0.999... and 1.000... are two different points on the number line" | They are two different notations for the same point |
-| "The proof using ⅓ must be wrong because decimals are less precise than fractions" | Both are exact representations. 0.333... is not an approximation of ⅓: it is a different but equivalent notation. |
-| "This is just a trick with infinity, it doesn't really prove anything" | All four proofs use only standard algebraic and number properties. The result is rigorously correct. |
-
----
+| "0.999... is just extremely close to 1, but not equal" | Two different numbers have a positive gap. The gap here is smaller than every \\(\frac{1}{10^n}\\), so it is 0. |
+| "0.999... never finishes, so it never gets to 1" | 0.999... is a number, not a process. It is the value the partial sums get closer to, which is 1. |
+| "0.999... and 1 are two different points on the number line" | They are two notations for the same point, like \\(\frac{1}{2}\\) and 0.5. |
+| "The gap is 0.000...1" | There is no "last" place to put the 1, because the zeros never stop. |
+| "0.333... is only an approximation of \\(\frac{1}{3}\\)" | 0.333... is exactly \\(\frac{1}{3}\\); a decimal like 0.333 that stops is the approximation. |
 
 ## Teaching Notes
 
-**On the emotional register:** Students often find this result genuinely disturbing, and that's good. This is mathematics at the boundary of intuition, and that discomfort is the feeling of a belief being productively challenged. Lean into the discomfort: "Why does this feel wrong? What would have to be true about our number system for it to feel right?"
+**On the emotional register:** students often find this result genuinely disturbing, and that is good. Ask: "Why does this feel wrong? What would have to be true about decimals for it to feel right?"
 
-**On Student E's response in Part C:** This is the most important one to address carefully. The response "0.999... approaches 1 but never reaches it" confuses the *process* of computing more and more terms with the *value* that the notation represents. 0.999... is not a process. It is a number. It is the limit of the process. And that limit is 1.
+**On which arguments to lean on:** the gap argument is the honest proof at Grade 7–8, because it uses only what the dots mean. The 1/3 and ×10 arguments are popular and short, but both assume that infinite decimals behave like finite ones. Saying so out loud is a Criterion C skill: a complete line of reasoning names its assumptions.
 
-**Answers for Parts A and B:** 0.444... = 4/9; 0.181818... = 18/99 = 2/11; 0.666... = 2/3; 0.272727... = 27/99 = 3/11; 0.583333... = 7/12 (let x = 0.58333..., then 100x − 10x = 58.333... − 5.8333... = 52.5, so x = 52.5/90 = 7/12); 0.142857142857... = 1/7.
+**On Student E:** this is the most important response to address. "0.999... approaches 1 but never reaches it" describes the partial sums correctly and then wrongly applies it to 0.999... itself. The number is the destination, not the journey.
 
-**On the challenge in Part B:** \\(\frac{1}{7} = 0.142857142857...\\) and multiplying by 2, 3, 4, 5, 6 gives cyclic permutations of the same digits. This is a remarkable property of 7 as a prime, and connecting it to decimal expansion is a wonderful extension that rewards curiosity.
+**On the challenge in Part B:** \\(\frac{1}{7}\\) = 0.142857142857..., and multiplying by 2, 3, 4, 5 and 6 gives the same six digits in a rotated order. Offer it to students who finish early.
 
-**On which proofs to use:** With Grade 7–8, Proofs 1 and 2 are most accessible and satisfying. Proof 3 (the density argument) requires abstract thinking about real numbers but is conceptually the most fundamental. Proof 4 is appropriate for Grade 9 students who have seen geometric series. All four should be *shown* to all students, but mastery expected only at the appropriate level.
+**On Grade 9 students:** the geometric series in Core Concepts makes "the value the partial sums get closer to" precise, and is a natural bridge to limits.
 
----
+**Using it as a summative:** run Parts A and B in lesson 1 with discussion, then Parts C to E individually in lesson 2. Mark Part E as the main Criterion C evidence, with Parts A to D as supporting work.
 
-## Teacher Moves
+## Practise and go further
 
-### Launch (Minutes 0–3)
-
-Write on the board: **0.999... = 1**
-
-Say nothing else. Set a 60-second timer. Ask students to write on their mini-whiteboard: "Agree" or "Disagree" and hold it up.
-
-The class will be split. That division is the fuel. **Do not** reveal the answer. Say: "Interesting. Let's find out."
-
-**EAL move:** Write "= ?" between 0.999... and 1 with a large question mark. Thumbs up for yes, thumbs down for no. Every student can participate.
-
-### During the Investigation (Minutes 3–30)
-
-**Watch for:** Students who say "it's close but not equal." Ask: "How much less than 1 is it? Can you write that number down?" They will try to write 0.000...1 and realise they can't, because there's no "last zero." This is a moment of genuine mathematical discovery.
-
-**Watch for:** The algebraic proof (let x = 0.999..., then 10x = 9.999..., subtract to get 9x = 9). Students often feel this is "cheating." Ask: "Which step do you not trust? Point to it." This surfaces their discomfort with infinity, which is the real lesson.
-
-**Do not say:** "Infinity is just a concept." It's not: it's doing actual mathematical work here. Let students wrestle with it.
-
-**Key moment:** When a student asks "but doesn't it go on forever?", this is the opening to discuss the difference between a process (writing more 9s) and a limit (what the number equals). You don't need to use the word "limit." You can say: "What number is it trying to reach, even if it never finishes writing?"
-
-### Pulling It Together (Minutes 30–40)
-
-Present all four proofs side by side. Ask: "Which proof convinced you the most? Which do you still doubt?" The fact that multiple independent methods produce the same conclusion is itself a lesson about mathematical certainty.
-
-**EAL move:** Number the four proofs 1–4 on the board. Students hold up fingers for which convinced them most. No English needed.
-
-### What You Are Listening For
-
-- "That's not possible": the productive disbelief that drives mathematical inquiry
-- "But what about 0.000...1?": the key misconception to address, gently
-- Students trying to break the proof: this is what mathematicians do; praise it
-
----
+- [Fractions worksheet generator](/worksheets/number/fractions/): simplifying fractions such as \\(\frac{18}{99}\\), with answer keys.
+- [Decimals worksheet generator](/worksheets/number/decimals/): place value and decimal arithmetic.
+- [Fractions, decimals and percentages explained](/resources/understand-fractions-decimals-and-percentages/): moving between the three forms.
+- [Which Fractions Terminate?](/resources/which-fractions-terminate/): the companion investigation on which fractions give recurring decimals.
+- [The Million Dollar Question](/resources/the-million-dollar-question-number-sense/): powers of ten at the other end of the scale.
 
 ## Assessment Alignment
 
-| Task | MYP Criterion | Descriptor |
+| Task | MYP Criterion | Strand |
 |------|--------------|-----------|
-| Parts A and B | Criterion A | Knowing and understanding: applying properties of decimals and fractions precisely |
-| Part C | Criterion C | Communicating: evaluating mathematical arguments and identifying flaws precisely |
-| Part D | Criterion C | Communicating: constructing and presenting mathematical proof for a non-specialist audience |
+| Part A | Criterion C | i and ii. Notation for recurring decimals; a table and zoomed number lines |
+| Part B | Criterion C | iii. Move between decimal and fraction forms |
+| Parts C and D | Criterion C | iv. Judge and complete lines of reasoning |
+| Part E | Criterion C | iv and v. A complete, coherent, concise argument in a logical structure |
+| Part F | Criterion C | iii and iv. Extension: further arguments and representations |
 
 ---
 
-> **The bigger idea:** 0.999... = 1 is not a curiosity. It is a window into the logical structure of the real numbers: the system that underlies all of calculus, analysis, and modern mathematics. The fact that the same number can have more than one decimal representation is a feature of how our number system is built, not a bug. A student who truly understands why 0.999... = 1 has a deeper understanding of what a number *is* than most people will ever develop.
+> **The bigger idea:** 0.999... = 1 is a window into what a number is. The same number can have more than one decimal name, and a decimal with "..." is defined by where its partial sums are heading. A student who can explain why the gap must be zero has met the idea at the heart of limits and calculus.

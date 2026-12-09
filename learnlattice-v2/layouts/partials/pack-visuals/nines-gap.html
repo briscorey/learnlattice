@@ -1,0 +1,59 @@
+{{- /* 0.999... = 1: three zoomed number lines, each the last tenth of the one above: 0 to 1 (0.9 marked, gap 0.1),
+     0.9 to 1 (0.99, gap 0.01), 0.99 to 1 (0.999, gap 0.001). Funnels show each zoom; the coloured gap is drawn on each
+     line. The pill gives the conclusion: the gap is below every 1/10ⁿ, so 0.999... = 1.
+     Scale: each line x = 40 to 320 in ten parts of 28; the partial sum sits at x = 292.
+     pack-check: "| 1 | 0.9 | 0.1 |" "| 2 | 0.99 | 0.01 |" "| 3 | 0.999 | 0.001 |" "The gap is 0, and" */ -}}
+<style>
+.pk--nines-gap{--pk-c:#1F6FB2;--pk-c2:#C0186A;--pk-w:#E3F0FB}
+html.dark .pk--nines-gap{--pk-c:#8CBDEB;--pk-c2:#F39AC4;--pk-w:rgba(140,189,235,.14)}
+.pv-ng .ng-line{stroke:var(--pv-ink);stroke-width:2.2;stroke-linecap:round}
+.pv-ng .ng-tick{stroke:var(--pv-muted);stroke-width:1.2}
+.pv-ng .ng-end{font-size:12.5px;fill:var(--pv-muted)}
+.pv-ng .ng-mk{stroke:var(--pv-paper);stroke-width:2}
+.pv-ng .ng-mk--a{fill:var(--pv-a)}.pv-ng .ng-mk--b{fill:var(--pv-b)}.pv-ng .ng-mk--c{fill:var(--pv-c)}
+.pv-ng .ng-mkt{font-size:13.5px;font-weight:700}
+.pv-ng .ng-mkt--a,.pv-ng .ng-gapt--a{fill:var(--pv-a)}.pv-ng .ng-mkt--b,.pv-ng .ng-gapt--b{fill:var(--pv-b)}.pv-ng .ng-mkt--c,.pv-ng .ng-gapt--c{fill:var(--pv-c)}
+.pv-ng .ng-gap{stroke-width:7;stroke-linecap:round;stroke-dasharray:1}
+.pv-ng .ng-gap--a{stroke:var(--pv-a)}.pv-ng .ng-gap--b{stroke:var(--pv-b)}.pv-ng .ng-gap--c{stroke:var(--pv-c)}
+.pv-ng .ng-gapt{font-size:15px;font-weight:700}
+.pv-ng .ng-fun{stroke:none;fill-opacity:.14}
+.pv-ng .ng-fun--b{fill:var(--pv-b)}.pv-ng .ng-fun--c{fill:var(--pv-c)}
+.pv-ng .ng-head{font-size:13px;font-weight:700;fill:var(--pv-ink)}
+.pv-ng .pv-pill{fill:var(--pv-d)}
+.pv.is-armed .ng-gap{animation:pvDraw .6s cubic-bezier(.4,0,.2,1) var(--d) both}
+</style>
+<div class="pv pv-ng" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-ng-t pv-ng-d">
+    <title id="pv-ng-t">Zooming in on the gap between 0.999... and 1</title>
+    <desc id="pv-ng-d">Three number lines, each one a ten times zoom of the last tenth of the line above. On the first, from 0 to 1, 0.9 leaves a gap of 0.1. On the second, from 0.9 to 1, 0.99 leaves a gap of 0.01. On the third, from 0.99 to 1, 0.999 leaves a gap of 0.001. With n nines the gap is 1 over 10 to the n, and 0.999... has more nines than any of them, so its gap is smaller than every one: the gap is 0 and 0.999... equals 1.</desc>
+    <text class="ng-head pv-a" style="--d:.05s" x="40" y="24">Zoom in ×10 each time</text>
+    <g class="pv-a" style="--d:0.3s">
+      <line class="ng-line" x1="40" x2="320" y1="70" y2="70"/><line class="ng-tick" x1="68.0" x2="68.0" y1="65" y2="75"/><line class="ng-tick" x1="96.0" x2="96.0" y1="65" y2="75"/><line class="ng-tick" x1="124.0" x2="124.0" y1="65" y2="75"/><line class="ng-tick" x1="152.0" x2="152.0" y1="65" y2="75"/><line class="ng-tick" x1="180.0" x2="180.0" y1="65" y2="75"/><line class="ng-tick" x1="208.0" x2="208.0" y1="65" y2="75"/><line class="ng-tick" x1="236.0" x2="236.0" y1="65" y2="75"/><line class="ng-tick" x1="264.0" x2="264.0" y1="65" y2="75"/><line class="ng-tick" x1="292.0" x2="292.0" y1="65" y2="75"/>
+      <text class="ng-end" x="40" y="92" text-anchor="middle">0</text><text class="ng-end" x="320" y="92" text-anchor="middle">1</text>
+      <circle class="ng-mk ng-mk--a" cx="292" cy="70" r="5.5"/><text class="ng-mkt ng-mkt--a" x="292" y="58" text-anchor="middle">0.9</text>
+    </g>
+    <line class="ng-gap ng-gap--a" style="--d:0.70s" pathLength="1" x1="292" x2="320" y1="70" y2="70"/>
+    <text class="ng-gapt ng-gapt--a pv-a" style="--d:0.90s" x="330" y="75">gap 0.1</text>
+    <polygon class="ng-fun ng-fun--b pv-a" style="--d:0.9s" points="292,73 320,73 320,137 40,137"/>
+    <g class="pv-a" style="--d:1.3s">
+      <line class="ng-line" x1="40" x2="320" y1="140" y2="140"/><line class="ng-tick" x1="68.0" x2="68.0" y1="135" y2="145"/><line class="ng-tick" x1="96.0" x2="96.0" y1="135" y2="145"/><line class="ng-tick" x1="124.0" x2="124.0" y1="135" y2="145"/><line class="ng-tick" x1="152.0" x2="152.0" y1="135" y2="145"/><line class="ng-tick" x1="180.0" x2="180.0" y1="135" y2="145"/><line class="ng-tick" x1="208.0" x2="208.0" y1="135" y2="145"/><line class="ng-tick" x1="236.0" x2="236.0" y1="135" y2="145"/><line class="ng-tick" x1="264.0" x2="264.0" y1="135" y2="145"/><line class="ng-tick" x1="292.0" x2="292.0" y1="135" y2="145"/>
+      <text class="ng-end" x="40" y="162" text-anchor="middle">0.9</text><text class="ng-end" x="320" y="162" text-anchor="middle">1</text>
+      <circle class="ng-mk ng-mk--b" cx="292" cy="140" r="5.5"/><text class="ng-mkt ng-mkt--b" x="292" y="128" text-anchor="middle">0.99</text>
+    </g>
+    <line class="ng-gap ng-gap--b" style="--d:1.70s" pathLength="1" x1="292" x2="320" y1="140" y2="140"/>
+    <text class="ng-gapt ng-gapt--b pv-a" style="--d:1.90s" x="330" y="145">gap 0.01</text>
+    <polygon class="ng-fun ng-fun--c pv-a" style="--d:1.8s" points="292,143 320,143 320,207 40,207"/>
+    <g class="pv-a" style="--d:2.3s">
+      <line class="ng-line" x1="40" x2="320" y1="210" y2="210"/><line class="ng-tick" x1="68.0" x2="68.0" y1="205" y2="215"/><line class="ng-tick" x1="96.0" x2="96.0" y1="205" y2="215"/><line class="ng-tick" x1="124.0" x2="124.0" y1="205" y2="215"/><line class="ng-tick" x1="152.0" x2="152.0" y1="205" y2="215"/><line class="ng-tick" x1="180.0" x2="180.0" y1="205" y2="215"/><line class="ng-tick" x1="208.0" x2="208.0" y1="205" y2="215"/><line class="ng-tick" x1="236.0" x2="236.0" y1="205" y2="215"/><line class="ng-tick" x1="264.0" x2="264.0" y1="205" y2="215"/><line class="ng-tick" x1="292.0" x2="292.0" y1="205" y2="215"/>
+      <text class="ng-end" x="40" y="232" text-anchor="middle">0.99</text><text class="ng-end" x="320" y="232" text-anchor="middle">1</text>
+      <circle class="ng-mk ng-mk--c" cx="292" cy="210" r="5.5"/><text class="ng-mkt ng-mkt--c" x="292" y="198" text-anchor="middle">0.999</text>
+    </g>
+    <line class="ng-gap ng-gap--c" style="--d:2.70s" pathLength="1" x1="292" x2="320" y1="210" y2="210"/>
+    <text class="ng-gapt ng-gapt--c pv-a" style="--d:2.90s" x="330" y="215">gap 0.001</text>
+    <g class="pv-a pv-pop" style="--d:3.3s">
+      <rect class="pv-pill" x="18" y="250" width="364" height="40" rx="20"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="276" text-anchor="middle">gap &lt; 1/10ⁿ for every n, so 0.999... = 1</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the zooming number line animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
