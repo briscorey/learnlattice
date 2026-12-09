@@ -85,6 +85,10 @@ COPY = {
               "board": "Ratio and proportion"},
     "fractions": {"how": "See it, then do it", "keywords": "unlike denominators, dividing fractions, keep change flip, mixed numbers",
                   "board": "Fractions"},
+    "order-of-operations": {"how": "One step at a time, in colour", "keywords": "order of operations, BIDMAS, BODMAS, PEMDAS, parentheses and exponents, insert brackets",
+                           "board": "Order of operations (PEMDAS, BIDMAS)"},
+    "factors-and-multiples": {"how": "Every prime in its own colour", "keywords": "prime factorization, factor trees, greatest common factor (GCF), least common multiple (LCM), prime numbers",
+                              "board": "Factors, multiples, GCF and LCM"},
 }
 # Pinterest board for each branch in data/worksheets.yaml (Mixed revision is algebra revision)
 BRANCH_BOARD = {"Number": "Middle school math: fractions, percent and ratio"}

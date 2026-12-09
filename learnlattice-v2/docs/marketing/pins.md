@@ -311,3 +311,47 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Link:** https://learnlattice.org/worksheets/number/fractions/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=fractions-2
 - **Alt text:** Worked example in steps: 4 ÷ 1/4 = 16, with the common mistake 1
 - **Boards:** Free maths worksheets with answer keys; Fractions; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+## Order of operations (BIDMAS)
+
+### order-of-operations-1.png
+
+![Order of operations (BIDMAS) worksheet generator: a bronze, silver and gold question with answers, for example 7 + 5 × 11 = 62](../../static/img/pins/order-of-operations-1.png)
+
+- **Title** (82/100): Free Order of Operations (BIDMAS) Worksheet Generator with Answer Key (Grades 5–7)
+- **Description** (493/500): Free order of operations (BIDMAS) worksheets in one click, at three levels (Bronze: Two operations, left to right; Silver: Brackets and powers; Gold: Nested brackets, fraction bars, insert brackets). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: 7 + 5 × 11 = 62. Grades 5–7. MYP Years 1–2, GCSE, Common Core 5.OA.A.1, 6.EE.A.1. Also: order of operations, BIDMAS, BODMAS, PEMDAS, parentheses and.
+- **Link:** https://learnlattice.org/worksheets/number/order-of-operations/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=order-of-operations-1
+- **Alt text:** Order of operations (BIDMAS) worksheet generator: a bronze, silver and gold question with answers, for example 7 + 5 × 11 = 62
+- **Boards:** Free maths worksheets with answer keys; Order of operations (PEMDAS, BIDMAS); Middle school math: fractions, percent and ratio; MYP Mathematics
+
+### order-of-operations-2.png
+
+![Worked example in steps: 10 − 4 + 2 = 8, with the common mistake 4](../../static/img/pins/order-of-operations-2.png)
+
+- **Title** (79/100): One Step at a Time, in Colour: Worked Example and a Common Mistake (Grades 5–7)
+- **Description** (447/500): One step at a time, in colour: a worked example, step by step. 10 − 4 + 2 = 8. A common mistake is 4; the online mode's hint: You did + before −. A and S share a step: work + and − left to right. Start with 10 − 4. From a free order of operations (BIDMAS) worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 5–7. Order of operations, BIDMAS, BODMAS, PEMDAS, parentheses and exponents, insert brackets.
+- **Link:** https://learnlattice.org/worksheets/number/order-of-operations/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=order-of-operations-2
+- **Alt text:** Worked example in steps: 10 − 4 + 2 = 8, with the common mistake 4
+- **Boards:** Free maths worksheets with answer keys; Order of operations (PEMDAS, BIDMAS); Middle school math: fractions, percent and ratio; MYP Mathematics
+
+## Factors, multiples and primes
+
+### factors-and-multiples-1.png
+
+![Factors, multiples and primes worksheet generator: a bronze, silver and gold question with answers, for example List all the factors of 48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48](../../static/img/pins/factors-and-multiples-1.png)
+
+- **Title** (83/100): Free Factors, Multiples and Primes Worksheet Generator with Answer Key (Grades 5–7)
+- **Description** (498/500): Free factors, multiples and primes worksheets in one click, at three levels (Bronze: Factors, multiples, primes; Silver: Factor trees, HCF and LCM; Gold: Word problems, HCF and LCM backwards). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: List all the factors of 48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48. Grades 5–7. MYP Years 1–2, GCSE, Common Core 4.OA.B.4, 6.NS.B.4. Also: prime factorization, factor.
+- **Link:** https://learnlattice.org/worksheets/number/factors-and-multiples/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=factors-and-multiples-1
+- **Alt text:** Factors, multiples and primes worksheet generator: a bronze, silver and gold question with answers, for example List all the factors of 48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48
+- **Boards:** Free maths worksheets with answer keys; Factors, multiples, GCF and LCM; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+### factors-and-multiples-2.png
+
+![Worked example in steps: List the multiples of 5 between 25 and 45: 30, 35, 40, with the common mistake 5, 35, 40](../../static/img/pins/factors-and-multiples-2.png)
+
+- **Title** (79/100): Every Prime in Its Own Colour: Worked Example and a Common Mistake (Grades 5–7)
+- **Description** (432/500): Every prime in its own colour: a worked example, step by step. List the multiples of 5 between 25 and 45: 30, 35, 40. A common mistake is 5, 35, 40. The online mode explains why. From a free factors, multiples and primes worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 5–7. Prime factorization, factor trees, greatest common factor (GCF), least common multiple (LCM), prime numbers.
+- **Link:** https://learnlattice.org/worksheets/number/factors-and-multiples/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=factors-and-multiples-2
+- **Alt text:** Worked example in steps: List the multiples of 5 between 25 and 45: 30, 35, 40, with the common mistake 5, 35, 40
+- **Boards:** Free maths worksheets with answer keys; Factors, multiples, GCF and LCM; Middle school math: fractions, percent and ratio; MYP Mathematics

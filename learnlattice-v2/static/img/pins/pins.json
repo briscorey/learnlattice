@@ -62,6 +62,21 @@
    },
    "url": "/worksheets/algebra/factorising/"
   },
+  "factors-and-multiples": {
+   "pins": {
+    "factors-and-multiples-1.png": {
+     "bytes": 72233,
+     "model": "8d0b18fcf9db4291",
+     "png": "a220a226f5e5a730"
+    },
+    "factors-and-multiples-2.png": {
+     "bytes": 64685,
+     "model": "dc6b438611bf7924",
+     "png": "79424a4585884160"
+    }
+   },
+   "url": "/worksheets/number/factors-and-multiples/"
+  },
   "fractions": {
    "pins": {
     "fractions-1.png": {
@@ -121,6 +136,21 @@
     }
    },
    "url": "/worksheets/algebra/nth-term/"
+  },
+  "order-of-operations": {
+   "pins": {
+    "order-of-operations-1.png": {
+     "bytes": 70626,
+     "model": "dbede84d23131e93",
+     "png": "6b401fe2ab665815"
+    },
+    "order-of-operations-2.png": {
+     "bytes": 60426,
+     "model": "8a01f72191185021",
+     "png": "2a2edf7e3c670541"
+    }
+   },
+   "url": "/worksheets/number/order-of-operations/"
   },
   "percentages": {
    "pins": {

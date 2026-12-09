@@ -1,0 +1,27 @@
+# Worked examples on the factors and multiples generator page. The generated questions are checked by
+# tests/worksheets-factors-and-multiples.test.js; these pin the page text.
+- page: worksheets/number/factors-and-multiples
+  what: "Example 1: the factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18, 36 (9 of them, odd because 36 = 6 × 6)"
+  compute: "len([d for d in range(1, 37) if 36 % d == 0])"
+  expect: "9"
+  contains: ["1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6 (5 does not divide 36)", "the factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18, 36", "4 × 9 = 36"]
+- page: worksheets/number/factors-and-multiples
+  what: "Example 2: multiples of 7; among 1, 21, 23, 25, 27, 29 only 23 and 29 are prime"
+  compute: "max(n for n in [1, 21, 23, 25, 27, 29] if n > 1 and all(n % d for d in range(2, n))) if [n for n in [1, 21, 23, 25, 27, 29] if n > 1 and all(n % d for d in range(2, n))] == [23, 29] and 21 == 3 * 7 and 27 == 3 * 9 else 0"
+  expect: "29"
+  contains: ["7, 14, 21, 28, 35", "23 and 29. 21 = 3 × 7, 25 = 5 × 5 and 27 = 3 × 9"]
+- page: worksheets/number/factors-and-multiples
+  what: "Example 3: 60 = 6 × 10 = 2 × 2 × 3 × 5 = 2² × 3 × 5; 4 × 3 × 5 = 60 but 4 is not prime"
+  compute: "2 ** 2 * 3 * 5 if 6 * 10 == 60 and 4 * 3 * 5 == 60 else 0"
+  expect: "60"
+  contains: ["6 = 2 × 3 and 10 = 2 × 5", "60 = 2 × 2 × 3 × 5 = **2² × 3 × 5**", "4 = 2 × 2"]
+- page: worksheets/number/factors-and-multiples
+  what: "Example 4: HCF(60, 72) = 2 × 2 × 3 = 12, LCM = 360, 60 × 72 = 4320"
+  compute: "60 * 72 // math.gcd(60, 72) if math.gcd(60, 72) == 2 * 2 * 3 == 12 and 60 * 72 == 4320 and 5 * 2 * 2 * 3 * 2 * 3 == 360 else 0"
+  expect: "360"
+  contains: ["72 = 2 × 2 × 2 × 3 × 3", "2 × 2 × 3 = 12", "5 × 2 × 2 × 3 × 2 × 3 = 360", "LCM = 4320. That is 60 × 72"]
+- page: worksheets/number/factors-and-multiples
+  what: "Example 5: buses every 12 and 18 minutes from 9:00 meet at 9:36; 24 and 36 make 12 packs; HCF 6, LCM 72, 18 -> 24"
+  compute: "12 * 18 // math.gcd(12, 18) if math.gcd(24, 36) == 12 and 6 * 72 // 18 == 24 and math.gcd(18, 24) == 6 and 18 * 24 // 6 == 72 else 0"
+  expect: "36"
+  contains: ["2 × 2 × 3 × 3 = 36, so they next leave together at 9:36", "share 2 × 2 × 3 = 12, so 12 packs", "6 × 72 = 432, and 432 ÷ 18 = 24"]
