@@ -1,7 +1,7 @@
 {{- /* Science assessment task bank hub (/assessment/myp-science-assessment-tasks/).
      Lists every live resource page with `task_bank: "science-bc"`, grouped by `bank_criterion` ("B", "C", "D"),
      so a new task appears here by its own front matter alone: nobody edits this page to add one.
-     Each card shows the task's summary_card diagram (pack-visuals/<visual>.html) when it has one,
+     Each card shows a light criterion tile (diagrams stay on the task pages to keep the hub under its size budget),
      its criterion, grades and subject, and links to the task, its Word pack and its virtual lab (`lab`). */ -}}
 {{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/pack.css") }}{{ partial "css.html" (dict "page" . "href" "/css/task-bank.css") }}{{ end }}
 {{ define "main" }}
@@ -53,11 +53,8 @@
       {{- $name := $p.Title }}{{ with findRESubmatch `^(.+?): MYP .+$` $p.Title 1 }}{{ $name = index (index . 0) 1 }}{{ end -}}
       {{- $docx := "" }}{{ with $p.Params.pack_docx }}{{ if fileExists (printf "static/%s" (strings.TrimPrefix "/" .)) }}{{ $docx = . }}{{ end }}{{ end }}
       <article class="tb-card tb-card--{{ $subject | urlize }}">
-        {{- with $p.Params.summary_card }}{{ with .visual }}
-        <div class="tb-vis">{{ partial (printf "pack-visuals/%s.html" .) $p }}</div>
-        {{- end }}{{ else }}
-        <div class="tb-vis tb-vis--plain" aria-hidden="true"><span>{{ $c }}</span></div>
-        {{- end }}
+        {{- $icon := index (dict "physics" "⚡" "biology" "🌿" "chemistry" "⚗️" "earth-science" "🌋" "ecology" "🐝" "space-science" "🪐") ($subject | urlize) | default "🔬" }}
+        <div class="tb-vis tb-vis--plain" aria-hidden="true"><span>{{ $c }}</span><b>{{ $icon }}</b></div>
         <div class="tb-body">
           <ul class="tb-chips">
             <li class="tb-chip tb-chip--crit">Criterion {{ $c }}</li>
