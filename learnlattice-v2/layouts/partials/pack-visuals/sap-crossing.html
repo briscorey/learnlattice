@@ -1,0 +1,72 @@
+{{- /* Sap crossing: left, two potato cells. In water (top) blue arrows carry water in and the membrane swells against
+     the wall (turgid); in 1.0 mol/dm³ sucrose (bottom) red arrows carry water out and the membrane pulls away
+     (plasmolysed). Right: mean percentage change against sucrose concentration after 30 minutes (Table 1 means,
+     solid points) and overnight (Table 2, open points), each with the lab model curve (static/js/labs/osmosis.js).
+     Both curves cross zero at about 0.30 mol/dm³, which is ringed.
+     Scale: x = 180 + 200 × concentration, y = 150 − 5 × % change.
+     pack-check: "| 0.6 | −8.2 | −1.6 (anomaly) | −7.0 | −7.6 |" "| Mean change (%) | +14.9 | +5.0 | −5.8 | −14.0 | −20.6 | −22.3 |" "0.2 + 0.2 × 2.8 ÷ (2.8 + 2.8) = 0.30 mol/dm³" */ -}}
+{{- $m30 := slice 7.7 2.8 -2.8 -7.6 -10.7 -12.1 -}}
+{{- $mon := slice 14.9 5.0 -5.8 -14.0 -20.6 -22.3 -}}
+<style>
+.pk--sap-crossing{--pk-c:#16A34A;--pk-c2:#7C3AED;--pk-w:#DCFCE7}
+html.dark .pk--sap-crossing{--pk-c:#86EFAC;--pk-c2:#C4B5FD;--pk-w:rgba(134,239,172,.14)}
+.pv-sc .sc-wall{fill:#BBF7D0;stroke:#15803D;stroke-width:3}
+html.dark .pv-sc .sc-wall{fill:rgba(134,239,172,.18)}
+.pv-sc .sc-mem{fill:#FEF3C7;stroke:#B45309;stroke-width:1.6;transform-box:fill-box;transform-origin:center}
+html.dark .pv-sc .sc-mem{fill:rgba(254,243,199,.25)}
+.pv.is-armed .sc-in{animation:scSwell 1.6s ease-in-out .6s both}
+.pv.is-armed .sc-out{animation:scShrink 1.6s ease-in-out .6s both}
+@keyframes scSwell{from{transform:scale(.86)}to{transform:none}}
+@keyframes scShrink{from{transform:scale(1.15)}to{transform:none}}
+.pv-sc .sc-vac{fill:#93C5FD;opacity:.7}
+.pv-sc .sc-arr{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pv.is-armed .sc-arr{animation:scFlow 1s linear var(--d) 3 both}
+@keyframes scFlow{from{opacity:0;transform:translateX(var(--fx))}50%{opacity:1}to{opacity:0;transform:none}}
+.pv-sc .sc-curve{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1}
+.pv.is-armed .sc-curve{animation:pvDraw 1.1s ease-out var(--d) both}
+.pv-sc .sc-zero{stroke:var(--pv-muted);stroke-width:1.4;stroke-dasharray:5 4}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-sc" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-sc-t pv-sc-d">
+    <title id="pv-sc-t">Finding the concentration inside potato cells</title>
+    <desc id="pv-sc-d">In pure water, water moves into a potato cell by osmosis and the cell swells against its wall. In strong sucrose solution water moves out and the membrane pulls away from the wall. A graph of mean percentage change in mass against sucrose concentration falls from +7.7% to −12.1% after 30 minutes and from +14.9% to −22.3% overnight. Both curves cross zero at about 0.30 mol/dm³, the concentration of the cell sap.</desc>
+    <text class="pv-small pv-strong" x="78" y="16" text-anchor="middle" style="font-size:11.5px;fill:#2563EB">in water: turgid</text>
+    <rect class="sc-wall" x="30" y="24" width="96" height="86" rx="10"/>
+    <rect class="sc-mem sc-in" x="35" y="29" width="86" height="76" rx="8"/>
+    <rect class="sc-vac" x="48" y="42" width="60" height="50" rx="18"/>
+    {{- range $k := seq 0 2 }}
+    <path class="sc-arr" style="--d:{{ printf "%.2f" (add 0.4 (mul 0.3 (float $k))) }}s;--fx:-14px;stroke:#2563EB" d="M8 {{ add 44 (mul $k 22) }} h16 m-5 -5 l5 5 l-5 5"/>
+    {{- end }}
+    <text class="pv-small pv-strong" x="78" y="146" text-anchor="middle" style="font-size:11.5px;fill:#DC2626">in 1.0 mol/dm³: plasmolysed</text>
+    <rect class="sc-wall" x="30" y="154" width="96" height="86" rx="10"/>
+    <rect class="sc-mem sc-out" x="50" y="172" width="56" height="50" rx="16"/>
+    <rect class="sc-vac" x="62" y="184" width="32" height="26" rx="10"/>
+    {{- range $k := seq 0 2 }}
+    <path class="sc-arr" style="--d:{{ printf "%.2f" (add 0.4 (mul 0.3 (float $k))) }}s;--fx:-14px;stroke:#DC2626" d="M132 {{ add 174 (mul $k 22) }} h16 m-5 -5 l5 5 l-5 5"/>
+    {{- end }}
+    <text class="pv-small pv-muted" x="78" y="262" text-anchor="middle" style="font-size:10px">wall (green) · membrane (gold)</text>
+    <text class="pv-small pv-muted" x="78" y="276" text-anchor="middle" style="font-size:10px">vacuole of cell sap (blue)</text>
+
+    <text class="pv-small pv-strong" x="176" y="16" style="font-size:11.5px">% change vs sucrose (mol/dm³)</text>
+    <line class="pv-axis" x1="176" x2="176" y1="30" y2="276"/>
+    <line class="sc-zero" x1="176" x2="392" y1="150" y2="150"/>
+    <g class="pv-small pv-muted" style="font-size:10px"><text x="172" y="79" text-anchor="end">+15</text><text x="172" y="154" text-anchor="end">0</text><text x="172" y="254" text-anchor="end">−20</text>
+    {{- range $i, $c := slice "0" "0.2" "0.4" "0.6" "0.8" "1.0" }}<text x="{{ add 180 (mul $i 40) }}" y="290" text-anchor="middle">{{ $c }}</text>{{ end }}</g>
+    <path class="sc-curve" style="--d:1.8s;stroke:#16A34A" pathLength="1" d="M180.0 111.9 L190.0 117.0 L200.0 122.7 L210.0 129.0 L220.0 135.7 L230.0 142.8 L240.0 150.0 L250.0 157.2 L260.0 164.3 L270.0 171.0 L280.0 177.3 L290.0 183.0 L300.0 188.1 L310.0 192.7 L320.0 196.6 L330.0 200.0 L340.0 202.8 L350.0 205.2 L360.0 207.2 L370.0 208.8 L380.0 210.2"/>
+    <path class="sc-curve" style="--d:3.4s;stroke:#7C3AED" pathLength="1" d="M180.0 77.7 L190.0 87.4 L200.0 98.3 L210.0 110.2 L220.0 122.9 L230.0 136.3 L240.0 150.0 L250.0 163.7 L260.0 177.1 L270.0 189.8 L280.0 201.7 L290.0 212.6 L300.0 222.3 L310.0 230.9 L320.0 238.3 L330.0 244.7 L340.0 250.1 L350.0 254.6 L360.0 258.3 L370.0 261.5 L380.0 264.0"/>
+    {{- range $i, $v := $m30 }}
+    <circle class="pv-a pv-pop" style="--d:{{ printf "%.2f" (add 1.2 (mul 0.12 (float $i))) }}s;fill:#16A34A;stroke:var(--pv-paper);stroke-width:1.5" cx="{{ add 180 (mul $i 40) }}" cy="{{ printf "%.1f" (sub 150.0 (mul 5.0 $v)) }}" r="4.5"/>
+    {{- end }}
+    {{- range $i, $v := $mon }}
+    <circle class="pv-a pv-pop" style="--d:{{ printf "%.2f" (add 2.8 (mul 0.12 (float $i))) }}s;fill:var(--pv-paper);stroke:#7C3AED;stroke-width:2.2" cx="{{ add 180 (mul $i 40) }}" cy="{{ printf "%.1f" (sub 150.0 (mul 5.0 $v)) }}" r="4.5"/>
+    {{- end }}
+    <g class="pv-a" style="--d:2.4s"><circle cx="314" cy="180" r="4" fill="#16A34A"/><text x="322" y="184" style="font-size:10.5px;font-weight:700;fill:#16A34A">30 minutes</text></g>
+    <g class="pv-a" style="--d:4.2s"><circle cx="300" cy="80" r="4" fill="var(--pv-paper)" stroke="#7C3AED" stroke-width="2"/><text x="308" y="84" style="font-size:10.5px;font-weight:700;fill:#7C3AED">overnight</text></g>
+    <g class="pv-a pv-pop" style="--d:4.8s"><circle cx="240" cy="150" r="10" fill="none" stroke="#DC2626" stroke-width="2.4"/></g>
+    <g class="pv-a" style="--d:5s"><line x1="240" y1="160" x2="246" y2="232" stroke="#DC2626" stroke-width="1.6"/><rect x="186" y="232" width="122" height="20" rx="10" fill="#DC2626"/><text x="247" y="246" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#fff">cell sap ≈ 0.30 mol/dm³</text></g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the osmosis animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>
