@@ -102,14 +102,9 @@
   expect: "0.159"
   fmt: ".3f"
 - page: resources/btc-the-rope-around-the-earth
-  what: Pi-measurement template items removed; answer sits in a teacher-only block
-  contains: ["Solution (teacher only)"]
+  what: Pi-measurement template items removed (the answer now sits in the Answers and Marking Guide, pinned in w1e.yaml)
+  contains: ["## Answers and Marking Guide"]
   forbid: ["Why did every group get a slightly different value for pi?", "Measurement error means the experiment failed", "Pi is exactly 3.14"]
-- page: resources/btc-the-rope-around-the-earth
-  what: Quick check diameter from circumference 314 cm with pi = 3.14
-  compute: "314/3.14"
-  expect: "100"
-  fmt: ".0f"
 - page: resources/how-far-is-a-light-year
   what: Teacher block closing tag not indented (indented closing div renders as a code block)
   forbid: ["\n\n    </div>\n"]

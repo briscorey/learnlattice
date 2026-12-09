@@ -1,0 +1,101 @@
+{{- /* Teacher guide under a game, for game pages with a `game_card` front-matter block (Cell Explorer first).
+     A colourful summary card (animated cell, chips, what students do, how to run it, curriculum links, buttons to
+     the recording sheet and related labs), then the page's own content in full. Context: the page.
+     game_card keys: time, steps (3), run ("0–8 min: ..." items), curriculum (short strings),
+     links ({label, url, note}). The Word download shows only when pack_docx exists. */ -}}
+{{- $gc := .Params.game_card -}}
+{{- $grades := slice -}}
+{{- range .Params.year_levels }}{{ with findRESubmatch `^Grade (\d+)$` . 1 }}{{ $grades = $grades | append (int (index (index . 0) 1)) }}{{ end }}{{ end -}}
+{{- $grades = sort $grades -}}
+{{- $gradeText := "" -}}
+{{- if eq (len $grades) 1 }}{{ $gradeText = printf "Grade %d" (index $grades 0) }}{{ else if gt (len $grades) 1 }}{{ $gradeText = printf "Grades %d–%d" (index $grades 0) (index (last 1 $grades) 0) }}{{ end -}}
+{{- $docx := "" -}}{{- $size := "" -}}
+{{- with .Params.pack_docx -}}
+  {{- $f := printf "static/%s" (strings.TrimPrefix "/" .) -}}
+  {{- if fileExists $f -}}{{- $docx = . -}}{{- $size = printf "%d KB" (int (math.Ceil (div (float (os.Stat $f).Size) 1024.0))) -}}{{- end -}}
+{{- end -}}
+<style>
+.gg{--gg-a:#0E9F8E;--gg-b:#7c6cfc;--gg-c:#ff6b6b;--gg-d:#E0A100;--gg-e:#ee5a24;--gg-f:#fd79a8;--gg-ink:#14213D;--gg-muted:#5B6575;--gg-paper:#fff;max-width:1100px;margin:36px auto 56px;padding:0 20px;color:var(--gg-ink)}
+html.dark .gg{--gg-ink:#EEF2F6;--gg-muted:#A9B5C2;--gg-paper:#0f172a;--gg-d:#FFD93D}
+.gg-card{position:relative;border-radius:28px;padding:30px;background:linear-gradient(135deg,#E6FBF7 0%,#EEEBFF 45%,#FFE9EC 100%);border:1px solid #D7E3F4;box-shadow:0 18px 50px rgba(20,33,61,.09);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;overflow:hidden}
+html.dark .gg-card{background:linear-gradient(135deg,#0b2a2a 0%,#1d1a3d 50%,#3a1a24 100%);border-color:#334155}
+.gg-kicker{font:700 12px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gg-a);margin:0 0 10px}
+.gg h2.gg-title{font:700 clamp(26px,3vw,36px)/1.1 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;margin:0 0 12px;color:var(--gg-ink)}
+.gg-lede{font-size:16px;line-height:1.6;color:var(--gg-muted);margin:0 0 16px}
+.gg-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.gg-chip{padding:6px 13px;border-radius:999px;font-size:13px;font-weight:700;color:#fff}
+.gg-chip:nth-child(5n+1){background:#0E9F8E}.gg-chip:nth-child(5n+2){background:#6C5CE7}.gg-chip:nth-child(5n+3){background:#E0533D}.gg-chip:nth-child(5n+4){background:#C27A1E}.gg-chip:nth-child(5n+5){background:#C0186A}
+.gg-label{font:700 13px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gg-muted);margin:18px 0 10px}
+.gg-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.gg-steps li{display:flex;gap:12px;align-items:flex-start;background:var(--gg-paper);border-radius:14px;padding:11px 14px;box-shadow:0 2px 8px rgba(20,33,61,.06);font-size:15px;line-height:1.5;border-left:5px solid var(--gg-k)}
+.gg-steps li:nth-child(1){--gg-k:#0E9F8E}.gg-steps li:nth-child(2){--gg-k:#6C5CE7}.gg-steps li:nth-child(3){--gg-k:#E0533D}
+.gg-n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--gg-k);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.gg-run{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.gg-run li{background:var(--gg-paper);border-radius:14px;padding:12px;font-size:14px;line-height:1.45;border-top:5px solid var(--gg-k);box-shadow:0 2px 8px rgba(20,33,61,.06)}
+.gg-run li:nth-child(4n+1){--gg-k:#0E9F8E}.gg-run li:nth-child(4n+2){--gg-k:#6C5CE7}.gg-run li:nth-child(4n+3){--gg-k:#E0A100}.gg-run li:nth-child(4n+4){--gg-k:#C0186A}
+.gg-run b{display:block;color:var(--gg-k);font-size:13px;margin-bottom:3px}
+.gg-curr{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.gg-curr li{font-size:13.5px;padding:6px 12px;border-radius:10px;background:var(--gg-paper);border:1.5px dashed #9BB5D8}
+.gg-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.gg-btn{display:inline-flex;flex-direction:column;gap:2px;padding:12px 18px;border-radius:16px;text-decoration:none!important;color:#fff!important;font-weight:700;font-size:15px;box-shadow:0 6px 16px rgba(20,33,61,.15);transition:transform .15s}
+.gg-btn small{font-weight:400;font-size:12.5px;opacity:.92}
+.gg-btn:hover{transform:translateY(-2px)}
+.gg-btn:nth-child(4n+1){background:#0B7E71}.gg-btn:nth-child(4n+2){background:#5A4BD1}.gg-btn:nth-child(4n+3){background:#C2412D}.gg-btn:nth-child(4n+4){background:#9A5B12}
+.gg-vis{align-self:center;background:var(--gg-paper);border-radius:22px;padding:14px;box-shadow:0 10px 30px rgba(20,33,61,.1)}
+.gg-vis svg{width:100%;height:auto;display:block}
+.gg-vis figcaption{font-size:13px;color:var(--gg-muted);text-align:center;margin-top:6px}
+.gg-cell-bg{fill:#F2FBFF}
+html.dark .gg-cell-bg{fill:#0b1730}
+.gg-lbl{font:700 12px 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif}
+.gg-pulse{animation:ggPulse 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.gg-pulse.gg-d1{animation-delay:.4s}.gg-pulse.gg-d2{animation-delay:.8s}.gg-pulse.gg-d3{animation-delay:1.2s}.gg-pulse.gg-d4{animation-delay:1.6s}.gg-pulse.gg-d5{animation-delay:2s}
+@keyframes ggPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.gg-drift{animation:ggDrift 6s ease-in-out infinite}
+@keyframes ggDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-3px)}}
+@media (prefers-reduced-motion:reduce){.gg-pulse,.gg-drift{animation:none}}
+.gg-body{max-width:860px;margin:40px auto 0}
+.gg-body h2{margin-top:44px}
+.gg .gg-body table{display:table;width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+.gg .gg-body thead tr,.gg .gg-body th{background:#0E9F8E;color:#fff;text-align:left;padding:9px 11px}
+.gg .gg-body td{padding:9px 11px;border-bottom:1px solid #DCE6EF;vertical-align:top}
+.gg .gg-body tbody tr:nth-child(even) td{background:rgba(14,159,142,.07)}
+@media (max-width:820px){.gg-card{grid-template-columns:1fr;padding:22px}.gg-vis{order:-1}.gg .gg-body table{display:block;overflow-x:auto}}
+@media print{.game-page{display:none}.gg-card{box-shadow:none}.gg-actions{display:none}}
+</style>
+<section class="gg" aria-labelledby="gg-title">
+  <div class="gg-card">
+    <div>
+      <p class="gg-kicker">Teacher guide</p>
+      <h2 class="gg-title" id="gg-title">{{ with $gc.title }}{{ . }}{{ else }}Teach with {{ $.Title }}{{ end }}</h2>
+      {{ with $gc.lede }}<p class="gg-lede">{{ . }}</p>{{ end }}
+      <ul class="gg-chips" aria-label="At a glance">
+        {{ with $gradeText }}<li class="gg-chip">{{ . }}</li>{{ end }}
+        {{ with $gc.time }}<li class="gg-chip">{{ . }}</li>{{ end }}
+        {{ range $gc.chips }}<li class="gg-chip">{{ . }}</li>{{ end }}
+      </ul>
+      <h3 class="gg-label">What students do</h3>
+      <ol class="gg-steps">
+        {{ range $i, $s := $gc.steps }}<li><span class="gg-n" aria-hidden="true">{{ add $i 1 }}</span><span>{{ $s }}</span></li>{{ end }}
+      </ol>
+    </div>
+    <figure class="gg-vis">
+      {{ partial "game-guide-cell.html" . }}
+      <figcaption>The ten parts of the cell students explore, in the game's colours</figcaption>
+    </figure>
+    <div style="grid-column:1/-1">
+      <h3 class="gg-label">Run it in class</h3>
+      <ol class="gg-run">
+        {{ range $gc.run }}{{ $parts := split . ": " }}<li><b>{{ index $parts 0 }}</b>{{ delimit (after 1 $parts) ": " }}</li>{{ end }}
+      </ol>
+      <h3 class="gg-label">Curriculum links</h3>
+      <ul class="gg-curr">{{ range $gc.curriculum }}<li>{{ . }}</li>{{ end }}</ul>
+      <div class="gg-actions">
+        {{ with $docx }}<a class="gg-btn" href="{{ . }}" download><span>⬇ Recording sheet and quiz</span><small>Word document · .docx{{ with $size }} · {{ . }}{{ end }}</small></a>{{ end }}
+        {{ range $gc.links }}<a class="gg-btn" href="{{ .url }}"><span>{{ .label }}</span><small>{{ .note }}</small></a>{{ end }}
+      </div>
+    </div>
+  </div>
+  <div class="gg-body resource-content">
+    {{ .Content }}
+  </div>
+</section>

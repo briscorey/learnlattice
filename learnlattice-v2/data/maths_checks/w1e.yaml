@@ -1,0 +1,139 @@
+# Pins for the batch 5 w1e upgrades: four Building Thinking Classrooms tasks (Nim, rope around the Earth,
+# water jugs, crossing the river) and the Cell Explorer game page. Each compute re-derives the page's answer
+# (game positions by working backwards, jug amounts and river crossings by searching every move) instead of
+# restating it.
+
+# --- btc-nim-game (take 1, 2 or 3; last counter wins) ---
+- page: resources/btc-nim-game
+  what: Losing positions up to 20 by working backwards (take 1 to 3, last counter wins)
+  compute: "(lambda w: ', '.join(str(n) for n in range(1, 21) if not w[n]))((lambda R: R(R, [False], 1))(lambda R, w, n: w if n > 20 else R(R, w + [any(not w[n - k] for k in (1, 2, 3) if k <= n)], n + 1)))"
+  fmt: "s"
+  expect: "4, 8, 12, 16, 20"
+  contains: ["The losing positions are: 4, 8, 12, 16, 20", "| 4 | No | Any move loses |", "| 12 | No | Any move loses |"]
+- page: resources/btc-nim-game
+  what: First moves from 21 and 30, and 100 is a second-player win
+  compute: "[21 % 4, 30 % 4, 100 % 4]"
+  fmt: "Player 1 takes {0[0]} counter, leaving 20. From 30: the first player wins and takes {0[1]}, leaving 28. From 100: 100 is a multiple of 4"
+  expect: "Player 1 takes 1 counter, leaving 20. From 30: the first player wins and takes 2, leaving 28. From 100: 100 is a multiple of 4"
+- page: resources/btc-nim-game
+  what: Take 1 to 5 from 50, losing positions are multiples of 6
+  compute: "divmod(50, 6)"
+  fmt: "50 = {0[0]} × 6 + {0[1]}, so take {0[1]} and leave 48"
+  expect: "50 = 8 × 6 + 2, so take 2 and leave 48"
+  contains: ["the losing positions are the multiples of 6", "the losing positions are the multiples of k + 1"]
+- page: resources/btc-nim-game
+  what: Misère losing positions (taking the last counter loses), and 21 is one of them
+  compute: "(lambda w: ', '.join(str(n) for n in range(1, 14) if not w[n]))((lambda R: R(R, [True], 1))(lambda R, w, n: w if n > 21 else R(R, w + [any(not w[n - k] for k in (1, 2, 3) if k <= n)], n + 1)))"
+  fmt: "s"
+  expect: "1, 5, 9, 13"
+  contains: ["the losing positions are 1, 5, 9, 13", "**from 21 the first player loses**"]
+- page: resources/btc-nim-game
+  what: Take 1, 3 or 4 extension, losing positions up to 15
+  compute: "(lambda L: 'the losing positions ' + ', '.join(L[:-1]) + ' and ' + L[-1] + ' up to 15')([str(n) for n in range(1, 16) if not (lambda R: R(R, [False], 1))(lambda R, w, n: w if n > 15 else R(R, w + [any(not w[n - k] for k in (1, 3, 4) if k <= n)], n + 1))[n]])"
+  fmt: "s"
+  expect: "the losing positions 2, 7, 9 and 14 up to 15"
+
+# --- btc-the-rope-around-the-earth ---
+- page: resources/btc-the-rope-around-the-earth
+  what: Gap for 1 m of extra rope, independent of the radius
+  compute: "1 / (2 * math.pi)"
+  fmt: "The gap is 1 ÷ 2π ≈ {:.3f} m, about 16 cm"
+  expect: "The gap is 1 ÷ 2π ≈ 0.159 m, about 16 cm"
+- page: resources/btc-the-rope-around-the-earth
+  what: Part A table, basketball row (old radius, new radius, gap)
+  compute: "(0.75 / (2 * math.pi), 1.75 / (2 * math.pi), 1 / (2 * math.pi))"
+  fmt: "| Basketball | 0.75 | {0[0]:.4f} | {0[1]:.4f} | {0[2]:.3f} |"
+  expect: "| Basketball | 0.75 | 0.1194 | 0.2785 | 0.159 |"
+- page: resources/btc-the-rope-around-the-earth
+  what: Part A table, trampoline row
+  compute: "(10 / (2 * math.pi), 11 / (2 * math.pi), 1 / (2 * math.pi))"
+  fmt: "| Trampoline | 10 | {0[0]:.4f} | {0[1]:.4f} | {0[2]:.3f} |"
+  expect: "| Trampoline | 10 | 1.5915 | 1.7507 | 0.159 |"
+- page: resources/btc-the-rope-around-the-earth
+  what: Part A table, circular lake row
+  compute: "(1000 / (2 * math.pi), 1001 / (2 * math.pi), 1 / (2 * math.pi))"
+  fmt: "| Circular lake | 1000 | {0[0]:.4f} | {0[1]:.4f} | {0[2]:.3f} |"
+  expect: "| Circular lake | 1000 | 159.1549 | 159.3141 | 0.159 |"
+- page: resources/btc-the-rope-around-the-earth
+  what: Part A table, equator row (40,000 km)
+  compute: "(40000000 / (2 * math.pi), 40000001 / (2 * math.pi), 1 / (2 * math.pi))"
+  fmt: "| Equator | 40,000,000 | {0[0]:,.4f} | {0[1]:,.4f} | {0[2]:.3f} |"
+  expect: "| Equator | 40,000,000 | 6,366,197.7237 | 6,366,197.8828 | 0.159 |"
+- page: resources/btc-the-rope-around-the-earth
+  what: Extra rope to lift the rope 1 m all the way round
+  compute: "2 * math.pi"
+  fmt: "L = 2π ≈ {:.2f} m"
+  expect: "L = 2π ≈ 6.28 m"
+- page: resources/btc-the-rope-around-the-earth
+  what: Gap for 2 m of extra rope
+  compute: "2 / (2 * math.pi)"
+  fmt: "the gap doubles to {:.3f} m"
+  expect: "the gap doubles to 0.318 m"
+- page: resources/btc-the-rope-around-the-earth
+  what: Gap for 10 cm of extra rope
+  compute: "0.1 / (2 * math.pi)"
+  fmt: "0.1 ÷ 2π ≈ {:.3f} m"
+  expect: "0.1 ÷ 2π ≈ 0.016 m"
+- page: resources/btc-the-rope-around-the-earth
+  what: Gap for 50 cm of extra rope (tennis ball and Jupiter)
+  compute: "0.5 / (2 * math.pi)"
+  fmt: "0.5 ÷ 2π ≈ {:.3f} m"
+  expect: "0.5 ÷ 2π ≈ 0.080 m"
+- page: resources/btc-the-rope-around-the-earth
+  what: Tent-pole extension, height when 1 m of extra rope is pulled up at one point (R = 6371 km, bisection)
+  compute: "(lambda R0: (lambda B: B(B, 0.0, 1000.0, 80))(lambda B, lo, hi, n: (lo + hi) / 2 if n == 0 else (B(B, (lo + hi) / 2, hi, n - 1) if 2 * math.sqrt((R0 + (lo + hi) / 2) ** 2 - R0 ** 2) - 2 * R0 * math.acos(R0 / (R0 + (lo + hi) / 2)) < 1 else B(B, lo, (lo + hi) / 2, n - 1))))(6371000.0)"
+  fmt: "about {:.0f} m"
+  expect: "about 121 m"
+  forbid: ["Solution (teacher only)", "C = πd — the circumference"]
+
+# --- btc-the-water-jug-problem (fill, empty, pour; searched breadth first) ---
+- page: resources/btc-the-water-jug-problem
+  what: Fewest steps to 4 litres with 5 L and 3 L jugs (search of every fill, empty and pour)
+  compute: "(lambda mv: (lambda R: min(k for k in range(12) if any(4 in s for s in R(R, {(0, 0)}, k))))(lambda R, S, k: S if k == 0 else R(R, S | {t for s in S for t in mv(s)}, k - 1)))(lambda s: {(5, s[1]), (s[0], 3), (0, s[1]), (s[0], 0), (s[0] - min(s[0], 3 - s[1]), s[1] + min(s[0], 3 - s[1])), (s[0] + min(s[1], 5 - s[0]), s[1] - min(s[1], 5 - s[0]))})"
+  fmt: "d"
+  expect: "6"
+  contains: ["6 steps is the shortest route to 4 litres", "| 6 | Pour 5 L into 3 L (only 1 L fits) | **4** | 3 |", "4 litres in 8 steps"]
+  forbid: ["MYP Criterion C (Grades 6–7)"]
+- page: resources/btc-the-water-jug-problem
+  what: Fewest steps for each amount 1 to 8 litres (one jug, or both together for 6 to 8)
+  compute: "(lambda mv: (lambda R: [min(k for k in range(12) if any(t in s or s[0] + s[1] == t for s in R(R, {(0, 0)}, k))) for t in range(1, 9)])(lambda R, S, k: S if k == 0 else R(R, S | {u for s in S for u in mv(s)}, k - 1)))(lambda s: {(5, s[1]), (s[0], 3), (0, s[1]), (s[0], 0), (s[0] - min(s[0], 3 - s[1]), s[1] + min(s[0], 3 - s[1])), (s[0] + min(s[1], 5 - s[0]), s[1] - min(s[1], 5 - s[0]))})"
+  fmt: "1 L in {0[0]} steps, 2 L in {0[1]}, 3 L in {0[2]}, 4 L in {0[3]}, 5 L in {0[4]}, 6 L in {0[5]} (3 + 3), 7 L in {0[6]} (5 + 2), 8 L in {0[7]} (5 + 3)"
+  expect: "1 L in 4 steps, 2 L in 2, 3 L in 1, 4 L in 6, 5 L in 1, 6 L in 3 (3 + 3), 7 L in 5 (5 + 2), 8 L in 2 (5 + 3)"
+- page: resources/btc-the-water-jug-problem
+  what: Amounts in one jug are the multiples of the highest common factor (6 & 4, 9 & 6, 12 & 8)
+  compute: "[math.gcd(5, 3), math.gcd(6, 4), math.gcd(9, 6), math.gcd(7, 4)]"
+  fmt: "The highest common factor of 5 and 3 is {0[0]}, of 6 and 4 is {0[1]}, of 9 and 6 is {0[2]}, and of 7 and 4 is {0[3]}."
+  expect: "The highest common factor of 5 and 3 is 1, of 6 and 4 is 2, of 9 and 6 is 3, and of 7 and 4 is 1."
+- page: resources/btc-the-water-jug-problem
+  what: 12 L and 8 L jugs cannot make 5 litres
+  compute: "math.gcd(12, 8)"
+  fmt: "The highest common factor of 12 and 8 is {}"
+  expect: "The highest common factor of 12 and 8 is 4"
+  contains: ["one jug can hold 2, 4 or 6 litres", "only multiples of 3 (3, 6 and 9 in one jug", "every whole number from 1 to 11 litres", "The highest common factor of 12 and 8 is 4", "exactly the multiples of the highest common factor"]
+- page: resources/btc-the-water-jug-problem
+  what: 1 litre from 5 L and 3 L jugs (Bezout), and 6 litres from 9 L and 4 L in 8 steps
+  compute: "(lambda mv: (lambda R: min(k for k in range(12) if any(6 in s for s in R(R, {(0, 0)}, k))))(lambda R, S, k: S if k == 0 else R(R, S | {t for s in S for t in mv(s)}, k - 1)))(lambda s: {(9, s[1]), (s[0], 4), (0, s[1]), (s[0], 0), (s[0] - min(s[0], 4 - s[1]), s[1] + min(s[0], 4 - s[1])), (s[0] + min(s[1], 9 - s[0]), s[1] - min(s[1], 9 - s[0]))})"
+  fmt: "With 9 L and 4 L jugs, 6 litres takes {} steps"
+  expect: "With 9 L and 4 L jugs, 6 litres takes 8 steps"
+  contains: ["2 × 3 − 5 = 1 litre is left over"]
+
+# --- btc-crossing-the-river (boat: one adult, or one or two children) ---
+- page: resources/btc-crossing-the-river
+  what: Fewest crossings for 1 to 4 adults with 2 children (search of every crossing)
+  compute: "(lambda L: ('| 3 | 2 | ' + str(L[2]) + ' |') if L == [4 * n + 1 for n in (1, 2, 3, 4)] else str(L))([(lambda A, C: (lambda mv: (lambda R: min(k for k in range(40) if (0, 0, 1) in R(R, {(A, C, 0)}, k)))(lambda R, S, k: S if k == 0 else R(R, S | {u for s in S for u in mv(s)}, k - 1)))(lambda s: {(s[0] - a, s[1] - c, 1) if s[2] == 0 else (s[0] + a, s[1] + c, 0) for a, c in ((1, 0), (0, 1), (0, 2)) if (s[2] == 0 and a <= s[0] and c <= s[1]) or (s[2] == 1 and a <= A - s[0] and c <= C - s[1])}))(n, 2) for n in (1, 2, 3, 4)])"
+  fmt: "s"
+  expect: "| 3 | 2 | 13 |"
+  contains: ["| 1 | 2 | 5 |", "| 2 | 2 | 9 |", "| 3 | 2 | 13 |", "| 4 | 2 | 17 |", "| n | 2 | 4n + 1 |", "4 × 10 + 1 = 41 crossings"]
+- page: resources/btc-crossing-the-river
+  what: 3 adults and 3 children need 15 crossings (4n + 3), not 11
+  compute: "(lambda A, C: (lambda mv: (lambda R: min(k for k in range(40) if (0, 0, 1) in R(R, {(A, C, 0)}, k)))(lambda R, S, k: S if k == 0 else R(R, S | {u for s in S for u in mv(s)}, k - 1)))(lambda s: {(s[0] - a, s[1] - c, 1) if s[2] == 0 else (s[0] + a, s[1] + c, 0) for a, c in ((1, 0), (0, 1), (0, 2)) if (s[2] == 0 and a <= s[0] and c <= s[1]) or (s[2] == 1 and a <= A - s[0] and c <= C - s[1])}))(3, 3)"
+  fmt: "3 adults and 3 children need {} crossings"
+  expect: "3 adults and 3 children need 15 crossings"
+  contains: ["n adults and 3 children need 4n + 3 crossings"]
+  forbid: ["3 adults and 3 children need 11 crossings"]
+- page: resources/btc-crossing-the-river
+  what: Wolf, goat and cabbage minimum crossings (farmer, wolf, goat, cabbage sides searched)
+  compute: "(lambda ok: (lambda mv: (lambda R: min(k for k in range(20) if (1, 1, 1, 1) in R(R, {(0, 0, 0, 0)}, k)))(lambda R, S, k: S if k == 0 else R(R, S | {u for s in S for u in mv(s)}, k - 1)))(lambda s: {t for t in [tuple(1 - s[j] if j == 0 or j == i else s[j] for j in range(4)) for i in (0, 1, 2, 3) if s[i] == s[0]] if ok(t)}))(lambda t: not (t[1] == t[2] != t[0]) and not (t[2] == t[3] != t[0]))"
+  fmt: "{} crossings"
+  expect: "7 crossings"
+  contains: ["12. 7 crossings."]
