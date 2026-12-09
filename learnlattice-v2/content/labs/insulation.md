@@ -7,6 +7,7 @@ weight: 23
 grades: ["Grade 7", "Grade 8"]
 topic: "Physics · energy transfer"
 criteria: ["B", "C"]
+assessments: ["/resources/heat-transfer-investigation"]
 question: "Which material is the best insulator for a beaker of hot water?"
 variables:
   independent: "Insulating material, and whether there is a lid"

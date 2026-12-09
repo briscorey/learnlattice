@@ -1,0 +1,33 @@
+{{- /* lab-assess-tasks.html: the assessment tasks for one virtual lab (context: the lab page), at most 3.
+       Sources, in order:
+         1. automatic: every live resource whose `lab` front matter points at this lab ("/labs/<slug>/"),
+            task-bank tasks first (Criterion B before C), so a new bank task appears by its own front matter;
+         2. hand-picked: the lab's optional `assessments: ["/resources/<slug>"]` list.
+       Missing, hidden and retired pages are skipped. Used by lab-assess.html. Returns a slice of pages. */ -}}
+{{- $lab := . -}}
+{{- $here := strings.TrimSuffix "/" $lab.RelPermalink -}}
+{{- $live := partialCached "resources-live.html" site "live" -}}
+{{- $auto := slice -}}
+{{- range $p := $live -}}
+  {{- with $p.Params.lab -}}{{- if eq (strings.TrimSuffix "/" (string .)) $here -}}
+    {{- $auto = $auto | append $p -}}
+  {{- end -}}{{- end -}}
+{{- end -}}
+{{- $rows := slice -}}
+{{- range $auto -}}
+  {{- $k := "9" -}}{{- with .Params.task_bank }}{{ $k = "1" }}{{ end -}}
+  {{- $rows = $rows | append (dict "k" (printf "%s %s %s" $k (.Params.bank_criterion | default "Z") .Title) "p" .) -}}
+{{- end -}}
+{{- $out := slice -}}{{- $seen := slice -}}
+{{- range sort $rows "k" -}}
+  {{- if not (in $seen .p.RelPermalink) -}}{{- $out = $out | append .p -}}{{- $seen = $seen | append .p.RelPermalink -}}{{- end -}}
+{{- end -}}
+{{- $retired := site.Params.retired_urls | default slice -}}
+{{- range $lab.Params.assessments -}}
+  {{- with site.GetPage (string .) -}}
+    {{- if and (not (partial "is-hidden.html" .)) (not (in $retired .RelPermalink)) (not (in $seen .RelPermalink)) -}}
+      {{- $out = $out | append . -}}{{- $seen = $seen | append .RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return first 3 $out -}}

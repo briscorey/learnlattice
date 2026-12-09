@@ -11,7 +11,7 @@
   </div>
 </section>
 <main class="labs-main">
-  <section class="lab-mission" aria-label="Your mission">
+  <section class="lab-mission" id="explore" aria-label="Your mission">
     <div class="lm-q"><span class="lm-tag">Your mission</span><p>{{ .Params.question }}</p></div>
     <div class="lm-steps" role="tablist" aria-label="Investigation steps">
       <button type="button" role="tab" data-step="predict"><b>1</b> Predict</button>
@@ -41,7 +41,16 @@
     {{ with .Params.steps }}<section><h2>Try this</h2><ol>{{ range . }}<li>{{ . }}</li>{{ end }}</ol></section>{{ end }}
     {{ with .Params.safety }}<section><h2>In the real lab</h2><p>{{ . }}</p></section>{{ end }}
   </div>
-  <div class="lab-ws" aria-label="Teacher pack">
+  {{- $slides := .OutputFormats.Get "slides" }}{{ $ws := .OutputFormats.Get "worksheet" }}
+  <div class="lab-flow" role="navigation" aria-label="From lab to marked task">
+    <ol>
+      <li class="lf lf--1"><a href="#explore"><span class="lf-n" aria-hidden="true">1</span><b><span class="lf-i" aria-hidden="true">🔬</span> Explore the lab</b><small>Predict, test, explain</small></a></li>
+      <li class="lf lf--2"><a href="{{ with $slides }}{{ .RelPermalink }}{{ else }}#lab-pack{{ end }}"><span class="lf-n" aria-hidden="true">2</span><b><span class="lf-i" aria-hidden="true">🎞️</span> Lesson slides</b><small>Teach it to the class</small></a></li>
+      <li class="lf lf--3"><a href="{{ with $ws }}{{ .RelPermalink }}{{ else }}#lab-pack{{ end }}"><span class="lf-n" aria-hidden="true">3</span><b><span class="lf-i" aria-hidden="true">🖨️</span> Worksheet</b><small>Record and practise</small></a></li>
+      <li class="lf lf--4"><a href="#assess-it"><span class="lf-n" aria-hidden="true">4</span><b><span class="lf-i" aria-hidden="true">🏆</span> Marked task</b><small>Assess on the criteria</small></a></li>
+    </ol>
+  </div>
+  <div class="lab-ws" id="lab-pack" aria-label="Teacher pack">
     <span class="lab-ws-icon" aria-hidden="true">🧑‍🏫</span>
     <div class="lab-ws-text"><b>Teacher pack for this lab</b><span>Lesson slides to introduce the lab in class, with timers and teacher notes, and a printable two-page student worksheet.</span></div>
     <div class="lab-ws-btns">
@@ -50,6 +59,7 @@
       <a class="lab-ws-btn lab-ws-btn-2" href="{{ .RelPermalink }}?scaffold=1">Scaffolded worksheet</a>{{ end }}
     </div>
   </div>
+  {{ partial "lab-assess.html" . }}
   {{ with .Params.lessons }}{{ range . }}{{ with site.GetPage . }}
   <a class="labs-lesson-link" href="{{ .RelPermalink }}">Related lesson: {{ .Title }} <span>&rarr;</span></a>
   {{ end }}{{ end }}{{ end }}

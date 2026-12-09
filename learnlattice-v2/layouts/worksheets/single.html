@@ -6,11 +6,13 @@
 {{- $s := index (where site.Data.worksheets.skills "id" .Params.skill) 0 -}}
 {{- /* optional animated diagram for the skill: layouts/partials/worksheets/visual-<skill>.html */ -}}
 {{- $vis := printf "worksheets/visual-%s.html" .Params.skill -}}{{- $hasVis := templates.Exists (printf "partials/%s" $vis) -}}
-<div class="mh ws b-algebra">
+{{- /* branch colours: Number pages blue (b-number-sense), Algebra and Mixed revision purple (b-algebra) */ -}}
+{{- $bk := cond (eq $s.branch "Number") "number-sense" "algebra" -}}
+<div class="mh ws b-{{ $bk }}">
 <div class="ws-wrap">
   <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="/subjects/mathematics/">Mathematics</a><span class="bc-sep" aria-hidden="true">›</span><a href="/worksheets/">Worksheet generators</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">{{ $s.title }}</span></div>
   <header class="ws-hero{{ if $hasVis }} ws-hero--vis{{ end }}">
-    <div class="mh-symbols" aria-hidden="true"><i>𝑥</i><i>( )</i><i>×</i><i>−</i><i>²</i><i>=</i></div>
+    <div class="mh-symbols" aria-hidden="true">{{ if eq $bk "number-sense" }}<i>%</i><i>:</i><i>½</i><i>×</i><i>÷</i><i>=</i>{{ else }}<i>𝑥</i><i>( )</i><i>×</i><i>−</i><i>²</i><i>=</i>{{ end }}</div>
     <p class="mh-kicker">Free generator · {{ $s.grades }} · no login</p>
     <h1>{{ .Title }}</h1>
     <p class="ws-promise">{{ .Params.promise }}</p>

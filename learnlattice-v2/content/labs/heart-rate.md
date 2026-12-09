@@ -19,6 +19,7 @@ steps:
   - "Compare the average student with the athlete. Why does the athlete recover faster?"
 safety: "In real life, only exercise if you are well, warm up first, and stop if you feel dizzy or unwell."
 lessons: ["/resources/grade-6-body-systems-inquiry-companion-investigation-pack", "/resources/idu-body-in-motion"]
+assessments: ["/resources/grade-6-body-systems-inquiry-companion-investigation-pack"]
 worksheet:
   table: ["Exercise", "Time (min)", "Phase", "Beats in 15 s", "Heart rate (bpm)"]
   xaxis: "Time (minutes)"

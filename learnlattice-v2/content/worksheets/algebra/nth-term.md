@@ -21,6 +21,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze increasing sequences of whole numbers, silver decreasing sequences, negatives, a given term and \"is 100 in the sequence?\", gold decimals and fractions, two non-consecutive terms, term-to-term to position-to-term rules and \"which term is 87?\""
 related:
+  - title: "Algebra unit: expressions, equations and sequences"
+    url: "/sequences/algebra-unit/#week-5"
+    note: "Week 5 of a free seven-week Grades 7–8 unit, lesson by lesson"
   - title: "Growing patterns and the nth term"
     url: "/understand/growing-patterns/"
     note: "Explainer: build the pattern, then find the rule"

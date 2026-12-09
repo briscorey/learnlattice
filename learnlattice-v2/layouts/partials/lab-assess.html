@@ -1,0 +1,65 @@
+{{- /* lab-assess.html: the "Assess it" panel on a virtual lab page (context: the lab page).
+       Shows up to 3 marked tasks from lab-assess-tasks.html as cards with criterion badges, grade chips and
+       a Word pack button (only when `pack_docx` exists on disk). With no task it links to the science task
+       bank instead. check_built rule 18 needs this panel, with at least one link to a real page, on every lab. */ -}}
+{{- $tasks := partial "lab-assess-tasks.html" . -}}
+{{- $names := dict "A" "Knowing and understanding" "B" "Inquiring and designing" "C" "Processing and evaluating" "D" "Reflecting on the impacts of science" -}}
+{{- $hub := site.GetPage "/assessment/myp-science-assessment-tasks" -}}
+<section class="lab-assess" id="assess-it" aria-labelledby="la-title" data-lab-assess>
+  <div class="la-head">
+    <span class="la-icon" aria-hidden="true">🏆</span>
+    <div class="la-head-text">
+      <p class="la-kick">Step 4 · Marked task</p>
+      <h2 id="la-title">Assess it</h2>
+      <p>{{ if $tasks }}Finish with a task marked on the MYP science criteria. Students can collect their data in this lab, then show what they understand.{{ else }}There is no marked task built on this lab yet, but the science task bank has ready-to-use Criterion B and C summatives that run in the virtual labs.{{ end }}</p>
+    </div>
+  </div>
+  {{- if $tasks }}
+  <ul class="la-cards">
+    {{- range $p := $tasks }}
+    {{- $crit := slice -}}
+    {{- with $p.Params.bank_criterion }}{{ $crit = slice (upper .) }}{{ else }}
+      {{- with findRESubmatch `Criteri(?:on|a) ([A-D](?:(?:, | and )[A-D])*)` $p.Title 1 }}{{ range findRE `[A-D]` (index (index . 0) 1) }}{{ $crit = $crit | append . }}{{ end }}{{ else }}
+        {{- range $p.Params.tags }}{{ with findRESubmatch `^Criterion ([A-D])$` . 1 }}{{ $crit = $crit | append (index (index . 0) 1) }}{{ end }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $crit = sort (uniq $crit) -}}
+    {{- $grades := slice }}{{ range $p.Params.year_levels }}{{ with findRESubmatch `^Grade (\d+)$` . 1 }}{{ $grades = $grades | append (int (index (index . 0) 1)) }}{{ end }}{{ end }}{{ $grades = sort (uniq $grades) -}}
+    {{- $kind := "Assessment task" -}}
+    {{- with $p.Params.task_bank }}{{ $kind = "Summative task" }}{{ else }}{{ with index ($p.Params.resource_types | default (slice "")) 0 }}
+      {{- $kind = . -}}
+      {{- if eq . "Summative Task" }}{{ $kind = "Summative task" }}{{ else if eq . "Exemplar" }}{{ $kind = "Marked exemplars" }}{{ else if eq . "Investigation Pack" }}{{ $kind = "Assessed investigation" }}{{ else if eq . "Investigation" }}{{ $kind = "Assessed investigation" }}{{ else if eq . "Lab Activity" }}{{ $kind = "Practical with criterion questions" }}{{ else if eq . "Comparison Task" }}{{ $kind = "Comparison task" }}{{ end -}}
+    {{- end }}{{ end -}}
+    {{- $name := $p.Title }}{{ with findRESubmatch `^(.+?): (?:MYP|Criteri).+$` $p.Title 1 }}{{ $name = index (index . 0) 1 }}{{ end -}}
+    {{- $docx := "" }}{{ with $p.Params.pack_docx }}{{ if fileExists (printf "static/%s" (strings.TrimPrefix "/" .)) }}{{ $docx = . }}{{ end }}{{ end -}}
+    {{- $c0 := "x" }}{{ with $crit }}{{ $c0 = lower (index . 0) }}{{ end }}
+    <li class="la-card la-card--{{ $c0 }}">
+      <div class="la-badges" aria-label="MYP criteria">
+        {{- range $crit }}<span class="la-crit la-crit--{{ lower . }}" title="Criterion {{ . }}: {{ index $names . }}"><b>{{ . }}</b><small>{{ index $names . }}</small></span>{{ end -}}
+        {{- if not $crit }}<span class="la-crit la-crit--x"><b>✓</b><small>MYP sciences</small></span>{{ end -}}
+      </div>
+      <div class="la-card-body">
+        <ul class="la-chips">
+          <li class="la-chip la-chip--kind">{{ $kind }}</li>
+          {{- range $grades }}<li class="la-chip la-chip--g{{ . }}">Grade {{ . }}</li>{{ end }}
+          {{- with $p.Params.duration }}<li class="la-chip la-chip--time">{{ . }}</li>{{ end }}
+        </ul>
+        <h3><a href="{{ $p.RelPermalink }}">{{ $name }}</a></h3>
+        {{ with $p.Params.hook | default $p.Description }}<p class="la-hook">{{ . | plainify | truncate 140 }}</p>{{ end }}
+        <div class="la-btns">
+          <a class="la-btn la-btn--open" href="{{ $p.RelPermalink }}">Open the task <span aria-hidden="true">&rarr;</span></a>
+          {{- with $docx }}<a class="la-btn la-btn--docx" href="{{ . }}" download>📄 Word pack</a>{{ end }}
+        </div>
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+  {{- with $hub }}<a class="la-more" href="{{ .RelPermalink }}">Browse every task in the science task bank <span aria-hidden="true">&rarr;</span></a>{{ end }}
+  {{- else }}
+  <div class="la-empty">
+    <span class="la-empty-art" aria-hidden="true"><i class="la-dot la-dot--b">B</i><i class="la-dot la-dot--c">C</i><i class="la-dot la-dot--d">D</i></span>
+    <p><b>Coming soon for this lab.</b> Meanwhile, use the worksheet as a formative check, or pick a summative from the bank and run it in a sister lab.</p>
+    {{ with $hub }}<a class="la-btn la-btn--open" href="{{ .RelPermalink }}">Open the science task bank <span aria-hidden="true">&rarr;</span></a>{{ else }}<a class="la-btn la-btn--open" href="/assessment/">MYP assessment guides <span aria-hidden="true">&rarr;</span></a>{{ end }}
+  </div>
+  {{- end }}
+</section>

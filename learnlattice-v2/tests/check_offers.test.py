@@ -120,6 +120,17 @@ class Offers(unittest.TestCase):
         self.write("shop/index.html", "<main>US$8 Buy the pack</main>")
         self.assertEqual(self.run_check(), [])
 
+    def test_unit_pack_preview(self):
+        unit = '<main><aside class="au-pack" data-unit-pack><h2>Algebra pack 1 (coming spring 2027)</h2>%s</aside></main>'
+        self.write("sequences/algebra-unit/index.html", unit % form("waitlist-pack-1"))
+        self.assertEqual(self.run_check(), [])
+        self.write("sequences/algebra-unit/index.html", unit % ("<b>US$9</b> Buy it" + form("waitlist-pack-1")))
+        self.assertFails("the unit's pack preview says 'US$9'")
+        self.write("sequences/algebra-unit/index.html", unit % form("sample-pack"))
+        self.assertFails("the unit's pack preview has no waitlist form")
+        self.write("sequences/algebra-unit/index.html", (unit % form("waitlist-pack-1")) + '<script src="https://cdn.example/x.js"></script>')
+        self.assertFails("/sequences/algebra-unit/ loads a third-party script from cdn.example")
+
     def test_hidden_tag_refused_when_tags_disabled(self):
         self.put("data/shop.yaml", SHOP.replace("tags_enabled: true", "tags_enabled: false"))
         self.assertFails("tags_enabled is false")

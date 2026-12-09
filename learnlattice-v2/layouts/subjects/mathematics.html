@@ -44,7 +44,7 @@
     <span class="mh-sec-k">New here?</span>
     <h2 id="mh-start-h">Start here</h2>
     <p class="mh-sec-lead">The strongest full lessons first, then the assessment tasks with task-specific clarifications and mark schemes.</p>
-  </div><a class="mh-sec-link" href="/sequences/">Six ready-made teaching sequences →</a></div>
+  </div><span class="mh-sec-links" style="display:flex;flex-wrap:wrap;gap:8px 20px"><a class="mh-sec-link" href="/sequences/algebra-unit/">Full algebra unit, lesson by lesson →</a><a class="mh-sec-link" href="/sequences/">Six ready-made teaching sequences →</a></span></div>
   {{- with $flag }}
   <h3 class="mh-sub">Flagship tasks</h3>
   <div class="mh-start">{{ range . }}{{ partial "maths/card.html" . }}{{ end }}</div>
@@ -67,7 +67,7 @@
       <span class="mh-wsgen-list">{{ range . }}<i>{{ .title }}</i>{{ end }}<i class="is-soon">more coming</i></span>
       <b class="mh-wsgen-go">Open the generators →</b>
     </span>
-    <span class="mh-wsgen-art" aria-hidden="true"><span>{{ (index . 0).sample }}</span><span>−3(2x − 5) = −6x + 15</span><span>2x(3x − 4) = 6x² − 8x</span></span>
+    <span class="mh-wsgen-art" aria-hidden="true"><span>{{ (index . 0).sample }}</span>{{ with where . "branch" "Number" }}<span>{{ (index . 0).sample }}</span>{{ else }}<span>−3(2x − 5) = −6x + 15</span>{{ end }}<span>2x(3x − 4) = 6x² − 8x</span></span>
   </a>
 </section>
 {{- end }}

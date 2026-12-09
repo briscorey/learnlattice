@@ -21,6 +21,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze one letter and numbers, silver two or three letters with negatives and subtraction, gold powers, ab and ba, and a × or ÷ to work out first"
 related:
+  - title: "Algebra unit: expressions, equations and sequences"
+    url: "/sequences/algebra-unit/#week-1"
+    note: "Week 1 of a free seven-week Grades 7–8 unit, lesson by lesson"
   - title: "Mixed algebra practice generator"
     url: "/worksheets/algebra/mixed-algebra-practice/"
     note: "Revision: this skill shuffled with five others"

@@ -19,6 +19,7 @@ steps:
   - "Evaluate: with the lid lifted wide, the gain is too small. Explain the error and how to reduce it."
 safety: "Wear eye protection. Only use small amounts in a sealed bottle and never seal a glass container: gas pressure can build up. Do not look directly at burning magnesium. Hot crucibles stay hot: use tongs."
 lessons: ["/resources/grade-8-conservation-of-mass-investigation", "/resources/the-disappearing-candle-chemistry-investigation"]
+assessments: ["/resources/grade-8-conservation-of-mass-investigation", "/resources/the-disappearing-candle-chemistry-investigation"]
 worksheet:
   table: ["Reaction", "Container", "Time (s)", "Mass (g)", "Change in mass (g)"]
   xaxis: "Time (s)"

@@ -30,6 +30,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze, silver and gold use each skill's own bronze, silver and gold, so a gold mixed sheet is as hard as six gold sheets, one question at a time"
 related:
+  - title: "Algebra unit: expressions, equations and sequences"
+    url: "/sequences/algebra-unit/#week-3"
+    note: "The week 3 checkpoint in a free seven-week Grades 7–8 unit"
   - title: "Expanding brackets generator"
     url: "/worksheets/algebra/expanding-brackets/"
     note: "Expand: the blue tag, practised on its own"

@@ -19,3 +19,7 @@ This approach is particularly effective for multilingual learners. The visual en
 ### Criterion B Investigations
 
 Algebra is the natural home of [Criterion B: Investigating Patterns](/assessment/criterion-b/). Our algebra resources include complete assessment packs with tasks, mark schemes, and annotated student responses showing what levels 3-4, 5-6, and 7-8 look like in practice.
+
+### A complete algebra unit
+
+Want the lessons in order? [Expressions, equations and sequences](/sequences/algebra-unit/) is a free seven-week unit for Grades 7–8: explainers, worksheet generators at named levels, Criterion B investigations, a formative checkpoint, a Criterion D task and a summative, with the key concept, global context and statement of inquiry ready for your unit planner.

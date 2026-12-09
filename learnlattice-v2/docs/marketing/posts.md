@@ -24,6 +24,9 @@ Base links (add the tracking above):
 | Factorising | https://learnlattice.org/worksheets/algebra/factorising/ |
 | Solving equations | https://learnlattice.org/worksheets/algebra/solving-equations/ |
 | Simplifying expressions | https://learnlattice.org/worksheets/algebra/simplifying-expressions/ |
+| Percentages | https://learnlattice.org/worksheets/number/percentages/ |
+| Ratio | https://learnlattice.org/worksheets/number/ratio/ |
+| Fractions | https://learnlattice.org/worksheets/number/fractions/ |
 
 ---
 
@@ -218,6 +221,84 @@ exactly like that (not 62%, not "six weeks").
 ### X, 246 characters as X counts them (a link counts as 23)
 
 > Blocked practice: 20 of one kind. Mixed: you choose the method every time. In a trial with 54 Grade 7 classes, mixed scored 61% v 38% on a test a month later. Free mixed algebra worksheets, colour-tagged, with answer keys. https://learnlattice.org/worksheets/algebra/mixed-algebra-practice/?utm_source=x&utm_medium=social&utm_campaign=worksheets
+
+---
+
+## 5c. Percentages and ratio (the Number branch, Grades 6–7)
+
+The first two generators for younger classes. Examples are the pages' own worked examples (pinned by
+`data/maths_checks/ws-percentages.yaml` and `ws-ratio.yaml`).
+
+### Facebook (percentages)
+
+> Percentages tip for Grade 6: before any calculator, teach the build-up method. 10% is "divide by 10", 5% is
+> half of that, 1% is "divide by 100", and every other percentage is made of those blocks. 35% of £80 is
+> £8 + £8 + £8 + £4 = £28.
+>
+> I built a free generator that draws it: every worked solution shows the amount as a 100% bar of ten 10% blocks
+> and colours the blocks used (10% purple, 5% orange, 1% green). Bronze is 10%, 25% and 50%, silver any whole
+> percentage, gold increase and decrease, "what percentage is it?", finding the whole and fraction, decimal and
+> percentage conversions. Answer key, A4 or Letter, and an online mode that notices when a student stops at the 10% blocks and forgets the 5%.
+> My own site, free, no login.
+> https://learnlattice.org/worksheets/number/percentages/?utm_source=facebook&utm_medium=social&utm_campaign=worksheets
+
+### Facebook (ratio)
+
+> Ratio tip: when students share £40 in the ratio 3 : 5, the most common slip is 40 ÷ 3 and 40 ÷ 5. A bar model
+> fixes it: 3 blocks for one person, 5 for the other, all the same size. 8 blocks share £40, so one block is £5,
+> and the shares are £15 and £25.
+>
+> I made a free ratio generator whose worked solutions draw that bar model for every question, each part a
+> coloured block: simplifying (12 : 18 = 2 : 3), equivalent ratios and ratio tables, sharing, and at gold a known
+> difference ("Amy gets 15 more than Ben"), three-part shares and mixed units (40 cm : 2 m). Answer key, worked
+> solutions, online mode. My own site, free, no login.
+> https://learnlattice.org/worksheets/number/ratio/?utm_source=facebook&utm_medium=social&utm_campaign=worksheets
+
+### LinkedIn
+
+> Two free generators for Grade 6–7 maths: percentages (the build-up method from 10%, 5% and 1% blocks, drawn on a
+> 100% bar) and ratio (bar models where every part is a coloured block). Bronze, silver and gold levels, answer
+> keys, worked solutions and an online mode with hints aimed at the mistake. Built for MYP Years 1–2, tagged for
+> GCSE (R4, R5, R9) and Common Core (6.RP.A.1, 6.RP.A.3).
+> https://learnlattice.org/worksheets/?utm_source=linkedin&utm_medium=social&utm_campaign=worksheets
+
+### X (percentages), 238 characters as X counts them (a link counts as 23)
+
+> 35% of £80 without a calculator: 10% is £8, 5% is £4, so 35% = 8 + 8 + 8 + 4 = £28. Free percentages worksheets with a colourful 100% bar in every worked solution. Bronze, silver, gold, answer key, print or online. https://learnlattice.org/worksheets/number/percentages/?utm_source=x&utm_medium=social&utm_campaign=worksheets
+
+### X (ratio), 211 characters as X counts them (a link counts as 23)
+
+> Share £40 in the ratio 3 : 5. Not 40 ÷ 3 and 40 ÷ 5: there are 8 parts, so one part is £5, and the shares are £15 and £25. Free ratio worksheets with a bar model in every worked solution. https://learnlattice.org/worksheets/number/ratio/?utm_source=x&utm_medium=social&utm_campaign=worksheets
+## 5c. Fractions (Grade 6, the first Number generator)
+
+Link: https://learnlattice.org/worksheets/number/fractions/ (add the tracking above). The first generator for
+younger classes: post it in primary-to-secondary transition and Grade 5–6 groups too, not only MYP maths.
+
+### Facebook
+
+> Fractions question for the group: how many of your Grade 6s still write 1/3 + 1/4 = 2/7? Mine did, until we
+> drew it. Cut both bars into twelfths and it is 4/12 + 3/12 = 7/12, and 2/7 is obviously smaller than 1/3.
+>
+> I built a free fractions generator whose worked solutions are all pictures like that: fraction bars for common
+> denominators, an area model for ×, and "how many ½ in 3?" counted out on a bar before keep-change-flip. Bronze
+> is equivalent fractions, simplifying and same denominators, silver different denominators and ÷ fractions, gold
+> mixed numbers with carrying and borrowing. Answer key, A4 or Letter, and an online mode that says "simplify"
+> for 6/8 instead of marking it wrong. My own site, free, no login.
+> https://learnlattice.org/worksheets/number/fractions/?utm_source=facebook&utm_medium=social&utm_campaign=worksheets
+
+### LinkedIn
+
+> Fractions are where many students first decide maths is a set of tricks. My new free generator shows why each
+> rule works: fraction bars cut into same-size pieces, area models for multiplying, and "how many halves are in
+> 3?" before keep, change, flip. Three levels, answer keys, online marking that accepts 3/4, ¾, 0.75 and 1 1/2.
+> Built for MYP Year 1, tagged for KS3 and Common Core 6.NS.A.1.
+> https://learnlattice.org/worksheets/number/fractions/?utm_source=linkedin&utm_medium=social&utm_campaign=worksheets
+
+### X, 208 characters as X counts them (a link counts as 23)
+
+> 1/3 + 1/4 is not 2/7. Cut both into twelfths: 4/12 + 3/12 = 7/12. Free fractions worksheets with fraction-bar
+> worked solutions, keep-change-flip drawn out, answer keys, bronze to gold.
+> https://learnlattice.org/worksheets/number/fractions/?utm_source=x&utm_medium=social&utm_campaign=worksheets
 
 ---
 

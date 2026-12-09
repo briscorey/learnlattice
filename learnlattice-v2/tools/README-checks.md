@@ -23,7 +23,7 @@ CI (`.github/workflows/content-checks.yml`, on every pull request and push to `m
 | `python3 tools/content_lint.py` | all `content/**/*.md`; errors fail, warnings are reported |
 | `node tests/labs.test.js` | science in the virtual-lab models |
 | `node tests/worksheets.test.js` | worksheet generators: every generated answer, the answer parser, reproducible sheets (see below) |
-| `python3 tests/check_maths.test.py`, `python3 tests/content_lint.test.py`, `python3 tests/gen_packs.test.py`, `python3 tests/check_offers.test.py` | the tools' own tests |
+| `python3 tests/check_maths.test.py`, `python3 tests/content_lint.test.py`, `python3 tests/gen_packs.test.py`, `python3 tests/check_offers.test.py`, `python3 tests/check_lab_assess.test.py` | the tools' own tests |
 | `python3 tools/gen_sample_pack.py --check` | the free Algebra starter pack PDF is current with the worksheet engine (see below) |
 | `python3 tools/check_packs.py` | every page with `pack_docx` has an up-to-date Word pack that agrees with its pinned answers |
 | `hugo` then `python3 tools/check_built.py PUBLIC_DIR` | the built site: shells hidden, no widget on assessments, KaTeX wherever maths appears, no unrenderable maths, worksheet generator markup, no adverts where they must not be |
@@ -215,7 +215,7 @@ outside or two parts to simplify, no letter term cancels), no question repeats w
 rebuild identically, versions differ, the parser accepts equivalent forms (`15 + 6x`, `6*x+15`, unicode minus,
 `x^2`, `x²`) and rejects wrong ones, including the classic mistakes (3(x + 2) = 3x + 2 gets "multiply every term";
 the brackets still there; right value but not simplified), 4,000 fuzzed inputs never crash it, the engine plus
-skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π: `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
+skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, and `fractions.js` at 20 KB because it draws its own fraction bars and area models: `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
 
 **Adding a skill:** add it to `data/worksheets.yaml` (`status: soon` shows "coming soon" with no link; `live`
 needs `url`), write `static/js/worksheets/<id>.js` (register levels with `templates: [{w, make(rng)}]` and a
@@ -257,6 +257,31 @@ checks every printed answer by putting it back into the printed formula with its
 and both rows of the function machine, equivalent forms (accepted) and the listed slips (each with its own hint).
 Double brackets use the engine's `checkPoly` (any term order, like terms must be collected) plus a FOIL diagnosis;
 `tests/worksheets-double-brackets.test.js` re-reads the printed grid from the HTML and checks every cell.
+
+**Number skills** (`percentages`, `ratio`, branch `Number`, pages under `/worksheets/number/`): answers are amounts,
+percentages, fractions, decimals, ratios or lists, so each skill reads its own answers with `LLWS.readNumber` after
+stripping units, currency signs, `%` and labels (`£12`, `12`, `12.00`, `12 kg`, `sale price = 51`, `35%` or `35`).
+Ratios need a colon or "to" (`2:3`, `2 : 3`, `2 to 3`); an equivalent ratio not in simplest form (or with decimals)
+gets "simplify", the right ratio reversed gets "check the order". Lists (two or three shares) are read as the
+numbers in order (`12 and 18`, `12, 18`, `Amy 12, Ben 18`). Money answers print to 2 decimal places; one decimal
+place (24.5) is accepted. `tests/worksheets-percentages.test.js` re-reads the 100% bar (its coloured widths must add
+up to the percentage) and the build-up line; `tests/worksheets-ratio.test.js` re-reads every bar model (one block per
+part, every block the same value, row sums, the striped difference). The branch sets the page colours: `Number` is
+the maths hub's Number blue (`b-number-sense`), every other branch purple (`b-algebra`); the hub groups cards by
+branch (Mixed revision with Algebra).
+**Branches** (`branch:` in `data/worksheets.yaml`): skills live at `/worksheets/<branch>/<skill>/` (Algebra and
+Mixed revision under `algebra/`, Number under `number/`). The hub groups the live cards by branch (Number, Algebra,
+Mixed revision first, then any new branch in data order) and colours them from `static/css/ws-branches.css`
+(`b-<branch | urlize>`); a skill page links the other live generators of its branch that its `related:` does not
+already list, and gen_pins.py picks the middle-school board from `BRANCH_BOARDS`. Nothing else assumes a branch.
+
+**Fractions** (`fractions.js`, Number branch): exact answers with `LLWS.frac` and `readNumber`, after turning ¾, ⅔
+and the fraction slash into `3/4`. Calculation answers count as a simplified fraction, an improper fraction, a mixed
+number or an exact decimal; a right value not in its simplest form (6/8, 1 5/4) gets "simplify" with the common
+factor named; "Simplify 12/18" wants a fraction; "3/4 = ?/20" takes 15 or 15/20. `tests/worksheets-fractions.test.js`
+re-reads every question and every worked line (stacked fractions and mixed numbers in the HTML) with its own BigInt
+rationals, counts the shaded parts of every fraction bar and area model against its label, and checks the
+"how many ½ in 3?" groups.
 
 ## Front-matter switches honoured by the templates
 
@@ -301,6 +326,19 @@ SHA-256 of the PDF); the pages read the page count and size from it.
 
 To open sales later: set the pack's `status: live`, `price` and `buy_url` in `data/shop.yaml`, and set the skill page's
 `paid_pack_cta` (for example "Get the pack").
+
+### Lab to marked task (`check_built.py` rule 18, `tests/check_lab_assess.test.py`)
+
+Every virtual lab page shows a 4-step strip (Explore the lab, Lesson slides, Worksheet, Marked task) and an
+"Assess it" panel (`layouts/partials/lab-assess.html`) with up to 3 tasks. Tasks come, in order, from any resource
+whose `lab: "/labs/<slug>/"` names the lab (the science task bank pages), then from the lab's own
+`assessments: ["/resources/<slug>"]` list. Link a task only when it really assesses the lab's science; a lab with no
+task links the science task bank instead. Task pages link back ("Run it in the virtual lab") through
+`layouts/partials/lab-backlinks.html`.
+
+| Check | Fails when | Fix |
+|---|---|---|
+| rule 18 | a lab page has no `section.lab-assess[data-lab-assess]`, the panel has no link to a built page, or a link in it is dead | fix the lab's `assessments` paths or the task's `lab` |
 
 ### Pinterest pins (`tools/gen_pins.py`, `static/img/pins/`, `docs/marketing/`)
 

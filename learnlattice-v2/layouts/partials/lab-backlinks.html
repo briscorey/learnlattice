@@ -1,0 +1,16 @@
+{{- /* lab-backlinks.html: virtual labs to link from a resource page (context: the page). Returns a slice of
+       dicts {p: lab page, run: bool}. A lab counts when it lists this page in its `lessons` or `assessments`
+       front matter, or when this page's own `lab` points at it. run is true for assessment tasks (the page has
+       `lab` or is in a lab's `assessments`): they say "Run it in the virtual lab", lessons say "Try". */ -}}
+{{- $here := strings.TrimSuffix "/" .RelPermalink -}}
+{{- $labs := where site.RegularPages "Section" "labs" -}}
+{{- $out := slice -}}{{- $seen := slice -}}
+{{- $own := "" -}}{{- with .Params.lab }}{{ if hasPrefix (string .) "/labs/" }}{{ $own = strings.TrimSuffix "/" (string .) }}{{ end }}{{ end -}}
+{{- with $own }}{{ with site.GetPage . }}{{ $out = $out | append (dict "p" . "run" true) }}{{ $seen = $seen | append .RelPermalink }}{{ end }}{{ end -}}
+{{- range where $labs "Params.assessments" "intersect" (slice $here) -}}
+  {{- if not (in $seen .RelPermalink) }}{{ $out = $out | append (dict "p" . "run" true) }}{{ $seen = $seen | append .RelPermalink }}{{ end -}}
+{{- end -}}
+{{- range where $labs "Params.lessons" "intersect" (slice $here) -}}
+  {{- if not (in $seen .RelPermalink) }}{{ $out = $out | append (dict "p" . "run" (ne $own "")) }}{{ $seen = $seen | append .RelPermalink }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

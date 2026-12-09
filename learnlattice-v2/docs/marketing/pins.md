@@ -245,3 +245,69 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Link:** https://learnlattice.org/worksheets/algebra/mixed-algebra-practice/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=mixed-2
 - **Alt text:** Worked example in steps: 9(x + 8) = 9x + 72, with the common mistake 9x + 8
 - **Boards:** Free maths worksheets with answer keys; Algebra revision and mixed practice; Middle school algebra; MYP Mathematics
+
+## Percentages
+
+### percentages-1.png
+
+![Percentages worksheet generator: a bronze, silver and gold question with answers, for example 25% of 20 g: 5 g](../../static/img/pins/percentages-1.png)
+
+- **Title** (65/100): Free Percentages Worksheet Generator with Answer Key (Grades 6–7)
+- **Description** (491/500): Free percentages worksheets in one click, at three levels (Bronze: 10%, 25% and 50%; Silver: Any % from 10%, 5% and 1%; Gold: Increase, decrease, FDP). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: 25% of 20 g: 5 g. Grades 6–7. MYP Years 1–2, GCSE, Common Core 6.RP.A.3c, 7.RP.A.3. Also: percent of a number, percentage of an amount, percent increase and decrease, fractions decimals percents.
+- **Link:** https://learnlattice.org/worksheets/number/percentages/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=percentages-1
+- **Alt text:** Percentages worksheet generator: a bronze, silver and gold question with answers, for example 25% of 20 g: 5 g
+- **Boards:** Free maths worksheets with answer keys; Percentages; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+### percentages-2.png
+
+![Worked example in steps: 25% of 32: 8, with the common mistake 25](../../static/img/pins/percentages-2.png)
+
+- **Title** (74/100): Build It From 10% Blocks: Worked Example and a Common Mistake (Grades 6–7)
+- **Description** (425/500): Build it from 10% blocks: a worked example, step by step. 25% of 32: 8. A common mistake is 25; the online mode's hint: That is the percentage itself. Find 25% of 32: 25% is a quarter: 32 ÷ 4. From a free percentages worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–7. Percent of a number, percentage of an amount, percent increase and decrease, fractions decimals percents.
+- **Link:** https://learnlattice.org/worksheets/number/percentages/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=percentages-2
+- **Alt text:** Worked example in steps: 25% of 32: 8, with the common mistake 25
+- **Boards:** Free maths worksheets with answer keys; Percentages; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+## Ratio
+
+### ratio-1.png
+
+![Ratio worksheet generator: a bronze, silver and gold question with answers, for example 8 : 5 = ? : 10: 16](../../static/img/pins/ratio-1.png)
+
+- **Title** (59/100): Free Ratio Worksheet Generator with Answer Key (Grades 6–7)
+- **Description** (499/500): Free ratio worksheets in one click, at three levels (Bronze: Simplify, equivalent, share; Silver: Three parts, tables, word problems; Gold: Units, difference, three-way share). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: 8 : 5 = ? : 10: 16. Grades 6–7. MYP Years 1–2, GCSE, Common Core 6.RP.A.1, 6.RP.A.3a. Also: ratios, simplifying ratios, sharing in a ratio, bar model, tape diagram, ratio tables.
+- **Link:** https://learnlattice.org/worksheets/number/ratio/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=ratio-1
+- **Alt text:** Ratio worksheet generator: a bronze, silver and gold question with answers, for example 8 : 5 = ? : 10: 16
+- **Boards:** Free maths worksheets with answer keys; Ratio and proportion; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+### ratio-2.png
+
+![Worked example in steps: The ratio of cats to dogs in an animal shelter is 4 : 9. There are 8 cats. How many dogs are there? 18, with the common mistake 8](../../static/img/pins/ratio-2.png)
+
+- **Title** (69/100): Find One Part First: Worked Example and a Common Mistake (Grades 6–7)
+- **Description** (469/500): Find one part first: a worked example, step by step. The ratio of cats to dogs in an animal shelter is 4 : 9. There are 8 cats. How many dogs are there? 18. A common mistake is 8; the online mode's hint: That is the number of cats. The question asks about dogs. From a free ratio worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–7. Ratios, simplifying ratios, sharing in a ratio, bar model, tape diagram, ratio tables.
+- **Link:** https://learnlattice.org/worksheets/number/ratio/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=ratio-2
+- **Alt text:** Worked example in steps: The ratio of cats to dogs in an animal shelter is 4 : 9. There are 8 cats. How many dogs are there? 18, with the common mistake 8
+- **Boards:** Free maths worksheets with answer keys; Ratio and proportion; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+## Fractions
+
+### fractions-1.png
+
+![Fractions worksheet generator: a bronze, silver and gold question with answers, for example 3/4 = ?/12, so ? = 9](../../static/img/pins/fractions-1.png)
+
+- **Title** (63/100): Free Fractions Worksheet Generator with Answer Key (Grades 5–7)
+- **Description** (495/500): Free fractions worksheets in one click, at three levels (Bronze: Equivalent, same bottoms, how many ½ in 3?; Silver: Different bottoms, × and ÷ fractions; Gold: Mixed numbers, all four operations). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: 3/4 = ?/12, so ? = 9. Grades 5–7. MYP Years 1–2, KS3 / GCSE, Common Core 6.NS.A.1, 5.NF. Also: unlike denominators, dividing fractions, keep change flip.
+- **Link:** https://learnlattice.org/worksheets/number/fractions/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=fractions-1
+- **Alt text:** Fractions worksheet generator: a bronze, silver and gold question with answers, for example 3/4 = ?/12, so ? = 9
+- **Boards:** Free maths worksheets with answer keys; Fractions; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+### fractions-2.png
+
+![Worked example in steps: 4 ÷ 1/4 = 16, with the common mistake 1](../../static/img/pins/fractions-2.png)
+
+- **Title** (68/100): See It, Then Do It: Worked Example and a Common Mistake (Grades 5–7)
+- **Description** (379/500): See it, then do it: a worked example, step by step. 4 ÷ 1/4 = 16. A common mistake is 1; the online mode's hint: Flip the fraction you divide by, then multiply: keep, change, flip. From a free fractions worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 5–7. Unlike denominators, dividing fractions, keep change flip, mixed numbers.
+- **Link:** https://learnlattice.org/worksheets/number/fractions/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=fractions-2
+- **Alt text:** Worked example in steps: 4 ÷ 1/4 = 16, with the common mistake 1
+- **Boards:** Free maths worksheets with answer keys; Fractions; Middle school math: fractions, percent and ratio; MYP Mathematics
