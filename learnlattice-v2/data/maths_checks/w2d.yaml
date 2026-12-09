@@ -1,0 +1,182 @@
+# Batch 6 (w2d) flagship upgrades: magnetism and fields, reaction rates, acids and neutralisation,
+# indicators and pH, sustainable packaging IDU. Numbers are recomputed from the data printed on each page.
+
+# ---- magnetism-and-fields-investigation ----
+- page: resources/magnetism-and-fields-investigation
+  what: 6 cm mean of three trials, 1191.7 µT (1190 to 3 s.f.)
+  compute: "round((1180 + 1205 + 1190) / 3, 1)"
+  fmt: "(1180 + 1205 + 1190) ÷ 3 = {}"
+  expect: "(1180 + 1205 + 1190) ÷ 3 = 1191.7"
+  contains: ["| 6 | 1180 | 1205 | 1190 |", "| 6 | 1190 | 25 | 257,000 |"]
+- page: resources/magnetism-and-fields-investigation
+  what: 15 cm mean without the 79 µT anomaly, and with it
+  compute: "(round((56 + 54) / 2, 1), round((56 + 54 + 79) / 3, 1))"
+  fmt: "(56 + 54 + 79) ÷ 3 = {0[1]:.1f} µT"
+  expect: "(56 + 54 + 79) ÷ 3 = 63.0 µT"
+  contains: ["(56 + 54) ÷ 2 = 55.0 µT", "| 15 | 56 | 54 | 79 |"]
+- page: resources/magnetism-and-fields-investigation
+  what: Doubling ratios from the means (5 to 10 cm, 6 to 12 cm, 10 to 20 cm)
+  compute: "(2500 / 200, round(1190 / 111, 1), round(200 / 22.7, 1))"
+  fmt: "200 ÷ 22.7 ≈ **{0[2]}**"
+  expect: "200 ÷ 22.7 ≈ **8.8**"
+  contains: ["2500 ÷ 200 = **12.5**", "1190 ÷ 111 ≈ **10.7**"]
+- page: resources/magnetism-and-fields-investigation
+  what: 20 and 25 cm means to 3 s.f.
+  compute: "(round((23 + 22 + 23) / 3, 1), round((12 + 11 + 12) / 3, 1))"
+  fmt: "| 20 | {0[0]} | 1 | 182,000 |"
+  expect: "| 20 | 22.7 | 1 | 182,000 |"
+  contains: ["| 25 | 11.7 | 1 | 183,000 |"]
+- page: resources/magnetism-and-fields-investigation
+  what: Mean × distance³ column (3 s.f.) from 10 cm outwards stays 182,000 to 200,000
+  compute: "[round(m * d ** 3, -3) for m, d in ((200, 10), (111, 12), (55.0, 15), (22.7, 20), (11.7, 25), (2500, 5))]"
+  fmt: "| 15 | 55.0 | 2 | {0[2]:,.0f} |"
+  expect: "| 15 | 55.0 | 2 | 186,000 |"
+  contains: ["| 10 | 200 | 5 | 200,000 |", "| 12 | 111 | 2 | 192,000 |", "| 5 | 2500 | 50 | 313,000 |"]
+- page: resources/magnetism-and-fields-investigation
+  what: Halving prediction at 10 cm and the far-field prediction at 40 cm
+  compute: "(2500 / 2, round(182000 / 40 ** 3, 1))"
+  fmt: "182,000 ÷ 64,000 ≈ {0[1]} µT"
+  expect: "182,000 ÷ 64,000 ≈ 2.8 µT"
+  contains: ["2500 ÷ 2 = 1250 µT"]
+
+# ---- reaction-rates-and-collision-theory-lab ----
+- page: resources/reaction-rates-and-collision-theory-lab
+  what: Mean times (anomaly 41 s left out) and rates 1000 ÷ mean
+  compute: "[round(1000 / round(sum(t) / len(t), 1), 1) for t in ([18, 19, 18], [23, 22, 24], [31, 32], [46, 49, 47], [92, 99, 95])]"
+  fmt: "Rates {0[0]}, {0[1]}, {0[2]}, {0[3]}, {0[4]}"
+  expect: "Rates 54.6, 43.5, 31.7, 21.1, 10.5"
+  contains: ["| 40 | 18.3 | 54.6 | 1.37 |", "| 24 | 31.5 | 31.7 | 1.32 |", "| 8 | 95.3 | 10.5 | 1.31 |"]
+- page: resources/reaction-rates-and-collision-theory-lab
+  what: With the anomaly the 30 cm³ mean is 34.7 s and the rate 28.8
+  compute: "(round((31 + 41 + 32) / 3, 1), round(1000 / ((31 + 41 + 32) / 3), 1))"
+  fmt: "the 30 cm³ mean would be {0[0]} s and the rate {0[1]}"
+  expect: "the 30 cm³ mean would be 34.7 s and the rate 28.8"
+- page: resources/reaction-rates-and-collision-theory-lab
+  what: Doubling the concentration roughly doubles the rate
+  compute: "(round(21.1 / 10.5, 2), round(43.5 / 21.1, 2))"
+  fmt: "10.5 → 21.1, which is {0[0]} times. 16 → 32 g/dm³: 21.1 → 43.5, which is {0[1]} times"
+  expect: "10.5 → 21.1, which is 2.01 times. 16 → 32 g/dm³: 21.1 → 43.5, which is 2.06 times"
+- page: resources/reaction-rates-and-collision-theory-lab
+  what: Initial rates from the first 30 s and their ratios
+  compute: "(round(0.20 / 0.5, 2), round(0.42 / 0.5, 2), round(0.88 / 0.5, 2), round(1.76 / 0.40, 1))"
+  fmt: "1.76 ÷ 0.40 = {0[3]} times"
+  expect: "1.76 ÷ 0.40 = 4.4 times"
+  contains: ["0.20 ÷ 0.5 = 0.40", "0.42 ÷ 0.5 = 0.84", "0.88 ÷ 0.5 = 1.76"]
+- page: resources/reaction-rates-and-collision-theory-lab
+  what: Half-times by linear interpolation to 0.525 g
+  compute: "(round(90 + 30 * (0.525 - 0.50) / (0.61 - 0.50)), round(30 + 30 * (0.525 - 0.42) / (0.68 - 0.42)))"
+  fmt: "| Large chips | 0.20 ÷ 0.5 = 0.40 | about {0[0]} |"
+  expect: "| Large chips | 0.20 ÷ 0.5 = 0.40 | about 97 |"
+  contains: ["| Small chips | 0.42 ÷ 0.5 = 0.84 | about 42 |"]
+- page: resources/reaction-rates-and-collision-theory-lab
+  what: Carbon dioxide from 50 cm³ of 1.0 mol/dm³ acid, and the 1.05 g as a percentage
+  compute: "(round(0.050 / 2 * 44, 2), round(1.05 / 1.10 * 100))"
+  fmt: "1.05 g final value is {0[1]}% of the 1.10 g"
+  expect: "1.05 g final value is 95% of the 1.10 g"
+  contains: ["0.025 mol of CO₂ × 44 g/mol"]
+- page: resources/reaction-rates-and-collision-theory-lab
+  what: Surface area of a 1 cm cube cut into 1 mm cubes
+  compute: "(6 * 1 ** 2, round(1000 * 6 * 0.1 ** 2))"
+  fmt: "From 6 cm² to 1000 × 0.06 = {0[1]} cm²"
+  expect: "From 6 cm² to 1000 × 0.06 = 60 cm²"
+
+# ---- acids-bases-and-neutralisation-investigation ----
+- page: resources/acids-bases-and-neutralisation-investigation
+  what: Mean temperature rises from the two runs (anomaly at 30 cm³ left out)
+  compute: "[round((a - 21.0 + b - 20.8) / 2, 1) for a, b in ((21.8, 21.8), (22.4, 22.2), (22.8, 22.8), (23.2, 23.0), (23.5, 23.3), (22.9, 22.5))]"
+  fmt: "| 15.0 | 1.8 | 2.0 | {0[2]} |"
+  expect: "| 15.0 | 1.8 | 2.0 | 1.9 |"
+  contains: ["| 5.0 | 0.8 | 1.0 | 0.9 |", "| 25.0 | 2.5 | 2.5 | 2.5 |", "| 30.0 | 2.2 | (3.2) | 2.2 |", "| 40.0 | 1.9 | 1.7 | 1.8 |"]
+- page: resources/acids-bases-and-neutralisation-investigation
+  what: Mean of the concordant titres
+  compute: "round((25.1 + 24.9 + 25.0) / 3, 1)"
+  fmt: "(25.1 + 24.9 + 25.0) ÷ 3 = **{}"
+  expect: "(25.1 + 24.9 + 25.0) ÷ 3 = **25.0"
+- page: resources/acids-bases-and-neutralisation-investigation
+  what: Percentage yield of salt, and the 0.58 g expected (0.010 mol of NaCl)
+  compute: "(round(0.55 / 0.58 * 100), round(0.40 * 25.0 / 1000 * 58.44, 2))"
+  fmt: "0.55 ÷ 0.58 × 100 ≈ **{0[0]}%**"
+  expect: "0.55 ÷ 0.58 × 100 ≈ **95%**"
+  contains: ["makes 0.010 mol (0.58 g) of sodium chloride"]
+- page: resources/acids-bases-and-neutralisation-investigation
+  what: Heat at the peak (50 g, 4.18 J/g°C, 2.5 °C) and against 571 J (0.010 mol × 57.1 kJ)
+  compute: "(round(50 * 4.18 * 2.5, 1), round(0.010 * 57100), round(50 * 4.18 * 2.5 / 571 * 100))"
+  fmt: "50 × 4.18 × 2.5 = {0[0]} J"
+  expect: "50 × 4.18 × 2.5 = 522.5 J"
+  contains: ["about 92% of the 571 J predicted"]
+- page: resources/acids-bases-and-neutralisation-investigation
+  what: Ideal temperature rise without heat loss, 571 J into 50 g of water
+  compute: "round(571 / (50 * 4.18), 1)"
+  fmt: "below the ideal {} °C"
+  expect: "below the ideal 2.7 °C"
+- page: resources/acids-bases-and-neutralisation-investigation
+  what: Rises shrink before the peak (differences of the mean rises)
+  compute: "[round(b - a, 1) for a, b in zip([0.0, 0.9, 1.4, 1.9, 2.2], [0.9, 1.4, 1.9, 2.2, 2.5])]"
+  fmt: "({0[0]} °C, then {0[1]}, {0[2]}, {0[3]}, {0[4]})"
+  expect: "(0.9 °C, then 0.5, 0.5, 0.3, 0.3)"
+
+# ---- investigating-indicators-and-ph ----
+- page: resources/investigating-indicators-and-ph
+  what: pH 3 against pH 5, and lemon juice (pH 2) against water (pH 7)
+  compute: "(10 ** (5 - 3), 10 ** (7 - 2))"
+  fmt: "10 × 10 = **{0[0]} times**"
+  expect: "10 × 10 = **100 times**"
+  contains: ["\\\\( 10^5 \\\\) = **100,000 times**"]
+- page: resources/investigating-indicators-and-ph
+  what: A fall of 0.1 in ocean pH multiplies the hydrogen ions by 1.26
+  compute: "round(10 ** 0.1, 2)"
+  fmt: "\\\\( 10^{{0.1}} \\approx {} \\\\)"
+  expect: "\\\\( 10^{0.1} \\approx 1.26 \\\\)"
+- page: resources/investigating-indicators-and-ph
+  what: Universal indicator errors against the meter (P, Q, R)
+  compute: "(round(abs(6 - 5.6), 1), round(abs(9 - 8.1), 1), round(abs(11 - 11.6), 1))"
+  fmt: "| 5.6 | 6 | {0[0]} |"
+  expect: "| 5.6 | 6 | 0.4 |"
+  contains: ["| 8.1 | 9 | 0.9 |", "| 11.6 | 11 | 0.6 |"]
+- page: resources/investigating-indicators-and-ph
+  what: Widths of the combined ranges for P and Q
+  compute: "(round(6.0 - 4.4, 1), round(8.2 - 7.6, 1))"
+  fmt: "Q is pinned to {0[1]}, P to {0[0]}"
+  expect: "Q is pinned to 0.6, P to 1.6"
+
+# ---- idu-sustainable-packaging-design ----
+- page: resources/idu-sustainable-packaging-design
+  what: Part A table, square-based closed boxes from 600 cm² of card
+  compute: "[(round((600 - 2 * x * x) / (4 * x), 2), round(x * x * (600 - 2 * x * x) / (4 * x), 1)) for x in (4, 6, 8, 10, 12, 14, 16)]"
+  fmt: "| 12 | 288 | 312 | {0[4][0]} | {0[4][1]:.0f} |"
+  expect: "| 12 | 288 | 312 | 6.5 | 936 |"
+  contains: ["| 4 | 32 | 568 | 35.5 | 568 |", "| 8 | 128 | 472 | 14.75 | 944 |", "| 10 | 200 | 400 | 10 | 1000 |", "| 14 | 392 | 208 | 3.71 | 728 |", "| 16 | 512 | 88 | 1.38 | 352 |"]
+- page: resources/idu-sustainable-packaging-design
+  what: The rule V = 150x − x³/2 verified at x = 9 and 11
+  compute: "(150 * 9 - 9 ** 3 / 2, 150 * 11 - 11 ** 3 / 2)"
+  fmt: "x = 9 gives 1350 − 364.5 = {0[0]} cm³ and x = 11 gives 1650 − 665.5 = {0[1]} cm³"
+  expect: "x = 9 gives 1350 − 364.5 = 985.5 cm³ and x = 11 gives 1650 − 665.5 = 984.5 cm³"
+- page: resources/idu-sustainable-packaging-design
+  what: Cylinder (h = 2r) and sphere from 600 cm²
+  compute: "(round(math.sqrt(600 / (6 * math.pi)), 2), round(2 * math.pi * (600 / (6 * math.pi)) ** 1.5), round(math.sqrt(600 / (4 * math.pi)), 2), round(4 / 3 * math.pi * (600 / (4 * math.pi)) ** 1.5))"
+  fmt: "\\\\( V \\approx {0[1]} \\\\) cm³. Sphere"
+  expect: "\\\\( V \\approx 1128 \\\\) cm³. Sphere"
+  contains: ["\\\\( r \\approx 6.91 \\\\) cm, \\\\( V \\approx 1382 \\\\) cm³", "\\\\( r \\approx 5.64 \\\\) cm"]
+- page: resources/idu-sustainable-packaging-design
+  what: Card for 1000 cm³ in four designs
+  compute: "(2 * (20*5 + 20*10 + 5*10), 2 * (25*4 + 25*10 + 4*10), 6 * 10 ** 2, round(6 * math.pi * (500 / math.pi) ** (2 / 3)), round((500 / math.pi) ** (1 / 3), 2))"
+  fmt: "| Cylinder, h = d | r = {0[4]}, h = 10.84 | {0[3]} |"
+  expect: "| Cylinder, h = d | r = 5.42, h = 10.84 | 554 |"
+  contains: ["| Cereal box | 20 × 5 × 10 | 700 |", "| Tall thin box | 25 × 4 × 10 | 780 |", "| Cube | 10 × 10 × 10 | 600 |"]
+- page: resources/idu-sustainable-packaging-design
+  what: Percentages against the cereal box, card mass at 400 g/m², a million boxes
+  compute: "(round(80 / 700 * 100, 1), round(100 / 700 * 100, 1), round(146 / 700 * 100, 1), 700 * 400 / 10000, 600 * 400 / 10000, 100 * 400 / 10000 * 1e6 / 1e6)"
+  fmt: "100 cm² less ({0[1]}% less)"
+  expect: "100 cm² less (14.3% less)"
+  contains: ["80 cm² more (11.4% more)", "146 cm² less (20.9% less)", "the cereal box's card weighs 28 g; the cube's 24 g", "**4 tonnes**"]
+- page: resources/idu-sustainable-packaging-design
+  what: Shelf fill of cylinders in rows, pi/4
+  compute: "round(math.pi / 4 * 100, 1)"
+  fmt: "\\pi/4 \\approx {}\\%"
+  expect: "\\pi/4 \\approx 78.5\\%"
+- page: resources/idu-sustainable-packaging-design
+  what: Crush-test means (square anomaly 1.4 kg left out) and tube volumes for a 19 cm perimeter, 15 cm tall
+  compute: "(round((4.3 + 4.0 + 4.2) / 3, 1), round((3.6 + 3.4 + 3.5) / 3, 1), round((2.5 + 2.7) / 2, 1), round(19 ** 2 / (4 * math.pi) * 15), round(3 * math.sqrt(3) / 2 * (19 / 6) ** 2 * 15), round((19 / 4) ** 2 * 15))"
+  fmt: "volume ≈ **{0[3]} cm³**"
+  expect: "volume ≈ **431 cm³**"
+  contains: ["(4.3 + 4.0 + 4.2) ÷ 3 = **4.2 kg**", "(3.6 + 3.4 + 3.5) ÷ 3 = **3.5 kg**", "(2.5 + 2.7) ÷ 2 = **2.6 kg**", "volume ≈ **391 cm³**", "volume ≈ **338 cm³**"]

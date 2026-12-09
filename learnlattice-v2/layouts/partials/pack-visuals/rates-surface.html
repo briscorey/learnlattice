@@ -1,0 +1,84 @@
+{{- /* Reaction Rates and Collision Theory Lab: three flasks on balances (large marble chips, small chips, powder)
+     fizz at different speeds, then the page's mass-loss data (Table 2) draw as three curves on one graph:
+     x = 60 + time in s, y = 282 − 105 × mass lost in g. The initial rates (0.40, 0.84 and 1.76 g/min) pop up,
+     and all three curves head for the same 1.05 g because the acid runs out.
+     pack-check: "| 30 | 0.20 | 0.42 | 0.88 |" "| 300 | 0.96 | 1.05 | 1.05 |" "0.20 ÷ 0.5 = 0.40" "0.42 ÷ 0.5 = 0.84" "0.88 ÷ 0.5 = 1.76" */ -}}
+<style>
+.pk--rates-surface{--pk-c:#0E9F8E;--pk-c2:#E8590C;--pk-w:#E3F6F3}
+html.dark .pk--rates-surface{--pk-c:#5ED3C3;--pk-c2:#F3A35A;--pk-w:rgba(94,211,195,.14)}
+.pv-rs{--rsL:#7B3FBF;--rsS:#1F6FB2;--rsP:#E8590C;--rsAcid:#BDE7F5}
+html.dark .pv-rs{--rsL:#C4A2F0;--rsS:#8CBDEB;--rsP:#F3A35A;--rsAcid:#1E4B5C}
+.pv-rs-line{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+.pv.is-armed .pv-rs-line{animation:pvDraw 1.6s ease-out var(--d) both}
+.pv-rs-pt{stroke:var(--pv-paper);stroke-width:1.6}
+.pv-rs-bub{fill:#fff;stroke:#7DB8E8;stroke-width:.8;opacity:0;transform-box:fill-box}
+.pv.is-armed .pv-rs-bub{animation:pvBub var(--p) ease-in var(--d) var(--n) both}
+.pv-rs-read{font-size:12px;font-weight:800;font-family:ui-monospace,Menlo,monospace}
+</style>
+<div class="pv pv-rs" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-rs-t pv-rs-d">
+    <title id="pv-rs-t">Chips or powder: same gas, different speed</title>
+    <desc id="pv-rs-d">Three flasks of the same acid with 5.00 g of marble as large chips, small chips and powder stand on balances. The powder fizzes hardest. On the graph of mass lost against time, the powder loses 0.88 g in the first 30 s (1.76 g per minute), the small chips 0.42 g (0.84 g per minute) and the large chips 0.20 g (0.40 g per minute). The powder and small chips level off at 1.05 g, and the large chips, at 0.96 g after 300 s, are heading for the same value.</desc>
+    <g>
+      <path d="M62 22 h16 v18 l20 40 q4 8 -4 8 h-48 q-8 0 -4 -8 l20 -40z" style="fill:var(--rsAcid)" stroke="var(--pv-muted)" stroke-width="1.8"/>
+      <rect x="60" y="18" width="20" height="8" rx="3" fill="#F8F4E3" stroke="var(--pv-muted)" stroke-width="1"/>
+      <circle cx="62" cy="98" r="6" fill="#E5E0D6" stroke="#9C8F7A" stroke-width="1"/>
+      <circle cx="76" cy="100" r="6.5" fill="#E5E0D6" stroke="#9C8F7A" stroke-width="1"/>
+      <circle cx="70" cy="90" r="5.5" fill="#E5E0D6" stroke="#9C8F7A" stroke-width="1"/>
+      <circle class="pv-rs-bub" style="--p:1.20s;--d:0.20s;--n:4" cx="54.0" cy="86" r="2.6"/>
+      <circle class="pv-rs-bub" style="--p:1.20s;--d:0.44s;--n:4" cx="70.0" cy="92" r="2.6"/>
+      <circle class="pv-rs-bub" style="--p:1.20s;--d:0.68s;--n:4" cx="86.0" cy="86" r="2.6"/>
+      <rect x="34" y="108" width="72" height="16" rx="4" fill="#475569"/>
+      <text class="pv-rs-read pv-a" style="--d:4s;fill:#A7F3D0" x="70" y="120" text-anchor="middle">−0.96 g</text>
+      <text class="pv-small pv-strong" x="70" y="140" text-anchor="middle" style="fill:var(--rsL)">large chips</text>
+    </g>
+    <g>
+      <path d="M192 22 h16 v18 l20 40 q4 8 -4 8 h-48 q-8 0 -4 -8 l20 -40z" style="fill:var(--rsAcid)" stroke="var(--pv-muted)" stroke-width="1.8"/>
+      <rect x="190" y="18" width="20" height="8" rx="3" fill="#F8F4E3" stroke="var(--pv-muted)" stroke-width="1"/>
+      <circle cx="190" cy="100" r="3.5" fill="#E5E0D6" stroke="#9C8F7A" stroke-width="1"/>
+      <circle cx="198" cy="98" r="3.5" fill="#E5E0D6" stroke="#9C8F7A" stroke-width="1"/>
+      <circle cx="206" cy="101" r="3.5" fill="#E5E0D6" stroke="#9C8F7A" stroke-width="1"/>
+      <circle cx="212" cy="97" r="3" fill="#E5E0D6" stroke="#9C8F7A" stroke-width="1"/>
+      <circle cx="194" cy="93" r="3" fill="#E5E0D6" stroke="#9C8F7A" stroke-width="1"/>
+      <circle cx="203" cy="93" r="3" fill="#E5E0D6" stroke="#9C8F7A" stroke-width="1"/>
+      <circle class="pv-rs-bub" style="--p:0.80s;--d:0.20s;--n:7" cx="184.0" cy="86" r="2.2"/>
+      <circle class="pv-rs-bub" style="--p:0.80s;--d:0.36s;--n:7" cx="192.0" cy="92" r="2.2"/>
+      <circle class="pv-rs-bub" style="--p:0.80s;--d:0.52s;--n:7" cx="200.0" cy="86" r="2.2"/>
+      <circle class="pv-rs-bub" style="--p:0.80s;--d:0.68s;--n:7" cx="208.0" cy="92" r="2.2"/>
+      <circle class="pv-rs-bub" style="--p:0.80s;--d:0.84s;--n:7" cx="216.0" cy="86" r="2.2"/>
+      <rect x="164" y="108" width="72" height="16" rx="4" fill="#475569"/>
+      <text class="pv-rs-read pv-a" style="--d:4s;fill:#A7F3D0" x="200" y="120" text-anchor="middle">−1.05 g</text>
+      <text class="pv-small pv-strong" x="200" y="140" text-anchor="middle" style="fill:var(--rsS)">small chips</text>
+    </g>
+    <g>
+      <path d="M322 22 h16 v18 l20 40 q4 8 -4 8 h-48 q-8 0 -4 -8 l20 -40z" style="fill:var(--rsAcid)" stroke="var(--pv-muted)" stroke-width="1.8"/>
+      <rect x="320" y="18" width="20" height="8" rx="3" fill="#F8F4E3" stroke="var(--pv-muted)" stroke-width="1"/>
+      <rect x="310" y="98" width="40" height="7" rx="3" fill="#E5E0D6" stroke="#9C8F7A" stroke-width=".8"/>
+      <circle class="pv-rs-bub" style="--p:0.45s;--d:0.20s;--n:13" cx="314.0" cy="86" r="2.2"/>
+      <circle class="pv-rs-bub" style="--p:0.45s;--d:0.29s;--n:13" cx="318.0" cy="92" r="2.2"/>
+      <circle class="pv-rs-bub" style="--p:0.45s;--d:0.38s;--n:13" cx="322.0" cy="86" r="2.2"/>
+      <circle class="pv-rs-bub" style="--p:0.45s;--d:0.47s;--n:13" cx="326.0" cy="92" r="2.2"/>
+      <circle class="pv-rs-bub" style="--p:0.45s;--d:0.56s;--n:13" cx="330.0" cy="86" r="2.2"/>
+      <circle class="pv-rs-bub" style="--p:0.45s;--d:0.20s;--n:13" cx="334.0" cy="92" r="2.2"/>
+      <circle class="pv-rs-bub" style="--p:0.45s;--d:0.29s;--n:13" cx="338.0" cy="86" r="2.2"/>
+      <circle class="pv-rs-bub" style="--p:0.45s;--d:0.38s;--n:13" cx="342.0" cy="92" r="2.2"/>
+      <circle class="pv-rs-bub" style="--p:0.45s;--d:0.47s;--n:13" cx="346.0" cy="86" r="2.2"/>
+      <rect x="294" y="108" width="72" height="16" rx="4" fill="#475569"/>
+      <text class="pv-rs-read pv-a" style="--d:4s;fill:#A7F3D0" x="330" y="120" text-anchor="middle">−1.05 g</text>
+      <text class="pv-small pv-strong" x="330" y="140" text-anchor="middle" style="fill:var(--rsP)">powder</text>
+    </g>
+    <g class="pv-grid"><line x1="60" x2="360" y1="229.5" y2="229.5"/><line x1="60" x2="360" y1="177.0" y2="177.0"/><line x1="180" x2="180" y1="152" y2="282"/><line x1="300" x2="300" y1="152" y2="282"/></g>
+    <g class="pv-ax"><text x="54" y="286" text-anchor="end">0</text><text x="54" y="233.5" text-anchor="end">0.5</text><text x="54" y="181.0" text-anchor="end">1.0</text><text x="180" y="297" text-anchor="middle">120 s</text><text x="300" y="297" text-anchor="middle">240 s</text></g>
+    <line class="pv-axis" x1="60" x2="364" y1="282" y2="282"/><line class="pv-axis" x1="60" x2="60" y1="282" y2="150"/>
+    <text class="pv-small pv-muted" x="8" y="160" style="font-size:11px">mass lost (g)</text>
+    <line x1="60" x2="366" y1="171.8" y2="171.8" stroke="var(--pv-muted)" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <text class="pv-small pv-strong pv-a" style="--d:4.2s;font-size:11px" x="364" y="166.8" text-anchor="end">1.05 g: the acid is used up</text>
+    <polyline class="pv-rs-line" pathLength="1" style="--d:2.2s;stroke:var(--rsL)" points="60.0,282.0 90.0,261.0 120.0,244.2 150.0,229.5 180.0,217.9 240.0,200.1 300.0,188.6 360.0,181.2"/>
+    <polyline class="pv-rs-line" pathLength="1" style="--d:1.6s;stroke:var(--rsS)" points="60.0,282.0 90.0,237.9 120.0,210.6 150.0,193.8 180.0,183.3 240.0,174.9 300.0,172.8 360.0,171.8"/>
+    <polyline class="pv-rs-line" pathLength="1" style="--d:1.0s;stroke:var(--rsP)" points="60.0,282.0 90.0,189.6 120.0,174.9 150.0,172.8 180.0,171.8 240.0,171.8 300.0,171.8 360.0,171.8"/>
+    <g class="pv-a pv-pop" style="--d:3.0s"><rect x="112" y="200" width="74" height="20" rx="10" style="fill:var(--rsP)"/><text x="149" y="214" text-anchor="middle" style="fill:#fff;font-size:12px;font-weight:800">1.76 g/min</text></g>
+    <g class="pv-a pv-pop" style="--d:3.3s"><rect x="160" y="232" width="74" height="20" rx="10" style="fill:var(--rsS)"/><text x="197" y="246" text-anchor="middle" style="fill:#fff;font-size:12px;font-weight:800">0.84 g/min</text></g>
+    <g class="pv-a pv-pop" style="--d:3.6s"><rect x="226" y="262" width="74" height="20" rx="10" style="fill:var(--rsL)"/><text x="263" y="276" text-anchor="middle" style="fill:#fff;font-size:12px;font-weight:800">0.40 g/min</text></g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the marble animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

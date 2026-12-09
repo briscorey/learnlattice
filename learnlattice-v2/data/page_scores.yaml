@@ -233,7 +233,7 @@ pages:
 - {page: "labs/spring", type: lab, score: 94, missing: [lessons]}
 - {page: "labs/water-filter", type: lab, score: 94, missing: [seo]}
 - {page: "labs/yeast", type: lab, score: 100, missing: []}
-- {page: "resources/acids-bases-and-neutralisation-investigation", type: task, score: 25, missing: [pack, rubric, samples, sheet, summary]}
+- {page: "resources/acids-bases-and-neutralisation-investigation", type: task, score: 100, missing: []}
 - {page: "resources/adaptation-and-natural-selection-case-study", type: task, score: 15, missing: [kit, pack, rubric, samples, sheet]}
 - {page: "resources/btc-always-sometimes-never", type: thinking, score: 100, missing: []}
 - {page: "resources/btc-area-vs-perimeter", type: thinking, score: 35, missing: [answers, pack, sheet, summary, visual]}
@@ -335,7 +335,7 @@ pages:
 - {page: "resources/idu-disease-detectives", type: idu, score: 54, missing: [pack, sheet, summary, visual, words]}
 - {page: "resources/idu-earthquake-risk-mapping", type: idu, score: 52, missing: [pack, sheet, summary, visual, words]}
 - {page: "resources/idu-sound-and-harmony", type: idu, score: 54, missing: [pack, sheet, summary, visual, words]}
-- {page: "resources/idu-sustainable-packaging-design", type: idu, score: 52, missing: [pack, sheet, summary, visual, words]}
+- {page: "resources/idu-sustainable-packaging-design", type: idu, score: 100, missing: []}
 - {page: "resources/idu-water-quality-investigation", type: idu, score: 57, missing: [pack, sheet, summary, visual, assess]}
 - {page: "resources/impossible-shapes-geometry-investigation", type: task, score: 52, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/instant-cold-pack-challenge", type: task, score: 98, missing: [seo]}
@@ -343,7 +343,7 @@ pages:
 - {page: "resources/investigating-biodiversity-in-two-habitats", type: task, score: 29, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/investigating-circle-measurements", type: task, score: 36, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/investigating-golden-ratio-in-nature", type: task, score: 30, missing: [pack, samples, summary, visual, marking]}
-- {page: "resources/investigating-indicators-and-ph", type: task, score: 24, missing: [pack, rubric, samples, sheet, summary]}
+- {page: "resources/investigating-indicators-and-ph", type: task, score: 100, missing: []}
 - {page: "resources/investigating-linear-growth-patterns", type: task, score: 36, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/investigating-probability-with-spinners", type: task, score: 30, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/investigating-quadratic-patterns", type: task, score: 100, missing: []}
@@ -357,7 +357,7 @@ pages:
 - {page: "resources/keep-it-hot-insulation-challenge", type: task, score: 100, missing: []}
 - {page: "resources/light-and-shadows-investigation", type: task, score: 36, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/lunchbox-detectives-food-tests-challenge", type: task, score: 98, missing: [seo]}
-- {page: "resources/magnetism-and-fields-investigation", type: task, score: 37, missing: [pack, rubric, samples, summary, visual]}
+- {page: "resources/magnetism-and-fields-investigation", type: task, score: 100, missing: []}
 - {page: "resources/magnets-at-the-recycling-centre-criterion-d", type: task, score: 98, missing: [seo]}
 - {page: "resources/measuring-cells-microscope-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/metal-league-table-reactivity-criterion-c", type: task, score: 98, missing: [seo]}
@@ -377,7 +377,7 @@ pages:
 - {page: "resources/pressure-and-depth-investigation", type: task, score: 41, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/probability-lab-game", type: game, score: 32, missing: [lesson, how, next, words, covers]}
 - {page: "resources/ratio-recipe-investigation", type: task, score: 84, missing: [samples, rubric, words, kit]}
-- {page: "resources/reaction-rates-and-collision-theory-lab", type: task, score: 22, missing: [pack, rubric, samples, sheet, summary]}
+- {page: "resources/reaction-rates-and-collision-theory-lab", type: task, score: 100, missing: []}
 - {page: "resources/reading-climate-data-idu", type: idu, score: 45, missing: [assess, lessons, pack, summary, visual]}
 - {page: "resources/reading-every-babys-genome-criterion-d", type: task, score: 100, missing: []}
 - {page: "resources/reading-rocks-earth-science-investigation", type: task, score: 52, missing: [pack, samples, summary, visual, marking]}
