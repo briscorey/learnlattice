@@ -1,0 +1,72 @@
+{{- /* Catalase and Temperature: a potato cube fizzes in hydrogen peroxide and a gas syringe fills; the mean oxygen
+     volumes from the page's table (24 cm³ at 40 °C left out) pop onto a graph, a smooth curve rises to a peak in the
+     40 to 50 °C band and crashes; 37 °C is marked and the anomaly ringed. Scale: x = 196 + 2.6 × T, y = 236 − 4.4 × V.
+     pack-check: "| 40 | 32 | 31 | 24 |" "| 50 | 34 | 30 | 33 |" "| 70 | 1 | 0 | 1 |" "between 40 and 50 °C" */ -}}
+<style>
+.pv-enz{--g1:#C2410C;--g2:#1F6FB2;--g3:#E0A100;--godd:#7B3FBF}
+html.dark .pv-enz{--g1:#F3A35A;--g2:#8CBDEB;--g3:#F6C35A;--godd:#C4A3F0}
+.pv-g-line{fill:none;stroke:var(--g1);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.pv-g-line2{fill:none;stroke:var(--g2);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.pv-g-dash{fill:none;stroke:var(--pv-muted);stroke-width:1.8;stroke-dasharray:6 5}.pv-g-p1{fill:var(--g1);stroke:var(--pv-paper);stroke-width:2}.pv-g-p2{fill:var(--g2);stroke:var(--pv-paper);stroke-width:2}.pv-g-p3{fill:var(--g3);stroke:var(--pv-paper);stroke-width:2}.pv-g-odd{fill:var(--pv-paper);stroke:var(--godd);stroke-width:2.6}.pv-g-ring{fill:none;stroke:var(--godd);stroke-width:2;stroke-dasharray:4 3}.pv-g-bar{fill:none;stroke:var(--pv-muted);stroke-width:1.6}.pv-g-lab{font-size:13px;font-weight:700}.pv-g-zone{fill:color-mix(in srgb,var(--g3) 14%,transparent)}.pv.is-armed .pv-g-line,.pv.is-armed .pv-g-line2{animation:pvFadeIn .9s ease-out var(--d) both}
+.pv-enz-bub{opacity:0}.pv.is-armed .pv-enz-bub{animation:pvEnzBub 1.4s linear calc(var(--j) * .3s) 4}
+@keyframes pvEnzBub{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
+.pv-enz-fill{transform-box:fill-box;transform-origin:0 50%}
+.pv.is-armed .pv-enz-fill{animation:pvEnzFill 3s ease-out .3s both}
+@keyframes pvEnzFill{from{transform:scaleX(0)}}
+.pk--sci-c-enzymes{--pk-c:#C2410C;--pk-c2:#7B3FBF;--pk-w:#FDEBDD}
+html.dark .pk--sci-c-enzymes{--pk-c:#F3A35A;--pk-c2:#C4A3F0;--pk-w:rgba(243,163,90,.14)}
+</style>
+<div class="pv pv-enz" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-enz-t pv-enz-d">
+    <title id="pv-enz-t">Catalase speeds up with temperature, then denatures</title>
+    <desc id="pv-enz-d">A cube of potato in hydrogen peroxide gives off oxygen into a gas syringe. The mean volume of oxygen in 60 s rises from 6.3 cm³ at 10 °C to about 32 cm³ between 40 and 50 °C, then falls to 0.7 cm³ at 70 °C. The optimum is between 40 and 50 °C, not at 37 °C. A reading of 24 cm³ at 40 °C is ringed as an anomaly.</desc>
+    <rect x="18" y="150" width="130" height="120" rx="12" fill="#FDE2C8" opacity=".7"/>
+    <text class="pv-small pv-muted" x="83" y="266" text-anchor="middle">water bath</text>
+    <path d="M58 70 v150 a14 14 0 0 0 28 0 v-150" fill="#EAF6FF" stroke="#5B7391" stroke-width="2"/>
+    <rect x="58" y="150" width="28" height="84" fill="#CDE9FB" opacity=".9"/>
+    <rect x="62" y="206" width="20" height="16" rx="3" fill="#F2D16B" stroke="#B7791F" stroke-width="1.5"/>
+    <path d="M72 70 v-24 h54 v12" fill="none" stroke="#5B7391" stroke-width="3"/>
+    <rect x="96" y="58" width="76" height="22" rx="4" fill="#EAF6FF" stroke="#5B7391" stroke-width="2"/>
+    <rect class="pv-enz-fill" x="98" y="61" width="48" height="16" fill="#9BD3F5"/>
+    <text class="pv-small pv-strong" x="138" y="100" text-anchor="middle" style="fill:#1F6FB2">oxygen</text><text class="pv-small pv-strong" x="138" y="116" text-anchor="middle" style="fill:#1F6FB2">in 60 s</text>
+    <circle class="pv-enz-bub" style="--j:0" cx="66" cy="204" r="2.5" fill="#fff" stroke="#7FB4E6" stroke-width="1"/>
+    <circle class="pv-enz-bub" style="--j:1" cx="73" cy="200" r="3.3" fill="#fff" stroke="#7FB4E6" stroke-width="1"/>
+    <circle class="pv-enz-bub" style="--j:2" cx="80" cy="196" r="4.1" fill="#fff" stroke="#7FB4E6" stroke-width="1"/>
+    <circle class="pv-enz-bub" style="--j:3" cx="71" cy="204" r="2.5" fill="#fff" stroke="#7FB4E6" stroke-width="1"/>
+    <circle class="pv-enz-bub" style="--j:4" cx="78" cy="200" r="3.3" fill="#fff" stroke="#7FB4E6" stroke-width="1"/>
+    <circle class="pv-enz-bub" style="--j:5" cx="69" cy="196" r="4.1" fill="#fff" stroke="#7FB4E6" stroke-width="1"/>
+    <circle class="pv-enz-bub" style="--j:6" cx="76" cy="204" r="2.5" fill="#fff" stroke="#7FB4E6" stroke-width="1"/>
+<g class="pv-grid">
+<line x1="196" x2="378" y1="236" y2="236"/>
+<line x1="196" x2="378" y1="148" y2="148"/>
+<line x1="196" x2="378" y1="60" y2="60"/>
+<line x1="196" x2="196" y1="236" y2="60"/>
+<line x1="287" x2="287" y1="236" y2="60"/>
+<line x1="378" x2="378" y1="236" y2="60"/>
+</g><g class="pv-ax">
+<text x="189" y="240" text-anchor="end">0</text>
+<text x="189" y="152" text-anchor="end">20</text>
+<text x="189" y="64" text-anchor="end">40</text>
+<text x="196" y="253" text-anchor="middle">0</text>
+<text x="287" y="253" text-anchor="middle">35</text>
+<text x="378" y="253" text-anchor="middle">70</text>
+</g>
+<line class="pv-axis" x1="196" x2="378" y1="236" y2="236"/>
+<line class="pv-axis" x1="196" x2="196" y1="236" y2="60"/>
+<text class="pv-small pv-muted" style="font-size:12px" x="287" y="268" text-anchor="middle">temperature (°C)</text>
+<text class="pv-small pv-muted" style="font-size:12px" x="202" y="54">oxygen (cm³)</text>
+<rect class="pv-g-zone" x="300" y="60" width="26" height="176"/>
+<path class="pv-g-line" style="--d:1.2s" d="M222 208.1 L223.3 207.1 L224.8 205.9 L226.7 204.6 L228.7 203 L231 201.3 L233.4 199.5 L235.9 197.6 L238.4 195.5 L240.9 193.3 L243.4 191 L245.8 188.6 L248 186.1 L250.2 183.6 L252.3 180.9 L254.5 178 L256.7 175.1 L258.8 172 L261 168.9 L263.2 165.6 L265.3 162.2 L267.5 158.8 L269.7 155.3 L271.8 151.7 L274 148 L276.2 144.1 L278.3 139.7 L280.5 135.1 L282.7 130.3 L284.8 125.4 L287 120.5 L289.2 115.8 L291.3 111.3 L293.5 107 L295.7 103.3 L297.8 100 L300 97.4 L302.2 95.1 L304.3 92.7 L306.5 90.5 L308.7 88.4 L310.8 86.6 L313 85.3 L315.2 84.6 L317.3 84.6 L319.5 85.4 L321.7 87.1 L323.8 89.8 L326 93.7 L328.2 99.3 L330.3 106.8 L332.5 115.8 L334.7 125.9 L336.8 136.9 L339 148.3 L341.2 159.8 L343.3 171.1 L345.5 181.8 L347.7 191.5 L349.8 199.9 L352 206.7 L354.2 212 L356.6 216.4 L359.1 220 L361.6 222.9 L364.1 225.1 L366.6 226.9 L369 228.3 L371.3 229.4 L373.3 230.4 L375.2 231.2 L376.7 232.1 L378 233.1"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.10s" cx="222" cy="208.1" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.20s" cx="248" cy="186.1" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.30s" cx="274" cy="148" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.40s" cx="300" cy="97.4" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.50s" cx="326" cy="93.7" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.60s" cx="352" cy="206.7" r="4.5"/>
+<circle class="pv-g-p1 pv-a pv-pop" style="--d:0.70s" cx="378" cy="233.1" r="4.5"/>
+<g class="pv-a pv-pop" style="--d:2.6s"><circle class="pv-g-odd" cx="300" cy="130.4" r="4.5"/><circle class="pv-g-ring" cx="300" cy="130.4" r="9.450000000000001"/></g>
+<text class="pv-g-lab pv-a" style="--d:2.7s;fill:var(--godd);font-size:11px" x="294" y="152.8">anomaly</text>
+<text class="pv-g-lab pv-a" style="--d:2.7s;fill:var(--godd);font-size:11px" x="294" y="165.8">24 cm³</text>
+<g class="pv-a" style="--d:3s"><line x1="292.2" x2="292.2" y1="236" y2="82" stroke="var(--g2)" stroke-width="2" stroke-dasharray="3 4"/><text class="pv-g-lab" style="fill:var(--g2)" x="288.2" y="94" text-anchor="end">37 °C</text></g>
+<text class="pv-g-lab pv-a" style="--d:3.4s;fill:var(--g3)" x="313" y="72" text-anchor="middle">optimum 40–50 °C</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the enzyme animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

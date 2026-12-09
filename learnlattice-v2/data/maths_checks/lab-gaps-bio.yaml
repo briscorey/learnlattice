@@ -1,0 +1,258 @@
+# Science task bank, lab gaps (December 2026): eight Criterion B and C tasks for the virtual labs that had no
+# assessment task (diffusion, gas pressure, Newton's second law, refraction, enzymes, inheritance, microscope,
+# water filter). Every model value in the B tasks' teaching notes is recomputed from the lab's own model
+# (static/js/labs/<lab>.js); every mean, rate, ratio, percentage and size in the C tasks' answer keys, sample
+# responses and notes is recomputed from the raw data table copied from the page. The pack-visuals and
+# sci-task-graphs partials for these pages list the values they draw in a `pack-check:` comment.
+
+# ---------------- The Sunrise Drink Challenge (diffusion lab, r = sqrt(4Dt)) ----------------
+- page: resources/the-sunrise-drink-diffusion-challenge
+  what: "Lab model: time for the colour to spread 2.0 cm at 5, 20, 40 and 60 °C (D scaled by (T + 273) / 293 and viscosity)"
+  compute: "tuple(round(4 / (4 * (16 / 1200) * ((T + 273) / 293) / v)) for T, v in [(5, 1.52), (20, 1.00), (40, 0.65), (60, 0.47)])"
+  fmt: "about {0[0]} s at 5 °C, {0[1]} s at 20 °C, {0[2]} s at 40 °C and {0[3]} s at 60 °C"
+  expect: "about 120 s at 5 °C, 75 s at 20 °C, 46 s at 40 °C and 31 s at 60 °C"
+- page: resources/the-sunrise-drink-diffusion-challenge
+  what: "Lab model: time for the colour to reach the 4 cm edge at 5, 20, 40 and 60 °C"
+  compute: "tuple(round(16 / (4 * (16 / 1200) * ((T + 273) / 293) / v)) for T, v in [(5, 1.52), (20, 1.00), (40, 0.65), (60, 0.47)])"
+  fmt: "after about {0[0]} s, {0[1]} s, {0[2]} s and {0[3]} s"
+  expect: "after about 481 s, 300 s, 183 s and 124 s"
+- page: resources/the-sunrise-drink-diffusion-challenge
+  what: "60 °C spreads 2.4 times faster than 20 °C and 3.9 times faster than 5 °C (times to 2 cm from the model)"
+  compute: "(lambda t: (t(20) / t(60), t(5) / t(60)))(lambda T: 4 / (4 * (16 / 1200) * ((T + 273) / 293) / {5: 1.52, 20: 1.00, 40: 0.65, 60: 0.47}[T]))"
+  fmt: "about {0[0]:.1f} times faster than room-temperature water and about {0[1]:.1f} times faster than iced water"
+  expect: "about 2.4 times faster than room-temperature water and about 3.9 times faster than iced water"
+  contains: ["75 ÷ 31 = 2.4 times faster"]
+- page: resources/the-sunrise-drink-diffusion-challenge
+  what: "At 20 °C the colour spreads 1.8 cm in 60 s and 3.6 cm in 240 s (r = sqrt(4 D t), D = 16/1200)"
+  compute: "(math.sqrt(4 * 16 / 1200 * 60), math.sqrt(4 * 16 / 1200 * 240))"
+  fmt: "has spread {0[0]:.1f} cm after 60 s and {0[1]:.1f} cm after 240 s"
+  expect: "has spread 1.8 cm after 60 s and 3.6 cm after 240 s"
+  contains: ["about 1.8 cm in 60 s but only about 3.6 cm in 240 s"]
+
+# ---------------- The Bike Pump Challenge (gas pressure lab, p = 6000 (T + 273) / 293 / V) ----------------
+- page: resources/the-bike-pump-pressure-challenge
+  what: "Lab model at 20 °C: 100, 200 and 400 kPa at 60, 30 and 15 cm³"
+  compute: "tuple(round(6000 / V) for V in (60, 30, 15))"
+  fmt: "{0[0]} kPa at 60 cm³, {0[1]} kPa at 30 cm³ and {0[2]} kPa at 15 cm³"
+  expect: "100 kPa at 60 cm³, 200 kPa at 30 cm³ and 400 kPa at 15 cm³"
+- page: resources/the-bike-pump-pressure-challenge
+  what: "Lab model at 60 °C: about 114, 227 and 455 kPa; every pressure 14% higher"
+  compute: "tuple(round(6000 * 333 / 293 / V) for V in (60, 30, 15)) + (round((333 / 293 - 1) * 100),)"
+  fmt: "about {0[0]} kPa at 60 cm³, {0[1]} kPa at 30 cm³ and {0[2]} kPa at 15 cm³"
+  expect: "about 114 kPa at 60 cm³, 227 kPa at 30 cm³ and 455 kPa at 15 cm³"
+  contains: ["At 60 °C every pressure is about 14% higher", "rises from 100 kPa at 20 °C to about 114 kPa at 60 °C"]
+- page: resources/the-bike-pump-pressure-challenge
+  what: "Unequal steps: 60 to 55 cm³ adds about 9 kPa (100 to 109), 20 to 15 cm³ adds 100 kPa (300 to 400)"
+  compute: "(round(6000 / 55) - round(6000 / 60), round(6000 / 55), round(6000 / 15) - round(6000 / 20))"
+  fmt: "about {0[0]} kPa (100 to {0[1]} kPa), but 20 to 15 cm³ raises it by about {0[2]} kPa"
+  expect: "about 9 kPa (100 to 109 kPa), but 20 to 15 cm³ raises it by about 100 kPa"
+  contains: ["raises the pressure by about 9 kPa, but the last (20 to 15 cm³) raises it by about 100 kPa"]
+
+# ---------------- The Robot Race Challenge (Newton's second law lab, accelerations from its gate times) ----------------
+- page: resources/the-robot-race-forces-challenge
+  what: "Lab accelerations (friction cancelled) from the rounded gate times: 0.50 kg with 1, 3 and 6 masses"
+  compute: "(lambda acc: tuple('%.2f' % acc(n, 0.5) for n in (1, 3, 6)))(lambda n, M: (lambda a: (lambda d1, d2: ((0.10 / d2) ** 2 - (0.10 / d1) ** 2) / 1.2)(round(math.sqrt(2 * 0.30 / a) - math.sqrt(2 * 0.20 / a), 3), round(math.sqrt(2 * 0.90 / a) - math.sqrt(2 * 0.80 / a), 3)))(n * 0.020 * 9.8 / (M + n * 0.020)))"
+  fmt: "gives {0[0]} m/s² with one mass (0.20 N) and {0[2]} m/s² with six (1.18 N); three masses give {0[1]} m/s²"
+  expect: "gives 0.38 m/s² with one mass (0.20 N) and 1.87 m/s² with six (1.18 N); three masses give 1.05 m/s²"
+- page: resources/the-robot-race-forces-challenge
+  what: "Lab accelerations with six masses: 1.00 kg trolley 1.05 m/s², 1.50 kg trolley 0.73 m/s²; flat runway, one mass, 0.09 m/s²"
+  compute: "(lambda acc: ('%.2f' % acc(6, 1.0, 0), '%.2f' % acc(6, 1.5, 0), '%.2f' % acc(1, 0.5, 0.15)))(lambda n, M, fr: (lambda a: (lambda d1, d2: ((0.10 / d2) ** 2 - (0.10 / d1) ** 2) / 1.2)(round(math.sqrt(2 * 0.30 / a) - math.sqrt(2 * 0.20 / a), 3), round(math.sqrt(2 * 0.90 / a) - math.sqrt(2 * 0.80 / a), 3)))((n * 0.020 * 9.8 - fr) / (M + n * 0.020)))"
+  fmt: "the 1.00 kg trolley gives {0[0]} m/s² and the 1.50 kg trolley {0[1]} m/s²"
+  expect: "the 1.00 kg trolley gives 1.05 m/s² and the 1.50 kg trolley 0.73 m/s²"
+  contains: ["manages only 0.09 m/s²", "1.87 m/s² with the 0.50 kg trolley and 1.05 m/s² with the 1.00 kg trolley", "meets the force axis at about 0.15 N"]
+- page: resources/the-robot-race-forces-challenge
+  what: "Forces: 1 to 6 masses of 20 g at 0.196 N each, 0.20 N to 1.18 N; five masses 0.98 N"
+  compute: "(round(0.020 * 9.8, 3), round(1 * 0.196, 2), round(6 * 0.196, 2), round(5 * 0.196, 2))"
+  fmt: "5 × 0.196 = {0[3]:.2f} N"
+  expect: "5 × 0.196 = 0.98 N"
+  contains: ["(1 to 6 masses of 20 g, 0.20 N to 1.18 N)", "0.196 N each"]
+- page: resources/the-robot-race-forces-challenge
+  what: "Quick check: a = 0.98 ÷ 0.60 = 1.63 m/s² (lab: 1.64 from gate times, 0.50 kg + five masses)"
+  compute: "0.98 / 0.60"
+  fmt: "a = F ÷ m = 0.98 ÷ 0.60 = {:.2f} m/s²"
+  expect: "a = F ÷ m = 0.98 ÷ 0.60 = 1.63 m/s²"
+  contains: ["the virtual lab gives 1.64 m/s²"]
+
+# ---------------- The Aquarium Window Challenge (refraction lab, sin i = n sin r) ----------------
+- page: resources/the-aquarium-window-refraction-challenge
+  what: "Glass (n = 1.50) refraction angles at 10, 30, 50 and 80°, to the nearest degree"
+  compute: "tuple(round(math.degrees(math.asin(math.sin(math.radians(i)) / 1.50))) for i in (10, 30, 50, 80))"
+  fmt: "about {0[0]}° at 10°, {0[1]}° at 30°, {0[2]}° at 50° and {0[3]}° at 80°"
+  expect: "about 7° at 10°, 19° at 30°, 31° at 50° and 41° at 80°"
+- page: resources/the-aquarium-window-refraction-challenge
+  what: "Water (n = 1.33) refraction angles at 10, 30, 50 and 80° (lab rounds half up: 7.50 to 8)"
+  compute: "tuple(int(math.floor(math.degrees(math.asin(math.sin(math.radians(i)) / 1.33)) + 0.5)) for i in (10, 30, 50, 80))"
+  fmt: "{0[0]}°, {0[1]}°, {0[2]}° and {0[3]}°"
+  expect: "8°, 22°, 35° and 48°"
+  contains: ["about 19° in glass and about 22° in water", "(by about 11° rather than about 8°)"]
+- page: resources/the-aquarium-window-refraction-challenge
+  what: "Glass and acrylic at 80° differ by less than half a degree: 41.0° and 41.4°"
+  compute: "tuple(round(math.degrees(math.asin(math.sin(math.radians(80)) / n)), 1) for n in (1.50, 1.49))"
+  fmt: "(about {0[0]:.1f}° and {0[1]:.1f}°)"
+  expect: "(about 41.0° and 41.4°)"
+
+# ---------------- Catalase and Temperature (enzymes lab, Criterion C) ----------------
+- page: resources/catalase-and-temperature-criterion-c
+  what: "Raw table rows (pH 7, three trials, anomaly 24 at 40 °C)"
+  compute: "6 + 7 + 6"
+  expect: "19"
+  contains: ["| 10 | 6 | 7 | 6 |", "| 20 | 11 | 12 | 11 |", "| 30 | 20 | 19 | 21 |", "| 40 | 32 | 31 | 24 |", "| 50 | 34 | 30 | 33 |", "| 60 | 8 | 5 | 7 |", "| 70 | 1 | 0 | 1 |"]
+- page: resources/catalase-and-temperature-criterion-c
+  what: "Answer key rebuilt from the raw volumes: mean, range, rate = mean ÷ 60 (40 °C without 24)"
+  compute: "' '.join('| %d | %.1f | %d | %.2f |' % (T, sum(u) / len(u), max(u) - min(u), sum(u) / len(u) / 60) for T, u in [(10, [6, 7, 6]), (20, [11, 12, 11]), (30, [20, 19, 21]), (40, [32, 31]), (50, [34, 30, 33]), (60, [8, 5, 7]), (70, [1, 0, 1])])"
+  fmt: "{}"
+  expect: "| 10 | 6.3 | 1 | 0.11 | | 20 | 11.3 | 1 | 0.19 | | 30 | 20.0 | 2 | 0.33 | | 40 | 31.5 | 1 | 0.53 | | 50 | 32.3 | 4 | 0.54 | | 60 | 6.7 | 3 | 0.11 | | 70 | 0.7 | 1 | 0.01 |"
+- page: resources/catalase-and-temperature-criterion-c
+  what: "Worked means: 30 °C 20.0 cm³ (0.33 cm³/s); 40 °C 31.5 cm³ (0.53 cm³/s); with the anomaly 29.0"
+  compute: "(sum([20, 19, 21]) / 3, sum([32, 31]) / 2, sum([32, 31, 24]) / 3)"
+  fmt: "(32 + 31 + 24) ÷ 3 = {0[2]:.1f} cm³"
+  expect: "(32 + 31 + 24) ÷ 3 = 29.0 cm³"
+  contains: ["(20 + 19 + 21) ÷ 3 = 20.0 cm³, rate 20.0 ÷ 60 = 0.33 cm³/s", "(32 + 31) ÷ 2 = 31.5 cm³, rate 31.5 ÷ 60 = 0.53 cm³/s", "the 40 °C mean is given as 29.0 cm³"]
+- page: resources/catalase-and-temperature-criterion-c
+  what: "Doubling test with the rounded means: 1.8, 1.8 and 1.6 times"
+  compute: "(11.3 / 6.3, 20.0 / 11.3, 31.5 / 20.0)"
+  fmt: "11.3 ÷ 6.3 = {0[0]:.1f} times, 30 °C ÷ 20 °C gives 20.0 ÷ 11.3 = {0[1]:.1f} times and 40 °C ÷ 30 °C gives 31.5 ÷ 20.0 = {0[2]:.1f} times"
+  expect: "11.3 ÷ 6.3 = 1.8 times, 30 °C ÷ 20 °C gives 20.0 ÷ 11.3 = 1.8 times and 40 °C ÷ 30 °C gives 31.5 ÷ 20.0 = 1.6 times"
+  contains: ["the ratios are 1.8, 1.8 and 1.6"]
+- page: resources/catalase-and-temperature-criterion-c
+  what: "Rises per 10 °C (5.0, 8.7, 11.5 cm³), whole rise 10 to 40 °C (25.2) and fall 50 to 60 °C (25.6)"
+  compute: "(round(11.3 - 6.3, 1), round(20.0 - 11.3, 1), round(31.5 - 20.0, 1), round(31.5 - 6.3, 1), round(32.3 - 6.7, 1))"
+  fmt: "by more for each 10 °C ({0[0]:.1f}, {0[1]:.1f} and {0[2]:.1f} cm³)"
+  expect: "by more for each 10 °C (5.0, 8.7 and 11.5 cm³)"
+  contains: ["The fall from 50 to 60 °C (25.6 cm³) is bigger than the whole rise from 10 to 40 °C (25.2 cm³)", "(5.0, 8.7, 11.5 cm³ per 10 °C)", "25.6 cm³ lost from 50 to 60 °C"]
+- page: resources/catalase-and-temperature-criterion-c
+  what: "40 and 50 °C means differ by 0.8 cm³ (range at 50 °C is 4 cm³); both beat 30 °C by over 11 cm³"
+  compute: "(round(32.3 - 31.5, 1), round(31.5 - 20.0, 1), round(32.3 - 20.0, 1))"
+  fmt: "32.3 − 31.5 = {0[0]:.1f} cm³ higher"
+  expect: "32.3 − 31.5 = 0.8 cm³ higher"
+  contains: ["Only by 0.8 cm³, while the 50 °C repeats spread over 4 cm³", "beat 30 °C by over 11 cm³"]
+- page: resources/catalase-and-temperature-criterion-c
+  what: "Syringe resolution 1 cm³ is 16% of 6.3 cm³ and 3% of 32.3 cm³; 32.3 cm³ is 61% of the 53 cm³ maximum (5 cm³ of 3% H2O2)"
+  compute: "(1 / 6.3 * 100, 1 / 32.3 * 100, 32.3 / (0.0044 / 2 * 24000) * 100)"
+  fmt: "is {0[0]:.0f}% of the smallest mean (6.3 cm³) but only {0[1]:.0f}% of the largest"
+  expect: "is 16% of the smallest mean (6.3 cm³) but only 3% of the largest"
+  contains: ["32.3 cm³ is 61% of that", "32.3 cm³ is 61% of the 53 cm³"]
+- page: resources/catalase-and-temperature-criterion-c
+  what: "Quick check: 20.0 ÷ 6.3 = 3.2 times as much"
+  compute: "20.0 / 6.3"
+  fmt: "20.0 ÷ 6.3 = {:.1f} times as much"
+  expect: "20.0 ÷ 6.3 = 3.2 times as much"
+- page: resources/catalase-and-temperature-criterion-c
+  what: "Lab model at pH 7: about 6, 20, 32, 33 cm³ at 10, 30, 40, 50 °C, 6.5 at 60 °C; peak near 45 °C (about 36 cm³)"
+  compute: "(lambda v: (round(v(10)), round(v(30)), round(v(40)), round(v(50)), round(v(60), 1), round(max(v(t / 10) for t in range(300, 601))), max((v(t / 10), t / 10) for t in range(300, 601))[1]))(lambda T: 0.0044 / 2 * 24000 * (1 - math.exp(-0.004 * 2 ** ((T - 20) / 10) / (1 + math.exp((T - 50) / 3)) * 60)))"
+  fmt: "about {0[0]} cm³ at 10 °C, {0[1]} cm³ at 30 °C, {0[2]} cm³ at 40 °C, {0[3]} cm³ at 50 °C, {0[4]} cm³ at 60 °C"
+  expect: "about 6 cm³ at 10 °C, 20 cm³ at 30 °C, 32 cm³ at 40 °C, 33 cm³ at 50 °C, 6.5 cm³ at 60 °C"
+  contains: ["with the true peak near 45 °C (about 36 cm³)"]
+
+# ---------------- Pea Plant Ratios (inheritance lab, Criterion C) ----------------
+- page: resources/pea-plant-ratios-criterion-c
+  what: "Table 1 batches (20 seeds each): tall percentages"
+  compute: "' | '.join('%d' % (t * 5) for t in [16, 14, 15, 17, 13, 15, 16, 12, 15, 15])"
+  fmt: "| Tall (%) | {} |"
+  expect: "| Tall (%) | 80 | 70 | 75 | 85 | 65 | 75 | 80 | 60 | 75 | 75 |"
+  contains: ["| Tall | 16 | 14 | 15 | 17 | 13 | 15 | 16 | 12 | 15 | 15 |", "| Short | 4 | 6 | 5 | 3 | 7 | 5 | 4 | 8 | 5 | 5 |", "Four batches (3, 6, 9 and 10)"]
+- page: resources/pea-plant-ratios-criterion-c
+  what: "Running total of tall plants and its percentage after each batch"
+  compute: "' | '.join('%.1f' % (sum([16, 14, 15, 17, 13, 15, 16, 12, 15, 15][:k]) / (20 * k) * 100) for k in range(1, 11))"
+  fmt: "| Running total (%) | {} |"
+  expect: "| Running total (%) | 80.0 | 75.0 | 75.0 | 77.5 | 75.0 | 75.0 | 75.7 | 73.8 | 73.9 | 74.0 |"
+  contains: ["| Running total tall | 16 | 30 | 45 | 62 | 75 | 90 | 106 | 118 | 133 | 148 |", "stayed between 73.8% and 75.7%"]
+- page: resources/pea-plant-ratios-criterion-c
+  what: "Totals table rebuilt from Tables 1 to 4: seeds, tall, short, tall %, expected %, ratio"
+  compute: "(lambda rows: ' '.join('| %s | %d | %d | %d | %.1f | %d | %s |' % (lab, n, t, n - t, t / n * 100, e, ('%.2f : 1' % (t / (n - t))) if n - t > 1 else 'all tall but one') for lab, n, t, e in rows))([('Tt × Tt (Table 1)', 200, sum([16, 14, 15, 17, 13, 15, 16, 12, 15, 15]), 75), ('Tt × Tt (Table 2)', 400, 304, 75), ('Tt × tt (Table 3)', 120, sum([11, 9, 10, 8, 12, 11]), 50), ('TT × tt (Table 4)', 100, sum([20, 20, 19, 20, 20]), 100)])"
+  fmt: "{}"
+  expect: "| Tt × Tt (Table 1) | 200 | 148 | 52 | 74.0 | 75 | 2.85 : 1 | | Tt × Tt (Table 2) | 400 | 304 | 96 | 76.0 | 75 | 3.17 : 1 | | Tt × tt (Table 3) | 120 | 61 | 59 | 50.8 | 50 | 1.03 : 1 | | TT × tt (Table 4) | 100 | 99 | 1 | 99.0 | 100 | all tall but one |"
+- page: resources/pea-plant-ratios-criterion-c
+  what: "Ratios: 148 ÷ 52 = 2.85; 304 ÷ 96 = 3.17; 61 ÷ 59 = 1.03"
+  compute: "(148 / 52, 304 / 96, 61 / 59)"
+  fmt: "148 ÷ 200 × 100 = 74.0% and 148 ÷ 52 = {0[0]:.2f}, so {0[0]:.2f} : 1"
+  expect: "148 ÷ 200 × 100 = 74.0% and 148 ÷ 52 = 2.85, so 2.85 : 1"
+  contains: ["304 ÷ 400 × 100 = 76.0% and 304 ÷ 96 = 3.17, so 3.17 : 1", "61 tall and 59 short, 50.8% tall, 1.03 : 1"]
+- page: resources/pea-plant-ratios-criterion-c
+  what: "Quick check: 13 of 20 tall is 65%, 13 : 7 = 1.86 : 1"
+  compute: "(13 / 20 * 100, 13 / 7)"
+  fmt: "13 ÷ 20 × 100 = {0[0]:.0f}% tall; 13 : 7 = {0[1]:.2f} : 1"
+  expect: "13 ÷ 20 × 100 = 65% tall; 13 : 7 = 1.86 : 1"
+- page: resources/pea-plant-ratios-criterion-c
+  what: "Batches range 12 to 17 tall (60% to 85%); 15 points either side; pooled totals 1.0 point from 75%; Tt × tt 0.8 off"
+  compute: "(min([16, 14, 15, 17, 13, 15, 16, 12, 15, 15]) * 5, max([16, 14, 15, 17, 13, 15, 16, 12, 15, 15]) * 5, round(75 - 74.0, 1), round(76.0 - 75, 1), round(61 / 120 * 100 - 50, 1))"
+  fmt: "ranged from 12 to 17 tall ({0[0]}% to {0[1]}%)"
+  expect: "ranged from 12 to 17 tall (60% to 85%)"
+  contains: ["up to 3 plants (15 percentage points) from 15", "only 1.0 point from 75%", "76.0% is also 1.0 point away", "(0.8 points off)"]
+
+# ---------------- Measuring Cells (microscope lab, Criterion C) ----------------
+- page: resources/measuring-cells-microscope-criterion-c
+  what: "Answer key rebuilt from the raw counts: mean count and size = field of view (µm) ÷ mean count (cheek ×10 without the 8)"
+  compute: "' '.join('| %s | ×%d | %d | %.2f | %d |' % (name, mag, fov, sum(u) / len(u), round(fov / (sum(u) / len(u)))) for name, mag, fov, u in [('Onion skin', 100, 1800, [7, 7, 8, 7]), ('Onion skin', 400, 450, [2, 2, 2, 2]), ('Pondweed leaf', 100, 1800, [18, 17, 18, 19]), ('Pondweed leaf', 400, 450, [5, 4, 5, 4]), ('Cheek cells', 100, 1800, [30, 29, 31]), ('Cheek cells', 400, 450, [8, 7, 8, 8])])"
+  fmt: "{}"
+  expect: "| Onion skin | ×100 | 1800 | 7.25 | 248 | | Onion skin | ×400 | 450 | 2.00 | 225 | | Pondweed leaf | ×100 | 1800 | 18.00 | 100 | | Pondweed leaf | ×400 | 450 | 4.50 | 100 | | Cheek cells | ×100 | 1800 | 30.00 | 60 | | Cheek cells | ×400 | 450 | 7.75 | 58 |"
+  contains: ["| Onion skin | ×10 | 1.8 | 7 | 7 | 8 | 7 |", "| Cheek cells | ×10 | 1.8 | 30 | 29 | 8 | 31 |", "| Pondweed leaf | ×40 | 0.45 | 5 | 4 | 5 | 4 |"]
+- page: resources/measuring-cells-microscope-criterion-c
+  what: "Worked examples, and the anomaly included: (30 + 29 + 8 + 31) ÷ 4 = 24.50, 1800 ÷ 24.5 = 73 µm (0.07 mm)"
+  compute: "((30 + 29 + 8 + 31) / 4, round(1800 / 24.5), round(1.8 / 24.5, 2))"
+  fmt: "(30 + 29 + 8 + 31) ÷ 4 = {0[0]:.2f} and the size 1800 ÷ 24.5 = {0[1]} µm"
+  expect: "(30 + 29 + 8 + 31) ÷ 4 = 24.50 and the size 1800 ÷ 24.5 = 73 µm"
+  contains: ["(7 + 7 + 8 + 7) ÷ 4 = 7.25 cells, so 1800 ÷ 7.25 = 248 µm", "(30 + 29 + 31) ÷ 3 = 30.00 cells, so 1800 ÷ 30 = 60 µm", "would give 73 µm instead of 60 µm", "cheek cells are 0.07 mm"]
+- page: resources/measuring-cells-microscope-criterion-c
+  what: "Onion about 4 times as long as a cheek cell: 248 ÷ 60 = 4.1"
+  compute: "248 / 60"
+  fmt: "248 ÷ 60 = {:.1f}"
+  expect: "248 ÷ 60 = 4.1"
+- page: resources/measuring-cells-microscope-criterion-c
+  what: "Drawing: 40 mm at ×400 is 0.1 mm = 100 µm; quick check 24 mm at ×400 is 60 µm; 4500 ÷ 250 = 18 cells"
+  compute: "(40 / 400, 40 / 400 * 1000, 24 / 400 * 1000, 4500 / 250)"
+  fmt: "Actual size = 40 ÷ 400 = {0[0]:.1f} mm = {0[1]:.0f} µm"
+  expect: "Actual size = 40 ÷ 400 = 0.1 mm = 100 µm"
+  contains: ["24 ÷ 400 = 0.06 mm = 60 µm", "4500 ÷ 250 = 18 cells", "(40 ÷ 400 = 100 µm)"]
+- page: resources/measuring-cells-microscope-criterion-c
+  what: "Half a cell either way at ×400 for onion: 450 ÷ 2.5 = 180 µm, 450 ÷ 1.5 = 300 µm (20% or more)"
+  compute: "(450 / 2.5, 450 / 1.5, (225 - 180) / 225 * 100, (300 - 225) / 225 * 100)"
+  fmt: "(450 ÷ 2.5 = {0[0]:.0f} µm; 450 ÷ 1.5 = {0[1]:.0f} µm)"
+  expect: "(450 ÷ 2.5 = 180 µm; 450 ÷ 1.5 = 300 µm)"
+  contains: ["if the true count were 2.5, the size would be 180 µm"]
+- page: resources/measuring-cells-microscope-criterion-c
+  what: "Lab's own whole-cell estimates (static/js/labs/microscope.js): onion 257 / 225, pondweed 100 / 90, cheek 60 / 56"
+  compute: "tuple(round(fov * 1000 / max(1, int(math.floor(fov * 1000 / s + 0.5)))) for s in (250, 100, 60) for fov in (1.8, 0.45))"
+  fmt: "onion 257 µm at ×100 (7 cells) and {0[1]} µm at ×400 (2 cells), pondweed {0[2]} µm at ×100 and {0[3]} µm at ×400 (5 cells), and cheek {0[4]} µm at ×100 and {0[5]} µm at ×400 (8 cells)"
+  expect: "onion 257 µm at ×100 (7 cells) and 225 µm at ×400 (2 cells), pondweed 100 µm at ×100 and 90 µm at ×400 (5 cells), and cheek 60 µm at ×100 and 56 µm at ×400 (8 cells)"
+
+# ---------------- Filter Layer Order (water filter lab, Criterion C) ----------------
+- page: resources/filter-layer-order-criterion-c
+  what: "Raw tables (times and turbidity, design 2 trial 3 the channelled anomaly)"
+  compute: "(122 + 127 + 125) / 3"
+  fmt: ".1f"
+  expect: "124.7"
+  contains: ["| 1 | 124 | 129 | 127 |", "| 2 | 431 | 446 | 212 |", "| 3 | 122 | 127 | 125 |", "| 4 | 126 | 123 | 127 |", "| 1 | 106.2 | 103.8 | 104.9 |", "| 2 | 103.5 | 106.0 | 139.6 |", "| 3 | 88.4 | 86.1 | 88.9 |", "| 4 | 9.6 | 10.3 | 9.9 |"]
+- page: resources/filter-layer-order-criterion-c
+  what: "Answer key rebuilt from the raw data: mean time, range, mean turbidity, range, flow rate, % removed (design 2 without trial 3)"
+  compute: "(lambda r: ' '.join('| %d | %.1f | %d | %.1f | %.1f | %.2f | %.1f |' % (k, r(t), max(t) - min(t), r(n), max(n) - min(n), 200 / r(t), (400 - r(n)) / 400 * 100) for k, t, n in [(1, [124, 129, 127], [106.2, 103.8, 104.9]), (2, [431, 446], [103.5, 106.0]), (3, [122, 127, 125], [88.4, 86.1, 88.9]), (4, [126, 123, 127], [9.6, 10.3, 9.9])]))(lambda u: round(sum(u) / len(u), 1))"
+  fmt: "{}"
+  expect: "| 1 | 126.7 | 5 | 105.0 | 2.4 | 1.58 | 73.8 | | 2 | 438.5 | 15 | 104.8 | 2.5 | 0.46 | 73.8 | | 3 | 124.7 | 5 | 87.8 | 2.8 | 1.60 | 78.0 | | 4 | 125.3 | 4 | 9.9 | 0.7 | 1.60 | 97.5 |"
+- page: resources/filter-layer-order-criterion-c
+  what: "Worked examples and the anomalous trial included: 363.0 s and 116.4 NTU"
+  compute: "((431 + 446 + 212) / 3, (103.5 + 106.0 + 139.6) / 3)"
+  fmt: "(431 + 446 + 212) ÷ 3 = {0[0]:.1f} s and (103.5 + 106.0 + 139.6) ÷ 3 = {0[1]:.1f} NTU"
+  expect: "(431 + 446 + 212) ÷ 3 = 363.0 s and (103.5 + 106.0 + 139.6) ÷ 3 = 116.4 NTU"
+  contains: ["(124 + 129 + 127) ÷ 3 = 126.7 s and 200 ÷ 126.7 = 1.58 cm³/s", "(106.2 + 103.8 + 104.9) ÷ 3 = 105.0 NTU and (400 − 105.0) ÷ 400 × 100 = 73.8%", "(431 + 446) ÷ 2 = 438.5 s", "(363.0 s and 116.4 NTU)"]
+- page: resources/filter-layer-order-criterion-c
+  what: "Design 2 takes 3.5 times as long (311.8 s more); settling 17.2 NTU lower, alum 95.1 NTU lower; layer-order clarity gap 0.2 NTU"
+  compute: "(438.5 / 126.7, round(438.5 - 126.7, 1), round(105.0 - 87.8, 1), round(105.0 - 9.9, 1), round(105.0 - 104.8, 1))"
+  fmt: "438.5 ÷ 126.7 = {0[0]:.1f}"
+  expect: "438.5 ÷ 126.7 = 3.5"
+  contains: ["The difference (311.8 s)", "a difference of 311.8 s", "17.2 NTU lower with settling, 95.1 NTU lower with alum", "a difference of only 0.2 NTU", "0.2 NTU is far smaller than the 2.4 and 2.5 NTU ranges"]
+- page: resources/filter-layer-order-criterion-c
+  what: "Lab model (static/js/labs/water-filter.js): gravel/coarse/fine 104.7 NTU in 126 s; upside down 437 s (fine sand clogs: 0.99 x 3)"
+  compute: "(round(40 * 0.1 * 0.02 * 0.01 + 200 * 0.9 * 0.5 * 0.15 + 160 * 1 * 0.95 * 0.6, 1), round(20 + 25 * 4.2 * (1 + 0.1 * 0.02 * 0.99 * 3)), round(20 + 25 * 4.2 * (1 + 0.99 * 3)))"
+  fmt: "gives about {0[0]} NTU in about {0[1]} s, and the same layers upside down give the same {0[0]} NTU in about {0[2]} s"
+  expect: "gives about 104.7 NTU in about 126 s, and the same layers upside down give the same 104.7 NTU in about 437 s"
+- page: resources/filter-layer-order-criterion-c
+  what: "Lab model: settled first 87.5 NTU, alum + settled 9.8 NTU; alum with charcoal instead of fine sand 5.6 NTU in 100 s"
+  compute: "(round(200 * 0.4 * 0.9 * 0.5 * 0.15 + 160 * 0.9 * 0.95 * 0.6, 1), round(40 * 0.05 * 0.1 * 0.02 * 0.01 + 200 * 0.05 * 0.9 * 0.5 * 0.15 + 160 * 0.1 * 0.95 * 0.6, 1), round(200 * 0.05 * 0.9 * 0.5 * 0.4 + 160 * 0.1 * 0.95 * 0.25, 1), round(20 + 25 * 3.2))"
+  fmt: "Settling first gives about {0[0]} NTU and alum plus settling about {0[1]} NTU"
+  expect: "Settling first gives about 87.5 NTU and alum plus settling about 9.8 NTU"
+  contains: ["(after alum) gives about 5.6 NTU in about 100 s", "in the virtual lab charcoal instead of fine sand gives about 5.6 NTU"]
+- page: resources/filter-layer-order-criterion-c
+  what: "Quick check and exit tickets: 200 ÷ 126.7 = 1.58 cm³/s"
+  compute: "200 / 126.7"
+  fmt: "200 ÷ 126.7 = {:.2f} cm³/s"
+  expect: "200 ÷ 126.7 = 1.58 cm³/s"

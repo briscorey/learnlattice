@@ -71,3 +71,59 @@ electromagnet:
     - name: "Paperclips lifted"
       detail: "a whole number; each test varies by about one clip"
   note: "Switch off between tests in a real lab: the coil gets warm."
+diffusion:
+  title: "Diffusion in Hot and Cold Water"
+  url: "/labs/diffusion/"
+  controls:
+    - name: "Water temperature"
+      values: ["5 °C (iced)", "20 °C (room)", "40 °C (warm)", "60 °C (hot)"]
+  measures:
+    - name: "Distance the colour has spread"
+      detail: "from the drop, in cm to 0.1 cm"
+    - name: "Time"
+      detail: "a reading every 20 s, up to 15 minutes"
+  note: "The dish has a 4 cm radius, so a run stops when the colour reaches the edge. The edge of a colour is never sharp: decide a rule for where it ends."
+gas-pressure:
+  title: "Gas Pressure and Volume"
+  url: "/labs/gas-pressure/"
+  controls:
+    - name: "Volume of air in the sealed syringe"
+      values: ["60 cm³", "55", "50", "45", "40", "35", "30", "25", "20", "15 cm³"]
+    - name: "Temperature of the air"
+      values: ["20 °C (room)", "60 °C (warm water bath)"]
+  measures:
+    - name: "Pressure of the air"
+      detail: "gauge read to 1 kPa, with up to 1 kPa of reading error"
+    - name: "p × V and 1 / V"
+      detail: "worked out for every reading"
+  note: "The plunger moves 5 cm³ at a time, in or out. The syringe starts at 60 cm³ of air at 100 kPa."
+newtons-second-law:
+  title: "Force, Mass and Acceleration"
+  url: "/labs/newtons-second-law/"
+  controls:
+    - name: "Hanging masses (20 g each)"
+      values: ["1", "2", "3", "4", "5", "6"]
+    - name: "Trolley mass"
+      values: ["0.50 kg", "1.00 kg", "1.50 kg"]
+    - name: "Runway tilted to cancel friction?"
+      values: ["Yes", "No (flat)"]
+  measures:
+    - name: "Time at each light gate"
+      detail: "a 10.0 cm card timed to 0.001 s, gates 0.60 m apart"
+    - name: "Acceleration"
+      detail: "worked out from the two gate times (m/s²)"
+  note: "The pulling force is the weight of the hanging masses: 0.196 N for each 20 g mass."
+refraction:
+  title: "Refraction Through a Block"
+  url: "/labs/refraction/"
+  controls:
+    - name: "Angle of incidence"
+      values: ["0°", "10°", "20°", "30°", "40°", "50°", "60°", "70°", "80°"]
+    - name: "Block"
+      values: ["Glass", "Acrylic (Perspex)", "Water in a clear box"]
+  measures:
+    - name: "Angle of refraction"
+      detail: "read with a protractor to the nearest degree"
+    - name: "Angle the ray leaves at"
+      detail: "on the far side of the block"
+  note: "Each time the block is placed (press Reset) the protractor reading has its own small error of up to 1°, just as in a real lab."
