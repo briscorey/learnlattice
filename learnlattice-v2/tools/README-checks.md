@@ -380,6 +380,32 @@ flips the flag and adds `reviewed:` without touching any other line.
 | rule 19 | `/review/` is missing, indexable, in the sitemap, search or a feed, linked from a page, or does not list exactly the source pages with `owner_review: true` in the group the script gives them | keep the page's front matter; keep the partial and `group_of()` in step |
 | `fm-review` (content_lint) | `owner_review` is not true/false, `reviewed` is not YYYY-MM-DD, `review_notes` is not a list of short strings, or a review key is misspelt | fix the front matter |
 
+### Flagship gap (`tools/page_score.py`, `data/page_scores.yaml`, `/review/`, content_lint `page-scores-stale`)
+
+`docs/flagship-standard.md` says what a finished page of each type contains (task, thinking, three-act, game,
+explainer, exemplar, IDU, lab, generator, blog). `tools/page_score.py` scores every live page (resources, labs,
+generator pages, blog; not drafts, shells, noindex pages or retired URLs) 0–100 against its type's checklist
+(`CHECKS`: front matter keys, headings, word count, a visual, the Word pack file, maths pins, links resolving, lab
+data...). It reads only the source tree, so it is fast (under 1 s) and gives the same answer on every machine.
+`--type`, `--below N`, `--page resources/<slug>`, `--json [FILE]`, `--csv FILE` (keep big exports in `/tmp`).
+
+The Flagship gap section at the bottom of `/review/` (`layouts/partials/flagship-gap.html`) reads
+`data/page_scores.yaml`, which the script writes: one line per page (type, score, its 5 biggest missing checks) plus
+the check labels. Every count on the page is built from those lines, so there is no summary to drift, and two
+branches that upgrade different pages change different lines.
+
+**Keeping it current (the simplest approach that cannot silently rot):** Cloudflare builds with plain `hugo`, so
+the data file is committed. content_lint (whole-tree runs, so CI) recomputes the scores and fails with
+`page-scores-stale`, naming the pages, whenever the file differs. After upgrading pages, or after a merge
+conflict in the file, run `python3 tools/page_score.py --write` and commit it; never edit it by hand.
+Types and band colours for the page are in `data/review.yaml` (`flagship_types`, `flagship_bands`) and must match
+`TYPES` and `BANDS` in the script (`tests/page_score.test.py` checks this). Change a check and the standard together.
+
+| Check | Fails when | Fix |
+|---|---|---|
+| `page-scores-stale` (content_lint) | `data/page_scores.yaml` is missing or does not match the pages | `python3 tools/page_score.py --write` |
+| `python3 tests/page_score.test.py` | the scorer misjudges a fake site (live filter, a flagship at 100, broken and retired links, games not asked for a Word pack, staleness) or the named flagships fall under 85 | fix the scorer, or the page |
+
 ### Lab to marked task (`check_built.py` rule 18, `tests/check_lab_assess.test.py`)
 
 Every virtual lab page shows a 4-step strip (Explore the lab, Lesson slides, Worksheet, Marked task) and an

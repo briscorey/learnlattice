@@ -95,6 +95,7 @@ RULES = {
     "physics-slip": ("error", "error", "Known physics slip stated as fact (\"kinetic energy converts to force\", \"weight is the normal force\", \"orbits in exactly 24 hours\"...)"),
     "retired-link": ("error", "error", "Link to a retired URL (hugo.toml params.retired_urls) or to the source of a static/_redirects rule: link the target"),
     "fm-review": ("error", "error", "Owner review keys are malformed: owner_review must be true or false, reviewed a YYYY-MM-DD date, review_notes a list of short strings (see /review/ and tools/review_status.py)"),
+    "page-scores-stale": ("error", "error", "data/page_scores.yaml (the Flagship gap on /review/) no longer matches tools/page_score.py: run python3 tools/page_score.py --write"),
     "summary-card": ("error", "error", "summary_card (pack pilot) is malformed: needs visual (an existing layouts/partials/pack-visuals/<visual>.html), exactly 3 short steps and level_top, and the page must still hold every value the diagram shows (its pack-check list)"),
 }
 
@@ -1044,7 +1045,8 @@ class Linter:
                     self.report(page, "retired-link", n, "links to %s, which is retired or redirected: link the target" % m.group(1))
 
     def lint_data(self):
-        """Checks on data/*.yaml: band labels, criteria strand counts, links to retired URLs."""
+        """Checks on data/*.yaml: band labels, criteria strand counts, links to retired URLs, page scores current."""
+        self.lint_page_scores()
         for path in sorted(glob.glob(os.path.join(self.root, "data", "*.yaml"))):
             df = DataFile(self.root, path)
             for n, line in enumerate(df.text.split("\n"), 1):
@@ -1069,6 +1071,25 @@ class Linter:
                             for k in ("label", "student_friendly", "ib", "example"):
                                 if k in b and "—" in str(b[k]):
                                     self.report(df, "em-dash", 1, "%s Criterion %s band %s %s has an em dash" % (subject, c.get("criterion"), b.get("level"), k))
+
+    def lint_page_scores(self):
+        """data/page_scores.yaml is generated from the pages (tools/page_score.py): fail when it is stale, so the
+        Flagship gap on /review/ always shows the pages as they are. Only where the scorer exists (not in fixtures)."""
+        script = os.path.join(self.root, "tools", "page_score.py")
+        if not os.path.exists(script):
+            return
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("page_score", script)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        ok, msg = mod.check_current(self.root)
+        if not ok:
+            path = os.path.join(self.root, mod.DATA_FILE)
+            df = DataFile(self.root, path) if os.path.exists(path) else None
+            if df is None:
+                df = DataFile.__new__(DataFile)
+                df.path, df.rel, df.slug, df.maths, df.section, df.hidden, df.fm, df.text = path, mod.DATA_FILE, mod.DATA_FILE, True, "data", False, {}, ""
+            self.report(df, "page-scores-stale", 1, msg)
 
     def lint_mark_total(self, page, lines, off):
         marks = {}  # question label -> marks (last one wins, so a repeated student/teacher list is not double-counted)

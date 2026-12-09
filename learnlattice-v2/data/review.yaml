@@ -38,3 +38,22 @@ groups:
     colour: "#db2777"
     check: "Worked examples, wording, curriculum codes"
     science: "Science facts, safety advice, wording"
+
+# Flagship gap section on /review/ (data from data/page_scores.yaml, written by tools/page_score.py --write).
+# Types and bands must match TYPES and BANDS in tools/page_score.py; the standard is docs/flagship-standard.md.
+flagship_types:
+  - {key: task, label: "Assessment and investigation tasks", icon: "📦", colour: "#ea580c"}
+  - {key: thinking, label: "Thinking tasks", icon: "🧠", colour: "#7c3aed"}
+  - {key: three-act, label: "Three-act tasks", icon: "🎬", colour: "#db2777"}
+  - {key: game, label: "Games", icon: "🎮", colour: "#16a34a"}
+  - {key: explainer, label: "Explainers", icon: "💡", colour: "#ca8a04"}
+  - {key: exemplar, label: "Exemplars", icon: "🏅", colour: "#0d9488"}
+  - {key: idu, label: "IDUs", icon: "🔗", colour: "#4f46e5"}
+  - {key: lab, label: "Virtual labs", icon: "🧪", colour: "#0891b2"}
+  - {key: generator, label: "Worksheet generators", icon: "🧮", colour: "#9333ea"}
+  - {key: blog, label: "Blog guides", icon: "📰", colour: "#2563eb"}
+flagship_bands:
+  - {key: flagship, min: 85, label: "Flagship 85+", colour: "#16a34a"}
+  - {key: strong, min: 65, label: "Strong 65–84", colour: "#0ea5e9"}
+  - {key: partial, min: 40, label: "Partial 40–64", colour: "#f59e0b"}
+  - {key: template, min: 0, label: "Template 0–39", colour: "#ef4444"}
