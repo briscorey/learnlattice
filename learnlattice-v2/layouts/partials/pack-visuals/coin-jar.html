@@ -1,0 +1,231 @@
+{{- /* The Coin Jar: a glass jar fills with copper, gold and silver coins. Beside it, the three Act 2 estimates
+     of the value grow as bars (by mass €483, by scoop €473, by volume with 60% packing €552) against a dashed line
+     at the Act 3 answer, and the pill reveals the machine count: 1,850 coins worth €477.20.
+     pack-check: "| By mass | 1,847 | €483 | +1.2% |" "| By scoop | 1,810 | €473 | −0.8% |" "| By volume (60% packing) | 2,111 | €552 | +15.7% |" "There are 1,850 coins in the jar, worth €477.20." "π × 6² × 20 ≈ **2,262** cm³" */ -}}
+<style>
+.pk--coin-jar{--pk-c:#B7791F;--pk-c2:#1F6FB2;--pk-w:#FBF1DE}
+html.dark .pk--coin-jar{--pk-c:#F0C36A;--pk-c2:#8CBDEB;--pk-w:rgba(240,195,106,.14)}
+.pv-cj .cj-glass{fill:color-mix(in srgb,var(--pv-d) 8%,var(--pv-paper));stroke:color-mix(in srgb,var(--pv-d) 55%,var(--pv-paper));stroke-width:3}
+.pv-cj .cj-lid{fill:color-mix(in srgb,var(--pv-d) 30%,var(--pv-paper));stroke:color-mix(in srgb,var(--pv-d) 60%,var(--pv-paper));stroke-width:1.5}
+.pv-cj .cj-shine{fill:none;stroke:#fff;stroke-opacity:.7;stroke-width:4;stroke-linecap:round}
+.pv-cj .cj-coin{stroke:color-mix(in srgb,var(--pv-ink) 35%,transparent);stroke-width:.8}
+.pv-cj .cj-cu{fill:#C8743A}.pv-cj .cj-au{fill:#E3B23C}.pv-cj .cj-ag{fill:#B9C2CC}
+html.dark .pv-cj .cj-cu{fill:#E09A62}html.dark .pv-cj .cj-au{fill:#F0C96A}html.dark .pv-cj .cj-ag{fill:#D5DCE4}
+.pv-cj .cj-dim{font-size:12px;font-weight:700;fill:var(--pv-muted)}
+.pv-cj .cj-name{font-size:13px;font-weight:700;fill:var(--pv-ink)}
+.pv-cj .cj-val{font-size:13px;font-weight:700;fill:var(--pv-ink)}
+.pv-cj .cj-err{font-size:12px;font-weight:700}
+.pv-cj .cj-bar{transform-box:fill-box;transform-origin:0 50%}
+.pv-cj .cj-bar--e{fill:var(--pv-e)}.pv-cj .cj-err--e{fill:var(--pv-e)}
+.pv-cj .cj-bar--d{fill:var(--pv-d)}.pv-cj .cj-err--d{fill:var(--pv-d)}
+.pv-cj .cj-bar--c{fill:var(--pv-c)}.pv-cj .cj-err--c{fill:var(--pv-c)}
+.pv-cj .cj-true{stroke:var(--pv-ink);stroke-width:2;stroke-dasharray:5 4}
+.pv-cj .cj-true-t{font-size:12px;font-weight:700;fill:var(--pv-ink)}
+.pv-cj .pv-pill{fill:#B7791F}
+html.dark .pv-cj .pv-pill{fill:#F0C36A}
+.pv.is-armed .cj-coin{animation:cjDrop .45s cubic-bezier(.3,1.3,.5,1) var(--d) both}
+@keyframes cjDrop{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+.pv.is-armed .cj-bar{animation:cjGrow .8s cubic-bezier(.2,.9,.3,1) var(--d) both}
+@keyframes cjGrow{from{transform:scaleX(0)}to{transform:none}}
+</style>
+<div class="pv pv-cj" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-cj-t pv-cj-d">
+    <title id="pv-cj-t">How much money is in the coin jar?</title>
+    <desc id="pv-cj-d">A glass jar 12 centimetres across and 20 centimetres tall fills with coins. Three estimates of its value are drawn as bars: by mass 1,847 coins and 483 euros, 1.2% too high; by a sample scoop 1,810 coins and 473 euros, 0.8% too low; by volume assuming 60% packing 2,111 coins and 552 euros, 15.7% too high. A dashed line marks the real answer: 1,850 coins worth 477 euros 20.</desc>
+    <text class="pv-small pv-muted" x="16" y="24">Three ways to estimate a jar of coins</text>
+    <rect class="cj-lid" x="34" y="40" width="112" height="12" rx="4"/>
+    <path class="cj-glass" d="M34 54 H146 V246 Q146 254 138 254 H42 Q34 254 34 246 Z"/>
+    <g>
+      <ellipse class="cj-coin cj-cu" style="--d:0.10s" cx="42.6" cy="241.6" rx="7.1" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.11s" cx="58.9" cy="241.5" rx="7.2" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.11s" cx="73.9" cy="240.3" rx="8.3" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.12s" cx="87.9" cy="240.2" rx="8.7" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.12s" cx="104.7" cy="242.3" rx="8.2" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.13s" cx="121.6" cy="242.2" rx="7.4" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.14s" cx="44.3" cy="234.7" rx="9.0" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.14s" cx="57.7" cy="234.0" rx="8.6" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.15s" cx="71.0" cy="235.0" rx="8.5" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.15s" cx="86.1" cy="234.4" rx="9.8" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.16s" cx="100.6" cy="235.7" rx="9.1" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.17s" cx="114.5" cy="234.6" rx="9.6" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.17s" cx="130.5" cy="234.9" rx="7.2" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.18s" cx="41.3" cy="225.6" rx="8.5" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.18s" cx="54.5" cy="228.1" rx="8.7" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.19s" cx="71.0" cy="226.4" rx="8.1" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.20s" cx="86.0" cy="225.3" rx="7.3" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.20s" cx="100.0" cy="225.2" rx="9.1" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.21s" cx="115.6" cy="226.1" rx="8.2" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.21s" cx="131.3" cy="228.8" rx="8.1" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.22s" cx="43.9" cy="220.6" rx="7.4" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.23s" cx="57.9" cy="221.2" rx="8.5" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.23s" cx="71.6" cy="219.7" rx="9.7" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.24s" cx="87.9" cy="220.3" rx="10.0" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.24s" cx="103.6" cy="221.3" rx="7.5" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.25s" cx="117.3" cy="220.1" rx="7.0" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.26s" cx="133.6" cy="218.6" rx="7.0" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.26s" cx="43.0" cy="213.8" rx="9.1" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.27s" cx="58.0" cy="211.8" rx="9.6" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.27s" cx="74.8" cy="211.6" rx="8.2" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.28s" cx="89.7" cy="210.2" rx="7.2" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.29s" cx="103.6" cy="210.4" rx="8.8" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.29s" cx="117.0" cy="212.1" rx="9.8" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.30s" cx="132.4" cy="213.5" rx="8.8" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.30s" cx="42.0" cy="204.9" rx="8.4" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.31s" cx="55.5" cy="206.5" rx="8.4" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.32s" cx="70.4" cy="203.1" rx="9.2" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.32s" cx="86.4" cy="205.8" rx="7.5" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.33s" cx="99.5" cy="203.9" rx="9.1" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.33s" cx="116.1" cy="203.7" rx="8.9" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.34s" cx="129.5" cy="204.6" rx="9.7" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.35s" cx="41.8" cy="196.3" rx="7.7" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.35s" cx="58.0" cy="198.2" rx="9.5" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.36s" cx="74.0" cy="195.8" rx="8.5" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.36s" cx="89.9" cy="198.2" rx="8.4" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.37s" cx="103.7" cy="196.8" rx="9.8" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.38s" cx="120.6" cy="195.3" rx="7.3" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.38s" cx="135.5" cy="195.8" rx="8.9" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.39s" cx="46.7" cy="191.1" rx="8.0" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.39s" cx="62.3" cy="191.1" rx="9.3" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.40s" cx="78.3" cy="191.1" rx="8.3" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.41s" cx="93.8" cy="190.7" rx="9.9" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.41s" cx="108.4" cy="190.5" rx="7.3" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.42s" cx="122.1" cy="187.6" rx="8.8" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.42s" cx="45.2" cy="182.6" rx="8.1" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.43s" cx="60.4" cy="180.1" rx="9.4" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.44s" cx="76.3" cy="182.1" rx="9.8" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.44s" cx="91.1" cy="183.3" rx="7.6" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.45s" cx="105.1" cy="182.0" rx="9.3" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.45s" cx="119.4" cy="183.3" rx="7.2" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.46s" cx="135.4" cy="182.6" rx="9.4" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.47s" cx="46.6" cy="173.0" rx="7.5" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.47s" cx="61.7" cy="175.6" rx="8.8" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.48s" cx="77.8" cy="173.2" rx="8.4" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.48s" cx="93.7" cy="173.8" rx="8.6" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.49s" cx="108.9" cy="176.0" rx="7.2" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.50s" cx="122.7" cy="175.6" rx="8.5" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.50s" cx="46.1" cy="166.8" rx="8.8" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.51s" cx="61.1" cy="165.8" rx="7.8" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.51s" cx="76.1" cy="167.0" rx="7.7" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.52s" cx="91.2" cy="168.7" rx="9.7" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.53s" cx="105.0" cy="165.5" rx="7.4" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.53s" cx="119.8" cy="167.7" rx="8.3" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.54s" cx="133.7" cy="168.1" rx="9.7" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.54s" cx="45.7" cy="158.1" rx="9.6" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.55s" cx="62.6" cy="160.5" rx="7.3" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.56s" cx="79.1" cy="161.5" rx="9.5" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.56s" cx="92.8" cy="161.5" rx="8.2" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.57s" cx="107.5" cy="158.8" rx="9.2" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.57s" cx="120.5" cy="159.3" rx="7.1" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.58s" cx="134.9" cy="159.5" rx="7.2" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.59s" cx="46.3" cy="150.3" rx="7.8" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.59s" cx="62.9" cy="151.1" rx="7.4" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.60s" cx="77.6" cy="151.6" rx="8.6" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.60s" cx="92.7" cy="152.8" rx="7.3" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.61s" cx="105.9" cy="151.7" rx="7.2" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.62s" cx="122.7" cy="153.2" rx="7.3" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.62s" cx="40.5" cy="144.3" rx="8.0" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.63s" cx="55.7" cy="145.0" rx="7.1" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.63s" cx="71.6" cy="146.4" rx="7.8" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.64s" cx="85.3" cy="145.0" rx="8.6" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.65s" cx="99.1" cy="144.5" rx="7.5" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.65s" cx="113.5" cy="146.5" rx="7.1" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.66s" cx="126.6" cy="144.7" rx="7.6" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.66s" cx="47.5" cy="137.6" rx="9.0" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.67s" cx="63.1" cy="138.9" rx="7.9" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.68s" cx="77.0" cy="136.4" rx="9.5" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.68s" cx="92.8" cy="136.6" rx="8.0" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.69s" cx="106.0" cy="135.1" rx="8.9" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.69s" cx="122.5" cy="135.7" rx="7.3" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.70s" cx="47.0" cy="129.9" rx="9.1" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.71s" cx="60.1" cy="128.1" rx="8.3" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.71s" cx="74.2" cy="131.4" rx="8.6" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.72s" cx="88.2" cy="128.4" rx="7.5" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.72s" cx="102.5" cy="129.4" rx="8.5" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.73s" cx="116.3" cy="130.6" rx="7.3" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.74s" cx="132.6" cy="129.1" rx="7.1" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.74s" cx="42.4" cy="120.3" rx="9.9" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.75s" cx="58.8" cy="122.6" rx="9.1" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.75s" cx="75.4" cy="123.1" rx="9.2" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.76s" cx="90.3" cy="122.9" rx="8.9" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.77s" cx="103.5" cy="122.5" rx="9.2" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.77s" cx="119.8" cy="123.6" rx="9.3" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.78s" cx="135.0" cy="123.3" rx="8.8" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.78s" cx="45.5" cy="112.8" rx="7.1" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.79s" cx="61.0" cy="114.0" rx="8.4" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.80s" cx="74.2" cy="115.0" rx="9.0" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.80s" cx="89.2" cy="114.3" rx="7.2" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.81s" cx="105.9" cy="115.1" rx="7.2" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.81s" cx="121.8" cy="115.7" rx="9.5" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.82s" cx="135.8" cy="113.4" rx="8.9" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.83s" cx="46.8" cy="106.9" rx="9.1" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.83s" cx="62.8" cy="105.3" rx="7.4" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.84s" cx="76.8" cy="107.5" rx="7.4" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.84s" cx="91.8" cy="106.1" rx="9.0" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.85s" cx="107.5" cy="106.2" rx="8.5" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.86s" cx="122.4" cy="108.1" rx="10.0" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.86s" cx="42.5" cy="101.2" rx="7.1" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.87s" cx="57.3" cy="101.4" rx="8.3" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.87s" cx="71.4" cy="101.2" rx="9.8" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.88s" cx="84.7" cy="98.1" rx="8.6" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.89s" cx="101.5" cy="99.9" rx="8.9" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.89s" cx="115.6" cy="100.3" rx="7.7" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.90s" cx="132.2" cy="99.1" rx="7.5" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.90s" cx="45.5" cy="91.2" rx="7.4" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.91s" cx="59.8" cy="90.5" rx="8.0" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.92s" cx="74.1" cy="93.4" rx="7.4" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.92s" cx="90.8" cy="93.6" rx="7.9" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.93s" cx="105.3" cy="91.6" rx="9.6" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.93s" cx="118.6" cy="93.0" rx="9.6" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.94s" cx="132.7" cy="93.3" rx="7.9" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.95s" cx="42.0" cy="84.2" rx="7.9" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:0.95s" cx="58.1" cy="86.0" rx="9.4" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.96s" cx="73.6" cy="85.4" rx="7.1" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.96s" cx="89.5" cy="85.0" rx="7.4" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.97s" cx="106.0" cy="82.7" rx="9.8" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.98s" cx="119.5" cy="84.2" rx="7.8" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.98s" cx="133.6" cy="84.1" rx="7.7" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:0.99s" cx="45.4" cy="75.7" rx="7.5" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:0.99s" cx="59.2" cy="77.2" rx="8.4" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:1.00s" cx="73.5" cy="76.7" rx="8.6" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:1.01s" cx="87.5" cy="76.4" rx="7.3" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:1.01s" cx="101.4" cy="78.2" rx="7.6" ry="3.6"/>
+      <ellipse class="cj-coin cj-au" style="--d:1.02s" cx="114.5" cy="76.5" rx="9.2" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:1.02s" cx="128.4" cy="76.4" rx="7.2" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:1.03s" cx="47.7" cy="70.2" rx="8.6" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:1.04s" cx="63.9" cy="67.9" rx="9.7" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:1.04s" cx="78.4" cy="69.2" rx="7.9" ry="3.6"/>
+      <ellipse class="cj-coin cj-cu" style="--d:1.05s" cx="94.7" cy="68.0" rx="8.3" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:1.05s" cx="110.8" cy="71.4" rx="8.5" ry="3.6"/>
+      <ellipse class="cj-coin cj-ag" style="--d:1.06s" cx="124.0" cy="70.9" rx="9.9" ry="3.6"/>
+    </g>
+    <path class="cj-shine" d="M44 80 V150"/>
+    <text class="cj-dim" x="90" y="270" text-anchor="middle">12 cm × 20 cm ≈ 2,262 cm³</text>
+    <g class="pv-a" style="--d:1.6s">
+      <text class="cj-name" x="206" y="70">By mass</text>
+      <rect class="cj-bar cj-bar--e" style="--d:1.7s" x="206" y="76" width="120.8" height="18" rx="5"/>
+      <text class="cj-val" x="331.8" y="90">€483</text>
+      <text class="cj-err cj-err--e" x="206" y="108">1,847 coins · +1.2%</text>
+    </g>
+    <g class="pv-a" style="--d:2.0s">
+      <text class="cj-name" x="206" y="122">By scoop</text>
+      <rect class="cj-bar cj-bar--d" style="--d:2.1s" x="206" y="128" width="118.2" height="18" rx="5"/>
+      <text class="cj-val" x="329.2" y="142">€473</text>
+      <text class="cj-err cj-err--d" x="206" y="160">1,810 coins · −0.8%</text>
+    </g>
+    <g class="pv-a" style="--d:2.4s">
+      <text class="cj-name" x="206" y="174">By volume (60%)</text>
+      <rect class="cj-bar cj-bar--c" style="--d:2.5s" x="206" y="180" width="138.0" height="18" rx="5"/>
+      <text class="cj-val" x="349.0" y="194">€552</text>
+      <text class="cj-err cj-err--c" x="206" y="212">2,111 coins · +15.7%</text>
+    </g>
+    <g class="pv-a" style="--d:3.0s">
+      <line class="cj-true" x1="325.3" y1="60" x2="325.3" y2="214"/>
+      <text class="cj-true-t" x="325.3" y="224" text-anchor="middle">actual</text>
+    </g>
+    <g class="pv-a pv-pop" style="--d:3.5s">
+      <rect class="pv-pill" x="180" y="240" width="206" height="44" rx="22"/>
+      <text class="pv-formula pv-formula--sm" x="283" y="268" text-anchor="middle">1,850 coins: €477.20</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the coin jar animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
