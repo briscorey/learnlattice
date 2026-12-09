@@ -1,0 +1,120 @@
+{{- /* Craters: a marble drops into a tray of white flour under a brown cocoa layer, a crater opens and white
+     rays splash out over the cocoa; then the class means from Part C (20 to 100 cm: 4.0, 4.8, 5.3, 5.7, 6.0 cm,
+     anomaly left out) pop onto a graph and a smooth curve grows through them, beside Leo's "twice as high, twice
+     as wide" line, which climbs off the chart.
+     pack-check: "| 20 | 4.1 | 3.9 | 4.0 |" "| 40 | 4.7 | 4.9 | 4.7 |" "| 60 | 5.3 | 5.2 | 5.3 |" "| 80 | 5.7 | 5.7 | 4.6 |" "| 100 | 6.0 | 5.9 | 6.1 |" "Means: 20 cm 4.0 cm; 40 cm 4.8 cm; 60 cm 5.3 cm; 80 cm 5.7 cm; 100 cm 6.0 cm" "twice as high, the crater will be twice as wide" */ -}}
+{{- $h := slice 20 40 60 80 100 -}}
+{{- $d := slice 4.0 4.8 5.3 5.7 6.0 -}}
+{{- /* graph frame: x 236..388 for 0..100 cm, y 250..70 for 0..8 cm */ -}}
+{{- $gx := 236.0 -}}{{- $gw := 1.52 -}}{{- $gy := 250.0 -}}{{- $gk := 22.5 -}}
+<style>
+.pk--crater-drop{--pk-c:#7C3AED;--pk-c2:#C2410C;--pk-w:#F3E8FF}
+html.dark .pk--crater-drop{--pk-c:#C4B5FD;--pk-c2:#FDBA74;--pk-w:rgba(196,181,253,.14)}
+.pv-cd .cd-sky{fill:url(#cd-sky)}
+.pv-cd .cd-flour{fill:#FFFDF7;stroke:#E7DCC4;stroke-width:1.2}
+html.dark .pv-cd .cd-flour{fill:#E9E4D8}
+.pv-cd .cd-cocoa{fill:#7A4A2A}
+.pv-cd .cd-tray{fill:none;stroke:#475569;stroke-width:3;stroke-linejoin:round}
+.pv-cd .cd-marble{fill:url(#cd-glass);stroke:#1D4ED8;stroke-width:1.2}
+.pv-cd .cd-swirl{fill:none;stroke:#F472B6;stroke-width:1.6;stroke-linecap:round}
+.pv-cd .cd-bowl{fill:#F1E6CF;stroke:#C9B48E;stroke-width:1.2}
+html.dark .pv-cd .cd-bowl{fill:#CFC4AC}
+.pv-cd .cd-ray{fill:#FFFFFF;stroke:#F5F0E6;stroke-width:.6}
+.pv-cd .cd-dust{fill:#FFF7E6}
+.pv-cd .cd-rule{fill:#FDE68A;stroke:#B45309;stroke-width:1}
+.pv-cd .cd-tick{stroke:#92400E;stroke-width:1.1}
+.pv-cd .cd-num{font-size:10px;font-weight:700;fill:#92400E}
+html.dark .pv-cd .cd-num{fill:#FCD34D}
+.pv-cd .cd-lab{font-size:11.5px;fill:var(--pv-muted)}
+.pv-cd .cd-big{font-size:12.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-cd .cd-pt{fill:#7C3AED;stroke:#fff;stroke-width:1.6}
+.pv-cd .cd-curve{fill:none;stroke:#7C3AED;stroke-width:3;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:0}
+.pv-cd .cd-leo{fill:none;stroke:#E11D48;stroke-width:2.2;stroke-dasharray:6 5}
+.pv-cd .cd-leot{font-size:11px;font-weight:700;fill:#E11D48}
+.pv-cd .cd-dv{font-size:10.5px;font-weight:700;fill:#5B21B6}
+html.dark .pv-cd .cd-dv{fill:#DDD6FE}
+.pv-cd .cd-grid line{stroke:var(--pv-line);stroke-width:1;stroke-dasharray:3 4}
+.pv-cd .cd-chip{fill:#EDE9FE;stroke:#7C3AED;stroke-width:1.2}
+html.dark .pv-cd .cd-chip{fill:rgba(124,58,237,.25)}
+.pv.is-armed .cd-fall{animation:cdFall .9s cubic-bezier(.55,0,1,.45) .3s both}
+@keyframes cdFall{from{transform:translateY(-118px)}to{transform:none}}
+.pv.is-armed .cd-bowl{animation:cdOpen .35s ease-out 1.2s both;transform-box:fill-box;transform-origin:50% 0}
+@keyframes cdOpen{from{transform:scale(.1,.1)}to{transform:none}}
+.pv.is-armed .cd-ray{animation:cdRay .7s cubic-bezier(.2,.8,.2,1) var(--d) both;transform-box:fill-box;transform-origin:var(--o)}
+@keyframes cdRay{from{opacity:0;transform:scaleX(.05)}to{opacity:1;transform:none}}
+.pv.is-armed .cd-dust{animation:cdDust 1.1s ease-out 1.2s both}
+@keyframes cdDust{0%{opacity:0;transform:translateY(6px) scale(.4)}35%{opacity:.95}100%{opacity:0;transform:translateY(-26px) scale(1.4)}}
+.pv.is-armed .cd-curve{animation:cdDraw 1.3s ease-out 3.4s both}
+@keyframes cdDraw{from{stroke-dashoffset:240}to{stroke-dashoffset:0}}
+</style>
+<div class="pv pv-cd" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-cd-t pv-cd-d">
+    <title id="pv-cd-t">A marble crater in flour, and how its width grows with drop height</title>
+    <desc id="pv-cd-d">A glass marble falls into a tray of white flour covered with brown cocoa. A bowl-shaped crater opens and white rays of flour splash out across the cocoa. On a graph, the class mean crater diameters for drop heights of 20, 40, 60, 80 and 100 cm appear: 4.0, 4.8, 5.3, 5.7 and 6.0 cm. A curve through them rises and flattens, while Leo's dashed line for "twice as high, twice as wide" shoots off the top of the chart.</desc>
+    <defs>
+      <linearGradient id="cd-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E1B4B"/><stop offset="1" stop-color="#4C1D95"/></linearGradient>
+      <radialGradient id="cd-glass" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#E0F2FE"/><stop offset=".55" stop-color="#38BDF8"/><stop offset="1" stop-color="#1D4ED8"/></radialGradient>
+    </defs>
+    <rect class="cd-sky" x="4" y="4" width="212" height="292" rx="16"/>
+    {{- range $i, $s := slice (slice 30 26) (slice 70 18) (slice 160 30) (slice 190 60) (slice 120 14) (slice 46 70) (slice 178 104) }}
+    <circle cx="{{ index $s 0 }}" cy="{{ index $s 1 }}" r="1.3" fill="#FDE68A" opacity=".85"/>
+    {{- end }}
+    <!-- metre rule -->
+    <rect class="cd-rule" x="18" y="58" width="14" height="150"/>
+    {{- range $i, $v := slice 100 80 60 40 20 }}
+      {{- $y := add 58 (mul $i 30) }}
+    <line class="cd-tick" x1="26" x2="32" y1="{{ $y }}" y2="{{ $y }}"/>
+    <text class="cd-num" x="36" y="{{ add $y 4 }}">{{ $v }}</text>
+    {{- end }}
+    <text class="cd-lab" x="12" y="48" style="fill:#E9D5FF">cm</text>
+    <!-- tray -->
+    <rect class="cd-flour" x="40" y="216" width="164" height="54"/>
+    <rect class="cd-cocoa" x="40" y="211" width="164" height="7"/>
+    <ellipse class="cd-bowl" cx="122" cy="214" rx="30" ry="13"/>
+    {{- range $i, $r := slice (slice -64 -2) (slice -44 -9) (slice 44 -9) (slice 64 -2) (slice -26 -5) (slice 26 -5) }}
+      {{- $dx := index $r 0 }}{{ $o := cond (lt $dx 0) "100% 50%" "0% 50%" }}
+    <rect class="cd-ray" style="--d:{{ printf "%.2f" (add 1.3 (mul 0.06 (float $i))) }}s;--o:{{ $o }}" x="{{ cond (lt $dx 0) (add 122 $dx) 122 }}" y="{{ add 210 (index $r 1) }}" width="{{ cond (lt $dx 0) (sub 0 $dx) $dx }}" height="3" rx="1.5"/>
+    {{- end }}
+    {{- range $i, $p := slice (slice 104 196) (slice 140 194) (slice 122 188) (slice 112 184) (slice 134 186) }}
+    <circle class="cd-dust" cx="{{ index $p 0 }}" cy="{{ index $p 1 }}" r="{{ add 4 (mod $i 3) }}"/>
+    {{- end }}
+    <path class="cd-tray" d="M36 204 V272 H208 V204"/>
+    <g class="cd-fall">
+      <circle class="cd-marble" cx="122" cy="206" r="9"/>
+      <path class="cd-swirl" d="M116 203 q6 -5 12 1 M117 210 q5 3 10 -1"/>
+    </g>
+    <text class="cd-big" x="110" y="292" text-anchor="middle" style="fill:#F5F3FF">drop, splash, measure</text>
+
+    <!-- graph -->
+    <rect x="224" y="4" width="172" height="292" rx="16" style="fill:color-mix(in srgb,#7C3AED 6%,var(--pv-paper))"/>
+    <text class="cd-big" x="310" y="24" text-anchor="middle">Class means</text>
+    <g class="cd-grid">
+      {{- range $c := slice 2 4 6 8 }}<line x1="{{ $gx }}" x2="388" y1="{{ sub $gy (mul (float $c) $gk) }}" y2="{{ sub $gy (mul (float $c) $gk) }}"/>{{ end }}
+    </g>
+    {{- range $c := slice 0 2 4 6 8 }}<text class="cd-lab" x="{{ sub $gx 4 }}" y="{{ add (sub $gy (mul (float $c) $gk)) 4 }}" text-anchor="end">{{ $c }}</text>{{ end }}
+    <line class="pv-axis" x1="{{ $gx }}" x2="388" y1="{{ $gy }}" y2="{{ $gy }}"/>
+    <line class="pv-axis" x1="{{ $gx }}" x2="{{ $gx }}" y1="{{ $gy }}" y2="62"/>
+    {{- range $v := $h }}<text class="cd-lab" x="{{ add $gx (mul (float $v) $gw) }}" y="{{ add $gy 15 }}" text-anchor="middle">{{ $v }}</text>{{ end }}
+    <text class="cd-lab" x="312" y="282" text-anchor="middle">drop height (cm)</text>
+    <text class="cd-lab" x="232" y="44">diameter (cm)</text>
+    <!-- Leo: doubling the height doubles the width, from 4.0 cm at 20 cm -->
+    <path class="cd-leo pv-a" style="--d:2.6s" d="M{{ add $gx (mul 20.0 $gw) }} {{ sub $gy (mul 4.0 $gk) }} L{{ add $gx (mul 40.0 $gw) }} {{ sub $gy (mul 8.0 $gk) }}"/>
+    <g class="pv-a" style="--d:2.8s">
+      <rect class="cd-chip" x="296" y="48" width="92" height="20" rx="10" style="fill:#FFE4E6;stroke:#E11D48"/>
+      <text class="cd-leot" x="342" y="62" text-anchor="middle">Leo: ×2 = ×2?</text>
+    </g>
+    {{- $pts := slice -}}
+    {{- range $i, $v := $h }}{{ $pts = $pts | append (printf "%.1f %.1f" (add $gx (mul (float $v) $gw)) (sub $gy (mul (index $d $i) $gk))) }}{{ end }}
+    <path class="cd-curve" d="M{{ index $pts 0 }} C{{ add $gx (mul 30.0 $gw) }} {{ sub $gy (mul 4.45 $gk) }} {{ add $gx (mul 45.0 $gw) }} {{ sub $gy (mul 4.95 $gk) }} {{ index $pts 2 }} S{{ add $gx (mul 88.0 $gw) }} {{ sub $gy (mul 5.85 $gk) }} {{ index $pts 4 }}"/>
+    {{- range $i, $v := $h }}
+      {{- $x := add $gx (mul (float $v) $gw) }}{{ $y := sub $gy (mul (index $d $i) $gk) }}
+    <circle class="cd-pt pv-a pv-pop" style="--d:{{ printf "%.2f" (add 2.0 (mul 0.25 (float $i))) }}s" cx="{{ $x }}" cy="{{ $y }}" r="5"/>
+    <text class="cd-dv pv-a" style="--d:{{ printf "%.2f" (add 2.1 (mul 0.25 (float $i))) }}s" x="{{ $x }}" y="{{ add $y 18 }}" text-anchor="middle">{{ printf "%.1f" (index $d $i) }}</text>
+    {{- end }}
+    <g class="pv-a" style="--d:4.6s">
+      <rect class="cd-chip" x="240" y="196" width="150" height="24" rx="12"/>
+      <text class="cd-big" x="315" y="212" text-anchor="middle" style="fill:#5B21B6;font-size:11.5px">×2 height ≈ ×1.2 width</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the crater animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

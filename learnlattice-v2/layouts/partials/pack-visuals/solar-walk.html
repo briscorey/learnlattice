@@ -1,0 +1,96 @@
+{{- /* Scaling the solar system: one scale factor (basketball Sun, about 1 to 5.8 billion) for sizes and distances.
+     Top: the planets at their true size next to the edge of the 24 cm basketball Sun (model diameters from the
+     marking guide, 0.84 mm to 24.7 mm). Middle: a zoom of the first 40 m with Mercury to Mars. Bottom: the whole
+     775 m walk, with a walker setting off from the Sun and each planet popping up as it is reached.
+     pack-check: "| Mercury | 0.84 mm | 10.0 m |" "| Venus | 2.1 mm | 18.7 m |" "| Earth | 2.2 mm | 25.8 m |" "| Mars | 1.2 mm | 39.3 m |" "| Jupiter | 24.7 mm | 134.2 m |" "| Saturn | 20.8 mm | 247.2 m |" "| Uranus | 8.8 mm | 495.3 m |" "| Neptune | 8.5 mm | 775.0 m |" "1 to 5.8 billion" */ -}}
+{{- $p := slice
+  (slice "Mercury" 0.84 10.0 "#A8A29E")
+  (slice "Venus" 2.1 18.7 "#FBBF24")
+  (slice "Earth" 2.2 25.8 "#38BDF8")
+  (slice "Mars" 1.2 39.3 "#F87171")
+  (slice "Jupiter" 24.7 134.2 "#FDBA74")
+  (slice "Saturn" 20.8 247.2 "#FDE68A")
+  (slice "Uranus" 8.8 495.3 "#5EEAD4")
+  (slice "Neptune" 8.5 775.0 "#818CF8") -}}
+{{- $tx := 30.0 -}}{{- $tk := 0.45 -}}{{- $zk := 4.2 -}}{{- $sk := 0.25 -}}
+<style>
+.pk--solar-walk{--pk-c:#4F46E5;--pk-c2:#EA580C;--pk-w:#E0E7FF}
+html.dark .pk--solar-walk{--pk-c:#A5B4FC;--pk-c2:#FDBA74;--pk-w:rgba(165,180,252,.14)}
+.pv-sw .sw-space{fill:url(#sw-sky)}
+.pv-sw .sw-star{fill:#FDE68A}
+.pv-sw .sw-sun{fill:url(#sw-sun)}
+.pv-sw .sw-seam{fill:none;stroke:#7C2D12;stroke-width:1.6;opacity:.6}
+.pv-sw .sw-t{font-size:12.5px;font-weight:700;fill:#F8FAFC}
+.pv-sw .sw-s{font-size:9.5px;fill:#CBD5E1}
+.pv-sw .sw-sb{font-size:10px;font-weight:700;fill:#F8FAFC}
+.pv-sw .sw-track{stroke:#C7D2FE;stroke-width:2.5;stroke-linecap:round}
+.pv-sw .sw-zoom{fill:rgba(255,255,255,.07);stroke:#A5B4FC;stroke-width:1.2;stroke-dasharray:4 3}
+.pv-sw .sw-chip{fill:#4F46E5}
+.pv-sw .sw-walker{fill:#F472B6;stroke:#fff;stroke-width:1.5}
+.pv.is-armed .sw-walk{animation:swWalk 5s linear 1.2s both}
+@keyframes swWalk{from{transform:translateX(0)}to{transform:translateX({{ printf "%.0f" (mul 775.0 $tk) }}px)}}
+</style>
+<div class="pv pv-sw" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-sw-t pv-sw-d">
+    <title id="pv-sw-t">The solar system at one scale: a basketball Sun</title>
+    <desc id="pv-sw-d">At a scale of about 1 to 5.8 billion the Sun is a 24 cm basketball. The planets are drawn at the same scale beside its edge: Mercury 0.84 mm, Venus 2.1 mm, Earth 2.2 mm, Mars 1.2 mm, Jupiter 24.7 mm, Saturn 20.8 mm, Uranus 8.8 mm and Neptune 8.5 mm. A zoomed strip shows the first 40 metres: Mercury at 10.0 m, Venus 18.7 m, Earth 25.8 m and Mars 39.3 m. Along the full walk, Jupiter is at 134.2 m, Saturn 247.2 m, Uranus 495.3 m and Neptune 775.0 m, and a walker sets off from the Sun to reach them.</desc>
+    <defs>
+      <linearGradient id="sw-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E1B4B"/><stop offset=".6" stop-color="#312E81"/><stop offset="1" stop-color="#581C87"/></linearGradient>
+      <radialGradient id="sw-sun" cx=".7" cy=".4" r=".8"><stop offset="0" stop-color="#FDE68A"/><stop offset=".5" stop-color="#FB923C"/><stop offset="1" stop-color="#C2410C"/></radialGradient>
+    </defs>
+    <rect class="sw-space" x="4" y="4" width="392" height="292" rx="18"/>
+    {{- range $s := slice (slice 120 14) (slice 210 30) (slice 300 12) (slice 360 40) (slice 160 128) (slice 250 120) (slice 340 136) (slice 90 196) (slice 300 200) (slice 380 180) }}
+    <circle class="sw-star" cx="{{ index $s 0 }}" cy="{{ index $s 1 }}" r="1.1"/>
+    {{- end }}
+    <text class="sw-t" x="200" y="22" text-anchor="middle">One scale: 1 to 5.8 billion</text>
+
+    <!-- sizes: edge of the 240 mm basketball Sun, planets at the same scale -->
+    {{- $sr := mul 120.0 $sk }}
+    <g class="pv-a" style="--d:.2s">
+      <circle class="sw-sun" cx="{{ sub 50.0 0.0 }}" cy="70" r="{{ $sr }}"/>
+      <path class="sw-seam" d="M{{ sub 50.0 $sr }} 70 H{{ add 50.0 $sr }} M50 {{ sub 70.0 $sr }} V{{ add 70.0 $sr }}"/>
+      <text class="sw-sb" x="50" y="{{ add (add 70.0 $sr) 12 }}" text-anchor="middle">Sun 24 cm</text>
+    </g>
+    {{- range $i, $q := $p }}
+      {{- $x := add 104 (mul $i 37) }}
+    <g class="pv-a pv-pop" style="--d:{{ printf "%.2f" (add 0.5 (mul 0.08 (float $i))) }}s">
+      <circle cx="{{ $x }}" cy="70" r="{{ printf "%.2f" (math.Max 0.9 (mul (index $q 1) (mul $sk 0.5))) }}" style="fill:{{ index $q 3 }}"/>
+      {{- if eq (index $q 0) "Saturn" }}<ellipse cx="{{ $x }}" cy="70" rx="{{ mul (index $q 1) (mul $sk 0.9) }}" ry="1.4" fill="none" stroke="#FDE68A" stroke-width="1"/>{{ end }}
+      <text class="sw-s" x="{{ $x }}" y="{{ if eq (mod $i 2) 0 }}92{{ else }}102{{ end }}" text-anchor="middle">{{ index $q 1 }} mm</text>
+    </g>
+    {{- end }}
+    <text class="sw-s" x="250" y="50" text-anchor="middle">every planet drawn to the same scale as the Sun</text>
+
+    <!-- zoom of the first 40 m -->
+    <rect class="sw-zoom" x="{{ sub $tx 6 }}" y="122" width="{{ add (mul 40.0 $zk) 18 }}" height="58" rx="10"/>
+    <text class="sw-s" x="{{ $tx }}" y="135">zoom: the first 40 m</text>
+    <line class="sw-track" x1="{{ $tx }}" x2="{{ add $tx (mul 40.0 $zk) }}" y1="160" y2="160"/>
+    <circle class="sw-sun" cx="{{ $tx }}" cy="160" r="6"/>
+    {{- range $i, $q := first 4 $p }}
+      {{- $x := add $tx (mul (index $q 2) $zk) }}
+    <g class="pv-a pv-pop" style="--d:{{ printf "%.2f" (add 1.3 (mul 0.12 (float $i))) }}s">
+      <circle cx="{{ $x }}" cy="160" r="3.4" style="fill:{{ index $q 3 }}"/>
+      <text class="sw-s" style="font-weight:700;fill:#F8FAFC" x="{{ $x }}" y="{{ if eq (mod $i 2) 0 }}150{{ else }}176{{ end }}" text-anchor="middle">{{ index $q 0 }} {{ printf "%.1f" (index $q 2) }} m</text>
+    </g>
+    {{- end }}
+    <!-- zoom guide lines down to the full track -->
+    <path d="M{{ sub $tx 6 }} 180 L{{ $tx }} 238 M{{ add (add $tx (mul 40.0 $zk)) 12 }} 180 L{{ add $tx (mul 40.0 $tk) }} 238" stroke="#A5B4FC" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+
+    <!-- the full walk -->
+    <line class="sw-track" x1="{{ $tx }}" x2="{{ add $tx (mul 775.0 $tk) }}" y1="246" y2="246"/>
+    <circle class="sw-sun" cx="{{ $tx }}" cy="246" r="7"/>
+    {{- range $i, $q := $p }}
+      {{- $x := add $tx (mul (index $q 2) $tk) }}{{ $t := add 1.2 (mul 5.0 (div (index $q 2) 775.0)) }}
+    <circle class="pv-a pv-pop" style="--d:{{ printf "%.2f" $t }}s;fill:{{ index $q 3 }}" cx="{{ $x }}" cy="246" r="{{ if ge $i 4 }}4.5{{ else }}2.2{{ end }}"/>
+      {{- if ge $i 4 }}
+    <g class="pv-a" style="--d:{{ printf "%.2f" (add $t 0.1) }}s">
+      <text class="sw-sb" x="{{ $x }}" y="{{ if eq (mod $i 2) 0 }}232{{ else }}268{{ end }}" text-anchor="{{ if eq $i 7 }}end{{ else }}middle{{ end }}">{{ index $q 0 }}</text>
+      <text class="sw-s" x="{{ $x }}" y="{{ if eq (mod $i 2) 0 }}221{{ else }}280{{ end }}" text-anchor="{{ if eq $i 7 }}end{{ else }}middle{{ end }}">{{ printf "%.1f" (index $q 2) }} m</text>
+    </g>
+      {{- end }}
+    {{- end }}
+    <g class="sw-walk"><circle class="sw-walker" cx="{{ $tx }}" cy="246" r="5"/></g>
+    <g class="pv-a" style="--d:6.3s"><rect x="248" y="140" width="134" height="40" rx="12" style="fill:#4F46E5"/><text class="sw-sb" x="315" y="157" text-anchor="middle">Walk to Neptune:</text><text class="sw-sb" x="315" y="171" text-anchor="middle">about 9 minutes</text></g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the solar system walk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
