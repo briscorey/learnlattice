@@ -3,6 +3,11 @@
 {{ $gradeTitle := .Title }}
 {{ $allResources := where (partialCached "resources-live.html" site "live") "Params.year_levels" "intersect" (slice $gradeTitle) }}
 {{ $totalCount := len $allResources }}
+{{/* Size caps: the page grows with the number of subjects and types, not with the number of resources.
+     Rows past $rowCap load on demand from the browse index (partial browse/index.html); see check_perf.py. */}}
+{{ $flagCap := 4 }}{{ $rowCap := 6 }}
+{{ $src := partialCached "browse/index.html" site "browse" }}
+{{ $more := newScratch }}
 
 {{/* ── Subject config ── */}}
 {{ $subjectOrder := slice "Mathematics" "Biology" "Chemistry" "Physics" "Earth Science" "Space Science" "Ecology" "Science" }}
@@ -98,10 +103,10 @@
     </a>
   </div>
 
-  {{/* ── Flagships ── */}}
+  {{/* ── Flagships: the first few full cards; the rest are listed as rows below, so the page stays small ── */}}
   {{ $flagships := slice }}
   {{ range $subjResources }}
-    {{ if .Params.teacher_moves }}
+    {{ if and .Params.teacher_moves (lt (len $flagships) $flagCap) }}
       {{ $flagships = $flagships | append . }}
     {{ end }}
   {{ end }}
@@ -119,7 +124,7 @@
     {{ $typeName := . }}
     {{ $displayResources := slice }}
     {{ range where $typed "t" $typeName }}
-      {{ if and (in $subjResources .p) (not .p.Params.teacher_moves) }}
+      {{ if and (in $subjResources .p) (not (in $flagships .p)) }}
         {{ $displayResources = $displayResources | append .p }}
       {{ end }}
     {{ end }}
@@ -132,7 +137,7 @@
         <span class="gl-type-label-count">{{ len $displayResources }}</span>
       </div>
       <div class="gl-resource-list">
-        {{ range $displayResources }}
+        {{ range first $rowCap $displayResources }}
         <a class="gl-resource-row" href="{{ .RelPermalink }}">
           <div class="gl-row-main">
             <span class="gl-row-title">{{ .Title }}</span>
@@ -144,6 +149,17 @@
           <svg class="gl-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
         {{ end }}
+        {{- $extra := sub (len $displayResources) $rowCap }}
+        {{- if gt $extra 0 }}{{ $more.Set "on" true }}
+        {{- /* Without JavaScript this opens the subject's full list; with it (static/js/browse.js) the rows load here */}}
+        <a class="gl-resource-row gl-more" href="/subjects/{{ $subj | urlize }}/" data-gl-more="{{ $src }}" data-grade="{{ $gradeTitle }}" data-subj="{{ $subj }}" data-type="{{ $typeName }}">
+          <div class="gl-row-main">
+            <span class="gl-row-title">Show all {{ len $displayResources }} {{ index $typeLabels $typeName | default $typeName }}</span>
+            <span class="gl-row-desc">{{ $extra }} more {{ $subj }} resource{{ if gt $extra 1 }}s{{ end }} for {{ $gradeTitle }}</span>
+          </div>
+          <svg class="gl-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        {{- end }}
       </div>
     </div>
     {{ end }}
@@ -153,5 +169,5 @@
 {{ end }}
 
 {{ partial "newsletter.html" . }}
-
+{{ if $more.Get "on" }}<script src="{{ partialCached "asset.html" "/js/browse.js" "/js/browse.js" }}" defer></script>{{ end }}
 {{ end }}

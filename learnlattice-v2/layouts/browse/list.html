@@ -1,0 +1,128 @@
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/browse.css") }}{{ end }}
+{{ define "main" }}
+{{- /* /browse/: every resource, kept small at any size.
+       Server side: one page of 48 cards (/browse/, /browse/page/2/, ...), so every resource is a plain link
+       without JavaScript, and each filter is a link to its own collection page (/subjects/physics/ ...).
+       With JavaScript (static/js/browse.js): filters and search run over every resource, read from a compact
+       JSON index (partial browse/index.html) fetched only when a filter or search is first used. */ -}}
+{{- $items := partialCached "browse/items.html" site "browse" -}}
+{{- $total := len $items -}}
+{{- $size := .Params.pager_size | default 48 -}}
+{{- $pager := .Paginate (partialCached "browse/list.html" site "browse") $size -}}
+{{- $src := partialCached "browse/index.html" site "browse" -}}
+{{- $first := add (mul (sub $pager.PageNumber 1) $size) 1 -}}
+{{- $last := add (sub $first 1) (len $pager.Pages) -}}
+{{- $subjectOrder := slice "Mathematics" "Biology" "Chemistry" "Physics" "Earth Science" "Space Science" "Ecology" "Science" -}}
+{{- $icons := dict "Mathematics" "abacus" "Biology" "dna" "Chemistry" "flask" "Physics" "bolt" "Earth Science" "globe" "Space Science" "planet" "Ecology" "leaf" "Science" "microscope" -}}
+{{- $groups := slice
+  (dict "key" "subject" "label" "Subject" "f" "subjects" "tax" "subjects" "open" true)
+  (dict "key" "grade" "label" "Year level" "f" "grades" "tax" "year-levels" "open" true)
+  (dict "key" "criterion" "label" "Criterion" "f" "crit" "tax" "tags" "open" true)
+  (dict "key" "type" "label" "Resource type" "f" "types" "tax" "resource-types" "open" false)
+  (dict "key" "context" "label" "Global context" "f" "contexts" "tax" "global-contexts" "open" false)
+  (dict "key" "concept" "label" "Key concept" "f" "concepts" "tax" "key-concepts" "open" false)
+-}}
+{{- $count := newScratch -}}
+{{- range $groups -}}
+  {{- $f := .f -}}
+  {{- range $items }}{{ range index . $f }}{{ $count.SetInMap $f . (add ((index ($count.Get $f | default dict) .) | default 0) 1) }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $subjN := $count.Get "subjects" | default dict -}}
+{{- $gradeN := $count.Get "grades" | default dict -}}
+{{- $critN := $count.Get "crit" | default dict -}}
+
+<section class="browse-hero bx-hero">
+  <div class="browse-hero-inner bx-hero-inner">
+    <div class="browse-hero-kicker">Browse all resources</div>
+    <h1>Find exactly what you need</h1>
+    <p><strong>{{ $total }}</strong> free investigations, games and tools. Pick a subject, grade or criterion, or search below.</p>
+    <div class="bx-tiles" role="group" aria-label="Quick filters by subject">
+      {{- range $s := $subjectOrder }}{{ with index $subjN $s }}
+      <a class="bx-tile bx-s-{{ urlize $s }}" href="{{ partial "term-url.html" (dict "tax" "subjects" "term" $s) }}" data-key="subject" data-value="{{ $s }}"><svg class="ink-icon" aria-hidden="true" focusable="false"><use href="/icons/ink.svg#{{ index $icons $s }}"></use></svg><b>{{ $s }}</b><i>{{ . }}</i></a>
+      {{- end }}{{ end }}
+    </div>
+    <div class="bx-tiles bx-tiles--sm" role="group" aria-label="Quick filters by grade and criterion">
+      {{- range $gr := slice "Grade 6" "Grade 7" "Grade 8" "Grade 9" }}{{ with index $gradeN $gr }}
+      <a class="bx-tile bx-gt bx-g{{ replace $gr "Grade " "" }}" href="{{ partial "term-url.html" (dict "tax" "year-levels" "term" $gr) }}" data-key="grade" data-value="{{ $gr }}"><b>{{ $gr }}</b><i>{{ . }}</i></a>
+      {{- end }}{{ end }}
+      {{- range $c := slice "A" "B" "C" "D" }}{{ with index $critN $c }}
+      <a class="bx-tile bx-ct bx-c{{ lower $c }}" href="{{ partial "term-url.html" (dict "tax" "tags" "term" (printf "Criterion %s" $c)) }}" data-key="criterion" data-value="{{ $c }}"><b>Criterion {{ $c }}</b><i>{{ . }}</i></a>
+      {{- end }}{{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="browse-section" id="browse" data-browse data-src="{{ $src }}" data-total="{{ $total }}" data-size="{{ $size }}">
+  <div class="browse-inner">
+    <div class="browse-layout">
+
+      <aside class="browse-filters" id="browseFilters" aria-label="Filters">
+        <div class="browse-filters-head">
+          <h2><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> Filters</h2>
+          <button type="button" class="browse-clear-all" id="browseClearAll" hidden>Clear all</button>
+        </div>
+        <p class="bx-nojs-note">Each name opens its own collection page.</p>
+        {{- range $groups }}
+        {{- $g := . }}{{ $n := $count.Get .f | default dict }}
+        {{- $vals := slice }}{{ range $k, $v := $n }}{{ $vals = $vals | append $k }}{{ end }}
+        {{- if eq .key "subject" }}{{ $o := slice }}{{ range $subjectOrder }}{{ if in $vals . }}{{ $o = $o | append . }}{{ end }}{{ end }}{{ range sort $vals }}{{ if not (in $o .) }}{{ $o = $o | append . }}{{ end }}{{ end }}{{ $vals = $o }}{{ else }}{{ $vals = sort $vals }}{{ end }}
+        <details class="browse-filter-group bx-fg bx-fg-{{ .key }}" data-filter="{{ .key }}"{{ if .open }} open{{ end }}>
+          <summary class="browse-filter-toggle"><span>{{ .label }}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+          <div class="browse-filter-options">
+            {{- range $vals }}
+            {{- $term := cond (eq $g.key "criterion") (printf "Criterion %s" .) . }}
+            <a class="browse-filter-option" href="{{ partial "term-url.html" (dict "tax" $g.tax "term" $term) }}" data-key="{{ $g.key }}" data-value="{{ . }}">
+              <span class="bx-box" aria-hidden="true"></span>
+              {{- if eq $g.key "subject" }}<span class="bx-dot bx-s-{{ urlize . }}" aria-hidden="true"></span>{{ end }}
+              {{- if eq $g.key "grade" }}<span class="bx-dot bx-g{{ replace . "Grade " "" }}" aria-hidden="true"></span>{{ end }}
+              {{- if eq $g.key "criterion" }}<span class="bx-dot bx-c{{ lower . }}" aria-hidden="true"></span>{{ end }}
+              <span class="browse-filter-name">{{ $term }}</span>
+              <span class="browse-filter-count" data-n="{{ index $n . }}">{{ index $n . }}</span>
+            </a>
+            {{- end }}
+          </div>
+        </details>
+        {{- end }}
+      </aside>
+
+      <div class="browse-results-area">
+        <div class="browse-search-bar bx-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex-shrink:0;color:var(--ink-muted)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="browseInput" class="browse-input" placeholder="Search: osmosis, ratio, Criterion B, Grade 7…" autocomplete="off" spellcheck="false" aria-label="Search every resource">
+          <kbd class="browse-kbd" title="Search the whole site">⌘K</kbd>
+        </div>
+        <div class="browse-chips" id="browseChips" aria-live="polite"></div>
+        <p class="browse-status bx-status" id="browseStatus" aria-live="polite"><span id="browseCount">{{ if gt $pager.TotalPages 1 }}Showing {{ $first }}–{{ $last }} of {{ $total }}{{ else }}{{ $total }} resources{{ end }}</span> <span class="bx-sort">newest first</span></p>
+
+        <div class="bx-grid" id="bxServer">
+          {{- range $pager.Pages }}{{ partial "browse/card.html" (partial "browse/item.html" .) }}{{ end }}
+        </div>
+        <div class="bx-grid" id="bxLive" hidden></div>
+        <button type="button" class="bx-more" id="bxMore" hidden>Show more</button>
+
+        {{- if gt $pager.TotalPages 1 }}
+        <nav class="bx-pager" id="bxPager" aria-label="Pages of resources">
+          {{- if $pager.HasPrev }}<a class="bx-pg bx-pg-step" href="{{ $pager.Prev.URL }}" rel="prev">← Newer</a>{{ end }}
+          {{- range $pager.Pagers }}
+          {{- if eq .PageNumber $pager.PageNumber }}<span class="bx-pg is-on" aria-current="page">{{ .PageNumber }}</span>{{ else }}<a class="bx-pg" href="{{ .URL }}">{{ .PageNumber }}</a>{{ end }}
+          {{- end }}
+          {{- if $pager.HasNext }}<a class="bx-pg bx-pg-step" href="{{ $pager.Next.URL }}" rel="next">Older →</a>{{ end }}
+        </nav>
+        {{- end }}
+
+        <div class="browse-empty" id="browseEmpty" hidden>
+          <p class="browse-empty-title">No resources match all of those filters</p>
+          <p class="browse-empty-sub">Try removing a filter or changing your search.</p>
+          <button type="button" class="browse-empty-clear" id="browseEmptyClear">Clear all filters</button>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="browse-mobile-filter-btn" id="browseMobileToggle" aria-controls="browseFilters" aria-expanded="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+      <span id="browseMobileLabel">Filters</span> <span id="browseMobileCount"></span>
+    </button>
+  </div>
+</section>
+<script src="{{ partialCached "asset.html" "/js/browse.js" "/js/browse.js" }}" defer></script>
+{{ end }}

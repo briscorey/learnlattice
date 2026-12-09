@@ -1,0 +1,5 @@
+{{- /* browse/items.html: browse/item.html for every resource in browse/list.html, newest first.
+       Call: {{ $items := partialCached "browse/items.html" site "browse" }} */ -}}
+{{- $items := slice -}}
+{{- range partialCached "browse/list.html" site "browse" }}{{ $items = $items | append (partial "browse/item.html" .) }}{{ end -}}
+{{- return $items -}}

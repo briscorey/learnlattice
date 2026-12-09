@@ -1,0 +1,3 @@
+{{- /* browse/list.html: the resources /browse/ lists, newest first (the same set as before: resources-live).
+       Call: {{ $all := partialCached "browse/list.html" site "browse" }} */ -}}
+{{- return (partialCached "resources-live.html" site "live").ByDate.Reverse -}}

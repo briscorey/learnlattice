@@ -47,13 +47,16 @@
   </div><span class="mh-sec-links" style="display:flex;flex-wrap:wrap;gap:8px 20px"><a class="mh-sec-link" href="/sequences/algebra-unit/">Full algebra unit, lesson by lesson →</a><a class="mh-sec-link" href="/sequences/">Six ready-made teaching sequences →</a></span></div>
   {{- with $flag }}
   <h3 class="mh-sub">Flagship tasks</h3>
-  <div class="mh-start">{{ range . }}{{ partial "maths/card.html" . }}{{ end }}</div>
+  <div class="mh-start">{{ range first 12 . }}{{ partial "maths/card.html" . }}{{ end }}</div>
   {{- end }}
   <h3 class="mh-sub" id="assessment">Assessment tasks · summatives and Criterion B packs</h3>
-  <div class="mh-start mh-start--assess">{{ range sort $assess "info.type" "desc" }}{{ partial "maths/card.html" . }}{{ end }}</div>
+  {{- /* A few of each kind here; the filter links show every one (the page must not grow with the library) */}}
+  {{- $sums := where $assess "info.type" "Summative Task" }}{{ $packs := where $assess "info.type" "Criterion B Pack" }}
+  <div class="mh-start mh-start--assess">{{ range first 8 $sums }}{{ partial "maths/card.html" . }}{{ end }}{{ range first 4 $packs }}{{ partial "maths/card.html" . }}{{ end }}</div>
+  <p class="mh-count"><a class="mh-sec-link" href="/resource-types/summative-task/" data-mh-set="type=summative-task">All {{ len $sums }} maths summative tasks →</a>{{ with $packs }} <a class="mh-sec-link" href="/resource-types/criterion-b-pack/" data-mh-set="type=criterion-b-pack" style="margin-left:16px">All {{ len . }} Criterion B packs →</a>{{ end }}</p>
 </section>
 
-{{ partial "maths/browser.html" (dict "items" $items "topics" true "heading" "Find a task") }}
+{{ partial "maths/browser.html" (dict "items" $items "topics" true "heading" "Find a task" "limit" 24 "src" (partialCached "maths/index.html" "" "")) }}
 
 {{ partial "maths/tools.html" "" }}
 

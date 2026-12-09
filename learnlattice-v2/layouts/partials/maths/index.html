@@ -1,0 +1,9 @@
+{{- /* maths/index.html: every maths task card (partial maths/card.html, the same markup the hub renders),
+       published once per build as /subjects/mathematics/tasks.<hash>.json: {"cards": ["<a class=\"mh-card ...", ...]}.
+       The hub renders only the first few cards; static/js/maths-hub.js loads the rest from here when a filter,
+       the search or "Show all" is first used. Returns the file's URL.
+       Call: {{ $src := partialCached "maths/index.html" "" "" }} */ -}}
+{{- $cards := slice -}}
+{{- range partial "maths/collect.html" "" }}{{ $cards = $cards | append (trim (string (partial "maths/card.html" .)) " \n") }}{{ end -}}
+{{- $res := resources.FromString "subjects/mathematics/tasks.json" (jsonify (dict "cards" $cards)) | fingerprint "sha256" -}}
+{{- return $res.RelPermalink -}}
