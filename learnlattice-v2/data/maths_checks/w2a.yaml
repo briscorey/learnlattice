@@ -1,0 +1,221 @@
+# Upgrade wave 2, agent w2a: five maths assessment pages rebuilt to the flagship standard.
+# Each compute expression recomputes from the data printed on the page itself.
+
+# --- criterion-b-assessment-number-patterns (practice task for the Growing Garden) ---
+- page: resources/criterion-b-assessment-number-patterns
+  what: L-shape table T = 2n - 1 for Figures 1 to 6
+  compute: "[2*n - 1 for n in range(1, 7)]"
+  fmt: "| 6 | {0[5]} |"
+  expect: "| 6 | 11 |"
+  contains: ["| 3 | 5 |", "| 4 | 7 |", "| 5 | 9 |"]
+- page: resources/criterion-b-assessment-number-patterns
+  what: Figures 50 and 100
+  compute: "(2*50 - 1, 2*100 - 1)"
+  fmt: "Figure 50: T = 2 × 50 − 1 = {0[0]} tiles. Figure 100: T = 2 × 100 − 1 = {0[1]} tiles."
+  expect: "Figure 50: T = 2 × 50 − 1 = 99 tiles. Figure 100: T = 2 × 100 − 1 = 199 tiles."
+- page: resources/criterion-b-assessment-number-patterns
+  what: Figure with 79 tiles
+  compute: "(79 + 1)//2"
+  fmt: "2n = 80 and n = {}"
+  expect: "2n = 80 and n = 40"
+- page: resources/criterion-b-assessment-number-patterns
+  what: 100 tiles is impossible (n would be 50.5)
+  compute: "(100 + 1)/2"
+  fmt: "n = {:.1f}"
+  expect: "n = 50.5"
+- page: resources/criterion-b-assessment-number-patterns
+  what: Part E, Figures 1 to 4 fill a 4 x 4 square and Figures 1 to 20 a 20 x 20 square
+  compute: "(sum(2*n - 1 for n in range(1, 5)), sum(2*n - 1 for n in range(1, 21)))"
+  fmt: "1 + 3 + 5 + 7 = {0[0]} tiles"
+  expect: "1 + 3 + 5 + 7 = 16 tiles"
+  contains: ["20 × 20 = 400 tiles", "1 + 3 + 5 + ... + 19 = 100"]
+- page: resources/criterion-b-assessment-number-patterns
+  what: Thick-L extension, a 2 x 2 corner plus two arms of 2(n - 1) tiles is 4n (Figure 1 is just the 2 x 2 block)
+  compute: "4 + 2*2*(1 - 1)"
+  fmt: "{}"
+  expect: "4"
+  contains: ["4 + 4(n − 1) = 4n", "a 2 × 2 corner block plus two arms of 2(n − 1) tiles"]
+
+# --- summative-criterion-b-growing-garden-sequences ---
+- page: resources/summative-criterion-b-growing-garden-sequences
+  what: Border tiles 4n + 4 for Weeks 1 to 5 (the n x n bed inside an (n+2) x (n+2) square)
+  compute: "[(n + 2)**2 - n**2 for n in range(1, 6)]"
+  fmt: "Table values are {0[0]}, {0[1]}, {0[2]}, {0[3]}, {0[4]}."
+  expect: "Table values are 8, 12, 16, 20, 24."
+  contains: ["| 3 | 3 × 3 | 16 |", "| 5 | 5 × 5 | 24 |"]
+- page: resources/summative-criterion-b-growing-garden-sequences
+  what: Weeks 20 and 50
+  compute: "(4*20 + 4, 4*50 + 4)"
+  fmt: "T = 4(20) + 4 = {0[0]} border tiles"
+  expect: "T = 4(20) + 4 = 84 border tiles"
+  contains: ["4 × 50 + 4 = 204 border tiles"]
+- page: resources/summative-criterion-b-growing-garden-sequences
+  what: Exactly 200 tiles is Week 49
+  compute: "(200 - 4)//4"
+  fmt: "4n = 196, so n = {}"
+  expect: "4n = 196, so n = 49"
+- page: resources/summative-criterion-b-growing-garden-sequences
+  what: 150 tiles impossible; 92 tiles is Week 22 (quick check)
+  compute: "((150 - 4)/4, (92 - 4)//4)"
+  fmt: "n = {0[0]}, not a whole week"
+  expect: "n = 36.5, not a whole week"
+  contains: ["4n = 88 and n = 22"]
+- page: resources/summative-criterion-b-growing-garden-sequences
+  what: Part E, Week 3 total (n + 2)^2 = bed + border
+  compute: "(3 + 2)**2"
+  fmt: "Week 3: 5 × 5 = {} = 9 bed + 16 border"
+  expect: "Week 3: 5 × 5 = 25 = 9 bed + 16 border"
+- page: resources/summative-criterion-b-growing-garden-sequences
+  what: Mark total
+  compute: "sum([2, 3, 2, 3, 2, 2, 3, 3, 2, 2])"
+  fmt: "**Total: {} marks**"
+  expect: "**Total: 24 marks**"
+  forbid: ["Total: 22 marks"]
+
+# --- summative-criterion-d-school-market-percentages ---
+- page: resources/summative-criterion-d-school-market-percentages
+  what: Drafting artefact removed and old over-budget plan gone
+  forbid: ["Wait: 50 x 6", "This is intentional", "80 popcorn bags", "¥620", "¥900", "¥280"]
+- page: resources/summative-criterion-d-school-market-percentages
+  what: Q3 cost, revenue and profit of 50 fruit cups and 40 popcorn bags
+  compute: "(50*6 + 40*3 + 80, 50*10 + 40*5, 50*10 + 40*5 - (50*6 + 40*3 + 80))"
+  fmt: "{0[1]} - {0[0]} = ¥{0[2]}"
+  expect: "700 - 500 = ¥200"
+  contains: ["Total cost = 420 + 80 = ¥500", "500 + 200 = ¥700"]
+- page: resources/summative-criterion-d-school-market-percentages
+  what: Q4b percentage profit on a ¥12 cup costing ¥6, and 66.7% at ¥10
+  compute: "((12 - 6)/6*100, (10 - 6)/6*100)"
+  fmt: "6 ÷ 6 × 100 = {0[0]:.0f}%"
+  expect: "6 ÷ 6 × 100 = 100%"
+  contains: ["4 ÷ 6 × 100 = 66.7%"]
+- page: resources/summative-criterion-d-school-market-percentages
+  what: Q4c fruit-cup profit selling 40 at ¥12 vs 50 at ¥10, and 50 made / 40 sold
+  compute: "(40*12 - 40*6, 50*10 - 50*6, 40*12 - 50*6)"
+  fmt: "(¥{0[0]} vs ¥{0[1]})"
+  expect: "(¥240 vs ¥200)"
+  contains: ["480 − 300 = ¥180"]
+- page: resources/summative-criterion-d-school-market-percentages
+  what: Q5 popcorn bags affordable after 40 fruit cups from ¥420
+  compute: "(500 - 80 - 40*6)//3"
+  fmt: "180 ÷ 3 = {} bags"
+  expect: "180 ÷ 3 = 60 bags"
+- page: resources/summative-criterion-d-school-market-percentages
+  what: Example plan (50 cups at ¥12, 40 bags at ¥6) all sold, then at 80%
+  compute: "(50*12 + 40*6, round(0.8*50)*12 + round(0.8*40)*6 - 500)"
+  fmt: "Revenue 600 + 240 = ¥{0[0]}"
+  expect: "Revenue 600 + 240 = ¥840"
+  contains: ["672 - 500 = ¥172", "profit ¥340"]
+- page: resources/summative-criterion-d-school-market-percentages
+  what: 5/3 insight, every full-budget plan at last year's prices makes ¥200
+  compute: "420*Fraction(10, 6)"
+  fmt: "420 × 5/3 = ¥{}"
+  expect: "420 × 5/3 = ¥700"
+- page: resources/summative-criterion-d-school-market-percentages
+  what: Q8a and challenge prices that just reach ¥300 at 80% (40 cups, 32 bags)
+  compute: "(40*16 + 32*5, (800 - 32*6)/40)"
+  fmt: "40 × 16 + 32 × 5 = ¥{0[0]}"
+  expect: "40 × 16 + 32 × 5 = ¥800"
+  contains: ["c = ¥15.20"]
+- page: resources/summative-criterion-d-school-market-percentages
+  what: Sample responses (3-4 corrected 80% figure; 7-8 fewer-cups plan)
+  compute: "(40*12 + 32*5 - 500, 32*12 + 32*6 - (40*6 + 40*3 + 80))"
+  fmt: "40 × 12 + 32 × 5 − 500 = ¥{0[0]}"
+  expect: "40 × 12 + 32 × 5 − 500 = ¥140"
+  contains: ["384 + 192 = ¥576, profit ¥136"]
+- page: resources/summative-criterion-d-school-market-percentages
+  what: Mark total over Parts A to E
+  compute: "sum([2, 2, 3, 1, 2, 3, 2, 4, 2, 2, 2, 2])"
+  fmt: "**Total: {} marks**"
+  expect: "**Total: 27 marks**"
+  forbid: ["Total: 24 marks"]
+
+# --- summative-criterion-a-fractions-decimals-percentages ---
+- page: resources/summative-criterion-a-fractions-decimals-percentages
+  what: Version A Q3 order of 0.35, 1/3, 30%, 3/8
+  compute: "[n for v, n in sorted([(0.35, '0.35'), (1/3, '1/3'), (0.30, '30%'), (3/8, '3/8')])]"
+  fmt: "{0[0]}, {0[1]}, {0[2]}, {0[3]}"
+  expect: "30%, 1/3, 0.35, 3/8"
+- page: resources/summative-criterion-a-fractions-decimals-percentages
+  what: Version B Q3 order of 0.6, 2/3, 65%, 5/8
+  compute: "[n for v, n in sorted([(0.6, '0.6'), (2/3, '2/3'), (0.65, '65%'), (5/8, '5/8')])]"
+  fmt: "order {0[0]}, {0[1]}, {0[2]}, {0[3]}"
+  expect: "order 0.6, 5/8, 65%, 2/3"
+- page: resources/summative-criterion-a-fractions-decimals-percentages
+  what: Version A Q6 discount then surcharge on ¥480, vs a 15% discount, and the true 17.5%
+  compute: "(480*0.75, 480*0.75*1.1, 480*0.85, round((1 - 0.75*1.1)*100, 1))"
+  fmt: "Mia actually paid ¥{0[1]:.0f}"
+  expect: "Mia actually paid ¥396"
+  contains: ["Mia pays 480 - 120 = ¥360", "Total = 360 + 36 = ¥396", "480 - 72 = ¥408", "a 17.5% discount"]
+- page: resources/summative-criterion-a-fractions-decimals-percentages
+  what: Version B Q6 discount then surcharge on ¥600, vs a 10% discount, and the true 12%
+  compute: "(600*0.8, round(600*0.8*1.1), 600*0.9, round((1 - 0.8*1.1)*100))"
+  fmt: "480 + 48 = ¥{0[1]}"
+  expect: "480 + 48 = ¥528"
+  contains: ["a 10% discount gives ¥540", "0.8 × 1.1 = 0.88, a 12% discount"]
+- page: resources/summative-criterion-a-fractions-decimals-percentages
+  what: Q7 and Q8 scores (both versions)
+  compute: "(Fraction(26, 40), 34/50*100, Fraction(18, 24), 39/50*100)"
+  fmt: "26/40 = {0[0]} = 0.65 = 65%"
+  expect: "26/40 = 13/20 = 0.65 = 65%"
+  contains: ["18/24 = 3/4 = 0.75 = 75%", "68 − 65 = 3 percentage points", "80 − 78 = 2 percentage points"]
+- page: resources/summative-criterion-a-fractions-decimals-percentages
+  what: Q9 repeated growth (doubling, Version A; tripling, Version B)
+  compute: "((2**2 - 1)*100, (3**2 - 1)*100)"
+  fmt: "an {0[1]}% increase, not 400%"
+  expect: "an 800% increase, not 400%"
+  contains: ["a 300% increase, not 200%", "(2^n − 1) × 100%", "(3^n − 1) × 100%"]
+- page: resources/summative-criterion-a-fractions-decimals-percentages
+  what: Q10 terminating and recurring decimals (both versions)
+  compute: "(7/40, 9/25, 3/16, 11/20, round(5/12, 5), round(7/30, 4))"
+  fmt: "7/40 = {0[0]}, terminates"
+  expect: "7/40 = 0.175, terminates"
+  contains: ["9/25 = 0.36, terminates", "3/16 = 0.1875, terminates", "11/20 = 0.55, terminates", "5/12 = 0.41666..., recurs", "7/30 = 0.2333..., recurs"]
+- page: resources/summative-criterion-a-fractions-decimals-percentages
+  what: Q2 and Q5 conversions and comparisons (both versions)
+  compute: "(5/8, 3/8, Fraction(875, 1000), round(5/6*100, 1), round(2/3*100, 1))"
+  fmt: "5/8 = {0[0]} = 62.5%"
+  expect: "5/8 = 0.625 = 62.5%"
+  contains: ["0.125 = 1/8 = 12.5%", "3/8 = 0.375 = 37.5%", "0.875 = 7/8 = 87.5%", "5/6 = 0.8333... = 83.3%", "2/3 = 66.7%, so <"]
+- page: resources/summative-criterion-a-fractions-decimals-percentages
+  what: Total marks (8 + 8 + 12 + 8) and the grade boundaries cover 1 to 36 with no gaps
+  compute: "(sum([4, 4, 3, 2, 3, 6, 3, 3, 4, 4]), [b - a + 1 for a, b in [(1, 4), (5, 8), (9, 12), (13, 16), (17, 21), (22, 26), (27, 31), (32, 36)]])"
+  fmt: "**Total: {0[0]} marks**"
+  expect: "**Total: 36 marks**"
+  contains: ["| 32–36 | 8 |", "| 13–16 | 4 |", "| 22–26 | 6 |"]
+  forbid: ["Total: 22 marks"]
+
+# --- investigating-probability-with-spinners (illustrative data) ---
+- page: resources/investigating-probability-with-spinners
+  what: Spinner 1 experimental probabilities (12, 8, 11, 9 out of 40)
+  compute: "[f/40*100 for f in (12, 8, 11, 9)]"
+  fmt: "green 11/40 = {0[2]:g}%; yellow 9/40 = {0[3]:g}%"
+  expect: "green 11/40 = 27.5%; yellow 9/40 = 22.5%"
+  contains: ["red 12/40 = 3/10 = 30%", "blue 8/40 = 1/5 = 20%"]
+- page: resources/investigating-probability-with-spinners
+  what: Spinner 2 group (23, 8, 6, 3 out of 40) against 180, 90, 45, 45 degrees
+  compute: "[(a/360*40, f/40*100) for a, f in ((180, 23), (90, 8), (45, 6), (45, 3))]"
+  fmt: "| Yellow | 45° | 1/8 | {0[3][0]:.0f} | 3 | {0[3][1]:g}% |"
+  expect: "| Yellow | 45° | 1/8 | 5 | 3 | 7.5% |"
+  contains: ["| Red | 180° | 1/2 | 20 | 23 | 57.5% |", "| Blue | 90° | 1/4 | 10 | 8 | 20% |", "| Green | 45° | 1/8 | 5 | 6 | 15% |", "23 out of 40 = 0.575 = 57.5%"]
+- page: resources/investigating-probability-with-spinners
+  what: Spinner 2 class data (206, 97, 52, 45 out of 400)
+  compute: "(sum((206, 97, 52, 45)), [f/400*100 for f in (206, 97, 52, 45)])"
+  fmt: "| Yellow | 1/8 = 12.5% | 50 | 45 | {0[1][3]:g}% |"
+  expect: "| Yellow | 1/8 = 12.5% | 50 | 45 | 11.25% |"
+  contains: ["| Red | 1/2 = 50% | 200 | 206 | 51.5% |", "| Blue | 1/4 = 25% | 100 | 97 | 24.25% |", "| Green | 1/8 = 12.5% | 50 | 52 | 13% |", "206 out of 400 = 0.515 = 51.5%", "45 ÷ 400 = 0.1125 = 11.25%"]
+- page: resources/investigating-probability-with-spinners
+  what: Average gap from theory shrinks from 5 points (40 spins) to 1 point (400 spins)
+  compute: "(sum(abs(f/40*100 - t) for f, t in ((23, 50), (8, 25), (6, 12.5), (3, 12.5)))/4, sum(abs(f/400*100 - t) for f, t in ((206, 50), (97, 25), (52, 12.5), (45, 12.5)))/4)"
+  fmt: "(7.5 + 5 + 2.5 + 5) ÷ 4 = {0[0]:.0f} percentage points with 40 spins to (1.5 + 0.75 + 0.5 + 1.25) ÷ 4 = {0[1]:.0f} percentage point"
+  expect: "(7.5 + 5 + 2.5 + 5) ÷ 4 = 5 percentage points with 40 spins to (1.5 + 0.75 + 0.5 + 1.25) ÷ 4 = 1 percentage point"
+- page: resources/investigating-probability-with-spinners
+  what: Spinner 3, 3b + 4y = 360 with multiples of 15 has the single answer b = 60, y = 45
+  compute: "[(2*b, b, 3*y, y) for b in range(15, 360, 15) for y in range(15, 360, 15) if 3*b + 4*y == 360]"
+  fmt: "red {0[0][0]}°, blue {0[0][1]}°, green {0[0][2]}° and yellow {0[0][3]}°"
+  expect: "red 120°, blue 60°, green 135° and yellow 45°"
+  contains: ["120 + 60 + 135 + 45 = 360", "red 40, blue 20, green 45, yellow 15", "8/24 + 4/24 + 9/24 + 3/24 = 1"]
+- page: resources/investigating-probability-with-spinners
+  what: Sample 7-8 ratios from 43, 18, 46, 13 in 120 spins
+  compute: "(43 + 18 + 46 + 13, round(43/18, 1), round(46/13, 1))"
+  fmt: "Red ÷ blue = {0[1]} and green ÷ yellow = {0[2]}"
+  expect: "Red ÷ blue = 2.4 and green ÷ yellow = 3.5"

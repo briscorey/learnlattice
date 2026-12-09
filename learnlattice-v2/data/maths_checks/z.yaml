@@ -9,16 +9,6 @@
   fmt: "**Total: {} marks**"
   expect: "**Total: 25 marks**"
   contains: ["**Q3-4** (6 marks, 3 per graph)", "**Organisation** (2 marks)"]
-- page: resources/summative-criterion-a-fractions-decimals-percentages
-  what: Criterion A question marks (4, 3, 2, 6, 3, 4) add up to the stated total
-  compute: "sum([4, 3, 2, 6, 3, 4])"
-  fmt: "**Total: {} marks**"
-  expect: "**Total: 22 marks**"
-- page: resources/summative-criterion-b-growing-garden-sequences
-  what: Criterion B question marks (Q1-Q9) add up to the stated total
-  compute: "sum([2, 3, 2, 3, 2, 3, 2, 3, 2])"
-  fmt: "**Total: {} marks**"
-  expect: "**Total: 22 marks**"
 
 # --- quick-check answers written to replace template placeholders
 - page: resources/how-many-grains-of-rice

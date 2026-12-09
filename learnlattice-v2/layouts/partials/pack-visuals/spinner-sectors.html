@@ -1,0 +1,61 @@
+{{- /* Spinner sectors: the page's Spinner 2 (red 180°, blue 90°, green 45°, yellow 45°) spins, then each colour's
+     experimental probability grows as two bars against its theoretical value (dashed): the pale bar is one group's
+     40 spins (23, 8, 6, 3), the solid bar the class's 400 spins (206, 97, 52, 45). Scale: x = 205 + 3 × percent.
+     pack-check: "23 out of 40 = 0.575 = 57.5%" "206 out of 400 = 0.515 = 51.5%" "| Yellow | 45° | 1/8 | 5 | 3 | 7.5% |" "| Yellow | 1/8 = 12.5% | 50 | 45 | 11.25% |" */ -}}
+<style>
+.pk--spinner-sectors{--pk-c:#1F6FB2;--pk-c2:#C0186A;--pk-w:#E3EEF8}
+html.dark .pk--spinner-sectors{--pk-c:#8CBDEB;--pk-c2:#F39AC4;--pk-w:rgba(140,189,235,.14)}
+.pv-sp{--sp-r:#D93636;--sp-b:#1F6FB2;--sp-g:#2E9A4C;--sp-y:#E0A800}
+html.dark .pv-sp{--sp-r:#F07A7A;--sp-b:#8CBDEB;--sp-g:#8FD1A8;--sp-y:#F5CF52}
+.pv-sp-sec{stroke:var(--pv-paper);stroke-width:2.5}
+.pv-sp-st{font-size:12px;font-weight:700;fill:#fff}
+html.dark .pv-sp-st{fill:#0f172a}
+.pv-sp-arrow{fill:var(--pv-ink)}
+.pv-sp-hub{fill:var(--pv-paper);stroke:var(--pv-ink);stroke-width:3}
+.pv-sp-lab{font-size:13px;font-weight:700}
+.pv-sp-bar{transform-box:fill-box;transform-origin:0 50%}
+.pv-sp-theory{stroke:var(--pv-ink);stroke-width:2;stroke-dasharray:4 3}
+.pv-sp-tv{font-size:11px;fill:var(--pv-muted)}
+.pv-sp-key{font-size:11.5px;fill:var(--pv-ink)}
+.pv-sp-spin{transform-box:view-box;transform-origin:100px 150px}
+.pv.is-armed .pv-sp-spin{animation:pvSpSpin 2.2s cubic-bezier(.15,.6,.25,1) .2s both}
+@keyframes pvSpSpin{from{transform:rotate(-1080deg)}to{transform:none}}
+.pv.is-armed .pv-sp-grow{animation:pvSpGrow .7s cubic-bezier(.3,.8,.2,1) var(--d) both}
+@keyframes pvSpGrow{from{transform:scaleX(0)}to{transform:none}}
+</style>
+<div class="pv pv-sp" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-sp-t pv-sp-d">
+    <title id="pv-sp-t">Spinner 2: theoretical and experimental probability</title>
+    <desc id="pv-sp-d">A spinner with red 180 degrees, blue 90 degrees, green 45 degrees and yellow 45 degrees, so the theoretical probabilities are 50%, 25%, 12.5% and 12.5%. One group's 40 spins gave red 57.5%, blue 20%, green 15% and yellow 7.5%. The class's 400 spins gave red 51.5%, blue 24.25%, green 13% and yellow 11.25%, much closer to the theory.</desc>
+    <path class="pv-sp-sec" style="fill:var(--sp-r)" d="M100 150L100 70A80 80 0 0 1 100 230Z"/>
+    <path class="pv-sp-sec" style="fill:var(--sp-b)" d="M100 150L100 230A80 80 0 0 1 20 150Z"/>
+    <path class="pv-sp-sec" style="fill:var(--sp-g)" d="M100 150L20 150A80 80 0 0 1 43.431 93.431Z"/>
+    <path class="pv-sp-sec" style="fill:var(--sp-y)" d="M100 150L43.431 93.431A80 80 0 0 1 100 70Z"/>
+    <text class="pv-sp-st" x="146" y="186" text-anchor="middle">180°</text>
+    <text class="pv-sp-st" x="64" y="194" text-anchor="middle">90°</text>
+    <text class="pv-sp-st" x="50" y="134" text-anchor="middle">45°</text>
+    <text class="pv-sp-st" x="79" y="104" text-anchor="middle">45°</text>
+    <g class="pv-sp-spin">
+      <g transform="rotate(60 100 150)">
+        <path class="pv-sp-arrow" d="M96 150V96h-7l11-22 11 22h-7v54Z"/>
+      </g>
+    </g>
+    <circle class="pv-sp-hub" cx="100" cy="150" r="8"/>
+    <text class="pv-small pv-muted" x="100" y="262" text-anchor="middle">P = angle ÷ 360°</text>
+    {{- /* rows: name, colour, theory %, 40-spin %, 400-spin % */}}
+    {{- range $k, $r := slice (slice "Red ½" "r" 50.0 57.5 51.5) (slice "Blue ¼" "b" 25.0 20.0 24.25) (slice "Green ⅛" "g" 12.5 15.0 13.0) (slice "Yellow ⅛" "y" 12.5 7.5 11.25) }}
+    {{- $y := add 48 (mul $k 52) }}{{ $c := printf "var(--sp-%s)" (index $r 1) }}{{ $d := add 2.4 (mul $k 0.45) }}
+    <text class="pv-sp-lab pv-a" style="--d:{{ $d }}s;fill:{{ $c | safeCSS }}" x="205" y="{{ $y }}">{{ index $r 0 }}</text>
+    <rect class="pv-sp-bar pv-sp-grow" style="--d:{{ $d }}s;fill:{{ $c | safeCSS }};opacity:.38" x="205" y="{{ add $y 7 }}" width="{{ mul 3 (index $r 3) }}" height="11" rx="3"/>
+    <rect class="pv-sp-bar pv-sp-grow" style="--d:{{ add $d 0.25 }}s;fill:{{ $c | safeCSS }}" x="205" y="{{ add $y 21 }}" width="{{ mul 3 (index $r 4) }}" height="11" rx="3"/>
+    <line class="pv-sp-theory pv-a" style="--d:{{ add $d 0.5 }}s" x1="{{ add 205 (mul 3 (index $r 2)) }}" x2="{{ add 205 (mul 3 (index $r 2)) }}" y1="{{ add $y 3 }}" y2="{{ add $y 36 }}"/>
+    <text class="pv-sp-tv pv-a" style="--d:{{ add $d 0.5 }}s" x="282" y="{{ $y }}">theory {{ index $r 2 }}%</text>
+    {{- end }}
+    <g class="pv-a" style="--d:4.6s">
+      <rect x="205" y="262" width="16" height="9" rx="2" style="fill:var(--pv-muted);opacity:.38"/><text class="pv-sp-key" x="226" y="271">40 spins</text>
+      <rect x="290" y="262" width="16" height="9" rx="2" style="fill:var(--pv-muted)"/><text class="pv-sp-key" x="311" y="271">400 spins</text>
+      <line class="pv-sp-theory" x1="213" x2="213" y1="280" y2="294"/><text class="pv-sp-key" x="226" y="291">theory</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the spinner animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
