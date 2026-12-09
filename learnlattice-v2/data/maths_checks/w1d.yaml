@@ -4,13 +4,18 @@
 # Every number in the task data, mark scheme, samples and extensions is computed here from the page's own data.
 # The pack-visuals partials list the values they draw in a `pack-check:` comment (content_lint summary-card).
 
-# ---------------- The Million Dollar Question ----------------
+# ---------------- The Million Dollar Question (refocused on "how big is a million?") ----------------
+# Data card sources: US Mint coin specifications ($1 coin 8.1 g, 2.00 mm; cent 2.5 g, 1.52 mm); uscurrency.gov (a note is about 1 g);
+# Bureau of Engraving and Printing note thickness 0.0043 in (quoted by hypertextbook.com), rounded to 0.11 mm; Everest 8,848.86 m (2020).
 - page: resources/the-million-dollar-question-number-sense
-  what: "Seconds in a day and a million seconds in days (Q3)"
+  what: "Data card values as sourced"
+  contains: ["| US \\$1 coin | mass 8.1 g, thickness 2.00 mm |", "| US 1 cent coin | mass 2.5 g, thickness 1.52 mm |", "mass about 1 g, thickness about 0.11 mm (0.0043 inches)", "| Mount Everest | 8,848.86 m high |"]
+- page: resources/the-million-dollar-question-number-sense
+  what: "Q3: seconds in a day and a million seconds in days"
   compute: "1e6 / (60 * 60 * 24)"
   fmt: ".1f"
   expect: "11.6"
-  contains: ["60 × 60 × 24 = 86,400 seconds", "about **11.6 days**", "about 11.6 days"]
+  contains: ["60 × 60 × 24 = 86,400 seconds", "about **11.6 days**"]
 - page: resources/the-million-dollar-question-number-sense
   what: "Q3: a million seconds is 11 days 13 hours 46 minutes 40 seconds"
   compute: "(divmod(10**6, 86400)[0], divmod(10**6 % 86400, 3600)[0], divmod(10**6 % 3600, 60)[0], 10**6 % 60)"
@@ -18,52 +23,55 @@
   expect: "11 days 13 hours 46 minutes 40 seconds"
   contains: ["1,000,000 − 950,400 = 49,600 seconds", "13 hours (46,800 s), 46 minutes (2,760 s)"]
 - page: resources/the-million-dollar-question-number-sense
-  what: "Q4: a billion seconds in days and years (365.25-day years); exactly 1,000 times as long"
+  what: "Q4: a billion seconds in days and years (365.25-day years)"
   compute: "(1e9 / 86400, 1e9 / 86400 / 365.25)"
   fmt: "{0[0]:,.0f} days, and {0[0]:,.0f} ÷ 365.25 ≈ **{0[1]:.1f} years**"
   expect: "11,574 days, and 11,574 ÷ 365.25 ≈ **31.7 years**"
-  contains: ["about 31.7 years"]
 - page: resources/the-million-dollar-question-number-sense
-  what: "Core table: a thousand seconds is about 17 minutes; a trillion seconds about 31,700 years"
-  compute: "(round(1000 / 60), round(1e12 / (86400 * 365.25), -2))"
-  fmt: "about {0[0]} minutes"
+  what: "Core table: a thousand seconds is about 17 minutes"
+  compute: "round(1000 / 60)"
+  fmt: "about {} minutes"
   expect: "about 17 minutes"
-  contains: ["about 31,700 years"]
 - page: resources/the-million-dollar-question-number-sense
-  what: "Q6: doubling cent, payment on day 10 and total after 10 days"
-  compute: "(2**9, 2**10 - 1, (2**10 - 1) / 100)"
-  fmt: "{0[0]} cents. Totals: 1, 3, 7, 15, 31, 63, 127, 255, 511, {0[1]:,} cents. After 10 days the total is only \\${0[2]:.2f}"
-  expect: "512 cents. Totals: 1, 3, 7, 15, 31, 63, 127, 255, 511, 1,023 cents. After 10 days the total is only \\$10.23"
-  contains: ["Payments: 1, 2, 4, 8, 16, 32, 64, 128, 256, 512 cents"]
+  what: "Q5: counting to a million at 3 s per number, non-stop and 8 hours a day"
+  compute: "(3e6 / 86400, 3e6 / (8 * 3600))"
+  fmt: "3,000,000 ÷ 86,400 ≈ **{0[0]:.1f} days**. At 8 hours a day: 3,000,000 ÷ 28,800 ≈ **{0[1]:.1f} days**"
+  expect: "3,000,000 ÷ 86,400 ≈ **34.7 days**. At 8 hours a day: 3,000,000 ÷ 28,800 ≈ **104.2 days**"
 - page: resources/the-million-dollar-question-number-sense
-  what: "Q8: day 30 payment 2^29 cents and 30-day total 2^30 - 1 cents"
-  compute: "(2**29, 2**29 / 100, 2**30 - 1, (2**30 - 1) / 100)"
-  fmt: "{0[0]:,} cents = **\\${0[1]:,.2f}**. The total after 30 days is \\\\(2^{{30}} - 1\\\\) = {0[2]:,} cents = **\\${0[3]:,.2f}**"
-  expect: "536,870,912 cents = **\\$5,368,709.12**. The total after 30 days is \\\\(2^{30} - 1\\\\) = 1,073,741,823 cents = **\\$10,737,418.23**"
+  what: "Q6: a million $1 coins (2.00 mm, 8.1 g) stand 2 km and weigh 8.1 tonnes"
+  compute: "(1e6 * 2.00 / 1e6, 1e6 * 8.1 / 1e6)"
+  fmt: "{0[0]:.0f} km"
+  expect: "2 km"
+  contains: ["1,000,000 × 2.00 mm = 2,000,000 mm = 2,000 m = **2 km**", "1,000,000 × 8.1 g = 8,100,000 g = 8,100 kg = **8.1 tonnes**"]
 - page: resources/the-million-dollar-question-number-sense
-  what: "Q9: total after 26 days is under a million; after 27 days it first passes $1,000,000"
-  compute: "min(n for n in range(1, 31) if 2**n - 1 >= 10**8)"
-  fmt: "d"
-  expect: "27"
-  contains: ["67,108,863 cents = \\$671,088.63", "134,217,727 cents = **\\$1,342,177.27**", "on **day 27**"]
+  what: "Q7: a million notes (0.11 mm, 1 g) are 110 m and 1 tonne; $1 million in $100 notes is 10,000 notes, 1.1 m, 10 kg; 0.0043 in = 0.109 mm gives 109 m"
+  compute: "(1e6 * 0.11 / 1000, 1e4 * 0.11 / 1000, 1e6 * 0.0043 * 25.4 / 1000)"
+  fmt: "{0[2]:.0f} m"
+  expect: "109 m"
+  contains: ["1,000,000 × 0.11 mm = 110,000 mm = **110 m**", "1,000,000 × 1 g = 1,000 kg = **1 tonne**", "10,000 × 0.11 mm = 1,100 mm, about **1.1 m**", "10,000 × 1 g = **10 kg**"]
 - page: resources/the-million-dollar-question-number-sense
-  what: "Q11: scientific notation of the 30-day total"
-  compute: "((2**30 - 1) / 1e9, (2**30 - 1) / 100 / 1e7)"
-  fmt: "{0[0]:.2f} \\times 10^9"
-  expect: "1.07 \\times 10^9"
-  contains: ["\\\\(1.07 \\times 10^7\\\\) dollars", "about 10.7 times Offer A"]
+  what: "Q8: coins to reach Everest, 8,848.86 m / 2.00 mm"
+  compute: "8848.86 * 1000 / 2.00"
+  fmt: ",.0f"
+  expect: "4,424,430"
+  contains: ["8,848,860 ÷ 2.00 = **4,424,430 coins**, about 4.4 million"]
 - page: resources/the-million-dollar-question-number-sense
-  what: "Q12/Q13: total after 20 days, and 28- and 31-day months"
-  compute: "((2**20 - 1) / 100, (2**28 - 1) / 100, (2**31 - 1) / 100)"
-  fmt: "${0[0]:,.2f} after 20 days"
-  expect: "$10,485.75 after 20 days"
-  contains: ["**\\$2,684,354.55**", "\\$21,474,836.47"]
-- page: resources/the-million-dollar-question-number-sense
-  what: "Q16: a million $1 coins at about 8 g is 8 tonnes"
-  compute: "1e6 * 8 / 1e6"
+  what: "Q10: a billion coins stand 2 x 10^6 m, over 200 times Everest"
+  compute: "1e9 * 2.00 / 1000 / 8848.86"
   fmt: ".0f"
-  expect: "8"
-  contains: ["1,000,000 × 8 g = 8,000,000 g = 8,000 kg = **8 tonnes**"]
+  expect: "226"
+- page: resources/the-million-dollar-question-number-sense
+  what: "Headline 4: $48 million / 1.2 million residents = $40 each"
+  compute: "48e6 / 1.2e6"
+  fmt: ".0f"
+  expect: "40"
+  contains: ["\\$48,000,000 ÷ 1,200,000 = \\$40 each"]
+- page: resources/the-million-dollar-question-number-sense
+  what: "Q13 and Q15 extension: a trillion seconds about 31,700 years; doubling cent 30-day total (link to The Power of Doubling)"
+  compute: "(round(1e12 / 86400 / 365.25, -2), (2**30 - 1) / 100)"
+  fmt: "**{0[0]:,.0f} years**"
+  expect: "**31,700 years**"
+  contains: ["cents = \\$10,737,418.23", "/resources/the-power-of-doubling/"]
 
 # ---------------- Does 0.999... Equal 1? ----------------
 - page: resources/zero-point-nine-repeating-decimals-investigation
