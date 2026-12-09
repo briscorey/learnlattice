@@ -1,0 +1,136 @@
+/* Decimals generator (/worksheets/number/decimals/ and its online page). Loaded only there, after
+   worksheet-generator.css. Place-value columns (one colour per place, the point a red dot on a dashed line so every
+   row's point lines up), coloured digits sliding past the fixed point for × and ÷ 10, 100, 1000, numbered tiles for
+   "count the decimal places", the bus stop (static/js/worksheets/decimals.js) and the animated hero
+   (layouts/partials/worksheets/visual-decimals.html). Colours live on :root so printed sheets keep them. */
+:root{--dc-c0:#7B3FBF;--dc-c1:#D6336C;--dc-c2:#E8590C;--dc-c3:#2B9348;--dc-c4:#0C8599;--dc-c5:#1F6FB2;--dc-c6:#5F3DC4;
+  --dc-pt:#E03131;--dc-k0:#E03131;--dc-k1:#F08C00;--dc-k2:#2B9348;--dc-k3:#1F6FB2;--dc-k4:#7B3FBF;--dc-k5:#D6336C;
+  --dc-a:#2E7A4C;--dc-p:#E03131;--dc-k:#1F6FB2;--dc-n:#D6336C;--dc-e:#A16207;--dc-z:#0C8599;--dc-ink:#1F2A2E;--dc-paper:#fff}
+html.dark .ws-preview--online{--dc-c0:#C4A3F0;--dc-c1:#F39AC4;--dc-c2:#FFA472;--dc-c3:#8FD1A8;--dc-c4:#66D9E8;--dc-c5:#8CBDEB;--dc-c6:#B197FC;
+  --dc-pt:#FF8787;--dc-k0:#FF8787;--dc-k1:#FFC078;--dc-k2:#8FD1A8;--dc-k3:#8CBDEB;--dc-k4:#C4A3F0;--dc-k5:#F39AC4;
+  --dc-a:#8FD1A8;--dc-p:#FF8787;--dc-k:#8CBDEB;--dc-n:#F39AC4;--dc-e:#F2C14E;--dc-z:#66D9E8;--dc-ink:#E8EEF4;--dc-paper:#1e293b}
+.wdc-c0{--k:var(--dc-c0)}.wdc-c1{--k:var(--dc-c1)}.wdc-c2{--k:var(--dc-c2)}.wdc-c3{--k:var(--dc-c3)}.wdc-c4{--k:var(--dc-c4)}.wdc-c5{--k:var(--dc-c5)}.wdc-c6{--k:var(--dc-c6)}
+.wdc-k0{--k:var(--dc-k0)}.wdc-k1{--k:var(--dc-k1)}.wdc-k2{--k:var(--dc-k2)}.wdc-k3{--k:var(--dc-k3)}.wdc-k4{--k:var(--dc-k4)}.wdc-k5{--k:var(--dc-k5)}
+.wdc-ra{--k:var(--dc-a)}.wdc-rp{--k:var(--dc-p)}.wdc-rk{--k:var(--dc-k)}.wdc-rn{--k:var(--dc-n)}.wdc-re{--k:var(--dc-e)}.wdc-rz{--k:var(--dc-z)}
+.wdc-rc0{--k:var(--dc-c0)}.wdc-rc1{--k:var(--dc-c1)}.wdc-rc2{--k:var(--dc-c2)}.wdc-rc3{--k:var(--dc-c3)}.wdc-rc4{--k:var(--dc-c4)}.wdc-rc5{--k:var(--dc-c5)}.wdc-rc6{--k:var(--dc-c6)}
+
+/* ── question, answer ── */
+.wdc-q{white-space:normal;line-height:1.45}
+.wdc-dot{color:var(--dc-pt);font-weight:900}
+.ws-key .wdc-a,.wdc-a{color:var(--dc-a);font-weight:700}
+.wdc-fx{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;font-size:.84em;line-height:1.08;margin:0 .12em}
+.wdc-fx>span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em .05em}
+.wdc-fx>span:last-child{padding-top:.06em}
+
+/* ── worked solutions: a chip per step ── */
+.ws-sols ul:has(.wdc-row){padding-left:1.1em;gap:.34em}
+.wdc-row{display:grid;grid-template-columns:5.6em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wdc-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;
+  background:color-mix(in srgb,var(--k,#5C6366) 15%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wdc-line{white-space:normal}
+.wdc-line small{font-family:'Atkinson Hyperlegible',sans-serif;color:#5C6366;font-size:.8em}
+.wdc-v{color:var(--k);font-weight:700}
+.wdc-vis,.wdc-fin{display:block}
+.wdc-vis{margin:.2em 0 .35em;overflow-x:auto}
+.wdc-fin .ws-m{font-size:1.08em;font-weight:700}
+.wdc-fin .wdc-v{padding:0 .3em;border-radius:.35em;background:#DFF3E6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wdc-zz{color:var(--dc-z);font-weight:700;text-decoration:underline dotted;text-underline-offset:.2em}
+.wdc-o0{color:var(--dc-k3)}.wdc-o1{color:var(--dc-k2)}.wdc-o2{color:var(--dc-k1)}.wdc-o3{color:var(--dc-k0)}.wdc-o4{color:var(--dc-k4)}
+
+/* place-value columns: one colour per place; the point is a red dot after the ones cell, on a dashed line */
+.wdc-pv{display:inline-grid;align-items:stretch;font:700 1.12em/1 'Atkinson Hyperlegible',sans-serif;color:var(--dc-ink);padding:.15em .3em .25em .1em;
+  border-radius:.6em;background:var(--dc-paper);border:1.5px solid color-mix(in srgb,var(--dc-ink) 14%,transparent);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wdc-pv>i{position:relative;display:flex;align-items:center;justify-content:center;height:1.55em;font-style:normal}
+.wdc-pv>i[class*="wdc-c"],.wdc-pv>i[class*="wdc-k"]{color:var(--k);background:color-mix(in srgb,var(--k) 9%,var(--dc-paper))}
+.wdc-pv>.wdc-h{height:1.5em;font-size:.6em;letter-spacing:.02em;color:#fff;background:var(--k);border-radius:.55em .55em 0 0;margin:0 .1em .25em}
+.wdc-pv>.wdc-op{justify-content:flex-end;padding:0 .4em 0 .2em;font-size:.95em;color:var(--dc-ink);background:none}
+.wdc-pv>.wdc-opw{font-size:.72em;color:var(--dc-k);white-space:nowrap}
+.wdc-pv>.wdc-o::before{content:"";position:absolute;right:-1px;top:0;bottom:0;border-right:1.5px dashed color-mix(in srgb,var(--dc-pt) 55%,transparent);z-index:1}
+.wdc-pv>.wdc-h.wdc-o::before{top:1.5em;bottom:-.4em}
+.wdc-pv>.wdc-pt::after{content:"";position:absolute;right:-.2em;bottom:.22em;width:.36em;height:.36em;border-radius:50%;background:var(--dc-pt);z-index:2;box-shadow:0 0 0 .08em var(--dc-paper)}
+.wdc-pv>.wdc-z{opacity:.45;font-weight:600}
+.wdc-pv>.wdc-sm{height:1.15em;font-size:.62em;background:none!important}
+.wdc-pv>.wdc-cy{color:#E8590C;align-items:flex-end}
+.wdc-pv>.wdc-x{text-decoration:line-through 2px var(--dc-pt)}
+.wdc-pv>.wdc-ln{grid-column:1/-1;height:0;border-top:2px solid var(--dc-ink);margin:.12em 0}
+.wdc-pv>i.wdc-hl{background:var(--k);color:#fff;border-radius:.35em;box-shadow:0 0 0 .14em color-mix(in srgb,var(--k) 35%,transparent);animation:wdc-pop 1.4s ease 2}
+.wdc-pv>.wdc-bus{border-top:2.5px solid var(--dc-ink)}
+.wdc-pv>.wdc-dv{border-right:2.5px solid var(--dc-ink);border-top-right-radius:.55em;color:var(--dc-k)!important;font-size:1em}
+.wdc-pv>.wdc-q{color:var(--k)}
+.wdc-pv sup{position:absolute;left:.08em;top:.05em;font-size:.55em;color:var(--dc-pt);font-weight:700}
+.wdc-rank{display:inline-flex;align-items:center;justify-content:center;width:1.35em;height:1.35em;border-radius:50%;font-size:.7em;color:#fff;background:linear-gradient(135deg,var(--dc-k3),var(--dc-k4))}
+/* digits slide k places past the fixed point (screen only; print shows where they land) */
+@media screen and (prefers-reduced-motion:no-preference){
+  .wdc-pv>.wdc-sl{animation:wdc-slide 1.3s .35s both cubic-bezier(.45,0,.25,1)}
+}
+@keyframes wdc-slide{from{transform:translateX(calc(var(--s) * 1.7em));opacity:.35}}
+@keyframes wdc-pop{50%{transform:scale(1.18)}}
+
+/* "count the decimal places": digit tiles, the decimal places numbered */
+.wdc-tl{display:inline-flex;align-items:flex-end;gap:.12em;vertical-align:middle;font:700 1.08em/1 'Atkinson Hyperlegible',sans-serif}
+.wdc-tl b{position:relative;min-width:1.05em;padding:.18em .2em;text-align:center;border-radius:.3em;background:color-mix(in srgb,var(--dc-k) 10%,var(--dc-paper));border:1.5px solid color-mix(in srgb,var(--dc-k) 35%,transparent);color:var(--dc-ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wdc-tl b.wdc-n{background:color-mix(in srgb,var(--dc-n) 14%,var(--dc-paper));border-color:var(--dc-n);color:var(--dc-n)}
+.wdc-tl b.wdc-n::after{content:attr(data-n);position:absolute;right:-.45em;bottom:-.55em;min-width:1.1em;height:1.1em;border-radius:50%;font-size:.55em;line-height:1.1em;background:var(--dc-n);color:#fff}
+.wdc-tl b.wdc-z{border-style:dashed;opacity:.75}
+.wdc-tl s{text-decoration:none;color:var(--dc-pt);font-weight:900;font-size:1.3em;margin:0 -.02em}
+.wdc-op2{font-weight:700;margin:0 .3em}
+.wdc-sc{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .45em;padding:.2em .6em .1em;border-radius:.7em;background:var(--dc-k);color:#fff;font:700 .78em/1.15 'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wdc-sc::after{content:"→";font-size:1.1em;line-height:.8}
+.wdc-sc i{font-style:normal;font-size:.72em;opacity:.9}
+
+/* ── online, print ── */
+.ws-oq .wdc-q{white-space:normal}
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+@media print{
+  .wdv{display:none}
+  #ws-print-root .wdc-chip,#ws-print-root .wdc-pv,#ws-print-root .wdc-pv>i,#ws-print-root .wdc-tl b,#ws-print-root .wdc-rank{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ── hero: 3.4 × 100, the digits slide, the point stays ── */
+.wdv{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--b:#1F6FB2;--pt:#E03131;--d1:#E8590C;--d2:#1F6FB2;--z:#0C8599;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(31,111,178,.18);box-shadow:0 10px 30px rgba(31,111,178,.12)}
+html.dark .wdv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--b:#8CBDEB;--pt:#FF8787;--d1:#FFA472;--d2:#8CBDEB;--z:#66D9E8;border-color:#334155;box-shadow:none}
+.wdv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wdv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--b);background:color-mix(in srgb,var(--b) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wdv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wdv-svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}
+.wdv-col{stroke:none}
+.wdv-hd{font:700 15px 'Atkinson Hyperlegible',sans-serif;fill:#fff;text-anchor:middle}
+.wdv-dg{font:700 40px 'Atkinson Hyperlegible',sans-serif;text-anchor:middle;transition:transform .9s cubic-bezier(.45,0,.25,1),opacity .5s}
+.wdv-d1{fill:var(--d1)}.wdv-d2{fill:var(--d2)}.wdv-d0{fill:var(--z)}
+.wdv-ghost{opacity:.5;font:700 40px 'Atkinson Hyperlegible',sans-serif;text-anchor:middle;fill:none;stroke:#9AA5A8;stroke-width:1.2;stroke-dasharray:3 3}
+.wdv-ptl{stroke:var(--pt);stroke-width:2;stroke-dasharray:5 4;opacity:.7}
+.wdv-pt{fill:var(--pt)}
+.wdv-eq{font:700 24px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wdv-ans{fill:var(--d2)}
+.wdv-pill{transition:opacity .4s}
+.wdv-pill rect{fill:var(--b)}
+.wdv-pill text{font:700 15px 'Atkinson Hyperlegible',sans-serif;fill:#fff;text-anchor:middle}
+html.dark .wdv-pill text,html.dark .wdv-hd{fill:#141c26}
+.wdv-arr{fill:none;stroke:var(--b);stroke-width:2.5;stroke-linecap:round}
+.wdv-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wdv-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--b)}
+.wdv-kp{background:var(--pt)}.wdv-kz{background:var(--z)}
+html.dark .wdv-k{color:#141c26}
+.wdv-c1{color:var(--d1)}.wdv-c2{color:var(--d2)}.wdv-cz{color:var(--z)}.wdv-cp{color:var(--pt)}
+.wdv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wdv-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wdv-btn:hover{border-color:var(--b)}
+.wdv-btn:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.wdv-btn--go{margin-left:auto;background:var(--b);border-color:var(--b);color:#fff}
+html.dark .wdv-btn--go{color:#141c26}
+/* where the digits are at each step: 3 starts in the ones, 4 in the tenths; × 10 moves both one column (56 px) left */
+.wdv[data-step="1"] .wdv-m{transform:translateX(-56px)}
+.wdv[data-step="2"] .wdv-m,.wdv[data-step="3"] .wdv-m{transform:translateX(-112px)}
+.wdv-zero{opacity:0}
+.wdv[data-step="3"] .wdv-zero{opacity:1}
+.wdv-js [data-at]{opacity:0;transition:opacity .4s ease}
+.wdv-js .on{opacity:1}
+.wdv:not(.wdv-js) [data-cap]:not([data-cap="3"]){display:none}
+.wdv-js [data-cap]{display:none}
+.wdv-js [data-cap].on{display:inline}
+.wdv-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wdv *{transition:none!important;animation:none!important}}
+
+/* Pinterest pins (tools/gen_pins.py renders the worked steps inside .pin): the finished frame */
+.pin .wdc-row *{animation:none!important}

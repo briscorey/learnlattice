@@ -2,6 +2,21 @@
  "design": 3,
  "seed": "SHARE",
  "skills": {
+  "decimals": {
+   "pins": {
+    "decimals-1.png": {
+     "bytes": 62129,
+     "model": "0090a835bf0c4b38",
+     "png": "6873d41c92ccf297"
+    },
+    "decimals-2.png": {
+     "bytes": 57726,
+     "model": "012e178a4c75ba85",
+     "png": "f497bf23e0a6c179"
+    }
+   },
+   "url": "/worksheets/number/decimals/"
+  },
   "equations-with-brackets": {
    "pins": {
     "equations-with-brackets-1.png": {
@@ -106,6 +121,21 @@
     }
    },
    "url": "/worksheets/algebra/mixed-algebra-practice/"
+  },
+  "negative-numbers": {
+   "pins": {
+    "negative-numbers-1.png": {
+     "bytes": 64579,
+     "model": "d3f69a921b81f31b",
+     "png": "3590771a081cd1ff"
+    },
+    "negative-numbers-2.png": {
+     "bytes": 55081,
+     "model": "3d1a8d42053d40cf",
+     "png": "6e1a5d2d76a2f23f"
+    }
+   },
+   "url": "/worksheets/number/negative-numbers/"
   },
   "nth-term": {
    "pins": {

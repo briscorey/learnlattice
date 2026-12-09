@@ -215,7 +215,7 @@ outside or two parts to simplify, no letter term cancels), no question repeats w
 rebuild identically, versions differ, the parser accepts equivalent forms (`15 + 6x`, `6*x+15`, unicode minus,
 `x^2`, `x²`) and rejects wrong ones, including the classic mistakes (3(x + 2) = 3x + 2 gets "multiply every term";
 the brackets still there; right value but not simplified), 4,000 fuzzed inputs never crash it, the engine plus
-skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, and `fractions.js` at 20 KB because it draws its own fraction bars and area models: `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
+skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, `fractions.js` at 20 KB because it draws its own fraction bars and area models, `decimals.js` at 20 KB (place-value columns, the bus stop, decimal-place tiles) and `negative-numbers.js` at 18 KB (SVG number lines, counters, the sign table): `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
 
 **Adding a skill:** add it to `data/worksheets.yaml` (`status: soon` shows "coming soon" with no link; `live`
 needs `url`), write `static/js/worksheets/<id>.js` (register levels with `templates: [{w, make(rng)}]` and a
@@ -282,6 +282,26 @@ factor named; "Simplify 12/18" wants a fraction; "3/4 = ?/20" takes 15 or 15/20.
 re-reads every question and every worked line (stacked fractions and mixed numbers in the HTML) with its own BigInt
 rationals, counts the shaded parts of every fraction bar and area model against its label, and checks the
 "how many ½ in 3?" groups.
+
+**Decimals** (`decimals.js`, Number branch, budget 20 KB): answers are exact decimals read with `LLWS.readNumber`
+(0.5, .5, 0.50, +4.65; money with or without £; a place value also as 7/100 or "7 hundredths"); a decimal comma (2,5)
+gets "use a decimal point" (1,250 is read as a thousands separator unless 1.25 is the answer); a right value typed as
+a fraction gets "write it as a decimal". Ordering answers are lists, smallest first. Named hints: points not lined up
+(the misaligned sum), a forgotten carry, smaller-from-larger in every column, a 0 written on the end for × 10, the
+wrong direction or the wrong number of places, miscounted decimal places, 18.24 for 3.4 × 6, only one number scaled
+when dividing by a decimal, the cost instead of the change, "longer is bigger" ordering. `tests/worksheets-decimals.test.js`
+recomputes every answer with BigInt micro-units and reads every place-value grid back under its column headers: the
+rows, the carries and exchanges, the slid digits (same colour, k columns along), the bus stop's carried remainders,
+the decimal-place tiles and the ranked rows of an ordering.
+
+**Negative numbers** (`negative-numbers.js`, Number branch, budget 18 KB): integers, typed −3, -3, − 3, "minus 3" or
+"negative 3", units optional (−3 °C, -3C, −£21, £-21, -11 m, "3 below zero"). Named hints: "two negatives make a
+positive" used for + and −, a − (−c) taken as a − c, a + (−c) taken as a + c, the wrong direction on the line, a
+sign-rule slip, working left to right instead of × first, (−4)² as −16, a temperature rise as 8 − 5, the freezer's
+fall for one hour only, the total instead of the mean, negatives ordered by size. `tests/worksheets-negative-numbers.test.js`
+evaluates every question with its own BigInt parser and reads every SVG number line back: evenly spaced labels,
+jumps chained from the start dot to the answer dot, split at zero, labelled with their signed size; it also counts
+the zero-pair counters, the highlighted cell of the sign table and the rows of the × pattern.
 
 ## Front-matter switches honoured by the templates
 

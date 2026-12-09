@@ -146,3 +146,23 @@ skills:
     blurb: "From 3/4 = ?/20 to 3 1/4 − 1 2/3: equivalent fractions, all four operations and mixed numbers, with fraction-bar worked solutions."
     sample: "1/3 + 1/4 = 7/12"
     levels: ["Equivalent, same bottoms, how many ½ in 3?", "Different bottoms, × and ÷ fractions", "Mixed numbers, all four operations"]
+  - id: decimals
+    title: Decimals
+    status: live
+    url: /worksheets/number/decimals/
+    branch: Number
+    grades: "Grades 5–7"
+    tags: ["MYP Years 1–2", "GCSE", "Common Core 6.NS.B.3"]
+    blurb: "Place value, ordering and all four operations in coloured place-value columns: the points always line up, and digits slide for × 10."
+    sample: "3.4 × 6 = 20.4"
+    levels: ["Place value, order, + −, × ÷ 10", "Different lengths, × and ÷ a whole number", "Decimal × decimal, ÷ a decimal"]
+  - id: negative-numbers
+    title: Negative numbers
+    status: live
+    url: /worksheets/number/negative-numbers/
+    branch: Number
+    grades: "Grades 6–7"
+    tags: ["MYP Years 1–2", "GCSE", "Common Core 6.NS.C.5–7, 7.NS.A.1–2"]
+    blurb: "Number-line jumps that split at zero, − (−3) turning into + 3, the sign rules and temperature problems, all in colour."
+    sample: "−3 − (−5) = 2"
+    levels: ["Order, + and − across zero", "Add and subtract negatives, × ÷ signs", "Order of operations, real contexts"]
