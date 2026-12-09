@@ -1,0 +1,154 @@
+{{- /* Measuring Cells: the circle of view at ×100 with onion cells lined up across 1.8 mm (7.25 across on average),
+     and bars of the estimated cell sizes from the page's answer key: onion 248 and 225 µm, pondweed 100 µm at both
+     lenses, cheek 60 and 58 µm (solid ×100, pale ×400). Scale: y = 236 − 0.62 × µm.
+     pack-check: "| Onion skin | ×10 | 1.8 | 7 | 7 | 8 | 7 |" "| Cheek cells | ×10 | 1.8 | 30 | 29 | 8 | 31 |" "Pondweed is 100 µm at both" "248 µm" */ -}}
+<style>
+.pv-mc{--g1:#7B3FBF;--g2:#1F6FB2;--g3:#E0A100;--godd:#D92D20}
+html.dark .pv-mc{--g1:#C4A3F0;--g2:#8CBDEB;--g3:#F6C35A;--godd:#FF8A80}
+.pv-g-line{fill:none;stroke:var(--g1);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.pv-g-line2{fill:none;stroke:var(--g2);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.pv-g-dash{fill:none;stroke:var(--pv-muted);stroke-width:1.8;stroke-dasharray:6 5}.pv-g-p1{fill:var(--g1);stroke:var(--pv-paper);stroke-width:2}.pv-g-p2{fill:var(--g2);stroke:var(--pv-paper);stroke-width:2}.pv-g-p3{fill:var(--g3);stroke:var(--pv-paper);stroke-width:2}.pv-g-odd{fill:var(--pv-paper);stroke:var(--godd);stroke-width:2.6}.pv-g-ring{fill:none;stroke:var(--godd);stroke-width:2;stroke-dasharray:4 3}.pv-g-bar{fill:none;stroke:var(--pv-muted);stroke-width:1.6}.pv-g-lab{font-size:13px;font-weight:700}.pv-g-zone{fill:color-mix(in srgb,var(--g3) 14%,transparent)}.pv.is-armed .pv-g-line,.pv.is-armed .pv-g-line2{animation:pvFadeIn .9s ease-out var(--d) both}
+.pv-mc-bar{transform-box:fill-box;transform-origin:50% 100%}
+.pv.is-armed .pv-mc-bar{animation:pvMcBar 1s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes pvMcBar{from{transform:scaleY(0)}}
+.pv-mc-view{fill:#FFF8DC;stroke:#334155;stroke-width:6}
+html.dark .pv-mc-view{fill:#2a2614}
+.pv-mc-cell{fill:#F6D776;stroke:#B7791F;stroke-width:1.6}
+.pv-mc-nuc{fill:#9A5B2E}
+.pk--sci-c-microscope{--pk-c:#7B3FBF;--pk-c2:#E0A100;--pk-w:#F0E8FB}
+html.dark .pk--sci-c-microscope{--pk-c:#C4A3F0;--pk-c2:#F6C35A;--pk-w:rgba(196,163,240,.14)}
+</style>
+<div class="pv pv-mc" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-mc-t pv-mc-d">
+    <title id="pv-mc-t">Count cells across the view to find their size</title>
+    <desc id="pv-mc-d">At ×100 about 7 onion cells fit across a field of view 1.8 mm wide, so each is about 248 µm long. Estimated sizes: onion 248 µm at ×100 and 225 µm at ×400, pondweed 100 µm at both, cheek cells 60 µm and 58 µm. Magnification makes the image bigger, not the cell.</desc>
+    <defs><clipPath id="pv-mc-clip"><circle cx="94" cy="118" r="76"/></clipPath></defs>
+    <circle class="pv-mc-view" cx="94" cy="118" r="79"/>
+    <g clip-path="url(#pv-mc-clip)">
+      <rect class="pv-mc-cell" x="7.5" y="27" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="28.5" y="27" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="41.1" cy="39" r="2.6"/>
+      <rect class="pv-mc-cell" x="49.4" y="27" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="70.4" y="27" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="91.4" y="27" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="104" cy="39" r="2.6"/>
+      <rect class="pv-mc-cell" x="112.3" y="27" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="133.3" y="27" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="154.3" y="27" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="166.9" cy="39" r="2.6"/>
+      <rect class="pv-mc-cell" x="175.2" y="27" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="196.2" y="27" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="-3" y="53" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="9.6" cy="65" r="2.6"/>
+      <rect class="pv-mc-cell" x="18" y="53" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="39" y="53" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="59.9" y="53" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="72.5" cy="65" r="2.6"/>
+      <rect class="pv-mc-cell" x="80.9" y="53" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="101.9" y="53" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="122.8" y="53" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="135.4" cy="65" r="2.6"/>
+      <rect class="pv-mc-cell" x="143.8" y="53" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="164.8" y="53" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="185.7" y="53" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="198.3" cy="65" r="2.6"/>
+      <rect class="pv-mc-cell" x="7.5" y="79" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="28.5" y="79" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="49.4" y="79" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="62" cy="91" r="2.6"/>
+      <rect class="pv-mc-cell" x="70.4" y="79" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="91.4" y="79" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="112.3" y="79" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="124.9" cy="91" r="2.6"/>
+      <rect class="pv-mc-cell" x="133.3" y="79" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="154.3" y="79" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="175.2" y="79" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="187.8" cy="91" r="2.6"/>
+      <rect class="pv-mc-cell" x="196.2" y="79" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell pv-a pv-pop" x="-3" y="105" width="21" height="26" rx="3" style="--d:0.10s;fill:#F2B33D"/>
+      <circle class="pv-mc-nuc" cx="9.6" cy="117" r="2.6"/>
+      <rect class="pv-mc-cell pv-a pv-pop" x="18" y="105" width="21" height="26" rx="3" style="--d:0.20s;fill:#F2B33D"/>
+      <circle class="pv-mc-nuc" cx="30.6" cy="117" r="2.6"/>
+      <rect class="pv-mc-cell pv-a pv-pop" x="39" y="105" width="21" height="26" rx="3" style="--d:0.30s;fill:#F2B33D"/>
+      <circle class="pv-mc-nuc" cx="51.5" cy="117" r="2.6"/>
+      <rect class="pv-mc-cell pv-a pv-pop" x="59.9" y="105" width="21" height="26" rx="3" style="--d:0.40s;fill:#F2B33D"/>
+      <circle class="pv-mc-nuc" cx="72.5" cy="117" r="2.6"/>
+      <rect class="pv-mc-cell pv-a pv-pop" x="80.9" y="105" width="21" height="26" rx="3" style="--d:0.50s;fill:#F2B33D"/>
+      <circle class="pv-mc-nuc" cx="93.5" cy="117" r="2.6"/>
+      <rect class="pv-mc-cell pv-a pv-pop" x="101.9" y="105" width="21" height="26" rx="3" style="--d:0.60s;fill:#F2B33D"/>
+      <circle class="pv-mc-nuc" cx="114.4" cy="117" r="2.6"/>
+      <rect class="pv-mc-cell pv-a pv-pop" x="122.8" y="105" width="21" height="26" rx="3" style="--d:0.70s;fill:#F2B33D"/>
+      <circle class="pv-mc-nuc" cx="135.4" cy="117" r="2.6"/>
+      <rect class="pv-mc-cell pv-a pv-pop" x="143.8" y="105" width="21" height="26" rx="3" style="--d:0.80s;fill:#F2B33D"/>
+      <circle class="pv-mc-nuc" cx="156.4" cy="117" r="2.6"/>
+      <rect class="pv-mc-cell pv-a pv-pop" x="164.8" y="105" width="21" height="26" rx="3" style="--d:0.90s;fill:#F2B33D"/>
+      <circle class="pv-mc-nuc" cx="177.3" cy="117" r="2.6"/>
+      <rect class="pv-mc-cell pv-a pv-pop" x="185.7" y="105" width="21" height="26" rx="3" style="--d:1.00s;fill:#F2B33D"/>
+      <circle class="pv-mc-nuc" cx="198.3" cy="117" r="2.6"/>
+      <rect class="pv-mc-cell" x="7.5" y="131" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="20.1" cy="143" r="2.6"/>
+      <rect class="pv-mc-cell" x="28.5" y="131" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="49.4" y="131" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="70.4" y="131" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="83" cy="143" r="2.6"/>
+      <rect class="pv-mc-cell" x="91.4" y="131" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="112.3" y="131" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="133.3" y="131" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="145.9" cy="143" r="2.6"/>
+      <rect class="pv-mc-cell" x="154.3" y="131" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="175.2" y="131" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="196.2" y="131" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="208.8" cy="143" r="2.6"/>
+      <rect class="pv-mc-cell" x="-3" y="157" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="18" y="157" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="39" y="157" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="51.5" cy="169" r="2.6"/>
+      <rect class="pv-mc-cell" x="59.9" y="157" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="80.9" y="157" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="101.9" y="157" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="114.4" cy="169" r="2.6"/>
+      <rect class="pv-mc-cell" x="122.8" y="157" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="143.8" y="157" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="164.8" y="157" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="177.3" cy="169" r="2.6"/>
+      <rect class="pv-mc-cell" x="185.7" y="157" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="7.5" y="183" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="28.5" y="183" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="41.1" cy="195" r="2.6"/>
+      <rect class="pv-mc-cell" x="49.4" y="183" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="70.4" y="183" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="91.4" y="183" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="104" cy="195" r="2.6"/>
+      <rect class="pv-mc-cell" x="112.3" y="183" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="133.3" y="183" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="154.3" y="183" width="21" height="26" rx="3"/>
+      <circle class="pv-mc-nuc" cx="166.9" cy="195" r="2.6"/>
+      <rect class="pv-mc-cell" x="175.2" y="183" width="21" height="26" rx="3"/>
+      <rect class="pv-mc-cell" x="196.2" y="183" width="21" height="26" rx="3"/>
+    </g>
+    <path d="M18 206 H170 M18 200 v12 M170 200 v12" stroke="#C0186A" stroke-width="2.4" fill="none" class="pv-a" style="--d:1.2s"/>
+    <text class="pv-small pv-strong pv-a" style="--d:1.3s;fill:#C0186A" x="94" y="228" text-anchor="middle">1.8 mm = 1800 µm</text>
+    <text class="pv-small pv-strong pv-a" style="--d:1.5s;fill:#7B3FBF" x="94" y="248" text-anchor="middle">÷ 7.25 cells ≈ 248 µm</text>
+    <text class="pv-small pv-muted" x="94" y="22" text-anchor="middle">onion skin, ×100</text>
+<g class="pv-grid"><line x1="206" x2="388" y1="170.7" y2="170.7"/><line x1="206" x2="388" y1="105.3" y2="105.3"/></g>
+<g class="pv-ax"><text x="199" y="240" text-anchor="end">0</text><text x="199" y="174.7" text-anchor="end">100</text><text x="199" y="109.3" text-anchor="end">200</text></g>
+<line class="pv-axis" x1="206" x2="388" y1="236" y2="236"/><line class="pv-axis" x1="206" x2="206" y1="236" y2="40"/>
+<text class="pv-small pv-muted" style="font-size:12px" x="212" y="34">cell size (µm)</text>
+<rect class="pv-mc-bar" style="--d:0.40s;fill:#E0A100;fill-opacity:1" x="216.3" y="73.8" width="18" height="162.2" rx="3"/>
+<text class="pv-g-lab pv-a" style="--d:1.20s;fill:#E0A100;font-size:11px" x="225.3" y="68.8" text-anchor="middle">248</text>
+<rect class="pv-mc-bar" style="--d:0.52s;fill:#E0A100;fill-opacity:0.55" x="238.3" y="89" width="18" height="147" rx="3"/>
+<text class="pv-g-lab pv-a" style="--d:1.32s;fill:#E0A100;font-size:11px" x="247.3" y="84" text-anchor="middle">225</text>
+<text class="pv-g-lab" style="fill:#E0A100;font-size:12px" x="236.3" y="253" text-anchor="middle">Onion</text>
+<rect class="pv-mc-bar" style="--d:0.70s;fill:#2E7A4C;fill-opacity:1" x="277" y="170.7" width="18" height="65.3" rx="3"/>
+<text class="pv-g-lab pv-a" style="--d:1.50s;fill:#2E7A4C;font-size:11px" x="286" y="165.7" text-anchor="middle">100</text>
+<rect class="pv-mc-bar" style="--d:0.82s;fill:#2E7A4C;fill-opacity:0.55" x="299" y="170.7" width="18" height="65.3" rx="3"/>
+<text class="pv-g-lab pv-a" style="--d:1.62s;fill:#2E7A4C;font-size:11px" x="308" y="165.7" text-anchor="middle">100</text>
+<text class="pv-g-lab" style="fill:#2E7A4C;font-size:12px" x="297" y="253" text-anchor="middle">Pondweed</text>
+<rect class="pv-mc-bar" style="--d:1.00s;fill:#1F6FB2;fill-opacity:1" x="337.7" y="196.8" width="18" height="39.2" rx="3"/>
+<text class="pv-g-lab pv-a" style="--d:1.80s;fill:#1F6FB2;font-size:11px" x="346.7" y="191.8" text-anchor="middle">60</text>
+<rect class="pv-mc-bar" style="--d:1.12s;fill:#1F6FB2;fill-opacity:0.55" x="359.7" y="198.1" width="18" height="37.9" rx="3"/>
+<text class="pv-g-lab pv-a" style="--d:1.92s;fill:#1F6FB2;font-size:11px" x="368.7" y="193.1" text-anchor="middle">58</text>
+<text class="pv-g-lab" style="fill:#1F6FB2;font-size:12px" x="357.7" y="253" text-anchor="middle">Cheek</text>
+<g class="pv-a" style="--d:2.4s"><rect x="230" y="262" width="12" height="12" rx="2" fill="#7B3FBF"/><text class="pv-small" x="247" y="272">×100</text><rect x="290" y="262" width="12" height="12" rx="2" fill="#7B3FBF" fill-opacity=".55"/><text class="pv-small" x="307" y="272">×400</text></g>
+<text class="pv-small pv-strong pv-a" style="--d:2.8s;fill:#2E7A4C" x="388" y="294" text-anchor="end">same cell, same size</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the microscope animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
