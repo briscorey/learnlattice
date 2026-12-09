@@ -1,0 +1,63 @@
+{{- /* worksheets/visual-decimals.html: the animated diagram at the top of the decimals page.
+   3.4 × 100 in place-value columns: the orange 3 and the blue 4 slide one column left for each × 10 while the red
+   point stays still, then a teal 0 fills the empty ones column: 340. Four steps, about 5 s. Inline SVG + CSS
+   (static/css/ws-decimals.css: data-step moves the digits) + a few lines of JS, no libraries. Plays once when it
+   scrolls into view, then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished frame. */ -}}
+<figure class="wdv ws-vis" id="wdv" data-step="3" aria-labelledby="wdv-t">
+  <figcaption class="wdv-head"><span class="wdv-kind">× 10, × 100, × 1000</span><b id="wdv-t">The digits move, the point stays</b></figcaption>
+  <svg class="wdv-svg" viewBox="0 0 400 236" role="img" aria-labelledby="wdv-alt">
+    <title id="wdv-alt">Place-value columns thousands, hundreds, tens, ones, tenths and hundredths with the decimal point fixed between ones and tenths. 3.4 is 3 ones and 4 tenths. Multiplying by 10 moves both digits one column left, and multiplying by 10 again moves them one more: 3 hundreds and 4 tens. A 0 fills the empty ones column, so 3.4 × 100 = 340.</title>
+    <text class="wdv-eq" x="200" y="28">3.4 × 100<tspan data-at="3">&#160;=&#160;<tspan class="wdv-ans">340</tspan></tspan></text>
+    <g aria-hidden="true">
+    <rect x="32" y="46" width="54" height="24" rx="7" fill="#5F3DC4"/><rect x="88" y="46" width="54" height="24" rx="7" fill="#1F6FB2"/><rect x="144" y="46" width="54" height="24" rx="7" fill="#0C8599"/><rect x="200" y="46" width="54" height="24" rx="7" fill="#2B9348"/><rect x="256" y="46" width="54" height="24" rx="7" fill="#E8590C"/><rect x="312" y="46" width="54" height="24" rx="7" fill="#D6336C"/>
+    <text class="wdv-hd" x="59" y="63">Th</text><text class="wdv-hd" x="115" y="63">H</text><text class="wdv-hd" x="171" y="63">T</text><text class="wdv-hd" x="227" y="63">O</text><text class="wdv-hd" x="283" y="63">t</text><text class="wdv-hd" x="339" y="63">h</text>
+    <rect x="32" y="74" width="54" height="68" rx="6" fill="#5F3DC4" opacity=".1"/><rect x="88" y="74" width="54" height="68" rx="6" fill="#1F6FB2" opacity=".1"/><rect x="144" y="74" width="54" height="68" rx="6" fill="#0C8599" opacity=".1"/><rect x="200" y="74" width="54" height="68" rx="6" fill="#2B9348" opacity=".1"/><rect x="256" y="74" width="54" height="68" rx="6" fill="#E8590C" opacity=".1"/><rect x="312" y="74" width="54" height="68" rx="6" fill="#D6336C" opacity=".1"/>
+    <g data-at="1"><text class="wdv-ghost" x="227" y="124">3</text><text class="wdv-ghost" x="283" y="124">4</text></g>
+    <line class="wdv-ptl" x1="255" y1="44" x2="255" y2="152"/>
+    <g class="wdv-m"><text class="wdv-dg wdv-d1" x="227" y="124">3</text><text class="wdv-dg wdv-d2" x="283" y="124">4</text></g>
+    <text class="wdv-dg wdv-d0 wdv-zero" x="227" y="124">0</text>
+    <circle class="wdv-pt" cx="255" cy="122" r="5.5"/>
+    <g class="wdv-pill" data-at="1"><rect x="226" y="160" width="62" height="24" rx="12"/><text x="257" y="177">× 10</text></g>
+    <path class="wdv-arr" data-at="1" d="M282 156q-27-10-52 0m6-6-6 6 8 3"/>
+    <g class="wdv-pill" data-at="2"><rect x="150" y="160" width="62" height="24" rx="12"/><text x="181" y="177">× 10</text></g>
+    <path class="wdv-arr" data-at="2" d="M226 156q-27-10-52 0m6-6-6 6 8 3"/>
+    <text class="wdv-eq" x="200" y="222" data-at="1" style="font-size:15px;font-family:'Atkinson Hyperlegible',sans-serif">the red point never moves</text>
+    </g>
+  </svg>
+  <p class="wdv-cap" aria-live="polite">
+    <span data-cap="0"><b class="wdv-k">3.4</b> In place-value columns: <b class="wdv-c1">3 ones</b> and <b class="wdv-c2">4 tenths</b>. The <b class="wdv-cp">point</b> sits between the ones and the tenths.</span>
+    <span data-cap="1"><b class="wdv-k">× 10</b> Every digit moves <b>one place left</b>: 3 tens and 4 ones, so 3.4 × 10 = 34.</span>
+    <span data-cap="2"><b class="wdv-k">× 10</b> Again: two places left in all for × 100. Now <b class="wdv-c1">3 hundreds</b> and <b class="wdv-c2">4 tens</b>.</span>
+    <span data-cap="3"><b class="wdv-k wdv-kz">0</b> The empty ones column needs a <b class="wdv-cz">0</b> placeholder: 3.4 × 100 = <b class="wdv-c2">340</b>. The point never moved: the digits did.</span>
+  </p>
+  <div class="wdv-btns" hidden>
+    <button type="button" class="wdv-btn" data-wdv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wdv-btn" data-wdv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wdv-btn wdv-btn--go" data-wdv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wdv');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wdv-nt');show(0);void f.offsetWidth;f.classList.remove('wdv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1600:1100);})();}
+  f.classList.add('wdv-js');f.querySelector('.wdv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wdv-play]').addEventListener('click',play);
+  f.querySelector('[data-wdv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wdv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

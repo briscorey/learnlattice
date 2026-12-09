@@ -89,6 +89,10 @@ COPY = {
                            "board": "Order of operations (PEMDAS, BIDMAS)"},
     "factors-and-multiples": {"how": "Every prime in its own colour", "keywords": "prime factorization, factor trees, greatest common factor (GCF), least common multiple (LCM), prime numbers",
                               "board": "Factors, multiples, GCF and LCM"},
+    "decimals": {"how": "Think in place-value columns", "keywords": "decimal place value, adding and subtracting decimals, multiplying decimals, dividing decimals, short division",
+                 "board": "Decimals"},
+    "negative-numbers": {"how": "Jump along the number line", "keywords": "integers, adding and subtracting integers, integer rules, number line, subtracting a negative",
+                         "board": "Integers and negative numbers"},
 }
 # Pinterest board for each branch in data/worksheets.yaml (Mixed revision is algebra revision)
 BRANCH_BOARD = {"Number": "Middle school math: fractions, percent and ratio"}
@@ -671,6 +675,8 @@ def example(m, qt, at):
         return "%s: %s" % (qt, at)
     if re.search(r"= \?/|/\?$", qt):   # fractions: a missing number, 3/4 = ?/20
         return "%s, so ? = %s" % (qt, at)
+    if qt.endswith("?") and BRANCH_BOARD.get(m.get("branch")):   # a number question in words: "What is the value of the 5 in 24.156? 0.05"
+        return "%s %s" % (qt, at)
     if m.get("equation") and BRANCH_BOARD.get(m.get("branch")):   # number skills: "35% of £80: £28", "Simplify 12 : 18: 2 : 3"
         return "%s%s%s" % (qt.rstrip("."), " " if qt.endswith("?") else ": ", at)
     return ("solve %s, so %s" % (qt, at)) if m.get("equation") else "%s = %s" % (qt, at)

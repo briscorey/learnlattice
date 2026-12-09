@@ -355,3 +355,46 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Link:** https://learnlattice.org/worksheets/number/factors-and-multiples/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=factors-and-multiples-2
 - **Alt text:** Worked example in steps: List the multiples of 5 between 25 and 45: 30, 35, 40, with the common mistake 5, 35, 40
 - **Boards:** Free maths worksheets with answer keys; Factors, multiples, GCF and LCM; Middle school math: fractions, percent and ratio; MYP Mathematics
+## Decimals
+
+### decimals-1.png
+
+![Decimals worksheet generator: a bronze, silver and gold question with answers, for example 9.9 ÷ 100 = 0.099](../../static/img/pins/decimals-1.png)
+
+- **Title** (62/100): Free Decimals Worksheet Generator with Answer Key (Grades 5–7)
+- **Description** (496/500): Free decimals worksheets in one click, at three levels (Bronze: Place value, order, + −, × ÷ 10; Silver: Different lengths, × and ÷ a whole number; Gold: Decimal × decimal, ÷ a decimal). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: 9.9 ÷ 100 = 0.099. Grades 5–7. MYP Years 1–2, GCSE, Common Core 6.NS.B.3. Also: decimal place value, adding and subtracting decimals, multiplying decimals, dividing.
+- **Link:** https://learnlattice.org/worksheets/number/decimals/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=decimals-1
+- **Alt text:** Decimals worksheet generator: a bronze, silver and gold question with answers, for example 9.9 ÷ 100 = 0.099
+- **Boards:** Free maths worksheets with answer keys; Decimals; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+### decimals-2.png
+
+![Worked example in steps: What is the value of the 5 in 24.156? 0.05, with the common mistake 0.5](../../static/img/pins/decimals-2.png)
+
+- **Title** (78/100): Think in Place-value Columns: Worked Example and a Common Mistake (Grades 5–7)
+- **Description** (395/500): Think in place-value columns: a worked example, step by step. What is the value of the 5 in 24.156? 0.05. A common mistake is 0.5. The online mode explains why. From a free decimals worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 5–7. Decimal place value, adding and subtracting decimals, multiplying decimals, dividing decimals, short division.
+- **Link:** https://learnlattice.org/worksheets/number/decimals/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=decimals-2
+- **Alt text:** Worked example in steps: What is the value of the 5 in 24.156? 0.05, with the common mistake 0.5
+- **Boards:** Free maths worksheets with answer keys; Decimals; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+## Negative numbers
+
+### negative-numbers-1.png
+
+![Negative numbers worksheet generator: a bronze, silver and gold question with answers, for example 9 − 12 = −3](../../static/img/pins/negative-numbers-1.png)
+
+- **Title** (70/100): Free Negative Numbers Worksheet Generator with Answer Key (Grades 6–7)
+- **Description** (492/500): Free negative numbers worksheets in one click, at three levels (Bronze: Order, + and − across zero; Silver: Add and subtract negatives, × ÷ signs; Gold: Order of operations, real contexts). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: 9 − 12 = −3. Grades 6–7. MYP Years 1–2, GCSE, Common Core 6.NS.C.5–7, 7.NS.A.1–2. Also: integers, adding and subtracting integers, integer rules, number line.
+- **Link:** https://learnlattice.org/worksheets/number/negative-numbers/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=negative-numbers-1
+- **Alt text:** Negative numbers worksheet generator: a bronze, silver and gold question with answers, for example 9 − 12 = −3
+- **Boards:** Free maths worksheets with answer keys; Integers and negative numbers; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+### negative-numbers-2.png
+
+![Worked example in steps: −5 + 8 = 3, with the common mistake −3](../../static/img/pins/negative-numbers-2.png)
+
+- **Title** (76/100): Jump Along the Number Line: Worked Example and a Common Mistake (Grades 6–7)
+- **Description** (426/500): Jump along the number line: a worked example, step by step. −5 + 8 = 3. A common mistake is −3; the online mode's hint: Check the sign of your answer. Start at −5 on the number line and move 8 right. From a free negative numbers worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–7. Integers, adding and subtracting integers, integer rules, number line, subtracting a negative.
+- **Link:** https://learnlattice.org/worksheets/number/negative-numbers/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=negative-numbers-2
+- **Alt text:** Worked example in steps: −5 + 8 = 3, with the common mistake −3
+- **Boards:** Free maths worksheets with answer keys; Integers and negative numbers; Middle school math: fractions, percent and ratio; MYP Mathematics

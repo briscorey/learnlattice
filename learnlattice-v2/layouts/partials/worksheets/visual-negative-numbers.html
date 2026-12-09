@@ -1,0 +1,66 @@
+{{- /* worksheets/visual-negative-numbers.html: the animated diagram at the top of the negative numbers page.
+   −3 − (−5) on a number line (negatives blue, zero purple, positives orange): start at −3; the two minus signs meet
+   and turn into a plus (a bar swings round); then an orange jump of 3 to zero and a jump of 2 more, landing on 2.
+   Four steps, about 5 s. Inline SVG + CSS (static/css/ws-negative-numbers.css) + a few lines of JS, no libraries.
+   Plays once when it scrolls into view, then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it
+   shows the finished frame. */ -}}
+<figure class="wnv ws-vis" id="wnv" data-step="3" aria-labelledby="wnv-t">
+  <figcaption class="wnv-head"><span class="wnv-kind">Subtracting a negative</span><b id="wnv-t">Two signs meet: − (−5) is + 5</b></figcaption>
+  <svg class="wnv-svg" viewBox="0 0 400 236" role="img" aria-labelledby="wnv-alt">
+    <title id="wnv-alt">A number line from −6 to 6, negatives in blue and positives in orange. Start at −3. Subtracting −5 is the same as adding 5, so jump 5 to the right: 3 to reach zero, then 2 more. −3 − (−5) = 2.</title>
+    <text class="wnv-eq" x="200" y="32"><tspan class="wnv-en">−3</tspan>&#160;−&#160;(<tspan class="wnv-er">−5</tspan>)<tspan data-at="1">&#160;=&#160;<tspan class="wnv-en">−3</tspan>&#160;+&#160;5</tspan><tspan data-at="3">&#160;=&#160;<tspan class="wnv-ee">2</tspan></tspan></text>
+    <g aria-hidden="true">
+    <g data-at="1">
+      <circle class="wnv-cn" cx="150" cy="70" r="14"/><text class="wnv-chip" x="150" y="76">−</text>
+      <circle class="wnv-c" cx="184" cy="70" r="14"/><text class="wnv-chip" x="184" y="76">−</text>
+      <text class="wnv-t" x="218" y="76" style="font-size:20px">→</text>
+      <circle class="wnv-cp" cx="252" cy="70" r="14"/><rect x="244" y="68" width="16" height="4" rx="2" fill="#fff"/><rect class="wnv-turn" data-at="1" x="250" y="62" width="4" height="16" rx="2" fill="#fff"/>
+      <text class="wnv-t" x="276" y="75" style="font-size:13px;text-anchor:start">= add</text>
+    </g>
+    <line class="wnv-an" x1="22" y1="150" x2="200" y2="150"/><line class="wnv-ap" x1="200" y1="150" x2="378" y2="150"/>
+    <line class="wnv-tk" x1="32" y1="144" x2="32" y2="156"/><line class="wnv-tk" x1="60" y1="144" x2="60" y2="156"/><line class="wnv-tk" x1="88" y1="144" x2="88" y2="156"/><line class="wnv-tk" x1="116" y1="144" x2="116" y2="156"/><line class="wnv-tk" x1="144" y1="144" x2="144" y2="156"/><line class="wnv-tk" x1="172" y1="144" x2="172" y2="156"/><line class="wnv-t0" x1="200" y1="141" x2="200" y2="159"/><line class="wnv-tk" x1="228" y1="144" x2="228" y2="156"/><line class="wnv-tk" x1="256" y1="144" x2="256" y2="156"/><line class="wnv-tk" x1="284" y1="144" x2="284" y2="156"/><line class="wnv-tk" x1="312" y1="144" x2="312" y2="156"/><line class="wnv-tk" x1="340" y1="144" x2="340" y2="156"/><line class="wnv-tk" x1="368" y1="144" x2="368" y2="156"/>
+    <text class="wnv-lb wnv-en" x="32" y="176">−6</text><text class="wnv-lb wnv-en" x="60" y="176">−5</text><text class="wnv-lb wnv-en" x="88" y="176">−4</text><text class="wnv-lb wnv-en" x="116" y="176">−3</text><text class="wnv-lb wnv-en" x="144" y="176">−2</text><text class="wnv-lb wnv-en" x="172" y="176">−1</text><text class="wnv-lb" x="200" y="176" style="fill:var(--z)">0</text><text class="wnv-lb wnv-ep" x="228" y="176">1</text><text class="wnv-lb wnv-ep" x="256" y="176">2</text><text class="wnv-lb wnv-ep" x="284" y="176">3</text><text class="wnv-lb wnv-ep" x="312" y="176">4</text><text class="wnv-lb wnv-ep" x="340" y="176">5</text><text class="wnv-lb wnv-ep" x="368" y="176">6</text>
+    <path class="wnv-arc" data-at="2" d="M116 144Q158 94 200 144"/><polygon class="wnv-hd" data-at="2" points="200,144 197.8,135.3 191.8,140.3"/><text class="wnv-jl" data-at="2" x="158" y="111">+3</text>
+    <path class="wnv-arc" data-at="3" d="M200 144Q228 110 256 144"/><polygon class="wnv-hd" data-at="3" points="256,144 253.8,135.3 247.8,140.3"/><text class="wnv-jl" data-at="3" x="228" y="121">+2</text>
+    <circle class="wnv-ds" cx="116" cy="150" r="7"/>
+    <circle class="wnv-de" data-at="3" cx="256" cy="150" r="7.5"/>
+    <text class="wnv-t" x="200" y="214" data-at="2">3 to reach zero<tspan data-at="3">, then 2 more: 5 right in all</tspan></text>
+    </g>
+  </svg>
+  <p class="wnv-cap" aria-live="polite">
+    <span data-cap="0"><b class="wnv-k">−3</b> Start at <b class="wnv-cn2">−3</b> on the number line: 3 below zero.</span>
+    <span data-cap="1"><b class="wnv-k wnv-kr">− (−5)</b> Two minus signs meet. Taking away a negative is the same as adding, so − (−5) becomes <b class="wnv-ce">+ 5</b>.</span>
+    <span data-cap="2"><b class="wnv-k wnv-kp">+3</b> Adding moves right. 3 steps right takes you from −3 to <b>0</b>.</span>
+    <span data-cap="3"><b class="wnv-k wnv-ke">+2</b> 2 more steps right lands on <b class="wnv-ce">2</b>, so −3 − (−5) = 2. (“Two negatives make a positive” is only for × and ÷: −3 + (−5) is −8.)</span>
+  </p>
+  <div class="wnv-btns" hidden>
+    <button type="button" class="wnv-btn" data-wnv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wnv-btn" data-wnv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wnv-btn wnv-btn--go" data-wnv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wnv');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wnv-nt');show(0);void f.offsetWidth;f.classList.remove('wnv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1700:1100);})();}
+  f.classList.add('wnv-js');f.querySelector('.wnv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wnv-play]').addEventListener('click',play);
+  f.querySelector('[data-wnv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wnv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>
