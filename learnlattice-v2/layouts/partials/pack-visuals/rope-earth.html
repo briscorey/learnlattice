@@ -1,0 +1,67 @@
+{{- /* Rope around the Earth: a basketball and the Earth each get 1 m of extra rope, and both ropes float the same
+     16 cm above the surface. The algebra appears line by line: 2π(R + h) = 2πR + 1, so 2πh = 1 and h = 1 ÷ 2π.
+     pack-check: "The gap is 1 ÷ 2π ≈ 0.159 m, about 16 cm" "| Basketball | 0.75 | 0.1194 | 0.2785 | 0.159 |" "| Equator | 40,000,000 | 6,366,197.7237 | 6,366,197.8828 | 0.159 |" "L = 2π ≈ 6.28 m" */ -}}
+<style>
+.pk--rope-earth{--pk-c:#1F6FB2;--pk-c2:#2E7A4C;--pk-w:#E3EEF8}
+html.dark .pk--rope-earth{--pk-c:#8CBDEB;--pk-c2:#8FD1A8;--pk-w:rgba(140,189,235,.14)}
+.pv-rope .rp-sea{fill:var(--pv-d)}
+.pv-rope .rp-land{fill:var(--pv-e)}
+.pv-rope .rp-ball{fill:var(--pv-b)}
+.pv-rope .rp-seam{fill:none;stroke:color-mix(in srgb,var(--pv-ink) 70%,var(--pv-b));stroke-width:1.6}
+.pv-rope .rp-rope{fill:none;stroke:var(--pv-c);stroke-width:3.2;stroke-dasharray:9 5;stroke-linecap:round}
+.pv-rope .rp-gap{stroke:var(--pv-ink);stroke-width:1.6}
+.pv-rope .rp-gt{font-size:13px;font-weight:700;fill:var(--pv-c)}
+.pv-rope .rp-eq{font:700 16px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;fill:var(--pv-ink)}
+.pv-rope .rp-eq--key{fill:var(--pv-a)}
+.pv-rope .rp-strike{stroke:var(--pv-c);stroke-width:2.4;stroke-linecap:round}
+.pv-rope .rp-lab{font-size:12.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-rope .pv-pill{fill:var(--pv-a)}
+.pv.is-armed .rp-grow{animation:rpGrow 1s cubic-bezier(.2,.9,.3,1.1) var(--d) both;transform-box:view-box}
+.pv.is-armed .rp-grow--ball{transform-origin:322px 92px}
+.pv.is-armed .rp-grow--earth{transform-origin:200px 520px}
+@keyframes rpGrow{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:none}}
+.pv.is-armed .rp-strike{animation:rpStrike .5s ease-out var(--d) both;stroke-dasharray:40;stroke-dashoffset:0}
+@keyframes rpStrike{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+</style>
+<div class="pv pv-rope" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-rope-t pv-rope-d">
+    <title id="pv-rope-t">One extra metre of rope lifts it 16 cm, around a basketball or the Earth</title>
+    <desc id="pv-rope-d">A basketball and the Earth each have a rope with 1 metre added. Both ropes float the same height, about 16 cm, above the surface. The algebra: the new rope is 2π(R + h) = 2πR + 1. The 2πR cancels, leaving 2πh = 1, so h = 1 ÷ 2π, about 0.159 m. The same gap for any sphere.</desc>
+    <defs><clipPath id="pv-rope-clip"><circle cx="200" cy="520" r="330"/></clipPath></defs>
+    <text class="pv-small pv-muted" x="14" y="22">Add 1 m of rope and lift it evenly. How high?</text>
+    <g class="pv-a" style="--d:.5s">
+      <text class="rp-eq" x="14" y="56">2π(R + h) = 2πR + 1</text>
+    </g>
+    <g class="pv-a" style="--d:1.3s">
+      <text class="rp-eq" x="14" y="86">2πR + 2πh = 2πR + 1</text>
+    </g>
+    <line class="rp-strike" style="--d:2.0s" x1="12" y1="81" x2="42" y2="81"/>
+    <line class="rp-strike" style="--d:2.2s" x1="104" y1="81" x2="134" y2="81"/>
+    <g class="pv-a" style="--d:2.6s">
+      <text class="rp-eq rp-eq--key" x="14" y="118">h = 1 ÷ 2π ≈ 0.159 m</text>
+    </g>
+    <g class="pv-a" style="--d:.2s">
+      <circle class="rp-ball" cx="322" cy="92" r="32"/>
+      <path class="rp-seam" d="M290 92 H354 M322 60 V124 M299 69 Q312 92 299 115 M345 69 Q332 92 345 115"/>
+      <text class="rp-lab" x="322" y="150" text-anchor="middle">basketball</text>
+    </g>
+    <circle class="rp-rope rp-grow rp-grow--ball" style="--d:.9s" cx="322" cy="92" r="46"/>
+    <g class="pv-a" style="--d:1.6s"><line class="rp-gap" x1="322" y1="46" x2="322" y2="60"/><text class="rp-gt" x="330" y="44">16 cm</text></g>
+    <g class="pv-a" style="--d:.3s">
+      <circle class="rp-sea" cx="200" cy="520" r="330"/>
+      <g clip-path="url(#pv-rope-clip)">
+        <path class="rp-land" d="M40 230 Q70 200 120 212 Q150 222 140 250 Q118 290 70 300 L30 300 Z"/>
+        <path class="rp-land" d="M232 196 Q268 186 300 204 Q318 226 292 252 Q266 270 246 300 L214 300 Q222 262 214 236 Q210 208 232 196 Z"/>
+        <path class="rp-land" d="M340 232 Q372 220 400 236 L400 300 L362 300 Q352 268 340 232 Z"/>
+      </g>
+      <text class="rp-lab" x="104" y="176" text-anchor="middle">the Earth</text>
+    </g>
+    <circle class="rp-rope rp-grow rp-grow--earth" style="--d:1.2s" cx="200" cy="520" r="344"/>
+    <g class="pv-a" style="--d:1.9s"><line class="rp-gap" x1="160" y1="178" x2="160" y2="192"/><text class="rp-gt" x="166" y="172">16 cm too</text></g>
+    <g class="pv-a pv-pop" style="--d:3.2s">
+      <rect class="pv-pill" x="40" y="238" width="320" height="44" rx="22"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="266" text-anchor="middle">R cancels: same gap for any sphere</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the rope animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

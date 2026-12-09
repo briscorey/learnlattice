@@ -1,0 +1,66 @@
+{{- /* Water jugs: the 6-step route to exactly 4 litres with a 5 L and a 3 L jug (fill 5, pour, empty 3, pour, fill 5,
+     pour), shown as seven pairs of jugs filling and emptying. Below, three pairs of jugs and the amounts each can make in
+     one jug: 5 and 3 (highest common factor 1) make every amount, 6 and 4 (HCF 2) only even amounts, 9 and 6 (HCF 3)
+     only multiples of 3.
+     pack-check: "| 6 | Pour 5 L into 3 L (only 1 L fits) | **4** | 3 |" "4 litres in 8 steps" "exactly the multiples of the highest common factor" "one jug can hold 2, 4 or 6 litres" "only multiples of 3 (3, 6 and 9 in one jug" */ -}}
+<style>
+.pk--water-jugs{--pk-c:#0E7C86;--pk-c2:#1F6FB2;--pk-w:#DDF3F4}
+html.dark .pk--water-jugs{--pk-c:#7FD4DB;--pk-c2:#8CBDEB;--pk-w:rgba(127,212,219,.14)}
+.pv-jug .jg-glass{fill:color-mix(in srgb,var(--pv-d) 5%,var(--pv-paper));stroke:color-mix(in srgb,var(--pv-ink) 55%,var(--pv-paper));stroke-width:1.6}
+.pv-jug .jg-water{fill:#2BA3D9}
+html.dark .pv-jug .jg-water{fill:#4FB8E8}
+.pv-jug .jg-n{font-size:11.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-jug .jg-step{font-size:11px;font-weight:700;fill:var(--pv-muted)}
+.pv-jug .jg-act{font-size:10.5px;fill:var(--pv-muted)}
+.pv-jug .jg-win{fill:color-mix(in srgb,var(--pv-e) 14%,var(--pv-paper));stroke:var(--pv-e);stroke-width:2}
+.pv-jug .jg-wint{font-size:12px;font-weight:700;fill:var(--pv-e)}
+.pv-jug .jg-pair{font-size:12.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-jug .jg-hcf{font-size:11.5px;fill:var(--pv-muted)}
+.pv-jug .jg-chip{stroke-width:1.3}
+.pv-jug .jg-chip-t{font-size:12px;font-weight:700}
+.pv-jug .jg-c1{fill:color-mix(in srgb,var(--pv-e) 16%,var(--pv-paper));stroke:var(--pv-e)}.pv-jug .jg-c1t{fill:var(--pv-e)}
+.pv-jug .jg-c2{fill:color-mix(in srgb,var(--pv-b) 18%,var(--pv-paper));stroke:var(--pv-b)}.pv-jug .jg-c2t{fill:color-mix(in srgb,var(--pv-b) 75%,var(--pv-ink))}
+.pv-jug .jg-c3{fill:color-mix(in srgb,var(--pv-a) 14%,var(--pv-paper));stroke:var(--pv-a)}.pv-jug .jg-c3t{fill:var(--pv-a)}
+.pv-jug .pv-pill{fill:#0E7C86}
+html.dark .pv-jug .pv-pill{fill:#7FD4DB}
+.pv.is-armed .jg-water{animation:jgFill .6s cubic-bezier(.3,.8,.3,1) var(--d) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes jgFill{from{transform:scaleY(0)}to{transform:none}}
+</style>
+<div class="pv pv-jug" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-jug-t pv-jug-d">
+    <title id="pv-jug-t">Measuring exactly 4 litres with a 5 litre and a 3 litre jug</title>
+    <desc id="pv-jug-d">Seven pairs of jugs show the shortest route to 4 litres: both empty; fill the 5 litre jug (5, 0); pour into the 3 litre jug (2, 3); empty the 3 litre jug (2, 0); pour (0, 2); fill the 5 litre jug (5, 2); pour until the 3 litre jug is full, leaving 4 litres in the 5 litre jug. Below: 5 and 3 litre jugs have highest common factor 1 and make every amount from 1 to 5 litres in one jug; 6 and 4 litre jugs have highest common factor 2 and make only 2, 4 and 6; 9 and 6 litre jugs have highest common factor 3 and make only 3, 6 and 9.</desc>
+    <text class="pv-small pv-muted" x="12" y="20">5 L and 3 L jugs, no markings: make exactly 4 L</text>
+    <g class="pv-a" style="--d:0.20s"><text class="jg-step" x="37" y="48" text-anchor="middle">start</text><rect class="jg-glass" x="14" y="58" width="22" height="52" rx="3"/><rect class="jg-glass" x="39" y="78" width="20" height="32" rx="3"/><text class="jg-n" x="25" y="126" text-anchor="middle">0</text><text class="jg-n" x="49" y="126" text-anchor="middle">0</text></g>
+    <g class="pv-a" style="--d:0.65s"><text class="jg-step" x="92" y="48" text-anchor="middle">1</text><rect class="jg-glass" x="69" y="58" width="22" height="52" rx="3"/><rect class="jg-water" style="--d:0.80s" x="70" y="59" width="20" height="50" rx="2"/><rect class="jg-glass" x="94" y="78" width="20" height="32" rx="3"/><text class="jg-n" x="80" y="126" text-anchor="middle">5</text><text class="jg-n" x="104" y="126" text-anchor="middle">0</text><text class="jg-act" x="92" y="140" text-anchor="middle">fill 5</text></g>
+    <g class="pv-a" style="--d:1.10s"><text class="jg-step" x="147" y="48" text-anchor="middle">2</text><rect class="jg-glass" x="124" y="58" width="22" height="52" rx="3"/><rect class="jg-water" style="--d:1.25s" x="125" y="89" width="20" height="20" rx="2"/><rect class="jg-glass" x="149" y="78" width="20" height="32" rx="3"/><rect class="jg-water" style="--d:1.35s" x="150" y="79" width="18" height="30" rx="2"/><text class="jg-n" x="135" y="126" text-anchor="middle">2</text><text class="jg-n" x="159" y="126" text-anchor="middle">3</text><text class="jg-act" x="147" y="140" text-anchor="middle">pour</text></g>
+    <g class="pv-a" style="--d:1.55s"><text class="jg-step" x="202" y="48" text-anchor="middle">3</text><rect class="jg-glass" x="179" y="58" width="22" height="52" rx="3"/><rect class="jg-water" style="--d:1.70s" x="180" y="89" width="20" height="20" rx="2"/><rect class="jg-glass" x="204" y="78" width="20" height="32" rx="3"/><text class="jg-n" x="190" y="126" text-anchor="middle">2</text><text class="jg-n" x="214" y="126" text-anchor="middle">0</text><text class="jg-act" x="202" y="140" text-anchor="middle">empty 3</text></g>
+    <g class="pv-a" style="--d:2.00s"><text class="jg-step" x="257" y="48" text-anchor="middle">4</text><rect class="jg-glass" x="234" y="58" width="22" height="52" rx="3"/><rect class="jg-glass" x="259" y="78" width="20" height="32" rx="3"/><rect class="jg-water" style="--d:2.25s" x="260" y="89" width="18" height="20" rx="2"/><text class="jg-n" x="245" y="126" text-anchor="middle">0</text><text class="jg-n" x="269" y="126" text-anchor="middle">2</text><text class="jg-act" x="257" y="140" text-anchor="middle">pour</text></g>
+    <g class="pv-a" style="--d:2.45s"><text class="jg-step" x="312" y="48" text-anchor="middle">5</text><rect class="jg-glass" x="289" y="58" width="22" height="52" rx="3"/><rect class="jg-water" style="--d:2.60s" x="290" y="59" width="20" height="50" rx="2"/><rect class="jg-glass" x="314" y="78" width="20" height="32" rx="3"/><rect class="jg-water" style="--d:2.70s" x="315" y="89" width="18" height="20" rx="2"/><text class="jg-n" x="300" y="126" text-anchor="middle">5</text><text class="jg-n" x="324" y="126" text-anchor="middle">2</text><text class="jg-act" x="312" y="140" text-anchor="middle">fill 5</text></g>
+    <g class="pv-a" style="--d:2.90s"><rect class="jg-win" x="340" y="34" width="54" height="112" rx="8"/><text class="jg-step" x="367" y="48" text-anchor="middle">6</text><rect class="jg-glass" x="344" y="58" width="22" height="52" rx="3"/><rect class="jg-water" style="--d:3.05s" x="345" y="69" width="20" height="40" rx="2"/><rect class="jg-glass" x="369" y="78" width="20" height="32" rx="3"/><rect class="jg-water" style="--d:3.15s" x="370" y="79" width="18" height="30" rx="2"/><text class="jg-n" x="355" y="126" text-anchor="middle">4</text><text class="jg-n" x="379" y="126" text-anchor="middle">3</text><text class="jg-act" x="367" y="140" text-anchor="middle">pour</text></g>
+    <g class="pv-a pv-pop" style="--d:3.35s"><text class="jg-wint" x="361" y="160" text-anchor="middle">4 L in 6 steps</text></g>
+    <g class="pv-a" style="--d:3.75s"><text class="jg-pair" x="12" y="190">5 L & 3 L</text><text class="jg-hcf" x="80" y="190">HCF 1</text>
+      <rect class="jg-chip jg-c1" x="130" y="177" width="28" height="18" rx="9"/><text class="jg-chip-t jg-c1t" x="144" y="190" text-anchor="middle">1</text>
+      <rect class="jg-chip jg-c1" x="164" y="177" width="28" height="18" rx="9"/><text class="jg-chip-t jg-c1t" x="178" y="190" text-anchor="middle">2</text>
+      <rect class="jg-chip jg-c1" x="198" y="177" width="28" height="18" rx="9"/><text class="jg-chip-t jg-c1t" x="212" y="190" text-anchor="middle">3</text>
+      <rect class="jg-chip jg-c1" x="232" y="177" width="28" height="18" rx="9"/><text class="jg-chip-t jg-c1t" x="246" y="190" text-anchor="middle">4</text>
+      <rect class="jg-chip jg-c1" x="266" y="177" width="28" height="18" rx="9"/><text class="jg-chip-t jg-c1t" x="280" y="190" text-anchor="middle">5</text>
+    </g>
+    <g class="pv-a" style="--d:4.10s"><text class="jg-pair" x="12" y="212">6 L & 4 L</text><text class="jg-hcf" x="80" y="212">HCF 2</text>
+      <rect class="jg-chip jg-c2" x="130" y="199" width="28" height="18" rx="9"/><text class="jg-chip-t jg-c2t" x="144" y="212" text-anchor="middle">2</text>
+      <rect class="jg-chip jg-c2" x="164" y="199" width="28" height="18" rx="9"/><text class="jg-chip-t jg-c2t" x="178" y="212" text-anchor="middle">4</text>
+      <rect class="jg-chip jg-c2" x="198" y="199" width="28" height="18" rx="9"/><text class="jg-chip-t jg-c2t" x="212" y="212" text-anchor="middle">6</text>
+    </g>
+    <g class="pv-a" style="--d:4.45s"><text class="jg-pair" x="12" y="234">9 L & 6 L</text><text class="jg-hcf" x="80" y="234">HCF 3</text>
+      <rect class="jg-chip jg-c3" x="130" y="221" width="28" height="18" rx="9"/><text class="jg-chip-t jg-c3t" x="144" y="234" text-anchor="middle">3</text>
+      <rect class="jg-chip jg-c3" x="164" y="221" width="28" height="18" rx="9"/><text class="jg-chip-t jg-c3t" x="178" y="234" text-anchor="middle">6</text>
+      <rect class="jg-chip jg-c3" x="198" y="221" width="28" height="18" rx="9"/><text class="jg-chip-t jg-c3t" x="212" y="234" text-anchor="middle">9</text>
+    </g>
+    <text class="jg-hcf" x="302" y="190">litres in one jug</text>
+    <g class="pv-a pv-pop" style="--d:5.00s">
+      <rect class="pv-pill" x="30" y="248" width="340" height="44" rx="22"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="276" text-anchor="middle">Jugs make multiples of their HCF</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the water jug animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
