@@ -1,0 +1,72 @@
+{{- /* Who Wrote the Note? Five inks rise up a chromatogram (water, solvent front 8.0 cm, 25 px per cm) to the mean distances in the page's answer key; a grid compares the note's Rf values with pens A and B; the 3.7 cm anomaly is ringed.
+     pack-check: "0.28" "0.72" "0.88" "| Mystery note | purple | 2.3 | 3.7 | 2.2 |" "(2.3 + 2.2) ÷ 2 = 2.25 cm" */ -}}
+<style>
+.pk--sci-c-chromatography{--pk-c:#7A3FB0;--pk-c2:#2F5FD0;--pk-w:#F1EAFB}
+html.dark .pk--sci-c-chromatography{--pk-c:#C4A2F0;--pk-c2:#8CB0F0;--pk-w:rgba(196,162,240,.14)}
+.pv-chr-paper{fill:#FFFDF6;stroke:#D9D0B8;stroke-width:1.5}
+html.dark .pv-chr-paper{fill:#1F2633;stroke:#3B4658}
+.pv-chr-wet{fill:#9CC7EA;opacity:.35;transform-box:fill-box;transform-origin:50% 100%}
+.pv.is-armed .pv-chr-wet{animation:pvChrWet 2.6s cubic-bezier(.2,.7,.3,1) .2s both}
+@keyframes pvChrWet{from{transform:scaleY(0)}to{transform:none}}
+.pv.is-armed .pv-chr-s{animation:pvChrUp 2.6s cubic-bezier(.2,.7,.3,1) .2s both}
+@keyframes pvChrUp{from{transform:translateY(var(--dy))}to{transform:none}}
+.pv-chr-ring{fill:none;stroke:#D92D20;stroke-width:2;stroke-dasharray:4 3}
+.pv-chr-cell{stroke:var(--pv-paper);stroke-width:2}
+.pv-chr-box{fill:none;stroke:#C0186A;stroke-width:2.4;stroke-dasharray:5 4}
+.pv-chr-ban{fill:#C0186A}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-chr" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-chr-t pv-chr-d">
+    <title id="pv-chr-t">The note matches Black pen B</title>
+    <desc id="pv-chr-d">Five inks run up a strip of chromatography paper in water until the solvent front is 8.0 cm above the start line. Black pen A separates into red, blue and yellow; Black pen B and the mystery note both separate into purple, blue and yellow, with Rf values 0.28, 0.72 and 0.88. The permanent marker stays on the start line. One reading of 3.7 cm for the note's purple spot is ringed as an anomaly. The note matches pen B.</desc>
+    <rect class="pv-chr-paper" x="16" y="30" width="190" height="250" rx="6"/>
+    <rect class="pv-chr-wet" x="18" y="55" width="186" height="200"/>
+    <line x1="18" x2="204" y1="55" y2="55" stroke="#1F6FB2" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <text class="pv-small pv-strong" x="22" y="50" style="fill:#1F6FB2;font-size:11px">solvent front, 8.0 cm</text>
+    <line x1="18" x2="204" y1="255" y2="255" stroke="#8A8F98" stroke-width="1.4"/>
+    <text class="pv-small pv-strong" x="38" y="274" text-anchor="middle" style="fill:var(--pv-muted)">A</text>
+    <ellipse class="pv-chr-s" style="--dy:90px" cx="38" cy="165" rx="11" ry="6.5" fill="#D43A5A" fill-opacity=".85"/>
+    <ellipse class="pv-chr-s" style="--dy:144.2px" cx="38" cy="110.8" rx="11" ry="6.5" fill="#2F5FD0" fill-opacity=".85"/>
+    <ellipse class="pv-chr-s" style="--dy:175.8px" cx="38" cy="79.2" rx="11" ry="6.5" fill="#E8B21C" fill-opacity=".85"/>
+    <text class="pv-small pv-strong" x="75" y="274" text-anchor="middle" style="fill:#C0186A">B</text>
+    <ellipse class="pv-chr-s" style="--dy:55.8px" cx="75" cy="199.2" rx="11" ry="6.5" fill="#7A3FB0" fill-opacity=".85"/>
+    <ellipse class="pv-chr-s" style="--dy:144.2px" cx="75" cy="110.8" rx="11" ry="6.5" fill="#2F5FD0" fill-opacity=".85"/>
+    <ellipse class="pv-chr-s" style="--dy:175.8px" cx="75" cy="79.2" rx="11" ry="6.5" fill="#E8B21C" fill-opacity=".85"/>
+    <text class="pv-small pv-strong" x="112" y="274" text-anchor="middle" style="fill:var(--pv-muted)">C</text>
+    <ellipse class="pv-chr-s" style="--dy:144.2px" cx="112" cy="110.8" rx="11" ry="6.5" fill="#2F5FD0" fill-opacity=".85"/>
+    <ellipse class="pv-chr-s" style="--dy:174.2px" cx="112" cy="80.8" rx="11" ry="6.5" fill="#E8B21C" fill-opacity=".85"/>
+    <text class="pv-small pv-strong" x="149" y="274" text-anchor="middle" style="fill:var(--pv-muted)">P</text>
+    <ellipse class="pv-chr-s" style="--dy:0px" cx="149" cy="255" rx="11" ry="6.5" fill="#2B2B2B" fill-opacity=".85"/>
+    <text class="pv-small pv-strong" x="186" y="274" text-anchor="middle" style="fill:#C0186A">M</text>
+    <ellipse class="pv-chr-s" style="--dy:56.2px" cx="186" cy="198.8" rx="11" ry="6.5" fill="#7A3FB0" fill-opacity=".85"/>
+    <ellipse class="pv-chr-s" style="--dy:144.2px" cx="186" cy="110.8" rx="11" ry="6.5" fill="#2F5FD0" fill-opacity=".85"/>
+    <ellipse class="pv-chr-s" style="--dy:175.8px" cx="186" cy="79.2" rx="11" ry="6.5" fill="#E8B21C" fill-opacity=".85"/>
+    <g class="pv-a pv-pop" style="--d:3.1s"><circle class="pv-chr-ring" cx="186" cy="162.5" r="12"/><text class="pv-small pv-strong" x="200" y="147.5" style="fill:#D92D20;font-size:11px" text-anchor="end">3.7?</text></g>
+    <text class="pv-small pv-strong" x="226" y="52" style="fill:var(--pv-ink)">Rf value</text>
+    <text class="pv-small pv-strong" x="300" y="80" text-anchor="middle" style="fill:#C0186A">note</text>
+    <text class="pv-small pv-strong" x="342" y="80" text-anchor="middle" style="fill:var(--pv-muted)">pen A</text>
+    <text class="pv-small pv-strong" x="384" y="80" text-anchor="middle" style="fill:#C0186A">pen B</text>
+    <circle cx="234" cy="108" r="6" fill="#7A3FB0"/><text class="pv-small pv-strong" x="246" y="113" style="fill:#7A3FB0">0.28</text>
+    <circle class="pv-chr-cell pv-a pv-pop" style="--d:1.00s" cx="300" cy="108" r="10" fill="#7A3FB0"/>
+    <line x1="337" x2="347" y1="108" y2="108" stroke="var(--pv-muted)" stroke-width="2"/>
+    <circle class="pv-chr-cell pv-a pv-pop" style="--d:1.12s" cx="384" cy="108" r="10" fill="#7A3FB0"/>
+    <circle cx="234" cy="140" r="6" fill="#D43A5A"/><text class="pv-small pv-strong" x="246" y="145" style="fill:#D43A5A">0.45</text>
+    <line x1="295" x2="305" y1="140" y2="140" stroke="var(--pv-muted)" stroke-width="2"/>
+    <circle class="pv-chr-cell pv-a pv-pop" style="--d:1.24s" cx="342" cy="140" r="10" fill="#D43A5A"/>
+    <line x1="379" x2="389" y1="140" y2="140" stroke="var(--pv-muted)" stroke-width="2"/>
+    <circle cx="234" cy="172" r="6" fill="#2F5FD0"/><text class="pv-small pv-strong" x="246" y="177" style="fill:#2F5FD0">0.72</text>
+    <circle class="pv-chr-cell pv-a pv-pop" style="--d:1.36s" cx="300" cy="172" r="10" fill="#2F5FD0"/>
+    <circle class="pv-chr-cell pv-a pv-pop" style="--d:1.48s" cx="342" cy="172" r="10" fill="#2F5FD0"/>
+    <circle class="pv-chr-cell pv-a pv-pop" style="--d:1.60s" cx="384" cy="172" r="10" fill="#2F5FD0"/>
+    <circle cx="234" cy="204" r="6" fill="#E8B21C"/><text class="pv-small pv-strong" x="246" y="209" style="fill:#E8B21C">0.88</text>
+    <circle class="pv-chr-cell pv-a pv-pop" style="--d:1.72s" cx="300" cy="204" r="10" fill="#E8B21C"/>
+    <circle class="pv-chr-cell pv-a pv-pop" style="--d:1.84s" cx="342" cy="204" r="10" fill="#E8B21C"/>
+    <circle class="pv-chr-cell pv-a pv-pop" style="--d:1.96s" cx="384" cy="204" r="10" fill="#E8B21C"/>
+    <g class="pv-a" style="--d:3.4s"><rect class="pv-chr-box" x="284" y="90" width="32" height="128" rx="10"/><rect class="pv-chr-box" x="368" y="90" width="32" height="128" rx="10"/></g>
+    <g class="pv-a pv-pop" style="--d:3.8s"><rect class="pv-chr-ban" x="250" y="236" width="140" height="32" rx="16"/><text class="pv-small pv-strong" x="320" y="257" text-anchor="middle" style="fill:#fff">note = pen B</text></g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the chromatography animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

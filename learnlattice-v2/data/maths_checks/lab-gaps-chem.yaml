@@ -1,0 +1,296 @@
+# Science task bank, chemistry gap labs (December 2026): eight tasks for labs that had no assessment task.
+# Criterion C: who-wrote-the-note-chromatography-criterion-c, copper-plating-electrolysis-criterion-c,
+# camping-stove-fuels-criterion-c, metal-league-table-reactivity-criterion-c.
+# Criterion B: granite-or-basalt-cooling-crystals-challenge, instant-cold-pack-challenge,
+# mystery-fireworks-flame-test-challenge, lunchbox-detectives-food-tests-challenge.
+# C tasks: every mean, range, rate and answer-key value is recomputed from the raw table copied from the page.
+# B tasks: every number the teaching notes quote from a lab is recomputed from the lab's model (static/js/labs/<lab>.js).
+# The pack-visuals and sci-task-graphs partials list the values they draw in a `pack-check:` comment.
+
+# ---------------- Who Wrote the Note? (chromatography.js, water, front 8.0 cm) ----------------
+- page: resources/who-wrote-the-note-chromatography-criterion-c
+  what: "Raw table rows (water, three strips) are on the page"
+  compute: "8.0"
+  fmt: ".1f"
+  expect: "8.0"
+  contains: ["| Black pen A | red | 3.6 | 3.5 | 3.7 |", "| Black pen B | purple | 2.2 | 2.3 | 2.2 |", "| Green felt-tip | yellow | 7.0 | 7.0 | 6.9 |", "| Mystery note | purple | 2.3 | 3.7 | 2.2 |", "| Mystery note | yellow | 7.0 | 7.0 | 7.1 |"]
+- page: resources/who-wrote-the-note-chromatography-criterion-c
+  what: "Answer key rebuilt from the raw distances: mean (2 dp), range, Rf = mean ÷ 8.0 (note purple without 3.7)"
+  compute: "' '.join('| %s | %s | %.2f | %.1f | %.2f |' % (n, c, sum(u) / len(u), max(u) - min(u), sum(u) / len(u) / 8.0) for n, c, u in [('Black pen A', 'red', [3.6, 3.5, 3.7]), ('Black pen A', 'blue', [5.8, 5.7, 5.8]), ('Black pen A', 'yellow', [7.0, 7.1, 7.0]), ('Black pen B', 'purple', [2.2, 2.3, 2.2]), ('Black pen B', 'blue', [5.8, 5.8, 5.7]), ('Black pen B', 'yellow', [7.1, 7.0, 7.0]), ('Green felt-tip', 'blue', [5.8, 5.7, 5.8]), ('Green felt-tip', 'yellow', [7.0, 7.0, 6.9]), ('Permanent marker', 'black', [0.0, 0.0, 0.0]), ('Mystery note', 'purple', [2.3, 2.2]), ('Mystery note', 'blue', [5.8, 5.8, 5.7]), ('Mystery note', 'yellow', [7.0, 7.0, 7.1])])"
+  fmt: "{}"
+  expect: "| Black pen A | red | 3.60 | 0.2 | 0.45 | | Black pen A | blue | 5.77 | 0.1 | 0.72 | | Black pen A | yellow | 7.03 | 0.1 | 0.88 | | Black pen B | purple | 2.23 | 0.1 | 0.28 | | Black pen B | blue | 5.77 | 0.1 | 0.72 | | Black pen B | yellow | 7.03 | 0.1 | 0.88 | | Green felt-tip | blue | 5.77 | 0.1 | 0.72 | | Green felt-tip | yellow | 6.97 | 0.1 | 0.87 | | Permanent marker | black | 0.00 | 0.0 | 0.00 | | Mystery note | purple | 2.25 | 0.1 | 0.28 | | Mystery note | blue | 5.77 | 0.1 | 0.72 | | Mystery note | yellow | 7.03 | 0.1 | 0.88 |"
+- page: resources/who-wrote-the-note-chromatography-criterion-c
+  what: "Worked examples: pen A blue 5.77 cm, Rf 0.72; note purple 2.25 cm, Rf 0.28"
+  compute: "(round((5.8 + 5.7 + 5.8) / 3, 2), round(5.77 / 8.0, 2), (2.3 + 2.2) / 2, round(2.25 / 8.0, 2))"
+  fmt: "(5.8 + 5.7 + 5.8) ÷ 3 = {0[0]:.2f} cm and 5.77 ÷ 8.0 = {0[1]:.2f}. Mystery note, purple, (2.3 + 2.2) ÷ 2 = {0[2]:.2f} cm and 2.25 ÷ 8.0 = {0[3]:.2f}"
+  expect: "(5.8 + 5.7 + 5.8) ÷ 3 = 5.77 cm and 5.77 ÷ 8.0 = 0.72. Mystery note, purple, (2.3 + 2.2) ÷ 2 = 2.25 cm and 2.25 ÷ 8.0 = 0.28"
+- page: resources/who-wrote-the-note-chromatography-criterion-c
+  what: "With the anomaly the note's purple mean is 2.73 cm and Rf 0.34"
+  compute: "((2.3 + 3.7 + 2.2) / 3, (2.3 + 3.7 + 2.2) / 3 / 8.0)"
+  fmt: "{0[0]:.2f} cm and the Rf value {0[1]:.2f}"
+  expect: "2.73 cm and the Rf value 0.34"
+  contains: ["(2.3 + 3.7 + 2.2) ÷ 3 = 2.73 cm", "the purple Rf would be 0.34"]
+- page: resources/who-wrote-the-note-chromatography-criterion-c
+  what: "The anomaly is exactly the 1.5 cm start-line height above strip 3 (3.7 − 2.2)"
+  compute: "3.7 - 2.2"
+  fmt: ".1f"
+  expect: "1.5"
+  contains: ["exactly 1.5 cm more than the 2.2 cm on strip 3", "1.5 cm above the bottom of the paper"]
+- page: resources/who-wrote-the-note-chromatography-criterion-c
+  what: "Lab Rf values in water are illustrative: purple 0.28, red 0.45, blue 0.72, yellow 0.88 (chromatography.js DYES)"
+  compute: "(0.28 * 8, 0.45 * 8, 0.72 * 8, 0.88 * 8)"
+  fmt: "{0[0]:.1f}"
+  expect: "2.2"
+  contains: ["purple 0.28, red 0.45, blue 0.72, yellow 0.88", "| Black pen B | purple | 2.2 | 2.3 | 2.2 |", "| Black pen A | red | 3.6 | 3.5 | 3.7 |", "| Black pen A | blue | 5.8 | 5.7 | 5.8 |", "| Black pen A | yellow | 7.0 | 7.1 | 7.0 |"]
+- page: resources/who-wrote-the-note-chromatography-criterion-c
+  what: "Table 2 (ethanol) distances from the lab Rf values × 8.0 cm, and their Rf values"
+  compute: "[r * 8.0 for r in [0.40, 0.55, 0.66, 0.74, 0.62]]"
+  fmt: "purple {0[0]:.1f}, blue {0[1]:.1f}, yellow {0[3]:.1f}"
+  expect: "purple 3.2, blue 4.4, yellow 5.9"
+  contains: ["| Black pen B | purple 3.2, blue 4.4, yellow 5.9 |", "| Black pen A | blue 4.4, red 5.3, yellow 5.9 |", "| Permanent marker | black 5.0 |", "purple 3.2 ÷ 8.0 = 0.40, blue 4.4 ÷ 8.0 = 0.55, red 5.3 ÷ 8.0 = 0.66, yellow 5.9 ÷ 8.0 = 0.74"]
+- page: resources/who-wrote-the-note-chromatography-criterion-c
+  what: "Permanent marker in ethanol: 5.0 ÷ 8.0 = 0.625, which the lab (half up) shows as 0.63"
+  compute: "math.floor(5.0 / 8.0 * 100 + 0.5) / 100"
+  fmt: ".2f"
+  expect: "0.63"
+  contains: ["5.0 ÷ 8.0 = 0.63 (accept 0.62)"]
+- page: resources/who-wrote-the-note-chromatography-criterion-c
+  what: "Ruler resolution 0.1 cm is about 4% of the purple distance (2.25) and 1.4% of the yellow (7.03)"
+  compute: "(0.1 / 2.25 * 100, 0.1 / 7.03 * 100)"
+  fmt: "about {0[0]:.0f}% of the purple spot's distance but only about {0[1]:.1f}% of the yellow's"
+  expect: "about 4% of the purple spot's distance but only about 1.4% of the yellow's"
+- page: resources/who-wrote-the-note-chromatography-criterion-c
+  what: "Quick check: 3.6 ÷ 8.0 = 0.45; 0.45 × 12.0 = 5.4 cm; exit ticket 4.0 ÷ 8.0"
+  compute: "(3.6 / 8.0, 0.45 * 12.0)"
+  fmt: "0.45 × 12.0 = {0[1]:.1f} cm"
+  expect: "0.45 × 12.0 = 5.4 cm"
+  contains: ["3.6 ÷ 8.0 = 0.45."]
+
+# ---------------- Plating With Copper (electrolysis.js, Faraday, M = 63.55, F = 96485) ----------------
+- page: resources/copper-plating-electrolysis-criterion-c
+  what: "Raw table rows are on the page"
+  compute: "0.01"
+  fmt: ".2f"
+  expect: "0.01"
+  contains: ["| 0.20 | 5 | 0.02 | 0.03 | 0.02 |", "| 0.40 | 5 | 0.04 | 0.05 | 0.04 |", "| 0.40 | 15 | 0.12 | 0.15 | 0.11 |", "| 0.60 | 20 | 0.24 | 0.23 | 0.24 |"]
+- page: resources/copper-plating-electrolysis-criterion-c
+  what: "Answer key rebuilt from the raw table: charge = I × min × 60, mean (3 dp), range (360 C without 0.15)"
+  compute: "' '.join('| %.2f | %d | %d | %.3f | %.2f |' % (I, t, round(I * t * 60), sum(u) / len(u), max(u) - min(u)) for I, t, u in [(0.20, 5, [0.02, 0.03, 0.02]), (0.20, 10, [0.04, 0.04, 0.03]), (0.40, 5, [0.04, 0.05, 0.04]), (0.40, 10, [0.08, 0.07, 0.08]), (0.40, 15, [0.12, 0.11]), (0.40, 20, [0.16, 0.17, 0.16]), (0.60, 15, [0.18, 0.17, 0.18]), (0.60, 20, [0.24, 0.23, 0.24])])"
+  fmt: "{}"
+  expect: "| 0.20 | 5 | 60 | 0.023 | 0.01 | | 0.20 | 10 | 120 | 0.037 | 0.01 | | 0.40 | 5 | 120 | 0.043 | 0.01 | | 0.40 | 10 | 240 | 0.077 | 0.01 | | 0.40 | 15 | 360 | 0.115 | 0.01 | | 0.40 | 20 | 480 | 0.163 | 0.01 | | 0.60 | 15 | 540 | 0.177 | 0.01 | | 0.60 | 20 | 720 | 0.237 | 0.01 |"
+  contains: ["| 0.20 | 5 | 60 | 0.023 | 0.01 |", "| 0.40 | 15 | 360 | 0.115 | 0.01 |", "| 0.60 | 20 | 720 | 0.237 | 0.01 |"]
+- page: resources/copper-plating-electrolysis-criterion-c
+  what: "With the anomaly the 360 C mean would be 0.127 g"
+  compute: "(0.12 + 0.15 + 0.11) / 3"
+  fmt: ".3f"
+  expect: "0.127"
+  contains: ["(0.12 + 0.15 + 0.11) ÷ 3 = 0.127 g"]
+- page: resources/copper-plating-electrolysis-criterion-c
+  what: "Faraday: 63.5 ÷ (2 × 96,500) = 0.000329 g per coulomb; lab model 63.55 ÷ (2 × 96485) agrees"
+  compute: "63.5 / 193000 if round(63.55 / (2 * 96485), 6) == 0.000329 else None"
+  fmt: ".6f"
+  expect: "0.000329"
+  contains: ["63.5 ÷ 193,000 = **0.000329 g**", "0.237 ÷ 720 = **0.000329 g/C**"]
+- page: resources/copper-plating-electrolysis-criterion-c
+  what: "Gradient from the line, 0.237 ÷ 720, and least squares through the origin over the eight means"
+  compute: "(lambda Q, m: (0.237 / 720, sum(q * x for q, x in zip(Q, m)) / sum(q * q for q in Q)))([60, 120, 120, 240, 360, 480, 540, 720], [0.07 / 3, 0.11 / 3, 0.13 / 3, 0.23 / 3, 0.115, 0.49 / 3, 0.53 / 3, 0.71 / 3])"
+  fmt: "0.237 ÷ 720 = **{0[0]:.6f} g/C** (3.29 × 10⁻⁴ g/C, or 0.329 mg/C). A least-squares line through the origin over all eight means gives {0[1]:.6f} g/C"
+  expect: "0.237 ÷ 720 = **0.000329 g/C** (3.29 × 10⁻⁴ g/C, or 0.329 mg/C). A least-squares line through the origin over all eight means gives 0.000329 g/C"
+  contains: ["A least-squares line through the origin over all eight means gives 0.000329 g/C"]
+- page: resources/copper-plating-electrolysis-criterion-c
+  what: "Faraday constant from the gradient: 63.5 ÷ (2 × 0.000329) ≈ 96,500 C/mol"
+  compute: "round(63.5 / (2 * 0.000329), -2)"
+  fmt: ",.0f"
+  expect: "96,500"
+  contains: ["63.5 ÷ (2 × 0.000329) ≈ 96,500 C/mol"]
+- page: resources/copper-plating-electrolysis-criterion-c
+  what: "Doubling ratios: 120 C mean 0.040 → 0.077 (1.9), 0.077 → 0.163 (2.1), 0.115 → 0.237 (2.1)"
+  compute: "((0.037 + 0.043) / 2, 0.077 / 0.040, 0.163 / 0.077, 0.237 / 0.115)"
+  fmt: "{0[0]:.3f} g) to 240 C gives 0.077 g, {0[1]:.1f} times; 240 C to 480 C gives 0.077 to 0.163 g, {0[2]:.1f} times; 360 C to 720 C gives 0.115 to 0.237 g, {0[3]:.1f} times"
+  expect: "0.040 g) to 240 C gives 0.077 g, 1.9 times; 240 C to 480 C gives 0.077 to 0.163 g, 2.1 times; 360 C to 720 C gives 0.115 to 0.237 g, 2.1 times"
+  contains: ["120 C (mean of the two runs, 0.040 g) to 240 C gives 0.077 g, 1.9 times", "0.077 to 0.163 g, 2.1 times", "0.115 to 0.237 g, 2.1 times"]
+- page: resources/copper-plating-electrolysis-criterion-c
+  what: "Same charge, different current: 0.043 − 0.037 = 0.006 g; at 0.04 g the balance resolution is 25%"
+  compute: "(0.043 - 0.037, 0.01 / 0.04 * 100)"
+  fmt: "The difference is {0[0]:.3f} g"
+  expect: "The difference is 0.006 g"
+  contains: ["a difference smaller than about 25%", "differ by 0.006 g"]
+  forbid: ["0.007 g"]
+- page: resources/copper-plating-electrolysis-criterion-c
+  what: "Balance resolution 0.01 g as a percentage of the smallest (0.023 g) and largest (0.237 g) means"
+  compute: "(0.01 / (0.07 / 3) * 100, 0.01 / 0.237 * 100)"
+  fmt: "about {0[0]:.0f}% of the smallest mean mass (0.023 g) but only about {0[1]:.0f}% of the largest (0.237 g)"
+  expect: "about 43% of the smallest mean mass (0.023 g) but only about 4% of the largest (0.237 g)"
+- page: resources/copper-plating-electrolysis-criterion-c
+  what: "Quick checks: 0.40 × 15 × 60 = 360 C; 0.50 g needs about 1520 C, about 2530 s, about 42 minutes at 0.60 A"
+  compute: "(0.40 * 15 * 60, round(0.50 / 0.000329, -1), round(round(0.50 / 0.000329, -1) / 0.60, -1), 0.50 / 0.000329 / 0.60 / 60)"
+  fmt: "0.50 ÷ 0.000329 = about {0[1]:.0f} C; time = 1520 ÷ 0.60 = about {0[2]:.0f} s, about {0[3]:.0f} minutes"
+  expect: "0.50 ÷ 0.000329 = about 1520 C; time = 1520 ÷ 0.60 = about 2530 s, about 42 minutes"
+  contains: ["0.40 × 15 × 60 = 360 C"]
+- page: resources/copper-plating-electrolysis-criterion-c
+  what: "Lab model masses (m = I t M / 2F) round to the data: 0.0198 g at 60 C, 0.2371 g at 720 C"
+  compute: "(60 * 63.55 / (2 * 96485), 720 * 63.55 / (2 * 96485))"
+  fmt: "| 0.20 | 5 | {0[0]:.2f} |"
+  expect: "| 0.20 | 5 | 0.02 |"
+  contains: ["| 0.60 | 20 | 0.24 | 0.23 | 0.24 |"]
+
+# ---------------- Camping Stove Fuels (fuels.js: 100 g water, 4.18 J/g °C, 30% / 45% reaches the water) ----------------
+- page: resources/camping-stove-fuels-criterion-c
+  what: "Raw table rows are on the page"
+  compute: "100 * 4.18 * 20.0 / 1000"
+  fmt: ".2f"
+  expect: "8.36"
+  contains: ["| Methanol | 1 | 1 | 186.42 | 185.19 | 20.0 |", "| Ethanol | 2 | 2 | 181.92 | 180.96 | 20.5 |", "| Ethanol | 2 | 3 | 194.11 | 192.86 | 20.0 |", "| Butan-1-ol | 4 | 3 | 192.36 | 191.60 | 20.0 |"]
+- page: resources/camping-stove-fuels-criterion-c
+  what: "Per-trial processing rebuilt from the raw masses and rises: mass burned, energy (kJ), kJ/g"
+  compute: "' '.join('| %s | %d | %.2f | %.2f | %.2f |' % (n, i % 3 + 1, round(a - c, 2), 0.418 * r, 0.418 * r / round(a - c, 2)) for i, (n, a, c, r) in enumerate([('Methanol', 186.42, 185.19, 20.0), ('Methanol', 191.07, 189.80, 20.5), ('Methanol', 183.55, 182.33, 20.0), ('Ethanol', 188.30, 187.36, 20.0), ('Ethanol', 181.92, 180.96, 20.5), ('Ethanol', 194.11, 192.86, 20.0), ('Propan-1-ol', 185.64, 184.82, 20.0), ('Propan-1-ol', 190.25, 189.41, 20.5), ('Propan-1-ol', 182.77, 181.94, 20.0), ('Butan-1-ol', 187.83, 187.06, 20.0), ('Butan-1-ol', 184.50, 183.71, 20.5), ('Butan-1-ol', 192.36, 191.60, 20.0)]))"
+  fmt: "{}"
+  expect: "| Methanol | 1 | 1.23 | 8.36 | 6.80 | | Methanol | 2 | 1.27 | 8.57 | 6.75 | | Methanol | 3 | 1.22 | 8.36 | 6.85 | | Ethanol | 1 | 0.94 | 8.36 | 8.89 | | Ethanol | 2 | 0.96 | 8.57 | 8.93 | | Ethanol | 3 | 1.25 | 8.36 | 6.69 | | Propan-1-ol | 1 | 0.82 | 8.36 | 10.20 | | Propan-1-ol | 2 | 0.84 | 8.57 | 10.20 | | Propan-1-ol | 3 | 0.83 | 8.36 | 10.07 | | Butan-1-ol | 1 | 0.77 | 8.36 | 10.86 | | Butan-1-ol | 2 | 0.79 | 8.57 | 10.85 | | Butan-1-ol | 3 | 0.76 | 8.36 | 11.00 |"
+  contains: ["| Methanol | 1 | 1.23 | 8.36 | 6.80 |", "| Ethanol | 2 | 0.96 | 8.57 | 8.93 |", "| Ethanol | 3 | 1.25 | 8.36 | 6.69 |", "| Butan-1-ol | 3 | 0.76 | 8.36 | 11.00 |"]
+- page: resources/camping-stove-fuels-criterion-c
+  what: "Means and ranges of the trial values (ethanol without trial 3), shield values 8.36 ÷ mass, % of data book"
+  compute: "' '.join('| %s | %.2f | %.2f | %.2f | %.1f | %.0f%% |' % (n, sum(u) / len(u), max(u) - min(u), 8.36 / s, d, sum(u) / len(u) / d * 100) for n, u, s, d in [('Methanol', [6.80, 6.75, 6.85], 0.82, 22.7), ('Ethanol', [8.89, 8.93], 0.63, 29.7), ('Propan-1-ol', [10.20, 10.20, 10.07], 0.55, 33.6), ('Butan-1-ol', [10.86, 10.85, 11.00], 0.51, 36.1)])"
+  fmt: "{}"
+  expect: "| Methanol | 6.80 | 0.10 | 10.20 | 22.7 | 30% | | Ethanol | 8.91 | 0.04 | 13.27 | 29.7 | 30% | | Propan-1-ol | 10.16 | 0.13 | 15.20 | 33.6 | 30% | | Butan-1-ol | 10.90 | 0.15 | 16.39 | 36.1 | 30% |"
+- page: resources/camping-stove-fuels-criterion-c
+  what: "Shielded values are 45% of the data book"
+  compute: "(lambda v: statistics.mean(v) if max(v) - min(v) < 1 else None)([8.36 / s / d * 100 for s, d in [(0.82, 22.7), (0.63, 29.7), (0.55, 33.6), (0.51, 36.1)]])"
+  fmt: "With the shield, every fuel gives {:.0f}%."
+  expect: "With the shield, every fuel gives 45%."
+- page: resources/camping-stove-fuels-criterion-c
+  what: "Steps between the rounded means: 2.11, 1.25, 0.74 kJ/g; data book steps 7.0, 3.9, 2.5"
+  compute: "(8.91 - 6.80, 10.16 - 8.91, 10.90 - 10.16, 29.7 - 22.7, 33.6 - 29.7, 36.1 - 33.6)"
+  fmt: "methanol to ethanol {0[0]:.2f} kJ/g, ethanol to propan-1-ol {0[1]:.2f} kJ/g, propan-1-ol to butan-1-ol {0[2]:.2f} kJ/g"
+  expect: "methanol to ethanol 2.11 kJ/g, ethanol to propan-1-ol 1.25 kJ/g, propan-1-ol to butan-1-ol 0.74 kJ/g"
+  contains: ["2.11, 1.25, 0.74 kJ/g", "steps of 7.0, 3.9 and 2.5 kJ/g"]
+- page: resources/camping-stove-fuels-criterion-c
+  what: "Worked examples and the anomaly-included ethanol mean (8.17 kJ/g)"
+  compute: "(8.36 / 1.23, (8.89 + 8.93) / 2, 8.36 / 0.63, (8.89 + 8.93 + 6.69) / 3)"
+  fmt: "8.36 ÷ 1.23 = {0[0]:.2f} kJ/g. Ethanol mean (8.89 + 8.93) ÷ 2 = {0[1]:.2f} kJ/g. With the shield, ethanol 8.36 ÷ 0.63 = {0[2]:.2f} kJ/g"
+  expect: "8.36 ÷ 1.23 = 6.80 kJ/g. Ethanol mean (8.89 + 8.93) ÷ 2 = 8.91 kJ/g. With the shield, ethanol 8.36 ÷ 0.63 = 13.27 kJ/g"
+  contains: ["(8.89 + 8.93 + 6.69) ÷ 3 = 8.17 kJ/g"]
+- page: resources/camping-stove-fuels-criterion-c
+  what: "Lab model (fuels.js): measured kJ/g = data book × 30% (no shield), × 45% (shield); ethanol burns 0.94 g for 20 °C"
+  compute: "(29.7 * 0.30, 8360 / (29.7 * 1000 * 0.30))"
+  fmt: "30% of 29.7 is {0[0]:.2f} kJ/g; 8.36 ÷ 8.91 = {0[1]:.2f} g"
+  expect: "30% of 29.7 is 8.91 kJ/g; 8.36 ÷ 8.91 = 0.94 g"
+- page: resources/camping-stove-fuels-criterion-c
+  what: "Data book per mole (kJ/g × molar mass): 726, 1366, 2016, 2671 kJ/mol"
+  compute: "[round(e * m) for e, m in [(22.7, 32), (29.7, 46), (33.6, 60), (36.1, 74)]]"
+  fmt: "{0[0]}, {0[1]}, {0[2]} and {0[3]}"
+  expect: "726, 1366, 2016 and 2671"
+  contains: ["methanol 726, ethanol 1366, propan-1-ol 2016, butan-1-ol 2671 kJ/mol"]
+- page: resources/camping-stove-fuels-criterion-c
+  what: "Pentan-1-ol prediction: 2671 + 650 ≈ 3320 kJ/mol ÷ 88 g/mol ≈ 37.7 kJ/g"
+  compute: "(2671 + 650) / 88"
+  fmt: ".1f"
+  expect: "37.7"
+  contains: ["about 3320 kJ/mol, or about 37.7 kJ/g"]
+- page: resources/camping-stove-fuels-criterion-c
+  what: "Resolution: 0.5 °C is 2.5% of 20 °C; 0.01 g is about 1.3% of 0.76 g"
+  compute: "(0.5 / 20 * 100, 0.01 / 0.76 * 100)"
+  fmt: "about {0[1]:.1f}% of the smallest mass burned (0.76 g)"
+  expect: "about 1.3% of the smallest mass burned (0.76 g)"
+  contains: ["2.5% of a 20 °C rise"]
+
+# ---------------- The Metal League Table (reactivity.js: rise = 3.5 × ΔE, to 0.5 °C) ----------------
+- page: resources/metal-league-table-reactivity-criterion-c
+  what: "Raw table rows are on the page"
+  compute: "0.5"
+  fmt: ".1f"
+  expect: "0.5"
+  contains: ["| Magnesium | zinc sulfate | 5.5 | 6.0 | 5.5 |", "| Magnesium | copper(II) sulfate | 9.5 | 10.0 | 5.0 |", "| Zinc | iron(II) sulfate | 1.0 | 1.5 | 1.0 |", "| Iron | zinc sulfate | 0.0 | 0.5 | 0.0 |", "| Copper | iron(II) sulfate | 0.0 | 0.0 | 0.5 |"]
+- page: resources/metal-league-table-reactivity-criterion-c
+  what: "Answer key means (1 dp) and ranges rebuilt from the raw rises (Mg in CuSO4 without 5.0)"
+  compute: "' '.join('| %s | %s | %.1f | %.1f | %s |' % (m, n, sum(u) / len(u), max(u) - min(u), 'yes' if sum(u) / len(u) > 1 else 'no') for m, n, u in [('Magnesium', 'zinc sulfate', [5.5, 6.0, 5.5]), ('Magnesium', 'iron(II) sulfate', [7.0, 6.5, 7.0]), ('Magnesium', 'copper(II) sulfate', [9.5, 10.0]), ('Zinc', 'magnesium sulfate', [0, 0, 0]), ('Zinc', 'iron(II) sulfate', [1.0, 1.5, 1.0]), ('Zinc', 'copper(II) sulfate', [4.0, 3.5, 4.0]), ('Iron', 'magnesium sulfate', [0, 0, 0]), ('Iron', 'zinc sulfate', [0.0, 0.5, 0.0]), ('Iron', 'copper(II) sulfate', [2.5, 3.0, 2.5]), ('Copper', 'magnesium sulfate', [0, 0, 0]), ('Copper', 'zinc sulfate', [0, 0, 0]), ('Copper', 'iron(II) sulfate', [0.0, 0.0, 0.5])])"
+  fmt: "{}"
+  expect: "| Magnesium | zinc sulfate | 5.7 | 0.5 | yes | | Magnesium | iron(II) sulfate | 6.8 | 0.5 | yes | | Magnesium | copper(II) sulfate | 9.8 | 0.5 | yes | | Zinc | magnesium sulfate | 0.0 | 0.0 | no | | Zinc | iron(II) sulfate | 1.2 | 0.5 | yes | | Zinc | copper(II) sulfate | 3.8 | 0.5 | yes | | Iron | magnesium sulfate | 0.0 | 0.0 | no | | Iron | zinc sulfate | 0.2 | 0.5 | no | | Iron | copper(II) sulfate | 2.7 | 0.5 | yes | | Copper | magnesium sulfate | 0.0 | 0.0 | no | | Copper | zinc sulfate | 0.0 | 0.0 | no | | Copper | iron(II) sulfate | 0.2 | 0.5 | no |"
+  contains: ["| Magnesium | zinc sulfate | 5.7 | 0.5 | yes |", "| Magnesium | copper(II) sulfate | 9.8 | 0.5 | yes |", "| Zinc | iron(II) sulfate | 1.2 | 0.5 | yes |", "| Iron | zinc sulfate | 0.2 | 0.5 | no |", "| Iron | copper(II) sulfate | 2.7 | 0.5 | yes |"]
+- page: resources/metal-league-table-reactivity-criterion-c
+  what: "Grid rows match the means"
+  compute: "0"
+  fmt: "{}"
+  expect: "0"
+  contains: ["| Magnesium | – | 5.7 | 6.8 | 9.8 | 3 |", "| Zinc | 0.0 | – | 1.2 | 3.8 | 2 |", "| Iron | 0.0 | 0.2 | – | 2.7 | 1 |", "| Copper | 0.0 | 0.0 | 0.2 | – | 0 |"]
+- page: resources/metal-league-table-reactivity-criterion-c
+  what: "Worked means and the anomaly-included Mg in CuSO4 mean (8.2 °C)"
+  compute: "((4.0 + 3.5 + 4.0) / 3, (9.5 + 10.0) / 2, (9.5 + 10.0 + 5.0) / 3)"
+  fmt: "(4.0 + 3.5 + 4.0) ÷ 3 = {0[0]:.1f} °C; magnesium in copper(II) sulfate, (9.5 + 10.0) ÷ 2 = {0[1]:.1f} °C. If the anomaly is included, that mean becomes (9.5 + 10.0 + 5.0) ÷ 3 = {0[2]:.1f} °C"
+  expect: "(4.0 + 3.5 + 4.0) ÷ 3 = 3.8 °C; magnesium in copper(II) sulfate, (9.5 + 10.0) ÷ 2 = 9.8 °C. If the anomaly is included, that mean becomes (9.5 + 10.0 + 5.0) ÷ 3 = 8.2 °C"
+- page: resources/metal-league-table-reactivity-criterion-c
+  what: "Rises add up like distances: 5.7 + 1.2 + 2.7 = 9.6 (Mg–Cu 9.8); 5.7 + 1.2 = 6.9 (Mg–Fe 6.8); one-place pairs spread 4.5"
+  compute: "(5.7 + 1.2 + 2.7, 5.7 + 1.2, 5.7 - 1.2, 1.2 + 2.7)"
+  fmt: "Mg → Zn (5.7) + Zn → Fe (1.2) + Fe → Cu (2.7) = {0[0]:.1f} °C, close to Mg → Cu (9.8 °C), and Mg → Zn + Zn → Fe = {0[1]:.1f} °C"
+  expect: "Mg → Zn (5.7) + Zn → Fe (1.2) + Fe → Cu (2.7) = 9.6 °C, close to Mg → Cu (9.8 °C), and Mg → Zn + Zn → Fe = 6.9 °C"
+  contains: ["5.7 + 1.2 + 2.7 = 9.6", "a spread of 4.5 °C", "(1.2 + 2.7 = 3.9 °C)"]
+- page: resources/metal-league-table-reactivity-criterion-c
+  what: "Lab model rises (3.5 × ΔE rounded to 0.5): Mg→Zn 5.5, Mg→Fe 7.0, Mg→Cu 9.5, Zn→Fe 1.0, Zn→Cu 4.0, Fe→Cu 2.5"
+  compute: "[round(3.5 * (b - a) * 2) / 2 for a, b in [(-2.37, -0.76), (-2.37, -0.44), (-2.37, 0.34), (-0.76, -0.44), (-0.76, 0.34), (-0.44, 0.34)]]"
+  fmt: "(Mg → Zn {0[0]:.1f}, Mg → Fe {0[1]:.1f}, Mg → Cu {0[2]:.1f}, Zn → Fe {0[3]:.1f}, Zn → Cu {0[4]:.1f}, Fe → Cu {0[5]:.1f})"
+  expect: "(Mg → Zn 5.5, Mg → Fe 7.0, Mg → Cu 9.5, Zn → Fe 1.0, Zn → Cu 4.0, Fe → Cu 2.5)"
+- page: resources/metal-league-table-reactivity-criterion-c
+  what: "Quick check: (2.5 + 3.0 + 2.5) ÷ 3 = 2.7 °C, range 0.5 °C"
+  compute: "((2.5 + 3.0 + 2.5) / 3, 3.0 - 2.5)"
+  fmt: "Mean (2.5 + 3.0 + 2.5) ÷ 3 = {0[0]:.1f} °C; range 3.0 − 2.5 = {0[1]:.1f} °C"
+  expect: "Mean (2.5 + 3.0 + 2.5) ÷ 3 = 2.7 °C; range 3.0 − 2.5 = 0.5 °C"
+
+# ---------------- Granite or Basalt? (crystals.js: N = 60, 18, 5; L = √(60/N) × 0.8 mm; f = 1 − exp(−(t/τ)²)) ----------------
+- page: resources/granite-or-basalt-cooling-crystals-challenge
+  what: "Lab mean crystal lengths: 0.8, 1.5 and 2.8 mm for 60, 18 and 5 crystals"
+  compute: "[round(math.sqrt(60 / n) * 0.8, 1) for n in (60, 18, 5)]"
+  fmt: "about {0[0]} mm. On the room-temperature slide, 18 crystals form, solid in about 69 s, mean length about {0[1]} mm"
+  expect: "about 0.8 mm. On the room-temperature slide, 18 crystals form, solid in about 69 s, mean length about 1.5 mm"
+  contains: ["mean crystal length of about 0.8 mm", "mean length about 1.5 mm", "mean length of about 2.8 mm", "60 crystals form", "18 crystals form", "only 5 crystals form"]
+- page: resources/granite-or-basalt-cooling-crystals-challenge
+  what: "Time to 98% solid, t = τ √(ln 50): about 30, 69 and 158 s (τ = 15, 35, 80 s)"
+  compute: "[round(t * math.sqrt(math.log(50))) for t in (15, 35, 80)]"
+  fmt: "solid in about {0[0]} s"
+  expect: "solid in about 30 s"
+  contains: ["solid in about 30 s", "solid in about 69 s", "about 158 s to become solid"]
+- page: resources/granite-or-basalt-cooling-crystals-challenge
+  what: "Quick check mean of ten crystals: 14.5 ÷ 10 = 1.45 mm"
+  compute: "sum([1.2, 1.5, 1.4, 1.6, 1.3, 1.5, 1.4, 1.7, 1.3, 1.6]) / 10"
+  fmt: ".2f"
+  expect: "1.45"
+  contains: ["The total is 14.5 mm, so the mean is 14.5 ÷ 10 = 1.45 mm"]
+
+# ---------------- The Instant Cold Pack Challenge (exo-endo.js: dT, doubled for two spatulas, glass × 0.7 with drift) ----------------
+- page: resources/instant-cold-pack-challenge
+  what: "Polystyrene drops: one spatula 5.0, 6.0, 8.0 °C; two spatulas 10.0, 12.0, 16.0 °C"
+  compute: "[float(d * a) for a in (1, 2) for d in (5, 6, 8)]"
+  fmt: "{0[0]:.1f} °C for citric acid and sodium hydrogencarbonate, {0[1]:.1f} °C for ammonium chloride and {0[2]:.1f} °C for ammonium nitrate; two spatulas double each drop, to {0[3]:.1f}, {0[4]:.1f} and {0[5]:.1f} °C"
+  expect: "5.0 °C for citric acid and sodium hydrogencarbonate, 6.0 °C for ammonium chloride and 8.0 °C for ammonium nitrate; two spatulas double each drop, to 10.0, 12.0 and 16.0 °C"
+- page: resources/instant-cold-pack-challenge
+  what: "Glass beaker, ammonium chloride: biggest drop 3.5 °C (one spatula) and 6.5 °C (two), from the lab's model read to 0.5 °C"
+  compute: "[20 - round(min(20 + d * 0.7 * (1 - math.exp(-t / 150)) * math.exp(-0.004 * t / 10) for t in range(0, 1201)) * 2) / 2 for d in (-6, -12)]"
+  fmt: "ammonium chloride gives a biggest drop of only {0[0]} °C (one spatula) and {0[1]} °C (two)"
+  expect: "ammonium chloride gives a biggest drop of only 3.5 °C (one spatula) and 6.5 °C (two)"
+- page: resources/instant-cold-pack-challenge
+  what: "Magnesium and hydrochloric acid rises 11.0 °C (one spatula, polystyrene); glass loses 30%"
+  compute: "(11.0, (1 - 0.7) * 100)"
+  fmt: "magnesium and hydrochloric acid rises {0[0]:.1f} °C"
+  expect: "magnesium and hydrochloric acid rises 11.0 °C"
+  contains: ["about 30% of the change is lost"]
+- page: resources/instant-cold-pack-challenge
+  what: "Quick check: 14.0 − 20.0 = −6.0 °C; 2 × 6 = 12 °C for two spatulas"
+  compute: "(14.0 - 20.0, 2 * 6)"
+  fmt: "which would give about {0[1]} °C if the drop is proportional"
+  expect: "which would give about 12 °C if the drop is proportional"
+  contains: ["14.0 − 20.0 = −6.0 °C"]
+
+# ---------------- The Mystery Fireworks (flame-tests.js wavelengths; X = calcium, Y = copper(II)) ----------------
+- page: resources/mystery-fireworks-flame-test-challenge
+  what: "Lab main wavelengths: Li 671, Na 589, K 766 (and 404), Ca 622, Cu 515, Sr 650 nm"
+  compute: "[671, 589, 766, 622, 515, 650]"
+  fmt: "lithium crimson (main wavelength {0[0]} nm), sodium yellow-orange ({0[1]} nm)"
+  expect: "lithium crimson (main wavelength 671 nm), sodium yellow-orange (589 nm)"
+  contains: ["lithium crimson (main wavelength 671 nm), sodium yellow-orange (589 nm), potassium lilac (766 nm, with a weaker violet line at 404 nm), calcium orange-red (622 nm), copper(II) blue-green (515 nm) and strontium red (650 nm)", "Unknown X is calcium chloride and unknown Y is copper(II) chloride", "with a main wavelength of about 622 nm"]
+
+# ---------------- The Lunchbox Detectives (food-tests.js levels 0–3) ----------------
+- page: resources/lunchbox-detectives-food-tests-challenge
+  what: "Lab results by level: bread and milk each have three nutrients"
+  compute: "[k for k, v in {'bread': [3, 1, 1, 0], 'apple': [0, 3, 0, 0], 'egg white': [0, 0, 3, 0], 'milk': [0, 2, 2, 2], 'oil': [0, 0, 0, 3], 'glucose': [0, 3, 0, 0], 'potato': [3, 0, 0, 0]}.items() if sum(1 for x in v if x > 0) == 3]"
+  fmt: "three nutrients, like {0[0]} (starch, sugar and protein)"
+  expect: "three nutrients, like bread (starch, sugar and protein)"
+  forbid: ["the only food with three nutrients"]
+  contains: ["Bread: starch 3 (blue-black), sugar 1 (green), protein 1 (pale lilac), fat 0", "Milk: sugar 2 (orange), protein 2 (lilac) and fat 2 (cloudy white)", "Glucose drink: sugar 3 (brick red) only"]

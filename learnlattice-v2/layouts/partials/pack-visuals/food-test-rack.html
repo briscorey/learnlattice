@@ -1,0 +1,60 @@
+{{- /* Lunchbox Detectives: a rack of food tests in the virtual lab's colours (static/js/labs/food-tests.js, level 0 to 3 for each food and test); each tube starts in the reagent's colour and changes to the result, with water as the no-change control.
+     pack-check: "Milk: sugar 2 (orange), protein 2 (lilac) and fat 2 (cloudy white)" "Apple: sugar 3 (brick red) only" "Bread: starch 3 (blue-black)" */ -}}
+<style>
+.pk--food-test-rack{--pk-c:#7B3FBF;--pk-c2:#B5401C;--pk-w:#F3ECFB}
+html.dark .pk--food-test-rack{--pk-c:#C4A2F0;--pk-c2:#F3A35A;--pk-w:rgba(196,162,240,.14)}
+.pv-fd-tube{stroke:#94A3B8;stroke-width:1.4}
+.pv-fd-res{opacity:1}
+.pv.is-armed .pv-fd-res{animation:pvFdRes 1s ease-out var(--d) both}
+@keyframes pvFdRes{from{opacity:0}to{opacity:1}}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-fd" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-fd-t pv-fd-d">
+    <title id="pv-fd-t">Colour changes reveal the nutrients</title>
+    <desc id="pv-fd-d">A rack of test tubes: four foods and a water control, each tested with iodine (starch), Benedict's (sugar), biuret (protein) and the emulsion test (fat). Bread turns iodine blue-black and gives a little sugar and protein; apple turns Benedict's brick red; egg white turns biuret purple; milk gives orange, lilac and cloudy white, three nutrients; water stays the starting colour in every test.</desc>
+    <text class="pv-small pv-strong" x="118" y="22" text-anchor="middle" style="font-size:12px">iodine</text><text class="pv-small pv-muted" x="118" y="38" text-anchor="middle" style="font-size:11px">starch</text>
+    <text class="pv-small pv-strong" x="178" y="22" text-anchor="middle" style="font-size:12px">Benedict's</text><text class="pv-small pv-muted" x="178" y="38" text-anchor="middle" style="font-size:11px">sugar</text>
+    <text class="pv-small pv-strong" x="238" y="22" text-anchor="middle" style="font-size:12px">biuret</text><text class="pv-small pv-muted" x="238" y="38" text-anchor="middle" style="font-size:11px">protein</text>
+    <text class="pv-small pv-strong" x="298" y="22" text-anchor="middle" style="font-size:12px">emulsion</text><text class="pv-small pv-muted" x="298" y="38" text-anchor="middle" style="font-size:11px">fat</text>
+    <text class="pv-small pv-strong" x="74" y="76" text-anchor="end" style="">bread</text>
+    <path class="pv-fd-tube" d="M109 54 v26 a9 9 0 0 0 18 0 v-26 z" fill="#C98A2A"/>
+    <path class="pv-fd-res" style="--d:0.40s" d="M109 54 v26 a9 9 0 0 0 18 0 v-26 z" fill="#1E1A33" stroke="#64748B" stroke-width="1.4"/>
+    <path class="pv-fd-tube" d="M169 54 v26 a9 9 0 0 0 18 0 v-26 z" fill="#3D7FD6"/>
+    <path class="pv-fd-res" style="--d:0.55s" d="M169 54 v26 a9 9 0 0 0 18 0 v-26 z" fill="#5AA05A" stroke="#64748B" stroke-width="1.4"/>
+    <path class="pv-fd-tube" d="M229 54 v26 a9 9 0 0 0 18 0 v-26 z" fill="#5B8FD6"/>
+    <path class="pv-fd-res" style="--d:0.70s" d="M229 54 v26 a9 9 0 0 0 18 0 v-26 z" fill="#8A86D0" stroke="#64748B" stroke-width="1.4"/>
+    <path class="pv-fd-tube" d="M289 54 v26 a9 9 0 0 0 18 0 v-26 z" fill="#BCDCF2"/>
+    <text class="pv-small pv-strong" x="74" y="122" text-anchor="end" style="">apple</text>
+    <path class="pv-fd-tube" d="M109 100 v26 a9 9 0 0 0 18 0 v-26 z" fill="#C98A2A"/>
+    <path class="pv-fd-tube" d="M169 100 v26 a9 9 0 0 0 18 0 v-26 z" fill="#3D7FD6"/>
+    <path class="pv-fd-res" style="--d:0.85s" d="M169 100 v26 a9 9 0 0 0 18 0 v-26 z" fill="#B5401C" stroke="#64748B" stroke-width="1.4"/>
+    <path class="pv-fd-tube" d="M229 100 v26 a9 9 0 0 0 18 0 v-26 z" fill="#5B8FD6"/>
+    <path class="pv-fd-tube" d="M289 100 v26 a9 9 0 0 0 18 0 v-26 z" fill="#BCDCF2"/>
+    <text class="pv-small pv-strong" x="74" y="168" text-anchor="end" style="">egg white</text>
+    <path class="pv-fd-tube" d="M109 146 v26 a9 9 0 0 0 18 0 v-26 z" fill="#C98A2A"/>
+    <path class="pv-fd-tube" d="M169 146 v26 a9 9 0 0 0 18 0 v-26 z" fill="#3D7FD6"/>
+    <path class="pv-fd-tube" d="M229 146 v26 a9 9 0 0 0 18 0 v-26 z" fill="#5B8FD6"/>
+    <path class="pv-fd-res" style="--d:1.00s" d="M229 146 v26 a9 9 0 0 0 18 0 v-26 z" fill="#7B3FB0" stroke="#64748B" stroke-width="1.4"/>
+    <path class="pv-fd-tube" d="M289 146 v26 a9 9 0 0 0 18 0 v-26 z" fill="#BCDCF2"/>
+    <text class="pv-small pv-strong" x="74" y="214" text-anchor="end" style="">milk</text>
+    <path class="pv-fd-tube" d="M109 192 v26 a9 9 0 0 0 18 0 v-26 z" fill="#C98A2A"/>
+    <path class="pv-fd-tube" d="M169 192 v26 a9 9 0 0 0 18 0 v-26 z" fill="#3D7FD6"/>
+    <path class="pv-fd-res" style="--d:1.15s" d="M169 192 v26 a9 9 0 0 0 18 0 v-26 z" fill="#E0A52A" stroke="#64748B" stroke-width="1.4"/>
+    <path class="pv-fd-tube" d="M229 192 v26 a9 9 0 0 0 18 0 v-26 z" fill="#5B8FD6"/>
+    <path class="pv-fd-res" style="--d:1.30s" d="M229 192 v26 a9 9 0 0 0 18 0 v-26 z" fill="#9A6FC8" stroke="#64748B" stroke-width="1.4"/>
+    <path class="pv-fd-tube" d="M289 192 v26 a9 9 0 0 0 18 0 v-26 z" fill="#BCDCF2"/>
+    <path class="pv-fd-res" style="--d:1.45s" d="M289 192 v26 a9 9 0 0 0 18 0 v-26 z" fill="#E9EEF1" stroke="#64748B" stroke-width="1.4"/>
+    <text class="pv-small pv-strong" x="74" y="260" text-anchor="end" style="fill:#0E7490">water</text>
+    <path class="pv-fd-tube" d="M109 238 v26 a9 9 0 0 0 18 0 v-26 z" fill="#C98A2A"/>
+    <path class="pv-fd-tube" d="M169 238 v26 a9 9 0 0 0 18 0 v-26 z" fill="#3D7FD6"/>
+    <path class="pv-fd-tube" d="M229 238 v26 a9 9 0 0 0 18 0 v-26 z" fill="#5B8FD6"/>
+    <path class="pv-fd-tube" d="M289 238 v26 a9 9 0 0 0 18 0 v-26 z" fill="#BCDCF2"/>
+    <rect x="84" y="232" width="232" height="42" rx="10" fill="none" stroke="#0E7490" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <text class="pv-small pv-strong pv-a" style="--d:3.2s;fill:#0E7490;font-size:11px" x="316" y="288" text-anchor="end">control: no change</text>
+    <g class="pv-a pv-pop" style="--d:3.6s"><rect x="318" y="190" width="76" height="40" rx="12" fill="#7B3FBF"/><text class="pv-small pv-strong" x="356" y="206" text-anchor="middle" style="fill:#fff;font-size:11.5px">three</text><text class="pv-small pv-strong" x="356" y="221" text-anchor="middle" style="fill:#fff;font-size:11.5px">nutrients</text></g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the food test animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>
