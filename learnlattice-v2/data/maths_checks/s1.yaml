@@ -45,36 +45,11 @@
   contains: ["about 1,400 medium ground finches", "427 wild marmots", "about 22 were left"]
   forbid: ["751 medium ground finches", "only 90 birds survived", "approximately 200 by 2020"]
 
-# --- grade-6-force-and-motion-companion-lab ---
-- page: resources/grade-6-force-and-motion-companion-lab
-  what: Mean friction force on carpet
-  compute: "(2.8 + 3.1 + 2.8)/3"
-  fmt: "{:.1f} N"
-  expect: "2.9 N"
-- page: resources/grade-6-force-and-motion-companion-lab
-  what: Friction / weight for the table top
-  compute: "1.2/4.9"
-  fmt: "1.2 ÷ 4.9 ≈ {:.2f}"
-  expect: "1.2 ÷ 4.9 ≈ 0.24"
+# --- grade-6-force-and-motion-companion-lab: pins moved to w2c.yaml (page rebuilt) ---
 
-# --- grade-6-mixtures-and-separation-companion-lab ---
-- page: resources/grade-6-mixtures-and-separation-companion-lab
-  what: Salt percentage recovered
-  compute: "4.3/5.0*100"
-  fmt: "4.3 ÷ 5.0 × 100 = {:.0f}%"
-  expect: "4.3 ÷ 5.0 × 100 = 86%"
-- page: resources/grade-6-mixtures-and-separation-companion-lab
-  what: Total recovered and overall percentage
-  compute: "((4.8+9.6+4.3), (4.8+9.6+4.3)/20.0*100)"
-  fmt: "| 20.0 | {0[0]:.1f} | {0[1]:.1f}% |"
-  expect: "| 20.0 | 18.7 | 93.5% |"
+# --- grade-6-mixtures-and-separation-companion-lab: pins moved to w2c.yaml (page rebuilt) ---
 
-# --- grade-8-light-and-optical-systems-companion-lab ---
-- page: resources/grade-8-light-and-optical-systems-companion-lab
-  what: Refraction angles in glass (n = 1.5) for 20 to 60 degrees
-  compute: "' | '.join('%.1f' % math.degrees(math.asin(math.sin(math.radians(i))/1.5)) for i in (20,30,40,50,60))"
-  fmt: "| Angle in glass (°) | {} |"
-  expect: "| Angle in glass (°) | 13.2 | 19.5 | 25.4 | 30.7 | 35.3 |"
+# --- grade-8-light-and-optical-systems-companion-lab: pins moved to w2c.yaml (page rebuilt) ---
 
 # --- grade-6-body-systems-inquiry-companion-investigation-pack ---
 - page: resources/grade-6-body-systems-inquiry-companion-investigation-pack
@@ -83,17 +58,7 @@
   fmt: "{0[0]} − 78 = {0[1]} bpm"
   expect: "132 − 78 = 54 bpm"
 
-# --- grade-8-cells-and-life-processes-companion-investigation-pack ---
-- page: resources/grade-8-cells-and-life-processes-companion-investigation-pack
-  what: Percentage change in mass in distilled water
-  compute: "(2.78-2.50)/2.50*100"
-  fmt: "+{:.1f}"
-  expect: "+11.2"
-- page: resources/grade-8-cells-and-life-processes-companion-investigation-pack
-  what: Isotonic point by interpolation between 0.2 (+3.6%) and 0.4 (-4.0%)
-  compute: "0.2 + 0.2*3.6/7.6"
-  fmt: "about {:.2f} mol/dm³"
-  expect: "about 0.29 mol/dm³"
+# --- grade-8-cells-and-life-processes-companion-investigation-pack: pins moved to w2c.yaml (page rebuilt) ---
 
 # --- grade-6-solar-system-and-scale-companion-investigation-pack ---
 - page: resources/grade-6-solar-system-and-scale-companion-investigation-pack

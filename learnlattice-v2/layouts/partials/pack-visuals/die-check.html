@@ -1,0 +1,53 @@
+{{- /* Is This Die Cheating: on the left, group E's 60 rolls (11, 3, 12, 5, 12, 17) against the dashed line of 10
+     expected per face. On the right, how 1,000 fair dice spread out by total distance from 10 (exact multinomial
+     probabilities, drawn to scale); the tail from 24 up, where group E sits, holds only about 32 of them. The pill
+     gives the follow-up: 58 sixes in 240 rolls, outside the fair range 29–52.
+     pack-check: "| E | 11 | 3 | 12 | 5 | 12 | 17 |" "| Fair dice out of 1,000 | 845 | 534 | 368 | 229 | 130 | 67 | 32 | 14 | 5 |" "35, 33, 36, 36, 42 and 58" "the plausible range for each face is 29–52" */ -}}
+<style>
+.pk--die-check{--pk-c:#C0186A;--pk-c2:#1F6FB2;--pk-w:#FBE6F0}
+html.dark .pk--die-check{--pk-c:#F39AC4;--pk-c2:#8CBDEB;--pk-w:rgba(243,154,196,.14)}
+.pv-dk .dk-bar{fill:var(--pv-d);transform-box:fill-box;transform-origin:50% 100%}
+.pv-dk .dk-bar--six{fill:var(--pv-c)}
+.pv-dk .dk-n{font-size:12.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-dk .dk-f{font-size:12.5px;font-weight:700;fill:var(--pv-muted)}
+.pv-dk .dk-exp{stroke:var(--pv-ink);stroke-width:1.8;stroke-dasharray:5 4}
+.pv-dk .dk-exp-t{font-size:12px;font-weight:700;fill:var(--pv-ink)}
+.pv-dk .dk-h{fill:color-mix(in srgb,var(--pv-e) 60%,var(--pv-paper));transform-box:fill-box;transform-origin:50% 100%}
+.pv-dk .dk-h--tail{fill:var(--pv-c)}
+.pv-dk .dk-axis{stroke:var(--pv-ink);stroke-width:1.6}
+.pv-dk .dk-mark{stroke:var(--pv-c);stroke-width:2.2}
+.pv-dk .dk-lab{font-size:12px;font-weight:700;fill:var(--pv-c)}
+.pv-dk .dk-ax{font-size:11.5px;fill:var(--pv-muted)}
+.pv-dk .dk-head{font-size:12.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-dk .pv-pill{fill:var(--pv-c)}
+.pv.is-armed .dk-bar,.pv.is-armed .dk-h{animation:dkGrow .6s cubic-bezier(.2,.9,.3,1.1) var(--d) both}
+@keyframes dkGrow{from{transform:scaleY(0)}to{transform:none}}
+</style>
+<div class="pv pv-dk" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-dk-t pv-dk-d">
+    <title id="pv-dk-t">Is group E's die cheating?</title>
+    <desc id="pv-dk-d">Group E rolled their die 60 times: 11 ones, 3 twos, 12 threes, 5 fours, 12 fives and 17 sixes, against 10 expected for each face. Its total distance from 10 is 24. A chart of 1,000 fair dice rolled 60 times shows most have a total distance between about 8 and 20; only about 32 in 1,000 reach 24 or more. Rolled 240 times, group E's die gave 58 sixes, outside the fair range of 29 to 52.</desc>
+    <text class="dk-head" x="22" y="26">Group E: 60 rolls</text><text class="dk-ax" x="22" y="42">dashed line: 10 expected</text>
+    <text class="dk-head" x="208" y="26">1,000 fair dice</text><text class="dk-ax" x="208" y="42">total distance from 10</text>
+    <g class="pv-a" style="--d:0.30s"><rect class="dk-bar" style="--d:0.30s" x="22" y="130.0" width="21" height="66.0" rx="3"/><text class="dk-n" x="32.5" y="125.0" text-anchor="middle">11</text><text class="dk-f" x="32.5" y="211" text-anchor="middle">1</text></g><g class="pv-a" style="--d:0.45s"><rect class="dk-bar" style="--d:0.45s" x="49" y="178.0" width="21" height="18.0" rx="3"/><text class="dk-n" x="59.5" y="173.0" text-anchor="middle">3</text><text class="dk-f" x="59.5" y="211" text-anchor="middle">2</text></g><g class="pv-a" style="--d:0.60s"><rect class="dk-bar" style="--d:0.60s" x="76" y="124.0" width="21" height="72.0" rx="3"/><text class="dk-n" x="86.5" y="119.0" text-anchor="middle">12</text><text class="dk-f" x="86.5" y="211" text-anchor="middle">3</text></g><g class="pv-a" style="--d:0.75s"><rect class="dk-bar" style="--d:0.75s" x="103" y="166.0" width="21" height="30.0" rx="3"/><text class="dk-n" x="113.5" y="161.0" text-anchor="middle">5</text><text class="dk-f" x="113.5" y="211" text-anchor="middle">4</text></g><g class="pv-a" style="--d:0.90s"><rect class="dk-bar" style="--d:0.90s" x="130" y="124.0" width="21" height="72.0" rx="3"/><text class="dk-n" x="140.5" y="119.0" text-anchor="middle">12</text><text class="dk-f" x="140.5" y="211" text-anchor="middle">5</text></g><g class="pv-a" style="--d:1.05s"><rect class="dk-bar dk-bar--six" style="--d:1.05s" x="157" y="94.0" width="21" height="102.0" rx="3"/><text class="dk-n" x="167.5" y="89.0" text-anchor="middle">17</text><text class="dk-f" x="167.5" y="211" text-anchor="middle">6</text></g>
+    <line class="dk-axis" x1="18" y1="196" x2="186" y2="196"/>
+    <g class="pv-a" style="--d:1.3s"><line class="dk-exp" x1="18" y1="136.0" x2="186" y2="136.0"/></g>
+    <rect class="dk-h" style="--d:1.40s" x="208.0" y="195.9" width="6.6" height="0.8" rx="1.5"/><rect class="dk-h" style="--d:1.44s" x="216.2" y="194.6" width="6.6" height="1.4" rx="1.5"/><rect class="dk-h" style="--d:1.48s" x="224.4" y="186.2" width="6.6" height="9.8" rx="1.5"/><rect class="dk-h" style="--d:1.52s" x="232.6" y="164.1" width="6.6" height="31.9" rx="1.5"/><rect class="dk-h" style="--d:1.56s" x="240.8" y="129.6" width="6.6" height="66.4" rx="1.5"/><rect class="dk-h" style="--d:1.60s" x="249.0" y="95.3" width="6.6" height="100.7" rx="1.5"/><rect class="dk-h" style="--d:1.64s" x="257.2" y="76.0" width="6.6" height="120.0" rx="1.5"/><rect class="dk-h" style="--d:1.68s" x="265.4" y="78.3" width="6.6" height="117.7" rx="1.5"/><rect class="dk-h" style="--d:1.72s" x="273.6" y="98.2" width="6.6" height="97.8" rx="1.5"/><rect class="dk-h" style="--d:1.76s" x="281.8" y="125.6" width="6.6" height="70.4" rx="1.5"/><rect class="dk-h" style="--d:1.80s" x="290.0" y="151.4" width="6.6" height="44.6" rx="1.5"/><rect class="dk-h" style="--d:1.84s" x="298.2" y="170.8" width="6.6" height="25.2" rx="1.5"/><rect class="dk-h dk-h--tail" style="--d:1.88s" x="306.4" y="183.3" width="6.6" height="12.7" rx="1.5"/><rect class="dk-h dk-h--tail" style="--d:1.92s" x="314.6" y="190.2" width="6.6" height="5.8" rx="1.5"/><rect class="dk-h dk-h--tail" style="--d:1.96s" x="322.8" y="193.6" width="6.6" height="2.4" rx="1.5"/><rect class="dk-h dk-h--tail" style="--d:2.00s" x="331.0" y="195.1" width="6.6" height="0.9" rx="1.5"/><rect class="dk-h dk-h--tail" style="--d:2.04s" x="339.2" y="195.7" width="6.6" height="0.8" rx="1.5"/><rect class="dk-h dk-h--tail" style="--d:2.08s" x="347.4" y="195.9" width="6.6" height="0.8" rx="1.5"/><rect class="dk-h dk-h--tail" style="--d:2.12s" x="355.6" y="196.0" width="6.6" height="0.8" rx="1.5"/><rect class="dk-h dk-h--tail" style="--d:2.16s" x="363.8" y="196.0" width="6.6" height="0.8" rx="1.5"/><rect class="dk-h dk-h--tail" style="--d:2.20s" x="372.0" y="196.0" width="6.6" height="0.8" rx="1.5"/>
+    <line class="dk-axis" x1="206" y1="196" x2="380.2" y2="196"/>
+    <text class="dk-ax" x="210" y="211" text-anchor="middle">0</text>
+    <text class="dk-ax" x="252.0" y="211" text-anchor="middle">10</text>
+    <text class="dk-ax" x="293.0" y="211" text-anchor="middle">20</text>
+    <text class="dk-ax" x="334.0" y="211" text-anchor="middle">30</text>
+    <text class="dk-ax" x="375.0" y="211" text-anchor="middle">40</text>
+    <g class="pv-a" style="--d:2.6s">
+      <line class="dk-mark" x1="309.7" y1="192" x2="309.7" y2="96"/>
+      <text class="dk-lab" x="313.7" y="86" text-anchor="start">E: 24</text>
+      <text class="dk-lab" x="313.7" y="104" text-anchor="start">32 in 1,000</text>
+    </g>
+    <g class="pv-a pv-pop" style="--d:3.3s">
+      <rect class="pv-pill" x="22" y="236" width="356" height="48" rx="24"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="266" text-anchor="middle">240 rolls: 58 sixes (fair: 29 to 52)</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the dice animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

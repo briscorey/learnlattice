@@ -1,0 +1,69 @@
+{{- /* Animated visual for the Change Classifier teacher guide: physical changes (melting, dissolving: same substance)
+     against chemical changes (rusting, fizzing, burning: new substances), with the five pieces of evidence the game uses. */ -}}
+<svg viewBox="0 0 420 300" role="img" aria-labelledby="gg-chg-t gg-chg-d">
+  <title id="gg-chg-t">Physical change or chemical change?</title>
+  <desc id="gg-chg-d">Left, physical changes: an ice cube melts into a water drop (both are H2O) and sugar dissolves in tea (still sugar). Right, chemical changes: a grey iron nail turns orange with rust (iron oxide), baking soda and vinegar fizz out carbon dioxide gas, and wood burns with light and heat. Along the bottom are the five pieces of evidence for a new substance: colour change, gas, light, heat or temperature change, and a precipitate.</desc>
+  <style>
+    .gc-bub{animation:gcBub 2.4s linear infinite}
+    .gc-b2{animation-delay:.6s}.gc-b3{animation-delay:1.2s}.gc-b4{animation-delay:1.8s}
+    @keyframes gcBub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
+    .gc-rust{animation:gcRust 5s ease-in-out infinite alternate}
+    @keyframes gcRust{0%{fill:#9AA5B1}100%{fill:#C8561E}}
+    .gc-flame{animation:gcFlick .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}
+    @keyframes gcFlick{0%{transform:scaleY(1)}100%{transform:scaleY(1.15) scaleX(.92)}}
+    .gc-melt{animation:gcMelt 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}
+    @keyframes gcMelt{0%{transform:scaleY(1)}100%{transform:scaleY(.72)}}
+    .gc-dot{animation:gcSpread 4s ease-in-out infinite alternate}
+    @keyframes gcSpread{0%{transform:translate(0,0)}100%{transform:translate(var(--dx),var(--dy))}}
+    .gc-t{font:700 12px 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif}
+    .gc-s{font:400 10.5px 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif}
+    @media (prefers-reduced-motion:reduce){.gc-bub,.gc-rust,.gc-flame,.gc-melt,.gc-dot{animation:none}}
+  </style>
+  <rect x="6" y="6" width="200" height="226" rx="18" fill="#E3F2FF" stroke="#3B82F6" stroke-width="2"/>
+  <rect x="214" y="6" width="200" height="226" rx="18" fill="#F3E8FF" stroke="#A855F7" stroke-width="2"/>
+  <text x="106" y="28" text-anchor="middle" class="gc-t" fill="#1D4ED8" style="font-size:14px">PHYSICAL</text>
+  <text x="314" y="28" text-anchor="middle" class="gc-t" fill="#7E22CE" style="font-size:14px">CHEMICAL</text>
+  <text x="106" y="44" text-anchor="middle" class="gc-s" fill="#1E3A8A">same substance, new form</text>
+  <text x="314" y="44" text-anchor="middle" class="gc-s" fill="#581C87">a new substance is made</text>
+  <!-- ice melts -->
+  <rect class="gc-melt" x="28" y="62" width="40" height="40" rx="6" fill="#BAE6FD" stroke="#0284C7" stroke-width="2"/>
+  <path d="M78 82h26" stroke="#1D4ED8" stroke-width="2.5" marker-end="url(#gc-arr)"/>
+  <path d="M136 60c10 16 18 26 18 36a18 18 0 0 1-36 0c0-10 8-20 18-36z" fill="#60A5FA" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="106" y="126" text-anchor="middle" class="gc-s" fill="#1E3A8A">melting: H₂O → H₂O</text>
+  <!-- sugar dissolves -->
+  <path d="M60 144h92l-8 58H68z" fill="#FDE68A" fill-opacity=".55" stroke="#B45309" stroke-width="2"/>
+  <g fill="#fff" stroke="#92400E" stroke-width="1">
+    <rect class="gc-dot" style="--dx:-26px;--dy:-14px" x="100" y="186" width="6" height="6"/>
+    <rect class="gc-dot" style="--dx:24px;--dy:-22px" x="108" y="188" width="6" height="6"/>
+    <rect class="gc-dot" style="--dx:-12px;--dy:-30px" x="104" y="180" width="6" height="6"/>
+    <rect class="gc-dot" style="--dx:30px;--dy:-6px" x="112" y="182" width="6" height="6"/>
+  </g>
+  <text x="106" y="222" text-anchor="middle" class="gc-s" fill="#1E3A8A">dissolving: still sugar</text>
+  <!-- rusting nail -->
+  <rect class="gc-rust" x="230" y="74" width="70" height="10" rx="3" fill="#9AA5B1"/>
+  <path d="M300 74l14 5-14 5z" class="gc-rust" fill="#9AA5B1"/>
+  <rect x="226" y="68" width="8" height="22" rx="2" fill="#6B7280"/>
+  <text x="272" y="108" text-anchor="middle" class="gc-s" fill="#581C87">rusting: iron → iron oxide</text>
+  <!-- flame -->
+  <rect x="340" y="92" width="44" height="10" rx="4" fill="#92400E"/>
+  <path class="gc-flame" d="M362 92c-14-8-10-22 0-34 2 10 12 14 10 24-1 6-5 9-10 10z" fill="#F97316"/>
+  <path class="gc-flame" d="M362 92c-6-4-5-12 0-18 2 6 6 8 5 12-1 4-2 5-5 6z" fill="#FDE047"/>
+  <text x="362" y="120" text-anchor="middle" class="gc-s" fill="#581C87">burning</text>
+  <!-- fizzing -->
+  <path d="M262 144h96l-8 58h-80z" fill="#DDD6FE" stroke="#7C3AED" stroke-width="2"/>
+  <g fill="#fff" stroke="#7C3AED" stroke-width="1.2">
+    <circle class="gc-bub" cx="290" cy="192" r="4"/><circle class="gc-bub gc-b2" cx="310" cy="194" r="3"/>
+    <circle class="gc-bub gc-b3" cx="328" cy="190" r="4.5"/><circle class="gc-bub gc-b4" cx="302" cy="196" r="3.5"/>
+  </g>
+  <text x="310" y="222" text-anchor="middle" class="gc-s" fill="#581C87">fizzing: CO₂ gas is new</text>
+  <!-- evidence strip -->
+  <text x="210" y="252" text-anchor="middle" class="gc-t" fill="#334155">Evidence of a new substance</text>
+  <g class="gc-s">
+    <rect x="8" y="262" width="74" height="26" rx="13" fill="#F97316"/><text x="45" y="279" text-anchor="middle" fill="#fff">colour</text>
+    <rect x="90" y="262" width="74" height="26" rx="13" fill="#8B5CF6"/><text x="127" y="279" text-anchor="middle" fill="#fff">gas</text>
+    <rect x="172" y="262" width="74" height="26" rx="13" fill="#CA8A04"/><text x="209" y="279" text-anchor="middle" fill="#fff">light</text>
+    <rect x="254" y="262" width="74" height="26" rx="13" fill="#DC2626"/><text x="291" y="279" text-anchor="middle" fill="#fff">heat</text>
+    <rect x="336" y="262" width="78" height="26" rx="13" fill="#0F766E"/><text x="375" y="279" text-anchor="middle" fill="#fff">precipitate</text>
+  </g>
+  <defs><marker id="gc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10z" fill="#1D4ED8"/></marker></defs>
+</svg>

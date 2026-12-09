@@ -170,7 +170,7 @@ h1{font-size:1.1rem;color:#c084fc;font-weight:700}
 // ═══════════════════════════════════════
 let stage=0, qIdx=0, pts=0, correct=0, total=0, sc=0;
 let streak=0, bestStreak=0, mistakes=[], recycled=0;
-let questions=[], stageStartTime=0;
+let questions=[], stageStartTime=0, answered=false;
 
 const STG=[
 {name:"Identify",desc:"True or false — quick-fire definitions",ican:"I can identify whether a statement about physical or chemical changes is true or false.",type:"tf",qs:6},
@@ -280,7 +280,7 @@ why:"Physical — water (H₂O) becomes steam (H₂O). Same substance, different
 
 {scenario:"Firecrackers at Spring Festival",lang:"放鞭炮 fàng biānpào | 폭죽놓기",answer:"chemical",
 hint:"Light + colour + gas + heat = many indicators of chemical change.",
-why:"Chemical — gunpowder reacts with oxygen → new substances. Indicators: light, colour, gas, temperature change. Irreversible."},
+why:"Chemical — gunpowder burns using oxygen from the potassium nitrate mixed into it, making new substances (gases and smoke). Indicators: light, colour, gas, temperature change. Irreversible."},
 
 {scenario:"Bending a metal spoon",lang:"弯勺子 wān sháozi | 숟가락구부리기",answer:"physical",
 hint:"The metal is still the same metal. What changed?",
@@ -314,9 +314,9 @@ hint:"In dissolving, sugar stays as sugar. In caramelising, the sugar molecules 
 why:"Dissolving = sugar molecules stay intact, just spread out (physical). Caramelising = heat breaks sugar molecules and rearranges atoms into new compounds (chemical). Same start, completely different processes."},
 
 {q:"A silver necklace turns black over time. A student says 'it just looks different, so it's physical.' Why are they wrong?",
-opts:["The black layer is silver sulfide (Ag₂S) — a new substance formed by reacting with sulfur in air","Black is just dirty silver","Colour change is always physical","Jewellery can't undergo chemical changes"],correct:0,
+opts:["The black layer is silver sulfide (Ag₂S) — a new substance formed by reacting with sulfur compounds in the air","Black is just dirty silver","Colour change is always physical","Jewellery can't undergo chemical changes"],correct:0,
 hint:"The black coating isn't dirt. It's silver sulfide — a substance that didn't exist before.",
-why:"Silver reacts with sulfur in air → silver sulfide (Ag₂S), a new substance. The colour change IS evidence of chemical change here because a new substance formed. The student's error: assuming all appearance changes are physical."},
+why:"Silver reacts with sulfur compounds in the air (such as hydrogen sulfide) → silver sulfide (Ag₂S), a new substance. The colour change IS evidence of chemical change here because a new substance formed. The student's error: assuming all appearance changes are physical."},
 
 {q:"Fireworks show light, colour change, gas, and heat. Why do MULTIPLE indicators give stronger evidence than just one?",
 opts:["A single indicator can be misleading, but multiple indicators together strongly suggest new substances formed","One indicator is always enough","Multiple indicators cancel out","More indicators means it's faster"],correct:0,
@@ -329,18 +329,18 @@ opts:["The rice flour is still rice flour — only the shape changed, no new sub
 hint:"Focus on the substance itself. Did the rice flour become something chemically different?",
 why:"The rice flour dough is still rice flour dough. Only shape changed. The key test: is the substance the same? Yes. No new substance = physical change."},
 
-{q:"When you cook rice, it goes from hard to soft. Why is this a chemical change, not just a physical one?",
-lang:"煮饭 zhǔ fàn | 밥짓기 bap-jitgi",
-opts:["Heat breaks down starch molecules into new substances — you can't un-cook rice","The rice absorbs water","The rice gets bigger","The colour barely changes"],correct:0,
-hint:"Can you turn cooked rice back into raw rice? What happened to the starch molecules?",
-why:"Cooking breaks down starch molecules — a chemical change. The rice cannot return to its original raw state (irreversible). Absorbing water is physical, but the molecular change is chemical."},
+{q:"Toasting bread turns it brown, crisp and sweet-smelling. Which evidence BEST shows this is a chemical change?",
+lang:"烤面包 kǎo miànbāo | 토스트 굽기 toseuteu gupgi",
+opts:["The brown colour and new smell come from new substances made when sugars and proteins react: you cannot un-toast bread","The bread gets hotter","The bread loses some water and goes crisp","The slice keeps the same shape"],correct:0,
+hint:"Losing water is physical. What made the new colour and smell?",
+why:"Browning (the Maillard reaction) makes new brown substances with new smells from the sugars and proteins in bread. New substances + colour change + you cannot reverse it = chemical change. Drying out is the physical part."},
 
 {q:"Adding food colouring to water changes the colour. A student claims this is a chemical change because of the colour change indicator. Are they correct?",
 opts:["No — the dye molecules are still the same substance, just dispersed. No new substance formed","Yes — colour change always means chemical","Yes — the water turned a new colour","No — food colouring isn't a chemical"],correct:0,
 hint:"The dye dissolved. Are the dye molecules still the same molecules?",
 why:"No — the dye molecules are still the same substance, just spread out in water (like dissolving salt). No new substance formed. Colour change is an indicator, not a guarantee. Always ask: was a NEW substance made?"},
 
-{q:"Ice melting and iron rusting both involve colour change. Why is one physical and the other chemical?",
+{q:"Ice melting and iron rusting both change how a material looks. Why is one physical and the other chemical?",
 opts:["Ice stays H₂O (same substance); rust is iron oxide (new substance)","One is faster","One involves metal","One uses heat"],correct:0,
 hint:"What is the substance before and after in each case?",
 why:"Ice → water: both H₂O, same substance, physical. Iron → rust: iron oxide is a completely different substance, chemical. The test is always: did a new substance form?"}
@@ -359,22 +359,22 @@ why:"Chemical — salt denatures proteins irreversibly. Understanding this helps
 
 {q:"Korean pickled radish (치킨무) is made with vinegar. The acid reacts with compounds in the radish. Why is understanding this useful for food producers?",
 lang:"腌萝卜 yān luóbo | 치킨무 chikinmu",
-context:"Vinegar (acetic acid) reacts with radish compounds to create new flavour molecules.",
-opts:["It helps them control fermentation time, acidity, and food safety","It makes the food more colourful","Vinegar is expensive","Chemical changes taste better"],correct:0,
+context:"Vinegar (acetic acid) soaks into the radish and makes it acidic, so harmful bacteria cannot grow. Some compounds in the radish also react with the acid.",
+opts:["It helps them control pickling time, acidity and food safety","It makes the food more colourful","Vinegar is expensive","Chemical changes taste better"],correct:0,
 hint:"If you don't understand the chemical change, you can't control it — the food might spoil or taste wrong.",
-why:"Chemical change — acid creates new flavour compounds. Understanding this lets food producers control acidity (pH), fermentation time, and shelf life. Without this knowledge, food could spoil or become unsafe."},
+why:"Pickling is both: the vinegar soaking in is physical, and the reactions that change the radish's flavour and texture are chemical. Understanding this lets food producers control acidity (pH), pickling time and shelf life. Without this knowledge, food could spoil or become unsafe."},
 
-{q:"Construction workers mix cement with water. It hardens in 24 hours and cannot be softened again. Why is understanding this chemical change critical?",
+{q:"Construction workers mix cement with water. It sets within hours, keeps getting stronger for weeks, and cannot be softened again. Why is understanding this chemical change critical?",
 lang:"水泥 shuǐní | 시멘트 simenteu",
 context:"Cement hydration: water reacts with cement compounds to form new crystalline structures.",
 opts:["Workers have limited time before it hardens — poor timing wastes materials and risks safety","Cement is expensive","The colour changes","It gets heavy"],correct:0,
 hint:"Once the chemical reaction starts, it cannot be stopped. Workers must plan carefully.",
 why:"Cement hydration is irreversible chemical change. Workers must pour and shape within hours. Understanding this prevents wasted materials, structural weakness, and safety risks on construction sites."},
 
-{q:"Korean BBQ (고기구이): meat browns on the grill while charcoal burns underneath. How many chemical changes are happening simultaneously?",
+{q:"Korean BBQ (고기구이): meat browns on the grill while charcoal burns underneath. Which two chemical changes are happening at the same time?",
 lang:"烤肉 kǎoròu | 고기구이 gogigui",
 context:"The Maillard reaction browns meat. Combustion burns charcoal to ash.",
-opts:["Two. Maillard reaction (meat browning) AND combustion (charcoal burning)","One — only the charcoal burns","Zero — grilling is just heating","Three — smoke is a separate change"],correct:0,
+opts:["Maillard reaction (meat browning) AND combustion (charcoal burning)","Fat melting AND water evaporating from the meat","Charcoal glowing AND the grill getting hot","None — grilling is just heating"],correct:0,
 hint:"Meat browning = proteins + sugars react → new flavour compounds. Charcoal + oxygen → CO₂ + ash.",
 why:"Two chemical changes: (1) Maillard reaction — proteins and sugars form new brown flavour compounds in the meat. (2) Combustion — charcoal reacts with oxygen → CO₂ + ash. Both irreversible, both happening at the same time."},
 
@@ -386,23 +386,23 @@ why:"Physical and chemical changes are everywhere: cooking food safely (proteins
 
 {q:"A Chinese medicine shop (中药店) sells dried herbs. Boiling herbs in water releases medicinal compounds. Is this process physical, chemical, or both — and why does it matter for dosing?",
 lang:"中药 zhōngyào | 한약 hanyak",
-context:"Traditional medicine: heat extracts active compounds. Some dissolve (physical), some react with water (chemical).",
-opts:["Both — dissolving is physical, but heat also breaks down compounds into new active molecules. Understanding this controls dosage","Only physical — herbs just dissolve","Only chemical — heat changes everything","Neither — herbs don't change"],correct:0,
-hint:"Some compounds dissolve unchanged (physical). Others are transformed by heat into new molecules (chemical). Both happen.",
-why:"Both types occur simultaneously. Dissolving = physical (substances spread out). Heat-driven molecular breakdown = chemical (new active compounds form). Understanding which is which helps practitioners control dosage and potency — too much heat might destroy useful compounds."},
+context:"Traditional medicine: hot water draws compounds out of the herbs. Many simply dissolve (physical); long boiling can also change some compounds into new ones (chemical).",
+opts:["Both — dissolving is physical, but long heating can also change some compounds into new ones. Understanding this helps control the dose","Only physical — herbs just dissolve","Only chemical — heat changes everything","Neither — herbs don't change"],correct:0,
+hint:"Some compounds dissolve unchanged (physical). Heat can turn others into new molecules (chemical). Both can happen.",
+why:"Both types can happen together. Dissolving = physical (substances spread out). Heat breaking some molecules down = chemical (new compounds form). Understanding which is which helps practitioners control dosage and potency — too much heat might destroy useful compounds."},
 
-{q:"Fireworks over Xuanwu Lake (玄武湖) on National Day produce spectacular colours. Different metal compounds produce different colours when they burn. Why does this chemistry knowledge matter beyond entertainment?",
+{q:"Festival fireworks produce spectacular colours. Different metal compounds give out different colours when they are heated in the explosion. Why does this chemistry knowledge matter beyond entertainment?",
 lang:"烟花 yānhuā | 불꽃놀이 bulkkot-nori",
-opts:["The same chemistry is used in signal flares, emergency lighting, and flame tests in forensic science","Fireworks are expensive","It makes better parties","Colour is just decoration"],correct:0,
-hint:"Metal salts burning → specific colours. Where else would you need to identify metals by colour?",
-why:"Metal combustion colours have practical uses: emergency signal flares (visible for kilometres), flame tests in forensic labs (identifying unknown metals), and safety lighting. The chemistry of fireworks has real-world applications far beyond celebration."},
+opts:["The same chemistry is used in signal flares and in flame tests that identify metals in a lab","Fireworks are expensive","It makes better parties","Colour is just decoration"],correct:0,
+hint:"Heated metal salts → specific colours. Where else would you need to identify metals by colour?",
+why:"Each metal gives its own flame colour (sodium yellow-orange, copper blue-green, strontium red). This has practical uses: emergency signal flares (visible for kilometres) and flame tests that identify unknown metals in a lab. The chemistry of fireworks has real-world applications far beyond celebration."},
 
 {q:"Your grandmother makes doubanjiang (豆瓣酱) — fermented chilli bean paste. The fermentation takes months. Why would understanding the chemistry help a food company scale this up?",
 lang:"豆瓣酱 dòubànjiàng | 두반장 dubanjang",
-context:"Fermentation = chemical change. Enzymes and bacteria produce new flavour compounds over time.",
+context:"Fermentation = chemical change. Moulds, bacteria and their enzymes produce new flavour compounds over time.",
 opts:["Understanding the chemical reactions lets them control temperature, time, and bacteria to produce consistent flavour at large scale","Bigger jars = more paste","They just need more beans","Chemical changes happen automatically"],correct:0,
 hint:"If you don't understand what the bacteria are doing chemically, you can't control the process.",
-why:"Chemical change — bacteria and enzymes produce new flavour compounds. Scaling up requires understanding reaction conditions (temperature, pH, time, bacterial strains). Without this chemistry knowledge, results are inconsistent, batches spoil, and quality suffers."}
+why:"Chemical change — moulds, bacteria and their enzymes produce new flavour compounds. Scaling up requires understanding reaction conditions (temperature, salt, time, which microbes). Without this chemistry knowledge, results are inconsistent, batches spoil, and quality suffers."}
 ],STG[3].qs)}
 
 const generators=[gen0,gen1,gen2,gen3];
@@ -440,6 +440,7 @@ $("game").innerHTML=`<div class="intro pop"><div class="s-name">🔄 Mistake Rec
 return}
 recycled=0;return void showSD()}
 
+answered=false;
 const q=questions[qIdx];
 const stageType=STG[stage].type;
 
@@ -463,6 +464,7 @@ ${q.lang?`<div class="q-lang">${q.lang}</div>`:""}
 </div></div><div id="fb"></div><div class="next" id="nx"></div></div>`}
 
 function checkTF(answer){
+if(answered)return;answered=true;
 const q=questions[qIdx];total++;
 document.querySelectorAll('.tf-btn').forEach(b=>b.classList.add('locked'));
 const correctBtn=$('tf-'+(q.answer?'true':'false'));
@@ -481,15 +483,16 @@ $("game").innerHTML=`<div class="q"><div class="q-card">
 <div class="q-text">${q.scenario}</div>
 ${q.lang?`<div class="q-lang">${q.lang}</div>`:""}
 <div class="classify-zone">
-<div class="classify-col phys" id="cl-physical" onclick="checkClassify('physical')">
+<div class="classify-col phys" id="cl-physical" role="button" tabindex="0" aria-label="Physical change (press P)" onclick="checkClassify('physical')">
 <div class="col-icon">🧊</div><div class="col-label">Physical</div>
 </div>
-<div class="classify-col chem" id="cl-chemical" onclick="checkClassify('chemical')">
+<div class="classify-col chem" id="cl-chemical" role="button" tabindex="0" aria-label="Chemical change (press C)" onclick="checkClassify('chemical')">
 <div class="col-icon">🔥</div><div class="col-label">Chemical</div>
 </div>
 </div></div><div id="fb"></div><div class="next" id="nx"></div></div>`}
 
 function checkClassify(answer){
+if(answered)return;answered=true;
 const q=questions[qIdx];total++;
 document.querySelectorAll('.classify-col').forEach(c=>c.classList.add('locked'));
 const correctEl=$('cl-'+q.answer);
@@ -521,6 +524,7 @@ ${q.lang?`<div class="q-lang">${q.lang}</div>`:""}
 ${optHTML}</div><div id="fb"></div><div class="next" id="nx"></div></div>`}
 
 function checkMCQ(idx){
+if(answered)return;answered=true;
 const q=questions[qIdx];total++;
 const correctIdx=q._shuffledCorrect!=null?q._shuffledCorrect:q.correct;
 document.querySelectorAll('.opt').forEach(o=>o.classList.add('locked'));
@@ -539,7 +543,7 @@ if(streak>bestStreak)bestStreak=streak;
 updateStreak();addPts(10,el);
 if(streak===5||streak===10)confetti();
 $("fb").innerHTML=`<div class="fb fb-ok pop"><strong>✅ ${streak>=5?"🔥 ON FIRE! ":""}${streak>=3?"Streak ×"+(streak>=5?3:2)+"! ":""}Correct!</strong>${q.why}</div>`;
-$("nx").innerHTML='<button class="btn" onclick="qIdx++;showQ()">Next →</button>'}
+$("nx").innerHTML='<button class="btn" onclick="qIdx++;showQ()">Next →</button>';focusNext()}
 
 function onWrong(q){
 streak=0;updateStreak();
@@ -553,8 +557,21 @@ if(recycleQ.answer===true||recycleQ.answer===false)recycleQ.opts=["True","False"
 if(recycleQ.answer==="physical"||recycleQ.answer==="chemical")recycleQ.opts=["Physical change","Chemical change"],recycleQ.correct=recycleQ.answer==="physical"?0:1}
 mistakes.push(recycleQ);
 const card=document.querySelector('.q-card');if(card)card.classList.add('shake');
-$("fb").innerHTML=`<div class="fb fb-no"><strong>💡 Not quite. this will come back later!</strong>${q.hint}<br><br><em>${q.why}</em></div>`;
-$("nx").innerHTML='<button class="btn" onclick="qIdx++;showQ()">Next →</button>'}
+$("fb").innerHTML=`<div class="fb fb-no"><strong>💡 Not quite.${stage<=2&&!q._recycled?" This will come back later!":""}</strong> ${q.hint}<br><br><em>${q.why}</em></div>`;
+$("nx").innerHTML='<button class="btn" onclick="qIdx++;showQ()">Next →</button>';focusNext()}
+
+function focusNext(){const b=document.querySelector('#nx button');if(b)b.focus({preventScroll:false})}
+
+// Keyboard play: T/F (or 1/2) for true or false, P/C (or 1/2) to classify, 1-4 for options, Enter on a focused card
+document.addEventListener('keydown',e=>{
+if(e.ctrlKey||e.metaKey||e.altKey)return;
+const k=e.key.toLowerCase();
+const a=document.activeElement;
+if((k==='enter'||k===' ')&&a&&a.classList&&a.classList.contains('classify-col')){e.preventDefault();a.click();return}
+if(answered)return;
+if($('tf-true')){if(k==='t'||k==='1')$('tf-true').click();else if(k==='f'||k==='2')$('tf-false').click();return}
+if($('cl-physical')){if(k==='p'||k==='1')$('cl-physical').click();else if(k==='c'||k==='2')$('cl-chemical').click();return}
+const n=parseInt(k,10);if(n>=1&&n<=4&&$('o'+(n-1)))$('o'+(n-1)).click()});
 
 // ═══════════════════════════════════════
 // STAGE COMPLETE
@@ -593,7 +610,7 @@ $("game").innerHTML=`<div class="results">
 <div class="r-stat"><div class="r-stat-val">🔥 ${bestStreak}</div><div class="r-stat-lbl">Best Streak</div></div>
 <div class="r-stat"><div class="r-stat-val">${pct}%</div><div class="r-stat-lbl">Accuracy</div></div>
 </div>
-<div class="r-transfer">🌍 <strong>Changes are everywhere in your world:</strong> When your family cooks dinner — chemical changes make food safe and delicious. When ice melts in summer — physical change. When fireworks light up Xuanwu Lake — chemical reactions create light and colour. When kimchi ferments — bacteria drive chemical changes that create new flavours. When cement hardens on a building site — irreversible chemistry keeps structures standing. Now you can see the science in everything around you.</div>
+<div class="r-transfer">🌍 <strong>Changes are everywhere in your world:</strong> When your family cooks dinner — chemical changes make food safe and delicious. When ice melts in summer — physical change. When fireworks light up the sky at Spring Festival — chemical reactions create light and colour. When kimchi ferments — bacteria drive chemical changes that create new flavours. When cement hardens on a building site — irreversible chemistry keeps structures standing. Now you can see the science in everything around you.</div>
 <div class="r-actions">
 <button class="btn" onclick="resetAll()">🔄 Play Again</button>
 <a class="btn" href="/games/" target="_top" style="text-decoration:none">← All Games</a>

@@ -1,0 +1,63 @@
+{{- /* L-shapes: the page's Figures 1 to 4 (1, 3, 5 and 7 tiles) pop in one at a time, each L wrapped round the
+     one before, so together they fill a 4 × 4 square. Figure 4 is then split into its corner tile and two arms of
+     3: 1 + 2(n − 1) = 2n − 1. The total 1 + 3 + 5 + 7 = 16 = 4 × 4 is the Part E stretch.
+     Grid: 40 px tiles, x = 30 + 40i, y = 222 − 40j.
+     pack-check: "| 4 | 7 |" "1 + 3 + 5 + 7 = 16" "1 + 2(n − 1) = 2n − 1" */ -}}
+<style>
+.pk--l-shapes{--pk-c:#7B3FBF;--pk-c2:#E07A1F;--pk-w:#EFE6FB}
+html.dark .pk--l-shapes{--pk-c:#C4A3F0;--pk-c2:#F3A35A;--pk-w:rgba(196,163,240,.14)}
+.pv-ls-t{stroke:color-mix(in srgb,#fff 55%,transparent);stroke-width:2}
+.pv-ls-1{fill:var(--pv-c)}.pv-ls-2{fill:var(--pv-b)}.pv-ls-3{fill:var(--pv-e)}.pv-ls-4{fill:var(--pv-a)}
+.pv-ls-k{font-size:14px;font-weight:700}
+.pv-ls-arm{fill:none;stroke:var(--pv-d);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pv-ls-corner{fill:none;stroke:var(--pv-c);stroke-width:3.4}
+.pv-ls-lab{font-size:12.5px;font-weight:700;fill:var(--pv-d)}
+.pv-ls-lab2{font-size:12.5px;font-weight:700;fill:var(--pv-c)}
+.pv-l-shapes .pv-pill{fill:var(--pv-a)}
+</style>
+<div class="pv pv-l-shapes" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-ls-t pv-ls-d">
+    <title id="pv-ls-t">Growing L-shapes fit together into a square</title>
+    <desc id="pv-ls-d">Figure 1 is one tile. Figure 2 is an L of 3 tiles wrapped round it, Figure 3 an L of 5 tiles and Figure 4 an L of 7 tiles. Each figure is a corner tile plus two arms of n − 1 tiles, so it has 1 + 2(n − 1) = 2n − 1 tiles. The four figures together fill a 4 by 4 square: 1 + 3 + 5 + 7 = 16.</desc>
+    {{- /* Figure 1 */}}
+    <rect class="pv-ls-t pv-ls-1 pv-a pv-pop" style="--d:.2s" x="30" y="222" width="40" height="40" rx="6"/>
+    {{- /* Figure 2: (1,0) (0,1) (1,1) */}}
+    <g class="pv-a" style="--d:.8s">
+      <rect class="pv-ls-t pv-ls-2" x="70" y="222" width="40" height="40" rx="6"/>
+      <rect class="pv-ls-t pv-ls-2" x="30" y="182" width="40" height="40" rx="6"/>
+      <rect class="pv-ls-t pv-ls-2" x="70" y="182" width="40" height="40" rx="6"/>
+    </g>
+    {{- /* Figure 3: max(i, j) = 2 */}}
+    <g class="pv-a" style="--d:1.4s">
+      {{- range $j := seq 0 2 }}<rect class="pv-ls-t pv-ls-3" x="110" y="{{ sub 222 (mul 40 $j) }}" width="40" height="40" rx="6"/>{{ end }}
+      {{- range $i := seq 0 1 }}<rect class="pv-ls-t pv-ls-3" x="{{ add 30 (mul 40 $i) }}" y="142" width="40" height="40" rx="6"/>{{ end }}
+    </g>
+    {{- /* Figure 4: max(i, j) = 3 */}}
+    <g class="pv-a" style="--d:2s">
+      {{- range $j := seq 0 3 }}<rect class="pv-ls-t pv-ls-4" x="150" y="{{ sub 222 (mul 40 $j) }}" width="40" height="40" rx="6"/>{{ end }}
+      {{- range $i := seq 0 2 }}<rect class="pv-ls-t pv-ls-4" x="{{ add 30 (mul 40 $i) }}" y="102" width="40" height="40" rx="6"/>{{ end }}
+    </g>
+    {{- /* Figure 4 split: corner tile (top right) and two arms of 3 */}}
+    <rect class="pv-ls-corner pv-a" style="--d:3s" x="152" y="104" width="36" height="36" rx="6"/>
+    <path class="pv-ls-arm pv-a" style="--d:3.3s" d="M28 96h120M196 144v120"/>
+    <text class="pv-ls-lab pv-a" style="--d:3.3s" x="88" y="90" text-anchor="middle">arm: n − 1 = 3</text>
+    <text class="pv-ls-lab2 pv-a" style="--d:3s" x="170" y="90" text-anchor="middle">corner</text>
+    <g class="pv-a" style="--d:3.3s"><text class="pv-ls-lab" x="212" y="204" transform="rotate(-90 212 204)" text-anchor="middle">arm: n − 1 = 3</text></g>
+    {{- /* Counts */}}
+    <g class="pv-sums">
+      <text class="pv-ls-k pv-a" style="--d:.3s;fill:var(--pv-c)" x="236" y="40">Figure 1: 1 tile</text>
+      <text class="pv-ls-k pv-a" style="--d:.9s;fill:var(--pv-b)" x="236" y="62">Figure 2: 3 tiles</text>
+      <text class="pv-ls-k pv-a" style="--d:1.5s;fill:var(--pv-e)" x="236" y="84">Figure 3: 5 tiles</text>
+      <text class="pv-ls-k pv-a" style="--d:2.1s;fill:var(--pv-a)" x="236" y="106">Figure 4: 7 tiles</text>
+      <text class="pv-small pv-a" style="--d:3.6s" x="236" y="146">corner + two arms</text>
+      <text class="pv-small pv-strong pv-a" style="--d:3.8s" x="236" y="166">1 + 2(n − 1) = 2n − 1</text>
+      <text class="pv-small pv-a" style="--d:4.4s" x="236" y="200">All four together:</text>
+      <text class="pv-small pv-strong pv-a" style="--d:4.6s" x="236" y="220">1 + 3 + 5 + 7 = 16 = 4²</text>
+      <g class="pv-a pv-pop" style="--d:5s">
+        <rect class="pv-pill" x="236" y="238" width="150" height="40" rx="20"/>
+        <text class="pv-formula" x="311" y="265" text-anchor="middle">T = 2n − 1</text>
+      </g>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the L-shapes animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

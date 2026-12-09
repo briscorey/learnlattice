@@ -1,0 +1,54 @@
+{{- /* Salt recovery: the four steps (magnet, dissolve, filter, evaporate) as coloured badges, each with the property
+     it uses, then a bar chart of the salt recovered in Runs 1 to 5 of the class table (73.6% to 98.0%) against a
+     dashed 100% line, with each single change's gain in grams. A pill flags the Run 1 sand dish at 110.9%.
+     Scale: bar height = 1.6 px per %, baseline y = 276, so 100% sits at y = 116.
+     pack-check: "| 1 | nothing (standard method) | 30 s | no | boil dry | 5.00 | 11.09 | 3.68 |" "73.6%, 86.4%, 79.2%, 77.4% and 98.0%" "110.9%" "+0.64 g" "+1.22 g" */ -}}
+{{- $pct := slice 73.6 86.4 79.2 77.4 98.0 -}}
+{{- $runs := slice "standard" "stir 2 min" "rinse" "gentle heat" "all three" -}}
+{{- $gain := slice "" "+0.64 g" "+0.28 g" "+0.19 g" "+1.22 g" -}}
+{{- $cols := slice "#94A3B8" "#2563EB" "#0D9488" "#EA580C" "#7C3AED" -}}
+{{- $steps := slice (slice "magnet" "magnetic" "#DC2626") (slice "dissolve" "soluble" "#2563EB") (slice "filter" "grain size" "#0D9488") (slice "evaporate" "boils off" "#EA580C") -}}
+<style>
+.pk--salt-recovery{--pk-c:#2563EB;--pk-c2:#EA580C;--pk-w:#DBEAFE}
+html.dark .pk--salt-recovery{--pk-c:#93C5FD;--pk-c2:#FDBA74;--pk-w:rgba(147,197,253,.14)}
+.pv-sr .sr-bar{transform-box:fill-box;transform-origin:50% 100%}
+.pv.is-armed .sr-bar{animation:srGrow .9s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes srGrow{from{transform:scaleY(0)}to{transform:none}}
+.pv-sr .sr-hund{stroke:#16A34A;stroke-width:2;stroke-dasharray:6 4}
+.pv-sr .sr-xtal{fill:#fff;stroke:#64748B;stroke-width:.8}
+.pv.is-armed .sr-xtal{animation:srDrop 1.1s ease-in var(--d) both}
+@keyframes srDrop{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+.pv-sr .sr-arrow{stroke:var(--pv-muted);stroke-width:1.8;fill:none;stroke-linecap:round}
+.pv-lablink{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 2px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#E8590C,#C0186A 55%,#7B3FBF)}
+.pv-lablink:hover{filter:brightness(1.08)}
+</style>
+<div class="pv pv-sr" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-sr-t pv-sr-d">
+    <title id="pv-sr-t">Which change gets the most salt back?</title>
+    <desc id="pv-sr-d">Four steps separate the mixture: a magnet (iron is magnetic), dissolving (salt is soluble), filtering (sand grains are too big to pass) and evaporating (water boils off). Bars show the salt recovered: standard method 73.6%, stir for 2 minutes 86.4%, rinse the sand 79.2%, heat gently 77.4%, all three changes 98.0%. The Run 1 sand dish weighs 110.9% of the sand, because salt is trapped in it.</desc>
+    {{- range $i, $s := $steps }}{{ $x := add 40 (mul $i 94) }}
+    <g class="pv-a pv-pop" style="--d:{{ printf "%.2f" (add 0.2 (mul 0.3 (float $i))) }}s">
+      <circle cx="{{ $x }}" cy="30" r="20" fill="{{ index $s 2 }}"/>
+      <text x="{{ $x }}" y="35" text-anchor="middle" style="font-size:14px;font-weight:800;fill:#fff">{{ add $i 1 }}</text>
+      <text x="{{ $x }}" y="64" text-anchor="middle" class="pv-small pv-strong" style="font-size:11.5px;fill:{{ index $s 2 }}">{{ index $s 0 }}</text>
+      <text x="{{ $x }}" y="77" text-anchor="middle" class="pv-small pv-muted" style="font-size:10px">{{ index $s 1 }}</text>
+    </g>
+    {{- if lt $i 3 }}<path class="sr-arrow pv-a" style="--d:{{ printf "%.2f" (add 0.4 (mul 0.3 (float $i))) }}s" d="M{{ add $x 26 }} 30 h40 m-6 -5 l6 5 l-6 5"/>{{ end }}
+    {{- end }}
+    <line class="pv-axis" x1="44" x2="44" y1="100" y2="276"/><line class="pv-axis" x1="44" x2="392" y1="276" y2="276"/>
+    <g class="pv-small pv-muted" style="font-size:10.5px"><text x="40" y="280" text-anchor="end">0</text><text x="40" y="196" text-anchor="end">50</text><text x="40" y="120" text-anchor="end">100%</text></g>
+    <line class="sr-hund" x1="44" x2="392" y1="116" y2="116"/>
+    {{- range $i, $p := $pct }}{{ $x := add 62 (mul $i 66) }}{{ $h := mul $p 1.6 }}
+    <rect class="sr-bar" style="--d:{{ printf "%.2f" (add 1.4 (mul 0.25 (float $i))) }}s;fill:{{ index $cols $i }}" x="{{ $x }}" y="{{ printf "%.1f" (sub 276.0 $h) }}" width="42" height="{{ printf "%.1f" $h }}" rx="5"/>
+    {{- range $k := seq 0 2 }}
+    <rect class="sr-xtal" style="--d:{{ printf "%.2f" (add 2.4 (add (mul 0.25 (float $i)) (mul 0.12 (float $k)))) }}s" x="{{ add $x (add 8 (mul $k 10)) }}" y="{{ printf "%.1f" (sub 268.0 (mul 3.0 (float $k))) }}" width="6" height="6"/>
+    {{- end }}
+    <text class="pv-a" style="--d:{{ printf "%.2f" (add 2.2 (mul 0.25 (float $i))) }}s;font-size:11.5px;font-weight:800;fill:#fff" x="{{ add $x 21 }}" y="{{ printf "%.1f" (sub 292.0 $h) }}" text-anchor="middle">{{ printf "%.1f" $p }}%</text>
+    {{- with index $gain $i }}<text class="pv-a" style="--d:3.4s;font-size:10.5px;font-weight:800;fill:{{ index $cols $i }}" x="{{ add $x 21 }}" y="{{ printf "%.1f" (sub 270.0 $h) }}" text-anchor="middle">{{ . }}</text>{{ end }}
+    <text class="pv-small pv-muted" x="{{ add $x 21 }}" y="292" text-anchor="middle" style="font-size:10px">{{ index $runs $i }}</text>
+    {{- end }}
+    <g class="pv-a pv-pop" style="--d:4s"><rect x="50" y="88" width="200" height="20" rx="10" fill="#DC2626"/><text x="150" y="102" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#fff">Run 1 sand dish: 110.9% (salt inside!)</text></g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the salt recovery animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+  {{ with .Params.lab }}<a class="pv-lablink" href="{{ . }}">Run it in the virtual lab <span aria-hidden="true">&rarr;</span></a>{{ end }}
+</div>

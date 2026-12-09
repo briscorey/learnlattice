@@ -163,6 +163,8 @@ A polygon is a closed flat shape with straight sides. The interior angles are th
 
 **(f) Extension.** Find the size of each interior angle of a regular 20-sided polygon. What happens to each interior angle of a regular polygon as the number of sides gets very large?
 
+**(g) Extension.** Write a rule for each interior angle of a regular polygon with \\(n\\) sides. Use it to explain why you cannot tile a floor with regular pentagons.
+
 ## Task-Specific Rubric
 
 This task is assessed with MYP Criterion B, Investigating patterns, using the MYP Year 3 descriptors. Criterion B has three strands: (i) select and apply mathematical problem-solving techniques to discover complex patterns, (ii) describe patterns as relationships and/or general rules consistent with findings, and (iii) verify and justify relationships and/or general rules. Your teacher finds the level that best fits your work as a whole.
@@ -190,6 +192,8 @@ Use the worked answers to check the mathematics, then decide the level by best f
 **(e)** From one vertex of an \\(n\\)-sided polygon, diagonals can go to every other vertex except itself and its two neighbours: \\(n - 3\\) diagonals, which cut the polygon into \\(n - 2\\) triangles. The angles of the triangles together make up exactly the interior angles of the polygon, so the sum is \\((n - 2) \times 180°\\). An alternative proof: join a point inside to every vertex to make \\(n\\) triangles, then subtract the 360° around the inside point.
 
 **(f)** \\(3240° \div 20 = 162°\\). Each interior angle of a regular polygon is \\(\frac{(n - 2) \times 180°}{n}\\), which gets closer and closer to 180° (but never reaches it) as \\(n\\) grows.
+
+**(g)** Each interior angle of a regular polygon is \\((n - 2) \times 180° \div n\\). For a regular pentagon: 540° ÷ 5 = 108°. Tiles fit round a point only if their angles add to exactly 360°, and 108° does not divide exactly into 360° (three make 324°, leaving a gap; four make 432°, which overlap), so regular pentagons cannot tile a floor on their own. The same rule shows that the only regular polygons that tile on their own are equilateral triangles (60°), squares (90°) and regular hexagons (120°).
 
 ## Annotated Sample Responses
 

@@ -91,3 +91,10 @@
 # Final tidy (Dec 2026): overlapping science pages merged into the stronger page
 /resources/the-fizzing-tablet-race/ /resources/grade-8-reaction-rates-temperature/ 301
 /resources/the-quadrat-investigation/ /resources/investigating-biodiversity-in-two-habitats/ 301
+
+# Merge and retire audit (Dec 2026, applied 2026-12-09): high-confidence merges -> the page that absorbed them
+/resources/moon-journal/ /resources/grade-6-moon-journal-investigation/ 301
+/resources/the-rock-story/ /resources/grade-6-rock-detectives-investigation/ 301
+/resources/the-earthquake-detective/ /resources/grade-7-earths-dynamic-crust-companion-investigation-pack/ 301
+/resources/investigating-angle-sums-in-polygons/ /resources/criterion-b-assessment-geometric-investigation/ 301
+/resources/how-big-is-the-solar-system-really/ /resources/grade-6-solar-system-and-scale-companion-investigation-pack/ 301

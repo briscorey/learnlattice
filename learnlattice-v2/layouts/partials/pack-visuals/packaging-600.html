@@ -1,0 +1,57 @@
+{{- /* Sustainable Packaging IDU: three shapes made from the same 600 cm² of card fill up in turn: the 10 cm cube
+     (1000 cm³), the cylinder with height = diameter (1128 cm³) and the sphere (1382 cm³). Below, the page's
+     Part A table plots volume against base side for square-based boxes (x = 150 + 15 × (x − 2), y = 282 − 0.1 × V):
+     the points rise to the 1000 cm³ cube at 10 cm and fall again.
+     pack-check: "| 4 | 32 | 568 | 35.5 | 568 |" "| 10 | 200 | 400 | 10 | 1000 |" "| 16 | 512 | 88 | 1.38 | 352 |" "\\( V \approx 1128 \\)" "\\( V \approx 1382 \\)" "| Cube | 10 × 10 × 10 | 600 |" */ -}}
+<style>
+.pk--packaging-600{--pk-c:#2F9E44;--pk-c2:#E8590C;--pk-w:#E9F7EC}
+html.dark .pk--packaging-600{--pk-c:#8CE99A;--pk-c2:#F3A35A;--pk-w:rgba(140,233,154,.14)}
+.pv-pk-fill{transform-box:fill-box;transform-origin:50% 100%}
+.pv.is-armed .pv-pk-fill{animation:pvPkFill 1.2s ease-out var(--d) both}
+@keyframes pvPkFill{from{transform:scaleY(0)}to{transform:none}}
+.pv-pk-line{fill:none;stroke:#E8590C;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+.pv.is-armed .pv-pk-line{animation:pvDraw 1.4s ease-out 2.6s both}
+.pv-pk-card{fill:#E8D3B0;stroke:#9C7A45;stroke-width:1.6}
+html.dark .pv-pk-card{fill:#6B5434;stroke:#C9A86E}
+</style>
+<div class="pv pv-pk" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-pk-t pv-pk-d">
+    <title id="pv-pk-t">Same card, different volume</title>
+    <desc id="pv-pk-d">Three containers each made from 600 cm² of card: a 10 cm cube holds 1000 cm³, a cylinder whose height equals its diameter holds about 1128 cm³ and a sphere holds about 1382 cm³. A graph of square-based boxes made from 600 cm² shows the volume rising from 296 cm³ for a 2 cm base to 1000 cm³ for the 10 cm cube, then falling to 352 cm³ for a 16 cm base.</desc>
+    <defs>
+      <clipPath id="pv-pk-cc"><rect x="34" y="40" width="72" height="72"/></clipPath>
+      <clipPath id="pv-pk-cy"><rect x="160" y="30" width="62" height="82"/></clipPath>
+      <clipPath id="pv-pk-sp"><circle cx="320" cy="72" r="44"/></clipPath>
+    </defs>
+    <rect class="pv-pk-card" x="34" y="40" width="72" height="72" rx="2"/>
+    <g clip-path="url(#pv-pk-cc)"><rect class="pv-pk-fill" style="--d:.3s" x="34" y="40" width="72" height="72" fill="#1F6FB2" opacity=".75"/></g>
+    <path d="M34 40 l14 -12 h72 l-14 12z" class="pv-pk-card"/><path d="M106 40 l14 -12 v72 l-14 12z" class="pv-pk-card"/>
+    <rect class="pv-pk-card" x="160" y="30" width="62" height="82"/>
+    <g clip-path="url(#pv-pk-cy)"><rect class="pv-pk-fill" style="--d:1.0s" x="160" y="30" width="62" height="82" fill="#7B3FBF" opacity=".75"/></g>
+    <ellipse cx="191" cy="30" rx="31" ry="8" class="pv-pk-card"/><path d="M160 112 a31 8 0 0 0 62 0" fill="none" stroke="#9C7A45" stroke-width="1.6"/>
+    <circle cx="320" cy="72" r="44" class="pv-pk-card"/>
+    <g clip-path="url(#pv-pk-sp)"><rect class="pv-pk-fill" style="--d:1.7s" x="276" y="28" width="88" height="88" fill="#2F9E44" opacity=".75"/></g>
+    <ellipse cx="320" cy="72" rx="44" ry="10" fill="none" stroke="#9C7A45" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <text class="pv-small pv-strong pv-a" style="--d:0.9s;fill:#1F6FB2" x="77" y="138" text-anchor="middle">1000 cm³</text>
+    <text class="pv-small pv-muted" x="77" y="154" text-anchor="middle" style="font-size:11px">cube, 600 cm²</text>
+    <text class="pv-small pv-strong pv-a" style="--d:1.6s;fill:#7B3FBF" x="191" y="138" text-anchor="middle">1128 cm³</text>
+    <text class="pv-small pv-muted" x="191" y="154" text-anchor="middle" style="font-size:11px">cylinder, 600 cm²</text>
+    <text class="pv-small pv-strong pv-a" style="--d:2.3s;fill:#2F9E44" x="320" y="138" text-anchor="middle">1382 cm³</text>
+    <text class="pv-small pv-muted" x="320" y="154" text-anchor="middle" style="font-size:11px">sphere, 600 cm²</text>
+    <g class="pv-grid"><line x1="150" x2="366" y1="232" y2="232"/><line x1="150" x2="366" y1="182" y2="182"/></g>
+    <g class="pv-ax"><text x="144" y="236" text-anchor="end">500</text><text x="144" y="186" text-anchor="end">1000</text><text x="150" y="296" text-anchor="middle">2</text><text x="270" y="296" text-anchor="middle">10</text><text x="360" y="296" text-anchor="middle">16 cm</text></g>
+    <line class="pv-axis" x1="150" x2="368" y1="282" y2="282"/><line class="pv-axis" x1="150" x2="150" y1="282" y2="170"/>
+    <text class="pv-small pv-strong" x="12" y="192" style="font-size:12px">Boxes from</text><text class="pv-small pv-strong" x="12" y="208" style="font-size:12px">600 cm² of card:</text><text class="pv-small pv-muted" x="12" y="226" style="font-size:11px">volume (cm³)</text><text class="pv-small pv-muted" x="12" y="240" style="font-size:11px">against base side</text>
+    <polyline class="pv-pk-line" pathLength="1" points="150,252.4 180,225.2 210,202.8 240,187.6 270,182.0 300,188.4 330,209.2 360,246.8"/>
+    <circle class="pv-a pv-pop" style="--d:2.60s;fill:#E8590C;stroke:var(--pv-paper);stroke-width:1.6" cx="150" cy="252.4" r="4.5"/>
+    <circle class="pv-a pv-pop" style="--d:2.75s;fill:#E8590C;stroke:var(--pv-paper);stroke-width:1.6" cx="180" cy="225.2" r="4.5"/>
+    <circle class="pv-a pv-pop" style="--d:2.90s;fill:#E8590C;stroke:var(--pv-paper);stroke-width:1.6" cx="210" cy="202.8" r="4.5"/>
+    <circle class="pv-a pv-pop" style="--d:3.05s;fill:#E8590C;stroke:var(--pv-paper);stroke-width:1.6" cx="240" cy="187.6" r="4.5"/>
+    <circle class="pv-a pv-pop" style="--d:3.20s;fill:#1F6FB2;stroke:var(--pv-paper);stroke-width:1.6" cx="270" cy="182.0" r="6.0"/>
+    <circle class="pv-a pv-pop" style="--d:3.35s;fill:#E8590C;stroke:var(--pv-paper);stroke-width:1.6" cx="300" cy="188.4" r="4.5"/>
+    <circle class="pv-a pv-pop" style="--d:3.50s;fill:#E8590C;stroke:var(--pv-paper);stroke-width:1.6" cx="330" cy="209.2" r="4.5"/>
+    <circle class="pv-a pv-pop" style="--d:3.65s;fill:#E8590C;stroke:var(--pv-paper);stroke-width:1.6" cx="360" cy="246.8" r="4.5"/>
+    <g class="pv-a pv-pop" style="--d:4.0s"><rect x="278" y="160" width="118" height="22" rx="11" fill="#1F6FB2"/><text x="337" y="175" text-anchor="middle" style="fill:#fff;font-size:12px;font-weight:800">10 cm cube: 1000</text></g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the packaging animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

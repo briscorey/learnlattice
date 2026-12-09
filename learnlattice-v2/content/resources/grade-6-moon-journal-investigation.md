@@ -98,7 +98,7 @@ exit_ticket:
   - "How many days does one complete cycle take?"
   - "Why does the Moon seem to change shape if it is always a sphere?"
 parent_summary: 'Your child is keeping a Moon journal: looking at the Moon every day for a month and drawing it. Help them find it, including in the morning sky in the second half of the month. Ask them: what shape do you think it will be next week, and why?'
-lastmod: 2026-12-05
+lastmod: 2026-12-09
 ---
 
 ## The Hook
@@ -117,9 +117,20 @@ Most students won't know. Some will guess.
 
 Each student receives a Moon Journal sheet with 30 circles (one per day), slightly longer than one 29.5-day cycle. Each day, they:
 1. Go outside and find the Moon. In the first half of the month, look in the evening. After full moon, the Moon rises later each night, so look in the morning before school (it is often visible in daylight).
-2. Shade the circle to match what they see
-3. Note the date, time and direction (for example, low in the west)
-4. If it is cloudy or the Moon cannot be found, mark an X (around new moon it cannot be seen at all)
+2. Shade the circle to match what they see: draw what you actually see, not what you think it should look like
+3. Note the date, time, which side is lit (left or right) and where the Moon is in the sky (for example, low in the west)
+4. If it is cloudy or the Moon cannot be found, mark an X (it may not have risen yet, it may already have set, or it may be close to new moon, when it cannot be seen at all)
+
+The journal table looks like this:
+
+| Day | Date | Time | Draw what you see | Direction of bright side | Position in sky |
+|---|---|---|---|---|---|
+| 1 | | | | | |
+| 2 | | | | | |
+| ... | | | | | |
+| 30 | | | | | |
+
+**Tips for observing:** start at new moon, or a few days after, so the first two weeks are easy evening observing. Look at about the same time each evening in the first half of the cycle. After full moon, switch to the morning sky before school.
 
 After 30 days, lay out all the drawings in sequence.
 
@@ -127,9 +138,19 @@ After 30 days, lay out all the drawings in sequence.
 
 The Moon cycles through: new moon → waxing crescent → first quarter → waxing gibbous → full moon → waning gibbous → third quarter → waning crescent → new moon. This cycle takes approximately 29.5 days.
 
+In the Northern Hemisphere the lit side grows from the right: a waxing crescent is lit on the right and a waning crescent on the left. In the Southern Hemisphere left and right are swapped, so a waxing crescent is lit on the left.
+
+> **The cycle takes 29.5 days.** This is why months are roughly 30 days long: the word "month" comes from "Moon".
+
 ### The Explanation
 
 The Moon doesn't change shape. It's always a sphere, always half-lit by the Sun. What changes is how much of the lit half we can see from Earth as the Moon orbits.
+
+### The Model (after the observations)
+
+Use a lamp (the Sun), a ball (the Moon) and your own head (the Earth). In a dark room, hold the ball at arm's length, a little above your head so your head's shadow does not fall on it, and turn slowly on the spot so the ball orbits your head. Watch the lit part of the ball change: you will see every phase from your journal.
+
+> **The Moon does not make its own light.** It reflects sunlight. The phases are caused by our changing view of its sunlit half as it orbits Earth.
 
 ---
 
@@ -156,10 +177,10 @@ The Moon doesn't change shape. It's always a sphere, always half-lit by the Sun.
 
 ## Teaching Notes
 
-This investigation needs 30 days of short homework observations. Start it a few days after new moon, when a thin crescent is visible in the evening, and collect the journals a month later. Compliance will be imperfect: clouds, forgetfulness and late moonrises mean most students will have 15–20 observations. That's enough to see the pattern. Check a phase calendar before you start, and the [Moon phases virtual lab](/labs/moon-phases/) can fill gaps caused by cloudy weather.
+This investigation needs 30 days of short homework observations. Start it at new moon, or a few days after when a thin crescent is visible in the evening, and collect the journals a month later. From full moon onwards the Moon rises later each night (the third-quarter Moon rises around midnight), so plan for morning observations in the second half. Compliance will be imperfect: clouds, forgetfulness and late moonrises mean most students will have 15–20 observations. That's enough to see the pattern. Check a phase calendar before you start, and the [Moon phases virtual lab](/labs/moon-phases/) can fill gaps caused by cloudy weather.
 
 **Safety:** students should observe from home or another safe place with an adult's knowledge, never alone in the dark away from home, and never look at the Sun when searching for the daytime Moon.
 
-The power of this investigation is that students DISCOVER the pattern themselves from their own data, rather than being told "the Moon has 8 phases." The journal makes the learning personal: it's their sky, their drawings, their pattern.
+The power of this investigation is that students DISCOVER the pattern themselves from their own data, rather than being told "the Moon has 8 phases." The journal makes the learning personal: it's their sky, their drawings, their pattern. For the same reason, the lamp-and-ball model should come AFTER the observations, not before: let students find the pattern in real data, then explain it with the model.
 
 **EAL scaffold:** Drawing requires no English. The circles, shading, dates, and times are universal. The pattern emerges visually.

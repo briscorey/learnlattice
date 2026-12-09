@@ -48,10 +48,10 @@ sequences:
     grades: "Grades 6–8"
     length: "About 2 weeks"
     steps:
-      - { page: "/resources/grade-6-tessellation-explorer-investigation", why: "Why some shapes tessellate: angles at a point." }
-      - { page: "/resources/investigating-angle-sums-in-polygons", why: "From triangles to any polygon: a general rule." }
-      - { page: "/resources/impossible-shapes-geometry-investigation", why: "Does the angle rule still hold on a sphere?" }
-      - { page: "/resources/criterion-b-assessment-geometric-investigation", why: "The assessed Criterion B pack." }
+      - { page: "/resources/btc-area-vs-perimeter", why: "Low-floor opener: a shape investigation that practises the Criterion B habits (work systematically, tabulate, describe the pattern) without giving away any angle rule." }
+      - { page: "/resources/criterion-b-assessment-geometric-investigation", why: "The assessed Criterion B pack, set before any lesson states the polygon angle-sum rule: students discover it for themselves. They need only the triangle's 180° and what a diagonal is." }
+      - { page: "/resources/grade-6-tessellation-explorer-investigation", why: "After the assessment: consolidate the rule by finding each interior angle of a regular polygon, and which ones tessellate." }
+      - { page: "/resources/impossible-shapes-geometry-investigation", why: "Prove the triangle and polygon rules formally, then ask: does the angle rule still hold on a sphere?" }
   - title: "Similar triangles to Pythagoras"
     branch: "geometry"
     grades: "Grades 8–9"

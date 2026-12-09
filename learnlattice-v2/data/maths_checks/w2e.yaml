@@ -1,0 +1,111 @@
+# Batch 6 wave 2 (w2e): game teacher guides. Values computed from the games' own data and the pages' quizzes.
+- page: resources/fraction-fighter-game
+  what: Pizza with 8 slices, 3 + 2 eaten, fraction left
+  compute: "Fraction(8 - 3 - 2, 8)"
+  expect: "3/8"
+- page: resources/fraction-fighter-game
+  what: Half of a 3/4 cup recipe
+  compute: "Fraction(1, 2) * Fraction(3, 4)"
+  expect: "3/8"
+- page: resources/fraction-fighter-game
+  what: Battery from 2/5 to 4/5
+  compute: "Fraction(4, 5) - Fraction(2, 5)"
+  expect: "2/5"
+- page: resources/fraction-fighter-game
+  what: 2/5 of a class of 30
+  compute: "Fraction(2, 5) * 30"
+  expect: "12"
+- page: resources/fraction-fighter-game
+  what: Run 3/4 km then 1/2 km
+  compute: "Fraction(3, 4) + Fraction(1, 2)"
+  expect: "5/4"
+- page: resources/fraction-fighter-game
+  what: Tank 5/6 full, use 1/3
+  compute: "Fraction(5, 6) - Fraction(1, 3)"
+  expect: "1/2"
+- page: resources/fraction-fighter-game
+  what: Quiz 7, 1/2 + 1/3
+  compute: "Fraction(1, 2) + Fraction(1, 3)"
+  expect: "5/6"
+- page: resources/fraction-fighter-game
+  what: Exit ticket 2/3 + 1/4 in twelfths
+  compute: "Fraction(2, 3) + Fraction(1, 4)"
+  expect: "11/12"
+- page: resources/fraction-fighter-game
+  what: Ordering 1/2, 3/5, 2/3 in thirtieths (2/3 = 20/30)
+  compute: "Fraction(2, 3) * 30"
+  expect: "20"
+  contains: ["1/2 = 15/30", "3/5 = 18/30", "2/3 = 20/30"]
+- page: resources/density-dash-game
+  what: Quiz 6, 360 g in 400 cm³
+  compute: "360 / 400"
+  fmt: ".1f"
+  expect: "0.9"
+  contains: ["D = 360 ÷ 400 = 0.9 g/cm³"]
+- page: resources/density-dash-game
+  what: Quiz 7, mass of 15 cm³ of steel at 7.8 g/cm³
+  compute: "7.8 * 15"
+  fmt: ".0f"
+  expect: "117"
+- page: resources/density-dash-game
+  what: Quiz 8, volume of a 450 g stone at 2.5 g/cm³
+  compute: "450 / 2.5"
+  fmt: ".0f"
+  expect: "180"
+- page: resources/density-dash-game
+  what: Quiz 9, cube of side 4 cm and 320 g
+  compute: "320 / 4**3"
+  fmt: ".0f"
+  expect: "5"
+  contains: ["V = 4 × 4 × 4 = 64 cm³"]
+- page: resources/density-dash-game
+  what: Real gold bar density
+  compute: "1000 / 51.8"
+  fmt: ".1f"
+  expect: "19.3"
+- page: resources/density-dash-game
+  what: Fake gold bar density
+  compute: "1000 / 85"
+  fmt: ".1f"
+  expect: "11.8"
+- page: resources/density-dash-game
+  what: Boat overall density (700 kg in 800 litres)
+  compute: "(200 + 500) * 1000 / (800 * 1000)"
+  fmt: ".3f"
+  expect: "0.875"
+- page: resources/density-dash-game
+  what: Exit ticket, 150 g in 200 cm³
+  compute: "150 / 200"
+  fmt: ".2f"
+  expect: "0.75"
+- page: resources/density-dash-game
+  what: Iceberg fraction underwater in sea water (ice 0.92, sea water 1.03), about 90%
+  compute: "round(0.92 / 1.03 * 100, -1)"
+  fmt: ".0f"
+  expect: "90"
+  note: "0.92 / 1.03 = 89%, about 90%. Pinned so the old '92% of an iceberg' claim cannot return."
+  forbid: ["92% of an iceberg"]
+- page: resources/circuit-challenge-game
+  what: Two 3 V cells in series
+  compute: "3 + 3"
+  expect: "6"
+  contains: ["3 V + 3 V = 6 V"]
+- page: resources/circuit-challenge-game
+  what: Fuse rated 2 A with a 3 A lamp blows
+  contains: ["Because 3 A is more than 2 A, the fuse melts"]
+- page: resources/circuit-challenge-game
+  what: Question count per round (6 + 5 + 5 + 5) and bank size (8 + 6 + 10 + 6)
+  compute: "6 + 5 + 5 + 5"
+  expect: "21"
+  contains: ["bank of 30"]
+- page: resources/ecosystem-architect-game
+  what: Questions per round (6 + 4 + 5 + 5)
+  compute: "6 + 4 + 5 + 5"
+  expect: "20"
+  contains: ["The 19 organisms"]
+- page: resources/change-classifier-game
+  what: Question bank (10 + 10 + 8 + 8) and round (4 stages of 6)
+  compute: "10 + 10 + 8 + 8"
+  expect: "36"
+  contains: ["four stages of 6 questions"]
+  forbid: ["Xuanwu Lake"]

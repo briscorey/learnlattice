@@ -176,7 +176,7 @@ Got all five? Try the light-year investigation below. Missed one? Find the match
 <div class="xe-next">
 <a class="xe-card xe-card--main" href="/resources/how-far-is-a-light-year/"><i>Use it</i><b>Light-Year Distances</b><span>Build a light-year from the speed of light, and write it in standard form.</span></a>
 <a class="xe-card" href="/resources/understand-index-laws/"><i>Revise</i><b>Index laws explained</b><span>Why 10<sup>4</sup> × 10<sup>7</sup> = 10<sup>11</sup> and 10<sup>−4</sup> = 1 ÷ 10<sup>4</sup>, with animated blocks.</span></a>
-<a class="xe-card" href="/resources/how-big-is-the-solar-system-really/"><i>Use it</i><b>How Big Is the Solar System, Really?</b><span>Huge distances, scaled down to fit a school field.</span></a>
+<a class="xe-card" href="/resources/grade-6-solar-system-and-scale-companion-investigation-pack/"><i>Use it</i><b>How Big Is the Solar System, Really?</b><span>Huge distances, scaled down to fit a school field.</span></a>
 <a class="xe-card" href="/resources/how-many-grains-of-rice/"><i>Use it</i><b>How Many Grains of Rice Fill a Classroom?</b><span>An estimate in the billions: a natural place for standard form.</span></a>
 <a class="xe-card" href="/resources/the-power-of-doubling/"><i>Use it</i><b>The Power of Doubling</b><span>Watch numbers grow so fast that only powers can keep up.</span></a>
 </div>

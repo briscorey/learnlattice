@@ -78,12 +78,12 @@ differentiated:
   exceeding: "Show where the factor 8.4 comes from using the two wave speeds, and explain what would happen to your answer if the S-wave speed were really 3.2 km/s."
 seo_title: "Locate an Earthquake and Rank Plate Tectonics Evidence | Grade 7 MYP"
 seo_description: "Grade 7 earth science pack: triangulate an earthquake epicentre from P and S wave arrival times, then rank five pieces of evidence for plate tectonics. Data, answers and MYP Criteria A and C questions."
-lastmod: 2026-12-05
+lastmod: 2026-12-09
 ---
 
 ## Overview
 
-This pack practises the core skill of geology: building an explanation from indirect evidence. Investigation 1 locates an earthquake from seismograph data. Investigation 2 asks students to weigh up the evidence for plate tectonics. The [Reading the Seafloor pack](/resources/grade-8-plate-tectonic-theory-companion-investigation-pack/) extends the seafloor evidence with real calculations, and [The Earthquake Detective](/resources/the-earthquake-detective/) is a good follow-on.
+This pack practises the core skill of geology: building an explanation from indirect evidence. Investigation 1 locates an earthquake from seismograph data. Investigation 2 asks students to weigh up the evidence for plate tectonics. The [Reading the Seafloor pack](/resources/grade-8-plate-tectonic-theory-companion-investigation-pack/) extends the seafloor evidence with real calculations. Investigation 1 also includes a grid-map practice set, so students can practise locating an epicentre with a pair of compasses before or after the real data.
 
 ---
 
@@ -131,6 +131,28 @@ For these speeds, every second of gap means about 8.4 km of distance:
 **Q4:** The Cascadia earthquake of January 1700 is estimated at about magnitude 9. Each whole step in magnitude releases about 31.6 times more energy. If a magnitude 5 earthquake is 1 unit of energy, how many units did the 1700 earthquake release?
 
 **Answers for the teacher:** Seattle: 15 s, 126 km. Portland: 43 s, 361 km. Two stations give two circles that cross at two points, so the location is ambiguous; a third circle picks one. Victoria is closest because its P-wave arrived first and it had the smallest gap. Circles miss each other because wave speeds vary with rock type and depth, arrival times are read to the nearest second, and drawing radii on a map adds error. Q4: four steps, so 31.6 × 31.6 × 31.6 × 31.6 ≈ 1,000,000 units (10 to the power 6).
+
+### Second data set: the grid-map practice problem
+
+An earthquake happens offshore and nobody sees it, but three coastal seismograph stations record it. To keep the drawing simple, this practice set uses the rounded rule **distance (km) ≈ 8 × S-P gap (s)**, which is close enough for nearby earthquakes.
+
+Draw a grid map with a scale of 1 cm = 40 km. Mark the three stations at these grid positions (in km, measured east and north from the bottom-left corner): **A (420, 560)**, **B (60, 400)**, **C (300, 80)**.
+
+| Station | S-P gap | Distance from epicentre | Circle radius on map |
+|---|---|---|---|
+| A | 25 s | ? | ? |
+| B | 30 s | ? | ? |
+| C | 40 s | ? | ? |
+
+Calculate each distance, draw the circles with a pair of compasses (sharp points: carry them closed and keep them on the desk), and locate the epicentre.
+
+> **Teacher answer:** A 200 km (5 cm), B 240 km (6 cm), C 320 km (8 cm). The three circles meet at **(300, 400)**.
+
+### Extension: why three stations?
+
+With one station, you know the distance but not the direction: the epicentre could be anywhere on a circle. With two stations, the circles cross at two points, so there are two possibilities. With three stations, there is only one point where all three circles meet. Locating a point from distances like this is called **trilateration** (it is often loosely called triangulation).
+
+GPS works on a similar principle, but with satellites instead of seismograph stations and radio signals instead of seismic waves. Ask students why a GPS receiver needs a fourth satellite. (Answer: the receiver's clock is not accurate enough, so the fourth signal is used to correct its time.)
 
 ---
 

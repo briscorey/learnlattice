@@ -1,0 +1,301 @@
+# Batch 6 (w2b, December 2026): five maths pages upgraded to flagship level. Every number in their answers,
+# class data, simulation tables, sample responses and diagrams is recomputed here from the page's own data.
+
+# ---------------------------------------------------------------- btc-how-many-squares-on-a-chessboard
+- page: resources/btc-how-many-squares-on-a-chessboard
+  what: Part C table, k × k squares on an 8 × 8 board, (9 − k)²
+  compute: "tuple((9 - k)**2 for k in range(1, 9))"
+  fmt: "| How many | {0[0]} | {0[1]} | {0[2]} | {0[3]} | {0[4]} | {0[5]} | {0[6]} | {0[7]} |"
+  expect: "| How many | 64 | 49 | 36 | 25 | 16 | 9 | 4 | 1 |"
+- page: resources/btc-how-many-squares-on-a-chessboard
+  what: Totals for the 1 × 1 to 4 × 4 grids
+  compute: "tuple(sum(k * k for k in range(1, n + 1)) for n in range(1, 5))"
+  fmt: "{0[0]}, {0[1]}, {0[2]} and {0[3]}"
+  expect: "1, 5, 14 and 30"
+  contains: ["| 4 × 4 | 16 | 9 | 4 | 1 | **30** |"]
+- page: resources/btc-how-many-squares-on-a-chessboard
+  what: The 5 × 5 prediction
+  compute: "sum(k * k for k in range(1, 6))"
+  fmt: "25, 16, 9, 4, 1, total {}"
+  expect: "25, 16, 9, 4, 1, total 55"
+- page: resources/btc-how-many-squares-on-a-chessboard
+  what: Formula check n(n + 1)(2n + 1) ÷ 6 for n = 8
+  compute: "(8 * 9 * 17, 8 * 9 * 17 // 6)"
+  fmt: "8 × 9 × 17 ÷ 6 = {0[0]:,} ÷ 6 = {0[1]}"
+  expect: "8 × 9 × 17 ÷ 6 = 1,224 ÷ 6 = 204"
+  contains: ["3 × 4 × 7 ÷ 6 = 14", "4 × 5 × 9 ÷ 6 = 30"]
+- page: resources/btc-how-many-squares-on-a-chessboard
+  what: Squares on a 10 × 10 grid
+  compute: "10 * 11 * 21 // 6"
+  fmt: "10 × 11 × 21 ÷ 6 = **{}**"
+  expect: "10 × 11 × 21 ÷ 6 = **385**"
+- page: resources/btc-how-many-squares-on-a-chessboard
+  what: Smallest square grid with more than 1,000 squares (14 × 14, 1,015; 13 × 13 has 819)
+  compute: "(min(n for n in range(1, 50) if n * (n + 1) * (2 * n + 1) // 6 > 1000), 14 * 15 * 29 // 6, 13 * 14 * 27 // 6)"
+  fmt: "{0[0]} × {0[0]}, with {0[1]:,} squares (a 13 × 13 grid has only {0[2]})"
+  expect: "14 × 14, with 1,015 squares (a 13 × 13 grid has only 819)"
+- page: resources/btc-how-many-squares-on-a-chessboard
+  what: Rectangles on the chessboard, C(9, 2)², which equals the sum of the first eight cubes
+  compute: "math.comb(9, 2)**2 if math.comb(9, 2)**2 == sum(k**3 for k in range(1, 9)) else 0"
+  fmt: "36 × 36 = **{:,} rectangles**"
+  expect: "36 × 36 = **1,296 rectangles**"
+- page: resources/btc-how-many-squares-on-a-chessboard
+  what: Rectangles that are not squares
+  compute: "math.comb(9, 2)**2 - sum(k * k for k in range(1, 9))"
+  fmt: "1,296 − 204 = **{:,}**"
+  expect: "1,296 − 204 = **1,092**"
+- page: resources/btc-how-many-squares-on-a-chessboard
+  what: Squares on a 3 × 5 grid
+  compute: "sum((3 - k + 1) * (5 - k + 1) for k in range(1, 4))"
+  fmt: "15 + 8 + 3 = **{}** squares"
+  expect: "15 + 8 + 3 = **26** squares"
+
+# ---------------------------------------------------------------- three-act-the-coin-jar
+- page: resources/three-act-the-coin-jar
+  what: Act 3 machine count and value from the denomination counts
+  compute: "(380 + 320 + 300 + 260 + 230 + 140 + 130 + 90, 0.01 * 380 + 0.02 * 320 + 0.05 * 300 + 0.10 * 260 + 0.20 * 230 + 0.50 * 140 + 1.00 * 130 + 2.00 * 90)"
+  fmt: "There are {0[0]:,} coins in the jar, worth €{0[1]:.2f}."
+  expect: "There are 1,850 coins in the jar, worth €477.20."
+- page: resources/three-act-the-coin-jar
+  what: Scale reading agrees with the coins' real mass (ECB masses) plus the 1.15 kg jar, to the nearest 10 g
+  compute: "round(1.15 + (380 * 2.30 + 320 * 3.06 + 300 * 3.92 + 260 * 4.10 + 230 * 5.74 + 140 * 7.80 + 130 * 7.50 + 90 * 8.50) / 1000, 2)"
+  fmt: "the full jar reads **{:.2f} kg**"
+  expect: "the full jar reads **9.40 kg**"
+- page: resources/three-act-the-coin-jar
+  what: The coins' true mass quoted in the teaching notes
+  compute: "380 * 2.30 + 320 * 3.06 + 300 * 3.92 + 260 * 4.10 + 230 * 5.74 + 140 * 7.80 + 130 * 7.50 + 90 * 8.50"
+  fmt: "({:,.0f} g, rounded by the scales to 9.40 kg)"
+  expect: "(8,247 g, rounded by the scales to 9.40 kg)"
+- page: resources/three-act-the-coin-jar
+  what: The 100-coin scoop, its value and mass
+  compute: "(21 + 17 + 16 + 14 + 12 + 8 + 7 + 5, 0.01 * 21 + 0.02 * 17 + 0.05 * 16 + 0.10 * 14 + 0.20 * 12 + 0.50 * 8 + 1.00 * 7 + 2.00 * 5, 21 * 2.30 + 17 * 3.06 + 16 * 3.92 + 14 * 4.10 + 12 * 5.74 + 8 * 7.80 + 7 * 7.50 + 5 * 8.50)"
+  fmt: "The {0[0]} coins are worth **€{0[1]:.2f}** and weigh **{0[2]:.1f} g**."
+  expect: "The 100 coins are worth **€26.15** and weigh **446.7 g**."
+- page: resources/three-act-the-coin-jar
+  what: Strategy B, by mass (8,250 g of coins, sample average 4.467 g and €0.2615)
+  compute: "(8250 / 4.4672, 8250 / 4.4672 * 0.2615)"
+  fmt: "8,250 ÷ 4.467 ≈ **{0[0]:,.0f} coins**, worth about 1,847 × €0.2615 ≈ **€{0[1]:.0f}**"
+  expect: "8,250 ÷ 4.467 ≈ **1,847 coins**, worth about 1,847 × €0.2615 ≈ **€483**"
+- page: resources/three-act-the-coin-jar
+  what: Strategy C, by a 125 ml scoop of 100 coins
+  compute: "(math.pi * 36 * 20 / 125, math.pi * 36 * 20 / 125 * 100, math.pi * 36 * 20 / 125 * 26.15)"
+  fmt: "{0[0]:.1f} × 100 ≈ **{0[1]:,.0f} coins**, worth about 18.1 × €26.15 ≈ **€{0[2]:.0f}**"
+  expect: "18.1 × 100 ≈ **1,810 coins**, worth about 18.1 × €26.15 ≈ **€473**"
+- page: resources/three-act-the-coin-jar
+  what: Average coin volume in the scoop (cylinders from the ECB sizes)
+  compute: "sum(n * math.pi * (d / 20)**2 * (t / 10) for n, d, t in ((21, 16.25, 1.67), (17, 18.75, 1.67), (16, 21.25, 1.67), (14, 19.75, 1.93), (12, 22.25, 2.14), (8, 24.25, 2.38), (7, 23.25, 2.33), (5, 25.75, 2.20))) / 100"
+  fmt: "average coin has a volume of about {:.2f} cm³"
+  expect: "average coin has a volume of about 0.64 cm³"
+- page: resources/three-act-the-coin-jar
+  what: Strategy A, by volume with 60% packing and the sample's average coin volume
+  compute: "(math.pi * 720 * 0.6, math.pi * 720 * 0.6 / 0.643, math.pi * 720 * 0.6 / 0.643 * 0.2615)"
+  fmt: "{0[0]:,.0f} ÷ 0.643 ≈ **{0[1]:,.0f} coins**, worth about 2,111 × €0.2615 ≈ **€{0[2]:.0f}**"
+  expect: "1,357 ÷ 0.643 ≈ **2,111 coins**, worth about 2,111 × €0.2615 ≈ **€552**"
+- page: resources/three-act-the-coin-jar
+  what: The 1.2 cm³ guess
+  compute: "math.pi * 720 * 0.6 / 1.2"
+  fmt: "1,357 ÷ 1.2 ≈ **{:,.0f}** coins"
+  expect: "1,357 ÷ 1.2 ≈ **1,131** coins"
+- page: resources/three-act-the-coin-jar
+  what: Percentage error, by mass
+  compute: "(8250 * 26.15 / 446.72 - 477.20) / 477.20 * 100"
+  fmt: "| By mass | 1,847 | €483 | +{:.1f}% |"
+  expect: "| By mass | 1,847 | €483 | +1.2% |"
+- page: resources/three-act-the-coin-jar
+  what: Percentage error, by scoop
+  compute: "(477.20 - math.pi * 720 / 125 * 26.15) / 477.20 * 100"
+  fmt: "| By scoop | 1,810 | €473 | −{:.1f}% |"
+  expect: "| By scoop | 1,810 | €473 | −0.8% |"
+- page: resources/three-act-the-coin-jar
+  what: Percentage error, by volume
+  compute: "(math.pi * 720 * 0.6 / 0.643 * 0.2615 - 477.20) / 477.20 * 100"
+  fmt: "| By volume (60% packing) | 2,111 | €552 | +{:.1f}% |"
+  expect: "| By volume (60% packing) | 2,111 | €552 | +15.7% |"
+- page: resources/three-act-the-coin-jar
+  what: Real packing from the Act 3 counts (metal volume ÷ jar volume)
+  compute: "(lambda m: (m, m / (math.pi * 720) * 100))(sum(n * math.pi * (d / 20)**2 * (t / 10) for n, d, t in ((380, 16.25, 1.67), (320, 18.75, 1.67), (300, 21.25, 1.67), (260, 19.75, 1.93), (230, 22.25, 2.14), (140, 24.25, 2.38), (130, 23.25, 2.33), (90, 25.75, 2.20))))"
+  fmt: "{0[0]:,.0f} ÷ 2,262 ≈ **{0[1]:.1f}%**"
+  expect: "1,188 ÷ 2,262 ≈ **52.5%**"
+- page: resources/three-act-the-coin-jar
+  what: Sequel, the jar full of 2-euro coins at the same packing
+  compute: "(lambda m: (m / (math.pi * 1.2875**2 * 0.220), 2 * round(m / (math.pi * 1.2875**2 * 0.220))))(sum(n * math.pi * (d / 20)**2 * (t / 10) for n, d, t in ((380, 16.25, 1.67), (320, 18.75, 1.67), (300, 21.25, 1.67), (260, 19.75, 1.93), (230, 22.25, 2.14), (140, 24.25, 2.38), (130, 23.25, 2.33), (90, 25.75, 2.20))))"
+  fmt: "About {0[0]:,.0f} coins, so about €{0[1]:,}"
+  expect: "About 1,037 coins, so about €2,074"
+- page: resources/three-act-the-coin-jar
+  what: Sequel, the jar full of 1-cent coins at the same packing
+  compute: "(lambda m: (m / (math.pi * 0.8125**2 * 0.167), 0.01 * round(m / (math.pi * 0.8125**2 * 0.167))))(sum(n * math.pi * (d / 20)**2 * (t / 10) for n, d, t in ((380, 16.25, 1.67), (320, 18.75, 1.67), (300, 21.25, 1.67), (260, 19.75, 1.93), (230, 22.25, 2.14), (140, 24.25, 2.38), (130, 23.25, 2.33), (90, 25.75, 2.20))))"
+  fmt: "About {0[0]:,.0f} coins, so only €{0[1]:.2f}"
+  expect: "About 3,429 coins, so only €34.29"
+
+# ---------------------------------------------------------------- three-act-the-basketball-court
+- page: resources/three-act-the-basketball-court
+  what: Segment 1
+  compute: "math.hypot(14, 9)"
+  fmt: "√277 ≈ **{:.1f} m**"
+  expect: "√277 ≈ **16.6 m**"
+  contains: ["√277 ≈ 16.6 m", "√32 ≈ 5.7 m", "√100.25 ≈ 10.0 m", "She ran about 32.3 metres"]
+- page: resources/three-act-the-basketball-court
+  what: Segment 2
+  compute: "math.hypot(4, 4)"
+  fmt: "√32 ≈ **{:.1f} m**"
+  expect: "√32 ≈ **5.7 m**"
+- page: resources/three-act-the-basketball-court
+  what: Segment 3
+  compute: "math.hypot(10, 0.5)"
+  fmt: "√100.25 ≈ **{:.1f} m**"
+  expect: "√100.25 ≈ **10.0 m**"
+- page: resources/three-act-the-basketball-court
+  what: Total of the three segments and the comparison with the 28 m court
+  compute: "(math.hypot(14, 9) + math.hypot(4, 4) + math.hypot(10, 0.5), (math.hypot(14, 9) + math.hypot(4, 4) + math.hypot(10, 0.5)) / 28)"
+  fmt: "about 15% further (32.3 ÷ 28 ≈ {0[1]:.2f})"
+  expect: "about 15% further (32.3 ÷ 28 ≈ 1.15)"
+- page: resources/three-act-the-basketball-court
+  what: Court diagonal
+  compute: "math.hypot(28, 15)"
+  fmt: "√1,009 ≈ **{:.1f} m**"
+  expect: "√1,009 ≈ **31.8 m**"
+- page: resources/three-act-the-basketball-court
+  what: Straight start-to-finish line and the extra the zig-zag cost
+  compute: "(math.hypot(28, 4.5), math.hypot(14, 9) + math.hypot(4, 4) + math.hypot(10, 0.5) - math.hypot(28, 4.5), (math.hypot(14, 9) + math.hypot(4, 4) + math.hypot(10, 0.5)) / math.hypot(28, 4.5) * 100 - 100)"
+  fmt: "32.3 − {0[0]:.1f} ≈ **{0[1]:.1f} m**, about {0[2]:.0f}% extra"
+  expect: "32.3 − 28.4 ≈ **4.0 m**, about 14% extra"
+- page: resources/three-act-the-basketball-court
+  what: Detour around the defender
+  compute: "math.hypot(4, 4) + math.hypot(10, 0.5) - math.hypot(14, 4.5)"
+  fmt: "the defender cost her about **{:.1f} m**"
+  expect: "the defender cost her about **1.0 m**"
+- page: resources/three-act-the-basketball-court
+  what: Run to the point under the basket (26.425, 7.5)
+  compute: "math.hypot(14, 9) + math.hypot(4, 4) + math.hypot(8.425, 0.5)"
+  fmt: "the point under the basket is about **{:.1f} m**"
+  expect: "the point under the basket is about **30.7 m**"
+- page: resources/three-act-the-basketball-court
+  what: Time at 6 m/s
+  compute: "(math.hypot(14, 9) + math.hypot(4, 4) + math.hypot(10, 0.5)) / 6"
+  fmt: "32.3 ÷ 6 ≈ **{:.1f} s**"
+  expect: "32.3 ÷ 6 ≈ **5.4 s**"
+- page: resources/three-act-the-basketball-court
+  what: Sequel, the run stretched to an NBA court (28.65 m × 15.24 m)
+  compute: "(lambda fx, fy: math.hypot(14 * fx, 9 * fy) + math.hypot(4 * fx, 4 * fy) + math.hypot(10 * fx, 0.5 * fy))(28.65 / 28, 15.24 / 15)"
+  fmt: "(About {:.1f} m.)"
+  expect: "(About 33.0 m.)"
+- page: resources/three-act-the-basketball-court
+  what: Sequel, the shortest route that touches the sideline, by reflecting the finish in y = 15
+  compute: "(12 / 19.5 * 28, math.hypot(28, 19.5), math.hypot(12 / 19.5 * 28, 12) + math.hypot(28 - 12 / 19.5 * 28, 7.5))"
+  fmt: "at about x = {0[0]:.1f} m, and the run is √(28² + 19.5²) ≈ {0[1]:.1f} m"
+  expect: "at about x = 17.2 m, and the run is √(28² + 19.5²) ≈ 34.1 m"
+
+# ---------------------------------------------------------------- is-this-die-cheating-probability-investigation
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Table 1, fair dice out of 1,000 by total distance from 10 in 60 rolls (exact multinomial DP)
+  compute: "[g := [[1.0 if d == 0 else 0.0 for d in range(101)]] + [[0.0] * 101 for t in range(60)]] and [g := [[sum(g[t - c][d - abs(c - 10)] / math.factorial(c) for c in range(t + 1) if d >= abs(c - 10)) for d in range(101)] for t in range(61)] for face in range(6)] and tuple(round(1000 * math.factorial(60) / 6**60 * sum(g[60][x:])) for x in (10, 14, 16, 18, 20, 22, 24, 26, 28))"
+  fmt: "| Fair dice out of 1,000 | {0[0]} | {0[1]} | {0[2]} | {0[3]} | {0[4]} | {0[5]} | {0[6]} | {0[7]} | {0[8]} |"
+  expect: "| Fair dice out of 1,000 | 845 | 534 | 368 | 229 | 130 | 67 | 32 | 14 | 5 |"
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Group C's distance of 8, below the printed columns (exact)
+  compute: "[g := [[1.0 if d == 0 else 0.0 for d in range(101)]] + [[0.0] * 101 for t in range(60)]] and [g := [[sum(g[t - c][d - abs(c - 10)] / math.factorial(c) for c in range(t + 1) if d >= abs(c - 10)) for d in range(101)] for t in range(61)] for face in range(6)] and round(1000 * math.factorial(60) / 6**60 * sum(g[60][8:]))"
+  fmt: "| C | 8 | {} | 12 | 977 | Very ordinary |"
+  expect: "| C | 8 | 939 | 12 | 977 | Very ordinary |"
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Table 2, fair dice out of 1,000 by biggest face count in 60 rolls (exact)
+  compute: "(lambda P: tuple(round(1000 * (1 - math.factorial(60) / 6**60 * P(m))) for m in (14, 15, 16, 17, 18, 19, 20)))(lambda m: [h := [1.0] + [0.0] * 60] and [h := [sum(h[t - c] / math.factorial(c) for c in range(min(t, m - 1) + 1)) for t in range(61)] for f in range(6)] and h[60])"
+  fmt: "| Fair dice out of 1,000 | {0[0]} | {0[1]} | {0[2]} | {0[3]} | {0[4]} | {0[5]} | {0[6]} |"
+  expect: "| Fair dice out of 1,000 | 603 | 368 | 199 | 98 | 45 | 19 | 7 |"
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Biggest counts of 12 and 13 (groups C and D), below the printed columns (exact)
+  compute: "(lambda P: tuple(round(1000 * (1 - math.factorial(60) / 6**60 * P(m))) for m in (12, 13)))(lambda m: [h := [1.0] + [0.0] * 60] and [h := [sum(h[t - c] / math.factorial(c) for c in range(min(t, m - 1) + 1)) for t in range(61)] for f in range(6)] and h[60])"
+  fmt: "| D | 10 | 845 | 13 | {0[1]} | Ordinary |"
+  expect: "| D | 10 | 845 | 13 | 841 | Ordinary |"
+  contains: ["| C | 8 | 939 | 12 | 977 | Very ordinary |"]
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Group E (illustrative, seed 2026) sums to 60, distance 24, biggest count 17
+  compute: "(sum([11, 3, 12, 5, 12, 17]), sum(abs(x - 10) for x in [11, 3, 12, 5, 12, 17]), max([11, 3, 12, 5, 12, 17]))"
+  fmt: "| E | {0[1]} | 32 | {0[2]} | 98 | Suspicious |"
+  expect: "| E | 24 | 32 | 17 | 98 | Suspicious |"
+  contains: ["| E | 11 | 3 | 12 | 5 | 12 | 17 |"]
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Groups A, B and F (illustrative) total distances and biggest counts; every group sums to 60
+  compute: "(tuple((sum(abs(x - 10) for x in r), max(r)) for r in ([9, 7, 10, 14, 13, 7], [7, 7, 14, 12, 8, 12], [5, 11, 10, 13, 7, 14])), all(sum(r) == 60 for r in ([9, 7, 10, 14, 13, 7], [7, 7, 14, 12, 8, 12], [12, 9, 7, 11, 11, 10], [7, 11, 11, 9, 13, 9], [11, 3, 12, 5, 12, 17], [5, 11, 10, 13, 7, 14])))"
+  fmt: "| A | {0[0][0][0]} | 534 | {0[0][0][1]} | 603 | Ordinary |"
+  expect: "| A | 14 | 534 | 14 | 603 | Ordinary |"
+  contains: ["| B | 16 | 368 | 14 | 603 | Ordinary |", "| F | 16 | 368 | 14 | 603 | Ordinary |", "| A | 9 | 7 | 10 | 14 | 13 | 7 |", "| B | 7 | 7 | 14 | 12 | 8 | 12 |", "| C | 12 | 9 | 7 | 11 | 11 | 10 |", "| D | 7 | 11 | 11 | 9 | 13 | 9 |", "| F | 5 | 11 | 10 | 13 | 7 | 14 |"]
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Pooled groups A to D (240 rolls)
+  compute: "tuple(a + b + c + d for a, b, c, d in zip([9, 7, 10, 14, 13, 7], [7, 7, 14, 12, 8, 12], [12, 9, 7, 11, 11, 10], [7, 11, 11, 9, 13, 9]))"
+  fmt: "Pooled A to D: {0[0]}, {0[1]}, {0[2]}, {0[3]}, {0[4]} and {0[5]}"
+  expect: "Pooled A to D: 35, 34, 42, 46, 45 and 38"
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Central 95% range for one face in 240 rolls of a fair die
+  compute: "(min([k for k in range(241) if sum(math.comb(240, i) * (1/6)**i * (5/6)**(240 - i) for i in range(k + 1)) > 0.025]), min([k for k in range(241) if sum(math.comb(240, i) * (1/6)**i * (5/6)**(240 - i) for i in range(k + 1)) >= 0.975]))"
+  fmt: "the plausible range for each face is {0[0]}–{0[1]}"
+  expect: "the plausible range for each face is 29–52"
+  contains: ["35, 33, 36, 36, 42 and 58"]
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Fair dice out of 1,000 with 58 or more sixes in 240 rolls
+  compute: "round(1000 * sum(math.comb(240, i) * (1/6)**i * (5/6)**(240 - i) for i in range(58, 241)))"
+  fmt: "about {} fair dice in 1,000 would give 58 or more sixes"
+  expect: "about 2 fair dice in 1,000 would give 58 or more sixes"
+- page: resources/is-this-die-cheating-probability-investigation
+  what: The 53-sixes-in-240 rule, fair die and loaded die (6 with probability 2/7)
+  compute: "tuple(round(1000 * sum(math.comb(240, i) * p**i * (1 - p)**(240 - i) for i in range(53, 241))) for p in (1/6, 2/7))"
+  fmt: "A fair die does this only about {0[0]} times in 1,000 (1.8%), while the loaded die does it about {0[1]} times in 1,000"
+  expect: "A fair die does this only about 18 times in 1,000 (1.8%), while the loaded die does it about 991 times in 1,000"
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Loaded die reaching a total distance of 24 or more in 60 rolls, out of 1,000
+  compute: "[g := [[1.0 if d == 0 else 0.0 for d in range(101)]] + [[0.0] * 101 for t in range(60)]] and [g := [[sum(g[t - c][d - abs(c - 10)] * p**c / math.factorial(c) for c in range(t + 1) if d >= abs(c - 10)) for d in range(101)] for t in range(61)] for p in (1/7, 1/7, 1/7, 1/7, 1/7, 2/7)] and (round(1000 * math.factorial(60) * sum(g[60][24:])), 1000 - round(1000 * math.factorial(60) * sum(g[60][24:])))"
+  fmt: "only about {0[0]} times in 1,000"
+  expect: "only about 273 times in 1,000"
+  contains: ["misses the loaded die about 727 times in 1,000", "only reaches 24 about 273 times in 1,000"]
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Exactly 10 of each face, about once in 13,400 fair experiments
+  compute: "6**60 * math.factorial(10)**6 / math.factorial(60)"
+  tol: 20
+  expect: "13,400"
+  contains: ["Exactly 10 of each happens about once in every 13,400 fair experiments"]
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Chance that at least one of 30 fair dice reaches a distance of 24 (single-die chance 0.0315)
+  compute: "1 - (1 - 0.031524)**30"
+  fmt: "reaches 24 or more is about {:.0%}"
+  expect: "reaches 24 or more is about 62%"
+- page: resources/is-this-die-cheating-probability-investigation
+  what: Chi-squared language is gone from the student-facing task
+  forbid: ["chi-squared test compares", "critical threshold"]
+
+# ---------------------------------------------------------------- impossible-shapes-geometry-investigation
+- page: resources/impossible-shapes-geometry-investigation
+  what: Polygon angle sums (n − 2) × 180° in the answer table
+  compute: "tuple((n - 2) * 180 for n in (4, 5, 6, 8))"
+  fmt: "| Octagon | 8 | 6 | {0[3]:,}° |"
+  expect: "| Octagon | 8 | 6 | 1,080° |"
+  contains: ["| Quadrilateral | 4 | 2 | 360° |", "| Pentagon | 5 | 3 | 540° |", "| Hexagon | 6 | 4 | 720° |"]
+- page: resources/impossible-shapes-geometry-investigation
+  what: Regular pentagon and decagon angles
+  compute: "(540 // 5, 1440 // 10)"
+  fmt: "540° ÷ 5 = **{0[0]}°**. Regular decagon: 1,440° ÷ 10 = **{0[1]}°**"
+  expect: "540° ÷ 5 = **108°**. Regular decagon: 1,440° ÷ 10 = **144°**"
+- page: resources/impossible-shapes-geometry-investigation
+  what: The polygon with every angle 170° has 36 sides
+  compute: "(360 // (180 - 170), (36 - 2) * 180 // 36)"
+  fmt: "360 ÷ 10 = **{0[0]} sides**. Check: (36 − 2) × 180° ÷ 36 = {0[1]}°"
+  expect: "360 ÷ 10 = **36 sides**. Check: (36 − 2) × 180° ÷ 36 = 170°"
+- page: resources/impossible-shapes-geometry-investigation
+  what: Lune triangles on a sphere, angle sum 90 + 90 + θ and the fraction θ/720 (Girard)
+  compute: "tuple((180 + t, t, fractions.Fraction(t, 720)) for t in (90, 45, 30, 60))"
+  fmt: "| 60° | {0[3][0]}° | {0[3][1]}° | {0[3][2]} |"
+  expect: "| 60° | 240° | 60° | 1/12 |"
+  contains: ["| 90° | 270° | 90° | 1/8 |", "| 45° | 225° | 45° | 1/16 |", "| 30° | 210° | 30° | 1/24 |"]
+- page: resources/impossible-shapes-geometry-investigation
+  what: Quick check, a triangle covering 1/16 of the sphere
+  compute: "180 + 720 // 16"
+  fmt: "180° + 720° × 1/16 = 180° + 45° = {}°"
+  expect: "180° + 720° × 1/16 = 180° + 45° = 225°"
+- page: resources/impossible-shapes-geometry-investigation
+  what: Earth's surface (r = 6,371 km)
+  compute: "4 * math.pi * 6371**2 / 1e6"
+  fmt: "4π × 6,371² ≈ {:.0f} million km²"
+  expect: "4π × 6,371² ≈ 510 million km²"
+- page: resources/impossible-shapes-geometry-investigation
+  what: Angle excess of a 1,000 km² triangle on Earth
+  compute: "(720 * 1000 / (4 * math.pi * 6371**2), 720 * 1000 / (4 * math.pi * 6371**2) * 3600)"
+  fmt: "≈ **{0[0]:.4f}°**, about {0[1]:.0f} seconds of arc"
+  expect: "≈ **0.0014°**, about 5 seconds of arc"

@@ -1,7 +1,7 @@
 ---
-title: "Pace Out the Solar System: Scale Model Investigation (Grade 6)"
+title: "How Big Is the Solar System, Really? Pace Out a Scale Model (Grade 6)"
 date: 2026-01-27
-description: "A Grade 6 space investigation. Students build a scale model of the Solar System on the school field, calculate the scaled distances and sizes, and discover how empty space really is. Data table, worked scaling and MYP Criteria A and C questions."
+description: "How big is the Solar System, really? A Grade 6 space investigation: students build a scale model of the Solar System on the school field, calculate the scaled distances and sizes, and discover how empty space really is. Two scales, data tables, worked scaling and MYP Criteria A and C questions."
 hook: "If the Earth were the size of a grain of sand, how far away would Neptune be?"
 subjects:
   - "Space Science"
@@ -33,8 +33,8 @@ related_concepts:
 global-contexts:
   - "Orientation in Space and Time"
 statement_of_inquiry: "Scale models reveal relationships in the Solar System that pictures in books hide."
-seo_title: "Solar System Scale Model on the School Field: Grade 6 | MYP Science"
-seo_description: "Grade 6 Solar System scale model: 1 AU = 2 m, planet distances paced out on the field, scaled sizes of the Sun and Earth, and MYP Criteria A and C questions."
+seo_title: "How Big Is the Solar System, Really? Solar System Scale Model (Grade 6)"
+seo_description: "How big is the Solar System? Build a scale model on the school field: 1 AU = 2 m for distances, a beach-ball Sun for planet sizes, answer keys and MYP Criteria A and C questions."
 teacher_moves:
   - title: "Show the textbook picture first"
     description: "Start with a typical Solar System poster, with planets lined up close together and nearly the same size. Ask what is wrong with it. Students rarely notice until they have paced out the real scale."
@@ -73,12 +73,12 @@ differentiated:
   approaching: "Use the completed table and place the planet cards on the field with a trundle wheel or measuring tape."
   meeting: "Calculate every scaled distance yourself, then pace or measure them out."
   exceeding: "Calculate the scaled diameter of each planet too, and explain why one scale cannot show both sizes and distances on a poster."
-lastmod: 2026-12-05
+lastmod: 2026-12-09
 ---
 
 ## Overview
 
-This investigation turns the numbers in [How Big Is the Solar System, Really?](/resources/how-big-is-the-solar-system-really/) into a model students can walk through. It pairs with the [Mass and Weight on Different Worlds virtual lab](/labs/planet-weight/), and the [Scaling the Solar System IDU](/resources/scaling-the-solar-system-idu/) takes the maths further.
+How big is the Solar System, really? Every textbook diagram shows the planets close together, almost touching. In reality the Solar System is almost entirely empty space, and this investigation turns the numbers into a model students can walk through. It pairs with the [Mass and Weight on Different Worlds virtual lab](/labs/planet-weight/), and the [Scaling the Solar System IDU](/resources/scaling-the-solar-system-idu/) takes the maths further.
 
 **Question:** If the Sun and planets were shrunk so that the Earth is 2 m from the Sun, where would each planet be, and how big would it be?
 
@@ -86,6 +86,7 @@ This investigation turns the numbers in [How Big Is the Solar System, Really?](/
 
 - Measuring tape or trundle wheel (at least 30 m; pace out the rest), nine labelled cards or cones
 - A 2 cm bead for the Sun, a grain of sand stuck to a card for the Earth
+- For the second scale (optional): a beach ball about 30 cm across, and a peppercorn and a marble for the Earth and Jupiter
 - A field or long corridor about 60 m long
 
 ## The data
@@ -125,6 +126,31 @@ Scale: **1 AU = 2 m**. The Sun's diameter is 1.39 million km and 1 AU is 149.6 m
 6. Suggest how you could change the model to show the planet sizes better, and explain what you would lose.
 
 **Answers for the teacher:** the inner four planets fit inside about 3 m; the outer four spread over the next 57 m, with the biggest gap (21.8 m) between Uranus and Neptune. The model shows distances well but the planets are too small to see, it shows a line rather than orbits, and the planets are never lined up like this in reality.
+
+## How big is the Solar System with a beach-ball Sun?
+
+The 1 AU = 2 m scale shows distances well, but the planets become too small to see. A second scale shows the planet sizes too (and answers question 6). Make the Sun a beach ball 30 cm across. For a feel of the numbers first: if the Earth were a 2 cm marble, Jupiter would be about the size of a basketball and the Sun a ball taller than you, 235 metres away.
+
+The scale factor for a 30 cm Sun is
+
+$$\text{Scale} = \frac{0.3 \text{ m}}{1{,}391{,}000{,}000 \text{ m}} \approx 1 : 4{,}637{,}000{,}000$$
+
+so every real size and distance is divided by 4,637,000,000.
+
+| Planet | Real diameter | Model size | Real distance from Sun | Model distance |
+|---|---|---|---|---|
+| Mercury | 4,879 km | ? mm | 58 million km | ? m |
+| Venus | 12,104 km | ? mm | 108 million km | ? m |
+| Earth | 12,742 km | ? mm | 150 million km | ? m |
+| Mars | 6,779 km | ? mm | 228 million km | ? m |
+| Jupiter | 139,820 km | ? mm | 778 million km | ? m |
+| Saturn | 116,460 km | ? mm | 1,434 million km | ? m |
+
+At this scale the Earth is a ball under 3 mm across, the size of a peppercorn, 32 metres from the beach-ball Sun. Jupiter is a 3 cm marble, 168 metres away. Saturn is nearly 310 metres away, and Neptune almost a kilometre (about 970 m).
+
+Take the class outside, put the beach ball at one end of the school grounds and walk the distances. Most schools run out of space around Jupiter. That IS the lesson.
+
+> **Teacher answer key** (model size = real size ÷ 4,637,000,000): Mercury 1.1 mm, 12.5 m; Venus 2.6 mm, 23.3 m; Earth 2.7 mm, 32.4 m; Mars 1.5 mm, 49.2 m; Jupiter 30.2 mm, 167.8 m; Saturn 25.1 mm, 309.3 m. Beyond the table: Uranus about 620 m, Neptune about 970 m.
 
 ## Safety
 

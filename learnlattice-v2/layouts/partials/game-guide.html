@@ -1,7 +1,7 @@
 {{- /* Teacher guide under a game, for game pages with a `game_card` front-matter block (Cell Explorer first).
      A colourful summary card (animated cell, chips, what students do, how to run it, curriculum links, buttons to
      the recording sheet and related labs), then the page's own content in full. Context: the page.
-     game_card keys: time, steps (3), run ("0–8 min: ..." items), curriculum (short strings),
+     game_card keys: visual (game-guide-<visual>.html, default cell), caption, time, steps (3), run ("0–8 min: ..." items), curriculum (short strings),
      links ({label, url, note}). The Word download shows only when pack_docx exists. */ -}}
 {{- $gc := .Params.game_card -}}
 {{- $grades := slice -}}
@@ -53,6 +53,26 @@ html.dark .gg-cell-bg{fill:#0b1730}
 .gg-drift{animation:ggDrift 6s ease-in-out infinite}
 @keyframes ggDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-3px)}}
 @media (prefers-reduced-motion:reduce){.gg-pulse,.gg-drift{animation:none}}
+.gg-kit{max-width:1100px;margin:28px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:700px){.gg-kit{grid-template-columns:1fr}}
+.gg-kbox{border-radius:20px;padding:18px 20px;background:var(--gg-paper);box-shadow:0 6px 20px rgba(20,33,61,.08);border-top:6px solid var(--gg-k)}
+.gg-kbox h3{font:700 13px/1.2 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gg-k);margin:0 0 10px}
+.gg-kbox p,.gg-kbox li{font-size:14.5px;line-height:1.55;margin:0 0 8px}
+.gg-kbox ul,.gg-kbox ol{margin:0;padding-left:20px}
+.gg-kwarm{--gg-k:#0E9F8E}.gg-kexit{--gg-k:#C0186A}
+.gg-kmyth{--gg-k:#E0533D;grid-column:1/-1}
+.gg-myths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;list-style:none;margin:0;padding:0!important}
+.gg-myths li{border-radius:14px;padding:12px 14px;background:rgba(224,83,61,.07);margin:0}
+.gg-myths b{display:block;color:#B3341F;margin-bottom:4px}
+.gg-myths span{display:block;font-size:13.5px;color:var(--gg-muted);margin-bottom:6px}
+.gg-myths em{display:block;font-style:normal;color:#0B6B60;font-weight:600}
+html.dark .gg-myths b{color:#ff9d8a}html.dark .gg-myths em{color:#5eead4}
+.gg-kdiff{--gg-k:#6C5CE7;grid-column:1/-1}
+.gg-diff{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.gg-diff div{border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;background:var(--gg-t)}
+.gg-diff b{display:block;margin-bottom:4px;color:var(--gg-c)}
+.gg-diff .a{--gg-t:rgba(14,159,142,.1);--gg-c:#0B7E71}.gg-diff .m{--gg-t:rgba(108,92,231,.1);--gg-c:#5A4BD1}.gg-diff .e{--gg-t:rgba(192,24,106,.09);--gg-c:#A0145A}
+html.dark .gg-diff b{color:#EEF2F6}
 .gg-body{max-width:860px;margin:40px auto 0}
 .gg-body h2{margin-top:44px}
 .gg .gg-body table{display:table;width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
@@ -79,8 +99,8 @@ html.dark .gg-cell-bg{fill:#0b1730}
       </ol>
     </div>
     <figure class="gg-vis">
-      {{ partial "game-guide-cell.html" . }}
-      <figcaption>The ten parts of the cell students explore, in the game's colours</figcaption>
+      {{ partial (printf "game-guide-%s.html" ($gc.visual | default "cell")) . }}
+      <figcaption>{{ $gc.caption | default "The ten parts of the cell students explore, in the game's colours" }}</figcaption>
     </figure>
     <div style="grid-column:1/-1">
       <h3 class="gg-label">Run it in class</h3>
@@ -95,6 +115,16 @@ html.dark .gg-cell-bg{fill:#0b1730}
       </div>
     </div>
   </div>
+  {{- /* Teacher kit from front matter (warmup, misconceptions, differentiated, exit_ticket), when a game page has them */ -}}
+  {{- $p := .Params -}}
+  {{- if or $p.warmup $p.misconceptions $p.differentiated $p.exit_ticket }}
+  <div class="gg-kit">
+    {{ with $p.warmup }}<div class="gg-kbox gg-kwarm"><h3>Warm-up</h3><p>{{ . | markdownify }}</p></div>{{ end }}
+    {{ with $p.exit_ticket }}<div class="gg-kbox gg-kexit"><h3>Exit ticket</h3><ol>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ol></div>{{ end }}
+    {{ with $p.misconceptions }}<div class="gg-kbox gg-kmyth"><h3>Misconceptions this game targets</h3><ul class="gg-myths">{{ range . }}<li><b>{{ .myth | markdownify }}</b>{{ with .why }}<span>{{ . | markdownify }}</span>{{ end }}<em>{{ .truth | markdownify }}</em></li>{{ end }}</ul></div>{{ end }}
+    {{ with $p.differentiated }}<div class="gg-kbox gg-kdiff"><h3>Differentiation</h3><div class="gg-diff">{{ with .approaching }}<div class="a"><b>Approaching</b>{{ . | markdownify }}</div>{{ end }}{{ with .meeting }}<div class="m"><b>Meeting</b>{{ . | markdownify }}</div>{{ end }}{{ with .exceeding }}<div class="e"><b>Exceeding</b>{{ . | markdownify }}</div>{{ end }}</div></div>{{ end }}
+  </div>
+  {{- end }}
   <div class="gg-body resource-content">
     {{ .Content }}
   </div>

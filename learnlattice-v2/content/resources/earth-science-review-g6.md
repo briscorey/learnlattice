@@ -28,7 +28,7 @@ game_url: "/games/revision/earth-science-g6.html?embed=1"
 seo_title: "MYP Earth Science Revision Quiz | Grade 6 | Free 50-Question Review"
 seo_description: "Free interactive MYP Grade 6 Earth Science revision quiz. 50 questions across 5 stages covering Earth's layers, convection, plate tectonics, continental drift, volcanoes, and earthquakes. Instant feedback."
 revision: true
-lastmod: 2026-12-05
+lastmod: 2026-12-09
 ---
 
 ## How to Use This Review
@@ -65,4 +65,4 @@ This review supports **Criterion A (Knowing and Understanding)** by testing reca
 
 ### What to Do Next
 
-After completing this review, try the **[Tectonic Puzzle Game](/resources/tectonic-puzzle-game/)** for a more interactive exploration, or read **[The Earthquake Detective](/resources/the-earthquake-detective/)** investigation.
+After completing this review, try the **[Tectonic Puzzle Game](/resources/tectonic-puzzle-game/)** for a more interactive exploration, or try locating an earthquake in the **[Earth's Dynamic Crust investigation pack](/resources/grade-7-earths-dynamic-crust-companion-investigation-pack/)**.

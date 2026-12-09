@@ -1,6 +1,22 @@
 # Merge and retire audit: non-flagship resource pages (December 2026)
 
-Status: **proposal only**. Nothing in this document has been applied. No content page, redirect or `hugo.toml` entry was changed on this branch. The owner approves, edits or rejects each line before any work starts.
+Status: **partly applied**. The owner approved the five high-confidence merges (M1 to M5) and the geometry sequence fix; they were applied on 2026-12-09 (see "Applied 2026-12-09" below). The medium-confidence merges (M6 to M10) and the hidden-shell retirements (section 6) are still proposals and have **not** been applied.
+
+## Applied 2026-12-09
+
+**Merges (source file deleted, 301 added to `static/_redirects`, maths_checks pins moved to the target):**
+
+- **M1** `moon-journal` → `grade-6-moon-journal-investigation`. Carried over: the journal table with "direction of bright side" and "position in sky" columns; the Northern/Southern Hemisphere left-right note; the lamp, ball and head model (placed after the observations, with a teaching note saying so); the "month comes from Moon" note; "start at new Moon, switch to the morning sky after full Moon" tips. Updated `content/labs/moon-phases.md` (`lessons:`). Pin moved in `data/maths_checks/s2.yaml`.
+- **M2** `the-rock-story` → `grade-6-rock-detectives-investigation`. Carried over: Part D "Write the Rock's Story" (rock biography through at least three rock-cycle stages, with an EAL note); the scratch-test safety lines (scratch away from your body, handle the nail point carefully, never taste or lick rocks); the "label the rocks with letters, do not name the types" tip. Pin moved in `s2.yaml`.
+- **M3** `the-earthquake-detective` → `grade-7-earths-dynamic-crust-companion-investigation-pack`. Carried over: the grid-map practice problem as a second data set (stations (420, 560), (60, 400), (300, 80); answer (300, 400), using the rounded 8 km per second rule) and the "why three stations" and GPS trilateration extension. Updated the in-body links in `earth-science-review-g6.md` and in the target's overview. Pins moved in `s2.yaml`.
+- **M4** `investigating-angle-sums-in-polygons` → `criterion-b-assessment-geometric-investigation`. Carried over: Phase 4 as extension question (g) (each interior angle of a regular polygon, and why regular pentagons do not tile), with its answer in the marking guide; Word pack regenerated. Updated `data/soi_examples.yaml` (m12 link), removed the `shell-thin` entry from `tools/content_lint_allow.yaml`, replaced the `c.yaml` pins with one pin on the carried-over extension.
+- **M5** `how-big-is-the-solar-system-really` → `grade-6-solar-system-and-scale-companion-investigation-pack`. Carried over: the beach-ball scale (Sun 30 cm, 1 : 4,637,000,000) with the size-and-distance table and full answer key, as a second scale that shows planet sizes; the 2 cm marble Earth teaser; "most schools run out of space around Jupiter". To keep the search intent (about 380 impressions a quarter), the target's title is now "How Big Is the Solar System, Really? Pace Out a Scale Model (Grade 6)", its `seo_title` "How Big Is the Solar System, Really? Solar System Scale Model (Grade 6)", its description and `seo_description` open with "How big is the Solar System", and the new section heading is "How big is the Solar System with a beach-ball Sun?". Updated the in-body links in the target and in `understand-standard-form.md`. Pins moved in `s2.yaml`.
+
+**Geometry sequence** (`content/sequences/_index.md`, "Angles and shape"): the step that taught the polygon rule is gone, and the assessed investigation now comes before every step that states the rule. New order: (1) `btc-area-vs-perimeter`, a low-floor shape investigation that practises the Criterion B habits without any angle rule; (2) `criterion-b-assessment-geometric-investigation`, the assessed pack where students discover the rule; (3) `grade-6-tessellation-explorer-investigation`, which consolidates the rule (interior angles of regular polygons, which ones tessellate); (4) `impossible-shapes-geometry-investigation`, formal proofs and the sphere. The tessellation and Impossible Shapes pages both state (n − 2) × 180°, so both now come after the assessment.
+
+**Title protection (search traffic), outside the audit:** `which-fractions-terminate` is titled "Which Fractions Terminate? Terminating and Recurring Decimals (Grades 6–7)" (title and `seo_title`; the criterion is dropped from the title because the maths title rule caps titles at 75 characters, and Criterion B stays in the tags and `seo_description`). `density-and-floating-investigation` is titled "Density and Floating: The Sinking Orange Investigation (Grades 6–7)", `seo_title` "Density and Floating: The Sinking Orange (Sink or Float Lab) | Grades 6–7". Both pages' Word packs were regenerated, and new pins in `data/maths_checks/w1c.yaml` and `w1a.yaml` keep the search phrase at the start of both titles.
+
+**Not applied:** M6 to M10 and the six shell retirements. Their redirect lines in section 3 remain proposals.
 
 ## Scope and method
 
@@ -279,7 +295,7 @@ Words = body words (front matter excluded). Grades from `year_levels`. Sorted by
 | 159 | `three-act-the-ticket-price` | Three-Act Task | 8/9 | 368 | keep-upgrade | high |
 | 160 | `three-act-the-water-tank` | Three-Act Task | 6/7 | 396 | keep-upgrade | high |
 
-## 3. Proposed `static/_redirects` lines (NOT applied)
+## 3. Proposed `static/_redirects` lines (first five applied 2026-12-09; the rest NOT applied)
 
 To be added only when each merge is carried out (the source file deleted in the same commit). None of the source URLs is currently the target of another redirect, so these create no chains.
 
@@ -361,4 +377,4 @@ These six pages are Phase 0 shells: `shell: true`, `noindex: true`, `build.list:
 
 - Merges M1 to M5 are near-certain duplicates and can be done in one batch. M6 to M10 are judgement calls: read the "Reason" line and veto any that cut something your classes use.
 - The pendulum, osmosis and heart rate companion pages should be upgraded as **lessons** (own-data practicals), not as more bank-style summatives, so that each lab keeps one lesson and one assessment.
-- The geometry sequence currently teaches the polygon rule straight before the assessed pack that requires students not to know it (see M4); fix this whether or not M4 is accepted.
+- The geometry sequence used to teach the polygon rule straight before the assessed pack that requires students not to know it (see M4). Fixed on 2026-12-09: the assessed pack now comes before every step that states the rule.

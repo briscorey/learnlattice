@@ -1,0 +1,52 @@
+{{- /* FDP number line: a bar cut into eighths shades 3 of them (3/8 = 0.375 = 37.5%), then the page's Question 3
+     numbers drop onto a number line zoomed in from 0.25 to 0.40 (1 unit = 2133⅓ px from x = 40):
+     30% at 0.30, 1/3 at 0.333..., 0.35, and 3/8 at 0.375. Order: 30%, 1/3, 0.35, 3/8.
+     pack-check: "30%, 1/3, 0.35, 3/8" "3/8 = 3 ÷ 8 = 0.375 = 37.5%" "1/3 = 0.333..." */ -}}
+<style>
+.pk--fdp-number-line{--pk-c:#B4570C;--pk-c2:#1F6FB2;--pk-w:#FBEBDC}
+html.dark .pk--fdp-number-line{--pk-c:#F3A35A;--pk-c2:#8CBDEB;--pk-w:rgba(243,163,90,.14)}
+.pv-fd-cell{fill:var(--pv-paper);stroke:var(--pv-ink);stroke-width:1.6}
+.pv-fd-fill{fill:var(--pv-b);stroke:var(--pv-ink);stroke-width:1.6}
+.pv-fd-eq{font-size:15px;font-weight:700;fill:var(--pv-ink)}
+.pv-fd-tick{stroke:var(--pv-ink);stroke-width:2}
+.pv-fd-mt{stroke:var(--pv-muted);stroke-width:1.3}
+.pv-fd-n{font-size:13px;fill:var(--pv-muted)}
+.pv-fd-dot{stroke:var(--pv-paper);stroke-width:2.5}
+.pv-fd-lab{font-size:15px;font-weight:700}
+.pv-fd-val{font-size:11.5px;fill:var(--pv-muted)}
+.pv-fd-stem{stroke-width:1.6}
+.pv-fdp-number-line .pv-pill{fill:var(--pv-b)}
+</style>
+<div class="pv pv-fdp-number-line" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-fd-t pv-fd-d">
+    <title id="pv-fd-t">Fractions, decimals and percentages on one number line</title>
+    <desc id="pv-fd-d">A bar cut into 8 equal parts has 3 parts shaded: 3/8 = 3 ÷ 8 = 0.375 = 37.5%. Below, a number line from 0.25 to 0.40 shows 30% at 0.30, one third at 0.333 recurring, 0.35, and three eighths at 0.375, so the order from smallest is 30%, 1/3, 0.35, 3/8.</desc>
+    {{- /* eighths bar */}}
+    {{- range $k := seq 0 7 }}
+    <rect class="{{ if lt $k 3 }}pv-fd-fill pv-a pv-pop{{ else }}pv-fd-cell{{ end }}" style="--d:{{ add 0.3 (mul $k 0.3) }}s" x="{{ add 40 (mul $k 40) }}" y="22" width="40" height="34"/>
+    {{- end }}
+    <text class="pv-fd-eq pv-a" style="--d:1.4s" x="200" y="82" text-anchor="middle">3/8 = 3 ÷ 8 = 0.375 = 37.5%</text>
+    {{- /* zoomed number line */}}
+    <line class="pv-axis" x1="30" x2="370" y1="190" y2="190"/>
+    {{- range $k, $t := slice "0.25" "0.30" "0.35" "0.40" }}
+    <line class="pv-fd-tick" x1="{{ add 40 (mul $k 106.6667) }}" x2="{{ add 40 (mul $k 106.6667) }}" y1="182" y2="198"/>
+    <text class="pv-fd-n" x="{{ add 40 (mul $k 106.6667) }}" y="216" text-anchor="middle">{{ $t }}</text>
+    {{- end }}
+    {{- range $k := seq 1 14 }}{{ if ne (mod $k 5) 0 }}<line class="pv-fd-mt" x1="{{ add 40 (mul $k 21.3333) }}" x2="{{ add 40 (mul $k 21.3333) }}" y1="185" y2="195"/>{{ end }}{{ end }}
+    {{- /* the four numbers: label, value, x, label height, colour */}}
+    {{- range $k, $p := slice (slice "30%" "0.30" 146.67 128 "d") (slice "1/3" "0.333..." 217.78 104 "a") (slice "0.35" "0.35" 253.33 140 "e") (slice "3/8" "0.375" 306.67 116 "b") }}
+    {{- $x := index $p 2 }}{{ $y := index $p 3 }}{{ $c := printf "var(--pv-%s)" (index $p 4) }}{{ $d := add 2 (mul $k 0.5) }}
+    <g class="pv-a" style="--d:{{ $d }}s">
+      <line class="pv-fd-stem" style="stroke:{{ $c | safeCSS }}" x1="{{ $x }}" x2="{{ $x }}" y1="{{ add $y 6 }}" y2="184"/>
+      <text class="pv-fd-lab" style="fill:{{ $c | safeCSS }}" x="{{ $x }}" y="{{ $y }}" text-anchor="middle">{{ index $p 0 }}</text>
+    </g>
+    <circle class="pv-fd-dot pv-a pv-pop" style="--d:{{ $d }}s;fill:{{ $c | safeCSS }}" cx="{{ $x }}" cy="190" r="7"/>
+    {{- end }}
+    <text class="pv-fd-val pv-a" style="--d:3.6s" x="200" y="238" text-anchor="middle">1/3 = 0.333... is just bigger than 0.33, and less than 0.35</text>
+    <g class="pv-a pv-pop" style="--d:4.2s">
+      <rect class="pv-pill" x="40" y="250" width="320" height="40" rx="20"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="276" text-anchor="middle">30% &lt; 1/3 &lt; 0.35 &lt; 3/8</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the number line animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
