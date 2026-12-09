@@ -239,7 +239,7 @@ pages:
 - {page: "resources/btc-area-vs-perimeter", type: thinking, score: 35, missing: [answers, pack, sheet, summary, visual]}
 - {page: "resources/btc-crossing-the-river", type: thinking, score: 100, missing: []}
 - {page: "resources/btc-four-consecutive-numbers", type: thinking, score: 33, missing: [answers, pack, sheet, summary, visual]}
-- {page: "resources/btc-how-many-squares-on-a-chessboard", type: thinking, score: 37, missing: [answers, pack, sheet, summary, visual]}
+- {page: "resources/btc-how-many-squares-on-a-chessboard", type: thinking, score: 100, missing: []}
 - {page: "resources/btc-nim-game", type: thinking, score: 100, missing: []}
 - {page: "resources/btc-painting-the-cube", type: thinking, score: 37, missing: [answers, pack, sheet, summary, visual]}
 - {page: "resources/btc-the-broken-calculator", type: thinking, score: 37, missing: [answers, pack, sheet, summary, visual]}
@@ -337,7 +337,7 @@ pages:
 - {page: "resources/idu-sound-and-harmony", type: idu, score: 54, missing: [pack, sheet, summary, visual, words]}
 - {page: "resources/idu-sustainable-packaging-design", type: idu, score: 52, missing: [pack, sheet, summary, visual, words]}
 - {page: "resources/idu-water-quality-investigation", type: idu, score: 57, missing: [pack, sheet, summary, visual, assess]}
-- {page: "resources/impossible-shapes-geometry-investigation", type: task, score: 52, missing: [pack, samples, summary, visual, marking]}
+- {page: "resources/impossible-shapes-geometry-investigation", type: task, score: 100, missing: []}
 - {page: "resources/instant-cold-pack-challenge", type: task, score: 98, missing: [seo]}
 - {page: "resources/investigating-angle-sums-in-polygons", type: task, score: 38, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/investigating-biodiversity-in-two-habitats", type: task, score: 29, missing: [pack, rubric, samples, sheet, summary]}
@@ -351,7 +351,7 @@ pages:
 - {page: "resources/is-e10-petrol-greener-criterion-d", type: task, score: 100, missing: []}
 - {page: "resources/is-our-school-canteen-healthy", type: task, score: 88, missing: [kit, hook, why]}
 - {page: "resources/is-there-life-on-other-planets", type: task, score: 33, missing: [pack, rubric, samples, summary, visual]}
-- {page: "resources/is-this-die-cheating-probability-investigation", type: task, score: 53, missing: [pack, samples, summary, visual, marking]}
+- {page: "resources/is-this-die-cheating-probability-investigation", type: task, score: 100, missing: []}
 - {page: "resources/is-this-game-fair", type: task, score: 84, missing: [samples, rubric, words]}
 - {page: "resources/is-your-streaming-habit-sustainable", type: task, score: 36, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/keep-it-hot-insulation-challenge", type: task, score: 100, missing: []}
@@ -437,8 +437,8 @@ pages:
 - {page: "resources/the-sunrise-drink-diffusion-challenge", type: task, score: 98, missing: [seo]}
 - {page: "resources/the-weighing-puzzle", type: thinking, score: 97, missing: [seo, kit]}
 - {page: "resources/thirsty-cells-osmosis-challenge", type: task, score: 100, missing: []}
-- {page: "resources/three-act-the-basketball-court", type: three-act, score: 46, missing: [pack, answers, summary, visual, sheet]}
-- {page: "resources/three-act-the-coin-jar", type: three-act, score: 46, missing: [pack, answers, summary, visual, sheet]}
+- {page: "resources/three-act-the-basketball-court", type: three-act, score: 100, missing: []}
+- {page: "resources/three-act-the-coin-jar", type: three-act, score: 100, missing: []}
 - {page: "resources/three-act-the-folding-paper", type: three-act, score: 99, missing: [kit]}
 - {page: "resources/three-act-the-leaning-tower", type: three-act, score: 46, missing: [pack, answers, summary, visual, sheet]}
 - {page: "resources/three-act-the-shrinking-photo", type: three-act, score: 47, missing: [pack, answers, summary, visual, sheet]}

@@ -1,0 +1,58 @@
+{{- /* The Basketball Court: a 28 m × 15 m court on axes. Her fast break is drawn segment by segment from (0, 3)
+     to (14, 12) to (18, 8) to (28, 7.5), each with its Pythagoras length, then the pill adds them: about 32.3 m,
+     against the 28 m length of the court.
+     pack-check: "√277 ≈ 16.6 m" "√32 ≈ 5.7 m" "√100.25 ≈ 10.0 m" "She ran about 32.3 metres" "about 15% further" "√1,009 ≈ **31.8 m**" */ -}}
+<style>
+.pk--court-run{--pk-c:#D2601A;--pk-c2:#1F6FB2;--pk-w:#FCEBDD}
+html.dark .pk--court-run{--pk-c:#F3A35A;--pk-c2:#8CBDEB;--pk-w:rgba(243,163,90,.14)}
+.pv-cr .cr-floor{fill:color-mix(in srgb,#E9B77A 55%,var(--pv-paper))}
+html.dark .pv-cr .cr-floor{fill:color-mix(in srgb,#8A5A2B 45%,var(--pv-paper))}
+.pv-cr .cr-line{fill:none;stroke:#fff;stroke-width:2}
+html.dark .pv-cr .cr-line{stroke:#EEF2F6;stroke-opacity:.8}
+.pv-cr .cr-key{fill:color-mix(in srgb,var(--pv-d) 30%,transparent);stroke:#fff;stroke-width:2}
+.pv-cr .cr-hoop{fill:none;stroke:var(--pv-b);stroke-width:2.6}
+.pv-cr .cr-run{fill:none;stroke:var(--pv-c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:388;stroke-dashoffset:0}
+.pv-cr .cr-pt{fill:var(--pv-paper);stroke:var(--pv-c);stroke-width:3}
+.pv-cr .cr-def{fill:var(--pv-d);stroke:var(--pv-paper);stroke-width:2}
+.pv-cr .cr-seg{font-size:13px;font-weight:700;fill:var(--pv-ink);paint-order:stroke;stroke:var(--pv-paper);stroke-width:4px;stroke-linejoin:round}
+.pv-cr .cr-co{font-size:11.5px;font-weight:700;fill:color-mix(in srgb,var(--pv-ink) 80%,var(--pv-c));paint-order:stroke;stroke:var(--pv-paper);stroke-width:3px}
+.pv-cr .cr-dim{stroke:var(--pv-muted);stroke-width:1.5}
+.pv-cr .cr-dim-t{font-size:12px;font-weight:700;fill:var(--pv-muted)}
+.pv-cr .pv-pill{fill:var(--pv-c)}
+.pv.is-armed .cr-run{animation:crDraw 2.4s cubic-bezier(.4,0,.3,1) .5s both}
+@keyframes crDraw{from{stroke-dashoffset:388}to{stroke-dashoffset:0}}
+</style>
+<div class="pv pv-cr" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-cr-t pv-cr-d">
+    <title id="pv-cr-t">How far did she run on the fast break?</title>
+    <desc id="pv-cr-d">A 28 metre by 15 metre basketball court on axes. Her run goes from (0, 3) to (14, 12), 16.6 metres; around a defender to (18, 8), 5.7 metres; then to (28, 7.5) on the far end line, 10.0 metres. The total is about 32.3 metres, about 15% more than the 28 metre length of the court.</desc>
+    <text class="pv-small pv-muted" x="16" y="24">A fast break on a 28 m × 15 m court</text>
+    <rect class="cr-floor" x="32" y="40" width="336" height="180" rx="3"/>
+    <rect class="cr-key" x="32" y="100.6" width="69.6" height="58.8"/>
+    <rect class="cr-key" x="298.4" y="100.6" width="69.6" height="58.8"/>
+    <path class="cr-line" d="M32 51.2 A81.0 81.0 0 1 1 32 208.8"/>
+    <path class="cr-line" d="M368 51.2 A81.0 81.0 0 1 0 368 208.8"/>
+    <line class="cr-line" x1="200" y1="40" x2="200" y2="220"/>
+    <circle class="cr-line" cx="200" cy="130.0" r="21.6"/>
+    <rect class="cr-line" x="32" y="40" width="336" height="180"/>
+    <circle class="cr-hoop" cx="50.9" cy="130.0" r="5"/>
+    <circle class="cr-hoop" cx="349.1" cy="130.0" r="5"/>
+    <circle class="cr-def pv-a" style="--d:.3s" cx="231.2" cy="92.8" r="7"/>
+    <path class="cr-run" d="M32.0 184.0 L200.0 76.0 L248.0 124.0 L368.0 130.0"/>
+    <circle class="cr-pt" cx="32.0" cy="184.0" r="5"/>
+    <g class="pv-a" style="--d:1.2s"><circle class="cr-pt" cx="200.0" cy="76.0" r="5"/><text class="cr-co" x="194.0" y="66.0" text-anchor="middle">(14, 12)</text></g>
+    <g class="pv-a" style="--d:1.9s"><circle class="cr-pt" cx="248.0" cy="124.0" r="5"/><text class="cr-co" x="248.0" y="144.0" text-anchor="middle">(18, 8)</text></g>
+    <g class="pv-a" style="--d:2.8s"><circle class="cr-pt" cx="368.0" cy="130.0" r="5"/><text class="cr-co" x="364.0" y="152.0" text-anchor="middle">(28, 7.5)</text></g>
+    <text class="cr-co" x="36.0" y="204.0">(0, 3)</text>
+    <g class="pv-a" style="--d:1.3s"><text class="cr-seg" x="102.0" y="124.0" text-anchor="middle">16.6 m</text></g>
+    <g class="pv-a" style="--d:2.0s"><text class="cr-seg" x="203" y="114" text-anchor="middle">5.7 m</text></g>
+    <g class="pv-a" style="--d:2.9s"><text class="cr-seg" x="308.0" y="117.0" text-anchor="middle">10.0 m</text></g>
+    <line class="cr-dim" x1="32" y1="226" x2="368" y2="226"/>
+    <text class="cr-dim-t" x="200" y="240" text-anchor="middle">court length 28 m</text>
+    <g class="pv-a pv-pop" style="--d:3.4s">
+      <rect class="pv-pill" x="30" y="244" width="340" height="44" rx="22"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="272" text-anchor="middle">16.6 + 5.7 + 10.0 ≈ 32.3 m (+15%)</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the fast break animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
