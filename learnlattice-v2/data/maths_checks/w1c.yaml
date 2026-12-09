@@ -1,0 +1,242 @@
+# Batch 5, w1c: flagship upgrades of five high-impression maths pages. Data copied from each page.
+
+# ---------------------------------------------------------------- grade-8-scatter-graphs-investigation
+- page: resources/grade-8-scatter-graphs-investigation
+  what: Class 8B mean height (20 students)
+  compute: "statistics.mean([148, 151, 153, 155, 156, 158, 159, 160, 161, 162, 163, 164, 165, 166, 168, 169, 171, 173, 175, 178])"
+  fmt: ".2f"
+  expect: "162.75"
+  contains: ["\\\\(3255 \\div 20 = 162.75\\\\)", "mean point (162.75, 162.95)"]
+- page: resources/grade-8-scatter-graphs-investigation
+  what: Class 8B mean armspan
+  compute: "statistics.mean([146, 153, 151, 157, 154, 160, 156, 163, 158, 160, 165, 173, 163, 167, 170, 166, 172, 171, 178, 176])"
+  fmt: ".2f"
+  expect: "162.95"
+  contains: ["\\\\(3259 \\div 20 = 162.95\\\\)"]
+- page: resources/grade-8-scatter-graphs-investigation
+  what: Armspan minus height for students 1 to 20
+  compute: "', '.join(str(a - h).replace('-', '−') for h, a in zip([148, 151, 153, 155, 156, 158, 159, 160, 161, 162, 163, 164, 165, 166, 168, 169, 171, 173, 175, 178], [146, 153, 151, 157, 154, 160, 156, 163, 158, 160, 165, 173, 163, 167, 170, 166, 172, 171, 178, 176]))"
+  fmt: "s"
+  expect: "−2, 2, −2, 2, −2, 2, −3, 3, −3, −2, 2, 9, −2, 1, 2, −3, 1, −2, 3, −2"
+- page: resources/grade-8-scatter-graphs-investigation
+  what: Students within 3 cm, longer and shorter armspans, and the mean difference
+  compute: "[sum(abs(a - h) <= 3 for h, a in zip(H, A)), sum(a > h for h, a in zip(H, A)), sum(a < h for h, a in zip(H, A)), round(statistics.mean([a - h for h, a in zip(H, A)]), 1)] if (H := [148, 151, 153, 155, 156, 158, 159, 160, 161, 162, 163, 164, 165, 166, 168, 169, 171, 173, 175, 178]) and (A := [146, 153, 151, 157, 154, 160, 156, 163, 158, 160, 165, 173, 163, 167, 170, 166, 172, 171, 178, 176]) else 0"
+  fmt: "students have a longer armspan and {0[2]} a shorter one; nobody is exactly equal. {0[0]} of the 20 students have an armspan within 3 cm"
+  expect: "students have a longer armspan and 10 a shorter one; nobody is exactly equal. 19 of the 20 students have an armspan within 3 cm"
+  contains: ["3. 10 students have a longer armspan"]
+- page: resources/grade-8-scatter-graphs-investigation
+  what: Mean of armspan minus height
+  compute: "statistics.mean([a - h for h, a in zip([148, 151, 153, 155, 156, 158, 159, 160, 161, 162, 163, 164, 165, 166, 168, 169, 171, 173, 175, 178], [146, 153, 151, 157, 154, 160, 156, 163, 158, 160, 165, 173, 163, 167, 170, 166, 172, 171, 178, 176])])"
+  fmt: "The mean difference is {:.1f} cm"
+  expect: "The mean difference is 0.2 cm"
+- page: resources/grade-8-scatter-graphs-investigation
+  what: Correlation coefficient of the Class 8B data, with and without student 12
+  compute: "(statistics.correlation(H, A), statistics.correlation([h for h, a in zip(H, A) if a - h != 9], [a for h, a in zip(H, A) if a - h != 9])) if (H := [148, 151, 153, 155, 156, 158, 159, 160, 161, 162, 163, 164, 165, 166, 168, 169, 171, 173, 175, 178]) and (A := [146, 153, 151, 157, 154, 160, 156, 163, 158, 160, 165, 173, 163, 167, 170, 166, 172, 171, 178, 176]) else 0"
+  fmt: "r = {0[0]:.2f} ({0[1]:.2f} without student 12)"
+  expect: "r = 0.94 (0.96 without student 12)"
+  contains: ["a spreadsheet gives r = 0.94 (0.96 without student 12)", "raises r from 0.94 to 0.96"]
+- page: resources/grade-8-scatter-graphs-investigation
+  what: Least-squares line of armspan on height
+  compute: "(statistics.linear_regression(H, A).slope, -statistics.linear_regression(H, A).intercept) if (H := [148, 151, 153, 155, 156, 158, 159, 160, 161, 162, 163, 164, 165, 166, 168, 169, 171, 173, 175, 178]) and (A := [146, 153, 151, 157, 154, 160, 156, 163, 158, 160, 165, 173, 163, 167, 170, 166, 172, 171, 178, 176]) else 0"
+  fmt: "y = {0[0]:.2f}x − {0[1]:.1f}"
+  expect: "y = 1.02x − 2.4"
+- page: resources/grade-8-scatter-graphs-investigation
+  what: Predictions from the least-squares line at 155 cm and 185 cm
+  compute: "[round(1.0160804 * x - 2.4170854) for x in (155, 185)]"
+  fmt: "About {0[0]} cm for a height of 155 cm, and about {0[1]} cm for 185 cm"
+  expect: "About 155 cm for a height of 155 cm, and about 186 cm for 185 cm"
+- page: resources/grade-8-scatter-graphs-investigation
+  what: Line by eye through (150, 150) and the mean point
+  compute: "(162.95 - 150) / (162.75 - 150)"
+  fmt: ".3f"
+  expect: "1.016"
+  contains: ["\\\\(c = 150 - 1.016 \\times 150 \\approx -2.4\\\\)"]
+- page: resources/grade-8-scatter-graphs-investigation
+  what: Level 7-8 sample line through (150, 150.3) and the mean point
+  compute: "((162.95 - 150.3) / 12.75, 162.95 - 0.99 * 162.75)"
+  fmt: "≈ {0[0]:.2f}, so y ≈ 0.99x + {0[1]:.1f}"
+  expect: "≈ 0.99, so y ≈ 0.99x + 1.8"
+  forbid: ["Draw TWO lines", "ice cream does not cause drowning"]
+
+# ---------------------------------------------------------------- which-fractions-terminate
+- page: resources/which-fractions-terminate
+  what: Terminating denominators from 1 to 100
+  compute: "', '.join(str(d) for d in range(1, 101) if all(p in (2, 5) for p in range(2, d + 1) if d % p == 0 and all(p % q for q in range(2, p))))"
+  fmt: "s"
+  expect: "1, 2, 4, 5, 8, 10, 16, 20, 25, 32, 40, 50, 64, 80, 100"
+  contains: ["15 denominators: 1, 2, 4, 5, 8, 10, 16, 20, 25, 32, 40, 50, 64, 80, 100"]
+- page: resources/which-fractions-terminate
+  what: Part C fractions that terminate
+  compute: "', '.join('%s = %s' % (f, str(float(Fraction(f)))) for f in ['1/32', '7/20', '11/25', '1/125'])"
+  fmt: "s"
+  expect: "1/32 = 0.03125, 7/20 = 0.35, 11/25 = 0.44, 1/125 = 0.008"
+- page: resources/which-fractions-terminate
+  what: The simplifying trap, each fraction in lowest terms and as a decimal
+  compute: "', '.join('%s = %s = %s' % (f, Fraction(f), float(Fraction(f))) for f in ['3/12', '21/28', '9/24', '6/15'])"
+  fmt: "s"
+  expect: "3/12 = 1/4 = 0.25, 21/28 = 3/4 = 0.75, 9/24 = 3/8 = 0.375, 6/15 = 2/5 = 0.4"
+- page: resources/which-fractions-terminate
+  what: Fractions over 60 that terminate (3/60, 9/60) and recur (1/60)
+  compute: "' or '.join('%s = %s = %s' % (f, Fraction(f), float(Fraction(f))) for f in ['3/60', '9/60'])"
+  fmt: "s"
+  expect: "3/60 = 1/20 = 0.05 or 9/60 = 3/20 = 0.15"
+  contains: ["1/60 = 0.01666..."]
+- page: resources/which-fractions-terminate
+  what: Decimal places of 1/(2^a 5^b) are max(a, b)
+  compute: "[(str(float(Fraction(1, d))), len(str(float(Fraction(1, d)))) - 2) for d in [8, 16, 32]]"
+  fmt: "= {0[0][0]} ({0[0][1]} places), 1/16 = {0[1][0]} ({0[1][1]}), 1/32 = {0[2][0]} ({0[2][1]})"
+  expect: "= 0.125 (3 places), 1/16 = 0.0625 (4), 1/32 = 0.03125 (5)"
+  contains: ["1/25 = 0.04 (2), 1/125 = 0.008 (3), 1/40 = 0.025 (3), 1/80 = 0.0125 (4)"]
+- page: resources/which-fractions-terminate
+  what: Part D fractions over powers of 10
+  compute: "[Fraction(1, 4) * 100, Fraction(7, 20) * 100, Fraction(1, 125) * 1000]"
+  fmt: "= {0[0]}/100 = 0.25 (multiply by 25 = 5 × 5); 7/20 = {0[1]}/100 = 0.35 (multiply by 5); 1/125 = {0[2]}/1000 = 0.008"
+  expect: "= 25/100 = 0.25 (multiply by 25 = 5 × 5); 7/20 = 35/100 = 0.35 (multiply by 5); 1/125 = 8/1000 = 0.008"
+- page: resources/which-fractions-terminate
+  what: 1/1024 terminates after 10 decimal places
+  compute: "str(float(Fraction(1, 1024)))"
+  fmt: "s"
+  expect: "0.0009765625"
+  contains: ["1/1024 = 0.0009765625"]
+- page: resources/which-fractions-terminate
+  what: 0.666... = 2/3 via 9x = 6
+  compute: "str(Fraction(6, 9))"
+  fmt: "s"
+  expect: "2/3"
+  contains: ["0.666... = 2/3"]
+  forbid: ["What is one thing you learned today that surprised you?", "Explain which fractions terminate? to someone"]
+
+# ---------------------------------------------------------------- the-power-of-doubling
+- page: resources/the-power-of-doubling
+  what: Payments (cents) for days 1 to 10 of the completed table
+  compute: "(2**9, 2**10 - 1)"
+  fmt: "| 10 | {0[0]} | {0[1]} |"
+  expect: "| 10 | 512 | 1023 |"
+  contains: ["| 6 | 32 | 63 |", "| 7 | 64 | 127 |", "| 8 | 128 | 255 |", "| 9 | 256 | 511 |"]
+- page: resources/the-power-of-doubling
+  what: Day 10 payment and total in dollars
+  compute: "(2**9 / 100, (2**10 - 1) / 100)"
+  fmt: "512 cents = ${0[0]:.2f} is paid on day 10, and the total is 1,023 cents = ${0[1]:.2f}"
+  expect: "512 cents = $5.12 is paid on day 10, and the total is 1,023 cents = $10.23"
+- page: resources/the-power-of-doubling
+  what: Day 20 payment 2^19 cents
+  compute: "(2**19, 2**19 / 100)"
+  fmt: "{0[0]:,} cents = \\${0[1]:,.2f}"
+  expect: "524,288 cents = \\$5,242.88"
+- page: resources/the-power-of-doubling
+  what: Day 11 and 12 checks
+  compute: "(2**10, 2**11 - 1, 2**11, 2**12 - 1)"
+  fmt: "Day 11: payment {0[0]} cents (\\\\(2^{{10}}\\\\)), total {0[1]} cents (\\\\(2^{{11}} - 1\\\\)). Day 12: payment {0[2]} cents (\\\\(2^{{11}}\\\\)), total {0[3]} cents"
+  expect: "Day 11: payment 1024 cents (\\\\(2^{10}\\\\)), total 2047 cents (\\\\(2^{11} - 1\\\\)). Day 12: payment 2048 cents (\\\\(2^{11}\\\\)), total 4095 cents"
+- page: resources/the-power-of-doubling
+  what: Paid in the last ten days
+  compute: "(2**30 - 1) - (2**20 - 1)"
+  fmt: ","
+  expect: "1,072,693,248"
+- page: resources/the-power-of-doubling
+  what: Folds of 0.1 mm paper to pass the Moon (384,400 km); 1 km = 10^7 tenths of a mm
+  compute: "(min(n for n in range(60) if 2**n / 10**7 > 384400), 2**41 / 10**7, 2**42 / 10**7)"
+  fmt: "{0[0]} folds. After \\\\(n\\\\) folds the stack is \\\\(0.1 \\times 2^n\\\\) mm. 41 folds give about {0[1]:,.0f} km, not enough; 42 folds give about {0[2]:,.0f} km"
+  expect: "42 folds. After \\\\(n\\\\) folds the stack is \\\\(0.1 \\times 2^n\\\\) mm. 41 folds give about 219,902 km, not enough; 42 folds give about 439,805 km"
+- page: resources/the-power-of-doubling
+  what: Grains on the whole chessboard
+  compute: "2**64 - 1"
+  fmt: ","
+  expect: "18,446,744,073,709,551,615"
+- page: resources/the-power-of-doubling
+  what: Tripling against doubling on day 30, 1.5^29
+  compute: "1.5**29"
+  fmt: ",.0f"
+  expect: "127,834"
+- page: resources/the-power-of-doubling
+  what: 2^40 exactly
+  compute: "2**40"
+  fmt: ","
+  expect: "1,099,511,627,776"
+- page: resources/the-power-of-doubling
+  what: B wins by over $9.7 million
+  compute: "((2**30 - 1) / 100 - 1000000) / 1e6"
+  fmt: "over \\${:.1f} million"
+  expect: "over \\$9.7 million"
+  contains: ["B wins by over \\$9.7 million"]
+  forbid: ["Describes what they see but cannot explain the pattern", "I have started collecting data or working through the problem"]
+
+# ---------------------------------------------------------------- the-monty-hall-problem
+- page: resources/the-monty-hall-problem
+  what: Class 9C pooled wins staying (40 of 120)
+  compute: "(sum([4, 2, 3, 5, 3, 4, 2, 3, 6, 3, 4, 1]), 100 * sum([4, 2, 3, 5, 3, 4, 2, 3, 6, 3, 4, 1]) / 120)"
+  fmt: "= {0[0]} wins out of 120, a relative frequency of {0[1]:.1f}%"
+  expect: "= 40 wins out of 120, a relative frequency of 33.3%"
+- page: resources/the-monty-hall-problem
+  what: Class 9C pooled wins switching (82 of 120)
+  compute: "(sum([7, 6, 8, 6, 7, 5, 8, 7, 6, 9, 7, 6]), 100 * sum([7, 6, 8, 6, 7, 5, 8, 7, 6, 9, 7, 6]) / 120)"
+  fmt: "= {0[0]} wins out of 120, a relative frequency of {0[1]:.1f}%"
+  expect: "= 82 wins out of 120, a relative frequency of 68.3%"
+- page: resources/the-monty-hall-problem
+  what: Simulation table switch win rates
+  compute: "', '.join('%.1f%%' % (100 * w / n) for n, w in [(10, 7), (100, 70), (1000, 658), (10000, 6668)])"
+  fmt: "s"
+  expect: "70.0%, 70.0%, 65.8%, 66.7%"
+  contains: ["| 1,000 | 342 | 658 | 65.8% |", "| 10,000 | 3,332 | 6,668 | 66.7% |"]
+- page: resources/the-monty-hall-problem
+  what: Enumerating the nine (car, first pick) cases, stay wins 3 and switch wins 6
+  compute: "(sum(c == p for c in range(3) for p in range(3)), sum(c != p for c in range(3) for p in range(3)))"
+  fmt: "STAY wins in {0[0]} of the 9 equally likely cases, so P(win | stay) = **1/3**. SWITCH wins in {0[1]} of the 9 cases"
+  expect: "STAY wins in 3 of the 9 equally likely cases, so P(win | stay) = **1/3**. SWITCH wins in 6 of the 9 cases"
+- page: resources/the-monty-hall-problem
+  what: 4 doors, host opens 2 goat doors; 10 doors, host opens 8
+  compute: "(str(Fraction(3, 4)), str(Fraction(9, 10)))"
+  fmt: "P(win | switch) = {0[0]}: the first pick is a goat with probability 3/4"
+  expect: "P(win | switch) = 3/4: the first pick is a goat with probability 3/4"
+  contains: ["11. P(win | switch) = 9/10"]
+- page: resources/the-monty-hall-problem
+  what: Random host who happens to show a goat, P(win | switch)
+  compute: "str((2 * Fraction(1, 3) * Fraction(1, 2)) / (Fraction(1, 3) + 2 * Fraction(1, 3) * Fraction(1, 2)))"
+  fmt: "s"
+  expect: "1/2"
+  contains: ["switching gives you 50/50, not 2/3"]
+  forbid: ["Facilitate, don't adjudicate. The goal is for the simulation", "Complete the guided investigation with scaffolded questions"]
+
+# ---------------------------------------------------------------- investigating-quadratic-patterns
+- page: resources/investigating-quadratic-patterns
+  what: nth term 2n^2 + n + 1 gives the sequence 4, 11, 22, 37, 56 and terms 6, 7, 10
+  compute: "', '.join(str(2*n*n + n + 1) for n in range(1, 6))"
+  fmt: "s"
+  expect: "4, 11, 22, 37, 56"
+  contains: ["\\\\(2 \\times 36 + 6 + 1 = 79\\\\) and \\\\(2 \\times 49 + 7 + 1 = 106\\\\)", "\\\\(2 \\times 100 + 10 + 1 = 211\\\\)"]
+- page: resources/investigating-quadratic-patterns
+  what: First and second differences of 4, 11, 22, 37, 56
+  compute: "([b - a for a, b in zip(t, t[1:])], [c - 2*b + a for a, b, c in zip(t, t[1:], t[2:])]) if (t := [4, 11, 22, 37, 56]) else 0"
+  fmt: "First differences {0[0][0]}, {0[0][1]}, {0[0][2]}, {0[0][3]}; second differences {0[1][0]}, {0[1][1]}, {0[1][2]}"
+  expect: "First differences 7, 11, 15, 19; second differences 4, 4, 4"
+- page: resources/investigating-quadratic-patterns
+  what: Terms minus 2n^2 leave n + 1
+  compute: "', '.join(str(2*n*n + n + 1 - 2*n*n) for n in range(1, 6))"
+  fmt: "leaves {}, which is \\\\(n + 1\\\\)"
+  expect: "leaves 2, 3, 4, 5, 6, which is \\\\(n + 1\\\\)"
+- page: resources/investigating-quadratic-patterns
+  what: 2n^2 + 1 sequence and its differences
+  compute: "(', '.join(str(2*n*n + 1) for n in range(1, 6)), ', '.join(str(4*n + 2) for n in range(1, 5)))"
+  fmt: "| {0[0]} | {0[1]} | 4 |"
+  expect: "| 3, 9, 19, 33, 51 | 6, 10, 14, 18 | 4 |"
+- page: resources/investigating-quadratic-patterns
+  what: Rectangles n(n + 1) and their differences
+  compute: "(', '.join(str(n*(n + 1)) for n in range(1, 6)), ', '.join(str(2*n + 2) for n in range(1, 5)))"
+  fmt: "| {0[0]} | {0[1]} | 2 |"
+  expect: "| 2, 6, 12, 20, 30 | 4, 6, 8, 10 | 2 |"
+- page: resources/investigating-quadratic-patterns
+  what: Cubes, first, second and third differences
+  compute: "(d1 := [b - a for a, b in zip(c, c[1:])], d2 := [b - a for a, b in zip(d1, d1[1:])], [b - a for a, b in zip(d2, d2[1:])]) if (c := [n**3 for n in range(1, 6)]) else 0"
+  fmt: "first differences {0[0][0]}, {0[0][1]}, {0[0][2]}, {0[0][3]}; second differences {0[1][0]}, {0[1][1]}, {0[1][2]}; third differences {0[2][0]}, {0[2][1]}"
+  expect: "first differences 7, 19, 37, 61; second differences 12, 18, 24; third differences 6, 6"
+- page: resources/investigating-quadratic-patterns
+  what: 200 is not a term (9th term 172, 10th 211)
+  compute: "(2*81 + 9 + 1, any(2*n*n + n + 1 == 200 for n in range(1, 50)))"
+  fmt: "The 9th term is \\\\(2 \\times 81 + 9 + 1 = {0[0]}\\\\)"
+  expect: "The 9th term is \\\\(2 \\times 81 + 9 + 1 = 172\\\\)"
+- page: resources/investigating-quadratic-patterns
+  what: Negative quadratic -2n^2 + 11n + 1 gives 10, 15, 16, 13, 6
+  compute: "', '.join(str(-2*n*n + 11*n + 1) for n in range(1, 6))"
+  fmt: "s"
+  expect: "10, 15, 16, 13, 6"
+  forbid: ["Checking a few cases proves a formula", "Variables are always x", "Put a related but simpler version of the problem"]

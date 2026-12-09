@@ -1,0 +1,93 @@
+{{- /* Power of doubling: coins double (1, 2, 4, 8, 16, 32 cents), then the 30 daily payments rise as bars on a
+     linear scale: flat for twenty days (day 20 pays $5,242.88, too small to see), then exploding to
+     $5,368,709.12 on day 30. The dashed line is $1,000,000: the payment first passes it on day 28. Bar heights are
+     2^(n-1) cents scaled to day 30.
+     pack-check: "$5,368,709.12" "$5,242.88" "$1,342,177.28" "$10,737,418.23" */ -}}
+<style>
+.pk--doubling-pennies{--pk-c:#E07A1F;--pk-c2:#7B3FBF;--pk-w:#FBEBDC}
+html.dark .pk--doubling-pennies{--pk-c:#F3A35A;--pk-c2:#B98CF0;--pk-w:rgba(243,163,90,.14)}
+.pv-db .db-coin{fill:#F5C518;stroke:#B8860B;stroke-width:1.6}
+.pv-db .db-ct{font-size:10.5px;font-weight:700;fill:#5C4400}
+.pv-db .db-arrow{font-size:10.5px;font-weight:700;fill:var(--pv-b)}
+.pv-db .db-bar{transform-box:fill-box;transform-origin:50% 100%}
+.pv-db .db-c0{fill:var(--pv-d)}.pv-db .db-c1{fill:var(--pv-e)}.pv-db .db-c2{fill:var(--pv-b)}.pv-db .db-c3{fill:var(--pv-c)}.pv-db .db-c4{fill:var(--pv-a)}
+.pv-db .db-base{stroke:var(--pv-ink);stroke-width:1.6}
+.pv-db .db-ax{font-size:11px;fill:var(--pv-muted)}
+.pv-db .db-mil{stroke:var(--pv-c);stroke-width:2;stroke-dasharray:6 4}
+.pv-db .db-milt{font-size:11.5px;font-weight:700;fill:var(--pv-c)}
+.pv-db .db-note{font-size:11.5px;fill:var(--pv-ink)}
+.pv-db .db-note b{font-weight:700}
+.pv-db .db-ptr{stroke:var(--pv-muted);stroke-width:1.2;fill:none}
+.pv-db .pv-pill{fill:var(--pv-b)}
+.pv.is-armed .db-bar{animation:dbRise .5s cubic-bezier(.3,1.3,.5,1) var(--d) both}
+@keyframes dbRise{from{transform:scaleY(0)}to{transform:none}}
+</style>
+<div class="pv pv-db" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-db-t pv-db-d">
+    <title id="pv-db-t">A penny that doubles every day for 30 days</title>
+    <desc id="pv-db-d">Coins of 1, 2, 4, 8, 16 and 32 cents show the doubling. Below, thirty bars show the payment on each day, drawn to scale. For the first twenty days the bars are too small to see: day 20 pays only $5,242.88. Then they shoot up: the payment passes the dashed $1,000,000 line on day 28 ($1,342,177.28) and day 30 pays $5,368,709.12. The running total after 30 days is $10,737,418.23.</desc>
+    <g class="pv-a pv-pop" style="--d:0.10s"><circle class="db-coin" cx="33.0" cy="52" r="7.0"/><text class="db-ct" x="33.0" y="56" text-anchor="middle">1¢</text></g>
+    <text class="db-arrow pv-a" style="--d:0.20s" x="45.0" y="56" text-anchor="middle">×2</text>
+    <g class="pv-a pv-pop" style="--d:0.28s"><circle class="db-coin" cx="62.2" cy="52" r="9.2"/><text class="db-ct" x="62.2" y="56" text-anchor="middle">2¢</text></g>
+    <text class="db-arrow pv-a" style="--d:0.38s" x="76.4" y="56" text-anchor="middle">×2</text>
+    <g class="pv-a pv-pop" style="--d:0.46s"><circle class="db-coin" cx="95.8" cy="52" r="11.4"/><text class="db-ct" x="95.8" y="56" text-anchor="middle">4¢</text></g>
+    <text class="db-arrow pv-a" style="--d:0.56s" x="112.2" y="56" text-anchor="middle">×2</text>
+    <g class="pv-a pv-pop" style="--d:0.64s"><circle class="db-coin" cx="133.8" cy="52" r="13.6"/><text class="db-ct" x="133.8" y="56" text-anchor="middle">8¢</text></g>
+    <text class="db-arrow pv-a" style="--d:0.74s" x="152.4" y="56" text-anchor="middle">×2</text>
+    <g class="pv-a pv-pop" style="--d:0.82s"><circle class="db-coin" cx="176.2" cy="52" r="15.8"/><text class="db-ct" x="176.2" y="56" text-anchor="middle">16¢</text></g>
+    <text class="db-arrow pv-a" style="--d:0.92s" x="197.0" y="56" text-anchor="middle">×2</text>
+    <g class="pv-a pv-pop" style="--d:1.00s"><circle class="db-coin" cx="223.0" cy="52" r="18.0"/><text class="db-ct" x="223.0" y="56" text-anchor="middle">32¢</text></g>
+    <g class="pv-a pv-pop" style="--d:4.2s">
+      <rect class="pv-pill" x="132" y="80" width="228" height="34" rx="17"/>
+      <text class="pv-formula pv-formula--sm" x="246" y="103" text-anchor="middle">Day 30: $5.37 million</text>
+    </g>
+    <line class="db-mil pv-a" style="--d:.3s" x1="40" x2="380" y1="216.71" y2="216.71"/>
+    <text class="db-milt pv-a" style="--d:.4s" x="44" y="210">$1,000,000</text>
+    <rect class="db-bar db-c0" style="--d:0.47s" x="44.0" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c0" style="--d:0.54s" x="55.2" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c0" style="--d:0.61s" x="66.4" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c0" style="--d:0.68s" x="77.6" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c0" style="--d:0.75s" x="88.8" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c0" style="--d:0.82s" x="100.0" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c1" style="--d:0.89s" x="111.2" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c1" style="--d:0.96s" x="122.4" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c1" style="--d:1.03s" x="133.6" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c1" style="--d:1.10s" x="144.8" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c1" style="--d:1.17s" x="156.0" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c1" style="--d:1.24s" x="167.2" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c2" style="--d:1.31s" x="178.4" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c2" style="--d:1.38s" x="189.6" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c2" style="--d:1.45s" x="200.8" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c2" style="--d:1.52s" x="212.0" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c2" style="--d:1.59s" x="223.2" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c2" style="--d:1.66s" x="234.4" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c3" style="--d:1.73s" x="245.6" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c3" style="--d:1.80s" x="256.8" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c3" style="--d:1.87s" x="268.0" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c3" style="--d:1.94s" x="279.2" y="247.2" width="9.6" height="0.8" rx="2"/>
+    <rect class="db-bar db-c3" style="--d:2.01s" x="290.4" y="246.69" width="9.6" height="1.31" rx="2"/>
+    <rect class="db-bar db-c3" style="--d:2.08s" x="301.6" y="245.38" width="9.6" height="2.62" rx="2"/>
+    <rect class="db-bar db-c4" style="--d:2.15s" x="312.8" y="242.75" width="9.6" height="5.25" rx="2"/>
+    <rect class="db-bar db-c4" style="--d:2.22s" x="324.0" y="237.5" width="9.6" height="10.5" rx="2"/>
+    <rect class="db-bar db-c4" style="--d:2.29s" x="335.2" y="227.0" width="9.6" height="21.0" rx="2"/>
+    <rect class="db-bar db-c4" style="--d:2.36s" x="346.4" y="206.0" width="9.6" height="42.0" rx="2"/>
+    <rect class="db-bar db-c4" style="--d:2.43s" x="357.6" y="164.0" width="9.6" height="84.0" rx="2"/>
+    <rect class="db-bar db-c4" style="--d:2.50s" x="368.8" y="80.0" width="9.6" height="168.0" rx="2"/>
+    <text class="db-ax" x="48.8" y="263" text-anchor="middle">day 1</text>
+    <text class="db-ax" x="149.6" y="263" text-anchor="middle">day 10</text>
+    <text class="db-ax" x="261.6" y="263" text-anchor="middle">day 20</text>
+    <text class="db-ax" x="373.6" y="263" text-anchor="middle">day 30</text>
+    <line class="db-base" x1="40" x2="380" y1="248" y2="248"/>
+    <g class="pv-a" style="--d:2.4s">
+      <path class="db-ptr" d="M261.6 244 L230 170"/>
+      <text class="db-note" x="150" y="150">day 20: only $5,242.88</text>
+      <text class="db-note" x="150" y="165">(the bar is too small to see)</text>
+    </g>
+    <g class="pv-a" style="--d:3.6s">
+      <path class="db-ptr" d="M351.2 205 L318 140"/>
+      <text class="db-note" x="250" y="134" text-anchor="middle">day 28 passes $1 million</text>
+    </g>
+    <g class="pv-a" style="--d:4.5s"><text class="db-note" x="232" y="286" text-anchor="end">Running total after 30 days:</text><text class="db-note" x="237" y="286" font-weight="700">$10,737,418.23</text></g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the doubling animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

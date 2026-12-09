@@ -487,10 +487,11 @@
   expect: "1"
   fmt: ""
 - page: resources/zero-point-nine-repeating-decimals-investigation
-  what: 0.727272... = 8/11
-  compute: "'frac{' + str(Fraction(72, 99).numerator) + '}{' + str(Fraction(72, 99).denominator) + '}'"
-  expect: "frac{8}{11}"
+  what: 0.727272... = 8/11 (plain text since the W1D rebuild, so the Word pack can be checked too)
+  compute: "str(Fraction(72, 99))"
+  expect: "8/11"
   fmt: "s"
+  contains: ["0.727272... = 72/99 = 8/11"]
 - page: resources/zero-point-nine-repeating-decimals-investigation
   what: 0.58333... = 7/12
   compute: "str(Fraction(525, 10) / 90)"

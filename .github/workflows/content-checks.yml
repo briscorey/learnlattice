@@ -48,6 +48,7 @@ jobs:
           python3 tests/gen_pins.test.py
           python3 tests/check_lab_assess.test.py
           python3 tests/review_status.test.py
+          python3 tests/page_score.test.py
 
       - name: Word packs match their pages (static/downloads/packs, tools/check_packs.py)
         if: always()

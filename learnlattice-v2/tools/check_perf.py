@@ -19,6 +19,11 @@ Fails (exit 1) when a change makes pages slower in a way we have already fixed o
  7. assets/critical/*.css are up to date: the source hash in each header equals the hash of the CSS it
     was generated from (re-run python3 tools/gen_critical_css.py).
  8. static/_headers keeps the cache rules this relies on.
+ 9. Listing pages (LISTING_PAGES: /browse/, grade, subject, tag and other term pages...) list many resources, so
+    they grow with the library. Past LISTING_WARN (85%) of their HTML budget a note names the page and its size;
+    -v prints the headroom of the fullest ones. Keep their size independent of the number of resources: render a
+    fixed number of cards and load the rest on demand (layouts/browse/list.html with its JSON index,
+    maths/browser.html "limit", the caps in layouts/year-levels/term.html).
 
 Pages copied verbatim from static/ (games, interactives...) are skipped: they are not built by layouts.
 """
@@ -47,6 +52,19 @@ BUDGETS = {
     "worksheet": dict(html=80 * KB, css=430 * KB, js=110 * KB, critical=0),
     "other":     dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=0),
 }
+
+# 9. pages whose size grows with the number of resources (fnmatch globs on the path in the build; * spans folders)
+LISTING_PAGES = [
+    "browse/index.html", "browse/page/*/index.html", "resources/index.html", "investigations/index.html",
+    "labs/index.html", "blog/index.html", "games/index.html", "assessment/*index.html", "subjects/*/index.html",
+    "year-levels/*index.html", "tags/*index.html", "resource-types/*index.html", "key-concepts/*index.html",
+    "global-contexts/*index.html", "concept-map/index.html", "statement-of-inquiry/index.html", "whats-new/index.html",
+]
+LISTING_WARN = 0.85
+
+
+def is_listing(rel):
+    return any(fnmatch.fnmatch(rel, g) for g in LISTING_PAGES)
 
 
 def read_bytes(path):
@@ -146,6 +164,7 @@ def main(argv):
     static_root = os.path.join(ROOT, "static")
     sizes = {}
     worst = {}
+    listing = []
 
     def local_file(url):
         path = re.sub(r"[?#].*$", "", url)
@@ -258,6 +277,13 @@ def main(argv):
             if v > w.get(k, (0, ""))[0]:
                 w[k] = (v, rel)
         sizes[ptype] = sizes.get(ptype, 0) + 1
+        if is_listing(rel):
+            share = meas["html"] / float(b["html"])
+            listing.append((share, rel, ptype, meas["html"]))
+            if share > LISTING_WARN and meas["html"] <= b["html"]:
+                notes.append("listing page %s (%s) is at %d%% of its %d KB html budget (%d KB) and grows with the library: "
+                             "render a fixed number of cards and load the rest on demand (see layouts/browse/list.html)" % (
+                                 rel, ptype, round(share * 100), b["html"] // KB, meas["html"] // KB))
 
     # 7. critical files up to date
     for cf in sorted(glob.glob(os.path.join(CRITICAL_DIR, "*.css"))):
@@ -293,6 +319,10 @@ def main(argv):
         for t in sorted(worst):
             print("  %-10s %4d pages  " % (t, sizes[t]) + "  ".join(
                 "%s max %d KB (%s)" % (k, v[0] // KB, v[1]) for k, v in worst[t].items() if v[0]))
+    if verbose and listing:
+        print("  listing pages, fullest first (note past %d%% of the html budget):" % round(LISTING_WARN * 100))
+        for share, rel, ptype, n in sorted(listing, reverse=True)[:12]:
+            print("    %3d%%  %4d KB  %-9s %s" % (round(share * 100), n // KB, ptype, rel))
     for n in notes:
         print("note: " + n)
     for e in errors[:200]:

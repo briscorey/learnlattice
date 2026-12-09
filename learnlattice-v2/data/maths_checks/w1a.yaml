@@ -1,0 +1,267 @@
+# Batch 5 (w1a, December 2026): five high-impression investigation pages upgraded to flagship level.
+# Every number in their worked class data, answer keys, sample responses and diagrams is recomputed here,
+# and the science corrections are pinned so they cannot drift back.
+
+# ---------------------------------------------------------------- the-egg-drop-challenge
+- page: resources/the-egg-drop-challenge
+  what: One frame at 240 fps
+  compute: "1 / 240"
+  fmt: "1 ÷ 240 = {:.4f} s"
+  expect: "1 ÷ 240 = 0.0042 s"
+- page: resources/the-egg-drop-challenge
+  what: Answer key team 1 (control, 7.6 m/s, 1 frame)
+  compute: "(0.060 * 7.6, 1 / 240, 0.060 * 7.6 / (1 / 240))"
+  fmt: "| 1 | {0[0]:.3f} | {0[1]:.4f} | {0[2]:.0f} | Broke |"
+  expect: "| 1 | 0.456 | 0.0042 | 109 | Broke |"
+- page: resources/the-egg-drop-challenge
+  what: Answer key team 2 (7.4 m/s, 3 frames)
+  compute: "(0.060 * 7.4, 3 / 240, 0.060 * 7.4 / (3 / 240))"
+  fmt: "| 2 | {0[0]:.3f} | {0[1]:.4f} | {0[2]:.0f} | Cracked |"
+  expect: "| 2 | 0.444 | 0.0125 | 36 | Cracked |"
+- page: resources/the-egg-drop-challenge
+  what: Answer key team 3 (7.3 m/s, 4 frames)
+  compute: "(0.060 * 7.3, 4 / 240, 0.060 * 7.3 / (4 / 240))"
+  fmt: "| 3 | {0[0]:.3f} | {0[1]:.4f} | {0[2]:.0f} | Survived |"
+  expect: "| 3 | 0.438 | 0.0167 | 26 | Survived |"
+- page: resources/the-egg-drop-challenge
+  what: Answer key team 4 (7.2 m/s, 6 frames)
+  compute: "(0.060 * 7.2, 6 / 240, 0.060 * 7.2 / (6 / 240))"
+  fmt: "| 4 | {0[0]:.3f} | {0[1]:.4f} | {0[2]:.0f} | Survived |"
+  expect: "| 4 | 0.432 | 0.0250 | 17 | Survived |"
+- page: resources/the-egg-drop-challenge
+  what: Answer key team 5 (parachute only, 3.4 m/s, 1 frame)
+  compute: "(0.060 * 3.4, 1 / 240, 0.060 * 3.4 / (1 / 240))"
+  fmt: "| 5 | {0[0]:.3f} | {0[1]:.4f} | {0[2]:.0f} | Broke |"
+  expect: "| 5 | 0.204 | 0.0042 | 49 | Broke |"
+- page: resources/the-egg-drop-challenge
+  what: Answer key team 6 (parachute and crumple zone, 3.1 m/s, 3 frames)
+  compute: "(0.060 * 3.1, 3 / 240, 0.060 * 3.1 / (3 / 240))"
+  fmt: "| 6 | {0[0]:.3f} | {0[1]:.4f} | {0[2]:.0f} | Survived |"
+  expect: "| 6 | 0.186 | 0.0125 | 15 | Survived |"
+- page: resources/the-egg-drop-challenge
+  what: Answer key team 7 (flat stack, 7.4 m/s, 2 frames)
+  compute: "(0.060 * 7.4, 2 / 240, 0.060 * 7.4 / (2 / 240))"
+  fmt: "| 7 | {0[0]:.3f} | {0[1]:.4f} | {0[2]:.0f} | Broke |"
+  expect: "| 7 | 0.444 | 0.0083 | 53 | Broke |"
+- page: resources/the-egg-drop-challenge
+  what: Answer key team 8 (paper cone, 7.5 m/s, 5 frames)
+  compute: "(0.060 * 7.5, 5 / 240, 0.060 * 7.5 / (5 / 240))"
+  fmt: "| 8 | {0[0]:.3f} | {0[1]:.4f} | {0[2]:.0f} | Survived |"
+  expect: "| 8 | 0.450 | 0.0208 | 22 | Survived |"
+- page: resources/the-egg-drop-challenge
+  what: Breaking boundary between the largest survivor force and the smallest broken or cracked force
+  compute: "(max(0.060 * 7.3 * 240 / 4, 0.060 * 7.2 * 240 / 6, 0.060 * 3.1 * 240 / 3, 0.060 * 7.5 * 240 / 5), min(0.060 * 7.4 * 240 / 3, 0.060 * 7.6 * 240, 0.060 * 3.4 * 240, 0.060 * 7.4 * 240 / 2))"
+  fmt: "between about {0[0]:.0f} and {0[1]:.0f} N"
+  expect: "between about 26 and 36 N"
+- page: resources/the-egg-drop-challenge
+  what: Team 2's force if the stop took one frame more or less (4 or 2 frames)
+  compute: "(0.060 * 7.4 * 240 / 4, 0.060 * 7.4 * 240 / 2)"
+  fmt: "{0[0]:.0f} to {0[1]:.0f} N"
+  expect: "27 to 53 N"
+- page: resources/the-egg-drop-challenge
+  what: Team 3's force for 5 or 3 frames
+  compute: "(0.060 * 7.3 * 240 / 5, 0.060 * 7.3 * 240 / 3)"
+  fmt: "{0[0]:.0f} to {0[1]:.0f} N"
+  expect: "21 to 35 N"
+- page: resources/the-egg-drop-challenge
+  what: Stopping in 0.05 s from 7.7 m/s needs about 19 cm of crumpling (d = v t / 2)
+  compute: "7.7 * 0.05 / 2 * 100"
+  fmt: "about {:.0f} cm of crumpling"
+  expect: "about 19 cm of crumpling"
+  forbid: ["Stopping in 0.05 s inside a crumple zone needs only about 9.2 N"]
+- page: resources/the-egg-drop-challenge
+  what: Sample 7-8 hypothesis force for 6 frames
+  compute: "0.46 / 0.025"
+  fmt: "0.46 ÷ 0.025 ≈ {:.0f} N"
+  expect: "0.46 ÷ 0.025 ≈ 18 N"
+- page: resources/the-egg-drop-challenge
+  what: Quick check (0.060 kg at 7.5 m/s stopping in 0.020 s)
+  compute: "0.060 * 7.5 / 0.020"
+  fmt: "Force = 0.45 ÷ 0.020 = {:.1f} N"
+  expect: "Force = 0.45 ÷ 0.020 = 22.5 N"
+- page: resources/the-egg-drop-challenge
+  what: Weight of the egg, small beside the stopping force
+  compute: "0.060 * 9.8"
+  fmt: "0.060 × 9.8 ≈ {:.1f} N"
+  expect: "0.060 × 9.8 ≈ 0.6 N"
+- page: resources/the-egg-drop-challenge
+  what: Task-specific criteria, control egg, film data labelled illustrative, parachute alone is not enough
+  contains: ["**Year 3** descriptors (Grades 8 and 9)", "This table is **illustrative**", "A parachute on its own is enough", "Only the teacher drops the containers"]
+  forbid: ["Think-pair-share the key question", "I understand what the investigation is asking", "What was the most surprising thing you discovered today?"]
+
+# ---------------------------------------------------------------- density-and-floating-investigation
+- page: resources/density-and-floating-investigation
+  what: Cork density
+  compute: "3.6 / 15"
+  fmt: "| Cork | {:.2f} | Floats |"
+  expect: "| Cork | 0.24 | Floats |"
+- page: resources/density-and-floating-investigation
+  what: Whole orange density
+  compute: "196.0 / 230"
+  fmt: "| Whole orange | {:.2f} | Floats |"
+  expect: "| Whole orange | 0.85 | Floats |"
+- page: resources/density-and-floating-investigation
+  what: Candle density
+  compute: "18.0 / 20"
+  fmt: "| Candle stub | {:.2f} | Floats |"
+  expect: "| Candle stub | 0.90 | Floats |"
+- page: resources/density-and-floating-investigation
+  what: Peeled orange density
+  compute: "158.0 / 152"
+  fmt: "| Peeled orange | {:.2f} | Sinks |"
+  expect: "| Peeled orange | 1.04 | Sinks |"
+- page: resources/density-and-floating-investigation
+  what: Grape density from Table 1
+  compute: "6.4 / 6"
+  fmt: "| Grape | {:.2f} | Sinks |"
+  expect: "| Grape | 1.07 | Sinks |"
+- page: resources/density-and-floating-investigation
+  what: Modelling clay density
+  compute: "30.0 / 20"
+  fmt: "| Modelling clay ball | {:.2f} | Sinks |"
+  expect: "| Modelling clay ball | 1.50 | Sinks |"
+- page: resources/density-and-floating-investigation
+  what: Glass marble density
+  compute: "12.5 / 5"
+  fmt: "| Glass marble | {:.2f} | Sinks |"
+  expect: "| Glass marble | 2.50 | Sinks |"
+- page: resources/density-and-floating-investigation
+  what: Peel by subtraction (mass, volume, density)
+  compute: "(196.0 - 158.0) / (230 - 152)"
+  fmt: "density 38.0 ÷ 78 = {:.2f} g/cm³"
+  expect: "density 38.0 ÷ 78 = 0.49 g/cm³"
+- page: resources/density-and-floating-investigation
+  what: Salt solution densities (mass of 50 cm³ ÷ 50)
+  compute: "(49.9 / 50, 51.6 / 50, 53.1 / 50, 54.6 / 50, 56.0 / 50)"
+  fmt: "0 g {0[0]:.2f} g/cm³; 10 g {0[1]:.2f} g/cm³; 20 g {0[2]:.2f} g/cm³; 30 g {0[3]:.2f} g/cm³; 40 g {0[4]:.2f} g/cm³"
+  expect: "0 g 1.00 g/cm³; 10 g 1.03 g/cm³; 20 g 1.06 g/cm³; 30 g 1.09 g/cm³; 40 g 1.12 g/cm³"
+- page: resources/density-and-floating-investigation
+  what: The grape's density if its 6 cm³ is really 6.5 or 5.5 cm³
+  compute: "(6.4 / 6.5, 6.4 / 5.5)"
+  fmt: "{0[0]:.2f} to {0[1]:.2f} g/cm³"
+  expect: "0.98 to 1.16 g/cm³"
+- page: resources/density-and-floating-investigation
+  what: Floating explained with displacement and average density; Criterion A part now an extension
+  contains: ["pushed aside (displaced) its own weight of water", "the average density of the ship (steel and air together)", "**Year 1** descriptors (Grades 6 and 7)", "These tables are **illustrative**"]
+  forbid: ["If the answer is less than 1.0 g/cm cubed", "### Part C: Criterion A (Levels 5–8)", "Try the Density visual explainer"]
+
+# ---------------------------------------------------------------- why-do-we-look-like-our-parents
+- page: resources/why-do-we-look-like-our-parents
+  what: Class totals of the 12 groups
+  compute: "(sum([5, 4, 7, 3, 6, 5, 4, 6, 5, 3, 7, 5]), sum([10, 12, 9, 8, 11, 9, 14, 8, 10, 11, 9, 11]), sum([5, 4, 4, 9, 3, 6, 2, 6, 5, 6, 4, 4]))"
+  fmt: "TT {0[0]}, Tt {0[1]}, tt {0[2]}, out of 240"
+  expect: "TT 60, Tt 122, tt 58, out of 240"
+- page: resources/why-do-we-look-like-our-parents
+  what: Tall and short percentages of the class
+  compute: "(182 / 240 * 100, 58 / 240 * 100)"
+  fmt: "Tall 182 ({0[0]:.2f}%), short 58 ({0[1]:.2f}%)"
+  expect: "Tall 182 (75.83%), short 58 (24.17%)"
+- page: resources/why-do-we-look-like-our-parents
+  what: Tall to short ratio
+  compute: "182 / 58"
+  fmt: "Tall : short = 182 : 58 = {:.2f} : 1"
+  expect: "Tall : short = 182 : 58 = 3.14 : 1"
+- page: resources/why-do-we-look-like-our-parents
+  what: Percentage short in each group (tt out of 20)
+  compute: "[x * 5 for x in [5, 4, 4, 9, 3, 6, 2, 6, 5, 6, 4, 4]]"
+  fmt: "| Short (%) | {0[0]} | {0[1]} | {0[2]} | {0[3]} | {0[4]} | {0[5]} | {0[6]} | {0[7]} | {0[8]} | {0[9]} | {0[10]} | {0[11]} |"
+  expect: "| Short (%) | 25 | 20 | 20 | 45 | 15 | 30 | 10 | 30 | 25 | 30 | 20 | 20 |"
+- page: resources/why-do-we-look-like-our-parents
+  what: Chance of 9 or more short in 20 flips (p = 1/4)
+  compute: "sum(math.comb(20, k) * 0.25 ** k * 0.75 ** (20 - k) for k in range(9, 21)) * 100"
+  fmt: "about {:.0f}% of the time by chance"
+  expect: "about 4% of the time by chance"
+- page: resources/why-do-we-look-like-our-parents
+  what: Same chance as about 1 time in 25 (to the nearest 5)
+  compute: "round(1 / sum(math.comb(20, k) * 0.25 ** k * 0.75 ** (20 - k) for k in range(9, 21)) / 5) * 5"
+  fmt: "about 1 time in {}"
+  expect: "about 1 time in 25"
+- page: resources/why-do-we-look-like-our-parents
+  what: Chance that at least one of 12 groups gets 9 or more short, to the nearest 10%
+  compute: "round(1 - (1 - sum(math.comb(20, k) * 0.25 ** k * 0.75 ** (20 - k) for k in range(9, 21))) ** 12, 1) * 100"
+  fmt: "roughly a {:.0f}% chance"
+  expect: "roughly a 40% chance"
+- page: resources/why-do-we-look-like-our-parents
+  what: All tall by luck from a Tt parent, 5 and 10 offspring
+  compute: "(2 ** 5, 2 ** 10)"
+  fmt: "5 seeds, 1 in {0[0]}; 10 seeds, 1 in {0[1]:,}"
+  expect: "5 seeds, 1 in 32; 10 seeds, 1 in 1,024"
+- page: resources/why-do-we-look-like-our-parents
+  what: Twenty offspring, about 1 in a million (2^20 = 1,048,576)
+  contains: ["20 seeds, about 1 in a million", "about 1 in a million for 20"]
+- page: resources/why-do-we-look-like-our-parents
+  what: Genotype combinations for 10 genes
+  compute: "3 ** 10"
+  fmt: "= {:,} genotype combinations"
+  expect: "= 59,049 genotype combinations"
+- page: resources/why-do-we-look-like-our-parents
+  what: No single-gene eye colour claims; dominance is not frequency; test cross added to the inheritance lab's tasks
+  contains: ["Eye colour depends on several genes", "Dominant only means the allele shows when there is one copy", "This table is **illustrative**", "**Year 3** descriptors (Grades 8 and 9)"]
+  forbid: ["a dominant allele can completely mask a recessive one", "This is a Bruner CPA masterclass", "Jo Boaler's influence"]
+
+# ---------------------------------------------------------------- grade-6-mystery-powders-investigation
+- page: resources/grade-6-mystery-powders-investigation
+  what: Class identifications as percentages of 8 groups
+  compute: "(7 / 8 * 100, 6 / 8 * 100, 5 / 8 * 100)"
+  fmt: "plaster {0[0]:.1f}%, salt {0[1]:.0f}%, sugar {0[2]:.1f}%"
+  expect: "plaster 87.5%, salt 75%, sugar 62.5%"
+- page: resources/grade-6-mystery-powders-investigation
+  what: Three yes/no tests give up to 8 outcomes
+  compute: "2 ** 3"
+  fmt: "three tests give up to {}"
+  expect: "three tests give up to 8"
+- page: resources/grade-6-mystery-powders-investigation
+  what: Teacher key kept off the student sheet; plaster and heat safety; contamination anomaly explained
+  contains: ["### Expected results (teacher key)", "never pour it down the sink", "Melted sugar is very hot and sticks to skin", "The best explanation is contamination with baking soda", "**Year 1** descriptors (Grade 6)"]
+  forbid: ["Rub between fingers", "Answers for the teacher:"]
+
+# ---------------------------------------------------------------- grade-9-electrolysis-investigation
+- page: resources/grade-9-electrolysis-investigation
+  what: Hydrogen to oxygen ratios at 0.50 A (2 to 10 minutes)
+  compute: "(7.2 / 2.6, 14.8 / 6.3, 22.1 / 10.0, 29.6 / 13.9, 37.0 / 17.6)"
+  fmt: "{0[0]:.2f}, {0[1]:.2f}, {0[2]:.2f}, {0[3]:.2f} and {0[4]:.2f}"
+  expect: "2.77, 2.35, 2.21, 2.13 and 2.10"
+- page: resources/grade-9-electrolysis-investigation
+  what: Gas formed between 8 and 10 minutes, exactly 2 to 1
+  compute: "(37.0 - 29.6, 17.6 - 13.9, (37.0 - 29.6) / (17.6 - 13.9))"
+  fmt: "hydrogen 37.0 − 29.6 = {0[0]:.1f} cm³, oxygen 17.6 − 13.9 = {0[1]:.1f} cm³, ratio {0[2]:.2f}"
+  expect: "hydrogen 37.0 − 29.6 = 7.4 cm³, oxygen 17.6 − 13.9 = 3.7 cm³, ratio 2.00"
+- page: resources/grade-9-electrolysis-investigation
+  what: Mean hydrogen at each current, anomaly 25.1 left out
+  compute: "(statistics.mean([7.3, 7.6, 7.2]), statistics.mean([14.8, 15.2, 14.9]), statistics.mean([22.5, 22.0, 22.6]), statistics.mean([29.4, 30.0]), statistics.mean([37.1, 36.6, 37.5]))"
+  fmt: "{0[0]:.1f}, {0[1]:.1f}, {0[2]:.1f}, {0[3]:.1f} and {0[4]:.1f} cm³"
+  expect: "7.4, 15.0, 22.4, 29.7 and 37.1 cm³"
+- page: resources/grade-9-electrolysis-investigation
+  what: The 0.80 A mean with the anomaly included
+  compute: "statistics.mean([29.4, 25.1, 30.0])"
+  fmt: "the 0.80 A mean would be {:.1f} cm³"
+  expect: "the 0.80 A mean would be 28.2 cm³"
+- page: resources/grade-9-electrolysis-investigation
+  what: Gradient of the best-fit line through the origin (least squares on the means)
+  compute: "sum(x * y for x, y in zip([0.2, 0.4, 0.6, 0.8, 1.0], [22.1 / 3, 44.9 / 3, 67.1 / 3, 29.7, 111.2 / 3])) / sum(x * x for x in [0.2, 0.4, 0.6, 0.8, 1.0])"
+  fmt: "about {:.0f} cm³ per A"
+  expect: "about 37 cm³ per A"
+- page: resources/grade-9-electrolysis-investigation
+  what: Faraday prediction for 1.00 A for 5 minutes (2 electrons per H2, 24 dm3 per mole)
+  compute: "1.00 * 300 / 96485 / 2 * 24000"
+  fmt: "about {:.1f} cm³ at room temperature"
+  expect: "about 37.3 cm³ at room temperature"
+- page: resources/grade-9-electrolysis-investigation
+  what: Doubling tests on the means
+  compute: "(15.0 / 7.4, 29.7 / 15.0)"
+  fmt: "7.4 → 15.0 (×{0[0]:.2f}) and 15.0 → 29.7 (×{0[1]:.2f})"
+  expect: "7.4 → 15.0 (×2.03) and 15.0 → 29.7 (×1.98)"
+- page: resources/grade-9-electrolysis-investigation
+  what: The anomaly is 4.3 cm3 below the lower of the other two trials
+  compute: "29.4 - 25.1"
+  fmt: "{:.1f} cm³ below the other two trials"
+  expect: "4.3 cm³ below the other two trials"
+- page: resources/grade-9-electrolysis-investigation
+  what: Resolution 0.1 cm³ of 7.4 cm³
+  compute: "0.1 / 7.4 * 100"
+  fmt: "about {:.1f}% of the smallest volume"
+  expect: "about 1.4% of the smallest volume"
+- page: resources/grade-9-electrolysis-investigation
+  what: Hofmann spelling, electrode equations in sodium sulfate, safer electrolyte advice
+  contains: ["Hofmann voltameter", "\\mathrm{2H_2O + 2e^- \\rightarrow H_2 + 2OH^-}", "\\mathrm{2H_2O \\rightarrow O_2 + 4H^+ + 4e^-}", "Avoid sodium hydroxide solution", "Test only one test tube of gas at a time"]
+  forbid: ["Hoffman", "or dilute sodium hydroxide (NaOH) also work", "sulfuric acid or sodium hydroxide (about 0.5 mol/dm³)"]

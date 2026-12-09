@@ -1,0 +1,76 @@
+{{- /* Nim counters: 21 counters, take 1, 2 or 3, last counter wins. You take 1 first (leaving 20), then every pair of
+     turns removes exactly 4 (opponent k, you 4 − k), so your opponent faces 20, 16, 12, 8, 4 and you take the last
+     counter. Chips list the losing positions; the pill gives the general rule for taking 1 to k.
+     pack-check: "The losing positions are: 4, 8, 12, 16, 20" "takes 1 counter, leaving 20" "the losing positions are the multiples of k + 1" */ -}}
+<style>
+.pk--nim-counters{--pk-c:#C0186A;--pk-c2:#E07A1F;--pk-w:#FBE4EF}
+html.dark .pk--nim-counters{--pk-c:#F39AC4;--pk-c2:#F3A35A;--pk-w:rgba(243,154,196,.14)}
+.pv-nim .nm-box{fill:color-mix(in srgb,var(--pv-a) 7%,var(--pv-paper));stroke:color-mix(in srgb,var(--pv-a) 35%,var(--pv-paper));stroke-width:1.4}
+.pv-nim .nm-box0{fill:color-mix(in srgb,var(--pv-b) 10%,var(--pv-paper));stroke:var(--pv-b);stroke-width:1.4;stroke-dasharray:4 3}
+.pv-nim .nm-you{fill:var(--pv-b);stroke:color-mix(in srgb,var(--pv-ink) 25%,var(--pv-b));stroke-width:1.2}
+.pv-nim .nm-opp{fill:var(--pv-a);stroke:color-mix(in srgb,var(--pv-ink) 25%,var(--pv-a));stroke-width:1.2}
+.pv-nim .nm-shine{fill:#fff;opacity:.45}
+.pv-nim .nm-left{font:700 17px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;fill:var(--pv-d)}
+.pv-nim .nm-left--win{fill:var(--pv-e)}
+.pv-nim .nm-lg{font-size:12.5px;fill:var(--pv-ink)}
+.pv-nim .nm-chip{fill:color-mix(in srgb,var(--pv-c) 14%,var(--pv-paper));stroke:var(--pv-c);stroke-width:1.4}
+.pv-nim .nm-chip-t{font-size:14px;font-weight:700;fill:var(--pv-c)}
+.pv-nim .nm-lab{font-size:12.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-nim .pv-pill{fill:var(--pv-c)}
+.pv.is-armed .nm-c{animation:nmPop .45s cubic-bezier(.3,1.5,.5,1) var(--d) both;transform-box:fill-box;transform-origin:center}
+@keyframes nmPop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+</style>
+<div class="pv pv-nim" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-nim-t pv-nim-d">
+    <title id="pv-nim-t">How to win the Nim game from 21 counters</title>
+    <desc id="pv-nim-d">21 counters, take 1, 2 or 3, last counter wins. You take 1 first, leaving 20. Then whenever your opponent takes some counters, you take enough to make 4 in that pair of turns, so after your turns 16, 12, 8, 4 and finally 0 counters are left and you take the last counter. The losing positions are 4, 8, 12, 16 and 20: the multiples of 4. If you may take 1 to k counters, the losing positions are the multiples of k + 1.</desc>
+    <text class="pv-small pv-muted" x="14" y="22">21 counters · take 1, 2 or 3 · last counter wins</text>
+    <rect class="nm-box0" x="14" y="38" width="40" height="60" rx="10"/>
+      <g class="nm-c" style="--d:0.15s"><circle class="nm-you" cx="34" cy="68" r="10"/><circle class="nm-shine" cx="31" cy="65" r="3"/></g>
+    <text class="nm-left pv-a" style="--d:0.50s" x="34" y="122" text-anchor="middle">20</text>
+    <rect class="nm-box" x="64" y="38" width="56" height="60" rx="10"/>
+      <g class="nm-c" style="--d:0.75s"><circle class="nm-opp" cx="80" cy="56" r="10"/><circle class="nm-shine" cx="77" cy="53" r="3"/></g>
+      <g class="nm-c" style="--d:0.85s"><circle class="nm-opp" cx="104" cy="56" r="10"/><circle class="nm-shine" cx="101" cy="53" r="3"/></g>
+      <g class="nm-c" style="--d:0.95s"><circle class="nm-opp" cx="80" cy="80" r="10"/><circle class="nm-shine" cx="77" cy="77" r="3"/></g>
+      <g class="nm-c" style="--d:1.20s"><circle class="nm-you" cx="104" cy="80" r="10"/><circle class="nm-shine" cx="101" cy="77" r="3"/></g>
+    <text class="nm-left pv-a" style="--d:1.40s" x="92" y="122" text-anchor="middle">16</text>
+    <rect class="nm-box" x="128" y="38" width="56" height="60" rx="10"/>
+      <g class="nm-c" style="--d:1.60s"><circle class="nm-opp" cx="144" cy="56" r="10"/><circle class="nm-shine" cx="141" cy="53" r="3"/></g>
+      <g class="nm-c" style="--d:1.85s"><circle class="nm-you" cx="168" cy="56" r="10"/><circle class="nm-shine" cx="165" cy="53" r="3"/></g>
+      <g class="nm-c" style="--d:1.95s"><circle class="nm-you" cx="144" cy="80" r="10"/><circle class="nm-shine" cx="141" cy="77" r="3"/></g>
+      <g class="nm-c" style="--d:2.05s"><circle class="nm-you" cx="168" cy="80" r="10"/><circle class="nm-shine" cx="165" cy="77" r="3"/></g>
+    <text class="nm-left pv-a" style="--d:2.25s" x="156" y="122" text-anchor="middle">12</text>
+    <rect class="nm-box" x="192" y="38" width="56" height="60" rx="10"/>
+      <g class="nm-c" style="--d:2.45s"><circle class="nm-opp" cx="208" cy="56" r="10"/><circle class="nm-shine" cx="205" cy="53" r="3"/></g>
+      <g class="nm-c" style="--d:2.55s"><circle class="nm-opp" cx="232" cy="56" r="10"/><circle class="nm-shine" cx="229" cy="53" r="3"/></g>
+      <g class="nm-c" style="--d:2.80s"><circle class="nm-you" cx="208" cy="80" r="10"/><circle class="nm-shine" cx="205" cy="77" r="3"/></g>
+      <g class="nm-c" style="--d:2.90s"><circle class="nm-you" cx="232" cy="80" r="10"/><circle class="nm-shine" cx="229" cy="77" r="3"/></g>
+    <text class="nm-left pv-a" style="--d:3.10s" x="220" y="122" text-anchor="middle">8</text>
+    <rect class="nm-box" x="256" y="38" width="56" height="60" rx="10"/>
+      <g class="nm-c" style="--d:3.30s"><circle class="nm-opp" cx="272" cy="56" r="10"/><circle class="nm-shine" cx="269" cy="53" r="3"/></g>
+      <g class="nm-c" style="--d:3.55s"><circle class="nm-you" cx="296" cy="56" r="10"/><circle class="nm-shine" cx="293" cy="53" r="3"/></g>
+      <g class="nm-c" style="--d:3.65s"><circle class="nm-you" cx="272" cy="80" r="10"/><circle class="nm-shine" cx="269" cy="77" r="3"/></g>
+      <g class="nm-c" style="--d:3.75s"><circle class="nm-you" cx="296" cy="80" r="10"/><circle class="nm-shine" cx="293" cy="77" r="3"/></g>
+    <text class="nm-left pv-a" style="--d:3.95s" x="284" y="122" text-anchor="middle">4</text>
+    <rect class="nm-box" x="320" y="38" width="56" height="60" rx="10"/>
+      <g class="nm-c" style="--d:4.15s"><circle class="nm-opp" cx="336" cy="56" r="10"/><circle class="nm-shine" cx="333" cy="53" r="3"/></g>
+      <g class="nm-c" style="--d:4.25s"><circle class="nm-opp" cx="360" cy="56" r="10"/><circle class="nm-shine" cx="357" cy="53" r="3"/></g>
+      <g class="nm-c" style="--d:4.35s"><circle class="nm-opp" cx="336" cy="80" r="10"/><circle class="nm-shine" cx="333" cy="77" r="3"/></g>
+      <g class="nm-c" style="--d:4.60s"><circle class="nm-you" cx="360" cy="80" r="10"/><circle class="nm-shine" cx="357" cy="77" r="3"/></g>
+    <text class="nm-left nm-left--win pv-a" style="--d:4.80s" x="348" y="122" text-anchor="middle">0</text>
+    <text class="pv-small pv-muted" x="14" y="142">left after your turn: always a multiple of 4</text>
+    <g class="pv-a" style="--d:5.00s"><circle class="nm-opp" cx="22" cy="162" r="7"/><text class="nm-lg" x="34" y="166">opponent takes k</text>
+      <circle class="nm-you" cx="160" cy="162" r="7"/><text class="nm-lg" x="172" y="166">you take 4 − k (each pair = 4)</text></g>
+    <g class="pv-a" style="--d:5.40s"><text class="nm-lab" x="14" y="202">Losing positions</text></g>
+    <g class="nm-c" style="--d:5.60s"><rect class="nm-chip" x="128" y="184" width="40" height="26" rx="13"/><text class="nm-chip-t" x="148" y="202" text-anchor="middle">4</text></g>
+    <g class="nm-c" style="--d:5.75s"><rect class="nm-chip" x="178" y="184" width="40" height="26" rx="13"/><text class="nm-chip-t" x="198" y="202" text-anchor="middle">8</text></g>
+    <g class="nm-c" style="--d:5.90s"><rect class="nm-chip" x="228" y="184" width="40" height="26" rx="13"/><text class="nm-chip-t" x="248" y="202" text-anchor="middle">12</text></g>
+    <g class="nm-c" style="--d:6.05s"><rect class="nm-chip" x="278" y="184" width="40" height="26" rx="13"/><text class="nm-chip-t" x="298" y="202" text-anchor="middle">16</text></g>
+    <g class="nm-c" style="--d:6.20s"><rect class="nm-chip" x="328" y="184" width="40" height="26" rx="13"/><text class="nm-chip-t" x="348" y="202" text-anchor="middle">20</text></g>
+    <g class="pv-a pv-pop" style="--d:6.55s">
+      <rect class="pv-pill" x="20" y="232" width="360" height="48" rx="24"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="262" text-anchor="middle">Take 1 to k? Leave multiples of k + 1</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the Nim animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

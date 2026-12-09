@@ -380,6 +380,32 @@ flips the flag and adds `reviewed:` without touching any other line.
 | rule 19 | `/review/` is missing, indexable, in the sitemap, search or a feed, linked from a page, or does not list exactly the source pages with `owner_review: true` in the group the script gives them | keep the page's front matter; keep the partial and `group_of()` in step |
 | `fm-review` (content_lint) | `owner_review` is not true/false, `reviewed` is not YYYY-MM-DD, `review_notes` is not a list of short strings, or a review key is misspelt | fix the front matter |
 
+### Flagship gap (`tools/page_score.py`, `data/page_scores.yaml`, `/review/`, content_lint `page-scores-stale`)
+
+`docs/flagship-standard.md` says what a finished page of each type contains (task, thinking, three-act, game,
+explainer, exemplar, IDU, lab, generator, blog). `tools/page_score.py` scores every live page (resources, labs,
+generator pages, blog; not drafts, shells, noindex pages or retired URLs) 0–100 against its type's checklist
+(`CHECKS`: front matter keys, headings, word count, a visual, the Word pack file, maths pins, links resolving, lab
+data...). It reads only the source tree, so it is fast (under 1 s) and gives the same answer on every machine.
+`--type`, `--below N`, `--page resources/<slug>`, `--json [FILE]`, `--csv FILE` (keep big exports in `/tmp`).
+
+The Flagship gap section at the bottom of `/review/` (`layouts/partials/flagship-gap.html`) reads
+`data/page_scores.yaml`, which the script writes: one line per page (type, score, its 5 biggest missing checks) plus
+the check labels. Every count on the page is built from those lines, so there is no summary to drift, and two
+branches that upgrade different pages change different lines.
+
+**Keeping it current (the simplest approach that cannot silently rot):** Cloudflare builds with plain `hugo`, so
+the data file is committed. content_lint (whole-tree runs, so CI) recomputes the scores and fails with
+`page-scores-stale`, naming the pages, whenever the file differs. After upgrading pages, or after a merge
+conflict in the file, run `python3 tools/page_score.py --write` and commit it; never edit it by hand.
+Types and band colours for the page are in `data/review.yaml` (`flagship_types`, `flagship_bands`) and must match
+`TYPES` and `BANDS` in the script (`tests/page_score.test.py` checks this). Change a check and the standard together.
+
+| Check | Fails when | Fix |
+|---|---|---|
+| `page-scores-stale` (content_lint) | `data/page_scores.yaml` is missing or does not match the pages | `python3 tools/page_score.py --write` |
+| `python3 tests/page_score.test.py` | the scorer misjudges a fake site (live filter, a flagship at 100, broken and retired links, games not asked for a Word pack, staleness) or the named flagships fall under 85 | fix the scorer, or the page |
+
 ### Lab to marked task (`check_built.py` rule 18, `tests/check_lab_assess.test.py`)
 
 Every virtual lab page shows a 4-step strip (Explore the lab, Lesson slides, Worksheet, Marked task) and an
@@ -424,6 +450,7 @@ Every slow-page fix from the December 2026 speed pass is pinned by `check_perf.p
 | images | an `<img>` without `width` and `height` | add the intrinsic size (CSS still sets the shown size; add `height:auto` where CSS sets only the width) |
 | font preloads | a `rel=preload as=font` URL that is not exactly a `url()` in the page's CSS (downloads twice) | preload through `asset.html`: the bundle's font URLs are versioned the same way |
 | critical CSS | `assets/critical/*.css` older than the CSS it was made from, a sampled page that does not inline it, or a page that inlines it but still has a render-blocking local stylesheet | `python3 tools/gen_critical_css.py`; page CSS through `{{ partial "css.html" (dict "page" . "href" "/css/x.css") }}` |
+| listing pages (note) | a page that lists resources (`LISTING_PAGES`: /browse/, grade, subject, tag and other term pages, the maths hub...) passes 85% of its HTML budget. A note, not a failure: these pages grow with every batch, so it comes early. `check_perf.py -v` lists the fullest | give the page a fixed size: a fixed number of cards, the rest loaded on demand and still reachable as plain links (see "Listing pages" below) |
 | `_headers` | the year-long immutable caching of `/css/*`, `/js/*`, `/fonts/*` or the HTML default with `stale-while-revalidate` is gone | restore it |
 
 Exceptions go in `tools/check_perf_allow.yaml` (page glob, asset, reason); stale entries are reported. The only ones
@@ -438,6 +465,16 @@ and loads the bundle and the page CSS without blocking the first paint; every ot
 It builds with `hugo -e critical-gen`, opens sample pages at five screen sizes in light and dark, and keeps the rules
 that style anything visible before scrolling. To check it by eye, block `/css/` in the browser's network panel:
 the top of the page must look the same.
+
+**Listing pages.** Pages that list resources must not grow with the library. `/browse/` (`layouts/browse/list.html`,
+a section so Hugo can paginate it) renders 48 cards per page (`/browse/page/2/` ...), each filter name is a link to its
+collection page, and `static/js/browse.js` runs filters and search over every resource from a compact, fingerprinted
+JSON index (`layouts/partials/browse/index.html`, fetched on first use). Server and script build the same card
+(`partials/browse/card.html` and `card()` in browse.js: change both together). Grade pages show 4 flagship cards and 6
+rows per type for each subject; "Show all" loads the rest from the same index (without JavaScript it opens the
+subject page). The maths hub renders 24 task cards and 12 + 12 in "Start here"; the rest come from
+`partials/maths/index.html`, and the topic pages list every task. `check_built.py` (rule 20) checks that every
+resource in the browse index is linked from some `/browse/` page and that the JSON files load.
 
 **Fonts.** Fraunces is the fontsource "soft" file instanced at SOFT=0 with `fonttools varLib.instancer` (40% smaller,
 same outlines). `fonts.css` also defines metric-matched fallbacks (`Fraunces Fallback`, `Atkinson Fallback`, limited

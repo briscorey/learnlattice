@@ -1,0 +1,72 @@
+{{- /* Nutrition label maths: Label 1 (Oaty Crunch, per 100 g) on the left; the rows that give energy light up in their
+     colours while "of which sugars", "of which saturates" and salt are struck out (already counted, or no energy).
+     On the right the energy is rebuilt as a stacked bar: carbohydrate 4 × 60 = 240, fat 9 × 18 = 162, protein 4 × 8 = 32,
+     fibre 2 × 6 = 12, reaching the label's 446 kcal. Scale: 180 px = 446 kcal, base y = 236.
+     pack-check: "| Fat | 18 g | 7.2 g |" "| Carbohydrate | 60 g | 24 g |" "| Fibre | 6.0 g | 2.4 g |" "| Protein | 8.0 g | 3.2 g |" "162 + 240 + 32 + 12 = **446 kcal**" */ -}}
+<style>
+.pk--label-energy{--pk-c:#2E7A4C;--pk-c2:#E07A1F;--pk-w:#E4F4EA}
+html.dark .pk--label-energy{--pk-c:#8FD1A8;--pk-c2:#F3A35A;--pk-w:rgba(143,209,168,.14)}
+.pv-le{--le-fat:#E8A800;--le-carb:var(--pv-b);--le-pro:var(--pv-c);--le-fib:var(--pv-e)}
+html.dark .pv-le{--le-fat:#FFD166}
+.pv-le .le-card{fill:var(--pv-paper);stroke:var(--pv-ink);stroke-width:2}
+.pv-le .le-head{fill:var(--pv-ink)}
+.pv-le .le-headt{font-size:13px;font-weight:800;fill:var(--pv-paper)}
+.pv-le .le-row{font-size:12.5px;fill:var(--pv-ink)}
+.pv-le .le-row--sub{font-size:11.5px;fill:var(--pv-muted)}
+.pv-le .le-rule{stroke:var(--pv-line);stroke-width:1}
+.pv-le .le-strike{stroke:var(--pv-muted);stroke-width:1.6}
+.pv-le .le-dot{stroke:var(--pv-paper);stroke-width:1.5}
+.pv-le .le-fat{fill:var(--le-fat)}.pv-le .le-carb{fill:var(--le-carb)}.pv-le .le-pro{fill:var(--le-pro)}.pv-le .le-fib{fill:var(--le-fib)}
+.pv-le .le-seg{stroke:var(--pv-paper);stroke-width:1.5;transform-box:fill-box;transform-origin:50% 100%}
+.pv-le .le-segt{font-size:12.5px;font-weight:700}
+.pv-le .le-t-fat{fill:color-mix(in srgb,var(--le-fat) 70%,var(--pv-ink))}.pv-le .le-t-carb{fill:var(--le-carb)}.pv-le .le-t-pro{fill:var(--le-pro)}.pv-le .le-t-fib{fill:var(--le-fib)}
+.pv-le .le-total{font:700 17px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;fill:var(--pv-ink)}
+.pv-le .le-tick{fill:none;stroke:var(--pv-e);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.pv-le .le-hl{fill-opacity:.2}
+.pv-le .pv-pill{fill:var(--pv-e)}
+.pv.is-armed .le-seg{animation:leGrow .55s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes leGrow{from{transform:scaleY(0)}to{transform:none}}
+</style>
+<div class="pv pv-le" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-le-t pv-le-d">
+    <title id="pv-le-t">Does the energy on a nutrition label add up?</title>
+    <desc id="pv-le-d">A UK nutrition label per 100 g: energy 446 kcal, fat 18 g, of which saturates 6.5 g, carbohydrate 60 g, of which sugars 28 g, fibre 6.0 g, protein 8.0 g, salt 0.30 g. The of which rows and salt are crossed out. A stacked bar rebuilds the energy: 4 times 60 is 240 from carbohydrate, 9 times 18 is 162 from fat, 4 times 8 is 32 from protein and 2 times 6 is 12 from fibre, 446 kcal in total, matching the label.</desc>
+    <rect class="le-card" x="10" y="14" width="196" height="232" rx="10"/>
+    <path class="le-head" d="M10 24a10 10 0 0 1 10-10h176a10 10 0 0 1 10 10v16H10z"/>
+    <text class="le-headt" x="20" y="33">Oaty Crunch · per 100 g</text>
+    <text class="le-row" x="20" y="60"><tspan font-weight="800">Energy</tspan></text><text class="le-row" x="196" y="60" text-anchor="end" font-weight="800">446 kcal</text>
+    <line class="le-rule" x1="18" x2="198" y1="69" y2="69"/>
+    <rect class="le-hl le-fat pv-a" style="--d:1.7s" x="14" y="73" width="188" height="22" rx="5"/>
+    <circle class="le-dot le-fat" cx="24" cy="84" r="5"/><text class="le-row" x="34" y="88">Fat</text><text class="le-row" x="196" y="88" text-anchor="end">18 g</text>
+    <text class="le-row--sub" x="34" y="110">of which saturates</text><text class="le-row--sub" x="196" y="110" text-anchor="end">6.5 g</text>
+    <line class="le-strike pv-a" style="--d:.6s" x1="32" x2="198" y1="106" y2="106"/>
+    <rect class="le-hl le-carb pv-a" style="--d:1.2s" x="14" y="119" width="188" height="22" rx="5"/>
+    <circle class="le-dot le-carb" cx="24" cy="130" r="5"/><text class="le-row" x="34" y="134">Carbohydrate</text><text class="le-row" x="196" y="134" text-anchor="end">60 g</text>
+    <text class="le-row--sub" x="34" y="156">of which sugars</text><text class="le-row--sub" x="196" y="156" text-anchor="end">28 g</text>
+    <line class="le-strike pv-a" style="--d:.75s" x1="32" x2="198" y1="152" y2="152"/>
+    <rect class="le-hl le-fib pv-a" style="--d:2.6s" x="14" y="165" width="188" height="22" rx="5"/>
+    <circle class="le-dot le-fib" cx="24" cy="176" r="5"/><text class="le-row" x="34" y="180">Fibre</text><text class="le-row" x="196" y="180" text-anchor="end">6.0 g</text>
+    <rect class="le-hl le-pro pv-a" style="--d:2.2s" x="14" y="191" width="188" height="22" rx="5"/>
+    <circle class="le-dot le-pro" cx="24" cy="202" r="5"/><text class="le-row" x="34" y="206">Protein</text><text class="le-row" x="196" y="206" text-anchor="end">8.0 g</text>
+    <text class="le-row--sub" x="34" y="230">Salt</text><text class="le-row--sub" x="196" y="230" text-anchor="end">0.30 g</text>
+    <line class="le-strike pv-a" style="--d:.9s" x1="32" x2="198" y1="226" y2="226"/>
+    <rect class="le-seg le-carb" style="--d:1.2s" x="226" y="139.1" width="54" height="96.9"/>
+    <rect class="le-seg le-fat" style="--d:1.7s" x="226" y="73.8" width="54" height="65.4"/>
+    <rect class="le-seg le-pro" style="--d:2.2s" x="226" y="60.8" width="54" height="12.9"/>
+    <rect class="le-seg le-fib" style="--d:2.6s" x="226" y="56" width="54" height="4.8"/>
+    <line class="pv-axis" x1="216" x2="290" y1="237" y2="237"/>
+    <text class="le-segt le-t-carb pv-a" style="--d:1.4s" x="288" y="192">4 × 60 = 240</text>
+    <text class="le-segt le-t-fat pv-a" style="--d:1.9s" x="288" y="111">9 × 18 = 162</text>
+    <text class="le-segt le-t-pro pv-a" style="--d:2.4s" x="288" y="72">4 × 8 = 32</text>
+    <text class="le-segt le-t-fib pv-a" style="--d:2.8s" x="288" y="55">2 × 6 = 12</text>
+    <g class="pv-a pv-pop" style="--d:3.2s">
+      <text class="le-total" x="253" y="40" text-anchor="middle">446 kcal</text>
+      <path class="le-tick" d="M298 30l6 6 11-13"/>
+    </g>
+    <g class="pv-a pv-pop" style="--d:3.6s">
+      <rect class="pv-pill" x="14" y="256" width="372" height="36" rx="18"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="280" text-anchor="middle">162 + 240 + 32 + 12 = 446 kcal</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the nutrition label animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

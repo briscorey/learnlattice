@@ -1,0 +1,54 @@
+{{- /* Quadratic patterns: squares of side 1 to 5 grow from tiles, the new tiles each time (an L shape) in orange:
+     3, 5, 7, 9 new tiles. Underneath, the difference table: terms 1, 4, 9, 16, 25, first differences 3, 5, 7, 9,
+     and a constant second difference of 2. The pill states the rule the page finds: a constant second difference
+     means a quadratic, with second difference 2a for an².
+     pack-check: "Terms 1, 4, 9, 16, 25" "first differences 3, 5, 7, 9" "second differences 2, 2, 2" */ -}}
+<style>
+.pk--quadratic-squares{--pk-c:#7B3FBF;--pk-c2:#E07A1F;--pk-w:#EFE6FB}
+html.dark .pk--quadratic-squares{--pk-c:#B98CF0;--pk-c2:#F3A35A;--pk-w:rgba(185,140,240,.14)}
+.pv-qd .qd-old{fill:var(--pv-a);stroke:color-mix(in srgb,#fff 55%,transparent);stroke-width:1.2}
+.pv-qd .qd-new{fill:var(--pv-b);stroke:color-mix(in srgb,#fff 55%,transparent);stroke-width:1.2}
+.pv-qd .qd-lab{font:700 14px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;fill:var(--pv-a)}
+.pv-qd .qd-row{font-size:12px;font-weight:700;fill:var(--pv-muted)}
+.pv-qd .qd-t{font:700 19px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;fill:var(--pv-a)}
+.pv-qd .qd-f{font-size:15px;font-weight:700;fill:var(--pv-b)}
+.pv-qd .qd-s{font-size:13px;font-weight:700;fill:#fff}
+html.dark .pv-qd .qd-s{fill:#0f172a}
+.pv-qd .qd-c{fill:var(--pv-c)}
+.pv-qd .qd-v{stroke:var(--pv-muted);stroke-width:1.4;fill:none;stroke-linecap:round}
+.pv-qd .qd-band{fill:color-mix(in srgb,var(--pv-c) 9%,var(--pv-paper))}
+.pv-qd .pv-pill{fill:var(--pv-a)}
+</style>
+<div class="pv pv-qd" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-qd-t pv-qd-d">
+    <title id="pv-qd-t">Second differences of the square numbers</title>
+    <desc id="pv-qd-d">Squares of side 1 to 5 built from tiles contain 1, 4, 9, 16 and 25 tiles. Each new square adds an L-shaped border of 3, 5, 7 and then 9 tiles, shown in orange. The difference table shows the terms 1, 4, 9, 16, 25, first differences 3, 5, 7, 9 and second differences 2, 2, 2. A constant second difference means the sequence is quadratic.</desc>
+    <text class="pv-small pv-muted" x="20" y="22">Growing squares: the orange tiles are new each time</text>
+    <g class="qd-sq pv-a" style="--d:0.20s"><rect class="qd-old" x="30" y="100" width="12" height="12"/><text class="qd-lab" x="36.0" y="128" text-anchor="middle">1</text></g>
+    <g class="qd-sq pv-a" style="--d:0.65s"><rect class="qd-old" x="64" y="100" width="12" height="12"/><rect class="qd-new" x="64" y="88" width="12" height="12"/><rect class="qd-new" x="76" y="100" width="12" height="12"/><rect class="qd-new" x="76" y="88" width="12" height="12"/><text class="qd-lab" x="76.0" y="128" text-anchor="middle">4</text></g>
+    <g class="qd-sq pv-a" style="--d:1.10s"><rect class="qd-old" x="110" y="100" width="12" height="12"/><rect class="qd-old" x="110" y="88" width="12" height="12"/><rect class="qd-new" x="110" y="76" width="12" height="12"/><rect class="qd-old" x="122" y="100" width="12" height="12"/><rect class="qd-old" x="122" y="88" width="12" height="12"/><rect class="qd-new" x="122" y="76" width="12" height="12"/><rect class="qd-new" x="134" y="100" width="12" height="12"/><rect class="qd-new" x="134" y="88" width="12" height="12"/><rect class="qd-new" x="134" y="76" width="12" height="12"/><text class="qd-lab" x="128.0" y="128" text-anchor="middle">9</text></g>
+    <g class="qd-sq pv-a" style="--d:1.55s"><rect class="qd-old" x="168" y="100" width="12" height="12"/><rect class="qd-old" x="168" y="88" width="12" height="12"/><rect class="qd-old" x="168" y="76" width="12" height="12"/><rect class="qd-new" x="168" y="64" width="12" height="12"/><rect class="qd-old" x="180" y="100" width="12" height="12"/><rect class="qd-old" x="180" y="88" width="12" height="12"/><rect class="qd-old" x="180" y="76" width="12" height="12"/><rect class="qd-new" x="180" y="64" width="12" height="12"/><rect class="qd-old" x="192" y="100" width="12" height="12"/><rect class="qd-old" x="192" y="88" width="12" height="12"/><rect class="qd-old" x="192" y="76" width="12" height="12"/><rect class="qd-new" x="192" y="64" width="12" height="12"/><rect class="qd-new" x="204" y="100" width="12" height="12"/><rect class="qd-new" x="204" y="88" width="12" height="12"/><rect class="qd-new" x="204" y="76" width="12" height="12"/><rect class="qd-new" x="204" y="64" width="12" height="12"/><text class="qd-lab" x="192.0" y="128" text-anchor="middle">16</text></g>
+    <g class="qd-sq pv-a" style="--d:2.00s"><rect class="qd-old" x="238" y="100" width="12" height="12"/><rect class="qd-old" x="238" y="88" width="12" height="12"/><rect class="qd-old" x="238" y="76" width="12" height="12"/><rect class="qd-old" x="238" y="64" width="12" height="12"/><rect class="qd-new" x="238" y="52" width="12" height="12"/><rect class="qd-old" x="250" y="100" width="12" height="12"/><rect class="qd-old" x="250" y="88" width="12" height="12"/><rect class="qd-old" x="250" y="76" width="12" height="12"/><rect class="qd-old" x="250" y="64" width="12" height="12"/><rect class="qd-new" x="250" y="52" width="12" height="12"/><rect class="qd-old" x="262" y="100" width="12" height="12"/><rect class="qd-old" x="262" y="88" width="12" height="12"/><rect class="qd-old" x="262" y="76" width="12" height="12"/><rect class="qd-old" x="262" y="64" width="12" height="12"/><rect class="qd-new" x="262" y="52" width="12" height="12"/><rect class="qd-old" x="274" y="100" width="12" height="12"/><rect class="qd-old" x="274" y="88" width="12" height="12"/><rect class="qd-old" x="274" y="76" width="12" height="12"/><rect class="qd-old" x="274" y="64" width="12" height="12"/><rect class="qd-new" x="274" y="52" width="12" height="12"/><rect class="qd-new" x="286" y="100" width="12" height="12"/><rect class="qd-new" x="286" y="88" width="12" height="12"/><rect class="qd-new" x="286" y="76" width="12" height="12"/><rect class="qd-new" x="286" y="64" width="12" height="12"/><rect class="qd-new" x="286" y="52" width="12" height="12"/><text class="qd-lab" x="268.0" y="128" text-anchor="middle">25</text></g>
+    <rect class="qd-band pv-a" style="--d:3.7s" x="10" y="216" width="380" height="32" rx="16"/>
+    <text class="qd-row" x="16" y="166">n²</text>
+    <text class="qd-t pv-a" style="--d:2.4s" x="60" y="166" text-anchor="middle">1</text>
+    <text class="qd-t pv-a" style="--d:2.5s" x="124" y="166" text-anchor="middle">4</text>
+    <text class="qd-t pv-a" style="--d:2.6s" x="188" y="166" text-anchor="middle">9</text>
+    <text class="qd-t pv-a" style="--d:2.7s" x="252" y="166" text-anchor="middle">16</text>
+    <text class="qd-t pv-a" style="--d:2.8s" x="316" y="166" text-anchor="middle">25</text>
+    <text class="qd-row" x="16" y="202">1st</text>
+    <g class="pv-a" style="--d:3.00s"><path class="qd-v" d="M66 172 L88.0 188 M118 172 L96.0 188"/><text class="qd-f" x="92.0" y="202" text-anchor="middle">+3</text></g>
+    <g class="pv-a" style="--d:3.15s"><path class="qd-v" d="M130 172 L152.0 188 M182 172 L160.0 188"/><text class="qd-f" x="156.0" y="202" text-anchor="middle">+5</text></g>
+    <g class="pv-a" style="--d:3.30s"><path class="qd-v" d="M194 172 L216.0 188 M246 172 L224.0 188"/><text class="qd-f" x="220.0" y="202" text-anchor="middle">+7</text></g>
+    <g class="pv-a" style="--d:3.45s"><path class="qd-v" d="M258 172 L280.0 188 M310 172 L288.0 188"/><text class="qd-f" x="284.0" y="202" text-anchor="middle">+9</text></g>
+    <text class="qd-row" x="16" y="238">2nd</text>
+    <g class="pv-a pv-pop" style="--d:3.80s"><path class="qd-v" d="M98.0 208 L120.0 222 M150.0 208 L128.0 222"/><circle class="qd-c" cx="124.0" cy="233" r="12"/><text class="qd-s" x="124.0" y="238" text-anchor="middle">+2</text></g>
+    <g class="pv-a pv-pop" style="--d:4.00s"><path class="qd-v" d="M162.0 208 L184.0 222 M214.0 208 L192.0 222"/><circle class="qd-c" cx="188.0" cy="233" r="12"/><text class="qd-s" x="188.0" y="238" text-anchor="middle">+2</text></g>
+    <g class="pv-a pv-pop" style="--d:4.20s"><path class="qd-v" d="M226.0 208 L248.0 222 M278.0 208 L256.0 222"/><circle class="qd-c" cx="252.0" cy="233" r="12"/><text class="qd-s" x="252.0" y="238" text-anchor="middle">+2</text></g>
+    <g class="pv-a pv-pop" style="--d:4.6s">
+      <rect class="pv-pill" x="34" y="258" width="332" height="34" rx="17"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="281" text-anchor="middle">Constant 2nd difference → quadratic</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the quadratic patterns animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

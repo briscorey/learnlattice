@@ -4,6 +4,8 @@
 {{- if .IsHome }}{{ $title = printf "%s | Free MYP Mathematics & Science Investigations" .Site.Title }}{{ end -}}
 {{- $desc := partial "page-description.html" . -}}
 {{- $url := .Permalink -}}
+{{- /* A paginated list (front matter pager: browse) gets a self-referencing canonical per page: /browse/page/3/. */ -}}
+{{- with .Params.pager }}{{ $url = ($.Paginate (partialCached (printf "%s/list.html" .) site .) ($.Params.pager_size | default 48)).URL | absURL }}{{ end -}}
 {{- $siteName := .Site.Title -}}
 {{- $isResource := eq .Section "resources" -}}
 {{- $isBlog := eq .Section "blog" -}}

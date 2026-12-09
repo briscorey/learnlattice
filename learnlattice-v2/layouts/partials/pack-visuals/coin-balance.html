@@ -1,0 +1,72 @@
+{{- /* Weighing Puzzle: nine coins, one heavier fake. Weighing 1 puts three coins on each pan and three off; the beam tips
+     left, so the fake is in the left group. The chips underneath grow the pattern 1 → 3, 2 → 9, 3 → 27, 4 → 81 coins and the
+     pill gives the rule: n weighings find one fake among 3ⁿ coins. Beam half-length 110 tips 10 px (about 5.2°).
+     pack-check: "| Most coins | 3 | 9 | 27 | 81 |" "Split the coins into three groups of 3" "only give 3 × 3 = 9 different results" */ -}}
+<style>
+.pk--coin-balance{--pk-c:#B7791F;--pk-c2:#7B3FBF;--pk-w:#FBF0DC}
+html.dark .pk--coin-balance{--pk-c:#F6C760;--pk-c2:#C4A3F0;--pk-w:rgba(246,199,96,.14)}
+.pv-cb .cb-stand{fill:none;stroke:var(--pv-ink);stroke-width:4;stroke-linecap:round}
+.pv-cb .cb-base{fill:var(--pv-ink)}
+.pv-cb .cb-beam{stroke:var(--pv-ink);stroke-width:5;stroke-linecap:round}
+.pv-cb .cb-pivot{fill:var(--pv-b);stroke:var(--pv-paper);stroke-width:2}
+.pv-cb .cb-str{stroke:var(--pv-muted);stroke-width:1.6}
+.pv-cb .cb-pan{fill:color-mix(in srgb,var(--pv-d) 22%,var(--pv-paper));stroke:var(--pv-d);stroke-width:2.2}
+.pv-cb .cb-coin{fill:#F6C344;stroke:#B7791F;stroke-width:2}
+.pv-cb .cb-coin--fake{fill:#F59E0B}
+.pv-cb .cb-coint{font-size:11px;font-weight:800;fill:#7A4B0C}
+.pv-cb .cb-off{fill:none;stroke:var(--pv-muted);stroke-width:1.4;stroke-dasharray:4 4}
+.pv-cb .cb-lab{font-size:12px;font-weight:700;fill:var(--pv-muted)}
+.pv-cb .cb-res{font-size:13px;font-weight:800;fill:var(--pv-c)}
+.pv-cb .cb-chip{stroke-width:1.5}
+.pv-cb .cb-chip--1{fill:color-mix(in srgb,var(--pv-a) 16%,var(--pv-paper));stroke:var(--pv-a)}
+.pv-cb .cb-chip--2{fill:color-mix(in srgb,var(--pv-b) 16%,var(--pv-paper));stroke:var(--pv-b)}
+.pv-cb .cb-chip--3{fill:color-mix(in srgb,var(--pv-c) 16%,var(--pv-paper));stroke:var(--pv-c)}
+.pv-cb .cb-chip--4{fill:color-mix(in srgb,var(--pv-e) 16%,var(--pv-paper));stroke:var(--pv-e)}
+.pv-cb .cb-chipt{font-size:12.5px;font-weight:800;fill:var(--pv-ink)}
+.pv-cb .pv-pill{fill:#B7791F}
+html.dark .pv-cb .pv-pill{fill:#F6C760}
+.pv-cb .cb-tilt{transform-box:view-box;transform-origin:200px 64px;transform:rotate(-5.2deg)}
+.pv-cb .cb-down{transform:translateY(10px)}.pv-cb .cb-up{transform:translateY(-10px)}
+.pv.is-armed .cb-tilt{animation:cbTilt 1s cubic-bezier(.4,0,.2,1) 1.4s both}
+.pv.is-armed .cb-down{animation:cbDown 1s cubic-bezier(.4,0,.2,1) 1.4s both}
+.pv.is-armed .cb-up{animation:cbUp 1s cubic-bezier(.4,0,.2,1) 1.4s both}
+@keyframes cbTilt{from{transform:none}to{transform:rotate(-5.2deg)}}
+@keyframes cbDown{from{transform:none}to{transform:translateY(10px)}}
+@keyframes cbUp{from{transform:none}to{transform:translateY(-10px)}}
+</style>
+<div class="pv pv-cb" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-cb-t pv-cb-d">
+    <title id="pv-cb-t">Finding the heavy fake coin with a balance</title>
+    <desc id="pv-cb-d">Nine coins: three on the left pan, three on the right pan and three left off. The left pan goes down, so the heavier fake is one of the three left-hand coins. Each weighing has three outcomes, so it cuts the suspects to a third: 1 weighing handles 3 coins, 2 weighings 9, 3 weighings 27 and 4 weighings 81. With n weighings you can find one fake among 3 to the power n coins.</desc>
+    <path class="cb-stand" d="M200 64V170"/>
+    <rect class="cb-base" x="160" y="168" width="80" height="8" rx="4"/>
+    <line class="cb-beam cb-tilt" x1="90" y1="64" x2="310" y2="64"/>
+    <g class="cb-down">
+      <line class="cb-str" x1="90" y1="64" x2="52" y2="112"/><line class="cb-str" x1="90" y1="64" x2="128" y2="112"/>
+      <path class="cb-pan" d="M44 112h92a46 14 0 0 1-92 0z"/>
+      <g class="pv-a" style="--d:.3s"><circle class="cb-coin" cx="68" cy="101" r="11"/><circle class="cb-coin cb-coin--fake" cx="90" cy="101" r="11"/><circle class="cb-coin" cx="112" cy="101" r="11"/></g>
+    </g>
+    <g class="cb-up">
+      <line class="cb-str" x1="310" y1="64" x2="272" y2="112"/><line class="cb-str" x1="310" y1="64" x2="348" y2="112"/>
+      <path class="cb-pan" d="M264 112h92a46 14 0 0 1-92 0z"/>
+      <g class="pv-a" style="--d:.5s"><circle class="cb-coin" cx="288" cy="101" r="11"/><circle class="cb-coin" cx="310" cy="101" r="11"/><circle class="cb-coin" cx="332" cy="101" r="11"/></g>
+    </g>
+    <circle class="cb-pivot" cx="200" cy="64" r="7"/>
+    <g class="pv-a" style="--d:.7s">
+      <rect class="cb-off" x="262" y="146" width="100" height="34" rx="10"/>
+      <circle class="cb-coin" cx="290" cy="163" r="10"/><circle class="cb-coin" cx="312" cy="163" r="10"/><circle class="cb-coin" cx="334" cy="163" r="10"/>
+      <text class="cb-lab" x="312" y="196" text-anchor="middle">left off</text>
+    </g>
+    <text class="cb-res pv-a" style="--d:2.4s" x="90" y="160" text-anchor="middle">fake is here</text>
+    <text class="cb-lab pv-a" style="--d:.1s" x="200" y="22" text-anchor="middle">Weighing 1: 3 against 3, 3 off</text>
+    <g class="pv-a pv-pop" style="--d:2.9s"><rect class="cb-chip cb-chip--1" x="14" y="208" width="88" height="30" rx="15"/><text class="cb-chipt" x="58" y="228" text-anchor="middle">1 → 3 coins</text></g>
+    <g class="pv-a pv-pop" style="--d:3.15s"><rect class="cb-chip cb-chip--2" x="108" y="208" width="88" height="30" rx="15"/><text class="cb-chipt" x="152" y="228" text-anchor="middle">2 → 9</text></g>
+    <g class="pv-a pv-pop" style="--d:3.4s"><rect class="cb-chip cb-chip--3" x="202" y="208" width="88" height="30" rx="15"/><text class="cb-chipt" x="246" y="228" text-anchor="middle">3 → 27</text></g>
+    <g class="pv-a pv-pop" style="--d:3.65s"><rect class="cb-chip cb-chip--4" x="296" y="208" width="90" height="30" rx="15"/><text class="cb-chipt" x="341" y="228" text-anchor="middle">4 → 81</text></g>
+    <g class="pv-a pv-pop" style="--d:4.1s">
+      <rect class="pv-pill" x="14" y="252" width="372" height="38" rx="19"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="277" text-anchor="middle">n weighings: 1 fake among 3ⁿ coins</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the balance animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

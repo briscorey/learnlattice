@@ -19,6 +19,7 @@ steps:
   - "Why does a bigger sample get closer to the expected ratio?"
 safety: "In a real garden or greenhouse, wash your hands after handling soil and wear gloves if you have cuts."
 lessons: ["/resources/adaptation-and-natural-selection-case-study"]
+assessments: ["/resources/why-do-we-look-like-our-parents"]
 worksheet:
   table: ["Cross", "Plants grown", "Tall", "Short", "Tall : short", "Tall (%)"]
   xaxis: "Offspring"

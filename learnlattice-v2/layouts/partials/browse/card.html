@@ -1,0 +1,7 @@
+{{- /* browse/card.html: one colourful browse card. Call with the dict from browse/item.html.
+       static/js/browse.js builds exactly the same markup from the JSON index: change both together. */ -}}
+{{- $s := index .subjects 0 | default "" -}}
+{{- $t := index .types 0 | default "" -}}
+{{- $icons := dict "Mathematics" "abacus" "Biology" "dna" "Chemistry" "flask" "Physics" "bolt" "Earth Science" "globe" "Space Science" "planet" "Ecology" "leaf" "Science" "microscope" -}}
+<a class="browse-card bx-card bx-s-{{ $s | default "general" | urlize }}" href="{{ .url }}"><span class="bx-band"><svg class="ink-icon" aria-hidden="true" focusable="false"><use href="/icons/ink.svg#{{ index $icons $s | default "note" }}"></use></svg><span class="bx-subj">{{ $s }}</span>{{ with $t }}<span class="bx-type">{{ . }}</span>{{ end }}</span><h3>{{ .title }}</h3><p>{{ .desc }}</p><span class="bx-meta">{{ range first 2 .grades }}<span class="bx-g bx-g{{ replace . "Grade " "" }}">{{ replace . "Grade " "G" }}</span>{{ end }}{{ range .crit }}<b class="bx-c bx-c{{ lower . }}" title="Criterion {{ . }}">{{ . }}</b>{{ end }}{{ with .diff }}<span class="bx-d bx-d-{{ . }}">{{ . }}</span>{{ end }}</span></a>
+{{- /**/ -}}

@@ -1,0 +1,34 @@
+{{- /* browse/index.html: compact JSON index of every browse card, published once per build as
+       /browse/cards.<hash>.json (fingerprinted, so it can be cached for good). Returns its URL.
+       Used by /browse/ (filters and search over every resource) and the grade pages ("Show all" rows).
+       Shape: {"s":[subjects],"g":[grades],"y":[types],"x":[global contexts],"k":[key concepts],"t":[tags],
+               "r":[[title, url, desc, [s], [g], [y], [x], [k], [t], difficulty], ...]}
+       Lists in "r" hold indexes into the vocabularies; criteria come from the "Criterion X" tags.
+       Call: {{ $src := partialCached "browse/index.html" site "browse" }} */ -}}
+{{- $items := partialCached "browse/items.html" site "browse" -}}
+{{- $fields := slice (dict "k" "s" "f" "subjects") (dict "k" "g" "f" "grades") (dict "k" "y" "f" "types") (dict "k" "x" "f" "contexts") (dict "k" "k" "f" "concepts") (dict "k" "t" "f" "tags") -}}
+{{- $vocab := newScratch -}}
+{{- $ix := newScratch -}}
+{{- range $fields -}}
+  {{- $f := .f -}}{{- $all := slice -}}
+  {{- range $items }}{{ range index . $f }}{{ $all = $all | append . }}{{ end }}{{ end -}}
+  {{- $all = sort (uniq $all) -}}
+  {{- $vocab.Set .k $all -}}
+  {{- range $i, $v := $all }}{{ $ix.SetInMap $f $v $i }}{{ end -}}
+{{- end -}}
+{{- $rows := slice -}}
+{{- range $items -}}
+  {{- $it := . -}}
+  {{- $row := slice (jsonify .title) (jsonify .url) (jsonify .desc) -}}
+  {{- range $fields -}}
+    {{- $m := $ix.Get .f -}}{{- $l := slice -}}
+    {{- range index $it .f }}{{ $l = $l | append (string (index $m .)) }}{{ end -}}
+    {{- $row = $row | append (printf "[%s]" (delimit $l ",")) -}}
+  {{- end -}}
+  {{- $row = $row | append (jsonify .diff) -}}
+  {{- $rows = $rows | append (printf "[%s]" (delimit $row ",")) -}}
+{{- end -}}
+{{- $head := dict "s" ($vocab.Get "s") "g" ($vocab.Get "g") "y" ($vocab.Get "y") "x" ($vocab.Get "x") "k" ($vocab.Get "k") "t" ($vocab.Get "t") -}}
+{{- $json := printf "%s,\"r\":[%s]}" (strings.TrimSuffix "}" (jsonify $head)) (delimit $rows ",") -}}
+{{- $res := resources.FromString "browse/cards.json" $json | fingerprint "sha256" -}}
+{{- return $res.RelPermalink -}}

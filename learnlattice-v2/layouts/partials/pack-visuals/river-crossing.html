@@ -1,0 +1,75 @@
+{{- /* River crossing: the four-crossing ferry cycle that moves one adult (two children over, one child back, adult
+     over, the other child back), then bars for 1 to 4 adults with 2 children: 5, 9, 13 and 17 crossings, each adult
+     adding 4. The pill gives the rule 4n + 1.
+     pack-check: "| 1 | 2 | 5 |" "| 3 | 2 | 13 |" "| 4 | 2 | 17 |" "| n | 2 | 4n + 1 |" "3 adults and 3 children need 15 crossings" */ -}}
+<style>
+.pk--river-crossing{--pk-c:#2E7A4C;--pk-c2:#1F6FB2;--pk-w:#E2F2E8}
+html.dark .pk--river-crossing{--pk-c:#8FD1A8;--pk-c2:#8CBDEB;--pk-w:rgba(143,209,168,.14)}
+.pv-rv .rv-bank{fill:color-mix(in srgb,var(--pv-e) 38%,var(--pv-paper))}
+.pv-rv .rv-water{fill:color-mix(in srgb,#2BA3D9 30%,var(--pv-paper))}
+.pv-rv .rv-wave{fill:none;stroke:color-mix(in srgb,#2BA3D9 70%,var(--pv-paper));stroke-width:1.4;stroke-linecap:round}
+.pv-rv .rv-boat{fill:#9A5B2E}
+html.dark .pv-rv .rv-boat{fill:#C98A5A}
+.pv-rv .rv-ad{fill:var(--pv-a)}
+.pv-rv .rv-ch{fill:var(--pv-b)}
+.pv-rv .rv-tok{font-size:10px;font-weight:700;fill:#fff}
+html.dark .pv-rv .rv-tok{fill:#0f172a}
+.pv-rv .rv-arrow{stroke:var(--pv-ink);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pv-rv .rv-n{font-size:12px;font-weight:700;fill:var(--pv-ink)}
+.pv-rv .rv-lab{font-size:11.5px;fill:var(--pv-muted)}
+.pv-rv .rv-bar{fill:color-mix(in srgb,var(--pv-e) 70%,var(--pv-paper))}
+.pv-rv .rv-bar--key{fill:var(--pv-e)}
+.pv-rv .rv-plus{fill:color-mix(in srgb,var(--pv-b) 85%,var(--pv-paper))}
+.pv-rv .rv-val{font-size:12.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-rv .pv-pill{fill:var(--pv-e)}
+.pv.is-armed .rv-bar,.pv.is-armed .rv-plus{animation:rvBar .7s cubic-bezier(.3,.8,.3,1) var(--d) both;transform-box:fill-box;transform-origin:0 50%}
+@keyframes rvBar{from{transform:scaleX(0)}to{transform:none}}
+.pv.is-armed .rv-sail{animation:rvSail .8s cubic-bezier(.4,0,.2,1) var(--d) both}
+@keyframes rvSail{from{opacity:0;transform:translateX(var(--from))}30%{opacity:1}to{opacity:1;transform:none}}
+</style>
+<div class="pv pv-rv" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-rv-t pv-rv-d">
+    <title id="pv-rv-t">The ferry cycle: four crossings for every adult</title>
+    <desc id="pv-rv-d">Each adult needs four crossings: both children cross, one child brings the boat back, the adult crosses, the other child brings the boat back. Then the cycle repeats. With 2 children, 1 adult needs 5 crossings, 2 adults 9, 3 adults 13 and 4 adults 17: each adult adds 4, and the children cross together at the end. The rule is 4n + 1.</desc>
+    <rect class="rv-bank" x="0" y="28" width="84" height="122"/>
+    <rect class="rv-water" x="84" y="28" width="232" height="122"/>
+    <rect class="rv-bank" x="316" y="28" width="84" height="122"/>
+    <path class="rv-wave" d="M100 40 q8 -5 16 0 t16 0 M250 142 q8 -5 16 0 t16 0 M210 40 q8 -5 16 0 t16 0"/>
+    <text class="pv-small pv-muted" x="12" y="20">One adult crosses: the children are the ferry</text>
+    <text class="rv-lab" x="42" y="146" text-anchor="middle">start</text>
+    <text class="rv-lab" x="358" y="146" text-anchor="middle">far side</text>
+    <text class="rv-n pv-a" style="--d:0.30s" x="16" y="50">1</text>
+    <g class="pv-a" style="--d:0.30s"><path class="rv-arrow" d="M104 60 H296 M289 56 L296 60 L289 64"/></g>
+    <g class="rv-sail" style="--d:0.40s;--from:-60px"><path class="rv-boat" d="M164 49 H236 L226 56 H174 Z"/><circle class="rv-ch" cx="180" cy="44" r="7"/><text class="rv-tok" x="180" y="47" text-anchor="middle">C</text><circle class="rv-ch" cx="200" cy="44" r="7"/><text class="rv-tok" x="200" y="47" text-anchor="middle">C</text></g>
+    <text class="rv-n pv-a" style="--d:1.00s" x="16" y="75">2</text>
+    <g class="pv-a" style="--d:1.00s"><path class="rv-arrow" d="M296 85 H104 M111 81 L104 85 L111 89"/></g>
+    <g class="rv-sail" style="--d:1.10s;--from:60px"><path class="rv-boat" d="M164 74 H236 L226 81 H174 Z"/><circle class="rv-ch" cx="190" cy="69" r="7"/><text class="rv-tok" x="190" y="72" text-anchor="middle">C</text></g>
+    <text class="rv-n pv-a" style="--d:1.70s" x="16" y="100">3</text>
+    <g class="pv-a" style="--d:1.70s"><path class="rv-arrow" d="M104 110 H296 M289 106 L296 110 L289 114"/></g>
+    <g class="rv-sail" style="--d:1.80s;--from:-60px"><path class="rv-boat" d="M164 99 H236 L226 106 H174 Z"/><circle class="rv-ad" cx="190" cy="94" r="9"/><text class="rv-tok" x="190" y="97" text-anchor="middle">A</text></g>
+    <text class="rv-n pv-a" style="--d:2.40s" x="16" y="125">4</text>
+    <g class="pv-a" style="--d:2.40s"><path class="rv-arrow" d="M296 135 H104 M111 131 L104 135 L111 139"/></g>
+    <g class="rv-sail" style="--d:2.50s;--from:60px"><path class="rv-boat" d="M164 124 H236 L226 131 H174 Z"/><circle class="rv-ch" cx="190" cy="119" r="7"/><text class="rv-tok" x="190" y="122" text-anchor="middle">C</text></g>
+    <text class="rv-lab pv-a" style="--d:3.10s" x="12" y="170">Adults (with 2 children): fewest crossings</text>
+    <text class="rv-n pv-a" style="--d:3.30s" x="16" y="191">1</text>
+    <rect class="rv-bar" style="--d:3.30s" x="32" y="180" width="55" height="13" rx="3"/>
+    <text class="rv-val pv-a" style="--d:3.80s" x="93" y="191">5</text>
+    <text class="rv-n pv-a" style="--d:3.80s" x="16" y="208">2</text>
+    <rect class="rv-bar" style="--d:3.80s" x="32" y="197" width="99" height="13" rx="3"/>
+    <rect class="rv-plus" style="--d:4.15s" x="87" y="197" width="44" height="13" rx="3"/>
+    <text class="rv-val pv-a" style="--d:4.30s" x="137" y="208">9  (+4)</text>
+    <text class="rv-n pv-a" style="--d:4.30s" x="16" y="225">3</text>
+    <rect class="rv-bar rv-bar--key" style="--d:4.30s" x="32" y="214" width="143" height="13" rx="3"/>
+    <rect class="rv-plus" style="--d:4.65s" x="131" y="214" width="44" height="13" rx="3"/>
+    <text class="rv-val pv-a" style="--d:4.80s" x="181" y="225">13  (+4)</text>
+    <text class="rv-n pv-a" style="--d:4.80s" x="16" y="242">4</text>
+    <rect class="rv-bar" style="--d:4.80s" x="32" y="231" width="187" height="13" rx="3"/>
+    <rect class="rv-plus" style="--d:5.15s" x="175" y="231" width="44" height="13" rx="3"/>
+    <text class="rv-val pv-a" style="--d:5.30s" x="225" y="242">17  (+4)</text>
+    <g class="pv-a pv-pop" style="--d:5.50s">
+      <rect class="pv-pill" x="40" y="254" width="320" height="40" rx="20"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="280" text-anchor="middle">n adults: 4n + 1 crossings</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the river crossing animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

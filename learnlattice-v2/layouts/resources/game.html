@@ -55,13 +55,16 @@
         </span>
         {{ end }}
       </div>
-      <div class="game-info-content">
+      {{ if not .Params.game_card }}<div class="game-info-content">
         {{ .Content }}
-      </div>
+      </div>{{ else }}<p class="game-info-content"><a href="#gg-title">Teacher guide, recording sheet and quiz below the game ↓</a></p>{{ end }}
     </div>
   </div>
 
 </div>
+
+{{/* Teacher guide under the game (summary card + the page content), set by `game_card` in front matter */}}
+{{ if .Params.game_card }}{{ partial "game-guide.html" . }}{{ end }}
 
 {{/* An explainer animation under the game, set by `visual:` in front matter (e.g. c-move-the-shape) */}}
 {{ with .Params.visual }}

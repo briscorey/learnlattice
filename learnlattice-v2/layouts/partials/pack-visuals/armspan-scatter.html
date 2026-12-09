@@ -1,0 +1,96 @@
+{{- /* Armspan scatter: the page's Class 8B data (20 students). The points drop in (green: armspan longer than
+     height, blue: shorter, pink: student 12, the outlier at 164 cm and 173 cm), then da Vinci's dashed line
+     armspan = height, the mean point (162.75, 162.95) and the least-squares line y = 1.02x − 2.4 drawn through it.
+     The two lines almost coincide: da Vinci was close. Coordinates computed from the page table (145 to 180 cm).
+     pack-check: "| 12 | 164 | 173 |" "mean point (162.75, 162.95)" "r = 0.94" "y = 1.02x − 2.4" "armspan 9 cm longer" */ -}}
+<style>
+.pk--armspan-scatter{--pk-c:#C0186A;--pk-c2:#2E7A4C;--pk-w:#FCE4F0}
+html.dark .pk--armspan-scatter{--pk-c:#F39AC4;--pk-c2:#8FD1A8;--pk-w:rgba(243,154,196,.14)}
+.pv-sc .sc-bg{fill:color-mix(in srgb,var(--pv-c) 5%,var(--pv-paper))}
+.pv-sc .sc-grid line{stroke:var(--pv-line);stroke-width:1}
+.pv-sc .sc-ax text{font-size:11.5px;fill:var(--pv-muted)}
+.pv-sc .sc-title{font-size:12.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-sc .sc-pt{stroke:var(--pv-paper);stroke-width:1.5;transform-box:fill-box;transform-origin:center}
+.pv-sc .sc-pt--up{fill:var(--pv-e)}
+.pv-sc .sc-pt--dn{fill:var(--pv-d)}
+.pv-sc .sc-pt--out{fill:var(--pv-c)}
+.pv-sc .sc-ring{fill:none;stroke:var(--pv-c);stroke-width:2;stroke-dasharray:3 3}
+.pv-sc .sc-yx{stroke:var(--pv-b);stroke-width:3;stroke-dasharray:9 6;stroke-linecap:round}
+.pv-sc .sc-fit{stroke:var(--pv-a);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:340;stroke-dashoffset:0}
+.pv-sc .sc-mean{fill:#F5C518;stroke:var(--pv-ink);stroke-width:1.4}
+.pv-sc .sc-lab{font-size:12px;font-weight:700}
+.pv-sc .sc-lab--o{fill:var(--pv-b)}.pv-sc .sc-lab--a{fill:var(--pv-a)}.pv-sc .sc-lab--c{fill:var(--pv-c)}
+.pv-sc .sc-key{font-size:11.5px;fill:var(--pv-ink)}
+.pv-sc .pv-pill{fill:var(--pv-c)}
+.pv.is-armed .sc-pt{animation:scDrop .55s cubic-bezier(.3,1.5,.5,1) var(--d) both}
+.pv.is-armed .sc-fit{animation:scDraw 1.2s ease-out var(--d) both}
+@keyframes scDrop{0%{opacity:0;transform:translateY(-30px) scale(.4)}100%{opacity:1;transform:none}}
+@keyframes scDraw{from{stroke-dashoffset:340}to{stroke-dashoffset:0}}
+</style>
+<div class="pv pv-sc" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-sc-t pv-sc-d">
+    <title id="pv-sc-t">Is your armspan equal to your height?</title>
+    <desc id="pv-sc-d">A scatter graph of height against armspan for 20 Grade 8 students, both from 145 to 180 cm. The points rise from bottom left to top right in a tight band: strong positive correlation, r = 0.94. Ten students have armspans longer than their height and ten shorter. Student 12, 164 cm tall with a 173 cm armspan, is an outlier. The line of best fit through the mean point (162.75, 162.95) has equation y = 1.02x minus 2.4 and lies almost on top of da Vinci's dashed line, armspan equals height.</desc>
+    <rect class="sc-bg" x="62" y="40" width="310" height="196" rx="4"/>
+    <g class="sc-grid">
+      <line x1="62" x2="372" y1="236.0" y2="236.0"/><line y1="40" y2="236" x1="62.0" x2="62.0"/>
+      <line x1="62" x2="372" y1="208.0" y2="208.0"/><line y1="40" y2="236" x1="106.3" x2="106.3"/>
+      <line x1="62" x2="372" y1="180.0" y2="180.0"/><line y1="40" y2="236" x1="150.6" x2="150.6"/>
+      <line x1="62" x2="372" y1="152.0" y2="152.0"/><line y1="40" y2="236" x1="194.9" x2="194.9"/>
+      <line x1="62" x2="372" y1="124.0" y2="124.0"/><line y1="40" y2="236" x1="239.1" x2="239.1"/>
+      <line x1="62" x2="372" y1="96.0" y2="96.0"/><line y1="40" y2="236" x1="283.4" x2="283.4"/>
+      <line x1="62" x2="372" y1="68.0" y2="68.0"/><line y1="40" y2="236" x1="327.7" x2="327.7"/>
+      <line x1="62" x2="372" y1="40.0" y2="40.0"/><line y1="40" y2="236" x1="372.0" x2="372.0"/>
+    </g>
+    <g class="sc-ax">
+      <text x="62.0" y="252" text-anchor="middle">145</text><text x="56" y="240.0" text-anchor="end">145</text>
+      <text x="106.3" y="252" text-anchor="middle">150</text><text x="56" y="212.0" text-anchor="end">150</text>
+      <text x="150.6" y="252" text-anchor="middle">155</text><text x="56" y="184.0" text-anchor="end">155</text>
+      <text x="194.9" y="252" text-anchor="middle">160</text><text x="56" y="156.0" text-anchor="end">160</text>
+      <text x="239.1" y="252" text-anchor="middle">165</text><text x="56" y="128.0" text-anchor="end">165</text>
+      <text x="283.4" y="252" text-anchor="middle">170</text><text x="56" y="100.0" text-anchor="end">170</text>
+      <text x="327.7" y="252" text-anchor="middle">175</text><text x="56" y="72.0" text-anchor="end">175</text>
+      <text x="372.0" y="252" text-anchor="middle">180</text><text x="56" y="44.0" text-anchor="end">180</text>
+    </g>
+    <circle class="sc-pt sc-pt--dn" style="--d:0.25s" cx="88.6" cy="230.4" r="5.5"/>
+    <circle class="sc-pt sc-pt--up" style="--d:0.33s" cx="115.1" cy="191.2" r="5.5"/>
+    <circle class="sc-pt sc-pt--dn" style="--d:0.41s" cx="132.9" cy="202.4" r="5.5"/>
+    <circle class="sc-pt sc-pt--up" style="--d:0.49s" cx="150.6" cy="168.8" r="5.5"/>
+    <circle class="sc-pt sc-pt--dn" style="--d:0.57s" cx="159.4" cy="185.6" r="5.5"/>
+    <circle class="sc-pt sc-pt--up" style="--d:0.65s" cx="177.1" cy="152.0" r="5.5"/>
+    <circle class="sc-pt sc-pt--dn" style="--d:0.73s" cx="186.0" cy="174.4" r="5.5"/>
+    <circle class="sc-pt sc-pt--up" style="--d:0.81s" cx="194.9" cy="135.2" r="5.5"/>
+    <circle class="sc-pt sc-pt--dn" style="--d:0.89s" cx="203.7" cy="163.2" r="5.5"/>
+    <circle class="sc-pt sc-pt--dn" style="--d:0.97s" cx="212.6" cy="152.0" r="5.5"/>
+    <circle class="sc-pt sc-pt--up" style="--d:1.05s" cx="221.4" cy="124.0" r="5.5"/>
+    <circle class="sc-pt sc-pt--out" style="--d:1.13s" cx="230.3" cy="79.2" r="6.5"/>
+    <circle class="sc-pt sc-pt--dn" style="--d:1.21s" cx="239.1" cy="135.2" r="5.5"/>
+    <circle class="sc-pt sc-pt--up" style="--d:1.29s" cx="248.0" cy="112.8" r="5.5"/>
+    <circle class="sc-pt sc-pt--up" style="--d:1.37s" cx="265.7" cy="96.0" r="5.5"/>
+    <circle class="sc-pt sc-pt--dn" style="--d:1.45s" cx="274.6" cy="118.4" r="5.5"/>
+    <circle class="sc-pt sc-pt--up" style="--d:1.53s" cx="292.3" cy="84.8" r="5.5"/>
+    <circle class="sc-pt sc-pt--dn" style="--d:1.61s" cx="310.0" cy="90.4" r="5.5"/>
+    <circle class="sc-pt sc-pt--up" style="--d:1.69s" cx="327.7" cy="51.2" r="5.5"/>
+    <circle class="sc-pt sc-pt--dn" style="--d:1.77s" cx="354.3" cy="62.4" r="5.5"/>
+    <text class="sc-title" x="20" y="24">Class 8B: height and armspan (cm)</text>
+    <line class="sc-yx pv-a" style="--d:2.0s" x1="62" y1="236" x2="372" y2="40"/>
+    <text class="sc-lab sc-lab--o pv-a" style="--d:2.2s" x="366" y="228" text-anchor="end">dashed: armspan = height</text>
+    <line class="sc-fit" style="--d:2.7s" x1="70.9" y1="230.8" x2="363.1" y2="43.0"/>
+    <text class="sc-lab sc-lab--a pv-a" style="--d:3.6s" x="366" y="211" text-anchor="end">best fit: y = 1.02x − 2.4</text>
+    <g class="pv-a pv-pop" style="--d:2.5s"><path class="sc-mean" d="M219.2 125.5 L222.1 132.0 L229.2 132.6 L223.8 137.2 L225.4 144.2 L219.2 140.4 L213.0 144.2 L214.6 137.2 L209.2 132.6 L216.3 132.0 Z"/></g>
+    <text class="sc-lab pv-a" style="--d:2.6s" x="186" y="118" text-anchor="end" fill="#B8860B">mean point</text><path class="pv-a" style="--d:2.6s" d="M188 116 L210 128" stroke="#B8860B" stroke-width="1.5" fill="none"/>
+    <circle class="sc-ring pv-a" style="--d:3.9s" cx="230.3" cy="79.2" r="12"/>
+    <text class="sc-lab sc-lab--c pv-a" style="--d:4.0s" x="214" y="80" text-anchor="end">outlier: +9 cm</text>
+    <g class="pv-a pv-pop" style="--d:4.4s">
+      <rect class="pv-pill" x="246" y="150" width="120" height="34" rx="17"/>
+      <text class="pv-formula pv-formula--sm" x="306" y="173" text-anchor="middle">r = 0.94</text>
+    </g>
+    <text class="sc-ax" x="217" y="270" text-anchor="middle" style="font-size:12px;fill:var(--pv-muted)">height (cm) across, armspan (cm) up</text>
+    <g class="pv-a" style="--d:1.9s">
+      <circle class="sc-pt--up" cx="30" cy="287" r="5"/><text class="sc-key" x="39" y="291">arms longer</text>
+      <circle class="sc-pt--dn" cx="124" cy="287" r="5"/><text class="sc-key" x="133" y="291">arms shorter</text>
+      <circle class="sc-pt--out" cx="222" cy="287" r="5"/><text class="sc-key" x="231" y="291">outlier (student 12)</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the scatter graph animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

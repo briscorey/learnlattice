@@ -103,6 +103,28 @@ class CheckPerfTest(unittest.TestCase):
         code, out = self.run_on("a/index.html", page(body="x" * (310 * 1024)))
         self.assertIn("over the 300 KB budget", out)
 
+    def test_listing_page_near_budget_is_noted(self):
+        # listing pages grow with the library: a note well before they reach the budget, not after
+        listing = check_perf.LISTING_PAGES
+        check_perf.LISTING_PAGES = ["zz-test/browse/*"]
+        try:
+            code, out = self.run_on("browse/index.html", page(body="x" * (270 * 1024)))
+            self.assertEqual(code, 0, out)
+            self.assertIn("listing page zz-test/browse/index.html", out)
+            code, out = self.run_on("browse/index.html", page(body="x" * (100 * 1024)))
+            self.assertNotIn("listing page", out)
+            code, out = self.run_on("other/index.html", page(body="x" * (270 * 1024)))
+            self.assertNotIn("listing page zz-test/other", out)
+        finally:
+            check_perf.LISTING_PAGES = listing
+
+    def test_listing_globs(self):
+        for rel in ("browse/index.html", "browse/page/3/index.html", "year-levels/grade-8/index.html",
+                    "tags/criterion-b/index.html", "subjects/mathematics/index.html", "assessment/myp-science-assessment-tasks/index.html"):
+            self.assertTrue(check_perf.is_listing(rel), rel)
+        for rel in ("resources/osmosis/index.html", "blog/a-post/index.html", "labs/osmosis/index.html"):
+            self.assertFalse(check_perf.is_listing(rel), rel)
+
     def test_attrs_ignores_quoted_values(self):
         a = check_perf.attrs('<link rel="preload" as="style" href="/x.css" onload=\'this.rel="stylesheet"\'>')
         self.assertEqual(a["rel"], "preload")
