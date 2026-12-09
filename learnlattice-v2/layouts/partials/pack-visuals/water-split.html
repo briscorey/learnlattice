@@ -1,0 +1,83 @@
+{{- /* Splitting water: a Hofmann voltameter at 0.50 A. Bubbles rise from both electrodes; hydrogen fills the cathode
+     tube to 37.0 cm³ while oxygen reaches 17.6 cm³ (Table 1 at 10 minutes, scale 3.2 px per cm³); universal indicator
+     turns purple at the cathode and red at the anode. Gas tests pop up. Top right: the H₂ : O₂ ratio from the
+     answer key falls from 2.77 to 2.10 towards the dashed 2 : 1 line. Bottom right: mean hydrogen in 5 minutes
+     against current lies on a line through the origin; the 25.1 cm³ anomaly at 0.80 A is ringed.
+     pack-check: "| 2 | 7.2 | 2.6 |" "| 10 | 37.0 | 17.6 |" "2.77, 2.35, 2.21, 2.13 and 2.10" "7.4, 15.0, 22.4, 29.7 and 37.1 cm³" "| 0.80 | 29.4 | 25.1 | 30.0 |" */ -}}
+{{- $rt := slice 2.77 2.35 2.21 2.13 2.10 -}}
+{{- $mv := slice 7.4 15.0 22.4 29.7 37.1 -}}
+<style>
+.pk--water-split{--pk-c:#7C3AED;--pk-c2:#DC2626;--pk-w:#F3E8FF}
+html.dark .pk--water-split{--pk-c:#C4B5FD;--pk-c2:#FCA5A5;--pk-w:rgba(196,181,253,.14)}
+.pv-ws .ws-glass{fill:none;stroke:var(--pv-ink);stroke-width:2;stroke-linejoin:round}
+.pv-ws .ws-gas{fill:#fff;opacity:.92;transform-box:fill-box;transform-origin:50% 0}
+html.dark .pv-ws .ws-gas{fill:#1E293B}
+.pv.is-armed .ws-gas{animation:wsFill 3.2s linear .4s both}
+@keyframes wsFill{from{transform:scaleY(0)}to{transform:none}}
+.pv-ws .ws-el{fill:#334155}
+.pv-ws .ws-bub{fill:#fff;stroke:#64748B;stroke-width:.8}
+.pv.is-armed .ws-bub{animation:wsBub 1.2s linear var(--d) 3 both}
+@keyframes wsBub{from{transform:none;opacity:1}90%{opacity:1}to{transform:translateY(-80px);opacity:0}}
+.pv-ws .ws-t{font-size:11px;font-weight:700}
+.pv-ws .ws-h{fill:#7C3AED}.pv-ws .ws-o{fill:#DC2626}
+html.dark .pv-ws .ws-h{fill:#C4B5FD}html.dark .pv-ws .ws-o{fill:#FCA5A5}
+.pv-ws .ws-line{fill:none;stroke:#7C3AED;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1}
+.pv.is-armed .ws-line{animation:pvDraw 1s ease-out var(--d) both}
+.pv-ws .ws-two{stroke:#059669;stroke-width:2;stroke-dasharray:5 4}
+.pv-ws .ws-ring{fill:none;stroke:#DC2626;stroke-width:2;stroke-dasharray:3 3}
+</style>
+<div class="pv pv-ws" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-ws-t pv-ws-d">
+    <defs>
+      <linearGradient id="ws-cath" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7C3AED"/><stop offset=".55" stop-color="#3B82F6"/><stop offset="1" stop-color="#22C55E"/></linearGradient>
+      <linearGradient id="ws-an" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#DC2626"/><stop offset=".55" stop-color="#F97316"/><stop offset="1" stop-color="#22C55E"/></linearGradient>
+    </defs>
+    <rect x="66" y="6" width="68" height="24" rx="6" fill="#1F2937"/><text x="100" y="22" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#fff">− 0.50 A +</text>
+    <path d="M76 30 V246 H51" fill="none" stroke="#1F2937" stroke-width="1.8"/><path d="M124 30 V262 H149" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+    <rect x="40" y="44" width="22" height="200" rx="4" fill="url(#ws-cath)" opacity=".75"/>
+    <rect x="138" y="44" width="22" height="200" rx="4" fill="url(#ws-an)" opacity=".75"/>
+    <rect x="92" y="70" width="16" height="174" fill="#22C55E" opacity=".6"/>
+    <circle cx="100" cy="62" r="13" fill="#22C55E" opacity=".6"/>
+    <rect x="40" y="240" width="120" height="14" rx="5" fill="#22C55E" opacity=".6"/>
+    <rect class="ws-gas" x="41" y="45" width="20" height="118.4"/>
+    <rect class="ws-gas" x="139" y="45" width="20" height="56.3"/>
+    <rect class="ws-el" x="46" y="212" width="10" height="30" rx="2"/><rect class="ws-el" x="144" y="212" width="10" height="30" rx="2"/>
+    {{- range $k := seq 0 5 }}
+    <circle class="ws-bub" style="--d:{{ printf "%.2f" (mul 0.2 (float $k)) }}s" cx="{{ add 45 (mul (mod $k 3) 6) }}" cy="208" r="2.2"/>
+    {{- end }}
+    {{- range $k := seq 0 2 }}
+    <circle class="ws-bub" style="--d:{{ printf "%.2f" (add 0.1 (mul 0.4 (float $k))) }}s" cx="{{ add 143 (mul (mod $k 3) 6) }}" cy="208" r="2.2"/>
+    {{- end }}
+    <path class="ws-glass" d="M40 44 V250 q0 8 8 8 H152 q8 0 8 -8 V44 M62 44 V240 H92 V74 M108 74 V240 H138 V44 M40 44 h22 M138 44 h22"/>
+    <circle class="ws-glass" cx="100" cy="62" r="13"/>
+    <rect x="46" y="34" width="10" height="10" fill="#94A3B8"/><rect x="144" y="34" width="10" height="10" fill="#94A3B8"/>
+    <g class="pv-a" style="--d:3.6s"><text class="ws-t ws-h" x="28" y="100" text-anchor="end">H₂</text><text class="ws-t ws-h" x="28" y="114" text-anchor="end">37.0</text><text class="ws-t ws-h" x="28" y="128" text-anchor="end">cm³</text></g>
+    <g class="pv-a" style="--d:3.6s"><text class="ws-t ws-o" x="166" y="66">O₂</text><text class="ws-t ws-o" x="166" y="80">17.6</text><text class="ws-t ws-o" x="166" y="94">cm³</text></g>
+    <text class="ws-t ws-h" x="51" y="274" text-anchor="middle">cathode −</text><text class="ws-t ws-o" x="149" y="274" text-anchor="middle">anode +</text>
+    <g class="pv-a pv-pop" style="--d:4s"><rect x="8" y="280" width="86" height="18" rx="9" fill="#7C3AED"/><text x="51" y="293" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#fff">squeaky pop!</text></g>
+    <g class="pv-a pv-pop" style="--d:4.3s"><rect x="110" y="280" width="78" height="18" rx="9" fill="#DC2626"/><text x="149" y="293" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#fff">relights!</text></g>
+
+    <text class="pv-small pv-strong" x="222" y="16" style="font-size:12px">H₂ : O₂ ratio at 0.50 A</text>
+    <line class="pv-axis" x1="226" x2="390" y1="124" y2="124"/><line class="pv-axis" x1="226" x2="226" y1="124" y2="28"/>
+    <g class="pv-ax"><text x="222" y="124" text-anchor="end" style="font-size:11px">2.0</text><text x="222" y="47" text-anchor="end" style="font-size:11px">2.8</text>{{ range $i, $t := slice 2 4 6 8 10 }}<text x="{{ add 236 (mul $i 36) }}" y="137" text-anchor="middle" style="font-size:10.5px">{{ $t }}</text>{{ end }}</g>
+    <line class="ws-two" x1="226" x2="390" y1="120" y2="120"/>
+    <text class="pv-small pv-strong" x="250" y="116" style="font-size:10.5px;fill:#059669">2 : 1</text>
+    <path class="ws-line" style="--d:4.4s" pathLength="1" d="{{ range $i, $r := $rt }}{{ if eq $i 0 }}M{{ else }} L{{ end }}{{ add 236 (mul $i 36) }} {{ printf "%.1f" (sub 120.0 (mul 100.0 (sub $r 2.0))) }}{{ end }}"/>
+    {{- range $i, $r := $rt }}
+    <circle class="pv-a pv-pop" style="--d:{{ printf "%.2f" (add 3.8 (mul 0.12 (float $i))) }}s;fill:#7C3AED;stroke:var(--pv-paper);stroke-width:1.5" cx="{{ add 236 (mul $i 36) }}" cy="{{ printf "%.1f" (sub 120.0 (mul 100.0 (sub $r 2.0))) }}" r="4.5"/>
+    <text class="pv-small pv-a" style="--d:{{ printf "%.2f" (add 4.0 (mul 0.12 (float $i))) }}s;font-size:10px;font-weight:700" x="{{ add 240 (mul $i 36) }}" y="{{ printf "%.1f" (sub 111.0 (mul 100.0 (sub $r 2.0))) }}" text-anchor="{{ if eq $i 0 }}start{{ else }}middle{{ end }}">{{ printf "%.2f" $r }}</text>
+    {{- end }}
+    <text class="pv-small pv-muted" x="308" y="150" text-anchor="middle" style="font-size:10.5px">minutes</text>
+
+    <text class="pv-small pv-strong" x="308" y="170" text-anchor="middle" style="font-size:12px">H₂ in 5 minutes (cm³) vs current</text>
+    <line class="pv-axis" x1="236" x2="390" y1="280" y2="280"/><line class="pv-axis" x1="236" x2="236" y1="280" y2="180"/>
+    <g class="pv-ax"><text x="232" y="284" text-anchor="end" style="font-size:11px">0</text><text x="232" y="194" text-anchor="end" style="font-size:11px">36</text><text x="376" y="294" text-anchor="middle" style="font-size:10.5px">1.0 A</text><text x="306" y="294" text-anchor="middle" style="font-size:10.5px">0.5</text></g>
+    <path class="ws-line" style="--d:5.2s;stroke:#0EA5E9" pathLength="1" d="M236 280 L376 187.2"/>
+    {{- range $i, $v := $mv }}
+    <circle class="pv-a pv-pop" style="--d:{{ printf "%.2f" (add 4.6 (mul 0.12 (float $i))) }}s;fill:#0EA5E9;stroke:var(--pv-paper);stroke-width:1.5" cx="{{ add 264 (mul $i 28) }}" cy="{{ printf "%.1f" (sub 280.0 (mul 2.5 $v)) }}" r="4.5"/>
+    {{- end }}
+    <g class="pv-a pv-pop" style="--d:5.6s"><circle cx="348" cy="217.2" r="3.5" fill="var(--pv-paper)" stroke="#DC2626" stroke-width="2"/><circle class="ws-ring" cx="348" cy="217.2" r="9"/></g>
+    <text class="pv-small pv-strong pv-a" style="--d:5.8s;font-size:10.5px;fill:#DC2626" x="356" y="236">25.1?</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the electrolysis of water animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

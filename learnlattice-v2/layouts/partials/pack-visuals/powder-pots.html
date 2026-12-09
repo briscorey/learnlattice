@@ -1,0 +1,80 @@
+{{- /* Mystery powders: five white heaps A to E. Each shows the result from Group 3's table that gives it away:
+     A small cube crystals (salt), B fizzes with vinegar (baking soda), C blue-black with iodine (cornflour),
+     D melts and browns on heating (sugar), E thickens and warms with water (plaster of Paris). Then the class
+     tally (Table 2: groups out of 8 that identified each powder) grows as bars. Scale: 14 px per group.
+     pack-check: "| A | dissolves, clear | no fizz | stays orange-brown | small cube-shaped crystals | no change |" "| B | dissolves, slightly cloudy | fizzes strongly |" "| C | does not dissolve, milky | no fizz | blue-black |" "| D | dissolves, clear | a few bubbles | stays orange-brown | larger, glassy crystals | melts and turns brown |" "| E | does not dissolve, thickens and goes warm |" "| Baking soda | 8 |" "| Cornflour | 8 |" "| Salt | 6 |" "| Sugar | 5 |" "| Plaster of Paris | 7 |" */ -}}
+{{- $letters := slice "A" "B" "C" "D" "E" -}}
+{{- $names := slice "salt" "baking soda" "cornflour" "sugar" "plaster" -}}
+{{- $clue := slice "cube crystals" "fizzes!" "blue-black" "melts, browns" "thick, warm" -}}
+{{- $right := slice 6 8 8 5 7 -}}
+{{- $cols := slice "#0EA5E9" "#22C55E" "#6366F1" "#F59E0B" "#EC4899" -}}
+<style>
+.pk--powder-pots{--pk-c:#6D28D9;--pk-c2:#DB2777;--pk-w:#F5F3FF}
+html.dark .pk--powder-pots{--pk-c:#C4B5FD;--pk-c2:#F9A8D4;--pk-w:rgba(196,181,253,.14)}
+.pv-pp .pp-dish{fill:#E2E8F0;stroke:#94A3B8;stroke-width:1.4}
+html.dark .pv-pp .pp-dish{fill:#334155;stroke:#64748B}
+.pv-pp .pp-heap{fill:#fff;stroke:#CBD5E1;stroke-width:1}
+.pv-pp .pp-badge{font:700 13px 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;fill:#fff}
+.pv-pp .pp-name{font-size:12px;font-weight:700}
+.pv-pp .pp-clue{font-size:10.5px;fill:var(--pv-muted)}
+.pv-pp .pp-cube{fill:#fff;stroke:#0284C7;stroke-width:1.2}
+.pv-pp .pp-bub{fill:none;stroke:#16A34A;stroke-width:1.6}
+.pv-pp .pp-drop{fill:#F59E0B}
+.pv-pp .pp-vin{fill:#A3E635}
+.pv-pp .pp-wat{fill:#38BDF8}
+.pv-pp .pp-flame{fill:#F97316}
+.pv-pp .pp-flame2{fill:#FDE047}
+.pv-pp .pp-heat{fill:none;stroke:#EF4444;stroke-width:1.6;stroke-linecap:round}
+.pv-pp .pp-bar{transform-box:fill-box;transform-origin:50% 100%}
+.pv.is-armed .pp-fall{animation:ppFall .5s ease-in var(--d) both}
+@keyframes ppFall{0%{transform:translateY(-22px);opacity:0}20%{opacity:1}90%{opacity:1}100%{transform:none;opacity:0}}
+.pv.is-armed .pp-colour{animation:ppIn .6s ease-out var(--d) both}
+@keyframes ppIn{from{opacity:0}to{opacity:1}}
+.pv.is-armed .pp-rise{animation:ppRise 1.1s ease-out var(--d) 2 both}
+@keyframes ppRise{from{transform:translateY(6px);opacity:0}30%{opacity:1}to{transform:translateY(-22px);opacity:0}}
+.pv.is-armed .pp-bar{animation:ppGrow .6s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes ppGrow{from{transform:scaleY(0)}to{transform:none}}
+.pv.is-armed .pp-flicker{animation:ppFl .3s ease-in-out var(--d) 6 alternate both}
+@keyframes ppFl{from{transform:scaleY(.8)}to{transform:scaleY(1.1)}}
+.pv-pp .pp-flicker{transform-box:fill-box;transform-origin:50% 100%}
+</style>
+<div class="pv pv-pp" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-pp-t pv-pp-d">
+    <title id="pv-pp-t">Five white powders, five tell-tale results</title>
+    <desc id="pv-pp-d">Five heaps of white powder labelled A to E. A shows small cube-shaped crystals under a hand lens: salt. B fizzes when vinegar is added: baking soda. C turns blue-black with a drop of iodine: cornflour. D melts and turns brown when heated: sugar. E thickens and goes warm with water: plaster of Paris. A bar chart shows how many of 8 groups identified each powder correctly: salt 6, baking soda 8, cornflour 8, sugar 5 and plaster of Paris 7.</desc>
+    {{- range $i, $l := $letters }}
+      {{- $cx := add 40 (mul $i 72) -}}{{- $c := index $cols $i -}}{{- $d0 := add 0.4 (mul 0.5 (float $i)) }}
+    <circle cx="{{ $cx }}" cy="16" r="11" style="fill:{{ $c }}"/><text class="pp-badge" x="{{ $cx }}" y="21" text-anchor="middle">{{ $l }}</text>
+    <ellipse class="pp-dish" cx="{{ $cx }}" cy="66" rx="32" ry="13"/>
+    <ellipse class="pp-heap" cx="{{ $cx }}" cy="61" rx="19" ry="9"/>
+    {{- if eq $i 0 }}
+    <g class="pv-a" style="--d:{{ $d0 }}s"><circle cx="{{ add $cx 8 }}" cy="46" r="15" fill="none" stroke="#0284C7" stroke-width="2.4"/><line x1="{{ add $cx 19 }}" y1="57" x2="{{ add $cx 27 }}" y2="65" stroke="#0284C7" stroke-width="3.4" stroke-linecap="round"/>
+      <rect class="pp-cube" x="{{ add $cx 1 }}" y="40" width="6" height="6"/><rect class="pp-cube" x="{{ add $cx 9 }}" y="45" width="6" height="6"/><rect class="pp-cube" x="{{ add $cx 3 }}" y="49" width="5" height="5"/></g>
+    {{- else if eq $i 1 }}
+    <circle class="pp-vin pp-fall" style="--d:{{ $d0 }}s" cx="{{ $cx }}" cy="50" r="4"/>
+    <g class="pv-a" style="--d:{{ printf "%.2f" (add $d0 1.6) }}s"><circle class="pp-bub" cx="{{ sub $cx 8 }}" cy="44" r="3"/><circle class="pp-bub" cx="{{ add $cx 2 }}" cy="38" r="4"/><circle class="pp-bub" cx="{{ add $cx 10 }}" cy="46" r="2.5"/><circle class="pp-bub" cx="{{ sub $cx 1 }}" cy="50" r="2"/></g>
+    {{- range $k := seq 0 5 }}
+    <circle class="pp-bub pp-rise" style="--d:{{ printf "%.2f" (add (add $d0 0.45) (mul 0.12 (float $k))) }}s" cx="{{ add (sub $cx 14) (mul $k 6) }}" cy="54" r="{{ add 2 (mod $k 3) }}"/>
+    {{- end }}
+    {{- else if eq $i 2 }}
+    <circle class="pp-drop pp-fall" style="--d:{{ $d0 }}s" cx="{{ $cx }}" cy="50" r="4"/>
+    <ellipse class="pp-colour" style="--d:{{ printf "%.2f" (add $d0 0.45) }}s;fill:#1E1B4B" cx="{{ $cx }}" cy="60" rx="13" ry="6.5"/>
+    {{- else if eq $i 3 }}
+    <g class="pp-flicker" style="--d:{{ $d0 }}s"><path class="pp-flame" d="M{{ $cx }} 82 q-8 10 0 14 q8 -4 0 -14z"/><path class="pp-flame2" d="M{{ $cx }} 87 q-4 5 0 8 q4 -3 0 -8z"/></g>
+    <ellipse class="pp-colour" style="--d:{{ printf "%.2f" (add $d0 0.5) }}s;fill:#B45309" cx="{{ $cx }}" cy="62" rx="16" ry="6"/>
+    {{- else }}
+    <circle class="pp-wat pp-fall" style="--d:{{ $d0 }}s" cx="{{ $cx }}" cy="50" r="4"/>
+    <ellipse class="pp-colour" style="--d:{{ printf "%.2f" (add $d0 0.45) }}s;fill:#CBD5E1" cx="{{ $cx }}" cy="63" rx="20" ry="7"/>
+    <g class="pv-a" style="--d:{{ printf "%.2f" (add $d0 0.7) }}s"><path class="pp-heat" d="M{{ sub $cx 8 }} 48 q3 -4 0 -8 q-3 -4 0 -8"/><path class="pp-heat" d="M{{ $cx }} 46 q3 -4 0 -8 q-3 -4 0 -8"/><path class="pp-heat" d="M{{ add $cx 8 }} 48 q3 -4 0 -8 q-3 -4 0 -8"/></g>
+    {{- end }}
+    <text class="pp-name pv-a" style="--d:{{ printf "%.2f" (add 3.0 (mul 0.12 (float $i))) }}s;fill:{{ $c }}" x="{{ $cx }}" y="114" text-anchor="middle">{{ index $names $i }}</text>
+    <text class="pp-clue" x="{{ $cx }}" y="128" text-anchor="middle">{{ index $clue $i }}</text>
+    {{- $h := mul 14 (index $right $i) }}
+    <rect class="pp-bar" style="--d:{{ printf "%.2f" (add 3.6 (mul 0.15 (float $i))) }}s;fill:{{ $c }}" x="{{ sub $cx 18 }}" y="{{ sub 282 $h }}" width="36" height="{{ $h }}" rx="6"/>
+    <text class="pv-small pv-strong pv-a" style="--d:{{ printf "%.2f" (add 4.1 (mul 0.15 (float $i))) }}s;font-size:12px" x="{{ $cx }}" y="{{ sub 276 $h }}" text-anchor="middle">{{ index $right $i }}/8</text>
+    {{- end }}
+    <text class="pv-small pv-strong" x="200" y="146" text-anchor="middle" style="font-size:12px">Groups that identified it correctly (out of 8)</text>
+    <line class="pv-axis" x1="8" x2="392" y1="282" y2="282"/>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the mystery powders animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

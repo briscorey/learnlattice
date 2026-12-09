@@ -1,0 +1,97 @@
+{{- /* Egg drop: two eggs fall 3.0 m. The control (egg in a paper bag) stops in 1 frame at 240 fps and splats
+     (109 N); the suspension frame (team 4) squashes over 6 frames and the egg survives (17 N). Then the eight
+     teams' average forces from the page's answer key grow as bars, red for broken or cracked, green for survived,
+     with the band between 26 and 36 N where eggs start to break. Bar scale: 1.45 px per newton.
+     pack-check: "240 frames per second" "| 1 | 0.456 | 0.0042 | 109 | Broke |" "| 2 | 0.444 | 0.0125 | 36 | Cracked |" "| 3 | 0.438 | 0.0167 | 26 | Survived |" "| 4 | 0.432 | 0.0250 | 17 | Survived |" "| 5 | 0.204 | 0.0042 | 49 | Broke |" "| 6 | 0.186 | 0.0125 | 15 | Survived |" "| 7 | 0.444 | 0.0083 | 53 | Broke |" "| 8 | 0.450 | 0.0208 | 22 | Survived |" "between about 26 and 36 N" */ -}}
+{{- $force := slice 109 36 26 17 49 15 53 22 -}}
+{{- $ok := slice false false true true false true false true -}}
+<style>
+.pk--egg-drop{--pk-c:#C2410C;--pk-c2:#0F9D8A;--pk-w:#FFF3E0}
+html.dark .pk--egg-drop{--pk-c:#F5A15C;--pk-c2:#5ED3C3;--pk-w:rgba(245,161,92,.14)}
+.pv-ed .ed-sky{fill:url(#ed-sky)}
+.pv-ed .ed-ground{fill:#94A3B8}
+.pv-ed .ed-tarp{fill:#2563EB;opacity:.85}
+.pv-ed .ed-rail{stroke:#7C3AED;stroke-width:5;stroke-linecap:round}
+.pv-ed .ed-egg{fill:#FFF7E6;stroke:#B45309;stroke-width:1.6}
+.pv-ed .ed-yolk{fill:#FACC15;stroke:#EAB308;stroke-width:1}
+.pv-ed .ed-crack{fill:none;stroke:#B45309;stroke-width:1.6;stroke-linecap:round}
+.pv-ed .ed-bag{fill:#FDE68A;stroke:#D97706;stroke-width:1.2;opacity:.75}
+.pv-ed .ed-frame{fill:none;stroke:#0F766E;stroke-width:2.2}
+.pv-ed .ed-string{stroke:#0F766E;stroke-width:1.2}
+.pv-ed .ed-crumple{fill:#A7F3D0;stroke:#0F766E;stroke-width:1.2;transform-box:fill-box;transform-origin:50% 100%}
+.pv-ed .ed-dim{stroke:var(--pv-muted);stroke-width:1.4;stroke-dasharray:3 3}
+.pv-ed .ed-t{font-size:12px;font-weight:700}
+.pv-ed .ed-bad{fill:#DC2626}
+.pv-ed .ed-good{fill:#059669}
+html.dark .pv-ed .ed-bad{fill:#F87171}html.dark .pv-ed .ed-good{fill:#34D399}
+.pv-ed .ed-band{fill:#F59E0B;opacity:.22}
+.pv-ed .ed-bandline{stroke:#D97706;stroke-width:1.4;stroke-dasharray:4 3}
+.pv-ed .ed-bar{transform-box:fill-box;transform-origin:50% 100%}
+.pv-ed .ed-num{font-size:11px;font-weight:700;fill:var(--pv-ink)}
+.pv-ed .ed-cam{fill:#1F2937}
+.pv.is-armed .ed-fall{animation:edFall .85s cubic-bezier(.55,0,1,.6) .3s both}
+.pv.is-armed .ed-fallB{animation:edFall .85s cubic-bezier(.55,0,1,.6) .5s both}
+@keyframes edFall{from{transform:translateY(-150px)}to{transform:none}}
+.pv.is-armed .ed-squash{animation:edSquash .5s ease-out 1.35s both}
+@keyframes edSquash{from{transform:none}to{transform:scaleY(.45)}}
+.pv.is-armed .ed-sink{animation:edSink .5s ease-out 1.35s both}
+@keyframes edSink{from{transform:none}to{transform:translateY(9px)}}
+.pv.is-armed .ed-whole{animation:edGone .05s linear 1.15s both}
+@keyframes edGone{to{opacity:0}}
+.pv.is-armed .ed-bar{animation:edGrow .6s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes edGrow{from{transform:scaleY(0)}to{transform:none}}
+</style>
+<div class="pv pv-ed" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-ed-t pv-ed-d">
+    <title id="pv-ed-t">Same fall, different stop</title>
+    <desc id="pv-ed-d">Two eggs fall 3.0 metres onto a tarpaulin, filmed at 240 frames per second. The control egg in a paper bag stops in 1 frame, cracks and splats: an average force of about 109 newtons. The egg slung on strings in a paper frame keeps moving as the frame squashes, stops in 6 frames and survives: about 17 newtons. A bar chart shows the average force on the egg for all eight teams: 109, 36, 26, 17, 49, 15, 53 and 22 newtons. Bars for broken or cracked eggs are red and bars for eggs that survived are green. A shaded band between 26 and 36 newtons marks where eggs start to break.</desc>
+    <defs><linearGradient id="ed-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0F2FE"/><stop offset="1" stop-color="#FEF3C7"/></linearGradient></defs>
+    <rect class="ed-sky" x="8" y="8" width="186" height="236" rx="14"/>
+    <line class="ed-rail" x1="22" y1="34" x2="180" y2="34"/>
+    <text class="pv-small pv-strong" x="101" y="26" text-anchor="middle" style="fill:#7C3AED;font-size:11px">drop point, 3.0 m</text>
+    <line class="ed-dim" x1="20" y1="40" x2="20" y2="214"/>
+    <text class="pv-small pv-muted" x="24" y="128" style="font-size:11px" transform="rotate(-90 24 128)">3.0 m</text>
+    <rect class="ed-ground" x="8" y="222" width="186" height="22" rx="0"/>
+    <rect class="ed-tarp" x="30" y="214" width="150" height="8" rx="3"/>
+    <g class="ed-cam"><rect x="156" y="104" width="26" height="18" rx="4"/><circle cx="152" cy="113" r="6"/></g>
+    <text class="pv-small pv-strong" x="169" y="136" text-anchor="middle" style="font-size:10px;fill:#1F2937">240 fps</text>
+    <g class="ed-fall">
+      <g class="ed-whole"><path class="ed-bag" d="M44 180 h26 l3 34 h-32 z"/><ellipse class="ed-egg" cx="57" cy="198" rx="10" ry="13"/></g>
+    </g>
+    <g class="pv-a" style="--d:1.15s">
+      <path class="ed-yolk" d="M36 214 q8 -9 21 -8 q14 -1 22 8 z"/>
+      <ellipse class="ed-egg" cx="50" cy="210" rx="9" ry="5" transform="rotate(-20 50 210)"/>
+      <ellipse class="ed-egg" cx="66" cy="210" rx="8" ry="5" transform="rotate(25 66 210)"/>
+      <path class="ed-crack" d="M45 206 l4 4 l-3 3 M62 205 l3 4 l4 -2"/>
+    </g>
+    <g class="ed-fallB">
+      <rect class="ed-crumple ed-squash" x="104" y="196" width="48" height="18" rx="3"/>
+      <g class="ed-sink">
+        <rect class="ed-frame" x="106" y="150" width="44" height="46" rx="4"/>
+        <line class="ed-string" x1="106" y1="150" x2="128" y2="166"/><line class="ed-string" x1="150" y1="150" x2="128" y2="166"/>
+        <line class="ed-string" x1="106" y1="196" x2="128" y2="186"/><line class="ed-string" x1="150" y1="196" x2="128" y2="186"/>
+        <ellipse class="ed-egg" cx="128" cy="176" rx="9" ry="12"/>
+      </g>
+    </g>
+    <g class="pv-a pv-pop" style="--d:1.9s"><circle cx="160" cy="166" r="10" fill="#059669"/><path d="M155 166 l4 4 l7 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g class="pv-a" style="--d:1.3s"><text class="ed-t ed-bad" x="57" y="258" text-anchor="middle">1 frame</text><text class="ed-t ed-bad" x="57" y="273" text-anchor="middle">109 N</text></g>
+    <g class="pv-a" style="--d:1.9s"><text class="ed-t ed-good" x="128" y="258" text-anchor="middle">6 frames</text><text class="ed-t ed-good" x="128" y="273" text-anchor="middle">17 N</text></g>
+    <text class="pv-small pv-muted" x="101" y="292" text-anchor="middle" style="font-size:11px">same speed, same momentum</text>
+
+    <text class="pv-small pv-strong" x="214" y="22" style="font-size:12px">Average force on the egg (N)</text>
+    <rect class="ed-band pv-a" style="--d:3.6s" x="210" y="209.8" width="184" height="14.5"/>
+    <line class="ed-bandline pv-a" style="--d:3.6s" x1="210" x2="394" y1="209.8" y2="209.8"/><line class="ed-bandline pv-a" style="--d:3.6s" x1="210" x2="394" y1="224.3" y2="224.3"/>
+    <line class="pv-axis" x1="210" x2="394" y1="262" y2="262"/>
+    {{- range $i, $f := $force }}
+      {{- $x := add 214 (mul $i 22) -}}{{- $h := mul 1.45 (float $f) -}}{{- $good := index $ok $i }}
+    <rect class="ed-bar" style="--d:{{ printf "%.2f" (add 2.2 (mul 0.15 (float $i))) }}s;fill:{{ if $good }}#10B981{{ else }}#EF4444{{ end }}" x="{{ $x }}" y="{{ printf "%.1f" (sub 262.0 $h) }}" width="17" height="{{ printf "%.1f" $h }}" rx="4"/>
+    <text class="ed-num pv-a" style="--d:{{ printf "%.2f" (add 2.6 (mul 0.15 (float $i))) }}s" x="{{ add $x 8.5 }}" y="{{ printf "%.1f" (sub 257.0 $h) }}" text-anchor="middle">{{ $f }}</text>
+    <text class="pv-small pv-muted" x="{{ add $x 8.5 }}" y="277" text-anchor="middle" style="font-size:11px">{{ add $i 1 }}</text>
+    {{- end }}
+    <text class="pv-small pv-muted" x="300" y="292" text-anchor="middle" style="font-size:11px">team</text>
+    <g class="pv-a" style="--d:4s"><rect x="262" y="36" width="10" height="10" rx="2" fill="#EF4444"/><text class="pv-small" x="276" y="45" style="font-size:11px">broke or cracked</text>
+    <rect x="262" y="52" width="10" height="10" rx="2" fill="#10B981"/><text class="pv-small" x="276" y="61" style="font-size:11px">survived</text>
+    <rect x="262" y="68" width="10" height="10" rx="2" fill="#F59E0B" opacity=".55"/><text class="pv-small" x="276" y="77" style="font-size:11px;fill:#B45309;font-weight:700">breaks: 26 to 36 N</text></g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the egg drop animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
