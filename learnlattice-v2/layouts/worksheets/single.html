@@ -1,7 +1,7 @@
 {{- /* A worksheet generator skill page (/worksheets/<branch>/<skill>/), in the order of the plan's "Anatomy of a
        worksheet page": title, promise, generator, ad slot 1, worked examples, curriculum tags, ad slot 2, related
        skills and the paid pack box, newsletter. Data: front matter + data/worksheets.yaml. */ -}}
-{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-offers.css?v=20261206a">{{ partial "worksheets/skill-css.html" . }}{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-offers.css?v=20261206a">{{ partial "worksheets/skill-css.html" . }}{{ partial "eal/head.html" . }}{{ end }}
 {{ define "main" }}
 {{- $s := index (where site.Data.worksheets.skills "id" .Params.skill) 0 -}}
 {{- /* optional animated diagram for the skill: layouts/partials/worksheets/visual-<skill>.html */ -}}
@@ -25,6 +25,8 @@
 
 <div class="ws-wrap">
   {{ partial "worksheets/ad-slot.html" "below-generator" }}
+
+  {{ partial "eal/support-panel.html" . }}
 
   <section class="ws-examples" aria-label="Worked examples and common mistakes" data-pagefind-body>
     {{ .Content }}
@@ -67,4 +69,5 @@
 <script src="{{ partialCached "asset.html" "/js/worksheets/engine.js" "/js/worksheets/engine.js" }}" defer></script>
 {{ $js := printf "/js/worksheets/%s.js" .Params.skill }}<script src="{{ partialCached "asset.html" $js $js }}" defer{{ with .Params.mix }} data-mix-files="{{ partial "worksheets/mix-files.html" $ }}"{{ end }}></script>
 <script src="/js/worksheets/signup.js?v=20261206a" defer></script>
+{{ partial "eal/glossary.html" (dict "page" . "scope" ".ws-promise,.ws-examples") }}
 {{ end }}

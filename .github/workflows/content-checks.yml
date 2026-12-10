@@ -49,6 +49,7 @@ jobs:
           python3 tests/check_lab_assess.test.py
           python3 tests/review_status.test.py
           python3 tests/page_score.test.py
+          python3 tests/eal_tooltips.test.py
 
       - name: Word packs match their pages (static/downloads/packs, tools/check_packs.py)
         if: always()
@@ -69,6 +70,9 @@ jobs:
       - name: Lab model tests
         if: always()
         run: node tests/labs.test.js
+      - name: EAL home-language switch tests (static/js/eal-lang.js)
+        if: always()
+        run: node tests/eal-lang.test.js
 
       - name: Worksheet generator tests (every generated answer verified, parser, reproducible sheets)
         if: always()

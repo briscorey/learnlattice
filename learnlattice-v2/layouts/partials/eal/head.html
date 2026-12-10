@@ -1,0 +1,4 @@
+{{- /* In a layout's head block: the EAL stylesheet, only on pages with eal_unit data (see eal/model.html), and the stored
+       home language on <html data-eal-lang> before first paint, so the key-word chips keep their size (no layout shift). */ -}}
+{{- if or .Params.eal_unit .Params.eal_units }}{{ with partialCached "eal/model.html" . .RelPermalink }}{{ partial "eal/assets.html" (dict "page" $ "css" true) }}
+<script>try{var l=localStorage.getItem('ll-eal-lang');if(l)document.documentElement.setAttribute('data-eal-lang',l)}catch(e){}</script>{{ end }}{{ end -}}

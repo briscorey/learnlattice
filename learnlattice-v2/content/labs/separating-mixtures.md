@@ -25,4 +25,5 @@ worksheet:
   xaxis: "Substance"
   yaxis: "Mass recovered (% of starting mass)"
   bars: true
+eal_unit: "separating-mixtures"
 ---

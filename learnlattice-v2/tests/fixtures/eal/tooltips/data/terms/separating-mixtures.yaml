@@ -1,0 +1,76 @@
+# Fixture: a few separating-mixtures terms (schema: data/eal/terms/<unit>.yaml). Translations need review.
+- id: mixture
+  term: mixture
+  pos: noun
+  tier: 3
+  def: "Two or more substances mixed together but not joined to each other."
+  example: "The beaker holds a mixture of iron filings, sand and salt."
+  family: [mix, mixed]
+  confusion: "In a mixture each substance keeps its own properties, so we can separate it again."
+  picture: mixture
+  zh_hans: "混合物"
+  zh_hant: "混合物"
+  ko: "혼합물"
+  ja: "混合物"
+  review: true
+- id: filtration
+  term: filtration
+  pos: noun
+  tier: 3
+  def: "A way to separate an insoluble solid from a liquid using a filter."
+  example: "We used filtration to remove the sand from the salty water."
+  family: [filter, filtrate, filtering]
+  confusion: "Filtration does not remove dissolved salt."
+  picture: filter-funnel
+  zh_hans: "过滤"
+  zh_hant: "過濾"
+  ko: "여과"
+  ja: "ろ過"
+  review: true
+- id: evaporation
+  term: evaporation
+  pos: noun
+  tier: 3
+  def: "When a liquid turns into a gas, leaving any dissolved solid behind."
+  example: "Evaporation left salt crystals in the dish."
+  family: [evaporate, evaporating]
+  picture: no-such-picture
+  zh_hans: "蒸发"
+  zh_hant: "蒸發"
+  ko: "증발"
+  ja: "蒸発"
+  review: true
+- id: soluble
+  term: soluble
+  pos: adjective
+  tier: 3
+  def: "Able to dissolve in a liquid, such as salt in water."
+  example: "Salt is soluble, so it passes through the filter paper."
+  zh_hans: "可溶的"
+  zh_hant: "可溶的"
+  ko: "용해성의"
+  ja: "水に溶ける"
+  review: true
+- id: residue
+  term: residue
+  pos: noun
+  tier: 3
+  def: "The solid left in the filter paper after filtration."
+  example: "The sand is the residue."
+  zh_hans: "滤渣"
+  zh_hant: "濾渣"
+  ko: "거름종이에 남은 물질"
+  ja: "ろ紙に残った物質"
+  review: true
+- id: predict
+  term: predict
+  pos: verb
+  tier: 1
+  def: "To say what you think will happen before you test it."
+  example: "I predict the iron will stick to the magnet."
+  family: [prediction]
+  zh_hans: "预测"
+  zh_hant: "預測"
+  ko: "예측하다"
+  ja: "予想する"
+  review: true

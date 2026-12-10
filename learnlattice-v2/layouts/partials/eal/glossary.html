@@ -1,0 +1,12 @@
+{{- /* Word tooltips for a page with front matter `eal_unit` / `eal_units`: emits the unit's words as compact JSON
+       (<script type="application/json" id="eal-glossary">, read by static/js/eal-tips.js) and loads eal-lang.js and
+       eal-tips.js. Renders nothing (and loads no script) when the page has no unit data.
+       Call: partial "eal/glossary.html" (dict "page" . "scope" ".labs-main")   scope: CSS selector(s) of the main
+       content in which the first use of each word is underlined (default "main"). A page alone also works. */ -}}
+{{- $p := . -}}{{- $scope := "main" -}}
+{{- if reflect.IsMap . }}{{ $p = .page }}{{ with .scope }}{{ $scope = . }}{{ end }}{{ end -}}
+{{- with partialCached "eal/model.html" $p $p.RelPermalink -}}
+{{- $c := .colour | default "" -}}{{- if not (findRE `^#[0-9A-Fa-f]{3,8}$` $c 1) }}{{ $c = "" }}{{ end -}}
+<script type="application/json" id="eal-glossary">{{ dict "s" $scope "u" .data "c" $c "t" .words | jsonify | safeJS }}</script>
+{{ partial "eal/assets.html" (dict "page" $p "js" true "tips" true) }}
+{{- end -}}

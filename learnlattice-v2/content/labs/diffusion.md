@@ -22,4 +22,5 @@ worksheet:
   table: ["Temperature (°C)", "Time (s)", "Distance spread (cm)"]
   xaxis: "Time (s)"
   yaxis: "Distance spread (cm)"
+eal_unit: "particles-and-states"
 ---
