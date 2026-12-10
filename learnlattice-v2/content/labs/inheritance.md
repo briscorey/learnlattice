@@ -25,4 +25,5 @@ worksheet:
   xaxis: "Offspring"
   yaxis: "Percentage of offspring (%)"
   bars: true
+eal_unit: "genetics-and-evolution"
 ---

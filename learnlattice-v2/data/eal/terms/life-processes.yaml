@@ -1,0 +1,481 @@
+# Life Processes: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match /labs/photosynthesis/, /labs/yeast/, /labs/enzymes/, /labs/heart-rate/, /labs/food-tests/ and
+# /labs/germination/, and the tasks built on them (yeast, catalase and heart-rate Criterion C, Lunchbox Detectives,
+# the Sugar Detectives, Seeds after the Flood, photosynthesis and respiration comparison).
+# Translations are headword-only and need owner / native-speaker review (review: true).
+# Shared words live in other banks: energy, rate, temperature, mean, anomaly, predict (particles, cells, mixtures);
+# chloroplast and mitochondria (cells).
+
+# ---------- Tier 3: technical science words ----------
+- id: photosynthesis
+  term: photosynthesis
+  pos: noun
+  tier: 3
+  def: "How plants use light to make glucose from carbon dioxide and water."
+  example: "The pondweed gave off more oxygen bubbles because photosynthesis was faster."
+  family: [photosynthesise]
+  confusion: "Plants photosynthesise only in the light, but they respire all the time."
+  picture: photosynthesis
+  zh_hans: "光合作用"
+  zh_hant: "光合作用"
+  ko: "광합성"
+  ja: "光合成"
+  review: true
+
+- id: glucose
+  term: glucose
+  pos: noun
+  tier: 3
+  def: "A simple sugar. Plants make it, and cells use it for respiration."
+  example: "Photosynthesis stores energy from light in glucose."
+  picture: bio-glucose
+  zh_hans: "葡萄糖"
+  zh_hant: "葡萄糖"
+  ko: "포도당"
+  ja: "ブドウ糖"
+  note: "ja: chemistry also writes グルコース."
+  review: true
+
+- id: carbon-dioxide
+  term: carbon dioxide
+  pos: noun
+  tier: 3
+  def: "A gas (CO₂) that we breathe out. Plants take it in for photosynthesis."
+  example: "Yeast respires sugar and releases carbon dioxide, which makes the dough rise."
+  picture: bio-carbon-dioxide
+  zh_hans: "二氧化碳"
+  zh_hant: "二氧化碳"
+  ko: "이산화 탄소"
+  ja: "二酸化炭素"
+  review: true
+
+- id: oxygen
+  term: oxygen
+  pos: noun
+  tier: 3
+  def: "A gas (O₂) that living things need for respiration. Plants release it."
+  example: "Count the oxygen bubbles from the pondweed for one minute."
+  picture: bio-oxygen
+  zh_hans: "氧气"
+  zh_hant: "氧氣"
+  ko: "산소"
+  ja: "酸素"
+  review: true
+
+- id: chemical-energy
+  term: chemical energy
+  pos: noun
+  tier: 3
+  def: "Energy stored in substances such as glucose, released in chemical reactions."
+  example: "Respiration releases the chemical energy in glucose for the cell to use."
+  confusion: "Energy is not made or recycled: light energy is stored as chemical energy, then released."
+  picture: bio-chemical-energy
+  zh_hans: "化学能"
+  zh_hant: "化學能"
+  ko: "화학 에너지"
+  ja: "化学エネルギー"
+  review: true
+
+- id: limiting-factor
+  term: limiting factor
+  pos: noun
+  tier: 3
+  def: "The one condition in short supply that stops a process going faster."
+  example: "Moving the lamp closer stopped helping, so light was no longer the limiting factor."
+  picture: limiting-factor
+  zh_hans: "限制因素"
+  zh_hant: "限制因子"
+  ko: "제한 요인"
+  ja: "限定要因"
+  review: true
+
+- id: yeast
+  term: yeast
+  pos: noun
+  tier: 3
+  def: "A tiny fungus made of single cells, used to make bread rise."
+  example: "We warmed yeast and sugar in a water bath and counted the bubbles."
+  picture: yeast
+  zh_hans: "酵母菌"
+  zh_hant: "酵母菌"
+  ko: "효모"
+  ja: "酵母"
+  note: "ja: also 酵母菌. ko: also 이스트 in cooking."
+  review: true
+
+- id: enzyme
+  term: enzyme
+  pos: noun
+  tier: 3
+  def: "A protein that speeds up a chemical reaction in living things without being used up."
+  example: "Catalase is an enzyme found in potato cells."
+  picture: enzyme
+  zh_hans: "酶"
+  zh_hant: "酵素"
+  ko: "효소"
+  ja: "酵素"
+  note: "zh_hant: Taiwan textbooks say 酵素; Hong Kong says 酶."
+  review: true
+
+- id: catalase
+  term: catalase
+  pos: noun
+  tier: 3
+  def: "An enzyme that breaks down hydrogen peroxide into water and oxygen."
+  example: "The potato fizzed because catalase broke down the hydrogen peroxide."
+  picture: catalase
+  zh_hans: "过氧化氢酶"
+  zh_hant: "過氧化氫酶"
+  ko: "카탈레이스"
+  ja: "カタラーゼ"
+  note: "ko: also 카탈라아제."
+  review: true
+
+- id: substrate
+  term: substrate
+  pos: noun
+  tier: 3
+  def: "The substance that an enzyme works on."
+  example: "Hydrogen peroxide is the substrate of catalase."
+  picture: substrate
+  zh_hans: "底物"
+  zh_hant: "受質"
+  ko: "기질"
+  ja: "基質"
+  note: "zh_hant: Taiwan says 受質; Hong Kong says 底物 or 作用物."
+  review: true
+
+- id: active-site
+  term: active site
+  pos: noun
+  tier: 3
+  def: "The part of an enzyme where the substrate fits, like a key in a lock."
+  example: "Heat changes the shape of the active site, so the substrate no longer fits."
+  picture: active-site
+  zh_hans: "活性部位"
+  zh_hant: "活性部位"
+  ko: "활성 부위"
+  ja: "活性部位"
+  note: "zh: also 活性中心; Taiwan also 活化位."
+  review: true
+
+- id: denature
+  term: denature
+  pos: verb
+  tier: 3
+  def: "When heat or pH changes an enzyme's shape so it stops working."
+  example: "Above the optimum, catalase began to denature and the rate fell fast."
+  family: [denatured]
+  confusion: "A denatured enzyme is not killed: enzymes are not alive. Its shape is changed for good."
+  picture: denature
+  zh_hans: "变性"
+  zh_hant: "變性"
+  ko: "변성되다"
+  ja: "変性する"
+  review: true
+
+- id: optimum-temperature
+  term: optimum temperature
+  pos: noun
+  tier: 3
+  def: "The temperature at which an enzyme or process works fastest."
+  example: "The peak of the graph shows the optimum temperature for yeast."
+  family: [optimum]
+  picture: optimum-temperature
+  zh_hans: "最适温度"
+  zh_hant: "最適溫度"
+  ko: "최적 온도"
+  ja: "最適温度"
+  review: true
+
+- id: pulse
+  term: pulse
+  pos: noun
+  tier: 3
+  def: "The beat you feel in your wrist or neck each time the heart pumps."
+  example: "Find your pulse and count the beats for 15 seconds."
+  picture: pulse
+  zh_hans: "脉搏"
+  zh_hant: "脈搏"
+  ko: "맥박"
+  ja: "脈拍"
+  review: true
+
+- id: heart-rate
+  term: heart rate
+  pos: noun
+  tier: 3
+  def: "How many times the heart beats in one minute (beats per minute, bpm)."
+  example: "Multiply the beats in 15 s by 4 to get the heart rate."
+  picture: heart-rate
+  zh_hans: "心率"
+  zh_hant: "心跳率"
+  ko: "심박수"
+  ja: "心拍数"
+  note: "zh_hant: also 心率 (Hong Kong) or 心跳速率."
+  review: true
+
+- id: starch
+  term: starch
+  pos: noun
+  tier: 3
+  def: "A carbohydrate that plants store. Iodine turns it blue-black."
+  example: "The bread and potato tested positive for starch."
+  picture: bio-starch
+  zh_hans: "淀粉"
+  zh_hant: "澱粉"
+  ko: "녹말"
+  ja: "デンプン"
+  note: "ko: also 전분."
+  review: true
+
+- id: protein
+  term: protein
+  pos: noun
+  tier: 3
+  def: "A nutrient for growth and repair. Biuret reagent turns it purple."
+  example: "Egg white turned purple, so it contains protein."
+  picture: bio-protein
+  zh_hans: "蛋白质"
+  zh_hant: "蛋白質"
+  ko: "단백질"
+  ja: "タンパク質"
+  review: true
+
+- id: reagent
+  term: reagent
+  pos: noun
+  tier: 3
+  def: "A chemical added in a test to show if a substance is there."
+  example: "Write down the colour of each reagent before you add the food."
+  picture: bio-reagent
+  zh_hans: "试剂"
+  zh_hant: "試劑"
+  ko: "시약"
+  ja: "試薬"
+  review: true
+
+- id: iodine-solution
+  term: iodine solution
+  pos: noun
+  tier: 3
+  def: "An orange-brown reagent that turns blue-black when starch is there."
+  example: "Iodine solution turned blue-black on the slice of potato."
+  picture: iodine-solution
+  zh_hans: "碘液"
+  zh_hant: "碘液"
+  ko: "아이오딘 용액"
+  ja: "ヨウ素液"
+  note: "ko: older books say 요오드 용액."
+  review: true
+
+- id: benedicts-reagent
+  term: Benedict's reagent
+  pos: noun
+  tier: 3
+  def: "A blue reagent that turns green, orange or brick red when heated with sugar."
+  example: "The glucose drink turned Benedict's reagent brick red in the water bath."
+  family: [Benedict's test, Benedict's solution]
+  picture: benedicts-reagent
+  zh_hans: "本尼迪特试剂"
+  zh_hant: "本氏液"
+  ko: "베네딕트 용액"
+  ja: "ベネジクト液"
+  note: "zh_hans: mainland textbooks use a similar test, 斐林试剂 (Fehling's). zh_hant: Taiwan 本氏液; Hong Kong 本立德試劑."
+  review: true
+
+- id: germination
+  term: germination
+  pos: noun
+  tier: 3
+  def: "When a seed starts to grow a root and a shoot."
+  example: "Germination was poor for the seeds kept under water."
+  family: [germinate, germinated]
+  picture: germination
+  zh_hans: "萌发"
+  zh_hant: "發芽"
+  ko: "발아"
+  ja: "発芽"
+  note: "zh_hans: textbooks say 种子的萌发; 发芽 is also used. zh_hant: Hong Kong also 萌發."
+  review: true
+
+# ---------- Tier 2: everyday words with a special science meaning ----------
+- id: respiration
+  term: respiration
+  pos: noun
+  tier: 2
+  def: "A reaction in every living cell that releases energy from glucose."
+  example: "Yeast respiration was fastest at about 40 °C."
+  family: [respire, respires, aerobic respiration]
+  confusion: "Respiration is not breathing. Breathing moves air in and out; respiration happens inside cells."
+  picture: respiration
+  zh_hans: "呼吸作用"
+  zh_hant: "呼吸作用"
+  ko: "세포 호흡"
+  ja: "細胞呼吸"
+  note: "In all four languages the everyday word 呼吸 / 호흡 also means breathing: use the full term. zh_hans: breathing is 呼吸运动."
+  review: true
+
+- id: sugar
+  term: sugar
+  pos: noun
+  tier: 2
+  def: "A sweet carbohydrate, such as glucose. Benedict's reagent tests for it."
+  example: "One can of cola has 35.0 g of sugar."
+  confusion: "In everyday English, sugar means the white crystals for tea. In science there are many sugars."
+  picture: bio-sugar
+  zh_hans: "糖"
+  zh_hant: "糖"
+  ko: "당"
+  ja: "糖"
+  note: "ko: also 당류 or everyday 설탕 (table sugar). ja: also 糖類; table sugar is 砂糖. zh: table sugar is 白糖 / 蔗糖."
+  review: true
+
+- id: fat
+  term: fat
+  pos: noun
+  tier: 2
+  def: "A nutrient that stores energy. Oil is a liquid fat."
+  example: "Milk gave a cloudy white layer, so it contains fat."
+  family: [lipid]
+  confusion: "In everyday English, fat can describe a heavy body. In science it is a nutrient we need."
+  picture: bio-fat
+  zh_hans: "脂肪"
+  zh_hant: "脂肪"
+  ko: "지방"
+  ja: "脂肪"
+  review: true
+
+- id: positive
+  term: positive
+  pos: adjective
+  tier: 2
+  def: "A test result that shows the substance is there."
+  example: "A positive test for starch is a blue-black colour."
+  family: [negative result]
+  confusion: "In everyday English, positive means happy or good. A positive test just means 'it is there'."
+  picture: bio-positive
+  zh_hans: "阳性"
+  zh_hant: "陽性"
+  ko: "양성"
+  ja: "陽性"
+  review: true
+
+- id: control
+  term: control
+  pos: noun
+  tier: 2
+  def: "A test kept without the change, so you can compare and trust results."
+  example: "The tube with no sugar is a control."
+  family: [control experiment, positive control, negative control]
+  confusion: "Control does not mean to be in charge. A control variable is kept the same; a control test is for comparing."
+  picture: bio-control
+  zh_hans: "对照"
+  zh_hant: "對照"
+  ko: "대조군"
+  ja: "対照"
+  note: "zh: control experiment 对照实验 / 對照實驗. ko: 대조 실험. ja: 対照実験."
+  review: true
+
+- id: resting-heart-rate
+  term: resting heart rate
+  pos: noun
+  tier: 2
+  def: "Your heart rate when you have been sitting still for a few minutes."
+  example: "After jogging, it took a few minutes to get back to the resting heart rate."
+  confusion: "Resting here means sitting still and awake, not sleeping."
+  picture: resting-heart-rate
+  zh_hans: "静息心率"
+  zh_hant: "靜止心率"
+  ko: "안정 시 심박수"
+  ja: "安静時心拍数"
+  note: "zh_hant: also 安靜心率."
+  review: true
+
+- id: recovery
+  term: recovery
+  pos: noun
+  tier: 2
+  def: "Returning to normal after exercise. Recovery time is how long it takes."
+  example: "The athlete's recovery was faster than the average student's."
+  family: [recover, recovery time]
+  confusion: "In everyday English, recovery often means getting better after an illness."
+  picture: bio-recovery
+  zh_hans: "恢复"
+  zh_hant: "恢復"
+  ko: "회복"
+  ja: "回復"
+  review: true
+
+- id: shoot
+  term: shoot
+  pos: noun
+  tier: 2
+  def: "The young stem and leaves that grow up out of a seed."
+  example: "The shoot grew up and the root grew down into the cotton wool."
+  confusion: "In everyday English, shoot is also a verb: to fire a gun or kick a ball at a goal."
+  picture: shoot
+  zh_hans: "芽"
+  zh_hant: "芽"
+  ko: "싹"
+  ja: "芽"
+  note: "zh: textbooks also say 幼芽 or 胚芽 (the part in the seed). ko: also 어린싹."
+  review: true
+
+# ---------- Tier 1: general academic and command words ----------
+- id: hypothesis
+  term: hypothesis
+  pos: noun
+  tier: 1
+  def: "A testable idea that says what will happen and gives a scientific reason."
+  example: "Sofia's hypothesis: yeast respires faster as the temperature rises."
+  family: [hypotheses]
+  picture: bio-hypothesis
+  zh_hans: "假设"
+  zh_hant: "假設"
+  ko: "가설"
+  ja: "仮説"
+  note: "MYP Criterion B word; a hypothesis is a prediction with a reason."
+  review: true
+
+- id: trend
+  term: trend
+  pos: noun
+  tier: 1
+  def: "The general direction of the data: going up, going down or staying the same."
+  example: "The trend is up, then down: the rate rises to a peak and then falls."
+  picture: bio-trend
+  zh_hans: "趋势"
+  zh_hant: "趨勢"
+  ko: "경향"
+  ja: "傾向"
+  review: true
+
+- id: interpret
+  term: interpret
+  pos: verb
+  tier: 1
+  def: "To use what you know to say what data or a graph shows."
+  example: "Interpret the graph: where is the optimum temperature?"
+  family: [interpretation]
+  picture: bio-interpret
+  zh_hans: "解读"
+  zh_hant: "解讀"
+  ko: "해석하다"
+  ja: "解釈する"
+  note: "MYP Criterion C. zh: also 解释 / 解釋, which also mean explain."
+  review: true
+
+- id: conclusion
+  term: conclusion
+  pos: noun
+  tier: 1
+  def: "What your results show, answering the research question with data as evidence."
+  example: "Write a conclusion that uses the mean bubble counts as evidence."
+  family: [conclude]
+  picture: bio-conclusion
+  zh_hans: "结论"
+  zh_hant: "結論"
+  ko: "결론"
+  ja: "結論"
+  review: true

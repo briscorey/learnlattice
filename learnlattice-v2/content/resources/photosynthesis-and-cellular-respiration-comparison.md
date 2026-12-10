@@ -109,6 +109,7 @@ differentiated:
   meeting: "Complete the table, interpret the indicator data and write a paragraph linking both processes."
   exceeding: "Explain the dim-light tube in terms of the compensation point and predict what would happen to a forest's carbon balance over a day and a night."
 parent_summary: "Your child compared photosynthesis and respiration, wrote balanced equations, and interpreted results from water plants kept in light and dark. Ask them: do plants respire at night?"
+eal_unit: "life-processes"
 ---
 
 ## Overview

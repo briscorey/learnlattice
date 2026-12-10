@@ -118,6 +118,7 @@ summary_card:
     - "Plan a fair test with enough seeds, then run it"
   level_top: "Predicts with a reason (water to swell, oxygen for respiration), defines germinated, controls temperature and light, uses 20 seeds per dish"
 pack_docx: /downloads/packs/seeds-after-the-flood.docx
+eal_unit: "life-processes"
 ---
 
 ## The Hook

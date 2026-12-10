@@ -120,6 +120,7 @@ summary_card:
     - "Test Leo's 37 °C hypothesis and judge the method"
   level_top: "Places the optimum between 40 and 50 °C using the ranges, explains denaturing, and rejects 37 °C with numbers"
 pack_docx: /downloads/packs/catalase-and-temperature-criterion-c.docx
+eal_unit: "life-processes"
 ---
 
 ## The Hook

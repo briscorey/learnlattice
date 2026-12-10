@@ -53,3 +53,51 @@
     - { label: "Expanding brackets worksheet generator", url: "/worksheets/algebra/expanding-brackets/" }
     - { label: "Understand expanding brackets", url: "/resources/understand-expanding-brackets/" }
     - { label: "Algebra unit (Grades 7 to 8)", url: "/sequences/algebra-unit/" }
+
+- id: ecosystems
+  title: Ecosystems
+  subject: Science
+  grades: [6, 7]
+  colour: "#3F8F3A"
+  icon: "🌳"
+  summary: "Words for habitats, food chains and sampling with quadrats, such as producer, consumer and biodiversity."
+  big_idea: "Living things in an ecosystem depend on each other and on their surroundings, so a change to one affects many."
+  links:
+    - { label: "Quadrats lab", url: "/labs/quadrats/" }
+    - { label: "What lives in our schoolyard?", url: "/resources/grade-6-schoolyard-ecosystem-investigation/" }
+    - { label: "Biodiversity in two habitats", url: "/resources/investigating-biodiversity-in-two-habitats/" }
+    - { label: "Ecosystem Architect game", url: "/resources/ecosystem-architect-game/" }
+    - { label: "Ecosystems and evolution pack (Grade 7)", url: "/resources/grade-7-ecosystems-and-evolution-companion-investigation-pack/" }
+
+- id: life-processes
+  title: Life Processes
+  subject: Science
+  grades: [7, 8]
+  colour: "#D9573B"
+  icon: "🌱"
+  summary: "Words for photosynthesis, respiration, enzymes, heart rate, food tests and seeds, and the experiments that test them."
+  big_idea: "Every living cell uses energy from food, and plants capture that energy from light in the first place."
+  links:
+    - { label: "Photosynthesis lab", url: "/labs/photosynthesis/" }
+    - { label: "Yeast respiration lab", url: "/labs/yeast/" }
+    - { label: "Enzymes lab", url: "/labs/enzymes/" }
+    - { label: "Heart rate lab", url: "/labs/heart-rate/" }
+    - { label: "Food tests lab", url: "/labs/food-tests/" }
+    - { label: "Germination lab", url: "/labs/germination/" }
+    - { label: "Photosynthesis and respiration compared", url: "/resources/photosynthesis-and-cellular-respiration-comparison/" }
+
+- id: genetics-and-evolution
+  title: Genetics and Evolution
+  subject: Science
+  grades: [8, 9]
+  colour: "#7B5CC4"
+  icon: "🧬"
+  summary: "Words for genes, alleles and Punnett squares, and how natural selection changes a population over generations."
+  big_idea: "Parents pass on alleles by chance, and the environment decides which variations survive to be passed on again."
+  links:
+    - { label: "Inheritance lab", url: "/labs/inheritance/" }
+    - { label: "Natural selection lab", url: "/labs/natural-selection/" }
+    - { label: "Pea plant ratios task (Criterion C)", url: "/resources/pea-plant-ratios-criterion-c/" }
+    - { label: "Why do we look like our parents?", url: "/resources/why-do-we-look-like-our-parents/" }
+    - { label: "Superbugs task (Criterion D)", url: "/resources/superbugs-antibiotic-resistance-criterion-d/" }
+    - { label: "Reading every baby's genome (Criterion D)", url: "/resources/reading-every-babys-genome-criterion-d/" }

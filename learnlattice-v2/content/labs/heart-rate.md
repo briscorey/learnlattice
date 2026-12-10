@@ -24,4 +24,5 @@ worksheet:
   table: ["Exercise", "Time (min)", "Phase", "Beats in 15 s", "Heart rate (bpm)"]
   xaxis: "Time (minutes)"
   yaxis: "Heart rate (beats per minute)"
+eal_unit: "life-processes"
 ---

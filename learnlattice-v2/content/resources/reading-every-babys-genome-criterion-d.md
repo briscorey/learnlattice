@@ -115,6 +115,7 @@ summary_card:
     - "Discuss consent, privacy and cost, then take a position"
   level_top: "Describes recessive inheritance with lab evidence and analyses consent, privacy, fairness and benefit to reach a safeguarded position"
 pack_docx: /downloads/packs/reading-every-babys-genome-criterion-d.docx
+eal_unit: "genetics-and-evolution"
 ---
 
 ## The Hook

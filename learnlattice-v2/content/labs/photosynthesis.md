@@ -24,4 +24,5 @@ worksheet:
   table: ["Distance (cm)", "Light intensity (relative)", "NaHCO₃", "Temp (°C)", "Bubbles per minute"]
   xaxis: "Distance from the lamp (cm)"
   yaxis: "Bubbles per minute"
+eal_units: ["life-processes", "ecosystems"]
 ---

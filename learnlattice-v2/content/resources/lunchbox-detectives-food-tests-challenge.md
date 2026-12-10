@@ -118,6 +118,7 @@ summary_card:
     - "Design fair tests with controls, then run them in the lab"
   level_top: "Predicts with reasons, controls amounts and heating, and uses water and known positives as controls with repeats"
 pack_docx: /downloads/packs/lunchbox-detectives-food-tests-challenge.docx
+eal_unit: "life-processes"
 ---
 
 ## The Hook

@@ -100,6 +100,7 @@ listen_for:
 - level: "7-8"
   phrase: "Our quadrats suggest shade and less trampling support more species, but we only sampled once in one season, so we would need repeat visits to be sure"
 lastmod: 2026-12-05
+eal_unit: "ecosystems"
 ---
 
 ## The Hook
