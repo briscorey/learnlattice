@@ -16,6 +16,9 @@ What it checks
                ko contains Hangul, ja contains kana or kanji, no Latin letters (no romanisation),
                no common traditional character in zh_hans or simplified character in zh_hant;
                review: true on every term; no em-dashes in any text.
+  frames.yaml  (tiered sentence frames, if present) the rules in tools/check_eal_frames.py: schema, three tiers
+               for every command term and genre, valid criteria, required terms and genres, activities,
+               model URLs, no em-dashes or American spellings, no YAML keys Hugo reads as booleans.
 Warnings (do not fail): picture partials that no term uses.
 """
 import argparse
@@ -320,11 +323,32 @@ def check(root=ROOT):
                 errors.append("terms/%s.yaml has no tier %d words (each unit needs tiers 1, 2 and 3)" % (uid, tier))
         stats[uid] = tiers
 
+    check_frames(root, errors, stats)
+
     for p in sorted(glob.glob(os.path.join(pics_dir, "*.html"))):
         name = os.path.basename(p)[:-5]
         if name not in used_pics:
             warnings.append("layouts/partials/eal/pics/%s.html is not used by any term" % name)
     return errors, warnings, stats
+
+
+def check_frames(root, errors, stats):
+    """data/eal/frames.yaml (tiered sentence frames): validated by the rules in tools/check_eal_frames.py."""
+    path = os.path.join(root, "data", "eal", "frames.yaml")
+    if not os.path.exists(path):
+        return
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import check_eal_frames as cf
+    with open(path, encoding="utf-8") as fh:
+        raw = fh.read()
+    if EM_DASH in raw:
+        errors.append("frames.yaml: %d em-dash(es) (comments included)" % raw.count(EM_DASH))
+    data = _load(path, errors)
+    if data is None:
+        return
+    errors.extend("frames.yaml: " + e for e in cf.validate(data, cf.site_urls(root)))
+    if isinstance(data, dict):
+        stats["_frames"] = (len(data.get("command_terms") or []), len(data.get("genres") or []))
 
 
 def main(argv=None):
@@ -333,7 +357,10 @@ def main(argv=None):
     ap.add_argument("--root", default=ROOT, help=argparse.SUPPRESS)
     args = ap.parse_args(argv)
     errors, warnings, stats = check(args.root)
+    frames = stats.pop("_frames", None)
     if args.verbose:
+        if frames:
+            print("  frames.yaml            %2d command terms, %d genres" % frames)
         for uid, tiers in stats.items():
             print("  %-22s %2d terms  (tier 3: %d, tier 2: %d, tier 1: %d)" % (uid, sum(tiers.values()), tiers[3], tiers[2], tiers[1]))
     for w in warnings:

@@ -485,3 +485,15 @@ are preloaded.
 
 **HTML** is minified on every build (`[minify] minifyOutput` in `hugo.toml`, whitespace runs collapsed, never removed).
 
+
+## EAL sentence frames (`data/eal/frames.yaml`)
+
+`/eal/sentence-frames/`, the panel partial `layouts/partials/eal/frames-for.html` (shortcode `eal-frames`) and the
+Word sets in `static/downloads/eal/` all read `data/eal/frames.yaml`.
+
+- `python3 tools/check_eal.py -v` validates it (with the word banks), using the rules in `tools/check_eal_frames.py`: every command term has an IB-style meaning (15 words max),
+  criteria tags (science/maths, A to D) and three tiers (2-4 frames with `___`, 2-4 starters, 6-10 words); the
+  required command terms and genres exist; activities are valid; model URLs are real pages; no em-dashes or American
+  spellings; no YAML keys Hugo reads as booleans (`n`, `on`...: a tier key once named `n` rendered as 0).
+- `python3 tools/gen_eal_frames.py` rebuilds the Word sets after any change to the data; `--check` (CI) fails when
+  they are stale. Self-tests: `python3 tests/check_eal_frames.test.py`.

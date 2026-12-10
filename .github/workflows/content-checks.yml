@@ -51,6 +51,7 @@ jobs:
           python3 tests/page_score.test.py
           python3 tests/eal_pages.test.py
           python3 tests/check_eal.test.py
+          python3 tests/check_eal_frames.test.py
 
       - name: Word packs match their pages (static/downloads/packs, tools/check_packs.py)
         if: always()
@@ -64,11 +65,15 @@ jobs:
         if: always()
         run: python3 tools/gen_sample_pack.py --check
 
+      - name: EAL sentence-frame Word sets match frames.yaml (static/downloads/eal, tools/gen_eal_frames.py)
+        if: always()
+        run: python3 tools/gen_eal_frames.py --check
+
       - name: Maths regression checks (data/maths_checks/*.yaml)
         if: always()
         run: python3 tools/check_maths.py
 
-      - name: EAL word banks (data/eal/, tools/check_eal.py)
+      - name: EAL word banks and sentence frames (data/eal/, tools/check_eal.py)
         if: always()
         run: python3 tools/check_eal.py -v
 

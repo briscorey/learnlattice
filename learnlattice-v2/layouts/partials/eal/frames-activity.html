@@ -1,0 +1,45 @@
+{{- /* A non-writing activity from data/eal/frames.yaml (genres[].activity, word_problems.activity):
+       type order = put strips in order (items listed correctly in the data; shown mixed);
+       type sort  = sort cards into groups. Tap to select, tap to place; up/down buttons; Check.
+       Without JS the strips are a printable, mixed list. Params (dict): act, id (unique on the page). */ -}}
+{{- $act := .act -}}
+{{- $id := .id -}}
+{{- $cards := slice -}}
+{{- if eq $act.type "order" -}}
+  {{- range $i, $x := $act.items -}}{{- $cards = $cards | append (dict "k" (md5 (printf "%s%s" $id $x)) "t" $x "a" $i) -}}{{- end -}}
+{{- else -}}
+  {{- range $g, $grp := $act.groups -}}{{- range $grp.items -}}{{- $cards = $cards | append (dict "k" (md5 (printf "%s%s" $id .)) "t" . "a" $g) -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- $cards = sort $cards "k" -}}
+{{- /* never start already solved */ -}}
+{{- if eq $act.type "order" -}}{{- $solved := true -}}{{- range $i, $c := $cards -}}{{- if ne $c.a $i -}}{{- $solved = false -}}{{- end -}}{{- end -}}
+  {{- if $solved -}}{{- $cards = (after 1 $cards) | append (index $cards 0) -}}{{- end -}}
+{{- end -}}
+<div class="ef-act" data-ef-act="{{ $act.type }}" id="act-{{ $id }}">
+  <p class="ef-act-h">{{ partial "icon.html" "puzzle" }} Try it without writing</p>
+  <p class="ef-act-p">{{ $act.prompt }}</p>
+  {{- if eq $act.type "order" }}
+  <ol class="ef-strips">
+    {{- range $cards }}
+    <li><div class="ef-strip" role="button" tabindex="0" data-a="{{ .a }}"><span class="ef-grip" aria-hidden="true">⋮⋮</span><span>{{ .t }}</span><span class="ef-move"><button type="button" data-mv="-1" aria-label="Move up">↑</button><button type="button" data-mv="1" aria-label="Move down">↓</button></span></div></li>
+    {{- end }}
+  </ol>
+  <p class="ef-built" hidden></p>
+  {{- else }}
+  <div class="ef-strips ef-pool">
+    {{- range $cards }}
+    <button type="button" class="ef-strip" data-a="{{ .a }}"><span>{{ .t }}</span></button>
+    {{- end }}
+  </div>
+  <div class="ef-bins">
+    {{- range $g, $grp := $act.groups }}
+    <div class="ef-bin" role="button" tabindex="0" data-g="{{ $g }}" aria-label="Put the selected card in: {{ $grp.label }}"><b>{{ $grp.label }}</b></div>
+    {{- end }}
+  </div>
+  {{- end }}
+  <div class="ef-act-bar">
+    <button type="button" class="ef-btn ef-btn-main" data-ef-check>Check</button>
+    <button type="button" class="ef-btn" data-ef-reset>Start again</button>
+    <span class="ef-act-msg" aria-live="polite"></span>
+  </div>
+</div>
