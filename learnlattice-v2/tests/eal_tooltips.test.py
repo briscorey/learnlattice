@@ -38,8 +38,10 @@ def glossary(obj):
     return '<script type="application/json" id="eal-glossary">%s</script>' % (obj if isinstance(obj, str) else json.dumps(obj))
 
 
-GOOD = {"s": ".labs-main", "c": "#1D9E75", "t": ["mixture|mixture|mix", "filtration|filtration|filter"], "u": "/eal/data/separating-mixtures.abc.json"}
-DETAILS = {"w": {"mixture": {"t": "mixture", "d": "Two or more substances mixed."}, "filtration": {"t": "filtration", "d": "A way to separate."}}, "g": {}}
+GOOD = {"s": ".labs-main", "c": "#1D9E75", "t": ["mixture|mixture|mix", "filtration|filtration|filter", "solution|solution"],
+        "k": ["solution"], "n": 12, "u": "/eal/data/separating-mixtures.abc.json"}
+DETAILS = {"w": {"mixture": {"t": "mixture", "d": "Two or more substances mixed."}, "filtration": {"t": "filtration", "d": "A way to separate."},
+                 "solution": {"t": "solution", "d": "A liquid with something dissolved in it."}, "method": {"t": "method", "d": "A way of doing it."}}, "g": {}}
 
 
 class Site(unittest.TestCase):
@@ -63,7 +65,8 @@ class BuiltRule(Site):
         super().setUp()
         self.write("content/labs/separating-mixtures.md", '---\ntitle: "Sep"\nlab: "separating-mixtures"\neal_unit: "separating-mixtures"\n---\n')
         self.write("content/labs/pendulum.md", '---\ntitle: "Pendulum"\nlab: "pendulum"\n---\n')
-        self.write("data/eal/terms/separating-mixtures.yaml", "- id: mixture\n  term: mixture\n")
+        self.write("data/eal/terms/separating-mixtures.yaml", "- id: mixture\n  term: mixture\n  tier: 3\n- id: filtration\n  term: filtration\n  tier: 3\n"
+                   "- id: solution\n  term: solution\n  tier: 2\n- id: method\n  term: method\n  tier: 1\n")
         self.write("public/labs/pendulum/index.html", "<main>Pendulum</main>")
         self.write("public/eal/data/separating-mixtures.abc.json", json.dumps(DETAILS))
 
@@ -102,6 +105,18 @@ class BuiltRule(Site):
     def test_details_file_missing_fails(self):
         self.lab(panel() + glossary(dict(GOOD, u="/eal/data/nope.json")))
         self.assertIn("not in the build", " ".join(self.fails()))
+
+    def test_tier1_word_in_body_list_fails(self):
+        self.lab(panel() + glossary(dict(GOOD, t=GOOD["t"] + ["method|method"])))
+        self.assertIn("tier-1 general words are underlined in body text: method", " ".join(self.fails()))
+
+    def test_cap_over_12_fails(self):
+        self.lab(panel() + glossary(dict(GOOD, n=30)))
+        self.assertIn("cap underlines at 12", " ".join(self.fails()))
+
+    def test_tier2_list_must_match(self):
+        self.lab(panel() + glossary(dict(GOOD, k=[])))
+        self.assertIn("exactly the tier-2 words (check solution)", " ".join(self.fails()))
 
     def test_details_lacking_a_word_fails(self):
         self.lab(panel() + glossary(dict(GOOD, t=GOOD["t"] + ["residue|residue"])))

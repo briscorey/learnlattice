@@ -65,8 +65,9 @@ what Google, the search box and a teacher actually get.
  21. EAL word support (layouts/partials/eal/*): every page with front matter `eal_unit` / `eal_units` whose unit has
      data/eal/terms/<id>.yaml renders the Language support panel (aside.eal-panel#eal-support with the home-language
      switch: Off + 4 languages, aria-pressed, lang attributes) and a valid word glossary: <script type="application/json"
-     id="eal-glossary"> that parses, names its content scope, lists "id|term|forms" entries (chips included) and points
-     at a built JSON file of word details holding every listed id; eal-lang.js and eal-tips.js load. When none of its
+     id="eal-glossary"> that parses, names its content scope, lists "id|term|forms" entries (chips included) with no
+     tier-1 general word (only tier 3 and tier 2 are underlined), k = exactly the tier-2 ids, n = an underline cap of at
+     most 12, and points at a built JSON file of word details holding every listed id; eal-lang.js and eal-tips.js load. When none of its
      units has data the page shows no panel and loads no EAL script, and no page without eal_unit ever does.
      EAL_DATA_DIR=<dir> checks against another data folder (a fixture build). Self-test: python3 tests/eal_tooltips.test.py
 
@@ -864,6 +865,14 @@ def check_eal(pub, root=None, data_dir=None):
     out = []
     root = root or ROOT
     data_dir = data_dir or os.path.join(root, "data", "eal")
+    tiers = {}
+    for tf in glob.glob(os.path.join(data_dir, "terms", "*.yaml")):
+        for t in yaml.safe_load(open(tf, encoding="utf-8")) or []:
+            if isinstance(t, dict) and t.get("id"):
+                try:
+                    tiers[str(t["id"])] = int(t.get("tier") or 0)
+                except (TypeError, ValueError):
+                    pass
     want = {}
     for md in glob.glob(os.path.join(root, "content", "**", "*.md"), recursive=True):
         fm = front_matter(md)
@@ -915,6 +924,17 @@ def check_eal(pub, root=None, data_dir=None):
             out.append("eal %s: glossary JSON needs a non-empty list t of \"id|term|forms\" entries" % url)
             continue
         tids = [e.split("|")[0] for e in entries]
+        n, k = g.get("n"), g.get("k", [])
+        if not isinstance(n, int) or not 1 <= n <= 12:
+            out.append("eal %s: glossary JSON must cap underlines at 12 or fewer (n), found %r" % (url, n))
+        if not isinstance(k, list) or [i for i in k if i not in tids]:
+            out.append("eal %s: glossary JSON k (tier-2 ids) must be a list of listed ids" % url)
+        tier1 = [i for i in tids if tiers.get(i) == 1]
+        if tier1:
+            out.append("eal %s: tier-1 general words are underlined in body text: %s (only tier 2 and 3)" % (url, ", ".join(tier1[:8])))
+        wrong2 = [i for i in tids if (tiers.get(i) == 2) != (i in (k if isinstance(k, list) else []))]
+        if wrong2:
+            out.append("eal %s: k must list exactly the tier-2 words (check %s)" % (url, ", ".join(wrong2[:8])))
         chips = re.findall(r'data-eal-chip="([^"]+)"', panel.group(0)) if panel else []
         if [c for c in chips if c not in tids]:
             out.append("eal %s: key-word chips %s are missing from the glossary JSON" % (url, ", ".join(c for c in chips if c not in tids)))

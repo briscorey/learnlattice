@@ -61,7 +61,7 @@ html.no-js .eal-panel-hint{display:none}
 .eal-pop-pic svg{display:block;width:56px;height:56px}
 .eal-pop-pic.is-letter b{font-size:1.9rem;font-weight:800;color:var(--eal-c);text-transform:lowercase;font-family:'Fraunces','Fraunces Fallback',serif}
 .eal-pop-head{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
-.eal-pop-word{font-family:'Fraunces','Fraunces Fallback',serif;font-size:1.3rem;font-weight:700;line-height:1.15;color:var(--ink);overflow-wrap:anywhere}
+.eal-pop-word{display:block;max-width:100%;font-family:'Fraunces','Fraunces Fallback',serif;font-size:1.3rem;font-weight:700;line-height:1.15;color:var(--ink);overflow-wrap:normal;word-break:normal;hyphens:none;white-space:normal}
 .eal-pop-pos{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--eal-c)}
 .eal-pop-hl{display:inline-flex;align-items:baseline;gap:8px;margin-top:4px;padding:4px 12px;border-radius:12px;max-width:100%;background:color-mix(in srgb,var(--eal-c) 13%,transparent)}
 .eal-pop-hl small{flex:none;white-space:nowrap;font-size:.7rem;font-weight:700;color:var(--ink-muted)}
@@ -90,6 +90,13 @@ html.dark .eal-pop-ex span{color:#8CBDEB}
 html.dark .eal-pop-c span{color:#fbbf24}
 html.dark .eal-panel{box-shadow:none}
 
+@media (max-width:420px){
+  .eal-pop{padding:12px 12px 12px}
+  .eal-pop-top{gap:10px}
+  .eal-pop-pic{width:52px;height:52px;border-radius:12px}
+  .eal-pop-pic svg{width:46px;height:46px}
+  .eal-pop-top .eal-pop-say{width:36px;height:36px}
+}
 @media (max-width:600px){
   .eal-panel{padding:16px 14px;border-radius:14px}
   .eal-switch{width:100%}

@@ -30,10 +30,11 @@
     return a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+');
   }).join('|') + ')(s|es)?(?![A-Za-z0-9])', 'gi');
 
-  /* ---- wrap first uses ---- */
-  var done = {}, left = G.t.length;
+  /* ---- underline first uses: tier 3 first, then tier 2, at most G.n (12), each word once ---- */
+  var done = {}, found = [], tier2 = {}, cap = G.n || 12;
+  (G.k || []).forEach(function (id) { tier2[id] = 1; });
   function folded(p) { var d = p.closest('details'); return d && !d.open && !p.closest('summary'); }
-  function wrapIn(root, open) {
+  function scan(root, open) {
     var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
         if (!/[A-Za-z]{2}/.test(n.nodeValue) || /\\\(|\\\[|\$\$/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
@@ -41,38 +42,41 @@
         return p && !p.closest(SKIP) && !p.closest('[hidden]') && !(open && folded(p)) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
     });
-    var nodes = [], n;
-    while ((n = tw.nextNode())) nodes.push(n);
-    for (var k = 0; k < nodes.length && left > 0; k++) {
-      var node = nodes[k];
+    var n, m;
+    while ((n = tw.nextNode())) {
       RE.lastIndex = 0;
-      var m;
-      while (left > 0 && (m = RE.exec(node.nodeValue))) {
+      while ((m = RE.exec(n.nodeValue))) {
         var id = forms[norm(m[2])];
         if (!id || done[id]) continue;
-        done[id] = 1; left--;
-        var start = m.index + m[1].length;
-        var word = node.splitText(start);
-        node = word.splitText(m[2].length + (m[3] || '').length);
-        var s = document.createElement('span');
-        s.className = 'eal-w';
-        s.setAttribute('role', 'button');
-        s.setAttribute('tabindex', '0');
-        s.setAttribute('aria-haspopup', 'dialog');
-        s.setAttribute('aria-expanded', 'false');
-        s.setAttribute('data-eal', id);
-        s.title = '';
-        word.parentNode.replaceChild(s, word);
-        s.appendChild(word);
-        RE.lastIndex = 0;
+        done[id] = 1;
+        found.push({ n: n, at: m.index + m[1].length, len: m[2].length + (m[3] || '').length, id: id, o: found.length });
       }
     }
   }
+  function wrapAll() {
+    var pick = found.filter(function (f) { return !tier2[f.id]; }).concat(found.filter(function (f) { return tier2[f.id]; })).slice(0, cap);
+    /* wrap from the last match back, so offsets inside a text node stay valid */
+    pick.sort(function (a, b) { return b.o - a.o; });
+    pick.forEach(function (f) {
+      var word = f.n.splitText(f.at);
+      word.splitText(f.len);
+      var s = document.createElement('span');
+      s.className = 'eal-w';
+      s.setAttribute('role', 'button');
+      s.setAttribute('tabindex', '0');
+      s.setAttribute('aria-haspopup', 'dialog');
+      s.setAttribute('aria-expanded', 'false');
+      s.setAttribute('data-eal', f.id);
+      word.parentNode.replaceChild(s, word);
+      s.appendChild(word);
+    });
+    return pick.length;
+  }
   var scopes = document.querySelectorAll(G.s || 'main');
   /* first pass: text a reader can see now (not inside a closed <details>); second pass: the rest */
-  for (var i = 0; i < scopes.length; i++) { if (G.c) scopes[i].style.setProperty('--eal-c', G.c); wrapIn(scopes[i], true); }
-  for (i = 0; i < scopes.length && left > 0; i++) wrapIn(scopes[i], false);
-  if (left === G.t.length) { var hint = document.querySelector('.eal-panel-hint'); if (hint) hint.hidden = true; }
+  for (var i = 0; i < scopes.length; i++) { if (G.c) scopes[i].style.setProperty('--eal-c', G.c); scan(scopes[i], true); }
+  for (i = 0; i < scopes.length; i++) scan(scopes[i], false);
+  if (!wrapAll()) { var hint = document.querySelector('.eal-panel-hint'); if (hint) hint.hidden = true; }
 
   /* ---- the card ---- */
   var tip = document.createElement('div');
@@ -126,8 +130,17 @@
         : '<p class="eal-pop-def eal-pop-wait">Loading the meaning…</p>');
     cur.d = d;
   }
+  /* headwords never break inside a word: shrink a long one until it fits beside the picture and buttons */
+  function fit() {
+    var el = tip.querySelector('.eal-pop-word');
+    if (!el) return;
+    el.style.fontSize = '';
+    var px = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth + 1 && px > 13) { px -= 1; el.style.fontSize = px + 'px'; }
+  }
   function place() {
     if (!anchor) return;
+    fit();
     var rs = anchor.getClientRects(), r = rs.length ? rs[0] : anchor.getBoundingClientRect();
     var vw = document.documentElement.clientWidth, w = Math.min(340, vw - 24);
     tip.style.width = w + 'px';

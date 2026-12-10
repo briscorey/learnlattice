@@ -7,6 +7,6 @@
 {{- if reflect.IsMap . }}{{ $p = .page }}{{ with .scope }}{{ $scope = . }}{{ end }}{{ end -}}
 {{- with partialCached "eal/model.html" $p $p.RelPermalink -}}
 {{- $c := .colour | default "" -}}{{- if not (findRE `^#[0-9A-Fa-f]{3,8}$` $c 1) }}{{ $c = "" }}{{ end -}}
-<script type="application/json" id="eal-glossary">{{ dict "s" $scope "u" .data "c" $c "t" .words | jsonify | safeJS }}</script>
+<script type="application/json" id="eal-glossary">{{ dict "s" $scope "u" .data "c" $c "t" .words "k" (.tier2 | default slice) "n" 12 | jsonify | safeJS }}</script>
 {{ partial "eal/assets.html" (dict "page" $p "js" true "tips" true) }}
 {{- end -}}
