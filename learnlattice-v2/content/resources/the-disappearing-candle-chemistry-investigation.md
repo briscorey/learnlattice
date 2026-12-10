@@ -145,6 +145,7 @@ summary_card:
     - "Effervescent tablets"
     - "Zip bags, balloons"
 pack_docx: /downloads/packs/the-disappearing-candle-chemistry-investigation.docx
+eal_unit: "chemical-reactions"
 ---
 
 

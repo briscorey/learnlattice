@@ -120,6 +120,7 @@ summary_card:
     - "Zip bags"
     - "Fine steel wool (0000)"
 pack_docx: /downloads/packs/grade-8-conservation-of-mass-investigation.docx
+eal_unit: "chemical-reactions"
 ---
 
 ## The Hook

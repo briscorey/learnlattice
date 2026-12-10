@@ -23,4 +23,5 @@ worksheet:
   xaxis: "Solution"
   yaxis: "Temperature rise in 1 minute (°C)"
   bars: true
+eal_unit: "chemical-reactions"
 ---

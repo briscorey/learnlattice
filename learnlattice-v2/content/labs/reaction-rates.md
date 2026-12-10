@@ -24,4 +24,5 @@ worksheet:
   table: ["Acid (mol/dm³)", "Temperature (°C)", "Magnesium", "Time (s)", "Volume of gas (cm³)"]
   xaxis: "Time (s)"
   yaxis: "Volume of gas (cm³)"
+eal_unit: "chemical-reactions"
 ---

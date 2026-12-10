@@ -131,6 +131,7 @@ summary_card:
     - "Spotting tiles, white card"
     - "pH meter (teacher)"
 pack_docx: /downloads/packs/investigating-indicators-and-ph.docx
+eal_unit: "acids-and-alkalis"
 ---
 
 ## The Hook

@@ -24,4 +24,5 @@ worksheet:
   table: ["Indicator", "NaOH added (cm³)", "pH", "Colour"]
   xaxis: "Volume of sodium hydroxide added (cm³)"
   yaxis: "pH"
+eal_unit: "acids-and-alkalis"
 ---

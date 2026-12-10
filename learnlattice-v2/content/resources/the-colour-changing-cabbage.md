@@ -94,6 +94,7 @@ journal_prompts:
 - "If you had more time, what would you investigate next?"
 parent_summary: 'Your child made an indicator from red cabbage and used it to sort household substances into acids, neutral substances and bases. Ask them: what colour does cabbage juice turn in lemon juice, and why?'
 lastmod: 2026-12-04
+eal_unit: "acids-and-alkalis"
 ---
 ## The Hook
 

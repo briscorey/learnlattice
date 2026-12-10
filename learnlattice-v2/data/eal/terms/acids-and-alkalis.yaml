@@ -1,0 +1,451 @@
+# Acids and Alkalis: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match /labs/neutralisation/, /labs/antacid/, the acids, bases and neutralisation investigation,
+# investigating indicators and pH, and the colour-changing cabbage lesson.
+# Translations are headword-only and need owner / native-speaker review (review: true).
+# Chemical names follow each country's school naming (mainland China, Taiwan / Hong Kong, South Korea, Japan).
+
+# ---------- Tier 3: technical science words ----------
+- id: acid
+  term: acid
+  pos: noun
+  tier: 3
+  def: "A substance that makes a solution with a pH below 7."
+  example: "Lemon juice is an acid, so it turned the red cabbage juice red."
+  family: [acids]
+  confusion: "Not every acid is dangerous. Citric acid in lemons is a weak acid we eat."
+  picture: acid
+  zh_hans: "酸"
+  zh_hant: "酸"
+  ko: "산"
+  ja: "酸"
+  review: true
+
+- id: alkali
+  term: alkali
+  pos: noun
+  tier: 3
+  def: "A base that dissolves in water and makes a solution with a pH above 7."
+  example: "Sodium hydroxide is an alkali, so the cabbage juice turned green."
+  family: [alkalis]
+  confusion: "Every alkali is a base, but not every base is an alkali: some bases do not dissolve."
+  picture: alkali
+  zh_hans: "碱"
+  zh_hant: "鹼"
+  ko: "알칼리"
+  ja: "アルカリ"
+  note: "zh: Chinese textbooks use 碱 / 鹼 for both alkali and base; 可溶性碱 / 可溶性鹼 when the difference matters."
+  review: true
+
+- id: acidic
+  term: acidic
+  pos: adjective
+  tier: 3
+  def: "Having a pH below 7, like vinegar or lemon juice."
+  example: "Vinegar is acidic, so the cabbage juice turned pink."
+  family: [more acidic]
+  picture: acidic
+  zh_hans: "酸性"
+  zh_hant: "酸性"
+  ko: "산성"
+  ja: "酸性"
+  review: true
+
+- id: alkaline
+  term: alkaline
+  pos: adjective
+  tier: 3
+  def: "Having a pH above 7, like soap or baking soda solution."
+  example: "Baking soda solution is alkaline: the cabbage juice turned blue-green."
+  family: [more alkaline]
+  picture: alkaline
+  zh_hans: "碱性"
+  zh_hant: "鹼性"
+  ko: "염기성"
+  ja: "アルカリ性"
+  note: "ko: textbooks say 염기성; 알칼리성 is also heard in class."
+  review: true
+
+- id: ph
+  term: pH
+  pos: noun
+  tier: 3
+  def: "A number from 0 to 14 that shows how acidic or alkaline something is."
+  example: "The pH stayed low until nearly 25 cm³, then jumped in a single drop."
+  family: [pH scale, pH meter]
+  confusion: "A lower pH means more acidic, not less. pH 2 is more acidic than pH 5."
+  picture: ph-scale
+  zh_hans: "酸碱度"
+  zh_hant: "酸鹼值"
+  ko: "수소 이온 농도 지수"
+  ja: "水素イオン指数"
+  note: "Textbooks in all four places write the symbol pH (said ピーエイチ in Japan, 피에이치 in Korea, pH值 in Chinese). The checker allows no Latin letters, so the full name is given."
+  review: true
+
+- id: indicator
+  term: indicator
+  pos: noun
+  tier: 3
+  def: "A substance that changes colour to show if something is acidic or alkaline."
+  example: "Red cabbage juice is an indicator: it changes colour in acids and alkalis."
+  family: [indicators]
+  picture: indicator
+  zh_hans: "指示剂"
+  zh_hant: "指示劑"
+  ko: "지시약"
+  ja: "指示薬"
+  review: true
+
+- id: universal-indicator
+  term: universal indicator
+  pos: noun
+  tier: 3
+  def: "A mixture of indicators that shows a different colour for each pH."
+  example: "Universal indicator turned green, so the pH was about 7."
+  picture: universal-indicator
+  zh_hans: "通用指示剂"
+  zh_hant: "廣用指示劑"
+  ko: "만능 지시약"
+  ja: "万能指示薬"
+  note: "zh_hans: mainland lessons mostly use pH试纸 (pH paper). zh_hant: Taiwan 廣用指示劑 / 廣用試紙; Hong Kong 通用指示劑. ja: classes often use 万能試験紙 (universal paper); check the wording."
+  review: true
+
+- id: neutralisation
+  term: neutralisation
+  pos: noun
+  tier: 3
+  def: "The reaction of an acid with a base that makes a salt and water."
+  example: "In neutralisation, hydrochloric acid and sodium hydroxide make salt and water."
+  family: [neutralise, neutralises, neutralised, neutralising]
+  confusion: "The acid does not disappear. It reacts and makes new substances."
+  picture: neutralisation
+  zh_hans: "中和反应"
+  zh_hant: "中和反應"
+  ko: "중화 반응"
+  ja: "中和"
+  review: true
+
+- id: phenolphthalein
+  term: phenolphthalein
+  pos: noun
+  tier: 3
+  def: "An indicator that is colourless in acid and pink in alkali."
+  example: "Phenolphthalein stayed colourless in the acid, then turned pink."
+  picture: phenolphthalein
+  zh_hans: "酚酞"
+  zh_hant: "酚酞"
+  ko: "페놀프탈레인"
+  ja: "フェノールフタレイン"
+  review: true
+
+- id: hydrochloric-acid
+  term: hydrochloric acid
+  pos: noun
+  tier: 3
+  def: "A strong acid, HCl. We use it dilute in the lab."
+  example: "We put 25 cm³ of dilute hydrochloric acid in the cup."
+  picture: hydrochloric-acid
+  zh_hans: "盐酸"
+  zh_hant: "鹽酸"
+  ko: "염산"
+  ja: "塩酸"
+  review: true
+
+- id: sodium-hydroxide
+  term: sodium hydroxide
+  pos: noun
+  tier: 3
+  def: "A strong alkali, NaOH. It is especially harmful to eyes."
+  example: "We added sodium hydroxide 5 cm³ at a time."
+  picture: sodium-hydroxide
+  zh_hans: "氢氧化钠"
+  zh_hant: "氫氧化鈉"
+  ko: "수산화 나트륨"
+  ja: "水酸化ナトリウム"
+  review: true
+
+- id: sodium-chloride
+  term: sodium chloride
+  pos: noun
+  tier: 3
+  def: "The salt made from hydrochloric acid and sodium hydroxide, NaCl. It is table salt."
+  example: "Evaporating the neutral solution left small cubes of sodium chloride."
+  picture: sodium-chloride
+  zh_hans: "氯化钠"
+  zh_hant: "氯化鈉"
+  ko: "염화 나트륨"
+  ja: "塩化ナトリウム"
+  review: true
+
+- id: titration
+  term: titration
+  pos: noun
+  tier: 3
+  def: "Adding one solution to another, drop by drop, to find exactly how much reacts."
+  example: "Our three careful titrations agreed within 0.2 cm³."
+  family: [titrate, titre]
+  picture: titration
+  zh_hans: "滴定"
+  zh_hant: "滴定"
+  ko: "적정"
+  ja: "滴定"
+  note: "ja: titration is a high-school word (中和滴定); junior high neutralises with BTB solution. ko: also 중화 적정."
+  review: true
+
+- id: burette
+  term: burette
+  pos: noun
+  tier: 3
+  def: "A long glass tube with a tap and a scale, for adding exact volumes."
+  example: "Read the burette at eye level, at the bottom of the curved surface."
+  picture: burette
+  zh_hans: "滴定管"
+  zh_hant: "滴定管"
+  ko: "뷰렛"
+  ja: "ビュレット"
+  review: true
+
+- id: end-point
+  term: end point
+  pos: noun
+  tier: 3
+  def: "The moment in a titration when the indicator changes colour."
+  example: "Near the end point, add the alkali one drop at a time."
+  family: [end-point]
+  picture: end-point
+  zh_hans: "滴定终点"
+  zh_hant: "滴定終點"
+  ko: "종말점"
+  ja: "終点"
+  note: "ko: 중화점 (neutralisation point) is also used in class. ja: junior high says 中和点."
+  review: true
+
+- id: antacid
+  term: antacid
+  pos: noun
+  tier: 3
+  def: "A medicine with a base in it that neutralises extra stomach acid."
+  example: "Remedy B is an antacid with magnesium hydroxide in it."
+  family: [antacids, indigestion remedy]
+  picture: antacid
+  zh_hans: "抗酸药"
+  zh_hant: "制酸劑"
+  ko: "제산제"
+  ja: "制酸剤"
+  note: "zh_hant: Taiwan 制酸劑; Hong Kong also 抗酸劑. ja: everyday word is 胃薬 (stomach medicine)."
+  review: true
+
+- id: irritant
+  term: irritant
+  pos: noun
+  tier: 3
+  def: "A chemical that can make skin or eyes sore and red."
+  example: "Dilute hydrochloric acid is an irritant, so we wear eye protection."
+  family: [irritants]
+  confusion: "Dilute acids can still hurt your eyes. Always wear eye protection."
+  picture: irritant
+  zh_hans: "刺激性物质"
+  zh_hant: "刺激性物質"
+  ko: "자극성 물질"
+  ja: "刺激性物質"
+  review: true
+
+# ---------- Tier 2: everyday words with a special science meaning ----------
+- id: neutral
+  term: neutral
+  pos: adjective
+  tier: 2
+  def: "Neither acidic nor alkaline, with a pH of 7."
+  example: "Pure water is neutral, so the cabbage juice stayed purple."
+  confusion: "In everyday English, neutral means not taking sides in an argument."
+  picture: neutral
+  zh_hans: "中性"
+  zh_hant: "中性"
+  ko: "중성"
+  ja: "中性"
+  review: true
+
+- id: base-chem
+  term: base
+  pos: noun
+  tier: 2
+  def: "A substance that reacts with an acid and neutralises it."
+  example: "Magnesium hydroxide is a base: it neutralises stomach acid."
+  family: [bases]
+  confusion: "In everyday English, a base is the bottom of something. An alkali is a base that dissolves."
+  picture: base-chem
+  zh_hans: "碱"
+  zh_hant: "鹼"
+  ko: "염기"
+  ja: "塩基"
+  note: "zh: the same word as alkali (碱 / 鹼). ja: junior high mostly says アルカリ; 塩基 comes in high school."
+  review: true
+
+- id: salt-chem
+  term: salt
+  pos: noun
+  tier: 2
+  def: "A new substance made when an acid reacts with a base."
+  example: "The salt made from hydrochloric acid and sodium hydroxide is sodium chloride."
+  family: [salts]
+  confusion: "Table salt is only one salt. Copper sulfate is a salt too."
+  picture: salt-chem
+  zh_hans: "盐"
+  zh_hant: "鹽"
+  ko: "염"
+  ja: "塩"
+  note: "ko: 염 is the chemistry word; table salt is 소금. ja: read えん in chemistry, しお for table salt."
+  review: true
+
+- id: strong-acid
+  term: strong
+  pos: adjective
+  tier: 2
+  def: "A strong acid splits completely into ions in water, so its pH is very low."
+  example: "Hydrochloric acid is a strong acid, even when it is dilute."
+  confusion: "Strong is not the same as concentrated. Strong is the type of acid; concentrated is how much."
+  picture: strong-acid
+  zh_hans: "强酸"
+  zh_hant: "強酸"
+  ko: "강산"
+  ja: "強酸"
+  note: "Given as 'strong acid'. Strong alkali: 强碱 / 強鹼 / 강염기 / 強塩基."
+  review: true
+
+- id: weak-acid
+  term: weak
+  pos: adjective
+  tier: 2
+  def: "A weak acid only partly splits into ions in water, so its pH is higher."
+  example: "Ethanoic acid in vinegar is a weak acid."
+  confusion: "Weak is not the same as dilute. A weak acid can still be concentrated."
+  picture: weak-acid
+  zh_hans: "弱酸"
+  zh_hant: "弱酸"
+  ko: "약산"
+  ja: "弱酸"
+  note: "Given as 'weak acid'. Weak alkali: 弱碱 / 弱鹼 / 약염기 / 弱塩基."
+  review: true
+
+- id: concentrated-acid
+  term: concentrated
+  pos: adjective
+  tier: 2
+  def: "Having a lot of acid or alkali dissolved in a small amount of water."
+  example: "Concentrated acids are kept by the teacher, not used in class."
+  family: [concentration]
+  confusion: "Concentrated means how much is dissolved, not how strong the acid is."
+  picture: concentrated
+  zh_hans: "浓"
+  zh_hant: "濃"
+  ko: "진한"
+  ja: "濃い"
+  note: "As in 浓盐酸 / 濃鹽酸 / 진한 염산 / 濃塩酸 (concentrated hydrochloric acid)."
+  review: true
+
+- id: dilute-acid
+  term: dilute
+  pos: adjective
+  tier: 2
+  def: "Having only a little acid or alkali dissolved in a lot of water."
+  example: "Dilute hydrochloric acid still needs eye protection."
+  family: [diluted, dilution]
+  confusion: "Dilute does not mean weak. Dilute hydrochloric acid is still a strong acid."
+  picture: dilute
+  zh_hans: "稀"
+  zh_hant: "稀"
+  ko: "묽은"
+  ja: "うすい"
+  note: "As in 稀盐酸 / 稀鹽酸 / 묽은 염산 / うすい塩酸 (dilute hydrochloric acid)."
+  review: true
+
+- id: range-indicator
+  term: range
+  pos: noun
+  tier: 2
+  def: "The pH values over which an indicator changes colour."
+  example: "Methyl orange changes colour over a narrow range, from about pH 3.1 to 4.4."
+  family: [narrow range, narrow-range]
+  confusion: "In maths, range means the biggest value minus the smallest."
+  picture: range-indicator
+  zh_hans: "变色范围"
+  zh_hant: "變色範圍"
+  ko: "변색 범위"
+  ja: "変色域"
+  note: "Given as 'colour-change range'. The general word: 范围 / 範圍 / 범위 / 範囲."
+  review: true
+
+- id: test-acids
+  term: test
+  pos: verb
+  tier: 2
+  def: "To try something with an indicator or meter to find out about it."
+  example: "We tested eight household substances with red cabbage juice."
+  family: [tested, testing]
+  confusion: "In everyday English, a test is often an exam at school."
+  picture: test-acids
+  zh_hans: "检验"
+  zh_hant: "檢驗"
+  ko: "검사하다"
+  ja: "調べる"
+  note: "zh: also 检测 / 檢測. ko: also 확인하다."
+  review: true
+
+# ---------- Tier 1: general academic and command words ----------
+- id: classify-acids
+  term: classify
+  pos: verb
+  tier: 1
+  def: "To sort things into groups by what they have in common."
+  example: "Classify each substance as acidic, neutral or alkaline."
+  family: [classification]
+  picture: chem-classify
+  zh_hans: "分类"
+  zh_hant: "分類"
+  ko: "분류하다"
+  ja: "分類する"
+  review: true
+
+- id: record-acids
+  term: record
+  pos: verb
+  tier: 1
+  def: "To write down what you see or measure, often in a table."
+  example: "Record the colour and the pH of each substance in the table."
+  family: [recorded, recording]
+  confusion: "Record as a verb is said re-CORD; the noun is said REC-ord."
+  picture: chem-record
+  zh_hans: "记录"
+  zh_hant: "記錄"
+  ko: "기록하다"
+  ja: "記録する"
+  review: true
+
+- id: interpret-acids
+  term: interpret
+  pos: verb
+  tier: 1
+  def: "To use data or a graph to find patterns and say what they mean."
+  example: "Interpret the graph: where does the pH change fastest?"
+  family: [interpretation]
+  picture: chem-interpret
+  zh_hans: "解读"
+  zh_hant: "解讀"
+  ko: "해석하다"
+  ja: "読み取る"
+  note: "MYP command term. ja: 解釈する is the formal word."
+  review: true
+
+- id: justify-acids
+  term: justify
+  pos: verb
+  tier: 1
+  def: "To give good reasons or evidence for your answer or choice."
+  example: "Justify which indicator you would choose to spot neutral."
+  family: [justification]
+  picture: chem-justify
+  zh_hans: "说明理由"
+  zh_hant: "說明理由"
+  ko: "근거를 들어 설명하다"
+  ja: "根拠を示す"
+  note: "MYP command term. No single school word: these are the usual classroom wordings (zh also 论证 / 論證)."
+  review: true

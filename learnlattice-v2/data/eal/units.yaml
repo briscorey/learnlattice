@@ -133,3 +133,35 @@
     - { label: "Fractions, decimals and percentages test (Criterion A)", url: "/resources/summative-criterion-a-fractions-decimals-percentages/" }
     - { label: "Which Fractions Terminate? (Criterion B)", url: "/resources/which-fractions-terminate/" }
     - { label: "The Discount Shopping Challenge (Criterion D)", url: "/resources/the-discount-shopping-challenge/" }
+- id: acids-and-alkalis
+  title: Acids and Alkalis
+  subject: Science
+  grades: [6, 7, 8]
+  colour: "#7B4FC9"
+  icon: "🍋"
+  summary: "Words for testing acids and alkalis with indicators, the pH scale, and neutralising an acid to make a salt."
+  big_idea: "An indicator shows how acidic or alkaline a solution is, and an acid and a base react to make a salt and water."
+  links:
+    - { label: "Neutralisation and indicators lab", url: "/labs/neutralisation/" }
+    - { label: "Comparing indigestion remedies lab", url: "/labs/antacid/" }
+    - { label: "Acids, bases and neutralisation investigation", url: "/resources/acids-bases-and-neutralisation-investigation/" }
+    - { label: "Investigating indicators and pH", url: "/resources/investigating-indicators-and-ph/" }
+    - { label: "The colour-changing cabbage", url: "/resources/the-colour-changing-cabbage/" }
+
+- id: chemical-reactions
+  title: Chemical Reactions
+  subject: Science
+  grades: [7, 8, 9]
+  colour: "#D2492A"
+  icon: "⚗️"
+  summary: "Words for what happens in a reaction: reactants and products, energy changes, rates, rusting, reactivity, fuels and electrolysis."
+  big_idea: "In a chemical reaction atoms are rearranged into new substances: none are lost, and energy is given out or taken in."
+  links:
+    - { label: "Rates of reaction lab", url: "/labs/reaction-rates/" }
+    - { label: "Exothermic and endothermic lab", url: "/labs/exo-endo/" }
+    - { label: "Conservation of mass lab", url: "/labs/conservation-of-mass/" }
+    - { label: "What makes iron rust? lab", url: "/labs/rusting/" }
+    - { label: "Displacement reactions lab", url: "/labs/reactivity/" }
+    - { label: "Energy from fuels lab", url: "/labs/fuels/" }
+    - { label: "Electrolysis of copper sulfate lab", url: "/labs/electrolysis/" }
+    - { label: "Flame tests lab", url: "/labs/flame-tests/" }

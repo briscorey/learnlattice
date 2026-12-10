@@ -117,6 +117,7 @@ summary_card:
     - "Discuss whether E10 is greener, with complete references"
   level_top: "Describes how fuel energy is measured and why ethanol is lower-carbon, and analyses E10's trade-offs with a tested model"
 pack_docx: /downloads/packs/is-e10-petrol-greener-criterion-d.docx
+eal_unit: "chemical-reactions"
 ---
 
 ## The Hook

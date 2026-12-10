@@ -1,0 +1,527 @@
+# Chemical Reactions: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the reaction-rates, exo-endo, rusting, conservation-of-mass, reactivity, fuels, electrolysis and
+# flame-tests labs and their tasks (rates and collision theory, cold pack, rusting race, metal league table,
+# camping stove fuels, copper plating, mystery fireworks, disappearing candle).
+# Translations are headword-only and need owner / native-speaker review (review: true).
+# Chemical names follow each country's school naming (mainland China, Taiwan / Hong Kong, South Korea, Japan).
+
+# ---------- Tier 3: technical science words ----------
+- id: chemical-reaction
+  term: chemical reaction
+  pos: noun
+  tier: 3
+  def: "A change that makes new substances. The atoms are rearranged, not lost."
+  example: "Baking soda and vinegar have a chemical reaction that makes a gas."
+  family: [chemical reactions, chemical change]
+  confusion: "Melting and dissolving are not chemical reactions: no new substance is made."
+  picture: chemical-reaction
+  zh_hans: "化学反应"
+  zh_hant: "化學反應"
+  ko: "화학 반응"
+  ja: "化学反応"
+  review: true
+
+- id: reactant
+  term: reactant
+  pos: noun
+  tier: 3
+  def: "A substance you start with, before a chemical reaction."
+  example: "Magnesium and hydrochloric acid are the reactants."
+  family: [reactants]
+  confusion: "Reactants go on the left of the arrow; products go on the right."
+  picture: reactant
+  zh_hans: "反应物"
+  zh_hant: "反應物"
+  ko: "반응물"
+  ja: "反応物"
+  note: "ja: junior high textbooks rarely name it; 反応する物質 is also used."
+  review: true
+
+- id: word-equation
+  term: word equation
+  pos: noun
+  tier: 3
+  def: "A reaction written with names: reactants, then an arrow, then products."
+  example: "Write a word equation: zinc + copper sulfate → zinc sulfate + copper."
+  family: [word equations]
+  confusion: "The arrow means 'makes' or 'turns into', not 'equals'."
+  picture: word-equation
+  zh_hans: "文字表达式"
+  zh_hant: "文字方程式"
+  ko: "물질 이름 반응식"
+  ja: "物質名の反応式"
+  note: "zh_hant: Hong Kong 文字方程式; Taiwan also 文字反應式. ko and ja have no fixed school word: classes write the names with an arrow before 화학 반응식 / 化学反応式."
+  review: true
+
+- id: exothermic
+  term: exothermic
+  pos: adjective
+  tier: 3
+  def: "Giving out heat energy, so the surroundings get warmer."
+  example: "Acid and alkali react in an exothermic reaction, so the temperature rose."
+  family: [exothermic reaction]
+  confusion: "Exo means out: heat goes out of the reaction into the cup and the air."
+  picture: exothermic
+  zh_hans: "放热反应"
+  zh_hant: "放熱反應"
+  ko: "발열 반응"
+  ja: "発熱反応"
+  note: "Given as 'exothermic reaction'. Adjective: 放热的 / 放熱的."
+  review: true
+
+- id: endothermic
+  term: endothermic
+  pos: adjective
+  tier: 3
+  def: "Taking in heat energy, so the surroundings get colder."
+  example: "The cold pack works because dissolving the solid is endothermic."
+  family: [endothermic reaction]
+  confusion: "Cold does not flow in. Heat flows out of your hand into the cold pack."
+  picture: endothermic
+  zh_hans: "吸热反应"
+  zh_hant: "吸熱反應"
+  ko: "흡열 반응"
+  ja: "吸熱反応"
+  note: "Given as 'endothermic reaction'. Adjective: 吸热的 / 吸熱的."
+  review: true
+
+- id: combustion
+  term: combustion
+  pos: noun
+  tier: 3
+  def: "Burning: a fuel reacting with oxygen and giving out heat and light."
+  example: "Combustion of candle wax makes carbon dioxide and water."
+  family: [combust]
+  picture: combustion
+  zh_hans: "燃烧"
+  zh_hant: "燃燒"
+  ko: "연소"
+  ja: "燃焼"
+  review: true
+
+- id: fuel-chem
+  term: fuel
+  pos: noun
+  tier: 3
+  def: "A substance that we burn to release energy."
+  example: "We burned four alcohol fuels under a can of water."
+  family: [fuels]
+  picture: fuel-burner
+  zh_hans: "燃料"
+  zh_hant: "燃料"
+  ko: "연료"
+  ja: "燃料"
+  review: true
+
+- id: conservation-of-mass
+  term: conservation of mass
+  pos: noun
+  tier: 3
+  def: "In a reaction, no atoms are made or lost, so total mass stays the same."
+  example: "The sealed bottle kept the same mass, which shows conservation of mass."
+  confusion: "If the mass goes down, a gas has escaped. The atoms are not destroyed."
+  picture: conservation-of-mass
+  zh_hans: "质量守恒定律"
+  zh_hant: "質量守恆定律"
+  ko: "질량 보존 법칙"
+  ja: "質量保存の法則"
+  review: true
+
+- id: collision
+  term: collision
+  pos: noun
+  tier: 3
+  def: "When two particles hit each other. Only some collisions cause a reaction."
+  example: "Hotter particles move faster, so there are more collisions each second."
+  family: [collisions, collide, colliding, collision theory]
+  picture: chem-collision
+  zh_hans: "碰撞"
+  zh_hant: "碰撞"
+  ko: "충돌"
+  ja: "衝突"
+  note: "Collision theory: 碰撞理论 / 碰撞理論 / 충돌 이론 / 衝突説 (ja: high school)."
+  review: true
+
+- id: activation-energy
+  term: activation energy
+  pos: noun
+  tier: 3
+  def: "The smallest amount of energy particles need when they collide to react."
+  example: "At 40 °C more collisions have the activation energy, so the rate is higher."
+  picture: activation-energy
+  zh_hans: "活化能"
+  zh_hant: "活化能"
+  ko: "활성화 에너지"
+  ja: "活性化エネルギー"
+  review: true
+
+- id: surface-area-chem
+  term: surface area
+  pos: noun
+  tier: 3
+  def: "The total area of the outside of a solid, where particles can collide."
+  example: "Powder has a bigger surface area than one marble chip, so it reacts faster."
+  confusion: "Crushing the chip does not change its mass, only its surface area."
+  picture: chem-surface-area
+  zh_hans: "表面积"
+  zh_hant: "表面積"
+  ko: "표면적"
+  ja: "表面積"
+  review: true
+
+- id: rust-chem
+  term: rust
+  pos: noun
+  tier: 3
+  def: "The orange-brown solid made when iron reacts with oxygen and water."
+  example: "Iron needs both water and oxygen to rust."
+  family: [rusting, rusted, rusts, rusty]
+  confusion: "Rust is a new substance, iron oxide. It is not just dirt on the nail."
+  picture: rust
+  zh_hans: "铁锈"
+  zh_hant: "鐵鏽"
+  ko: "녹"
+  ja: "さび"
+  note: "The verb 'to rust': 生锈 / 生鏽 / 녹슬다 / さびる."
+  review: true
+
+- id: galvanised
+  term: galvanised
+  pos: adjective
+  tier: 3
+  def: "Covered with a thin layer of zinc to stop iron rusting."
+  example: "Galvanised nails have a zinc coating, so they rust much less."
+  family: [galvanise, galvanising, galvanised nail]
+  picture: galvanised
+  zh_hans: "镀锌的"
+  zh_hant: "鍍鋅的"
+  ko: "아연 도금한"
+  ja: "亜鉛めっきした"
+  note: "Galvanised iron: 镀锌铁 / 鍍鋅鐵 / 함석 / トタン."
+  review: true
+
+- id: displacement-reaction
+  term: displacement reaction
+  pos: noun
+  tier: 3
+  def: "A more reactive metal pushes a less reactive metal out of its compound."
+  example: "Zinc displaces copper from copper sulfate solution in a displacement reaction."
+  family: [displace, displaces, displaced, displacement]
+  picture: displacement
+  zh_hans: "置换反应"
+  zh_hant: "置換反應"
+  ko: "치환 반응"
+  ja: "置換反応"
+  note: "ko: lessons often say 금속과 금속 이온의 반응. ja: junior high teaches it as 金属のイオンへのなりやすさ; 置換反応 is mostly a high-school word."
+  review: true
+
+- id: reactivity-series
+  term: reactivity series
+  pos: noun
+  tier: 3
+  def: "A list of metals in order, from the most reactive to the least."
+  example: "Magnesium is at the top of our reactivity series and copper is at the bottom."
+  family: [reactivity]
+  picture: reactivity-series
+  zh_hans: "金属活动性顺序"
+  zh_hant: "金屬活性序"
+  ko: "금속의 반응성 순서"
+  ja: "イオン化列"
+  note: "zh_hant: Hong Kong 金屬活性序; Taiwan 金屬活性大小順序. ja: junior high says 金属のイオンへのなりやすさ; イオン化列 is high school."
+  review: true
+
+- id: electrolysis
+  term: electrolysis
+  pos: noun
+  tier: 3
+  def: "Using electricity to split a compound or move metal onto an electrode."
+  example: "Electrolysis of copper sulfate solution put copper on the cathode."
+  picture: electrolysis
+  zh_hans: "电解"
+  zh_hant: "電解"
+  ko: "전기 분해"
+  ja: "電気分解"
+  review: true
+
+- id: electrode
+  term: electrode
+  pos: noun
+  tier: 3
+  def: "A metal or graphite rod that carries electricity into a solution."
+  example: "Rinse and dry each electrode before you weigh it."
+  family: [electrodes]
+  picture: electrode
+  zh_hans: "电极"
+  zh_hant: "電極"
+  ko: "전극"
+  ja: "電極"
+  review: true
+
+- id: cathode
+  term: cathode
+  pos: noun
+  tier: 3
+  def: "The negative electrode. Metal ions gain electrons and form metal here."
+  example: "The cathode gained mass because copper formed on it."
+  family: [cathodes]
+  confusion: "Cathode is negative; anode is positive. Positive metal ions move to the cathode."
+  picture: cathode
+  zh_hans: "阴极"
+  zh_hant: "陰極"
+  ko: "음극"
+  ja: "陰極"
+  review: true
+
+- id: anode
+  term: anode
+  pos: noun
+  tier: 3
+  def: "The positive electrode in electrolysis."
+  example: "The copper anode lost mass, but a graphite anode did not."
+  family: [anodes]
+  picture: anode
+  zh_hans: "阳极"
+  zh_hant: "陽極"
+  ko: "양극"
+  ja: "陽極"
+  review: true
+
+- id: ion-chem
+  term: ion
+  pos: noun
+  tier: 3
+  def: "An atom or group of atoms with an electric charge, such as Cu²⁺."
+  example: "Copper ions, Cu²⁺, move to the cathode and become copper metal."
+  family: [ions, metal ion]
+  picture: chem-ion
+  zh_hans: "离子"
+  zh_hant: "離子"
+  ko: "이온"
+  ja: "イオン"
+  review: true
+
+- id: flame-test
+  term: flame test
+  pos: noun
+  tier: 3
+  def: "Holding a sample in a flame to find the metal ion from its colour."
+  example: "In the flame test, the copper salt gave a blue-green flame."
+  family: [flame tests]
+  confusion: "A tiny trace of sodium gives a bright yellow that can hide other colours."
+  picture: flame-test
+  zh_hans: "焰色试验"
+  zh_hant: "焰色反應"
+  ko: "불꽃 반응"
+  ja: "炎色反応"
+  note: "zh_hans: newer mainland textbooks say 焰色试验; older ones 焰色反应. zh_hant: Hong Kong 焰色測試."
+  review: true
+
+- id: oxygen-chem
+  term: oxygen
+  pos: noun
+  tier: 3
+  def: "A gas in the air, O₂, that fuels and metals react with."
+  example: "Burning magnesium gains mass because it joins with oxygen from the air."
+  picture: chem-oxygen
+  zh_hans: "氧气"
+  zh_hant: "氧氣"
+  ko: "산소"
+  ja: "酸素"
+  review: true
+
+- id: carbon-dioxide-chem
+  term: carbon dioxide
+  pos: noun
+  tier: 3
+  def: "A gas, CO₂, made when fuels burn or when acids react with carbonates."
+  example: "The candle makes carbon dioxide and water as it burns."
+  picture: chem-carbon-dioxide
+  zh_hans: "二氧化碳"
+  zh_hant: "二氧化碳"
+  ko: "이산화 탄소"
+  ja: "二酸化炭素"
+  review: true
+
+# ---------- Tier 2: everyday words with a special science meaning ----------
+- id: react-chem
+  term: react
+  pos: verb
+  tier: 2
+  def: "To change into new substances when two or more substances meet."
+  example: "Magnesium reacts with hydrochloric acid and makes bubbles of hydrogen."
+  family: [reacts, reacted, reacting]
+  confusion: "In everyday English, react means to respond to something, like laughing at a joke."
+  picture: chem-react
+  zh_hans: "反应"
+  zh_hant: "反應"
+  ko: "반응하다"
+  ja: "反応する"
+  review: true
+
+- id: product-chem
+  term: product
+  pos: noun
+  tier: 2
+  def: "A new substance made in a chemical reaction."
+  example: "Carbon dioxide and water are the products when the candle burns."
+  family: [products]
+  confusion: "In everyday English, a product is something you buy. In maths, it is a multiplication answer."
+  picture: product-chem
+  zh_hans: "生成物"
+  zh_hant: "生成物"
+  ko: "생성물"
+  ja: "生成物"
+  note: "zh: also 产物 / 產物."
+  review: true
+
+- id: rate-of-reaction
+  term: rate of reaction
+  pos: noun
+  tier: 2
+  def: "How fast reactants are used up or products are made."
+  example: "The rate of reaction was higher at 40 °C than at 20 °C."
+  family: [rate, rates of reaction, reaction rate]
+  confusion: "Rate means speed of change, not a price or a score."
+  picture: rate
+  zh_hans: "反应速率"
+  zh_hant: "反應速率"
+  ko: "반응 속도"
+  ja: "反応速度"
+  review: true
+
+- id: mass-chem
+  term: mass
+  pos: noun
+  tier: 2
+  def: "How much matter something has, measured in grams (g) on a balance."
+  example: "The open flask lost mass because carbon dioxide escaped."
+  family: [mass loss, change in mass]
+  confusion: "In everyday English, a mass of something means a lot of it."
+  picture: mass
+  zh_hans: "质量"
+  zh_hant: "質量"
+  ko: "질량"
+  ja: "質量"
+  review: true
+
+- id: burn-chem
+  term: burn
+  pos: verb
+  tier: 2
+  def: "To react with oxygen and give out heat and light."
+  example: "Burning magnesium gives a very bright white light."
+  family: [burns, burning, burned, burnt]
+  confusion: "In everyday English, burn often means being hurt by heat. In science it is a reaction."
+  picture: chem-burn
+  zh_hans: "燃烧"
+  zh_hant: "燃燒"
+  ko: "타다"
+  ja: "燃える"
+  note: "ko: 연소하다 is the formal word. ja: 燃焼する is formal."
+  review: true
+
+- id: concentration-chem
+  term: concentration
+  pos: noun
+  tier: 2
+  def: "How much of a substance is dissolved in a set volume of solution."
+  example: "When we halved the concentration, the cross took twice as long to vanish."
+  family: [concentrated]
+  confusion: "In everyday English, concentration means thinking hard about something."
+  picture: concentration
+  zh_hans: "浓度"
+  zh_hant: "濃度"
+  ko: "농도"
+  ja: "濃度"
+  review: true
+
+- id: charge-chem
+  term: charge
+  pos: noun
+  tier: 2
+  def: "The amount of electricity that flows, in coulombs (C). Charge = current × time."
+  example: "A current of 0.40 A for 300 s passes a charge of 120 C."
+  confusion: "In everyday English, a charge is the price you pay, or filling a phone battery."
+  picture: chem-charge
+  zh_hans: "电荷量"
+  zh_hant: "電量"
+  ko: "전하량"
+  ja: "電気量"
+  note: "zh_hans: also 电量. zh_hant: Hong Kong 電荷量."
+  review: true
+
+- id: deposit-chem
+  term: deposit
+  pos: verb
+  tier: 2
+  def: "To leave a layer of solid on a surface, like copper on the cathode."
+  example: "Copper was deposited on the cathode, so its mass went up."
+  family: [deposited, deposits]
+  confusion: "In everyday English, you deposit money in a bank."
+  picture: chem-deposit
+  zh_hans: "析出"
+  zh_hant: "析出"
+  ko: "석출되다"
+  ja: "析出する"
+  review: true
+
+# ---------- Tier 1: general academic and command words ----------
+- id: state-chem
+  term: state
+  pos: verb
+  tier: 1
+  def: "To give a short, clear answer with no explanation."
+  example: "State the two products of combustion."
+  confusion: "In science, a state is also solid, liquid or gas."
+  picture: chem-state
+  zh_hans: "陈述"
+  zh_hant: "陳述"
+  ko: "진술하다"
+  ja: "述べる"
+  note: "MYP command term. Classroom wording: 写出 / 寫出 (write down), 쓰시오, 答えなさい."
+  review: true
+
+- id: analyse-chem
+  term: analyse
+  pos: verb
+  tier: 1
+  def: "To look closely at data and pick out the patterns and important parts."
+  example: "Analyse the graph to find when the reaction stopped."
+  family: [analysis, analysing]
+  picture: chem-analyse
+  zh_hans: "分析"
+  zh_hant: "分析"
+  ko: "분석하다"
+  ja: "分析する"
+  note: "MYP command term."
+  review: true
+
+- id: discuss-chem
+  term: discuss
+  pos: verb
+  tier: 1
+  def: "To give a balanced answer: points for and against, with evidence."
+  example: "Discuss why your energy values are lower than the data book values."
+  family: [discussion]
+  picture: chem-discuss
+  zh_hans: "讨论"
+  zh_hant: "討論"
+  ko: "논의하다"
+  ja: "考察する"
+  note: "MYP command term. ja: 考察する (think through the results) is the usual science-report word; 議論する is everyday."
+  review: true
+
+- id: suggest-chem
+  term: suggest
+  pos: verb
+  tier: 1
+  def: "To give a possible idea, answer or improvement."
+  example: "Suggest one improvement to stop heat escaping from the can."
+  family: [suggestion]
+  picture: chem-suggest
+  zh_hans: "提出建议"
+  zh_hant: "提出建議"
+  ko: "제안하다"
+  ja: "提案する"
+  note: "MYP command term."
+  review: true

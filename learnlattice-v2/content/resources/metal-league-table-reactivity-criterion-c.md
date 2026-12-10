@@ -117,6 +117,7 @@ summary_card:
     - "Test whether 'further apart' always means 'hotter'"
   level_top: "Ranks Mg > Zn > Fe > Cu with evidence, shows the places are not evenly spaced and trusts the 1.2 °C result for good reasons"
 pack_docx: /downloads/packs/metal-league-table-reactivity-criterion-c.docx
+eal_unit: "chemical-reactions"
 ---
 
 ## The Hook
