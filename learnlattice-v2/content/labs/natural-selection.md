@@ -24,4 +24,5 @@ worksheet:
   table: ["Bark", "Generation", "Dark moths", "Pale moths", "Dark moths (%)"]
   xaxis: "Generation"
   yaxis: "Dark moths in the population (%)"
+eal_units: ["genetics-and-evolution", "ecosystems"]
 ---

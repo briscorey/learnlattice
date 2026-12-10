@@ -24,4 +24,5 @@ worksheet:
   table: ["Conditions", "Day", "Germinated (of 20)", "Germinated (%)"]
   xaxis: "Day"
   yaxis: "Seeds germinated (%)"
+eal_unit: "life-processes"
 ---

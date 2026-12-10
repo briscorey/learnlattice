@@ -1,0 +1,462 @@
+# Genetics and Evolution: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match /labs/inheritance/ and /labs/natural-selection/, pea plant ratios (Criterion C), Why Do We Look Like Our
+# Parents?, Superbugs (Criterion D) and Reading Every Baby's Genome (Criterion D).
+# Translations are headword-only and need owner / native-speaker review (review: true).
+# Shared words live in other banks: cell and nucleus (cells), population, adaptation, environment, species
+# (ecosystems), sample, random, anomaly, evaluate.
+
+# ---------- Tier 3: technical science words ----------
+- id: dna
+  term: DNA
+  pos: noun
+  tier: 3
+  def: "The chemical in the nucleus that carries the instructions for a living thing."
+  example: "A gene is a section of DNA that affects a feature."
+  picture: dna
+  zh_hans: "脱氧核糖核酸"
+  zh_hant: "去氧核糖核酸"
+  ko: "디엔에이"
+  ja: "デオキシリボ核酸"
+  note: "All four languages usually just write the Latin letters DNA; the full name is given here because this list has no Latin letters."
+  review: true
+
+- id: chromosome
+  term: chromosome
+  pos: noun
+  tier: 3
+  def: "A long, coiled thread of DNA in the nucleus. Human body cells have 46."
+  example: "Each chromosome carries hundreds of genes."
+  picture: chromosome
+  zh_hans: "染色体"
+  zh_hant: "染色體"
+  ko: "염색체"
+  ja: "染色体"
+  review: true
+
+- id: gene
+  term: gene
+  pos: noun
+  tier: 3
+  def: "A section of DNA that affects one feature, such as stem height."
+  example: "Height in pea plants is controlled by one gene."
+  confusion: "Gene sounds like jeans (trousers), but the meaning is very different."
+  picture: gene
+  zh_hans: "基因"
+  zh_hant: "基因"
+  ko: "유전자"
+  ja: "遺伝子"
+  review: true
+
+- id: allele
+  term: allele
+  pos: noun
+  tier: 3
+  def: "One version of a gene, such as T for tall or t for short."
+  example: "Each parent passes on one allele, chosen by chance."
+  picture: allele
+  zh_hans: "等位基因"
+  zh_hant: "對偶基因"
+  ko: "대립유전자"
+  ja: "対立遺伝子"
+  note: "zh_hant: Taiwan textbooks say 對偶基因; Hong Kong says 等位基因."
+  review: true
+
+- id: genotype
+  term: genotype
+  pos: noun
+  tier: 3
+  def: "The pair of alleles an organism has, such as TT, Tt or tt."
+  example: "Both parents have the genotype Tt."
+  picture: genotype
+  zh_hans: "基因型"
+  zh_hant: "基因型"
+  ko: "유전자형"
+  ja: "遺伝子型"
+  review: true
+
+- id: phenotype
+  term: phenotype
+  pos: noun
+  tier: 3
+  def: "What an organism looks like, or a feature you can see or measure."
+  example: "Tt and TT plants have the same phenotype: tall."
+  picture: phenotype
+  zh_hans: "表型"
+  zh_hant: "表現型"
+  ko: "표현형"
+  ja: "表現型"
+  note: "zh_hans: older books say 表现型. zh_hant: also 表型."
+  review: true
+
+- id: recessive
+  term: recessive
+  pos: adjective
+  tier: 3
+  def: "An allele that only shows when there are two copies, like tt."
+  example: "Short stems are recessive, so only tt plants are short."
+  picture: recessive
+  zh_hans: "隐性"
+  zh_hant: "隱性"
+  ko: "열성"
+  ja: "潜性"
+  note: "ja: newer Japanese textbooks use 潜性 in place of the older 劣性."
+  review: true
+
+- id: homozygous
+  term: homozygous
+  pos: adjective
+  tier: 3
+  def: "Having two copies of the same allele, such as TT or tt."
+  example: "A homozygous tall plant has the genotype TT."
+  picture: homozygous
+  zh_hans: "纯合"
+  zh_hant: "同型合子"
+  ko: "동형 접합"
+  ja: "ホモ接合"
+  note: "zh_hans: the noun is 纯合子. zh_hant: Taiwan 同型合子 (also 純合); Hong Kong 純合. ko: also 동형 접합성."
+  review: true
+
+- id: heterozygous
+  term: heterozygous
+  pos: adjective
+  tier: 3
+  def: "Having two different alleles of a gene, such as Tt."
+  example: "Two heterozygous parents can have a short offspring."
+  picture: heterozygous
+  zh_hans: "杂合"
+  zh_hant: "異型合子"
+  ko: "이형 접합"
+  ja: "ヘテロ接合"
+  note: "zh_hans: the noun is 杂合子. zh_hant: Taiwan 異型合子 (also 雜合); Hong Kong 雜合."
+  review: true
+
+- id: punnett-square
+  term: Punnett square
+  pos: noun
+  tier: 3
+  def: "A grid that shows every way the parents' alleles can combine."
+  example: "The Punnett square for Tt × Tt gives 3 tall : 1 short."
+  picture: punnett-square
+  zh_hans: "棋盘法"
+  zh_hant: "棋盤方格法"
+  ko: "퍼넷 사각형"
+  ja: "パネットの方形"
+  note: "No single school word. zh_hans: 棋盘法 or 庞氏表; zh_hant: Taiwan 棋盤方格法 or 龐氏表. ja: textbooks draw it as a 表 without a name."
+  review: true
+
+- id: offspring
+  term: offspring
+  pos: noun
+  tier: 3
+  def: "The young produced by parents."
+  example: "About half the offspring of Tt × tt were short."
+  confusion: "Offspring is the same in the singular and plural: one offspring, many offspring."
+  picture: offspring
+  zh_hans: "后代"
+  zh_hant: "子代"
+  ko: "자손"
+  ja: "子孫"
+  note: "zh_hant: Taiwan says 子代 (also 後代). ja: crosses use 子 and 孫 for the first and second generations."
+  review: true
+
+- id: mutation
+  term: mutation
+  pos: noun
+  tier: 3
+  def: "A random change in DNA, which can make a new allele."
+  example: "A mutation gave one bacterium resistance to the antibiotic."
+  family: [mutate]
+  confusion: "A mutation is not chosen and is not caused by the antibiotic; it happens by chance."
+  picture: mutation
+  zh_hans: "突变"
+  zh_hant: "突變"
+  ko: "돌연변이"
+  ja: "突然変異"
+  review: true
+
+- id: natural-selection
+  term: natural selection
+  pos: noun
+  tier: 3
+  def: "Organisms best suited to the environment survive, reproduce and pass on their alleles."
+  example: "On sooty bark, natural selection made dark moths more common."
+  picture: natural-selection
+  zh_hans: "自然选择"
+  zh_hant: "天擇"
+  ko: "자연 선택"
+  ja: "自然選択"
+  note: "zh_hant: Taiwan textbooks say 天擇; Hong Kong says 自然選擇. ko: also 자연선택."
+  review: true
+
+- id: selection-pressure
+  term: selection pressure
+  pos: noun
+  tier: 3
+  def: "Something in the environment, like a predator or a drug, that decides who survives."
+  example: "Birds were the selection pressure on the peppered moths."
+  picture: selection-pressure
+  zh_hans: "选择压力"
+  zh_hant: "選擇壓力"
+  ko: "선택압"
+  ja: "選択圧"
+  note: "zh_hant: Taiwan also 天擇壓力. ko: also 선택 압력."
+  review: true
+
+- id: evolution
+  term: evolution
+  pos: noun
+  tier: 3
+  def: "Slow change in the inherited features of a species over many generations."
+  example: "Antibiotic resistance is evolution we can watch in a few years."
+  family: [evolve, evolved]
+  confusion: "Individuals do not evolve during their life; populations change over generations."
+  picture: evolution
+  zh_hans: "进化"
+  zh_hant: "演化"
+  ko: "진화"
+  ja: "進化"
+  note: "zh_hant: Taiwan textbooks say 演化; Hong Kong says 進化."
+  review: true
+
+- id: bacteria
+  term: bacteria
+  pos: noun
+  tier: 3
+  def: "Tiny living things made of one cell. Some cause infections."
+  example: "Antibiotics kill bacteria, but they do not work on viruses."
+  family: [bacterium]
+  confusion: "Bacteria is plural; one is a bacterium. Bacteria and viruses are different things."
+  picture: bacteria
+  zh_hans: "细菌"
+  zh_hant: "細菌"
+  ko: "세균"
+  ja: "細菌"
+  review: true
+
+- id: antibiotic
+  term: antibiotic
+  pos: noun
+  tier: 3
+  def: "A medicine that kills bacteria or stops them growing."
+  example: "Should your doctor give you antibiotics for a sore throat?"
+  picture: antibiotic
+  zh_hans: "抗生素"
+  zh_hant: "抗生素"
+  ko: "항생제"
+  ja: "抗生物質"
+  review: true
+
+- id: genome
+  term: genome
+  pos: noun
+  tier: 3
+  def: "All the DNA of an organism: its complete set of genes."
+  example: "The study reads the whole genome of each newborn baby."
+  family: [genome sequencing]
+  picture: genome
+  zh_hans: "基因组"
+  zh_hant: "基因體"
+  ko: "유전체"
+  ja: "ゲノム"
+  note: "zh_hant: Taiwan says 基因體; Hong Kong says 基因組. ko: also 게놈."
+  review: true
+
+# ---------- Tier 2: everyday words with a special science meaning ----------
+- id: inherit
+  term: inherit
+  pos: verb
+  tier: 2
+  def: "To get alleles, and so features, from your parents."
+  example: "To have CF, a baby must inherit two faulty alleles, one from each parent."
+  family: [inherited, inheritance]
+  confusion: "In everyday English, you inherit money or a house when someone dies. Here it is passed on in sex cells."
+  picture: inherit
+  zh_hans: "遗传"
+  zh_hant: "遺傳"
+  ko: "물려받다"
+  ja: "受け継ぐ"
+  note: "ko: also 유전되다 (be inherited). ja: also 遺伝する."
+  review: true
+
+- id: trait
+  term: trait
+  pos: noun
+  tier: 2
+  def: "A feature of an organism that can be passed on, such as stem height."
+  example: "Mendel chose pea traits controlled by single genes."
+  confusion: "In everyday English, a trait is part of someone's personality, like being kind."
+  picture: trait
+  zh_hans: "性状"
+  zh_hant: "性狀"
+  ko: "형질"
+  ja: "形質"
+  note: "zh_hant: Taiwan also 特徵."
+  review: true
+
+- id: dominant
+  term: dominant
+  pos: adjective
+  tier: 2
+  def: "An allele that shows even when there is only one copy, like T."
+  example: "T is dominant, so Tt plants are tall."
+  confusion: "Dominant does not mean stronger or more common: a dominant allele can be rare."
+  picture: dominant
+  zh_hans: "显性"
+  zh_hant: "顯性"
+  ko: "우성"
+  ja: "顕性"
+  note: "ja: newer Japanese textbooks use 顕性 in place of the older 優性."
+  review: true
+
+- id: cross
+  term: cross
+  pos: noun
+  tier: 2
+  def: "Breeding two chosen parents and looking at their offspring."
+  example: "Which cross never gives short plants: Tt × tt or TT × tt?"
+  family: [crossed, test cross]
+  confusion: "In everyday English, cross means angry, or to go over a road. The × sign is read 'crossed with'."
+  picture: bio-cross
+  zh_hans: "杂交"
+  zh_hant: "雜交"
+  ko: "교배"
+  ja: "交配"
+  note: "ja: also 交雑. Test cross: 测交 / 試交 / 검정 교배 / 検定交雑."
+  review: true
+
+- id: variation
+  term: variation
+  pos: noun
+  tier: 2
+  def: "Differences between individuals of the same species."
+  example: "There is variation in beak size, so some finches can crack large seeds."
+  family: [vary]
+  confusion: "In everyday English, a variation is a new version of something, like a recipe."
+  picture: bio-variation
+  zh_hans: "变异"
+  zh_hant: "變異"
+  ko: "변이"
+  ja: "変異"
+  note: "ja: also 個体差 for differences between individuals."
+  review: true
+
+- id: generation
+  term: generation
+  pos: noun
+  tier: 2
+  def: "One step in a family line: parents are one generation, their offspring the next."
+  example: "Dark moths rose from 5% to over 90% in about ten generations."
+  confusion: "In everyday English, a generation is people born at about the same time, like your grandparents."
+  picture: bio-generation
+  zh_hans: "代"
+  zh_hant: "代"
+  ko: "세대"
+  ja: "世代"
+  note: "zh: also 世代. First generation: 子一代 / 子一代 / 잡종 1대 / 子の代."
+  review: true
+
+- id: survival-of-the-fittest
+  term: survival of the fittest
+  pos: phrase
+  tier: 2
+  def: "The best-suited organisms are more likely to survive and have offspring."
+  example: "Survival of the fittest: on lichen bark, the pale moths were hidden and lived longer."
+  family: [fittest, fitness]
+  confusion: "Fittest does not mean strongest or best at sport. It means best suited to the environment."
+  picture: survival-of-the-fittest
+  zh_hans: "适者生存"
+  zh_hant: "適者生存"
+  ko: "적자생존"
+  ja: "適者生存"
+  note: "Fitness (in evolution): 适合度 / 適應度 / 적합도 / 適応度."
+  review: true
+
+- id: antibiotic-resistance
+  term: resistance
+  pos: noun
+  tier: 2
+  def: "When bacteria can survive an antibiotic that used to kill them."
+  example: "Antibiotic resistance rose from 8% to 33% of samples."
+  family: [resistant]
+  confusion: "The bacteria become resistant, not the person. In physics, resistance is about electric current."
+  picture: antibiotic-resistance
+  zh_hans: "耐药性"
+  zh_hant: "抗藥性"
+  ko: "내성"
+  ja: "耐性"
+  note: "Antibiotic resistance: 抗生素耐药性 / 抗生素抗藥性 / 항생제 내성 / 薬剤耐性."
+  review: true
+
+- id: carrier
+  term: carrier
+  pos: noun
+  tier: 2
+  def: "A person with one faulty recessive allele who does not have the condition."
+  example: "The faulty CF gene is carried by 1 in 25 people, who are carriers."
+  confusion: "In everyday English, a carrier is a bag or a delivery company."
+  picture: carrier
+  zh_hans: "携带者"
+  zh_hant: "帶因者"
+  ko: "보인자"
+  ja: "保因者"
+  note: "zh_hant: Taiwan says 帶因者; Hong Kong says 攜帶者."
+  review: true
+
+# ---------- Tier 1: general academic and command words ----------
+- id: outline
+  term: outline
+  pos: verb
+  tier: 1
+  def: "To give a short account of the main points, without detail."
+  example: "Outline the steps of natural selection in bacteria."
+  picture: bio-outline
+  zh_hans: "概述"
+  zh_hant: "概述"
+  ko: "간략히 설명하다"
+  ja: "概要を述べる"
+  note: "MYP command term. zh_hant: also 略述."
+  review: true
+
+- id: discuss
+  term: discuss
+  pos: verb
+  tier: 1
+  def: "To give arguments for and against, with evidence, then reach a view."
+  example: "Discuss whether every baby should be offered genome sequencing."
+  picture: bio-discuss
+  zh_hans: "讨论"
+  zh_hant: "討論"
+  ko: "논의하다"
+  ja: "論じる"
+  note: "MYP command term (written, not only spoken). zh: also 论述 / 論述."
+  review: true
+
+- id: justify-science
+  term: justify
+  pos: verb
+  tier: 1
+  def: "To give valid reasons or evidence for an answer or a choice."
+  example: "Justify which plan the health board should fund."
+  family: [justification]
+  picture: bio-justify
+  zh_hans: "说明理由"
+  zh_hant: "說明理由"
+  ko: "정당화하다"
+  ja: "根拠を示す"
+  note: "MYP command term. zh: also 证明 / 證明 or 论证 / 論證. ko: also 근거를 들다."
+  review: true
+
+- id: implication
+  term: implication
+  pos: noun
+  tier: 1
+  def: "A possible effect of a decision on people, health, money or society."
+  example: "One implication of genome screening is that families learn about future illness."
+  family: [implications]
+  picture: bio-implication
+  zh_hans: "潜在影响"
+  zh_hant: "潛在影響"
+  ko: "함의"
+  ja: "影響"
+  note: "MYP Criterion D word. zh: also 含义 / 意涵. ko: also 미치는 영향. ja: also 意味合い."
+  review: true

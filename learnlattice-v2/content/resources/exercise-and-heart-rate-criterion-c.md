@@ -117,6 +117,7 @@ summary_card:
     - "Judge both parts of Maya's prediction and her method"
   level_top: "Finds rises of 32, 68 and 100 bpm and shows one-minute readings are too far apart to separate the recovery times"
 pack_docx: /downloads/packs/exercise-and-heart-rate-criterion-c.docx
+eal_unit: "life-processes"
 ---
 
 ## The Hook

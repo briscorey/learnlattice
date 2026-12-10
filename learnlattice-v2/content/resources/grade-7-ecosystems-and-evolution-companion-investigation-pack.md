@@ -81,6 +81,7 @@ differentiated:
 seo_title: "Natural Selection Beak Simulation with Galápagos Finch Data | Grade 7 MYP"
 seo_description: "Grade 7 natural selection simulation: chopstick, peg and plier beaks, a drought twist based on the 1977 Galápagos finch data, claim-evidence-reasoning prompts and a Criterion D extension."
 lastmod: 2026-12-05
+eal_units: ["ecosystems", "genetics-and-evolution"]
 ---
 
 ## Overview

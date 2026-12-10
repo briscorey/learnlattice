@@ -23,4 +23,5 @@ worksheet:
   table: ["Temperature (°C)", "Sugar", "Bubbles per minute"]
   xaxis: "Temperature (°C)"
   yaxis: "Bubbles of CO₂ per minute"
+eal_unit: "life-processes"
 ---

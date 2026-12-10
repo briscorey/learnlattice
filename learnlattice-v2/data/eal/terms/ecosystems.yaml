@@ -1,0 +1,471 @@
+# Ecosystems: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match /labs/quadrats/, the ecology side of /labs/photosynthesis/ and /labs/natural-selection/, the schoolyard
+# and two-habitats investigations, Ecosystem Architect and the Grade 7 ecosystems and evolution pack.
+# Translations are headword-only and need owner / native-speaker review (review: true).
+# Shared words live in other banks: photosynthesis (life-processes), natural selection (genetics-and-evolution),
+# energy, sample, random, mean, predict, compare, describe, explain, evaluate, identify, estimate, observe.
+
+# ---------- Tier 3: technical science words ----------
+- id: ecosystem
+  term: ecosystem
+  pos: noun
+  tier: 3
+  def: "All the living things in an area, plus the non-living things around them."
+  example: "Every schoolyard is an ecosystem, even the concrete edge."
+  picture: ecosystem
+  zh_hans: "生态系统"
+  zh_hant: "生態系"
+  ko: "생태계"
+  ja: "生態系"
+  note: "zh_hant: Taiwan textbooks say 生態系; Hong Kong says 生態系統."
+  review: true
+
+- id: organism
+  term: organism
+  pos: noun
+  tier: 3
+  def: "Any single living thing, such as a plant, an animal, a fungus or a bacterium."
+  example: "Record every organism in your quadrat, with a sketch if you do not know its name."
+  picture: organism
+  zh_hans: "生物"
+  zh_hant: "生物"
+  ko: "생물"
+  ja: "生物"
+  note: "zh_hans: also 生物体; ko: also 생물체; ja: also 生物体."
+  review: true
+
+- id: habitat
+  term: habitat
+  pos: noun
+  tier: 3
+  def: "The place where an organism lives and finds what it needs."
+  example: "We compared the mown lawn habitat with the unmown margin."
+  family: [micro-habitat]
+  picture: habitat
+  zh_hans: "栖息地"
+  zh_hant: "棲息地"
+  ko: "서식지"
+  ja: "生息地"
+  note: "ja: also 生息場所."
+  review: true
+
+- id: species
+  term: species
+  pos: noun
+  tier: 3
+  def: "A group of very similar organisms that can breed together."
+  example: "Daisy, dandelion and clover are three different species."
+  confusion: "Species is the same in the singular and plural: one species, ten species."
+  picture: species
+  zh_hans: "物种"
+  zh_hant: "物種"
+  ko: "종"
+  ja: "種"
+  note: "ko: also 생물종. ja: read しゅ."
+  review: true
+
+- id: biodiversity
+  term: biodiversity
+  pos: noun
+  tier: 3
+  def: "How many different kinds of living things there are in an area."
+  example: "The flower bed had more biodiversity than the lawn."
+  confusion: "More individuals does not mean more biodiversity: count the different kinds."
+  picture: biodiversity
+  zh_hans: "生物多样性"
+  zh_hant: "生物多樣性"
+  ko: "생물 다양성"
+  ja: "生物多様性"
+  review: true
+
+- id: species-richness
+  term: species richness
+  pos: noun
+  tier: 3
+  def: "The number of different species in one area, such as a quadrat."
+  example: "Grass, daisy, dandelion and ant give a species richness of 4."
+  confusion: "Richness here has nothing to do with money."
+  picture: species-richness
+  zh_hans: "物种丰富度"
+  zh_hant: "物種豐富度"
+  ko: "종 풍부도"
+  ja: "種数"
+  note: "ja: ecology texts say 種数 or 種の豊富さ. ko: also 종 풍부성."
+  review: true
+
+- id: diversity-index
+  term: diversity index
+  pos: noun
+  tier: 3
+  def: "A number from 0 to 1 for a habitat: closer to 1 means more diverse."
+  example: "Simpson's diversity index was 0.34 for the lawn and 0.78 for the margin."
+  family: [Simpson's diversity index]
+  picture: diversity-index
+  zh_hans: "多样性指数"
+  zh_hant: "多樣性指數"
+  ko: "다양도 지수"
+  ja: "多様度指数"
+  note: "ko: also 종 다양성 지수. ja: also 多様性指数."
+  review: true
+
+- id: quadrat
+  term: quadrat
+  pos: noun
+  tier: 3
+  def: "A square frame used to count the organisms in a small, fixed area."
+  example: "We threw 20 quadrats at random on the school field."
+  confusion: "Spelt quadrat, not quadrant: a quadrant is a quarter of a circle or graph."
+  picture: quadrat
+  zh_hans: "样方"
+  zh_hant: "樣區"
+  ko: "방형구"
+  ja: "方形区"
+  note: "zh_hant: Taiwan says 樣區; Hong Kong also 樣方. ja: also コドラート."
+  review: true
+
+- id: percentage-cover
+  term: percentage cover
+  pos: noun
+  tier: 3
+  def: "How much of a quadrat one plant covers, given as a percentage."
+  example: "Clover had a percentage cover of about 15% in this quadrat."
+  picture: percentage-cover
+  zh_hans: "盖度"
+  zh_hant: "覆蓋度"
+  ko: "피도"
+  ja: "被度"
+  note: "Ecology terms; classes may simply say 覆盖率 / 覆蓋率 (zh) or 덮인 비율 (ko)."
+  review: true
+
+- id: food-chain
+  term: food chain
+  pos: noun
+  tier: 3
+  def: "A line of organisms showing what eats what. Arrows show where energy goes."
+  example: "Grass → rabbit → fox is a food chain."
+  confusion: "The arrow points to the eater, not to the food: it shows the energy moving."
+  picture: food-chain
+  zh_hans: "食物链"
+  zh_hant: "食物鏈"
+  ko: "먹이 사슬"
+  ja: "食物連鎖"
+  review: true
+
+- id: food-web
+  term: food web
+  pos: noun
+  tier: 3
+  def: "Many food chains in one ecosystem joined together."
+  example: "In the food web, the snake eats both mice and frogs."
+  picture: food-web
+  zh_hans: "食物网"
+  zh_hant: "食物網"
+  ko: "먹이 그물"
+  ja: "食物網"
+  review: true
+
+- id: decomposer
+  term: decomposer
+  pos: noun
+  tier: 3
+  def: "An organism that breaks down dead things and waste, returning nutrients to the soil."
+  example: "Mushrooms and bacteria are decomposers."
+  family: [decompose, decomposition]
+  picture: decomposer
+  zh_hans: "分解者"
+  zh_hant: "分解者"
+  ko: "분해자"
+  ja: "分解者"
+  review: true
+
+- id: predator
+  term: predator
+  pos: noun
+  tier: 3
+  def: "An animal that hunts and eats other animals."
+  example: "The fox is a predator of rabbits."
+  picture: predator
+  zh_hans: "捕食者"
+  zh_hant: "捕食者"
+  ko: "포식자"
+  ja: "捕食者"
+  review: true
+
+- id: prey
+  term: prey
+  pos: noun
+  tier: 3
+  def: "An animal that is hunted and eaten by another animal."
+  example: "Rabbits are prey for foxes and eagles."
+  confusion: "Prey sounds like pray (to talk to a god), but the spelling and meaning are different."
+  picture: prey
+  zh_hans: "被捕食者"
+  zh_hant: "被捕食者"
+  ko: "피식자"
+  ja: "被食者"
+  note: "zh: everyday word is 猎物 / 獵物. ko: also 먹이."
+  review: true
+
+- id: apex-predator
+  term: apex predator
+  pos: noun
+  tier: 3
+  def: "A predator at the top of a food chain. Adults have no natural predators."
+  example: "The shark is the apex predator in the ocean food chain."
+  family: [top predator]
+  picture: apex-predator
+  zh_hans: "顶级捕食者"
+  zh_hant: "頂級掠食者"
+  ko: "최상위 포식자"
+  ja: "頂点捕食者"
+  note: "ja: also 最上位捕食者. zh_hant: also 頂級捕食者."
+  review: true
+
+- id: abiotic-factor
+  term: abiotic factor
+  pos: noun
+  tier: 3
+  def: "A non-living thing that affects organisms, such as light, water or temperature."
+  example: "Light is an abiotic factor that could explain the shady and sunny difference."
+  picture: abiotic-factor
+  zh_hans: "非生物因素"
+  zh_hant: "非生物因子"
+  ko: "비생물적 요인"
+  ja: "非生物的要因"
+  note: "zh_hant: Taiwan says 非生物因子 (Hong Kong also 非生物因素). ja: also 非生物的環境要因."
+  review: true
+
+- id: biotic-factor
+  term: biotic factor
+  pos: noun
+  tier: 3
+  def: "A living thing that affects other organisms, such as predators or disease."
+  example: "Rabbits grazing the lawn are a biotic factor."
+  picture: biotic-factor
+  zh_hans: "生物因素"
+  zh_hant: "生物因子"
+  ko: "생물적 요인"
+  ja: "生物的要因"
+  review: true
+
+- id: interdependence
+  term: interdependence
+  pos: noun
+  tier: 3
+  def: "When organisms in an ecosystem depend on each other to survive."
+  example: "Removing the foxes changes the rabbits and the grass: that is interdependence."
+  family: [interdependent]
+  picture: interdependence
+  zh_hans: "相互依存"
+  zh_hant: "相互依存"
+  ko: "상호 의존"
+  ja: "相互依存"
+  note: "zh_hans: also 相互依赖."
+  review: true
+
+- id: camouflage
+  term: camouflage
+  pos: noun
+  tier: 3
+  def: "Colours or patterns that help an organism hide against its background."
+  example: "Pale moths have good camouflage on lichen-covered bark."
+  family: [camouflaged]
+  picture: camouflage
+  zh_hans: "保护色"
+  zh_hant: "保護色"
+  ko: "보호색"
+  ja: "保護色"
+  note: "zh_hans: also 伪装. ja: also 擬態 for copying another living thing."
+  review: true
+
+# ---------- Tier 2: everyday words with a special science meaning ----------
+- id: producer
+  term: producer
+  pos: noun
+  tier: 2
+  def: "An organism, usually a plant, that makes its own food by photosynthesis."
+  example: "Grass is the producer in the chain grass → rabbit → fox."
+  confusion: "In everyday English, a producer makes films or goods. Here it makes food from light."
+  picture: producer
+  zh_hans: "生产者"
+  zh_hant: "生產者"
+  ko: "생산자"
+  ja: "生産者"
+  review: true
+
+- id: consumer
+  term: consumer
+  pos: noun
+  tier: 2
+  def: "An organism that gets its food by eating other organisms."
+  example: "The rabbit is the primary consumer because it eats the producer."
+  family: [primary consumer, secondary consumer, tertiary consumer]
+  confusion: "In everyday English, a consumer is a shopper. In ecology it is an eater."
+  picture: consumer
+  zh_hans: "消费者"
+  zh_hant: "消費者"
+  ko: "소비자"
+  ja: "消費者"
+  note: "Primary consumer: 初级消费者 / 初級消費者 / 1차 소비자 / 一次消費者."
+  review: true
+
+- id: population
+  term: population
+  pos: noun
+  tier: 2
+  def: "All the organisms of one species living in one area."
+  example: "We estimated the daisy population on the field."
+  confusion: "In everyday English, population means only the number of people in a place."
+  picture: bio-population
+  zh_hans: "种群"
+  zh_hant: "族群"
+  ko: "개체군"
+  ja: "個体群"
+  note: "zh_hant: Taiwan textbooks say 族群; Hong Kong says 種群. The everyday word 人口 means human population only."
+  review: true
+
+- id: community
+  term: community
+  pos: noun
+  tier: 2
+  def: "All the populations of different species living in one area."
+  example: "One square metre of grass holds a whole community of plants and insects."
+  confusion: "In everyday English, a community is a group of people. Here it means every species."
+  picture: bio-community
+  zh_hans: "群落"
+  zh_hant: "群集"
+  ko: "군집"
+  ja: "生物群集"
+  note: "zh_hant: Taiwan textbooks say 群集 (also 群落); Hong Kong 群落. The everyday word 社区 / 社區 is wrong here."
+  review: true
+
+- id: individual
+  term: individual
+  pos: noun
+  tier: 2
+  def: "One single organism."
+  example: "The lawn had 150 individuals but only 4 species."
+  confusion: "In everyday English, an individual is one person. In ecology it can be one daisy or one ant."
+  picture: bio-individual
+  zh_hans: "个体"
+  zh_hant: "個體"
+  ko: "개체"
+  ja: "個体"
+  review: true
+
+- id: competition
+  term: competition
+  pos: noun
+  tier: 2
+  def: "When organisms need the same food, light or space and there is not enough."
+  example: "In the drought there was strong competition for the large seeds."
+  family: [compete]
+  confusion: "In everyday English, a competition is a game with a winner. In nature nobody chooses to play."
+  picture: bio-competition
+  zh_hans: "竞争"
+  zh_hant: "競爭"
+  ko: "경쟁"
+  ja: "競争"
+  review: true
+
+- id: environment
+  term: environment
+  pos: noun
+  tier: 2
+  def: "Everything around an organism: the place, the conditions and other living things."
+  example: "The sooty bark changed the moths' environment."
+  confusion: "In science, the environment is not only nature or pollution: it is all the conditions around an organism."
+  picture: bio-environment
+  zh_hans: "环境"
+  zh_hant: "環境"
+  ko: "환경"
+  ja: "環境"
+  review: true
+
+- id: adaptation
+  term: adaptation
+  pos: noun
+  tier: 2
+  def: "A feature that helps an organism survive in its habitat."
+  example: "A strong beak is an adaptation for cracking large, hard seeds."
+  family: [adapted, adapt]
+  confusion: "One animal cannot adapt by trying. Adaptations are inherited and build up over many generations."
+  picture: adaptation
+  zh_hans: "适应"
+  zh_hant: "適應"
+  ko: "적응"
+  ja: "適応"
+  note: "A single adaptive feature: 适应性特征 / 適應特徵 / 적응 형질 / 適応形質."
+  review: true
+
+# ---------- Tier 1: general academic and command words ----------
+- id: classify
+  term: classify
+  pos: verb
+  tier: 1
+  def: "To sort things into groups by what they have in common."
+  example: "Classify each organism as a producer, a consumer or a decomposer."
+  family: [classification]
+  picture: bio-classify
+  zh_hans: "分类"
+  zh_hant: "分類"
+  ko: "분류하다"
+  ja: "分類する"
+  review: true
+
+- id: suggest
+  term: suggest
+  pos: verb
+  tier: 1
+  def: "To give a possible answer or reason that fits the evidence."
+  example: "Suggest one abiotic factor that explains the difference."
+  picture: bio-suggest
+  zh_hans: "提出"
+  zh_hant: "提出"
+  ko: "제시하다"
+  ja: "提案する"
+  note: "MYP command term: propose a possible answer or hypothesis. zh: often 提出合理的解释 / 提出合理的解釋. ja: also 考えを示す."
+  review: true
+
+- id: pattern-science
+  term: pattern
+  pos: noun
+  tier: 1
+  def: "Something that happens again and again in the results."
+  example: "Is there a pattern between shade and species richness?"
+  confusion: "In science a pattern is in the data, not a design on cloth."
+  picture: bio-pattern
+  zh_hans: "规律"
+  zh_hant: "規律"
+  ko: "규칙성"
+  ja: "規則性"
+  note: "zh: also 模式. ko: also 패턴. ja: also 傾向 or きまり."
+  review: true
+
+- id: record
+  term: record
+  pos: verb
+  tier: 1
+  def: "To write down or save what you observe or measure."
+  example: "Record the number of daisies in each quadrat in the table."
+  family: [recording]
+  confusion: "As a noun (REC-ord) it means the written result; as a verb (re-CORD) it means to write it down."
+  picture: bio-record
+  zh_hans: "记录"
+  zh_hant: "記錄"
+  ko: "기록하다"
+  ja: "記録する"
+  review: true
+
+- id: impact
+  term: impact
+  pos: noun
+  tier: 1
+  def: "The effect that something has on people, organisms or the environment."
+  example: "What impact would a new car park have on the schoolyard ecosystem?"
+  picture: bio-impact
+  zh_hans: "影响"
+  zh_hant: "影響"
+  ko: "영향"
+  ja: "影響"
+  review: true

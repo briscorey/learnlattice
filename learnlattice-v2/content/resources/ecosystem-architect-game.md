@@ -103,6 +103,7 @@ game_card:
       url: "/labs/quadrats/"
       note: "Estimate a population"
 pack_docx: /downloads/packs/ecosystem-architect-game.docx
+eal_unit: "ecosystems"
 ---
 
 ## How to Use This Game

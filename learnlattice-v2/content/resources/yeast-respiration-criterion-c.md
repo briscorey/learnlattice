@@ -117,6 +117,7 @@ summary_card:
     - "Judge the 'warmer is always faster' hypothesis and the method"
   level_top: "Finds the peak at about 40 °C, explains the fall with denatured enzymes, and limits the hypothesis to 10–40 °C with numbers"
 pack_docx: /downloads/packs/yeast-respiration-criterion-c.docx
+eal_unit: "life-processes"
 ---
 
 ## The Hook
