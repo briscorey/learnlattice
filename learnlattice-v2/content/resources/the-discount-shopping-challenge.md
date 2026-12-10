@@ -115,6 +115,7 @@ summary_card:
     - "Judge the best offer and whether the sale is real"
   level_top: "Finds 37% not 40%, the £47.25 VAT inside £283.50, and explains why a £2.49 gap may not decide it"
 pack_docx: /downloads/packs/the-discount-shopping-challenge.docx
+eal_unit: "fractions-decimals-percentages"
 ---
 
 ## The Hook

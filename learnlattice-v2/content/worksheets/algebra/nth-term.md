@@ -42,6 +42,7 @@ related:
   - title: "Solving equations generator"
     url: "/worksheets/algebra/solving-equations/"
     note: "\"Is 100 in the sequence?\" is an equation in disguise"
+eal_unit: "sequences-and-patterns"
 ---
 
 ## Worked examples

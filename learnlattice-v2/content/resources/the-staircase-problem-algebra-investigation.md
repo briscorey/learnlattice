@@ -159,6 +159,7 @@ summary_card:
     - "Show why two staircases make an n by (n+1) rectangle"
   level_top: "Finds n(n+1)/2, tests it on new cases and explains why the rectangle proves it"
 pack_docx: /downloads/packs/the-staircase-problem-algebra-investigation.docx
+eal_unit: "sequences-and-patterns"
 ---
 
 ## The Hook

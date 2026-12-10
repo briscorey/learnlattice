@@ -53,3 +53,53 @@
     - { label: "Expanding brackets worksheet generator", url: "/worksheets/algebra/expanding-brackets/" }
     - { label: "Understand expanding brackets", url: "/resources/understand-expanding-brackets/" }
     - { label: "Algebra unit (Grades 7 to 8)", url: "/sequences/algebra-unit/" }
+
+- id: equations-and-inequalities
+  title: Equations and Inequalities
+  subject: Mathematics
+  grades: [7, 8]
+  colour: "#5B6CD6"
+  icon: "⚖️"
+  summary: "Words for solving equations and inequalities, changing the subject of a formula and reading word problems."
+  big_idea: "An equation is a balance: do the same to both sides and it stays true, until the letter is on its own."
+  links:
+    - { label: "Solving equations worksheet generator", url: "/worksheets/algebra/solving-equations/" }
+    - { label: "Equations with brackets generator", url: "/worksheets/algebra/equations-with-brackets/" }
+    - { label: "Inequalities generator", url: "/worksheets/algebra/inequalities/" }
+    - { label: "Rearranging formulas generator", url: "/worksheets/algebra/rearranging-formulas/" }
+    - { label: "Substitution generator", url: "/worksheets/algebra/substitution/" }
+    - { label: "The Weighing Puzzle (Criterion B)", url: "/resources/the-weighing-puzzle/" }
+
+- id: sequences-and-patterns
+  title: Sequences and Patterns
+  subject: Mathematics
+  grades: [7, 8, 9]
+  colour: "#0E9AA7"
+  icon: "🔢"
+  summary: "Words for growing patterns and number sequences, the nth term, differences, and justifying a rule."
+  big_idea: "A rule that uses the position n gives any term at once, and the picture shows why the rule works."
+  links:
+    - { label: "nth term worksheet generator", url: "/worksheets/algebra/nth-term/" }
+    - { label: "The Staircase Problem (Criterion B)", url: "/resources/the-staircase-problem-algebra-investigation/" }
+    - { label: "Number patterns practice task (Criterion B)", url: "/resources/criterion-b-assessment-number-patterns/" }
+    - { label: "The Growing Garden summative (Criterion B)", url: "/resources/summative-criterion-b-growing-garden-sequences/" }
+    - { label: "Quadratic sequences (Criterion B)", url: "/resources/investigating-quadratic-patterns/" }
+    - { label: "The Power of Doubling (Criterion B)", url: "/resources/the-power-of-doubling/" }
+
+- id: fractions-decimals-percentages
+  title: Fractions, Decimals and Percentages
+  subject: Mathematics
+  grades: [6, 7]
+  colour: "#D9534F"
+  icon: "🍕"
+  summary: "Words for fractions, decimals, percentages and ratio, and the small words in money problems, like each, per and off."
+  big_idea: "A fraction, a decimal and a percentage can show the same amount, so we change to one form to compare."
+  links:
+    - { label: "Fractions worksheet generator", url: "/worksheets/number/fractions/" }
+    - { label: "Decimals worksheet generator", url: "/worksheets/number/decimals/" }
+    - { label: "Percentages worksheet generator", url: "/worksheets/number/percentages/" }
+    - { label: "Ratio worksheet generator", url: "/worksheets/number/ratio/" }
+    - { label: "Fractions, decimals and percentages explained", url: "/resources/understand-fractions-decimals-and-percentages/" }
+    - { label: "Fractions, decimals and percentages test (Criterion A)", url: "/resources/summative-criterion-a-fractions-decimals-percentages/" }
+    - { label: "Which Fractions Terminate? (Criterion B)", url: "/resources/which-fractions-terminate/" }
+    - { label: "The Discount Shopping Challenge (Criterion D)", url: "/resources/the-discount-shopping-challenge/" }

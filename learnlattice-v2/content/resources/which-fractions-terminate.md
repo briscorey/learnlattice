@@ -117,6 +117,7 @@ summary_card:
     - "Test the rule, then explain it with 10 = 2 × 5"
   level_top: "States the rule in lowest terms, tests it on fractions that simplify and explains it with powers of 10"
 pack_docx: /downloads/packs/which-fractions-terminate.docx
+eal_unit: "fractions-decimals-percentages"
 ---
 
 ## The Hook

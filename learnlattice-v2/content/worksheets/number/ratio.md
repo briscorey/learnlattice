@@ -39,6 +39,7 @@ related:
   - title: "Understand fractions"
     url: "/interactives/fractions.html"
     note: "Interactive: parts of a whole"
+eal_unit: "fractions-decimals-percentages"
 ---
 
 ## Worked examples

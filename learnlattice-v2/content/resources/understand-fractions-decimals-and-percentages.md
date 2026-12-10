@@ -43,6 +43,7 @@ teacher_moves:
     description: "Keep 1/2, 1/4, 3/4, 1/5, 1/10 and 1/8 with their decimals and percentages on display. Students who know these by heart can estimate, check and order much faster."
 seo_title: "Fractions, Decimals and Percentages Explained | LearnLattice"
 seo_description: "Convert between fractions, decimals and percentages with an animated hundred grid, compare and order them, find a percentage of an amount and check yourself."
+eal_unit: "fractions-decimals-percentages"
 ---
 
 ## The hook

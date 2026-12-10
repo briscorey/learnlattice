@@ -1,0 +1,506 @@
+# Fractions, Decimals and Percentages: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the generators /worksheets/number/fractions/, decimals/, percentages/ and ratio/, the explainer
+# /resources/understand-fractions-decimals-and-percentages/ and the tasks: the Criterion A test, Which Fractions
+# Terminate? and the Discount Shopping Challenge.
+# Tier 1 includes the small words of money and word problems (total, each, per, out of, off).
+# Translations are headword-only and need owner / native-speaker review (review: true).
+# Minus signs in maths are the true minus (−, U+2212), as on the site.
+
+# ---------- Tier 3: technical maths words ----------
+- id: fraction
+  term: fraction
+  pos: noun
+  tier: 3
+  def: "A part of a whole, written with a top and a bottom number, like 3/4."
+  example: "Sam scored 26 out of 40: as a fraction in its simplest form, that is 13/20."
+  family: [fractions, unit fraction]
+  confusion: "In everyday English, 'a fraction' can mean a very small amount."
+  picture: fraction
+  zh_hans: "分数"
+  zh_hant: "分數"
+  ko: "분수"
+  ja: "分数"
+  review: true
+
+- id: decimal
+  term: decimal
+  pos: noun
+  tier: 3
+  def: "A number with a decimal point, like 0.75, that shows tenths and hundredths."
+  example: "3 ÷ 8 = 0.375, so 3/8 as a decimal is 0.375."
+  family: [decimals]
+  picture: decimal
+  zh_hans: "小数"
+  zh_hant: "小數"
+  ko: "소수"
+  ja: "小数"
+  note: "ko: 소수 also means 'prime number' (written differently in hanja: 小數 and 素數)."
+  review: true
+
+- id: percentage
+  term: percentage
+  pos: noun
+  tier: 3
+  def: "An amount out of 100, written with %. 35% means 35 out of 100."
+  example: "Mia scored 68 out of 80, and as a percentage that is 85%."
+  family: [percentages, per cent, percent]
+  confusion: "Per cent is the % sign. A percentage is the amount: '35% is a big percentage'."
+  picture: percentage
+  zh_hans: "百分数"
+  zh_hant: "百分率"
+  ko: "백분율"
+  ja: "百分率"
+  note: "zh_hant: Hong Kong also says 百分數. The % sign: 百分号 / 百分號 / 퍼센트 / パーセント."
+  review: true
+
+- id: numerator
+  term: numerator
+  pos: noun
+  tier: 3
+  def: "The top number of a fraction: how many pieces you have."
+  example: "In 3/4 the numerator is 3: we have 3 of the 4 pieces."
+  confusion: "Numerator is on top, denominator is down below: N for north, D for down."
+  picture: numerator
+  zh_hans: "分子"
+  zh_hant: "分子"
+  ko: "분자"
+  ja: "分子"
+  note: "In all four languages the same word also means 'molecule' in science."
+  review: true
+
+- id: denominator
+  term: denominator
+  pos: noun
+  tier: 3
+  def: "The bottom number of a fraction: how many equal pieces make one whole."
+  example: "To add 1/3 + 1/4, change both fractions to the denominator 12."
+  confusion: "Do not add the denominators: 1/3 + 1/4 is not 2/7."
+  picture: denominator
+  zh_hans: "分母"
+  zh_hant: "分母"
+  ko: "분모"
+  ja: "分母"
+  review: true
+
+- id: equivalent-fraction
+  term: equivalent fractions
+  pos: noun
+  tier: 3
+  def: "Fractions that look different but have the same value, like 3/4 and 15/20."
+  example: "3/4 and 15/20 are equivalent fractions: multiply the top and bottom by 5."
+  family: [equivalent fraction]
+  confusion: "Adding the same number to the top and bottom does not make an equivalent fraction."
+  picture: equivalent-fraction
+  zh_hans: "等值分数"
+  zh_hant: "等值分數"
+  ko: "크기가 같은 분수"
+  ja: "大きさの等しい分数"
+  note: "Mainland textbooks teach this as 分数的基本性质 (the basic property of fractions) rather than naming 等值分数."
+  review: true
+
+- id: ratio
+  term: ratio
+  pos: noun
+  tier: 3
+  def: "A way to compare amounts, like 3 : 5, said '3 to 5'."
+  example: "Share 40 in the ratio 3 : 5 to get 15 and 25."
+  family: [ratios]
+  confusion: "A ratio compares a part with a part. A fraction compares a part with the whole."
+  picture: ratio
+  zh_hans: "比"
+  zh_hant: "比"
+  ko: "비"
+  ja: "比"
+  note: "Ratio as one number (the value of a ratio): 比值 / 比值 / 비율 / 比の値."
+  review: true
+
+- id: decimal-point
+  term: decimal point
+  pos: noun
+  tier: 3
+  def: "The dot between the whole number part and the tenths."
+  example: "Line up the decimal points: 12.50 + 3.78 = 16.28."
+  confusion: "Some countries write a comma, 2,5. In English it is a point: 2.5."
+  picture: decimal-point
+  zh_hans: "小数点"
+  zh_hant: "小數點"
+  ko: "소수점"
+  ja: "小数点"
+  review: true
+
+- id: place-value
+  term: place value
+  pos: noun
+  tier: 3
+  def: "What a digit is worth because of its column: ones, tenths, hundredths."
+  example: "In 0.405 the 4 has a place value of 4 tenths."
+  family: [tenths, hundredths, thousandths]
+  picture: place-value
+  zh_hans: "数位"
+  zh_hant: "位值"
+  ko: "자릿값"
+  ja: "位取り"
+  note: "zh_hans: textbooks say 数位 (the column) and 计数单位 (its value). ja: 位 (くらい) is the column; 小数第1位 = tenths."
+  review: true
+
+- id: decimal-places
+  term: decimal places
+  pos: noun
+  tier: 3
+  def: "How many digits come after the decimal point."
+  example: "0.3 × 0.4 needs 1 + 1 = 2 decimal places, so it is 0.12."
+  family: [decimal place, d.p.]
+  picture: decimal-places
+  zh_hans: "小数位数"
+  zh_hant: "小數位數"
+  ko: "소수 자릿수"
+  ja: "小数点以下の桁数"
+  note: "'To 2 decimal places': 保留两位小数 / 取到小數第二位 / 소수 둘째 자리까지 / 小数第2位まで."
+  review: true
+
+- id: mixed-number
+  term: mixed number
+  pos: noun
+  tier: 3
+  def: "A whole number and a fraction together, like 2 1/3."
+  example: "Change the mixed number 1 1/2 into the improper fraction 3/2."
+  family: [mixed numbers]
+  picture: mixed-number
+  zh_hans: "带分数"
+  zh_hant: "帶分數"
+  ko: "대분수"
+  ja: "帯分数"
+  review: true
+
+- id: improper-fraction
+  term: improper fraction
+  pos: noun
+  tier: 3
+  def: "A fraction with a top number bigger than or equal to the bottom, like 7/4."
+  example: "13/12 is an improper fraction: it is more than one whole."
+  family: [improper fractions, top-heavy fraction]
+  confusion: "Improper does not mean wrong: 7/4 can be a correct answer."
+  picture: improper-fraction
+  zh_hans: "假分数"
+  zh_hant: "假分數"
+  ko: "가분수"
+  ja: "仮分数"
+  review: true
+
+- id: common-denominator
+  term: common denominator
+  pos: noun
+  tier: 3
+  def: "A denominator that two fractions share, so you can add or compare them."
+  example: "Use twelfths as the common denominator: 1/3 = 4/12 and 1/4 = 3/12."
+  family: [lowest common multiple]
+  picture: common-denominator
+  zh_hans: "公分母"
+  zh_hant: "公分母"
+  ko: "공통분모"
+  ja: "共通な分母"
+  note: "Changing fractions to a common denominator: 通分 / 通分 / 통분 / 通分."
+  review: true
+
+- id: reciprocal
+  term: reciprocal
+  pos: noun
+  tier: 3
+  def: "A fraction turned upside down: the reciprocal of 3/4 is 4/3."
+  example: "Dividing by 3/4 is the same as multiplying by its reciprocal, 4/3."
+  confusion: "'Keep, change, flip' means: change ÷ to × and use the reciprocal of the second fraction."
+  picture: reciprocal
+  zh_hans: "倒数"
+  zh_hant: "倒數"
+  ko: "역수"
+  ja: "逆数"
+  review: true
+
+- id: terminating-decimal
+  term: terminating decimal
+  pos: noun
+  tier: 3
+  def: "A decimal that stops, like 0.25 or 0.375."
+  example: "7/20 = 0.35 is a terminating decimal, because 20 = 2 × 2 × 5."
+  family: [terminating decimals, terminate, terminates]
+  picture: terminating-decimal
+  zh_hans: "有限小数"
+  zh_hant: "有限小數"
+  ko: "유한소수"
+  ja: "有限小数"
+  review: true
+
+- id: recurring-decimal
+  term: recurring decimal
+  pos: noun
+  tier: 3
+  def: "A decimal with digits that repeat for ever, like 0.333…"
+  example: "1/3 = 0.333…, a recurring decimal, so it is not the same as 0.3."
+  family: [recurring decimals, recurring, recurs, repeating decimal]
+  confusion: "American textbooks say repeating decimal."
+  picture: recurring-decimal
+  zh_hans: "循环小数"
+  zh_hant: "循環小數"
+  ko: "순환소수"
+  ja: "循環小数"
+  review: true
+
+- id: multiplier
+  term: multiplier
+  pos: noun
+  tier: 3
+  def: "The number you multiply by. 30% off uses the multiplier 0.7."
+  example: "£450 × 0.7 × 0.9: the single multiplier is 0.63, so it is 37% off."
+  family: [multipliers]
+  picture: multiplier
+  zh_hans: "乘数"
+  zh_hant: "乘數"
+  ko: "곱하는 수"
+  ja: "かける数"
+  note: "Not a fixed school word in ko or ja; classroom wording for 'the number you multiply by'."
+  review: true
+
+# ---------- Tier 2: everyday words with a special maths meaning ----------
+- id: simplest-form
+  term: simplest form
+  pos: noun
+  tier: 2
+  def: "A fraction or ratio that cannot be divided down any more, like 2/3."
+  example: "12/18 in its simplest form is 2/3, because the HCF of 12 and 18 is 6."
+  family: [lowest terms]
+  confusion: "6/9 equals 2/3, but it is not in its simplest form yet."
+  picture: simplest-form
+  zh_hans: "最简分数"
+  zh_hant: "最簡分數"
+  ko: "기약분수"
+  ja: "既約分数"
+  note: "For a fraction. Simplifying a fraction: 约分 / 約分 / 약분 / 約分. Ratio: 最简整数比 / 最簡整數比 / 가장 간단한 자연수의 비 / 最も簡単な整数の比."
+  review: true
+
+- id: whole
+  term: whole
+  pos: noun
+  tier: 2
+  def: "All of something: one whole is 1, or 100%."
+  example: "13/12 is more than a whole, so write it as 1 1/12."
+  family: [wholes, whole number]
+  confusion: "Whole sounds the same as 'hole', an empty space."
+  picture: whole
+  zh_hans: "整体"
+  zh_hant: "整體"
+  ko: "전체"
+  ja: "全体"
+  note: "'Whole number': 整数 / 整數 / 자연수 / 整数. In fractions, 'one whole' is often just 1 or 单位1 (mainland)."
+  review: true
+
+- id: exact
+  term: exact
+  pos: adjective
+  tier: 2
+  def: "Completely correct, not rounded: 1/3 is exact, but 0.33 is not."
+  example: "(3 + 4) ÷ 3 = 7/3 exactly, so give the exact answer 7/3, not 2.33."
+  family: [exactly]
+  confusion: "In everyday English, 'exactly!' also means 'I agree'."
+  picture: exact
+  zh_hans: "精确的"
+  zh_hant: "精確的"
+  ko: "정확한"
+  ja: "正確な"
+  note: "Exact value: 精确值 / 精確值 / 정확한 값 / 正確な値."
+  review: true
+
+- id: share
+  term: share
+  pos: verb
+  tier: 2
+  def: "To split an amount into parts, in a given ratio."
+  example: "Share 40 in the ratio 3 : 5, so one part is 40 ÷ 8 = 5."
+  family: [shares, shared, sharing]
+  confusion: "Sharing in a ratio does not give equal amounts, unless the ratio is 1 : 1."
+  picture: share
+  zh_hans: "按比分配"
+  zh_hant: "按比分配"
+  ko: "비례배분하다"
+  ja: "比で分ける"
+  note: "zh: 按比例分配 is also common."
+  review: true
+
+- id: round
+  term: round
+  pos: verb
+  tier: 2
+  def: "To make a number shorter but close: 2.33 rounds to 2.3."
+  example: "Do not round 1/3 to 0.33: give the exact fraction."
+  family: [rounding, rounded, round off]
+  confusion: "In everyday English, round means shaped like a circle."
+  picture: round
+  zh_hans: "四舍五入"
+  zh_hant: "四捨五入"
+  ko: "반올림하다"
+  ja: "四捨五入する"
+  review: true
+
+- id: order
+  term: order
+  pos: verb
+  tier: 2
+  def: "To put numbers in order of size, smallest first or largest first."
+  example: "Order 0.5, 0.45, 0.405 and 0.054, smallest first."
+  family: [ordering, in order]
+  confusion: "In everyday English, order also means to ask for food, or a command."
+  picture: order
+  zh_hans: "排序"
+  zh_hant: "排列"
+  ko: "순서대로 나열하다"
+  ja: "順に並べる"
+  note: "'Smallest first': 从小到大 / 由小到大 / 작은 수부터 / 小さい順に."
+  review: true
+
+# ---------- Tier 1: general academic and word-problem words ----------
+- id: of
+  term: of
+  pos: phrase
+  tier: 1
+  def: "In maths, 'of' usually means multiply: ½ of 8 = ½ × 8."
+  example: "25% of 80 = 0.25 × 80 = 20."
+  confusion: "'25% of 80' is not 80 ÷ 25."
+  picture: of
+  zh_hans: "的"
+  zh_hant: "的"
+  ko: "의"
+  ja: "の"
+  note: "Word order: 80的25% / 80的25% / 80의 25% / 80の25%: the amount comes first."
+  review: true
+
+- id: total
+  term: total
+  pos: noun
+  tier: 1
+  def: "All the amounts added together."
+  example: "The ratio 3 : 5 has 3 + 5 = 8 parts in total."
+  family: [in total, altogether]
+  picture: total
+  zh_hans: "总数"
+  zh_hant: "總數"
+  ko: "합계"
+  ja: "合計"
+  note: "'Altogether, in total': 一共 / 總共 / 모두 / 全部で."
+  review: true
+
+- id: each
+  term: each
+  pos: adjective
+  tier: 1
+  def: "Every one, counted one at a time. '£5 each' means £5 for every one."
+  example: "3 pens at £1.20 each cost 3 × £1.20 = £3.60."
+  picture: each
+  zh_hans: "每"
+  zh_hant: "每"
+  ko: "각각"
+  ja: "それぞれ"
+  note: "'£5 each': 每个5英镑 / 每個5英鎊 / 하나에 5파운드 / 1個5ポンド."
+  review: true
+
+- id: per
+  term: per
+  pos: phrase
+  tier: 1
+  def: "For each. '£3 per kg' means £3 for each kilogram."
+  example: "Per cent means per 100, so 35% is 35 per 100."
+  picture: per
+  zh_hans: "每"
+  zh_hant: "每"
+  ko: "당"
+  ja: "あたり"
+  note: "'£3 per kg': 每千克3英镑 / 每公斤3英鎊 / 킬로그램당 3파운드 / 1キログラムあたり3ポンド."
+  review: true
+
+- id: out-of
+  term: out of
+  pos: phrase
+  tier: 1
+  def: "Part of a total: '68 out of 80' is the fraction 68/80."
+  example: "Mia scored 68 out of 80, which is 85%."
+  confusion: "In everyday English, 'out of' also means outside, or having none left."
+  picture: out-of
+  zh_hans: "中的"
+  zh_hant: "中的"
+  ko: "중"
+  ja: "中"
+  note: "'68 out of 80': 80个中的68个 (a test: 满分80分得68分) / 80個中的68個 / 80개 중 68개 (80점 만점에 68점) / 80点中68点."
+  review: true
+
+- id: off-price
+  term: "off"
+  pos: adverb
+  tier: 1
+  def: "Taken away from the price: '30% off' means you pay 30% less."
+  example: "30% off £450 means you pay 70%: £450 × 0.7 = £315."
+  confusion: "'30% off' is not the price you pay: you pay the other 70%."
+  picture: off-price
+  zh_hans: "减价"
+  zh_hant: "減價"
+  ko: "할인"
+  ja: "引き"
+  note: "Careful: '30% off' is 打七折 in Chinese (pay 70%, 七折 / 七折), 3割引き in Japanese, 30% 할인 in Korean."
+  review: true
+
+- id: discount
+  term: discount
+  pos: noun
+  tier: 1
+  def: "Money taken off a price."
+  example: "A £60 coat has a 15% discount: £60 − £9 = £51."
+  family: [discounts, reduced, sale price]
+  confusion: "The discount is the money you save, not the price you pay."
+  picture: discount
+  zh_hans: "折扣"
+  zh_hant: "折扣"
+  ko: "할인"
+  ja: "割引"
+  review: true
+
+- id: increase
+  term: increase
+  pos: verb
+  tier: 1
+  def: "To make bigger. 'Increase by 8%' means add 8% of the amount."
+  example: "Increase £30 by 8%: £30 × 1.08 = £32.40."
+  family: [increased, increasing]
+  confusion: "'Increase by £5' adds £5. 'Increase to £35' means the new amount is £35."
+  picture: increase
+  zh_hans: "增加"
+  zh_hant: "增加"
+  ko: "증가하다"
+  ja: "増やす"
+  note: "'Increase by' and 'increase to': 增加了 / 增加到; 증가하다 / 늘어서 …이 되다; 増える / …になる."
+  review: true
+
+- id: decrease
+  term: decrease
+  pos: verb
+  tier: 1
+  def: "To make smaller. 'Decrease by 15%' means take away 15% of the amount."
+  example: "Decrease £60 by 15%: £60 − £9 = £51."
+  family: [decreased, decreasing, reduce, reduced]
+  picture: decrease
+  zh_hans: "减少"
+  zh_hant: "減少"
+  ko: "감소하다"
+  ja: "減らす"
+  review: true
+
+- id: convert
+  term: convert
+  pos: verb
+  tier: 1
+  def: "To write a number in another form, like a fraction as a decimal."
+  example: "Convert 3/8 to a percentage: 3 ÷ 8 = 0.375, which is 37.5%."
+  family: [converting, conversion]
+  picture: convert
+  zh_hans: "化成"
+  zh_hant: "化成"
+  ko: "나타내다"
+  ja: "直す"
+  note: "'Convert to a decimal': 化成小数 / 化成小數 / 소수로 나타내다 / 小数に直す."
+  review: true

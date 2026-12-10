@@ -114,6 +114,7 @@ summary_card:
     - "Find an nth term, then justify why the rule works"
   level_top: "Finds 2n² + n + 1, verifies it on new terms and proves the second difference of an² + bn + c is 2a"
 pack_docx: /downloads/packs/investigating-quadratic-patterns.docx
+eal_unit: "sequences-and-patterns"
 ---
 
 ## The Hook

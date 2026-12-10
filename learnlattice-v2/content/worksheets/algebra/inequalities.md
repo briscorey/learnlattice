@@ -42,6 +42,7 @@ related:
   - title: "Substitution generator"
     url: "/worksheets/algebra/substitution/"
     note: "Test a value: the check at the end of every solution"
+eal_unit: "equations-and-inequalities"
 ---
 
 ## Worked examples

@@ -1,0 +1,426 @@
+# Equations and Inequalities: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the generators /worksheets/algebra/solving-equations/, equations-with-brackets/, inequalities/,
+# rearranging-formulas/ and substitution/, and /resources/the-weighing-puzzle/.
+# Words already in terms/expanding-brackets.yaml (equation, expression, variable-algebra, coefficient, term,
+# substitute, value, check, negative, sign, brackets, expand...) are not repeated here.
+# Translations are headword-only and need owner / native-speaker review (review: true).
+# Minus signs in maths are the true minus (−, U+2212), as on the site.
+
+# ---------- Tier 3: technical maths words ----------
+- id: inequality
+  term: inequality
+  pos: noun
+  tier: 3
+  def: "Two sides joined by a sign like ≤ or ≥ instead of an equals sign."
+  example: "Solve the inequality x + 4 < 9 to get x < 5."
+  family: [inequalities]
+  confusion: "In everyday English, inequality means unfairness, like some people having much more money."
+  picture: inequality
+  zh_hans: "不等式"
+  zh_hant: "不等式"
+  ko: "부등식"
+  ja: "不等式"
+  note: "The signs themselves: 不等号 / 不等號 / 부등호 / 不等号."
+  review: true
+
+- id: linear-equation
+  term: linear equation
+  pos: noun
+  tier: 3
+  def: "An equation with x but no x², like 3x + 5 = 20."
+  example: "5x + 3 = 2x + 18 is a linear equation with x on both sides."
+  family: [linear equations]
+  picture: linear-equation
+  zh_hans: "一元一次方程"
+  zh_hant: "一元一次方程式"
+  ko: "일차방정식"
+  ja: "一次方程式"
+  note: "Given for one letter, the case on these worksheets. zh: 一元 = one unknown, 一次 = no powers above 1."
+  review: true
+
+- id: inverse-operation
+  term: inverse operation
+  pos: noun
+  tier: 3
+  def: "The operation that undoes another: − undoes +, and ÷ undoes ×."
+  example: "The inverse operation of adding 7 is subtracting 7."
+  family: [inverse operations, opposite operation, undo]
+  confusion: "Undo the operations in reverse order: the last one done is the first one undone."
+  picture: inverse-operation
+  zh_hans: "逆运算"
+  zh_hant: "逆運算"
+  ko: "역연산"
+  ja: "逆の計算"
+  note: "The site often says 'opposite operation'. ja: classroom wording; 逆算 (primary school) and 逆演算 (formal) also exist."
+  review: true
+
+- id: formula
+  term: formula
+  pos: noun
+  tier: 3
+  def: "A rule written with letters that links quantities, like A = lw."
+  example: "Use the formula v = u + at when u = 4, a = 2.5 and t = 6."
+  family: [formulas, formulae]
+  confusion: "In chemistry, a formula like H₂O shows the atoms in a substance."
+  picture: formula
+  zh_hans: "公式"
+  zh_hant: "公式"
+  ko: "공식"
+  ja: "公式"
+  note: "For a general rule with letters (v = u + at), all four also simply say 式 / 식 (ja: 等式)."
+  review: true
+
+- id: number-line
+  term: number line
+  pos: noun
+  tier: 3
+  def: "A straight line with numbers marked in order, used to show values."
+  example: "Show x < 5 on a number line with an open circle at 5."
+  family: [number lines]
+  picture: number-line
+  zh_hans: "数轴"
+  zh_hant: "數線"
+  ko: "수직선"
+  ja: "数直線"
+  note: "Taiwan and Hong Kong textbooks say 數線; mainland says 数轴."
+  review: true
+
+- id: integer
+  term: integer
+  pos: noun
+  tier: 3
+  def: "A whole number that is positive, negative or zero, like −2, 0 or 4."
+  example: "The integers that fit −2 < x ≤ 4 are −1, 0, 1, 2, 3 and 4."
+  family: [integers]
+  confusion: "An integer has no fraction or decimal part: 2.5 is not an integer."
+  picture: integer
+  zh_hans: "整数"
+  zh_hant: "整數"
+  ko: "정수"
+  ja: "整数"
+  review: true
+
+- id: open-circle
+  term: open circle
+  pos: noun
+  tier: 3
+  def: "An empty circle on a number line: that number is not included."
+  example: "x < 5 has an open circle at 5, because 5 is left out."
+  picture: open-circle
+  zh_hans: "空心圆圈"
+  zh_hant: "空心圓圈"
+  ko: "속이 빈 동그라미"
+  ja: "白丸"
+  note: "Used with < and >. Textbooks draw it as ○ in all four; ko and ja often just name the symbol."
+  review: true
+
+- id: filled-circle
+  term: filled circle
+  pos: noun
+  tier: 3
+  def: "A coloured-in circle on a number line: that number is included."
+  example: "x ≥ 4 has a filled circle at 4, because 4 is included."
+  family: [closed circle, solid circle]
+  picture: filled-circle
+  zh_hans: "实心圆点"
+  zh_hant: "實心圓點"
+  ko: "색칠한 동그라미"
+  ja: "黒丸"
+  note: "Used with ≤ and ≥. Textbooks draw it as ● in all four."
+  review: true
+
+- id: divide
+  term: divide
+  pos: verb
+  tier: 3
+  def: "To split into equal groups or find how many times one number fits, using ÷."
+  example: "Divide both sides by 3 to get x = 5."
+  family: [division, divided by, dividing]
+  confusion: "'Divide 12 by 3' means 12 ÷ 3, not 3 ÷ 12."
+  picture: divide
+  zh_hans: "除"
+  zh_hant: "除"
+  ko: "나누다"
+  ja: "わる"
+  note: "zh: 'divide both sides by 3' is 两边同时除以3 (除以 = divided by). ja kanji form: 割る."
+  review: true
+
+- id: subtract
+  term: subtract
+  pos: verb
+  tier: 3
+  def: "To take one number away from another, using the sign −."
+  example: "Subtract 5 from both sides: 3x + 5 = 20 becomes 3x = 15."
+  family: [subtraction, subtracting, take away, minus]
+  confusion: "'Subtract 5 from x' means x − 5, not 5 − x."
+  picture: subtract
+  zh_hans: "减"
+  zh_hant: "減"
+  ko: "빼다"
+  ja: "ひく"
+  note: "ja kanji form: 引く."
+  review: true
+
+- id: square-root
+  term: square root
+  pos: noun
+  tier: 3
+  def: "The number that, times itself, gives this number: √25 = 5."
+  example: "The square root of 25 is 5, because 5 × 5 = 25."
+  family: [square roots, square root both sides]
+  confusion: "Square root each side as a whole: √(25 − 16) is 3, not 5 − 4."
+  picture: square-root
+  zh_hans: "平方根"
+  zh_hant: "平方根"
+  ko: "제곱근"
+  ja: "平方根"
+  note: "In all four, 平方根 / 제곱근 means both + and − roots; √ alone is 算术平方根 (mainland), 근호 (the sign, ko), ルート (ja)."
+  review: true
+
+# ---------- Tier 2: everyday words with a special maths meaning ----------
+- id: solution-equation
+  term: solution
+  pos: noun
+  tier: 2
+  def: "The value of the letter that makes an equation or inequality true."
+  example: "x = 5 is the solution of 3x + 5 = 20."
+  family: [solutions]
+  confusion: "In science, a solution is a liquid with something dissolved in it."
+  picture: solution-equation
+  zh_hans: "解"
+  zh_hant: "解"
+  ko: "해"
+  ja: "解"
+  note: "zh: 方程的解; for one unknown it is also called 根. ko: 근 is also used."
+  review: true
+
+- id: both-sides
+  term: both sides
+  pos: phrase
+  tier: 2
+  def: "The left side and the right side of an equation or inequality."
+  example: "Subtract 2x from both sides, so the equation stays balanced."
+  family: [left side, right side, each side]
+  confusion: "Moving a term 'across' without changing its sign is not doing the same to both sides."
+  picture: both-sides
+  zh_hans: "两边"
+  zh_hant: "兩邊"
+  ko: "양변"
+  ja: "両辺"
+  note: "Left side / right side: 左边 右边 / 左邊 右邊 / 좌변 우변 / 左辺 右辺."
+  review: true
+
+- id: unknown
+  term: unknown
+  pos: noun
+  tier: 2
+  def: "The letter in an equation whose value you need to find."
+  example: "In 3(x + 2) = 21, the unknown is x."
+  confusion: "In everyday English, unknown means not famous, or not known by people."
+  picture: unknown
+  zh_hans: "未知数"
+  zh_hant: "未知數"
+  ko: "미지수"
+  ja: "未知数"
+  review: true
+
+- id: less-than
+  term: less than
+  pos: phrase
+  tier: 2
+  def: "Smaller than. The sign points to the smaller number: 3 is less than 5."
+  example: "x < 5 means x is less than 5."
+  family: [less than or equal to]
+  confusion: "'5 less than x' is x − 5, a subtraction, not the sign <."
+  picture: less-than
+  zh_hans: "小于"
+  zh_hant: "小於"
+  ko: "보다 작다"
+  ja: "より小さい"
+  note: "x < 5 is also read 5 미만 (ko) and 5未満 (ja). ≤ is 小于或等于 / 小於或等於 / 이하 / 以下."
+  review: true
+
+- id: greater-than
+  term: greater than
+  pos: phrase
+  tier: 2
+  def: "Bigger than. The sign opens towards the bigger number: 5 is greater than 3."
+  example: "x > 3 means x is greater than 3."
+  family: [greater than or equal to, more than or equal to]
+  confusion: "The open side of < or > faces the bigger number."
+  picture: greater-than
+  zh_hans: "大于"
+  zh_hant: "大於"
+  ko: "보다 크다"
+  ja: "より大きい"
+  note: "x > 3 is also read 3 초과 (ko). ≥ is 大于或等于 / 大於或等於 / 이상 / 以上."
+  review: true
+
+- id: flip
+  term: flip
+  pos: verb
+  tier: 2
+  def: "To turn the sign round (≥ to ≤) when multiplying or dividing by a negative."
+  example: "Divide both sides by −2 and flip the sign: −2x < 8 gives x > −4."
+  family: [flips, flipped, turn round]
+  confusion: "With fractions, 'flip' means turn the fraction upside down: 3/4 becomes 4/3."
+  picture: flip
+  zh_hans: "改变方向"
+  zh_hant: "改變方向"
+  ko: "방향이 바뀐다"
+  ja: "向きが変わる"
+  note: "Full textbook phrase: 不等号的方向改变 / 不等號方向改變 / 부등호의 방향이 바뀐다 / 不等号の向きが変わる."
+  review: true
+
+- id: subject-formula
+  term: subject
+  pos: noun
+  tier: 2
+  def: "The letter on its own on one side of a formula."
+  example: "Make l the subject of A = lw: l = A/w."
+  family: [change the subject]
+  confusion: "In everyday English, a subject is a school lesson, like maths or science."
+  picture: subject-formula
+  zh_hans: "主项"
+  zh_hant: "主項"
+  ko: "구하는 문자"
+  ja: "求める文字"
+  note: "主項 / 主項變換 (change of subject) is the Hong Kong term; mainland says 用含…的式子表示. ko says '…에 대하여 풀다', ja '…について解く' (solve for). Please check."
+  review: true
+
+- id: rearrange
+  term: rearrange
+  pos: verb
+  tier: 2
+  def: "To change a formula so that a different letter is on its own."
+  example: "Rearrange y = 3x + 5 to make x the subject: x = (y − 5)/3."
+  family: [rearranging, rearranged]
+  confusion: "In everyday English, rearrange means to move things around, like furniture."
+  picture: rearrange
+  zh_hans: "变形"
+  zh_hant: "變形"
+  ko: "변형하다"
+  ja: "変形する"
+  note: "Full phrases: 公式变形 / 公式變形 (HK 主項變換) / 등식의 변형 / 等式の変形."
+  review: true
+
+- id: true-maths
+  term: "true"
+  pos: adjective
+  tier: 2
+  def: "Correct: both sides really are equal, or the inequality really holds."
+  example: "x = 3 is in x < 5, and 3 + 4 = 7 < 9 is true."
+  family: ["false"]
+  confusion: "In everyday English, true means real, or not a lie."
+  picture: true-maths
+  zh_hans: "成立"
+  zh_hant: "成立"
+  ko: "참이다"
+  ja: "成り立つ"
+  note: "An equation 'is true' or 'holds': 等式成立 / 等式成立 / 등식이 성립한다 / 等式が成り立つ. ko: 참 (true), 거짓 (false)."
+  review: true
+
+# ---------- Tier 1: general academic, command and word-problem words ----------
+- id: solve
+  term: solve
+  pos: verb
+  tier: 1
+  def: "To find the value of the letter that makes it true."
+  example: "Solve 3(x + 2) = 21, then check your answer."
+  family: [solving, solved]
+  confusion: "In everyday English, you solve a problem or a mystery; in maths you solve an equation."
+  picture: solve
+  zh_hans: "解"
+  zh_hant: "解"
+  ko: "풀다"
+  ja: "解く"
+  note: "MYP command term. zh: 解方程 / 解不等式; ko: 방정식을 풀다; ja: 方程式を解く."
+  review: true
+
+- id: at-least
+  term: at least
+  pos: phrase
+  tier: 1
+  def: "This many or more. 'At least 4' means x ≥ 4."
+  example: "Each box holds 6 pens and we need at least 30 pens, so 6x ≥ 30."
+  confusion: "At least 4 includes 4 itself: use ≥, not >."
+  picture: at-least
+  zh_hans: "至少"
+  zh_hant: "至少"
+  ko: "이상"
+  ja: "以上"
+  note: "Like at least, ko 이상 and ja 以上 include the number itself (≥)."
+  review: true
+
+- id: at-most
+  term: at most
+  pos: phrase
+  tier: 1
+  def: "This many or fewer. 'At most 8' means x ≤ 8."
+  example: "A lift carries at most 8 people, so n ≤ 8."
+  family: [no more than]
+  confusion: "At most 8 includes 8 itself: use ≤, not <."
+  picture: at-most
+  zh_hans: "至多"
+  zh_hant: "至多"
+  ko: "이하"
+  ja: "以下"
+  note: "zh: 不超过 / 不超過 (not more than) is common in word problems. ko 이하 and ja 以下 include the number (≤); 미만 and 未満 mean <."
+  review: true
+
+- id: more-than
+  term: more than
+  pos: phrase
+  tier: 1
+  def: "Added on. '3 more than x' means x + 3."
+  example: "Amy gets 15 more than Ben, so Amy's share is Ben's share + 15."
+  confusion: "'x is more than 3' is the sign x > 3, but '3 more than x' is x + 3."
+  picture: more-than
+  zh_hans: "比……多"
+  zh_hant: "比……多"
+  ko: "보다 많은"
+  ja: "より多い"
+  note: "'3 more than x': 比x多3 / 比x多3 / x보다 3 큰 수 / xより3大きい数."
+  review: true
+
+- id: twice
+  term: twice
+  pos: adverb
+  tier: 1
+  def: "Two times. 'Twice a number' means 2 × x, or 2x."
+  example: "Twice a number plus 5 is 17, so 2x + 5 = 17 and x = 6."
+  family: [double]
+  picture: twice
+  zh_hans: "两倍"
+  zh_hant: "兩倍"
+  ko: "두 배"
+  ja: "2倍"
+  review: true
+
+- id: set-up
+  term: set up
+  pos: verb
+  tier: 1
+  def: "To write an equation from the words of a problem."
+  example: "Twice a number plus 5 is 17: set up the equation 2x + 5 = 17."
+  family: [form an equation, write an equation]
+  picture: set-up
+  zh_hans: "列方程"
+  zh_hant: "列方程式"
+  ko: "방정식을 세우다"
+  ja: "方程式をつくる"
+  review: true
+
+- id: represent
+  term: represent
+  pos: verb
+  tier: 1
+  def: "To show something in another way, like on a number line or in algebra."
+  example: "Represent the solution x ≤ 3 on a number line."
+  family: [representation]
+  picture: represent
+  zh_hans: "表示"
+  zh_hant: "表示"
+  ko: "나타내다"
+  ja: "表す"
+  review: true
