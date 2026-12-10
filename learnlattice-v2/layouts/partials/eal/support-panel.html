@@ -2,7 +2,8 @@
        Call with the page: {{ partial "eal/support-panel.html" . }}. Renders nothing when the page names no unit or no
        unit has data/eal/terms/<id>.yaml. Shows: the unit (linked to /eal/<id>/ once that page is built), up to 8 key
        tier-3 words as chips (tap: picture and meaning; with a home language chosen, eal-tips.js adds the word under each chip), the home-language switch, the word mat
-       (/downloads/eal/<id>-word-mat.docx, only if the file exists), and a link to /eal/sentence-frames/ filtered by subject
+       (/downloads/eal/<id>-word-mat.docx, only if the file exists), the EAL version of the page's Word pack
+       (pack_docx with -eal.docx, tools/gen_eal_packs.py, only if the file exists), and a link to /eal/sentence-frames/ filtered by subject
        (inline frames were too heavy for lab and pack page budgets; eal/frames-for.html stays available for pages that want them).
        Pair it with partial eal/glossary.html, which emits the word data and loads the scripts. */ -}}
 {{- $p := . -}}
@@ -31,6 +32,7 @@
     {{- with $u.url }}<a class="eal-link" href="{{ . }}"><span aria-hidden="true">📖</span> All {{ $u.title }} words</a>{{ end }}
     {{- $mat := printf "/downloads/eal/%s-word-mat.docx" .id }}{{ if fileExists (printf "static%s" $mat) }}<a class="eal-link" href="{{ $mat }}" download><span aria-hidden="true">🖨️</span> Word mat ({{ .title }}, Word)</a>{{ end }}
     {{- end }}
+    {{- with $p.Params.pack_docx }}{{ $e := replace . ".docx" "-eal.docx" }}{{ if fileExists (printf "static/%s" (strings.TrimPrefix "/" $e)) }}<a class="eal-link" href="{{ $e }}" download><span aria-hidden="true">📝</span> EAL version of this task (Word)</a>{{ end }}{{ end }}
     {{- $subj := "science" }}{{ with index $m.units 0 }}{{ if eq (lower (.subject | default "")) "mathematics" }}{{ $subj = "maths" }}{{ end }}{{ end }}
     <a class="eal-link" href="/eal/sentence-frames/?subject={{ $subj }}"><span aria-hidden="true">💬</span> Sentence frames</a>
     <a class="eal-link" href="/eal/"><span aria-hidden="true">🌏</span> EAL support</a>

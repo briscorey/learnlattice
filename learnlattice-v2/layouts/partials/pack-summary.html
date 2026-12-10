@@ -49,6 +49,18 @@
   {{- end -}}
 {{- end -}}
 
+{{- /* EAL version of the Word pack (tools/gen_eal_packs.py: same task, plus key words with pictures and sentence
+     frames): shown only when <slug>-eal.docx exists, which needs eal_unit on the page */ -}}
+{{- $eal := "" -}}{{- $ealSize := "" -}}
+{{- with $docx -}}
+  {{- $u := replace . ".docx" "-eal.docx" -}}
+  {{- $f := printf "static/%s" (strings.TrimPrefix "/" $u) -}}
+  {{- if fileExists $f -}}
+    {{- $eal = $u -}}
+    {{- $ealSize = printf "%d KB" (int (math.Ceil (div (float (os.Stat $f).Size) 1024.0))) -}}
+  {{- end -}}
+{{- end -}}
+
 {{- $h2s := len (findRE `<h2[ >]` .Content) -}}
 {{- $mins := int (math.Round (div (float .WordCount) 200.0)) -}}
 
@@ -81,6 +93,9 @@
         {{ with $docx }}<a class="pk-btn pk-btn--dl" href="{{ . }}" download data-pack-download>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
           <span><b>Download pack</b><small>Word document · .docx{{ with $size }} · {{ . }}{{ end }}</small></span>
+        </a>{{ end }}
+        {{ with $eal }}<a class="pk-btn pk-btn--open" href="{{ . }}" download data-pack-download="eal">
+          <span><b>🌏 EAL version (Word)</b><small>Same task · key words with pictures · sentence frames · {{ $ealSize }}</small></span>
         </a>{{ end }}
         <a class="pk-btn pk-btn--open" href="#full-pack" data-pack-open>
           <span><b>Open full pack</b><small>{{ if gt $h2s 1 }}{{ $h2s }} sections{{ else }}Everything below{{ end }}{{ if gt $mins 1 }} · {{ $mins }} min read{{ end }}</small></span>

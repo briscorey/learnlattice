@@ -108,3 +108,13 @@ is not in the generator is fine too: the generator leaves it alone.
 2. Read those pages and list the words they actually use; pick 25 to 35 across the three tiers.
 3. Write `terms/<unit-id>.yaml`, draw any new pictures, run `python3 tools/check_eal.py -v`.
 4. Ask a native-speaking colleague to check each language; leave `review: true` until they have.
+
+## EAL versions of the Word packs
+
+A resource page with `pack_docx` and `eal_unit` (or `eal_units`) also gets `static/downloads/packs/<slug>-eal.docx`
+from `tools/gen_eal_packs.py` (run `python3 tools/gen_packs.py`, which builds both). Same task, word for word, plus:
+key words of the student sheet as picture cards with a "My language" box, key words in bold where they first appear,
+larger type, a "Sentence help" box (tier 1 frames from `frames.yaml`, chosen by each Part's criterion and command
+terms) and a "Show it without writing" box where the genre has a sort or order activity, and the four translations in
+a teacher appendix. Its hash covers this folder's unit data, frames and pictures: `tools/check_packs.py` fails when it
+is stale, so rerun `python3 tools/gen_packs.py` after changing a word list that a pack page uses.
