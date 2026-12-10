@@ -291,7 +291,8 @@ def check_eal_units(pub, root=ROOT, data_dir=None):
     pages = {}
     for md in glob.glob(os.path.join(root, "content", "**", "*.md"), recursive=True):
         fm = front_matter(md)
-        if fm.get("eal_unit"):
+        # only the /eal/<unit>/ word pages; labs, tasks and generators also carry eal_unit (rule 22)
+        if fm.get("eal_unit") and fm.get("type") == "eal" and fm.get("layout") == "unit":
             pages[str(fm["eal_unit"])] = (os.path.relpath(md, root), fm)
     units = gem.load_units(data_dir)
     if not units:
