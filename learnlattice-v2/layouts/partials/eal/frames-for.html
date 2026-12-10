@@ -6,9 +6,18 @@
                                          "terms" (slice "describe" "verify" "justify") "genres" (slice "maths-pattern")) }}
   In Markdown content use the shortcode: {{< eal-frames subject="science" criteria="C" terms="interpret,evaluate" >}}
 
+  Unit form (used by the Language support panel):
+    {{ partial "eal/frames-for.html" (dict "page" . "unit" "separating-mixtures") }}
+    The subject comes from data/eal/units.yaml. The criteria come from the page: front matter criteria
+    (["B", "C"] or "Criterion B") or tags such as "Criterion B"; the panel then shows the command terms and
+    up to two writing genres for those criteria. With no criteria on the page it shows the most useful set:
+    Science = explain + hypothesis + conclusion (CER); Maths = justify + maths pattern + justifying a step.
+
   Parameters (dict):
     page      required  the page (.) : loads /css/eal-frames.css and /js/eal-frames.js once per page
-    subject   required  "science" or "maths" ("Science", "Sciences", "Mathematics", "Math" also work)
+    subject   required  "science" or "maths" ("Science", "Sciences", "Mathematics", "Math" also work);
+                        optional when unit is given
+    unit      optional  a unit id from data/eal/units.yaml (sets subject, and criteria from the page)
     criteria  optional  letters as a string ("BC") or a slice (slice "B" "C"); default: all of A-D
     terms     optional  command term ids (slice or comma string) to show, in this order; default: every
                         term tagged with the subject and criteria, lower-order terms first
@@ -17,23 +26,59 @@
     title     optional  panel heading (default "Sentence frames")
     open      optional  true = first item starts open (default true)
     tier      optional  1, 2 or 3 = start on that tier (default: all three tiers visible)
+  Class names: ef-* and efp-* only (the tooltips agent owns eal-pop-* and eal-tr).
   Renders nothing when no frame matches. Unknown term or genre ids fail the build (errorf), so typos are caught.
 */ -}}
 {{- $F := site.Data.eal.frames -}}
 {{- $page := .page -}}
 {{- if not $page }}{{ errorf "eal/frames-for.html: pass the page as \"page\"" }}{{ end -}}
-{{- $raw := lower (.subject | default "") -}}
+{{- $unitSubj := "" -}}
+{{- with .unit -}}
+  {{- $u := where (site.Data.eal.units | default slice) "id" . -}}
+  {{- if not $u }}{{ errorf "eal/frames-for.html: unknown unit %q (see data/eal/units.yaml)" . }}{{ end -}}
+  {{- $unitSubj = (index $u 0).subject -}}
+{{- end -}}
+{{- $raw := lower (.subject | default $unitSubj | default "") -}}
 {{- $subj := cond (or (hasPrefix $raw "math") (eq $raw "mathematics")) "maths" (cond (hasPrefix $raw "sci") "science" "") -}}
 {{- if not $subj }}{{ errorf "eal/frames-for.html: subject must be science or maths, got %q" .subject }}{{ end -}}
-{{- $crit := .criteria | default "ABCD" -}}
-{{- if reflect.IsSlice $crit }}{{ $crit = delimit $crit "" }}{{ end -}}
-{{- $crit = upper (string $crit) -}}
-{{- $letters := slice -}}{{- range (split $crit "") }}{{ if in (slice "A" "B" "C" "D") . }}{{ $letters = $letters | append . }}{{ end }}{{ end -}}
 {{- $want := .terms -}}
 {{- if and $want (not (reflect.IsSlice $want)) }}{{ $want = split (replace (string $want) " " "") "," }}{{ end -}}
 {{- $wantG := .genres -}}
 {{- if and $wantG (not (reflect.IsSlice $wantG)) }}{{ $wantG = split (replace (string $wantG) " " "") "," }}{{ end -}}
-{{- $limit := .limit | default 6 -}}
+{{- $crit := .criteria | default "" -}}
+{{- if reflect.IsSlice $crit }}{{ $crit = delimit $crit "" }}{{ end -}}
+{{- $crit = upper (string $crit) -}}
+{{- if and .unit (not $crit) -}}
+  {{- /* unit form: criteria from the page's front matter or tags ("B", "Criterion B") */ -}}
+  {{- $src := slice -}}
+  {{- with $page.Params.criteria }}{{ if reflect.IsSlice . }}{{ $src = $src | append . }}{{ else }}{{ $src = $src | append (string .) }}{{ end }}{{ end -}}
+  {{- range $page.Params.tags | default slice }}{{ if findRE `(?i)^criterion\s+[a-d]$` (string .) }}{{ $src = $src | append . }}{{ end }}{{ end -}}
+  {{- range $src -}}
+    {{- $x := upper (replaceRE `(?i)^\s*criterion\s*` "" (string .)) -}}
+    {{- if and (in (slice "A" "B" "C" "D") $x) (not (in $crit $x)) }}{{ $crit = printf "%s%s" $crit $x }}{{ end -}}
+  {{- end -}}
+  {{- if $crit -}}
+    {{- if not $wantG -}}
+      {{- /* the most useful genre for each criterion, in criterion order, at most two */ -}}
+      {{- $best := dict "science" (dict "B" "hypothesis" "C" "conclusion" "D" "evaluate-method")
+                       "maths" (dict "A" "maths-step" "B" "maths-pattern" "C" "maths-step" "D" "real-life-model") -}}
+      {{- $gs := slice -}}
+      {{- range sort (split $crit "") -}}{{ with index (index $best $subj) . }}{{ if not (in $gs .) }}{{ $gs = $gs | append . }}{{ end }}{{ end }}{{ end -}}
+      {{- $wantG = first 2 $gs -}}
+    {{- end -}}
+  {{- else if not (or $want $wantG) -}}
+    {{- if eq $subj "maths" -}}
+      {{- $want = slice "justify" -}}{{- $wantG = slice "maths-pattern" "maths-step" -}}
+    {{- else -}}
+      {{- $want = slice "explain" -}}{{- $wantG = slice "hypothesis" "conclusion" -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $crit }}{{ $crit = "ABCD" }}{{ end -}}
+{{- $letters := slice -}}{{- range (split $crit "") }}{{ if in (slice "A" "B" "C" "D") . }}{{ $letters = $letters | append . }}{{ end }}{{ end -}}
+{{- $limit := .limit | default (cond (not (not .unit)) 5 6) -}}
+{{- $order := cond (not (not .unit)) "desc" "asc" -}}{{/* unit form: higher-order terms first (labs and tasks are mostly B/C/D) */}}
+{{- $showTags := true -}}{{- if and .unit (not (or .criteria $page.Params.criteria)) (not (findRE `(?i)criterion` (delimit ($page.Params.tags | default slice) " "))) }}{{ $showTags = false }}{{ end -}}
 {{- $title := .title | default "Sentence frames" -}}
 {{- $open := true -}}{{- if eq .open false }}{{ $open = false }}{{ end -}}
 {{- $tier := string (.tier | default "") -}}
@@ -48,7 +93,7 @@
     {{- $terms = $terms | append (index $hit 0) -}}
   {{- end -}}
 {{- else -}}
-  {{- range sort $F.command_terms "level" -}}
+  {{- range sort $F.command_terms "level" $order -}}
     {{- $mine := index .criteria $subj | default slice -}}
     {{- if and $mine (intersect $mine $letters) }}{{ $terms = $terms | append . }}{{ end -}}
   {{- end -}}
@@ -70,11 +115,13 @@
 <aside class="efp" data-ef-scope aria-label="{{ $title }}">
   <div class="efp-head">
     <p class="efp-title">{{ partial "icon.html" "speech" }} {{ $title }}</p>
+    {{- if $showTags }}
     <div class="efp-crit">
       {{- range index $F.meta.criteria $subj }}{{ if in $letters .letter }}
       <span class="ef-tag" style="--c:{{ .colour }}" title="{{ .name }}">{{ $subjName }} {{ .letter }}</span>
       {{- end }}{{ end }}
     </div>
+    {{- end }}
   </div>
   <div class="efp-tierbar" role="group" aria-label="Tier of support" hidden>
     <button type="button" class="ef-chip" data-tier="" aria-pressed="{{ if not $tier }}true{{ else }}false{{ end }}">All tiers</button>

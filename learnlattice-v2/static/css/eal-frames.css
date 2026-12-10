@@ -102,9 +102,9 @@ html.dark .ef-tag{color:color-mix(in srgb,var(--c) 45%,#fff)}
 .ef-t2{background:color-mix(in srgb,var(--t2) 6%,var(--ef-card));border:2px dashed color-mix(in srgb,var(--t2) 70%,transparent)}
 .ef-t3{background:var(--ef-card);border:2px dotted color-mix(in srgb,var(--t3) 65%,transparent)}
 .ef-tier-h{font-family:'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:.82rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
-.ef-t1 .ef-tier-h{color:var(--t1)}
-.ef-t2 .ef-tier-h{color:var(--t2)}
-.ef-t3 .ef-tier-h{color:var(--t3)}
+.ef-t1 .ef-tier-h{color:var(--t1)!important}
+.ef-t2 .ef-tier-h{color:var(--t2)!important}
+.ef-t3 .ef-tier-h{color:var(--t3)!important}
 .ef-tier-h small{font-weight:700;text-transform:none;letter-spacing:0;color:var(--ef-muted);font-size:.8rem}
 .ef-meter{display:inline-flex;gap:3px}
 .ef-meter i{width:8px;height:16px;border-radius:3px;background:currentColor}
