@@ -117,6 +117,7 @@ summary_card:
     - "Judge the hypothesis and the limits of the meters"
   level_top: "Finds about 3.9 and 10 Ω per metre, links the 2.6 ratio to area and uses meter resolution to explain the scatter"
 pack_docx: /downloads/packs/resistance-of-a-wire-criterion-c.docx
+eal_unit: "electricity-and-magnetism"
 ---
 
 ## The Hook

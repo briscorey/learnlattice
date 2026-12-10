@@ -120,6 +120,7 @@ summary_card:
     - "Judge where Hooke's law stops working and how good the method was"
   level_top: "Finds k ≈ 50 N/m, shows the curve beyond 10 N is bigger than the repeats vary, and limits the hypothesis to about 10 N"
 pack_docx: /downloads/packs/stretching-a-spring-criterion-c.docx
+eal_unit: "forces-and-motion"
 ---
 
 ## The Hook

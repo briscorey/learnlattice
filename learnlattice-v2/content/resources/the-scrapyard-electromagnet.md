@@ -116,6 +116,7 @@ summary_card:
     - "Fix current and core, plan repeats and safety, then run it"
   level_top: "Explains why each turn adds to the field, chooses and justifies the current, controls the core and repeats each test"
 pack_docx: /downloads/packs/the-scrapyard-electromagnet.docx
+eal_unit: "electricity-and-magnetism"
 ---
 
 ## The Hook

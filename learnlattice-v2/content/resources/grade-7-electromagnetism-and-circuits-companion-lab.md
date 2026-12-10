@@ -131,6 +131,7 @@ summary_card:
     - "Low-voltage supply and ammeter"
     - "Small paperclips"
 pack_docx: /downloads/packs/grade-7-electromagnetism-and-circuits-companion-lab.docx
+eal_unit: "electricity-and-magnetism"
 ---
 
 ## The Hook

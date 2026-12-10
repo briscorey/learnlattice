@@ -53,3 +53,34 @@
     - { label: "Expanding brackets worksheet generator", url: "/worksheets/algebra/expanding-brackets/" }
     - { label: "Understand expanding brackets", url: "/resources/understand-expanding-brackets/" }
     - { label: "Algebra unit (Grades 7 to 8)", url: "/sequences/algebra-unit/" }
+
+- id: forces-and-motion
+  title: Forces and Motion
+  subject: Science
+  grades: [6, 7, 8]
+  colour: "#D2553A"
+  icon: "🚀"
+  summary: "Words for pushes and pulls, friction, weight and mass, speed, springs, pendulums and the energy of a bouncing ball."
+  big_idea: "Forces change how things move or change their shape, and we can measure them in newtons."
+  links:
+    - { label: "Friction lab", url: "/labs/friction/" }
+    - { label: "Mass and weight on different worlds lab", url: "/labs/planet-weight/" }
+    - { label: "Stretching a spring lab", url: "/labs/spring/" }
+    - { label: "Pendulum lab", url: "/labs/pendulum/" }
+    - { label: "Friction companion lab (Grade 6)", url: "/resources/grade-6-force-and-motion-companion-lab/" }
+    - { label: "Forces and falling investigation", url: "/resources/forces-and-falling-investigation/" }
+
+- id: electricity-and-magnetism
+  title: Electricity and Magnetism
+  subject: Science
+  grades: [7, 8, 9]
+  colour: "#6C4FD3"
+  icon: "⚡"
+  summary: "Words for circuits, current, voltage and resistance, and for magnets, magnetic fields and electromagnets."
+  big_idea: "A cell pushes charge around a complete circuit, and a current in a coil of wire makes a magnet."
+  links:
+    - { label: "Series and parallel circuits lab", url: "/labs/circuits/" }
+    - { label: "Resistance of a wire lab", url: "/labs/resistance/" }
+    - { label: "Electromagnet lab", url: "/labs/electromagnet/" }
+    - { label: "Electromagnetism and circuits companion lab (Grade 7)", url: "/resources/grade-7-electromagnetism-and-circuits-companion-lab/" }
+    - { label: "The Scrapyard Electromagnet", url: "/resources/the-scrapyard-electromagnet/" }

@@ -89,6 +89,7 @@ journal_prompts:
 - "What strategy did you use, and would you change it next time?"
 - "How does this connect to something you already knew?"
 - "If you had more time, what would you investigate next?"
+eal_unit: "forces-and-motion"
 ---
 ## The Hook
 
