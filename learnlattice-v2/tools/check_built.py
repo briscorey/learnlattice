@@ -61,6 +61,12 @@ what Google, the search box and a teacher actually get.
      section.lab-assess[data-lab-assess]) with at least one link to a page in the build, and no link in it is dead.
      Tasks come from resources whose `lab` names the lab and the lab's own `assessments` list; with none, the panel
      links the science task bank. Self-test: python3 tests/check_lab_assess.test.py
+ 21. EAL unit word pages (/eal/<unit>/, layouts/eal/unit.html): every unit in data/eal/units.yaml with a word list
+     (data/eal/terms/<unit>.yaml) has a content page (`eal_unit: <unit>`) that is built, indexable and searchable, with
+     every word as real text (one card and one read-aloud button per word, one word-mat entry per word), translations
+     in the HTML but hidden until asked for, a home-language control, the four practice games, the page script, and a
+     link to the Word mat when static/downloads/eal/<unit>-word-mat.docx exists (tools/gen_eal_mats.py --check keeps it
+     current). A content page whose unit is not in units.yaml fails. Self-test: python3 tests/eal_pages.test.py
 
 Usage: python3 tools/check_built.py PUBLIC_DIR      (exit 1 on any failure)
 """
@@ -242,6 +248,8 @@ def main(argv):
     fails.extend(check_review(pub, locs, idx_urls, feeds))
     # 20. listing pages: small pages, every resource still linked without JavaScript
     fails.extend(check_listings(pub))
+    # 21. EAL unit word pages: every word as real text, translations hidden until asked for
+    fails.extend(check_eal_units(pub))
     # 14. qRange stages cover the question bank exactly
     for g in glob.glob(os.path.join(pub, "games", "**", "*.html"), recursive=True):
         msg = check_qranges(open(g, encoding="utf-8").read())
@@ -261,6 +269,73 @@ def main(argv):
     print("check_built: %d HTML pages, %d hidden shells, %d widget-off pages, %d failure(s), %d warning(s)" % (
         n_html, len(hidden), len(auto_off), len(fails), len(warns)))
     return 1 if fails else 0
+
+
+# ── 21. EAL unit word pages ─────────────────────────────────────────────────
+def check_eal_units(pub, root=ROOT, data_dir=None):
+    import html as htmlmod
+    import gen_eal_mats as gem
+    data_dir = data_dir or os.path.join(root, "data", "eal")
+    out = []
+    pages = {}
+    for md in glob.glob(os.path.join(root, "content", "**", "*.md"), recursive=True):
+        fm = front_matter(md)
+        if fm.get("eal_unit"):
+            pages[str(fm["eal_unit"])] = (os.path.relpath(md, root), fm)
+    units = gem.load_units(data_dir)
+    if not units:
+        return out  # no EAL data yet: the pages say the list is being prepared
+    ids = {u.get("id") for u in units}
+    for uid, (src, _) in sorted(pages.items()):
+        if uid not in ids:
+            out.append("EAL: %s has eal_unit %s, which is not in data/eal/units.yaml" % (src, uid))
+    for u in units:
+        uid = u["id"]
+        terms = gem.load_terms(data_dir, uid)
+        if not terms:
+            continue
+        if uid not in pages:
+            out.append("EAL: unit %s has a word list but no page (add content/pages/eal-%s.md with eal_unit: %s, type: eal, layout: unit)" % (uid, uid, uid))
+            continue
+        url = "/" + str(pages[uid][1].get("url") or "/eal/%s/" % uid).strip("/") + "/"
+        f = os.path.join(pub, url.strip("/"), "index.html")
+        if not os.path.exists(f):
+            out.append("EAL: %s (unit %s) is not built" % (url, uid))
+            continue
+        h = open(f, encoding="utf-8").read()
+        if re.search(r'<meta name="robots" content="noindex', h):
+            out.append("EAL: %s is noindex" % url)
+        if "data-pagefind-body" not in h:
+            out.append("EAL: %s is not marked data-pagefind-body (site search would miss it)" % url)
+        cards = len(re.findall(r'<li class="eu-card ', h))
+        if cards != len(terms):
+            out.append("EAL: %s shows %d word cards for %d words in terms/%s.yaml" % (url, cards, len(terms), uid))
+        says = len(re.findall(r'class="eu-say" data-say=', h))
+        if says < len(terms):
+            out.append("EAL: %s has %d read-aloud buttons for %d words" % (url, says, len(terms)))
+        mat = re.search(r'<ol class="eu-mat-grid">(.*?)</ol>', h, re.S)
+        if not mat or len(re.findall(r"<li ", mat.group(1))) != len(terms):
+            out.append("EAL: %s word mat does not hold one entry per word" % url)
+        for t in terms:
+            term = htmlmod.escape(str(t.get("term", "")), quote=False)
+            if '<h3 class="eu-term" lang="en">%s</h3>' % term not in h:
+                out.append("EAL: %s does not show the word %r as real text" % (url, t.get("term")))
+            if t.get("def") and htmlmod.escape(str(t["def"]), quote=False) not in h:
+                out.append("EAL: %s does not show the meaning of %r" % (url, t.get("term")))
+        trs = re.findall(r'<p class="eu-tr"[^>]*>', h)
+        if any(" hidden" not in x for x in trs):
+            out.append("EAL: %s shows translations by default (each .eu-tr must start hidden)" % url)
+        if not ("data-eu-langsel" in h or "eal-lang" in h):
+            out.append("EAL: %s has no home-language control (partial eal/lang-switch.html or the fallback select)" % url)
+        for g in ("flip", "match", "sort", "gap"):
+            if 'data-game="%s"' % g not in h:
+                out.append("EAL: %s lacks the %s practice game" % (url, g))
+        if not re.search(r'<script src="/js/eal-unit\.js\?v=[0-9a-f]{10}"', h):
+            out.append("EAL: %s does not load /js/eal-unit.js" % url)
+        docx = "/downloads/eal/%s%s" % (uid, gem.SUFFIX)
+        if os.path.exists(os.path.join(root, "static", docx.lstrip("/"))) and 'href="%s"' % docx not in h:
+            out.append("EAL: %s does not link its Word mat %s" % (url, docx))
+    return out
 
 
 # ── 9-10. navigation and links ───────────────────────────────────────────────

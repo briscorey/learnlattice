@@ -25,6 +25,7 @@ CI (`.github/workflows/content-checks.yml`, on every pull request and push to `m
 | `node tests/worksheets.test.js` | worksheet generators: every generated answer, the answer parser, reproducible sheets (see below) |
 | `python3 tests/check_maths.test.py`, `python3 tests/content_lint.test.py`, `python3 tests/gen_packs.test.py`, `python3 tests/check_offers.test.py`, `python3 tests/check_lab_assess.test.py` | the tools' own tests |
 | `python3 tools/gen_sample_pack.py --check` | the free Algebra starter pack PDF is current with the worksheet engine (see below) |
+| `python3 tools/gen_eal_mats.py --check` | every EAL unit with a word list (data/eal) has a current Word word mat in `static/downloads/eal/` (stale or missing: run `python3 tools/gen_eal_mats.py`); self-test `python3 tests/eal_pages.test.py` |
 | `python3 tools/check_eal.py` (and `python3 tests/check_eal.test.py`) | EAL word banks in `data/eal/`: schema, unique ids, definitions of 15 words or fewer, every unit file and picture partial exists, translations present and in the right script, links resolve (see `data/eal/README.md`) |
 | `python3 tools/check_packs.py` | every page with `pack_docx` has an up-to-date Word pack that agrees with its pinned answers |
 | `hugo` then `python3 tools/check_built.py PUBLIC_DIR` | the built site: shells hidden, no widget on assessments, KaTeX wherever maths appears, no unrenderable maths, worksheet generator markup, no adverts where they must not be |

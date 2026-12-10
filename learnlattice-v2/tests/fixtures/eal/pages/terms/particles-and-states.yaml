@@ -1,0 +1,53 @@
+# Fixture (tests only). Real data: data/eal/terms/particles-and-states.yaml
+- id: particle
+  term: particle
+  pos: noun
+  tier: 3
+  def: "A tiny piece of matter, too small to see."
+  example: "The particles in a gas move fast in all directions."
+  family: [particles]
+  picture: "particles"
+  zh_hans: "粒子"
+  zh_hant: "粒子"
+  ko: "입자"
+  ja: "粒子"
+  review: true
+- id: state
+  term: state
+  pos: noun
+  tier: 2
+  def: "Whether matter is a solid, a liquid or a gas."
+  example: "Water can be in three states: ice, water and steam."
+  confusion: "In science, a state is not a country or a part of a country."
+  picture: "three-states"
+  zh_hans: "状态"
+  zh_hant: "狀態"
+  ko: "상태"
+  ja: "状態"
+  review: true
+- id: diffusion
+  term: diffusion
+  pos: noun
+  tier: 3
+  def: "Particles spreading out from where there are many to where there are few."
+  example: "The smell of perfume spread across the room by diffusion."
+  family: [diffuse]
+  picture: "diffusion"
+  zh_hans: "扩散"
+  zh_hant: "擴散"
+  ko: "확산"
+  ja: "拡散"
+  review: true
+- id: predict
+  term: predict
+  pos: verb
+  tier: 1
+  def: "Say what you think will happen, before you test it."
+  example: "Predict which beaker the dye will spread fastest in."
+  family: [prediction]
+  picture: "crystal-ball"
+  zh_hans: "预测"
+  zh_hant: "預測"
+  ko: "예측하다"
+  ja: "予想する"
+  review: true

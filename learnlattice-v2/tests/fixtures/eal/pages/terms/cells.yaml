@@ -1,0 +1,54 @@
+# Fixture (tests only). Real data: data/eal/terms/cells.yaml
+- id: cell
+  term: cell
+  pos: noun
+  tier: 3
+  def: "The smallest living unit that makes up all living things."
+  example: "We looked at onion cells under the microscope."
+  family: [cellular]
+  confusion: "A cell in biology is not a prison cell or a phone."
+  picture: "cell"
+  zh_hans: "细胞"
+  zh_hant: "細胞"
+  ko: "세포"
+  ja: "細胞"
+  review: true
+- id: nucleus
+  term: nucleus
+  pos: noun
+  tier: 3
+  def: "The part of a cell that controls it and holds the DNA."
+  example: "The nucleus looked like a dark dot in each cheek cell."
+  family: [nuclei]
+  picture: "nucleus"
+  zh_hans: "细胞核"
+  zh_hant: "細胞核"
+  ko: "핵"
+  ja: "核"
+  review: true
+- id: magnification
+  term: magnification
+  pos: noun
+  tier: 3
+  def: "How many times bigger an image is than the real object."
+  example: "At a magnification of 400, the cells were easy to see."
+  family: [magnify, magnified]
+  picture: "magnifier"
+  zh_hans: "放大倍数"
+  zh_hant: "放大倍率"
+  ko: "배율"
+  ja: "倍率"
+  review: true
+- id: observe
+  term: observe
+  pos: verb
+  tier: 1
+  def: "Look carefully and notice details."
+  example: "Observe the slide and draw what you see."
+  family: [observation]
+  picture: "eye"
+  zh_hans: "观察"
+  zh_hant: "觀察"
+  ko: "관찰하다"
+  ja: "観察する"
+  review: true

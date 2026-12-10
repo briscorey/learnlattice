@@ -1,0 +1,94 @@
+# Fixture (tests only). Real data: data/eal/terms/expanding-brackets.yaml
+- id: expand
+  term: expand
+  pos: verb
+  tier: 2
+  def: "Multiply out brackets so the expression has no brackets."
+  example: "Expand 3(x + 2) to get 3x + 6."
+  family: [expanding, expansion]
+  confusion: "In maths, expand does not mean make bigger."
+  picture: "brackets-open"
+  zh_hans: "展开"
+  zh_hant: "展開"
+  ko: "전개하다"
+  ja: "展開する"
+  review: true
+- id: bracket
+  term: bracket
+  pos: noun
+  tier: 3
+  def: "The symbols ( ) that group terms together."
+  example: "Everything inside the bracket is multiplied by 4."
+  family: [brackets, bracketed]
+  picture: "brackets"
+  zh_hans: "括号"
+  zh_hant: "括號"
+  ko: "괄호"
+  ja: "かっこ"
+  review: true
+- id: term-maths
+  term: term
+  pos: noun
+  tier: 2
+  def: "One part of an expression, separated by + or − signs."
+  example: "The expression 5x + 3 has two terms."
+  family: [terms]
+  confusion: "A term is not a school term or a word."
+  picture: "term-tiles"
+  zh_hans: "项"
+  zh_hant: "項"
+  ko: "항"
+  ja: "項"
+  review: true
+- id: coefficient
+  term: coefficient
+  pos: noun
+  tier: 3
+  def: "The number in front of a letter in a term."
+  example: "In 7y, the coefficient is 7."
+  picture: "coefficient"
+  zh_hans: "系数"
+  zh_hant: "係數"
+  ko: "계수"
+  ja: "係数"
+  review: true
+- id: like-terms
+  term: like terms
+  pos: phrase
+  tier: 3
+  def: "Terms with exactly the same letters and powers, such as 2x and 5x."
+  example: "Collect like terms: 2x + 5x makes 7x."
+  family: [collect, simplify]
+  confusion: "x and x² are not like terms."
+  picture: "like-terms"
+  zh_hans: "同类项"
+  zh_hant: "同類項"
+  ko: "동류항"
+  ja: "同類項"
+  review: true
+- id: simplify
+  term: simplify
+  pos: verb
+  tier: 2
+  def: "Write an expression in a shorter way by collecting like terms."
+  example: "Simplify 4a + 2 + a to get 5a + 2."
+  family: [simplified, simplification]
+  picture: "simplify-arrow"
+  zh_hans: "化简"
+  zh_hant: "化簡"
+  ko: "간단히 하다"
+  ja: "簡単にする"
+  review: true
+- id: explain-eb
+  term: explain
+  pos: verb
+  tier: 1
+  def: "Give reasons for each step, using words like because and so."
+  example: "Explain why 2(x + 3) is not 2x + 3."
+  family: [explanation]
+  picture: "speech-bubble"
+  zh_hans: "解释"
+  zh_hant: "解釋"
+  ko: "설명하다"
+  ja: "説明する"
+  review: true

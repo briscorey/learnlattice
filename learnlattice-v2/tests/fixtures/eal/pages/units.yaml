@@ -1,0 +1,55 @@
+# Test fixture for the EAL unit word pages (tools/gen_eal_mats.py, tests/eal_pages.test.py).
+# Same schema as data/eal/units.yaml (owned by the eal-bank work); a few terms per unit only.
+
+- id: separating-mixtures
+  title: Separating Mixtures
+  subject: Science
+  grades: [6, 7]
+  colour: "#1D9E75"
+  icon: "🧪"
+  summary: "Words for getting each substance back out of a mixture, such as iron, sand and salt."
+  big_idea: "Substances in a mixture keep their own properties, so we can use those differences to separate them."
+  links:
+    - { label: "Separating mixtures lab", url: "/labs/separating-mixtures/" }
+    - { label: "Iron, sand and salt companion lab", url: "/resources/grade-6-mixtures-and-separation-companion-lab/" }
+
+- id: particles-and-states
+  title: Particles and States of Matter
+  subject: Science
+  grades: [6, 7, 8]
+  colour: "#3A7BD5"
+  icon: "🧊"
+  summary: "Words for solids, liquids and gases, and how moving particles explain melting, boiling and spreading."
+  big_idea: "Everything is made of tiny moving particles, and how they are arranged and move decides the state."
+  links:
+    - { label: "Diffusion lab", url: "/labs/diffusion/" }
+    - { label: "Heating curve lab", url: "/labs/heating-curve/" }
+    - { label: "Particle Party game", url: "/resources/particle-party-game/" }
+
+- id: cells
+  title: Cells
+  subject: Science
+  grades: [7, 8]
+  colour: "#D9487D"
+  icon: "🔬"
+  summary: "Words for the parts of plant and animal cells, using a microscope, and how water moves by osmosis."
+  big_idea: "All living things are made of cells, and each part of a cell has a job."
+  links:
+    - { label: "Microscope lab", url: "/labs/microscope/" }
+    - { label: "Osmosis lab", url: "/labs/osmosis/" }
+    - { label: "Measuring cells task (Criterion C)", url: "/resources/measuring-cells-microscope-criterion-c/" }
+    - { label: "Thirsty Cells osmosis challenge", url: "/resources/thirsty-cells-osmosis-challenge/" }
+    - { label: "Cell Explorer game", url: "/resources/cell-explorer-game/" }
+
+- id: expanding-brackets
+  title: Expanding Brackets
+  subject: Mathematics
+  grades: [7, 8]
+  colour: "#E8833A"
+  icon: "🧮"
+  summary: "Words for multiplying out brackets in algebra, such as term, coefficient, like terms and simplify."
+  big_idea: "The number outside a bracket multiplies every term inside it, like the area of a rectangle."
+  links:
+    - { label: "Expanding brackets worksheet generator", url: "/worksheets/algebra/expanding-brackets/" }
+    - { label: "Understand expanding brackets", url: "/resources/understand-expanding-brackets/" }
+    - { label: "Algebra unit (Grades 7 to 8)", url: "/sequences/algebra-unit/" }
