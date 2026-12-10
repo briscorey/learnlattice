@@ -373,9 +373,9 @@
   term: dilute
   pos: adjective
   tier: 2
-  def: "Weak: with only a little substance dissolved in lots of water."
+  def: "With only a little substance dissolved in a lot of water."
   example: "In dilute sugar solution the potato gained mass."
-  confusion: "Dilute is also a verb: to add more water."
+  confusion: "Dilute is not the same as weak. Dilute is also a verb: to add more water."
   picture: dilute
   zh_hans: "稀的"
   zh_hant: "稀的"
@@ -387,7 +387,8 @@
   term: concentrated
   pos: adjective
   tier: 2
-  def: "Strong: with a lot of substance dissolved in a little water."
+  def: "With a lot of substance dissolved in a little water."
+  confusion: "In science, concentrated does not mean strong."
   example: "In concentrated sugar solution the potato lost mass."
   picture: concentrated
   zh_hans: "浓的"
