@@ -118,6 +118,7 @@ summary_card:
     - "Verify the rules and justify why they always work"
   level_top: "Writes 2^(n−1) and 2^n − 1, verifies them on new days and proves the total is one cent less than the next payment"
 pack_docx: /downloads/packs/the-power-of-doubling.docx
+eal_unit: "sequences-and-patterns"
 ---
 ## The Hook
 

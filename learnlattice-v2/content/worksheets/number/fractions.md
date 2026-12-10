@@ -39,6 +39,7 @@ related:
   - title: "Fractions and ratio hub"
     url: "/subjects/fractions/"
     note: "Every fractions and ratio task on the site"
+eal_unit: "fractions-decimals-percentages"
 ---
 
 ## Worked examples

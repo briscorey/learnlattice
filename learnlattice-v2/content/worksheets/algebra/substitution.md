@@ -51,6 +51,7 @@ related:
   - title: "Rearranging formulas generator"
     url: "/worksheets/algebra/rearranging-formulas/"
     note: "Change the subject, then substitute to check"
+eal_unit: "equations-and-inequalities"
 ---
 
 ## Worked examples

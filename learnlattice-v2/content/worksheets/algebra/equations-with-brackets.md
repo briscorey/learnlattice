@@ -53,6 +53,7 @@ paid_pack_title: "Grade 7 Algebra: Expanding and Factorising unit pack"
 paid_pack_blurb: "Worksheets with answer keys, lesson slides and an MYP-style assessment, with equations with brackets at bronze, silver and gold. Join the waitlist to hear first."
 paid_pack_when: "spring 2027"
 paid_pack_cta: "Join the waitlist"
+eal_unit: "equations-and-inequalities"
 ---
 
 ## Worked examples

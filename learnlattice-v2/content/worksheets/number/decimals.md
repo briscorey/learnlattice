@@ -36,6 +36,7 @@ related:
   - title: "Fractions generator"
     url: "/worksheets/number/fractions/"
     note: "Fraction bars and area models"
+eal_unit: "fractions-decimals-percentages"
 ---
 
 ## Worked examples

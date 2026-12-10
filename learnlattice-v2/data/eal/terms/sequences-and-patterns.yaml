@@ -1,0 +1,434 @@
+# Sequences and Patterns: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match /worksheets/algebra/nth-term/ and the Criterion B tasks: the Staircase Problem, number patterns
+# (L-shapes), the Growing Garden summative, quadratic sequences and the Power of Doubling.
+# "term" already exists in terms/expanding-brackets.yaml (a part of an expression), so the sequence meaning is
+# term-sequence here.
+# Translations are headword-only and need owner / native-speaker review (review: true).
+# Minus signs in maths are the true minus (−, U+2212), as on the site.
+
+# ---------- Tier 3: technical maths words ----------
+- id: sequence
+  term: sequence
+  pos: noun
+  tier: 3
+  def: "A list of numbers or shapes in order that follows a rule."
+  example: "5, 8, 11, 14, … is a sequence that goes up by 3 each time."
+  family: [sequences]
+  confusion: "In everyday English, a sequence is any order of events, like the steps in a story."
+  picture: sequence
+  zh_hans: "数列"
+  zh_hant: "數列"
+  ko: "수열"
+  ja: "数列"
+  note: "Mainland middle school often says 一列数 or 找规律 for number patterns; 数列 is formally taught in high school."
+  review: true
+
+- id: nth-term
+  term: nth term
+  pos: noun
+  tier: 3
+  def: "A rule with n that gives any term straight from its position n."
+  example: "The nth term of 5, 8, 11, 14, … is 3n + 2."
+  family: [position-to-term rule, general term]
+  confusion: "The nth term is a rule with n in it, like 3n + 2, not one number."
+  picture: nth-term
+  zh_hans: "通项"
+  zh_hant: "一般項"
+  ko: "일반항"
+  ja: "一般項"
+  note: "zh_hans: 通项公式 (formula of the general term). zh_hant: Taiwan says 一般項; Hong Kong also says 通項."
+  review: true
+
+- id: common-difference
+  term: common difference
+  pos: noun
+  tier: 3
+  def: "The amount a linear sequence goes up or down by each time."
+  example: "20, 17, 14, 11, … has a common difference of −3."
+  confusion: "In everyday English, common means usual or shared. Here it means the same for every step."
+  picture: common-difference
+  zh_hans: "公差"
+  zh_hant: "公差"
+  ko: "공차"
+  ja: "公差"
+  review: true
+
+- id: linear-sequence
+  term: linear sequence
+  pos: noun
+  tier: 3
+  def: "A sequence that goes up or down by the same amount each time."
+  example: "4, 7, 10, 13, … is a linear sequence with nth term 3n + 1."
+  family: [linear sequences, arithmetic sequence]
+  confusion: "Linear means 'like a line': plot the terms and they sit on a straight line."
+  picture: linear-sequence
+  zh_hans: "等差数列"
+  zh_hant: "等差數列"
+  ko: "등차수열"
+  ja: "等差数列"
+  note: "These are the textbook words for 'arithmetic sequence', which is the same thing."
+  review: true
+
+- id: term-to-term-rule
+  term: term-to-term rule
+  pos: noun
+  tier: 3
+  def: "A rule that tells you how to get the next term from the one before."
+  example: "The term-to-term rule is 'add 3', but the nth term is 3n + 2."
+  confusion: "'Add 3' is not the nth term: in the nth term, the 3 multiplies n."
+  picture: term-to-term-rule
+  zh_hans: "递推关系"
+  zh_hant: "遞迴關係"
+  ko: "이웃한 두 항 사이의 관계"
+  ja: "前の項から次の項を求めるきまり"
+  note: "No single middle-school word. High school: 递推公式 / 遞迴關係式 / 점화식 / 漸化式. Please check."
+  review: true
+
+- id: zero-term
+  term: zero term
+  pos: noun
+  tier: 3
+  def: "The term before the first one, where n = 0."
+  example: "5 − 3 = 2, so the zero term is 2 and the nth term is 3n + 2."
+  family: [zeroth term]
+  picture: zero-term
+  zh_hans: "第0项"
+  zh_hant: "第0項"
+  ko: "제0항"
+  ja: "第0項"
+  note: "A site teaching word, not a textbook term in any of the four; given literally as 'term number 0'."
+  review: true
+
+- id: quadratic-sequence
+  term: quadratic sequence
+  pos: noun
+  tier: 3
+  def: "A sequence whose second differences are all the same, like 1, 4, 9, 16."
+  example: "1, 4, 9, 16, 25 is a quadratic sequence with nth term n²."
+  family: [quadratic sequences]
+  picture: quadratic-sequence
+  zh_hans: "二阶等差数列"
+  zh_hant: "二階等差數列"
+  ko: "이차수열"
+  ja: "二次式で表される数列"
+  note: "Not a middle-school topic in the four systems, so wording varies; zh gives 'second-order arithmetic sequence'. ko and ja: descriptive. Please check."
+  review: true
+
+- id: second-difference
+  term: second difference
+  pos: noun
+  tier: 3
+  def: "The differences between the first differences of a sequence."
+  example: "The second differences of 4, 11, 22, 37, 56 are all 4."
+  family: [second differences, first differences, first difference]
+  picture: second-difference
+  zh_hans: "二阶差"
+  zh_hant: "二階差"
+  ko: "두 번째 계차"
+  ja: "第2階差"
+  note: "First differences: 一阶差 / 階差 / 계차 / 階差 (sequence of them: 階差數列 / 계차수열 / 階差数列). Please check zh_hans."
+  review: true
+
+- id: triangular-number
+  term: triangular number
+  pos: noun
+  tier: 3
+  def: "A number that can be drawn as a triangle of dots: 1, 3, 6, 10."
+  example: "A staircase of 100 steps uses 5050 blocks, the 100th triangular number."
+  family: [triangular numbers]
+  picture: triangular-number
+  zh_hans: "三角形数"
+  zh_hant: "三角形數"
+  ko: "삼각수"
+  ja: "三角数"
+  review: true
+
+- id: square-number
+  term: square number
+  pos: noun
+  tier: 3
+  def: "A number made by multiplying a whole number by itself: 1, 4, 9, 16."
+  example: "The growing squares use 1, 4, 9, 16 and 25 tiles: the square numbers."
+  family: [square numbers]
+  picture: square-number
+  zh_hans: "平方数"
+  zh_hant: "平方數"
+  ko: "제곱수"
+  ja: "平方数"
+  note: "Mainland also says 完全平方数."
+  review: true
+
+- id: multiple
+  term: multiple
+  pos: noun
+  tier: 3
+  def: "A number in a times table: 4, 8, 12 are multiples of 4."
+  example: "4n + 4 is always a multiple of 4, so a border of 150 tiles is impossible."
+  family: [multiples]
+  confusion: "In everyday English, multiple means 'many', as in multiple choice."
+  picture: multiple
+  zh_hans: "倍数"
+  zh_hant: "倍數"
+  ko: "배수"
+  ja: "倍数"
+  review: true
+
+# ---------- Tier 2: everyday words with a special maths meaning ----------
+- id: term-sequence
+  term: term
+  pos: noun
+  tier: 2
+  def: "One number in a sequence, like 14, the 4th term of 5, 8, 11, 14."
+  example: "Figure 4 has 7 tiles, so the 4th term is 7."
+  family: [terms]
+  confusion: "Not the school term. In algebra, a term is also one part of an expression, like 3x."
+  picture: term-sequence
+  zh_hans: "项"
+  zh_hant: "項"
+  ko: "항"
+  ja: "項"
+  note: "'The 4th term': 第4项 / 第4項 / 제4항 / 第4項."
+  review: true
+
+- id: difference
+  term: difference
+  pos: noun
+  tier: 2
+  def: "The answer when you take one number away from another."
+  example: "The differences between 1, 4, 9 and 16 are 3, 5 and 7."
+  family: [differences, gap, gaps]
+  confusion: "In everyday English, a difference is a way two things are not the same."
+  picture: difference
+  zh_hans: "差"
+  zh_hant: "差"
+  ko: "차"
+  ja: "差"
+  review: true
+
+- id: pattern
+  term: pattern
+  pos: noun
+  tier: 2
+  def: "Numbers or shapes that change in a regular way, so you can predict the next."
+  example: "Describe the pattern: each figure has one more tile on each arm."
+  family: [patterns, growing pattern]
+  confusion: "In everyday English, a pattern is also a design on cloth, like stripes."
+  picture: pattern
+  zh_hans: "规律"
+  zh_hant: "規律"
+  ko: "규칙"
+  ja: "規則性"
+  note: "'Find the pattern': 找规律 / 找規律 / 규칙 찾기 / きまりを見つける."
+  review: true
+
+- id: rule
+  term: rule
+  pos: noun
+  tier: 2
+  def: "A formula or instruction that gives every term of a pattern."
+  example: "Write a general rule for the tiles in Figure n: T = 2n − 1."
+  family: [rules, general rule]
+  confusion: "In everyday English, a rule tells you what you must or must not do."
+  picture: rule
+  zh_hans: "关系式"
+  zh_hant: "關係式"
+  ko: "관계식"
+  ja: "式"
+  note: "'Write the rule as a formula': zh 用含n的式子表示; ko 규칙을 식으로 나타내기; ja きまりを式に表す. Please check."
+  review: true
+
+- id: position
+  term: position
+  pos: noun
+  tier: 2
+  def: "Where a term is in the sequence: 1st, 2nd, 3rd and so on."
+  example: "The term in position 50 is 3 × 50 + 2 = 152."
+  family: [positions]
+  confusion: "In everyday English, a position is also a job, or the way you stand or sit."
+  picture: position
+  zh_hans: "序号"
+  zh_hant: "序號"
+  ko: "항의 번호"
+  ja: "項の番号"
+  note: "Usually said with the term: 第n项 / 第n項 / 제n항 / 第n項. zh 项数 means the number of terms."
+  review: true
+
+- id: figure
+  term: figure
+  pos: noun
+  tier: 2
+  def: "One picture in a growing pattern: Figure 1, Figure 2, and so on."
+  example: "Figure 4 is an L-shape made of 7 tiles."
+  family: [figures, figure number]
+  confusion: "Figure can also mean a digit or a number, or the shape of a person's body."
+  picture: figure
+  zh_hans: "图形"
+  zh_hant: "圖形"
+  ko: "그림"
+  ja: "図"
+  note: "'Figure 4': 第4个图形 / 第4個圖形 / 4번째 그림 / 4番目の図."
+  review: true
+
+- id: power
+  term: power
+  pos: noun
+  tier: 2
+  def: "Repeated multiplication: 2⁵ means five 2s multiplied together, which is 32."
+  example: "On day 6 the payment is 32 cents, which is 2 to the power 5."
+  family: [powers, power of 2, index, indices]
+  confusion: "In everyday English, power means strength, or electricity."
+  picture: power
+  zh_hans: "乘方"
+  zh_hant: "乘方"
+  ko: "거듭제곱"
+  ja: "累乗"
+  note: "The answer 2⁵ is a 幂 (mainland); Taiwan class says 2的5次方. The small 5 (index): 指数 / 指數 / 지수 / 指数."
+  review: true
+
+- id: table
+  term: table
+  pos: noun
+  tier: 2
+  def: "Rows and columns that keep results in order, like n and T."
+  example: "Copy and complete the table for Figures 1 to 6."
+  family: [tables, difference table]
+  confusion: "In everyday English, a table is furniture you sit at. A times table is a list of multiples."
+  picture: table
+  zh_hans: "表格"
+  zh_hant: "表格"
+  ko: "표"
+  ja: "表"
+  review: true
+
+- id: odd-number
+  term: odd number
+  pos: noun
+  tier: 2
+  def: "A whole number that leaves 1 when you divide by 2: 1, 3, 5, 7."
+  example: "2n − 1 is always an odd number, so no figure has exactly 100 tiles."
+  family: [odd numbers]
+  confusion: "In everyday English, odd means strange or unusual."
+  picture: odd-number
+  zh_hans: "奇数"
+  zh_hant: "奇數"
+  ko: "홀수"
+  ja: "奇数"
+  review: true
+
+- id: even-number
+  term: even number
+  pos: noun
+  tier: 2
+  def: "A whole number that 2 divides into exactly: 2, 4, 6, 8."
+  example: "n(n + 1) is always an even number, because n or n + 1 is even."
+  family: [even numbers]
+  confusion: "In everyday English, even also means 'also' (even me) or 'flat' (an even floor)."
+  picture: even-number
+  zh_hans: "偶数"
+  zh_hant: "偶數"
+  ko: "짝수"
+  ja: "偶数"
+  review: true
+
+# ---------- Tier 1: general academic and command words ----------
+- id: continue
+  term: continue
+  pos: verb
+  tier: 1
+  def: "To keep going: write the next terms that follow the same rule."
+  example: "Continue the sequence 5, 8, 11, 14 for two more terms."
+  picture: continue
+  zh_hans: "继续"
+  zh_hant: "繼續"
+  ko: "이어서 쓰다"
+  ja: "続ける"
+  review: true
+
+- id: consecutive
+  term: consecutive
+  pos: adjective
+  tier: 1
+  def: "Next to each other in order, like 7 and 8, or days 6 and 7."
+  example: "Two consecutive triangular numbers add up to a square number: 3 + 6 = 9."
+  picture: consecutive
+  zh_hans: "相邻的"
+  zh_hant: "相鄰的"
+  ko: "연속하는"
+  ja: "連続する"
+  note: "Consecutive whole numbers: 连续整数 / 連續整數 / 연속하는 정수 / 連続する整数. Consecutive terms: 相邻两项 / 相鄰兩項 / 이웃한 항 / 隣り合う項."
+  review: true
+
+- id: double
+  term: double
+  pos: verb
+  tier: 1
+  def: "To multiply by 2."
+  example: "The payment doubles every day: 1, 2, 4, 8 cents."
+  family: [doubles, doubling, doubled]
+  picture: double
+  zh_hans: "翻倍"
+  zh_hant: "加倍"
+  ko: "두 배가 되다"
+  ja: "2倍になる"
+  review: true
+
+- id: justify
+  term: justify
+  pos: verb
+  tier: 1
+  def: "To give reasons that show why something is always true."
+  example: "Justify the rule 4n + 4 with the four sides and four corners."
+  family: [justification]
+  confusion: "Checking a few examples verifies a rule. It does not justify it."
+  picture: justify
+  zh_hans: "说明理由"
+  zh_hant: "說明理由"
+  ko: "정당화하다"
+  ja: "理由を説明する"
+  note: "MYP command term."
+  review: true
+
+- id: verify
+  term: verify
+  pos: verb
+  tier: 1
+  def: "To test a rule with examples to check that it works."
+  example: "Verify the rule 2n − 1 with Figure 3 and Figure 5."
+  family: [verification]
+  picture: verify
+  zh_hans: "验证"
+  zh_hant: "驗證"
+  ko: "확인하다"
+  ja: "確かめる"
+  note: "MYP command term."
+  review: true
+
+- id: prove
+  term: prove
+  pos: verb
+  tier: 1
+  def: "To show with clear steps that something is always true."
+  example: "Prove or disprove that 4(n + 1) and 4n + 4 are the same rule."
+  family: [proof, disprove]
+  confusion: "One example cannot prove a rule, but one counter-example disproves it."
+  picture: prove
+  zh_hans: "证明"
+  zh_hant: "證明"
+  ko: "증명하다"
+  ja: "証明する"
+  review: true
+
+- id: investigate
+  term: investigate
+  pos: verb
+  tier: 1
+  def: "To explore a problem: collect results, look for patterns and test ideas."
+  example: "Investigate how many blocks a staircase with n steps needs."
+  family: [investigation, investigating]
+  picture: investigate
+  zh_hans: "探究"
+  zh_hant: "探究"
+  ko: "탐구하다"
+  ja: "調べる"
+  note: "MYP Criterion B is 'Investigating patterns': 探究规律 / 探究規律 / 규칙 탐구하기 / 規則性を調べる."
+  review: true
