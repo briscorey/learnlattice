@@ -132,6 +132,30 @@ class ValidatorTest(unittest.TestCase):
         self.assertError(d, "needs 4+ key words")
 
 
+class CheckEalIntegrationTest(unittest.TestCase):
+    """tools/check_eal.py (the one EAL checker in CI) runs these rules on data/eal/frames.yaml."""
+
+    def test_check_eal_reports_frames_errors(self):
+        import check_eal
+        tmp = tempfile.mkdtemp()
+        try:
+            shutil.copytree(os.path.join(ROOT, "data"), os.path.join(tmp, "data"))
+            for sub in ("content", "layouts", "static/icons"):
+                shutil.copytree(os.path.join(ROOT, sub), os.path.join(tmp, sub))
+            errors, _, stats = check_eal.check(tmp)
+            self.assertEqual(errors, [])
+            self.assertEqual(stats.get("_frames"), (25, 9))
+            p = os.path.join(tmp, "data", "eal", "frames.yaml")
+            with open(p, encoding="utf-8") as fh:
+                raw = fh.read()
+            with open(p, "w", encoding="utf-8") as fh:
+                fh.write(raw.replace("    - tier: 1\n", "    - n: 1\n", 1))
+            errors, _, _ = check_eal.check(tmp)
+            self.assertTrue(any(e.startswith("frames.yaml:") and "boolean" in e for e in errors), errors)
+        finally:
+            shutil.rmtree(tmp)
+
+
 class GeneratorTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()

@@ -25,6 +25,7 @@ CI (`.github/workflows/content-checks.yml`, on every pull request and push to `m
 | `node tests/worksheets.test.js` | worksheet generators: every generated answer, the answer parser, reproducible sheets (see below) |
 | `python3 tests/check_maths.test.py`, `python3 tests/content_lint.test.py`, `python3 tests/gen_packs.test.py`, `python3 tests/check_offers.test.py`, `python3 tests/check_lab_assess.test.py` | the tools' own tests |
 | `python3 tools/gen_sample_pack.py --check` | the free Algebra starter pack PDF is current with the worksheet engine (see below) |
+| `python3 tools/check_eal.py` (and `python3 tests/check_eal.test.py`) | EAL word banks in `data/eal/`: schema, unique ids, definitions of 15 words or fewer, every unit file and picture partial exists, translations present and in the right script, links resolve (see `data/eal/README.md`) |
 | `python3 tools/check_packs.py` | every page with `pack_docx` has an up-to-date Word pack that agrees with its pinned answers |
 | `hugo` then `python3 tools/check_built.py PUBLIC_DIR` | the built site: shells hidden, no widget on assessments, KaTeX wherever maths appears, no unrenderable maths, worksheet generator markup, no adverts where they must not be |
 | `python3 tools/check_perf.py PUBLIC_DIR` (and `python3 tests/check_perf.test.py`) | performance budget on the same build: see "Page speed" below |
@@ -489,7 +490,7 @@ are preloaded.
 `/eal/sentence-frames/`, the panel partial `layouts/partials/eal/frames-for.html` (shortcode `eal-frames`) and the
 Word sets in `static/downloads/eal/` all read `data/eal/frames.yaml`.
 
-- `python3 tools/check_eal_frames.py -v` validates it: every command term has an IB-style meaning (15 words max),
+- `python3 tools/check_eal.py -v` validates it (with the word banks), using the rules in `tools/check_eal_frames.py`: every command term has an IB-style meaning (15 words max),
   criteria tags (science/maths, A to D) and three tiers (2-4 frames with `___`, 2-4 starters, 6-10 words); the
   required command terms and genres exist; activities are valid; model URLs are real pages; no em-dashes or American
   spellings; no YAML keys Hugo reads as booleans (`n`, `on`...: a tier key once named `n` rendered as 0).

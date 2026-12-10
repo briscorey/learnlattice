@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Validate the tiered sentence frames: python3 tools/check_eal_frames.py [-v] [FILE]
+"""Rules for the tiered sentence frames (data/eal/frames.yaml). CI runs them through tools/check_eal.py (the one
+EAL checker); this file also works alone: python3 tools/check_eal_frames.py [-v] [FILE]
 
 FILE defaults to data/eal/frames.yaml (read by /eal/sentence-frames/, the partial eal/frames-for.html and
 tools/gen_eal_frames.py). Exit 1 on any error. Checks:
