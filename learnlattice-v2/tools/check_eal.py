@@ -147,6 +147,11 @@ def check_picture(path, where, errors):
         errors.append("%s: %s is not a 64x64 SVG (needs <svg viewBox=\"0 0 64 64\">)" % (where, rel(path)))
     if "currentColor" not in svg:
         errors.append("%s: %s does not use currentColor (needed for dark mode)" % (where, rel(path)))
+    try:  # must be well-formed XML: Word packs convert these to PNG with rsvg-convert
+        import xml.etree.ElementTree as ET
+        ET.fromstring(svg.strip())
+    except Exception as e:
+        errors.append("%s: %s is not well-formed SVG/XML (%s); escape < and & in text as &lt; and &amp;" % (where, rel(path), e))
     if re.search(r"<script|on[a-z]+\s*=|xlink:href\s*=\s*\"http|href\s*=\s*\"http", svg, re.I):
         errors.append("%s: %s has a script, event handler or external link" % (where, rel(path)))
 

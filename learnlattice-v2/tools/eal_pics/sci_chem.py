@@ -106,7 +106,7 @@ P["acid"] = svg(beaker(level=26, liquid=RED, op=0.5) + text(32, 46, "pH 2", size
                 path("M50 6.5V17.5M44.5 12H55.5M46 8l8 8M54 8l-8 8", sw=1, stroke=YELLOW))
 P["alkali"] = svg(beaker(level=26, liquid=CHM_BLUE, op=0.5) + text(32, 46, "pH 12", size=9) +
                   circ(49, 11, 6, stroke=WATER, sw=2) + circ(57, 19, 3.5, stroke=WATER, sw=2) + circ(44, 20, 3, stroke=WATER, sw=2))
-P["acidic"] = svg(chm_ph_bar(y=34, hl={0, 1, 2}) + chm_drop(16, 20, 6, RED) + text(16, 60, "< 7", size=11))
+P["acidic"] = svg(chm_ph_bar(y=34, hl={0, 1, 2}) + chm_drop(16, 20, 6, RED) + text(16, 60, "&lt; 7", size=11))
 P["alkaline"] = svg(chm_ph_bar(y=34, hl={4, 5, 6}) + chm_drop(48, 20, 6, CHM_BLUE) + text(48, 60, "> 7", size=11))
 P["neutral"] = svg(chm_ph_bar(y=34, hl={3}) + circ(32, 18, 10, fill=GREEN) + text(32, 22.5, "7", size=13, fill="#fff") +
                    path("M32 28v4", sw=2))

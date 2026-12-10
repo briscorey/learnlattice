@@ -110,7 +110,7 @@ summary_card:
     - "Explain why n weighings handle at most 3ⁿ coins"
   level_top: "States the 3ⁿ rule, describes the three-group strategy and proves 10 coins in 2 weighings is impossible by counting outcomes"
 pack_docx: /downloads/packs/the-weighing-puzzle.docx
-eal_unit: "equations-and-inequalities"
+eal_units: ["sequences-and-patterns", "equations-and-inequalities"]
 ---
 ## The Hook
 
