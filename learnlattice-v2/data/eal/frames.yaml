@@ -1,0 +1,849 @@
+# Tiered sentence frames for MYP Sciences and Mathematics (EAL / ELL / multilingual learners)
+# Owned by the eal-frames agent. Read by:
+#   layouts/pages/eal-frames.html            the /eal/sentence-frames/ page
+#   layouts/partials/eal/frames-for.html     compact panel for unit pages, labs and tasks
+#   tools/gen_eal_frames.py                  editable Word sets in static/downloads/eal/
+# Validated by tools/check_eal_frames.py (CI): schema, three tiers for every command term, valid criteria,
+# no em-dashes. British spelling.
+#
+# Tiers fade the support: tier 1 = full sentence frame with blanks (___), tier 2 = sentence starter,
+# tier 3 = word box (useful words and connectives). Students move from tier 1 to tier 3 as they grow.
+# Meanings follow the IB MYP command term definitions, rewritten in plain English (15 words or fewer).
+# Criteria: science A Knowing and understanding, B Inquiring and designing, C Processing and evaluating,
+# D Reflecting on the impacts of science; maths A Knowing and understanding, B Investigating patterns,
+# C Communicating, D Applying mathematics in real-life contexts.
+
+meta:
+  version: 1
+  reviewed: false   # owner review of wording and criterion tags still to do
+  tiers:
+    - tier: 1
+      name: "Full frame"
+      short: "Fill the gaps"
+      colour: "#7B3FBF"
+      help: "The whole sentence is there. Fill in the blanks."
+    - tier: 2
+      name: "Starter"
+      short: "Finish the sentence"
+      colour: "#1F6FB2"
+      help: "Only the beginning is there. Finish the sentence yourself."
+    - tier: 3
+      name: "Word box"
+      short: "Use the words"
+      colour: "#1D9E75"
+      help: "Only useful words are there. Build your own sentences."
+  criteria:
+    science:
+      - { letter: A, name: "Knowing and understanding", colour: "#2E7A4C" }
+      - { letter: B, name: "Inquiring and designing", colour: "#1F6FB2" }
+      - { letter: C, name: "Processing and evaluating", colour: "#D9480F" }
+      - { letter: D, name: "Reflecting on the impacts of science", colour: "#C0186A" }
+    maths:
+      - { letter: A, name: "Knowing and understanding", colour: "#1F6FB2" }
+      - { letter: B, name: "Investigating patterns", colour: "#7B3FBF" }
+      - { letter: C, name: "Communicating", colour: "#A0550C" }
+      - { letter: D, name: "Applying mathematics in real-life contexts", colour: "#C0186A" }
+  levels:
+    1: "Lower: short, exact answers"
+    2: "Middle: details, reasons and links"
+    3: "Higher: judgements with evidence"
+
+# ─────────────────────────────────────────────────────────────────────────── command terms
+command_terms:
+
+  - id: state
+    term: "State"
+    level: 1
+    meaning: "Give a specific name, value or short answer. No explanation is needed."
+    tip: "One fact or value. Do not add 'because'."
+    criteria: { science: [A, C], maths: [A] }
+    tier1:
+      - "The ___ is ___."
+      - "The answer is ___ ___ (number and unit)."
+      - "The name of this process is ___."
+    tier2:
+      - "The independent variable is..."
+      - "The value of x is..."
+      - "This process is called..."
+    tier3: ["is", "are", "called", "named", "the value", "the unit", "equals", "the answer"]
+    models:
+      - { subject: science, context: "Separating mixtures lab", url: "/labs/separating-mixtures/", text: "The method used to remove the sand from the salt solution is filtration." }
+      - { subject: maths, context: "Expanding brackets", url: "/worksheets/algebra/expanding-brackets/", text: "The coefficient of x in 3x + 12 is 3." }
+
+  - id: define
+    term: "Define"
+    level: 1
+    meaning: "Give the exact meaning of a word, phrase or quantity."
+    tip: "Start with the word, then say what group it belongs to and what makes it special."
+    criteria: { science: [A], maths: [A, C] }
+    tier1:
+      - "___ is a ___ that ___."
+      - "___ means ___."
+      - "A ___ is the ___ of ___."
+    tier2:
+      - "Diffusion is..."
+      - "A term in algebra is..."
+      - "The word ___ means..."
+    tier3: ["is", "means", "a type of", "a process", "a quantity", "that", "which", "in which", "when"]
+    models:
+      - { subject: science, context: "Osmosis lab", url: "/labs/osmosis/", text: "Osmosis is the movement of water through a partially permeable membrane from a dilute solution to a more concentrated solution." }
+      - { subject: maths, context: "Expanding brackets", url: "/resources/understand-expanding-brackets/", text: "Expanding means multiplying out the brackets so the expression has no brackets." }
+
+  - id: identify
+    term: "Identify"
+    level: 1
+    meaning: "Choose the right answer from several possibilities and name it briefly."
+    tip: "Pick it out and name it. Short is fine."
+    criteria: { science: [A, B], maths: [D] }
+    tier1:
+      - "The ___ variable is ___."
+      - "The ___ in this situation is ___."
+      - "One ___ is ___."
+    tier2:
+      - "The dependent variable is..."
+      - "The important information in the question is..."
+      - "One hazard in this lab is..."
+    tier3: ["independent variable", "dependent variable", "controlled variable", "hazard", "the key information", "one", "is", "the unknown"]
+    models:
+      - { subject: science, context: "Osmosis lab", url: "/labs/osmosis/", text: "The dependent variable is the percentage change in mass of the potato cylinders." }
+      - { subject: maths, context: "Real-life model: taxi fare", text: "The fixed charge in this taxi problem is 3.50 dollars." }
+
+  - id: outline
+    term: "Outline"
+    level: 1
+    meaning: "Give a short account or summary of the main points."
+    tip: "Main points only, in order. Two or three short sentences."
+    criteria: { science: [A, B, D], maths: [C] }
+    tier1:
+      - "First, ___. Then, ___. Finally, ___."
+      - "The main idea is that ___."
+      - "In short, ___ happens when ___."
+    tier2:
+      - "The main steps are..."
+      - "Briefly, the problem is..."
+      - "To separate the mixture, first..."
+    tier3: ["first", "then", "next", "finally", "the main point", "briefly", "in short", "mainly"]
+    models:
+      - { subject: science, context: "Separating mixtures lab", url: "/labs/separating-mixtures/", text: "First, I removed the iron with a magnet. Then, I dissolved the salt, filtered out the sand and evaporated the water to get the salt." }
+      - { subject: maths, context: "Solving equations with brackets", url: "/worksheets/algebra/equations-with-brackets/", text: "First, I expanded the brackets. Then, I collected like terms. Finally, I solved for x." }
+
+  - id: describe
+    term: "Describe"
+    level: 2
+    meaning: "Give a detailed account of a situation, event, pattern or process."
+    tip: "Say WHAT happens, with details and numbers. You do not need to say why."
+    criteria: { science: [A, B, C, D], maths: [B, D] }
+    tier1:
+      - "As ___ increases, ___ ___ (increases / decreases / stays the same)."
+      - "At the start, ___. After ___, ___."
+      - "The pattern is that each term is ___ more than the term before."
+    tier2:
+      - "The graph shows that..."
+      - "During the experiment, I observed..."
+      - "The pattern in the sequence is..."
+    tier3: ["increases", "decreases", "stays the same", "rises", "falls", "steadily", "rapidly", "from ___ to ___", "each time", "then"]
+    models:
+      - { subject: science, context: "Heating curve lab", url: "/labs/heating-curve/", text: "As the ice was heated, the temperature rose from −20 °C to 0 °C, stayed at 0 °C while the ice melted, then rose again to 100 °C." }
+      - { subject: maths, context: "nth term", url: "/worksheets/algebra/nth-term/", text: "The sequence 4, 7, 10, 13 goes up by 3 each time, starting at 4." }
+
+  - id: explain
+    term: "Explain"
+    level: 2
+    meaning: "Give a detailed account including reasons or causes."
+    tip: "What happens + because + the science or maths idea behind it."
+    criteria: { science: [A, B, C, D], maths: [B, C, D] }
+    tier1:
+      - "___ happens because ___."
+      - "When ___, ___. This is because ___."
+      - "___ causes ___, which means that ___."
+      - "This works because ___, so ___."
+    tier2:
+      - "This happens because..."
+      - "The reason for this is..."
+      - "This is caused by..."
+    tier3: ["because", "so", "therefore", "this means that", "as a result", "due to", "causes", "which leads to", "since"]
+    models:
+      - { subject: science, context: "Diffusion lab", url: "/labs/diffusion/", text: "The dye spread faster in hot water because the particles have more energy and move faster, so they mix more quickly." }
+      - { subject: maths, context: "Expanding brackets", url: "/resources/understand-expanding-brackets/", text: "3(x + 4) equals 3x + 12 because the 3 multiplies every term inside the bracket, not just the x." }
+
+  - id: compare
+    term: "Compare"
+    level: 2
+    meaning: "Say how two or more things are similar, referring to both throughout."
+    tip: "IB meaning: similarities, mentioning both things in every sentence. If the question says 'compare and contrast', give differences too."
+    criteria: { science: [A, C], maths: [B, D] }
+    tier1:
+      - "Both ___ and ___ ___."
+      - "___ is similar to ___ because they both ___."
+      - "Like ___, ___ also ___."
+    tier2:
+      - "Both methods..."
+      - "In the same way as..."
+      - "Similarly, ..."
+    tier3: ["both", "similarly", "likewise", "also", "in the same way", "like", "as well as", "similar to", "in common"]
+    models:
+      - { subject: science, context: "Separating mixtures lab", url: "/labs/separating-mixtures/", text: "Both filtration and evaporation separate a mixture by using a difference in the properties of the substances." }
+      - { subject: maths, context: "Expanding brackets", url: "/worksheets/algebra/expanding-brackets/", text: "Both 2(x + 6) and 2x + 12 give the same value for every x, so they are equivalent." }
+
+  - id: contrast
+    term: "Contrast"
+    level: 2
+    meaning: "Say how two or more things are different, referring to both throughout."
+    tip: "Differences only. Mention both things in each sentence, using a connective like 'whereas'."
+    criteria: { science: [A, C], maths: [B] }
+    tier1:
+      - "___ ___, whereas ___ ___."
+      - "Unlike ___, ___ ___."
+      - "___ is ___ than ___."
+    tier2:
+      - "One difference is that..."
+      - "In contrast, ..."
+      - "Unlike filtration, ..."
+    tier3: ["whereas", "however", "unlike", "but", "on the other hand", "in contrast", "more than", "less than", "different from"]
+    models:
+      - { subject: science, context: "Separating mixtures lab", url: "/labs/separating-mixtures/", text: "Filtration separates an insoluble solid from a liquid, whereas evaporation recovers a dissolved solid." }
+      - { subject: maths, context: "Expanding double brackets", url: "/worksheets/algebra/expanding-double-brackets/", text: "Expanding 2(x + 3) gives two terms, whereas expanding (x + 2)(x + 3) gives three terms after collecting like terms." }
+
+  - id: analyse
+    term: "Analyse"
+    level: 3
+    meaning: "Break information into parts to find the key elements, patterns and relationships."
+    tip: "Look at the parts, find the pattern, then say what the pattern shows."
+    criteria: { science: [A, C, D], maths: [B] }
+    tier1:
+      - "The data shows ___. This suggests that ___."
+      - "When I look at ___, I notice ___, which means ___."
+      - "The key part is ___ because ___."
+      - "___ is linked to ___ because ___."
+    tier2:
+      - "Looking closely at the data, ..."
+      - "The relationship between ___ and ___ is..."
+      - "This suggests that..."
+    tier3: ["pattern", "trend", "relationship", "suggests", "indicates", "shows", "the key factor", "because", "overall", "linked to"]
+    models:
+      - { subject: science, context: "Osmosis lab", url: "/labs/osmosis/", text: "The potato gained mass in the weakest solutions and lost mass in the strongest ones, which suggests water moved in or out depending on the concentration outside the cells." }
+      - { subject: maths, context: "nth term", url: "/worksheets/algebra/nth-term/", text: "The difference between terms is always 3, which shows the rule includes 3n, and the first term is 4, so I must add 1." }
+
+  - id: interpret
+    term: "Interpret"
+    level: 3
+    meaning: "Use what you know to find trends and draw conclusions from information."
+    tip: "Read the data, then say what it MEANS."
+    criteria: { science: [A, C], maths: [C, D] }
+    tier1:
+      - "The graph shows that ___. This means that ___."
+      - "From the data, I can conclude that ___."
+      - "The value ___ tells us that ___."
+    tier2:
+      - "This means that..."
+      - "From the table, I can see that..."
+      - "In this context, the answer shows..."
+    tier3: ["this means", "shows", "suggests", "tells us", "trend", "conclude", "in this context", "the meaning", "represents"]
+    models:
+      - { subject: science, context: "Osmosis lab", url: "/labs/osmosis/", text: "The line of best fit crosses 0% change in mass where the sucrose concentration matches the concentration inside the potato cells." }
+      - { subject: maths, context: "Real-life model: taxi fare", text: "In C = 3.50 + 1.20d, the 1.20 means the fare goes up by 1.20 dollars for every extra kilometre." }
+
+  - id: evaluate
+    term: "Evaluate"
+    level: 3
+    meaning: "Make a judgement by weighing up strengths and limitations."
+    tip: "Strengths + limitations + a final judgement. Give evidence for each."
+    criteria: { science: [A, C, D], maths: [D] }
+    tier1:
+      - "One strength of ___ is ___ because ___."
+      - "One limitation of ___ is ___, which means ___."
+      - "Overall, ___ was ___ (reliable / valid / accurate) because ___."
+      - "To improve, I would ___ because ___."
+    tier2:
+      - "A strength of my method was..."
+      - "A limitation was..."
+      - "Overall, I think..."
+    tier3: ["strength", "limitation", "reliable", "valid", "accurate", "however", "overall", "improve", "evidence", "on balance"]
+    models:
+      - { subject: science, context: "Separating mixtures lab", url: "/labs/separating-mixtures/", text: "One limitation was that the sand was still wet when weighed, which made its mass more than 100%, so I would dry it fully before weighing." }
+      - { subject: maths, context: "Real-life model: taxi fare", text: "The model is accurate for short trips, but it does not include waiting time in traffic, so it may give a fare that is too low." }
+
+  - id: discuss
+    term: "Discuss"
+    level: 3
+    meaning: "Give a balanced review of different arguments or factors, with conclusions supported by evidence."
+    tip: "Both sides, then your conclusion with evidence."
+    criteria: { science: [C, D], maths: [D] }
+    tier1:
+      - "On one hand, ___. On the other hand, ___."
+      - "Some people think ___ because ___. However, ___."
+      - "In conclusion, ___ because ___."
+    tier2:
+      - "One argument for this is..."
+      - "However, others may argue..."
+      - "Taking everything into account, ..."
+    tier3: ["on one hand", "on the other hand", "however", "although", "advantage", "disadvantage", "evidence", "in conclusion", "balance"]
+    models:
+      - { subject: science, context: "Separating mixtures: clean water", url: "/resources/grade-6-mixtures-and-separation-companion-lab/", text: "On one hand, filtration is cheap and removes sand from water. On the other hand, it cannot remove dissolved salt, so the water may still be unsafe to drink." }
+      - { subject: maths, context: "Real-life model: taxi fare", text: "On one hand, the linear model is easy to use. On the other hand, real fares may change at night, so it only works in some situations." }
+
+  - id: justify
+    term: "Justify"
+    level: 3
+    meaning: "Give valid reasons or evidence to support an answer or conclusion."
+    tip: "Answer + 'because' + evidence (data, a rule or a check)."
+    criteria: { science: [B, C], maths: [B, D] }
+    tier1:
+      - "I know that ___ because ___."
+      - "This is correct because ___."
+      - "The evidence for this is ___, which shows ___."
+      - "I chose ___ because ___."
+    tier2:
+      - "This is true because..."
+      - "My evidence is..."
+      - "I chose this method because..."
+    tier3: ["because", "evidence", "this shows", "therefore", "so", "the data", "the rule", "I know", "this proves", "supports"]
+    models:
+      - { subject: science, context: "Thirsty Cells task", url: "/resources/thirsty-cells-osmosis-challenge/", text: "I will repeat each concentration three times because this lets me spot anomalies and makes my results more reliable." }
+      - { subject: maths, context: "Expanding brackets", url: "/worksheets/algebra/expanding-brackets/", text: "My answer 3x + 12 is correct because when x = 2, 3(2 + 4) = 18 and 3(2) + 12 = 18." }
+
+  - id: predict
+    term: "Predict"
+    level: 2
+    meaning: "Say what you expect to happen, using a pattern or what you know."
+    tip: "Say what will happen, and give the reason or the pattern."
+    criteria: { science: [B], maths: [B] }
+    tier1:
+      - "I predict that ___ will ___ because ___."
+      - "If ___, then ___."
+      - "The next term will be ___ because ___."
+    tier2:
+      - "I predict that..."
+      - "I expect that..."
+      - "Following the pattern, the 10th term will be..."
+    tier3: ["predict", "expect", "will", "likely", "if", "then", "because", "following the pattern", "probably"]
+    models:
+      - { subject: science, context: "Diffusion lab", url: "/labs/diffusion/", text: "I predict that the dye will spread fastest in the hottest water because the particles move faster at higher temperatures." }
+      - { subject: maths, context: "nth term", url: "/worksheets/algebra/nth-term/", text: "I predict the 10th term will be 31 because the rule is 3n + 1 and 3 × 10 + 1 = 31." }
+
+  - id: suggest
+    term: "Suggest"
+    level: 2
+    meaning: "Propose a possible answer, solution or idea. There may be more than one."
+    tip: "Give a sensible idea and say why it would help."
+    criteria: { science: [C, D], maths: [B, D] }
+    tier1:
+      - "One possible reason is ___."
+      - "I suggest ___ because ___."
+      - "This could be improved by ___, so that ___."
+    tier2:
+      - "A possible explanation is..."
+      - "One way to improve this is..."
+      - "Another possibility might be..."
+    tier3: ["could", "might", "possibly", "perhaps", "one reason", "suggest", "instead", "so that", "improve"]
+    models:
+      - { subject: science, context: "Separating mixtures lab", url: "/labs/separating-mixtures/", text: "One possible reason for the low mass of salt is that some salt solution stayed in the filter paper, so I suggest rinsing the sand with a little water." }
+      - { subject: maths, context: "Real-life model: taxi fare", text: "The company could add a charge for each minute of waiting so that the model matches real fares better." }
+
+  - id: formulate
+    term: "Formulate"
+    level: 3
+    meaning: "Express an idea, question, hypothesis or rule clearly and precisely."
+    tip: "Science: a testable hypothesis with a reason. Maths: a general rule using letters."
+    criteria: { science: [B], maths: [B] }
+    tier1:
+      - "If ___ is increased, then ___ will ___ because ___."
+      - "The rule for the nth term is ___."
+      - "How does ___ affect ___?"
+    tier2:
+      - "My hypothesis is that..."
+      - "The general rule is..."
+      - "My research question is: How does..."
+    tier3: ["if", "then", "because", "hypothesis", "research question", "affect", "general rule", "for any", "n", "always"]
+    models:
+      - { subject: science, context: "Osmosis lab", url: "/labs/osmosis/", text: "If the sucrose concentration is increased, then the potato will lose more mass because more water will move out of the cells by osmosis." }
+      - { subject: maths, context: "nth term", url: "/worksheets/algebra/nth-term/", text: "The rule for the nth term of 4, 7, 10, 13 is 3n + 1." }
+
+  - id: design
+    term: "Design"
+    level: 3
+    meaning: "Produce a plan, model or method for an investigation."
+    tip: "Variables, equipment, numbered steps, safety and how you will record data."
+    criteria: { science: [B] }
+    tier1:
+      - "I will change ___ by ___."
+      - "I will measure ___ using ___."
+      - "I will keep ___ the same by ___."
+      - "I will repeat each test ___ times so that ___."
+    tier2:
+      - "To make it a fair test, ..."
+      - "I will collect data by..."
+      - "The equipment I need is..."
+    tier3: ["independent variable", "dependent variable", "controlled", "measure", "repeat", "fair test", "equipment", "range", "record", "method"]
+    models:
+      - { subject: science, context: "Thirsty Cells task", url: "/resources/thirsty-cells-osmosis-challenge/", text: "I will change the sucrose concentration from 0 to 1.0 mol/dm³, measure the mass of each potato cylinder with a balance, and keep the cylinder size and soaking time the same." }
+
+  - id: present
+    term: "Present"
+    level: 2
+    meaning: "Show information so others can see it, for example in a table or graph."
+    tip: "Choose the right table or graph. Title, labels, units."
+    criteria: { science: [C], maths: [C] }
+    tier1:
+      - "The table shows ___ for each ___."
+      - "I drew a ___ graph with ___ on the x-axis and ___ on the y-axis."
+      - "I chose a ___ because ___."
+    tier2:
+      - "My results are shown in..."
+      - "I chose a line graph because..."
+      - "The axes show..."
+    tier3: ["table", "line graph", "bar chart", "x-axis", "y-axis", "title", "units", "scale", "key", "line of best fit"]
+    models:
+      - { subject: science, context: "Osmosis lab", url: "/labs/osmosis/", text: "I drew a line graph with sucrose concentration on the x-axis and percentage change in mass on the y-axis because both variables are continuous." }
+      - { subject: maths, context: "nth term", url: "/worksheets/algebra/nth-term/", text: "I presented the sequence in a table with the term number n in the first row and the term in the second row." }
+
+  - id: apply
+    term: "Apply"
+    level: 2
+    meaning: "Use what you know to answer a question about a new situation."
+    tip: "Name the idea or rule, then show how it works in this new case."
+    criteria: { science: [A, D], maths: [A, D] }
+    tier1:
+      - "Using the idea of ___, ___."
+      - "In this situation, ___ means that ___."
+      - "I can use ___ to ___."
+    tier2:
+      - "Using what I know about..."
+      - "In this case, ..."
+      - "I applied the rule..."
+    tier3: ["using", "in this case", "applies", "the rule", "the idea of", "so", "therefore", "this situation", "real life"]
+    models:
+      - { subject: science, context: "Osmosis lab", url: "/labs/osmosis/", text: "Using the idea of osmosis, salting a slug makes it lose water because the water moves out to the more concentrated salt." }
+      - { subject: maths, context: "Expanding brackets", url: "/worksheets/algebra/expanding-brackets/", text: "I can use expanding brackets to find the area of a rectangle 5 by (x + 2): 5(x + 2) = 5x + 10." }
+
+  - id: select
+    term: "Select"
+    level: 1
+    meaning: "Choose the best option from a list or group."
+    tip: "Pick one and, if asked, say why it is the best choice."
+    criteria: { science: [B], maths: [A, D] }
+    tier1:
+      - "I selected ___ because ___."
+      - "The best ___ for this is ___."
+      - "I chose ___ instead of ___ because ___."
+    tier2:
+      - "The most suitable equipment is..."
+      - "The best method here is..."
+      - "I selected the formula..."
+    tier3: ["select", "choose", "best", "most suitable", "appropriate", "instead of", "because", "accurate", "efficient"]
+    models:
+      - { subject: science, context: "Separating mixtures lab", url: "/labs/separating-mixtures/", text: "I selected a magnet to separate the iron because iron is magnetic and sand and salt are not." }
+      - { subject: maths, context: "Measuring cells", url: "/resources/measuring-cells-microscope-criterion-c/", text: "I selected the formula actual size = image size ÷ magnification because I knew the image size and the magnification." }
+
+  - id: show
+    term: "Show (show that)"
+    level: 2
+    meaning: "Give the steps in a calculation, or reach a given result without a formal proof."
+    tip: "Write every step on a new line. End with the result you were asked to reach."
+    criteria: { science: [C], maths: [A, C] }
+    tier1:
+      - "___ = ___ (step 1)"
+      - "= ___ (step 2), so ___ = ___ as required."
+      - "Using ___, I get ___, which shows that ___."
+    tier2:
+      - "Starting with the left-hand side, ..."
+      - "Expanding gives..."
+      - "This shows that..."
+    tier3: ["=", "gives", "so", "therefore", "as required", "left-hand side", "right-hand side", "simplify", "step"]
+    models:
+      - { subject: maths, context: "Expanding brackets", url: "/worksheets/algebra/expanding-brackets/", text: "2(x + 3) + 4(x − 1) = 2x + 6 + 4x − 4 = 6x + 2, as required." }
+      - { subject: science, context: "Osmosis lab", url: "/labs/osmosis/", text: "Change in mass = 2.20 − 2.50 = −0.30 g, and −0.30 ÷ 2.50 × 100 = −12%, which shows the cylinder lost 12% of its mass." }
+
+  - id: solve
+    term: "Solve"
+    level: 2
+    meaning: "Find the answer using algebra, numbers or graphs."
+    tip: "Show each step and the operation you used. Check your answer at the end."
+    criteria: { science: [A], maths: [A, D] }
+    tier1:
+      - "First, I ___ both sides to get ___."
+      - "Then, I ___ to get ___."
+      - "So x = ___. Check: ___."
+    tier2:
+      - "To solve this, first..."
+      - "Next, I divide both sides by..."
+      - "Checking my answer, ..."
+    tier3: ["expand", "add", "subtract", "multiply", "divide", "both sides", "collect like terms", "check", "solution", "so"]
+    models:
+      - { subject: maths, context: "Equations with brackets", url: "/worksheets/algebra/equations-with-brackets/", text: "2(x + 5) = 18, so x + 5 = 9 after dividing both sides by 2, and x = 4. Check: 2(4 + 5) = 18." }
+      - { subject: science, context: "Measuring cells", url: "/resources/measuring-cells-microscope-criterion-c/", text: "Actual size = 30 mm ÷ 400 = 0.075 mm, so the cell is 75 µm long." }
+
+  - id: calculate
+    term: "Calculate"
+    level: 2
+    meaning: "Find a number answer, showing the steps of your working."
+    tip: "Formula, numbers in, answer with units. Round sensibly."
+    criteria: { science: [C], maths: [A] }
+    tier1:
+      - "___ = ___ ÷ ___ = ___ ___ (unit)."
+      - "Using the formula ___, I get ___."
+      - "The ___ is ___ to ___ decimal places."
+    tier2:
+      - "Using the formula..."
+      - "Substituting the values, ..."
+      - "The answer, rounded to 1 decimal place, is..."
+    tier3: ["formula", "substitute", "multiply", "divide", "total", "mean", "percentage", "units", "round", "decimal places"]
+    models:
+      - { subject: science, context: "Osmosis lab", url: "/labs/osmosis/", text: "Percentage change = (2.20 − 2.50) ÷ 2.50 × 100 = −12%." }
+      - { subject: maths, context: "Substitution", url: "/worksheets/algebra/substitution/", text: "When d = 10, C = 3.50 + 1.20 × 10 = 15.50 dollars." }
+
+  - id: verify
+    term: "Verify"
+    level: 2
+    meaning: "Give evidence that a result or rule is correct, usually by testing it."
+    tip: "Test the rule with new values and compare with what you found."
+    criteria: { maths: [B, D] }
+    tier1:
+      - "When n = ___, the rule gives ___, which matches ___."
+      - "I tested ___ and got ___, so the rule ___."
+      - "Substituting ___ gives ___, so it is correct."
+    tier2:
+      - "To verify my rule, I tested..."
+      - "This matches my table because..."
+      - "My check shows that..."
+    tier3: ["test", "check", "substitute", "matches", "works", "the same as", "correct", "confirms", "for example"]
+    models:
+      - { subject: maths, context: "nth term", url: "/worksheets/algebra/nth-term/", text: "When n = 5, the rule 3n + 1 gives 16, which matches the 5th term in my table, so the rule works." }
+
+  - id: prove
+    term: "Prove"
+    level: 3
+    meaning: "Use a chain of logical steps to show something is always true."
+    tip: "Use letters for ANY number, not examples. Each step must follow from the last."
+    criteria: { maths: [B] }
+    tier1:
+      - "Let ___ be any ___."
+      - "Then ___ = ___."
+      - "Since ___, it is always ___. This proves that ___."
+    tier2:
+      - "Let n be any whole number..."
+      - "This means that..."
+      - "Therefore, it is always true that..."
+    tier3: ["let", "any", "always", "for all", "since", "then", "therefore", "it follows that", "this proves"]
+    models:
+      - { subject: maths, context: "Algebra unit", url: "/sequences/algebra-unit/", text: "Let n be any whole number. Then n + (n + 1) = 2n + 1. Since 2n is even, 2n + 1 is always odd, so the sum of two consecutive whole numbers is odd." }
+
+# ─────────────────────────────────────────────────────────────────────────── genres
+# icon: a symbol id in static/icons/ink.svg (partial icon.html).
+# activity: a way to show understanding without extended writing.
+#   type order: items are listed in the CORRECT order; the page shuffles them.
+#   type sort:  groups with their items; the page mixes the items for students to sort.
+genres:
+
+  - id: hypothesis
+    title: "Writing a hypothesis"
+    icon: "bulb"
+    subjects: [science]
+    criteria: { science: [B] }
+    purpose: "Say what you think will happen, and why, in a way you can test."
+    tier1:
+      - "If ___ increases, then ___ will ___ because ___."
+      - "If I ___, then ___ will ___. This is because ___."
+      - "I predict that the higher the ___, the ___ the ___, because ___."
+    tier2:
+      - "If the temperature increases, then..."
+      - "I think this will happen because..."
+      - "The science behind my hypothesis is..."
+    tier3: ["if", "then", "because", "increase", "decrease", "the higher", "the lower", "faster", "slower", "particles"]
+    models:
+      - { subject: science, context: "Diffusion lab", url: "/labs/diffusion/", text: "If the water temperature increases, then the dye will spread faster because the particles move faster when they have more energy." }
+    activity:
+      type: order
+      prompt: "Put the strips in order to build a hypothesis."
+      items:
+        - "If the water temperature increases,"
+        - "then the dye will spread faster"
+        - "because the particles have more energy"
+        - "and move faster."
+
+  - id: method
+    title: "Writing method steps"
+    icon: "clipboard"
+    subjects: [science]
+    criteria: { science: [B] }
+    purpose: "Write clear, numbered steps that someone else could follow."
+    tier1:
+      - "1. Measure ___ of ___ using a ___."
+      - "2. Add ___ to ___."
+      - "3. Wait for ___ minutes, then record ___."
+      - "4. Repeat steps ___ to ___ for each ___."
+    tier2:
+      - "First, measure..."
+      - "Next, pour..."
+      - "Repeat this..."
+    tier3: ["measure", "pour", "add", "stir", "heat", "record", "repeat", "using", "carefully", "until"]
+    models:
+      - { subject: science, context: "Separating mixtures lab", url: "/labs/separating-mixtures/", text: "1. Hold a magnet over the mixture to remove the iron filings. 2. Add 50 cm³ of water and stir to dissolve the salt." }
+    activity:
+      type: order
+      prompt: "Put the method in the right order to separate iron, sand and salt."
+      items:
+        - "Use a magnet to remove the iron filings."
+        - "Add water and stir to dissolve the salt."
+        - "Filter the mixture to collect the sand."
+        - "Heat the filtrate gently to evaporate the water."
+        - "Weigh each substance you recovered."
+
+  - id: safety
+    title: "Writing about safety"
+    icon: "eye"
+    subjects: [science]
+    criteria: { science: [B] }
+    purpose: "Name the hazard, say what could happen, and say how you will stay safe."
+    tier1:
+      - "The hazard is ___. It could ___, so I will ___."
+      - "___ can cause ___. To stay safe, I will ___."
+      - "I will wear ___ because ___."
+    tier2:
+      - "One hazard is..."
+      - "To reduce the risk, I will..."
+      - "I will wear eye protection because..."
+    tier3: ["hazard", "risk", "burn", "spill", "eye protection", "tongs", "let it cool", "stand back", "carefully", "so that"]
+    models:
+      - { subject: science, context: "Separating mixtures lab", url: "/labs/separating-mixtures/", text: "The evaporating basin gets very hot and could burn me, so I will let it cool and use tongs." }
+    activity:
+      type: sort
+      prompt: "Sort the cards: is it a hazard or a precaution?"
+      groups:
+        - label: "Hazard (what could hurt you)"
+          items: ["A hot evaporating basin", "Salt solution spitting when nearly dry", "A sharp knife for cutting potato"]
+        - label: "Precaution (what you do to stay safe)"
+          items: ["Use tongs and let it cool", "Wear eye protection and stand back", "Cut away from your hand on a tile"]
+
+  - id: graph-trend
+    title: "Describing a graph or trend"
+    icon: "graph"
+    subjects: [science, maths]
+    criteria: { science: [C], maths: [C, D] }
+    purpose: "Say what the graph shows, with numbers from the graph."
+    tier1:
+      - "As ___ increases, ___ ___."
+      - "Between ___ and ___, ___ rises / falls from ___ to ___."
+      - "The graph levels off at ___ when ___."
+      - "One anomaly is at ___ because it does not fit the trend."
+    tier2:
+      - "The graph shows that as..."
+      - "The steepest part of the graph is..."
+      - "There is an anomaly at..."
+    tier3: ["increases", "decreases", "levels off", "steeply", "gradually", "trend", "anomaly", "from ___ to ___", "positive", "negative"]
+    models:
+      - { subject: science, context: "Heating curve lab", url: "/labs/heating-curve/", text: "The temperature rose steeply from −20 °C to 0 °C, levelled off at 0 °C while the ice melted, then rose again and levelled off at 100 °C while the water boiled." }
+    activity:
+      type: order
+      prompt: "Put the sentences in order to describe the heating curve of ice."
+      items:
+        - "The graph shows the temperature of ice as it is heated."
+        - "At first, the temperature rises steeply from −20 °C."
+        - "It levels off at 0 °C while the ice melts."
+        - "Then it rises again and levels off at 100 °C while the water boils."
+
+  - id: conclusion
+    title: "Conclusion with evidence (CER)"
+    icon: "target"
+    subjects: [science]
+    criteria: { science: [C] }
+    purpose: "Claim (what you found), Evidence (data), Reasoning (the science that explains it)."
+    tier1:
+      - "Claim: My results show that ___."
+      - "Evidence: For example, when ___ was ___, ___ was ___."
+      - "Reasoning: This happens because ___."
+      - "This supports / does not support my hypothesis because ___."
+    tier2:
+      - "In conclusion, ..."
+      - "My data shows that, for example, ..."
+      - "This can be explained by..."
+    tier3: ["claim", "evidence", "reasoning", "my results show", "for example", "this is because", "supports", "hypothesis", "therefore"]
+    models:
+      - { subject: science, context: "Osmosis lab", url: "/labs/osmosis/", text: "My results show that potato loses more mass in stronger sucrose solutions. At 1.0 mol/dm³ it lost the most mass. This is because water moved out of the cells by osmosis." }
+    activity:
+      type: sort
+      prompt: "Sort each card into Claim, Evidence or Reasoning."
+      groups:
+        - label: "Claim"
+          items: ["Potato loses more mass in stronger sucrose solutions."]
+        - label: "Evidence"
+          items: ["In pure water the mass went up, but at 1.0 mol/dm³ it went down the most."]
+        - label: "Reasoning"
+          items: ["Water moves out of the cells by osmosis when the solution outside is more concentrated."]
+
+  - id: evaluate-method
+    title: "Evaluating a method"
+    icon: "scales"
+    subjects: [science]
+    criteria: { science: [C] }
+    purpose: "Strengths, limitations and specific improvements to your method."
+    tier1:
+      - "One strength of my method was ___ because ___."
+      - "One limitation was ___. This affected my results because ___."
+      - "To improve, I would ___ so that ___."
+      - "My results were / were not reliable because ___."
+    tier2:
+      - "My method worked well because..."
+      - "A source of error was..."
+      - "Next time, I would..."
+    tier3: ["strength", "limitation", "reliable", "valid", "accurate", "error", "anomaly", "repeat", "improve", "so that"]
+    models:
+      - { subject: science, context: "Separating mixtures lab", url: "/labs/separating-mixtures/", text: "One limitation was that the sand was still wet when I weighed it, so its mass was too high. To improve, I would dry the sand fully before weighing." }
+    activity:
+      type: sort
+      prompt: "Sort each card: strength, limitation or improvement?"
+      groups:
+        - label: "Strength"
+          items: ["We repeated each test three times.", "We used the same balance for every mass."]
+        - label: "Limitation"
+          items: ["The sand was still wet when we weighed it.", "Some salt stayed in the filter paper."]
+        - label: "Improvement"
+          items: ["Dry the sand in a warm oven before weighing.", "Rinse the filter paper with a little water."]
+
+  - id: maths-pattern
+    title: "Explaining a maths pattern or rule"
+    icon: "abacus"
+    subjects: [maths]
+    criteria: { maths: [B, C] }
+    purpose: "Describe the pattern, write the rule, test it and explain why it works."
+    tier1:
+      - "The pattern goes up by ___ each time."
+      - "The general rule is ___, where n is ___."
+      - "I tested the rule with n = ___ and got ___, which matches."
+      - "The rule works because ___."
+    tier2:
+      - "I noticed that each term..."
+      - "The general rule is..."
+      - "This works because..."
+    tier3: ["term", "term number", "difference", "each time", "general rule", "nth term", "n", "test", "matches", "because"]
+    models:
+      - { subject: maths, context: "nth term", url: "/worksheets/algebra/nth-term/", text: "The sequence goes up by 3 each time, so the rule includes 3n. When n = 1, 3n = 3, but the first term is 4, so the rule is 3n + 1." }
+    activity:
+      type: order
+      prompt: "Put the steps in order to find and check the rule for 4, 7, 10, 13."
+      items:
+        - "The sequence goes up by 3 each time."
+        - "So the rule includes 3n."
+        - "When n = 1, 3n = 3, but the first term is 4, so add 1."
+        - "The rule is 3n + 1."
+        - "Check: when n = 4, 3 × 4 + 1 = 13. It works."
+
+  - id: maths-step
+    title: "Justifying a maths step"
+    icon: "puzzle"
+    subjects: [maths]
+    criteria: { maths: [A, C] }
+    purpose: "Say what you did in each step and why it is allowed."
+    tier1:
+      - "I ___ both sides by ___ to ___."
+      - "I expanded the brackets by multiplying ___ by each term inside."
+      - "I collected like terms: ___ + ___ = ___."
+      - "This step is allowed because ___."
+    tier2:
+      - "In this step, I..."
+      - "I did this so that..."
+      - "To check, I substituted..."
+    tier3: ["both sides", "expand", "multiply", "divide", "collect like terms", "simplify", "inverse operation", "so that", "check", "substitute"]
+    models:
+      - { subject: maths, context: "Equations with brackets", url: "/worksheets/algebra/equations-with-brackets/", text: "I divided both sides by 2 to get x + 5 = 9, because doing the same to both sides keeps the equation balanced." }
+    activity:
+      type: order
+      prompt: "Put the working in order to solve 2(x + 5) = 18."
+      items:
+        - "2(x + 5) = 18"
+        - "x + 5 = 9 (divide both sides by 2)"
+        - "x = 4 (subtract 5 from both sides)"
+        - "Check: 2(4 + 5) = 2 × 9 = 18"
+
+  - id: real-life-model
+    title: "Describing a real-life model (Criterion D)"
+    icon: "globe"
+    subjects: [maths]
+    criteria: { maths: [D] }
+    purpose: "Say what the model shows, use it, and judge whether the answer makes sense in real life."
+    tier1:
+      - "In this situation, ___ represents ___."
+      - "Using the model, when ___ = ___, ___ = ___."
+      - "This answer makes sense / does not make sense because ___."
+      - "One limitation of the model is ___."
+    tier2:
+      - "In my model, the letter d stands for..."
+      - "My answer is reasonable because..."
+      - "The model does not include..."
+    tier3: ["represents", "stands for", "model", "realistic", "reasonable", "accurate", "limitation", "assumption", "in context", "rounded"]
+    models:
+      - { subject: maths, context: "Real-life model: taxi fare", text: "In C = 3.50 + 1.20d, d represents the distance in kilometres. For a 10 km trip, C = 15.50 dollars, which makes sense for a short taxi ride." }
+    activity:
+      type: sort
+      prompt: "Sort the cards about the taxi model C = 3.50 + 1.20d."
+      groups:
+        - label: "What the model shows"
+          items: ["There is a fixed charge of 3.50 dollars.", "Each kilometre adds 1.20 dollars."]
+        - label: "A limitation of the model"
+          items: ["It does not include waiting in traffic.", "Night fares may be higher."]
+
+# ─────────────────────────────────────────────────────────────────────────── word problems
+word_problems:
+  title: "The language of word problems"
+  purpose: "Key words often point to an operation, but always read the whole sentence. Watch the traps."
+  operations:
+    - id: add
+      symbol: "+"
+      label: "Add"
+      colour: "#2E7A4C"
+      words: ["sum", "total", "altogether", "plus", "more than", "increased by", "combined", "in all"]
+      example: { words: "The total of 12 and 8", maths: "12 + 8 = 20" }
+      trap: "'How many more' asks for a difference, so you subtract."
+    - id: subtract
+      symbol: "−"
+      label: "Subtract"
+      colour: "#D9480F"
+      words: ["difference", "minus", "less than", "fewer", "decreased by", "take away", "left", "how many more"]
+      example: { words: "5 less than x", maths: "x − 5" }
+      trap: "'5 less than x' is x − 5, not 5 − x. The order flips."
+    - id: multiply
+      symbol: "×"
+      label: "Multiply"
+      colour: "#1F6FB2"
+      words: ["product", "times", "of", "double", "twice", "triple", "each", "groups of"]
+      example: { words: "20% of 60", maths: "0.2 × 60 = 12" }
+      trap: "'Each' can mean multiply (5 bags, 4 apples each) or divide (12 apples shared, how many each?)."
+    - id: divide
+      symbol: "÷"
+      label: "Divide"
+      colour: "#7B3FBF"
+      words: ["quotient", "share equally", "split", "per", "half", "average", "out of", "how many in each"]
+      example: { words: "120 km in 2 hours, km per hour", maths: "120 ÷ 2 = 60 km/h" }
+      trap: "'Divide 12 by 3' and 'divide 3 into 12' are both 12 ÷ 3."
+    - id: equals
+      symbol: "="
+      label: "Equals"
+      colour: "#A0550C"
+      words: ["is", "gives", "makes", "results in", "is the same as", "equals", "comes to"]
+      example: { words: "Three times a number is 21", maths: "3n = 21" }
+      trap: "'Is greater than' is not equals. It means >."
+    - id: compare
+      symbol: "≥ ≤"
+      label: "Inequalities"
+      colour: "#C0186A"
+      words: ["at least", "at most", "no more than", "no less than", "more than", "fewer than", "minimum", "maximum"]
+      example: { words: "You need at least 5 points", maths: "p ≥ 5" }
+      trap: "'At least 5' includes 5 (≥). 'More than 5' does not include 5 (>)."
+  traps:
+    - "Read the whole sentence: one key word does not always decide the operation."
+    - "Some numbers in the question are extra. Cross out what you do not need."
+    - "Check the units: change cm to m, or minutes to hours, before you calculate."
+    - "Answer the question asked: the change, the new amount, or the total?"
+    - "'Then' often means brackets: 'add 3, then double' is 2(x + 3), not 2x + 3."
+  activity:
+    type: sort
+    prompt: "Sort the key words into the operation they usually mean."
+    groups:
+      - label: "+ Add"
+        items: ["sum", "altogether", "increased by"]
+      - label: "− Subtract"
+        items: ["difference", "fewer", "how many more"]
+      - label: "× Multiply"
+        items: ["product", "twice", "groups of"]
+      - label: "÷ Divide"
+        items: ["share equally", "per", "quotient"]

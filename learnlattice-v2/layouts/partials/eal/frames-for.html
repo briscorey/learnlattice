@@ -1,0 +1,115 @@
+{{- /* Compact, colourful sentence-frames panel for unit pages, labs and tasks. Data: data/eal/frames.yaml.
+
+  Usage (in a layout):
+    {{ partial "eal/frames-for.html" (dict "page" . "subject" "science" "criteria" "BC") }}
+    {{ partial "eal/frames-for.html" (dict "page" . "subject" "maths" "criteria" (slice "B" "C")
+                                         "terms" (slice "describe" "verify" "justify") "genres" (slice "maths-pattern")) }}
+  In Markdown content use the shortcode: {{< eal-frames subject="science" criteria="C" terms="interpret,evaluate" >}}
+
+  Parameters (dict):
+    page      required  the page (.) : loads /css/eal-frames.css and /js/eal-frames.js once per page
+    subject   required  "science" or "maths" ("Science", "Sciences", "Mathematics", "Math" also work)
+    criteria  optional  letters as a string ("BC") or a slice (slice "B" "C"); default: all of A-D
+    terms     optional  command term ids (slice or comma string) to show, in this order; default: every
+                        term tagged with the subject and criteria, lower-order terms first
+    genres    optional  genre ids (slice or comma string), e.g. "conclusion,evaluate-method"; default: none
+    limit     optional  most command terms to show when terms is not given (default 6)
+    title     optional  panel heading (default "Sentence frames")
+    open      optional  true = first item starts open (default true)
+    tier      optional  1, 2 or 3 = start on that tier (default: all three tiers visible)
+  Renders nothing when no frame matches. Unknown term or genre ids fail the build (errorf), so typos are caught.
+*/ -}}
+{{- $F := site.Data.eal.frames -}}
+{{- $page := .page -}}
+{{- if not $page }}{{ errorf "eal/frames-for.html: pass the page as \"page\"" }}{{ end -}}
+{{- $raw := lower (.subject | default "") -}}
+{{- $subj := cond (or (hasPrefix $raw "math") (eq $raw "mathematics")) "maths" (cond (hasPrefix $raw "sci") "science" "") -}}
+{{- if not $subj }}{{ errorf "eal/frames-for.html: subject must be science or maths, got %q" .subject }}{{ end -}}
+{{- $crit := .criteria | default "ABCD" -}}
+{{- if reflect.IsSlice $crit }}{{ $crit = delimit $crit "" }}{{ end -}}
+{{- $crit = upper (string $crit) -}}
+{{- $letters := slice -}}{{- range (split $crit "") }}{{ if in (slice "A" "B" "C" "D") . }}{{ $letters = $letters | append . }}{{ end }}{{ end -}}
+{{- $want := .terms -}}
+{{- if and $want (not (reflect.IsSlice $want)) }}{{ $want = split (replace (string $want) " " "") "," }}{{ end -}}
+{{- $wantG := .genres -}}
+{{- if and $wantG (not (reflect.IsSlice $wantG)) }}{{ $wantG = split (replace (string $wantG) " " "") "," }}{{ end -}}
+{{- $limit := .limit | default 6 -}}
+{{- $title := .title | default "Sentence frames" -}}
+{{- $open := true -}}{{- if eq .open false }}{{ $open = false }}{{ end -}}
+{{- $tier := string (.tier | default "") -}}
+{{- $subjName := cond (eq $subj "maths") "Maths" "Science" -}}
+
+{{- /* pick command terms */ -}}
+{{- $terms := slice -}}
+{{- if $want -}}
+  {{- range $want -}}
+    {{- $id := . -}}{{- $hit := where $F.command_terms "id" $id -}}
+    {{- if not $hit }}{{ errorf "eal/frames-for.html: unknown command term %q (see data/eal/frames.yaml)" $id }}{{ end -}}
+    {{- $terms = $terms | append (index $hit 0) -}}
+  {{- end -}}
+{{- else -}}
+  {{- range sort $F.command_terms "level" -}}
+    {{- $mine := index .criteria $subj | default slice -}}
+    {{- if and $mine (intersect $mine $letters) }}{{ $terms = $terms | append . }}{{ end -}}
+  {{- end -}}
+  {{- $terms = first $limit $terms -}}
+{{- end -}}
+{{- $genres := slice -}}
+{{- range $wantG -}}
+  {{- $id := . -}}{{- $hit := where $F.genres "id" $id -}}
+  {{- if not $hit }}{{ errorf "eal/frames-for.html: unknown genre %q (see data/eal/frames.yaml)" $id }}{{ end -}}
+  {{- $genres = $genres | append (index $hit 0) -}}
+{{- end -}}
+
+{{- if or $terms $genres -}}
+{{- if not ($page.Store.Get "ef-assets") -}}
+  {{- $page.Store.Set "ef-assets" true -}}
+  {{ partial "css.html" (dict "page" $page "href" "/css/eal-frames.css") }}
+  <script src="{{ partialCached "asset.html" "/js/eal-frames.js" "/js/eal-frames.js" }}" defer></script>
+{{- end }}
+<aside class="efp" data-ef-scope aria-label="{{ $title }}">
+  <div class="efp-head">
+    <p class="efp-title">{{ partial "icon.html" "speech" }} {{ $title }}</p>
+    <div class="efp-crit">
+      {{- range index $F.meta.criteria $subj }}{{ if in $letters .letter }}
+      <span class="ef-tag" style="--c:{{ .colour }}" title="{{ .name }}">{{ $subjName }} {{ .letter }}</span>
+      {{- end }}{{ end }}
+    </div>
+  </div>
+  <div class="efp-tierbar" role="group" aria-label="Tier of support" hidden>
+    <button type="button" class="ef-chip" data-tier="" aria-pressed="{{ if not $tier }}true{{ else }}false{{ end }}">All tiers</button>
+    {{- range $F.meta.tiers }}
+    <button type="button" class="ef-chip" data-tier="{{ .tier }}" aria-pressed="{{ if eq $tier (string .tier) }}true{{ else }}false{{ end }}"><b>{{ .tier }}</b>{{ .name }}</button>
+    {{- end }}
+  </div>
+  <div class="efp-list">
+    {{- range $i, $t := $terms }}
+    <details class="efp-item"{{ if and $open (eq $i 0) }} open{{ end }}>
+      <summary><b>{{ .term }}</b><span>{{ .meaning }}</span></summary>
+      <div class="efp-body">
+        {{ partial "eal/frames-tiers.html" (dict "item" . "label" .term) }}
+        {{- $m := where .models "subject" $subj -}}
+        {{- with index $m 0 }}
+        <p class="ef-model"><span class="ef-model-h">Model · {{ .context }}</span><q>{{ .text }}</q></p>
+        {{- end }}
+      </div>
+    </details>
+    {{- end }}
+    {{- range $i, $g := $genres }}
+    <details class="efp-item"{{ if and $open (not $terms) (eq $i 0) }} open{{ end }}>
+      <summary><b>{{ .title }}</b><span>{{ .purpose }}</span></summary>
+      <div class="efp-body">
+        {{ partial "eal/frames-tiers.html" (dict "item" . "label" .title) }}
+        {{- with index .models 0 }}
+        <p class="ef-model"><span class="ef-model-h">Model · {{ .context }}</span><q>{{ .text }}</q></p>
+        {{- end }}
+      </div>
+    </details>
+    {{- end }}
+  </div>
+  <div class="efp-foot">
+    <span class="efp-legend"><span><i style="background:#7B3FBF"></i>1 full frame</span><span><i style="background:#1F6FB2"></i>2 starter</span><span><i style="background:#1D9E75"></i>3 word box</span></span>
+    <a href="/eal/sentence-frames/?subject={{ $subj }}{{ if eq (len $letters) 1 }}&amp;criterion={{ index $letters 0 }}{{ end }}#frames">All sentence frames, print and Word →</a>
+  </div>
+</aside>
+{{- end -}}

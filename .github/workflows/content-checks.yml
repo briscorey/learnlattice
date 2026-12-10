@@ -49,6 +49,7 @@ jobs:
           python3 tests/check_lab_assess.test.py
           python3 tests/review_status.test.py
           python3 tests/page_score.test.py
+          python3 tests/check_eal_frames.test.py
 
       - name: Word packs match their pages (static/downloads/packs, tools/check_packs.py)
         if: always()
@@ -57,6 +58,14 @@ jobs:
       - name: Free sample pack PDF is current with the worksheet engine (tools/gen_sample_pack.py)
         if: always()
         run: python3 tools/gen_sample_pack.py --check
+
+      - name: EAL sentence frames are valid (data/eal/frames.yaml, tools/check_eal_frames.py)
+        if: always()
+        run: python3 tools/check_eal_frames.py -v
+
+      - name: EAL sentence-frame Word sets match frames.yaml (static/downloads/eal, tools/gen_eal_frames.py)
+        if: always()
+        run: python3 tools/gen_eal_frames.py --check
 
       - name: Maths regression checks (data/maths_checks/*.yaml)
         if: always()

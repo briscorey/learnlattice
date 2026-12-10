@@ -1,0 +1,195 @@
+{{- /* /eal/sentence-frames/: tiered sentence frames for every MYP command term in Sciences and Mathematics,
+       writing genres with non-writing options, and the language of word problems. Data: data/eal/frames.yaml.
+       Without JS every card is visible (English only); JS (static/js/eal-frames.js) adds the
+       subject -> criterion -> command term -> tier picker, copy, print and the sort/order activities. */ -}}
+{{ define "head" }}
+{{ partial "css.html" (dict "page" . "href" "/css/eal-frames.css") }}
+{{ end }}
+{{ define "main" }}
+{{- $F := site.Data.eal.frames -}}
+{{- $crit := $F.meta.criteria -}}
+{{- $subjName := dict "science" "Science" "maths" "Maths" -}}
+{{- $levelName := dict "1" "Lower" "2" "Middle" "3" "Higher" -}}
+{{- $dl := "/downloads/eal/" -}}
+<div class="ef" id="ef" data-ef-page>
+
+<section class="ef-hero">
+  <div class="ef-wrap">
+    <a class="ef-back" href="/eal/">← EAL hub</a>
+    <ul class="ef-kicker" aria-label="For">
+      <li style="--k:#7B3FBF">EAL</li><li style="--k:#1F6FB2">ELL</li><li style="--k:#1D9E75">Multilingual learners</li><li style="--k:#C0186A">MYP years 1 to 3</li>
+    </ul>
+    <div class="ef-hero-grid">
+      <div>
+        <h1>Sentence frames that <em>fade</em> as students grow</h1>
+        <p class="ef-sub">Every MYP command term in science and maths, with three tiers of support: a full frame, a starter, then just a word box. Pick a criterion, pick a command term, pick the tier your student needs. Free, no login, prints on A4.</p>
+        <div class="ef-actions">
+          <a class="ef-btn ef-btn-main" href="#frames">Find a frame</a>
+          <a class="ef-btn" href="{{ $dl }}sentence-frames-science.docx" download>{{ partial "icon.html" "note" }} Science set <small>Word</small></a>
+          <a class="ef-btn" href="{{ $dl }}sentence-frames-maths.docx" download>{{ partial "icon.html" "note" }} Maths set <small>Word</small></a>
+          <a class="ef-btn" href="{{ $dl }}sentence-frames-genres.docx" download>{{ partial "icon.html" "note" }} Writing genres + cut-out cards <small>Word</small></a>
+        </div>
+        {{ if templates.Exists "partials/eal/lang-switch.html" }}<div class="ef-lang">{{ partial "eal/lang-switch.html" . }}</div>{{ end }}
+      </div>
+      <figure class="ef-fade" aria-label="The same hypothesis with less support at each tier">
+        <div class="ef-fade-row"><span class="ef-fade-n">1</span><p><b>Full frame</b>If <span class="ef-gap">___</span> increases, then <span class="ef-gap">___</span> will <span class="ef-gap">___</span> because <span class="ef-gw"><span class="ef-gap">___</span>.</span></p></div>
+        <div class="ef-fade-row"><span class="ef-fade-n">2</span><p><b>Starter</b>If the temperature increases, then...</p></div>
+        <div class="ef-fade-row"><span class="ef-fade-n">3</span><p><b>Word box</b>if · then · because · faster · particles</p></div>
+        <figcaption>Same task, same thinking: the support fades, not the challenge.</figcaption>
+      </figure>
+    </div>
+    <div class="ef-toc" role="navigation" aria-label="On this page">
+      <a href="#frames">Command terms</a><a href="#genres">Writing genres</a><a href="#word-problems">Word problems</a><a href="#teachers">For teachers</a>
+    </div>
+  </div>
+</section>
+
+<section class="ef-builder" id="frames">
+  <div class="ef-wrap">
+    <div class="ef-controls" id="ef-controls" hidden>
+      <div class="ef-step">
+        <span class="ef-step-label"><i>1</i> Subject</span>
+        <div class="ef-seg" role="group" aria-label="Subject">
+          <button type="button" data-subj="science" aria-pressed="true">{{ partial "icon.html" "flask" }} Science</button>
+          <button type="button" data-subj="maths" aria-pressed="false">{{ partial "icon.html" "abacus" }} Maths</button>
+        </div>
+      </div>
+      <div class="ef-step">
+        <span class="ef-step-label"><i>2</i> Criterion</span>
+        <div class="ef-chips" role="group" aria-label="Criterion">
+          <button type="button" class="ef-chip" data-crit="" aria-pressed="true" style="--c:#4A5558">All</button>
+          {{- range $s, $list := $crit }}{{ range $list }}
+          <button type="button" class="ef-chip" data-crit="{{ .letter }}" data-for="{{ $s }}" aria-pressed="false" style="--c:{{ .colour }}"{{ if ne $s "science" }} hidden{{ end }}><b>{{ .letter }}</b>{{ .name }}</button>
+          {{- end }}{{ end }}
+        </div>
+      </div>
+      <div class="ef-step">
+        <span class="ef-step-label"><i>3</i> Command term</span>
+        <div class="ef-chips" role="group" aria-label="Command term">
+          <button type="button" class="ef-chip ef-chip-term" data-term="" aria-pressed="true">All</button>
+          {{- range $F.command_terms }}
+          <button type="button" class="ef-chip ef-chip-term" data-term="{{ .id }}" data-science="{{ delimit (.criteria.science | default slice) " " }}" data-maths="{{ delimit (.criteria.maths | default slice) " " }}" aria-pressed="false">{{ .term }}</button>
+          {{- end }}
+        </div>
+      </div>
+      <div class="ef-step">
+        <span class="ef-step-label"><i>4</i> Support</span>
+        <div class="ef-chips ef-tierpick" role="group" aria-label="Tier of support">
+          <button type="button" class="ef-chip" data-tier="" aria-pressed="true">All three tiers</button>
+          {{- range $F.meta.tiers }}
+          <button type="button" class="ef-chip" data-tier="{{ .tier }}" aria-pressed="false"><b>{{ .tier }}</b>{{ .name }}</button>
+          {{- end }}
+        </div>
+      </div>
+    </div>
+    <div class="ef-status">
+      <span id="ef-count" aria-live="polite"><strong>{{ len $F.command_terms }}</strong> command terms</span>
+      <span class="ef-actions">
+        <button type="button" class="ef-btn" data-ef-print="cards" hidden>Print these cards (A4)</button>
+        <button type="button" class="ef-btn" data-ef-link hidden>Copy link to this view</button>
+      </span>
+    </div>
+
+    <div class="ef-cards">
+    {{- range $F.command_terms }}
+      {{- $t := . -}}
+      <article class="ef-card" id="term-{{ .id }}" data-term="{{ .id }}" data-level="{{ .level }}" data-science="{{ delimit (.criteria.science | default slice) " " }}" data-maths="{{ delimit (.criteria.maths | default slice) " " }}">
+        <div class="ef-card-head">
+          <h3 class="ef-term">{{ .term }} <span class="ef-level">{{ index $levelName (string .level) }}</span></h3>
+          <div class="ef-crit">
+            {{- range $s, $list := $crit }}{{ $mine := index $t.criteria $s | default slice }}{{ range $list }}{{ if in $mine .letter }}
+            <span class="ef-tag" data-subj="{{ $s }}" style="--c:{{ .colour }}" title="{{ index $subjName $s }} Criterion {{ .letter }}: {{ .name }}">{{ index $subjName $s }} {{ .letter }}</span>
+            {{- end }}{{ end }}{{ end }}
+          </div>
+          <p class="ef-meaning">{{ .meaning }}</p>
+          <p class="ef-tip"><b>Tip:</b> {{ .tip }}</p>
+        </div>
+        {{ partial "eal/frames-tiers.html" (dict "item" . "label" .term) }}
+        <div class="ef-models">
+          {{- range .models }}
+          <p class="ef-model" data-subject="{{ .subject }}"><span class="ef-model-h">Model · {{ index $subjName .subject }} · {{ .context }}</span><q>{{ .text }}</q>{{ with .url }} <a href="{{ . }}">Open →</a>{{ end }}</p>
+          {{- end }}
+        </div>
+        <div class="ef-card-foot">
+          <button type="button" class="ef-btn" data-ef-copyall hidden>Copy all frames</button>
+          <button type="button" class="ef-btn" data-ef-print="one" hidden>Print this card</button>
+        </div>
+      </article>
+    {{- end }}
+      <p class="ef-empty" id="ef-empty" hidden>No command term matches. Choose "All" in step 2 or 3.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ef-sec" id="genres">
+  <div class="ef-wrap">
+    <div class="ef-sec-h">
+      <div>
+        <h2>Writing genres</h2>
+        <p>Frames for the pieces of writing MYP tasks ask for again and again. Each one has a non-writing option: order or sort the cards first, then write (or stop there).</p>
+      </div>
+    </div>
+    <div class="ef-genres">
+    {{- range $F.genres }}
+      {{- $g := . -}}
+      <article class="ef-genre" id="genre-{{ .id }}" data-subjects="{{ delimit .subjects " " }}">
+        <div class="ef-genre-head">
+          <span class="ef-genre-icon">{{ partial "icon.html" .icon }}</span>
+          <div><h3>{{ .title }}</h3><p>{{ .purpose }}</p></div>
+        </div>
+        <div class="ef-crit" style="padding-top:10px">
+          {{- range $s, $list := $crit }}{{ $mine := index $g.criteria $s | default slice }}{{ range $list }}{{ if in $mine .letter }}
+          <span class="ef-tag" style="--c:{{ .colour }}">{{ index $subjName $s }} {{ .letter }}</span>
+          {{- end }}{{ end }}{{ end }}
+        </div>
+        {{ partial "eal/frames-tiers.html" (dict "item" . "label" .title) }}
+        <div class="ef-models">
+          {{- range .models }}
+          <p class="ef-model"><span class="ef-model-h">Model · {{ .context }}</span><q>{{ .text }}</q>{{ with .url }} <a href="{{ . }}">Open →</a>{{ end }}</p>
+          {{- end }}
+        </div>
+        {{ partial "eal/frames-activity.html" (dict "act" .activity "id" .id) }}
+      </article>
+    {{- end }}
+    </div>
+  </div>
+</section>
+
+{{- with $F.word_problems }}
+<section class="ef-sec" id="word-problems">
+  <div class="ef-wrap">
+    <div class="ef-sec-h">
+      <div>
+        <h2>{{ .title }}</h2>
+        <p>{{ .purpose }} Strong mathematicians can still be stopped by the wording: teach the words, not just the maths.</p>
+      </div>
+    </div>
+    <div class="ef-ops">
+      {{- range .operations }}
+      <article class="ef-op" style="--c:{{ .colour }}">
+        <h3 class="ef-op-h"><span class="ef-op-sym" aria-hidden="true">{{ .symbol }}</span>{{ .label }}</h3>
+        <ul class="ef-words">{{ range .words }}<li>{{ . }}</li>{{ end }}</ul>
+        <p class="ef-op-ex">{{ .example.words }} → <code>{{ .example.maths }}</code></p>
+        <p class="ef-op-trap"><b>Trap:</b> {{ .trap }}</p>
+      </article>
+      {{- end }}
+    </div>
+    <h3 style="margin:22px 0 0">Traps to look for</h3>
+    <ol class="ef-traps">{{ range .traps }}<li>{{ . }}</li>{{ end }}</ol>
+    <div class="ef-wp-act">{{ partial "eal/frames-activity.html" (dict "act" .activity "id" "word-problems") }}</div>
+  </div>
+</section>
+{{- end }}
+
+<section class="ef-sec" id="teachers">
+  <div class="ef-wrap">
+    <div class="ef-notes">{{ .Content }}</div>
+  </div>
+</section>
+
+</div>
+{{ partial "newsletter.html" . }}
+{{ end }}
+{{ define "scripts" }}
+<script src="{{ partialCached "asset.html" "/js/eal-frames.js" "/js/eal-frames.js" }}" defer></script>
+{{ end }}

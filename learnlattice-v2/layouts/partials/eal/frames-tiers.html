@@ -1,0 +1,27 @@
+{{- /* The three tiers of one command term or genre from data/eal/frames.yaml, as coloured panels that fade:
+       1 full frame (solid) -> 2 starter (dashed) -> 3 word box (dotted). Used by layouts/pages/eal-frames.html
+       and layouts/partials/eal/frames-for.html.
+       Params (dict): item = the term or genre map; label = text for copy buttons (e.g. "Explain"). */ -}}
+{{- $item := .item -}}
+{{- $label := .label | default "" -}}
+{{- $tiers := site.Data.eal.frames.meta.tiers -}}
+{{- $copyIcon := `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>` -}}
+<div class="ef-tiers">
+{{- range $tiers }}
+  {{- $n := int .tier -}}
+  {{- $vals := index $item (printf "tier%d" $n) -}}
+  <section class="ef-tier ef-t{{ $n }}" data-tier="{{ $n }}" aria-label="Tier {{ $n }}: {{ .name }}">
+    <h4 class="ef-tier-h"><span class="ef-meter" aria-hidden="true">{{ range seq 3 }}<i{{ if gt . (sub 4 (int $n)) }} class="off"{{ end }}></i>{{ end }}</span>{{ $n }} {{ .name }} <small>{{ .short }}</small></h4>
+    {{- if eq $n 3 }}
+    <ul class="ef-words">{{ range $vals }}<li>{{ replaceRE `___([.,;:?!)]?)` `<span class="ef-gw"><span class="ef-gap">___</span>$1</span>` (. | htmlEscape) | safeHTML }}</li>{{ end }}</ul>
+    {{- else }}
+    <ul class="ef-list">
+      {{- range $vals }}
+      <li><span>{{ replaceRE `___([.,;:?!)]?)` `<span class="ef-gw"><span class="ef-gap">___</span>$1</span>` (. | htmlEscape) | safeHTML }}</span><button type="button" class="ef-copy" data-copy="{{ . }}" aria-label="Copy: {{ . }}" title="Copy">{{ $copyIcon | safeHTML }}</button></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </section>
+{{- end }}
+</div>
+{{- /**/ -}}

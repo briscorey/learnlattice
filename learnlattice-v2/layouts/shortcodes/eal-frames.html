@@ -1,0 +1,7 @@
+{{- /* Sentence-frames panel in Markdown: {{< eal-frames subject="science" criteria="BC" terms="describe,explain" genres="conclusion" limit="4" title="Language help" tier="1" >}}
+       All parameters are optional except subject; they are passed to layouts/partials/eal/frames-for.html (see its header). */ -}}
+{{- $d := dict "page" .Page "subject" (.Get "subject") -}}
+{{- range $k := slice "criteria" "terms" "genres" "title" "tier" -}}{{- with $.Get $k }}{{ $d = merge $d (dict $k .) }}{{ end -}}{{- end -}}
+{{- with .Get "limit" }}{{ $d = merge $d (dict "limit" (int .)) }}{{ end -}}
+{{- with .Get "open" }}{{ $d = merge $d (dict "open" (eq . "true")) }}{{ end -}}
+{{- partial "eal/frames-for.html" $d -}}
