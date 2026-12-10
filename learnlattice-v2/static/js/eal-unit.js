@@ -131,7 +131,7 @@
     var tr = {};
     c.querySelectorAll('.eu-tr [data-l]').forEach(function (s) { tr[s.getAttribute('data-l')] = s.textContent.trim(); });
     return {
-      id: c.getAttribute('data-id'), tier: c.getAttribute('data-tier'), pic: c.getAttribute('data-pic') === '1',
+      id: c.getAttribute('data-id'), picid: c.getAttribute('data-picid') || '', tier: c.getAttribute('data-tier'), pic: c.getAttribute('data-pic') === '1',
       term: txt(c, '.eu-term'), pos: txt(c, '.eu-pos'), def: txt(c, '.eu-def'),
       example: (c.querySelector('.eu-ex') ? c.querySelector('.eu-ex').lastChild.textContent.trim() : ''),
       family: [].map.call(c.querySelectorAll('.eu-fam-w'), function (s) { return s.textContent.trim(); }),
@@ -265,7 +265,8 @@
         ui.score.textContent = '⭐ ' + score + ' / ' + rounds.length;
         ui.bar.style.width = (r / rounds.length * 100) + '%';
         var w = rounds[r];
-        var others = shuffle(words.filter(function (x) { return x !== w; })).slice(0, Math.min(3, words.length - 1));
+        var others = [], seenPic = {}; seenPic[w.picid] = 1;
+        shuffle(words.filter(function (x) { return x !== w && x.term !== w.term; })).forEach(function (x) { if (others.length < 3 && !(x.picid && seenPic[x.picid])) { seenPic[x.picid] = 1; others.push(x); } });
         var opts = shuffle([w].concat(others));
         var usePics = opts.every(function (o) { return o.pic; });
         panel.querySelector('.eu-ginstr').textContent = usePics ? 'Which picture shows this word?' : 'Which meaning matches this word?';

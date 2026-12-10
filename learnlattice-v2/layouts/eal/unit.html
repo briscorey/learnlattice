@@ -112,7 +112,7 @@
         {{- $t := . -}}
         {{- $tier := index (where $tiers "n" (int (.tier | default 3))) 0 -}}
         {{- $hasPic := and .picture (templates.Exists (printf "partials/eal/pics/%s.html" .picture)) -}}
-        <li class="eu-card eu-t{{ $tier.n }}" id="w-{{ .id }}" data-id="{{ .id }}" data-tier="{{ $tier.n }}" data-pic="{{ cond $hasPic 1 0 }}" data-search="{{ lower (delimit (slice .term (delimit (.family | default slice) " ") .def) " ") }}">
+        <li class="eu-card eu-t{{ $tier.n }}" id="w-{{ .id }}" data-id="{{ .id }}" data-tier="{{ $tier.n }}" data-pic="{{ cond $hasPic 1 0 }}" data-picid="{{ .picture }}" data-search="{{ lower (delimit (slice .term (delimit (.family | default slice) " ") .def) " ") }}">
           <div class="eu-card-pic" aria-hidden="true">{{ if $hasPic }}{{ partial (printf "eal/pics/%s.html" .picture) $t }}{{ else }}{{ partial "eal/pic-fallback.html" (dict "term" .term "tier" $tier.n) }}{{ end }}</div>
           <div class="eu-card-body">
             <div class="eu-card-top">

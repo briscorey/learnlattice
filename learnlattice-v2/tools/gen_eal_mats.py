@@ -228,7 +228,7 @@ class MatWriter:
         col, tint, name, what = TIERS.get(n, TIERS[3])
         return col, tint, name.format(Subj=self.subj.capitalize(), subj=self.subj), what.format(subj=self.subj)
 
-    def _band(self, title, sub):
+    def _band(self, title, sub, idea=True):
         u = self.unit
         band = self._table(1, [self.width], borders=None)
         c = band.cell(0, 0)
@@ -237,6 +237,8 @@ class MatWriter:
         self._run(p, title, size=18, bold=True, colour="FFFFFF")
         p2 = c.add_paragraph()
         self._run(p2, sub, size=9.5, bold=True, colour="FFFFFF")
+        if not idea:
+            return
         idea = self.doc.add_paragraph()
         idea.paragraph_format.space_before = self.Pt(6)
         idea.paragraph_format.space_after = self.Pt(4)
@@ -253,7 +255,7 @@ class MatWriter:
             col, _, name, _ = self._tier({"tier": n})
             self._run(key, "■ ", size=10, colour=col)
             self._run(key, name + "     ", size=8.5, bold=True, colour=col)
-        widths = [2.1, 4.1, 8.4, 3.8]
+        widths = [1.6, 3.9, 10.0, 2.9]
         t = self._table(len(terms) + 1, widths)
         hdr = t.rows[0]
         self._header_row(hdr)
@@ -262,16 +264,16 @@ class MatWriter:
             self._run(c.paragraphs[0], h, size=8.5, bold=True, colour=self.gp.MUTED)
         for i, term in enumerate(terms, 1):
             row = t.rows[i]
-            self._row_height(row, 0.78)
+            self._row_height(row, 0.62)
             col, tint, _, _ = self._tier(term)
             draw, word, meaning, mine = row.cells
             self._cell_border(word, left=(24, col))
             self._shade(word, tint)
             p = word.paragraphs[0]
-            self._run(p, str(term["term"]), size=11, bold=True, colour=col)
+            self._run(p, str(term["term"]), size=10.5, bold=True, colour=col)
             if term.get("pos"):
-                self._run(word.add_paragraph(), str(term["pos"]), size=7.5, italic=True, colour=self.gp.MUTED)
-            self._run(meaning.paragraphs[0], str(term.get("def", "")), size=9)
+                self._run(p, "  " + str(term["pos"]), size=7, italic=True, colour=self.gp.MUTED)
+            self._run(meaning.paragraphs[0], str(term.get("def", "")), size=8.5)
         tip = self.doc.add_paragraph()
         tip.paragraph_format.space_before = self.Pt(5)
         self._run(tip, "Draw a small picture for each word. Write the word in your own language if it helps. Tick the words you can explain.",
@@ -279,8 +281,9 @@ class MatWriter:
 
         # page 2: teacher copy with translations
         self.doc.add_page_break()
-        self._band("Teacher copy: home-language words", "Chinese (Simplified and Traditional), Korean, Japanese  ·  %s" % u.get("title"))
+        self._band("Teacher copy: home-language words", "Chinese (Simplified and Traditional), Korean, Japanese  ·  %s" % u.get("title"), idea=False)
         note = self.doc.add_paragraph()
+        note.paragraph_format.space_before = self.Pt(5)
         note.paragraph_format.space_after = self.Pt(5)
         self._run(note, "These are the usual school terms for each word. Please check them with a native speaker or a colleague before sharing, "
                         "and show them only when a student needs them: English stays the main language.", size=8.5, italic=True, colour=self.gp.MUTED)
@@ -295,11 +298,11 @@ class MatWriter:
             self._run(c.paragraphs[0], head, size=9, bold=True, colour=self.gp.MUTED, east=(font, lang))
         for i, term in enumerate(terms, 1):
             row = t.rows[i]
-            self._row_height(row, 0.6)
+            self._row_height(row, 0.5)
             col, _, _, _ = self._tier(term)
-            self._run(row.cells[0].paragraphs[0], str(term["term"]), size=10, bold=True, colour=col)
+            self._run(row.cells[0].paragraphs[0], str(term["term"]), size=9.5, bold=True, colour=col)
             for c, (k, head, font, lang) in zip(row.cells[1:], LANGS):
-                self._run(c.paragraphs[0], str(term.get(k) or ""), size=10.5, east=(font, lang))
+                self._run(c.paragraphs[0], str(term.get(k) or ""), size=9.5, east=(font, lang))
         how = self.doc.add_paragraph()
         how.paragraph_format.space_before = self.Pt(8)
         self._run(how, "Three ways to use the mat", size=11, bold=True, colour=self.colour)
