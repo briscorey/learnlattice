@@ -1,0 +1,7 @@
+{{- /* Units of data/eal/units.yaml that have a word list (data/eal/terms/<id>.yaml) and therefore a page at /eal/<id>/. */ -}}
+{{- $out := slice -}}
+{{- with site.Data.eal -}}
+  {{- $terms := .terms | default dict -}}
+  {{- range .units | default slice -}}{{- if index $terms .id -}}{{- $out = $out | append . -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- return $out -}}

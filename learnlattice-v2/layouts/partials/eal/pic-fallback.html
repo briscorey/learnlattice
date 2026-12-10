@@ -1,0 +1,4 @@
+{{- /* Picture for a word whose drawing (layouts/partials/eal/pics/<picture>.html) is not there yet: the first letter on a
+       soft tile in the word's tier colour. Same 64x64 viewBox as the real pictures. (dict "term" "filtration" "tier" 3) */ -}}
+{{- $l := upper (substr .term 0 1) -}}
+<svg class="eu-fallback eu-fb-t{{ .tier }}" viewBox="0 0 64 64" width="64" height="64" focusable="false"><rect x="4" y="4" width="56" height="56" rx="16" class="eu-fb-bg"/><circle cx="50" cy="14" r="5" class="eu-fb-dot"/><circle cx="14" cy="52" r="3.5" class="eu-fb-dot"/><text x="32" y="43" text-anchor="middle" class="eu-fb-l">{{ $l }}</text></svg>

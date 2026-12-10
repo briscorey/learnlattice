@@ -1,0 +1,15 @@
+{{- /* schema.org DefinedTermSet for an EAL unit word page: (dict "page" . "u" (partial "eal/unit-data.html" .)). */ -}}
+{{- $p := .page -}}{{- $unit := .u.unit -}}
+{{- $set := $p.Permalink -}}
+{{- $items := slice -}}
+{{- range .u.terms -}}
+  {{- $alt := slice -}}
+  {{- $t := . -}}
+  {{- range slice (dict "k" "zh_hans" "l" "zh-Hans") (dict "k" "zh_hant" "l" "zh-Hant") (dict "k" "ko" "l" "ko") (dict "k" "ja" "l" "ja") -}}
+    {{- with index $t .k }}{{ $alt = $alt | append . }}{{ end -}}
+  {{- end -}}
+  {{- $items = $items | append (dict "@type" "DefinedTerm" "@id" (printf "%s#w-%s" $set $t.id) "name" $t.term "description" $t.def "alternateName" $alt "inDefinedTermSet" $set) -}}
+{{- end -}}
+{{- $grades := slice -}}{{- range $unit.grades }}{{ $grades = $grades | append (printf "Grade %v" .) }}{{ end -}}
+{{- $ld := dict "@context" "https://schema.org" "@type" "DefinedTermSet" "@id" $set "name" (printf "%s: EAL vocabulary and word mat" $unit.title) "description" ($p.Params.seo_description | default $p.Description) "inLanguage" "en" "educationalLevel" (delimit $grades ", ") "about" $unit.subject "isAccessibleForFree" true "publisher" (dict "@type" "Organization" "name" "LearnLattice" "url" site.BaseURL) "hasDefinedTerm" $items -}}
+{{- return (jsonify $ld) -}}
