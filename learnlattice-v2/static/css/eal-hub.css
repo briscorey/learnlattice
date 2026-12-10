@@ -168,7 +168,7 @@ html.dark .eh-unit-icon,html.dark .eh-unit h3 a,html.dark .eh-unit-go{color:var(
 html.dark .eh-unit-big span{color:var(--uc2)}
 .eh-unit-words{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .eh-unit-words li{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:12px;border:1.5px solid var(--eh-line);background:var(--eh-soft);min-width:0}
-.eh-w-pic{width:30px;height:30px;flex-shrink:0;display:flex}
+.eh-w-pic{width:30px;height:30px;flex-shrink:0;display:flex;--eal-pic-bg:var(--eh-soft)}
 .eh-w-pic svg{width:100%;height:100%}
 .eh-w-txt{display:flex;flex-direction:column;min-width:0;flex:1}
 .eh-w-term{font-weight:700;font-size:14px;line-height:1.2;overflow-wrap:break-word;hyphens:auto}

@@ -12,7 +12,7 @@
 {{ define "main" }}
 {{- $units := partial "eal-hub/units.html" . -}}
 {{- $nTerms := 0 -}}{{- range $units }}{{ $nTerms = add $nTerms (len .terms) }}{{ end -}}
-{{- $ink := dict "🧪" "testtube" "🔬" "microscope" "⚛️" "atom" "⚛" "atom" "🧮" "abacus" "🧬" "dna" "💧" "drop" "📐" "ruler" "🧲" "magnet" "🌱" "seedling" "🔢" "abacus" -}}
+{{- $ink := dict "🧊" "beaker" "🧪" "testtube" "🔬" "microscope" "⚛️" "atom" "⚛" "atom" "🧮" "abacus" "🧬" "dna" "💧" "drop" "📐" "ruler" "🧲" "magnet" "🌱" "seedling" "🔢" "abacus" -}}
 {{- $langs := slice (dict "k" "zh_hans" "l" "zh-Hans") (dict "k" "zh_hant" "l" "zh-Hant") (dict "k" "ko" "l" "ko") (dict "k" "ja" "l" "ja") -}}
 
 <div class="eh">
