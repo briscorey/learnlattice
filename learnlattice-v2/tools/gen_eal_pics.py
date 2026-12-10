@@ -581,6 +581,16 @@ P["show"] = svg(rect(10, 4, 44, 56, rx=4, fill=SALT, op=0.6) +
                         for (y, w) in ((18, 18), (32, 14), (46, 20))))
 
 
+# More pictures live in tools/eal_pics/<unit-or-group>.py, one file per batch of units, so several people can
+# add units without editing this file. Each file runs with this module's helpers and P in scope and adds P[...] entries.
+_EXTRA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "eal_pics")
+if os.path.isdir(_EXTRA):
+    for _f in sorted(os.listdir(_EXTRA)):
+        if _f.endswith(".py") and not _f.startswith("_"):
+            with open(os.path.join(_EXTRA, _f), encoding="utf-8") as _h:
+                exec(compile(_h.read(), os.path.join(_EXTRA, _f), "exec"), globals())
+
+
 def main(root):
     out = os.path.join(root, "layouts", "partials", "eal", "pics")
     os.makedirs(out, exist_ok=True)
