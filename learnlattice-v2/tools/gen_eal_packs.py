@@ -48,6 +48,7 @@ HASH_PREFIX = "learnlattice-eal-pack source="
 KEYWORDS_TITLE = "Key words for this task"
 FRAMES_TITLE = "Sentence help"
 SHOW_TITLE = "Show it without writing"
+OTHER_EXAMPLE = "Practise the language with a different example"
 APPENDIX_TITLE = "EAL support"
 
 TIERS = {  # same colours and names as tools/gen_eal_mats.py and static/css/eal-unit.css
@@ -343,6 +344,30 @@ def part_support(sec, model, frames):
             "criterion": part_criterion(sec, model), "activity": (genre or {}).get("activity")}
 
 
+def activity_fit(genre, units, model):
+    """Where a genre's "show it" activity comes from, judged by its worked example (frames.yaml `models`, whose url
+    is the lab or task the activity is drawn from): "unit" when that url is one of the page's units' links (or the page
+    itself), "subject" when the example is only from the same subject, None when neither fits."""
+    if not (genre or {}).get("activity"):
+        return None
+    subj = "science" if model.is_science() else "maths"
+    urls = {"/resources/%s/" % model.slug}
+    for u, _ in units:
+        for link in u.get("links") or []:
+            if isinstance(link, dict) and link.get("url"):
+                urls.add(str(link["url"]))
+    examples = genre.get("models") or []
+    if any(str(m.get("url") or "") in urls for m in examples):
+        return "unit"
+    if any(m.get("subject") == subj for m in examples):
+        return "subject"
+    return None
+
+
+def example_context(genre):
+    return next((str(m.get("context")) for m in genre.get("models") or [] if m.get("context")), "")
+
+
 def scramble(items):
     """A fixed, never-identity order for cards (so the docx is reproducible)."""
     order = sorted(range(len(items)), key=lambda i: hashlib.sha1(items[i].encode()).hexdigest())
@@ -406,6 +431,7 @@ class EalWriter(gp.DocxWriter):
         self.bolded = set()
         self._bolding = False
         self.show_answers = []
+        self.off_topic_used = False  # at most one "different example" activity per pack
         self.subj = "science" if model.is_science() else "maths"
         super().__init__(model)
         cp = self.doc.core_properties
@@ -605,8 +631,12 @@ class EalWriter(gp.DocxWriter):
             sup = part_support(sec, self.m, self.frames)
             if sup:
                 self.frames_box(sec, sup)
-                if sup["activity"]:
+                fit = activity_fit(sup["genre"], self.units, self.m)
+                if fit == "unit":
                     self.show_box(sec, sup)
+                elif fit == "subject" and not self.off_topic_used:
+                    self.off_topic_used = True
+                    self.show_box(sec, sup, other=True)
         finally:
             self._bolding = was
 
@@ -642,18 +672,24 @@ class EalWriter(gp.DocxWriter):
             self.run(q, "Swap these for a starter: “%s”" % sup["starter"], size=9, italic=True, colour=gp.MUTED)
         self.para("", after=4)
 
-    def show_box(self, sec, sup):
+    def show_box(self, sec, sup, other=False):
+        """other=True: the activity's example is from another unit of the same subject: smaller, and labelled."""
         act, genre = sup["activity"], sup["genre"]
         letters = "ABCDEFGHIJKLMNOP"
-        t, cell = self.side_box(SHOW_C, SHOW_TINT)
+        self.fs = 0.88 if other else 1.0
+        t, cell = self.side_box(SHOW_C, "F3F7F5" if other else SHOW_TINT)
         self._no_split(t.rows[0])
         p = self.tight(cell.paragraphs[0], after=2, line=1.0)
         self.run(p, SHOW_TITLE.upper(), size=9, bold=True, colour=SHOW_C)
-        self.run(p, "   ·   practise the language first", size=9, colour=gp.MUTED)
+        if other:
+            ctx = example_context(genre)
+            self.run(p, "   ·   " + OTHER_EXAMPLE + (" (%s)" % ctx if ctx else ""), size=8.5, italic=True, colour=gp.MUTED)
+        else:
+            self.run(p, "   ·   practise the language first", size=9, colour=gp.MUTED)
         q = self.tight(cell.add_paragraph(), after=4, line=1.1)
-        self.run(q, str(act.get("prompt", "")), size=10.5, bold=True)
+        self.run(q, str(act.get("prompt", "")), size=10.5 * self.fs, bold=True)
         how = "Write the letters" if act.get("type") == "order" else "Write each letter in the right column"
-        self.run(q, "  %s, or cut out the cards." % how, size=10, colour=gp.MUTED)
+        self.run(q, "  %s, or cut out the cards." % how, size=10 * self.fs, colour=gp.MUTED)
         if act.get("type") == "order":
             items = [str(x) for x in act.get("items") or []]
             order = scramble(items)
@@ -703,8 +739,8 @@ class EalWriter(gp.DocxWriter):
         q.paragraph_format.left_indent = self.Cm(0.8)
         q.paragraph_format.first_line_indent = self.Cm(-0.8)
         q.paragraph_format.tab_stops.add_tab_stop(self.Cm(0.8))
-        self.run(q, " %s \t" % letter, size=10, bold=True, colour=SHOW_C)
-        self.run(q, text, size=10.5)
+        self.run(q, " %s \t" % letter, size=10 * getattr(self, "fs", 1.0), bold=True, colour=SHOW_C)
+        self.run(q, text, size=10.5 * getattr(self, "fs", 1.0))
 
     # ---- teacher appendix
     def after_teacher(self):

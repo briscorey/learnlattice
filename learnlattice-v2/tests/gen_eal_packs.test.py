@@ -183,6 +183,16 @@ class DataTest(unittest.TestCase):
         self.assertEqual(b["activity"]["type"], "order")
         self.assertEqual(b["criterion"], "B")
 
+    def test_activity_fit(self):
+        genres = {g["id"]: g for g in self.frames["genres"]}
+        units = ge.units_with_terms(self.fm, self.root)
+        pattern = genres["maths-pattern"]                      # its example is /worksheets/algebra/nth-term/
+        self.assertEqual(ge.activity_fit(pattern, units, self.model), "subject")
+        units[0][0]["links"] = [{"label": "nth term", "url": "/worksheets/algebra/nth-term/"}]
+        self.assertEqual(ge.activity_fit(pattern, units, self.model), "unit")
+        self.assertIsNone(ge.activity_fit(genres["conclusion"], units, self.model))   # science example on a maths page
+        self.assertIsNone(ge.activity_fit({"models": []}, units, self.model))            # no activity at all
+
     def test_scramble(self):
         items = ["one", "two", "three", "four"]
         o = ge.scramble(items)
@@ -237,6 +247,7 @@ class EndToEndTest(unittest.TestCase):
         self.assertEqual(student.count(ge.FRAMES_TITLE.upper()), 2)
         self.assertIn("The pattern goes up by ", student)       # maths-pattern tier 1 frame
         self.assertIn(ge.SHOW_TITLE.upper(), student)
+        self.assertIn(ge.OTHER_EXAMPLE, student)                # the nth-term example is not from this unit
         self.assertNotIn("正方形", student)                        # translations stay in the teacher appendix
         teacher = text.split("Part 2: Teacher notes")[1]
         self.assertIn("正方形", teacher)
@@ -282,6 +293,11 @@ class EndToEndTest(unittest.TestCase):
             self.assertIn(ge.KEYWORDS_TITLE, text, s)
             self.assertIn(ge.FRAMES_TITLE.upper(), text, s)
             self.assertTrue(is_subsequence(student_lines(gp.docx_text(npth)), student_lines(text)), s)
+            student = text.split("Part 2: Teacher notes")[0]
+            self.assertLessEqual(student.count(ge.OTHER_EXAMPLE), 1, s)   # never more than one off-topic activity
+            # every activity shown is either from the page's unit or the single labelled one
+            self.assertEqual(student.count(ge.SHOW_TITLE.upper()),
+                             student.count("practise the language first") + student.count(ge.OTHER_EXAMPLE), s)
 
 
 if __name__ == "__main__":
