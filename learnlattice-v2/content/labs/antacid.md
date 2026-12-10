@@ -24,4 +24,5 @@ worksheet:
   table: ["Remedy", "Acid added (cm³)", "pH", "Indicator colour", "Price per tablet ($)"]
   xaxis: "Volume of acid added (cm³)"
   yaxis: "pH"
+eal_unit: "acids-and-alkalis"
 ---

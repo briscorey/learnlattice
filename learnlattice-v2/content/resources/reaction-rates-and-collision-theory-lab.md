@@ -135,6 +135,7 @@ summary_card:
     - "Balance, cotton wool"
     - "Stopwatch, eye protection"
 pack_docx: /downloads/packs/reaction-rates-and-collision-theory-lab.docx
+eal_unit: "chemical-reactions"
 ---
 
 ## The Hook

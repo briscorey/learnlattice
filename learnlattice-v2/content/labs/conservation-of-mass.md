@@ -24,4 +24,5 @@ worksheet:
   table: ["Reaction", "Container", "Time (s)", "Mass (g)", "Change in mass (g)"]
   xaxis: "Time (s)"
   yaxis: "Change in mass (g)"
+eal_unit: "chemical-reactions"
 ---

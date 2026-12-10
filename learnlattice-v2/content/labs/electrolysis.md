@@ -23,4 +23,5 @@ worksheet:
   table: ["Electrodes", "Current (A)", "Time (min)", "Charge (C)", "Cathode change (g)", "Anode change (g)"]
   xaxis: "Charge passed (C)"
   yaxis: "Mass gained by the cathode (g)"
+eal_unit: "chemical-reactions"
 ---

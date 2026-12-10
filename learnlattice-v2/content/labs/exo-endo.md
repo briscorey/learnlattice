@@ -24,4 +24,5 @@ worksheet:
   xaxis: "Temperature change"
   yaxis: "Biggest change in temperature (°C)"
   bars: true
+eal_unit: "chemical-reactions"
 ---

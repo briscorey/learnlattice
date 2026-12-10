@@ -119,6 +119,7 @@ summary_card:
     - "Design a clean, repeated, safe flame test, then run it"
   level_top: "Explains colours with electrons, controls contamination with a blank, and plans for the look-alike reds with a spectroscope"
 pack_docx: /downloads/packs/mystery-fireworks-flame-test-challenge.docx
+eal_unit: "chemical-reactions"
 ---
 
 ## The Hook

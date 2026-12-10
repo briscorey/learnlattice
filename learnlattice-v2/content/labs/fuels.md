@@ -22,4 +22,5 @@ worksheet:
   table: ["Fuel", "Shield", "Burner before (g)", "Burner after (g)", "Fuel burned (g)", "Temperature rise (°C)", "Energy (kJ/g)"]
   xaxis: "Carbon atoms in the fuel molecule"
   yaxis: "Energy released (kJ/g)"
+eal_unit: "chemical-reactions"
 ---

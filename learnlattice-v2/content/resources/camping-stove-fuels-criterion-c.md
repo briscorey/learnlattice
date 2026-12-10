@@ -118,6 +118,7 @@ summary_card:
     - "Test the 'equal steps' hypothesis and track the lost energy"
   level_top: "Finds 6.80 to 10.90 kJ/g in shrinking steps, about 30% of the data book, and explains both"
 pack_docx: /downloads/packs/camping-stove-fuels-criterion-c.docx
+eal_unit: "chemical-reactions"
 ---
 
 ## The Hook
