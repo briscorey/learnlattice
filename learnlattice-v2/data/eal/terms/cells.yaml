@@ -1,0 +1,485 @@
+# Cells: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match /labs/microscope/, /labs/osmosis/, the measuring-cells and Thirsty Cells tasks and Cell Explorer.
+# Translations are headword-only and need owner / native-speaker review (review: true).
+# "compare" is in the separating-mixtures bank; "mass" is in the separating-mixtures bank.
+
+# ---------- Tier 3: technical science words ----------
+- id: cell
+  term: cell
+  pos: noun
+  tier: 3
+  def: "The smallest living unit. All living things are made of cells."
+  example: "Your body is made of billions of cells."
+  confusion: "In everyday English, a cell can also be a battery, a phone or a prison room."
+  picture: cell
+  zh_hans: "细胞"
+  zh_hant: "細胞"
+  ko: "세포"
+  ja: "細胞"
+  review: true
+
+- id: organelle
+  term: organelle
+  pos: noun
+  tier: 3
+  def: "A small part inside a cell that has a special job."
+  example: "Mitochondria and ribosomes are organelles."
+  picture: organelle
+  zh_hans: "细胞器"
+  zh_hant: "胞器"
+  ko: "세포 소기관"
+  ja: "細胞小器官"
+  note: "Mainland says 细胞器; Taiwan says 胞器 (Hong Kong also 細胞器)."
+  review: true
+
+- id: nucleus
+  term: nucleus
+  pos: noun
+  tier: 3
+  def: "The part of a cell that holds DNA and controls the cell."
+  example: "The stain made the nucleus look dark blue."
+  family: [nuclei]
+  picture: nucleus
+  zh_hans: "细胞核"
+  zh_hant: "細胞核"
+  ko: "핵"
+  ja: "核"
+  review: true
+
+- id: cell-membrane
+  term: cell membrane
+  pos: noun
+  tier: 3
+  def: "The thin layer around a cell that controls what goes in and out."
+  example: "Water moves through the cell membrane by osmosis."
+  confusion: "Every cell has a membrane. Plant cells also have a cell wall outside it."
+  picture: cell-membrane
+  zh_hans: "细胞膜"
+  zh_hant: "細胞膜"
+  ko: "세포막"
+  ja: "細胞膜"
+  review: true
+
+- id: cytoplasm
+  term: cytoplasm
+  pos: noun
+  tier: 3
+  def: "The jelly inside a cell where many chemical reactions happen."
+  example: "The organelles sit in the cytoplasm."
+  picture: cytoplasm
+  zh_hans: "细胞质"
+  zh_hant: "細胞質"
+  ko: "세포질"
+  ja: "細胞質"
+  review: true
+
+- id: cell-wall
+  term: cell wall
+  pos: noun
+  tier: 3
+  def: "A strong layer outside the membrane of a plant cell that gives support."
+  example: "The onion cells had thick cell walls, like bricks in a wall."
+  confusion: "Animal cells do not have a cell wall."
+  picture: cell-wall
+  zh_hans: "细胞壁"
+  zh_hant: "細胞壁"
+  ko: "세포벽"
+  ja: "細胞壁"
+  review: true
+
+- id: chloroplast
+  term: chloroplast
+  pos: noun
+  tier: 3
+  def: "A green part of a plant cell where photosynthesis makes food."
+  example: "The pondweed cells were full of green chloroplasts."
+  confusion: "Not every plant cell has chloroplasts: onion bulb cells have none."
+  picture: chloroplast
+  zh_hans: "叶绿体"
+  zh_hant: "葉綠體"
+  ko: "엽록체"
+  ja: "葉緑体"
+  review: true
+
+- id: vacuole
+  term: vacuole
+  pos: noun
+  tier: 3
+  def: "A space in a cell filled with liquid. Plant cells have a large one."
+  example: "The large vacuole pushes on the cell wall and keeps the plant firm."
+  picture: vacuole
+  zh_hans: "液泡"
+  zh_hant: "液泡"
+  ko: "액포"
+  ja: "液胞"
+  review: true
+
+- id: mitochondria
+  term: mitochondria
+  pos: noun
+  tier: 3
+  def: "Parts of a cell where respiration releases energy from food."
+  example: "Muscle cells have many mitochondria because they need lots of energy."
+  family: [mitochondrion]
+  confusion: "Mitochondria release energy; they do not make it from nothing."
+  picture: mitochondria
+  zh_hans: "线粒体"
+  zh_hant: "粒線體"
+  ko: "미토콘드리아"
+  ja: "ミトコンドリア"
+  note: "Mainland says 线粒体; Taiwan says 粒線體 (Hong Kong 線粒體)."
+  review: true
+
+- id: ribosome
+  term: ribosome
+  pos: noun
+  tier: 3
+  def: "A tiny part of a cell that makes proteins."
+  example: "Ribosomes join amino acids together to make proteins."
+  picture: ribosome
+  zh_hans: "核糖体"
+  zh_hant: "核糖體"
+  ko: "리보솜"
+  ja: "リボソーム"
+  review: true
+
+- id: plant-cell
+  term: plant cell
+  pos: noun
+  tier: 3
+  def: "A cell from a plant, with a cell wall and a large vacuole."
+  example: "The onion skin is made of plant cells."
+  picture: plant-cell
+  zh_hans: "植物细胞"
+  zh_hant: "植物細胞"
+  ko: "식물 세포"
+  ja: "植物の細胞"
+  review: true
+
+- id: animal-cell
+  term: animal cell
+  pos: noun
+  tier: 3
+  def: "A cell from an animal, with no cell wall and no chloroplasts."
+  example: "Cheek cells are animal cells."
+  picture: animal-cell
+  zh_hans: "动物细胞"
+  zh_hant: "動物細胞"
+  ko: "동물 세포"
+  ja: "動物の細胞"
+  review: true
+
+- id: microscope
+  term: microscope
+  pos: noun
+  tier: 3
+  def: "An instrument with lenses that makes tiny things look much bigger."
+  example: "We looked at onion cells under the microscope."
+  picture: microscope
+  zh_hans: "显微镜"
+  zh_hant: "顯微鏡"
+  ko: "현미경"
+  ja: "顕微鏡"
+  review: true
+
+- id: eyepiece-lens
+  term: eyepiece lens
+  pos: noun
+  tier: 3
+  def: "The lens at the top of a microscope that you look through."
+  example: "The eyepiece lens magnifies ×10."
+  family: [eyepiece]
+  picture: eyepiece-lens
+  zh_hans: "目镜"
+  zh_hant: "目鏡"
+  ko: "접안렌즈"
+  ja: "接眼レンズ"
+  review: true
+
+- id: objective-lens
+  term: objective lens
+  pos: noun
+  tier: 3
+  def: "The lens just above the slide. You turn it to change magnification."
+  example: "Start with the lowest power objective lens."
+  confusion: "Objective here means 'near the object', not 'a goal'."
+  picture: objective-lens
+  zh_hans: "物镜"
+  zh_hant: "物鏡"
+  ko: "대물렌즈"
+  ja: "対物レンズ"
+  review: true
+
+- id: magnification
+  term: magnification
+  pos: noun
+  tier: 3
+  def: "How many times bigger something looks than it really is."
+  example: "Eyepiece ×10 and objective ×40 give a magnification of ×400."
+  family: [magnify, magnified]
+  confusion: "Magnification makes the image bigger; the real cell stays the same size."
+  picture: magnification
+  zh_hans: "放大倍数"
+  zh_hant: "放大倍率"
+  ko: "배율"
+  ja: "倍率"
+  review: true
+
+- id: field-of-view
+  term: field of view
+  pos: noun
+  tier: 3
+  def: "The circle of light you can see through the microscope."
+  example: "About 12 cells fit across the field of view."
+  picture: field-of-view
+  zh_hans: "视野"
+  zh_hant: "視野"
+  ko: "시야"
+  ja: "視野"
+  review: true
+
+- id: cover-slip
+  term: cover slip
+  pos: noun
+  tier: 3
+  def: "A very thin square of glass placed over the specimen on a slide."
+  example: "Lower the cover slip slowly so you do not trap air bubbles."
+  picture: cover-slip
+  zh_hans: "盖玻片"
+  zh_hant: "蓋玻片"
+  ko: "덮개 유리"
+  ja: "カバーガラス"
+  review: true
+
+- id: micrometre
+  term: micrometre
+  pos: noun
+  tier: 3
+  def: "A tiny unit of length (µm). 1000 µm = 1 mm."
+  example: "The onion cell was about 200 micrometres (µm) long."
+  confusion: "American spelling is micrometer, which is also the name of a measuring tool."
+  picture: micrometre
+  zh_hans: "微米"
+  zh_hant: "微米"
+  ko: "마이크로미터"
+  ja: "マイクロメートル"
+  review: true
+
+- id: osmosis
+  term: osmosis
+  pos: noun
+  tier: 3
+  def: "Water moving through a partially permeable membrane from dilute to concentrated solution."
+  example: "The potato lost mass in strong sugar solution because water left by osmosis."
+  confusion: "In osmosis water moves, not the sugar."
+  picture: osmosis
+  zh_hans: "渗透作用"
+  zh_hant: "滲透作用"
+  ko: "삼투"
+  ja: "浸透"
+  note: "ko: also 삼투 현상. ja: often met as 浸透 or 浸透圧 in high school."
+  review: true
+
+- id: partially-permeable-membrane
+  term: partially permeable membrane
+  pos: noun
+  tier: 3
+  def: "A layer that lets small particles like water through, but not bigger ones."
+  example: "The cell membrane is a partially permeable membrane."
+  family: [semi-permeable membrane]
+  picture: partially-permeable
+  zh_hans: "选择透过性膜"
+  zh_hant: "半透膜"
+  ko: "선택적 투과성 막"
+  ja: "半透膜"
+  note: "zh_hans: also 半透膜 in physics/chemistry. zh_hant: Taiwan also 選擇性通透膜. ko: also 반투막."
+  review: true
+
+# ---------- Tier 2: everyday words with a special science meaning ----------
+- id: tissue
+  term: tissue
+  pos: noun
+  tier: 2
+  def: "A group of the same type of cells working together."
+  example: "Muscle tissue is made of many muscle cells."
+  confusion: "In everyday English, a tissue is a soft paper for your nose."
+  picture: tissue
+  zh_hans: "组织"
+  zh_hant: "組織"
+  ko: "조직"
+  ja: "組織"
+  review: true
+
+- id: organ
+  term: organ
+  pos: noun
+  tier: 2
+  def: "A body part made of different tissues that does one main job."
+  example: "The heart is an organ that pumps blood."
+  confusion: "In everyday English, an organ is also a large musical instrument."
+  picture: organ
+  zh_hans: "器官"
+  zh_hant: "器官"
+  ko: "기관"
+  ja: "器官"
+  review: true
+
+- id: slide
+  term: slide
+  pos: noun
+  tier: 2
+  def: "A thin glass strip that holds a specimen under a microscope."
+  example: "Put a drop of iodine on the slide."
+  confusion: "In everyday English, a slide is something in a playground or a page in a presentation."
+  picture: slide
+  zh_hans: "载玻片"
+  zh_hant: "載玻片"
+  ko: "받침 유리"
+  ja: "スライドガラス"
+  note: "ko: 슬라이드 글라스 is also used."
+  review: true
+
+- id: stain
+  term: stain
+  pos: noun
+  tier: 2
+  def: "A coloured dye that makes parts of a cell easier to see."
+  example: "Iodine stain made the onion nuclei easy to see."
+  confusion: "In everyday English, a stain is a dirty mark on clothes."
+  picture: stain
+  zh_hans: "染色剂"
+  zh_hant: "染色劑"
+  ko: "염색약"
+  ja: "染色液"
+  note: "ko: textbooks also say 염색액."
+  review: true
+
+- id: concentration
+  term: concentration
+  pos: noun
+  tier: 2
+  def: "How much of a substance is dissolved in a set amount of liquid."
+  example: "We used sucrose solutions with six different concentrations."
+  family: [concentrated]
+  confusion: "In everyday English, concentration means thinking hard about something."
+  picture: concentration
+  zh_hans: "浓度"
+  zh_hant: "濃度"
+  ko: "농도"
+  ja: "濃度"
+  review: true
+
+- id: dilute
+  term: dilute
+  pos: adjective
+  tier: 2
+  def: "Weak: with only a little substance dissolved in lots of water."
+  example: "In dilute sugar solution the potato gained mass."
+  confusion: "Dilute is also a verb: to add more water."
+  picture: dilute
+  zh_hans: "稀的"
+  zh_hant: "稀的"
+  ko: "묽은"
+  ja: "うすい"
+  review: true
+
+- id: concentrated
+  term: concentrated
+  pos: adjective
+  tier: 2
+  def: "Strong: with a lot of substance dissolved in a little water."
+  example: "In concentrated sugar solution the potato lost mass."
+  picture: concentrated
+  zh_hans: "浓的"
+  zh_hant: "濃的"
+  ko: "진한"
+  ja: "こい"
+  note: "ja: kanji form 濃い. zh_hant: Taiwan also says 濃稠/濃縮 in other contexts."
+  review: true
+
+- id: function
+  term: function
+  pos: noun
+  tier: 2
+  def: "The job that something does."
+  example: "The function of the cell membrane is to control what enters and leaves."
+  confusion: "In maths, a function is a rule that links numbers."
+  picture: function
+  zh_hans: "功能"
+  zh_hant: "功能"
+  ko: "기능"
+  ja: "はたらき"
+  review: true
+
+- id: mean
+  term: mean
+  pos: noun
+  tier: 2
+  def: "An average: add the values, then divide by how many there are."
+  example: "The mean of my three cell counts was 11."
+  confusion: "In everyday English, mean can mean unkind, or 'to have a meaning'."
+  picture: mean
+  zh_hans: "平均数"
+  zh_hant: "平均數"
+  ko: "평균"
+  ja: "平均値"
+  review: true
+
+# ---------- Tier 1: general academic and command words ----------
+- id: estimate
+  term: estimate
+  pos: verb
+  tier: 1
+  def: "To work out a close answer when you cannot measure exactly."
+  example: "Estimate the size of one cell from the number across the view."
+  family: [estimation]
+  picture: estimate
+  zh_hans: "估计"
+  zh_hant: "估計"
+  ko: "추정하다"
+  ja: "推定する"
+  note: "MYP command term. ko maths: 어림하다. ja maths: 見積もる."
+  review: true
+
+- id: label
+  term: label
+  pos: verb
+  tier: 1
+  def: "To write the names of parts on a diagram, with lines to each part."
+  example: "Label the nucleus, cell membrane and cytoplasm."
+  picture: label
+  zh_hans: "标注"
+  zh_hant: "標示"
+  ko: "명칭을 쓰다"
+  ja: "名称を書き入れる"
+  note: "MYP command term. No single verb in ko or ja; textbooks give the instruction as a phrase. zh_hant: also 標註."
+  review: true
+
+- id: structure
+  term: structure
+  pos: noun
+  tier: 1
+  def: "A part of something, or the way its parts fit together."
+  example: "Which structures can you see at ×400?"
+  picture: structure
+  zh_hans: "结构"
+  zh_hant: "構造"
+  ko: "구조"
+  ja: "つくり"
+  note: "ja: JHS biology says つくり; 構造 is more formal. zh_hant: also 結構."
+  review: true
+
+- id: anomaly
+  term: anomaly
+  pos: noun
+  tier: 1
+  def: "A result that does not fit the pattern of the other results."
+  example: "The third count was an anomaly, so we repeated it."
+  family: [anomalous]
+  picture: anomaly
+  zh_hans: "异常值"
+  zh_hant: "異常值"
+  ko: "이상값"
+  ja: "外れ値"
+  note: "ja: 異常値 is also used."
+  review: true

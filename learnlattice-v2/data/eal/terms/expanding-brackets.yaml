@@ -1,0 +1,467 @@
+# Expanding Brackets: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match /worksheets/algebra/expanding-brackets/, /resources/understand-expanding-brackets/ and the algebra unit.
+# Translations are headword-only and need owner / native-speaker review (review: true).
+# Minus signs in maths are the true minus (−, U+2212), as on the site.
+
+# ---------- Tier 3: technical maths words ----------
+- id: algebra
+  term: algebra
+  pos: noun
+  tier: 3
+  def: "Maths that uses letters to stand for numbers."
+  example: "In algebra, 3x means 3 times x."
+  family: [algebraic]
+  picture: algebra
+  zh_hans: "代数"
+  zh_hant: "代數"
+  ko: "대수"
+  ja: "代数"
+  note: "ko middle school usually says 문자와 식; ja JHS usually says 文字式 for this topic."
+  review: true
+
+- id: expression
+  term: expression
+  pos: noun
+  tier: 3
+  def: "Numbers, letters and signs together, with no equals sign, like 3x + 15."
+  example: "Expand the expression 4(x + 3)."
+  confusion: "An expression has no equals sign. An equation has one."
+  picture: expression
+  zh_hans: "代数式"
+  zh_hant: "代數式"
+  ko: "식"
+  ja: "式"
+  note: "ja: JHS says 文字式 for expressions with letters. ko: 문자를 사용한 식, 다항식 also used."
+  review: true
+
+- id: equation
+  term: equation
+  pos: noun
+  tier: 3
+  def: "Two expressions joined by an equals sign, like 3x + 15 = 21."
+  example: "Expand the bracket first, then solve the equation."
+  confusion: "You solve an equation, but you simplify or expand an expression."
+  picture: equation
+  zh_hans: "方程"
+  zh_hant: "方程式"
+  ko: "방정식"
+  ja: "方程式"
+  note: "Mainland textbooks say 方程; Taiwan and Hong Kong say 方程式."
+  review: true
+
+- id: variable-algebra
+  term: variable
+  pos: noun
+  tier: 3
+  def: "A letter, like x or n, that stands for a number that can change."
+  example: "In 3(x + 5), the variable is x."
+  family: [unknown, letter]
+  confusion: "In science, a variable is something you change or measure in an experiment."
+  picture: variable-algebra
+  zh_hans: "变量"
+  zh_hant: "變數"
+  ko: "변수"
+  ja: "変数"
+  note: "Maths sense. In early algebra all four often just say 'letter': 字母 / 文字 / 문자 / 文字."
+  review: true
+
+- id: coefficient
+  term: coefficient
+  pos: noun
+  tier: 3
+  def: "The number in front of a letter. In 5x, the coefficient is 5."
+  example: "After expanding 2(3y − 1), the coefficient of y is 6."
+  confusion: "In −4x the coefficient is −4: the sign belongs to it."
+  picture: coefficient
+  zh_hans: "系数"
+  zh_hant: "係數"
+  ko: "계수"
+  ja: "係数"
+  review: true
+
+- id: like-terms
+  term: like terms
+  pos: noun
+  tier: 3
+  def: "Terms with exactly the same letters and powers, like 3x and 5x."
+  example: "6a and −2a are like terms, so they make 4a."
+  confusion: "3x and 3x² are not like terms, and 3x and 3 are not like terms."
+  picture: like-terms
+  zh_hans: "同类项"
+  zh_hant: "同類項"
+  ko: "동류항"
+  ja: "同類項"
+  review: true
+
+- id: multiply
+  term: multiply
+  pos: verb
+  tier: 3
+  def: "To find equal groups of a number, using the sign ×."
+  example: "Multiply the 3 by both terms inside the bracket."
+  family: [multiplication, times]
+  picture: multiply
+  zh_hans: "乘"
+  zh_hant: "乘"
+  ko: "곱하다"
+  ja: "かける"
+  review: true
+
+- id: distributive-law
+  term: distributive law
+  pos: noun
+  tier: 3
+  def: "The rule a(b + c) = ab + ac: multiply every term inside the bracket."
+  example: "The distributive law tells us 4(x + 3) = 4x + 12."
+  family: [distributive property]
+  confusion: "American textbooks call it the distributive property."
+  picture: distributive-law
+  zh_hans: "分配律"
+  zh_hant: "分配律"
+  ko: "분배법칙"
+  ja: "分配法則"
+  review: true
+
+- id: area-model
+  term: area model
+  pos: noun
+  tier: 3
+  def: "A rectangle picture that shows why 3(x + 5) = 3x + 15."
+  example: "In the area model, the 3 is the height of the rectangle."
+  picture: area-model
+  zh_hans: "面积模型"
+  zh_hant: "面積模型"
+  ko: "넓이 모델"
+  ja: "面積図"
+  note: "Not a fixed textbook name in any of the four; textbooks show the rectangle picture. Please check the usual teacher wording."
+  review: true
+
+- id: grid-method
+  term: grid method
+  pos: noun
+  tier: 3
+  def: "A table for expanding: outside term on the left, inside terms along the top."
+  example: "Use the grid method to expand 5(2y − 3)."
+  confusion: "Each box is the two terms multiplied, with their signs."
+  picture: grid-method
+  zh_hans: "表格法"
+  zh_hant: "表格法"
+  ko: "표를 이용한 방법"
+  ja: "表を使った方法"
+  note: "Not a standard textbook term in any of the four; given as a description. Please check."
+  review: true
+
+- id: factorise
+  term: factorise
+  pos: verb
+  tier: 3
+  def: "To put an expression back into brackets: the reverse of expanding."
+  example: "Factorise 3x + 15 to get 3(x + 5)."
+  family: [factorising, factor]
+  confusion: "American spelling is factorize; American textbooks often just say 'factor'."
+  picture: factorise
+  zh_hans: "因式分解"
+  zh_hant: "因式分解"
+  ko: "인수분해하다"
+  ja: "因数分解する"
+  review: true
+
+- id: highest-common-factor
+  term: highest common factor
+  pos: noun
+  tier: 3
+  def: "The biggest number or term that divides exactly into all the terms."
+  example: "The highest common factor of 3x and 15 is 3."
+  family: [HCF]
+  confusion: "American textbooks say greatest common factor (GCF)."
+  picture: highest-common-factor
+  zh_hans: "最大公因数"
+  zh_hant: "最大公因數"
+  ko: "최대공약수"
+  ja: "最大公約数"
+  note: "For algebraic terms, mainland textbooks say 公因式 (common factor of an expression)."
+  review: true
+
+- id: equivalent
+  term: equivalent
+  pos: adjective
+  tier: 3
+  def: "Equal for every value of the letter, like 3(x + 5) and 3x + 15."
+  example: "Try x = 2 to test whether the two expressions are equivalent."
+  family: [equivalence]
+  picture: equivalent
+  zh_hans: "等价的"
+  zh_hant: "等價的"
+  ko: "동치인"
+  ja: "等しい"
+  note: "zh_hans: textbooks often say the two expressions are 恒等. ko: 같은 식 is common in class. ja: 同値 is a high-school logic word."
+  review: true
+
+- id: squared
+  term: squared
+  pos: adjective
+  tier: 3
+  def: "Multiplied by itself. n squared, written n², means n × n."
+  example: "n(n + 1) expands to n² + n, because n × n is n squared."
+  confusion: "n² is n × n, not n × 2."
+  picture: squared
+  zh_hans: "平方"
+  zh_hant: "平方"
+  ko: "제곱"
+  ja: "2乗"
+  review: true
+
+- id: order-of-operations
+  term: order of operations
+  pos: phrase
+  tier: 3
+  def: "Rules for what to work out first. Brackets come first, then × and ÷."
+  example: "By the order of operations, 5 − 2(x + 3) is not 3(x + 3)."
+  family: [BIDMAS, BODMAS, PEMDAS]
+  picture: order-of-operations
+  zh_hans: "运算顺序"
+  zh_hant: "運算順序"
+  ko: "계산 순서"
+  ja: "計算の順序"
+  review: true
+
+# ---------- Tier 2: everyday words with a special maths meaning ----------
+- id: term
+  term: term
+  pos: noun
+  tier: 2
+  def: "One part of an expression, such as 3x or −4."
+  example: "4x + 12 has two terms: 4x and 12."
+  confusion: "In everyday English, a term is part of the school year."
+  picture: term
+  zh_hans: "项"
+  zh_hant: "項"
+  ko: "항"
+  ja: "項"
+  review: true
+
+- id: constant
+  term: constant
+  pos: noun
+  tier: 2
+  def: "A term with no letter, so its value never changes, like +7."
+  example: "In 2x + 7, the constant is 7."
+  family: [constant term]
+  confusion: "In everyday English, constant means 'happening all the time'."
+  picture: constant
+  zh_hans: "常数项"
+  zh_hant: "常數項"
+  ko: "상수항"
+  ja: "定数項"
+  note: "Given as 'constant term', the usual school use. 'Constant' alone: 常数 / 常數 / 상수 / 定数."
+  review: true
+
+- id: brackets
+  term: brackets
+  pos: noun
+  tier: 2
+  def: "The symbols ( ) that keep terms together as one group."
+  example: "Multiply the number outside the brackets by each term inside."
+  family: [bracket, parentheses]
+  confusion: "American English says parentheses for ( ). Brackets there often means [ ]."
+  picture: brackets
+  zh_hans: "括号"
+  zh_hant: "括號"
+  ko: "괄호"
+  ja: "かっこ"
+  note: "ja kanji form: 括弧."
+  review: true
+
+- id: expand
+  term: expand
+  pos: verb
+  tier: 2
+  def: "To multiply out the brackets, so the expression has no brackets."
+  example: "Expand 4(x + 3) to get 4x + 12."
+  family: [expanding, expansion]
+  confusion: "In everyday English, expand means to get bigger. The answer is not bigger, just written another way."
+  picture: expand
+  zh_hans: "展开"
+  zh_hant: "展開"
+  ko: "전개하다"
+  ja: "展開する"
+  note: "zh_hans: for one bracket, mainland textbooks say 去括号 (remove brackets); 展开 is used for multiplying polynomials."
+  review: true
+
+- id: product
+  term: product
+  pos: noun
+  tier: 2
+  def: "The answer when you multiply. The product of 3 and x is 3x."
+  example: "Each box in the grid is the product of two terms."
+  confusion: "In everyday English, a product is something you buy."
+  picture: product
+  zh_hans: "积"
+  zh_hant: "積"
+  ko: "곱"
+  ja: "積"
+  review: true
+
+- id: sum
+  term: sum
+  pos: noun
+  tier: 2
+  def: "The answer when you add."
+  example: "The big area is the sum of the two small areas."
+  confusion: "In everyday English, 'doing sums' means any calculation."
+  picture: sum
+  zh_hans: "和"
+  zh_hant: "和"
+  ko: "합"
+  ja: "和"
+  review: true
+
+- id: simplify
+  term: simplify
+  pos: verb
+  tier: 2
+  def: "To write an expression in a shorter way by collecting like terms."
+  example: "Expand and simplify 3(2a + 1) − 2(a − 5)."
+  family: [simplified, simplest form]
+  confusion: "Simplify does not mean find a number. The answer can still have letters."
+  picture: simplify
+  zh_hans: "化简"
+  zh_hant: "化簡"
+  ko: "간단히 하다"
+  ja: "簡単にする"
+  review: true
+
+- id: collect
+  term: collect
+  pos: verb
+  tier: 2
+  def: "To add or subtract like terms to make one term: 6a − 2a = 4a."
+  example: "Collect the a terms, then collect the numbers."
+  family: [collect like terms]
+  confusion: "In everyday English, collect means to pick things up or keep a collection."
+  picture: collect
+  zh_hans: "合并"
+  zh_hant: "合併"
+  ko: "모으다"
+  ja: "まとめる"
+  note: "Full phrase: 合并同类项 / 合併同類項 / 동류항끼리 모으다 / 同類項をまとめる."
+  review: true
+
+- id: negative
+  term: negative
+  pos: adjective
+  tier: 2
+  def: "Less than zero, written with a minus sign, like −4."
+  example: "Negative times negative is positive, so −2 × (−4) = +8."
+  family: [positive]
+  confusion: "In everyday English, negative means bad or unhappy."
+  picture: negative
+  zh_hans: "负的"
+  zh_hant: "負的"
+  ko: "음의"
+  ja: "負の"
+  note: "Noun 'negative number': 负数 / 負數 / 음수 / 負の数."
+  review: true
+
+- id: sign
+  term: sign
+  pos: noun
+  tier: 2
+  def: "The symbol + or − in front of a term."
+  example: "Keep each sign with the term after it."
+  confusion: "In everyday English, a sign is a board with words, like a road sign."
+  picture: sign
+  zh_hans: "符号"
+  zh_hant: "符號"
+  ko: "부호"
+  ja: "符号"
+  review: true
+
+- id: substitute
+  term: substitute
+  pos: verb
+  tier: 2
+  def: "To put a number in place of a letter."
+  example: "Substitute x = 2 into both expressions to check."
+  family: [substitution]
+  confusion: "In sport, a substitute is a player who comes on to replace another."
+  picture: substitute
+  zh_hans: "代入"
+  zh_hant: "代入"
+  ko: "대입하다"
+  ja: "代入する"
+  review: true
+
+- id: value
+  term: value
+  pos: noun
+  tier: 2
+  def: "The number that a letter or an expression stands for or is equal to."
+  example: "When x = 2, the value of 3(x + 5) is 21."
+  confusion: "In everyday English, value means how much something is worth."
+  picture: value
+  zh_hans: "值"
+  zh_hant: "值"
+  ko: "값"
+  ja: "値"
+  review: true
+
+- id: area
+  term: area
+  pos: noun
+  tier: 2
+  def: "The amount of flat space inside a shape. Rectangle: length × width."
+  example: "The area of the whole rectangle is 3(x + 5)."
+  confusion: "In everyday English, an area is a part of a town or a place."
+  picture: area
+  zh_hans: "面积"
+  zh_hant: "面積"
+  ko: "넓이"
+  ja: "面積"
+  note: "ko: school maths says 넓이; 면적 is also used."
+  review: true
+
+# ---------- Tier 1: general academic and command words ----------
+- id: calculate
+  term: calculate
+  pos: verb
+  tier: 1
+  def: "To work out a number answer, showing your working."
+  example: "Calculate the value of 3(x + 5) when x = 4."
+  family: [calculation]
+  picture: calculate
+  zh_hans: "计算"
+  zh_hant: "計算"
+  ko: "계산하다"
+  ja: "計算する"
+  note: "MYP command term."
+  review: true
+
+- id: check
+  term: check
+  pos: verb
+  tier: 1
+  def: "To make sure an answer is right, for example by trying a number."
+  example: "Check with x = 1: 3(1 + 2) = 9 and 3 + 6 = 9."
+  picture: check
+  zh_hans: "验算"
+  zh_hant: "驗算"
+  ko: "검산하다"
+  ja: "確かめる"
+  note: "zh: 检验 / 檢驗 is used when checking the solution of an equation."
+  review: true
+
+- id: show
+  term: show
+  pos: verb
+  tier: 1
+  def: "To write every step so a reader can follow how you got the answer."
+  example: "Show that 2(x + 3) + 4 = 2x + 10."
+  confusion: "'Show that' gives you the answer: you must prove it with steps."
+  picture: show
+  zh_hans: "证明"
+  zh_hant: "證明"
+  ko: "보이다"
+  ja: "示す"
+  note: "MYP command term. In 'show that' questions: zh 证明 / 說明, ko '~임을 보여라', ja '~を示せ'."
+  review: true
