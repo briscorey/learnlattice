@@ -118,6 +118,7 @@ summary_card:
     - "Design a fair, repeated, safe test, then run it in the lab"
   level_top: "Explains why a longer arc takes longer, controls mass and angle with reasons, and times 10 swings three times at ten lengths"
 pack_docx: /downloads/packs/the-pendulum-clock-challenge.docx
+eal_unit: "forces-and-motion"
 ---
 
 ## The Hook

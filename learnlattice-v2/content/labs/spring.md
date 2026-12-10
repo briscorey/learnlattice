@@ -22,4 +22,5 @@ worksheet:
   table: ["Mass (g)", "Force (N)", "Length (cm)", "Extension (cm)"]
   xaxis: "Force (N)"
   yaxis: "Extension (cm)"
+eal_unit: "forces-and-motion"
 ---

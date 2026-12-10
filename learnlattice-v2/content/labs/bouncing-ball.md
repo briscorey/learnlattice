@@ -24,4 +24,5 @@ worksheet:
   table: ["Ball", "Floor", "Drop height (cm)", "Bounce height (cm)", "Energy kept (%)"]
   xaxis: "Drop height (cm)"
   yaxis: "Height of first bounce (cm)"
+eal_unit: "forces-and-motion"
 ---

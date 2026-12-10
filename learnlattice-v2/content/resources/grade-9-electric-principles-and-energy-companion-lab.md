@@ -108,6 +108,7 @@ differentiated:
   meeting: "Collect your own data, calculate resistance at each reading and explain the lamp's curve."
   exceeding: "Calculate the power of the lamp at each voltage, then evaluate the energy cost of leaving appliances on standby for a year."
 parent_summary: "Your child measured how current changes with voltage for a resistor and a light bulb, found that the bulb's resistance rises as it heats up, and calculated the cost of running appliances. Ask them: how much does it cost to boil a kettle?"
+eal_unit: "electricity-and-magnetism"
 ---
 
 ## The Hook

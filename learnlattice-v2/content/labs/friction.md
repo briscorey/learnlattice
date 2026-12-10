@@ -23,4 +23,5 @@ worksheet:
   table: ["Surface", "Extra masses", "Weight (N)", "Force to start moving (N)"]
   xaxis: "Weight of block (N)"
   yaxis: "Force to start moving (N)"
+eal_unit: "forces-and-motion"
 ---

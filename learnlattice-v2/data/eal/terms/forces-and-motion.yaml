@@ -1,0 +1,503 @@
+# Forces and Motion: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match /labs/friction/, /labs/ramp/, /labs/newtons-second-law/, /labs/planet-weight/, /labs/pendulum/,
+# /labs/spring/, /labs/bouncing-ball/ and their tasks (friction companion lab, forces and falling, Robot Race,
+# Pendulum Clock, Stretching a Spring, bouncing ball Criterion B). Translations are headword-only and need
+# native-speaker review (review: true).
+# "mass" is also in the separating-mixtures bank (as a measurement with a balance); here it is the physics
+# meaning set against weight, so it has its own id. "energy" is in the particles-and-states bank; "predict",
+# "describe", "explain", "mean" and "anomaly" are in other banks. "work" and "power" are not used on these pages.
+
+# ---------- Tier 3: technical science words ----------
+- id: newton
+  term: newton
+  pos: noun
+  tier: 3
+  def: "The unit of force. Its symbol is N."
+  example: "The block on glass needed about 0.5 newtons (0.5 N) to start moving."
+  family: [newtons]
+  confusion: "Newton is also the name of the scientist Isaac Newton. The unit uses a small n."
+  picture: fm-newton
+  zh_hans: "牛顿"
+  zh_hant: "牛頓"
+  ko: "뉴턴"
+  ja: "ニュートン"
+  review: true
+
+- id: newtonmeter
+  term: newtonmeter
+  pos: noun
+  tier: 3
+  def: "A tool with a spring and a scale that measures force in newtons."
+  example: "Read the newtonmeter at the moment the block starts to slide."
+  family: [newtonmeters, force meter]
+  confusion: "It measures force, not mass. Kitchen scales show mass in grams."
+  picture: fm-newtonmeter
+  zh_hans: "弹簧测力计"
+  zh_hant: "彈簧秤"
+  ko: "용수철저울"
+  ja: "ばねばかり"
+  note: "Also called a force meter or spring balance. Taiwan also says 測力計; Korean classes also say 힘 측정기."
+  review: true
+
+- id: friction
+  term: friction
+  pos: noun
+  tier: 3
+  def: "A force that slows or stops surfaces sliding over each other."
+  example: "Sandpaper gave more friction than glass, so we needed a bigger pull."
+  family: [frictional]
+  confusion: "Smooth surfaces still have some friction: glass needed about 0.5 N, not zero."
+  picture: fm-friction
+  zh_hans: "摩擦力"
+  zh_hant: "摩擦力"
+  ko: "마찰력"
+  ja: "摩擦力"
+  review: true
+
+- id: air-resistance
+  term: air resistance
+  pos: noun
+  tier: 3
+  def: "A friction force from the air that pushes against a moving object."
+  example: "The paper case fell slowly because air resistance pushed up on it."
+  confusion: "Air resistance gets bigger as the object goes faster. It is not about electrical resistance."
+  picture: fm-air-resistance
+  zh_hans: "空气阻力"
+  zh_hant: "空氣阻力"
+  ko: "공기 저항"
+  ja: "空気抵抗"
+  review: true
+
+- id: gravity
+  term: gravity
+  pos: noun
+  tier: 3
+  def: "The force that pulls objects towards a planet, moon or star."
+  example: "Gravity on the Moon is weaker, so the same masses weigh less there."
+  family: [gravitational]
+  picture: fm-gravity
+  zh_hans: "引力"
+  zh_hant: "重力"
+  ko: "중력"
+  ja: "重力"
+  note: "Mainland junior textbooks call the Earth's pull on an object 重力 (which is also their word for weight), and the general pull between masses 万有引力; 引力 is used here so gravity and weight differ. Taiwan: 重力 (also 地心引力)."
+  review: true
+
+- id: gravitational-field-strength
+  term: gravitational field strength
+  pos: noun
+  tier: 3
+  def: "How strongly gravity pulls on each kilogram. On Earth it is 9.8 N/kg."
+  example: "Jupiter has a gravitational field strength of 24.8 N/kg, and the Moon only 1.6 N/kg."
+  confusion: "It is not the same as weight: weight = mass × gravitational field strength."
+  picture: fm-field-strength
+  zh_hans: "重力场强度"
+  zh_hant: "重力場強度"
+  ko: "중력장의 세기"
+  ja: "重力場の強さ"
+  note: "Symbol g. Most textbooks in all four places meet g as 重力加速度 / 중력 가속도 (9.8 m/s², the same number as 9.8 N/kg); mainland junior books just write g = 9.8 N/kg."
+  review: true
+
+- id: resultant-force
+  term: resultant force
+  pos: noun
+  tier: 3
+  def: "The one force that has the same effect as all the forces together."
+  example: "With friction cancelled, the pulling force is the resultant force on the trolley."
+  confusion: "When the forces are balanced the resultant force is zero, but the object can still be moving."
+  picture: fm-resultant-force
+  zh_hans: "合力"
+  zh_hant: "合力"
+  ko: "알짜힘"
+  ja: "合力"
+  note: "Korean textbooks use 알짜힘 (also 합력)."
+  review: true
+
+- id: acceleration
+  term: acceleration
+  pos: noun
+  tier: 3
+  def: "How quickly the speed changes. It is measured in m/s²."
+  example: "Doubling the pulling force roughly doubled the acceleration of the 0.50 kg trolley."
+  family: [accelerate, accelerates, accelerating]
+  confusion: "Slowing down is also a change of speed, so it is an acceleration too (a negative one)."
+  picture: fm-acceleration
+  zh_hans: "加速度"
+  zh_hant: "加速度"
+  ko: "가속도"
+  ja: "加速度"
+  review: true
+
+- id: terminal-velocity
+  term: terminal velocity
+  pos: noun
+  tier: 3
+  def: "The steady top speed of a falling object when air resistance equals its weight."
+  example: "One paper case reaches its terminal velocity of about 1 m/s very quickly."
+  confusion: "At terminal velocity the object is still falling; it just stops speeding up."
+  picture: fm-terminal-velocity
+  zh_hans: "终端速度"
+  zh_hant: "終端速度"
+  ko: "종단 속도"
+  ja: "終端速度"
+  note: "Some mainland books say 收尾速度."
+  review: true
+
+- id: average-speed
+  term: average speed
+  pos: noun
+  tier: 3
+  def: "Total distance divided by total time: average speed = distance ÷ time."
+  example: "At 50 cm high, the ball took 0.76 s to roll 1.00 m: an average speed of 1.32 m/s."
+  confusion: "Average speed is not the top speed: the ball is fastest at the bottom of the ramp."
+  picture: fm-average-speed
+  zh_hans: "平均速度"
+  zh_hant: "平均速率"
+  ko: "평균 속력"
+  ja: "平均の速さ"
+  note: "Mainland junior books use 平均速度 for average speed; Taiwan uses 平均速率 (速度 there means velocity, with a direction)."
+  review: true
+
+- id: light-gate
+  term: light gate
+  pos: noun
+  tier: 3
+  def: "A sensor that times an object when it breaks a beam of light."
+  example: "The light gates timed the trolley to 0.01 s, much better than a stopwatch."
+  family: [light gates]
+  picture: fm-light-gate
+  zh_hans: "光电门"
+  zh_hant: "光電門"
+  ko: "포토게이트"
+  ja: "光電ゲート"
+  note: "Japanese labs also say フォトゲート; Korean also 광센서."
+  review: true
+
+- id: directly-proportional-forces
+  term: directly proportional
+  pos: phrase
+  tier: 3
+  def: "When one doubles, the other doubles. The graph is a straight line through zero."
+  example: "For Spring B, the extension is directly proportional to the force up to 9.8 N."
+  family: [proportional, proportionality]
+  confusion: "A straight line that does not go through (0, 0) is not directly proportional."
+  picture: fm-proportional-graph
+  zh_hans: "成正比"
+  zh_hant: "成正比"
+  ko: "정비례"
+  ja: "比例する"
+  review: true
+
+- id: gradient-forces
+  term: gradient
+  pos: noun
+  tier: 3
+  def: "How steep a line on a graph is: change up ÷ change across."
+  example: "The gradient of the Mars line on our weight against mass graph is 3.7 N/kg."
+  confusion: "The gradient has units, taken from both axes (here N ÷ kg = N/kg)."
+  picture: fm-gradient
+  zh_hans: "斜率"
+  zh_hant: "斜率"
+  ko: "기울기"
+  ja: "傾き"
+  review: true
+
+- id: spring-constant
+  term: spring constant
+  pos: noun
+  tier: 3
+  def: "The force needed to stretch a spring by one metre, in newtons per metre (N/m)."
+  example: "Spring B is stiffer: its spring constant is 50 N/m, and Spring A's is 20 N/m."
+  confusion: "A bigger spring constant means a stiffer spring that stretches less for the same force."
+  picture: fm-spring-constant
+  zh_hans: "劲度系数"
+  zh_hant: "彈力常數"
+  ko: "용수철 상수"
+  ja: "ばね定数"
+  note: "Symbol k. Mainland also 弹簧常数; Taiwan also 彈簧常數."
+  review: true
+
+- id: limit-of-proportionality
+  term: limit of proportionality
+  pos: noun
+  tier: 3
+  def: "The point where force and extension stop being directly proportional."
+  example: "Spring A passed its limit of proportionality at 4.9 N, and the graph started to curve."
+  confusion: "It is not the elastic limit. Only past the elastic limit does the spring stay stretched."
+  picture: fm-limit-proportionality
+  zh_hans: "比例极限"
+  zh_hant: "比例極限"
+  ko: "비례 한계"
+  ja: "比例限度"
+  note: "Not in most junior textbooks in these countries; these are the usual physics terms."
+  review: true
+
+- id: pendulum
+  term: pendulum
+  pos: noun
+  tier: 3
+  def: "A weight, called a bob, on a string that swings to and fro."
+  example: "We timed 10 swings of the pendulum and divided by 10."
+  family: [pendulums]
+  picture: fm-pendulum
+  zh_hans: "单摆"
+  zh_hant: "單擺"
+  ko: "진자"
+  ja: "振り子"
+  note: "单摆 / 單擺 is the simple pendulum of the lab; the everyday word is 摆 / 擺."
+  review: true
+
+- id: kinetic-energy
+  term: kinetic energy
+  pos: noun
+  tier: 3
+  def: "The energy an object has because it is moving."
+  example: "Just before it hits the floor, the ball has the most kinetic energy."
+  picture: fm-kinetic-energy
+  zh_hans: "动能"
+  zh_hant: "動能"
+  ko: "운동 에너지"
+  ja: "運動エネルギー"
+  review: true
+
+- id: gravitational-potential-energy
+  term: gravitational potential energy
+  pos: noun
+  tier: 3
+  def: "Energy stored in an object because it is high up."
+  example: "The ball dropped from 200 cm starts with more gravitational potential energy than from 20 cm."
+  confusion: "Potential here does not mean 'possible'. It is a real store of energy."
+  picture: fm-gpe
+  zh_hans: "重力势能"
+  zh_hant: "重力位能"
+  ko: "중력 퍼텐셜 에너지"
+  ja: "位置エネルギー"
+  note: "Older Korean books say 위치 에너지; Japanese textbooks say 位置エネルギー (重力による位置エネルギー in full)."
+  review: true
+
+# ---------- Tier 2: everyday words with a special science meaning ----------
+- id: force
+  term: force
+  pos: noun
+  tier: 2
+  def: "A push or a pull on an object. We measure it in newtons (N)."
+  example: "A force of 1.2 N started the block moving on the carpet."
+  family: [forces]
+  confusion: "In everyday English, force can mean making someone do something. In science it is a push or a pull."
+  picture: fm-force
+  zh_hans: "力"
+  zh_hant: "力"
+  ko: "힘"
+  ja: "力"
+  review: true
+
+- id: weight
+  term: weight
+  pos: noun
+  tier: 2
+  def: "The force of gravity on an object. It is measured in newtons (N)."
+  example: "A 1 kg mass has a weight of 9.8 N on Earth but only 1.6 N on the Moon."
+  family: [weigh, weighs]
+  confusion: "In everyday English, weight means how heavy you are in kg. In science, weight is a force in N."
+  picture: fm-weight
+  zh_hans: "重力"
+  zh_hant: "重量"
+  ko: "무게"
+  ja: "重さ"
+  note: "Mainland textbooks call weight 重力 (G = mg); everyday 重量 and 体重 usually mean mass in kg. Japanese textbooks also say 重力の大きさ."
+  review: true
+
+- id: mass-forces
+  term: mass
+  pos: noun
+  tier: 2
+  def: "How much matter is in an object. It is measured in kilograms (kg)."
+  example: "The mass of the bag is 1 kg on Earth and still 1 kg on Mars."
+  confusion: "Mass does not change from planet to planet. Weight does, because gravity changes."
+  picture: mass
+  zh_hans: "质量"
+  zh_hant: "質量"
+  ko: "질량"
+  ja: "質量"
+  review: true
+
+- id: balanced-forces
+  term: balanced forces
+  pos: phrase
+  tier: 2
+  def: "Forces that are equal in size and push in opposite directions."
+  example: "At terminal velocity the forces are balanced, so the speed stays the same."
+  family: [balanced, unbalanced]
+  confusion: "Balanced forces do not mean the object is still. It may move at a steady speed."
+  picture: fm-balanced-forces
+  zh_hans: "平衡力"
+  zh_hant: "平衡力"
+  ko: "힘의 평형"
+  ja: "力のつり合い"
+  review: true
+
+- id: extension-spring
+  term: extension
+  pos: noun
+  tier: 2
+  def: "How much longer a spring gets: new length minus starting length."
+  example: "The spring was 7.5 cm long, so the extension was 7.5 − 5.0 = 2.5 cm."
+  confusion: "In school, an extension is also an extra task. Here it is the extra length."
+  picture: fm-extension
+  zh_hans: "伸长量"
+  zh_hant: "伸長量"
+  ko: "늘어난 길이"
+  ja: "ばねののび"
+  review: true
+
+- id: stiff
+  term: stiff
+  pos: adjective
+  tier: 2
+  def: "Hard to stretch or bend. A stiff spring needs a big force to stretch."
+  example: "Spring B is stiffer than Spring A, so its extension against force line is less steep."
+  family: [stiffer, stiffness]
+  confusion: "In everyday English, stiff can mean sore muscles. Here it is about springs."
+  picture: fm-stiff
+  zh_hans: "硬"
+  zh_hant: "硬"
+  ko: "단단한"
+  ja: "かたい"
+  note: "For a stiff spring, mainland books say 劲度系数大, Taiwan 彈力常數大, Korean 용수철 상수가 큰, Japanese ばね定数が大きい."
+  review: true
+
+- id: load-spring
+  term: load
+  pos: noun
+  tier: 2
+  def: "The weight or force hung on a spring or put on a structure."
+  example: "We added the load 100 g at a time and read the ruler each time."
+  family: [loading, loaded]
+  confusion: "In everyday English, a load is something heavy you carry, like a load of washing."
+  picture: fm-load
+  zh_hans: "负荷"
+  zh_hant: "負荷"
+  ko: "하중"
+  ja: "荷重"
+  note: "Chinese classes often just say 拉力 or 所挂钩码的重力 (所掛砝碼的重量); Japanese classes often say おもり."
+  review: true
+
+- id: period-pendulum
+  term: period
+  pos: noun
+  tier: 2
+  def: "The time for one full swing, there and back."
+  example: "At 50 cm long, the period of the pendulum is about 1.4 s."
+  confusion: "In school, a period is also a lesson. Here it is a time for one swing."
+  picture: fm-period
+  zh_hans: "周期"
+  zh_hant: "週期"
+  ko: "주기"
+  ja: "周期"
+  review: true
+
+- id: transfer-energy
+  term: transfer
+  pos: verb
+  tier: 2
+  def: "To move energy from one store or object to another."
+  example: "Each bounce transfers some energy to the thermal store of the ball and floor."
+  family: [transfers, transferred]
+  confusion: "In everyday English, transfer means moving to a new school or changing buses."
+  picture: fm-energy-transfer
+  zh_hans: "转移"
+  zh_hant: "轉移"
+  ko: "전달"
+  ja: "移動"
+  note: "Energy transfer: 能量转移 (能量轉移), 에너지 전달, エネルギーの移動. Do not confuse with 转化 / 전환 / 変換 (one type of energy changing into another)."
+  review: true
+
+# ---------- Tier 1: general academic and command words ----------
+- id: hypothesis-forces
+  term: hypothesis
+  pos: noun
+  tier: 1
+  def: "A testable idea that says what will happen and why."
+  example: "My hypothesis is that rougher surfaces need a bigger force, because they have more friction."
+  family: [hypotheses]
+  confusion: "A prediction says what will happen. A hypothesis also gives a scientific reason."
+  picture: fm-hypothesis
+  zh_hans: "假设"
+  zh_hant: "假設"
+  ko: "가설"
+  ja: "仮説"
+  note: "Tier 1: a general science word for MYP Criterion B."
+  review: true
+
+- id: fair-test-forces
+  term: fair test
+  pos: phrase
+  tier: 1
+  def: "A test where you change only one variable and keep the others the same."
+  example: "For a fair test, we used the same block on every surface."
+  confusion: "In everyday English, fair means just or OK. Here it means only one thing changes."
+  picture: fm-fair-test
+  zh_hans: "公平测试"
+  zh_hant: "公平測試"
+  ko: "공정한 실험"
+  ja: "条件をそろえた実験"
+  note: "Tier 1. Textbooks name the method: 控制变量法 (控制變因), 변인 통제, 条件制御."
+  review: true
+
+- id: relationship-forces
+  term: relationship
+  pos: noun
+  tier: 1
+  def: "How one variable changes when another variable changes."
+  example: "Describe the relationship between the height of the ramp and the average speed."
+  picture: fm-relationship
+  zh_hans: "关系"
+  zh_hant: "關係"
+  ko: "관계"
+  ja: "関係"
+  note: "Tier 1: general academic word."
+  review: true
+
+- id: interpret-forces
+  term: interpret
+  pos: verb
+  tier: 1
+  def: "To read data or a graph and say what it means."
+  example: "Interpret your graph: what happens to the period as the length increases?"
+  family: [interpretation]
+  picture: fm-interpret
+  zh_hans: "解读"
+  zh_hant: "解讀"
+  ko: "해석하다"
+  ja: "解釈する"
+  note: "Tier 1: MYP command term (Criterion C)."
+  review: true
+
+- id: justify-forces
+  term: justify
+  pos: verb
+  tier: 1
+  def: "To give clear reasons or evidence that support your answer."
+  example: "Justify your ranking of the surfaces with the mean forces you measured."
+  picture: fm-justify
+  zh_hans: "说明理由"
+  zh_hant: "說明理由"
+  ko: "정당화하다"
+  ja: "根拠を示す"
+  note: "Tier 1: MYP command term. IB Japanese materials also use 正当化する; Chinese also 论证 (論證)."
+  review: true
+
+- id: repeat-forces
+  term: repeat
+  pos: verb
+  tier: 1
+  def: "To do a measurement again, to check it and to find a mean."
+  example: "We repeated each drop three times and took the mean bounce height."
+  family: [repeats, repeated, repetition]
+  picture: fm-repeat
+  zh_hans: "重复"
+  zh_hant: "重複"
+  ko: "반복하다"
+  ja: "繰り返す"
+  note: "Tier 1: general academic word."
+  review: true

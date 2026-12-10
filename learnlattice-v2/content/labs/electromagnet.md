@@ -24,4 +24,5 @@ worksheet:
   table: ["Turns", "Current (A)", "Core", "Paperclips lifted"]
   xaxis: "Number of turns"
   yaxis: "Paperclips lifted"
+eal_unit: "electricity-and-magnetism"
 ---

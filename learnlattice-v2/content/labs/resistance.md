@@ -23,4 +23,5 @@ worksheet:
   table: ["Wire", "Thickness (mm)", "Length (cm)", "Voltage (V)", "Current (A)", "Resistance (Ω)"]
   xaxis: "Length of wire (cm)"
   yaxis: "Resistance (Ω)"
+eal_unit: "electricity-and-magnetism"
 ---

@@ -24,4 +24,5 @@ worksheet:
   table: ["Height (cm)", "Timed with", "Time for 1.00 m (s)", "Average speed (m/s)"]
   xaxis: "Height of ramp (cm)"
   yaxis: "Average speed (m/s)"
+eal_unit: "forces-and-motion"
 ---
