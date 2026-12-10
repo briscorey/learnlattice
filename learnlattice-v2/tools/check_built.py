@@ -953,6 +953,9 @@ def check_eal(pub, root=None, data_dir=None):
         fm = front_matter(md)
         if not (fm.get("eal_unit") or fm.get("eal_units")) or fm.get("draft"):
             continue
+        if fm.get("type") == "eal" and fm.get("layout") == "unit":
+            # the /eal/<unit>/ word pages are the glossary itself (checked by rule 21)
+            continue
         ids = ([fm["eal_unit"]] if isinstance(fm.get("eal_unit"), str) else []) + [u for u in (fm.get("eal_units") or []) if isinstance(u, str)]
         has = [u for u in ids if os.path.exists(os.path.join(data_dir, "terms", u + ".yaml"))]
         try:

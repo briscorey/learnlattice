@@ -2,7 +2,7 @@
        Call: partialCached "eal/model.html" . .RelPermalink   (the page; front matter `eal_unit: <id>` or `eal_units: [ids]`)
        Returns nil when the page names no unit or none of its units has data/eal/terms/<id>.yaml (then nothing renders),
        else a dict:
-         units  [{id title colour icon url chips}]  url: the built /eal/<id>/ page or ""; chips: top 8 tier-3 terms
+         units  [{id title colour icon subject url chips}]  url: the built /eal/<id>/ page or ""; chips: top 8 tier-3 terms
                                                     (those used on this page first)
          words  for the inline tooltip JSON: "id|term|family form|..." for tier-3 and tier-2 terms (or family forms)
                 found in the page text, plus the chips (all the browser needs to underline words). Tier-1 general words
@@ -42,7 +42,7 @@
     {{- $chips := slice -}}
     {{- range $used }}{{ if and (eq (int (.tier | default 0)) 3) (lt (len $chips) 8) }}{{ $chips = $chips | append . }}{{ end }}{{ end -}}
     {{- range $unused }}{{ if and (eq (int (.tier | default 0)) 3) (lt (len $chips) 8) }}{{ $chips = $chips | append . }}{{ end }}{{ end -}}
-    {{- $units = $units | append (dict "id" $u "title" ($info.title | default (humanize $u)) "colour" ($info.colour | default "") "icon" ($info.icon | default "📘") "url" $url "chips" $chips) -}}
+    {{- $units = $units | append (dict "id" $u "title" ($info.title | default (humanize $u)) "colour" ($info.colour | default "") "icon" ($info.icon | default "📘") "subject" ($info.subject | default "Science") "url" $url "chips" $chips) -}}
     {{- range $used | append $chips -}}
       {{- $tier := int (.tier | default 0) -}}
       {{- if and (ge $tier 2) (not (index $seen .id)) -}}

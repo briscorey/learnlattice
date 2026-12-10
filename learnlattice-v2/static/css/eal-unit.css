@@ -264,6 +264,11 @@ html.dark .eu-mat{box-shadow:0 24px 60px rgba(0,0,0,.5)}
   .eu-mat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:600px){
+  .eu-hero-side{grid-template-columns:64px 1fr;gap:12px;margin-top:4px}
+  .eu-hero-badge{width:64px;height:64px;border-radius:20px}
+  .eu-hero-icon{font-size:32px}
+  .eu-stats{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+  .eu-stats li{font-size:.85rem;padding:4px 10px}
   .eu{font-size:16px}
   .eu-wrap{padding:0 16px}
   .eu-hero{padding:22px 0 40px}
