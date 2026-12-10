@@ -32,6 +32,7 @@ tags:
 game_url: "/games/particle-party.html?embed=1"
 seo_title: "Particle Party | Free MYP Science Game | Grade 6-8"
 seo_description: "Identify states of matter from particle diagrams, predict state changes, explain properties using the particle model, and apply it to everyday phenomena."
+eal_unit: "particles-and-states"
 ---
 
 Particle Party makes the particle model visible. Students identify solids, liquids and gases from particle diagrams, predict what happens during melting, boiling, condensing and freezing, and use particle arrangement and movement to explain properties like shape, flow and compressibility.

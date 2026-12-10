@@ -33,6 +33,7 @@
   {{ $pack := .Params.summary_card }}
   {{ if $pack }}
   {{ partial "pack-summary.html" . }}
+  {{ partial "eal/support-panel.html" . }}
   <details class="pk-full" id="full-pack">
     <summary class="pk-full-summary"><span class="pk-full-icon" aria-hidden="true"></span><span class="pk-full-text"><b>Open the full teacher pack</b><small>The complete lesson, teacher notes, answers and student tools</small></span><svg class="pk-full-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="pk-full-body">
@@ -81,6 +82,7 @@
     <div class="rs-main">
       <div class="rs-content-cols">
         <div class="rs-content-left">
+          {{ if not $pack }}{{ partial "eal/support-panel.html" . }}{{ end }}
           {{ partial "visual/lesson-ribbon.html" . }}
           {{ partial "visual/what-you-get.html" . }}
           <div class="resource-content">{{ .Content }}</div>
@@ -374,6 +376,8 @@
 </a>
 {{ end }}
 
+{{ partial "eal/glossary.html" (dict "page" . "scope" ".pk-card,.rs-hero-main,.resource-content,.rs-student-tools") }}
+
 {{ partial "related-resources.html" . }}
 
 {{/* Related Games strip: science pages only (maths dropped it in Phase 1), never a retired game */}}
@@ -501,5 +505,5 @@
 
 {{ end }}
 
-{{ define "head" }}{{ if .Params.summary_card }}{{ partial "css.html" (dict "page" . "href" "/css/pack.css") }}{{ end }}{{ end }}
+{{ define "head" }}{{ if .Params.summary_card }}{{ partial "css.html" (dict "page" . "href" "/css/pack.css") }}{{ end }}{{ partial "eal/head.html" . }}{{ end }}
 {{ define "scripts" }}{{ if .Params.summary_card }}<script src="{{ partialCached "asset.html" "/js/pack.js" "/js/pack.js" }}" defer></script>{{ end }}{{ end }}

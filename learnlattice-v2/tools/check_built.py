@@ -68,6 +68,15 @@ what Google, the search box and a teacher actually get.
      link to the Word mat when static/downloads/eal/<unit>-word-mat.docx exists (tools/gen_eal_mats.py --check keeps it
      current). A content page whose unit is not in units.yaml fails. Self-test: python3 tests/eal_pages.test.py
 
+ 21. EAL word support (layouts/partials/eal/*): every page with front matter `eal_unit` / `eal_units` whose unit has
+     data/eal/terms/<id>.yaml renders the Language support panel (aside.eal-panel#eal-support with the home-language
+     switch: Off + 4 languages, aria-pressed, lang attributes) and a valid word glossary: <script type="application/json"
+     id="eal-glossary"> that parses, names its content scope, lists "id|term|forms" entries (chips included) with no
+     tier-1 general word (only tier 3 and tier 2 are underlined), k = exactly the tier-2 ids, n = an underline cap of at
+     most 12, and points at a built JSON file of word details holding every listed id; eal-lang.js and eal-tips.js load. When none of its
+     units has data the page shows no panel and loads no EAL script, and no page without eal_unit ever does.
+     EAL_DATA_DIR=<dir> checks against another data folder (a fixture build). Self-test: python3 tests/eal_tooltips.test.py
+
 Usage: python3 tools/check_built.py PUBLIC_DIR      (exit 1 on any failure)
 """
 import glob
@@ -250,6 +259,8 @@ def main(argv):
     fails.extend(check_listings(pub))
     # 21. EAL unit word pages: every word as real text, translations hidden until asked for
     fails.extend(check_eal_units(pub))
+    # 22. EAL word support: panel and glossary on pages with eal_unit data, nothing elsewhere
+    fails.extend(check_eal(pub, data_dir=os.environ.get("EAL_DATA_DIR")))
     # 14. qRange stages cover the question bank exactly
     for g in glob.glob(os.path.join(pub, "games", "**", "*.html"), recursive=True):
         msg = check_qranges(open(g, encoding="utf-8").read())
@@ -916,6 +927,119 @@ def check_lab_assess(pub, root=None):
                 out.append("lab %s: Assess-it panel links %s, which is not in the build" % (slug, u))
         if not good:
             out.append("lab %s: Assess-it panel has no link to a real page (a task or the science task bank)" % slug)
+    return out
+
+
+EAL_PANEL = re.compile(r'<aside class="eal-panel"[^>]*id="eal-support".*?</aside>', re.S)
+EAL_JSON = re.compile(r'<script type="application/json" id="eal-glossary">(.*?)</script>', re.S)
+EAL_LANGS = ("off", "zh_hans", "zh_hant", "ko", "ja")
+
+
+def check_eal(pub, root=None, data_dir=None):
+    """Rule 22: pages with eal_unit data show the Language support panel and a valid glossary; other pages none."""
+    out = []
+    root = root or ROOT
+    data_dir = data_dir or os.path.join(root, "data", "eal")
+    tiers = {}
+    for tf in glob.glob(os.path.join(data_dir, "terms", "*.yaml")):
+        for t in yaml.safe_load(open(tf, encoding="utf-8")) or []:
+            if isinstance(t, dict) and t.get("id"):
+                try:
+                    tiers[str(t["id"])] = int(t.get("tier") or 0)
+                except (TypeError, ValueError):
+                    pass
+    want = {}
+    for md in glob.glob(os.path.join(root, "content", "**", "*.md"), recursive=True):
+        fm = front_matter(md)
+        if not (fm.get("eal_unit") or fm.get("eal_units")) or fm.get("draft"):
+            continue
+        ids = ([fm["eal_unit"]] if isinstance(fm.get("eal_unit"), str) else []) + [u for u in (fm.get("eal_units") or []) if isinstance(u, str)]
+        has = [u for u in ids if os.path.exists(os.path.join(data_dir, "terms", u + ".yaml"))]
+        try:
+            url = Page(root, md).url()
+        except Exception:  # noqa: BLE001
+            continue
+        want[url] = (ids, has)
+    for url, (ids, has) in sorted(want.items()):
+        page = os.path.join(pub, url.strip("/"), "index.html")
+        if not os.path.exists(page):
+            out.append("eal %s: page not in the build" % url)
+            continue
+        html = open(page, encoding="utf-8").read()
+        panel, js = EAL_PANEL.search(html), EAL_JSON.search(html)
+        if not has:
+            if panel or js or "/js/eal-tips.js" in html:
+                out.append("eal %s: no data/eal/terms file for %s, so it must show no panel and load no EAL script" % (url, ", ".join(ids)))
+            continue
+        if not panel:
+            out.append("eal %s (eal_unit %s): no Language support panel (aside.eal-panel#eal-support)" % (url, ", ".join(has)))
+        else:
+            sw = re.search(r'<div class="eal-switch" data-eal-switch role="group" aria-label="[^"]+">(.*?)</div>', panel.group(0), re.S)
+            langs = re.findall(r'<button type="button" data-lang="([a-z_]+)"[^>]*aria-pressed="(?:true|false)"', sw.group(1)) if sw else []
+            if tuple(langs) != EAL_LANGS:
+                out.append("eal %s: home-language switch must offer %s with aria-pressed (found %s)" % (url, ", ".join(EAL_LANGS), langs or "none"))
+            elif sw.group(1).count(' lang="') < 4:
+                out.append("eal %s: the four home-language options need lang attributes" % url)
+        for asset in ("/js/eal-lang.js", "/js/eal-tips.js", "/css/eal-lang.css"):
+            if asset not in html:
+                out.append("eal %s: %s is not loaded" % (url, asset))
+        if not js:
+            out.append("eal %s: no glossary JSON (script#eal-glossary)" % url)
+            continue
+        try:
+            g = json.loads(js.group(1))
+        except ValueError as e:
+            out.append("eal %s: glossary JSON does not parse (%s)" % (url, e))
+            continue
+        if not isinstance(g, dict) or not isinstance(g.get("s"), str) or not g.get("s"):
+            out.append("eal %s: glossary JSON needs a content scope selector (s)" % url)
+            continue
+        entries = g.get("t")
+        if not isinstance(entries, list) or not entries or not all(isinstance(e, str) and "|" in e for e in entries):
+            out.append("eal %s: glossary JSON needs a non-empty list t of \"id|term|forms\" entries" % url)
+            continue
+        tids = [e.split("|")[0] for e in entries]
+        n, k = g.get("n"), g.get("k", [])
+        if not isinstance(n, int) or not 1 <= n <= 12:
+            out.append("eal %s: glossary JSON must cap underlines at 12 or fewer (n), found %r" % (url, n))
+        if not isinstance(k, list) or [i for i in k if i not in tids]:
+            out.append("eal %s: glossary JSON k (tier-2 ids) must be a list of listed ids" % url)
+        tier1 = [i for i in tids if tiers.get(i) == 1]
+        if tier1:
+            out.append("eal %s: tier-1 general words are underlined in body text: %s (only tier 2 and 3)" % (url, ", ".join(tier1[:8])))
+        wrong2 = [i for i in tids if (tiers.get(i) == 2) != (i in (k if isinstance(k, list) else []))]
+        if wrong2:
+            out.append("eal %s: k must list exactly the tier-2 words (check %s)" % (url, ", ".join(wrong2[:8])))
+        chips = re.findall(r'data-eal-chip="([^"]+)"', panel.group(0)) if panel else []
+        if [c for c in chips if c not in tids]:
+            out.append("eal %s: key-word chips %s are missing from the glossary JSON" % (url, ", ".join(c for c in chips if c not in tids)))
+        u = g.get("u")
+        target = os.path.join(pub, str(u).lstrip("/")) if isinstance(u, str) and u.startswith("/") else None
+        if not target or not os.path.exists(target):
+            out.append("eal %s: word details file %r is not in the build" % (url, u))
+            continue
+        try:
+            d = json.load(open(target, encoding="utf-8"))
+        except ValueError as e:
+            out.append("eal %s: word details %s do not parse (%s)" % (url, u, e))
+            continue
+        words = d.get("w") if isinstance(d, dict) else None
+        if not isinstance(words, dict):
+            out.append("eal %s: word details %s have no w map" % (url, u))
+            continue
+        missing = [i for i in tids if not (isinstance(words.get(i), dict) and words[i].get("t") and words[i].get("d"))]
+        if missing:
+            out.append("eal %s: word details %s lack term/definition for %s" % (url, u, ", ".join(missing[:8])))
+    # nothing EAL on any other built page
+    for f in glob.glob(os.path.join(pub, "**", "*.html"), recursive=True):
+        rel = "/" + os.path.relpath(f, pub).replace(os.sep, "/")
+        url = rel[: -len("index.html")] if rel.endswith("/index.html") else rel
+        if url in want:
+            continue
+        with open(f, encoding="utf-8", errors="replace") as fh:
+            html = fh.read()
+        if 'id="eal-glossary"' in html or "/js/eal-tips.js" in html:
+            out.append("eal %s: loads the word tooltips but has no eal_unit" % url)
     return out
 
 

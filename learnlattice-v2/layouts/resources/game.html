@@ -63,6 +63,9 @@
 
 </div>
 
+{{/* Language support under the game (pages with eal_unit), outside the full-height game frame */}}
+{{ with partialCached "eal/model.html" . .RelPermalink }}<div class="game-eal">{{ partial "eal/support-panel.html" $ }}</div>{{ end }}
+
 {{/* Teacher guide under the game (summary card + the page content), set by `game_card` in front matter */}}
 {{ if .Params.game_card }}{{ partial "game-guide.html" . }}{{ end }}
 
@@ -73,5 +76,7 @@
   {{ partial (printf "visual/%s.html" .) (dict "id" "game-vis") }}
 </section>
 {{ end }}
+{{ partial "eal/glossary.html" (dict "page" . "scope" ".gg") }}
 
 {{ end }}
+{{ define "head" }}{{ partial "eal/head.html" . }}{{ end }}

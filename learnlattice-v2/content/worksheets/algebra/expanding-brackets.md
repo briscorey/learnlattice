@@ -58,6 +58,7 @@ paid_pack_title: "Grade 7 Algebra: Expanding and Factorising unit pack"
 paid_pack_blurb: "Worksheets with answer keys, lesson slides and an MYP-style assessment for the whole unit, ready to teach. Join the waitlist to hear first."
 paid_pack_when: "spring 2027"
 paid_pack_cta: "Join the waitlist"
+eal_unit: "expanding-brackets"
 ---
 
 ## Worked examples

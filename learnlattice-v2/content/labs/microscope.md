@@ -24,4 +24,5 @@ worksheet:
   xaxis: "Magnification"
   yaxis: "Estimated cell size (µm)"
   bars: true
+eal_unit: "cells"
 ---

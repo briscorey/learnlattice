@@ -497,3 +497,18 @@ Word sets in `static/downloads/eal/` all read `data/eal/frames.yaml`.
   spellings; no YAML keys Hugo reads as booleans (`n`, `on`...: a tier key once named `n` rendered as 0).
 - `python3 tools/gen_eal_frames.py` rebuilds the Word sets after any change to the data; `--check` (CI) fails when
   they are stale. Self-tests: `python3 tests/check_eal_frames.test.py`.
+## EAL word support (`eal_unit`, layouts/partials/eal/)
+
+A page opts in with front matter `eal_unit: <unit-id>` (or `eal_units: [ids]`, ids from `data/eal/units.yaml`). Its layout then
+shows the Language support panel (`partials/eal/support-panel.html`: key-word chips, the home-language switch
+`partials/eal/lang-switch.html`, word mat, sentence frames) and `partials/eal/glossary.html` underlines the first use of each
+unit word in the main content (`static/js/eal-tips.js`; word details and pictures are one cached JSON file per unit under
+`/eal/data/`, fetched on the first tooltip). The home language (`localStorage ll-eal-lang`, `window.LLEal`) lives in
+`static/js/eal-lang.js`. A unit without `data/eal/terms/<id>.yaml` renders nothing, and pages without `eal_unit` load nothing.
+
+- content_lint `fm-eal`: misspelt keys (`eal-unit`, `ealUnits`), a list in `eal_unit`, a non-list `eal_units`, non-kebab ids,
+  and (when `data/eal/units.yaml` exists) unknown unit ids.
+- check_built rule 22: pages with unit data render the panel (switch with Off + 4 languages, aria-pressed, lang attributes),
+  a glossary JSON that parses (scope, `id|term|forms` entries including every chip) and a built word-details file holding
+  every listed id; other pages carry no glossary or tooltip script. Self-tests: `python3 tests/eal_tooltips.test.py`,
+  `node tests/eal-lang.test.js`.

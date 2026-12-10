@@ -1,0 +1,117 @@
+/* EAL home-language support: the language switch (partials/eal/lang-switch.html), the Language support panel
+   (partials/eal/support-panel.html) and the word tooltips (static/js/eal-tips.js). Unit accent: --eal-c. */
+:root{--eal-c:var(--teal);--eal-card:var(--surface-card,#fff)}
+html.no-js .eal-switch{display:none}
+
+/* ── home-language text that only shows when chosen (any page: <span class="eal-tr" data-l="ko" lang="ko">) ── */
+.eal-tr{display:none}
+html[data-eal-lang=zh_hans] .eal-tr[data-l=zh_hans],html[data-eal-lang=zh_hant] .eal-tr[data-l=zh_hant],
+html[data-eal-lang=ko] .eal-tr[data-l=ko],html[data-eal-lang=ja] .eal-tr[data-l=ja]{display:inline}
+
+/* ── the switch ── */
+.eal-switch{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0;font-size:.9rem}
+.eal-switch-label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink);white-space:nowrap}
+.eal-switch-label svg{color:var(--eal-c)}
+.eal-switch-opts{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border-radius:999px;background:var(--surface-warm,#f0f5f3);border:1px solid var(--border)}
+.eal-switch-opts button{appearance:none;border:0;margin:0;min-height:36px;min-width:44px;padding:6px 12px;border-radius:999px;background:transparent;color:var(--ink-light,var(--ink));font:inherit;font-weight:600;line-height:1.2;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.eal-switch-opts button:hover{background:color-mix(in srgb,var(--eal-c) 12%,transparent);color:var(--ink)}
+.eal-switch-opts button[aria-pressed=true]{background:var(--eal-c);color:#fff;box-shadow:0 2px 6px color-mix(in srgb,var(--eal-c) 35%,transparent)}
+.eal-switch-opts button:focus-visible{outline:3px solid color-mix(in srgb,var(--eal-c) 55%,transparent);outline-offset:2px}
+.eal-switch-opts button[lang]{font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans","Malgun Gothic","Microsoft YaHei",sans-serif}
+
+/* ── Language support panel ── */
+.eal-panel{position:relative;margin:20px 0;padding:18px 20px;border-radius:16px;background:var(--eal-card);border:2px solid color-mix(in srgb,var(--eal-c) 30%,var(--border));box-shadow:0 4px 18px color-mix(in srgb,var(--eal-c) 10%,transparent);overflow:hidden}
+.eal-panel::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:repeating-linear-gradient(90deg,var(--eal-c) 0 40px,#F2B33D 40px 80px,#E25C7A 80px 120px,#3A7BD5 120px 160px)}
+.eal-panel-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px}
+.eal-panel-title{display:flex;align-items:center;gap:12px;min-width:0}
+.eal-panel-icon{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--eal-c) 14%,transparent);font-size:1.4rem}
+.eal-panel h2{margin:0;font-size:1.05rem;line-height:1.25;color:var(--ink);font-family:inherit;font-weight:800;letter-spacing:0}
+.eal-panel h2 small{display:block;font-size:.8rem;font-weight:600;color:var(--ink-muted)}
+.eal-panel h2 a{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--eal-c) 50%,transparent);text-underline-offset:3px}
+.eal-panel h2 a:hover{color:var(--eal-c)}
+.eal-panel-words{margin:14px 0 0}
+.eal-panel-words>p{margin:0 0 8px;font-size:.82rem;font-weight:700;color:var(--ink-muted)}
+.eal-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.eal-chip{appearance:none;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:40px;padding:7px 14px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--eal-c) 35%,var(--border));background:color-mix(in srgb,var(--eal-c) 7%,var(--eal-card));color:var(--ink);font:inherit;font-weight:700;font-size:.92rem;line-height:1.2;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.eal-chip:hover{border-color:var(--eal-c);background:color-mix(in srgb,var(--eal-c) 14%,var(--eal-card));transform:translateY(-1px)}
+.eal-chip:focus-visible{outline:3px solid color-mix(in srgb,var(--eal-c) 55%,transparent);outline-offset:2px}
+.eal-chip-hl{font-size:.82rem;font-weight:600;color:var(--ink-muted);font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans","Malgun Gothic","Microsoft YaHei",sans-serif}
+.eal-panel-foot{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}
+.eal-link{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:10px;background:color-mix(in srgb,var(--eal-c) 10%,var(--eal-card));border:1px solid color-mix(in srgb,var(--eal-c) 22%,transparent);color:var(--ink);font-size:.85rem;font-weight:700;text-decoration:none}
+.eal-link:hover{background:color-mix(in srgb,var(--eal-c) 14%,transparent);color:var(--ink)}
+.eal-frames{margin-top:12px}
+.eal-panel-hint{margin:12px 0 0;font-size:.8rem;color:var(--ink-muted)}
+html.no-js .eal-panel-hint{display:none}
+
+/* ── word underline in the text ── */
+.eal-w{text-decoration:underline dotted color-mix(in srgb,var(--eal-c) 75%,transparent);text-decoration-thickness:2px;text-underline-offset:.22em;cursor:help;border-radius:3px;transition:background .15s}
+.eal-w:hover,.eal-w[aria-expanded=true]{background:color-mix(in srgb,var(--eal-c) 13%,transparent)}
+.eal-w:focus-visible{outline:2px solid var(--eal-c);outline-offset:2px}
+
+/* ── the card ── */
+.eal-pop{position:absolute;z-index:9500;top:0;left:0;box-sizing:border-box;padding:14px 16px 14px;border-radius:16px;background:var(--eal-card);color:var(--ink);border:2px solid color-mix(in srgb,var(--eal-c) 35%,var(--border));box-shadow:0 14px 40px rgba(13,40,60,.18),0 2px 6px rgba(13,40,60,.08);font-size:15px;line-height:1.5;text-align:left;opacity:0;transform:translateY(4px);transition:opacity .14s,transform .14s}
+.eal-pop.is-on{opacity:1;transform:none}
+.eal-pop[hidden]{display:none}
+.eal-pop:focus{outline:none}
+.eal-pop:focus-visible{outline:3px solid color-mix(in srgb,var(--eal-c) 50%,transparent)}
+.eal-pop::before{content:"";position:absolute;top:-8px;left:calc(var(--eal-ax,50%) - 7px);width:12px;height:12px;background:inherit;border:inherit;border-right:0;border-bottom:0;transform:rotate(45deg);border-radius:3px 0 0 0}
+.eal-pop.is-above::before{top:auto;bottom:-8px;transform:rotate(225deg)}
+.eal-pop-top{display:flex;align-items:flex-start;gap:12px}
+.eal-pop-pic{--eal-pic-bg:color-mix(in srgb,var(--eal-c) 12%,var(--eal-card));flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:14px;background:var(--eal-pic-bg);overflow:hidden}
+.eal-pop-pic svg{display:block;width:56px;height:56px}
+.eal-pop-pic.is-letter b{font-size:1.9rem;font-weight:800;color:var(--eal-c);text-transform:lowercase;font-family:'Fraunces','Fraunces Fallback',serif}
+.eal-pop-head{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.eal-pop-word{display:block;max-width:100%;font-family:'Fraunces','Fraunces Fallback',serif;font-size:1.3rem;font-weight:700;line-height:1.15;color:var(--ink);overflow-wrap:normal;word-break:normal;hyphens:none;white-space:normal}
+.eal-pop-pos{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--eal-c)}
+.eal-pop-hl{display:inline-flex;align-items:baseline;gap:8px;margin-top:4px;padding:4px 12px;border-radius:12px;max-width:100%;background:color-mix(in srgb,var(--eal-c) 13%,transparent)}
+.eal-pop-hl small{flex:none;white-space:nowrap;font-size:.7rem;font-weight:700;color:var(--ink-muted)}
+.eal-pop-hl b{font-size:1.15rem;font-weight:700;color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans","Malgun Gothic","Microsoft YaHei",sans-serif}
+.eal-pop button{appearance:none;font:inherit;cursor:pointer}
+.eal-pop-say,.eal-pop-x{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:color-mix(in srgb,var(--eal-c) 14%,transparent);color:var(--eal-c);transition:background .15s}
+.eal-pop-say:hover{background:var(--eal-c);color:#fff}
+.eal-pop-x{width:32px;height:32px;margin:-4px -6px 0 -4px;background:transparent;color:var(--ink-muted);font-size:1.5rem;line-height:1}
+.eal-pop-x:hover{background:var(--surface-warm,#f0f5f3);color:var(--ink)}
+.eal-pop-say--s{display:inline-grid;width:28px;height:28px;vertical-align:middle;margin-left:2px}
+.eal-pop-say--s svg{width:15px;height:15px}
+.eal-pop button:focus-visible{outline:3px solid color-mix(in srgb,var(--eal-c) 55%,transparent);outline-offset:2px}
+.eal-pop p{margin:10px 0 0}
+.eal-pop-def{font-size:1rem;font-weight:600;color:var(--ink)}
+.eal-pop-ex,.eal-pop-c{font-size:.88rem;color:var(--ink-light,var(--ink))}
+.eal-pop-ex span,.eal-pop-c span{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:6px;font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;vertical-align:1px}
+.eal-pop-ex span{background:color-mix(in srgb,#3A7BD5 15%,transparent);color:#2B5FA8}
+.eal-pop-c span{background:color-mix(in srgb,#E8833A 18%,transparent);color:#A0550C}
+.eal-pop-ex{font-style:italic}
+.eal-pop-ex span{font-style:normal}
+.eal-pop-none{font-size:.8rem;color:var(--ink-muted)}
+
+/* ── dark mode ── */
+html.dark .eal-pop{box-shadow:0 14px 40px rgba(0,0,0,.55)}
+html.dark .eal-pop-ex span{color:#8CBDEB}
+html.dark .eal-pop-c span{color:#fbbf24}
+html.dark .eal-panel{box-shadow:none}
+
+@media (max-width:420px){
+  .eal-pop{padding:12px 12px 12px}
+  .eal-pop-top{gap:10px}
+  .eal-pop-pic{width:52px;height:52px;border-radius:12px}
+  .eal-pop-pic svg{width:46px;height:46px}
+  .eal-pop-top .eal-pop-say{width:36px;height:36px}
+}
+@media (max-width:600px){
+  .eal-panel{padding:16px 14px;border-radius:14px}
+  .eal-switch{width:100%}
+  .eal-switch-opts{width:100%;justify-content:space-between}
+  .eal-switch-opts button{flex:1;padding:6px 6px;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .eal-pop,.eal-chip,.eal-w,.eal-switch-opts button{transition:none}
+  .eal-pop{transform:none}
+  .eal-chip:hover{transform:none}
+}
+@media print{
+  .eal-panel,.eal-pop{display:none!important}
+  .eal-w{text-decoration:none;background:none}
+}
+/* the panel under a game (layouts/resources/game.html) */
+.game-eal{max-width:1100px;margin:0 auto;padding:4px 20px 0}
+html[data-eal-lang=zh_hans] .eal-chip,html[data-eal-lang=zh_hant] .eal-chip,html[data-eal-lang=ko] .eal-chip,html[data-eal-lang=ja] .eal-chip{min-height:54px}

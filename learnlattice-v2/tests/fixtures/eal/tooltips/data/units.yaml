@@ -1,0 +1,13 @@
+# Fixture for the EAL word tooltips and Language support panel (tests/eal_tooltips.test.py, hugo.fixture.toml).
+# Same schema as data/eal/units.yaml (eal-bank work). Only the separating-mixtures unit has terms here, so the
+# other pilot pages exercise the "no data: no panel, no script" path.
+- id: separating-mixtures
+  title: Separating Mixtures
+  subject: Science
+  grades: [6, 7]
+  colour: "#1D9E75"
+  icon: "🧪"
+  summary: "Words for getting each substance back out of a mixture, such as iron, sand and salt."
+  big_idea: "Substances in a mixture keep their own properties, so we can use those differences to separate them."
+  links:
+    - { label: "Separating mixtures lab", url: "/labs/separating-mixtures/" }

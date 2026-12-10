@@ -24,4 +24,5 @@ worksheet:
   table: ["Time (s)", "Temperature (°C)", "What you see", "Mass left (g)"]
   xaxis: "Time (s)"
   yaxis: "Temperature (°C)"
+eal_unit: "particles-and-states"
 ---

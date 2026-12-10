@@ -121,6 +121,7 @@ summary_card:
     - "Test Sam's prediction and judge the counting method"
   level_top: "Shows pondweed is 100 µm at both lenses, so magnification changes the image not the cell, and explains the rough onion count"
 pack_docx: /downloads/packs/measuring-cells-microscope-criterion-c.docx
+eal_unit: "cells"
 ---
 
 ## The Hook

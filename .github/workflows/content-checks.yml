@@ -50,6 +50,7 @@ jobs:
           python3 tests/review_status.test.py
           python3 tests/page_score.test.py
           python3 tests/eal_pages.test.py
+          python3 tests/eal_tooltips.test.py
           python3 tests/check_eal.test.py
           python3 tests/check_eal_frames.test.py
 
@@ -84,6 +85,9 @@ jobs:
       - name: Lab model tests
         if: always()
         run: node tests/labs.test.js
+      - name: EAL home-language switch tests (static/js/eal-lang.js)
+        if: always()
+        run: node tests/eal-lang.test.js
 
       - name: Worksheet generator tests (every generated answer verified, parser, reproducible sheets)
         if: always()

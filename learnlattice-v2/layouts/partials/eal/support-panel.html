@@ -1,0 +1,42 @@
+{{- /* "Language support" panel for a page with front matter `eal_unit: <id>` (or `eal_units: [...]`).
+       Call with the page: {{ partial "eal/support-panel.html" . }}. Renders nothing when the page names no unit or no
+       unit has data/eal/terms/<id>.yaml. Shows: the unit (linked to /eal/<id>/ once that page is built), up to 8 key
+       tier-3 words as chips (tap: picture and meaning; with a home language chosen, eal-tips.js adds the word under each chip), the home-language switch, the word mat
+       (/downloads/eal/<id>-word-mat.docx, only if the file exists), and sentence frames: partial eal/frames-for.html
+       (dict "page" . "unit" <id>) if it exists, else a link to /eal/sentence-frames/.
+       Pair it with partial eal/glossary.html, which emits the word data and loads the scripts. */ -}}
+{{- $p := . -}}
+{{- with partialCached "eal/model.html" $p $p.RelPermalink -}}
+{{- $m := . -}}
+{{- $c := $m.colour | default "" -}}{{- if not (findRE `^#[0-9A-Fa-f]{3,8}$` $c 1) }}{{ $c = "" }}{{ end -}}
+<aside class="eal-panel" id="eal-support" aria-labelledby="eal-support-h" data-eal-skip{{ with $c }} style="{{ printf "--eal-c:%s" . | safeCSS }}"{{ end }}>
+  <div class="eal-panel-head">
+    <div class="eal-panel-title">
+      <span class="eal-panel-icon" aria-hidden="true">{{ (index $m.units 0).icon }}</span>
+      <h2 id="eal-support-h">Language support<small>{{ range $i, $u := $m.units }}{{ if $i }} · {{ end }}{{ with $u.url }}<a href="{{ . }}">{{ $u.title }} words</a>{{ else }}{{ $u.title }} words{{ end }}{{ end }}</small></h2>
+    </div>
+    {{ partial "eal/lang-switch.html" $p }}
+  </div>
+  <div class="eal-panel-words">
+    <p>Key words. Tap a word to see a picture and what it means.</p>
+    <ul class="eal-chips">
+      {{- range $m.units }}{{ range .chips }}
+      <li><button type="button" class="eal-chip" data-eal-chip="{{ .id }}"><span lang="en">{{ .term }}</span></button></li>
+      {{- end }}{{ end }}
+    </ul>
+    <p class="eal-panel-hint">Words with a dotted line on this page work the same way.</p>
+  </div>
+  {{- $frames := templates.Exists "partials/eal/frames-for.html" }}
+  {{- if $frames }}{{ range $m.units }}
+  <div class="eal-frames">{{ partial "eal/frames-for.html" (dict "page" $p "unit" .id) }}</div>
+  {{- end }}{{ end }}
+  <div class="eal-panel-foot">
+    {{- range $u := $m.units }}
+    {{- with $u.url }}<a class="eal-link" href="{{ . }}"><span aria-hidden="true">📖</span> All {{ $u.title }} words</a>{{ end }}
+    {{- $mat := printf "/downloads/eal/%s-word-mat.docx" .id }}{{ if fileExists (printf "static%s" $mat) }}<a class="eal-link" href="{{ $mat }}" download><span aria-hidden="true">🖨️</span> Word mat ({{ .title }}, Word)</a>{{ end }}
+    {{- end }}
+    {{- if not $frames }}<a class="eal-link" href="/eal/sentence-frames/"><span aria-hidden="true">💬</span> Sentence frames</a>{{ end }}
+    <a class="eal-link" href="/eal/"><span aria-hidden="true">🌏</span> EAL support</a>
+  </div>
+</aside>
+{{- end -}}

@@ -118,6 +118,7 @@ summary_card:
     - "Design repeats, percentage change and a safe method, then run it"
   level_top: "Predicts and explains a no-change point, justifies percentage change, six concentrations, three repeats and a 2-hour soak"
 pack_docx: /downloads/packs/thirsty-cells-osmosis-challenge.docx
+eal_unit: "cells"
 ---
 
 ## The Hook
