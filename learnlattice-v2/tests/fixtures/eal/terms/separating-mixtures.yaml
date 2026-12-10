@@ -1,0 +1,52 @@
+# Test fixture (a few entries in the shared brief's schema). Translations here are placeholders for
+# rendering tests only and are marked review: true; the real, checked entries live in data/eal/terms/.
+- id: filtration
+  term: filtration
+  pos: noun
+  tier: 3
+  def: "A way to separate an insoluble solid from a liquid using a filter."
+  example: "We used filtration to remove the sand from the salty water."
+  family: [filter, filtrate, filtering]
+  confusion: "Filtration does not remove dissolved salt."
+  picture: "filter-funnel"
+  zh_hans: "过滤"
+  zh_hant: "過濾"
+  ko: "여과"
+  ja: "ろ過"
+  review: true
+- id: evaporation
+  term: evaporation
+  pos: noun
+  tier: 3
+  def: "When a liquid turns into a gas below its boiling point."
+  example: "Evaporation left the salt crystals in the dish."
+  picture: "evaporating-dish"
+  zh_hans: "蒸发"
+  zh_hant: "蒸發"
+  ko: "증발"
+  ja: "蒸発"
+  review: true
+- id: solution
+  term: solution
+  pos: noun
+  tier: 2
+  def: "A mixture where a solid has dissolved in a liquid."
+  example: "Salt water is a solution."
+  picture: "beaker-solution"
+  zh_hans: "溶液"
+  zh_hant: "溶液"
+  ko: "용액"
+  ja: "溶液"
+  review: true
+- id: method
+  term: method
+  pos: noun
+  tier: 1
+  def: "The steps you follow in an experiment."
+  example: "Write your method as numbered steps."
+  picture: "list"
+  zh_hans: "方法"
+  zh_hant: "方法"
+  ko: "방법"
+  ja: "方法"
+  review: true

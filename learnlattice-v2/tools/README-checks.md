@@ -25,6 +25,8 @@ CI (`.github/workflows/content-checks.yml`, on every pull request and push to `m
 | `node tests/worksheets.test.js` | worksheet generators: every generated answer, the answer parser, reproducible sheets (see below) |
 | `python3 tests/check_maths.test.py`, `python3 tests/content_lint.test.py`, `python3 tests/gen_packs.test.py`, `python3 tests/check_offers.test.py`, `python3 tests/check_lab_assess.test.py` | the tools' own tests |
 | `python3 tools/gen_sample_pack.py --check` | the free Algebra starter pack PDF is current with the worksheet engine (see below) |
+| `python3 tools/gen_eal_mats.py --check` | every EAL unit with a word list (data/eal) has a current Word word mat in `static/downloads/eal/` (stale or missing: run `python3 tools/gen_eal_mats.py`); self-test `python3 tests/eal_pages.test.py` |
+| `python3 tools/check_eal.py` (and `python3 tests/check_eal.test.py`) | EAL word banks in `data/eal/`: schema, unique ids, definitions of 15 words or fewer, every unit file and picture partial exists, translations present and in the right script, links resolve (see `data/eal/README.md`) |
 | `python3 tools/check_packs.py` | every page with `pack_docx` has an up-to-date Word pack that agrees with its pinned answers |
 | `hugo` then `python3 tools/check_built.py PUBLIC_DIR` | the built site: shells hidden, no widget on assessments, KaTeX wherever maths appears, no unrenderable maths, worksheet generator markup, no adverts where they must not be |
 | `python3 tools/check_perf.py PUBLIC_DIR` (and `python3 tests/check_perf.test.py`) | performance budget on the same build: see "Page speed" below |
@@ -483,3 +485,30 @@ are preloaded.
 
 **HTML** is minified on every build (`[minify] minifyOutput` in `hugo.toml`, whitespace runs collapsed, never removed).
 
+
+## EAL sentence frames (`data/eal/frames.yaml`)
+
+`/eal/sentence-frames/`, the panel partial `layouts/partials/eal/frames-for.html` (shortcode `eal-frames`) and the
+Word sets in `static/downloads/eal/` all read `data/eal/frames.yaml`.
+
+- `python3 tools/check_eal.py -v` validates it (with the word banks), using the rules in `tools/check_eal_frames.py`: every command term has an IB-style meaning (15 words max),
+  criteria tags (science/maths, A to D) and three tiers (2-4 frames with `___`, 2-4 starters, 6-10 words); the
+  required command terms and genres exist; activities are valid; model URLs are real pages; no em-dashes or American
+  spellings; no YAML keys Hugo reads as booleans (`n`, `on`...: a tier key once named `n` rendered as 0).
+- `python3 tools/gen_eal_frames.py` rebuilds the Word sets after any change to the data; `--check` (CI) fails when
+  they are stale. Self-tests: `python3 tests/check_eal_frames.test.py`.
+## EAL word support (`eal_unit`, layouts/partials/eal/)
+
+A page opts in with front matter `eal_unit: <unit-id>` (or `eal_units: [ids]`, ids from `data/eal/units.yaml`). Its layout then
+shows the Language support panel (`partials/eal/support-panel.html`: key-word chips, the home-language switch
+`partials/eal/lang-switch.html`, word mat, sentence frames) and `partials/eal/glossary.html` underlines the first use of each
+unit word in the main content (`static/js/eal-tips.js`; word details and pictures are one cached JSON file per unit under
+`/eal/data/`, fetched on the first tooltip). The home language (`localStorage ll-eal-lang`, `window.LLEal`) lives in
+`static/js/eal-lang.js`. A unit without `data/eal/terms/<id>.yaml` renders nothing, and pages without `eal_unit` load nothing.
+
+- content_lint `fm-eal`: misspelt keys (`eal-unit`, `ealUnits`), a list in `eal_unit`, a non-list `eal_units`, non-kebab ids,
+  and (when `data/eal/units.yaml` exists) unknown unit ids.
+- check_built rule 22: pages with unit data render the panel (switch with Off + 4 languages, aria-pressed, lang attributes),
+  a glossary JSON that parses (scope, `id|term|forms` entries including every chip) and a built word-details file holding
+  every listed id; other pages carry no glossary or tooltip script. Self-tests: `python3 tests/eal_tooltips.test.py`,
+  `node tests/eal-lang.test.js`.

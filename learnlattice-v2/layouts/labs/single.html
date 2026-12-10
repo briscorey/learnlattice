@@ -1,4 +1,4 @@
-{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/labs.css") }}{{ partial "css.html" (dict "page" . "href" "/css/support.css") }}{{ end }}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/labs.css") }}{{ partial "css.html" (dict "page" . "href" "/css/support.css") }}{{ partial "eal/head.html" . }}{{ end }}
 {{ define "main" }}
 <section class="labs-hero">
   <a href="/labs/" style="font-size:.85rem;color:var(--teal);font-weight:600">&larr; All virtual labs</a>
@@ -11,6 +11,7 @@
   </div>
 </section>
 <main class="labs-main">
+  {{ partial "eal/support-panel.html" . }}
   <section class="lab-mission" id="explore" aria-label="Your mission">
     <div class="lm-q"><span class="lm-tag">Your mission</span><p>{{ .Params.question }}</p></div>
     <div class="lm-steps" role="tablist" aria-label="Investigation steps">
@@ -69,6 +70,7 @@
     <a class="sup-btn sup-btn-small" href="/support/">💜 Support the labs</a>
   </aside>
 </main>
+{{ partial "eal/glossary.html" (dict "page" . "scope" ".labs-hero > p,.labs-main") }}
 {{ end }}
 {{ define "scripts" }}
 <script defer src="{{ partialCached "asset.html" "/js/labs/lab-engine.js" "/js/labs/lab-engine.js" }}"></script>

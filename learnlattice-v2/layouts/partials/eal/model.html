@@ -1,0 +1,75 @@
+{{- /* EAL word data for one page, shared by eal/support-panel.html and eal/glossary.html.
+       Call: partialCached "eal/model.html" . .RelPermalink   (the page; front matter `eal_unit: <id>` or `eal_units: [ids]`)
+       Returns nil when the page names no unit or none of its units has data/eal/terms/<id>.yaml (then nothing renders),
+       else a dict:
+         units  [{id title colour icon subject url chips}]  url: the built /eal/<id>/ page or ""; chips: top 8 tier-3 terms
+                                                    (those used on this page first)
+         words  for the inline tooltip JSON: "id|term|family form|..." for tier-3 and tier-2 terms (or family forms)
+                found in the page text, plus the chips (all the browser needs to underline words). Tier-1 general words
+                are never underlined (they stay in the unit's word file and on /eal/ pages).
+         tier2  ids among words that are tier 2 (the browser underlines tier 3 first, then tier 2, up to 12)
+         data   fingerprinted URL of the units' word details, fetched on the first tooltip (shared by every page of the
+                unit and cached): {"w": {id: {t d p x c g zh_hans zh_hant ko ja}}, "g": {picture-id: inline SVG from
+                layouts/partials/eal/pics/<id>.html}}
+         colour the first unit's accent colour
+       Data contract: /tmp brief "Data contract" (data/eal/units.yaml, data/eal/terms/<unit>.yaml). */ -}}
+{{- $p := . -}}
+{{- $ids := slice -}}
+{{- with $p.Params.eal_unit }}{{ $ids = $ids | append (string .) }}{{ end -}}
+{{- with $p.Params.eal_units }}{{ range . }}{{ $ids = $ids | append (string .) }}{{ end }}{{ end -}}
+{{- $data := index site.Data "eal" -}}
+{{- $termsAll := dict -}}{{- $unitList := slice -}}
+{{- with $data }}{{ with index . "terms" }}{{ $termsAll = . }}{{ end }}{{ with index . "units" }}{{ $unitList = . }}{{ end }}{{ end -}}
+{{- $hay := printf "%s %s %v" $p.Plain $p.Description $p.Params -}}
+{{- $units := slice -}}{{- $words := slice -}}{{- $seen := dict -}}{{- $picIds := slice -}}{{- $details := dict -}}{{- $tier2 := slice -}}
+{{- range uniq $ids -}}
+  {{- $u := . -}}
+  {{- $terms := index $termsAll $u -}}
+  {{- if and $terms (reflect.IsSlice $terms) -}}
+    {{- $info := dict -}}{{- range first 1 (where $unitList "id" $u) }}{{ $info = . }}{{ end -}}
+    {{- $url := "" -}}{{- range first 1 (where site.Pages "RelPermalink" (printf "/eal/%s/" $u)) }}{{ $url = .RelPermalink }}{{ end -}}
+    {{- $used := slice -}}{{- $unused := slice -}}
+    {{- range $terms -}}
+      {{- $forms := slice .term -}}{{- with .family }}{{ $forms = $forms | append . }}{{ end -}}
+      {{- $alts := slice -}}
+      {{- range $forms }}{{ $alts = $alts | append (replace (replaceRE `([\\.+*?()\[\]{}|^$])` `\$1` (string .)) " " `\s+`) }}{{ end -}}
+      {{- if findRE (printf `(?i)(?:^|[^a-z0-9-])(?:%s)(?:s|es)?(?:[^a-z0-9]|$)` (delimit $alts "|")) $hay 1 -}}
+        {{- $used = $used | append . -}}
+      {{- else -}}
+        {{- $unused = $unused | append . -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $chips := slice -}}
+    {{- range $used }}{{ if and (eq (int (.tier | default 0)) 3) (lt (len $chips) 8) }}{{ $chips = $chips | append . }}{{ end }}{{ end -}}
+    {{- range $unused }}{{ if and (eq (int (.tier | default 0)) 3) (lt (len $chips) 8) }}{{ $chips = $chips | append . }}{{ end }}{{ end -}}
+    {{- $units = $units | append (dict "id" $u "title" ($info.title | default (humanize $u)) "colour" ($info.colour | default "") "icon" ($info.icon | default "📘") "subject" ($info.subject | default "Science") "url" $url "chips" $chips) -}}
+    {{- range $used | append $chips -}}
+      {{- $tier := int (.tier | default 0) -}}
+      {{- if and (ge $tier 2) (not (index $seen .id)) -}}
+        {{- $seen = merge $seen (dict .id true) -}}
+        {{- if eq $tier 2 }}{{ $tier2 = $tier2 | append .id }}{{ end -}}
+        {{- $forms := slice .term -}}{{- with .family }}{{ $forms = $forms | append . }}{{ end -}}
+        {{- $words = $words | append (delimit (slice .id | append $forms) "|") -}}
+      {{- end -}}
+    {{- end -}}
+    {{- range $terms -}}
+      {{- $w := dict "t" .term "d" .def -}}
+      {{- with .pos }}{{ $w = merge $w (dict "p" .) }}{{ end -}}
+      {{- with .example }}{{ $w = merge $w (dict "x" .) }}{{ end -}}
+      {{- with .confusion }}{{ $w = merge $w (dict "c" .) }}{{ end -}}
+      {{- $t := . -}}
+      {{- range $k := slice "zh_hans" "zh_hant" "ko" "ja" }}{{ with index $t $k }}{{ $w = merge $w (dict $k .) }}{{ end }}{{ end -}}
+      {{- with .picture }}{{ if templates.Exists (printf "partials/eal/pics/%s.html" .) }}{{ $w = merge $w (dict "g" .) }}{{ $picIds = $picIds | append . }}{{ end }}{{ end -}}
+      {{- $details = merge $details (dict .id $w) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $out := "" -}}
+{{- if $units -}}
+  {{- $pics := dict -}}
+  {{- range uniq $picIds }}{{ $pics = merge $pics (dict . (trim (string (partial (printf "eal/pics/%s.html" .) dict)) " \n\t")) }}{{ end -}}
+  {{- $uids := slice -}}{{- range $units }}{{ $uids = $uids | append .id }}{{ end -}}
+  {{- $file := resources.FromString (printf "eal/data/%s.json" (delimit $uids "_")) (jsonify (dict "w" $details "g" $pics)) | fingerprint "md5" -}}
+  {{- $out = dict "units" $units "words" $words "tier2" $tier2 "data" $file.RelPermalink "colour" ((index $units 0).colour) -}}
+{{- end -}}
+{{- return $out -}}

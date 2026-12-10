@@ -96,6 +96,7 @@ RULES = {
     "retired-link": ("error", "error", "Link to a retired URL (hugo.toml params.retired_urls) or to the source of a static/_redirects rule: link the target"),
     "fm-review": ("error", "error", "Owner review keys are malformed: owner_review must be true or false, reviewed a YYYY-MM-DD date, review_notes a list of short strings (see /review/ and tools/review_status.py)"),
     "page-scores-stale": ("error", "error", "data/page_scores.yaml (the Flagship gap on /review/) no longer matches tools/page_score.py: run python3 tools/page_score.py --write"),
+    "fm-eal": ("error", "error", "EAL word support keys: eal_unit is one unit id (kebab-case), eal_units a list of them, spelled exactly so; with data/eal/units.yaml present every id must be a unit there (layouts/partials/eal/*)"),
     "summary-card": ("error", "error", "summary_card (pack pilot) is malformed: needs visual (an existing layouts/partials/pack-visuals/<visual>.html), exactly 3 short steps and level_top, and the page must still hold every value the diagram shows (its pack-check list)"),
 }
 
@@ -882,6 +883,7 @@ class Linter:
 
         # site-wide front matter
         self.lint_review_keys(page, fm, fm_line)
+        self.lint_eal_keys(page, fm, fm_line)
         for k in ("key_concept", "global_context"):
             if k in fm:
                 self.report(page, "fm-singular-taxonomy", fm_line(k), "`%s` is retired: move the value to `%s` (a list)" % (
@@ -1162,6 +1164,49 @@ class Linter:
             v = fm["review_notes"]
             if not isinstance(v, list) or not v or any(not isinstance(x, str) or not x.strip() or len(x) > 200 for x in v):
                 self.report(page, "fm-review", fm_line("review_notes"), "review_notes must be a non-empty list of short strings (one thing to check each, under 200 characters)")
+
+    # EAL word tooltips and Language support panel (layouts/partials/eal/model.html): opt-in per page
+    EAL_KEYS = ("eal_unit", "eal_units")
+    EAL_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+    def eal_unit_ids(self):
+        if not hasattr(self, "_eal_ids"):
+            self._eal_ids = None
+            path = os.path.join(self.root, "data", "eal", "units.yaml")
+            if os.path.exists(path):
+                try:
+                    import yaml
+                    data = yaml.safe_load(open(path, encoding="utf-8")) or []
+                    self._eal_ids = {str(u.get("id")) for u in data if isinstance(u, dict)}
+                except Exception:  # noqa: BLE001  (units.yaml has its own checker)
+                    self._eal_ids = None
+        return self._eal_ids
+
+    def lint_eal_keys(self, page, fm, fm_line):
+        for k in fm:
+            low = str(k).lower().replace("-", "_")
+            if k not in self.EAL_KEYS and re.match(r"^eal_?units?$", low):
+                self.report(page, "fm-eal", fm_line(k), "`%s`: spell it `eal_unit` (one id) or `eal_units` (a list), or the page gets no word support" % k)
+        ids = []
+        if "eal_unit" in fm:
+            v = fm["eal_unit"]
+            if isinstance(v, str) and self.EAL_ID.match(v):
+                ids.append(v)
+            else:
+                self.report(page, "fm-eal", fm_line("eal_unit"), "eal_unit must be one unit id in kebab-case (e.g. \"separating-mixtures\"), not %r%s" % (
+                    v, "; use eal_units for a list" if isinstance(v, list) else ""))
+        if "eal_units" in fm:
+            v = fm["eal_units"]
+            if isinstance(v, list) and v and all(isinstance(x, str) and self.EAL_ID.match(x) for x in v):
+                ids += v
+            else:
+                self.report(page, "fm-eal", fm_line("eal_units"), "eal_units must be a non-empty list of kebab-case unit ids, not %r" % (v,))
+        known = self.eal_unit_ids()
+        if known is not None:
+            for u in ids:
+                if u not in known:
+                    self.report(page, "fm-eal", fm_line("eal_units" if "eal_units" in fm and u in as_list(fm["eal_units"]) else "eal_unit"),
+                                "EAL unit `%s` is not in data/eal/units.yaml (known: %s)" % (u, ", ".join(sorted(known))))
 
     def lint_shells(self, pages, all_pages):
         def candidate(p):

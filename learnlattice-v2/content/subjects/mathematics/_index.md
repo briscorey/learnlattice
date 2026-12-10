@@ -25,3 +25,7 @@ Investigations and assessment tasks are tagged with the MYP criteria they target
 ## For IB Coordinators
 
 If you are evaluating free MYP mathematics resources for your school, LearnLattice provides complete [assessment packs](/assessment/) with rubric-aligned tasks, annotated student exemplars at three achievement levels and a criterion-referenced [report comment bank](/assessment/comments/). All resources are released under a Creative Commons licence and are free to use, adapt, and share.
+
+## Support for EAL Learners
+
+For EAL, ELL and multilingual learners, the [EAL hub](/eal/) has word pages for algebra units, sentence frames for "justify" and "show", and a model [maths justification](/eal/writing-guides/#wg-justify).

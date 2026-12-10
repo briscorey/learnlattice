@@ -1,0 +1,28 @@
+# Build the real site with the EAL tooltip fixture standing in for data/eal/ (owned by the eal-bank work):
+#   /tmp/hugo --config hugo.toml,tests/fixtures/eal/tooltips/hugo.fixture.toml -d /tmp/pub-eal-fixture
+# Mounting replaces Hugo's default mounts, so every default folder is listed again.
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "archetypes"
+    target = "archetypes"
+  [[module.mounts]]
+    source = "tests/fixtures/eal/tooltips/data"
+    target = "data/eal"
+  [[module.mounts]]
+    source = "tests/fixtures/eal/tooltips/pics"
+    target = "layouts/partials/eal/pics"

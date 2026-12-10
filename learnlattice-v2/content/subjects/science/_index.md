@@ -35,3 +35,7 @@ Our science resources are organised by discipline: [Biology](/subjects/biology/)
 ## For Teachers New to MYP Science
 
 If you are new to teaching MYP science or moving from a national curriculum, start with [Five MYP Science Investigations You Can Run This Week](/blog/five-myp-science-investigations/). The [Assessment Toolkit](/assessment/) has level ladders for every science criterion, annotated exemplars and comment banks.
+
+## Support for EAL Learners
+
+For EAL, ELL and multilingual learners, the [EAL hub](/eal/) has unit word pages with Chinese, Korean and Japanese help on demand, [graphic organisers](/eal/graphic-organizers/) and model lab reports in the [writing guides](/eal/writing-guides/).

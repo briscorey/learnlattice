@@ -41,6 +41,7 @@ teacher_moves:
     description: "Every example ends with a substitution check. Ask students to pick their own value of x (not 0 or 1 on the first go: those hide some mistakes) and show both sides give the same number."
 seo_title: "Expanding Brackets Explained (Grades 7–8) | LearnLattice"
 seo_description: "See why 3(x + 5) = 3x + 15 with an animated area model, then four worked examples, the classic mistakes and a self-check with answers."
+eal_unit: "expanding-brackets"
 ---
 
 ## The hook

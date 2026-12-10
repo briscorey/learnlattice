@@ -1,0 +1,17 @@
+{{- /* EAL stylesheet and home-language script, each emitted at most once per page.
+       Call in the head block for the CSS: partial "eal/assets.html" (dict "page" . "css" true)
+       and anywhere in the body for the script: partial "eal/assets.html" (dict "page" . "js" true)
+       ("tips" true also loads the word tooltips, static/js/eal-tips.js, after eal-lang.js). */ -}}
+{{- $p := .page -}}
+{{- if and .css (not ($p.Store.Get "eal-css")) -}}
+  {{- $p.Store.Set "eal-css" true -}}
+  {{- partial "css.html" (dict "page" $p "href" "/css/eal-lang.css") -}}
+{{- end -}}
+{{- if and (or .js .tips) (not ($p.Store.Get "eal-js")) -}}
+  {{- $p.Store.Set "eal-js" true -}}
+<script defer src="{{ partialCached "asset.html" "/js/eal-lang.js" "/js/eal-lang.js" }}"></script>
+{{- end -}}
+{{- if and .tips (not ($p.Store.Get "eal-tips")) -}}
+  {{- $p.Store.Set "eal-tips" true -}}
+<script defer src="{{ partialCached "asset.html" "/js/eal-tips.js" "/js/eal-tips.js" }}"></script>
+{{- end -}}

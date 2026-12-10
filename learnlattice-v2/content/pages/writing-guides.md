@@ -1,8 +1,9 @@
 ---
-title: "MYP Criterion Writing Guides"
-description: "Annotated model paragraphs showing what Criterion A, B, C, and D responses look like at levels 3–4, 5–6, and 7–8. Hover annotations explain why each element matters."
+title: "Writing Guides for EAL Learners: Lab Reports, Explanations, Evaluations and Maths Justifications"
+seo_title: "Annotated Model Texts for EAL / ELL Students: MYP Science Lab Report, Explanation, Evaluation, Maths Justification | LearnLattice"
+description: "Four writing guides for EAL, ELL and multilingual learners in MYP science and maths: a lab report, a science explanation, an evaluation and a maths justification, each with a model text annotated for language features and a frame to try."
 url: "/eal/writing-guides/"
-layout: "eal-tool"
-tool_src: "/interactives/writing-guides.html"
-tool_height: "900"
+layout: "eal-writing"
 ---
+
+Each guide shows the stages of the text type, a model answer with its language features marked in colour, and a frame students can use for their own writing. Print the page for a language-focused lesson.

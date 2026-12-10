@@ -23,4 +23,5 @@ worksheet:
   table: ["Sucrose (mol/dm³)", "Time (min)", "Start mass (g)", "End mass (g)", "Change (g)", "Change (%)"]
   xaxis: "Sucrose concentration (mol/dm³)"
   yaxis: "Change in mass (%)"
+eal_unit: "cells"
 ---

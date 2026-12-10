@@ -1,0 +1,125 @@
+# Fixture (tests only). Real data: data/eal/terms/separating-mixtures.yaml
+- id: mixture
+  term: mixture
+  pos: noun
+  tier: 3
+  def: "Two or more substances mixed together but not joined chemically."
+  example: "Sand and iron filings make a mixture that we can separate."
+  family: [mix, mixed, mixing]
+  confusion: "A mixture is not a compound: the substances are not joined."
+  picture: "mixture-beaker"
+  zh_hans: "混合物"
+  zh_hant: "混合物"
+  ko: "혼합물"
+  ja: "混合物"
+  review: true
+- id: filtration
+  term: filtration
+  pos: noun
+  tier: 3
+  def: "A way to separate an insoluble solid from a liquid using a filter."
+  example: "We used filtration to remove the sand from the salty water."
+  family: [filter, filtrate, filtering]
+  confusion: "Filtration does not remove dissolved salt."
+  picture: "filter-funnel"
+  zh_hans: "过滤"
+  zh_hant: "過濾"
+  ko: "여과"
+  ja: "ろ過"
+  review: true
+- id: evaporation
+  term: evaporation
+  pos: noun
+  tier: 3
+  def: "When a liquid turns into a gas, leaving any dissolved solid behind."
+  example: "After evaporation, white salt crystals were left in the dish."
+  family: [evaporate, evaporating]
+  confusion: "Evaporation happens below the boiling point too."
+  picture: "evaporating-dish"
+  zh_hans: "蒸发"
+  zh_hant: "蒸發"
+  ko: "증발"
+  ja: "蒸発"
+  review: true
+- id: magnet-separation
+  term: magnetic separation
+  pos: phrase
+  tier: 3
+  def: "Using a magnet to pull magnetic materials, like iron, out of a mixture."
+  example: "Magnetic separation took the iron filings out first."
+  family: [magnet, magnetic]
+  confusion: "Only some metals are magnetic, for example iron, nickel and cobalt."
+  picture: "magnet"
+  zh_hans: "磁选"
+  zh_hant: "磁選"
+  ko: "자석 분리"
+  ja: "磁石による分離"
+  review: true
+- id: soluble
+  term: soluble
+  pos: adjective
+  tier: 3
+  def: "Able to dissolve in a liquid, such as salt in water."
+  example: "Salt is soluble, so it seems to disappear in water."
+  family: [solubility, insoluble, dissolve]
+  confusion: "Soluble does not mean the substance has gone: it is still there."
+  picture: "dissolving"
+  zh_hans: "可溶的"
+  zh_hant: "可溶的"
+  ko: "용해성의"
+  ja: "溶ける"
+  review: true
+- id: solution
+  term: solution
+  pos: noun
+  tier: 2
+  def: "A liquid with a substance dissolved evenly in it, like salty water."
+  example: "The salt solution looked clear but tasted salty."
+  family: [solute, solvent, dissolve]
+  confusion: "In science, a solution is not the answer to a problem."
+  picture: "solution-glass"
+  zh_hans: "溶液"
+  zh_hant: "溶液"
+  ko: "용액"
+  ja: "溶液"
+  review: true
+- id: residue
+  term: residue
+  pos: noun
+  tier: 2
+  def: "The solid that stays in the filter paper after filtration."
+  example: "The residue in the filter paper was wet sand."
+  family: [residual]
+  picture: "residue"
+  zh_hans: "滤渣"
+  zh_hant: "濾渣"
+  ko: "거름종이에 남은 물질"
+  ja: "残留物"
+  review: true
+- id: method-sm
+  term: method
+  pos: noun
+  tier: 1
+  def: "The steps you follow, in order, to do an experiment."
+  example: "Write your method as numbered steps so others can repeat it."
+  family: [methodical]
+  picture: "clipboard-steps"
+  zh_hans: "方法"
+  zh_hant: "方法"
+  ko: "방법"
+  ja: "方法"
+  review: true
+- id: compare-sm
+  term: compare
+  pos: verb
+  tier: 1
+  def: "Say how two or more things are the same and how they are different."
+  example: "Compare filtration and evaporation: what does each one remove?"
+  family: [comparison, comparing]
+  confusion: "Compare needs both similarities and differences."
+  picture: "scales-compare"
+  zh_hans: "比较"
+  zh_hant: "比較"
+  ko: "비교하다"
+  ja: "比較する"
+  review: true

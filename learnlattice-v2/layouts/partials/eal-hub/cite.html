@@ -1,0 +1,2 @@
+{{- /* Inline citation link to the page's source list: partial "eal-hub/cite.html" "eef" (keys in data/eal_sources.yaml). */ -}}
+{{- with index site.Data.eal_sources . -}}<a class="eh-cite" href="#src-{{ $ }}">{{ .short }}</a>{{- end -}}

@@ -1,0 +1,12 @@
+{{- /* The EAL unit for a page with `eal_unit: <id>`: (dict "unit" <entry of data/eal/units.yaml> "terms" <data/eal/terms/<id>.yaml>),
+       or false when the data is not there yet (the page then says the list is being prepared, and is noindexed). */ -}}
+{{- $out := false -}}
+{{- $id := .Params.eal_unit -}}
+{{- with site.Data.eal -}}
+  {{- $eal := . -}}
+  {{- with where ($eal.units | default slice) "id" $id -}}
+    {{- $unit := index . 0 -}}
+    {{- with $eal.terms -}}{{- with index . $id -}}{{- if gt (len .) 0 -}}{{- $out = dict "unit" $unit "terms" . -}}{{- end -}}{{- end -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

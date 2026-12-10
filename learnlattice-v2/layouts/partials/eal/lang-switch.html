@@ -1,0 +1,19 @@
+{{- /* Home-language switch: "Home language: Off · 简体 · 繁體 · 한국어 · 日本語".
+       Call with the page (partial "eal/lang-switch.html" .) or a dict: (dict "page" . "label" "Show words in").
+       Wired by static/js/eal-lang.js (window.LLEal): the choice is stored in localStorage 'll-eal-lang' and shared by every
+       switch and tooltip on the site. With a page, the stylesheet and script are added once (eal/assets.html); hidden
+       without JavaScript (English is always on the page). */ -}}
+{{- $p := . -}}{{- $label := "Home language" -}}
+{{- if reflect.IsMap . }}{{ $p = .page }}{{ with .label }}{{ $label = . }}{{ end }}{{ end -}}
+{{- with $p }}{{ partial "eal/assets.html" (dict "page" . "css" true "js" true) }}{{ end -}}
+<div class="eal-switch" data-eal-switch role="group" aria-label="{{ $label }}">
+  <span class="eal-switch-label" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z"/></svg>{{ $label }}:</span>
+  <span class="eal-switch-opts">
+    <button type="button" data-lang="off" aria-pressed="true" title="English only">Off</button>
+    <button type="button" data-lang="zh_hans" lang="zh-Hans" aria-pressed="false" title="Simplified Chinese">简体</button>
+    <button type="button" data-lang="zh_hant" lang="zh-Hant" aria-pressed="false" title="Traditional Chinese">繁體</button>
+    <button type="button" data-lang="ko" lang="ko" aria-pressed="false" title="Korean">한국어</button>
+    <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="Japanese">日本語</button>
+  </span>
+</div>
+{{- /**/ -}}

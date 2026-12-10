@@ -1,0 +1,33 @@
+{{- /* Behaviour for the EAL hub pages, all optional (everything reads and prints without JS):
+       - home-language glosses: <html data-eh-lang="..."> from window.LLEal (static/js/eal-lang.js, eal-tooltips agent)
+         or localStorage ll-eal-lang; fallback buttons [data-eh-lang] set it;
+       - read-aloud: [data-eh-say] buttons speak their text with the browser's SpeechSynthesis (English);
+       - print one card: [data-eh-print="id"] prints only that element (body.eh-print-one + .eh-print-target). */ -}}
+{{- if fileExists "static/js/eal-lang.js" }}<script src="{{ partialCached "asset.html" "/js/eal-lang.js" "/js/eal-lang.js" }}" defer></script>{{ end }}
+<script>
+(function(){
+  var KEY='ll-eal-lang', OK={off:1,zh_hans:1,zh_hant:1,ko:1,ja:1}, root=document.documentElement;
+  function get(){ try{ if(window.LLEal&&LLEal.getLang) return LLEal.getLang()||'off'; var v=localStorage.getItem(KEY); return OK[v]?v:'off'; }catch(e){ return 'off'; } }
+  function apply(v){ v=OK[v]?v:'off'; root.setAttribute('data-eh-lang',v);
+    document.querySelectorAll('[data-eh-lang]').forEach(function(b){ if(b!==root) b.setAttribute('aria-pressed', b.getAttribute('data-eh-lang')===v?'true':'false'); }); }
+  function set(v){ try{ if(window.LLEal&&LLEal.setLang){ LLEal.setLang(v); } else { localStorage.setItem(KEY,v); } }catch(e){} apply(v); }
+  function init(){
+    apply(get());
+    if(window.LLEal&&LLEal.onChange) LLEal.onChange(apply);
+    window.addEventListener('storage',function(e){ if(e.key===KEY) apply(e.newValue); });
+    document.addEventListener('click',function(e){
+      var b=e.target.closest&&e.target.closest('button[data-eh-lang]'); if(b){ set(b.getAttribute('data-eh-lang')); return; }
+      var s=e.target.closest&&e.target.closest('[data-eh-say]');
+      if(s&&window.speechSynthesis){ var u=new SpeechSynthesisUtterance(s.getAttribute('data-eh-say')); u.lang='en-GB'; u.rate=.85; speechSynthesis.cancel(); speechSynthesis.speak(u); return; }
+      var p=e.target.closest&&e.target.closest('[data-eh-print]');
+      if(p){ var t=document.getElementById(p.getAttribute('data-eh-print')); if(!t) return;
+        t.classList.add('eh-print-target'); document.body.classList.add('eh-print-one');
+        var done=function(){ t.classList.remove('eh-print-target'); document.body.classList.remove('eh-print-one'); window.removeEventListener('afterprint',done); };
+        window.addEventListener('afterprint',done); window.print(); setTimeout(done,1500); return; }
+      if(e.target.closest&&e.target.closest('[data-eh-print-all]')) window.print();
+    });
+    if(!window.speechSynthesis) document.querySelectorAll('[data-eh-say]').forEach(function(b){ b.hidden=true; });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>

@@ -132,6 +132,7 @@ summary_card:
     - "Balance (0.01 g)"
     - "Eye protection"
 pack_docx: /downloads/packs/grade-6-mixtures-and-separation-companion-lab.docx
+eal_unit: "separating-mixtures"
 ---
 
 ## The Hook
