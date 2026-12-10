@@ -50,6 +50,7 @@ jobs:
           python3 tests/review_status.test.py
           python3 tests/page_score.test.py
           python3 tests/eal_tooltips.test.py
+          python3 tests/check_eal.test.py
 
       - name: Word packs match their pages (static/downloads/packs, tools/check_packs.py)
         if: always()
@@ -62,6 +63,10 @@ jobs:
       - name: Maths regression checks (data/maths_checks/*.yaml)
         if: always()
         run: python3 tools/check_maths.py
+
+      - name: EAL word banks (data/eal/, tools/check_eal.py)
+        if: always()
+        run: python3 tools/check_eal.py -v
 
       - name: Content lint (errors fail; warnings and ratchet baseline are reported)
         if: always()
