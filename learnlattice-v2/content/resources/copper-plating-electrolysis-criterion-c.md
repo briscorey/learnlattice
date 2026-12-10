@@ -116,6 +116,7 @@ summary_card:
     - "Test Leo's hypothesis and judge a 0.01 g balance"
   level_top: "Finds about 0.000329 g of copper per coulomb, matches Faraday's law, and shows the balance limits the short runs"
 pack_docx: /downloads/packs/copper-plating-electrolysis-criterion-c.docx
+eal_unit: "chemical-reactions"
 ---
 
 ## The Hook

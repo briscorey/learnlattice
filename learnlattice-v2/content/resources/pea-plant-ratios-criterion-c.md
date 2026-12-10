@@ -120,6 +120,7 @@ summary_card:
     - "Decide how close is close enough, and judge the 3 : 1 claim"
   level_top: "Uses the 60–85% spread of batches to show 74% and 76% fit 3 : 1, and rules out a genetic cause for the anomaly"
 pack_docx: /downloads/packs/pea-plant-ratios-criterion-c.docx
+eal_unit: "genetics-and-evolution"
 ---
 
 ## The Hook

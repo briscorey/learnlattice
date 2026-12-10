@@ -115,6 +115,7 @@ summary_card:
     - "Explain the pattern with particles and collision theory"
   level_top: "Explains the curve with collision frequency and activation energy, and names the end point as a limitation"
 pack_docx: /downloads/packs/grade-8-reaction-rates-temperature.docx
+eal_unit: "chemical-reactions"
 ---
 
 ## The Hook

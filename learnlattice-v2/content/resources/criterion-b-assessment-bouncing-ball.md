@@ -118,6 +118,7 @@ summary_card:
     - "Tripod or stand"
 lastmod: 2026-12-05
 pack_docx: /downloads/packs/criterion-b-assessment-bouncing-ball.docx
+eal_unit: "forces-and-motion"
 ---
 
 ## Why This Task Works

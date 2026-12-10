@@ -118,6 +118,7 @@ summary_card:
     - "Discuss environment, money and jobs, then advise the council"
   level_top: "Describes how switchable electromagnets sort steel and analyses carbon, cost and jobs, including how certain the numbers are"
 pack_docx: /downloads/packs/magnets-at-the-recycling-centre-criterion-d.docx
+eal_unit: "electricity-and-magnetism"
 ---
 
 ## The Hook

@@ -24,4 +24,5 @@ worksheet:
   table: ["Circuit", "Cells", "Bulbs", "Current from cells (A)", "Current in one bulb (A)", "Voltage across one bulb (V)", "Brightness"]
   xaxis: "Number of bulbs"
   yaxis: "Current from the cells (A)"
+eal_unit: "electricity-and-magnetism"
 ---

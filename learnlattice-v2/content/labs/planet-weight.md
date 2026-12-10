@@ -24,4 +24,5 @@ worksheet:
   table: ["World", "Mass (kg)", "Weight (N)", "Weight ÷ mass (N/kg)"]
   xaxis: "Mass (kg)"
   yaxis: "Weight (N)"
+eal_unit: "forces-and-motion"
 ---

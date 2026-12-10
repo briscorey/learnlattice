@@ -23,4 +23,5 @@ worksheet:
   table: ["Force (N)", "Trolley (kg)", "Friction cancelled", "Gate 1 (s)", "Gate 2 (s)", "Acceleration (m/s²)"]
   xaxis: "Pulling force (N)"
   yaxis: "Acceleration (m/s²)"
+eal_unit: "forces-and-motion"
 ---

@@ -29,10 +29,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install PyYAML (and python-docx, matplotlib, pandoc for the Word pack tests)
+      - name: Install PyYAML (and python-docx, matplotlib, pandoc, rsvg-convert for the Word pack tests)
         run: |
           python -m pip install --quiet pyyaml python-docx matplotlib pillow
-          sudo apt-get install -y --no-install-recommends pandoc >/dev/null
+          sudo apt-get install -y --no-install-recommends pandoc librsvg2-bin >/dev/null
 
       - uses: actions/setup-node@v4
         with:
@@ -43,6 +43,7 @@ jobs:
           python3 tests/check_maths.test.py
           python3 tests/content_lint.test.py
           python3 tests/gen_packs.test.py
+          python3 tests/gen_eal_packs.test.py
           python3 tests/check_offers.test.py
           python3 tests/check_perf.test.py
           python3 tests/gen_pins.test.py
@@ -54,7 +55,7 @@ jobs:
           python3 tests/check_eal.test.py
           python3 tests/check_eal_frames.test.py
 
-      - name: Word packs match their pages (static/downloads/packs, tools/check_packs.py)
+      - name: Word packs and their EAL versions match their pages (static/downloads/packs, tools/check_packs.py)
         if: always()
         run: python3 tools/check_packs.py -v
 

@@ -10,7 +10,10 @@ For every content page with `pack_docx`:
   4. no leftover markup (\\( $$ {{< <div ** \\frac, em dashes...) anywhere in its text;
   5. every pinned answer in data/maths_checks for that page (`expect`, and `forbid`
      entries that are plain text) agrees with the Word file too.
-Also: no orphan .docx in static/downloads/packs without a page pointing at it.
+  6. EAL version: a page that also has `eal_unit`/`eal_units` (naming a unit with a word list in data/eal/terms/)
+     has a current /downloads/packs/<slug>-eal.docx (tools/gen_eal_packs.py: same hash idea, plus the unit data,
+     frames.yaml and the pictures) with the key-words page, student sheet, teacher notes and EAL appendix.
+Also: no orphan .docx in static/downloads/packs without a page pointing at it (an -eal.docx needs an eligible page).
 
 Needs only PyYAML (no python-docx, no pandoc). Exit status 1 on any failure.
 Usage: python3 tools/check_packs.py [--root DIR] [-v]
@@ -26,6 +29,7 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import check_maths as cm  # noqa: E402
+import gen_eal_packs as ge  # noqa: E402
 import gen_packs as gp  # noqa: E402
 
 MARKUP = re.compile(r"[|#\\]|^\s*[-*] |\n")
@@ -97,7 +101,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     root = os.path.abspath(args.root)
     gp_content = os.path.join(root, "content")
-    errs, pages, referenced = [], 0, set()
+    errs, pages, eal, referenced = [], 0, 0, set()
     for dirpath, _, files in os.walk(gp_content):
         for fn in sorted(files):
             if not fn.endswith(".md"):
@@ -112,13 +116,21 @@ def main(argv=None):
             pages += 1
             referenced.add(str(fm["pack_docx"]).lstrip("/"))
             errs.extend(check_page(root, path, fm, args.v))
+            if ge.eligible(fm, root) and os.path.dirname(path) == os.path.join(root, "content", "resources"):
+                eal += 1
+                slug = os.path.splitext(fn)[0]
+                referenced.add(ge.eal_url(slug).lstrip("/"))
+                errs.extend(ge.check_page(root, path, fm))
     for f in sorted(glob.glob(os.path.join(root, "static", "downloads", "packs", "*.docx"))):
         relf = os.path.relpath(f, os.path.join(root, "static")).replace(os.sep, "/")
         if relf not in referenced:
-            errs.append("static/%s: no page has pack_docx pointing at it (delete it or add the key)" % relf)
+            if relf.endswith("-eal.docx"):
+                errs.append("static/%s: no page with pack_docx and an eal_unit word list for it (delete it, or add eal_unit)" % relf)
+            else:
+                errs.append("static/%s: no page has pack_docx pointing at it (delete it or add the key)" % relf)
     for e in errs:
         print("FAIL " + e)
-    print("check_packs: %d page(s) with a Word pack, %d problem(s)" % (pages, len(errs)))
+    print("check_packs: %d page(s) with a Word pack, %d with an EAL version, %d problem(s)" % (pages, eal, len(errs)))
     return 1 if errs else 0
 
 

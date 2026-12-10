@@ -131,6 +131,7 @@ summary_card:
     - "Justify the rule from the corner tile and two arms"
   level_top: "Writes T = 2n − 1, explains it as one corner plus two arms of n − 1, and proves no figure has 100 tiles"
 pack_docx: /downloads/packs/criterion-b-assessment-number-patterns.docx
+eal_unit: "sequences-and-patterns"
 ---
 
 ## The Hook

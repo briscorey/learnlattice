@@ -126,6 +126,7 @@ summary_card:
     - "Class results table"
     - "Inheritance virtual lab"
 pack_docx: /downloads/packs/why-do-we-look-like-our-parents.docx
+eal_unit: "genetics-and-evolution"
 ---
 
 ## The Hook

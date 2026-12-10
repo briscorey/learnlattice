@@ -132,6 +132,7 @@ summary_card:
     - "Five surfaces taped down"
     - "Three 100 g masses"
 pack_docx: /downloads/packs/grade-6-force-and-motion-companion-lab.docx
+eal_unit: "forces-and-motion"
 ---
 
 ## The Hook

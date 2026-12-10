@@ -125,6 +125,7 @@ summary_card:
     - "Metre rules, phone with slow motion"
     - "Stable step, clear landing zone"
 pack_docx: /downloads/packs/forces-and-falling-investigation.docx
+eal_unit: "forces-and-motion"
 ---
 
 ## The Hook

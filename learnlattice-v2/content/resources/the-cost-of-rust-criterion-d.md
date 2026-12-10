@@ -116,6 +116,7 @@ summary_card:
     - "Discuss money, safety and environment, then advise the council"
   level_top: "Describes how barrier and sacrificial protection work and analyses 40-year cost, closures and pollution with the global cost in view"
 pack_docx: /downloads/packs/the-cost-of-rust-criterion-d.docx
+eal_unit: "chemical-reactions"
 ---
 
 ## The Hook

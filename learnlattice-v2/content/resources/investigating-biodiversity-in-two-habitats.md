@@ -115,6 +115,7 @@ differentiated:
   meeting: "Design your own sampling method, collect data and calculate Simpson's index for both habitats."
   exceeding: "Add a transect from lawn into margin, plot how diversity changes along it, and evaluate which other variables (light, trampling, soil moisture) you would need to measure."
 parent_summary: "Your child compared the plant life in a mown lawn and an unmown strip using square frames called quadrats, then calculated a diversity index. Ask them: which habitat had more species, and why might mowing make a difference?"
+eal_unit: "ecosystems"
 ---
 
 ## The Question

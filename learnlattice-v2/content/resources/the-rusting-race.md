@@ -115,6 +115,7 @@ summary_card:
     - "Calcium chloride"
     - "Salt, petroleum jelly"
 pack_docx: /downloads/packs/the-rusting-race.docx
+eal_unit: "chemical-reactions"
 ---
 
 ## The Hook

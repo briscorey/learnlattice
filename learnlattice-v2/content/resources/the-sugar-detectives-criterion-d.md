@@ -119,6 +119,7 @@ summary_card:
     - "Advise the school council, with a complete reference list"
   level_top: "Summarises how food tests and sugar labels work and weighs health, money and choice with numbers from every source"
 pack_docx: /downloads/packs/the-sugar-detectives-criterion-d.docx
+eal_unit: "life-processes"
 ---
 
 ## The Hook

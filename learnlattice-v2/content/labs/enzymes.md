@@ -22,4 +22,5 @@ worksheet:
   table: ["Temperature (°C)", "pH", "Oxygen in 60 s (cm³)"]
   xaxis: "Temperature (°C)"
   yaxis: "Oxygen collected in 60 s (cm³)"
+eal_unit: "life-processes"
 ---

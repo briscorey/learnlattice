@@ -24,4 +24,5 @@ worksheet:
   table: ["Method", "Quadrats", "Daisies in last quadrat", "Mean per quadrat", "Estimated population"]
   xaxis: "Number of quadrats"
   yaxis: "Estimated number of daisies"
+eal_unit: "ecosystems"
 ---

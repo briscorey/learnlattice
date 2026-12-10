@@ -24,4 +24,5 @@ worksheet:
   xaxis: "Sample"
   yaxis: "Main wavelength of the light (nm)"
   bars: true
+eal_unit: "chemical-reactions"
 ---

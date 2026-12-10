@@ -24,4 +24,5 @@ worksheet:
   xaxis: "Nutrient tested"
   yaxis: "Strength of result (0 = none, 3 = strong)"
   bars: true
+eal_unit: "life-processes"
 ---

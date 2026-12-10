@@ -118,6 +118,7 @@ summary_card:
     - "Design a fair, friction-free, repeated test with light gates"
   level_top: "Tests one variable with friction cancelled, predicts a straight line through the origin, and explains how the gates give acceleration"
 pack_docx: /downloads/packs/the-robot-race-forces-challenge.docx
+eal_unit: "forces-and-motion"
 ---
 
 ## The Hook

@@ -108,6 +108,7 @@ differentiated:
 seo_title: "The Circuit Detective | MYP Physics Crit A & Crit B"
 seo_description: "Series and parallel circuits through a diagnostic problem: build circuits, measure voltages, use V = IR and design a safe lighting system. MYP Criteria A to D, Grades 8-9."
 lastmod: 2026-12-05
+eal_unit: "electricity-and-magnetism"
 ---
 
 

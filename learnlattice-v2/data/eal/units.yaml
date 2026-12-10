@@ -53,3 +53,162 @@
     - { label: "Expanding brackets worksheet generator", url: "/worksheets/algebra/expanding-brackets/" }
     - { label: "Understand expanding brackets", url: "/resources/understand-expanding-brackets/" }
     - { label: "Algebra unit (Grades 7 to 8)", url: "/sequences/algebra-unit/" }
+
+- id: forces-and-motion
+  title: Forces and Motion
+  subject: Science
+  grades: [6, 7, 8]
+  colour: "#D2553A"
+  icon: "🚀"
+  summary: "Words for pushes and pulls, friction, weight and mass, speed, springs, pendulums and the energy of a bouncing ball."
+  big_idea: "Forces change how things move or change their shape, and we can measure them in newtons."
+  links:
+    - { label: "Friction lab", url: "/labs/friction/" }
+    - { label: "Mass and weight on different worlds lab", url: "/labs/planet-weight/" }
+    - { label: "Stretching a spring lab", url: "/labs/spring/" }
+    - { label: "Pendulum lab", url: "/labs/pendulum/" }
+    - { label: "Friction companion lab (Grade 6)", url: "/resources/grade-6-force-and-motion-companion-lab/" }
+    - { label: "Forces and falling investigation", url: "/resources/forces-and-falling-investigation/" }
+
+- id: electricity-and-magnetism
+  title: Electricity and Magnetism
+  subject: Science
+  grades: [7, 8, 9]
+  colour: "#6C4FD3"
+  icon: "⚡"
+  summary: "Words for circuits, current, voltage and resistance, and for magnets, magnetic fields and electromagnets."
+  big_idea: "A cell pushes charge around a complete circuit, and a current in a coil of wire makes a magnet."
+  links:
+    - { label: "Series and parallel circuits lab", url: "/labs/circuits/" }
+    - { label: "Resistance of a wire lab", url: "/labs/resistance/" }
+    - { label: "Electromagnet lab", url: "/labs/electromagnet/" }
+    - { label: "Electromagnetism and circuits companion lab (Grade 7)", url: "/resources/grade-7-electromagnetism-and-circuits-companion-lab/" }
+    - { label: "The Scrapyard Electromagnet", url: "/resources/the-scrapyard-electromagnet/" }
+- id: equations-and-inequalities
+  title: Equations and Inequalities
+  subject: Mathematics
+  grades: [7, 8]
+  colour: "#5B6CD6"
+  icon: "⚖️"
+  summary: "Words for solving equations and inequalities, changing the subject of a formula and reading word problems."
+  big_idea: "An equation is a balance: do the same to both sides and it stays true, until the letter is on its own."
+  links:
+    - { label: "Solving equations worksheet generator", url: "/worksheets/algebra/solving-equations/" }
+    - { label: "Equations with brackets generator", url: "/worksheets/algebra/equations-with-brackets/" }
+    - { label: "Inequalities generator", url: "/worksheets/algebra/inequalities/" }
+    - { label: "Rearranging formulas generator", url: "/worksheets/algebra/rearranging-formulas/" }
+    - { label: "Substitution generator", url: "/worksheets/algebra/substitution/" }
+    - { label: "The Weighing Puzzle (Criterion B)", url: "/resources/the-weighing-puzzle/" }
+
+- id: sequences-and-patterns
+  title: Sequences and Patterns
+  subject: Mathematics
+  grades: [7, 8, 9]
+  colour: "#0E9AA7"
+  icon: "🔢"
+  summary: "Words for growing patterns and number sequences, the nth term, differences, and justifying a rule."
+  big_idea: "A rule that uses the position n gives any term at once, and the picture shows why the rule works."
+  links:
+    - { label: "nth term worksheet generator", url: "/worksheets/algebra/nth-term/" }
+    - { label: "The Staircase Problem (Criterion B)", url: "/resources/the-staircase-problem-algebra-investigation/" }
+    - { label: "Number patterns practice task (Criterion B)", url: "/resources/criterion-b-assessment-number-patterns/" }
+    - { label: "The Growing Garden summative (Criterion B)", url: "/resources/summative-criterion-b-growing-garden-sequences/" }
+    - { label: "Quadratic sequences (Criterion B)", url: "/resources/investigating-quadratic-patterns/" }
+    - { label: "The Power of Doubling (Criterion B)", url: "/resources/the-power-of-doubling/" }
+
+- id: fractions-decimals-percentages
+  title: Fractions, Decimals and Percentages
+  subject: Mathematics
+  grades: [6, 7]
+  colour: "#D9534F"
+  icon: "🍕"
+  summary: "Words for fractions, decimals, percentages and ratio, and the small words in money problems, like each, per and off."
+  big_idea: "A fraction, a decimal and a percentage can show the same amount, so we change to one form to compare."
+  links:
+    - { label: "Fractions worksheet generator", url: "/worksheets/number/fractions/" }
+    - { label: "Decimals worksheet generator", url: "/worksheets/number/decimals/" }
+    - { label: "Percentages worksheet generator", url: "/worksheets/number/percentages/" }
+    - { label: "Ratio worksheet generator", url: "/worksheets/number/ratio/" }
+    - { label: "Fractions, decimals and percentages explained", url: "/resources/understand-fractions-decimals-and-percentages/" }
+    - { label: "Fractions, decimals and percentages test (Criterion A)", url: "/resources/summative-criterion-a-fractions-decimals-percentages/" }
+    - { label: "Which Fractions Terminate? (Criterion B)", url: "/resources/which-fractions-terminate/" }
+    - { label: "The Discount Shopping Challenge (Criterion D)", url: "/resources/the-discount-shopping-challenge/" }
+- id: acids-and-alkalis
+  title: Acids and Alkalis
+  subject: Science
+  grades: [6, 7, 8]
+  colour: "#7B4FC9"
+  icon: "🍋"
+  summary: "Words for testing acids and alkalis with indicators, the pH scale, and neutralising an acid to make a salt."
+  big_idea: "An indicator shows how acidic or alkaline a solution is, and an acid and a base react to make a salt and water."
+  links:
+    - { label: "Neutralisation and indicators lab", url: "/labs/neutralisation/" }
+    - { label: "Comparing indigestion remedies lab", url: "/labs/antacid/" }
+    - { label: "Acids, bases and neutralisation investigation", url: "/resources/acids-bases-and-neutralisation-investigation/" }
+    - { label: "Investigating indicators and pH", url: "/resources/investigating-indicators-and-ph/" }
+    - { label: "The colour-changing cabbage", url: "/resources/the-colour-changing-cabbage/" }
+
+- id: chemical-reactions
+  title: Chemical Reactions
+  subject: Science
+  grades: [7, 8, 9]
+  colour: "#D2492A"
+  icon: "⚗️"
+  summary: "Words for what happens in a reaction: reactants and products, energy changes, rates, rusting, reactivity, fuels and electrolysis."
+  big_idea: "In a chemical reaction atoms are rearranged into new substances: none are lost, and energy is given out or taken in."
+  links:
+    - { label: "Rates of reaction lab", url: "/labs/reaction-rates/" }
+    - { label: "Exothermic and endothermic lab", url: "/labs/exo-endo/" }
+    - { label: "Conservation of mass lab", url: "/labs/conservation-of-mass/" }
+    - { label: "What makes iron rust? lab", url: "/labs/rusting/" }
+    - { label: "Displacement reactions lab", url: "/labs/reactivity/" }
+    - { label: "Energy from fuels lab", url: "/labs/fuels/" }
+    - { label: "Electrolysis of copper sulfate lab", url: "/labs/electrolysis/" }
+    - { label: "Flame tests lab", url: "/labs/flame-tests/" }
+- id: ecosystems
+  title: Ecosystems
+  subject: Science
+  grades: [6, 7]
+  colour: "#3F8F3A"
+  icon: "🌳"
+  summary: "Words for habitats, food chains and sampling with quadrats, such as producer, consumer and biodiversity."
+  big_idea: "Living things in an ecosystem depend on each other and on their surroundings, so a change to one affects many."
+  links:
+    - { label: "Quadrats lab", url: "/labs/quadrats/" }
+    - { label: "What lives in our schoolyard?", url: "/resources/grade-6-schoolyard-ecosystem-investigation/" }
+    - { label: "Biodiversity in two habitats", url: "/resources/investigating-biodiversity-in-two-habitats/" }
+    - { label: "Ecosystem Architect game", url: "/resources/ecosystem-architect-game/" }
+    - { label: "Ecosystems and evolution pack (Grade 7)", url: "/resources/grade-7-ecosystems-and-evolution-companion-investigation-pack/" }
+
+- id: life-processes
+  title: Life Processes
+  subject: Science
+  grades: [7, 8]
+  colour: "#D9573B"
+  icon: "🌱"
+  summary: "Words for photosynthesis, respiration, enzymes, heart rate, food tests and seeds, and the experiments that test them."
+  big_idea: "Every living cell uses energy from food, and plants capture that energy from light in the first place."
+  links:
+    - { label: "Photosynthesis lab", url: "/labs/photosynthesis/" }
+    - { label: "Yeast respiration lab", url: "/labs/yeast/" }
+    - { label: "Enzymes lab", url: "/labs/enzymes/" }
+    - { label: "Heart rate lab", url: "/labs/heart-rate/" }
+    - { label: "Food tests lab", url: "/labs/food-tests/" }
+    - { label: "Germination lab", url: "/labs/germination/" }
+    - { label: "Photosynthesis and respiration compared", url: "/resources/photosynthesis-and-cellular-respiration-comparison/" }
+
+- id: genetics-and-evolution
+  title: Genetics and Evolution
+  subject: Science
+  grades: [8, 9]
+  colour: "#7B5CC4"
+  icon: "🧬"
+  summary: "Words for genes, alleles and Punnett squares, and how natural selection changes a population over generations."
+  big_idea: "Parents pass on alleles by chance, and the environment decides which variations survive to be passed on again."
+  links:
+    - { label: "Inheritance lab", url: "/labs/inheritance/" }
+    - { label: "Natural selection lab", url: "/labs/natural-selection/" }
+    - { label: "Pea plant ratios task (Criterion C)", url: "/resources/pea-plant-ratios-criterion-c/" }
+    - { label: "Why do we look like our parents?", url: "/resources/why-do-we-look-like-our-parents/" }
+    - { label: "Superbugs task (Criterion D)", url: "/resources/superbugs-antibiotic-resistance-criterion-d/" }
+    - { label: "Reading every baby's genome (Criterion D)", url: "/resources/reading-every-babys-genome-criterion-d/" }

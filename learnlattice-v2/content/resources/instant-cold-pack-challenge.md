@@ -119,6 +119,7 @@ summary_card:
     - "Design a fair, repeated, safe test, then run it in the lab"
   level_top: "Explains the drop with particles taking energy from the water, controls volume and container, and tests five masses three times"
 pack_docx: /downloads/packs/instant-cold-pack-challenge.docx
+eal_unit: "chemical-reactions"
 ---
 
 ## The Hook

@@ -118,6 +118,7 @@ summary_card:
     - "Discuss four plans and brief the health board"
   level_top: "Describes resistance as natural selection with lab evidence and analyses each plan's ethics, cost and timing using the Lancet data"
 pack_docx: /downloads/packs/superbugs-antibiotic-resistance-criterion-d.docx
+eal_unit: "genetics-and-evolution"
 ---
 
 ## The Hook

@@ -1,0 +1,489 @@
+# Electricity and Magnetism: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match /labs/circuits/, /labs/resistance/, /labs/electromagnet/ and their tasks (Grade 7 electromagnetism
+# and circuits companion lab, Resistance of a Wire, The Scrapyard Electromagnet, Magnets at the Recycling Centre,
+# magnetism and fields, electricity and circuits). Translations are headword-only and need native-speaker review.
+# "cell" (living) is in the cells bank, so the electric cell has its own id; "magnetic" is in separating-mixtures.
+
+# ---------- Tier 3: technical science words ----------
+- id: circuit
+  term: circuit
+  pos: noun
+  tier: 3
+  def: "A complete loop that an electric current can flow around."
+  example: "We built a circuit with two cells, a switch and two bulbs."
+  family: [circuits]
+  picture: em-circuit
+  zh_hans: "电路"
+  zh_hant: "電路"
+  ko: "회로"
+  ja: "回路"
+  review: true
+
+- id: series-circuit
+  term: series circuit
+  pos: noun
+  tier: 3
+  def: "A circuit with only one loop, so the same current flows through every part."
+  example: "When I unscrewed one bulb, the whole series circuit went dark."
+  family: [in series]
+  confusion: "In everyday English, a series is a TV show or a set of things in order."
+  picture: em-series-circuit
+  zh_hans: "串联电路"
+  zh_hant: "串聯電路"
+  ko: "직렬 회로"
+  ja: "直列回路"
+  review: true
+
+- id: parallel-circuit
+  term: parallel circuit
+  pos: noun
+  tier: 3
+  def: "A circuit with two or more branches, so the current splits and joins again."
+  example: "In the parallel circuit, the other bulbs stayed lit when one was unscrewed."
+  family: [in parallel]
+  confusion: "Parallel lines in maths never meet, but parallel branches join at both ends."
+  picture: em-parallel-circuit
+  zh_hans: "并联电路"
+  zh_hant: "並聯電路"
+  ko: "병렬 회로"
+  ja: "並列回路"
+  review: true
+
+- id: voltage
+  term: voltage
+  pos: noun
+  tier: 3
+  def: "The push that makes current flow. It is measured in volts (V)."
+  example: "With one cell and one bulb, the voltage across the bulb was 1.38 V."
+  family: [volt, volts]
+  confusion: "Voltage is measured across a part. Current is measured through it."
+  picture: em-voltage
+  zh_hans: "电压"
+  zh_hant: "電壓"
+  ko: "전압"
+  ja: "電圧"
+  note: "Also called potential difference (电势差 / 電位差 / 전위차 / 電位差)."
+  review: true
+
+- id: ohm
+  term: ohm
+  pos: noun
+  tier: 3
+  def: "The unit of resistance. Its symbol is Ω."
+  example: "Each bulb in the lab has a resistance of 6 ohms."
+  family: [ohms]
+  picture: em-ohm
+  zh_hans: "欧姆"
+  zh_hant: "歐姆"
+  ko: "옴"
+  ja: "オーム"
+  review: true
+
+- id: ammeter
+  term: ammeter
+  pos: noun
+  tier: 3
+  def: "A meter that measures current in amps (A). It goes in series."
+  example: "The ammeter read 0.23 A with one cell and one bulb."
+  family: [ammeters]
+  confusion: "Put the ammeter in the loop, never straight across a cell."
+  picture: em-ammeter
+  zh_hans: "电流表"
+  zh_hant: "安培計"
+  ko: "전류계"
+  ja: "電流計"
+  note: "Hong Kong also says 電流表."
+  review: true
+
+- id: voltmeter
+  term: voltmeter
+  pos: noun
+  tier: 3
+  def: "A meter that measures voltage. It goes across a part, in parallel."
+  example: "Clip the voltmeter across the wire to measure the voltage."
+  family: [voltmeters]
+  picture: em-voltmeter
+  zh_hans: "电压表"
+  zh_hant: "伏特計"
+  ko: "전압계"
+  ja: "電圧計"
+  note: "Hong Kong also says 電壓表."
+  review: true
+
+- id: short-circuit
+  term: short circuit
+  pos: noun
+  tier: 3
+  def: "A path with almost no resistance, so a very big current flows."
+  example: "A wire straight across the cell makes a short circuit, and the wire gets hot."
+  confusion: "Short does not mean a small circuit. The current takes a short cut past the parts."
+  picture: em-short-circuit
+  zh_hans: "短路"
+  zh_hant: "短路"
+  ko: "합선"
+  ja: "ショート回路"
+  note: "Korean formal term 단락; Japanese also 短絡 or ショート."
+  review: true
+
+- id: electron-current
+  term: electron
+  pos: noun
+  tier: 3
+  def: "A tiny particle with a negative charge. Moving electrons make the current in a wire."
+  example: "In a metal wire, the current is a flow of electrons."
+  family: [electrons]
+  picture: em-electron
+  zh_hans: "电子"
+  zh_hant: "電子"
+  ko: "전자"
+  ja: "電子"
+  review: true
+
+- id: power-supply
+  term: power supply
+  pos: noun
+  tier: 3
+  def: "A box that gives a circuit a safe voltage that you can change."
+  example: "Set the power supply to a low voltage before you switch on the electromagnet."
+  family: [power pack, power packs]
+  confusion: "In science, power also means energy per second. Here it is the name of a piece of equipment."
+  picture: em-power-supply
+  zh_hans: "电源"
+  zh_hant: "電源供應器"
+  ko: "전원 장치"
+  ja: "電源装置"
+  note: "Mainland school labs often call it 学生电源."
+  review: true
+
+- id: electromagnet
+  term: electromagnet
+  pos: noun
+  tier: 3
+  def: "A coil of wire, often around iron, that is a magnet only when current flows."
+  example: "With 30 turns and 2.5 A, our electromagnet lifted 9 paperclips."
+  family: [electromagnets]
+  picture: em-electromagnet
+  zh_hans: "电磁铁"
+  zh_hant: "電磁鐵"
+  ko: "전자석"
+  ja: "電磁石"
+  review: true
+
+- id: coil
+  term: coil
+  pos: noun
+  tier: 3
+  def: "Wire wound round and round in loops."
+  example: "We wound the coil around an iron nail and joined it to the power supply."
+  family: [coils, coiled]
+  picture: em-coil
+  zh_hans: "线圈"
+  zh_hant: "線圈"
+  ko: "코일"
+  ja: "コイル"
+  review: true
+
+- id: magnetic-field
+  term: magnetic field
+  pos: noun
+  tier: 3
+  def: "The space around a magnet where it pushes or pulls on magnetic materials."
+  example: "The magnetic field is strongest near the poles of the bar magnet."
+  family: [magnetic fields]
+  confusion: "In everyday English, a field is land for sport or farming. Here it is an invisible region."
+  picture: em-magnetic-field
+  zh_hans: "磁场"
+  zh_hant: "磁場"
+  ko: "자기장"
+  ja: "磁界"
+  note: "Japanese junior high says 磁界; senior physics also 磁場."
+  review: true
+
+- id: field-line
+  term: field line
+  pos: noun
+  tier: 3
+  def: "A line that shows the direction of a magnetic field, from N to S."
+  example: "The field lines are close together near the poles, where the field is strong."
+  family: [field lines]
+  confusion: "Field lines are not real strings. They are a model that shows direction and strength."
+  picture: em-field-lines
+  zh_hans: "磁感线"
+  zh_hant: "磁力線"
+  ko: "자기력선"
+  ja: "磁力線"
+  review: true
+
+- id: compass
+  term: compass
+  pos: noun
+  tier: 3
+  def: "A small magnet needle that turns to line up with a magnetic field."
+  example: "Far from the magnet, the compass pointed north as usual."
+  family: [compasses, plotting compass]
+  confusion: "In maths, compasses are a tool for drawing circles."
+  picture: em-compass
+  zh_hans: "指南针"
+  zh_hant: "指北針"
+  ko: "나침반"
+  ja: "方位磁針"
+  note: "Mainland lab books also say 小磁针 (small magnetic needle)."
+  review: true
+
+- id: magnetic-material
+  term: magnetic material
+  pos: noun
+  tier: 3
+  def: "A material that a magnet attracts, such as iron, steel, nickel and cobalt."
+  example: "Aluminium is not a magnetic material, so the cans pass under the magnet."
+  family: [magnetic materials]
+  confusion: "Not all metals are magnetic: aluminium, copper and gold are not."
+  picture: em-magnetic-material
+  zh_hans: "磁性材料"
+  zh_hant: "磁性材料"
+  ko: "자성체"
+  ja: "磁性体"
+  note: "Taiwan also 磁性物質. Japanese junior high usually says 磁石につく物質; Korean classes say 자석에 붙는 물질."
+  review: true
+
+# ---------- Tier 2: everyday words with a special science meaning ----------
+- id: current-electric
+  term: current
+  pos: noun
+  tier: 2
+  def: "The flow of electric charge around a circuit. It is measured in amps (A)."
+  example: "Adding bulbs in series made the current from the cells smaller."
+  family: [currents]
+  confusion: "In everyday English, current means 'now' (the current week) or the flow of a river."
+  picture: em-current
+  zh_hans: "电流"
+  zh_hant: "電流"
+  ko: "전류"
+  ja: "電流"
+  review: true
+
+- id: resistance-electric
+  term: resistance
+  pos: noun
+  tier: 2
+  def: "How hard it is for current to flow through something. It is measured in ohms."
+  example: "A longer constantan wire has a bigger resistance, so less current flows."
+  family: [resistor, resistors]
+  confusion: "In everyday English, resistance means fighting against something. Air resistance is a force, not this."
+  picture: em-resistance
+  zh_hans: "电阻"
+  zh_hant: "電阻"
+  ko: "저항"
+  ja: "抵抗"
+  note: "Japanese 電気抵抗 in full."
+  review: true
+
+- id: cell-electric
+  term: cell
+  pos: noun
+  tier: 2
+  def: "One unit that pushes current around a circuit. One cell gives about 1.5 V."
+  example: "We added a second cell, and the bulbs got brighter."
+  family: [cells, battery]
+  confusion: "A battery is two or more cells joined together. In biology, a cell is a living unit."
+  picture: em-electric-cell
+  zh_hans: "电池"
+  zh_hant: "電池"
+  ko: "전지"
+  ja: "電池"
+  note: "Chinese, Korean and Japanese use one word for cell and battery; a dry cell is 干电池 / 乾電池 / 건전지 / 乾電池."
+  review: true
+
+- id: charge-electric
+  term: charge
+  pos: noun
+  tier: 2
+  def: "Electrons carry negative charge. A flow of charge is an electric current."
+  example: "The cell pushes charge around the circuit, through every bulb."
+  family: [charges, charged]
+  confusion: "In everyday English, you charge a phone, or a shop charges money."
+  picture: em-charge
+  zh_hans: "电荷"
+  zh_hant: "電荷"
+  ko: "전하"
+  ja: "電荷"
+  note: "Japanese junior high often just says 電気."
+  review: true
+
+- id: pole-magnet
+  term: pole
+  pos: noun
+  tier: 2
+  def: "One of the two ends of a magnet, north (N) or south (S)."
+  example: "Two north poles repel, but a north pole and a south pole attract."
+  family: [poles, north pole, south pole]
+  confusion: "Not the North Pole of the Earth, and not a long stick."
+  picture: em-poles
+  zh_hans: "磁极"
+  zh_hant: "磁極"
+  ko: "자극"
+  ja: "磁極"
+  review: true
+
+- id: core-magnet
+  term: core
+  pos: noun
+  tier: 2
+  def: "The metal rod inside a coil, like the iron nail in an electromagnet."
+  example: "The iron core lifted ten times more paperclips than no core at all."
+  family: [cores]
+  confusion: "In everyday English, the core is the middle of an apple, or your most important subjects."
+  picture: em-core
+  zh_hans: "铁芯"
+  zh_hant: "鐵芯"
+  ko: "철심"
+  ja: "鉄心"
+  review: true
+
+- id: turns-coil
+  term: turns
+  pos: noun
+  tier: 2
+  def: "The number of times the wire goes round the core."
+  example: "More turns of wire made the electromagnet lift more paperclips."
+  family: [turn]
+  confusion: "In everyday English, 'take turns' means one person after another."
+  picture: em-turns
+  zh_hans: "匝数"
+  zh_hant: "匝數"
+  ko: "감은 수"
+  ja: "巻き数"
+  note: "Classes also say 线圈圈数 (線圈圈數)."
+  review: true
+
+- id: complete-circuit
+  term: complete circuit
+  pos: phrase
+  tier: 2
+  def: "A circuit with no gaps, so current can flow all the way round."
+  example: "The bulb lit only when the switch was closed and made a complete circuit."
+  confusion: "Complete here does not mean finished. It means the loop has no gaps."
+  picture: em-complete-circuit
+  zh_hans: "通路"
+  zh_hant: "通路"
+  ko: "닫힌 회로"
+  ja: "閉じた回路"
+  note: "Chinese junior textbooks: 通路 (complete), 断路 / 斷路 (open), 短路 (short); also 闭合电路 / 閉合電路."
+  review: true
+
+- id: attract-magnet
+  term: attract
+  pos: verb
+  tier: 2
+  def: "To pull towards. Opposite poles attract each other."
+  example: "The magnet attracts the steel cans but not the aluminium ones."
+  family: [attracts, attracted]
+  confusion: "In everyday English, attract can mean to interest someone."
+  picture: em-attract
+  zh_hans: "吸引"
+  zh_hant: "吸引"
+  ko: "끌어당기다"
+  ja: "引き合う"
+  review: true
+
+- id: repel-magnet
+  term: repel
+  pos: verb
+  tier: 2
+  def: "To push away. Two like poles repel each other."
+  example: "When we turned one magnet round, the two north poles repelled."
+  family: [repels, repelled]
+  confusion: "A magnet attracts plain iron too, so only repelling proves that something is a magnet."
+  picture: em-repel
+  zh_hans: "排斥"
+  zh_hant: "排斥"
+  ko: "밀어내다"
+  ja: "しりぞけ合う"
+  review: true
+
+# ---------- Tier 1: MYP command terms and general academic words ----------
+- id: state-electricity
+  term: state
+  pos: verb
+  tier: 1
+  def: "Give a short answer, a name or a value, with no explanation."
+  example: "State the independent variable in the electromagnet investigation."
+  confusion: "In science, a state is also solid, liquid or gas. As a command, it means 'say briefly'."
+  picture: em-state
+  zh_hans: "陈述"
+  zh_hant: "陳述"
+  ko: "진술하다"
+  ja: "述べる"
+  note: "Tier 1: MYP command term."
+  review: true
+
+- id: outline-electricity
+  term: outline
+  pos: verb
+  tier: 1
+  def: "Give a short account with only the main points."
+  example: "Outline how you kept the current the same when you changed the turns."
+  picture: em-outline
+  zh_hans: "概述"
+  zh_hant: "概述"
+  ko: "개요를 서술하다"
+  ja: "概説する"
+  note: "Tier 1: MYP command term."
+  review: true
+
+- id: discuss-electricity
+  term: discuss
+  pos: verb
+  tier: 1
+  def: "Give points for and against, then reach a conclusion with reasons."
+  example: "Discuss whether the recycling centre should buy the magnetic sorting line."
+  picture: em-discuss
+  zh_hans: "讨论"
+  zh_hant: "討論"
+  ko: "논의하다"
+  ja: "論じる"
+  note: "Tier 1: MYP command term (Criterion D)."
+  review: true
+
+- id: design-electricity
+  term: design
+  pos: verb
+  tier: 1
+  def: "Plan an investigation: the variables, the equipment and the steps."
+  example: "Design a fair test to find how the current affects the strength of the electromagnet."
+  picture: em-design
+  zh_hans: "设计"
+  zh_hant: "設計"
+  ko: "설계하다"
+  ja: "計画する"
+  note: "Tier 1: MYP command term (Criterion B). Japanese also 設計する."
+  review: true
+
+- id: suggest-electricity
+  term: suggest
+  pos: verb
+  tier: 1
+  def: "Give a possible idea or answer that fits the evidence."
+  example: "Suggest why the copper wire gave such a large current."
+  picture: em-suggest
+  zh_hans: "提出"
+  zh_hant: "提出"
+  ko: "제안하다"
+  ja: "提案する"
+  note: "Tier 1: MYP command term. Chinese 提出 (看法 or 建议 / 建議) is the usual classroom wording."
+  review: true
+
+- id: investigate-electricity
+  term: investigate
+  pos: verb
+  tier: 1
+  def: "Find out by planning an experiment, carrying it out and recording the results."
+  example: "We investigated how the length of a wire affects its resistance."
+  family: [investigation, investigations]
+  picture: em-investigate
+  zh_hans: "探究"
+  zh_hant: "探究"
+  ko: "탐구하다"
+  ja: "探究する"
+  note: "Tier 1: general academic word."
+  review: true

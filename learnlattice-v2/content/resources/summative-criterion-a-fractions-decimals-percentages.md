@@ -121,6 +121,7 @@ summary_card:
     - "Solve unfamiliar problems on growth and recurring decimals"
   level_top: "Solves the unfamiliar Part D problems: explains why two doublings is 300% and which fractions terminate"
 pack_docx: /downloads/packs/summative-criterion-a-fractions-decimals-percentages.docx
+eal_unit: "fractions-decimals-percentages"
 ---
 
 ## The Hook

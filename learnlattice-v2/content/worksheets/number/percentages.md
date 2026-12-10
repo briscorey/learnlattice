@@ -39,6 +39,7 @@ related:
   - title: "Ratio generator"
     url: "/worksheets/number/ratio/"
     note: "Bar models for sharing and simplifying"
+eal_unit: "fractions-decimals-percentages"
 ---
 
 ## Worked examples

@@ -23,4 +23,5 @@ worksheet:
   table: ["Length (cm)", "Mass (g)", "Angle (°)", "Time for 10 swings (s)", "Period (s)"]
   xaxis: "Length of string (cm)"
   yaxis: "Period (s)"
+eal_unit: "forces-and-motion"
 ---

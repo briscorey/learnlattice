@@ -26,4 +26,5 @@ worksheet:
   xaxis: "Tube"
   yaxis: "Surface rusted (%)"
   bars: true
+eal_unit: "chemical-reactions"
 ---

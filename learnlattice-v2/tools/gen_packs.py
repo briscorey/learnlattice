@@ -21,6 +21,8 @@ Usage:
   python3 tools/gen_packs.py                 # every page that has pack_docx
   python3 tools/gen_packs.py SLUG [SLUG...]  # these pages (adds pack_docx if missing)
   python3 tools/gen_packs.py --no-front-matter SLUG   # do not touch the page
+  --eal / --no-eal: only the EAL versions / only the normal packs. By default every page that also has eal_unit
+  (with a word list in data/eal/terms/) gets an EAL version too: <slug>-eal.docx (tools/gen_eal_packs.py).
 Needs: python-docx, pandoc, matplotlib (pip install python-docx matplotlib; apt install pandoc).
 """
 import argparse
@@ -44,7 +46,8 @@ PACK_URL = "/downloads/packs/{slug}.docx"
 HASH_PREFIX = "learnlattice-pack source="
 # Front-matter keys that only affect the web page, never the Word file. The owner review keys are here so that
 # approving a page (tools/review_status.py --approve) does not make its Word pack stale.
-WEB_ONLY_KEYS = ("pack_docx", "summary_card", "owner_review", "reviewed", "review_notes")
+# eal_unit / eal_units only add the web Language support panel; the EAL Word pack (tools/gen_eal_packs.py) hashes them itself.
+WEB_ONLY_KEYS = ("pack_docx", "summary_card", "owner_review", "reviewed", "review_notes", "eal_unit", "eal_units")
 
 # --------------------------------------------------------------------------- source
 
@@ -641,6 +644,10 @@ def accent_for(fm):
 
 
 class DocxWriter:
+    # type sizes and spacing; the EAL variant (tools/gen_eal_packs.py) makes them a little larger
+    BODY_PT, LINE_SPACING, TABLE_PT, BOX_SCALE = 11, 1.12, 10, 1.0
+    COVER_TAG = ""
+
     def __init__(self, model):
         from docx import Document
         from docx.enum.section import WD_SECTION
@@ -668,7 +675,7 @@ class DocxWriter:
         st = self.doc.styles
         normal = st["Normal"]
         normal.font.name = FONT
-        normal.font.size = Pt(11)
+        normal.font.size = Pt(self.BODY_PT)
         normal.font.color.rgb = RGB.from_string(INK)
         rpr = normal.element.get_or_add_rPr()
         rfonts = rpr.find(self.qn("w:rFonts"))
@@ -678,7 +685,7 @@ class DocxWriter:
         for a in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
             rfonts.set(self.qn(a), FONT)
         normal.paragraph_format.space_after = Pt(5)
-        normal.paragraph_format.line_spacing = 1.12
+        normal.paragraph_format.line_spacing = self.LINE_SPACING
         for name, size, colour, before, after in (("Heading 1", 18, self.accent, 6, 6), ("Heading 2", 14, self.accent, 12, 4),
                                                   ("Heading 3", 12, INK, 9, 3)):
             h = st[name]
@@ -901,7 +908,7 @@ class DocxWriter:
             cell = t.rows[0].cells[j]
             self._shade(cell, fill)
             p = cell.paragraphs[0]
-            self.add_inline(p, head[j] if j < len(head) else "", bold=True, colour="FFFFFF", size=10)
+            self.add_inline(p, head[j] if j < len(head) else "", bold=True, colour="FFFFFF", size=self.TABLE_PT)
             p.paragraph_format.space_after = self.Pt(0)
         self._repeat_header(t.rows[0])
         for i, r in enumerate(rows):
@@ -915,7 +922,7 @@ class DocxWriter:
                 if i % 2 == 1:
                     self._shade(cell, SOFT)
                 p = cell.paragraphs[0]
-                self.add_inline(p, r[j] if j < len(r) else "", size=10)
+                self.add_inline(p, r[j] if j < len(r) else "", size=self.TABLE_PT)
                 p.paragraph_format.space_after = self.Pt(0)
         self.para("", container=container, after=2).paragraph_format.space_before = self.Pt(0)
         return t
@@ -1028,7 +1035,8 @@ class DocxWriter:
         self._cell_margins(t, 160, 160, 240, 240)
         cell = t.rows[0].cells[0]
         p = cell.paragraphs[0]
-        r = p.add_run("LEARNLATTICE  ·  MYP %s  ·  %s" % ("SCIENCES" if m.is_science() else "MATHEMATICS", m.resource_type().upper()))
+        r = p.add_run("LEARNLATTICE  ·  MYP %s  ·  %s%s" % ("SCIENCES" if m.is_science() else "MATHEMATICS", m.resource_type().upper(),
+                                                            self.COVER_TAG))
         r.font.size = self.Pt(9)
         r.bold = True
         r.font.color.rgb = self.RGB.from_string("FFFFFF")
@@ -1115,9 +1123,10 @@ class DocxWriter:
                     self.image(png, w, cap)
                     m.used_hints.add("diagram:" + anchor)
             self.blocks(sec.blocks, student=True)
+            self.part_extras(sec)
             q, graph = sec.box
             if q or graph:
-                h = max(2.6, min(6.5, 0.8 + 1.0 * q))
+                h = max(2.6, min(6.5, 0.8 + 1.0 * q)) * self.BOX_SCALE
                 if graph:
                     h = max(h, 6.5)
                 self.answer_box(h, "Your working" + (": draw on the grid" if graph else ""), grid=graph)
@@ -1158,6 +1167,15 @@ class DocxWriter:
             for p in self.doc.paragraphs[start:]:
                 p.paragraph_format.keep_with_next = True
             self.answer_box(min(3.6, 1.0 * len(m.fm["exit_ticket"]) + 0.6))
+
+    def part_extras(self, sec):
+        """Hook after a student section's text, before its answer box (the EAL variant adds language support)."""
+
+    def before_student(self):
+        """Hook between the cover and Part 1 (the EAL variant adds the key-words page)."""
+
+    def after_teacher(self):
+        """Hook after Part 2 (the EAL variant adds the home-language appendix)."""
 
     def teacher_part(self):
         m, fm = self.m, self.m.fm
@@ -1313,10 +1331,12 @@ class DocxWriter:
     def build(self):
         self.cover()
         self.header_footer(self.doc.sections[0], "Student sheet")
+        self.before_student()
         self.student_part()
         sec = self.doc.add_section(self.WD_SECTION.NEW_PAGE)
         self.header_footer(sec, "Teacher notes (not for students)")
         self.teacher_part()
+        self.after_teacher()
         self.resolve_math()
         schema_tidy(self.doc)
         wanted = {"diagram:" + a for side in DIAGRAMS.get(self.m.slug, {}).values() for a, _ in side}
@@ -1577,13 +1597,24 @@ def main(argv=None):
     ap.add_argument("--no-front-matter", action="store_true", help="do not add pack_docx to the page")
     ap.add_argument("--out", default=None, help="output folder (default static/downloads/packs)")
     ap.add_argument("--root", default=ROOT)
+    eal = ap.add_mutually_exclusive_group()
+    eal.add_argument("--eal", action="store_true", help="only the EAL versions (<slug>-eal.docx, tools/gen_eal_packs.py)")
+    eal.add_argument("--no-eal", action="store_true", help="only the normal packs")
     args = ap.parse_args(argv)
     slugs = args.slugs or [os.path.splitext(os.path.basename(p))[0] for p, _ in pages_with_pack(args.root)]
     if not slugs:
         print("gen_packs: no page has pack_docx; name slugs to start")
         return 0
-    for s in slugs:
-        generate(s, set_fm=not args.no_front_matter, out_dir=args.out, root=args.root)
+    if not args.eal:
+        for s in slugs:
+            generate(s, set_fm=not args.no_front_matter, out_dir=args.out, root=args.root)
+    if not args.no_eal:
+        # every page with pack_docx and an eal_unit that has a word list also gets an EAL version
+        import gen_eal_packs as ge
+        for s in slugs:
+            fm, _, _ = read_page(page_path(s, args.root))
+            if ge.eligible(fm, args.root):
+                ge.generate(s, out_dir=args.out, root=args.root)
     return 0
 
 
