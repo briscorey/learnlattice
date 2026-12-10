@@ -180,7 +180,7 @@ class BuiltPages(Base):
         self.assertTrue(any("unit cells has a word list but no page" in x for x in self.fails()))
 
     def test_page_for_unknown_unit_fails(self):
-        self.write("content/pages/eal-forces.md", '---\ntitle: "x"\nurl: "/eal/forces/"\neal_unit: "forces"\n---\n')
+        self.write("content/pages/eal-forces.md", '---\ntitle: "x"\nurl: "/eal/forces/"\ntype: "eal"\nlayout: "unit"\neal_unit: "forces"\n---\n')
         self.assertTrue(any("eal_unit forces, which is not in data/eal/units.yaml" in x for x in self.fails()))
 
     def test_unbuilt_page_fails(self):
