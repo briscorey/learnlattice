@@ -1,0 +1,37 @@
+{{- /* The EAL pilot units for the hub: data/eal/units.yaml (owned by the eal-bank agent, schema in the EAL brief)
+       or, while that file is missing or empty, the four pilot units below so the hub still renders. Returns a slice
+       of dicts: the unit's own fields plus `terms` (data/eal/terms/<id>.yaml or empty) and `url` (the built unit
+       word page /eal/<id>/, or "" when it does not exist yet, so the hub never links a missing page). */ -}}
+{{- $src := slice -}}
+{{- with site.Data.eal }}{{ with .units }}{{ $src = . }}{{ end }}{{ end -}}
+{{- $fromData := gt (len $src) 0 -}}
+{{- if not $fromData -}}
+  {{- $src = slice
+    (dict "id" "separating-mixtures" "title" "Separating Mixtures" "subject" "Science" "grades" (slice 6 7) "colour" "#1D9E75" "icon" "🧪"
+      "summary" "Filtration, evaporation, distillation and chromatography: getting one substance back out of a mixture."
+      "big_idea" "Mixtures can be separated because the substances in them have different properties."
+      "links" (slice (dict "label" "Separating mixtures lab" "url" "/labs/separating-mixtures/") (dict "label" "Grade 6 companion lab" "url" "/resources/grade-6-mixtures-and-separation-companion-lab/")))
+    (dict "id" "particles-and-states" "title" "Particles and States of Matter" "subject" "Science" "grades" (slice 6 7 8) "colour" "#7B3FBF" "icon" "⚛️"
+      "summary" "Solids, liquids and gases, diffusion and heating curves, explained with moving particles."
+      "big_idea" "How particles are arranged and how they move explains solids, liquids and gases."
+      "links" (slice (dict "label" "Diffusion lab" "url" "/labs/diffusion/") (dict "label" "Heating curve lab" "url" "/labs/heating-curve/") (dict "label" "Particle Party game" "url" "/resources/particle-party-game/")))
+    (dict "id" "cells" "title" "Cells" "subject" "Science" "grades" (slice 7 8) "colour" "#C0186A" "icon" "🔬"
+      "summary" "Cell parts, microscopes, measuring cells and osmosis."
+      "big_idea" "All living things are made of cells, and each part of a cell has a job."
+      "links" (slice (dict "label" "Microscope lab" "url" "/labs/microscope/") (dict "label" "Osmosis lab" "url" "/labs/osmosis/") (dict "label" "Cell Explorer game" "url" "/resources/cell-explorer-game/")))
+    (dict "id" "expanding-brackets" "title" "Expanding Brackets" "subject" "Mathematics" "grades" (slice 7 8) "colour" "#1F6FB2" "icon" "🧮"
+      "summary" "Terms, coefficients and the distributive law: multiplying out single and double brackets."
+      "big_idea" "Expanding a bracket gives an equivalent expression without the bracket."
+      "links" (slice (dict "label" "Expanding brackets worksheets" "url" "/worksheets/algebra/expanding-brackets/") (dict "label" "Understand expanding brackets" "url" "/resources/understand-expanding-brackets/") (dict "label" "Algebra unit" "url" "/sequences/algebra-unit/")))
+  -}}
+{{- end -}}
+{{- $out := slice -}}
+{{- range $src -}}
+  {{- $id := .id -}}
+  {{- $terms := slice -}}
+  {{- with site.Data.eal }}{{ with .terms }}{{ with index . $id }}{{ $terms = . }}{{ end }}{{ end }}{{ end -}}
+  {{- $url := "" -}}
+  {{- with where site.Pages "RelPermalink" (printf "/eal/%s/" $id) }}{{ $url = (index . 0).RelPermalink }}{{ end -}}
+  {{- $out = $out | append (slice (merge . (dict "terms" $terms "url" $url "from_data" $fromData))) -}}
+{{- end -}}
+{{- return $out -}}

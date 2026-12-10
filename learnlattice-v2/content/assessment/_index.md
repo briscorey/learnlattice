@@ -33,3 +33,7 @@ Most MYP teachers spend hours writing assessment tasks, grading student work, an
 ### For New MYP Teachers
 
 If you are new to criterion-referenced assessment, start with our blog posts: [Five Criterion B Mistakes](/blog/five-criterion-b-mistakes/) explains the most common errors in the hardest criterion, and [What Level 7 Actually Looks Like](/blog/what-level-7-actually-looks-like/) shows the real gap between "good" and "excellent" student work. All resources are free and released under a Creative Commons licence.
+
+### Support for EAL Learners
+
+For students learning in English as an additional language (EAL, ELL or multilingual learners), the [EAL hub](/eal/) has tiered sentence frames for each command term, unit word pages and [writing guides](/eal/writing-guides/) for lab reports, evaluations and maths justifications. The [EAL teacher guide](/eal/teacher-guide/#assessment) sets out which classroom supports are reasonable in MYP assessment.

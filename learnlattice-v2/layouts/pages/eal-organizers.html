@@ -1,0 +1,226 @@
+{{ define "head" }}{{ partial "eal-hub/head.html" . }}{{ end }}
+
+{{ define "main" }}
+<div class="eh eh-orgs">
+
+<section class="eh-hero eh-hero-slim eh-wrap" aria-labelledby="eh-title">
+  <div class="eh-hero-copy">
+    <a class="eh-back" href="/eal/">EAL hub</a>
+    <span class="eh-kicker">7 organisers · one A4 page each</span>
+    <h1 id="eh-title">Graphic organisers for MYP science and maths<span class="eh-hand">think first, write second</span></h1>
+    <p class="eh-lead">Printable thinking frames for EAL, ELL and multilingual learners. Students sort out the ideas before they write, so the English comes one step at a time. Each organiser has a worked example from a pilot unit.</p>
+    <div class="eh-actions eh-noprint">
+      <button type="button" class="eh-btn eh-btn-go" data-eh-print-all>Print all seven</button>
+      <a class="eh-btn" href="/eal/writing-guides/">Writing guides</a>
+    </div>
+  </div>
+  <div class="eh-hero-art eh-org-thumbs" aria-hidden="true">
+    <span class="c6">Frayer</span><span class="c1">Word map</span><span class="c2">Sequence</span><span class="c5">Compare</span><span class="c4">Cause → effect</span><span class="c3">CER</span><span class="c6">Table → sentence</span>
+  </div>
+</section>
+
+<div class="eh-toc eh-wrap eh-noprint" role="navigation" aria-label="Organisers on this page">
+  <a href="#go-frayer" class="c6">Frayer model</a>
+  <a href="#go-wordmap" class="c1">Word map</a>
+  <a href="#go-sequence" class="c2">Sequence</a>
+  <a href="#go-compare" class="c5">Compare and contrast</a>
+  <a href="#go-cause" class="c4">Cause and effect</a>
+  <a href="#go-cer" class="c3">Claim, evidence, reasoning</a>
+  <a href="#go-table" class="c6">Table to sentence</a>
+</div>
+
+{{/* 1. FRAYER */}}
+<section class="eh-org eh-wrap c6" id="go-frayer" aria-labelledby="go-frayer-h">
+  <div class="eh-org-head">
+    <div><span class="eh-org-n">1</span><h2 id="go-frayer-h">Frayer model</h2><p>Pin down one key word: what it means, what it is like, and what it is not. Great for everyday words with a special meaning.</p></div>
+    <div class="eh-org-meta"><span class="eh-chip">Define</span><span class="eh-chip">State</span><span class="eh-chip">Outline</span><button type="button" class="eh-btn eh-btn-sm eh-noprint" data-eh-print="go-frayer">Print this</button></div>
+  </div>
+  <div class="eh-org-sheet">
+    <div class="eh-org-name"><span>Name</span><span class="eh-line"></span></div>
+    <div class="go-frayer">
+      <div class="go-q"><h3>Definition</h3><p class="go-hint">in my own words</p></div>
+      <div class="go-q"><h3>Facts and features</h3><p class="go-hint">What is it like?</p></div>
+      <div class="go-q"><h3>Examples</h3><p class="go-hint">It is ...</p></div>
+      <div class="go-q"><h3>Non-examples</h3><p class="go-hint">It is not ...</p></div>
+      <div class="go-centre"><span>Key word</span><span class="eh-line"></span></div>
+    </div>
+    <p class="go-frame"><b>Say it:</b> A ____ is ____. One example is ____. ____ is not a ____ because ____.</p>
+  </div>
+  <details class="eh-org-ex"><summary>See a worked example: <b>solution</b> (separating mixtures)</summary>
+    <div class="go-frayer go-filled">
+      <div class="go-q"><h3>Definition</h3><p>A mixture where a substance has dissolved in a liquid.</p></div>
+      <div class="go-q"><h3>Facts and features</h3><p>You can see through it. Nothing settles at the bottom. Filtering does not separate it.</p></div>
+      <div class="go-q"><h3>Examples</h3><p>salt water · sugar in tea · copper sulfate in water</p></div>
+      <div class="go-q"><h3>Non-examples</h3><p>sand and water · chalk in water · muddy water</p></div>
+      <div class="go-centre"><b>solution</b><small>not "the answer to a problem"</small></div>
+    </div>
+  </details>
+</section>
+
+{{/* 2. WORD MAP */}}
+<section class="eh-org eh-wrap c1" id="go-wordmap" aria-labelledby="go-wordmap-h">
+  <div class="eh-org-head">
+    <div><span class="eh-org-n">2</span><h2 id="go-wordmap-h">Word map</h2><p>Build a picture of a new technical word: a drawing, the home-language word, the word family and a sentence of your own.</p></div>
+    <div class="eh-org-meta"><span class="eh-chip">New words</span><span class="eh-chip">Home language</span><button type="button" class="eh-btn eh-btn-sm eh-noprint" data-eh-print="go-wordmap">Print this</button></div>
+  </div>
+  <div class="eh-org-sheet">
+    <div class="eh-org-name"><span>Name</span><span class="eh-line"></span></div>
+    <div class="go-wordmap">
+      <div class="go-wm-word"><span>Word</span><span class="eh-line"></span></div>
+      <div class="go-wm-b b1"><h3>Draw it</h3></div>
+      <div class="go-wm-b b2"><h3>In my language</h3><p class="go-hint">optional</p></div>
+      <div class="go-wm-b b3"><h3>Word family</h3><p class="go-hint">filter → filtrate → filtration</p></div>
+      <div class="go-wm-b b4"><h3>My sentence</h3></div>
+      <div class="go-wm-b b5"><h3>Do not confuse with</h3></div>
+    </div>
+  </div>
+  <details class="eh-org-ex"><summary>See a worked example: <b>filtration</b></summary>
+    <div class="go-wordmap go-filled">
+      <div class="go-wm-word"><b>filtration</b> <small>noun</small></div>
+      <div class="go-wm-b b1"><h3>Draw it</h3><svg viewBox="0 0 64 64" width="70" height="70" aria-label="Filter funnel over a beaker"><path d="M14 10h36L37 30v12l-10 4V30z" fill="#FCE4F0" stroke="#C0186A" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="14" r="2" fill="#A0550C"/><circle cx="31" cy="13" r="2" fill="#A0550C"/><circle cx="39" cy="14" r="2" fill="#A0550C"/><path d="M18 46h28v14H18z" fill="#E3EEF8" stroke="#1F6FB2" stroke-width="2.5"/></svg></div>
+      <div class="go-wm-b b2"><h3>In my language</h3><p><span lang="zh-Hans">过滤</span> · <span lang="ko">여과</span> · <span lang="ja">ろ過</span></p></div>
+      <div class="go-wm-b b3"><h3>Word family</h3><p>filter, filter paper, filtrate, residue</p></div>
+      <div class="go-wm-b b4"><h3>My sentence</h3><p>We used filtration to remove the sand from the salty water.</p></div>
+      <div class="go-wm-b b5"><h3>Do not confuse with</h3><p>evaporation: filtration cannot remove dissolved salt.</p></div>
+    </div>
+  </details>
+</section>
+
+{{/* 3. SEQUENCE */}}
+<section class="eh-org eh-wrap c2" id="go-sequence" aria-labelledby="go-sequence-h">
+  <div class="eh-org-head">
+    <div><span class="eh-org-n">3</span><h2 id="go-sequence-h">Sequence or flow chart</h2><p>Put the steps of a method or a process in order before writing it. The sequence words are printed for students to use.</p></div>
+    <div class="eh-org-meta"><span class="eh-chip">Describe</span><span class="eh-chip">Method</span><span class="eh-chip">Outline</span><button type="button" class="eh-btn eh-btn-sm eh-noprint" data-eh-print="go-sequence">Print this</button></div>
+  </div>
+  <div class="eh-org-sheet">
+    <div class="eh-org-name"><span>Name</span><span class="eh-line"></span><span>Process</span><span class="eh-line"></span></div>
+    <ol class="go-seq">
+      <li><b>First,</b></li><li><b>Next,</b></li><li><b>Then</b></li><li><b>After that,</b></li><li><b>Finally,</b></li>
+    </ol>
+    <p class="go-frame"><b>Language tip:</b> in a method, start each step with a verb (<i>Measure</i>, <i>Add</i>, <i>Heat</i>). In a report, use the past passive (<i>The water was heated</i>).</p>
+  </div>
+  <details class="eh-org-ex"><summary>See a worked example: <b>getting salt from rock salt</b></summary>
+    <ol class="go-seq go-filled">
+      <li><b>First,</b> crush the rock salt with a pestle and mortar.</li>
+      <li><b>Next,</b> add it to warm water and stir until the salt dissolves.</li>
+      <li><b>Then</b> filter the mixture. The sand stays in the filter paper.</li>
+      <li><b>After that,</b> heat the filtrate in an evaporating dish.</li>
+      <li><b>Finally,</b> leave the dish to dry so salt crystals form.</li>
+    </ol>
+  </details>
+</section>
+
+{{/* 4. COMPARE */}}
+<section class="eh-org eh-wrap c5" id="go-compare" aria-labelledby="go-compare-h">
+  <div class="eh-org-head">
+    <div><span class="eh-org-n">4</span><h2 id="go-compare-h">Compare and contrast</h2><p>Find what two things share and how they differ. The frames turn the chart into sentences.</p></div>
+    <div class="eh-org-meta"><span class="eh-chip">Compare</span><span class="eh-chip">Contrast</span><span class="eh-chip">Distinguish</span><button type="button" class="eh-btn eh-btn-sm eh-noprint" data-eh-print="go-compare">Print this</button></div>
+  </div>
+  <div class="eh-org-sheet">
+    <div class="eh-org-name"><span>Name</span><span class="eh-line"></span></div>
+    <div class="go-cmp">
+      <div class="go-cmp-a"><h3>A: <span class="eh-line eh-line-in"></span></h3><p class="go-hint">only A</p></div>
+      <div class="go-cmp-both"><h3>Both</h3><p class="go-hint">same</p></div>
+      <div class="go-cmp-b"><h3>B: <span class="eh-line eh-line-in"></span></h3><p class="go-hint">only B</p></div>
+    </div>
+    <p class="go-frame"><b>Say it:</b> Both ____ and ____ ____. · ____ is ____, <b>whereas</b> ____ is ____. · <b>Unlike</b> ____, ____ ____.</p>
+  </div>
+  <details class="eh-org-ex"><summary>See a worked example: <b>diffusion and osmosis</b> (cells)</summary>
+    <div class="go-cmp go-filled">
+      <div class="go-cmp-a"><h3>Diffusion</h3><p>Any particles can diffuse: gases, dyes, dissolved substances. No membrane is needed.</p></div>
+      <div class="go-cmp-both"><h3>Both</h3><p>Particles move from a higher to a lower concentration. No energy from the cell is needed.</p></div>
+      <div class="go-cmp-b"><h3>Osmosis</h3><p>Only water moves. It moves through a partially permeable membrane.</p></div>
+    </div>
+    <p class="go-frame">Diffusion can happen to any particles, <b>whereas</b> osmosis is only the movement of water through a membrane.</p>
+  </details>
+</section>
+
+{{/* 5. CAUSE AND EFFECT */}}
+<section class="eh-org eh-wrap c4" id="go-cause" aria-labelledby="go-cause-h">
+  <div class="eh-org-head">
+    <div><span class="eh-org-n">5</span><h2 id="go-cause-h">Cause and effect chain</h2><p>Explanations are chains: one thing causes the next. Build the chain first, then join the links with cause words.</p></div>
+    <div class="eh-org-meta"><span class="eh-chip">Explain</span><span class="eh-chip">Suggest</span><span class="eh-chip">Predict</span><button type="button" class="eh-btn eh-btn-sm eh-noprint" data-eh-print="go-cause">Print this</button></div>
+  </div>
+  <div class="eh-org-sheet">
+    <div class="eh-org-name"><span>Name</span><span class="eh-line"></span></div>
+    <div class="go-chain">
+      <div class="go-link"><h3>Cause</h3></div><span class="go-join">so</span>
+      <div class="go-link"><h3>Effect 1</h3></div><span class="go-join">this means</span>
+      <div class="go-link"><h3>Effect 2</h3></div><span class="go-join">as a result</span>
+      <div class="go-link"><h3>Final effect</h3></div>
+    </div>
+    <p class="go-frame"><b>Cause words:</b> because · so · therefore · this causes · as a result · which means that</p>
+  </div>
+  <details class="eh-org-ex"><summary>See a worked example: <b>dye in hot water</b> (particles)</summary>
+    <div class="go-chain go-filled">
+      <div class="go-link"><h3>Cause</h3><p>The water is heated.</p></div><span class="go-join">so</span>
+      <div class="go-link"><h3>Effect 1</h3><p>The particles gain kinetic energy.</p></div><span class="go-join">this means</span>
+      <div class="go-link"><h3>Effect 2</h3><p>The particles move faster.</p></div><span class="go-join">as a result</span>
+      <div class="go-link"><h3>Final effect</h3><p>The dye spreads out (diffuses) more quickly.</p></div>
+    </div>
+  </details>
+</section>
+
+{{/* 6. CER */}}
+<section class="eh-org eh-wrap c3" id="go-cer" aria-labelledby="go-cer-h">
+  <div class="eh-org-head">
+    <div><span class="eh-org-n">6</span><h2 id="go-cer-h">Claim, evidence, reasoning</h2><p>Make a claim, back it with data, then link the two with a science idea. The backbone of a conclusion.</p></div>
+    <div class="eh-org-meta"><span class="eh-chip">Interpret</span><span class="eh-chip">Conclude</span><span class="eh-chip">Justify</span><button type="button" class="eh-btn eh-btn-sm eh-noprint" data-eh-print="go-cer">Print this</button></div>
+  </div>
+  <div class="eh-org-sheet">
+    <div class="eh-org-name"><span>Name</span><span class="eh-line"></span><span>Question</span><span class="eh-line"></span></div>
+    <div class="go-cer">
+      <div class="go-cer-r r-c"><span class="go-cer-l">C</span><div><h3>Claim</h3><p class="go-hint">My answer to the question is ...</p><span class="eh-line"></span><span class="eh-line"></span></div></div>
+      <div class="go-cer-r r-e"><span class="go-cer-l">E</span><div><h3>Evidence</h3><p class="go-hint">The data show that ... (use numbers and units)</p><span class="eh-line"></span><span class="eh-line"></span><span class="eh-line"></span></div></div>
+      <div class="go-cer-r r-r"><span class="go-cer-l">R</span><div><h3>Reasoning</h3><p class="go-hint">This happens because ... (the science idea)</p><span class="eh-line"></span><span class="eh-line"></span><span class="eh-line"></span></div></div>
+    </div>
+  </div>
+  <details class="eh-org-ex"><summary>See a worked example: <b>potato chips in sugar solution</b> (cells, example data)</summary>
+    <div class="go-cer go-filled">
+      <div class="go-cer-r r-c"><span class="go-cer-l">C</span><div><h3>Claim</h3><p>Potato chips lose mass in a strong sugar solution and gain mass in pure water.</p></div></div>
+      <div class="go-cer-r r-e"><span class="go-cer-l">E</span><div><h3>Evidence</h3><p>In 1.0 M sugar solution, the mean mass fell from 5.0 g to 4.1 g (a decrease of 18%). In pure water it rose from 5.0 g to 5.4 g (an increase of 8%).</p></div></div>
+      <div class="go-cer-r r-r"><span class="go-cer-l">R</span><div><h3>Reasoning</h3><p>Water moves by osmosis through the partially permeable cell membranes, from the higher water concentration to the lower one. The strong sugar solution has a lower water concentration than the potato cells, so water leaves the cells.</p></div></div>
+    </div>
+  </details>
+</section>
+
+{{/* 7. TABLE TO SENTENCE */}}
+<section class="eh-org eh-wrap c6" id="go-table" aria-labelledby="go-table-h">
+  <div class="eh-org-head">
+    <div><span class="eh-org-n">7</span><h2 id="go-table-h">Results table to sentence</h2><p>Turn a results table into a sentence about the pattern. The frames carry the language of relationships between variables.</p></div>
+    <div class="eh-org-meta"><span class="eh-chip">Describe</span><span class="eh-chip">Interpret</span><span class="eh-chip">Analyse</span><button type="button" class="eh-btn eh-btn-sm eh-noprint" data-eh-print="go-table">Print this</button></div>
+  </div>
+  <div class="eh-org-sheet">
+    <div class="eh-org-name"><span>Name</span><span class="eh-line"></span></div>
+    <div class="go-tbl">
+      <table class="go-tbl-t"><thead><tr><th>I change (unit)<br><span class="eh-line eh-line-in"></span></th><th>I measure (unit)<br><span class="eh-line eh-line-in"></span></th></tr></thead>
+        <tbody><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr></tbody></table>
+      <div class="go-tbl-arrow" aria-hidden="true">→</div>
+      <div class="go-tbl-p">
+        <h3>The pattern</h3>
+        <p class="go-pat">☐ goes up &nbsp; ☐ goes down &nbsp; ☐ goes up then levels off &nbsp; ☐ no clear pattern</p>
+        <p class="go-frame"><b>As</b> the ____ increased, the ____ <b>increased / decreased</b>.</p>
+        <p class="go-frame">The highest ____ was ____ <b>at</b> ____.</p>
+        <p class="go-frame">One result did not fit the pattern: ____.</p>
+      </div>
+    </div>
+  </div>
+  <details class="eh-org-ex"><summary>See a worked example: <b>dissolving a sugar cube</b> (particles, example data)</summary>
+    <div class="go-tbl go-filled">
+      <table class="go-tbl-t"><thead><tr><th>Water temperature (°C)</th><th>Mean time to dissolve (s)</th></tr></thead>
+        <tbody><tr><td>20</td><td>95</td></tr><tr><td>40</td><td>60</td></tr><tr><td>60</td><td>38</td></tr><tr><td>80</td><td>24</td></tr></tbody></table>
+      <div class="go-tbl-arrow" aria-hidden="true">→</div>
+      <div class="go-tbl-p"><h3>The pattern</h3><p class="go-frame"><b>As</b> the temperature of the water increased, the time for the sugar to dissolve <b>decreased</b>, from 95 s at 20 °C to 24 s at 80 °C.</p></div>
+    </div>
+  </details>
+</section>
+
+<section class="eh-sec eh-wrap eh-narrow eh-noprint" aria-labelledby="more-h">
+  <header class="eh-sec-head"><span class="eh-eyebrow">Next step</span><h2 id="more-h">From organiser to paragraph</h2>
+  <p>When the organiser is full, move to the <a href="/eal/sentence-frames/">sentence frames</a> for the command term, or compare with a model text in the <a href="/eal/writing-guides/">writing guides</a>. The <a href="/eal/teacher-guide/#levels">teacher guide</a> shows which organiser suits each English level.</p></header>
+  <div class="eh-seo">{{ .Content }}</div>
+</section>
+
+</div>
+{{ partial "eal-hub/script.html" . }}
+{{ end }}

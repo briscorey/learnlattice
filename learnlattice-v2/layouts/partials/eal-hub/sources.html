@@ -1,0 +1,11 @@
+{{- /* Source list for an EAL page: partial "eal-hub/sources.html" (slice "eef" "murphy" ...). Each item has the id
+       src-<key> that partial eal-hub/cite.html links to, and an honest one-line note on what the source shows. */ -}}
+<ol class="eh-sources">
+{{- range $key := . }}{{ with index site.Data.eal_sources $key }}
+  <li id="src-{{ $key }}">
+    <span class="eh-src-title">{{ if .url }}<a href="{{ .url }}" rel="noopener">{{ .title }}</a>{{ else }}<cite>{{ .title }}</cite>{{ end }}</span>
+    <span class="eh-src-pub">{{ .publisher }}</span>
+    <span class="eh-src-note">{{ .note }}</span>
+  </li>
+{{- end }}{{ end }}
+</ol>

@@ -1,0 +1,248 @@
+{{ define "head" }}{{ partial "eal-hub/head.html" . }}{{ end }}
+
+{{ define "main" }}
+<div class="eh eh-guide">
+
+{{/* ── HERO ─────────────────────────────────────────────── */}}
+<section class="eh-hero eh-hero-slim eh-wrap" aria-labelledby="eh-title">
+  <div class="eh-hero-copy">
+    <a class="eh-back" href="/eal/">EAL hub</a>
+    <span class="eh-kicker">Teacher guide · 10-minute read</span>
+    <h1 id="eh-title">Teaching EAL learners in MYP maths and science<span class="eh-hand">practical, visual, honest about the evidence</span></h1>
+    <p class="eh-lead">How to plan a subject lesson for EAL, ELL and multilingual learners in five minutes, choose the right support for each English level, use home languages well, and take the scaffolds away again.</p>
+    <div class="eh-actions">
+      <a class="eh-btn eh-btn-go" href="#planner">Printable lesson planner</a>
+      <a class="eh-btn" href="#routine">Start with the routine</a>
+    </div>
+  </div>
+  <div class="eh-hero-art eh-hero-dial" aria-hidden="true">
+    <div class="eh-dial">
+      <span class="eh-dial-seg d1">Find the language</span>
+      <span class="eh-dial-seg d2">Pick the words</span>
+      <span class="eh-dial-seg d3">Choose a frame</span>
+      <span class="eh-dial-seg d4">Add a non-writing check</span>
+      <span class="eh-dial-seg d5">Plan the fade</span>
+      <span class="eh-dial-mid"><b>5</b>minutes</span>
+    </div>
+  </div>
+</section>
+
+<div class="eh-toc eh-wrap" role="navigation" aria-label="On this page">
+  <a href="#routine" class="c1">5-minute routine</a>
+  <a href="#words" class="c2">Three word types</a>
+  <a href="#levels" class="c3">Scaffolds by level</a>
+  <a href="#translanguaging" class="c4">Translanguaging</a>
+  <a href="#fading" class="c5">Fading</a>
+  <a href="#assessment" class="c6">Assessment</a>
+  <a href="#cjk" class="c1">Chinese, Korean, Japanese</a>
+  <a href="#planner" class="c2">Planner</a>
+</div>
+
+{{/* ── 1. ROUTINE ───────────────────────────────────────── */}}
+<section class="eh-sec eh-wrap" id="routine" aria-labelledby="routine-h">
+  <header class="eh-sec-head">
+    <span class="eh-eyebrow">1 · Plan</span>
+    <h2 id="routine-h">The 5-minute planning routine</h2>
+    <p>Do this for the lesson you already have. You keep the task; you only add language support. The example runs through a Grade 6 separating mixtures practical.</p>
+  </header>
+  <ol class="eh-timeline">
+    <li class="c1"><span class="eh-min">Minute 1</span><h3>Find the language demand</h3><p>What must students <b>say or write</b>? Underline the command term (describe, explain, justify) and name the genre: method, explanation, evaluation.</p><p class="eh-eg"><b>Example:</b> "Explain why filtration separates sand from salt water." Command term: explain. Genre: explanation.</p></li>
+    <li class="c2"><span class="eh-min">Minute 2</span><h3>Pick 6 to 8 key words</h3><p>Mix the three types: technical words, everyday words with a special meaning, academic words. Take them from the unit word page.</p><p class="eh-eg"><b>Example:</b> filtration, filtrate, insoluble · solution, pure · explain, because.</p></li>
+    <li class="c3"><span class="eh-min">Minute 3</span><h3>Choose one frame per command term</h3><p>Pick the level of support for each group: full frame, starter or word box. Put it on the board or the desk, not in the task itself.</p><p class="eh-eg"><b>Example:</b> "The sand stayed in the filter paper because ____."</p></li>
+    <li class="c4"><span class="eh-min">Minute 4</span><h3>Add one non-writing check</h3><p>Let every student show understanding before they write: sort cards, match words to pictures, label a diagram, or draw the particles.</p><p class="eh-eg"><b>Example:</b> sort sand, salt, chalk, sugar into "dissolves" and "does not dissolve".</p></li>
+    <li class="c5"><span class="eh-min">Minute 5</span><h3>Plan the fade</h3><p>Write down which support you will take away next lesson, and for whom. Support should get lighter as the unit goes on.</p><p class="eh-eg"><b>Example:</b> next lesson, starter only for the Developing group.</p></li>
+  </ol>
+  <p class="eh-note">Why planning for language? A UK trial that trained subject teachers to plan with EAL pupils in mind found a small gain in science (about one month) and none in history ({{ partial "eal-hub/cite.html" "eef" }}). Promising, not proven.</p>
+</section>
+
+{{/* ── 2. WORD TYPES ────────────────────────────────────── */}}
+<section class="eh-sec eh-wrap" id="words" aria-labelledby="words-h">
+  <header class="eh-sec-head">
+    <span class="eh-eyebrow">2 · Words</span>
+    <h2 id="words-h">The three word types</h2>
+    <p>Not all subject words are hard in the same way. Bell's science guidance names three kinds ({{ partial "eal-hub/cite.html" "bell-science" }}); the unit word pages tag every word with one of them.</p>
+  </header>
+  <div class="eh-wtypes">
+    <article class="eh-wtype c6">
+      <span class="eh-wt-tag">Technical</span>
+      <h3>Subject words</h3>
+      <p>Words that only live in maths or science. New for everyone, so teach them to the whole class with a picture.</p>
+      <p class="eh-wt-tip"><b>Teach it:</b> picture, simple definition, example sentence, say it aloud.</p>
+    </article>
+    <article class="eh-wtype c1">
+      <span class="eh-wt-tag">Everyday, special meaning</span>
+      <h3>Tricky double words</h3>
+      <p>Words students think they know, with a different meaning in the subject. The most often missed, because nobody checks them.</p>
+      <p class="eh-wt-tip"><b>Teach it:</b> put the everyday and the subject meaning side by side.</p>
+    </article>
+    <article class="eh-wtype c2">
+      <span class="eh-wt-tag">Academic</span>
+      <h3>Thinking words</h3>
+      <p>Words used across subjects for thinking and writing: command terms and linking words.</p>
+      <p class="eh-wt-tip"><b>Teach it:</b> with sentence frames, in every unit, until they are automatic.</p>
+    </article>
+  </div>
+  <div class="eh-table-wrap">
+    <table class="eh-table eh-wtable">
+      <caption>Examples from the pilot units</caption>
+      <thead><tr><th scope="col">Unit</th><th scope="col" class="h6">Technical</th><th scope="col" class="h1">Everyday, special meaning</th><th scope="col" class="h2">Academic</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Separating mixtures</th><td data-l="Technical">filtration, filtrate, solute, chromatography</td><td data-l="Everyday, special meaning"><b>solution</b> (not an answer to a problem: a dissolved mixture) · <b>pure</b> (not "clean": one substance only)</td><td data-l="Academic">method, separate, identify</td></tr>
+        <tr><th scope="row">Particles and states</th><td data-l="Technical">particle, diffusion, melting point</td><td data-l="Everyday, special meaning"><b>state</b> (not a country: solid, liquid or gas) · <b>matter</b> (not "what's the matter?": anything with mass)</td><td data-l="Academic">describe, predict, evidence</td></tr>
+        <tr><th scope="row">Cells</th><td data-l="Technical">nucleus, cell membrane, osmosis</td><td data-l="Everyday, special meaning"><b>cell</b> (not a prison room or phone) · <b>concentration</b> (not focus: how much is dissolved)</td><td data-l="Academic">structure, function, observe</td></tr>
+        <tr><th scope="row">Expanding brackets</th><td data-l="Technical">coefficient, variable, distributive law</td><td data-l="Everyday, special meaning"><b>expand</b> (not "get bigger": multiply out) · <b>term</b> (not a school term) · <b>product</b> (not something you buy)</td><td data-l="Academic">justify, show, equivalent</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{{/* ── 3. SCAFFOLDS BY LEVEL ────────────────────────────── */}}
+<section class="eh-sec eh-wrap" id="levels" aria-labelledby="levels-h">
+  <header class="eh-sec-head">
+    <span class="eh-eyebrow">3 · Differentiate</span>
+    <h2 id="levels-h">Scaffolds by English level</h2>
+    <p>Same task, different support. The columns group the Bell Foundation's five bands roughly ({{ partial "eal-hub/cite.html" "bell-levels" }}); use your school's own levels if you have them. Place students by their maths or science level, not their English level ({{ partial "eal-hub/cite.html" "bell-maths" }}).</p>
+  </header>
+  <div class="eh-table-wrap">
+    <table class="eh-table eh-matrix">
+      <thead><tr>
+        <th scope="col"><span class="eh-sr">Area</span></th>
+        <th scope="col" class="lv1"><span class="eh-lv">New to English</span><small>Bell bands A–B · roughly WIDA 1–2</small></th>
+        <th scope="col" class="lv2"><span class="eh-lv">Developing</span><small>Bell band C · roughly WIDA 3</small></th>
+        <th scope="col" class="lv3"><span class="eh-lv">Competent</span><small>Bell band D · roughly WIDA 4</small></th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row">Words</th><td class="lv1" data-l="New to English">Picture word mat with home-language column. 6 to 8 words per lesson, said aloud.</td><td class="lv2" data-l="Developing">Word mat without home language. Focus on everyday words with special meanings.</td><td class="lv3" data-l="Competent">Word list only. Students add word families (filter, filtrate, filtration).</td></tr>
+        <tr><th scope="row">Reading</th><td class="lv1" data-l="New to English">Keep the grade-level text; add pictures and highlight 3 key sentences. Read the instructions aloud.</td><td class="lv2" data-l="Developing">Chunk the text with a question after each chunk. Glosses for technical words.</td><td class="lv3" data-l="Competent">Full text. Teach signal words (however, therefore) and how word problems are built.</td></tr>
+        <tr><th scope="row">Speaking</th><td class="lv1" data-l="New to English">Talk with a same-language partner first. Point, gesture, use single words.</td><td class="lv2" data-l="Developing">Speaking frames for pair talk before writing ("I think ___ because ___").</td><td class="lv3" data-l="Competent">Explain to a partner without frames; partner checks key words.</td></tr>
+        <tr><th scope="row">Writing</th><td class="lv1" data-l="New to English">Full sentence frames with a word box. Label diagrams instead of paragraphs.</td><td class="lv2" data-l="Developing">Sentence starters. One graphic organiser before writing.</td><td class="lv3" data-l="Competent">Word box only. Model text to compare with their own.</td></tr>
+        <tr><th scope="row">Showing understanding</th><td class="lv1" data-l="New to English">Sort, match, label, draw, choose from options.</td><td class="lv2" data-l="Developing">Organiser plus two or three sentences.</td><td class="lv3" data-l="Competent">Full written answer; organiser if they choose.</td></tr>
+        <tr><th scope="row">Home language</th><td class="lv1" data-l="New to English">Switched on for single words. Can plan in the home language.</td><td class="lv2" data-l="Developing">On demand for new words only.</td><td class="lv3" data-l="Competent">Off by default; used to check a word.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{{/* ── 4. TRANSLANGUAGING ───────────────────────────────── */}}
+<section class="eh-sec eh-wrap" id="translanguaging" aria-labelledby="tl-h">
+  <header class="eh-sec-head">
+    <span class="eh-eyebrow">4 · Home languages</span>
+    <h2 id="tl-h">Translanguaging in practice</h2>
+    <p>Translanguaging means letting students use all their languages to learn. Keep English as the language of the lesson and use home languages as a bridge into it.</p>
+  </header>
+  <div class="eh-cards4">
+    <article class="eh-card c3"><span class="eh-card-ic">{{ partial "icon.html" "speech" }}</span><h3>Home-language talk</h3><p>Before writing, same-language pairs discuss the question in any language for two minutes, then report back in English. Thinking first, English second.</p></article>
+    <article class="eh-card c2"><span class="eh-card-ic">{{ partial "icon.html" "brick" }}</span><h3>Bilingual word walls</h3><p>Put the English word large, with the picture, and the home-language word small underneath. Ask students and families to check and add words.</p></article>
+    <article class="eh-card c5"><span class="eh-card-ic">{{ partial "icon.html" "globe" }}</span><h3>Glossary on demand</h3><p>Word-level help that students switch on and off themselves. Hidden by default, so English stays the main language and nobody is singled out.</p></article>
+    <article class="eh-card c1 eh-card-warn"><span class="eh-card-ic">{{ partial "icon.html" "question" }}</span><h3>Careful with machine translation</h3><p>Translating whole tasks by machine goes wrong most often on subject terms. Use one fixed, checked word list per unit, and let students translate single words, not whole tasks.</p></article>
+  </div>
+  <div class="eh-evbox">
+    <span class="eh-ev-chip ev-low">What the evidence says</span>
+    <p>A review of 94 translanguaging studies found they report better access to the curriculum and better understanding, but only 2 were quantitative and the authors note doubts about cause and effect ({{ partial "eal-hub/cite.html" "moraru" }}). A study of machine-translated school exercises found terminology errors were the most common and most serious, especially in biology; users asked for word-level tooltips and a language toggle ({{ partial "eal-hub/cite.html" "polakova" }}). That study was Czech to Ukrainian, so for Chinese, Korean and Japanese it is a strong analogy, not proof. So: use home languages for access, and do not expect them alone to raise grades.</p>
+  </div>
+</section>
+
+{{/* ── 5. FADING ────────────────────────────────────────── */}}
+<section class="eh-sec eh-wrap" id="fading" aria-labelledby="fade-h">
+  <header class="eh-sec-head">
+    <span class="eh-eyebrow">5 · Independence</span>
+    <h2 id="fade-h">Fading the scaffolds</h2>
+    <p>Support is a step on the way, not a place to live. Teachers rightly worry about learners depending on it ({{ partial "eal-hub/cite.html" "spencer-2021" }}). Plan to remove one step at a time. Example task: "Explain why filtration separates sand from salt water."</p>
+  </header>
+  <ol class="eh-stairs">
+    <li class="st1"><span class="eh-st-n">Step 1</span><h3>Full frame</h3><p class="eh-st-eg">The sand stayed in the <u>filter paper</u> because it is ____. The salt went through because it ____ in the water.</p></li>
+    <li class="st2"><span class="eh-st-n">Step 2</span><h3>Starter</h3><p class="eh-st-eg">The sand stayed in the filter paper because ...</p></li>
+    <li class="st3"><span class="eh-st-n">Step 3</span><h3>Word box</h3><p class="eh-st-eg"><span>insoluble</span> <span>dissolved</span> <span>filter paper</span> <span>because</span> <span>so</span></p></li>
+    <li class="st4"><span class="eh-st-n">Step 4</span><h3>On their own</h3><p class="eh-st-eg">A blank space and the question. Check against the word list afterwards.</p></li>
+  </ol>
+  <div class="eh-signals">
+    <div><h3>Fade when</h3><ul><li>the frame is filled in quickly and correctly</li><li>students start changing the frame's words</li><li>they use the key words in talk without looking</li></ul></div>
+    <div><h3>Step back up when</h3><ul><li>the task type is new (first evaluation, first justification)</li><li>the unit has many new technical words</li><li>it is a summative task and the support is part of the agreed arrangements</li></ul></div>
+  </div>
+</section>
+
+{{/* ── 6. ASSESSMENT ────────────────────────────────────── */}}
+<section class="eh-sec eh-wrap" id="assessment" aria-labelledby="as-h">
+  <header class="eh-sec-head">
+    <span class="eh-eyebrow">6 · Assessment</span>
+    <h2 id="as-h">Assessment arrangements in the MYP</h2>
+    <p>The key question is always: <b>what does this criterion assess?</b> Support that helps a student access the task is reasonable. Support that does the assessed thinking for them is not. This is classroom guidance, not IB regulation: your school's inclusion and language policies and your MYP coordinator decide.</p>
+  </header>
+  <div class="eh-assess">
+    <article class="eh-as-col">
+      <h3>Classroom tasks marked by your school</h3>
+      <ul class="eh-traffic">
+        <li class="go"><b>Usually reasonable</b> Reading instructions aloud · extra time · a list of the unit's subject words without definitions that give answers · labelled diagrams and tables as evidence · same-language talk while planning.</li>
+        <li class="think"><b>Think carefully</b> Sentence frames in maths Criterion C, where communicating is what you assess: prefer a word box and record it · answers partly in the home language: agree beforehand how they will be marked.</li>
+        <li class="stop"><b>Avoid</b> Frames that contain the answer · machine-translating the whole task · marking English accuracy where the criterion does not assess it, such as science Criterion A when the meaning is clear.</li>
+      </ul>
+      <p class="eh-small">The IB policy says arrangements should be in place throughout teaching and formative assessment, that many can be put in place by the school without IB authorisation, and that marks must reflect the student's work against the criteria ({{ partial "eal-hub/cite.html" "ib-access" }}). Keep a note of what each student used.</p>
+    </article>
+    <article class="eh-as-col eh-as-ib">
+      <h3>IB-assessed MYP eAssessment</h3>
+      <p>The IB's Access and inclusion policy has a section on <b>additional language learners</b>: students taught and assessed in a language that is not their best language ({{ partial "eal-hub/cite.html" "ib-access" }}).</p>
+      <ul class="eh-ticks">
+        <li>Eligibility is based on a standardised language test taken within a set period before the assessment, plus evidence from the school.</li>
+        <li>The arrangement described is additional time (25%), mainly so students can use a bilingual dictionary.</li>
+        <li>It applies to subjects such as sciences and mathematics, not to language and literature or language acquisition.</li>
+        <li>Your MYP coordinator applies to the IB; the rules change, so always read the current policy.</li>
+      </ul>
+      <a class="eh-btn eh-btn-sm" href="https://ibo.org/globalassets/new-structure/programmes/dp/pdfs/access-and-inclusion-policy-en.pdf" rel="noopener">Read the IB policy (PDF)</a>
+      <a class="eh-btn eh-btn-sm" href="https://ibo.org/language-policy/" rel="noopener">IB language policy</a>
+    </article>
+  </div>
+</section>
+
+{{/* ── 7. CJK NOTES ─────────────────────────────────────── */}}
+<section class="eh-sec eh-wrap" id="cjk" aria-labelledby="cjk-h">
+  <header class="eh-sec-head">
+    <span class="eh-eyebrow">7 · Language notes</span>
+    <h2 id="cjk-h">Notes for Chinese, Korean and Japanese speakers</h2>
+    <p>Patterns that often show up in maths and science, from teachers' guides to learner English ({{ partial "eal-hub/cite.html" "swan-smith" }}) and the little research there is. They describe languages, not students: check what each learner actually does. These notes are waiting for a check by native-speaker colleagues.</p>
+  </header>
+  <div class="eh-cjk">
+    <article class="eh-cj c2"><div class="eh-cj-top"><span class="eh-cj-l">中 · 한 · 日</span><span class="eh-cj-s">Maths</span></div><h3>Big numbers come in ten-thousands</h3><p>All three languages have a word for 10 000 (万 / 만 / 万). 100 000 is said as "ten ten-thousands". Reading large numbers and powers of ten aloud in English needs practice, even for strong mathematicians.</p></article>
+    <article class="eh-cj c1"><div class="eh-cj-top"><span class="eh-cj-l">中 · 한 · 日</span><span class="eh-cj-s">Maths</span></div><h3>Fractions are said bottom first</h3><p>Two thirds is 三分之二 (Chinese), 3분의 2 (Korean) and 3分の2 (Japanese): the denominator is said first. Say and write fractions in English together, top number first.</p></article>
+    <article class="eh-cj c3"><div class="eh-cj-top"><span class="eh-cj-l">中 · 한 · 日</span><span class="eh-cj-s">Both</span></div><h3>The concept may already be there</h3><p>Many subject terms describe themselves in the home language (三角形 is "three-angle-shape"; 삼각형 and 三角形 in Korean and Japanese work the same way). Often the idea is known and only the English word is new: the word page is the bridge.</p></article>
+    <article class="eh-cj c4"><div class="eh-cj-top"><span class="eh-cj-l">中 · 한 · 日</span><span class="eh-cj-s">Writing</span></div><h3>"a", "the" and plural -s</h3><p>None of the three languages uses articles like "a" and "the", and plurals are often left unmarked. Expect "Put sample in beaker". Do not penalise this where the criterion does not assess language; teach it in genre lessons.</p></article>
+    <article class="eh-cj c5"><div class="eh-cj-top"><span class="eh-cj-l">中</span><span class="eh-cj-s">Science</span></div><h3>Past tense in lab reports</h3><p>Chinese verbs do not change form for past time. Methods and results written in the past ("we heated the water") may come out in the present. Past-tense and passive frames help ("The water was heated").</p></article>
+    <article class="eh-cj c6"><div class="eh-cj-top"><span class="eh-cj-l">한 · 日</span><span class="eh-cj-s">Reading</span></div><h3>The verb comes at the end</h3><p>Korean and Japanese put the verb last. Long English sentences with the verb in the middle, common in word problems, can be hard to unpack. Break them into short sentences and underline the verb.</p></article>
+    <article class="eh-cj c2"><div class="eh-cj-top"><span class="eh-cj-l">日</span><span class="eh-cj-s">Science</span></div><h3>Katakana loanwords</h3><p>Some Japanese science words are borrowed from English and written in katakana (エネルギー energy, イオン ion). They are a useful bridge, but the pronunciation differs: say the English word aloud together.</p></article>
+    <article class="eh-cj c1"><div class="eh-cj-top"><span class="eh-cj-l">all</span><span class="eh-cj-s">Maths</span></div><h3>Word problems, not maths, are the barrier</h3><p>Learners who understand a concept can still fail a word problem because of its wording ({{ partial "eal-hub/cite.html" "chan" }}). Many arrive with strong procedural maths, so the target is reading the problem and writing "show and explain" justifications, not easier maths.</p></article>
+  </div>
+</section>
+
+{{/* ── 8. PLANNER ───────────────────────────────────────── */}}
+<section class="eh-sec eh-wrap" id="planner" aria-labelledby="pl-h">
+  <header class="eh-sec-head eh-sec-head-row">
+    <div>
+      <span class="eh-eyebrow">8 · Print</span>
+      <h2 id="pl-h">One-page EAL lesson planner</h2>
+      <p>The routine on one A4 page. Print a stack and keep them with your planning.</p>
+    </div>
+    <button type="button" class="eh-btn eh-btn-go eh-noprint" data-eh-print="eh-planner-sheet">Print the planner</button>
+  </header>
+  <div class="eh-sheet" id="eh-planner-sheet">
+    <div class="eh-sheet-head"><h3>EAL lesson planner</h3><span>learnlattice.org/eal/</span></div>
+    <div class="eh-pl-row eh-pl-2"><div class="eh-pl-f"><label>Unit and lesson</label><span class="eh-line"></span></div><div class="eh-pl-f"><label>Date and class</label><span class="eh-line"></span></div></div>
+    <div class="eh-pl-box c1"><span class="eh-pl-n">1</span><div><label>Task, command term and criterion</label><span class="eh-line"></span><span class="eh-line"></span><p class="eh-pl-chk"><span>Genre:</span> ☐ method ☐ explanation ☐ evaluation ☐ justification ☐ other ____</p></div></div>
+    <div class="eh-pl-box c2"><span class="eh-pl-n">2</span><div><label>Key words (6 to 8)</label>
+      <div class="eh-pl-words"><div><b>Technical</b><span class="eh-line"></span><span class="eh-line"></span></div><div><b>Everyday, special meaning</b><span class="eh-line"></span><span class="eh-line"></span></div><div><b>Academic</b><span class="eh-line"></span><span class="eh-line"></span></div></div></div></div>
+    <div class="eh-pl-box c3"><span class="eh-pl-n">3</span><div><label>Frame for the command term</label><span class="eh-line"></span><span class="eh-line"></span><p class="eh-pl-chk">☐ full frame for ______ ☐ starter for ______ ☐ word box for ______</p></div></div>
+    <div class="eh-pl-box c4"><span class="eh-pl-n">4</span><div><label>Non-writing check</label><p class="eh-pl-chk">☐ sort ☐ match ☐ label ☐ draw ☐ choose</p><span class="eh-line"></span></div></div>
+    <div class="eh-pl-box c6"><span class="eh-pl-n">★</span><div><label>Home language and talk</label><p class="eh-pl-chk">☐ same-language pairs before writing ☐ glossary on demand ☐ bilingual word wall</p></div></div>
+    <div class="eh-pl-box c5"><span class="eh-pl-n">5</span><div><label>What I will fade next lesson, and for whom</label><span class="eh-line"></span><span class="eh-line"></span></div></div>
+    <div class="eh-pl-box"><span class="eh-pl-n">✎</span><div><label>Students to watch</label>
+      <div class="eh-pl-grid"><span>New to English</span><span>Developing</span><span>Competent</span><span class="eh-line"></span><span class="eh-line"></span><span class="eh-line"></span></div></div></div>
+  </div>
+</section>
+
+<section class="eh-sec eh-wrap eh-narrow" id="sources" aria-labelledby="sources-h">
+  <header class="eh-sec-head"><span class="eh-eyebrow">Sources</span><h2 id="sources-h">Sources and how strong they are</h2></header>
+  {{ partial "eal-hub/sources.html" (slice "eef" "bell-science" "bell-maths" "bell-levels" "moraru" "polakova" "spencer-2021" "ib-access" "ib-language" "swan-smith" "chan" "wida") }}
+  <div class="eh-seo">{{ .Content }}<p>Related: <a href="/eal/">EAL hub</a> · <a href="/eal/sentence-frames/">sentence frames</a> · <a href="/eal/graphic-organizers/">graphic organisers</a> · <a href="/eal/writing-guides/">writing guides</a>.</p></div>
+</section>
+
+</div>
+{{ partial "eal-hub/script.html" . }}
+{{ end }}

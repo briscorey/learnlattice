@@ -1,202 +1,239 @@
+{{ define "head" }}
+{{ partial "eal-hub/head.html" . }}
+{{- with .Params.faq }}
+<script type="application/ld+json">
+{{- $qs := slice -}}
+{{- range . }}{{ $qs = $qs | append (slice (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a))) }}{{ end -}}
+{{ dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $qs | jsonify | safeJS }}
+</script>
+{{- end }}
+{{ end }}
+
 {{ define "main" }}
+{{- $units := partial "eal-hub/units.html" . -}}
+{{- $nTerms := 0 -}}{{- range $units }}{{ $nTerms = add $nTerms (len .terms) }}{{ end -}}
+{{- $ink := dict "🧪" "testtube" "🔬" "microscope" "⚛️" "atom" "⚛" "atom" "🧮" "abacus" "🧬" "dna" "💧" "drop" "📐" "ruler" "🧲" "magnet" "🌱" "seedling" "🔢" "abacus" -}}
+{{- $langs := slice (dict "k" "zh_hans" "l" "zh-Hans") (dict "k" "zh_hant" "l" "zh-Hant") (dict "k" "ko" "l" "ko") (dict "k" "ja" "l" "ja") -}}
 
-<section class="eal-hero">
-  <div class="eal-hero-inner">
-    <div class="eal-hero-kicker">For EAL Teachers & Students</div>
-    <h1 class="eal-hero-title">MYP support for multilingual learners</h1>
-    <p class="eal-hero-sub">Visual explainers, sentence frames, word walls, and vocabulary tools, all designed for students working in their second or third language.</p>
+<div class="eh">
+
+{{/* ── HERO ─────────────────────────────────────────────── */}}
+<section class="eh-hero eh-wrap" aria-labelledby="eh-title">
+  <div class="eh-hero-copy">
+    <span class="eh-kicker">Free · no login · prints on A4</span>
+    <h1 id="eh-title">EAL support for MYP maths and science<span class="eh-hand">for Grades 6 to 9</span></h1>
+    <p class="eh-lead">Keep the grade-level task. Add the language support <em>beside it</em>. Unit word pages with Chinese, Korean and Japanese help on demand, tiered sentence frames and printable organisers for EAL, ELL and multilingual learners.</p>
+    <div class="eh-stats">
+      <span class="eh-stat s1"><b>{{ len $units }}</b><span>pilot units</span></span>
+      {{ if gt $nTerms 0 }}<span class="eh-stat s2"><b>{{ $nTerms }}</b><span>key words</span></span>{{ else }}<span class="eh-stat s2"><b>3</b><span>scaffold steps</span></span>{{ end }}
+      <span class="eh-stat s3"><b>4</b><span>home languages</span></span>
+      <span class="eh-stat s4"><b>0</b><span>logins</span></span>
+    </div>
+    <div class="eh-actions">
+      <a class="eh-btn eh-btn-go" href="#units">Find your unit</a>
+      <a class="eh-btn" href="/eal/teacher-guide/">Teacher guide</a>
+    </div>
   </div>
-</section>
 
-{{/* ── TOOLS GRID ── */}}
-<section class="eal-tools">
-  <div class="eal-tools-inner">
-
-    <a href="/students/help/" class="eal-tool-card">
-      <div class="eal-tool-icon">{{ partial "icon.html" "🔍" }}</div>
-      <div>
-        <h2>Visual Explainers</h2>
-        <p>24 interactive topics: no reading required to start. Drag, click, and see the concept.</p>
-        <span class="eal-tool-cta">Open explainers →</span>
-      </div>
-      <span class="eal-tool-count">24 topics</span>
-    </a>
-
-    <a href="/eal/sentence-frames/" class="eal-tool-card">
-      <div class="eal-tool-icon">{{ partial "icon.html" "💬" }}</div>
-      <div>
-        <h2>Sentence Frames</h2>
-        <p>Criterion-specific starters for A, B, C, and D. Click to copy. Paste into your investigation.</p>
-        <span class="eal-tool-cta">Open sentence frames →</span>
-      </div>
-      <span class="eal-tool-count">80 frames</span>
-    </a>
-
-    <a href="/eal/word-wall/" class="eal-tool-card">
-      <div class="eal-tool-icon">{{ partial "icon.html" "🧱" }}</div>
-      <div>
-        <h2>Word Walls</h2>
-        <p>Printable vocabulary grids for 9 topics. English + Chinese + Korean. Print, laminate, display.</p>
-        <span class="eal-tool-cta">Generate word wall →</span>
-      </div>
-      <span class="eal-tool-count">60+ terms</span>
-    </a>
-
-    <a href="/vocabulary/" class="eal-tool-card">
-      <div class="eal-tool-icon">{{ partial "icon.html" "🔤" }}</div>
-      <div>
-        <h2>Visual Vocabulary</h2>
-        <p>102 searchable terms with definitions. Filter by subject and topic. Flashcard mode for study.</p>
-        <span class="eal-tool-cta">Open vocabulary →</span>
-      </div>
-      <span class="eal-tool-count">102 terms</span>
-    </a>
-
-    <a href="/revision/" class="eal-tool-card">
-      <div class="eal-tool-icon">{{ partial "icon.html" "📖" }}</div>
-      <div>
-        <h2>Revision Mode</h2>
-        <p>121 formula flashcards and 71 quiz questions. Keyboard-friendly. Timer for exam practice.</p>
-        <span class="eal-tool-cta">Open revision →</span>
-      </div>
-      <span class="eal-tool-count">192 cards</span>
-    </a>
-
-    <a href="/assessment/comments/" class="eal-tool-card">
-      <div class="eal-tool-icon">{{ partial "icon.html" "📝" }}</div>
-      <div>
-        <h2>Report Comment Bank</h2>
-        <p>Ready-to-use EAL-aware report comments for all criteria and levels. Copy, personalise, paste.</p>
-        <span class="eal-tool-cta">Open comment bank →</span>
-      </div>
-      <span class="eal-tool-count">88 comments</span>
-    </a>
-
-    <a href="/eal/graphic-organizers/" class="eal-tool-card">
-      <div class="eal-tool-icon">{{ partial "icon.html" "📋" }}</div>
-      <div>
-        <h2>Graphic Organizers</h2>
-        <p>Printable thinking templates for every MYP criterion. Retrieval grids, investigation planners, paragraph scaffolds.</p>
-        <span class="eal-tool-cta">Open organizers →</span>
-      </div>
-      <span class="eal-tool-count">4 criteria</span>
-    </a>
-
-    <a href="/eal/vocab-cards/" class="eal-tool-card">
-      <div class="eal-tool-icon">🃏</div>
-      <div>
-        <h2>Vocab Flip Cards</h2>
-        <p>Digital flashcards for 48 key terms. Flip, mark, review. English + Chinese + Korean. Track what you know.</p>
-        <span class="eal-tool-cta">Start studying →</span>
-      </div>
-      <span class="eal-tool-count">48 terms</span>
-    </a>
-
-    <a href="/eal/writing-guides/" class="eal-tool-card">
-      <div class="eal-tool-icon">{{ partial "icon.html" "📖" }}</div>
-      <div>
-        <h2>Writing Guides</h2>
-        <p>Annotated model paragraphs for Criteria A–D at levels 3–4, 5–6, and 7–8. Hover to see why each part matters.</p>
-        <span class="eal-tool-cta">View examples →</span>
-      </div>
-      <span class="eal-tool-count">12 models</span>
-    </a>
-
-  </div>
-</section>
-
-{{/* ── FOR TEACHERS SECTION ── */}}
-<section class="eal-section">
-  <div class="eal-inner">
-    <h2>For EAL Teachers Supporting MYP</h2>
-    <div class="eal-tips-grid">
-      <div class="eal-tip">
-        <h3>{{ partial "icon.html" "🎯" }} Before the lesson</h3>
-        <p>Print the <strong>word wall</strong> for the topic. Share the <strong>visual explainer</strong> link in Google Classroom as a 5-minute warm-up. Students arrive with the concept activated.</p>
-      </div>
-      <div class="eal-tip">
-        <h3>{{ partial "icon.html" "💡" }} During the lesson</h3>
-        <p>Point to the word wall on the wall. When students write their investigation response, open the <strong>sentence frames</strong> on the board: they copy the frame and fill in the blanks.</p>
-      </div>
-      <div class="eal-tip">
-        <h3>{{ partial "icon.html" "📋" }} Assessment time</h3>
-        <p>The sentence frames are mapped to <strong>MYP criteria A–D</strong> and differentiated by level. A student aiming for 5-6 gets different frames than one at 3-4. This is built-in differentiation.</p>
-      </div>
-      <div class="eal-tip">
-        <h3>{{ partial "icon.html" "🌏" }} Multilingual support</h3>
-        <p>Word walls include <strong>Chinese (中文)</strong> and <strong>Korean (한국어)</strong> translations. Students see the English term alongside their first language. More languages coming.</p>
-      </div>
+  <div class="eh-hero-art" aria-hidden="true">
+    <div class="eh-mock eh-mock-word">
+      <div class="eh-mock-top"><span class="eh-chip eh-chip-t3">Technical word</span><span class="eh-mock-say">{{ partial "eal-hub/speaker.html" }}</span></div>
+      <svg class="eh-mock-pic" viewBox="0 0 64 64"><path d="M12 12h40L37 32v16l-10 5V32z" fill="#DFF3E6" stroke="#1D9E75" stroke-width="3" stroke-linejoin="round"/><path d="M18 18h28" stroke="#1D9E75" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="15" r="2.2" fill="#A0550C"/><circle cx="31" cy="14" r="2.2" fill="#A0550C"/><circle cx="40" cy="15" r="2.2" fill="#A0550C"/><path d="M32 55v5" stroke="#1F6FB2" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="eh-mock-term">filtration</div>
+      <div class="eh-mock-def">A way to separate an insoluble solid from a liquid.</div>
+      <div class="eh-mock-langs"><span lang="zh-Hans">过滤</span><span lang="ko">여과</span><span lang="ja">ろ過</span></div>
+    </div>
+    <div class="eh-mock eh-mock-frame">
+      <div class="eh-mock-label">Explain · full frame</div>
+      <p>The sand stayed in the <u>filter paper</u> because it is <u>insoluble</u>.</p>
+      <div class="eh-mock-steps"><span class="on">Frame</span><span>Starter</span><span>Word box</span></div>
+    </div>
+    <div class="eh-mock eh-mock-sort">
+      <div class="eh-mock-label">Dissolves or not?</div>
+      <div class="eh-mock-tiles"><span class="a">sand</span><span class="b">salt</span><span class="a">chalk</span><span class="b">sugar</span></div>
     </div>
   </div>
 </section>
 
-{{/* ── STUDENT SELF-STUDY TOOLS ── */}}
-<section class="eal-section">
-  <div class="eal-inner">
-    <h2>For Students Working Independently</h2>
-    <p>These tools from the Student Portal are especially useful for EAL learners: no reading walls, visual-first design, and built-in vocabulary support.</p>
-    <div class="eal-tool-grid">
-      <a href="/students/command-terms/" class="eal-tool-card">
-        <div class="eal-tool-icon">{{ partial "icon.html" "🎯" }}</div>
-        <div class="eal-tool-info">
-          <h3>Command Term Trainer</h3>
-          <p>Learn the 37 words that appear in every MYP assessment. Browse, test, and match modes with spaced repetition.</p>
-          <span class="eal-tool-cta">Open trainer →</span>
-        </div>
-      </a>
-      <a href="/students/vocabulary/" class="eal-tool-card">
-        <div class="eal-tool-icon">{{ partial "icon.html" "📖" }}</div>
-        <div class="eal-tool-info">
-          <h3>Vocabulary Practice</h3>
-          <p>102 terms with Leitner spaced repetition. Wrong answers come back sooner. Flashcard and multiple choice modes.</p>
-          <span class="eal-tool-cta">Start practising →</span>
-        </div>
-      </a>
-      <a href="/students/simple-explainers/" class="eal-tool-card">
-        <div class="eal-tool-icon">{{ partial "icon.html" "💡" }}</div>
-        <div class="eal-tool-info">
-          <h3>Simple Explainers</h3>
-          <p>Every topic explained in plain language. No jargon. Start here if you're stuck.</p>
-          <span class="eal-tool-cta">Open explainers →</span>
-        </div>
-      </a>
-      <a href="/students/criteria/" class="eal-tool-card">
-        <div class="eal-tool-icon">{{ partial "icon.html" "📋" }}</div>
-        <div class="eal-tool-info">
-          <h3>Criterion Self-Assessment</h3>
-          <p>Student-friendly rubric descriptors for all 8 MYP criteria. "What does a 6 actually look like?"</p>
-          <span class="eal-tool-cta">Open self-assessment →</span>
-        </div>
-      </a>
-    </div>
+{{/* ── PROMISE ──────────────────────────────────────────── */}}
+<section class="eh-wrap eh-promise" aria-label="What this gives you">
+  <div class="eh-pcard c1"><span class="eh-pnum">1</span><h2>Same task, more support</h2><p>No watered-down worksheets. Students meet the real lab, task or problem with pictures, word help and frames alongside.</p></div>
+  <div class="eh-pcard c2"><span class="eh-pnum">2</span><h2>English first, home language on tap</h2><p>Chinese, Korean and Japanese help stays hidden until a student turns it on. One word at a time, never a whole second page.</p></div>
+  <div class="eh-pcard c3"><span class="eh-pnum">3</span><h2>Scaffolds that fade</h2><p>Full frame, then starter, then word box. Take one step away each lesson until students write on their own.</p></div>
+</section>
+
+{{/* ── START HERE BY ROLE ───────────────────────────────── */}}
+<section class="eh-sec eh-wrap" id="start" aria-labelledby="start-h">
+  <header class="eh-sec-head">
+    <span class="eh-eyebrow">Start here</span>
+    <h2 id="start-h">Pick your role</h2>
+    <p>Three ways in. Each one takes a few minutes and needs no preparation.</p>
+  </header>
+  <div class="eh-roles">
+    <article class="eh-role r1">
+      <div class="eh-role-head"><span class="eh-role-icon">{{ partial "icon.html" "target" }}</span><div><h3>Subject teacher</h3><span class="eh-role-time">Ready in 5 minutes</span></div></div>
+      <ol class="eh-steps-mini">
+        <li><b>Open your unit's word page</b> and print the word mat.</li>
+        <li><b>Find the command term</b> in your task and project its sentence frames.</li>
+        <li><b>Add one non-writing check:</b> a sort, match, label or drawing.</li>
+        <li><b>Tell students</b> that home-language help is there if they want it.</li>
+        <li><b>Note one scaffold</b> to take away next lesson.</li>
+      </ol>
+      <a class="eh-role-go" href="/eal/teacher-guide/#routine">The 5-minute routine</a>
+    </article>
+    <article class="eh-role r2">
+      <div class="eh-role-head"><span class="eh-role-icon">{{ partial "icon.html" "books" }}</span><div><h3>EAL specialist</h3><span class="eh-role-time">Plan with subject teams</span></div></div>
+      <ol class="eh-steps-mini">
+        <li><b>Pre-teach the words</b> using the three word types on each unit page.</li>
+        <li><b>Agree supports</b> for each learner with the scaffold matrix.</li>
+        <li><b>Teach the genres:</b> lab report, explanation, evaluation, maths justification.</li>
+        <li><b>Check the translations</b> with colleagues and families, and tell us about errors.</li>
+      </ol>
+      <a class="eh-role-go" href="/eal/teacher-guide/#levels">Scaffolds by English level</a>
+    </article>
+    <article class="eh-role r3">
+      <div class="eh-role-head"><span class="eh-role-icon">{{ partial "icon.html" "cap" }}</span><div><h3>Student</h3><span class="eh-role-time">Simple English</span></div></div>
+      <ol class="eh-steps-mini">
+        <li><b>Find your unit.</b> Learn the words. Press the speaker to listen.</li>
+        <li><b>Need your language?</b> Turn it on. Turn it off when you are ready.</li>
+        <li><b>Writing is hard?</b> Use a sentence frame. Next time, try only the starter.</li>
+        <li><b>Show what you know</b> another way: sort, match, label or draw.</li>
+      </ol>
+      <a class="eh-role-go" href="#units">Find my unit</a>
+    </article>
   </div>
 </section>
 
-{{/* ── DESIGN PHILOSOPHY ── */}}
-<section class="eal-section eal-section--alt">
-  <div class="eal-inner">
-    <h2>Why This Exists</h2>
-    <p>Most MYP resources assume English fluency. Instructions are dense. Hooks require reading comprehension before mathematical thinking can begin. The students with the strongest reasoning are often the last to start, because they are still decoding the language.</p>
-    <p>Every resource on LearnLattice is written for classrooms where students work in their second, third, or fourth language. Not as an afterthought. As the starting point.</p>
-    <div class="eal-principles">
-      <div class="eal-principle">
-        <div class="eal-principle-num">01</div>
-        <h3>The problem comes before the language</h3>
-        <p>Every investigation starts with a visual, a number, or a physical action, not a paragraph. Students access the mathematics before they access the English.</p>
-      </div>
-      <div class="eal-principle">
-        <div class="eal-principle-num">02</div>
-        <h3>Hooks work visually</h3>
-        <p>The first thing students see is an image, a number, or an interactive, not a wall of text. "What is this?" is a question every student can engage with.</p>
-      </div>
-      <div class="eal-principle">
-        <div class="eal-principle-num">03</div>
-        <h3>Sentence frames scaffold the writing</h3>
-        <p>Understanding the maths is one challenge. Writing about it in English is a second, separate challenge. Sentence frames bridge that gap without lowering the cognitive demand.</p>
-      </div>
+{{/* ── UNITS ────────────────────────────────────────────── */}}
+<section class="eh-sec eh-wrap" id="units" aria-labelledby="units-h">
+  <header class="eh-sec-head eh-sec-head-row">
+    <div>
+      <span class="eh-eyebrow">Unit word pages</span>
+      <h2 id="units-h">Choose a unit</h2>
+      <p>Each unit page has the key words with pictures, simple definitions, example sentences, read-aloud, a printable word mat and activities to sort, match and label. They replace the old word wall and flashcard tools.</p>
     </div>
+    {{ partial "eal-hub/lang.html" . }}
+  </header>
+  <div class="eh-units">
+    {{- range $units }}
+    {{- $u := . -}}
+    {{- $main := .url | default (index (.links | default (slice (dict "url" "#units"))) 0).url -}}
+    <article class="eh-unit" style="--uc:{{ .colour | default "#1F6FB2" | safeCSS }}">
+      <div class="eh-unit-band">
+        <span class="eh-unit-icon">{{ with index $ink (.icon | default "") }}{{ partial "icon.html" . }}{{ else }}<span class="eh-emoji">{{ $u.icon }}</span>{{ end }}</span>
+        <span class="eh-unit-meta"><span class="eh-chip">{{ .subject }}</span><span class="eh-chip">Grades {{ $g := .grades | default (slice 6) }}{{ index $g 0 }}{{ if gt (len $g) 1 }}–{{ index $g (sub (len $g) 1) }}{{ end }}</span></span>
+      </div>
+      <h3><a href="{{ $main }}">{{ .title }}</a></h3>
+      <p class="eh-unit-sum">{{ .summary }}</p>
+      {{ with .big_idea }}<p class="eh-unit-big"><span>Big idea</span>{{ . }}</p>{{ end }}
+      {{- with .terms }}
+      {{- $show := first 4 (where . "tier" 3) -}}{{ if lt (len $show) 4 }}{{ $show = first 4 . }}{{ end }}
+      <ul class="eh-unit-words" aria-label="Some key words">
+        {{- range $show }}
+        {{- $t := . }}
+        <li>
+          {{- with .picture }}{{ $pic := printf "partials/eal/pics/%s.html" . }}{{ if templates.Exists $pic }}<span class="eh-w-pic" aria-hidden="true">{{ partial (printf "eal/pics/%s.html" .) $t }}</span>{{ end }}{{ end -}}
+          <span class="eh-w-txt"><span class="eh-w-term">{{ .term }}</span>
+          {{- range $langs }}{{ $lk := .k }}{{ $ll := .l }}{{ with index $t $lk }}<span class="eh-gl" data-l="{{ $lk }}" lang="{{ $ll }}">{{ . }}</span>{{ end }}{{ end -}}
+          </span>
+          <button type="button" class="eh-say" data-eh-say="{{ .term }}" aria-label="Listen: {{ .term }}">{{ partial "eal-hub/speaker.html" }}</button>
+        </li>
+        {{- end }}
+      </ul>
+      <p class="eh-unit-count">{{ len . }} words · simple English, pictures, 4 languages</p>
+      {{- end }}
+      <div class="eh-unit-foot">
+        {{ if .url }}<a class="eh-unit-go" href="{{ .url }}">Open word page</a>{{ else }}<span class="eh-unit-soon">Word page coming soon</span>{{ end }}
+        <ul class="eh-unit-links" aria-label="Pages that use these words">
+          {{ range first 3 (.links | default slice) }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}
+        </ul>
+      </div>
+    </article>
+    {{- end }}
+  </div>
+  <p class="eh-note">More units are on the way. Every translation is waiting for a native-speaker check: if you spot an error, <a href="/about/">please tell us</a>.</p>
+</section>
+
+{{/* ── TOOLS ────────────────────────────────────────────── */}}
+<section class="eh-sec eh-wrap" id="tools" aria-labelledby="tools-h">
+  <header class="eh-sec-head">
+    <span class="eh-eyebrow">Tools</span>
+    <h2 id="tools-h">Everything works together</h2>
+    <p>One checked word list per unit feeds every tool, so a word means the same thing on the word mat, in the lab and in the sentence frames.</p>
+  </header>
+  <div class="eh-tools">
+    <a class="eh-tool t1" href="#units"><span class="eh-tool-ic">{{ partial "icon.html" "abc" }}</span><h3>Unit word pages</h3><p>Pictures, simple definitions, example sentences and read-aloud for every key word.</p><span class="eh-tool-use">Before and during the unit</span></a>
+    <a class="eh-tool t2" href="/eal/sentence-frames/"><span class="eh-tool-ic">{{ partial "icon.html" "speech" }}</span><h3>Sentence frames</h3><p>For each MYP command term: full frame, starter, then word box, so support fades.</p><span class="eh-tool-use">When students write or speak</span></a>
+    <a class="eh-tool t3" href="#units"><span class="eh-tool-ic">{{ partial "icon.html" "clipboard" }}</span><h3>Word mats</h3><p>A one-page mat for each unit with pictures and optional home-language columns.</p><span class="eh-tool-use">Print one per desk</span></a>
+    <div class="eh-tool t4"><span class="eh-tool-ic">{{ partial "icon.html" "globe" }}</span><h3>Home-language help</h3><p>Off by default. Choose a language to see word-level help in Chinese, Korean or Japanese. It stays set across the site.</p>{{ partial "eal-hub/lang.html" . }}</div>
+    <a class="eh-tool t5" href="#units"><span class="eh-tool-ic">{{ partial "icon.html" "puzzle" }}</span><h3>Show it without writing</h3><p>Sort, match, label and draw activities on each unit page.</p><span class="eh-tool-use">Quick checks for every learner</span></a>
+    <a class="eh-tool t6" href="/eal/graphic-organizers/"><span class="eh-tool-ic">{{ partial "icon.html" "map" }}</span><h3>Graphic organisers</h3><p>Frayer model, word map, flow chart, compare, cause and effect, CER and table-to-sentence.</p><span class="eh-tool-use">Print and go</span></a>
+    <a class="eh-tool t7" href="/eal/writing-guides/"><span class="eh-tool-ic">{{ partial "icon.html" "pen" }}</span><h3>Writing guides</h3><p>Model lab report, explanation, evaluation and maths justification, with language features marked.</p><span class="eh-tool-use">Teach the genre</span></a>
+    <a class="eh-tool t8" href="/eal/teacher-guide/"><span class="eh-tool-ic">{{ partial "icon.html" "bulb" }}</span><h3>Teacher guide</h3><p>Planning routine, word types, scaffolds by English level, translanguaging and a printable planner.</p><span class="eh-tool-use">Read once, use every unit</span></a>
+  </div>
+  <div class="eh-more">
+    <span>Also useful:</span>
+    <a href="/students/command-terms/">Command term trainer</a>
+    <a href="/students/help/">Visual explainers</a>
+    <a href="/vocabulary/">Visual vocabulary</a>
+    <a href="/students/vocabulary/">Vocabulary practice</a>
+    <a href="/assessment/comments/">Report comment bank</a>
   </div>
 </section>
 
+{{/* ── PRINCIPLES ───────────────────────────────────────── */}}
+<section class="eh-sec eh-wrap" id="principles" aria-labelledby="principles-h">
+  <header class="eh-sec-head">
+    <span class="eh-eyebrow">Why it works this way</span>
+    <h2 id="principles-h">Four principles, honestly sourced</h2>
+    <p>We say how strong the evidence is for each idea. Most EAL research is small or from other countries, so treat these as good practice for every learner, not as a promise of higher grades.</p>
+  </header>
+  <div class="eh-principles">
+    <article class="eh-pr c1">
+      <h3>Amplify, not simplify</h3>
+      <p>Keep the real task and text. Add pictures, glosses, chunking and frames beside it, instead of writing an easier version.</p>
+      <div class="eh-ev"><span class="eh-ev-chip ev-mid">Promising</span>
+        <p>The idea comes from work with adolescent English learners ({{ partial "eal-hub/cite.html" "walqui" }}). Bell recommends small chunks of challenging text over replacement texts ({{ partial "eal-hub/cite.html" "bell-science" }}). A UK trial that trained teachers to plan for EAL pupils found about one extra month of progress in GCSE science, but none in history ({{ partial "eal-hub/cite.html" "eef" }}).</p></div>
+    </article>
+    <article class="eh-pr c2">
+      <h3>Teach the words, on purpose</h3>
+      <p>Each unit has 25 to 35 key words of three types: technical words, everyday words with a special meaning, and academic words.</p>
+      <div class="eh-ev"><span class="eh-ev-chip ev-high">Strongest evidence</span>
+        <p>Explicit vocabulary teaching has the best controlled evidence for EAL learners, mostly with medium effects. But 27 of 29 studies were from the US and only one focused on older secondary pupils ({{ partial "eal-hub/cite.html" "murphy" }}). The three word types follow {{ partial "eal-hub/cite.html" "bell-science" }}.</p></div>
+    </article>
+    <article class="eh-pr c3">
+      <h3>Home language on demand</h3>
+      <p>English stays the main language. Students can switch on short help in Chinese, Korean or Japanese for single words. It is never forced on anyone.</p>
+      <div class="eh-ev"><span class="eh-ev-chip ev-low">Supportive, not causal</span>
+        <p>A review of 94 translanguaging studies reports better access and understanding, but only 2 were quantitative ({{ partial "eal-hub/cite.html" "moraru" }}). Machine translation of school materials went wrong most often on subject terms, and users asked for word tooltips and a toggle ({{ partial "eal-hub/cite.html" "polakova" }}). So we offer checked headwords as access support and claim no grade gains.</p></div>
+    </article>
+    <article class="eh-pr c4">
+      <h3>Fade the scaffolds</h3>
+      <p>Every frame comes in three steps. Take one step away when a student is ready, so support never becomes a crutch.</p>
+      <div class="eh-ev"><span class="eh-ev-chip ev-design">Design principle</span>
+        <p>Teachers in international schools worry that learners come to depend on support ({{ partial "eal-hub/cite.html" "spencer-2021" }}). We found no trial of fading in this setting, so this rests on teachers' experience and guidance, not on measured results.</p></div>
+    </article>
+  </div>
+</section>
+
+{{/* ── FAQ ──────────────────────────────────────────────── */}}
+{{ with .Params.faq }}
+<section class="eh-sec eh-wrap eh-narrow" id="faq" aria-labelledby="faq-h">
+  <header class="eh-sec-head"><span class="eh-eyebrow">Questions</span><h2 id="faq-h">EAL, ELL and multilingual learners: FAQ</h2></header>
+  <div class="eh-faq">
+    {{ range . }}<details><summary>{{ .q }}</summary><p>{{ .a }}</p></details>{{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{/* ── SOURCES ──────────────────────────────────────────── */}}
+<section class="eh-sec eh-wrap eh-narrow" id="sources" aria-labelledby="sources-h">
+  <header class="eh-sec-head"><span class="eh-eyebrow">Sources</span><h2 id="sources-h">Where the evidence comes from</h2></header>
+  {{ partial "eal-hub/sources.html" (slice "walqui" "bell-science" "eef" "murphy" "moraru" "polakova" "spencer-2021") }}
+  <div class="eh-seo">{{ .Content }}<p>On this site, EAL (English as an Additional Language) covers the students also called ELL, English learners, multilingual learners and EAL/D learners. The materials are written for the IB Middle Years Programme (MYP Years 1 to 3, Grades 6 to 8) and work alongside any maths or science curriculum.</p></div>
+</section>
+
+</div>
 {{ partial "newsletter.html" . }}
+{{ partial "eal-hub/script.html" . }}
 {{ end }}

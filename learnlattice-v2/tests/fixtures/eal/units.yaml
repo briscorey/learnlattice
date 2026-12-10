@@ -1,0 +1,46 @@
+# Test fixture for the /eal/ hub (layouts/pages/eal.html). The real file is data/eal/units.yaml, owned by
+# the eal-bank agent; this copy follows the shared brief's schema so the hub can be built and checked
+# before that file exists: cp -r tests/fixtures/eal data/eal (never commit that copy).
+- id: separating-mixtures
+  title: Separating Mixtures
+  subject: Science
+  grades: [6, 7]
+  colour: "#1D9E75"
+  icon: "🧪"
+  summary: Ways to get one substance back out of a mixture.
+  links:
+    - { label: "Separating mixtures lab", url: "/labs/separating-mixtures/" }
+    - { label: "Companion lab", url: "/resources/grade-6-mixtures-and-separation-companion-lab/" }
+  big_idea: "Mixtures can be separated because the substances in them have different properties."
+- id: particles-and-states
+  title: Particles and States of Matter
+  subject: Science
+  grades: [6, 7, 8]
+  colour: "#7B3FBF"
+  icon: "⚛️"
+  summary: Everything is made of tiny moving particles.
+  links:
+    - { label: "Diffusion lab", url: "/labs/diffusion/" }
+    - { label: "Heating curve lab", url: "/labs/heating-curve/" }
+  big_idea: "How particles are arranged and move explains solids, liquids and gases."
+- id: cells
+  title: Cells
+  subject: Science
+  grades: [7, 8]
+  colour: "#C0186A"
+  icon: "🔬"
+  summary: Cells are the building blocks of all living things.
+  links:
+    - { label: "Microscope lab", url: "/labs/microscope/" }
+    - { label: "Osmosis lab", url: "/labs/osmosis/" }
+  big_idea: "All living things are made of cells, and cells have parts with jobs."
+- id: expanding-brackets
+  title: Expanding Brackets
+  subject: Mathematics
+  grades: [7, 8]
+  colour: "#1F6FB2"
+  icon: "🧮"
+  summary: Multiply everything inside a bracket by the term outside.
+  links:
+    - { label: "Expanding brackets worksheets", url: "/worksheets/algebra/expanding-brackets/" }
+  big_idea: "Expanding a bracket gives an equivalent expression without the bracket."

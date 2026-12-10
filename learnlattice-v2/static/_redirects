@@ -98,3 +98,11 @@
 /resources/the-earthquake-detective/ /resources/grade-7-earths-dynamic-crust-companion-investigation-pack/ 301
 /resources/investigating-angle-sums-in-polygons/ /resources/criterion-b-assessment-geometric-investigation/ 301
 /resources/how-big-is-the-solar-system-really/ /resources/grade-6-solar-system-and-scale-companion-investigation-pack/ 301
+
+# EAL revamp (Dec 2026): old iframe tools replaced by native pages. Word wall and flashcards -> unit word pages on the hub
+/eal/word-wall/ /eal/#units 301
+/eal/vocab-cards/ /eal/#units 301
+/interactives/word-wall.html /eal/#units 301
+/interactives/vocab-flip-cards.html /eal/#units 301
+/interactives/graphic-organizers.html /eal/graphic-organizers/ 301
+/interactives/writing-guides.html /eal/writing-guides/ 301

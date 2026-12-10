@@ -1,0 +1,100 @@
+# Sources cited on the EAL hub (/eal/), the teacher guide (/eal/teacher-guide/) and the writing guides.
+# Read by layouts/partials/eal-hub/cite.html and sources.html. `note` says honestly what each source
+# shows and where its limits are; keep it short. All taken from the research report
+# "EAL maths and science resource gaps" (Dec 2026) unless marked otherwise.
+bell-science:
+  short: "Bell Foundation (science)"
+  title: "Teaching EAL learners in science"
+  publisher: "The Bell Foundation, 2021"
+  url: "https://www.bell-foundation.org.uk/app/uploads/2021/12/Teaching-EAL-Learners-Science-FV.pdf"
+  note: "Names three kinds of science vocabulary and the sentence and genre demands of practical write-ups. Practical guidance; most advice is not tied to trials."
+bell-maths:
+  short: "Bell Foundation (maths)"
+  title: "Teaching EAL learners in maths"
+  publisher: "The Bell Foundation"
+  url: "https://www.bell-foundation.org.uk/resources/guidance/curriculum-subject/teaching-eal-learners-in-maths/"
+  note: "Guidance for maths teachers, including placing learners by maths level rather than English level."
+bell-levels:
+  short: "Bell Foundation (levels)"
+  title: "EAL Assessment Framework: levels of proficiency in English (bands A to E)"
+  publisher: "The Bell Foundation"
+  url: "https://www.bell-foundation.org.uk/eal-programme/eal-assessment-framework/levels-of-proficiency-in-english/"
+  note: "Five bands from New to English to Fluent. Our three columns group them roughly; they are not an official mapping. (Added for the teacher guide, not in the report.)"
+eef:
+  short: "EEF"
+  title: "EAL in the Mainstream Classroom (trial and evaluation)"
+  publisher: "Education Endowment Foundation"
+  url: "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/eal-in-the-mainstream-classroom"
+  note: "Training teachers to plan with EAL pupils in mind gave about one month's extra progress in GCSE science (moderate to high security) and no gain in history."
+murphy:
+  short: "Murphy and Unthiah 2015"
+  title: "A systematic review of intervention research examining English language and literacy development in children with English as an Additional Language"
+  publisher: "Murphy and Unthiah, for the Bell Foundation, 2015"
+  url: "https://www.bell-foundation.org.uk/app/uploads/2017/05/EALachievementMurphy.pdf"
+  note: "29 controlled studies; most language studies targeted vocabulary, mostly with medium effects. 27 of 29 were from the US and only one focused on older secondary pupils."
+moraru:
+  short: "Moraru et al. 2025"
+  title: "Translanguaging within and across learning settings: a systematic review"
+  publisher: "Review of Education, 2025"
+  url: "https://pure.uva.nl/ws/files/325744554/Review_of_Education_-_2025_-_Moraru_-_Translanguaging_within_and_across_learning_settings_A_systematic_review_focused_on.pdf"
+  note: "94 studies report better access to the curriculum and understanding, but only 2 were quantitative; the authors note doubts about cause and effect."
+polakova:
+  short: "Poláková et al. 2025"
+  title: "Mitigating Language Barriers in Education: Developing Multilingual Digital Learning Materials with Machine Translation"
+  publisher: "Charles University, arXiv preprint 2509.09473, 2025 (Czech to Ukrainian)"
+  url: "https://arxiv.org/pdf/2509.09473"
+  note: "Terminology errors were the most common and most serious, especially in biology. Users asked for word-level tooltips and a language toggle. A different language pair, so a strong analogy, not direct proof for Chinese, Korean or Japanese."
+chan:
+  short: "Chan 2015"
+  title: "Linguistic challenges in the mathematical register for EFL learners: linguistic and multimodal strategies to help learners tackle mathematics word problems"
+  publisher: "International Journal of Bilingual Education and Bilingualism, 2015 (Hong Kong)"
+  url: "https://eric.ed.gov/?id=EJ1055383"
+  note: "Learners who understood a maths concept could still fail a word problem because of its wording, at word, phrase, clause or text level."
+spencer-2021:
+  short: "Spencer 2021"
+  title: "Understanding EAL: international secondary school teachers' experiences and attitudes in Ukraine and Eastern Europe"
+  publisher: "Journal of Research in International Education, 2021"
+  url: "https://repository.essex.ac.uk/30995/1/14752409211033749.pdf"
+  note: "Many secondary teachers had no EAL training; they asked for practical, easily accessible strategies and resources, and worried about learners depending on support. Small, survey-based."
+spencer-2023:
+  short: "Spencer 2023"
+  title: "Working together: why language policies of international schools must evolve to incorporate collaborative practice"
+  publisher: "2023 (case study in an MYP school)"
+  url: "https://repository.essex.ac.uk/37861/1/spencer-2023-working-together-why-language-policies-of-international-schools-must-evolve-to-incorporate-collaborative.pdf"
+  note: "Science teachers relied heavily on EAL staff to differentiate assessments. One school, qualitative."
+walqui:
+  short: "Walqui and van Lier 2010"
+  title: "Scaffolding the Academic Success of Adolescent English Language Learners: A Pedagogy of Promise"
+  publisher: "WestEd, 2010"
+  url: "https://www.wested.org/resources/scaffolding-the-academic-success-of-adolescent-english-language-learners-a-pedagogy-of-promise/"
+  note: "Source of the idea of amplifying rather than simplifying the curriculum for adolescent English learners. A pedagogy book, not a trial. (Added; not in the report.)"
+ib-access:
+  short: "IB Access and inclusion policy"
+  title: "Access and inclusion policy"
+  publisher: "International Baccalaureate"
+  url: "https://ibo.org/globalassets/new-structure/programmes/dp/pdfs/access-and-inclusion-policy-en.pdf"
+  note: "Covers all four IB programmes. Includes a section on additional language learners for IB-assessed work, with eligibility based on language test evidence. Check the current version with your coordinator."
+ib-language:
+  short: "IB Language policy"
+  title: "Language policy"
+  publisher: "International Baccalaureate"
+  url: "https://ibo.org/language-policy/"
+  note: "Commits the IB to supporting plurilingualism; refers schools to their IB contacts for subject-level support."
+wida:
+  short: "WIDA 2020"
+  title: "WIDA English Language Development Standards Framework, 2020 Edition"
+  publisher: "WIDA"
+  url: "https://wida.wisc.edu/2020standards"
+  note: "Organises language by Key Language Uses (Narrate, Inform, Explain, Argue) across subjects. A standards framework, not classroom materials."
+acara:
+  short: "ACARA EAL/D"
+  title: "Student diversity: EAL/D students"
+  publisher: "Australian Curriculum, Assessment and Reporting Authority"
+  url: "https://www.australiancurriculum.edu.au/student-diversity/eal-d-students"
+  note: "Australia's term is EAL/D (English as an additional language or dialect)."
+swan-smith:
+  short: "Swan and Smith 2001"
+  title: "Learner English: A teacher's guide to interference and other problems (2nd edition)"
+  publisher: "Cambridge University Press, 2001"
+  url: ""
+  note: "Chapters on speakers of Chinese, Korean and Japanese describe typical English difficulties. General patterns, not predictions about any student. (Added; not in the report.)"
