@@ -1,0 +1,459 @@
+# Separating Mixtures: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match /labs/separating-mixtures/ and the iron, sand and salt companion lab.
+# Translations are headword-only and need owner / native-speaker review (review: true).
+
+# ---------- Tier 3: technical science words ----------
+- id: mixture
+  term: mixture
+  pos: noun
+  tier: 3
+  def: "Two or more substances mixed together but not joined to each other."
+  example: "The beaker holds a mixture of iron filings, sand and salt."
+  family: [mix, mixed]
+  confusion: "In a mixture each substance keeps its own properties, so we can separate it again."
+  picture: mixture
+  zh_hans: "混合物"
+  zh_hant: "混合物"
+  ko: "혼합물"
+  ja: "混合物"
+  review: true
+
+- id: magnetic
+  term: magnetic
+  pos: adjective
+  tier: 3
+  def: "Pulled towards a magnet. Iron is magnetic; sand and salt are not."
+  example: "Iron is magnetic, so the filings stick to the bagged magnet."
+  family: [magnet, magnetism]
+  confusion: "Not all metals are magnetic: copper and aluminium are not."
+  picture: magnet
+  zh_hans: "有磁性的"
+  zh_hant: "有磁性的"
+  ko: "자성이 있는"
+  ja: "磁石につく"
+  note: "ja: JHS textbooks say 磁石につく (sticks to a magnet); 磁性のある is the formal adjective."
+  review: true
+
+- id: dissolve
+  term: dissolve
+  pos: verb
+  tier: 3
+  def: "To break into tiny particles and spread through a liquid."
+  example: "The salt dissolves when we stir it in warm water."
+  family: [dissolving, dissolved]
+  confusion: "Dissolving is not melting. Melting needs heat and only one substance."
+  picture: dissolve
+  zh_hans: "溶解"
+  zh_hant: "溶解"
+  ko: "용해되다"
+  ja: "溶解する"
+  note: "ko: everyday 녹다 is also used in class. ja: JHS also uses 溶ける."
+  review: true
+
+- id: soluble
+  term: soluble
+  pos: adjective
+  tier: 3
+  def: "Able to dissolve in a liquid, such as salt in water."
+  example: "Salt is soluble, so it passes through the filter paper."
+  family: [solubility]
+  confusion: "Soluble does not mean it disappears. The salt is still there."
+  picture: soluble
+  zh_hans: "可溶的"
+  zh_hant: "可溶的"
+  ko: "녹는"
+  ja: "溶ける"
+  note: "ko formal: 가용성의. ja formal: 可溶性の. Chose the words students meet first."
+  review: true
+
+- id: insoluble
+  term: insoluble
+  pos: adjective
+  tier: 3
+  def: "Not able to dissolve in a liquid, such as sand in water."
+  example: "Sand is insoluble, so it stays in the filter paper."
+  family: [soluble]
+  picture: insoluble
+  zh_hans: "不溶的"
+  zh_hant: "不溶的"
+  ko: "녹지 않는"
+  ja: "溶けない"
+  note: "ko formal: 불용성의. ja formal: 不溶性の."
+  review: true
+
+- id: solute
+  term: solute
+  pos: noun
+  tier: 3
+  def: "The substance that dissolves, such as salt in salt water."
+  example: "In our salt solution, salt is the solute."
+  picture: solute
+  zh_hans: "溶质"
+  zh_hant: "溶質"
+  ko: "용질"
+  ja: "溶質"
+  review: true
+
+- id: solvent
+  term: solvent
+  pos: noun
+  tier: 3
+  def: "The liquid that a substance dissolves in, such as water."
+  example: "Water is the solvent in salt solution."
+  confusion: "Solvent is the liquid; solute is the solid that dissolves. Remember: solvent is the bigger word."
+  picture: solvent
+  zh_hans: "溶剂"
+  zh_hant: "溶劑"
+  ko: "용매"
+  ja: "溶媒"
+  review: true
+
+- id: filtration
+  term: filtration
+  pos: noun
+  tier: 3
+  def: "A way to separate an insoluble solid from a liquid using a filter."
+  example: "We used filtration to remove the sand from the salty water."
+  family: [filter, filtering]
+  confusion: "Filtration does not remove dissolved salt."
+  picture: filter-funnel
+  zh_hans: "过滤"
+  zh_hant: "過濾"
+  ko: "여과"
+  ja: "ろ過"
+  review: true
+
+- id: filter-paper
+  term: filter paper
+  pos: noun
+  tier: 3
+  def: "Paper with tiny holes that lets liquid through but traps solid bits."
+  example: "Fold the filter paper into a cone and put it in the funnel."
+  picture: filter-paper
+  zh_hans: "滤纸"
+  zh_hant: "濾紙"
+  ko: "거름종이"
+  ja: "ろ紙"
+  review: true
+
+- id: filtrate
+  term: filtrate
+  pos: noun
+  tier: 3
+  def: "The liquid that passes through the filter paper."
+  example: "The filtrate was clear salt solution."
+  confusion: "Filtrate goes through the paper; residue stays in the paper."
+  picture: filtrate
+  zh_hans: "滤液"
+  zh_hant: "濾液"
+  ko: "여과액"
+  ja: "ろ液"
+  review: true
+
+- id: residue
+  term: residue
+  pos: noun
+  tier: 3
+  def: "The solid left behind in the filter paper after filtering."
+  example: "The residue in the filter paper was wet sand."
+  confusion: "Residue stays in the paper; filtrate goes through."
+  picture: residue
+  zh_hans: "滤渣"
+  zh_hant: "濾渣"
+  ko: "거름종이에 남은 물질"
+  ja: "ろ紙に残ったもの"
+  note: "No single school word in ko or ja: textbooks describe it (ko 잔여물, ja 残留物 are formal). zh_hant: Taiwan also 殘渣."
+  review: true
+
+- id: evaporate
+  term: evaporate
+  pos: verb
+  tier: 3
+  def: "To change from a liquid into a gas at the surface of the liquid."
+  example: "We heated the filtrate so the water would evaporate and leave the salt."
+  family: [evaporation, evaporating]
+  confusion: "When water evaporates the salt stays behind. Only the water leaves."
+  picture: evaporate
+  zh_hans: "蒸发"
+  zh_hant: "蒸發"
+  ko: "증발하다"
+  ja: "蒸発する"
+  review: true
+
+- id: evaporating-basin
+  term: evaporating basin
+  pos: noun
+  tier: 3
+  def: "A small, wide dish used to heat a solution until the liquid evaporates."
+  example: "Stop heating the evaporating basin when the first crystals appear."
+  picture: evaporating-basin
+  zh_hans: "蒸发皿"
+  zh_hant: "蒸發皿"
+  ko: "증발 접시"
+  ja: "蒸発皿"
+  review: true
+
+- id: crystallisation
+  term: crystallisation
+  pos: noun
+  tier: 3
+  def: "Getting solid crystals back from a solution by letting the liquid evaporate."
+  example: "Crystallisation gave us small white cubes of salt."
+  family: [crystallise, crystal]
+  picture: crystallisation
+  zh_hans: "结晶"
+  zh_hant: "結晶"
+  ko: "결정화"
+  ja: "結晶化"
+  note: "ja: JHS textbooks usually teach 再結晶 (recrystallisation) for this method. ko: textbooks may say 결정 석출."
+  review: true
+
+- id: distillation
+  term: distillation
+  pos: noun
+  tier: 3
+  def: "Boiling a liquid, then cooling the gas to collect the pure liquid."
+  example: "Distillation can turn sea water into pure water."
+  family: [distil, distilled]
+  picture: distillation
+  zh_hans: "蒸馏"
+  zh_hant: "蒸餾"
+  ko: "증류"
+  ja: "蒸留"
+  review: true
+
+- id: chromatography
+  term: chromatography
+  pos: noun
+  tier: 3
+  def: "Separating dissolved colours by letting a solvent move up paper."
+  example: "Chromatography showed that the black ink has three colours in it."
+  picture: chromatography
+  zh_hans: "色谱法"
+  zh_hant: "層析法"
+  ko: "크로마토그래피"
+  ja: "クロマトグラフィー"
+  note: "zh_hans: textbooks also say 纸层析 (paper chromatography)."
+  review: true
+
+- id: mass
+  term: mass
+  pos: noun
+  tier: 3
+  def: "How much matter something has, measured in grams (g)."
+  example: "The mass of salt we got back was 4.32 g."
+  confusion: "Mass is not the same as weight. Mass is measured in g or kg."
+  picture: mass
+  zh_hans: "质量"
+  zh_hant: "質量"
+  ko: "질량"
+  ja: "質量"
+  review: true
+
+# ---------- Tier 2: everyday words with a special science meaning ----------
+- id: pure-substance
+  term: pure substance
+  pos: noun
+  tier: 2
+  def: "Material made of only one substance, with nothing else mixed in."
+  example: "Our salt was not a pure substance because it still had sand in it."
+  family: [pure, purity]
+  confusion: "In everyday English 'pure' water means clean. In science it means only water."
+  picture: pure-substance
+  zh_hans: "纯净物"
+  zh_hant: "純物質"
+  ko: "순물질"
+  ja: "純物質"
+  note: "Mainland textbooks say 纯净物; Taiwan and Hong Kong say 純物質."
+  review: true
+
+- id: solution
+  term: solution
+  pos: noun
+  tier: 2
+  def: "A liquid with a substance dissolved in it, such as salt water."
+  example: "After stirring, the salt and water made a clear solution."
+  confusion: "In everyday English a solution is an answer to a problem."
+  picture: solution
+  zh_hans: "溶液"
+  zh_hant: "溶液"
+  ko: "용액"
+  ja: "溶液"
+  note: "ja: JHS textbooks often say 水溶液 (water solution)."
+  review: true
+
+- id: crystal
+  term: crystal
+  pos: noun
+  tier: 2
+  def: "A small solid piece with flat sides and a regular shape."
+  example: "Salt crystals appeared at the edge of the basin."
+  family: [crystallise, crystallisation]
+  picture: crystal
+  zh_hans: "晶体"
+  zh_hant: "晶體"
+  ko: "결정"
+  ja: "結晶"
+  review: true
+
+- id: sieve
+  term: sieve
+  pos: noun
+  tier: 2
+  def: "A tool with a mesh that separates big solid pieces from small ones."
+  example: "A sieve can separate pebbles from sand."
+  family: [sieving]
+  confusion: "A sieve cannot separate salt from sand: both pieces are small enough to pass."
+  picture: sieve
+  zh_hans: "筛子"
+  zh_hant: "篩子"
+  ko: "체"
+  ja: "ふるい"
+  review: true
+
+- id: balance
+  term: balance
+  pos: noun
+  tier: 2
+  def: "A machine that measures mass, often to 0.01 g."
+  example: "Put the dish on the balance and record the mass."
+  confusion: "In everyday English, balance also means staying steady and not falling."
+  picture: balance
+  zh_hans: "电子天平"
+  zh_hant: "電子天平"
+  ko: "전자저울"
+  ja: "電子てんびん"
+  note: "zh_hant: Taiwan also says 電子秤."
+  review: true
+
+- id: property
+  term: property
+  pos: noun
+  tier: 2
+  def: "Something that a substance is like or does, such as being magnetic."
+  example: "Each step uses a different property: magnetic, soluble or insoluble."
+  family: [properties]
+  confusion: "In everyday English, property can mean a house or land that someone owns."
+  picture: property
+  zh_hans: "性质"
+  zh_hant: "性質"
+  ko: "성질"
+  ja: "性質"
+  review: true
+
+- id: recover
+  term: recover
+  pos: verb
+  tier: 2
+  def: "To get a substance back from a mixture."
+  example: "We recovered 86% of the salt when we stirred for longer."
+  family: [recovery, recovered]
+  confusion: "In everyday English, recover also means to get better after being ill."
+  picture: recover
+  zh_hans: "回收"
+  zh_hant: "回收"
+  ko: "회수하다"
+  ja: "回収する"
+  review: true
+
+- id: sample
+  term: sample
+  pos: noun
+  tier: 2
+  def: "A small amount of a substance taken to test or measure."
+  example: "We weighed a sample of the dry sand."
+  picture: sample
+  zh_hans: "样品"
+  zh_hant: "樣品"
+  ko: "시료"
+  ja: "試料"
+  note: "ko: 표본 is also used. ja: サンプル is common in class."
+  review: true
+
+# ---------- Tier 1: general academic and command words ----------
+- id: separate
+  term: separate
+  pos: verb
+  tier: 1
+  def: "To take the parts of a mixture away from each other."
+  example: "We separated the iron from the sand with a magnet."
+  family: [separation, separating]
+  picture: separate
+  zh_hans: "分离"
+  zh_hant: "分離"
+  ko: "분리하다"
+  ja: "分離する"
+  review: true
+
+- id: method
+  term: method
+  pos: noun
+  tier: 1
+  def: "The steps you follow, in order, to do an experiment."
+  example: "Our method was magnet, then water, then filter, then heat."
+  picture: method
+  zh_hans: "方法"
+  zh_hant: "方法"
+  ko: "방법"
+  ja: "方法"
+  review: true
+
+- id: predict
+  term: predict
+  pos: verb
+  tier: 1
+  def: "To say what you think will happen, before you test it."
+  example: "I predict that stirring for longer will recover more salt."
+  family: [prediction]
+  picture: predict
+  zh_hans: "预测"
+  zh_hant: "預測"
+  ko: "예측하다"
+  ja: "予想する"
+  review: true
+
+- id: describe
+  term: describe
+  pos: verb
+  tier: 1
+  def: "To say what something is like or what happens, with details."
+  example: "Describe what the filtrate looks like."
+  family: [description]
+  confusion: "Describe says what happens. Explain also says why."
+  picture: describe
+  zh_hans: "描述"
+  zh_hant: "描述"
+  ko: "서술하다"
+  ja: "記述する"
+  note: "MYP command term. ja: textbooks also say 述べる."
+  review: true
+
+- id: compare
+  term: compare
+  pos: verb
+  tier: 1
+  def: "To say how two or more things are the same and different."
+  example: "Compare the salt you recovered in Run 1 and Run 4."
+  family: [comparison]
+  picture: compare
+  zh_hans: "比较"
+  zh_hant: "比較"
+  ko: "비교하다"
+  ja: "比較する"
+  note: "MYP command term."
+  review: true
+
+- id: evaluate
+  term: evaluate
+  pos: verb
+  tier: 1
+  def: "To judge how good something is, giving strengths, weaknesses and evidence."
+  example: "Evaluate your method: which step lost the most salt?"
+  family: [evaluation]
+  picture: evaluate
+  zh_hans: "评价"
+  zh_hant: "評估"
+  ko: "평가하다"
+  ja: "評価する"
+  note: "MYP command term. zh_hant: Taiwan uses both 評估 and 評價."
+  review: true

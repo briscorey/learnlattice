@@ -2,6 +2,8 @@ baseURL = "https://learnlattice.org"
 languageCode = "en-us"
 title = "LearnLattice"
 disableHugoGeneratorInject = true
+# data/eal/README.md documents the EAL word-bank schema; Hugo cannot load .md as data, so skip it
+ignoreFiles = ["data/eal/README\\.md$"]
 [pagination]
   pagerSize = 12
 summaryLength = 30

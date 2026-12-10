@@ -1,0 +1,471 @@
+# Particles and States of Matter: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match /labs/diffusion/, /labs/heating-curve/ and the Particle Party game.
+# Translations are headword-only and need owner / native-speaker review (review: true).
+# "evaporate" is in the separating-mixtures bank; "concentration" is in the cells bank.
+
+# ---------- Tier 3: technical science words ----------
+- id: particle
+  term: particle
+  pos: noun
+  tier: 3
+  def: "A very tiny piece of matter, far too small to see."
+  example: "In a solid the particles are packed close together."
+  family: [particles]
+  confusion: "A particle is not a tiny piece of dust you can see. It is much smaller."
+  picture: particle
+  zh_hans: "粒子"
+  zh_hant: "粒子"
+  ko: "입자"
+  ja: "粒子"
+  note: "zh_hans: mainland textbooks also say 微粒 or name the particle (分子, 原子)."
+  review: true
+
+- id: solid
+  term: solid
+  pos: noun
+  tier: 3
+  def: "A state with a fixed shape and volume. Particles vibrate in place."
+  example: "Ice is water in its solid state."
+  picture: solid
+  zh_hans: "固体"
+  zh_hant: "固體"
+  ko: "고체"
+  ja: "固体"
+  review: true
+
+- id: liquid
+  term: liquid
+  pos: noun
+  tier: 3
+  def: "A state that flows and takes the shape of its container."
+  example: "A liquid keeps the same volume in any container."
+  picture: liquid
+  zh_hans: "液体"
+  zh_hant: "液體"
+  ko: "액체"
+  ja: "液体"
+  review: true
+
+- id: gas
+  term: gas
+  pos: noun
+  tier: 3
+  def: "A state that spreads out to fill any space. Particles move fast."
+  example: "Steam is water as a gas."
+  confusion: "In American English 'gas' can also mean petrol."
+  picture: gas
+  zh_hans: "气体"
+  zh_hant: "氣體"
+  ko: "기체"
+  ja: "気体"
+  review: true
+
+- id: change-of-state
+  term: change of state
+  pos: phrase
+  tier: 3
+  def: "When a substance changes between solid, liquid and gas."
+  example: "Melting and boiling are both changes of state."
+  confusion: "A change of state is a physical change: no new substance is made."
+  picture: change-of-state
+  zh_hans: "物态变化"
+  zh_hant: "狀態變化"
+  ko: "상태 변화"
+  ja: "状態変化"
+  note: "zh_hant: Taiwan textbooks also say 三態變化."
+  review: true
+
+- id: melting
+  term: melting
+  pos: noun
+  tier: 3
+  def: "Changing from a solid into a liquid when heated."
+  example: "The temperature stayed at 0 °C during melting."
+  family: [melt, melted]
+  confusion: "Melting is not dissolving. Ice melts; sugar dissolves."
+  picture: melting
+  zh_hans: "熔化"
+  zh_hant: "熔化"
+  ko: "융해"
+  ja: "融解"
+  note: "zh: physics textbooks use 熔化; everyday 融化 is also seen. ko and ja everyday verbs: 녹다, 溶ける/とける."
+  review: true
+
+- id: freezing
+  term: freezing
+  pos: noun
+  tier: 3
+  def: "Changing from a liquid into a solid when cooled."
+  example: "Freezing turns liquid water into ice at 0 °C."
+  family: [freeze, frozen]
+  picture: freezing
+  zh_hans: "凝固"
+  zh_hant: "凝固"
+  ko: "응고"
+  ja: "凝固"
+  review: true
+
+- id: boiling
+  term: boiling
+  pos: noun
+  tier: 3
+  def: "Changing from a liquid to a gas all through the liquid, with bubbles."
+  example: "During boiling the temperature stayed at 100 °C."
+  family: [boil, boiled]
+  confusion: "Boiling happens all through the liquid; evaporation happens only at the surface."
+  picture: boiling
+  zh_hans: "沸腾"
+  zh_hant: "沸騰"
+  ko: "끓음"
+  ja: "沸騰"
+  review: true
+
+- id: condensation
+  term: condensation
+  pos: noun
+  tier: 3
+  def: "Changing from a gas into a liquid when cooled."
+  example: "Condensation makes water drops on a cold window."
+  family: [condense, condensed]
+  picture: condensation
+  zh_hans: "液化"
+  zh_hant: "凝結"
+  ko: "액화"
+  ja: "凝縮"
+  note: "Different words: mainland physics says 液化 (凝结 for dew); Taiwan says 凝結; ko textbooks say 액화; ja says 凝縮."
+  review: true
+
+- id: sublimation
+  term: sublimation
+  pos: noun
+  tier: 3
+  def: "Changing straight from a solid into a gas, with no liquid."
+  example: "Dry ice shows sublimation: it turns straight into a gas."
+  family: [sublime]
+  picture: sublimation
+  zh_hans: "升华"
+  zh_hant: "昇華"
+  ko: "승화"
+  ja: "昇華"
+  review: true
+
+- id: melting-point
+  term: melting point
+  pos: noun
+  tier: 3
+  def: "The temperature at which a solid melts. Ice melts at 0 °C."
+  example: "The flat part of the graph at 0 °C shows the melting point."
+  confusion: "Melting point and freezing point are the same temperature."
+  picture: melting-point
+  zh_hans: "熔点"
+  zh_hant: "熔點"
+  ko: "녹는점"
+  ja: "融点"
+  review: true
+
+- id: boiling-point
+  term: boiling point
+  pos: noun
+  tier: 3
+  def: "The temperature at which a liquid boils. Pure water boils at 100 °C."
+  example: "Salt water has a higher boiling point than pure water."
+  picture: boiling-point
+  zh_hans: "沸点"
+  zh_hant: "沸點"
+  ko: "끓는점"
+  ja: "沸点"
+  review: true
+
+- id: vapour
+  term: vapour
+  pos: noun
+  tier: 3
+  def: "A substance in its gas state, often water as a gas."
+  example: "Water vapour leaves the beaker as the water boils."
+  family: [water vapour]
+  confusion: "The white cloud above a kettle is tiny liquid drops, not vapour. Vapour is invisible."
+  picture: vapour
+  zh_hans: "水蒸气"
+  zh_hant: "水蒸氣"
+  ko: "수증기"
+  ja: "水蒸気"
+  note: "Given as water vapour, the usual school use. General word: 蒸气 / 蒸氣 / 증기 / 蒸気."
+  review: true
+
+- id: diffusion
+  term: diffusion
+  pos: noun
+  tier: 3
+  def: "Particles spreading out by themselves from where there are many to fewer."
+  example: "Diffusion made the food colouring spread through the still water."
+  family: [diffuse]
+  confusion: "Diffusion happens without stirring: the particles move on their own."
+  picture: diffusion
+  zh_hans: "扩散"
+  zh_hant: "擴散"
+  ko: "확산"
+  ja: "拡散"
+  review: true
+
+- id: vibrate
+  term: vibrate
+  pos: verb
+  tier: 3
+  def: "To move quickly backwards and forwards around one place."
+  example: "Particles in a solid vibrate but do not move around."
+  family: [vibration]
+  picture: vibrate
+  zh_hans: "振动"
+  zh_hant: "振動"
+  ko: "진동하다"
+  ja: "振動する"
+  review: true
+
+- id: compress
+  term: compress
+  pos: verb
+  tier: 3
+  def: "To squash something into a smaller space."
+  example: "You can compress a gas because its particles are far apart."
+  family: [compressible, compression]
+  picture: compress
+  zh_hans: "压缩"
+  zh_hant: "壓縮"
+  ko: "압축하다"
+  ja: "圧縮する"
+  review: true
+
+- id: temperature
+  term: temperature
+  pos: noun
+  tier: 3
+  def: "How hot or cold something is, measured in degrees Celsius (°C)."
+  example: "The temperature of the hot water was 60 °C."
+  confusion: "Temperature is not the same as heat energy."
+  picture: temperature
+  zh_hans: "温度"
+  zh_hant: "溫度"
+  ko: "온도"
+  ja: "温度"
+  review: true
+
+- id: thermometer
+  term: thermometer
+  pos: noun
+  tier: 3
+  def: "A tool that measures temperature."
+  example: "Read the thermometer at eye level every 30 seconds."
+  picture: thermometer
+  zh_hans: "温度计"
+  zh_hant: "溫度計"
+  ko: "온도계"
+  ja: "温度計"
+  review: true
+
+- id: heating-curve
+  term: heating curve
+  pos: noun
+  tier: 3
+  def: "A graph of temperature against time while a substance is heated."
+  example: "The heating curve goes flat twice: at melting and at boiling."
+  picture: heating-curve
+  zh_hans: "加热曲线"
+  zh_hant: "加熱曲線"
+  ko: "가열 곡선"
+  ja: "加熱曲線"
+  note: "Not always named in textbooks: ja often says 加熱したときの温度変化のグラフ; zh_hans also 温度-时间图像."
+  review: true
+
+# ---------- Tier 2: everyday words with a special science meaning ----------
+- id: state
+  term: state
+  pos: noun
+  tier: 2
+  def: "The form of a substance: solid, liquid or gas."
+  example: "Water can be in all three states."
+  family: [states of matter]
+  confusion: "In everyday English, a state can be part of a country, like Texas."
+  picture: states
+  zh_hans: "物态"
+  zh_hant: "狀態"
+  ko: "상태"
+  ja: "状態"
+  note: "zh_hans: also 状态. Phrase 'states of matter': 物质的三态 / 物質三態 / 물질의 상태 / 物質の状態."
+  review: true
+
+- id: energy
+  term: energy
+  pos: noun
+  tier: 2
+  def: "What is needed to make things move, heat up or change."
+  example: "Heating gives the particles more energy, so they move faster."
+  confusion: "In everyday English, energy means feeling lively. In science we can measure it."
+  picture: energy
+  zh_hans: "能量"
+  zh_hant: "能量"
+  ko: "에너지"
+  ja: "エネルギー"
+  review: true
+
+- id: heat
+  term: heat
+  pos: noun
+  tier: 2
+  def: "Energy that moves from a hotter thing to a colder thing."
+  example: "Heat from the heater melts the ice."
+  confusion: "Heat is energy; temperature is how hot something is."
+  picture: heat
+  zh_hans: "热"
+  zh_hant: "熱"
+  ko: "열"
+  ja: "熱"
+  note: "zh: 热量 / 熱量 is the measured quantity."
+  review: true
+
+- id: model
+  term: model
+  pos: noun
+  tier: 2
+  def: "A simple picture or idea that helps explain how something works."
+  example: "The particle model explains why gases fill their container."
+  confusion: "In everyday English, a model can be a toy copy or a person in fashion."
+  picture: model
+  zh_hans: "模型"
+  zh_hant: "模型"
+  ko: "모형"
+  ja: "モデル"
+  review: true
+
+- id: random
+  term: random
+  pos: adjective
+  tier: 2
+  def: "With no pattern, so you cannot tell what will happen next."
+  example: "Gas particles move in random directions."
+  family: [randomly]
+  confusion: "In everyday English, random can mean strange or unexpected."
+  picture: random
+  zh_hans: "无规则的"
+  zh_hant: "無規則的"
+  ko: "무작위의"
+  ja: "不規則な"
+  note: "zh: particle motion is 无规则运动 / 無規則運動; 随机 / 隨機 is the maths word. ko: textbooks also say 불규칙한."
+  review: true
+
+- id: flow
+  term: flow
+  pos: verb
+  tier: 2
+  def: "To move along smoothly, like a liquid being poured."
+  example: "Liquids flow because their particles can slide past each other."
+  picture: flow
+  zh_hans: "流动"
+  zh_hant: "流動"
+  ko: "흐르다"
+  ja: "流れる"
+  review: true
+
+- id: rate
+  term: rate
+  pos: noun
+  tier: 2
+  def: "How fast something happens or changes."
+  example: "The rate of diffusion was fastest at 60 °C."
+  confusion: "Rate means speed of change, not a price or a score."
+  picture: rate
+  zh_hans: "速率"
+  zh_hant: "速率"
+  ko: "속도"
+  ja: "速さ"
+  review: true
+
+- id: attraction
+  term: attraction
+  pos: noun
+  tier: 2
+  def: "A force that pulls particles towards each other."
+  example: "Attraction between particles holds a solid together."
+  family: [attract, forces of attraction]
+  confusion: "In everyday English, an attraction can be a fun place to visit."
+  picture: attraction
+  zh_hans: "引力"
+  zh_hant: "引力"
+  ko: "인력"
+  ja: "引力"
+  note: "zh_hans: textbooks also say 分子间作用力. ja: textbooks also say 引き合う力."
+  review: true
+
+- id: variable
+  term: variable
+  pos: noun
+  tier: 2
+  def: "Something in an experiment that can change or be changed."
+  example: "The variable we changed was the temperature of the water."
+  family: [independent variable, dependent variable, controlled variable]
+  confusion: "In maths a variable is a letter; in science it is a thing you change, measure or keep the same."
+  picture: variable
+  zh_hans: "变量"
+  zh_hant: "變因"
+  ko: "변인"
+  ja: "条件"
+  note: "Science sense. zh_hant: Taiwan says 變因 (操縱/應變/控制變因); ko: 변인 (조작/종속/통제 변인); ja: JHS says 条件 (変える条件, そろえる条件), 変数 in maths."
+  review: true
+
+# ---------- Tier 1: general academic and command words ----------
+- id: arrangement
+  term: arrangement
+  pos: noun
+  tier: 1
+  def: "The way things are placed or set out."
+  example: "Draw the arrangement of particles in a liquid."
+  family: [arrange]
+  picture: arrangement
+  zh_hans: "排列"
+  zh_hant: "排列"
+  ko: "배열"
+  ja: "並び方"
+  review: true
+
+- id: explain
+  term: explain
+  pos: verb
+  tier: 1
+  def: "To say how or why something happens, giving reasons."
+  example: "Explain why the colour spreads faster in hot water."
+  family: [explanation]
+  confusion: "Explain needs a reason: use 'because'."
+  picture: explain
+  zh_hans: "解释"
+  zh_hant: "解釋"
+  ko: "설명하다"
+  ja: "説明する"
+  note: "MYP command term."
+  review: true
+
+- id: observe
+  term: observe
+  pos: verb
+  tier: 1
+  def: "To watch carefully and notice what happens."
+  example: "Observe the ice and write what you see every minute."
+  family: [observation]
+  picture: observe
+  zh_hans: "观察"
+  zh_hant: "觀察"
+  ko: "관찰하다"
+  ja: "観察する"
+  review: true
+
+- id: identify
+  term: identify
+  pos: verb
+  tier: 1
+  def: "To find and name something."
+  example: "Identify the state shown in each particle diagram."
+  picture: identify
+  zh_hans: "识别"
+  zh_hant: "辨識"
+  ko: "확인하다"
+  ja: "見分ける"
+  note: "MYP command term. ko: 식별하다 is more formal. ja: 特定する is more formal."
+  review: true
