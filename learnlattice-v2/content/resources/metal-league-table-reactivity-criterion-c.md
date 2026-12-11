@@ -1,5 +1,5 @@
 ---
-title: "The Metal League Table: MYP Sciences Criterion C (Grades 8–9)"
+title: "The Metal League Table: MYP Criterion C (Grades 8–9)"
 date: 2026-12-09
 description: "MYP Sciences Criterion C summative task for Grades 8–9: process three trials of displacement-reaction temperature rises for four metals, build a results grid, rank the metals and test whether 'further apart' means 'bigger rise'. Rubric, answer key, samples, Word pack."
 hook: "Sam says the further apart two metals are in the reactivity series, the bigger the temperature rise. Magnesium in copper sulfate agrees. Then zinc in copper sulfate, two places apart, gets less hot than magnesium in zinc sulfate, only one place apart."

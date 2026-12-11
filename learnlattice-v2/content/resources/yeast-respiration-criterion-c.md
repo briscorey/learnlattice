@@ -1,5 +1,5 @@
 ---
-title: "Yeast Respiration and Temperature: MYP Sciences Criterion C (Grades 7–8)"
+title: "Yeast Respiration and Temperature: MYP Criterion C (Grades 7–8)"
 date: 2026-12-08
 description: "MYP Sciences Criterion C summative task: process bubble counts from yeast at eight temperatures, find the optimum, spot the anomaly and evaluate the hypothesis that warmer always means faster. Rubric, answer key, samples, Word pack."
 hook: "Sofia predicted that warmer yeast always respires faster. Her bubble counts agree all the way to 40 °C. Then they collapse."

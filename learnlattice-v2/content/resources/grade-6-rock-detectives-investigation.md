@@ -126,15 +126,20 @@ The classification system exists because the *process of formation* determines t
 
 ## Tiered Tasks
 
-### Part A: Criterion A (Levels 1–4)
+**How this task is assessed:** the whole task is assessed against the criteria below, each on the full 0 to 8 band. The parts are tiers of challenge, not separate assessments or level caps: every student is marked on the same strands of each criterion, and the later parts give students the chance to show the higher-level descriptors.
+
+- **Criterion A, Knowing and understanding:** scientific knowledge; applying it to solve problems; analysing information to make judgements.
+- **Criterion B, Inquiring and designing:** the problem or question to test; a testable hypothesis; the variables and how the data will be collected; the method.
+
+### Part A: Getting started
 1. Describe each of your rock samples using at least 3 observable properties (colour, texture, hardness, layering, crystal size, weight).
 2. Sort your rocks into the three categories: igneous, sedimentary, metamorphic. Explain which properties helped you classify each one.
 
-### Part B: Criterion B (Levels 3–6)
+### Part B: Building up
 1. Create a dichotomous key that someone could use to classify any rock into one of the three types using only observable properties (no prior knowledge needed). Test it on another group with a rock they haven't seen, and refine it.
 2. **Design an investigation:** which of your rocks soaks up the most water (porosity)? Write a testable question, a prediction with a reason (think about grains and gaps), and a method: which variable you will change, what you will measure (for example, mass before and after soaking for 10 minutes), and what you will keep the same.
 
-### Part C: Criterion A (Levels 5–8)
+### Part C: Going further
 1. The rock cycle shows how rocks transform from one type to another through geological processes. Draw a complete rock cycle diagram showing all possible pathways.
 2. A student finds a rock with visible crystals AND layers. They say it must be two types at once. Explain why this observation is possible and what it reveals about the rock's history.
 

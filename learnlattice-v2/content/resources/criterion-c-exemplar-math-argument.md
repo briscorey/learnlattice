@@ -112,6 +112,10 @@ interactive: false
 build:
   list: never
   render: always
+key-concepts:
+  - "Logic"
+global-contexts:
+  - "Scientific and Technical Innovation"
 ---
 
 ## The Task

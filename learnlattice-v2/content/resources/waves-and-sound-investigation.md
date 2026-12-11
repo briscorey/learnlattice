@@ -146,12 +146,18 @@ Sound is a longitudinal wave: a pattern of compressions and rarefactions in air 
 
 ## Tiered Tasks
 
-### Part A: Criterion A: Knowing and understanding (Levels 1-4)
+**How this task is assessed:** the whole task is assessed against the criteria below, each on the full 0 to 8 band. The parts are tiers of challenge, not separate assessments or level caps: every student is marked on the same strands of each criterion, and the later parts give students the chance to show the higher-level descriptors.
+
+- **Criterion A, Knowing and understanding:** scientific knowledge; applying it to solve problems; analysing information to make judgements.
+- **Criterion B, Inquiring and designing:** the problem or question to test; a testable hypothesis; the variables and how the data will be collected; the method.
+- **Criterion C, Processing and evaluating:** presenting the data; interpreting the results with scientific reasoning; how far the results support the hypothesis; how reliable the method was; improvements or extensions.
+
+### Part A: Getting started
 
 1. Define frequency, wavelength, and amplitude in your own words.
 2. A sound wave has a frequency of 440 Hz (the note A). The speed of sound in air is 343 m/s. Calculate the wavelength using \\(\lambda = \frac{v}{f}\\). *(Answer: 343 ÷ 440 ≈ 0.78 m.)*
 
-### Part B: Criteria B and C: Inquiring and designing, Processing and evaluating (Levels 3-6)
+### Part B: Building up
 
 Using a tone generator app and the salt-on-speaker setup:
 1. Test 5 different frequencies (e.g., 100 Hz, 200 Hz, 400 Hz, 800 Hz, 1600 Hz)
@@ -161,7 +167,7 @@ Using a tone generator app and the salt-on-speaker setup:
 
 > **Safety:** keep the volume moderate and the tones short; high frequencies at volume are uncomfortable and can damage hearing. Keep the cling film in place so salt does not get into the speaker.
 
-### Part C: Criterion A: Knowing and understanding, applying the wave model (Levels 5-8)
+### Part C: Going further (applying the wave model)
 
 The patterns you observed are called Chladni figures (named after Ernst Chladni, 1787). Research: similar patterns appear in vibrating metal plates, drum heads, and even the oscillations of the Sun's surface.
 

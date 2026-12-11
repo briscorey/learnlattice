@@ -1,5 +1,5 @@
 ---
-title: "Exercise and Heart Rate: MYP Sciences Criterion C (Grades 6–7)"
+title: "Exercise and Heart Rate: MYP Criterion C (Grades 6–7)"
 date: 2026-12-08
 description: "MYP Sciences Criterion C summative task for Grades 6–7: turn 15-second pulse counts into heart rates for walking, jogging and sprinting, find the rise and the recovery time, spot the anomaly and judge a prediction. Rubric, answer key, samples, Word pack."
 hook: "Maya predicted that harder exercise means a higher heart rate and a slower recovery. The first half of her prediction is easy to check. The second half hides in the gaps between her readings."

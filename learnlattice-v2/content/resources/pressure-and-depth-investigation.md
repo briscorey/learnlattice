@@ -144,13 +144,20 @@ The relationship is linear: \\(P = \rho g h\\), where \\(\rho\\) is the density 
 
 ## Tiered Tasks
 
-### Part A: Criterion A, Knowing and understanding (Levels 1-4)
+**How this task is assessed:** the whole task is assessed against the criteria below, each on the full 0 to 8 band. The parts are tiers of challenge, not separate assessments or level caps: every student is marked on the same strands of each criterion, and the later parts give students the chance to show the higher-level descriptors.
+
+- **Criterion A, Knowing and understanding:** scientific knowledge; applying it to solve problems; analysing information to make judgements.
+- **Criterion B, Inquiring and designing:** the problem or question to test; a testable hypothesis; the variables and how the data will be collected; the method.
+- **Criterion C, Processing and evaluating:** presenting the data; interpreting the results with scientific reasoning; how far the results support the hypothesis; how reliable the method was; improvements or extensions.
+- **Criterion D, Reflecting on the impacts of science:** how science is applied to a problem or issue; the implications of using it; scientific language; documenting sources.
+
+### Part A: Getting started
 
 1. Explain why the bottom hole in the bottle demonstration shoots water the furthest.
 2. A diver is at 10 metres depth in seawater (density = 1025 kg/m³). Calculate the water pressure using \\(P = \rho g h\\). *(Answer: 1025 × 9.8 × 10 = 100,450 Pa, about 100 kPa.)*
 3. Why do deep-sea submarines need thicker walls than submarines designed for shallow water?
 
-### Part B: Criteria B and C, Inquiring and designing, Processing and evaluating (Levels 3-6)
+### Part B: Building up
 
 Using the bottle with holes at 5 different heights:
 1. Write a prediction, with a reason, for which hole will squirt furthest
@@ -161,7 +168,7 @@ Using the bottle with holes at 5 different heights:
 
 Work on a tray or outside, and mop up spills straight away: wet floors are slippery.
 
-### Part C: Criteria A and D, applying the science to deep-sea engineering (Levels 5-8)
+### Part C: Going further (applying the science to deep-sea engineering)
 
 The Mariana Trench is approximately 11,000 metres deep. Seawater density is 1025 kg/m³.
 1. Calculate the pressure at the bottom of the Mariana Trench

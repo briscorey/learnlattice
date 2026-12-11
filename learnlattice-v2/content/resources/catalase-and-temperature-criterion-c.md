@@ -1,5 +1,5 @@
 ---
-title: "Catalase and Temperature: MYP Sciences Criterion C (Grades 8–9)"
+title: "Catalase and Temperature: MYP Criterion C (Grades 8–9)"
 date: 2026-12-09
 description: "MYP Sciences Criterion C summative task: process three trials of oxygen data from a virtual enzyme lab, find the optimum temperature, handle an anomaly and evaluate a hypothesis that the optimum is body temperature. Rubric, answer key, samples, Word pack."
 hook: "Leo is sure the enzyme in potato works best at 37 °C, like the enzymes in his body. His own data agree that it speeds up and then crashes. They do not agree about where."

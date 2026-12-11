@@ -284,7 +284,7 @@ pages:
 - {page: "resources/earth-science-review-g6", type: game, score: 49, missing: [lesson, next, covers, myths, kitlite]}
 - {page: "resources/ecosystem-architect-game", type: game, score: 100, missing: []}
 - {page: "resources/ecosystem-energy-and-biodiversity-study", type: task, score: 12, missing: [kit, pack, rubric, samples, sheet]}
-- {page: "resources/electricity-and-circuits-investigation", type: task, score: 43, missing: [pack, rubric, samples, summary, visual]}
+- {page: "resources/electricity-and-circuits-investigation", type: task, score: 44, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/energy-transfer-investigation", type: task, score: 40, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/estimating-crowd-sizes", type: task, score: 88, missing: [kit, hook, why]}
 - {page: "resources/exercise-and-heart-rate-criterion-c", type: task, score: 98, missing: [seo]}
@@ -340,7 +340,7 @@ pages:
 - {page: "resources/instant-cold-pack-challenge", type: task, score: 98, missing: [seo]}
 - {page: "resources/investigating-biodiversity-in-two-habitats", type: task, score: 29, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/investigating-circle-measurements", type: task, score: 36, missing: [pack, samples, summary, visual, marking]}
-- {page: "resources/investigating-golden-ratio-in-nature", type: task, score: 30, missing: [pack, samples, summary, visual, marking]}
+- {page: "resources/investigating-golden-ratio-in-nature", type: task, score: 45, missing: [pack, samples, summary, visual, rubric]}
 - {page: "resources/investigating-indicators-and-ph", type: task, score: 100, missing: []}
 - {page: "resources/investigating-linear-growth-patterns", type: task, score: 36, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/investigating-probability-with-spinners", type: task, score: 100, missing: []}
@@ -353,7 +353,7 @@ pages:
 - {page: "resources/is-this-game-fair", type: task, score: 84, missing: [samples, rubric, words]}
 - {page: "resources/is-your-streaming-habit-sustainable", type: task, score: 36, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/keep-it-hot-insulation-challenge", type: task, score: 100, missing: []}
-- {page: "resources/light-and-shadows-investigation", type: task, score: 36, missing: [pack, rubric, samples, summary, visual]}
+- {page: "resources/light-and-shadows-investigation", type: task, score: 37, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/lunchbox-detectives-food-tests-challenge", type: task, score: 98, missing: [seo]}
 - {page: "resources/magnetism-and-fields-investigation", type: task, score: 100, missing: []}
 - {page: "resources/magnets-at-the-recycling-centre-criterion-d", type: task, score: 98, missing: [seo]}
@@ -371,7 +371,7 @@ pages:
 - {page: "resources/planetary-data-and-habitable-zones-investigation", type: task, score: 30, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/planning-a-school-trip-budget", type: task, score: 100, missing: []}
 - {page: "resources/population-prediction-idu", type: idu, score: 46, missing: [assess, lessons, pack, summary, visual]}
-- {page: "resources/pressure-and-depth-investigation", type: task, score: 41, missing: [pack, rubric, samples, summary, visual]}
+- {page: "resources/pressure-and-depth-investigation", type: task, score: 42, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/probability-lab-game", type: game, score: 32, missing: [lesson, how, next, words, covers]}
 - {page: "resources/ratio-recipe-investigation", type: task, score: 84, missing: [samples, rubric, words, kit]}
 - {page: "resources/reaction-rates-and-collision-theory-lab", type: task, score: 100, missing: []}
@@ -382,7 +382,7 @@ pages:
 - {page: "resources/salt-in-the-fields-criterion-d", type: task, score: 100, missing: []}
 - {page: "resources/scaling-the-solar-system-idu", type: idu, score: 73, missing: [lessons, assess, eal, connect, seo]}
 - {page: "resources/seeds-after-the-flood", type: task, score: 100, missing: []}
-- {page: "resources/simple-machines-investigation", type: task, score: 40, missing: [pack, rubric, samples, summary, visual]}
+- {page: "resources/simple-machines-investigation", type: task, score: 41, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/speed-distance-time-investigation", type: task, score: 36, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/stretching-a-spring-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/summative-criterion-a-fractions-decimals-percentages", type: task, score: 100, missing: []}
@@ -405,7 +405,7 @@ pages:
 - {page: "resources/the-fairness-problem-fractions-inquiry", type: task, score: 54, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/the-growing-squares", type: thinking, score: 46, missing: [answers, pack, summary, visual, words]}
 - {page: "resources/the-hand-bacteria-experiment", type: task, score: 82, missing: [samples, sheet, words, lab, seo]}
-- {page: "resources/the-heat-island-effect", type: task, score: 31, missing: [pack, rubric, samples, sheet, summary]}
+- {page: "resources/the-heat-island-effect", type: task, score: 34, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/the-invisible-thread-ecology-investigation", type: task, score: 49, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/the-mathematics-of-gerrymandering", type: task, score: 36, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/the-million-dollar-question-number-sense", type: task, score: 96, missing: [seo, words]}

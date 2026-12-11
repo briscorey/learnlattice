@@ -52,7 +52,7 @@ misconceptions:
     truth: "1/3 = 1 ÷ 3 = 0.333..., which goes on for ever. 0.3 is 3/10, slightly less than 1/3."
   - myth: "A 25% discount followed by a 10% surcharge is the same as a 15% discount"
     why: "Students add and subtract the percentages as if they were all of the same amount"
-    truth: "The 10% is of the new, smaller price. ¥480 × 0.75 × 1.10 = ¥396, which is a 17.5% discount overall, not 15% (¥408)."
+    truth: "The 10% is of the new, smaller price. £480 × 0.75 × 1.10 = £396, which is a 17.5% discount overall, not 15% (£408)."
   - myth: "Doubling twice is a 200% increase"
     why: "Each doubling feels like '100% more', so two doublings feel like 200%"
     truth: "Two doublings multiply by 4. The population goes from 1 to 4 times its start, which is an increase of 3 times the original: 300%."
@@ -63,7 +63,7 @@ listen_for:
   - level: "3-4"
     phrase: "I made them all into decimals: 0.35, 0.33, 0.30 and 0.375."
   - level: "5-6"
-    phrase: "You can't just add the percentages, the 10% is of ¥360 not ¥480."
+    phrase: "You can't just add the percentages, the 10% is of £360 not £480."
   - level: "7-8"
     phrase: "After n hours it's 2 to the n times as big, so the increase is 2 to the n minus 1, times 100%."
 self_check:
@@ -234,7 +234,7 @@ $$0.35, \quad \frac{1}{3}, \quad 30\%, \quad \frac{3}{8}$$
 
 ### Part C: Percentages in context (challenging problems in familiar situations)
 
-6. A shop offers 25% off all items. Mia buys a jacket originally priced at ¥480. (6 marks)
+6. A shop offers 25% off all items. Mia buys a jacket originally priced at £480. (6 marks)
 
    a) Calculate how much Mia pays after the discount.
 
@@ -294,7 +294,7 @@ $$0.6, \quad \frac{2}{3}, \quad 65\%, \quad \frac{5}{8}$$
 
 ### Part C: Percentages in context (Version B)
 
-6. A shop offers 20% off all items. Leo buys a coat originally priced at ¥600. (6 marks)
+6. A shop offers 20% off all items. Leo buys a coat originally priced at £600. (6 marks)
 
    a) Calculate how much Leo pays after the discount.
 
@@ -347,7 +347,7 @@ Mark each question with the scheme below and record the four section totals. The
 
 ### Version A: Part C, out of 12
 
-**Q6** (6 marks): (a) 25% of 480 = 120. Mia pays 480 - 120 = ¥360 (2 marks). (b) 10% of 360 = 36. Total = 360 + 36 = ¥396 (2 marks). (c) 15% of 480 = 72, so a 15% discount would give 480 - 72 = ¥408. Mia actually paid ¥396, so the friend is incorrect: the 10% is of the discounted price, not the original (1 mark for the calculation, 1 for the reason). Strong answers find the true combined effect: 0.75 × 1.10 = 0.825, a 17.5% discount.
+**Q6** (6 marks): (a) 25% of 480 = 120. Mia pays 480 - 120 = £360 (2 marks). (b) 10% of 360 = 36. Total = 360 + 36 = £396 (2 marks). (c) 15% of 480 = 72, so a 15% discount would give 480 - 72 = £408. Mia actually paid £396, so the friend is incorrect: the 10% is of the discounted price, not the original (1 mark for the calculation, 1 for the reason). Strong answers find the true combined effect: 0.75 × 1.10 = 0.825, a 17.5% discount.
 
 **Q7** (3 marks): 26/40 = 13/20 = 0.65 = 65% (1 mark each).
 
@@ -370,7 +370,7 @@ Mark each question with the scheme below and record the four section totals. The
 | 3 | 0.6, 0.625, 0.65, 0.666...; order 0.6, 5/8, 65%, 2/3 | 3 |
 | 4 | No: 1/4 = 1 ÷ 4 = 0.25, but 0.4 = 4/10 = 2/5 | 2 |
 | 5 | a) = b) 0.5 = 50%, so > c) 2/3 = 66.7%, so < | 3 |
-| 6 | a) 20% of 600 = 120, Leo pays ¥480 b) 480 + 48 = ¥528 c) a 10% discount gives ¥540, so the friend is wrong; 0.8 × 1.1 = 0.88, a 12% discount | 6 |
+| 6 | a) 20% of 600 = 120, Leo pays £480 b) 480 + 48 = £528 c) a 10% discount gives £540, so the friend is wrong; 0.8 × 1.1 = 0.88, a 12% discount | 6 |
 | 7 | 18/24 = 3/4 = 0.75 = 75% | 3 |
 | 8 | 39/50 = 78%; the first test is better, by 80 − 78 = 2 percentage points | 3 |
 | 9 | a) × 3 × 3 = 9 times the original, so an 800% increase, not 400% b) (3^n − 1) × 100% | 4 |
@@ -402,17 +402,17 @@ If a student's total reaches a band but the condition is not met, give the highe
 >
 > Q4: No, 1/3 is 0.333 and 0.3 is smaller.
 >
-> Q6: (a) 480 − 25% = ¥360; (b) ¥396; (c) Yes, 25 − 10 = 15.
+> Q6: (a) 480 − 25% = £360; (b) £396; (c) Yes, 25 − 10 = 15.
 
 **Why this level:** the conversions and the ordering are secure, and the student knows 1/3 is not 0.3, so problems in familiar situations are solved. The multi-step percentage work in Q6 is partly done, but the claim in Q6c is accepted by subtracting percentages. 15 marks is in the level 4 band. Best fit: 4.
 
-**What would lift it:** test the claim in Q6c by working out 15% of ¥480, and compare scores in Q8 by turning both into percentages.
+**What would lift it:** test the claim in Q6c by working out 15% of £480, and compare scores in Q8 by turning both into percentages.
 
 ### Sample response at level 5–6
 
 **Section totals:** Part A 8/8, Part B 6/8, Part C 9/12, Part D 1/8. **Total 24.**
 
-> Q6c: 15% off would be 480 − 72 = ¥408 but she paid ¥396, so the friend is wrong because the 10% is added to ¥360, not ¥480.
+> Q6c: 15% off would be 480 − 72 = £408 but she paid £396, so the friend is wrong because the 10% is added to £360, not £480.
 >
 > Q8: 34/50 = 68%, so the second test is better by 3%.
 >

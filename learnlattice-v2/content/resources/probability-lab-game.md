@@ -28,6 +28,10 @@ reasoning_branch: "Reasoning with data"
 game_url: "/games/probability-lab.html?embed=1"
 seo_title: "Probability Lab: Probability Game (Grades 6–8) | LearnLattice"
 seo_description: "From probability language to running experiments to critical reasoning about chance. Roll dice, flip coins, and discover why feelings don't change the maths."
+key-concepts:
+  - "Logic"
+global-contexts:
+  - "Fairness and Development"
 ---
 A 4-stage probability game from language to critical reasoning:
 

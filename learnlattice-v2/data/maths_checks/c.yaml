@@ -256,6 +256,46 @@
   fmt: "at 30° about {:.2f} m"
   expect: "at 30° about 1.73 m"
   forbid: ["Using n for number of sides"]
+- page: resources/light-and-shadows-investigation
+  what: Grades 6-7 get the Sun angle from a scale drawing (no sighting the Sun, no tan); shadow of a 1 m stick at 60 degrees
+  compute: "1/math.tan(math.radians(60))"
+  fmt: "a 1 m stick casts a shadow of about {:.2f} m"
+  expect: "a 1 m stick casts a shadow of about 0.58 m"
+  contains: ["never look at the Sun, not even through a clinometer"]
+  forbid: ["using a clinometer or protractor", "Show mathematically why the relationship"]
 - page: resources/reading-climate-data-idu
   what: 1880-1920 no longer called pre-industrial; template hook replaced
   forbid: ["(pre-industrial baseline)", "What makes reading climate data worth investigating"]
+
+# --- the-heat-island-effect (CON-08: air vs surface temperature, realistic sizes) ---
+- page: resources/the-heat-island-effect
+  what: Urban heat island sizes kept realistic (air about 1 to 4 C by day; big gaps are surface readings); soil row corrected
+  contains: ["often about **1 to 4°C** warmer", "The car-park surface is 15°C hotter than the grass", "usually differ by only 1 to 3°C"]
+  forbid: ["by **2 to 10°C**", "The readings differ by 8°C", "Soil releases heat quickly", "car park is 10°C hotter than the garden"]
+
+# --- investigating-golden-ratio-in-nature (CON-18: sample data and answers) ---
+- page: resources/investigating-golden-ratio-in-nature
+  what: Height / navel height for the ten sample students
+  compute: "', '.join('%.2f' % (h / n) for h, n in [(152, 94), (158, 94), (145, 90), (163, 97), (149, 95), (167, 99), (155, 96), (160, 101), (142, 84), (171, 103)])"
+  fmt: "s"
+  expect: "1.62, 1.68, 1.61, 1.68, 1.57, 1.69, 1.61, 1.58, 1.69, 1.66"
+- page: resources/investigating-golden-ratio-in-nature
+  what: Mean ratio and percentage error from phi
+  compute: "(sum(h / n for h, n in [(152, 94), (158, 94), (145, 90), (163, 97), (149, 95), (167, 99), (155, 96), (160, 101), (142, 84), (171, 103)]) / 10, (sum(h / n for h, n in [(152, 94), (158, 94), (145, 90), (163, 97), (149, 95), (167, 99), (155, 96), (160, 101), (142, 84), (171, 103)]) / 10 / ((1 + 5 ** 0.5) / 2) - 1) * 100)"
+  fmt: "The mean is about {0[0]:.2f}, a percentage error of about {0[1]:.1f}% above φ."
+  expect: "The mean is about 1.64, a percentage error of about 1.3% above φ."
+- page: resources/investigating-golden-ratio-in-nature
+  what: How many students are within 5% and within 2% of phi
+  compute: "(sum(abs(h / n / ((1 + 5 ** 0.5) / 2) - 1) <= 0.05 for h, n in [(152, 94), (158, 94), (145, 90), (163, 97), (149, 95), (167, 99), (155, 96), (160, 101), (142, 84), (171, 103)]), sum(abs(h / n / ((1 + 5 ** 0.5) / 2) - 1) <= 0.02 for h, n in [(152, 94), (158, 94), (145, 90), (163, 97), (149, 95), (167, 99), (155, 96), (160, 101), (142, 84), (171, 103)]))"
+  fmt: "All {0[0]} are within 5% (the 5% band runs from about 1.54 to 1.70). Only {0[1]} (students 1, 3 and 7)"
+  expect: "All 10 are within 5% (the 5% band runs from about 1.54 to 1.70). Only 3 (students 1, 3 and 7)"
+- page: resources/investigating-golden-ratio-in-nature
+  what: Arm span / height for the ten sample students
+  compute: "', '.join('%.2f' % (a / h) for h, a in [(152, 150), (158, 161), (145, 143), (163, 165), (149, 147), (167, 170), (155, 153), (160, 158), (142, 144), (171, 173)])"
+  fmt: "Arm span ÷ height: {}."
+  expect: "Arm span ÷ height: 0.99, 1.02, 0.99, 1.01, 0.99, 1.02, 0.99, 0.99, 1.01, 1.01."
+- page: resources/investigating-golden-ratio-in-nature
+  what: Finger-bone ratio means (proximal/middle 5.5% above phi, middle/distal about 19% below)
+  compute: "(sum(p / m for p, m in [(45, 26), (47, 27), (43, 25), (48, 29), (44, 26)]) / 5, (sum(p / m for p, m in [(45, 26), (47, 27), (43, 25), (48, 29), (44, 26)]) / 5 / ((1 + 5 ** 0.5) / 2) - 1) * 100, sum(m / d for m, d in [(26, 20), (27, 21), (25, 19), (29, 21), (26, 20)]) / 5, (1 - sum(m / d for m, d in [(26, 20), (27, 21), (25, 19), (29, 21), (26, 20)]) / 5 / ((1 + 5 ** 0.5) / 2)) * 100)"
+  fmt: "mean about {0[0]:.2f} ({0[1]:.1f}% above φ). Middle ÷ distal: 1.30, 1.29, 1.32, 1.38, 1.30, mean about {0[2]:.2f} (about {0[3]:.0f}% below φ)"
+  expect: "mean about 1.71 (5.5% above φ). Middle ÷ distal: 1.30, 1.29, 1.32, 1.38, 1.30, mean about 1.32 (about 19% below φ)"

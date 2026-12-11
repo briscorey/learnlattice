@@ -143,18 +143,24 @@ Each group presents their findings to the class in a 2-minute presentation with 
 
 ## Tiered Tasks
 
-### Part A: Criterion C (Levels 1-4)
+**How this task is assessed:** the whole task is assessed against the criteria below, each on the full 0 to 8 band. The parts are tiers of challenge, not separate assessments or level caps: every student is marked on the same strands of each criterion, and the later parts give students the chance to show the higher-level descriptors.
+
+- **Criterion B, Investigating patterns:** selecting and applying problem-solving techniques; describing patterns as general rules; verifying and justifying the rules.
+- **Criterion C, Communicating:** mathematical language; forms of representation; moving between forms; coherent reasoning; organising the work logically.
+- **Criterion D, Applying mathematics in real-life contexts:** identifying the relevant elements; selecting strategies; applying them to reach a solution; the degree of accuracy; whether the answer makes sense in context.
+
+### Part A: Getting started
 1. Collect at least 30 responses to your survey question
 2. Organise data in a frequency table
 3. Create one appropriate graph or chart
 4. Write 3 sentences describing what your data shows
 
-### Part B: Criterion B (Levels 3-6)
+### Part B: Building up
 1. Calculate mean, median, and mode for your data (if numerical)
 2. Which measure of central tendency best represents your data? Why?
 3. Compare two subgroups (e.g., boys vs girls, Grade 6 vs Grade 7). Is there a difference? Describe the pattern.
 
-### Part C: Criterion D (Levels 5-8)
+### Part C: Going further
 1. A school administrator wants to use your data to make a decision (e.g., changing lunch options, adjusting school start time). Write a recommendation based on your findings.
 2. What are the limitations of your data? What could you do differently to make your conclusions more reliable?
 3. Could your sample be biased? Explain how you would design a perfectly unbiased survey — and why this is practically impossible.

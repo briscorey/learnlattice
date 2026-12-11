@@ -147,13 +147,20 @@ This diagnostic problem is the investigation.
 
 ## Tiered Tasks
 
-### Part A: Criterion A (Levels 1–4)
+**How this task is assessed:** the whole task is assessed against the criteria below, each on the full 0 to 8 band. The parts are tiers of challenge, not separate assessments or level caps: every student is marked on the same strands of each criterion, and the later parts give students the chance to show the higher-level descriptors.
+
+- **Criterion A, Knowing and understanding:** scientific knowledge; applying it to solve problems; analysing information to make judgements.
+- **Criterion B, Inquiring and designing:** the problem or question to test; a testable hypothesis; the variables and how the data will be collected; the method.
+- **Criterion C, Processing and evaluating:** presenting the data; interpreting the results with scientific reasoning; how far the results support the hypothesis; how reliable the method was; improvements or extensions.
+- **Criterion D, Reflecting on the impacts of science:** how science is applied to a problem or issue; the implications of using it; scientific language; documenting sources.
+
+### Part A: Getting started
 
 1. Draw a series circuit with a battery and 3 bulbs. Draw a parallel circuit with a battery and 3 bulbs.
 2. In which circuit does removing one bulb turn off all the others? Explain why.
 3. A circuit has a 12V battery and a resistance of 4Ω. Calculate the current using \\(I = \frac{V}{R}\\).
 
-### Part B: Criteria B and C (Levels 3–6)
+### Part B: Building up
 
 You will build a series circuit with 3 identical bulbs and measure the voltage across each bulb, then do the same with a parallel circuit.
 
@@ -162,7 +169,7 @@ You will build a series circuit with 3 identical bulbs and measure the voltage a
 3. Describe the pattern: how does voltage divide in series compared with parallel?
 4. State a general rule for each type of circuit, and say whether your hypothesis was supported
 
-### Part C: Criterion D (Levels 5–8)
+### Part C: Going further
 
 You are designing the lighting system for a new school building. The principal wants:
 - If one light breaks, the others must stay on

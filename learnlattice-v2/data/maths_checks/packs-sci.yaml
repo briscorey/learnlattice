@@ -152,6 +152,10 @@
 - page: resources/why-does-earth-have-seasons
   what: Distance myth corrected with the real orbit (perihelion in January)
   contains: ["Earth is closest to the Sun (about 147 million km) in early January", "The Sun is only ever directly overhead between the tropics"]
+- page: resources/why-does-earth-have-seasons
+  what: Under the distance idea both hemispheres would have summer in January (answer key agrees with answer 3)
+  contains: ["so both hemispheres would have summer together"]
+  forbid: ["The Northern Hemisphere: Earth is closest in January"]
 
 # ---------------------------------------------------------------- how-far-is-a-light-year
 - page: resources/how-far-is-a-light-year

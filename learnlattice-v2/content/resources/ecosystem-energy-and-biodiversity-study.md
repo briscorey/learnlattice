@@ -2,7 +2,7 @@
 title: "Ecosystem Energy and Biodiversity Study"
 date: 2026-02-23
 description: "An ecology fieldwork resource focused on food webs, biodiversity sampling, and evaluating human impact using real habitat data."
-hook: "An ecology fieldwork resource focused on food webs, biodiversity sampling, and evaluating human impact using real habitat data."
+hook: "A woodland edge and the trampled ground beside a path are only a few metres apart. Which one holds more life, and how would you prove it?"
 subjects:
   - "Ecology"
   - "Science"

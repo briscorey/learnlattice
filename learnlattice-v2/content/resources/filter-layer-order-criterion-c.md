@@ -1,5 +1,5 @@
 ---
-title: "Filter Layer Order: MYP Sciences Criterion C (Grade 7)"
+title: "Filter Layer Order: MYP Criterion C (Grade 7)"
 date: 2026-12-09
 description: "MYP Sciences Criterion C summative task: process flow times and turbidity readings from a virtual water filter, compare layer orders and pre-treatments, handle an anomaly and evaluate a two-part prediction. Rubric, answer key, samples, Word pack."
 hook: "Zara is sure that putting the fine sand on top will make the water clearer. She turned the filter upside down to prove it. The water came out no clearer, and it took three and a half times as long."

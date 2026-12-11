@@ -1,5 +1,5 @@
 ---
-title: "Dissolving Sugar: MYP Sciences Criterion C (Grades 6–7)"
+title: "Dissolving Sugar: MYP Criterion C (Grades 6–7)"
 date: 2026-12-08
 description: "MYP Sciences Criterion C summative task for Grades 6–7: average three timings at eight temperatures, graph the curve, find the anomaly and test the prediction that doubling the temperature halves the time. Rubric, answer key, samples, Word pack."
 hook: "Kai predicted that doubling the water temperature halves the time sugar takes to dissolve. From 20 °C to 40 °C, he is nearly right. From 40 °C to 80 °C, he is not even close."

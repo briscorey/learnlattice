@@ -250,7 +250,7 @@ Judge the level against the Criterion D strands: (i) identify the relevant eleme
 ## The Sequel
 
 - After how many folds does the paper reach the height of your school? Your city's tallest building? A commercial aeroplane?
-- Why CAN'T you fold paper more than about 7 times? (Each fold has to wrap around the whole stack, so the paper's length must keep growing: Gallivan showed it grows roughly with the square of the number of layers.)
+- Why is it so hard to fold an ordinary sheet more than about 7 times? (Each fold has to wrap around the whole stack, so the paper's length must keep growing: Gallivan showed it grows roughly with the square of the number of layers.)
 - In 2002, Britney Gallivan folded a single sheet of paper 12 times. She derived the formula: L = (πt/6)(2ⁿ + 4)(2ⁿ − 1), where L is the minimum length of paper needed. How long was her paper? (With t = 0.1 mm the formula gives about 880 m. Her real paper was a very long roll of thin tissue, roughly 1.2 km.)
 - **Halving instead of doubling:** if you could halve a 1 cm length 42 times, how small would it be? (About 2 × 10⁻¹⁵ m, roughly the size of a proton.)
 
@@ -260,7 +260,7 @@ Judge the level against the Criterion D strands: (i) identify the relevant eleme
 
 **3-Act Structure:** Act 1 is physical (everyone folds paper). Act 2 is computational (exponential growth). Act 3 is revelatory (the Moon comparison).
 
-**MYP Criterion D Connection:** The physical impossibility of folding paper more than 7 times vs. the mathematical possibility of reaching the Moon creates a rich discussion about the difference between mathematical models and physical reality.
+**MYP Criterion D Connection:** The practical difficulty of folding an ordinary sheet more than about 7 times (with a very long sheet, people have managed 12 folds or more) vs. the mathematical possibility of reaching the Moon creates a rich discussion about the difference between mathematical models and physical reality.
 
 **MYP Criterion B Connection:** Students investigate the pattern of doubling layers, describe it as a power of 2, and verify their formula.
 

@@ -165,6 +165,15 @@ class ContentLintTest(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_criterion_level_cap(self):
+        code, out = run("resources/level-cap.md")
+        self.assertEqual(code, 1, out)
+        self.assertIn("criterion-level-cap", rules_hit(out, "resources/level-cap.md"))
+        self.assertIn("level-cap.md:13:", out)
+        self.assertIn("level-cap.md:15:", out)
+        self.assertNotIn("level-cap.md:17:", out)
+        self.assertNotIn("level-cap.md:19:", out)
+
     def test_good_page_is_clean(self):
         code, out = run("resources/good.md")
         self.assertEqual(code, 0, out)
