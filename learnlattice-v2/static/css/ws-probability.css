@@ -1,0 +1,111 @@
+/* Probability generator (/worksheets/statistics/probability/ and its online page). Loaded only there, after
+   worksheet-generator.css. Bags of counters, spinners, the probability scale, sample space grids and outcome chips in
+   the questions and worked solutions (static/js/worksheets/probability.js), and the animated hero
+   (layouts/partials/worksheets/visual-probability.html). Every counter and section carries its colour's initial too,
+   so a sheet printed in black and white still works. */
+:root{--pr-ink:#1F2A2E;--pr-mute:#5C6366;--pr-a:#2E7A4C;--pr-s:#1F6FB2;--pr-d:#C2255C;--pr-o:#7B3FBF;--pr-hl:#F59F00;--pr-paper:#fff;--pr-sack:#F4EBDD}
+html.dark .ws-preview--online{--pr-ink:#E8EEF4;--pr-mute:#A9B4BC;--pr-a:#8FD1A8;--pr-s:#8CBDEB;--pr-d:#F39AC4;--pr-o:#C4A3F0;--pr-hl:#FFD43B;--pr-paper:#1e293b;--pr-sack:#3a3226}
+.wpr-ra{--k:var(--pr-a)}.wpr-rs{--k:var(--pr-s)}.wpr-rd{--k:var(--pr-d)}.wpr-ro{--k:var(--pr-o)}
+/* counter and section colours: red, blue, green, yellow, purple; 5 and 6 are the numbered spinners */
+.wpr-c0{--f:#E03131;--l:#fff}.wpr-c1{--f:#1971C2;--l:#fff}.wpr-c2{--f:#2B9348;--l:#fff}.wpr-c3{--f:#FCC419;--l:#1F2A2E}.wpr-c4{--f:#7B3FBF;--l:#fff}
+.wpr-c5{--f:#C5F6FA;--l:#0B7285}.wpr-c6{--f:#FFE8CC;--l:#B4410C}
+
+/* ── question ── */
+.wpr-q{display:block;white-space:normal;line-height:1.45}
+.wpr-pic{display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin:.35em 0 .25em}
+.wpr-ask{display:block;font-weight:700;margin-top:.1em}
+.wpr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.wpr-a,.ws-key .wpr-a{color:var(--pr-a);font-weight:700}
+.wpr-al{display:none}
+.ws-qs:has(.wpr-q){grid-auto-rows:auto}
+.ws-qs li:has(.wpr-q){position:relative;padding-bottom:2.3em}
+.ws-qs li:has(.wpr-q) .ws-line{border-bottom:0;min-height:1.6em}
+.ws-qs .wpr-al{display:flex;align-items:baseline;gap:.35em;position:absolute;right:0;bottom:.45em;font:600 .8em 'Atkinson Hyperlegible',sans-serif;color:var(--pr-mute)}
+.ws-qs .wpr-al::after{content:"";width:7em;border-bottom:1.5px solid #9AA5A8}
+
+/* ── bag, spinner, scale (main.css caps every svg at max-width:100vw !important, so sizes are set with width) ── */
+.wpr-bag,.wpr-spin,.wpr-scale{display:block;height:auto;overflow:visible;font:700 12px 'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wpr-bag{width:min(100%,var(--w))}
+.wpr-sack{fill:var(--pr-sack);stroke:#8A6A3F;stroke-width:2}
+.wpr-bag circle,.wpr-spin path:not(.wpr-arrow){fill:var(--f);stroke:var(--pr-paper);stroke-width:1.5}
+.wpr-bag text,.wpr-spin text{fill:var(--l);text-anchor:middle}
+.wpr-spin{width:8em}
+.wpr-spin text{font-size:17px}
+.wpr-hl circle{stroke:var(--pr-ink);stroke-width:3}
+.wpr-spin .wpr-hl path{stroke:var(--pr-ink);stroke-width:3}
+.wpr-vis .wpr-bag g:not(.wpr-hl),.wpr-vis .wpr-spin g:not(.wpr-hl){opacity:.35}
+.wpr-arrow{fill:var(--pr-ink)}.wpr-hub{fill:var(--pr-paper);stroke:var(--pr-ink);stroke-width:2}
+.wpr-scale{width:min(100%,330px)}
+.wpr-scale line{stroke:var(--pr-ink);stroke-width:2}
+.wpr-s0{fill:#FF8787}.wpr-s1{fill:#FFC078}.wpr-s2{fill:#C0EB75}.wpr-s3{fill:#69DB7C}
+.wpr-sn{fill:var(--pr-ink);text-anchor:middle;font-size:12px}
+.wpr-sw{fill:var(--pr-mute);text-anchor:middle;font-size:10.5px;font-weight:600}
+.wpr-mk{fill:var(--pr-d)}
+.wpr-ml{fill:var(--pr-d);text-anchor:middle;font-size:13px}
+
+/* ── grids, tables and outcome chips ── */
+.wpr-grid{display:inline-grid;grid-template-columns:repeat(var(--c),minmax(1.9em,auto));border:1.5px solid var(--pr-ink);border-radius:.4em;overflow:hidden;font-variant-numeric:tabular-nums;font-size:.9em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wpr-grid b,.wpr-grid i{padding:.1em .4em;text-align:center;border:.5px solid #D5DCDD;font-style:normal}
+.wpr-grid b{background:#EDE7FB;color:#5B2A99;font-size:.88em}
+.wpr-grid i.wpr-hl{background:#FFE066;color:#1F2A2E;font-weight:700}
+html.dark .ws-preview--online .wpr-grid b{background:#2d2440;color:#C4A3F0}
+html.dark .ws-preview--online .wpr-grid i.wpr-hl{background:#8a6d00;color:#fff}
+.wpr-oc{display:flex;flex-wrap:wrap;gap:.25em}
+.wpr-oc i{font-style:normal;font-weight:700;min-width:1.8em;text-align:center;padding:.08em .35em;border-radius:.4em;border:1.5px solid #B9C2C4;color:var(--pr-mute);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wpr-oc i.wpr-hl{background:#FFE066;border-color:#E8A500;color:#1F2A2E}
+
+/* ── worked solutions: a chip per step ── */
+.ws-sols ul:has(.wpr-row){padding-left:1.1em;gap:.32em}
+.wpr-row{display:grid;grid-template-columns:6.4em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wpr-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;background:color-mix(in srgb,var(--k,#5C6366) 14%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wpr-line{white-space:normal}
+.wpr-vis,.wpr-fin{display:block}
+.wpr-vis .wpr-spin{width:9em}
+.wpr-v{color:var(--k);font-weight:700}
+.wpr-fin .ws-m{font-size:1.08em;font-weight:700}
+.wpr-fin .wpr-v{padding:0 .3em;border-radius:.35em;background:#DFF3E6;color:#2E7A4C}
+.ws-oq .wpr-q{white-space:normal}
+
+/* ── hero: a bag of 3 red and 5 blue, P(red) = 3/8, placed on the scale ── */
+.wprh{--ink:#1F2A2E;--card:rgba(255,255,255,.88);--b:#7B3FBF;--r:#E03131;--u:#1971C2;--hl:#F59F00;position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(123,63,191,.2);box-shadow:0 10px 30px rgba(123,63,191,.12)}
+html.dark .wprh{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--b:#C4A3F0;--hl:#FFD43B;border-color:#334155;box-shadow:none}
+.wprh-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wprh-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--b);background:color-mix(in srgb,var(--b) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wprh-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wprh-svg{display:block;width:100%;height:auto;max-height:290px;overflow:visible}
+.wprh-sack{fill:#F4EBDD;stroke:#8A6A3F;stroke-width:2.5}
+html.dark .wprh-sack{fill:#3a3226}
+.wprh-r{fill:var(--r)}.wprh-u{fill:var(--u)}
+.wprh-c text{font:700 13px 'Atkinson Hyperlegible',sans-serif;fill:#fff;text-anchor:middle}
+.wprh-ring{fill:none;stroke:var(--hl);stroke-width:4}
+.wprh-eq{font:700 22px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wprh-eq .wprh-ans{fill:var(--b)}
+.wprh-lbl{font:600 12px 'Atkinson Hyperlegible',sans-serif;fill:var(--ink);text-anchor:middle}
+.wprh-mk{fill:var(--b);transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+.wprh-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wprh-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--b)}
+html.dark .wprh-k{color:#141c26}
+.wprh-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wprh-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wprh-btn:hover{border-color:var(--b)}
+.wprh-btn:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.wprh-btn--go{margin-left:auto;background:var(--b);border-color:var(--b);color:#fff}
+html.dark .wprh-btn--go{color:#141c26}
+.wprh:not(.wprh-js) [data-cap]:not([data-cap="4"]){display:none}
+.wprh-js [data-at]{opacity:0;transition:opacity .45s ease}
+.wprh-js .on{opacity:1}
+.wprh-js [data-cap]{display:none}
+.wprh-js [data-cap].on{display:inline}
+.wprh-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wprh *{transition:none!important;animation:none!important}}
+
+/* ── print ── */
+@media print{
+  .wprh{display:none}
+  #ws-print-root .ws-qs li:has(.wpr-q){padding-bottom:16pt}
+  #ws-print-root .wpr-bag{width:min(100%,var(--w),46mm)}
+  #ws-print-root .wpr-chip,#ws-print-root .wpr-grid,#ws-print-root .wpr-oc i,#ws-print-root .wpr-bag,#ws-print-root .wpr-spin{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ── Pinterest pins (tools/gen_pins.py renders .pin pages with this stylesheet): the question runs on in one paragraph ── */
+.pin .qa .wpr-q,.pin .qa .wpr-ask{display:inline}

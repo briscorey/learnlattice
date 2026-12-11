@@ -486,3 +486,46 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Link:** https://learnlattice.org/worksheets/number/standard-form/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=standard-form-2
 - **Alt text:** Worked example in steps: Write 9 × 10⁵ as an ordinary number: 900,000, with the common mistake 9,000
 - **Boards:** Free maths worksheets with answer keys; Middle school math: fractions, percent and ratio; MYP Mathematics
+## Mean, median, mode and range
+
+### averages-1.png
+
+![Mean, median, mode and range worksheet generator: a bronze, silver and gold question with answers, for example 5 numbers: 13, 12, 2, 8, 20. Find the mean: 11](../../static/img/pins/averages-1.png)
+
+- **Title** (82/100): Free Mean, Median, Mode and Range Worksheet Generator with Answer Key (Grades 6–8)
+- **Description** (498/500): Free mean, median, mode and range worksheets in one click, at three levels (Bronze: Mean, median, mode, range of a list; Silver: Dot plots, stem-and-leaf, a missing value; Gold: Frequency tables, grouped data). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: 5 numbers: 13, 12, 2, 8, 20. Find the mean: 11. Grades 6–8. MYP Years 1–3, GCSE, Common Core 6.SP.B.5c, 6.SP.B.4. Also: mean median mode range.
+- **Link:** https://learnlattice.org/worksheets/statistics/averages/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=averages-1
+- **Alt text:** Mean, median, mode and range worksheet generator: a bronze, silver and gold question with answers, for example 5 numbers: 13, 12, 2, 8, 20. Find the mean: 11
+- **Boards:** Free maths worksheets with answer keys; Statistics: mean, median, mode and range; Middle school math: statistics and probability; MYP Mathematics
+
+### averages-2.png
+
+![Worked example in steps: 5 numbers: 13, 12, 2, 8, 20. Find the mean: 11, with the common mistake 5](../../static/img/pins/averages-2.png)
+
+- **Title** (75/100): Order It, Find the Middle: Worked Example and a Common Mistake (Grades 6–8)
+- **Description** (435/500): Order it, find the middle: a worked example, step by step. 5 numbers: 13, 12, 2, 8, 20. Find the mean: 11. A common mistake is 5; the online mode's hint: Add all 5 values, then divide by 5. From a free mean, median, mode and range worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–8. Mean median mode range, measures of center, dot plots, stem and leaf, frequency tables, grouped data.
+- **Link:** https://learnlattice.org/worksheets/statistics/averages/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=averages-2
+- **Alt text:** Worked example in steps: 5 numbers: 13, 12, 2, 8, 20. Find the mean: 11, with the common mistake 5
+- **Boards:** Free maths worksheets with answer keys; Statistics: mean, median, mode and range; Middle school math: statistics and probability; MYP Mathematics
+
+## Probability
+
+### probability-1.png
+
+![Probability worksheet generator: a bronze, silver and gold question with answers, for example A fair six-sided dice is rolled. What is the probability of rolling a prime number? 1/2](../../static/img/pins/probability-1.png)
+
+- **Title** (65/100): Free Probability Worksheet Generator with Answer Key (Grades 6–8)
+- **Description** (487/500): Free probability worksheets in one click, at three levels (Bronze: Bags, spinners, dice, the scale; Silver: Missing P, relative frequency, expected; Gold: Sample spaces and listing outcomes). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: A fair six-sided dice is rolled. What is the probability of rolling a prime number? 1/2. Grades 6–8. MYP Years 1–3, GCSE, Common Core 7.SP.C.5–8. Also.
+- **Link:** https://learnlattice.org/worksheets/statistics/probability/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=probability-1
+- **Alt text:** Probability worksheet generator: a bronze, silver and gold question with answers, for example A fair six-sided dice is rolled. What is the probability of rolling a prime number? 1/2
+- **Boards:** Free maths worksheets with answer keys; Probability; Middle school math: statistics and probability; MYP Mathematics
+
+### probability-2.png
+
+![Worked example in steps: A fair six-sided dice is rolled 60 times. How many times would you expect to roll a prime number? 30, with the common mistake 60](../../static/img/pins/probability-2.png)
+
+- **Title** (76/100): Ways Over All the Outcomes: Worked Example and a Common Mistake (Grades 6–8)
+- **Description** (500/500): Ways over all the outcomes: a worked example, step by step. A fair six-sided dice is rolled 60 times. How many times would you expect to roll a prime number? 30. A common mistake is 60; the online mode's hint: Expected number = probability × number of trials. From a free probability worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–8. Probability, theoretical probability, experimental probability, sample space, compound events, expected outcomes.
+- **Link:** https://learnlattice.org/worksheets/statistics/probability/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=probability-2
+- **Alt text:** Worked example in steps: A fair six-sided dice is rolled 60 times. How many times would you expect to roll a prime number? 30, with the common mistake 60
+- **Boards:** Free maths worksheets with answer keys; Probability; Middle school math: statistics and probability; MYP Mathematics

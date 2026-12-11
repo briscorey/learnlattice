@@ -481,3 +481,5 @@ pages:
 - {page: "worksheets/number/percentages", type: generator, score: 100, missing: []}
 - {page: "worksheets/number/ratio", type: generator, score: 100, missing: []}
 - {page: "worksheets/number/standard-form", type: generator, score: 100, missing: []}
+- {page: "worksheets/statistics/averages", type: generator, score: 100, missing: []}
+- {page: "worksheets/statistics/probability", type: generator, score: 100, missing: []}

@@ -218,7 +218,7 @@ rebuild identically, versions differ (the engine never lets version B, C or D re
 `x^2`, `x²`) and rejects wrong ones, including the classic mistakes (3(x + 2) = 3x + 2 gets "multiply every term";
 the brackets still there; right value but not simplified), 4,000 fuzzed inputs never crash it, the engine plus
 skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, `fractions.js` at 20 KB because it draws its own fraction bars and area models, and `factors-and-multiples.js` at 20 KB for its factor trees, Venn diagrams, rainbows and hops: `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
-skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, `fractions.js` at 20 KB because it draws its own fraction bars and area models, `decimals.js` at 20 KB (place-value columns, the bus stop, decimal-place tiles) and `negative-numbers.js` at 18 KB (SVG number lines, counters, the sign table): `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
+skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, `fractions.js` at 20 KB because it draws its own fraction bars and area models, `averages.js` and `probability.js` at 20 KB (dot plots, stem-and-leaf, bags, spinners, sample space grids), `decimals.js` at 20 KB (place-value columns, the bus stop, decimal-place tiles) and `negative-numbers.js` at 18 KB (SVG number lines, counters, the sign table): `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
 
 **Adding a skill:** add it to `data/worksheets.yaml` (`status: soon` shows "coming soon" with no link; `live`
 needs `url`), write `static/js/worksheets/<id>.js` (register levels with `templates: [{w, make(rng)}]` and a
@@ -381,6 +381,31 @@ powers multiplied (×) or added (÷), the adjusting step missed or done the wron
 recomputes every answer with BigInt decimals, reads every hop diagram back (the boxed digits are the ordinary number's,
 the point starts and ends in the right gaps, one numbered hop per place) and the ordering ladder, and checks the
 numbers, powers and adjusting lines of every × and ÷ working.
+**Averages** (`averages.js`, Statistics and probability branch, pages under `/worksheets/statistics/`, budget 20 KB:
+dot plots, stem-and-leaf diagrams, value tiles and tables that grow an f × x column): answers are numbers read with
+`LLWS.readNumber` after stripping units (cm, °C, kg, minutes, goals...) and `mean =`; exact means print to at most
+1 decimal place, otherwise the question says "round to 1 decimal place" and accepts the rounded value, a more
+precise decimal or the exact fraction (a cut-off value gets the rounding hint). Classes (modal class, class with the
+median) are read as their two ends: `10 < t ≤ 20`, `10<t<=20`, `10-20`, `10 to 20`. Named hints: the total for the
+mean, the median from an unordered list, one of the two middle values, the position instead of the value, the count
+instead of the mode, the largest value for the range, a − (−b) in a temperature range, dividing by the number of rows
+or classes, the mean of the values ignoring frequencies, class ends instead of midpoints, the average of two group
+means. `tests/worksheets-averages.test.js` re-reads every question (lists, dot plots, stem-and-leaf, tables, grouped
+classes) and recomputes every answer with integer fractions and integer rounding; it reads back every dot plot from
+its SVG coordinates, every stem-and-leaf and table, the ordered tiles and ringed middle values, the running totals
+and the f × x and midpoint columns of the worked solutions.
+
+**Probability** (`probability.js`, Statistics and probability branch, budget 20 KB: bags of counters, spinners, the
+probability scale, sample space grids): a probability is a fraction (any equivalent fraction, "5 out of 12"), a
+decimal or a percentage; a question that asks for a decimal or a percentage wants that form ("now write it as a
+decimal"), and 25 counts for 25%. A value that does not stop within 3 decimal places is also accepted rounded (0.14
+or 13.9% for 5/36). Scale answers are one of five words (evens, 50-50 accepted for even chance); expected numbers
+and counts are whole numbers. Named hints: the count alone, upside down, the colour against the others instead of
+the total, P(not) for P, more than 1, the total of the others for a missing probability, the probability instead
+of the expected number, adding choices instead of multiplying, (2, 6) and (6, 2) counted once, 11 totals instead
+of 36 outcomes, 6 + 6 outcomes. `tests/worksheets-probability.test.js` re-reads every question, lists or enumerates
+the outcomes itself, counts every bag's counters and every spinner's sections in the SVG (and the ones ringed in the
+solution), recomputes every sample space cell and its colour, and measures the scale's marker.
 
 ## Front-matter switches honoured by the templates
 

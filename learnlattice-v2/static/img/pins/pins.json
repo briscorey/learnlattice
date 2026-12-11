@@ -16,6 +16,20 @@
     }
    },
    "url": "/worksheets/geometry/circles/"
+  "averages": {
+   "pins": {
+    "averages-1.png": {
+     "bytes": 75533,
+     "model": "ef8ed363c3caf53f",
+     "png": "0d8da6bf6ac016f0"
+    },
+    "averages-2.png": {
+     "bytes": 58910,
+     "model": "c57a8af35582891a",
+     "png": "f989a47b508c77d0"
+    }
+   },
+   "url": "/worksheets/statistics/averages/"
   },
   "decimals": {
    "pins": {
@@ -226,6 +240,20 @@
     }
    },
    "url": "/worksheets/geometry/pythagoras/"
+  "probability": {
+   "pins": {
+    "probability-1.png": {
+     "bytes": 76481,
+     "model": "523b5ace82d9279f",
+     "png": "ad22af846cc2f0c4"
+    },
+    "probability-2.png": {
+     "bytes": 64428,
+     "model": "14bb3b662c55a6c6",
+     "png": "ab44f2fb23184f15"
+    }
+   },
+   "url": "/worksheets/statistics/probability/"
   },
   "ratio": {
    "pins": {
