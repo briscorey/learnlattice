@@ -1,0 +1,82 @@
+{{- /*
+  Homepage section "Explore the lattice" (from concept B, "The lattice world"): the LearnLattice logo's lattice as a
+  little island world. Each node is a place you can visit; each place is a real link with its name, and the numbered
+  list beside the map (under it on phones) is its text equivalent and the map's legend.
+  Art: ONE cached SVG file (partial home/map-sprite.html, from art/spots/home-map-*.py via tools/gen_ink.py) drawn
+  with <use>, so the page's HTML carries only the roads, nodes and links. Styles assets/css/home-map.css (minified,
+  loaded without blocking, only for this section), behaviour assets/js/home-map.js: the lattice draws itself when the map
+  scrolls into view, and pointing at a place in the list zooms the map to it. No JS or reduced motion: all shown, still.
+  Counts come from the site's data, never typed in. Call: {{ partial "home/map.html" . }} (the home page).
+*/ -}}
+{{- $resources := partialCached "resources-live.html" site "live" -}}
+{{- $labs := where site.RegularPages "Section" "labs" -}}
+{{- $gens := where site.Data.worksheets.skills "status" "live" -}}
+{{- $packs := where $resources "Params.pack_docx" "!=" nil -}}
+{{- $eal := site.Data.eal.units -}}
+{{- $posts := where site.RegularPages "Section" "blog" -}}
+{{- $sprite := partialCached "home/map-sprite.html" "home-map" -}}
+{{- /* The season's effect over the sea (data/seasons.yaml, key map: leaves | snow | blossom | sun | none) */ -}}
+{{- $fx := "" -}}
+{{- $month := int (now.Format "1") -}}
+{{- with site.Data.seasons -}}{{- range .seasons -}}{{- if in .months $month -}}{{- with .map -}}{{- $fx = . -}}{{- end -}}{{- end -}}{{- end -}}{{- end -}}
+{{- /* Places sit on the logo's nodes. x, y: the node in the 1400 x 700 plan (the map shows x 360..1400);
+       w: the place's width in plan units. The stage adds 90 units of sky above the plan
+       (the tower's flag) and 20 below: 1040 x 810. In order round the lattice, then down the path. */ -}}
+{{- $places := slice
+  (dict "id" "labs" "x" 640 "y" 174 "w" 200 "name" "Labs island" "n" (printf "%d labs" (len $labs)) "url" "/labs/" "say" "Experiments that run in the browser, with a live graph.")
+  (dict "id" "tower" "x" 890 "y" 92 "w" 190 "name" "Assessment tower" "n" (printf "%d packs" (len $packs)) "url" "/assessment/" "say" "MYP tasks for criteria A to D, as Word files you can change.")
+  (dict "id" "workshop" "x" 1140 "y" 174 "w" 200 "name" "Generator workshop" "n" (printf "%d generators" (len $gens)) "url" "/worksheets/" "say" "Fresh maths worksheets, answers included.")
+  (dict "id" "lighthouse" "x" 1140 "y" 353 "w" 170 "name" "Thinking lighthouse" "n" "a task a week" "url" "/thinking-task/" "say" "One rich question to start a lesson.")
+  (dict "id" "cottage" "x" 890 "y" 443 "w" 180 "name" "Notebook cottage" "n" (printf "%d posts" (len $posts)) "url" "/blog/" "say" "What I tried in class, and how it went.")
+  (dict "id" "bridge" "x" 640 "y" 356 "w" 200 "name" "EAL bridge" "n" (printf "%d word units" (len $eal)) "url" "/eal/" "say" "Key words with Chinese, Korean and Japanese help.")
+  (dict "id" "signpost" "x" 890 "y" 594 "w" 150 "name" "Grade 6–9 path" "n" "start here" "url" "/year-levels/" "say" "Everything sorted by the year you teach.")
+-}}
+{{- $edges := slice (slice 890 92 640 174) (slice 890 92 1140 174) (slice 640 174 640 356) (slice 1140 174 1140 353) (slice 640 356 890 443) (slice 1140 353 890 443) (slice 890 443 890 594) -}}
+{{- $faint := slice (slice 640 174 430 107) (slice 1140 174 1350 107) (slice 640 356 430 420) (slice 1140 353 1350 420) -}}
+{{ partial "art-css.html" . }}
+{{- /* Its own CSS and JS, minified and fingerprinted by Hugo (sources in assets/), loaded without blocking the
+       first paint (the preload + swap of partial css.html when the page inlines critical CSS) */ -}}
+{{- $css := resources.Get "css/home-map.css" | minify | fingerprint "md5" -}}
+{{- $js := resources.Get "js/home-map.js" | minify | fingerprint "md5" -}}
+{{- if partial "perf-critical.html" . }}
+<link rel="preload" as="style" href="{{ $css.RelPermalink }}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="{{ $css.RelPermalink }}"></noscript>
+{{- else }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{- end }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+<section class="hm{{ with $fx }} hm-fx-{{ . }}{{ end }}" id="explore" aria-labelledby="hm-h">
+  <div class="hm-in">
+    <div class="hm-head">
+      <p class="hm-kicker">{{ partial "icon.html" "map" }} Explore the lattice</p>
+      <h2 id="hm-h">Every dot is a place you can visit.</h2>
+      <p class="hm-dek">The LearnLattice logo is a lattice of dots. Here it is as a little island world. Pick a place and I'll take you there.</p>
+    </div>
+    <ol class="hm-list">
+        {{- range $i, $p := $places }}
+      <li><a class="hm-item hm-t-{{ $p.id }}" href="{{ $p.url }}" data-place="{{ $p.id }}"><span class="hm-n" aria-hidden="true">{{ add $i 1 }}</span><span class="hm-item-t"><b>{{ $p.name }}</b> <small>{{ $p.n }}</small><span class="hm-say">{{ $p.say }}</span></span></a></li>
+        {{- end }}
+    </ol>
+    <div class="hm-stage">
+      <div class="hm-map" id="hm-map"><div class="hm-plan">
+        <svg class="art hm-land" viewBox="0 0 645 434" aria-hidden="true" focusable="false"><use href="{{ $sprite }}#home-map-land"/></svg>
+        <svg class="hm-lattice" viewBox="360 0 1040 700" aria-hidden="true" focusable="false">
+          {{- range $i, $e := $faint }}<line class="hm-road hm-faint" pathLength="1" style="--i:{{ $i }}" x1="{{ index $e 0 }}" y1="{{ index $e 1 }}" x2="{{ index $e 2 }}" y2="{{ index $e 3 }}"/>{{ end }}
+          {{- range $i, $e := $edges }}<line class="hm-road" pathLength="1" style="--i:{{ $i }}" x1="{{ index $e 0 }}" y1="{{ index $e 1 }}" x2="{{ index $e 2 }}" y2="{{ index $e 3 }}"/>{{ end }}
+          <path class="hm-ants" d="{{ range $edges }}M{{ index . 0 }} {{ index . 1 }}L{{ index . 2 }} {{ index . 3 }}{{ end }}"/>
+          {{- range $i, $p := $places }}<g class="hm-node{{ if eq $p.id "signpost" }} hm-node-tail{{ end }}" style="--i:{{ $i }}"><circle cx="{{ $p.x }}" cy="{{ $p.y }}" r="15"/><circle class="hm-node-hl" cx="{{ $p.x }}" cy="{{ $p.y }}" r="5.5"/></g>{{ end }}
+        </svg>
+        <div class="hm-boat" aria-hidden="true"><svg class="art art-anim" viewBox="0 0 90 70" focusable="false"><use href="{{ $sprite }}#home-map-boat"/></svg></div>
+        {{- range $i, $p := $places }}
+        {{- $h := mul $p.w 0.85 }}
+        <a class="hm-place hm-p-{{ $p.id }}" href="{{ $p.url }}" data-place="{{ $p.id }}" data-x="{{ printf "%.3f" (div (sub $p.x 360) 1040.0) }}" data-y="{{ printf "%.3f" (div (add 90 (sub $p.y (div $h 2.4))) 810.0) }}" tabindex="-1"
+           style="--i:{{ $i }};left:{{ printf "%.2f" (div (sub $p.x (add 360 (div $p.w 2.0))) 10.4) }}%;top:{{ printf "%.2f" (div (sub $p.y (mul $h 0.88)) 7.0) }}%;width:{{ printf "%.2f" (div $p.w 10.4) }}%">
+          <svg class="art art-anim" viewBox="0 0 200 170" aria-hidden="true" focusable="false"><use href="{{ $sprite }}#home-map-{{ $p.id }}"/></svg>
+          <span class="hm-label"><b><i aria-hidden="true">{{ add $i 1 }}</i><span> {{ $p.name }}</span></b><small>{{ $p.n }}</small></span>
+        </a>
+        {{- end }}
+      </div></div>
+      <div class="hm-weather" aria-hidden="true"></div>
+      <p class="hm-hint ll-hand" aria-hidden="true">Tap a place to visit</p>
+    </div>
+  </div>
+</section>
