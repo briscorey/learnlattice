@@ -13,6 +13,9 @@ tags:
   - "Summative"
   - "Workload"
   - "Mathematics"
+cover:
+  subject: assessment
+  icons: [clipboard, tick, pen]
 ---
 
 > **Quick answer:** put a small marks box beside every question, total each section, and add a one-page level guide at the end that links the totals to the criterion strands. Then use it as **evidence for a best-fit judgement**, not as an automatic conversion.

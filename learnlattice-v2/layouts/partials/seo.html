@@ -43,6 +43,15 @@
   {{- if fileExists (printf "static/%s" $f) -}}{{- $ogImage = printf "/%s" $f -}}{{- $ogImageType = "image/jpeg" -}}{{- end -}}
 {{- end -}}
 
+{{- /* Ink + wash share cards for the home page, hubs and worksheet generators (data/og_cards.yaml, tools/gen_og.py):
+       an exact path wins, else the longest `prefix: true` path the page sits under. */ -}}
+{{- $ogCard := "" -}}{{- $ogLen := 0 -}}
+{{- range (site.Data.og_cards.cards | default slice) -}}
+  {{- if eq .path $.RelPermalink -}}{{- $ogCard = .file -}}{{- $ogLen = 9999 -}}
+  {{- else if and .prefix (hasPrefix $.RelPermalink .path) (gt (len .path) $ogLen) -}}{{- $ogCard = .file -}}{{- $ogLen = len .path -}}{{- end -}}
+{{- end -}}
+{{- with $ogCard -}}{{- $ogImage = printf "/img/og/p/%s.png" . -}}{{- $ogImageType = "image/png" -}}{{- $ogHeight = "630" -}}{{- end -}}
+
 {{/* Canonical URL */}}
 <link rel="canonical" href="{{ $url }}">
 {{ if .IsTranslated }}{{ range .Translations }}

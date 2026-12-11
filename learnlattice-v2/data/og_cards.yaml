@@ -1,0 +1,22 @@
+# Social share cards (Open Graph 1200x630 PNG), drawn by tools/gen_og.py into static/img/og/p/<file>.png.
+# seo.html uses a card for the page whose URL is `path`; with `prefix: true` also for every page below it
+# (longest path wins). Each card: kicker (handwritten line), title (real text, Fraunces), subject (washes, see
+# TONES in tools/gen_covers.py), and either `spot` (an illustration in art/spots/) or `icons` (1-3 sprite ids).
+# After editing: python3 tools/gen_og.py (CI runs --check).
+cards:
+  - {path: "/", file: home, kicker: "free for every MYP teacher", title: "Maths and science lessons, labs and worksheets for Grades 6 to 9", subject: science, icons: [flask, compass, graph]}
+  - {path: "/subjects/", file: subjects, kicker: "browse by subject", title: "MYP Maths and Science, subject by subject", subject: maths, icons: [books, atom, ruler]}
+  - {path: "/subjects/mathematics/", file: mathematics, kicker: "MYP Mathematics", title: "Lessons, investigations and practice for Grades 6 to 9", subject: maths, spot: mathematics}
+  - {path: "/subjects/science/", file: science, kicker: "MYP Sciences", title: "Science lessons and investigations that work first time", subject: chemistry, spot: chemistry}
+  - {path: "/worksheets/", file: worksheets, kicker: "new questions every click", title: "Free maths worksheet generators with answer keys", subject: maths, icons: [note, abacus, pen]}
+  - {path: "/worksheets/algebra/", prefix: true, file: worksheets-algebra, kicker: "worksheet generators", title: "Algebra worksheets with worked solutions", subject: algebra, icons: [puzzle, abacus, pen]}
+  - {path: "/worksheets/geometry/", prefix: true, file: worksheets-geometry, kicker: "worksheet generators", title: "Geometry worksheets with worked solutions", subject: geometry, spot: geometry}
+  - {path: "/worksheets/number/", prefix: true, file: worksheets-number, kicker: "worksheet generators", title: "Number worksheets with worked solutions", subject: maths, icons: [abacus, pie, dice]}
+  - {path: "/worksheets/statistics/", prefix: true, file: worksheets-statistics, kicker: "worksheet generators", title: "Statistics worksheets with worked solutions", subject: statistics, icons: [chart, dice, pie]}
+  - {path: "/eal/", file: eal, kicker: "EAL support", title: "Maths and science for students still learning English", subject: eal, icons: [speech, book, globe]}
+  - {path: "/assessment/", file: assessment, kicker: "MYP assessment toolkit", title: "Criteria A to D for maths and science, made clear", subject: assessment, icons: [clipboard, target, pen]}
+  - {path: "/blog/", file: blog, kicker: "notes from my classroom", title: "Ideas for teaching MYP maths and science", subject: teaching, icons: [pen, bulb, book]}
+  - {path: "/students/", file: students, kicker: "for students", title: "Revise, practise and check your understanding", subject: thinking, icons: [brain, star, books]}
+  - {path: "/understand/", file: understand, kicker: "understand it", title: "Interactive explainers for MYP maths and science", subject: physics, icons: [bulb, magnifier, magnet]}
+  - {path: "/investigations/", file: investigations, kicker: "investigations library", title: "Free MYP maths and science investigation packs", subject: maths, icons: [magnifier, graph, clipboard]}
+  - {path: "/unit-planning/", file: unit-planning, kicker: "unit planning hub", title: "Plan MYP maths and science units that hang together", subject: planning, icons: [map, compass, note]}

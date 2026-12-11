@@ -12,6 +12,9 @@ tags:
   - "Assessment"
   - "MYP"
   - "Pillar Guide"
+cover:
+  subject: science
+  icons: [globe, leaf, speech]
 ---
 
 > **Quick answer: what is MYP Science Criterion D?** Criterion D in MYP Sciences, *Reflecting on the Impacts of Science*, assesses whether students can describe how science is applied to a specific problem or issue, discuss and analyse its implications (moral, ethical, social, economic, political, cultural or environmental), apply scientific language effectively and document their sources. It is marked in bands from 0 to 8, and the top band rewards discussing and analysing the implications with precise language and complete referencing.

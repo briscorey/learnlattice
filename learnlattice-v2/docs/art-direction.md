@@ -178,3 +178,26 @@ Generated art current; every icon/spot has a viewBox, uses currentColor and wash
 `<text>`, within budget; all 63 original icon ids exist; every icon/art reference in layouts, content `art_icon`, and
 `hugo.toml` resolves; emoji used as icons may only decrease (`tools/check_art_baseline.yaml`; rule text in
 `tools/README-checks.md`).
+
+## Blog covers and share cards
+
+**Blog covers** (`tools/gen_covers.py`): every post gets a 3:1 cover in this hand, made from its front matter, with the
+title left as real HTML text.
+
+```yaml
+cover:
+  subject: chemistry              # sets the 2-3 washes (TONES in tools/gen_covers.py)
+  icons: [flask, funnel, magnet]  # 1-3 sprite ids; the first is the hero
+  layout: card                    # optional: card | note | trio (default picked from the slug)
+```
+
+No `cover:`? The subject and icons are guessed from the tags and title, so a new post still gets one. Run
+`python3 tools/gen_covers.py`; it writes `layouts/partials/covers/<slug>.html` (inline, follows dark mode),
+`static/img/blog/<slug>.svg` (standalone, for feeds) and `data/blog_covers.yaml` (the blog list's card icons). Pages
+show covers with `{{ partial "blog-cover.html" (dict "page" .) }}`: the post header and the blog list hero.
+
+**Share cards** (`tools/gen_og.py`): 1200x630 PNG Open Graph images for the home page, hubs and the worksheet
+generators, listed in `data/og_cards.yaml` (kicker, title, subject, and a spot or 1-3 icons). The title is set in
+Fraunces, the kicker in Caveat, on graph paper, beside an ink + wash illustration; Playwright renders it, Pillow keeps
+it under 120 KB. `seo.html` picks the card by URL (`prefix: true` covers every page below a path). After editing the
+list or any art they use: `python3 tools/gen_og.py`. CI runs `--check` for both tools (no browser needed).

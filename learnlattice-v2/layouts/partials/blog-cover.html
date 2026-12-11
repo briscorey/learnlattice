@@ -1,0 +1,9 @@
+{{- /* A blog post's ink + wash cover (tools/gen_covers.py, from the post's `cover:` front matter). Decorative: the
+       title is the HTML heading. Call with (dict "page" $post "ctx" . "class" "..."); ctx = the page being rendered
+       (links art.css once). Renders nothing when the post has no generated cover. */ -}}
+{{- $p := .page -}}
+{{- $f := printf "covers/%s.html" $p.File.ContentBaseName -}}
+{{- if templates.Exists (printf "partials/%s" $f) -}}
+  {{- partial "art-css.html" (.ctx | default $p) -}}
+  {{- partial $f (dict "class" .class) -}}
+{{- end -}}

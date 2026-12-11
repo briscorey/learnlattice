@@ -13,6 +13,9 @@ tags:
   - "Science"
   - "Practical"
   - "Criterion B"
+cover:
+  subject: chemistry
+  icons: [magnet, funnel, beaker]
 ---
 
 > **Quick answer:** remove the iron with a magnet (iron is magnetic), add water and stir (salt dissolves, sand doesn't), filter to keep the sand, then evaporate the water to get the salt back. Every step works because of a different **physical property**.

@@ -13,6 +13,9 @@ tags:
   - "Criterion B"
   - "Grade 7"
   - "Mathematics"
+cover:
+  subject: algebra
+  icons: [brick, puzzle, pen]
 ---
 
 > **Quick answer:** build it, table it, find the rule, then **justify it from the picture**. In a matchstick square pattern (4, 7, 10, 13…), the rule *3n + 1* means "one starting stick, plus 3 more for every square". If students can point to the 3 and the 1, they understand it.

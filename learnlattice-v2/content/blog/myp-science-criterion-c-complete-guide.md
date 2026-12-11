@@ -12,6 +12,9 @@ tags:
   - "Assessment"
   - "MYP"
   - "Pillar Guide"
+cover:
+  subject: statistics
+  icons: [graph, chart, testtube]
 ---
 
 > **Quick answer: what is MYP Science Criterion C?** Criterion C in MYP Sciences, *Processing and Evaluating*, assesses whether students can present collected and transformed data, interpret it and describe the results using scientific reasoning, discuss the validity of the hypothesis and of the method, and describe improvements or extensions. It has five strands and is marked in bands from 0 to 8. The top band rewards *discussing* validity using the results, not just stating whether the hypothesis was right.

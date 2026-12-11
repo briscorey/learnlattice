@@ -13,6 +13,9 @@ tags:
   - "Criterion B"
   - "Starter"
   - "Grade 6"
+cover:
+  subject: science
+  icons: [scales, testtube, ruler]
 ---
 
 > **Quick answer:** change **one** thing (independent variable), measure **one** thing (dependent variable), keep **everything else** the same (controlled variables). The fastest way to make it stick is to show students an unfair test and let them find what's wrong.

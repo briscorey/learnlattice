@@ -13,6 +13,9 @@ tags:
   - "Separating Mixtures"
   - "Chemistry"
   - "Grade 7"
+cover:
+  subject: chemistry
+  icons: [gamepad, flask, star]
 ---
 
 > **Quick answer:** a classroom game teaches when the *game mechanic is the science*. If students win by choosing the right separation method or balancing the right atoms, they learn. If the science is a quiz that unlocks the fun part, they learn how to skip the quiz.

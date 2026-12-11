@@ -12,6 +12,9 @@ tags:
   - "Assessment"
   - "MYP"
   - "Pillar Guide"
+cover:
+  subject: science
+  icons: [books, atom, brain]
 ---
 
 > **Quick answer: what is MYP Science Criterion A?** Criterion A in MYP Sciences, *Knowing and Understanding*, assesses whether students can describe scientific knowledge, apply it to solve problems in familiar and unfamiliar situations, and analyse information to make scientifically supported judgements. It is marked in bands from 0 to 8, and the top band rewards solving problems in *unfamiliar* situations, not reproducing knowledge from memory.

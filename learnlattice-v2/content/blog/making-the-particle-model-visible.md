@@ -13,6 +13,9 @@ tags:
   - "Misconceptions"
   - "Grade 7"
   - "Chemistry"
+cover:
+  subject: chemistry
+  icons: [atom, flask, drop]
 ---
 
 > **Quick answer:** the particles themselves never change. When something melts, expands or boils, the particles **move differently** and the **spaces between them** change. The particles don't melt, grow or disappear.

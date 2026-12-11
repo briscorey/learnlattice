@@ -13,6 +13,9 @@ tags:
   - "Lesson Design"
   - "Engagement"
   - "Science"
+cover:
+  subject: science
+  icons: [bulb, flame, magnet]
 ---
 
 > **Quick answer:** start a unit with something students can *see* but can't yet explain. A good phenomenon is cheap, quick, a little surprising, and only fully explainable once they've learned the unit's big idea.

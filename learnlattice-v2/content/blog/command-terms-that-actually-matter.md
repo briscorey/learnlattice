@@ -13,6 +13,9 @@ tags:
   - "EAL"
   - "Science"
   - "Mathematics"
+cover:
+  subject: assessment
+  icons: [speech, pen, tick]
 ---
 
 > **Quick answer:** the eight to teach first are **state, describe, explain, justify, analyse, evaluate, discuss** and **suggest**. They form a ladder: *state* wants a fact, *describe* wants a picture in words, *explain* wants a reason ("because"), and *evaluate* wants a judgement with evidence.

@@ -12,6 +12,9 @@ tags:
   - "Local Context"
 author: "Corey Zocchi"
 reading_time: 6
+cover:
+  subject: ecology
+  icons: [seedling, magnifier, leaf]
 ---
 
 There is a version of MYP investigations that goes like this: a fictional company needs students to analyse data. A made-up town has a pollution problem. A generic sports league provides statistics.
