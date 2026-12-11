@@ -212,7 +212,7 @@ function diag(q,v){
  }
  var S=q.S,K=q.K,o=S===180?360:180;
  if(v===o-K) return `${NAME[k]} add up to ${S}°, not ${o}°.`;
- if(v===K) return `That is the total of the angles you know. Take it away from ${S}°.`;
+ if(v===K) return `That is ${q.A.length>2?'the total of the angles':'the angle'} you know. Take it away from ${S}°.`;
  return `${NAME[k]} add up to ${S}°. Add the angles you know, then take the total away from ${S}°.`;
 }
 // levels

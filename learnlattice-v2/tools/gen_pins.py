@@ -93,9 +93,13 @@ COPY = {
                  "board": "Decimals"},
     "negative-numbers": {"how": "Jump along the number line", "keywords": "integers, adding and subtracting integers, integer rules, number line, subtracting a negative",
                          "board": "Integers and negative numbers"},
+    "angles": {"how": "Know the fact, then find x", "keywords": "angle facts, missing angles, angles on parallel lines, alternate and corresponding angles, vertical angles",
+               "board": "Angles and angle facts"},
+    "area-and-perimeter": {"how": "Formula first, then the numbers", "keywords": "area of triangles, area of trapezoids, area of parallelograms, perimeter, compound shapes",
+                           "board": "Area and perimeter"},
 }
 # Pinterest board for each branch in data/worksheets.yaml (Mixed revision is algebra revision)
-BRANCH_BOARD = {"Number": "Middle school math: fractions, percent and ratio"}
+BRANCH_BOARD = {"Number": "Middle school math: fractions, percent and ratio", "Geometry": "Middle school math: geometry, angles and area"}
 
 # ── the engine, run in Node ──────────────────────────────────────────────────────────────────────────────────
 NODE = r"""

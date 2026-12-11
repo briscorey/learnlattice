@@ -1,0 +1,60 @@
+{{- /* worksheets/visual-angles.html: the animated diagram at the top of the angles page.
+   A triangle with angles 50° (blue), 60° (orange) and 70° (green). The three corners are torn off and slide onto a
+   straight line, where they fit together exactly: 50° + 60° + 70° = 180°. Then the rule is used to find a missing
+   angle. Four steps, about 4 s. Inline SVG + CSS (static/css/ws-angles.css) + a few lines of JS, no libraries.
+   Plays once when it scrolls into view, then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it
+   shows the finished frame. */ -}}
+<figure class="wav ws-vis" id="wav" data-step="3" aria-labelledby="wav-t">
+  <figcaption class="wav-head"><span class="wav-kind">Angles in a triangle</span><b id="wav-t">Tear off the corners: they make a straight line</b></figcaption>
+  <svg class="wav-svg" viewBox="0 0 420 240" role="img" aria-labelledby="wav-alt">
+    <title id="wav-alt">A triangle with angles of 50°, 60° and 70°. The three corners are torn off and placed side by side on a straight line, where they fit exactly: 50° + 60° + 70° = 180°. So the angles in any triangle add up to 180°, and a missing angle is 180° minus the other two.</title>
+    <g aria-hidden="true">
+    <polygon class="wav-tri" points="30,190 210,190 136.6,62.9"/>
+    <line class="wav-base" x1="232" y1="190" x2="408" y2="190" data-at="1"/>
+    <g class="wav-w" data-at="1" style="--s:translate(30px,190px) rotate(0deg);--e:translate(320px,190px) rotate(0deg)"><path class="wav-wa" d="M0 0L38 0A38 38 0 0 0 24.4 -29.1Z"/></g>
+    <g class="wav-w" data-at="1" style="--s:translate(210px,190px) rotate(0deg);--e:translate(320px,190px) rotate(0deg)"><path class="wav-wb" d="M0 0L-19 -32.9A38 38 0 0 0 -38 0Z"/></g>
+    <g class="wav-w" data-at="1" style="--s:translate(136.6px,62.9px) rotate(0deg);--e:translate(320px,190px) rotate(180deg)"><path class="wav-wc" d="M0 0L-24.4 29.1A38 38 0 0 0 19 32.9Z"/></g>
+    <text class="wav-t wav-ta" x="84" y="172">50°</text><text class="wav-t wav-tb" x="160" y="170">60°</text><text class="wav-t wav-tc" x="132" y="124">70°</text>
+    <text class="wav-t wav-ta" x="374" y="170" data-at="2">50°</text><text class="wav-t wav-tc" x="322" y="128" data-at="2">70°</text><text class="wav-t wav-tb" x="268" y="168" data-at="2">60°</text>
+    <path class="wav-arc" d="M262 190A58 58 0 0 1 378 190" data-at="2"/>
+    <text class="wav-eq" x="320" y="222" data-at="2">50° + 60° + 70° = <tspan class="wav-ta">180°</tspan></text>
+    <text class="wav-eq" x="120" y="226" data-at="3" style="font-size:17px">x = 180° − 50° − 60° = 70°</text>
+    </g>
+  </svg>
+  <p class="wav-cap" aria-live="polite">
+    <span data-cap="0"><b class="wav-k">50° 60° 70°</b> A triangle has three angles: <b class="wav-ca">50°</b>, <b class="wav-cb">60°</b> and <b class="wav-cc">70°</b>.</span>
+    <span data-cap="1"><b class="wav-k">tear</b> Tear off the three corners and put their points together on a straight line.</span>
+    <span data-cap="2"><b class="wav-k">180°</b> They fit exactly: a straight line is 180°, so 50° + 60° + 70° = 180°. Every triangle does this.</span>
+    <span data-cap="3"><b class="wav-k">x</b> So a missing angle is 180° minus the other two: 180° − 50° − 60° = 70°. Around a point the total is 360°.</span>
+  </p>
+  <div class="wav-btns" hidden>
+    <button type="button" class="wav-btn" data-wav-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wav-btn" data-wav-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wav-btn wav-btn--go" data-wav-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wav');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wav-nt');show(0);void f.offsetWidth;f.classList.remove('wav-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1300:900);})();}
+  f.classList.add('wav-js');f.querySelector('.wav-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wav-play]').addEventListener('click',play);
+  f.querySelector('[data-wav-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wav-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

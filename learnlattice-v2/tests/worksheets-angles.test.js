@@ -229,7 +229,7 @@ for (const level of L.LEVELS) {
         if (fact) {
           const K = Q.S - n, o = Q.S === 180 ? 360 : 180;
           H(o - K, new RegExp(`add up to ${Q.S}°, not ${o}°`), 'the wrong angle sum');
-          if (Q.E.length > 2 || K !== o - K) H(K, /total of the angles you know/, 'the known total');
+          if (Q.E.length > 2 || K !== o - K) H(K, /(total of the angles|the angle) you know/, 'the known total');
         }
         if (Q.kind === 'vert') H(Q.opp ? 180 - Q.a : Q.a, Q.opp ? /Vertically opposite angles are equal/ : /side by side on a straight line/, 'opposite against adjacent');
         if (Q.kind === 'iso' && Q.apex && Q.T !== 90) { H(180 - Q.T, /both base angles together.*halve/, 'not halved'); H(Q.T, /equal to each other/, 'the apex angle'); }

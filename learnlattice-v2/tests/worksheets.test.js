@@ -220,7 +220,10 @@ ok(Buffer.byteLength(src[0]) <= 36 * 1024, `size: engine.js is ${Buffer.byteLeng
 // decimals.js draws place-value columns (carries, exchanges, sliding digits), the bus stop and the decimal-place tiles;
 // negative-numbers.js draws SVG number lines with jump arrows, zero-pair counters and the sign table. Their own tests
 // hold them to 20 KB and 18 KB too.
-const SKILL_KB = { 'rearranging-formulas.js': 21, 'fractions.js': 20, 'decimals.js': 20, 'negative-numbers.js': 18, 'factors-and-multiples.js': 20 };   // factors: four kinds of diagram
+// angles.js and area-and-perimeter.js draw every question's diagram in SVG (true angles and arcs, shapes to scale with
+// labels that dodge each other); tests/worksheets-angles.test.js and tests/worksheets-area-and-perimeter.test.js hold them to 20 KB.
+const SKILL_KB = { 'rearranging-formulas.js': 21, 'fractions.js': 20, 'decimals.js': 20, 'negative-numbers.js': 18, 'factors-and-multiples.js': 20,   // factors: four kinds of diagram
+  'angles.js': 20, 'area-and-perimeter.js': 20 };
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);

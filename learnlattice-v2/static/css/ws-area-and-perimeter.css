@@ -1,0 +1,109 @@
+/* Area and perimeter generator (/worksheets/geometry/area-and-perimeter/ and its online page). Loaded only there,
+   after worksheet-generator.css. The shape diagrams in the questions and worked solutions (shapes green, shaded
+   frames orange, lengths blue, the unknown orange, perpendicular heights dashed purple with a right-angle square,
+   unit squares on small rectangles, the split line of an L-shape), the step chips
+   (static/js/worksheets/area-and-perimeter.js) and the animated hero (layouts/partials/worksheets/visual-area-and-perimeter.html).
+   Colours live on :root so printed sheets keep them. */
+:root{--ap-ink:#1F2A2E;--ap-k:#1F6FB2;--ap-x:#D9480F;--ap-h:#7B3FBF;--ap-f1:#E3F4E8;--ap-f2:#FFE3C2;--ap-sh:#2B9348;--ap-paper:#fff;--ap-ok:#2E7A4C;
+  --ap-rf:#7B3FBF;--ap-rc:#0C8599;--ap-rn:#C2255C;--ap-ru:#A16207;--ap-rk:#2E7A4C}
+html.dark .ws-preview--online{--ap-ink:#E8EEF4;--ap-k:#8CBDEB;--ap-x:#FFA472;--ap-h:#C4A3F0;--ap-f1:#1C3326;--ap-f2:#3D2B16;--ap-sh:#8FD1A8;--ap-paper:#1e293b;--ap-ok:#8FD1A8;
+  --ap-rf:#C4A3F0;--ap-rc:#66D9E8;--ap-rn:#F39AC4;--ap-ru:#F2C14E;--ap-rk:#8FD1A8}
+.wap-rf{--k:var(--ap-rf)}.wap-rc{--k:var(--ap-rc)}.wap-rn{--k:var(--ap-rn)}.wap-ru{--k:var(--ap-ru)}.wap-rk{--k:var(--ap-rk)}
+
+/* ── question: the ask, a hidden description for screen readers, the diagram, an answer line ── */
+.wap-q{display:block;white-space:normal;line-height:1.4}
+.wap-ask{display:block;font:700 .92em 'Atkinson Hyperlegible',sans-serif}
+.wap-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wap-al{display:none}
+.wap-d{display:block;width:auto;height:calc(var(--h)*.066em);max-width:100%;margin:.2em 0 0;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ws-qs li:has(.wap-q){position:relative;padding-bottom:2.2em}
+.ws-qs li:has(.wap-q) .ws-line{border-bottom:0;min-height:.5em}
+.ws-qs .wap-al{display:flex;align-items:baseline;gap:.35em;position:absolute;right:0;bottom:.45em;font:600 .86em 'Atkinson Hyperlegible',sans-serif;color:#5C6366}
+.ws-qs .wap-al::after{content:"";width:7em;border-bottom:1.5px solid #9AA5A8}
+.ws-oq .wap-d{height:calc(var(--h)*.085em)}
+.ws-sol-q .wap-d{display:none}
+.ws-sols .wap-d{height:calc(var(--h)*.07em)}
+.ws-key .wap-ans,.wap-ans{color:var(--ap-ok);font-weight:700}
+
+/* the drawing */
+.wap-sh{stroke:var(--ap-ink);stroke-width:2.2;stroke-linejoin:round}
+.wap-f1{fill:var(--ap-f1)}.wap-f2{fill:var(--ap-f2)}
+.wap-hole{fill:var(--ap-paper);stroke:var(--ap-ink);stroke-width:2;stroke-linejoin:round}
+.wap-h{stroke:var(--ap-h);stroke-width:1.9;stroke-dasharray:5 4}
+.wap-x{stroke:var(--ap-ink);stroke-width:1.6;stroke-dasharray:4 4;opacity:.65}
+.wap-g{stroke:var(--ap-sh);stroke-width:.9;opacity:.5}
+.wap-sq,.wap-tk{fill:none;stroke:var(--ap-ink);stroke-width:1.6}
+.wap-e text{font-size:12.5px;font-weight:800;text-anchor:middle;dominant-baseline:central;fill:var(--ap-k);paint-order:stroke;stroke:var(--ap-paper);stroke-width:3px}
+.wap-cx text{fill:var(--ap-x)}.wap-ch text{fill:var(--ap-h)}
+.wap-in{font-size:12px;font-weight:800;text-anchor:middle;dominant-baseline:central;fill:var(--ap-ink);paint-order:stroke;stroke:var(--ap-f1);stroke-width:3px}
+.wap-nds{font-size:10px;font-style:italic;text-anchor:end;fill:#5C6366}
+html.dark .ws-preview--online .wap-nds{fill:#A9B4BC}
+
+/* ── worked solutions: a chip per step ── */
+.ws-sols ul:has(.wap-row){padding-left:1.1em;gap:.34em}
+.wap-row{display:grid;grid-template-columns:6.4em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wap-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;
+  background:color-mix(in srgb,var(--k,#5C6366) 15%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wap-line{white-space:normal}
+.wap-vis,.wap-fin{display:block}
+.wap-fin .ws-m{font-size:1.08em;font-weight:700}
+.wap-v{color:var(--ap-ok);padding:0 .3em;border-radius:.35em;background:#DFF3E6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .ws-preview--online .wap-v{background:rgba(143,209,168,.16)}
+html.dark .ws-preview--online .wap-chip{background:color-mix(in srgb,var(--k) 18%,transparent)}
+@media screen and (prefers-reduced-motion:no-preference){
+  .ws-sols .wap-g,.ws-oq .wap-g{animation:wap-in .5s .2s both ease-out}
+  .ws-sols .wap-cx text,.ws-oq .wap-cx text{animation:wap-pop .5s .4s both cubic-bezier(.4,1.6,.5,1)}
+}
+@keyframes wap-in{from{opacity:0}}
+@keyframes wap-pop{from{opacity:0;transform:scale(.6)}}
+.wap-cx text{transform-box:fill-box;transform-origin:50% 50%}
+
+/* ── online, print ── */
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+@media print{
+  .wpv{display:none}
+  #ws-print-root .wap-d{height:calc(var(--h)*.16mm)}
+  #ws-print-root .ws-qs li:has(.wap-q){padding-bottom:16pt}
+  #ws-print-root .wap-chip,#ws-print-root .wap-d,#ws-print-root .wap-v{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ── hero: a 6 by 4 rectangle filled with squares, walked round, then cut in half ── */
+.wpv{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--g:#2B9348;--o:#D9480F;--b:#1F6FB2;--p:#7B3FBF;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(43,147,72,.2);box-shadow:0 10px 30px rgba(43,147,72,.12)}
+html.dark .wpv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--g:#8FD1A8;--o:#FFA472;--b:#8CBDEB;--p:#C4A3F0;border-color:#334155;box-shadow:none}
+.wpv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wpv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--g);background:color-mix(in srgb,var(--g) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wpv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wpv-svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}
+.wpv-rect{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.wpv-cell{fill:var(--g);opacity:.25;stroke:var(--card);stroke-width:2}
+.wpv-per{fill:none;stroke:var(--o);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:760;stroke-dashoffset:0;transition:stroke-dashoffset 1.6s ease-in-out}
+.wpv-js .wpv-per:not(.on){stroke-dashoffset:760}
+.wpv-tri{fill:var(--p);opacity:.35}
+.wpv-cut{stroke:var(--p);stroke-width:3;stroke-dasharray:7 6}
+.wpv-l{font:800 15px 'Atkinson Hyperlegible',sans-serif;fill:var(--b);text-anchor:middle}
+.wpv-eq{font:700 19px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wpv-eg{fill:var(--g)}.wpv-eo{fill:var(--o)}.wpv-ep{fill:var(--p)}
+.wpv-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wpv-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--g)}
+.wpv-ko{background:var(--o)}.wpv-kp{background:var(--p)}
+html.dark .wpv-k{color:#141c26}
+.wpv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wpv-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wpv-btn:hover{border-color:var(--g)}
+.wpv-btn:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.wpv-btn--go{margin-left:auto;background:var(--g);border-color:var(--g);color:#fff}
+html.dark .wpv-btn--go{color:#141c26}
+.wpv:not(.wpv-js) [data-cap]:not([data-cap="3"]){display:none}
+.wpv-js [data-at]:not(.wpv-per){opacity:0;transition:opacity .35s ease}
+.wpv-js .on:not(.wpv-per){opacity:1}
+.wpv-js .wpv-cell.on{opacity:.25}
+.wpv-js .wpv-tri.on{opacity:.35}
+.wpv-js [data-cap]{display:none}
+.wpv-js [data-cap].on{display:inline}
+.wpv-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wpv *{transition:none!important;animation:none!important}}
+
+/* Pinterest pins (tools/gen_pins.py renders the worked steps inside .pin): the finished frame */
+.pin .row .wap-ask{font-size:.8em}.pin .row .wap-d{display:none}.pin .row .wap-sr{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal;display:block;font-weight:400;font-size:.6em;line-height:1.3}.pin .big .wap-d{display:none}.pin .steps .wap-d{height:170px}
+.pin .wap-row *{animation:none!important}

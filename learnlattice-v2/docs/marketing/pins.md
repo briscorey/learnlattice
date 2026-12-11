@@ -399,3 +399,47 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Link:** https://learnlattice.org/worksheets/number/factors-and-multiples/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=factors-and-multiples-2
 - **Alt text:** Worked example in steps: List the multiples of 5 between 25 and 45: 30, 35, 40, with the common mistake 5, 35, 40
 - **Boards:** Free maths worksheets with answer keys; Factors, multiples, GCF and LCM; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+## Angles
+
+### angles-1.png
+
+![Angles worksheet generator: a bronze, silver and gold question with answers, for example Find x. Angles around a point: 90°, x and 160°: x = 110°](../../static/img/pins/angles-1.png)
+
+- **Title** (60/100): Free Angles Worksheet Generator with Answer Key (Grades 6–8)
+- **Description** (494/500): Free angles worksheets in one click, at three levels (Bronze: Line, point, triangle, opposite; Silver: Isosceles, quadrilaterals, algebra; Gold: Parallel lines with reasons). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: Find x. Angles around a point: 90°, x and 160°: x = 110°. Grades 6–8. MYP Years 1–3, GCSE, Common Core 7.G.B.5, 8.G.A.5. Also: angle facts, missing angles, angles on parallel.
+- **Link:** https://learnlattice.org/worksheets/geometry/angles/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=angles-1
+- **Alt text:** Angles worksheet generator: a bronze, silver and gold question with answers, for example Find x. Angles around a point: 90°, x and 160°: x = 110°
+- **Boards:** Free maths worksheets with answer keys; Angles and angle facts; Middle school math: geometry, angles and area; MYP Mathematics
+
+### angles-2.png
+
+![Worked example in steps: Find x. Angles on a straight line: 99° and x: x = 81°, with the common mistake x = 99°](../../static/img/pins/angles-2.png)
+
+- **Title** (76/100): Know the Fact, Then Find X: Worked Example and a Common Mistake (Grades 6–8)
+- **Description** (449/500): Know the fact, then find x: a worked example, step by step. Find x. Angles on a straight line: 99° and x: x = 81°. A common mistake is x = 99°; the online mode's hint: That is the angle you know. Take it away from 180°. From a free angles worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–8. Angle facts, missing angles, angles on parallel lines, alternate and corresponding angles, vertical angles.
+- **Link:** https://learnlattice.org/worksheets/geometry/angles/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=angles-2
+- **Alt text:** Worked example in steps: Find x. Angles on a straight line: 99° and x: x = 81°, with the common mistake x = 99°
+- **Boards:** Free maths worksheets with answer keys; Angles and angle facts; Middle school math: geometry, angles and area; MYP Mathematics
+
+## Area and perimeter
+
+### area-and-perimeter-1.png
+
+![Area and perimeter worksheet generator: a bronze, silver and gold question with answers, for example Find the perimeter of the rectangle. It is 10 cm long and 7 cm wide: 34 cm](../../static/img/pins/area-and-perimeter-1.png)
+
+- **Title** (72/100): Free Area and Perimeter Worksheet Generator with Answer Key (Grades 6–8)
+- **Description** (497/500): Free area and perimeter worksheets in one click, at three levels (Bronze: Rectangles, squares, right triangles; Silver: Perpendicular heights, trapezia, L-shapes; Gold: Missing sides, frames, units). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: Find the perimeter of the rectangle. It is 10 cm long and 7 cm wide: 34 cm. Grades 6–8. MYP Years 1–3, GCSE, Common Core 6.G.A.1, 7.G.B.6. Also: area of.
+- **Link:** https://learnlattice.org/worksheets/geometry/area-and-perimeter/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=area-and-perimeter-1
+- **Alt text:** Area and perimeter worksheet generator: a bronze, silver and gold question with answers, for example Find the perimeter of the rectangle. It is 10 cm long and 7 cm wide: 34 cm
+- **Boards:** Free maths worksheets with answer keys; Area and perimeter; Middle school math: geometry, angles and area; MYP Mathematics
+
+### area-and-perimeter-2.png
+
+![Worked example in steps: Find the perimeter of the square. Each side is 9 mm: 36 mm, with the common mistake 9 mm](../../static/img/pins/area-and-perimeter-2.png)
+
+- **Title** (81/100): Formula First, Then the Numbers: Worked Example and a Common Mistake (Grades 6–8)
+- **Description** (459/500): Formula first, then the numbers: a worked example, step by step. Find the perimeter of the square. Each side is 9 mm: 36 mm. A common mistake is 9 mm; the online mode's hint: That is one side. Go all the way round: add all four sides. From a free area and perimeter worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–8. Area of triangles, area of trapezoids, area of parallelograms, perimeter, compound shapes.
+- **Link:** https://learnlattice.org/worksheets/geometry/area-and-perimeter/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=area-and-perimeter-2
+- **Alt text:** Worked example in steps: Find the perimeter of the square. Each side is 9 mm: 36 mm, with the common mistake 9 mm
+- **Boards:** Free maths worksheets with answer keys; Area and perimeter; Middle school math: geometry, angles and area; MYP Mathematics

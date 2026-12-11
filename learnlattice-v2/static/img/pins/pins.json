@@ -2,6 +2,36 @@
  "design": 3,
  "seed": "SHARE",
  "skills": {
+  "angles": {
+   "pins": {
+    "angles-1.png": {
+     "bytes": 59658,
+     "model": "c31137b9596cfc66",
+     "png": "a053fcca85921aa8"
+    },
+    "angles-2.png": {
+     "bytes": 57062,
+     "model": "1c3b2c8e464b4af9",
+     "png": "7ee99af29bbedc6c"
+    }
+   },
+   "url": "/worksheets/geometry/angles/"
+  },
+  "area-and-perimeter": {
+   "pins": {
+    "area-and-perimeter-1.png": {
+     "bytes": 73665,
+     "model": "eda8b3e383e142c3",
+     "png": "0ab4e941de60a31b"
+    },
+    "area-and-perimeter-2.png": {
+     "bytes": 55994,
+     "model": "f3de9fc86fabbdbb",
+     "png": "db3e40a40d9512db"
+    }
+   },
+   "url": "/worksheets/geometry/area-and-perimeter/"
+  },
   "decimals": {
    "pins": {
     "decimals-1.png": {

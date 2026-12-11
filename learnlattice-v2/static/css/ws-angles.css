@@ -1,0 +1,102 @@
+/* Angles generator (/worksheets/geometry/angles/ and its online page). Loaded only there, after
+   worksheet-generator.css. The angle diagrams in the questions and worked solutions (drawn with their true angles:
+   known angles blue, x orange, a stepping-stone angle y purple, right angles as squares, equal sides ticked, parallel
+   lines arrowed), the step chips (static/js/worksheets/angles.js) and the animated hero
+   (layouts/partials/worksheets/visual-angles.html). Colours live on :root so printed sheets keep them. */
+:root{--an-ink:#1F2A2E;--an-g:#1F6FB2;--an-x:#D9480F;--an-y:#7B3FBF;--an-fill:#F1F6FB;--an-paper:#fff;
+  --an-rf:#7B3FBF;--an-rc:#0C8599;--an-re:#1F6FB2;--an-rk:#2E7A4C;--an-ok:#2E7A4C}
+html.dark .ws-preview--online{--an-ink:#E8EEF4;--an-g:#8CBDEB;--an-x:#FFA472;--an-y:#C4A3F0;--an-fill:#1B2634;--an-paper:#1e293b;
+  --an-rf:#C4A3F0;--an-rc:#66D9E8;--an-re:#8CBDEB;--an-rk:#8FD1A8;--an-ok:#8FD1A8}
+.wan-rf{--k:var(--an-rf)}.wan-rc{--k:var(--an-rc)}.wan-re{--k:var(--an-re)}.wan-rk{--k:var(--an-rk)}
+
+/* ── question: the ask, a hidden description for screen readers, the diagram, an answer line ── */
+.wan-q{display:block;white-space:normal;line-height:1.4}
+.wan-ask{display:block;font:700 .92em 'Atkinson Hyperlegible',sans-serif}
+.wan-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wan-al{display:none}
+.wan-d{display:block;width:auto;height:calc(var(--h)*.068em);max-width:100%;margin:.2em 0 0;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ws-qs li:has(.wan-q){position:relative;padding-bottom:2.2em}
+.ws-qs li:has(.wan-q) .ws-line{border-bottom:0;min-height:.5em}
+.ws-qs .wan-al{display:flex;align-items:baseline;gap:.35em;position:absolute;right:0;bottom:.45em;font:600 .86em 'Atkinson Hyperlegible',sans-serif;color:#5C6366}
+.ws-qs .wan-al::after{content:"";width:7em;border-bottom:1.5px solid #9AA5A8}
+.ws-oq .wan-d{height:calc(var(--h)*.09em)}
+.ws-sol-q .wan-d{display:none}
+.ws-sols .wan-d{height:calc(var(--h)*.075em)}
+.ws-key .wan-ans,.wan-ans{color:var(--an-ok);font-weight:700}
+
+/* the drawing */
+.wan-ln{stroke:var(--an-ink);stroke-width:2.2;stroke-linecap:round;fill:none}
+polygon.wan-ln{fill:var(--an-fill);stroke-linejoin:round}
+.wan-dot{fill:var(--an-ink)}
+.wan-tk,.wan-ar{stroke:var(--an-ink);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wan-a path{fill:none;stroke:var(--c);stroke-width:2.2}
+.wan-a path.wan-sq{stroke-linejoin:miter}
+.wan-a text{fill:var(--c);font-size:13px;font-weight:800;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--an-paper);stroke-width:3px}
+.wan-g{--c:var(--an-g)}.wan-x{--c:var(--an-x)}.wan-y{--c:var(--an-y)}
+.wan-x text{font-style:italic}
+
+/* ── worked solutions: a chip per step ── */
+.ws-sols ul:has(.wan-row){padding-left:1.1em;gap:.34em}
+.wan-row{display:grid;grid-template-columns:6.4em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wan-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;
+  background:color-mix(in srgb,var(--k,#5C6366) 15%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wan-line{white-space:normal}
+.wan-vis,.wan-fin{display:block}
+.wan-fin .ws-m{font-size:1.08em;font-weight:700}
+.wan-v{color:var(--an-ok);padding:0 .3em;border-radius:.35em;background:#DFF3E6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .ws-preview--online .wan-v{background:rgba(143,209,168,.16)}
+html.dark .ws-preview--online .wan-chip{background:color-mix(in srgb,var(--k) 18%,transparent)}
+@media screen and (prefers-reduced-motion:no-preference){
+  .ws-sols .wan-x path,.ws-oq .wan-x path{stroke-dasharray:120;animation:wan-draw .9s .15s both ease-out}
+}
+@keyframes wan-draw{from{stroke-dashoffset:120}}
+
+/* ── online, print ── */
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+@media print{
+  .wav{display:none}
+  #ws-print-root .wan-d{height:calc(var(--h)*.17mm)}
+  #ws-print-root .ws-qs li:has(.wan-q){padding-bottom:16pt}
+  #ws-print-root .wan-chip,#ws-print-root .wan-d,#ws-print-root .wan-v{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ── hero: the three angles of a triangle torn off and laid on a straight line ── */
+.wav{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--a:#1F6FB2;--b:#D9480F;--c:#2B9348;--p:#7B3FBF;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(123,63,191,.18);box-shadow:0 10px 30px rgba(123,63,191,.12)}
+html.dark .wav{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--a:#8CBDEB;--b:#FFA472;--c:#8FD1A8;--p:#C4A3F0;border-color:#334155;box-shadow:none}
+.wav-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wav-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--p);background:color-mix(in srgb,var(--p) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wav-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wav-svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}
+.wav-tri{fill:color-mix(in srgb,var(--p) 7%,transparent);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.wav-base{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.wav-w path{stroke:#fff;stroke-width:1.5}
+html.dark .wav-w path{stroke:#141c26}
+.wav-wa{fill:var(--a)}.wav-wb{fill:var(--b)}.wav-wc{fill:var(--c)}
+.wav-w{transform:var(--s);transition:transform 1.2s cubic-bezier(.5,0,.2,1)}
+.wav-w.on,.wav:not(.wav-js) .wav-w{transform:var(--e)}
+.wav-t{font:700 15px 'Atkinson Hyperlegible',sans-serif;fill:var(--ink);text-anchor:middle}
+.wav-ta{fill:var(--a)}.wav-tb{fill:var(--b)}.wav-tc{fill:var(--c)}
+.wav-eq{font:700 22px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wav-arc{fill:none;stroke:var(--p);stroke-width:3;stroke-dasharray:4 5}
+.wav-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wav-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--p)}
+html.dark .wav-k{color:#141c26}
+.wav-ca{color:var(--a)}.wav-cb{color:var(--b)}.wav-cc{color:var(--c)}
+.wav-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wav-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wav-btn:hover{border-color:var(--p)}
+.wav-btn:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.wav-btn--go{margin-left:auto;background:var(--p);border-color:var(--p);color:#fff}
+html.dark .wav-btn--go{color:#141c26}
+.wav:not(.wav-js) [data-cap]:not([data-cap="3"]){display:none}
+.wav-js [data-at]:not(.wav-w){opacity:0;transition:opacity .45s ease}
+.wav-js .on:not(.wav-w){opacity:1}
+.wav-js [data-cap]{display:none}
+.wav-js [data-cap].on{display:inline}
+.wav-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wav *{transition:none!important;animation:none!important}}
+
+/* Pinterest pins (tools/gen_pins.py renders the worked steps inside .pin): the finished frame */
+.pin .row .wan-d{height:150px}.pin .big .wan-d{display:none}.pin .steps .wan-d{height:170px}
+.pin .wan-row *{animation:none!important}

@@ -1,6 +1,4 @@
-/* Skill (Geometry, Grades 6–8): area and perimeter. Bronze rectangles, squares, right-angled triangles; silver
-triangles, parallelograms, trapezia, L-shapes; gold missing sides, frames, missing lengths, mixed units. Diagrams
-(SVG, aria-hidden, described in words) are to scale unless marked. Tests: tests/worksheets-area-and-perimeter.test.js */
+/* Skill (Geometry, Grades 6–8): area and perimeter. Tests and notes: tests/worksheets-area-and-perimeter.test.js */
 (()=>{
 'use strict';
 var L=typeof module!=='undefined'&&module.exports?require('./engine.js'):window.LLWS;
@@ -38,6 +36,7 @@ function draw(V,E,Hs,o){
   b+=`<polygon class="wap-hole" points="${Q.map(pt).join(' ')}"/>`+lab(Q[2],Q[3],h[4],'k',hc,1)+lab(Q[1],Q[2],h[5],'k',hc,1);}
  (o.sq||[]).forEach(i=>{var n=V.length;b+=corner(P[i],P[(i+1)%n],P[(i+n-1)%n]);});
  (o.tk||[]).forEach(i=>{var a=P[i],z=P[(i+1)%V.length],m=[(a[0]+z[0])/2,(a[1]+z[1])/2],d=Math.hypot(z[0]-a[0],z[1]-a[1]),n=[-(z[1]-a[1])/d*5,(z[0]-a[0])/d*5];b+=ln([f1(m[0]+n[0]),f1(m[1]+n[1])],[f1(m[0]-n[0]),f1(m[1]-n[1])],'wap-tk');});
+ if(o.in){var cx=P.reduce((t,p)=>t+p[0],0)/P.length,cy=P.reduce((t,p)=>t+p[1],0)/P.length,iw=o.in.length*3.3;BX.push([cx-iw,cy,cx+iw]);b+=`<text class="wap-in" x="${f1(cx)}" y="${f1(cy)}">${o.in}</text>`;}
  E.forEach(e=>{b+=lab(P[e[0]],P[(e[0]+1)%V.length],e[1],e[2]||'k',0,0,e[3]);});
  (Hs||[]).forEach(h=>{var a=S(h[0][0]),q=S(h[0][1]);b+=ln(a,q,'wap-h')+corner(q,a,S(h[0][1][0]>V[0][0]+.01?V[0]:V[1]))+lab(a,q,h[1],h[2],S(h[0][1][0]>V[1][0]||h[0][1][0]<(V[0][0]+V[1][0])/2?V[0]:V[1]),0,.65);});
  return svg(W,H,b,nds);
@@ -53,7 +52,7 @@ function make(z){
   V=[[0,0],[w,0],[w,h],[0,h]];E=k==='sq'?[[0,D(w)]]:[[0,D(w)],[3,D(h)]];if(k==='sq') o.tk=[0,1,2,3];
   txt=k==='sq'?`Each side is ${D(w)}.`:`It is ${D(w)} long and ${D(h)} wide.`;
   if(ask==='area'){A=w*h;R(k==='sq'?'area = side × side':'area = length × width',`${w} × ${h} = ${AS()}`);if(A<=60) o2.grid=[w,h];X.per=2*(w+h);}
-  else{A=2*(w+h);R('perimeter = add all four sides',`${w} + ${h} + ${w} + ${h} = ${D(A)}`);X.half=w+h;X.area=w*h;}
+  else{A=2*(w+h);R('perimeter = add all four sides',`${w} + ${h} + ${w} + ${h} = ${D(A)}`);X.half=w+h;X.area=w*h;X.one=w;}
  } else if(k==='rtri'){
   V=[[0,0],[b,0],[0,h]];E=[[0,D(b)],[2,D(h)]];o.sq=[0];if(z.c) E.push([1,D(z.c)]);A=b*h/2;
   txt=`The two shorter sides are ${D(b)} and ${D(h)}${z.c?`, and the longest side is ${D(z.c)}`:''}.`;
@@ -102,10 +101,9 @@ function make(z){
   V=[RC,RC,[[0,0],[g,0],[fx,v]],[[0,0],[g,0],[g+fx,v],[fx,v]],[[0,0],[z.b,0],[c+z.a,v],[c,v]],[[0,0],[v,0],[v,v],[0,v]]][f];
   E=[[[0,D(g)],[3,'?','x']],[[0,D(g)],[3,'?','x']],[[0,D(g)]],[[0,D(g)]],[[0,D(z.b)],[2,D(z.a)]],[[0,'?','x']]][f];
   if(f>1&&f<5) Hs=[[[[fx,v],[fx,0]],'?','x']];if(f===5) o.tk=[0,1,2,3];
-  txt=[`The rectangle has an area of ${AU}. Its width is ${D(g)}. Find its length.`,`The rectangle has a perimeter of ${D(q.per)}. Its width is ${D(g)}. Find its length.`,
-   `The triangle has an area of ${AU} and a base of ${D(g)}. Find its perpendicular height.`,`The parallelogram has an area of ${AU} and a base of ${D(g)}. Find its perpendicular height.`,
-   `The trapezium has an area of ${AU}. Its parallel sides are ${D(z.a)} and ${D(z.b)}. Find its perpendicular height.`,`The square has an area of ${AU}. Find the length of one side.`][f];
-  top=txt;
+  var sh=['rectangle','rectangle','triangle','parallelogram','trapezium','square'][f];o.in=f===1?'Perimeter = '+D(q.per):'Area = '+AU;
+  txt=`The ${sh} has ${f===1?'a perimeter of '+D(q.per):'an area of '+AU}${f===5?'':f===4?` and parallel sides of ${D(z.a)} and ${D(z.b)}`:` and a ${f<2?'width':'base'} of ${D(g)}`}.`;
+  top=`Find the ${f<2?'length':f>4?'length of one side':'perpendicular height'} of the ${sh}.`;
   R([`area = length × width, so length = area ÷ width`,`length + width = half the perimeter = ${q.per} ÷ 2 = ${g+v}`,`area = ½ × base × height, so height = 2 × area ÷ base`,
    `area = base × height, so height = area ÷ base`,`area = ½ × (a + b) × h, so h = area ÷ ½(a + b)`,`side × side = area, so side = √area`][f],
    [`${ar} ÷ ${g} = ${D(v)}`,`length = ${g+v} ${M} ${g} = ${D(v)}`,`2 × ${nf(ar)} ÷ ${g} = ${2*ar} ÷ ${g} = ${D(v)}`,`${ar} ÷ ${g} = ${D(v)}`,`½ × (${z.a} + ${z.b}) = ${(z.a+z.b)/2}, and ${nf(ar)} ÷ ${(z.a+z.b)/2} = ${D(v)}`,`√${ar} = ${D(v)}`][f],
@@ -115,7 +113,7 @@ function make(z){
   u=f2===1?'m':'cm';ask=f2===2?'perimeter':'area';V=[[0,0],[c1,0],[c1,c2],[0,c2]];E=[[0,l1],[3,l2]];
   A=[c1*c2,c1*c2/1e4,2*(c1+c2),c1*c2/100][f2];var au=ask==='area'?sq(u):u;
   txt=`It is ${l1} long and ${l2} wide.`;top=`Find the ${ask} of the rectangle in ${au}.`;
-  st.push(row('u','units',[`change to cm: ${l1} = ${c1} cm`,`change to metres: ${c1} cm = ${nf(c1/100)} m and ${c2} cm = ${nf(c2/100)} m`,`change to cm: ${l1} = ${c1} cm`,`change to cm: ${c1} mm = ${nf(c1/10)} cm and ${c2} mm = ${nf(c2/10)} cm`][f2]),
+  st.push(row('u','units',f2===1?`change to metres: ${c1} cm = ${nf(c1/100)} m and ${c2} cm = ${nf(c2/100)} m`:mm?`change to cm: ${c1} mm = ${nf(c1/10)} cm and ${c2} mm = ${nf(c2/10)} cm`:`change to cm: ${l1} = ${c1} cm`),
    row('c','work out',[`${c1} × ${c2} = `,`${nf(c1/100)} × ${nf(c2/100)} = `,`2 × (${c1} + ${c2}) = `,`${nf(c1/10)} × ${nf(c2/10)} = `][f2]+U(A,au)));
   X.raw=[c1/100*c2,c1*c2,2*(c1/100+c2),c1*c2][f2];X.k=[0,c1*c2/100,0,c1*c2/10][f2];
  }
@@ -123,9 +121,9 @@ function make(z){
  var au2=ask==='area'?sq(u):u,at=U(A,au2);q.u=u;q.au=au2;
  var pic=draw(V,E,Hs,o),sol=draw(V,E.map(e=>e[1]==='?'?[e[0],e[4]||D(A),'x',e[3]]:e),Hs.map(x=>x[1]==='?'?[x[0],D(A),'x']:x),Object.assign({},o,o2));
  st.push(vis(sol),{k:'ap',html:`<span class="wap-row wap-fin"><span class="ws-m">${ask} = <b class="wap-v">${at}</b></span></span>`});
- top=top||`Find the ${ask} of the ${NM[k]}.`;var rest=top===txt?'':' '+txt;
+ top=top||`Find the ${ask} of the ${NM[k]}.`;var rest=' '+txt;
  Object.assign(q,{answer:A,ask,text:top+rest,steps:st,answerText:at,equation:true,X,
-  html:`<span class="ws-m wap-q"><span class="wap-ask">${top}</span>${rest?`<span class="wap-sr">${rest}</span>`:''}${pic}<span class="wap-al">${ask[0].toUpperCase()+ask.slice(1)} =</span></span>`,
+  html:`<span class="ws-m wap-q"><span class="wap-ask">${top}</span><span class="wap-sr">${rest}</span>${pic}<span class="wap-al">${ask[0].toUpperCase()+ask.slice(1)} =</span></span>`,
   answerHtml:`<span class="ws-m wap-ans">${at}</span>`});
  q.check=s=>check(q,s);
  return q;
@@ -181,6 +179,7 @@ function diag(q,v){
  }
  if(e(X.area)) return 'That is the area. Perimeter is the distance around the edge: add the sides.';
  if(e(X.half)) return 'That adds only two of the sides. Go all the way round: every side once.';
+ if(e(X.one)) return 'That is one side. Go all the way round: add all four sides.';
  if(e(X.lab)) return 'Two sides have no label. Work them out from the sides opposite, then add all six.';
  if(e(X.four)) return 'Add every side: there are six, not four.';
  return 'Go round the shape and add every side once.';
