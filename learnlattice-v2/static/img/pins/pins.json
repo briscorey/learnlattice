@@ -2,35 +2,6 @@
  "design": 3,
  "seed": "SHARE",
  "skills": {
-  "circles": {
-   "pins": {
-    "circles-1.png": {
-     "bytes": 71617,
-     "model": "a6a2333c061f9e0b",
-     "png": "e9b0ea7d41a4e9de"
-    },
-    "circles-2.png": {
-     "bytes": 60809,
-     "model": "0e1ae8d1c7cc6438",
-     "png": "d15ff84f7ca0485d"
-    }
-   },
-   "url": "/worksheets/geometry/circles/"
-  "averages": {
-   "pins": {
-    "averages-1.png": {
-     "bytes": 75533,
-     "model": "ef8ed363c3caf53f",
-     "png": "0d8da6bf6ac016f0"
-    },
-    "averages-2.png": {
-     "bytes": 58910,
-     "model": "c57a8af35582891a",
-     "png": "f989a47b508c77d0"
-    }
-   },
-   "url": "/worksheets/statistics/averages/"
-  },
   "decimals": {
    "pins": {
     "decimals-1.png": {
@@ -226,35 +197,6 @@
    },
    "url": "/worksheets/number/percentages/"
   },
-  "pythagoras": {
-   "pins": {
-    "pythagoras-1.png": {
-     "bytes": 81786,
-     "model": "11da9d7082a62010",
-     "png": "1527894e70ad58c2"
-    },
-    "pythagoras-2.png": {
-     "bytes": 64358,
-     "model": "6b49d070480ead41",
-     "png": "4af7bc044fa57ab9"
-    }
-   },
-   "url": "/worksheets/geometry/pythagoras/"
-  "probability": {
-   "pins": {
-    "probability-1.png": {
-     "bytes": 76481,
-     "model": "523b5ace82d9279f",
-     "png": "ad22af846cc2f0c4"
-    },
-    "probability-2.png": {
-     "bytes": 64428,
-     "model": "14bb3b662c55a6c6",
-     "png": "ab44f2fb23184f15"
-    }
-   },
-   "url": "/worksheets/statistics/probability/"
-  },
   "ratio": {
    "pins": {
     "ratio-1.png": {
@@ -315,6 +257,51 @@
    },
    "url": "/worksheets/algebra/solving-equations/"
   },
+  "substitution": {
+   "pins": {
+    "substitution-1.png": {
+     "bytes": 63920,
+     "model": "ccda0d93d6b6e5bf",
+     "png": "e0a677f644a89320"
+    },
+    "substitution-2.png": {
+     "bytes": 56430,
+     "model": "e876eb218d2f9707",
+     "png": "8dc9f5dd90d759d0"
+    }
+   },
+   "url": "/worksheets/algebra/substitution/"
+  },
+  "circles": {
+   "pins": {
+    "circles-1.png": {
+     "bytes": 71617,
+     "model": "a6a2333c061f9e0b",
+     "png": "e9b0ea7d41a4e9de"
+    },
+    "circles-2.png": {
+     "bytes": 60809,
+     "model": "0e1ae8d1c7cc6438",
+     "png": "d15ff84f7ca0485d"
+    }
+   },
+   "url": "/worksheets/geometry/circles/"
+  },
+  "pythagoras": {
+   "pins": {
+    "pythagoras-1.png": {
+     "bytes": 81786,
+     "model": "11da9d7082a62010",
+     "png": "1527894e70ad58c2"
+    },
+    "pythagoras-2.png": {
+     "bytes": 64358,
+     "model": "6b49d070480ead41",
+     "png": "4af7bc044fa57ab9"
+    }
+   },
+   "url": "/worksheets/geometry/pythagoras/"
+  },
   "standard-form": {
    "pins": {
     "standard-form-1.png": {
@@ -345,20 +332,35 @@
    },
    "url": "/worksheets/algebra/straight-line-graphs/"
   },
-  "substitution": {
+  "averages": {
    "pins": {
-    "substitution-1.png": {
-     "bytes": 63920,
-     "model": "ccda0d93d6b6e5bf",
-     "png": "e0a677f644a89320"
+    "averages-1.png": {
+     "bytes": 75533,
+     "model": "ef8ed363c3caf53f",
+     "png": "0d8da6bf6ac016f0"
     },
-    "substitution-2.png": {
-     "bytes": 56430,
-     "model": "e876eb218d2f9707",
-     "png": "8dc9f5dd90d759d0"
+    "averages-2.png": {
+     "bytes": 58910,
+     "model": "c57a8af35582891a",
+     "png": "f989a47b508c77d0"
     }
    },
-   "url": "/worksheets/algebra/substitution/"
+   "url": "/worksheets/statistics/averages/"
+  },
+  "probability": {
+   "pins": {
+    "probability-1.png": {
+     "bytes": 76481,
+     "model": "523b5ace82d9279f",
+     "png": "ad22af846cc2f0c4"
+    },
+    "probability-2.png": {
+     "bytes": 64428,
+     "model": "14bb3b662c55a6c6",
+     "png": "ab44f2fb23184f15"
+    }
+   },
+   "url": "/worksheets/statistics/probability/"
   }
  }
 }

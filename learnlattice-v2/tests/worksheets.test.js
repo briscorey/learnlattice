@@ -224,7 +224,6 @@ ok(Buffer.byteLength(src[0]) <= 36 * 1024, `size: engine.js is ${Buffer.byteLeng
 // the walk from the origin) and carries its own reader for y = mx + c answers (fractions, decimals, either order);
 // tests/worksheets-straight-line-graphs.test.js holds it to 20 KB too.
 const SKILL_KB = { 'rearranging-formulas.js': 21, 'fractions.js': 20, 'decimals.js': 20, 'negative-numbers.js': 18, 'factors-and-multiples.js': 20, 'straight-line-graphs.js': 20 };   // factors: four kinds of diagram
-const SKILL_KB = { 'rearranging-formulas.js': 21, 'fractions.js': 20, 'decimals.js': 20, 'negative-numbers.js': 18, 'factors-and-multiples.js': 20 };   // factors: four kinds of diagram
 // averages.js draws dot plots, stem-and-leaf diagrams, value tiles and tables that grow an f × x column; probability.js
 // draws bags of counters, spinners, the probability scale and sample space grids. Their own tests hold them to 20 KB.
 Object.assign(SKILL_KB, { 'averages.js': 20, 'probability.js': 20 });

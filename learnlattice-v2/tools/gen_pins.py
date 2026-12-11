@@ -101,7 +101,6 @@ COPY = {
 }
 # Pinterest board for each branch in data/worksheets.yaml (Mixed revision is algebra revision)
 BRANCH_BOARD = {"Number": "Middle school math: fractions, percent and ratio", "Geometry": "Middle school geometry"}
-BRANCH_BOARD = {"Number": "Middle school math: fractions, percent and ratio"}
 # Statistics and probability (averages, probability)
 COPY.update({
     "averages": {"how": "Order it, find the middle", "short": True, "keywords": "mean median mode range, measures of center, dot plots, stem and leaf, frequency tables, grouped data",
