@@ -44,8 +44,10 @@
   {{- range $spots }}
     <figure class="ag-spot" id="art-{{ . }}">
       <div class="ag-pair">
-        <div class="art-light">{{ partial "art.html" (dict "name" . "page" $) }}</div>
-        <div class="art-dark">{{ partial "art.html" (dict "name" . "page" $) }}</div>
+        {{- /* the dark copy re-uses the light one through <use> (it inherits the dark palette), so each spot is inlined once: keeps the page in its size budget */}}
+        {{- $svg := partial "art.html" (dict "name" . "page" $) }}{{ $vb := index (findRESubmatch `viewBox="([^"]+)"` $svg 1) 0 1 }}
+        <div class="art-light">{{ replaceRE `<svg class="art ` (printf `<svg id="ag-svg-%s" class="art ` .) $svg 1 | safeHTML }}</div>
+        <div class="art-dark"><svg class="art" viewBox="{{ $vb }}" aria-hidden="true" focusable="false"><use href="#ag-svg-{{ . }}"/></svg></div>
       </div>
       <figcaption><b>{{ . }}</b><code>{{ printf `{{ partial "art.html" (dict "name" %q "page" .) }}` . }}</code><span>source art/spots/{{ . }}.py</span></figcaption>
     </figure>

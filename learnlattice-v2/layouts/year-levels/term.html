@@ -50,7 +50,9 @@
 
 {{/* ── HERO ── */}}
 <section class="gl-hero">
-  <div class="gl-hero-inner">
+  <div class="gl-hero-inner k-flow">
+    {{- $gArt := printf "grade-%s" (replaceRE `\D` "" $gradeTitle) }}
+    {{- if templates.Exists (printf "partials/art/%s.html" $gArt) }}{{ partial "art.html" (dict "name" $gArt "class" "k-float-art" "page" .) }}{{ end }}
     <div class="gl-hero-kicker">MYP Year Level Collection</div>
     <h1>{{ $gradeTitle }}</h1>
     <p class="gl-hero-stat"><strong>{{ $totalCount }}</strong> resources across <strong>{{ len $activeSubjects }}</strong> subjects</p>
