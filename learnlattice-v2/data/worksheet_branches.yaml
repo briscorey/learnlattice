@@ -7,7 +7,8 @@
 #   key:     colour class b-<key> (static/css/maths-hub.css: number-sense blue, algebra purple, geometry green,
 #            statistics pink), the same colours as the maths branch hubs
 #   colour:  the same colour as a hex value, for the header menu dots
-#   icon:    branch illustration id (layouts/partials/worksheets/icon.html)
+#   icon:    branch icon id (layouts/partials/worksheets/icon.html): pill tabs, rows, header menu
+#   art:     branch spot illustration (layouts/partials/art/<art>.html, from art/spots/): hub tiles and branch hero
 #   symbols: the floating symbols in the hero of the branch's generator pages
 #   topics:  display order of the topic groups; topics not listed here follow in data order
 #   start:   "Not sure? Start with ..." (a skill id; skipped while that skill is not live)
@@ -19,6 +20,7 @@ branches:
     key: number-sense
     colour: "#1F6FB2"
     icon: number
+    art: number
     symbols: ["%", ":", "½", "×", "÷", "="]
     topics: ["Fractions, decimals and percentages", "Whole numbers and negatives", "Ratio", "Powers and standard form"]
     start: fractions
@@ -29,6 +31,7 @@ branches:
     key: algebra
     colour: "#7B3FBF"
     icon: algebra
+    art: algebra
     symbols: ["𝑥", "( )", "×", "−", "²", "="]
     topics: ["Expressions", "Equations and inequalities", "Sequences and graphs", "Formulas", "Mixed revision"]
     start: simplifying-expressions
@@ -38,6 +41,7 @@ branches:
     key: geometry
     colour: "#2E7A4C"
     icon: geometry
+    art: geometry
     symbols: ["∠", "°", "π", "△", "²", "="]
     topics: ["Angles", "Area and perimeter", "Circles", "Triangles"]
     start: angles
@@ -48,6 +52,7 @@ branches:
     key: statistics
     colour: "#C0186A"
     icon: statistics
+    art: statistics
     symbols: ["x̄", "%", "½", "Σ", "P", "="]
     topics: ["Averages", "Probability"]
     start: averages

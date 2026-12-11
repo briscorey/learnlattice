@@ -65,3 +65,37 @@ html.dark, .art-dark {
   .art-float, .art-sway, .art-orbit, .art-pulse, .art-blink, .art-bubble { animation: none !important; }
   .art-bubble { opacity: 1; }
 }
+
+/* ==== Agent J: subject and maths-branch illustrations (layouts/partials/subject-art.html) ==== */
+/* subject pages (/subjects/physics/ ...): the spot sits to the right of the title, the count below the copy */
+.subj-hero .subj-hero-inner.has-art { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "copy art" "stats art"; align-items: center; column-gap: 32px; row-gap: 12px; }
+.subj-hero-inner.has-art .subj-hero-left { grid-area: copy; }
+.subj-hero-inner.has-art .subj-hero-stats { grid-area: stats; align-self: start; }
+.subj-hero-art { grid-area: art; width: 250px; margin: -14px 0 -18px; }
+.subj-hero-art .art { max-width: none; }
+@media (max-width: 720px) {
+  .subj-hero .subj-hero-inner.has-art { grid-template-areas: "copy copy" "stats art"; column-gap: 12px; }
+  .subj-hero-inner.has-art .subj-hero-stats { align-self: end; padding-bottom: 6px; }
+  .subj-hero-art { width: 150px; margin: -6px -4px -10px 0; }
+}
+/* /subjects/: each subject card opens with its illustration */
+.taxonomy-card--art { display: flex; flex-direction: column; }
+.taxonomy-card-art { width: 200px; max-width: 86%; margin: -10px 0 6px -10px; }
+.taxonomy-card-art .art { max-width: none; }
+/* Mathematics hub branch tiles and the branch hub hero (sizes are also inline there: those pages load this file late) */
+.mh-branch-art .art, .mh-branch-hero-art .art { max-width: none; }
+@media (max-width: 560px) { .mh-branch-hero-art { width: 180px !important; } }
+/* /worksheets/ branch tiles: the spot replaces the icon square */
+.wsf-tile-spot { display: block; width: 150px; margin: -8px 0 -4px -10px; position: relative; z-index: 1; }
+.wsf-tile-spot .art { max-width: none; }
+.wsf-tile--art::after { opacity: .07; }
+@media (max-width: 560px) { .wsf-tile-spot { width: 112px; margin: -6px 0 -2px -8px; } }
+/* /worksheets/<branch>/ hero: the spot sits at the right, the copy keeps the left */
+.wsb-hero.wsb-hero--art { grid-template-columns: minmax(0, 1fr) auto; padding-right: 20px; }
+.wsb-hero--art > :not(.wsb-hero-spot) { grid-column: 1; }
+.wsb-hero-spot { grid-column: 2; grid-row: 1 / span 4; width: 230px; position: relative; z-index: 1; margin: -10px 0 -14px; }
+.wsb-hero-spot .art { max-width: none; }
+@media (max-width: 720px) {
+  .wsb-hero.wsb-hero--art { grid-template-columns: minmax(0, 1fr); }
+  .wsb-hero-spot { grid-column: 1; grid-row: auto; order: -1; width: 160px; margin: -8px 0 -6px -6px; }
+}

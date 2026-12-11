@@ -58,8 +58,9 @@
       {{- range $B.branches }}
       {{- $n := partialCached "worksheets/branch-count.html" . .name }}
       {{- $groups := partial "worksheets/branch-skills.html" . }}
-      <a class="wsf-tile b-{{ .key }}" href="/worksheets/{{ .dir }}/">
-        <span class="wsf-tile-art" aria-hidden="true">{{ partial "worksheets/icon.html" (dict "id" .icon) }}</span>
+      <a class="wsf-tile b-{{ .key }}{{ with .art }} wsf-tile--art{{ end }}" href="/worksheets/{{ .dir }}/">
+        {{- with .art }}<span class="wsf-tile-spot">{{ partial "art-use.html" (dict "name" . "page" $) }}</span>
+        {{- else }}<span class="wsf-tile-art" aria-hidden="true">{{ partial "worksheets/icon.html" (dict "id" .icon) }}</span>{{ end }}
         <span class="wsf-tile-n">{{ if $n }}{{ $n }} generator{{ if ne $n 1 }}s{{ end }}{{ else }}Coming soon{{ end }}</span>
         <b class="wsf-tile-t">{{ .name }}</b>
         <span class="wsf-tile-topics">

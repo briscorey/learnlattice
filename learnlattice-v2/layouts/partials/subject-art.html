@@ -1,0 +1,9 @@
+{{- /* The ink + wash spot illustration for a subject or maths branch: returns its name in layouts/partials/art/, or "".
+       Input: a key or title ("physics", "Earth Science", "number-sense", "Statistics & Probability", ...).
+       Used by the subject pages, /subjects/, the Mathematics hub and the maths branch hubs (docs/art-direction.md). */ -}}
+{{- $k := . | lower | replaceRE `\s*&\s*.*$` "" | urlize -}}
+{{- $alias := dict "number-sense" "number" "statistics-and-probability" "statistics" "fractions-and-ratios" "fractions" -}}
+{{- with index $alias $k }}{{ $k = . }}{{ end -}}
+{{- $name := "" -}}
+{{- if and $k (templates.Exists (printf "partials/art/%s.html" $k)) -}}{{- $name = $k -}}{{- end -}}
+{{- return $name -}}

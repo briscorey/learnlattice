@@ -34,7 +34,7 @@
   </div>
   <div class="mh-hero-art mh-branches" role="navigation" aria-label="Maths topics">
     {{- range $branches }}{{ $k := .k }}{{ $n := 0 }}{{ range $items }}{{ if eq .info.branch $k }}{{ $n = add $n 1 }}{{ end }}{{ end }}
-    <a class="mh-branch b-{{ .k }}" href="/subjects/{{ .k }}/"><span class="mh-branch-i" aria-hidden="true">{{ .i }}</span><b>{{ .n }}</b><span>{{ .d }}</span><em>{{ $n }}</em></a>
+    <a class="mh-branch b-{{ .k }}" href="/subjects/{{ .k }}/">{{ with partial "subject-art.html" .k }}<span class="mh-branch-art" style="display:block;width:116px;margin:-8px 0 0 -8px">{{ partial "art.html" (dict "name" . "page" $) }}</span>{{ else }}<span class="mh-branch-i" aria-hidden="true">{{ .i }}</span>{{ end }}<b>{{ .n }}</b><span>{{ .d }}</span><em>{{ $n }}</em></a>
     {{- end }}
   </div>
 </section>

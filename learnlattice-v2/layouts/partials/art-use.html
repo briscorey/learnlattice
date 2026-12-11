@@ -1,0 +1,19 @@
+{{- /*
+  A spot illustration by reference: the same picture as partial "art.html", but drawn with <use> from its own small,
+  fingerprinted SVG file (/art/<name>.<hash>.svg, built here from layouts/partials/art/<name>.html), so a page that
+  shows several spots stays inside its HTML byte budget (e.g. the /worksheets/ hub tiles). The file is cached across
+  pages. Same arguments as art.html: (dict "name" "number" "class" "art-md" "title" "..." "page" .).
+  Prefer art.html (inline) for one hero picture: it paints with the page, without a request.
+*/ -}}
+{{- $name := .name -}}
+{{- $src := printf "layouts/partials/art/%s.html" $name -}}
+{{- if not (fileExists $src) -}}{{- errorf "art-use.html: no illustration %q (expected %s)" $name $src -}}{{- end -}}
+{{- $raw := os.ReadFile $src -}}
+{{- $m := index (findRESubmatch `(?s)<svg class="(art art-[^"{]*?)\{\{[^>]*?viewBox="([^"]+)".*?aria-hidden="true">\{\{ end \}\}(.*)</svg>` $raw 1) 0 -}}
+{{- if not $m -}}{{- errorf "art-use.html: cannot read the generated SVG in %s" $src -}}{{- end -}}
+{{- $cls := index $m 1 -}}{{- $vb := index $m 2 -}}
+{{- $file := printf `<svg xmlns="http://www.w3.org/2000/svg"><symbol id="%s" viewBox="%s" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">%s</symbol></svg>` $name $vb (index $m 3) -}}
+{{- $res := resources.FromString (printf "art/%s.svg" $name) $file | fingerprint "sha256" -}}
+{{- partial "art-css.html" .page -}}
+<svg class="{{ $cls }}{{ with .class }} {{ . }}{{ end }}" viewBox="{{ $vb }}" focusable="false"{{ with .title }} role="img" aria-label="{{ . }}"><title>{{ . }}</title>{{ else }} aria-hidden="true">{{ end }}<use href="{{ $res.RelPermalink }}#{{ $name }}"/></svg>
+{{- /**/ -}}

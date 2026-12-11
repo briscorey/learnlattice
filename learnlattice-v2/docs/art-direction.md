@@ -56,6 +56,12 @@ Never edit generated files by hand: CI fails when they differ from `art/`.
   fluid below that.
 - `title`: only when the picture carries meaning; it becomes `role="img"` + `<title>`. Otherwise the art is
   `aria-hidden="true"`. Never put the title text inside the drawing.
+- **Several spots on one page** (hub tiles, galleries): `{{ partial "art-use.html" (dict "name" "number" "page" .) }}`
+  takes the same arguments but draws the spot with `<use>` from a small fingerprinted file (`/art/<name>.<hash>.svg`,
+  built by Hugo from the same partial), so the page stays inside its HTML budget. One hero picture: use `art.html`.
+- **Subjects and maths branches**: `partial "subject-art.html" "Earth Science"` returns the spot's name for a subject key or
+  title (`number-sense` -> `number`, `Statistics & Probability` -> `statistics`), or "" when there is none. The
+  worksheet branches name theirs in `data/worksheet_branches.yaml` (`art:`).
 - `page`: pass the page so `static/css/art.css` is linked once (non-blocking on pages with critical CSS). A layout
   can put `{{ partial "art-css.html" . }}` in its `head` block instead.
 - Icons colour themselves from context: ink = `color` (default `--ink-pen`), wash = `--icon-wash`, else

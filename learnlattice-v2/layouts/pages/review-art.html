@@ -44,8 +44,10 @@
   {{- range $spots }}
     <figure class="ag-spot" id="art-{{ . }}">
       <div class="ag-pair">
-        <div class="art-light">{{ partial "art.html" (dict "name" . "page" $) }}</div>
-        <div class="art-dark">{{ partial "art.html" (dict "name" . "page" $) }}</div>
+        {{- /* by reference (partial art-use.html: one small cached SVG file per spot), so the page stays inside its
+               byte budget however many spots the site gets; the pixels are the same as the inline art.html */}}
+        <div class="art-light">{{ partial "art-use.html" (dict "name" . "page" $) }}</div>
+        <div class="art-dark">{{ partial "art-use.html" (dict "name" . "page" $) }}</div>
       </div>
       <figcaption><b>{{ . }}</b><code>{{ printf `{{ partial "art.html" (dict "name" %q "page" .) }}` . }}</code><span>source art/spots/{{ . }}.py</span></figcaption>
     </figure>
