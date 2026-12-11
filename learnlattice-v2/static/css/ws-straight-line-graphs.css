@@ -54,7 +54,7 @@ html.dark .ws-preview--online{--sl-run:#FFA472;--sl-rise:#8CBDEB;--sl-m:#C4A3F0;
 .ws-oq .wsl-g{width:min(100%,250px);margin-top:8px}
 .ws-oq .wsl-q{font-size:18px}
 .ws-sol-q .wsl-g{display:none}
-.ws-sol-q .wsl-tab{font-size:.8em}
+.ws-sol-q:has(.wsl-tab){flex-wrap:wrap}.ws-sol-q .wsl-tab{font-size:.8em;flex-basis:100%;margin-left:2.4em}
 
 /* ── worked solutions: a chip per step ── */
 .ws-sols ul:has(.wsl-row){padding-left:1.1em;gap:.34em}
@@ -75,7 +75,9 @@ html.dark .ws-preview--online .wsl-chip{background:color-mix(in srgb,var(--k) 18
 .ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
 @media print{
   .wlv{display:none}
-  #ws-print-root .ws-qs .wsl-g{width:30mm}
+  #ws-print-root .ws-qs .wsl-g{float:right;width:24mm;margin:0 0 0 2mm}
+  #ws-print-root .ws-qs:has(.wsl-g) .ws-line{min-height:4pt}
+  #ws-print-root .ws-qs .wsl-tab{font-size:.74em}
   #ws-print-root .wsl-vis .wsl-g{width:42mm}
   #ws-print-root .ws-qs:has(.wsl-g) li{padding-bottom:3pt}
 }

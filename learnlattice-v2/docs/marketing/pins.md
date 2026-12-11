@@ -404,12 +404,12 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 
 ### straight-line-graphs-1.png
 
-![Straight-line graphs worksheet generator: a bronze, silver and gold question with answers, for example solve Complete the table of values for y = 2x − 2. x: 0, 1, 2, 3, 4. y: −2, ?, ?, ?, ?, so 0, 2, 4, 6](../../static/img/pins/straight-line-graphs-1.png)
+![Straight-line graphs worksheet generator: a bronze, silver and gold question with answers, for example solve Complete the table of values for y = 2x + 5. x: 0, 1, 2, 3, 4. y: 5, ?, ?, ?, ?, so 7, 9, 11, 13](../../static/img/pins/straight-line-graphs-1.png)
 
 - **Title** (74/100): Free Straight-line Graphs Worksheet Generator with Answer Key (Grades 7–9)
-- **Description** (499/500): Free straight-line graphs worksheets in one click, at three levels (Bronze: Coordinates, tables, is it on the line?; Silver: Gradient from a graph or two points, y = mx + c; Gold: Through two points, parallel lines, 2y = 6x + 4). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve Complete the table of values for y = 2x − 2. x: 0, 1, 2, 3, 4. y: −2, ?, ?, ?, ?, so 0, 2, 4, 6. Grades 7–9. MYP Years.
+- **Description** (494/500): Free straight-line graphs worksheets in one click, at three levels (Bronze: Coordinates, tables, is it on the line?; Silver: Gradient from a graph or two points, y = mx + c; Gold: Through two points, parallel lines, 2y = 6x + 4). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve Complete the table of values for y = 2x + 5. x: 0, 1, 2, 3, 4. y: 5, ?, ?, ?, ?, so 7, 9, 11, 13. Grades 7–9. MYP.
 - **Link:** https://learnlattice.org/worksheets/algebra/straight-line-graphs/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=straight-line-graphs-1
-- **Alt text:** Straight-line graphs worksheet generator: a bronze, silver and gold question with answers, for example solve Complete the table of values for y = 2x − 2. x: 0, 1, 2, 3, 4. y: −2, ?, ?, ?, ?, so 0, 2, 4, 6
+- **Alt text:** Straight-line graphs worksheet generator: a bronze, silver and gold question with answers, for example solve Complete the table of values for y = 2x + 5. x: 0, 1, 2, 3, 4. y: 5, ?, ?, ?, ?, so 7, 9, 11, 13
 - **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
 
 ### straight-line-graphs-2.png

@@ -183,7 +183,7 @@ const W=(w,mk)=>({w,make:mk}),nz=(r,lo,hi)=>{var v=r.int(lo,hi);return v||hi;};
 var levels={
   bronze:{label:'Bronze',templates:[
     W(3,r=>{var x=r.int(-5,5),y=r.int(-5,5);return x||y?{k:'co',x,y,l:r.int(0,15)}:null;}),
-    W(3,r=>({k:'tb',m:r()<0.75?r.int(1,4):-r.int(1,3),c:nz(r,-5,5),x0:r.int(-2,0)})),
+    W(3,r=>({k:'tb',m:r()<0.75?r.int(2,4):-r.int(1,3),c:nz(r,-5,5),x0:r.int(-2,0)})),
     W(2,r=>({k:'on',m:nz(r,-3,4),c:nz(r,-5,5),x:r.int(-3,4),d:r()<0.5?0:r.pick([-2,-1,1,2])}))
   ]},
   silver:{label:'Silver',templates:[
