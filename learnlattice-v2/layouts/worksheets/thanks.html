@@ -1,6 +1,6 @@
 {{- /* /worksheets/thanks/: where the starter pack sign-up form takes this tab (static/js/worksheets/signup.js), while
        Buttondown's confirmation opens in a new tab. noindex (front matter); no ads, no forms, no third-party scripts. */ -}}
-{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-offers.css?v=20261206a">{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/maths-hub.css" "/css/maths-hub.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-generator.css" "/css/worksheet-generator.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-offers.css" "/css/worksheet-offers.css" }}">{{ end }}
 {{ define "main" }}
 {{- $sp := site.Data.shop.sample_pack -}}
 {{- $meta := site.Data.worksheets_sample_pack -}}

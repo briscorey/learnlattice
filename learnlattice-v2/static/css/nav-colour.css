@@ -24,6 +24,19 @@ html.dark .nav-dd-icon{background:color-mix(in srgb,var(--dd) 22%,#1e293b)}
 html.dark .nav-dd-feature{background:linear-gradient(150deg,rgba(243,154,196,.14),rgba(140,189,235,.12));border-color:#334155;color:#e2e8f0}
 html.dark .nav-dd-feature img{border-color:#1e293b}
 
+/* worksheet generators band in the Mathematics menu (layouts/partials/worksheets/nav-menu.html) */
+.nav-dd-ws{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;padding:8px 6px 2px;border-top:1px dashed var(--border)}
+nav .nav-dd-ws-head{flex:1 1 220px}
+.nav-dd-icon .wsi{width:21px;height:21px;color:var(--dd)}
+.nav-dd-ws-br{display:grid;grid-template-columns:repeat(4,auto);gap:6px}
+nav .nav-dd-ws-br a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--ink);
+  border:1.5px solid color-mix(in srgb,var(--dd) 30%,transparent);background:color-mix(in srgb,var(--dd) 7%,transparent);white-space:nowrap;transition:background .15s,border-color .15s}
+nav .nav-dd-ws-br a:hover,nav .nav-dd-ws-br a:focus-visible{border-color:var(--dd);background:color-mix(in srgb,var(--dd) 15%,transparent)}
+.nav-dd-ws-br i{width:10px;height:10px;border-radius:50%;background:var(--dd);flex:none}
+.nav-dd-ws-br small{font-size:11.5px;font-weight:700;color:var(--dd);padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--dd) 12%,transparent)}
+html.dark .nav-dd-ws-br small{color:#e2e8f0}
+@media (max-width:768px){.nav-dd-ws{padding-right:0}.nav-dd-ws-br{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%}nav .nav-dd-ws-br a{min-width:0}nav .nav-dd-ws-br a{justify-content:flex-start}.nav-dd-ws-br small{margin-left:auto}}
+
 @media (min-width:769px){
   nav .nav-dropdown{transform:translateX(calc(-50% + var(--dd-shift)))!important;padding:14px 10px 10px!important;overflow:hidden}
   nav .nav-dropdown::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#C0186A,#7B3FBF,#1F6FB2,#2E7A4C)}

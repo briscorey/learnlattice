@@ -1,0 +1,60 @@
+# The four branches of the worksheet generators (/worksheets/ finder, branch pages, header menu, "More in" strip).
+# A skill joins a branch through `branch:` in data/worksheets.yaml; nothing here lists skills, so new generators
+# slot in by themselves. Order here = order of the tiles, the pill tabs and the header menu.
+#   name:    the `branch:` value in data/worksheets.yaml (also: extra branch values shown with this one)
+#   short:   label on pills and in the header menu
+#   dir:     URL folder, /worksheets/<dir>/ (content/worksheets/<dir>/_index.md is the branch page)
+#   key:     colour class b-<key> (static/css/maths-hub.css: number-sense blue, algebra purple, geometry green,
+#            statistics pink), the same colours as the maths branch hubs
+#   colour:  the same colour as a hex value, for the header menu dots
+#   icon:    branch illustration id (layouts/partials/worksheets/icon.html)
+#   symbols: the floating symbols in the hero of the branch's generator pages
+#   topics:  display order of the topic groups; topics not listed here follow in data order
+#   start:   "Not sure? Start with ..." (a skill id; skipped while that skill is not live)
+#   planned: shown on an empty branch as "coming soon" topics (never links)
+branches:
+  - name: Number
+    short: Number
+    dir: number
+    key: number-sense
+    colour: "#1F6FB2"
+    icon: number
+    symbols: ["%", ":", "½", "×", "÷", "="]
+    topics: ["Fractions, decimals and percentages", "Whole numbers and negatives", "Ratio", "Powers and standard form"]
+    start: fractions
+  - name: Algebra
+    also: ["Mixed revision"]
+    short: Algebra
+    dir: algebra
+    key: algebra
+    colour: "#7B3FBF"
+    icon: algebra
+    symbols: ["𝑥", "( )", "×", "−", "²", "="]
+    topics: ["Expressions", "Equations and inequalities", "Sequences and graphs", "Formulas", "Mixed revision"]
+    start: simplifying-expressions
+  - name: Geometry
+    short: Geometry
+    dir: geometry
+    key: geometry
+    colour: "#2E7A4C"
+    icon: geometry
+    symbols: ["∠", "°", "π", "△", "²", "="]
+    topics: ["Angles", "Area and perimeter", "Circles", "Triangles"]
+    start: angles
+    planned: ["Angles", "Area and perimeter", "Circles", "Pythagoras"]
+  - name: Statistics and probability
+    short: Statistics
+    dir: statistics
+    key: statistics
+    colour: "#C0186A"
+    icon: statistics
+    symbols: ["x̄", "%", "½", "Σ", "P", "="]
+    topics: ["Averages", "Probability"]
+    start: averages
+    planned: ["Averages", "Probability"]
+
+# "Most used" row on /worksheets/ (max 4; only live skills are shown)
+most_used: [percentages, solving-equations, expanding-brackets, fractions]
+
+# Grade chips of the finder
+grades: [6, 7, 8, 9]

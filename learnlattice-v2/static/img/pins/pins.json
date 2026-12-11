@@ -2,6 +2,66 @@
  "design": 3,
  "seed": "SHARE",
  "skills": {
+  "angles": {
+   "pins": {
+    "angles-1.png": {
+     "bytes": 60522,
+     "model": "b23727b571187134",
+     "png": "0257849574da4375"
+    },
+    "angles-2.png": {
+     "bytes": 57278,
+     "model": "87ac8c3d32f853af",
+     "png": "ef6a86a2e50e8ea2"
+    }
+   },
+   "url": "/worksheets/geometry/angles/"
+  },
+  "area-and-perimeter": {
+   "pins": {
+    "area-and-perimeter-1.png": {
+     "bytes": 73790,
+     "model": "8b87b3d95256c02b",
+     "png": "263783cad8492a71"
+    },
+    "area-and-perimeter-2.png": {
+     "bytes": 55741,
+     "model": "3dad67d87ed7b6cf",
+     "png": "64dc41e2d0fea5d8"
+    }
+   },
+   "url": "/worksheets/geometry/area-and-perimeter/"
+  },
+  "averages": {
+   "pins": {
+    "averages-1.png": {
+     "bytes": 75471,
+     "model": "fc52fec50f9e291c",
+     "png": "3e254c552dae8979"
+    },
+    "averages-2.png": {
+     "bytes": 59276,
+     "model": "360253bb58375c14",
+     "png": "65831cd9effd8726"
+    }
+   },
+   "url": "/worksheets/statistics/averages/"
+  },
+  "circles": {
+   "pins": {
+    "circles-1.png": {
+     "bytes": 71617,
+     "model": "a6a2333c061f9e0b",
+     "png": "e9b0ea7d41a4e9de"
+    },
+    "circles-2.png": {
+     "bytes": 60809,
+     "model": "0e1ae8d1c7cc6438",
+     "png": "d15ff84f7ca0485d"
+    }
+   },
+   "url": "/worksheets/geometry/circles/"
+  },
   "decimals": {
    "pins": {
     "decimals-1.png": {
@@ -197,6 +257,36 @@
    },
    "url": "/worksheets/number/percentages/"
   },
+  "probability": {
+   "pins": {
+    "probability-1.png": {
+     "bytes": 76149,
+     "model": "c21b0873f97d1a23",
+     "png": "dddd1e6c66ff219f"
+    },
+    "probability-2.png": {
+     "bytes": 64604,
+     "model": "8c77f938f6a4fdf7",
+     "png": "55f25fe8e85229f4"
+    }
+   },
+   "url": "/worksheets/statistics/probability/"
+  },
+  "pythagoras": {
+   "pins": {
+    "pythagoras-1.png": {
+     "bytes": 81786,
+     "model": "11da9d7082a62010",
+     "png": "1527894e70ad58c2"
+    },
+    "pythagoras-2.png": {
+     "bytes": 64358,
+     "model": "6b49d070480ead41",
+     "png": "4af7bc044fa57ab9"
+    }
+   },
+   "url": "/worksheets/geometry/pythagoras/"
+  },
   "ratio": {
    "pins": {
     "ratio-1.png": {
@@ -256,6 +346,36 @@
     }
    },
    "url": "/worksheets/algebra/solving-equations/"
+  },
+  "standard-form": {
+   "pins": {
+    "standard-form-1.png": {
+     "bytes": 74046,
+     "model": "cc113b0e559ccab3",
+     "png": "606e090694070f54"
+    },
+    "standard-form-2.png": {
+     "bytes": 64964,
+     "model": "dac7289a0d6a27ac",
+     "png": "1190922005aa2489"
+    }
+   },
+   "url": "/worksheets/number/standard-form/"
+  },
+  "straight-line-graphs": {
+   "pins": {
+    "straight-line-graphs-1.png": {
+     "bytes": 72754,
+     "model": "42077c06cd6285ff",
+     "png": "4b322d810ad8feb9"
+    },
+    "straight-line-graphs-2.png": {
+     "bytes": 63972,
+     "model": "01289b81020f9684",
+     "png": "d541fb9d6dfa7d76"
+    }
+   },
+   "url": "/worksheets/algebra/straight-line-graphs/"
   },
   "substitution": {
    "pins": {

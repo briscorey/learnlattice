@@ -1,0 +1,7 @@
+{{- /* worksheets/branch-of.html: the branch (data/worksheet_branches.yaml) of a `branch:` value from data/worksheets.yaml.
+       Call: partial "worksheets/branch-of.html" "Geometry". Returns the branch dict, or the Algebra branch for an
+       unknown name (so a typo still renders, in purple). */ -}}
+{{- $in := . -}}{{- $all := site.Data.worksheet_branches.branches -}}
+{{- $r := index $all 1 -}}
+{{- range $all }}{{ if or (eq .name $in) (in (.also | default slice) $in) }}{{ $r = . }}{{ end }}{{ end -}}
+{{- return $r -}}

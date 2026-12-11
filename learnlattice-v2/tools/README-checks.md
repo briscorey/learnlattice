@@ -218,7 +218,8 @@ rebuild identically, versions differ (the engine never lets version B, C or D re
 `x^2`, `x²`) and rejects wrong ones, including the classic mistakes (3(x + 2) = 3x + 2 gets "multiply every term";
 the brackets still there; right value but not simplified), 4,000 fuzzed inputs never crash it, the engine plus
 skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, `fractions.js` at 20 KB because it draws its own fraction bars and area models, and `factors-and-multiples.js` at 20 KB for its factor trees, Venn diagrams, rainbows and hops: `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
-skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, `fractions.js` at 20 KB because it draws its own fraction bars and area models, `decimals.js` at 20 KB (place-value columns, the bus stop, decimal-place tiles) and `negative-numbers.js` at 18 KB (SVG number lines, counters, the sign table): `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
+skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, `fractions.js` at 20 KB because it draws its own fraction bars and area models, `averages.js` and `probability.js` at 20 KB (dot plots, stem-and-leaf, bags, spinners, sample space grids), `decimals.js` at 20 KB (place-value columns, the bus stop, decimal-place tiles) and `negative-numbers.js` at 18 KB (SVG number lines, counters, the sign table): `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
+skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, `fractions.js` at 20 KB because it draws its own fraction bars and area models, `decimals.js` at 20 KB (place-value columns, the bus stop, decimal-place tiles), `negative-numbers.js` at 18 KB (SVG number lines, counters, the sign table) and `angles.js` and `area-and-perimeter.js` at 20 KB (an SVG diagram in every question): `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
 
 **Adding a skill:** add it to `data/worksheets.yaml` (`status: soon` shows "coming soon" with no link; `live`
 needs `url`), write `static/js/worksheets/<id>.js` (register levels with `templates: [{w, make(rng)}]` and a
@@ -272,11 +273,27 @@ up to the percentage) and the build-up line; `tests/worksheets-ratio.test.js` re
 part, every block the same value, row sums, the striped difference). The branch sets the page colours: `Number` is
 the maths hub's Number blue (`b-number-sense`), every other branch purple (`b-algebra`); the hub groups cards by
 branch (Mixed revision with Algebra).
-**Branches** (`branch:` in `data/worksheets.yaml`): skills live at `/worksheets/<branch>/<skill>/` (Algebra and
-Mixed revision under `algebra/`, Number under `number/`). The hub groups the live cards by branch (Number, Algebra,
-Mixed revision first, then any new branch in data order) and colours them from `static/css/ws-branches.css`
-(`b-<branch | urlize>`); a skill page links the other live generators of its branch that its `related:` does not
-already list, and gen_pins.py picks the middle-school board from `BRANCH_BOARDS`. Nothing else assumes a branch.
+**Branches and the finder** (`branch:`, `topic:`, `icon:`, `job:` in `data/worksheets.yaml`; the branches themselves in
+`data/worksheet_branches.yaml`: name, short label, URL folder, colour key and hex, icon, hero symbols, topic order,
+"Not sure? Start with" skill, planned topics for an empty branch; plus `most_used` and the finder's grade chips).
+Skills live at `/worksheets/<dir>/<skill>/` (Algebra and Mixed revision under `algebra/`). Nothing lists skills by
+hand, so a new generator needs only its yaml entry:
+- `/worksheets/` (`layouts/worksheets/list.html`) is a calm front door: short hero, a finder (search box + grade chips,
+  `static/js/worksheets/finder.js`, filtering into compact rows; without JS they are links to the A–Z list; `?q=&grade=`
+  in the URL), one colour tile per branch (count, topics), a "Most used" row and a collapsed A–Z list of every
+  generator (the crawlable list check_built rule 16 reads).
+- Branch pages `content/worksheets/<dir>/_index.md` (`layout: branch`, `branch:`, `intro`, `faq`; layout
+  `layouts/worksheets/branch.html`): pill tabs between branches, cards grouped by topic in the branch's topic order
+  (an unlisted topic follows), an empty state while a branch has no live skill, CollectionPage + ItemList + FAQPage
+  JSON-LD (`partials/worksheets/jsonld.html`) and Home › Mathematics › Worksheet generators › Branch breadcrumbs
+  (also on skill pages, in `seo.html`).
+- Skill pages show the "More in <branch>" strip under the generator (`partials/worksheets/more-in.html`, same topic
+  first) and take their colours and hero symbols from the branch (`.mh.ws.b-<key>` in worksheet-generator.css).
+- The header's Mathematics menu (`worksheets = true` in `hugo.toml`) ends with a band: the generator count and the
+  four branches with colour dots and counts (`partials/worksheets/nav-menu.html`, styles in `nav-colour.css`).
+- Icons are inline SVGs in `partials/worksheets/icon.html`; an unknown `icon:` falls back to the branch icon.
+`python3 tests/worksheets_finder.test.py [PUBLIC_DIR]` (CI, after the build) checks the data and the built pages.
+gen_pins.py picks the Pinterest board from `BRANCH_BOARD`.
 
 **Fractions** (`fractions.js`, Number branch): exact answers with `LLWS.frac` and `readNumber`, after turning ¾, ⅔
 and the fraction slash into `3/4`. Calculation answers count as a simplified fraction, an improper fraction, a mixed
@@ -320,6 +337,102 @@ fall for one hour only, the total instead of the mean, negatives ordered by size
 evaluates every question with its own BigInt parser and reads every SVG number line back: evenly spaced labels,
 jumps chained from the start dot to the answer dot, split at zero, labelled with their signed size; it also counts
 the zero-pair counters, the highlighted cell of the sign table and the rows of the × pattern.
+
+**Circles** (`circles.js`, Geometry branch, pages under `/worksheets/geometry/`): decimal answers are marked to 1
+decimal place (the question says so): a correct rounding at the places typed counts (31.4, 31.42), and so do more
+places that still round to the answer (31.41); a whole number for x.0 counts (8 for 8.0). "In terms of π" answers
+are read as a + bπ (`36π`, `36pi`, `5π + 10`, `10 + 5pi`, `25π/4`, `6.25π`); a decimal there, or π in a 1 dp answer,
+gets a parse message (not a wrong try). Units optional (cm, cm², cm2, sq cm). Named hints: the diameter used as the
+radius, πr without the 2, the area for the circumference and back, r² as r × 2, (πr)², the whole circle for a half or
+a quarter, a perimeter without its straight edges or with one radius, r² for r, d for r, ÷ 2 for ÷ π, one turn of a
+wheel, 3.14 or 22/7 when not accurate enough, rounding. Questions too close to a rounding boundary are not made.
+`tests/worksheets-circles.test.js` recomputes every answer in BigInt decimals with π to 39 places, reads every shape
+back (circle, semicircle or quarter circle; the radius or diameter drawn the right length from or through the centre
+and labelled with the question's value; the unknown dashed; the label inside for working backwards), every
+perimeter picture's curved and straight labels, and the rounding line's first four decimal places.
+**Pythagoras** (`pythagoras.js`, Geometry branch): lengths with units optional, the same 1 dp rule; whole-number and
+half answers (13, 8.5) need no rounding and the question then says nothing about it; √117 gets "work it out on your
+calculator"; "is it right-angled?" takes yes or no. Triangles are turned and flipped and drawn to scale unless one
+leg is over 4 times the other ("not drawn to scale"). Named hints: the sides added, x² for x, the squares subtracted
+for the hypotenuse or added for a shorter side, 5² as 5 × 2, across and up added, the coordinates added, the ladder
+or kite string not taken as the hypotenuse, rounding. `tests/worksheets-pythagoras.test.js` recomputes every answer
+with BigInt square roots and reads back every triangle (right angle at the marked vertex, hypotenuse joining the
+ends, labels, the unknown dashed, to scale or marked), every grid (A and B at their coordinates from the axes) and
+the squares on the sides (areas and sizes).
+**Straight-line graphs** (`straight-line-graphs.js`, Algebra branch, topic "Sequences and graphs", budget 20 KB because it
+draws every coordinate grid to scale and reads y = mx + c answers itself): answers are coordinates (`(3, −2)`, `3, -2`),
+gradients (`3`, `−3/2`, `-1.5`, `m = 3`; −6/4 gets "simplify"), equations in any order (`y = 3x − 2`, `y = -2 + 3x`,
+`3x - 2 = y`, `y = 1/2x + 4`), tables (the missing y values in order) or yes/no. Grids are SVG, `aria-hidden`, with the
+text equivalent in a visually hidden span and in `q.text` (so the engine never treats two grid questions as the same
+one). Named hints: x and y swapped, a sign of a coordinate, across ÷ up, the sign of a falling line or of y₂ − y₁ in the
+wrong order, the change in y only, c given as the gradient, (c, 0) for the y-intercept, m and c swapped, c taken from a
+point's y-coordinate, a parallel line that keeps the old c, 2y not divided by 2, the x term moved without changing sign,
+m(x + c) in a table, a negative x in a table. `tests/worksheets-straight-line-graphs.test.js` reads every question
+grid back from its axis labels (the point, the drawn line, the marked points) and recomputes the answer with its own
+fractions, and reads every worked-solution grid: each line passes through its points, the gradient triangle's across
+and up are the labelled lengths and give the gradient, the walk from the origin ends on the point.
+
+**Standard form** (`standard-form.js`, Number branch, topic "Powers and standard form"): values are exact `[n, k]` =
+n × 10^k (n whole), so nothing is a float. Answers: `3.4 × 10^4`, `3.4x10^4`, `3.4*10^4`, `3.4 × 10⁴`, `3.4 × 10^(−4)`;
+ordinary numbers with or without commas or spaces; units optional in contexts. Right value, wrong form: an ordinary
+number when standard form is asked, 34 × 10³ (first number not between 1 and 10), calculator form 3.4e4, or a power of
+10 when an ordinary number is asked. Named hints: zeros counted instead of places, the sign of the power, the point
+moved the wrong way, the first number changed without the power (23 × 10⁴), ordering by first numbers before powers,
+powers multiplied (×) or added (÷), the adjusting step missed or done the wrong way. `tests/worksheets-standard-form.test.js`
+recomputes every answer with BigInt decimals, reads every hop diagram back (the boxed digits are the ordinary number's,
+the point starts and ends in the right gaps, one numbered hop per place) and the ordering ladder, and checks the
+numbers, powers and adjusting lines of every × and ÷ working.
+**Averages** (`averages.js`, Statistics and probability branch, pages under `/worksheets/statistics/`, budget 20 KB:
+dot plots, stem-and-leaf diagrams, value tiles and tables that grow an f × x column): answers are numbers read with
+`LLWS.readNumber` after stripping units (cm, °C, kg, minutes, goals...) and `mean =`; exact means print to at most
+1 decimal place, otherwise the question says "round to 1 decimal place" and accepts the rounded value, a more
+precise decimal or the exact fraction (a cut-off value gets the rounding hint). Classes (modal class, class with the
+median) are read as their two ends: `10 < t ≤ 20`, `10<t<=20`, `10-20`, `10 to 20`. Named hints: the total for the
+mean, the median from an unordered list, one of the two middle values, the position instead of the value, the count
+instead of the mode, the largest value for the range, a − (−b) in a temperature range, dividing by the number of rows
+or classes, the mean of the values ignoring frequencies, class ends instead of midpoints, the average of two group
+means. `tests/worksheets-averages.test.js` re-reads every question (lists, dot plots, stem-and-leaf, tables, grouped
+classes) and recomputes every answer with integer fractions and integer rounding; it reads back every dot plot from
+its SVG coordinates, every stem-and-leaf and table, the ordered tiles and ringed middle values, the running totals
+and the f × x and midpoint columns of the worked solutions.
+
+**Probability** (`probability.js`, Statistics and probability branch, budget 20 KB: bags of counters, spinners, the
+probability scale, sample space grids): a probability is a fraction (any equivalent fraction, "5 out of 12"), a
+decimal or a percentage; a question that asks for a decimal or a percentage wants that form ("now write it as a
+decimal"), and 25 counts for 25%. A value that does not stop within 3 decimal places is also accepted rounded (0.14
+or 13.9% for 5/36). Scale answers are one of five words (evens, 50-50 accepted for even chance); expected numbers
+and counts are whole numbers. Named hints: the count alone, upside down, the colour against the others instead of
+the total, P(not) for P, more than 1, the total of the others for a missing probability, the probability instead
+of the expected number, adding choices instead of multiplying, (2, 6) and (6, 2) counted once, 11 totals instead
+of 36 outcomes, 6 + 6 outcomes. `tests/worksheets-probability.test.js` re-reads every question, lists or enumerates
+the outcomes itself, counts every bag's counters and every spinner's sections in the SVG (and the ones ringed in the
+solution), recomputes every sample space cell and its colour, and measures the scale's marker.
+**Angles** (`angles.js`, Geometry branch, budget 20 KB): every question carries an SVG diagram drawn with its true
+angles (aria-hidden, with the same facts in words in a visually hidden sentence): rays on a straight line or round a
+point, crossing lines, triangles (the largest angle on top so the longest side is the base), quadrilaterals closed from
+their four angles, isosceles ticks, parallel-line arrows; a known 90° is a square, an unknown 90° never is. Labels sit on
+the angle bisector far enough out to clear both arms, go outside a polygon's corner when there is no room, and the
+viewBox grows to hold them. Answers 55, 55°, "x = 55", "55 degrees"; a one-step parallel-lines answer needs a reason
+("65, alternate", co-interior/allied/same-side interior accepted; "Z angles" asks for the proper name). Named hints: 360°
+for a straight line (180° for a point or quadrilateral), the known total not taken away, opposite against adjacent, an
+isosceles total not halved, an angle given for x, equal against adding to 180°. `tests/worksheets-angles.test.js`
+reads every question's words and solves it itself (angle sums, linear equations, parallel-line positions), then
+measures every angle mark in every question and solution diagram: both ends on drawn lines through its centre, the arc
+centred, the angle equal to its label (x at the answer, 2x + 10 at x), squares only on a known 90°, ticks on two equal
+sides that meet at the right angle, labels inside the picture and never on top of each other.
+
+**Area and perimeter** (`area-and-perimeter.js`, Geometry branch, budget 20 KB): every shape is drawn to scale; a shape
+more than 3.2 times wider than tall (or twice as tall as wide) is stretched to fit and says "Not drawn to scale".
+Lengths are labelled outside each edge (sliding along it or further out when two labels would touch), heights are
+dashed with a right-angle square at the foot, a frame's white rectangle is labelled inside. Answers with or without the
+unit (24, 24 cm², 24 cm^2, 24cm2, "24 sq cm", 7,000); a length unit on an area, a square unit on a length, or the wrong
+unit gets its own hint. Named hints: perimeter for area and back, a triangle or trapezium not halved, a parallelogram
+halved, the sloping side for the height, the box round an L-shape, the ? sides left out, the white rectangle added,
+formulas used forwards, units not changed, ×100 for m² to cm². `tests/worksheets-area-and-perimeter.test.js` reads
+every question and works the answer out itself (L-shapes rebuilt from their six sides as a closed right-angle path,
+area by the shoelace formula; mixed units in whole millimetres), then reads every diagram: each label beside a drawn
+edge or height, the lengths in proportion (or, when stretched, in proportion along each axis), heights at right angles,
+no two labels overlapping.
 
 ## Front-matter switches honoured by the templates
 
@@ -455,8 +568,8 @@ Every slow-page fix from the December 2026 speed pass is pinned by `check_perf.p
 | listing pages (note) | a page that lists resources (`LISTING_PAGES`: /browse/, grade, subject, tag and other term pages, the maths hub...) passes 85% of its HTML budget. A note, not a failure: these pages grow with every batch, so it comes early. `check_perf.py -v` lists the fullest | give the page a fixed size: a fixed number of cards, the rest loaded on demand and still reachable as plain links (see "Listing pages" below) |
 | `_headers` | the year-long immutable caching of `/css/*`, `/js/*`, `/fonts/*` or the HTML default with `stale-while-revalidate` is gone | restore it |
 
-Exceptions go in `tools/check_perf_allow.yaml` (page glob, asset, reason); stale entries are reported. The only ones
-are the hand-typed `?v=` in `layouts/worksheets/**` (to convert to `asset.html`).
+Exceptions go in `tools/check_perf_allow.yaml` (page glob, asset, reason); stale entries are reported. There are none:
+`layouts/worksheets/**` moved to `asset.html` in December 2026, and `/js/worksheets/*` and the worksheet CSS are immutable again.
 
 **How the CSS loads.** `layouts/partials/critical-css.html` bundles the site CSS into `/css/site.min.css?v=<hash>`
 (a stable path, so a page cached from an older deploy never asks for a deleted file). On the main page types

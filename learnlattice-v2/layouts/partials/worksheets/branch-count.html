@@ -1,0 +1,4 @@
+{{- /* worksheets/branch-count.html: number of live generators in a branch (dict from data/worksheet_branches.yaml). */ -}}
+{{- $names := slice .name | append (.also | default slice) -}}
+{{- $n := 0 -}}{{- range site.Data.worksheets.skills }}{{ if and (eq .status "live") (in $names .branch) }}{{ $n = add $n 1 }}{{ end }}{{ end -}}
+{{- return $n -}}

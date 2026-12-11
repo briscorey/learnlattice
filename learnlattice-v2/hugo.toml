@@ -77,6 +77,7 @@ summaryLength = 30
       description = "A free starter every week"
   [[params.nav_dropdowns]]
     key = "mathematics"
+    worksheets = true   # adds the worksheet generators band (layouts/partials/worksheets/nav-menu.html)
     [[params.nav_dropdowns.items]]
       title = "All Mathematics"
       icon = "📚"
@@ -130,12 +131,6 @@ summaryLength = 30
       color = "#4F46E5"
       url = "/subjects/mathematics/#worked-examples"
       description = "Step-by-step methods and interactive tools."
-    [[params.nav_dropdowns.items]]
-      title = "Worksheet generators"
-      icon = "🖨️"
-      color = "#0E7490"
-      url = "/worksheets/"
-      description = "Free printable worksheets with answer keys."
 
   [[params.nav_dropdowns]]
     key = "science"

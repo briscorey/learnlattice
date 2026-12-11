@@ -1,0 +1,21 @@
+{{- /* worksheets/more-in.html: the slim "More in <branch>" strip under the generator on a skill page, so visitors move
+       sideways without going back to a big list. Siblings in the same topic first, then the rest of the branch (live
+       only, at most 6), then a link to the branch page. Call: partial "worksheets/more-in.html" $skill (the
+       data/worksheets.yaml entry). Renders nothing while the skill is alone in its branch. */ -}}
+{{- $s := . -}}
+{{- $b := partial "worksheets/branch-of.html" $s.branch -}}
+{{- $same := slice -}}{{- $rest := slice -}}
+{{- range partial "worksheets/branch-skills.html" $b }}{{ range where .skills "status" "live" }}{{ if ne .id $s.id }}{{ if eq .topic $s.topic }}{{ $same = $same | append . }}{{ else }}{{ $rest = $rest | append . }}{{ end }}{{ end }}{{ end }}{{ end -}}
+{{- $sib := first 6 ($same | append $rest) -}}
+{{- $n := partialCached "worksheets/branch-count.html" $b $b.name -}}
+{{- with $sib }}
+<div role="navigation" class="ws-more b-{{ $b.key }}" aria-labelledby="ws-more-h">
+  <h2 class="ws-more-h" id="ws-more-h"><i aria-hidden="true"></i>More in {{ $b.short }}</h2>
+  <ul>
+    {{- range . }}
+    <li><a href="{{ .url }}"{{ if eq .topic $s.topic }} class="ws-more-same"{{ end }}><span class="ws-more-ic">{{ partial "worksheets/icon.html" (dict "id" .icon "fallback" $b.icon) }}</span>{{ .title }}</a></li>
+    {{- end }}
+  </ul>
+  <a class="ws-more-all" href="/worksheets/{{ $b.dir }}/">All {{ $n }} {{ lower $b.short }} generators <span aria-hidden="true">→</span></a>
+</div>
+{{- end }}

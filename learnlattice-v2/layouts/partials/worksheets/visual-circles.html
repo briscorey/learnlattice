@@ -1,0 +1,62 @@
+{{- /* worksheets/visual-circles.html: the animated diagram at the top of the circles page. A circle (radius orange,
+   diameter blue): the radius r; the diameter d = 2r; the circumference rolled out flat, a bit more than 3 diameters
+   (C = πd); the area, a bit more than 3 squares of side r (A = πr²). Four steps, about 5 s. Inline SVG + CSS
+   (static/css/ws-circles.css) + a few lines of JS, no libraries. Plays once when it scrolls into view, then Replay /
+   Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished frame. */ -}}
+<figure class="wcv ws-vis" id="wcv" data-step="3" aria-labelledby="wcv-t">
+  <figcaption class="wcv-head"><span class="wcv-kind">Circles</span><b id="wcv-t">C = πd and A = πr²</b></figcaption>
+  <svg class="wcv-svg" viewBox="0 0 400 236" role="img" aria-labelledby="wcv-alt">
+    <title id="wcv-alt">A circle with its radius r and its diameter d, which is 2r. Rolled out flat, the circumference is a bit more than 3 diameters long: C = π × d, with π about 3.14. The area is a bit more than 3 squares of side r: A = π × r².</title>
+    <g aria-hidden="true">
+    <circle class="wcv-c" cx="85" cy="105" r="45"/>
+    <circle class="wcv-ar" data-at="3" cx="85" cy="105" r="45"/>
+    <line class="wcv-dl" data-at="1" x1="40" y1="105" x2="130" y2="105"/>
+    <text class="wcv-t wcv-td" data-at="1" x="85" y="125">d = 2r</text>
+    <line class="wcv-rl" x1="85" y1="105" x2="121.9" y2="79.2"/>
+    <text class="wcv-t wcv-tr" x="99.4" y="84.1">r</text>
+    <circle class="wcv-o" cx="85" cy="105" r="3"/>
+    <line class="wcv-un" data-at="2" x1="40" y1="205" x2="322.7" y2="205"/>
+    <g data-at="2"><line class="wcv-dk" x1="130" y1="196" x2="130" y2="214"/><line class="wcv-dk" x1="220" y1="196" x2="220" y2="214"/><line class="wcv-dk" x1="310" y1="196" x2="310" y2="214"/><text class="wcv-t wcv-td" x="85" y="230">d</text><text class="wcv-t wcv-td" x="175" y="230">d</text><text class="wcv-t wcv-td" x="265" y="230">d</text><text class="wcv-t wcv-tp" x="316.4" y="230">+</text>
+      <text class="wcv-t wcv-tp" x="300" y="188">C = πd ≈ 3.14 × d</text></g>
+    <g data-at="3"><rect class="wcv-sq" x="232" y="62" width="45" height="45"/><rect class="wcv-sq" x="277" y="62" width="45" height="45"/><rect class="wcv-sq" x="322" y="62" width="45" height="45"/><rect class="wcv-sq" x="367" y="62" width="6.4" height="45"/>
+      <text class="wcv-t wcv-tr" x="254.5" y="56">r²</text><text class="wcv-t wcv-tr" x="299.5" y="56">r²</text><text class="wcv-t wcv-tr" x="344.5" y="56">r²</text>
+      <text class="wcv-t wcv-tp" x="300" y="134">A = πr² ≈ 3.14 × r²</text></g>
+    </g>
+  </svg>
+  <p class="wcv-cap" aria-live="polite">
+    <span data-cap="0"><b class="wcv-k">r</b> The <b class="wcv-cr">radius</b> goes from the centre to the edge.</span>
+    <span data-cap="1"><b class="wcv-k wcv-kd">d = 2r</b> The <b class="wcv-cd">diameter</b> goes all the way across, through the centre: two radii.</span>
+    <span data-cap="2"><b class="wcv-k wcv-kl">C = πd</b> Roll the edge out flat: the circumference is a bit more than 3 diameters, π ≈ 3.14 of them.</span>
+    <span data-cap="3"><b class="wcv-k wcv-kp">A = πr²</b> The area is a bit more than 3 squares of side r: π of them. Square the radius first, then × π.</span>
+  </p>
+  <div class="wcv-btns" hidden>
+    <button type="button" class="wcv-btn" data-wcv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wcv-btn" data-wcv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wcv-btn wcv-btn--go" data-wcv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wcv');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wcv-nt');show(0);void f.offsetWidth;f.classList.remove('wcv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1500:1000);})();}
+  f.classList.add('wcv-js');f.querySelector('.wcv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wcv-play]').addEventListener('click',play);
+  f.querySelector('[data-wcv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wcv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

@@ -1,0 +1,47 @@
+{{- /* worksheets/icon.html: a small line icon for a worksheet skill or branch, inline SVG (24 × 24, currentColor),
+       decorative (aria-hidden). Call: partial "worksheets/icon.html" (dict "id" .icon "fallback" "geometry").
+       The ids are the `icon:` values in data/worksheets.yaml and data/worksheet_branches.yaml. An unknown id draws
+       the fallback (the branch icon), so a new skill never shows a blank. Add an id here: one SVG body string. */ -}}
+{{- $t := `<text x="12" y="16.5" text-anchor="middle" font-size="%s" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif" fill="currentColor" stroke="none">%s</text>` -}}
+{{- $I := dict
+  "number" (printf `<rect x="3" y="3" width="18" height="18" rx="4"/>%s` (printf $t "10" "123"))
+  "algebra" (printf `<rect x="3" y="3" width="18" height="18" rx="4"/>%s` (printf $t "13" "𝑥"))
+  "geometry" `<path d="M4 20 12 4l8 16z"/><path d="M8.6 20a3.6 3.6 0 0 0-1.2-2.9"/>`
+  "statistics" `<path d="M4 20h16"/><rect x="5" y="12" width="3.5" height="8"/><rect x="10.25" y="6" width="3.5" height="14"/><rect x="15.5" y="9.5" width="3.5" height="10.5"/>`
+  "brackets" (printf `<path d="M7 4c-3 4-3 12 0 16M17 4c3 4 3 12 0 16"/>%s` (printf $t "10" "3x"))
+  "factorise" `<path d="M5 12h6M8 9v6"/><path d="M14 5c-2.5 4-2.5 10 0 14M19 5c2.5 4 2.5 10 0 14"/>`
+  "equals" `<path d="M5 9h14M5 15h14"/>`
+  "balance" `<path d="M12 4v15M6 19h12M4 8h16"/><path d="M4 8l-2 6h4zM20 8l-2 6h4z"/>`
+  "like-terms" `<rect x="3" y="5" width="7" height="6" rx="2"/><rect x="14" y="5" width="7" height="6" rx="2"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/>`
+  "substitute" `<path d="M4 8h12l-3-3M20 16H8l3 3"/>`
+  "grid" `<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/>`
+  "rearrange" `<path d="M7 4v16l-3-3M17 20V4l3 3"/>`
+  "sequence" `<circle cx="5" cy="16" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="8" r="2"/><path d="M6.8 15 10.2 13M13.8 11l3.4-2"/>`
+  "inequality" `<path d="M3 16h18"/><circle cx="8" cy="16" r="2.4"/><path d="M10.4 16H20l-3-3M20 16l-3 3"/><path d="M5 8l6-3M5 8l6 3"/>`
+  "shuffle" `<path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/>`
+  "fraction" `<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5"/>`
+  "decimal" (printf $t "12" "0.5")
+  "percent" `<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>`
+  "ratio" `<rect x="3" y="7" width="7" height="10" rx="1.5"/><rect x="14" y="7" width="7" height="10" rx="1.5"/><circle cx="12" cy="10" r=".6"/><circle cx="12" cy="14" r=".6"/>`
+  "negative" `<path d="M3 15h18M6 12.5v5M12 12.5v5M18 12.5v5"/><path d="M5 7h4"/>`
+  "bidmas" (printf `<path d="M6 4c-3 4-3 12 0 16M18 4c3 4 3 12 0 16"/>%s` (printf $t "9" "×÷"))
+  "factor-tree" `<circle cx="12" cy="5" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="13" cy="19" r="2"/><circle cx="21" cy="19" r="1.6"/><path d="M10.6 6.4 8.4 10.6M13.4 6.4l2.2 4.2M16 13.7l-2 3.6M18 13.7l2 3.8"/>`
+  "angle" `<path d="M4 19h16M4 19 15 6"/><path d="M10 19a6 6 0 0 0-2-4.5"/>`
+  "ruler" `<rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6 8v3M9.5 8v4M13 8v3M16.5 8v4"/>`
+  "area" `<rect x="4" y="6" width="16" height="12" rx="1"/><path d="M4 10l6-4M4 14l10-8M4 18l14-12M8 18l12-8M14 18l6-4"/>`
+  "circle" `<circle cx="12" cy="12" r="8.5"/><path d="M12 12h8.5"/><circle cx="12" cy="12" r=".8"/>`
+  "triangle" `<path d="M4 20h16V6z"/><path d="M16.5 20v-3.5H20"/>`
+  "pythagoras" `<path d="M5 19h14V7z"/><path d="M15.5 19v-3.5H19"/>`
+  "chart-bar" `<path d="M4 20h16"/><rect x="5" y="12" width="3.5" height="8"/><rect x="10.25" y="6" width="3.5" height="14"/><rect x="15.5" y="9.5" width="3.5" height="10.5"/>`
+  "chart-line" `<path d="M4 4v16h16"/><path d="M6 16l4-5 3 3 6-7"/>`
+  "chart-dots" `<path d="M3 19h18"/><circle cx="6" cy="16" r="1.4"/><circle cx="10" cy="16" r="1.4"/><circle cx="10" cy="12.5" r="1.4"/><circle cx="14" cy="16" r="1.4"/><circle cx="14" cy="12.5" r="1.4"/><circle cx="14" cy="9" r="1.4"/><circle cx="18" cy="16" r="1.4"/>`
+  "mean" (printf $t "12" "x̄")
+  "dice" `<rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>`
+  "spinner" `<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/><path d="M12 12l4-4"/>`
+  "exponent" (printf `%s<text x="17.5" y="9" text-anchor="middle" font-size="8" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif" fill="currentColor" stroke="none">n</text>` (printf $t "13" "10"))
+  "standard-form" (printf `%s<text x="18" y="9" text-anchor="middle" font-size="8" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif" fill="currentColor" stroke="none">n</text>` (printf $t "13" "10"))
+  "graph" `<path d="M4 4v16h16"/><path d="M5 18 19 6"/><circle cx="9" cy="14.6" r="1.2"/><circle cx="15" cy="9.4" r="1.2"/>`
+  "printer" `<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>`
+-}}
+{{- $id := .id | default "" -}}{{- $body := index $I $id | default (index $I (.fallback | default "number")) -}}
+<svg class="wsi{{ with .class }} {{ . }}{{ end }}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ $body | safeHTML }}</svg>

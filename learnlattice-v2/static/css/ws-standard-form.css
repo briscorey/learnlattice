@@ -1,0 +1,102 @@
+/* Standard form generator (/worksheets/number/standard-form/ and its online page). Loaded only there, after
+   worksheet-generator.css. The hop diagram in the worked solutions (digits in boxes, zeros grey, the decimal point's
+   start hollow and end green, one numbered orange arc per place), the powers-of-10 ladder for ordering, the step chips
+   (static/js/worksheets/standard-form.js) and the animated hero (layouts/partials/worksheets/visual-standard-form.html).
+   Colours live on :root so printed sheets keep them. */
+:root{--sf-d:#7B3FBF;--sf-z:#8A9497;--sf-hop:#E8590C;--sf-e:#1F6FB2;--sf-ok:#2E7A4C;--sf-c:#D6336C;--sf-j:#0C8599;--sf-f:#A16207;--sf-paper:#fff;--sf-ink:#1F2A2E}
+html.dark .ws-preview--online{--sf-d:#C4A3F0;--sf-z:#A9B4BC;--sf-hop:#FFA472;--sf-e:#8CBDEB;--sf-ok:#8FD1A8;--sf-c:#F39AC4;--sf-j:#66D9E8;--sf-f:#F2C14E;--sf-paper:#1e293b;--sf-ink:#E8EEF4}
+.wsf-rp{--k:var(--sf-hop)}.wsf-rc{--k:var(--sf-hop)}.wsf-re{--k:var(--sf-e)}.wsf-rz{--k:var(--sf-z)}.wsf-ra{--k:var(--sf-d)}.wsf-rf{--k:var(--sf-c)}.wsf-rj{--k:var(--sf-j)}
+
+/* ── question, answer ── */
+.wsf-q{white-space:normal;line-height:1.5}
+.wsf-q sup,.wsf-a sup,.wsf-line sup{font-size:.68em;line-height:0;color:var(--sf-e);font-weight:700}
+.ws-key .wsf-a,.wsf-a{color:var(--sf-ok);font-weight:700}
+.ws-key .wsf-a sup{color:var(--sf-ok)}
+
+/* ── worked solutions: a chip per step ── */
+.ws-sols ul:has(.wsf-row){padding-left:1.1em;gap:.34em}
+.wsf-row{display:grid;grid-template-columns:6.4em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wsf-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;
+  background:color-mix(in srgb,var(--k,#5C6366) 15%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .ws-preview--online .wsf-chip{background:color-mix(in srgb,var(--k) 18%,#1e293b)}
+.wsf-line{white-space:normal}
+.wsf-line small{font-family:'Atkinson Hyperlegible',sans-serif;color:#5C6366;font-size:.8em}
+.wsf-vis,.wsf-fin{display:block}
+.wsf-vis{margin:.15em 0 .3em}
+.wsf-fin .ws-m{font-size:1.08em;font-weight:700;color:var(--sf-ok)}
+.wsf-fin sup{color:var(--sf-ok)}
+
+/* the decimal point hopping */
+.wsf-hp{display:block;width:min(100%,var(--w,100%));height:auto;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wsf-bx{fill:color-mix(in srgb,var(--sf-d) 12%,var(--sf-paper));stroke:var(--sf-d);stroke-width:1.5}
+.wsf-bx.wsf-z{fill:var(--sf-paper);stroke:var(--sf-z);stroke-dasharray:3 2}
+.wsf-dg{font-size:17px;font-weight:800;text-anchor:middle;fill:var(--sf-d)}
+.wsf-dg.wsf-z{fill:var(--sf-z)}
+.wsf-hop path{fill:none;stroke:var(--sf-hop);stroke-width:2.2;stroke-linecap:round}
+.wsf-hop text{font-size:10.5px;font-weight:800;text-anchor:middle;fill:var(--sf-hop)}
+.wsf-po{fill:var(--sf-paper);stroke:var(--sf-ink);stroke-width:2}
+.wsf-pn{fill:var(--sf-ok)}
+@media screen and (prefers-reduced-motion:no-preference){
+  .wsf-vis .wsf-hop{animation:wsf-in .3s both}
+  .wsf-vis .wsf-hop:nth-of-type(2){animation-delay:.25s}.wsf-vis .wsf-hop:nth-of-type(3){animation-delay:.5s}.wsf-vis .wsf-hop:nth-of-type(4){animation-delay:.75s}
+  .wsf-vis .wsf-hop:nth-of-type(5){animation-delay:1s}.wsf-vis .wsf-hop:nth-of-type(n+6){animation-delay:1.25s}
+}
+@keyframes wsf-in{from{opacity:0;transform:translateY(4px)}}
+
+/* ordering: a ladder of powers of 10 */
+.wsf-lad{list-style:none;margin:.2em 0;padding:0;display:grid;gap:.22em;font-family:'Atkinson Hyperlegible',sans-serif}
+.wsf-lad li{display:grid;grid-template-columns:3.4em auto 1fr;align-items:baseline;gap:.6em;padding:.12em .5em;border-radius:.5em;
+  background:color-mix(in srgb,var(--sf-e) calc(6% + var(--i) * 5%),var(--sf-paper));-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wsf-pw{font-weight:800;color:var(--sf-e)}
+.wsf-pw sup{font-size:.7em}
+.wsf-lad span{font-family:'Fraunces',Georgia,serif;font-weight:600}
+.wsf-lad small{color:#5C6366;font-size:.78em}
+
+/* ── online, print ── */
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+@media print{
+  .wfv{display:none}
+  #ws-print-root .wsf-hp{max-width:60mm}
+}
+
+/* ── hero: 34,000 = 3.4 × 10⁴ ── */
+.wfv{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--d:#7B3FBF;--z:#8A9497;--hop:#E8590C;--e:#1F6FB2;--ok:#2E7A4C;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(31,111,178,.18);box-shadow:0 10px 30px rgba(31,111,178,.12)}
+html.dark .wfv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--d:#C4A3F0;--z:#A9B4BC;--hop:#FFA472;--e:#8CBDEB;--ok:#8FD1A8;border-color:#334155;box-shadow:none}
+.wfv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wfv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--e);background:color-mix(in srgb,var(--e) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wfv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wfv-svg{display:block;width:100%;height:auto;max-height:280px;overflow:visible}
+.wfv-bx{fill:color-mix(in srgb,var(--d) 14%,transparent);stroke:var(--d);stroke-width:2}
+.wfv-bx.wfv-z{fill:transparent;stroke:var(--z);stroke-dasharray:5 3}
+.wfv-dg{font:800 28px 'Fraunces',Georgia,serif;text-anchor:middle;fill:var(--d)}
+.wfv-dg.wfv-z{fill:var(--z)}
+.wfv-hop path{fill:none;stroke:var(--hop);stroke-width:3.2;stroke-linecap:round}
+.wfv-hop text{font:800 15px 'Atkinson Hyperlegible',sans-serif;text-anchor:middle;fill:var(--hop)}
+.wfv-po{fill:transparent;stroke:var(--ink);stroke-width:2.5}
+.wfv-pn{fill:var(--ok)}
+.wfv-t{font:700 13px 'Atkinson Hyperlegible',sans-serif;fill:var(--hop);text-anchor:middle}
+.wfv-eq{font:700 26px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wfv-em{fill:var(--ok)}.wfv-ep{fill:var(--e)}
+.wfv-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wfv-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--d)}
+.wfv-kh{background:var(--hop)}.wfv-ke{background:var(--e)}
+html.dark .wfv-k{color:#141c26}
+.wfv-ce{color:var(--ok)}
+.wfv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wfv-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wfv-btn:hover{border-color:var(--e)}
+.wfv-btn:focus-visible{outline:3px solid var(--e);outline-offset:2px}
+.wfv-btn--go{margin-left:auto;background:var(--e);border-color:var(--e);color:#fff}
+html.dark .wfv-btn--go{color:#141c26}
+.wfv:not(.wfv-js) [data-cap]:not([data-cap="3"]){display:none}
+.wfv-js [data-at]{opacity:0;transition:opacity .45s ease}
+.wfv-js .on{opacity:1}
+.wfv-js [data-cap]{display:none}
+.wfv-js [data-cap].on{display:inline}
+.wfv-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wfv *{transition:none!important;animation:none!important}}
+
+/* Pinterest pins (tools/gen_pins.py renders the worked steps inside .pin): the finished frame, full width */
+.pin .wsf-hp{width:min(calc(var(--w) * 2.2),100%)}
+.pin .wsf-row *{animation:none!important}

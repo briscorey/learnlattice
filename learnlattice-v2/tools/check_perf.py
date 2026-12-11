@@ -46,9 +46,12 @@ BUDGETS = {
     "home":      dict(html=90 * KB, css=360 * KB, js=60 * KB, critical=40 * KB),
     "maths-hub": dict(html=230 * KB, css=390 * KB, js=60 * KB, critical=48 * KB),
     "resource":  dict(html=200 * KB, css=360 * KB, js=105 * KB, critical=64 * KB),
-    "pack":      dict(html=200 * KB, css=390 * KB, js=105 * KB, critical=72 * KB),
+    # pack and lab critical raised 2026-12 (Dec 2026, geometry/statistics generator batch): regenerating critical CSS
+    # brought in the EAL support panel and home-language switch (above the fold on desktop since EAL batch 2) and the
+    # worksheet-generator band of the Mathematics menu (pack 72 -> 78 KB, html 200 -> 210 KB; lab 40 -> 46 KB)
+    "pack":      dict(html=210 * KB, css=390 * KB, js=105 * KB, critical=78 * KB),
     "blog":      dict(html=120 * KB, css=370 * KB, js=60 * KB, critical=40 * KB),
-    "lab":       dict(html=90 * KB, css=400 * KB, js=200 * KB, critical=40 * KB),
+    "lab":       dict(html=90 * KB, css=400 * KB, js=200 * KB, critical=46 * KB),
     "worksheet": dict(html=80 * KB, css=430 * KB, js=110 * KB, critical=0),
     "other":     dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=0),
 }

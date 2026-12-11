@@ -1,0 +1,22 @@
+# Worked examples on the area and perimeter generator page. The generated questions (and the scale of every diagram)
+# are checked by tests/worksheets-area-and-perimeter.test.js; these pin the page text.
+- page: worksheets/geometry/area-and-perimeter
+  what: "Example 1: 8 × 5 = 40 cm², perimeter 26 cm; right-angled triangle ½ × 6 × 8 = 24 cm²"
+  compute: "str(8 * 5) if 8 + 5 + 8 + 5 == 26 and 6 * 8 // 2 == 24 else 'x'"
+  expect: "40"
+  contains: ["8 × 5 = 40 cm²", "8 + 5 + 8 + 5 = 26 cm", "½ × 6 × 8 = 48 ÷ 2 = 24 cm²", "**Common mistake:** 26 for the area", "**Common mistake:** 40 cm for the area"]
+- page: worksheets/geometry/area-and-perimeter
+  what: "Example 2: triangle ½ × 10 × 6 = 30 (sloping sides 7.2 and 8.5 from a foot 4 cm along); parallelogram 9 × 4 = 36 (45 and 18 are the slips); trapezium ½ × 16 × 4 = 32"
+  compute: "str(10 * 6 // 2) if round(math.hypot(4, 6), 1) == 7.2 and round(math.hypot(6, 6), 1) == 8.5 and 9 * 4 == 36 and 9 * 5 == 45 and 9 * 4 / 2 == 18 and (6 + 10) * 4 / 2 == 32 else 'x'"
+  expect: "30"
+  contains: ["sloping sides 7.2 cm and 8.5 cm", "½ × 10 × 6 = 30 cm²", "9 × 4 = 36 cm²", "½ × 16 × 4 = 32 cm²", "**Common mistake:** 45 cm² for the parallelogram", "**Common mistake:** 18 cm² for the parallelogram"]
+- page: worksheets/geometry/area-and-perimeter
+  what: "Example 3: L-shape 10, 5, 4, 3, 6, 8: 10 × 5 + 6 × 3 = 68 cm² (80 is the slip); perimeter 36 cm (29 without the missing sides)"
+  compute: "str(10 * 5 + 6 * 3) if 10 * 8 - 4 * 3 == 68 and 10 + 5 + 4 + 3 + 6 + 8 == 36 and 10 + 5 + 6 + 8 == 29 and 10 - 6 == 4 and 8 - 5 == 3 else 'x'"
+  expect: "68"
+  contains: ["10 cm, 5 cm, 4 cm, 3 cm, 6 cm and 8 cm", "10 × 5 = 50", "6 × 3 = 18", "50 + 18 = 68 cm²", "10 − 6 = 4 cm and 8 − 5 = 3 cm", "= 36 cm", "**Common mistake:** 80 cm² for the area", "**Common mistake:** 29 cm for the perimeter"]
+- page: worksheets/geometry/area-and-perimeter
+  what: "Example 4: frame 96 − 24 = 72 m²; 48 ÷ 6 = 8 cm; 2 × 24 ÷ 8 = 6 cm; 200 × 35 = 7000 cm² (70 is the slip); 2.5 × 1.2 = 3 m² (300 is the slip)"
+  compute: "str(200 * 35) if 12 * 8 - 6 * 4 == 72 and 48 // 6 == 8 and 2 * 24 // 8 == 6 and abs(2.5 * 1.2 - 3) < 1e-9 and 250 * 120 / 100 == 300 and 250 * 120 / 10000 == 3 else 'x'"
+  expect: "7000"
+  contains: ["96 − 24 = 72 m²", "48 ÷ 6 = 8 cm", "2 × 24 ÷ 8 = 6 cm", "200 × 35 = 7000 cm²", "2.5 m × 1.2 m = 3 m²", "**Common mistake:** 70 cm² for the 2 m by 35 cm rectangle", "**Common mistake:** 300 m² for 250 cm by 120 cm"]

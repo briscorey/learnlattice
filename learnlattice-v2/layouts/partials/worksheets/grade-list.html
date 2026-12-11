@@ -1,0 +1,5 @@
+{{- /* worksheets/grade-list.html: "Grades 5–7" -> "5 6 7" (space-separated, for data-g filters). */ -}}
+{{- $n := findRE `\d+` (. | default "") -}}
+{{- $out := "" -}}
+{{- if eq (len $n) 1 }}{{ $out = index $n 0 }}{{ else if ge (len $n) 2 }}{{ $a := int (index $n 0) }}{{ $z := int (index $n 1) }}{{ range seq $a $z }}{{ $out = printf "%s %d" $out . }}{{ end }}{{ end -}}
+{{- return (trim $out " ") -}}

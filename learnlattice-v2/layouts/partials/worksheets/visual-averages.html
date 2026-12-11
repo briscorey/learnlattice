@@ -1,0 +1,73 @@
+{{- /* worksheets/visual-averages.html: the animated diagram at the top of the averages page.
+   5, 2, 8, 3, 7: put in order (2, 3, 5, 7, 8), the middle one is the median (5); as towers the total is 25, and
+   levelling them out gives the mean, 25 ÷ 5 = 5. Five steps, about 5 s. Inline SVG + CSS (static/css/ws-averages.css)
+   + a few lines of JS, no libraries. Plays once when it scrolls into view, then Replay / Back / Next. Without JS,
+   and with prefers-reduced-motion, it shows the finished still frame. */ -}}
+<figure class="wavh ws-vis" id="wavh" data-step="4" aria-labelledby="wavh-t">
+  <figcaption class="wavh-head"><span class="wavh-kind">Median and mean</span><b id="wavh-t">Put them in order, find the middle, level them out</b></figcaption>
+  <svg class="wavh-svg" viewBox="0 0 400 260" role="img" aria-labelledby="wavh-alt">
+    <title id="wavh-alt">The numbers 5, 2, 8, 3 and 7. In order they are 2, 3, 5, 7, 8, and the middle one, 5, is the median. As towers they add up to 25, and 25 shared between 5 towers is 5 each, so the mean is 5.</title>
+    <g aria-hidden="true">
+    <text class="wavh-lbl" x="18" y="37" style="text-anchor:start">list</text>
+    <g class="wavh-t wav-c2"><rect x="62" y="14" width="46" height="38" rx="9"/><text x="85" y="40">5</text></g>
+    <g class="wavh-t wav-c0"><rect x="122" y="14" width="46" height="38" rx="9"/><text x="145" y="40">2</text></g>
+    <g class="wavh-t wav-c4"><rect x="182" y="14" width="46" height="38" rx="9"/><text x="205" y="40">8</text></g>
+    <g class="wavh-t wav-c1"><rect x="242" y="14" width="46" height="38" rx="9"/><text x="265" y="40">3</text></g>
+    <g class="wavh-t wav-c3"><rect x="302" y="14" width="46" height="38" rx="9"/><text x="325" y="40">7</text></g>
+    <g data-at="1">
+      <text class="wavh-lbl" x="18" y="93" style="text-anchor:start">order</text>
+      <g class="wavh-t wav-c0"><rect x="62" y="70" width="46" height="38" rx="9"/><text x="85" y="96">2</text></g>
+      <g class="wavh-t wav-c1"><rect x="122" y="70" width="46" height="38" rx="9"/><text x="145" y="96">3</text></g>
+      <g class="wavh-t wav-c2"><rect x="182" y="70" width="46" height="38" rx="9"/><text x="205" y="96">5</text></g>
+      <g class="wavh-t wav-c3"><rect x="242" y="70" width="46" height="38" rx="9"/><text x="265" y="96">7</text></g>
+      <g class="wavh-t wav-c4"><rect x="302" y="70" width="46" height="38" rx="9"/><text x="325" y="96">8</text></g>
+    </g>
+    <g data-at="2"><rect class="wavh-ring" x="177" y="65" width="56" height="48" rx="12"/><text class="wavh-lbl" x="205" y="130" style="fill:var(--hl)">median</text></g>
+    <g data-at="3">
+      <rect class="wavh-bar wav-c0" x="70" y="226" width="30" height="20"/><rect class="wavh-bar wav-c1" x="130" y="216" width="30" height="30"/>
+      <rect class="wavh-bar wav-c2" x="190" y="196" width="30" height="50"/><rect class="wavh-bar wav-c3" x="250" y="176" width="30" height="70"/>
+      <rect class="wavh-bar wav-c4" x="310" y="166" width="30" height="80"/>
+      <line x1="56" x2="354" y1="246" y2="246" stroke="currentColor" stroke-width="2" style="color:var(--ink)"/>
+      <text class="wavh-lbl" x="18" y="210" style="text-anchor:start">total</text><text class="wavh-lbl" x="18" y="228" style="text-anchor:start">25</text>
+    </g>
+    <g data-at="4"><line class="wavh-line" x1="56" x2="354" y1="196" y2="196"/><text class="wavh-eq" x="205" y="150">mean = 25 ÷ 5 = <tspan class="wavh-ans">5</tspan></text></g>
+    </g>
+  </svg>
+  <p class="wavh-cap" aria-live="polite">
+    <span data-cap="0"><b class="wavh-k">list</b> Five numbers: 5, 2, 8, 3 and 7. What is a typical value?</span>
+    <span data-cap="1"><b class="wavh-k">order</b> Put them in order, smallest first: 2, 3, 5, 7, 8.</span>
+    <span data-cap="2"><b class="wavh-k">median</b> The middle one is the <b>median</b>: 5. Two values each side of it.</span>
+    <span data-cap="3"><b class="wavh-k">total</b> As towers they add up to 2 + 3 + 5 + 7 + 8 = 25.</span>
+    <span data-cap="4"><b class="wavh-k">mean</b> Level the towers out: 25 ÷ 5 = 5 each, so the <b>mean</b> is 5. The range is 8 − 2 = 6.</span>
+  </p>
+  <div class="wavh-btns" hidden>
+    <button type="button" class="wavh-btn" data-wavh-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wavh-btn" data-wavh-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wavh-btn wavh-btn--go" data-wavh-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wavh');if(!f||f.wsv)return;f.wsv=1;
+  var n=5,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wavh-nt');show(0);void f.offsetWidth;f.classList.remove('wavh-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1100:900);})();}
+  f.classList.add('wavh-js');f.querySelector('.wavh-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wavh-play]').addEventListener('click',play);
+  f.querySelector('[data-wavh-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wavh-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

@@ -411,18 +411,41 @@
       "position": 3,
       "name": "{{ .Title }}"
     }
-    {{- else if and (eq .Section "worksheets") .IsPage }},
+    {{- else if and (eq .Section "worksheets") (or .IsPage .Params.branch) }}
+    {{- /* Home › Mathematics › Worksheet generators › <branch> › <skill>, as the visible breadcrumbs */}}
+    {{- $wsb := false }}{{ with .Params.branch }}{{ $wsb = partial "worksheets/branch-of.html" . }}{{ end }}
+    {{- with .Params.skill }}{{ range first 1 (where site.Data.worksheets.skills "id" .) }}{{ $wsb = partial "worksheets/branch-of.html" .branch }}{{ end }}{{ end }},
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Worksheet generators",
-      "item": "{{ .Site.BaseURL }}worksheets/"
+      "name": "Mathematics",
+      "item": "{{ .Site.BaseURL }}subjects/mathematics/"
     },
     {
       "@type": "ListItem",
       "position": 3,
+      "name": "Worksheet generators",
+      "item": "{{ .Site.BaseURL }}worksheets/"
+    }
+    {{- if .IsPage }}{{ with $wsb }},
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": {{ .short | jsonify }},
+      "item": "{{ site.BaseURL }}worksheets/{{ .dir }}/"
+    }{{ end }},
+    {
+      "@type": "ListItem",
+      "position": {{ cond (not $wsb) 4 5 }},
       "name": {{ .Title | jsonify }}
     }
+    {{- else }},
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": {{ $wsb.short | jsonify }}
+    }
+    {{- end }}
     {{- else }},
     {
       "@type": "ListItem",

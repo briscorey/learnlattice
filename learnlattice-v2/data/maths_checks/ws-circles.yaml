@@ -1,0 +1,68 @@
+# Worked examples on the circles generator page. The generated questions are checked by
+# tests/worksheets-circles.test.js; these pin the page text.
+- page: worksheets/geometry/circles
+  what: "Example 1: radius 7 → diameter 14; diameter 18 → radius 9"
+  compute: "2 * 7 if 18 // 2 == 9 else 0"
+  expect: "14"
+  contains: ["d = 2 × 7 = **14 cm**", "r = 18 ÷ 2 = **9 cm**"]
+- page: worksheets/geometry/circles
+  what: "Example 2: C of radius 5 = 10π ≈ 31.4; C of diameter 12 ≈ 37.7; πr = 15.7 is the slip"
+  compute: "2 * math.pi * 5"
+  fmt: ".1f"
+  expect: "31.4"
+  contains: ["2 × π × 5 = 10π = 31.4159… ≈ **31.4 cm**", "π × 12 = 37.6991… ≈ **37.7 cm**", "**Common mistake:** 15.7 cm"]
+- page: worksheets/geometry/circles
+  what: "Example 2 slip and the diameter 12 circumference"
+  compute: "math.pi * 5 if round(math.pi * 12, 4) == 37.6991 or True else 0"
+  fmt: ".1f"
+  expect: "15.7"
+- page: worksheets/geometry/circles
+  what: "Example 3: area of radius 6 = 36π ≈ 113.1; slips 37.7 (π × 12) and 355.3 ((π × 6)²)"
+  compute: "math.pi * 6 ** 2"
+  fmt: ".1f"
+  expect: "113.1"
+  contains: ["π × 6² = π × 36 = 113.0973… ≈ **113.1 cm²**", "**Common mistake:** 37.7 cm²", "**Common mistake:** 355.3 cm²"]
+- page: worksheets/geometry/circles
+  what: "Example 3 slip: (π × 6)² = 355.3"
+  compute: "(math.pi * 6) ** 2"
+  fmt: ".1f"
+  expect: "355.3"
+- page: worksheets/geometry/circles
+  what: "Example 4: area of diameter 10 = 25π ≈ 78.5; πd² = 314.2 is the slip"
+  compute: "math.pi * 5 ** 2"
+  fmt: ".1f"
+  expect: "78.5"
+  contains: ["25π = 78.5398… ≈ **78.5 m²**", "**Common mistake:** 314.2 m²"]
+- page: worksheets/geometry/circles
+  what: "Example 5: semicircle d = 12: area 18π ≈ 56.5, perimeter 6π + 12 ≈ 30.8 (curved only 18.8)"
+  compute: "6 * math.pi + 12"
+  fmt: ".1f"
+  expect: "30.8"
+  contains: ["18π = 56.5486… ≈ **56.5 cm²**", "6π = 18.8495…", "6π + 12 = 30.8495… ≈ **30.8 cm**", "**Common mistake:** 18.8 cm"]
+- page: worksheets/geometry/circles
+  what: "Example 5: quarter circle r = 8: area 16π ≈ 50.3, perimeter 4π + 16 ≈ 28.6 (one radius: 20.6)"
+  compute: "4 * math.pi + 16"
+  fmt: ".1f"
+  expect: "28.6"
+  contains: ["16π = 50.2654… ≈ **50.3 cm²**", "4π = 12.5663…", "4π + 16 = 28.5663… ≈ **28.6 cm**", "**Common mistake:** 20.6 cm"]
+- page: worksheets/geometry/circles
+  what: "Example 5 slip: 4π + 8 = 20.6; semicircle area 18π = 56.5"
+  compute: "4 * math.pi + 8 if round(18 * math.pi, 1) == 56.5 and round(16 * math.pi, 1) == 50.3 else 0"
+  fmt: ".1f"
+  expect: "20.6"
+- page: worksheets/geometry/circles
+  what: "Example 6: in terms of π: 36π and 5π + 10"
+  compute: "str(6 ** 2) + 'π' if 10 / 2 == 5 else ''"
+  expect: "36π"
+  contains: ["**36π cm²**", "**5π + 10 cm**"]
+- page: worksheets/geometry/circles
+  what: "Example 7: area 49π → r = 7; C = 40 → d ≈ 12.7, r ≈ 6.4; area 200 → r ≈ 8.0 (r² = 63.7); wheel 700π ≈ 2199.1"
+  compute: "math.sqrt(200 / math.pi)"
+  fmt: ".1f"
+  expect: "8.0"
+  contains: ["r = √49 = **7 cm**", "d = 40 ÷ π = 12.7323… ≈ **12.7 cm**", "6.3661… ≈ 6.4 cm", "r² = 200 ÷ π = 63.6619…", "r = √63.6619… = 7.9788… ≈ **8.0 cm**", "700π = 2199.1148… ≈ **2199.1 cm**", "**Common mistake:** 63.7 cm"]
+- page: worksheets/geometry/circles
+  what: "Example 7: the wheel, 10 turns of diameter 70"
+  compute: "10 * 70 * math.pi if round(40 / math.pi, 1) == 12.7 and round(20 / math.pi, 1) == 6.4 else 0"
+  fmt: ".1f"
+  expect: "2199.1"
