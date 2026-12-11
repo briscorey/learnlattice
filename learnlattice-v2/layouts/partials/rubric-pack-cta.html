@@ -4,7 +4,7 @@
 {{ $pdf := "/downloads/learnlattice-myp-rubric-pack.pdf" }}
 {{ if eq $v "slim" }}
 <a class="rp-slim" href="/free-rubric-pack/">
-  <span class="rp-slim-ico" aria-hidden="true">🎁</span>
+  <span class="rp-slim-ico" aria-hidden="true">{{ partial "icon.html" "gift" }}</span>
   <span><b>Free download:</b> student-friendly "I can…" rubric checklists for Maths and Science, Criteria A–D.</span>
   <span class="rp-slim-go">Get the pack →</span>
 </a>
@@ -28,8 +28,8 @@
     </form>
     <p class="rp-fine">You'll also get the LearnLattice newsletter (one email every two weeks). Unsubscribe anytime.</p>
     <div class="rp-done" hidden>
-      <p><b>🎉 Thank you!</b> Check your inbox to confirm your subscription. Your pack is ready now:</p>
-      <a class="rp-dl" href="{{ $pdf }}" download>⬇ Download the rubric pack (PDF, 10 pages)</a>
+      <p><b>{{ partial "icon.html" "sparkle" }} Thank you!</b> Check your inbox to confirm your subscription. Your pack is ready now:</p>
+      <a class="rp-dl" href="{{ $pdf }}" download>{{ partial "icon.html" "download" }} Download the rubric pack (PDF, 10 pages)</a>
     </div>
   </div>
   <figure class="rp-art"><img src="/img/rubric-pack/preview-v2.webp" width="900" height="560" alt="Pages from the rubric pack: a colourful cover and checklists for Criteria A, B and C" loading="lazy"></figure>

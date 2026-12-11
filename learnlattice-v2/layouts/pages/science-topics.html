@@ -3,27 +3,27 @@
 {{ $allResources := partialCached "resources-live.html" site "live" }}
 
 {{ $subjects := slice
-  (dict "name" "Biology" "icon" "🧬" "color" "green" "svg" "biology"
+  (dict "name" "Biology" "icon" "dna" "color" "green" "svg" "biology"
     "desc" "Cells, body systems, adaptation, and the criteria for life."
     "url" "/subjects/biology/"
     "grades" "Grades 6–9")
-  (dict "name" "Chemistry" "icon" "⚗️" "color" "rose" "svg" "chemistry"
+  (dict "name" "Chemistry" "icon" "flask" "color" "rose" "svg" "chemistry"
     "desc" "Reactions, particles, properties of matter, and atomic structure."
     "url" "/subjects/chemistry/"
     "grades" "Grades 6–9")
-  (dict "name" "Physics" "icon" "⚡" "color" "blue" "svg" "physics"
+  (dict "name" "Physics" "icon" "bolt" "color" "blue" "svg" "physics"
     "desc" "Forces, energy, waves, circuits, magnetism, and motion."
     "url" "/subjects/science/"
     "grades" "Grades 6–9")
-  (dict "name" "Earth Science" "icon" "🌍" "color" "amber" "svg" "earth-science"
+  (dict "name" "Earth Science" "icon" "globe" "color" "amber" "svg" "earth-science"
     "desc" "Rocks, plate tectonics, climate data, and earth systems."
     "url" "/subjects/earth-science/"
     "grades" "Grades 6–9")
-  (dict "name" "Space Science" "icon" "🪐" "color" "violet" "svg" "space-science"
+  (dict "name" "Space Science" "icon" "planet" "color" "violet" "svg" "space-science"
     "desc" "Moon phases, the solar system, stellar evidence, and scale."
     "url" "/subjects/space-science/"
     "grades" "Grades 6–9")
-  (dict "name" "Ecology" "icon" "🌿" "color" "emerald" "svg" "ecology"
+  (dict "name" "Ecology" "icon" "leaf" "color" "emerald" "svg" "ecology"
     "desc" "Ecosystems, food webs, biodiversity, and fieldwork."
     "url" "/subjects/ecology/"
     "grades" "Grades 6–8")
@@ -44,7 +44,7 @@
       </a>
       {{ end }}
       <a href="#inquiry-routes" class="topicmap-pill rc-teal">
-        <span>{{ partial "icon.html" "🔗" }}</span>
+        <span>{{ partial "icon.html" "link" }}</span>
         Cross-topic
       </a>
     </nav>
@@ -94,10 +94,10 @@
 <section class="topicmap-section" id="inquiry-routes">
   <div class="topicmap-section-header">
     <div class="topicmap-section-visual rc-teal">
-      <div style="font-size:2.5rem;display:flex;align-items:center;justify-content:center;height:100%">{{ partial "icon.html" "🔗" }}</div>
+      <div style="font-size:2.5rem;display:flex;align-items:center;justify-content:center;height:100%">{{ partial "icon.html" "link" }}</div>
     </div>
     <div class="topicmap-section-info">
-      <h2>{{ partial "icon.html" "🔗" }} Cross-topic Inquiry Routes</h2>
+      <h2>{{ partial "icon.html" "link" }} Cross-topic Inquiry Routes</h2>
       <p>Investigations that cut across subjects. Connecting mathematics to science, ecology to statistics, physics to measurement.</p>
     </div>
   </div>
@@ -113,21 +113,21 @@
 
   <div class="topicmap-links">
     <a href="/concept-map/" class="topicmap-link-card">
-      <span class="topicmap-link-icon">{{ partial "icon.html" "🗺️" }}</span>
+      <span class="topicmap-link-icon">{{ partial "icon.html" "map" }}</span>
       <div>
         <strong>Concept Map</strong>
         <span>See how every investigation connects</span>
       </div>
     </a>
     <a href="/tags/criterion-b/" class="topicmap-link-card">
-      <span class="topicmap-link-icon">{{ partial "icon.html" "🔍" }}</span>
+      <span class="topicmap-link-icon">{{ partial "icon.html" "magnifier" }}</span>
       <div>
         <strong>Criterion B Investigations</strong>
         <span>All resources targeting MYP investigating</span>
       </div>
     </a>
     <a href="/subjects/science/" class="topicmap-link-card">
-      <span class="topicmap-link-icon">{{ partial "icon.html" "🔬" }}</span>
+      <span class="topicmap-link-icon">{{ partial "icon.html" "microscope" }}</span>
       <div>
         <strong>All MYP Science</strong>
         <span>Browse the complete science library</span>

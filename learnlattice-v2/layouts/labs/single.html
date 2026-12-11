@@ -45,18 +45,18 @@
   {{- $slides := .OutputFormats.Get "slides" }}{{ $ws := .OutputFormats.Get "worksheet" }}
   <div class="lab-flow" role="navigation" aria-label="From lab to marked task">
     <ol>
-      <li class="lf lf--1"><a href="#explore"><span class="lf-n" aria-hidden="true">1</span><b><span class="lf-i" aria-hidden="true">🔬</span> Explore the lab</b><small>Predict, test, explain</small></a></li>
-      <li class="lf lf--2"><a href="{{ with $slides }}{{ .RelPermalink }}{{ else }}#lab-pack{{ end }}"><span class="lf-n" aria-hidden="true">2</span><b><span class="lf-i" aria-hidden="true">🎞️</span> Lesson slides</b><small>Teach it to the class</small></a></li>
-      <li class="lf lf--3"><a href="{{ with $ws }}{{ .RelPermalink }}{{ else }}#lab-pack{{ end }}"><span class="lf-n" aria-hidden="true">3</span><b><span class="lf-i" aria-hidden="true">🖨️</span> Worksheet</b><small>Record and practise</small></a></li>
-      <li class="lf lf--4"><a href="#assess-it"><span class="lf-n" aria-hidden="true">4</span><b><span class="lf-i" aria-hidden="true">🏆</span> Marked task</b><small>Assess on the criteria</small></a></li>
+      <li class="lf lf--1"><a href="#explore"><span class="lf-n" aria-hidden="true">1</span><b><span class="lf-i" aria-hidden="true"><svg><use href="/icons/ink.svg#microscope"></use></svg></span> Explore the lab</b><small>Predict, test, explain</small></a></li>
+      <li class="lf lf--2"><a href="{{ with $slides }}{{ .RelPermalink }}{{ else }}#lab-pack{{ end }}"><span class="lf-n" aria-hidden="true">2</span><b><span class="lf-i" aria-hidden="true"><svg><use href="/icons/ink.svg#slides"></use></svg></span> Lesson slides</b><small>Teach it to the class</small></a></li>
+      <li class="lf lf--3"><a href="{{ with $ws }}{{ .RelPermalink }}{{ else }}#lab-pack{{ end }}"><span class="lf-n" aria-hidden="true">3</span><b><span class="lf-i" aria-hidden="true"><svg><use href="/icons/ink.svg#printer"></use></svg></span> Worksheet</b><small>Record and practise</small></a></li>
+      <li class="lf lf--4"><a href="#assess-it"><span class="lf-n" aria-hidden="true">4</span><b><span class="lf-i" aria-hidden="true"><svg><use href="/icons/ink.svg#trophy"></use></svg></span> Marked task</b><small>Assess on the criteria</small></a></li>
     </ol>
   </div>
   <div class="lab-ws" id="lab-pack" aria-label="Teacher pack">
-    <span class="lab-ws-icon" aria-hidden="true">🧑‍🏫</span>
+    <span class="lab-ws-icon" aria-hidden="true"><svg><use href="/icons/ink.svg#teacher"></use></svg></span>
     <div class="lab-ws-text"><b>Teacher pack for this lab</b><span>Lesson slides to introduce the lab in class, with timers and teacher notes, and a printable two-page student worksheet.</span></div>
     <div class="lab-ws-btns">
-      {{ with .OutputFormats.Get "slides" }}<a class="lab-ws-btn lab-ws-btn-s" href="{{ .RelPermalink }}">🎞️ Lesson slides</a>{{ end }}
-      {{ with .OutputFormats.Get "worksheet" }}<a class="lab-ws-btn" href="{{ .RelPermalink }}">🖨️ Worksheet</a>
+      {{ with .OutputFormats.Get "slides" }}<a class="lab-ws-btn lab-ws-btn-s" href="{{ .RelPermalink }}">{{ partial "icon.html" "slides" }} Lesson slides</a>{{ end }}
+      {{ with .OutputFormats.Get "worksheet" }}<a class="lab-ws-btn" href="{{ .RelPermalink }}">{{ partial "icon.html" "printer" }} Worksheet</a>
       <a class="lab-ws-btn lab-ws-btn-2" href="{{ .RelPermalink }}?scaffold=1">Scaffolded worksheet</a>{{ end }}
     </div>
   </div>
@@ -67,7 +67,7 @@
   {{ .Content }}
   <aside class="lab-support" aria-label="Support the labs">
     <p><b>For teachers:</b> these labs are free, ad-free and built by one classroom teacher. If they helped your lesson, you can help keep them going.</p>
-    <a class="sup-btn sup-btn-small" href="/support/">💜 Support the labs</a>
+    <a class="sup-btn sup-btn-small" href="/support/">{{ partial "icon.html" "heart" }} Support the labs</a>
   </aside>
 </main>
 {{ partial "eal/glossary.html" (dict "page" . "scope" ".labs-hero > p,.labs-main") }}

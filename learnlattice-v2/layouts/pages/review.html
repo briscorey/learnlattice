@@ -107,18 +107,18 @@
 {{- range $pending }}{{ $d := .Date }}{{ if $d.IsZero }}{{ $d = .Lastmod }}{{ end }}{{ $age := int (math.Floor (div (now.Sub $d).Hours 24)) }}{{ if gt $age $oldest }}{{ $oldest = $age }}{{ end }}{{ end -}}
 <div class="rq" data-pagefind-ignore="all" data-review-queue data-pending="{{ $nP }}" data-approved="{{ $nA }}">
   <section class="rq-hero">
-    <h1>🚦 Owner review queue</h1>
-    <p>{{ if $nP }}{{ $nP }} page{{ if ne $nP 1 }}s{{ end }} to read and approve. Oldest first, one group at a time.{{ else }}Everything is approved. 🎉{{ end }}</p>
+    <h1>{{ partial "icon.html" "flag" }} Owner review queue</h1>
+    <p>{{ if $nP }}{{ $nP }} page{{ if ne $nP 1 }}s{{ end }} to read and approve. Oldest first, one group at a time.{{ else }}Everything is approved. {{ partial "icon.html" "sparkle" }}{{ end }}</p>
     <div class="rq-bar" role="img" aria-label="{{ $nA }} of {{ $tot }} pages approved ({{ $pct }}%)">
       {{- if $tot }}<i class="rq-done" style="width:{{ printf "%.3f" (div (mul $nA 100.0) $tot) }}%"></i>{{ end -}}
       {{- range $groups }}{{ $k := .key }}{{ $n := 0 }}{{ range $pending }}{{ if eq (partial "review-group.html" .) $k }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ if $n }}<i style="width:{{ printf "%.3f" (div (mul $n 100.0) $tot) }}%;background:{{ .colour }}" title="{{ .label }}: {{ $n }}"></i>{{ end }}{{ end -}}
     </div>
     <div class="rq-key"><span><b style="background:#22c55e"></b>Approved {{ $nA }}</span>{{ range $groups }}{{ $k := .key }}{{ $n := 0 }}{{ range $pending }}{{ if eq (partial "review-group.html" .) $k }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ if $n }}<span><b style="background:{{ .colour }}"></b>{{ .label }} {{ $n }}</span>{{ end }}{{ end }}</div>
-    <div class="rq-big"><span>✅ {{ $nA }} approved</span><span>📝 {{ $nP }} waiting</span><span>📊 {{ $pct }}% done</span>{{ if $nP }}<span>⏳ oldest waiting {{ $oldest }} day{{ if ne $oldest 1 }}s{{ end }}</span>{{ end }}</div>
+    <div class="rq-big"><span>{{ partial "icon.html" "tick" }} {{ $nA }} approved</span><span>{{ partial "icon.html" "note" }} {{ $nP }} waiting</span><span>{{ partial "icon.html" "chart" }} {{ $pct }}% done</span>{{ if $nP }}<span>{{ partial "icon.html" "clock" }} oldest waiting {{ $oldest }} day{{ if ne $oldest 1 }}s{{ end }}</span>{{ end }}</div>
   </section>
 
   <section class="rq-how">
-    <h2>✍️ How to approve a page</h2>
+    <h2>{{ partial "icon.html" "pen" }} How to approve a page</h2>
     <ol>
       <li><strong>Open it</strong> and read for the things in its coloured chips (and any orange notes). Fix what is wrong in its <code>.md</code> file.</li>
       <li><strong>Approve it</strong>: in its front matter change <code>owner_review: true</code> to <code>owner_review: false</code> (or delete the line) and add <code>reviewed: YYYY-MM-DD</code> (that date is what moves the progress bar). Or run the command on its card: <code>python3 tools/review_status.py --approve content/...md</code> does both and changes nothing else.</li>
@@ -129,20 +129,20 @@
 
   <div class="rq-tiles" role="group" aria-label="Groups">
     {{- range $groups }}{{ $k := .key }}{{ $n := 0 }}{{ range $pending }}{{ if eq (partial "review-group.html" .) $k }}{{ $n = add $n 1 }}{{ end }}{{ end }}
-    <a class="rq-tile{{ if not $n }} rq-zero{{ end }}" style="--c:{{ .colour }}" href="#rq-{{ .key }}"><strong>{{ $n }}</strong><span>{{ .icon }} {{ .label }}</span></a>
+    <a class="rq-tile{{ if not $n }} rq-zero{{ end }}" style="--c:{{ .colour }}" href="#rq-{{ .key }}"><strong>{{ if $n }}{{ $n }}{{ else }}no{{ end }}</strong><span>{{ partial "icon.html" .icon }} {{ .label }}</span></a>
     {{- end }}
-    <a class="rq-tile" style="--c:#16a34a" href="#rq-approved"><strong>{{ $nA }}</strong><span>✅ Approved</span></a>
-    {{- with site.Data.page_scores }}<a class="rq-tile" style="--c:#be185d" href="#fg"><strong>{{ len .pages }}</strong><span>🏁 Flagship gap</span></a>{{ end }}
+    <a class="rq-tile" style="--c:#16a34a" href="#rq-approved"><strong>{{ $nA }}</strong><span>{{ partial "icon.html" "tick" }} Approved</span></a>
+    {{- with site.Data.page_scores }}<a class="rq-tile" style="--c:#be185d" href="#fg"><strong>{{ len .pages }}</strong><span>{{ partial "icon.html" "flag" }} Flagship gap</span></a>{{ end }}
   </div>
 
-  {{- if not $nP }}<p class="rq-empty">🎉 Nothing to review. Every flagged page has been approved.</p>{{ end }}
+  {{- if not $nP }}<p class="rq-empty">{{ partial "icon.html" "sparkle" }} Nothing to review. Every flagged page has been approved.</p>{{ end }}
 
   {{- range $groups }}
   {{- $g := . }}{{ $items := slice }}
   {{- range sort $pending "Date" }}{{ if eq (partial "review-group.html" .) $g.key }}{{ $items = $items | append . }}{{ end }}{{ end }}
   {{- if $items }}
   <section class="rq-grp" id="rq-{{ $g.key }}" style="--c:{{ $g.colour }}">
-    <h2><span aria-hidden="true">{{ $g.icon }}</span> {{ $g.label }} <span class="rq-n">{{ len $items }}</span></h2>
+    <h2><span aria-hidden="true">{{ partial "icon.html" $g.icon }}</span> {{ $g.label }} <span class="rq-n">{{ len $items }}</span></h2>
     <ol class="rq-list">
       {{- range $items }}
       {{- $d := .Date }}{{ if $d.IsZero }}{{ $d = .Lastmod }}{{ end }}
@@ -153,13 +153,13 @@
       <li class="rq-item" data-review-src="{{ $src }}" data-review-group="{{ $g.key }}">
         <div class="rq-top">
           <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-          <span class="rq-pill {{ if gt $age 60 }}rq-old{{ else }}rq-age{{ end }}">{{ if gt $age 60 }}🔥{{ else }}⏳{{ end }} {{ $age }} day{{ if ne $age 1 }}s{{ end }}</span>
-          <span class="rq-pill rq-todo">👀 To review</span>
+          <span class="rq-pill {{ if gt $age 60 }}rq-old{{ else }}rq-age{{ end }}">{{ if gt $age 60 }}{{ partial "icon.html" "flame" }}{{ else }}{{ partial "icon.html" "clock" }}{{ end }} {{ $age }} day{{ if ne $age 1 }}s{{ end }}</span>
+          <span class="rq-pill rq-todo">{{ partial "icon.html" "eye" }} To review</span>
         </div>
-        <p class="rq-meta">📅 Added {{ $d.Format "2 Jan 2006" }} · <code>{{ $src }}</code></p>
+        <p class="rq-meta">{{ partial "icon.html" "calendar" }} Added {{ $d.Format "2 Jan 2006" }} · <code>{{ $src }}</code></p>
         <div class="rq-chips" aria-label="What to check">{{ range split $check ", " }}<span>{{ . }}</span>{{ end }}</div>
         {{- with .Params.review_notes }}
-        <ul class="rq-notes" aria-label="Flagged for checking">{{ range . }}<li>⚠️ {{ . }}</li>{{ end }}</ul>
+        <ul class="rq-notes" aria-label="Flagged for checking">{{ range . }}<li>{{ partial "icon.html" "question" }} {{ . }}</li>{{ end }}</ul>
         {{- end }}
         <p class="rq-cmd">Approve: <code>python3 tools/review_status.py --approve {{ $src }}</code></p>
       </li>
@@ -170,11 +170,11 @@
   {{- end }}
 
   <section class="rq-grp" id="rq-approved" style="--c:#16a34a">
-    <h2><span aria-hidden="true">✅</span> Approved <span class="rq-n">{{ $nA }}</span></h2>
+    <h2><span aria-hidden="true">{{ partial "icon.html" "tick" }}</span> Approved <span class="rq-n">{{ $nA }}</span></h2>
     {{- if $approved }}
     <ol class="rq-list">
       {{- range sort $approved "Params.reviewed" "desc" }}
-      <li class="rq-item"><div class="rq-top"><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="rq-pill rq-ok">✅ Approved {{ time.Format "2 Jan 2006" .Params.reviewed }}</span></div></li>
+      <li class="rq-item"><div class="rq-top"><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="rq-pill rq-ok">{{ partial "icon.html" "tick" }} Approved {{ time.Format "2 Jan 2006" .Params.reviewed }}</span></div></li>
       {{- end }}
     </ol>
     {{- else }}

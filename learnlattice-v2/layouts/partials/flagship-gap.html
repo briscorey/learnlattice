@@ -14,7 +14,7 @@
 {{- $mean := 0 -}}{{- if $n }}{{ $mean = int (math.Round (div (float $sum) $n)) }}{{ end -}}
 <section class="fg" id="fg" data-flagship-gap data-pages="{{ $n }}">
   <div class="fg-hero">
-    <h2>🏁 Flagship gap</h2>
+    <h2>{{ partial "icon.html" "flag" }} Flagship gap</h2>
     <p>Every live page scored against the checklist for its type (<code>docs/flagship-standard.md</code>). The flagship pages set the bar: summary card and diagram, task sheet, rubric with task-specific bands, annotated samples, Word pack and pinned maths. Mean score {{ $mean }}/100 across {{ $n }} pages.</p>
     <div class="fg-nums">
       {{- range $bands }}{{ $b := . }}{{ $c := 0 }}
@@ -24,7 +24,7 @@
     </div>
   </div>
 
-  <h3>🌈 By page type</h3>
+  <h3>{{ partial "icon.html" "palette" }} By page type</h3>
   <div class="fg-key">{{ range $bands }}<span><b style="background:{{ .colour }}"></b>{{ .label }}</span>{{ end }}</div>
   <ul class="fg-types">
     {{- range $types }}{{ $t := . }}
@@ -33,7 +33,7 @@
     {{- $ts := 0 }}{{ range $mine }}{{ $ts = add $ts .score }}{{ end }}{{ $tm := int (math.Round (div (float $ts) $tn)) }}
     {{- $mk := "" }}{{ $mc := "" }}{{ range $bands }}{{ if and (not $mk) (ge $tm .min) }}{{ $mk = .key }}{{ $mc = .colour }}{{ end }}{{ end }}
     <li class="fg-type" style="--c:{{ $t.colour }}" data-fg-type="{{ $t.key }}">
-      <span>{{ $t.icon }} {{ $t.label }}<small>{{ $tn }} page{{ if ne $tn 1 }}s{{ end }}</small></span>
+      <span>{{ partial "icon.html" $t.icon }} {{ $t.label }}<small>{{ $tn }} page{{ if ne $tn 1 }}s{{ end }}</small></span>
       <div class="fg-bar" role="img" aria-label="{{ $t.label }} by score band">
         {{- range $bands }}{{ $b := . }}{{ $c := 0 }}
         {{- range $mine }}{{ $s := .score }}{{ $k := "" }}{{ range $bands }}{{ if and (not $k) (ge $s .min) }}{{ $k = .key }}{{ end }}{{ end }}{{ if eq $k $b.key }}{{ $c = add $c 1 }}{{ end }}{{ end }}
@@ -46,18 +46,18 @@
     {{- end }}
   </ul>
 
-  <h3>🧩 Most common gaps (counted in each page's top 5)</h3>
+  <h3>{{ partial "icon.html" "puzzle" }} Most common gaps (counted in each page's top 5)</h3>
   {{- $count := newScratch }}
   {{- range $rows }}{{ $t := .type }}{{ range first 5 .missing }}{{ $count.Add (printf "%s.%s" $t .) 1 }}{{ end }}{{ end }}
   {{- $gaps := slice }}
   {{- range $k, $v := $count.Values }}{{ $gaps = $gaps | append (dict "k" $k "n" $v "t" (index (split $k ".") 0)) }}{{ end }}
   <div class="fg-gaps">
     {{- range first 12 (sort $gaps "n" "desc") }}{{ $m := index $tmeta .t }}
-    <span class="fg-gap" style="--c:{{ $m.colour }}" title="{{ $m.label }}"><b>{{ .n }}</b>{{ $m.icon }} {{ index $labels .k | default .k }}</span>
+    <span class="fg-gap" style="--c:{{ $m.colour }}" title="{{ $m.label }}"><b>{{ .n }}</b>{{ partial "icon.html" $m.icon }} {{ index $labels .k | default .k }}</span>
     {{- end }}
   </div>
 
-  <h3 class="fg-red">🔧 The 30 pages furthest from flagship</h3>
+  <h3 class="fg-red">{{ partial "icon.html" "gear" }} The 30 pages furthest from flagship</h3>
   <ol class="fg-low">
     {{- range first 30 (sort $rows "score") }}{{ $r := . }}
     {{- $m := index $tmeta $r.type }}{{ $p := site.GetPage (printf "/%s" $r.page) }}
@@ -66,12 +66,12 @@
       <div class="fg-ring" style="--s:{{ $r.score }};--b:{{ $bc }}" title="Score {{ $r.score }}/100"><b>{{ $r.score }}</b></div>
       <div>
         {{ with $p }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}<code>{{ $r.page }}</code>{{ end }}<br>
-        <span class="rq-pill">{{ $m.icon }} {{ $m.label }}</span>
+        <span class="rq-pill">{{ partial "icon.html" $m.icon }} {{ $m.label }}</span>
         <ul class="fg-miss" aria-label="Biggest missing items">{{ range $r.missing }}<li>{{ index $labels (printf "%s.%s" $r.type .) | default . }}</li>{{ end }}</ul>
       </div>
     </li>
     {{- end }}
   </ol>
-  <p class="rq-meta">🖥️ In a terminal: <code>python3 tools/page_score.py --below 60</code> (all pages under 60), <code>--type game</code>, <code>--page resources/slug</code> (every check, passed and missing), <code>--json</code>. After upgrading pages run <code>python3 tools/page_score.py --write</code> so this section stays current (content_lint fails until you do).</p>
+  <p class="rq-meta">In a terminal: <code>python3 tools/page_score.py --below 60</code> (all pages under 60), <code>--type game</code>, <code>--page resources/slug</code> (every check, passed and missing), <code>--json</code>. After upgrading pages run <code>python3 tools/page_score.py --write</code> so this section stays current (content_lint fails until you do).</p>
 </section>
 {{- end -}}

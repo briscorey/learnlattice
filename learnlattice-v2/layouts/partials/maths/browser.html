@@ -5,20 +5,20 @@
        Filtering is client-side in /js/maths-hub.js; the URL keeps the state (?grade=7&crit=B&type=exemplar&topic=algebra). */ -}}
 {{- $items := .items -}}
 {{- $types := slice "Thinking Task" "Three-Act Task" "Investigation" "Criterion B Pack" "Summative Task" "Exemplar" "IDU" "Explainer" "Worked Example" "Maths Lab" "Game" -}}
-{{- $branches := slice (dict "k" "number-sense" "n" "Number" "i" "🔢") (dict "k" "fractions" "n" "Fractions & ratios" "i" "½") (dict "k" "algebra" "n" "Algebra" "i" "𝑥") (dict "k" "geometry" "n" "Geometry" "i" "📐") (dict "k" "statistics" "n" "Statistics & probability" "i" "🎲") -}}
+{{- $branches := slice (dict "k" "number-sense" "n" "Number" "i" "abacus") (dict "k" "fractions" "n" "Fractions & ratios" "i" "fraction") (dict "k" "algebra" "n" "Algebra" "i" "variable-x") (dict "k" "geometry" "n" "Geometry" "i" "protractor") (dict "k" "statistics" "n" "Statistics & probability" "i" "dice") -}}
 {{- $limit := .limit | default 0 -}}
 {{- $cut := and $limit .src (gt (len $items) $limit) -}}
 <section class="mh-browse" id="browse" aria-labelledby="mh-browse-h" data-mh-browser{{ if $cut }} data-mh-src="{{ .src }}"{{ end }}>
   <div class="mh-browse-head">
     <h2 id="mh-browse-h">{{ .heading | default "Find a task" }}</h2>
-    <label class="mh-search"><span aria-hidden="true">🔎</span><input type="search" data-mh-q placeholder="Search: patterns, Pythagoras, survey…" aria-label="Search these tasks"></label>
+    <label class="mh-search"><span aria-hidden="true">{{ partial "icon.html" "magnifier" }}</span><input type="search" data-mh-q placeholder="Search: patterns, Pythagoras, survey…" aria-label="Search these tasks"></label>
   </div>
   <div class="mh-filterbox">
   {{- if .topics }}
   <div class="mh-frow" role="group" aria-label="Filter by topic">
     <span class="mh-flabel">Topic</span>
     {{- range $branches }}{{ $k := .k }}{{ $n := 0 }}{{ range $items }}{{ if eq .info.branch $k }}{{ $n = add $n 1 }}{{ end }}{{ end }}
-    {{- if $n }}<button type="button" class="mh-chip b-{{ .k }}" data-f="topic" data-v="{{ .k }}" aria-pressed="false"><span aria-hidden="true">{{ .i }}</span> {{ .n }} <i>{{ $n }}</i></button>{{ end }}
+    {{- if $n }}<button type="button" class="mh-chip b-{{ .k }}" data-f="topic" data-v="{{ .k }}" aria-pressed="false"><span aria-hidden="true">{{ partial "icon.html" .i }}</span> {{ .n }} <i>{{ $n }}</i></button>{{ end }}
     {{- end }}
   </div>
   {{- end }}

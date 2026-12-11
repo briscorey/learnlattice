@@ -145,6 +145,8 @@ html.dark .nb-mark { background: linear-gradient(transparent 62%, rgba(255, 228,
 .nb-jump { display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 18px 0 8px; margin: 0 0 56px; border-top: 1.5px dashed var(--border-hover); border-bottom: 1.5px dashed var(--border-hover); }
 .nb-jump a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; color: var(--ink-pen); padding: 6px 0; }
 .nb-jump .ink-icon { width: 30px; height: 30px; --icon-accent: var(--phenol); }
+.nb-btn-labs .ink-icon, .ft-ic .ink-icon { width: 1.35em; height: 1.35em; margin-top: -.2em; --icon-accent: #C0186A; }
+html.dark .nb-btn-labs .ink-icon, html.dark .ft-ic .ink-icon { --icon-accent: #F39AC4; }
 .nb-jump a:hover span { text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: 5px; }
 .nb-week { padding: 0 0 72px; }
 .nb-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 26px; }

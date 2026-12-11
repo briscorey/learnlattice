@@ -2,10 +2,10 @@
 {{ define "main" }}
 {{ $labs := .Pages.ByWeight }}
 {{ $subjects := slice
-  (dict "key" "chemistry" "name" "Chemistry" "icon" "⚗️")
-  (dict "key" "biology" "name" "Biology" "icon" "🧬")
-  (dict "key" "physics" "name" "Physics" "icon" "⚡")
-  (dict "key" "earth" "name" "Earth & space" "icon" "🌙")
+  (dict "key" "chemistry" "name" "Chemistry" "icon" "flask")
+  (dict "key" "biology" "name" "Biology" "icon" "dna")
+  (dict "key" "physics" "name" "Physics" "icon" "bolt")
+  (dict "key" "earth" "name" "Earth & space" "icon" "moon")
 }}
 {{ $counts := dict }}
 {{ range $subjects }}{{ $k := .key }}{{ $n := 0 }}{{ range $labs }}{{ if hasPrefix (lower (.Params.topic | default "")) $k }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ $counts = merge $counts (dict $k $n) }}{{ end }}
@@ -38,22 +38,22 @@
 </section>
 
 <ol class="lh-how" aria-label="How every lab works">
-  <li class="h1"><span class="lh-how-i">🤔</span><b>Predict</b><span>Write what you think will happen, and why.</span></li>
-  <li class="h2"><span class="lh-how-i">🧪</span><b>Run the bench</b><span>Change one variable. Press Start.</span></li>
-  <li class="h3"><span class="lh-how-i">🔍</span><b>See the particles</b><span>Zoom in to what is really going on.</span></li>
-  <li class="h4"><span class="lh-how-i">📈</span><b>Graph and explain</b><span>Your results plot live. Then explain them.</span></li>
+  <li class="h1"><span class="lh-how-i">{{ partial "icon.html" "thinking" }}</span><b>Predict</b><span>Write what you think will happen, and why.</span></li>
+  <li class="h2"><span class="lh-how-i">{{ partial "icon.html" "testtube" }}</span><b>Run the bench</b><span>Change one variable. Press Start.</span></li>
+  <li class="h3"><span class="lh-how-i">{{ partial "icon.html" "magnifier" }}</span><b>See the particles</b><span>Zoom in to what is really going on.</span></li>
+  <li class="h4"><span class="lh-how-i">{{ partial "icon.html" "graph" }}</span><b>Graph and explain</b><span>Your results plot live. Then explain them.</span></li>
 </ol>
 
 <section class="lh-browse" id="lh-grid" aria-labelledby="lh-browse-h">
   <div class="lh-browse-head">
     <h2 id="lh-browse-h">Choose a lab</h2>
-    <label class="lh-search"><span aria-hidden="true">🔎</span><input type="search" id="lh-q" placeholder="Search: osmosis, circuits, acids…" aria-label="Search the labs"></label>
+    <label class="lh-search"><span aria-hidden="true">{{ partial "icon.html" "magnifier" }}</span><input type="search" id="lh-q" placeholder="Search: osmosis, circuits, acids…" aria-label="Search the labs"></label>
   </div>
 
   <div class="lh-filters" role="group" aria-label="Filter by science">
-    <button type="button" class="lh-chip is-on" data-subject="all" aria-pressed="true">🌈 All <i>{{ len $labs }}</i></button>
+    <button type="button" class="lh-chip is-on" data-subject="all" aria-pressed="true">{{ partial "icon.html" "palette" }} All <i>{{ len $labs }}</i></button>
     {{ range $subjects }}
-    <button type="button" class="lh-chip c-{{ .key }}" data-subject="{{ .key }}" aria-pressed="false" id="{{ .key }}">{{ .icon }} {{ .name }} <i>{{ index $counts .key }}</i></button>
+    <button type="button" class="lh-chip c-{{ .key }}" data-subject="{{ .key }}" aria-pressed="false" id="{{ .key }}">{{ partial "icon.html" .icon }} {{ .name }} <i>{{ index $counts .key }}</i></button>
     {{ end }}
   </div>
   <div class="lh-filters lh-grades" role="group" aria-label="Filter by grade">
@@ -96,12 +96,12 @@
   <div class="lh-teach-card t1">
     <h2 id="lh-teach-h">Built for real lessons</h2>
     <ul>
-      <li>🎯 Each lab maps to MYP Criteria B and C, with a ready question and variables.</li>
-      <li>🎞️ <b>Lesson slides</b> to introduce every lab in class, with timers and teacher notes.</li>
-      <li>🖨️ A <b>printable worksheet</b> for every lab, with a scaffolded version for students who need support.</li>
-      <li>🔗 <b>Copy link</b> shares your exact settings, so a whole class starts from the same bench.</li>
-      <li>🖥️ <b>Full screen</b> for the board, and every lab runs on a Chromebook or tablet.</li>
-      <li>🔒 No accounts, no adverts and no student data collected.</li>
+      <li>{{ partial "icon.html" "target" }} Each lab maps to MYP Criteria B and C, with a ready question and variables.</li>
+      <li>{{ partial "icon.html" "slides" }} <b>Lesson slides</b> to introduce every lab in class, with timers and teacher notes.</li>
+      <li>{{ partial "icon.html" "printer" }} A <b>printable worksheet</b> for every lab, with a scaffolded version for students who need support.</li>
+      <li>{{ partial "icon.html" "link" }} <b>Copy link</b> shares your exact settings, so a whole class starts from the same bench.</li>
+      <li>{{ partial "icon.html" "expand" }} <b>Full screen</b> for the board, and every lab runs on a Chromebook or tablet.</li>
+      <li>{{ partial "icon.html" "lock" }} No accounts, no adverts and no student data collected.</li>
     </ul>
   </div>
   <a class="lh-teach-card t2" href="/free-rubric-pack/">
@@ -112,7 +112,7 @@
   </a>
   <a class="lh-teach-card t3" href="/support/">
     <span class="lh-teach-k">Keep the labs free</span>
-    <b>Support the labs ❤</b>
+    <b>Support the labs {{ partial "icon.html" "heart" }}</b>
     <span>{{ len $labs }} labs built so far. Help fund the next ones.</span>
     <span class="lh-open">Find out how →</span>
   </a>

@@ -53,8 +53,8 @@
       {{- $name := $p.Title }}{{ with findRESubmatch `^(.+?): MYP .+$` $p.Title 1 }}{{ $name = index (index . 0) 1 }}{{ end -}}
       {{- $docx := "" }}{{ with $p.Params.pack_docx }}{{ if fileExists (printf "static/%s" (strings.TrimPrefix "/" .)) }}{{ $docx = . }}{{ end }}{{ end }}
       <article class="tb-card tb-card--{{ $subject | urlize }}">
-        {{- $icon := index (dict "physics" "⚡" "biology" "🌿" "chemistry" "⚗️" "earth-science" "🌋" "ecology" "🐝" "space-science" "🪐") ($subject | urlize) | default "🔬" }}
-        <div class="tb-vis tb-vis--plain" aria-hidden="true"><span>{{ $c }}</span><b>{{ $icon }}</b></div>
+        {{- $icon := index (dict "physics" "bolt" "biology" "leaf" "chemistry" "flask" "earth-science" "volcano" "ecology" "bee" "space-science" "planet") ($subject | urlize) | default "microscope" }}
+        <div class="tb-vis tb-vis--plain" aria-hidden="true"><span>{{ $c }}</span><b>{{ partial "icon.html" $icon }}</b></div>
         <div class="tb-body">
           <ul class="tb-chips">
             <li class="tb-chip tb-chip--crit">Criterion {{ $c }}</li>

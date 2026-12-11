@@ -207,3 +207,6 @@ body.dk{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:var(--ink
 .s-sample h2{font-size:32px!important;margin-bottom:14px!important}
 .lookfor{margin-top:14px;gap:8px}.lookfor li{font-size:18px;padding:8px 14px}
 .s-sample.on{padding-top:44px;padding-bottom:40px}
+
+/* Agent I: ink icons where emoji used to be */
+.ink-icon{width:1.3em;height:1.3em;display:inline-block;vertical-align:-.28em;color:currentColor;--icon-accent:currentColor;flex-shrink:0}
