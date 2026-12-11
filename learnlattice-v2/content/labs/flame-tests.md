@@ -18,7 +18,7 @@ steps:
   - "Test potassium with a dirty loop. Why does the result mislead you?"
   - "Why might two metals be hard to tell apart by flame colour alone?"
 safety: "Wear eye protection and tie back hair. Use a heat-proof mat; the wire loop gets very hot. Wash hands after handling metal salts."
-lessons: ["/resources/acids-bases-and-neutralisation-investigation"]
+assessments: ["/resources/mystery-fireworks-flame-test-challenge"]
 worksheet:
   table: ["Sample", "Flame colour", "Metal ion", "Main wavelength (nm)"]
   xaxis: "Sample"

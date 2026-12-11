@@ -19,7 +19,7 @@ differentiation:
     - "Sentence starter: When the charge doubled, the mass of copper ___."
   challenge:
     - "Use the graph to predict the cathode gain for 0.60 A for 20 minutes."
-    - "The 5-minute gain is only 0.04 g. Why is a 0.01 g balance a problem, and how could you fix it?"
+    - "The 5-minute gain is only about 0.05 g. Why is a 0.01 g balance a problem, and how could you fix it?"
   eal:
     - {word: "electrode", simple: "a metal or carbon rod in the liquid", icon: "🔋"}
     - {word: "copper", simple: "a shiny orange-brown metal", icon: "🟠"}

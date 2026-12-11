@@ -14,7 +14,7 @@ variables:
   controlled: "Mass and type of sugar, volume of water, stirring"
 steps:
   - "Time granulated sugar, stirred, at 10, 20, 40, 60 and 80 °C."
-  - "Describe the shape of the graph. Does doubling the temperature halve the time?"
+  - "Describe the shape of the graph. Does a 20 °C rise always halve the time?"
   - "Repeat with a sugar cube and with icing sugar. Which variable matters most?"
   - "Try without stirring. Use the particle view to explain why stirring helps."
 safety: "Hot water above 50 °C can scald. Do not taste anything in the lab."
