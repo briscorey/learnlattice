@@ -109,6 +109,13 @@ COPY.update({
                     "board": "Probability"},
 })
 BRANCH_BOARD["Statistics and probability"] = "Middle school math: statistics and probability"
+COPY.update({
+    "angles": {"how": "Know the fact, then find x", "keywords": "angle facts, missing angles, angles on parallel lines, alternate and corresponding angles, vertical angles",
+               "board": "Angles and angle facts"},
+    "area-and-perimeter": {"how": "Formula first, then the numbers", "keywords": "area of triangles, area of trapezoids, area of parallelograms, perimeter, compound shapes",
+                           "board": "Area and perimeter"},
+})
+BRANCH_BOARD["Geometry"] = "Middle school math: geometry, angles and area"
 
 # ── the engine, run in Node ──────────────────────────────────────────────────────────────────────────────────
 NODE = r"""

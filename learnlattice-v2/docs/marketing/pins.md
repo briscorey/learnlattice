@@ -410,7 +410,7 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Description** (496/500): Free circles worksheets in one click, at three levels (Bronze: Radius, diameter, C and A; Silver: Area from d, semicircles, quarters; Gold: In terms of π, working backwards). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: Find the area of a circle with radius 9 cm. Give your answer to 1 decimal place: 254.5 cm². Grades 7–8. MYP Years 2–3, GCSE, Common Core 7.G.B.4. Also: circumference, area of a.
 - **Link:** https://learnlattice.org/worksheets/geometry/circles/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=circles-1
 - **Alt text:** Circles worksheet generator: a bronze, silver and gold question with answers, for example Find the area of a circle with radius 9 cm. Give your answer to 1 decimal place: 254.5 cm²
-- **Boards:** Free maths worksheets with answer keys; Circles: circumference and area; Middle school geometry; MYP Mathematics
+- **Boards:** Free maths worksheets with answer keys; Circles: circumference and area; Middle school math: geometry, angles and area; MYP Mathematics
 
 ### circles-2.png
 
@@ -420,7 +420,7 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Description** (414/500): Radius first, then the formula: a worked example, step by step. A circle has diameter 48 m. What is its radius? 24 m. A common mistake is −24 m; the online mode's hint: A length or an area cannot be negative. From a free circles worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 7–8. Circumference, area of a circle, pi, semicircles, quarter circles, in terms of pi.
 - **Link:** https://learnlattice.org/worksheets/geometry/circles/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=circles-2
 - **Alt text:** Worked example in steps: A circle has diameter 48 m. What is its radius? 24 m, with the common mistake −24 m
-- **Boards:** Free maths worksheets with answer keys; Circles: circumference and area; Middle school geometry; MYP Mathematics
+- **Boards:** Free maths worksheets with answer keys; Circles: circumference and area; Middle school math: geometry, angles and area; MYP Mathematics
 
 ## Pythagoras’ theorem
 
@@ -432,7 +432,7 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Description** (496/500): Free pythagoras’ theorem worksheets in one click, at three levels (Bronze: The hypotenuse; Silver: A shorter side, rectangle diagonals; Gold: Word problems, coordinates, converse). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: A right-angled triangle has shorter sides 10 m and 9 m. Find the length of the hypotenuse, x. Give your answer to 1 decimal place: 13.5 m. Grades 8–9. MYP Years 3–4, GCSE.
 - **Link:** https://learnlattice.org/worksheets/geometry/pythagoras/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=pythagoras-1
 - **Alt text:** Pythagoras’ theorem worksheet generator: a bronze, silver and gold question with answers, for example A right-angled triangle has shorter sides 10 m and 9 m. Find the length of the hypotenuse, x. Give your answer to 1 decimal place: 13.5 m
-- **Boards:** Free maths worksheets with answer keys; Pythagorean theorem; Middle school geometry; MYP Mathematics
+- **Boards:** Free maths worksheets with answer keys; Pythagorean theorem; Middle school math: geometry, angles and area; MYP Mathematics
 
 ### pythagoras-2.png
 
@@ -442,7 +442,8 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Description** (439/500): Square, add, square root: a worked example, step by step. A right-angled triangle has shorter sides 7 m and 24 m. Find the length of the hypotenuse, x: 25 m. A common mistake is 7 m. The online mode explains why. From a free pythagoras’ theorem worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 8–9. Pythagorean theorem, hypotenuse, right triangles, distance formula, converse of Pythagoras.
 - **Link:** https://learnlattice.org/worksheets/geometry/pythagoras/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=pythagoras-2
 - **Alt text:** Worked example in steps: A right-angled triangle has shorter sides 7 m and 24 m. Find the length of the hypotenuse, x: 25 m, with the common mistake 7 m
-- **Boards:** Free maths worksheets with answer keys; Pythagorean theorem; Middle school geometry; MYP Mathematics
+- **Boards:** Free maths worksheets with answer keys; Pythagorean theorem; Middle school math: geometry, angles and area; MYP Mathematics
+
 ## Straight-line graphs
 
 ### straight-line-graphs-1.png
@@ -486,6 +487,7 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Link:** https://learnlattice.org/worksheets/number/standard-form/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=standard-form-2
 - **Alt text:** Worked example in steps: Write 9 × 10⁵ as an ordinary number: 900,000, with the common mistake 9,000
 - **Boards:** Free maths worksheets with answer keys; Middle school math: fractions, percent and ratio; MYP Mathematics
+
 ## Mean, median, mode and range
 
 ### averages-1.png
@@ -529,3 +531,47 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Link:** https://learnlattice.org/worksheets/statistics/probability/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=probability-2
 - **Alt text:** Worked example in steps: A fair six-sided dice is rolled 60 times. How many times would you expect to roll a prime number? 30, with the common mistake 60
 - **Boards:** Free maths worksheets with answer keys; Probability; Middle school math: statistics and probability; MYP Mathematics
+
+## Angles
+
+### angles-1.png
+
+![Angles worksheet generator: a bronze, silver and gold question with answers, for example Find x. Angles around a point: 90°, x and 160°: x = 110°](../../static/img/pins/angles-1.png)
+
+- **Title** (60/100): Free Angles Worksheet Generator with Answer Key (Grades 6–8)
+- **Description** (494/500): Free angles worksheets in one click, at three levels (Bronze: Line, point, triangle, opposite; Silver: Isosceles, quadrilaterals, algebra; Gold: Parallel lines with reasons). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: Find x. Angles around a point: 90°, x and 160°: x = 110°. Grades 6–8. MYP Years 1–3, GCSE, Common Core 7.G.B.5, 8.G.A.5. Also: angle facts, missing angles, angles on parallel.
+- **Link:** https://learnlattice.org/worksheets/geometry/angles/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=angles-1
+- **Alt text:** Angles worksheet generator: a bronze, silver and gold question with answers, for example Find x. Angles around a point: 90°, x and 160°: x = 110°
+- **Boards:** Free maths worksheets with answer keys; Angles and angle facts; Middle school math: geometry, angles and area; MYP Mathematics
+
+### angles-2.png
+
+![Worked example in steps: Find x. Angles on a straight line: 99° and x: x = 81°, with the common mistake x = 99°](../../static/img/pins/angles-2.png)
+
+- **Title** (76/100): Know the Fact, Then Find X: Worked Example and a Common Mistake (Grades 6–8)
+- **Description** (449/500): Know the fact, then find x: a worked example, step by step. Find x. Angles on a straight line: 99° and x: x = 81°. A common mistake is x = 99°; the online mode's hint: That is the angle you know. Take it away from 180°. From a free angles worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–8. Angle facts, missing angles, angles on parallel lines, alternate and corresponding angles, vertical angles.
+- **Link:** https://learnlattice.org/worksheets/geometry/angles/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=angles-2
+- **Alt text:** Worked example in steps: Find x. Angles on a straight line: 99° and x: x = 81°, with the common mistake x = 99°
+- **Boards:** Free maths worksheets with answer keys; Angles and angle facts; Middle school math: geometry, angles and area; MYP Mathematics
+
+## Area and perimeter
+
+### area-and-perimeter-1.png
+
+![Area and perimeter worksheet generator: a bronze, silver and gold question with answers, for example Find the perimeter of the rectangle. It is 10 cm long and 7 cm wide: 34 cm](../../static/img/pins/area-and-perimeter-1.png)
+
+- **Title** (72/100): Free Area and Perimeter Worksheet Generator with Answer Key (Grades 6–8)
+- **Description** (497/500): Free area and perimeter worksheets in one click, at three levels (Bronze: Rectangles, squares, right triangles; Silver: Perpendicular heights, trapezia, L-shapes; Gold: Missing sides, frames, units). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: Find the perimeter of the rectangle. It is 10 cm long and 7 cm wide: 34 cm. Grades 6–8. MYP Years 1–3, GCSE, Common Core 6.G.A.1, 7.G.B.6. Also: area of.
+- **Link:** https://learnlattice.org/worksheets/geometry/area-and-perimeter/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=area-and-perimeter-1
+- **Alt text:** Area and perimeter worksheet generator: a bronze, silver and gold question with answers, for example Find the perimeter of the rectangle. It is 10 cm long and 7 cm wide: 34 cm
+- **Boards:** Free maths worksheets with answer keys; Area and perimeter; Middle school math: geometry, angles and area; MYP Mathematics
+
+### area-and-perimeter-2.png
+
+![Worked example in steps: Find the perimeter of the square. Each side is 9 mm: 36 mm, with the common mistake 9 mm](../../static/img/pins/area-and-perimeter-2.png)
+
+- **Title** (81/100): Formula First, Then the Numbers: Worked Example and a Common Mistake (Grades 6–8)
+- **Description** (459/500): Formula first, then the numbers: a worked example, step by step. Find the perimeter of the square. Each side is 9 mm: 36 mm. A common mistake is 9 mm; the online mode's hint: That is one side. Go all the way round: add all four sides. From a free area and perimeter worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–8. Area of triangles, area of trapezoids, area of parallelograms, perimeter, compound shapes.
+- **Link:** https://learnlattice.org/worksheets/geometry/area-and-perimeter/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=area-and-perimeter-2
+- **Alt text:** Worked example in steps: Find the perimeter of the square. Each side is 9 mm: 36 mm, with the common mistake 9 mm
+- **Boards:** Free maths worksheets with answer keys; Area and perimeter; Middle school math: geometry, angles and area; MYP Mathematics

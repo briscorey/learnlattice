@@ -1,0 +1,59 @@
+{{- /* worksheets/visual-area-and-perimeter.html: the animated diagram at the top of the area and perimeter page.
+   A rectangle 6 cm by 4 cm: it fills with 24 green squares (area 6 × 4 = 24 cm²), an orange line walks round its edge
+   (perimeter 6 + 4 + 6 + 4 = 20 cm), then a dashed diagonal cuts it into two equal triangles (½ × 6 × 4 = 12 cm²).
+   Four steps, about 4 s. Inline SVG + CSS (static/css/ws-area-and-perimeter.css) + a few lines of JS, no libraries.
+   Plays once when it scrolls into view, then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it
+   shows the finished frame. */ -}}
+<figure class="wpv ws-vis" id="wpv" data-step="3" aria-labelledby="wpv-t">
+  <figcaption class="wpv-head"><span class="wpv-kind">Area and perimeter</span><b id="wpv-t">Inside is area, around is perimeter</b></figcaption>
+  <svg class="wpv-svg" viewBox="0 0 420 222" role="img" aria-labelledby="wpv-alt">
+    <title id="wpv-alt">A rectangle 6 cm long and 4 cm wide. It fills with 24 squares of 1 cm², so its area is 6 × 4 = 24 cm². A line goes round the edge: the perimeter is 6 + 4 + 6 + 4 = 20 cm. A diagonal cuts it into two equal triangles, so a triangle with base 6 cm and height 4 cm has area ½ × 6 × 4 = 12 cm².</title>
+    <g aria-hidden="true">
+    <rect class="wpv-cell" data-at="1" x="24" y="28" width="36" height="36" style="transition-delay:0ms"/><rect class="wpv-cell" data-at="1" x="60" y="28" width="36" height="36" style="transition-delay:35ms"/><rect class="wpv-cell" data-at="1" x="96" y="28" width="36" height="36" style="transition-delay:70ms"/><rect class="wpv-cell" data-at="1" x="132" y="28" width="36" height="36" style="transition-delay:105ms"/><rect class="wpv-cell" data-at="1" x="168" y="28" width="36" height="36" style="transition-delay:140ms"/><rect class="wpv-cell" data-at="1" x="204" y="28" width="36" height="36" style="transition-delay:175ms"/><rect class="wpv-cell" data-at="1" x="24" y="64" width="36" height="36" style="transition-delay:210ms"/><rect class="wpv-cell" data-at="1" x="60" y="64" width="36" height="36" style="transition-delay:245ms"/><rect class="wpv-cell" data-at="1" x="96" y="64" width="36" height="36" style="transition-delay:280ms"/><rect class="wpv-cell" data-at="1" x="132" y="64" width="36" height="36" style="transition-delay:315ms"/><rect class="wpv-cell" data-at="1" x="168" y="64" width="36" height="36" style="transition-delay:350ms"/><rect class="wpv-cell" data-at="1" x="204" y="64" width="36" height="36" style="transition-delay:385ms"/><rect class="wpv-cell" data-at="1" x="24" y="100" width="36" height="36" style="transition-delay:420ms"/><rect class="wpv-cell" data-at="1" x="60" y="100" width="36" height="36" style="transition-delay:455ms"/><rect class="wpv-cell" data-at="1" x="96" y="100" width="36" height="36" style="transition-delay:490ms"/><rect class="wpv-cell" data-at="1" x="132" y="100" width="36" height="36" style="transition-delay:525ms"/><rect class="wpv-cell" data-at="1" x="168" y="100" width="36" height="36" style="transition-delay:560ms"/><rect class="wpv-cell" data-at="1" x="204" y="100" width="36" height="36" style="transition-delay:595ms"/><rect class="wpv-cell" data-at="1" x="24" y="136" width="36" height="36" style="transition-delay:630ms"/><rect class="wpv-cell" data-at="1" x="60" y="136" width="36" height="36" style="transition-delay:665ms"/><rect class="wpv-cell" data-at="1" x="96" y="136" width="36" height="36" style="transition-delay:700ms"/><rect class="wpv-cell" data-at="1" x="132" y="136" width="36" height="36" style="transition-delay:735ms"/><rect class="wpv-cell" data-at="1" x="168" y="136" width="36" height="36" style="transition-delay:770ms"/><rect class="wpv-cell" data-at="1" x="204" y="136" width="36" height="36" style="transition-delay:805ms"/>
+    <polygon class="wpv-tri" data-at="3" points="24,172 240,172 240,28"/>
+    <rect class="wpv-rect" x="24" y="28" width="216" height="144"/>
+    <path class="wpv-per" data-at="2" d="M24 172H240V28H24Z"/>
+    <line class="wpv-cut" data-at="3" x1="24" y1="172" x2="240" y2="28"/>
+    <text class="wpv-l" x="132" y="194">6 cm</text><text class="wpv-l" x="266" y="105">4 cm</text>
+    <text class="wpv-eq" x="342" y="70" data-at="1"><tspan class="wpv-eg">Area</tspan></text><text class="wpv-eq" x="342" y="94" data-at="1">6 × 4 = 24 cm²</text>
+    <text class="wpv-eq" x="342" y="130" data-at="2"><tspan class="wpv-eo">Perimeter</tspan></text><text class="wpv-eq" x="342" y="154" data-at="2" style="font-size:16px">6 + 4 + 6 + 4 = 20 cm</text>
+    <text class="wpv-eq" x="342" y="190" data-at="3"><tspan class="wpv-ep">Triangle</tspan></text><text class="wpv-eq" x="342" y="214" data-at="3">½ × 6 × 4 = 12 cm²</text>
+    </g>
+  </svg>
+  <p class="wpv-cap" aria-live="polite">
+    <span data-cap="0"><b class="wpv-k">6 × 4</b> A rectangle 6 cm long and 4 cm wide.</span>
+    <span data-cap="1"><b class="wpv-k">24 cm²</b> Area is the space inside. 24 squares of 1 cm² fit: 4 rows of 6, so area = 6 × 4 = 24 cm².</span>
+    <span data-cap="2"><b class="wpv-k wpv-ko">20 cm</b> Perimeter is the distance around the edge: 6 + 4 + 6 + 4 = 20 cm. It is a length, so cm, not cm².</span>
+    <span data-cap="3"><b class="wpv-k wpv-kp">12 cm²</b> A diagonal cuts the rectangle into two equal triangles, so a triangle is half: ½ × base × height = ½ × 6 × 4 = 12 cm².</span>
+  </p>
+  <div class="wpv-btns" hidden>
+    <button type="button" class="wpv-btn" data-wpv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wpv-btn" data-wpv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wpv-btn wpv-btn--go" data-wpv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wpv');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wpv-nt');show(0);void f.offsetWidth;f.classList.remove('wpv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1400:800);})();}
+  f.classList.add('wpv-js');f.querySelector('.wpv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wpv-play]').addEventListener('click',play);
+  f.querySelector('[data-wpv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wpv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

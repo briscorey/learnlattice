@@ -471,6 +471,8 @@ pages:
 - {page: "worksheets/algebra/solving-equations", type: generator, score: 100, missing: []}
 - {page: "worksheets/algebra/straight-line-graphs", type: generator, score: 100, missing: []}
 - {page: "worksheets/algebra/substitution", type: generator, score: 100, missing: []}
+- {page: "worksheets/geometry/angles", type: generator, score: 100, missing: []}
+- {page: "worksheets/geometry/area-and-perimeter", type: generator, score: 100, missing: []}
 - {page: "worksheets/geometry/circles", type: generator, score: 100, missing: []}
 - {page: "worksheets/geometry/pythagoras", type: generator, score: 100, missing: []}
 - {page: "worksheets/number/decimals", type: generator, score: 100, missing: []}

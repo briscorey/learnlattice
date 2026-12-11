@@ -1,0 +1,27 @@
+# Worked examples on the angles generator page. The generated questions (and the angles on every diagram) are checked
+# by tests/worksheets-angles.test.js; these pin the page text.
+- page: worksheets/geometry/angles
+  what: "Example 1: 180 − 125 = 55 on a line; 360 − (90 + 140 + 75) = 55 at a point; 180 − (48 + 67) = 65 in a triangle"
+  compute: "str(180 - 125) if 360 - (90 + 140 + 75) == 55 and 180 - (48 + 67) == 65 and 360 - 125 == 235 else 'x'"
+  expect: "55"
+  contains: ["x = 180° − 125° = 55°", "90° + 140° + 75° = 305°, so x = 360° − 305° = 55°", "48° + 67° = 115°, so x = 180° − 115° = 65°", "**Common mistake:** 235° for the straight line"]
+- page: worksheets/geometry/angles
+  what: "Example 2: vertically opposite 70 is 70; the angle beside it is 110"
+  compute: "str(180 - 70)"
+  expect: "110"
+  contains: ["so x = 70°", "180° − 70° = 110°", "**Common mistake:** 110° when x is opposite 70°"]
+- page: worksheets/geometry/angles
+  what: "Example 3: isosceles with 40 between the equal sides has base angles 70 (140 is the slip); quadrilateral 360 − 265 = 95"
+  compute: "str((180 - 40) // 2) if 85 + 110 + 70 == 265 and 360 - 265 == 95 else 'x'"
+  expect: "70"
+  contains: ["180° − 40° = 140°, so x = 140° ÷ 2 = 70°", "85° + 110° + 70° = 265°, so x = 360° − 265° = 95°", "**Common mistake:** 140° for the isosceles triangle"]
+- page: worksheets/geometry/angles
+  what: "Example 4: 2x + 3x + 30 = 180 gives x = 30 (3x = 90 is the slip); x + 2x + x + 20 = 180 gives x = 40"
+  compute: "str((180 - 30) // 5) if 2 * 30 + 3 * 30 + 30 == 180 and (180 - 20) // 4 == 40 and 40 + 80 + 60 == 180 else 'x'"
+  expect: "30"
+  contains: ["2x + 3x + 30 = 180", "5x = 150", "x = 30", "60° + 90° + 30° = 180° ✓", "4x = 160 and x = 40", "**Common mistake:** 90 for the straight line"]
+- page: worksheets/geometry/angles
+  what: "Example 5: alternate 65 = 65; co-interior 180 − 65 = 115; two steps 180 − 76 = 104; 3x + 10 = 2x + 30 gives x = 20, angles 70"
+  compute: "str(180 - 65) if 180 - 76 == 104 and 3 * 20 + 10 == 2 * 20 + 30 == 70 else 'x'"
+  expect: "115"
+  contains: ["x = 65° (alternate angles)", "x = 180° − 65° = 115° (co-interior angles)", "y = 76° (corresponding angles are equal)", "x = 180° − 76° = 104°", "so x = 20 and each angle is 70°", "**Common mistake:** 65° for the co-interior angle"]

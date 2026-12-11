@@ -219,6 +219,7 @@ rebuild identically, versions differ (the engine never lets version B, C or D re
 the brackets still there; right value but not simplified), 4,000 fuzzed inputs never crash it, the engine plus
 skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, `fractions.js` at 20 KB because it draws its own fraction bars and area models, and `factors-and-multiples.js` at 20 KB for its factor trees, Venn diagrams, rainbows and hops: `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
 skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, `fractions.js` at 20 KB because it draws its own fraction bars and area models, `averages.js` and `probability.js` at 20 KB (dot plots, stem-and-leaf, bags, spinners, sample space grids), `decimals.js` at 20 KB (place-value columns, the bus stop, decimal-place tiles) and `negative-numbers.js` at 18 KB (SVG number lines, counters, the sign table): `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
+skill stay under budget (engine.js ≤ 36 KB, each skill file ≤ 16 KB, unminified, except `rearranging-formulas.js` at 21 KB because it carries its own parser for fractions, roots and π, `fractions.js` at 20 KB because it draws its own fraction bars and area models, `decimals.js` at 20 KB (place-value columns, the bus stop, decimal-place tiles), `negative-numbers.js` at 18 KB (SVG number lines, counters, the sign table) and `angles.js` and `area-and-perimeter.js` at 20 KB (an SVG diagram in every question): `SKILL_KB` in tests/worksheets.test.js; each skill has its own test file: tests/worksheets-<skill>.test.js, wired into CI), and the code never touches storage or the network.
 
 **Adding a skill:** add it to `data/worksheets.yaml` (`status: soon` shows "coming soon" with no link; `live`
 needs `url`), write `static/js/worksheets/<id>.js` (register levels with `templates: [{w, make(rng)}]` and a
@@ -406,6 +407,32 @@ of the expected number, adding choices instead of multiplying, (2, 6) and (6, 2)
 of 36 outcomes, 6 + 6 outcomes. `tests/worksheets-probability.test.js` re-reads every question, lists or enumerates
 the outcomes itself, counts every bag's counters and every spinner's sections in the SVG (and the ones ringed in the
 solution), recomputes every sample space cell and its colour, and measures the scale's marker.
+**Angles** (`angles.js`, Geometry branch, budget 20 KB): every question carries an SVG diagram drawn with its true
+angles (aria-hidden, with the same facts in words in a visually hidden sentence): rays on a straight line or round a
+point, crossing lines, triangles (the largest angle on top so the longest side is the base), quadrilaterals closed from
+their four angles, isosceles ticks, parallel-line arrows; a known 90° is a square, an unknown 90° never is. Labels sit on
+the angle bisector far enough out to clear both arms, go outside a polygon's corner when there is no room, and the
+viewBox grows to hold them. Answers 55, 55°, "x = 55", "55 degrees"; a one-step parallel-lines answer needs a reason
+("65, alternate", co-interior/allied/same-side interior accepted; "Z angles" asks for the proper name). Named hints: 360°
+for a straight line (180° for a point or quadrilateral), the known total not taken away, opposite against adjacent, an
+isosceles total not halved, an angle given for x, equal against adding to 180°. `tests/worksheets-angles.test.js`
+reads every question's words and solves it itself (angle sums, linear equations, parallel-line positions), then
+measures every angle mark in every question and solution diagram: both ends on drawn lines through its centre, the arc
+centred, the angle equal to its label (x at the answer, 2x + 10 at x), squares only on a known 90°, ticks on two equal
+sides that meet at the right angle, labels inside the picture and never on top of each other.
+
+**Area and perimeter** (`area-and-perimeter.js`, Geometry branch, budget 20 KB): every shape is drawn to scale; a shape
+more than 3.2 times wider than tall (or twice as tall as wide) is stretched to fit and says "Not drawn to scale".
+Lengths are labelled outside each edge (sliding along it or further out when two labels would touch), heights are
+dashed with a right-angle square at the foot, a frame's white rectangle is labelled inside. Answers with or without the
+unit (24, 24 cm², 24 cm^2, 24cm2, "24 sq cm", 7,000); a length unit on an area, a square unit on a length, or the wrong
+unit gets its own hint. Named hints: perimeter for area and back, a triangle or trapezium not halved, a parallelogram
+halved, the sloping side for the height, the box round an L-shape, the ? sides left out, the white rectangle added,
+formulas used forwards, units not changed, ×100 for m² to cm². `tests/worksheets-area-and-perimeter.test.js` reads
+every question and works the answer out itself (L-shapes rebuilt from their six sides as a closed right-angle path,
+area by the shoelace formula; mixed units in whole millimetres), then reads every diagram: each label beside a drawn
+edge or height, the lengths in proportion (or, when stretched, in proportion along each axis), heights at right angles,
+no two labels overlapping.
 
 ## Front-matter switches honoured by the templates
 
