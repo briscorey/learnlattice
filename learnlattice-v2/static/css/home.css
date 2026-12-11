@@ -1,0 +1,140 @@
+/* Homepage shell + hero + seasonal card + newsletter (layouts/index.html, partials/home/hero.html, home/season.html).
+   The shared shell (.hc tokens, buttons, kicker, .hc-reveal) is used by every home section; the sections below the
+   fold bring their own files (home-feat.css, home-map.css). Colours come from the art palette (static/css/art.css:
+   --paper, --ink-pen, --wash-<tone>, --wash-<tone>-ink), so light and dark follow it. Above-the-fold rules are
+   inlined from assets/critical/home.css: after changing this file run python3 tools/gen_critical_css.py home. */
+.hc{--hc-ink:var(--ink-pen,#1F2A2E);--hc-paper:var(--paper,#FBF6EC);--hc-muted:color-mix(in srgb,var(--hc-ink) 70%,var(--hc-paper));--hc-serif:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;--hc-sans:'Atkinson Hyperlegible','Atkinson Fallback',system-ui,sans-serif;
+  position:relative;z-index:1;color:var(--hc-ink);overflow-x:clip;background-color:var(--hc-paper);
+  --g:color-mix(in srgb,var(--wash-blue-ink) 7%,transparent);background-image:linear-gradient(var(--g) 1px,transparent 1px),linear-gradient(90deg,var(--g) 1px,transparent 1px);background-size:28px 28px}
+.hc a{color:inherit}
+.hc h2{font-family:var(--hc-serif);color:var(--hc-ink)}
+.hc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hc-hero{max-width:1240px;margin:0 auto;padding-inline:clamp(18px,4vw,48px)}
+/* buttons */
+.hc-btn{--s:4px;--sc:var(--wash-yellow);display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--hc-ink);background:var(--hc-paper);color:var(--hc-ink);font:700 15px/1.1 var(--hc-sans);text-decoration:none;box-shadow:var(--s) var(--s) 0 var(--sc);transition:.18s}
+.hc-btn:hover{--s:6px;transform:translate(-2px,-2px)}
+.hc-btn--ink{--sc:var(--wash-pink);background:var(--hc-ink);color:var(--hc-paper)!important}
+.hc-btn--ghost{--sc:transparent;padding-inline:10px;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+/* section kicker and scroll reveal (shared by every home section) */
+.hc-kicker{display:flex;align-items:center;gap:12px;margin:0 0 18px;font:700 13px/1.2 var(--hc-sans)!important;letter-spacing:.16em;text-transform:uppercase;color:var(--hc-muted)}
+.hc-kicker>span{font:600 italic 15px var(--hc-serif);letter-spacing:0;color:var(--hc-ink);border:1.5px solid var(--hc-ink);border-radius:50%;width:36px;height:36px;flex:none;display:grid;place-items:center}
+.hc-kicker .ink-icon{width:22px;height:22px;--icon-accent:var(--wash-yellow-ink)}
+.hc-js .hc-reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.hc-js .hc-reveal.is-in{opacity:1;transform:none}
+
+/* ── hero ── */
+.hc-hero{padding-top:18px;padding-bottom:8px;position:relative}
+.hc-dateline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;padding:9px 0 8px;border-top:3px solid var(--hc-ink);border-bottom:1px solid var(--hc-ink);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hc-dl-season{color:var(--wash-pink-ink)}
+.hc-hero-grid{display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:18px}
+.hc-hello{font-size:27px;margin:0 0 6px;color:var(--wash-blue-ink);transform:rotate(-2deg)}
+.hc-h1{color:var(--hc-ink);font-size:clamp(42px,5.4vw,78px);line-height:.97;letter-spacing:-.035em;font-weight:650;font-variation-settings:"SOFT" 60,"WONK" 1;margin:0 0 22px;text-wrap:balance}
+.hc-h1 em{font-style:italic;font-weight:500;color:var(--wash-pink-ink)}
+.hc-hl{white-space:nowrap}
+/* the highlighter swipe under "try" (orn-hl, drawn "lite": these few art-ornaments.css rules live here, so the
+   homepage does not need that whole file) */
+.hc-hl.orn-mark{position:relative;display:inline-block;isolation:isolate}
+.hc-hl>.orn{--wash-blue:var(--wash-yellow);position:absolute;z-index:-1;left:-.22em;right:-.22em;top:.12em;bottom:-.04em;pointer-events:none}
+.hc-hl>.orn svg{width:100%;height:100%;max-width:none}
+.hc-hl>.orn path{vector-effect:non-scaling-stroke}
+.hc-lead{font-size:clamp(17px,1.45vw,20px);line-height:1.6;max-width:34em;color:var(--hc-muted);margin:0 0 26px}
+.hc-lead a{color:var(--hc-ink);font-weight:700;text-decoration:none;background:linear-gradient(transparent 64%,var(--wash-yellow) 0 92%,transparent 0)}
+.hc-lead a:hover{background-color:var(--wash-pink)}
+.hc-actions{display:flex;flex-wrap:wrap;gap:14px 10px;margin-bottom:34px}
+
+/* the seasonal card: a taped-in paper card (concept A), its tape and shadow in the season's tone */
+.hc-season{--t:var(--wash-blue);--ti:var(--wash-blue-ink);position:relative;display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:14px;max-width:480px;padding:12px 20px 12px 12px;background:var(--hc-paper);border:1.5px solid var(--hc-ink);border-radius:4px;text-decoration:none;--s:7px;box-shadow:var(--s) var(--s) 0 var(--t);transform:rotate(-1.3deg);transition:.25s}
+.hc-season:hover{--s:10px;transform:translateY(-3px)}
+.hc-season-tape{position:absolute;top:-13px;left:38px;width:92px;height:26px;transform:rotate(-5deg);background:color-mix(in srgb,var(--t) 82%,transparent)}
+.hc-season-art{display:block;aspect-ratio:4/3;border-radius:3px;background:color-mix(in srgb,var(--t) 22%,var(--hc-paper))}
+.hc-season-art .art{display:block;width:100%;height:100%}
+.hc-season-txt{display:grid;gap:3px;min-width:0}
+.hc-season-k{font:700 11px/1.2 var(--hc-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ti)}
+.hc-season-note{font-size:22px;line-height:1.08}
+.hc-season-go{font-size:14px;color:var(--ti)}
+.hc-tone-orange{--t:var(--wash-orange);--ti:var(--wash-orange-ink)}.hc-tone-green{--t:var(--wash-green);--ti:var(--wash-green-ink)}.hc-tone-pink{--t:var(--wash-pink);--ti:var(--wash-pink-ink)}.hc-tone-blue{--t:var(--wash-blue);--ti:var(--wash-blue-ink)}
+
+/* the stage: the logo's lattice, alive. Its height is fixed by aspect-ratio, so nothing shifts as it animates. */
+.hc-stage{position:relative;aspect-ratio:600/620;width:108%;max-width:680px;margin-right:-4%;justify-self:center;--mx:0;--my:0;--sy:0;contain:layout}
+.hc-blob{position:absolute;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.55;mix-blend-mode:var(--wash-blend,multiply);transform:translate(calc(var(--mx)*-10px),calc(var(--my)*-10px + var(--sy)*30px))}
+.hc-blob--a{--c:var(--wash-amber);width:54%;height:50%;left:2%;top:14%}
+.hc-blob--b{--c:var(--wash-blue);width:56%;height:52%;right:-2%;top:8%}
+.hc-blob--c{--c:var(--wash-green);width:60%;height:46%;left:20%;bottom:4%}
+.hc-lattice{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:translate(calc(var(--mx)*4px),calc(var(--my)*4px + var(--sy)*-12px))}
+.hc-lattice path{fill:none;stroke-linecap:round}
+.hc-ghost path{stroke:var(--wash-blue-ink);stroke-width:3;opacity:.28}
+.hc-ghost circle{fill:var(--wash-blue-ink);opacity:.22}
+.hc-edges path{stroke:var(--wash-blue-ink);stroke-width:4;stroke-dasharray:1;stroke-dashoffset:0}
+.hc-links path{stroke:var(--wash-pink-ink);stroke-width:2.2;stroke-dasharray:2 9;opacity:.9}
+.hc-nodes circle{fill:var(--wash-blue-ink)}
+.hc-tail circle{fill:var(--wash-orange-ink)}
+.hc-tail .hc-tail-ring{fill:none;stroke:var(--wash-orange-ink);stroke-width:2;opacity:.5;transform-origin:300px 540px;transform-box:view-box}
+.hc-tail .hc-glint{fill:var(--hc-paper)}
+.hc-obj{position:absolute;left:var(--x);top:var(--y);width:31%;z-index:2;transform:translate(-50%,-50%) translate(calc(var(--mx)*var(--d)*18px),calc(var(--my)*var(--d)*18px + var(--sy)*var(--d)*-46px)) scale(var(--s))}
+.hc-obj-i{animation:hc-bob 7s ease-in-out calc(var(--i)*-1.15s) infinite}
+.hc-obj .art{width:100%;height:auto;aspect-ratio:1;max-width:none;display:block}
+.hc-note{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(-3deg);z-index:3;font-size:clamp(16px,1.7vw,22px);color:var(--wash-pink-ink);white-space:nowrap;background:var(--hc-paper);padding:0 6px;border-radius:6px}
+.hc-note--r{transform:translate(-50%,-50%) rotate(4deg)}
+.hc-note--you{color:var(--wash-orange-ink);transform:translate(-50%,-50%) rotate(-1deg)}
+@keyframes hc-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(1.2deg)}}
+/* idle motion: dotted links flow, the tail rings. The intro (lines draw, nodes pop, objects land, notes write in)
+   is played by static/js/home.js with the Web Animations API, so none of it sits in the inlined critical CSS. */
+.hc-links path{animation:hc-flow 3s linear infinite}
+.hc-tail-ring{animation:hc-ring 2.8s ease-out infinite 2.4s}
+@keyframes hc-flow{to{stroke-dashoffset:-55}}
+@keyframes hc-ring{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+
+/* "Inside": the hubs, as a magazine contents line */
+.hc-inside{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:30px;padding:12px 0;border-top:1px solid var(--hc-ink);border-bottom:3px solid var(--hc-ink)}
+.hc-inside-k{font:700 12px/1 var(--hc-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--wash-pink-ink)}
+.hc-inside a{display:inline-flex;align-items:center;gap:7px;min-height:40px;font-weight:700;font-size:15px;text-decoration:none}
+.hc-inside a:hover{color:var(--wash-pink-ink)}
+.hc-inside .ink-icon,.hc-btn .ink-icon{width:24px;height:24px;flex:none;--icon-accent:var(--wash-teal-ink)}
+.hc-week{margin:12px 0 0;font-size:16px;color:var(--hc-muted)}
+.hc-week .ll-hand{font-size:22px;color:var(--wash-green-ink);margin-right:4px}
+.hc-week a{font-weight:700;color:var(--hc-ink);text-decoration-color:var(--wash-green);text-underline-offset:4px}
+
+/* ── newsletter ── */
+.hc-news{padding:48px clamp(18px,4vw,48px) 88px}
+.hc-news-in{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:230px 1fr;gap:36px;align-items:center;padding:clamp(26px,4vw,48px);border:2.5px solid var(--hc-ink);border-radius:26px;background:var(--hc-paper);box-shadow:14px 14px 0 var(--wash-yellow)}
+.hc-news-art .art{width:100%;height:auto}
+.hc-news h2{font-size:clamp(28px,3vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px}
+.hc-news p{color:var(--hc-muted);line-height:1.6;margin:0 0 16px}
+.hc-news-form{display:flex;gap:10px;flex-wrap:wrap}
+.hc-news-form input{flex:1 1 240px;min-height:50px;padding:0 18px;border:2px solid var(--hc-ink);border-radius:999px;background:var(--hc-paper);color:var(--hc-ink);font:16px var(--hc-sans)}
+.hc-fine{font-size:13px;margin:12px 0 0!important}
+
+/* ── dark ── */
+html.dark .hc{--g:rgba(238,242,236,.04)}
+html.dark .hc-blob{opacity:.32;mix-blend-mode:normal}
+
+/* ── responsive ── */
+@media (max-width:980px){
+  .hc-hero-grid{grid-template-columns:1fr}
+  .hc-stage{width:100%;max-width:540px;margin:8px auto 0}
+}
+@media (max-width:600px){
+  .hc-dateline span:nth-child(n+3){display:none}
+  .hc-hello{font-size:24px}
+  .hc-actions{margin-bottom:30px}
+  .hc-actions .hc-btn{flex:1 1 auto;justify-content:center}
+  .hc-season{grid-template-columns:104px minmax(0,1fr);padding:10px 14px 10px 10px;max-width:none}
+  .hc-season-note{font-size:20px}
+  /* phones: fewer, smaller objects so nothing crowds; two notes only */
+  .hc-obj{width:27%}
+  .hc-note{font-size:16px}
+  .hc-note--r,.hc-note--c{display:none}
+  .hc-ghost{display:none}
+  .hc-inside{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
+  .hc-inside-k{grid-column:1/-1;margin:2px 0 4px}
+  .hc-inside a{font-size:14px}
+  .hc-news-in{grid-template-columns:1fr;gap:10px;box-shadow:8px 8px 0 var(--wash-yellow)}
+  .hc-news-art{width:150px}
+}
+/* ── calm ── */
+@media (prefers-reduced-motion:reduce){
+  .hc *,.hc *::before,.hc *::after{animation:none!important;transition:none!important}
+  .hc-obj{transform:translate(-50%,-50%) scale(var(--s))!important}
+  .hc-lattice,.hc-blob{transform:none!important}
+  .hc-js .hc-reveal{opacity:1;transform:none}
+}

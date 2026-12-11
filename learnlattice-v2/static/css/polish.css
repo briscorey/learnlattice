@@ -25,10 +25,8 @@
   box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink-pen) 18%, transparent) !important;
 }
 .ll-story-step.is-active { box-shadow: 4px 4px 0 var(--acc, var(--copper)) !important; }
-.stuck-fab { box-shadow: 3px 3px 0 var(--ink-pen) !important; border: 1.5px solid var(--ink-pen) !important; }
+.stuck-fab { box-shadow: 3px 3px 0 var(--ink-pen) !important; border: 1.5px solid var(--ink-pen) !important; }/* 3 ── Flat tints instead of gradients */
 
-/* 3 ── Flat tints instead of gradients */
-.explore-game-label { background: var(--ink-pen) !important; color: var(--paper) !important; }
 .resource-card::after { background: none !important; }
 .soi-hero::before { background: color-mix(in srgb, var(--copper) 8%, transparent) !important; }
 .tn-header { background: color-mix(in srgb, var(--copper) 7%, var(--surface-card)) !important; }

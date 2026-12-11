@@ -122,65 +122,17 @@ html.dark .blog-single-body > blockquote:first-of-type :is(strong, em, b, i, a),
   .resource-card, .subj-card, .ll-card, .hp-start-card { transition: none !important; }
 }
 
-/* ── Homepage (approved mockup A) ──────────────────────────────────────── */
-.nb-home { max-width: 1200px; margin: 0 auto; padding: 0 32px; font-size: 18px; line-height: 1.6; }
+/* ── Homepage leftovers shared with /about/ and /games/ (the homepage itself: static/css/home.css) ── */
 .nb-tone-copper { --tone: var(--copper); } .nb-tone-chlorophyll { --tone: var(--chlorophyll); }
-.nb-tone-iodine { --tone: var(--iodine); } .nb-tone-phenol { --tone: var(--phenol); }
-.nb-hero { display: flex; gap: 56px; align-items: center; padding: 48px 0 40px; }
-.nb-hero-copy { flex: 1 1 560px; min-width: 0; }
-.nb-hello { font-size: 30px; color: var(--phenol); margin: 0 0 6px; transform: rotate(-2deg); transform-origin: left; }
-.nb-hero h1 { font-size: clamp(40px, 5.4vw, 62px); line-height: 1.04; letter-spacing: -.025em; margin: 0 0 22px; color: var(--ink-pen); }
+.nb-tone-iodine { --tone: var(--iodine); }
 .nb-mark { background: linear-gradient(transparent 58%, var(--highlighter) 58%, var(--highlighter) 90%, transparent 90%); color: inherit; padding: 0 .05em; }
 html.dark .nb-mark { background: linear-gradient(transparent 62%, rgba(255, 228, 92, .35) 62%, rgba(255, 228, 92, .35) 92%, transparent 92%); }
-.nb-lead { font-size: 20px; margin: 0 0 30px; max-width: 34em; color: var(--ink-light); }
-.nb-actions { display: flex; flex-wrap: wrap; gap: 14px; }
-.nb-btn { display: inline-block; padding: 14px 22px !important; font-weight: 700; text-decoration: none; }
-.nb-polaroid { flex: 0 1 440px; margin: 0; position: relative; }
-.nb-tape { position: absolute; top: -14px; left: 40%; width: 110px; height: 30px; background: rgba(255, 228, 92, .75); transform: rotate(-4deg); z-index: 2; }
-.nb-polaroid-paper { background: #fff; padding: 14px 14px 52px; box-shadow: 0 10px 24px rgba(31, 42, 46, .16); transform: rotate(1.6deg); position: relative; }
-.nb-polaroid-paper svg { display: block; width: 100%; height: auto; background: #FFFDF7; }
-.nb-polaroid figcaption { position: absolute; bottom: 10px; left: 22px; right: 16px; font-size: 24px; color: #1F2A2E; }
-.nb-drop { animation: nb-drop 1.8s ease-in infinite; opacity: 0; }
-.nb-rise { transform-box: fill-box; transform-origin: 50% 100%; animation: nb-rise 9s ease-out forwards; }
-@keyframes nb-drop { 0% { transform: translateY(0); opacity: 0 } 15% { opacity: 1 } 85% { opacity: 1 } 100% { transform: translateY(34px); opacity: 0 } }
-@keyframes nb-rise { from { transform: scaleY(.2) } to { transform: scaleY(1) } }
-.nb-jump { display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 18px 0 8px; margin: 0 0 56px; border-top: 1.5px dashed var(--border-hover); border-bottom: 1.5px dashed var(--border-hover); }
-.nb-jump a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; color: var(--ink-pen); padding: 6px 0; }
-.nb-jump .ink-icon { width: 30px; height: 30px; --icon-accent: var(--phenol); }
 .nb-btn-labs .ink-icon, .ft-ic .ink-icon { width: 1.35em; height: 1.35em; margin-top: -.2em; --icon-accent: #C0186A; }
 html.dark .nb-btn-labs .ink-icon, html.dark .ft-ic .ink-icon { --icon-accent: #F39AC4; }
-.nb-jump a:hover span { text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: 5px; }
-.nb-week { padding: 0 0 72px; }
-.nb-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 26px; }
 .nb-head h2, .nb-grades h2, .nb-posts h2 { font-size: clamp(28px, 3.4vw, 40px); margin: 0; }
-.nb-aside { font-size: 26px; color: var(--chlorophyll); }
-.nb-week-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; }
-.nb-week-side { display: flex; flex-direction: column; gap: 22px; }
-.nb-lesson { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink-pen); background: var(--surface-card); border: 1.5px solid var(--ink-pen); border-radius: 3px; padding: 18px 20px; transition: transform .18s, box-shadow .18s; }
-.nb-lesson:nth-child(odd) { transform: rotate(.5deg); } .nb-lesson:nth-child(even) { transform: rotate(-.4deg); }
-.nb-lesson:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--tone); }
-.nb-lesson--big { gap: 12px; padding: 30px; box-shadow: 6px 6px 0 var(--tone); transform: rotate(-.5deg); }
-.nb-lesson--big:hover { box-shadow: 8px 8px 0 var(--tone); }
-.nb-lesson-icon { width: 56px !important; height: 56px !important; --icon-accent: var(--tone); }
-.nb-label { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--tone); }
-.nb-lesson h3 { font-size: 23px; line-height: 1.2; margin: 0; }
-.nb-lesson--big h3 { font-size: 34px; line-height: 1.1; }
-.nb-lesson p { margin: 0; font-size: 16px; color: var(--ink-muted); }
-.nb-lesson--big p { font-size: 19px; color: var(--ink-light); }
-.nb-more { font-weight: 700; text-decoration: underline; text-decoration-color: var(--tone); text-underline-offset: 5px; }
-.nb-grades { padding: 0 0 72px; }
-.nb-grades h2 { margin-bottom: 18px; }
-.nb-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.nb-tab { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--ink-pen); padding: 16px 20px 18px; border: 1.5px solid var(--ink-pen); margin-right: -1.5px; background: color-mix(in srgb, var(--tone) 14%, var(--surface-card)); border-top: 6px solid var(--tone); }
-.nb-tab:first-child { border-radius: 10px 0 0 0; } .nb-tab:last-child { border-radius: 0 10px 0 0; margin-right: 0; }
-.nb-tab b { font-family: 'Fraunces','Fraunces Fallback','Fraunces Fallback Times', serif; font-size: 24px; }
-.nb-tab span { font-size: 15px; color: var(--ink-light); }
-.nb-tab:hover { background: color-mix(in srgb, var(--tone) 24%, var(--surface-card)); }
-.nb-notebook { display: flex; flex-wrap: wrap; gap: 40px; padding: 0 0 72px; }
 .nb-posts { flex: 1 1 520px; min-width: 0; }
 .nb-posts h2 { margin-bottom: 14px; }
 .nb-posts a { display: block; text-decoration: none; color: var(--ink-pen); padding: 14px 0; border-top: 1.5px solid var(--ink-pen); }
-.nb-posts a.nb-all { border-bottom: 1.5px solid var(--ink-pen); font-weight: 700; color: var(--copper); }
 .nb-meta { font-size: 14px; color: var(--ink-muted); }
 .nb-post-title { display: block; font-family: 'Fraunces','Fraunces Fallback','Fraunces Fallback Times', serif; font-size: 23px; font-weight: 600; line-height: 1.25; }
 .nb-sticky { flex: 0 1 380px; background: #FFF7C2; color: #1F2A2E; padding: 26px 28px 20px; box-shadow: 0 8px 18px rgba(31, 42, 46, .14); transform: rotate(-1.2deg); align-self: flex-start; }
@@ -189,20 +141,9 @@ html.dark .nb-btn-labs .ink-icon, html.dark .ft-ic .ink-icon { --icon-accent: #F
 .nb-sign { font-size: 34px; margin: 0 !important; }
 html.dark .nb-sticky { background: #E9DF9E; }
 @media (max-width: 860px) {
-  .nb-hero { flex-direction: column; gap: 36px; padding-top: 28px; }
-  .nb-polaroid { flex: none; width: 100%; max-width: 440px; }
-  .nb-polaroid-paper { padding-bottom: 14px; }
-  .nb-polaroid figcaption { position: static; margin-top: 8px; font-size: 22px; line-height: 1.2; }
   .nb-sticky { flex: none; width: 100%; max-width: 420px; }
-  .nb-week-grid { grid-template-columns: minmax(0, 1fr); }
-  .nb-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .nb-tab, .nb-tab:first-child, .nb-tab:last-child { border-radius: 6px 6px 0 0; margin-right: 0; }
-  .nb-home { padding: 0 18px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .nb-drop { animation: none; opacity: 1; } .nb-rise { animation: none; }
-  .nb-lesson, .nb-lesson--big { transition: none; }
-}
+
 
 /* fixes after first screenshots */
 html.dark, html.dark body, .dark body { background-color: var(--paper) !important; }
@@ -211,10 +152,8 @@ html.dark, html.dark body, .dark body { background-color: var(--paper) !importan
 .newsletter-cta::before { display: none !important; }
 .newsletter-input { border: 1.5px solid var(--ink-pen) !important; border-radius: 3px !important; }
 html.dark nav, .dark nav { background: color-mix(in srgb, var(--paper) 94%, transparent) !important; border-bottom-color: var(--ink-pen) !important; }
-html.dark footer, .dark footer { background: var(--paper-deep) !important; border-top-color: var(--ink-pen) !important; }
+html.dark footer, .dark footer { background: var(--paper-deep) !important; border-top-color: var(--ink-pen) !important; }/* Homepage virtual labs strip */
 
-/* Homepage virtual labs strip */
-.nb-btn-labs{border-color:#C0186A!important;color:#C0186A!important;font-weight:700}
 .nb-labs{--chem:#C0186A;--bio:#2E7A4C;--phy:#1F6FB2;--earth:#A0550C;position:relative;margin:36px 0 8px;padding:30px 28px 28px;border-radius:28px;overflow:hidden;
   background:radial-gradient(circle at 8% 10%,rgba(192,24,106,.16),transparent 40%),radial-gradient(circle at 95% 0%,rgba(31,111,178,.2),transparent 45%),radial-gradient(circle at 60% 110%,rgba(46,122,76,.18),transparent 45%),linear-gradient(135deg,#FFF8EE,#F1F7FD);
   border:1px solid rgba(31,111,178,.14)}
@@ -222,8 +161,6 @@ html.dark .nb-labs{--chem:#F39AC4;--bio:#8FD1A8;--phy:#8CBDEB;--earth:#EDB06A;ba
 .nb-labs-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px}
 .nb-labs-k{display:inline-block;margin:0 0 10px;font:700 12px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:7px 12px;border-radius:999px;background:linear-gradient(90deg,var(--chem),#7B3FBF,var(--phy))}
 .nb-labs h2{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;margin:0}
-.nb-labs-n{display:inline-block;padding:0 12px;border-radius:14px;color:#fff;background:var(--chem);transform:rotate(-3deg)}
-html.dark .nb-labs-n{color:#141c26}
 .nb-labs-lead{margin:8px 0 0;max-width:560px;color:var(--ink-muted);font-size:16px;line-height:1.55}
 .nb-labs-all{font-weight:700;color:var(--phy);text-decoration:none;padding:12px 20px;border-radius:999px;border:2px solid var(--phy);background:rgba(255,255,255,.7);white-space:nowrap}
 html.dark .nb-labs-all{background:transparent}
