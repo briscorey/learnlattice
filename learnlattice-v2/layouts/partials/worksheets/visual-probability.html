@@ -1,0 +1,68 @@
+{{- /* worksheets/visual-probability.html: the animated diagram at the top of the probability page.
+   A bag of 3 red and 5 blue counters: ring the 3 red ones, count all 8, so P(red) = 3/8, then a marker slides onto
+   the probability scale at 3/8 (between 0 and 1/2: unlikely). Five steps, about 5 s. Inline SVG + CSS
+   (static/css/ws-probability.css) + a few lines of JS, no libraries. Plays once when it scrolls into view, then
+   Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished still frame. */ -}}
+<figure class="wprh ws-vis" id="wprh" data-step="4" aria-labelledby="wprh-t">
+  <figcaption class="wprh-head"><span class="wprh-kind">Probability</span><b id="wprh-t">Ways it can happen ÷ all the outcomes</b></figcaption>
+  <svg class="wprh-svg" viewBox="0 0 400 260" role="img" aria-labelledby="wprh-alt">
+    <title id="wprh-alt">A bag holds 3 red and 5 blue counters. 3 of the 8 counters are red, so the probability of taking a red counter is 3/8. On the probability scale from 0 to 1, 3/8 is between 0 and 1/2, so it is unlikely.</title>
+    <g aria-hidden="true">
+    <path class="wprh-sack" d="M58 8h44l-9 14h-26z"/><rect class="wprh-sack" x="14" y="22" width="132" height="148" rx="30"/>
+    <g class="wprh-c"><circle class="wprh-r" cx="48" cy="56" r="17"/><text x="48" y="61">R</text></g>
+    <g class="wprh-c"><circle class="wprh-u" cx="112" cy="56" r="17"/><text x="112" y="61">B</text></g>
+    <g class="wprh-c"><circle class="wprh-u" cx="48" cy="96" r="17"/><text x="48" y="101">B</text></g>
+    <g class="wprh-c"><circle class="wprh-r" cx="112" cy="96" r="17"/><text x="112" y="101">R</text></g>
+    <g class="wprh-c"><circle class="wprh-u" cx="80" cy="76" r="17"/><text x="80" y="81">B</text></g>
+    <g class="wprh-c"><circle class="wprh-u" cx="48" cy="136" r="17"/><text x="48" y="141">B</text></g>
+    <g class="wprh-c"><circle class="wprh-r" cx="112" cy="136" r="17"/><text x="112" y="141">R</text></g>
+    <g class="wprh-c"><circle class="wprh-u" cx="80" cy="116" r="17"/><text x="80" y="121">B</text></g>
+    <g data-at="1"><circle class="wprh-ring" cx="48" cy="56" r="22"/><circle class="wprh-ring" cx="112" cy="96" r="22"/><circle class="wprh-ring" cx="112" cy="136" r="22"/>
+      <text class="wprh-eq" x="275" y="52" style="font-size:18px">3 red</text></g>
+    <g data-at="2"><text class="wprh-eq" x="275" y="84" style="font-size:18px">8 counters altogether</text></g>
+    <g data-at="3"><text class="wprh-eq" x="275" y="132">P(red) = <tspan class="wprh-ans">3/8</tspan></text></g>
+    <rect x="30" y="210" width="85" height="10" fill="#FF8787"/><rect x="115" y="210" width="85" height="10" fill="#FFC078"/><rect x="200" y="210" width="85" height="10" fill="#C0EB75"/><rect x="285" y="210" width="85" height="10" fill="#69DB7C"/>
+    <g stroke="currentColor" stroke-width="2" style="color:var(--ink)"><line x1="30" x2="30" y1="204" y2="226"/><line x1="200" x2="200" y1="204" y2="226"/><line x1="370" x2="370" y1="204" y2="226"/></g>
+    <text class="wprh-lbl" x="30" y="242">0</text><text class="wprh-lbl" x="200" y="242">1/2</text><text class="wprh-lbl" x="370" y="242">1</text>
+    <text class="wprh-lbl" x="30" y="257" style="font-size:10.5px">impossible</text><text class="wprh-lbl" x="115" y="257" style="font-size:10.5px">unlikely</text><text class="wprh-lbl" x="200" y="257" style="font-size:10.5px">even chance</text><text class="wprh-lbl" x="285" y="257" style="font-size:10.5px">likely</text><text class="wprh-lbl" x="370" y="257" style="font-size:10.5px">certain</text>
+    <g data-at="4"><path class="wprh-mk" d="M157.5 206l-9-16h18z"/><text class="wprh-lbl" x="157.5" y="184" style="font-size:14px;font-weight:700;fill:var(--b)">3/8</text></g>
+    </g>
+  </svg>
+  <p class="wprh-cap" aria-live="polite">
+    <span data-cap="0"><b class="wprh-k">bag</b> A bag holds 3 red and 5 blue counters. You take one without looking.</span>
+    <span data-cap="1"><b class="wprh-k">ways</b> There are 3 ways to get red: the 3 red counters.</span>
+    <span data-cap="2"><b class="wprh-k">total</b> There are 8 counters, all equally likely to be picked.</span>
+    <span data-cap="3"><b class="wprh-k">P</b> P(red) = ways ÷ total = 3/8 (or 0.375, or 37.5%).</span>
+    <span data-cap="4"><b class="wprh-k">scale</b> 3/8 is between 0 and 1/2, so taking a red counter is <b>unlikely</b>. P(blue) = 5/8, and 3/8 + 5/8 = 1.</span>
+  </p>
+  <div class="wprh-btns" hidden>
+    <button type="button" class="wprh-btn" data-wprh-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wprh-btn" data-wprh-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wprh-btn wprh-btn--go" data-wprh-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wprh');if(!f||f.wsv)return;f.wsv=1;
+  var n=5,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wprh-nt');show(0);void f.offsetWidth;f.classList.remove('wprh-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1100:900);})();}
+  f.classList.add('wprh-js');f.querySelector('.wprh-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wprh-play]').addEventListener('click',play);
+  f.querySelector('[data-wprh-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wprh-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

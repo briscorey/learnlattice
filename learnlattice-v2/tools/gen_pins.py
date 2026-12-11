@@ -56,6 +56,7 @@ ACCENTS = [  # (accent, wash) per skill, by position in data/worksheets.yaml: co
 # Optional hand-written copy per skill. Everything has a generic fallback built from data/worksheets.yaml and the
 # engine, so a new generator gets sensible pins without an entry here.
 #   how: pin 2 headline     keywords: extra search words (US spellings help on Pinterest)     board: a skill board
+#   short: pick the shortest questions (word questions with diagrams would overflow the pin)
 COPY = {
     "expanding-brackets": {"how": "How to expand brackets", "keywords": "distributive property, expanding single brackets",
                            "board": "Expanding brackets and the distributive property"},
@@ -96,6 +97,14 @@ COPY = {
 }
 # Pinterest board for each branch in data/worksheets.yaml (Mixed revision is algebra revision)
 BRANCH_BOARD = {"Number": "Middle school math: fractions, percent and ratio"}
+# Statistics and probability (averages, probability)
+COPY.update({
+    "averages": {"how": "Order it, find the middle", "short": True, "keywords": "mean median mode range, measures of center, dot plots, stem and leaf, frequency tables, grouped data",
+                 "board": "Statistics: mean, median, mode and range"},
+    "probability": {"how": "Ways over all the outcomes", "short": True, "keywords": "probability, theoretical probability, experimental probability, sample space, compound events, expected outcomes",
+                    "board": "Probability"},
+})
+BRANCH_BOARD["Statistics and probability"] = "Middle school math: statistics and probability"
 
 # ── the engine, run in Node ──────────────────────────────────────────────────────────────────────────────────
 NODE = r"""
@@ -237,17 +246,20 @@ def short_tags(sk):
     return tags
 
 
-def pick_display(qs):
-    """A typical question of the level that still fits the pin: median length among the first 12 (ties: first)."""
+def pick_display(qs, short=False):
+    """A typical question of the level that still fits the pin: median length among the first 12 (ties: first).
+    short (COPY "short": word questions with diagrams, such as statistics): the shortest one instead."""
     ok = [q for q in qs if len(q["text"]) <= 24 and len(q["answerText"]) <= 22] or qs
     size = lambda q: len(q["text"]) + len(q["answerText"])
+    if short:
+        return min(ok, key=lambda q: (size(q) + len(q["html"]) / 20.0, q["num"]))
     mid = sorted(size(q) for q in ok)[(len(ok) - 1) // 2]
     return min(ok, key=lambda q: (abs(size(q) - mid), q["num"]))
 
 
-def pick_example(d):
+def pick_example(d, short=False):
     """The worked example for pin 2: a question with a specific mistake hint, preferring one that can be drawn
-    (area model, balance), with few steps."""
+    (area model, balance), with few steps. short (COPY "short"): long questions and solutions weigh much more."""
     best = None
     for li, lv in enumerate(LEVELS):
         for q in d["levels"][lv]["questions"]:
@@ -263,6 +275,8 @@ def pick_example(d):
                 (len(q["text"]) + len(q["answerText"])) / 10.0
             if mk:
                 score += mk.get("type", 0) * 3 + max(0, len(plain(mk["feedback"])) - 190) / 8.0
+            if short:
+                score += len(q["text"]) / 3.0 + sum(len(s["html"]) for s in q["steps"]) / 120.0
             if q["area"] and q["area"]["kind"] == "expand" and lv != "bronze":
                 score += 8    # the area model reads best with positive numbers
             if best is None or score < best[0]:
@@ -279,14 +293,14 @@ def models(sk, d):
             "tags": short_tags(sk), "url": sk["url"], "accent": list(ACCENTS[sk["_pos"] % len(ACCENTS)])}
     rows = []
     for lv in LEVELS:
-        q = pick_display(d["levels"][lv]["questions"])
+        q = pick_display(d["levels"][lv]["questions"], copy.get("short"))
         rows.append({"level": lv, "label": d["levels"][lv]["label"], "instruction": d["levels"][lv]["instruction"],
                      "q": q["html"], "a": q["answerHtml"], "qt": q["text"], "at": q["answerText"],
                      "about": (sk.get("levels") or ["", "", ""])[LEVELS.index(lv)] if len(sk.get("levels") or []) == 3 else ""})
         if q.get("tag"):   # mixed practice: the question's coloured skill tag and its own skill's equation flag
             rows[-1].update(tag=q["tag"], part=q["part"], equation=q["equation"])
     p1 = dict(base, pin=1, rows=rows, equation=d["equation"])
-    lv, q, balance = pick_example(d)
+    lv, q, balance = pick_example(d, copy.get("short"))
     p2 = dict(base, pin=2, how=copy.get("how") or name + ", step by step", level=lv, label=d["levels"][lv]["label"],
               instruction=d["levels"][lv]["instruction"], q=q["html"], a=q["answerHtml"], qt=q["text"], at=q["answerText"],
               steps=q["steps"], area=q["area"], balance=balance, mistake=q["mistake"], equation=d["equation"])

@@ -1,0 +1,50 @@
+# Worked examples on the averages generator page. The generated questions are checked by
+# tests/worksheets-averages.test.js; these pin the page text.
+- page: worksheets/statistics/averages
+  what: "Example 1: 3, 8, 5, 10, 5, 7, 4 has mean 42 ÷ 7 = 6, median 5, mode 5, range 7; the unordered middle is 10"
+  compute: "statistics.mean([3, 8, 5, 10, 5, 7, 4]) if statistics.median([3, 8, 5, 10, 5, 7, 4]) == 5 and statistics.mode([3, 8, 5, 10, 5, 7, 4]) == 5 and [3, 8, 5, 10, 5, 7, 4][3] == 10 else 0"
+  fmt: "d"
+  expect: "6"
+  contains: ["**In order:** 3, 4, 5, 5, 7, 8, 10.", "3 + 8 + 5 + 10 + 5 + 7 + 4 = 42, and 42 ÷ 7 = 6", "In order that is 5.", "the mode is 5", "**Range:** 10 − 3 = 7.", "**Common mistake:** a median of 10.", "**Common mistake:** a mean of 42."]
+- page: worksheets/statistics/averages
+  what: "Example 2: 12, 7, 9, 15, 10, 4 has median (9 + 10) ÷ 2 = 9.5"
+  compute: "statistics.median([12, 7, 9, 15, 10, 4])"
+  fmt: ".1f"
+  expect: "9.5"
+  contains: ["4, 7, 9, 10, 12, 15", "(9 + 10) ÷ 2 = 9.5"]
+- page: worksheets/statistics/averages
+  what: "Stem-and-leaf 23, 25, 28, 31, 31, 34, 36, 39, 40, 42: median 32.5, mode 31, range 19"
+  compute: "statistics.median([23, 25, 28, 31, 31, 34, 36, 39, 40, 42]) if statistics.mode([23, 25, 28, 31, 31, 34, 36, 39, 40, 42]) == 31 and 42 - 23 == 19 else 0"
+  fmt: ".1f"
+  expect: "32.5"
+  contains: ["23, 25, 28, 31, 31, 34, 36, 39, 40, 42", "(31 + 34) ÷ 2 = 32.5", "The mode is 31 and the range is 42 − 23 = 19."]
+- page: worksheets/statistics/averages
+  what: "Dot plot 0 to 4 with 3, 5, 6, 4, 2 dots: median and mode 2"
+  compute: "statistics.median([0]*3 + [1]*5 + [2]*6 + [3]*4 + [4]*2) if statistics.mode([0]*3 + [1]*5 + [2]*6 + [3]*4 + [4]*2) == 2 else -1"
+  fmt: "g"
+  expect: "2"
+  contains: ["have 3, 5, 6, 4 and 2 dots: 20 values", "the median is 2", "so the mode is 2"]
+- page: worksheets/statistics/averages
+  what: "Missing value: mean 8 of 5 numbers, four are 6, 11, 7, 10, so 40 − 34 = 6"
+  compute: "8 * 5 - (6 + 11 + 7 + 10)"
+  fmt: "d"
+  expect: "6"
+  contains: ["8 × 5 = 40", "add up to 34", "40 − 34 = 6", "**Common mistake:** 40."]
+- page: worksheets/statistics/averages
+  what: "Frequency table 0 to 4 with frequencies 4, 9, 6, 4, 2: Σfx = 41, mean 1.64 = 1.6 (1 d.p.), median 1; 41 ÷ 5 = 8.2 is the slip"
+  compute: "Fraction(0*4 + 1*9 + 2*6 + 3*4 + 4*2, 25) if 41 / 5 == 8.2 and statistics.median([0]*4 + [1]*9 + [2]*6 + [3]*4 + [4]*2) == 1 else 0"
+  fmt: ".2f"
+  expect: "1.64"
+  contains: ["0 + 9 + 12 + 12 + 8 = 41", "41 ÷ 25 = 1.64, which is 1.6 to 1 decimal place", "the 13th value is 1", "**Common mistake:** 8.2."]
+- page: worksheets/statistics/averages
+  what: "Grouped: frequencies 5, 12, 9, 4 with midpoints 5, 15, 25, 35: 570 ÷ 30 = 19; class tops give 24"
+  compute: "(5*5 + 15*12 + 25*9 + 35*4) / 30 if (10*5 + 20*12 + 30*9 + 40*4) / 30 == 24 else 0"
+  fmt: "g"
+  expect: "19"
+  contains: ["25 + 180 + 225 + 140 = 570, and 570 ÷ 30 = 19 minutes", "The modal class is 10 < t ≤ 20", "**Common mistake:** 24."]
+- page: worksheets/statistics/averages
+  what: "Two groups: (20 × 15 + 10 × 18) ÷ 30 = 16; 16.5 averages the means"
+  compute: "(20 * 15 + 10 * 18) / 30 if (15 + 18) / 2 == 16.5 else 0"
+  fmt: "g"
+  expect: "16"
+  contains: ["20 × 15 = 300 and 10 × 18 = 180", "480 ÷ 30 = 16", "**Common mistake:** 16.5"]

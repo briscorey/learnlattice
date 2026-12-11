@@ -221,6 +221,9 @@ ok(Buffer.byteLength(src[0]) <= 36 * 1024, `size: engine.js is ${Buffer.byteLeng
 // negative-numbers.js draws SVG number lines with jump arrows, zero-pair counters and the sign table. Their own tests
 // hold them to 20 KB and 18 KB too.
 const SKILL_KB = { 'rearranging-formulas.js': 21, 'fractions.js': 20, 'decimals.js': 20, 'negative-numbers.js': 18, 'factors-and-multiples.js': 20 };   // factors: four kinds of diagram
+// averages.js draws dot plots, stem-and-leaf diagrams, value tiles and tables that grow an f × x column; probability.js
+// draws bags of counters, spinners, the probability scale and sample space grids. Their own tests hold them to 20 KB.
+Object.assign(SKILL_KB, { 'averages.js': 20, 'probability.js': 20 });
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);

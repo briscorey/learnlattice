@@ -144,6 +144,12 @@ jobs:
       - name: Negative numbers generator tests
         if: always()
         run: node tests/worksheets-negative-numbers.test.js
+      - name: Averages generator tests
+        if: always()
+        run: node tests/worksheets-averages.test.js
+      - name: Probability generator tests
+        if: always()
+        run: node tests/worksheets-probability.test.js
 
       - name: Set up Hugo 0.142.0 extended (same as the site)
         uses: peaceiris/actions-hugo@v3
