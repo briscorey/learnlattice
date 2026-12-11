@@ -71,7 +71,7 @@
   if (gen) {
     var list = $('.hf-qs', gen), kinds = $$('.hf-pills button', gen), levels = $$('.hf-lv button', gen),
         title = $('.hf-sheet-t', gen), open = $('.hf-open', gen), kb = kinds[0], level = 'silver',
-        bank = {}, gtimer = 0, typing = 0, busy = false, MAX = 6, loaded = {};
+        bank = {}, gtimer = 0, typing = 0, busy = false, MAX = 5, loaded = {};
     var load = function (src, cb) {
       if (loaded[src] === true) return cb(true);
       (loaded[src] = loaded[src] || []).push(cb);
@@ -92,10 +92,12 @@
     var add = function (instant) {
       var qa = next();
       if (!qa || busy) return;
-      if (list.children.length >= MAX) list.innerHTML = '';
+      while (list.children.length >= MAX) list.removeChild(list.firstChild); /* roll up, never wipe the sheet */
       var li = d.createElement('li'), q = d.createElement('span'), a = d.createElement('span');
       q.className = 'hf-q'; a.className = 'hf-a'; li.appendChild(q); li.appendChild(a); list.appendChild(li);
-      var answer = function () { a.textContent = qa[1]; a.classList.add('is-new'); busy = false; };
+      var fit = function () { while (list.children.length > 1 && list.scrollHeight > list.clientHeight + 1) list.removeChild(list.firstChild); };
+      var answer = function () { a.textContent = qa[1]; a.classList.add('is-new'); busy = false; fit(); };
+      fit();
       if (instant || calm) { q.textContent = qa[0]; answer(); return; }
       var k = 0; busy = true; q.classList.add('is-typing');
       typing = setInterval(function () {
@@ -105,7 +107,7 @@
     };
     var fill = function () {
       clearInterval(typing); busy = false;
-      ready(function (ok) { if (!ok) return; list.innerHTML = ''; for (var i = 0; i < 3; i++) add(true); });
+      ready(function (ok) { if (!ok) return; list.innerHTML = ''; for (var i = 0; i < 4; i++) add(true); });
     };
     kinds.forEach(function (b) {
       b.addEventListener('click', function () { kb = b; press(kinds, b); title.textContent = b.dataset.title || b.textContent; open.href = b.dataset.url; fill(); });

@@ -1,6 +1,6 @@
 {{- /* Homepage hero (layouts/index.html): masthead dateline, the headline, the seasonal card, and the logo's lattice
        coming alive (its nodes become maths and science objects floating in parallax layers). Then the "Inside" strip:
-       the key hubs the homepage must always link to, and the lesson I'd teach this week.
+       the key hubs the homepage must always link to (the lesson I'd teach this week is in home/proof.html).
        Styles: static/css/home.css (above-the-fold rules inlined via assets/critical/home.css). Motion: static/js/home.js
        (intro only with JS and motion allowed; everything is still under prefers-reduced-motion).
        The objects are drawn by <use> from cached SVG files (art-use.html), keeping the page inside its HTML budget;
@@ -11,11 +11,6 @@
 {{- $packs := where $resources "Params.pack_docx" "!=" nil -}}
 {{- $units := site.Data.eal.units -}}
 {{- $season := partial "home/season-pick.html" now.Month -}}
-{{- /* "What I'd teach this week": rotates one place each week the site rebuilds. */ -}}
-{{- $slugs := slice "the-invisible-thread-ecology-investigation" "the-disappearing-candle-chemistry-investigation" "is-this-die-cheating-probability-investigation" "nutrition-labels-do-the-numbers-add-up" "the-mathematics-of-gerrymandering" -}}
-{{- $week := div now.YearDay 7 -}}
-{{- $pick := false -}}
-{{- range $i, $_ := $slugs }}{{ if not $pick }}{{ with site.GetPage (printf "/resources/%s" (index $slugs (mod (add $i $week) (len $slugs)))) }}{{ $pick = . }}{{ end }}{{ end }}{{ end -}}
 
 <section class="hc-hero" aria-labelledby="hc-h1">
   <div class="hc-dateline" aria-hidden="true">
@@ -87,7 +82,4 @@
     <a href="{{ .u }}">{{ partial "icon.html" .i }}<span>{{ .t }}</span></a>
     {{- end }}
   </div>
-  {{- with $pick }}
-  <p class="hc-week"><span class="ll-hand">What I'd teach this week:</span> <a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
-  {{- end }}
 </section>

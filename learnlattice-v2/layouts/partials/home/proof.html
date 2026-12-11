@@ -1,7 +1,7 @@
 {{- /*
   Homepage proof section (production homepage): Corey's note, the real numbers (counted from the data), the
   four grades, "What I'd teach this week" (rotates one place each week the site rebuilds, as on the old homepage),
-  the latest notebook posts and the hub links. Called from layouts/index.html; CSS static/css/home-feat.css.
+  the latest notebook posts (the hub links are in the hero's Inside strip). Called from layouts/index.html; CSS static/css/home-feat.css.
 */ -}}
 {{- partial "home/feat-assets.html" (dict "page" .) -}}
 {{- $resources := partialCached "resources-live.html" site "live" -}}
@@ -49,17 +49,6 @@
       <h3 class="hf-sub ll-hand">From my notebook <a class="hf-all" href="/blog/">All posts</a></h3>
       {{- range first 3 $posts.ByDate.Reverse }}
       <a href="{{ .RelPermalink }}"><small>{{ .Date.Format "2 January 2006" }}</small><span>{{ .Title }}</span></a>
-      {{- end }}
-    </div>
-    <div class="hf-jump hf-rv" role="navigation" aria-label="More on LearnLattice">
-      {{- range slice
-        (dict "t" "Assessment hub" "u" "/assessment/" "i" "chart")
-        (dict "t" "Unit planning" "u" "/unit-planning/" "i" "clipboard")
-        (dict "t" "Investigations" "u" "/investigations/" "i" "magnifier")
-        (dict "t" "Enhanced MYP" "u" "/enhanced-myp/" "i" "compass")
-        (dict "t" "Thinking task" "u" "/thinking-task/" "i" "bulb")
-        (dict "t" "For students" "u" "/students/" "i" "bag") }}
-      <a href="{{ .u }}">{{ partial "icon.html" .i }}{{ .t }}</a>
       {{- end }}
     </div>
   </div>
