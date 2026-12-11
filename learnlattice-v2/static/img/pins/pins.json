@@ -287,6 +287,36 @@
    },
    "url": "/worksheets/algebra/solving-equations/"
   },
+  "standard-form": {
+   "pins": {
+    "standard-form-1.png": {
+     "bytes": 73709,
+     "model": "a120d44d7ad69bea",
+     "png": "968975ba7ae47b76"
+    },
+    "standard-form-2.png": {
+     "bytes": 65344,
+     "model": "78c80d3c958d9617",
+     "png": "b473cdbec93ac370"
+    }
+   },
+   "url": "/worksheets/number/standard-form/"
+  },
+  "straight-line-graphs": {
+   "pins": {
+    "straight-line-graphs-1.png": {
+     "bytes": 72503,
+     "model": "97dc447b3233e5d5",
+     "png": "fc9f7e2174cd6c75"
+    },
+    "straight-line-graphs-2.png": {
+     "bytes": 63843,
+     "model": "d29fa8447c581cdd",
+     "png": "96e1651d43a09eff"
+    }
+   },
+   "url": "/worksheets/algebra/straight-line-graphs/"
+  },
   "substitution": {
    "pins": {
     "substitution-1.png": {

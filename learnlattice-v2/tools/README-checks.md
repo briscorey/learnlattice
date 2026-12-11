@@ -358,6 +358,29 @@ or kite string not taken as the hypotenuse, rounding. `tests/worksheets-pythagor
 with BigInt square roots and reads back every triangle (right angle at the marked vertex, hypotenuse joining the
 ends, labels, the unknown dashed, to scale or marked), every grid (A and B at their coordinates from the axes) and
 the squares on the sides (areas and sizes).
+**Straight-line graphs** (`straight-line-graphs.js`, Algebra branch, topic "Sequences and graphs", budget 20 KB because it
+draws every coordinate grid to scale and reads y = mx + c answers itself): answers are coordinates (`(3, −2)`, `3, -2`),
+gradients (`3`, `−3/2`, `-1.5`, `m = 3`; −6/4 gets "simplify"), equations in any order (`y = 3x − 2`, `y = -2 + 3x`,
+`3x - 2 = y`, `y = 1/2x + 4`), tables (the missing y values in order) or yes/no. Grids are SVG, `aria-hidden`, with the
+text equivalent in a visually hidden span and in `q.text` (so the engine never treats two grid questions as the same
+one). Named hints: x and y swapped, a sign of a coordinate, across ÷ up, the sign of a falling line or of y₂ − y₁ in the
+wrong order, the change in y only, c given as the gradient, (c, 0) for the y-intercept, m and c swapped, c taken from a
+point's y-coordinate, a parallel line that keeps the old c, 2y not divided by 2, the x term moved without changing sign,
+m(x + c) in a table, a negative x in a table. `tests/worksheets-straight-line-graphs.test.js` reads every question
+grid back from its axis labels (the point, the drawn line, the marked points) and recomputes the answer with its own
+fractions, and reads every worked-solution grid: each line passes through its points, the gradient triangle's across
+and up are the labelled lengths and give the gradient, the walk from the origin ends on the point.
+
+**Standard form** (`standard-form.js`, Number branch, topic "Powers and standard form"): values are exact `[n, k]` =
+n × 10^k (n whole), so nothing is a float. Answers: `3.4 × 10^4`, `3.4x10^4`, `3.4*10^4`, `3.4 × 10⁴`, `3.4 × 10^(−4)`;
+ordinary numbers with or without commas or spaces; units optional in contexts. Right value, wrong form: an ordinary
+number when standard form is asked, 34 × 10³ (first number not between 1 and 10), calculator form 3.4e4, or a power of
+10 when an ordinary number is asked. Named hints: zeros counted instead of places, the sign of the power, the point
+moved the wrong way, the first number changed without the power (23 × 10⁴), ordering by first numbers before powers,
+powers multiplied (×) or added (÷), the adjusting step missed or done the wrong way. `tests/worksheets-standard-form.test.js`
+recomputes every answer with BigInt decimals, reads every hop diagram back (the boxed digits are the ordinary number's,
+the point starts and ends in the right gaps, one numbered hop per place) and the ordering ladder, and checks the
+numbers, powers and adjusting lines of every × and ÷ working.
 
 ## Front-matter switches honoured by the templates
 

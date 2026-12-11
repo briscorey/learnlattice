@@ -469,6 +469,7 @@ pages:
 - {page: "worksheets/algebra/rearranging-formulas", type: generator, score: 100, missing: []}
 - {page: "worksheets/algebra/simplifying-expressions", type: generator, score: 100, missing: []}
 - {page: "worksheets/algebra/solving-equations", type: generator, score: 100, missing: []}
+- {page: "worksheets/algebra/straight-line-graphs", type: generator, score: 100, missing: []}
 - {page: "worksheets/algebra/substitution", type: generator, score: 100, missing: []}
 - {page: "worksheets/geometry/circles", type: generator, score: 100, missing: []}
 - {page: "worksheets/geometry/pythagoras", type: generator, score: 100, missing: []}
@@ -479,3 +480,4 @@ pages:
 - {page: "worksheets/number/order-of-operations", type: generator, score: 100, missing: []}
 - {page: "worksheets/number/percentages", type: generator, score: 100, missing: []}
 - {page: "worksheets/number/ratio", type: generator, score: 100, missing: []}
+- {page: "worksheets/number/standard-form", type: generator, score: 100, missing: []}
