@@ -1,0 +1,83 @@
+{{- /*
+  /review/art/: the art gallery (content/pages/review-art.md). Private: noindex, out of the sitemap and lists.
+  Every icon in static/icons/ink.svg and every spot illustration in layouts/partials/art/, light and dark side by
+  side, with its id and the call that draws it. Style guide: docs/art-direction.md. Generator: tools/gen_ink.py.
+*/ -}}
+{{ define "head" }}
+{{ partial "art-css.html" . }}
+<style>
+.ag{max-width:1240px;margin:0 auto;padding:1.5rem 1rem 4rem}
+.ag h1{margin:.2rem 0 .3rem}.ag h2{margin:2.2rem 0 .6rem}
+.ag-lede{max-width:760px;color:var(--ink-muted)}
+.ag code{font-size:.82em;background:var(--paper-deep);padding:.1rem .35rem;border-radius:5px;word-break:break-all}
+.ag-pair{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--border);border-radius:14px;overflow:hidden}
+.ag-pair>div{padding:14px;background-image:linear-gradient(var(--ag-grid) 1px,transparent 1px),linear-gradient(90deg,var(--ag-grid) 1px,transparent 1px);background-size:24px 24px}
+.ag-pair>.art-light{--ag-grid:rgba(31,111,178,.07)}.ag-pair>.art-dark{--ag-grid:rgba(238,242,236,.045)}
+.ag-spots{display:grid;gap:1.4rem}
+.ag-spot figcaption{display:flex;flex-wrap:wrap;gap:.5rem;align-items:baseline;margin-top:.4rem;font-size:.9rem}
+.ag-spot figcaption b{font-size:1.05rem}
+.ag-spot .art{max-width:none}
+.ag-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px 4px}
+.ag-icon{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;text-align:center;--icon-accent:var(--wash-pink-ink)}
+.ag-icon .ink-icon{width:48px;height:48px;color:currentColor}
+.ag-icon.ag-tone .ink-icon{color:var(--wash-blue-ink);--icon-accent:var(--wash-blue-ink)}
+.ag-sizes{display:flex;gap:18px;align-items:end;flex-wrap:wrap}
+.ag-size{display:inline-flex;gap:6px;color:var(--wash-green-ink)}.ag-size .ink-icon{width:var(--sz);height:var(--sz);--icon-accent:var(--wash-green-ink)}
+.ag-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.ag-sw{display:flex;align-items:center;gap:8px;font-size:12px}
+.ag-sw i{width:34px;height:26px;border-radius:7px;background:var(--s);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);flex:none}
+.ag-sw i+i{width:10px;background:var(--k)}
+@media (max-width:640px){.ag-pair{grid-template-columns:1fr}}
+</style>
+{{ end }}
+{{ define "main" }}
+{{- $sprite := os.ReadFile "static/icons/ink.svg" -}}
+{{- $ids := slice -}}{{- range findRESubmatch `<symbol id="([^"]+)"` $sprite -}}{{- $ids = $ids | append (index . 1) -}}{{- end -}}
+{{- $spots := slice -}}{{- range os.ReadDir "layouts/partials/art" -}}{{- if strings.HasSuffix .Name ".html" -}}{{- $spots = $spots | append (strings.TrimSuffix ".html" .Name) -}}{{- end -}}{{- end -}}
+{{- $tones := slice "blue" "purple" "green" "pink" "indigo" "amber" "orange" "teal" "brown" "yellow" "red" "slate" -}}
+<div class="ag">
+  <h1>Art review: ink + wash</h1>
+  <p class="ag-lede">Every spot illustration ({{ len $spots }}) and icon ({{ len $ids }}) on LearnLattice, light and dark side by side, so the whole family can be judged at once. Private page. How to draw for the site: <code>docs/art-direction.md</code>. Regenerate after editing <code>art/</code>: <code>python3 tools/gen_ink.py</code>.</p>
+
+  <h2 id="spots">Spot illustrations</h2>
+  <div class="ag-spots">
+  {{- range $spots }}
+    <figure class="ag-spot" id="art-{{ . }}">
+      <div class="ag-pair">
+        <div class="art-light">{{ partial "art.html" (dict "name" . "page" $) }}</div>
+        <div class="art-dark">{{ partial "art.html" (dict "name" . "page" $) }}</div>
+      </div>
+      <figcaption><b>{{ . }}</b><code>{{ printf `{{ partial "art.html" (dict "name" %q "page" .) }}` . }}</code><span>source art/spots/{{ . }}.py</span></figcaption>
+    </figure>
+  {{- end }}
+  </div>
+
+  <h2 id="icons">Icons (static/icons/ink.svg)</h2>
+  <p class="ag-lede">Wash colour comes from <code>--icon-wash</code>, else <code>--icon-accent</code>, else the ink colour at 26%. Call: <code>{{ `{{ partial "icon.html" "flask" }}` }}</code> or <code>{{ `{{ partial "icon.html" (dict "name" "flask" "class" "wash-amber") }}` }}</code>.</p>
+  <div class="ag-pair">
+    {{- range slice "art-light" "art-dark" }}
+    <div class="{{ . }}"><div class="ag-icons">
+      {{- range $ids }}<div class="ag-icon" id="icon-{{ . }}">{{ partial "icon.html" . }}<span>{{ . }}</span></div>{{ end }}
+    </div></div>
+    {{- end }}
+  </div>
+
+  <h2 id="sizes">Icons at real sizes, with a subject colour</h2>
+  <div class="ag-pair">
+    {{- range slice "art-light" "art-dark" }}
+    <div class="{{ . }}"><div class="ag-sizes">
+      {{- range slice 20 28 40 64 }}<span class="ag-size" style="--sz:{{ . }}px">{{ range slice "flask" "graph" "leaf" "dice" "globe" }}{{ partial "icon.html" . }}{{ end }}</span>{{ end }}
+    </div></div>
+    {{- end }}
+  </div>
+
+  <h2 id="palette">Wash palette (static/css/art.css)</h2>
+  <div class="ag-pair">
+    {{- range slice "art-light" "art-dark" }}
+    <div class="{{ . }}"><div class="ag-swatches">
+      {{- range $tones }}<div class="ag-sw" style="--s:var(--wash-{{ . }});--k:var(--wash-{{ . }}-ink)"><i></i><i></i><code>{{ . }}</code></div>{{ end }}
+    </div></div>
+    {{- end }}
+  </div>
+</div>
+{{ end }}

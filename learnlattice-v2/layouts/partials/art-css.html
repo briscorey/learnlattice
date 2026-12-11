@@ -1,0 +1,11 @@
+{{- /* Links static/css/art.css (art palette tokens, dark mode, idle animations) once per page. Call it in a layout's
+       head block with the page, or let partial art.html call it. With no page it always links (non-blocking). */ -}}
+{{- $p := . -}}
+{{- $need := true -}}
+{{- with $p -}}{{- if .Store.Get "art-css" -}}{{- $need = false -}}{{- else -}}{{- .Store.Set "art-css" true -}}{{- end -}}{{- end -}}
+{{- if $need -}}
+  {{- if $p -}}{{- partial "css.html" (dict "page" $p "href" "/css/art.css") -}}
+  {{- else -}}{{- $url := partialCached "asset.html" "/css/art.css" "/css/art.css" -}}
+<link rel="preload" as="style" href="{{ $url }}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="{{ $url }}"></noscript>
+  {{- end -}}
+{{- end -}}
