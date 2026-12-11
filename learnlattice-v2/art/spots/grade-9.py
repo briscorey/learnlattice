@@ -5,12 +5,18 @@ SIZE = (320, 240)
 
 def draw(a):
     # ---- wires: a rectangular loop
-    a.ink(poly([(116, 72), (44, 72), (44, 196), (98, 196)]), w="main")
-    a.ink(poly([(150, 196), (200, 196), (200, 150)]), w="main")
-    a.ink(poly([(200, 112), (200, 72), (148, 72)]), w="main")
+    a.ink(poly([(116, 72), (66, 72), (66, 196), (98, 196)]), w="main")
+    a.ink(poly([(156, 196), (196, 196), (196, 150)]), w="main")
+    a.ink(poly([(196, 112), (196, 72), (148, 72)]), w="main")
     # switch (closed) on the right side
-    a.ink(line(200, 150, 194, 114), w="fine")
-    a.dot(200, 150, 2.6); a.dot(200, 112, 2.6)
+    a.ink(line(196, 150, 190, 114), w="fine")
+    a.dot(196, 150, 2.6); a.dot(196, 112, 2.6)
+    # current: small chevrons riding the wire (the story: switch closed, so the bulb is lit)
+    for (x, y, d) in ((66, 150, "up"), (66, 112, "up"), (176, 196, "left")):
+        if d == "up":
+            a.accent(poly([(x - 5, y + 4), (x, y - 2), (x + 5, y + 4)]), "orange", w="fine")
+        else:
+            a.accent(poly([(x + 4, y - 5), (x - 2, y), (x + 4, y + 5)]), "orange", w="fine")
     # cell (battery) on the bottom wire
     cell = rect(98, 184, 52, 24, 4)
     a.wash(cell, "indigo")
@@ -44,8 +50,9 @@ def draw(a):
     a.ink(curve(s1), w="main")
     a.ink(curve(s2), w="main")
     # ---- bench + sparkles
-    a.ink(line(24, 214, 70, 214), w="fine")
+    a.ink(line(40, 214, 120, 214), w="fine")
+    a.ink(line(132, 214, 176, 214), w="fine")
     a.ink(line(226, 214, 300, 214), w="fine")
-    for x, y, s in ((210, 34, 5), (64, 120, 6)):
+    for x, y, s in ((208, 34, 5), (40, 40, 6)):
         a.ink(line(x - s, y, x + s, y), w="fine", passes=1)
         a.ink(line(x, y - s, x, y + s), w="fine", passes=1)

@@ -98,6 +98,25 @@ def check_art_files():
     return errs, set(ids)
 
 
+def check_css_braces():
+    """The art stylesheets are append-only by several agents: an unclosed @media block silently turns every rule
+    after it into a mobile-only rule (it happened once: hero art blew up to full width on desktop)."""
+    errs = []
+    for name in ("art.css", "art-ornaments.css"):
+        f = os.path.join(ROOT, "static", "css", name)
+        if not os.path.exists(f):
+            continue
+        t = re.sub(r"/\*.*?\*/", "", _read(f), flags=re.S)
+        depth = 0
+        for ch in t:
+            depth += (ch == "{") - (ch == "}")
+            if depth < 0:
+                break
+        if depth:
+            errs.append("static/css/%s: unbalanced braces (%+d): a block is not closed" % (name, depth))
+    return errs
+
+
 # ---------------------------------------------------------------- 3. references
 
 def icon_map():
@@ -224,6 +243,7 @@ def main(argv):
         errs.append(r.stdout.strip() or r.stderr.strip())
     art_errs, ids = check_art_files()
     errs += art_errs
+    errs += check_css_braces()
     errs += check_references(ids)
     counts, base = emoji_counts(), read_baseline()
     if "--update-baseline" in argv or "--init-baseline" in argv:

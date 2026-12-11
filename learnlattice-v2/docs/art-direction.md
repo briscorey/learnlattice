@@ -134,6 +134,9 @@ Tones: `blue purple green pink indigo amber orange teal brown yellow red slate`.
 an accent ink (`--wash-<tone>-ink`, full strength, used by `accent()` and coloured dots). Plus `--art-ink`
 (= `--ink-pen`), `--art-paper` (= `--paper`), `--art-hl` (highlight), `--wash-o` (wash opacity: .9 light, .86 dark).
 Colours are written **only** in `art.css`; art files use the variables (CI enforces it).
+Washes carry **no pen edge**: `gen_ink.py` writes them with `stroke:none` (the ink layer is the only outline), so the
+off-register sliver of paper reads as watercolour, not as a second, thinner contour. In dark mode the warm tones
+(yellow, amber, brown, orange) are kept a little lighter and redder, or the green-black paper turns them olive and muddy.
 
 Subject colour first, then one or two supporting tones:
 
@@ -228,6 +231,6 @@ article. Never on worksheets, print, forms or inside tools. See them all, light 
   Pack pages sit at their HTML budget: only the tape there (no arrow).
 - Tone: ornaments are drawn in `blue`; `orn-tone-<tone>` swaps it (and colours tape and notes). Use the subject colour.
 - Word marks stretch to the word (`preserveAspectRatio="none"`) with `vector-effect: non-scaling-stroke`, so the
-  pen width stays even. The highlighter is the one wash with no pen edge.
+  pen width stays even. Like every wash, the highlighter has no pen edge.
 - Bullets are a CSS mask made from `orn-bullet`'s ink: after redrawing it run `python3 tools/orn_masks.py`
   (`tests/ornaments.test.py` fails while it is stale).

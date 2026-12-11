@@ -22,12 +22,13 @@ html.dark, .art-dark {
   --art-ink: var(--ink-pen, #EEF2EC);
   --art-paper: var(--paper, #1E2A26);
   --art-hl: #F4F1E6;
-  --wash-o: .86;
+  --wash-o: .9;
   --wash-blend: normal;
-  /* deeper, lower lightness: they glow softly on the blackboard, never neon */
-  --wash-blue: #33689C;   --wash-purple: #644FA0; --wash-green: #33764F;  --wash-pink: #933F69;
-  --wash-indigo: #434CA0; --wash-amber: #A06E26;  --wash-orange: #A0552C; --wash-teal: #23807A;
-  --wash-brown: #7A5A3C;  --wash-yellow: #B8952E; --wash-red: #9A433C;    --wash-slate: #52606F;
+  /* deeper, lower lightness: they glow softly on the blackboard, never neon. Warm tones sit a little lighter and
+     redder than a straight darkening, or the green-black paper turns yellow to olive and brown to mud (critic pass). */
+  --wash-blue: #3871A6;   --wash-purple: #6C58AA; --wash-green: #377F56;  --wash-pink: #9E4673;
+  --wash-indigo: #4953A9; --wash-amber: #B47A30;  --wash-orange: #AD6135; --wash-teal: #278A83;
+  --wash-brown: #8A6547;  --wash-yellow: #CFA53E; --wash-red: #A64B43;    --wash-slate: #596878;
   --wash-blue-ink: #8CBDEB;   --wash-purple-ink: #C4A3F0; --wash-green-ink: #8FD1A8;  --wash-pink-ink: #F39AC4;
   --wash-indigo-ink: #A9AEF0; --wash-amber-ink: #EDB06A;  --wash-orange-ink: #F2A672; --wash-teal-ink: #7FD3CE;
   --wash-brown-ink: #D9B48C;  --wash-yellow-ink: #F2DA72; --wash-red-ink: #F4A49E;    --wash-slate-ink: #B9C4CF;
@@ -98,10 +99,12 @@ html.dark, .art-dark {
 @media (max-width: 720px) {
   .wsb-hero.wsb-hero--art { grid-template-columns: minmax(0, 1fr); }
   .wsb-hero-spot { grid-column: 1; grid-row: auto; order: -1; width: 160px; margin: -8px 0 -6px -6px; }
+}
 /* ---- Agent K: section illustrations (hubs, grades, empty states, 404, newsletter) ---- */
 /* main.css has svg{max-width:100vw!important;overflow:hidden!important}; without this the size classes
    (art-sm/md/lg, --art-max) are ignored and idle animations get clipped at the viewBox edge. */
 svg.art { max-width: var(--art-max, 320px) !important; overflow: visible !important; }
+.orn .art { --art-max: none; } /* ornaments size themselves (orn.html width / art-ornaments.css) */
 .k-flow { display: flow-root; }
 .k-float-art { float: right; width: clamp(112px, 26vw, 236px); margin: -4px -4px 4px 16px; position: relative; z-index: 1; }
 .k-hero-top { --art-max: 190px; margin-bottom: 4px; }
@@ -126,7 +129,8 @@ svg.art { max-width: var(--art-max, 320px) !important; overflow: visible !import
   .k-blog-art { display: none; }
 }
 /* ==== Agent L: blog covers (tools/gen_covers.py, partial blog-cover.html) ==== */
-.art-cover { display: block; width: 100%; max-width: none; height: auto; }
+.art-cover { display: block; width: 100%; max-width: none; height: auto; --art-max: none; } /* svg.art's !important cap (Agent K) must not shrink covers */
+.blog-cover .art-cover { --art-max: 860px; }
 .blog-cover { max-width: 1120px; margin: 24px auto 0; }
 .blog-cover .art-cover { max-width: 860px; }
 .blog-cover .art-cover { aspect-ratio: 3 / 1; }

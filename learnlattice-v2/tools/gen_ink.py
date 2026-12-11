@@ -609,7 +609,8 @@ class Canvas:
                     out.append('<path d="%s" style="fill:var(--icon-wash,var(--icon-accent,currentColor));fill-opacity:var(--icon-wash-o,.26);stroke:none"/>' % d)
                 else:
                     extra = "" if abs(op - 1) < 1e-6 else ' opacity="%s"' % _fmt(op) if op >= 1 else ' opacity="%s"' % ("%.2f" % op).rstrip("0")
-                    out.append('<path class="w" d="%s" style="fill:var(--wash-%s,currentColor)"%s/>' % (d, tone, extra))
+                    # no pen edge: a wash is pigment, not an outline (the svg's stroke="currentColor" would draw a 1-unit line round it)
+                    out.append('<path class="w" d="%s" style="fill:var(--wash-%s,currentColor);stroke:none"%s/>' % (d, tone, extra))
             elif kind == "accent":
                 tone, w = key[1], key[2]
                 col = "var(--icon-accent,currentColor)" if icon else "var(--wash-%s-ink,var(--wash-%s,currentColor))" % (tone, tone)

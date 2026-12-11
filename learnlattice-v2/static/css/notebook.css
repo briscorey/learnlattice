@@ -104,6 +104,8 @@ footer { background: var(--paper-deep) !important; border-top: 1.5px solid var(-
   box-shadow: 0 6px 14px rgba(31, 42, 46, .14) !important; transform: rotate(-.6deg); max-width: 640px;
 }
 html.dark .blog-single-body > blockquote:first-of-type, html.dark .resource-content > blockquote:first-of-type { background: #E9DF9E !important; }
+/* the note stays paper-yellow in dark mode, so its bold/italic words keep the dark pen (they were near-white on yellow) */
+html.dark .blog-single-body > blockquote:first-of-type :is(strong, em, b, i, a), html.dark .resource-content > blockquote:first-of-type :is(strong, em, b, i, a) { color: #1F2A2E !important; }
 
 /* Pills: squarer, quieter */
 .filter-pill, .topic-pill, .gl-pill, .cb-pill, .ll-crit, .resource-list-label, .resource-list-type { border-radius: 3px !important; }
