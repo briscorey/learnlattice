@@ -26,9 +26,11 @@
     {{- end }}
   </header>
 
+  <div class="wsb-topics">
   {{- range $groups }}
   {{- $live := where .skills "status" "live" }}
-  <section class="wsb-topic" aria-labelledby="wsb-t-{{ urlize .topic }}">
+  {{- $n := len .skills }}{{ if gt $n 4 }}{{ $n = 4 }}{{ end }}
+  <section class="wsb-topic wsb-n{{ $n }}" aria-labelledby="wsb-t-{{ urlize .topic }}">
     <h2 id="wsb-t-{{ urlize .topic }}">{{ .topic }} <small>{{ len .skills }}</small></h2>
     <ul class="wsb-cards">
       {{- range .skills }}
@@ -45,6 +47,7 @@
     </ul>
   </section>
   {{- end }}
+  </div>
 
   {{- if not $n }}
   <section class="wsb-empty" aria-labelledby="wsb-empty-h">

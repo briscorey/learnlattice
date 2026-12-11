@@ -130,7 +130,11 @@ html.dark .wsb-hero-art{color:#141c26}
 .wsb-start{grid-column:1/-1;margin:10px 0 0;font-size:15.5px;position:relative;z-index:1}
 .wsb-start a{font-weight:700;color:var(--c);text-decoration:underline;text-underline-offset:3px}
 
-.wsb-topic{margin-top:26px}
+.wsb-topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 18px;align-items:start}
+.wsb-topic{margin-top:26px;grid-column:span 4}
+.wsb-topic.wsb-n1{grid-column:span 1}.wsb-topic.wsb-n2{grid-column:span 2}.wsb-topic.wsb-n3{grid-column:span 3}
+.wsb-n1 .wsb-cards{grid-template-columns:1fr}
+@media (max-width:1000px){.wsb-topics{grid-template-columns:repeat(2,minmax(0,1fr))}.wsb-topic,.wsb-topic.wsb-n3{grid-column:span 2}.wsb-n3 .wsb-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}.wsb-n2 .wsb-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.wsb-n3 .wsb-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
 .wsb-topic h2{display:flex;align-items:center;gap:10px;font:700 clamp(20px,2.4vw,24px)/1.2 'Fraunces','Fraunces Fallback',serif;margin:0 0 12px}
 .wsb-topic h2::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--c);transform:rotate(45deg)}
 .wsb-topic h2 small{font:600 13px/1 'Atkinson Hyperlegible',sans-serif;color:var(--mh-muted)}
@@ -197,7 +201,8 @@ html.dark .wsb-meta .wsb-lv{background:linear-gradient(90deg,rgba(237,176,106,.1
   .wsb-hero-art{width:58px;height:58px;border-radius:18px;grid-row:1/span 2}
   .wsb-hero-art .wsi{width:34px;height:34px}
   .wsb-intro{grid-column:1/-1}
-  .wsb-cards{grid-template-columns:1fr}
+  .wsb-topics{grid-template-columns:1fr}.wsb-topic,.wsb-topic.wsb-n1,.wsb-topic.wsb-n2,.wsb-topic.wsb-n3{grid-column:auto}
+  .wsb-cards,.wsb-n2 .wsb-cards,.wsb-n3 .wsb-cards{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
   .wsf-tile,.wsf-tile-go,.wsb-card,.wsf-g{transition:none}

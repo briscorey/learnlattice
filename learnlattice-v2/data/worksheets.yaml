@@ -283,7 +283,7 @@ skills:
     branch: Algebra
     topic: "Sequences and graphs"
     icon: chart-line
-    job: "find gradients and y = mx + c"
+    job: "find gradients and line equations"
     grades: "Grades 7–9"
     tags: ["MYP Years 2–4", "GCSE", "Common Core 8.F.B.4, 8.EE.B.6"]
     blurb: "Coordinates, tables of values, gradients from a grid or two points, and y = mx + c, with every grid drawn to scale and the gradient triangle in colour."
