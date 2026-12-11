@@ -172,3 +172,34 @@ Generated art current; every icon/spot has a viewBox, uses currentColor and wash
 `<text>`, within budget; all 63 original icon ids exist; every icon/art reference in layouts, content `art_icon`, and
 `hugo.toml` resolves; emoji used as icons may only decrease (`tools/check_art_baseline.yaml`; rule text in
 `tools/README-checks.md`).
+
+## Ornaments: the delight layer
+
+Small pieces in the same hand that decorate the page around the content. **Restraint is the point**: at most one
+divider between big sections, one arrow per page, one corner doodle per group of cards, one or two marked words per
+article. Never on worksheets, print, forms or inside tools. See them all, light and dark: `/review/ornaments/`.
+
+| Ornament | Call | Where it is used now |
+|---|---|---|
+| Wavy rule | `{{ partial "orn.html" (dict "name" "rule-wave" "tone" "green" "page" .) }}` or `{{< divider >}}` | blog posts (before Share), generators (before Worked examples, branch colour, `"lite" true`) |
+| Dotted path | `(dict "name" "rule-dots" ...)` or `{{< divider "dots" "pink" >}}` | labs hub (before "Built for real lessons"), hub pages (before Share) |
+| Word marks | `{{< mark >}}word{{< /mark >}}` (highlighter), `{{< mark "underline" "pink" >}}`, `{{< mark "circle" >}}` | one blog post (command terms) |
+| Bullets | class `orn-list` on a container: its direct `ul` lists get a wash dot with an inked tick (3 tones in turn) | blog post bodies |
+| Arrow doodle | `(dict "name" "arrow" "class" "orn-flip" ...)` (`orn-flip` mirrors it) | labs hub "Find a lab" (desktop only) |
+| Corner doodle | `(dict "name" "corner" ...)` inside a card with `position: relative` (class `orn-has-corner`) | labs hub "Support the labs" card |
+| Spinner | `(dict "name" "spinner" ...)`; turns at 1.6 s, only a slow fade under reduced motion | /browse/ while every resource loads |
+| Washi tape | `<span class="orn-tape orn-tape--stripes orn-tone-pink"></span>` (`--dots`, `--grid`, `--left`, `--right`) | pack idea diagram |
+| Sticky note | `<div class="orn-note orn-tone-blue">` (`orn-note--tilt-r`) | available; not placed yet |
+| Footer flourish | `(dict "name" "flourish" "width" 76)` (no page: ink + heart, needs no stylesheet) | every page's footer |
+
+- Sources: `art/spots/orn-*.py` (drawn small so they show near 1:1 and keep the house line weight); generated with
+  `python3 tools/gen_ink.py --only orn-<name>` into `layouts/partials/art/orn-*.html` like any spot (so CI checks them).
+  Render them with `partial "orn.html"`, never `art.html`: it adds width/height (no layout jump before CSS), the tone
+  class and `aria-hidden`, and links `art.css` + `static/css/art-ornaments.css` once (never critical CSS).
+- Budgets: generator pages sit at their CSS budget, so they use `"lite" true` (only art.css; size and tone inline).
+  Pack pages sit at their HTML budget: only the tape there (no arrow).
+- Tone: ornaments are drawn in `blue`; `orn-tone-<tone>` swaps it (and colours tape and notes). Use the subject colour.
+- Word marks stretch to the word (`preserveAspectRatio="none"`) with `vector-effect: non-scaling-stroke`, so the
+  pen width stays even. The highlighter is the one wash with no pen edge.
+- Bullets are a CSS mask made from `orn-bullet`'s ink: after redrawing it run `python3 tools/orn_masks.py`
+  (`tests/ornaments.test.py` fails while it is stale).

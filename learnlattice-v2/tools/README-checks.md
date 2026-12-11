@@ -30,6 +30,7 @@ CI (`.github/workflows/content-checks.yml`, on every pull request and push to `m
 | `python3 tools/check_packs.py` | every page with `pack_docx` has an up-to-date Word pack that agrees with its pinned answers |
 | `hugo` then `python3 tools/check_built.py PUBLIC_DIR` | the built site: shells hidden, no widget on assessments, KaTeX wherever maths appears, no unrenderable maths, worksheet generator markup, no adverts where they must not be |
 | `python3 tools/check_art.py` (and `python3 tests/art.test.py`) | the ink + wash art: generated art current with `art/` (`tools/gen_ink.py`), house rules (viewBox, currentColor, wash variables, no hard-coded colours, no `<text>`, icon <= 2.5 KB, spot <= 14 KB), icon and art references resolve, emoji-as-icon ratchet (see "Art" below) |
+| `python3 tests/ornaments.test.py` (fix: `python3 tools/orn_masks.py`) | the ornament layer: the bullet mask in `static/css/art-ornaments.css` is current with `orn-bullet`, every `partial "orn.html"` name exists, ornaments stay under 4 KB, art-ornaments.css stays out of critical CSS |
 | `python3 tools/check_perf.py PUBLIC_DIR` (and `python3 tests/check_perf.test.py`) | performance budget on the same build: see "Page speed" below |
 
 Run them locally before you push (`pip install pyyaml` once).
