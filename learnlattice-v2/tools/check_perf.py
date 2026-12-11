@@ -49,10 +49,13 @@ BUDGETS = {
     # pack and lab critical raised 2026-12 (Dec 2026, geometry/statistics generator batch): regenerating critical CSS
     # brought in the EAL support panel and home-language switch (above the fold on desktop since EAL batch 2) and the
     # worksheet-generator band of the Mathematics menu (pack 72 -> 78 KB, html 200 -> 210 KB; lab 40 -> 46 KB)
-    "pack":      dict(html=210 * KB, css=390 * KB, js=105 * KB, critical=78 * KB),
-    "blog":      dict(html=120 * KB, css=370 * KB, js=60 * KB, critical=40 * KB),
-    "lab":       dict(html=90 * KB, css=400 * KB, js=200 * KB, critical=46 * KB),
-    "worksheet": dict(html=80 * KB, css=430 * KB, js=110 * KB, critical=0),
+    # Raised again 2026-12 for the ink + wash illustration system (art.css, art-ornaments.css, inline blog covers and
+    # spot art, two-tone icon sprite): pack css 390 -> 400, html 210 -> 216; blog html 120 -> 136, css 370 -> 380,
+    # critical 40 -> 43; lab html 90 -> 94; worksheet html 80 -> 88, css 430 -> 440.
+    "pack":      dict(html=216 * KB, css=400 * KB, js=105 * KB, critical=78 * KB),
+    "blog":      dict(html=136 * KB, css=380 * KB, js=60 * KB, critical=43 * KB),
+    "lab":       dict(html=94 * KB, css=400 * KB, js=200 * KB, critical=46 * KB),
+    "worksheet": dict(html=88 * KB, css=440 * KB, js=110 * KB, critical=0),
     "other":     dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=0),
 }
 
