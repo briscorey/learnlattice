@@ -34,7 +34,6 @@ summaryLength = 30
     "/understand/algebra.html", "/understand/fractions.html", "/understand/graph-reading.html",
     "/understand/negative-numbers.html", "/understand/probability.html",
     "/explore/",
-    "/beijing-2026/",
     "/resources/geometry-review-g6/", "/games/revision/geometry-g6.html",
   ]
   # Adverts (worksheet generator pages only, never online/student pages, labs or the homepage). Keep false until

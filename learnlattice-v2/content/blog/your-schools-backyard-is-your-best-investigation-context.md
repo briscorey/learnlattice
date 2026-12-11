@@ -58,7 +58,7 @@ One student plotted the break-even point and announced, genuinely irritated, tha
 
 Our city has a publicly accessible AQI (Air Quality Index) feed that updates hourly. I pulled thirty days of data, printed it on A3 sheets, and asked: *What patterns exist in our city's air quality, and what factors might explain them?*
 
-This is deliberately open. Students could analyse by time of day, day of the week, weather conditions, or wind direction. Each angle produces different patterns. Groups that correlated AQI with wind direction discovered that pollution often arrives from industrial zones to the northwest — a finding they could verify with a map and five minutes of research.
+This is deliberately open. Students could analyse by time of day, day of the week, weather conditions, or wind direction. Each angle produces different patterns. Groups that correlated AQI with wind direction discovered that pollution often arrives from industrial zones upwind — a finding they could verify with a map and five minutes of research.
 
 The Criterion C connection is natural here: students have to discuss the reliability of a single monitoring station, the limitations of correlation without controlled variables, and the extent to which their conclusions can be generalised. They do this willingly because the data describes the air they are breathing.
 
