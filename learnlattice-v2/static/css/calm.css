@@ -16,7 +16,6 @@
   background-clip: initial !important;
   -webkit-text-fill-color: currentColor !important;
 }
-.hp-hero-copy h1 em { color: var(--ll-teal) !important; font-style: italic; }
 .soi-grad { color: var(--ll-violet) !important; }
 .games-hero h1 { color: #fff !important; }
 .rev-title { color: #C27A1E !important; }
@@ -25,7 +24,6 @@
 .hp-hero, .hp-hero-bg, .games-hero, .stu-hero, .ll-hub-hero, .newsletter-cta {
   background-image: none !important;
 }
-.hp-hero-bg { display: none !important; }
 .ll-hub-hero { background-color: color-mix(in srgb, var(--c, var(--ll-teal)) 7%, var(--surface)) !important; }
 .newsletter-cta { background-color: color-mix(in srgb, var(--ll-teal) 6%, var(--surface-card)) !important; }
 .games-hero { background-color: #0f172a !important; }
@@ -65,16 +63,11 @@
 .vflash-front { background-color: #1e293b !important; }
 .vflash-back { background-color: #1F6FB2 !important; }
 .rev-card-front, .rev-card-back { background-color: #1a1530 !important; }
-.ll-embed-face { background-color: color-mix(in srgb, var(--c, var(--ll-teal)) 8%, var(--surface-card)) !important; }
+.ll-embed-face { background-color: color-mix(in srgb, var(--c, var(--ll-teal)) 8%, var(--surface-card)) !important; }/* ── Page banners and homepage glows (from refresh.css) → flat ─────────── */
 
-/* ── Page banners and homepage glows (from refresh.css) → flat ─────────── */
-.hp-hero::before { display: none !important; }
 .subj-hero, .pf-hero, .eal-hero, .assess-hero, .bl-hero, .abt-hero, .gl-hero, .ab-hero, .concept-hero, .rubric-hero, .cmap-hero {
   background-image: none !important; background-color: var(--surface-warm) !important;
 }
-.hp-start-grid .hp-start-card { background: color-mix(in srgb, var(--tint) 7%, var(--surface-card)) !important; }
-.hp-promise-card { background: color-mix(in srgb, var(--tint) 5%, var(--surface-card)) !important; }
-.hp-leaders-inner { background: color-mix(in srgb, var(--ll-sky) 7%, var(--surface-card)) !important; }
 .subj-card { background: color-mix(in srgb, var(--tint) 6%, var(--surface-card)) !important; }
 
 /* ── Emoji icon slots: hidden until phase 2's hand-drawn icons arrive ──── */

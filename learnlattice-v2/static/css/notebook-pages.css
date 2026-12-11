@@ -87,7 +87,6 @@ html.dark .ll-wyg { background: #E9DF9E !important; }
 .rs-toolkit-col-header { display: flex !important; align-items: center; gap: 10px; background: none !important; border: 0 !important; border-bottom: 1.5px solid var(--ink-pen) !important; border-radius: 0 !important; padding: 0 0 8px !important; margin-bottom: 14px !important; }
 .rs-toolkit-col-header .ink-icon { width: 30px; height: 30px; color: var(--ink-pen); --icon-accent: var(--acc, var(--copper)); }
 .rs-toolkit-col-title { font: 600 30px/1 var(--hand) !important; color: var(--ink-pen) !important; letter-spacing: 0 !important; text-transform: none !important; }
-.rs-toolkit-col-icon { display: none !important; }
 .rs-toolkit-card { background: var(--surface-card) !important; border: 1px solid color-mix(in srgb, var(--ink-pen) 22%, transparent) !important; border-left: 1px solid color-mix(in srgb, var(--ink-pen) 22%, transparent) !important;
   border-radius: 3px !important; box-shadow: 2px 2px 0 color-mix(in srgb, var(--ink-pen) 10%, transparent) !important; }
 .rs-toolkit-card h4 { font: 600 23px/1.1 var(--hand) !important; color: var(--acc, var(--copper)) !important; letter-spacing: 0 !important; text-transform: none !important; }
@@ -146,7 +145,6 @@ html.dark .rs-toolkit-warmup p { color: #1F2A2E !important; }
 .blog-single-footer { max-width: 1120px !important; margin-left: auto !important; margin-right: auto !important; }
 .blog-card-tag { border-radius: 3px !important; background: var(--paper) !important; border: 1px solid color-mix(in srgb, var(--ink-pen) 25%, transparent) !important; color: var(--ink-light) !important; }
 .blog-nav-link { border: 1.5px solid var(--ink-pen) !important; border-radius: 4px !important; box-shadow: 3px 3px 0 var(--copper) !important; background: var(--surface-card) !important; }
-.blog-header-image { display: none !important; }
 @media (max-width: 960px) {
   .blog-spread { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .blog-margin { order: -1; padding: 0 0 8px; }
@@ -295,6 +293,3 @@ html.dark .rs-toolkit-warmup h4 { color: #1F2A2E !important; }
 html.dark .rs-toolkit-warmup h4 span, html.dark .rs-toolkit-warmup p { color: #1F2A2E !important; }
 html.dark .rs-meta-row > span, html.dark .rs-meta-row .resource-difficulty { background: none !important; color: var(--ink-muted) !important; }
 html.dark .rs-meta-row > .rs-subject { color: var(--acc, var(--copper)) !important; }
-.games-labs-note{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:9px 16px;border-radius:999px;background:linear-gradient(90deg,#E3EEF8,#F7EADB);border:1.5px dashed #1F6FB2;color:#134E4A;font-size:14px;text-decoration:none}
-.games-labs-note b{background:#C0186A;color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-html.dark .games-labs-note{background:linear-gradient(90deg,#1e293b,#2a2416);color:#e2e8f0}

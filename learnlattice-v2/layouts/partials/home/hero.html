@@ -1,0 +1,93 @@
+{{- /* Homepage hero (layouts/index.html): masthead dateline, the headline, the seasonal card, and the logo's lattice
+       coming alive (its nodes become maths and science objects floating in parallax layers). Then the "Inside" strip:
+       the key hubs the homepage must always link to, and the lesson I'd teach this week.
+       Styles: static/css/home.css (above-the-fold rules inlined via assets/critical/home.css). Motion: static/js/home.js
+       (intro only with JS and motion allowed; everything is still under prefers-reduced-motion).
+       The objects are drawn by <use> from cached SVG files (art-use.html), keeping the page inside its HTML budget;
+       their motion (landing, bobbing, parallax) is on the wrappers. */ -}}
+{{- $resources := partialCached "resources-live.html" site "live" -}}
+{{- $labs := where site.RegularPages "Section" "labs" -}}
+{{- $gens := where site.Data.worksheets.skills "status" "live" -}}
+{{- $packs := where $resources "Params.pack_docx" "!=" nil -}}
+{{- $units := site.Data.eal.units -}}
+{{- $season := partial "home/season-pick.html" now.Month -}}
+{{- /* "What I'd teach this week": rotates one place each week the site rebuilds. */ -}}
+{{- $slugs := slice "the-invisible-thread-ecology-investigation" "the-disappearing-candle-chemistry-investigation" "is-this-die-cheating-probability-investigation" "nutrition-labels-do-the-numbers-add-up" "the-mathematics-of-gerrymandering" -}}
+{{- $week := div now.YearDay 7 -}}
+{{- $pick := false -}}
+{{- range $i, $_ := $slugs }}{{ if not $pick }}{{ with site.GetPage (printf "/resources/%s" (index $slugs (mod (add $i $week) (len $slugs)))) }}{{ $pick = . }}{{ end }}{{ end }}{{ end -}}
+
+<section class="hc-hero" aria-labelledby="hc-h1">
+  <div class="hc-dateline" aria-hidden="true">
+    <span>LearnLattice</span><span class="hc-dl-season">The {{ $season.label }}</span><span>Grades 6 to 9</span><span>Free · no login · no adverts</span>
+  </div>
+  <div class="hc-hero-grid">
+    <div class="hc-hero-copy">
+      <p class="hc-hello ll-hand">Hi, I'm Corey. Grab whatever helps.</p>
+      <h1 id="hc-h1" class="hc-h1">Science you can <em>see</em>. Maths you can <span class="hc-hl orn-mark orn-mark-hl">try{{ partial "orn.html" (dict "name" "hl" "tone" "yellow" "stretch" true "lite" true "page" .) }}</span>.</h1>
+      <p class="hc-lead">Free MYP lessons for Grades 6 to 9, tried in my classroom first: <a href="/labs/">{{ len $labs }} virtual labs</a>, <a href="/worksheets/">{{ len $gens }} worksheet generators</a>, <a href="/assessment/">{{ len $packs }} assessment packs</a> with Word downloads, and <a href="/eal/">{{ len $units }} EAL word units</a> in Chinese, Korean and Japanese.</p>
+      <div class="hc-actions">
+        <a class="hc-btn hc-btn--ink" href="/resources/">Find a lesson for Monday</a>
+        <a class="hc-btn" href="/labs/">{{ partial "icon.html" "testtube" }} Try a lab</a>
+        <a class="hc-btn hc-btn--ghost" href="/students/">I'm a student</a>
+      </div>
+      {{ partial "home/season.html" . }}
+    </div>
+
+    <div class="hc-stage" aria-hidden="true">
+      <div class="hc-blob hc-blob--a"></div><div class="hc-blob hc-blob--b"></div><div class="hc-blob hc-blob--c"></div>
+      <svg class="hc-lattice" viewBox="0 0 600 620" focusable="false">
+        <g class="hc-ghost">
+          <path d="M160 165 L42 105"/><path d="M440 165 L558 105"/><path d="M160 325 L42 385"/><path d="M440 325 L558 385"/>
+          <circle cx="42" cy="105" r="9"/><circle cx="558" cy="105" r="9"/><circle cx="42" cy="385" r="9"/><circle cx="558" cy="385" r="9"/>
+        </g>
+        <g class="hc-edges">
+          <path pathLength="1" d="M300 90 Q228 122 160 165"/><path pathLength="1" d="M300 90 Q372 124 440 165"/>
+          <path pathLength="1" d="M160 165 Q152 246 160 325"/><path pathLength="1" d="M440 165 Q448 244 440 325"/>
+          <path pathLength="1" d="M160 325 Q226 372 300 405"/><path pathLength="1" d="M300 405 Q374 370 440 325"/>
+          <path pathLength="1" d="M300 405 Q306 472 300 540"/>
+        </g>
+        <g class="hc-links"><path d="M160 165 Q300 196 440 165"/><path d="M300 90 Q520 150 440 325"/><path d="M160 325 Q196 432 300 405"/></g>
+        <g class="hc-nodes">
+          <circle cx="300" cy="90" r="10"/><circle cx="160" cy="165" r="9"/><circle cx="440" cy="165" r="9"/>
+          <circle cx="160" cy="325" r="9"/><circle cx="440" cy="325" r="9"/><circle cx="300" cy="405" r="10"/>
+        </g>
+        <g class="hc-tail"><circle class="hc-tail-ring" cx="300" cy="540" r="20"/><circle cx="300" cy="540" r="11"/><circle class="hc-glint" cx="297" cy="537" r="3.5"/></g>
+      </svg>
+      {{- $objs := slice
+        (dict "name" "home-hero-planet" "x" 300 "y" 90 "d" 0.35 "s" 1.05)
+        (dict "name" "home-hero-flask" "x" 160 "y" 165 "d" 0.9 "s" 1)
+        (dict "name" "home-hero-graph" "x" 440 "y" 165 "d" 0.6 "s" 1)
+        (dict "name" "home-hero-cell" "x" 160 "y" 325 "d" 0.5 "s" 0.95)
+        (dict "name" "home-hero-protractor" "x" 440 "y" 325 "d" 1 "s" 1)
+        (dict "name" "home-hero-dice" "x" 300 "y" 405 "d" 0.75 "s" 0.9)
+      }}
+      {{- range $i, $o := $objs }}
+      <div class="hc-obj" style="--x:{{ div (mul $o.x 100.0) 600 }}%;--y:{{ div (mul $o.y 100.0) 620 }}%;--d:{{ $o.d }};--s:{{ $o.s }};--i:{{ $i }}"><div class="hc-obj-i">{{ partial "art-use.html" (dict "name" $o.name "page" $) }}</div></div>
+      {{- end }}
+      <span class="hc-note ll-hand" style="--x:50%;--y:37%;--i:0">a rate is a gradient</span>
+      <span class="hc-note ll-hand hc-note--r" style="--x:79%;--y:6%;--i:1">orbits are circles and angles</span>
+      <span class="hc-note ll-hand hc-note--c" style="--x:24%;--y:73%;--i:2">chance decides inheritance</span>
+      <span class="hc-note ll-hand hc-note--you" style="--x:64%;--y:87.5%;--i:3">← your next lesson</span>
+    </div>
+  </div>
+
+  <div class="hc-inside" role="navigation" aria-label="Inside LearnLattice">
+    <span class="hc-inside-k">Inside</span>
+    {{- range slice
+      (dict "t" "Virtual labs" "u" "/labs/" "i" "flask")
+      (dict "t" "Worksheet generators" "u" "/worksheets/" "i" "worksheet")
+      (dict "t" "Assessment hub" "u" "/assessment/" "i" "rubric")
+      (dict "t" "EAL support" "u" "/eal/" "i" "globe-language")
+      (dict "t" "Investigations" "u" "/investigations/" "i" "magnifier")
+      (dict "t" "Unit planning" "u" "/unit-planning/" "i" "clipboard")
+      (dict "t" "Enhanced MYP" "u" "/enhanced-myp/" "i" "compass")
+      (dict "t" "Thinking task" "u" "/thinking-task/" "i" "bulb")
+    }}
+    <a href="{{ .u }}">{{ partial "icon.html" .i }}<span>{{ .t }}</span></a>
+    {{- end }}
+  </div>
+  {{- with $pick }}
+  <p class="hc-week"><span class="ll-hand">What I'd teach this week:</span> <a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+  {{- end }}
+</section>

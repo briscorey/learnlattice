@@ -99,6 +99,8 @@ def page_css_tokens(hrefs):
         if not h.startswith("/css/"):
             continue
         tok = "bundle" if re.match(r"/css/site\.min(\.[0-9a-f]+)?\.css$", h) else h[len("/css/"):-len(".css")]
+        # a Hugo-fingerprinted page stylesheet (/css/home-feat.min.<hash>.css): its source file's stem
+        tok = re.sub(r"(\.min)?\.[0-9a-f]{16,}$", "", tok)
         if tok not in out:
             out.append(tok)
     return out
@@ -110,7 +112,10 @@ def critical_sources_hash(tokens):
         names = bundle_files() if tok == "bundle" else [tok]
         for n in names:
             h.update(n.encode() + b"\n")
-            h.update(read_bytes(os.path.join(ROOT, "static", "css", n + ".css")))
+            src = os.path.join(ROOT, "static", "css", n + ".css")
+            if not os.path.exists(src):  # a page stylesheet built by Hugo from assets/css (minified + fingerprinted)
+                src = os.path.join(ROOT, "assets", "css", n + ".css")
+            h.update(read_bytes(src))
     h.update(read_bytes(os.path.join(ROOT, "tools", "gen_critical_css.py")))
     return h.hexdigest()[:16]
 

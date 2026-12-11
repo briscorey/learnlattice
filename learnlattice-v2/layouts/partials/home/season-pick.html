@@ -1,0 +1,6 @@
+{{- /* The season for a month (1-12) from data/seasons.yaml: (partial "home/season-pick.html" now.Month).
+       Returns the season's dict, or the first season when no season lists the month. */ -}}
+{{- $m := int . -}}
+{{- $out := index site.Data.seasons.seasons 0 -}}
+{{- range site.Data.seasons.seasons -}}{{- if in .months $m -}}{{- $out = . -}}{{- end -}}{{- end -}}
+{{- return $out -}}
