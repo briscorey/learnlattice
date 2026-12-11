@@ -24,8 +24,12 @@ Fails (exit 1) when a change makes pages slower in a way we have already fixed o
     -v prints the headroom of the fullest ones. Keep their size independent of the number of resources: render a
     fixed number of cards and load the rest on demand (layouts/browse/list.html with its JSON index,
     maths/browser.html "limit", the caps in layouts/year-levels/term.html).
+10. No Google Fonts anywhere in the build: no file (HTML, CSS, JS, JSON, XML, text) may mention
+    fonts.googleapis.com or fonts.gstatic.com, including @import and pages copied from static/ (games,
+    interactives). Every font is self-hosted from /fonts/ (static/css/fonts.css), so no player's IP address
+    goes to Google and the pages load where Google is blocked.
 
-Pages copied verbatim from static/ (games, interactives...) are skipped: they are not built by layouts.
+Rules 1-9 skip pages copied verbatim from static/ (games, interactives...): they are not built by layouts.
 """
 import fnmatch
 import glob
@@ -38,6 +42,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CRITICAL_DIR = os.path.join(ROOT, "assets", "critical")
 ALLOW_FILE = os.path.join(ROOT, "tools", "check_perf_allow.yaml")
 KB = 1024
+GF_RE = re.compile(r"fonts\.(?:googleapis|gstatic)\.com", re.I)
+GF_EXTS = (".html", ".htm", ".css", ".js", ".mjs", ".json", ".xml", ".txt", ".svg", ".webmanifest")
 
 # Budgets in bytes (raw, before Brotli). Set ~15-25% above the December 2026 optimised build; raise one
 # only on purpose, in the same pull request as the change that needs it, and say why.
@@ -297,6 +303,16 @@ def main(argv):
                 notes.append("listing page %s (%s) is at %d%% of its %d KB html budget (%d KB) and grows with the library: "
                              "render a fixed number of cards and load the rest on demand (see layouts/browse/list.html)" % (
                                  rel, ptype, round(share * 100), b["html"] // KB, meas["html"] // KB))
+
+    # 10. no Google Fonts anywhere in the build (static copies included)
+    for f in sorted(glob.glob(os.path.join(public, "**", "*"), recursive=True)):
+        if not f.endswith(GF_EXTS) or not os.path.isfile(f):
+            continue
+        text = read_text(f)
+        m = GF_RE.search(text)
+        if m:
+            rel = os.path.relpath(f, public).replace(os.sep, "/")
+            errors.append("%s: loads Google Fonts (%s): use the self-hosted faces in /css/fonts.css instead" % (rel, m.group(0)))
 
     # 7. critical files up to date
     for cf in sorted(glob.glob(os.path.join(CRITICAL_DIR, "*.css"))):

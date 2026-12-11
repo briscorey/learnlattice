@@ -118,7 +118,7 @@ Show the live position of the International Space Station. It is moving at about
 
 Now say: **"The ISS is falling toward Earth. Right now. It has been falling since its first module was launched in 1998. It never stops falling. Why has it not hit the ground?"**
 
-Let students discuss for 60 seconds. Most will say "no gravity in space" or "it is too high." Both are wrong. There IS gravity at ISS altitude: about 89% of surface gravity. And it is not too high: it is only about 400 km up, roughly the distance from Beijing to Jinan.
+Let students discuss for 60 seconds. Most will say "no gravity in space" or "it is too high." Both are wrong. There IS gravity at ISS altitude: about 89% of surface gravity. And it is not too high: it is only about 400 km up, about as far as a car travels in four hours on a motorway.
 
 The real answer: **the ISS falls toward Earth, but it is also moving sideways so fast that the ground curves away at the same rate it falls. An orbit is not about escaping gravity. It is about falling and missing.**
 
