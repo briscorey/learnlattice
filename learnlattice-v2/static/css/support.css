@@ -63,3 +63,15 @@ html.dark .lab-support{background:linear-gradient(120deg,#2a1424,#1d1733);border
 .lab-support p b{color:var(--ink)}
 @media (max-width:860px){.sup-hero{grid-template-columns:1fr;padding:22px}.sup-art{max-width:260px;margin:0 auto}.sup-stats,.sup-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.sup-free-grid{grid-template-columns:1fr}}
 html.dark .sup-btn:not(.sup-btn-go){color:#e9d5ff;border-color:#a855f7;background:transparent}
+
+/* Agent I: ink icons where emoji used to be */
+.sup-emoji .ink-icon,.sup-free-item>span .ink-icon{width:46px;height:46px}
+.sup-card.c1,.sup-free-item.f1{--icon-accent:#C27A1E}.sup-card.c2,.sup-free-item.f2{--icon-accent:#C0186A}
+.sup-card.c3,.sup-free-item.f3{--icon-accent:#2E7A4C}.sup-card.c4,.sup-free-item.f4{--icon-accent:#7E22CE}
+.sup-btn .ink-icon{width:1.4em;height:1.4em;color:currentColor;--icon-accent:#C0186A}
+.sup-btn-go .ink-icon{--icon-accent:#fff}
+.sup h2 .ink-icon{width:1.15em;height:1.15em;vertical-align:-.15em;--icon-accent:#C0186A}
+html.dark .sup-card.c1,html.dark .sup-free-item.f1{--icon-accent:#F2B36B}html.dark .sup-card.c2,html.dark .sup-free-item.f2{--icon-accent:#F39AC4}
+html.dark .sup-card.c3,html.dark .sup-free-item.f3{--icon-accent:#8FD1A8}html.dark .sup-card.c4,html.dark .sup-free-item.f4{--icon-accent:#C4A3F0}
+html.dark .sup h2 .ink-icon,html.dark .sup-btn:not(.sup-btn-go) .ink-icon{--icon-accent:#F39AC4}
+html.dark .sup-emoji .ink-icon,html.dark .sup-free-item>span .ink-icon{--icon-wash-o:.45}

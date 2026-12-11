@@ -39,8 +39,8 @@
     </div>
     <p class="ws-help">Versions have different numbers at the same difficulty, so neighbours cannot copy.</p>
     <div class="ws-actions">
-      <button type="button" class="ws-btn ws-btn-go" data-act="print"><span aria-hidden="true">🖨️</span> Print</button>
-      <button type="button" class="ws-btn" data-act="new"><span aria-hidden="true">🎲</span> New questions</button>
+      <button type="button" class="ws-btn ws-btn-go" data-act="print"><span aria-hidden="true">{{ partial "icon.html" "printer" }}</span> Print</button>
+      <button type="button" class="ws-btn" data-act="new"><span aria-hidden="true">{{ partial "icon.html" "dice" }}</span> New questions</button>
     </div>
     <div class="ws-views" role="group" aria-label="Show on screen and print">
       <button type="button" data-view-btn value="sheet" aria-pressed="true">Worksheet</button>
@@ -48,7 +48,7 @@
       <button type="button" data-view-btn value="solutions" aria-pressed="false">Worked solutions</button>
     </div>
     <label class="ws-tick"><input type="checkbox" name="key" checked> Print the answer key on its own page at the end</label>
-    <a class="ws-online-link" data-online data-base="{{ $p.Params.online_url }}" href="{{ $p.Params.online_url }}"><span aria-hidden="true">💻</span> <b>Do it online</b><small>Students type answers and get instant marking. No login, nothing saved.</small></a>
+    <a class="ws-online-link" data-online data-base="{{ $p.Params.online_url }}" href="{{ $p.Params.online_url }}"><span aria-hidden="true">{{ partial "icon.html" "slides" }}</span> <b>Do it online</b><small>Students type answers and get instant marking. No login, nothing saved.</small></a>
     <div class="ws-coderow">
       <label for="ws-code">Sheet code</label>
       <input id="ws-code" name="code" type="text" autocomplete="off" spellcheck="false" aria-describedby="ws-code-help">

@@ -18,8 +18,8 @@
   <div class="prac-filter-inner">
     <div class="prac-filter-row">
       <button class="prac-filter-btn prac-filter-active" data-filter="all">All ({{ len $worked }})</button>
-      <button class="prac-filter-btn" data-filter="math">{{ partial "icon.html" "🔢" }} Maths</button>
-      <button class="prac-filter-btn" data-filter="science">{{ partial "icon.html" "🔬" }} Science</button>
+      <button class="prac-filter-btn" data-filter="math">{{ partial "icon.html" "abacus" }} Maths</button>
+      <button class="prac-filter-btn" data-filter="science">{{ partial "icon.html" "microscope" }} Science</button>
     </div>
   </div>
 </section>
@@ -32,7 +32,7 @@
     {{ $accent := cond .sci "#2E7A4C" "#1F6FB2" }}
     <a href="{{ .u }}" class="stu-practise-card" data-subject="{{ $subject }}" style="--prac-accent: {{ $accent }}">
       <div class="prac-card-top">
-        <span class="prac-card-icon">{{ cond .sci "🔬" "📐" }}</span>
+        <span class="prac-card-icon">{{ partial "icon.html" (cond .sci "microscope" "protractor") }}</span>
         <span class="prac-card-subject" style="color: {{ $accent }}">{{ cond .sci "Science" "Mathematics" }}</span>
       </div>
       <h3>{{ .t }}</h3>

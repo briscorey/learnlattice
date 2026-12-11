@@ -278,3 +278,11 @@ html.dark .la-empty{background:rgba(15,23,42,.5)}
 .la-dot--b{background:#2E7A4C}.la-dot--c{background:#B4570C}.la-dot--d{background:#C0186A}
 @media (max-width:860px){.lab-flow ol{grid-template-columns:repeat(2,1fr)}.lf:nth-child(2)::after{display:none}}
 @media (max-width:480px){.lab-assess{padding:16px 14px}.la-head{gap:12px}.la-icon{flex-basis:46px;width:46px;height:46px;font-size:24px}.la-head h2{font-size:22px}.lf a{padding:10px}.lf b{font-size:14px}.lf small{display:none}.lf-n{width:32px;height:32px;font-size:16px}}
+
+/* Agent I: ink icons where emoji used to be */
+.lab-ws-icon>svg{width:36px;height:36px;color:var(--ink-pen);--icon-accent:#7B3FBF}
+.lab-ws-btn .ink-icon{width:1.35em;height:1.35em;margin-right:.35em;color:currentColor;--icon-accent:#fff}
+.lab-ws-btn-2 .ink-icon{--icon-accent:#7B3FBF}
+.lf-i>svg{width:1.5em;height:1.5em;display:inline-block;vertical-align:-.35em;color:currentColor}
+.sup-btn-small .ink-icon{width:1.3em;height:1.3em;--icon-accent:#C0186A}
+html.dark .lab-ws-icon>svg,html.dark .lab-ws-btn-2 .ink-icon{--icon-accent:#C4A3F0}html.dark .sup-btn-small .ink-icon{--icon-accent:#F39AC4}

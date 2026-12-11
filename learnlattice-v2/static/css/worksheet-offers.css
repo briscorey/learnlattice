@@ -123,3 +123,6 @@ html.dark .wso-badge-soon{color:#141c26}
 .ws-hub-pack a{color:var(--alg);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .wso-done{margin:0;padding:14px 16px;border-radius:16px;background:var(--ok-w);border:2px solid var(--ok);font-size:15px;line-height:1.5;color:var(--mh-ink)}
 .wso-done b{color:var(--ok)}
+
+/* Agent I: ink icons where emoji used to be */
+.wso-honest .ink-icon{width:28px;height:28px;--icon-accent:var(--alg)}

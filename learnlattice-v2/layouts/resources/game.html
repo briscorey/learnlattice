@@ -26,7 +26,7 @@
       <span class="game-subject rc-text-{{ $subjectColor }}">{{ $subjectLabel }}</span>
     </div>
     <div class="game-bar-right">
-      {{ if $gameURL }}<a href="{{ $gameURL }}" target="_blank" class="game-fullscreen-btn" title="Open in new tab">{{ partial "icon.html" "⛶" }} Full Screen</a>{{ end }}
+      {{ if $gameURL }}<a href="{{ $gameURL }}" target="_blank" class="game-fullscreen-btn" title="Open in new tab">{{ partial "icon.html" "expand" }} Full Screen</a>{{ end }}
       <button class="game-info-toggle" onclick="document.getElementById('gameInfo').classList.toggle('open')" title="About this game" aria-label="About this game">{{ partial "icon.html" "question" }}</button>
     </div>
   </div>

@@ -36,7 +36,7 @@
   <a class="ws-back" href="{{ .RelPermalink }}">← Back to the lab</a>
   <label class="ws-toggle"><input type="checkbox" id="ws-scaffold"> <span>Scaffolded: fill in the variables</span></label>
   <label class="ws-toggle"><input type="checkbox" id="ws-rows" > <span>Extra results rows</span></label>
-  <button type="button" class="ws-print" onclick="window.print()">🖨️ Print or save as PDF</button>
+  <button type="button" class="ws-print" onclick="window.print()">{{ partial "icon.html" "printer" }} Print or save as PDF</button>
 </div>
 
 <!-- ───────────── PAGE 1 ───────────── -->
@@ -77,9 +77,9 @@
     <h2><span class="ws-n">3</span> Variables</h2>
     {{ with .Params.variables }}
     <table class="ws-vars">
-      <tr class="v1"><th>🔁 Independent<br><small>what I change</small></th><td><span class="ws-fill" data-answer="{{ .independent }}"></span></td></tr>
-      <tr class="v2"><th>📏 Dependent<br><small>what I measure</small></th><td><span class="ws-fill" data-answer="{{ .dependent }}"></span></td></tr>
-      <tr class="v3"><th>🔒 Controlled<br><small>what I keep the same</small></th><td><span class="ws-fill ws-fill-2" data-answer="{{ .controlled }}"></span></td></tr>
+      <tr class="v1"><th>{{ partial "icon.html" "cycle" }} Independent<br><small>what I change</small></th><td><span class="ws-fill" data-answer="{{ .independent }}"></span></td></tr>
+      <tr class="v2"><th>{{ partial "icon.html" "ruler" }} Dependent<br><small>what I measure</small></th><td><span class="ws-fill" data-answer="{{ .dependent }}"></span></td></tr>
+      <tr class="v3"><th>{{ partial "icon.html" "lock" }} Controlled<br><small>what I keep the same</small></th><td><span class="ws-fill ws-fill-2" data-answer="{{ .controlled }}"></span></td></tr>
     </table>
     {{ end }}
   </div>
@@ -97,7 +97,7 @@
   </div>
 
   {{ with .Params.safety }}
-  <div class="ws-safety"><b>⚠️ In the real lab:</b> {{ . }}</div>
+  <div class="ws-safety"><b>{{ partial "icon.html" "goggles" }} In the real lab:</b> {{ . }}</div>
   {{ end }}
 </section>
 

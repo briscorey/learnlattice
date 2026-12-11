@@ -3,7 +3,7 @@
   <!-- SETUP -->
   <div class="rev-setup" id="revSetup">
     <div>
-      <h1 class="rev-title">{{ partial "icon.html" "📖" }} Revision Mode</h1>
+      <h1 class="rev-title">{{ partial "icon.html" "book" }} Revision Mode</h1>
       <p class="rev-sub">Pick a topic. Choose how to study. Focus for 5 minutes.</p>
 
       <div class="rev-section">
@@ -15,15 +15,15 @@
         <div class="rev-label">Mode</div>
         <div class="rev-modes">
           <button class="rev-mode on" data-mode="flashcards" onclick="pickMode(this)">
-            <span class="rev-mode-icon">🃏</span>
+            <span class="rev-mode-icon">{{ partial "icon.html" "layers" }}</span>
             <span class="rev-mode-label">Flashcards</span>
           </button>
           <button class="rev-mode" data-mode="quiz" onclick="pickMode(this)">
-            <span class="rev-mode-icon">{{ partial "icon.html" "⚡" }}</span>
+            <span class="rev-mode-icon">{{ partial "icon.html" "bolt" }}</span>
             <span class="rev-mode-label">Quick Quiz</span>
           </button>
           <button class="rev-mode" data-mode="formulas" onclick="pickMode(this)">
-            <span class="rev-mode-icon">{{ partial "icon.html" "📐" }}</span>
+            <span class="rev-mode-icon">{{ partial "icon.html" "protractor" }}</span>
             <span class="rev-mode-label">Formulas</span>
           </button>
         </div>
@@ -46,7 +46,7 @@
   <div class="rev-session" id="revSession">
     <div class="rev-topbar">
       <div class="rev-topbar-left">
-        <button class="rev-quit" onclick="endSession()">{{ partial "icon.html" "✕" }} Quit</button>
+        <button class="rev-quit" onclick="endSession()">{{ partial "icon.html" "cross" }} Quit</button>
         <span class="rev-topic-badge" id="revBadge"></span>
       </div>
       <div class="rev-topbar-right">

@@ -237,3 +237,11 @@ html.dark .mh-step{color:#141c26}
 .mh-wsgen-art span:nth-child(3){border-left-color:#A16207}
 html.dark .mh-wsgen-art span:nth-child(1){border-left-color:#EDB06A}html.dark .mh-wsgen-art span:nth-child(2){border-left-color:#B9C7D8}html.dark .mh-wsgen-art span:nth-child(3){border-left-color:#F2CC5B}
 @media (max-width:760px){.mh-wsgen{grid-template-columns:1fr;padding:22px 18px}.mh-wsgen-art span:nth-child(2){transform:none}}
+
+/* Agent I: ink icons where emoji used to be */
+.mh-type .ink-icon{width:1.6em;height:1.6em;margin:-.4em 0;color:currentColor;--icon-accent:var(--c)}
+.mh-games-row .ink-icon{width:22px;height:22px;--icon-accent:var(--frac,#B4570C)}
+.mh-chip .ink-icon,.mh-search .ink-icon{width:20px;height:20px;margin:-3px 0}
+.mh-chip.b-number-sense{--icon-accent:var(--num,#1F6FB2)}.mh-chip.b-fractions{--icon-accent:var(--frac,#B4570C)}.mh-chip.b-algebra{--icon-accent:var(--alg,#7B3FBF)}.mh-chip.b-geometry{--icon-accent:var(--geo,#2E7A4C)}.mh-chip.b-statistics{--icon-accent:var(--stat,#C0186A)}
+.mh-tool-i .ink-icon{width:30px;height:30px}
+html.dark .mh-games-row .ink-icon{--icon-accent:#F2B36B}

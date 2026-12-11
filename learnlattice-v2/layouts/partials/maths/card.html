@@ -1,13 +1,13 @@
 {{- /* maths/card.html: one filterable maths task card. Call with (dict "page" $p "info" $info) */ -}}
 {{- $p := .page -}}{{- $i := .info -}}
-{{- $icons := dict "Thinking Task" "🧠" "Three-Act Task" "🎬" "Investigation" "🔍" "Criterion B Pack" "🎯" "Summative Task" "🏁" "Exemplar" "📝" "IDU" "🔗" "Explainer" "💡" "Worked Example" "✏️" "Maths Lab" "🧪" "Game" "🎮" -}}
+{{- $icons := dict "Thinking Task" "brain" "Three-Act Task" "film" "Investigation" "magnifier" "Criterion B Pack" "target" "Summative Task" "flag" "Exemplar" "note" "IDU" "link" "Explainer" "idea" "Worked Example" "pencil" "Maths Lab" "testtube" "Game" "gamepad" -}}
 {{- $label := cond (eq $i.type "Game") "Warm-up game" $i.type -}}
 {{- $short := replaceRE `\s*\((Grades?|MYP Years?) [^)]*\)\s*$` "" $p.Title -}}
 {{- $short = replaceRE `:\s*MYP Criteri(on|a)\b.*$` "" $short -}}
 {{- $g := $i.grades -}}
 {{- $gl := "" -}}{{- if $g -}}{{- $gl = printf "G%s" (index $g 0) -}}{{- if gt (len $g) 1 -}}{{- $gl = printf "%s–%s" $gl (index $g (sub (len $g) 1)) -}}{{- end -}}{{- end -}}
 <a class="mh-card b-{{ $i.branch | default "mixed" }}" href="{{ $p.RelPermalink }}" title="{{ $p.Title }}" data-grades="{{ delimit $g " " }}" data-crit="{{ delimit $i.crit " " }}" data-type="{{ $i.typeKey }}" data-branch="{{ $i.branch }}" data-text="{{ lower (printf "%s %s %s" $short ($p.Description | default "" | plainify | truncate 90 "") (delimit ($p.Params.tags | default slice) " ")) }}">
-  <span class="mh-card-top"><span class="mh-type t-{{ $i.typeKey }}"><span aria-hidden="true">{{ index $icons $i.type }}</span> {{ $label }}</span>{{ with $gl }}<span class="mh-g">{{ . }}</span>{{ end }}</span>
+  <span class="mh-card-top"><span class="mh-type t-{{ $i.typeKey }}"><span aria-hidden="true">{{ with index $icons $i.type }}{{ partial "icon.html" . }}{{ end }}</span> {{ $label }}</span>{{ with $gl }}<span class="mh-g">{{ . }}</span>{{ end }}</span>
   <h3>{{ $short }}</h3>
   <p>{{ with $p.Params.hook }}{{ . | plainify | truncate 130 }}{{ else }}{{ $p.Description | plainify | truncate 130 }}{{ end }}</p>
   <span class="mh-foot">

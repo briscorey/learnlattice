@@ -13,10 +13,10 @@
         <li class="now">2 · Confirm your email</li>
         <li class="done">3 · Pack ready</li>
       </ol>
-      <p class="wso-emoji" aria-hidden="true">🎉</p>
+      <p class="wso-emoji" aria-hidden="true">{{ partial "icon.html" "sparkle" }}</p>
       <h1 id="wso-th-h">Thank you! Your starter pack is ready</h1>
       <p class="wso-lead">Download it now, no waiting. Buttondown has opened a new tab: if it asks you to <b>confirm your email</b>, click the link in the email it sends, and you will hear when each new generator goes live. Nothing arrived? Check your spam or promotions folder.</p>
-      <a class="wso-big-dl" href="{{ $sp.file }}" download><span aria-hidden="true">⬇</span> Download the {{ $sp.title }}</a>
+      <a class="wso-big-dl" href="{{ $sp.file }}" download><span aria-hidden="true">{{ partial "icon.html" "download" }}</span> Download the {{ $sp.title }}</a>
       <p class="wso-meta">PDF, {{ $meta.pages }} pages, {{ printf "%.0f" (div $meta.bytes 1024.0) }} KB · {{ mul $meta.pack.n (len $meta.sheets) }} questions at Bronze, Silver and Gold, answer keys and worked solutions</p>
     </section>
     <div class="wso-next">

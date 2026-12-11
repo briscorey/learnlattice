@@ -176,3 +176,13 @@ html.dark .lh-teach-card.t2,html.dark .lh-teach-card.t3{background:var(--lh-card
   .lh-float,.lh-bubbles i{animation:none}
   .lh-card,.lh-thumb img{transition:none}
 }
+
+/* Agent I: ink icons where emoji used to be */
+.lh-how-i .ink-icon{width:30px;height:30px}
+.lh-how .h1{--icon-accent:var(--chem)}.lh-how .h2{--icon-accent:var(--phy)}.lh-how .h3{--icon-accent:var(--bio)}.lh-how .h4{--icon-accent:var(--earth)}
+.lh-chip .ink-icon{width:20px;height:20px;color:currentColor;margin:-3px 0}
+.lh-chip.c-chemistry{--icon-accent:var(--chem)}.lh-chip.c-biology{--icon-accent:var(--bio)}.lh-chip.c-physics{--icon-accent:var(--phy)}.lh-chip.c-earth{--icon-accent:var(--earth)}
+.lh-chip.is-on{--icon-accent:#fff}
+.lh-search .ink-icon{width:22px;height:22px}
+.lh-teach li .ink-icon{width:1.45em;height:1.45em;margin:-.2em .2em 0 0;--icon-accent:var(--chem)}
+.lh-teach-card b .ink-icon{width:1.1em;height:1.1em;--icon-accent:#C0186A}

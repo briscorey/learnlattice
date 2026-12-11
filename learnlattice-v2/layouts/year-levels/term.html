@@ -12,14 +12,14 @@
 {{/* ── Subject config ── */}}
 {{ $subjectOrder := slice "Mathematics" "Biology" "Chemistry" "Physics" "Earth Science" "Space Science" "Ecology" "Science" }}
 {{ $subjectIcons := dict
-  "Mathematics" "🔢"
-  "Biology" "🧬"
-  "Chemistry" "⚗️"
-  "Physics" "⚡"
-  "Earth Science" "🌍"
-  "Space Science" "🪐"
-  "Ecology" "🌿"
-  "Science" "🔬"
+  "Mathematics" "abacus"
+  "Biology" "dna"
+  "Chemistry" "flask"
+  "Physics" "bolt"
+  "Earth Science" "globe"
+  "Space Science" "planet"
+  "Ecology" "leaf"
+  "Science" "microscope"
 }}
 {{ $subjectDescriptions := dict
   "Mathematics" "Number sense, algebra, geometry, probability, statistics, and fractions"
@@ -35,7 +35,7 @@
 {{ $legacy := dict "Interactive Game" "Game" "Exam Revision" "Game" "Visual Explainer" "Explainer" "Investigation Pack" "Investigation" }}
 {{/* Primary type = first resource_types entry, legacy names mapped to the Phase 1 names */}}
 {{ $typed := slice }}{{ range $allResources }}{{ $t0 := index (.Params.resource_types | default (slice "Investigation")) 0 }}{{ $typed = $typed | append (dict "p" . "t" (index $legacy $t0 | default $t0)) }}{{ end }}
-{{ $typeIcons := dict "Investigation" "🔍" "Thinking Task" "🧠" "Three-Act Task" "🎬" "Criterion B Pack" "🎯" "Summative Task" "🏁" "Exemplar" "📝" "IDU" "🔗" "Game" "🎮" "Explainer" "💡" "Maths Lab" "🧪" "Investigation Pack" "🔍" "Lab Activity" "🧪" "Interactive Game" "🎮" "Visual Explainer" "📊" "Worked Example" "✏️" "Case Study" "📂" "Simulation Activity" "🧪" "Fieldwork Study" "🌿" "Observation Log" "👁" "Data Analysis" "📊" "Comparison Task" "⚖️" }}
+{{ $typeIcons := dict "Investigation" "magnifier" "Thinking Task" "brain" "Three-Act Task" "film" "Criterion B Pack" "target" "Summative Task" "flag" "Exemplar" "note" "IDU" "link" "Game" "gamepad" "Explainer" "idea" "Maths Lab" "testtube" "Investigation Pack" "magnifier" "Lab Activity" "testtube" "Interactive Game" "gamepad" "Visual Explainer" "chart" "Worked Example" "pencil" "Case Study" "folder" "Simulation Activity" "testtube" "Fieldwork Study" "leaf" "Observation Log" "eye" "Data Analysis" "chart" "Comparison Task" "scales" }}
 {{ $typeLabels := dict "Investigation" "Investigations" "Thinking Task" "Thinking Tasks" "Three-Act Task" "Three-Act Tasks" "Criterion B Pack" "Criterion B Packs" "Summative Task" "Summative Tasks" "Exemplar" "Exemplars" "IDU" "Interdisciplinary Units" "Game" "Games" "Explainer" "Explainers" "Investigation Pack" "Investigations" "Lab Activity" "Lab Activities" "Interactive Game" "Games" "Visual Explainer" "Visual Explainers" "Worked Example" "Worked Examples" "Case Study" "Case Studies" }}
 
 {{/* ── Count subjects with resources ── */}}

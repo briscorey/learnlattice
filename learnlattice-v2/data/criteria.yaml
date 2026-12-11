@@ -9,7 +9,7 @@ math:
   - criterion: "A"
     name: "Knowing and Understanding"
     color: "#1F6FB2"
-    icon: "🧠"
+    icon: "brain"
     short: "Can you use what you've learned?"
     strands:
       - "Select appropriate mathematics when solving problems in both familiar and unfamiliar situations"
@@ -52,7 +52,7 @@ math:
   - criterion: "B"
     name: "Investigating Patterns"
     color: "#1F6FB2"
-    icon: "🔍"
+    icon: "magnifier"
     short: "Can you find and prove patterns?"
     strands:
       - "Select and apply mathematical problem-solving techniques to discover complex patterns"
@@ -97,7 +97,7 @@ math:
   - criterion: "C"
     name: "Communicating"
     color: "#A0550C"
-    icon: "💬"
+    icon: "speech"
     short: "Can you show your thinking clearly?"
     strands:
       - "Use appropriate mathematical language (notation, symbols and terminology) in both oral and written explanations"
@@ -144,7 +144,7 @@ math:
   - criterion: "D"
     name: "Applying Mathematics in Real-Life Contexts"
     color: "#C0186A"
-    icon: "🌍"
+    icon: "globe"
     short: "Can you use maths to solve real problems?"
     strands:
       - "Identify relevant elements of authentic real-life situations"
@@ -201,7 +201,7 @@ science:
   - criterion: "A"
     name: "Knowing and Understanding"
     color: "#2E7A4C"
-    icon: "🧪"
+    icon: "testtube"
     short: "Can you explain scientific ideas?"
     strands:
       - "Describe scientific knowledge (Year 1: outline; Year 5: explain)"
@@ -248,7 +248,7 @@ science:
   - criterion: "B"
     name: "Inquiring and Designing"
     color: "#1F6FB2"
-    icon: "🔬"
+    icon: "microscope"
     short: "Can you design a fair experiment?"
     strands:
       - "Describe a problem or question to be tested by a scientific investigation (Year 1: outline; Year 5: explain)"
@@ -296,7 +296,7 @@ science:
   - criterion: "C"
     name: "Processing and Evaluating"
     color: "#DC2626"
-    icon: "📊"
+    icon: "chart"
     short: "Can you make sense of your results?"
     strands:
       - "Present collected and transformed data"
@@ -345,7 +345,7 @@ science:
   - criterion: "D"
     name: "Reflecting on the Impacts of Science"
     color: "#C0186A"
-    icon: "🌏"
+    icon: "globe"
     short: "How does science affect people and the planet?"
     strands:
       - "Describe the ways in which science is applied and used to address a specific problem or issue (Year 1: summarise; Year 5: explain)"

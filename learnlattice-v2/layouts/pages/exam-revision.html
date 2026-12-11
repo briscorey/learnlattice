@@ -20,17 +20,17 @@
 }}
 
 {{ $subjectIcons := dict
-  "Mathematics" "📐"
-  "Biology" "🧬"
-  "Chemistry" "⚗️"
-  "Physics" "⚡"
-  "Earth Science" "🌍"
-  "Space Science" "🔭"
-  "Ecology" "🌿"
+  "Mathematics" "protractor"
+  "Biology" "dna"
+  "Chemistry" "flask"
+  "Physics" "bolt"
+  "Earth Science" "globe"
+  "Space Science" "telescope"
+  "Ecology" "leaf"
   "Algebra" "𝑥"
-  "Geometry" "📐"
-  "Statistics" "📊"
-  "Number Sense" "🔢"
+  "Geometry" "protractor"
+  "Statistics" "chart"
+  "Number Sense" "abacus"
   "Fractions" "½"
 }}
 
@@ -55,7 +55,7 @@
 
     {{ if eq (len $revisions) 0 }}
     <div class="er-empty">
-      <span class="er-empty-icon">{{ partial "icon.html" "📝" }}</span>
+      <span class="er-empty-icon">{{ partial "icon.html" "note" }}</span>
       <h2>Reviews coming soon</h2>
       <p>Unit review activities are being added. Check back before your next assessment.</p>
     </div>
@@ -72,11 +72,11 @@
 
     {{ range $subject, $items := $grouped }}
     {{ $color := index $subjectColors $subject | default "#64748b" }}
-    {{ $icon := index $subjectIcons $subject | default "📖" }}
+    {{ $icon := index $subjectIcons $subject | default "book" }}
 
     <section class="er-group">
       <h2 class="er-group-title" style="--gc: {{ $color }}">
-        <span class="er-group-icon">{{ $icon }}</span>
+        <span class="er-group-icon">{{ partial "icon.html" $icon }}</span>
         {{ $subject }}
         <span class="er-group-count">{{ len $items }}</span>
       </h2>
@@ -122,21 +122,21 @@
   <section class="er-info">
     <div class="er-info-inner">
       <div class="er-info-card">
-        <span class="er-info-icon">{{ partial "icon.html" "🎯" }}</span>
+        <span class="er-info-icon">{{ partial "icon.html" "target" }}</span>
         <div>
           <h3>Scaffolded stages</h3>
           <p>Each review builds from recall through application to synthesis. You cannot skip ahead: master each stage to unlock the next.</p>
         </div>
       </div>
       <div class="er-info-card">
-        <span class="er-info-icon">{{ partial "icon.html" "💡" }}</span>
+        <span class="er-info-icon">{{ partial "icon.html" "idea" }}</span>
         <div>
           <h3>Learn from mistakes</h3>
           <p>Every wrong answer gives a targeted hint addressing the common misconception, then a full explanation. Revision is about learning, not just testing.</p>
         </div>
       </div>
       <div class="er-info-card">
-        <span class="er-info-icon">{{ partial "icon.html" "📊" }}</span>
+        <span class="er-info-icon">{{ partial "icon.html" "chart" }}</span>
         <div>
           <h3>Track your progress</h3>
           <p>See your score per stage and overall. Identify which areas need more study before your assessment.</p>
