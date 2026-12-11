@@ -1,0 +1,5 @@
+# Labs planned next, shown as "Coming next" on /support/.
+# List each as {slug, name}. The support page skips any slug that already
+# has a page in content/labs/, and hides the line when nothing is left,
+# so this list cannot go stale.
+next: []

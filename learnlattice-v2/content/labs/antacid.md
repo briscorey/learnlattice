@@ -17,7 +17,7 @@ steps:
   - "Repeat for all four remedies and rank them."
   - "Why do remedies A and C fizz? What gas is made?"
   - "Use the prices to find the best value per cm³ of acid neutralised."
-safety: "Wear eye protection. Hydrochloric acid is an irritant. Clamp the burette below eye level and fill it with a funnel removed."
+safety: "Wear eye protection. Hydrochloric acid is an irritant. Clamp the burette so you fill it below eye level. Use a funnel, then remove the funnel before you start."
 lessons: ["/resources/acids-bases-and-neutralisation-investigation", "/resources/investigating-indicators-and-ph"]
 assessments: ["/resources/acids-bases-and-neutralisation-investigation"]
 worksheet:

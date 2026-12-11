@@ -202,7 +202,7 @@ pages:
 - {page: "labs/electromagnet", type: lab, score: 100, missing: []}
 - {page: "labs/enzymes", type: lab, score: 94, missing: [lessons]}
 - {page: "labs/exo-endo", type: lab, score: 94, missing: [seo]}
-- {page: "labs/flame-tests", type: lab, score: 100, missing: []}
+- {page: "labs/flame-tests", type: lab, score: 94, missing: [lessons]}
 - {page: "labs/food-tests", type: lab, score: 100, missing: []}
 - {page: "labs/friction", type: lab, score: 94, missing: [lessons]}
 - {page: "labs/fuels", type: lab, score: 94, missing: [lessons]}

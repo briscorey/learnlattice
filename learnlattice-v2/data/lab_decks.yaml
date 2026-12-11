@@ -220,7 +220,7 @@ newtons-second-law:
   world: "Car makers use F = ma to design brakes and airbags."
 
 osmosis:
-  hook: "Why do your fingers go wrinkly in the bath, and why do slugs hate salt?"
+  hook: "Why do salted cucumber slices go floppy, and why do slugs hate salt?"
   big_idea: "Osmosis is the movement of water across a partially permeable membrane from a dilute solution to a more concentrated one. Potato cells gain or lose water depending on the solution around them."
   words:
     - {term: "Osmosis", def: "Water moving across a membrane from dilute to concentrated solution."}
@@ -418,8 +418,8 @@ inheritance:
     - {term: "Allele", def: "A different version of a gene, such as T (tall) or t (short)."}
     - {term: "Dominant", def: "An allele that shows its effect even if only one copy is present."}
     - {term: "Genotype", def: "The pair of alleles an organism has, such as Tt."}
-  myth: "Children are always a 50:50 mix of their parents."
-  truth: "A recessive feature can skip a generation and reappear when two carriers have offspring."
+  myth: "Children always look like a halfway blend of their parents."
+  truth: "Alleles are passed on whole, not blended. A recessive feature can be hidden in a parent, skip a generation and reappear when two carriers have offspring."
   expect: "Tt × Tt gives about 75% tall (3:1), Tt × tt about 50% (1:1), TT × anything 100% tall, tt × tt 0% tall. Small samples of 20 vary a lot; 100+ seeds get close to the expected ratio."
   world: "Genetic counsellors use Punnett squares to explain the chance of inheriting conditions like cystic fibrosis."
 
