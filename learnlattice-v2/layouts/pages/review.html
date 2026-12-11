@@ -135,7 +135,7 @@
     {{- with site.Data.page_scores }}<a class="rq-tile" style="--c:#be185d" href="#fg"><strong>{{ len .pages }}</strong><span>🏁 Flagship gap</span></a>{{ end }}
   </div>
 
-  {{- if not $nP }}<p class="rq-empty">🎉 Nothing to review. Every flagged page has been approved.</p>{{ end }}
+  {{- if not $nP }}<div class="rq-empty">{{ partial "art.html" (dict "name" "empty" "class" "art-sm art-center" "page" .) }}<p>Nothing to review. Every flagged page has been approved.</p></div>{{ end }}
 
   {{- range $groups }}
   {{- $g := . }}{{ $items := slice }}

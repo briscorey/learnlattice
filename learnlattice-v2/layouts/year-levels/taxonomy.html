@@ -23,6 +23,7 @@
       {{ $count := len (where (where $.Site.RegularPages "Section" "resources") "Params.year_levels" "intersect" (slice $grade)) }}
       {{ if $page }}
       <a class="taxonomy-card" href="{{ $page.RelPermalink }}">
+        {{ partial "art.html" (dict "name" (. | urlize) "class" "k-card-art" "page" $) }}
         <div class="taxonomy-card-count">{{ $count }} resources</div>
         <h2>{{ $grade }}</h2>
         <p>{{ index $gradeDescriptions $grade }}</p>

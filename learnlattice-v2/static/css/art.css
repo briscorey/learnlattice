@@ -98,4 +98,30 @@ html.dark, .art-dark {
 @media (max-width: 720px) {
   .wsb-hero.wsb-hero--art { grid-template-columns: minmax(0, 1fr); }
   .wsb-hero-spot { grid-column: 1; grid-row: auto; order: -1; width: 160px; margin: -8px 0 -6px -6px; }
+/* ---- Agent K: section illustrations (hubs, grades, empty states, 404, newsletter) ---- */
+/* main.css has svg{max-width:100vw!important;overflow:hidden!important}; without this the size classes
+   (art-sm/md/lg, --art-max) are ignored and idle animations get clipped at the viewBox edge. */
+svg.art { max-width: var(--art-max, 320px) !important; overflow: visible !important; }
+.k-flow { display: flow-root; }
+.k-float-art { float: right; width: clamp(112px, 26vw, 236px); margin: -4px -4px 4px 16px; position: relative; z-index: 1; }
+.k-hero-top { --art-max: 190px; margin-bottom: 4px; }
+.k-headart { display: flex; align-items: center; gap: 12px; }
+.k-headart .art { width: 112px; flex: none; margin: -10px 0 -14px -6px; }
+.k-sec-art { position: relative; }
+.k-sec-art-svg { --art-max: 150px; margin: 0 0 6px; }
+.k-stu-art { width: 120px; flex: none; margin: -14px -6px -10px -8px; }
+.sd-top-inner > .k-stu-art + .sd-top-left { margin-right: auto; }
+.k-about-art { margin: 18px 0 0 -8px; }
+.k-sup-art { --art-max: 330px; margin-inline: auto; }
+.k-card-art { --art-max: 150px; margin: -10px 0 4px -10px; }
+.k-blog-art { width: 92px; flex: none; margin: -14px 4px -14px -8px; }
+.pf-empty .art, .rq-empty .art { margin-bottom: 6px; }
+.rq-empty p { margin: 0; }
+@media (min-width: 980px) {
+  .k-sec-art-svg { position: absolute; top: -18px; right: 0; --art-max: 230px; margin: 0; }
+}
+@media (max-width: 640px) {
+  .k-headart .art { width: 84px; }
+  .k-stu-art { width: 104px; margin: 0 0 -6px -6px; }
+  .k-blog-art { display: none; }
 }

@@ -25,25 +25,8 @@
     </div>
     {{ if $url }}<p class="sup-small">LearnLattice is not a charity, so gifts are not tax-deductible. Payments are handled by {{ $plat }}; this site never sees your card details.</p>{{ end }}
   </div>
-  <figure class="sup-art" aria-hidden="true">
-    <svg viewBox="0 0 320 300">
-      <defs>
-        <linearGradient id="sg-liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#7e22ce"/></linearGradient>
-        <linearGradient id="sg-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".3" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
-      </defs>
-      <ellipse cx="160" cy="282" rx="120" ry="12" fill="#0b2540" opacity=".12"/>
-      <path d="M120 150L60 262q-8 16 10 16h180q18 0 10-16L200 150z" fill="url(#sg-liq)"/>
-      <path d="M134 40v84L54 262q-10 20 14 20h184q24 0 14-20L186 124V40" fill="url(#sg-glass)" stroke="#7aa6c9" stroke-width="5" stroke-linejoin="round"/>
-      <rect x="124" y="28" width="72" height="16" rx="8" fill="#C2410C"/>
-      <path d="M150 60v60l-58 110" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6" fill="none"/>
-      <g class="sup-hearts">
-        <path class="h1" d="M160 210c-14-10-24-18-24-28a12 12 0 0 1 24-4a12 12 0 0 1 24 4c0 10-10 18-24 28z" fill="#fff"/>
-        <path class="h2" d="M216 120c-8-6-14-10-14-16a7 7 0 0 1 14-2a7 7 0 0 1 14 2c0 6-6 10-14 16z" fill="#f472b6"/>
-        <path class="h3" d="M98 96c-7-5-12-9-12-14a6 6 0 0 1 12-2a6 6 0 0 1 12 2c0 5-5 9-12 14z" fill="#facc15"/>
-        <circle class="h4" cx="190" cy="232" r="7" fill="#fff" opacity=".8"/>
-        <circle class="h5" cx="128" cy="248" r="5" fill="#fff" opacity=".7"/>
-      </g>
-    </svg>
+  <figure class="sup-art">
+    {{ partial "art.html" (dict "name" "support" "class" "k-sup-art" "page" .) }}
   </figure>
 </section>
 

@@ -2,6 +2,10 @@
 <div class="newsletter-cta" id="newsletter">
   <div class="newsletter-inner">
     <div class="newsletter-copy">
+      {{- /* not on /worksheets/ pages: their html and css budgets (tools/check_perf.py) have no room for it */}}
+      {{- if ne .Section "worksheets" }}
+      <div class="newsletter-art" style="float:right;width:min(30%,132px);margin:-8px -6px 6px 14px">{{ partial "art.html" (dict "name" "newsletter" "page" .) }}</div>
+      {{- end }}
       <h3 class="newsletter-title">The MYP Maths & Science Newsletter</h3>
       <p class="newsletter-desc">One email every two weeks. Classroom-tested MYP investigations, criterion tips, thinking tasks, and ideas you can use on Monday. Free forever. Unsubscribe anytime.</p>
     </div>

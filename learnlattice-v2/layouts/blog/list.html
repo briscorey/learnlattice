@@ -34,6 +34,7 @@
 <!-- ── FILTER BAR ── -->
 <section class="bl-filters">
   <div class="bl-filters-inner">
+    {{ partial "art.html" (dict "name" "blog" "class" "k-blog-art" "page" .) }}
     <span class="bl-filters-label">{{ len $sorted }} posts</span>
     <div class="bl-filter-pills" id="blFilters">
       <button class="bl-filter on" data-pillar="all">All</button>
