@@ -43,7 +43,9 @@ KB = 1024
 # only on purpose, in the same pull request as the change that needs it, and say why.
 BUDGETS = {
     #              html (incl. inline critical)  css (linked)  js (upfront)  critical (inline)
-    "home":      dict(html=90 * KB, css=360 * KB, js=60 * KB, critical=40 * KB),
+    # home html raised 90 -> 112 KB (Dec 2026 homepage redesign: hero, four feature bands, the explore map and proof,
+    # with 41 KB of inline critical CSS; the page is 26 KB gzipped; section CSS/JS load below the fold)
+    "home":      dict(html=112 * KB, css=360 * KB, js=60 * KB, critical=40 * KB),
     "maths-hub": dict(html=230 * KB, css=390 * KB, js=60 * KB, critical=48 * KB),
     "resource":  dict(html=200 * KB, css=360 * KB, js=105 * KB, critical=64 * KB),
     # pack and lab critical raised 2026-12 (Dec 2026, geometry/statistics generator batch): regenerating critical CSS
