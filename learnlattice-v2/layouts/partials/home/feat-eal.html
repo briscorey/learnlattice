@@ -1,0 +1,33 @@
+{{- /* Feature 04: EAL. A word card that flips between English, Chinese, Korean and Japanese (data/eal/terms). */ -}}
+{{- $units := site.Data.eal.units -}}
+{{- $unit := index (where $units "id" "separating-mixtures") 0 -}}
+{{- $flip := slice -}}
+{{- range where (index site.Data.eal.terms "separating-mixtures") "id" "in" (slice "dissolve" "soluble" "insoluble" "mixture") -}}
+  {{- $flip = $flip | append (dict "en" .term "def" .def "zh" .zh_hans "ko" .ko "ja" .ja) -}}
+{{- end -}}
+<section class="hf-band hf-eal" id="eal" aria-labelledby="hf-eal-h">
+  <div class="hf-in">
+    <header class="hf-head hf-rv">
+      <p class="hf-k"><span>04</span> EAL support</p>
+      <h2 id="hf-eal-h"><span class="hf-big">{{ len $units }}</span> word units for students still learning English.</h2>
+      <p class="hf-dek">Each science and maths word with a plain definition, an example and help in Chinese, Korean and Japanese. Print the word mat, or let students tap a word.</p>
+      <ul class="hf-units">
+        {{- range $units }}<li><a href="/eal/{{ .id }}/">{{ .title }}</a></li>{{ end }}
+      </ul>
+      <p class="hf-more"><a href="/eal/">Open the EAL hub</a></p>
+    </header>
+    <div class="hf-flipw hf-rv" data-hf-flip="{{ $flip | jsonify }}">
+      {{- with index $flip 0 }}
+      <div class="hf-flip">
+        <div class="hf-face"><small>English</small><b lang="en">{{ .en }}</b></div>
+        <div class="hf-face hf-face-b" aria-hidden="true"><small>简体中文</small><b lang="zh-Hans">{{ .zh }}</b></div>
+      </div>
+      <p class="hf-def"><span class="ll-hand">means</span> <span class="hf-def-t">{{ .def }}</span></p>
+      {{- end }}
+      <div class="hf-langs" role="group" aria-label="Show the word in">
+        <button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="zh" aria-pressed="false" lang="zh-Hans">中文</button><button type="button" data-l="ko" aria-pressed="false" lang="ko">한국어</button><button type="button" data-l="ja" aria-pressed="false" lang="ja">日本語</button>
+      </div>
+      <p class="hf-from">From <a href="/eal/{{ $unit.id }}/">{{ $unit.title }}</a></p>
+    </div>
+  </div>
+</section>

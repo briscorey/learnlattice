@@ -1,0 +1,29 @@
+{{- /* Feature 03: assessment packs. One recent pack per criterion (A to D), dealt from a stack into a 2 x 2 spread
+       of tilted cards when the band scrolls in, so every title is readable (no overlapping fan). */ -}}
+{{- $resources := partialCached "resources-live.html" site "live" -}}
+{{- $packs := where $resources "Params.pack_docx" "!=" nil -}}
+{{- $crit := slice (dict "c" "A" "tone" "blue") (dict "c" "B" "tone" "green") (dict "c" "C" "tone" "amber") (dict "c" "D" "tone" "pink") -}}
+<section class="hf-band hf-packs" id="assessment-packs" aria-labelledby="hf-packs-h">
+  <div class="hf-in">
+    <header class="hf-head hf-rv">
+      <p class="hf-k"><span>03</span> Assessment</p>
+      <h2 id="hf-packs-h"><span class="hf-big">{{ len $packs }}</span> assessment and investigation packs you can edit.</h2>
+      <p class="hf-dek">Task sheets, student-friendly rubrics and teacher notes for Criteria A to D, each with a Word download so you can make it yours.</p>
+      <p class="hf-more"><a href="/assessment/">Open the assessment hub</a> <a href="/investigations/">Investigations</a> <a href="/unit-planning/">Unit planning</a></p>
+    </header>
+    <div class="hf-deal" data-hf-deal>
+      {{- range $i, $c := $crit }}
+      {{- $p := false -}}
+      {{- range (where $packs "Params.tags" "intersect" (slice (printf "Criterion %s" $c.c))).ByDate.Reverse -}}{{- if and (not $p) (not (in .Params.tags "Exemplar")) (not (in .Params.resource_types "Exemplar")) -}}{{- $p = . -}}{{- end -}}{{- end -}}
+      {{- with $p }}
+      {{- $g := slice }}{{ range .Params.year_levels }}{{ if hasPrefix . "Grade" }}{{ $g = $g | append (replace . "Grade " "") }}{{ end }}{{ end }}
+      <a class="hf-card hf-c-{{ $c.tone }}" href="{{ .RelPermalink }}" style="--i:{{ $i }}">
+        <span class="hf-card-top"><span class="hf-card-c" aria-hidden="true">{{ $c.c }}</span><span class="hf-card-k">Criterion {{ $c.c }}<br>{{ index (.Params.subjects | default (slice "MYP")) 0 }}{{ with $g }} · Grade {{ delimit (first 2 .) ", " }}{{ end }}</span></span>
+        <b class="hf-card-t">{{ .Title | replaceRE `\s*\(Grades?[^)]*\)\s*$` "" | replaceRE `[:,]?\s*(MYP )?(Sciences? |Maths? |Mathematics )?Criterion [A-D]\b.*$` "" }}</b>
+        <span class="hf-rub" aria-hidden="true">{{ range seq 8 }}<i></i>{{ end }}</span>
+        <span class="hf-card-dl">{{ partial "icon.html" "download" }} Word pack</span>
+      </a>
+      {{- end }}{{ end }}
+    </div>
+  </div>
+</section>
