@@ -68,6 +68,19 @@ class CheckPerfTest(unittest.TestCase):
         code, out = self.run_on("a/index.html", page('<link rel="preconnect" href="https://cdn.example">'))
         self.assertIn("never uses", out)
 
+    def test_google_fonts_anywhere_fails(self):
+        # an @import in a page's own <style> (as the static games had), even where rules 1-9 do not look
+        code, out = self.run_on("g/index.html", page(
+            '<style>@import url(https://fonts.googleapis.com/css2?family=Nunito&display=swap);</style>'))
+        self.assertEqual(code, 1, out)
+        self.assertIn("loads Google Fonts", out)
+        # a CSS file copied from static/ that points at the font files directly
+        os.remove(os.path.join(self.pub, "zz-test", "g", "index.html"))
+        open(os.path.join(self.pub, "css", "game.css"), "w").write("@font-face{src:url(https://fonts.gstatic.com/s/x.woff2)}")
+        code, out = self.run_on("ok/index.html", page())
+        self.assertEqual(code, 1, out)
+        self.assertIn("css/game.css: loads Google Fonts", out)
+
     def test_img_without_dimensions(self):
         code, out = self.run_on("a/index.html", page(body='<img src="/i.png" alt="">'))
         self.assertIn("without width and height", out)

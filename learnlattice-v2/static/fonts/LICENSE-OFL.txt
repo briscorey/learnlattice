@@ -1,4 +1,28 @@
+Fonts in this folder and their copyright notices
+================================================
+
+All six font families served from /fonts/ are licensed under the SIL Open Font
+License, Version 1.1 (full text below). Files are Latin subsets in WOFF2.
+
+Outfit (outfit-latin-*.woff2)
 Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+
+Atkinson Hyperlegible (atkinson-hyperlegible-latin-*.woff2)
+Copyright 2020 Braille Institute of America, Inc.
+
+Caveat (caveat-latin-wght-normal.woff2)
+Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+
+DM Serif Display (dm-serif-display-latin-*.woff2)
+Copyright 2014-2018 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries. Copyright 2019 Google LLC.
+
+Fraunces (fraunces-latin-wght-*.woff2)
+Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+Modified Version: instanced at SOFT=0 with fontTools varLib.instancer (weight axis kept) and
+subset to Latin. Distributed under the same licence, under the name Fraunces (no Reserved Font Name).
+
+JetBrains Mono (jetbrains-mono-latin-*.woff2)
+Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

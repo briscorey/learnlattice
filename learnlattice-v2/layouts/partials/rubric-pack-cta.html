@@ -26,7 +26,7 @@
       <input id="rp-email-{{ .id | default "main" }}" type="email" name="email" placeholder="your@school-email.org" required>
       <button type="submit">Send me the pack</button>
     </form>
-    <p class="rp-fine">You'll also get the LearnLattice newsletter (one email every two weeks). Unsubscribe anytime.</p>
+    <p class="rp-fine">For teachers. You'll also get the LearnLattice newsletter (one email every two weeks). Unsubscribe anytime. <a href="/privacy/">Privacy</a></p>
     <div class="rp-done" hidden>
       <p><b>{{ partial "icon.html" "sparkle" }} Thank you!</b> Check your inbox to confirm your subscription. Your pack is ready now:</p>
       <a class="rp-dl" href="{{ $pdf }}" download>{{ partial "icon.html" "download" }} Download the rubric pack (PDF, 10 pages)</a>
