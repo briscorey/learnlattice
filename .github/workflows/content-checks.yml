@@ -144,6 +144,12 @@ jobs:
       - name: Negative numbers generator tests
         if: always()
         run: node tests/worksheets-negative-numbers.test.js
+      - name: Straight-line graphs generator tests
+        if: always()
+        run: node tests/worksheets-straight-line-graphs.test.js
+      - name: Standard form generator tests
+        if: always()
+        run: node tests/worksheets-standard-form.test.js
 
       - name: Set up Hugo 0.142.0 extended (same as the site)
         uses: peaceiris/actions-hugo@v3

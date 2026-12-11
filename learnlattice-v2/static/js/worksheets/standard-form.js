@@ -83,7 +83,7 @@ function make(z){
     if(E(r)!==eR) st.push(row('f','adjust',`${dec(mr)} is not between 1 and 10: ${dec(mr)} = ${man(r)} × ${pH(E(r)-eR)}, so the power ${E(r)>eR?'goes up':'goes down'} by 1`));
     fin(`${sfH(r)}${u&&u!=='times'?' '+u:''}`);
   }
-  if(!txt||A==null) return null;
+  if(!txt||A==null||ans==='sf'&&!E(A)) return null;
   var at=ans==='sf'?sfT(A)+(u&&u!=='times'?' '+u:''):ans==='ord'?ord(A):ans==='list'?A.map(sfT).join(', '):A;
   var ah=ans==='sf'?sfH(A)+(u&&u!=='times'?' '+u:''):ans==='list'?A.map(sfH).join(', '):at;
   Object.assign(q,{answer:A,ans,u,text:txt,steps:st,answerText:at,
@@ -101,8 +101,9 @@ function read(s0){
   if(!s) return {err:'Type your answer first.'};
   var m=s.match(/^(\d*\.?\d+)(?:(x10\^?|e)([+-]?\d+))?$/)||s.match(/^()(10\^)([+-]?\d+)$/);
   if(!m) return {err:/,/.test(s)?'Give one number.':'Write it like 3.4 × 10^4 (type ^ for the power), or as an ordinary number like 34000.'};
-  var g=(m[1]||'1').split('.'),d=g.join('').replace(/^0+(?=\d)/,''),e=m[3]?+m[3]:0;if(d.length>15||ab(e)>40) return {err:'That number is too long. Check your answer.'};
-  var a=+(m[1]||1);return {v:V(+d,e-(g[1]||'').length),pow:!!m[2],en:m[2]==='e',std:a>=1&&a<10};
+  var g=(m[1]||'1').split('.'),d=g.join('').replace(/^0+(?=\d)/,''),e=m[3]?+m[3]:0,z=/^0+$/.test(d)?0:d.match(/0*$/)[0].length;d=d.slice(0,d.length-z)||'0';
+  if(d.length>15||ab(e)>99) return {err:'That number is too long. Check your answer.'};
+  var a=+(m[1]||1);return {v:V(+d,e-(g[1]||'').length+z),pow:!!m[2],en:m[2]==='e',std:a>=1&&a<10};
 }
 function check(q,s0){
   var s=String(s0==null?'':s0).trim(),A=q.answer;if(!s) return no('parse','Type your answer first.');
@@ -133,7 +134,7 @@ function diag(q,v){
   if(k==='fx'){if(sd&&e===q.e0) return `You changed the first number, so the power must change too: ${q.s>0?'a smaller first number means a bigger power':'a bigger first number means a smaller power'}.`;
     if(sd&&e===w-2*q.s) return `Wrong way: the first number got ${q.s>0?'smaller, so the power goes up':'bigger, so the power goes down'}.`;return 'Write the first number as a number between 1 and 10 times a power of 10, then add the powers.';}
   if(sd&&e===q.raw&&q.raw!==w) return q.raw<w?'Adjust the power too: a first number of 10 or more is divided by 10, so the power goes up by 1.':'Adjust the power too: a first number less than 1 is multiplied by 10, so the power goes down by 1.';
-  if(sd&&(q.dv?e===q.ea+q.eb||e===q.eb-q.ea:e===q.ea*q.eb)) return q.dv?`Subtract the powers when you divide: ${nn(q.ea)} − ${bb(q.eb)}.`:'Add the powers when you multiply: 10ᵃ × 10ᵇ = 10ᵃ⁺ᵇ.';
+  if(sd&&(q.dv?[q.ea+q.eb,q.eb-q.ea]:[q.ea*q.eb]).some(x=>e===x||e===x+w-q.raw)) return q.dv?`Subtract the powers when you divide: ${nn(q.ea)} − ${bb(q.eb)}.`:'Add the powers when you multiply: 10ᵃ × 10ᵇ = 10ᵃ⁺ᵇ.';
   if(sd&&ab(e-w)===2&&q.raw!==w) return 'Check the adjusting step: the power changes by 1, in the right direction.';
   return `Work in two parts: ${q.dv?'divide':'multiply'} the first numbers, then ${q.dv?'subtract':'add'} the powers of 10. Then make sure the first number is between 1 and 10.`;
 }
