@@ -21,6 +21,7 @@ html.dark .ws-preview--online{--ap-ink:#E8EEF4;--ap-k:#8CBDEB;--ap-x:#FFA472;--a
 .ws-qs .wap-al{display:flex;align-items:baseline;gap:.35em;position:absolute;right:0;bottom:.45em;font:600 .86em 'Atkinson Hyperlegible',sans-serif;color:#5C6366}
 .ws-qs .wap-al::after{content:"";width:7em;border-bottom:1.5px solid #9AA5A8}
 .ws-oq>li:has(.wap-q){grid-template-columns:1fr}
+.ws-oq-row:has(.wap-q){align-items:flex-start}
 .ws-oq-row:has(.wap-q) .ws-qp{min-width:0}
 .ws-oq .wap-d{height:calc(var(--h)*.075em)}
 .ws-sol-q .wap-d{display:none}
