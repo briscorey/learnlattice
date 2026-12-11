@@ -89,8 +89,8 @@ function readQ(t) {
     [/^Find the length of one side of the square\. The square has an area of (\S+) (\w+)²\.$/, A => Math.sqrt(A)]
   ];
   for (let f = 0; f < MISS.length; f++) {
-    const r = t.match(MISS[f][0]);
-    if (r) return { kind: 'miss', f, ask: 'length', u: r[2], want: MISS[f][1](+r[1], r[2], +r[3], r[4]), g: +r[3], given: +r[1], inner: (f === 1 ? 'Perimeter = ' + r[1] + ' ' + r[2] : 'Area = ' + r[1] + ' ' + r[2] + '²') };
+    const pre = t.match(/^(Area|Perimeter) = (\S+) (\w+²?)\. (.*)$/), r = pre && pre[4].match(MISS[f][0]);
+    if (r) return { kind: 'miss', f, ask: 'length', u: r[2], want: MISS[f][1](+r[1], r[2], +r[3], r[4]), g: +r[3], given: +r[1], shown: pre[1] === (f === 1 ? 'Perimeter' : 'Area') && pre[2] === r[1] && pre[3] === r[2] + (f === 1 ? '' : '²') };
   }
   throw new Error('unknown question ' + t);
 }
@@ -174,10 +174,7 @@ for (const level of L.LEVELS) {
             if (hz.length > 1) ok(ratio(hz), `scale: horizontal lengths not in proportion in a stretched picture (${which}): ${tag}`);
             if (vt.length > 1) ok(ratio(vt), `scale: vertical lengths not in proportion in a stretched picture (${which}): ${tag}`);
           }
-          if (Q.inner) ok(d.inner.length === 1 && d.inner[0].t === Q.inner, `diagram: the shape does not say ${Q.inner} (${which}): ${tag}`);
-          else ok(!d.inner.length, `diagram: an unexpected label inside the shape (${which}): ${tag}`);
-          // labels never overlap (the label inside the shape included)
-          lab.push(...d.inner);
+          // labels never overlap
           for (let i = 0; i < lab.length; i++) for (let j = i + 1; j < lab.length; j++) {
             const w = (lab[i].t.length + lab[j].t.length) * 3.4;
             ok(Math.abs(lab[i].x - lab[j].x) >= w || Math.abs(lab[i].y - lab[j].y) >= 14, `diagram: labels ${lab[i].t} and ${lab[j].t} overlap (${which}): ${tag}`);
@@ -199,7 +196,7 @@ for (const level of L.LEVELS) {
         if (Q.L && Q.ask === 'area') ok(/split it into two rectangles/.test(w) && /wap-x/.test(sol), `steps: L split: ${tag}`);
         if (Q.L && Q.hidden) ok(/missing sides/.test(w), `steps: L missing sides: ${tag}`);
         if (Q.kind === 'units') ok(/change to/.test(w), `steps: units: ${tag}`);
-        if (Q.kind === 'miss') ok(/✓/.test(w), `steps: no check: ${tag}`);
+        if (Q.kind === 'miss') ok(/✓/.test(w) && Q.shown, `steps: no check, or the ask does not show the given area or perimeter: ${tag}`);
 
         // ── answers accepted ──
         const v = fmt(Q.want), forms = [v, ` ${v} `, `${v} ${unit}`, `${v}${unit}`];
@@ -275,7 +272,7 @@ hint(q, '80', /whole rectangle around the shape/, 'bounding box');
 q = mk({ k: 'L', W: 10, H: 8, cw: 4, ch: 3, m: false, u: 'cm', ask: 'P', hid: [2, 3] }); ok(q.text === 'Find the perimeter of the L-shape. Going round from the bottom left corner, its sides are 10 cm, 5 cm, ?, ?, 6 cm, 8 cm.' && q.answerText === '36 cm', 'example: L-shape perimeter 36 cm');
 hint(q, '29', /Two sides have no label/, 'missing sides');
 q = mk({ k: 'frame', w: 12, h: 8, hw: 6, hh: 4, hx: 3, hy: 2, u: 'm' }); ok(q.answerText === '72 m²', 'example: frame 96 − 24 = 72'); hint(q, '96', /Take away the white rectangle/, 'outer');
-q = mk({ k: 'miss', f: 0, g: 6, v: 8, a: 2, b: 4, u: 'cm' }); ok(q.text === 'Find the length of the rectangle. The rectangle has an area of 48 cm² and a width of 6 cm.' && q.answerText === '8 cm', 'example: 48 ÷ 6 = 8');
+q = mk({ k: 'miss', f: 0, g: 6, v: 8, a: 2, b: 4, u: 'cm' }); ok(q.text === 'Area = 48 cm². Find the length of the rectangle. The rectangle has an area of 48 cm² and a width of 6 cm.' && q.answerText === '8 cm', 'example: 48 ÷ 6 = 8');
 q = mk({ k: 'miss', f: 2, g: 8, v: 6, a: 2, b: 4, u: 'cm' }); ok(q.answerText === '6 cm' && /area of 24 cm²/.test(q.text), 'example: triangle height 2 × 24 ÷ 8 = 6'); hint(q, '3', /Double your answer/, 'not doubled');
 q = mk({ k: 'units', f: 0, c1: 200, c2: 35 }); ok(q.text === 'Find the area of the rectangle in cm². It is 2 m long and 35 cm wide.' && q.answerText === '7000 cm²', 'example: 200 × 35 = 7000 cm²');
 hint(q, '70', /change the metres/, 'not converted'); ok(q.check('7,000 cm²').correct, 'checker-accept: 7,000 cm²');

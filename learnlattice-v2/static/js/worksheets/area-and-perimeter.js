@@ -36,7 +36,6 @@ function draw(V,E,Hs,o){
   b+=`<polygon class="wap-hole" points="${Q.map(pt).join(' ')}"/>`+lab(Q[2],Q[3],h[4],'k',hc,1)+lab(Q[1],Q[2],h[5],'k',hc,1);}
  (o.sq||[]).forEach(i=>{var n=V.length;b+=corner(P[i],P[(i+1)%n],P[(i+n-1)%n]);});
  (o.tk||[]).forEach(i=>{var a=P[i],z=P[(i+1)%V.length],m=[(a[0]+z[0])/2,(a[1]+z[1])/2],d=Math.hypot(z[0]-a[0],z[1]-a[1]),n=[-(z[1]-a[1])/d*5,(z[0]-a[0])/d*5];b+=ln([f1(m[0]+n[0]),f1(m[1]+n[1])],[f1(m[0]-n[0]),f1(m[1]-n[1])],'wap-tk');});
- if(o.in){var cx=P.reduce((t,p)=>t+p[0],0)/P.length,cy=P.reduce((t,p)=>t+p[1],0)/P.length,iw=o.in.length*3.3;BX.push([cx-iw,cy,cx+iw]);b+=`<text class="wap-in" x="${f1(cx)}" y="${f1(cy)}">${o.in}</text>`;}
  E.forEach(e=>{b+=lab(P[e[0]],P[(e[0]+1)%V.length],e[1],e[2]||'k',0,0,e[3]);});
  (Hs||[]).forEach(h=>{var a=S(h[0][0]),q=S(h[0][1]);b+=ln(a,q,'wap-h')+corner(q,a,S(h[0][1][0]>V[0][0]+.01?V[0]:V[1]))+lab(a,q,h[1],h[2],S(h[0][1][0]>V[1][0]||h[0][1][0]<(V[0][0]+V[1][0])/2?V[0]:V[1]),0,.65);});
  return svg(W,H,b,nds);
@@ -101,9 +100,9 @@ function make(z){
   V=[RC,RC,[[0,0],[g,0],[fx,v]],[[0,0],[g,0],[g+fx,v],[fx,v]],[[0,0],[z.b,0],[c+z.a,v],[c,v]],[[0,0],[v,0],[v,v],[0,v]]][f];
   E=[[[0,D(g)],[3,'?','x']],[[0,D(g)],[3,'?','x']],[[0,D(g)]],[[0,D(g)]],[[0,D(z.b)],[2,D(z.a)]],[[0,'?','x']]][f];
   if(f>1&&f<5) Hs=[[[[fx,v],[fx,0]],'?','x']];if(f===5) o.tk=[0,1,2,3];
-  var sh=['rectangle','rectangle','triangle','parallelogram','trapezium','square'][f];o.in=f===1?'Perimeter = '+D(q.per):'Area = '+AU;
+  var sh=['rectangle','rectangle','triangle','parallelogram','trapezium','square'][f];
   txt=`The ${sh} has ${f===1?'a perimeter of '+D(q.per):'an area of '+AU}${f===5?'':f===4?` and parallel sides of ${D(z.a)} and ${D(z.b)}`:` and a ${f<2?'width':'base'} of ${D(g)}`}.`;
-  top=`Find the ${f<2?'length':f>4?'length of one side':'perpendicular height'} of the ${sh}.`;
+  top=`${f===1?'Perimeter = '+D(q.per):'Area = '+AU}. Find the ${f<2?'length':f>4?'length of one side':'perpendicular height'} of the ${sh}.`;
   R([`area = length × width, so length = area ÷ width`,`length + width = half the perimeter = ${q.per} ÷ 2 = ${g+v}`,`area = ½ × base × height, so height = 2 × area ÷ base`,
    `area = base × height, so height = area ÷ base`,`area = ½ × (a + b) × h, so h = area ÷ ½(a + b)`,`side × side = area, so side = √area`][f],
    [`${ar} ÷ ${g} = ${D(v)}`,`length = ${g+v} ${M} ${g} = ${D(v)}`,`2 × ${nf(ar)} ÷ ${g} = ${2*ar} ÷ ${g} = ${D(v)}`,`${ar} ÷ ${g} = ${D(v)}`,`½ × (${z.a} + ${z.b}) = ${(z.a+z.b)/2}, and ${nf(ar)} ÷ ${(z.a+z.b)/2} = ${D(v)}`,`√${ar} = ${D(v)}`][f],

@@ -20,7 +20,9 @@ html.dark .ws-preview--online{--ap-ink:#E8EEF4;--ap-k:#8CBDEB;--ap-x:#FFA472;--a
 .ws-qs li:has(.wap-q) .ws-line{border-bottom:0;min-height:.5em}
 .ws-qs .wap-al{display:flex;align-items:baseline;gap:.35em;position:absolute;right:0;bottom:.45em;font:600 .86em 'Atkinson Hyperlegible',sans-serif;color:#5C6366}
 .ws-qs .wap-al::after{content:"";width:7em;border-bottom:1.5px solid #9AA5A8}
-.ws-oq .wap-d{height:calc(var(--h)*.085em)}
+.ws-oq>li:has(.wap-q){grid-template-columns:1fr}
+.ws-oq-row:has(.wap-q) .ws-qp{min-width:0}
+.ws-oq .wap-d{height:calc(var(--h)*.075em)}
 .ws-sol-q .wap-d{display:none}
 .ws-sols .wap-d{height:calc(var(--h)*.07em)}
 .ws-key .wap-ans,.wap-ans{color:var(--ap-ok);font-weight:700}
@@ -35,7 +37,6 @@ html.dark .ws-preview--online{--ap-ink:#E8EEF4;--ap-k:#8CBDEB;--ap-x:#FFA472;--a
 .wap-sq,.wap-tk{fill:none;stroke:var(--ap-ink);stroke-width:1.6}
 .wap-e text{font-size:12.5px;font-weight:800;text-anchor:middle;dominant-baseline:central;fill:var(--ap-k);paint-order:stroke;stroke:var(--ap-paper);stroke-width:3px}
 .wap-cx text{fill:var(--ap-x)}.wap-ch text{fill:var(--ap-h)}
-.wap-in{font-size:12px;font-weight:800;text-anchor:middle;dominant-baseline:central;fill:var(--ap-ink);paint-order:stroke;stroke:var(--ap-f1);stroke-width:3px}
 .wap-nds{font-size:10px;font-style:italic;text-anchor:end;fill:#5C6366}
 html.dark .ws-preview--online .wap-nds{fill:#A9B4BC}
 
@@ -62,10 +63,15 @@ html.dark .ws-preview--online .wap-chip{background:color-mix(in srgb,var(--k) 18
 .ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
 @media print{
   .wpv{display:none}
-  #ws-print-root .wap-d{height:calc(var(--h)*.16mm)}
-  #ws-print-root .ws-qs li:has(.wap-q){padding-bottom:16pt}
+  #ws-print-root .wap-d{height:calc(var(--h)*.12mm)} /* 12 questions on one A4 or US Letter page */
+  #ws-print-root .wap-e text{font-size:15px}
+  #ws-print-root   #ws-print-root .ws-qs li:has(.wap-q) .ws-line{min-height:0}
+  #ws-print-root .ws-qs li:has(.wap-q){padding-bottom:3pt}
+  #ws-print-root .ws-qs:has(.wap-q){grid-auto-rows:auto;align-content:space-between}
+  #ws-print-root .wap-ask{font-size:.9em}
   #ws-print-root .wap-chip,#ws-print-root .wap-d,#ws-print-root .wap-v{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
 
 /* ── hero: a 6 by 4 rectangle filled with squares, walked round, then cut in half ── */
 .wpv{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--g:#2B9348;--o:#D9480F;--b:#1F6FB2;--p:#7B3FBF;
