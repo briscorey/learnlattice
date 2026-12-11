@@ -110,7 +110,7 @@
         {{- end }}
       </div>
     </div>
-    <figure class="pk-visual">
+    <figure class="pk-visual">{{ partial "orn-css.html" . }}<span class="orn-tape orn-tape--stripes orn-tone-pink" aria-hidden="true"></span>
       {{ partial (printf "pack-visuals/%s.html" $visual) . }}
     </figure>
   </div>

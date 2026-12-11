@@ -20,7 +20,7 @@ cover:
 
 > **Quick answer:** the eight to teach first are **state, describe, explain, justify, analyse, evaluate, discuss** and **suggest**. They form a ladder: *state* wants a fact, *describe* wants a picture in words, *explain* wants a reason ("because"), and *evaluate* wants a judgement with evidence.
 
-The single biggest jump I see in student marks doesn't come from new content. It comes from a student finally realising that *explain* and *describe* are not the same word.
+The single biggest jump I see in student marks doesn't come from new content. It comes from a student finally realising that *explain* and *describe* are {{< mark "underline" "pink" >}}not the same word{{< /mark >}}.
 
 I used to put the full command-term list on the wall. Nobody read it. So now I teach eight, in order, and I make them physical: students stand further along the room the more thinking a word demands.
 

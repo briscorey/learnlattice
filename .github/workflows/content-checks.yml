@@ -55,6 +55,7 @@ jobs:
           python3 tests/check_eal.test.py
           python3 tests/check_eal_frames.test.py
           python3 tests/art.test.py
+          python3 tests/ornaments.test.py
 
       - name: Word packs and their EAL versions match their pages (static/downloads/packs, tools/check_packs.py)
         if: always()

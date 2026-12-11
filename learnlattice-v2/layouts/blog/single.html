@@ -24,7 +24,7 @@
   </header>
 
   <div class="blog-spread">
-  <div class="blog-single-body">
+  <div class="blog-single-body orn-list">
     {{ $isCriterion := gt (len (intersect (.Params.tags | default slice) (slice "Criterion A" "Criterion B" "Criterion C" "Criterion D"))) 0 }}
     {{ if $isCriterion }}{{ partial "rubric-pack-cta.html" (dict "variant" "slim") }}{{ end }}
     {{ .Content }}
@@ -40,6 +40,7 @@
     {{ if or .Params.labs_strip (findRE `myp-science-criterion-[bc]-complete-guide|criterion-b-investigation|criterion-b-mistakes` $slug) }}
     {{ partial "labs-strip.html" (dict "title" "Practise with a virtual lab" "lead" "Every lab gives students a question, variables to control and their own data to graph: ideal Criterion B and C practice before the real practical.") }}
     {{ end }}
+    {{ partial "orn.html" (dict "name" "rule-wave" "tone" "pink" "page" .) }}
     {{ partial "visual/share.html" . }}
   </div>
   <aside class="blog-margin" aria-label="In this post">

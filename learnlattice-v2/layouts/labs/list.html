@@ -25,8 +25,8 @@
       <div class="lh-stat s3"><b>6–9</b><span>grades</span></div>
       <div class="lh-stat s4"><b>0</b><span>logins or adverts</span></div>
     </div>
-    <div class="lh-actions">
-      <a class="lh-btn lh-btn-go" href="#lh-grid">Find a lab</a>
+    <div class="lh-actions labs-hero-actions-orn">
+      <a class="lh-btn lh-btn-go" href="#lh-grid">Find a lab</a>{{ partial "orn.html" (dict "name" "arrow" "tone" "pink" "page" .) }}
       <a class="lh-btn" href="/labs/{{ index $featured 0 }}/">Try Reaction Rates ▶</a>
     </div>
   </div>
@@ -91,7 +91,7 @@
   </div>
   <p class="lh-empty" hidden>No lab matches that yet. <button type="button" id="lh-reset">Show all labs</button></p>
 </section>
-
+{{ partial "orn.html" (dict "name" "rule-dots" "page" .) }}
 <section class="lh-teach" id="teacher-pack" aria-labelledby="lh-teach-h">
   <div class="lh-teach-card t1">
     <h2 id="lh-teach-h">Built for real lessons</h2>
@@ -110,7 +110,7 @@
     <span>Student-friendly A–D rubrics to grade the lab write-ups. Free download.</span>
     <span class="lh-open">Get the pack →</span>
   </a>
-  <a class="lh-teach-card t3" href="/support/">
+  <a class="lh-teach-card t3 orn-has-corner" href="/support/">{{ partial "orn.html" (dict "name" "corner" "tone" "purple" "page" .) }}
     <span class="lh-teach-k">Keep the labs free</span>
     <b>Support the labs ❤</b>
     <span>{{ len $labs }} labs built so far. Help fund the next ones.</span>

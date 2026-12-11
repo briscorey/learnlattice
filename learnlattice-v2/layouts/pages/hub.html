@@ -3,6 +3,7 @@
   {{ partial "visual/hub-hero.html" . }}
   <div class="ll-hub-body">
     {{ .Content }}
+    {{ partial "orn.html" (dict "name" "rule-dots" "page" .) }}
     {{ partial "visual/share.html" . }}
   </div>
 </article>

@@ -1,0 +1,8 @@
+{{- /* Hand-drawn emphasis for a key word or two (docs/art-direction.md, "Ornaments"). At most one or two per page.
+    {{< mark >}}evaluate{{< /mark >}}                 watercolour highlighter (default "hl")
+    {{< mark "underline" >}}because{{< /mark >}}      marker underline
+    {{< mark "circle" "pink" >}}state{{< /mark >}}    pen loop round the word, optional tone */ -}}
+{{- $style := .Get 0 | default "hl" -}}
+{{- if not (in (slice "hl" "underline" "circle") $style) }}{{ errorf "mark shortcode: style %q (use hl, underline or circle) in %s" $style .Position }}{{ end -}}
+<span class="orn-mark orn-mark-{{ $style }}">{{ .Inner | .Page.RenderString }}{{ partial "orn.html" (dict "name" $style "tone" (.Get 1) "stretch" true "page" .Page) }}</span>
+{{- /**/ -}}
