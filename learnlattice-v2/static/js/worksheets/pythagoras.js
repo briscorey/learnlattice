@@ -1,8 +1,7 @@
 /* Skill (Geometry, Grades 8–9): Pythagoras' theorem. Bronze the hypotenuse (whole-number triples and answers to 1 dp);
  silver a shorter side, the hypotenuse with halves, a rectangle's diagonal; gold word problems (ladders, walks, screens,
- kites), the distance between two coordinates and "is it right-angled?". Every triangle is drawn turned and flipped,
- to scale unless it says so, with the right angle marked; the worked solution colours the sides (a blue, b orange,
- hypotenuse purple) and draws the squares on them. Tests: tests/worksheets-pythagoras.test.js */
+ kites), coordinates, "is it right-angled?". Triangles are turned, flipped, to scale unless marked, the right angle
+ shown; worked solutions colour the sides (a blue, b orange, hypotenuse purple) and draw the squares on them. Tests: tests/worksheets-pythagoras.test.js */
 (()=>{
 'use strict';
 var L=typeof module!=='undefined'&&module.exports?require('./engine.js'):window.LLWS;
@@ -25,7 +24,7 @@ function tri(a,b,lab,un,rot,fl,x){
   if(x==='r'){var D=[F(P[1][0]+P[2][0]-P[0][0]),F(P[1][1]+P[2][1]-P[0][1])];o+=`<path class="wpy-rc" d="M${P[1]}L${D}L${P[2]}"/>`;}
   if(x==='g') o+=`<path class="wpy-gr" d="M${F(P[0][0]-14)},${P[0][1]}H${F(P[1][0]+14)}M${P[0][0]},${P[0][1]}V${F(P[2][1]-10)}"/>`;
   E.forEach((e,i)=>{var p=P[e[0]],q=P[e[1]],m=[(p[0]+q[0])/2,(p[1]+q[1])/2],d=u(p,q),nn=[-d[1],d[0]];if(nn[0]*(m[0]-g[0])+nn[1]*(m[1]-g[1])<0) nn=[-nn[0],-nn[1]];
-    o+=`<line class="wpy-s${i}${i===un?' wpy-un':''}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/><text class="wpy-t${i}${i===un?' wpy-tu':''}" x="${F(m[0]+nn[0]*(9+6*ab(nn[0])))}" y="${F(m[1]+nn[1]*13+4)}">${lab[i]}</text>`;});
+    o+=`<line class="wpy-s${i}${i===un?' wpy-un':''}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/><text class="wpy-t${i}${i===un?' wpy-tu':''}" x="${F(m[0]+nn[0]*8)}" y="${F(m[1]+nn[1]*12+4)}"${nn[0]>.45?' text-anchor="start"':nn[0]<-.45?' text-anchor="end"':''}>${lab[i]}</text>`;});
   var a1=u(P[0],P[1]),b1=u(P[0],P[2]),k=9,q1=[F(P[0][0]+a1[0]*k),F(P[0][1]+a1[1]*k)],q2=[F(q1[0]+b1[0]*k),F(q1[1]+b1[1]*k)],q3=[F(P[0][0]+b1[0]*k),F(P[0][1]+b1[1]*k)];
   o+=`<path class="wpy-ra" d="M${q1}L${q2}L${q3}"/>`+(ns?'<text class="wpy-ns" x="100" y="146">not drawn to scale</text>':'');
   return `<svg class="wpy-fig" viewBox="0 0 200 150" aria-hidden="true">${o}</svg>`;
@@ -40,7 +39,7 @@ function squares(a,b,c,op){
 }
 // the coordinate grid: A and B, and (in a worked solution) the across and up legs
 function grid(x1,y1,x2,y2,st){
-  var lo=Math.min(x1,x2,0)-1,hi=Math.max(x1,x2,0)+1,bt=Math.min(y1,y2,0)-1,tp=Math.max(y1,y2,0)+1,c=Math.min(14,200/(hi-lo),150/(tp-bt)),
+  var lo=Math.min(x1,x2,0)-1,hi=Math.max(x1,x2,0)+1,bt=Math.min(y1,y2,0)-1,tp=Math.max(y1,y2,0)+1,c=Math.min(18,200/(hi-lo),150/(tp-bt)),
     X=v=>F(12+(v-lo)*c),Y=v=>F(12+(tp-v)*c),o='',i;
   for(i=lo;i<=hi;i++) o+=`<line class="wpy-g${i?'':'0'}" x1="${X(i)}" y1="${Y(bt)}" x2="${X(i)}" y2="${Y(tp)}"/>`;
   for(i=bt;i<=tp;i++) o+=`<line class="wpy-g${i?'':'0'}" x1="${X(lo)}" y1="${Y(i)}" x2="${X(hi)}" y2="${Y(i)}"/>`;
@@ -48,7 +47,7 @@ function grid(x1,y1,x2,y2,st){
   if(st) o+=`<path class="wpy-s0" d="M${X(x1)},${Y(y1)}H${X(x2)}"/><path class="wpy-s1" d="M${X(x2)},${Y(y1)}V${Y(y2)}"/><line class="wpy-s2" x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}"/>`+
     `<text class="wpy-t0" x="${F((X(x1)+X(x2))/2)}" y="${F(Y(y1)+(y2>y1?13:-5))}">${ab(x2-x1)}</text><text class="wpy-t1" x="${F(X(x2)+(x2>x1?10:-10))}" y="${F((Y(y1)+Y(y2))/2+4)}">${ab(y2-y1)}</text>`;
   [[x1,y1,'A'],[x2,y2,'B']].forEach(p=>{o+=`<circle class="wpy-pt" cx="${X(p[0])}" cy="${Y(p[1])}" r="3.6"/><text class="wpy-pl" x="${X(p[0])}" y="${F(Y(p[1])-7)}">${p[2]}(${n(p[0])}, ${n(p[1])})</text>`;});
-  return `<svg class="wpy-fig wpy-grid" viewBox="0 0 ${F(24+(hi-lo)*c)} ${F(24+(tp-bt)*c)}" aria-hidden="true">${o}</svg>`;
+  return `<svg class="wpy-fig wpy-grid" viewBox="0 0 ${F(24+(hi-lo)*c)} ${F(24+(tp-bt)*c)}" style="--w:${F(24+(hi-lo)*c)}px" aria-hidden="true">${o}</svg>`;
 }
 const NM=['Sam','Mia','Leo','Ana','Kai','Zoe','Noor','Ravi'];
 function make(z){
@@ -111,15 +110,16 @@ function make(z){
   st.push({k:'py',f:'fin',html:`<span class="wpy-row wpy-fin"><span class="ws-m">${k==='co'?'AB':w} = <b class="wpy-a">${ex}</b></span></span>`});
   // the classic slips
   if(hyp){S(a+b,'You added the sides. Square each side first, then add: a² + b² = c².');S(rt,`That is ${w}². Take the square root.`);
-    S(sq(ab(A2-B2)),`${w} is the hypotenuse, the longest side: add the squares, do not subtract.`);S(2*a+2*b,'Squaring means multiplying a number by itself: 5² = 5 × 5, not 5 × 2.');S(sq(2*a+2*b),'Squaring means multiplying a number by itself: 5² = 5 × 5, not 5 × 2.');}
+    S(sq(ab(A2-B2)),`${w} is the hypotenuse, the longest side: add the squares, do not subtract.`);S(2*a+2*b,Q2);S(sq(2*a+2*b),Q2);if(k!=="co"){S(a,G);S(b,G);}}
   else{S(sq(C2+A2),`${w} is a shorter side, so it must be less than the hypotenuse ${t3(c)}: subtract the squares, ${t3(c)}² − ${t3(a)}².`);S(rt,`That is ${w}². Take the square root.`);
-    S(c-a,`Square the sides first: ${w}² = ${t3(c)}² − ${t3(a)}².`);S(sq(2*c-2*a),'Squaring means multiplying a number by itself: 5² = 5 × 5, not 5 × 2.');}
+    S(c-a,`Square the sides first: ${w}² = ${t3(c)}² − ${t3(a)}².`);S(sq(2*c-2*a),Q2);S(c,`${w} is a shorter side, so it is less than the hypotenuse.`);S(a,'That is the side you were given. Use it to find the other one.');}
   var q={k,a,b,c,V,rnd,hyp,u,text:txt,equation:true,steps:st,answerText:ex,slips:sl.filter(x=>isFinite(x[0])&&ab(x[0]-V)>1e-6&&!(rnd?ab(r1(x[0])-r1(V))<1e-9:0)),
     html:`<span class="wpy-q">${fig}<span class="wpy-qt">${txt}</span></span>`,answerHtml:`<span class="ws-m wpy-a">${ex}</span>`};
   q.check=x=>check(q,x);
   return q;
 }
 const no=(kind,feedback)=>({correct:false,kind,feedback});
+const Q2='Squaring means multiplying a number by itself: 5² = 5 × 5, not 5 × 2.',G='That is one of the sides you were given. The hypotenuse is the longest side: longer than both of them.';
 function check(q,s0){
   var s=String(s0==null?'':s0).toLowerCase().replace(/[−–—]/g,'-').replace(/[≈~]/g,'=').replace(/(?<![a-z])(cm|mm|km|m|centimetres?|millimetres?|metres?|meters?|kilometres?|units?)(?![a-z])/g,' ')
     .replace(/^[a-z ]*=/,'').replace(/\s+/g,' ').trim();

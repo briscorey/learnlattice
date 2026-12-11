@@ -9,8 +9,9 @@ html.dark .ws-preview--online{--py-0:#8CBDEB;--py-1:#FFA472;--py-2:#C4A3F0;--py-
   --py-kl:#F39AC4;--py-kf:#C4A3F0;--py-ks:#8CBDEB;--py-kr:#8FD1A8;--py-kc:#66D9E8}
 
 /* ── question: the triangle (or grid) beside the words ── */
-.wpy-q{display:flex;align-items:center;gap:.7em;white-space:normal;line-height:1.4}
-.wpy-qt{flex:1;min-width:9em}
+.wpy-q{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.3em .8em;white-space:normal;line-height:1.4}
+.wpy-qt{flex:1 1 10em}
+.wpy-q>svg{order:2}
 .wpy-fig{flex:none;width:9.4em;height:auto;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .ws-oq .wpy-fig{width:12em}
 .wpy-fig line,.wpy-fig path{stroke-linecap:round;stroke-linejoin:round}
@@ -25,7 +26,7 @@ html.dark .ws-preview--online{--py-0:#8CBDEB;--py-1:#FFA472;--py-2:#C4A3F0;--py-
 .wpy-gr{fill:none;stroke:#8A6D3B;stroke-width:4;stroke-dasharray:2 3}
 .wpy-ns{font-size:11px;font-style:italic;text-anchor:middle;fill:#5C6366}
 /* the coordinate grid */
-.wpy-grid{width:10.5em}
+.wpy-grid{width:min(100%,max(9em,calc(var(--w,140px) * .8)))}
 .wpy-g{stroke:var(--py-grid);stroke-width:1}
 .wpy-g0{stroke:var(--py-ink);stroke-width:1.6}
 .wpy-gl{font-size:9px;fill:#5C6366;text-anchor:end}
@@ -53,7 +54,7 @@ html.dark .ws-preview--online{--py-0:#8CBDEB;--py-1:#FFA472;--py-2:#C4A3F0;--py-
 .wpy-line{white-space:normal}
 .wpy-vis,.wpy-fin{display:block}
 .wpy-vis{margin:.1em 0 .25em}
-.wpy-vis .wpy-grid{width:13em}
+.wpy-vis .wpy-grid{width:min(100%,var(--w,180px))}
 .wpy-fin .ws-m{font-size:1.08em;font-weight:700}
 .wpy-fin .wpy-a{padding:0 .3em;border-radius:.35em;background:#DFF3E6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html.dark .ws-preview--online .wpy-fin .wpy-a{background:#1d3b2b}
@@ -66,7 +67,7 @@ html.dark .ws-preview--online .wpy-fin .wpy-a{background:#1d3b2b}
 /* ── online, print ── */
 .ws-oq .wpy-q{white-space:normal}
 .ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
-@media (max-width:520px){.wpy-q{flex-wrap:wrap}.wpy-fig{width:8.4em}}
+
 @media print{
   .wpv{display:none}
   #ws-print-root .wpy-fig{width:8em}
@@ -116,3 +117,6 @@ html.dark .wpv-btn--go{color:#141c26}
 /* Pinterest pins (tools/gen_pins.py renders the worked steps inside .pin): the finished frame */
 .pin .wpy-sqs{width:min(420px,100%)}
 .pin .wpy-sqs rect{animation:none!important}
+.pin .wpy-q{flex-wrap:nowrap;align-items:center}.pin .wpy-q>svg{width:170px}.pin .wpy-grid{width:150px}
+.pin .row .wpy-q>svg,.pin .row .wpy-grid{width:110px}.pin .steps li:has(.wpy-kl){display:none}.pin .wpy-sqs{width:min(200px,100%)}
+.pin .wpy-qt{font-size:.72em;line-height:1.3}.pin .row .wpy-q>svg,.pin .row .wpy-grid{width:150px}

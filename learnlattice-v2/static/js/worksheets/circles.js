@@ -21,13 +21,13 @@ function fig(s,g,lab,o){
   o=o||{};var b='',k=g==='r'||g==='R'?'r':'d',u=g==='R'||g==='D'?' wci-un':'',ln=(x1,y1,x2,y2)=>`<line class="wci-l${k}${u}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`,
     tx=(x,y,t,c)=>`<text class="wci-t${c||k}" x="${x}" y="${y}">${t}</text>`,H=150;
   if(s==='c'){b=`<circle class="wci-sh" cx="80" cy="75" r="58"/><circle class="wci-o" cx="80" cy="75" r="2.6"/>`;
-    b+=k==='r'?ln(80,75,130.2,46)+tx(100,51,lab):ln(22,75,138,75)+tx(80,67,lab);}
+    b+=k==='r'?ln(80,75,130.2,46)+tx(95,49,lab):ln(22,75,138,75)+tx(80,67,lab);}
   else if(s==='s'){var a=o.arc!=null,e=o.st!=null;H=144;
     b=`<path class="wci-sh${a?' wci-arc':''}" d="M18 106A62 62 0 0 1 142 106${a?'':'Z'}"/>`+(a?`<line class="wci-st" x1="18" y1="106" x2="142" y2="106"/>`:'')+`<circle class="wci-o" cx="80" cy="106" r="2.6"/>`;
-    b+=a?tx(80,32,o.arc,'a')+tx(80,126,o.st,'s'):k==='r'?ln(80,106,111,52.3)+tx(110,84,lab):ln(18,106,142,106)+tx(80,126,lab);}
+    b+=a?tx(80,32,o.arc,'a')+tx(80,126,o.st,'s'):k==='r'?ln(80,106,111,52.3)+tx(118,92,lab):ln(18,106,142,106)+tx(80,126,lab);}
   else{var a2=o.arc!=null;H=148;
     b=`<path class="wci-sh${a2?' wci-arc':''}" d="${a2?'M30 25':'M30 125L30 25'}A100 100 0 0 1 130 125${a2?'':'Z'}"/>`+(a2?`<path class="wci-st" d="M30 25L30 125L130 125"/>`:'')+`<path class="wci-ra" d="M30 113h12v12"/>`;
-    b+=a2?tx(104,40,o.arc,'a')+tx(80,142,o.st,'s'):ln(30,125,130,125)+tx(80,142,lab);}
+    b+=a2?tx(112,44,o.arc,'a')+tx(80,142,o.st,'s'):ln(30,125,130,125)+tx(80,142,lab);}
   if(o.in) b+=`<text class="wci-tin" x="80" y="${s==='c'?106:90}">${o.in}</text>`;
   return `<svg class="wci-fig" viewBox="0 0 160 ${H}" aria-hidden="true">${b}</svg>`;
 }

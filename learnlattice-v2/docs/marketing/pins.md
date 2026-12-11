@@ -399,3 +399,47 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Link:** https://learnlattice.org/worksheets/number/factors-and-multiples/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=factors-and-multiples-2
 - **Alt text:** Worked example in steps: List the multiples of 5 between 25 and 45: 30, 35, 40, with the common mistake 5, 35, 40
 - **Boards:** Free maths worksheets with answer keys; Factors, multiples, GCF and LCM; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+## Circles
+
+### circles-1.png
+
+![Circles worksheet generator: a bronze, silver and gold question with answers, for example Find the area of a circle with radius 9 cm. Give your answer to 1 decimal place: 254.5 cm²](../../static/img/pins/circles-1.png)
+
+- **Title** (61/100): Free Circles Worksheet Generator with Answer Key (Grades 7–8)
+- **Description** (496/500): Free circles worksheets in one click, at three levels (Bronze: Radius, diameter, C and A; Silver: Area from d, semicircles, quarters; Gold: In terms of π, working backwards). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: Find the area of a circle with radius 9 cm. Give your answer to 1 decimal place: 254.5 cm². Grades 7–8. MYP Years 2–3, GCSE, Common Core 7.G.B.4. Also: circumference, area of a.
+- **Link:** https://learnlattice.org/worksheets/geometry/circles/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=circles-1
+- **Alt text:** Circles worksheet generator: a bronze, silver and gold question with answers, for example Find the area of a circle with radius 9 cm. Give your answer to 1 decimal place: 254.5 cm²
+- **Boards:** Free maths worksheets with answer keys; Circles: circumference and area; Middle school geometry; MYP Mathematics
+
+### circles-2.png
+
+![Worked example in steps: A circle has diameter 48 m. What is its radius? 24 m, with the common mistake −24 m](../../static/img/pins/circles-2.png)
+
+- **Title** (80/100): Radius First, Then the Formula: Worked Example and a Common Mistake (Grades 7–8)
+- **Description** (414/500): Radius first, then the formula: a worked example, step by step. A circle has diameter 48 m. What is its radius? 24 m. A common mistake is −24 m; the online mode's hint: A length or an area cannot be negative. From a free circles worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 7–8. Circumference, area of a circle, pi, semicircles, quarter circles, in terms of pi.
+- **Link:** https://learnlattice.org/worksheets/geometry/circles/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=circles-2
+- **Alt text:** Worked example in steps: A circle has diameter 48 m. What is its radius? 24 m, with the common mistake −24 m
+- **Boards:** Free maths worksheets with answer keys; Circles: circumference and area; Middle school geometry; MYP Mathematics
+
+## Pythagoras’ theorem
+
+### pythagoras-1.png
+
+![Pythagoras’ theorem worksheet generator: a bronze, silver and gold question with answers, for example A right-angled triangle has shorter sides 10 m and 9 m. Find the length of the hypotenuse, x. Give your answer to 1 decimal place: 13.5 m](../../static/img/pins/pythagoras-1.png)
+
+- **Title** (73/100): Free Pythagoras’ Theorem Worksheet Generator with Answer Key (Grades 8–9)
+- **Description** (496/500): Free pythagoras’ theorem worksheets in one click, at three levels (Bronze: The hypotenuse; Silver: A shorter side, rectangle diagonals; Gold: Word problems, coordinates, converse). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: A right-angled triangle has shorter sides 10 m and 9 m. Find the length of the hypotenuse, x. Give your answer to 1 decimal place: 13.5 m. Grades 8–9. MYP Years 3–4, GCSE.
+- **Link:** https://learnlattice.org/worksheets/geometry/pythagoras/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=pythagoras-1
+- **Alt text:** Pythagoras’ theorem worksheet generator: a bronze, silver and gold question with answers, for example A right-angled triangle has shorter sides 10 m and 9 m. Find the length of the hypotenuse, x. Give your answer to 1 decimal place: 13.5 m
+- **Boards:** Free maths worksheets with answer keys; Pythagorean theorem; Middle school geometry; MYP Mathematics
+
+### pythagoras-2.png
+
+![Worked example in steps: A right-angled triangle has shorter sides 7 m and 24 m. Find the length of the hypotenuse, x: 25 m, with the common mistake 7 m](../../static/img/pins/pythagoras-2.png)
+
+- **Title** (74/100): Square, Add, Square Root: Worked Example and a Common Mistake (Grades 8–9)
+- **Description** (439/500): Square, add, square root: a worked example, step by step. A right-angled triangle has shorter sides 7 m and 24 m. Find the length of the hypotenuse, x: 25 m. A common mistake is 7 m. The online mode explains why. From a free pythagoras’ theorem worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 8–9. Pythagorean theorem, hypotenuse, right triangles, distance formula, converse of Pythagoras.
+- **Link:** https://learnlattice.org/worksheets/geometry/pythagoras/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=pythagoras-2
+- **Alt text:** Worked example in steps: A right-angled triangle has shorter sides 7 m and 24 m. Find the length of the hypotenuse, x: 25 m, with the common mistake 7 m
+- **Boards:** Free maths worksheets with answer keys; Pythagorean theorem; Middle school geometry; MYP Mathematics

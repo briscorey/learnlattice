@@ -321,6 +321,28 @@ evaluates every question with its own BigInt parser and reads every SVG number l
 jumps chained from the start dot to the answer dot, split at zero, labelled with their signed size; it also counts
 the zero-pair counters, the highlighted cell of the sign table and the rows of the × pattern.
 
+**Circles** (`circles.js`, Geometry branch, pages under `/worksheets/geometry/`): decimal answers are marked to 1
+decimal place (the question says so): a correct rounding at the places typed counts (31.4, 31.42), and so do more
+places that still round to the answer (31.41); a whole number for x.0 counts (8 for 8.0). "In terms of π" answers
+are read as a + bπ (`36π`, `36pi`, `5π + 10`, `10 + 5pi`, `25π/4`, `6.25π`); a decimal there, or π in a 1 dp answer,
+gets a parse message (not a wrong try). Units optional (cm, cm², cm2, sq cm). Named hints: the diameter used as the
+radius, πr without the 2, the area for the circumference and back, r² as r × 2, (πr)², the whole circle for a half or
+a quarter, a perimeter without its straight edges or with one radius, r² for r, d for r, ÷ 2 for ÷ π, one turn of a
+wheel, 3.14 or 22/7 when not accurate enough, rounding. Questions too close to a rounding boundary are not made.
+`tests/worksheets-circles.test.js` recomputes every answer in BigInt decimals with π to 39 places, reads every shape
+back (circle, semicircle or quarter circle; the radius or diameter drawn the right length from or through the centre
+and labelled with the question's value; the unknown dashed; the label inside for working backwards), every
+perimeter picture's curved and straight labels, and the rounding line's first four decimal places.
+**Pythagoras** (`pythagoras.js`, Geometry branch): lengths with units optional, the same 1 dp rule; whole-number and
+half answers (13, 8.5) need no rounding and the question then says nothing about it; √117 gets "work it out on your
+calculator"; "is it right-angled?" takes yes or no. Triangles are turned and flipped and drawn to scale unless one
+leg is over 4 times the other ("not drawn to scale"). Named hints: the sides added, x² for x, the squares subtracted
+for the hypotenuse or added for a shorter side, 5² as 5 × 2, across and up added, the coordinates added, the ladder
+or kite string not taken as the hypotenuse, rounding. `tests/worksheets-pythagoras.test.js` recomputes every answer
+with BigInt square roots and reads back every triangle (right angle at the marked vertex, hypotenuse joining the
+ends, labels, the unknown dashed, to scale or marked), every grid (A and B at their coordinates from the axes) and
+the squares on the sides (areas and sizes).
+
 ## Front-matter switches honoured by the templates
 
 | Key | Effect |

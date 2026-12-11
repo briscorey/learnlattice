@@ -59,7 +59,7 @@ function readQ(t) {
 // read a triangle: sides {0,1,2: {p, q, cls}} and labels
 function readTri(svg) {
   const sides = {}, labs = {};
-  for (const l of svg.matchAll(/<line class="wpy-s(\d)( wpy-un)?" x1="([-\d.]+)" y1="([-\d.]+)" x2="([-\d.]+)" y2="([-\d.]+)"\/><text class="wpy-t(\d)( wpy-tu)?" x="[-\d.]+" y="[-\d.]+">([^<]+)<\/text>/g))
+  for (const l of svg.matchAll(/<line class="wpy-s(\d)( wpy-un)?" x1="([-\d.]+)" y1="([-\d.]+)" x2="([-\d.]+)" y2="([-\d.]+)"\/><text class="wpy-t(\d)( wpy-tu)?" x="[-\d.]+" y="[-\d.]+"(?: text-anchor="(?:start|end)")?>([^<]+)<\/text>/g))
     sides[l[1]] = { p: [+l[3], +l[4]], q: [+l[5], +l[6]], un: !!l[2], lab: l[9], tu: !!l[8], same: l[1] === l[7] };
   const ra = svg.match(/<path class="wpy-ra" d="M([-\d.]+),([-\d.]+)L([-\d.]+),([-\d.]+)L([-\d.]+),([-\d.]+)"\/>/);
   return { sides, ra: ra && ra.slice(1).map(Number), ns: /not drawn to scale/.test(svg), rect: /wpy-rc/.test(svg), ground: /wpy-gr/.test(svg) };

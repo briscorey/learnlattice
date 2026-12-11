@@ -1,0 +1,56 @@
+# Worked examples on the Pythagoras generator page. The generated questions are checked by
+# tests/worksheets-pythagoras.test.js; these pin the page text.
+- page: worksheets/geometry/pythagoras
+  what: "Example 1: 5, 12 → 13"
+  compute: "math.isqrt(5 ** 2 + 12 ** 2)"
+  expect: "13"
+  contains: ["x² = 5² + 12² = 25 + 144 = 169", "x = √169 = **13 cm**"]
+- page: worksheets/geometry/pythagoras
+  what: "Example 2: 6, 9 → √117 ≈ 10.8 (slips 15 and 117)"
+  compute: "math.sqrt(6 ** 2 + 9 ** 2)"
+  fmt: ".1f"
+  expect: "10.8"
+  contains: ["x² = 36 + 81 = 117", "x = √117 = 10.8166… ≈ **10.8 cm**", "**Common mistake:** 15 cm", "**Common mistake:** 117"]
+- page: worksheets/geometry/pythagoras
+  what: "Example 3: hypotenuse 13, side 5 → 12; hypotenuse 10, side 7 → √51 ≈ 7.1 (adding gives 12.2)"
+  compute: "math.sqrt(10 ** 2 - 7 ** 2)"
+  fmt: ".1f"
+  expect: "7.1"
+  contains: ["x² = 13² − 5² = 169 − 25 = 144, so x = √144 = **12 cm**", "x² = 100 − 49 = 51, so x = √51 = 7.1414… ≈ **7.1 cm**", "**Common mistake:** 12.2 cm"]
+- page: worksheets/geometry/pythagoras
+  what: "Example 3 slip: √(10² + 7²) = 12.2"
+  compute: "math.sqrt(10 ** 2 + 7 ** 2) if math.isqrt(169 - 25) == 12 else 0"
+  fmt: ".1f"
+  expect: "12.2"
+- page: worksheets/geometry/pythagoras
+  what: "Example 4: rectangle 8 by 5 → √89 ≈ 9.4"
+  compute: "math.sqrt(8 ** 2 + 5 ** 2)"
+  fmt: ".1f"
+  expect: "9.4"
+  contains: ["d² = 64 + 25 = 89, so d = √89 = 9.4339… ≈ **9.4 cm**"]
+- page: worksheets/geometry/pythagoras
+  what: "Example 5: ladder 5 m, foot 1.5 m → √22.75 ≈ 4.8 (adding gives 5.2); walk 8 N 15 E → 17"
+  compute: "math.sqrt(5 ** 2 - 1.5 ** 2)"
+  fmt: ".1f"
+  expect: "4.8"
+  contains: ["h² = 5² − 1.5² = 25 − 2.25 = 22.75, so h = √22.75 = 4.7697… ≈ **4.8 m**", "d² = 64 + 225 = 289, so d = √289 = **17 km**", "**Common mistake:** 5.2 m"]
+- page: worksheets/geometry/pythagoras
+  what: "Example 5 slip: √(25 + 2.25) = 5.2; the walk"
+  compute: "math.sqrt(5 ** 2 + 1.5 ** 2) if math.isqrt(8 ** 2 + 15 ** 2) == 17 else 0"
+  fmt: ".1f"
+  expect: "5.2"
+- page: worksheets/geometry/pythagoras
+  what: "Example 6: A(2, −1) to B(7, 11) is 13 (adding gives 17); A(−3, 4) to B(3, −2) is √72 ≈ 8.5"
+  compute: "math.isqrt((7 - 2) ** 2 + (11 - (-1)) ** 2)"
+  expect: "13"
+  contains: ["Across: 7 − 2 = 5. Up: 11 − (−1) = 12.", "AB² = 5² + 12² = 25 + 144 = 169, so AB = √169 = **13**", "AB² = 36 + 36 = 72 and AB = √72 = 8.4852… ≈ **8.5**", "**Common mistake:** 17"]
+- page: worksheets/geometry/pythagoras
+  what: "Example 6: √72"
+  compute: "math.hypot(3 - (-3), -2 - 4)"
+  fmt: ".1f"
+  expect: "8.5"
+- page: worksheets/geometry/pythagoras
+  what: "Example 7: 9, 12, 15 is right-angled (81 + 144 = 225); 8, 14, 17 is not (260 ≠ 289)"
+  compute: "9 ** 2 + 12 ** 2 if 9 ** 2 + 12 ** 2 == 15 ** 2 and 8 ** 2 + 14 ** 2 == 260 and 17 ** 2 == 289 else 0"
+  expect: "225"
+  contains: ["9² + 12² = 81 + 144 = 225 and 15² = 225", "8² + 14² = 64 + 196 = 260 but 17² = 289"]
