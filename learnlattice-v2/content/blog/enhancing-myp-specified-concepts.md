@@ -67,7 +67,7 @@ Look at your existing unit planner. Ignore the key/related labels for a moment. 
 
 ### Step 2: Select 1-3 Specified Concepts That Genuinely Fit
 
-Resist the temptation to tag every possible concept. A unit driven by two well-chosen concepts is more coherent than one tagged with five. The concepts should appear in your inquiry question, your assessment tasks, and your teaching — not just in the planner header.
+Resist the temptation to tag every possible concept. A unit driven by two well-chosen concepts is more coherent than one tagged with five. The concepts should appear in your inquiry question, your assessment tasks, and your teaching, not just in the planner header.
 
 **Test:** If you removed the concept from your unit, would the inquiry fundamentally change? If yes, it belongs. If the unit would proceed identically without it, the concept is decorative, not functional.
 
@@ -77,12 +77,12 @@ Start drafting each Statement of Inquiry as a plain statement of understanding (
 
 **Before:** "Generalisation of patterns through logical reasoning allows us to make predictions about unknown cases." (Concepts forced into a sentence.)
 
-**After:** "You have tested five cases and found a rule. Is that enough to be certain — or could the pattern break?" (Concepts — generalisation, patterns, logic — embedded in the question itself.)
+**After:** "You have tested five cases and found a rule. Is that enough to be certain, or could the pattern break?" (Concepts: generalisation, patterns, logic, embedded in the question itself.)
 
 ## Frequently Asked Questions
 
 **Do I need to rewrite all my units?**
-Not immediately. The conceptual content of your units does not change — only the labelling system. You can transition units gradually between now and first teaching in September 2028.
+Not immediately. The conceptual content of your units does not change, only the labelling system. You can transition units gradually between now and first teaching in September 2028.
 
 **Will my existing resources still work?**
 Yes. A Criterion B investigation about pattern generalisation works identically whether the concept is labelled "related concept: generalisation" or "specified concept: generalisation." The student experience is unchanged.
@@ -95,8 +95,8 @@ eAssessment tasks will be aligned to the specified concepts for each subject. Th
 
 ## Resources for the Transition
 
-- [Statement of Inquiry: Meaning, Formula and 40 Examples](/statement-of-inquiry/) — a visual guide, builder and checker, with 40 Maths and Science examples
-- [Enhancing the MYP: What Actually Changes](/blog/enhancing-the-myp-what-changes/) — the full overview
+- [Statement of Inquiry: Meaning, Formula and 40 Examples](/statement-of-inquiry/): a visual guide, builder and checker, with 40 Maths and Science examples
+- [Enhancing the MYP: What Actually Changes](/blog/enhancing-the-myp-what-changes/): the full overview
 - [From Statements of Inquiry to Inquiry Questions](/blog/enhancing-myp-inquiry-questions/). 20 before-and-after examples
-- [MYP Mathematics Criterion B Guide](/blog/myp-math-criterion-b-complete-guide/) — today's criterion, in force until the new guides
-- [MYP Sciences Criterion B Guide](/blog/myp-science-criterion-b-complete-guide/) — today's criterion; see the [criteria crosswalk](/enhanced-myp/#crosswalk) for what is reported to change
+- [MYP Mathematics Criterion B Guide](/blog/myp-math-criterion-b-complete-guide/): today's criterion, in force until the new guides
+- [MYP Sciences Criterion B Guide](/blog/myp-science-criterion-b-complete-guide/): today's criterion; see the [criteria crosswalk](/enhanced-myp/#crosswalk) for what is reported to change

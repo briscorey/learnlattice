@@ -404,7 +404,7 @@ Students meet the idea of a p-value and significance through simulation, without
 
 **Checkpoint 2:** After Part A: "You identified the manipulation. Now explain why it works. What assumption is the designer hoping the reader makes?" This moves students from identification to mechanism.
 
-**Checkpoint 3:** After Part B: "Your friend says: 'Mean and median are just two different ways of saying average.' Is that accurate? What's important to add?" This pushes students toward understanding when to use which measure.
+**Checkpoint 3:** After Part B: "Your friend says: 'Mean and median are just two different ways of saying average.' Is that accurate? What's important to add?" This pushes students towards understanding when to use which measure.
 
 ---
 

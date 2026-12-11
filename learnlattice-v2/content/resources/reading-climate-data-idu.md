@@ -155,19 +155,25 @@ Plot the temperature anomaly for each decade from 1880 to 2020. Calculate the me
 
 ## Tiered Tasks
 
-### Part A: Criterion C (Levels 1-4)
+**How this task is assessed:** the whole task is assessed against the criteria below, each on the full 0 to 8 band. The parts are tiers of challenge, not separate assessments or level caps: every student is marked on the same strands of each criterion, and the later parts give students the chance to show the higher-level descriptors.
+
+- **Criterion B, Investigating patterns:** selecting and applying problem-solving techniques; describing patterns as general rules; verifying and justifying the rules.
+- **Criterion C, Communicating:** mathematical language; forms of representation; moving between forms; coherent reasoning; organising the work logically.
+- **Criterion D, Applying mathematics in real-life contexts:** identifying the relevant elements; selecting strategies; applying them to reach a solution; the degree of accuracy; whether the answer makes sense in context.
+
+### Part A: Getting started
 
 1. Create a clear, labelled line graph of decade-average temperature anomalies from 1880 to 2020
 2. Add a title, axis labels with units, and a line of best fit
 3. Describe the overall trend in 2-3 sentences
 
-### Part B: Criterion B (Levels 3-6)
+### Part B: Building up
 
 1. Calculate the rate of warming for three periods: 1880-1940, 1940-1980, 1980-2020
 2. Is the rate of warming increasing, decreasing, or staying the same?
 3. If the current rate continues, predict the anomaly in 2050. State your assumption.
 
-### Part C: Criterion D (Levels 5-8)
+### Part C: Going further
 
 A climate sceptic says: "The climate has always changed. There's nothing unusual about the current warming."
 

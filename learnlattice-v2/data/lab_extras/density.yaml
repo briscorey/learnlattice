@@ -12,7 +12,7 @@ sample:
   look_for:
     - "Objects with density below 1.00 g/cm³ float in water; denser ones sink."
     - "The rubber stopper sinks in water but floats in salt water (1.20 g/cm³)."
-    - "The steel bolt is lightest by volume but the densest: mass alone does not decide."
+    - "The steel bolt has the smallest volume but the greatest density: size alone does not decide."
 differentiation:
   support:
     - "Density = mass ÷ volume. Try the wood first: 24.0 ÷ 48."

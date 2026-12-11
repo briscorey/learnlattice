@@ -43,7 +43,11 @@
     <p><b>{{ $labs }}</b> of <b>{{ $goal }}</b> labs built</p>
   </div>
   <div class="sup-bar" role="img" aria-label="{{ $labs }} of {{ $goal }} labs built"><i style="width:{{ $pct }}%"></i></div>
-  <p class="sup-next">Coming next: antacid and indigestion, gas pressure, hot and cold packs, inheritance, natural selection and energy on a ramp.</p>
+  {{- $built := slice -}}
+  {{- range where .Site.RegularPages "Section" "labs" }}{{ $built = $built | append .File.ContentBaseName }}{{ end -}}
+  {{- $todo := slice -}}
+  {{- range (site.Data.lab_roadmap.next | default slice) }}{{ if not (in $built .slug) }}{{ $todo = $todo | append .name }}{{ end }}{{ end -}}
+  {{- with $todo }}<p class="sup-next">Coming next: {{ delimit . ", " " and " }}.</p>{{ end }}
 </section>
 
 <section class="sup-tiers">

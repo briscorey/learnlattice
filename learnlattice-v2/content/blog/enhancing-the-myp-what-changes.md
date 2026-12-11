@@ -35,7 +35,7 @@ If you teach the current MYP well, most of what you do will still work. The chan
 
 **What this means in practice:** You no longer need to identify a separate "key concept" and "related concept" for every unit. Instead, you select from the specified concepts list for your subject group. The distinction between key and related is gone. Schools can also add their own concepts to the list if the specified ones do not capture something important in their context.
 
-**What stays the same:** Concept-based teaching remains central to the MYP. You still need to identify concepts that drive your unit. The pedagogical approach — using concepts as a lens for inquiry rather than as content to be memorised — is unchanged.
+**What stays the same:** Concept-based teaching remains central to the MYP. You still need to identify concepts that drive your unit. The pedagogical approach (using concepts as a lens for inquiry rather than as content to be memorised) is unchanged.
 
 **What to do now:** Nothing dramatic. If you currently use key and related concepts thoughtfully in your units, the transition is mostly a relabelling exercise. The important shift is philosophical: you have more freedom to choose concepts that genuinely fit your unit rather than forcing a prescribed key concept into a unit where it does not naturally belong.
 
@@ -43,17 +43,17 @@ For mathematics teachers, concepts like *patterns*, *relationships*, *change*, *
 
 ## Change 2: The Statement of Inquiry Is Being Replaced
 
-**What is changing:** The Statement of Inquiry — that sentence teachers have been crafting (and agonising over) since 2014. is being replaced with greater flexibility. In the beta materials, teachers could express the unit's central inquiry as either an **inquiry question** or an **inquiry statement**, without having to name concepts in the wording. Reports from the 2026 conferences now describe this element as a **central idea**: a plain statement of what students will come to understand. Treat the exact name and format as provisional until February 2028.
+**What is changing:** The Statement of Inquiry, the sentence teachers have been crafting (and agonising over) since 2014, is being replaced with greater flexibility. In the beta materials, teachers could express the unit's central inquiry as either an **inquiry question** or an **inquiry statement**, without having to name concepts in the wording. Reports from the 2026 conferences now describe this element as a **central idea**: a plain statement of what students will come to understand. Treat the exact name and format as provisional until February 2028.
 
 **What this means in practice:** This is the change that will generate the most relief in staffrooms worldwide. The Statement of Inquiry was widely acknowledged as one of the most confusing and frustrating elements of MYP unit planning, particularly for teachers working in their additional language. Sentences like "The relationship between form and function determines how systems process change" were technically compliant but often pedagogically meaningless.
 
 If you are still writing statements of inquiry for current units, our [statement of inquiry guide](/statement-of-inquiry/) has a visual formula, a builder, a checker and 40 Maths and Science examples.
 
-Under the new guidance, you could instead write: "How does the shape of a container affect how much it holds — and why does nature seem to prefer certain shapes?" This is clearer for students, easier for teachers, and more genuinely inquiry-driving.
+Under the new guidance, you could instead write: "How does the shape of a container affect how much it holds, and why does nature seem to prefer certain shapes?" This is clearer for students, easier for teachers, and more genuinely inquiry-driving.
 
-**What stays the same:** Units still need a central inquiry focus. The purpose — giving students a meaningful question to investigate across the unit — has not changed. What has changed is that you have freedom to express it in whatever form works best for your students and your context.
+**What stays the same:** Units still need a central inquiry focus. The purpose (giving students a meaningful question to investigate across the unit) has not changed. What has changed is that you have freedom to express it in whatever form works best for your students and your context.
 
-**What to do now:** Start experimenting. Take your existing Statements of Inquiry and try rewriting them as questions. If the question is genuinely interesting to students — something they would actually want to investigate — you are on the right track. If it sounds like something only an IB coordinator would care about, rewrite it until a 13-year-old would want to know the answer.
+**What to do now:** Start experimenting. Take your existing Statements of Inquiry and try rewriting them as questions. If the question is genuinely interesting to students, something they would actually want to investigate, you are on the right track. If it sounds like something only an IB coordinator would care about, rewrite it until a 13-year-old would want to know the answer.
 
 **Example conversions for mathematics:**
 
@@ -74,7 +74,7 @@ Better inquiry question: "You have checked five examples. Is that enough to be s
 The contextual lenses encourage specificity. A statistics unit with the global context "Fairness and Development" might be framed:
 - **Individual lens:** "How do I evaluate whether a claim in my social media feed is statistically valid?"
 - **Local lens:** "Is the distribution of green space in our city equitable across different neighbourhoods?"
-- **Global lens:** "How do countries use GDP per capita to compare wealth — and what does the number hide?"
+- **Global lens:** "How do countries use GDP per capita to compare wealth, and what does the number hide?"
 
 Each lens generates a different inquiry question, different data sources, and different Criterion D discussions. The same mathematical content (measures of central tendency, data representation) serves all three.
 
@@ -86,11 +86,11 @@ Each lens generates a different inquiry question, different data sources, and di
 
 **What is changing:** "Service as Action" is being rebranded as "Community Engagement." The shift is intended to broaden the scope beyond traditional service activities and give schools more flexibility in how they connect learning to community.
 
-**What this means in practice:** For most mathematics and science teachers, this change has minimal impact on daily classroom practice. The requirement for students to engage with their community is not new — what is new is the explicit framing that community engagement can take many forms, including advocacy, awareness-raising, investigation, and action, not just traditional volunteer service.
+**What this means in practice:** For most mathematics and science teachers, this change has minimal impact on daily classroom practice. The requirement for students to engage with their community is not new; what is new is the explicit framing that community engagement can take many forms, including advocacy, awareness-raising, investigation, and action, not just traditional volunteer service.
 
 A mathematics unit where students analyse local traffic data and present findings to the city council is community engagement. A science unit where students test school air quality and share results with the administration is community engagement. These were always valid under the MYP framework, but the new language makes this explicit.
 
-**What stays the same:** The MYP Community Project (Year 3 or 4) remains. The expectation that students demonstrate community engagement across the programme remains. The change is primarily linguistic and philosophical — broadening what "counts."
+**What stays the same:** The MYP Community Project (Year 3 or 4) remains. The expectation that students demonstrate community engagement across the programme remains. The change is primarily linguistic and philosophical, broadening what "counts."
 
 ## What About Assessment Criteria?
 
@@ -112,13 +112,13 @@ None of this applies yet. Today's criteria A to D, the 1 to 8 achievement levels
 
 ## The Bottom Line
 
-The Enhanced MYP is not a revolution. It is a thoughtful loosening of constraints that were widely experienced as too rigid. The core of the programme — concept-based inquiry, criterion-referenced assessment, approaches to learning — remains intact. What changes is the *how*: more flexibility in how you express concepts, a plainer way to state what students will understand, and a new set of themes in place of global contexts.
+The Enhanced MYP is not a revolution. It is a thoughtful loosening of constraints that were widely experienced as too rigid. The core of the programme (concept-based inquiry, criterion-referenced assessment, approaches to learning) remains intact. What changes is the *how*: more flexibility in how you express concepts, a plainer way to state what students will understand, and a new set of themes in place of global contexts.
 
 If you teach the MYP well now, you will teach the Enhanced MYP well. The changes reward the teachers who were already asking good questions, choosing meaningful contexts, and using concepts as genuine thinking tools rather than compliance checkboxes.
 
 ## Further Reading on LearnLattice
 
-- [Specified Concepts for MYP Maths and Sciences: A Practical Guide](/blog/enhancing-myp-specified-concepts/) — detailed look at the new concept lists and how to use them
-- [From Statements of Inquiry to Inquiry Questions: 20 Before-and-After Examples](/blog/enhancing-myp-inquiry-questions/) — practical conversion examples
-- [Individual, Local and Global Lenses](/blog/enhancing-myp-contextual-lenses/) — a beta idea that is still a great planning habit
-- [The Enhanced MYP hub](/enhanced-myp/) — living timeline, criteria crosswalk and statement-to-central-idea converter
+- [Specified Concepts for MYP Maths and Sciences: A Practical Guide](/blog/enhancing-myp-specified-concepts/): detailed look at the new concept lists and how to use them
+- [From Statements of Inquiry to Inquiry Questions: 20 Before-and-After Examples](/blog/enhancing-myp-inquiry-questions/): practical conversion examples
+- [Individual, Local and Global Lenses](/blog/enhancing-myp-contextual-lenses/): a beta idea that is still a great planning habit
+- [The Enhanced MYP hub](/enhanced-myp/): living timeline, criteria crosswalk and statement-to-central-idea converter

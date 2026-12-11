@@ -131,13 +131,18 @@ The Slow Race forces students to think about this relationship from an unusual d
 
 ## Tiered Tasks
 
-### Part A (Criterion C): Communicating (Levels 1-4)
+**How this task is assessed:** the whole task is assessed against the criteria below, each on the full 0 to 8 band. The parts are tiers of challenge, not separate assessments or level caps: every student is marked on the same strands of each criterion, and the later parts give students the chance to show the higher-level descriptors.
+
+- **Criterion B, Investigating patterns:** selecting and applying problem-solving techniques; describing patterns as general rules; verifying and justifying the rules.
+- **Criterion C, Communicating:** mathematical language; forms of representation; moving between forms; coherent reasoning; organising the work logically.
+
+### Part A: Getting started
 
 1. Calculate your average speed in the Slow Race using \\(\text{speed} = \frac{\text{distance}}{\text{time}}\\).
 2. If you walked the same distance at double the speed, how long would it take? Show your working.
 3. Draw a distance-time graph for a person walking at constant speed.
 
-### Part B (Criterion B): Investigating patterns (Levels 3-6)
+### Part B: Building up
 
 A toy car rolls down ramps of different angles. For each angle:
 - Measure the distance the car travels after leaving the ramp
@@ -146,7 +151,7 @@ A toy car rolls down ramps of different angles. For each angle:
 
 Do this for 5 different ramp angles. Record your data in a table. Describe the pattern between ramp angle and speed. State a general rule.
 
-### Part C (Criterion B): Justification (Levels 5-8)
+### Part C: Going further (justifying the rule)
 
 A student says: "A car that travels 100 km in 2 hours was going at 50 km/h the entire time." Explain why this statement might be wrong. What additional information would you need to know whether the car's speed was actually constant?
 

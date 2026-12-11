@@ -149,7 +149,7 @@ This is where Criterion D comes alive. Discuss:
 
 **3-Act Structure:** Act 1 creates intellectual need (estimation). Act 2 gives students agency over what information they request. Act 3 validates and then complicates.
 
-**MYP Criterion D Connection:** The task requires students to apply proportional reasoning in a real-world context and evaluate the limitations of their mathematical model. The sequel questions push toward levels 7-8 by asking students to reflect on model accuracy.
+**MYP Criterion D Connection:** The task requires students to apply proportional reasoning in a real-world context and evaluate the limitations of their mathematical model. The sequel questions push towards levels 7-8 by asking students to reflect on model accuracy.
 
 **MYP Criterion C Connection:** The two solution methods (direct proportional reasoning vs. volume rate calculation) provide an opportunity to discuss which communication approach is clearer.
 

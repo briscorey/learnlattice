@@ -208,7 +208,7 @@ Students often learn indicators as a list of colours to memorise. Here each indi
 
 The colour-change ranges of six common indicators are in Table A on the task sheet.
 
-**Why it matters: the ocean.** NOAA reports that since the industrial revolution the pH of surface ocean water [has fallen by about 0.1, roughly a 30 percent increase in acidity](https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification). A fall of exactly 0.1 multiplies the hydrogen ions by \\( 10^{0.1} \approx 1.26 \\), a 26% increase; the measured fall is slightly more than 0.1, which is why NOAA rounds to about 30%. Shell-building animals such as oysters and corals find it harder to build shells in more acidic water.
+**Why it matters: the ocean.** NOAA reports that since the industrial revolution the pH of surface ocean water [has fallen by about 0.1, roughly a 30 per cent increase in acidity](https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification). A fall of exactly 0.1 multiplies the hydrogen ions by \\( 10^{0.1} \approx 1.26 \\), a 26% increase; the measured fall is slightly more than 0.1, which is why NOAA rounds to about 30%. Shell-building animals such as oysters and corals find it harder to build shells in more acidic water.
 
 ## Student Task Sheet
 

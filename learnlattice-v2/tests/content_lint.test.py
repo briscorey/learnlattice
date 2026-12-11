@@ -165,6 +165,15 @@ class ContentLintTest(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_criterion_level_cap(self):
+        code, out = run("resources/level-cap.md")
+        self.assertEqual(code, 1, out)
+        self.assertIn("criterion-level-cap", rules_hit(out, "resources/level-cap.md"))
+        self.assertIn("level-cap.md:13:", out)
+        self.assertIn("level-cap.md:15:", out)
+        self.assertNotIn("level-cap.md:17:", out)
+        self.assertNotIn("level-cap.md:19:", out)
+
     def test_good_page_is_clean(self):
         code, out = run("resources/good.md")
         self.assertEqual(code, 0, out)
@@ -196,6 +205,35 @@ class ContentLintTest(unittest.TestCase):
         self.assertNotIn("Criterion B has three strands' but", out)
         self.assertIn("summary_card step has 15 words", out)
         self.assertIn("summary_card.level_top is missing", out)
+
+    def test_static_explainers_are_linted(self):
+        """static/interactives/*.html: visible text and JS strings get the house-style rules (CON-01, CON-15)."""
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = cl.main(["--root", FIX, os.path.join(FIX, "static", "interactives", "bad.html")])
+        out = buf.getvalue()
+        self.assertEqual(code, 1, out)
+        for want in ("'No. it' in: No. it sinks", "'. strong' in: Your stomach acid", "(fragment starts with '. ')",
+                     "'. the' in: Acidic. the lower", "kinetic energy converts to force"):
+            self.assertIn(want, out)
+        em = [ln for ln in out.splitlines() if "static/interactives/bad.html" in ln and "—" in ln]
+        self.assertEqual(len(em), 2, out)  # one in a text node, one written — in a script string
+
+    def test_static_explainer_clean_and_no_false_positives(self):
+        """Variables ("b = blue", "x = 4"), regex literals, comments, <br> breaks and ${} are not damage."""
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = cl.main(["--root", FIX, os.path.join(FIX, "static", "interactives", "good.html")])
+        out = buf.getvalue()
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("good.html", out)
+
+    def test_static_text_units(self):
+        """JS strings are unescaped and code is not mistaken for text."""
+        with open(os.path.join(FIX, "static", "interactives", "bad.html"), encoding="utf-8") as fh:
+            units = cl.static_text_units(fh.read())
+        self.assertTrue(any("—only transferred" in t for _, t in units))
+        self.assertFalse(any("getElementById" in t for _, t in units))
 
     def test_maths_guide_wording(self):
         code, out = run("assessment/criterion-c.md")

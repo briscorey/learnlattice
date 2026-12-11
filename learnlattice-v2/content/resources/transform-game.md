@@ -30,6 +30,10 @@ reasoning_branch: "Spatial reasoning"
 game_url: "/games/transform.html?embed=1"
 seo_title: "Transform! Transformations Game (Grades 6–8) | LearnLattice"
 seo_description: "Identify, apply, and describe geometric transformations. Visual grid-based game covering translations, reflections, and rotations."
+key-concepts:
+  - "Form"
+global-contexts:
+  - "Personal and Cultural Expression"
 ---
 A 4-stage geometry transformations game with interactive coordinate grids:
 

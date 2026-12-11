@@ -31,8 +31,8 @@ duration: "1 lesson"
 owner_review: true
 hook: "You play against the Tax Collector. Claim any number 1-20, but the tax collector gets ALL its remaining factors. Can you keep more than the tax collector?"
 warmup: "List all factors of 12. Now list all factors of 13. Which number is 'cheaper' to claim?"
-seo_title: "The Tax Collector Math Problem: Thinking Task (Grades 6–7)"
-seo_description: "The Tax Collector math problem as a Building Thinking Classrooms task: claim numbers 1–20, the tax collector takes the factors. Rules, the optimal score and MYP Criterion B notes."
+seo_title: "The Tax Collector Maths Problem: Thinking Task (Grades 6–7)"
+seo_description: "The Tax Collector maths problem as a Building Thinking Classrooms task: claim numbers 1–20, the tax collector takes the factors. Rules, the optimal score and MYP Criterion B notes."
 teacher_moves:
   - title: "Play a round against the class first"
     description: "You are the Tax Collector, the class claims numbers. Let them make the classic mistake (claiming 20 or 18 first) and keep a running score on the board. Losing badly to the teacher is the best motivation for a strategy."

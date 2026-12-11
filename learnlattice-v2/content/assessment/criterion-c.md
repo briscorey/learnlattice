@@ -30,7 +30,7 @@ These bands paraphrase the MYP Year 3 descriptors; Years 1 and 5 use the same st
 
 Many students can solve problems correctly but cannot explain their thinking. Criterion C rewards the student who writes clearly, labels their axes, defines their variables, and structures their argument logically, even if their mathematical answer is less sophisticated than a peer who scribbles the right formula without explanation.
 
-This makes Criterion C especially important for multilingual learners. A student who communicates mathematical ideas clearly in their second language is demonstrating a genuine skill. Our resources include [sentence starters and communication scaffolds](/eal/) designed specifically for EAL students working toward Criterion C.
+This makes Criterion C especially important for multilingual learners. A student who communicates mathematical ideas clearly in their second language is demonstrating a genuine skill. Our resources include [sentence starters and communication scaffolds](/eal/) designed specifically for EAL students working towards Criterion C.
 
 ## Common Weaknesses in Criterion C
 

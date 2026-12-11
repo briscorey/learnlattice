@@ -156,7 +156,7 @@ Your teacher will provide data sets for the case study location (or use the Thre
 | Population served | | | |
 | Electricity generated | | | |
 | Flood deaths per decade | | | |
-| Economic output (¥) | | | |
+| Economic output (€) | | | |
 
 ### Step 3: Evaluate
 
@@ -178,7 +178,7 @@ Strong Criterion D responses:
 
 ## Teaching Notes
 
-The Three Gorges Dam is a strong case study, especially for schools in China, because the data is public. On the cost side: 13 cities, 140 towns and about 1,350 villages partly or fully flooded, roughly 1.3 million people relocated (estimates range from 1.13 to 1.4 million), and a reservoir region that is home to about 6,400 plant species, 57 of them endangered. On the benefit side: 22,500 MW of installed capacity (about 100 TWh a year, a little under 1% of China's electricity demand), flood control and improved navigation. The trade-offs are genuinely complex.
+The Three Gorges Dam is a strong case study because the data is public. On the cost side: 13 cities, 140 towns and about 1,350 villages partly or fully flooded, roughly 1.3 million people relocated (estimates range from 1.13 to 1.4 million), and a reservoir region that is home to about 6,400 plant species, 57 of them endangered. On the benefit side: 22,500 MW of installed capacity (about 100 TWh a year, a little under 1% of China's electricity demand), flood control and improved navigation. The trade-offs are genuinely complex.
 
 Alternatives if you want something smaller-scale: the loss of the baiji (Yangtze river dolphin, declared functionally extinct in 2006), your own city's urban sprawl over the past 30 years (use Google Earth), or any local construction project that replaced green space.
 

@@ -322,7 +322,7 @@ science:
           - "Presents data correctly, with headings and units"
           - "Describes the results accurately, with numbers"
           - "States whether the hypothesis and method were valid, based on the outcome"
-        example: "A student plots a correct bar chart and writes 'as the temperature increased, the dissolving time decreased, so my hypothesis was supported', but gives no scientific reason."
+        example: "A student plots a correct line graph and writes 'as the temperature increased, the dissolving time decreased, so my hypothesis was supported', but gives no scientific reason."
       - level: "5–6"
         label: "Organises; outlines validity"
         ib: "The student correctly collects, organises and presents data, accurately interprets data and describes results using scientific reasoning, outlines the validity of the hypothesis and of the method based on the outcome, and outlines improvements or extensions."

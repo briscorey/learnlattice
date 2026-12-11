@@ -1,6 +1,6 @@
 ---
 title: "Fairness and Development"
-description: "Free MYP resources in the Global Context of Fairness and Development. Equity, justice, and the distribution of resources. Resources explore statistics of inequality, mathematical modelling o"
+description: "Free MYP resources in the Global Context of Fairness and Development: equity, justice and sharing resources, explored through data, modelling and public health."
 ---
 
 ## ⚖️ Fairness and Development

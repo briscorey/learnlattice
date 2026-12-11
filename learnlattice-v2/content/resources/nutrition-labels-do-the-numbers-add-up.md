@@ -422,7 +422,7 @@ Students who bring labels from home can use this table for Part F. The conversio
 
 **On Part C:** the US label is the key teaching moment. Most students get 249 and decide the label is "wrong". The fibre and the rounding together explain it, and students who can say how big the rounding error could be have reached the top of strand iv.
 
-**EAL adaptation:** provide a bilingual label (many products sold in China have Chinese and English), colour-code nutrients consistently, and let students annotate in their first language.
+**EAL adaptation:** provide a bilingual label (many products carry labels in two languages), colour-code nutrients consistently, and let students annotate in their first language.
 
 **Using it as a summative:** run Parts A and B in lesson 1 with discussion allowed, then Parts C to E individually in lesson 2. For a Grade 7 class using Year 3 descriptors, the wording changes to "authentic real-life situation" and strand v becomes "explain".
 

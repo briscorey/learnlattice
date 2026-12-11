@@ -46,7 +46,7 @@ teacher_moves:
     lead them to it.'
 - title: Predict then verify
   description: 'After students find the formula, ask: ''Predict the angle sum for a 20-sided polygon. Now predict for a 100-sided polygon. What would happen as n approaches infinity?'' This stretches thinking
-    toward limits.'
+    towards limits.'
 hook: "Every triangle's angles add up to 180°. What about a pentagon, a decagon or a 100-sided polygon? Find the rule, then prove it works for every polygon."
 warmup: 'Draw any quadrilateral, tear off its four corners and fit them together at a point. What do you notice? What do you wonder? Give 2 minutes for pair discussion.'
 timeline: '0–8 min: Warm-up, tear the corners off a quadrilateral. | 8–20 min: Questions (a) and (b), find and tabulate the angle sums. | 20–30 min: Questions (c) and (d), the rule and predictions. | 30–42 min: Question (e), justify the rule. | 42–50 min: Self-assess against the rubric.'

@@ -62,13 +62,17 @@ The responses (in hours) were:
 
 2, 4, 1, 3, 5, 2, 6, 3, 2, 1, 4, 3, 7, 2, 3, 1, 4, 2, 3, 5, 2, 3, 8, 1, 3, 4, 2, 3, 6, 2
 
-### Part A: Organise (Levels 1-4)
+**How this task is assessed:** the whole task is assessed against the criterion below, on the full 0 to 8 band. The parts are tiers of challenge, not separate assessments or level caps: every student is marked on the same strands, and the later parts give students the chance to show the higher-level descriptors.
+
+- **Criterion C, Communicating:** mathematical language; forms of representation; moving between forms; coherent reasoning; organising the work logically.
+
+### Part A: Getting started (organise)
 
 1. Organise the data into a frequency table with the following groups: 0-1 hours, 2-3 hours, 4-5 hours, 6+ hours.
 
 2. Calculate the mean, median, and mode of the raw data. Show your working.
 
-### Part B: Represent (Levels 3-6)
+### Part B: Building up (represent)
 
 3. Create **two different** graphical representations of this data. Choose the types you think are most appropriate.
 
@@ -80,7 +84,7 @@ The responses (in hours) were:
 
 5. Write one sentence explaining why you chose each type of graph. What does each one show that the other does not?
 
-### Part C: Interpret and Communicate (Levels 5-8)
+### Part C: Going further (interpret and communicate)
 
 6. A school newspaper writes: "The average Grade 7 student spends 3 hours on screens every day."
 

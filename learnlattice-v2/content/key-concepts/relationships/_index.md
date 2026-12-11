@@ -1,6 +1,6 @@
 ---
 title: "Relationships"
-description: "Free MYP resources exploring the key concept of Relationships. How elements are connected. In mathematics, relationships appear as functions, equations, and proportions. In science, t"
+description: "Free MYP resources on the key concept of Relationships: functions, equations and proportions in mathematics, and links between variables and causes in science."
 ---
 
 ## 🔗 Relationships

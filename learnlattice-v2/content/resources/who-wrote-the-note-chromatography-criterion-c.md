@@ -1,5 +1,5 @@
 ---
-title: "Who Wrote the Note? Ink Chromatography: MYP Sciences Criterion C (Grades 6–7)"
+title: "Who Wrote the Note? Ink Chromatography: MYP Criterion C (Grades 6–7)"
 date: 2026-12-09
 description: "MYP Sciences Criterion C summative task for Grades 6–7: measure dye spots on three chromatograms, calculate mean distances and Rf values, find the anomaly and decide which pen wrote a mystery note. Rubric, answer key, samples, Word pack."
 hook: "Rosa is sure Black pen A wrote the mystery note: both inks look black. Three chromatograms and eleven Rf values say otherwise, if one bad measurement does not fool you first."

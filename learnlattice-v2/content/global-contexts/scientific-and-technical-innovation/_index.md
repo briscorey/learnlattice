@@ -1,6 +1,6 @@
 ---
 title: "Scientific and Technical Innovation"
-description: "Free MYP resources in the Global Context of Scientific and Technical Innovation. How humans use their understanding of scientific principles to develop new technologies and solve problems. Resources in"
+description: "Free MYP resources in the Global Context of Scientific and Technical Innovation: how people use mathematics and science to invent, engineer and solve problems."
 ---
 
 ## 🔬 Scientific and Technical Innovation

@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   {{- range .Data.Pages -}}
     {{- $dominated := false -}}
-    {{/* Skip tag pages — thin content, waste crawl budget */}}
+    {{/* Skip tag pages: thin content, waste crawl budget */}}
     {{- if and .IsNode (eq .Data.Singular "tag") }}{{ $dominated = true }}{{ end -}}
     {{/* Skip resource_type taxonomy pages */}}
     {{- if and .IsNode (eq .Data.Singular "resource_type") }}{{ $dominated = true }}{{ end -}}

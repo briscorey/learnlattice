@@ -9,7 +9,7 @@ sample:
     - ["Zinc", "Iron(II) sulfate", "1.0", "displacement: iron forms"]
     - ["Copper", "Magnesium sulfate", "0.0", "no reaction"]
   look_for:
-    - "The further apart two metals are in the series, the bigger the temperature rise."
+    - "Bigger differences in reactivity usually give bigger rises, but magnesium in zinc sulfate (+5.5 °C) beats zinc in copper(II) sulfate (+4.0 °C): position in the list is only a rough guide."
     - "Magnesium gives the biggest rises; copper displaces nothing."
     - "Order from the results: magnesium > zinc > iron > copper."
 differentiation:

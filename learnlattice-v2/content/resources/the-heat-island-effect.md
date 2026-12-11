@@ -39,7 +39,7 @@ flagship: true
 download_url: ""
 download_label: "Investigation Pack"
 duration: "2–3 lessons"
-hook: "Two students stand 50 metres apart. One is on the school field. One is on the car park. The thermometer readings differ by 8°C. Same time, same school, same air, so why?"
+hook: "Two students stand 50 metres apart, one on the school field, one on the car park. The car-park surface is 15°C hotter than the grass. Same time, same school, same Sun, so why?"
 warmup: "Before going outside, ask students: Which 5 locations around our school do you predict will be the hottest? The coolest? Rank them. Write predictions on the board. We will test every single one."
 timeline: "0-5 min: Hook, show thermal image of a city (free NASA images). Ask what the colours mean | 5-10 min: Prediction ranking, students rank 8 school locations by expected temperature | 10-35 min: Fieldwork, groups measure temperature at assigned locations (3 readings per spot, 1 minute apart) | 35-45 min: Pool class data, calculate means, create temperature map | 45-50 min: Compare predictions to results, what surprised you?"
 teacher_moves:
@@ -59,7 +59,7 @@ listen_for:
 misconceptions:
   - myth: "Temperature is the same everywhere in a small area"
     why: "Students think of temperature as a property of 'the weather', a single number for a whole city."
-    truth: "Temperature varies dramatically over just a few metres depending on surface type, shade, wind exposure, and proximity to buildings. A school campus can have 10°C+ variation."
+    truth: "Temperature varies over just a few metres depending on surface type, shade, wind and nearby buildings. On a sunny day, ground surfaces across a school campus can differ by 15°C or more. Shaded air temperatures at 1 m differ much less, usually by 1 to 3°C."
   - myth: "Shade makes things cold"
     why: "Students confuse 'cooler than direct sun' with 'cold.'"
     truth: "Shade reduces radiant heating from the sun, but shaded surfaces still warm through convection and conduction. Shaded concrete can still be significantly warmer than shaded grass because of thermal mass differences."
@@ -110,13 +110,13 @@ journal_prompts:
   - "I predicted ___ would be the hottest spot because ___. I was right/wrong because..."
   - "The most interesting thing about the heat island effect is ___ because..."
   - "If I were designing a new school campus, I would ___ to manage temperature because our data showed..."
-parent_summary: "Students conducted a real scientific investigation by measuring temperatures at different locations around the school, car parks, grass, shade, near buildings. They discovered that temperatures can vary by 8-10°C within a small area depending on surface type and vegetation. They learned about the urban heat island effect and connected their findings to real urban planning decisions. This investigation combined science (heat transfer, ecosystems) with mathematics (data collection, averages, graphing) using their own school as the laboratory."
+parent_summary: "Students conducted a real scientific investigation by measuring temperatures at different locations around the school, car parks, grass, shade, near buildings. They discovered that surface temperatures can vary by 15°C or more within a small area depending on surface type and vegetation, while air temperatures vary by a few degrees. They learned about the urban heat island effect and connected their findings to real urban planning decisions. This investigation combined science (heat transfer, ecosystems) with mathematics (data collection, averages, graphing) using their own school as the laboratory."
 quick_check:
   - type: "recall"
     q: "What is albedo?"
     a: "The proportion of light/radiation reflected by a surface. High albedo = reflects more = stays cooler."
   - type: "application"
-    q: "A playground has mean temperature 38°C (range 4°C). A nearby garden has mean 31°C (range 2°C). Which is both cooler and more consistent?"
+    q: "A playground has a mean air temperature of 33°C (range 2°C). A nearby garden has a mean of 31°C (range 1°C). Which is both cooler and more consistent?"
     a: "The garden, it has a lower mean AND a smaller range, meaning temperatures are both lower and more stable."
   - type: "extension"
     q: "Why might heat islands be an equity issue, not just an environmental issue?"
@@ -135,11 +135,11 @@ Two students stand 50 metres apart on your school campus.
 
 One stands on the field. One stands on the car park.
 
-They hold up their thermometers at the same time.
+They point infrared thermometers at the ground at the same time.
 
-**The readings differ by 8°C.**
+**The car-park surface is 15°C hotter than the grass.**
 
-Same moment. Same school. Same air.
+Same moment. Same school. Same Sun.
 
 *So why?*
 
@@ -147,14 +147,14 @@ Same moment. Same school. Same air.
 
 ## Background: What Is the Urban Heat Island Effect?
 
-Cities are hotter than the countryside around them. Not by a little: by **2 to 10°C** on a typical summer day. At night, the difference can be even larger.
+Cities are warmer than the countryside around them. By day the air in a city is often about **1 to 4°C** warmer. The gap is usually biggest at night, when concrete and asphalt give out the heat they stored during the day, and in big cities on calm, clear nights it can be several degrees more. City surfaces such as roofs and roads heat up far more than the air: on a sunny day they can be 20°C or more hotter than the air above them.
 
 This happens because:
 
 | Factor | Natural surface | Urban surface |
 |--------|----------------|---------------|
 | **Albedo** (reflectivity) | Grass reflects ~25% of sunlight | Asphalt reflects only ~5% |
-| **Thermal mass** | Soil releases heat quickly | Concrete stores heat for hours |
+| **Thermal mass** | Grass and moist soil stay cooler because water evaporates from them, so they store less heat | Concrete stores heat for hours and releases it at night |
 | **Evapotranspiration** | Plants release water, cooling the air | No evaporation from concrete |
 | **Geometry** | Open fields allow air flow | Buildings trap heat between them |
 
@@ -207,6 +207,9 @@ At each location, record:
 - Hold thermometer at consistent height (~1 metre)
 - Shield thermometer bulb from direct sunlight (you're measuring air temperature, not sun intensity)
 - Record the time you visit each location
+- If you have an infrared thermometer, also record the surface temperature of the ground at each location
+
+**What to expect:** surface readings can differ by 15°C or more between the car park and the grass. Shaded air readings at 1 m usually differ by only 1 to 3°C. Both are real heat-island effects: hot surfaces warm the air above them, but moving air mixes it, so the air difference is smaller.
 
 ### Pool Your Class Data
 
@@ -257,7 +260,7 @@ Research question: **Do all neighbourhoods in a city experience the same tempera
 
 Consider these facts:
 - Wealthier neighbourhoods typically have **2-3x more tree canopy** than low-income areas
-- In many cities, formerly "redlined" neighbourhoods (historically denied investment) are now the hottest areas: by up to **7°C**
+- In many US cities, formerly "redlined" neighbourhoods (historically denied investment) are now the hottest areas: satellite measurements show their land surfaces are about 2.6°C hotter on average, and up to **7°C** hotter in some cities
 - Heat-related illness disproportionately affects elderly people, outdoor workers, and those without air conditioning
 
 ### Your Reflection
@@ -279,7 +282,7 @@ Your response must:
 
 Choose one area of your school campus that your data identified as a "heat island."
 
-Design a modification to reduce its temperature by at least 3°C. Your proposal must include:
+Design a modification to make its midday surface at least 10°C cooler. Your proposal must include:
 - A labelled sketch showing the current and proposed design
 - The scientific reasoning for why your changes would reduce temperature
 - A rough cost estimate (research the cost of trees, shade structures, reflective paint)
@@ -291,11 +294,11 @@ Design a modification to reduce its temperature by at least 3°C. Your proposal 
 
 ### Why This Investigation Is Special
 
-This is the rare investigation where students generate their own primary data through genuine fieldwork, then connect local findings to global patterns. The school campus becomes a living laboratory. Students who discover that the car park is 10°C hotter than the garden don't need to be told about climate: they've measured it with their own hands.
+This is the rare investigation where students generate their own primary data through genuine fieldwork, then connect local findings to global patterns. The school campus becomes a living laboratory. Students who discover that the car-park surface is 15°C hotter than the grass don't need to be told about climate: they've measured it with their own hands.
 
 ### The Hot-City Context
 
-For schools in any city with hot summers, this investigation has immediate personal relevance. In cities where summer temperatures regularly pass 35°C, the urban heat island effect can push city centre temperatures 5-8°C above surrounding rural areas. Students can connect their school data to the city they live in.
+For schools in any city with hot summers, this investigation has immediate personal relevance. In cities where summer temperatures regularly pass 35°C, the urban heat island effect can make the city centre several degrees warmer than the surrounding countryside, especially at night. Students can connect their school data to the city they live in.
 
 ### Cross-Disciplinary Connections
 

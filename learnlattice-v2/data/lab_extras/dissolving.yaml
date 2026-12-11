@@ -10,7 +10,7 @@ sample:
   plot: {xcol: 2, ycol: 3}
   look_for:
     - "Hotter water dissolves the sugar faster, but the curve flattens out; it is not a straight line."
-    - "Doubling the temperature from 20 to 40 °C takes the time from about 60 s to about 33 s."
+    - "Each 20 °C rise roughly halves the time: 59 s at 20 °C, 34 s at 40 °C, 17 s at 60 °C. (20 to 40 °C is not doubling the temperature: 0 °C is not the coldest possible.)"
     - "A sugar cube takes about 6 times longer; not stirring takes about 4 times longer."
 differentiation:
   support:

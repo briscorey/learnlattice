@@ -14,7 +14,7 @@ variables:
   controlled: "Volume of water (100 cm³), temperature rise (20 °C), distance from flame to can, draught shield"
 steps:
   - "Weigh the burner, heat the water by 20 °C, then weigh the burner again."
-  - "Calculate energy = 100 × 4.18 × temperature rise, then divide by the mass of fuel burned."
+  - "Calculate energy (J) = 100 × 4.18 × temperature rise. Divide by the mass of fuel burned to get J/g, then divide by 1000 to get kJ/g."
   - "Plot energy per gram against the number of carbon atoms."
   - "Compare with the data book values. Why are yours so much lower? What does a draught shield change?"
 safety: "Alcohols are highly flammable: never refill a burner near a flame, keep the lids on, and wear eye protection. The can and clamp get hot."

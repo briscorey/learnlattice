@@ -7,12 +7,12 @@ color: "ll-c-lime"
 eyebrow: "Science · Biology"
 badges: ["Diagram", "Biology"]
 misconceptions:
-  - myth: "Only plant cells have mitochondria"
-    why: "Plants are the ones that photosynthesise, so they seem 'special'"
-    truth: "Both plant and animal cells have mitochondria for respiration. Only plant cells have chloroplasts for photosynthesis."
+  - myth: "Plant cells don't have mitochondria"
+    why: "Plants make their own food by photosynthesis, so it seems they don't need to respire"
+    truth: "Both plant and animal cells have mitochondria for respiration. Plants respire all the time, day and night. Only plant cells have chloroplasts for photosynthesis."
   - myth: "The cell wall and the cell membrane are the same thing"
     why: "Both are at the edge of the cell"
-    truth: "The wall is a rigid outer layer (plants only). The membrane is a thin layer inside it that controls what enters and leaves."
+    truth: "The wall is a rigid outer layer that animal cells do not have. The membrane is a thin layer inside it that controls what enters and leaves."
 next:
   - { title: "Particles and states", url: "/understand/particles-and-states/", icon: "atom", desc: "How diffusion moves particles in and out of cells.", color: "ll-c-sky" }
   - { title: "Games", url: "/games/", icon: "gamepad", desc: "Explore cells in Cell Explorer and more.", color: "ll-c-pink" }
@@ -24,10 +24,10 @@ Plant cells and animal cells share a nucleus, cytoplasm, a cell membrane and mit
 
 | Part | Plant cell | Animal cell |
 | --- | --- | --- |
-| Nucleus, cytoplasm, membrane, mitochondria | | |
-| Cell wall | | |
-| Chloroplasts | | |
-| Large permanent vacuole | | (small, temporary vacuoles only) |
+| Nucleus, cytoplasm, membrane, mitochondria | Yes | Yes |
+| Cell wall | Yes | No |
+| Chloroplasts | Yes (in green parts) | No |
+| Large permanent vacuole | Yes | No (small, temporary vacuoles only) |
 
 
 {{< powers-of-ten >}}

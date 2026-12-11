@@ -37,7 +37,7 @@ teacher_moves:
   - title: "Newton's cannonball"
     description: "Draw a mountain with a cannon on top. Fire horizontally. The ball falls and hits the ground. Fire faster: it lands further away. Fire fast enough: it falls around the curve of the Earth. It never stops falling. It is in orbit."
   - title: "The ISS is falling"
-    description: "The International Space Station falls toward Earth at the same rate as a dropped ball. But it is also moving sideways at 28,000 km/h. So it falls around Earth rather than into it. Astronauts float because they are in free fall, not because there is no gravity."
+    description: "The International Space Station falls towards Earth at the same rate as a dropped ball. But it is also moving sideways at 28,000 km/h. So it falls around Earth rather than into it. Astronauts float because they are in free fall, not because there is no gravity."
   - title: "Use the ISS tracker"
     description: "Show the live ISS position (spotthestation.nasa.gov). It orbits every 92 minutes. That is real. Students can watch it move."
 
@@ -49,12 +49,12 @@ hints:
 
 difficulty: "exceeding"
 duration: "2 lessons"
-hook: "The ISS is falling toward Earth right now. It has been falling for more than 25 years. Why has it not hit the ground?"
+hook: "The ISS is falling towards Earth right now. It has been falling for more than 25 years. Why has it not hit the ground?"
 self_check:
 - level: Getting started
   items:
   - I can describe what happens when a ball is thrown horizontally
-  - I can state that gravity pulls the ISS toward Earth
+  - I can state that gravity pulls the ISS towards Earth
 - level: Building understanding
   items:
   - I can explain why the ISS does not fall to the ground despite being pulled by gravity
@@ -116,11 +116,11 @@ differentiated:
 
 Show the live position of the International Space Station. It is moving at about 28,000 kilometres per hour. It orbits Earth every 92 minutes. A crew of around seven people lives on it.
 
-Now say: **"The ISS is falling toward Earth. Right now. It has been falling since its first module was launched in 1998. It never stops falling. Why has it not hit the ground?"**
+Now say: **"The ISS is falling towards Earth. Right now. It has been falling since its first module was launched in 1998. It never stops falling. Why has it not hit the ground?"**
 
-Let students discuss for 60 seconds. Most will say "no gravity in space" or "it is too high." Both are wrong. There IS gravity at ISS altitude: about 89% of surface gravity. And it is not too high: it is only about 400 km up, roughly the distance from Beijing to Jinan.
+Let students discuss for 60 seconds. Most will say "no gravity in space" or "it is too high." Both are wrong. There IS gravity at ISS altitude: about 89% of surface gravity. And it is not too high: it is only about 400 km up, about as far as a car travels in four hours on a motorway.
 
-The real answer: **the ISS falls toward Earth, but it is also moving sideways so fast that the ground curves away at the same rate it falls. An orbit is not about escaping gravity. It is about falling and missing.**
+The real answer: **the ISS falls towards Earth, but it is also moving sideways so fast that the ground curves away at the same rate it falls. An orbit is not about escaping gravity. It is about falling and missing.**
 
 ---
 
@@ -139,7 +139,7 @@ The real answer: **the ISS falls toward Earth, but it is also moving sideways so
   <span class="tm-phase-time">0–5 min</span>
   <div class="tm-phase-body">
     <div class="tm-phase-title">The falling ISS</div>
-    <p>Show the live tracker. Students see the dot moving in real time. "That dot represents 420 tonnes of metal with people inside, moving at 28,000 km/h, falling toward Earth continuously. Why does it not crash?"</p>
+    <p>Show the live tracker. Students see the dot moving in real time. "That dot represents 420 tonnes of metal with people inside, moving at 28,000 km/h, falling towards Earth continuously. Why does it not crash?"</p>
   </div>
 </div>
 
@@ -169,7 +169,7 @@ The real answer: **the ISS falls toward Earth, but it is also moving sideways so
 
 <div class="tm-callout tm-callout--listen">
   <strong>What you are listening for</strong>
-  <p>"It is falling but keeps missing": they have the core insight. "There IS gravity in space; astronauts float because they are falling": profound understanding. "If you stopped the ISS, it would fall straight down": correct consequence. "The Moon is falling toward Earth too": brilliant extension.</p>
+  <p>"It is falling but keeps missing": they have the core insight. "There IS gravity in space; astronauts float because they are falling": profound understanding. "If you stopped the ISS, it would fall straight down": correct consequence. "The Moon is falling towards Earth too": brilliant extension.</p>
 </div>
 
 <div class="tm-callout tm-callout--eal">
@@ -205,7 +205,7 @@ At any given altitude, there is exactly one speed at which an object will mainta
 
 ### Free fall
 
-Everything in orbit is in free fall, falling toward Earth continuously. Astronauts float not because gravity is absent, but because they and their spacecraft are falling at the same rate. There is no contact force pushing them against the floor, so they experience what we call "weightlessness."
+Everything in orbit is in free fall, falling towards Earth continuously. Astronauts float not because gravity is absent, but because they and their spacecraft are falling at the same rate. There is no contact force pushing them against the floor, so they experience what we call "weightlessness."
 
 ## Investigation Tasks
 

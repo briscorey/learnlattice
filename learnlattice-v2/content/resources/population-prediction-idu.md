@@ -159,13 +159,18 @@ The result is a **logistic growth curve** (S-shaped): exponential at first, then
 
 ## Tiered Tasks
 
-### Part A: Criterion B (Levels 1-4)
+**How this task is assessed:** the whole task is assessed against the criteria below, each on the full 0 to 8 band. The parts are tiers of challenge, not separate assessments or level caps: every student is marked on the same strands of each criterion, and the later parts give students the chance to show the higher-level descriptors.
+
+- **Criterion B, Investigating patterns:** selecting and applying problem-solving techniques; describing patterns as general rules; verifying and justifying the rules.
+- **Criterion D, Applying mathematics in real-life contexts:** identifying the relevant elements; selecting strategies; applying them to reach a solution; the degree of accuracy; whether the answer makes sense in context.
+
+### Part A: Getting started
 
 1. Starting with 1 bacterium that divides every 20 minutes, calculate the population at 20-minute intervals for 4 hours. Record in a table.
 2. Plot your data on a graph. Describe the shape of the curve.
 3. Use the formula \\(N = 2^{t/d}\\) to calculate the population after 8 hours (where \\(t = 480\\) min and \\(d = 20\\) min).
 
-### Part B: Criterion B (Levels 3-6)
+### Part B: Building up
 
 The world's human population has grown as follows:
 
@@ -184,7 +189,7 @@ The world's human population has grown as follows:
 2. Is the doubling time constant, increasing, or decreasing?
 3. Describe the pattern and explain what it means for future population growth
 
-### Part C: Criterion D (Levels 5-8)
+### Part C: Going further
 
 United Nations projections suggest the human population will peak at about 10 billion in the 2080s, then stabilise or slowly decline.
 

@@ -282,7 +282,7 @@ When light from a hot source passes through a cool gas, specific wavelengths are
 
 ### Doppler Shift: Motion Written in Light
 
-If a light source moves toward or away from an observer, the wavelength appears compressed (blue-shifted) or stretched (red-shifted).
+If a light source moves towards or away from an observer, the wavelength appears compressed (blue-shifted) or stretched (red-shifted).
 
 **Cosmological implication:** Astronomers in the 1910s and 1920s found that almost all distant galaxies show red-shifted spectra: they are moving away from us. In 1929 Edwin Hubble showed that the farther they are, the faster they recede. This is key evidence that the universe is expanding.
 
@@ -351,9 +351,9 @@ For each star:
 
 ### Part C: The Exoplanet Wobble
 
-The radial velocity method for detecting exoplanets works as follows: a planet's gravitational pull causes its host star to orbit the common centre of mass. This produces a measurable Doppler shift in the star's spectrum: the spectrum shifts blue when the star moves toward us, red when it moves away.
+The radial velocity method for detecting exoplanets works as follows: a planet's gravitational pull causes its host star to orbit the common centre of mass. This produces a measurable Doppler shift in the star's spectrum: the spectrum shifts blue when the star moves towards us, red when it moves away.
 
-**Dataset:** radial velocity measurements of a Sun-like star, taken every 10 days for 150 days (values in m/s, positive = moving away, negative = moving toward):
+**Dataset:** radial velocity measurements of a Sun-like star, taken every 10 days for 150 days (values in m/s, positive = moving away, negative = moving towards):
 
 | Day | Velocity (m/s) | Day | Velocity (m/s) |
 |-----|---------------|-----|---------------|
