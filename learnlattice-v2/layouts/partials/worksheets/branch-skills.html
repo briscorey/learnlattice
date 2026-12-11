@@ -1,0 +1,12 @@
+{{- /* worksheets/branch-skills.html: the skills of one branch (live and coming soon), grouped by topic.
+       Call: partial "worksheets/branch-skills.html" $branch (a dict from data/worksheet_branches.yaml).
+       Returns a slice of dict "topic" "skills" in the branch's topic order; topics not listed in the branch follow in
+       data order, so a new topic needs no layout edit. Each skill keeps its data/worksheets.yaml order. */ -}}
+{{- $b := . -}}{{- $names := slice $b.name | append ($b.also | default slice) -}}
+{{- $mine := slice -}}
+{{- range site.Data.worksheets.skills }}{{ if and (in $names .branch) (in (slice "live" "soon") .status) }}{{ $mine = $mine | append . }}{{ end }}{{ end -}}
+{{- $order := $b.topics | default slice -}}
+{{- range $mine }}{{ $t := .topic | default "More generators" }}{{ if not (in $order $t) }}{{ $order = $order | append $t }}{{ end }}{{ end -}}
+{{- $out := slice -}}
+{{- range $order }}{{ $t := . }}{{ $g := slice }}{{ range $mine }}{{ if eq (.topic | default "More generators") $t }}{{ $g = $g | append . }}{{ end }}{{ end }}{{ if $g }}{{ $out = $out | append (dict "topic" $t "skills" $g) }}{{ end }}{{ end -}}
+{{- return $out -}}

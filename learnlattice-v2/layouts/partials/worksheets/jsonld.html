@@ -1,5 +1,30 @@
-{{- /* worksheets/jsonld.html: structured data for /worksheets/ (seo.html calls it instead of the generic WebPage). */ -}}
-{{- if eq .Kind "section" -}}
+{{- /* worksheets/jsonld.html: structured data for /worksheets/, the branch pages and the skill pages (seo.html calls it
+       instead of the generic WebPage; the BreadcrumbList is in seo.html). */ -}}
+{{- if and (eq .Kind "section") .Params.branch -}}
+{{- /* a branch page (/worksheets/<dir>/): its live generators in topic order, plus the FAQ from front matter */ -}}
+{{- $b := partial "worksheets/branch-of.html" .Params.branch -}}
+{{- $live := slice }}{{ range partial "worksheets/branch-skills.html" $b }}{{ range where .skills "status" "live" }}{{ $live = $live | append . }}{{ end }}{{ end -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": {{ .Title | jsonify }},
+  "description": {{ .Description | jsonify }},
+  "url": {{ .Permalink | jsonify }},
+  "isPartOf": {"@type": "WebSite", "name": "LearnLattice", "url": {{ site.BaseURL | jsonify }}},
+  "mainEntity": {"@type": "ItemList", "numberOfItems": {{ len $live }}, "itemListElement": [{{ range $i, $s := $live }}{{ if $i }}, {{ end }}{"@type": "ListItem", "position": {{ add $i 1 }}, "name": {{ $s.title | jsonify }}, "url": {{ (absURL $s.url) | jsonify }}}{{ end }}]}
+}
+</script>
+{{- with .Params.faq }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{{ range $i, $f := . }}{{ if $i }}, {{ end }}{"@type": "Question", "name": {{ $f.q | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ $f.a | jsonify }}}}{{ end }}]
+}
+</script>
+{{- end }}
+{{- else if eq .Kind "section" -}}
 {{- $live := where site.Data.worksheets.skills "status" "live" -}}
 <script type="application/ld+json">
 {

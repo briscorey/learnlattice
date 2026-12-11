@@ -121,6 +121,7 @@
           </a>
           {{ end }}
           </div>
+          {{ if and $dropdown (index $dropdown "worksheets") }}{{ partialCached "worksheets/nav-menu.html" . "nav" }}{{ end }}
           {{ with $feature }}
           <a class="nav-dd-feature" href="{{ .url }}" tabindex="-1">
             {{ with .img }}<img src="{{ . }}" alt="" width="360" height="225" loading="lazy" decoding="async">{{ end }}

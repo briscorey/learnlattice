@@ -1,0 +1,73 @@
+{{- /* A branch page of the worksheet generators: /worksheets/<dir>/ (content/worksheets/<dir>/_index.md, layout: branch,
+       front matter `branch:` = a name in data/worksheet_branches.yaml). Pill tabs to the sibling branches, a short hero
+       with a "Not sure? Start with ..." line, the branch's generators grouped by topic (cards with a mini preview, the
+       job, grades), an empty state while the branch has none, the page's own intro text and FAQ (JSON-LD in
+       layouts/partials/worksheets/jsonld.html). Plug and play: skills join through data/worksheets.yaml alone. */ -}}
+{{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/maths-hub.css" "/css/maths-hub.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-generator.css" "/css/worksheet-generator.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/ws-finder.css" "/css/ws-finder.css" }}">{{ end }}
+{{ define "main" }}
+{{- $b := partial "worksheets/branch-of.html" .Params.branch -}}
+{{- $groups := partial "worksheets/branch-skills.html" $b -}}
+{{- $n := partialCached "worksheets/branch-count.html" $b $b.name -}}
+{{- $start := false }}{{ range where (where site.Data.worksheets.skills "id" ($b.start | default "")) "status" "live" }}{{ $start = . }}{{ end -}}
+{{- if not $start }}{{ range $groups }}{{ range .skills }}{{ if and (not $start) (eq .status "live") }}{{ $start = . }}{{ end }}{{ end }}{{ end }}{{ end -}}
+<div class="mh ws wsb-page b-{{ $b.key }}">
+<div class="ws-wrap">
+  <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="/subjects/mathematics/">Mathematics</a><span class="bc-sep" aria-hidden="true">›</span><a href="/worksheets/">Worksheet generators</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">{{ $b.short }}</span></div>
+
+  {{ partial "worksheets/branch-tabs.html" $b.name }}
+
+  <header class="wsb-hero">
+    <span class="wsb-hero-art" aria-hidden="true">{{ partial "worksheets/icon.html" (dict "id" $b.icon) }}</span>
+    <p class="mh-kicker">{{ if $n }}{{ $n }} free generator{{ if ne $n 1 }}s{{ end }}{{ else }}Coming soon{{ end }} · with answers</p>
+    <h1>{{ .Title }}</h1>
+    <p class="wsb-intro">{{ .Params.intro }}</p>
+    {{- with $start }}
+    <p class="wsb-start">Not sure? Start with <a href="{{ .url }}">{{ .title }}</a>{{ with .grades }} ({{ . }}){{ end }}.</p>
+    {{- end }}
+  </header>
+
+  {{- range $groups }}
+  {{- $live := where .skills "status" "live" }}
+  <section class="wsb-topic" aria-labelledby="wsb-t-{{ urlize .topic }}">
+    <h2 id="wsb-t-{{ urlize .topic }}">{{ .topic }} <small>{{ len .skills }}</small></h2>
+    <ul class="wsb-cards">
+      {{- range .skills }}
+      <li>
+        {{- if eq .status "live" }}<a class="wsb-card" href="{{ .url }}">{{ else }}<div class="wsb-card wsb-card--soon">{{ end }}
+          <span class="wsb-card-top"><span class="wsf-ic">{{ partial "worksheets/icon.html" (dict "id" .icon "fallback" $b.icon) }}</span><b>{{ .title }}</b></span>
+          {{- with .sample }}<span class="wsb-paper" aria-hidden="true">{{ . }}</span>{{ end }}
+          {{- with .job }}<span class="wsb-job">{{ . }}</span>{{ end }}
+          <span class="wsb-meta"><span>{{ .grades }}</span><span class="wsb-lv">Bronze · Silver · Gold</span></span>
+          <span class="wsb-go">{{ if eq .status "live" }}Make a worksheet →{{ else }}Coming soon{{ end }}</span>
+        {{- if eq .status "live" }}</a>{{ else }}</div>{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  {{- if not $n }}
+  <section class="wsb-empty" aria-labelledby="wsb-empty-h">
+    <h2 id="wsb-empty-h">The first {{ lower $b.short }} generators are on their way</h2>
+    <p>Each one is tested in a real classroom before it goes up, with answers checked by code. These come first:</p>
+    {{- with $b.planned }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+    <p>Until then, try the <a href="/worksheets/number/">Number</a> or <a href="/worksheets/algebra/">Algebra</a> generators, or browse the {{ lower $b.short }} tasks and investigations on the <a href="/subjects/mathematics/">Mathematics hub</a>.</p>
+  </section>
+  {{- end }}
+
+  {{- with .Content }}
+  <section class="wsb-body" data-pagefind-body>{{ . }}</section>
+  {{- end }}
+
+  {{- with .Params.faq }}
+  <section class="wsb-faq" aria-labelledby="wsb-faq-h">
+    <h2 id="wsb-faq-h">Questions teachers ask</h2>
+    {{- range . }}
+    <details><summary>{{ .q }}</summary><p>{{ .a | markdownify }}</p></details>
+    {{- end }}
+  </section>
+  {{- end }}
+</div>
+{{ partial "newsletter.html" . }}
+</div>
+{{ end }}

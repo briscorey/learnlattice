@@ -1,18 +1,19 @@
 {{- /* A worksheet generator skill page (/worksheets/<branch>/<skill>/), in the order of the plan's "Anatomy of a
        worksheet page": title, promise, generator, ad slot 1, worked examples, curriculum tags, ad slot 2, related
        skills and the paid pack box, newsletter. Data: front matter + data/worksheets.yaml. */ -}}
-{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-offers.css?v=20261206a">{{ partial "worksheets/skill-css.html" . }}{{ partial "eal/head.html" . }}{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/maths-hub.css" "/css/maths-hub.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-generator.css" "/css/worksheet-generator.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-offers.css" "/css/worksheet-offers.css" }}">{{ partial "worksheets/skill-css.html" . }}{{ partial "eal/head.html" . }}{{ end }}
 {{ define "main" }}
 {{- $s := index (where site.Data.worksheets.skills "id" .Params.skill) 0 -}}
 {{- /* optional animated diagram for the skill: layouts/partials/worksheets/visual-<skill>.html */ -}}
 {{- $vis := printf "worksheets/visual-%s.html" .Params.skill -}}{{- $hasVis := templates.Exists (printf "partials/%s" $vis) -}}
-{{- /* branch colours: Number pages blue (b-number-sense), Algebra and Mixed revision purple (b-algebra) */ -}}
-{{- $bk := cond (eq $s.branch "Number") "number-sense" "algebra" -}}
+{{- /* branch colours and hero symbols from data/worksheet_branches.yaml (Number blue, Algebra and Mixed revision purple,
+       Geometry green, Statistics and probability pink) */ -}}
+{{- $b := partial "worksheets/branch-of.html" $s.branch -}}{{- $bk := $b.key -}}
 <div class="mh ws b-{{ $bk }}">
 <div class="ws-wrap">
-  <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="/subjects/mathematics/">Mathematics</a><span class="bc-sep" aria-hidden="true">›</span><a href="/worksheets/">Worksheet generators</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">{{ $s.title }}</span></div>
+  <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="/subjects/mathematics/">Mathematics</a><span class="bc-sep" aria-hidden="true">›</span><a href="/worksheets/">Worksheet generators</a><span class="bc-sep" aria-hidden="true">›</span><a href="/worksheets/{{ $b.dir }}/">{{ $b.short }}</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">{{ $s.title }}</span></div>
   <header class="ws-hero{{ if $hasVis }} ws-hero--vis{{ end }}">
-    <div class="mh-symbols" aria-hidden="true">{{ if eq $bk "number-sense" }}<i>%</i><i>:</i><i>½</i><i>×</i><i>÷</i><i>=</i>{{ else }}<i>𝑥</i><i>( )</i><i>×</i><i>−</i><i>²</i><i>=</i>{{ end }}</div>
+    <div class="mh-symbols" aria-hidden="true">{{ range $b.symbols }}<i>{{ . }}</i>{{ end }}</div>
     <p class="mh-kicker">Free generator · {{ $s.grades }} · no login</p>
     <h1>{{ .Title }}</h1>
     <p class="ws-promise">{{ .Params.promise }}</p>
@@ -24,6 +25,7 @@
 {{ partial "worksheets/generator.html" (dict "page" . "skill" $s) }}
 
 <div class="ws-wrap">
+  {{ partial "worksheets/more-in.html" $s }}
   {{ partial "worksheets/ad-slot.html" "below-generator" }}
 
   {{ partial "eal/support-panel.html" . }}
@@ -68,6 +70,6 @@
 </div>
 <script src="{{ partialCached "asset.html" "/js/worksheets/engine.js" "/js/worksheets/engine.js" }}" defer></script>
 {{ $js := printf "/js/worksheets/%s.js" .Params.skill }}<script src="{{ partialCached "asset.html" $js $js }}" defer{{ with .Params.mix }} data-mix-files="{{ partial "worksheets/mix-files.html" $ }}"{{ end }}></script>
-<script src="/js/worksheets/signup.js?v=20261206a" defer></script>
+<script src="{{ partialCached "asset.html" "/js/worksheets/signup.js" "/js/worksheets/signup.js" }}" defer></script>
 {{ partial "eal/glossary.html" (dict "page" . "scope" ".ws-promise,.ws-examples") }}
 {{ end }}

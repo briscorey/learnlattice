@@ -1,0 +1,10 @@
+{{- /* worksheets/branch-tabs.html: the pill tabs that move between the four branch pages in one tap.
+       Call: partial "worksheets/branch-tabs.html" "Geometry" (the current branch name, or "" on the hub). */ -}}
+{{- $cur := . -}}
+<div class="wsb-tabs" role="navigation" aria-label="Worksheet generators by branch">
+  <a class="wsb-tab wsb-tab--all" href="/worksheets/"{{ if eq $cur "" }} aria-current="page"{{ end }}>All</a>
+  {{- range site.Data.worksheet_branches.branches }}
+  {{- $live := partialCached "worksheets/branch-count.html" . .name }}
+  <a class="wsb-tab b-{{ .key }}" href="/worksheets/{{ .dir }}/"{{ if eq $cur .name }} aria-current="page"{{ end }}><i aria-hidden="true"></i>{{ .short }}<small><span class="sr-only">, </span>{{ $live }}<span class="sr-only"> generators</span></small></a>
+  {{- end }}
+</div>

@@ -1,12 +1,4 @@
 # Exceptions to tools/check_perf.py: page (glob over built paths), asset (path without ?v=), reason.
 # Keep each one justified; check_perf reports entries that no longer match (delete them).
-#
-# layouts/worksheets/** were being edited in parallel when the asset-version rule arrived (December 2026),
-# so they still carry hand-typed ?v=20261206a. Fix: in those layouts, replace each
-#   href="/css/x.css?v=..."   with   href="{{ partialCached "asset.html" "/css/x.css" "/css/x.css" }}"
-# (for the skill script: {{ $js := printf "/js/worksheets/%s.js" .Params.skill }} then partialCached "asset.html" $js $js),
-# delete these entries, and make /js/worksheets/* and the three CSS files immutable again in static/_headers.
-- {page: "worksheets/*", asset: /css/maths-hub.css, reason: "layouts/worksheets not yet on partial asset.html"}
-- {page: "worksheets/*", asset: /css/worksheet-generator.css, reason: "layouts/worksheets not yet on partial asset.html"}
-- {page: "worksheets/*", asset: /css/worksheet-offers.css, reason: "layouts/worksheets not yet on partial asset.html"}
-- {page: "worksheets/*", asset: /js/worksheets/signup.js, reason: "layouts/worksheets not yet on partial asset.html"}
+# (Empty since December 2026: layouts/worksheets now version every asset through partial asset.html.)
+[]

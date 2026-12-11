@@ -1,0 +1,16 @@
+{{- /* worksheets/nav-menu.html: the worksheet generators band at the foot of the header's Mathematics menu
+       (hugo.toml nav_dropdowns: worksheets = true). Four branches with their colour dots and live counts, not one link
+       per generator, so the menu stays the same size as generators are added. Called with partialCached. */ -}}
+{{- $total := len (where site.Data.worksheets.skills "status" "live") -}}
+<div class="nav-dd-ws">
+  <a class="nav-dropdown-item nav-dd-ws-head" href="/worksheets/" tabindex="-1" style="--dd:#0E7490">
+    <span class="nav-dd-icon" aria-hidden="true">{{ partial "worksheets/icon.html" (dict "id" "printer") }}</span>
+    <span class="nav-dd-text"><span class="nav-dropdown-title">Worksheet generators</span><span class="nav-dropdown-copy">{{ $total }} free, printable, with answer keys</span></span>
+  </a>
+  <div class="nav-dd-ws-br">
+    {{- range site.Data.worksheet_branches.branches }}
+    {{- $n := partialCached "worksheets/branch-count.html" . .name }}
+    <a href="/worksheets/{{ .dir }}/" tabindex="-1" style="--dd:{{ .colour }}"><i aria-hidden="true"></i>{{ .short }}<small>{{ if $n }}{{ $n }}{{ else }}soon{{ end }}</small></a>
+    {{- end }}
+  </div>
+</div>

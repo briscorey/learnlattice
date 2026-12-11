@@ -160,6 +160,10 @@ jobs:
         if: always() && steps.build.outcome == 'success'
         run: python3 tools/check_built.py "$RUNNER_TEMP/public"
 
+      - name: Worksheet generator finder (hub, branch pages, "More in" strip, header band; data/worksheet_branches.yaml)
+        if: always() && steps.build.outcome == 'success'
+        run: python3 tests/worksheets_finder.test.py "$RUNNER_TEMP/public"
+
       - name: Performance budget (bytes per page type, no render-blocking third parties, image sizes, content-versioned assets, critical CSS current)
         if: always() && steps.build.outcome == 'success'
         run: python3 tools/check_perf.py -v "$RUNNER_TEMP/public"

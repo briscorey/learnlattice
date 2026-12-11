@@ -270,6 +270,23 @@ html.dark .ws-how li::before{color:#141c26}
 
 /* branches: Number pages and hub cards take the maths hub's Number blue (layouts/worksheets/*.html set b-<branch>) */
 .mh.ws.b-number-sense,.ws-card.b-number-sense,.ws-branch-nav .b-number-sense{--alg:var(--num);--alg-w:var(--num-w)}
+/* Geometry and Statistics and probability pages take the maths hub's green and pink (data/worksheet_branches.yaml key) */
+.mh.ws.b-geometry{--alg:var(--geo);--alg-w:var(--geo-w)}
+.mh.ws.b-statistics{--alg:var(--stat);--alg-w:var(--stat-w)}
+
+/* "More in <branch>" strip under the generator (layouts/partials/worksheets/more-in.html) */
+.ws-more{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:18px 0 6px;padding:10px 12px;border-radius:18px;background:var(--cw);border:1.5px solid color-mix(in srgb,var(--c) 25%,transparent)}
+.ws-more-h{display:flex;align-items:center;gap:8px;margin:0;font:700 13px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
+.ws-more-h i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.ws-more ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;flex:1 1 300px}
+.ws-more li a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:3px 12px 3px 4px;border-radius:999px;font-weight:700;font-size:14px;color:var(--mh-ink);background:var(--mh-card);border:1.5px solid var(--mh-line)}
+.ws-more li a.ws-more-same{border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+.ws-more li a:hover,.ws-more li a:focus-visible{border-color:var(--c);color:var(--c);outline:none}
+.ws-more-ic{display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:var(--cw);color:var(--c)}
+.ws-more-ic svg{width:19px;height:19px}
+.ws-more-all{font-weight:700;font-size:14px;color:var(--c);white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:720px){.ws-more ul{flex-wrap:nowrap;overflow-x:auto;flex-basis:100%;padding-bottom:4px}.ws-more li a{white-space:nowrap}}
+@media print{.ws-more{display:none}}
 .ws-branch-nav{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
 .ws-branch-nav a{font-weight:700;font-size:15px;padding:7px 16px;border-radius:999px;color:var(--alg);background:var(--alg-w);border:1.5px solid color-mix(in srgb,var(--alg) 35%,transparent)}
 .ws-branch-h{margin-top:30px}

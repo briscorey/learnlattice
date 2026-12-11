@@ -272,11 +272,27 @@ up to the percentage) and the build-up line; `tests/worksheets-ratio.test.js` re
 part, every block the same value, row sums, the striped difference). The branch sets the page colours: `Number` is
 the maths hub's Number blue (`b-number-sense`), every other branch purple (`b-algebra`); the hub groups cards by
 branch (Mixed revision with Algebra).
-**Branches** (`branch:` in `data/worksheets.yaml`): skills live at `/worksheets/<branch>/<skill>/` (Algebra and
-Mixed revision under `algebra/`, Number under `number/`). The hub groups the live cards by branch (Number, Algebra,
-Mixed revision first, then any new branch in data order) and colours them from `static/css/ws-branches.css`
-(`b-<branch | urlize>`); a skill page links the other live generators of its branch that its `related:` does not
-already list, and gen_pins.py picks the middle-school board from `BRANCH_BOARDS`. Nothing else assumes a branch.
+**Branches and the finder** (`branch:`, `topic:`, `icon:`, `job:` in `data/worksheets.yaml`; the branches themselves in
+`data/worksheet_branches.yaml`: name, short label, URL folder, colour key and hex, icon, hero symbols, topic order,
+"Not sure? Start with" skill, planned topics for an empty branch; plus `most_used` and the finder's grade chips).
+Skills live at `/worksheets/<dir>/<skill>/` (Algebra and Mixed revision under `algebra/`). Nothing lists skills by
+hand, so a new generator needs only its yaml entry:
+- `/worksheets/` (`layouts/worksheets/list.html`) is a calm front door: short hero, a finder (search box + grade chips,
+  `static/js/worksheets/finder.js`, filtering into compact rows; without JS they are links to the A–Z list; `?q=&grade=`
+  in the URL), one colour tile per branch (count, topics), a "Most used" row and a collapsed A–Z list of every
+  generator (the crawlable list check_built rule 16 reads).
+- Branch pages `content/worksheets/<dir>/_index.md` (`layout: branch`, `branch:`, `intro`, `faq`; layout
+  `layouts/worksheets/branch.html`): pill tabs between branches, cards grouped by topic in the branch's topic order
+  (an unlisted topic follows), an empty state while a branch has no live skill, CollectionPage + ItemList + FAQPage
+  JSON-LD (`partials/worksheets/jsonld.html`) and Home › Mathematics › Worksheet generators › Branch breadcrumbs
+  (also on skill pages, in `seo.html`).
+- Skill pages show the "More in <branch>" strip under the generator (`partials/worksheets/more-in.html`, same topic
+  first) and take their colours and hero symbols from the branch (`.mh.ws.b-<key>` in worksheet-generator.css).
+- The header's Mathematics menu (`worksheets = true` in `hugo.toml`) ends with a band: the generator count and the
+  four branches with colour dots and counts (`partials/worksheets/nav-menu.html`, styles in `nav-colour.css`).
+- Icons are inline SVGs in `partials/worksheets/icon.html`; an unknown `icon:` falls back to the branch icon.
+`python3 tests/worksheets_finder.test.py [PUBLIC_DIR]` (CI, after the build) checks the data and the built pages.
+gen_pins.py picks the Pinterest board from `BRANCH_BOARD`.
 
 **Fractions** (`fractions.js`, Number branch): exact answers with `LLWS.frac` and `readNumber`, after turning ¾, ⅔
 and the fraction slash into `3/4`. Calculation answers count as a simplified fraction, an improper fraction, a mixed
@@ -455,8 +471,8 @@ Every slow-page fix from the December 2026 speed pass is pinned by `check_perf.p
 | listing pages (note) | a page that lists resources (`LISTING_PAGES`: /browse/, grade, subject, tag and other term pages, the maths hub...) passes 85% of its HTML budget. A note, not a failure: these pages grow with every batch, so it comes early. `check_perf.py -v` lists the fullest | give the page a fixed size: a fixed number of cards, the rest loaded on demand and still reachable as plain links (see "Listing pages" below) |
 | `_headers` | the year-long immutable caching of `/css/*`, `/js/*`, `/fonts/*` or the HTML default with `stale-while-revalidate` is gone | restore it |
 
-Exceptions go in `tools/check_perf_allow.yaml` (page glob, asset, reason); stale entries are reported. The only ones
-are the hand-typed `?v=` in `layouts/worksheets/**` (to convert to `asset.html`).
+Exceptions go in `tools/check_perf_allow.yaml` (page glob, asset, reason); stale entries are reported. There are none:
+`layouts/worksheets/**` moved to `asset.html` in December 2026, and `/js/worksheets/*` and the worksheet CSS are immutable again.
 
 **How the CSS loads.** `layouts/partials/critical-css.html` bundles the site CSS into `/css/site.min.css?v=<hash>`
 (a stable path, so a page cached from an older deploy never asks for a deleted file). On the main page types

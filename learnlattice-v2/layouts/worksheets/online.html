@@ -1,11 +1,11 @@
 {{- /* "Do it online" (student) page for a worksheet skill. Students, many under 13, use it: no ad slots, no newsletter,
        no tracking, nothing stored, noindex (front matter). The sheet comes from the URL (?seed=&level=&n=&ver=), so a
        teacher can share one link and the class gets the same questions. tools/check_built.py guards all of this. */ -}}
-{{ define "head" }}<link rel="stylesheet" href="/css/maths-hub.css?v=20261206a"><link rel="stylesheet" href="/css/worksheet-generator.css?v=20261206a">{{ partial "worksheets/skill-css.html" . }}{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/maths-hub.css" "/css/maths-hub.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-generator.css" "/css/worksheet-generator.css" }}">{{ partial "worksheets/skill-css.html" . }}{{ end }}
 {{ define "main" }}
 {{- $s := index (where site.Data.worksheets.skills "id" .Params.skill) 0 -}}
-{{- /* branch colours: Number pages blue (b-number-sense), Algebra and Mixed revision purple (b-algebra) */ -}}
-{{- $bk := cond (eq $s.branch "Number") "number-sense" "algebra" -}}
+{{- /* branch colours from data/worksheet_branches.yaml */ -}}
+{{- $bk := (partial "worksheets/branch-of.html" $s.branch).key -}}
 <div class="mh ws ws-onlinepage b-{{ $bk }}">
 <section class="ws-gen ws-gen--online" aria-labelledby="ws-on-h" data-ws-app data-skill="{{ $s.id }}" data-mode="online">
   <header class="ws-on-top">
