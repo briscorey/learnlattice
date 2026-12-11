@@ -197,6 +197,35 @@ class ContentLintTest(unittest.TestCase):
         self.assertIn("summary_card step has 15 words", out)
         self.assertIn("summary_card.level_top is missing", out)
 
+    def test_static_explainers_are_linted(self):
+        """static/interactives/*.html: visible text and JS strings get the house-style rules (CON-01, CON-15)."""
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = cl.main(["--root", FIX, os.path.join(FIX, "static", "interactives", "bad.html")])
+        out = buf.getvalue()
+        self.assertEqual(code, 1, out)
+        for want in ("'No. it' in: No. it sinks", "'. strong' in: Your stomach acid", "(fragment starts with '. ')",
+                     "'. the' in: Acidic. the lower", "kinetic energy converts to force"):
+            self.assertIn(want, out)
+        em = [ln for ln in out.splitlines() if "static/interactives/bad.html" in ln and "—" in ln]
+        self.assertEqual(len(em), 2, out)  # one in a text node, one written — in a script string
+
+    def test_static_explainer_clean_and_no_false_positives(self):
+        """Variables ("b = blue", "x = 4"), regex literals, comments, <br> breaks and ${} are not damage."""
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = cl.main(["--root", FIX, os.path.join(FIX, "static", "interactives", "good.html")])
+        out = buf.getvalue()
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("good.html", out)
+
+    def test_static_text_units(self):
+        """JS strings are unescaped and code is not mistaken for text."""
+        with open(os.path.join(FIX, "static", "interactives", "bad.html"), encoding="utf-8") as fh:
+            units = cl.static_text_units(fh.read())
+        self.assertTrue(any("—only transferred" in t for _, t in units))
+        self.assertFalse(any("getElementById" in t for _, t in units))
+
     def test_maths_guide_wording(self):
         code, out = run("assessment/criterion-c.md")
         self.assertIn("mixed-subject-wording", rules_hit(out, "assessment/criterion-c.md"))

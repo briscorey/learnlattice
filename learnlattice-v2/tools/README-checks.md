@@ -20,7 +20,7 @@ CI (`.github/workflows/content-checks.yml`, on every pull request and push to `m
 | Command | What it does |
 |---|---|
 | `python3 tools/check_maths.py` | every entry in `data/maths_checks/*.yaml` |
-| `python3 tools/content_lint.py` | all `content/**/*.md`; errors fail, warnings are reported |
+| `python3 tools/content_lint.py` | all `content/**/*.md` and the visible text of `static/interactives/*.html`; errors fail, warnings are reported |
 | `node tests/labs.test.js` | science in the virtual-lab models |
 | `node tests/worksheets.test.js` | worksheet generators: every generated answer, the answer parser, reproducible sheets (see below) |
 | `python3 tests/check_maths.test.py`, `python3 tests/content_lint.test.py`, `python3 tests/gen_packs.test.py`, `python3 tests/check_offers.test.py`, `python3 tests/check_lab_assess.test.py` | the tools' own tests |
@@ -64,6 +64,10 @@ Run them locally before you push (`pip install pyyaml` once).
   (`<div>` ... blank line) it is the other way round: write `\(`. `$x$` never renders. Prices are
   plain text (`$12`, `US$12`), never inside maths delimiters.
 - **Writing:** no em dashes, no drafting text, no em-dash damage (`?.`, `. lowercase`, `word,.`).
+- **Static explainers:** `static/interactives/*.html` are student-facing too. Their text nodes and the prose
+  strings in their inline scripts (quiz questions, answers, feedback) get the writing rules above plus
+  `physics-slip`, as errors. Em dashes there are ratcheted per file in `tools/content_lint_baseline.yaml`;
+  `No. it sinks` and a string starting `. lowercase` count as em-dash damage.
 - **Front matter:** must parse as YAML (quote any value that contains `: `); taxonomy keys must
   exist in `hugo.toml [taxonomies]` (`key-concepts`, `global-contexts`, not `key_concept`);
   maths key concepts are Form, Logic, Relationships (Patterns, Equivalence, Generalisation... are related

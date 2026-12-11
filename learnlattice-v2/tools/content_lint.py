@@ -257,6 +257,175 @@ PHYSICS_SLIPS = [
 GAME_QCOUNT = re.compile(r"\b(\d{1,3})[- ]question\b(?! per)|\b(\d{1,3}) questions\b(?! per| each| in each| a round)", re.I)
 
 
+def dash_damage_hits(nomath, static=False):
+    """Damage left by an em-dash replacement: "?." / "!." and ". lowercase" (not after an abbreviation).
+    static=True (static/interactives text) also flags "No. it sinks" (in Markdown "No." is an abbreviation)
+    and a text fragment that starts with ". lowercase" (a JS string glued after a tag or a value)."""
+    hits = []
+    for m in re.finditer(r"[?!]\.(?!\.)(?=\s|$|[\"'*)])", nomath):
+        hits.append("'%s'" % m.group(0))
+    if static and re.match(r"^\s*\.[ \t]+[a-z]", nomath):
+        hits.append("'%s' (fragment starts with '. ')" % nomath.strip()[:12])
+    for m in re.finditer(r"(?<!\.)\.[ \t]+([a-z][a-z'’-]*)(?![A-Z])", nomath):
+        before = nomath[: m.start()]
+        tok = re.search(r"([A-Za-z][A-Za-z.]*)$", before)
+        token = tok.group(1).lower() if tok else ""
+        if not tok:
+            # number before the period: "1. then" at list start is a list item; "3.5. x" etc.
+            if re.match(r"^\s*(?:[-*+]\s+)?\d+$", before):
+                continue
+            if not re.search(r"[\d)\]\"'*’”]$", before):
+                continue
+        if static and tok and tok.group(1) == "No":
+            hits.append("'No. %s'" % m.group(1))
+            continue
+        if token in ABBREV or (len(token) == 1 and token.isalpha()):
+            continue
+        if re.search(r"\b[a-z]\.[a-z]$", token):  # e.g, i.e written oddly
+            continue
+        word = m.group(1)
+        if static and len(word) == 1:
+            continue  # "b = blue eyes", "x = 4": a variable name, not a sentence
+        if word in ("js", "md", "html", "css", "com", "org", "pdf", "png", "jpg", "svg", "yaml", "py"):
+            continue
+        hits.append("'. %s'" % word)
+    return hits
+
+
+# ---- static explainers (static/interactives/*.html): their visible text is linted too
+STATIC_GLOBS = ("static/interactives/*.html",)
+JS_CODE_HINT = re.compile(r"\bfunction\b|=>|\bdocument\.|\bgetElementById\b|\binnerHTML\b|\bclassList\b|\breturn\b|\bvar |\bconst |\blet |[{};]\s*$|^\s*[#.]?[\w-]+\s*\{")
+
+
+def _js_unescape(s):
+    def rep(m):
+        e = m.group(1)
+        if e[0] == "u":
+            return chr(int(e[1:], 16))
+        if e[0] == "x":
+            return chr(int(e[1:], 16))
+        return {"n": "\n", "t": " ", "r": ""}.get(e, e)
+    return re.sub(r"\\(u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|.)", rep, s)
+
+
+def js_strings(code):
+    """(offset, value) for each string literal in a script. Skips comments and regex literals;
+    ${...} in template literals becomes 'N' (a value)."""
+    out, i, n = [], 0, len(code)
+    prev = ""  # last significant character, to tell a regex literal from division
+    while i < n:
+        c = code[i]
+        if c in "\"'`":
+            j, buf = i + 1, []
+            while j < n and code[j] != c:
+                if code[j] == "\\" and j + 1 < n:
+                    buf.append(code[j:j + 2])
+                    j += 2
+                    continue
+                if c == "`" and code.startswith("${", j):
+                    depth, j = 1, j + 2
+                    while j < n and depth:
+                        depth += {"{": 1, "}": -1}.get(code[j], 0)
+                        j += 1
+                    buf.append("N")
+                    continue
+                if c != "`" and code[j] == "\n":
+                    break
+                buf.append(code[j])
+                j += 1
+            out.append((i, _js_unescape("".join(buf))))
+            i, prev = j + 1, c
+            continue
+        if c == "/" and code.startswith("//", i):
+            j = code.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        if c == "/" and code.startswith("/*", i):
+            j = code.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+            continue
+        if c == "/" and (prev == "" or prev in "(,=:[!&|?{};+-*%<>~^"):
+            j, cls = i + 1, False
+            while j < n and code[j] != "\n":
+                if code[j] == "\\":
+                    j += 2
+                    continue
+                if code[j] == "[":
+                    cls = True
+                elif code[j] == "]":
+                    cls = False
+                elif code[j] == "/" and not cls:
+                    break
+                j += 1
+            i, prev = j + 1, "/"
+            continue
+        if not c.isspace():
+            prev = c
+        i += 1
+    return out
+
+
+def static_text_units(html):
+    """Visible teaching text of a static HTML page as (line, text) units: text nodes outside
+    <script>/<style>, plus prose-like string literals inside inline scripts (tags stripped)."""
+    from html.parser import HTMLParser
+    import html as htmlmod
+    units = []
+    line_at = lambda pos: html.count("\n", 0, pos) + 1  # noqa: E731
+
+    for m in re.finditer(r"<script\b([^>]*)>(.*?)</script>", html, re.S | re.I):
+        if "json" in m.group(1).lower() or "src=" in m.group(1).lower():
+            continue
+        base = m.start(2)
+        for off, val in js_strings(m.group(2)):
+            if not re.search(r"[A-Za-z]{2,}\s+[A-Za-z]", val) and not re.search(r"\.\s+[a-z]|—", val):
+                continue
+            # block tags break the text into separate lines on screen; inline tags join words
+            val = re.sub(r"<(?:br|/?(?:div|p|li|ul|ol|h[1-6]|tr|td|th|section))\b[^<>]*>", "\n", val, flags=re.I)
+            for text in htmlmod.unescape(re.sub(r"<[^<>]*>", "", val)).split("\n"):
+                if text.strip() and not JS_CODE_HINT.search(text):
+                    units.append((line_at(base + off), text))
+
+    class P(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.skip = 0
+            self.buf = []
+
+        def handle_starttag(self, tag, attrs):
+            if tag in ("script", "style"):
+                self.skip += 1
+
+        def handle_endtag(self, tag):
+            if tag in ("script", "style"):
+                self.skip = max(0, self.skip - 1)
+
+        def handle_data(self, data):
+            if not self.skip and data.strip():
+                self.buf.append((self.getpos()[0], data))
+
+    p = P()
+    p.feed(re.sub(r"<script\b.*?</script>", lambda m: "<script></script>" + "\n" * m.group(0).count("\n"), html, flags=re.S | re.I))
+    units += p.buf
+    return units
+
+
+class StaticPage:
+    """A static explainer page (static/interactives/*.html). Its text is student-facing, so problems are errors
+    (em dashes are ratcheted per file in tools/content_lint_baseline.yaml)."""
+    def __init__(self, root, path):
+        self.path = path
+        self.rel = os.path.relpath(path, root)
+        self.slug = self.rel
+        self.maths = True
+        self.section = "static"
+        self.hidden = False
+        self.draft = False
+        self.fm = {}
+        with open(path, encoding="utf-8") as fh:
+            self.text = fh.read()
+
+
 def count_array_items(text, start):
     """Number of top-level {...} items in the JS array literal that starts at text[start] == '['."""
     depth, n, in_str, i = 0, 0, None, start
@@ -578,27 +747,8 @@ class Linter:
             if m and not is_fm:
                 self.report(page, "hardcoded-count", ln, "'%s': %s" % (m.group(0), line.strip()[:110]))
             # em-dash damage
-            nomath = mask_maths(text)
-            for m in re.finditer(r"[?!]\.(?!\.)(?=\s|$|[\"'*)])", nomath):
-                self.report(page, "em-dash-damage", ln, "'%s' in: %s" % (m.group(0), line.strip()[:120]))
-            for m in re.finditer(r"(?<!\.)\.[ \t]+([a-z][a-z'’-]*)(?![A-Z])", nomath):
-                before = nomath[: m.start()]
-                tok = re.search(r"([A-Za-z][A-Za-z.]*)$", before)
-                token = tok.group(1).lower() if tok else ""
-                if not tok:
-                    # number before the period: "1. then" at list start is a list item; "3.5. x" etc.
-                    if re.match(r"^\s*(?:[-*+]\s+)?\d+$", before):
-                        continue
-                    if not re.search(r"[\d)\]\"'*’”]$", before):
-                        continue
-                if token in ABBREV or (len(token) == 1 and token.isalpha()):
-                    continue
-                if re.search(r"\b[a-z]\.[a-z]$", token):  # e.g, i.e written oddly
-                    continue
-                word = m.group(1)
-                if word in ("js", "md", "html", "css", "com", "org", "pdf", "png", "jpg", "svg", "yaml", "py"):
-                    continue
-                self.report(page, "em-dash-damage", ln, "'. %s' in: %s" % (word, line.strip()[:120]))
+            for hit in dash_damage_hits(mask_maths(text)):
+                self.report(page, "em-dash-damage", ln, "%s in: %s" % (hit, line.strip()[:120]))
             if is_fm:
                 continue
             # maths delimiters, money, raw LaTeX: body only
@@ -1046,6 +1196,25 @@ class Linter:
                 if u in self.retired:
                     self.report(page, "retired-link", n, "links to %s, which is retired or redirected: link the target" % m.group(1))
 
+    def lint_static(self, page):
+        """House-style rules on the visible text of a static explainer (static/interactives/*.html)."""
+        for ln, text in static_text_units(page.text):
+            line = " ".join(text.split())
+            for rx, label in DRAFTING:
+                if rx.search(line):
+                    self.report(page, "drafting-text", ln, "%s: %s" % (label, line[:120]))
+            if "—" in line:
+                self.report(page, "em-dash", ln, line[:120])
+            if re.search(r"[A-Za-z],\.(?!\.)", line):
+                self.report(page, "punctuation-damage", ln, line[:120])
+            for hit in dash_damage_hits(line, static=True):
+                self.report(page, "em-dash-damage", ln, "%s in: %s" % (hit, line[:120]))
+            if not re.search(r"myth|misconception", line, re.I):
+                for rx, why in PHYSICS_SLIPS:
+                    mt = rx.search(line)
+                    if mt:
+                        self.report(page, "physics-slip", ln, "'%s' (%s): %s" % (mt.group(0), why, line[:80]))
+
     def lint_data(self):
         """Checks on data/*.yaml: band labels, criteria strand counts, links to retired URLs, page scores current."""
         self.lint_page_scores()
@@ -1320,16 +1489,21 @@ def main(argv=None):
     allow = load_allow(allow_path)
     files = sorted(glob.glob(os.path.join(root, "content", "**", "*.md"), recursive=True))
     all_pages = [Page(root, f) for f in files]
+    static_files = sorted(f for g in STATIC_GLOBS for f in glob.glob(os.path.join(root, g)))
     if args.paths:
         want = {os.path.abspath(p) for p in args.paths}
         pages = [p for p in all_pages if os.path.abspath(p.path) in want]
+        static_files = [f for f in static_files if os.path.abspath(f) in want]
     else:
         pages = all_pages
     if args.maths_only:
         pages = [p for p in pages if p.maths]
+        static_files = []
     lint = Linter(root, allow)
     lint.with_data = not args.paths and not args.maths_only
     lint.run(pages, all_pages)
+    for f in static_files:
+        lint.lint_static(StaticPage(root, f))
 
     baseline_path = os.path.join(root, "tools", "content_lint_baseline.yaml")
     baseline = {}
@@ -1400,8 +1574,8 @@ def main(argv=None):
         print("\n== stale allowlist entries (nothing to allow any more; delete them):")
         for a in unused:
             print("  %s [%s]" % (a["page"], a["rule"]))
-    print("\ncontent_lint: %d page(s), %d error(s), %d warning(s), %d baseline (ratchet: %s)" % (
-        len(pages), n_err, n_warn, n_base, ", ".join(sorted(RATCHET_RULES))))
+    print("\ncontent_lint: %d page(s) + %d static explainer(s), %d error(s), %d warning(s), %d baseline (ratchet: %s)" % (
+        len(pages), len(static_files), n_err, n_warn, n_base, ", ".join(sorted(RATCHET_RULES))))
     summary = ", ".join("%s %d" % (r, len(by_rule[r])) for r in RULES if by_rule.get(r))
     if summary:
         print("by rule: " + summary)
