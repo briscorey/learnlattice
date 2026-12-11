@@ -399,3 +399,47 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Link:** https://learnlattice.org/worksheets/number/factors-and-multiples/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=factors-and-multiples-2
 - **Alt text:** Worked example in steps: List the multiples of 5 between 25 and 45: 30, 35, 40, with the common mistake 5, 35, 40
 - **Boards:** Free maths worksheets with answer keys; Factors, multiples, GCF and LCM; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+## Straight-line graphs
+
+### straight-line-graphs-1.png
+
+![Straight-line graphs worksheet generator: a bronze, silver and gold question with answers, for example solve Complete the table of values for y = 2x − 2. x: 0, 1, 2, 3, 4. y: −2, ?, ?, ?, ?, so 0, 2, 4, 6](../../static/img/pins/straight-line-graphs-1.png)
+
+- **Title** (74/100): Free Straight-line Graphs Worksheet Generator with Answer Key (Grades 7–9)
+- **Description** (499/500): Free straight-line graphs worksheets in one click, at three levels (Bronze: Coordinates, tables, is it on the line?; Silver: Gradient from a graph or two points, y = mx + c; Gold: Through two points, parallel lines, 2y = 6x + 4). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve Complete the table of values for y = 2x − 2. x: 0, 1, 2, 3, 4. y: −2, ?, ?, ?, ?, so 0, 2, 4, 6. Grades 7–9. MYP Years.
+- **Link:** https://learnlattice.org/worksheets/algebra/straight-line-graphs/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=straight-line-graphs-1
+- **Alt text:** Straight-line graphs worksheet generator: a bronze, silver and gold question with answers, for example solve Complete the table of values for y = 2x − 2. x: 0, 1, 2, 3, 4. y: −2, ?, ?, ?, ?, so 0, 2, 4, 6
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+### straight-line-graphs-2.png
+
+![Worked example in steps: solve What is the gradient of the line y = 6x + 9?, so 6, with the common mistake 9](../../static/img/pins/straight-line-graphs-2.png)
+
+- **Title** (84/100): Straight-line Graphs, Step by Step: Worked Example and a Common Mistake (Grades 7–9)
+- **Description** (393/500): Straight-line graphs, step by step: a worked example, step by step. Solve What is the gradient of the line y = 6x + 9?, so 6. A common mistake is 9; the online mode's hint: That is where the line crosses the y-axis. The gradient is the number in front of x. From a free straight-line graphs worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 7–9.
+- **Link:** https://learnlattice.org/worksheets/algebra/straight-line-graphs/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=straight-line-graphs-2
+- **Alt text:** Worked example in steps: solve What is the gradient of the line y = 6x + 9?, so 6, with the common mistake 9
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+## Standard form
+
+### standard-form-1.png
+
+![Standard form worksheet generator: a bronze, silver and gold question with answers, for example Write 9 × 10⁵ as an ordinary number: 900,000](../../static/img/pins/standard-form-1.png)
+
+- **Title** (67/100): Free Standard Form Worksheet Generator with Answer Key (Grades 8–9)
+- **Description** (432/500): Free standard form worksheets in one click, at three levels (Bronze: Large numbers in and out; Silver: Small numbers, fix it, put in order; Gold: Multiply and divide, contexts). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: Write 9 × 10⁵ as an ordinary number: 900,000. Grades 8–9. MYP Years 3–4, GCSE, Common Core 8.EE.A.3, 8.EE.A.4.
+- **Link:** https://learnlattice.org/worksheets/number/standard-form/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=standard-form-1
+- **Alt text:** Standard form worksheet generator: a bronze, silver and gold question with answers, for example Write 9 × 10⁵ as an ordinary number: 900,000
+- **Boards:** Free maths worksheets with answer keys; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+### standard-form-2.png
+
+![Worked example in steps: Write 9 × 10⁵ as an ordinary number: 900,000, with the common mistake 9,000](../../static/img/pins/standard-form-2.png)
+
+- **Title** (77/100): Standard Form, Step by Step: Worked Example and a Common Mistake (Grades 8–9)
+- **Description** (332/500): Standard form, step by step: a worked example, step by step. Write 9 × 10⁵ as an ordinary number: 900,000. A common mistake is 9,000; the online mode's hint: Count again: move the point exactly 5 places. From a free standard form worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 8–9.
+- **Link:** https://learnlattice.org/worksheets/number/standard-form/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=standard-form-2
+- **Alt text:** Worked example in steps: Write 9 × 10⁵ as an ordinary number: 900,000, with the common mistake 9,000
+- **Boards:** Free maths worksheets with answer keys; Middle school math: fractions, percent and ratio; MYP Mathematics

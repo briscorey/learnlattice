@@ -186,3 +186,30 @@ skills:
     blurb: "Factor pairs, primes, factor trees and HCF and LCM with Venn diagrams, every prime in its own colour, up to bus and bell problems."
     sample: "60 = 2² × 3 × 5"
     levels: ["Factors, multiples, primes", "Factor trees, HCF and LCM", "Word problems, HCF and LCM backwards"]
+  # Agent N1 (geometry + statistics batch): straight-line graphs (Algebra) and standard form (Number).
+  - id: straight-line-graphs
+    title: Straight-line graphs
+    status: live
+    url: /worksheets/algebra/straight-line-graphs/
+    branch: Algebra
+    topic: "Sequences and graphs"
+    icon: chart-line
+    job: "find gradients and y = mx + c"
+    grades: "Grades 7–9"
+    tags: ["MYP Years 2–4", "GCSE", "Common Core 8.F.B.4, 8.EE.B.6"]
+    blurb: "Coordinates, tables of values, gradients from a grid or two points, and y = mx + c, with every grid drawn to scale and the gradient triangle in colour."
+    sample: "through (1, 5) and (3, 11): y = 3x + 2"
+    levels: ["Coordinates, tables, is it on the line?", "Gradient from a graph or two points, y = mx + c", "Through two points, parallel lines, 2y = 6x + 4"]
+  - id: standard-form
+    title: Standard form
+    status: live
+    url: /worksheets/number/standard-form/
+    branch: Number
+    topic: "Powers and standard form"
+    icon: exponent
+    job: "write numbers in standard form"
+    grades: "Grades 8–9"
+    tags: ["MYP Years 3–4", "GCSE", "Common Core 8.EE.A.3, 8.EE.A.4"]
+    blurb: "From 34,000 = 3.4 × 10⁴ to (3 × 10⁴) × (5 × 10⁶): the decimal point hops one numbered place at a time, small numbers, ordering, × and ÷."
+    sample: "34,000 = 3.4 × 10⁴"
+    levels: ["Large numbers in and out", "Small numbers, fix it, put in order", "Multiply and divide, contexts"]

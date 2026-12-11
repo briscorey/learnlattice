@@ -1,0 +1,56 @@
+{{- /* worksheets/visual-standard-form.html: the animated diagram at the top of the standard form page.
+   34,000 in boxes (non-zero digits purple, zeros grey); the decimal point starts at the end (hollow) and hops left,
+   one numbered orange arc per place, until it sits after the 3 (filled green): 4 hops, so 34,000 = 3.4 × 10⁴.
+   Four steps, about 4 s. Inline SVG + CSS (static/css/ws-standard-form.css) + a few lines of JS, no libraries.
+   Plays once when it scrolls into view, then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it
+   shows the finished frame. */ -}}
+<figure class="wfv ws-vis" id="wfv" data-step="3" aria-labelledby="wfv-t">
+  <figcaption class="wfv-head"><span class="wfv-kind">Standard form</span><b id="wfv-t">Count the hops of the decimal point</b></figcaption>
+  <svg class="wfv-svg" viewBox="0 0 400 210" role="img" aria-labelledby="wfv-alt">
+    <title id="wfv-alt">The digits of 34,000 in five boxes. The decimal point starts after the last zero and hops left one place at a time: 1, 2, 3, 4 hops, until it sits after the 3, making 3.4. It moved 4 places, so 34,000 = 3.4 × 10 to the power 4.</title>
+    <g aria-hidden="true">
+    <rect class="wfv-bx" x="83" y="84" width="42" height="48" rx="9"/><text class="wfv-dg" x="104" y="120">3</text><rect class="wfv-bx" x="131" y="84" width="42" height="48" rx="9"/><text class="wfv-dg" x="152" y="120">4</text><rect class="wfv-bx wfv-z" x="179" y="84" width="42" height="48" rx="9"/><text class="wfv-dg wfv-z" x="200" y="120">0</text><rect class="wfv-bx wfv-z" x="227" y="84" width="42" height="48" rx="9"/><text class="wfv-dg wfv-z" x="248" y="120">0</text><rect class="wfv-bx wfv-z" x="275" y="84" width="42" height="48" rx="9"/><text class="wfv-dg wfv-z" x="296" y="120">0</text>
+    <g class="wfv-hop" data-at="1"><path d="M320 80Q296 42 272 80"/><text x="296" y="56">1</text></g><g class="wfv-hop" data-at="1"><path d="M272 80Q248 42 224 80"/><text x="248" y="56">2</text></g><g class="wfv-hop" data-at="2"><path d="M224 80Q200 42 176 80"/><text x="200" y="56">3</text></g><g class="wfv-hop" data-at="2"><path d="M176 80Q152 42 128 80"/><text x="152" y="56">4</text></g>
+    <circle class="wfv-po" cx="320" cy="132" r="6"/>
+    <circle class="wfv-pn" data-at="3" cx="128" cy="132" r="7"/>
+    <text class="wfv-t" x="200" y="24">the point moves left</text>
+    <text class="wfv-eq" x="200" y="180">34,000<tspan data-at="3"> = <tspan class="wfv-em">3.4</tspan> × 10<tspan class="wfv-ep" dy="-10" font-size="16">4</tspan></tspan></text>
+    </g>
+  </svg>
+  <p class="wfv-cap" aria-live="polite">
+    <span data-cap="0"><b class="wfv-k">34,000</b> A whole number: its decimal point is at the end, after the last zero.</span>
+    <span data-cap="1"><b class="wfv-k wfv-kh">1, 2</b> Hop the point left, one place at a time, and count the hops.</span>
+    <span data-cap="2"><b class="wfv-k wfv-kh">3, 4</b> Stop when it sits after the first digit: 3.4 is between 1 and 10.</span>
+    <span data-cap="3"><b class="wfv-k wfv-ke">× 10⁴</b> 4 hops, so 34,000 = <b class="wfv-ce">3.4 × 10⁴</b>. Count the hops, not the zeros: there are only 3 zeros. (Small numbers hop right and get a negative power.)</span>
+  </p>
+  <div class="wfv-btns" hidden>
+    <button type="button" class="wfv-btn" data-wfv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wfv-btn" data-wfv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wfv-btn wfv-btn--go" data-wfv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wfv');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wfv-nt');show(0);void f.offsetWidth;f.classList.remove('wfv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1200:900);})();}
+  f.classList.add('wfv-js');f.querySelector('.wfv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wfv-play]').addEventListener('click',play);
+  f.querySelector('[data-wfv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wfv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

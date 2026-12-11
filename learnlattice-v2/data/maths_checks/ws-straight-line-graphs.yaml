@@ -1,0 +1,32 @@
+# Worked examples on the straight-line graphs generator page. The generated questions are checked by
+# tests/worksheets-straight-line-graphs.test.js; these pin the page text.
+- page: worksheets/algebra/straight-line-graphs
+  what: "Example 1: A = (3, −2); the table of y = 2x + 1 for x = 0..3 is 1, 3, 5, 7 (2(x + 1) gives 2, 4, 6, 8); (2, 7) is on y = 3x + 1"
+  compute: "', '.join(str(2 * x + 1) for x in [0, 1, 2, 3]) if 2 * -1 + 1 == -1 and [2 * (x + 1) for x in [0, 1, 2, 3]] == [2, 4, 6, 8] and 3 * 2 + 1 == 7 else 'x'"
+  expect: "1, 3, 5, 7"
+  contains: ["so A = (3, −2)", "At x = −1, 2 × (−1) + 1 = −1", "3 × 2 + 1 = 7", "**Common mistake:** (−2, 3) for point A", "**Common mistake:** 2, 4, 6, 8 for the table of y = 2x + 1"]
+- page: worksheets/algebra/straight-line-graphs
+  what: "Example 2: the gradient through (1, 2) and (3, 8) is 3 (1/3 is across ÷ up); through (−1, 4) and (3, −2) it is −3/2"
+  compute: "str(Fraction(8 - 2, 3 - 1)) if Fraction(-2 - 4, 3 - (-1)) == Fraction(-3, 2) else 'x'"
+  expect: "3"
+  contains: ["change in y = 8 − 2 = 6, change in x = 3 − 1 = 2, so the gradient is 6 ÷ 2 = 3", "change in y = −2 − 4 = −6, change in x = 3 − (−1) = 4, so the gradient is −6 ÷ 4 = −3/2", "**Common mistake:** 1/3 for the line through (1, 2) and (3, 8)"]
+- page: worksheets/algebra/straight-line-graphs
+  what: "Example 3: y = 5 − 2x has gradient −2 and crosses at (0, 5); gradient 3 through (0, −2) is y = 3x − 2"
+  compute: "'y = 3x − 2' if (5 - 2 * 1) - (5 - 2 * 0) == -2 and 3 * 0 - 2 == -2 else 'x'"
+  expect: "y = 3x − 2"
+  contains: ["The number in front of x is the gradient, −2", "crosses the y-axis at (0, 5)", "**Common mistake:** a gradient of 5 for y = 5 − 2x", "**Common mistake:** y = −2x + 3 for gradient 3 through (0, −2)"]
+- page: worksheets/algebra/straight-line-graphs
+  what: "Example 4: the line through (1, 5) and (3, 11) is y = 3x + 2 (check 3 × 3 + 2 = 11)"
+  compute: "'y = 3x + 2' if Fraction(11 - 5, 3 - 1) == 3 and 5 - 3 * 1 == 2 and 3 * 3 + 2 == 11 else 'x'"
+  expect: "y = 3x + 2"
+  contains: ["(11 − 5) ÷ (3 − 1) = 6 ÷ 2 = 3", "5 = 3 × 1 + c, so c = 2", "Check with the other point: 3 × 3 + 2 = 11", "**Common mistake:** y = 3x + 5"]
+- page: worksheets/algebra/straight-line-graphs
+  what: "Example 5: parallel to y = 2x + 3 through (1, 7) is y = 2x + 5"
+  compute: "'y = 2x + ' + str(7 - 2 * 1)"
+  expect: "y = 2x + 5"
+  contains: ["7 = 2 × 1 + c, so c = 5", "**Common mistake:** y = 2x + 3. That is the line you started with"]
+- page: worksheets/algebra/straight-line-graphs
+  what: "Example 6: 2y = 6x + 4 has gradient 3; 3x + y = 7 has gradient −3; 3x + 2y = 8 has gradient −3/2"
+  compute: "str(Fraction(6, 2)) if Fraction(-3, 1) == -3 and Fraction(-3, 2) == -1.5 and Fraction(8, 2) == 4 else 'x'"
+  expect: "3"
+  contains: ["y = 3x + 2. The gradient is 3.", "y = −3x + 7. The gradient is −3.", "y = −3/2 x + 4. The gradient is −3/2.", "**Common mistake:** a gradient of 6 for 2y = 6x + 4"]

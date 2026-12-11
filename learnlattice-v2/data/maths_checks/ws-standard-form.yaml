@@ -1,0 +1,32 @@
+# Worked examples on the standard form generator page. The generated questions are checked by
+# tests/worksheets-standard-form.test.js; these pin the page text.
+- page: worksheets/number/standard-form
+  what: "Example 1: 34,000 = 3.4 × 10⁴ (4 hops, 3 zeros); 6.2 × 10⁵ = 620,000; 12 × 10³ = 1.2 × 10⁴"
+  compute: "'{:,}'.format(int(6.2 * 10 ** 5)) if 3.4 * 10 ** 4 == 34000 and len('34000') - 1 == 4 and '34000'.count('0') == 3 and 12 * 10 ** 3 == 1.2 * 10 ** 4 else 'x'"
+  expect: "620,000"
+  contains: ["That is 4 hops, so 34,000 = 3.4 × 10⁴", "6.2 × 10⁵ = 620,000", "12 × 10³ = 1.2 × 10⁴", "**Common mistake:** 3.4 × 10³ for 34,000", "**Common mistake:** 34 × 10³ for 34,000"]
+- page: worksheets/number/standard-form
+  what: "Example 2: 0.00045 = 4.5 × 10⁻⁴; 3.1 × 10⁻³ = 0.0031; 4.5 × 10⁴ is 45,000"
+  compute: "str(Fraction(31, 10) / 1000).replace('31/10000', '0.0031') if Fraction(45, 10) / 10 ** 4 == Fraction(45, 100000) and Fraction(45, 10) * 10 ** 4 == 45000 else 'x'"
+  expect: "0.0031"
+  contains: ["0.00045 = 4.5 × 10⁻⁴", "3.1 × 10⁻³ = 0.0031", "**Common mistake:** 4.5 × 10⁴ for 0.00045. That is 45,000"]
+- page: worksheets/number/standard-form
+  what: "Example 3: 23 × 10⁴ = 2.3 × 10⁵; 0.6 × 10⁻³ = 6 × 10⁻⁴; order 7 × 10⁻⁵, 5 × 10⁻³, 9.8 × 10³, 3.2 × 10⁴"
+  compute: "', '.join(t for v, t in sorted([(Fraction(32, 10) * 10 ** 4, '3.2 × 10⁴'), (Fraction(98, 10) * 10 ** 3, '9.8 × 10³'), (Fraction(5, 10 ** 3), '5 × 10⁻³'), (Fraction(7, 10 ** 5), '7 × 10⁻⁵')])) if 23 * 10 ** 4 == Fraction(23, 10) * 10 ** 5 and Fraction(6, 10) / 10 ** 3 == Fraction(6, 10 ** 4) else 'x'"
+  expect: "7 × 10⁻⁵, 5 × 10⁻³, 9.8 × 10³, 3.2 × 10⁴"
+  contains: ["23 × 10⁴ = 2.3 × 10¹ × 10⁴ = 2.3 × 10⁵", "0.6 × 10⁻³ = 6 × 10⁻⁴", "9.8 × 10³ is 9,800 and 3.2 × 10⁴ is 32,000", "**Common mistake:** 2.3 × 10⁴ for 23 × 10⁴"]
+- page: worksheets/number/standard-form
+  what: "Example 4: (3 × 10⁴) × (5 × 10⁶) = 15 × 10¹⁰ = 1.5 × 10¹¹ (1.5 × 10²⁴ multiplies the powers)"
+  compute: "'1.5 × 10¹¹' if 3 * 10 ** 4 * 5 * 10 ** 6 == 15 * 10 ** 10 == Fraction(15, 10) * 10 ** 11 and 4 * 6 == 24 else 'x'"
+  expect: "1.5 × 10¹¹"
+  contains: ["3 × 5 = 15", "10⁴ × 10⁶ = 10¹⁰", "15 = 1.5 × 10¹, so the answer is **1.5 × 10¹¹**", "**Common mistake:** 1.5 × 10²⁴"]
+- page: worksheets/number/standard-form
+  what: "Example 5: (3 × 10⁴) ÷ (6 × 10⁻²) = 0.5 × 10⁶ = 5 × 10⁵"
+  compute: "'5 × 10⁵' if Fraction(3 * 10 ** 4) / Fraction(6, 100) == 5 * 10 ** 5 and 4 - (-2) == 6 else 'x'"
+  expect: "5 × 10⁵"
+  contains: ["3 ÷ 6 = 0.5", "4 − (−2) = 6", "0.5 = 5 × 10⁻¹, so the answer is **5 × 10⁵**", "**Common mistake:** 5 × 10⁶"]
+- page: worksheets/number/standard-form
+  what: "Example 6: light in 5 × 10² s goes 3 × 10⁸ × 5 × 10² = 1.5 × 10¹¹ m"
+  compute: "'1.5 × 10¹¹ m' if 3 * 10 ** 8 * 5 * 10 ** 2 == Fraction(15, 10) * 10 ** 11 else 'x'"
+  expect: "1.5 × 10¹¹ m"
+  contains: ["15 × 10¹⁰ = **1.5 × 10¹¹ m**"]

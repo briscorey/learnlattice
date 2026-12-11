@@ -30,7 +30,7 @@ function hops(v,toSF){
   for(i=0;i<ab(b-a);i++){var u=X(a+(b>a?i:-i)),t=X(a+(b>a?i+1:-i-1));
     x+=`<g class="wsf-hop"><path d="M${u} 42Q${(u+t)/2} ${42-H/1.5} ${t} 42"/><text x="${(u+t)/2}" y="${42-H/3-4}">${i+1}</text></g>`;}
   x+=`<circle class="wsf-po" cx="${X(a)}" cy="74" r="4"/><circle class="wsf-pn" cx="${X(b)}" cy="74" r="4.5"/>`;
-  var W=X(s.length)+p;return `<svg class="wsf-hp" viewBox="0 0 ${W} 84" style="--w:${W}px" aria-hidden="true">${x}</svg>`;
+  var W=X(s.length)+p;return `<svg class="wsf-hp" viewBox="0 16 ${W} 68" style="--w:${W}px" aria-hidden="true">${x}</svg>`;
 }
 const row=(c,lab,h)=>({k:'sf',html:`<span class="wsf-row wsf-r${c}"><span class="wsf-chip">${lab}</span><span class="ws-m wsf-line">${h}</span></span>`});
 const vis=h=>({k:'sf',html:`<div class="wsf-row wsf-vis">${h}</div>`});
@@ -128,15 +128,15 @@ function diag(q,v){
   var A=q.answer,e=E(v),w=E(A),k=q.k,sd=v[0]===A[0];
   if(k==='to'){if(sd&&e===-w) return w>0?'A big number has a positive power of 10.':'A number less than 1 has a negative power of 10.';
     if(sd&&w>0&&e===A[1]&&e!==w) return 'Count how many places the decimal point moves, not how many zeros there are.';
-    return sd?'Check the power: count the places the point moves to make a number between 1 and 10.':'Keep the same digits: only the decimal point moves.';}
+    return sd?'Check the power: count the places the point moves to make a number between 1 and 10.':'Look again: keep the same digits, only the decimal point moves.';}
   if(k==='fr'){if(sd&&e===-w) return w>0?'A positive power makes the number bigger: move the point to the right.':'A negative power makes the number smaller: move the point to the left.';
-    return sd?`Count again: move the point exactly ${ab(w)} place${ab(w)>1?'s':''}.`:'Keep the same digits and fill the empty places with zeros.';}
+    return sd?`Count again: move the point exactly ${ab(w)} place${ab(w)>1?'s':''}.`:'Look again: keep the same digits and fill the empty places with zeros.';}
   if(k==='fx'){if(sd&&e===q.e0) return `You changed the first number, so the power must change too: ${q.s>0?'a smaller first number means a bigger power':'a bigger first number means a smaller power'}.`;
-    if(sd&&e===w-2*q.s) return `Wrong way: the first number got ${q.s>0?'smaller, so the power goes up':'bigger, so the power goes down'}.`;return 'Write the first number as a number between 1 and 10 times a power of 10, then add the powers.';}
+    if(sd&&e===w-2*q.s) return `Wrong way: the first number got ${q.s>0?'smaller, so the power goes up':'bigger, so the power goes down'}.`;return 'Look again: write the first number as a number between 1 and 10 times a power of 10, then add the powers.';}
   if(sd&&e===q.raw&&q.raw!==w) return q.raw<w?'Adjust the power too: a first number of 10 or more is divided by 10, so the power goes up by 1.':'Adjust the power too: a first number less than 1 is multiplied by 10, so the power goes down by 1.';
   if(sd&&(q.dv?[q.ea+q.eb,q.eb-q.ea]:[q.ea*q.eb]).some(x=>e===x||e===x+w-q.raw)) return q.dv?`Subtract the powers when you divide: ${nn(q.ea)} − ${bb(q.eb)}.`:'Add the powers when you multiply: 10ᵃ × 10ᵇ = 10ᵃ⁺ᵇ.';
   if(sd&&ab(e-w)===2&&q.raw!==w) return 'Check the adjusting step: the power changes by 1, in the right direction.';
-  return `Work in two parts: ${q.dv?'divide':'multiply'} the first numbers, then ${q.dv?'subtract':'add'} the powers of 10. Then make sure the first number is between 1 and 10.`;
+  return `Look again: work in two parts: ${q.dv?'divide':'multiply'} the first numbers, then ${q.dv?'subtract':'add'} the powers of 10. Then make sure the first number is between 1 and 10.`;
 }
 // ── levels ──
 const W=(w,mk)=>({w,make:mk}),sig=(r,d)=>{var x=r.int(1,9);for(var i=1;i<d;i++) x=x*10+r.int(0,9);return x%10||d<2?x:x+r.int(1,9);};

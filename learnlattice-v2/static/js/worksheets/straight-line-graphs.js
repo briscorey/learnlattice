@@ -59,7 +59,7 @@ function make(z){
   } else if(k==='tb'){
     var m=z.m,c=z.c,xs=[0,1,2,3,4].map(i=>z.x0+i),ys=xs.map(x=>m*x+c);A=ys.slice(1);ans='list';Object.assign(q,{m,c,xs,ys});
     txt=`Complete the table of values for ${eqT(m,c)}. x: ${xs.map(n).join(', ')}. y: ${n(ys[0])}, ?, ?, ?, ?`;
-    h=`<span class="ws-m">Complete the table of values for ${eqH(m,c)}.</span><table class="wsl-tab"><tr><th><i>x</i></th>${xs.map(v=>`<td>${n(v)}</td>`).join('')}</tr><tr><th><i>y</i></th><td>${n(ys[0])}</td>${'<td class="wsl-gap"></td>'.repeat(4)}</tr></table>`;
+    h=`<span class="ws-m wsl-q">Complete the table of values for ${eqH(m,c)}.</span><table class="wsl-tab"><tr><th><i>x</i></th>${xs.map(v=>`<td>${n(v)}</td>`).join('')}</tr><tr><th><i>y</i></th><td>${n(ys[0])}</td>${'<td class="wsl-gap"></td>'.repeat(4)}</tr></table>`;
     st.push(row('r','rule',`${eqH(m,c)}: multiply x by ${n(m)}, then ${c<0?'take away '+ab(c):'add '+c}`));
     xs.slice(1).forEach((x,i)=>st.push(row('y',`x = ${n(x)}`,`${n(m)} × ${br(x)} ${c<0?M:'+'} ${ab(c)} = ${n(m*x)} ${c<0?M:'+'} ${ab(c)} = <b class="wsl-v">${n(ys[i+1])}</b>`)));
     var r0=rOf(...xs,...ys);if(r0<=8) st.push(vis(grid(r0,xs.map((x,i)=>[x,ys[i],'',i?'a':'b']),[[m,c]])));
