@@ -1,7 +1,7 @@
 ---
 title: "Systems"
 seo_title: "Systems: MYP Maths and Science Concept Lessons | LearnLattice"
-description: "Free MYP resources exploring the key concept of Systems. Collections of interacting parts that form a whole. In mathematics, systems include simultaneous equations and coordinat"
+description: "Free MYP resources on the key concept of Systems: parts that work as a whole, from simultaneous equations to cells, ecosystems and circuits."
 ---
 
 ## ⚙️ Systems

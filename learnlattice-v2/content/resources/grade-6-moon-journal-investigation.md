@@ -156,17 +156,23 @@ Use a lamp (the Sun), a ball (the Moon) and your own head (the Earth). In a dark
 
 ## Tiered Tasks
 
-### Part A: Criterion C (Levels 1–4)
+**How this task is assessed:** the whole task is assessed against the criteria below, each on the full 0 to 8 band. The parts are tiers of challenge, not separate assessments or level caps: every student is marked on the same strands of each criterion, and the later parts give students the chance to show the higher-level descriptors.
+
+- **Criterion A, Knowing and understanding:** scientific knowledge; applying it to solve problems; analysing information to make judgements.
+- **Criterion B, Inquiring and designing:** the problem or question to test; a testable hypothesis; the variables and how the data will be collected; the method.
+- **Criterion C, Processing and evaluating:** presenting the data; interpreting the results with scientific reasoning; how far the results support the hypothesis; how reliable the method was; improvements or extensions.
+
+### Part A: Getting started
 1. Present your 30-day Moon Journal with labelled drawings.
 2. Name each phase you observed.
 3. How many days does one complete cycle take?
 
-### Part B: Criterion B (Levels 3–6)
+### Part B: Building up
 1. Using your data, write a prediction of what the Moon will look like 7, 14 and 21 days from today, and explain the pattern your prediction is based on.
 2. Check your predictions against actual observations.
 3. How accurate were your predictions? What pattern allowed you to predict?
 
-### Part C: Criterion A (Levels 5–8)
+### Part C: Going further
 1. Explain why the Moon's appearance changes using a diagram showing the Sun, Earth, and Moon positions for each major phase.
 2. Lunar eclipses only happen during full moons, but not every full moon. Explain why, using the 5° tilt of the Moon's orbital plane.
 3. Ancient civilisations used lunar cycles to create calendars. The Islamic calendar is still lunar. Research: how many days are in a lunar year? Why is it different from a solar year?

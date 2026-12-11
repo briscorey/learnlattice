@@ -1,5 +1,5 @@
 ---
-title: "Measuring Cells: MYP Sciences Criterion C (Grades 6–7)"
+title: "Measuring Cells: MYP Criterion C (Grades 6–7)"
 date: 2026-12-09
 description: "MYP Sciences Criterion C summative task: process cell counts from a virtual microscope, calculate magnification and cell sizes in micrometres, spot an anomaly and evaluate a two-part prediction about plant and animal cells. Rubric, answer key, samples, Word pack."
 hook: "Sam predicts that cells will measure bigger at ×400 than at ×100, because the microscope makes them bigger. Four groups counted cells across the field of view. The numbers say something different."

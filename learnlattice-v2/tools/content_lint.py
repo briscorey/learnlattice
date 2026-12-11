@@ -68,6 +68,7 @@ RULES = {
     "year5-wording": ("warning", "warning", "Year 5 descriptor wording (\"prove, or verify and justify\") on a page tagged only for Grades 6-8 / MYP Years 1-3"),
     "unit-slip": ("error", "warning", "Known unit or variable slip (\"1 cal = 4.184 kJ\" is 1 kcal; \"R₀ = 0\" clashes with the basic reproduction number)"),
     "mark-total": ("error", "error", "Question marks do not add up to the stated total (\"Total: N marks\")"),
+    "criterion-level-cap": ("error", "error", "A task part tied to a capped level band (\"Part A: Criterion C (Levels 1-4)\"): every criterion is assessed on the full 0-8 band; name tiers by challenge and state the criteria once for the whole task"),
     "fm-key-concept-maths": ("warning", "warning", "Maths-only page uses an MYP key concept other than Form, Logic or Relationships (allowed in some units, but check it is intended)"),
     # ---- Phase 1 consolidation: maths front-matter conventions (tools/README-checks.md)
     "fm-maths-type": ("error", "error", "Maths resource: resource_types[0] must be one of the 11 maths types; legacy Investigation Pack / Interactive Game / Visual Explainer are errors"),
@@ -189,6 +190,7 @@ BOLD_LABEL_STOP = re.compile(r"^\s*(?:>\s*)?(?:[-*+]|\d+\.)\s+\*\*[^*\n]*[^.:!?*
 SCIENCE_CRITERIA = re.compile(r"\b(?:Processing and evaluating|Inquiring and designing|Reflecting on the impacts of science)\b", re.I)
 INVENTED_STRAND = re.compile(r"\bfour Criterion B strands\b|\bCriterion B (?:has|uses|with) four strands\b|\|\s*(?:Select a method|Apply strategies|Describe patterns)\s*\|", re.I)
 YEAR5_WORDING = re.compile(r"prove, or verify and justify", re.I)
+LEVEL_CAP = re.compile(r"^#+ .*\((?:Levels?|Bands?) [0-8]\s*[-–]\s*[0-8]\)\s*$|\bCriteri(?:on|a) [A-D][^\n]{0,60}?\((?:Levels?|Bands?) [0-8]\s*[-–]\s*[0-8]\)", re.I)
 UNIT_SLIPS = [
     (re.compile(r"\b1 cal\s*=\s*4\.18\d*\s*kJ\b"), "1 cal = 4.184 J (it is 1 kcal = 4.184 kJ)"),
     (re.compile(r"\b1 kcal\s*=\s*4\.18\d*\s*J\b"), "1 kcal = 4.184 kJ, not J"),
@@ -962,6 +964,8 @@ class Linter:
             for rx, label in UNIT_SLIPS:
                 if rx.search(line):
                     self.report(page, "unit-slip", ln, "%s: %s" % (label, line.strip()[:90]))
+            if LEVEL_CAP.search(line):
+                self.report(page, "criterion-level-cap", ln, "level band as a cap on a task part: %s" % line.strip()[:100])
 
         # 11. mark totals
         self.lint_mark_total(page, lines, off)

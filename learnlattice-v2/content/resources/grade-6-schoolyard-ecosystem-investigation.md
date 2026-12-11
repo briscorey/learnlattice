@@ -135,13 +135,19 @@ Write every guess on the board. Most students will guess between 5 and 20. Once 
 
 ## Tiered Tasks
 
-### Part A: Criterion C (Levels 1–4)
+**How this task is assessed:** the whole task is assessed against the criteria below, each on the full 0 to 8 band. The parts are tiers of challenge, not separate assessments or level caps: every student is marked on the same strands of each criterion, and the later parts give students the chance to show the higher-level descriptors.
+
+- **Criterion B, Inquiring and designing:** the problem or question to test; a testable hypothesis; the variables and how the data will be collected; the method.
+- **Criterion C, Processing and evaluating:** presenting the data; interpreting the results with scientific reasoning; how far the results support the hypothesis; how reliable the method was; improvements or extensions.
+- **Criterion D, Reflecting on the impacts of science:** how science is applied to a problem or issue; the implications of using it; scientific language; documenting sources.
+
+### Part A: Getting started
 Present your quadrat data in a clear table. Include a bar chart comparing species richness across locations. Write 2-3 sentences describing what you found.
 
-### Part B: Criterion B (Levels 3–6)
+### Part B: Building up
 Compare the biodiversity of shaded vs. sunny locations. Is there a pattern? State a hypothesis for why one might have more biodiversity than the other. Describe what additional data you would need to test your hypothesis.
 
-### Part C: Criterion D (Levels 5–8)
+### Part C: Going further
 A construction company plans to pave over the grassy area of your schoolyard for a new car park. Using your data, write a scientific argument for or against this decision. Include: what species would be affected, what ecosystem services (shade, drainage, habitat) would be lost, who would benefit from the car park, and what the wider ecological impact might be. Use scientific vocabulary accurately.
 
 ---

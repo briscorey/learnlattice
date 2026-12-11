@@ -1,8 +1,8 @@
-{{- /* Market stall: the page's Part A plan as bars on one money scale (1 px = ¥0.4 from x = 40).
-     Cost ¥500 = stall ¥80 + 50 fruit cups ¥300 + 40 popcorn bags ¥120. Revenue at last year's prices ¥700, so the
-     profit is ¥200 and the dashed goal line (cost + ¥300 = ¥800) is ¥100 away. The example plan (cups ¥12,
-     bags ¥6) brings ¥840 and clears the goal, but at 80% sales it falls back to ¥672.
-     pack-check: "Total cost = 420 + 80 = ¥500" "700 - 500 = ¥200" "Revenue 600 + 240 = ¥840" "672 - 500 = ¥172" */ -}}
+{{- /* Market stall: the page's Part A plan as bars on one money scale (1 px = €0.4 from x = 40).
+     Cost €500 = stall €80 + 50 fruit cups €300 + 40 popcorn bags €120. Revenue at last year's prices €700, so the
+     profit is €200 and the dashed goal line (cost + €300 = €800) is €100 away. The example plan (cups €12,
+     bags €6) brings €840 and clears the goal, but at 80% sales it falls back to €672.
+     pack-check: "Total cost = 420 + 80 = €500" "700 - 500 = €200" "Revenue 600 + 240 = €840" "672 - 500 = €172" */ -}}
 <style>
 .pk--market-stall{--pk-c:#C0186A;--pk-c2:#E07A1F;--pk-w:#FCE4F0}
 html.dark .pk--market-stall{--pk-c:#F39AC4;--pk-c2:#F3A35A;--pk-w:rgba(243,154,196,.14)}
@@ -21,11 +21,11 @@ html.dark .pv-ms-in{fill:#0f172a}
 </style>
 <div class="pv pv-market-stall" data-pv>
   <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-ms-t pv-ms-d">
-    <title id="pv-ms-t">The school market stall: cost, revenue and the ¥300 goal</title>
-    <desc id="pv-ms-d">Making 50 fruit cups and 40 popcorn bags costs ¥500 with the ¥80 stall fee. Selling them all at last year's prices brings ¥700, a profit of ¥200, which is ¥100 short of the ¥300 goal. Charging ¥12 a cup and ¥6 a bag brings ¥840, a profit of ¥340, but if only 80% of the stock sells the revenue drops to ¥672, a profit of ¥172.</desc>
-    {{- /* goal line at ¥800 */}}
+    <title id="pv-ms-t">The school market stall: cost, revenue and the €300 goal</title>
+    <desc id="pv-ms-d">Making 50 fruit cups and 40 popcorn bags costs €500 with the €80 stall fee. Selling them all at last year's prices brings €700, a profit of €200, which is €100 short of the €300 goal. Charging €12 a cup and €6 a bag brings €840, a profit of €340, but if only 80% of the stock sells the revenue drops to €672, a profit of €172.</desc>
+    {{- /* goal line at €800 */}}
     <line class="pv-ms-goal pv-a" style="--d:2.4s" x1="360" x2="360" y1="34" y2="262"/>
-    <text class="pv-ms-gt pv-a" style="--d:2.4s" x="356" y="26" text-anchor="end">goal: cost + ¥300 = ¥800</text>
+    <text class="pv-ms-gt pv-a" style="--d:2.4s" x="356" y="26" text-anchor="end">goal: cost + €300 = €800</text>
     {{- /* cost */}}
     <text class="pv-ms-row pv-a" style="--d:.1s" x="40" y="52">Cost</text>
     <g class="pv-ms-bar pv-ms-grow" style="--d:.2s">
@@ -36,30 +36,30 @@ html.dark .pv-ms-in{fill:#0f172a}
     <text class="pv-ms-in pv-a" style="--d:.9s" x="56" y="78" text-anchor="middle">80</text>
     <text class="pv-ms-in pv-a" style="--d:.9s" x="132" y="78" text-anchor="middle">cups 300</text>
     <text class="pv-ms-in pv-a" style="--d:.9s" x="216" y="78" text-anchor="middle">120</text>
-    <text class="pv-ms-v pv-a" style="--d:1s" x="248" y="78">¥500</text>
+    <text class="pv-ms-v pv-a" style="--d:1s" x="248" y="78">€500</text>
     {{- /* revenue at last year's prices */}}
-    <text class="pv-ms-row pv-a" style="--d:1.1s" x="40" y="114">Sell all at ¥10 and ¥5</text>
+    <text class="pv-ms-row pv-a" style="--d:1.1s" x="40" y="114">Sell all at €10 and €5</text>
     <g class="pv-ms-bar pv-ms-grow" style="--d:1.2s">
       <rect x="40" y="120" width="200" height="30" rx="5" style="fill:var(--pv-b)"/>
       <rect x="240" y="120" width="80" height="30" rx="5" style="fill:var(--pv-d)"/>
     </g>
-    <text class="pv-ms-in pv-a" style="--d:1.9s" x="140" y="140" text-anchor="middle">cups ¥500</text>
-    <text class="pv-ms-in pv-a" style="--d:1.9s" x="280" y="140" text-anchor="middle">¥200</text>
+    <text class="pv-ms-in pv-a" style="--d:1.9s" x="140" y="140" text-anchor="middle">cups €500</text>
+    <text class="pv-ms-in pv-a" style="--d:1.9s" x="280" y="140" text-anchor="middle">€200</text>
     <path class="pv-ms-brace pv-a" style="--d:2s" d="M240 156v6h80v-6"/>
-    <text class="pv-ms-bt pv-a" style="--d:2s" x="280" y="176" text-anchor="middle">profit ¥200</text>
+    <text class="pv-ms-bt pv-a" style="--d:2s" x="280" y="176" text-anchor="middle">profit €200</text>
     <rect class="pv-ms-ghost pv-a" style="--d:2.6s" x="320" y="120" width="40" height="30" rx="5"/>
-    <text class="pv-ms-gt pv-a" style="--d:2.7s" x="398" y="176" text-anchor="end">¥100 short</text>
+    <text class="pv-ms-gt pv-a" style="--d:2.7s" x="398" y="176" text-anchor="end">€100 short</text>
     {{- /* new prices */}}
-    <text class="pv-ms-row pv-a" style="--d:3s" x="40" y="206">Cups ¥12, bags ¥6</text>
+    <text class="pv-ms-row pv-a" style="--d:3s" x="40" y="206">Cups €12, bags €6</text>
     <g class="pv-ms-bar pv-ms-grow" style="--d:3.1s">
       <rect x="40" y="212" width="240" height="30" rx="5" style="fill:var(--pv-b)"/>
       <rect x="280" y="212" width="96" height="30" rx="5" style="fill:var(--pv-d)"/>
     </g>
-    <text class="pv-ms-in pv-a" style="--d:3.8s" x="160" y="232" text-anchor="middle">cups ¥600</text>
-    <text class="pv-ms-in pv-a" style="--d:3.8s" x="328" y="232" text-anchor="middle">¥240</text>
+    <text class="pv-ms-in pv-a" style="--d:3.8s" x="160" y="232" text-anchor="middle">cups €600</text>
+    <text class="pv-ms-in pv-a" style="--d:3.8s" x="328" y="232" text-anchor="middle">€240</text>
     <line class="pv-a" style="--d:4.4s;stroke:var(--pv-ink);stroke-width:3" x1="308.8" x2="308.8" y1="206" y2="248"/>
-    <text class="pv-small pv-a" style="--d:4.5s" x="40" y="270">All sold: ¥840, profit ¥340 ✓</text>
-    <text class="pv-small pv-strong pv-a" style="--d:4.7s;fill:var(--pv-c)" x="40" y="290">80% sold: ¥672 (the black line), profit ¥172</text>
+    <text class="pv-small pv-a" style="--d:4.5s" x="40" y="270">All sold: €840, profit €340 ✓</text>
+    <text class="pv-small pv-strong pv-a" style="--d:4.7s;fill:var(--pv-c)" x="40" y="290">80% sold: €672 (the black line), profit €172</text>
   </svg>
   <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the market stall animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
 </div>

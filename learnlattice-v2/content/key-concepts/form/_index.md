@@ -1,7 +1,7 @@
 ---
 title: "Form"
 seo_title: "Form: MYP Maths and Science Concept Lessons | LearnLattice"
-description: "Free MYP resources exploring the key concept of Form. Shape, structure, and properties. In mathematics, form includes geometric shapes, algebraic expressions, and data repres"
+description: "Free MYP resources on the key concept of Form: shape, structure and properties. In mathematics, form includes shapes, expressions and data representations."
 ---
 
 ## 🔷 Form

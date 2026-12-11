@@ -301,7 +301,7 @@ Part C is marked with Criterion B (Inquiring and designing) and Part E with Crit
 
 ### Part A
 
-1. The Northern Hemisphere: Earth is closest in January.
+1. Both. The whole planet is closest to the Sun in January, so both hemispheres would have summer together.
 2. The Southern Hemisphere has summer in January; the north has winter.
 3. Winter. If distance caused the seasons, both hemispheres would have summer at the same time, because they are the same distance from the Sun. Opposite seasons rule distance out.
 

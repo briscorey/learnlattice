@@ -139,23 +139,26 @@ A lever amplifies force, but it does so by increasing the distance over which th
 
 ## Tiered Tasks
 
-### Part A: Criterion A: Knowing and understanding (Levels 1-4)
+**How this task is assessed:** the whole task is assessed against the criteria below, each on the full 0 to 8 band. The parts are tiers of challenge, not separate assessments or level caps: every student is marked on the same strands of each criterion, and the later parts give students the chance to show the higher-level descriptors.
+
+- **Criterion A, Knowing and understanding:** scientific knowledge; applying it to solve problems; analysing information to make judgements.
+- **Criterion B, Inquiring and designing:** the problem or question to test; a testable hypothesis; the variables and how the data will be collected; the method.
+- **Criterion C, Processing and evaluating:** presenting the data; interpreting the results with scientific reasoning; how far the results support the hypothesis; how reliable the method was; improvements or extensions.
+- **Criterion D, Reflecting on the impacts of science:** how science is applied to a problem or issue; the implications of using it; scientific language; documenting sources.
+
+### Part A: Getting started
 
 1. Identify the fulcrum, effort, and load in the classroom lever demonstration.
 2. Name two everyday objects that are Class 1 levers.
 3. If the effort arm is 2 metres and the load arm is 0.5 metres, calculate the mechanical advantage. *(Answer: 2 ÷ 0.5 = 4.)*
 
-### Part B: Criterion A: Applying knowledge to solve a problem (Levels 3-6)
+### Part B: Building up (applying knowledge to solve a problem)
 
 Design a lever system that could lift a 50 kg object using a maximum effort force of 100 N. Draw a labelled diagram. Specify: where is the fulcrum? How long is each arm? What is the mechanical advantage? What is the trade-off?
 
 *(Teacher answer: the load's weight is about 50 × 9.8 = 490 N, so the mechanical advantage must be at least 490 ÷ 100 = 4.9. For example, a 0.4 m load arm needs an effort arm of at least 1.96 m, say 2 m; the effort end moves about five times further than the load.)*
 
-### Part D: Criterion D: Reflecting on the impacts of science (Levels 3-6)
-
-A car jack, a wheelchair ramp and a crane all use the force-for-distance trade-off. Choose one. Explain how the science of simple machines is applied in it, and discuss one benefit and one limitation or risk for the people who use it.
-
-### Part C: Criteria B and C: Inquiring and designing, Processing and evaluating (Levels 5-8)
+### Part C: Going further
 
 Using a metre ruler pivoted on a triangular block (or a purpose-built lever):
 1. Place a fixed load at one position
@@ -164,6 +167,10 @@ Using a metre ruler pivoted on a triangular block (or a purpose-built lever):
 4. Plot effort force against effort arm length
 5. Describe the pattern and explain it using the idea of moments (effort × effort arm = load × load arm)
 6. Use the relationship to predict the effort needed for an arm length you didn't test. Test your prediction and evaluate how well your method controlled the other variables.
+
+### Part D: Science in use (for every student)
+
+A car jack, a wheelchair ramp and a crane all use the force-for-distance trade-off. Choose one. Explain how the science of simple machines is applied in it, and discuss one benefit and one limitation or risk for the people who use it.
 
 ---
 

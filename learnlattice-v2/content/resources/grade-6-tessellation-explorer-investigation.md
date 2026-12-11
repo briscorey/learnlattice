@@ -137,17 +137,22 @@ Only THREE regular polygons tessellate: triangle, square, hexagon. This is a bea
 
 ## Tiered Tasks
 
-### Part A: Criterion C (Levels 1-4)
+**How this task is assessed:** the whole task is assessed against the criteria below, each on the full 0 to 8 band. The parts are tiers of challenge, not separate assessments or level caps: every student is marked on the same strands of each criterion, and the later parts give students the chance to show the higher-level descriptors.
+
+- **Criterion B, Investigating patterns:** selecting and applying problem-solving techniques; describing patterns as general rules; verifying and justifying the rules.
+- **Criterion C, Communicating:** mathematical language; forms of representation; moving between forms; coherent reasoning; organising the work logically.
+
+### Part A: Getting started
 1. Calculate the interior angle of every regular polygon from triangle (3 sides) to dodecagon (12 sides).
 2. For each, test whether the angle divides into 360°. Record in a table.
 3. Which regular polygons tessellate? Create a poster showing all three tessellation patterns.
 
-### Part B: Criterion B (Levels 3-6)
+### Part B: Building up
 1. Semi-regular tessellations use TWO or more different regular polygons. The rule: the angles meeting at each vertex must sum to exactly 360°.
 2. Find at least two combinations that work (e.g., octagons + squares: 135° + 135° + 90° = 360°).
 3. State a general rule: what must be true about the angles at every vertex for a tessellation to work?
 
-### Part C: Criterion B (Levels 5-8)
+### Part C: Going further
 1. Explain mathematically why the hexagon is the most efficient shape for covering a surface (hint: it has the smallest perimeter for a given area of any tessellating polygon). This is the answer to "why do bees build hexagons?"
 2. Escher created tessellations from irregular shapes by modifying regular polygons. Starting with a square, show how translating a cut from one side to the opposite side creates a new tessellating shape. Prove that your shape tessellates.
 

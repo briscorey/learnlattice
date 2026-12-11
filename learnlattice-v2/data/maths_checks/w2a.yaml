@@ -75,53 +75,53 @@
 # --- summative-criterion-d-school-market-percentages ---
 - page: resources/summative-criterion-d-school-market-percentages
   what: Drafting artefact removed and old over-budget plan gone
-  forbid: ["Wait: 50 x 6", "This is intentional", "80 popcorn bags", "¥620", "¥900", "¥280"]
+  forbid: ["Wait: 50 x 6", "This is intentional", "80 popcorn bags", "€620", "€900", "€280"]
 - page: resources/summative-criterion-d-school-market-percentages
   what: Q3 cost, revenue and profit of 50 fruit cups and 40 popcorn bags
   compute: "(50*6 + 40*3 + 80, 50*10 + 40*5, 50*10 + 40*5 - (50*6 + 40*3 + 80))"
-  fmt: "{0[1]} - {0[0]} = ¥{0[2]}"
-  expect: "700 - 500 = ¥200"
-  contains: ["Total cost = 420 + 80 = ¥500", "500 + 200 = ¥700"]
+  fmt: "{0[1]} - {0[0]} = €{0[2]}"
+  expect: "700 - 500 = €200"
+  contains: ["Total cost = 420 + 80 = €500", "500 + 200 = €700"]
 - page: resources/summative-criterion-d-school-market-percentages
-  what: Q4b percentage profit on a ¥12 cup costing ¥6, and 66.7% at ¥10
+  what: Q4b percentage profit on a €12 cup costing €6, and 66.7% at €10
   compute: "((12 - 6)/6*100, (10 - 6)/6*100)"
   fmt: "6 ÷ 6 × 100 = {0[0]:.0f}%"
   expect: "6 ÷ 6 × 100 = 100%"
   contains: ["4 ÷ 6 × 100 = 66.7%"]
 - page: resources/summative-criterion-d-school-market-percentages
-  what: Q4c fruit-cup profit selling 40 at ¥12 vs 50 at ¥10, and 50 made / 40 sold
+  what: Q4c fruit-cup profit selling 40 at €12 vs 50 at €10, and 50 made / 40 sold
   compute: "(40*12 - 40*6, 50*10 - 50*6, 40*12 - 50*6)"
-  fmt: "(¥{0[0]} vs ¥{0[1]})"
-  expect: "(¥240 vs ¥200)"
-  contains: ["480 − 300 = ¥180"]
+  fmt: "(€{0[0]} vs €{0[1]})"
+  expect: "(€240 vs €200)"
+  contains: ["480 − 300 = €180"]
 - page: resources/summative-criterion-d-school-market-percentages
-  what: Q5 popcorn bags affordable after 40 fruit cups from ¥420
+  what: Q5 popcorn bags affordable after 40 fruit cups from €420
   compute: "(500 - 80 - 40*6)//3"
   fmt: "180 ÷ 3 = {} bags"
   expect: "180 ÷ 3 = 60 bags"
 - page: resources/summative-criterion-d-school-market-percentages
-  what: Example plan (50 cups at ¥12, 40 bags at ¥6) all sold, then at 80%
+  what: Example plan (50 cups at €12, 40 bags at €6) all sold, then at 80%
   compute: "(50*12 + 40*6, round(0.8*50)*12 + round(0.8*40)*6 - 500)"
-  fmt: "Revenue 600 + 240 = ¥{0[0]}"
-  expect: "Revenue 600 + 240 = ¥840"
-  contains: ["672 - 500 = ¥172", "profit ¥340"]
+  fmt: "Revenue 600 + 240 = €{0[0]}"
+  expect: "Revenue 600 + 240 = €840"
+  contains: ["672 - 500 = €172", "profit €340"]
 - page: resources/summative-criterion-d-school-market-percentages
-  what: 5/3 insight, every full-budget plan at last year's prices makes ¥200
+  what: 5/3 insight, every full-budget plan at last year's prices makes €200
   compute: "420*Fraction(10, 6)"
-  fmt: "420 × 5/3 = ¥{}"
-  expect: "420 × 5/3 = ¥700"
+  fmt: "420 × 5/3 = €{}"
+  expect: "420 × 5/3 = €700"
 - page: resources/summative-criterion-d-school-market-percentages
-  what: Q8a and challenge prices that just reach ¥300 at 80% (40 cups, 32 bags)
+  what: Q8a and challenge prices that just reach €300 at 80% (40 cups, 32 bags)
   compute: "(40*16 + 32*5, (800 - 32*6)/40)"
-  fmt: "40 × 16 + 32 × 5 = ¥{0[0]}"
-  expect: "40 × 16 + 32 × 5 = ¥800"
-  contains: ["c = ¥15.20"]
+  fmt: "40 × 16 + 32 × 5 = €{0[0]}"
+  expect: "40 × 16 + 32 × 5 = €800"
+  contains: ["c = €15.20"]
 - page: resources/summative-criterion-d-school-market-percentages
   what: Sample responses (3-4 corrected 80% figure; 7-8 fewer-cups plan)
   compute: "(40*12 + 32*5 - 500, 32*12 + 32*6 - (40*6 + 40*3 + 80))"
-  fmt: "40 × 12 + 32 × 5 − 500 = ¥{0[0]}"
-  expect: "40 × 12 + 32 × 5 − 500 = ¥140"
-  contains: ["384 + 192 = ¥576, profit ¥136"]
+  fmt: "40 × 12 + 32 × 5 − 500 = €{0[0]}"
+  expect: "40 × 12 + 32 × 5 − 500 = €140"
+  contains: ["384 + 192 = €576, profit €136"]
 - page: resources/summative-criterion-d-school-market-percentages
   what: Mark total over Parts A to E
   compute: "sum([2, 2, 3, 1, 2, 3, 2, 4, 2, 2, 2, 2])"
@@ -141,17 +141,17 @@
   fmt: "order {0[0]}, {0[1]}, {0[2]}, {0[3]}"
   expect: "order 0.6, 5/8, 65%, 2/3"
 - page: resources/summative-criterion-a-fractions-decimals-percentages
-  what: Version A Q6 discount then surcharge on ¥480, vs a 15% discount, and the true 17.5%
+  what: Version A Q6 discount then surcharge on £480, vs a 15% discount, and the true 17.5%
   compute: "(480*0.75, 480*0.75*1.1, 480*0.85, round((1 - 0.75*1.1)*100, 1))"
-  fmt: "Mia actually paid ¥{0[1]:.0f}"
-  expect: "Mia actually paid ¥396"
-  contains: ["Mia pays 480 - 120 = ¥360", "Total = 360 + 36 = ¥396", "480 - 72 = ¥408", "a 17.5% discount"]
+  fmt: "Mia actually paid £{0[1]:.0f}"
+  expect: "Mia actually paid £396"
+  contains: ["Mia pays 480 - 120 = £360", "Total = 360 + 36 = £396", "480 - 72 = £408", "a 17.5% discount"]
 - page: resources/summative-criterion-a-fractions-decimals-percentages
-  what: Version B Q6 discount then surcharge on ¥600, vs a 10% discount, and the true 12%
+  what: Version B Q6 discount then surcharge on £600, vs a 10% discount, and the true 12%
   compute: "(600*0.8, round(600*0.8*1.1), 600*0.9, round((1 - 0.8*1.1)*100))"
-  fmt: "480 + 48 = ¥{0[1]}"
-  expect: "480 + 48 = ¥528"
-  contains: ["a 10% discount gives ¥540", "0.8 × 1.1 = 0.88, a 12% discount"]
+  fmt: "480 + 48 = £{0[1]}"
+  expect: "480 + 48 = £528"
+  contains: ["a 10% discount gives £540", "0.8 × 1.1 = 0.88, a 12% discount"]
 - page: resources/summative-criterion-a-fractions-decimals-percentages
   what: Q7 and Q8 scores (both versions)
   compute: "(Fraction(26, 40), 34/50*100, Fraction(18, 24), 39/50*100)"

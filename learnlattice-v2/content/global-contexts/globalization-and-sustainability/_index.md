@@ -1,6 +1,6 @@
 ---
 title: "Globalization and Sustainability"
-description: "Free MYP resources in the Global Context of Globalization and Sustainability. The interconnection of human-made systems and their impact on the planet. Resources in this context use data analysis, m"
+description: "Free MYP resources in the Global Context of Globalization and Sustainability: how human systems affect the planet, explored through data, modelling and ecology."
 ---
 
 ## ♻️ Globalization and Sustainability

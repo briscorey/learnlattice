@@ -1,5 +1,5 @@
 ---
-title: "Pea Plant Ratios: MYP Sciences Criterion C (Grades 8–9)"
+title: "Pea Plant Ratios: MYP Criterion C (Grades 8–9)"
 date: 2026-12-09
 description: "MYP Sciences Criterion C summative task: process class data from a virtual pea-plant cross, compare observed and expected ratios, decide how close is close enough without a statistics test, and evaluate a hypothesis about 3 : 1. Rubric, answer key, samples, Word pack."
 hook: "Priya says every batch of 20 seeds from a Tt × Tt cross should give exactly 15 tall and 5 short. Ten groups grew the seeds. Only four batches came out exactly right. Was the Punnett square wrong?"

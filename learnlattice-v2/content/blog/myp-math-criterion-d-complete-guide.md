@@ -47,7 +47,7 @@ Paraphrasing the Year 3 descriptors:
 
 **Levels 1-2:** The student identifies some of the elements of the situation and applies mathematical strategies with limited success. They may state "this is useful in real life" without explanation, or apply a formula without interpreting what the answer means.
 
-**Levels 3-4:** The student identifies relevant elements, selects strategies and applies them with some success to reach a solution, and describes whether it makes sense. The answer is stated but not fully interpreted: the student works out that a phone plan costs ¥4,380 a month but does not say whether that is realistic, or how precise the figure is.
+**Levels 3-4:** The student identifies relevant elements, selects strategies and applies them with some success to reach a solution, and describes whether it makes sense. The answer is stated but not fully interpreted: the student works out that a phone plan costs €43.80 a month but does not say whether that is realistic, or how precise the figure is.
 
 **Levels 5-6:** The student selects adequate strategies and applies them to reach a valid solution, describes the degree of accuracy, and discusses whether the answer makes sense in context. They consider practical constraints.
 

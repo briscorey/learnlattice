@@ -1,5 +1,5 @@
 ---
-title: "Stretching a Spring: MYP Sciences Criterion C (Grades 8–9)"
+title: "Stretching a Spring: MYP Criterion C (Grades 8–9)"
 date: 2026-12-08
 description: "MYP Sciences Criterion C summative task: process three trials of spring data from a virtual lab, find the spring constant from a gradient, spot the anomaly and the limit of proportionality, and evaluate a Hooke's law hypothesis. Rubric, answer key, samples, Word pack."
 hook: "Amira says the spring obeys Hooke's law all the way. Her own data agrees for ten masses. Then the eleventh and twelfth tell a different story."

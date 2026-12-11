@@ -137,17 +137,22 @@ This is the structure hiding inside every number. Base 10 is familiar. Binary ru
 
 ## Tiered Tasks
 
-### Part A: Criterion A (Levels 1-4)
+**How this task is assessed:** the whole task is assessed against the criteria below, each on the full 0 to 8 band. The parts are tiers of challenge, not separate assessments or level caps: every student is marked on the same strands of each criterion, and the later parts give students the chance to show the higher-level descriptors.
+
+- **Criterion A, Knowing and understanding:** selecting the right mathematics; applying it successfully; solving problems correctly.
+- **Criterion B, Investigating patterns:** selecting and applying problem-solving techniques; describing patterns as general rules; verifying and justifying the rules.
+
+### Part A: Getting started
 1. Convert the following binary numbers to base 10: 101, 1100, 10101
 2. Convert the following base 10 numbers to binary: 6, 15, 25
 3. Why do computers use binary (base 2) rather than base 10?
 
-### Part B: Criterion B (Levels 3-6)
+### Part B: Building up
 1. In base 10, the number 999 is one less than the first 4-digit number. What is the largest 3-digit number in base 2? In base 5? In base 8?
 2. Describe the pattern: what is the largest number you can write with \\(n\\) digits in base \\(b\\)? Write a general formula.
 3. In base 16 (hexadecimal), we need extra digits beyond 9. Computer scientists use A=10, B=11, C=12, D=13, E=14, F=15. Convert FF (base 16) to base 10.
 
-### Part C: Criterion B (Levels 5-8)
+### Part C: Going further
 1. The Babylonians used base 60. We still use this for time (60 seconds in a minute, 60 minutes in an hour). Why might base 60 have been useful? (Hint: how many factors does 60 have compared to 10?)
 2. Prove that in any base \\(b\\), the number 111 (in that base) equals \\(b^2 + b + 1\\).
 3. Is there a base where \\(111 = 100\\) in base 10? Find it or prove it doesn't exist.

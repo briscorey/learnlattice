@@ -141,17 +141,22 @@ Pool all group data. Which variable had the biggest effect on growth? Which cond
 
 ## Tiered Tasks
 
-### Part A: Criterion C (Levels 1–4)
+**How this task is assessed:** the whole task is assessed against the criteria below, each on the full 0 to 8 band. The parts are tiers of challenge, not separate assessments or level caps: every student is marked on the same strands of each criterion, and the later parts give students the chance to show the higher-level descriptors.
+
+- **Criterion B, Inquiring and designing:** the problem or question to test; a testable hypothesis; the variables and how the data will be collected; the method.
+- **Criterion C, Processing and evaluating:** presenting the data; interpreting the results with scientific reasoning; how far the results support the hypothesis; how reliable the method was; improvements or extensions.
+
+### Part A: Getting started
 1. Record your group's data in a table with dates, heights, and observations.
 2. Create a line graph showing seedling height over time.
 3. Write a conclusion: did your variable affect growth? How?
 
-### Part B: Criterion C (Levels 3–6)
+### Part B: Building up
 1. Compare your group's results with the control group. Calculate the percentage difference in final height.
 2. Which variable across ALL groups had the biggest effect on growth? Use class data to support your answer.
 3. Why was the control group necessary? What would happen to your conclusions without it?
 
-### Part C: Criteria B and C (Levels 5–8)
+### Part C: Going further
 1. **(Criterion C)** A student says: "We proved that more water makes plants grow taller." Evaluate this claim. What are the limitations of your experiment? What would you need to do to make this conclusion more reliable?
 2. **(Criterion B)** Design a follow-up experiment that tests the interaction between TWO variables (for example, does the effect of light depend on how much water the plant gets?). Write a hypothesis with a reason, identify your variables and explain why single-variable experiments might miss important interactions.
 

@@ -26,6 +26,8 @@ duration: "15 minutes"
 game_url: "/games/factor-frenzy.html?embed=1"
 seo_title: "Factor Frenzy: Factorising Game (Grades 7–8) | LearnLattice"
 seo_description: "Free factorising game for Grades 7–8: find the HCF, factorise expressions and check by expanding, across eleven mini-games, boss battles and badges."
+global-contexts:
+  - "Scientific and Technical Innovation"
 ---
 Factor Frenzy turns factorising into an arcade. Every question is generated fresh, and every wrong answer is built from a real mistake: not using the highest common factor, losing the minus sign, or forgetting to divide a term. The feedback names the mistake and shows the check by expanding.
 

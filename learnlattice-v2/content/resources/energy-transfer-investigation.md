@@ -143,18 +143,23 @@ The total energy in the system has not changed. But the *useful* energy (the kin
 
 ## Tiered Tasks
 
-### Part A: Criterion A: Knowing and understanding (Levels 1–4)
+**How this task is assessed:** the whole task is assessed against the criteria below, each on the full 0 to 8 band. The parts are tiers of challenge, not separate assessments or level caps: every student is marked on the same strands of each criterion, and the later parts give students the chance to show the higher-level descriptors.
+
+- **Criterion A, Knowing and understanding:** scientific knowledge; applying it to solve problems; analysing information to make judgements.
+- **Criterion C, Processing and evaluating:** presenting the data; interpreting the results with scientific reasoning; how far the results support the hypothesis; how reliable the method was; improvements or extensions.
+
+### Part A: Getting started
 
 Draw a Sankey diagram for the bouncing ball showing: gravitational potential energy → kinetic energy → (split into) kinetic energy + thermal energy + sound energy.
 
-### Part B: Criterion C: Processing and evaluating (Levels 3–6)
+### Part B: Building up
 
 Using your bounce height data from 5 different drop heights:
 1. Calculate the efficiency of each bounce
 2. Is the efficiency constant regardless of drop height? Describe the pattern.
 3. Predict the bounce height if you dropped the ball from 2 metres. Is this prediction reliable? (It is an extrapolation beyond your data.)
 
-### Part C: Criterion A: Knowing and understanding (Levels 5–8)
+### Part C: Going further
 
 A student says: "Eventually the ball stops bouncing, so the energy is destroyed." Using the law of conservation of energy, explain why this statement is wrong. Where has ALL the energy gone by the time the ball is stationary?
 

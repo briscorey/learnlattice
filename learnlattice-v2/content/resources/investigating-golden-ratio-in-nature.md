@@ -9,7 +9,7 @@ year_levels:
   - "Grade 9"
   - "MYP Year 3"
   - "MYP Year 4"
-math_topic: "Fractions"
+math_topic: "Statistics"
 resource_types:
   - "Investigation"
 tags:
@@ -38,7 +38,7 @@ teacher_moves:
   - title: "Vertical non-permanent surfaces"
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
 timeline: '0-5 min: Present the hook, let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation, students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion, compare approaches. | 40-48 min: Exit ticket and reflection.'
-warmup: "Put a related but simpler version of the problem on the board. Give students 2 minutes to discuss in pairs: What do you notice? What do you wonder?"
+warmup: "Show two rectangles side by side, one with sides in the ratio 1.618 : 1 and one in the ratio 1.4 : 1. Ask everyone to vote for the one that looks best. If the class splits, ask: what does that tell us about the claim that the golden rectangle is the most pleasing shape?"
 self_check:
 - level: Getting started
   items:
@@ -71,15 +71,15 @@ sentence_starters:
   - "My evidence for this claim is..."
 listen_for:
 - level: "3-4"
-  phrase: "Describes what they see in the numbers or shapes but cannot explain the pattern"
+  phrase: "Calculates the ratios but treats any value near 1.6 as proof that the golden ratio is there"
 - level: "5-6"
-  phrase: "Identifies the pattern and can predict the next case but cannot write a general formula"
+  phrase: "Uses percentage error and a stated tolerance to judge which ratios fit, and notices that arm span ÷ height is close to 1, not 1.618"
 - level: "7-8"
-  phrase: "States a general rule using algebra and can explain WHY it works, not just that it works"
+  phrase: "Explains that a wide tolerance makes a match likely by chance, uses the spread of the data and the measurement error, and reaches a justified conclusion about which claims hold"
 differentiated:
-  approaching: "Work through the guided version with scaffolded tables and sentence starters. Focus on describing the pattern you see."
-  meeting: "Complete the investigation independently. Find the pattern, write a general formula, and verify it with new cases."
-  exceeding: "Extend the investigation with your own question. Can you prove why your formula must work? Connect it to another area of mathematics."
+  approaching: "Use the sample class data. Calculate height ÷ navel height for each student, then the percentage error from 1.618 for three of them, and say whether each is within 5%."
+  meeting: "Calculate all the ratios in the sample data and your own measurements, plot them on a dot plot, and decide, with a stated tolerance, which body ratios support the golden ratio claim and which do not."
+  exceeding: "Work out how much a 1 cm measuring error changes a height ÷ navel ratio, then explain why a 5% tolerance (1.54 to 1.70) is too wide to prove anything. Research one genuine case, such as sunflower seed spirals, and explain why it is different."
 journal_prompts:
 - "What was the most surprising thing you discovered today?"
 - "What strategy did you use, and would you change it next time?"
@@ -91,28 +91,90 @@ lastmod: 2026-12-04
 
 ## Overview
 
-A critical investigation where students measure real objects and body proportions, calculate ratios, and evaluate the strength of the golden ratio claim.
+A critical investigation. Students measure body proportions, calculate ratios and use percentage error to test a popular claim: that the golden ratio, φ ≈ 1.618, is "everywhere" in the human body and in nature. The point is not to prove or disprove φ but to decide what counts as evidence.
 
 ## The Investigation
 
 ### Phase 1: Collect Data
-Measure at least 10 examples:
-- Total height ÷ distance from navel to floor
+Work in pairs and measure at least 10 people (or use the sample class data below):
+- Total height ÷ height of the navel from the floor
 - Arm span ÷ height (a useful control: this one is usually close to 1, not 1.618)
-- Length of finger sections, longer ÷ shorter (proximal ÷ middle, middle ÷ distal)
-- Spiral measurements from shells or flowers
-- Rectangle preferences (which rectangle "looks best"?)
+- Index finger bones, longer ÷ shorter (proximal ÷ middle, middle ÷ distal)
+- Optional: spiral counts on a pine cone or sunflower head
+
+Take shoes off, stand straight against a wall and measure to the nearest centimetre. Measuring the finger bones is easier from the creases on the back of a bent finger.
 
 ### Phase 2: Calculate and Compare
-For each measurement, calculate the ratio and compare to φ ≈ 1.618.
-- How close are the ratios? Calculate percentage error.
-- Create a dot plot or histogram of all ratios.
+For each measurement, calculate the ratio and compare it with φ ≈ 1.618.
+- Percentage error = (your ratio − 1.618) ÷ 1.618 × 100
+- Create a dot plot of all your ratios with a line at 1.618.
 
 ### Phase 3: Critical Analysis
 - "How many of your ratios are actually close to 1.618?"
-- "What counts as 'close enough'? Within 5%? 10%? 20%?"
+- "What counts as 'close enough'? Within 1%? 5%? 10%?"
 - "Could you get similar results with ANY ratio if you measure enough things?"
 - Research: what do mathematicians actually say about the golden ratio in nature?
+
+## Sample Class Data
+
+Ten Grade 8 students measured each other (all lengths in cm).
+
+| Student | Height | Navel height | Arm span |
+|---------|--------|--------------|----------|
+| 1 | 152 | 94 | 150 |
+| 2 | 158 | 94 | 161 |
+| 3 | 145 | 90 | 143 |
+| 4 | 163 | 97 | 165 |
+| 5 | 149 | 95 | 147 |
+| 6 | 167 | 99 | 170 |
+| 7 | 155 | 96 | 153 |
+| 8 | 160 | 101 | 158 |
+| 9 | 142 | 84 | 144 |
+| 10 | 171 | 103 | 173 |
+
+Five of the students also measured the bones of their index finger (in mm).
+
+| Student | Proximal | Middle | Distal |
+|---------|----------|--------|--------|
+| 1 | 45 | 26 | 20 |
+| 2 | 47 | 27 | 21 |
+| 3 | 43 | 25 | 19 |
+| 4 | 48 | 29 | 21 |
+| 5 | 44 | 26 | 20 |
+
+### Questions
+
+1. Calculate height ÷ navel height for each student. Give each answer to 2 decimal places.
+2. Calculate the mean ratio and its percentage error from 1.618.
+3. How many students are within 5% of φ? How many are within 2%?
+4. Calculate arm span ÷ height for each student. What pattern do you see?
+5. Calculate the mean of proximal ÷ middle and of middle ÷ distal for the finger bones. Does either one support the claim?
+6. Student 1's navel height could be out by 1 cm either way. Work out the smallest and largest possible ratio. What does this tell you about claims that a body "is" 1.618?
+7. Write a conclusion: is the golden ratio "everywhere" in the human body? Use your numbers and say how close you decided was close enough, and why.
+
+---
+
+## Answers and Analysis
+
+1. 1.62, 1.68, 1.61, 1.68, 1.57, 1.69, 1.61, 1.58, 1.69, 1.66
+2. The mean is about 1.64, a percentage error of about 1.3% above φ.
+3. All 10 are within 5% (the 5% band runs from about 1.54 to 1.70). Only 3 (students 1, 3 and 7) are within 2%.
+4. Arm span ÷ height: 0.99, 1.02, 0.99, 1.01, 0.99, 1.02, 0.99, 0.99, 1.01, 1.01. The mean is 1.00. Arm span is about the same as height, so this body ratio is 1, not φ.
+5. Proximal ÷ middle: 1.73, 1.74, 1.72, 1.66, 1.69, mean about 1.71 (5.5% above φ). Middle ÷ distal: 1.30, 1.29, 1.32, 1.38, 1.30, mean about 1.32 (about 19% below φ). If the finger followed the golden ratio, both ratios would be close to 1.618. Neither is within 5%, so the finger does not support the claim.
+6. 152 ÷ 95 = 1.60 and 152 ÷ 93 = 1.63 (to 2 decimal places). A 1 cm error moves the ratio by about 1%, so a single measurement cannot show that a ratio "is" 1.618 rather than 1.60 or 1.65.
+7. A strong conclusion says that height ÷ navel height is close to φ for this class (mean 1.64, all within 5%), but that a 5% band is wide enough that many values would pass, measurement error is about 1%, and other body ratios (arm span ÷ height, the finger bones) are clearly not φ. The evidence supports "some body ratios are near 1.6", not "the golden ratio is everywhere".
+
+---
+
+## Teaching Notes
+
+**Sensitivity:** body measurements can upset some students. Let anyone use the sample data or measure a willing partner instead, and never display individual students' measurements.
+
+**The control ratio matters.** Arm span ÷ height is close to 1 for almost everyone. Students who find it on their own see that a "pattern" in the body does not automatically mean φ, and that a good investigation tests a ratio that could prove the claim wrong.
+
+**Genuine cases exist.** The spirals on a sunflower head or pine cone are often counted as consecutive Fibonacci numbers, such as 34 and 55, and ratios of consecutive Fibonacci numbers get closer and closer to φ. That is a real pattern with a known explanation (how new seeds pack around the centre). The nautilus shell is a different story: it is a logarithmic spiral, but measurements show its growth rate is not the golden one.
+
+**Agree the tolerance before looking at the data.** Students who choose "close enough" after they see their numbers will always find a match. Ask groups to commit to 1%, 2% or 5% first, then test.
 
 ## Criterion B Alignment
 

@@ -1,5 +1,5 @@
 ---
-title: "Resistance of a Wire: MYP Sciences Criterion C (Grades 8–9)"
+title: "Resistance of a Wire: MYP Criterion C (Grades 8–9)"
 date: 2026-12-08
 description: "MYP Sciences Criterion C summative task: calculate resistance from voltmeter and ammeter readings for two constantan wires, compare gradients, find the anomaly and evaluate the hypothesis that resistance is proportional to length. Rubric, answer key, samples, Word pack."
 hook: "Double the wire, double the resistance? Leo's meters say yes, mostly. One loose clip and the limits of an ammeter say it is more complicated."

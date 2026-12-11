@@ -1,5 +1,5 @@
 ---
-title: "Plating With Copper: MYP Sciences Criterion C (Grade 9)"
+title: "Plating With Copper: MYP Criterion C (Grade 9)"
 date: 2026-12-09
 description: "MYP Sciences Criterion C summative task for Grade 9: process three trials of electrolysis data, calculate charge, graph mass of copper against charge, find the anomaly and compare the gradient with Faraday's law. Rubric, answer key, samples, Word pack."
 hook: "Leo says it does not matter whether you use a big current for a short time or a small current for a long time: only the charge decides how much copper you get. Eight runs and one damp electrode put him to the test."

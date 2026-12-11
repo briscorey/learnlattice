@@ -1,5 +1,5 @@
 ---
-title: "Camping Stove Fuels: MYP Sciences Criterion C (Grades 8–9)"
+title: "Camping Stove Fuels: MYP Criterion C (Grades 8–9)"
 date: 2026-12-09
 description: "MYP Sciences Criterion C summative task for Grades 8–9: process three trials of spirit-burner data for four alcohols, calculate energy per gram, find the anomaly, graph the trend and compare it with data-book values. Rubric, answer key, samples, Word pack."
 hook: "Maya predicts that every extra carbon atom in an alcohol adds the same energy per gram. Methanol to ethanol, she gains 2.11 kJ/g. Propan-1-ol to butan-1-ol, she gains 0.74. And all four fuels lose most of their energy before it reaches the water."
