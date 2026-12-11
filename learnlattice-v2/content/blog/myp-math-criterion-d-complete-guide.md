@@ -12,6 +12,9 @@ tags:
   - "Assessment"
   - "MYP"
   - "Pillar Guide"
+cover:
+  subject: maths
+  icons: [globe, pie, compass]
 ---
 
 > **Quick answer: what is MYP Maths Criterion D?** Criterion D, *Applying Mathematics in Real-Life Contexts*, assesses whether students can use mathematics to model a real situation, interpret the result and judge how well the model works. It is marked on the MYP scale of 0 to 8, and the top levels reward a correct solution plus a reasoned account of how accurate it is and whether it makes sense in the real context.

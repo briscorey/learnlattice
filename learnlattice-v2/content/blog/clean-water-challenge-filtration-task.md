@@ -13,6 +13,9 @@ tags:
   - "Criterion D"
   - "Grade 7"
   - "Investigation"
+cover:
+  subject: ecology
+  icons: [funnel, drop, beaker]
 ---
 
 > **Quick answer:** students design and test a layered filter (gravel, sand, charcoal, cloth) to clean muddy water, assessed on **Criterion B** (their individual design), then research how science provides safe drinking water for a real community, assessed on **Criterion D**. The key science message: filtered water looks clean but **isn't safe to drink**.

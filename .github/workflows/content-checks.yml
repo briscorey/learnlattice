@@ -76,6 +76,12 @@ jobs:
         if: always()
         run: python3 tools/check_art.py -v
 
+      - name: Blog covers and share cards current (tools/gen_covers.py, tools/gen_og.py)
+        if: always()
+        run: |
+          python3 tools/gen_covers.py --check
+          python3 tools/gen_og.py --check
+
       - name: Maths regression checks (data/maths_checks/*.yaml)
         if: always()
         run: python3 tools/check_maths.py

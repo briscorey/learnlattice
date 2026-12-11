@@ -13,6 +13,9 @@ tags:
   - "Building Thinking Classrooms"
 author: "Corey Zocchi"
 reading_time: 14
+cover:
+  subject: maths
+  icons: [magnifier, graph, pen]
 ---
 
 ## The Problem with Most Criterion B Investigations

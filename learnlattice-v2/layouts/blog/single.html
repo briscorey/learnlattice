@@ -4,12 +4,7 @@
   <div data-pagefind-filter="type:Blog Post"></div>
   <div data-pagefind-meta="title:{{ .Title }}, description:{{ .Description | default "" | truncate 150 }}"></div>
   {{ $slug := .File.ContentBaseName }}
-  {{ $headerImgFile := printf "img/blog/%s.svg" $slug }}
-  {{ if fileExists (printf "static/%s" $headerImgFile) }}
-  <div class="blog-header-image">
-    <img src="/{{ $headerImgFile }}" alt="" width="1200" height="400" loading="lazy" decoding="async" aria-hidden="true">
-  </div>
-  {{ end }}
+  {{ with partial "blog-cover.html" (dict "page" .) }}<div class="blog-cover">{{ . }}</div>{{ end }}
 
   <header class="blog-single-header">
     <a href="/blog/" class="blog-single-back">

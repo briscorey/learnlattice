@@ -13,6 +13,9 @@ tags:
   - "Practical"
   - "Grade 8"
   - "Biology"
+cover:
+  subject: biology
+  icons: [microscope, leaf, eye]
 ---
 
 > **Quick answer:** use a thin layer of onion epidermis stained with iodine, lower the coverslip at an angle to avoid bubbles, always start on the lowest-power objective, and, once you're looking through the eyepiece, only ever focus by moving the lens and the slide *further apart*. For cheek cells, use methylene blue and follow your school's hygiene rules.

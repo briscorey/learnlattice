@@ -11,6 +11,9 @@ tags:
   - "Building Thinking Classrooms"
 author: "Corey Zocchi"
 reading_time: 5
+cover:
+  subject: assessment
+  icons: [note, target, pen]
 ---
 
 I used to collect exit tickets, glance at them after school, feel vaguely informed, and then plan tomorrow's lesson the same way I would have planned it anyway. The exit tickets were theatre. I was performing formative assessment without actually being formative.

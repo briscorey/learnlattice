@@ -12,6 +12,9 @@ tags:
   - "Assessment"
   - "MYP"
   - "Pillar Guide"
+cover:
+  subject: maths
+  icons: [books, abacus, tick]
 ---
 
 > **Quick answer: what is MYP Maths Criterion A?** Criterion A, *Knowing and Understanding*, assesses whether students can select and apply mathematics to solve problems in both familiar and unfamiliar situations. It is marked on the MYP scale of 0 to 8, and the top levels reward transfer to new contexts and explaining *why* a method works, not just recall.

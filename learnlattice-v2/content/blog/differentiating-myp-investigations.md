@@ -9,6 +9,9 @@ tags:
   - "Assessment"
   - "Criterion B"
 reading_time: 7
+cover:
+  subject: maths
+  icons: [puzzle, graph, target]
 ---
 
 The worst differentiation advice I ever received was "make an easy version, a medium version, and a hard version." Three tasks means three sets of marking, three sets of feedback, and — worst of all — students who know exactly which group they've been sorted into.

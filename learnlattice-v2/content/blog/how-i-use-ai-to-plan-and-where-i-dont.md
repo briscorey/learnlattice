@@ -13,6 +13,9 @@ tags:
   - "Workload"
   - "Differentiation"
   - "EAL"
+cover:
+  subject: teaching
+  icons: [gear, bulb, pen]
 ---
 
 > **Quick answer:** I use AI for first drafts, question banks, differentiated versions of my own materials and small interactive tools. I don't use it to decide a student's level, I don't paste in identifiable student work, and I check every science and maths fact it produces before it goes near a student.

@@ -13,6 +13,9 @@ tags:
   - "IB"
   - "Unit Planning"
   - "Pillar Guide"
+cover:
+  subject: planning
+  icons: [calendar, cycle, note]
 ---
 
 {{< myp-update note="This post was first written from the 2024 to 2025 beta materials and has been corrected." >}}

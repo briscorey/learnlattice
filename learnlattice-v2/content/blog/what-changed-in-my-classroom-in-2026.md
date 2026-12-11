@@ -13,6 +13,9 @@ tags:
   - "Games"
   - "Assessment"
   - "Enhanced MYP"
+cover:
+  subject: thinking
+  icons: [calendar, star, gamepad]
 ---
 
 > **Quick answer:** games where the science *is* the mechanic, scoring built into every summative, practice built from each student's own data, a phenomenon at the start of every unit, and an early start on the Enhanced MYP.

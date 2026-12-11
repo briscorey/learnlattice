@@ -11,6 +11,9 @@ tags:
   - "Building Thinking Classrooms"
 author: "Corey Zocchi"
 reading_time: 10
+cover:
+  subject: eal
+  icons: [bulb, speech, question]
 ---
 
 ## The Problem Nobody Talks About

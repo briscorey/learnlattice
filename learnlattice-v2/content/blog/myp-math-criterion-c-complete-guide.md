@@ -12,6 +12,9 @@ tags:
   - "Assessment"
   - "MYP"
   - "Pillar Guide"
+cover:
+  subject: maths
+  icons: [graph, speech, pen]
 ---
 
 > **Quick answer: what is MYP Maths Criterion C?** Criterion C, *Communicating*, assesses whether students can express mathematical thinking clearly enough for someone else to follow, check and evaluate it. It is marked on the MYP scale of 0 to 8. It is not about presentation marks: the top levels reward consistently appropriate language and representations, moving effectively between them, and complete, coherent reasoning.
