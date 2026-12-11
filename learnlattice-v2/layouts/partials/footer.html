@@ -50,7 +50,7 @@
         <a href="{{ .url }}">{{ .title }}</a>
           {{ end }}
         {{ end }}
-        <a href="/labs/">Virtual Labs 🧪</a>
+        <a href="/labs/" class="ft-ic">Virtual Labs {{ partial "icon.html" "testtube" }}</a>
         <a href="/games/">Warm-up games</a>
         <a href="/sequences/">Maths teaching sequences</a>
       </div>
@@ -61,7 +61,7 @@
         <a href="/concept-map/">Concept Map</a>
         <a href="/blog/">Blog</a>
         <a href="/about/#contact">Contact</a>
-        <a href="/support/">Support the labs ❤</a>
+        <a href="/support/" class="ft-ic">Support the labs {{ partial "icon.html" "heart" }}</a>
       </div>
       <div class="footer-col">
         <h4>Grades</h4>
@@ -73,6 +73,7 @@
     </div>
   </div>
   <div class="footer-bottom">
-    © {{ now.Year }} LearnLattice. Made by a classroom teacher. All resources licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:var(--teal)">CC BY-SA 4.0</a>.
+    <span class="footer-flourish" style="color:var(--ink-muted);display:inline-block;vertical-align:-5px;margin-right:8px">{{ partial "orn.html" (dict "name" "flourish" "width" 76) }}</span>
+    © {{ now.Year }} LearnLattice. Made by hand, by a classroom teacher. All resources licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:var(--teal)">CC BY-SA 4.0</a>.
   </div>
 </footer>

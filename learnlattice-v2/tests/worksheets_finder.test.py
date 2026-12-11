@@ -52,6 +52,9 @@ for b in branches:
         ok(b.get(k), "branch %s has no %s" % (b.get("name"), k))
     ok(re.fullmatch(r"#[0-9A-Fa-f]{6}", str(b.get("colour", ""))), "branch %s: colour must be #RRGGBB" % b.get("name"))
     ok(b.get("icon") in icons, "branch %s: icon %r is not drawn by icon.html" % (b.get("name"), b.get("icon")))
+    if b.get("art"):  # optional spot illustration (art/spots/<art>.py -> layouts/partials/art/<art>.html)
+        ok(os.path.exists(os.path.join(ROOT, "layouts", "partials", "art", b["art"] + ".html")),
+           "branch %s: art %r has no layouts/partials/art/%s.html (draw it in art/spots/)" % (b["name"], b["art"], b["art"]))
     for n in [b["name"]] + (b.get("also") or []):
         ok(n not in names, "branch name %s listed twice" % n)
         names[n] = b

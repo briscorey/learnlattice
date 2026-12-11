@@ -12,6 +12,7 @@ nav .nav-dropdown-item:hover,nav .nav-dropdown-item:focus-visible{background:col
 nav .nav-dropdown-item:hover .nav-dd-icon,nav .nav-dropdown-item:focus-visible .nav-dd-icon{transform:scale(1.08) rotate(-4deg)}
 nav .nav-dropdown-item:hover .nav-dropdown-title{color:var(--dd)}
 html.dark .nav-dd-icon{background:color-mix(in srgb,var(--dd) 22%,#1e293b)}
+html.dark .nav-dd-icon>svg{--icon-accent:color-mix(in srgb,var(--dd) 60%,#fff);--icon-wash-o:.5}
 
 /* feature card (Virtual Labs) */
 .nav-dd-feature{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;text-decoration:none;color:var(--ink);
@@ -28,6 +29,7 @@ html.dark .nav-dd-feature img{border-color:#1e293b}
 .nav-dd-ws{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;padding:8px 6px 2px;border-top:1px dashed var(--border)}
 nav .nav-dd-ws-head{flex:1 1 220px}
 .nav-dd-icon .wsi{width:21px;height:21px;color:var(--dd)}
+.nav-dd-icon>svg{width:27px;height:27px;color:var(--ink-pen);--icon-accent:var(--dd);--icon-wash-o:.4}
 .nav-dd-ws-br{display:grid;grid-template-columns:repeat(4,auto);gap:6px}
 nav .nav-dd-ws-br a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--ink);
   border:1.5px solid color-mix(in srgb,var(--dd) 30%,transparent);background:color-mix(in srgb,var(--dd) 7%,transparent);white-space:nowrap;transition:background .15s,border-color .15s}
@@ -58,6 +60,7 @@ html.dark .nav-dd-ws-br small{color:#e2e8f0}
   .nav-dd-feature b{flex:1 1 140px}
   .nav-dd-feature>span:last-child{flex-basis:100%}
   .nav-dd-icon{width:32px;height:32px;font-size:16px;border-radius:9px}
+  .nav-dd-icon>svg{width:23px;height:23px}
 }
 /* Tablet widths: keep menu labels on one line */
 @media (max-width:1080px) and (min-width:769px){

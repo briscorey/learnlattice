@@ -13,6 +13,9 @@ tags:
   - "Criterion B"
   - "Criterion D"
   - "MYP"
+cover:
+  subject: assessment
+  icons: [clipboard, pen, star]
 ---
 
 > **Quick answer:** a task-specific clarification (TSC) rewrites each level descriptor so it names *what this task* asks for. Keep the command term, swap the general words for the task's content, and add one concrete "this looks like" example per band. That's it.

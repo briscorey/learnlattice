@@ -14,7 +14,7 @@
     <h1>Unit packs for MYP maths</h1>
     <p class="ws-promise">Everything for a whole unit in one download: worksheets with answer keys, lesson slides and an MYP-style assessment, written by a working MYP maths teacher, each one tried in a real classroom before it goes on sale.</p>
     {{- if not $live }}
-    <p class="wso-honest"><span aria-hidden="true">🌱</span><span><b>Nothing is on sale yet.</b> The first pack is being written now. Join the waitlist and you will get one email when it is ready. The worksheet generators and the starter pack stay free, with no login.</span></p>
+    <p class="wso-honest"><span aria-hidden="true">{{ partial "icon.html" "seedling" }}</span><span><b>Nothing is on sale yet.</b> The first pack is being written now. Join the waitlist and you will get one email when it is ready. The worksheet generators and the starter pack stay free, with no login.</span></p>
     {{- end }}
   </header>
 
@@ -28,7 +28,7 @@
       <h3 class="mh-sub">{{ if $isLive }}What is inside{{ else }}Planned contents{{ end }}</h3>
       <ul class="wso-incl">
         {{- range $i, $c := .contents }}
-        <li><i aria-hidden="true">{{ index (slice "📝" "🖥️" "🎯" "📦") (mod $i 4) }}</i><b>{{ $c.title }}</b><small>{{ $c.note }}</small></li>
+        <li><i aria-hidden="true">{{ partial "icon.html" (index (slice "worksheet" "slides" "target" "puzzle") (mod $i 4)) }}</i><b>{{ $c.title }}</b><small>{{ $c.note }}</small></li>
         {{- end }}
       </ul>
     </div>

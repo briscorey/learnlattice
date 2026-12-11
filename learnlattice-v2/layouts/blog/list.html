@@ -7,10 +7,9 @@
 
 <!-- ── HERO: featured latest post ── -->
 {{ $heroSlug := $latest.File.ContentBaseName }}
-{{ $heroImgPath := printf "img/blog/%s.svg" $heroSlug }}
-{{ $heroHasImg := fileExists (printf "static/%s" $heroImgPath) }}
+{{ $heroHasImg := templates.Exists (printf "partials/covers/%s.html" $heroSlug) }}
 <section class="bl-hero">
-  <div class="bl-hero-inner{{ if not $heroHasImg }} bl-hero-inner--text-only{{ end }}">
+  <div class="bl-hero-inner{{ if $heroHasImg }} bl-hero-inner--cover{{ else }} bl-hero-inner--text-only{{ end }}">
     <div class="bl-hero-text">
       <div class="bl-hero-kicker">
         <span class="bl-kicker-label">newest page</span>
@@ -24,9 +23,7 @@
       <a href="{{ $latest.RelPermalink }}" class="bl-hero-cta">Read post →</a>
     </div>
     {{ if $heroHasImg }}
-    <a href="{{ $latest.RelPermalink }}" class="bl-hero-img">
-      <img src="/{{ $heroImgPath }}" alt="{{ $latest.Title }}" width="1200" height="400" loading="eager">
-    </a>
+    <a href="{{ $latest.RelPermalink }}" class="bl-hero-cover" tabindex="-1" aria-hidden="true">{{ partial "blog-cover.html" (dict "page" $latest "ctx" $) }}</a>
     {{ end }}
   </div>
 </section>
@@ -34,6 +31,7 @@
 <!-- ── FILTER BAR ── -->
 <section class="bl-filters">
   <div class="bl-filters-inner">
+    {{ partial "art.html" (dict "name" "blog" "class" "k-blog-art" "page" .) }}
     <span class="bl-filters-label">{{ len $sorted }} posts</span>
     <div class="bl-filter-pills" id="blFilters">
       <button class="bl-filter on" data-pillar="all">All</button>
@@ -58,6 +56,7 @@
         <p class="bl-card-desc">{{ .Description | truncate 140 }}</p>
       </div>
       <div class="bl-card-meta">
+        {{ with index site.Data.blog_covers .File.ContentBaseName }}<span class="bl-card-ico wash-{{ .tone }}">{{ partial "icon.html" (index .icons 0) }}</span>{{ end }}
         {{ with .Params.pillar }}<span class="bl-pillar bl-pillar--{{ . | urlize }}">{{ . }}</span>{{ end }}
         {{ with .Params.reading_time }}<span>{{ . }} min</span>{{ end }}
       </div>

@@ -109,3 +109,6 @@ body.ws{margin:0;font:400 13px/1.45 'Atkinson Hyperlegible',system-ui,sans-serif
 .ws-more .ws-graph-box .ws-graph{min-height:55mm}
 .ws-safety{margin-top:0}
 @media (max-width:840px){.ws-graph-box .ws-graph{min-height:240px}.ws-lines-fill{flex:none}}
+
+/* Agent I: ink icons where emoji used to be */
+.ink-icon{width:1.25em;height:1.25em;display:inline-block;vertical-align:-.26em;color:currentColor;--icon-accent:currentColor;flex-shrink:0}

@@ -30,6 +30,7 @@
 
   {{ partial "eal/support-panel.html" . }}
 
+  {{ partial "orn.html" (dict "name" "rule-wave" "tone" (index (dict "number-sense" "blue" "algebra" "purple" "geometry" "green" "statistics" "pink") $bk | default "purple") "lite" true "page" .) }}
   <section class="ws-examples" aria-label="Worked examples and common mistakes" data-pagefind-body>
     {{ .Content }}
   </section>

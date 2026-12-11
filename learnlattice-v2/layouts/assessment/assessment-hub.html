@@ -2,6 +2,7 @@
 
 <section class="assess-hero">
   <div class="assess-hero-inner">
+    {{ partial "art.html" (dict "name" "assessment" "class" "art-center k-hero-top" "page" .) }}
     <div class="assess-hero-kicker">For Teachers</div>
     <h1>Assessment Toolkit</h1>
     <p>Rubric cards you can project. A comment bank you can search. Exemplars you can use for moderation. Everything here is designed to save you time and make assessment consistent.</p>
@@ -66,7 +67,7 @@
     </a>
 
     <a href="/assessment/comments/" class="assess-card assess-card-wide" style="--ac: #1F6FB2">
-      <div class="assess-card-badge" style="background: #1F6FB2"></div>
+      <div class="assess-card-badge" style="background: #1F6FB2; --icon-ink: #fff; --icon-accent: rgba(255,255,255,.4)">{{ partial "icon.html" "speech" }}</div>
       <h2>Report Comment Bank</h2>
       <h3>Search · Filter · Copy · Paste</h3>
       <p>Criterion-referenced report comments for every subject, criterion, and achievement level. Select, personalise, paste into ManageBac or Toddle.</p>

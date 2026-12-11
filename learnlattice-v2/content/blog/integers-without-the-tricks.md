@@ -13,6 +13,9 @@ tags:
   - "Grade 7"
   - "Mathematics"
   - "Visual Models"
+cover:
+  subject: maths
+  icons: [abacus, ruler, dice]
 ---
 
 > **Quick answer:** on a number line, **adding** means "face right and walk", **subtracting** means "face left and walk", and a **negative number** means "walk backwards". So 5 − (−3) means face left, walk backwards 3, which takes you right to 8.

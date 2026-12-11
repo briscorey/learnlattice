@@ -11,6 +11,9 @@ tags:
   - "EAL"
   - "Practical Science"
 reading_time: 8
+cover:
+  subject: science
+  icons: [beaker, microscope, magnet]
 ---
 
 I've lost count of the number of times I've planned a science investigation that required three days of setup, a chemical I didn't have, and a piece of equipment that was broken.

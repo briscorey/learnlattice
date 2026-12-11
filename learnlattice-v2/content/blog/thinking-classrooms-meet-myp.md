@@ -13,6 +13,9 @@ tags:
   - "Peter Liljedahl"
 author: "Corey Zocchi"
 reading_time: 12
+cover:
+  subject: thinking
+  icons: [brain, puzzle, speech]
 ---
 
 ## The Book That Changed My Classroom

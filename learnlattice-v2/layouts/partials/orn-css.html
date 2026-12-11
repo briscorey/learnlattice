@@ -1,0 +1,3 @@
+{{- /* Links art.css (wash tokens) and art-ornaments.css once per page. Pass the page. */ -}}
+{{- partial "art-css.html" . -}}
+{{- if not (.Store.Get "orn-css") -}}{{- .Store.Set "orn-css" true -}}{{- partial "css.html" (dict "page" . "href" "/css/art-ornaments.css") -}}{{- end -}}

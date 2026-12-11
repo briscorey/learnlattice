@@ -21,11 +21,11 @@
   </div></div>
   {{- with $w }}
   <h3 class="mh-sub">Worked examples · reveal one step at a time</h3>
-  <div class="mh-tools">{{ range . }}<a class="mh-tool b-{{ .b }}" href="{{ .u }}"><span class="mh-tool-i" aria-hidden="true">✏️</span><span><b>{{ .t }}</b><small>{{ .d }}</small></span></a>{{ end }}</div>
+  <div class="mh-tools">{{ range . }}<a class="mh-tool b-{{ .b }}" href="{{ .u }}"><span class="mh-tool-i" aria-hidden="true">{{ partial "icon.html" "pencil" }}</span><span><b>{{ .t }}</b><small>{{ .d }}</small></span></a>{{ end }}</div>
   {{- end }}
   {{- with $x }}
   <h3 class="mh-sub">Interactive explainers · predict, try, explain</h3>
-  <div class="mh-tools">{{ range . }}<a class="mh-tool b-{{ .b }}" href="{{ .u }}"><span class="mh-tool-i" aria-hidden="true">💡</span><span><b>{{ .t }}</b><small>{{ .d }}</small></span></a>{{ end }}</div>
+  <div class="mh-tools">{{ range . }}<a class="mh-tool b-{{ .b }}" href="{{ .u }}"><span class="mh-tool-i" aria-hidden="true">{{ partial "icon.html" "idea" }}</span><span><b>{{ .t }}</b><small>{{ .d }}</small></span></a>{{ end }}</div>
   {{- end }}
 </section>
 {{- end -}}

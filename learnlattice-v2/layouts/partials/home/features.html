@@ -1,0 +1,16 @@
+{{- /*
+  Homepage feature bands (production homepage, from concept C "Studio editorial"): four big moments, one per part of
+  the site, each counted from the data, never hard-coded. Called from layouts/index.html with the page as context.
+    01 labs        home/feat-labs.html   auto-cycling lab previews (tabs; pause; calm under reduced motion)
+    02 generators  home/feat-gens.html   a live mini generator on the real worksheet engine, lazy-loaded in view
+    03 assessment  home/feat-packs.html  four criterion packs dealt out as cards
+    04 EAL         home/feat-eal.html    a word card flipping between English, Chinese, Korean and Japanese
+  CSS static/css/home-feat.css, JS static/js/home-feat.js (both via home/feat-assets.html). Works without JS.
+*/ -}}
+{{- partial "home/feat-assets.html" (dict "page" . "js" true) -}}
+<div class="hf" id="features">
+{{ partial "home/feat-labs.html" . }}
+{{ partial "home/feat-gens.html" . }}
+{{ partial "home/feat-packs.html" . }}
+{{ partial "home/feat-eal.html" . }}
+</div>

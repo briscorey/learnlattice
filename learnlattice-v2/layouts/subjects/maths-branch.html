@@ -19,7 +19,11 @@
       <div class="mh-stat s3"><b>{{ len $crit }}</b><span>criteria covered</span></div>
     </div>
   </div>
+  {{- $art := partial "subject-art.html" $b }}
+  <div class="mh-branch-side mh-hero-art"{{ with $art }} style="display:flex;flex-direction:column;align-items:center;gap:6px"{{ end }}>
+  {{- with $art }}<div class="mh-branch-hero-art" style="width:260px;max-width:100%">{{ partial "art.html" (dict "name" . "page" $) }}</div>{{ end }}
   <a class="mh-branch b-{{ $b }}" href="/subjects/mathematics/" style="min-width:220px"><span class="mh-branch-i" aria-hidden="true">{{ index $icons $b }}</span><b>All mathematics</b><span>Every topic, with the same filters</span></a>
+  </div>
 </section>
 
 {{ partial "maths/browser.html" (dict "items" $items "topics" false "heading" (printf "%s tasks" .Title)) }}

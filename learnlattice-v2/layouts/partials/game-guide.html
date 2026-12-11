@@ -110,7 +110,7 @@ html.dark .gg-diff b{color:#EEF2F6}
       <h3 class="gg-label">Curriculum links</h3>
       <ul class="gg-curr">{{ range $gc.curriculum }}<li>{{ . }}</li>{{ end }}</ul>
       <div class="gg-actions">
-        {{ with $docx }}<a class="gg-btn" href="{{ . }}" download><span>⬇ Recording sheet and quiz</span><small>Word document · .docx{{ with $size }} · {{ . }}{{ end }}</small></a>{{ end }}
+        {{ with $docx }}<a class="gg-btn" href="{{ . }}" download><span>{{ partial "icon.html" "download" }} Recording sheet and quiz</span><small>Word document · .docx{{ with $size }} · {{ . }}{{ end }}</small></a>{{ end }}
         {{ range $gc.links }}<a class="gg-btn" href="{{ .url }}"><span>{{ .label }}</span><small>{{ .note }}</small></a>{{ end }}
       </div>
     </div>

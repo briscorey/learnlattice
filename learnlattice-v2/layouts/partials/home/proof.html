@@ -1,0 +1,55 @@
+{{- /*
+  Homepage proof section (production homepage): Corey's note, the real numbers (counted from the data), the
+  four grades, "What I'd teach this week" (rotates one place each week the site rebuilds, as on the old homepage),
+  the latest notebook posts (the hub links are in the hero's Inside strip). Called from layouts/index.html; CSS static/css/home-feat.css.
+*/ -}}
+{{- partial "home/feat-assets.html" (dict "page" .) -}}
+{{- $resources := partialCached "resources-live.html" site "live" -}}
+{{- $labs := where site.RegularPages "Section" "labs" -}}
+{{- $gens := where site.Data.worksheets.skills "status" "live" -}}
+{{- $packs := where $resources "Params.pack_docx" "!=" nil -}}
+{{- $posts := where site.RegularPages "Section" "blog" -}}
+{{- $slugs := slice "the-invisible-thread-ecology-investigation" "the-disappearing-candle-chemistry-investigation" "is-this-die-cheating-probability-investigation" "nutrition-labels-do-the-numbers-add-up" "the-mathematics-of-gerrymandering" -}}
+{{- $week := div now.YearDay 7 -}}
+{{- $picks := slice -}}
+{{- range $i, $_ := $slugs }}{{ $s := index $slugs (mod (add $i $week) (len $slugs)) }}{{ with site.GetPage (printf "/resources/%s" $s) }}{{ $picks = $picks | append . }}{{ end }}{{ end -}}
+{{- $grades := slice
+  (dict "n" 6 "t" "Number sense, ecosystems, Earth systems")
+  (dict "n" 7 "t" "Ratios, ecology, forces, tectonics")
+  (dict "n" 8 "t" "Algebra, cells, energy, circuits")
+  (dict "n" 9 "t" "Statistics, chemistry, waves, space") -}}
+<section class="hf hf-proof" id="proof" aria-labelledby="hf-proof-h">
+  <div class="hf-in">
+    <h2 id="hf-proof-h" class="hf-k hf-rv">Tried in my classroom first</h2>
+    <blockquote class="hf-quote hf-rv">
+      <p>I made these for my own classes, then kept going. If a lesson works for you, that's the whole point. If it doesn't, tell me and I'll fix it.</p>
+      <p class="ll-hand hf-sign">Corey</p>
+    </blockquote>
+    <dl class="hf-stats hf-rv">
+      <div><dt>virtual labs</dt><dd>{{ len $labs }}</dd></div>
+      <div><dt>worksheet generators</dt><dd>{{ len $gens }}</dd></div>
+      <div><dt>packs with Word downloads</dt><dd>{{ len $packs }}</dd></div>
+      <div><dt>EAL word units</dt><dd>{{ len site.Data.eal.units }}</dd></div>
+      <div><dt>posts in my notebook</dt><dd>{{ len $posts }}</dd></div>
+    </dl>
+    <div class="hf-grades hf-rv">
+      <h3 class="hf-sub">Start with your grade</h3>
+      {{- range $grades }}
+      <a class="hf-grade" href="/year-levels/grade-{{ .n }}/">{{ partial "art-use.html" (dict "name" (printf "grade-%d" .n) "page" $) }}<b>Grade {{ .n }}</b><small>{{ .t }}</small></a>
+      {{- end }}
+    </div>
+    <div class="hf-week hf-rv">
+      <h3 class="hf-sub">What I'd teach this week</h3>
+      {{- range first 3 $picks }}
+      <a href="{{ .RelPermalink }}"><small>{{ delimit (first 2 (.Params.subjects | default (slice "MYP"))) " · " }}</small><span>{{ .Title }}</span></a>
+      {{- end }}
+      <a class="hf-all" href="/resources/">Find a lesson for Monday</a>
+    </div>
+    <div class="hf-notes hf-rv">
+      <h3 class="hf-sub ll-hand">From my notebook <a class="hf-all" href="/blog/">All posts</a></h3>
+      {{- range first 3 $posts.ByDate.Reverse }}
+      <a href="{{ .RelPermalink }}"><small>{{ .Date.Format "2 January 2006" }}</small><span>{{ .Title }}</span></a>
+      {{- end }}
+    </div>
+  </div>
+</section>

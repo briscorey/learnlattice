@@ -92,7 +92,7 @@
           <kbd class="browse-kbd" title="Search the whole site">⌘K</kbd>
         </div>
         <div class="browse-chips" id="browseChips" aria-live="polite"></div>
-        <p class="browse-status bx-status" id="browseStatus" aria-live="polite"><span id="browseCount">{{ if gt $pager.TotalPages 1 }}Showing {{ $first }}–{{ $last }} of {{ $total }}{{ else }}{{ $total }} resources{{ end }}</span> <span class="bx-sort">newest first</span></p>
+        <p class="browse-status bx-status" id="browseStatus" aria-live="polite">{{ partial "orn.html" (dict "name" "spinner" "class" "bx-spinner" "page" .) }}<span id="browseCount">{{ if gt $pager.TotalPages 1 }}Showing {{ $first }}–{{ $last }} of {{ $total }}{{ else }}{{ $total }} resources{{ end }}</span> <span class="bx-sort">newest first</span></p>
 
         <div class="bx-grid" id="bxServer">
           {{- range $pager.Pages }}{{ partial "browse/card.html" (partial "browse/item.html" .) }}{{ end }}

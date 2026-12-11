@@ -10,6 +10,9 @@ tags:
   - "MYP Mathematics"
   - "MYP Science"
 reading_time: 6
+cover:
+  subject: assessment
+  icons: [clipboard, cross, pen]
 ---
 
 After marking hundreds of Criterion B investigations across three schools, I've noticed that most students lose marks in the same five places. Not because they can't do the mathematics or science — but because nobody taught them the specific skills that Criterion B is actually assessing.

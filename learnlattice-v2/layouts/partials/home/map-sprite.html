@@ -1,0 +1,21 @@
+{{- /*
+  The "Explore the lattice" map art as ONE cached SVG file: the land, the seven places and the boat as <symbol>s,
+  built here from the generated partials in layouts/partials/art/home-map-*.html (art/spots/home-map-*.py,
+  tools/gen_ink.py), fingerprinted so it is cached for a year and changes name when the art changes. Returns the
+  file's URL; the map draws each piece with <svg><use href="URL#home-map-labs"/></svg>. Call with partialCached.
+  Same reading of the generated SVG as partial art-use.html. Idle motion (art-float, art-orbit, art-pulse...) still
+  runs: the groups keep their classes inside the symbols and static/css/art.css animates them.
+*/ -}}
+{{- $names := slice "land" "labs" "tower" "workshop" "lighthouse" "cottage" "bridge" "signpost" "boat" -}}
+{{- $syms := "" -}}
+{{- range $names -}}
+  {{- $id := printf "home-map-%s" . -}}
+  {{- $src := printf "layouts/partials/art/%s.html" $id -}}
+  {{- $raw := os.ReadFile $src -}}
+  {{- $m := index (findRESubmatch `(?s)<svg class="(art art-[^"{]*?)\{\{[^>]*?viewBox="([^"]+)".*?aria-hidden="true">\{\{ end \}\}(.*)</svg>` $raw 1) 0 -}}
+  {{- if not $m -}}{{- errorf "home/map-sprite.html: cannot read the generated SVG in %s" $src -}}{{- end -}}
+  {{- $syms = printf `%s<symbol id="%s" viewBox="%s" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">%s</symbol>` $syms $id (index $m 2) (index $m 3) -}}
+{{- end -}}
+{{- $file := printf `<svg xmlns="http://www.w3.org/2000/svg">%s</svg>` $syms -}}
+{{- $res := resources.FromString "art/home-map.svg" $file | fingerprint "md5" -}}
+{{- return $res.RelPermalink -}}

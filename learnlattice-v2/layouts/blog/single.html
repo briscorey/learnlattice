@@ -4,12 +4,7 @@
   <div data-pagefind-filter="type:Blog Post"></div>
   <div data-pagefind-meta="title:{{ .Title }}, description:{{ .Description | default "" | truncate 150 }}"></div>
   {{ $slug := .File.ContentBaseName }}
-  {{ $headerImgFile := printf "img/blog/%s.svg" $slug }}
-  {{ if fileExists (printf "static/%s" $headerImgFile) }}
-  <div class="blog-header-image">
-    <img src="/{{ $headerImgFile }}" alt="" width="1200" height="400" loading="lazy" decoding="async" aria-hidden="true">
-  </div>
-  {{ end }}
+  {{ with partial "blog-cover.html" (dict "page" .) }}<div class="blog-cover">{{ . }}</div>{{ end }}
 
   <header class="blog-single-header">
     <a href="/blog/" class="blog-single-back">
@@ -29,7 +24,7 @@
   </header>
 
   <div class="blog-spread">
-  <div class="blog-single-body">
+  <div class="blog-single-body orn-list">
     {{ $isCriterion := gt (len (intersect (.Params.tags | default slice) (slice "Criterion A" "Criterion B" "Criterion C" "Criterion D"))) 0 }}
     {{ if $isCriterion }}{{ partial "rubric-pack-cta.html" (dict "variant" "slim") }}{{ end }}
     {{ .Content }}
@@ -45,6 +40,7 @@
     {{ if or .Params.labs_strip (findRE `myp-science-criterion-[bc]-complete-guide|criterion-b-investigation|criterion-b-mistakes` $slug) }}
     {{ partial "labs-strip.html" (dict "title" "Practise with a virtual lab" "lead" "Every lab gives students a question, variables to control and their own data to graph: ideal Criterion B and C practice before the real practical.") }}
     {{ end }}
+    {{ partial "orn.html" (dict "name" "rule-wave" "tone" "pink" "page" .) }}
     {{ partial "visual/share.html" . }}
   </div>
   <aside class="blog-margin" aria-label="In this post">

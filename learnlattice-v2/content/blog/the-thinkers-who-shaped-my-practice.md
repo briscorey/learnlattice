@@ -11,6 +11,9 @@ tags:
   - "Pedagogy"
   - "MYP"
 reading_time: 12
+cover:
+  subject: thinking
+  icons: [books, bulb, brain]
 ---
 
 I didn't go looking for any of these people. Each one found me at a moment when something in my teaching wasn't working — when I could feel a gap between what I was doing and what my students needed. I'd try something different, and only later discover that somebody had already researched it, named it, and explained why it works.

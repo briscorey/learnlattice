@@ -1,0 +1,36 @@
+{{- /* Feature 01: virtual labs. Tabs + a browser-frame preview that cycles while in view (home-feat.js). */ -}}
+{{- $labs := where site.RegularPages "Section" "labs" -}}
+{{- $topicCount := dict -}}
+{{- range $labs -}}{{- $t := index (split (.Params.topic | default "Other") " ") 0 -}}{{- $topicCount = merge $topicCount (dict $t (add (index $topicCount $t | default 0) 1)) -}}{{- end -}}
+{{- $picks := slice -}}
+{{- range slice "reaction-rates" "osmosis" "pendulum" "electrolysis" "moon-phases" "chromatography" -}}{{- $s := . -}}{{- with site.GetPage (printf "/labs/%s" $s) -}}{{- $picks = $picks | append (dict "p" . "s" $s) -}}{{- end -}}{{- end -}}
+<section class="hf-band hf-labs" id="labs" aria-labelledby="hf-labs-h">
+  <div class="hf-in">
+    <header class="hf-head hf-rv">
+      <p class="hf-k"><span>01</span> Virtual labs</p>
+      <h2 id="hf-labs-h"><span class="hf-big">{{ len $labs }}</span> labs with a real bench, the particles behind it and a live graph.</h2>
+      <p class="hf-dek">Predict, run it, then explain. Every lab has a results table, a graph that draws itself and questions for Criteria B and C.</p>
+      <p class="hf-tally">{{ range $k, $v := $topicCount }}<span class="hf-t-{{ lower $k }}"><b>{{ $v }}</b> {{ $k }}</span>{{ end }}</p>
+      <p class="hf-more"><a href="/labs/">See all {{ len $labs }} labs</a></p>
+    </header>
+    <div class="hf-show hf-rv" data-hf-cycle>
+      <div class="hf-screen" id="hf-lp" role="tabpanel" aria-labelledby="hf-lt-0">
+        <div class="hf-bar" aria-hidden="true"><i></i><i></i><i></i><span>learnlattice.org/labs/</span></div>
+        <div class="hf-shots">
+          {{- range $i, $x := $picks }}{{ $p := $x.p }}
+          <a class="hf-shot{{ if eq $i 0 }} is-on{{ end }}" href="{{ $p.RelPermalink }}"{{ if $i }} tabindex="-1" aria-hidden="true"{{ end }}>
+            <img src="/img/labs/{{ $x.s }}.webp" alt="The {{ $p.Title }} virtual lab" width="720" height="450" loading="lazy" decoding="async">
+            <span class="hf-cap"><small>The question</small>{{ $p.Params.question }}</span>
+          </a>
+          {{- end }}
+        </div>
+        <button type="button" class="hf-pause" aria-pressed="false" hidden>Pause</button>
+      </div>
+      <div class="hf-tabs" role="tablist" aria-label="Featured labs">
+        {{- range $i, $x := $picks }}{{ $p := $x.p }}
+        <button type="button" role="tab" id="hf-lt-{{ $i }}" aria-controls="hf-lp" aria-selected="{{ if $i }}false{{ else }}true{{ end }}"{{ if $i }} tabindex="-1"{{ end }}><span class="hf-tn">{{ printf "%02d" (add $i 1) }}</span><span>{{ $p.Title }}<small>{{ index (split ($p.Params.topic | default "") " · ") 0 }}</small></span><i></i></button>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>

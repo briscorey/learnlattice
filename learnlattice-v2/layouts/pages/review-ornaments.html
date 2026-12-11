@@ -1,0 +1,67 @@
+{{- /*
+  /review/ornaments/: every ornament of the "ink + wash" delight layer, in context, light and dark side by side
+  (content/pages/review-ornaments.md). Private: noindex, out of the sitemap and lists. Guide: docs/art-direction.md,
+  "Ornaments". CSS: static/css/art-ornaments.css. Sources: art/spots/orn-*.py.
+*/ -}}
+{{ define "head" }}
+{{ partial "orn-css.html" . }}
+<style>
+.og{max-width:1180px;margin:0 auto;padding:1.5rem 1rem 4rem}
+.og-lede{max-width:760px;color:var(--ink-muted)}
+.og h2{margin:2rem 0 .5rem}
+.og code{font-size:.8em;color:inherit;background:rgba(127,127,127,.16);padding:.1rem .35rem;border-radius:5px;word-break:break-all}
+.og-pair{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--border);border-radius:14px;overflow:hidden}
+.og-pair>div{padding:22px 26px;font-size:17px;line-height:1.7;position:relative}
+.og-row{display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin:14px 0}
+.og-card{position:relative;border:1.5px solid currentColor;border-radius:14px;padding:18px;width:180px;height:96px}
+.og-taped{position:relative;border:1.5px solid currentColor;border-radius:6px;width:180px;height:90px;margin-top:14px}
+.og-btn{display:inline-block;padding:10px 18px;border-radius:999px;border:2px solid currentColor;font-weight:600}
+@media (max-width:760px){.og-pair{grid-template-columns:1fr}}
+</style>
+{{ end }}
+{{ define "main" }}
+{{- $tones := slice "blue" "purple" "green" "pink" "indigo" "amber" "teal" "brown" -}}
+<article class="og">
+  <h1>Ornaments</h1>
+  <p class="og-lede">The small decorative layer: dividers, word marks, bullets, arrows, corner doodles, washi tape, sticky notes and the loading spinner. Use them sparingly: delight, not clutter. Calls and rules: <code>docs/art-direction.md</code> ("Ornaments").</p>
+  <div class="og-pair">
+  {{- range slice "art-light" "art-dark" }}
+    <div class="{{ . }}">
+      <h2>Dividers</h2>
+      <code>{{ `{{ partial "orn.html" (dict "name" "rule-wave" "tone" "green" "page" .) }}` }}</code>
+      {{ partial "orn.html" (dict "name" "rule-wave" "page" $) }}
+      {{ partial "orn.html" (dict "name" "rule-wave" "tone" "green" "page" $) }}
+      {{ partial "orn.html" (dict "name" "rule-dots" "page" $) }}
+      {{ partial "orn.html" (dict "name" "rule-dots" "tone" "pink" "page" $) }}
+      <h2>Word marks</h2>
+      <p>Students should {{ partial "orn.html" (dict "name" "hl" "stretch" true "page" $) | printf "<span class=\"orn-mark orn-mark-hl\">explain%s</span>" | safeHTML }} the pattern, not {{ partial "orn.html" (dict "name" "circle" "tone" "pink" "stretch" true "page" $) | printf "<span class=\"orn-mark orn-mark-circle\">state%s</span>" | safeHTML }} it, and say {{ partial "orn.html" (dict "name" "underline" "tone" "purple" "stretch" true "page" $) | printf "<span class=\"orn-mark orn-mark-underline\">why it works%s</span>" | safeHTML }}.</p>
+      <h2>Bullets</h2>
+      <div class="orn-list"><ul><li>Each lab maps to Criteria B and C.</li><li>Lesson slides with timers.</li><li>A printable worksheet for every lab.<ul><li>Scaffolded version too.</li></ul></li><li>Copy link shares your settings.</li></ul></div>
+      <h2>Arrow, corner, spinner</h2>
+      <div class="og-row">
+        <span>{{ partial "orn.html" (dict "name" "arrow" "page" $) }}</span><span class="og-btn">Find a lab</span>
+        <span>{{ partial "orn.html" (dict "name" "arrow" "tone" "amber" "class" "orn-flip" "page" $) }}</span>
+        <div class="og-card">Card{{ partial "orn.html" (dict "name" "corner" "page" $) }}</div>
+        {{ partial "orn.html" (dict "name" "spinner" "page" $) }}{{ partial "orn.html" (dict "name" "spinner" "tone" "pink" "page" $) }}
+      </div>
+      <h2>Washi tape</h2>
+      <div class="og-row">
+        {{- range $i, $v := slice "" "orn-tape--stripes" "orn-tape--dots" "orn-tape--grid" }}
+        <div class="og-taped"><span class="orn-tape {{ $v }} orn-tone-{{ index $tones (add $i 2) }}"></span></div>
+        {{- end }}
+        <div class="og-taped"><span class="orn-tape orn-tape--left orn-tape--dots orn-tone-teal"></span><span class="orn-tape orn-tape--right orn-tape--stripes orn-tone-amber"></span></div>
+      </div>
+      <h2>Sticky notes</h2>
+      <div class="og-row">
+        <div class="orn-note" style="width:200px">Plain yellow note.</div>
+        <div class="orn-note orn-note--tilt-r orn-tone-pink" style="width:200px">Pink, tilted right.</div>
+        <div class="orn-note orn-tone-blue" style="width:200px">Blue note.</div>
+        <div class="orn-note orn-note--tilt-r orn-tone-green" style="width:200px">Green note.</div>
+      </div>
+      <h2>Footer flourish</h2>
+      {{ partial "orn.html" (dict "name" "flourish" "page" $) }}
+    </div>
+  {{- end }}
+  </div>
+</article>
+{{ end }}

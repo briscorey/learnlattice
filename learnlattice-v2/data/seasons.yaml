@@ -1,0 +1,37 @@
+# Seasonal art for the homepage, by school-year season. layouts/partials/home/season.html picks one by the month the
+# site was built (the site rebuilds at least weekly, so the card changes by itself through the year). Months follow an
+# international school year that starts in August. Preview another season on the live page with ?season=<id>.
+#   months: the months (1-12) the season covers
+#   art:    the spot drawn for it (art/spots/<art>.py, tools/gen_ink.py -> layouts/partials/art/<art>.html)
+#   tone:   wash colour of the card's tape and shadow (a static/css/art.css tone)
+#   label:  the masthead line ("The winter issue") and the card's heading
+#   note:   my handwritten note on the card, plus the thing it links to
+seasons:
+  - id: autumn
+    months: [8, 9, 10]
+    art: home-season-autumn
+    tone: orange
+    label: "Back-to-school issue"
+    note: "New year, new class. Start with a quick measuring lab."
+    link: { label: "Pendulum lab", url: "/labs/pendulum/" }
+  - id: winter
+    months: [11, 12, 1, 2]
+    art: home-season-winter
+    tone: blue
+    label: "Winter issue"
+    note: "Cold outside? Perfect week for the heating curve."
+    link: { label: "Heating curve lab", url: "/labs/heating-curve/" }
+  - id: spring
+    months: [3, 4, 5]
+    art: home-season-spring
+    tone: green
+    label: "Spring issue"
+    note: "Everything is growing. Time for seeds and roots."
+    link: { label: "Germination lab", url: "/labs/germination/" }
+  - id: summer
+    months: [6, 7]
+    art: home-season-summer
+    tone: pink
+    label: "Exam season issue"
+    note: "Revision weeks. Short, calm, one topic at a time."
+    link: { label: "Exam revision", url: "/exam-revision/" }

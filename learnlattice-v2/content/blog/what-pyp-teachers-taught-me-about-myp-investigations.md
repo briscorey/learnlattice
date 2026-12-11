@@ -15,6 +15,9 @@ tags:
 seo_title: "What PYP Teachers Taught Me About Writing Better MYP Investigations"
 seo_description: "A secondary MYP teacher shares what changed when he co-planned science and maths investigations with PYP colleagues. Practical takeaways for any IB continuum school."
 reading_time: 6
+cover:
+  subject: teaching
+  icons: [link, seedling, magnifier]
 ---
 
 I teach MYP mathematics and science. I am reasonably good at writing investigations that hit the criteria, build conceptual understanding, and produce evidence I can assess. What I was not good at — until this year — was remembering what students did for the six years before they walked into my classroom.

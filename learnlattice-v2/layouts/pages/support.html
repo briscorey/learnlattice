@@ -17,33 +17,16 @@
     <p class="sup-lead">LearnLattice is built by one classroom teacher, in the evenings and at weekends. The virtual labs have no adverts, no logins and collect no personal data from children, and they always will. If they save you a lesson or spark a "wait, why did that happen?", you can help keep them going.</p>
     <div class="sup-cta">
       {{ with $url }}
-      <a class="sup-btn sup-btn-go" href="{{ . }}" target="_blank" rel="noopener">☕ Support on {{ $plat }}</a>
+      <a class="sup-btn sup-btn-go" href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "cup" }} Support on {{ $plat }}</a>
       {{ else }}
       <span class="sup-soon">Donations open soon. Until then, the free ways to help below make a real difference.</span>
       {{ end }}
-      <a class="sup-btn" href="/labs/">🧪 Try the labs</a>
+      <a class="sup-btn" href="/labs/">{{ partial "icon.html" "testtube" }} Try the labs</a>
     </div>
     {{ if $url }}<p class="sup-small">LearnLattice is not a charity, so gifts are not tax-deductible. Payments are handled by {{ $plat }}; this site never sees your card details.</p>{{ end }}
   </div>
-  <figure class="sup-art" aria-hidden="true">
-    <svg viewBox="0 0 320 300">
-      <defs>
-        <linearGradient id="sg-liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#7e22ce"/></linearGradient>
-        <linearGradient id="sg-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".3" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
-      </defs>
-      <ellipse cx="160" cy="282" rx="120" ry="12" fill="#0b2540" opacity=".12"/>
-      <path d="M120 150L60 262q-8 16 10 16h180q18 0 10-16L200 150z" fill="url(#sg-liq)"/>
-      <path d="M134 40v84L54 262q-10 20 14 20h184q24 0 14-20L186 124V40" fill="url(#sg-glass)" stroke="#7aa6c9" stroke-width="5" stroke-linejoin="round"/>
-      <rect x="124" y="28" width="72" height="16" rx="8" fill="#C2410C"/>
-      <path d="M150 60v60l-58 110" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6" fill="none"/>
-      <g class="sup-hearts">
-        <path class="h1" d="M160 210c-14-10-24-18-24-28a12 12 0 0 1 24-4a12 12 0 0 1 24 4c0 10-10 18-24 28z" fill="#fff"/>
-        <path class="h2" d="M216 120c-8-6-14-10-14-16a7 7 0 0 1 14-2a7 7 0 0 1 14 2c0 6-6 10-14 16z" fill="#f472b6"/>
-        <path class="h3" d="M98 96c-7-5-12-9-12-14a6 6 0 0 1 12-2a6 6 0 0 1 12 2c0 5-5 9-12 14z" fill="#facc15"/>
-        <circle class="h4" cx="190" cy="232" r="7" fill="#fff" opacity=".8"/>
-        <circle class="h5" cx="128" cy="248" r="5" fill="#fff" opacity=".7"/>
-      </g>
-    </svg>
+  <figure class="sup-art">
+    {{ partial "art.html" (dict "name" "support" "class" "k-sup-art" "page" .) }}
   </figure>
 </section>
 
@@ -56,7 +39,7 @@
 
 <section class="sup-goal">
   <div class="sup-goal-head">
-    <h2>First goal of 44 labs reached 🎉 Next: {{ $goal }} labs, covering every Grade 6 to 9 practical</h2>
+    <h2>First goal of 44 labs reached {{ partial "icon.html" "sparkle" }} Next: {{ $goal }} labs, covering every Grade 6 to 9 practical</h2>
     <p><b>{{ $labs }}</b> of <b>{{ $goal }}</b> labs built</p>
   </div>
   <div class="sup-bar" role="img" aria-label="{{ $labs }} of {{ $goal }} labs built"><i style="width:{{ $pct }}%"></i></div>
@@ -66,31 +49,31 @@
 <section class="sup-tiers">
   <h2>What your support pays for</h2>
   <div class="sup-cards">
-    <article class="sup-card c1"><span class="sup-emoji">☕</span><h3>A coffee</h3><p>Fuels an evening of testing a lab on phones, tablets and old school laptops.</p></article>
-    <article class="sup-card c2"><span class="sup-emoji">🧪</span><h3>A new lab</h3><p>Each lab is a science model, bench art, a particle view, tests and a lesson page. Support buys the time to build the next one.</p></article>
-    <article class="sup-card c3"><span class="sup-emoji">🌍</span><h3>More languages</h3><p>Translating the labs so EAL learners can explore science in the language they think in.</p></article>
-    <article class="sup-card c4"><span class="sup-emoji">🖥️</span><h3>Running costs</h3><p>The domain, hosting and tools that keep every page fast and free.</p></article>
+    <article class="sup-card c1"><span class="sup-emoji">{{ partial "icon.html" "cup" }}</span><h3>A coffee</h3><p>Fuels an evening of testing a lab on phones, tablets and old school laptops.</p></article>
+    <article class="sup-card c2"><span class="sup-emoji">{{ partial "icon.html" "testtube" }}</span><h3>A new lab</h3><p>Each lab is a science model, bench art, a particle view, tests and a lesson page. Support buys the time to build the next one.</p></article>
+    <article class="sup-card c3"><span class="sup-emoji">{{ partial "icon.html" "globe" }}</span><h3>More languages</h3><p>Translating the labs so EAL learners can explore science in the language they think in.</p></article>
+    <article class="sup-card c4"><span class="sup-emoji">{{ partial "icon.html" "gear" }}</span><h3>Running costs</h3><p>The domain, hosting and tools that keep every page fast and free.</p></article>
   </div>
-  {{ with $url }}<p class="sup-center"><a class="sup-btn sup-btn-go" href="{{ . }}" target="_blank" rel="noopener">☕ Support on {{ $plat }}</a></p>{{ end }}
+  {{ with $url }}<p class="sup-center"><a class="sup-btn sup-btn-go" href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "cup" }} Support on {{ $plat }}</a></p>{{ end }}
 </section>
 
 <section class="sup-free">
   <h2>Free ways to help (just as valuable)</h2>
   <div class="sup-free-grid">
-    <div class="sup-free-item f1"><span>📣</span><div><h3>Tell a colleague</h3><p>Most teachers find LearnLattice through another teacher.</p>
+    <div class="sup-free-item f1"><span>{{ partial "icon.html" "megaphone" }}</span><div><h3>Tell a colleague</h3><p>Most teachers find LearnLattice through another teacher.</p>
       <button type="button" class="sup-btn sup-btn-small" data-copy="https://learnlattice.org/labs/">Copy the labs link</button></div></div>
-    <div class="sup-free-item f2"><span>💡</span><div><h3>Suggest a lab</h3><p>Which practical do you wish your students could simulate?</p>
+    <div class="sup-free-item f2"><span>{{ partial "icon.html" "idea" }}</span><div><h3>Suggest a lab</h3><p>Which practical do you wish your students could simulate?</p>
       <a class="sup-btn sup-btn-small" href="mailto:{{ .Site.Params.author_email }}?subject=Lab%20idea%20for%20LearnLattice">Email an idea</a></div></div>
-    <div class="sup-free-item f3"><span>🐞</span><div><h3>Report a bug</h3><p>Something look wrong on your school's devices? Tell me which lab and device.</p>
+    <div class="sup-free-item f3"><span>{{ partial "icon.html" "magnifier" }}</span><div><h3>Report a bug</h3><p>Something look wrong on your school's devices? Tell me which lab and device.</p>
       <a class="sup-btn sup-btn-small" href="mailto:{{ .Site.Params.author_email }}?subject=Lab%20bug%20report">Report it</a></div></div>
-    <div class="sup-free-item f4"><span>💬</span><div><h3>Share a story</h3><p>A sentence about how your class used a lab helps other teachers trust it.</p>
+    <div class="sup-free-item f4"><span>{{ partial "icon.html" "speech" }}</span><div><h3>Share a story</h3><p>A sentence about how your class used a lab helps other teachers trust it.</p>
       <a class="sup-btn sup-btn-small" href="mailto:{{ .Site.Params.author_email }}?subject=How%20my%20class%20used%20LearnLattice">Send a story</a></div></div>
   </div>
 </section>
 
 <section class="sup-school">
   <div>
-    <h2>🏫 Supporting from a school or department?</h2>
+    <h2>{{ partial "icon.html" "cap" }} Supporting from a school or department?</h2>
     <p>If your science department would like to support the labs from its budget and needs an invoice, email <a href="mailto:{{ .Site.Params.author_email }}?subject=Department%20support%20for%20LearnLattice">{{ .Site.Params.author_email }}</a>.</p>
   </div>
 </section>

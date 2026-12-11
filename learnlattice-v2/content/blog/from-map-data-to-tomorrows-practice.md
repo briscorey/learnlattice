@@ -13,6 +13,9 @@ tags:
   - "Differentiation"
   - "Mathematics"
   - "Grade 7"
+cover:
+  subject: statistics
+  icons: [chart, target, graph]
 ---
 
 > **Quick answer:** for each student, find their **lowest goal area**, group students who share it, build **one short practice set per group**, and check back after three or four weeks. Use the data to decide *what* to practise, not to label who students are.

@@ -2,19 +2,19 @@
 
 {{ $concept := .Title }}
 {{ $data := dict
-  "Scientific and Technical Innovation" (dict "icon" "🔬" "color" "teal")
-  "Identities and Relationships" (dict "icon" "🪞" "color" "blue")
-  "Orientation in Space and Time" (dict "icon" "🌍" "color" "violet")
-  "Globalization and Sustainability" (dict "icon" "♻️" "color" "green")
-  "Fairness and Development" (dict "icon" "⚖️" "color" "amber")
-  "Personal and Cultural Expression" (dict "icon" "🎨" "color" "rose")
+  "Scientific and Technical Innovation" (dict "icon" "microscope" "color" "teal")
+  "Identities and Relationships" (dict "icon" "mirror" "color" "blue")
+  "Orientation in Space and Time" (dict "icon" "globe" "color" "violet")
+  "Globalization and Sustainability" (dict "icon" "recycle" "color" "green")
+  "Fairness and Development" (dict "icon" "scales" "color" "amber")
+  "Personal and Cultural Expression" (dict "icon" "palette" "color" "rose")
 }}
 {{ $meta := index $data $concept }}
 
 <section class="concept-hero concept-hero--{{ with $meta }}{{ .color }}{{ else }}teal{{ end }}">
   <div class="concept-hero-inner">
     <a href="/key-concepts/" class="concept-back">← All Global Contexts</a>
-    <span class="concept-hero-icon">{{ with $meta }}{{ partial "icon.html" .icon }}{{ else }}📎{{ end }}</span>
+    <span class="concept-hero-icon">{{ with $meta }}{{ partial "icon.html" .icon }}{{ else }}{{ partial "icon.html" "clip" }}{{ end }}</span>
     <div class="concept-hero-kicker">MYP Global Context</div>
     <h1>{{ $concept }}</h1>
   </div>

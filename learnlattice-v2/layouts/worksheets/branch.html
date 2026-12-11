@@ -16,8 +16,9 @@
 
   {{ partial "worksheets/branch-tabs.html" $b.name }}
 
-  <header class="wsb-hero">
-    <span class="wsb-hero-art" aria-hidden="true">{{ partial "worksheets/icon.html" (dict "id" $b.icon) }}</span>
+  <header class="wsb-hero{{ with $b.art }} wsb-hero--art{{ end }}">
+    {{- with $b.art }}<span class="wsb-hero-spot">{{ partial "art.html" (dict "name" . "page" $) }}</span>
+    {{- else }}<span class="wsb-hero-art" aria-hidden="true">{{ partial "worksheets/icon.html" (dict "id" $b.icon) }}</span>{{ end }}
     <p class="mh-kicker">{{ if $n }}{{ $n }} free generator{{ if ne $n 1 }}s{{ end }}{{ else }}Coming soon{{ end }} · with answers</p>
     <h1>{{ .Title }}</h1>
     <p class="wsb-intro">{{ .Params.intro }}</p>

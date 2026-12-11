@@ -14,6 +14,9 @@ tags:
   - "Unit Planning"
   - "Mathematics"
   - "Science"
+cover:
+  subject: planning
+  icons: [question, speech, note]
 ---
 
 {{< myp-update note="Conference reports in 2026 call the replacement for the statement of inquiry the **central idea**." >}}

@@ -9,7 +9,9 @@
   <div class="taxonomy-grid">
     {{ range .Data.Terms.Alphabetical }}
       {{ $page := .Page }}
-      <a class="taxonomy-card" href="{{ $page.RelPermalink }}">
+      {{- $art := cond (eq $.Data.Plural "subjects") (partial "subject-art.html" $page.Title) "" }}
+      <a class="taxonomy-card{{ with $art }} taxonomy-card--art{{ end }}" href="{{ $page.RelPermalink }}">
+        {{- with $art }}<div class="taxonomy-card-art">{{ partial "art.html" (dict "name" . "page" $) }}</div>{{ end }}
         <div class="taxonomy-card-count">{{ .Count }} resources</div>
         <h2>{{ $page.Title }}</h2>
         <p>{{ $page.Description | default "Browse this collection of inquiry-based resources." }}</p>

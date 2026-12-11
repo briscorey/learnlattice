@@ -14,6 +14,9 @@ tags:
   - "Unit Planning"
   - "Mathematics"
   - "Science"
+cover:
+  subject: planning
+  icons: [brain, link, note]
 ---
 
 {{< myp-update note="Specified concepts are confirmed in the beta; the final lists arrive with the guides." >}}

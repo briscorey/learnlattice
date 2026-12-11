@@ -23,6 +23,7 @@
 {{ if and $isSubject (gt (len $subjectMeta) 0) }}
 
 {{ $color := index $subjectMeta "color" | default "teal" }}
+{{ $art := partial "subject-art.html" (index $subjectMeta "key" | default .Title) }}
 
 {{/* Detect math branches and filter accordingly */}}
 {{ $mathTopicMap := dict "Number Sense" "Number Sense" "Fractions & Ratios" "Fractions" "Algebra" "Algebra" "Geometry" "Geometry" "Statistics & Probability" "Statistics" }}
@@ -50,7 +51,7 @@
 {{/* Counts exclude hidden shells: they also carry build.list never, this is belt and braces */}}
 {{ $allMath := where (where (partialCached "resources-live.html" site "live") "Params.subjects" "intersect" (slice "Mathematics")) "Params.shell" "!=" true }}
 <div class="subj-hero" data-color="{{ $color }}">
-  <div class="subj-hero-inner">
+  <div class="subj-hero-inner{{ with $art }} has-art{{ end }}">
     <div class="subj-hero-left">
       <h1 class="subj-hero-title">{{ .Title }}</h1>
       {{ with .Description }}<p class="subj-hero-desc">{{ . }}</p>{{ end }}
@@ -59,6 +60,7 @@
       <span class="subj-hero-count">{{ len $allMath }}</span>
       <span class="subj-hero-label">resources</span>
     </div>
+    {{ with $art }}<div class="subj-hero-art">{{ partial "art.html" (dict "name" . "page" $) }}</div>{{ end }}
   </div>
 </div>
 <section class="subj-grid-section">
@@ -89,7 +91,7 @@
 }}
 {{ $allScience := where (partialCached "resources-live.html" site "live") "Params.subjects" "intersect" (slice "Biology" "Chemistry" "Physics" "Ecology" "Earth Science" "Space Science" "Science") }}
 <div class="subj-hero" data-color="{{ $color }}">
-  <div class="subj-hero-inner">
+  <div class="subj-hero-inner{{ with $art }} has-art{{ end }}">
     <div class="subj-hero-left">
       <h1 class="subj-hero-title">{{ .Title }}</h1>
       {{ with .Description }}<p class="subj-hero-desc">{{ . }}</p>{{ end }}
@@ -98,6 +100,7 @@
       <span class="subj-hero-count">{{ len $allScience }}</span>
       <span class="subj-hero-label">resources</span>
     </div>
+    {{ with $art }}<div class="subj-hero-art">{{ partial "art.html" (dict "name" . "page" $) }}</div>{{ end }}
   </div>
 </div>
 <div class="subj-labs-wrap">{{ partial "labs-strip.html" (dict "title" "Virtual science labs" "lead" "Run the experiment, see the particles and graph your own results. Free, no login, works on Chromebooks.") }}</div>
@@ -121,7 +124,7 @@
 
 {{/* Compact hero */}}
 <div class="subj-hero" data-color="{{ $color }}">
-  <div class="subj-hero-inner">
+  <div class="subj-hero-inner{{ with $art }} has-art{{ end }}">
     <div class="subj-hero-left">
       <h1 class="subj-hero-title">{{ .Title }}</h1>
       {{ with .Description }}<p class="subj-hero-desc">{{ . }}</p>{{ end }}
@@ -130,6 +133,7 @@
       <span class="subj-hero-count">{{ len $subjectResources }}</span>
       <span class="subj-hero-label">resources</span>
     </div>
+    {{ with $art }}<div class="subj-hero-art">{{ partial "art.html" (dict "name" . "page" $) }}</div>{{ end }}
   </div>
 </div>
 

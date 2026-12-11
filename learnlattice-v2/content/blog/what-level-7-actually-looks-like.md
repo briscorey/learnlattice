@@ -11,6 +11,9 @@ tags:
   - "MYP"
   - "Annotated Responses"
 reading_time: 7
+cover:
+  subject: assessment
+  icons: [target, star, clipboard]
 ---
 
 The Criterion B descriptors are perfectly clear — until you try to use them.

@@ -4,22 +4,22 @@
 {{ $mathResources := where $allResources "Params.subjects" "intersect" (slice "Mathematics") }}
 
 {{ $topics := slice
-  (dict "name" "Number Sense" "icon" "🔢" "tag" "Number Sense"
+  (dict "name" "Number Sense" "icon" "abacus" "tag" "Number Sense"
     "desc" "Place value, exponents, number systems, and operations."
     "grades" "Grades 6–8")
   (dict "name" "Fractions & Ratios" "icon" "½" "tag" "Fractions"
     "desc" "Fractions, decimals, percentages, ratios, and proportional reasoning."
     "grades" "Grades 6–8")
-  (dict "name" "Geometry" "icon" "📐" "tag" "Geometry"
+  (dict "name" "Geometry" "icon" "protractor" "tag" "Geometry"
     "desc" "Shape, measurement, tessellations, transformations, and Pythagoras."
     "grades" "Grades 6–9")
   (dict "name" "Algebra" "icon" "𝑥" "tag" "Algebra"
     "desc" "Patterns, expressions, equations, functions, and generalisation."
     "grades" "Grades 6–9")
-  (dict "name" "Probability" "icon" "🎲" "tag" "Probability"
+  (dict "name" "Probability" "icon" "dice" "tag" "Probability"
     "desc" "Chance, experimental and theoretical probability, fairness."
     "grades" "Grades 6–9")
-  (dict "name" "Statistics" "icon" "📊" "tag" "Statistics"
+  (dict "name" "Statistics" "icon" "chart" "tag" "Statistics"
     "desc" "Data collection, analysis, representation, and inference."
     "grades" "Grades 6–9")
 }}
@@ -39,7 +39,7 @@
       </a>
       {{ end }}
       <a href="#by-grade" class="topicmap-pill rc-teal">
-        <span>{{ partial "icon.html" "📚" }}</span>
+        <span>{{ partial "icon.html" "books" }}</span>
         By Grade
       </a>
     </nav>
@@ -89,10 +89,10 @@
 <section class="topicmap-section" id="by-grade">
   <div class="topicmap-section-header">
     <div class="topicmap-section-visual rc-teal">
-      <div style="font-size:2.5rem;display:flex;align-items:center;justify-content:center;height:100%">{{ partial "icon.html" "📚" }}</div>
+      <div style="font-size:2.5rem;display:flex;align-items:center;justify-content:center;height:100%">{{ partial "icon.html" "books" }}</div>
     </div>
     <div class="topicmap-section-info">
-      <h2>{{ partial "icon.html" "📚" }} Browse by Grade</h2>
+      <h2>{{ partial "icon.html" "books" }} Browse by Grade</h2>
       <p>Every grade collection combines investigations with companion labs, worked examples, and games.</p>
     </div>
   </div>

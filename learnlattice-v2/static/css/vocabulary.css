@@ -1,0 +1,15 @@
+/* /vocabulary/: the term cards. The grid and card rules went missing from main.css at some point (only the
+   column overrides survived), so the cards rendered as one unstyled column. Loaded only on this page. */
+.vocab-grid-section { max-width: 1240px; margin: 0 auto; padding: 8px 24px 56px; }
+.vocab-grid { display: grid; gap: 16px; align-items: start; }
+.vaz-divider { grid-column: 1 / -1; font-size: 1.6rem; color: var(--teal); padding: 18px 0 4px; border-bottom: 1px dashed var(--border); margin-bottom: 2px; }
+.vocab-card { display: flex; flex-direction: column; gap: 8px; background: var(--surface-card); border: 1.5px solid var(--border); border-radius: 14px; padding: 16px 16px 14px; box-shadow: 3px 3px 0 var(--teal-light); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.vocab-card:hover { transform: translateY(-2px); border-color: var(--teal); box-shadow: 5px 5px 0 var(--teal-light); }
+.vocab-card h3 { font-family: 'Fraunces', 'Fraunces Fallback', serif; font-size: 1.15rem; line-height: 1.25; color: var(--ink); margin: 0; }
+.vocab-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.vocab-visual { margin: 0; line-height: 0; }
+.vocab-visual .ink-icon { width: 36px; height: 36px; --icon-accent: var(--teal-bright); }
+.vocab-topic-tag { font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); border: 1px solid var(--border); border-radius: 999px; padding: 3px 8px; }
+.vocab-def, .vocab-example { margin: 0; }
+.vocab-link { margin-top: auto; }
+@media (prefers-reduced-motion: reduce) { .vocab-card, .vocab-card:hover { transition: none; transform: none; } }

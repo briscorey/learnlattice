@@ -1,0 +1,17 @@
+{{- /* The seasonal card taped into the homepage hero (data/seasons.yaml, picked by the build month).
+       Every season's art is drawn by <use> from its cached SVG file (art-use.html: a few hundred bytes in the page);
+       the other seasons wait in <template>s so ?season=<id> can preview them (static/js/home.js).
+       Call: {{ partial "home/season.html" . }} */ -}}
+{{- $s := partial "home/season-pick.html" now.Month -}}
+<a class="hc-season hc-tone-{{ $s.tone }}" href="{{ $s.link.url }}" data-season="{{ $s.id }}">
+  <span class="hc-season-tape" aria-hidden="true"></span>
+  <span class="hc-season-art">{{ partial "art-use.html" (dict "name" $s.art "page" .) }}</span>
+  <span class="hc-season-txt">
+    <small class="hc-season-k">{{ $s.label }}</small>
+    <span class="ll-hand hc-season-note">{{ $s.note }}</span>
+    <b class="hc-season-go">{{ $s.link.label }} <span aria-hidden="true">→</span></b>
+  </span>
+</a>
+{{- range site.Data.seasons.seasons }}{{ if ne .id $s.id }}
+<template data-season="{{ .id }}" data-tone="{{ .tone }}" data-label="{{ .label }}" data-note="{{ .note }}" data-url="{{ .link.url }}" data-go="{{ .link.label }}">{{ partial "art-use.html" (dict "name" .art "page" $) }}</template>
+{{- end }}{{ end -}}

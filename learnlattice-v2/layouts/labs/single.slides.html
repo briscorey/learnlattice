@@ -40,7 +40,7 @@
   <section class="dk-slide s-title" data-notes="Welcome the class. Today they will run the {{ .Title }} virtual lab. Leave this up as students settle.">
     <div class="dk-blob b1"></div><div class="dk-blob b2"></div>
     <div class="t-copy">
-      <p class="dk-kicker">🧪 Virtual lab · {{ $subject }} · {{ $grades }}</p>
+      <p class="dk-kicker">{{ partial "icon.html" "testtube" }} Virtual lab · {{ $subject }} · {{ $grades }}</p>
       <h1>{{ .Title }}</h1>
       <p class="t-q">{{ .Params.question }}</p>
     </div>
@@ -51,7 +51,7 @@
   {{ with $d.hook }}
   <!-- 2 · Hook -->
   <section class="dk-slide s-hook" data-notes="Read the question aloud. One minute of think, pair, share. Collect two or three ideas without correcting them yet; come back to them at the end." data-timer="60">
-    <p class="dk-chip">🤔 Think · 👥 Pair · 🙋 Share</p>
+    <p class="dk-chip">{{ partial "icon.html" "thinking" }} Think · {{ partial "icon.html" "group" }} Pair · {{ partial "icon.html" "student" }} Share</p>
     <h2 class="hook">{{ . }}</h2>
     <div class="dk-timer" aria-live="polite"><button type="button" class="tm-btn">▶ 1:00</button></div>
   </section>
@@ -59,7 +59,7 @@
 
   <!-- 3 · Learning goals -->
   <section class="dk-slide s-goals" data-notes="Share the goals. Point out which MYP criteria this practises{{ with .Params.criteria }}: {{ delimit . " and " }}{{ end }}.">
-    <p class="dk-chip">🎯 Today's goals</p>
+    <p class="dk-chip">{{ partial "icon.html" "target" }} Today's goals</p>
     <h2>By the end of the lesson I can…</h2>
     <ul class="goals">
       <li class="g1"><b>Plan</b> a fair test: name the variables I change, measure and keep the same.</li>
@@ -72,7 +72,7 @@
   {{ with $d.words }}
   <!-- 4 · Key words -->
   <section class="dk-slide s-words" data-notes="Click to reveal each definition. Ask students to say each word aloud, then use it in a sentence with a partner. EAL tip: let students add the word in their home language on their worksheet.">
-    <p class="dk-chip">📚 Key words</p>
+    <p class="dk-chip">{{ partial "icon.html" "books" }} Key words</p>
     <h2>Words we need today</h2>
     <div class="words">
       {{ range $i, $w := . }}
@@ -85,7 +85,7 @@
   {{ with $d.big_idea }}
   <!-- 5 · Big idea -->
   <section class="dk-slide s-idea" data-notes="Keep this short: it is the model students will test. Ask: what would you expect to see on the bench if this is true?">
-    <p class="dk-chip">💡 The big idea</p>
+    <p class="dk-chip">{{ partial "icon.html" "idea" }} The big idea</p>
     <p class="idea">{{ . }}</p>
     <figure class="idea-img"><img src="{{ $bench }}" alt="" width="720" height="450"></figure>
   </section>
@@ -94,8 +94,8 @@
   {{ with $d.myth }}
   <!-- 6 · Myth or truth -->
   <section class="dk-slide s-myth" data-notes="Students vote with a thumbs up (true) or down (false) before you click to reveal. Ask one student from each side to justify.">
-    <p class="dk-chip">🗳️ Myth or truth?</p>
-    <div class="myth"><span class="tag">Someone says…</span><p>“{{ . }}”</p><div class="vote"><span>👍 True</span><span>👎 False</span></div></div>
+    <p class="dk-chip">{{ partial "icon.html" "checklist" }} Myth or truth?</p>
+    <div class="myth"><span class="tag">Someone says…</span><p>“{{ . }}”</p><div class="vote"><span>{{ partial "icon.html" "tick" }} True</span><span>{{ partial "icon.html" "cross" }} False</span></div></div>
     <div class="truth frag"><span class="tag">The science says…</span><p>{{ $d.truth }}</p></div>
   </section>
   {{ end }}
@@ -103,19 +103,19 @@
   {{ with $v }}
   <!-- 7 · Variables -->
   <section class="dk-slide s-vars" data-notes="Ask students to name each variable before you click to reveal it. Common slip: confusing what we measure with what we change.">
-    <p class="dk-chip">🔍 Spot the variables</p>
+    <p class="dk-chip">{{ partial "icon.html" "magnifier" }} Spot the variables</p>
     <h2>What makes this a fair test?</h2>
     <div class="vars">
-      <div class="var v1"><b>🔁 I change</b><small>independent variable</small><span class="frag">{{ .independent }}</span></div>
-      <div class="var v2"><b>📏 I measure</b><small>dependent variable</small><span class="frag">{{ .dependent }}</span></div>
-      <div class="var v3"><b>🔒 I keep the same</b><small>controlled variables</small><span class="frag">{{ .controlled }}</span></div>
+      <div class="var v1"><b>{{ partial "icon.html" "cycle" }} I change</b><small>independent variable</small><span class="frag">{{ .independent }}</span></div>
+      <div class="var v2"><b>{{ partial "icon.html" "ruler" }} I measure</b><small>dependent variable</small><span class="frag">{{ .dependent }}</span></div>
+      <div class="var v3"><b>{{ partial "icon.html" "lock" }} I keep the same</b><small>controlled variables</small><span class="frag">{{ .controlled }}</span></div>
     </div>
   </section>
   {{ end }}
 
   <!-- 8 · Predict -->
   <section class="dk-slide s-predict" data-timer="120" data-notes="Two minutes of silent writing on the worksheet or in books. Push for a reason: 'because…' should use a key word.">
-    <p class="dk-chip">✍️ Predict</p>
+    <p class="dk-chip">{{ partial "icon.html" "pen" }} Predict</p>
     <h2>{{ .Params.question }}</h2>
     <p class="starter">I think that … because …</p>
     <div class="dk-timer"><button type="button" class="tm-btn">▶ 2:00</button></div>
@@ -124,7 +124,7 @@
 
   <!-- 9 · Meet the lab -->
   <section class="dk-slide s-meet" data-notes="Demonstrate on the board: open the lab, change one setting, press Start, show the particle view and the graph. Point out Copy link (shares settings) and Full screen.">
-    <p class="dk-chip">🧪 Meet the virtual lab</p>
+    <p class="dk-chip">{{ partial "icon.html" "testtube" }} Meet the virtual lab</p>
     <div class="meet">
       <figure><img src="{{ $bench }}" alt="The {{ .Title }} virtual lab bench" width="720" height="450"></figure>
       <ol class="flow">
@@ -139,7 +139,7 @@
   {{ with .Params.steps }}
   <!-- 10 · Mission -->
   <section class="dk-slide s-mission" data-notes="Read through the steps. Students can tick them off on the worksheet.">
-    <p class="dk-chip">🚀 Your mission</p>
+    <p class="dk-chip">{{ partial "icon.html" "rocket" }} Your mission</p>
     <ol class="mission">{{ range . }}<li>{{ . }}</li>{{ end }}</ol>
   </section>
   {{ end }}
@@ -147,12 +147,12 @@
   {{ with $ws.table }}
   <!-- 11 · Results -->
   <section class="dk-slide s-results" data-notes="Model the table headings. Units go in the heading, not in each cell. Same number of decimal places in each column.">
-    <p class="dk-chip">📊 Record your results</p>
+    <p class="dk-chip">{{ partial "icon.html" "chart" }} Record your results</p>
     <table class="rtable"><thead><tr>{{ range . }}<th>{{ . }}</th>{{ end }}</tr></thead>
       <tbody>{{ range seq 3 }}<tr>{{ range $ws.table }}<td></td>{{ end }}</tr>{{ end }}</tbody></table>
     <div class="rchecks">
-      <span>✅ Units in the headings</span><span>✅ Same decimal places</span><span>✅ Repeat to check</span>
-      {{ with $ws.xaxis }}<span>📈 Graph: <b>{{ $ws.yaxis }}</b> against <b>{{ . }}</b></span>{{ end }}
+      <span>{{ partial "icon.html" "tick" }} Units in the headings</span><span>{{ partial "icon.html" "tick" }} Same decimal places</span><span>{{ partial "icon.html" "tick" }} Repeat to check</span>
+      {{ with $ws.xaxis }}<span>{{ partial "icon.html" "graph" }} Graph: <b>{{ $ws.yaxis }}</b> against <b>{{ . }}</b></span>{{ end }}
     </div>
   </section>
   {{ end }}
@@ -160,7 +160,7 @@
   {{ with .Params.safety }}
   <!-- 12 · Real lab safety -->
   <section class="dk-slide s-safety" data-notes="Even in a virtual lab, talk about what you would do differently in the real lab.">
-    <p class="dk-chip">⚠️ In the real lab</p>
+    <p class="dk-chip">{{ partial "icon.html" "goggles" }} In the real lab</p>
     <p class="safety">{{ . }}</p>
   </section>
   {{ end }}
@@ -168,10 +168,10 @@
   {{ with $x.differentiation }}
   <!-- Differentiation -->
   <section class="dk-slide s-diff" data-notes="Show this while students work, or print it for support staff. Point EAL students to the word cards; offer the challenge questions to anyone who finishes early.">
-    <p class="dk-chip">🧩 Everyone can do this</p>
+    <p class="dk-chip">{{ partial "icon.html" "puzzle" }} Everyone can do this</p>
     <div class="diff">
-      <div class="dcol d-support"><b>🤝 Need a hand?</b><ul>{{ range .support }}<li>{{ . }}</li>{{ end }}</ul></div>
-      <div class="dcol d-challenge"><b>🚀 Ready for more?</b><ul>{{ range .challenge }}<li>{{ . }}</li>{{ end }}</ul></div>
+      <div class="dcol d-support"><b>{{ partial "icon.html" "group" }} Need a hand?</b><ul>{{ range .support }}<li>{{ . }}</li>{{ end }}</ul></div>
+      <div class="dcol d-challenge"><b>{{ partial "icon.html" "rocket" }} Ready for more?</b><ul>{{ range .challenge }}<li>{{ . }}</li>{{ end }}</ul></div>
     </div>
     {{ with .eal }}<div class="eal">{{ range . }}<div class="ew"><span class="ei">{{ .icon }}</span><b>{{ .word }}</b><small>{{ .simple }}</small></div>{{ end }}</div>{{ end }}
   </section>
@@ -181,7 +181,7 @@
   <section class="dk-slide s-go" data-notes="Students scan the code or type the address. Shared devices: put the link in Google Classroom. Give a clear finishing time.">
     <div class="dk-blob b1"></div><div class="dk-blob b2"></div>
     <div class="go-copy">
-      <p class="dk-chip">🟢 Your turn</p>
+      <p class="dk-chip">{{ partial "icon.html" "dots" }} Your turn</p>
       <h2>Open the lab</h2>
       <p class="url">{{ $short }}</p>
       <p class="go-sub">No login · works on Chromebooks and tablets{{ with $wsLink }} · worksheet ready{{ end }}</p>
@@ -193,7 +193,7 @@
   <!-- Sample results -->
   {{- $smp := . -}}
   <section class="dk-slide s-sample" data-notes="Only show this after students have their own data. Ask: how are your results similar or different? Which differences come from measurement error?">
-    <p class="dk-chip">🔬 Compare with a sample</p>
+    <p class="dk-chip">{{ partial "icon.html" "microscope" }} Compare with a sample</p>
     <h2>{{ .caption }}</h2>
     <div class="smp{{ if .plot }} smp--plot{{ end }}">
       <table class="stable"><thead><tr>{{ range .columns }}<th>{{ . }}</th>{{ end }}</tr></thead>
@@ -226,14 +226,14 @@
 
   <!-- 14 · Plenary -->
   <section class="dk-slide s-plenary" data-notes="{{ with $d.expect }}What students should find: {{ . }} {{ end }}Return to the hook question from the start: who changed their mind?">
-    <p class="dk-chip">🧠 After the lab</p>
+    <p class="dk-chip">{{ partial "icon.html" "brain" }} After the lab</p>
     <h2>Explain what you found</h2>
     <ol class="plen">
       <li class="p1"><b>Describe</b> the pattern. Quote two numbers.</li>
       <li class="p2"><b>Explain</b> it using today's key words.</li>
       <li class="p3"><b>Evaluate:</b> which result do you trust least, and why?</li>
     </ol>
-    {{ with $d.world }}<p class="world">🌍 <b>In real life:</b> {{ . }}</p>{{ end }}
+    {{ with $d.world }}<p class="world">{{ partial "icon.html" "globe" }} <b>In real life:</b> {{ . }}</p>{{ end }}
   </section>
 
 </div>
@@ -246,9 +246,9 @@
   <button type="button" id="prev" aria-label="Previous slide">‹</button>
   <span class="dk-count"><b id="cur">1</b> / <span id="tot"></span></span>
   <button type="button" id="next" aria-label="Next slide">›</button>
-  <button type="button" id="btn-notes" title="Teacher notes (N)">📝 Notes</button>
-  <button type="button" id="btn-full" title="Full screen (F)">⛶ Full screen</button>
-  <button type="button" id="btn-print" title="Print or save as PDF">🖨️ PDF</button>
+  <button type="button" id="btn-notes" title="Teacher notes (N)">{{ partial "icon.html" "note" }} Notes</button>
+  <button type="button" id="btn-full" title="Full screen (F)">{{ partial "icon.html" "expand" }} Full screen</button>
+  <button type="button" id="btn-print" title="Print or save as PDF">{{ partial "icon.html" "printer" }} PDF</button>
 </nav>
 <div class="dk-progress"><i id="prog"></i></div>
 

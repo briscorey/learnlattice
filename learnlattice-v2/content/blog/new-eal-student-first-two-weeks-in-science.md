@@ -13,6 +13,9 @@ tags:
   - "Science"
   - "Inclusion"
   - "Grade 6"
+cover:
+  subject: eal
+  icons: [speech, book, heart]
 ---
 
 > **Quick answer:** in week one, aim for **belonging and routines**, not content: a buddy, a visual word bank, a seat near the board and practical jobs they can do without much English. In week two, start **one** small piece of science in their own words, with pictures and their home language allowed.

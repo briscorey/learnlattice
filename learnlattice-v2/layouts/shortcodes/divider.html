@@ -1,0 +1,3 @@
+{{- /* A hand-inked section divider: {{< divider >}} (wavy rule) or {{< divider "dots" "green" >}} (dotted path, tone). */ -}}
+{{- $kind := cond (eq (.Get 0) "dots") "rule-dots" "rule-wave" -}}
+{{ partial "orn.html" (dict "name" $kind "tone" (.Get 1) "page" .Page) }}

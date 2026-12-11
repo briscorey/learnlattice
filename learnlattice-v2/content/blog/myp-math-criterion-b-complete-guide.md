@@ -12,6 +12,9 @@ tags:
   - "Assessment"
   - "MYP"
   - "Pillar Guide"
+cover:
+  subject: maths
+  icons: [magnifier, graph, puzzle]
 ---
 
 > **Quick answer: what is MYP Maths Criterion B?** Criterion B, *Investigating Patterns*, assesses whether students can discover patterns, describe them as general rules, verify those rules and justify or prove why they work. It is marked on the MYP scale of 0 to 8, and the jump to levels 7–8 comes from justifying or proving a rule rather than just checking it.

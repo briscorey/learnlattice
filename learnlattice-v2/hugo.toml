@@ -47,32 +47,32 @@ summaryLength = 30
     key = "assessment"
     [[params.nav_dropdowns.items]]
       title = "Assessment hub"
-      icon = "📊"
+      icon = "rubric"
       url = "/assessment/"
       description = "Level ladders, exemplars, command terms"
     [[params.nav_dropdowns.items]]
       title = "Investigations library"
-      icon = "🔬"
+      icon = "microscope"
       url = "/investigations/"
       description = "Search and filter every pack"
     [[params.nav_dropdowns.items]]
       title = "Unit planning hub"
-      icon = "🧭"
+      icon = "compass"
       url = "/unit-planning/"
       description = "Concepts, contexts, unit plans"
     [[params.nav_dropdowns.items]]
       title = "Enhanced MYP (2028)"
-      icon = "🌊"
+      icon = "wave"
       url = "/enhanced-myp/"
       description = "Timeline, crosswalk, converter"
     [[params.nav_dropdowns.items]]
       title = "Statement of inquiry"
-      icon = "✍️"
+      icon = "pen"
       url = "/statement-of-inquiry/"
       description = "Builder and 40 examples"
     [[params.nav_dropdowns.items]]
       title = "Thinking task of the week"
-      icon = "🧠"
+      icon = "thinking"
       url = "/thinking-task/"
       description = "A free starter every week"
   [[params.nav_dropdowns]]
@@ -80,54 +80,54 @@ summaryLength = 30
     worksheets = true   # adds the worksheet generators band (layouts/partials/worksheets/nav-menu.html)
     [[params.nav_dropdowns.items]]
       title = "All Mathematics"
-      icon = "📚"
+      icon = "books"
       url = "/subjects/mathematics/"
       description = "{maths} tasks: filter by grade, criterion, type and topic."
     [[params.nav_dropdowns.items]]
       title = "Number Sense"
-      icon = "🔢"
+      icon = "abacus"
       color = "#1F6FB2"
       url = "/subjects/number-sense/"
       description = "Place value, powers, number systems."
     [[params.nav_dropdowns.items]]
       title = "Fractions & Ratios"
-      icon = "½"
+      icon = "fraction"
       color = "#B4570C"
       url = "/subjects/fractions/"
       description = "Fractions, ratios, proportional reasoning."
     [[params.nav_dropdowns.items]]
       title = "Algebra"
-      icon = "𝑥"
+      icon = "variable-x"
       color = "#7B3FBF"
       url = "/subjects/algebra/"
       description = "Patterns, equations, functions."
     [[params.nav_dropdowns.items]]
       title = "Geometry"
-      icon = "📐"
+      icon = "protractor"
       color = "#2E7A4C"
       url = "/subjects/geometry/"
       description = "Shape, angle, similarity, Pythagoras."
     [[params.nav_dropdowns.items]]
       title = "Statistics & Probability"
-      icon = "🎲"
+      icon = "dice-pair"
       color = "#C0186A"
       url = "/subjects/statistics/"
       description = "Data, chance, inference."
     [[params.nav_dropdowns.items]]
       title = "Assessment tasks"
-      icon = "🎯"
+      icon = "target"
       color = "#0F766E"
       url = "/subjects/mathematics/#assessment"
       description = "{maths-assessment} summatives and Criterion B packs."
     [[params.nav_dropdowns.items]]
       title = "Exemplars"
-      icon = "📝"
+      icon = "answer-key"
       color = "#A16207"
       url = "/subjects/mathematics/?type=exemplar#browse"
       description = "Annotated student work with levels."
     [[params.nav_dropdowns.items]]
       title = "Explainers & worked examples"
-      icon = "💡"
+      icon = "idea"
       color = "#4F46E5"
       url = "/subjects/mathematics/#worked-examples"
       description = "Step-by-step methods and interactive tools."
@@ -136,37 +136,37 @@ summaryLength = 30
     key = "science"
     [[params.nav_dropdowns.items]]
       title = "All Sciences"
-      icon = "🔬"
+      icon = "microscope"
       url = "/subjects/science/"
       description = "Browse all {science} science investigations."
     [[params.nav_dropdowns.items]]
       title = "Biology"
-      icon = "🧬"
+      icon = "cell"
       url = "/subjects/biology/"
       description = "Cells, systems, adaptation, inheritance."
     [[params.nav_dropdowns.items]]
       title = "Chemistry"
-      icon = "⚗️"
+      icon = "flask"
       url = "/subjects/chemistry/"
       description = "Reactions, particles, acids, materials."
     [[params.nav_dropdowns.items]]
       title = "Physics"
-      icon = "⚡"
+      icon = "bulb-on"
       url = "/subjects/physics/"
       description = "Forces, energy, waves, circuits."
     [[params.nav_dropdowns.items]]
       title = "Earth Science"
-      icon = "🌍"
+      icon = "volcano"
       url = "/subjects/earth-science/"
       description = "Rocks, tectonics, earthquakes."
     [[params.nav_dropdowns.items]]
       title = "Space Science"
-      icon = "🪐"
+      icon = "rocket"
       url = "/subjects/space-science/"
       description = "Stars, planets, orbits."
     [[params.nav_dropdowns.items]]
       title = "Ecology"
-      icon = "🌿"
+      icon = "tree"
       url = "/subjects/ecology/"
       description = "Ecosystems, food webs, biodiversity."
 
@@ -174,22 +174,27 @@ summaryLength = 30
     key = "grades"
     [[params.nav_dropdowns.items]]
       title = "All Grades"
+      icon = "layers"
       url = "/year-levels/"
       description = "Browse the complete Grades 6–9 library."
     [[params.nav_dropdowns.items]]
       title = "Grade 6"
+      icon = "grade-6"
       url = "/year-levels/grade-6/"
       description = "{grade-6} resources · Number sense, ecosystems, Earth systems."
     [[params.nav_dropdowns.items]]
       title = "Grade 7"
+      icon = "grade-7"
       url = "/year-levels/grade-7/"
       description = "{grade-7} resources · Ratios, ecology, forces, tectonics."
     [[params.nav_dropdowns.items]]
       title = "Grade 8"
+      icon = "grade-8"
       url = "/year-levels/grade-8/"
       description = "{grade-8} resources · Algebra, cells, energy, circuits."
     [[params.nav_dropdowns.items]]
       title = "Grade 9"
+      icon = "grade-9"
       url = "/year-levels/grade-9/"
       description = "{grade-9} resources · Statistics, chemistry, waves, space."
 
@@ -203,36 +208,36 @@ summaryLength = 30
       url = "/labs/flame-tests/"
     [[params.nav_dropdowns.items]]
       title = "All virtual labs"
-      icon = "🧪"
+      icon = "bunsen"
       url = "/labs/"
       description = "{labs} free labs: bench, particles, results and a live graph."
     [[params.nav_dropdowns.items]]
       title = "Chemistry"
-      icon = "⚗️"
+      icon = "flask"
       color = "#C0186A"
       url = "/labs/#chemistry"
       description = "{labs-chemistry} labs · reactions, acids, flame tests"
     [[params.nav_dropdowns.items]]
       title = "Biology"
-      icon = "🧬"
+      icon = "petri"
       color = "#2E7A4C"
       url = "/labs/#biology"
       description = "{labs-biology} labs · cells, enzymes, genetics, ecology"
     [[params.nav_dropdowns.items]]
       title = "Physics"
-      icon = "⚡"
+      icon = "pendulum"
       color = "#1F6FB2"
       url = "/labs/#physics"
       description = "{labs-physics} labs · forces, energy, waves, circuits"
     [[params.nav_dropdowns.items]]
       title = "Earth & space"
-      icon = "🪐"
+      icon = "orbit"
       color = "#A0550C"
       url = "/labs/#earth"
       description = "{labs-earth} labs · Moon, rocks, gravity"
     [[params.nav_dropdowns.items]]
       title = "Teacher packs"
-      icon = "🎞️"
+      icon = "slides"
       color = "#7E22CE"
       url = "/labs/#teacher-pack"
       description = "Lesson slides and worksheets for every lab"
@@ -241,32 +246,32 @@ summaryLength = 30
     key = "students"
     [[params.nav_dropdowns.items]]
       title = "Understand it"
-      icon = "🧪"
+      icon = "idea"
       url = "/understand/"
       description = "Interactive explainers: predict, try, explain."
     [[params.nav_dropdowns.items]]
       title = "Virtual labs"
-      icon = "🔬"
+      icon = "testtube"
       url = "/labs/"
       description = "Run experiments and graph your own results."
     [[params.nav_dropdowns.items]]
       title = "Student Hub"
-      icon = "🎓"
+      icon = "cap"
       url = "/students/"
       description = "Your starting point for learning."
     [[params.nav_dropdowns.items]]
       title = "Revision Mode"
-      icon = "📖"
+      icon = "sticky-note"
       url = "/revision/"
       description = "Flashcards, quizzes, formula practice."
     [[params.nav_dropdowns.items]]
       title = "Visual Vocabulary"
-      icon = "🔤"
+      icon = "abc"
       url = "/vocabulary/"
       description = "102 key terms with pictures."
     [[params.nav_dropdowns.items]]
       title = "Quick Check Quizzes"
-      icon = "⚡"
+      icon = "stopwatch"
       url = "/students/quick-check/"
       description = "5 questions, 2 minutes. Test yourself."
 
@@ -426,7 +431,7 @@ summaryLength = 30
     title = "Physics"
     key = "physics"
     color = "blue"
-    icon = "⚡"
+    icon = "bulb-on"
     url = "/subjects/physics/"
     audience = "Forces, energy, waves, circuits"
 
@@ -434,7 +439,7 @@ summaryLength = 30
     title = "Mathematics"
     key = "mathematics"
     color = "teal"
-    icon = "📐"
+    icon = "shapes"
     url = "/subjects/mathematics/"
     audience = "6 topic branches · MYP Grades 6-9"
 
@@ -442,7 +447,7 @@ summaryLength = 30
     title = "Science"
     key = "science"
     color = "sky"
-    icon = "🔬"
+    icon = "microscope"
     url = "/subjects/science/"
     audience = "6 disciplines · MYP Grades 6-9"
 
@@ -450,7 +455,7 @@ summaryLength = 30
     title = "Biology"
     key = "biology"
     color = "sky"
-    icon = "🧬"
+    icon = "cell"
     url = "/subjects/biology/"
     audience = "Cells, systems, adaptation, inheritance"
 
@@ -458,7 +463,7 @@ summaryLength = 30
     title = "Ecology"
     key = "ecology"
     color = "teal"
-    icon = "🌿"
+    icon = "tree"
     url = "/subjects/ecology/"
     audience = "Ecosystems, food webs, biodiversity"
 
@@ -466,7 +471,7 @@ summaryLength = 30
     title = "Space Science"
     key = "space-science"
     color = "amber"
-    icon = "🪐"
+    icon = "rocket"
     url = "/subjects/space-science/"
     audience = "Orbits, stars, planets, exploration"
 
@@ -474,7 +479,7 @@ summaryLength = 30
     title = "Earth Science"
     key = "earth-science"
     color = "amber"
-    icon = "🌍"
+    icon = "volcano"
     url = "/subjects/earth-science/"
     audience = "Rocks, tectonics, earthquakes, volcanoes"
 
@@ -482,7 +487,7 @@ summaryLength = 30
     title = "Chemistry"
     key = "chemistry"
     color = "rose"
-    icon = "⚗️"
+    icon = "flask"
     url = "/subjects/chemistry/"
     audience = "Reactions, particles, acids, materials"
 
@@ -490,7 +495,7 @@ summaryLength = 30
     title = "Number Sense"
     key = "number-sense"
     color = "teal"
-    icon = "🔢"
+    icon = "abacus"
     url = "/subjects/number-sense/"
     audience = "Place value, estimation, number systems"
 
@@ -498,7 +503,7 @@ summaryLength = 30
     title = "Fractions & Ratios"
     key = "fractions"
     color = "teal"
-    icon = "½"
+    icon = "fraction"
     url = "/subjects/fractions/"
     audience = "Parts, wholes, proportions"
 
@@ -506,7 +511,7 @@ summaryLength = 30
     title = "Algebra"
     key = "algebra"
     color = "teal"
-    icon = "𝑥"
+    icon = "variable-x"
     url = "/subjects/algebra/"
     audience = "Patterns, equations, functions"
 
@@ -514,7 +519,7 @@ summaryLength = 30
     title = "Geometry"
     key = "geometry"
     color = "teal"
-    icon = "📐"
+    icon = "protractor"
     url = "/subjects/geometry/"
     audience = "Shape, angle, measurement"
 
@@ -522,7 +527,7 @@ summaryLength = 30
     title = "Statistics & Probability"
     key = "statistics"
     color = "teal"
-    icon = "🎲"
+    icon = "dice-pair"
     url = "/subjects/statistics/"
     audience = "Data, chance, inference"
 

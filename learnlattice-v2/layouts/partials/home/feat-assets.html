@@ -1,0 +1,20 @@
+{{- /* Stylesheet (and, with "js" true, the script) for the homepage feature bands and proof section
+       (partials home/features.html, home/proof.html). Emitted once per page, wherever it is first asked for.
+       Source: static/css/home-feat.css and static/js/home-feat.js, served minified and fingerprinted (cached a year).
+       The CSS loads with the site's preload + swap pattern (partial css.html): it is below the fold.
+       Use: {{ partial "home/feat-assets.html" (dict "page" . "js" true) }} */ -}}
+{{- $p := .page -}}
+{{- if not ($p.Store.Get "hfCss") -}}
+  {{- $p.Store.Set "hfCss" true -}}
+  {{- $css := resources.FromString "css/home-feat.css" (os.ReadFile "static/css/home-feat.css") | minify | fingerprint "sha256" -}}
+  {{- if partial "perf-critical.html" $p -}}
+<link rel="preload" as="style" href="{{ $css.RelPermalink }}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="{{ $css.RelPermalink }}"></noscript>
+  {{- else -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  {{- end -}}
+{{- end -}}
+{{- if and .js (not ($p.Store.Get "hfJs")) -}}
+  {{- $p.Store.Set "hfJs" true -}}
+  {{- $js := resources.FromString "js/home-feat.js" (os.ReadFile "static/js/home-feat.js") | minify | fingerprint "sha256" -}}
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{- end -}}

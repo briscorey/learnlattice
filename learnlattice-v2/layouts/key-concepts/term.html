@@ -2,19 +2,19 @@
 
 {{ $concept := .Title }}
 {{ $data := dict
-  "Relationships" (dict "icon" "🔗" "color" "teal")
-  "Systems" (dict "icon" "⚙️" "color" "blue")
-  "Logic" (dict "icon" "🧠" "color" "violet")
-  "Change" (dict "icon" "📈" "color" "amber")
-  "Form" (dict "icon" "🔷" "color" "rose")
-  "Patterns" (dict "icon" "🔄" "color" "green")
+  "Relationships" (dict "icon" "link" "color" "teal")
+  "Systems" (dict "icon" "gear" "color" "blue")
+  "Logic" (dict "icon" "brain" "color" "violet")
+  "Change" (dict "icon" "graph" "color" "amber")
+  "Form" (dict "icon" "diamond" "color" "rose")
+  "Patterns" (dict "icon" "cycle" "color" "green")
 }}
 {{ $meta := index $data $concept }}
 
 <section class="concept-hero concept-hero--{{ with $meta }}{{ .color }}{{ else }}teal{{ end }}">
   <div class="concept-hero-inner">
     <a href="/key-concepts/" class="concept-back">← All Key Concepts</a>
-    <span class="concept-hero-icon">{{ with $meta }}{{ partial "icon.html" .icon }}{{ else }}📎{{ end }}</span>
+    <span class="concept-hero-icon">{{ with $meta }}{{ partial "icon.html" .icon }}{{ else }}{{ partial "icon.html" "clip" }}{{ end }}</span>
     <div class="concept-hero-kicker">MYP Key Concept</div>
     <h1>{{ $concept }}</h1>
   </div>

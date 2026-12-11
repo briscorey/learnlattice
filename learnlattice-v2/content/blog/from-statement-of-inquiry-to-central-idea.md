@@ -13,6 +13,9 @@ tags:
   - "Central Idea"
   - "Unit Planning"
   - "MYP"
+cover:
+  subject: planning
+  icons: [link, globe, note]
 ---
 
 {{< myp-update note="The dates in this post are confirmed by the IB. The central idea and its exact format are reported from 2026 IB conferences and will only be final when the guides are published in February 2028." >}}

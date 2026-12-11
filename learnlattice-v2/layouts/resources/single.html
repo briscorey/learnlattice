@@ -67,11 +67,11 @@
         <div class="rs-hero-actions">
           <button class="classroom-mode-btn" id="classroomModeBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> Present</button>
           <button onclick="window.print()" class="rs-print-btn">Print</button>
-          {{ with .Params.handout_url }}<a href="{{ . }}" target="_blank" rel="noopener" class="rs-handout-link" style="display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--teal);background:var(--teal-wash);color:var(--ink);font-weight:700;text-decoration:none">🖨️ Printable handout</a>{{ end }}
+          {{ with .Params.handout_url }}<a href="{{ . }}" target="_blank" rel="noopener" class="rs-handout-link" style="display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--teal);background:var(--teal-wash);color:var(--ink);font-weight:700;text-decoration:none">{{ partial "icon.html" "printer" }} Printable handout</a>{{ end }}
         </div>
         {{/* Virtual labs that list this page in `lessons` or `assessments`, or that its own `lab` names (partials/lab-backlinks.html) */}}
         {{ range partial "lab-backlinks.html" . }}
-        <a class="rs-lab-link" href="{{ .p.RelPermalink }}" style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 16px;border:1.5px solid var(--teal);border-radius:10px;background:var(--teal-wash);color:var(--ink);font-weight:700;min-height:44px">🧪 {{ if .run }}Run it in the virtual lab{{ else }}Try the virtual lab{{ end }}: {{ .p.Title }} <span style="color:var(--teal)">&rarr;</span></a>
+        <a class="rs-lab-link" href="{{ .p.RelPermalink }}" style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 16px;border:1.5px solid var(--teal);border-radius:10px;background:var(--teal-wash);color:var(--ink);font-weight:700;min-height:44px">{{ partial "icon.html" "testtube" }} {{ if .run }}Run it in the virtual lab{{ else }}Try the virtual lab{{ end }}: {{ .p.Title }} <span style="color:var(--teal)">&rarr;</span></a>
         {{ end }}
       </div>
     </div>

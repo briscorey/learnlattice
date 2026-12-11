@@ -12,7 +12,7 @@
 {{ define "main" }}
 {{- $units := partial "eal-hub/units.html" . -}}
 {{- $nTerms := 0 -}}{{- range $units }}{{ $nTerms = add $nTerms (len .terms) }}{{ end -}}
-{{- $ink := dict "🧊" "beaker" "🧪" "testtube" "🔬" "microscope" "⚛️" "atom" "⚛" "atom" "🧮" "abacus" "🧬" "dna" "💧" "drop" "📐" "ruler" "🧲" "magnet" "🌱" "seedling" "🔢" "abacus" -}}
+{{- $ink := dict "🧊" "crystal" "🧪" "testtube" "🔬" "microscope" "⚛️" "atom" "⚛" "atom" "🧮" "abacus" "🧬" "dna" "💧" "drop" "📐" "protractor" "🧲" "magnet" "🌱" "seedling" "🔢" "abacus" -}}
 {{- $langs := slice (dict "k" "zh_hans" "l" "zh-Hans") (dict "k" "zh_hant" "l" "zh-Hant") (dict "k" "ko" "l" "ko") (dict "k" "ja" "l" "ja") -}}
 
 <div class="eh">
@@ -155,7 +155,8 @@
 </section>
 
 {{/* ── TOOLS ────────────────────────────────────────────── */}}
-<section class="eh-sec eh-wrap" id="tools" aria-labelledby="tools-h">
+<section class="eh-sec eh-wrap k-sec-art" id="tools" aria-labelledby="tools-h">
+  {{ partial "art.html" (dict "name" "eal" "class" "k-sec-art-svg" "page" .) }}
   <header class="eh-sec-head">
     <span class="eh-eyebrow">Tools</span>
     <h2 id="tools-h">Everything works together</h2>

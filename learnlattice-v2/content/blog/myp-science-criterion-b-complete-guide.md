@@ -12,6 +12,9 @@ tags:
   - "Assessment"
   - "MYP"
   - "Pillar Guide"
+cover:
+  subject: science
+  icons: [beaker, clipboard, magnifier]
 ---
 
 > **Quick answer: what is MYP Science Criterion B?** Criterion B in MYP Sciences, *Inquiring and Designing*, assesses whether students can describe a testable problem or question, explain a testable hypothesis using scientific reasoning, plan how to manipulate the variables and how sufficient, relevant data will be collected, and design a logical, complete and safe method. It is marked in bands from 0 to 8. It covers the *design* of an investigation; analysing the results belongs to Criterion C.

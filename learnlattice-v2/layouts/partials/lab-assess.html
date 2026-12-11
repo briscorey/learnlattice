@@ -7,7 +7,7 @@
 {{- $hub := site.GetPage "/assessment/myp-science-assessment-tasks" -}}
 <section class="lab-assess" id="assess-it" aria-labelledby="la-title" data-lab-assess>
   <div class="la-head">
-    <span class="la-icon" aria-hidden="true">🏆</span>
+    <span class="la-icon" aria-hidden="true">{{ partial "icon.html" "trophy" }}</span>
     <div class="la-head-text">
       <p class="la-kick">Step 4 · Marked task</p>
       <h2 id="la-title">Assess it</h2>
@@ -48,7 +48,7 @@
         {{ with $p.Params.hook | default $p.Description }}<p class="la-hook">{{ . | plainify | truncate 140 }}</p>{{ end }}
         <div class="la-btns">
           <a class="la-btn la-btn--open" href="{{ $p.RelPermalink }}">Open the task <span aria-hidden="true">&rarr;</span></a>
-          {{- with $docx }}<a class="la-btn la-btn--docx" href="{{ . }}" download>📄 Word pack</a>{{ end }}
+          {{- with $docx }}<a class="la-btn la-btn--docx" href="{{ . }}" download>{{ partial "icon.html" "note" }} Word pack</a>{{ end }}
         </div>
       </div>
     </li>

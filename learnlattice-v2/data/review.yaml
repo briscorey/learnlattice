@@ -7,34 +7,34 @@
 groups:
   - key: generators
     label: Worksheet generators
-    icon: "🧮"
+    icon: "calculator"
     colour: "#7c3aed"
     check: "Worked examples, common mistakes and hints, answer checking, curriculum codes"
   - key: tasks
     label: Science task bank
-    icon: "🧪"
+    icon: "testtube"
     colour: "#0891b2"
     check: "Science facts, safety advice, rubric wording, sample answers, lab numbers"
   - key: packs
     label: Packs and investigations
-    icon: "📦"
+    icon: "puzzle"
     colour: "#ea580c"
     check: "Worked answers, rubric wording, summary card, Word pack"
     science: "Science facts, safety advice, rubric wording, answers, summary card, Word pack"
   - key: explainers
     label: Explainers
-    icon: "💡"
+    icon: "idea"
     colour: "#ca8a04"
     check: "Maths facts and diagrams, student-friendly wording"
     science: "Science facts and diagrams, student-friendly wording"
   - key: units
     label: Unit pages
-    icon: "🗺️"
+    icon: "map"
     colour: "#2563eb"
     check: "Lesson order and timings, curriculum codes, links to each step"
   - key: other
     label: Other pages
-    icon: "📄"
+    icon: "note"
     colour: "#db2777"
     check: "Worked examples, wording, curriculum codes"
     science: "Science facts, safety advice, wording"
@@ -42,16 +42,16 @@ groups:
 # Flagship gap section on /review/ (data from data/page_scores.yaml, written by tools/page_score.py --write).
 # Types and bands must match TYPES and BANDS in tools/page_score.py; the standard is docs/flagship-standard.md.
 flagship_types:
-  - {key: task, label: "Assessment and investigation tasks", icon: "📦", colour: "#ea580c"}
-  - {key: thinking, label: "Thinking tasks", icon: "🧠", colour: "#7c3aed"}
-  - {key: three-act, label: "Three-act tasks", icon: "🎬", colour: "#db2777"}
-  - {key: game, label: "Games", icon: "🎮", colour: "#16a34a"}
-  - {key: explainer, label: "Explainers", icon: "💡", colour: "#ca8a04"}
-  - {key: exemplar, label: "Exemplars", icon: "🏅", colour: "#0d9488"}
-  - {key: idu, label: "IDUs", icon: "🔗", colour: "#4f46e5"}
-  - {key: lab, label: "Virtual labs", icon: "🧪", colour: "#0891b2"}
-  - {key: generator, label: "Worksheet generators", icon: "🧮", colour: "#9333ea"}
-  - {key: blog, label: "Blog guides", icon: "📰", colour: "#2563eb"}
+  - {key: task, label: "Assessment and investigation tasks", icon: "puzzle", colour: "#ea580c"}
+  - {key: thinking, label: "Thinking tasks", icon: "thinking", colour: "#7c3aed"}
+  - {key: three-act, label: "Three-act tasks", icon: "film", colour: "#db2777"}
+  - {key: game, label: "Games", icon: "gamepad", colour: "#16a34a"}
+  - {key: explainer, label: "Explainers", icon: "idea", colour: "#ca8a04"}
+  - {key: exemplar, label: "Exemplars", icon: "trophy", colour: "#0d9488"}
+  - {key: idu, label: "IDUs", icon: "link", colour: "#4f46e5"}
+  - {key: lab, label: "Virtual labs", icon: "testtube", colour: "#0891b2"}
+  - {key: generator, label: "Worksheet generators", icon: "calculator", colour: "#9333ea"}
+  - {key: blog, label: "Blog guides", icon: "book", colour: "#2563eb"}
 flagship_bands:
   - {key: flagship, min: 85, label: "Flagship 85+", colour: "#16a34a"}
   - {key: strong, min: 65, label: "Strong 65–84", colour: "#0ea5e9"}

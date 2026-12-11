@@ -95,7 +95,7 @@
           <span><b>Download pack</b><small>Word document · .docx{{ with $size }} · {{ . }}{{ end }}</small></span>
         </a>{{ end }}
         {{ with $eal }}<a class="pk-btn pk-btn--open" href="{{ . }}" download data-pack-download="eal">
-          <span><b>🌏 EAL version (Word)</b><small>Same task · key words with pictures · sentence frames · {{ $ealSize }}</small></span>
+          <span><b>{{ partial "icon.html" "globe" }} EAL version (Word)</b><small>Same task · key words with pictures · sentence frames · {{ $ealSize }}</small></span>
         </a>{{ end }}
         <a class="pk-btn pk-btn--open" href="#full-pack" data-pack-open>
           <span><b>Open full pack</b><small>{{ if gt $h2s 1 }}{{ $h2s }} sections{{ else }}Everything below{{ end }}{{ if gt $mins 1 }} · {{ $mins }} min read{{ end }}</small></span>
@@ -105,12 +105,12 @@
         {{- if not (strings.Contains (readFile (printf "layouts/partials/pack-visuals/%s.html" $visual)) "pv-lablink") }}
         {{- with partial "lab-backlinks.html" . }}{{ with index . 0 }}
         <a class="pk-btn pk-btn--open" href="{{ .p.RelPermalink }}">
-          <span><b>🧪 {{ if .run }}Run it in the virtual lab{{ else }}Try the virtual lab{{ end }}</b><small>{{ .p.Title }}</small></span>
+          <span><b>{{ partial "icon.html" "testtube" }} {{ if .run }}Run it in the virtual lab{{ else }}Try the virtual lab{{ end }}</b><small>{{ .p.Title }}</small></span>
         </a>{{ end }}{{ end }}
         {{- end }}
       </div>
     </div>
-    <figure class="pk-visual">
+    <figure class="pk-visual">{{ partial "orn-css.html" . }}<span class="orn-tape orn-tape--stripes orn-tone-pink" aria-hidden="true"></span>
       {{ partial (printf "pack-visuals/%s.html" $visual) . }}
     </figure>
   </div>

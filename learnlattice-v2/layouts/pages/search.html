@@ -41,6 +41,7 @@
         </div>
         <div class="pf-status" id="pfStatus"></div>
         <div class="pf-results" id="pfResults"></div>
+        <template id="pfEmptyArt">{{ partial "art.html" (dict "name" "search-empty" "class" "art-sm art-center" "page" .) }}</template>
       </div>
     </div>
 
@@ -110,7 +111,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (words.length) hits.sort(function (a, b) { return b.s - a.s; });
     var total = hits.length;
     statusEl.textContent = total ? total + ' resource' + (total === 1 ? '' : 's') + ' found' : 'No resources match your filters';
-    if (!total) { resultsEl.innerHTML = '<div class="pf-empty">No resources match. Try removing a filter or changing your search.</div>'; return; }
+    if (!total) { var ea = document.getElementById('pfEmptyArt'); resultsEl.innerHTML = '<div class="pf-empty">' + (ea ? ea.innerHTML : '') + '<p>No resources match. Try removing a filter or changing your search.</p></div>'; return; }
     resultsEl.innerHTML = hits.slice(0, shown).map(function (h) {
       var it = h.it, subject = (it.subjects || [])[0] || '', type = facets.type(it)[0] || '', grades = facets.grade(it).slice(0, 2).join(', ');
       var tone = colours[subject.toLowerCase()] || 'teal';

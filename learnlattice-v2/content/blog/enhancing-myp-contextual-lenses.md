@@ -14,6 +14,9 @@ tags:
   - "Unit Planning"
   - "Mathematics"
   - "Science"
+cover:
+  subject: planning
+  icons: [globe, magnifier, map]
 ---
 
 {{< myp-update note="Contextual lenses were a beta idea; they do not appear in the 2026 reports." >}}

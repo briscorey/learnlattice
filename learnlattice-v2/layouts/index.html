@@ -1,150 +1,39 @@
-{{ define "main" }}
-{{ $resources := partialCached "resources-live.html" site "live" }}
-{{ $labs := where .Site.RegularPages "Section" "labs" }}
-{{ $labPicks := slice "reaction-rates" "osmosis" "pendulum" "electrolysis" "microscope" "moon-phases" }}
-{{ $posts := first 2 (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
-
-{{/* Lessons for "What I'd teach this week": rotates one place each week the site rebuilds. */}}
-{{ $slugs := slice "the-invisible-thread-ecology-investigation" "the-disappearing-candle-chemistry-investigation" "is-this-die-cheating-probability-investigation" "nutrition-labels-do-the-numbers-add-up" "the-mathematics-of-gerrymandering" }}
-{{ $week := div now.YearDay 7 }}
-{{ $picks := slice }}
-{{ range $i, $_ := $slugs }}{{ $s := index $slugs (mod (add $i $week) (len $slugs)) }}{{ with $.Site.GetPage (printf "/resources/%s" $s) }}{{ $picks = $picks | append . }}{{ end }}{{ end }}
-
-{{ $jump := slice
-  (dict "title" "Assessment hub" "url" "/assessment/" "icon" "chart")
-  (dict "title" "Unit planning" "url" "/unit-planning/" "icon" "clipboard")
-  (dict "title" "Investigations" "url" "/investigations/" "icon" "magnifier")
-  (dict "title" "Enhanced MYP" "url" "/enhanced-myp/" "icon" "compass")
-  (dict "title" "Thinking task" "url" "/thinking-task/" "icon" "bulb")
-  (dict "title" "Virtual Labs" "url" "/labs/" "icon" "flask")
-}}
-{{ $grades := slice
-  (dict "n" "6" "url" "/year-levels/grade-6/" "topics" "Number sense, ecosystems, Earth systems" "tone" "copper")
-  (dict "n" "7" "url" "/year-levels/grade-7/" "topics" "Ratios, ecology, forces, tectonics" "tone" "chlorophyll")
-  (dict "n" "8" "url" "/year-levels/grade-8/" "topics" "Algebra, cells, energy, circuits" "tone" "iodine")
-  (dict "n" "9" "url" "/year-levels/grade-9/" "topics" "Statistics, chemistry, waves, space" "tone" "phenol")
-}}
-
-<div class="nb-home">
-
-<section class="nb-hero" aria-labelledby="nb-hero-h">
-  <div class="nb-hero-copy">
-    <p class="nb-hello ll-hand">Hi, I'm Corey. Grab whatever helps.</p>
-    <h1 id="nb-hero-h">Free MYP Science and Maths lessons, <mark class="nb-mark">tried in my classroom first.</mark></h1>
-    <p class="nb-lead">Investigations, assessment guides and {{ len $labs }} free virtual labs for Grades 6 to 9. Written by a middle school teacher. Free to use, no login.</p>
-    <div class="nb-actions">
-      <a class="btn-primary nb-btn" href="/resources/">Find a lesson for Monday</a>
-      <a class="btn-secondary nb-btn nb-btn-labs" href="/labs/">🧪 Try a virtual lab</a>
-      <a class="btn-secondary nb-btn" href="/students/">I'm a student</a>
-    </div>
-  </div>
-  <figure class="nb-polaroid">
-    <span class="nb-tape" aria-hidden="true"></span>
-    <div class="nb-polaroid-paper">
-      <svg viewBox="0 0 400 300" role="img" aria-label="Animated drawing of filtration: muddy water in a funnel lined with filter paper, sand left behind as residue, clear filtrate dripping into a flask">
-        <g fill="none" stroke="#1F2A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M98 298 Q200 295 302 298"/>
-          <path d="M108 46 Q200 40 292 46 L211 148 L211 236 L189 236 L189 148 Z" fill="#FFFFFF"/>
-          <path d="M122 52 L199 140 L278 52" stroke="#A0550C" stroke-dasharray="5 4" stroke-width="1.8"/>
-          <path d="M128 70 Q200 63 272 70 L204 134 L196 134 Z" fill="#9C7A4F" fill-opacity=".85" stroke="none"/>
-          <path d="M130 70 q18 -5 36 0 t36 0 t36 0 t34 0" stroke="#6B4E2E" stroke-width="1.6"/>
-          <path d="M185 214 L185 232 L141 285 Q137 294 149 294 L251 294 Q263 294 259 285 L215 232 L215 214"/>
-          <path d="M180 214 h40"/>
-        </g>
-        <polygon class="nb-rise" points="146,291 254,291 241,270 159,270" fill="#BFDCF2"/>
-        <g fill="#6B4E2E"><circle cx="196" cy="128" r="3"/><circle cx="203" cy="126" r="2.6"/><circle cx="199" cy="121" r="2.4"/><circle cx="191" cy="124" r="2"/><circle cx="207" cy="121" r="2"/></g>
-        <g fill="#5B9BD0"><circle class="nb-drop" cx="200" cy="240" r="3.4"/><circle class="nb-drop" cx="200" cy="240" r="3.4" style="animation-delay:.6s"/><circle class="nb-drop" cx="200" cy="240" r="3.4" style="animation-delay:1.2s"/></g>
-        <g font-family="Caveat, cursive" font-weight="600" font-size="21" fill="#1F2A2E">
-          <text x="300" y="34">muddy water</text><text x="296" y="112">filter paper</text><text x="12" y="118">residue (sand)</text><text x="272" y="262">filtrate</text>
-        </g>
-        <g fill="none" stroke="#C0186A" stroke-width="1.7" stroke-linecap="round">
-          <path d="M318 40 Q300 56 268 70"/><path d="M294 106 Q275 98 258 84"/><path d="M118 124 Q160 138 188 128"/><path d="M286 268 Q268 280 246 282"/>
-        </g>
-      </svg>
-      <figcaption class="ll-hand">The sand stays behind. The water gets through.</figcaption>
-    </div>
-  </figure>
-</section>
-
-<div class="nb-jump" role="navigation" aria-label="Jump to">
-  {{ range $jump }}<a href="{{ .url }}">{{ partial "icon.html" .icon }}<span>{{ .title }}</span></a>{{ end }}
-</div>
-
-<section class="nb-labs" aria-labelledby="nb-labs-h">
-  <div class="nb-labs-head">
-    <div>
-      <p class="nb-labs-k">New · free · no login</p>
-      <h2 id="nb-labs-h"><span class="nb-labs-n">{{ len $labs }}</span> virtual science labs</h2>
-      <p class="nb-labs-lead">A real bench, the particles behind it, a results table and a live graph. Predict, run it, then explain.</p>
-    </div>
-    <a class="nb-labs-all" href="/labs/">See all {{ len $labs }} labs →</a>
-  </div>
-  <div class="nb-labs-row">
-    {{ range $i, $s := $labPicks }}{{ with $.Site.GetPage (printf "/labs/%s" $s) }}
-    {{ $t := lower (.Params.topic | default "") }}
-    {{ $c := cond (hasPrefix $t "chemistry") "chem" (cond (hasPrefix $t "biology") "bio" (cond (hasPrefix $t "earth") "earth" "phy")) }}
-    <a class="nb-lab nb-lab-{{ $c }}" href="{{ .RelPermalink }}">
-      <img src="/img/labs/{{ $s }}.webp" alt="The {{ .Title }} virtual lab" width="720" height="450" loading="lazy" decoding="async">
-      <span class="nb-lab-t"><small>{{ index (split (.Params.topic | default "") " · ") 0 }}</small>{{ .Title }}</span>
-    </a>
-    {{ end }}{{ end }}
-  </div>
-</section>
-
-<section class="nb-week" aria-labelledby="nb-week-h">
-  <div class="nb-head">
-    <h2 id="nb-week-h">What I'd teach this week</h2>
-    <span class="ll-hand nb-aside">full teacher notes in every pack</span>
-  </div>
-  <div class="nb-week-grid">
-    {{ range $i, $p := first 4 $picks }}
-      {{ $subj := delimit (first 2 ($p.Params.subjects | default (slice "MYP"))) " · " }}
-      {{ $tone := cond (in (lower $subj) "math") "copper" (cond (in (lower $subj) "ecology") "chlorophyll" (cond (in (lower $subj) "biology") "chlorophyll" (cond (in (lower $subj) "chemistry") "iodine" "phenol"))) }}
-      {{ if eq $i 0 }}
-      <a class="nb-lesson nb-lesson--big nb-tone-{{ $tone }}" href="{{ $p.RelPermalink }}">
-        {{ partial "icon.html" (dict "name" (cond (eq $tone "copper") "graph" (cond (eq $tone "iodine") "flask" (cond (eq $tone "phenol") "bolt" "leaf"))) "class" "nb-lesson-icon") }}
-        <span class="nb-label">{{ upper $subj }}{{ with $p.Params.year_levels }} · {{ delimit (first 2 .) ", " }}{{ end }}</span>
-        <h3>{{ $p.Title }}</h3>
-        <p>{{ $p.Params.hook | default $p.Description | truncate 160 }}</p>
-        <span class="nb-more">Open the full lesson pack</span>
-      </a>
-      <div class="nb-week-side">
-      {{ else }}
-      <a class="nb-lesson nb-tone-{{ $tone }}" href="{{ $p.RelPermalink }}">
-        <span class="nb-label">{{ upper $subj }}</span>
-        <h3>{{ $p.Title }}</h3>
-        <p>{{ $p.Params.hook | default $p.Description | truncate 110 }}</p>
-      </a>
-      {{ end }}
-    {{ end }}
-      </div>
-  </div>
-</section>
-
-<section class="nb-grades" aria-labelledby="nb-grade-h">
-  <h2 id="nb-grade-h">Start with your grade</h2>
-  <div class="nb-tabs">
-    {{ range $grades }}<a class="nb-tab nb-tone-{{ .tone }}" href="{{ .url }}"><b>Grade {{ .n }}</b><span>{{ .topics }}</span></a>{{ end }}
-  </div>
-</section>
-
-<section class="nb-notebook">
-  <div class="nb-posts">
-    <h2>From my notebook</h2>
-    {{ range $posts }}
-    <a href="{{ .RelPermalink }}"><span class="nb-meta">{{ .Date.Format "2 January" }}{{ with .Params.reading_time }} · {{ . }} min read{{ end }}</span><span class="nb-post-title">{{ .Title }}</span></a>
-    {{ end }}
-    <a class="nb-all" href="/blog/">All posts</a>
-  </div>
-  <aside class="nb-sticky" aria-labelledby="nb-free-h">
-    <h2 id="nb-free-h">Why it's all free</h2>
-    <p>I made these for my own classes, then kept going. If a lesson works for you, that's the whole point. If it doesn't, tell me and I'll fix it.</p>
-    <p class="ll-hand nb-sign">Corey</p>
-  </aside>
-</section>
-
-</div>
-
-{{ partial "newsletter.html" . }}
-
+{{- /* The homepage: concept C ("Studio editorial") with B's island map and A's seasonal card.
+       Sections are partials under layouts/partials/home/, each with its own below-the-fold stylesheet and script:
+         home/hero.html      hero, season card, "Inside" hub links      css/home.css (shell, critical)  js/home.js
+         home/features.html  labs, generators, assessment, EAL bands    css/home-feat.css               js/home-feat.js
+         home/map.html       "Explore the lattice" island map           css/home-map.css                js/home-map.js
+         home/proof.html     quote, stats, grades, notebook posts
+       then the newsletter. home.css holds the shared shell (.hc tokens, buttons, kicker, scroll reveal) the other
+       sections build on; home.js runs the hero, the season preview (?season=<id>) and the scroll reveal (.hc-reveal).
+       Critical CSS for the fold: python3 tools/gen_critical_css.py home. */ -}}
+{{ define "head" }}
+{{ partial "art-css.html" . }}
+{{ partial "css.html" (dict "page" . "href" "/css/home.css") }}
 {{ end }}
+{{ define "main" }}
+<div class="hc">
+{{ partial "home/hero.html" . }}
+{{ if templates.Exists "partials/home/features.html" }}{{ partial "home/features.html" . }}{{ end }}
+{{ if templates.Exists "partials/home/map.html" }}{{ partial "home/map.html" . }}{{ end }}
+{{ if templates.Exists "partials/home/proof.html" }}{{ partial "home/proof.html" . }}{{ end }}
+
+<section class="hc-news" id="newsletter" aria-labelledby="hc-news-h">
+  <div class="hc-news-in hc-reveal">
+    <div class="hc-news-art">{{ partial "art-use.html" (dict "name" "newsletter" "page" .) }}</div>
+    <div>
+      <p class="hc-kicker"><span>{{ partial "icon.html" "envelope" }}</span> The newsletter</p>
+      <h2 id="hc-news-h">One email every two weeks. Ideas you can use on Monday.</h2>
+      <p>New labs and generators, criterion tips and the thinking tasks that worked with my classes. Free. Unsubscribe any time.</p>
+      <form class="hc-news-form" action="https://buttondown.com/api/emails/embed-subscribe/learnlattice" method="post" target="_blank">
+        <label class="hc-sr" for="hc-email">Email address</label>
+        <input id="hc-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
+        <button type="submit" class="hc-btn hc-btn--ink">Subscribe</button>
+      </form>
+      <p class="hc-fine">No spam, no AI filler. Your email goes straight to Buttondown, my email service, and is never sold or shared.</p>
+    </div>
+  </div>
+</section>
+</div>
+{{ end }}
+{{ define "scripts" }}<script src="{{ partialCached "asset.html" "/js/home.js" "/js/home.js" }}" defer></script>{{ end }}

@@ -1,0 +1,46 @@
+{{- /* Feature 02: worksheet generators. A live mini generator. The sheet is server-rendered from each skill's
+       `sample` (data/worksheets.yaml), so it is never blank; when the band comes into view home-feat.js lazy-loads the
+       real engine (static/js/worksheets/engine.js + the skill file, about 12 KB gzipped, cached) and writes a new
+       question every few seconds. If the engine cannot load, the samples stay and the links still work. */ -}}
+{{- $gens := where site.Data.worksheets.skills "status" "live" -}}
+{{- $demo := slice -}}
+{{- range slice "expanding-brackets" "solving-equations" "percentages" -}}{{- range where $gens "id" . -}}{{- $demo = $demo | append . -}}{{- end -}}{{- end -}}
+{{- $first := index $demo 0 -}}
+{{- $engine := partialCached "asset.html" "/js/worksheets/engine.js" "/js/worksheets/engine.js" -}}
+<section class="hf-band hf-gens" id="generators" aria-labelledby="hf-gens-h">
+  <div class="hf-in">
+    <header class="hf-head hf-rv">
+      <p class="hf-k"><span>02</span> Worksheet generators</p>
+      <h2 id="hf-gens-h"><span class="hf-big">{{ len $gens }}</span> maths generators. A fresh sheet every click.</h2>
+      <p class="hf-dek">Bronze, silver and gold questions with the answers on a separate page. Print it, project it, or make a new one for the second class.</p>
+      <ul class="hf-brs">
+        {{- range site.Data.worksheet_branches.branches }}{{ $b := . }}{{ $n := len (where $gens "branch" "in" (union (slice $b.name) ($b.also | default slice))) }}{{ if $n }}
+        <li><a href="/worksheets/{{ $b.dir }}/" class="hf-br-{{ $b.key }}"><b>{{ $n }}</b> {{ $b.short }}</a></li>
+        {{- end }}{{ end }}
+      </ul>
+      <p class="hf-more"><a href="/worksheets/">Browse all {{ len $gens }} generators</a></p>
+    </header>
+    <div class="hf-gen hf-rv" data-hf-gen data-engine="{{ $engine }}">
+      <div class="hf-pills" role="group" aria-label="Choose a generator">
+        {{- range $i, $g := $demo }}
+        <button type="button" data-kind="{{ $g.id }}" data-src="{{ partialCached "asset.html" (printf "/js/worksheets/%s.js" $g.id) $g.id }}" data-url="{{ $g.url }}" data-title="{{ $g.title }}" aria-pressed="{{ if $i }}false{{ else }}true{{ end }}">{{ $g.title | replaceRE `^Solving one-step and two-step equations$` "Solving equations" }}</button>
+        {{- end }}
+      </div>
+      <div class="hf-sheet">
+        <span class="hf-tape" aria-hidden="true"></span>
+        <div class="hf-sheet-h">
+          <b class="hf-sheet-t">{{ $first.title }}</b>
+          <span class="hf-lv" role="group" aria-label="Level">{{ range $i, $l := slice "Bronze" "Silver" "Gold" }}<button type="button" data-level="{{ lower $l }}" aria-pressed="{{ if eq $i 1 }}true{{ else }}false{{ end }}">{{ $l }}</button>{{ end }}</span>
+        </div>
+        {{- $parts := split $first.sample ", so " -}}{{- if eq (len $parts) 1 -}}{{- $parts = split $first.sample " = " -}}{{- end }}
+        <ol class="hf-qs">
+          <li><span class="hf-q">{{ index $parts 0 }}</span><span class="hf-a">{{ index $parts 1 }}</span></li>
+        </ol>
+        <div class="hf-sheet-f">
+          <button type="button" class="hf-new">New question</button>
+          <a class="hf-open" href="{{ $first.url }}">Make the full sheet</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
