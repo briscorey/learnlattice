@@ -87,7 +87,7 @@ Criterion D tasks naturally connect to MYP Global Contexts. The strongest pairin
 - [How Many Fish in the Lake?](/resources/how-many-fish-in-the-lake/). Grade 7, Grade 8
 - [Is Your Streaming Habit Sustainable?](/resources/is-your-streaming-habit-sustainable/). Grade 7, Grade 8
 - [Nutrition Labels: Do the Numbers Add Up?](/resources/nutrition-labels-do-the-numbers-add-up/). Grade 6, Grade 7
-- [Pandemic Math: Modeling Disease Transmission](/resources/pandemic-math-modeling-disease-transmission/). Grade 8, Grade 9
+- [Modelling Disease Spread](/resources/pandemic-math-modeling-disease-transmission/). Grade 8, Grade 9
 - [Population Prediction](/resources/population-prediction-idu/). Grade 8, Grade 9
 - [The Recipe Problem](/resources/ratio-recipe-investigation/). Grade 6, Grade 7
 

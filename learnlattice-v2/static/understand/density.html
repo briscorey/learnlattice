@@ -113,9 +113,9 @@ function dropObject(i){
   // Update info
   var card = document.getElementById('infoCard');
   if (obj.density < 1.0) {
-    card.innerHTML = '<strong>' + obj.emoji + ' ' + obj.name + ' floats!</strong><br>Density: ' + obj.density + ' g/cm³ — less than water (1.0), so it floats. About ' + Math.round(obj.density * 100) + '% of it sits below the surface.';
+    card.innerHTML = '<strong>' + obj.emoji + ' ' + obj.name + ' floats!</strong><br>Density: ' + obj.density + ' g/cm³, less than water (1.0), so it floats. About ' + Math.round(obj.density * 100) + '% of it sits below the surface.';
   } else {
-    card.innerHTML = '<strong>' + obj.emoji + ' ' + obj.name + ' sinks!</strong><br>Density: ' + obj.density + ' g/cm³ — more than water (1.0), so it sinks straight to the bottom.';
+    card.innerHTML = '<strong>' + obj.emoji + ' ' + obj.name + ' sinks!</strong><br>Density: ' + obj.density + ' g/cm³, more than water (1.0), so it sinks straight to the bottom.';
   }
 
   renderButtons();

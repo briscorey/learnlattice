@@ -1,6 +1,6 @@
 ---
 title: "Quick Check Quizzes"
-description: "5 questions, 2 minutes. Test yourself on any MYP Math or Science topic. Instant feedback tells you what you know and what to review."
+description: "5 questions, 2 minutes. Test yourself on any MYP Maths or Science topic. Instant feedback tells you what you know and what to review."
 url: "/students/quick-check/"
 layout: "eal-tool"
 tool_src: "/interactives/quick-check.html"

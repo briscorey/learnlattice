@@ -2,7 +2,7 @@
 title: "Tessellations and Bee Hexagons: MYP Criteria B and C (Grades 6–7)"
 date: 2025-11-03
 description: 'Bees build hexagonal honeycombs. Islamic artists tile entire walls. M.C. Escher filled canvases. All of them discovered the same mathematical secret: only certain shapes tessellate. This investigation
-  explores why — and challenges students to create their own.'
+  explores why, and challenges students to create their own.'
 subjects:
 - Mathematics
 math_topic: Geometry
@@ -25,7 +25,7 @@ key-concepts:
   - "Form"
 global-contexts:
   - "Personal and Cultural Expression"
-statement_of_inquiry: The forms that fit together without gaps or overlaps follow strict mathematical rules — and those rules connect geometry to art, nature, and engineering.
+statement_of_inquiry: The forms that fit together without gaps or overlaps follow strict mathematical rules, and those rules connect geometry to art, nature, and engineering.
 formula: Interior angle of regular polygon = (n-2) × 180° ÷ n
 download_url: ''
 download_label: Investigation PDF
@@ -114,7 +114,7 @@ Show three images: a honeycomb, Islamic geometric art from the Alhambra, and an 
 
 Ask: **"What do these three things have in common?"**
 
-They all tessellate — shapes that fit together perfectly with no gaps and no overlaps.
+They all tessellate: shapes that fit together perfectly with no gaps and no overlaps.
 
 Then ask: **"Which regular polygons tessellate? Why can a hexagon tile a floor but an octagon can't?"**
 
@@ -131,7 +131,7 @@ $$\text{Interior angle} = \frac{(n-2) \times 180°}{n}$$
 - Pentagon: \\(\frac{540°}{5} = 108°\\). Does \\(108°\\) divide into \\(360°\\)? No. **Does not tessellate.**
 - Hexagon: \\(\frac{720°}{6} = 120°\\). Does \\(120° \times 3 = 360°\\)? Yes. **Tessellates.**
 
-Only THREE regular polygons tessellate: triangle, square, hexagon. This is a beautiful result — and students can discover it themselves.
+Only THREE regular polygons tessellate: triangle, square, hexagon. This is a beautiful result, and students can discover it themselves.
 
 ---
 
@@ -162,6 +162,6 @@ Only THREE regular polygons tessellate: triangle, square, hexagon. This is a bea
 
 **Answers:** Interior angles from 3 to 12 sides: 60°, 90°, 108°, 120°, 128.6°, 135°, 140°, 144°, 147.3°, 150°. Only 60°, 90° and 120° divide exactly into 360°. Semi-regular combinations that work at a vertex include square, octagon, octagon (90° + 135° + 135°); triangle, dodecagon, dodecagon (60° + 150° + 150°); square, hexagon, dodecagon (90° + 120° + 150°); triangle, square, hexagon, square (60° + 90° + 120° + 90°); and triangle, hexagon, triangle, hexagon (60° + 120° + 60° + 120°).
 
-Give students physical polygon tiles if possible — pattern blocks work perfectly. Let them discover which shapes tessellate by TRYING, not by calculating. The calculation comes after to explain what they already found. This is inquiry: experience first, formalise second.
+Give students physical polygon tiles if possible: pattern blocks work perfectly. Let them discover which shapes tessellate by TRYING, not by calculating. The calculation comes after to explain what they already found. This is inquiry: experience first, formalise second.
 
-The Escher connection is powerful for students who think mathematics isn't creative. Creating their own tessellating design — colouring it, turning it into art — produces work they're proud of, and it's genuinely mathematical.
+The Escher connection is powerful for students who think mathematics isn't creative. Creating their own tessellating design (colouring it, turning it into art) produces work they're proud of, and it's genuinely mathematical.

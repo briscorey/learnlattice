@@ -40,4 +40,4 @@ A 4-stage probability game from language to critical reasoning:
 3. **Experiment**: Run simulated dice rolls, coin flips, and spinner experiments; compare experimental results to theoretical probability
 4. **Reason**: Apply probability to real-world decisions (fair games, medical tests, gambler's fallacy)
 
-The experiment stage lets students physically interact with randomness and see how experimental probability converges toward theoretical probability over many trials.
+The experiment stage lets students physically interact with randomness and see how experimental probability converges towards theoretical probability over many trials.

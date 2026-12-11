@@ -1,7 +1,7 @@
 ---
 title: "Place Value Detectives: MYP Criteria A and B (Grade 6)"
 date: 2025-11-10
-description: The number 111 means something completely different in base 10, base 2, and base 5. This investigation explores place value by building numbers in unfamiliar bases — revealing that our number
+description: The number 111 means something completely different in base 10, base 2, and base 5. This investigation explores place value by building numbers in unfamiliar bases, revealing that our number
   system is a design choice, not a mathematical necessity.
 subjects:
 - Mathematics
@@ -23,7 +23,7 @@ key-concepts:
 - Form
 global-contexts:
 - Scientific and Technical Innovation
-statement_of_inquiry: The form of our number system is a human invention — and understanding different bases reveals the structure hidden inside every number we use.
+statement_of_inquiry: The form of our number system is a human invention, and understanding different bases reveals the structure hidden inside every number we use.
 formula: 'In base b: d₂b² + d₁b¹ + d₀b⁰'
 download_url: ''
 download_label: Investigation PDF
@@ -163,7 +163,7 @@ This is the structure hiding inside every number. Base 10 is familiar. Binary ru
 
 Using physical manipulatives makes this investigation concrete: base-10 blocks for familiar place value, then switch to groups of 5 (base 5) or pairs (base 2). The physical grouping makes the abstract concept tangible.
 
-Binary connects directly to computer science — every computer, phone, and game console runs on base 2. This is a natural IDU connection to Design or Digital Design courses.
+Binary connects directly to computer science: every computer, phone, and game console runs on base 2. This is a natural IDU connection to Design or Digital Design courses.
 
 ### Answers (teacher only)
 

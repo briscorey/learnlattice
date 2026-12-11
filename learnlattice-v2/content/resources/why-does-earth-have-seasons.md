@@ -37,12 +37,12 @@ teacher_moves:
   - title: "The killer question"
     description: "When it is summer in Australia, it is winter in England. If distance caused seasons, the whole Earth would be hot at the same time. The fact that opposite hemispheres have opposite seasons proves distance is not the answer."
   - title: "Torch and globe"
-    description: "Shine a torch on a globe. Tilt the globe 23 degrees. Walk the globe around the torch. When the Northern Hemisphere tilts toward the torch, the light hits it more directly: concentrated and warm. When it tilts away, the same light is spread over a larger area: diffuse and cold."
+    description: "Shine a torch on a globe. Tilt the globe 23 degrees. Walk the globe around the torch. When the Northern Hemisphere tilts towards the torch, the light hits it more directly: concentrated and warm. When it tilts away, the same light is spread over a larger area: diffuse and cold."
 
 hints:
   - "When it is summer in London, what season is it in Sydney?"
   - "If the Sun were closer in summer, would it be summer everywhere on Earth at the same time?"
-  - "Tilt the globe toward the torch. Where does the light hit most directly?"
+  - "Tilt the globe towards the torch. Where does the light hit most directly?"
   - "More direct light on a surface means more energy per square metre. What does that feel like?"
 
 difficulty: "meeting"
@@ -52,7 +52,7 @@ self_check:
 - level: Getting started
   items:
   - I can state that seasons are NOT caused by distance from the Sun
-  - I can describe what happens when I tilt the globe toward the torch
+  - I can describe what happens when I tilt the globe towards the torch
 - level: Building understanding
   items:
   - I can explain why opposite hemispheres have opposite seasons
@@ -81,7 +81,7 @@ misconceptions:
 timeline: "Lesson 1, 0-5 min: Sticky notes: why does Earth have seasons? | Lesson 1, 5-10 min: The hemisphere argument (Part A) | Lesson 1, 10-25 min: Torch and globe model (Part B) | Lesson 1, 25-50 min: Plan the torch-angle experiment (Part C, Criterion B) | Lesson 2, 0-25 min: Run the torch-angle experiment and graph it | Lesson 2, 25-45 min: Solar panels and the seasons (Part E, Criterion D) | Lesson 2, 45-50 min: Re-read the sticky notes"
 sentence_starters:
   describing:
-  - "When the Northern Hemisphere tilts toward the Sun..."
+  - "When the Northern Hemisphere tilts towards the Sun..."
   - "The light from the torch hit the globe at a..."
   explaining:
   - "Seasons are caused by tilt rather than distance because..."
@@ -94,7 +94,7 @@ listen_for:
 - level: 3-4
   phrase: "The Sun is higher in summer"
 - level: 5-6
-  phrase: "When the hemisphere tilts toward the Sun, light hits more directly, so more energy is concentrated on each square metre"
+  phrase: "When the hemisphere tilts towards the Sun, light hits more directly, so more energy is concentrated on each square metre"
 - level: 7-8
   phrase: "The energy per square metre depends on the cosine of the angle between the sunlight and the vertical, so London's low winter Sun delivers only about a third as much per square metre at noon as its high summer Sun"
 journal_prompts:
@@ -176,7 +176,7 @@ Now: **"If it is not distance, what is it?"**
   <span class="tm-phase-time">10–20 min</span>
   <div class="tm-phase-body">
     <div class="tm-phase-title">Torch and globe model</div>
-    <p>Darken the room. Shine a torch at a globe tilted 23°. Walk the globe around the torch (the axis always points the same direction: the tilt does not change, only the position in orbit). Students observe: sometimes the Northern Hemisphere leans toward the light, sometimes away. This IS the mechanism.</p>
+    <p>Darken the room. Shine a torch at a globe tilted 23°. Walk the globe around the torch (the axis always points the same direction: the tilt does not change, only the position in orbit). Students observe: sometimes the Northern Hemisphere leans towards the light, sometimes away. This IS the mechanism.</p>
   </div>
 </div>
 
@@ -190,7 +190,7 @@ Now: **"If it is not distance, what is it?"**
 
 <div class="tm-callout tm-callout--listen">
   <strong>What you are listening for</strong>
-  <p>"It is not about distance, it is about angle": the core insight. "When we tilt toward the Sun, the light hits us more directly": correct mechanism. "At the equator, the angle barely changes, so it is always warm": extending the model. "If there were no tilt, there would be no seasons": testing the counterfactual.</p>
+  <p>"It is not about distance, it is about angle": the core insight. "When we tilt towards the Sun, the light hits us more directly": correct mechanism. "At the equator, the angle barely changes, so it is always warm": extending the model. "If there were no tilt, there would be no seasons": testing the counterfactual.</p>
 </div>
 
 <div class="tm-callout tm-callout--eal">
@@ -218,7 +218,7 @@ This investigation works because it does not tell students the answer. It gives 
 
 ### Axial tilt
 
-Earth's axis is tilted 23.4° from perpendicular to its orbital plane. This tilt stays constant as Earth orbits: the North Pole always points toward Polaris. As Earth moves around the Sun, this fixed tilt means that sometimes the Northern Hemisphere leans toward the Sun (June) and sometimes away (December).
+Earth's axis is tilted 23.4° from perpendicular to its orbital plane. This tilt stays constant as Earth orbits: the North Pole always points towards Polaris. As Earth moves around the Sun, this fixed tilt means that sometimes the Northern Hemisphere leans towards the Sun (June) and sometimes away (December).
 
 ### Light angle and energy concentration
 

@@ -365,7 +365,7 @@ Collect ideas. Do not correct any of them: even "they swam across" is worth expl
 
 ### During the Investigation (Minutes 3–25)
 
-**Watch for:** Students who know the answer (plate tectonics) but can't explain the *evidence* for it. Knowing the theory is not the same as being able to argue for it. Push: "How do you know the continents moved? What would you show a skeptic?"
+**Watch for:** Students who know the answer (plate tectonics) but can't explain the *evidence* for it. Knowing the theory is not the same as being able to argue for it. Push: "How do you know the continents moved? What would you show a sceptic?"
 
 **Watch for:** Students who focus only on jigsaw fit and ignore paleomagnetic or glacial evidence. Provide the additional evidence sets one at a time, like layers of a detective case. Each new piece of evidence should strengthen the argument.
 

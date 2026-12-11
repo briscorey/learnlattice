@@ -38,7 +38,7 @@ seo_description: "The continents were once joined as Pangaea. Can you put them b
 ---
 
 ## How to Play
-1. **Drag continents**: Move them toward the centre to reconstruct Pangaea. Dashed outlines show approximate target positions.
+1. **Drag continents**: Move them towards the centre to reconstruct Pangaea. Dashed outlines show approximate target positions.
 2. **Rotate**: Use the scroll wheel (or pinch) over a continent to rotate it into place.
 3. **Use evidence**: Toggle fossil, climate, and rock evidence overlays. Dashed lines connect continents that share matching evidence.
 4. **Check your fit**: Click "Check Fit" to see your accuracy percentage and which evidence matches are satisfied.

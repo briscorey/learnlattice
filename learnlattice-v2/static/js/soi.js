@@ -1,4 +1,4 @@
-/* LearnLattice — Statement of Inquiry guide (interactive parts). No external dependencies. */
+/* LearnLattice: Statement of Inquiry guide (interactive parts). No external dependencies. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };

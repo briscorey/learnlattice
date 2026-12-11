@@ -154,7 +154,7 @@ The optimal price is **\$10**, generating **\$1,000** in revenue with 100 attend
 
 **3-Act Structure:** Act 1 poses a genuine decision. Act 2 builds the mathematical model. Act 3 reveals the optimal answer, then the sequel complicates it with real-world constraints.
 
-**MYP Criterion D Connection:** This is a textbook Criterion D task: students apply mathematics to a real decision, interpret the result, and evaluate the model's limitations. The fairness discussion pushes toward levels 7-8.
+**MYP Criterion D Connection:** This is a textbook Criterion D task: students apply mathematics to a real decision, interpret the result, and evaluate the model's limitations. The fairness discussion pushes towards levels 7-8.
 
 **MYP Criterion B Connection:** The relationship between price and revenue is quadratic. Students investigate the pattern, describe the general rule, and verify the optimum.
 
