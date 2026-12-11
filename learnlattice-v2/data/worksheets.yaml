@@ -249,3 +249,29 @@ skills:
     blurb: "Factor pairs, primes, factor trees and HCF and LCM with Venn diagrams, every prime in its own colour, up to bus and bell problems."
     sample: "60 = 2² × 3 × 5"
     levels: ["Factors, multiples, primes", "Factor trees, HCF and LCM", "Word problems, HCF and LCM backwards"]
+  - id: circles
+    title: Circles
+    status: live
+    url: /worksheets/geometry/circles/
+    branch: Geometry
+    topic: Circles
+    icon: circle
+    job: "work out circumference and area"
+    grades: "Grades 7–8"
+    tags: ["MYP Years 2–3", "GCSE", "Common Core 7.G.B.4"]
+    blurb: "Radius and diameter, circumference and area, semicircles and quarter circles, answers in terms of π and working backwards, every shape drawn."
+    sample: "r = 5 cm: C = 10π ≈ 31.4 cm"
+    levels: ["Radius, diameter, C and A", "Area from d, semicircles, quarters", "In terms of π, working backwards"]
+  - id: pythagoras
+    title: Pythagoras’ theorem
+    status: live
+    url: /worksheets/geometry/pythagoras/
+    branch: Geometry
+    topic: Triangles
+    icon: triangle
+    job: "find missing sides with Pythagoras"
+    grades: "Grades 8–9"
+    tags: ["MYP Years 3–4", "GCSE", "Common Core 8.G.B.6–8"]
+    blurb: "Right-angled triangles drawn and turned, the squares on the sides in colour, from 5, 12, 13 to ladders, coordinates and \"is it right-angled?\"."
+    sample: "5² + 12² = 13²"
+    levels: ["The hypotenuse", "A shorter side, rectangle diagonals", "Word problems, coordinates, converse"]

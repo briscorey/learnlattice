@@ -2,6 +2,21 @@
  "design": 3,
  "seed": "SHARE",
  "skills": {
+  "circles": {
+   "pins": {
+    "circles-1.png": {
+     "bytes": 71617,
+     "model": "a6a2333c061f9e0b",
+     "png": "e9b0ea7d41a4e9de"
+    },
+    "circles-2.png": {
+     "bytes": 60809,
+     "model": "0e1ae8d1c7cc6438",
+     "png": "d15ff84f7ca0485d"
+    }
+   },
+   "url": "/worksheets/geometry/circles/"
+  },
   "decimals": {
    "pins": {
     "decimals-1.png": {
@@ -196,6 +211,21 @@
     }
    },
    "url": "/worksheets/number/percentages/"
+  },
+  "pythagoras": {
+   "pins": {
+    "pythagoras-1.png": {
+     "bytes": 81786,
+     "model": "11da9d7082a62010",
+     "png": "1527894e70ad58c2"
+    },
+    "pythagoras-2.png": {
+     "bytes": 64358,
+     "model": "6b49d070480ead41",
+     "png": "4af7bc044fa57ab9"
+    }
+   },
+   "url": "/worksheets/geometry/pythagoras/"
   },
   "ratio": {
    "pins": {

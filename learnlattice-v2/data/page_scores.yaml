@@ -470,6 +470,8 @@ pages:
 - {page: "worksheets/algebra/simplifying-expressions", type: generator, score: 100, missing: []}
 - {page: "worksheets/algebra/solving-equations", type: generator, score: 100, missing: []}
 - {page: "worksheets/algebra/substitution", type: generator, score: 100, missing: []}
+- {page: "worksheets/geometry/circles", type: generator, score: 100, missing: []}
+- {page: "worksheets/geometry/pythagoras", type: generator, score: 100, missing: []}
 - {page: "worksheets/number/decimals", type: generator, score: 100, missing: []}
 - {page: "worksheets/number/factors-and-multiples", type: generator, score: 100, missing: []}
 - {page: "worksheets/number/fractions", type: generator, score: 100, missing: []}
