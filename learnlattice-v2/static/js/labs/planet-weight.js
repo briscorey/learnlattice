@@ -22,11 +22,12 @@
     act: function (s, id) { return { n: s.n + (id === 'add' ? 1 : -1), r: s.r, err: Math.round(s.r() * 2 - 1) / 10 }; },
     readings: function (s, p) {
       var m = s.n / 10, W = s.n ? Math.max(0, Math.round((weight(m, p.w) + s.err) * 10) / 10) : 0;
-      return { world: WORLD[p.w].name, m: s.n * 100, mkg: m, W: W, g: s.n ? Math.round(W / m * 10) / 10 : 0 };
+      return { world: WORLD[p.w].name, m: s.n * 100, mkg: m, W: W, g: s.n ? Math.round(W / m * 10) / 10 : null };
     },
     readoutText: function (r) { return r.world + '  ·  mass ' + r.m + ' g  ·  weight ' + r.W.toFixed(1) + ' N' + (r.m ? '  ·  W ÷ m = ' + r.g.toFixed(1) + ' N/kg' : ''); },
     columns: [{ key: 'world', label: 'World' }, { key: 'mkg', label: 'Mass (kg)', dp: 1 }, { key: 'W', label: 'Weight (N)', dp: 1 }, { key: 'g', label: 'Weight ÷ mass (N/kg)', dp: 1 }],
     tiles: ['mkg', 'W', 'g'],
+    recordHint: 'Hang a mass on the newtonmeter first: with no mass, weight ÷ mass has no value.',
     graph: { x: 'mkg', y: 'W', xLabel: 'Mass (kg)', yLabel: 'Weight (N)', groupBySeries: true, xMax: function () { return 1; }, yMax: function () { return 30; },
       series: function (p) { return WORLD[p.w].name; } },
     notes: 'Mass is the amount of matter and is the same everywhere. Weight is the force of gravity on that mass, so it depends on the gravitational field strength: W = m × g. The gradient of each line is g for that world.',

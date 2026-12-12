@@ -120,12 +120,15 @@
     var pt = el('span', { class: 'lab-p-title' }, pHead); el('i', { class: 'lab-lens-ico', 'aria-hidden': 'true' }, pt); el('span', null, pt, 'Zoom in: ' + ((spec.particles && spec.particles.title) || 'particle view'));
     var pBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet' }, pHead, REDUCED ? 'Play' : 'Pause');
     var DPR = Math.min(2, window.devicePixelRatio || 1), CW = 360, CH = 300;
-    var canvas = el('canvas', { width: CW * DPR, height: CH * DPR, role: 'img', 'aria-label': (spec.particles && spec.particles.aria) || 'Particle model of the reaction' }, pWrap);
+    var P = spec.particles || {}, pLeg = (P.legend || []).map(function (l) { return l.label; });
+    var pAria = P.aria || ((P.title || 'Zoomed-in view') + ': close-up model for ' + spec.title.replace(/[.:]$/, '') + (pLeg.length ? ', showing ' + (pLeg.length > 1 ? pLeg.slice(0, -1).join(', ') + ' and ' + pLeg[pLeg.length - 1] : pLeg[0]).toLowerCase() : ''));
+    var pId = 'lab-p-' + slug;
+    var canvas = el('canvas', { width: CW * DPR, height: CH * DPR, role: 'img', 'aria-label': pAria, 'aria-describedby': pId }, pWrap);
     var legend = el('ul', { class: 'lab-legend' }, pWrap);
     (spec.particles && spec.particles.legend || []).forEach(function (l) {
       var li = el('li', null, legend); el('i', { style: 'background:' + l.color }, li); el('span', null, li, l.label);
     });
-    var pText = el('figcaption', { class: 'lab-p-text' }, pWrap);
+    var pText = el('figcaption', { class: 'lab-p-text', id: pId }, pWrap);
 
     var ctrl = el('div', { class: 'lab-controls' }, root);
     var params = {};
@@ -197,6 +200,7 @@
       a._btn = b;
     });
     var recBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-rec', 'data-icon': '✚' }, bar, 'Record reading');
+    var recMsg = el('span', { class: 'lab-rec-msg', role: 'status' }, bar);
     if (timed && spec.autoRecordEvery) {
       var al = el('label', { class: 'lab-auto' }, bar);
       autoBox = el('input', { type: 'checkbox' }, al); autoBox.checked = true;
@@ -226,7 +230,7 @@
     if (spec.notes) el('p', { class: 'lab-note' }, root, spec.notes);
 
     /* ---------- state ---------- */
-    var state, t = 0, running = false, speed = 1, lastRec = -1, trial = 0, rows = [], trialKey = null, lastFrame = 0, visible = true, born = performance.now(), lastAmb = 0;
+    var state, t = 0, running = false, finished = false, speed = 1, lastRec = -1, trial = 0, rows = [], trialKey = null, lastFrame = 0, visible = true, born = performance.now(), lastAmb = 0;
     var pState = null, pRunning = !REDUCED, seed = 1, live = [], lastGraph = 0;
 
     function currentTrial() {
@@ -240,14 +244,39 @@
     function reset() {
       seed = (seed * 16807) % 2147483647;
       state = spec.init(Object.assign({}, params), rng(seed));
-      t = 0; running = false; lastRec = -1; trialKey = null; live = [];
+      t = 0; running = false; finished = false; lastRec = -1; trialKey = null; live = [];
       if (startBtn) { startBtn.textContent = 'Start'; startBtn.setAttribute('data-icon', '▶'); }
       if (spec.particles) pState = spec.particles.init(params, CW, CH, rng(seed + 7));
       draw(); drawParticles(0); syncActions(); if (rows.length || live.length === 0) drawGraph();
     }
+    function blank(v) { return v == null || v === '' || (typeof v === 'number' && !isFinite(v)); }
+    function recBlock() {
+      if (timed && spec.recordOnDone && !finished) return running ? 'Wait for the run to finish: the reading is recorded for you.' : 'Press Start. The reading is recorded when the run finishes.';
+      var r = spec.readings(state, params);
+      if (spec.columns.some(function (c) { return blank(r[c.key]); })) return spec.recordHint || 'Nothing to record yet: set up the experiment first.';
+      return '';
+    }
+    function syncRec() {
+      var why = recBlock();
+      if (recBtn.title === why && recBtn.hasAttribute('aria-disabled')) return;
+      recBtn.setAttribute('aria-disabled', String(!!why));
+      recBtn.title = why;
+      if (!why && recMsg.textContent && recMsg.getAttribute('data-kind') === 'block') recMsg.textContent = '';
+    }
+    function say(msg, kind) { recMsg.textContent = msg; recMsg.setAttribute('data-kind', kind || ''); }
     function record(auto) {
       var r = spec.readings(state, params);
+      if (!auto) {
+        var why = recBlock();
+        if (why) { say(why, 'block'); return; }
+      }
       var n = currentTrial();
+      var prev = rows[rows.length - 1];
+      if (prev && prev.trial === n && spec.columns.every(function (c) { return prev.vals[c.key] === r[c.key]; })) {
+        if (!auto) say('Already recorded. Change something first.', 'dup');
+        return;
+      }
+      if (!auto) say('');
       var row = { trial: n, series: spec.graph.series(params, r), vals: r };
       rows.push(row); addRow(row);
       if (!auto) { readout.setAttribute('data-flash', String(Date.now())); tilesBox.classList.remove('lab-flash'); void tilesBox.offsetWidth; tilesBox.classList.add('lab-flash'); }
@@ -299,6 +328,7 @@
         }
       }
       if (clock) clock.textContent = Math.floor(t) + ' s';
+      syncRec();
     }
     function drawParticles(dt) {
       if (!spec.particles || !pState) return;
@@ -432,7 +462,7 @@
           if (due > lastRec) { lastRec = due; record(true); justRec = true; }
         }
         if (t >= spec.maxTime - 1e-9 || (spec.done && spec.done(state, params))) {
-          running = false; startBtn.textContent = 'Finished'; startBtn.setAttribute('data-icon', '✓'); drawGraph();
+          running = false; finished = true; startBtn.textContent = 'Finished'; startBtn.setAttribute('data-icon', '✓'); drawGraph();
           if (!justRec && ((autoBox && autoBox.checked) || spec.recordOnDone)) record(true);
         }
         draw();
@@ -478,7 +508,7 @@
       if (!M) return;
       var pred = (M.querySelector('[data-field=predict]') || {}).value || '';
       var trials = {}; rows.forEach(function (r) { trials[r.trial] = 1; });
-      var enough = rows.length >= 3 && (Object.keys(trials).length >= 2 || !timed);
+      var enough = rows.length >= 3 && (Object.keys(trials).length >= 2 || !timed || !(spec.controls || []).length);
       var auto = !pred.trim() ? 'predict' : enough ? 'explain' : 'investigate';
       if (!picked) stage = auto;
       M.querySelectorAll('[data-step]').forEach(function (b) {

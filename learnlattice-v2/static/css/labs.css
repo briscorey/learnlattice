@@ -170,6 +170,8 @@ html.dark .lab-particles{background:linear-gradient(160deg,var(--lab-card) 60%,#
 .lab-btn-go{background:linear-gradient(135deg,#15803D,#0E7490);border:0;padding-left:22px;padding-right:22px;box-shadow:0 6px 16px -8px #15803D}
 .lab-btn-rec{background:#fff4ec;border-color:#C2410C;color:#C2410C}
 .lab-btn-rec:hover{background:#C2410C;color:#fff;border-color:#C2410C}
+.lab-btn-rec[aria-disabled=true]{opacity:.55;cursor:not-allowed}.lab-btn-rec[aria-disabled=true]:hover{background:#fff4ec;color:#C2410C}html.dark .lab-btn-rec[aria-disabled=true]:hover{background:transparent;color:#F5A36B}
+.lab-rec-msg{font-size:.82rem;color:var(--lab-muted,#475569);flex-basis:100%;order:9}.lab-rec-msg:empty{display:none}
 html.dark .lab-btn-rec{background:transparent;border-color:#F5A36B}html.dark .lab-btn-rec,html.dark .lab-range output{color:#F5A36B}
 .lab-clock{padding:6px 14px;border-radius:999px;background:var(--lab-well);color:var(--c1)}
 .lab-tools{display:flex;gap:6px;margin-left:auto}
