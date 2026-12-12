@@ -353,7 +353,52 @@ function boot() { document.querySelectorAll('[data-ws-app]').forEach(el => { if 
 // same position (neighbours swapping sheets would see the same question): small pools (Bronze nth term has ~130
 // questions, some templates 11) used to collide by chance, about 1 sheet in 1000 at 6 questions. Version A is
 // built exactly as before, so its codes and the sample pack are unchanged.
+/* Units in online marking: a bare number is fine, but a unit that is typed must match the answer's unit
+ (29 mm: "29" and "29 mm" are right, "29 m" is not). Only units of measure and currency are read; a single
+ letter counts as a unit only straight after a number, so algebra such as 5m + 3 marks as before. */
+var UNIT = {}, UFAM = { mm: 'millimetre', cm: 'centimetre', m: 'metre', km: 'kilometre' };
+Object.keys(UFAM).forEach(k => { var w = UFAM[k]; [k, w, w + 's', w.replace('tre', 'ter'), w.replace('tre', 'ters')].forEach(x => { UNIT[x] = k; }); });
+[['mg', 'mg milligram milligrams'], ['g', 'g gram grams'], ['kg', 'kg kilogram kilograms kilo kilos'], ['ml', 'ml millilitre millilitres milliliter milliliters'],
+  ['l', 'l litre litres liter liters'], ['s', 's sec secs second seconds'], ['min', 'min mins minute minutes'], ['h', 'hr hrs hour hours'],
+  ['°', 'c celsius degree degrees deg'], ['£', 'pound pounds'], ['$', 'dollar dollars'], ['€', 'euro euros']].forEach(u => u[1].split(' ').forEach(x => { UNIT[x] = u[0]; }));
+function unitsIn(text) {
+  var s = String(text == null ? '' : text).replace(/<[^>]+>/g, ' ').replace(/&lt;|&gt;|&amp;|&nbsp;/g, ' ').toLowerCase()
+    .replace(/([a-z]+) squared\b/g, '$1²').replace(/([a-z]+) cubed\b/g, '$1³')
+    .replace(/\b(?:square|sq)\b\.? ?([a-z]+)/g, '$1²').replace(/\bcubic\b ?([a-z]+)/g, '$1³'), out = {}, m;
+  (s.match(/[£$€]/g) || []).forEach(c => { out[c] = 1; });
+  var re = /([\dπ)²³]\s*)?(°?)(?:([a-z]+)(\^?[23](?![\d.])|[²³])?)?/g;
+  while ((m = re.exec(s))) {
+    if (!m[0]) { re.lastIndex++; continue; }
+    var w = m[3], u;
+    if (m[2]) u = '°';
+    else if (!w || !(w in UNIT) || (w.length === 1 && !m[1])) continue;
+    else u = UNIT[w];
+    var pw = m[4] ? m[4].replace('^', '').replace('2', '²').replace('3', '³') : '';
+    if (pw && !UFAM[u]) pw = '';
+    out[u + pw] = 1;
+  }
+  return Object.keys(out).sort().join(' ');
+}
+function unitGuard(q) {
+  if (!q || typeof q.check !== 'function' || q._unitGuard) return q;
+  var want = unitsIn(q.answerText || q.answerHtml), inner = q.check;
+  q._unitGuard = true;
+  if (!want) return q;
+  q.check = function (input) {
+    var r = inner.apply(this, arguments);
+    if (!r || !r.correct) return r;
+    var got = unitsIn(input);
+    return !got || got === want ? r : { correct: false, kind: 'unit', feedback: 'The number is right, but check your unit. Look at the units in the question.' };
+  };
+  return q;
+}
+
 function sheet(skill, o) {
+  var s = sheetOf(skill, o);
+  if (s && s.questions) s.questions.forEach(unitGuard);
+  return s;
+}
+function sheetOf(skill, o) {
   if (skill.sheet) return skill.sheet(o); // a skill that builds its own sheets (mixed practice)
   var level = LEVELS.indexOf(o.level) >= 0 ? o.level : 'bronze', n = clampN(o.n);
   var vi = Math.max(0, 'ABCD'.indexOf(o.ver || 'A'));
@@ -555,7 +600,7 @@ function mount(el) {
 var LLWS = {
   MINUS, LEVELS, hash, rng, newCode, cleanSeed, parseCode,
   P, keyOf, varsOf, mono, toPoly, polyNode, polyHtml, polyText,
-  html, text, parse, checkPoly, gcd, hcf, divide, checkFactor, frac, readNumber, readSolution, checkNumber, register, skills,
+  html, text, parse, checkPoly, gcd, hcf, divide, checkFactor, frac, readNumber, readSolution, checkNumber, unitsIn, unitGuard, register, skills,
   sheet, sheets, stepHtml, mount
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = LLWS;

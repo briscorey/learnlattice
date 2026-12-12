@@ -237,6 +237,33 @@ for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.j
 for (const bad of ['localStorage', 'sessionStorage', 'document.cookie', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'indexedDB', 'http://', 'https://', 'eval(', 'new Function'])
   ok(!src.some(s => s.includes(bad)), `privacy: the generator code uses ${bad}`);
 
+// Online marking and units (FUN-07): a bare number is accepted, a matching unit is accepted, a wrong or extra unit is not.
+{
+  for (const f of ['pythagoras.js', 'percentages.js', 'circles.js', 'area-and-perimeter.js']) require(path.join(DIR, f));
+  const U = L.unitsIn;
+  ok(U('29 mm') === 'mm' && U('29') === '' && U('5m + 3') === 'm' && U('x + 5') === '', 'units: reads mm, a bare number and algebra');
+  ok(U('113.1 m²cm²') === 'cm² m²' && U('€52 kg') === 'kg €', 'units: finds every unit typed');
+  ok(['81 mm²', '81 mm^2', '81mm2', '81 sq mm', '81 mm squared', '81 square millimetres'].every(t => U(t) === 'mm²'), 'units: area spellings all read as mm²');
+  ok(U('−5 °C') === U('−5 degrees') && U('40°') === '°', 'units: degree spellings match');
+  const SWAP = { mm: 'm', cm: 'mm', m: 'cm', km: 'm', kg: 'g', g: 'kg', ml: 'l' };
+  let seen = 0;
+  for (const id of ['pythagoras', 'percentages', 'circles', 'area-and-perimeter']) for (const lv of L.LEVELS) for (let k = 0; k < 20; k++) {
+    for (const q of L.sheet(L.skills[id], { seed: 'UNIT' + k, level: lv, n: 12 }).questions) {
+      const a = (q.answerHtml || '').replace(/<[^>]+>/g, '').trim(), m = a.match(/^([£$€]?)(−?[\d.,]+)\s?(mm|cm|km|m|kg|g|ml)?(²)?$/);
+      if (!m || !(m[1] || m[3]) || !q.check(a).correct) continue;
+      seen++;
+      const bare = m[2].replace(/,/g, '');
+      ok(q.check(bare).correct, `units: bare number "${bare}" rejected for ${id} ${a}`);
+      ok(q.check(a).correct, `units: printed answer "${a}" rejected for ${id}`);
+      const wrong = m[3] ? m[1] + m[2] + ' ' + SWAP[m[3]] + (m[4] || '') : a + ' kg';
+      const r = q.check(wrong);
+      ok(!r.correct && r.kind === 'unit' && /unit/.test(r.feedback), `units: wrong unit "${wrong}" marked ${r.correct ? 'correct' : r.kind} for ${id} ${a}`);
+      if (m[3] && m[4]) ok(!q.check(a + 'cm²').correct || m[3] === 'cm', `units: extra unit accepted for ${id} ${a}`);
+    }
+  }
+  ok(seen > 500, `units: only ${seen} unit answers checked`);
+}
+
 console.log(`worksheets: ${perLevel.bronze} bronze, ${perLevel.silver} silver, ${perLevel.gold} gold questions verified at ${POINTS} points each; engine + skill ${bytes} bytes`);
 console.log(pass + '/' + (pass + fail) + ' checks passed');
 process.exit(fail ? 1 : 0);
