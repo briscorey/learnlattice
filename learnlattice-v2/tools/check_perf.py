@@ -59,19 +59,26 @@ BUDGETS = {
     # home html raised 90 -> 112 KB (Dec 2026 homepage redesign: hero, four feature bands, the explore map and proof,
     # with 41 KB of inline critical CSS; the page is 26 KB gzipped; section CSS/JS load below the fold)
     # home/pack critical +1 KB (Dec 2026, audit batch 2: dark-mode and contrast rules for above-the-fold parts)
-    "home":      dict(html=112 * KB, css=360 * KB, js=60 * KB, critical=41 * KB),
-    "maths-hub": dict(html=230 * KB, css=390 * KB, js=60 * KB, critical=48 * KB),
-    "resource":  dict(html=200 * KB, css=360 * KB, js=105 * KB, critical=64 * KB),
+    "home":      dict(html=112 * KB, css=360 * KB, js=60 * KB, critical=33 * KB),
+    "maths-hub": dict(html=230 * KB, css=390 * KB, js=60 * KB, critical=38 * KB),
+    "resource":  dict(html=200 * KB, css=360 * KB, js=105 * KB, critical=51 * KB),
     # pack and lab critical raised 2026-12 (Dec 2026, geometry/statistics generator batch): regenerating critical CSS
     # brought in the EAL support panel and home-language switch (above the fold on desktop since EAL batch 2) and the
     # worksheet-generator band of the Mathematics menu (pack 72 -> 78 KB, html 200 -> 210 KB; lab 40 -> 46 KB)
     # Raised again 2026-12 for the ink + wash illustration system (art.css, art-ornaments.css, inline blog covers and
     # spot art, two-tone icon sprite): pack css 390 -> 400, html 210 -> 216; blog html 120 -> 136, css 370 -> 380,
     # critical 40 -> 43; lab html 90 -> 94; worksheet html 80 -> 88, css 430 -> 440.
-    "pack":      dict(html=216 * KB, css=400 * KB, js=105 * KB, critical=79 * KB),
-    "blog":      dict(html=136 * KB, css=380 * KB, js=60 * KB, critical=43 * KB),
+    # Lowered Dec 2026 (audit batch 4, PERF-12): critical extraction keeps hidden elements only near the fold, only the
+    # @font-face rules the first screen uses, and no hover/focus-only selectors (largest inline: pack 72 -> 65 KB,
+    # resource 51 -> 49, home 33 -> 31, maths-hub 38 -> 36, blog 35 -> 32, lab 38 -> 34 KB). pack html 216 -> 205 follows. eal (EAL units)
+    # and games (games index) got critical CSS in the same batch (PERF-06/07). Lab left at 46: its critical CSS
+    # is being reworked for the lab brief (PERF-02).
+    "pack":      dict(html=205 * KB, css=400 * KB, js=105 * KB, critical=68 * KB),
+    "blog":      dict(html=136 * KB, css=380 * KB, js=60 * KB, critical=34 * KB),
     "lab":       dict(html=94 * KB, css=400 * KB, js=200 * KB, critical=46 * KB),
     "worksheet": dict(html=88 * KB, css=440 * KB, js=110 * KB, critical=0),
+    "eal":       dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=34 * KB),
+    "games":     dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=31 * KB),
     "other":     dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=0),
 }
 
