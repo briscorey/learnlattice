@@ -33,7 +33,7 @@ related_concepts:
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Changing one part of an electrical system, such as the number of coil turns or a single connection, changes how the whole system behaves in predictable ways."
-seo_title: "Electromagnets and Circuit Faults: Grade 7 Lab, Turns, Current and Core"
+seo_title: "Electromagnets and Circuit Faults: Grade 7 Lab"
 seo_description: "Electromagnets and circuit faults for Grade 7: test turns, current and core in the virtual lab, process means and graphs, judge a 'double it' claim. Criterion C rubric, samples, Word pack."
 warmup: "A fridge magnet and a scrapyard crane magnet both stick to steel. Write two ways they are different. Then predict: if you wrap 10 turns of wire round a nail and switch on, how many paperclips will it lift? And with 60 turns?"
 timeline: "Lesson 1, 0–10 min: Warm-up and Lena's claim | Lesson 1, 10–40 min: Collect turns, current and core data in the virtual lab or with a nail (Part A) | Lesson 1, 40–50 min: Predict (Part B) | Lesson 2, 0–25 min: Means and graphs (Part C) | Lesson 2, 25–40 min: Test the claim and evaluate (Parts D and E) | Lesson 2, 40–50 min: Circuit fault detective (Part F)"

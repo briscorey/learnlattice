@@ -31,7 +31,7 @@ related_concepts:
 global-contexts:
   - "Orientation in Space and Time"
 statement_of_inquiry: "Observing patterns in the cosmos reveals relationships that connect local and universal phenomena: the same law that dims a lamp across a room dims a star across light years."
-seo_title: "Inverse Square Law of Starlight | Light Meter Lab | MYP Space Science Grade 9"
+seo_title: "Inverse Square Law of Starlight: Grade 9 Light Meter Lab"
 seo_description: "Students measure lamp brightness at different distances with a light meter, find the inverse square law and apply it to stars. Free MYP Grade 9 investigation."
 teacher_moves:
   - title: "Predict halving"

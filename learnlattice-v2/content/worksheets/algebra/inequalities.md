@@ -2,6 +2,7 @@
 title: "Inequalities Worksheet Generator (Free, with Answers)"
 seo_title: "Solving Inequalities Worksheet Generator (Free, with Answers)"
 description: "Free solving inequalities worksheet generator for Grades 7–9: from x + 4 < 9 to −3 < 2x + 1 ≤ 9 at bronze, silver and gold, with the sign flip, letters on both sides and integer solutions, an answer key, worked solutions with balance steps and a number line, and an online mode that marks as students type."
+seo_description: "Free solving inequalities worksheet generator for Grades 7–9: from x + 4 < 9 to double inequalities, with number lines, worked solutions and answers."
 date: 2026-12-08
 url: "/worksheets/algebra/inequalities/"
 skill: "inequalities"

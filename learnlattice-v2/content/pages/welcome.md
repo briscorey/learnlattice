@@ -5,6 +5,7 @@ description: "Confirm your LearnLattice subscription from your inbox. Your free 
 url: "/welcome/"
 layout: "welcome"
 step: "subscribed"
+noindex: true
 sitemap:
   disable: true
 ---

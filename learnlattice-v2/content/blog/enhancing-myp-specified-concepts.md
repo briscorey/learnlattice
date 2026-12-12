@@ -4,7 +4,7 @@ lastmod: 2026-12-04
 date: 2026-03-12
 description: "The Enhanced MYP replaces key and related concepts with a single list of specified concepts for each subject. This guide explains what the new lists look like for mathematics and sciences, how to choose concepts for your units, and what to do with your existing unit planners."
 seo_title: "MYP Specified Concepts for Maths & Sciences (2028)"
-seo_description: "Practical guide to MYP specified concepts for mathematics and sciences. What changes from key/related concepts, how to choose, and transition your unit planners."
+seo_description: "A practical guide to the Enhanced MYP's specified concepts for maths and sciences: what changes, how to choose them and how to update unit planners."
 pillar: "IB Practice"
 reading_time: 10
 tags:

@@ -2,6 +2,7 @@
 title: "Decimals Worksheet Generator (Free, with Answers)"
 seo_title: "Decimals Worksheet Generator (Free, with Answers)"
 description: "Free decimals worksheet generator for Grades 5–7: place value and ordering, adding and subtracting with the points lined up, multiplying and dividing by 10, 100 and 1000, decimal × whole number, short division, decimal × decimal and dividing by a decimal, at bronze, silver and gold, with an answer key, colourful place-value worked solutions and an online mode that marks as students type."
+seo_description: "Free decimals worksheet generator for Grades 5–7: place value, adding, subtracting, multiplying and dividing decimals, with answers and worked solutions."
 date: 2026-12-09
 url: "/worksheets/number/decimals/"
 skill: "decimals"

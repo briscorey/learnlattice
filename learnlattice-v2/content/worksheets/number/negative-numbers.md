@@ -2,6 +2,7 @@
 title: "Negative Numbers Worksheet Generator (Free, with Answers)"
 seo_title: "Negative Numbers Worksheet Generator (Free, with Answers)"
 description: "Free negative numbers worksheet generator for Grades 6–7: ordering on a number line, adding and subtracting across zero, subtracting a negative, multiplying and dividing with the sign rules, order of operations, temperature changes and real contexts, at bronze, silver and gold, with an answer key, colourful number-line worked solutions and an online mode that marks as students type."
+seo_description: "Free negative numbers worksheet generator for Grades 6–7: ordering, the four operations and temperature changes, with number-line solutions."
 date: 2026-12-09
 url: "/worksheets/number/negative-numbers/"
 skill: "negative-numbers"

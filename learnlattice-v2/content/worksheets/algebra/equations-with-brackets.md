@@ -2,6 +2,7 @@
 title: "Equations with Brackets Worksheet Generator (Free, with Answers)"
 seo_title: "Equations with Brackets Worksheet Generator (Free, with Answers)"
 description: "Free equations with brackets worksheet generator for Grades 7–9: from 3(x + 2) = 21 to 4(2x − 1) = 3(x + 2) + 1 at bronze, silver and gold, with an answer key, worked solutions that expand then balance, and an online mode that marks as students type."
+seo_description: "Free equations with brackets worksheet generator for Grades 7–9: from 3(x + 2) = 21 to brackets on both sides, with worked solutions and an answer key."
 date: 2026-12-06
 url: "/worksheets/algebra/equations-with-brackets/"
 skill: "equations-with-brackets"

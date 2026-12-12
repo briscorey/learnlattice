@@ -2,8 +2,8 @@
 title: "Five Things That Changed in My MYP Classroom in 2026"
 date: 2026-12-22
 description: "An end-of-year look back from a middle school Science and Maths teacher: the five changes that made the biggest difference this year, what I'm dropping, and what I'm trying in 2027."
-seo_title: "Teacher Reflection 2026: Five Changes in an MYP Science and Maths Classroom"
-seo_description: "A middle school MYP teacher's end-of-year reflection: games as the mechanic, scoring built into tasks, data-driven practice, phenomena first, and getting ready for the Enhanced MYP."
+seo_title: "Five Changes in My MYP Science and Maths Classroom in 2026"
+seo_description: "An MYP teacher's end-of-year reflection: games as the mechanic, scoring built into tasks, data-driven practice and phenomena first."
 pillar: "Thinking"
 reading_time: 6
 author: "Corey Zocchi"

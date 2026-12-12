@@ -107,7 +107,7 @@ differentiated:
   approaching: "Use the results table with picture prompts (a bubble for fizz, a dark drop for iodine). Carry out the water, vinegar and iodine tests, then use the expected-results cards to match each powder."
   meeting: "Complete Parts A to C: a full plan, all five tests on all five powders, every powder identified with the result that gave it away, the class bar chart and a discussion of powder D and the method."
   exceeding: "Build a dichotomous key that uses the fewest yes/no tests, justify the number mathematically, then plan and carry out tests to identify the two powders in the mystery mixture."
-seo_title: "Mystery Powders: Identify Five White Powders Lab (Water, Vinegar, Iodine, Heat) | MYP Science Grade 6"
+seo_title: "Mystery Powders: Identify Five White Powders (Grade 6)"
 seo_description: "Mystery Powders lab for MYP Grade 6: identify baking soda, cornflour, salt, sugar and plaster of Paris with safe tests, then build a dichotomous key. Criterion B and C rubric, samples, results key, Word pack."
 owner_review: true
 review_notes:

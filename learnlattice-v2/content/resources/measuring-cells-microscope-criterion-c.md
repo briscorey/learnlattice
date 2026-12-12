@@ -36,7 +36,7 @@ bank_criterion: "C"
 lab: "/labs/microscope/"
 owner_review: true
 seo_title: "Measuring Cells: MYP Sciences Criterion C Microscope Task (Grades 6–7) | LearnLattice"
-seo_description: "Free MYP Sciences Criterion C task on cells and microscopes: field-of-view counts, magnification, cell size in micrometres, an anomaly and a two-part prediction to evaluate. Year 1 rubric, answer key, samples, Word pack."
+seo_description: "Free MYP Sciences Criterion C task on microscopes: field-of-view counts, magnification and cell size in micrometres, with a Year 1 rubric and answers."
 warmup: "Hold up a ruler and a sheet of paper with a 2 cm circle cut out of it. Ask: how many 4 mm squares fit across the hole? Then: if 5 cells fit across a hole 450 micrometres wide, how wide is one cell? Collect methods before anyone uses a calculator."
 teacher_moves:
   - title: "Make the units visible"

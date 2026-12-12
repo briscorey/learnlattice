@@ -2,6 +2,7 @@
 title: "Mass and Weight on Different Worlds"
 seo_title: "Mass and Weight Virtual Lab: Gravity on the Moon, Mars and Jupiter | LearnLattice"
 description: "Hang masses from a newtonmeter on Earth, the Moon, Mars and Jupiter. Plot weight against mass and use the gradient to find each world's gravitational field strength."
+seo_description: "Hang masses from a newtonmeter on Earth, the Moon, Mars and Jupiter, plot weight against mass and use the gradient to find each field strength."
 lab: "planet-weight"
 weight: 42
 grades: ["Grade 6", "Grade 7"]

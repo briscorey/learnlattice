@@ -32,7 +32,7 @@ statement_of_inquiry: "Body systems interact to deliver what every cell needs an
 download_url: ""
 download_label: "Assessment Exemplar PDF"
 seo_title: "What Does Level 7 Look Like? Explaining Body Systems"
-seo_description: "Three annotated MYP Criterion A answers on how the digestive and circulatory systems supply cells with glucose, from Level 3-4 to Level 7-8, with a blood glucose data question."
+seo_description: "Three annotated MYP Criterion A answers on how the digestive and circulatory systems supply cells with glucose, from Level 3-4 to Level 7-8."
 teacher_moves:
   - title: "Mark before you read the annotations"
     description: "Give pairs the three answers without levels. Ask them to rank the answers and say which strand each one is weakest on. Then reveal the annotations and compare."

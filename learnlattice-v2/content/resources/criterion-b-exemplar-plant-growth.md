@@ -69,7 +69,7 @@ exit_ticket:
 - "Write one sentence explaining why the claim 'darkness is best' is cherry-picking."
 - "Suggest one measurement, other than height, that would show which plant is healthiest."
 seo_title: "What Does Level 7 Look Like? Plant Growth | LearnLattice"
-seo_description: "Three annotated student responses to a plant growth data task, from Level 3-4 to Level 7-8: growth rates, etiolation, a cherry-picked claim and why height can mislead."
+seo_description: "Three annotated student responses to a plant growth data task, from Level 3-4 to Level 7-8, and why height alone can mislead."
 lastmod: 2026-12-05
 ---
 

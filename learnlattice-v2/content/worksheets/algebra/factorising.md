@@ -2,6 +2,7 @@
 title: "Factorising Worksheet Generator (Free, with Answers)"
 seo_title: "Factorising Worksheet Generator (Free, with Answers)"
 description: "Free factorising worksheet generator for Grades 7–8: take out the highest common factor at bronze, silver and gold, with an answer key, worked solutions that show the HCF, and an online mode that marks as students type."
+seo_description: "Free factorising worksheet generator for Grades 7–8: take out the highest common factor at three levels, with an answer key and worked solutions."
 date: 2026-12-06
 url: "/worksheets/algebra/factorising/"
 skill: "factorising"

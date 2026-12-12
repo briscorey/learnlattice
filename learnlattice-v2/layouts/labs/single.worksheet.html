@@ -6,20 +6,21 @@
 {{- $ws := .Params.worksheet | default dict -}}
 {{- $cols := $ws.table | default (slice "Variable you changed" "Result 1" "Result 2" "Result 3" "Average") -}}
 {{- $labURL := .Permalink -}}
-{{- $wsURL := printf "%sworksheet.html" .Permalink -}}
+{{- $wsURL := partial "lab-sub-url.html" (dict "page" . "format" "worksheet" "abs" true) -}}
 {{- $qr := images.QR $labURL (dict "level" "medium" "scale" 3 "targetDir" "img/qr") -}}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ .Title }} Worksheet: Free Printable Virtual Lab Sheet | LearnLattice</title>
-<meta name="description" content="Free printable student worksheet for the {{ .Title }} virtual lab ({{ with .Params.grades }}{{ delimit . ", " }}{{ end }}): research question, prediction, variables, method, results table, graph grid and analysis questions. MYP Criteria {{ delimit (.Params.criteria | default (slice "B" "C")) " and " }}.">
-<link rel="canonical" href="{{ $wsURL }}">
-<meta name="robots" content="index, follow">
-<meta property="og:title" content="{{ .Title }} worksheet: free printable virtual lab sheet">
-<meta property="og:image" content="{{ .Site.BaseURL }}img/og/labs/{{ $slug }}.jpg">
-<meta property="og:url" content="{{ $wsURL }}">
+{{ $wsTitle := printf "%s Worksheet: Free Printable Virtual Lab Sheet | LearnLattice" .Title }}{{ if gt (strings.RuneCount $wsTitle) 60 }}{{ $wsTitle = printf "%s Worksheet: Free Printable Lab Sheet" .Title }}{{ end }}{{ if gt (strings.RuneCount $wsTitle) 60 }}{{ $wsTitle = printf "%s Worksheet (Printable Lab Sheet)" .Title }}{{ end }}{{ if gt (strings.RuneCount $wsTitle) 60 }}{{ $wsTitle = printf "%s: Printable Worksheet" .Title }}{{ end }}
+{{ partial "lab-sub-head.html" (dict "page" . "format" "worksheet" "title" $wsTitle
+   "descs" (slice
+     "Free printable worksheet for the %[1]s virtual lab (%[2]s): research question, prediction, variables, method, results table, graph grid and analysis questions. MYP Criteria %[3]s."
+     "Free printable worksheet for the %[1]s virtual lab (%[2]s): prediction, variables, method, results table, graph grid and analysis questions."
+     "Free printable worksheet for the %[1]s virtual lab (%[2]s): variables, method, results table, graph and analysis questions."
+     "Free printable %[1]s lab worksheet (%[2]s): method, results table, graph and analysis questions.")
+   "ogTitle" (printf "%s worksheet: free printable virtual lab sheet" .Title)) }}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{ partialCached "asset.html" "/css/fonts.css" "/css/fonts.css" }}">
 <link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet.css" "/css/worksheet.css" }}">

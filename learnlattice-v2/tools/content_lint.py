@@ -98,6 +98,7 @@ RULES = {
     "fm-review": ("error", "error", "Owner review keys are malformed: owner_review must be true or false, reviewed a YYYY-MM-DD date, review_notes a list of short strings (see /review/ and tools/review_status.py)"),
     "page-scores-stale": ("error", "error", "data/page_scores.yaml (the Flagship gap on /review/) no longer matches tools/page_score.py: run python3 tools/page_score.py --write"),
     "fm-eal": ("error", "error", "EAL word support keys: eal_unit is one unit id (kebab-case), eal_units a list of them, spelled exactly so; with data/eal/units.yaml present every id must be a unit there (layouts/partials/eal/*)"),
+    "seo-length": ("warning", "warning", "Search snippet too long: the meta description (seo_description, else description) is over 160 characters with no sentence break the head can trim at (partials/desc-trim.html would cut a clause), or a seo_title is over 70"),
     "summary-card": ("error", "error", "summary_card (pack pilot) is malformed: needs visual (an existing layouts/partials/pack-visuals/<visual>.html), exactly 3 short steps and level_top, and the page must still hold every value the diagram shows (its pack-check list)"),
 }
 
@@ -942,6 +943,19 @@ class Linter:
                 ln = next((i + 2 for i, l in enumerate(page.fm_text.split("\n")) if l.startswith(k + ":")), 1)
                 self.report(page, "truncated-front-matter", ln, "%s %s: %s%s" % (k, why, s[-60:], "  [hidden shell]" if page.hidden else ""),
                             sev="warning" if page.hidden else None)
+
+        # 6b. search snippet length (layouts/partials/desc-trim.html and page-title.html trim in the head,
+        # but a trim at a clause or with an ellipsis reads badly: write seo_description / seo_title instead)
+        if not page.hidden:
+            sd = str(fm.get("seo_description") or "").strip()
+            meta = sd or desc
+            st = str(fm.get("seo_title") or "").strip()
+            if len(meta) > 160:
+                cut = re.match(r"^(.*[.!?])\s", meta[:159])
+                if not cut or len(cut.group(1)) < 80:
+                    self.report(page, "seo-length", 1, "%s is %d characters with no sentence break to trim at: write a seo_description of 155 or fewer" % ("seo_description" if sd else "description", len(meta)))
+            if len(re.sub(r"\s*\|\s*LearnLattice$", "", st)) > 70:
+                self.report(page, "seo-length", 1, "seo_title is %d characters (search results show about 60)" % len(st))
 
         # 7-10. line rules on the body
         grades = [str(g).strip() for g in as_list(fm.get("year_levels"))]

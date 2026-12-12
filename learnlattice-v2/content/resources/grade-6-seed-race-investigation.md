@@ -102,7 +102,7 @@ differentiated:
   meeting: Complete Parts A and B, including the percentage difference from the control.
   exceeding: Complete Part C and design the two-variable follow-up experiment.
 seo_title: "The Seed Race | MYP Biology Crit B & Crit C | Grade 6"
-seo_description: "A Grade 6 germination race: every group changes one variable (water, light, temperature or soil), measures seedlings for two weeks and compares with a control. MYP Criteria B and C."
+seo_description: "A Grade 6 germination race: each group changes one variable, measures seedlings for two weeks and compares with a control. MYP Criteria B and C."
 lastmod: 2026-12-05
 ---
 

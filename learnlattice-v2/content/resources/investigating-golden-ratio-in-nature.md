@@ -29,7 +29,7 @@ difficulty: "exceeding"
 duration: "1–2 lessons"
 hook: "People say the golden ratio appears everywhere in nature. Is that actually true, or are we seeing what we want to see?"
 seo_title: "Golden Ratio in Nature: MYP Criterion B (Grades 8–9) | LearnLattice"
-seo_description: "Students measure real objects, flowers, shells, body proportions, to investigate whether the golden ratio (≈ 1.618) genuinely appears in nature or…"
+seo_description: "Students measure flowers, shells and body proportions to test whether the golden ratio (about 1.618) really appears in nature or the claim is overstated."
 teacher_moves:
   - title: "Let them measure before you explain"
     description: "Students should collect data first. The formula or concept should emerge from their measurements, not precede them. Resist the urge to front-load the theory."

@@ -1,6 +1,7 @@
 ---
 title: "Dead or Alive? The Criteria Problem"
 date: 2025-10-27
+handout_url: "/handouts/dead-or-alive.html"
 description: "Is a virus alive? Is fire? Is a seed? Students test hard edge cases against the characteristics of life (MRS GREN) and cell theory, design a test of whether dried yeast is alive, judge real class results, and weigh up prions and the BSE decisions. MYP Criteria A, B and D."
 hook: "Is a virus alive? Is fire? Is a seed? Is the dried yeast in the packet in your kitchen?"
 subjects:
@@ -119,8 +120,8 @@ sequence:
   next: null
   next_label: ""
   unit: "Living Things"
-seo_title: "Dead or Alive? The Criteria Problem: Characteristics of Life (MRS GREN) Investigation | MYP Grades 6–8"
-seo_description: "Dead or Alive? A free MYP biology investigation on the characteristics of life: MRS GREN and cell theory for fire, viruses and seeds, a dried yeast respiration test with class data, and prions. Rubric, samples, answers, Word pack."
+seo_title: "Dead or Alive? Characteristics of Life (MRS GREN) Task"
+seo_description: "Is fire alive? A free MYP biology investigation into the characteristics of life: MRS GREN for fire, viruses and seeds, and a yeast respiration test."
 owner_review: true
 review_notes:
   - "The yeast bubble counts are illustrative (consistent with the yeast virtual lab at 20 °C and 35 °C); check the Year 1 or Year 3 descriptors your school uses for Criterion A"

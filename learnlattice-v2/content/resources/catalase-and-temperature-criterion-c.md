@@ -36,7 +36,7 @@ bank_criterion: "C"
 lab: "/labs/enzymes/"
 owner_review: true
 seo_title: "Catalase and Temperature: MYP Sciences Criterion C Task (Grades 8–9) | LearnLattice"
-seo_description: "Free MYP Sciences Criterion C task on enzymes: raw oxygen data with an anomaly, means, rates, the optimum temperature and denaturing, hypothesis and method evaluation. Rubric, answer key, samples, Word pack."
+seo_description: "Free MYP Sciences Criterion C task on enzymes: oxygen data with an anomaly, rates, the optimum temperature and denaturing, with a rubric and answers."
 warmup: "Drop a cube of raw potato into hydrogen peroxide and let the class watch the froth. Ask: what is the gas, and where does it come from? Then ask: would it froth more in warm or cold peroxide? And in boiling?"
 teacher_moves:
   - title: "Hand over volumes, not rates"

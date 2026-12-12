@@ -32,7 +32,7 @@ global-contexts:
   - "Globalization and Sustainability"
 statement_of_inquiry: "Human changes to the environment can change which inherited traits help a population survive."
 seo_title: "Peppered Moth Natural Selection Case Study | MYP Biology Grade 9"
-seo_description: "Grade 9 natural selection case study: peppered moth survey data before and after the Clean Air Act, evidence cards, misconceptions to critique and a Criterion A task with a marking guide."
+seo_description: "Grade 9 natural selection case study: peppered moth data before and after the Clean Air Act, evidence cards and a Criterion A task with a marking guide."
 misconceptions:
   - myth: "The moths turned dark to hide from birds"
     why: "Everyday language says animals 'adapt' on purpose"

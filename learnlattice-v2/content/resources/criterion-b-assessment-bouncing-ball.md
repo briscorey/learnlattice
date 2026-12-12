@@ -73,7 +73,7 @@ differentiated:
   approaching: "Use the planning frame: question, hypothesis (If... then... because...), variables table and numbered method."
   meeting: "Write the plan independently, including how many heights and repeats you will use and why."
   exceeding: "Explain how you will test whether the relationship is proportional, not just positive, and how you will reduce the error in reading the bounce height."
-seo_title: "Criterion B Assessment: The Bouncing Ball Investigation (MYP Sciences Task, Rubric and Exemplars)"
+seo_title: "Bouncing Ball: MYP Science Criterion B Task and Rubric"
 seo_description: "Free MYP Sciences Criterion B assessment for Grades 7–8: design a drop height vs bounce height investigation. Task sheet, task-specific rubric for all four strands, three annotated plans (levels 3–4 to 7–8), Word pack."
 owner_review: true
 self_check:

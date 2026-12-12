@@ -3,7 +3,7 @@ title: "Making the Particle Model Visible: Three Misconceptions I Hunt For in Gr
 date: 2027-01-19
 description: "Grade 7 students can draw solids, liquids and gases and still believe particles melt, expand or stop moving. Here are the three misconceptions I listen for and the demonstrations and simulation that fix them."
 seo_title: "Particle Model Misconceptions: Teaching States of Matter in Grade 7"
-seo_description: "Three common particle model misconceptions (particles melt, particles expand, particles stop) and how to fix them with demonstrations and an interactive particle simulation."
+seo_description: "Three common particle model misconceptions (particles melt, expand or stop) and how to fix them with demonstrations and an interactive simulation."
 pillar: "MYP Science"
 reading_time: 6
 author: "Corey Zocchi"

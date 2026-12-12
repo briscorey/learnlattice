@@ -1,0 +1,28 @@
+{{- /* desc-trim.html: shorten a meta description without cutting a sentence in half.
+       Input: dict "text" "max" (default 158). Text within max is returned unchanged. Otherwise it keeps the
+       longest run of whole sentences within max; if that would be shorter than 80 characters it keeps the
+       longest run of whole clauses (ending at a comma, semicolon, colon or dash) and closes it with a full stop.
+       As a last resort it cuts at the last word and adds an ellipsis. tools/content_lint.py warns when a source
+       description is over 160 characters, so the fallback should be rare. */ -}}
+{{- $t := trim (.text | plainify | htmlUnescape) " \n" -}}
+{{- $max := .max | default 158 -}}
+{{- $out := $t -}}
+{{- if gt (strings.RuneCount $t) $max -}}
+  {{- $head := substr $t 0 (add $max 1) -}}
+  {{- $sent := "" -}}
+  {{- range findRESubmatch `^(.*[.!?])\s` $head 1 }}{{ $sent = index . 1 }}{{ end -}}
+  {{- if ge (strings.RuneCount $sent) 80 -}}
+    {{- $out = $sent -}}
+  {{- else -}}
+    {{- $cl := "" -}}
+    {{- range findRESubmatch `^(.*[^\s])\s*(?:,|;|:|\s–|\s—)\s` (substr $t 0 $max) 1 }}{{ $cl = index . 1 }}{{ end -}}
+    {{- /* never leave a bracket open: cut before it instead */ -}}
+    {{- if gt (len (findRE `\(` $cl)) (len (findRE `\)` $cl)) }}{{ $cl = replaceRE `\s*\([^()]*$` "" $cl }}{{ end -}}
+    {{- if ge (strings.RuneCount $cl) 90 -}}
+      {{- $out = printf "%s." (strings.TrimRight ".,;: " $cl) -}}
+    {{- else -}}
+      {{- $out = printf "%s…" (strings.TrimRight ".,;: " (replaceRE `\s+\S*$` "" (substr $t 0 (sub $max 1)))) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

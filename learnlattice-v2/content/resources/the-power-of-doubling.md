@@ -37,7 +37,7 @@ owner_review: true
 hook: "Choose: $1 million today, or one penny that doubles every day for 30 days? On day 30 alone the penny pays over $5 million, and the running total passes $10 million. Yet after 20 days the total was only about $10,000. Exponential growth is invisible until it is not."
 warmup: "Fold a piece of paper in half. Fold again. And again. How many layers after 10 folds? Can you fold it 10 times? (Most people cannot fold ordinary paper more than 7 times.)"
 seo_title: "The Power of Doubling: MYP Criterion B (Grades 7–9) | LearnLattice"
-seo_description: "The Power of Doubling: a penny doubling for 30 days vs $1 million. Exponential growth investigation with powers of 2, MYP Criterion B rubric, full answers, samples and Word pack."
+seo_description: "A penny doubled for 30 days or $1 million? An exponential growth investigation with powers of 2, an MYP Criterion B rubric and full answers."
 teacher_moves:
   - title: "Vote before anyone calculates"
     description: "Record the class vote for Option A or Option B on the board. Most students choose the million. The vote is what the table has to overturn, so leave it visible all lesson."

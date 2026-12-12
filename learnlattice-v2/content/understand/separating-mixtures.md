@@ -1,5 +1,6 @@
 ---
 title: "Separating Mixtures: Filtration, Evaporation, Distillation, Chromatography"
+seo_title: "Separating Mixtures: Filtration to Chromatography"
 description: "Step through filtration, evaporation, distillation and chromatography as animated diagrams, then plan how to separate sand, salt and iron filings."
 weight: 2
 art_icon: "funnel"

@@ -5,6 +5,7 @@ description: "You're subscribed to the LearnLattice newsletter. Download your fr
 url: "/welcome/confirmed/"
 layout: "welcome"
 step: "confirmed"
+noindex: true
 sitemap:
   disable: true
 ---

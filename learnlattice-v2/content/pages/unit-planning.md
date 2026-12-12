@@ -2,6 +2,7 @@
 title: "MYP Unit Planning Hub for Maths and Science"
 card_title: "MYP unit planning hub: free tools for Maths and Science"
 description: "Plan MYP Maths and Science units faster: statement of inquiry builder, key concepts and global contexts explained with examples, the Enhanced MYP transition, unit plans and a concept galaxy of the whole library."
+seo_description: "Plan MYP maths and science units faster: a statement of inquiry builder, key concepts and global contexts with examples, and unit plans."
 url: "/unit-planning/"
 layout: "hub"
 hub: true

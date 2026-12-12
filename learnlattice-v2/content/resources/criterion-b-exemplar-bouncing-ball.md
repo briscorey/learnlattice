@@ -106,8 +106,8 @@ journal_prompts:
   - "How would the data change for a ball on carpet? Predict, then check in the virtual lab."
   - "What did you think 'evaluate the method' meant before today, and what do you think now?"
 parent_summary: "Your child is studying three example answers to the same science data task to see what makes work reach the top level. Ask them: why does the best answer divide bounce height by drop height before drawing a graph?"
-seo_title: "What Does Level 7 Look Like? Bouncing Ball: Annotated MYP Science Criterion C Exemplar | Grades 7–8"
-seo_description: "What does level 7 look like? Three annotated responses to an MYP Sciences bouncing ball data task (levels 3–4, 5–6, 7–8), with strand-by-strand Criterion C commentary, a rubric, answer key and Word pack."
+seo_title: "Bouncing Ball: Annotated MYP Science Exemplars (Level 7)"
+seo_description: "What does level 7 look like? Three annotated responses to an MYP Sciences bouncing ball data task, with strand-by-strand Criterion C commentary."
 owner_review: true
 review_notes:
   - "The trial data are illustrative and keep the original means (12, 23, 36, 47 and 59 cm); check the band judgements of the three responses"

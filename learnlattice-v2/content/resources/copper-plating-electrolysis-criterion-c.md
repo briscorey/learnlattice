@@ -35,7 +35,7 @@ bank_criterion: "C"
 lab: "/labs/electrolysis/"
 owner_review: true
 seo_title: "Plating With Copper: Electrolysis Criterion C Task (Grade 9) | LearnLattice"
-seo_description: "Free MYP Sciences Criterion C task on electrolysis of copper sulfate: charge, means, a gradient through the origin, Faraday's law, an anomaly and the limits of a 0.01 g balance. Rubric, answer key, samples, Word pack."
+seo_description: "Free MYP Sciences Criterion C task on copper plating by electrolysis: charge, means, a gradient through the origin and Faraday's law, with a rubric."
 warmup: "Show a copper-plated object (a coin or a key) and a beaker of blue copper sulfate solution. Ask: if we pass twice as much electricity, will we get twice as much copper? What does 'twice as much electricity' even mean: twice the current, or twice the time?"
 teacher_moves:
   - title: "Do not calculate the charge for them"

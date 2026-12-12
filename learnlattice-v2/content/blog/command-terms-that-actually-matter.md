@@ -3,7 +3,7 @@ title: "The 8 Command Terms That Actually Matter in MYP Maths and Science"
 date: 2026-12-08
 description: "There are dozens of MYP command terms. Eight of them do most of the work in Grade 6 to 8 Maths and Science. Here is what each one asks for, the sentence starter I give students, and an interactive scale you can project."
 seo_title: "MYP Command Terms for Maths and Science: The 8 That Matter Most"
-seo_description: "State, describe, explain, justify, analyse, evaluate, discuss, suggest: what each MYP command term asks for, with Science and Maths examples and sentence starters for students."
+seo_description: "What each MYP command term asks for, from state and describe to evaluate and discuss, with science and maths examples and sentence starters."
 pillar: "MYP Assessment"
 reading_time: 6
 author: "Corey Zocchi"

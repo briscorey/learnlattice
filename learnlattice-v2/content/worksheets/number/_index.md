@@ -2,6 +2,7 @@
 title: "Number worksheet generators"
 seo_title: "Free Number Worksheet Generators (with Answers) | LearnLattice"
 description: "Free number worksheet generators for Grades 5–7: fractions, decimals, percentages, ratio, negative numbers, BIDMAS and factors, at bronze, silver and gold, with answer keys, worked solutions and an online mode."
+seo_description: "Free number worksheet generators for Grades 5–7: fractions, decimals, percentages, ratio, negatives, BIDMAS and factors, with answer keys."
 layout: branch
 branch: "Number"
 date: 2026-12-11

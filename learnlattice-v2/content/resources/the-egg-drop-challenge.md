@@ -32,7 +32,7 @@ difficulty: "meeting"
 duration: "2 lessons"
 hook: "A raw egg dropped from 3 metres onto concrete smashes. Wrapped in five sheets of paper, it can survive. What does the paper change: the speed, the momentum or the time it takes to stop?"
 warmup: "Seal a raw egg in a zip bag and drop it from 30 cm onto a hard floor; drop a second one onto a pillow. Same egg, same height. Ask: what did the pillow change? Write one word on a mini whiteboard."
-seo_title: "The Egg Drop Challenge: Egg Drop Project with Momentum and Force | MYP Physics Grades 8–9"
+seo_title: "Egg Drop Challenge: Momentum and Force (Grades 8–9)"
 seo_description: "The Egg Drop Challenge for MYP Physics (Grades 8–9): design a paper container for a 3 m drop, film it at 240 fps and calculate the force on the egg. Criterion B and C rubric, samples, answers, Word pack."
 teacher_moves:
   - title: "Ask what the paper changes"

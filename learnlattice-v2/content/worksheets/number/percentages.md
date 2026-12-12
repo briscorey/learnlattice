@@ -2,6 +2,7 @@
 title: "Percentages Worksheet Generator (Free, with Answers)"
 seo_title: "Percentages Worksheet Generator (Free, with Answers)"
 description: "Free percentages worksheet generator for Grades 6–7: percentage of an amount at bronze, silver and gold, from 10%, 25% and 50% to the build-up method, increase and decrease, finding the percentage, finding the whole and fraction, decimal and percentage conversions, with an answer key, colourful worked solutions and an online mode that marks as students type."
+seo_description: "Free percentages worksheet generator for Grades 6–7: percentages of amounts, increase and decrease, reverse percentages and conversions, with answers."
 date: 2026-12-08
 url: "/worksheets/number/percentages/"
 skill: "percentages"

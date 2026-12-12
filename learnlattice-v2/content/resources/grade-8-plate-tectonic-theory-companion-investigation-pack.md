@@ -34,8 +34,8 @@ related_concepts:
 global-contexts:
   - "Orientation in Space and Time"
 statement_of_inquiry: "Evidence of change in Earth systems reveals processes that operate across vast timescales."
-seo_title: "Seafloor Spreading Data Investigation: Grade 8 Plate Tectonics | MYP Science"
-seo_description: "Grade 8 plate tectonics investigation: calculate a spreading rate from magnetic stripe ages, compare it with GPS data and evaluate the evidence for plate tectonic theory."
+seo_title: "Seafloor Spreading Data: Plate Tectonics (Grade 8)"
+seo_description: "Grade 8 plate tectonics investigation: calculate a spreading rate from magnetic stripes, compare it with GPS data and evaluate the theory."
 teacher_moves:
   - title: "Units are the whole lesson"
     description: "Kilometres per million years sounds strange until students notice that 1 km per million years is exactly 1 mm per year. Let them discover the conversion before telling them."

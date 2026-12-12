@@ -101,7 +101,7 @@ journal_prompts:
   - "Is compound interest fair? Who benefits most from it: savers or borrowers? Explain."
 parent_summary: "Your child is investigating compound interest: how money grows when interest is earned on previous interest. They compared simple and compound growth, graphed both curves, and discovered why starting to save early matters so much. Ask them: would you rather have €1,000,000 today or €1 that doubles every day for 30 days?"
 seo_title: "Compound Interest Savings Race: MYP Criteria B and D (Grades 8–9)"
-seo_description: "Free MYP Mathematics investigation for Grade 8-9. Students compare simple and compound interest, graph exponential growth, and explore real-world financial applications."
+seo_description: "Free MYP maths investigation for Grades 8–9: compare simple and compound interest, graph exponential growth and explore real financial decisions."
 ---
 
 ## The Hook

@@ -105,7 +105,7 @@ journal_prompts:
   - "If you wanted a glow stick to last all night at a concert, what would you do? Why?"
   - "Why do car engines run hot? What would happen if they ran at room temperature?"
 parent_summary: "Your child investigated how temperature affects reaction rate by timing fizzing tablets at five different temperatures. They discovered that hotter water dramatically speeds up reactions and learned to explain this using particle theory: faster particles collide more often with more energy. Ask them: why do we refrigerate food?"
-seo_title: "Temperature and Reaction Rate | MYP Chemistry Grade 8-9 | Free Investigation"
+seo_title: "Temperature and Reaction Rate Investigation (Grades 8–9)"
 seo_description: "Free MYP Chemistry investigation for Grade 8-9. Students time reactions at 5 temperatures, graph the results, and explain using collision theory."
 summary_card:
   visual: reaction-rates

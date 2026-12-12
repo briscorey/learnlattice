@@ -30,8 +30,8 @@ related_concepts:
 global-contexts:
   - "Orientation in Space and Time"
 statement_of_inquiry: "Observing patterns in the cosmos reveals relationships that connect local and universal phenomena, but claims about distant worlds are only as strong as the evidence behind them."
-seo_title: "Planetary Data and Habitable Zones | TRAPPIST-1 | MYP Space Science Grade 9"
-seo_description: "Students calculate habitable zones for the Sun and TRAPPIST-1 from real data, test which planets could hold liquid water and argue which deserve telescope time."
+seo_title: "Habitable Zones and TRAPPIST-1: Planetary Data (Grade 9)"
+seo_description: "Students calculate habitable zones for the Sun and TRAPPIST-1 from real data and argue which planets could hold liquid water and deserve telescope time."
 teacher_moves:
   - title: "Start in our own solar system"
     description: "Students test the habitable zone idea on Venus, Earth and Mars first. Mars sits inside the zone but is frozen and nearly airless, which shows straight away that distance is not enough."

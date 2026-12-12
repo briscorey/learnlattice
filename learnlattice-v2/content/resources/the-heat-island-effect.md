@@ -126,7 +126,7 @@ btc_practices:
   - "Vertical Non-Permanent Surfaces"
   - "Thinking Tasks"
 seo_title: "The Heat Island Effect: MYP Criteria B, C and D (Grades 7–8)"
-seo_description: "Students measure temperatures across their school and local community (asphalt, grass, shade, buildings) to map urban heat islands, analyse patterns…"
+seo_description: "Students measure temperatures over asphalt, grass and shade to map urban heat islands, analyse the data and judge how town planning affects local climate."
 ---
 
 ## The Hook

@@ -107,7 +107,7 @@ journal_prompts:
   - "Where in everyday life do we use air resistance on purpose?"
   - "Galileo is said to have dropped balls from the Leaning Tower of Pisa. What would he have needed to control to make it a fair test?"
 parent_summary: "Your child is investigating whether heavier things fall faster. They dropped balls and paper cases, timed them with slow-motion video and compared the results with the Apollo 15 hammer and feather on the Moon. Ask them: why did four paper cases fall faster than one, when a heavy and a light ball landed together?"
-seo_title: "The Feather and the Hammer: Do Heavier Objects Fall Faster? Free-Fall Investigation | MYP Grades 7–8"
+seo_title: "Do Heavier Objects Fall Faster? Free-Fall (Grades 7–8)"
 seo_description: "The Feather and the Hammer: a free MYP forces investigation for Grades 7–8 on gravity, mass, weight and air resistance. Fair-test design, class fall-time data, Criteria A and B rubric, samples, answers and a Word pack."
 owner_review: true
 review_notes:

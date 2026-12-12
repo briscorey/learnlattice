@@ -48,7 +48,7 @@ teacher_moves:
 difficulty: "approaching"
 duration: "2 lessons"
 seo_title: "Where Does the Energy Go? | MYP Energy Transfer Investigation"
-seo_description: "Bouncing balls, warm hands and Sankey diagrams: a Grades 7-8 investigation into energy transfers and the conservation of energy, with MYP Criteria A and C tasks."
+seo_description: "Bouncing balls, warm hands and Sankey diagrams: a Grades 7–8 investigation into energy transfers and conservation of energy, with Criteria A and C tasks."
 timeline: '0-5 min: Ball drop hook; collect every answer. | 5-10 min: Hands-rubbing warm-up. | 10-30 min: Bounce investigation at five heights. | 30-40 min: Calculate the percentage kept at each bounce. | 40-50 min: Sankey diagram for the ball. | Lesson 2: Sankey diagrams for devices and Part C.'
 warmup: "Rub your hands together hard for 10 seconds. What do you feel? Where did that energy come from, and where will it go next?"
 misconceptions:

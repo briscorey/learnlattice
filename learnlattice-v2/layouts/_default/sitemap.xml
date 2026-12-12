@@ -11,6 +11,8 @@
     {{- if in .RelPermalink "/admin/" }}{{ $dominated = true }}{{ end -}}
     {{/* Skip pages that opt out with sitemap.disable (e.g. /search/) */}}
     {{- with .Params.sitemap }}{{ if .disable }}{{ $dominated = true }}{{ end }}{{ end -}}
+    {{/* Skip pages canonicalised to another URL (front matter canonical:) */}}
+    {{- if and .Params.canonical (ne (.Params.canonical | absURL) .Permalink) }}{{ $dominated = true }}{{ end -}}
     {{/* Skip shells and noindex pages: a noindexed URL must never be in the sitemap */}}
     {{- if partial "is-hidden.html" . }}{{ $dominated = true }}{{ end -}}
     {{/* Skip /pages/ list */}}
@@ -68,9 +70,13 @@
     {{- end }}
   </url>
     {{- $pg := . -}}
-    {{- range slice "worksheet" "slides" }}{{ with $pg.OutputFormats.Get . }}
+    {{- /* lab worksheet and slides: the clean URL Cloudflare serves (partial lab-sub-url.html), dated with the lab */ -}}
+    {{- range slice "worksheet" "slides" }}{{ with partial "lab-sub-url.html" (dict "page" $pg "format" . "abs" true) }}
   <url>
-    <loc>{{ .Permalink }}</loc>
+    <loc>{{ . }}</loc>
+    {{- if and (not $pg.Lastmod.IsZero) (not (now.Before $pg.Lastmod)) }}
+    <lastmod>{{ $pg.Lastmod.Format "2006-01-02T15:04:05-07:00" }}</lastmod>
+    {{- end }}
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

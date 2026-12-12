@@ -112,10 +112,6 @@
   ! X-Robots-Tag
   X-Robots-Tag: noindex, indexifembedded
 
-/revise/:name
-  ! X-Robots-Tag
-  X-Robots-Tag: noindex, indexifembedded
-
 # Data files used by search and tools
 /index.json
   ! X-Robots-Tag

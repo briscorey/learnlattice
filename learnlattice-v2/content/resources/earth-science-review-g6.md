@@ -26,7 +26,7 @@ global-contexts:
 statement_of_inquiry: "Change in Earth's environment can be understood through models of its internal structure and processes."
 game_url: "/games/revision/earth-science-g6.html?embed=1"
 seo_title: "MYP Earth Science Revision Quiz | Grade 6 | Free 50-Question Review"
-seo_description: "Free interactive MYP Grade 6 Earth Science revision quiz. 50 questions across 5 stages covering Earth's layers, convection, plate tectonics, continental drift, volcanoes, and earthquakes. Instant feedback."
+seo_description: "Free interactive MYP Grade 6 Earth science revision quiz: 50 questions on Earth's layers, plate tectonics, volcanoes and earthquakes, with feedback."
 revision: true
 lastmod: 2026-12-09
 ---

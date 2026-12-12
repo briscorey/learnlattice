@@ -2,6 +2,7 @@
 title: "Enhanced MYP Hub: Timeline, Changes and Tools (2028)"
 card_title: "The Enhanced MYP: timeline, changes and free tools"
 description: "Everything MYP Maths and Science teachers need for the Enhanced MYP: the confirmed 2028 timeline, what is reported to change (central idea, MYP Themes, new criteria), a criteria crosswalk and a statement-to-central-idea converter."
+seo_description: "The Enhanced MYP for maths and science teachers: the confirmed 2028 timeline, what is reported to change, a criteria crosswalk and a central idea tool."
 seo_title: "Enhanced MYP 2028: Timeline, Changes, Crosswalk & Converter"
 url: "/enhanced-myp/"
 layout: "hub"
