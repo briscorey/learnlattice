@@ -5,8 +5,8 @@
 
    Matching (FUN-02): whole words, or the start of a word for words of 3+ letters ("photo" finds photosynthesis,
    "eal" does not find "real"). Plural "s" is ignored. Single letters and digits only count inside "criterion B"
-   (or "criteria B and C") and "grade 7", which filter by the criterion and the grade. Every word must match; when
-   nothing matches them all, the pages that match most of them are shown.
+   (or "criteria B and C") and "grade 7", which filter by the criterion and the grade, or as whole words ("b").
+   Every word must match; when nothing matches them all, the pages that match most of them are shown.
    Ranking: exact title, then title words, then type and subject, then keywords, then the summary.
    Tested by tests/search.test.js (node), against a built index. */
 (function (root) {
@@ -66,7 +66,7 @@
       }
       if (/^(grade|grades|g|year)$/.test(w) && nx && /^([6-9]|1[0-2])$/.test(nx)) { grade = nx; i++; continue; }
       if (/^g[6-9]$/.test(w)) { grade = w.slice(1); continue; }
-      if (w.length < 2 || STOP.indexOf(' ' + w + ' ') > -1) continue;
+      if (STOP.indexOf(' ' + w + ' ') > -1) continue;
       toks.push(stem(w));
     }
     return { toks: toks, crit: crit, grade: grade, phrase: fold(q).replace(/[^a-z0-9]+/g, ' ').trim() };

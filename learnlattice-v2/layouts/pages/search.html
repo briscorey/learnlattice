@@ -30,28 +30,34 @@
           <h3>Type</h3>
           <div id="pf-filter-type"></div>
         </div>
-        <button class="pf-clear-btn" id="pfClear" style="display:none">Clear all filters</button>
+        <button type="button" class="pf-clear-btn" id="pfClear" style="display:none">Clear all filters</button>
       </aside>
 
-      {{/* MAIN RESULTS */}}
+      {{/* MAIN RESULTS: the status line and skeleton cards hold the space until the index arrives (PERF-04) */}}
       <div class="pf-results-area">
         <div class="pf-search-bar">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;color:var(--ink-muted)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="pfInput" class="pf-input" placeholder="Search resources, topics, subjects…" autocomplete="off" spellcheck="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false" style="flex-shrink:0;color:var(--ink-muted)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <label for="pfInput" class="sr-only">Search labs, worksheets, tasks and EAL units</label>
+          <input type="search" id="pfInput" class="pf-input" placeholder="Labs, worksheets, tasks, EAL units…" autocomplete="off" spellcheck="false" enterkeyhint="search">
         </div>
-        <div class="pf-status" id="pfStatus"></div>
-        <div class="pf-results" id="pfResults"></div>
+        <div class="pf-status" id="pfStatus" role="status" aria-live="polite">Loading the library…</div>
+        <div class="pf-results" id="pfResults" aria-busy="true">
+          {{- range seq 6 }}<div class="pf-skel" aria-hidden="true"></div>{{ end -}}
+        </div>
         <template id="pfEmptyArt">{{ partial "art.html" (dict "name" "search-empty" "class" "art-sm art-center" "page" .) }}</template>
       </div>
     </div>
 
-    <button class="pf-mobile-filter-btn" id="pfMobileToggle">Filters</button>
+    <button type="button" class="pf-mobile-filter-btn" id="pfMobileToggle" aria-controls="pfFilters" aria-expanded="false">Filters</button>
 
   </div>
 </section>
 
+{{/* Matching and ranking: static/js/search.js (shared with the header search dialog) */}}
+<script src="{{ partialCached "asset.html" "/js/search.js" "/js/search.js" }}" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+  var S = window.llSearch;
   var input = document.getElementById('pfInput');
   var resultsEl = document.getElementById('pfResults');
   var statusEl = document.getElementById('pfStatus');
@@ -59,22 +65,21 @@ document.addEventListener('DOMContentLoaded', function () {
   var mobileToggle = document.getElementById('pfMobileToggle');
   var filtersEl = document.getElementById('pfFilters');
   var PAGE = 30, shown = PAGE, items = [], active = {}, timer;
-
-  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  if (!S) { statusEl.textContent = 'Search could not load. Please refresh the page.'; return; }
+  var esc = S.esc;
   var facets = {
-    subject:   function (it) { return it.subjects || []; },
-    grade:     function (it) { return (it.year_levels || []).filter(function (g) { return /^Grade \d+$/.test(g); }); },
-    criterion: function (it) { return (it.tags || []).filter(function (t) { return /^Criterion [A-D]$/.test(t); }); },
-    type:      function (it) { return (it.resource_types && it.resource_types.length) ? it.resource_types : (it.url.indexOf('/blog/') === 0 ? ['Blog Post'] : []); }
+    subject:   function (it) { return it.subjects; },
+    grade:     function (it) { return it.grades.split('').map(function (g) { return 'Grade ' + g; }); },
+    criterion: function (it) { return it.crit.split('').map(function (c) { return 'Criterion ' + c; }); },
+    type:      function (it) { return it.type ? [it.type] : []; }
   };
-  var colours = { mathematics:'teal', biology:'sky', physics:'sky', chemistry:'rose', 'earth science':'amber', 'space science':'amber', ecology:'teal', science:'sky' };
 
   function buildFilters() {
     Object.keys(facets).forEach(function (key) {
       var box = document.getElementById('pf-filter-' + key); if (!box) return;
       var counts = {};
       items.forEach(function (it) { facets[key](it).forEach(function (v) { counts[v] = (counts[v] || 0) + 1; }); });
-      var vals = Object.keys(counts).sort(function (a, b) { return a.localeCompare(b, undefined, {numeric:true}); });
+      var vals = Object.keys(counts).sort(function (a, b) { return key === 'type' ? counts[b] - counts[a] || a.localeCompare(b) : a.localeCompare(b, undefined, {numeric:true}); });
       if (!vals.length) { box.closest('.pf-filter-group').style.display = 'none'; return; }
       vals.forEach(function (v) {
         var label = document.createElement('label');
@@ -93,34 +98,27 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     clearBtn.style.display = Object.keys(active).length ? '' : 'none';
   }
-  function score(it, words) {
-    if (!words.length) return 1;
-    var title = (it.title || '').toLowerCase(), rest = [(it.subjects || []).join(' '), (it.tags || []).join(' '), (it.year_levels || []).join(' '), (it.resource_types || []).join(' '), it.description || ''].join(' ').toLowerCase(), s = 0;
-    for (var i = 0; i < words.length; i++) {
-      var w = words[i];
-      if (title.indexOf(w) > -1) s += 10; else if (rest.indexOf(w) > -1) s += 3; else return 0;
-    }
-    return s;
+  function card(it, toks) {
+    var subject = it.subjects[0] || '', grades = S.gradeLabel(it.grades);
+    return '<a href="' + esc(it.url) + '" class="pf-result-card pf-tone-' + S.tone(it) + '">' + S.typeChip(it) +
+      (subject ? '<span class="pf-result-subject">' + esc(subject) + '</span>' : '') +
+      '<h3>' + S.mark(it.title, toks) + '</h3>' +
+      (it.desc ? '<p>' + S.mark(it.desc, toks) + '</p>' : '') +
+      (grades ? '<div class="pf-result-tags"><span class="pf-result-tag">' + esc(grades) + '</span></div>' : '') + '</a>';
   }
   function run() {
-    var words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    var hits = items.map(function (it) {
-      for (var k in active) { var vals = facets[k](it); if (!active[k].some(function (v) { return vals.indexOf(v) > -1; })) return null; }
-      var s = score(it, words); return s ? { it: it, s: s } : null;
-    }).filter(Boolean);
-    if (words.length) hits.sort(function (a, b) { return b.s - a.s; });
+    var q = input.value.trim(), p = S.parse(q);
+    var pool = items.filter(function (it) {
+      for (var k in active) { var vals = facets[k](it); if (!active[k].some(function (v) { return vals.indexOf(v) > -1; })) return false; }
+      return true;
+    });
+    var ranked = S.rank(pool, p), hits = ranked ? ranked.map(function (h) { return h.it; }) : (q ? [] : pool);
     var total = hits.length;
-    statusEl.textContent = total ? total + ' resource' + (total === 1 ? '' : 's') + ' found' : 'No resources match your filters';
-    if (!total) { var ea = document.getElementById('pfEmptyArt'); resultsEl.innerHTML = '<div class="pf-empty">' + (ea ? ea.innerHTML : '') + '<p>No resources match. Try removing a filter or changing your search.</p></div>'; return; }
-    resultsEl.innerHTML = hits.slice(0, shown).map(function (h) {
-      var it = h.it, subject = (it.subjects || [])[0] || '', type = facets.type(it)[0] || '', grades = facets.grade(it).slice(0, 2).join(', ');
-      var tone = colours[subject.toLowerCase()] || 'teal';
-      return '<a href="' + esc(it.url) + '" class="pf-result-card pf-tone-' + tone + '">' +
-        (subject ? '<span class="pf-result-subject">' + esc(subject) + '</span>' : '') +
-        '<h3>' + esc(it.title) + '</h3>' +
-        (it.description ? '<p>' + esc(it.description) + '</p>' : '') +
-        '<div class="pf-result-tags">' + (type ? '<span class="pf-result-tag">' + esc(type) + '</span>' : '') + (grades ? '<span class="pf-result-tag">' + esc(grades) + '</span>' : '') + '</div></a>';
-    }).join('');
+    resultsEl.removeAttribute('aria-busy');
+    statusEl.textContent = total ? (ranked && ranked.partial ? 'No page matches every word. ' : '') + total + ' result' + (total === 1 ? '' : 's') : 'No results';
+    try { history.replaceState(null, '', q ? '?q=' + encodeURIComponent(q) : location.pathname); } catch (e) {}
+    if (!total) { var ea = document.getElementById('pfEmptyArt'); resultsEl.innerHTML = '<div class="pf-empty">' + (ea ? ea.innerHTML : '') + '<p>Nothing matches. Try a topic (density, fractions), a type (lab, worksheet, game), or remove a filter.</p></div>'; return; }
+    resultsEl.innerHTML = hits.slice(0, shown).map(function (it) { return card(it, p.toks); }).join('');
     if (total > shown) {
       var more = document.createElement('button'); more.className = 'pf-clear-btn pf-more-btn'; more.type = 'button';
       more.textContent = 'Show more (' + (total - shown) + ' left)';
@@ -133,14 +131,14 @@ document.addEventListener('DOMContentLoaded', function () {
     readFilters(); shown = PAGE; run();
   });
   mobileToggle.addEventListener('click', function () {
-    filtersEl.classList.toggle('open');
-    mobileToggle.textContent = filtersEl.classList.contains('open') ? 'Apply filters' : 'Filters';
+    var open = filtersEl.classList.toggle('open');
+    mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mobileToggle.textContent = open ? 'Apply filters' : 'Filters';
   });
   input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { shown = PAGE; run(); }, 120); });
 
   var q = new URLSearchParams(location.search).get('q'); if (q) input.value = q;
-  statusEl.textContent = 'Loading resources…';
-  fetch('/index.json').then(function (r) { return r.json(); }).then(function (data) {
+  S.load().then(function (data) {
     items = data; buildFilters(); run();
   }).catch(function () { statusEl.textContent = 'Search could not load. Please refresh the page.'; });
 });
