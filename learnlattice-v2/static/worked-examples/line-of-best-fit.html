@@ -41,8 +41,10 @@ h1{font-size:1.4rem;background:linear-gradient(135deg,#0D9488,#14b8a6);-webkit-b
 .tip{margin-top:16px;padding:12px 16px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:8px;font-size:.78rem;color:#fbbf24;line-height:1.5}
 .tip strong{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;color:#f59e0b}
 </style>
+<style>.sp-main{display:flex;flex-direction:column;align-items:center;width:100%}@media print{.sp-main{display:block}}</style>
 </head>
 <body>
+<main class="sp-main">
 <h1>Drawing a Line of Best Fit</h1>
 <p class="subtitle">A straight line through the middle of scattered data, not connecting the dots.</p>
 <div class="example">
@@ -60,5 +62,6 @@ function load(i){ci=i;ri=0;document.getElementById('ptext').innerHTML=P[i].text;
 function next(){var s=P[ci].steps;if(ri>=s.length)return;var el=document.getElementById('s'+ri);el.classList.add('revealed','current');if(ri>0)document.getElementById('s'+(ri-1)).classList.remove('current');document.querySelectorAll('.pdot')[ri].classList.add('on');ri++;if(ri>=s.length){var b=document.getElementById('btn');b.textContent='\u2713 Complete \u2014 try another';b.className='btn-next done';b.onclick=function(){load((ci+1)%P.length)}}}
 load(0);
 </script>
+</main>
 </body>
 </html>

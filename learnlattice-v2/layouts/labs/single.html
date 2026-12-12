@@ -10,7 +10,7 @@
     {{ with .Params.criteria }}<span>MYP Criteria {{ delimit . " and " }}</span>{{ end }}
   </div>
 </section>
-<main class="labs-main">
+<div class="labs-main">
   {{ partial "eal/support-panel.html" . }}
   <section class="lab-mission" id="explore" aria-label="Your mission">
     <div class="lm-q"><span class="lm-tag">Your mission</span><p>{{ .Params.question }}</p></div>
@@ -69,7 +69,7 @@
     <p><b>For teachers:</b> these labs are free, ad-free and built by one classroom teacher. If they helped your lesson, you can help keep them going.</p>
     <a class="sup-btn sup-btn-small" href="/support/">{{ partial "icon.html" "heart" }} Support the labs</a>
   </aside>
-</main>
+</div>
 {{ partial "eal/glossary.html" (dict "page" . "scope" ".labs-hero > p,.labs-main") }}
 {{ end }}
 {{ define "scripts" }}

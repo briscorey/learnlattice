@@ -1,8 +1,9 @@
 {{/*
   header.html
   ─────────────────────────────────────────────────────────────
-  Renders site nav. Dropdowns with .mega=true become mega-menu
-  card grids (keyboard accessible via JS in baseof.html).
+  Renders site nav. Each dropdown is a disclosure: the top link has
+  aria-expanded + aria-controls, the panel is a plain div. Keyboard,
+  mobile focus trap and Escape: static/js/nav.js.
 */}}
 {{ $dropdowns := newScratch }}
 {{ range .Site.Params.nav_dropdowns }}
@@ -34,7 +35,7 @@
       type="button"
       aria-expanded="false"
       aria-controls="site-menu"
-      aria-label="Toggle navigation"
+      aria-label="Open navigation"
     >
       <span></span>
       <span></span>
@@ -56,16 +57,13 @@
       {{ end }}
       {{ $hasDropdown := gt (len $items) 0 }}
 
-      <li
-        class="nav-item{{ if $hasDropdown }} has-dropdown{{ end }}"
-        role="none"
-      >
+      <li class="nav-item{{ if $hasDropdown }} has-dropdown{{ end }}">
         <a
           href="{{ .URL }}"
           class="nav-link{{ if or ($.IsMenuCurrent "main" .) (eq $.RelPermalink .URL) }} active{{ end }}"
           {{ if $hasDropdown }}
-            aria-haspopup="true"
             aria-expanded="false"
+            aria-controls="nav-menu-{{ .Identifier }}"
             id="nav-btn-{{ .Identifier }}"
           {{ end }}
         >
@@ -81,18 +79,15 @@
         <div
           class="nav-dropdown{{ if $isMega }} nav-mega{{ end }}{{ if $feature }} nav-dropdown--feature{{ end }}"
           data-key="{{ .Identifier }}"
-          role="region"
-          aria-labelledby="nav-btn-{{ .Identifier }}"
           id="nav-menu-{{ .Identifier }}"
         >
           {{ if $isMega }}
           {{/* ── Mega-menu: icon + title + desc card grid ── */}}
-          <div class="nav-mega-grid" role="list">
+          <div class="nav-mega-grid">
             {{ range $items }}
             <a
               class="nav-mega-card"
               href="{{ .url }}"
-              role="listitem"
               tabindex="-1"
             >
               {{ with .icon }}
