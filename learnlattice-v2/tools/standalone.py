@@ -21,7 +21,7 @@ build verbatim, so Hugo cannot version their assets. This tool does it for them,
     hub/label (optional): the hub page this page belongs to, shown after the logo and in the footer. Add
     art="1" to lls-head on a page with a spot slot (links /css/art.css).
 
-With no FILES it scans every static/**/*.html. --check changes nothing and exits 1 when a file is out of date
+With no FILES it scans every static/**/*.html that uses the kit (has an <!--lls- marker); --all scans every page. --check changes nothing and exits 1 when a file is out of date
 (tests/standalone.test.py runs it in CI).
 """
 import glob
@@ -35,7 +35,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATIC = os.path.join(ROOT, "static")
 ART = os.path.join(ROOT, "layouts", "partials", "art")
 
-URL_RE = re.compile(r"(?P<path>/(?:css/[\w./-]+\.css|js/[\w./-]+\.js|icons/v/[\w-]+\.svg))(?P<q>\?v=[0-9a-f]*)?(?=[#\"')\s])")
+URL_RE = re.compile(r"(?<=[\"'(=])(?P<path>/(?:css/[\w./-]+\.css|js/[\w./-]+\.js|icons/v/[\w-]+\.svg))(?P<q>\?v=[0-9a-f]*)?(?=[#\"')\s])")
 SPOT_RE = re.compile(r"<!--lls-spot (?P<args>[^>]*?)-->(?P<body>.*?)<!--/lls-spot-->", re.S)
 _hash_cache = {}
 SHELL_RE = re.compile(r"<!--lls-(?P<kind>head|bar|foot)(?P<args>[^>]*?)-->(?P<body>.*?)<!--/lls-(?P=kind)-->", re.S)
@@ -134,6 +134,8 @@ def main(argv):
     files = [a for a in argv if not a.startswith("--")]
     if not files:
         files = sorted(glob.glob(os.path.join(STATIC, "**", "*.html"), recursive=True))
+        if "--all" not in argv:
+            files = [f for f in files if "<!--lls-" in open(f, encoding="utf-8").read()]
     stale = []
     for f in files:
         with open(f, encoding="utf-8") as fh:
