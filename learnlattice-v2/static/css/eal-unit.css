@@ -68,6 +68,8 @@ html.dark .eu-chip[class*="eu-chip-t"][aria-pressed="true"]{color:#0f172a}
 /* ───────── toolbar ───────── */
 .eu-tools{position:relative;margin-top:-24px;z-index:2}
 .eu-tools-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px 28px;background:var(--eu-card);border:1px solid var(--eu-line);border-radius:20px;padding:18px 22px;box-shadow:0 14px 40px rgba(13,78,74,.10)}
+/* No body margin any more (DES-01): keep the card off the window edges */
+@media (max-width:1270px){.eu-tools-inner{margin-left:12px;margin-right:12px}}
 html.dark .eu-tools-inner{box-shadow:0 14px 40px rgba(0,0,0,.4)}
 .eu-lang{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .eu-lang-fallback{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px}

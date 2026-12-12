@@ -203,7 +203,7 @@ html.dark .ws-check{color:#141c26}
 .ws-pack{margin-top:22px;padding:22px 24px;border-radius:22px;background:linear-gradient(135deg,var(--frac-w),var(--alg-w));border:2px solid var(--frac)}
 .ws-pack h3{font-family:'Fraunces',serif;font-size:24px;margin:10px 0 6px}
 .ws-pack p{margin:0 0 14px;color:var(--mh-muted)}
-.ws .newsletter-cta{margin-top:56px}
+.ws .newsletter-cta{margin:56px max(12px,calc(50% - 600px))}
 
 /* ── Hub ───────────────────────────────────────── */
 .ws-hub-sec{margin-top:44px}
@@ -251,11 +251,12 @@ html.dark .ws-how li::before{color:#141c26}
 }
 @media (prefers-reduced-motion:reduce){.ws-card,.ws-rel,.ws-btn,.ws-lvbtn,.ws-online-link{transition:none}}
 
-/* ── Print: only the sheets built into #ws-print-root ── */
+/* ── Print: only the sheets built into #ws-print-root (generator pages; online pages have none and print as they are) ── */
 #ws-print-root{display:none}
 @media print{
-  body>*:not(#ws-print-root){display:none!important}
+  body:has(#ws-print-root)>*:not(#ws-print-root){display:none!important}
   html,body{background:#fff!important}
+  .ws-score,.ws-on-tools,.ws-on-foot{display:none!important}
   #ws-print-root{display:block;color:#000}
   #ws-print-root .ws-sheet{--u:10pt;padding:0;min-height:236mm;break-after:page;page-break-after:always;color:#000}
   #ws-print-root .ws-sheet:last-child{break-after:auto;page-break-after:auto}

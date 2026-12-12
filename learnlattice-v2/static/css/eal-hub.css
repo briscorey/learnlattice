@@ -39,6 +39,8 @@ html.dark .eh{
     linear-gradient(135deg,#FFF8EE,#F1F7FD);
   border:1px solid rgba(31,111,178,.12)}
 .eh-hero.eh-wrap{padding-left:48px;padding-right:48px;max-width:1200px}
+/* No body margin any more (DES-01): keep the hero off the window edges where it is wider than the window */
+@media (max-width:1330px){.eh-hero.eh-wrap{margin-left:12px;margin-right:12px}}
 html.dark .eh-hero{background:
     radial-gradient(circle at 10% 15%,rgba(243,154,196,.14),transparent 40%),
     radial-gradient(circle at 92% 10%,rgba(140,189,235,.16),transparent 44%),
