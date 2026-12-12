@@ -3,22 +3,22 @@ pages:
   acids-bases-and-neutralisation-investigation: chemistry--testtube-pipette-flame
   adaptation-and-natural-selection-case-study: biology--dna-footprint-microscope
   btc-always-sometimes-never: maths--abacus-number-line-sigma
-  btc-area-vs-perimeter: geometry--triangle-right-ruler-cube
+  btc-area-vs-perimeter: geometry--cube-ruler-protractor
   btc-crossing-the-river: algebra--abacus-number-line-brackets
   btc-four-consecutive-numbers: algebra--sigma-puzzle-brackets
   btc-how-many-squares-on-a-chessboard: geometry--abacus-number-line-sequence
   btc-nim-game: maths--abacus-number-line-sigma
-  btc-painting-the-cube: geometry--triangle-right-ruler-shapes
+  btc-painting-the-cube: geometry--shapes-diamond-cube
   btc-the-broken-calculator: maths--abacus-number-line-graph
   btc-the-locker-problem: maths--abacus-number-line-sigma
   btc-the-prison-problem: algebra--layers-graph-abacus
-  btc-the-rope-around-the-earth: geometry--triangle-right-ruler-circle-pi
+  btc-the-rope-around-the-earth: geometry--circle-pi-compass-draw-brackets
   btc-the-tax-collector: maths--percent-calculator-abacus
   btc-the-water-jug-problem: maths--abacus-number-line-sigma
   build-a-volcano: earth--volcano-rock-layers-globe
   camping-stove-fuels-criterion-c: chemistry--flame-flask-thermometer
   can-you-find-a-planet: space--planet-star-telescope
-  catalase-and-temperature-criterion-c: biology--thermometer-flame-histogram
+  catalase-and-temperature-criterion-c: biology--thermometer-flame-graph
   cell-explorer-game: biology--plant-cell-microscope-cell
   cell-systems-and-microscopy-inquiry: biology--plant-cell-microscope-cell
   change-classifier-game: science--testtube-pipette-flame
@@ -28,18 +28,18 @@ pages:
   criterion-a-exemplar-biology-systems: biology--heart-organ-stopwatch-checklist
   criterion-a-exemplar-particle-theory: chemistry--drop-scales-particles
   criterion-b-assessment-bouncing-ball: physics--thermometer-flame-checklist
-  criterion-b-assessment-data-investigation: statistics--dice-pair-spinner-histogram
+  criterion-b-assessment-data-investigation: statistics--histogram-chart-clipboard
   criterion-b-assessment-experimental-science: chemistry--checklist-pen-flask
-  criterion-b-assessment-geometric-investigation: geometry--angle-protractor-triangle-right
+  criterion-b-assessment-geometric-investigation: geometry--angle-protractor-checklist
   criterion-b-assessment-number-patterns: algebra--sequence-dots-brackets
   criterion-b-assessment-plant-growth: biology--seedling-sun-leaf
-  criterion-b-assessment-statistical-claims: statistics--dice-pair-spinner-histogram
+  criterion-b-assessment-statistical-claims: statistics--chart-magnifier-histogram
   criterion-b-exemplar-bouncing-ball: physics--thermometer-flame-checklist
   criterion-b-exemplar-geometric-growth: geometry--layers-graph-brackets
-  criterion-b-exemplar-geometry: geometry--triangle-right-ruler-circle-pi
+  criterion-b-exemplar-geometry: geometry--circle-pi-compass-draw-checklist
   criterion-b-exemplar-number-patterns: algebra--sequence-dots-brackets
   criterion-b-exemplar-plant-growth: biology--seedling-sun-leaf
-  criterion-b-exemplar-statistics: statistics--dice-pair-spinner-histogram
+  criterion-b-exemplar-statistics: statistics--chart-magnifier-histogram
   criterion-c-exemplar-lab-report: science--checklist-pen-beaker
   criterion-c-exemplar-math-argument: algebra--brackets-variable-x-checklist
   criterion-d-exemplar-ecosystem-impact: ecology--bee-tree-bird
@@ -48,7 +48,7 @@ pages:
   dead-or-alive-biology-investigation: biology--plant-cell-microscope-cell
   density-and-floating-investigation: physics--drop-scales-particles
   density-dash-game: science--drop-scales-cube
-  designing-a-tiny-house: geometry--ratio-map-triangle-right
+  designing-a-tiny-house: geometry--ratio-map-cube
   dissolving-sugar-criterion-c: chemistry--particles-molecule-histogram
   does-the-starting-number-matter: algebra--histogram-chart-clipboard
   earth-science-review-g6: earth--earthquake-globe-volcano
@@ -56,7 +56,7 @@ pages:
   ecosystem-energy-and-biodiversity-study: ecology--thermometer-flame-bee
   electricity-and-circuits-investigation: physics--circuit-battery-bulb
   energy-transfer-investigation: physics--force-spring-weight
-  estimating-crowd-sizes: geometry--abacus-number-line-triangle-right
+  estimating-crowd-sizes: geometry--abacus-number-line-cube
   exercise-and-heart-rate-criterion-c: biology--heart-organ-stopwatch-histogram
   factor-frenzy-game: algebra--sigma-puzzle-brackets
   filter-layer-order-criterion-c: chemistry--funnel-filter-drop
@@ -75,8 +75,8 @@ pages:
   grade-6-schoolyard-ecosystem-investigation: ecology--bee-tree-bird
   grade-6-seed-race-investigation: biology--stopwatch-footprint-seedling
   grade-6-solar-system-and-scale-companion-investigation-pack: space--planet-star-telescope
-  grade-6-survey-your-school-investigation: statistics--dice-pair-spinner-histogram
-  grade-6-tessellation-explorer-investigation: geometry--angle-protractor-triangle-right
+  grade-6-survey-your-school-investigation: statistics--clipboard-pie-histogram
+  grade-6-tessellation-explorer-investigation: geometry--angle-protractor-shapes
   grade-7-earths-dynamic-crust-companion-investigation-pack: earth--flame-flask-earthquake
   grade-7-ecosystems-and-evolution-companion-investigation-pack: ecology--dna-footprint-seedling
   grade-7-electromagnetism-and-circuits-companion-lab: physics--circuit-battery-bulb
@@ -86,9 +86,9 @@ pages:
   grade-8-human-impact-investigation: ecology--bee-tree-bird
   grade-8-light-and-optical-systems-companion-lab: physics--ray-prism-lens
   grade-8-matter-cycle-and-kinetic-theory-companion-investigation-pack: chemistry--particles-molecule-thermometer
-  grade-8-plate-tectonic-theory-companion-investigation-pack: earth--earthquake-globe-volcano
+  grade-8-plate-tectonic-theory-companion-investigation-pack: earth--earthquake-globe-histogram
   grade-8-reaction-rates-temperature: chemistry--flame-flask-particles
-  grade-8-scatter-graphs-investigation: statistics--dice-pair-spinner-scatter
+  grade-8-scatter-graphs-investigation: statistics--scatter-ruler-histogram
   grade-9-atomic-theory-and-periodic-patterns-companion-investigation-pack: chemistry--atom-molecule-sequence
   grade-9-cell-division-and-reproduction-companion-investigation-pack: biology--plant-cell-microscope-cell
   grade-9-electric-principles-and-energy-companion-lab: physics--circuit-battery-bulb
@@ -98,18 +98,18 @@ pages:
   heat-transfer-investigation: physics--particles-molecule-thermometer
   how-do-we-know-stars-space-investigation: space--ray-prism-lens
   how-far-is-a-light-year: space--ray-prism-lens
-  how-many-fish-in-the-lake: statistics--dice-pair-spinner-fish
+  how-many-fish-in-the-lake: statistics--fish-magnifier-ratio
   how-many-grains-of-rice: maths--layers-graph-abacus
   idu-body-in-motion: statistics--histogram-chart-clipboard
   idu-disease-detectives: statistics--dice-pair-spinner-histogram
-  idu-earthquake-risk-mapping: statistics--dice-pair-spinner-histogram
+  idu-earthquake-risk-mapping: statistics--histogram-chart-clipboard
   idu-sound-and-harmony: maths--fraction-pie-ratio
-  idu-sustainable-packaging-design: geometry--triangle-right-ruler-cube
-  idu-water-quality-investigation: statistics--dice-pair-spinner-histogram
-  impossible-shapes-geometry-investigation: geometry--angle-protractor-triangle-right
+  idu-sustainable-packaging-design: geometry--cube-ruler-recycle
+  idu-water-quality-investigation: statistics--histogram-chart-clipboard
+  impossible-shapes-geometry-investigation: geometry--angle-protractor-circle-pi
   instant-cold-pack-challenge: chemistry--flame-flask-thermometer
   investigating-biodiversity-in-two-habitats: ecology--bee-tree-bird
-  investigating-circle-measurements: geometry--ratio-map-triangle-right
+  investigating-circle-measurements: geometry--ratio-map-circle-pi
   investigating-golden-ratio-in-nature: statistics--histogram-chart-clipboard
   investigating-indicators-and-ph: chemistry--testtube-pipette-flask
   investigating-linear-growth-patterns: algebra--parabola-coordinate-grid-sequence
@@ -117,24 +117,24 @@ pages:
   investigating-quadratic-patterns: algebra--parabola-coordinate-grid-sequence
   investigating-simultaneous-equations-through-balances: algebra--balance-equals-brackets
   is-e10-petrol-greener-criterion-d: chemistry--thermometer-flame-checklist
-  is-our-school-canteen-healthy: statistics--dice-pair-spinner-histogram
+  is-our-school-canteen-healthy: statistics--clipboard-pie-histogram
   is-there-life-on-other-planets: space--planet-star-telescope
   is-this-die-cheating-probability-investigation: statistics--dice-pair-spinner-histogram
   is-this-game-fair: statistics--dice-pair-spinner-histogram
-  is-your-streaming-habit-sustainable: statistics--dice-pair-spinner-histogram
+  is-your-streaming-habit-sustainable: statistics--thermometer-graph-histogram
   keep-it-hot-insulation-challenge: physics--thermometer-flame-checklist
   light-and-shadows-investigation: physics--ray-prism-lens
   lunchbox-detectives-food-tests-challenge: biology--cup-testtube-checklist
   magnetism-and-fields-investigation: physics--magnet-magnet-field-force
   magnets-at-the-recycling-centre-criterion-d: physics--magnet-magnet-field-recycle
-  mapping-our-school: geometry--ratio-map-triangle-right
+  mapping-our-school: geometry--ratio-map-protractor
   measuring-cells-microscope-criterion-c: biology--plant-cell-microscope-cell
   metal-league-table-reactivity-criterion-c: chemistry--flame-flask-histogram
   modelling-taxi-fares: algebra--histogram-chart-clipboard
   mystery-fireworks-flame-test-challenge: chemistry--checklist-pen-flask
   noise-next-to-the-school-criterion-d: physics--sound-wave-checklist
   nutrition-labels-do-the-numbers-add-up: maths--percent-fraction-pie
-  pandemic-math-modeling-disease-transmission: statistics--histogram-chart-clipboard
+  pandemic-math-modeling-disease-transmission: statistics--histogram-sigma-chart
   particle-party-game: science--particles-molecule-beaker
   pattern-lab-game: algebra--sequence-dots-brackets
   pea-plant-ratios-criterion-c: biology--dna-footprint-seedling
@@ -146,7 +146,7 @@ pages:
   probability-lab-game: statistics--dice-pair-spinner-histogram
   ratio-recipe-investigation: maths--fraction-pie-ratio
   reaction-rates-and-collision-theory-lab: chemistry--flame-flask-testtube
-  reading-climate-data-idu: statistics--dice-pair-spinner-histogram
+  reading-climate-data-idu: statistics--thermometer-graph-histogram
   reading-every-babys-genome-criterion-d: biology--dna-footprint-checklist
   reading-rocks-earth-science-investigation: earth--earthquake-globe-rock-layers
   resistance-of-a-wire-criterion-c: physics--circuit-battery-bulb
@@ -158,7 +158,7 @@ pages:
   stretching-a-spring-criterion-c: physics--force-spring-weight
   summative-criterion-a-fractions-decimals-percentages: maths--percent-fraction-pie
   summative-criterion-b-growing-garden-sequences: algebra--parabola-coordinate-grid-sequence
-  summative-criterion-c-screen-time-data: statistics--dice-pair-spinner-histogram
+  summative-criterion-c-screen-time-data: statistics--clipboard-pie-clock
   summative-criterion-d-school-market-percentages: maths--percent-calculator-abacus
   superbugs-antibiotic-resistance-criterion-d: biology--dna-footprint-checklist
   tectonic-puzzle-game: earth--earthquake-globe-puzzle
@@ -180,7 +180,7 @@ pages:
   the-invisible-thread-ecology-investigation: ecology--bee-tree-bird
   the-mathematics-of-gerrymandering: statistics--histogram-chart-clipboard
   the-million-dollar-question-number-sense: maths--abacus-number-line-graph
-  the-misleading-graph-statistics-investigation: statistics--dice-pair-spinner-fish
+  the-misleading-graph-statistics-investigation: statistics--fish-magnifier-dice-pair
   the-mobile-phone-plan-problem: algebra--histogram-chart-clipboard
   the-monty-hall-problem: statistics--dice-pair-spinner-histogram
   the-number-line-walk: maths--number-line-plus-minus-abacus
@@ -189,17 +189,17 @@ pages:
   the-pendulum-clock-challenge: physics--pendulum-stopwatch-force
   the-pendulum-question: physics--pendulum-stopwatch-magnet
   the-pizza-problem: geometry--ratio-map-sigma
-  the-plastic-audit: statistics--dice-pair-spinner-histogram
+  the-plastic-audit: statistics--histogram-chart-clipboard
   the-population-crash: ecology--bee-tree-bird
   the-power-of-doubling: algebra--percent-calculator-layers
-  the-reaction-time-experiment: statistics--dice-pair-spinner-histogram
+  the-reaction-time-experiment: statistics--histogram-chart-clipboard
   the-robot-race-forces-challenge: physics--force-spring-weight
   the-rusting-race: chemistry--flame-flask-stopwatch
-  the-savings-goal-calculator: maths--percent-calculator-abacus
+  the-savings-goal-calculator: maths--histogram-sigma-percent
   the-scaling-investigation: geometry--ratio-map-sigma
   the-scrapyard-electromagnet: physics--magnet-magnet-field-checklist
-  the-shadow-stick: geometry--angle-protractor-triangle-right
-  the-sleep-investigation: statistics--dice-pair-spinner-histogram
+  the-shadow-stick: geometry--angle-protractor-ray
+  the-sleep-investigation: statistics--clock-histogram-chart
   the-staircase-problem-algebra-investigation: algebra--parabola-coordinate-grid-sequence
   the-sugar-detectives-criterion-d: biology--cup-testtube-checklist
   the-sunrise-drink-diffusion-challenge: chemistry--particles-molecule-checklist
@@ -212,13 +212,13 @@ pages:
   three-act-the-shrinking-photo: geometry--fraction-pie-ratio
   three-act-the-ticket-price: algebra--percent-calculator-layers
   three-act-the-water-tank: algebra--ratio-map-abacus
-  transform-game: geometry--triangle-right-ruler-shapes
+  transform-game: geometry--shapes-diamond-ray
   understand-compound-interest: maths--percent-calculator-abacus
   understand-expanding-brackets: geometry--cube-ruler-brackets
   understand-factorising-expressions: geometry--sigma-puzzle-cube
   understand-fractions-decimals-and-percentages: maths--percent-fraction-pie
   understand-index-laws: statistics--dice-pair-spinner-layers
-  understand-scatter-graphs: statistics--dice-pair-spinner-scatter
+  understand-scatter-graphs: statistics--scatter-ruler-histogram
   understand-standard-form: algebra--layers-graph-abacus
   understand-trigonometric-ratios: geometry--ratio-map-angle
   warm-homes-for-winter-criterion-d: physics--thermometer-flame-checklist

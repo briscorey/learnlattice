@@ -109,10 +109,15 @@ TOPIC_SCI = [
 
 # maths topics (tried first on maths pages, after the science list elsewhere)
 TOPIC_MATHS = [
-    (r"probab|chance|dice|spinner|monty|game fair", ["dice-pair", "spinner"]),
+    (r"scatter|correlation|armspan", ["scatter", "ruler"]),
     (r"fish|sampling|capture", ["fish", "magnifier"]),
-    (r"scatter|correlation", ["scatter", "ruler"]),
-    (r"statistic|survey|data|mean|median|graph|misleading|claim", ["histogram", "chart", "clipboard"]),
+    (r"probab|chance|dice|spinner|monty|game fair", ["dice-pair", "spinner"]),
+    (r"misleading|claim|advert", ["chart", "magnifier"]),
+    (r"survey|questionnaire|canteen|taste", ["clipboard", "pie"]),
+    (r"sleep|screen time|habit", ["clock", "histogram"]),
+    (r"mean|median|average|spread", ["histogram", "sigma"]),
+    (r"climate|temperature", ["thermometer", "graph"]),
+    (r"statistic|data|graph", ["histogram", "chart", "clipboard"]),
     (r"compound interest|savings|money|budget|financ|tax|price|ticket|phone plan|discount|currency", ["percent",
                                                                                                        "calculator"]),
     (r"percent", ["percent"]),
@@ -163,8 +168,9 @@ def plan(slug, fm, ids):
     skey = subject_key(fm)
     tones, base = SUBJECT[skey]
     hay = " ".join([str(fm.get("title", "")), str(fm.get("math_topic", ""))] +
-                   [str(t) for t in (fm.get("tags") or []) if not str(t).startswith(("Criterion", "Grade", "MYP"))])
-    hay = hay.lower()
+                   [str(t) for t in (fm.get("tags") or [])
+                    if not str(t).startswith(("Criterion", "Grade", "MYP")) and "&" not in str(t)])
+    hay = hay.lower()  # strand tags ("Statistics & Probability") only pick the branch, not the icons
     icons = []
     maths = skey in ("mathematics", "algebra", "geometry", "statistics")
     for pat, ic in (TOPIC_MATHS + TOPIC_SCI if maths else TOPIC_SCI + TOPIC_MATHS):
