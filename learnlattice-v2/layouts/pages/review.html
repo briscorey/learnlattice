@@ -5,93 +5,86 @@
   CLI twin: python3 tools/review_status.py. check_built (19) checks it lists exactly the pages in the source.
   Below the queue, the Flagship gap (partials/flagship-gap.html) from data/page_scores.yaml (tools/page_score.py).
 */ -}}
-{{ define "head" }}
+{{ define "head" }}{{ partial "art-css.html" . }}
 <style>
-.rq{--rq-ink:#1e1b4b;max-width:1080px;margin:0 auto;padding:1.5rem 1rem 4rem;color:var(--rq-ink);font-size:1rem}
+.rq{--rq-ink:var(--ink-pen,#1F2A2E);--rq-paper:var(--paper,#FBF6EC);--rq-deep:var(--paper-deep,#F4ECDC);--rq-muted:color-mix(in srgb,var(--rq-ink) 72%,var(--rq-paper));max-width:1080px;margin:0 auto;padding:1.5rem 1rem 4rem;color:var(--rq-ink);font-size:1rem}
 .rq a{color:inherit}
-.rq-hero{border-radius:28px;padding:2rem 1.6rem 1.6rem;color:#fff;background:linear-gradient(120deg,#ec4899 0%,#f97316 22%,#eab308 42%,#22c55e 62%,#06b6d4 80%,#8b5cf6 100%);box-shadow:0 14px 40px -18px #7c3aed}
-.rq-hero h1{margin:0;font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18)}
-.rq-hero p{margin:.5rem 0 0;font-size:1.1rem;font-weight:600;text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.rq-hero,.fg-hero{border-radius:4px;padding:2rem 1.6rem 1.6rem;color:var(--rq-ink);background:var(--rq-paper);border:2px solid var(--rq-ink);box-shadow:8px 8px 0 var(--wash-blue,#A6CBEE)}
+.rq-hero h1{margin:0;font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.1;color:var(--rq-ink)}
+.rq-hero p{margin:.5rem 0 0;font-size:1.1rem;font-weight:600}
 .rq-big{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
-.rq-big span{background:rgba(255,255,255,.95);color:var(--rq-ink);border-radius:999px;padding:.35rem .9rem;font-weight:800}
-.rq-bar{display:flex;height:30px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.55);margin-top:1.2rem;border:3px solid #fff}
+.rq-big span{background:var(--rq-deep);color:var(--rq-ink);border:1.5px solid var(--rq-ink);border-radius:999px;padding:.35rem .9rem;font-weight:800}
+.rq-bar{display:flex;height:30px;border-radius:999px;overflow:hidden;background:var(--rq-deep);margin-top:1.2rem;border:2px solid var(--rq-ink)}
 .rq-bar i{display:block;height:100%}
-.rq-bar .rq-done{background:repeating-linear-gradient(45deg,#16a34a 0 12px,#22c55e 12px 24px)}
+.rq-bar .rq-done{background:var(--wash-green,#ADDCB9)}
 .rq-key{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:.6rem;font-size:.9rem;font-weight:700}
-.rq-key b{display:inline-block;width:.85em;height:.85em;border-radius:3px;margin-right:.3em;vertical-align:-.05em;border:2px solid #fff}
-.rq-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;margin:1.4rem 0}
-.rq .rq-tile{display:block;position:static;border-radius:20px;padding:.9rem 1rem;color:#fff;text-decoration:none;background:var(--c);box-shadow:0 8px 0 -3px color-mix(in srgb,var(--c) 60%,#000)}
-.rq .rq-tile:hover{transform:translateY(-2px)}
-.rq-tile strong{color:#fff;display:block;font-size:2.2rem;line-height:1}
+.rq-key b{display:inline-block;width:.85em;height:.85em;border-radius:3px;margin-right:.3em;vertical-align:-.05em;border:1.5px solid var(--rq-ink)}
+.rq-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.9rem;margin:1.4rem 0}
+.rq .rq-tile{display:block;position:static;border-radius:4px;padding:.9rem 1rem;color:var(--rq-ink);text-decoration:none;background:var(--rq-paper);border:1.5px solid var(--rq-ink);border-top:6px solid var(--c);box-shadow:5px 5px 0 color-mix(in srgb,var(--c) 30%,transparent);transition:transform .18s}
+.rq .rq-tile:hover{transform:translate(-1px,-2px)}
+.rq-tile strong{color:var(--rq-ink);display:block;font-family:'Fraunces',serif;font-size:2.2rem;line-height:1}
 .rq-tile span{font-weight:700;font-size:.92rem}
-.rq-tile.rq-zero{opacity:.45}
-.rq-how{border:3px dashed #8b5cf6;background:#f5f3ff;border-radius:22px;padding:1rem 1.2rem;margin:1.2rem 0}
+.rq-tile.rq-zero{opacity:.5}
+.rq-how{border:2px dashed var(--rq-muted);background:var(--rq-deep);border-radius:4px;padding:1rem 1.2rem;margin:1.2rem 0}
 .rq-how h2{margin:0 0 .4rem;font-size:1.25rem}
 .rq-how ol{margin:.2rem 0 .3rem 1.2rem;padding:0}
 .rq-how li{margin:.3rem 0}
-.rq code{background:#1e1b4b;color:#fde68a;border-radius:8px;padding:.1rem .45rem;font-size:.86em;word-break:break-all}
+.rq code{background:var(--rq-deep);color:var(--rq-ink);border:1px solid color-mix(in srgb,var(--rq-ink) 25%,transparent);border-radius:4px;padding:.05rem .4rem;font-size:.86em;word-break:break-all}
 .rq-grp{margin-top:2rem}
-.rq-grp>h2{display:flex;align-items:center;gap:.6rem;font-size:1.45rem;margin:0 0 .7rem;padding:.55rem 1rem;border-radius:16px;color:#fff;background:var(--c)}
-.rq-grp>h2 .rq-n{margin-left:auto;background:#fff;color:var(--c);border-radius:999px;padding:.05rem .7rem;font-size:1.1rem}
-.rq-list{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
-.rq-item{background:#fff;border-radius:18px;padding:.85rem 1rem;border:2px solid color-mix(in srgb,var(--c) 35%,#fff);border-left:10px solid var(--c);box-shadow:0 4px 14px -10px var(--c)}
+.rq-grp>h2{display:flex;align-items:center;gap:.6rem;font-size:1.45rem;margin:0 0 .8rem;padding:.4rem .2rem .4rem .8rem;color:var(--rq-ink);background:none;border-left:8px solid var(--c);border-bottom:2px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.rq-grp>h2 .rq-n{margin-left:auto;background:var(--rq-paper);color:var(--rq-ink);border:1.5px solid var(--c);border-radius:999px;padding:.05rem .7rem;font-size:1.1rem}
+.rq-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.rq-item{background:var(--rq-paper);border-radius:4px;padding:.85rem 1rem;border:1.5px solid color-mix(in srgb,var(--rq-ink) 55%,transparent);border-left:8px solid var(--c);box-shadow:4px 4px 0 color-mix(in srgb,var(--c) 22%,transparent)}
 .rq-top{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
 .rq-top a{font-weight:800;font-size:1.08rem;margin-right:auto;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:3px}
-.rq-pill{border-radius:999px;padding:.2rem .75rem;font-weight:800;font-size:.82rem;white-space:nowrap}
-.rq-todo{background:linear-gradient(90deg,#f0abfc,#fde047);color:#701a75;box-shadow:0 0 0 2px #d946ef inset}
-.rq-ok{background:#bbf7d0;color:#14532d;box-shadow:0 0 0 2px #16a34a inset}
-.rq-age{background:#e0f2fe;color:#075985}
-.rq-old{background:#fee2e2;color:#991b1b}
-.rq-meta{margin:.45rem 0 0;font-size:.9rem;color:#4c1d95}
+.rq-pill{border-radius:999px;padding:.2rem .75rem;font-weight:800;font-size:.82rem;white-space:nowrap;border:1.5px solid currentColor}
+.rq-todo{background:color-mix(in srgb,var(--wash-yellow,#FBE38E) 60%,var(--rq-paper));color:var(--rq-ink)}
+.rq-ok{background:color-mix(in srgb,var(--wash-green,#ADDCB9) 55%,var(--rq-paper));color:var(--rq-ink)}
+.rq-age{background:color-mix(in srgb,var(--wash-blue,#A6CBEE) 45%,var(--rq-paper));color:var(--rq-ink)}
+.rq-old{background:color-mix(in srgb,var(--wash-red,#F2A9A0) 50%,var(--rq-paper));color:var(--rq-ink)}
+.rq-meta{margin:.45rem 0 0;font-size:.9rem;color:var(--rq-muted)}
 .rq-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem}
-.rq-chips span{display:inline-block;background:color-mix(in srgb,var(--c) 14%,#fff);border:1.5px solid color-mix(in srgb,var(--c) 55%,#fff);border-radius:10px;padding:.12rem .55rem;font-size:.86rem;font-weight:600}
-.rq-notes{margin:.5rem 0 0;padding:.5rem .8rem .5rem 1.8rem;background:#fff7ed;border:2px solid #fb923c;border-radius:12px;font-size:.9rem}
+.rq-chips span{display:inline-block;background:color-mix(in srgb,var(--c) 12%,var(--rq-paper));border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:4px;padding:.12rem .55rem;font-size:.86rem;font-weight:600}
+.rq-notes{margin:.5rem 0 0;padding:.5rem .8rem .5rem 1.8rem;background:color-mix(in srgb,var(--wash-amber,#F6C57F) 25%,var(--rq-paper));border:1.5px solid var(--wash-amber-ink,#A0550C);border-radius:4px;font-size:.9rem}
 .rq-chips span::first-letter{text-transform:uppercase}
 .rq-notes li{margin:.15rem 0}
 .rq-cmd{margin:.5rem 0 0;font-size:.85rem}
-.rq-empty{text-align:center;font-size:1.3rem;font-weight:800;padding:2rem;border-radius:22px;background:linear-gradient(120deg,#bbf7d0,#a5f3fc,#ddd6fe)}
+.rq-empty{text-align:center;font-size:1.3rem;font-weight:800;padding:2rem;border-radius:4px;background:var(--rq-paper);border:2px solid var(--rq-ink);box-shadow:7px 7px 0 var(--wash-green,#ADDCB9)}
 .fg{margin-top:2.6rem}
-.fg-hero{border-radius:28px;padding:1.6rem 1.5rem 1.4rem;color:#fff;background:linear-gradient(125deg,#0f172a 0%,#4c1d95 45%,#be185d 100%);box-shadow:0 14px 40px -18px #be185d}
-.fg-hero h2{margin:0;font-size:clamp(1.5rem,3.4vw,2.2rem);color:#fff}
-.fg-hero p{margin:.45rem 0 0;font-weight:600;color:#f5f3ff}
-.fg-hero code{background:#fde68a;color:#1e1b4b}
-.fg-nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.6rem;margin-top:1rem}
-.fg-num{border-radius:18px;padding:.7rem .8rem;background:var(--c);color:#fff;box-shadow:0 6px 0 -2px color-mix(in srgb,var(--c) 55%,#000)}
-.fg-num strong{display:block;font-size:2rem;line-height:1;color:#fff}
+.fg-hero{padding:1.6rem 1.5rem 1.4rem;box-shadow:8px 8px 0 var(--wash-pink,#F5B8D3)}
+.fg-hero h2{margin:0;font-size:clamp(1.5rem,3.4vw,2.2rem);color:var(--rq-ink)}
+.fg-hero p{margin:.45rem 0 0;font-weight:600;color:var(--rq-ink)}
+.fg-nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.7rem;margin-top:1rem}
+.fg-num{border-radius:4px;padding:.7rem .8rem;background:var(--rq-paper);color:var(--rq-ink);border:1.5px solid var(--rq-ink);border-top:6px solid var(--c);box-shadow:4px 4px 0 color-mix(in srgb,var(--c) 28%,transparent)}
+.fg-num strong{display:block;font-family:'Fraunces',serif;font-size:2rem;line-height:1;color:var(--rq-ink)}
 .fg-num span{font-weight:700;font-size:.85rem}
 .fg-key{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:1rem 0 .2rem;font-weight:700;font-size:.9rem}
-.fg-key b{display:inline-block;width:.9em;height:.9em;border-radius:4px;margin-right:.3em;vertical-align:-.1em}
+.fg-key b{display:inline-block;width:.9em;height:.9em;border-radius:3px;margin-right:.3em;vertical-align:-.1em}
 .fg-types{display:grid;gap:.55rem;margin:.8rem 0 0;padding:0;list-style:none}
-.fg-type{display:grid;grid-template-columns:minmax(150px,240px) 1fr 58px;align-items:center;gap:.7rem;background:#fff;border-radius:16px;padding:.55rem .8rem;border:2px solid color-mix(in srgb,var(--c) 40%,#fff);border-left:10px solid var(--c)}
+.fg-type{display:grid;grid-template-columns:minmax(150px,240px) 1fr 58px;align-items:center;gap:.7rem;background:var(--rq-paper);border-radius:4px;padding:.55rem .8rem;border:1.5px solid color-mix(in srgb,var(--rq-ink) 45%,transparent);border-left:8px solid var(--c)}
 .fg-type>span{font-weight:800;font-size:.95rem}
-.fg-type>span small{display:block;font-weight:600;color:#6b7280}
-.fg-bar{display:flex;height:28px;border-radius:999px;overflow:hidden;background:#f1f5f9}
+.fg-type>span small{display:block;font-weight:600;color:var(--rq-muted)}
+.fg-bar{display:flex;height:28px;border-radius:999px;overflow:hidden;background:var(--rq-deep);border:1.5px solid color-mix(in srgb,var(--rq-ink) 40%,transparent)}
 .fg-bar i{display:flex;align-items:center;justify-content:center;height:100%;color:#fff;font-style:normal;font-weight:800;font-size:.8rem;min-width:1.4rem}
-.fg-mean,.fg-ring{border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--b) calc(var(--s)*1%),#e5e7eb 0)}
+.fg-mean,.fg-ring{border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--b) calc(var(--s)*1%),var(--rq-deep) 0)}
 .fg-mean{justify-self:end;width:54px;height:54px}
 .fg-ring{width:58px;height:58px}
-.fg-mean b,.fg-ring b{display:grid;place-items:center;border-radius:50%;background:#fff;font-weight:900;color:var(--b)}
+.fg-mean b,.fg-ring b{display:grid;place-items:center;border-radius:50%;background:var(--rq-paper);font-weight:900;color:var(--rq-ink)}
 .fg-mean b{width:40px;height:40px;font-size:.95rem}
 .fg-ring b{width:42px;height:42px;font-size:1.05rem}
 .fg-gaps{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 0}
-.fg-gap{border-radius:999px;padding:.25rem .8rem;font-weight:700;font-size:.86rem;background:color-mix(in srgb,var(--c) 16%,#fff);border:2px solid var(--c)}
+.fg-gap{border-radius:999px;padding:.25rem .8rem;font-weight:700;font-size:.86rem;background:color-mix(in srgb,var(--c) 14%,var(--rq-paper));border:1.5px solid var(--c)}
 .fg-gap b{background:var(--c);color:#fff;border-radius:999px;padding:0 .45rem;margin-right:.35rem}
-.fg h3{font-size:1.3rem;margin:1.6rem 0 .6rem;padding:.45rem .9rem;border-radius:14px;color:#fff;background:linear-gradient(90deg,#7c3aed,#db2777,#f97316)}
-.fg h3.fg-red{background:linear-gradient(90deg,#ef4444,#f97316,#eab308)}
-.fg-low{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.7rem}
-.fg-card{display:grid;grid-template-columns:58px 1fr;gap:.7rem;align-items:start;background:#fff;border-radius:18px;padding:.75rem .85rem;border:2px solid color-mix(in srgb,var(--c) 40%,#fff);border-top:8px solid var(--c);box-shadow:0 4px 14px -10px var(--c)}
+.fg h3{font-size:1.3rem;margin:1.6rem 0 .7rem;padding:.35rem .2rem .35rem .8rem;color:var(--rq-ink);background:none;border-left:8px solid var(--wash-purple-ink,#7B3FBF);border-bottom:2px solid var(--wash-purple,#CDB6F1)}
+.fg h3.fg-red{border-left-color:var(--wash-red-ink,#B3261E);border-bottom-color:var(--wash-red,#F2A9A0)}
+.fg-low{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.8rem}
+.fg-card{display:grid;grid-template-columns:58px 1fr;gap:.7rem;align-items:start;background:var(--rq-paper);border-radius:4px;padding:.75rem .85rem;border:1.5px solid color-mix(in srgb,var(--rq-ink) 45%,transparent);border-top:6px solid var(--c);box-shadow:4px 4px 0 color-mix(in srgb,var(--c) 22%,transparent)}
 .fg-card a{font-weight:800;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:3px}
-.fg-card .rq-pill{display:inline-block;margin:.3rem 0 .1rem;background:color-mix(in srgb,var(--c) 18%,#fff);box-shadow:0 0 0 2px var(--c) inset}
+.fg-card .rq-pill{display:inline-block;margin:.3rem 0 .1rem;background:color-mix(in srgb,var(--c) 16%,var(--rq-paper));border-color:var(--c)}
 .fg-miss{margin:.35rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.3rem}
-.fg-miss li{font-size:.8rem;font-weight:600;border-radius:9px;padding:.1rem .5rem;background:#fef2f2;border:1.5px solid #fca5a5;color:#7f1d1d}
-.fg-miss li:first-child{background:#fee2e2;border-color:#ef4444;font-weight:800}
-.dark .fg-type,.dark .fg-card,.dark .fg-mean b,.dark .fg-ring b{background:#1e1b2e}
-.dark .fg-miss li{background:#450a0a;color:#fecaca}
-.dark .rq{--rq-ink:#ede9fe}
-.dark .rq-item{background:#1e1b2e}
-.dark .rq-how{background:#2e1065}
-.dark .rq-meta{color:#ddd6fe}
-.dark .rq-notes{background:#431407}
+.fg-miss li{font-size:.8rem;font-weight:600;border-radius:4px;padding:.1rem .5rem;background:color-mix(in srgb,var(--wash-red,#F2A9A0) 22%,var(--rq-paper));border:1.5px solid color-mix(in srgb,var(--wash-red-ink,#B3261E) 55%,transparent)}
+.fg-miss li:first-child{border-color:var(--wash-red-ink,#B3261E);font-weight:800}
+@media (max-width:560px){.fg-type{grid-template-columns:1fr 58px}.fg-type>span{grid-column:1/-1}}
 </style>
 {{ end }}
 {{ define "main" }}
@@ -104,7 +97,9 @@
 {{- $nP := len $pending -}}{{- $nA := len $approved -}}{{- $tot := add $nP $nA -}}
 {{- $pct := 100 -}}{{- if gt $tot 0 }}{{ $pct = int (math.Floor (div (mul $nA 100.0) $tot)) }}{{ end -}}
 {{- $oldest := 0 -}}
-{{- range $pending }}{{ $d := .Date }}{{ if $d.IsZero }}{{ $d = .Lastmod }}{{ end }}{{ $age := int (math.Floor (div (now.Sub $d).Hours 24)) }}{{ if gt $age $oldest }}{{ $oldest = $age }}{{ end }}{{ end -}}
+{{- /* A page with no date (and no lastmod) has a zero time, which would read as ~106751 days: skip it here and mark
+       it "no date" on its card (DES-17). */ -}}
+{{- range $pending }}{{ $d := .Date }}{{ if $d.IsZero }}{{ $d = .Lastmod }}{{ end }}{{ if not $d.IsZero }}{{ $age := int (math.Floor (div (now.Sub $d).Hours 24)) }}{{ if gt $age $oldest }}{{ $oldest = $age }}{{ end }}{{ end }}{{ end -}}
 <div class="rq" data-pagefind-ignore="all" data-review-queue data-pending="{{ $nP }}" data-approved="{{ $nA }}">
   <section class="rq-hero">
     <h1>{{ partial "icon.html" "flag" }} Owner review queue</h1>
@@ -146,17 +141,17 @@
     <ol class="rq-list">
       {{- range $items }}
       {{- $d := .Date }}{{ if $d.IsZero }}{{ $d = .Lastmod }}{{ end }}
-      {{- $age := int (math.Floor (div (now.Sub $d).Hours 24)) }}
+      {{- $age := -1 }}{{ if not $d.IsZero }}{{ $age = int (math.Floor (div (now.Sub $d).Hours 24)) }}{{ end }}
       {{- $sci := false }}{{ range .Params.subjects }}{{ if ne . "Mathematics" }}{{ $sci = true }}{{ end }}{{ end }}
       {{- $check := $g.check }}{{ if and $sci $g.science }}{{ $check = $g.science }}{{ end }}
       {{- $src := printf "content/%s" (strings.TrimPrefix "/" (replace .File.Path "\\" "/")) }}
       <li class="rq-item" data-review-src="{{ $src }}" data-review-group="{{ $g.key }}">
         <div class="rq-top">
           <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-          <span class="rq-pill {{ if gt $age 60 }}rq-old{{ else }}rq-age{{ end }}">{{ if gt $age 60 }}{{ partial "icon.html" "flame" }}{{ else }}{{ partial "icon.html" "clock" }}{{ end }} {{ $age }} day{{ if ne $age 1 }}s{{ end }}</span>
+          {{ if lt $age 0 }}<span class="rq-pill rq-age">{{ partial "icon.html" "calendar" }} no date</span>{{ else }}<span class="rq-pill {{ if gt $age 60 }}rq-old{{ else }}rq-age{{ end }}">{{ if gt $age 60 }}{{ partial "icon.html" "flame" }}{{ else }}{{ partial "icon.html" "clock" }}{{ end }} {{ $age }} day{{ if ne $age 1 }}s{{ end }}</span>{{ end }}
           <span class="rq-pill rq-todo">{{ partial "icon.html" "eye" }} To review</span>
         </div>
-        <p class="rq-meta">{{ partial "icon.html" "calendar" }} Added {{ $d.Format "2 Jan 2006" }} · <code>{{ $src }}</code></p>
+        <p class="rq-meta">{{ partial "icon.html" "calendar" }} {{ if $d.IsZero }}No date in its front matter{{ else }}Added {{ $d.Format "2 Jan 2006" }}{{ end }} · <code>{{ $src }}</code></p>
         <div class="rq-chips" aria-label="What to check">{{ range split $check ", " }}<span>{{ . }}</span>{{ end }}</div>
         {{- with .Params.review_notes }}
         <ul class="rq-notes" aria-label="Flagged for checking">{{ range . }}<li>{{ partial "icon.html" "question" }} {{ . }}</li>{{ end }}</ul>
