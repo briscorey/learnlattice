@@ -120,3 +120,9 @@ html.dark .we .step:is(.revealed, .on) :is(.step-num, .step-n) { color: var(--pa
 @media print {
   html, html.dark { --blue: #1B63A0; --green: #286C43; --teal: #0E7490; --orange: #B4570C; --note: #FFF7C2; }
 }
+/* Punnett squares: a real grid, parents' alleles on the edges */
+.we .pq { margin: 2px auto; border-collapse: collapse; font-family: var(--serif); font-size: 1.15em; }
+.we .pq :is(th, td) { width: 2.6em; height: 2.1em; text-align: center; padding: 0; }
+.we .pq th { font-weight: 700; color: var(--we); }
+.we .pq td { border: 1.5px solid var(--ink-pen); background: var(--card); }
+.we .pq tr:first-child td { border: 0; background: none; }
