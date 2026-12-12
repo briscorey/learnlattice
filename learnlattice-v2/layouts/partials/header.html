@@ -2,8 +2,16 @@
   header.html
   ─────────────────────────────────────────────────────────────
   Renders site nav. Each dropdown is a disclosure: the top link has
-  aria-expanded + aria-controls, the panel is a plain div. Keyboard,
-  mobile focus trap and Escape: static/js/nav.js.
+  aria-expanded + aria-controls, the panel is a plain div.
+  static/js/nav.js (kept small for the JS budgets):
+  - desktop: Enter, Space or Down on a top link opens its panel and
+    focuses the first item; Up/Down move; Escape closes and returns
+    focus; Tab out closes. Closed panel links are tabindex=-1.
+  - mobile (hamburger shown): opening the menu makes every link in it
+    tabbable (top links report aria-expanded=true), makes the rest of
+    the page inert so focus cannot reach content behind the panel,
+    and focuses the first link. Escape closes and refocuses the
+    hamburger; a link, the search button or Ctrl/Cmd K closes it.
 */}}
 {{ $dropdowns := newScratch }}
 {{ range .Site.Params.nav_dropdowns }}
@@ -35,7 +43,7 @@
       type="button"
       aria-expanded="false"
       aria-controls="site-menu"
-      aria-label="Open navigation"
+      aria-label="Menu"
     >
       <span></span>
       <span></span>

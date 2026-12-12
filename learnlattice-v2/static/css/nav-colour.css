@@ -49,7 +49,7 @@ html.dark .nav-dd-ws-br small{color:#e2e8f0}
   nav .nav-dropdown{max-width:calc(100vw - 24px)}
   /* closed disclosure panels are hidden from screen readers too, not only transparent */
   nav .nav-dropdown{visibility:hidden;transition:opacity .18s,transform .18s,visibility 0s .18s}
-  nav .nav-item.has-dropdown:hover .nav-dropdown,nav .nav-item.has-dropdown:focus-within .nav-dropdown,nav .nav-item.menu-open .nav-dropdown{visibility:visible;transition-delay:0s}
+  nav .nav-item.has-dropdown:hover .nav-dropdown,nav .nav-item.has-dropdown:focus-within .nav-dropdown{visibility:visible;transition-delay:0s}
 }
 @media (max-width:1080px) and (min-width:769px){
   .nav-dropdown--feature{grid-template-columns:1fr;width:560px}
