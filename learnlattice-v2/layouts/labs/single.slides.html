@@ -10,22 +10,22 @@
 {{- $qr := images.QR .Permalink (dict "level" "medium" "scale" 6 "targetDir" "img/qr") -}}
 {{- $short := printf "learnlattice.org/labs/%s" $slug -}}
 {{- $bench := printf "/img/labs/%s.webp" $slug -}}
-{{- $wsLink := "" }}{{ with .OutputFormats.Get "worksheet" }}{{ $wsLink = .RelPermalink }}{{ end -}}
+{{- $wsLink := partial "lab-sub-url.html" (dict "page" . "format" "worksheet") -}}
+{{- $slURL := partial "lab-sub-url.html" (dict "page" . "format" "slides" "abs" true) -}}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ .Title }} Lesson Slides: Free Virtual Lab Starter | LearnLattice</title>
-<meta name="description" content="Free classroom slides to introduce the {{ .Title }} virtual lab ({{ $grades }}): hook, key words, big idea, myth or truth, variables, prediction timer, mission, results and plenary, with teacher notes.">
-<link rel="canonical" href="{{ .Permalink }}slides.html">
-<meta property="og:title" content="{{ .Title }}: free lesson slides for the virtual lab">
-<meta property="og:image" content="{{ .Site.BaseURL }}img/og/labs/{{ $slug }}.jpg">
+{{ $slTitle := printf "%s Lesson Slides: Free Virtual Lab Starter | LearnLattice" .Title }}{{ if gt (strings.RuneCount $slTitle) 60 }}{{ $slTitle = printf "%s Lesson Slides: Free Virtual Lab Starter" .Title }}{{ end }}{{ if gt (strings.RuneCount $slTitle) 60 }}{{ $slTitle = printf "%s Lesson Slides (Virtual Lab)" .Title }}{{ end }}
+{{ partial "lab-sub-head.html" (dict "page" . "format" "slides" "title" $slTitle
+   "desc" (printf "Free classroom slides to introduce the %s virtual lab (%s): hook, key words, big idea, myth or truth, variables, prediction timer, mission, results and plenary, with teacher notes." .Title $grades)
+   "ogTitle" (printf "%s: free lesson slides for the virtual lab" .Title)) }}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{ partialCached "asset.html" "/css/fonts.css" "/css/fonts.css" }}">
 <link rel="stylesheet" href="{{ partialCached "asset.html" "/css/lab-slides.css" "/css/lab-slides.css" }}">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LearningResource","name":{{ printf "%s lesson slides" .Title | jsonify }},"url":{{ printf "%sslides.html" .Permalink | jsonify }},
+{"@context":"https://schema.org","@type":"LearningResource","name":{{ printf "%s lesson slides" .Title | jsonify }},"url":{{ $slURL | jsonify }},
  "learningResourceType":["Presentation","Lesson starter"],"isAccessibleForFree":true,"educationalLevel":{{ .Params.grades | default slice | jsonify }},
  "isBasedOn":{{ .Permalink | jsonify }},"audience":{"@type":"EducationalAudience","educationalRole":"teacher"},
  "license":"https://creativecommons.org/licenses/by-sa/4.0/","author":{"@type":"Person","name":"Corey Zocchi"}}

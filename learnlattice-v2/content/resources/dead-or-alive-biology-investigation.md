@@ -1,6 +1,7 @@
 ---
 title: "Dead or Alive? The Criteria Problem"
 date: 2025-10-27
+handout_url: "/handouts/dead-or-alive.html"
 description: "Is a virus alive? Is fire? Is a seed? Students test hard edge cases against the characteristics of life (MRS GREN) and cell theory, design a test of whether dried yeast is alive, judge real class results, and weigh up prions and the BSE decisions. MYP Criteria A, B and D."
 hook: "Is a virus alive? Is fire? Is a seed? Is the dried yeast in the packet in your kitchen?"
 subjects:

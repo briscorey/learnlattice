@@ -1,0 +1,9 @@
+{{- /* lab-sub-url.html: clean URL of a lab's alternative output (dict "page" "format" "abs").
+       Hugo writes /labs/<slug>/worksheet.html; Cloudflare Pages serves it at /labs/<slug>/worksheet and 308-redirects
+       the .html address there, so links, canonicals, og:url, JSON-LD and the sitemap all use the clean form.
+       Returns "" when the page has no such output. */ -}}
+{{- $u := "" -}}
+{{- with .page.OutputFormats.Get .format -}}
+  {{- $u = strings.TrimSuffix ".html" (cond $.abs .Permalink .RelPermalink) -}}
+{{- end -}}
+{{- return $u -}}

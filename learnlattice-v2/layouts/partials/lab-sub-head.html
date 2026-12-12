@@ -1,0 +1,22 @@
+{{- /* lab-sub-head.html: the SEO head for a lab's printable worksheet and slide deck (single.worksheet.html,
+       single.slides.html), which do not use baseof.html. Input: dict "page" "format" "title" "desc" "ogTitle". */ -}}
+{{- $p := .page -}}
+{{- $url := partial "lab-sub-url.html" (dict "page" $p "format" .format "abs" true) -}}
+{{- $img := printf "%simg/og/labs/%s.jpg" site.BaseURL $p.File.ContentBaseName -}}
+<title>{{ .title }}</title>
+<meta name="description" content="{{ partial "desc-trim.html" (dict "text" .desc) }}">
+<link rel="canonical" href="{{ $url }}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ .ogTitle }}">
+<meta property="og:description" content="{{ partial "desc-trim.html" (dict "text" .desc "max" 200) }}">
+<meta property="og:url" content="{{ $url }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="{{ $img }}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="{{ .ogTitle }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ .ogTitle }}">
+<meta name="twitter:description" content="{{ partial "desc-trim.html" (dict "text" .desc "max" 200) }}">
+<meta name="twitter:image" content="{{ $img }}">

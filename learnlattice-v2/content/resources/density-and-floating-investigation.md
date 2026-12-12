@@ -2,6 +2,7 @@
 title: "Density and Floating: The Sinking Orange Investigation (Grades 6–7)"
 date: 2026-02-11
 lastmod: 2026-12-09
+handout_url: "/handouts/density.html"
 description: "A density and floating investigation for MYP Science (Grades 6–7): an orange floats, but peel it and it sinks. Students measure mass and volume, calculate density, plan a salt water test for a grape and process real-looking class data. Criterion B and C rubric, annotated samples and a Word pack."
 subjects:
   - "Physics"

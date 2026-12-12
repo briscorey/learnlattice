@@ -68,9 +68,13 @@
     {{- end }}
   </url>
     {{- $pg := . -}}
-    {{- range slice "worksheet" "slides" }}{{ with $pg.OutputFormats.Get . }}
+    {{- /* lab worksheet and slides: the clean URL Cloudflare serves (partial lab-sub-url.html), dated with the lab */ -}}
+    {{- range slice "worksheet" "slides" }}{{ with partial "lab-sub-url.html" (dict "page" $pg "format" . "abs" true) }}
   <url>
-    <loc>{{ .Permalink }}</loc>
+    <loc>{{ . }}</loc>
+    {{- if and (not $pg.Lastmod.IsZero) (not (now.Before $pg.Lastmod)) }}
+    <lastmod>{{ $pg.Lastmod.Format "2006-01-02T15:04:05-07:00" }}</lastmod>
+    {{- end }}
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
