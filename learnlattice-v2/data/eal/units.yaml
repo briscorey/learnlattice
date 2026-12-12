@@ -6,7 +6,7 @@
   subject: Science
   grades: [6, 7]
   colour: "#1D9E75"
-  icon: funnel
+  icon: "🧪"
   summary: "Words for getting each substance back out of a mixture, such as iron, sand and salt."
   big_idea: "Substances in a mixture keep their own properties, so we can use those differences to separate them."
   links:
@@ -18,7 +18,7 @@
   subject: Science
   grades: [6, 7, 8]
   colour: "#3A7BD5"
-  icon: particles
+  icon: "🧊"
   summary: "Words for solids, liquids and gases, and how moving particles explain melting, boiling and spreading."
   big_idea: "Everything is made of tiny moving particles, and how they are arranged and move decides the state."
   links:
@@ -31,7 +31,7 @@
   subject: Science
   grades: [7, 8]
   colour: "#D9487D"
-  icon: microscope
+  icon: "🔬"
   summary: "Words for the parts of plant and animal cells, using a microscope, and how water moves by osmosis."
   big_idea: "All living things are made of cells, and each part of a cell has a job."
   links:
@@ -46,7 +46,7 @@
   subject: Mathematics
   grades: [7, 8]
   colour: "#E8833A"
-  icon: brackets
+  icon: "🧮"
   summary: "Words for multiplying out brackets in algebra, such as term, coefficient, like terms and simplify."
   big_idea: "The number outside a bracket multiplies every term inside it, like the area of a rectangle."
   links:
@@ -59,7 +59,7 @@
   subject: Science
   grades: [6, 7, 8]
   colour: "#D2553A"
-  icon: force
+  icon: "🚀"
   summary: "Words for pushes and pulls, friction, weight and mass, speed, springs, pendulums and the energy of a bouncing ball."
   big_idea: "Forces change how things move or change their shape, and we can measure them in newtons."
   links:
@@ -75,7 +75,7 @@
   subject: Science
   grades: [7, 8, 9]
   colour: "#6C4FD3"
-  icon: bolt
+  icon: "⚡"
   summary: "Words for circuits, current, voltage and resistance, and for magnets, magnetic fields and electromagnets."
   big_idea: "A cell pushes charge around a complete circuit, and a current in a coil of wire makes a magnet."
   links:
@@ -89,7 +89,7 @@
   subject: Mathematics
   grades: [7, 8]
   colour: "#5B6CD6"
-  icon: balance
+  icon: "⚖️"
   summary: "Words for solving equations and inequalities, changing the subject of a formula and reading word problems."
   big_idea: "An equation is a balance: do the same to both sides and it stays true, until the letter is on its own."
   links:
@@ -105,7 +105,7 @@
   subject: Mathematics
   grades: [7, 8, 9]
   colour: "#0E9AA7"
-  icon: sequence
+  icon: "🔢"
   summary: "Words for growing patterns and number sequences, the nth term, differences, and justifying a rule."
   big_idea: "A rule that uses the position n gives any term at once, and the picture shows why the rule works."
   links:
@@ -121,7 +121,7 @@
   subject: Mathematics
   grades: [6, 7]
   colour: "#D9534F"
-  icon: pie
+  icon: "🍕"
   summary: "Words for fractions, decimals, percentages and ratio, and the small words in money problems, like each, per and off."
   big_idea: "A fraction, a decimal and a percentage can show the same amount, so we change to one form to compare."
   links:
@@ -138,7 +138,7 @@
   subject: Science
   grades: [6, 7, 8]
   colour: "#7B4FC9"
-  icon: pipette
+  icon: "🍋"
   summary: "Words for testing acids and alkalis with indicators, the pH scale, and neutralising an acid to make a salt."
   big_idea: "An indicator shows how acidic or alkaline a solution is, and an acid and a base react to make a salt and water."
   links:
@@ -153,7 +153,7 @@
   subject: Science
   grades: [7, 8, 9]
   colour: "#D2492A"
-  icon: flask
+  icon: "⚗️"
   summary: "Words for what happens in a reaction: reactants and products, energy changes, rates, rusting, reactivity, fuels and electrolysis."
   big_idea: "In a chemical reaction atoms are rearranged into new substances: none are lost, and energy is given out or taken in."
   links:
@@ -170,7 +170,7 @@
   subject: Science
   grades: [6, 7]
   colour: "#3F8F3A"
-  icon: tree
+  icon: "🌳"
   summary: "Words for habitats, food chains and sampling with quadrats, such as producer, consumer and biodiversity."
   big_idea: "Living things in an ecosystem depend on each other and on their surroundings, so a change to one affects many."
   links:
@@ -185,7 +185,7 @@
   subject: Science
   grades: [7, 8]
   colour: "#D9573B"
-  icon: seedling
+  icon: "🌱"
   summary: "Words for photosynthesis, respiration, enzymes, heart rate, food tests and seeds, and the experiments that test them."
   big_idea: "Every living cell uses energy from food, and plants capture that energy from light in the first place."
   links:
@@ -202,7 +202,7 @@
   subject: Science
   grades: [8, 9]
   colour: "#7B5CC4"
-  icon: dna
+  icon: "🧬"
   summary: "Words for genes, alleles and Punnett squares, and how natural selection changes a population over generations."
   big_idea: "Parents pass on alleles by chance, and the environment decides which variations survive to be passed on again."
   links:

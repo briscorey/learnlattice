@@ -119,7 +119,7 @@
     {{- $main := .url | default (index (.links | default (slice (dict "url" "#units"))) 0).url -}}
     <article class="eh-unit" style="--uc:{{ .colour | default "#1F6FB2" | safeCSS }}">
       <div class="eh-unit-band">
-        <span class="eh-unit-icon">{{ partial "icon.html" (.icon | default "book") }}</span>
+        <span class="eh-unit-icon">{{ with partial "eal/unit-icon.html" . }}{{ partial "icon.html" . }}{{ end }}</span>
         <span class="eh-unit-meta"><span class="eh-chip">{{ .subject }}</span><span class="eh-chip">Grades {{ $g := .grades | default (slice 6) }}{{ index $g 0 }}{{ if gt (len $g) 1 }}–{{ index $g (sub (len $g) 1) }}{{ end }}</span></span>
       </div>
       <h3><a href="{{ $main }}">{{ .title }}</a></h3>

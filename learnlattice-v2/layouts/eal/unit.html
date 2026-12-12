@@ -51,7 +51,7 @@
         </div>
       </div>
       <div class="eu-hero-side">
-        <div class="eu-hero-badge" aria-hidden="true"><span class="eu-hero-icon">{{ partial "icon.html" $unit.icon }}</span></div>
+        <div class="eu-hero-badge" aria-hidden="true"><span class="eu-hero-icon">{{ with partial "eal/unit-icon.html" $unit }}{{ partial "icon.html" . }}{{ end }}</span></div>
         <ul class="eu-stats" aria-label="Words in this unit">
           <li><strong>{{ len $terms }}</strong> words</li>
           {{- range $tiers }}{{ $n := .n }}<li class="eu-stat-t{{ $n }}"><strong>{{ len (where $terms "tier" $n) }}</strong> {{ lower .short }}{{ if ne (len (where $terms "tier" $n)) 1 }}s{{ end }}</li>{{ end }}
@@ -173,7 +173,7 @@
       </div>
       <div class="eu-mat" data-eu-mat>
         <div class="eu-mat-top">
-          <div class="eu-mat-title"><span class="eu-mat-icon" aria-hidden="true">{{ partial "icon.html" $unit.icon }}</span><div><strong>{{ $unit.title }}</strong><span>Word mat · {{ $unit.subject }}{{ with $gradeText }} · {{ . }}{{ end }}</span></div></div>
+          <div class="eu-mat-title"><span class="eu-mat-icon" aria-hidden="true">{{ with partial "eal/unit-icon.html" $unit }}{{ partial "icon.html" . }}{{ end }}</span><div><strong>{{ $unit.title }}</strong><span>Word mat · {{ $unit.subject }}{{ with $gradeText }} · {{ . }}{{ end }}</span></div></div>
           <p class="eu-mat-idea"><b>Big idea:</b> {{ $unit.big_idea }}</p>
           <ul class="eu-mat-key">{{ range $tiers }}<li class="eu-t{{ .n }}"><span class="eu-dot" aria-hidden="true"></span>{{ .name }}</li>{{ end }}</ul>
         </div>
@@ -244,7 +244,7 @@
         <a href="/eal/">{{ partial "icon.html" "compass" }} All EAL support</a>
         <a href="/eal/sentence-frames/">{{ partial "icon.html" "speech" }} Sentence frames</a>
         {{- range where site.Pages "RelPermalink" "/eal/teacher-guide/" }}<a href="/eal/teacher-guide/">{{ partial "icon.html" "book" }} EAL teacher guide</a>{{ end }}
-        {{- range (partial "eal/unit-list.html" .) }}{{ if ne .id $id }}<a href="/eal/{{ .id }}/" style="--u:{{ .colour | safeCSS }}">{{ partial "icon.html" .icon }} {{ .title }} words</a>{{ end }}{{ end }}
+        {{- range (partial "eal/unit-list.html" .) }}{{ if ne .id $id }}<a href="/eal/{{ .id }}/" style="--u:{{ .colour | safeCSS }}">{{ with partial "eal/unit-icon.html" . }}{{ partial "icon.html" . }}{{ end }} {{ .title }} words</a>{{ end }}{{ end }}
       </div>
     </div>
   </section>

@@ -13,7 +13,7 @@
 <aside class="eal-panel" id="eal-support" aria-labelledby="eal-support-h" data-eal-skip{{ with $c }} style="{{ printf "--eal-c:%s" . | safeCSS }}"{{ end }}>
   <div class="eal-panel-head">
     <div class="eal-panel-title">
-      <span class="eal-panel-icon" aria-hidden="true">{{ partial "icon.html" (index $m.units 0).icon }}</span>
+      <span class="eal-panel-icon" aria-hidden="true">{{ with partial "eal/unit-icon.html" (index $m.units 0) }}{{ partial "icon.html" . }}{{ end }}</span>
       <h2 id="eal-support-h">Language support<small>{{ range $i, $u := $m.units }}{{ if $i }} · {{ end }}{{ with $u.url }}<a href="{{ . }}">{{ $u.title }} words</a>{{ else }}{{ $u.title }} words{{ end }}{{ end }}</small></h2>
     </div>
     {{ partial "eal/lang-switch.html" $p }}
