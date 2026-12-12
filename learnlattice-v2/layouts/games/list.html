@@ -25,6 +25,7 @@
   </div>
 </section>
 
+{{ $shotN := 0 }}{{/* PERF-08: the first screenshot is the LCP image, so fetch it early */}}
 {{ range slice (dict "id" "maths" "h" "Maths warm-ups" "games" $mathsGames) (dict "id" "science" "h" "Science games" "games" $sciGames) }}
 {{ $sec := . }}
 {{ with .games }}
@@ -42,7 +43,7 @@
     <a class="gcard" href="{{ .RelPermalink }}" style="--gc: {{ $color }}; --tilt: {{ index (slice "-1.4deg" "0.9deg" "-0.5deg" "1.6deg" "-1deg" "0.4deg") (mod (len $gameTitle) 6) }}">
       <div class="gcard-screen">
         {{ with $screenshotSlug }}
-        {{ $shot := imageConfig (printf "static/img/games/%s.webp" .) }}<img class="gcard-screenshot" src="/img/games/{{ . }}.webp" alt="" width="{{ $shot.Width }}" height="{{ $shot.Height }}" loading="lazy" decoding="async">
+        {{ $shot := imageConfig (printf "static/img/games/%s.webp" .) }}{{ $shotN = add $shotN 1 }}<img class="gcard-screenshot" src="/img/games/{{ . }}.webp" alt="" width="{{ $shot.Width }}" height="{{ $shot.Height }}"{{ if eq $shotN 1 }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
         {{ end }}
         <div class="gcard-play-overlay">
           <div class="gcard-play-btn">
