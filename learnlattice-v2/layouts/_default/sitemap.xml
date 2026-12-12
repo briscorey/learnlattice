@@ -11,6 +11,8 @@
     {{- if in .RelPermalink "/admin/" }}{{ $dominated = true }}{{ end -}}
     {{/* Skip pages that opt out with sitemap.disable (e.g. /search/) */}}
     {{- with .Params.sitemap }}{{ if .disable }}{{ $dominated = true }}{{ end }}{{ end -}}
+    {{/* Skip pages canonicalised to another URL (front matter canonical:) */}}
+    {{- if and .Params.canonical (ne (.Params.canonical | absURL) .Permalink) }}{{ $dominated = true }}{{ end -}}
     {{/* Skip shells and noindex pages: a noindexed URL must never be in the sitemap */}}
     {{- if partial "is-hidden.html" . }}{{ $dominated = true }}{{ end -}}
     {{/* Skip /pages/ list */}}

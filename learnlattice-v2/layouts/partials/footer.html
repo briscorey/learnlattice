@@ -41,6 +41,7 @@
         {{ range first 8 $featuredSubjects }}
         <a href="{{ .url }}">{{ .title }}</a>
         {{ end }}
+        <a href="/subjects/">All subjects</a>
       </div>
       <div class="footer-col">
         <h2 class="footer-h">Resources</h2>
@@ -53,6 +54,8 @@
         <a href="/labs/" class="ft-ic">Virtual Labs {{ partial "icon.html" "testtube" }}</a>
         <a href="/games/">Warm-up games</a>
         <a href="/sequences/">Maths teaching sequences</a>
+        <a href="/browse/">Browse all resources</a>
+        <a href="/new/">What's new</a>
       </div>
       <div class="footer-col">
         <h2 class="footer-h">About</h2>
@@ -60,6 +63,7 @@
         <a href="/about/">About LearnLattice</a>
         <a href="/concept-map/">Concept Map</a>
         <a href="/blog/">Blog</a>
+        <a href="/newsletter/">Newsletter</a>
         <a href="/about/#contact">Contact</a>
         <a href="/privacy/">Privacy</a>
         <a href="/support/" class="ft-ic">Support the labs {{ partial "icon.html" "heart" }}</a>

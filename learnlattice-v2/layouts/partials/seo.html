@@ -19,6 +19,8 @@
 {{- with .Params.og_type }}{{ $ogType = . }}{{ end -}}
 {{- /* Clean URL for the alternative HTML outputs (lab worksheet.html / slides.html): Cloudflare Pages serves
        /x.html at /x and 308-redirects the .html address, so every signal names the extensionless URL. */ -}}
+{{- /* Front matter canonical: a near-duplicate names the page that should rank (it is then left out of the sitemap). */ -}}
+{{- with .Params.canonical }}{{ $url = . | absURL }}{{ end -}}
 {{- if strings.HasSuffix $url ".html" }}{{ $url = strings.TrimSuffix ".html" $url }}{{ end -}}
 {{- $isAssessment := eq .Section "assessment" -}}
 {{/* ── OG Image selection ── */}}
