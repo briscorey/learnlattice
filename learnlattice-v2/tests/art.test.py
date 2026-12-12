@@ -124,6 +124,15 @@ class Rules(unittest.TestCase):
             self.assertTrue(any("'nope'" in e for e in errs))
             self.assertTrue(any("'missing'" in e for e in errs))
 
+    def test_full_sprite_link(self):
+        d = tempfile.mkdtemp()
+        self.addCleanup(__import__("shutil").rmtree, d)
+        bad, ok = os.path.join(d, "bad.html"), os.path.join(d, "ok.html")
+        open(bad, "w").write('<svg><use href="/icons/ink.svg#beaker"></use></svg>')
+        open(ok, "w").write('<script>x=\'<use href="/icons/ink.svg#\'+n</script><use href="{{ partialCached "icon-href.html" "beaker" "beaker" }}">')
+        self.assertEqual(len(ca.check_full_sprite_links([bad])), 1)
+        self.assertEqual(ca.check_full_sprite_links([ok]), [])
+
     def test_emoji_ratchet(self):
         self.assertEqual(ca.check_emoji({"a.html": 2}, {"a.html": 3}), [])
         self.assertEqual(len(ca.check_emoji({"a.html": 4}, {"a.html": 3})), 1)
