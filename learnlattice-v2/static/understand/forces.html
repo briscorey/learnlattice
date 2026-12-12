@@ -1,12 +1,39 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Understand Forces | LearnLattice</title>
-<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#0a0f1a;color:#e2e8f0;font-family:'Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:20px}h1{font-size:1.5rem;background:linear-gradient(135deg,#2563eb,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px}.sub{font-size:.85rem;color:#94a3b8;margin-bottom:20px;text-align:center;max-width:500px}.sim{width:100%;max-width:600px}.scene{position:relative;height:300px;background:#0f172a;border:1px solid #1e293b;border-radius:12px;margin-bottom:16px;overflow:hidden}.ground{position:absolute;bottom:0;left:0;right:0;height:40px;background:#334155;border-top:2px solid #475569}.obj{position:absolute;width:60px;height:60px;background:#2563eb;border-radius:10px;bottom:40px;transition:left .05s linear;display:flex;align-items:center;justify-content:center;font-size:1.4rem}.arrow{position:absolute;display:flex;align-items:center;font-size:.72rem;font-weight:700;transition:opacity .2s}.arrow-right{color:#22c55e}.arrow-left{color:#ef4444}.arrow-up{color:#f59e0b}.arrow-down{color:#94a3b8}.controls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}.ctrl{padding:10px 20px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#94a3b8;cursor:pointer;font-size:.85rem;font-family:inherit;transition:all .15s;user-select:none}.ctrl:hover{border-color:#2563eb;color:#e2e8f0}.ctrl:active,.ctrl.on{background:#2563eb;border-color:#2563eb;color:#fff}.info{padding:14px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;font-size:.85rem;color:#94a3b8;line-height:1.6;text-align:center}.info strong{color:#2563eb}.info .hl{color:#22c55e}</style><style>.sp-main{display:flex;flex-direction:column;align-items:center;width:100%}@media print{.sp-main{display:block}}</style>
-</head><body>
-<main class="sp-main">
-<h1>How Do Forces Work?</h1>
-<p class="sub">Push the box. Add friction. See what happens when forces are balanced and unbalanced.</p>
+<!--lls-head--><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/standalone.css?v=64a3731951"><script>(function(){var c=document.documentElement.classList;try{var d=localStorage.getItem('ll-dark');if(d==='1'||(d===null&&matchMedia('(prefers-color-scheme: dark)').matches))c.add('dark')}catch(e){}try{if(self!==top||/[?&]embed=1/.test(location.search))c.add('lls-embed')}catch(e){c.add('lls-embed')}})()</script><script src="/js/standalone.js?v=f2ae9fe733" defer></script><!--/lls-head-->
+<style>.ux{--ux:var(--accent);max-width:860px}
+.ux--teal{--ux:var(--teal)}.ux--amber{--ux:var(--amber)}.ux--green{--ux:var(--green)}.ux--blue{--ux:var(--blue)}.ux--pink{--ux:var(--pink)}
+.ux .lls-kicker{color:var(--ux)}
+.ux-stage{background:var(--card);border:1.5px solid var(--ink-pen);border-radius:3px;box-shadow:4px 4px 0 var(--ux);overflow:hidden;position:relative}
+.ux .info,.ux .info-card{margin-top:16px;padding:14px 16px;background:var(--card);border:1.5px solid var(--ink-pen);border-left:5px solid var(--ux);border-radius:3px;font-size:.98rem;line-height:1.6;color:var(--ink)}
+.ux .info strong,.ux .info-card strong{color:var(--ink)}
+.ux .formula{font-family:var(--serif);font-size:1.08rem;padding:2px 8px;background:var(--note);color:var(--note-ink);border-radius:2px;white-space:nowrap}
+.ux-row{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:0 0 14px}
+.ux-row label{font-weight:700}
+.ux-val{font-family:var(--serif);font-size:1.25rem;font-weight:650;min-width:3.2em;font-variant-numeric:lining-nums tabular-nums}
+.ux .lls-btn.on{background:var(--ink-pen);color:var(--paper)}
+.sim{width:100%;max-width:640px;margin:0 auto}
+.scene{height:300px;margin-bottom:16px}
+.ground{position:absolute;bottom:0;left:0;right:0;height:40px;background:var(--paper-deep);border-top:2px solid var(--ink-pen);background-image:repeating-linear-gradient(135deg,var(--rule-strong) 0 1.5px,transparent 1.5px 10px)}
+.obj{position:absolute;width:60px;height:60px;bottom:40px;transition:left .05s linear;background:color-mix(in srgb,var(--wash-brown) 70%,var(--card));border:2px solid var(--ink-pen);border-radius:3px}
+.obj::before,.obj::after{content:"";position:absolute;inset:8px;border:1.5px solid var(--ink-pen);opacity:.55}
+.obj::after{inset:auto 0;top:50%;height:0;border-width:1.5px 0 0}
+.arrow{position:absolute;display:flex;align-items:center;font-weight:700;font-size:.9rem;white-space:nowrap}
+.arrow-right{color:var(--good)}.arrow-left{color:var(--bad)}.arrow-up{color:var(--amber)}.arrow-down{color:var(--ink-muted)}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.ctrl{user-select:none;-webkit-user-select:none;touch-action:none}
+.ux .info{text-align:center}
+.ux .info .hl{color:var(--good);font-weight:700}</style>
+</head><body class="lls">
+<!--lls-bar hub="/understand/" label="Understand"--><a class="lls-skip" href="#main">Skip to content</a><header class="lls-bar"><a class="lls-brand" href="/" title="Back to LearnLattice"><svg class="lls-logo" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M35 30 60 15 85 30V62L60 78 35 62ZM60 78v27" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="lls-logo-faint" d="M35 30 15 19M85 30l20-11M35 62 15 73M85 62l20 11" fill="none" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="15" r="11"/><circle cx="35" cy="30" r="10"/><circle cx="85" cy="30" r="10"/><circle cx="35" cy="62" r="10"/><circle cx="85" cy="62" r="10"/><circle cx="60" cy="78" r="11"/><circle class="lls-logo-dot" cx="60" cy="105" r="9"/></svg><span>LearnLattice</span></a><nav class="lls-crumbs" aria-label="Breadcrumb"><a href="/understand/">Understand</a></nav><div class="lls-bar-end"><button type="button" class="lls-dark" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="lls-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="lls-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header><!--/lls-bar-->
+<main id="main" class="lls-main">
+<div class="lls-wrap ux ux--blue">
+<header class="lls-head">
+<svg class="ink-icon lls-head-icon lls-tone-blue" aria-hidden="true" focusable="false"><use href="/icons/v/force.svg?v=f69de97ae2#force"></use></svg>
+<div><p class="lls-kicker">Physics explainer</p><h1 class="lls-title">How Do Forces Work?</h1><p class="lls-lead">Push the box. Add friction. See what happens when forces are balanced and unbalanced.</p></div>
+</header>
 <div class="sim">
-  <div class="scene" id="scene">
-    <div class="obj" id="obj" style="left:270px">📦</div>
+  <div class="scene ux-stage" id="scene">
+    <div class="obj" id="obj" style="left:270px" role="img" aria-label="Box"></div>
     <div class="arrow arrow-right" id="arrowR" style="display:none;top:110px;font-size:1.2rem">→→→</div>
     <div class="arrow arrow-left" id="arrowL" style="display:none;top:110px;font-size:1.2rem">←←←</div>
     <div class="arrow arrow-down" id="arrowD" style="left:290px;top:170px">↓ Weight</div>
@@ -14,10 +41,10 @@
     <div class="ground"></div>
   </div>
   <div class="controls">
-    <button class="ctrl" id="pushR" onmousedown="startPush('right')" onmouseup="stopPush()" onmouseleave="stopPush()">Push Right →</button>
-    <button class="ctrl" id="pushL" onmousedown="startPush('left')" onmouseup="stopPush()" onmouseleave="stopPush()">← Push Left</button>
-    <button class="ctrl" id="fricBtn" onclick="toggleFriction()">Friction: OFF</button>
-    <button class="ctrl" onclick="resetSim()">Reset</button>
+    <button class="ctrl lls-btn" id="pushR" onpointerdown="startPush('right')" onpointerup="stopPush()" onpointerleave="stopPush()" onpointercancel="stopPush()" onkeydown="pushKey(event,'right')" onkeyup="stopPush()">Push Right →</button>
+    <button class="ctrl lls-btn" id="pushL" onpointerdown="startPush('left')" onpointerup="stopPush()" onpointerleave="stopPush()" onpointercancel="stopPush()" onkeydown="pushKey(event,'left')" onkeyup="stopPush()">← Push Left</button>
+    <button class="ctrl lls-btn" id="fricBtn" aria-pressed="false" onclick="toggleFriction()">Friction: OFF</button>
+    <button class="ctrl lls-btn lls-btn--quiet" onclick="resetSim()">Reset</button>
   </div>
   <div class="info" id="info"><strong>Newton's First Law:</strong> An object stays still (or keeps moving) unless a force acts on it. Push the box to see forces in action.</div>
 </div>
@@ -26,10 +53,15 @@ var pos=270,vel=0,pushing=null,friction=false,raf;
 var obj=document.getElementById('obj'),arrowR=document.getElementById('arrowR'),arrowL=document.getElementById('arrowL');
 function startPush(dir){pushing=dir;arrowR.style.display=dir==='right'?'block':'none';arrowL.style.display=dir==='left'?'block':'none';if(dir==='right'){arrowR.style.left=(pos+70)+'px'}else{arrowL.style.left=(pos-50)+'px'}}
 function stopPush(){pushing=null;arrowR.style.display='none';arrowL.style.display='none'}
-function toggleFriction(){friction=!friction;document.getElementById('fricBtn').textContent='Friction: '+(friction?'ON':'OFF');document.getElementById('fricBtn').classList.toggle('on',friction)}
-function resetSim(){pos=270;vel=0;pushing=null;obj.style.left=pos+'px';arrowR.style.display='none';arrowL.style.display='none';updateInfo()}
+function toggleFriction(){friction=!friction;document.getElementById('fricBtn').textContent='Friction: '+(friction?'ON':'OFF');document.getElementById('fricBtn').classList.toggle('on',friction);document.getElementById('fricBtn').setAttribute('aria-pressed',friction?'true':'false')}
+function pushKey(e,d){if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();startPush(d)}}
+function maxX(){var sc=document.getElementById('scene');return Math.max(0,(sc.clientWidth||600)-62)}
+function resetSim(){pos=Math.round(maxX()/2);vel=0;pushing=null;obj.style.left=pos+'px';arrowR.style.display='none';arrowL.style.display='none';updateInfo()}
 function updateInfo(){var info=document.getElementById('info');if(pushing&&!friction)info.innerHTML='<strong>Unbalanced force</strong> → the box <span class="hl">accelerates</span>. No friction means it will keep speeding up.';else if(pushing&&friction)info.innerHTML='<strong>Push vs friction</strong> → if push > friction, the box accelerates. If push = friction, it moves at <span class="hl">constant speed</span>.';else if(!pushing&&Math.abs(vel)>0.1&&!friction)info.innerHTML='<strong>No forces</strong> → the box keeps moving at <span class="hl">constant speed</span> (Newton\'s First Law).';else if(!pushing&&Math.abs(vel)>0.1&&friction)info.innerHTML='<strong>Friction only</strong> → the box <span class="hl">decelerates</span> and eventually stops.';else info.innerHTML='<strong>Balanced forces:</strong> Weight pulls down, normal force pushes up. No horizontal force = no horizontal motion.'}
-function step(){var acc=0;if(pushing==='right')acc+=0.3;if(pushing==='left')acc-=0.3;if(friction&&Math.abs(vel)>0.01)acc-=Math.sign(vel)*0.1;else if(friction&&Math.abs(vel)<=0.01&&!pushing)vel=0;vel+=acc;pos+=vel;if(pos<0){pos=0;vel=0}if(pos>540){pos=540;vel=0}obj.style.left=pos+'px';if(pushing==='right')arrowR.style.left=(pos+70)+'px';if(pushing==='left')arrowL.style.left=(pos-50)+'px';document.getElementById('arrowD').style.left=(pos+20)+'px';document.getElementById('arrowU').style.left=(pos+8)+'px';updateInfo();raf=requestAnimationFrame(step)}
+function step(){var acc=0;if(pushing==='right')acc+=0.3;if(pushing==='left')acc-=0.3;if(friction&&Math.abs(vel)>0.01)acc-=Math.sign(vel)*0.1;else if(friction&&Math.abs(vel)<=0.01&&!pushing)vel=0;vel+=acc;pos+=vel;if(pos<0){pos=0;vel=0}if(pos>maxX()){pos=maxX();vel=0}obj.style.left=pos+'px';if(pushing==='right')arrowR.style.left=(pos+70)+'px';if(pushing==='left')arrowL.style.left=(pos-50)+'px';var aD=document.getElementById('arrowD'),aU=document.getElementById('arrowU'),lim=maxX()+62;aD.style.left=Math.max(0,Math.min(pos+20,lim-aD.offsetWidth-4))+'px';aU.style.left=Math.max(0,Math.min(pos+8,lim-aU.offsetWidth-4))+'px';updateInfo();raf=requestAnimationFrame(step)}
+pos=Math.round(maxX()/2);obj.style.left=pos+'px';
 step();
-</script></main>
+</script></div>
+</main>
+<!--lls-foot hub="/understand/" label="Understand"--><footer class="lls-foot"><span>LearnLattice: free MYP Maths and Science resources</span><a href="/">LearnLattice home</a><a href="/understand/">Understand</a><a href="/about/">About</a></footer><!--/lls-foot-->
 </body></html>
