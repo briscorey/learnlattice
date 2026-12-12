@@ -163,7 +163,7 @@ pages:
 - {page: "blog/from-map-data-to-tomorrows-practice", type: blog, score: 56, missing: [practice, faq, words, structure]}
 - {page: "blog/from-statement-of-inquiry-to-central-idea", type: blog, score: 61, missing: [practice, faq, words]}
 - {page: "blog/how-i-use-ai-to-plan-and-where-i-dont", type: blog, score: 62, missing: [practice, faq, words]}
-- {page: "blog/how-to-write-a-criterion-b-investigation", type: blog, score: 60, missing: [visual, faq, seo]}
+- {page: "blog/how-to-write-a-criterion-b-investigation", type: blog, score: 69, missing: [visual, faq]}
 - {page: "blog/integers-without-the-tricks", type: blog, score: 59, missing: [practice, faq, words]}
 - {page: "blog/making-the-particle-model-visible", type: blog, score: 63, missing: [faq, practice, words]}
 - {page: "blog/maths-criterion-a-familiar-and-unfamiliar", type: blog, score: 60, missing: [practice, faq, words]}
@@ -183,7 +183,7 @@ pages:
 - {page: "blog/teaching-the-nth-term-with-matchsticks", type: blog, score: 59, missing: [faq, practice, words, structure]}
 - {page: "blog/the-first-10-minutes", type: blog, score: 43, missing: [practice, visual, faq, seo]}
 - {page: "blog/the-thinkers-who-shaped-my-practice", type: blog, score: 58, missing: [visual, faq, seo, author]}
-- {page: "blog/thinking-classrooms-meet-myp", type: blog, score: 50, missing: [visual, faq, practice, seo]}
+- {page: "blog/thinking-classrooms-meet-myp", type: blog, score: 59, missing: [visual, faq, practice]}
 - {page: "blog/what-changed-in-my-classroom-in-2026", type: blog, score: 60, missing: [practice, faq, words]}
 - {page: "blog/what-i-learned-building-browser-games-for-science", type: blog, score: 61, missing: [practice, faq, words]}
 - {page: "blog/what-level-7-actually-looks-like", type: blog, score: 53, missing: [visual, faq, seo, words]}
@@ -249,7 +249,7 @@ pages:
 - {page: "resources/btc-the-tax-collector", type: thinking, score: 98, missing: [why]}
 - {page: "resources/btc-the-water-jug-problem", type: thinking, score: 100, missing: []}
 - {page: "resources/build-a-volcano", type: task, score: 29, missing: [pack, rubric, samples, sheet, summary]}
-- {page: "resources/camping-stove-fuels-criterion-c", type: task, score: 98, missing: [seo]}
+- {page: "resources/camping-stove-fuels-criterion-c", type: task, score: 100, missing: []}
 - {page: "resources/can-you-find-a-planet", type: task, score: 29, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/catalase-and-temperature-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/cell-explorer-game", type: game, score: 77, missing: [next, covers, kitlite]}
@@ -257,7 +257,7 @@ pages:
 - {page: "resources/change-classifier-game", type: game, score: 100, missing: []}
 - {page: "resources/circuit-challenge-game", type: game, score: 100, missing: []}
 - {page: "resources/clean-water-for-riverside-criterion-d", type: task, score: 100, missing: []}
-- {page: "resources/copper-plating-electrolysis-criterion-c", type: task, score: 98, missing: [seo]}
+- {page: "resources/copper-plating-electrolysis-criterion-c", type: task, score: 100, missing: []}
 - {page: "resources/criterion-a-exemplar-biology-systems", type: exemplar, score: 62, missing: [criteria, visual, pack, summary, kit]}
 - {page: "resources/criterion-a-exemplar-particle-theory", type: exemplar, score: 60, missing: [criteria, visual, pack, summary, kit]}
 - {page: "resources/criterion-b-assessment-bouncing-ball", type: task, score: 83, missing: [marking, hook, kit, words, seo]}
@@ -267,7 +267,7 @@ pages:
 - {page: "resources/criterion-b-assessment-number-patterns", type: task, score: 100, missing: []}
 - {page: "resources/criterion-b-assessment-plant-growth", type: task, score: 38, missing: [pack, rubric, summary, visual, kit]}
 - {page: "resources/criterion-b-assessment-statistical-claims", type: task, score: 40, missing: [pack, rubric, summary, visual, marking]}
-- {page: "resources/criterion-b-exemplar-bouncing-ball", type: exemplar, score: 92, missing: [task, seo]}
+- {page: "resources/criterion-b-exemplar-bouncing-ball", type: exemplar, score: 94, missing: [task]}
 - {page: "resources/criterion-b-exemplar-geometric-growth", type: exemplar, score: 65, missing: [criteria, visual, pack, summary, words]}
 - {page: "resources/criterion-b-exemplar-number-patterns", type: exemplar, score: 72, missing: [visual, pack, summary, pins, seo]}
 - {page: "resources/criterion-b-exemplar-plant-growth", type: exemplar, score: 73, missing: [visual, pack, summary, kit, words]}
@@ -275,13 +275,13 @@ pages:
 - {page: "resources/criterion-d-exemplar-ecosystem-impact", type: exemplar, score: 61, missing: [criteria, visual, pack, summary, kit]}
 - {page: "resources/criterion-d-exemplar-physics-application", type: exemplar, score: 61, missing: [criteria, visual, pack, summary, kit]}
 - {page: "resources/currency-exchange-for-a-trip", type: task, score: 100, missing: []}
-- {page: "resources/dead-or-alive-biology-investigation", type: task, score: 98, missing: [seo]}
+- {page: "resources/dead-or-alive-biology-investigation", type: task, score: 100, missing: []}
 - {page: "resources/density-and-floating-investigation", type: task, score: 100, missing: []}
 - {page: "resources/density-dash-game", type: game, score: 100, missing: []}
 - {page: "resources/designing-a-tiny-house", type: task, score: 88, missing: [kit, hook, why]}
 - {page: "resources/dissolving-sugar-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/does-the-starting-number-matter", type: task, score: 32, missing: [pack, samples, summary, visual, marking]}
-- {page: "resources/earth-science-review-g6", type: game, score: 49, missing: [lesson, next, covers, myths, kitlite]}
+- {page: "resources/earth-science-review-g6", type: game, score: 53, missing: [lesson, next, covers, myths, kitlite]}
 - {page: "resources/ecosystem-architect-game", type: game, score: 100, missing: []}
 - {page: "resources/ecosystem-energy-and-biodiversity-study", type: task, score: 12, missing: [kit, pack, rubric, samples, sheet]}
 - {page: "resources/electricity-and-circuits-investigation", type: task, score: 44, missing: [pack, rubric, samples, summary, visual]}
@@ -289,14 +289,14 @@ pages:
 - {page: "resources/estimating-crowd-sizes", type: task, score: 88, missing: [kit, hook, why]}
 - {page: "resources/exercise-and-heart-rate-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/factor-frenzy-game", type: game, score: 37, missing: [lesson, how, next, covers, myths]}
-- {page: "resources/filter-layer-order-criterion-c", type: task, score: 98, missing: [seo]}
+- {page: "resources/filter-layer-order-criterion-c", type: task, score: 100, missing: []}
 - {page: "resources/food-web-disruption-simulation", type: task, score: 14, missing: [kit, pack, rubric, samples, sheet]}
 - {page: "resources/forces-and-falling-investigation", type: task, score: 98, missing: [seo]}
 - {page: "resources/forces-motion-review-g7", type: game, score: 54, missing: [lesson, next, covers, myths, kitlite]}
 - {page: "resources/fraction-fighter-game", type: game, score: 100, missing: []}
 - {page: "resources/grade-6-body-systems-inquiry-companion-investigation-pack", type: task, score: 20, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/grade-6-force-and-motion-companion-lab", type: task, score: 100, missing: []}
-- {page: "resources/grade-6-habitats-investigation", type: task, score: 33, missing: [pack, rubric, samples, summary, visual]}
+- {page: "resources/grade-6-habitats-investigation", type: task, score: 35, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/grade-6-mixtures-and-separation-companion-lab", type: task, score: 100, missing: []}
 - {page: "resources/grade-6-moon-journal-investigation", type: task, score: 36, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/grade-6-mystery-powders-investigation", type: task, score: 97, missing: [seo, kit]}
@@ -312,22 +312,22 @@ pages:
 - {page: "resources/grade-7-electromagnetism-and-circuits-companion-lab", type: task, score: 100, missing: []}
 - {page: "resources/grade-8-cells-and-life-processes-companion-investigation-pack", type: task, score: 100, missing: []}
 - {page: "resources/grade-8-compound-interest-investigation", type: task, score: 43, missing: [pack, rubric, samples, summary, visual]}
-- {page: "resources/grade-8-conservation-of-mass-investigation", type: task, score: 88, missing: [samples, seo, words]}
+- {page: "resources/grade-8-conservation-of-mass-investigation", type: task, score: 90, missing: [samples, words]}
 - {page: "resources/grade-8-human-impact-investigation", type: task, score: 39, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/grade-8-light-and-optical-systems-companion-lab", type: task, score: 100, missing: []}
 - {page: "resources/grade-8-matter-cycle-and-kinetic-theory-companion-investigation-pack", type: task, score: 31, missing: [pack, rubric, samples, summary, visual]}
-- {page: "resources/grade-8-plate-tectonic-theory-companion-investigation-pack", type: task, score: 17, missing: [pack, rubric, samples, sheet, summary]}
-- {page: "resources/grade-8-reaction-rates-temperature", type: task, score: 60, missing: [rubric, samples, marking, words, sheet]}
+- {page: "resources/grade-8-plate-tectonic-theory-companion-investigation-pack", type: task, score: 19, missing: [pack, rubric, samples, sheet, summary]}
+- {page: "resources/grade-8-reaction-rates-temperature", type: task, score: 62, missing: [rubric, samples, marking, words, sheet]}
 - {page: "resources/grade-8-scatter-graphs-investigation", type: task, score: 100, missing: []}
 - {page: "resources/grade-9-atomic-theory-and-periodic-patterns-companion-investigation-pack", type: task, score: 27, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/grade-9-cell-division-and-reproduction-companion-investigation-pack", type: task, score: 32, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/grade-9-electric-principles-and-energy-companion-lab", type: task, score: 32, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/grade-9-electrolysis-investigation", type: task, score: 98, missing: [seo]}
-- {page: "resources/grade-9-stars-and-space-exploration-companion-investigation-pack", type: task, score: 29, missing: [pack, rubric, samples, summary, visual]}
+- {page: "resources/grade-9-stars-and-space-exploration-companion-investigation-pack", type: task, score: 31, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/granite-or-basalt-cooling-crystals-challenge", type: task, score: 98, missing: [seo]}
 - {page: "resources/heat-transfer-investigation", type: task, score: 84, missing: [samples, lab, seo, kit, words]}
-- {page: "resources/how-do-we-know-stars-space-investigation", type: task, score: 86, missing: [samples, lab, seo, kit]}
-- {page: "resources/how-far-is-a-light-year", type: task, score: 83, missing: [samples, notes, seo, kit, words]}
+- {page: "resources/how-do-we-know-stars-space-investigation", type: task, score: 88, missing: [samples, lab, kit]}
+- {page: "resources/how-far-is-a-light-year", type: task, score: 85, missing: [samples, notes, kit, words]}
 - {page: "resources/how-many-fish-in-the-lake", type: task, score: 75, missing: [samples, marking, rubric, why, kit]}
 - {page: "resources/how-many-grains-of-rice", type: task, score: 84, missing: [samples, rubric, words]}
 - {page: "resources/idu-body-in-motion", type: idu, score: 50, missing: [pack, sheet, summary, visual, words]}
@@ -338,7 +338,7 @@ pages:
 - {page: "resources/idu-water-quality-investigation", type: idu, score: 57, missing: [pack, sheet, summary, visual, assess]}
 - {page: "resources/impossible-shapes-geometry-investigation", type: task, score: 100, missing: []}
 - {page: "resources/instant-cold-pack-challenge", type: task, score: 98, missing: [seo]}
-- {page: "resources/investigating-biodiversity-in-two-habitats", type: task, score: 29, missing: [pack, rubric, samples, sheet, summary]}
+- {page: "resources/investigating-biodiversity-in-two-habitats", type: task, score: 31, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/investigating-circle-measurements", type: task, score: 36, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/investigating-golden-ratio-in-nature", type: task, score: 45, missing: [pack, samples, summary, visual, rubric]}
 - {page: "resources/investigating-indicators-and-ph", type: task, score: 100, missing: []}
@@ -358,11 +358,11 @@ pages:
 - {page: "resources/magnetism-and-fields-investigation", type: task, score: 100, missing: []}
 - {page: "resources/magnets-at-the-recycling-centre-criterion-d", type: task, score: 98, missing: [seo]}
 - {page: "resources/measuring-cells-microscope-criterion-c", type: task, score: 98, missing: [seo]}
-- {page: "resources/metal-league-table-reactivity-criterion-c", type: task, score: 98, missing: [seo]}
+- {page: "resources/metal-league-table-reactivity-criterion-c", type: task, score: 100, missing: []}
 - {page: "resources/modelling-taxi-fares", type: task, score: 100, missing: []}
 - {page: "resources/mystery-fireworks-flame-test-challenge", type: task, score: 98, missing: [seo]}
 - {page: "resources/noise-next-to-the-school-criterion-d", type: task, score: 100, missing: []}
-- {page: "resources/nutrition-labels-do-the-numbers-add-up", type: task, score: 98, missing: [seo]}
+- {page: "resources/nutrition-labels-do-the-numbers-add-up", type: task, score: 100, missing: []}
 - {page: "resources/pandemic-math-modeling-disease-transmission", type: task, score: 37, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/particle-party-game", type: game, score: 32, missing: [lesson, how, next, words, covers]}
 - {page: "resources/pattern-lab-game", type: game, score: 38, missing: [lesson, how, next, words, covers]}
@@ -380,7 +380,7 @@ pages:
 - {page: "resources/reading-rocks-earth-science-investigation", type: task, score: 52, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/resistance-of-a-wire-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/salt-in-the-fields-criterion-d", type: task, score: 100, missing: []}
-- {page: "resources/scaling-the-solar-system-idu", type: idu, score: 73, missing: [lessons, assess, eal, connect, seo]}
+- {page: "resources/scaling-the-solar-system-idu", type: idu, score: 75, missing: [lessons, assess, eal, connect]}
 - {page: "resources/seeds-after-the-flood", type: task, score: 100, missing: []}
 - {page: "resources/simple-machines-investigation", type: task, score: 41, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/speed-distance-time-investigation", type: task, score: 36, missing: [pack, rubric, samples, summary, visual]}
@@ -399,30 +399,30 @@ pages:
 - {page: "resources/the-colour-changing-cabbage", type: task, score: 38, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/the-cost-of-rust-criterion-d", type: task, score: 100, missing: []}
 - {page: "resources/the-decomposition-race", type: task, score: 30, missing: [pack, rubric, samples, sheet, summary]}
-- {page: "resources/the-disappearing-candle-chemistry-investigation", type: task, score: 87, missing: [samples, lab, seo, kit]}
+- {page: "resources/the-disappearing-candle-chemistry-investigation", type: task, score: 89, missing: [samples, lab, kit]}
 - {page: "resources/the-discount-shopping-challenge", type: task, score: 98, missing: [seo]}
 - {page: "resources/the-egg-drop-challenge", type: task, score: 96, missing: [lab, seo]}
 - {page: "resources/the-fairness-problem-fractions-inquiry", type: task, score: 54, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/the-growing-squares", type: thinking, score: 46, missing: [answers, pack, summary, visual, words]}
-- {page: "resources/the-hand-bacteria-experiment", type: task, score: 82, missing: [samples, sheet, words, lab, seo]}
+- {page: "resources/the-hand-bacteria-experiment", type: task, score: 84, missing: [samples, sheet, words, lab]}
 - {page: "resources/the-heat-island-effect", type: task, score: 34, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/the-invisible-thread-ecology-investigation", type: task, score: 49, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/the-mathematics-of-gerrymandering", type: task, score: 36, missing: [pack, rubric, samples, sheet, summary]}
-- {page: "resources/the-million-dollar-question-number-sense", type: task, score: 96, missing: [seo, words]}
+- {page: "resources/the-million-dollar-question-number-sense", type: task, score: 98, missing: [words]}
 - {page: "resources/the-misleading-graph-statistics-investigation", type: task, score: 76, missing: [samples, marking, rubric, kit, seo]}
 - {page: "resources/the-mobile-phone-plan-problem", type: task, score: 100, missing: []}
 - {page: "resources/the-monty-hall-problem", type: task, score: 100, missing: []}
 - {page: "resources/the-number-line-walk", type: thinking, score: 35, missing: [answers, pack, sheet, summary, visual]}
 - {page: "resources/the-number-that-broke-mathematics", type: task, score: 50, missing: [pack, samples, summary, visual, marking]}
-- {page: "resources/the-paper-bridge-challenge", type: task, score: 85, missing: [samples, words, lab, seo]}
+- {page: "resources/the-paper-bridge-challenge", type: task, score: 87, missing: [samples, words, lab]}
 - {page: "resources/the-pendulum-clock-challenge", type: task, score: 100, missing: []}
 - {page: "resources/the-pendulum-question", type: task, score: 33, missing: [pack, rubric, samples, summary, visual]}
-- {page: "resources/the-pizza-problem", type: thinking, score: 98, missing: [seo]}
+- {page: "resources/the-pizza-problem", type: thinking, score: 100, missing: []}
 - {page: "resources/the-population-crash", type: task, score: 32, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/the-power-of-doubling", type: task, score: 100, missing: []}
 - {page: "resources/the-reaction-time-experiment", type: task, score: 32, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/the-robot-race-forces-challenge", type: task, score: 98, missing: [seo]}
-- {page: "resources/the-rusting-race", type: task, score: 86, missing: [samples, words, lab, seo]}
+- {page: "resources/the-rusting-race", type: task, score: 88, missing: [samples, words, lab]}
 - {page: "resources/the-savings-goal-calculator", type: task, score: 88, missing: [kit, hook, why, words]}
 - {page: "resources/the-scaling-investigation", type: task, score: 34, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/the-scrapyard-electromagnet", type: task, score: 100, missing: []}
@@ -430,7 +430,7 @@ pages:
 - {page: "resources/the-staircase-problem-algebra-investigation", type: task, score: 81, missing: [samples, marking, rubric]}
 - {page: "resources/the-sugar-detectives-criterion-d", type: task, score: 100, missing: []}
 - {page: "resources/the-sunrise-drink-diffusion-challenge", type: task, score: 98, missing: [seo]}
-- {page: "resources/the-weighing-puzzle", type: thinking, score: 97, missing: [seo, kit]}
+- {page: "resources/the-weighing-puzzle", type: thinking, score: 99, missing: [kit]}
 - {page: "resources/thirsty-cells-osmosis-challenge", type: task, score: 100, missing: []}
 - {page: "resources/three-act-the-basketball-court", type: three-act, score: 100, missing: []}
 - {page: "resources/three-act-the-coin-jar", type: three-act, score: 100, missing: []}
@@ -453,12 +453,12 @@ pages:
 - {page: "resources/what-keeps-satellites-in-orbit", type: task, score: 37, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/which-fractions-terminate", type: task, score: 100, missing: []}
 - {page: "resources/who-wrote-the-note-chromatography-criterion-c", type: task, score: 100, missing: []}
-- {page: "resources/why-do-craters-look-like-that", type: task, score: 96, missing: [lab, seo]}
-- {page: "resources/why-do-we-look-like-our-parents", type: task, score: 98, missing: [seo]}
+- {page: "resources/why-do-craters-look-like-that", type: task, score: 98, missing: [lab]}
+- {page: "resources/why-do-we-look-like-our-parents", type: task, score: 100, missing: []}
 - {page: "resources/why-does-dividing-by-half-make-you-bigger", type: task, score: 84, missing: [samples, rubric, words, kit]}
-- {page: "resources/why-does-earth-have-seasons", type: task, score: 86, missing: [samples, lab, seo, kit, words]}
+- {page: "resources/why-does-earth-have-seasons", type: task, score: 88, missing: [samples, lab, kit, words]}
 - {page: "resources/yeast-respiration-criterion-c", type: task, score: 98, missing: [seo]}
-- {page: "resources/zero-point-nine-repeating-decimals-investigation", type: task, score: 96, missing: [seo, words, kit]}
+- {page: "resources/zero-point-nine-repeating-decimals-investigation", type: task, score: 98, missing: [words, kit]}
 - {page: "worksheets/algebra/equations-with-brackets", type: generator, score: 100, missing: []}
 - {page: "worksheets/algebra/expanding-brackets", type: generator, score: 100, missing: []}
 - {page: "worksheets/algebra/expanding-double-brackets", type: generator, score: 100, missing: []}
