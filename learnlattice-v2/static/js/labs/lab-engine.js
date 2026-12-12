@@ -121,7 +121,7 @@
     var pBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet' }, pHead, REDUCED ? 'Play' : 'Pause');
     var DPR = Math.min(2, window.devicePixelRatio || 1), CW = 360, CH = 300;
     var P = spec.particles || {}, pLeg = (P.legend || []).map(function (l) { return l.label; });
-    var pAria = P.aria || ((P.title || 'Zoomed-in view') + ': close-up model for ' + spec.title.replace(/[.:]$/, '') + (pLeg.length ? ', showing ' + (pLeg.length > 1 ? pLeg.slice(0, -1).join(', ') + ' and ' + pLeg[pLeg.length - 1] : pLeg[0]).toLowerCase() : ''));
+    var pAria = P.aria || ((P.title ? P.title.charAt(0).toUpperCase() + P.title.slice(1) + ': zoomed-in model for ' : 'Zoomed-in particle model for ') + spec.title.replace(/[.:?]$/, '') + (pLeg.length ? ', showing ' + (pLeg.length > 1 ? pLeg.slice(0, -1).join(', ') + ' and ' + pLeg[pLeg.length - 1] : pLeg[0]) : ''));
     var pId = 'lab-p-' + slug;
     var canvas = el('canvas', { width: CW * DPR, height: CH * DPR, role: 'img', 'aria-label': pAria, 'aria-describedby': pId }, pWrap);
     var legend = el('ul', { class: 'lab-legend' }, pWrap);
