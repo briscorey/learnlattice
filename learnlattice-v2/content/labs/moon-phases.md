@@ -8,6 +8,7 @@ grades: ["Grade 6"]
 topic: "Earth and space · the Moon"
 criteria: ["B", "C"]
 question: "How does the position of the Moon in its orbit change the phase we see from Earth?"
+mission_hint: "Run one full cycle and record every phase. Then predict the phase on day 22 and run it again to check."
 variables:
   independent: "Day of the lunar cycle (position of the Moon in its orbit)"
   dependent: "Phase name and percentage of the disc lit, seen from Earth"

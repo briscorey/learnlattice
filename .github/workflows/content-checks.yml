@@ -196,6 +196,10 @@ jobs:
         if: always() && steps.build.outcome == 'success'
         run: python3 tools/check_built.py "$RUNNER_TEMP/public"
 
+      - name: Site search (index covers every page type; word matching and ranking for teacher queries)
+        if: always() && steps.build.outcome == 'success'
+        run: node tests/search.test.js "$RUNNER_TEMP/public"
+
       - name: Worksheet generator finder (hub, branch pages, "More in" strip, header band; data/worksheet_branches.yaml)
         if: always() && steps.build.outcome == 'success'
         run: python3 tests/worksheets_finder.test.py "$RUNNER_TEMP/public"

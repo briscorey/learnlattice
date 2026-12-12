@@ -1,12 +1,122 @@
-{{- $pages := partialCached "resources-live.html" site "live" -}}
-{{- $games := where .Site.RegularPages "Section" "games" -}}
-{{- $blog := where .Site.RegularPages "Section" "blog" -}}
-{{- $all0 := $pages | append $games | append $blog -}}
-{{- /* Shells and noindex pages never go into the search index */ -}}
-{{- $all := slice -}}{{- range $all0 }}{{ if not (partial "is-hidden.html" .) }}{{ $all = $all | append . }}{{ end }}{{ end -}}
-[
-{{- range $i, $p := $all -}}
-{{- if $i }},{{ end }}
-{"title":{{ $p.Title | jsonify }},"url":{{ $p.RelPermalink | jsonify }},"description":{{ ($p.Description | default $p.Summary) | jsonify }},"subjects":{{ $p.Params.subjects | jsonify }},"tags":{{ $p.Params.tags | jsonify }},"year_levels":{{ $p.Params.year_levels | jsonify }},"resource_types":{{ $p.Params.resource_types | jsonify }}}
-{{- end }}
-]
+{{- /* index.json: the site search index, read by static/js/search.js (header overlay and /search/).
+       Every indexable page type: resources (tasks, packs, games), blog posts, virtual labs, worksheet generators and
+       their branch pages, EAL units and support pages, explainers (/understand/), student tools, grades, subject,
+       concept and context hubs, rubric guides and unit plans, plus the static worked examples and interactives
+       (partial maths/static-tools.html). Never: shells and noindex pages (is-hidden.html), pages that opt out of the
+       sitemap, retired URLs, /review/, /admin/, thank-you and welcome pages, and the "/online/" twins of generators
+       (folded into the generator's keywords as "online").
+       Compact format, one array per page:  {"v":2,"p":[[title, url, type, subjects, grades, summary, keywords], ...]}
+         subjects "Physics|Science"   grades "678" (Grades 6, 7 and 8)   summary at most 120 characters
+       tools/check_built.py reads the URLs; tests/search.test.js checks the ranking against a built index. */ -}}
+{{- $retired := site.Params.retired_urls | default slice -}}
+{{- $units := site.Data.eal.units | default slice -}}
+{{- $labSubj := dict "Biology" "Biology" "Chemistry" "Chemistry" "Physics" "Physics" "Earth and space" "Earth Science" -}}
+{{- $rows := slice -}}
+{{- range site.Pages -}}
+  {{- $p := . -}}
+  {{- $u := .RelPermalink -}}
+  {{- /* Taxonomy pages: only the hub taxonomies (subjects, grades, key concepts, global contexts), never tags or types */ -}}
+  {{- $okKind := or (in (slice "page" "section") .Kind) (and (in (slice "taxonomy" "term") .Kind) (in (slice "subjects" "year-levels" "key-concepts" "global-contexts") .Section)) -}}
+  {{- $skip := or (not $okKind) (partial "is-hidden.html" .) (in $retired $u) -}}
+  {{- with .Params.sitemap }}{{ if .disable }}{{ $skip = true }}{{ end }}{{ end -}}
+  {{- if or (eq $u "/pages/") (eq $u "/search/") (hasPrefix $u "/review/") (in $u "/admin/") (hasSuffix $u "/online/") (in $u "thanks") (hasPrefix $u "/welcome") (eq $u "/privacy/") -}}{{ $skip = true }}{{ end -}}
+  {{- if not $skip -}}
+    {{- $sec := .Section -}}
+    {{- $type := "Page" -}}
+    {{- $subj := .Params.subjects | default slice -}}
+    {{- $grades := slice -}}
+    {{- range .Params.year_levels }}{{ with findRE `^Grade \d+$` . }}{{ $grades = $grades | append (replaceRE `\D` "" (index . 0)) }}{{ end }}{{ end -}}
+    {{- $kw := slice -}}
+    {{- range .Params.tags }}{{ $kw = $kw | append . }}{{ end -}}
+    {{- if eq $sec "resources" -}}
+      {{- $rt := .Params.resource_types | default (slice "Resource") -}}
+      {{- $type = index $rt 0 -}}
+      {{- range after 1 $rt }}{{ $kw = $kw | append . }}{{ end -}}
+    {{- else if eq $sec "blog" -}}
+      {{- $type = cond .IsPage "Blog post" "Hub" -}}
+    {{- else if eq $sec "labs" -}}
+      {{- if .IsPage -}}
+        {{- $type = "Virtual lab" -}}
+        {{- $parts := split (.Params.topic | default "") " · " -}}
+        {{- with index $labSubj (index $parts 0) }}{{ $subj = slice . "Science" }}{{ else }}{{ $subj = slice "Science" }}{{ end -}}
+        {{- if gt (len $parts) 1 }}{{ $kw = $kw | append (index $parts 1) }}{{ end -}}
+        {{- range .Params.grades }}{{ $grades = $grades | append (replaceRE `\D` "" .) }}{{ end -}}
+        {{- range .Params.criteria }}{{ $kw = $kw | append (printf "Criterion %s" .) }}{{ end -}}
+        {{- $kw = $kw | append "experiment practical simulation" -}}
+      {{- else }}{{ $type = "Hub" }}{{ $subj = slice "Science" }}{{ $kw = $kw | append "virtual labs experiments" }}{{ end -}}
+    {{- else if eq $sec "worksheets" -}}
+      {{- $subj = slice "Mathematics" -}}
+      {{- $type = cond (and .IsPage (isset .Params "skill")) "Worksheet generator" "Hub" -}}
+      {{- with findRE `\d+` (string (.Params.grades | default "")) }}{{ range seq (int (index . 0)) (int (index . (sub (len .) 1))) }}{{ $grades = $grades | append (string .) }}{{ end }}{{ end -}}
+      {{- with .Params.skill -}}
+        {{- range where site.Data.worksheets.skills "id" . -}}
+          {{- $kw = $kw | append .branch (.topic | default "") (.job | default "") -}}
+          {{- range .tags }}{{ $kw = $kw | append . }}{{ end -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if $p.Params.online_url }}{{ $kw = $kw | append "online marking" }}{{ end -}}
+      {{- $kw = $kw | append "worksheets printable answers" -}}
+    {{- else if hasPrefix $u "/eal/" -}}
+      {{- $type = "EAL support" -}}
+      {{- $kw = $kw | append "EAL ELL multilingual learners" -}}
+      {{- with .Params.eal_unit -}}
+        {{- $type = "EAL unit" -}}
+        {{- range where $units "id" . -}}
+          {{- $subj = slice .subject -}}
+          {{- range .grades }}{{ $grades = $grades | append (string .) }}{{ end -}}
+          {{- range .links -}}
+            {{- with site.GetPage .url }}{{ with .Params.topic }}{{ with index $labSubj (index (split . " · ") 0) }}{{ if not (in $subj .) }}{{ $subj = $subj | append . }}{{ end }}{{ end }}{{ end }}{{ end -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $kw = $kw | append "vocabulary word bank word mat" -}}
+      {{- end -}}
+    {{- else if eq $sec "understand" -}}
+      {{- $type = cond .IsPage "Explainer" "Hub" -}}
+      {{- with .Params.eyebrow -}}
+        {{- if hasPrefix . "Maths" }}{{ $subj = $subj | append "Mathematics" }}{{ end -}}
+        {{- if in . "Science" }}{{ $subj = $subj | append "Science" }}{{ end -}}
+        {{- range slice "Biology" "Chemistry" "Physics" }}{{ if in $p.Params.eyebrow . }}{{ $subj = $subj | append . }}{{ end }}{{ end -}}
+        {{- with findRE `\d to \d` . }}{{ range seq (int (substr (index . 0) 0 1)) (int (substr (index . 0) 5 1)) }}{{ $grades = $grades | append (string .) }}{{ end }}{{ end -}}
+        {{- with findRE `Criteri\w+ [A-D].*` . }}{{ $kw = $kw | append (index . 0) }}{{ end -}}
+      {{- end -}}
+      {{- range .Params.badges }}{{ $kw = $kw | append . }}{{ end -}}
+      {{- $kw = $kw | append "interactive students" -}}
+    {{- else if eq $sec "year-levels" -}}
+      {{- $type = cond (eq $u "/year-levels/") "Hub" "Grade" -}}
+      {{- with findRE `\d+` .Title }}{{ range seq (int (index . 0)) (int (index . (sub (len .) 1))) }}{{ $grades = $grades | append (string .) }}{{ end }}{{ end -}}
+      {{- $kw = $kw | append "year level maths science" -}}
+    {{- else if eq $sec "subjects" -}}
+      {{- $type = "Subject hub" -}}
+      {{- if in (slice "Algebra" "Fractions & Ratios" "Geometry" "Number Sense" "Statistics & Probability" "Mathematics") .Title }}{{ $subj = slice "Mathematics" }}{{ $kw = $kw | append "maths" }}{{ else if ne $u "/subjects/" }}{{ $subj = uniq (slice .Title "Science") }}{{ end -}}
+    {{- else if eq $sec "key-concepts" -}}
+      {{- $type = "Key concept" }}{{ $kw = $kw | append "MYP key concepts" -}}
+    {{- else if eq $sec "global-contexts" -}}
+      {{- $type = "Global context" }}{{ $kw = $kw | append "MYP global contexts" -}}
+    {{- else if eq $sec "assessment" -}}
+      {{- $type = "Rubric guide" -}}
+      {{- with .Params.criterion }}{{ $kw = $kw | append (printf "Criterion %s" .) }}{{ end -}}
+      {{- $kw = $kw | append "rubric assessment marking" -}}
+    {{- else if eq $sec "sequences" -}}
+      {{- $type = "Unit plan" -}}
+    {{- else if eq $sec "games" -}}
+      {{- $type = "Hub" }}{{ $kw = $kw | append "games warm-ups" -}}
+    {{- else if hasPrefix $u "/students/" -}}
+      {{- $type = "Student tool" }}{{ $kw = $kw | append "students revision" -}}
+    {{- end -}}
+    {{- $sum := (.Description | default .Summary) | plainify | htmlUnescape | truncate 120 "…" | htmlUnescape -}}
+    {{- /* Grades as one digit each: the site's range is Grades 6 to 9 */ -}}
+    {{- $g := slice }}{{ range uniq $grades }}{{ if in (slice "6" "7" "8" "9") . }}{{ $g = $g | append . }}{{ end }}{{ end -}}
+    {{- $rows = $rows | append (jsonify (slice .Title $u $type (delimit (uniq $subj) "|") (delimit (sort $g) "") $sum (delimit (uniq $kw) " "))) -}}
+  {{- end -}}
+{{- end -}}
+{{- /* Static worked examples and interactives (no Hugo page of their own) */ -}}
+{{- $tools := partial "maths/static-tools.html" . -}}
+{{- $branch := dict "algebra" "Algebra" "fractions" "Fractions decimals percentages" "number-sense" "Number" "geometry" "Geometry" "statistics" "Statistics probability" "science" "Science" -}}
+{{- range $kind := slice "worked" "inter" -}}
+  {{- range index $tools $kind -}}
+    {{- if not (hasPrefix .u "/understand/") -}}
+      {{- $rows = $rows | append (jsonify (slice .t .u (cond (eq $kind "worked") "Worked example" "Interactive") (cond (eq .b "science") "Science" "Mathematics") "" .d (printf "%s students step by step" (index $branch .b)))) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{"v":2,"p":[{{ delimit $rows "," | safeJS }}]}

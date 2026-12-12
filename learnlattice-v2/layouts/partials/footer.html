@@ -37,13 +37,13 @@
 
     <div class="footer-links">
       <div class="footer-col">
-        <h4>Subjects</h4>
+        <h2 class="footer-h">Subjects</h2>
         {{ range first 8 $featuredSubjects }}
         <a href="{{ .url }}">{{ .title }}</a>
         {{ end }}
       </div>
       <div class="footer-col">
-        <h4>Resources</h4>
+        <h2 class="footer-h">Resources</h2>
         {{ range $resourceTypes }}
           {{ $count := len (where (partialCached "resources-live.html" site "live") "Params.resource_types" "intersect" .labels) }}
           {{ if gt $count 0 }}
@@ -55,7 +55,7 @@
         <a href="/sequences/">Maths teaching sequences</a>
       </div>
       <div class="footer-col">
-        <h4>About</h4>
+        <h2 class="footer-h">About</h2>
         <a href="/about/">Teaching Philosophy</a>
         <a href="/about/">About LearnLattice</a>
         <a href="/concept-map/">Concept Map</a>
@@ -65,7 +65,7 @@
         <a href="/support/" class="ft-ic">Support the labs {{ partial "icon.html" "heart" }}</a>
       </div>
       <div class="footer-col">
-        <h4>Grades</h4>
+        <h2 class="footer-h">Grades</h2>
         <a href="/year-levels/">Overview</a>
         {{ range $gradeLevels }}
         <a href="{{ .url }}">{{ .title }}</a>

@@ -156,7 +156,7 @@ def main(argv):
     sitemap = open(os.path.join(pub, "sitemap.xml"), encoding="utf-8").read()
     locs = set(re.findall(r"<loc>https?://[^/<]+(/[^<]*)</loc>", sitemap))
     idx_path = os.path.join(pub, "index.json")
-    idx_urls = {e.get("url") for e in json.load(open(idx_path, encoding="utf-8"))} if os.path.exists(idx_path) else set()
+    idx_urls = search_index_urls(idx_path)
     feeds = {}
     for f in glob.glob(os.path.join(pub, "**", "index.xml"), recursive=True):
         feeds[os.path.relpath(f, pub)] = set(re.findall(r"<link>https?://[^/<]+(/[^<]*)</link>", open(f, encoding="utf-8").read()))
@@ -800,6 +800,17 @@ def _built_target(pub, u):
     """True when the site-relative URL u (no query or fragment) is a file in the build."""
     path = os.path.join(pub, u.lstrip("/"))
     return os.path.isfile(path) or os.path.isfile(os.path.join(path, "index.html"))
+
+
+def search_index_urls(idx_path):
+    """URLs in the site search index (layouts/index.json): the compact v2 format {"v":2,"p":[[title, url, ...]]},
+    or the older list of {"url": ...} objects."""
+    if not os.path.exists(idx_path):
+        return set()
+    data = json.load(open(idx_path, encoding="utf-8"))
+    if isinstance(data, dict):
+        return {row[1] for row in data.get("p", [])}
+    return {e.get("url") for e in data}
 
 
 def check_review(pub, locs, idx_urls, feeds, root=None):
