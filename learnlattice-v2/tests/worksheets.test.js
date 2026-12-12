@@ -239,6 +239,7 @@ for (const bad of ['localStorage', 'sessionStorage', 'document.cookie', 'fetch('
 
 // Online marking and units (FUN-07): a bare number is accepted, a matching unit is accepted, a wrong or extra unit is not.
 {
+  require(path.join(DIR, 'units.js')); // online pages load it after engine.js; it guards skills registered before and after
   for (const f of ['pythagoras.js', 'percentages.js', 'circles.js', 'area-and-perimeter.js']) require(path.join(DIR, f));
   const U = L.unitsIn;
   ok(U('29 mm') === 'mm' && U('29') === '' && U('5m + 3') === 'm' && U('x + 5') === '', 'units: reads mm, a bare number and algebra');
