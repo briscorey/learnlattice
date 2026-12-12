@@ -56,3 +56,8 @@ html.dark .sr-title mark, html.dark .sr-desc mark, html.dark .pf-result-card mar
 .pf-filter-group h2 { font-size: .72rem; font-weight: 700; color: var(--ink-muted); margin: 0 0 8px; letter-spacing: .8px; text-transform: uppercase; font-family: inherit; }
 .pf-result-card h2 { font-family: 'Fraunces', 'Fraunces Fallback', 'Fraunces Fallback Times', serif; font-size: 1rem; color: var(--ink); line-height: 1.3; margin: 0 0 6px; }
 html.dark .pf-mobile-filter-btn { background: #1F6FB2; }
+/* Filter lists are filled from the index: keep room for them so the groups below do not jump (PERF-04) */
+@media (min-width: 769px) {
+  #pf-filter-subject { min-height: 264px; }
+  #pf-filter-grade, #pf-filter-criterion { min-height: 132px; }
+}
