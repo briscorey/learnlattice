@@ -1,0 +1,90 @@
+/* LearnLattice game shell: the chrome every static game in static/games/ shares (title strip, stage
+   progress, stage cards, buttons, answer options, feedback, results), on top of the standalone kit
+   (static/css/standalone.css). Each page sets --g to its subject tone (a kit token) on body.gs, and keeps its
+   own playful look inside the play area. Linked after the page's own <style>, so these rules win. */
+.gs { --g: var(--accent); --g-wash: color-mix(in srgb, var(--g) 12%, var(--card)); --shadow: var(--g); }
+.gs .lls-main { flex: 1 0 auto; }
+
+/* ── Title strip (score, level, streak) ───────────────────────────────────────────────────────────────── */
+.gs :is(.hdr, .header) {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap;
+  padding: 12px clamp(14px, 3vw, 28px); background: transparent; border: 0; border-bottom: 1.5px solid var(--rule-strong);
+}
+.gs :is(.hdr, .header) h1 {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0;
+  font-family: var(--serif); font-size: clamp(1.2rem, 2.4vw, 1.5rem); font-weight: 700; color: var(--ink);
+  letter-spacing: -.015em; text-transform: none;
+}
+.gs :is(.hdr, .header) h1 .ink-icon { width: 34px; height: 34px; flex-shrink: 0; }
+.gs :is(.pts, .hdr-score, .score, .lvl) {
+  font-family: var(--mono); font-size: .88rem; font-weight: 700; color: var(--ink); opacity: 1;
+  padding: 4px 10px; border: 1.5px solid var(--ink-pen); border-radius: 4px; background: var(--card); box-shadow: 2px 2px 0 var(--g);
+}
+
+/* ── Stage progress ───────────────────────────────────────────────────────────────────────────────────── */
+.gs .progress { gap: 8px; padding: 12px clamp(14px, 3vw, 28px) 4px; background: transparent; }
+.gs :is(.pg-bar, .prog-bar) { height: 7px; border-radius: 4px; background: var(--paper-deep); border: 1px solid var(--rule-strong); }
+.gs :is(.pg-bar, .prog-bar).done, .gs :is(.pg.done, .prog-s.stage-done) :is(.pg-bar, .prog-bar) { background: var(--g); border-color: var(--g); }
+.gs :is(.pg-bar, .prog-bar).active, .gs .pg.active .pg-bar { background: var(--amber); border-color: var(--amber); }
+.gs :is(.pg-label, .prog-label) { font-size: .72rem; font-weight: 700; letter-spacing: .06em; color: var(--ink-muted); }
+.gs :is(.pg.done, .prog-s.stage-done) :is(.pg-label, .prog-label) { color: var(--g); }
+.gs .pg.active .pg-label { color: var(--amber); }
+
+/* ── Stage intro and question cards ───────────────────────────────────────────────────────────────────── */
+.gs .game { max-width: 680px; padding: 20px clamp(14px, 3vw, 24px) 32px; }
+.gs :is(.intro, .results, .sd) {
+  margin-top: 18px; padding: 28px 22px; background: var(--card); border: 1.5px solid var(--ink-pen); border-radius: 6px;
+  box-shadow: 5px 5px 0 color-mix(in srgb, var(--g) 55%, transparent);
+}
+.gs .s-num { font-family: var(--hand); font-size: 1.3rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--g); }
+.gs .s-name { font-family: var(--serif); font-size: clamp(1.6rem, 4vw, 2rem); font-weight: 700; color: var(--ink); letter-spacing: -.015em; }
+.gs .s-desc { font-size: 1rem; color: var(--ink-muted); }
+.gs .s-ican { font-size: .95rem; color: var(--ink); font-style: italic; }
+.gs .q-card {
+  padding: 22px; background: var(--card); border: 1.5px solid var(--ink-pen); border-radius: 6px;
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--g) 50%, transparent);
+}
+.gs .q-num { font-family: var(--hand); font-size: 1.15rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--g); }
+.gs .q-text { font-size: 1.06rem; font-weight: 700; color: var(--ink); }
+
+/* ── Buttons ──────────────────────────────────────────────────────────────────────────────────────────── */
+.gs :is(.btn, .sub-btn, .roll-btn) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 9px 20px;
+  border: 1.5px solid var(--ink-pen); border-radius: 4px; background: var(--card); color: var(--ink);
+  font-family: var(--font); font-size: .95rem; font-weight: 700; letter-spacing: 0; text-transform: none;
+  box-shadow: 3px 3px 0 var(--g); transition: transform .12s, box-shadow .12s;
+}
+.gs :is(.btn, .sub-btn, .roll-btn):hover { background: var(--card); border-color: var(--ink-pen); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--g); }
+.gs :is(.btn, .sub-btn, .roll-btn):active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--g); }
+.gs :is(.btn-go, .btn-primary, .sub-btn), .gs :is(.btn-go, .btn-primary, .sub-btn):hover { background: var(--ink-pen); color: var(--paper); border-color: var(--ink-pen); }
+.gs :is(.btn, .sub-btn, .roll-btn):disabled { opacity: .5; transform: none; box-shadow: none; cursor: not-allowed; }
+.gs .btn .ink-icon { width: 20px; height: 20px; }
+
+/* ── Answer options and feedback ──────────────────────────────────────────────────────────────────────── */
+.gs :is(.opt, .p-opt, .cl-opt, .tf-btn) {
+  border: 1.5px solid var(--rule-strong); border-radius: 6px; background: var(--card); color: var(--ink); font-family: var(--font); font-size: .98rem;
+}
+.gs :is(.opt, .p-opt, .cl-opt, .tf-btn):hover:not(.locked):not(:disabled) { border-color: var(--ink-pen); background: var(--g-wash); transform: translate(-1px, -1px); }
+.gs :is(.opt, .p-opt, .cl-opt, .tf-btn).correct { border-color: var(--good); background: var(--good-wash); color: var(--ink); }
+.gs :is(.opt, .p-opt, .cl-opt, .tf-btn).wrong { border-color: var(--bad); background: var(--bad-wash); color: var(--ink); }
+.gs .opt.locked { opacity: .55; } .gs .opt.locked.correct { opacity: 1; }
+.gs .fb { border-radius: 6px; font-size: .95rem; color: var(--ink); border: 1.5px solid; border-left-width: 6px; }
+.gs .fb-ok { background: var(--good-wash); border-color: var(--good); }
+.gs .fb-no { background: var(--bad-wash); border-color: var(--bad); }
+.gs .fb strong { color: inherit; }
+.gs :is(.q-input) { border: 1.5px solid var(--ink-pen); border-radius: 4px; background: var(--card); color: var(--ink); font-family: var(--mono); }
+.gs :is(.q-input):focus { outline: 3px solid var(--accent); outline-offset: 1px; box-shadow: none; }
+
+/* ── Results ──────────────────────────────────────────────────────────────────────────────────────────── */
+.gs .r-score { font-family: var(--serif); font-size: clamp(2.6rem, 8vw, 3.4rem); color: var(--g); }
+.gs .r-label { font-family: var(--serif); font-size: 1.35rem; color: var(--ink); }
+.gs .r-detail { font-size: .98rem; color: var(--ink-muted); }
+.gs .r-transfer { background: var(--note); color: var(--note-ink); border: 0; border-radius: 2px; box-shadow: 2px 3px 0 rgba(31, 42, 46, .12); transform: rotate(-.4deg); text-align: left; }
+.gs .r-actions { flex-wrap: wrap; }
+.gs .sd-stars { display: flex; justify-content: center; gap: 6px; }
+.gs .sd-stars .ink-icon { width: 34px; height: 34px; }
+.gs .sd-stars .off { opacity: .28; }
+
+@media (prefers-reduced-motion: reduce) { .gs *, .gs *::before, .gs *::after { animation-duration: .01ms !important; transition: none !important; } }
+@media (max-width: 520px) { .gs .q-card { padding: 16px; } .gs :is(.intro, .results, .sd) { padding: 22px 14px; } }
+@media print { .gs :is(.intro, .results, .sd, .q-card) { box-shadow: none; } }
