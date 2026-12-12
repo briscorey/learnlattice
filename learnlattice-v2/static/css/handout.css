@@ -1,0 +1,93 @@
+/* Printable student handouts (static/handouts/*.html) on the standalone kit (static/css/standalone.css,
+   docs/art-direction.md "Standalone pages"). Print first: one sheet of notebook paper, ink rules and write-in
+   lines drawn with borders (they print with "background graphics" off), fits A4 and US Letter.
+   On screen the sheet sits on the notebook desk with a print button; dark mode follows the site, print is always light. */
+
+@page { margin: 13mm 12mm; }
+
+.ho-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; max-width: 794px; margin: 0 auto 14px; }
+.ho-tools p { margin: 0; color: var(--ink-muted); font-size: .95rem; }
+.ho-tools .ink-icon { width: 1.25em; height: 1.25em; }
+/* the kit's `.lls button { color: inherit }` outranks .lls-btn--primary's paper text: restate it */
+.ho-tools .lls-btn--primary { color: var(--paper); }
+
+.ho {
+  --ho: var(--accent);
+  max-width: 794px; margin: 0 auto; background: var(--card); color: var(--ink);
+  border: 1.5px solid var(--ink-pen); border-radius: 3px; box-shadow: 5px 5px 0 var(--ho);
+  padding: 30px clamp(16px, 5vw, 44px) 26px; font-size: 15px; line-height: 1.5;
+}
+.ho--green { --ho: var(--green); } .ho--blue { --ho: var(--blue); } .ho--purple { --ho: var(--purple); } .ho--pink { --ho: var(--pink); }
+.ho--teal { --ho: var(--teal); } .ho--amber { --ho: var(--amber); }
+
+/* sheet header */
+.ho-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 2px solid var(--ink-pen); }
+.ho-top .ho-kicker { font-family: var(--hand); font-weight: 700; font-size: 1.3rem; line-height: 1; color: var(--ho); margin: 0 0 4px; }
+.ho-top h1 { font-family: var(--serif); font-size: clamp(1.5rem, 4vw, 1.9rem); line-height: 1.1; margin: 0; letter-spacing: -.015em; }
+.ho-meta { text-align: right; font-size: .8rem; color: var(--ink-muted); line-height: 1.35; }
+.ho-meta b { display: block; font-family: var(--serif); font-size: .98rem; color: var(--ink); font-weight: 650; }
+
+/* name / date / class */
+.ho-name { display: flex; gap: 10px 22px; margin: 0 0 18px; flex-wrap: wrap; }
+.ho-name span { flex: 1 1 150px; display: flex; align-items: flex-end; gap: 8px; font-size: .9rem; font-weight: 700; }
+.ho-name span::after { content: ""; flex: 1; border-bottom: 1.5px solid var(--ink-pen); height: 1.4em; }
+
+/* the hook question */
+.ho-hook { margin: 0 0 20px; padding: 14px 18px; border: 1.5px solid var(--ink-pen); border-left: 6px solid var(--ho); border-radius: 2px; }
+.ho-hook p { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.4; font-weight: 500; }
+
+/* numbered steps with ruled write-in lines */
+.ho-steps { list-style: none; margin: 0; padding: 0; }
+.ho-step { display: grid; grid-template-columns: 34px 1fr; gap: 0 12px; margin: 0 0 14px; break-inside: avoid; page-break-inside: avoid; }
+.ho-n {
+  width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--ink-pen); display: grid; place-items: center;
+  font-family: var(--hand); font-weight: 700; font-size: 1.35rem; line-height: 1; color: var(--ink);
+}
+.ho-step h2 { font-family: var(--font); font-size: 1rem; font-weight: 700; margin: 4px 0 2px; letter-spacing: 0; }
+.ho-step p { margin: 0 0 4px; color: var(--ink); font-size: .95rem; }
+.ho-lines { display: block; }
+.ho-lines i { display: block; height: 27px; border-bottom: 1px solid var(--rule-strong); }
+
+/* data table: full write-in grid */
+.ho-data { margin: 20px 0; break-inside: avoid; page-break-inside: avoid; }
+.ho .ho-sec { font-family: var(--hand); font-weight: 700; font-size: 1.45rem; line-height: 1; color: var(--ho); margin: 0 0 8px; letter-spacing: 0; }
+.ho-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .9rem; }
+.ho-table th, .ho-table td { border: 1.5px solid var(--ink-pen); padding: 6px 8px; text-align: left; vertical-align: middle; }
+.ho-table th { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; font-weight: 700; background: var(--paper-deep); line-height: 1.25; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ho-table td { height: 34px; }
+.ho-table td:first-child { font-weight: 600; }
+.ho-table td.ho-given { font-family: var(--serif); font-variant-numeric: lining-nums; }
+.ho-table tr.ho-total td { border-top-width: 3px; font-weight: 700; }
+.ho-wrap { overflow-x: auto; }
+
+/* self-check */
+.ho-check { margin: 20px 0 0; padding: 12px 16px; border: 1.5px dashed var(--rule-strong); border-radius: 3px; break-inside: avoid; page-break-inside: avoid; }
+.ho .ho-check .ho-sec { color: var(--good); }
+.ho-check ul { list-style: none; margin: 0; padding: 0; columns: 2 260px; column-gap: 24px; }
+.ho-check li { break-inside: avoid; margin: 0 0 6px; }
+.ho-check label { display: flex; align-items: flex-start; gap: 9px; font-size: .93rem; cursor: pointer; }
+.ho-check input { flex-shrink: 0; width: 17px; height: 17px; margin: 2px 0 0; }
+
+.ho-foot { margin-top: 18px; padding-top: 8px; border-top: 1px solid var(--rule-strong); font-size: .75rem; color: var(--ink-muted); text-align: center; }
+
+@media (max-width: 560px) {
+  .ho-meta { text-align: left; }
+  .ho-table { font-size: .8rem; }
+  .ho-table th, .ho-table td { padding: 5px 5px; }
+}
+
+@media print {
+  body.lls { font-size: 11pt; background-image: none !important; }
+  .lls-main .lls-wrap { padding: 0; }
+  .ho { max-width: none; border: 0; box-shadow: none; padding: 0; font-size: 10.5pt; }
+  .ho-tools { display: none !important; }
+  .ho-top { margin-bottom: 10px; }
+  .ho-hook { margin-bottom: 14px; }
+  .ho-step { margin-bottom: 9px; }
+  .ho-lines i { height: 24px; }
+  .ho-table td { height: 30px; }
+  .ho-data { margin: 14px 0; }
+  .ho-check { margin-top: 12px; }
+  .ho-check input { -webkit-appearance: none; appearance: none; border: 1.5px solid #1F2A2E; border-radius: 2px; }
+  html, html.dark { --green: #286C43; --blue: #1B63A0; --teal: #0E7490; --paper-deep: #F4ECDC; }
+}
