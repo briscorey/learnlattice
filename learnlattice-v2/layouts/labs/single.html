@@ -1,4 +1,6 @@
-{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/labs.css") }}{{ partial "css.html" (dict "page" . "href" "/css/support.css") }}{{ partial "eal/head.html" . }}{{ end }}
+{{ define "head" }}{{/* PERF-02: hold the lab's space and the brief's grid before labs.css and the lab script arrive, so nothing below jumps */}}
+<style>html:not(.no-js) [data-lab]:empty{min-height:1100px}.labs-brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}@media (max-width:860px){html:not(.no-js) [data-lab]:empty{min-height:1400px}}</style>
+{{ partial "css.html" (dict "page" . "href" "/css/labs.css") }}{{ partial "css.html" (dict "page" . "href" "/css/support.css") }}{{ partial "eal/head.html" . }}{{ end }}
 {{ define "main" }}
 <section class="labs-hero">
   <a href="/labs/" style="font-size:.85rem;color:var(--teal);font-weight:600">&larr; All virtual labs</a>
