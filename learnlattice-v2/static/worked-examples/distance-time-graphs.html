@@ -4,64 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Worked Example: Reading Distance-Time Graphs | LearnLattice</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#0a0f1a;color:#e2e8f0;font-family:'Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:24px}
-h1{font-size:1.4rem;background:linear-gradient(135deg,#0D9488,#14b8a6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px}
-.subtitle{font-size:.82rem;color:#94a3b8;margin-bottom:24px;text-align:center;max-width:520px}
-.example{width:100%;max-width:560px}
-.problem{padding:20px;background:#1e293b;border:2px solid #0D9488;border-radius:12px;text-align:center;margin-bottom:20px}
-.problem-label{font-size:.68rem;text-transform:uppercase;letter-spacing:1.5px;color:#0D9488;margin-bottom:8px}
-.problem-text{font-size:.95rem;color:#e2e8f0;line-height:1.6}
-.steps{display:flex;flex-direction:column}
-.step{border:1px solid #1e293b;border-radius:10px;overflow:hidden;margin-bottom:8px}
-.step.revealed{border-color:#334155}
-.step.current{border-color:#0D9488}
-.step-header{display:flex;align-items:center;gap:10px;padding:12px 16px}
-.step-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0}
-.step:not(.revealed) .step-num{background:#334155;color:#64748b}
-.step.revealed .step-num{background:#0D9488;color:#fff}
-.step-title{font-size:.85rem;color:#94a3b8}
-.step.revealed .step-title{color:#e2e8f0}
-.step-body{display:none;padding:0 16px 16px}
-.step.revealed .step-body{display:block}
-.step-explain{font-size:.82rem;color:#94a3b8;line-height:1.6;margin-bottom:10px}
-.step-math{font-family:'Courier New',monospace;font-size:1.05rem;color:#14b8a6;background:#0f172a;padding:10px 16px;border-radius:8px;text-align:center}
-.step-math .hl{color:#f59e0b}
-.btn-next{display:block;width:100%;padding:14px;border:none;border-radius:10px;background:#0D9488;color:#fff;font-size:.9rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;margin-top:16px}
-.btn-next:hover{background:#0a7c72}
-.btn-next.done{background:#22c55e}
-.progress{display:flex;gap:4px;justify-content:center;margin-bottom:20px}
-.pdot{width:10px;height:10px;border-radius:50%;background:#334155;transition:background .3s}
-.pdot.on{background:#0D9488}
-.nav{display:flex;gap:6px;justify-content:center;margin-top:20px;flex-wrap:wrap}
-.nav button{padding:6px 12px;border-radius:8px;border:1px solid #1e293b;background:#0f172a;color:#94a3b8;cursor:pointer;font-size:.75rem;transition:all .15s;font-family:inherit}
-.nav button:hover{border-color:#0D9488}
-.nav button.on{background:#0D9488;color:#fff;border-color:#0D9488}
-.tip{margin-top:16px;padding:12px 16px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:8px;font-size:.78rem;color:#fbbf24;line-height:1.5}
-.tip strong{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;color:#f59e0b}
-</style>
-<style>.sp-main{display:flex;flex-direction:column;align-items:center;width:100%}@media print{.sp-main{display:block}}</style>
+<!--lls-head--><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/standalone.css?v=64a3731951"><script>(function(){var c=document.documentElement.classList;try{var d=localStorage.getItem('ll-dark');if(d==='1'||(d===null&&matchMedia('(prefers-color-scheme: dark)').matches))c.add('dark')}catch(e){}try{if(self!==top||/[?&]embed=1/.test(location.search))c.add('lls-embed')}catch(e){c.add('lls-embed')}})()</script><script src="/js/standalone.js?v=f2ae9fe733" defer></script><!--/lls-head-->
+<link rel="stylesheet" href="/css/worked-example.css?v=6b3582f8c0">
 </head>
-<body>
-<main class="sp-main">
-<h1>Reading Distance-Time Graphs</h1>
-<p class="subtitle">Speed equals gradient. Flat means stationary. Steep means fast.</p>
-<div class="example">
+<body class="lls">
+<!--lls-bar hub="/students/help/" label="Student help"--><a class="lls-skip" href="#main">Skip to content</a><header class="lls-bar"><a class="lls-brand" href="/" title="Back to LearnLattice"><svg class="lls-logo" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M35 30 60 15 85 30V62L60 78 35 62ZM60 78v27" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="lls-logo-faint" d="M35 30 15 19M85 30l20-11M35 62 15 73M85 62l20 11" fill="none" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="15" r="11"/><circle cx="35" cy="30" r="10"/><circle cx="85" cy="30" r="10"/><circle cx="35" cy="62" r="10"/><circle cx="85" cy="62" r="10"/><circle cx="60" cy="78" r="11"/><circle class="lls-logo-dot" cx="60" cy="105" r="9"/></svg><span>LearnLattice</span></a><nav class="lls-crumbs" aria-label="Breadcrumb"><a href="/students/help/">Student help</a></nav><div class="lls-bar-end"><button type="button" class="lls-dark" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="lls-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="lls-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header><!--/lls-bar-->
+<main id="main" class="lls-main">
+<div class="lls-wrap we we--purple">
+<header class="lls-head">
+<svg class="ink-icon lls-head-icon lls-tone-purple" aria-hidden="true" focusable="false"><use href="/icons/v/graph.svg?v=93a8eea019#graph"></use></svg>
+<div><p class="lls-kicker">Worked example &middot; Graphs</p><h1 class="lls-title">Reading Distance-Time Graphs</h1><p class="lls-lead">Speed equals gradient. Flat means stationary. Steep means fast.</p></div>
+</header>
+<div class="we-ex">
   <div class="problem"><div class="problem-label">Read the graph</div><div class="problem-text" id="ptext"></div></div>
   <div class="progress" id="prog"></div>
-  <div class="steps" id="steps"></div>
+  <div class="steps" id="steps" aria-live="polite"></div>
   <button class="btn-next" id="btn" onclick="next()">Show next step</button>
   <div class="nav" id="nav"></div>
   <div class="tip"><strong>Common mistake</strong>Rest time IS included in average speed. Students often forget the stationary phase.</div>
 </div>
 <script>
-var P=[{"text": "A cyclist rides for 10 minutes covering 2 km, rests for 5 minutes, then returns home in 10 minutes. Calculate the speed for each phase.", "steps": [{"t": "Identify Phase 1", "e": "From 0 to 10 min, the line goes from 0 km to 2 km. This is the outward journey.", "m": "Phase 1: 0\u219210 min, 0\u21922 km"}, {"t": "Calculate speed (Phase 1)", "e": "Speed = distance \u00f7 time. Convert to useful units.", "m": "Speed = 2 \u00f7 10 = <span class=\"hl\">0.2 km/min</span> = 12 km/h"}, {"t": "Identify Phase 2", "e": "From 10 to 15 min, the line is flat at 2 km. No distance change means stationary.", "m": "Phase 2: flat line \u2192 <span class=\"hl\">stationary</span> (speed = 0)"}, {"t": "Identify Phase 3", "e": "From 15 to 25 min, the line goes from 2 km back to 0 km. The line goes down \u2014 returning.", "m": "Phase 3: 15\u219225 min, 2\u21920 km (returning)"}, {"t": "Calculate speed (Phase 3)", "e": "Distance covered = 2 km, time = 10 min. Same speed, opposite direction.", "m": "Speed = 2 \u00f7 10 = <span class=\"hl\">0.2 km/min</span> = 12 km/h"}]}, {"text": "A runner goes 800 m in 4 minutes, stops for 2 minutes, then walks 400 m in 6 minutes. What was their average speed for the entire journey?", "steps": [{"t": "Find total distance", "e": "Add all distances together \u2014 running + walking.", "m": "Total distance = 800 + 400 = <span class=\"hl\">1200 m</span>"}, {"t": "Find total time", "e": "Add all time periods \u2014 including the rest.", "m": "Total time = 4 + 2 + 6 = <span class=\"hl\">12 min</span>"}, {"t": "Calculate average speed", "e": "Average speed = total distance \u00f7 total time. Rest time IS included.", "m": "Average speed = 1200 \u00f7 12 = <span class=\"hl\">100 m/min</span>"}, {"t": "Convert to km/h", "e": "Multiply m/min by 60, divide by 1000.", "m": "100 \u00d7 60 \u00f7 1000 = <span class=\"hl\">6 km/h</span>"}]}];
+var P=[{"text": "A cyclist rides for 10 minutes covering 2 km, rests for 5 minutes, then returns home in 10 minutes. Calculate the speed for each phase.", "steps": [{"t": "Identify Phase 1", "e": "From 0 to 10 min, the line goes from 0 km to 2 km. This is the outward journey.", "m": "Phase 1: 0\u219210 min, 0\u21922 km"}, {"t": "Calculate speed (Phase 1)", "e": "Speed = distance \u00f7 time. Convert to useful units.", "m": "Speed = 2 \u00f7 10 = <span class=\"hl\">0.2 km/min</span> = 12 km/h"}, {"t": "Identify Phase 2", "e": "From 10 to 15 min, the line is flat at 2 km. No distance change means stationary.", "m": "Phase 2: flat line \u2192 <span class=\"hl\">stationary</span> (speed = 0)"}, {"t": "Identify Phase 3", "e": "From 15 to 25 min, the line goes from 2 km back to 0 km. The line goes down: returning.", "m": "Phase 3: 15\u219225 min, 2\u21920 km (returning)"}, {"t": "Calculate speed (Phase 3)", "e": "Distance covered = 2 km, time = 10 min. Same speed, opposite direction.", "m": "Speed = 2 \u00f7 10 = <span class=\"hl\">0.2 km/min</span> = 12 km/h"}]}, {"text": "A runner goes 800 m in 4 minutes, stops for 2 minutes, then walks 400 m in 6 minutes. What was their average speed for the entire journey?", "steps": [{"t": "Find total distance", "e": "Add all distances together: running + walking.", "m": "Total distance = 800 + 400 = <span class=\"hl\">1200 m</span>"}, {"t": "Find total time", "e": "Add all time periods, including the rest.", "m": "Total time = 4 + 2 + 6 = <span class=\"hl\">12 min</span>"}, {"t": "Calculate average speed", "e": "Average speed = total distance \u00f7 total time. Rest time IS included.", "m": "Average speed = 1200 \u00f7 12 = <span class=\"hl\">100 m/min</span>"}, {"t": "Convert to km/h", "e": "Multiply m/min by 60, divide by 1000.", "m": "100 \u00d7 60 \u00f7 1000 = <span class=\"hl\">6 km/h</span>"}]}];
 var ci=0,ri=0;
 function load(i){ci=i;ri=0;document.getElementById('ptext').innerHTML=P[i].text;var s=P[i].steps,c=document.getElementById('steps');c.innerHTML='';s.forEach(function(st,j){var d=document.createElement('div');d.className='step';d.id='s'+j;d.innerHTML='<div class="step-header"><div class="step-num">'+(j+1)+'</div><div class="step-title">'+st.t+'</div></div><div class="step-body"><div class="step-explain">'+st.e+'</div><div class="step-math">'+st.m+'</div></div>';c.appendChild(d)});var p=document.getElementById('prog');p.innerHTML='';s.forEach(function(){var d=document.createElement('div');d.className='pdot';p.appendChild(d)});var n=document.getElementById('nav');n.innerHTML='';P.forEach(function(pr,j){var b=document.createElement('button');b.className=j===i?'on':'';b.textContent='Problem '+(j+1);b.onclick=function(){load(j)};n.appendChild(b)});document.getElementById('btn').textContent='Show next step';document.getElementById('btn').className='btn-next';document.getElementById('btn').onclick=next}
-function next(){var s=P[ci].steps;if(ri>=s.length)return;var el=document.getElementById('s'+ri);el.classList.add('revealed','current');if(ri>0)document.getElementById('s'+(ri-1)).classList.remove('current');document.querySelectorAll('.pdot')[ri].classList.add('on');ri++;if(ri>=s.length){var b=document.getElementById('btn');b.textContent='\u2713 Complete \u2014 try another';b.className='btn-next done';b.onclick=function(){load((ci+1)%P.length)}}}
+function next(){var s=P[ci].steps;if(ri>=s.length)return;var el=document.getElementById('s'+ri);el.classList.add('revealed','current');if(ri>0)document.getElementById('s'+(ri-1)).classList.remove('current');document.querySelectorAll('.pdot')[ri].classList.add('on');ri++;if(ri>=s.length){var b=document.getElementById('btn');b.textContent='\u2713 Complete: try another';b.className='btn-next done';b.onclick=function(){load((ci+1)%P.length)}}}
 load(0);
 </script>
+</div>
 </main>
+<!--lls-foot hub="/students/help/" label="Student help"--><footer class="lls-foot"><span>LearnLattice: free MYP Maths and Science resources</span><a href="/">LearnLattice home</a><a href="/students/help/">Student help</a><a href="/about/">About</a></footer><!--/lls-foot-->
 </body>
 </html>

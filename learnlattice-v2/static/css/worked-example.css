@@ -1,0 +1,122 @@
+/* Worked examples (static/worked-examples/*.html): the step-by-step reveal pages, on the standalone kit
+   (static/css/standalone.css, docs/art-direction.md "Standalone pages"). Load after standalone.css.
+   The pages come in two generations with different class names (long: .step-header/.step-math/.btn-next,
+   short: .step-h/.step-m/.btn); both are styled here so the page scripts stay as they were.
+   Tone: one subject colour per page, set with .we--blue|purple|green|pink|amber|teal|orange on .we. */
+
+.we { --we: var(--accent); max-width: 720px; margin: 0 auto; }
+.we--blue { --we: var(--blue); } .we--purple { --we: var(--purple); } .we--green { --we: var(--green); }
+.we--pink { --we: var(--pink); } .we--amber { --we: var(--amber); } .we--teal { --we: var(--teal); }
+.we--orange { --we: var(--orange); }
+.we { --we-wash: color-mix(in srgb, var(--we) 11%, var(--card)); }
+.we .lls-kicker { color: var(--we); }
+.we-ex { width: 100%; }
+
+/* the problem: an index card with the subject's offset shadow */
+.we :is(.problem, .prob) {
+  position: relative; background: var(--card); border: 1.5px solid var(--ink-pen); border-radius: 3px;
+  box-shadow: 5px 5px 0 var(--we); padding: 18px 20px 20px; margin: 0 0 22px; text-align: center;
+}
+.we :is(.problem-label, .prob-l) {
+  font-family: var(--hand); font-weight: 700; font-size: 1.4rem; line-height: 1; color: var(--we); margin: 0 0 10px;
+}
+.we :is(.problem-text, .prob-t) { font-family: var(--serif); font-size: 1.18rem; line-height: 1.5; color: var(--ink); }
+.we :is(.problem-text, .prob-t) b { font-weight: 650; }
+.we :is(.problem-eq, .problem-seq) {
+  font-family: var(--serif); font-size: clamp(1.7rem, 5vw, 2.2rem); font-weight: 560; letter-spacing: .01em; color: var(--ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.we .problem-seq { word-spacing: .2em; }
+
+/* progress: one ink dot per step */
+.we :is(.progress, .pg) { display: flex; gap: 6px; justify-content: center; margin: 0 0 16px; }
+.we :is(.pdot, .dot, .progress-dot) {
+  width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink-pen); background: var(--card); transition: background .25s;
+}
+.we :is(.pdot, .dot).on, .we .progress-dot.done { background: var(--we); border-color: var(--we); }
+.we .progress-dot.current { outline: 2px solid var(--we); outline-offset: 2px; }
+
+/* steps: numbered lines of working */
+.we .steps { display: flex; flex-direction: column; gap: 10px; }
+.we .step {
+  border: 1.5px dashed var(--rule-strong); border-radius: 3px; background: transparent; overflow: hidden;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.we .step:is(.revealed, .on) { border-style: solid; border-color: var(--ink-pen); background: var(--card); }
+.we .step:is(.current, .cur) { box-shadow: 4px 4px 0 var(--we); }
+.we :is(.step-header, .step-h) { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
+.we :is(.step-num, .step-n) {
+  width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
+  font-family: var(--hand); font-weight: 700; font-size: 1.3rem; line-height: 1;
+  border: 1.5px dashed var(--rule-strong); color: var(--ink-muted); background: transparent;
+}
+.we .step:is(.revealed, .on) :is(.step-num, .step-n) { border: 1.5px solid var(--ink-pen); background: var(--we); color: var(--card); }
+html.dark .we .step:is(.revealed, .on) :is(.step-num, .step-n) { color: var(--paper); }
+.we :is(.step-title, .step-t) { font-weight: 700; font-size: .98rem; color: var(--ink-muted); }
+.we .step:is(.revealed, .on) :is(.step-title, .step-t) { color: var(--ink); }
+.we :is(.step-body, .step-b) { display: none; padding: 0 16px 16px 58px; }
+.we .step:is(.revealed, .on) :is(.step-body, .step-b) { display: block; }
+.we :is(.step-explain, .step-e) { font-size: .98rem; line-height: 1.6; color: var(--ink); margin: 0 0 10px; }
+
+/* the maths: set in Fraunces on a ruled line, like a line of working in an exercise book */
+.we :is(.step-math, .step-m) {
+  font-family: var(--serif); font-size: clamp(1.12rem, 3.4vw, 1.32rem); line-height: 1.55; font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums; color: var(--ink); text-align: center; overflow-wrap: anywhere;
+  padding: 10px 14px; background: var(--we-wash); border-left: 4px solid var(--we); border-radius: 2px;
+}
+.we :is(.step-math, .step-m) b { font-weight: 700; }
+/* highlighted terms: a highlighter stroke, readable in both modes (note paper + note ink) */
+.we :is(.hl, .highlight) {
+  background: var(--note); color: var(--note-ink); font-weight: 700; padding: 0 .12em; border-radius: 2px;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+.we .old { text-decoration: line-through; text-decoration-color: var(--bad); text-decoration-thickness: 2px; color: var(--ink-muted); }
+
+/* next-step button: the kit's primary button, full width */
+.we :is(.btn-next, .btn) {
+  appearance: none; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px;
+  margin-top: 16px; padding: 12px 16px; border: 1.5px solid var(--ink-pen); border-radius: 4px;
+  background: var(--ink-pen); color: var(--paper); font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer;
+  box-shadow: 3px 3px 0 var(--we); transition: transform .12s, box-shadow .12s;
+}
+.we :is(.btn-next, .btn):hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--we); }
+.we :is(.btn-next, .btn):active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--we); }
+.we :is(.btn-next, .btn):is(.done, .complete) { background: var(--good-wash); color: var(--good); border-color: var(--good); box-shadow: 3px 3px 0 var(--good); }
+
+/* choose a problem */
+.we :is(.nav, .problems-nav) { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+.we :is(.nav button, .prob-btn) {
+  appearance: none; min-height: 36px; padding: 6px 12px; border: 1.5px solid var(--rule-strong); border-radius: 4px;
+  background: var(--card); color: var(--ink); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
+}
+.we .prob-btn { font-family: var(--serif); font-variant-numeric: lining-nums; }
+.we :is(.nav button, .prob-btn):hover { border-color: var(--ink-pen); background: var(--we-wash); }
+.we :is(.nav button.on, .prob-btn.active) { background: var(--ink-pen); color: var(--paper); border-color: var(--ink-pen); box-shadow: 2px 2px 0 var(--we); }
+
+/* common-mistake tip: a sticky note */
+.we .tip {
+  margin-top: 26px; padding: 12px 16px 14px; background: var(--note); color: var(--note-ink); border-radius: 2px;
+  box-shadow: 0 6px 14px rgba(31, 42, 46, .14); transform: rotate(-.4deg); line-height: 1.55; font-size: .97rem;
+}
+.we .tip strong { display: block; font-family: var(--hand); font-size: 1.35rem; font-weight: 700; line-height: 1.1; margin-bottom: 2px; color: var(--note-ink); }
+.we .tip :is(b, em) { color: var(--note-ink); }
+
+@media (max-width: 480px) {
+  .we :is(.step-body, .step-b) { padding: 0 12px 14px 12px; }
+  .we :is(.problem, .prob) { padding: 16px 14px 18px; }
+}
+
+/* paper: every step shown, no buttons */
+@media print {
+  .we .step { border: 1px solid var(--rule-strong); box-shadow: none !important; break-inside: avoid; }
+  .we :is(.step-body, .step-b) { display: block !important; }
+  .we :is(.step-num, .step-n) { border: 1.5px solid var(--ink-pen) !important; background: none !important; color: var(--ink) !important; }
+  .we :is(.step-title, .step-t) { color: var(--ink) !important; }
+  .we :is(.btn-next, .btn, .nav, .problems-nav, .progress, .pg) { display: none !important; }
+  .we :is(.problem, .prob) { box-shadow: none; }
+  .we .tip { box-shadow: none; transform: none; border: 1px solid var(--rule-strong); }
+}
+/* the kit's print block resets the main tokens; these four subject colours need it too (dark mode printing) */
+@media print {
+  html, html.dark { --blue: #1B63A0; --green: #286C43; --teal: #0E7490; --orange: #B4570C; --note: #FFF7C2; }
+}
