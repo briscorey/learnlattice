@@ -46,6 +46,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CRITICAL_DIR = os.path.join(ROOT, "assets", "critical")
+STATIC_ROOT = os.path.join(ROOT, "static")  # pages that exist here are copied verbatim into the build
 ALLOW_FILE = os.path.join(ROOT, "tools", "check_perf_allow.yaml")
 KB = 1024
 GF_RE = re.compile(r"fonts\.(?:googleapis|gstatic)\.com", re.I)
@@ -187,7 +188,7 @@ def main(argv):
     errors, notes = [], []
     allow = load_allow()
     allow_used = set()
-    static_root = os.path.join(ROOT, "static")
+    static_root = STATIC_ROOT
     sizes = {}
     worst = {}
     listing = []

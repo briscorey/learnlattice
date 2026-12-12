@@ -143,5 +143,19 @@ class Repo(unittest.TestCase):
         self.assertEqual(len(g.ICON_ORDER), 63)
 
 
+    def test_split_sprites(self):
+        # PERF-05: every icon also ships on its own (one symbol, same id) and the menu icons share core.svg
+        import json
+        out = g.build_sprites()
+        full = re.findall(r'<symbol id="([^"]+)"', out[g.SPRITE])
+        for i in full:
+            one = out[os.path.join(g.ICON_DIR, i + ".svg")]
+            self.assertEqual(re.findall(r'<symbol id="([^"]+)"', one), [i])
+            self.assertIn(re.search(r'<symbol id="%s".*?</symbol>' % re.escape(i), out[g.SPRITE], re.S).group(0), one)
+        core = json.loads(out[g.INK_DATA])["core"]
+        self.assertEqual(re.findall(r'<symbol id="([^"]+)"', out[g.CORE_SPRITE]), core)
+        self.assertTrue(core and set(core) <= set(g.nav_icons()) and set(g.nav_icons()) <= set(full))
+
+
 if __name__ == "__main__":
     unittest.main()
