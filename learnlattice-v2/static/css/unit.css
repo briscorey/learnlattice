@@ -64,13 +64,12 @@ html.dark .au-stage{color:#141c26}
 
 /* the route map: seven stops on a rainbow track */
 .au-route{list-style:none;margin:0;padding:22px 0 0;display:grid;grid-template-columns:repeat(7,1fr);gap:12px;position:relative}
-.au-route::before{content:"";position:absolute;left:4%;right:4%;top:50px;height:8px;border-radius:8px;
-  background:linear-gradient(90deg,var(--w1),var(--w2),var(--w3),var(--w4),var(--w5),var(--w6),var(--w7));opacity:.85}
+.au-route::before{content:"";position:absolute;left:4%;right:4%;top:50px;height:0;border-top:3px dashed color-mix(in srgb,var(--ink-pen,#1F2A2E) 45%,transparent)}
 .au-stop{position:relative;display:flex}
 .au-stop a{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;color:inherit;padding:0 4px 14px;border-radius:20px;transition:transform .2s}
 .au-stop a:hover,.au-stop a:focus-visible{transform:translateY(-4px)}
 .au-stop-n{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--wc);color:#fff;
-  font:800 26px/1 'Fraunces','Fraunces Fallback',serif;border:5px solid var(--mh-card);box-shadow:0 6px 16px rgba(31,42,46,.18);position:relative;z-index:1}
+  font:800 26px/1 'Fraunces','Fraunces Fallback',serif;border:2px solid var(--ink-pen,#1F2A2E);outline:4px solid var(--mh-card);box-shadow:4px 4px 0 color-mix(in srgb,var(--wc) 35%,transparent);position:relative;z-index:1}
 .au-stop-n small{display:block;font:700 9px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:-10px;opacity:.9}
 html.dark .au-stop-n{color:#141c26}
 .au-stop-i{color:var(--wc);margin-top:2px}.au-stop-i .ink-icon{width:28px;height:28px}
@@ -82,7 +81,7 @@ html.dark .au-stop-n{color:#141c26}
 /* overview */
 .au-frame{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .au-fcard{display:flex;flex-direction:column;gap:8px;padding:20px 22px;border-radius:22px;color:inherit;background:var(--fc-w);border:2px solid var(--fc);transition:transform .2s,box-shadow .2s}
-a.au-fcard:hover,a.au-fcard:focus-visible{transform:translateY(-3px);box-shadow:0 12px 26px rgba(31,42,46,.12)}
+a.au-fcard:hover,a.au-fcard:focus-visible{transform:translate(-2px,-2px);box-shadow:5px 5px 0 color-mix(in srgb,var(--fc) 35%,transparent)}
 .au-fcard b{font:700 24px/1.15 'Fraunces','Fraunces Fallback',serif;color:var(--fc)}
 .au-fcard small{font-size:14px;line-height:1.5;color:var(--mh-muted)}
 .f-kc{--fc:var(--k-generator);--fc-w:var(--k-generator-w)}.f-rc{--fc:var(--k-explainer);--fc-w:var(--k-explainer-w)}.f-gc{--fc:var(--k-investigation);--fc-w:var(--k-investigation-w)}
@@ -90,9 +89,8 @@ a.au-fcard:hover,a.au-fcard:focus-visible{transform:translateY(-3px);box-shadow:
 .au-fk{font:700 12px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mh-muted)}
 .au-chips{display:flex;flex-wrap:wrap;gap:6px}
 .au-chips i{font:700 15px/1 'Atkinson Hyperlegible',sans-serif;font-style:normal;padding:8px 12px;border-radius:999px;background:var(--mh-card);color:var(--fc);border:2px solid var(--fc)}
-.au-soi{margin:16px 0 0;padding:24px 28px;border-radius:24px;color:#fff;
-  background:linear-gradient(120deg,var(--w2),var(--w3) 55%,var(--w4))}
-html.dark .au-soi{color:#141c26}
+.au-soi{margin:16px 9px 0 0;padding:24px 28px;border-radius:4px;color:var(--ink-pen,#1F2A2E);
+  background:var(--paper,var(--mh-card));border:2px solid var(--ink-pen,#1F2A2E);box-shadow:8px 8px 0 color-mix(in srgb,var(--w2) 32%,transparent)}
 .au-soi .au-fk{color:inherit;opacity:.85}
 .au-soi blockquote{margin:10px 0 12px;padding:0;border:0;font:600 clamp(20px,2.4vw,28px)/1.3 'Fraunces','Fraunces Fallback',serif;letter-spacing:-.01em}
 .au-soi blockquote::before{content:"“"}.au-soi blockquote::after{content:"”"}
@@ -114,8 +112,7 @@ html.dark .au-crit-c>b{color:#141c26}
 
 /* weeks */
 .au-week{scroll-margin-top:84px}
-.au-week-head{display:flex;align-items:center;gap:18px;padding:18px 22px;border-radius:24px;margin-bottom:16px;background:var(--mh-card);
-  background:linear-gradient(100deg,color-mix(in srgb,var(--wc) 16%,var(--mh-card)),var(--mh-card) 70%);border:2px solid var(--wc)}
+.au-week-head{display:flex;align-items:center;gap:18px;padding:18px 22px;border-radius:24px;margin-bottom:16px;background:color-mix(in srgb,var(--wc) 9%,var(--mh-card));border:2px solid var(--wc)}
 .au-week-n{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:22px;background:var(--wc);color:#fff;font:800 32px/1 'Fraunces','Fraunces Fallback',serif;transform:rotate(-4deg)}
 .au-week-n small{display:block;font:700 10px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:-10px}
 html.dark .au-week-n{color:#141c26}
@@ -131,9 +128,9 @@ html.dark .au-lesson-h b{color:#141c26}
 
 /* step cards */
 .au-card{--kc:var(--k-generator);--kw:var(--k-generator-w);display:flex;flex-direction:column;gap:8px;padding:14px 16px 14px;border-radius:20px;color:inherit;
-  background:linear-gradient(180deg,var(--kw),var(--mh-card) 62%);border:1px solid var(--mh-line);border-top:6px solid var(--kc);
+  background:var(--mh-card);border:1.5px solid color-mix(in srgb,var(--ink-pen,#1F2A2E) 45%,transparent);border-top:6px solid var(--kc);
   transition:transform .2s,box-shadow .2s}
-.au-card:hover,.au-card:focus-visible{transform:translateY(-4px) rotate(-.3deg);box-shadow:0 16px 34px rgba(31,42,46,.14)}
+.au-card:hover,.au-card:focus-visible{transform:translate(-2px,-2px);box-shadow:5px 5px 0 color-mix(in srgb,var(--kc) 32%,transparent)}
 .au-card.is-stretch{border-style:dashed;border-top-style:solid;background:var(--mh-card)}
 .au-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .au-kind{display:inline-flex;align-items:center;gap:6px;font:700 12px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--kc)}
@@ -170,7 +167,7 @@ html.dark .au-go{color:#141c26}
 
 /* pack preview */
 .au-pack{display:grid;grid-template-columns:1.3fr .9fr;gap:28px;padding:30px 32px;border-radius:28px;position:relative;overflow:hidden;
-  background:radial-gradient(circle at 95% 0,var(--k-task-w),transparent 50%),radial-gradient(circle at 0 100%,var(--k-generator-w),transparent 55%),var(--mh-card);
+  background:var(--mh-card);
   border:3px dashed var(--k-task)}
 .au-pack h2{margin:12px 0 10px;font:700 clamp(24px,2.8vw,32px)/1.15 'Fraunces','Fraunces Fallback',serif}
 .au-pack-k{display:block;font:700 14px/1.2 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--k-task);margin-bottom:6px}
@@ -218,7 +215,7 @@ html.dark .au-go{color:#141c26}
   .au-stages{grid-template-columns:1fr 1fr}
   .au-route{grid-template-columns:1fr;gap:10px;padding-left:8px}
   .au-route::before{display:block;left:39px;right:auto;top:20px;bottom:20px;width:6px;height:auto;
-    background:linear-gradient(180deg,var(--w1),var(--w2),var(--w3),var(--w4),var(--w5),var(--w6),var(--w7))}
+    border-top:0;border-left:3px dashed color-mix(in srgb,var(--ink-pen,#1F2A2E) 45%,transparent)}
   .au-stop a{display:grid;grid-template-columns:64px 1fr;grid-template-areas:"n b" "n q" "n m";text-align:left;align-items:center;column-gap:14px;row-gap:2px;padding:0}
   .au-stop-n{grid-area:n;width:58px;height:58px;font-size:22px}
   .au-stop-i{display:none}
