@@ -579,8 +579,8 @@ Exceptions go in `tools/check_perf_allow.yaml` (page glob, asset, reason); stale
 
 **How the CSS loads.** `layouts/partials/critical-css.html` bundles the site CSS into `/css/site.min.css?v=<hash>`
 (a stable path, so a page cached from an older deploy never asks for a deleted file). On the main page types
-(`layouts/partials/perf-type.html`: home, resource, pack, maths-hub, lab, blog, worksheet generator, EAL unit, games
-index) it inlines `assets/critical/<type>.css`
+(`layouts/partials/perf-type.html`: home, resource, pack, maths-hub, lab, blog, EAL unit, games index) it
+inlines `assets/critical/<type>.css`
 and loads the bundle and the page CSS without blocking the first paint; every other page links the bundle normally.
 **After changing anything in `static/css/` that those pages use, or the markup at the top of those pages, run
 `python3 tools/gen_critical_css.py`** (Playwright + Chrome; about 3 minutes; `gen_critical_css.py pack` for one type).

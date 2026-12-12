@@ -3,14 +3,15 @@
 
 Why: the site CSS is one big bundle (~340 KB minified). Linking it normally makes every page wait for it
 before the first paint: on a slow phone network that is a whole extra round trip plus the download. The
-main page types (home, resource, pilot pack, maths hub, lab, blog post, worksheet generator, EAL unit, games
-index) instead inline the few rules that
+main page types (home, resource, pilot pack, maths hub, lab, blog post, EAL unit, games index) instead
+inline the few rules that
 style what is visible before scrolling, and load the bundle (and their page CSS) without blocking.
 
 How: build the site with `hugo -e critical-gen` (critical CSS off, every stylesheet render-blocking), open
 sample pages of each type in headless Chrome at phone, tablet and desktop sizes, light and dark, and keep
 every rule whose selector matches an element that starts above the fold (pseudo-classes such as :hover and
-pseudo-elements are ignored when matching, so their rules come along). @font-face is kept when a kept rule
+pseudo-elements are ignored when matching, so their rules come along, except selectors that only style a hover,
+focus or text selection, which the first paint never shows). @font-face is kept when a kept rule
 names its family, @keyframes when a kept rule uses them; hidden elements count only where they would show
 above the fold (see EXTRACT); @media/@supports/@container wrappers are kept around kept rules. The bundle still
 loads afterwards in the same cascade position, so the final look is exactly the bundle's.
@@ -72,6 +73,7 @@ EXTRACT = r"""() => {
   above.add(document.documentElement);
   const PSEUDO_EL = /::?(before|after|first-line|first-letter|marker|placeholder|selection|backdrop|file-selector-button|-webkit-[\w-]+|-moz-[\w-]+)(\([^)]*\))?/gi;
   const DYNAMIC = /:(hover|focus-visible|focus-within|focus|active|visited|link|any-link|target|checked|disabled|enabled|indeterminate|placeholder-shown|invalid|valid|user-invalid|required|optional|read-only|read-write|default|autofill|open|popover-open|modal|fullscreen|playing|paused)(?![\w-])/gi;
+  const INTERACTION = /:(hover|active|focus|focus-visible|focus-within)(?![\w-])|::selection/i;
   function split(sel) { const out = []; let d = 0, cur = '';
     for (const c of sel) { if (c === '(' || c === '[') d++; if (c === ')' || c === ']') d--; if (c === ',' && !d) { out.push(cur); cur = ''; } else cur += c; }
     out.push(cur); return out; }
@@ -80,6 +82,7 @@ EXTRACT = r"""() => {
   function matching(selText) {
     const hit = [];
     for (const orig of split(selText)) {
+      if (INTERACTION.test(orig)) continue;  // styles a hover, focus or selection: not part of the first paint
       let s = orig.replace(PSEUDO_EL, '').replace(DYNAMIC, '').trim();
       if (!s || /[>+~]$/.test(s)) s = (s + ' *').trim();
       let list; try { list = document.querySelectorAll(s); } catch (e) { hit.push(orig.trim()); continue; }
@@ -150,21 +153,15 @@ def sample_pages(public):
 
     blog = sorted(d for d in os.listdir(os.path.join(public, "blog")) if os.path.isdir(os.path.join(public, "blog", d)) and d != "page")
     labs = sorted(d for d in os.listdir(os.path.join(public, "labs")) if os.path.exists(os.path.join(public, "labs", d, "index.html")))
-    # worksheet generators (content/worksheets/**.md with a skill and no layout) and EAL units (type eal, layout unit)
-    ws, eal = [], []
-    for f in sorted(glob.glob(os.path.join(ROOT, "content", "worksheets", "**", "*.md"), recursive=True)):
-        fm = front_matter(f)
-        url = re.search(r"^url:\s*\"?([^\"\n]+)", fm, re.M)
-        if url and re.search(r"^skill:", fm, re.M) and not re.search(r"^layout:", fm, re.M):
-            ws.append(url.group(1).strip())
+    # EAL units (type eal, layout unit)
+    eal = []
     for f in sorted(glob.glob(os.path.join(ROOT, "content", "pages", "*.md"))):
         fm = front_matter(f)
         url = re.search(r"^url:\s*\"?([^\"\n]+)", fm, re.M)
         if url and re.search(r"^type:\s*\"?eal\b", fm, re.M) and re.search(r"^layout:\s*\"?unit\b", fm, re.M):
             eal.append(url.group(1).strip())
-    ws, eal = existing(ws), existing(eal)
+    eal = existing(eal)
     return {
-        "worksheet": ws[::max(1, len(ws) // 6)][:6],
         "eal": eal[::max(1, len(eal) // 4)][:4],
         "games": existing(["/games/"]),
         "home": ["/"],
