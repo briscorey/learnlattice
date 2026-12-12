@@ -132,6 +132,10 @@ html.dark .lls-dark .lls-sun { display: block; }
 .lls-tone-indigo { --icon-accent: var(--wash-indigo); }
 .lls .ink-icon[class*="lls-tone-"], .lls [class*="lls-tone-"] .ink-icon { --icon-wash-o: 1; }
 
+/* icons at the start of an ordinary button or label */
+.lls-main :is(button, a, label) > .ink-icon:first-child { width: 1.3em; height: 1.3em; margin: -.2em .4em -.15em 0; }
+.lls-main .ll-tab > .ink-icon:first-child { margin: 0; }
+
 /* ── Spot illustration slot (tools/standalone.py fills <!--lls-spot NAME-->…<!--/lls-spot-->; page links art.css) ── */
 .lls-spot { display: block; width: 100%; max-width: var(--lls-spot, 220px); height: auto; margin: 0 auto; }
 .lls-spot .art { max-width: 100%; }
