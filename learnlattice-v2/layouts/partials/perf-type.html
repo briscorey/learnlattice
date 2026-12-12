@@ -7,5 +7,8 @@
 {{- else if and (eq .Kind "page") (eq .Section "blog") (eq (.Params.layout | default "") "") -}}{{- $t = "blog" -}}
 {{- else if and (eq .Kind "page") (eq .Section "labs") (eq (.Params.layout | default "") "") -}}{{- $t = "lab" -}}
 {{- else if and (eq .Section "subjects") (in (slice "mathematics" "maths-branch") (.Params.layout | default "")) -}}{{- $t = "maths-hub" -}}
+{{- else if and (eq .Kind "page") (eq .Section "worksheets") (eq (.Params.layout | default "") "") .Params.skill -}}{{- $t = "worksheet" -}}
+{{- else if and (eq .Type "eal") (eq (.Params.layout | default "") "unit") -}}{{- $t = "eal" -}}
+{{- else if and (eq .Kind "section") (eq .Section "games") -}}{{- $t = "games" -}}
 {{- end -}}
 {{- return $t -}}

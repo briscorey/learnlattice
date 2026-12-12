@@ -1,7 +1,7 @@
 {{- /* A worksheet generator skill page (/worksheets/<branch>/<skill>/), in the order of the plan's "Anatomy of a
        worksheet page": title, promise, generator, ad slot 1, worked examples, curriculum tags, ad slot 2, related
        skills and the paid pack box, newsletter. Data: front matter + data/worksheets.yaml. */ -}}
-{{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/maths-hub.css" "/css/maths-hub.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-generator.css" "/css/worksheet-generator.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-offers.css" "/css/worksheet-offers.css" }}">{{ partial "worksheets/skill-css.html" . }}{{ partial "eal/head.html" . }}{{ end }}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/maths-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/worksheet-generator.css") }}{{ partial "css.html" (dict "page" . "href" "/css/worksheet-offers.css") }}{{ partial "worksheets/skill-css.html" . }}{{ partial "eal/head.html" . }}{{ end }}
 {{ define "main" }}
 {{- $s := index (where site.Data.worksheets.skills "id" .Params.skill) 0 -}}
 {{- /* optional animated diagram for the skill: layouts/partials/worksheets/visual-<skill>.html */ -}}
