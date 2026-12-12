@@ -1,0 +1,8 @@
+{{- /* True on page types whose first screen shows Caveat, the handwriting face (kickers, hero sub-lines): only
+       there is its core subset preloaded (partial baseof.html). Measured December 2026 at 390 and 1280 px: home,
+       maths hub and branches, blog index, games index, labs hub, EAL hubs, "understand" and other hub-hero pages.
+       Elsewhere it is below the fold, and a preload would compete with the hero font and the CSS. A late swap no
+       longer moves text either way: every Caveat stack has the metric-matched 'Caveat Fallback' (fonts.css). */ -}}
+{{- $l := .Params.layout | default "" -}}
+{{- $hub := and (eq .Kind "section") (in (slice "blog" "games" "labs" "understand") .Section) -}}
+{{- return (or .IsHome $hub (eq (partial "perf-type.html" .) "maths-hub") (in (slice "eal" "eal-teacher-guide" "eal-writing" "hub") $l) (eq .Section "understand")) -}}

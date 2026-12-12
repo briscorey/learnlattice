@@ -21,10 +21,13 @@
   {{ partial "seo.html" . }}
   {{/* Site CSS: critical rules inlined on the main page types, the full bundle loaded without blocking (partial critical-css.html) */}}
   {{ partial "critical-css.html" . }}
-  {{/* Self-hosted fonts: no Google Fonts request, so they load reliably on networks that block Google. Preload only the two
-       above-the-fold faces; the URLs must equal the ones in the CSS bundle (content-versioned), or they download twice. */}}
+  {{/* Self-hosted fonts: no Google Fonts request, so they load reliably on networks that block Google. Preload only the
+       above-the-fold faces (Caveat only where its first screen uses it: partial font-preload-hand.html); the URLs must equal the ones in the CSS bundle (content-versioned), or they download twice. */}}
   <link rel="preload" href="{{ partialCached "asset.html" "/fonts/atkinson-hyperlegible-latin-400-normal.woff2" "/fonts/atkinson-hyperlegible-latin-400-normal.woff2" }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ partialCached "asset.html" "/fonts/fraunces-latin-wght-normal.woff2" "/fonts/fraunces-latin-wght-normal.woff2" }}" as="font" type="font/woff2" crossorigin>
+  {{- if partial "font-preload-hand.html" . }}
+  <link rel="preload" href="{{ partialCached "asset.html" "/fonts/caveat-core-wght-normal.woff2" "/fonts/caveat-core-wght-normal.woff2" }}" as="font" type="font/woff2" crossorigin>
+  {{- end }}
   {{/* KaTeX: on any page type (resources, blog, assessment, subjects, understand...) whose body
        or front matter contains maths delimiters \( or $$. Kept conditional for performance.
        Force with `math: true`, suppress with `math: false`. */}}
