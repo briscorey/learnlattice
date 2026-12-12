@@ -1,6 +1,7 @@
 ---
 title: "Growing Patterns and the nth Term: Interactive Pattern Builder"
 description: "Drag a slider to grow dot and matchstick patterns, see the table and graph update, find the rule and justify it from the picture: the heart of MYP Maths Criterion B."
+seo_description: "Grow dot and matchstick patterns with a slider, watch the table and graph update, then find the nth-term rule and justify it from the picture."
 weight: 3
 art_icon: "dots"
 color: "ll-c-indigo"

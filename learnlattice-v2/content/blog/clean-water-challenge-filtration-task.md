@@ -2,8 +2,8 @@
 title: "The Clean Water Challenge: A Grade 7 Filtration Task That Hits Criteria B and D"
 date: 2027-02-12
 description: "Students design a filter to clean muddy water, test it, and research how real communities get safe drinking water. Here is how I run the Clean Water Challenge across six lessons, assessed on MYP Science Criteria B and D."
-seo_title: "Clean Water Challenge: Grade 7 Water Filter Investigation (MYP B and D)"
-seo_description: "A six-lesson Grade 7 water filtration project assessed on MYP Science Criteria B and D: filter design, fair testing, the safety message students must learn, and the research task."
+seo_title: "Clean Water Challenge: Grade 7 Water Filter Investigation"
+seo_description: "A six-lesson Grade 7 water filtration project on MYP Science Criteria B and D: filter design, fair testing, the safety message and the research task."
 pillar: "MYP Science"
 reading_time: 7
 author: "Corey Zocchi"

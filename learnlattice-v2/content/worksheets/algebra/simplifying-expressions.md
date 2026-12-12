@@ -2,6 +2,7 @@
 title: "Simplifying Expressions Worksheet Generator (Free, with Answers)"
 seo_title: "Simplifying Expressions Worksheet Generator (Free, with Answers)"
 description: "Free simplifying expressions worksheet generator for Grades 6–8: collect like terms at bronze, silver and gold, with an answer key, colour-coded worked solutions and an online mode that marks as students type."
+seo_description: "Free simplifying expressions worksheet generator for Grades 6–8: collect like terms at three levels, with colour-coded worked solutions and answers."
 date: 2026-12-06
 url: "/worksheets/algebra/simplifying-expressions/"
 skill: "simplifying-expressions"

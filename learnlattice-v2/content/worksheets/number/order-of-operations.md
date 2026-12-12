@@ -2,6 +2,7 @@
 title: "Order of Operations Worksheet Generator: BIDMAS (Free, with Answers)"
 seo_title: "Order of Operations (BIDMAS) Worksheet Generator, Free with Answers"
 description: "Free order of operations worksheet generator for Grades 5–7: BIDMAS, BODMAS or PEMDAS at bronze, silver and gold, from 3 + 4 × 2 to nested brackets, powers, fraction bars and \"insert brackets to make it true\", with an answer key, colourful worked solutions that underline each step in its BIDMAS colour, and an online mode that marks as students type."
+seo_description: "Free order of operations worksheet generator for Grades 5–7: BIDMAS from 3 + 4 × 2 to nested brackets and powers, with step-by-step solutions."
 date: 2026-12-09
 url: "/worksheets/number/order-of-operations/"
 skill: "order-of-operations"

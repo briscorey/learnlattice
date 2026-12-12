@@ -102,7 +102,7 @@ journal_prompts:
 - "What number in today's lesson surprised you the most?"
 - "If someone on a planet 65 million light-years away had a powerful enough telescope, what would they see on Earth?"
 - "Why do you think humans struggle to understand very large numbers?"
-seo_title: "How Far Is a Light-Year? Scale Model Task (Grades 7–8)"
+seo_title: "Light-Year Distances: How Far Is a Light-Year? (Grades 7–8)"
 seo_description: "Free MYP investigation for Grades 7–8: calculate a light-year, scale the solar system to a marble and time a trip to Proxima Centauri."
 owner_review: true
 exit_ticket:

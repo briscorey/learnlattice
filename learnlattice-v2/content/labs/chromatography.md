@@ -2,6 +2,7 @@
 title: "Chromatography: Who Wrote the Note?"
 seo_title: "Paper Chromatography Virtual Lab: Separate Inks and Find Rf Values | LearnLattice"
 description: "Run five inks up a strip of paper, measure every spot and calculate Rf values. Match the mystery note to the pen that wrote it, and see why the start line must be in pencil."
+seo_description: "Run five inks up a strip of paper, measure every spot and calculate Rf values, then match the mystery note to the pen that wrote it."
 lab: "chromatography"
 weight: 8
 grades: ["Grade 6", "Grade 7"]

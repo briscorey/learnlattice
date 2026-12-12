@@ -3,7 +3,7 @@ title: "How I Use AI to Plan MYP Lessons (and Where I Don't)"
 date: 2026-12-29
 description: "An honest, practical look at where AI saves a middle school Science and Maths teacher real time, where it gets things wrong, and the four lines I don't cross with student work."
 seo_title: "How Teachers Can Use AI for MYP Planning: An Honest Guide"
-seo_description: "Where AI genuinely helps with MYP lesson planning, quizzes and differentiation, where it fails, and four rules for using it responsibly with student work and data."
+seo_description: "Where AI genuinely helps with MYP lesson planning, quizzes and differentiation, where it fails, and four rules for using it responsibly."
 pillar: "Craft"
 reading_time: 7
 author: "Corey Zocchi"

@@ -2,6 +2,7 @@
 title: "Statistics and probability worksheet generators"
 seo_title: "Free Statistics and Probability Worksheet Generators (with Answers)"
 description: "Free statistics and probability worksheet generators for Grades 6–9: mean, median, mode and range, frequency tables, probability scales, sample spaces and expected outcomes, with charts, answer keys and an online mode."
+seo_description: "Free statistics and probability worksheet generators for Grades 6–9: averages, frequency tables, probability and sample spaces, with answers."
 layout: branch
 branch: "Statistics and probability"
 date: 2026-12-11

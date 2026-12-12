@@ -2,6 +2,7 @@
 title: "nth Term Worksheet Generator (Free, with Answers)"
 seo_title: "nth Term Worksheet Generator (Free, with Answers)"
 description: "Free nth term worksheet generator for Grades 7–9: find the nth term of linear sequences at bronze, silver and gold, with decreasing sequences, a given term, \"is 100 in the sequence?\", two terms and term-to-term rules, an answer key, worked solutions that colour the difference and the zero term, and an online mode that marks as students type."
+seo_description: "Free nth term worksheet generator for Grades 7–9: linear sequences at three levels, \"is 100 in the sequence?\" and more, with worked solutions."
 date: 2026-12-08
 url: "/worksheets/algebra/nth-term/"
 skill: "nth-term"

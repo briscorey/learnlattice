@@ -2,6 +2,7 @@
 title: "Probability Worksheet Generator (Free, with Answers)"
 seo_title: "Probability Worksheet Generator (Free, with Answers)"
 description: "Free probability worksheet generator for Grades 6–8: single events from bags, spinners and dice as fractions, decimals and percentages, the probability scale, the probability that something does not happen, missing probabilities, relative frequency, expected outcomes and two events with sample space diagrams, at bronze, silver and gold, with an answer key, colourful worked solutions and an online mode that marks as students type."
+seo_description: "Free probability worksheet generator for Grades 6–8: single events, the probability scale, relative frequency and sample spaces, with answers."
 date: 2026-12-10
 url: "/worksheets/statistics/probability/"
 skill: "probability"

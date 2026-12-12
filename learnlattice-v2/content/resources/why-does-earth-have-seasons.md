@@ -102,7 +102,7 @@ journal_prompts:
 - "What would Earth be like if its tilt were 0 degrees? What about 90 degrees?"
 - "How does understanding seasons change how you think about climate in different countries?"
 seo_title: "Why Does Earth Have Seasons? Tilt vs Distance (Grades 7–8)"
-seo_description: "Free MYP seasons investigation for Grades 7–8: disprove the distance myth, model tilt with a torch and globe, measure how angle spreads light, and apply it to solar panels. Rubric, answers and a Word pack."
+seo_description: "Free MYP seasons investigation for Grades 7–8: disprove the distance myth, model tilt with a torch and globe and measure how angle spreads light."
 owner_review: true
 summary_card:
   visual: seasons-orbit

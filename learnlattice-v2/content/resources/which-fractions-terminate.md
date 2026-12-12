@@ -107,7 +107,7 @@ differentiated:
   meeting: "Complete Parts A to D as written: the table up to 1/20, the rule, the tests including the simplifying trap, and the explanation using 10 = 2 × 5."
   exceeding: "Part E: predict the number of decimal places from the prime factors, count the terminating denominators up to 100, and investigate the recurring blocks of 1/7, 1/13 and 1/17."
 parent_summary: "Your child is investigating why some fractions become decimals that stop (1/4 = 0.25) and others go on forever (1/3 = 0.333...). They look for a rule using prime factors. Ask them: does 1/40 stop? How do you know without dividing?"
-seo_title: "Which Fractions Terminate? Recurring Decimals (Grades 6–7)"
+seo_title: "Which Fractions Terminate? Terminating and Recurring Decimals"
 seo_description: "Which fractions terminate? A decimals investigation into prime factors of the denominator and why 10 = 2 × 5 matters, with a Criterion B rubric."
 summary_card:
   visual: terminating-decimals

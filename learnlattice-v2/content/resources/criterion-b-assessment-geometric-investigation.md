@@ -118,7 +118,7 @@ differentiated:
   meeting: "Complete questions (a) to (e) as written, with your own drawings, and verify the decagon prediction by a second method."
   exceeding: "Prove the rule a second way (triangles from a point inside), find each angle of a regular 20-gon, and explain whether the rule holds for a concave polygon such as an arrowhead."
 seo_title: "Polygon Angles Assessment: MYP Criterion B (Grades 7–8) | LearnLattice"
-seo_description: "Free MYP Criterion B assessment: find the interior angle sum of any polygon. Task sheet, task-specific rubric, worked mark scheme, three annotated responses and a Word pack."
+seo_description: "Free MYP Criterion B assessment: find the interior angle sum of any polygon, with a task sheet, rubric, mark scheme and three annotated responses."
 summary_card:
   visual: polygon-fan
   steps:

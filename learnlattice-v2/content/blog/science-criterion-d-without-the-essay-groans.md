@@ -3,7 +3,7 @@ title: "MYP Science Criterion D Without the Essay Groans: Five Formats That Work
 date: 2027-02-02
 description: "Criterion D doesn't have to be a five-paragraph essay. Here are five formats I use with Grade 6 to 8 that still hit every strand: the decision letter, the stakeholder panel, the podcast, the annotated poster and the one-page brief."
 seo_title: "MYP Science Criterion D Task Ideas: 5 Formats Beyond the Essay"
-seo_description: "Five MYP Science Criterion D task formats that hit every strand without an essay: decision letters, stakeholder panels, podcasts, annotated posters and one-page briefs, with what to look for."
+seo_description: "Five MYP Science Criterion D formats that hit every strand without an essay, from decision letters and podcasts to one-page briefs."
 pillar: "MYP Science"
 reading_time: 7
 author: "Corey Zocchi"

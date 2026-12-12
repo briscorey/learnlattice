@@ -111,7 +111,7 @@ journal_prompts:
   - "Which planet's distance was most shocking when you walked it?"
   - "How does understanding scale change how you think about space travel?"
 parent_summary: "Your child is building a true scale model of the solar system in maths and science. With a basketball as the Sun, they calculated that Earth is a 2 mm peppercorn 26 m away and Neptune is nearly 800 metres away, then walked it. Ask them: how far away would the nearest star be at that scale?"
-seo_title: "Scaling the Solar System: Scale Model IDU (Grades 6–7)"
+seo_title: "Scaling the Solar System IDU: Scale Model (Grades 6–7)"
 seo_description: "A free MYP IDU for Grades 6–7: calculate a basketball-Sun scale model, test the Titius–Bode pattern and walk the planets, with maths and science rubrics."
 owner_review: true
 review_notes:

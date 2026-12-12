@@ -3,7 +3,7 @@ title: "A New Student With Very Little English Joins Your Science Class. Here's 
 date: 2027-01-08
 description: "A practical, day-by-day plan for the first two weeks with a new EAL student in middle school science: what to prepare before they arrive, what to do in lessons, and what not to worry about yet."
 seo_title: "New EAL Student in Science: A Two-Week Plan for Teachers"
-seo_description: "What to do when a new student with little English joins your middle school science class: a two-week plan with visual word banks, buddy roles, practical tasks and quick wins."
+seo_description: "A two-week plan for a new student with little English in middle school science: visual word banks, buddy roles, practical tasks and quick wins."
 pillar: "Craft"
 reading_time: 7
 author: "Corey Zocchi"

@@ -2,6 +2,7 @@
 title: "Estimating a Population with Quadrats"
 seo_title: "Quadrat Sampling Virtual Lab: Estimate a Daisy Population | LearnLattice"
 description: "Place quadrats at random on a school field and count the daisies. Use the mean to estimate the whole population, and see why random sampling and a big sample matter."
+seo_description: "Place quadrats at random on a school field, count the daisies and use the mean to estimate the population, and see why random sampling matters."
 lab: "quadrats"
 weight: 44
 grades: ["Grade 7", "Grade 8"]

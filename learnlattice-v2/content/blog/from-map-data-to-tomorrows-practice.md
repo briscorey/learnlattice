@@ -3,7 +3,7 @@ title: "From MAP Data to Tomorrow's Practice: Turning One Test Into Personal Nex
 date: 2027-02-05
 description: "Most MAP reports get filed and forgotten. Here is the simple four-step routine I use with my Grade 7 maths classes to turn goal-area scores into short, personal practice sets, without spending every evening on spreadsheets."
 seo_title: "Using MAP Growth Data to Plan Personalised Maths Practice"
-seo_description: "A practical routine for turning MAP Growth goal-area scores into personalised maths practice for middle school: find the lowest area, group, build short sets, check back. With a planning diagram."
+seo_description: "A practical routine for turning MAP Growth goal-area scores into personalised maths practice: find the lowest area, group, build short sets, check back."
 pillar: "Craft"
 reading_time: 6
 author: "Corey Zocchi"

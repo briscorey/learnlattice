@@ -121,7 +121,7 @@ sequence:
   next_label: ""
   unit: "Living Things"
 seo_title: "Dead or Alive? Characteristics of Life (MRS GREN) Task"
-seo_description: "Dead or Alive? A free MYP biology investigation on the characteristics of life: MRS GREN and cell theory for fire, viruses and seeds, a dried yeast respiration test with class data, and prions. Rubric, samples, answers, Word pack."
+seo_description: "Is fire alive? A free MYP biology investigation into the characteristics of life: MRS GREN for fire, viruses and seeds, and a yeast respiration test."
 owner_review: true
 review_notes:
   - "The yeast bubble counts are illustrative (consistent with the yeast virtual lab at 20 °C and 35 °C); check the Year 1 or Year 3 descriptors your school uses for Criterion A"
