@@ -12,9 +12,11 @@
 #   icon:   an id drawn by layouts/partials/worksheets/icon.html (angle, ruler, circle, triangle, chart-bar, dice,
 #           chart-line, exponent, percent...); an unknown id falls back to the branch icon.
 #   job:    what a teacher wants, in at most 6 words ("find missing angles").
+#   short:  optional label for the hub shelf tiles (two or three words), when the title is long.
 skills:
   - id: expanding-brackets
     title: Expanding single brackets
+    short: "Expanding brackets"
     status: live
     url: /worksheets/algebra/expanding-brackets/
     branch: Algebra
@@ -28,6 +30,7 @@ skills:
     levels: ["a(x + b), all positive", "Negatives and subtraction", "Letter outside, simplify"]
   - id: factorising
     title: Factorising (common factor)
+    short: "Factorising"
     status: live
     url: /worksheets/algebra/factorising/
     branch: Algebra
@@ -41,6 +44,7 @@ skills:
     levels: ["Take out a number", "Negatives, letters in the HCF", "Powers and three terms"]
   - id: solving-equations
     title: Solving one-step and two-step equations
+    short: "Solving equations"
     status: live
     url: /worksheets/algebra/solving-equations/
     branch: Algebra
@@ -67,6 +71,7 @@ skills:
     levels: ["a(x + b) = c, whole-number answers", "Negatives, a step after expanding", "Brackets on both sides, fractions"]
   - id: simplifying-expressions
     title: Simplifying expressions (collecting like terms)
+    short: "Collecting like terms"
     status: live
     url: /worksheets/algebra/simplifying-expressions/
     branch: Algebra
@@ -80,6 +85,7 @@ skills:
     levels: ["One letter and numbers", "Two or three letters, negatives", "Powers, ab and ba, × and ÷"]
   - id: substitution
     title: Substitution into expressions
+    short: "Substitution"
     status: live
     url: /worksheets/algebra/substitution/
     branch: Algebra
@@ -107,6 +113,7 @@ skills:
     levels: ["(x + a)(x + b) and (x + a)², positive", "Negatives, (x − a)², (x − a)(x + a)", "(ax + b)(cx + d), squares, two letters"]
   - id: rearranging-formulas
     title: Rearranging formulas (changing the subject)
+    short: "Rearranging formulas"
     status: live
     url: /worksheets/algebra/rearranging-formulas/
     branch: Algebra
@@ -120,6 +127,7 @@ skills:
     levels: ["One step: y = x + 5, A = lw", "Two steps: y = 3x + 5, v = u + at", "Roots, (ax + b)/c, subject twice"]
   - id: nth-term
     title: The nth term of linear sequences
+    short: "The nth term"
     status: live
     url: /worksheets/algebra/nth-term/
     branch: Algebra
@@ -146,6 +154,7 @@ skills:
     levels: ["One and two steps", "Negatives, the sign flip, x on both sides", "Double inequalities, integer solutions"]
   - id: mixed
     title: Mixed algebra practice
+    short: "Mixed algebra"
     status: live
     url: /worksheets/algebra/mixed-algebra-practice/
     branch: Mixed revision
@@ -225,6 +234,7 @@ skills:
     levels: ["Order, + and − across zero", "Add and subtract negatives, × ÷ signs", "Order of operations, real contexts"]
   - id: order-of-operations
     title: Order of operations (BIDMAS)
+    short: "Order of operations"
     status: live
     url: /worksheets/number/order-of-operations/
     branch: Number
@@ -238,6 +248,7 @@ skills:
     levels: ["Two operations, left to right", "Brackets and powers", "Nested brackets, fraction bars, insert brackets"]
   - id: factors-and-multiples
     title: Factors, multiples and primes
+    short: "Factors and primes"
     status: live
     url: /worksheets/number/factors-and-multiples/
     branch: Number
@@ -264,6 +275,7 @@ skills:
     levels: ["Radius, diameter, C and A", "Area from d, semicircles, quarters", "In terms of π, working backwards"]
   - id: pythagoras
     title: Pythagoras’ theorem
+    short: "Pythagoras"
     status: live
     url: /worksheets/geometry/pythagoras/
     branch: Geometry
@@ -305,6 +317,7 @@ skills:
   # Statistics and probability branch (Grades 6–8): /worksheets/statistics/.
   - id: averages
     title: Mean, median, mode and range
+    short: "Averages"
     status: live
     url: /worksheets/statistics/averages/
     branch: Statistics and probability

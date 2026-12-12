@@ -1,0 +1,28 @@
+{{- /* worksheets/sample-pack-strip.html: the free "Algebra starter pack" as one slim strip, for the /worksheets/ hub,
+       where the generators come first. Same offer as worksheets/sample-pack.html (the skill pages keep the big card):
+       the plain download is the main button, the email form sits behind "Or get it by email" (check_built rule 17
+       still finds the tagged form, its privacy note and the "Download without signing up" link).
+       Call with an id ("hub"). Data: data/shop.yaml sample_pack + data/worksheets_sample_pack.json. */ -}}
+{{- $sp := site.Data.shop.sample_pack -}}
+{{- $meta := site.Data.worksheets_sample_pack -}}
+{{- $id := . | default "strip" -}}
+<section class="wss" id="starter-pack" aria-labelledby="wss-h-{{ $id }}">
+  <div class="wss-papers" aria-hidden="true">
+    {{- range $meta.sheets }}<span class="wss-paper wss-{{ .level }}"><b>{{ title .level }}</b><i></i><i></i><i></i></span>{{ end -}}
+  </div>
+  <div class="wss-copy">
+    <p class="wss-kick">Free download · PDF</p>
+    <h2 id="wss-h-{{ $id }}">{{ $sp.title }}</h2>
+    <p class="wss-sub">{{ $sp.subtitle }}, with answer keys and worked solutions. {{ $meta.pages }} pages.</p>
+  </div>
+  <div class="wss-act">
+    <a class="wss-dl" href="{{ $sp.file }}" download>Download without signing up</a>
+    <details class="wss-mail">
+      <summary>Or get it by email</summary>
+      <div class="wss-mail-in">
+        <p class="wss-mail-p">Get the pack, plus an email when each new generator goes live.</p>
+        {{ partial "worksheets/signup-form.html" (dict "id" $id "tag" $sp.tag "button" "Email me the pack" "next" $sp.thanks_url) }}
+      </div>
+    </details>
+  </div>
+</section>

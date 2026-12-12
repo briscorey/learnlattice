@@ -1,6 +1,6 @@
 {{- /* /worksheets/ hub: a calm front door, not a wall of cards. Short hero, a finder (search + grade chips that filter
-       live into compact rows), four branch tiles, a "Most used" row, then the collapsible A–Z list of every generator
-       (the crawlable list; check_built rule 16 wants every live skill linked). Everything comes from
+       live into compact rows), then four illustrated branch tiles that switch one shelf of generators below them
+       (the shelves are also the crawlable list; check_built rule 16 wants every live skill linked). Everything comes from
        data/worksheets.yaml and data/worksheet_branches.yaml, so a new generator or branch needs no edit here.
        Without JavaScript the finder is plain links: the chips and the search open the A–Z list.
        Branch pages (content/worksheets/<dir>/_index.md, layout: branch) use layouts/worksheets/branch.html. */ -}}
@@ -23,7 +23,7 @@
 
   {{- /* the finder: works as plain links without JS (static/js/worksheets/finder.js turns it into a live filter) */}}
   <section class="wsf" id="ws-find" aria-label="Find a generator" data-wsf>
-    <form class="wsf-search" action="#ws-az" role="search" data-wsf-form>
+    <form class="wsf-search" action="#shelves" role="search" data-wsf-form>
       <label class="sr-only" for="wsf-q">Search the generators</label>
       <svg class="wsf-glass" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <input id="wsf-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search {{ len $all }} generators: angles, percentages, brackets..." data-wsf-q>
@@ -32,7 +32,7 @@
     <div class="wsf-grades" role="group" aria-label="Filter by grade">
       <span class="wsf-grades-l" aria-hidden="true">Grade</span>
       {{- range $B.grades }}
-      <a class="wsf-g" href="#ws-az" data-wsf-g="{{ . }}"><span class="sr-only">Grade </span>{{ . }}</a>
+      <a class="wsf-g" href="#shelves" data-wsf-g="{{ . }}"><span class="sr-only">Grade </span>{{ . }}</a>
       {{- end }}
     </div>
     <div class="wsf-results" data-wsf-results hidden>
@@ -53,62 +53,57 @@
     </div>
   </section>
 
+  {{- /* Browse: the four illustrated branch tiles work as switches for ONE shelf below them (finder.js), so the page
+         never shows more than one branch of generators at a time: an icon and two or three words each, no maths, no
+         tags. Without JavaScript every shelf is shown, stacked (this is also the crawlable list of every generator),
+         and each tile is a plain link to its branch page. */}}
   <div class="wsf-browse" data-wsf-browse>
     <h2 class="sr-only">Browse by branch</h2>
-    <div class="wsf-tiles">
+    <div class="wsf-tiles" data-wsf-tabs>
       {{- range $B.branches }}
       {{- $n := partialCached "worksheets/branch-count.html" . .name }}
-      {{- $groups := partial "worksheets/branch-skills.html" . }}
-      <a class="wsf-tile b-{{ .key }}{{ with .art }} wsf-tile--art{{ end }}" href="/worksheets/{{ .dir }}/">
+      <a class="wsf-tile b-{{ .key }}{{ with .art }} wsf-tile--art{{ end }}" href="/worksheets/{{ .dir }}/" data-wsf-tab="{{ .dir }}">
         {{- with .art }}<span class="wsf-tile-spot">{{ partial "art-use.html" (dict "name" . "page" $) }}</span>
         {{- else }}<span class="wsf-tile-art" aria-hidden="true">{{ partial "worksheets/icon.html" (dict "id" .icon) }}</span>{{ end }}
         <span class="wsf-tile-n">{{ if $n }}{{ $n }} generator{{ if ne $n 1 }}s{{ end }}{{ else }}Coming soon{{ end }}</span>
         <b class="wsf-tile-t">{{ .name }}</b>
-        <span class="wsf-tile-topics">
-          {{- if $groups }}{{ range first 4 $groups }}<i>{{ .topic }}</i>{{ end }}{{ else }}{{ range first 4 (.planned | default slice) }}<i>{{ . }}</i>{{ end }}{{ end -}}
-        </span>
         <span class="wsf-tile-go" aria-hidden="true">→</span>
       </a>
       {{- end }}
     </div>
 
-    {{- $top := slice }}{{ range first 4 ($B.most_used | default slice) }}{{ range where $live "id" . }}{{ $top = $top | append . }}{{ end }}{{ end }}
-    {{- with $top }}
-    <div class="wsf-top">
-      <h2 class="wsf-top-h">Most used</h2>
-      <ul>
-        {{- range . }}{{ $b := partial "worksheets/branch-of.html" .branch }}
-        <li><a class="b-{{ $b.key }}" href="{{ .url }}"><span class="wsf-ic">{{ partial "worksheets/icon.html" (dict "id" .icon "fallback" $b.icon) }}</span>{{ .title }}</a></li>
-        {{- end }}
-      </ul>
-    </div>
-    {{- end }}
-  </div>
-
-  {{- /* A–Z: every generator, one line each, grouped by branch (the crawlable list) */}}
-  <details class="wsf-az" id="ws-az" data-wsf-az>
-    <summary><span>All {{ len $all }} generators, A–Z</span><small>one line each, by branch</small></summary>
-    <div class="wsf-az-cols">
+    <div class="wsf-shelves" id="shelves">
       {{- range $B.branches }}
       {{- $names := slice .name | append (.also | default slice) }}
-      {{- $mine := sort (where $all "branch" "in" $names) "title" }}
-      <section class="wsf-az-col b-{{ .key }}" aria-labelledby="wsf-az-{{ .dir }}">
-        <h3 id="wsf-az-{{ .dir }}"><a href="/worksheets/{{ .dir }}/">{{ .name }}</a></h3>
-        {{- if $mine }}
-        <ul>
-          {{- range $mine }}
-          <li>{{ if eq .status "live" }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}<span>{{ .title }}</span> <em>coming soon</em>{{ end }} <small>{{ replace .grades "Grades " "" }}</small></li>
+      {{- $groups := partial "worksheets/branch-skills.html" . }}
+      {{- $key := .key }}{{ $icon := .icon }}
+      <section class="wsf-shelf b-{{ .key }}" id="shelf-{{ .dir }}" data-wsf-shelf="{{ .dir }}" aria-labelledby="shelf-h-{{ .dir }}">
+        <div class="wsf-shelf-head">
+          <h3 id="shelf-h-{{ .dir }}">{{ .name }}</h3>
+          <a class="wsf-shelf-all" href="/worksheets/{{ .dir }}/">See them with examples <span aria-hidden="true">→</span></a>
+        </div>
+        {{- $list := slice }}{{ range $groups }}{{ range .skills }}{{ $list = $list | append . }}{{ end }}{{ end }}
+        {{- if not $list }}{{ $list = where $all "branch" "in" $names }}{{ end }}
+        {{- if $list }}
+        <ul class="wsf-shelf-grid">
+          {{- range $list }}
+          <li>
+            {{- if eq .status "live" }}<a class="wsf-chip" href="{{ .url }}" title="{{ .title }}" data-g="{{ partial "worksheets/grade-list.html" .grades }}">{{ else }}<span class="wsf-chip wsf-chip--soon">{{ end }}
+            <span class="wsf-ic">{{ partial "worksheets/icon.html" (dict "id" .icon "fallback" $icon) }}</span>
+            <span class="wsf-chip-t">{{ .short | default .title }}</span>
+            {{- if eq .status "live" }}</a>{{ else }}<small>soon</small></span>{{ end }}
+          </li>
           {{- end }}
         </ul>
         {{- else }}
-        <p class="wsf-az-empty">Coming soon: {{ delimit (.planned | default slice) ", " }}.</p>
+        <p class="wsf-shelf-empty">Coming soon: {{ delimit (.planned | default slice) ", " }}.</p>
         {{- end }}
       </section>
       {{- end }}
     </div>
-  </details>
+  </div>
 
-  {{ partial "worksheets/sample-pack.html" "hub" }}
+  {{ partial "worksheets/sample-pack-strip.html" "hub" }}
 
   <section class="ws-hub-sec ws-how" aria-labelledby="ws-how-h">
     <h2 id="ws-how-h" class="ws-h2">How it works</h2>
