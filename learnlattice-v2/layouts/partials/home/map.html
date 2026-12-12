@@ -68,7 +68,7 @@
         <div class="hm-boat" aria-hidden="true"><svg class="art art-anim" viewBox="0 0 90 70" focusable="false"><use href="{{ $sprite }}#home-map-boat"/></svg></div>
         {{- range $i, $p := $places }}
         {{- $h := mul $p.w 0.85 }}
-        <a class="hm-place hm-p-{{ $p.id }}" href="{{ $p.url }}" data-place="{{ $p.id }}" data-x="{{ printf "%.3f" (div (sub $p.x 360) 1040.0) }}" data-y="{{ printf "%.3f" (div (add 90 (sub $p.y (div $h 2.4))) 810.0) }}" tabindex="-1"
+        <a class="hm-place hm-p-{{ $p.id }}" href="{{ $p.url }}" data-place="{{ $p.id }}" data-x="{{ printf "%.3f" (div (sub $p.x 360) 1040.0) }}" data-y="{{ printf "%.3f" (div (add 90 (sub $p.y (div $h 2.4))) 810.0) }}" tabindex="-1" aria-label="{{ $p.name }}, {{ $p.n }}"
            style="--i:{{ $i }};left:{{ printf "%.2f" (div (sub $p.x (add 360 (div $p.w 2.0))) 10.4) }}%;top:{{ printf "%.2f" (div (sub $p.y (mul $h 0.88)) 7.0) }}%;width:{{ printf "%.2f" (div $p.w 10.4) }}%">
           <svg class="art art-anim" viewBox="0 0 200 170" aria-hidden="true" focusable="false"><use href="{{ $sprite }}#home-map-{{ $p.id }}"/></svg>
           <span class="hm-label"><b><i aria-hidden="true">{{ add $i 1 }}</i><span> {{ $p.name }}</span></b><small>{{ $p.n }}</small></span>
