@@ -393,7 +393,7 @@ Use the worked answers to check the mathematics, then decide the level by best f
 
 ## Labels Around the World
 
-| Feature | China (<span lang="zh-Hans">中国</span>) | USA | EU and UK | Australia | Japan |
+| Feature | China (中国) | USA | EU and UK | Australia | Japan |
 |---|---|---|---|---|---|
 | Energy unit | kJ | Calories (kcal) | kJ and kcal | kJ (kcal optional) | kcal |
 | Base | Per 100 g or per serving | Per serving | Per 100 g, often per portion too | Per serving and per 100 g | Per 100 g, per serving or per package |
