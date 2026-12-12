@@ -185,6 +185,28 @@ Generated art current; every icon/spot has a viewBox, uses currentColor and wash
 `hugo.toml` resolves; emoji used as icons may only decrease (`tools/check_art_baseline.yaml`; rule text in
 `tools/README-checks.md`).
 
+## Resource card art and the resource page hero
+
+**Listing cards** (`layouts/partials/resource-card.html`: /assessment/, tags, resource types, year levels, global
+contexts, key concepts, topic pages) show a small ink + wash scene, never a pattern, and never text on the picture:
+type, formula and title are HTML in the card body. `python3 tools/gen_card_art.py` draws one scene per subject +
+icon set (the hero icon on a puddle of the lead wash, 1-2 companions on a bench line) into `assets/card-art/<key>.svg`
+and maps each resource in `data/card_art.yaml`; the card draws it with `<use>` (`partial card-art-use.html`), so a
+listing of 100 cards stays inside its HTML budget. A layout that shows cards links `art.css` in its head
+(`{{ define "head" }}{{ partial "art-css.html" . }}{{ end }}`). Override the guess in front matter:
+
+```yaml
+card_art:
+  subject: chemistry              # a TONES key in tools/gen_covers.py
+  icons: [flask, testtube, atom]  # 1-3 sprite ids, the first is the hero
+```
+
+Re-run the tool after adding or retitling a resource (CI: `gen_card_art.py --check`).
+
+**Resource pages** without a `summary_card` open on the same card as the packs (`partials/resource-hero.html`, styles in
+`static/css/pack-card.css`): chips, title, lede, the pack buttons, and the subject's spot (or maths branch spot) in a
+washi-taped figure. The content below is unchanged.
+
 ## Blog covers and share cards
 
 **Blog covers** (`tools/gen_covers.py`): every post gets a 3:1 cover in this hand, made from its front matter, with the
