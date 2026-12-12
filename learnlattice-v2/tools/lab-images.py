@@ -4,8 +4,10 @@ Run after adding or redrawing a lab:
   1. hugo --buildFuture -d /tmp/llq && (cd /tmp/llq && python3 -m http.server 8793)
   2. python3 tools/lab-images.py            (all labs)
      python3 tools/lab-images.py osmosis    (one lab)
+     python3 tools/lab-images.py --small    (only the 320 px copies, from the existing thumbnails; no browser)
 
-Writes static/img/labs/<slug>.webp (720x450 bench thumbnail, used on /labs/ and the homepage)
+Writes static/img/labs/<slug>.webp (720x450 bench thumbnail, used on /labs/ and the homepage),
+static/img/labs/<slug>-320.webp (320x200 copy for the small cards in the labs strip, via srcset)
 and static/img/og/labs/<slug>.jpg (1200x630 share card for Google Classroom, Teams, social).
 Needs Playwright and Pillow; uses Google Chrome at /usr/bin/google-chrome.
 """
@@ -84,8 +86,21 @@ h1{{font:600 60px/1.04 F;letter-spacing:-.02em;margin:26px 0 18px}}
 </body></html>"""
 
 
+def small(slug):
+    """320 px wide copy of a lab thumbnail (labs-strip srcset): the strip shows cards about 150-200 px wide."""
+    src = os.path.join(THUMBS, slug + ".webp")
+    im = Image.open(src).convert("RGB")
+    im = im.resize((320, round(im.height * 320 / im.width)), Image.LANCZOS)
+    im.save(os.path.join(THUMBS, slug + "-320.webp"), "WEBP", quality=80, method=6)
+
+
 def main():
     want = sys.argv[1:]
+    if want == ["--small"]:
+        for f in sorted(glob.glob(os.path.join(THUMBS, "*.webp"))):
+            if not f.endswith("-320.webp"):
+                small(os.path.basename(f)[:-5])
+        return
     slugs = sorted(os.path.basename(f)[:-3] for f in glob.glob(os.path.join(ROOT, "content/labs/*.md"))
                    if not f.endswith("_index.md"))
     if want:
@@ -109,6 +124,7 @@ def main():
             im.thumbnail((720, 720))
             im = im.crop((0, 0, im.width, min(im.height, int(im.width * 0.625))))
             im.save(os.path.join(THUMBS, s + ".webp"), "WEBP", quality=78)
+            small(s)
             buf = io.BytesIO(); im.save(buf, "WEBP", quality=90)
             title, topic, grades = front_matter(s)
             card.set_content(card_html(title, topic, grades, base64.b64encode(buf.getvalue()).decode()))
