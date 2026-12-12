@@ -1,7 +1,10 @@
 {{- /* "Do it online" (student) page for a worksheet skill. Students, many under 13, use it: no ad slots, no newsletter,
        no tracking, nothing stored, noindex (front matter). The sheet comes from the URL (?seed=&level=&n=&ver=), so a
        teacher can share one link and the class gets the same questions. tools/check_built.py guards all of this. */ -}}
-{{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/maths-hub.css" "/css/maths-hub.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-generator.css" "/css/worksheet-generator.css" }}">{{ partial "worksheets/skill-css.html" . }}{{ end }}
+{{ define "head" }}{{/* PERF-01: until the engine builds the questions, hold the space of a default sheet (10 rows) so the footer
+     is not painted in view and then pushed away. Inline, so it holds whatever the stylesheets do. */}}
+<style>html:not(.no-js) .ws-preview--online:has(>noscript){min-height:1040px}@media (max-width:600px){html:not(.no-js) .ws-preview--online:has(>noscript){min-height:1450px}}</style>
+<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/maths-hub.css" "/css/maths-hub.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-generator.css" "/css/worksheet-generator.css" }}">{{ partial "worksheets/skill-css.html" . }}{{ end }}
 {{ define "main" }}
 {{- $s := index (where site.Data.worksheets.skills "id" .Params.skill) 0 -}}
 {{- /* branch colours from data/worksheet_branches.yaml */ -}}
