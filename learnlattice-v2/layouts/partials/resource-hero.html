@@ -1,5 +1,5 @@
 {{- /* The opening card of a resource page without a `summary_card` (DES-06): the same card, chips, title, buttons
-       and washi-taped figure as the pack template (partials/pack-summary.html, static/css/pack.css), with the
+       and washi-taped figure as the pack template (partials/pack-summary.html, static/css/pack-card.css), with the
        subject's ink + wash spot as the figure. The content below is unchanged. Context: the page. */ -}}
 {{- $subject := index (.Params.subjects | default (slice "")) 0 -}}
 {{- $tags := .Params.tags | default slice -}}

@@ -474,5 +474,5 @@
 
 {{ end }}
 
-{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/pack.css") }}{{ partial "eal/head.html" . }}{{ end }}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/pack-card.css") }}{{ if .Params.summary_card }}{{ partial "css.html" (dict "page" . "href" "/css/pack.css") }}{{ end }}{{ partial "eal/head.html" . }}{{ end }}
 {{ define "scripts" }}{{ if .Params.summary_card }}<script src="{{ partialCached "asset.html" "/js/pack.js" "/js/pack.js" }}" defer></script>{{ end }}{{ end }}
