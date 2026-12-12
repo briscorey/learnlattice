@@ -65,7 +65,8 @@ body.lls {
 .lls h1, .lls h2, .lls h3 { font-family: var(--serif); letter-spacing: -.015em; color: var(--ink); line-height: 1.15; }
 .lls h1 { font-weight: 700; } .lls h2, .lls h3 { font-weight: 650; }
 .lls :is(code, kbd, samp, pre, .lls-mono) { font-family: var(--mono); }
-.lls :is(button, input, select, textarea) { font-family: inherit; font-size: inherit; color: inherit; }
+/* zero specificity, so kit components (.lls-btn--primary) and page rules always win */
+:where(.lls button, .lls input, .lls select, .lls textarea) { font-family: inherit; font-size: inherit; color: inherit; }
 .lls a { color: var(--accent); text-underline-offset: 3px; }
 .lls ::selection { background: var(--highlighter); color: #1F2A2E; }
 .lls :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
@@ -149,7 +150,7 @@ html.dark .lls-dark .lls-sun { display: block; }
 }
 .lls-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow); }
 .lls-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--shadow); }
-.lls-btn--primary { background: var(--ink-pen); color: var(--paper); }
+.lls-btn--primary, .lls .lls-btn--primary { background: var(--ink-pen); color: var(--paper); }
 .lls-btn--quiet { box-shadow: none; border-color: var(--rule-strong); }
 .lls-btn--quiet:hover { box-shadow: none; transform: none; border-color: var(--ink-pen); }
 .lls-btn:disabled, .lls-btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
@@ -230,9 +231,11 @@ html.lls-embed body.lls { min-height: 0; background-image: none; }
     color-scheme: light;
     --paper: #FFFFFF; --paper-deep: #FFFFFF; --card: #FFFFFF; --ink: #1F2A2E; --ink-pen: #1F2A2E; --ink-muted: #4A5558;
     --rule: #BFB6A6; --rule-strong: #8C826F; --accent: #1B63A0; --on-accent: #FFFFFF; --good: #286C43; --bad: #B3261E;
-    --amber: #934C0A; --pink: #AD1660; --purple: #6A35A8; --grid-line: transparent;
+    --amber: #934C0A; --pink: #AD1660; --purple: #6A35A8; --grid-line: transparent; --warn: #934C0A;
+    --blue: #1B63A0; --green: #286C43; --teal: #0E7490; --orange: #B4570C; --note: #FFF7C2; --note-ink: #1F2A2E; --highlighter: #FFE45C;
     --accent-wash: #FFFFFF; --good-wash: #FFFFFF; --bad-wash: #FFFFFF; --amber-wash: #FFFFFF; --purple-wash: #FFFFFF; --pink-wash: #FFFFFF;
     --wash-blue: #A6CBEE; --wash-purple: #CDB6F1; --wash-green: #ADDCB9; --wash-pink: #F5B8D3; --wash-amber: #F6C57F;
+    --wash-teal: #99D6D1; --wash-yellow: #FBE27D; --wash-red: #F3A69C; --wash-brown: #D9B992; --wash-orange: #F6AC80; --wash-indigo: #AEB3EA;
   }
   body.lls { background: #FFFFFF !important; min-height: 0; display: block; font-size: 11pt; }
   .lls-bar, .lls-foot, .lls-skip, .lls-dark, .lls-noprint { display: none !important; }
