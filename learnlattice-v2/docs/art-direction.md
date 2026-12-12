@@ -207,6 +207,14 @@ generators, listed in `data/og_cards.yaml` (kicker, title, subject, and a spot o
 Fraunces, the kicker in Caveat, on graph paper, beside an ink + wash illustration; Playwright renders it, Pillow keeps
 it under 120 KB. `seo.html` picks the card by URL (`prefix: true` covers every page below a path). After editing the
 list or any art they use: `python3 tools/gen_og.py`. CI runs `--check` for both tools (no browser needed).
+**Favicons and app icons** (`tools/gen_favicons.py`): the lattice logo in the brand blue on paper. `favicon.svg`
+follows the browser's light/dark scheme; `favicon.ico` (16/32/48), `apple-touch-icon.png` (180), `icon-192.png`,
+`icon-512.png` (also the maskable icon) and `site.webmanifest` are drawn from the same SVG. Standalone pages link
+`/favicon.svg`, `/favicon.ico` and `/apple-touch-icon.png` like baseof.html. CI runs `--check`.
+
+**EAL unit icons**: `partial "eal/unit-icon.html"` maps a unit id to its ink icon (the emoji in `data/eal/units.yaml`
+stay because the EAL Word packs hash every unit field).
+
 ## Ornaments: the delight layer
 
 Small pieces in the same hand that decorate the page around the content. **Restraint is the point**: at most one
