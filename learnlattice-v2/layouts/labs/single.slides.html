@@ -283,8 +283,8 @@
   document.querySelectorAll('.tm-btn').forEach(function(b){b.addEventListener('click',function(e){
     e.stopPropagation(); var box=b.parentNode, left=+box.closest('.dk-slide').dataset.timer||60;
     if(tId){stopTimer();return;}
-    box.classList.add('run'); b.textContent='⏸ '+fmt(left);
-    tId=setInterval(function(){left--; b.textContent=(left>0?'⏸ ':'⏰ ')+fmt(Math.max(0,left)); if(left<=0){clearInterval(tId);tId=null;box.classList.remove('run');box.classList.add('done');}},1000);
+    box.classList.add('run'); b.textContent='Pause '+fmt(left);
+    tId=setInterval(function(){left--; b.textContent=(left>0?'Pause ':'Time up ')+fmt(Math.max(0,left)); if(left<=0){clearInterval(tId);tId=null;box.classList.remove('run');box.classList.add('done');}},1000);
   });});
   document.getElementById('next').onclick=next; document.getElementById('prev').onclick=prev;
   document.getElementById('btn-notes').onclick=function(){notes.hidden=!notes.hidden;};

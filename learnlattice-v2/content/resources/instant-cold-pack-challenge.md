@@ -132,7 +132,7 @@ Ask: **"Where does the cold come from?"** Collect ideas. Then show the six react
 
 <div class="teacher-moves">
   <button class="teacher-moves-toggle" aria-expanded="false">
-    <span class="tm-icon">🧭</span>
+    <span class="tm-icon" aria-hidden="true">{{< icon "compass" >}}</span>
     <span class="tm-label">Teacher Moves<small>Pacing guide, EAL scaffolds, and classroom cues</small></span>
     <svg class="tm-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
   </button>

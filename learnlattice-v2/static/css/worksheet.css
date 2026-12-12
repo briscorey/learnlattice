@@ -87,7 +87,7 @@ body.ws{margin:0;font:400 13px/1.45 'Atkinson Hyperlegible',system-ui,sans-serif
 .ws-analysis b{color:var(--c)}
 
 .ws-foot{margin-top:auto;display:flex;flex-direction:column;gap:6px}
-.ws-check{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:7px 12px;border-radius:10px;background:linear-gradient(90deg,var(--cw),#F1E6FF);font-size:11.5px}
+.ws-check{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:7px 12px;border-radius:10px;background:var(--cw);font-size:11.5px}
 .ws-check b{color:var(--c)}
 .ws-foot p{margin:0;text-align:center;font-size:10.5px;color:var(--muted)}
 
@@ -112,3 +112,6 @@ body.ws{margin:0;font:400 13px/1.45 'Atkinson Hyperlegible',system-ui,sans-serif
 
 /* Agent I: ink icons where emoji used to be */
 .ink-icon{width:1.25em;height:1.25em;display:inline-block;vertical-align:-.26em;color:currentColor;--icon-accent:currentColor;flex-shrink:0}
+
+.ws-n .ink-icon{width:15px;height:15px;--icon-ink:#fff;--icon-wash-o:.3}
+.ws-box-tick{display:inline-block;width:11px;height:11px;border:1.5px solid var(--ink);border-radius:2px;margin-right:5px;vertical-align:-1px}
