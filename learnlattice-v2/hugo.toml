@@ -2,8 +2,15 @@ baseURL = "https://learnlattice.org"
 languageCode = "en-us"
 title = "LearnLattice"
 disableHugoGeneratorInject = true
+# Lastmod from git (SEO-18): pages without a `lastmod:` (labs, data-driven hubs) take the date of their content
+# file's last commit, which feeds the sitemap <lastmod>, article:modified_time and JSON-LD dateModified.
+# An explicit front matter lastmod still wins. Needs the full git history at build time (a shallow clone dates
+# every page to the newest commit; the sitemap template never emits a date in the future).
+enableGitInfo = true
 # data/eal/README.md documents the EAL word-bank schema; Hugo cannot load .md as data, so skip it
 ignoreFiles = ["data/eal/README\\.md$"]
+[frontmatter]
+  lastmod = ["lastmod", ":git", "modified", "date", "publishDate"]
 [pagination]
   pagerSize = 12
 summaryLength = 30

@@ -124,6 +124,15 @@ class Rules(unittest.TestCase):
             self.assertTrue(any("'nope'" in e for e in errs))
             self.assertTrue(any("'missing'" in e for e in errs))
 
+    def test_full_sprite_link(self):
+        d = tempfile.mkdtemp()
+        self.addCleanup(__import__("shutil").rmtree, d)
+        bad, ok = os.path.join(d, "bad.html"), os.path.join(d, "ok.html")
+        open(bad, "w").write('<svg><use href="/icons/ink.svg#beaker"></use></svg>')
+        open(ok, "w").write('<script>x=\'<use href="/icons/ink.svg#\'+n</script><use href="{{ partialCached "icon-href.html" "beaker" "beaker" }}">')
+        self.assertEqual(len(ca.check_full_sprite_links([bad])), 1)
+        self.assertEqual(ca.check_full_sprite_links([ok]), [])
+
     def test_emoji_ratchet(self):
         self.assertEqual(ca.check_emoji({"a.html": 2}, {"a.html": 3}), [])
         self.assertEqual(len(ca.check_emoji({"a.html": 4}, {"a.html": 3})), 1)
@@ -141,6 +150,20 @@ class Repo(unittest.TestCase):
         self.assertEqual(errs, [])
         self.assertTrue(set(g.ICON_ORDER) <= ids)
         self.assertEqual(len(g.ICON_ORDER), 63)
+
+
+    def test_split_sprites(self):
+        # PERF-05: every icon also ships on its own (one symbol, same id) and the menu icons share core.svg
+        import json
+        out = g.build_sprites()
+        full = re.findall(r'<symbol id="([^"]+)"', out[g.SPRITE])
+        for i in full:
+            one = out[os.path.join(g.ICON_DIR, i + ".svg")]
+            self.assertEqual(re.findall(r'<symbol id="([^"]+)"', one), [i])
+            self.assertIn(re.search(r'<symbol id="%s".*?</symbol>' % re.escape(i), out[g.SPRITE], re.S).group(0), one)
+        core = json.loads(out[g.INK_DATA])["core"]
+        self.assertEqual(re.findall(r'<symbol id="([^"]+)"', out[g.CORE_SPRITE]), core)
+        self.assertTrue(core and set(core) <= set(g.nav_icons()) and set(g.nav_icons()) <= set(full))
 
 
 if __name__ == "__main__":

@@ -2,6 +2,7 @@
 title: "Mixed Algebra Practice Worksheet Generator (Free, with Answers)"
 seo_title: "Mixed Algebra Practice Worksheet Generator: Free Revision with Answers"
 description: "Free mixed algebra revision worksheets for Grades 6–9: expanding, factorising, solving equations, equations with brackets, simplifying and substitution on one interleaved sheet, at bronze, silver and gold, with a colour-tagged answer key, worked solutions and an online mode that marks as students type."
+seo_description: "Free mixed algebra revision worksheets for Grades 6–9: expanding, factorising, equations and substitution on one interleaved sheet, with answers."
 date: 2026-12-08
 url: "/worksheets/algebra/mixed-algebra-practice/"
 skill: "mixed"

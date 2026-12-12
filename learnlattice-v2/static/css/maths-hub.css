@@ -60,7 +60,7 @@ html.dark .mh-hero{background:
 html.dark .mh-kicker{color:#141c26}
 .mh-hero h1{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;font-size:clamp(36px,5vw,60px);line-height:1.02;letter-spacing:-.03em;margin:0 0 14px}
 .mh-hero--branch h1{font-size:clamp(32px,4.4vw,50px)}
-.mh-h-sub{display:block;font:600 clamp(24px,3vw,32px)/1.1 'Caveat',cursive;color:var(--alg);letter-spacing:0;margin-top:6px}
+.mh-h-sub{display:block;font:600 clamp(24px,3vw,32px)/1.1 'Caveat','Caveat Fallback',cursive;color:var(--alg);letter-spacing:0;margin-top:6px}
 .mh-hero--branch .mh-h-sub{color:var(--c)}
 .mh-lead{font-size:18px;line-height:1.6;color:var(--mh-muted);max-width:580px;margin:0 0 22px}
 .mh-lead em{font-style:normal;background:linear-gradient(transparent 60%,rgba(180,87,12,.28) 60%);color:var(--mh-ink)}
@@ -94,7 +94,7 @@ html.dark .mh-btn-go{color:#141c26}
 .mh-sec{max-width:1200px;margin:52px auto 0;padding:0 24px;scroll-margin-top:84px}
 .mh-sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 20px;margin-bottom:18px}
 .mh-sec h2,.mh-browse h2{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:0}
-.mh-sec-k{display:block;font:600 22px/1 'Caveat',cursive;color:var(--alg);margin-bottom:4px}
+.mh-sec-k{display:block;font:600 22px/1 'Caveat','Caveat Fallback',cursive;color:var(--alg);margin-bottom:4px}
 .mh-sec-lead{margin:6px 0 0;color:var(--mh-muted);font-size:15px;max-width:640px;line-height:1.55}
 .mh-sec-link{font-weight:700;font-size:15px;color:var(--alg)}
 

@@ -36,7 +36,7 @@ owner_review: true
 hook: "How many times can you fold a piece of paper in half? What if you COULD fold it 42 times?"
 warmup: "Fold a piece of paper in half. How many layers? Fold again. How many layers now? What is the pattern?"
 seo_title: "Folding Paper 3-Act: MYP Criterion D (Grades 6–8) | LearnLattice"
-seo_description: "Free 3-Act maths task for MYP: how thick is paper folded 42 times? Powers of 2, a student sheet, worked answers (it reaches the Moon) and an editable Word pack."
+seo_description: "Free 3-Act maths task for MYP: how thick is paper folded 42 times? Powers of 2, a student sheet and worked answers (it reaches the Moon)."
 teacher_moves:
   - title: "Fold before you calculate"
     description: "Every student folds a sheet as many times as they can. The physical wall at 6 or 7 folds is what makes the 42-fold answer feel impossible, and that tension is the lesson."

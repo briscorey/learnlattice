@@ -2,6 +2,7 @@
 title: "Fractions Worksheet Generator (Free, with Answers)"
 seo_title: "Fractions Worksheet Generator (Free, with Answers)"
 description: "Free fractions worksheet generator for Grades 5–7: equivalent fractions, simplifying, adding and subtracting with different denominators, multiplying and dividing fractions and mixed numbers, at bronze, silver and gold, with an answer key, colourful worked solutions with fraction bars and area models, and an online mode that marks as students type."
+seo_description: "Free fractions worksheet generator for Grades 5–7: equivalent fractions, the four operations and mixed numbers, with bar-model solutions and answers."
 date: 2026-12-08
 url: "/worksheets/number/fractions/"
 skill: "fractions"

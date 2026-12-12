@@ -2,6 +2,7 @@
 title: "Angles Worksheet Generator (Free, with Answers)"
 seo_title: "Angles Worksheet Generator (Free, with Answers)"
 description: "Free angles worksheet generator for Grades 6–8: angles on a straight line, around a point, in a triangle and vertically opposite at bronze; isosceles triangles, quadrilaterals and algebraic angles at silver; parallel lines with alternate, corresponding and co-interior angles and reasons at gold. Every diagram is drawn with its true angles, with an answer key, colourful worked solutions and an online mode that marks as students type."
+seo_description: "Free angles worksheet generator for Grades 6–8: straight lines, triangles, quadrilaterals and parallel lines with reasons, accurate diagrams and answers."
 date: 2026-12-11
 url: "/worksheets/geometry/angles/"
 skill: "angles"

@@ -45,7 +45,7 @@ teacher_moves:
     description: "After students understand conduction, convection and radiation, the vacuum flask question asks them to apply all three to an unfamiliar object. Can they say which design feature reduces which type of transfer?"
 difficulty: "approaching"
 duration: "2 lessons"
-seo_title: "Why Is the Metal Seat Colder? Thermal Conductors and Insulators Investigation | MYP Physics Grades 7–8"
+seo_title: "Thermal Conductors and Insulators Investigation (Grades 7–8)"
 seo_description: "Free MYP heat transfer investigation for Grades 7–8: why metal feels colder than wood at the same temperature. Ice-melting race on five surfaces, class data, Criteria A, B and C rubric, answers and a Word pack."
 owner_review: true
 timeline: "Lesson 1, 0-5 min: Metal and wooden spoon reveal | Lesson 1, 5-20 min: Part A questions and the conductor/insulator sort | Lesson 1, 20-45 min: Part B plan the ice race, then start it | Lesson 1, 45-50 min: Record finishing times | Lesson 2, 0-30 min: Part C process the class data and evaluate | Lesson 2, 30-50 min: Part D vacuum flask and ice-cream container"

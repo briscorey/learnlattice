@@ -3,14 +3,17 @@
 
 Why: the site CSS is one big bundle (~340 KB minified). Linking it normally makes every page wait for it
 before the first paint: on a slow phone network that is a whole extra round trip plus the download. The
-main page types (home, resource, pilot pack, maths hub, lab, blog post) instead inline the few rules that
+main page types (home, resource, pilot pack, maths hub, lab, blog post, EAL unit, games index) instead
+inline the few rules that
 style what is visible before scrolling, and load the bundle (and their page CSS) without blocking.
 
 How: build the site with `hugo -e critical-gen` (critical CSS off, every stylesheet render-blocking), open
 sample pages of each type in headless Chrome at phone, tablet and desktop sizes, light and dark, and keep
 every rule whose selector matches an element that starts above the fold (pseudo-classes such as :hover and
-pseudo-elements are ignored when matching, so their rules come along). @font-face is kept, @keyframes when
-a kept rule uses them; @media/@supports/@container wrappers are kept around kept rules. The bundle still
+pseudo-elements are ignored when matching, so their rules come along, except selectors that only style a hover,
+focus or text selection, which the first paint never shows). @font-face is kept when a kept rule
+names its family, @keyframes when a kept rule uses them; hidden elements count only where they would show
+above the fold (see EXTRACT); @media/@supports/@container wrappers are kept around kept rules. The bundle still
 loads afterwards in the same cascade position, so the final look is exactly the bundle's.
 
 Run after changing static/css (bundle files or a page type's own CSS) or the markup at the top of a page:
@@ -23,6 +26,7 @@ default `hugo` on PATH, else /tmp/hugo). tools/check_perf.py (CI) fails when a c
 (the source hash in its header no longer matches the CSS it was made from).
 """
 import functools
+import glob
 import http.server
 import os
 import re
@@ -43,18 +47,33 @@ EXTRACT = r"""() => {
   const vh = innerHeight * %(fold)s;
   const above = new Set();
   // Rendered elements that start above the fold, plus the root of each hidden subtree (display:none or
-  // visibility:hidden, e.g. the closed mega-menus and search dialog): its own rules must be kept, or it would
-  // show in the first paint, but its descendants are skipped.
+  // visibility:hidden, e.g. the closed mega-menus and search dialog) that would show above the fold without
+  // its rule: its own rules must be kept, or it would flash in the first paint, but its descendants are
+  // skipped. A hidden root further down the page (a closed panel, a modal's markup at the end of <main>) is
+  // left to the full stylesheet: shown for a moment below the fold, it moves nothing the reader can see.
+  // "Would show above the fold": fixed or sticky, or the rendered element just before it (its previous
+  // rendered sibling, else its parent) ends above the fold.
   const skip = new Set();
+  function anchorBottom(el) {
+    for (let s = el.previousElementSibling; s; s = s.previousElementSibling)
+      if (s.getClientRects().length) return s.getBoundingClientRect().bottom;
+    const p = el.parentElement;
+    return p && p.getClientRects().length ? p.getBoundingClientRect().top : 0;
+  }
   for (const el of document.querySelectorAll('body, body *')) {
     if (skip.has(el.parentElement)) { skip.add(el); continue; }
-    const hidden = el.getClientRects().length === 0 || getComputedStyle(el).visibility === 'hidden';
-    if (hidden) { above.add(el); skip.add(el); }
+    const cs = getComputedStyle(el);
+    const hidden = el.getClientRects().length === 0 || cs.visibility === 'hidden';
+    if (hidden) {
+      skip.add(el);
+      if (cs.position === 'fixed' || cs.position === 'sticky' || anchorBottom(el) < vh) above.add(el);
+    }
     else if (el.getBoundingClientRect().top < vh) above.add(el);
   }
   above.add(document.documentElement);
   const PSEUDO_EL = /::?(before|after|first-line|first-letter|marker|placeholder|selection|backdrop|file-selector-button|-webkit-[\w-]+|-moz-[\w-]+)(\([^)]*\))?/gi;
   const DYNAMIC = /:(hover|focus-visible|focus-within|focus|active|visited|link|any-link|target|checked|disabled|enabled|indeterminate|placeholder-shown|invalid|valid|user-invalid|required|optional|read-only|read-write|default|autofill|open|popover-open|modal|fullscreen|playing|paused)(?![\w-])/gi;
+  const INTERACTION = /:(hover|active|focus|focus-visible|focus-within)(?![\w-])|::selection/i;
   function split(sel) { const out = []; let d = 0, cur = '';
     for (const c of sel) { if (c === '(' || c === '[') d++; if (c === ')' || c === ']') d--; if (c === ',' && !d) { out.push(cur); cur = ''; } else cur += c; }
     out.push(cur); return out; }
@@ -63,6 +82,7 @@ EXTRACT = r"""() => {
   function matching(selText) {
     const hit = [];
     for (const orig of split(selText)) {
+      if (INTERACTION.test(orig)) continue;  // styles a hover, focus or selection: not part of the first paint
       let s = orig.replace(PSEUDO_EL, '').replace(DYNAMIC, '').trim();
       if (!s || /[>+~]$/.test(s)) s = (s + ' *').trim();
       let list; try { list = document.querySelectorAll(s); } catch (e) { hit.push(orig.trim()); continue; }
@@ -133,7 +153,17 @@ def sample_pages(public):
 
     blog = sorted(d for d in os.listdir(os.path.join(public, "blog")) if os.path.isdir(os.path.join(public, "blog", d)) and d != "page")
     labs = sorted(d for d in os.listdir(os.path.join(public, "labs")) if os.path.exists(os.path.join(public, "labs", d, "index.html")))
+    # EAL units (type eal, layout unit)
+    eal = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "content", "pages", "*.md"))):
+        fm = front_matter(f)
+        url = re.search(r"^url:\s*\"?([^\"\n]+)", fm, re.M)
+        if url and re.search(r"^type:\s*\"?eal\b", fm, re.M) and re.search(r"^layout:\s*\"?unit\b", fm, re.M):
+            eal.append(url.group(1).strip())
+    eal = existing(eal)
     return {
+        "eal": eal[::max(1, len(eal) // 4)][:4],
+        "games": existing(["/games/"]),
         "home": ["/"],
         "maths-hub": existing(["/subjects/mathematics/", "/subjects/algebra/", "/subjects/geometry/", "/subjects/statistics/"]),
         "resource": resources[:10],
@@ -143,19 +173,35 @@ def sample_pages(public):
     }
 
 
-def serialize(nodes, keep, used_frames):
+FACE_FAMILY = re.compile(r"^@font-face\s*\{[^}]*?font-family:\s*([^;]+);", re.I)
+
+
+def norm_family(f):
+    return f.strip().strip("'\"").lower()
+
+
+def used_families(kept_text):
+    """The kept rules' text, lower case, without @font-face: a face is inlined only if its family name appears in
+    it (the bundle declares about 25 faces; a page's first screen uses a few). Plain substring match, so it can
+    only keep too much (a family named inside a longer one), never too little."""
+    return "\n".join(l for l in kept_text.lower().split("\n") if not l.startswith("@font-face"))
+
+
+def serialize(nodes, keep, used_frames, families):
     out = []
     for n in nodes:
         if n["t"] == "style" and n["k"] in keep:
             out.append(",".join(keep[n["k"]]) + " " + n["x"])
         elif n["t"] == "group":
-            inner = serialize(n["c"], keep, used_frames)
+            inner = serialize(n["c"], keep, used_frames, families)
             if inner:
                 out.append("%s {\n%s\n}" % (n["p"], inner))
         elif n["t"] == "keyframes" and n["n"] in used_frames:
             out.append(n["x"])
         elif n["t"] == "other":
-            out.append(n["x"])
+            m = FACE_FAMILY.match(n["x"])
+            if not m or norm_family(m.group(1)) in families:  # families: used_families() text
+                out.append(n["x"])
     return "\n".join(out)
 
 
@@ -200,9 +246,10 @@ def main(argv):
                                 kh.setdefault(key, [])
                                 kh[key] += [x for x in sels if x not in kh[key]]
                     ctx.close()
-            kept_text = "\n".join(serialize(trees[h], keeps[h], set()) for h in order)
+            kept_text = "\n".join(serialize(trees[h], keeps[h], set(), set()) for h in order)
             frames = {n for n in re.findall(r"animation(?:-name)?:\s*([^;}]+)", kept_text) for n in re.split(r"[\s,]+", n)}
-            css = "\n".join(serialize(trees[h], keeps[h], frames) for h in order)
+            families = used_families(kept_text)
+            css = "\n".join(serialize(trees[h], keeps[h], frames, families) for h in order)
             tokens = page_css_tokens(order)
             header = ("/* Critical CSS for %s pages. GENERATED by tools/gen_critical_css.py: do not edit, re-run it.\n"
                       "   sources: %s\n   source-hash: %s\n   sampled: %s */\n") % (

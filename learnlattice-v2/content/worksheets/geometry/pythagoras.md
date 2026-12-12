@@ -2,6 +2,7 @@
 title: "Pythagoras Worksheet Generator (Free, with Answers)"
 seo_title: "Pythagoras Worksheet Generator (Free, with Answers)"
 description: "Free Pythagoras' theorem worksheet generator for Grades 8–9: the hypotenuse, a shorter side, answers to 1 decimal place, rectangle diagonals, ladders and walks, the distance between two coordinates and \"is it right-angled?\", at bronze, silver and gold, with an answer key, drawn triangles, colourful worked solutions and an online mode that marks as students type."
+seo_description: "Free Pythagoras' theorem worksheet generator for Grades 8–9: the hypotenuse, a shorter side, ladders and coordinates, with drawn triangles and answers."
 date: 2026-12-11
 url: "/worksheets/geometry/pythagoras/"
 skill: "pythagoras"

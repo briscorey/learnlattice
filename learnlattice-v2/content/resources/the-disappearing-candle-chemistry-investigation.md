@@ -125,7 +125,7 @@ differentiated:
   approaching: "Use the closed-jar data table and the particle diagrams. Say whether the total mass changed and finish the frame: the candle seems to disappear because its particles ___ and join with ___ from the air."
   meeting: "Explain the sealed and open jar readings with the particle model, balance the magnesium equation and calculate the mass of magnesium oxide from 24 g of magnesium and 16 g of oxygen."
   exceeding: "Design the effervescent tablet investigation so that the gas is trapped safely, explain any mass loss your balance shows, and balance the iron and hydrogen equations to predict the mass gained by a rusting nail."
-seo_title: "The Disappearing Candle: Burning Candle Conservation of Mass Investigation | MYP Chemistry"
+seo_title: "The Disappearing Candle: Conservation of Mass Investigation"
 seo_description: "Free MYP Chemistry investigation (Grades 7–9): why does a burning candle lose mass? Sealed-jar demo, steel wool rusting, balancing equations, rubric, answers and an editable Word pack."
 owner_review: true
 review_notes:

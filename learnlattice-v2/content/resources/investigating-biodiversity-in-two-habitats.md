@@ -32,7 +32,7 @@ global-contexts:
 statement_of_inquiry: "The way humans manage land changes the relationships between organisms, and careful sampling lets us measure that change."
 difficulty: "meeting"
 duration: "2 lessons"
-seo_title: "Biodiversity in Two Habitats | Quadrats and Simpson's Index | MYP Criterion B"
+seo_title: "Biodiversity in Two Habitats: Quadrats and Simpson's Index"
 seo_description: "Students design a quadrat survey comparing a mown lawn and an unmown margin, then calculate species richness and Simpson's index. Free MYP Grades 7-8."
 teacher_moves:
   - title: "Let them design the sampling"

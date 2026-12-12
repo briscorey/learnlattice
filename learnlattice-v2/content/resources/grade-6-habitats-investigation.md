@@ -101,7 +101,7 @@ journal_prompts:
   - "If you visited your sites at night, would you find the same organisms? Why or why not?"
   - "What would happen to the organisms under a rock if you permanently removed the rock?"
 parent_summary: "Your child investigated different micro-habitats in the school grounds, places like under rocks, in shade, and on sunny paths. They discovered that tiny differences in conditions (moisture, light, temperature) determine which organisms live where. Ask them: what was the most surprising thing they found?"
-seo_title: "Micro-Habitats Investigation | MYP Science Grade 6 | Free Investigation Pack"
+seo_title: "Micro-Habitats Investigation | MYP Science Grade 6"
 seo_description: "Free MYP Science investigation for Grade 6. Students investigate micro-habitats in the schoolyard, comparing organisms and abiotic factors across sites."
 lastmod: 2026-12-05
 ---

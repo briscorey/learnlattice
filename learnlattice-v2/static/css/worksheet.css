@@ -46,7 +46,7 @@ body.ws{margin:0;font:400 13px/1.45 'Atkinson Hyperlegible',system-ui,sans-serif
 .ws-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font:700 12px/1 'Atkinson Hyperlegible',sans-serif;flex:none}
 .ws-q{background:var(--cw);border-color:var(--c)}
 .ws-question{margin:0;font:600 15px/1.35 'Fraunces',serif}
-.ws-starter{margin:0 0 2px;font:600 17px/1 'Caveat',cursive;color:var(--c)}
+.ws-starter{margin:0 0 2px;font:600 17px/1 'Caveat','Caveat Fallback',cursive;color:var(--c)}
 .ws-lines{height:calc(var(--n) * 24px);background:repeating-linear-gradient(transparent 0 23px,var(--line) 23px 24px)}
 
 .ws-vars{width:100%;border-collapse:separate;border-spacing:0 5px}
@@ -56,7 +56,7 @@ body.ws{margin:0;font:400 13px/1.45 'Atkinson Hyperlegible',system-ui,sans-serif
 .ws-vars .v1 th{background:#E3EEF8}.ws-vars .v2 th{background:#FCE4F0}.ws-vars .v3 th{background:#DFF3E6}
 .ws-vars tr:has(.ws-fill-2) td{height:52px}
 .ws-fill{font-size:12.5px}
-.ws-fill.is-filled{font-family:'Caveat',cursive;font-size:17px;line-height:1.15;color:#1F4E8C}
+.ws-fill.is-filled{font-family:'Caveat','Caveat Fallback',cursive;font-size:17px;line-height:1.15;color:#1F4E8C}
 
 .ws-steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:5px}
 .ws-steps li{counter-increment:s;display:grid;grid-template-columns:18px 22px 1fr;gap:6px;align-items:start;font-size:13px}

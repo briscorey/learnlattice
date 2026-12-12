@@ -1,6 +1,7 @@
 ---
 title: "Relationships"
 description: "Free MYP resources on the key concept of Relationships: functions, equations and proportions in mathematics, and links between variables and causes in science."
+seo_description: "Free MYP resources on the key concept of relationships: functions, equations and proportion in maths, and links between variables in science."
 ---
 
 ## 🔗 Relationships

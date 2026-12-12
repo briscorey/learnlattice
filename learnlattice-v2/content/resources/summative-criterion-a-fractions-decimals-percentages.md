@@ -32,7 +32,7 @@ statement_of_inquiry: "The form in which a number is expressed changes how we in
 difficulty: "meeting"
 duration: "50 minutes"
 seo_title: "Fractions, Decimals and Percentages: MYP Criterion A Test (Grade 7)"
-seo_description: "Fractions, decimals and percentages test for MYP Criterion A, Grade 7: four sections by difficulty, full mark scheme, grade boundaries for levels 1–8 and a parallel Version B."
+seo_description: "Fractions, decimals and percentages test for MYP Criterion A, Grade 7: four sections, a full mark scheme, grade boundaries and a parallel Version B."
 owner_review: true
 review_notes:
   - "Rebuilt as a four-section Criterion A test (36 marks) with a parallel Version B; all six original questions kept in Version A."

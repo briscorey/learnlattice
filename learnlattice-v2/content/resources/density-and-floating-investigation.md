@@ -2,6 +2,7 @@
 title: "Density and Floating: The Sinking Orange Investigation (Grades 6–7)"
 date: 2026-02-11
 lastmod: 2026-12-09
+handout_url: "/handouts/density.html"
 description: "A density and floating investigation for MYP Science (Grades 6–7): an orange floats, but peel it and it sinks. Students measure mass and volume, calculate density, plan a salt water test for a grape and process real-looking class data. Criterion B and C rubric, annotated samples and a Word pack."
 subjects:
   - "Physics"
@@ -124,7 +125,7 @@ journal_prompts:
   - "How would you explain to a younger student why a huge steel ship floats?"
   - "Where in everyday life does something float in one liquid and sink in another?"
 hook: "An orange floats. Peel it, and it sinks. It is lighter than before, so why?"
-seo_title: "Density and Floating: The Sinking Orange (Sink or Float Lab) | Grades 6–7"
+seo_title: "Density and Floating: The Sinking Orange (Grades 6–7)"
 seo_description: "Density and floating investigation for MYP Grades 6–7: the sinking orange. Measure mass and volume, find density, test a grape in salt water. Criterion B and C rubric, samples and a Word pack."
 owner_review: true
 review_notes:

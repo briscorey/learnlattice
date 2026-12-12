@@ -30,7 +30,7 @@ statement_of_inquiry: "The way we communicate data shapes the conclusions people
 difficulty: "meeting"
 duration: "55 minutes"
 seo_title: "Screen Time Survey Summative: MYP Criterion C (Grade 7) | LearnLattice"
-seo_description: "Free print-ready MYP Criterion C summative assessment for Grade 7 mathematics. Data representation and statistical communication with rubric and marking guide."
+seo_description: "Free print-ready MYP Criterion C summative for Grade 7 maths: represent and communicate screen-time data, with a rubric and marking guide."
 teacher_moves:
   - title: "Emphasise representation choice, not just drawing skill"
     description: "Students who draw a beautiful bar chart but cannot explain WHY they chose a bar chart over a pie chart are stuck at levels 3-4. The reasoning behind the choice is what separates levels."

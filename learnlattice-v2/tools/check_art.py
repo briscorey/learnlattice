@@ -16,6 +16,9 @@ Fails (exit 1) when:
     holds the counts; after replacing emoji with ink icons run `python3 tools/check_art.py --update-baseline`
     (it refuses to raise a count; --init-baseline records today's counts, used once when the rule was added). Emoji inside content prose, and the EAL/home-language features
     (layouts/partials/eal*, layouts/eal/, data/eal/), are allowed and not counted.
+ 5. A layout links the full sprite in markup (<use href="/icons/ink.svg#...">): that downloads all 185 icons (300 KB)
+    for one. Use partial "icon.html" or partial "icon-href.html" (the menu's core sprite or the icon's own file,
+    content-versioned). Scripts that build icons from any id (strings in JS) may keep the full sprite.
 """
 import glob
 import os
@@ -235,6 +238,15 @@ def check_emoji(counts, base):
     return errs
 
 
+def check_full_sprite_links(files=None):
+    errs = []
+    for f in files if files is not None else glob.glob(os.path.join(ROOT, "layouts", "**", "*.html"), recursive=True):
+        markup = re.sub(r"<script\b.*?</script>", "", _read(f), flags=re.S | re.I)  # scripts may build from any id
+        for m in re.finditer(r'<use href="/icons/ink\.svg#', markup):
+            errs.append("%s: links the full icon sprite (/icons/ink.svg); use partial \"icon.html\" or \"icon-href.html\"" % rel(f))
+    return errs
+
+
 def main(argv):
     verbose = "-v" in argv
     errs = []
@@ -245,6 +257,7 @@ def main(argv):
     errs += art_errs
     errs += check_css_braces()
     errs += check_references(ids)
+    errs += check_full_sprite_links()
     counts, base = emoji_counts(), read_baseline()
     if "--update-baseline" in argv or "--init-baseline" in argv:
         up = [f for f, n in counts.items() if n > base.get(f, 0)]

@@ -126,7 +126,7 @@ btc_practices:
   - "Vertical Non-Permanent Surfaces"
   - "Thinking Tasks"
 seo_title: "Streaming Energy Footprint: MYP Criteria C and D (Grades 7–8)"
-seo_description: "Students research the hidden energy cost of streaming video, calculate their personal streaming carbon footprint, and use multiple mathematical…"
+seo_description: "Students calculate the energy cost and carbon footprint of their own video streaming and compare digital habits with several mathematical representations."
 ---
 
 ## The Hook: Is Your Streaming Habit Sustainable?

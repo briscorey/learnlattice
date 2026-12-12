@@ -2,7 +2,7 @@
 title: "Onion and Cheek Cells: The Microscope Practical That Works First Time"
 date: 2027-01-29
 description: "The onion and cheek cell practical goes wrong in the same five ways every year. Here is how I set it up in Grade 8 so most students see clear cells in the first lesson, plus the plant cell question that catches everyone out."
-seo_title: "Onion and Cheek Cell Practical: Tips for a Microscope Lesson That Works"
+seo_title: "Onion and Cheek Cell Practical: A Microscope Lesson That Works"
 seo_description: "How to run the onion and cheek cell microscope practical in middle school: stains, coverslips, focusing, safety, and why onion cells have no chloroplasts. With an interactive plant cell diagram."
 pillar: "MYP Science"
 reading_time: 7

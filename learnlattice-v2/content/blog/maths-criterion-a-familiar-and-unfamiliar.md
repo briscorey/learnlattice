@@ -3,7 +3,7 @@ title: "MYP Maths Criterion A: Why Your Test Needs Unfamiliar Questions (and How
 date: 2027-02-09
 description: "If every question on a Criterion A test looks like the textbook, no student can reach 7–8. Here is how I write familiar and unfamiliar questions for the same topic, with Grade 7 examples and a quick way to check your test."
 seo_title: "MYP Maths Criterion A: Writing Familiar and Unfamiliar Questions"
-seo_description: "How to write MYP Mathematics Criterion A tests that let students reach levels 7–8: familiar vs unfamiliar questions, Grade 7 examples, and a quick audit for your next test."
+seo_description: "How to write MYP Maths Criterion A tests that let students reach levels 7–8: familiar vs unfamiliar questions, Grade 7 examples and a quick audit."
 pillar: "MYP Assessment"
 reading_time: 6
 author: "Corey Zocchi"

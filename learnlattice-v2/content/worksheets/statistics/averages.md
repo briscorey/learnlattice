@@ -2,6 +2,7 @@
 title: "Mean, Median, Mode and Range Worksheet Generator (Free, with Answers)"
 seo_title: "Mean, Median, Mode and Range Worksheet Generator (Free, with Answers)"
 description: "Free averages worksheet generator for Grades 6–8: mean, median, mode and range from lists, dot plots and stem-and-leaf diagrams, a missing value for a given mean, frequency tables and an estimated mean from grouped data, at bronze, silver and gold, with an answer key, colourful worked solutions and an online mode that marks as students type."
+seo_description: "Free averages worksheet generator for Grades 6–8: mean, median, mode and range from lists, charts and frequency tables, with worked solutions."
 date: 2026-12-10
 url: "/worksheets/statistics/averages/"
 skill: "averages"

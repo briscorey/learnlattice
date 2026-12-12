@@ -2,6 +2,7 @@
 title: "Geometry"
 seo_title: "MYP Geometry Lessons and Investigations | LearnLattice"
 description: "Free MYP geometry investigations for Grades 6-9. Visual, hands-on tasks covering angles, transformations, tessellations, similarity, and measurement, aligned to IB MYP criteria."
+seo_description: "Free MYP geometry investigations for Grades 6–9: hands-on tasks on angles, transformations, tessellations, similarity and measurement."
 layout: "maths-branch"
 branch: "geometry"
 ---

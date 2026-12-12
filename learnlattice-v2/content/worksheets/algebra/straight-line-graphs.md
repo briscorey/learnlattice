@@ -2,6 +2,7 @@
 title: "Straight-Line Graphs Worksheet Generator (Free, with Answers)"
 seo_title: "Straight-Line Graphs Worksheet Generator (Free, with Answers)"
 description: "Free straight-line graphs worksheet generator for Grades 7–9: coordinates in four quadrants, tables of values, the gradient from a graph or from two points, reading and writing y = mx + c, the equation through two points, parallel lines and the gradient of 2y = 6x + 4, at bronze, silver and gold, with grids drawn to scale, an answer key, colourful worked solutions and an online mode that marks as students type."
+seo_description: "Free straight-line graphs worksheet generator for Grades 7–9: coordinates, tables of values, gradient and y = mx + c, with grids drawn to scale."
 date: 2026-12-11
 url: "/worksheets/algebra/straight-line-graphs/"
 skill: "straight-line-graphs"

@@ -32,7 +32,7 @@ lots of paper showing.
 | Piece | Where | Made by |
 |---|---|---|
 | Icon sources (48x48) | `art/icons/*.py` (`science`, `maths`, `objects`, `ui`) | you |
-| Icon sprite | `static/icons/ink.svg` (63+ symbols) | `python3 tools/gen_ink.py` |
+| Icon sprites | `static/icons/v/core.svg` (menu icons), `static/icons/v/<id>.svg` (one per icon), `static/icons/ink.svg` (all, for scripts), `data/ink.json` | `python3 tools/gen_ink.py` |
 | Spot sources | `art/spots/<name>.py` (320x240 default) | you |
 | Spot partials | `layouts/partials/art/<name>.html` | `python3 tools/gen_ink.py` |
 | Render a spot | `layouts/partials/art.html` | |
@@ -67,6 +67,9 @@ Never edit generated files by hand: CI fails when they differ from `art/`.
 - Icons colour themselves from context: ink = `color` (default `--ink-pen`), wash = `--icon-wash`, else
   `--icon-accent`, else the ink colour at 26 % (`--icon-wash-o`). Set `--icon-accent` to the subject colour and the
   icon becomes a two-tone subject icon. Icons do not need `art.css`.
+- Icon URLs: `{{ partial "icon.html" "beaker" }}` for a whole icon, or `<use href="{{ partialCached "icon-href.html" $id $id }}">`
+  in hand-written markup. Never type `/icons/ink.svg#...` in a layout: that loads the 300 KB sprite with every icon;
+  icon-href gives the menu's shared sprite or the icon's own small file, content-versioned and cached for a year.
 
 ## How to draw for LearnLattice
 

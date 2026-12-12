@@ -34,7 +34,7 @@ reasoning_branch: "Thinking with models"
 difficulty: "meeting"
 duration: "2 lessons"
 seo_title: "The Savings Goal Calculator: MYP Criterion D (Grades 8–9) | LearnLattice"
-seo_description: "Free MYP Criterion D real-life task: simple vs compound interest, time to reach a savings goal and a spreadsheet model, with rubric, mark scheme and sample answers."
+seo_description: "Free MYP Criterion D task: simple vs compound interest, the time to reach a savings goal and a spreadsheet model, with a rubric and sample answers."
 teacher_moves:
   - title: "Predict before you calculate"
     description: "Ask: 5% simple or 4.5% compound, which is better? Take a vote. Most students pick 5%. The spreadsheet then shows the compound account catching up in year 6, and the vote becomes the discussion."

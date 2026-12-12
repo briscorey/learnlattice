@@ -1,6 +1,7 @@
 ---
 title: "Orientation in Space and Time"
 description: "Free MYP resources in the Global Context of Orientation in Space and Time: our place in the universe and in history, through scale, measurement and navigation."
+seo_description: "Free MYP maths and science resources for the global context of orientation in space and time: our place in the universe, through scale and measurement."
 ---
 
 ## 🌍 Orientation in Space and Time

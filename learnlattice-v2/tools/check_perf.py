@@ -14,11 +14,17 @@ Fails (exit 1) when a change makes pages slower in a way we have already fixed o
     file name (Hugo `fingerprint`) or ?v= equal to the first 10 hex of the file's SHA-256 (partial
     asset.html). /css/*, /js/*, /fonts/* are cached for a year as immutable (static/_headers), so a
     hand-typed ?v= that was not bumped serves the old file to returning visitors.
+    The same holds for icon sprites under /icons/v/ (partial icon-href.html; immutable too), in pages and in
+    static/js (a script that writes such a URL needs ?v= of that file; scripts that build icons from any id use
+    the unversioned full sprite /icons/ink.svg instead). Pages copied from
+    static/ (games, interactives...) are scanned as well: any quoted /css/ or /js/ URL in them (a <script src>, a
+    <link>, or a URL built in a script such as e.src="/js/student-engine.js?v=...") needs the right ?v=, typed by
+    hand there, so this rule is what catches a hash that was not updated after the file changed.
     Exceptions: tools/check_perf_allow.yaml (page path glob + asset + reason), reported when stale.
  6. Font preloads use exactly a URL that the page's CSS uses (otherwise the font downloads twice).
  7. assets/critical/*.css are up to date: the source hash in each header equals the hash of the CSS it
     was generated from (re-run python3 tools/gen_critical_css.py).
- 8. static/_headers keeps the cache rules this relies on.
+ 8. static/_headers keeps the cache rules this relies on (a year, immutable, for versioned or fingerprinted paths).
  9. Listing pages (LISTING_PAGES: /browse/, grade, subject, tag and other term pages...) list many resources, so
     they grow with the library. Past LISTING_WARN (85%) of their HTML budget a note names the page and its size;
     -v prints the headroom of the fullest ones. Keep their size independent of the number of resources: render a
@@ -29,7 +35,7 @@ Fails (exit 1) when a change makes pages slower in a way we have already fixed o
     interactives). Every font is self-hosted from /fonts/ (static/css/fonts.css), so no player's IP address
     goes to Google and the pages load where Google is blocked.
 
-Rules 1-9 skip pages copied verbatim from static/ (games, interactives...): they are not built by layouts.
+Rules 1-4 and 6-9 skip pages copied verbatim from static/ (games, interactives...): they are not built by layouts.
 """
 import fnmatch
 import glob
@@ -40,6 +46,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CRITICAL_DIR = os.path.join(ROOT, "assets", "critical")
+STATIC_ROOT = os.path.join(ROOT, "static")  # pages that exist here are copied verbatim into the build
 ALLOW_FILE = os.path.join(ROOT, "tools", "check_perf_allow.yaml")
 KB = 1024
 GF_RE = re.compile(r"fonts\.(?:googleapis|gstatic)\.com", re.I)
@@ -52,19 +59,26 @@ BUDGETS = {
     # home html raised 90 -> 112 KB (Dec 2026 homepage redesign: hero, four feature bands, the explore map and proof,
     # with 41 KB of inline critical CSS; the page is 26 KB gzipped; section CSS/JS load below the fold)
     # home/pack critical +1 KB (Dec 2026, audit batch 2: dark-mode and contrast rules for above-the-fold parts)
-    "home":      dict(html=112 * KB, css=360 * KB, js=60 * KB, critical=41 * KB),
-    "maths-hub": dict(html=230 * KB, css=390 * KB, js=60 * KB, critical=48 * KB),
-    "resource":  dict(html=200 * KB, css=360 * KB, js=105 * KB, critical=64 * KB),
+    "home":      dict(html=112 * KB, css=360 * KB, js=60 * KB, critical=33 * KB),
+    "maths-hub": dict(html=230 * KB, css=390 * KB, js=60 * KB, critical=38 * KB),
+    "resource":  dict(html=200 * KB, css=360 * KB, js=105 * KB, critical=51 * KB),
     # pack and lab critical raised 2026-12 (Dec 2026, geometry/statistics generator batch): regenerating critical CSS
     # brought in the EAL support panel and home-language switch (above the fold on desktop since EAL batch 2) and the
     # worksheet-generator band of the Mathematics menu (pack 72 -> 78 KB, html 200 -> 210 KB; lab 40 -> 46 KB)
     # Raised again 2026-12 for the ink + wash illustration system (art.css, art-ornaments.css, inline blog covers and
     # spot art, two-tone icon sprite): pack css 390 -> 400, html 210 -> 216; blog html 120 -> 136, css 370 -> 380,
     # critical 40 -> 43; lab html 90 -> 94; worksheet html 80 -> 88, css 430 -> 440.
-    "pack":      dict(html=216 * KB, css=400 * KB, js=105 * KB, critical=79 * KB),
-    "blog":      dict(html=136 * KB, css=380 * KB, js=60 * KB, critical=43 * KB),
+    # Lowered Dec 2026 (audit batch 4, PERF-12): critical extraction keeps hidden elements only near the fold, only the
+    # @font-face rules the first screen uses, and no hover/focus-only selectors (largest inline: pack 72 -> 65 KB,
+    # resource 51 -> 49, home 33 -> 31, maths-hub 38 -> 36, blog 35 -> 32, lab 38 -> 34 KB). pack html 216 -> 205 follows. eal (EAL units)
+    # and games (games index) got critical CSS in the same batch (PERF-06/07). Lab left at 46: its critical CSS
+    # is being reworked for the lab brief (PERF-02).
+    "pack":      dict(html=205 * KB, css=400 * KB, js=105 * KB, critical=68 * KB),
+    "blog":      dict(html=136 * KB, css=380 * KB, js=60 * KB, critical=34 * KB),
     "lab":       dict(html=94 * KB, css=400 * KB, js=200 * KB, critical=46 * KB),
     "worksheet": dict(html=88 * KB, css=440 * KB, js=110 * KB, critical=0),
+    "eal":       dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=34 * KB),
+    "games":     dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=31 * KB),
     "other":     dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=0),
 }
 
@@ -181,7 +195,7 @@ def main(argv):
     errors, notes = [], []
     allow = load_allow()
     allow_used = set()
-    static_root = os.path.join(ROOT, "static")
+    static_root = STATIC_ROOT
     sizes = {}
     worst = {}
     listing = []
@@ -200,10 +214,26 @@ def main(argv):
 
     pages = sorted(glob.glob(os.path.join(public, "**", "*.html"), recursive=True))
     checked = 0
+    def check_version(rel, url, path, hint):
+        lf = local_file(url)
+        if not lf:
+            errors.append("%s: %s is missing from the build" % (rel, path))
+            return
+        m = re.search(r"[?&]v=([^&#]+)", url)
+        if (m and m.group(1) == sha10(lf)) or allowed(rel, path):
+            return
+        errors.append("%s: %s has %s: %s" % (
+            rel, path, "a stale version ?v=%s" % m.group(1) if m else "no version", hint % {"path": path, "v": sha10(lf)}))
+
     for f in pages:
         rel = os.path.relpath(f, public).replace(os.sep, "/")
         if os.path.exists(os.path.join(static_root, rel)):
-            continue  # copied verbatim from static/
+            # copied verbatim from static/: only rule 5, on every quoted local /css/ or /js/ URL
+            for url in sorted(set(re.findall(r"[\"'](/(?:css|js)/[^\"'\s]+)[\"']", read_text(f)))):
+                path = re.sub(r"[?#].*$", "", url)
+                if not re.search(r"\.[0-9a-f]{16,}\.(css|js)$", path):
+                    check_version(rel, url, path, "write %(path)s?v=%(v)s in static/" + rel + " (first 10 hex of its SHA-256)")
+            continue
         html = read_text(f)
         if "<head" not in html or 'http-equiv="refresh"' in html[:600]:
             continue  # alias / redirect stubs
@@ -263,6 +293,10 @@ def main(argv):
             errors.append("%s: %s has %s: use {{ partialCached \"asset.html\" \"%s\" \"%s\" }} (content version)" % (
                 rel, path, "a hand-typed version ?v=%s" % m.group(1) if m else "no version", path, path))
 
+        # 5b. icon sprites (partial icon-href.html)
+        for url in sorted(set(re.findall(r'href="(/icons/v/[^"]+)"', html))):
+            check_version(rel, url, re.sub(r"[?#].*$", "", url), "use partial \"icon-href.html\" (content version)")
+
         # 6. font preloads must match the CSS
         css_text = "".join(read_text(local_file(u)) for u in css_urls if local_file(u))
         css_text += "".join(re.findall(r"<style[^>]*>(.*?)</style>", html, re.S))
@@ -305,6 +339,12 @@ def main(argv):
                              "render a fixed number of cards and load the rest on demand (see layouts/browse/list.html)" % (
                                  rel, ptype, round(share * 100), b["html"] // KB, meas["html"] // KB))
 
+    # 5c. scripts that build icons in the browser: an /icons/v/ URL needs the right ?v= (typed by hand in static/js)
+    for f in sorted(glob.glob(os.path.join(public, "js", "**", "*.js"), recursive=True)):
+        rel = os.path.relpath(f, public).replace(os.sep, "/")
+        for url in sorted(set(re.findall(r"(/icons/v/[\w-]+\.svg(?:\?v=[0-9a-f]+)?)", read_text(f)))):
+            check_version(rel, url, re.sub(r"[?#].*$", "", url), "write %(path)s?v=%(v)s in static/" + rel)
+
     # 10. no Google Fonts anywhere in the build (static copies included)
     for f in sorted(glob.glob(os.path.join(public, "**", "*"), recursive=True)):
         if not f.endswith(GF_EXTS) or not os.path.isfile(f):
@@ -336,7 +376,9 @@ def main(argv):
 
     # 8. cache headers
     hdr = read_text(os.path.join(ROOT, "static", "_headers"))
-    for path, must in (("/css/*", "immutable"), ("/js/*", "immutable"), ("/fonts/*", "immutable"), ("/*", "stale-while-revalidate")):
+    for path, must in (("/css/*", "immutable"), ("/js/*", "immutable"), ("/fonts/*", "immutable"), ("/icons/v/*", "immutable"),
+                       ("/art/*", "immutable"), ("/eal/data/*", "immutable"), ("/browse/cards.*.json", "immutable"),
+                       ("/subjects/mathematics/tasks.*.json", "immutable"), ("/*", "stale-while-revalidate")):
         block = re.search(r"^%s\n((?:[ \t]+.*\n?)+)" % re.escape(path), hdr, re.M)
         if not block or must not in block.group(1):
             errors.append("static/_headers: %s must keep a Cache-Control with %s" % (path, must))

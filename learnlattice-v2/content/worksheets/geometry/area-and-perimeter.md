@@ -2,6 +2,7 @@
 title: "Area and Perimeter Worksheet Generator (Free, with Answers)"
 seo_title: "Area and Perimeter Worksheet Generator (Free, with Answers)"
 description: "Free area and perimeter worksheet generator for Grades 6–8: rectangles, squares and triangles at bronze; triangles and parallelograms with a perpendicular height, trapezia and L-shapes at silver; missing sides, shaded frames, missing lengths and mixed units at gold. Diagrams drawn to scale, with an answer key, colourful worked solutions and an online mode that marks as students type."
+seo_description: "Free area and perimeter worksheet generator for Grades 6–8: rectangles, triangles, trapezia and L-shapes drawn to scale, with answers and worked solutions."
 date: 2026-12-11
 url: "/worksheets/geometry/area-and-perimeter/"
 skill: "area-and-perimeter"

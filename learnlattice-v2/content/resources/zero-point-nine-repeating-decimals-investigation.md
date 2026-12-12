@@ -106,8 +106,8 @@ journal_prompts:
 - How did someone else's argument change your thinking?
 - What does this teach you about what a decimal with "..." means?
 hook: "0.999... = 1. Not approximately. Exactly. Can you break the argument?"
-seo_title: "Does 0.999... Equal 1? Recurring Decimals Proof Task, MYP Criterion C (Grades 7–8)"
-seo_description: "Does 0.999... equal 1? A recurring decimals proof task: the gap argument, 1/3 and 10x arguments, converting recurring decimals to fractions, student arguments to judge. MYP Criterion C rubric, Word pack."
+seo_title: "Does 0.999... Equal 1? Recurring Decimals (Grades 7–8)"
+seo_description: "Does 0.999... equal 1? A recurring decimals proof task with the gap, 1/3 and 10x arguments and student arguments to judge. MYP Criterion C."
 exit_ticket:
 - "What is the gap between 0.99999 (five nines) and 1? Write it as a decimal and as a power of ten."
 - "Convert 0.363636... to a fraction in its simplest form."

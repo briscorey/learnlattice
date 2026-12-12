@@ -33,7 +33,7 @@ statement_of_inquiry: "Applying our understanding of forces to design structures
 download_url: ""
 download_label: "Assessment Exemplar PDF"
 seo_title: "What Does Level 7 Look Like? Physics in Engineering"
-seo_description: "Three annotated MYP Criterion D responses on bridge design: compression, tension, materials, cost and environmental impact, from Level 3-4 to Level 7-8 with cited sources."
+seo_description: "Three annotated MYP Criterion D responses on bridge design (forces, materials, cost and environmental impact), from Level 3-4 to Level 7-8."
 teacher_moves:
   - title: "Build a beam first"
     description: "Lay a ruler across two books and press the middle. Ask which surface is being squashed and which stretched. Students who have felt the beam bend write far better strand i answers."

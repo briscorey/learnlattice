@@ -30,6 +30,29 @@
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
+# Icons: /icons/v/* is only ever linked with ?v=<content hash> (partial icon-href.html). /icons/ink.svg (the full
+# sprite, used by scripts that build icons in the browser) is unversioned and keeps the default.
+/icons/v/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fingerprinted by Hugo (a content hash in the file name): illustrations and the JSON indexes pages load on demand.
+/art/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/eal/data/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/browse/cards.*.json
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/subjects/mathematics/tasks.*.json
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
 # Images are not versioned (same name after an edit): a week fresh, then revalidated in the background.
 /img/*
   ! Cache-Control
@@ -86,10 +109,6 @@
   X-Robots-Tag: noindex, indexifembedded
 
 /worked-examples/:name
-  ! X-Robots-Tag
-  X-Robots-Tag: noindex, indexifembedded
-
-/revise/:name
   ! X-Robots-Tag
   X-Robots-Tag: noindex, indexifembedded
 

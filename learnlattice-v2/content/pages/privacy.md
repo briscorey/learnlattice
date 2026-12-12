@@ -1,6 +1,6 @@
 ---
 title: "Privacy"
-seo_title: "Privacy: What LearnLattice Collects (Almost Nothing) | LearnLattice"
+seo_title: "Privacy: What LearnLattice Collects (Almost Nothing)"
 description: "What LearnLattice collects and why: no analytics, no cookies, no accounts. The newsletter is for teachers and runs on Buttondown. Student work stays in your browser."
 url: "/privacy/"
 ---

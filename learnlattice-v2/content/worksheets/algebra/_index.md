@@ -2,6 +2,7 @@
 title: "Algebra worksheet generators"
 seo_title: "Free Algebra Worksheet Generators (with Answers) | LearnLattice"
 description: "Free algebra worksheet generators for Grades 6–9: expanding and factorising, simplifying, substitution, solving equations and inequalities, the nth term and rearranging formulas, with answer keys, worked solutions and an online mode."
+seo_description: "Free algebra worksheet generators for Grades 6–9: brackets, simplifying, substitution, equations, inequalities and the nth term, with answers."
 layout: branch
 branch: "Algebra"
 date: 2026-12-11

@@ -32,7 +32,7 @@ related_concepts:
 global-contexts:
   - "Identities and Relationships"
 statement_of_inquiry: "Living systems maintain balance through interconnected processes: photosynthesis and respiration cycle matter between organisms while energy flows through them."
-seo_title: "Photosynthesis and Respiration Comparison | Indicator Data | MYP Biology"
+seo_title: "Photosynthesis vs Respiration: Indicator Data Task"
 seo_description: "Compare photosynthesis and respiration with balanced equations, a claim-sorting task and hydrogencarbonate indicator data from pondweed. Free MYP Grades 8-9."
 teacher_moves:
   - title: "Sort the claims before teaching"

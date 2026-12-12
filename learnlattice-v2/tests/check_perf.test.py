@@ -93,6 +93,37 @@ class CheckPerfTest(unittest.TestCase):
         code, out = self.run_on("a/index.html", html)
         self.assertEqual(code, 0, out)
 
+    def test_static_pages_need_versions(self):
+        # a page copied from static/ (games, interactives): any quoted /js/ or /css/ URL, in a tag or a script
+        static = tempfile.mkdtemp(prefix="perf-static-")
+        self.addCleanup(shutil.rmtree, static)
+        self._static, check_perf.STATIC_ROOT = check_perf.STATIC_ROOT, static
+        self.addCleanup(setattr, check_perf, "STATIC_ROOT", self._static)
+        os.makedirs(os.path.join(static, "zz-test"))
+        open(os.path.join(static, "zz-test", "game.html"), "w").write("x")
+        for body, want in (('<script>var e=document.createElement("script");e.src="/js/a.js"</script>', "no version"),
+                           ('<script src="/js/a.js?v=0123456789"></script>', "stale version"),
+                           ('<link href="/css/site.min.css?v=%s" rel="stylesheet"><script>e.src="/js/a.js?v=%s"</script>' % (CSSV, JSV), None)):
+            code, out = self.run_on("game.html", "<html><head></head><body>%s</body></html>" % body)
+            if want:
+                self.assertIn(want, out)
+                self.assertIn("in static/zz-test/game.html", out)
+            else:
+                self.assertNotIn("zz-test/game.html", out)
+
+    def test_icon_sprite_versions(self):
+        os.makedirs(os.path.join(self.pub, "icons", "v"))
+        open(os.path.join(self.pub, "icons", "v", "bulb.svg"), "wb").write(b"<svg/>")
+        v = hashlib.sha256(b"<svg/>").hexdigest()[:10]
+        code, out = self.run_on("a/index.html", page(body='<svg><use href="/icons/v/bulb.svg#bulb"></use></svg>'))
+        self.assertIn("/icons/v/bulb.svg has no version", out)
+        code, out = self.run_on("a/index.html", page(body='<svg><use href="/icons/v/bulb.svg?v=%s#bulb"></use></svg>' % v))
+        self.assertNotIn("bulb.svg", out)
+        # and in a script that builds an icon
+        open(os.path.join(self.pub, "js", "c.js"), "w").write('x.innerHTML=\'<use href="/icons/v/bulb.svg?v=0000000000#bulb">\'')
+        code, out = self.run_on("a/index.html", page())
+        self.assertIn("js/c.js: /icons/v/bulb.svg has a stale version", out)
+
     def test_stale_allowlist_reported(self):
         self.allow = [{"page": "nowhere/*", "asset": "/js/a.js", "reason": "test"}]
         code, out = self.run_on("a/index.html", page())

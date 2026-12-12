@@ -30,7 +30,7 @@ difficulty: "approaching"
 duration: "2 lessons"
 hook: "A flat sheet of paper sags under a single pencil. Fold the same sheet the right way and it holds a pile of coins. The material did not change. The shape did. Which shape is strongest, and why?"
 warmup: "Lay a sheet of paper flat across two books (20 cm gap). Place a pencil on it. It collapses. Now fold the paper. Can you make it support the pencil? What about 10 pencils?"
-seo_title: "The Paper Bridge Challenge: Paper Bridge Experiment (Shape and Strength) | MYP Physics Grades 6–7"
+seo_title: "Paper Bridge Challenge: Shape and Strength (Grades 6–7)"
 seo_description: "Free paper bridge experiment for Grades 6–7: one A4 sheet, a 20 cm gap, no tape. Students explore, then plan and run a fair test of bridge shape. Criterion B and C rubric, answers and a Word pack."
 owner_review: true
 teacher_moves:

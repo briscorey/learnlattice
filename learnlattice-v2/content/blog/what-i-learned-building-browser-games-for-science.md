@@ -3,7 +3,7 @@ title: "What I Learned Building Browser Games for My Science Classes"
 date: 2026-12-11
 description: "I've been building small browser games for my Grade 6 and 7 science classes. Here is what actually made students learn, what was just noise, and the five rules I now follow before I build anything."
 seo_title: "Gamifying Middle School Science: Lessons From Building Classroom Games"
-seo_description: "A science teacher's honest notes on building browser games for Grade 6 and 7: what made students learn, what didn't, and five rules for classroom games that teach."
+seo_description: "A science teacher's honest notes on building browser games for Grades 6 and 7: what made students learn, what did not, and five rules for games that teach."
 pillar: "Craft"
 reading_time: 7
 author: "Corey Zocchi"

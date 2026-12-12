@@ -34,7 +34,7 @@ download_url: ""
 download_label: ""
 game_url: "/games/tectonic-puzzle.html?embed=1"
 seo_title: "Tectonic Puzzle | Free MYP Earth Science Game | Grade 7-9"
-seo_description: "The continents were once joined as Pangaea. Can you put them back together? Drag continental plates to reconstruct the supercontinent using fossil…"
+seo_description: "The continents were once joined as Pangaea. Drag the plates back together using fossil, climate and rock evidence, just as Alfred Wegener did in 1912."
 ---
 
 ## How to Play

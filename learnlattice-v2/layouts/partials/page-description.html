@@ -18,4 +18,10 @@
     {{- $d = printf "%s on LearnLattice: free MYP Mathematics and Science resources for Grades 6–9." .Title -}}
   {{- end -}}
 {{- end -}}
-{{- $d | default site.Params.description -}}
+{{- $d = $d | default site.Params.description -}}
+{{- /* A paginated list (front matter pager:) names its page, so /browse/page/3/ does not repeat /browse/'s description. */ -}}
+{{- with .Params.pager -}}
+  {{- $pg := $.Paginate (partialCached (printf "%s/list.html" .) site .) ($.Params.pager_size | default 48) -}}
+  {{- if gt $pg.PageNumber 1 }}{{ $d = printf "Page %d of %d. %s" $pg.PageNumber $pg.TotalPages $d }}{{ end -}}
+{{- end -}}
+{{- return $d -}}

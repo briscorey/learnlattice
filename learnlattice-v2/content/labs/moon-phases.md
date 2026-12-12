@@ -2,6 +2,7 @@
 title: "Phases of the Moon"
 seo_title: "Moon Phases Virtual Lab: Orbit Model and Lit Fraction | LearnLattice"
 description: "Watch the Moon orbit Earth over 29.5 days. See the orbit from above and the Moon as seen from Earth, record the phase each day and graph how much of the disc is lit."
+seo_description: "Watch the Moon orbit Earth over 29.5 days, from above and from Earth, record the phase each day and graph how much of the disc is lit."
 lab: "moon-phases"
 weight: 28
 grades: ["Grade 6"]

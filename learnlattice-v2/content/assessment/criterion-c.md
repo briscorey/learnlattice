@@ -1,6 +1,7 @@
 ---
 title: "Criterion C: Communicating"
 description: "A plain-language rubric reference for MYP Mathematics Criterion C: what clear mathematical communication looks like at every achievement level, with student examples."
+seo_description: "A plain-language guide to MYP Mathematics Criterion C: what clear mathematical communication looks like at every achievement level, with student examples."
 url: "/assessment/criterion-c/"
 layout: "rubric-card"
 criterion: "C"

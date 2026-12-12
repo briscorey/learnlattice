@@ -2,6 +2,7 @@
 title: "Circles Worksheet Generator (Free, with Answers)"
 seo_title: "Circles Worksheet Generator (Free, with Answers)"
 description: "Free circles worksheet generator for Grades 7–8: radius and diameter, circumference and area of a circle, semicircles and quarter circles, answers in terms of π and the radius back from the area or circumference, at bronze, silver and gold, with an answer key, colourful worked solutions and an online mode that marks as students type."
+seo_description: "Free circles worksheet generator for Grades 7–8: circumference and area, semicircles and answers in terms of π, with worked solutions and answers."
 date: 2026-12-11
 url: "/worksheets/geometry/circles/"
 skill: "circles"

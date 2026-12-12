@@ -2,6 +2,7 @@
 title: "Standard Form Worksheet Generator (Free, with Answers)"
 seo_title: "Standard Form Worksheet Generator (Free, with Answers)"
 description: "Free standard form worksheet generator for Grades 8–9: write large and small numbers in and out of standard form, spot numbers that are not in standard form, fix 23 × 10⁴, put numbers in order, and multiply and divide in standard form with real contexts, at bronze, silver and gold, with an answer key, colourful worked solutions and an online mode that marks as students type."
+seo_description: "Free standard form worksheet generator for Grades 8–9: convert, order, multiply and divide in standard form, with an answer key and worked solutions."
 date: 2026-12-11
 url: "/worksheets/number/standard-form/"
 skill: "standard-form"

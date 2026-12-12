@@ -35,7 +35,7 @@ global-contexts:
   - "Identities and Relationships"
 statement_of_inquiry: "Body systems interact to keep conditions inside the body balanced when our activity changes."
 seo_title: "Heart Rate and Exercise Investigation for Grade 6 | MYP Body Systems"
-seo_description: "Grade 6 body systems investigation: measure pulse at rest, after exercise and during recovery, graph the results and explain how the heart, lungs and muscles work together."
+seo_description: "Grade 6 body systems investigation: measure pulse at rest, after exercise and in recovery, then explain how the heart, lungs and muscles work together."
 teacher_moves:
   - title: "Practise finding the pulse first"
     description: "Give everyone two minutes to find a pulse at the wrist or neck and count for 15 seconds. Students who cannot find it can use a partner's count or a fitness tracker. Counting errors are the biggest source of noise in this lab."

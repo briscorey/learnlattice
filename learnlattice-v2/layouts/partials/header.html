@@ -119,7 +119,7 @@
           <div class="nav-dd-grid{{ if ge (len $items) 6 }} nav-dd-grid--2{{ end }}">
           {{ range $i, $it := $items }}
           <a class="nav-dropdown-item nav-dd-c{{ mod $i 6 }}" href="{{ $it.url }}" tabindex="-1"{{ with $it.color }} style="--dd:{{ . }}"{{ end }}>
-            {{ with $it.icon }}<span class="nav-dd-icon" aria-hidden="true"><svg><use href="/icons/ink.svg#{{ . }}"></use></svg></span>{{ end }}
+            {{ with $it.icon }}<span class="nav-dd-icon" aria-hidden="true"><svg><use href="{{ partialCached "icon-href.html" . . }}"></use></svg></span>{{ end }}
             <span class="nav-dd-text">
               <span class="nav-dropdown-title">{{ $it.title }}</span>
               {{ with $it.description }}<span class="nav-dropdown-copy">{{ partialCached "nav-desc.html" . . }}</span>{{ end }}
