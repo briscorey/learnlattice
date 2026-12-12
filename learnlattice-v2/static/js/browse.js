@@ -17,6 +17,49 @@
   }
   function urlize(s) { return String(s).toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-'); }
 
+  /* Search words (FUN-02, the same rules as static/js/search.js): whole words, or the start of a word once 3+ letters
+     are typed, so "eal" no longer finds "real" or "health". Plural "s" is ignored. A single letter or digit only
+     matches a whole word ("b" finds "Criterion B", not "basalt"); after "criterion" or "grade" it is a filter. */
+  var STOP = ' a an and the of for to in on at by with from or is are how what ';
+  function stem(w) {
+    if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + 'y';
+    return w.length > 3 && /s$/.test(w) && !/(ss|us|is)$/.test(w) ? w.slice(0, -1) : w;
+  }
+  function words(s) { return String(s || '').toLowerCase().replace(/['\u2019]/g, '').split(/[^a-z0-9]+/).filter(Boolean).map(stem); }
+  function query(q) {
+    var raw = String(q || '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean), out = { toks: [], crit: [], grade: '' };
+    for (var i = 0; i < raw.length; i++) {
+      var w = raw[i], nx = raw[i + 1];
+      if (/^(criterion|criteria|crit)$/.test(w) && /^[a-d]$/.test(nx || '')) {
+        while (/^([a-d]|and)$/.test(raw[i + 1] || '')) { i++; if (raw[i] !== 'and') out.crit.push(raw[i].toUpperCase()); }
+      } else if (/^(grade|grades)$/.test(w) && /^\d+$/.test(nx || '')) { out.grade = 'Grade ' + nx; i++; }
+      else if (STOP.indexOf(' ' + w + ' ') < 0) out.toks.push(stem(w));
+    }
+    return out;
+  }
+  /* 2 = whole word, 1 = start of a word, 0 = none */
+  function wordHit(list, w) {
+    var best = 0;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] === w) return 2;
+      if (w.length >= 3 && list[i].lastIndexOf(w, 0) === 0) best = 1;
+    }
+    return best;
+  }
+  function textScore(it, qy) {
+    var s = 0;
+    for (var c = 0; c < qy.crit.length; c++) if (it.crit.indexOf(qy.crit[c]) < 0) return 0;
+    if (qy.grade && it.grades.indexOf(qy.grade) < 0) return 0;
+    for (var j = 0; j < qy.toks.length; j++) {
+      var t = wordHit(it.tw, qy.toks[j]);
+      if (t) { s += t === 2 ? 10 : 7; continue; }
+      t = wordHit(it.ws, qy.toks[j]);
+      if (!t) return 0;
+      s += t === 2 ? 3 : 2;
+    }
+    return s + 1;
+  }
+
   /* Fetch and decode the index once per page: [{title, url, desc, subjects, grades, types, contexts, concepts, tags, crit, diff, text}] */
   function load(src) {
     if (!cache[src]) {
@@ -34,8 +77,9 @@
           it.crit = [];
           it.tags.forEach(function (t) { var m = /^Criterion ([A-D])$/.exec(t); if (m && it.crit.indexOf(m[1]) < 0) it.crit.push(m[1]); });
           it.crit.sort();
-          it.text = [it.title, it.desc, it.subjects.join(' '), it.types.join(' '), it.grades.join(' '), it.tags.join(' '),
-            it.contexts.join(' '), it.concepts.join(' ')].join(' ').toLowerCase();
+          it.tw = words(it.title);
+          it.ws = it.tw.concat(words([it.desc, it.subjects.join(' '), it.types.join(' '), it.grades.join(' '), it.tags.join(' '),
+            it.contexts.join(' '), it.concepts.join(' ')].join(' ')));
           return it;
         });
       });
@@ -111,14 +155,14 @@
       var have = it[field(k)];
       return vals.some(function (v) { return have.indexOf(v) > -1; });
     }
-    /* Any value within a filter, every filter, every search word. skip: leave one filter out (facet counts). */
+    /* Any value within a filter, every filter, every search word (words: a parsed query, or null).
+       skip: leave one filter out (facet counts). */
     function matchesAll(it, words, skip) {
       for (var i = 0; i < KEYS.length; i++) {
         var k = KEYS[i];
         if (k !== skip && state[k].length && !hit(it, k, state[k])) return false;
       }
-      for (var j = 0; j < words.length; j++) if (it.text.indexOf(words[j]) < 0) return false;
-      return true;
+      return !words || textScore(it, words) > 0;
     }
 
     function syncControls() {
@@ -152,7 +196,7 @@
     }
 
     function facetCounts() {
-      var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      var words = state.q ? query(state.q) : null;
       var counts = {};
       KEYS.forEach(function (k) { counts[k] = {}; });
       items.forEach(function (it) {
@@ -217,8 +261,14 @@
         });
         return;
       }
-      var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      var words = state.q ? query(state.q) : null;
       matches = items.filter(function (it) { return matchesAll(it, words, null); });
+      /* With a search, best first: title words, then the rest; the index order breaks ties. */
+      if (words) {
+        var sc = {};
+        matches.forEach(function (it, i) { sc[it.url] = textScore(it, words) * 1e4 - i; });
+        matches.sort(function (a, b) { return sc[b.url] - sc[a.url]; });
+      }
       serverGrid.hidden = true;
       if (pager) pager.hidden = true;
       liveGrid.hidden = matches.length === 0;
