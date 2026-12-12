@@ -89,3 +89,27 @@
   .gl-pill > span:not(.gl-pill-icon):not(.gl-pill-count) { overflow-wrap: anywhere; }
 }
 .gl-pill-icon { flex: none; display: inline-flex; } .gl-pill-icon .ink-icon { width: 20px !important; height: 20px !important; }
+
+/* DES-07: resource cards with ink + wash scenes (partials/resource-card.html, tools/gen_card_art.py).
+   Paper, not a painted thumbnail; no text over the picture; every card in a row the same height with the
+   tags pinned to the bottom. */
+.resources-grid { align-items: stretch !important; }
+.resource-card.rc-inkcard { display: flex !important; flex-direction: column; height: 100%; overflow: hidden; }
+.rc-inkcard .resource-thumb.rc-art { height: auto !important; aspect-ratio: 400 / 150; padding: 8px 10px 0 !important; background: var(--paper, #FBF8F1) !important; border-bottom: 1px dashed var(--border, #E3E7EE); display: block; }
+.rc-inkcard .resource-thumb.rc-art::after { display: none !important; }
+.rc-art .art-card { display: block; width: 100%; height: 100%; color: var(--ink-pen, currentColor); transition: transform .4s cubic-bezier(.22,1,.36,1); }
+.rc-inkcard:hover .art-card { transform: translateY(-2px); }
+.rc-inkcard .resource-body { flex: 1; }
+.rc-inkcard .resource-body-subject { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.rc-type { font-weight: 600; letter-spacing: .02em; text-transform: none; color: var(--ink-muted); }
+.rc-type::before { content: "·"; margin-right: 8px; color: var(--ink-muted); }
+.rc-formula { margin: 0 0 8px !important; padding: 6px 10px; border-left: 3px solid var(--sc, var(--teal)); background: var(--surface-warm, #F6F3EA); border-radius: 0 6px 6px 0; font: 400 .8rem/1.45 'JetBrains Mono', 'Atkinson Hyperlegible', monospace !important; color: var(--ink) !important; flex: none !important; overflow-wrap: anywhere; }
+.rc-inkcard .resource-meta { margin-top: auto; }
+html.dark .rc-inkcard .resource-thumb.rc-art { background: var(--paper, #16201C) !important; border-bottom-color: #334155; }
+html.dark .rc-formula { background: rgba(148,163,184,.1); }
+@media (prefers-reduced-motion: reduce) { .rc-art .art-card { transition: none; } .rc-inkcard:hover .art-card { transform: none; } }
+/* /assessment/: the four criterion cards in one row on wide screens, so D is not left alone */
+@media (min-width: 1100px) { .assess-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+.assess-grid { align-items: stretch; }
+.assess-card { display: flex; flex-direction: column; }
+.assess-card .assess-card-cta { margin-top: auto; }

@@ -173,3 +173,5 @@
 {{ partial "newsletter.html" . }}
 {{ if $more.Get "on" }}<script src="{{ partialCached "asset.html" "/js/browse.js" "/js/browse.js" }}" defer></script>{{ end }}
 {{ end }}
+
+{{ define "head" }}{{ partial "art-css.html" . }}{{ end }}

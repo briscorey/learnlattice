@@ -22,6 +22,25 @@ html.dark .pk--screen-time{--pk-c:#8FD1A8;--pk-c2:#8CBDEB;--pk-w:rgba(143,209,16
 html.dark .pk--fish-lake{--pk-c:#8CBDEB;--pk-c2:#8FD1A8;--pk-w:rgba(140,189,235,.14)}
 html.dark .pk--reaction-rates{--pk-c:#F4A06B;--pk-c2:#F39AC4;--pk-w:rgba(244,160,107,.14)}
 
+/* Resource pages without a summary card (partials/resource-hero.html): one palette per subject or maths branch */
+.pk--s-maths{--pk-c:#1F6FB2;--pk-c2:#7B3FBF;--pk-w:#E3EEF8}
+.pk--s-geometry{--pk-c:#2E7A4C;--pk-c2:#1F6FB2;--pk-w:#DFF3E6}
+.pk--s-statistics{--pk-c:#C0186A;--pk-c2:#1F6FB2;--pk-w:#FCE4F0}
+.pk--s-chemistry{--pk-c:#C2410C;--pk-c2:#0F766E;--pk-w:#FDE9DD}
+.pk--s-biology{--pk-c:#2E7A4C;--pk-c2:#C0186A;--pk-w:#DFF3E6}
+.pk--s-physics{--pk-c:#3F4FB0;--pk-c2:#1F6FB2;--pk-w:#E6E8F8}
+.pk--s-earth{--pk-c:#8A5A2B;--pk-c2:#0F766E;--pk-w:#F4E9DC}
+.pk--s-space{--pk-c:#4338CA;--pk-c2:#A0550C;--pk-w:#E7E5FA}
+.pk--s-ecology{--pk-c:#0F766E;--pk-c2:#2E7A4C;--pk-w:#DDF2EE}
+.pk--s-science{--pk-c:#2E7A4C;--pk-c2:#A0550C;--pk-w:#DFF3E6}
+html.dark .pk--s-maths{--pk-c:#8CBDEB;--pk-c2:#C4A3F0;--pk-w:rgba(140,189,235,.14)}
+html.dark .pk--s-geometry,html.dark .pk--s-biology,html.dark .pk--s-science{--pk-c:#8FD1A8;--pk-c2:#8CBDEB;--pk-w:rgba(143,209,168,.14)}
+html.dark .pk--s-statistics{--pk-c:#F39AC4;--pk-c2:#8CBDEB;--pk-w:rgba(243,154,196,.14)}
+html.dark .pk--s-chemistry{--pk-c:#F4A06B;--pk-c2:#7DD3C0;--pk-w:rgba(244,160,107,.14)}
+html.dark .pk--s-physics,html.dark .pk--s-space{--pk-c:#AAB4F5;--pk-c2:#8CBDEB;--pk-w:rgba(170,180,245,.14)}
+html.dark .pk--s-earth{--pk-c:#E3B68A;--pk-c2:#7DD3C0;--pk-w:rgba(227,182,138,.14)}
+html.dark .pk--s-ecology{--pk-c:#7DD3C0;--pk-c2:#8FD1A8;--pk-w:rgba(125,211,192,.14)}
+
 /* ── Summary card ────────────────────────────────── */
 .pk{position:relative;z-index:1;max-width:1240px;margin:22px auto 0;padding:0 24px;color:var(--pk-ink)}
 .pk *,.pk *::before,.pk *::after{box-sizing:border-box}
@@ -124,6 +143,17 @@ html.dark .pk-card{background:
   .pk-card{box-shadow:none;background:none;border:1px solid #ccc;display:block}
 }
 
+/* Resource hero (no summary card): buttons as <button>, ink icons, the spot figure */
+.pk--res{margin-bottom:26px}
+.pk-btn{font:inherit;cursor:pointer;text-align:left}
+.pk-btn .ink-icon{flex:none;width:26px;height:26px;--icon-accent:var(--pk-c)}
+.pk-chip--level{background:var(--pk-gold-w);color:var(--pk-gold)}
+.pk-visual--spot{position:relative;display:grid;place-items:center;padding:30px 22px 18px;border-radius:22px;background:var(--pk-card);border:1px solid var(--pk-line);
+  box-shadow:7px 7px 0 var(--pk-w)}
+.pk-visual--spot .orn-tape{position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-3deg)}
+.pk-visual--spot .pk-spot{width:100%;max-width:420px;height:auto}
+html.dark .pk-visual--spot{box-shadow:7px 7px 0 var(--pk-w)}
+
 /* ── Mobile: stacked ────────────────────────────── */
 @media (max-width:900px){
   .pk{padding:0 14px;margin-top:14px}
@@ -136,6 +166,10 @@ html.dark .pk-card{background:
   .pk-btn{justify-content:center;width:100%}
   .pk-btn--open{justify-content:space-between}
   .pk-btn--dl{justify-content:flex-start}
+  .pk-visual--spot{padding:22px 14px 12px}
+  .pk-visual--spot .pk-spot{max-width:240px}
+  .pk--res .pk-btn{justify-content:flex-start}
+  .pk--res .pk-btn>svg:last-child:not(.ink-icon){margin-left:auto}
   .pk-full-summary{width:calc(100% - 28px);padding:14px 16px}
   .pk~.eal-panel{width:calc(100% - 28px)}
   .pk-tools{padding:0 14px}

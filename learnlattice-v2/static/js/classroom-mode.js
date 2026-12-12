@@ -44,8 +44,8 @@
                   t.timeline ||
                   (t.teacherMoves && t.teacherMoves.length));
             if (!t || !s) {
-              var i = document.querySelector(".rs-header h1"),
-                n = document.querySelector(".rs-hook, .rs-desc");
+              var i = document.querySelector(".rs-header h1, .pk-title"),
+                n = document.querySelector(".rs-hook, .rs-desc, .pk-lede");
               return (
                 u.push({
                   html:
