@@ -88,7 +88,7 @@ pre, code, kbd, samp { font-family: ui-monospace, Menlo, Consolas, monospace !im
 /* ── Type ──────────────────────────────────────────────────────────────── */
 h1, h2, h3, .section-title, .blog-single-title, .rs-hero-main h1 { font-family: 'Fraunces','Fraunces Fallback','Fraunces Fallback Times', Georgia, serif; letter-spacing: -.02em; }
 h1 { font-weight: 700; } h2, h3 { font-weight: 650; }
-.ll-note, .ll-hand { font-family: 'Caveat', cursive; font-weight: 600; line-height: 1.15; }
+.ll-note, .ll-hand { font-family: 'Caveat', 'Caveat Fallback', cursive; font-weight: 600; line-height: 1.15; }
 
 /* ── Header and footer: ink rules, no colour bars ──────────────────────── */
 nav { background: color-mix(in srgb, var(--paper) 92%, transparent) !important; border-bottom: 1.5px solid var(--ink-pen) !important; }

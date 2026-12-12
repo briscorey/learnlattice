@@ -105,7 +105,7 @@
 .hf-q { overflow-wrap: anywhere; }
 .hf-q.is-typing::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 2px; background: currentColor; vertical-align: -2px; animation: hf-caret .7s steps(1) infinite; }
 @keyframes hf-caret { 50% { opacity: 0; } }
-.hf-a { font: 700 25px/1 'Caveat', cursive; color: var(--wash-pink-ink); transform: rotate(-3deg); white-space: nowrap; }
+.hf-a { font: 700 25px/1 'Caveat', 'Caveat Fallback', cursive; color: var(--wash-pink-ink); transform: rotate(-3deg); white-space: nowrap; }
 .hf-a.is-new { animation: hf-pen .5s ease both; }
 @keyframes hf-pen { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 .hf-sheet-f { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
@@ -178,7 +178,7 @@
 .hf-stats div:nth-child(3) dd { color: var(--wash-green-ink); } .hf-stats div:nth-child(4) dd { color: var(--wash-teal-ink); }
 .hf-stats div:nth-child(5) dd { color: var(--wash-pink-ink); }
 .hf-sub { font: 700 22px var(--se); margin: 0 0 10px; }
-.hf-sub.ll-hand { font: 600 30px/1 'Caveat', cursive; color: var(--wash-pink-ink); }
+.hf-sub.ll-hand { font: 600 30px/1 'Caveat', 'Caveat Fallback', cursive; color: var(--wash-pink-ink); }
 .hf-grades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .hf-grades .hf-sub { grid-column: 1 / -1; margin: 0; }
 .hf-grade { display: grid; justify-items: center; align-content: start; gap: 2px; padding: 10px 8px 14px; border: 2px solid var(--i-); border-radius: 14px;

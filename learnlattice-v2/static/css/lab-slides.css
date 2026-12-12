@@ -97,7 +97,7 @@ body.dk{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:var(--ink
 /* 8 predict */
 .s-predict{text-align:center}
 .s-predict h2{font-size:44px!important;max-width:1080px;margin:0 auto 26px!important}
-.starter{font:600 72px/1.1 'Caveat',cursive;color:var(--c);margin:0 0 34px}
+.starter{font:600 72px/1.1 'Caveat','Caveat Fallback',cursive;color:var(--c);margin:0 0 34px}
 .hint{font-size:24px;color:var(--muted);margin:30px 0 0}
 
 /* 9 meet */
@@ -133,7 +133,7 @@ body.dk{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:var(--ink
 .go-sub{font-size:26px;opacity:.9;margin:0}
 .go-qr{margin:0;padding:22px;border-radius:30px;background:#fff;text-align:center;color:var(--ink);box-shadow:0 26px 60px rgba(0,0,0,.3);transform:rotate(2deg)}
 .go-qr img{width:330px;height:330px;image-rendering:pixelated;display:block}
-.go-qr figcaption{font:700 26px/1 'Caveat',cursive;font-size:34px;margin-top:10px}
+.go-qr figcaption{font:700 26px/1 'Caveat','Caveat Fallback',cursive;font-size:34px;margin-top:10px}
 
 /* 14 plenary */
 .plen{list-style:none;padding:0;margin:0;display:grid;gap:16px}

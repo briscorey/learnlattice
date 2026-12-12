@@ -66,7 +66,7 @@
 
 /* explainer animation under a game */
 .game-visual { max-width: 980px; margin: 36px auto 48px; padding: 0 20px; }
-.game-visual-lead { margin: 0 0 10px; font: 600 26px/1.1 var(--hand, 'Caveat', cursive); color: var(--ink-pen); }
+.game-visual-lead { margin: 0 0 10px; font: 600 26px/1.1 var(--hand, 'Caveat', 'Caveat Fallback', cursive); color: var(--ink-pen); }
 .game-info-toggle .ink-icon { width: 22px; height: 22px; }
 
 /* T03: exemplar level reveal in the student presentation */
