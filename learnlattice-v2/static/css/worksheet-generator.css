@@ -1,6 +1,6 @@
 /* Worksheet generators (/worksheets/). Builds on maths-hub.css (.mh colours, kicker, badges). Screen, dark mode,
    mobile and print (the printed sheet is #ws-print-root, built by static/js/worksheets/engine.js). */
-.ws{--bronze:#B4570C;--bronze-w:#FBEBDC;--silver:#52637A;--silver-w:#E8EDF3;--gold:#A16207;--gold-w:#FDF3C4;
+.ws{--bronze:#934C0A;--bronze-w:#FBEBDC;--silver:#52637A;--silver-w:#E8EDF3;--gold:#A16207;--gold-w:#FDF3C4;
   --ok:#2E7A4C;--ok-w:#DFF3E6;--no:#C0186A;--no-w:#FCE4F0;--hint:#1F6FB2;--hint-w:#E3EEF8;--paper:#fff;--paper-ink:#1F2A2E}
 html.dark .ws{--bronze:#EDB06A;--bronze-w:rgba(237,176,106,.14);--silver:#B9C7D8;--silver-w:rgba(185,199,216,.14);--gold:#F2CC5B;--gold-w:rgba(242,204,91,.14);
   --ok:#8FD1A8;--ok-w:rgba(143,209,168,.14);--no:#F39AC4;--no-w:rgba(243,154,196,.14);--hint:#8CBDEB;--hint-w:rgba(140,189,235,.14)}

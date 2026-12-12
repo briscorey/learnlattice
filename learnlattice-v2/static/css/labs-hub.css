@@ -1,9 +1,9 @@
 /* Virtual Labs hub (/labs/) */
 .lh{
-  --chem:#C0186A; --chem-w:#FCE4F0;
-  --bio:#2E7A4C;  --bio-w:#DFF3E6;
-  --phy:#1F6FB2;  --phy-w:#E3EEF8;
-  --earth:#A0550C;--earth-w:#F7EADB;
+  --chem:#AD1660; --chem-w:#FCE4F0;
+  --bio:#286C43;  --bio-w:#DFF3E6;
+  --phy:#1B63A0;  --phy-w:#E3EEF8;
+  --earth:#934C0A;--earth-w:#F7EADB;
   --lh-ink:#1F2A2E; --lh-muted:#5C6366; --lh-card:#fff; --lh-line:#E2E8E4;
   color:var(--lh-ink); padding-bottom:64px; overflow-x:clip;
 }
@@ -135,7 +135,7 @@ html.dark .lh-chip.is-on{color:#141c26}
 .lh-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
 .lh-crit{display:flex;gap:4px}
 .lh-crit b{font-size:11px;width:22px;height:22px;display:grid;place-items:center;border-radius:6px;color:#fff;background:#7B3FBF}
-.lh-crit .cr-a{background:#1F6FB2}.lh-crit .cr-b{background:#2E7A4C}.lh-crit .cr-c{background:#C27A1E}.lh-crit .cr-d{background:#C0186A}
+.lh-crit .cr-a{background:#1F6FB2}.lh-crit .cr-b{background:#2E7A4C}.lh-crit .cr-c{background:#934C0A}.lh-crit .cr-d{background:#C0186A}
 .lh-open{font-size:14px;font-weight:700;color:var(--c)}
 .lh-empty{text-align:center;padding:40px 16px;font-size:16px;color:var(--lh-muted)}
 .lh-empty button{font:inherit;font-weight:700;color:var(--phy);background:none;border:0;text-decoration:underline;cursor:pointer}

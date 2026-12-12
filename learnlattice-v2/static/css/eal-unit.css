@@ -1,7 +1,7 @@
 /* EAL unit word pages (/eal/<unit>/, layouts/eal/unit.html, js/eal-unit.js).
    --u is the unit colour (data/eal/units.yaml). Tier colours: 3 subject word (purple), 2 everyday word with a
    special meaning (amber), 1 academic word (blue). Printing this page prints only the A4 word mat (bottom of file). */
-.eu{--t3:#7B3FBF;--t2:#B4570C;--t1:#1F6FB2;--eu-r:16px;--eu-card:var(--surface-card,#fff);--eu-ink:var(--ink,#134E4A);--eu-muted:var(--ink-muted,#5f8a82);--eu-line:var(--border,#d5e5e0);
+.eu{--t3:#7B3FBF;--t2:#934C0A;--t1:#1B63A0;--eu-r:16px;--eu-card:var(--surface-card,#fff);--eu-ink:var(--ink,#134E4A);--eu-muted:var(--ink-muted,#5f8a82);--eu-line:var(--border,#d5e5e0);
   --u-soft:color-mix(in srgb,var(--u) 12%,var(--eu-card));--u-wash:color-mix(in srgb,var(--u) 6%,var(--eu-card));--u-deep:color-mix(in srgb,var(--u) 66%,#000);
   position:relative;z-index:1;color:var(--eu-ink);font-size:17px;line-height:1.55}
 html.dark .eu{--t3:#B794F4;--t2:#F6AD55;--t1:#7FB6E8;--u-soft:color-mix(in srgb,var(--u) 22%,var(--eu-card));--u-wash:color-mix(in srgb,var(--u) 10%,var(--eu-card));--u-deep:color-mix(in srgb,var(--u) 55%,#fff)}
