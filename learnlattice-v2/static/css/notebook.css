@@ -168,7 +168,7 @@ html.dark .nb-btn-labs .ink-icon, html.dark .ft-ic .ink-icon { --icon-accent: #F
 .nb-sign { font-size: 34px; margin: 0 !important; }
 html.dark .nb-sticky { background: #E9DF9E; }
 @media (max-width: 860px) {
-  .nb-sticky { flex: none; width: 100%; max-width: 420px; }
+  .nb-sticky { flex: none; width: 100%; max-width: 420px; box-sizing: border-box; }
 }
 
 
