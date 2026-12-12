@@ -158,14 +158,14 @@ html.dark .rs-toolkit-warmup p { color: #1F2A2E !important; }
 
 /* ---------- BLOG LIST: a contents page ---------- */
 .bl-hero { background: transparent !important; border: 0 !important; padding-bottom: 8px !important; }
-.bl-hero-inner { background: var(--surface-card) !important; border: 1.5px solid var(--ink-pen) !important; border-radius: 4px !important; box-shadow: 6px 6px 0 var(--chlorophyll) !important; position: relative; }
+.bl-hero-inner { max-width: 1120px; margin: 0 auto; background: var(--surface-card) !important; border: 1.5px solid var(--ink-pen) !important; border-radius: 4px !important; box-shadow: 6px 6px 0 var(--chlorophyll) !important; position: relative; }
 .bl-hero-kicker { gap: 0 !important; align-items: baseline; flex-wrap: wrap; }
 .bl-hero-kicker > * + *::before { content: '·'; margin: 0 .55em; color: var(--ink-muted); font: 400 14px 'Atkinson Hyperlegible','Atkinson Fallback', sans-serif; }
 .bl-kicker-label { background: none !important; border: 0 !important; padding: 0 !important; font: 600 26px/1 var(--hand) !important; color: var(--phenol) !important; letter-spacing: 0 !important; text-transform: none !important; }
 .bl-hero-title { font-size: clamp(2rem, 4.2vw, 3rem) !important; line-height: 1.06 !important; }
 .bl-hero-cta { display: inline-block; font-weight: 700; color: var(--ink-pen) !important; border-bottom: 2px solid var(--copper); padding-bottom: 2px; }
 .bl-filters { background: none !important; border: 0 !important; }
-.bl-filters-inner { border-bottom: 1.5px solid var(--ink-pen); padding-bottom: 10px !important; }
+.bl-filters-inner { max-width: 1120px; margin: 0 auto; border-bottom: 1.5px solid var(--ink-pen); padding-bottom: 10px !important; }
 .bl-filters-label { font: 600 22px var(--hand) !important; color: var(--ink-pen) !important; text-transform: none !important; letter-spacing: 0 !important; }
 .bl-filter { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 4px 2px !important; margin-right: 14px; font-weight: 700 !important; color: var(--ink-muted) !important; border-bottom: 3px solid transparent !important; }
 .bl-filter.on { color: var(--ink-pen) !important; border-bottom-color: var(--highlighter) !important; }

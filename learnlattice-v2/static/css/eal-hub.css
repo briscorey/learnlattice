@@ -1,12 +1,12 @@
 /* EAL hub pages: /eal/ (hub), /eal/teacher-guide/, /eal/graphic-organizers/, /eal/writing-guides/.
    Root class .eh. Bright, flat, colourful; site fonts and dark mode; prints cleanly on A4 (bottom of file). */
 .eh{
-  --c1:#C0186A; --c1w:#FCE4F0;   /* pink   */
-  --c2:#1F6FB2; --c2w:#E3EEF8;   /* blue   */
-  --c3:#2E7A4C; --c3w:#DFF3E6;   /* green  */
-  --c4:#A0550C; --c4w:#F7EADB;   /* amber  */
+  --c1:#AD1660; --c1w:#FCE4F0;   /* pink   */
+  --c2:#1B63A0; --c2w:#E3EEF8;   /* blue   */
+  --c3:#286C43; --c3w:#DFF3E6;   /* green  */
+  --c4:#934C0A; --c4w:#F7EADB;   /* amber  */
   --c5:#6D3BB8; --c5w:#EEE6FA;   /* purple */
-  --c6:#137F68; --c6w:#DDF3EE;   /* teal   */
+  --c6:#0F6E5A; --c6w:#DDF3EE;   /* teal   */
   --eh-ink:#1F2A2E; --eh-muted:#566065; --eh-card:#fff; --eh-line:#E2E8E4; --eh-soft:#F7F5EF;
   color:var(--eh-ink); padding-bottom:56px; overflow-x:clip; position:relative; z-index:1;
 }
