@@ -80,4 +80,4 @@ html.dark .nav-dd-ws-br small{color:#e2e8f0}
 }
 
 /* Footer column titles are h2 (they follow the page's own h1/h2 content); styled as the old small caps labels */
-.footer-col .footer-h{font-family:inherit;font-size:12px;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:.1em;color:var(--ll-violet,var(--ink-muted));margin:0 0 16px}
+.footer-col .footer-h{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',Georgia,serif;font-size:12px;font-weight:600;line-height:1.7;text-transform:uppercase;letter-spacing:.1em;color:var(--ll-violet,var(--ink-muted));margin:1.33em 0 16px}
