@@ -214,7 +214,7 @@
     var results = el('div', { class: 'lab-results' }, root);
     var tWrap = el('div', { class: 'lab-table-wrap', tabindex: '0', role: 'region', 'aria-label': 'Results table' }, results);
     var tHead = el('div', { class: 'lab-r-head' }, tWrap);
-    el('h3', null, tHead, 'Results');
+    el('h2', null, tHead, 'Results');
     var copyBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet' }, tHead, 'Copy table');
     var clearBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet' }, tHead, 'Clear');
     var table = el('table', { class: 'lab-table' }, tWrap);

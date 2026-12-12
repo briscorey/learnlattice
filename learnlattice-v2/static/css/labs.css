@@ -36,7 +36,8 @@ html.dark .lab{--lab-well:#0b1424;--lab-glass:#8cbdeb;--c1:#8CBDEB}
 .lab-results{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px}
 .lab-table-wrap{max-height:380px;overflow:auto}
 .lab-r-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.lab-r-head h3{margin:0 auto 0 0;font-size:1rem}
+.lab-r-head h2{margin:0 auto 0 0;font-size:1rem}
+.lab-table-wrap .lab-table{display:table!important;overflow:visible!important}
 .lab-table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}
 .lab-table th{position:sticky;top:-12px;background:var(--lab-card);text-align:left;font-size:.75rem;color:var(--lab-muted);border-bottom:2px solid var(--lab-line);padding:6px}
 .lab-table td{padding:5px 6px;border-bottom:1px solid var(--lab-line)}
