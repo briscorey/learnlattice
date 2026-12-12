@@ -92,9 +92,9 @@ html.dark .lh-float{border-color:#263244;background:#263244}
 .lh-browse{max-width:1200px;margin:48px auto 0;padding:0 24px;scroll-margin-top:84px}
 .lh-browse-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
 .lh-browse-head h2{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;font-size:clamp(28px,3vw,38px);letter-spacing:-.02em;margin:0}
-.lh-search{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--lh-card);border:2px solid var(--lh-line);min-width:min(340px,100%);transition:border-color .2s,box-shadow .2s}
+.lh-search{box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--lh-card);border:2px solid var(--lh-line);min-width:min(340px,100%);transition:border-color .2s,box-shadow .2s}
 .lh-search:focus-within{border-color:var(--phy);box-shadow:0 0 0 4px var(--phy-w)}
-.lh-search input{border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:var(--lh-ink);width:100%}
+.lh-search input{border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:var(--lh-ink);width:100%;min-width:0}
 .lh-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
 .lh-chip,.lh-gchip{font:600 14px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;cursor:pointer;border-radius:999px;border:2px solid var(--lh-line);
   background:var(--lh-card);color:var(--lh-ink);transition:transform .15s,background .15s,border-color .15s}
