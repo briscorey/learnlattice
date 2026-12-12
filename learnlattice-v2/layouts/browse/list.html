@@ -38,7 +38,7 @@
     <p><strong>{{ $total }}</strong> free investigations, games and tools. Pick a subject, grade or criterion, or search below.</p>
     <div class="bx-tiles" role="group" aria-label="Quick filters by subject">
       {{- range $s := $subjectOrder }}{{ with index $subjN $s }}
-      <a class="bx-tile bx-s-{{ urlize $s }}" href="{{ partial "term-url.html" (dict "tax" "subjects" "term" $s) }}" data-key="subject" data-value="{{ $s }}"><svg class="ink-icon" aria-hidden="true" focusable="false"><use href="/icons/ink.svg#{{ index $icons $s }}"></use></svg><b>{{ $s }}</b><i>{{ . }}</i></a>
+      <a class="bx-tile bx-s-{{ urlize $s }}" href="{{ partial "term-url.html" (dict "tax" "subjects" "term" $s) }}" data-key="subject" data-value="{{ $s }}"><svg class="ink-icon" aria-hidden="true" focusable="false">{{ $ic := index $icons $s }}<use href="{{ partialCached "icon-href.html" $ic $ic }}"></use></svg><b>{{ $s }}</b><i>{{ . }}</i></a>
       {{- end }}{{ end }}
     </div>
     <div class="bx-tiles bx-tiles--sm" role="group" aria-label="Quick filters by grade and criterion">
