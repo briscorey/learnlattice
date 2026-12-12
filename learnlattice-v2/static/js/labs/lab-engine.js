@@ -233,9 +233,9 @@
     var state, t = 0, running = false, finished = false, speed = 1, lastRec = -1, trial = 0, rows = [], trialKey = null, lastFrame = 0, visible = true, born = performance.now(), lastAmb = 0;
     var pState = null, pRunning = !REDUCED, seed = 1, live = [], lastGraph = 0;
     // Idle policy: animate at full rate while the experiment runs or someone is using the lab,
-    // at IDLE_FPS for a while after that, then stop the loop until the next input.
+    // at about 15 fps for a while after that, then stop the loop until the next input.
     var lastInput = performance.now(), looping = false, lastPart = 0, partDt = 0, csCache = null;
-    var BUSY_MS = 2500, IDLE_MS = 12000, IDLE_GAP = 50;
+    var BUSY_MS = 2500, IDLE_MS = 10000, IDLE_GAP = 66;
     // Lab colours come from CSS variables: read each once, again only after a theme change.
     function styles() {
       if (!csCache) {
@@ -461,15 +461,20 @@
     }
 
     /* ---------- loop ---------- */
+    // CSS animations inside the bench (the spinning lens ring) repaint every frame too: hold them while idle
+    function holdCss(hold) {
+      if (!root.getAnimations) return;
+      root.getAnimations({ subtree: true }).forEach(function (a) { try { if (hold) a.pause(); else if (a.playState === 'paused') a.play(); } catch (e) { /* finished */ } });
+    }
     function wake() {
       lastInput = performance.now();
-      if (!looping && visible) { looping = true; lastFrame = 0; requestAnimationFrame(loop); }
+      if (!looping && visible) { looping = true; lastFrame = 0; holdCss(false); requestAnimationFrame(loop); }
     }
     function loop(now) {
       var dt = Math.min(0.05, (now - (lastFrame || now)) / 1000); lastFrame = now;
       var quiet = now - lastInput, act = timed && running;
       // nothing to animate: let the loop stop (wake() restarts it)
-      if (!visible || (!act && (REDUCED || quiet > IDLE_MS || (!spec.ambient && !pRunning)))) { looping = false; return; }
+      if (!visible || (!act && (REDUCED || quiet > IDLE_MS || (!spec.ambient && !pRunning)))) { looping = false; holdCss(true); return; }
       var gap = act || quiet < BUSY_MS ? 0 : IDLE_GAP;
       if (act) {
         var simDt = Math.min(dt * speed, Math.max(0, spec.maxTime - t));
