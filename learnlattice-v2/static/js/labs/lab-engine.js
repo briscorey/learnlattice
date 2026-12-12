@@ -232,6 +232,19 @@
     /* ---------- state ---------- */
     var state, t = 0, running = false, finished = false, speed = 1, lastRec = -1, trial = 0, rows = [], trialKey = null, lastFrame = 0, visible = true, born = performance.now(), lastAmb = 0;
     var pState = null, pRunning = !REDUCED, seed = 1, live = [], lastGraph = 0;
+    // Idle policy: animate at full rate while the experiment runs or someone is using the lab,
+    // at IDLE_FPS for a while after that, then stop the loop until the next input.
+    var lastInput = performance.now(), looping = false, lastPart = 0, partDt = 0, csCache = null;
+    var BUSY_MS = 2500, IDLE_MS = 12000, IDLE_GAP = 50;
+    // Lab colours come from CSS variables: read each once, again only after a theme change.
+    function styles() {
+      if (!csCache) {
+        var live0 = getComputedStyle(root), memo = {};
+        csCache = { getPropertyValue: function (n) { if (!(n in memo)) memo[n] = live0.getPropertyValue(n); return memo[n]; } };
+      }
+      return csCache;
+    }
+    function restyle() { csCache = null; draw(); drawParticles(0); wake(); }
 
     function currentTrial() {
       var key = JSON.stringify(params);
@@ -333,7 +346,7 @@
     function drawParticles(dt) {
       if (!spec.particles || !pState) return;
       var g = canvas.getContext('2d');
-      var cs = getComputedStyle(root);
+      var cs = styles();
       g.setTransform(DPR, 0, 0, DPR, 0, 0);
       g.fillStyle = cs.getPropertyValue('--lab-well').trim() || '#f4f7fb';
       g.fillRect(0, 0, CW, CH);
@@ -448,9 +461,17 @@
     }
 
     /* ---------- loop ---------- */
+    function wake() {
+      lastInput = performance.now();
+      if (!looping && visible) { looping = true; lastFrame = 0; requestAnimationFrame(loop); }
+    }
     function loop(now) {
       var dt = Math.min(0.05, (now - (lastFrame || now)) / 1000); lastFrame = now;
-      if (visible && timed && running) {
+      var quiet = now - lastInput, act = timed && running;
+      // nothing to animate: let the loop stop (wake() restarts it)
+      if (!visible || (!act && (REDUCED || quiet > IDLE_MS || (!spec.ambient && !pRunning)))) { looping = false; return; }
+      var gap = act || quiet < BUSY_MS ? 0 : IDLE_GAP;
+      if (act) {
         var simDt = Math.min(dt * speed, Math.max(0, spec.maxTime - t));
         // fixed sub-steps keep the model stable at high speed
         var n = Math.max(1, Math.ceil(simDt / 0.02));
@@ -466,8 +487,11 @@
           if (!justRec && ((autoBox && autoBox.checked) || spec.recordOnDone)) record(true);
         }
         draw();
-      } else if (visible && spec.ambient && !REDUCED && now - lastAmb > 33) { lastAmb = now; draw(); }
-      if (visible && pRunning && !REDUCED) drawParticles(dt * (running || !timed ? Math.min(speed, 3) : 1));
+      } else if (spec.ambient && now - lastAmb > Math.max(33, gap)) { lastAmb = now; draw(); }
+      if (pRunning) {
+        partDt += dt;
+        if (now - lastPart >= gap) { lastPart = now; drawParticles(Math.min(0.05, partDt) * (running || !timed ? Math.min(speed, 3) : 1)); partDt = 0; }
+      }
       requestAnimationFrame(loop);
     }
 
@@ -476,6 +500,7 @@
       if (startBtn.textContent === 'Finished') { reset(); }
       running = !running;
       startBtn.textContent = running ? 'Pause' : 'Start'; startBtn.setAttribute('data-icon', running ? '❚❚' : '▶');
+      wake();
       if (running && autoBox && autoBox.checked && lastRec < 0) { lastRec = 0; record(true); }
     });
     if (speedBtn) speedBtn.addEventListener('click', function () {
@@ -536,14 +561,20 @@
     pBtn.addEventListener('click', function () {
       if (REDUCED) { drawParticles(0.6); return; }
       pRunning = !pRunning; pBtn.textContent = pRunning ? 'Pause' : 'Play';
+      wake();
     });
     if (REDUCED) pBtn.textContent = 'Step';
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; lastFrame = 0; }).observe(root);
-    document.addEventListener('visibilitychange', function () { if (document.hidden) visible = false; else { visible = true; lastFrame = 0; } });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) wake(); }).observe(root);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) visible = false; else { visible = true; wake(); } });
+    // any use of the page counts as activity: the lab animates again for a while
+    ['pointerdown', 'keydown', 'input', 'change', 'wheel', 'focusin'].forEach(function (ev) { document.addEventListener(ev, wake, { passive: true }); });
+    root.addEventListener('pointermove', function () { if (performance.now() - lastInput > 250) wake(); }, { passive: true });
+    if (window.MutationObserver) new MutationObserver(restyle).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+    try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyle); } catch (e) { /* old Safari */ }
 
     if (spec.onParams) spec.onParams(params, inputs);
     syncChips(); reset(); drawGraph();
-    requestAnimationFrame(loop);
+    wake();
     root._lab = { record: record, act: doAction, get state() { return state; }, get rows() { return rows; }, reset: reset, params: params, inputs: inputs };
   }
 
