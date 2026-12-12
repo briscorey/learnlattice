@@ -27,7 +27,7 @@ hyphens, so use `index`). This README is skipped by Hugo via `ignoreFiles` in `h
   subject: Science              # Science | Mathematics
   grades: [6, 7]
   colour: "#1D9E75"             # unit accent colour, #RRGGBB
-  icon: "🧪"
+  icon: funnel                  # an ink icon id (static/icons/v/<id>.svg; see /review/art/#icons), not an emoji
   summary: "One plain-English sentence."
   big_idea: "One sentence big idea in simple English."
   links:                        # real pages that use these words; each url must resolve to a content file

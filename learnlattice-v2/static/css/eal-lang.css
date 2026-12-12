@@ -117,3 +117,5 @@ html.dark .eal-panel{box-shadow:none}
 /* the panel under a game (layouts/resources/game.html) */
 .game-eal{max-width:1100px;margin:0 auto;padding:4px 20px 0}
 html[data-eal-lang=zh_hans] .eal-chip,html[data-eal-lang=zh_hant] .eal-chip,html[data-eal-lang=ko] .eal-chip,html[data-eal-lang=ja] .eal-chip{min-height:54px}
+.eal-panel-icon{--icon-accent:var(--eal-c)}.eal-panel-icon .ink-icon{width:32px;height:32px}
+.eal-link .ink-icon{width:22px;height:22px;--icon-accent:var(--eal-c)}

@@ -32,6 +32,14 @@ try:
 except ImportError:  # pragma: no cover
     sys.exit("check_eal: needs PyYAML (pip install pyyaml)")
 
+def _ink_ids(_c={}):
+    """Symbol ids in static/icons/ink.svg (unit icons are drawn with partial icon.html)."""
+    if "ids" not in _c:
+        p = os.path.join(ROOT, "static", "icons", "ink.svg")
+        _c["ids"] = set(re.findall(r'<symbol[^>]* id="([a-z0-9-]+)"', open(p, encoding="utf-8").read())) if os.path.exists(p) else set()
+    return _c["ids"]
+
+
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 MIN_TERMS, MAX_TERMS = 25, 35
@@ -223,6 +231,10 @@ def check(root=ROOT):
         for k in ("title", "icon", "summary", "big_idea"):
             if k in u and (not isinstance(u[k], str) or not u[k].strip()):
                 errors.append("%s: %s must be a non-empty string" % (where, k))
+        if isinstance(u.get("icon"), str) and u["icon"].strip():
+            ids = _ink_ids()
+            if ids and u["icon"] not in ids:
+                errors.append("%s: icon %r must be an ink icon id in static/icons/ink.svg (not an emoji)" % (where, u["icon"]))
         links = u.get("links")
         if "links" in u:
             if not isinstance(links, list) or not links:

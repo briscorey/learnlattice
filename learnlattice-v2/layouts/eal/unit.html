@@ -51,7 +51,7 @@
         </div>
       </div>
       <div class="eu-hero-side">
-        <div class="eu-hero-badge" aria-hidden="true"><span class="eu-hero-icon">{{ $unit.icon }}</span></div>
+        <div class="eu-hero-badge" aria-hidden="true"><span class="eu-hero-icon">{{ partial "icon.html" $unit.icon }}</span></div>
         <ul class="eu-stats" aria-label="Words in this unit">
           <li><strong>{{ len $terms }}</strong> words</li>
           {{- range $tiers }}{{ $n := .n }}<li class="eu-stat-t{{ $n }}"><strong>{{ len (where $terms "tier" $n) }}</strong> {{ lower .short }}{{ if ne (len (where $terms "tier" $n)) 1 }}s{{ end }}</li>{{ end }}
@@ -145,10 +145,10 @@
       </div>
       <div class="eu-games" data-eu-games>
         <div class="eu-tabs" role="tablist" aria-label="Practice games">
-          <button type="button" role="tab" id="eu-tab-flip" aria-controls="eu-game-flip" aria-selected="true" class="eu-tab"><span class="eu-tab-ico" aria-hidden="true">🃏</span>Flip cards</button>
-          <button type="button" role="tab" id="eu-tab-match" aria-controls="eu-game-match" aria-selected="false" tabindex="-1" class="eu-tab"><span class="eu-tab-ico" aria-hidden="true">🖼️</span>Match the picture</button>
-          <button type="button" role="tab" id="eu-tab-sort" aria-controls="eu-game-sort" aria-selected="false" tabindex="-1" class="eu-tab"><span class="eu-tab-ico" aria-hidden="true">🗂️</span>Sort the words</button>
-          <button type="button" role="tab" id="eu-tab-gap" aria-controls="eu-game-gap" aria-selected="false" tabindex="-1" class="eu-tab"><span class="eu-tab-ico" aria-hidden="true">🧩</span>Fill the gap</button>
+          <button type="button" role="tab" id="eu-tab-flip" aria-controls="eu-game-flip" aria-selected="true" class="eu-tab"><span class="eu-tab-ico" aria-hidden="true">{{ partial "icon.html" "cards" }}</span>Flip cards</button>
+          <button type="button" role="tab" id="eu-tab-match" aria-controls="eu-game-match" aria-selected="false" tabindex="-1" class="eu-tab"><span class="eu-tab-ico" aria-hidden="true">{{ partial "icon.html" "picture" }}</span>Match the picture</button>
+          <button type="button" role="tab" id="eu-tab-sort" aria-controls="eu-game-sort" aria-selected="false" tabindex="-1" class="eu-tab"><span class="eu-tab-ico" aria-hidden="true">{{ partial "icon.html" "folder" }}</span>Sort the words</button>
+          <button type="button" role="tab" id="eu-tab-gap" aria-controls="eu-game-gap" aria-selected="false" tabindex="-1" class="eu-tab"><span class="eu-tab-ico" aria-hidden="true">{{ partial "icon.html" "puzzle" }}</span>Fill the gap</button>
         </div>
         <div class="eu-panel" role="tabpanel" id="eu-game-flip" aria-labelledby="eu-tab-flip" data-game="flip"><p class="eu-noscript">Turn on JavaScript to play, or use the word bank above as flash cards: cover the meaning, say it, then check.</p></div>
         <div class="eu-panel" role="tabpanel" id="eu-game-match" aria-labelledby="eu-tab-match" data-game="match" hidden></div>
@@ -173,7 +173,7 @@
       </div>
       <div class="eu-mat" data-eu-mat>
         <div class="eu-mat-top">
-          <div class="eu-mat-title"><span class="eu-mat-icon" aria-hidden="true">{{ $unit.icon }}</span><div><strong>{{ $unit.title }}</strong><span>Word mat · {{ $unit.subject }}{{ with $gradeText }} · {{ . }}{{ end }}</span></div></div>
+          <div class="eu-mat-title"><span class="eu-mat-icon" aria-hidden="true">{{ partial "icon.html" $unit.icon }}</span><div><strong>{{ $unit.title }}</strong><span>Word mat · {{ $unit.subject }}{{ with $gradeText }} · {{ . }}{{ end }}</span></div></div>
           <p class="eu-mat-idea"><b>Big idea:</b> {{ $unit.big_idea }}</p>
           <ul class="eu-mat-key">{{ range $tiers }}<li class="eu-t{{ .n }}"><span class="eu-dot" aria-hidden="true"></span>{{ .name }}</li>{{ end }}</ul>
         </div>
@@ -196,7 +196,7 @@
       </div>
       <div class="eu-teach-grid">
         <div class="eu-tcard eu-tcard-wide">
-          <h3><span aria-hidden="true">⏱️</span> Use it in 5 minutes</h3>
+          <h3><span class="eu-h3-ico" aria-hidden="true">{{ partial "icon.html" "stopwatch" }}</span> Use it in 5 minutes</h3>
           <ol>
             <li>Project the word bank. Pick the 5 to 8 words you need today with the search box or the tier buttons.</li>
             <li>Tap the speaker on each word. Students say it after you, twice.</li>
@@ -206,7 +206,7 @@
           </ol>
         </div>
         <div class="eu-tcard">
-          <h3><span aria-hidden="true">🌅</span> Before the lesson</h3>
+          <h3><span class="eu-h3-ico" aria-hidden="true">{{ partial "icon.html" "sun" }}</span> Before the lesson</h3>
           <ul>
             <li>Pre-teach the subject words (purple chips) the day before, with the picture first and the word second.</li>
             <li>Flag the “special meaning” words (amber chips) out loud: “You know this word. In {{ $subjWord }} it means something else.”</li>
@@ -214,7 +214,7 @@
           </ul>
         </div>
         <div class="eu-tcard">
-          <h3><span aria-hidden="true">🔬</span> During the lesson</h3>
+          <h3><span class="eu-h3-ico" aria-hidden="true">{{ partial "icon.html" "teacher" }}</span> During the lesson</h3>
           <ul>
             <li>Point at the word mat each time you use a key word. Ask students to point too.</li>
             <li>Ask for the word, not a sentence: “Which word is this?” Then build up: “Use it with because.”</li>
@@ -222,7 +222,7 @@
           </ul>
         </div>
         <div class="eu-tcard">
-          <h3><span aria-hidden="true">🌙</span> After the lesson</h3>
+          <h3><span class="eu-h3-ico" aria-hidden="true">{{ partial "icon.html" "moon" }}</span> After the lesson</h3>
           <ul>
             <li>Two minutes of “Sort the words” as an exit task: can they tell the three kinds of word apart?</li>
             <li>Students tick the words they can now explain on their word mat.</li>
@@ -230,7 +230,7 @@
           </ul>
         </div>
         <div class="eu-tcard eu-tcard-wide eu-fade">
-          <h3><span aria-hidden="true">🪜</span> Fading the scaffolds</h3>
+          <h3><span class="eu-h3-ico" aria-hidden="true">{{ partial "icon.html" "ladder" }}</span> Fading the scaffolds</h3>
           <ol class="eu-fade-steps">
             <li><b>Week 1</b><span>Full support: pictures, home-language column on the word mat, read-aloud.</span></li>
             <li><b>Week 2</b><span>English word mat. Home language only on demand, one word at a time.</span></li>
@@ -241,10 +241,10 @@
         </div>
       </div>
       <div class="eu-more" role="navigation" aria-label="More EAL support">
-        <a href="/eal/"><span aria-hidden="true">🧭</span> All EAL support</a>
-        <a href="/eal/sentence-frames/"><span aria-hidden="true">💬</span> Sentence frames</a>
-        {{- range where site.Pages "RelPermalink" "/eal/teacher-guide/" }}<a href="/eal/teacher-guide/"><span aria-hidden="true">📘</span> EAL teacher guide</a>{{ end }}
-        {{- range (partial "eal/unit-list.html" .) }}{{ if ne .id $id }}<a href="/eal/{{ .id }}/" style="--u:{{ .colour | safeCSS }}"><span aria-hidden="true">{{ .icon }}</span> {{ .title }} words</a>{{ end }}{{ end }}
+        <a href="/eal/">{{ partial "icon.html" "compass" }} All EAL support</a>
+        <a href="/eal/sentence-frames/">{{ partial "icon.html" "speech" }} Sentence frames</a>
+        {{- range where site.Pages "RelPermalink" "/eal/teacher-guide/" }}<a href="/eal/teacher-guide/">{{ partial "icon.html" "book" }} EAL teacher guide</a>{{ end }}
+        {{- range (partial "eal/unit-list.html" .) }}{{ if ne .id $id }}<a href="/eal/{{ .id }}/" style="--u:{{ .colour | safeCSS }}">{{ partial "icon.html" .icon }} {{ .title }} words</a>{{ end }}{{ end }}
       </div>
     </div>
   </section>

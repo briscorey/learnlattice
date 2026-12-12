@@ -13,7 +13,7 @@
 <aside class="eal-panel" id="eal-support" aria-labelledby="eal-support-h" data-eal-skip{{ with $c }} style="{{ printf "--eal-c:%s" . | safeCSS }}"{{ end }}>
   <div class="eal-panel-head">
     <div class="eal-panel-title">
-      <span class="eal-panel-icon" aria-hidden="true">{{ (index $m.units 0).icon }}</span>
+      <span class="eal-panel-icon" aria-hidden="true">{{ partial "icon.html" (index $m.units 0).icon }}</span>
       <h2 id="eal-support-h">Language support<small>{{ range $i, $u := $m.units }}{{ if $i }} · {{ end }}{{ with $u.url }}<a href="{{ . }}">{{ $u.title }} words</a>{{ else }}{{ $u.title }} words{{ end }}{{ end }}</small></h2>
     </div>
     {{ partial "eal/lang-switch.html" $p }}
@@ -29,13 +29,13 @@
   </div>
   <div class="eal-panel-foot">
     {{- range $u := $m.units }}
-    {{- with $u.url }}<a class="eal-link" href="{{ . }}"><span aria-hidden="true">📖</span> All {{ $u.title }} words</a>{{ end }}
-    {{- $mat := printf "/downloads/eal/%s-word-mat.docx" .id }}{{ if fileExists (printf "static%s" $mat) }}<a class="eal-link" href="{{ $mat }}" download><span aria-hidden="true">🖨️</span> Word mat ({{ .title }}, Word)</a>{{ end }}
+    {{- with $u.url }}<a class="eal-link" href="{{ . }}">{{ partial "icon.html" "book" }} All {{ $u.title }} words</a>{{ end }}
+    {{- $mat := printf "/downloads/eal/%s-word-mat.docx" .id }}{{ if fileExists (printf "static%s" $mat) }}<a class="eal-link" href="{{ $mat }}" download>{{ partial "icon.html" "printer" }} Word mat ({{ .title }}, Word)</a>{{ end }}
     {{- end }}
-    {{- with $p.Params.pack_docx }}{{ $e := replace . ".docx" "-eal.docx" }}{{ if fileExists (printf "static/%s" (strings.TrimPrefix "/" $e)) }}<a class="eal-link" href="{{ $e }}" download><span aria-hidden="true">📝</span> EAL version of this task (Word)</a>{{ end }}{{ end }}
+    {{- with $p.Params.pack_docx }}{{ $e := replace . ".docx" "-eal.docx" }}{{ if fileExists (printf "static/%s" (strings.TrimPrefix "/" $e)) }}<a class="eal-link" href="{{ $e }}" download>{{ partial "icon.html" "note" }} EAL version of this task (Word)</a>{{ end }}{{ end }}
     {{- $subj := "science" }}{{ with index $m.units 0 }}{{ if eq (lower (.subject | default "")) "mathematics" }}{{ $subj = "maths" }}{{ end }}{{ end }}
-    <a class="eal-link" href="/eal/sentence-frames/?subject={{ $subj }}"><span aria-hidden="true">💬</span> Sentence frames</a>
-    <a class="eal-link" href="/eal/"><span aria-hidden="true">🌏</span> EAL support</a>
+    <a class="eal-link" href="/eal/sentence-frames/?subject={{ $subj }}">{{ partial "icon.html" "speech" }} Sentence frames</a>
+    <a class="eal-link" href="/eal/">{{ partial "icon.html" "globe" }} EAL support</a>
   </div>
 </aside>
 {{- end -}}
