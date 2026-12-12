@@ -212,7 +212,7 @@
     var fsBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet', 'data-icon': '⛶', title: 'Full screen, for projecting to the class' }, tools, 'Full screen');
 
     var results = el('div', { class: 'lab-results' }, root);
-    var tWrap = el('div', { class: 'lab-table-wrap' }, results);
+    var tWrap = el('div', { class: 'lab-table-wrap', tabindex: '0', role: 'region', 'aria-label': 'Results table' }, results);
     var tHead = el('div', { class: 'lab-r-head' }, tWrap);
     el('h3', null, tHead, 'Results');
     var copyBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet' }, tHead, 'Copy table');
