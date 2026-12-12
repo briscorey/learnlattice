@@ -2,7 +2,7 @@
    (layouts/partials/eal/frames-for.html). Tier colours fade the support: 1 full frame (solid), 2 starter
    (lighter, dashed), 3 word box (outline, dotted). Uses the site variables, so dark mode follows html.dark. */
 .ef,.efp{--t1:#7B3FBF;--t2:#1F6FB2;--t3:#1D9E75;--ef-card:var(--surface-card,#fff);--ef-ink:var(--ink,#134E4A);--ef-muted:var(--ink-muted,#5f8a82);--ef-line:var(--border,#d5e5e0);--ef-r:16px}
-html.dark .ef,html.dark .efp{--t1:#B48AE8;--t2:#6AAAE0;--t3:#4CC9A0}
+html.dark .ef,html.dark .efp{--t1:#C9A9F0;--t2:#6AAAE0;--t3:#4CC9A0}
 .ef{position:relative;z-index:1;color:var(--ef-ink)}
 .ef *,.efp *{box-sizing:border-box}
 .ef-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
@@ -62,7 +62,7 @@ html.dark .ef-step-label i{background:var(--t2);color:#0f172a}
 .ef-chip{--c:#1F6FB2;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 13px;border-radius:999px;border:2px solid color-mix(in srgb,var(--c) 45%,var(--ef-line));background:var(--ef-card);color:var(--ef-ink);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .ef-chip b{display:grid;place-items:center;min-width:24px;height:24px;border-radius:7px;background:var(--c);color:#fff;font-size:.8rem}
 .ef-chip:hover{border-color:var(--c)}
-.ef-chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 6px 14px -8px var(--c)}
+.ef-chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 6px 14px -8px var(--c)}html.dark .ef-chip-term[aria-pressed=true]{color:#0f172a}
 .ef-chip[aria-pressed=true] b{background:rgba(255,255,255,.25)}
 .ef-chip[hidden]{display:none}
 .ef-chip-term{--c:var(--ef-ink)}

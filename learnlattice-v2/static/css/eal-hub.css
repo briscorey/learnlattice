@@ -1,12 +1,12 @@
 /* EAL hub pages: /eal/ (hub), /eal/teacher-guide/, /eal/graphic-organizers/, /eal/writing-guides/.
    Root class .eh. Bright, flat, colourful; site fonts and dark mode; prints cleanly on A4 (bottom of file). */
 .eh{
-  --c1:#C0186A; --c1w:#FCE4F0;   /* pink   */
-  --c2:#1F6FB2; --c2w:#E3EEF8;   /* blue   */
-  --c3:#2E7A4C; --c3w:#DFF3E6;   /* green  */
-  --c4:#A0550C; --c4w:#F7EADB;   /* amber  */
+  --c1:#AD1660; --c1w:#FCE4F0;   /* pink   */
+  --c2:#1B63A0; --c2w:#E3EEF8;   /* blue   */
+  --c3:#286C43; --c3w:#DFF3E6;   /* green  */
+  --c4:#934C0A; --c4w:#F7EADB;   /* amber  */
   --c5:#6D3BB8; --c5w:#EEE6FA;   /* purple */
-  --c6:#137F68; --c6w:#DDF3EE;   /* teal   */
+  --c6:#0F6E5A; --c6w:#DDF3EE;   /* teal   */
   --eh-ink:#1F2A2E; --eh-muted:#566065; --eh-card:#fff; --eh-line:#E2E8E4; --eh-soft:#F7F5EF;
   color:var(--eh-ink); padding-bottom:56px; overflow-x:clip; position:relative; z-index:1;
 }
@@ -39,6 +39,8 @@ html.dark .eh{
     linear-gradient(135deg,#FFF8EE,#F1F7FD);
   border:1px solid rgba(31,111,178,.12)}
 .eh-hero.eh-wrap{padding-left:48px;padding-right:48px;max-width:1200px}
+/* No body margin any more (DES-01): keep the hero off the window edges where it is wider than the window */
+@media (max-width:1330px){.eh-hero.eh-wrap{margin-left:12px;margin-right:12px}}
 html.dark .eh-hero{background:
     radial-gradient(circle at 10% 15%,rgba(243,154,196,.14),transparent 40%),
     radial-gradient(circle at 92% 10%,rgba(140,189,235,.16),transparent 44%),
@@ -83,7 +85,7 @@ html.dark .eh-hero{background:
 .eh-mock-label{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--eh-muted);margin-bottom:8px}
 .eh-mock-steps{display:flex;gap:6px;margin-top:10px}
 .eh-mock-steps span{flex:1;text-align:center;font-size:11.5px;font-weight:700;padding:5px 4px;border-radius:999px;background:var(--eh-soft);color:var(--eh-muted)}
-.eh-mock-steps span.on{background:var(--c5);color:#fff}
+.eh-mock-steps span.on{background:var(--c5);color:#fff}html.dark .eh-mock-steps span.on{color:#141c26}
 .eh-mock-sort{right:0;bottom:18px;width:44%;padding:14px 16px;transform:rotate(-1.5deg);border-bottom:8px solid var(--c4);z-index:4;animation:ehFloat 7s ease-in-out -4.6s infinite}
 .eh-mock-tiles{display:flex;flex-wrap:wrap;gap:6px}
 .eh-mock-tiles span{padding:6px 12px;border-radius:10px;font-weight:700;font-size:14px}
@@ -172,7 +174,7 @@ html.dark .eh-unit-big span{color:var(--uc2)}
 .eh-w-pic svg{width:100%;height:100%}
 .eh-w-txt{display:flex;flex-direction:column;min-width:0;flex:1}
 .eh-w-term{font-weight:700;font-size:14px;line-height:1.2;overflow-wrap:break-word;hyphens:auto}
-.eh-gl{display:none;font-size:13px;color:var(--uc,var(--c2));line-height:1.25}
+.eh-gl{display:none;font-size:13px;color:var(--uc,var(--c2));line-height:1.25}html.dark .eh-gl{color:var(--uc2,var(--uc,var(--c2)))}
 [data-eh-lang="zh_hans"] .eh-gl[data-l="zh_hans"],[data-eh-lang="zh_hant"] .eh-gl[data-l="zh_hant"],
 [data-eh-lang="ko"] .eh-gl[data-l="ko"],[data-eh-lang="ja"] .eh-gl[data-l="ja"]{display:block}
 .eh-say{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:none;background:var(--eh-card);color:var(--eh-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
@@ -433,11 +435,11 @@ html.dark .eh-org-sheet{border-color:#334155}
 .eh-org-name{display:flex;gap:10px;align-items:flex-end;font-size:13px;font-weight:700;margin-bottom:14px}
 .eh-org-name .eh-line{flex:1;height:20px}
 .eh-line-in{display:inline-block;width:120px;height:16px;vertical-align:bottom}
-.go-hint{font-size:12.5px;color:#7A8580;font-style:italic}
+.go-hint{font-size:12.5px;color:#5C6366;font-style:italic}
 .go-frame{margin-top:14px!important;font-size:14.5px;line-height:1.7;padding:10px 14px;border-radius:12px;background:var(--pw);border-left:4px solid var(--pc)}
 html.dark .eh-org-sheet .go-frame{background:#F3F6F4}
 .go-frame b{color:var(--pc)}
-html.dark .eh-org-sheet .go-frame b{color:#1F2A2E}
+html.dark .eh-org-sheet .go-frame b,html.dark .eh-org-sheet .go-seq li b{color:#1F2A2E}
 /* frayer */
 .go-frayer{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:170px 170px;border:2.5px solid var(--pc);border-radius:16px;overflow:hidden}
 .go-frayer .go-q{padding:12px 14px;border:1.5px solid color-mix(in srgb,var(--pc) 40%,transparent)}

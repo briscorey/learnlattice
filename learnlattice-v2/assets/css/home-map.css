@@ -23,7 +23,7 @@ html.dark .hm { --sea: color-mix(in srgb, var(--wash-blue) 34%, var(--card)); }
 .hm-item { display: flex; align-items: flex-start; gap: 12px; padding: 7px 10px; border-radius: 12px; color: var(--pen); text-decoration: none;
   border: 1.5px solid transparent; transition: background-color .2s, border-color .2s, transform .2s; }
 .hm-item b { font-family: 'Fraunces', serif; font-weight: 650; font-size: 17px; }
-.hm-item small { font: 600 18px/1 'Caveat', cursive; color: var(--tone-ink); margin-left: 4px; white-space: nowrap; }
+.hm-item small { font: 600 18px/1 'Caveat', cursive; color: color-mix(in srgb, var(--tone-ink) 70%, var(--pen)); margin-left: 4px; white-space: nowrap; }
 .hm-say { display: block; font-size: 14px; line-height: 1.4; color: var(--muted); }
 .hm-n { flex: none; width: 28px; height: 28px; margin-top: 1px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--pen);
   background: var(--tone); font: 700 italic 14px 'Fraunces', serif; box-shadow: 2px 2px 0 var(--pen); }

@@ -39,7 +39,7 @@
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"></noscript>
   {{ end }}
   {{ block "head" . }}{{ end }}
-  <script>try{if(localStorage.getItem('ll-dark')==='1')document.documentElement.classList.add('dark')}catch(e){}</script>
+  <script>(function(){try{var d=localStorage.getItem('ll-dark');if(d==='1'||(d===null&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}})()</script>
 </head>
 <body{{ with .Params.body_class }} class="{{ . }}"{{ end }}{{ if eq .Section "resources" }}{{ with .Params.subjects }} data-subject="{{ index . 0 | urlize }}"{{ end }}{{ else if eq .Section "games" }} data-subject="games"{{ end }}>
   <a href="#main-content" class="skip-link">Skip to main content</a>

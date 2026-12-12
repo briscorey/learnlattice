@@ -1,9 +1,10 @@
 /* Worksheet generators (/worksheets/). Builds on maths-hub.css (.mh colours, kicker, badges). Screen, dark mode,
    mobile and print (the printed sheet is #ws-print-root, built by static/js/worksheets/engine.js). */
-.ws{--bronze:#B4570C;--bronze-w:#FBEBDC;--silver:#52637A;--silver-w:#E8EDF3;--gold:#A16207;--gold-w:#FDF3C4;
+.ws{--bronze:#934C0A;--bronze-w:#FBEBDC;--silver:#52637A;--silver-w:#E8EDF3;--gold:#A16207;--gold-w:#FDF3C4;
   --ok:#2E7A4C;--ok-w:#DFF3E6;--no:#C0186A;--no-w:#FCE4F0;--hint:#1F6FB2;--hint-w:#E3EEF8;--paper:#fff;--paper-ink:#1F2A2E}
 html.dark .ws{--bronze:#EDB06A;--bronze-w:rgba(237,176,106,.14);--silver:#B9C7D8;--silver-w:rgba(185,199,216,.14);--gold:#F2CC5B;--gold-w:rgba(242,204,91,.14);
   --ok:#8FD1A8;--ok-w:rgba(143,209,168,.14);--no:#F39AC4;--no-w:rgba(243,154,196,.14);--hint:#8CBDEB;--hint-w:rgba(140,189,235,.14)}
+html.dark .ws .newsletter-cta{--paper:#1E2A26}
 .ws-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 .ws .breadcrumbs{margin:22px 0 12px;padding:0;background:none;border:0;box-shadow:none}
 .ws-m{font-family:'Fraunces',Georgia,serif;font-variant-numeric:lining-nums;white-space:nowrap}
@@ -203,7 +204,7 @@ html.dark .ws-check{color:#141c26}
 .ws-pack{margin-top:22px;padding:22px 24px;border-radius:22px;background:linear-gradient(135deg,var(--frac-w),var(--alg-w));border:2px solid var(--frac)}
 .ws-pack h3{font-family:'Fraunces',serif;font-size:24px;margin:10px 0 6px}
 .ws-pack p{margin:0 0 14px;color:var(--mh-muted)}
-.ws .newsletter-cta{margin-top:56px}
+.ws .newsletter-cta{margin:56px max(12px,calc(50% - 600px))}
 
 /* ── Hub ───────────────────────────────────────── */
 .ws-hub-sec{margin-top:44px}
@@ -251,11 +252,12 @@ html.dark .ws-how li::before{color:#141c26}
 }
 @media (prefers-reduced-motion:reduce){.ws-card,.ws-rel,.ws-btn,.ws-lvbtn,.ws-online-link{transition:none}}
 
-/* ── Print: only the sheets built into #ws-print-root ── */
+/* ── Print: only the sheets built into #ws-print-root (generator pages; online pages have none and print as they are) ── */
 #ws-print-root{display:none}
 @media print{
-  body>*:not(#ws-print-root){display:none!important}
+  body:has(#ws-print-root)>*:not(#ws-print-root){display:none!important}
   html,body{background:#fff!important}
+  .ws-score,.ws-on-tools,.ws-on-foot{display:none!important}
   #ws-print-root{display:block;color:#000}
   #ws-print-root .ws-sheet{--u:10pt;padding:0;min-height:236mm;break-after:page;page-break-after:always;color:#000}
   #ws-print-root .ws-sheet:last-child{break-after:auto;page-break-after:auto}

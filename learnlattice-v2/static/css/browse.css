@@ -56,6 +56,7 @@
 .bx-gt:hover, .bx-ct:hover { box-shadow: 4px 4px 0 var(--gx, var(--cx)); }
 .bx-gt.is-on { background: var(--gx); color: #fff; }
 .bx-ct.is-on { background: var(--cx); color: #fff; }
+html.dark .bx-ct:not(.is-on) { color: color-mix(in srgb, var(--cx) 45%, #fff); }
 .bx-gt.is-on i, .bx-ct.is-on i { background: rgba(255, 255, 255, .25); }
 
 /* ── Filters: links that act as checkboxes with JavaScript ── */
@@ -93,7 +94,7 @@ html:not(.no-js) .bx-box { display: inline-block; }
 }
 .bx-band .ink-icon { width: 20px; height: 20px; color: #fff; --icon-accent: #fde68a; }
 .bx-subj { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bx-type { padding: 2px 8px; border-radius: 99px; background: rgba(255, 255, 255, .22); letter-spacing: .02em; text-transform: none; font-weight: 600; white-space: nowrap; }
+.bx-type { padding: 2px 8px; border-radius: 99px; background: rgba(0, 0, 0, .22); letter-spacing: .02em; text-transform: none; font-weight: 600; white-space: nowrap; }
 .bx-card h3 { font-size: 1.02rem !important; margin-bottom: 6px; }
 .bx-card p { font-size: .8rem; color: var(--ink-muted); line-height: 1.5; flex: 1; margin-bottom: 12px;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

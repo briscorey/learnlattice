@@ -10,24 +10,24 @@
   --paper: #FBF6EC; --paper-deep: #F4ECDC; --ink-pen: #1F2A2E; --pencil: #5C6366;
   --grid-line: rgba(31, 111, 178, .07); --highlighter: #FFE45C;
   /* four lab colours: all pass 4.5:1 on paper */
-  --copper: #1F6FB2; --chlorophyll: #2E7A4C; --iodine: #A0550C; --phenol: #C0186A;
+  --copper: #1B63A0; --chlorophyll: #286C43; --iodine: #934C0A; --phenol: #AD1660;
 
   /* remap the old tokens so every page picks the system up */
   --ink: #1F2A2E; --ink-deep: #141C1F; --ink-light: #33403F; --ink-muted: #5C6366;
   --surface: #FBF6EC; --surface-warm: #F4ECDC; --surface-card: #FFFFFF;
-  --teal: #1F6FB2; --teal-deep: #17588F; --teal-bright: #2F7FC4; --teal-light: #DCEAF6; --teal-wash: #EAF2FA;
-  --sky: #1F6FB2; --sky-light: #DCEAF6;
-  --amber: #A0550C; --amber-warm: #B9661A; --amber-light: #F6E7D4;
-  --rose: #C0186A; --rose-light: #F7DCE8;
+  --teal: #1B63A0; --teal-deep: #17588F; --teal-bright: #2F7FC4; --teal-light: #DCEAF6; --teal-wash: #EAF2FA;
+  --sky: #1B63A0; --sky-light: #DCEAF6;
+  --amber: #934C0A; --amber-warm: #B9661A; --amber-light: #F6E7D4;
+  --rose: #AD1660; --rose-light: #F7DCE8;
   --border: #D9CFBE; --border-hover: #B9AC95;
   --radius: 4px; --radius-sm: 3px;
   --shadow-sm: 0 1px 2px rgba(31, 42, 46, .08); --shadow-md: 0 4px 10px rgba(31, 42, 46, .10);
   --shadow-lg: 0 8px 20px rgba(31, 42, 46, .12); --shadow-hover: 0 10px 24px rgba(31, 42, 46, .14);
 
-  --ll-teal: #1F6FB2; --ll-sky: #1F6FB2; --ll-indigo: #1F6FB2;
-  --ll-lime: #2E7A4C; --ll-sun: #A0550C; --ll-violet: #C0186A; --ll-pink: #C0186A; --ll-coral: #C0186A;
-  --crit-a: #1F6FB2; --crit-b: #2E7A4C; --crit-c: #A0550C; --crit-d: #C0186A;
-  --ll-good: #2E7A4C; --ll-bad: #B3261E; --ll-rainbow: var(--ink-pen);
+  --ll-teal: #1B63A0; --ll-sky: #1B63A0; --ll-indigo: #1B63A0;
+  --ll-lime: #286C43; --ll-sun: #934C0A; --ll-violet: #AD1660; --ll-pink: #AD1660; --ll-coral: #AD1660;
+  --crit-a: #1B63A0; --crit-b: #286C43; --crit-c: #934C0A; --crit-d: #AD1660;
+  --ll-good: #286C43; --ll-bad: #B3261E; --ll-rainbow: var(--ink-pen);
 }
 
 /* Blackboard dark mode: green-black board, chalk ink */
@@ -45,6 +45,33 @@ html.dark {
   --crit-a: #8CBDEB; --crit-b: #8FD1A8; --crit-c: #EDB06A; --crit-d: #F39AC4;
   --ll-good: #8FD1A8; --ll-bad: #F4A49E; --ll-rainbow: var(--ink-pen);
 }
+
+/* Dark-mode contrast for shared components (audit A11Y-01, DES-04, DES-10): text on a filled light accent is
+   dark ink (--on-accent); hard-coded light-mode colours map to the chalk palette. */
+html.dark { --on-accent: #14201C; }
+.related-resources h2, .related-title { color: var(--ink); }
+.related-meta { color: var(--ink-muted); }
+.related-subject, html.dark .subj-subnav-link.active, html.dark .resource-list-label { color: var(--teal); }
+.rs-related-games h3, html.dark .nav-link.active, html.dark .er-card-type { color: var(--rose); }
+html.dark :is(.resource-tag, .blog-card-tag, .nav-search kbd, .resource-list-type) { color: #CBD5E1 !important; }
+html.dark :is(.filter-pill.active, .cb-pill.active, .bl-filter.on, .ab-btn.sel, .prac-filter-active, .vocab-filter.active, .rs-tk-tabs-sidebar .rs-tk-tab.active) { background: var(--teal) !important; border-color: var(--teal) !important; color: var(--on-accent) !important; }
+html.dark .resource-thumb .formula { background: #1E293B; color: var(--teal); }
+html.dark :is(.tn-myth, .tn-diff-exceeding .tn-diff-label) { color: var(--ll-bad); }
+html.dark :is(.tn-truth, .tn-diff-approaching .tn-diff-label) { color: var(--ll-good); }
+html.dark .tn-diff-meeting .tn-diff-label { color: var(--amber); }
+html.dark .newsletter-fine { opacity: 1; }
+.abn .nb-sticky h2 { color: #1F2A2E; }
+html.dark .nb-sticky a { color: #17588F; }
+html.dark :is(.ll-update-badge, .ll-update-date) { color: var(--on-accent); }
+html.dark .ll-crit { color: color-mix(in srgb, var(--c) 70%, #fff); }
+html.dark .subj-pill-count { opacity: 1; }
+/* per-card accents set inline in light-mode hues: lighten them on the board */
+.prac-card-subject, .prac-card-cta { color: var(--prac-accent); }
+html.dark :is(.prac-card-subject, .prac-card-cta) { color: color-mix(in srgb, var(--prac-accent) 45%, #fff); }
+html.dark .assess-card :is(h2, .assess-card-cta) { color: color-mix(in srgb, var(--ac, var(--teal)) 45%, #fff); }
+html.dark .er-card-cta { color: color-mix(in srgb, var(--ec, var(--teal)) 45%, #fff); }
+html.dark .rubric-level-num { color: color-mix(in srgb, var(--rc) 45%, #fff); }
+html.dark .sd-path-count { color: color-mix(in srgb, var(--path-color, var(--teal)) 45%, #fff); }
 
 /* ── Paper ─────────────────────────────────────────────────────────────── */
 html, body { background-color: var(--paper); }
@@ -141,7 +168,7 @@ html.dark .nb-btn-labs .ink-icon, html.dark .ft-ic .ink-icon { --icon-accent: #F
 .nb-sign { font-size: 34px; margin: 0 !important; }
 html.dark .nb-sticky { background: #E9DF9E; }
 @media (max-width: 860px) {
-  .nb-sticky { flex: none; width: 100%; max-width: 420px; }
+  .nb-sticky { flex: none; width: 100%; max-width: 420px; box-sizing: border-box; }
 }
 
 

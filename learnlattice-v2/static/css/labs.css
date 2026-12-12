@@ -1,7 +1,7 @@
 /* LearnLattice virtual labs */
 .lab{--lab-well:#f4f7fb;--lab-glass:#7aa6c9;--lab-ink:var(--ink,#134E4A);--lab-muted:var(--ink-muted,#5f8a82);--lab-card:var(--surface-card,#fff);--lab-line:var(--border,#d5e5e0);--lab-accent:var(--teal,#1F6FB2);
   display:grid;gap:14px;color:var(--lab-ink);font-family:'Atkinson Hyperlegible','Atkinson Fallback',sans-serif}
-html.dark .lab{--lab-well:#0b1424;--lab-glass:#8cbdeb}
+html.dark .lab{--lab-well:#0b1424;--lab-glass:#8cbdeb;--c1:#8CBDEB}
 .lab-top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px}
 .lab-bench,.lab-particles,.lab-graph,.lab-table-wrap{margin:0;background:var(--lab-card);border:1px solid var(--lab-line);border-radius:12px;padding:12px}
 .lab-bench svg{display:block;width:100%;height:auto}
@@ -105,7 +105,7 @@ html.dark .lm-steps button[aria-selected=true]{background:#1d2c44}
 .lm-steps button[aria-selected=true] b{background:#1F6FB2;border-color:#1F6FB2;color:#fff}
 .lm-steps button.is-done b{background:#15803D;border-color:#15803D;color:#fff;font-size:0}
 .lm-steps button.is-done b::after{content:'✓';font-size:.95rem}
-.lm-steps button:focus-visible{outline:3px solid #1F6FB2;outline-offset:2px}
+.lm-steps button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .lm-panel{grid-column:1/-1;display:grid;gap:6px}
 .lm-panel label{font-weight:700;font-size:.92rem}
 .lm-panel textarea{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid #c9d8ea;background:var(--surface-card,#fff);color:var(--ink);resize:vertical}
@@ -157,7 +157,7 @@ html.dark .lab-particles{background:linear-gradient(160deg,var(--lab-card) 60%,#
 .lab-chip:hover{border-color:var(--chip);color:var(--chip)}
 .lab-chip[aria-checked=true]{background:var(--chip);border-color:var(--chip);color:#fff;box-shadow:0 4px 12px -4px var(--chip)}
 .lab-chip:active{transform:scale(.97)}
-.lab-chip:focus-visible{outline:3px solid var(--chip);outline-offset:2px}
+.lab-chip:focus-visible{outline:3px solid var(--chip);outline-offset:2px}html.dark .lab-chip:focus-visible{outline-color:var(--teal)}html.dark .lm-panel textarea:focus{outline-color:#C9A8F5;border-color:#C9A8F5}
 .lab-range-end{font-size:.75rem;color:var(--lab-muted);font-weight:700;font-variant-numeric:tabular-nums}
 .lab-range input{-webkit-appearance:none;appearance:none;height:10px;min-height:10px;border-radius:999px;background:linear-gradient(90deg,#1F6FB2,#C2410C var(--fill,50%),var(--lab-line) var(--fill,50%))}
 .lab-range input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid #C2410C;box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:grab}
@@ -170,7 +170,7 @@ html.dark .lab-particles{background:linear-gradient(160deg,var(--lab-card) 60%,#
 .lab-btn-go{background:linear-gradient(135deg,#15803D,#0E7490);border:0;padding-left:22px;padding-right:22px;box-shadow:0 6px 16px -8px #15803D}
 .lab-btn-rec{background:#fff4ec;border-color:#C2410C;color:#C2410C}
 .lab-btn-rec:hover{background:#C2410C;color:#fff;border-color:#C2410C}
-html.dark .lab-btn-rec{background:transparent}
+html.dark .lab-btn-rec{background:transparent;border-color:#F5A36B}html.dark .lab-btn-rec,html.dark .lab-range output{color:#F5A36B}
 .lab-clock{padding:6px 14px;border-radius:999px;background:var(--lab-well);color:var(--c1)}
 .lab-tools{display:flex;gap:6px;margin-left:auto}
 /* graph */

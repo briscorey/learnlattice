@@ -1,11 +1,11 @@
 /* Maths hub (/subjects/mathematics/) and maths branch hubs. House style shared with labs-hub.css. */
 .mh{
-  --num:#1F6FB2; --num-w:#E3EEF8;
-  --frac:#B4570C; --frac-w:#FBEBDC;
+  --num:#1B63A0; --num-w:#E3EEF8;
+  --frac:#934C0A; --frac-w:#FBEBDC;
   --alg:#7B3FBF; --alg-w:#EFE6FB;
-  --geo:#2E7A4C; --geo-w:#DFF3E6;
-  --stat:#C0186A; --stat-w:#FCE4F0;
-  --cA:#1F6FB2; --cB:#2E7A4C; --cC:#B4570C; --cD:#C0186A;
+  --geo:#286C43; --geo-w:#DFF3E6;
+  --stat:#AD1660; --stat-w:#FCE4F0;
+  --cA:#1B63A0; --cB:#286C43; --cC:#934C0A; --cD:#AD1660;
   --mh-ink:#1F2A2E; --mh-muted:#5C6366; --mh-card:#fff; --mh-line:#E2E8E4; --mh-soft:#F6F8F7;
   color:var(--mh-ink); padding-bottom:64px; overflow-x:clip;
 }
@@ -37,6 +37,8 @@ html.dark .mh{
     radial-gradient(circle at 15% 98%,rgba(46,122,76,.18),transparent 40%),
     linear-gradient(135deg,#FFF8EE,#F3F1FD);
   border:1px solid rgba(123,63,191,.14)}
+/* No body margin any more (DES-01): keep the hero off the window edges where it is wider than the window */
+@media (max-width:1330px){.mh-hero{margin-left:12px;margin-right:12px}}
 html.dark .mh-hero{background:
     radial-gradient(circle at 10% 15%,rgba(140,189,235,.16),transparent 42%),
     radial-gradient(circle at 92% 10%,rgba(196,163,240,.16),transparent 45%),

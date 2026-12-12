@@ -92,9 +92,11 @@ html.dark .pk-card{background:
 
 /* ── Folded full pack ───────────────────────────── */
 .pk-full{position:relative;z-index:1;margin:18px 0 0}
-.pk-full-summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;max-width:1192px;margin:0 auto;
+.pk-full-summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;box-sizing:border-box;width:calc(100% - 48px);max-width:1240px;margin:0 auto;
   padding:16px 22px;border-radius:20px;background:var(--pk-card);border:1.5px dashed color-mix(in srgb,var(--pk-c) 45%,var(--pk-line));
   color:var(--pk-ink);font-family:'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;transition:border-color .15s,background .15s;width:calc(100% - 48px)}
+/* The EAL panel sits between the summary card and the full pack: same column */
+.pk~.eal-panel{box-sizing:border-box;width:calc(100% - 48px);max-width:1240px;margin:22px auto 0}
 .pk-full-summary::-webkit-details-marker{display:none}
 .pk-full-summary::marker{content:""}
 .pk-full-summary:hover{border-style:solid;border-color:var(--pk-c)}
@@ -135,6 +137,7 @@ html.dark .pk-card{background:
   .pk-btn--open{justify-content:space-between}
   .pk-btn--dl{justify-content:flex-start}
   .pk-full-summary{width:calc(100% - 28px);padding:14px 16px}
+  .pk~.eal-panel{width:calc(100% - 28px)}
   .pk-tools{padding:0 14px}
 }
 
