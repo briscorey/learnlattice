@@ -1,0 +1,122 @@
+// Site search (static/js/search.js): word matching, query parsing and ranking (audit FUN-01, FUN-02).
+// Run: node tests/search.test.js [PUBLIC_DIR]
+//   Part 1 always runs, on a small fixed index.
+//   Part 2 runs the teacher queries against a built index: PUBLIC_DIR/index.json (default public/, or set
+//   SEARCH_INDEX to a file). With no built index it says so and exits 1, so CI cannot pass it by accident;
+//   pass --unit-only to run part 1 alone.
+const fs = require('fs');
+const path = require('path');
+const S = require(path.join(__dirname, '../static/js/search.js'));
+let pass = 0, fail = 0;
+function ok(cond, msg) { if (cond) pass++; else { fail++; console.log('FAIL', msg); } }
+const top = (items, q, n) => (S.rank(items, q) || []).slice(0, n || 1).map(h => h.it.url);
+
+// ── Part 1: unit checks on a fixed index ──
+const rows = [
+  ['Granite or Basalt? Rock Identification', '/r/granite/', 'Lab Activity', 'Earth Science|Science', '7', 'Identify basalt and granite by grain size.', 'Rocks Criterion C'],
+  ['Reading Every Baby’s Genome: Criterion D', '/r/genome/', 'Summative Task', 'Biology', '9', 'Ethics of genome screening.', 'Criterion D Genetics'],
+  ['The Bouncing Ball: MYP Criterion B (Grades 7–8)', '/r/ball/', 'Summative Task', 'Physics|Science', '78', 'Design an investigation.', 'Criterion B Energy'],
+  ['Criterion B: Investigating Patterns', '/assessment/criterion-b/', 'Rubric guide', '', '', 'Plain-language rubric.', 'Criterion B rubric assessment marking'],
+  ['Healthy Meals and Real Data', '/r/meals/', 'Investigation', 'Mathematics', '6', 'A real-world survey of meal choices.', 'Statistics Health'],
+  ['Cells: EAL Word Bank and Word Mat', '/eal/cells/', 'EAL unit', 'Science|Biology', '78', 'EAL vocabulary for cells.', 'EAL ELL vocabulary word bank'],
+  ['Osmosis in Potato', '/labs/osmosis/', 'Virtual lab', 'Biology|Science', '89', 'Weigh potato cylinders in sugar solutions.', 'osmosis Criterion B Criterion C experiment'],
+  ['Osmosis in Potato Cells: Investigation Pack', '/r/osmosis-pack/', 'Investigation Pack', 'Biology', '8', 'Potato cylinders in six solutions.', 'Osmosis Cells Criterion C'],
+  ['Photosynthesis and Light', '/labs/photosynthesis/', 'Virtual lab', 'Biology|Science', '78', 'Count oxygen bubbles from pondweed.', 'photosynthesis Criterion B experiment'],
+  ['Friction on Different Surfaces', '/labs/friction/', 'Virtual lab', 'Physics|Science', '67', 'Pull a block over surfaces.', 'forces experiment practical'],
+  ['Pythagoras Worksheet Generator (Free, with Answers)', '/worksheets/geometry/pythagoras/', 'Worksheet generator', 'Mathematics', '89', 'Find a missing side.', 'Geometry Pythagoras worksheets printable answers'],
+  ['Pythagoras’ theorem', '/worked-examples/pythagoras.html', 'Worked example', 'Mathematics', '', 'Finding a missing side', 'Geometry students step by step'],
+];
+const items = rows.map(S.prep);
+
+ok(S.parse('criterion B').crit === 'B' && S.parse('criterion B').toks.length === 0, 'criterion B is a filter, not two words');
+ok(S.parse('Criteria B and D').crit === 'BD', 'criteria B and D gives both letters');
+ok(S.parse('grade 8 forces').grade === '8' && S.parse('grade 8 forces').toks.join() === 'force', 'grade 8 is a filter; forces is stemmed');
+ok(S.parse('the labs').toks.join() === 'lab', 'stop words dropped, plural s ignored');
+ok(S.crits('Water Quality IDU: MYP Criteria B, C and D') === 'BCD', 'criterion letters read from "Criteria B, C and D"');
+ok(S.crits('Criterion A: Knowing') === 'A' && S.crits('criteria assessed') === '', 'criterion letters need a capital letter');
+ok(S.rank(items, '') === null && S.rank(items, '   ') === null, 'empty query gives no ranking');
+
+// FUN-02: no substring matches inside words
+ok(!top(items, 'eal', 20).includes('/r/meals/'), '"eal" does not find "real", "meal" or "health"');
+ok(top(items, 'eal')[0] === '/eal/cells/', '"eal" finds the EAL unit');
+ok(!top(items, 'b', 20).includes('/r/granite/'), '"b" does not find "basalt"');
+ok(top(items, 'b', 20).every(u => ['/r/ball/', '/assessment/criterion-b/', '/labs/osmosis/', '/labs/photosynthesis/'].includes(u)), '"b" only matches the whole token (Criterion B)');
+const cb = top(items, 'criterion B', 20);
+ok(!cb.includes('/r/genome/') && !cb.includes('/r/granite/'), '"criterion B" never returns Criterion C or D pages');
+ok(cb[0] === '/assessment/criterion-b/' && cb[1] === '/r/ball/', '"criterion B": exact title first, then a title naming Criterion B, then tagged pages');
+ok(top(items, 'photo')[0] === '/labs/photosynthesis/', 'a 3+ letter word matches the start of a word');
+ok(top(items, 'ph', 5).length === 0, 'two letters never match part of a word');
+ok(top(items, 'labs')[0] && S.rank(items, 'labs').every(h => /\blab\b/i.test(h.it.type)), '"labs" matches the lab types (plural ignored)');
+ok(top(items, 'osmosis')[0] === '/labs/osmosis/', 'osmosis: the lab ranks above the pack (type tie-break)');
+ok(top(items, 'photosynthesis lab')[0] === '/labs/photosynthesis/' && top(items, 'photosynthesis lab', 5).length === 1, 'photosynthesis lab: only the lab, not other labs');
+ok(top(items, 'pythagoras worksheet')[0] === '/worksheets/geometry/pythagoras/', 'pythagoras worksheet: the generator');
+ok(top(items, 'Osmosis in Potato')[0] === '/labs/osmosis/' && S.rank(items, 'Osmosis in Potato')[0].s >= 1000, 'an exact title ranks first');
+ok(top(items, 'grade 6 forces', 5).join() === '/labs/friction/', 'grade filter keeps only pages for that grade');
+const partial = S.rank(items, 'osmosis volcano');
+ok(partial.partial && partial[0].it.url === '/labs/osmosis/', 'when no page has every word, the best partial matches are shown and flagged');
+ok(S.mark('Osmosis in potato', ['osmosi']) === '<mark>Osmosis</mark> in potato', 'highlighting marks the whole word');
+ok(S.mark('<b>', ['b']) === '&lt;b&gt;', 'highlighting escapes HTML first');
+
+// ── Part 2: the teacher queries on the built index ──
+const args = process.argv.slice(2);
+if (args.includes('--unit-only')) return finish();
+const pub = args.find(a => !a.startsWith('--')) || path.join(__dirname, '../public');
+const idxFile = process.env.SEARCH_INDEX || path.join(pub, 'index.json');
+if (!fs.existsSync(idxFile)) {
+  console.log('No built index at ' + idxFile + ': run hugo first, pass PUBLIC_DIR, or use --unit-only.');
+  fail++;
+  return finish();
+}
+const idx = JSON.parse(fs.readFileSync(idxFile, 'utf8'));
+ok(idx.v === 2 && Array.isArray(idx.p), 'index.json is the compact v2 format');
+const all = idx.p.map(S.prep);
+const urls = new Set(all.map(i => i.url));
+const types = new Set(all.map(i => i.type));
+
+// FUN-01: every indexable page type is in the index
+for (const t of ['Virtual lab', 'Worksheet generator', 'EAL unit', 'EAL support', 'Explainer', 'Worked example', 'Interactive', 'Game', 'Grade', 'Subject hub', 'Rubric guide', 'Student tool', 'Blog post', 'Hub'])
+  ok(types.has(t), 'index has type ' + t);
+for (const u of ['/labs/', '/labs/osmosis/', '/worksheets/', '/worksheets/geometry/', '/worksheets/geometry/pythagoras/', '/eal/', '/eal/cells/',
+  '/understand/cells/', '/worked-examples/pythagoras.html', '/year-levels/grade-7/', '/subjects/physics/', '/games/', '/students/help/'])
+  ok(urls.has(u), 'index has ' + u);
+ok(all.filter(i => i.type === 'Virtual lab').length >= 40, 'all virtual labs are indexed');
+ok(all.filter(i => i.type === 'Worksheet generator').length >= 20, 'all worksheet generators are indexed');
+ok(!all.some(i => /\/online\/$|\/review\/|thanks/.test(i.url)), 'no online twins, review queue or thank-you pages');
+ok(all.every(i => i.title && i.url && i.type), 'every row has a title, URL and type');
+ok(all.every(i => i.desc.length <= 121), 'summaries are short');
+ok(all.every(i => /^[6-9]*$/.test(i.grades)), 'grades are digits 6 to 9');
+ok(!all.some(i => /&#\d+;|&lt;|&amp;/.test(i.title + i.desc)), 'no HTML entities in titles or summaries');
+ok(fs.statSync(idxFile).size < 200 * 1024, 'index.json stays under 200 KB raw');
+
+// The teacher queries from the audit (functional.md FUN-01, FUN-02) and a few more, with the page that must come first
+// (or be in the top N).
+const teacher = [
+  ['osmosis', '/labs/osmosis/', 1],
+  ['pythagoras', '/worksheets/geometry/pythagoras/', 1],
+  ['percentages worksheet', '/worksheets/number/percentages/', 1],
+  ['photosynthesis lab', '/labs/photosynthesis/', 1],
+  ['EAL chemistry', '/eal/chemical-reactions/', 4],
+  ['criterion B', '/assessment/criterion-b/', 1],
+  ['eal', '/eal/', 2],
+  ['density lab', '/labs/density/', 1],
+  ['fractions game', '/resources/fraction-fighter-game/', 1],
+  ['grade 7', '/year-levels/grade-7/', 1],
+  ['worked example density', '/worked-examples/calculating-density.html', 1],
+  ['particles explainer', '/understand/particles-and-states/', 1],
+];
+for (const [q, want, n] of teacher) {
+  const got = top(all, q, n);
+  ok(got.includes(want), `"${q}": ${want} in the top ${n} (got ${got.join(', ') || 'nothing'})`);
+}
+// "criterion B" lists only pages that name Criterion B
+ok((S.rank(all, 'criterion B') || []).every(h => h.it.crit.includes('B')), '"criterion B" returns only Criterion B pages');
+// "EAL chemistry" top 4 are all EAL units
+ok(top(all, 'EAL chemistry', 4).every(u => u.startsWith('/eal/')), '"EAL chemistry": the top 4 are EAL pages');
+// "b" alone does not flood: only whole-token matches
+ok((S.rank(all, 'b') || []).every(h => h.it.tw.includes('b') || h.it.kws.includes('b') || h.it.dw.includes('b') || h.it.yw.includes('b')), '"b" only matches the whole token');
+finish();
+
+function finish() {
+  console.log(`search: ${pass} passed, ${fail} failed`);
+  process.exitCode = fail ? 1 : 0;
+}
