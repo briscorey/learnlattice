@@ -11,16 +11,18 @@
 <section class="bl-hero">
   <div class="bl-hero-inner{{ if $heroHasImg }} bl-hero-inner--cover{{ else }} bl-hero-inner--text-only{{ end }}">
     <div class="bl-hero-text">
+      {{- /* The page's own h1 (the featured post's title below is an h2, so it does not duplicate the post's h1).
+           Its own line above the kicker row, so the handwritten font swap cannot re-wrap the row (no layout shift);
+           inline styles keep the h1/h2 swap matching the old span/h1 (heading margins in the CSS bundle). */}}
+      <h1 class="bl-kicker-label" style="margin:0 0 10px;display:block">{{ .Title }}</h1>
       <div class="bl-hero-kicker">
-        {{- /* The page's own h1 (the featured post's title below is an h2, so it does not duplicate the post's h1) */}}
-        <h1 class="bl-kicker-label">{{ .Title }}</h1>
         <span class="bl-kicker-label">newest page</span>
         {{ with $latest.Params.pillar }}
         <span class="bl-pillar bl-pillar--{{ . | urlize }}">{{ . }}</span>
         {{ end }}
         <span class="bl-hero-meta">{{ $latest.Date.Format "Jan 2, 2006" }}{{ with $latest.Params.reading_time }} · {{ . }} min read{{ end }}</span>
       </div>
-      <h2 class="bl-hero-title"><a href="{{ $latest.RelPermalink }}">{{ $latest.Title }}</a></h2>
+      <h2 class="bl-hero-title" style="margin-top:.67em;font-weight:700"><a href="{{ $latest.RelPermalink }}">{{ $latest.Title }}</a></h2>
       <p class="bl-hero-desc">{{ $latest.Description }}</p>
       <a href="{{ $latest.RelPermalink }}" class="bl-hero-cta">Read post →</a>
     </div>
