@@ -26,6 +26,7 @@
         <li style="--c:#7B3FBF"><span><b>{{ len $labs }}</b> virtual lab{{ if ne (len $labs) 1 }}s{{ end }} to run them in</span></li>
       </ul>
     </div>
+    {{ partial "art-use.html" (dict "name" "assessment" "class" "tb-hero-art" "page" .) }}
   </header>
 
   {{- range $crits }}

@@ -1,0 +1,9 @@
+{{- /* Ink icon id for an EAL unit (pass the unit dict): the unit pages, hub and support panel draw it with partial
+       icon.html. Kept here, not in data/eal/units.yaml, because the EAL Word packs hash every unit field
+       (tools/gen_eal_packs.py) and the icon is web-only. A unit not listed falls back to its emoji via icon.html's map. */ -}}
+{{- $ink := dict
+    "separating-mixtures" "funnel" "particles-and-states" "particles" "cells" "microscope" "expanding-brackets" "brackets"
+    "forces-and-motion" "force" "electricity-and-magnetism" "bolt" "equations-and-inequalities" "balance"
+    "sequences-and-patterns" "sequence" "fractions-decimals-percentages" "pie" "acids-and-alkalis" "pipette"
+    "chemical-reactions" "flask" "ecosystems" "tree" "life-processes" "seedling" "genetics-and-evolution" "dna" -}}
+{{- return (index $ink (.id | default "")) | default (.icon | default "book") -}}

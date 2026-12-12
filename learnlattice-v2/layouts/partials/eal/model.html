@@ -42,7 +42,7 @@
     {{- $chips := slice -}}
     {{- range $used }}{{ if and (eq (int (.tier | default 0)) 3) (lt (len $chips) 8) }}{{ $chips = $chips | append . }}{{ end }}{{ end -}}
     {{- range $unused }}{{ if and (eq (int (.tier | default 0)) 3) (lt (len $chips) 8) }}{{ $chips = $chips | append . }}{{ end }}{{ end -}}
-    {{- $units = $units | append (dict "id" $u "title" ($info.title | default (humanize $u)) "colour" ($info.colour | default "") "icon" ($info.icon | default "📘") "subject" ($info.subject | default "Science") "url" $url "chips" $chips) -}}
+    {{- $units = $units | append (dict "id" $u "title" ($info.title | default (humanize $u)) "colour" ($info.colour | default "") "icon" ($info.icon | default "book") "subject" ($info.subject | default "Science") "url" $url "chips" $chips) -}}
     {{- range $used | append $chips -}}
       {{- $tier := int (.tier | default 0) -}}
       {{- if and (ge $tier 2) (not (index $seen .id)) -}}

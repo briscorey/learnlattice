@@ -25,7 +25,7 @@
      "Free slides to introduce the %[1]s virtual lab (%[2]s): hook, key words, variables, prediction, mission and plenary, with teacher notes."
      "Free lesson slides for the %[1]s virtual lab (%[2]s): hook, key words, prediction and plenary, with teacher notes.")
    "ogTitle" (printf "%s: free lesson slides for the virtual lab" .Title)) }}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="{{ partialCached "asset.html" "/css/fonts.css" "/css/fonts.css" }}">
 <link rel="stylesheet" href="{{ partialCached "asset.html" "/css/lab-slides.css" "/css/lab-slides.css" }}">
 <script type="application/ld+json">
@@ -283,8 +283,8 @@
   document.querySelectorAll('.tm-btn').forEach(function(b){b.addEventListener('click',function(e){
     e.stopPropagation(); var box=b.parentNode, left=+box.closest('.dk-slide').dataset.timer||60;
     if(tId){stopTimer();return;}
-    box.classList.add('run'); b.textContent='⏸ '+fmt(left);
-    tId=setInterval(function(){left--; b.textContent=(left>0?'⏸ ':'⏰ ')+fmt(Math.max(0,left)); if(left<=0){clearInterval(tId);tId=null;box.classList.remove('run');box.classList.add('done');}},1000);
+    box.classList.add('run'); b.textContent='Pause '+fmt(left);
+    tId=setInterval(function(){left--; b.textContent=(left>0?'Pause ':'Time up ')+fmt(Math.max(0,left)); if(left<=0){clearInterval(tId);tId=null;box.classList.remove('run');box.classList.add('done');}},1000);
   });});
   document.getElementById('next').onclick=next; document.getElementById('prev').onclick=prev;
   document.getElementById('btn-notes').onclick=function(){notes.hidden=!notes.hidden;};

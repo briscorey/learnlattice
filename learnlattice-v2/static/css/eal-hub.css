@@ -647,3 +647,7 @@ html.dark .eh-model .an{background:#1F2A2E}
   .eh-matrix td.lv1::before{color:var(--c1)}.eh-matrix td.lv2::before{color:var(--c4)}.eh-matrix td.lv3::before{color:var(--c3)}
   .eh-wtable td::before{color:var(--eh-muted)}
 }
+
+/* write-in tick boxes on the printable planner and organisers (were the character U+2610) */
+.tick-box{display:inline-block;width:.85em;height:.85em;border:1.5px solid currentColor;border-radius:2px;vertical-align:-.1em;margin-right:.15em}
+.eh-pl-n .ink-icon{width:18px;height:18px;vertical-align:-3px;color:#fff;--icon-wash-o:.35}
