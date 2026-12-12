@@ -1,8 +1,7 @@
 {{ define "head" }}{{ partial "art-css.html" . }}
 <style>
 /* Topic pills carry ink icons; the viewer is a paper card in the ink + wash look (was navy with neon), light and dark */
-.sh-p .ink-icon{width:22px;height:22px;margin:-4px 0}
-.sh-p.on .ink-icon{--icon-ink:#fff}
+.sh-p .ink-icon{width:22px;height:22px;margin:-4px 0;--icon-ink:currentColor}
 .sh-viewer{background:var(--paper);border:2px solid var(--ink-pen);border-radius:6px;box-shadow:8px 8px 0 var(--wash-blue,#A6CBEE)}
 .sh-bar,.sh-links{background:var(--paper-deep);border-color:color-mix(in srgb,var(--ink-pen) 22%,transparent)}
 .sh-bar-icon .ink-icon{width:28px;height:28px;--icon-accent:var(--wash-blue-ink,#1F6FB2)}

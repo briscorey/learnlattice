@@ -58,7 +58,7 @@ html.dark .tb-btn--open{color:#0f172a!important}
 @media (max-width:640px){
   .tb{padding:0 12px 40px}
   .tb-hero{grid-template-columns:1fr;box-shadow:6px 6px 0 var(--wash-amber,#F6C57F);margin-right:6px}
-.tb-hero-art{display:none}
+.tb-hero svg.tb-hero-art{display:none}
   .tb-hero-inner{padding:24px 20px 22px}
   .tb-grid{grid-template-columns:1fr}
   .tb-sec-head h2{font-size:1.3rem}

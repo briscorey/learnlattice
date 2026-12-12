@@ -44,7 +44,7 @@ SPOT_BUDGET = 14 * 1024
 EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿⬀-⯿⌀-⏿️]")
 HARD_COLOUR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|(?:fill|stroke|color)\s*[:=]\s*\"?(?!none|currentColor|var)[a-z]{3,}",
                          re.I)
-EMOJI_SKIP = ("layouts/partials/eal", "layouts/eal/", "data/eal/", "layouts/partials/icon.html")  # icon.html: the emoji -> id map
+EMOJI_SKIP = ("layouts/partials/eal/pics/", "data/eal/terms/", "data/eal/frames", "layouts/partials/icon.html")  # icon.html: the emoji -> id map; eal pics/terms: pictures and words, not icons
 
 
 def rel(p):
