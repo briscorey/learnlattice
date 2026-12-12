@@ -1,68 +1,37 @@
+{{- /* One resource card in a listing (/assessment/, tags, resource types, year levels, global contexts, key concepts,
+       topic pages). The picture is an ink + wash scene (tools/gen_card_art.py: subject washes + 1-3 icons, chosen
+       from the front matter), drawn by <use> from a small cached file so a long listing stays inside its HTML budget.
+       No text sits on the picture: type, formula and title are in the card body. The calling layout links
+       static/css/art.css (partial "art-css.html") for the wash colours. */ -}}
 {{ $subject := "general" }}
 {{ $subjectLabel := "" }}
 {{ $resourceType := "" }}
 {{ with .Params.subjects }}{{ $subject = index . 0 | urlize }}{{ $subjectLabel = index . 0 }}{{ end }}
 {{ with .Params.resource_types }}{{ $resourceType = index . 0 }}{{ end }}
 
-{{ $typeIcons := dict "Investigation" "magnifier" "Thinking Task" "magnifier" "Three-Act Task" "magnifier" "Criterion B Pack" "clipboard" "Summative Task" "clipboard" "Exemplar" "note" "IDU" "globe" "Game" "gamepad" "Explainer" "graph" "Worked Example" "note" "Investigation Pack" "magnifier" "Unit Plan" "clipboard" "Worksheet" "note" "Lab Activity" "beaker" "Interactive Game" "gamepad" "Simulation Activity" "atom" "Fieldwork Study" "leaf" "Observation Log" "book" "Data Analysis" "graph" "Case Study" "globe" "Comparison Task" "ruler" }}
-{{ $typeIcon := index $typeIcons $resourceType | default "note" }}
-
 {{ $subjectColor := "teal" }}
-{{ if eq $subject "mathematics" }}{{ $subjectColor = "teal" }}{{ end }}
 {{ if eq $subject "biology" }}{{ $subjectColor = "green" }}{{ end }}
 {{ if eq $subject "chemistry" }}{{ $subjectColor = "rose" }}{{ end }}
 {{ if eq $subject "physics" }}{{ $subjectColor = "blue" }}{{ end }}
 {{ if eq $subject "earth-science" }}{{ $subjectColor = "amber" }}{{ end }}
 {{ if eq $subject "space-science" }}{{ $subjectColor = "violet" }}{{ end }}
 {{ if eq $subject "ecology" }}{{ $subjectColor = "emerald" }}{{ end }}
-{{ if eq $subject "science" }}{{ $subjectColor = "teal" }}{{ end }}
 
-{{ $svgFile := "mathematics" }}
-{{ if eq $subject "biology" }}{{ $svgFile = "biology" }}{{ end }}
-{{ if eq $subject "chemistry" }}{{ $svgFile = "chemistry" }}{{ end }}
-{{ if eq $subject "physics" }}{{ $svgFile = "physics" }}{{ end }}
-{{ if eq $subject "earth-science" }}{{ $svgFile = "earth-science" }}{{ end }}
-{{ if eq $subject "space-science" }}{{ $svgFile = "space-science" }}{{ end }}
-{{ if eq $subject "ecology" }}{{ $svgFile = "ecology" }}{{ end }}
-{{ if eq $subject "science" }}{{ $svgFile = "physics" }}{{ end }}
+{{ $art := "" }}
+{{ if and .File (eq .Section "resources") }}{{ $art = index site.Data.card_art.pages .File.ContentBaseName }}{{ end }}
+{{ if not $art }}{{ $art = index site.Data.card_art.subjects $subject | default (index site.Data.card_art.subjects "general") }}{{ end }}
 
-<a class="resource-card" href="{{ .RelPermalink }}" data-subject="{{ $subjectColor }}">
-  {{ if .Params.teacher_moves }}<span class="resource-tm-badge" title="Has Teacher Moves"></span>{{ end }}
-  <div class="resource-thumb rc-{{ $subjectColor }}">
-    <img class="resource-thumb-svg" src="/img/subjects/{{ $svgFile }}.svg" alt="" width="200" height="200" loading="lazy" decoding="async" aria-hidden="true">
-    {{ with .Params.formula }}<div class="formula">{{ . }}</div>{{ end }}
-    <div class="resource-thumb-overlay">
-      <span class="resource-thumb-type-icon">{{ partial "icon.html" $typeIcon }}</span>
-      <span class="resource-thumb-type-label">{{ $resourceType }}</span>
-    </div>
-    {{/* Hover preview */}}
-    <div class="resource-peek">
-      {{ with .Params.self_check }}<span class="peek-badge" title="Self-assessment checklist"></span>{{ end }}
-      {{ with .Params.hints }}<span class="peek-badge" title="Has hints"></span>{{ end }}
-      {{ with .Params.warmup }}<span class="peek-badge" title="Warm-up activity"></span>{{ end }}
-      {{ with .Params.handout_url }}<span class="peek-badge" title="Printable handout"></span>{{ end }}
-      {{ with .Params.quick_check }}<span class="peek-badge" title="Quick check quiz"></span>{{ end }}
-      {{ with .Params.differentiated }}<span class="peek-badge" title="Differentiated tasks"></span>{{ end }}
-    </div>
-  </div>
+<a class="resource-card rc-inkcard" href="{{ .RelPermalink }}" data-subject="{{ $subjectColor }}">
+  <div class="resource-thumb rc-art rc-{{ $subjectColor }}">{{ partialCached "card-art-use.html" $art $art }}</div>
   <div class="resource-body">
-    <div class="resource-body-subject rc-text-{{ $subjectColor }}">{{ $subjectLabel }}</div>
+    <div class="resource-body-subject rc-text-{{ $subjectColor }}">{{ $subjectLabel }}{{ with $resourceType }}<span class="rc-type">{{ . }}</span>{{ end }}</div>
     <h3>{{ .Title }}</h3>
+    {{ with .Params.formula }}<p class="rc-formula">{{ . }}</p>{{ end }}
     {{ with .Params.hook }}<p class="resource-hook">"{{ . }}"</p>{{ else }}<p>{{ .Description | default .Summary | truncate 120 }}</p>{{ end }}
     <div class="resource-meta">
-      {{ with .Params.difficulty }}
-      <span class="resource-difficulty resource-difficulty--{{ . }}">
-        {{ if eq . "approaching" }}Approaching{{ end }}
-        {{ if eq . "meeting" }}Meeting{{ end }}
-        {{ if eq . "exceeding" }}Exceeding{{ end }}
-      </span>
-      {{ end }}
-      {{ range first 2 .Params.year_levels }}
-        <span class="resource-tag">{{ . }}</span>
-      {{ end }}
-      {{ range first 2 .Params.tags }}
-        <span class="resource-tag">{{ . }}</span>
-      {{ end }}
+      {{ with .Params.difficulty }}<span class="resource-difficulty resource-difficulty--{{ . }}">{{ if eq . "approaching" }}Approaching{{ end }}{{ if eq . "meeting" }}Meeting{{ end }}{{ if eq . "exceeding" }}Exceeding{{ end }}</span>{{ end }}
+      {{ range first 2 .Params.year_levels }}<span class="resource-tag">{{ . }}</span>{{ end }}
+      {{ range first 2 .Params.tags }}<span class="resource-tag">{{ . }}</span>{{ end }}
     </div>
   </div>
 </a>

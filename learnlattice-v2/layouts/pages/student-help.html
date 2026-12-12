@@ -1,3 +1,17 @@
+{{ define "head" }}{{ partial "art-css.html" . }}
+<style>
+/* Topic pills carry ink icons; the viewer is a paper card in the ink + wash look (was navy with neon), light and dark */
+.sh-p .ink-icon{width:22px;height:22px;margin:-4px 0;--icon-ink:currentColor}
+.sh-viewer{background:var(--paper);border:2px solid var(--ink-pen);border-radius:6px;box-shadow:8px 8px 0 var(--wash-blue,#A6CBEE)}
+.sh-bar,.sh-links{background:var(--paper-deep);border-color:color-mix(in srgb,var(--ink-pen) 22%,transparent)}
+.sh-bar-icon .ink-icon{width:28px;height:28px;--icon-accent:var(--wash-blue-ink,#1F6FB2)}
+.sh-bar-title{color:var(--ink-pen);font-size:1.1rem;font-weight:600}
+.sh-btn,.sh-link{background:var(--paper);border:1.5px solid var(--ink-pen);color:var(--ink-pen);border-radius:999px;font-size:.78rem}
+.sh-btn:hover,.sh-link:hover{background:var(--paper);border-color:var(--ink-pen);color:var(--ink-pen);box-shadow:3px 3px 0 var(--wash-yellow,#FBE27D)}
+.sh-links-label{color:var(--pencil)}
+.sh-frame{background:var(--paper)}
+</style>
+{{ end }}
 {{ define "main" }}
 
 <section class="stu-hero">
@@ -17,31 +31,33 @@
 <script>
 (function(){
 var T = [
-  {t:"Negative Numbers",i:"\u2796",s:"/interactives/negative-numbers.html",l:[{n:"Algebra balance scale",u:"/interactives/algebra.html"},{n:"Equations step by step",u:"/worked-examples/solving-linear-equation.html"}]},
-  {t:"Fractions",i:"\u00bd",s:"/interactives/fractions.html",l:[{n:"Percentage change",u:"/worked-examples/percentage-change.html"},{n:"The Fairness Problem",u:"/resources/the-fairness-problem-fractions-inquiry/"}]},
-  {t:"Percentages",i:"%",s:"/interactives/percentages.html",l:[{n:"Percentage change step by step",u:"/worked-examples/percentage-change.html"},{n:"The Recipe Problem",u:"/resources/ratio-recipe-investigation/"}]},
-  {t:"Ratio",i:"\u2236",s:"/interactives/ratio.html",l:[{n:"The Recipe Problem",u:"/resources/ratio-recipe-investigation/"},{n:"Proportional reasoning",u:"/worked-examples/percentage-change.html"}]},
-  {t:"Algebra",i:"\ud835\udc65",s:"/interactives/algebra.html",l:[{n:"Pattern Lab",u:"/resources/pattern-lab-game/"},{n:"nth term step by step",u:"/worked-examples/nth-term.html"}]},
-  {t:"Sequences",i:"1,4,7\u2026",s:"/interactives/sequences.html",l:[{n:"nth term step by step",u:"/worked-examples/nth-term.html"},{n:"The Staircase Problem",u:"/resources/the-staircase-problem-algebra-investigation/"}]},
-  {t:"Coordinates",i:"\ud83d\udccd",s:"/interactives/coordinates.html",l:[{n:"Transform! game",u:"/resources/transform-game/"},{n:"Scatter graphs investigation",u:"/resources/grade-8-scatter-graphs-investigation/"}]},
-  {t:"Transformations",i:"\ud83e\ude9e",s:"/interactives/transformations.html",l:[{n:"Transform! game",u:"/resources/transform-game/"},{n:"Tessellation Explorer",u:"/resources/grade-6-tessellation-explorer-investigation/"}]},
-  {t:"Graphs",i:"\ud83d\udcc8",s:"/interactives/graph-reading.html",l:[{n:"Line of best fit",u:"/worked-examples/line-of-best-fit.html"},{n:"Height vs Armspan",u:"/resources/grade-8-scatter-graphs-investigation/"}]},
-  {t:"Averages",i:"\u03bc",s:"/interactives/mean-median-mode.html",l:[{n:"Mean from frequency table",u:"/worked-examples/mean-from-table.html"},{n:"The Misleading Graph",u:"/resources/the-misleading-graph-statistics-investigation/"}]},
-  {t:"Area & Perimeter",i:"\u25a2",s:"/interactives/area-perimeter.html",l:[{n:"Tessellation Explorer",u:"/resources/grade-6-tessellation-explorer-investigation/"},{n:"Transform! game",u:"/resources/transform-game/"}]},
-  {t:"Probability",i:"\ud83c\udfb2",s:"/interactives/probability.html",l:[{n:"Probability Lab game",u:"/resources/probability-lab-game/"},{n:"Is This Die Cheating?",u:"/resources/is-this-die-cheating-probability-investigation/"}]},
-  {t:"Cells",i:"\ud83d\udd2c",s:"/interactives/cells.html",l:[{n:"Cell Explorer game",u:"/resources/cell-explorer-game/"},{n:"Body Systems Inquiry",u:"/resources/grade-6-body-systems-inquiry-companion-investigation-pack/"}]},
-  {t:"Genetics",i:"\ud83e\uddec",s:"/interactives/genetics.html",l:[{n:"Why Do We Look Like Our Parents?",u:"/resources/why-do-we-look-like-our-parents/"},{n:"Punnett Squares worked",u:"/worked-examples/punnett-squares.html"}]},
-  {t:"Density",i:"\u2696\ufe0f",s:"/interactives/density.html",l:[{n:"Density step by step",u:"/worked-examples/calculating-density.html"},{n:"The Sinking Orange",u:"/resources/density-and-floating-investigation/"}]},
-  {t:"Forces",i:"\ud83d\udcaa",s:"/interactives/forces.html",l:[{n:"Feather and Hammer",u:"/resources/forces-and-falling-investigation/"},{n:"The Impossible Lift",u:"/resources/simple-machines-investigation/"}]},
-  {t:"Energy",i:"\u26a1",s:"/interactives/energy.html",l:[{n:"Where Does Energy Go?",u:"/resources/energy-transfer-investigation/"},{n:"E = \u00bdmv\u00b2 worked",u:"/worked-examples/substitution.html"}]},
-  {t:"Waves",i:"\u301c",s:"/interactives/waves.html",l:[{n:"Can You See Sound?",u:"/resources/waves-and-sound-investigation/"},{n:"Speed, Distance, Time",u:"/worked-examples/speed-distance-time.html"}]},
-  {t:"Circuits",i:"\ud83d\udd0c",s:"/interactives/circuits.html",l:[{n:"Circuit Challenge game",u:"/resources/circuit-challenge-game/"},{n:"The Circuit Detective",u:"/resources/electricity-and-circuits-investigation/"}]},
-  {t:"Particles",i:"\u269b\ufe0f",s:"/interactives/particles.html",l:[{n:"Particle Party game",u:"/resources/particle-party-game/"},{n:"Disappearing Candle",u:"/resources/the-disappearing-candle-chemistry-investigation/"}]},
-  {t:"pH Scale",i:"\ud83e\uddea",s:"/interactives/ph-scale.html",l:[{n:"Acids & Bases Investigation",u:"/resources/acids-bases-and-neutralisation-investigation/"},{n:"Indicators and pH",u:"/resources/investigating-indicators-and-ph/"}]},
-  {t:"Reactions",i:"\u2697\ufe0f",s:"/interactives/chemical-reactions.html",l:[{n:"Reaction rates lab",u:"/resources/reaction-rates-and-collision-theory-lab/"},{n:"The Rusting Race",u:"/resources/the-rusting-race/"}]},
-  {t:"Tectonics",i:"\ud83c\udf0d",s:"/interactives/plate-tectonics.html",l:[{n:"Tectonic Puzzle game",u:"/resources/tectonic-puzzle-game/"},{n:"Reading Rocks",u:"/resources/reading-rocks-earth-science-investigation/"}]},
-  {t:"Food Webs",i:"\ud83c\udf3f",s:"/interactives/food-webs.html",l:[{n:"Cell Explorer",u:"/resources/cell-explorer-game/"},{n:"The Invisible Thread",u:"/resources/the-invisible-thread-ecology-investigation/"}]}
+  {t:"Negative Numbers",i:"{{ partialCached "icon-href.html" "number-line" "number-line" }}",s:"/interactives/negative-numbers.html",l:[{n:"Algebra balance scale",u:"/interactives/algebra.html"},{n:"Equations step by step",u:"/worked-examples/solving-linear-equation.html"}]},
+  {t:"Fractions",i:"{{ partialCached "icon-href.html" "fraction" "fraction" }}",s:"/interactives/fractions.html",l:[{n:"Percentage change",u:"/worked-examples/percentage-change.html"},{n:"The Fairness Problem",u:"/resources/the-fairness-problem-fractions-inquiry/"}]},
+  {t:"Percentages",i:"{{ partialCached "icon-href.html" "percent" "percent" }}",s:"/interactives/percentages.html",l:[{n:"Percentage change step by step",u:"/worked-examples/percentage-change.html"},{n:"The Recipe Problem",u:"/resources/ratio-recipe-investigation/"}]},
+  {t:"Ratio",i:"{{ partialCached "icon-href.html" "ratio" "ratio" }}",s:"/interactives/ratio.html",l:[{n:"The Recipe Problem",u:"/resources/ratio-recipe-investigation/"},{n:"Proportional reasoning",u:"/worked-examples/percentage-change.html"}]},
+  {t:"Algebra",i:"{{ partialCached "icon-href.html" "variable-x" "variable-x" }}",s:"/interactives/algebra.html",l:[{n:"Pattern Lab",u:"/resources/pattern-lab-game/"},{n:"nth term step by step",u:"/worked-examples/nth-term.html"}]},
+  {t:"Sequences",i:"{{ partialCached "icon-href.html" "sequence" "sequence" }}",s:"/interactives/sequences.html",l:[{n:"nth term step by step",u:"/worked-examples/nth-term.html"},{n:"The Staircase Problem",u:"/resources/the-staircase-problem-algebra-investigation/"}]},
+  {t:"Coordinates",i:"{{ partialCached "icon-href.html" "coordinate-grid" "coordinate-grid" }}",s:"/interactives/coordinates.html",l:[{n:"Transform! game",u:"/resources/transform-game/"},{n:"Scatter graphs investigation",u:"/resources/grade-8-scatter-graphs-investigation/"}]},
+  {t:"Transformations",i:"{{ partialCached "icon-href.html" "mirror" "mirror" }}",s:"/interactives/transformations.html",l:[{n:"Transform! game",u:"/resources/transform-game/"},{n:"Tessellation Explorer",u:"/resources/grade-6-tessellation-explorer-investigation/"}]},
+  {t:"Graphs",i:"{{ partialCached "icon-href.html" "graph" "graph" }}",s:"/interactives/graph-reading.html",l:[{n:"Line of best fit",u:"/worked-examples/line-of-best-fit.html"},{n:"Height vs Armspan",u:"/resources/grade-8-scatter-graphs-investigation/"}]},
+  {t:"Averages",i:"{{ partialCached "icon-href.html" "histogram" "histogram" }}",s:"/interactives/mean-median-mode.html",l:[{n:"Mean from frequency table",u:"/worked-examples/mean-from-table.html"},{n:"The Misleading Graph",u:"/resources/the-misleading-graph-statistics-investigation/"}]},
+  {t:"Area & Perimeter",i:"{{ partialCached "icon-href.html" "shapes" "shapes" }}",s:"/interactives/area-perimeter.html",l:[{n:"Tessellation Explorer",u:"/resources/grade-6-tessellation-explorer-investigation/"},{n:"Transform! game",u:"/resources/transform-game/"}]},
+  {t:"Probability",i:"{{ partialCached "icon-href.html" "dice" "dice" }}",s:"/interactives/probability.html",l:[{n:"Probability Lab game",u:"/resources/probability-lab-game/"},{n:"Is This Die Cheating?",u:"/resources/is-this-die-cheating-probability-investigation/"}]},
+  {t:"Cells",i:"{{ partialCached "icon-href.html" "cell" "cell" }}",s:"/interactives/cells.html",l:[{n:"Cell Explorer game",u:"/resources/cell-explorer-game/"},{n:"Body Systems Inquiry",u:"/resources/grade-6-body-systems-inquiry-companion-investigation-pack/"}]},
+  {t:"Genetics",i:"{{ partialCached "icon-href.html" "dna" "dna" }}",s:"/interactives/genetics.html",l:[{n:"Why Do We Look Like Our Parents?",u:"/resources/why-do-we-look-like-our-parents/"},{n:"Punnett Squares worked",u:"/worked-examples/punnett-squares.html"}]},
+  {t:"Density",i:"{{ partialCached "icon-href.html" "scales" "scales" }}",s:"/interactives/density.html",l:[{n:"Density step by step",u:"/worked-examples/calculating-density.html"},{n:"The Sinking Orange",u:"/resources/density-and-floating-investigation/"}]},
+  {t:"Forces",i:"{{ partialCached "icon-href.html" "force" "force" }}",s:"/interactives/forces.html",l:[{n:"Feather and Hammer",u:"/resources/forces-and-falling-investigation/"},{n:"The Impossible Lift",u:"/resources/simple-machines-investigation/"}]},
+  {t:"Energy",i:"{{ partialCached "icon-href.html" "bolt" "bolt" }}",s:"/interactives/energy.html",l:[{n:"Where Does Energy Go?",u:"/resources/energy-transfer-investigation/"},{n:"E = \u00bdmv\u00b2 worked",u:"/worked-examples/substitution.html"}]},
+  {t:"Waves",i:"{{ partialCached "icon-href.html" "wave" "wave" }}",s:"/interactives/waves.html",l:[{n:"Can You See Sound?",u:"/resources/waves-and-sound-investigation/"},{n:"Speed, Distance, Time",u:"/worked-examples/speed-distance-time.html"}]},
+  {t:"Circuits",i:"{{ partialCached "icon-href.html" "circuit" "circuit" }}",s:"/interactives/circuits.html",l:[{n:"Circuit Challenge game",u:"/resources/circuit-challenge-game/"},{n:"The Circuit Detective",u:"/resources/electricity-and-circuits-investigation/"}]},
+  {t:"Particles",i:"{{ partialCached "icon-href.html" "particles" "particles" }}",s:"/interactives/particles.html",l:[{n:"Particle Party game",u:"/resources/particle-party-game/"},{n:"Disappearing Candle",u:"/resources/the-disappearing-candle-chemistry-investigation/"}]},
+  {t:"pH Scale",i:"{{ partialCached "icon-href.html" "pipette" "pipette" }}",s:"/interactives/ph-scale.html",l:[{n:"Acids & Bases Investigation",u:"/resources/acids-bases-and-neutralisation-investigation/"},{n:"Indicators and pH",u:"/resources/investigating-indicators-and-ph/"}]},
+  {t:"Reactions",i:"{{ partialCached "icon-href.html" "flask" "flask" }}",s:"/interactives/chemical-reactions.html",l:[{n:"Reaction rates lab",u:"/resources/reaction-rates-and-collision-theory-lab/"},{n:"The Rusting Race",u:"/resources/the-rusting-race/"}]},
+  {t:"Tectonics",i:"{{ partialCached "icon-href.html" "volcano" "volcano" }}",s:"/interactives/plate-tectonics.html",l:[{n:"Tectonic Puzzle game",u:"/resources/tectonic-puzzle-game/"},{n:"Reading Rocks",u:"/resources/reading-rocks-earth-science-investigation/"}]},
+  {t:"Food Webs",i:"{{ partialCached "icon-href.html" "leaf" "leaf" }}",s:"/interactives/food-webs.html",l:[{n:"Cell Explorer",u:"/resources/cell-explorer-game/"},{n:"The Invisible Thread",u:"/resources/the-invisible-thread-ecology-investigation/"}]}
 ];
+
+function ico(h){return '<svg class="ink-icon" aria-hidden="true"><use href="'+h+'"></use></svg>';}
 
 var cur=0, pills=document.getElementById('shPills'), viewer=document.getElementById('shViewer');
 
@@ -50,7 +66,7 @@ T.forEach(function(t,i){
   var b=document.createElement('button');
   b.className='sh-p'+(i===0?' on':'');
   b.dataset.i=i;
-  b.innerHTML=t.i+' '+t.t;
+  b.innerHTML=ico(t.i)+'<span>'+t.t+'</span>';
   b.onclick=function(){show(i)};
   pills.appendChild(b);
 });
@@ -64,7 +80,7 @@ function show(i){
 
   viewer.innerHTML=
     '<div class="sh-bar">'+
-      '<div class="sh-bar-left"><span class="sh-bar-icon">'+t.i+'</span><span class="sh-bar-title">'+t.t+'</span></div>'+
+      '<div class="sh-bar-left"><span class="sh-bar-icon">'+ico(t.i)+'</span><span class="sh-bar-title">'+t.t+'</span></div>'+
       '<div class="sh-bar-right">'+
         '<button class="sh-btn" onclick="nav(-1)">\u2190 Prev</button>'+
         '<button class="sh-btn" onclick="nav(1)">Next \u2192</button>'+

@@ -159,6 +159,35 @@ def calendar(a):
         a.dot(x, 26, 1.5); a.dot(x, 34, 1.5)
 
 
+def picture(a):
+    """A framed picture (a landscape with a sun): "match the picture", image tasks."""
+    a.wash(path("M8 38 L19 23 L27 31 L32 26 L41 38 Z"), "green")
+    a.ink(rect(4, 8, 40, 33, 2))
+    a.ink(poly([(8, 37), (19, 23), (28, 33)]), w="fine")
+    a.ink(poly([(25, 30), (32, 25), (41, 36)]), w="fine")
+    a.wash(circle(34, 16, 4.2), "yellow")
+    a.ink(circle(34, 16, 4.2), w="fine")
+
+
+def cards(a):
+    """Two flash cards, the front one tilted: flip cards, card games."""
+    a.ink(poly([(8, 13), (28, 9), (32, 33), (12, 37)], closed=True), w="fine")
+    a.wash(poly([(18, 12), (40, 14), (38, 40), (16, 38)], closed=True), "blue")
+    a.paper(poly([(19, 11), (41, 13), (39, 39), (17, 37)], closed=True))
+    a.ink(poly([(19, 11), (41, 13), (39, 39), (17, 37)], closed=True))
+    a.ink(line(23, 20, 35, 21), w="hair"); a.ink(line(22, 26, 34, 27), w="hair")
+
+
+def ladder(a):
+    """A ladder: fading scaffolds, step by step."""
+    a.wash(poly([(11, 42), (17, 6), (31, 6), (37, 42)], closed=True), "amber", dx=-1.8, dy=1.5, o=0.5)
+    a.ink(line(11, 43, 17, 5)); a.ink(line(37, 43, 31, 5))
+    for y in (12, 20, 28, 36):
+        x0 = 17 - (y - 5) * 6 / 38.0
+        a.ink(line(x0 + 0.6, y, 48 - x0 - 0.6, y), w="fine")
+
+
 ICONS = dict(pen=pen, bulb=bulb, books=books, book=book, cap=cap, gamepad=gamepad, bag=bag, magnifier=magnifier,
              clipboard=clipboard, note=note, mountain=mountain, mirror=mirror, palette=palette, clip=clip, link=link,
-             star=star, heart=heart, cup=cup, folder=folder, map=map, calendar=calendar)
+             star=star, heart=heart, cup=cup, folder=folder, map=map, calendar=calendar,
+             picture=picture, cards=cards, ladder=ladder)

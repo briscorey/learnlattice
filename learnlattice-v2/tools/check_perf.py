@@ -19,7 +19,8 @@ Fails (exit 1) when a change makes pages slower in a way we have already fixed o
     the unversioned full sprite /icons/ink.svg instead). Pages copied from
     static/ (games, interactives...) are scanned as well: any quoted /css/ or /js/ URL in them (a <script src>, a
     <link>, or a URL built in a script such as e.src="/js/student-engine.js?v=...") needs the right ?v=, typed by
-    hand there, so this rule is what catches a hash that was not updated after the file changed.
+    hand there, so this rule is what catches a hash that was not updated after the file changed. /icons/v/ sprite
+    URLs in those pages are checked the same way (tools/standalone.py writes all of these versions).
     Exceptions: tools/check_perf_allow.yaml (page path glob + asset + reason), reported when stale.
  6. Font preloads use exactly a URL that the page's CSS uses (otherwise the font downloads twice).
  7. assets/critical/*.css are up to date: the source hash in each header equals the hash of the CSS it
@@ -233,6 +234,9 @@ def main(argv):
                 path = re.sub(r"[?#].*$", "", url)
                 if not re.search(r"\.[0-9a-f]{16,}\.(css|js)$", path):
                     check_version(rel, url, path, "write %(path)s?v=%(v)s in static/" + rel + " (first 10 hex of its SHA-256)")
+            # ink icon sprites in hand-written pages (the standalone kit): python3 tools/standalone.py writes them
+            for url in sorted(set(re.findall(r"[\"'](/icons/v/[\w-]+\.svg(?:\?v=[0-9a-f]+)?)[#\"']", read_text(f)))):
+                check_version(rel, url, re.sub(r"[?#].*$", "", url), "run python3 tools/standalone.py (writes ?v=%(v)s)")
             continue
         html = read_text(f)
         if "<head" not in html or 'http-equiv="refresh"' in html[:600]:

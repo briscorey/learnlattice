@@ -10,37 +10,37 @@
 <meta property="og:description" content="Eleven free mini-games for learning to factorise: HCF, area models, boss battles, balloon popping and more.">
 <meta name="theme-color" content="#ff3d7f">
 <link rel="canonical" href="https://learnlattice.org/resources/factor-frenzy-game/">
-<script>location.search.indexOf("embed=1")>-1&&document.documentElement.classList.add("embed-mode")</script>
-<link href="/css/fonts.css?v=9142d786c0" rel="stylesheet">
+<!--lls-head--><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/standalone.css?v=998aafbc1a"><script>(function(){var c=document.documentElement.classList;try{var d=localStorage.getItem('ll-dark');if(d==='1'||(d===null&&matchMedia('(prefers-color-scheme: dark)').matches))c.add('dark')}catch(e){}try{if(self!==top||/[?&]embed=1/.test(location.search))c.add('lls-embed')}catch(e){c.add('lls-embed')}})()</script><script src="/js/standalone.js?v=f2ae9fe733" defer></script><!--/lls-head-->
 <style>
 /* VOICE: loud, friendly arcade for 12-year-olds; every win gets a pop.
    IDEA: a sweet-shop games arcade where each machine is one page of the workbook (A–J).
    PICTURE: the area model itself, animated: ? outside, ? on top, the answer slides in.
-   COLOUR and TYPE: sunflower ground, hot pink / turquoise / sky / orange / lime machines; Outfit (self-hosted, /css/fonts.css).
+   COLOUR and TYPE: sunflower ground, hot pink / turquoise / sky / orange / lime machines; the site fonts (standalone kit).
    LAYOUT: hero area model, then machines grouped Warm up, Core, Stretch, Challenge; games open full-width. */
-:root{color-scheme:light dark;--bg:light-dark(#fff1c9,#1b1836);--ink:light-dark(#22184a,#fff6e3);--card:light-dark(#fff,#2a2552);--soft:light-dark(#ffe39a,#332d63);--slot:light-dark(#e9dcff,#3d3672);--pink:#ff3d7f;--sun:#ffc531;--teal:#0fb5a5;--sky:#2f80ff;--orange:#ff7a1a;--lime:#5cbf2a;--grape:#7b5cff;--fh:'Outfit',system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--ff-bg:var(--paper);--ff-ink:var(--ink);--ff-card:var(--card);--ff-soft:light-dark(#ffe39a,var(--paper-deep));--ff-slot:light-dark(#e9dcff,#3E4A5E);--ff-pink:#ff3d7f;--ff-sun:#ffc531;--ff-teal:#0fb5a5;--ff-sky:#2f80ff;--ff-orange:#ff7a1a;--ff-lime:#5cbf2a;--ff-grape:#7b5cff;--ff-fh:var(--serif)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:var(--fh);line-height:1.05;text-wrap:balance;margin:0}
+body{margin:0;color:var(--ff-ink);font:500 17px/1.55 var(--font);overflow-x:clip}
+body.ff :is(h1,h2,h3){color:inherit}h1,h2,h3{font-family:var(--ff-fh);line-height:1.05;text-wrap:balance;margin:0}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.m{font-family:Outfit,sans-serif;font-weight:800;white-space:nowrap}.m i{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;padding-right:1px}
+.m{font-family:var(--font);font-weight:700;white-space:nowrap}.m i{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;padding-right:1px}
 button{font:inherit;color:inherit}
-.btn{font:800 18px/1 var(--fh);border:0;border-radius:16px;padding:13px 20px;min-height:48px;background:var(--c,var(--sky));color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.22);cursor:pointer;transition:transform .08s}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.22)}button:focus-visible,input:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
+.btn{font:800 18px/1 var(--ff-fh);border:0;border-radius:16px;padding:13px 20px;min-height:48px;background:var(--c,var(--ff-sky));color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.22);cursor:pointer;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.22)}button:focus-visible,input:focus-visible{outline:4px solid var(--ff-grape);outline-offset:3px}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}.shake{animation:shake .4s}
 @keyframes popin{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}.popin{animation:popin .45s both}
-.embed-mode .foot{display:none}
+.lls-embed .foot{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="lls ff">
+<!--lls-bar hub="/games/" label="Games"--><a class="lls-skip" href="#main">Skip to content</a><header class="lls-bar"><a class="lls-brand" href="/" title="Back to LearnLattice"><svg class="lls-logo" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M35 30 60 15 85 30V62L60 78 35 62ZM60 78v27" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="lls-logo-faint" d="M35 30 15 19M85 30l20-11M35 62 15 73M85 62l20 11" fill="none" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="15" r="11"/><circle cx="35" cy="30" r="10"/><circle cx="85" cy="30" r="10"/><circle cx="35" cy="62" r="10"/><circle cx="85" cy="62" r="10"/><circle cx="60" cy="78" r="11"/><circle class="lls-logo-dot" cx="60" cy="105" r="9"/></svg><span>LearnLattice</span></a><nav class="lls-crumbs" aria-label="Breadcrumb"><a href="/games/">Games</a></nav><div class="lls-bar-end"><button type="button" class="lls-dark" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="lls-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="lls-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header><!--/lls-bar-->
+<div id="main" class="lls-main">
 <style>
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);background:var(--pink);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.12)}
-.logo{font:800 24px/1 var(--fh);white-space:nowrap;display:flex;align-items:center;gap:8px;background:none;border:0;cursor:pointer;color:#fff;padding:0;min-height:44px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);background:var(--ff-pink);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.logo{font:800 24px/1 var(--ff-fh);white-space:nowrap;display:flex;align-items:center;gap:8px;background:none;border:0;cursor:pointer;color:#fff;padding:0;min-height:44px}
 .logo svg{width:34px;height:34px}
 .top .sp{flex:1}
-.pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.22);border-radius:99px;padding:6px 14px;font:800 18px/1 var(--fh);border:0;color:#fff;min-height:40px;cursor:pointer}
+.pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.22);border-radius:99px;padding:6px 14px;font:800 18px/1 var(--ff-fh);border:0;color:#fff;min-height:40px;cursor:pointer}
 .pill svg{width:22px;height:22px}.meav svg{width:28px;height:30px;display:block}.xpb{width:70px;height:10px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}.xpb i{display:block;height:100%;width:0;background:#ffc531;transition:width .6s}.logo{white-space:nowrap}
 @media(max-width:420px){#me>span:not(.meav){display:none}}
 @media(max-width:620px){.xpb{display:none}.logo{font-size:19px}.logo svg{width:28px}.top{gap:6px}.pill{padding:6px 10px}}
@@ -56,22 +56,22 @@ button{font:inherit;color:inherit}
 
 <main id="hub">
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;background:var(--sun);color:#22184a}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;background:var(--ff-sun);color:#22184a}
 .hero h1{font-size:clamp(44px,7vw,76px)}
 .hero .sub{font-size:19px;max-width:30em;margin:12px 0 22px;font-weight:700}
 .hbtn{display:flex;flex-wrap:wrap;gap:12px}
 .hpic{position:relative;background:#fff;border-radius:28px;padding:clamp(18px,3vw,34px);box-shadow:0 10px 0 rgba(0,0,0,.12)}
-.ham{display:grid;grid-template-columns:72px 1.7fr 1fr;grid-template-rows:64px 150px;gap:8px;font:800 clamp(26px,4vw,40px)/1 var(--fh)}
+.ham{display:grid;grid-template-columns:72px 1.7fr 1fr;grid-template-rows:64px 150px;gap:8px;font:800 clamp(26px,4vw,40px)/1 var(--ff-fh)}
 .ham>div{display:flex;align-items:center;justify-content:center;border-radius:16px;position:relative;overflow:hidden}
-.ham .t{background:#e9dcff;color:var(--grape)}.ham .o{background:#ffe0ec;color:var(--pink)}
-.ham .c1{background:var(--teal);color:#fff}.ham .c2{background:var(--sky);color:#fff}
+.ham .t{background:#e9dcff;color:var(--ff-grape)}.ham .o{background:#ffe0ec;color:var(--ff-pink)}
+.ham .c1{background:var(--ff-teal);color:#fff}.ham .c2{background:var(--ff-sky);color:#fff}
 .ham .sw{display:grid;place-items:center}.sw span{grid-area:1/1;display:block}.sw .q{animation:hq 7s infinite}.sw .a{animation:ha 7s infinite;opacity:0}
 .sw.d1 span{animation-delay:.6s}.sw.d2 span{animation-delay:1.2s}
 @keyframes hq{0%,30%{opacity:1;transform:none}38%,92%{opacity:0;transform:translateY(-30px)}100%{opacity:1}}
 @keyframes ha{0%,32%{opacity:0;transform:translateY(30px) scale(.6)}42%,90%{opacity:1;transform:none}100%{opacity:0}}
-.heq{margin-top:16px;text-align:center;font:800 clamp(22px,3.4vw,34px)/1.2 Outfit;color:#22184a}
-.heq b{color:var(--pink)}
-.bub{position:absolute;border-radius:50%;display:grid;place-items:center;font:800 18px/1 var(--fh);color:#fff;animation:flo 5s ease-in-out infinite}
+.heq{margin-top:16px;text-align:center;font:800 clamp(22px,3.4vw,34px)/1.2 'Atkinson Hyperlegible',sans-serif;color:#22184a}
+.heq b{color:var(--ff-pink)}
+.bub{position:absolute;border-radius:50%;display:grid;place-items:center;font:800 18px/1 var(--ff-fh);color:#fff;animation:flo 5s ease-in-out infinite}
 @keyframes flo{50%{transform:translateY(-14px) rotate(8deg)}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.ham{grid-template-rows:56px 120px;grid-template-columns:60px 1.7fr 1fr}}
 </style>
@@ -79,7 +79,7 @@ button{font:inherit;color:inherit}
   <div>
     <h1>Factor Frenzy</h1>
     <p class="sub">Factorising is expanding in reverse. We know the area. Can you find the sides? Eleven games, from factor rainbows to boss battles. Level up, collect badges and keep your streak alive!</p>
-    <div class="hbtn"><button class="btn" data-go="blaster" style="--c:var(--pink)">Play Bracket Blaster</button><button class="btn" data-go="boss" style="--c:var(--grape)">Fight the Bracket Boss</button><button class="btn" data-go="area" style="--c:var(--teal)">Start with the area model</button></div>
+    <div class="hbtn"><button class="btn" data-go="blaster" style="--c:var(--ff-pink)">Play Bracket Blaster</button><button class="btn" data-go="boss" style="--c:var(--ff-grape)">Fight the Bracket Boss</button><button class="btn" data-go="area" style="--c:var(--ff-teal)">Start with the area model</button></div>
   </div>
   <div class="hpic" aria-label="Animated area model: 9x + 6 = 3(3x + 2)">
     <div class="ham">
@@ -91,32 +91,32 @@ button{font:inherit;color:inherit}
       <div class="c2">6</div>
     </div>
     <div class="heq m">9<i>x</i> + 6 = <b>3</b>(3<i>x</i> + 2)</div>
-    <div class="bub" style="width:52px;height:52px;background:var(--orange);top:-20px;right:-12px">HCF</div>
-    <div class="bub" style="width:40px;height:40px;background:var(--lime);bottom:-14px;left:-10px;animation-delay:1s">×</div>
-    <div class="bub" style="width:34px;height:34px;background:var(--pink);top:42%;right:-16px;animation-delay:2s">÷</div>
+    <div class="bub" style="width:52px;height:52px;background:var(--ff-orange);top:-20px;right:-12px">HCF</div>
+    <div class="bub" style="width:40px;height:40px;background:var(--ff-lime);bottom:-14px;left:-10px;animation-delay:1s">×</div>
+    <div class="bub" style="width:34px;height:34px;background:var(--ff-pink);top:42%;right:-16px;animation-delay:2s">÷</div>
   </div>
 </section>
 
 <style>
 .grp{margin-bottom:34px}.grp h2{font-size:clamp(28px,4vw,40px);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.grp h2 small{font:700 16px/1 Outfit;opacity:.75}
+.grp h2 small{font:700 16px/1 'Atkinson Hyperlegible',sans-serif;opacity:.75}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:16px}
 .card{position:relative;text-align:left;border:0;border-radius:24px;padding:18px 18px 20px;background:var(--c);color:#fff;cursor:pointer;box-shadow:0 7px 0 rgba(0,0,0,.18);transition:transform .15s;overflow:hidden;min-height:200px;display:flex;flex-direction:column;gap:8px}
 .card:hover{transform:translateY(-4px) rotate(-.6deg)}.card:active{transform:translateY(3px)}
 .card svg{width:84px;height:64px}
 .card h3{font-size:27px}.card p{margin:0;font-weight:700;font-size:16px;line-height:1.35;opacity:.95}
-.card .sec{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.25);border-radius:99px;padding:4px 11px;font:800 15px/1 var(--fh)}
+.card .sec{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.25);border-radius:99px;padding:4px 11px;font:800 15px/1 var(--ff-fh)}
 .card.dk{color:#22184a}
 </style>
 <section class="band pband" id="pband"></section>
 <section class="band" id="modes"></section>
 
 <style>
-.gl{background:var(--teal);color:#fff}
+.gl{background:var(--ff-teal);color:#fff}
 .gl h2{font-size:clamp(28px,4vw,40px)}.gl p{margin:6px 0 18px;font-weight:700}
 .words{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .word{background:rgba(255,255,255,.16);border-radius:18px;padding:12px 16px}
-.word b{font:800 22px/1.2 var(--fh);display:block}.word span{display:inline-block;margin-right:12px;font-weight:700}
+.word b{font:800 22px/1.2 var(--ff-fh);display:block}.word span{display:inline-block;margin-right:12px;font-weight:700}
 .foot{padding:22px max(5vw,16px);font-size:15px;font-weight:700;opacity:.8}
 </style>
 <section class="band gl">
@@ -124,7 +124,7 @@ button{font:inherit;color:inherit}
   <p>Say each word. Find your language.</p>
   <div class="words" id="words"></div>
 </section>
-<style>.tch{background:var(--card)}.tch h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.tgrid>div{border-radius:20px;padding:16px 18px;background:var(--soft)}.tgrid h3{font-size:24px;margin-bottom:6px}.tgrid ul{margin:0;padding-left:20px;font-weight:700}.tgrid li{margin:4px 0}.foot a{color:inherit}</style>
+<style>.tch{background:var(--ff-card)}.tch h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.tgrid>div{border-radius:20px;padding:16px 18px;background:var(--ff-soft)}.tgrid h3{font-size:24px;margin-bottom:6px}.tgrid ul{margin:0;padding-left:20px;font-weight:700}.tgrid li{margin:4px 0}.foot a{color:inherit}</style>
 <section class="band tch">
   <h2>For teachers</h2>
   <div class="tgrid">
@@ -140,23 +140,23 @@ button{font:inherit;color:inherit}
 #play{padding:clamp(16px,3vw,36px) max(4vw,12px) 130px;max-width:1100px;margin:0 auto}
 .mh{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-end;background:var(--c);color:#fff;border-radius:26px;padding:20px 22px;box-shadow:0 7px 0 rgba(0,0,0,.15)}
 .mh h2{font-size:clamp(32px,5vw,48px)}.mh p{margin:4px 0 0;font-weight:700;max-width:40em}
-.lvl{font:800 15px/1 var(--fh);background:rgba(255,255,255,.25);border-radius:99px;padding:5px 11px;display:inline-block;margin-bottom:8px}
+.lvl{font:800 15px/1 var(--ff-fh);background:rgba(255,255,255,.25);border-radius:99px;padding:5px 11px;display:inline-block;margin-bottom:8px}
 .hud{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.dots{display:flex;gap:6px;flex-wrap:wrap}.dots span{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.3)}.dots .done{background:#fff}.dots .now{background:var(--sun);transform:scale(1.25)}
-.pts{font:800 22px/1 var(--fh)}
-.body{margin-top:22px;background:var(--card);border-radius:26px;padding:clamp(16px,3vw,32px);box-shadow:0 7px 0 rgba(0,0,0,.08)}
-.q{font:800 clamp(24px,4vw,36px)/1.25 Outfit;text-align:center;margin:4px 0 18px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dots span{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.3)}.dots .done{background:#fff}.dots .now{background:var(--ff-sun);transform:scale(1.25)}
+.pts{font:800 22px/1 var(--ff-fh)}
+.body{margin-top:22px;background:var(--ff-card);border-radius:26px;padding:clamp(16px,3vw,32px);box-shadow:0 7px 0 rgba(0,0,0,.08)}
+.q{font:800 clamp(24px,4vw,36px)/1.25 'Atkinson Hyperlegible',sans-serif;text-align:center;margin:4px 0 18px}
 .q .m{color:var(--c)}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
-.opt{border:0;border-radius:18px;padding:14px;min-height:64px;font:800 clamp(20px,3vw,26px)/1.1 Outfit;background:var(--oc,var(--sky));color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.2);cursor:pointer}
-.opt:active{transform:translateY(3px)}.opt.ok{background:var(--lime)!important}.opt.no{opacity:.35}
-.fb{min-height:54px;margin-top:14px;padding:12px 16px;border-radius:16px;background:var(--soft);font-weight:700;font-size:18px}
+.opt{border:0;border-radius:18px;padding:14px;min-height:64px;font:800 clamp(20px,3vw,26px)/1.1 'Atkinson Hyperlegible',sans-serif;background:var(--oc,var(--ff-sky));color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.2);cursor:pointer}
+.opt:active{transform:translateY(3px)}.opt.ok{background:var(--ff-lime)!important}.opt.no{opacity:.35}
+.fb{min-height:54px;margin-top:14px;padding:12px 16px;border-radius:16px;background:var(--ff-soft);font-weight:700;font-size:18px}
 .fb.good{background:#d8f7c4;color:#1f4d0b}.fb.bad{background:#ffd9e4;color:#7a1037}
-.lines{margin-top:12px;display:grid;gap:6px}.ln{font:800 clamp(18px,2.6vw,24px)/1.3 Outfit;padding:8px 14px;border-radius:12px;background:var(--soft);animation:popin .45s both;overflow-x:auto}
+.lines{margin-top:12px;display:grid;gap:6px}.ln{font:800 clamp(18px,2.6vw,24px)/1.3 'Atkinson Hyperlegible',sans-serif;padding:8px 14px;border-radius:12px;background:var(--ff-soft);animation:popin .45s both;overflow-x:auto}
 .ln:nth-child(2){animation-delay:.35s}.ln:nth-child(3){animation-delay:.7s}
 .nx{display:flex;justify-content:center;margin-top:16px}
-.inp{font:800 24px/1 Outfit;width:4.2em;text-align:center;padding:8px;border-radius:12px;border:3px dashed var(--c);background:var(--bg);color:var(--ink);min-height:48px}
-.inp.good{border:3px solid var(--lime);background:#d8f7c4;color:#1f4d0b}.inp.bad{border-color:var(--pink);background:#ffd9e4;color:#7a1037}
+.inp{font:800 24px/1 'Atkinson Hyperlegible',sans-serif;width:4.2em;text-align:center;padding:8px;border-radius:12px;border:3px dashed var(--c);background:var(--ff-bg);color:var(--ff-ink);min-height:48px}
+.inp.good{border:3px solid var(--ff-lime);background:#d8f7c4;color:#1f4d0b}.inp.bad{border-color:var(--ff-pink);background:#ffd9e4;color:#7a1037}
 </style>
 <main id="play" hidden><div id="stage"></div></main>
 <div id="brax" hidden></div><div id="toasts" aria-live="polite"></div>
@@ -164,17 +164,17 @@ button{font:inherit;color:inherit}
 
 <style>
 /* game-specific */
-.rbw svg{width:100%;height:auto;display:block}.rbw .st{font:800 18px Outfit;fill:#fff}
+.rbw svg{width:100%;height:auto;display:block}.rbw .st{font:800 18px 'Atkinson Hyperlegible',sans-serif;fill:#fff}
 .arcp{stroke-dasharray:1;stroke-dashoffset:1;animation:dash .8s forwards}@keyframes dash{to{stroke-dashoffset:0}}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin-top:10px}
-.tile{min-height:52px;border:0;border-radius:14px;background:var(--slot);font:800 20px/1 var(--fh);cursor:pointer;color:var(--ink)}
+.tile{min-height:52px;border:0;border-radius:14px;background:var(--ff-slot);font:800 20px/1 var(--ff-fh);cursor:pointer;color:var(--ff-ink)}
 .tile.ok{background:var(--tc);color:#fff;transform:scale(1.06)}.tile.no{background:#ffd9e4;color:#7a1037}
 .planets{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .pl{border-radius:22px;padding:16px;text-align:center;color:#fff}
-.pl .n{font:800 clamp(40px,7vw,64px)/1 var(--fh);display:block}
+.pl .n{font:800 clamp(40px,7vw,64px)/1 var(--ff-fh);display:block}
 .fl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px;min-height:10px}
-.fl span{background:rgba(255,255,255,.25);border-radius:10px;padding:3px 9px;font-weight:800}.fl span.cm{background:#fff;color:var(--ink)}
-.am{display:grid;grid-template-columns:minmax(56px,auto) repeat(var(--k,2),minmax(0,1fr));gap:8px;max-width:560px;margin:0 auto;font:800 clamp(20px,3.4vw,30px)/1.1 Outfit}
+.fl span{background:rgba(255,255,255,.25);border-radius:10px;padding:3px 9px;font-weight:800}.fl span.cm{background:#fff;color:var(--ff-ink)}
+.am{display:grid;grid-template-columns:minmax(56px,auto) repeat(var(--k,2),minmax(0,1fr));gap:8px;max-width:560px;margin:0 auto;font:800 clamp(20px,3.4vw,30px)/1.1 'Atkinson Hyperlegible',sans-serif}
 .am>div,.am>input{border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px}
 .am .tp{background:#e9dcff;color:#5a3fd6}.am .ot{background:#ffe0ec;color:#c4185a;padding:0 10px}
 .am .cl{background:var(--cc);color:#fff;min-height:110px}
@@ -183,78 +183,78 @@ button{font:inherit;color:inherit}
 .am .fill{animation:popin .45s both}
 .kid{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
 .kid svg{width:clamp(80px,14vw,120px)}
-.bubble{position:relative;background:var(--soft);border-radius:22px;padding:16px 20px;font:800 clamp(22px,3.6vw,32px)/1.25 Outfit}
-.bubble small{display:block;font:700 16px/1.2 Outfit;opacity:.75;margin-bottom:4px}
-.bubble::before{content:'';position:absolute;left:-16px;top:40%;border:10px solid transparent;border-right:16px solid var(--soft)}
+.bubble{position:relative;background:var(--ff-soft);border-radius:22px;padding:16px 20px;font:800 clamp(22px,3.6vw,32px)/1.25 'Atkinson Hyperlegible',sans-serif}
+.bubble small{display:block;font:700 16px/1.2 'Atkinson Hyperlegible',sans-serif;opacity:.75;margin-bottom:4px}
+.bubble::before{content:'';position:absolute;left:-16px;top:40%;border:10px solid transparent;border-right:16px solid var(--ff-soft)}
 .slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
-.slot{width:clamp(38px,8vw,56px);height:clamp(48px,10vw,68px);border-radius:12px;background:var(--slot);display:grid;place-items:center;font:800 clamp(24px,5vw,38px)/1 var(--fh)}
+.slot{width:clamp(38px,8vw,56px);height:clamp(48px,10vw,68px);border-radius:12px;background:var(--ff-slot);display:grid;place-items:center;font:800 clamp(24px,5vw,38px)/1 var(--ff-fh)}
 .slot.now{outline:4px solid var(--c);outline-offset:2px}.slot.got{background:var(--sc);color:#fff;animation:popin .5s both}
 .keyg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.key{display:flex;align-items:center;justify-content:space-between;gap:8px;border:0;border-radius:14px;padding:10px 12px;background:var(--soft);font:800 19px/1.1 Outfit;cursor:pointer;min-height:52px;color:var(--ink)}
-.key b{background:var(--c);color:#fff;border-radius:10px;width:34px;height:34px;display:grid;place-items:center;font:800 20px/1 var(--fh);flex:none}
+.key{display:flex;align-items:center;justify-content:space-between;gap:8px;border:0;border-radius:14px;padding:10px 12px;background:var(--ff-soft);font:800 19px/1.1 'Atkinson Hyperlegible',sans-serif;cursor:pointer;min-height:52px;color:var(--ff-ink)}
+.key b{background:var(--c);color:#fff;border-radius:10px;width:34px;height:34px;display:grid;place-items:center;font:800 20px/1 var(--ff-fh);flex:none}
 .key.used{opacity:.3;pointer-events:none}
-.bhud{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:800 22px/1 var(--fh);margin-bottom:10px}
+.bhud{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:800 22px/1 var(--ff-fh);margin-bottom:10px}
 .bhud svg{width:30px;height:30px}
-.qbig{text-align:center;font-size:clamp(22px,4vw,34px);padding:10px;border-radius:16px;background:var(--soft);margin-bottom:12px;white-space:normal}
+.qbig{text-align:center;font-size:clamp(22px,4vw,34px);padding:10px;border-radius:16px;background:var(--ff-soft);margin-bottom:12px;white-space:normal}
 .arena{position:relative;height:min(60vh,460px);border-radius:24px;overflow:hidden;background:linear-gradient(#45b9ff,#b6e6ff 70%,#ffe39a)}
 .cloud{position:absolute;width:120px;height:40px;background:#fff;border-radius:40px;opacity:.85;animation:drift 26s linear infinite}
 .cloud::before{content:'';position:absolute;width:60px;height:60px;border-radius:50%;background:#fff;left:22px;top:-26px}
 @keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(1200px)}}
 .bal{position:absolute;bottom:-160px;width:24%;display:flex;justify-content:center;animation:rise var(--d) linear forwards}
 @keyframes rise{to{transform:translateY(calc(-1 * var(--H)))}}
-.bb{position:relative;width:min(100%,150px);aspect-ratio:.82;border:0;border-radius:50% 50% 47% 53%/58% 58% 42% 42%;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.8) 0 8%,transparent 9%),var(--bc);color:#fff;font:800 clamp(12px,2.9vw,19px)/1.1 Outfit;box-shadow:inset -9px -12px 0 rgba(0,0,0,.14);cursor:pointer;padding:6px;text-shadow:0 2px 0 rgba(0,0,0,.35);animation:sway 2.6s ease-in-out infinite}
+.bb{position:relative;width:min(100%,150px);aspect-ratio:.82;border:0;border-radius:50% 50% 47% 53%/58% 58% 42% 42%;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.8) 0 8%,transparent 9%),var(--bc);color:#fff;font:800 clamp(12px,2.9vw,19px)/1.1 'Atkinson Hyperlegible',sans-serif;box-shadow:inset -9px -12px 0 rgba(0,0,0,.14);cursor:pointer;padding:6px;text-shadow:0 2px 0 rgba(0,0,0,.35);animation:sway 2.6s ease-in-out infinite}
 .bb::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:70px;background:rgba(0,0,0,.3)}
 .bb .m i{font-family:Georgia,serif}
 @keyframes sway{50%{transform:rotate(5deg) translateX(4px)}}
 .bb.pop{animation:pop .3s forwards}@keyframes pop{to{transform:scale(1.8);opacity:0}}
 .bal.x .bb{opacity:.3;filter:grayscale(1);pointer-events:none}
 .diff{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.diff .btn{min-height:110px;font-size:26px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}.diff .btn small{font:700 15px/1.2 Outfit}
-.scene{width:100%;height:auto;display:block;background:var(--soft);border-radius:20px;margin-bottom:12px}
-.story{font-weight:700;font-size:19px;margin:0 0 6px}.flag{font:800 16px/1 var(--fh);background:var(--c);color:#fff;border-radius:99px;padding:5px 12px;display:inline-block;margin-bottom:10px}
-.win{text-align:center}.win h2{font-size:clamp(40px,7vw,64px);color:var(--c)}.win .big{font:800 26px/1.2 var(--fh);margin:6px 0 14px}
+.diff .btn{min-height:110px;font-size:26px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}.diff .btn small{font:700 15px/1.2 'Atkinson Hyperlegible',sans-serif}
+.scene{width:100%;height:auto;display:block;background:var(--ff-soft);border-radius:20px;margin-bottom:12px}
+.story{font-weight:700;font-size:19px;margin:0 0 6px}.flag{font:800 16px/1 var(--ff-fh);background:var(--c);color:#fff;border-radius:99px;padding:5px 12px;display:inline-block;margin-bottom:10px}
+.win{text-align:center}.win h2{font-size:clamp(40px,7vw,64px);color:var(--c)}.win .big{font:800 26px/1.2 var(--ff-fh);margin:6px 0 14px}
 .win svg.trophy{width:150px;height:150px}.starrow{display:flex;justify-content:center;gap:10px;margin:10px 0}.starrow svg{width:56px;height:56px}
-.boxwrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font:800 clamp(26px,5vw,42px)/1.3 Outfit;margin:18px 0}
-.hintb{background:none;border:2px solid var(--c);color:var(--ink);border-radius:12px;padding:8px 14px;font-weight:800;cursor:pointer;min-height:44px}
+.boxwrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font:800 clamp(26px,5vw,42px)/1.3 'Atkinson Hyperlegible',sans-serif;margin:18px 0}
+.hintb{background:none;border:2px solid var(--c);color:var(--ff-ink);border-radius:12px;padding:8px 14px;font-weight:800;cursor:pointer;min-height:44px}
 @media(max-width:600px){.planets{grid-template-columns:1fr 1fr}.bubble::before{display:none}.kid{grid-template-columns:minmax(0,1fr)}.kid svg{margin:0 auto}}
 </style>
 
 <style>
 /* player, mascot, badges, boss, memory */
-.pband{background:var(--grape);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,3vw,32px);align-items:center}
+.pband{background:var(--ff-grape);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,3vw,32px);align-items:center}
 .pband svg.av{width:clamp(90px,12vw,130px);display:block;animation:bob 2.2s ease-in-out infinite}
-.pband h2{font-size:clamp(30px,4.5vw,44px)}.pband .ttl{margin:4px 0 0;font:800 20px/1.2 var(--fh);color:var(--sun)}
+.pband h2{font-size:clamp(30px,4.5vw,44px)}.pband .ttl{margin:4px 0 0;font:800 20px/1.2 var(--ff-fh);color:var(--ff-sun)}
 .pband .sm,.dlg .sm{font-size:15px;font-weight:700;margin:4px 0 10px;opacity:.9}
-.xpL{height:18px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin:10px 0 4px}.xpL i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .6s}
+.xpL{height:18px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin:10px 0 4px}.xpL i{display:block;height:100%;background:var(--ff-sun);border-radius:99px;transition:width .6s}
 .bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:8px}.bdg span{display:block}.bdg .off{opacity:.35}.bdg svg{width:100%;height:auto;display:block}
 @media(max-width:760px){.pband{grid-template-columns:auto minmax(0,1fr)}.pband .bdgw{grid-column:1/-1}}
 @keyframes bob{50%{transform:translateY(-10px) scale(1.03,.97)}}
 .hbrax{position:absolute;right:-18px;bottom:-34px;width:clamp(70px,9vw,100px);animation:bob 2.2s ease-in-out infinite}.hbrax svg{width:100%;display:block}
-.card .nw{position:absolute;top:48px;right:14px;background:var(--sun);color:#22184a;border-radius:99px;padding:4px 10px;font:800 14px/1 var(--fh);animation:bump 1.6s infinite}
-.kn{position:absolute;top:6px;left:9px;font:800 12px/1 Outfit;opacity:.75}.opt{position:relative}
+.card .nw{position:absolute;top:48px;right:14px;background:var(--ff-sun);color:#22184a;border-radius:99px;padding:4px 10px;font:800 14px/1 var(--ff-fh);animation:bump 1.6s infinite}
+.kn{position:absolute;top:6px;left:9px;font:800 12px/1 'Atkinson Hyperlegible',sans-serif;opacity:.75}.opt{position:relative}
 #brax{position:fixed;right:10px;bottom:8px;z-index:40;display:flex;flex-direction:row-reverse;align-items:flex-end;gap:4px;pointer-events:none}
 #brax[hidden]{display:none}
 #brax svg{width:clamp(62px,8vw,92px);display:block;transition:filter .3s}
-#brax .say{background:#fff;color:#22184a;border-radius:16px 16px 4px 16px;padding:8px 12px;font:800 16px/1.2 var(--fh);box-shadow:0 4px 0 rgba(0,0,0,.15);max-width:170px;opacity:0;transform:translateY(8px) scale(.8);transition:.25s;margin-bottom:46px}
+#brax .say{background:#fff;color:#22184a;border-radius:16px 16px 4px 16px;padding:8px 12px;font:800 16px/1.2 var(--ff-fh);box-shadow:0 4px 0 rgba(0,0,0,.15);max-width:170px;opacity:0;transform:translateY(8px) scale(.8);transition:.25s;margin-bottom:46px}
 #brax.talk .say{opacity:1;transform:none}
 #brax.good svg{animation:hop .55s}#brax.bad svg{animation:wob .55s}
 #brax.fire svg{filter:drop-shadow(0 0 8px #ff7a1a) drop-shadow(0 0 3px #ffc531)}
 @keyframes hop{40%{transform:translateY(-24px) rotate(-8deg)}}@keyframes wob{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
 #toasts{position:fixed;top:74px;right:12px;z-index:70;display:grid;gap:8px}
-.toast{display:flex;gap:10px;align-items:center;background:var(--card);color:var(--ink);border-radius:18px;padding:10px 16px 10px 10px;box-shadow:0 6px 0 rgba(0,0,0,.18);animation:tin .5s both;font:800 18px/1.15 var(--fh);max-width:290px;border:3px solid var(--sun)}
-.toast small{font:700 14px Outfit;color:var(--pink)}.toast svg{width:48px;height:52px;flex:none}
+.toast{display:flex;gap:10px;align-items:center;background:var(--ff-card);color:var(--ff-ink);border-radius:18px;padding:10px 16px 10px 10px;box-shadow:0 6px 0 rgba(0,0,0,.18);animation:tin .5s both;font:800 18px/1.15 var(--ff-fh);max-width:290px;border:3px solid var(--ff-sun)}
+.toast small{font:700 14px 'Atkinson Hyperlegible',sans-serif;color:var(--ff-pink)}.toast svg{width:48px;height:52px;flex:none}
 .toast.out{animation:tout .5s forwards}@keyframes tin{from{transform:translateX(120%) rotate(8deg)}}@keyframes tout{to{transform:translateX(130%);opacity:0}}
-.ftx{position:fixed;z-index:55;pointer-events:none;font:800 32px/1 var(--fh);color:var(--fc);-webkit-text-stroke:1.5px #fff;paint-order:stroke;white-space:nowrap;animation:ftx 1s forwards;transform:translate(-50%,-50%)}
+.ftx{position:fixed;z-index:55;pointer-events:none;font:800 32px/1 var(--ff-fh);color:var(--fc);-webkit-text-stroke:1.5px #fff;paint-order:stroke;white-space:nowrap;animation:ftx 1s forwards;transform:translate(-50%,-50%)}
 @keyframes ftx{to{transform:translate(-50%,-150%) scale(1.3);opacity:0}}
-.stk{display:flex;align-items:center;gap:4px;font:800 18px/1 var(--fh);min-height:24px}.stk svg{width:24px;height:24px;animation:flick .35s infinite alternate}.stk.hot{color:var(--sun);font-size:22px}
+.stk{display:flex;align-items:center;gap:4px;font:800 18px/1 var(--ff-fh);min-height:24px}.stk svg{width:24px;height:24px;animation:flick .35s infinite alternate}.stk.hot{color:var(--ff-sun);font-size:22px}
 @keyframes flick{to{transform:scale(1.18) rotate(5deg)}}
 .ov{position:fixed;inset:0;z-index:65;background:rgba(34,24,74,.6);display:grid;place-items:center;padding:16px}
-.dlg{background:var(--card);border-radius:28px;padding:26px;max-width:440px;width:100%;text-align:center;box-shadow:0 12px 0 rgba(0,0,0,.2);animation:popin .4s both}
+.dlg{background:var(--ff-card);border-radius:28px;padding:26px;max-width:440px;width:100%;text-align:center;box-shadow:0 12px 0 rgba(0,0,0,.2);animation:popin .4s both}
 .dlg svg.av{width:120px;animation:bob 2s ease-in-out infinite}.dlg h2{font-size:36px}.dlg p{font-weight:700}
-.swc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}.swc button{width:44px;height:44px;border-radius:50%;border:4px solid var(--card);box-shadow:0 0 0 2px rgba(0,0,0,.1);cursor:pointer}.swc button.on{box-shadow:0 0 0 4px var(--ink);transform:scale(1.1)}
-.dlg input{font:800 20px Outfit;padding:10px 14px;border-radius:14px;border:3px solid var(--grape);width:100%;text-align:center;background:var(--bg);color:var(--ink);min-height:48px}
+.swc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}.swc button{width:44px;height:44px;border-radius:50%;border:4px solid var(--ff-card);box-shadow:0 0 0 2px rgba(0,0,0,.1);cursor:pointer}.swc button.on{box-shadow:0 0 0 4px var(--ff-ink);transform:scale(1.1)}
+.dlg input{font:800 20px 'Atkinson Hyperlegible',sans-serif;padding:10px 14px;border-radius:14px;border:3px solid var(--ff-grape);width:100%;text-align:center;background:var(--ff-bg);color:var(--ff-ink);min-height:48px}
 .barena{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(var(--bg2,#fff1c9),#fffdf6);padding:14px;color:#22184a}
-.bbar{display:flex;align-items:center;gap:10px;font:800 18px/1.1 var(--fh);flex-wrap:wrap}.bbar span{flex:none}
+.bbar{display:flex;align-items:center;gap:10px;font:800 18px/1.1 var(--ff-fh);flex-wrap:wrap}.bbar span{flex:none}
 .hpw{flex:1;min-width:120px;height:22px;background:rgba(0,0,0,.1);border-radius:99px;overflow:hidden;border:3px solid #22184a}.hp{height:100%;width:100%;background:linear-gradient(90deg,#ff3d7f,#ff7a1a);transition:width .5s}
 .bstage{position:relative;height:clamp(180px,32vh,260px);display:grid;place-items:center}
 .bsvg{width:clamp(120px,min(28vw,30vh),220px);animation:bob 2s ease-in-out infinite}.bsvg svg{width:100%;height:auto;display:block}
@@ -263,21 +263,21 @@ button{font:inherit;color:inherit}
 .bsvg.die{animation:die 1.1s forwards}@keyframes die{to{transform:scale(0) rotate(600deg);opacity:0}}
 .tent{transform-box:fill-box;transform-origin:top;animation:tent 1.5s ease-in-out infinite alternate}@keyframes tent{to{transform:rotate(12deg)}}
 .blink{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.2}}
-.dmg{position:absolute;top:8%;left:50%;font:800 clamp(28px,5vw,42px)/1 var(--fh);color:#ff3d7f;-webkit-text-stroke:2px #fff;paint-order:stroke;pointer-events:none;opacity:0;white-space:nowrap}
+.dmg{position:absolute;top:8%;left:50%;font:800 clamp(28px,5vw,42px)/1 var(--ff-fh);color:#ff3d7f;-webkit-text-stroke:2px #fff;paint-order:stroke;pointer-events:none;opacity:0;white-space:nowrap}
 .dmg.on{animation:dmg 1s forwards}@keyframes dmg{0%{transform:translate(-50%,10px) scale(.4);opacity:0}25%{transform:translate(-50%,-10px) scale(1.2);opacity:1}100%{transform:translate(-50%,-60px);opacity:0}}
-.shot{position:absolute;left:50%;bottom:12px;width:64px;height:64px;margin-left:-32px;border-radius:50%;background:radial-gradient(#fff 20%,#ffc531 45%,#ff7a1a);box-shadow:0 0 30px 8px #ffc531;display:grid;place-items:center;font:800 22px var(--fh);color:#22184a;animation:shot .36s ease-in forwards;z-index:2}
+.shot{position:absolute;left:50%;bottom:12px;width:64px;height:64px;margin-left:-32px;border-radius:50%;background:radial-gradient(#fff 20%,#ffc531 45%,#ff7a1a);box-shadow:0 0 30px 8px #ffc531;display:grid;place-items:center;font:800 22px var(--ff-fh);color:#22184a;animation:shot .36s ease-in forwards;z-index:2}
 @keyframes shot{to{bottom:58%;transform:scale(.6) rotate(360deg)}}
 .barena.ouch{animation:ouch .5s}@keyframes ouch{30%{box-shadow:inset 0 0 0 40px rgba(255,61,127,.55);transform:translateX(-12px)}60%{transform:translateX(12px)}}
 .phud{display:flex;align-items:center;gap:12px}.phud span{display:flex;gap:2px}.phud svg{width:26px;height:26px}
 .tbar{flex:1;height:14px;border-radius:99px;background:rgba(0,0,0,.12);overflow:hidden}.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff3d7f,#ffc531,#5cbf2a);background-size:300% 100%}
 .bintro{text-align:center;padding:16px}.bintro .bsvg{margin:0 auto 10px}.bintro h3{font-size:clamp(32px,5vw,46px);margin-top:8px}.bintro p{font-weight:800;font-size:19px;max-width:30em;margin:8px auto 16px}
-.mmhud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:800 20px/1 var(--fh);margin-bottom:12px}
+.mmhud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:800 20px/1 var(--ff-fh);margin-bottom:12px}
 .mm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;perspective:900px;max-width:780px;margin:0 auto}@media(max-width:600px){.mm{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .mc{border:0;background:none;padding:0;aspect-ratio:5/4;cursor:pointer}
 .mc .in{position:relative;display:block;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}.mc.up .in{transform:rotateY(180deg)}
-.fc{position:absolute;inset:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 5px 0 rgba(0,0,0,.18);padding:6px;font:800 clamp(14px,2.5vw,22px)/1.15 Outfit;color:#fff}
+.fc{position:absolute;inset:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 5px 0 rgba(0,0,0,.18);padding:6px;font:800 clamp(14px,2.5vw,22px)/1.15 'Atkinson Hyperlegible',sans-serif;color:#fff}
 .fc .m{white-space:normal}.fc.bk{background:repeating-linear-gradient(45deg,#ff3d7f 0 14px,#ff5a93 14px 28px)}.fc.bk svg{width:42%;height:auto}
-.fc.fr{transform:rotateY(180deg)}.fc.q{background:#2f80ff}.fc.a{background:#0fb5a5}.fc small{font:700 12px Outfit;opacity:.85;margin-top:4px}
+.fc.fr{transform:rotateY(180deg)}.fc.q{background:#2f80ff}.fc.a{background:#0fb5a5}.fc small{font:700 12px 'Atkinson Hyperlegible',sans-serif;opacity:.85;margin-top:4px}
 .mc.got .fr{background:#5cbf2a;box-shadow:0 0 0 4px #ffc531,0 5px 0 rgba(0,0,0,.18)}.mc.got{animation:jump .5s;pointer-events:none}@keyframes jump{50%{transform:translateY(-10px) scale(1.06)}}
 </style>
 <script>
@@ -405,7 +405,7 @@ const RUN={
   const draw=()=>{let s='';for(let i=0;i<Math.ceil(k/2);i++){const j=k-1-i;if(!found.has(f[i]))continue;const an=i===newest?' class="arcp"':'';
     if(i===j){s+=`<circle${an} pathLength="1" cx="${xs[i]}" cy="160" r="22" fill="none" stroke="${COL[i%7]}" stroke-width="8"/>`;continue}
     const rx=(xs[j]-xs[i])/2,ry=Math.min(150,24+rx*.5);s+=`<path${an} pathLength="1" d="M${xs[i]} 188A${rx} ${ry} 0 0 1 ${xs[j]} 188" fill="none" stroke="${COL[i%7]}" stroke-width="10" stroke-linecap="round"/>`}
-    s+=f.map((v,i)=>`<circle cx="${xs[i]}" cy="206" r="21" fill="${found.has(v)?COL[Math.min(i,k-1-i)%7]:'var(--slot)'}"/><text x="${xs[i]}" y="213" text-anchor="middle" class="st" ${found.has(v)?'':'style="fill:#7b5cff"'}>${found.has(v)?v:'?'}</text>`).join('');$('#arc').innerHTML=s};draw();
+    s+=f.map((v,i)=>`<circle cx="${xs[i]}" cy="206" r="21" fill="${found.has(v)?COL[Math.min(i,k-1-i)%7]:'var(--ff-slot)'}"/><text x="${xs[i]}" y="213" text-anchor="middle" class="st" ${found.has(v)?'':'style="fill:#7b5cff"'}>${found.has(v)?v:'?'}</text>`).join('');$('#arc').innerHTML=s};draw();
   $('#tl').onclick=e=>{const b=e.target.closest('.tile');if(!b||found.size===k)return;const v=+b.dataset.v;if(found.has(v))return;
     if(n%v===0){const w=n/v;found.add(v);found.add(w);newest=f.indexOf(Math.min(v,w));const c=COL[newest%7];[v,w].forEach(x=>{const t=stage.querySelector(`.tile[data-v="${x}"]`);t.classList.add('ok');t.style.setProperty('--tc',c)});good();burst(b,16);draw();
       say(`<span class="m">${Math.min(v,w)} × ${Math.max(v,w)} = ${n}</span>`,'good');
@@ -596,7 +596,7 @@ function brax(c,cls=''){return`<svg class="${cls}" viewBox="0 0 100 104" aria-hi
 const TITLES=['Factor Rookie','HCF Hunter','Bracket Builder','Term Tamer','Expansion Expert','Sign Keeper','Factor Wizard','Bracket Legend','Algebra Master'];
 function lvOf(x){let l=1,need=100;while(x>=need){x-=need;l++;need=100+(l-1)*50}return{l,cur:x,need,title:TITLES[Math.min(l-1,TITLES.length-1)]}}
 const BADGES=[['first','First factor','Get your first answer right','1','#2f80ff'],['streak5','On fire','5 right in a row','5','#ff7a1a'],['streak10','Unstoppable','10 right in a row','10','#ff3d7f'],['rainbow','Rainbow maker','Finish Factor Rainbows','A','#0fb5a5'],['code','Code cracker','Crack a Code Breaker word','F','#2f80ff'],['teacher','Top teacher','Finish Be the Teacher','G','#5cbf2a'],['letter','Letter legend','Finish Letter Lab','H','#e0457b'],['world','Globetrotter','Finish World Trip','IJ','#0d8fd6'],['memory','Total recall','Finish Memory Match','M','#ff7a1a'],['blaster','Balloon buster','Score 150 in Bracket Blaster','E','#ff3d7f'],['boss','Boss slayer','Beat your first boss','B','#22184a'],['allboss','Boss legend','Beat all four bosses','★','#e8a400'],['explorer','Explorer','Play six different games','6','#7b5cff'],['lvl5','Level 5','Reach level 5','L5','#5cbf2a']];
-function BADGE(b,on=1){return`<svg viewBox="0 0 60 64" role="img" aria-label="${b[1]}"><path d="M30 3l25 14v28L30 59 5 45V17z" fill="${on?b[4]:'#a9a3c4'}" stroke="#fff" stroke-width="3"/><path d="M12 21l18-10" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/><text x="30" y="${b[3].length>1?38:40}" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="${b[3].length>1?17:22}" fill="#fff">${b[3]}</text></svg>`}
+function BADGE(b,on=1){return`<svg viewBox="0 0 60 64" role="img" aria-label="${b[1]}"><path d="M30 3l25 14v28L30 59 5 45V17z" fill="${on?b[4]:'#a9a3c4'}" stroke="#fff" stroke-width="3"/><path d="M12 21l18-10" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/><text x="30" y="${b[3].length>1?38:40}" text-anchor="middle" font-family="'Atkinson Hyperlegible',sans-serif" font-weight="800" font-size="${b[3].length>1?17:22}" fill="#fff">${b[3]}</text></svg>`}
 function toast(h){const t=document.createElement('div');t.className='toast';t.innerHTML=h;$('#toasts').appendChild(t);setTimeout(()=>t.classList.add('out'),3300);setTimeout(()=>t.remove(),3900)}
 function award(id){if(!id||P.badges.includes(id))return;const b=BADGES.find(x=>x[0]===id);if(!b)return;P.badges.push(id);save();toast(`${BADGE(b)}<div><small>New badge!</small><br>${b[1]}</div>`);setTimeout(fanfare,200)}
 function checkBadges(){if(P.stats.correct>=1)award('first');if(G.streak>=5)award('streak5');if(G.streak>=10)award('streak10');if(Object.keys(P.played).length>=6)award('explorer');if(lvOf(P.xp).l>=5)award('lvl5')}
@@ -611,7 +611,7 @@ function streakUI(){const s=$('#stk');if(!s)return;const n=G.streak||0;s.innerHT
 function reward(n,el){G.streak=(G.streak||0)+1;P.stats.correct++;if(G.streak>P.stats.best)P.stats.best=G.streak;floatTxt(el,'+'+n);if(G.streak%5===0)setTimeout(()=>{floatTxt(null,`${G.streak} in a row!`,'#ff7a1a');burst(null,50)},250);mascot('good');streakUI();addXP(n);checkBadges()}
 function oops(){G.streak=0;streakUI();mascot('bad')}
 function welcome(){if($('.ov'))return;const o=document.createElement('div');o.className='ov';let col=P.col;
- o.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-label="Choose your player"><div id="wav">${brax(BRAXC[col],'av')}</div><h2>Meet Brax!</h2><p>Brax is a bracket monster who loves factorising. Pick a colour and a player name.</p><div class="swc">${BRAXC.map((c,i)=>`<button data-c="${i}" style="background:${c}" class="${i===col?'on':''}" aria-label="Colour ${i+1}"></button>`).join('')}</div><input id="pn" maxlength="16" placeholder="Player name" value="${esc(P.name)}" autocomplete="off" aria-label="Player name"><p class="sm">Use a nickname. It stays on this device only.</p><button class="btn" id="pgo" style="--c:var(--pink)">Let's play!</button></div>`;
+ o.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-label="Choose your player"><div id="wav">${brax(BRAXC[col],'av')}</div><h2>Meet Brax!</h2><p>Brax is a bracket monster who loves factorising. Pick a colour and a player name.</p><div class="swc">${BRAXC.map((c,i)=>`<button data-c="${i}" style="background:${c}" class="${i===col?'on':''}" aria-label="Colour ${i+1}"></button>`).join('')}</div><input id="pn" maxlength="16" placeholder="Player name" value="${esc(P.name)}" autocomplete="off" aria-label="Player name"><p class="sm">Use a nickname. It stays on this device only.</p><button class="btn" id="pgo" style="--c:var(--ff-pink)">Let's play!</button></div>`;
  document.body.appendChild(o);
  o.querySelector('.swc').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;col=+b.dataset.c;o.querySelectorAll('.swc button').forEach(x=>x.classList.toggle('on',x===b));$('#wav').innerHTML=brax(BRAXC[col],'av');tone(520+col*60,.08)};
  const done=()=>{P.col=col;P.name=$('#pn').value.trim().slice(0,16)||'Player';save();o.remove();renderMe();renderBand();good()};
@@ -626,7 +626,7 @@ const BOSS=[
  {n:'The HCF Kraken',k:'kraken',c:'#7b5cff',bg:'#d8ccff',hp:8,time:13,gen:'stretch',taunt:'Letters, squares, three terms. My tentacles hold them all!'}];
 function bossSVG(B){const c=B.c;
  if(B.k==='slime')return`<svg viewBox="0 0 200 200"><ellipse cx="100" cy="184" rx="78" ry="10" fill="rgba(0,0,0,.18)"/><path d="M24 180Q12 98 100 36q88 62 76 144z" fill="${c}"/><path d="M100 38q-8-16 6-26" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="66" cy="84" rx="11" ry="20" fill="#fff" opacity=".35"/><circle cx="78" cy="114" r="18" fill="#fff"/><circle cx="122" cy="114" r="18" fill="#fff"/><circle cx="82" cy="117" r="8" fill="#22184a"/><circle cx="118" cy="117" r="8" fill="#22184a"/><path d="M60 92l28 10M140 92l-28 10" stroke="#22184a" stroke-width="6" stroke-linecap="round"/><path d="M74 148q26 18 52 0z" fill="#1e5e0a"/><circle cx="148" cy="152" r="7" fill="#fff" opacity=".35"/><circle cx="46" cy="160" r="5" fill="#fff" opacity=".3"/></svg>`;
- if(B.k==='robot')return`<svg viewBox="0 0 200 200"><ellipse cx="100" cy="190" rx="62" ry="8" fill="rgba(0,0,0,.18)"/><path d="M100 30V14" stroke="#22184a" stroke-width="5"/><circle class="blink" cx="100" cy="11" r="8" fill="#ff3d7f"/><rect x="46" y="30" width="108" height="78" rx="18" fill="${c}"/><rect x="58" y="46" width="84" height="40" rx="10" fill="#0b1d3a"/><rect x="70" y="58" width="22" height="14" rx="4" fill="#ff3d7f"/><rect x="108" y="58" width="22" height="14" rx="4" fill="#ff3d7f"/><rect x="84" y="94" width="32" height="6" rx="3" fill="#0b1d3a"/><path d="M60 130Q28 132 26 160M140 130q32 2 34 30" stroke="#1f5fcc" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M14 160a12 12 0 0 0 24 0M162 160a12 12 0 0 0 24 0" stroke="#ffc531" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="60" y="114" width="80" height="64" rx="14" fill="#1f5fcc"/><text x="100" y="158" text-anchor="middle" font-size="34" font-weight="800" fill="#ffc531" font-family="Outfit,sans-serif">( )</text></svg>`;
+ if(B.k==='robot')return`<svg viewBox="0 0 200 200"><ellipse cx="100" cy="190" rx="62" ry="8" fill="rgba(0,0,0,.18)"/><path d="M100 30V14" stroke="#22184a" stroke-width="5"/><circle class="blink" cx="100" cy="11" r="8" fill="#ff3d7f"/><rect x="46" y="30" width="108" height="78" rx="18" fill="${c}"/><rect x="58" y="46" width="84" height="40" rx="10" fill="#0b1d3a"/><rect x="70" y="58" width="22" height="14" rx="4" fill="#ff3d7f"/><rect x="108" y="58" width="22" height="14" rx="4" fill="#ff3d7f"/><rect x="84" y="94" width="32" height="6" rx="3" fill="#0b1d3a"/><path d="M60 130Q28 132 26 160M140 130q32 2 34 30" stroke="#1f5fcc" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M14 160a12 12 0 0 0 24 0M162 160a12 12 0 0 0 24 0" stroke="#ffc531" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="60" y="114" width="80" height="64" rx="14" fill="#1f5fcc"/><text x="100" y="158" text-anchor="middle" font-size="34" font-weight="800" fill="#ffc531" font-family="'Atkinson Hyperlegible',sans-serif">( )</text></svg>`;
  if(B.k==='dragon')return`<svg viewBox="0 0 200 200"><ellipse cx="100" cy="188" rx="72" ry="9" fill="rgba(0,0,0,.18)"/><path d="M58 100L6 52l28 66zM142 100l52-48-28 66z" fill="#ffc531"/><path d="M148 162q44 8 32-34" stroke="${c}" stroke-width="13" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="138" rx="54" ry="48" fill="${c}"/><ellipse cx="100" cy="150" rx="31" ry="29" fill="#ffd1df"/><rect x="82" y="145" width="36" height="9" rx="4.5" fill="${c}"/><path d="M72 44l-12-32 26 22M128 44l12-32-26 22" fill="#fff"/><circle cx="100" cy="74" r="40" fill="${c}"/><circle cx="85" cy="70" r="11" fill="#fff"/><circle cx="115" cy="70" r="11" fill="#fff"/><circle cx="87" cy="72" r="5.5" fill="#22184a"/><circle cx="113" cy="72" r="5.5" fill="#22184a"/><path d="M72 56l18 6M128 56l-18 6" stroke="#22184a" stroke-width="5" stroke-linecap="round"/><path d="M80 94q20 14 40 0" stroke="#22184a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M88 97l4 9 4-7M104 98l4 8 4-9" fill="#fff"/><circle cx="92" cy="40" r="3" fill="#fff" opacity=".5"/></svg>`;
  return`<svg viewBox="0 0 200 200"><ellipse cx="100" cy="192" rx="82" ry="8" fill="rgba(0,0,0,.18)"/>${[44,64,86,114,136,156].map((x,i)=>`<path class="tent" style="animation-delay:${-i*.3}s" d="M${x} 112q${i<3?-16:16} 34 0 54q${i<3?10:-10} 14 ${i<3?-6:6} 22" stroke="${c}" stroke-width="13" fill="none" stroke-linecap="round"/>`).join('')}<path d="M36 124Q36 28 100 26q64 2 64 98z" fill="${c}"/><circle cx="70" cy="56" r="7" fill="#fff" opacity=".4"/><circle cx="132" cy="48" r="10" fill="#fff" opacity=".3"/><circle cx="78" cy="94" r="15" fill="#ffc531"/><circle cx="122" cy="94" r="15" fill="#ffc531"/><rect x="75" y="83" width="6" height="22" rx="3" fill="#22184a"/><rect x="119" y="83" width="6" height="22" rx="3" fill="#22184a"/><text x="100" y="68" text-anchor="middle" font-size="30" font-style="italic" font-family="Georgia,serif" font-weight="700" fill="#fff">x²</text></svg>`}
 function bossQ(gen){const r=Math.random();
@@ -645,5 +645,8 @@ renderMe();renderBand();if(!P.name)setTimeout(welcome,800);
 addEventListener('keydown',e=>{if(play.hidden||$('.ov')||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;const n=+e.key;if(n>=1&&n<=4){const os=[...stage.querySelectorAll('.opts')].pop(),b=os&&os.querySelectorAll('.opt')[n-1];if(b){e.preventDefault();b.click()}}});
 }
 </script>
-<div id="ll-say" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0"></div><script>(function(){var s=document.getElementById("ll-say"),last="";function txt(n){var o=[],w=document.createTreeWalker(n,4);while(w.nextNode())o.push(w.currentNode.nodeValue);return o.join(" ").replace(/\s+/g," ").replace(/ ([.,:;!?])/g,"$1").trim()}function chk(){var f=document.getElementById("fb")||document.getElementById("feedback"),t=f?txt(f):"";if(t===last)return;last=t;if(t){s.textContent="";setTimeout(function(){s.textContent=t},60)}}new MutationObserver(chk).observe(document.body,{childList:true,subtree:true,characterData:true})})()</script></body>
+<div id="ll-say" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0"></div><script>(function(){var s=document.getElementById("ll-say"),last="";function txt(n){var o=[],w=document.createTreeWalker(n,4);while(w.nextNode())o.push(w.currentNode.nodeValue);return o.join(" ").replace(/\s+/g," ").replace(/ ([.,:;!?])/g,"$1").trim()}function chk(){var f=document.getElementById("fb")||document.getElementById("feedback"),t=f?txt(f):"";if(t===last)return;last=t;if(t){s.textContent="";setTimeout(function(){s.textContent=t},60)}}new MutationObserver(chk).observe(document.body,{childList:true,subtree:true,characterData:true})})()</script></div>
+<style id="ff-kit">/* The kit resets button and input colour and font to inherit (.lls :is(button,input)); these repeat the page's own colour and font rules one step stronger. */body.ff h1,body.ff h2,body.ff h3{font-family:var(--ff-fh)}body.ff .m{font-family:var(--font)}body.ff .m i{font-family:Georgia,'Times New Roman',serif}body.ff button{font:inherit;color:inherit}body.ff .btn{font:800 18px/1 var(--ff-fh);color:#fff}body.ff .top{color:#fff}body.ff .logo{font:800 24px/1 var(--ff-fh);color:#fff}body.ff .pill{font:800 18px/1 var(--ff-fh);color:#fff}@media(max-width:620px){body.ff .logo{font-size:19px}}body.ff .hero{color:#22184a}body.ff .hero h1{font-size:clamp(44px,7vw,76px)}body.ff .hero .sub{font-size:19px}body.ff .ham{font:800 clamp(26px,4vw,40px)/1 var(--ff-fh)}body.ff .ham .t{color:var(--ff-grape)}body.ff .ham .o{color:var(--ff-pink)}body.ff .ham .c1{color:#fff}body.ff .ham .c2{color:#fff}body.ff .heq{font:800 clamp(22px,3.4vw,34px)/1.2 'Atkinson Hyperlegible',sans-serif;color:#22184a}body.ff .heq b{color:var(--ff-pink)}body.ff .bub{font:800 18px/1 var(--ff-fh);color:#fff}body.ff .grp h2{font-size:clamp(28px,4vw,40px)}body.ff .grp h2 small{font:700 16px/1 'Atkinson Hyperlegible',sans-serif}body.ff .card{color:#fff}body.ff .card h3{font-size:27px}body.ff .card p{font-size:16px}body.ff .card .sec{font:800 15px/1 var(--ff-fh)}body.ff .card.dk{color:#22184a}body.ff .gl{color:#fff}body.ff .gl h2{font-size:clamp(28px,4vw,40px)}body.ff .word b{font:800 22px/1.2 var(--ff-fh)}body.ff .foot{font-size:15px}body.ff .tch h2{font-size:clamp(28px,4vw,40px)}body.ff .tgrid h3{font-size:24px}body.ff .foot a{color:inherit}body.ff .mh{color:#fff}body.ff .mh h2{font-size:clamp(32px,5vw,48px)}body.ff .lvl{font:800 15px/1 var(--ff-fh)}body.ff .pts{font:800 22px/1 var(--ff-fh)}body.ff .q{font:800 clamp(24px,4vw,36px)/1.25 'Atkinson Hyperlegible',sans-serif}body.ff .q .m{color:var(--c)}body.ff .opt{font:800 clamp(20px,3vw,26px)/1.1 'Atkinson Hyperlegible',sans-serif;color:#fff}body.ff .fb{font-size:18px}body.ff .fb.good{color:#1f4d0b}body.ff .fb.bad{color:#7a1037}body.ff .ln{font:800 clamp(18px,2.6vw,24px)/1.3 'Atkinson Hyperlegible',sans-serif}body.ff .inp{font:800 24px/1 'Atkinson Hyperlegible',sans-serif;color:var(--ff-ink)}body.ff .inp.good{color:#1f4d0b}body.ff .inp.bad{color:#7a1037}body.ff .rbw .st{font:800 18px 'Atkinson Hyperlegible',sans-serif}body.ff .tile{font:800 20px/1 var(--ff-fh);color:var(--ff-ink)}body.ff .tile.ok{color:#fff}body.ff .tile.no{color:#7a1037}body.ff .pl{color:#fff}body.ff .pl .n{font:800 clamp(40px,7vw,64px)/1 var(--ff-fh)}body.ff .fl span.cm{color:var(--ff-ink)}body.ff .am{font:800 clamp(20px,3.4vw,30px)/1.1 'Atkinson Hyperlegible',sans-serif}body.ff .am .tp{color:#5a3fd6}body.ff .am .ot{color:#c4185a}body.ff .am .cl{color:#fff}body.ff .am input{color:#22184a;font:inherit}body.ff .am input.good{color:#1f4d0b}body.ff .bubble{font:800 clamp(22px,3.6vw,32px)/1.25 'Atkinson Hyperlegible',sans-serif}body.ff .bubble small{font:700 16px/1.2 'Atkinson Hyperlegible',sans-serif}body.ff .slot{font:800 clamp(24px,5vw,38px)/1 var(--ff-fh)}body.ff .slot.got{color:#fff}body.ff .key{font:800 19px/1.1 'Atkinson Hyperlegible',sans-serif;color:var(--ff-ink)}body.ff .key b{color:#fff;font:800 20px/1 var(--ff-fh)}body.ff .bhud{font:800 22px/1 var(--ff-fh)}body.ff .qbig{font-size:clamp(22px,4vw,34px)}body.ff .bb{color:#fff;font:800 clamp(12px,2.9vw,19px)/1.1 'Atkinson Hyperlegible',sans-serif}body.ff .bb .m i{font-family:Georgia,serif}body.ff .diff .btn{font-size:26px}body.ff .diff .btn small{font:700 15px/1.2 'Atkinson Hyperlegible',sans-serif}body.ff .story{font-size:19px}body.ff .flag{font:800 16px/1 var(--ff-fh);color:#fff}body.ff .win h2{font-size:clamp(40px,7vw,64px);color:var(--c)}body.ff .win .big{font:800 26px/1.2 var(--ff-fh)}body.ff .boxwrap{font:800 clamp(26px,5vw,42px)/1.3 'Atkinson Hyperlegible',sans-serif}body.ff .hintb{color:var(--ff-ink)}body.ff .pband{color:#fff}body.ff .pband h2{font-size:clamp(30px,4.5vw,44px)}body.ff .pband .ttl{font:800 20px/1.2 var(--ff-fh);color:var(--ff-sun)}body.ff .pband .sm,body.ff .dlg .sm{font-size:15px}body.ff .card .nw{color:#22184a;font:800 14px/1 var(--ff-fh)}body.ff .kn{font:800 12px/1 'Atkinson Hyperlegible',sans-serif}body.ff #brax .say{color:#22184a;font:800 16px/1.2 var(--ff-fh)}body.ff .toast{color:var(--ff-ink);font:800 18px/1.15 var(--ff-fh)}body.ff .toast small{font:700 14px 'Atkinson Hyperlegible',sans-serif;color:var(--ff-pink)}body.ff .ftx{font:800 32px/1 var(--ff-fh);color:var(--fc)}body.ff .stk{font:800 18px/1 var(--ff-fh)}body.ff .stk.hot{color:var(--ff-sun);font-size:22px}body.ff .dlg h2{font-size:36px}body.ff .dlg input{font:800 20px 'Atkinson Hyperlegible',sans-serif;color:var(--ff-ink)}body.ff .barena{color:#22184a}body.ff .bbar{font:800 18px/1.1 var(--ff-fh)}body.ff .dmg{font:800 clamp(28px,5vw,42px)/1 var(--ff-fh);color:#ff3d7f}body.ff .shot{font:800 22px var(--ff-fh);color:#22184a}body.ff .bintro h3{font-size:clamp(32px,5vw,46px)}body.ff .bintro p{font-size:19px}body.ff .mmhud{font:800 20px/1 var(--ff-fh)}body.ff .fc{font:800 clamp(14px,2.5vw,22px)/1.15 'Atkinson Hyperlegible',sans-serif;color:#fff}body.ff .fc small{font:700 12px 'Atkinson Hyperlegible',sans-serif}</style>
+<!--lls-foot hub="/games/" label="Games"--><footer class="lls-foot"><span>LearnLattice: free MYP Maths and Science resources</span><a href="/">LearnLattice home</a><a href="/games/">Games</a><a href="/about/">About</a></footer><!--/lls-foot-->
+</body>
 </html>

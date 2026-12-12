@@ -16,28 +16,27 @@
    - Extension: Challenge students to find a Stage 4 scenario the game didn't include.
    Estimated play time: 12–18 minutes total (3–5 min per stage)
 -->
-<style>
-@import url(/css/fonts.css);
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#1a0a2e;color:#e2e8f0;font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:hidden}
+<!--lls-head--><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/standalone.css?v=998aafbc1a"><script>(function(){var c=document.documentElement.classList;try{var d=localStorage.getItem('ll-dark');if(d==='1'||(d===null&&matchMedia('(prefers-color-scheme: dark)').matches))c.add('dark')}catch(e){}try{if(self!==top||/[?&]embed=1/.test(location.search))c.add('lls-embed')}catch(e){c.add('lls-embed')}})()</script><script src="/js/standalone.js?v=f2ae9fe733" defer></script><!--/lls-head--><style>
+
+:where(.lls-main) *{margin:0;padding:0}.lls-main{color:var(--ink);font-family:var(--font);overflow-x:hidden}
 
 /* Header */
-.hdr{padding:10px 20px;background:rgba(168,85,247,.06);border-bottom:1px solid rgba(168,85,247,.15);display:flex;justify-content:space-between;align-items:center}
-h1{font-size:1.1rem;color:#c084fc;font-weight:700}
+.hdr{padding:10px 20px;background:color-mix(in srgb,var(--purple) 8%,transparent);border-bottom:1px solid color-mix(in srgb,var(--purple) 30%,transparent);display:flex;justify-content:space-between;align-items:center}
+h1{font-size:1.1rem;color:var(--purple);font-weight:700}
 .hdr-right{display:flex;align-items:center;gap:14px}
-.pts{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#c084fc}
-.streak-badge{font-family:'JetBrains Mono',monospace;font-size:.78rem;padding:3px 8px;border-radius:6px;background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.25);color:#fb923c;display:none}
+.pts{font-family:var(--mono);font-size:.82rem;color:var(--purple)}
+.streak-badge{font-family:var(--mono);font-size:.78rem;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--orange) 14%,transparent);border:1px solid color-mix(in srgb,var(--orange) 50%,transparent);color:var(--orange);display:none}
 .streak-badge.active{display:inline-flex;align-items:center;gap:4px}
-.streak-badge.hot{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.3);color:#f87171;animation:flamePulse .6s infinite alternate}
+.streak-badge.hot{background:color-mix(in srgb,var(--bad) 21%,transparent);border-color:color-mix(in srgb,var(--bad) 60%,transparent);color:var(--bad);animation:flamePulse .6s infinite alternate}
 @keyframes flamePulse{from{transform:scale(1)}to{transform:scale(1.08)}}
 
 /* Progress */
-.progress{display:flex;gap:6px;padding:10px 20px;background:rgba(0,0,0,.2)}
-.pg{flex:1;text-align:center}.pg-bar{height:4px;border-radius:2px;background:rgba(255,255,255,.06);margin-bottom:4px}
-.pg-bar.done{background:#a855f7}.pg-bar.active{background:#f59e0b;animation:pulse 1.5s infinite}
+.progress{display:flex;gap:6px;padding:10px 20px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.pg{flex:1;text-align:center}.pg-bar{height:4px;border-radius:2px;background:var(--paper-deep);margin-bottom:4px}
+.pg-bar.done{background:var(--purple)}.pg-bar.active{background:var(--amber);animation:pulse 1.5s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
-.pg-label{font-size:.55rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1px}
-.pg.done .pg-label{color:#a855f7}.pg.active .pg-label{color:#f59e0b}
+.pg-label{font-size:.55rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:1px}
+.pg.done .pg-label{color:var(--purple)}.pg.active .pg-label{color:var(--amber)}
 
 /* Game area */
 .game{max-width:640px;margin:0 auto;padding:20px}
@@ -57,107 +56,107 @@ h1{font-size:1.1rem;color:#c084fc;font-weight:700}
 @keyframes confettiFall{to{top:110vh;transform:rotate(720deg)}}
 
 /* Float score */
-.float-pts{position:absolute;font-family:'JetBrains Mono',monospace;font-size:.9rem;font-weight:700;color:#a855f7;pointer-events:none;animation:floatUp 1s forwards;z-index:50}
-.float-pts.bonus{color:#f59e0b;font-size:1rem}
+.float-pts{position:absolute;font-family:var(--mono);font-size:.9rem;font-weight:700;color:var(--purple);pointer-events:none;animation:floatUp 1s forwards;z-index:50}
+.float-pts.bonus{color:var(--amber);font-size:1rem}
 
 /* Intro screen */
 .intro{text-align:center;padding:32px 16px;animation:fadeIn .5s}
-.s-num{font-size:.6rem;color:#a855f7;letter-spacing:3px;text-transform:uppercase;margin-bottom:6px}
+.s-num{font-size:.6rem;color:var(--purple);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px}
 .s-name{font-size:1.5rem;font-weight:700;margin-bottom:8px}
-.s-desc{font-size:.85rem;color:#94a3b8;margin-bottom:4px}
-.s-ican{font-size:.78rem;color:#d8b4fe;font-style:italic;margin-bottom:20px}
-.concept-box{padding:14px 18px;background:rgba(168,85,247,.06);border:1px solid rgba(168,85,247,.15);border-radius:10px;margin-bottom:20px;font-size:.8rem;color:#d8b4fe;line-height:1.5;text-align:left}
-.concept-label{font-size:.6rem;color:#a855f7;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
-.mechanic-hint{font-size:.75rem;color:#94a3b8;margin-top:16px;padding:10px 14px;background:rgba(255,255,255,.02);border-radius:8px;border:1px solid rgba(255,255,255,.05)}
+.s-desc{font-size:.85rem;color:var(--ink-muted);margin-bottom:4px}
+.s-ican{font-size:.78rem;color:var(--purple);font-style:italic;margin-bottom:20px}
+.concept-box{padding:14px 18px;background:color-mix(in srgb,var(--purple) 8%,transparent);border:1px solid color-mix(in srgb,var(--purple) 30%,transparent);border-radius:10px;margin-bottom:20px;font-size:.8rem;color:var(--purple);line-height:1.5;text-align:left}
+.concept-label{font-size:.6rem;color:var(--purple);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.mechanic-hint{font-size:.75rem;color:var(--ink-muted);margin-top:16px;padding:10px 14px;background:var(--card);border-radius:8px;border:1px solid var(--rule)}
 
 /* Buttons */
-.btn{padding:12px 28px;border-radius:10px;border:1px solid rgba(168,85,247,.3);background:rgba(168,85,247,.1);color:#d8b4fe;font-family:'Outfit',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s}
-.btn:hover{background:rgba(168,85,247,.2);border-color:#a855f7;transform:translateY(-2px)}
-.btn-go{background:#a855f7;color:#fff;border-color:#a855f7}.btn-go:hover{background:#9333ea}
+.btn{padding:12px 28px;border-radius:10px;border:1px solid color-mix(in srgb,var(--purple) 60%,transparent);background:color-mix(in srgb,var(--purple) 14%,transparent);color:var(--purple);font-family:var(--font);font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s}
+.btn:hover{background:color-mix(in srgb,var(--purple) 28%,transparent);border-color:var(--purple);transform:translateY(-2px)}
+.btn-go{background:var(--purple);color:var(--paper);border-color:var(--purple)}.btn-go:hover{background:var(--purple)}
 
 /* Question card */
 .q{animation:fadeIn .4s}
-.q-card{padding:24px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:16px;margin-bottom:16px;position:relative}
-.q-num{font-size:.65rem;color:#a855f7;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
-.q-text{font-size:1rem;font-weight:600;color:#fff;margin-bottom:16px;line-height:1.5}
-.q-context{font-size:.78rem;color:#94a3b8;margin-bottom:12px;padding:8px 12px;background:rgba(168,85,247,.04);border:1px solid rgba(168,85,247,.1);border-radius:8px;line-height:1.4}
-.q-lang{font-size:.75rem;color:#a78bfa;margin-bottom:14px}
+.q-card{padding:24px;background:var(--card);border:1px solid var(--rule);border-radius:16px;margin-bottom:16px;position:relative}
+.q-num{font-size:.65rem;color:var(--purple);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.q-text{font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:16px;line-height:1.5}
+.q-context{font-size:.78rem;color:var(--ink-muted);margin-bottom:12px;padding:8px 12px;background:color-mix(in srgb,var(--purple) 7%,transparent);border:1px solid color-mix(in srgb,var(--purple) 25%,transparent);border-radius:8px;line-height:1.4}
+.q-lang{font-size:.75rem;color:var(--purple);margin-bottom:14px}
 .q-type{display:inline-block;font-size:.6rem;padding:3px 8px;border-radius:4px;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;font-weight:600}
-.q-type.tf{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);color:#93c5fd}
-.q-type.classify{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);color:#86efac}
-.q-type.reason{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.2);color:#fde68a}
-.q-type.connect{background:rgba(236,72,153,.1);border:1px solid rgba(236,72,153,.2);color:#f9a8d4}
+.q-type.tf{background:color-mix(in srgb,var(--blue) 14%,transparent);border:1px solid color-mix(in srgb,var(--blue) 40%,transparent);color:var(--blue)}
+.q-type.classify{background:color-mix(in srgb,var(--green) 14%,transparent);border:1px solid color-mix(in srgb,var(--green) 40%,transparent);color:var(--green)}
+.q-type.reason{background:color-mix(in srgb,var(--amber) 14%,transparent);border:1px solid color-mix(in srgb,var(--amber) 40%,transparent);color:var(--amber)}
+.q-type.connect{background:color-mix(in srgb,var(--pink) 14%,transparent);border:1px solid color-mix(in srgb,var(--pink) 40%,transparent);color:var(--pink)}
 
 /* Options grid */
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opts-1{grid-template-columns:1fr}
-.opt{padding:14px 16px;border-radius:10px;border:1.5px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#e2e8f0;font-size:.85rem;cursor:pointer;transition:all .15s;text-align:center;font-family:'Outfit',sans-serif;font-weight:500}
-.opt:hover:not(.locked){border-color:rgba(168,85,247,.4);background:rgba(168,85,247,.06);transform:translateY(-2px)}
-.opt.correct{border-color:#22c55e;background:rgba(34,197,94,.12);transform:scale(1.02)}
-.opt.wrong{border-color:#ef4444;background:rgba(239,68,68,.08)}
+.opt{padding:14px 16px;border-radius:10px;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);font-size:.85rem;cursor:pointer;transition:all .15s;text-align:center;font-family:var(--font);font-weight:500}
+.opt:hover:not(.locked){border-color:color-mix(in srgb,var(--purple) 80%,transparent);background:color-mix(in srgb,var(--purple) 8%,transparent);transform:translateY(-2px)}
+.opt.correct{border-color:var(--green);background:color-mix(in srgb,var(--green) 17%,transparent);transform:scale(1.02)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 11%,transparent)}
 .opt.locked{cursor:default;opacity:.5}.opt.locked.correct{opacity:1}
 
 /* True/False big buttons */
 .tf-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tf-btn{padding:24px;border-radius:14px;font-size:1.1rem;font-weight:700;cursor:pointer;transition:all .15s;text-align:center;font-family:'Outfit',sans-serif}
-.tf-btn.tf-true{border:2px solid rgba(34,197,94,.25);background:rgba(34,197,94,.06);color:#86efac}
-.tf-btn.tf-false{border:2px solid rgba(239,68,68,.25);background:rgba(239,68,68,.06);color:#fca5a5}
+.tf-btn{padding:24px;border-radius:14px;font-size:1.1rem;font-weight:700;cursor:pointer;transition:all .15s;text-align:center;font-family:var(--font)}
+.tf-btn.tf-true{border:2px solid color-mix(in srgb,var(--green) 50%,transparent);background:color-mix(in srgb,var(--green) 8%,transparent);color:var(--green)}
+.tf-btn.tf-false{border:2px solid color-mix(in srgb,var(--bad) 50%,transparent);background:color-mix(in srgb,var(--bad) 8%,transparent);color:var(--bad)}
 .tf-btn:hover:not(.locked){transform:translateY(-3px)}
-.tf-btn.tf-true:hover:not(.locked){background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.4)}
-.tf-btn.tf-false:hover:not(.locked){background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.4)}
-.tf-btn.correct{border-color:#22c55e;background:rgba(34,197,94,.2)}
-.tf-btn.wrong{border-color:#ef4444;background:rgba(239,68,68,.15)}
+.tf-btn.tf-true:hover:not(.locked){background:color-mix(in srgb,var(--green) 17%,transparent);border-color:color-mix(in srgb,var(--green) 80%,transparent)}
+.tf-btn.tf-false:hover:not(.locked){background:color-mix(in srgb,var(--bad) 17%,transparent);border-color:color-mix(in srgb,var(--bad) 80%,transparent)}
+.tf-btn.correct{border-color:var(--green);background:color-mix(in srgb,var(--green) 28%,transparent)}
+.tf-btn.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 21%,transparent)}
 .tf-btn.locked{cursor:default;opacity:.4}.tf-btn.locked.correct{opacity:1}
 
 /* Classify mode: two columns */
 .classify-zone{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .classify-col{padding:16px;border-radius:12px;text-align:center;cursor:pointer;transition:all .15s;min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.classify-col.phys{border:2px solid rgba(59,130,246,.2);background:rgba(59,130,246,.04)}
-.classify-col.chem{border:2px solid rgba(168,85,247,.2);background:rgba(168,85,247,.04)}
+.classify-col.phys{border:2px solid color-mix(in srgb,var(--blue) 40%,transparent);background:color-mix(in srgb,var(--blue) 7%,transparent)}
+.classify-col.chem{border:2px solid color-mix(in srgb,var(--purple) 40%,transparent);background:color-mix(in srgb,var(--purple) 7%,transparent)}
 .classify-col:hover:not(.locked){transform:translateY(-2px)}
-.classify-col.phys:hover:not(.locked){border-color:rgba(59,130,246,.5);background:rgba(59,130,246,.1)}
-.classify-col.chem:hover:not(.locked){border-color:rgba(168,85,247,.5);background:rgba(168,85,247,.1)}
+.classify-col.phys:hover:not(.locked){border-color:color-mix(in srgb,var(--blue) 80%,transparent);background:color-mix(in srgb,var(--blue) 14%,transparent)}
+.classify-col.chem:hover:not(.locked){border-color:color-mix(in srgb,var(--purple) 80%,transparent);background:color-mix(in srgb,var(--purple) 14%,transparent)}
 .classify-col .col-label{font-size:.7rem;text-transform:uppercase;letter-spacing:2px;font-weight:700}
-.classify-col.phys .col-label{color:#93c5fd}
-.classify-col.chem .col-label{color:#c084fc}
+.classify-col.phys .col-label{color:var(--blue)}
+.classify-col.chem .col-label{color:var(--purple)}
 .classify-col .col-icon{font-size:1.5rem}
-.classify-col.correct{border-color:#22c55e;background:rgba(34,197,94,.1)}
-.classify-col.wrong{border-color:#ef4444;background:rgba(239,68,68,.1)}
+.classify-col.correct{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,transparent)}
+.classify-col.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
 .classify-col.locked{cursor:default;opacity:.4}.classify-col.locked.correct{opacity:1}
 
 /* Feedback */
 .fb{margin-top:14px;padding:12px 16px;border-radius:10px;font-size:.82rem;line-height:1.5;animation:fadeIn .3s}
-.fb-ok{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);color:#86efac}
-.fb-no{background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.15);color:#fca5a5}
+.fb-ok{background:color-mix(in srgb,var(--green) 11%,transparent);border:1px solid color-mix(in srgb,var(--green) 40%,transparent);color:var(--green)}
+.fb-no{background:color-mix(in srgb,var(--bad) 8%,transparent);border:1px solid color-mix(in srgb,var(--bad) 30%,transparent);color:var(--bad)}
 .fb strong{display:block;margin-bottom:2px}
 .next{text-align:center;margin-top:12px}
 
 /* Stage done */
 .sd{text-align:center;padding:28px;animation:fadeIn .5s}
 .sd-stars{font-size:2rem;margin-bottom:6px}
-.sd-stat{font-size:.75rem;color:#94a3b8;margin:4px 0}
+.sd-stat{font-size:.75rem;color:var(--ink-muted);margin:4px 0}
 
 /* Results */
 .results{text-align:center;padding:36px 16px;animation:fadeIn .5s}
-.r-score{font-family:'JetBrains Mono',monospace;font-size:3rem;color:#a855f7;font-weight:700}
+.r-score{font-family:var(--mono);font-size:3rem;color:var(--purple);font-weight:700}
 .r-label{font-size:1.1rem;font-weight:700;margin:6px 0}
-.r-detail{font-size:.85rem;color:#94a3b8;margin-bottom:20px;line-height:1.5}
+.r-detail{font-size:.85rem;color:var(--ink-muted);margin-bottom:20px;line-height:1.5}
 .r-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:20px}
-.r-stat{padding:10px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05)}
-.r-stat-val{font-family:'JetBrains Mono',monospace;font-size:1.2rem;color:#c084fc;font-weight:700}
-.r-stat-lbl{font-size:.6rem;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;margin-top:2px}
-.r-transfer{padding:14px 18px;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.15);border-radius:10px;font-size:.85rem;color:#fde68a;margin-bottom:20px;line-height:1.5;text-align:left}
+.r-stat{padding:10px;border-radius:8px;background:var(--card);border:1px solid var(--rule)}
+.r-stat-val{font-family:var(--mono);font-size:1.2rem;color:var(--purple);font-weight:700}
+.r-stat-lbl{font-size:.6rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+.r-transfer{padding:14px 18px;background:color-mix(in srgb,var(--amber) 8%,transparent);border:1px solid color-mix(in srgb,var(--amber) 30%,transparent);border-radius:10px;font-size:.85rem;color:var(--amber);margin-bottom:20px;line-height:1.5;text-align:left}
 .r-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 
 /* Embed */
-.embed-mode .hdr{display:none!important}
+html.lls-embed .hdr{display:none!important}
 </style>
-<script>if(location.search.indexOf("embed=1")>-1)document.documentElement.classList.add("embed-mode")</script>
-</head><body>
+
+<link rel="stylesheet" href="/css/game-shell.css?v=7e445cf585"></head><body class="lls gs" style="--g:var(--purple)"><!--lls-bar hub="/games/" label="Games"--><a class="lls-skip" href="#main">Skip to content</a><header class="lls-bar"><a class="lls-brand" href="/" title="Back to LearnLattice"><svg class="lls-logo" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M35 30 60 15 85 30V62L60 78 35 62ZM60 78v27" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="lls-logo-faint" d="M35 30 15 19M85 30l20-11M35 62 15 73M85 62l20 11" fill="none" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="15" r="11"/><circle cx="35" cy="30" r="10"/><circle cx="85" cy="30" r="10"/><circle cx="35" cy="62" r="10"/><circle cx="85" cy="62" r="10"/><circle cx="60" cy="78" r="11"/><circle class="lls-logo-dot" cx="60" cy="105" r="9"/></svg><span>LearnLattice</span></a><nav class="lls-crumbs" aria-label="Breadcrumb"><a href="/games/">Games</a></nav><div class="lls-bar-end"><button type="button" class="lls-dark" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="lls-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="lls-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header><!--/lls-bar--><main id="main" class="lls-main">
 <div class="hdr">
-<h1>🧪 Change Classifier</h1>
+<h1><svg class="ink-icon lls-tone-purple" aria-hidden="true" focusable="false"><use href="/icons/v/testtube.svg?v=d50269451a#testtube"></use></svg>Change Classifier</h1>
 <div class="hdr-right">
-<span class="streak-badge" id="streak-badge">🔥 <span id="streak-num">0</span></span>
+<span class="streak-badge" id="streak-badge"><svg class='ink-icon lls-i-sm lls-tone-orange' aria-hidden='true' focusable='false'><use href='/icons/v/flame.svg?v=a7e3fe5657#flame'></use></svg> <span id="streak-num">0</span></span>
 <span class="pts" id="pts">0 pts</span>
 </div>
 </div>
@@ -419,10 +418,10 @@ function showIntro(){
 sc=0;questions=generators[stage]();qIdx=0;stageStartTime=Date.now();
 const types={tf:"True / False: tap fast!",classify:"Sort into Physical or Chemical",reason:"Pick the best explanation",connect:"Real-world connections"};
 const mechHints={
-0:"<strong>🔥 Streak bonus:</strong> Get 3+ correct in a row for 2× points. 5+ in a row for 3× points! Mistakes reset the streak.",
-1:"<strong>🔄 Mistake recycler:</strong> Any questions you get wrong will come back as bonus questions later. Mistakes = more chances to learn.",
-2:"<strong>💡 Evidence focus:</strong> Every question asks you to reason with evidence. Look for the word 'because' in your answer.",
-3:"<strong>🌍 Heritage bonus:</strong> These questions connect chemistry to Chinese, Korean, and global cultures. Your life experience is your advantage."
+0:"<strong><svg class='ink-icon lls-i-sm lls-tone-orange' aria-hidden='true' focusable='false'><use href='/icons/v/flame.svg?v=a7e3fe5657#flame'></use></svg> Streak bonus:</strong> Get 3+ correct in a row for 2× points. 5+ in a row for 3× points! Mistakes reset the streak.",
+1:"<strong><svg class='ink-icon lls-i-sm lls-tone-blue' aria-hidden='true' focusable='false'><use href='/icons/v/cycle.svg?v=2fd43b852b#cycle'></use></svg> Mistake recycler:</strong> Any questions you get wrong will come back as bonus questions later. Mistakes = more chances to learn.",
+2:"<strong><svg class='ink-icon lls-i-sm lls-tone-amber' aria-hidden='true' focusable='false'><use href='/icons/v/idea.svg?v=fd3c6656bd#idea'></use></svg> Evidence focus:</strong> Every question asks you to reason with evidence. Look for the word 'because' in your answer.",
+3:"<strong><svg class='ink-icon lls-i-sm lls-tone-blue' aria-hidden='true' focusable='false'><use href='/icons/v/globe.svg?v=739f877b90#globe'></use></svg> Heritage bonus:</strong> These questions connect chemistry to Chinese, Korean, and global cultures. Your life experience is your advantage."
 };
 let conceptHTML=stage===0?`<div class="concept-box"><div class="concept-label">Key Concept</div><strong>Change</strong>. Understanding how and why matter changes helps us make sense of the world.<br><em>Statement of Inquiry: Changes in matter can be classified and explained by observing the evidence they produce.</em></div>`:"";
 $("game").innerHTML=
@@ -436,7 +435,7 @@ if(stage<=2 && mistakes.length>0 && recycled===0){
 recycled=1;
 const recycleQs=mistakes.splice(0,Math.min(mistakes.length,3));
 questions.push(...recycleQs);
-$("game").innerHTML=`<div class="intro pop"><div class="s-name">🔄 Mistake Recycler!</div><div class="s-desc">${recycleQs.length} question${recycleQs.length>1?'s':''} you got wrong ${recycleQs.length>1?'are':'is'} coming back.<br>This is your chance to learn from ${recycleQs.length>1?'them':'it'}!</div><br><button class="btn btn-go" onclick="showQ()">Let's Go →</button></div>`;
+$("game").innerHTML=`<div class="intro pop"><div class="s-name">Mistake Recycler!</div><div class="s-desc">${recycleQs.length} question${recycleQs.length>1?'s':''} you got wrong ${recycleQs.length>1?'are':'is'} coming back.<br>This is your chance to learn from ${recycleQs.length>1?'them':'it'}!</div><br><button class="btn btn-go" onclick="showQ()">Let's Go →</button></div>`;
 return}
 recycled=0;return void showSD()}
 
@@ -484,10 +483,10 @@ $("game").innerHTML=`<div class="q"><div class="q-card">
 ${q.lang?`<div class="q-lang">${q.lang}</div>`:""}
 <div class="classify-zone">
 <div class="classify-col phys" id="cl-physical" role="button" tabindex="0" aria-label="Physical change (press P)" onclick="checkClassify('physical')">
-<div class="col-icon">🧊</div><div class="col-label">Physical</div>
+<div class="col-icon"><svg class='ink-icon lls-i-lg lls-tone-blue' aria-hidden='true' focusable='false'><use href='/icons/v/snowflake.svg?v=af69b26cbd#snowflake'></use></svg></div><div class="col-label">Physical</div>
 </div>
 <div class="classify-col chem" id="cl-chemical" role="button" tabindex="0" aria-label="Chemical change (press C)" onclick="checkClassify('chemical')">
-<div class="col-icon">🔥</div><div class="col-label">Chemical</div>
+<div class="col-icon"><svg class='ink-icon lls-i-lg lls-tone-orange' aria-hidden='true' focusable='false'><use href='/icons/v/flame.svg?v=a7e3fe5657#flame'></use></svg></div><div class="col-label">Chemical</div>
 </div>
 </div></div><div id="fb"></div><div class="next" id="nx"></div></div>`}
 
@@ -516,7 +515,7 @@ optHTML=`<div class="opts ${longOpt?"opts-1":""}">${shuffled.map((s,i)=>
 `<button class="opt" onclick="checkMCQ(${i})" id="o${i}">${s.text}</button>`).join("")}</div>`;
 
 $("game").innerHTML=`<div class="q"><div class="q-card">
-<div class="q-num">${q._recycled?"🔄 RECYCLED":"Q"+(qIdx+1)+" of "+questions.length}</div>
+<div class="q-num">${q._recycled?"RECYCLED":"Q"+(qIdx+1)+" of "+questions.length}</div>
 <span class="q-type ${typeClass}">${q._recycled?"Second Chance":typeLabels[type]||type}</span>
 ${q.context?`<div class="q-context">${q.context}</div>`:""}
 <div class="q-text">${q.q}</div>
@@ -542,7 +541,7 @@ correct++;sc++;streak++;
 if(streak>bestStreak)bestStreak=streak;
 updateStreak();addPts(10,el);
 if(streak===5||streak===10)confetti();
-$("fb").innerHTML=`<div class="fb fb-ok pop"><strong>✅ ${streak>=5?"🔥 ON FIRE! ":""}${streak>=3?"Streak ×"+(streak>=5?3:2)+"! ":""}Correct!</strong>${q.why}</div>`;
+$("fb").innerHTML=`<div class="fb fb-ok pop"><strong><svg class='ink-icon lls-i-sm lls-tone-green' aria-hidden='true' focusable='false'><use href='/icons/v/tick.svg?v=a772dc2553#tick'></use></svg> ${streak>=5?"On fire! ":""}${streak>=3?"Streak ×"+(streak>=5?3:2)+"! ":""}Correct!</strong>${q.why}</div>`;
 $("nx").innerHTML='<button class="btn" onclick="qIdx++;showQ()">Next →</button>';focusNext()}
 
 function onWrong(q){
@@ -557,7 +556,7 @@ if(recycleQ.answer===true||recycleQ.answer===false)recycleQ.opts=["True","False"
 if(recycleQ.answer==="physical"||recycleQ.answer==="chemical")recycleQ.opts=["Physical change","Chemical change"],recycleQ.correct=recycleQ.answer==="physical"?0:1}
 mistakes.push(recycleQ);
 const card=document.querySelector('.q-card');if(card)card.classList.add('shake');
-$("fb").innerHTML=`<div class="fb fb-no"><strong>💡 Not quite.${stage<=2&&!q._recycled?" This will come back later!":""}</strong> ${q.hint}<br><br><em>${q.why}</em></div>`;
+$("fb").innerHTML=`<div class="fb fb-no"><strong><svg class='ink-icon lls-i-sm lls-tone-amber' aria-hidden='true' focusable='false'><use href='/icons/v/idea.svg?v=fd3c6656bd#idea'></use></svg> Not quite.${stage<=2&&!q._recycled?" This will come back later!":""}</strong> ${q.hint}<br><br><em>${q.why}</em></div>`;
 $("nx").innerHTML='<button class="btn" onclick="qIdx++;showQ()">Next →</button>';focusNext()}
 
 function focusNext(){const b=document.querySelector('#nx button');if(b)b.focus({preventScroll:false})}
@@ -578,7 +577,7 @@ const n=parseInt(k,10);if(n>=1&&n<=4&&$('o'+(n-1)))$('o'+(n-1)).click()});
 // ═══════════════════════════════════════
 function showSD(){
 const pct=Math.round(sc/questions.length*100);
-const stars=pct>=80?"⭐⭐⭐":pct>=60?"⭐⭐":"⭐";
+const stars=pct>=80?"<svg class='ink-icon lls-i-lg lls-tone-yellow' aria-hidden='true' focusable='false'><use href='/icons/v/star.svg?v=f36aee433e#star'></use></svg><svg class='ink-icon lls-i-lg lls-tone-yellow' aria-hidden='true' focusable='false'><use href='/icons/v/star.svg?v=f36aee433e#star'></use></svg><svg class='ink-icon lls-i-lg lls-tone-yellow' aria-hidden='true' focusable='false'><use href='/icons/v/star.svg?v=f36aee433e#star'></use></svg><span class='lls-sr'>3 of 3 stars</span>":pct>=60?"<svg class='ink-icon lls-i-lg lls-tone-yellow' aria-hidden='true' focusable='false'><use href='/icons/v/star.svg?v=f36aee433e#star'></use></svg><svg class='ink-icon lls-i-lg lls-tone-yellow' aria-hidden='true' focusable='false'><use href='/icons/v/star.svg?v=f36aee433e#star'></use></svg><svg class='ink-icon lls-i-lg off' aria-hidden='true' focusable='false'><use href='/icons/v/star.svg?v=f36aee433e#star'></use></svg><span class='lls-sr'>2 of 3 stars</span>":"<svg class='ink-icon lls-i-lg lls-tone-yellow' aria-hidden='true' focusable='false'><use href='/icons/v/star.svg?v=f36aee433e#star'></use></svg><svg class='ink-icon lls-i-lg off' aria-hidden='true' focusable='false'><use href='/icons/v/star.svg?v=f36aee433e#star'></use></svg><svg class='ink-icon lls-i-lg off' aria-hidden='true' focusable='false'><use href='/icons/v/star.svg?v=f36aee433e#star'></use></svg><span class='lls-sr'>1 of 3 stars</span>";
 const elapsed=Math.round((Date.now()-stageStartTime)/1000);
 const canAdvance=pct>=50;
 
@@ -586,19 +585,19 @@ if(stage<STG.length-1){
 $("game").innerHTML=`<div class="sd pop">
 <div class="sd-stars">${stars}</div>
 <div class="s-name">${STG[stage].name} Complete!</div>
-<p style="color:#94a3b8;margin:8px 0;font-size:1.1rem">${sc}/${questions.length} correct</p>
-<div class="sd-stat">⏱ ${elapsed}s${bestStreak>=3?" • 🔥 Best streak: "+bestStreak:""}</div>
+<p style="color:var(--ink-muted);margin:8px 0;font-size:1.1rem">${sc}/${questions.length} correct</p>
+<div class="sd-stat">${elapsed}s${bestStreak>=3?" • Best streak: "+bestStreak:""}</div>
 ${canAdvance
 ?`<br><button class="btn btn-go" onclick="stage++;showIntro()">Next Stage →</button>`
-:`<p style="color:#fca5a5;margin:12px 0;font-size:.82rem">You need 50% to advance. Let's strengthen those foundations!</p><button class="btn" onclick="showIntro()">Retry →</button>`}
+:`<p style="color:var(--bad);margin:12px 0;font-size:.82rem">You need 50% to advance. Let's strengthen those foundations!</p><button class="btn" onclick="showIntro()">Retry →</button>`}
 </div>`
 }else{showResults()}}
 
 function showResults(){
 const pct=Math.round(correct/total*100);
-let title="🧪 Change Master!",msg="You can identify, classify, reason about, and connect physical and chemical changes to real life.";
-if(pct<50){title="🔬 Keep Exploring!";msg="Review the definitions and 5 indicators. The mistake recycler will help. play again!"}
-else if(pct<75){title="🧪 Good Progress!";msg="Solid foundations. Focus on explaining your reasoning with evidence next time."}
+let title="Change Master!",msg="You can identify, classify, reason about, and connect physical and chemical changes to real life.";
+if(pct<50){title="Keep Exploring!";msg="Review the definitions and 5 indicators. The mistake recycler will help. play again!"}
+else if(pct<75){title="Good Progress!";msg="Solid foundations. Focus on explaining your reasoning with evidence next time."}
 
 confetti();
 $("game").innerHTML=`<div class="results">
@@ -607,12 +606,12 @@ $("game").innerHTML=`<div class="results">
 <div class="r-detail">${msg}</div>
 <div class="r-stats">
 <div class="r-stat"><div class="r-stat-val">${pts}</div><div class="r-stat-lbl">Points</div></div>
-<div class="r-stat"><div class="r-stat-val">🔥 ${bestStreak}</div><div class="r-stat-lbl">Best Streak</div></div>
+<div class="r-stat"><div class="r-stat-val">${bestStreak}</div><div class="r-stat-lbl">Best Streak</div></div>
 <div class="r-stat"><div class="r-stat-val">${pct}%</div><div class="r-stat-lbl">Accuracy</div></div>
 </div>
-<div class="r-transfer">🌍 <strong>Changes are everywhere in your world:</strong> When your family cooks dinner, chemical changes make food safe and delicious. When ice melts in summer, it is a physical change. When fireworks light up the sky at Spring Festival, chemical reactions create light and colour. When kimchi ferments, bacteria drive chemical changes that create new flavours. When cement hardens on a building site, irreversible chemistry keeps structures standing. Now you can see the science in everything around you.</div>
+<div class="r-transfer"><svg class='ink-icon lls-i-sm lls-tone-blue' aria-hidden='true' focusable='false'><use href='/icons/v/globe.svg?v=739f877b90#globe'></use></svg> <strong>Changes are everywhere in your world:</strong> When your family cooks dinner, chemical changes make food safe and delicious. When ice melts in summer, it is a physical change. When fireworks light up the sky at Spring Festival, chemical reactions create light and colour. When kimchi ferments, bacteria drive chemical changes that create new flavours. When cement hardens on a building site, irreversible chemistry keeps structures standing. Now you can see the science in everything around you.</div>
 <div class="r-actions">
-<button class="btn" onclick="resetAll()">🔄 Play Again</button>
+<button class="btn" onclick="resetAll()">Play Again</button>
 <a class="btn" href="/games/" target="_top" style="text-decoration:none">← All Games</a>
 </div></div>`;
 renderProg()}
@@ -624,4 +623,4 @@ $('pts').textContent='0 pts';updateStreak();showIntro()}
 // BOOT
 // ═══════════════════════════════════════
 showIntro();
-</script><div id="ll-say" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0"></div><script>(function(){var s=document.getElementById("ll-say"),last="";function txt(n){var o=[],w=document.createTreeWalker(n,4);while(w.nextNode())o.push(w.currentNode.nodeValue);return o.join(" ").replace(/\s+/g," ").replace(/ ([.,:;!?])/g,"$1").trim()}function chk(){var f=document.getElementById("fb")||document.getElementById("feedback"),t=f?txt(f):"";if(t===last)return;last=t;if(t){s.textContent="";setTimeout(function(){s.textContent=t},60)}}new MutationObserver(chk).observe(document.body,{childList:true,subtree:true,characterData:true})})()</script></body></html>
+</script></main><div id="ll-say" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0"></div><script>(function(){var s=document.getElementById("ll-say"),last="";function txt(n){var o=[],w=document.createTreeWalker(n,4);while(w.nextNode())o.push(w.currentNode.nodeValue);return o.join(" ").replace(/\s+/g," ").replace(/ ([.,:;!?])/g,"$1").trim()}function chk(){var f=document.getElementById("fb")||document.getElementById("feedback"),t=f?txt(f):"";if(t===last)return;last=t;if(t){s.textContent="";setTimeout(function(){s.textContent=t},60)}}new MutationObserver(chk).observe(document.body,{childList:true,subtree:true,characterData:true})})()</script><!--lls-foot hub="/games/" label="Games"--><footer class="lls-foot"><span>LearnLattice: free MYP Maths and Science resources</span><a href="/">LearnLattice home</a><a href="/games/">Games</a><a href="/about/">About</a></footer><!--/lls-foot--></body></html>

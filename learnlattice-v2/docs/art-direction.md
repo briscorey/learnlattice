@@ -185,6 +185,28 @@ Generated art current; every icon/spot has a viewBox, uses currentColor and wash
 `hugo.toml` resolves; emoji used as icons may only decrease (`tools/check_art_baseline.yaml`; rule text in
 `tools/README-checks.md`).
 
+## Resource card art and the resource page hero
+
+**Listing cards** (`layouts/partials/resource-card.html`: /assessment/, tags, resource types, year levels, global
+contexts, key concepts, topic pages) show a small ink + wash scene, never a pattern, and never text on the picture:
+type, formula and title are HTML in the card body. `python3 tools/gen_card_art.py` draws one scene per subject +
+icon set (the hero icon on a puddle of the lead wash, 1-2 companions on a bench line) into `assets/card-art/<key>.svg`
+and maps each resource in `data/card_art.yaml`; the card draws it with `<use>` (`partial card-art-use.html`), so a
+listing of 100 cards stays inside its HTML budget. A layout that shows cards links `art.css` in its head
+(`{{ define "head" }}{{ partial "art-css.html" . }}{{ end }}`). Override the guess in front matter:
+
+```yaml
+card_art:
+  subject: chemistry              # a TONES key in tools/gen_covers.py
+  icons: [flask, testtube, atom]  # 1-3 sprite ids, the first is the hero
+```
+
+Re-run the tool after adding or retitling a resource (CI: `gen_card_art.py --check`).
+
+**Resource pages** without a `summary_card` open on the same card as the packs (`partials/resource-hero.html`, styles in
+`static/css/pack-card.css`): chips, title, lede, the pack buttons, and the subject's spot (or maths branch spot) in a
+washi-taped figure. The content below is unchanged.
+
 ## Blog covers and share cards
 
 **Blog covers** (`tools/gen_covers.py`): every post gets a 3:1 cover in this hand, made from its front matter, with the
@@ -207,6 +229,14 @@ generators, listed in `data/og_cards.yaml` (kicker, title, subject, and a spot o
 Fraunces, the kicker in Caveat, on graph paper, beside an ink + wash illustration; Playwright renders it, Pillow keeps
 it under 120 KB. `seo.html` picks the card by URL (`prefix: true` covers every page below a path). After editing the
 list or any art they use: `python3 tools/gen_og.py`. CI runs `--check` for both tools (no browser needed).
+**Favicons and app icons** (`tools/gen_favicons.py`): the lattice logo in the brand blue on paper. `favicon.svg`
+follows the browser's light/dark scheme; `favicon.ico` (16/32/48), `apple-touch-icon.png` (180), `icon-192.png`,
+`icon-512.png` (also the maskable icon) and `site.webmanifest` are drawn from the same SVG. Standalone pages link
+`/favicon.svg`, `/favicon.ico` and `/apple-touch-icon.png` like baseof.html. CI runs `--check`.
+
+**EAL unit icons**: `partial "eal/unit-icon.html"` maps a unit id to its ink icon (the emoji in `data/eal/units.yaml`
+stay because the EAL Word packs hash every unit field).
+
 ## Ornaments: the delight layer
 
 Small pieces in the same hand that decorate the page around the content. **Restraint is the point**: at most one
@@ -237,3 +267,77 @@ article. Never on worksheets, print, forms or inside tools. See them all, light 
   pen width stays even. Like every wash, the highlighter has no pen edge.
 - Bullets are a CSS mask made from `orn-bullet`'s ink: after redrawing it run `python3 tools/orn_masks.py`
   (`tests/ornaments.test.py` fails while it is stale).
+
+## Standalone pages
+
+Hand-written pages in `static/` (interactives, games, worked examples, explainers, handouts) are copied into the
+build as they are, so they cannot use the layouts. The **standalone kit** gives them the site's look in a few lines:
+
+| Piece | File |
+|---|---|
+| Fonts (Fraunces, Atkinson Hyperlegible, Caveat, JetBrains Mono), tokens light + dark, header bar, footer, buttons, cards, inputs, tabs, notes, icon sizes, spot slot, the shared explainer widgets (`.ll-tabs`, `.ll-q`, `.ll-vt`, `.ll-dyk`), embed mode, print | `static/css/standalone.css` |
+| Dark mode (same choice as the site: `html.dark`, `localStorage["ll-dark"]`; follows other tabs and the host page when embedded), `lls:theme` event and `LLS.color()` for canvases, light print | `static/js/standalone.js` |
+| Fills the shell markers, inlines spot art, writes every `?v=` | `python3 tools/standalone.py` (`--check` in CI) |
+
+### Copy-paste
+
+```html
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page title | LearnLattice</title>
+<!--lls-head--><!--/lls-head-->                      <!-- add art="1" when the page has a spot slot -->
+<style>/* page CSS: use the tokens below, never hex colours for paper, ink or accents */</style>
+</head><body class="lls">
+<!--lls-bar hub="/students/help/" label="Student help"--><!--/lls-bar-->
+<main id="main" class="lls-main"><div class="lls-wrap">
+  <header class="lls-head">
+    <svg class="ink-icon lls-head-icon lls-tone-green" aria-hidden="true" focusable="false"><use href="/icons/v/cell.svg#cell"></use></svg>
+    <div><p class="lls-kicker">Biology explainer</p><h1 class="lls-title">Inside a cell</h1><p class="lls-lead">One line on what to do.</p></div>
+  </header>
+  ...
+</div></main>
+<!--lls-foot hub="/students/help/" label="Student help"--><!--/lls-foot-->
+</body></html>
+```
+
+Then run `python3 tools/standalone.py`: it fills the markers (head links and the dark-mode script, the header bar with
+logo, hub link and dark toggle, the footer line) and versions every `/css/`, `/js/` and `/icons/v/` URL in the page.
+Run it again whenever the kit, `art.css` or an icon changes. `hub`/`label` name the page the reader came from (a maths
+branch, `/students/help/`, `/games/`...).
+
+### Tokens (use these; the kit sets light and dark values)
+
+`--paper` page, `--paper-deep` footer and quiet panels, `--card` cards and inputs, `--ink` text and outlines,
+`--ink-muted` secondary text, `--rule` / `--rule-strong` borders, `--accent` (the site blue) with `--on-accent` for text
+on it and `--accent-wash` for a tint, `--good` / `--bad` / `--amber` / `--purple` / `--pink` / `--blue` / `--green` /
+`--teal` / `--orange` and their `-wash` tints, `--note` (sticky-note yellow), `--font`, `--serif`, `--hand`, `--mono`.
+Washes for icons: `--wash-<tone>`. Never paint text in a bright hue on paper: use the token (they pass 4.5:1 in both modes).
+
+### Components
+
+- Buttons: `.lls-btn` (paper, ink outline, offset blue shadow), `.lls-btn--primary` (ink fill), `.lls-btn--quiet`.
+- Cards: `.lls-card` (`--card-accent` changes the shadow colour), `.lls-card--flat`. Sticky note: `.lls-note`.
+- Tabs: `.lls-tabs` > `button.lls-tab[aria-selected]` (or `.on`). Chips: `.lls-chip`. Inputs are styled inside `.lls`.
+- Heading: `.lls-head` (`--center` for centred pages), `.lls-kicker` (Caveat), `.lls-title`, `.lls-lead`.
+- Ink icons: `<svg class="ink-icon" aria-hidden="true" focusable="false"><use href="/icons/v/<id>.svg#<id>"></use></svg>`;
+  sizes `lls-i-sm`, `lls-i-lg`, `lls-head-icon`; `lls-tone-<tone>` gives the two-tone subject wash. Scripts that build
+  icons write the same URL with the `?v=` the tool stamped (copy it from the page's own markup).
+- Spot art: `<div class="lls-spot"><!--lls-spot labs class="art-sm"--><!--/lls-spot--></div>` (any name in
+  `layouts/partials/art/`; `title="..."` when the picture carries meaning) and `art="1"` on `lls-head`.
+- Canvas drawings: read colours with `LLS.color("--ink")` when drawing, and redraw on `LLS.onTheme(fn)`.
+- `.lls-noprint` hides a block on paper; `.lls-print-only` shows one only on paper. `.lls-sr` is screen-reader text.
+- Embedded in an iframe (the `/students/...` tool pages) or opened with `?embed=1`, the bar and footer hide themselves.
+
+### Games
+
+The staged games in `static/games/` also link `/css/game-shell.css` after their own `<style>` and put `gs` on
+`<body class="lls gs">` with `style="--g:var(--teal)"` (the subject tone). It styles the shared game chrome (title strip
+with score, stage progress, stage and question cards, `.btn` / `.btn-go`, answer options, feedback, results, stars as
+ink icons) in the kit look. Hub thumbnails in `static/img/games/<slug>.webp` (900 x 568) are mid-game screenshots of the
+light page without the bar and footer, taken at 800 x 505 CSS px and 2x.
+
+### Rules
+
+Emoji never act as icons (use the sprite); no Google Fonts or other font families; no gradients, glows or neon on
+navy: flat paper, ink outlines, offset coloured shadows. A game may keep its own playful palette **inside its play
+area** (the board or canvas), but the chrome around it (header, buttons, panels, text) uses the kit. Check light and
+dark at 1440 and 390 px with no horizontal scroll, and play the page through after a change.

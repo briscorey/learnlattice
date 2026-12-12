@@ -1,0 +1,8 @@
+{{- /* A resource card's ink + wash scene by reference: input is a key from data/card_art.yaml; the file is
+       assets/card-art/<key>.svg (tools/gen_card_art.py), fingerprinted and cached for a year. Decorative.
+       Call with partialCached "card-art-use.html" $key $key. */ -}}
+{{- with resources.Get (printf "card-art/%s.svg" .) -}}
+{{- $r := . | fingerprint "sha256" -}}
+<svg class="art art-card" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax meet" focusable="false" aria-hidden="true"><use href="{{ $r.RelPermalink }}#c"/></svg>
+{{- else -}}{{- errorf "card-art-use.html: no assets/card-art/%s.svg (run python3 tools/gen_card_art.py)" . -}}
+{{- end -}}
