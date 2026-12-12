@@ -565,26 +565,28 @@ Every slow-page fix from the December 2026 speed pass is pinned by `check_perf.p
 
 | Rule | Fails when | Fix |
 |---|---|---|
-| byte budgets | a page's HTML, linked CSS, up-front JS or inlined critical CSS is over `BUDGETS` for its type (home, maths-hub, resource, pack, blog, lab, worksheet, other) | make it smaller; raise a budget only on purpose, in the same PR, and say why |
+| byte budgets | a page's HTML, linked CSS, up-front JS or inlined critical CSS is over `BUDGETS` for its type (home, maths-hub, resource, pack, blog, lab, worksheet, eal, games, other) | make it smaller; raise a budget only on purpose, in the same PR, and say why |
 | third parties | `<link rel="stylesheet" href="https://...">` outside `<noscript>`, a third-party `<script src>` without `async`/`defer`, a `preconnect` to an origin the page never uses | preload + swap (as KaTeX does), defer, drop the preconnect |
-| asset versions | a local `/css/` or `/js/` file without a version that follows its content | `{{ partialCached "asset.html" "/js/x.js" "/js/x.js" }}` gives `/js/x.js?v=<sha256 prefix>`; dynamic names: `{{ $js := printf "/js/labs/%s.js" .Params.lab }}{{ partialCached "asset.html" $js $js }}` |
+| asset versions | a local `/css/` or `/js/` file without a version that follows its content | `{{ partialCached "asset.html" "/js/x.js" "/js/x.js" }}` gives `/js/x.js?v=<sha256 prefix>`; dynamic names: `{{ $js := printf "/js/labs/%s.js" .Params.lab }}{{ partialCached "asset.html" $js $js }}`. Pages copied from `static/` (games, interactives) and `/icons/v/` URLs in `static/js` are checked too: type `?v=<first 10 hex of the file's SHA-256>` there (the failure message gives it) |
 | images | an `<img>` without `width` and `height` | add the intrinsic size (CSS still sets the shown size; add `height:auto` where CSS sets only the width) |
 | font preloads | a `rel=preload as=font` URL that is not exactly a `url()` in the page's CSS (downloads twice) | preload through `asset.html`: the bundle's font URLs are versioned the same way |
 | critical CSS | `assets/critical/*.css` older than the CSS it was made from, a sampled page that does not inline it, or a page that inlines it but still has a render-blocking local stylesheet | `python3 tools/gen_critical_css.py`; page CSS through `{{ partial "css.html" (dict "page" . "href" "/css/x.css") }}` |
 | listing pages (note) | a page that lists resources (`LISTING_PAGES`: /browse/, grade, subject, tag and other term pages, the maths hub...) passes 85% of its HTML budget. A note, not a failure: these pages grow with every batch, so it comes early. `check_perf.py -v` lists the fullest | give the page a fixed size: a fixed number of cards, the rest loaded on demand and still reachable as plain links (see "Listing pages" below) |
-| `_headers` | the year-long immutable caching of `/css/*`, `/js/*`, `/fonts/*` or the HTML default with `stale-while-revalidate` is gone | restore it |
+| `_headers` | the year-long immutable caching of `/css/*`, `/js/*`, `/fonts/*`, `/icons/v/*`, the fingerprinted `/art/*`, `/eal/data/*`, `/browse/cards.*.json`, `/subjects/mathematics/tasks.*.json`, or the HTML default with `stale-while-revalidate` is gone | restore it |
 
 Exceptions go in `tools/check_perf_allow.yaml` (page glob, asset, reason); stale entries are reported. There are none:
 `layouts/worksheets/**` moved to `asset.html` in December 2026, and `/js/worksheets/*` and the worksheet CSS are immutable again.
 
 **How the CSS loads.** `layouts/partials/critical-css.html` bundles the site CSS into `/css/site.min.css?v=<hash>`
 (a stable path, so a page cached from an older deploy never asks for a deleted file). On the main page types
-(`layouts/partials/perf-type.html`: home, resource, pack, maths-hub, lab, blog) it inlines `assets/critical/<type>.css`
+(`layouts/partials/perf-type.html`: home, resource, pack, maths-hub, lab, blog, worksheet generator, EAL unit, games
+index) it inlines `assets/critical/<type>.css`
 and loads the bundle and the page CSS without blocking the first paint; every other page links the bundle normally.
 **After changing anything in `static/css/` that those pages use, or the markup at the top of those pages, run
 `python3 tools/gen_critical_css.py`** (Playwright + Chrome; about 3 minutes; `gen_critical_css.py pack` for one type).
 It builds with `hugo -e critical-gen`, opens sample pages at five screen sizes in light and dark, and keeps the rules
-that style anything visible before scrolling. To check it by eye, block `/css/` in the browser's network panel:
+that style anything visible before scrolling (hidden elements only where they would show above the fold, @font-face
+only for families those rules use). To check it by eye, block `/css/` in the browser's network panel:
 the top of the page must look the same.
 
 **Listing pages.** Pages that list resources must not grow with the library. `/browse/` (`layouts/browse/list.html`,
@@ -599,8 +601,11 @@ resource in the browse index is linked from some `/browse/` page and that the JS
 
 **Fonts.** Fraunces is the fontsource "soft" file instanced at SOFT=0 with `fonttools varLib.instancer` (40% smaller,
 same outlines). `fonts.css` also defines metric-matched fallbacks (`Fraunces Fallback`, `Atkinson Fallback`, limited
-to the web fonts' own characters) so text does not jump when the web fonts arrive. Only Atkinson 400 and Fraunces
-are preloaded.
+to the web fonts' own characters) so text does not jump when the web fonts arrive; `Caveat Fallback` (Arial at
+76.5%) follows `'Caveat'` in every stack, so add it to any new one. Caveat ships as two unicode-range subsets
+(`python3 tools/gen_caveat.py`: basic Latin plus common punctuation, and the accented letters, fetched only when a page
+uses one). Atkinson 400 and Fraunces are preloaded everywhere, the Caveat core subset only on page types whose first
+screen shows it (`layouts/partials/font-preload-hand.html`).
 
 **HTML** is minified on every build (`[minify] minifyOutput` in `hugo.toml`, whitespace runs collapsed, never removed).
 
@@ -635,7 +640,9 @@ unit word in the main content (`static/js/eal-tips.js`; word details and picture
 ## Art: ink icons, not emoji (`tools/check_art.py`)
 
 The site has one illustration language, "ink + wash" (`docs/art-direction.md`, gallery at `/review/art/`).
-Icons come from `static/icons/ink.svg` via `{{ partial "icon.html" "flask" }}`; spot illustrations via
+Icons come via `{{ partial "icon.html" "flask" }}` (or `partial "icon-href.html"` for a bare `<use href>`): the
+menu's icons from `/icons/v/core.svg`, every other icon from its own `/icons/v/<id>.svg`, content-versioned and cached
+for a year; `static/icons/ink.svg` (all icons) is only for scripts, and check_art fails a layout that links it; spot illustrations via
 `{{ partial "art.html" (dict "name" "geometry" "page" .) }}`. Both are generated by `python3 tools/gen_ink.py` from
 `art/icons/*.py` and `art/spots/*.py`: never edit the outputs by hand (CI fails when they are stale).
 
