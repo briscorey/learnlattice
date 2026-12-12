@@ -10,13 +10,15 @@
   <meta name="description" content="{{ if and (eq .Section "resources") (not .Params.seo_description) (not .Description) (not .IsNode) }}Free MYP {{ with index (.Params.subjects | default slice) 0 }}{{ . }}{{ end }} {{ with index (.Params.resource_types | default (slice "resource")) 0 }}{{ . | lower }}{{ end }} for {{ delimit (.Params.year_levels | default (slice "middle school")) ", " }}. Inquiry-based, classroom-ready, with teacher moves and EAL scaffolds.{{ else }}{{ partial "desc-trim.html" (dict "text" (partial "page-description.html" .)) }}{{ end }}">
   {{/* ── noindex tag/taxonomy list pages to focus crawl budget ── */}}
   {{ if or .Params.noindex (eq .Kind "404") (and .IsNode (in (slice "tag" "resource_type") .Data.Singular)) }}<meta name="robots" content="noindex, follow">{{ else }}<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">{{ end }}
-  <meta name="theme-color" content="#1F6FB2">
+  <meta name="theme-color" content="#1F6FB2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1E2A26" media="(prefers-color-scheme: dark)">
   <!-- Search Console verification. replace XXXX with your codes -->
   <!-- <meta name="google-site-verification" content="XXXX"> -->
   <!-- <meta name="msvalidate.01" content="XXXX"> -->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="LearnLattice | MYP Investigations" href="/index.xml">
   {{ partial "seo.html" . }}
   {{/* Site CSS: critical rules inlined on the main page types, the full bundle loaded without blocking (partial critical-css.html) */}}
