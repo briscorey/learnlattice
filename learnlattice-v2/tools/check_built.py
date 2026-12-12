@@ -76,6 +76,9 @@ what Google, the search box and a teacher actually get.
      most 12, and points at a built JSON file of word details holding every listed id; eal-lang.js and eal-tips.js load. When none of its
      units has data the page shows no panel and loads no EAL script, and no page without eal_unit ever does.
      EAL_DATA_DIR=<dir> checks against another data folder (a fixture build). Self-test: python3 tests/eal_tooltips.test.py
+ 23. SEO head: no article:*_time or JSON-LD date after today (a scheduled post must not leak into a list page's head),
+     no canonical, og:url or sitemap <loc> ending in .html (Cloudflare Pages serves /x.html at /x and redirects the
+     .html address), one robots meta tag per page. Self-test: python3 tests/check_seo_head.test.py
 
 Usage: python3 tools/check_built.py PUBLIC_DIR      (exit 1 on any failure)
 """
@@ -261,6 +264,9 @@ def main(argv):
     fails.extend(check_eal_units(pub))
     # 22. EAL word support: panel and glossary on pages with eal_unit data, nothing elsewhere
     fails.extend(check_eal(pub, data_dir=os.environ.get("EAL_DATA_DIR")))
+    # 23. SEO head: no date in the future (a scheduled post must not leak its date into a list page's head),
+    # canonicals never name a .html address (Cloudflare Pages redirects /x.html to /x), one robots tag per page
+    fails.extend(check_seo_head(pub))
     # 14. qRange stages cover the question bank exactly
     for g in glob.glob(os.path.join(pub, "games", "**", "*.html"), recursive=True):
         msg = check_qranges(open(g, encoding="utf-8").read())
@@ -280,6 +286,41 @@ def main(argv):
     print("check_built: %d HTML pages, %d hidden shells, %d widget-off pages, %d failure(s), %d warning(s)" % (
         n_html, len(hidden), len(auto_off), len(fails), len(warns)))
     return 1 if fails else 0
+
+
+# ── 23. SEO head ──────────────────────────────────────────────────────────────
+SEO_DATE = re.compile(r'(?:article:(?:published|modified)_time" content="|"date(?:Published|Modified)":\s*")(\d{4}-\d{2}-\d{2})')
+
+
+def check_seo_head(pub, today=None):
+    """Built HTML heads: no article:*_time or JSON-LD datePublished/dateModified after today, no canonical,
+    og:url or sitemap <loc> ending in .html, at most one robots meta tag. Self-test: tests/check_seo_head.test.py"""
+    import datetime
+    today = today or datetime.date.today().isoformat()
+    out = []
+    for f in glob.glob(os.path.join(pub, "**", "*.html"), recursive=True):
+        rel = "/" + os.path.relpath(f, pub).replace(os.sep, "/")
+        with open(f, encoding="utf-8", errors="replace") as fh:
+            html = fh.read()
+        head = html.split("</head>", 1)[0]
+        for d in SEO_DATE.findall(head):
+            if d > today:
+                out.append("SEO: %s has a date in the future in its head (%s): a scheduled page leaks into it" % (rel, d))
+                break
+        m = re.search(r'<link rel="?canonical"? href="?([^" >]+)', head)
+        if m and m.group(1).endswith(".html"):
+            out.append("SEO: %s canonical %s ends in .html (Cloudflare redirects it): use the clean URL" % (rel, m.group(1)))
+        m = re.search(r'property="?og:url"? content="?([^" >]+)', head)
+        if m and m.group(1).endswith(".html"):
+            out.append("SEO: %s og:url %s ends in .html: use the clean URL" % (rel, m.group(1)))
+        if len(re.findall(r'<meta name="?robots"?', head)) > 1:
+            out.append("SEO: %s has more than one robots meta tag" % rel)
+    sm = os.path.join(pub, "sitemap.xml")
+    if os.path.exists(sm):
+        for loc in re.findall(r"<loc>([^<]+)</loc>", open(sm, encoding="utf-8").read()):
+            if loc.endswith(".html"):
+                out.append("SEO: sitemap <loc> %s ends in .html: list the clean URL" % loc)
+    return out
 
 
 # ── 21. EAL unit word pages ─────────────────────────────────────────────────
