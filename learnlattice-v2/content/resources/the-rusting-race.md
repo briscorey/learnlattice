@@ -98,7 +98,7 @@ journal_prompts:
   - "If rusting adds mass, why does a rusting car eventually fall apart?"
   - "Design packaging that would keep an iron tool rust-free for 100 years."
 parent_summary: "Your child is investigating rusting: what iron needs to rust and what speeds it up. They set up nails in five different conditions and checked them every day for a week. Ask them: why does rusty steel wool weigh more than it did before?"
-seo_title: "The Rusting Race: Rusting Nails Experiment (What Does Iron Need to Rust?) | MYP Chemistry Grades 7–8"
+seo_title: "The Rusting Race: Rusting Nails Experiment (Grades 7–8)"
 seo_description: "Free MYP rusting investigation for Grades 7–8: five test tubes from boiled water and oil to salt water, daily rust scores and a Criterion B and C rubric."
 owner_review: true
 summary_card:

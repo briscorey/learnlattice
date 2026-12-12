@@ -109,7 +109,7 @@ journal_prompts:
 - Helium was found in the Sun before it was found on Earth. How could that happen?
 - Which is stronger evidence for a planet you will never see: a photo or a wobble graph? Why?
 - What assumption about light do astronomers make when they compare starlight with a laboratory lamp?
-seo_title: "How Do We Know What Stars Are Made Of? Spectroscopy and Star Colour Investigation | MYP Grades 8–9"
+seo_title: "What Are Stars Made Of? Spectroscopy Lab (Grades 8–9)"
 seo_description: "Free MYP space science investigation for Grades 8–9: star colours and Wien's law, absorption lines and an exoplanet wobble graph, with a rubric."
 owner_review: true
 review_notes:

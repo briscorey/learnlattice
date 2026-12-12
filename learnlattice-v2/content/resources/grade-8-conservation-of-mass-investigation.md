@@ -99,7 +99,7 @@ journal_prompts:
   - "A car weighs 1,500 kg. After 20 years it has rusted and weighs 1,480 kg. Has mass been destroyed? Where did it go?"
   - "Why is the conservation of mass one of the most important laws in all of science?"
 parent_summary: "Your child investigated conservation of mass: the principle that matter is never created or destroyed in a chemical reaction. They discovered that dissolving, burning, and fizzing all conserve mass when you account for gases. Ask them: why does steel wool get heavier when it burns?"
-seo_title: "Where Did the Mass Go? Conservation of Mass Experiment (Open vs Closed System) | MYP Chemistry Grade 8"
+seo_title: "Conservation of Mass Experiment: Open vs Closed (Grade 8)"
 seo_description: "Free conservation of mass practical for Grade 8: dissolving, fizzing tablets in open and sealed systems, burning steel wool. Class data, Criterion B and C rubric, answers and an editable Word pack."
 lastmod: 2026-12-05
 owner_review: true

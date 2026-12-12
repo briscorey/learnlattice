@@ -121,7 +121,7 @@ btc_practices:
   - "Visibly Random Groups"
   - "Vertical Non-Permanent Surfaces"
   - "Thinking Tasks"
-seo_title: "Nutrition Label Maths: Do the Numbers Add Up? MYP Criterion D Task (Grades 6–7)"
+seo_title: "Nutrition Label Maths: MYP Criterion D Task (Grades 6–7)"
 seo_description: "Nutrition label maths task: check label energy with 4, 4, 9 kcal per gram (17, 17, 37 kJ) and fibre at 2 kcal, rounding rules and per 100 g. MYP Criterion D rubric, answers, samples, Word pack."
 summary_card:
   visual: label-energy

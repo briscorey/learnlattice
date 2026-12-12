@@ -1,7 +1,7 @@
 ---
 title: "Expressions, Equations and Sequences: a Free MYP Algebra Unit (Grades 7–8)"
 card_title: "Expressions, equations and sequences"
-seo_title: "Free MYP Algebra Unit: Expressions, Equations and Sequences (Grades 7–8) | LearnLattice"
+seo_title: "Free MYP Algebra Unit: Equations and Sequences (Grades 7–8)"
 description: "A free seven-week MYP algebra unit for Grades 7–8: explainers, worksheet generators at named levels, Criterion B investigations, a formative checkpoint, a Criterion D task and a summative, in teaching order."
 seo_description: "A free seven-week MYP algebra unit for Grades 7–8 in teaching order: explainers, worksheets, Criterion B investigations, a Criterion D task and a test."
 date: 2026-12-08

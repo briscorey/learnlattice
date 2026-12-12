@@ -35,7 +35,7 @@ review_notes:
   - "Menu prices are illustrative; the Part D fair prices follow from them"
 hook: "A 12-inch pizza costs £12. A 16-inch pizza costs £16. Same price per inch. Which is the better deal?"
 warmup: "Draw a 2 by 2 square on squared paper. Double its sides. How many times bigger is the area? Now triple the sides. Predict first, then count the squares."
-seo_title: "The Pizza Problem: Which Pizza Is Better Value? Area and Scale Factor Task (Grades 8–9)"
+seo_title: "The Pizza Problem: Area and Scale Factor (Grades 8–9)"
 seo_description: "The Pizza Problem maths task: is a 16-inch pizza better value than a 12-inch? Price per square inch, area scale factor k², fair prices and crust. MYP Criterion B rubric, answers, samples, Word pack."
 teacher_moves:
   - title: "Take the order before the maths"

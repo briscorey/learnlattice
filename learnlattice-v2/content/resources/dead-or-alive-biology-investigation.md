@@ -120,7 +120,7 @@ sequence:
   next: null
   next_label: ""
   unit: "Living Things"
-seo_title: "Dead or Alive? The Criteria Problem: Characteristics of Life (MRS GREN) Investigation | MYP Grades 6–8"
+seo_title: "Dead or Alive? Characteristics of Life (MRS GREN) Task"
 seo_description: "Dead or Alive? A free MYP biology investigation on the characteristics of life: MRS GREN and cell theory for fire, viruses and seeds, a dried yeast respiration test with class data, and prions. Rubric, samples, answers, Word pack."
 owner_review: true
 review_notes:

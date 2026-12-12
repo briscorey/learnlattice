@@ -78,7 +78,7 @@ differentiated:
   approaching: "Use the recording table and graph template. Write the claim and evidence sentences with the sentence starters."
   meeting: "Complete the full claim-evidence-reasoning response, linking your data to each step of natural selection."
   exceeding: "Complete the evaluation and the Vancouver Island marmot extension."
-seo_title: "Natural Selection Beak Simulation with Galápagos Finch Data | Grade 7 MYP"
+seo_title: "Natural Selection Beak Simulation: Finch Data (Grade 7)"
 seo_description: "Grade 7 natural selection simulation with chopstick, peg and plier beaks and a drought twist based on the 1977 Galápagos finch data."
 lastmod: 2026-12-05
 eal_units: ["ecosystems", "genetics-and-evolution"]

@@ -1,5 +1,6 @@
 ---
 title: "Thinking Classrooms Meet MYP: How Liljedahl's 14 Practices Work in an International School"
+seo_title: "Building Thinking Classrooms in an MYP School"
 date: 2025-10-12
 description: "Building Thinking Classrooms was written for North American public schools. Here's what happens when you implement it in an MYP classroom with multilingual learners: what transfers directly, what needs adapting, and the three practices that changed my teaching the most."
 seo_description: "Building Thinking Classrooms in an MYP classroom with multilingual learners: what transfers, what needs adapting and the three practices that matter most."

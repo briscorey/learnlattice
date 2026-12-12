@@ -33,7 +33,7 @@ related_concepts:
 global-contexts:
   - "Orientation in Space and Time"
 statement_of_inquiry: "Scale models reveal relationships in the Solar System that pictures in books hide."
-seo_title: "How Big Is the Solar System, Really? Solar System Scale Model (Grade 6)"
+seo_title: "Solar System Scale Model on the School Field (Grade 6)"
 seo_description: "How big is the Solar System? Grade 6 students build a scale model on the school field, with answer keys and MYP Criteria A and C questions."
 teacher_moves:
   - title: "Show the textbook picture first"

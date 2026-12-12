@@ -40,7 +40,7 @@ review_notes:
   - "Cross times are illustrative: rate roughly proportional to concentration, normal scatter, one planted anomaly (41 s)"
   - "Mass-loss curves are illustrative, drawn to finish at 1.05 g (95% of the 1.10 g of CO₂ that 50 cm³ of 1.0 mol/dm³ acid can make)"
   - "Check thiosulfate and acid concentrations, sulfur dioxide precautions and disposal against your CLEAPSS Hazcards"
-seo_title: "Reaction Rates and Collision Theory Lab: Concentration and Surface Area"
+seo_title: "Reaction Rates and Collision Theory Lab | LearnLattice"
 seo_description: "Reaction rates and collision theory lab: disappearing-cross data at five concentrations and marble chips against powder. Students calculate rates and test hypotheses. Rubric, answers, Word pack."
 warmup: "Why does a crowded corridor lead to more people bumping into each other than an empty one? Now picture the same crowd in a wide hall with more doors. Which change makes more bumps, and which makes bumps happen in more places at once?"
 teacher_moves:

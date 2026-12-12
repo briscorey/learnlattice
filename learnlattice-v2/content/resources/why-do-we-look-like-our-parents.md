@@ -107,7 +107,7 @@ journal_prompts:
   - "What does a coin model of inheritance get right, and what does it leave out about real people?"
   - "Why might a scientist prefer pea plants to people for studying inheritance?"
 parent_summary: "Your child modelled inheritance with coin flips, pooled the class's results to test Mendel's 3 : 1 ratio, and planned a breeding experiment to find out whether a tall pea plant carries a hidden short allele. Ask them: why do brothers and sisters look different even though they have the same parents?"
-seo_title: "Why Do We Look Like Our Parents? Coin Flip Inheritance and Punnett Square Lab | MYP Biology Grades 8–9"
+seo_title: "Coin Flip Inheritance and Punnett Squares (Grades 8–9)"
 seo_description: "Why Do We Look Like Our Parents? A coin flip genetics investigation for MYP Grades 8–9: test the 3 : 1 ratio with class data, plan a test cross. Criterion B and C rubric, samples, answers, Word pack."
 owner_review: true
 review_notes:

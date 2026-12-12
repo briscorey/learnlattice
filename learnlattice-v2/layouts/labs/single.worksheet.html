@@ -13,7 +13,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{ $wsTitle := printf "%s Worksheet: Free Printable Virtual Lab Sheet | LearnLattice" .Title }}{{ if gt (strings.RuneCount $wsTitle) 60 }}{{ $wsTitle = printf "%s Worksheet: Free Printable Lab Sheet" .Title }}{{ end }}{{ if gt (strings.RuneCount $wsTitle) 60 }}{{ $wsTitle = printf "%s Worksheet (Printable Lab Sheet)" .Title }}{{ end }}
+{{ $wsTitle := printf "%s Worksheet: Free Printable Virtual Lab Sheet | LearnLattice" .Title }}{{ if gt (strings.RuneCount $wsTitle) 60 }}{{ $wsTitle = printf "%s Worksheet: Free Printable Lab Sheet" .Title }}{{ end }}{{ if gt (strings.RuneCount $wsTitle) 60 }}{{ $wsTitle = printf "%s Worksheet (Printable Lab Sheet)" .Title }}{{ end }}{{ if gt (strings.RuneCount $wsTitle) 60 }}{{ $wsTitle = printf "%s: Printable Worksheet" .Title }}{{ end }}
 {{ partial "lab-sub-head.html" (dict "page" . "format" "worksheet" "title" $wsTitle
    "descs" (slice
      "Free printable worksheet for the %[1]s virtual lab (%[2]s): research question, prediction, variables, method, results table, graph grid and analysis questions. MYP Criteria %[3]s."

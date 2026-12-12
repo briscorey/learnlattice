@@ -136,7 +136,7 @@ journal_prompts:
 - Where in your calculation did you feel most uncertain, and why?
 - Which headline would have fooled you before this lesson?
 - Where do you meet big numbers in the news?
-seo_title: "The Million Dollar Question: How Long Is a Million Seconds? How Big Is a Million? (Grades 6–7)"
+seo_title: "How Long Is a Million Seconds? Number Sense (Grades 6–7)"
 seo_description: "How long is a million seconds? How tall is a stack of a million coins? A number sense task on how big a million is, judging big numbers in news headlines. MYP Criterion D rubric, answers, Word pack."
 summary_card:
   visual: million-scale

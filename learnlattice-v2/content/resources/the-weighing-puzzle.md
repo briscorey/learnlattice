@@ -34,7 +34,7 @@ review_notes:
   - "Part E 12-coin solution and Bachet weights were checked by brute force"
 hook: "Nine coins look identical, but one is a slightly heavier fake. You may use a balance scale twice. Can you always find the fake?"
 warmup: "A bag of marbles balances 5 erasers. Another bag balances 3 erasers. Put both bags on one pan: how many erasers balance them?"
-seo_title: "The Weighing Puzzle: Balance Puzzles and the Fake Coin Problem, MYP Criterion B (Grades 7–8)"
+seo_title: "The Weighing Puzzle: Balance and Fake Coin (Grades 7–8)"
 seo_description: "The Weighing Puzzle maths task: balance scale puzzles, then find the fake coin among 9 coins in 2 weighings and prove why n weighings handle 3ⁿ coins. MYP Criterion B rubric, answers, Word pack."
 teacher_moves:
   - title: "Hook first, instructions second"

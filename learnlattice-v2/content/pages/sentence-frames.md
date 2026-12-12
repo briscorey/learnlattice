@@ -1,6 +1,6 @@
 ---
 title: "Tiered Sentence Frames for MYP Science and Maths (EAL)"
-seo_title: "Tiered Sentence Frames for MYP Science & Maths: EAL / ELL Command Terms | LearnLattice"
+seo_title: "Tiered Sentence Frames for MYP Science and Maths (EAL)"
 description: "Free tiered sentence frames for every MYP command term in Sciences and Mathematics: full frame, starter, word box. Criteria A to D, CER, hypotheses, word problems. Print or edit in Word."
 url: "/eal/sentence-frames/"
 layout: "eal-frames"
