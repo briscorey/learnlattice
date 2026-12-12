@@ -12,13 +12,15 @@
   <div class="bl-hero-inner{{ if $heroHasImg }} bl-hero-inner--cover{{ else }} bl-hero-inner--text-only{{ end }}">
     <div class="bl-hero-text">
       <div class="bl-hero-kicker">
+        {{- /* The page's own h1 (the featured post's title below is an h2, so it does not duplicate the post's h1) */}}
+        <h1 class="bl-kicker-label">{{ .Title }}</h1>
         <span class="bl-kicker-label">newest page</span>
         {{ with $latest.Params.pillar }}
         <span class="bl-pillar bl-pillar--{{ . | urlize }}">{{ . }}</span>
         {{ end }}
         <span class="bl-hero-meta">{{ $latest.Date.Format "Jan 2, 2006" }}{{ with $latest.Params.reading_time }} · {{ . }} min read{{ end }}</span>
       </div>
-      <h1 class="bl-hero-title"><a href="{{ $latest.RelPermalink }}">{{ $latest.Title }}</a></h1>
+      <h2 class="bl-hero-title"><a href="{{ $latest.RelPermalink }}">{{ $latest.Title }}</a></h2>
       <p class="bl-hero-desc">{{ $latest.Description }}</p>
       <a href="{{ $latest.RelPermalink }}" class="bl-hero-cta">Read post →</a>
     </div>

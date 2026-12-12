@@ -3,12 +3,23 @@
 {{- $title := .Params.seo_title | default .Title -}}
 {{- if .IsHome }}{{ $title = printf "%s | Free MYP Mathematics & Science Investigations" .Site.Title }}{{ end -}}
 {{- $desc := partial "page-description.html" . -}}
+{{- $ogDesc := partial "desc-trim.html" (dict "text" $desc "max" 200) -}}
 {{- $url := .Permalink -}}
 {{- /* A paginated list (front matter pager: browse) gets a self-referencing canonical per page: /browse/page/3/. */ -}}
 {{- with .Params.pager }}{{ $url = ($.Paginate (partialCached (printf "%s/list.html" .) site .) ($.Params.pager_size | default 48)).URL | absURL }}{{ end -}}
 {{- $siteName := .Site.Title -}}
 {{- $isResource := eq .Section "resources" -}}
-{{- $isBlog := eq .Section "blog" -}}
+{{- /* Only a post is a BlogPosting: the /blog/ list page is a CollectionPage (its .Date is the newest post's,
+       scheduled posts included, so it must never feed a date into the head). */ -}}
+{{- $isBlog := and (eq .Section "blog") .IsPage -}}
+{{- $isBlogList := and (eq .Section "blog") .IsSection -}}
+{{- /* og:type: "article" only for regular content pages; the home page, sections, hubs, paginated lists and the
+       site's own tool and info pages (content/pages) are "website". Front matter og_type overrides. */ -}}
+{{- $ogType := cond (or .IsNode .Params.hub .Params.pager (eq .Section "pages")) "website" "article" -}}
+{{- with .Params.og_type }}{{ $ogType = . }}{{ end -}}
+{{- /* Clean URL for the alternative HTML outputs (lab worksheet.html / slides.html): Cloudflare Pages serves
+       /x.html at /x and 308-redirects the .html address, so every signal names the extensionless URL. */ -}}
+{{- if strings.HasSuffix $url ".html" }}{{ $url = strings.TrimSuffix ".html" $url }}{{ end -}}
 {{- $isAssessment := eq .Section "assessment" -}}
 {{/* ── OG Image selection ── */}}
 {{/* IMPORTANT: Social platforms (Facebook, Twitter, LinkedIn) cannot render SVG.
@@ -18,7 +29,7 @@
 {{- if .IsHome -}}
   {{- $ogImageAlt = "LearnLattice | Free MYP Mathematics and Science Investigations" -}}
 {{- else -}}
-  {{- $ogImageAlt = printf "%s | LearnLattice" $title -}}
+  {{- $ogImageAlt = cond (strings.Contains $title "LearnLattice") $title (printf "%s | LearnLattice" $title) -}}
 {{- end -}}
 {{- $ogHeight := "630" -}}
 {{- $ogImageType := "image/png" -}}
@@ -53,16 +64,16 @@
 {{- with $ogCard -}}{{- $ogImage = printf "/img/og/p/%s.png" . -}}{{- $ogImageType = "image/png" -}}{{- $ogHeight = "630" -}}{{- end -}}
 
 {{/* Canonical URL */}}
-<link rel="canonical" href="{{ $url }}">
+{{ if ne .Kind "404" }}<link rel="canonical" href="{{ $url }}">{{ end }}
 {{ if .IsTranslated }}{{ range .Translations }}
 <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
 {{ end }}{{ end }}
 <link rel="alternate" hreflang="{{ .Site.Language.Lang }}" href="{{ .Permalink }}">
 
 {{/* Open Graph. enhanced for social sharing */}}
-<meta property="og:type" content="{{ cond .IsHome "website" "article" }}">
+<meta property="og:type" content="{{ $ogType }}">
 <meta property="og:title" content="{{ $title }}">
-<meta property="og:description" content="{{ $desc | truncate 200 }}">
+<meta property="og:description" content="{{ $ogDesc }}">
 <meta property="og:url" content="{{ $url }}">
 <meta property="og:site_name" content="{{ $siteName }}">
 <meta property="og:locale" content="en_US">
@@ -71,7 +82,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="{{ $ogHeight }}">
 <meta property="og:image:alt" content="{{ $ogImageAlt }}">
-{{- if not .IsHome }}
+{{- if eq $ogType "article" }}
 {{- with .Date }}
 <meta property="article:published_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">
 {{- end }}
@@ -87,7 +98,7 @@
 {{/* Twitter Card */}}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $title }}">
-<meta name="twitter:description" content="{{ $desc | truncate 200 }}">
+<meta name="twitter:description" content="{{ $ogDesc }}">
 <meta name="twitter:image" content="{{ .Site.BaseURL }}{{ strings.TrimPrefix "/" $ogImage }}">
 <meta name="twitter:image:alt" content="{{ $ogImageAlt }}">
 
@@ -344,6 +355,26 @@
 }
 </script>
 
+{{- else if $isBlogList }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": {{ .Title | jsonify }},
+  "description": {{ $desc | truncate 300 | jsonify }},
+  "url": {{ $url | jsonify }},
+  "inLanguage": "en",
+  "isPartOf": {"@type": "WebSite", "name": {{ $siteName | jsonify }}, "url": "{{ .Site.BaseURL }}"},
+  "mainEntity": {
+    "@type": "Blog",
+    "name": {{ .Title | jsonify }},
+    "url": {{ $url | jsonify }},
+    "author": {"@type": "Person", "name": "Corey Zocchi", "url": "{{ .Site.BaseURL }}about/"},
+    "blogPost": [{{ range $i, $p := first 10 .RegularPages.ByDate.Reverse }}{{ if $i }}, {{ end }}{"@type": "BlogPosting", "headline": {{ $p.Title | jsonify }}, "url": {{ $p.Permalink | jsonify }}, "datePublished": "{{ $p.Date.Format "2006-01-02" }}"}{{ end }}]
+  }
+}
+</script>
+
 {{- else if $isAssessment }}
 <script type="application/ld+json">
 {
@@ -395,7 +426,8 @@
       "item": "{{ .Site.BaseURL }}"
     }
     {{- if $isResource }}
-    {{- with index (.Params.subjects | default (slice)) 0 }},
+    {{- $rpos := 2 }}
+    {{- with index (.Params.subjects | default (slice)) 0 }}{{ $rpos = 3 }},
     {
       "@type": "ListItem",
       "position": 2,
@@ -405,14 +437,14 @@
     {{- end }},
     {
       "@type": "ListItem",
-      "position": 3,
+      "position": {{ $rpos }},
       "name": "{{ .Title }}"
     }
     {{- else if $isBlog }},
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Craft",
+      "name": {{ (site.GetPage "/blog").Title | default "Blog" | jsonify }},
       "item": "{{ .Site.BaseURL }}blog/"
     },
     {

@@ -1,0 +1,36 @@
+{{- /* page-title.html: the <title> for every page that uses baseof.html.
+       seo_title wins (its trailing " | LearnLattice" is dropped when that makes it fit); otherwise Title plus the
+       section suffix. Search results show about 60 characters, so the longest form that fits is used:
+       "Title | <section suffix>", then "Title | LearnLattice", then the bare title. The brand is never added when
+       the title already names it. tools/content_lint.py warns about source titles that are still too long. */ -}}
+{{- $max := 60 -}}
+{{- $brand := site.Title -}}
+{{- $out := "" -}}
+{{- if .IsHome -}}
+  {{- $out = printf "%s | Free MYP Mathematics & Science Investigations" $brand -}}
+{{- else if .Params.seo_title -}}
+  {{- $st := .Params.seo_title -}}
+  {{- $out = $st -}}
+  {{- if gt (strings.RuneCount $st) $max }}{{ $out = strings.TrimSuffix (printf " | %s" $brand) $st }}{{ end -}}
+{{- else -}}
+  {{- $t := .Title -}}
+  {{- with .Params.pager -}}
+    {{- $n := ($.Paginate (partialCached (printf "%s/list.html" .) site .) ($.Params.pager_size | default 48)).PageNumber -}}
+    {{- if gt $n 1 }}{{ $t = printf "%s, page %d" $t $n }}{{ end -}}
+  {{- end -}}
+  {{- $suffixes := slice -}}
+  {{- if eq .Section "resources" -}}
+    {{- with index (.Params.subjects | default slice) 0 }}{{ $suffixes = $suffixes | append (printf "MYP %s %s | %s" . (index ($.Params.resource_types | default (slice "Resource")) 0) $brand) }}{{ end -}}
+  {{- else if eq .Section "assessment" -}}
+    {{- $suffixes = $suffixes | append (printf "MYP Assessment Guide | %s" $brand) -}}
+  {{- end -}}
+  {{- $suffixes = $suffixes | append $brand -}}
+  {{- $out = $t -}}
+  {{- if not (strings.Contains $t $brand) -}}
+    {{- range $suffixes -}}
+      {{- $c := printf "%s | %s" $t . -}}
+      {{- if and (eq $out $t) (le (strings.RuneCount $c) $max) }}{{ $out = $c }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}
