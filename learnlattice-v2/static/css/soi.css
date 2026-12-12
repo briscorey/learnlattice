@@ -261,3 +261,4 @@
   body.print-planner .pl-box { min-height: 95px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body.print-planner .pl-soi { min-height: 140px; }
 }
+html.dark :is(.soi-quick-tag, .rung-tag, .rcp.on, .exf-chip.on, .qtype) { color: #14201C !important; }

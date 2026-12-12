@@ -58,7 +58,7 @@
 .ll-card { background-color: color-mix(in srgb, var(--c) 6%, var(--surface-card, #fff)) !important; }
 .ll-update { background-color: color-mix(in srgb, var(--ll-sun) 10%, var(--surface-card)) !important; }
 .daily-question-card { background-color: #C0186A !important; }
-.soi-num, .chk { background-color: var(--ll-violet) !important; }
+.soi-num { background-color: var(--ll-violet) !important; }
 .gcard-screen { background-color: color-mix(in srgb, var(--gc, #1F6FB2) 40%, #0f172a) !important; }
 .vflash-front { background-color: #1e293b !important; }
 .vflash-back { background-color: #1F6FB2 !important; }
