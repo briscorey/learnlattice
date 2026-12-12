@@ -66,6 +66,21 @@
     }, { passive: true });
   }
 
+  /* Pause animations: the hero and the map loop their motion (bobbing objects, flowing lines, ants, the boat).
+     One state for both buttons, remembered across visits; under reduced motion nothing loops and the buttons stay hidden. */
+  var mbtn = root.querySelectorAll('[data-hc-motion]');
+  if (mbtn.length && !calm) {
+    var still = false;
+    try { still = localStorage.getItem('ll-motion') === 'paused'; } catch (e) {}
+    var setStill = function (on, save) {
+      still = on; root.classList.toggle('hc-still', on);
+      mbtn.forEach(function (b) { b.querySelector('.hc-motion-t').textContent = on ? 'Play animations' : 'Pause animations'; });
+      if (save) try { localStorage.setItem('ll-motion', on ? 'paused' : 'on'); } catch (e) {}
+    };
+    mbtn.forEach(function (b) { b.hidden = false; b.addEventListener('click', function () { setStill(!still, true); }); });
+    setStill(still, false);
+  }
+
   /* ?season=<id>: preview another season's card (the build month picks the real one) */
   var want = (location.search.match(/[?&]season=([a-z]+)/) || [])[1];
   var card = root.querySelector('.hc-season');

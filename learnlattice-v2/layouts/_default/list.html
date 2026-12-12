@@ -298,6 +298,7 @@ function filterGrade(grade, btn) {
   </div>
 </div>
 <section class="subj-grid-section">
+  <h2 class="sr-only">Resources for {{ .Title }}</h2>
   <div class="subj-grid">
     {{ range $pages }}
     {{ if eq .Section "resources" }}
@@ -317,6 +318,7 @@ function filterGrade(grade, btn) {
 {{ $pages := where .Pages.ByDate.Reverse "RelPermalink" "not in" (site.Params.retired_urls | default slice) }}
 {{ if $pages }}
 <section class="section">
+  {{ if where $pages "Section" "resources" }}<h2 class="sr-only">Resources</h2>{{ end }}
   <div class="resources-grid">
     {{ range $pages }}
       {{ if eq .Section "resources" }}

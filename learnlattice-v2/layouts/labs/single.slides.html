@@ -44,7 +44,7 @@
       <h1>{{ .Title }}</h1>
       <p class="t-q">{{ .Params.question }}</p>
     </div>
-    <figure class="t-bench"><img src="{{ $bench }}" alt="The {{ .Title }} virtual lab bench" width="720" height="450"></figure>
+    <figure class="t-bench"><img src="{{ $bench }}" alt="{{ index site.Data.lab_shots $slug | default (printf "%s virtual lab bench" (strings.TrimPrefix "The " .Title)) }}" width="720" height="450"></figure>
     <p class="dk-brand">LearnLattice · free MYP science labs</p>
   </section>
 
@@ -126,7 +126,7 @@
   <section class="dk-slide s-meet" data-notes="Demonstrate on the board: open the lab, change one setting, press Start, show the particle view and the graph. Point out Copy link (shares settings) and Full screen.">
     <p class="dk-chip">{{ partial "icon.html" "testtube" }} Meet the virtual lab</p>
     <div class="meet">
-      <figure><img src="{{ $bench }}" alt="The {{ .Title }} virtual lab bench" width="720" height="450"></figure>
+      <figure><img src="{{ $bench }}" alt="{{ index site.Data.lab_shots $slug | default (printf "%s virtual lab bench" (strings.TrimPrefix "The " .Title)) }}" width="720" height="450"></figure>
       <ol class="flow">
         <li class="f1"><b>Predict</b><span>Type your prediction in the lab</span></li>
         <li class="f2"><b>Run</b><span>Change one setting, press Start</span></li>

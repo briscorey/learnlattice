@@ -24,7 +24,7 @@
     {{ $t := lower (.Params.topic | default "") }}
     {{ $c := cond (hasPrefix $t "chemistry") "chem" (cond (hasPrefix $t "biology") "bio" (cond (hasPrefix $t "earth") "earth" "phy")) }}
     <a class="nb-lab nb-lab-{{ $c }}" href="{{ .RelPermalink }}">
-      <img src="/img/labs/{{ .File.ContentBaseName }}.webp" alt="The {{ .Title }} virtual lab" width="720" height="450" loading="lazy" decoding="async">
+      <img src="/img/labs/{{ .File.ContentBaseName }}.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
       <span class="nb-lab-t"><small>{{ index (split (.Params.topic | default "") " · ") 0 }}</small>{{ .Title }}</span>
     </a>
     {{ end }}

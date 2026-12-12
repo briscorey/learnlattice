@@ -47,6 +47,9 @@ html.dark .nav-dd-ws-br small{color:#e2e8f0}
   .nav-dropdown--feature{display:grid!important;grid-template-columns:minmax(0,1fr) 220px;gap:10px;align-items:stretch;width:820px}
   .nav-dropdown--feature .nav-dd-grid--2{min-width:560px}
   nav .nav-dropdown{max-width:calc(100vw - 24px)}
+  /* closed disclosure panels are hidden from screen readers too, not only transparent */
+  nav .nav-dropdown{visibility:hidden;transition:opacity .18s,transform .18s,visibility 0s .18s}
+  nav .nav-item.has-dropdown:hover .nav-dropdown,nav .nav-item.has-dropdown:focus-within .nav-dropdown{visibility:visible;transition-delay:0s}
 }
 @media (max-width:1080px) and (min-width:769px){
   .nav-dropdown--feature{grid-template-columns:1fr;width:560px}
@@ -75,3 +78,6 @@ html.dark .nav-dd-ws-br small{color:#e2e8f0}
   nav .nav-link{font-size:13.5px}
   nav .nav-search{margin-left:0;padding:7px 9px!important}
 }
+
+/* Footer column titles are h2 (they follow the page's own h1/h2 content); styled as the old small caps labels */
+.footer-col .footer-h{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',Georgia,serif;font-size:12px;font-weight:600;line-height:1.7;text-transform:uppercase;letter-spacing:.1em;color:var(--ll-violet,var(--ink-muted));margin:1.33em 0 16px}

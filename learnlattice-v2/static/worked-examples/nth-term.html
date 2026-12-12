@@ -39,8 +39,10 @@ h1{font-size:1.4rem;background:linear-gradient(135deg,#0D9488,#14b8a6);-webkit-b
 .nav button:hover{border-color:#0D9488}
 .nav button.on{background:#0D9488;border-color:#0D9488;color:#fff}
 </style>
+<style>.sp-main{display:flex;flex-direction:column;align-items:center;width:100%}@media print{.sp-main{display:block}}</style>
 </head>
 <body>
+<main class="sp-main">
 <h1>Finding the nth Term</h1>
 <p class="subtitle">Reveal one step at a time. See how to go from a number pattern to a formula.</p>
 <div class="example">
@@ -79,5 +81,6 @@ function load(i){ci=i;ri=0;document.getElementById('seq').textContent=P[i].seq;v
 function next(){var s=P[ci].steps;if(ri>=s.length)return;var el=document.getElementById('s'+ri);el.classList.add('revealed','current');if(ri>0)document.getElementById('s'+(ri-1)).classList.remove('current');document.querySelectorAll('.pdot')[ri].classList.add('on');ri++;if(ri>=s.length){var b=document.getElementById('btn');b.textContent='✓ Complete: try another';b.className='btn-next done';b.onclick=function(){load((ci+1)%P.length)}}}
 load(0);
 </script>
+</main>
 </body>
 </html>

@@ -23,8 +23,10 @@ h1{font-size:1.5rem;background:linear-gradient(135deg,#e11d48,#f43f5e);-webkit-b
 .info{margin-top:16px;padding:14px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;font-size:.82rem;color:#94a3b8;line-height:1.6}
 .info strong{color:#e11d48}
 </style>
+<style>.sp-main{display:flex;flex-direction:column;align-items:center;width:100%}@media print{.sp-main{display:block}}</style>
 </head>
 <body>
+<main class="sp-main">
 <h1>How Do Particles Behave?</h1>
 <p class="subtitle">Drag the temperature slider. Watch what happens to the particles. Can you see the three states of matter?</p>
 
@@ -147,5 +149,6 @@ init();
 step();
 window.addEventListener('resize',function(){var r=box.getBoundingClientRect();W=r.width;H=r.height});
 </script>
+</main>
 </body>
 </html>
