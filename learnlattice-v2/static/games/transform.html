@@ -47,7 +47,7 @@ function drawGrid(canvasId,shapes,gridSize=8,cellSize=32){
     }
     // Point labels
     if(s.pointLabels){
-      ctx.fillStyle='#fff';ctx.font='bold 10px JetBrains Mono';
+      ctx.fillStyle=(window.LLS?LLS.color('--ink'):'#1F2A2E');ctx.font='bold 10px JetBrains Mono';
       pts.forEach(([x,y],i)=>{
         if(s.pointLabels[i])ctx.fillText(s.pointLabels[i],x+4,y-4);
       });
