@@ -125,7 +125,7 @@ journal_prompts:
   - "How would you explain to a younger student why a huge steel ship floats?"
   - "Where in everyday life does something float in one liquid and sink in another?"
 hook: "An orange floats. Peel it, and it sinks. It is lighter than before, so why?"
-seo_title: "Sinking Orange: Density and Floating Lab (Grades 6–7)"
+seo_title: "Density and Floating: The Sinking Orange (Grades 6–7)"
 seo_description: "Density and floating investigation for MYP Grades 6–7: the sinking orange. Measure mass and volume, find density, test a grape in salt water. Criterion B and C rubric, samples and a Word pack."
 owner_review: true
 review_notes:
