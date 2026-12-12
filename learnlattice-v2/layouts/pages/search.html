@@ -15,19 +15,19 @@
       {{/* SIDEBAR FILTERS */}}
       <aside class="pf-filters" id="pfFilters">
         <div class="pf-filter-group">
-          <h3>Subject</h3>
+          <h2>Subject</h2>
           <div id="pf-filter-subject"></div>
         </div>
         <div class="pf-filter-group">
-          <h3>Grade</h3>
+          <h2>Grade</h2>
           <div id="pf-filter-grade"></div>
         </div>
         <div class="pf-filter-group">
-          <h3>Criterion</h3>
+          <h2>Criterion</h2>
           <div id="pf-filter-criterion"></div>
         </div>
         <div class="pf-filter-group">
-          <h3>Type</h3>
+          <h2>Type</h2>
           <div id="pf-filter-type"></div>
         </div>
         <button type="button" class="pf-clear-btn" id="pfClear" style="display:none">Clear all filters</button>
@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var subject = it.subjects[0] || '', grades = S.gradeLabel(it.grades);
     return '<a href="' + esc(it.url) + '" class="pf-result-card pf-tone-' + S.tone(it) + '">' + S.typeChip(it) +
       (subject ? '<span class="pf-result-subject">' + esc(subject) + '</span>' : '') +
-      '<h3>' + S.mark(it.title, toks) + '</h3>' +
+      '<h2>' + S.mark(it.title, toks) + '</h2>' +
       (it.desc ? '<p>' + S.mark(it.desc, toks) + '</p>' : '') +
       (grades ? '<div class="pf-result-tags"><span class="pf-result-tag">' + esc(grades) + '</span></div>' : '') + '</a>';
   }
