@@ -237,3 +237,69 @@ article. Never on worksheets, print, forms or inside tools. See them all, light 
   pen width stays even. Like every wash, the highlighter has no pen edge.
 - Bullets are a CSS mask made from `orn-bullet`'s ink: after redrawing it run `python3 tools/orn_masks.py`
   (`tests/ornaments.test.py` fails while it is stale).
+
+## Standalone pages
+
+Hand-written pages in `static/` (interactives, games, worked examples, explainers, handouts) are copied into the
+build as they are, so they cannot use the layouts. The **standalone kit** gives them the site's look in a few lines:
+
+| Piece | File |
+|---|---|
+| Fonts (Fraunces, Atkinson Hyperlegible, Caveat, JetBrains Mono), tokens light + dark, header bar, footer, buttons, cards, inputs, tabs, notes, icon sizes, spot slot, the shared explainer widgets (`.ll-tabs`, `.ll-q`, `.ll-vt`, `.ll-dyk`), embed mode, print | `static/css/standalone.css` |
+| Dark mode (same choice as the site: `html.dark`, `localStorage["ll-dark"]`; follows other tabs and the host page when embedded), `lls:theme` event and `LLS.color()` for canvases, light print | `static/js/standalone.js` |
+| Fills the shell markers, inlines spot art, writes every `?v=` | `python3 tools/standalone.py` (`--check` in CI) |
+
+### Copy-paste
+
+```html
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page title | LearnLattice</title>
+<!--lls-head--><!--/lls-head-->                      <!-- add art="1" when the page has a spot slot -->
+<style>/* page CSS: use the tokens below, never hex colours for paper, ink or accents */</style>
+</head><body class="lls">
+<!--lls-bar hub="/students/help/" label="Student help"--><!--/lls-bar-->
+<main id="main" class="lls-main"><div class="lls-wrap">
+  <header class="lls-head">
+    <svg class="ink-icon lls-head-icon lls-tone-green" aria-hidden="true" focusable="false"><use href="/icons/v/cell.svg#cell"></use></svg>
+    <div><p class="lls-kicker">Biology explainer</p><h1 class="lls-title">Inside a cell</h1><p class="lls-lead">One line on what to do.</p></div>
+  </header>
+  ...
+</div></main>
+<!--lls-foot hub="/students/help/" label="Student help"--><!--/lls-foot-->
+</body></html>
+```
+
+Then run `python3 tools/standalone.py`: it fills the markers (head links and the dark-mode script, the header bar with
+logo, hub link and dark toggle, the footer line) and versions every `/css/`, `/js/` and `/icons/v/` URL in the page.
+Run it again whenever the kit, `art.css` or an icon changes. `hub`/`label` name the page the reader came from (a maths
+branch, `/students/help/`, `/games/`...).
+
+### Tokens (use these; the kit sets light and dark values)
+
+`--paper` page, `--paper-deep` footer and quiet panels, `--card` cards and inputs, `--ink` text and outlines,
+`--ink-muted` secondary text, `--rule` / `--rule-strong` borders, `--accent` (the site blue) with `--on-accent` for text
+on it and `--accent-wash` for a tint, `--good` / `--bad` / `--amber` / `--purple` / `--pink` / `--blue` / `--green` /
+`--teal` / `--orange` and their `-wash` tints, `--note` (sticky-note yellow), `--font`, `--serif`, `--hand`, `--mono`.
+Washes for icons: `--wash-<tone>`. Never paint text in a bright hue on paper: use the token (they pass 4.5:1 in both modes).
+
+### Components
+
+- Buttons: `.lls-btn` (paper, ink outline, offset blue shadow), `.lls-btn--primary` (ink fill), `.lls-btn--quiet`.
+- Cards: `.lls-card` (`--card-accent` changes the shadow colour), `.lls-card--flat`. Sticky note: `.lls-note`.
+- Tabs: `.lls-tabs` > `button.lls-tab[aria-selected]` (or `.on`). Chips: `.lls-chip`. Inputs are styled inside `.lls`.
+- Heading: `.lls-head` (`--center` for centred pages), `.lls-kicker` (Caveat), `.lls-title`, `.lls-lead`.
+- Ink icons: `<svg class="ink-icon" aria-hidden="true" focusable="false"><use href="/icons/v/<id>.svg#<id>"></use></svg>`;
+  sizes `lls-i-sm`, `lls-i-lg`, `lls-head-icon`; `lls-tone-<tone>` gives the two-tone subject wash. Scripts that build
+  icons write the same URL with the `?v=` the tool stamped (copy it from the page's own markup).
+- Spot art: `<div class="lls-spot"><!--lls-spot labs class="art-sm"--><!--/lls-spot--></div>` (any name in
+  `layouts/partials/art/`; `title="..."` when the picture carries meaning) and `art="1"` on `lls-head`.
+- Canvas drawings: read colours with `LLS.color("--ink")` when drawing, and redraw on `LLS.onTheme(fn)`.
+- `.lls-noprint` hides a block on paper; `.lls-print-only` shows one only on paper. `.lls-sr` is screen-reader text.
+- Embedded in an iframe (the `/students/...` tool pages) or opened with `?embed=1`, the bar and footer hide themselves.
+
+### Rules
+
+Emoji never act as icons (use the sprite); no Google Fonts or other font families; no gradients, glows or neon on
+navy: flat paper, ink outlines, offset coloured shadows. A game may keep its own playful palette **inside its play
+area** (the board or canvas), but the chrome around it (header, buttons, panels, text) uses the kit. Check light and
+dark at 1440 and 390 px with no horizontal scroll, and play the page through after a change.
