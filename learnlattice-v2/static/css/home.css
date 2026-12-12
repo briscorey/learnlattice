@@ -137,3 +137,15 @@ html.dark .hc-blob{opacity:.32;mix-blend-mode:normal}
   .hc-lattice,.hc-blob{transform:none!important}
   .hc-js .hc-reveal{opacity:1;transform:none}
 }
+
+/* ── Pause animations (A11Y, WCAG 2.2.2): one state for the hero and the map, set by home.js and kept in
+   localStorage (ll-motion). Paused: every looping CSS animation in .hc holds still. Hidden under reduced motion. ── */
+.hc-motion{grid-column:1/-1;justify-self:end;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:8px 14px;border:2px solid var(--hc-ink);border-radius:999px;background:var(--hc-paper);color:var(--hc-ink);font:700 14px/1.1 var(--hc-sans);cursor:pointer}
+.hc-motion:hover{background:var(--wash-yellow,#FFF1B8)}
+.hc-motion:focus-visible{outline:3px solid var(--focus,#1F6FB2);outline-offset:2px}
+.hc-motion-i{width:10px;height:12px;border-left:3.5px solid currentColor;border-right:3.5px solid currentColor;box-sizing:border-box}
+.hc-still .hc-motion-i{border:0;border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;width:0;height:0}
+.hc-motion--map{order:1}
+.hc-still *,.hc-still *::before,.hc-still *::after{animation-play-state:paused!important}
+html.dark .hc-motion{background:#1e293b;color:#e2e8f0;border-color:#94a3b8}
+@media (prefers-reduced-motion:reduce){.hc-motion{display:none!important}}

@@ -71,7 +71,7 @@
     {{ $parts := split $topic " · " }}
     <a class="lh-card c-{{ $subj }}" href="{{ .RelPermalink }}" data-subject="{{ $subj }}" data-grades="{{ delimit (.Params.grades | default slice) "|" }}" data-text="{{ lower (printf "%s %s %s" .Title $topic .Description) }}">
       <span class="lh-thumb">
-        <img src="/img/labs/{{ $slug }}.webp" alt="The {{ .Title }} virtual lab bench" width="720" height="450" loading="lazy" decoding="async">
+        <img src="/img/labs/{{ $slug }}.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
         <span class="lh-play" aria-hidden="true">▶</span>
       </span>
       <span class="lh-body">

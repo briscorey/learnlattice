@@ -19,7 +19,7 @@
         <div class="hf-shots">
           {{- range $i, $x := $picks }}{{ $p := $x.p }}
           <a class="hf-shot{{ if eq $i 0 }} is-on{{ end }}" href="{{ $p.RelPermalink }}"{{ if $i }} tabindex="-1" aria-hidden="true"{{ end }}>
-            <img src="/img/labs/{{ $x.s }}.webp" alt="The {{ $p.Title }} virtual lab" width="720" height="450" loading="lazy" decoding="async">
+            <img src="/img/labs/{{ $x.s }}.webp" alt="{{ index site.Data.lab_shots $x.s | default (printf "%s virtual lab" (strings.TrimPrefix "The " $p.Title)) }}" width="720" height="450" loading="lazy" decoding="async">
             <span class="hf-cap"><small>The question</small>{{ $p.Params.question }}</span>
           </a>
           {{- end }}
