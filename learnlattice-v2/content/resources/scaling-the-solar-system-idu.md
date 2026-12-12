@@ -112,7 +112,7 @@ journal_prompts:
   - "How does understanding scale change how you think about space travel?"
 parent_summary: "Your child is building a true scale model of the solar system in maths and science. With a basketball as the Sun, they calculated that Earth is a 2 mm peppercorn 26 m away and Neptune is nearly 800 metres away, then walked it. Ask them: how far away would the nearest star be at that scale?"
 seo_title: "Scaling the Solar System IDU: Solar System Scale Model Maths and Science Project (Grades 6–7)"
-seo_description: "Scaling the Solar System: a free MYP IDU for Grades 6–7. Students calculate a basketball-Sun scale model, test the Titius–Bode pattern, walk the planets and make a true-scale guide. Maths, science and IDU rubrics, samples, Word pack."
+seo_description: "A free MYP IDU for Grades 6–7: calculate a basketball-Sun scale model, test the Titius–Bode pattern and walk the planets, with maths and science rubrics."
 owner_review: true
 review_notes:
   - "Check the IDU criteria wording (Evaluating, Synthesizing, Reflecting) against your school's current MYP interdisciplinary guide"

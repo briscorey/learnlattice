@@ -129,7 +129,7 @@ btc_practices:
   - "Vertical Non-Permanent Surfaces"
   - "Thinking Tasks"
 seo_title: "Modelling Disease Spread: MYP Criteria B, C and D (Grades 8–9)"
-seo_description: "Students use real WHO epidemiological data to explore how diseases spread exponentially, build SIR models in spreadsheets, and evaluate how…"
+seo_description: "Students use real WHO data to explore exponential spread, build SIR models in spreadsheets and evaluate how models informed public health decisions."
 ---
 
 ## The Hook

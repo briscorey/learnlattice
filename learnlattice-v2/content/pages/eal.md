@@ -2,6 +2,7 @@
 title: "EAL Support for MYP Maths and Science"
 seo_title: "EAL Support for MYP Maths and Science (ELL, Multilingual Learners) | LearnLattice"
 description: "Free EAL support for Grades 6 to 9 MYP maths and science: unit word pages with Chinese, Korean and Japanese help on demand, tiered sentence frames, word mats, graphic organisers and a teacher guide for ELL and multilingual learners."
+seo_description: "Free EAL support for MYP maths and science, Grades 6–9: word pages with Chinese, Korean and Japanese help, sentence frames, word mats and a teacher guide."
 url: "/eal/"
 layout: "eal"
 owner_review: true

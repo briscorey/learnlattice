@@ -48,7 +48,7 @@ review_notes:
   - "Check the IDU criteria wording (Evaluating, Synthesizing, Reflecting) against your school's current MYP IDU guide"
 warmup: "You have exactly 600 cm² of cardboard. Sketch the biggest closed box you think you could make. Write its length, width and height and guess its volume. Then guess: would a cylinder made from the same card hold more or less?"
 seo_title: "Sustainable Packaging IDU: MYP Criterion D (Grades 7–8) | LearnLattice"
-seo_description: "Sustainable packaging IDU: students maximise the volume of a 600 cm² box, compare a cereal box with a cube and cylinder, crush-test card tubes and design a package. Rubrics, samples, Word pack."
+seo_description: "Sustainable packaging IDU: students maximise the volume of a 600 cm² box, crush-test card tubes and design a package, with rubrics and samples."
 teacher_moves:
   - title: "Start with real packaging"
     description: "Bring in five or six packages: a cereal box, a crisp tube, a drink can, a chocolate prism, a tissue box. Students measure them and calculate surface area and volume before any instruction. The cereal box's 700 cm² for 1000 cm³ against the cube's 600 cm² is the tension that drives the unit."

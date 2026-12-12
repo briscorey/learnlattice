@@ -34,7 +34,7 @@ bank_criterion: "C"
 lab: "/labs/water-filter/"
 owner_review: true
 seo_title: "Filter Layer Order: MYP Sciences Criterion C Water Filtration Task (Grade 7) | LearnLattice"
-seo_description: "Free MYP Sciences Criterion C task on water filtration: flow times and turbidity for four filter designs, flow rate and percentage removed, an anomaly and a two-part prediction to evaluate. Year 1 rubric, answer key, samples, Word pack."
+seo_description: "Free MYP Sciences Criterion C task on water filtration: flow rates and turbidity for four filter designs, an anomaly and a prediction to evaluate."
 warmup: "Show two jars of sand and gravel: one with the gravel at the bottom and fine sand on top, one the other way round. Ask: if you pour muddy water into each, which will run through faster? Which will come out cleaner? Take a vote on both questions and keep the votes on the board."
 teacher_moves:
   - title: "Two measurements, two questions"

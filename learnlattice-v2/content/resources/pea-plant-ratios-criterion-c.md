@@ -36,7 +36,7 @@ bank_criterion: "C"
 lab: "/labs/inheritance/"
 owner_review: true
 seo_title: "Pea Plant Ratios: MYP Sciences Criterion C Genetics Task (Grades 8–9) | LearnLattice"
-seo_description: "Free MYP Sciences Criterion C task on Mendelian ratios: class data from a virtual pea cross, percentages and ratios, sample size, an impossible anomaly and a 3 : 1 hypothesis to evaluate. Rubric, answer key, samples, Word pack."
+seo_description: "Free MYP Sciences Criterion C task on Mendelian ratios: class data from a virtual pea cross, sample size and a 3 : 1 hypothesis to evaluate."
 warmup: "Give every pair a coin and ask them to toss it 10 times and count heads. Collect the results on the board. Ask: did anyone get exactly 5? Does that mean the coin is unfair? Then add up the whole class. Ask: how close to half is the total?"
 teacher_moves:
   - title: "Separate 'expected' from 'exact'"

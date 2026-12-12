@@ -2,6 +2,7 @@
 title: "Displacement Reactions"
 seo_title: "Reactivity Series Virtual Lab: Metal Displacement Reactions | LearnLattice"
 description: "Add magnesium, zinc, iron and copper to each other's salt solutions. Measure the temperature rise and use the results to put the metals in order of reactivity."
+seo_description: "Add magnesium, zinc, iron and copper to each other's salt solutions, measure the temperature rise and put the metals in order of reactivity."
 lab: "reactivity"
 weight: 21
 grades: ["Grade 8", "Grade 9"]

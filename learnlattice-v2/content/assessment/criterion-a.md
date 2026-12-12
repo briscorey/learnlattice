@@ -1,6 +1,7 @@
 ---
 title: "Criterion A: Knowing and Understanding"
 description: "A plain-language rubric reference for MYP Criterion A: what 'knowing and understanding' really means at every achievement level, in MYP mathematics, with a note on how the Sciences criterion differs."
+seo_description: "A plain-language guide to MYP Mathematics Criterion A: what knowing and understanding looks like at every level, and how the Sciences criterion differs."
 url: "/assessment/criterion-a/"
 layout: "rubric-card"
 criterion: "A"

@@ -2,6 +2,7 @@
 title: "Ratio Worksheet Generator (Free, with Answers)"
 seo_title: "Ratio Worksheet Generator (Free, with Answers)"
 description: "Free ratio worksheet generator for Grades 6–7: simplifying ratios, sharing in a ratio, equivalent ratios and ratio tables at bronze, silver and gold, with three-part ratios, different units and a known difference at gold, an answer key, bar-model worked solutions and an online mode that marks as students type."
+seo_description: "Free ratio worksheet generator for Grades 6–7: simplify, share in a ratio and use ratio tables at three levels, with bar-model solutions and answers."
 date: 2026-12-08
 url: "/worksheets/number/ratio/"
 skill: "ratio"

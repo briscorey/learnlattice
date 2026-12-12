@@ -2,6 +2,7 @@
 title: "Expanding Double Brackets Worksheet Generator (Free, with Answers)"
 seo_title: "Expanding Double Brackets Worksheet Generator (Free, with Answers)"
 description: "Free expanding double brackets worksheet generator for Grades 8–10: from (x + 3)(x + 5) to (2x − 3)(3x + 4) and (x + 4)² at bronze, silver and gold, with an answer key, colour-coded grid method and FOIL worked solutions, and an online mode that marks as students type."
+seo_description: "Free expanding double brackets worksheet generator for Grades 8–10: from (x + 3)(x + 5) to (x + 4)², with grid-method worked solutions and answers."
 date: 2026-12-08
 url: "/worksheets/algebra/expanding-double-brackets/"
 skill: "expanding-double-brackets"

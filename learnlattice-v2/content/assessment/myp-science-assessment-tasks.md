@@ -5,7 +5,7 @@ lede: "Free summative tasks for MYP Sciences Criteria B, C and D. Each one is bu
 url: "/assessment/myp-science-assessment-tasks/"
 layout: "task-bank"
 seo_title: "MYP Science Assessment Tasks: Criteria B, C and D | LearnLattice"
-seo_description: "Free MYP Sciences Criterion B, C and D summative tasks built around virtual labs: task-specific rubrics for every band, annotated student samples, real referenced data, teacher notes and editable Word packs."
+seo_description: "Free MYP Sciences Criterion B, C and D summative tasks built on virtual labs, with task-specific rubrics, annotated samples, teacher notes and Word packs."
 ---
 
 ## How to use this bank

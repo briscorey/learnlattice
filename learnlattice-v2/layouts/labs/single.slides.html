@@ -19,7 +19,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{ $slTitle := printf "%s Lesson Slides: Free Virtual Lab Starter | LearnLattice" .Title }}{{ if gt (strings.RuneCount $slTitle) 60 }}{{ $slTitle = printf "%s Lesson Slides: Free Virtual Lab Starter" .Title }}{{ end }}{{ if gt (strings.RuneCount $slTitle) 60 }}{{ $slTitle = printf "%s Lesson Slides (Virtual Lab)" .Title }}{{ end }}
 {{ partial "lab-sub-head.html" (dict "page" . "format" "slides" "title" $slTitle
-   "desc" (printf "Free classroom slides to introduce the %s virtual lab (%s): hook, key words, big idea, myth or truth, variables, prediction timer, mission, results and plenary, with teacher notes." .Title $grades)
+   "descs" (slice
+     "Free classroom slides to introduce the %[1]s virtual lab (%[2]s): hook, key words, big idea, myth or truth, variables, prediction timer, mission, results and plenary, with teacher notes."
+     "Free slides to introduce the %[1]s virtual lab (%[2]s): hook, key words, big idea, myth or truth, variables, prediction, mission and plenary, with teacher notes."
+     "Free slides to introduce the %[1]s virtual lab (%[2]s): hook, key words, variables, prediction, mission and plenary, with teacher notes."
+     "Free lesson slides for the %[1]s virtual lab (%[2]s): hook, key words, prediction and plenary, with teacher notes.")
    "ogTitle" (printf "%s: free lesson slides for the virtual lab" .Title)) }}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{ partialCached "asset.html" "/css/fonts.css" "/css/fonts.css" }}">

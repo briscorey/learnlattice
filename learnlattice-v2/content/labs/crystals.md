@@ -2,6 +2,7 @@
 title: "Cooling Rate and Crystal Size"
 seo_title: "Igneous Rock Crystals Virtual Lab: Cooling Rate and Crystal Size | LearnLattice"
 description: "Melted salol crystallises on a cold, room-temperature or warm slide. Watch the crystals grow under the microscope and discover why granite and basalt look so different."
+seo_description: "Melted salol crystallises on a cold, room-temperature or warm slide. Watch the crystals grow and discover why granite and basalt look so different."
 lab: "crystals"
 weight: 41
 grades: ["Grade 6", "Grade 7"]

@@ -37,7 +37,7 @@ bank_criterion: "C"
 lab: "/labs/fuels/"
 owner_review: true
 seo_title: "Camping Stove Fuels: Energy From Alcohols Criterion C Task | LearnLattice"
-seo_description: "Free MYP Sciences Criterion C task for Grades 8–9: spirit-burner data for methanol to butan-1-ol with an anomaly, energy per gram, a curved trend, data-book comparison and efficiency. Rubric, answer key, samples, Word pack."
+seo_description: "Free MYP Sciences Criterion C task for Grades 8–9: spirit-burner data from methanol to butan-1-ol, energy per gram and efficiency, with a rubric."
 warmup: "Show a camping stove and two bottles of fuel. Ask: which gives more energy for the weight you carry? Then ask how you could measure the energy in a fuel with only a can of water, a thermometer and a balance."
 teacher_moves:
   - title: "Let the calculation be theirs"

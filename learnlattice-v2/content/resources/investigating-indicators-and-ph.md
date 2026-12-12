@@ -38,7 +38,7 @@ review_notes:
   - "NOAA: ocean pH fell about 0.1, about 30% more acidity; a fall of exactly 0.1 is 26%, and the page explains the gap"
   - "Pool range 7.2 to 7.8 is the range commonly recommended by pool guidelines: check local guidance"
 seo_title: "Investigating Indicators and pH: The pH Scale and Choosing Indicators"
-seo_description: "Investigating indicators and pH: students test lab and natural indicators against pH standards, find useful ranges, combine them to find unknown pH and plan a pool test. Rubrics, answers, Word pack."
+seo_description: "Students test lab and natural indicators against pH standards, find their useful ranges and combine them to identify an unknown pH."
 warmup: "Turmeric stains on a tablecloth turn red when you wash them with soap. What might that tell you about soap? Now: lemon juice is about pH 2 and water about pH 7. Is lemon juice 'a bit more acidic' or 'much more acidic'? Write a number."
 teacher_moves:
   - title: "Provide known standards"

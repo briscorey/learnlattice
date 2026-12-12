@@ -2,6 +2,7 @@
 title: "Solving Equations Worksheet Generator (Free, with Answers)"
 seo_title: "Solving Equations Worksheet Generator (Free, with Answers)"
 description: "Free solving equations worksheet generator for Grades 6–8: one-step, two-step and letter-on-both-sides equations at bronze, silver and gold, with an answer key, balance-step worked solutions and an online mode that marks as students type."
+seo_description: "Free solving equations worksheet generator for Grades 6–8: one-step, two-step and letters on both sides, with balance-step worked solutions and answers."
 date: 2026-12-06
 url: "/worksheets/algebra/solving-equations/"
 skill: "solving-equations"

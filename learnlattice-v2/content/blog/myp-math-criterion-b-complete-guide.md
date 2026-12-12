@@ -3,7 +3,7 @@ title: "MYP Mathematics Criterion B: The Complete Teacher's Guide to Investigati
 date: 2026-01-27
 description: "The definitive guide to MYP Criterion B in mathematics: from designing investigations that students actually want to do, to understanding the critical difference between verification and proof, with annotated exemplars and free investigation packs."
 seo_title: "MYP Maths Criterion B: Investigating Patterns + Examples"
-seo_description: "MYP Maths Criterion B explained: the strands, levels 1–8 and the verify-vs-prove jump, with annotated student examples and free editable Word investigation packs."
+seo_description: "MYP Maths Criterion B explained: the strands, levels 1–8 and the verify-vs-prove jump, with annotated student examples and free Word investigation packs."
 pillar: "Craft"
 reading_time: 14
 tags:

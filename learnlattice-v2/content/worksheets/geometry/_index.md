@@ -2,6 +2,7 @@
 title: "Geometry worksheet generators"
 seo_title: "Free Geometry Worksheet Generators (with Answers) | LearnLattice"
 description: "Free geometry worksheet generators for Grades 6–9: angles, area and perimeter, circles and Pythagoras, with diagrams drawn for every question, answer keys, worked solutions and an online mode."
+seo_description: "Free geometry worksheet generators for Grades 6–9: angles, area and perimeter, circles and Pythagoras, with drawn diagrams, answers and worked solutions."
 layout: branch
 branch: "Geometry"
 date: 2026-12-11

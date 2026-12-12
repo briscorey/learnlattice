@@ -2,6 +2,7 @@
 title: "Rearranging Formulas Worksheet Generator (Free, with Answers)"
 seo_title: "Rearranging Formulas Worksheet Generator (Free, with Answers)"
 description: "Free rearranging formulas (changing the subject) worksheet generator for Grades 8–10: from y = x + 5 and A = lw to v² = u² + 2as and ax + b = cx + d at bronze, silver and gold, with an answer key, worked solutions that undo each operation in reverse order, and an online mode that accepts any equivalent answer."
+seo_description: "Free rearranging formulas worksheet generator for Grades 8–10: change the subject from y = x + 5 to v² = u² + 2as, with answers and worked solutions."
 date: 2026-12-08
 url: "/worksheets/algebra/rearranging-formulas/"
 skill: "rearranging-formulas"

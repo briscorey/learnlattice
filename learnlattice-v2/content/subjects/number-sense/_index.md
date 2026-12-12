@@ -1,6 +1,7 @@
 ---
 title: "Number Sense"
 description: "Free MYP number sense investigations for Grades 6-8. Inquiry-based tasks covering place value, exponents, scientific notation, irrational numbers, and number systems, aligned to IB MYP criteria."
+seo_description: "Free MYP number sense investigations for Grades 6–8: place value, exponents, standard form, irrational numbers and number systems."
 layout: "maths-branch"
 branch: "number-sense"
 ---

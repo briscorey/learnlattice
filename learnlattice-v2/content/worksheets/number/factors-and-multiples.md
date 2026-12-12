@@ -2,6 +2,7 @@
 title: "Factors and Multiples Worksheet Generator: Primes, HCF and LCM (Free)"
 seo_title: "Factors, Multiples, Primes, HCF and LCM Worksheet Generator (Free)"
 description: "Free factors and multiples worksheet generator for Grades 5–7: factors in pairs, multiples, prime numbers, prime factorisation with factor trees, and HCF and LCM with Venn diagrams, up to bus and bell word problems, at bronze, silver and gold, with an answer key, colourful worked solutions and an online mode that marks as students type."
+seo_description: "Free factors and multiples worksheet generator for Grades 5–7: primes, factor trees, HCF and LCM with Venn diagrams, with answers and worked solutions."
 date: 2026-12-09
 url: "/worksheets/number/factors-and-multiples/"
 skill: "factors-and-multiples"

@@ -2,6 +2,7 @@
 title: "Expanding Brackets Worksheet Generator (Free, with Answers)"
 seo_title: "Expanding Brackets Worksheet Generator (Free, with Answers)"
 description: "Free expanding brackets worksheet generator for Grades 7–8: new questions every click at bronze, silver and gold, with an answer key, worked solutions and an online mode that marks as students type."
+seo_description: "Free expanding brackets worksheet generator for Grades 7–8: new questions every click at three levels, with an answer key and worked solutions."
 date: 2026-12-06
 url: "/worksheets/algebra/expanding-brackets/"
 skill: "expanding-brackets"

@@ -34,7 +34,7 @@ global-contexts:
   - "Orientation in Space and Time"
 statement_of_inquiry: "Scale models reveal relationships in the Solar System that pictures in books hide."
 seo_title: "How Big Is the Solar System, Really? Solar System Scale Model (Grade 6)"
-seo_description: "How big is the Solar System? Build a scale model on the school field: 1 AU = 2 m for distances, a beach-ball Sun for planet sizes, answer keys and MYP Criteria A and C questions."
+seo_description: "How big is the Solar System? Grade 6 students build a scale model on the school field, with answer keys and MYP Criteria A and C questions."
 teacher_moves:
   - title: "Show the textbook picture first"
     description: "Start with a typical Solar System poster, with planets lined up close together and nearly the same size. Ask what is wrong with it. Students rarely notice until they have paced out the real scale."

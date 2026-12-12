@@ -36,7 +36,7 @@ bank_criterion: "C"
 lab: "/labs/reactivity/"
 owner_review: true
 seo_title: "The Metal League Table: Reactivity Criterion C Task | LearnLattice"
-seo_description: "Free MYP Sciences Criterion C task for Grades 8–9: displacement reactions of Mg, Zn, Fe and Cu with an anomaly, a results grid, a reactivity order and a hypothesis about temperature rises. Rubric, answer key, samples, Word pack."
+seo_description: "Free MYP Sciences Criterion C task for Grades 8–9: displacement reactions of Mg, Zn, Fe and Cu, a reactivity order and a hypothesis to evaluate."
 warmup: "Drop an iron nail into blue copper sulfate solution (or show a photo after 10 minutes). Ask: where did the pink-brown coating come from, and why is the solution turning green? Then ask: would a copper nail do anything in iron sulfate?"
 teacher_moves:
   - title: "Insist on the grid"

@@ -36,7 +36,7 @@ download_label: "Investigation Pack PDF"
 difficulty: "approaching"
 duration: "1–2 lessons"
 seo_title: "Shadow Detectives: MYP Criteria B and C (Grades 6–7) | LearnLattice"
-seo_description: "Your shadow is longer in the morning and shorter at noon. Why? This investigation uses shadow measurements to discover the relationship between the…"
+seo_description: "Why is your shadow longer in the morning? Students measure shadows to link the angle of a light source to shadow length, connecting geometry to the Earth."
 teacher_moves:
   - title: "Let them measure before you explain"
     description: "Students should collect data first. The formula or concept should emerge from their measurements, not precede them. Resist the urge to front-load the theory."

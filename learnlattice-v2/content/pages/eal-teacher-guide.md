@@ -2,6 +2,7 @@
 title: "EAL Teacher Guide for MYP Maths and Science"
 seo_title: "EAL Teacher Guide for MYP Maths and Science: Scaffolds, Translanguaging, Planner | LearnLattice"
 description: "A practical EAL teacher guide for MYP maths and science: a 5-minute planning routine, the three word types, scaffolds by English level, translanguaging, fading supports, assessment arrangements and a printable lesson planner."
+seo_description: "A practical EAL teacher guide for MYP maths and science: a 5-minute planning routine, scaffolds by English level, translanguaging and a lesson planner."
 url: "/eal/teacher-guide/"
 layout: "eal-teacher-guide"
 owner_review: true

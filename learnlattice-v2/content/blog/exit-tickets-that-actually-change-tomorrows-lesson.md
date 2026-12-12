@@ -2,6 +2,7 @@
 title: "Exit Tickets That Actually Change Tomorrow's Lesson"
 date: 2026-03-25
 description: "Most exit tickets get collected and forgotten. Here are five formats I use in MYP maths and science that take ninety seconds to read and directly shape the next day's instruction."
+seo_description: "Most exit tickets get collected and forgotten. Five formats for MYP maths and science that take ninety seconds to read and shape the next lesson."
 pillar: "Craft"
 tags:
   - "Formative Assessment"

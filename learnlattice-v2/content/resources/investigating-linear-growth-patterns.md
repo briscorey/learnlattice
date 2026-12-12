@@ -30,7 +30,7 @@ difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "How many matchsticks would you need for the 100th shape? Can you find a shortcut without drawing them all?"
 seo_title: "Linear Growth Patterns: MYP Criterion B (Grades 7–8) | LearnLattice"
-seo_description: "Students investigate matchstick and tile patterns, organise results in tables, identify linear relationships, and write general rules using algebraic…"
+seo_description: "Students investigate matchstick and tile patterns, organise results in tables, spot linear relationships and write general rules in algebra."
 teacher_moves:
   - title: "Start with the table, not the formula"
     description: "Students who build a table of values and look for patterns find the generalisation more meaningful than students who are given the formula first."

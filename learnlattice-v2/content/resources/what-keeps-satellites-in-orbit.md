@@ -101,7 +101,7 @@ journal_prompts:
 - "If the ISS suddenly stopped moving forward, what would happen?"
 - "Why do you think we say astronauts experience 'weightlessness' when gravity is almost as strong as on the ground?"
 seo_title: "What Keeps Satellites in Orbit? | LearnLattice"
-seo_description: "Free MYP Space Science investigation exploring orbital mechanics through Newton's cannonball, ISS tracking data, and the counterintuitive insight that orbiting means perpetually falling."
+seo_description: "Free MYP space science investigation into orbits through Newton's cannonball and ISS tracking data, and why orbiting means always falling."
 exit_ticket:
 - "Explain in two sentences why the ISS does not crash into Earth, using the words falling and sideways."
 - "Astronauts float on the ISS. Is there gravity there? Explain what is really happening."

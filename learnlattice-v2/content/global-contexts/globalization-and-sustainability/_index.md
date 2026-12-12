@@ -1,6 +1,7 @@
 ---
 title: "Globalization and Sustainability"
 description: "Free MYP resources in the Global Context of Globalization and Sustainability: how human systems affect the planet, explored through data, modelling and ecology."
+seo_description: "Free MYP maths and science resources for the global context of globalization and sustainability: how human systems affect the planet, through data."
 ---
 
 ## ♻️ Globalization and Sustainability

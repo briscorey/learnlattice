@@ -16,6 +16,8 @@
   {{- else -}}
     {{- $cl := "" -}}
     {{- range findRESubmatch `^(.*[^\s])\s*(?:,|;|:|\s–|\s—)\s` (substr $t 0 $max) 1 }}{{ $cl = index . 1 }}{{ end -}}
+    {{- /* never leave a bracket open: cut before it instead */ -}}
+    {{- if gt (len (findRE `\(` $cl)) (len (findRE `\)` $cl)) }}{{ $cl = replaceRE `\s*\([^()]*$` "" $cl }}{{ end -}}
     {{- if ge (strings.RuneCount $cl) 90 -}}
       {{- $out = printf "%s." (strings.TrimRight ".,;: " $cl) -}}
     {{- else -}}

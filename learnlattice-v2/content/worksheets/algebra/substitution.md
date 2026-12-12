@@ -2,6 +2,7 @@
 title: "Substitution Worksheet Generator (Free, with Answers)"
 seo_title: "Substitution Worksheet Generator (Free, with Answers)"
 description: "Free substitution worksheet generator for Grades 6–8: put numbers into expressions and formulas at bronze, silver and gold, with negatives, powers, decimals and exact fractions, an answer key, step-by-step BIDMAS worked solutions and an online mode that marks as students type."
+seo_description: "Free substitution worksheet generator for Grades 6–8: put numbers into expressions and formulas, with negatives and powers, answers and BIDMAS working."
 date: 2026-12-06
 url: "/worksheets/algebra/substitution/"
 skill: "substitution"

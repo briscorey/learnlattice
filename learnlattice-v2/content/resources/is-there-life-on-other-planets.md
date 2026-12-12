@@ -101,7 +101,7 @@ journal_prompts:
 - "Should we be trying to contact extraterrestrial civilisations? What are the risks?"
 - "What is the most convincing argument that life exists elsewhere in the universe?"
 seo_title: "Is There Life on Other Planets? | LearnLattice"
-seo_description: "Free MYP Space Science investigation using real NASA exoplanet data. Students evaluate habitable zone candidates, define conditions for life, and learn how scientists search for biosignatures."
+seo_description: "Free MYP space science investigation with real NASA exoplanet data: evaluate habitable zone candidates and learn how scientists search for life."
 exit_ticket:
 - "Mars is inside the Sun's conservative habitable zone. Give two reasons it is not habitable on the surface today."
 - "Why would finding oxygen and methane together in a planet's atmosphere be more exciting than finding either one alone?"

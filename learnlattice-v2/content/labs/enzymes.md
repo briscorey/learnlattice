@@ -2,6 +2,7 @@
 title: "Enzymes and Temperature"
 seo_title: "Enzyme Virtual Lab: Catalase, Temperature and pH | LearnLattice"
 description: "Mix potato and hydrogen peroxide at temperatures from 10 to 70 °C. Collect the oxygen for one minute, find the optimum temperature and see the enzyme denature."
+seo_description: "Mix potato and hydrogen peroxide from 10 to 70 °C, collect the oxygen for one minute, find the optimum temperature and see the enzyme denature."
 lab: "enzymes"
 weight: 13
 grades: ["Grade 8", "Grade 9"]

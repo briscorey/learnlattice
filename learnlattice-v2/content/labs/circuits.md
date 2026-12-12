@@ -2,6 +2,7 @@
 title: "Series and Parallel Circuits"
 seo_title: "Series and Parallel Circuits Virtual Lab: Current and Voltage | LearnLattice"
 description: "Build series and parallel circuits with up to four bulbs and three cells. Read the ammeter and voltmeter, compare brightness, and unscrew a bulb to see what happens."
+seo_description: "Build series and parallel circuits with up to four bulbs and three cells, read the ammeter and voltmeter and see what happens when a bulb is removed."
 lab: "circuits"
 weight: 11
 grades: ["Grade 7", "Grade 8"]

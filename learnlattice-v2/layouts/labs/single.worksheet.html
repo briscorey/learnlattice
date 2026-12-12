@@ -15,7 +15,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{ $wsTitle := printf "%s Worksheet: Free Printable Virtual Lab Sheet | LearnLattice" .Title }}{{ if gt (strings.RuneCount $wsTitle) 60 }}{{ $wsTitle = printf "%s Worksheet: Free Printable Lab Sheet" .Title }}{{ end }}{{ if gt (strings.RuneCount $wsTitle) 60 }}{{ $wsTitle = printf "%s Worksheet (Printable Lab Sheet)" .Title }}{{ end }}
 {{ partial "lab-sub-head.html" (dict "page" . "format" "worksheet" "title" $wsTitle
-   "desc" (printf "Free printable student worksheet for the %s virtual lab (%s): research question, prediction, variables, method, results table, graph grid and analysis questions. MYP Criteria %s." .Title (delimit (.Params.grades | default (slice "Grades 6–9")) ", ") (delimit (.Params.criteria | default (slice "B" "C")) " and "))
+   "descs" (slice
+     "Free printable worksheet for the %[1]s virtual lab (%[2]s): research question, prediction, variables, method, results table, graph grid and analysis questions. MYP Criteria %[3]s."
+     "Free printable worksheet for the %[1]s virtual lab (%[2]s): prediction, variables, method, results table, graph grid and analysis questions."
+     "Free printable worksheet for the %[1]s virtual lab (%[2]s): variables, method, results table, graph and analysis questions."
+     "Free printable %[1]s lab worksheet (%[2]s): method, results table, graph and analysis questions.")
    "ogTitle" (printf "%s worksheet: free printable virtual lab sheet" .Title)) }}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{ partialCached "asset.html" "/css/fonts.css" "/css/fonts.css" }}">

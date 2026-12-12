@@ -2,6 +2,7 @@
 title: "Cells Under the Microscope"
 seo_title: "Microscope Virtual Lab: Onion, Cheek and Pondweed Cells | LearnLattice"
 description: "Look at onion, cheek and pondweed cells with different stains and lenses. Count cells across the field of view to estimate their size and compare plant and animal cells."
+seo_description: "Look at onion, cheek and pondweed cells with different stains and lenses, count cells across the field of view, estimate their size and compare them."
 lab: "microscope"
 weight: 29
 grades: ["Grade 6", "Grade 8"]

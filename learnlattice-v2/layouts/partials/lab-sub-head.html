@@ -1,15 +1,29 @@
 {{- /* lab-sub-head.html: the SEO head for a lab's printable worksheet and slide deck (single.worksheet.html,
-       single.slides.html), which do not use baseof.html. Input: dict "page" "format" "title" "desc" "ogTitle". */ -}}
+       single.slides.html), which do not use baseof.html. Input: dict "page" "format" "title" "descs" "ogTitle".
+       "descs" lists description formats, longest first, with %[1]s = lab title (no leading "The"), %[2]s = grades
+       ("Grades 7–8"), %[3]s = criteria ("B and C"); the first that fits in 158 characters is the meta description,
+       so nothing is cut off mid-list. */ -}}
 {{- $p := .page -}}
+{{- $t := replaceRE `^The ` "" $p.Title -}}
+{{- $gs := slice -}}{{- range $p.Params.grades | default (slice "Grade 6" "Grade 9") }}{{ $gs = $gs | append (int (replace . "Grade " "")) }}{{ end -}}
+{{- $g := "" -}}
+{{- if eq (len $gs) 1 }}{{ $g = printf "Grade %d" (index $gs 0) -}}
+{{- else if eq (sub (index $gs (sub (len $gs) 1)) (index $gs 0)) (sub (len $gs) 1) }}{{ $g = printf "Grades %d–%d" (index $gs 0) (index $gs (sub (len $gs) 1)) -}}
+{{- else }}{{ $g = printf "Grades %s" (delimit $gs ", " " and ") }}{{ end -}}
+{{- $c := delimit ($p.Params.criteria | default (slice "B" "C")) ", " " and " -}}
+{{- $long := printf (index .descs 0) $t $g $c -}}
+{{- $desc := "" -}}
+{{- range .descs }}{{ $d := printf . $t $g $c }}{{ if and (not $desc) (le (strings.RuneCount $d) 158) }}{{ $desc = $d }}{{ end }}{{ end -}}
+{{- $desc = $desc | default $long -}}
 {{- $url := partial "lab-sub-url.html" (dict "page" $p "format" .format "abs" true) -}}
 {{- $img := printf "%simg/og/labs/%s.jpg" site.BaseURL $p.File.ContentBaseName -}}
 <title>{{ .title }}</title>
-<meta name="description" content="{{ partial "desc-trim.html" (dict "text" .desc) }}">
+<meta name="description" content="{{ partial "desc-trim.html" (dict "text" $desc) }}">
 <link rel="canonical" href="{{ $url }}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{{ .ogTitle }}">
-<meta property="og:description" content="{{ partial "desc-trim.html" (dict "text" .desc "max" 200) }}">
+<meta property="og:description" content="{{ partial "desc-trim.html" (dict "text" $long "max" 200) }}">
 <meta property="og:url" content="{{ $url }}">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:locale" content="en_US">
@@ -18,5 +32,5 @@
 <meta property="og:image:alt" content="{{ .ogTitle }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ .ogTitle }}">
-<meta name="twitter:description" content="{{ partial "desc-trim.html" (dict "text" .desc "max" 200) }}">
+<meta name="twitter:description" content="{{ partial "desc-trim.html" (dict "text" $long "max" 200) }}">
 <meta name="twitter:image" content="{{ $img }}">

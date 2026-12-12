@@ -113,7 +113,7 @@ journal_prompts:
   - "If you found an oval crater on Mars, what would you infer about the impact?"
 parent_summary: "Your child is modelling impact craters by dropping marbles into flour, then using class results to see how crater size depends on drop height. Ask them: if you drop the marble from twice as high, is the crater twice as wide?"
 seo_title: "Why Do Craters Look Like That? Flour and Marble Crater Experiment | MYP Grades 6–7"
-seo_description: "Why do craters look like that? A free MYP crater investigation for Grades 6–7: drop marbles into flour, plan a fair test, process class data on drop height and crater diameter. Rubric, samples, answers and a Word pack."
+seo_description: "A free MYP crater investigation for Grades 6–7: drop marbles into flour, plan a fair test and process class data on drop height and crater diameter."
 owner_review: true
 review_notes:
   - "The class data set is illustrative (modelled on crater width growing with the fourth root of the drop height); check it looks like your own flour results"
