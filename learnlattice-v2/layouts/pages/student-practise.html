@@ -33,11 +33,11 @@
     <a href="{{ .u }}" class="stu-practise-card" data-subject="{{ $subject }}" style="--prac-accent: {{ $accent }}">
       <div class="prac-card-top">
         <span class="prac-card-icon">{{ partial "icon.html" (cond .sci "microscope" "protractor") }}</span>
-        <span class="prac-card-subject" style="color: {{ $accent }}">{{ cond .sci "Science" "Mathematics" }}</span>
+        <span class="prac-card-subject">{{ cond .sci "Science" "Mathematics" }}</span>
       </div>
       <h3>{{ .t }}</h3>
       <p>{{ .d }}</p>
-      <span class="prac-card-cta" style="color: {{ $accent }}">Start practising →</span>
+      <span class="prac-card-cta">Start practising →</span>
     </a>
     {{ end }}
   </div>

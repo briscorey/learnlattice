@@ -46,6 +46,33 @@ html.dark {
   --ll-good: #8FD1A8; --ll-bad: #F4A49E; --ll-rainbow: var(--ink-pen);
 }
 
+/* Dark-mode contrast for shared components (audit A11Y-01, DES-04, DES-10): text on a filled light accent is
+   dark ink (--on-accent); hard-coded light-mode colours map to the chalk palette. */
+html.dark { --on-accent: #14201C; }
+.related-resources h2, .related-title { color: var(--ink); }
+.related-meta { color: var(--ink-muted); }
+.related-subject, html.dark .subj-subnav-link.active, html.dark .resource-list-label { color: var(--teal); }
+.rs-related-games h3, html.dark .nav-link.active, html.dark .er-card-type { color: var(--rose); }
+html.dark :is(.resource-tag, .blog-card-tag, .nav-search kbd, .resource-list-type) { color: #CBD5E1 !important; }
+html.dark :is(.filter-pill.active, .cb-pill.active, .bl-filter.on, .ab-btn.sel, .prac-filter-active, .vocab-filter.active, .rs-tk-tabs-sidebar .rs-tk-tab.active) { background: var(--teal) !important; border-color: var(--teal) !important; color: var(--on-accent) !important; }
+html.dark .resource-thumb .formula { background: #1E293B; color: var(--teal); }
+html.dark :is(.tn-myth, .tn-diff-exceeding .tn-diff-label) { color: var(--ll-bad); }
+html.dark :is(.tn-truth, .tn-diff-approaching .tn-diff-label) { color: var(--ll-good); }
+html.dark .tn-diff-meeting .tn-diff-label { color: var(--amber); }
+html.dark .newsletter-fine { opacity: 1; }
+.abn .nb-sticky h2 { color: #1F2A2E; }
+html.dark .nb-sticky a { color: #17588F; }
+html.dark :is(.ll-update-badge, .ll-update-date) { color: var(--on-accent); }
+html.dark .ll-crit { color: color-mix(in srgb, var(--c) 70%, #fff); }
+html.dark .subj-pill-count { opacity: 1; }
+/* per-card accents set inline in light-mode hues: lighten them on the board */
+.prac-card-subject, .prac-card-cta { color: var(--prac-accent); }
+html.dark :is(.prac-card-subject, .prac-card-cta) { color: color-mix(in srgb, var(--prac-accent) 45%, #fff); }
+html.dark .assess-card :is(h2, .assess-card-cta) { color: color-mix(in srgb, var(--ac, var(--teal)) 45%, #fff); }
+html.dark .er-card-cta { color: color-mix(in srgb, var(--ec, var(--teal)) 45%, #fff); }
+html.dark .rubric-level-num { color: color-mix(in srgb, var(--rc) 45%, #fff); }
+html.dark .sd-path-count { color: color-mix(in srgb, var(--path-color, var(--teal)) 45%, #fff); }
+
 /* ── Paper ─────────────────────────────────────────────────────────────── */
 html, body { background-color: var(--paper); }
 body {

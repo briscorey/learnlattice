@@ -16,7 +16,9 @@ html[data-eal-lang=ko] .eal-tr[data-l=ko],html[data-eal-lang=ja] .eal-tr[data-l=
 .eal-switch-opts button{appearance:none;border:0;margin:0;min-height:36px;min-width:44px;padding:6px 12px;border-radius:999px;background:transparent;color:var(--ink-light,var(--ink));font:inherit;font-weight:600;line-height:1.2;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
 .eal-switch-opts button:hover{background:color-mix(in srgb,var(--eal-c) 12%,transparent);color:var(--ink)}
 .eal-switch-opts button[aria-pressed=true]{background:var(--eal-c);color:#fff;box-shadow:0 2px 6px color-mix(in srgb,var(--eal-c) 35%,transparent)}
+html.dark .eal-switch-opts button[aria-pressed=true]{background:color-mix(in srgb,var(--eal-c) 70%,#fff);color:#14201C}
 .eal-switch-opts button:focus-visible{outline:3px solid color-mix(in srgb,var(--eal-c) 55%,transparent);outline-offset:2px}
+html.dark :is(.eal-switch-opts button,.eal-chip,.eal-w,.eal-pop,.eal-pop button):focus-visible{outline-color:var(--teal)}
 .eal-switch-opts button[lang]{font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans","Malgun Gothic","Microsoft YaHei",sans-serif}
 
 /* ── Language support panel ── */
