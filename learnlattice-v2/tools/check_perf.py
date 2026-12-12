@@ -14,7 +14,9 @@ Fails (exit 1) when a change makes pages slower in a way we have already fixed o
     file name (Hugo `fingerprint`) or ?v= equal to the first 10 hex of the file's SHA-256 (partial
     asset.html). /css/*, /js/*, /fonts/* are cached for a year as immutable (static/_headers), so a
     hand-typed ?v= that was not bumped serves the old file to returning visitors.
-    The same holds for icon sprites under /icons/v/ (partial icon-href.html; immutable too). Pages copied from
+    The same holds for icon sprites under /icons/v/ (partial icon-href.html; immutable too), in pages and in
+    static/js (a script that writes such a URL needs ?v= of that file; scripts that build icons from any id use
+    the unversioned full sprite /icons/ink.svg instead). Pages copied from
     static/ (games, interactives...) are scanned as well: any quoted /css/ or /js/ URL in them (a <script src>, a
     <link>, or a URL built in a script such as e.src="/js/student-engine.js?v=...") needs the right ?v=, typed by
     hand there, so this rule is what catches a hash that was not updated after the file changed.
@@ -328,6 +330,12 @@ def main(argv):
                 notes.append("listing page %s (%s) is at %d%% of its %d KB html budget (%d KB) and grows with the library: "
                              "render a fixed number of cards and load the rest on demand (see layouts/browse/list.html)" % (
                                  rel, ptype, round(share * 100), b["html"] // KB, meas["html"] // KB))
+
+    # 5c. scripts that build icons in the browser: an /icons/v/ URL needs the right ?v= (typed by hand in static/js)
+    for f in sorted(glob.glob(os.path.join(public, "js", "**", "*.js"), recursive=True)):
+        rel = os.path.relpath(f, public).replace(os.sep, "/")
+        for url in sorted(set(re.findall(r"(/icons/v/[\w-]+\.svg(?:\?v=[0-9a-f]+)?)", read_text(f)))):
+            check_version(rel, url, re.sub(r"[?#].*$", "", url), "write %(path)s?v=%(v)s in static/" + rel)
 
     # 10. no Google Fonts anywhere in the build (static copies included)
     for f in sorted(glob.glob(os.path.join(public, "**", "*"), recursive=True)):

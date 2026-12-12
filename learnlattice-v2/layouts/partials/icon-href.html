@@ -6,7 +6,8 @@
        tools/check_art.py reports unknown ids in layouts. */ -}}
 {{- $name := . -}}
 {{- $file := cond (in site.Data.ink.core $name) "/icons/v/core.svg" (printf "/icons/v/%s.svg" $name) -}}
+{{- $url := printf "/icons/ink.svg#%s" $name -}}
 {{- if fileExists (printf "static%s" $file) -}}
-  {{- return printf "%s#%s" (partialCached "asset.html" $file $file) $name -}}
+  {{- $url = printf "%s#%s" (partialCached "asset.html" $file $file) $name -}}
 {{- end -}}
-{{- return printf "/icons/ink.svg#%s" $name -}}
+{{- return $url -}}
