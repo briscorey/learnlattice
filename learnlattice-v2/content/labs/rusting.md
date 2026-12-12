@@ -8,6 +8,7 @@ grades: ["Grade 8", "Grade 9"]
 topic: "Chemistry · reactions of metals"
 criteria: ["B", "C"]
 question: "Which conditions are needed for iron to rust, and what speeds rusting up?"
+mission_hint: "Record day 0, then leave the tubes one day at a time for a week. Compare the five tubes each day."
 variables:
   independent: "Conditions in the tube (air, water, salt, zinc coating)"
   dependent: "Share of the nail surface rusted (%)"

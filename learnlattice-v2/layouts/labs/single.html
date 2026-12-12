@@ -29,7 +29,7 @@
         <li class="v-measure"><span>Measure</span>{{ .dependent }}</li>
         <li class="v-keep"><span>Keep the same</span>{{ .controlled }}</li>
       </ul>{{ end }}
-      <p class="lm-hint">Run at least two trials with different settings. <span class="lm-count"></span></p>
+      <p class="lm-hint">{{ .Params.mission_hint | default "Run at least two trials with different settings." }} <span class="lm-count"></span></p>
     </div>
     <div class="lm-panel" data-panel="explain" hidden>
       <p class="lm-hint">Your prediction: <q class="lm-echo"></q></p>
