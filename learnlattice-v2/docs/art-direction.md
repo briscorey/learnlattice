@@ -297,6 +297,14 @@ Washes for icons: `--wash-<tone>`. Never paint text in a bright hue on paper: us
 - `.lls-noprint` hides a block on paper; `.lls-print-only` shows one only on paper. `.lls-sr` is screen-reader text.
 - Embedded in an iframe (the `/students/...` tool pages) or opened with `?embed=1`, the bar and footer hide themselves.
 
+### Games
+
+The staged games in `static/games/` also link `/css/game-shell.css` after their own `<style>` and put `gs` on
+`<body class="lls gs">` with `style="--g:var(--teal)"` (the subject tone). It styles the shared game chrome (title strip
+with score, stage progress, stage and question cards, `.btn` / `.btn-go`, answer options, feedback, results, stars as
+ink icons) in the kit look. Hub thumbnails in `static/img/games/<slug>.webp` (900 x 568) are mid-game screenshots of the
+light page without the bar and footer, taken at 800 x 505 CSS px and 2x.
+
 ### Rules
 
 Emoji never act as icons (use the sprite); no Google Fonts or other font families; no gradients, glows or neon on
