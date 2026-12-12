@@ -1,0 +1,89 @@
+{{- /* The opening card of a resource page without a `summary_card` (DES-06): the same card, chips, title, buttons
+       and washi-taped figure as the pack template (partials/pack-summary.html, static/css/pack-card.css), with the
+       subject's ink + wash spot as the figure. The content below is unchanged. Context: the page. */ -}}
+{{- $subject := index (.Params.subjects | default (slice "")) 0 -}}
+{{- $tags := .Params.tags | default slice -}}
+{{- $type := index (.Params.resource_types | default (slice "")) 0 -}}
+
+{{- /* Subject (or maths branch) -> palette key and spot illustration */ -}}
+{{- $key := $subject | urlize -}}
+{{- if eq $key "mathematics" -}}
+  {{- $hay := lower (printf "%s %s %s" .Title (delimit $tags " ") (.Params.math_topic | default "")) -}}
+  {{- if findRE `statistic|probab|data|survey|chance|sampling|scatter` $hay 1 }}{{ $key = "statistics" }}
+  {{- else if findRE `geometr|angle|triangle|circle|area|perimeter|volume|shape|tessellat|pythag|trigonom|polygon` $hay 1 }}{{ $key = "geometry" }}
+  {{- else if findRE `algebra|equation|variable|pattern|sequence|linear|expression|bracket|factoris|generalis` $hay 1 }}{{ $key = "algebra" }}
+  {{- else if findRE `fraction|decimal|percent|ratio` $hay 1 }}{{ $key = "fractions" }}
+  {{- else if findRE `number|integer|prime|factor|place value|estimat` $hay 1 }}{{ $key = "number" }}{{ end -}}
+{{- end -}}
+{{- $art := partial "subject-art.html" $key | default (partial "subject-art.html" $subject) | default "science" -}}
+{{- $tone := index (dict "mathematics" "maths" "number" "maths" "fractions" "maths" "algebra" "algebra" "geometry" "geometry" "statistics" "statistics" "biology" "biology" "chemistry" "chemistry" "physics" "physics" "earth-science" "earth" "space-science" "space" "ecology" "ecology" "science" "science") $key | default "maths" -}}
+
+{{- /* Chips: criteria (title, else tags), grades, type, level */ -}}
+{{- $crit := slice -}}
+{{- with findRESubmatch `Criteri(?:on|a) ([A-D](?:(?:, | and | & )[A-D])*)` .Title 1 -}}
+  {{- range findRE `[A-D]` (index (index . 0) 1) }}{{ $crit = $crit | append . }}{{ end -}}
+{{- else -}}
+  {{- range $tags }}{{ with findRESubmatch `^Criterion ([A-D])$` . 1 }}{{ $crit = $crit | append (index (index . 0) 1) }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $crit = uniq $crit -}}
+{{- $critText := "" -}}
+{{- if eq (len $crit) 1 }}{{ $critText = printf "Criterion %s" (index $crit 0) }}
+{{- else if gt (len $crit) 1 }}{{ $critText = printf "Criteria %s and %s" (delimit (first (sub (len $crit) 1) $crit) ", ") (index (last 1 $crit) 0) }}{{ end -}}
+{{- $grades := slice -}}
+{{- range .Params.year_levels }}{{ with findRESubmatch `^Grade (\d+)$` . 1 }}{{ $grades = $grades | append (int (index (index . 0) 1)) }}{{ end }}{{ end -}}
+{{- $grades = sort (uniq $grades) -}}
+{{- $gradeText := "" -}}
+{{- if eq (len $grades) 1 }}{{ $gradeText = printf "Grade %d" (index $grades 0) }}
+{{- else if gt (len $grades) 1 }}{{ $gradeText = printf "Grades %d–%d" (index $grades 0) (index (last 1 $grades) 0) }}{{ end -}}
+{{- $level := index (dict "approaching" "Approaching" "meeting" "Meeting" "exceeding" "Exceeding") (.Params.difficulty | default "") -}}
+{{- $mins := int (math.Round (div (float .WordCount) 200.0)) -}}
+{{- $h2s := len (findRE `<h2[ >]` .Content) -}}
+
+{{- /* Title: name large, a trailing "MYP Criteria ... (Grades n–m)" part small (still in the h1) */ -}}
+{{- $name := .Title -}}{{- $rest := "" -}}
+{{- with findRESubmatch `^(.+?): (MYP .+)$` .Title 1 }}{{ $name = index (index . 0) 1 }}{{ $rest = index (index . 0) 2 }}{{ end -}}
+
+<section class="pk pk--res pk--s-{{ $tone }}" aria-labelledby="pk-title">
+  <div class="pk-card">
+    <div class="pk-head">
+      <div class="pk-crumbs" role="navigation" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">›</span>
+        {{ with $subject }}<a href="/subjects/{{ . | urlize }}/">{{ . }}</a><span aria-hidden="true">›</span>{{ end }}
+        <span aria-current="page">{{ $name | truncate 40 }}</span>
+      </div>
+      <ul class="pk-chips" aria-label="At a glance">
+        {{ with $critText }}<li class="pk-chip pk-chip--crit">{{ . }}</li>{{ end }}
+        {{ with $type }}<li class="pk-chip {{ if $critText }}pk-chip--grade{{ else }}pk-chip--crit{{ end }}">{{ . }}</li>{{ end }}
+        {{ with $gradeText }}<li class="pk-chip pk-chip--grade">{{ . }}</li>{{ end }}
+        {{ with $level }}<li class="pk-chip pk-chip--level">{{ . }}</li>{{ end }}
+        {{ with .Params.duration }}<li class="pk-chip pk-chip--time">{{ . }}</li>{{ else }}{{ if gt $mins 1 }}<li class="pk-chip pk-chip--time">{{ $mins }} min read</li>{{ end }}{{ end }}
+      </ul>
+      <h1 class="pk-title" id="pk-title">{{ $name }}{{ with $rest }}<span class="pk-title-rest"><span class="pk-sr">: </span>{{ . }}</span>{{ end }}</h1>
+      {{ with .Params.hook }}<p class="pk-lede">{{ . }}</p>{{ else }}{{ with .Description }}<p class="pk-lede">{{ . }}</p>{{ end }}{{ end }}
+    </div>
+    <div class="pk-body">
+      <div class="pk-actions">
+        <button type="button" class="pk-btn pk-btn--dl" id="classroomModeBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span><b>Present</b><small>Show it on the board, step by step</small></span>
+        </button>
+        <a class="pk-btn pk-btn--open" href="#rs-start">
+          <span><b>Read it all</b><small>{{ if gt $h2s 1 }}{{ $h2s }} sections{{ else }}Everything below{{ end }}{{ if gt $mins 1 }} · {{ $mins }} min read{{ end }}</small></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+        <button type="button" class="pk-btn pk-btn--open" onclick="window.print()">
+          {{ partial "icon.html" "printer" }}<span><b>Print</b><small>The whole page</small></span>
+        </button>
+        {{ with .Params.handout_url }}<a class="pk-btn pk-btn--open rs-handout-link" href="{{ . }}" target="_blank" rel="noopener">
+          {{ partial "icon.html" "worksheet" }}<span><b>Printable handout</b><small>Student sheet, opens in a new tab</small></span>
+        </a>{{ end }}
+        {{ range partial "lab-backlinks.html" . }}<a class="pk-btn pk-btn--open rs-lab-link" href="{{ .p.RelPermalink }}">
+          {{ partial "icon.html" "testtube" }}<span><b>{{ if .run }}Run it in the virtual lab{{ else }}Try the virtual lab{{ end }}</b><small>{{ .p.Title }}</small></span>
+        </a>{{ end }}
+      </div>
+    </div>
+    <figure class="pk-visual pk-visual--spot">{{ partial "orn-css.html" . }}<span class="orn-tape orn-tape--stripes orn-tone-pink" aria-hidden="true"></span>
+      {{ partial "art.html" (dict "name" $art "class" "art-center pk-spot" "page" .) }}
+    </figure>
+  </div>
+</section>
