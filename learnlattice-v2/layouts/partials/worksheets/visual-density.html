@@ -1,0 +1,66 @@
+{{- /* worksheets/visual-density.html: the animated diagram at the top of the density page. A stone on a balance
+   (mass 60 g); the stone lowered into a measuring cylinder, the water rising from 40 ml to 64 ml (volume 24 cm³); the
+   density, 60 ÷ 24 = 2.5 g/cm³; a beaker of water where cork (0.24 g/cm³) floats and the stone sinks. Four steps,
+   about 5 s. Inline SVG + CSS (static/css/ws-density.css) + a few lines of JS, no libraries. Plays once when it
+   scrolls into view, then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished
+   frame. */ -}}
+<figure class="wdv ws-vis" id="wdv" data-step="3" aria-labelledby="wdv-t">
+  <figcaption class="wdv-head"><span class="wdv-kind">Density</span><b id="wdv-t">density = mass ÷ volume</b></figcaption>
+  <svg class="wdv-svg" viewBox="0 0 400 236" role="img" aria-labelledby="wdv-alt">
+    <title id="wdv-alt">A stone on a balance has mass 60 g. Lowered into a measuring cylinder, it makes the water rise from 40 ml to 64 ml, so its volume is 24 cm³. Its density is 60 ÷ 24 = 2.5 g/cm³. In a beaker of water, cork (0.24 g/cm³) floats and the stone (2.5 g/cm³) sinks, because water is 1.00 g/cm³.</title>
+    <g aria-hidden="true">
+    <path class="wdv-st" d="M44 118c-6-12 4-26 18-24 14-4 24 8 18 20-4 8-30 10-36 4z"/>
+    <rect class="wdv-pan" x="20" y="122" width="100" height="8" rx="3"/><rect class="wdv-bal" x="28" y="130" width="84" height="38" rx="8"/><rect class="wdv-lcd" x="40" y="137" width="60" height="24" rx="4"/>
+    <text class="wdv-t wdv-tm" x="70" y="155" style="stroke:#E6F4EA">60 g</text>
+    <rect class="wdv-wt" x="172" y="136" width="40" height="64"/>
+    <g data-at="1"><rect class="wdv-wt" x="172" y="97.6" width="40" height="38.4"/><path class="wdv-st" d="M180 196c-4-8 3-17 12-16 9-3 16 5 12 13-3 5-20 7-24 3z"/>
+      <line class="wdv-mn" x1="172" y1="97.6" x2="212" y2="97.6"/><text class="wdv-t wdv-tv" x="246" y="102">64 ml</text></g>
+    <line class="wdv-mn" x1="172" y1="136" x2="212" y2="136" style="stroke-dasharray:4 3"/><text class="wdv-t wdv-tv" x="246" y="141">40 ml</text>
+    <line class="wdv-gr" x1="172" y1="184" x2="179" y2="184"/><line class="wdv-gr" x1="172" y1="168" x2="179" y2="168"/><line class="wdv-gr" x1="172" y1="152" x2="179" y2="152"/><line class="wdv-gr" x1="172" y1="136" x2="179" y2="136"/><line class="wdv-gr" x1="172" y1="120" x2="184" y2="120"/><line class="wdv-gr" x1="172" y1="104" x2="179" y2="104"/><line class="wdv-gr" x1="172" y1="88" x2="179" y2="88"/><line class="wdv-gr" x1="172" y1="72" x2="179" y2="72"/><line class="wdv-gr" x1="172" y1="56" x2="179" y2="56"/>
+    <path class="wdv-gl" d="M167 36h5v164h40V36h5"/>
+    <text class="wdv-t wdv-tv" data-at="1" x="192" y="224">V = 24 cm³</text>
+    <text class="wdv-t wdv-td" data-at="2" x="80" y="40">60 g ÷ 24 cm³</text>
+    <text class="wdv-t wdv-td" data-at="2" x="80" y="62">= 2.5 g/cm³</text>
+    <g data-at="3"><rect class="wdv-wt" x="290" y="120" width="96" height="78"/><line class="wdv-sf" x1="290" y1="120" x2="386" y2="120"/>
+      <rect class="wdv-ck" x="304" y="104" width="30" height="22" rx="2"/><path class="wdv-st" d="M346 196c-4-8 3-15 12-14 9-3 15 5 11 12-3 5-19 6-23 2z"/>
+      <path class="wdv-gl" d="M285 90h5v108h96V90h5"/>
+      <text class="wdv-t wdv-te" x="319" y="84">cork floats</text><text class="wdv-t wdv-tm" x="356" y="224">stone sinks</text></g>
+    </g>
+  </svg>
+  <p class="wdv-cap" aria-live="polite">
+    <span data-cap="0"><b class="wdv-k">mass</b> Weigh the stone on a balance: 60 g.</span>
+    <span data-cap="1"><b class="wdv-k wdv-kv">volume</b> Lower it into water: the level rises from 40 ml to 64 ml, so the stone takes up 64 − 40 = 24 cm³ (1 ml = 1 cm³).</span>
+    <span data-cap="2"><b class="wdv-k wdv-kd">density</b> Mass ÷ volume: 60 g ÷ 24 cm³ = 2.5 g/cm³. Every cm³ of the stone has a mass of 2.5 g.</span>
+    <span data-cap="3"><b class="wdv-k wdv-ke">float or sink</b> Water is 1.00 g/cm³. Cork (about 0.24 g/cm³) is less dense, so it floats; the stone (2.5 g/cm³) is denser, so it sinks.</span>
+  </p>
+  <div class="wdv-btns" hidden>
+    <button type="button" class="wdv-btn" data-wdv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wdv-btn" data-wdv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wdv-btn wdv-btn--go" data-wdv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wdv');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wdv-nt');show(0);void f.offsetWidth;f.classList.remove('wdv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1500:1000);})();}
+  f.classList.add('wdv-js');f.querySelector('.wdv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wdv-play]').addEventListener('click',play);
+  f.querySelector('[data-wdv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wdv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

@@ -368,3 +368,17 @@ skills:
     blurb: "Rectangles, triangles, parallelograms, trapezia and L-shapes drawn to scale, from 8 × 5 to missing sides and mixed units."
     sample: "½ × 10 × 6 = 30 cm²"
     levels: ["Rectangles, squares, right triangles", "Perpendicular heights, trapezia, L-shapes", "Missing sides, frames, units"]
+  - id: density
+    title: Density
+    status: live
+    subject: science
+    url: /worksheets/science/physics/density/
+    branch: Physics
+    topic: Density
+    icon: balance
+    job: "work out density, mass and volume"
+    grades: "Grades 6–8"
+    tags: ["MYP Years 1–3", "GCSE Physics", "NGSS MS-PS1-2"]
+    blurb: "Blocks on a balance, cuboids, measuring cylinders and beakers drawn in colour: density = mass ÷ volume, float or sink, rearranging, kg/m³ and which material is it."
+    sample: "60 g ÷ 24 cm³ = 2.5 g/cm³"
+    levels: ["Mass ÷ volume, float or sink", "Rearranging, cuboids, displacement", "kg/m³, identify it, other liquids"]
