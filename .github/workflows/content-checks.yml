@@ -177,6 +177,9 @@ jobs:
       - name: Probability generator tests
         if: always()
         run: node tests/worksheets-probability.test.js
+      - name: Two-way tables generator tests
+        if: always()
+        run: node tests/worksheets-two-way-tables.test.js
       - name: Angles generator tests
         if: always()
         run: node tests/worksheets-angles.test.js

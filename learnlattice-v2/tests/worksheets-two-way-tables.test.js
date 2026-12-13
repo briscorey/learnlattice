@@ -354,8 +354,9 @@ ok(/Given that the student plays football, what is the probability that they als
 hint(q, '1/6', /given that/i, 'out of everyone'); hint(q, '5/12', /given that/i, 'the other circle');
 q = mk({ k: 'vp', v: { x: 0, a: 13, b: 7, i: 5, n: 5 }, e: 'n', w: false }); ok(q.answerText === '1/6', 'example 3: P(neither) = 5/30 = 1/6');
 q = mk({ k: 'vp', v: { x: 0, a: 13, b: 7, i: 5, n: 5 }, e: 'or', w: true }); ok(q.answerText === '5/6', 'example 3: P(football or tennis or both) = 25/30 = 5/6'); hint(q, '1', /never more than 1|twice/, '30/30');
-q = mk({ k: 'three', t: lunch, gap: [[0, 3], [1, 3], [2, 3]].slice(0, 0).concat([[0, 0], [1, 3], [2, 0]]), q: 2 });
-ok(q.answerText === '20' && /total B;.*Total: Pasta C/.test(q.text), 'example 1: gold two steps, C = 20');
+q = mk({ k: 'three', t: lunch, gap: [[0, 0], [0, 3], [2, 0]], q: 0 });
+r = q.steps.map(x => strip(L.stepHtml(x))).join(' | ');
+ok(q.answerText === '12' && /Grade 7: Pasta A, Salad 9, Soup 4, total B;.*Total: Pasta C,/.test(q.text) && /C = 50 − 20 − 10 = 20 \| .*B = 50 − 25 = 25 \| .*A = 25 − 9 − 4 = 12/.test(r), 'example 3: two steps, C = 20, B = 25, then A = 25 − 9 − 4 = 12: ' + r);
 for (const bad of ['', 'abc', '1/0', '3//4', '--1', '5:12', '-3']) { r = mk({ k: 'tp', t: lunch, r: 1, c: 0, e: 'cr' }).check(bad); ok(!r.correct && typeof r.feedback === 'string' && r.feedback.length > 5, `parse: "${bad}" gets a friendly message`); }
 for (let i = 0; i < 4000; i++) {
   const chars = '0123456789./%: -outfPr()=lsk'; let s = ''; const len = 1 + Math.floor(rnd() * 14);

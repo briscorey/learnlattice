@@ -342,6 +342,20 @@ skills:
     blurb: "Bags of counters, spinners and dice, the probability scale, relative frequency, expected outcomes and two-dice sample space grids with the cells that count coloured in."
     sample: "3 red, 5 blue: P(red) = 3/8"
     levels: ["Bags, spinners, dice, the scale", "Missing P, relative frequency, expected", "Sample spaces and listing outcomes"]
+  - id: two-way-tables
+    title: Two-way tables and Venn diagrams
+    short: "Two-way tables"
+    status: live
+    url: /worksheets/statistics/two-way-tables/
+    branch: Statistics and probability
+    topic: "Charts and graphs"
+    icon: grid
+    job: "complete tables and Venn diagrams"
+    grades: "Grades 6–9"
+    tags: ["MYP Years 1–4", "GCSE", "Common Core 8.SP.A.4, 7.SP.C.8"]
+    blurb: "Fill a two-way table from its totals, build one from a description, fill two-set Venn diagrams and find \"given that\" probabilities, every table and Venn diagram drawn in colour."
+    sample: "given Grade 8: P(pasta) = 8/25"
+    levels: ["Complete and read a two-way table", "Build a table, two-set Venn diagrams", "Probabilities, given that, two steps"]
   - id: angles
     title: Angles
     status: live
