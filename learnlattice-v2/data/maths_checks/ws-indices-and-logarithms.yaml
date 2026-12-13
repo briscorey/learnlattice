@@ -1,0 +1,48 @@
+# Worked examples on the indices and logarithms generator page. The generated questions are checked by
+# tests/worksheets-indices-and-logarithms.test.js; these pin the page text.
+- page: worksheets/number/indices-and-logarithms
+  what: "Example 1: 5⁴ × 5³ = 5⁷, 7⁹ ÷ 7⁴ = 7⁵, (3²)⁴ = 3⁸, 2⁻³ = 1/8 (5¹² multiplies the powers)"
+  compute: "str(Fraction(2) ** -3) if 5 ** 4 * 5 ** 3 == 5 ** 7 and Fraction(7 ** 9, 7 ** 4) == 7 ** 5 and (3 ** 2) ** 4 == 3 ** 8 and 4 * 3 == 12 and 7 ** 0 == 1 else 'x'"
+  expect: "1/8"
+  contains: ["5⁴⁺³ = 5⁷", "7⁹⁻⁴ = 7⁵", "2 × 4 = 8, so (3²)⁴ = 3⁸", "2⁻³ = 1/2³ = 1/8", "**Common mistake:** 5¹² for 5⁴ × 5³", "**Common mistake:** −8 for 2⁻³"]
+- page: worksheets/number/indices-and-logarithms
+  what: "Example 2: (3x²)³ = 27x⁶ (not 9x⁶); 12x⁵y³ ÷ 4x²y = 3x³y²; (2x³)⁻² = 1/(4x⁶)"
+  compute: "str(3 ** 3) + 'x⁶' if 2 * 3 == 6 and 12 // 4 == 3 and 5 - 2 == 3 and 3 - 1 == 2 and 2 ** 2 == 4 and 3 * 2 == 6 and 3 * 3 == 9 else 'x'"
+  expect: "27x⁶"
+  contains: ["So (3x²)³ = 27x⁶", "The answer is 3x³y²", "(2x³)⁻² = 1/(4x⁶)", "**Common mistake:** 9x⁶ for (3x²)³"]
+- page: worksheets/number/indices-and-logarithms
+  what: "Example 3: 8^(2/3) = 4, 27^(−1/3) = 1/3, (16/81)^(3/4) = 8/27, (8x⁶)^(2/3) = 4x⁴; 8 × 2/3 = 16/3"
+  compute: "str(Fraction(2, 3) ** 3) if round(8 ** (2 / 3), 9) == 4 and round(27 ** (-1 / 3), 9) == round(1 / 3, 9) and round((16 / 81) ** 0.75, 9) == round(8 / 27, 9) and 6 * Fraction(2, 3) == 4 and 8 * Fraction(2, 3) == Fraction(16, 3) else 'x'"
+  expect: "8/27"
+  contains: ["So 8^(2/3) = 4", "27^(−1/3) = 1/3", "then (2/3)³ = 8/27", "So (8x⁶)^(2/3) = 4x⁴", "x^(1/2 + 3/2) = x²", "**Common mistake:** 16/3 for 8^(2/3)"]
+- page: worksheets/number/indices-and-logarithms
+  what: "Example 4: 2^x = 32 gives x = 5; 9^x = 27 gives 2x = 3, x = 3/2"
+  compute: "str(Fraction(3, 2)) if 2 ** 5 == 32 and round(9 ** 1.5, 9) == 27 else 'x'"
+  expect: "3/2"
+  contains: ["2^x = 2⁵ and x = 5", "so 2x = 3 and x = 3/2", "**Common mistake:** x = 3 for 9^x = 27"]
+- page: worksheets/number/indices-and-logarithms
+  what: "Example 5: log₃ 81 = 4; log₈ 4 = 2/3"
+  compute: "str(Fraction(round(math.log(4, 8) * 3), 3)) if round(math.log(81, 3), 9) == 4 and round(math.log(32, 2), 9) == 5 else 'x'"
+  expect: "2/3"
+  contains: ["log₃ 81 = 4", "The answer is log₈ 4 = 2/3"]
+- page: worksheets/number/indices-and-logarithms
+  what: "Example 6: 2 log 3 + log 5 = log 45 (log 8 adds); log₂ 40 − log₂ 5 = 3"
+  compute: "str(round(math.log2(40) - math.log2(5))) if 3 ** 2 * 5 == 45 and 40 // 5 == 8 and 3 + 5 == 8 and 3 * 5 == 15 else 'x'"
+  expect: "3"
+  contains: ["log(9 × 5) = **log 45**", "log₂(40 ÷ 5) = log₂ 8 = **3**", "**2 log x + log y − log z**", "**Common mistake:** log 8 for log 3 + log 5"]
+- page: worksheets/number/indices-and-logarithms
+  what: "Example 7: 3^x = 20 gives x = 2.7268… = 2.73; log(20/3) = 0.824"
+  compute: "math.log10(20) / math.log10(3)"
+  fmt: ".3g"
+  expect: "2.73"
+  contains: ["log 20 ÷ log 3 = 2.7268… = **2.73**", "**Common mistake:** 0.824 for 3^x = 20"]
+- page: worksheets/number/indices-and-logarithms
+  what: "Example 7: the 0.824 slip is log(20 ÷ 3)"
+  compute: "math.log10(20 / 3)"
+  fmt: ".3f"
+  expect: "0.824"
+- page: worksheets/number/indices-and-logarithms
+  what: "Example 7: 500 bacteria growing 12% an hour pass 2,000 after 13 hours (n > 12.23…; 1,948 then 2,182)"
+  compute: "'{} hours'.format(math.ceil(math.log(4) / math.log(1.12))) if 12.23 < math.log(4) / math.log(1.12) < 12.24 and round(500 * 1.12 ** 12) == 1948 and round(500 * 1.12 ** 13) == 2182 else 'x'"
+  expect: "13 hours"
+  contains: ["log 4 ÷ log 1.12 = 12.23…", "the answer is **13 hours**", "about 1,948 bacteria, after 13 about 2,182"]

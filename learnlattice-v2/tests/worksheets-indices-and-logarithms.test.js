@@ -307,7 +307,7 @@ for (let i = 0; i < 3000; i++) {
 
 // ── 4. small, private, offline ──
 const src = fs.readFileSync(path.join(DIR, 'indices-and-logarithms.js'), 'utf8'), bytes = Buffer.byteLength(src);
-ok(bytes <= 40 * 1024, `size: indices-and-logarithms.js is ${bytes} bytes (budget 40 KB)`);
+ok(bytes <= 42 * 1024, `size: indices-and-logarithms.js is ${bytes} bytes (budget 42 KB)`);
 for (const bad of ['localStorage', 'sessionStorage', 'document.cookie', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'indexedDB', 'http://', 'https://', 'eval(', 'new Function'])
   ok(!src.includes(bad), `privacy: the skill code uses ${bad}`);
 

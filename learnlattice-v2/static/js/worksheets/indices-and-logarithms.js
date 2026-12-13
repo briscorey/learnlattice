@@ -1,11 +1,8 @@
-/* Skill (Number, Grades 9–10): indices and logarithms. Bronze (MYP Standard) the laws of indices with whole-number
- powers: × adds, ÷ subtracts, a power of a power multiplies, zero and negative indices, with numbers and with terms like
- (3x²)³; silver (MYP Extended) fractional indices: 8^(2/3), (16/81)^(3/4), x^(1/2) × x^(3/2), solving 9^x = 27 by
- matching bases; gold (Extended) logarithms: index and log form, log₈ 4, the three log laws, solving 3^x = 20 to 3 s.f.,
- growth and decay. Exact fractions throughout (L.frac); only "take logs" answers use floating point, rounded to 3 s.f.
- and kept away from any rounding edge. Each worked step is coloured by the law it uses, and each log law wears the colour
- of the index law it comes from (product = add, quotient = subtract, power = multiply). The question text is made from
- the question HTML (T), so the two always agree. Tests: tests/worksheets-indices-and-logarithms.test.js */
+/* Skill (Number, Grades 9–10): indices and logarithms. Bronze (MYP Standard) laws of indices with whole-number powers;
+ silver (MYP Extended) fractional indices and 9^x = 27; gold (Extended) logarithms, their laws, 3^x = 20 to 3 s.f., growth
+ and decay. Exact fractions (L.frac) except "take logs" answers (3 s.f., kept off rounding edges). Steps are coloured by
+ the law used; each log law wears its index law's colour. Text is made from the HTML (T).
+ Tests: tests/worksheets-indices-and-logarithms.test.js */
 (()=>{
 'use strict';
 var L=typeof module!=='undefined'&&module.exports?require('./engine.js'):window.LLWS;
@@ -108,8 +105,7 @@ function make(z){
         else if(!a[0]||!b2[0]) st.push(row('k','stays',`${Pw(V(x),a[0]?a:b2)} has no partner, so it stays`+(o==='d'&&!a[0]?`: ÷ ${Pw(V(x),b2)} is × ${Pw(V(x),X.neg(b2))}`:'')));
         else st.push(row(o,OP[o][1],`${Pw(V(x),a)} ${OP[o][2]} ${Pw(V(x),b2)} = ${V(x)}${S(ft(a)+' '+OP[o][3]+' '+bb(b2))} = ${r2[0]?Pw(V(x),r2):V(x)+S(0)+' = 1'}`+
           (a[1]>1||b2[1]>1?` <small>(${ft(a)} ${OP[o][3]} ${bb(b2)} = ${ft(r2)})</small>`:'')));});
-      if(neg) st.push(row('n','one over',`${FR(1,mw(mp(P,E)))} = ${ma(R)}`));
-      else if(ks(R).some(x=>R.v[x][0]<0)) st.push(row('n','negative power',ks(R).filter(x=>R.v[x][0]<0).map(x=>`${Pw(V(x),R.v[x])} = ${FR(1,Pw(V(x),X.neg(R.v[x])))}`).join(', ')));
+      if(!neg&&ks(R).some(x=>R.v[x][0]<0)) st.push(row('n','negative power',ks(R).filter(x=>R.v[x][0]<0).map(x=>`${Pw(V(x),R.v[x])} = ${FR(1,Pw(V(x),X.neg(R.v[x])))}`).join(', ')));
       A=R;ans='mono';ah=ma(R);}
     Object.assign(q,{o,P,Q,e:e3,z});}
   else if(k==='fe'){var B2=F(z.p,z.r),d2=z.d,n2=z.n,Bv=rp(B2,d2),rt=B2,Pv=rp(B2,ab(n2));A=rp(B2,n2);if(!A||gcd(ab(n2),d2)!==1||d2<2||ab(A[0])>1000||A[1]>1000) return null;
@@ -124,7 +120,7 @@ function make(z){
     var ex=(a3>1?a3:'')+V('x')+(b3?` ${b3<0?M:'+'} ${ab(b3)}`:''),exm=(m3*a3>1?m3*a3:'')+V('x')+(b3?` ${b3<0?M:'+'} ${ab(m3*b3)}`:'');
     h=`Solve ${Bb}${S(ex)} = ${nh(Rv)}.`;ans='x';
     st.push(row('b','same base',[m3>1?`${Bb} = ${Pw(c,m3)}`:'',`${nh(Rv)} = ${Pw(c,n3)}`].filter(x=>x).join(' and ')));
-    if(m3>1) st.push(row('p','multiply the powers',`(${Pw(c,m3)})${S(ex)} = ${c}${S((m3>1&&(b3||a3>1)?m3+'('+ex+')':m3+ex))} = ${c}${S(exm)}`));
+    if(m3>1) st.push(row('p','multiply the powers',`(${Pw(c,m3)})${S(ex)} = ${b3||a3>1?c+S(m3+'('+ex+')')+' = ':''}${c}${S(exm)}`));
     st.push(row('b','match the powers',`${c}${S(exm)} = ${Pw(c,n3)}, so ${exm} = ${dn(n3)}`));
     if(b3||m3*a3>1) st.push(row('c','solve',(b3?`${(m3*a3>1?m3*a3:'')+V('x')} = ${dn(n3)} ${b3<0?'+':M} ${ab(m3*b3)} = ${dn(n3-m3*b3)}`:'')+(m3*a3>1?`${b3?', ':''}${V('x')} = ${FR(dn(n3-m3*b3),m3*a3)}`:'')));
     ah=`${V('x')} = ${nh(A)}`;Object.assign(q,{c,m:m3,a:a3,b:b3,n:n3,B:Bb,R:Rv});}
@@ -317,7 +313,7 @@ function dg(q,v){
   // monomials
   var Pp=q.P,Q=q.Q,E=q.e;if(!v||!v.c) return 'Look again.';
   if(o==='w'){var x=ks(A)[0],w=v.v[x];if(w&&eq(w,[A.v[x][1],A.v[x][0]])) return 'Upside down: the root goes on the bottom of the fraction, the power on top.';
-    if(w&&eq(w,X.neg(A.v[x]))) return 'Check the sign: one over means a negative power.';return 'A root is a fractional power: the cube root of x² is x^(2/3).';}
+    if(w&&eq(w,X.neg(A.v[x]))) return 'Check the sign: one over means a negative power.';return 'A root is a fractional power: the cube root of x is x^(1/3), and the power inside goes on top.';}
   if(ks(v).join()!==ks(A).join()&&ks(A).every(x=>v.v[x])) return 'Look again at which letters are left.';
   if(!X.eq(v.c,A.c)){
     if(o==='p'&&Pp&&(eq(v.c,X.mul(Pp.c,E))||eq(v.c,Pp.c))) return 'The number in the bracket gets the power too: work out '+ft(Pp.c)+' to the power '+ft(E)+'.';
