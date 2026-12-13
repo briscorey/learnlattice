@@ -140,12 +140,12 @@ for (const level of L.LEVELS) {
         const qhtml = SUBS(strip(q.html.replace(/<span class="wsb-b"[^>]*><\/span>/g, '☐')));
         const bare = eqPart.replace(/(^|[ ])\d+(?=[A-Z(])/g, '$1');
         if (q.kind === 'bal') ok(qhtml.replace(/☐/g, '').replace(/\s+/g, ' ').trim() === bare, `html: the question shows "${qhtml}", not ${bare}: ${tag}`);
-        if (q.kind === 'miss') ok(qhtml.replace(/\s+/g, ' ').trim() === q.text.replace(/^Missing: /, '').replace('?', '☐'), `html: missing-number question shows "${qhtml}": ${tag}`);
+        const want = q.kind === 'miss' && e.l.concat(e.r).map((t, j) => (j === q.miss ? '☐' : t.c > 1 ? t.c : '') + t.f);
+        if (q.kind === 'miss') ok(qhtml.replace(/\s+/g, ' ').trim() === want.slice(0, e.l.length).join(' + ') + ' → ' + want.slice(e.l.length).join(' + '), `html: missing-number question shows "${qhtml}": ${tag}`);
+        ok(q.text === bare, `text: the sheet key is not the reaction ${tag}`);
         ok(q.x.sp.join() === sp.join() && q.x.co.join() === co.join(), `data: stored reaction differs from the printed answer ${tag}`);
         if (q.kind === 'miss') {
-          const shown = q.text.replace(/^Missing: /, ''), pe = parseEq(shown.replace('?', ''));
-          ok((shown.match(/\?/g) || []).length === 1 && q.answer[0] === co[q.miss] && q.answer[0] > 1, `miss: one box, answer above 1 ${tag}`);
-          pe.l.concat(pe.r).forEach((t, j) => { if (j !== q.miss) ok(t.c === co[j], `miss: a given number differs ${tag}`); });
+          ok((qhtml.match(/☐/g) || []).length === 1 && q.answer[0] === co[q.miss] && q.answer[0] > 1, `miss: one box, answer above 1 ${tag}`);
           ok(q.check(String(q.answer[0])).correct && q.check(' ' + q.answer[0] + ' ').correct, `accept: missing number rejected ${tag}`);
           for (const w of [q.answer[0] + 1, q.answer[0] - 1, 2 * q.answer[0]]) { const r = q.check(String(w)); ok(!r.correct && r.feedback.length > 20, `reject: ${w} accepted ${tag}`); }
           ok(q.check('').kind === 'parse' && q.check('x').kind === 'parse', `reject: empty box not flagged ${tag}`);
@@ -171,7 +171,7 @@ for (const level of L.LEVELS) {
           const eqs = q.steps.map(t => t.html || '').filter(h => /wsb-do/.test(h) && /wsb-eq/.test(h));
           if (eqs.length) ok(SUBS(strip(eqs[eqs.length - 1].replace(/^.*?<\/span><span class="wsb-eq">/, '<span class="wsb-eq">'))).trim() === eqPart, `steps: last balancing line is not the answer ${tag}`);
           if (q.kind === 'word') {
-            ok(level === 'gold' && /^Word: [a-z]/.test(q.text) && /wsb-help/.test(q.html) && /wsb-sk/.test(q.html), `word: word equation with formulae and a skeleton ${tag}`);
+            ok(level === 'gold' && /^<span class="wsb-q wsb-word"><span class="wsb-wd">[a-z]/.test(q.html) && /wsb-help/.test(q.html) && /wsb-sk/.test(q.html), `word: word equation with formulae and a skeleton ${tag}`);
             const help = strip(q.html.match(/wsb-help">(.*?)<\/span><span class="wsb-sk/)[1].replace(/<sub>(\d+)<\/sub>/g, '$1')).replace('Formulae: ', '').split(', ');
             ok([...new Set(sp)].sort().join() === help.slice().sort().join(), `word: formula list differs ${tag}`);
           }
@@ -206,7 +206,7 @@ for (let s = 0; s < 150; s++) {
 // ── 4. specific checker messages ──────────────────────────────────────────
 const find = k => U.ALL.find(x => x.key === k);
 let q = SK.make({ t: 'bal', x: find('H2 + O2 = H2O') });
-ok(q.text === 'Balance: H2 + O2 → H2O' && q.answerText === '2H2 + O2 → 2H2O', 'make: H2 + O2 → H2O');
+ok(q.text === 'H2 + O2 → H2O' && q.answerText === '2H2 + O2 → 2H2O', 'make: H2 + O2 → H2O');
 for (const a of ['2,1,2', '2,,2', '2, ,2', ' 2 , 1 , 2 ', '2 1 2']) ok(q.check(a).correct, `checker-accept: "${a}"`);
 let r = q.check('2,1,1'); ok(!r.correct && /H<\/span> has 4 on the left but 2 on the right/.test(r.feedback) && /O<\/span> has 2 on the left but 1/.test(r.feedback), 'checker: 2,1,1 names H and O');
 r = q.check('4,2,4'); ok(r.kind === 'smallest', 'checker: 4,2,4 balances but is not smallest');
@@ -215,14 +215,14 @@ q = SK.make({ t: 'count', f: 'Ca(OH)2', c: 2 });
 ok(q.answerText === 'Ca 2, O 4, H 4', 'count: 2Ca(OH)2 is Ca 2, O 4, H 4');
 r = q.check('2,2,2'); ok(!r.correct && /bracket/.test(r.feedback), 'count: 2,2,2 for 2Ca(OH)2 names the bracket');
 r = q.check('1,2,2'); ok(!r.correct && /big 2/.test(r.feedback), 'count: 1,2,2 for 2Ca(OH)2 names the big number');
-ok(/1 × 2 = 2.*then 2 × 2 = 4/.test(strip(L.stepHtml(q.steps[2]))), 'count: O line reads 1 × 2 = 2, then 2 × 2 = 4');
+ok(/1 × 2 = 2.*then 2 × 2 = 4/.test(strip(L.stepHtml(q.steps[3]))), 'count: O line reads 1 × 2 = 2, then 2 × 2 = 4');
 q = SK.make({ t: 'count', f: 'C2H5OH', c: 1 });
-ok(q.answerText === 'C 2, H 6, O 1' && /5 \+ 1 = 6/.test(strip(L.stepHtml(q.steps[2]))), 'count: C2H5OH has H 5 + 1 = 6');
+ok(q.answerText === 'C 2, H 6, O 1' && /5 \+ 1 = 6/.test(strip(L.stepHtml(q.steps[3]))), 'count: C2H5OH has H 5 + 1 = 6');
 q = SK.make({ t: 'miss', x: find('Al + O2 = Al2O3'), j: 1 });
-ok(q.text === 'Missing: 4Al + ?O2 → 2Al2O3' && q.check('3').correct && !q.check('2').correct, 'miss: 4Al + ?O2 → 2Al2O3 is 3');
+ok(SUBS(strip(q.html.replace(/<span class="wsb-b"[^>]*><\/span>/g, '☐'))) === '4Al + ☐O2 → 2Al2O3' && q.check('3').correct && !q.check('2').correct, 'miss: 4Al + ?O2 → 2Al2O3 is 3');
 ok(/6 ÷ 2 = 3/.test(strip(q.steps.map(L.stepHtml).join(' '))), 'miss: worked line 6 ÷ 2 = 3');
 q = SK.make({ t: 'word', x: find('C3H8 + O2 = CO2 + H2O') });
-ok(q.text === 'Word: propane + oxygen → carbon dioxide + water' && q.answerText === 'C3H8 + 5O2 → 3CO2 + 4H2O', 'word: propane');
+ok(strip(q.html).startsWith('propane + oxygen → carbon dioxide + water') && q.answerText === 'C3H8 + 5O2 → 3CO2 + 4H2O', 'word: propane');
 for (let i = 0, seedR = 4242; i < 3000; i++) {                 // fuzz: never throws, always answers
   const chars = '0123456789, -a.'; let s = '';
   for (let j = 0; j < 1 + (i % 9); j++) { seedR = (seedR * 1103515245 + 12345) % 2147483648; s += chars[seedR % chars.length]; }

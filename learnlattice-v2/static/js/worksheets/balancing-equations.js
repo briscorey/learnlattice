@@ -83,7 +83,7 @@ const side=(x,a,b,f)=>x.sp.slice(a,b).map((s,i)=>f(s,a+i)).join(' + ');
 const eqStr=(x,f)=>side(x,0,x.nl,f)+' '+AR+' '+side(x,x.nl,x.sp.length,f);
 const eqText=(x,co)=>eqStr(x,(s,j)=>coT(co?co[j]:1)+s);
 const wrap=h=>'<span class="wsb-eq">'+h.replace(' '+AR+' ',' <span class="wsb-ar">'+AR+'</span> ')+'</span>';
-const cH=(c,hi)=>`<b class="wsb-c${hi?' wsb-hi':''}">${c}</b>`;
+const cH=(c,hi)=>`<span class="wsb-c${hi?' wsb-hi':''}">${c}</span>`;
 // co: the numbers (a 1 is not shown); hi: the number to highlight; no co: boxes
 const eqHtml=(x,co,hi)=>wrap(eqStr(x,(s,j)=>'<span class="wsb-s">'+(co?(co[j]===1&&hi!==j?'':cH(co[j],hi===j)):box('number in front of '+s,j))+fH(s)+'</span>'));
 const elH=(e,k)=>`<span class="wsb-el wsb-k${k}">${e}</span>`;
@@ -116,7 +116,7 @@ function balSteps(x,miss){
     }
     if(first){st.push(head('Balance one element at a time'));first=0;}
     var ch=js.filter(j=>x.co[j]!==1),n=sideN(x,co,e,false);
-    st.push(H(`<span class="wsb-do">${elH(e,col[e])} ${ch.length?'put '+ch.map(j=>cH(x.co[j])+' in front of '+fH(x.sp[j])).join(' and '):'no change needed'}: ${e} is ${n} = ${n} <span class="wsb-tick">✓</span></span>`+(ch.length?eqHtml(x,co):'')));
+    st.push(H(`<span class="wsb-do">${elH(e,col[e])} ${ch.length?'put '+ch.map(j=>cH(x.co[j])+' in front of '+fH(x.sp[j])).join(' and ')+`: ${e} is ${n} = ${n}`:`is already balanced: ${n} = ${n}`} <span class="wsb-tick">✓</span></span>`+(ch.length?eqHtml(x,co):'')));
   });
   if(given) st.push(H(eqHtml(x,x.co,miss)));
   st.push(head('Check: every element balances'),H(table(x,x.co,'Atoms after balancing')));
@@ -126,7 +126,7 @@ function balSteps(x,miss){
 // questions
 function qBal(x,word){
   var q={x,kind: word?'word':'bal',answer: x.co,boxes: x.sp.length},L2=x.names&&x.names.slice(0,x.nl).join(' + '),R2=x.names&&x.names.slice(x.nl).join(' + ');
-  q.text=word?'Word: '+L2+' → '+R2:'Balance: '+eqText(x);
+  q.text=eqText(x); // the same reaction never twice on a sheet (a missing number would give another question away)
   q.html=word?`<span class="wsb-q wsb-word"><span class="wsb-wd">${L2} <span class="wsb-ar">${AR}</span> ${R2}</span>`+
     `<span class="wsb-help">Formulae: ${x.sp.slice().sort().filter((s,i,a)=>a.indexOf(s)===i).map(fH).join(', ')}</span><span class="wsb-sk">${eqHtml(x)}</span></span>`:`<span class="wsb-q">${eqHtml(x)}</span>`;
   q.answerText=eqText(x,x.co);
@@ -137,7 +137,7 @@ function qBal(x,word){
 }
 function qMiss(x,j){
   var q={x,kind: 'miss',answer: [x.co[j]],boxes: 1,miss: j};
-  q.text='Missing: '+eqStr(x,(s,i)=>(i===j?'?':coT(x.co[i]))+s);
+  q.text=eqText(x);
   q.html=`<span class="wsb-q">${wrap(eqStr(x,(s,i)=>'<span class="wsb-s">'+(i===j?box('missing number in front of '+s,0):x.co[i]>1?cH(x.co[i]):'')+fH(s)+'</span>'))}</span>`;
   q.answerText=x.co[j]+' ('+eqText(x,x.co)+')';
   q.answerHtml=`<span class="wsb-a">${cH(x.co[j],1)} <small>${eqHtml(x,x.co,j)}</small></span>`;
@@ -159,8 +159,8 @@ function qCount(f,c){
   q.html=`<span class="wsb-q wsb-cnt">${wrap('<span class="wsb-s">'+(c>1?cH(c):'')+fH(f)+'</span>')}`+
     `<span class="wsb-tally">${a.ord.map((e,i)=>`<span class="wsb-tl">${elH(e,col[e])}${box('number of '+e+' atoms',i)}</span>`).join('')}</span></span>`;
   q.answerText=a.ord.map(e=>e+' '+c*a.n[e]).join(', ');
-  q.answerHtml='<span class="wsb-a wsb-tally">'+a.ord.map(e=>`<span class="wsb-tl">${elH(e,col[e])}<b>${c*a.n[e]}</b></span>`).join('')+'</span>';
-  q.steps=[head('Count each element: a small number counts the atom before it'+(/\(/.test(f)?', a number after a bracket multiplies everything inside':'')+(c>1?', the big number multiplies the whole formula':''))]
+  q.answerHtml='<span class="wsb-a wsb-tally">'+a.ord.map(e=>`<span class="wsb-tl">${elH(e,col[e])}<span class="wsb-n">${c*a.n[e]}</span></span>`).join('')+'</span>';
+  q.steps=[head('Count each element'),{k: 'note',text: 'A small number counts the atom before it'+(/\(/.test(f)?', a number after a bracket multiplies everything inside it':'')+(c>1?', the big number in front multiplies the whole formula':'')+'.'}]
     .concat(a.ord.map(e=>{var p=parts(f,e),per=a.n[e];return H(`${elH(e,col[e])} ${p.join(' + ')}${p.length>1||/×/.test(p[0])?' = '+per:''}${c>1?`, then ${c} × ${per} = <b>${c*per}</b>`:''}`);}));
   q.check=s=>checkCount(q,s);
   return q;
@@ -240,6 +240,7 @@ if(typeof document!=='undefined'){
     if(li.dataset.wsb) return;li.dataset.wsb=1;
     var lab=li.querySelector('label.ws-qp');
     if(lab){var d=document.createElement('div');d.className=lab.className;d.innerHTML=lab.innerHTML;lab.replaceWith(d);}
+    var m=li.querySelector('.ws-oq-in input');if(m) li.prepend(m); // the engine reads the first input of the question
     li.querySelectorAll('.ws-qp .wsb-b').forEach(b=>{
       var i=document.createElement('input');
       i.className='wsb-in';i.type='text';i.inputMode='numeric';i.maxLength=2;i.autocomplete='off';
@@ -248,10 +249,16 @@ if(typeof document!=='undefined'){
     });
   });
   const is=t=>t.classList&&t.classList.contains('wsb-in');
-  document.addEventListener('input',e=>{var t=e.target,li=is(t)&&t.closest('li[data-q]'),m=li&&li.querySelector('.ws-oq-in input');
+  document.addEventListener('input',e=>{var t=e.target,li=is(t)&&t.closest('li[data-q]'),m=li&&li.querySelector('input:not(.wsb-in)');
     if(m) m.value=Array.from(li.querySelectorAll('.wsb-in'),i=>i.value.trim()).join(',');},true);
-  document.addEventListener('beforeinput',e=>{if(is(e.target)&&e.target.closest('.is-right')) e.preventDefault();},true);
-  const go=()=>document.querySelectorAll('[data-skill="balancing-equations"][data-mode="online"] [data-preview]').forEach(p=>{up(p);new MutationObserver(()=>up(p)).observe(p,{childList: true});});
+  const done=li=>{ // marked right: lock the boxes, go to the next question's first box
+    li.querySelectorAll('.wsb-in').forEach(i=>{i.readOnly=true;});
+    var n=li.nextElementSibling,b=n&&n.querySelector('.wsb-in');if(b&&!b.value&&li.contains(document.activeElement)) b.focus();
+  };
+  const go=()=>document.querySelectorAll('[data-skill="balancing-equations"][data-mode="online"] [data-preview]').forEach(p=>{
+    up(p);new MutationObserver(ms=>{up(p);ms.forEach(m=>{if(m.type==='attributes'&&m.target.classList.contains('is-right')) done(m.target);});})
+      .observe(p,{childList: true,subtree: true,attributes: true,attributeFilter: ['class']});
+  });
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>setTimeout(go));else go();
 }
 })();

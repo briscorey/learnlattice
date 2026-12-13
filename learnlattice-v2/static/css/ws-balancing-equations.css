@@ -27,7 +27,7 @@ html.dark .ws-gen--online,html.dark .wsv-bal{
 .wsb-tally{display:flex;flex-wrap:wrap;gap:.4em .9em;margin-top:.35em}
 .wsb-tl{display:inline-flex;align-items:center;gap:.35em}
 .wsb-a.wsb-tally{margin:0;display:inline-flex}
-.wsb-a.wsb-tally b{color:var(--e);font-weight:700;margin-left:-.1em}
+.wsb-a.wsb-tally .wsb-n{color:var(--e);font-weight:700;margin-left:-.1em}
 .wsb-cnt .wsb-eq{font-size:1.12em}
 .wsb-word .wsb-wd{display:block;font-weight:600}
 .wsb-help{display:block;font-size:.8em;color:#5C6366;margin-top:.15em}
@@ -57,6 +57,7 @@ html.dark .ws-gen--online,html.dark .wsv-bal{
 .wsb-tr.is-no .wsb-mid{color:var(--wsb-no)}
 .wsb-tr.is-no .wsb-el{box-shadow:0 0 0 2px color-mix(in srgb,var(--wsb-no) 40%,transparent)}
 .wsb-do{display:block;font-size:.9em}
+.ws-sols .ws-st-note{font-size:.86em;color:#5C6366;font-style:italic}
 .wsb-tick{color:var(--wsb-ok);font-weight:700}
 .ws-sols li.ws-st-bal>.wsb-eq{display:block;font-size:1.04em}
 .ws-sols>li:has(.wsb-tab){border-left-color:#D62839}
@@ -66,7 +67,7 @@ html.dark .ws-gen--online,html.dark .wsv-bal{
 .ws-oq .wsb-q{font-size:20px}
 .ws-oq .wsb-sk{display:block;margin-top:.3em}
 .ws-oq .wsb-help{display:none}
-.ws-oq li:has(.wsb-in) .ws-oq-in input,.ws-oq li:has(.wsb-in) .ws-echo{display:none}
+.ws-oq li:has(.wsb-in)>input,.ws-oq li:has(.wsb-in) .ws-echo{display:none}
 .ws-oq li:has(.wsb-in) .ws-oq-in{justify-content:flex-start}
 .ws-oq input.wsb-in{flex:none;width:2.3em;min-height:44px;height:44px;padding:2px;margin-right:.12em;text-align:center;font:700 20px/1 'Atkinson Hyperlegible',sans-serif;vertical-align:middle;border-radius:10px}
 .ws-oq>li.is-right input.wsb-in{border-color:var(--ok);background:transparent}
