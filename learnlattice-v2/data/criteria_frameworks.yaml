@@ -1,0 +1,52 @@
+# Criteria frameworks: the single registry of which assessment criteria a resource can carry.
+# A resource names its framework in front matter next to its criteria:
+#   criteria_framework: myp-2014     # optional; missing means `default` below
+#   criteria: ["B", "C"]             # keys from that framework (labs use this list; resources still use "Criterion X" tags)
+# Read it through layouts/partials/criteria/framework.html and criteria/of.html, never directly in a layout.
+# Why: the Enhanced MYP is reported to replace criteria A to D with three criteria (first assessment 2030,
+# guides Feb 2028, see data/enhanced_myp.yaml). With the key in place, that change is re-tagging, not rewriting.
+# Names are LearnLattice's sentence-case summaries, not IB wording. No em dashes in this file (site convention).
+# Docs: docs/content-model-grade-10.md
+
+default: myp-2014
+
+frameworks:
+  myp-2014:
+    label: "MYP criteria A to D"
+    status: current            # current | reported | retired
+    since: "2014"
+    marks: "0–8 per criterion" # each criterion is marked in bands 0, 1–2, 3–4, 5–6, 7–8
+    # Text used for schema.org AlignmentObject.educationalFramework (matches the resource JSON-LD today)
+    jsonld_framework: "IB MYP Assessment Criteria"
+    # Strands and band descriptors for this framework live in data/criteria.yaml and data/rubric_cards.yaml
+    # (Year 3 wording, with a `year5:` block for Grade 10 pages).
+    criteria:
+      math:
+        - {key: "A", name: "Knowing and understanding", max: 8}
+        - {key: "B", name: "Investigating patterns", max: 8}
+        - {key: "C", name: "Communicating", max: 8}
+        - {key: "D", name: "Applying mathematics in real-life contexts", max: 8}
+      science:
+        - {key: "A", name: "Knowing and understanding", max: 8}
+        - {key: "B", name: "Inquiring and designing", max: 8}
+        - {key: "C", name: "Processing and evaluating", max: 8}
+        - {key: "D", name: "Reflecting on the impacts of science", max: 8}
+
+  myp-enhanced:
+    label: "Enhanced MYP criteria (reported)"
+    status: reported           # described by others, not yet published by the IB: do not tag live pages with it
+    since: "2028"              # guides reported for Feb 2028, first teaching Sep 2028
+    source: "ManageBac+, The Enhanced MYP: what we know"
+    source_url: "https://www.managebac.com/blog/the-enhanced-myp-what-we-know"
+    jsonld_framework: "IB MYP Assessment Criteria (Enhanced MYP)"
+    # Placeholder keys: the IB has not published letters or mark ranges, so there is no `max`.
+    # How today's A to D map onto these is LearnLattice's provisional crosswalk in data/enhanced_myp.yaml.
+    criteria:
+      math:
+        - {key: "knowing", name: "Knowing and understanding", status: reported}
+        - {key: "investigating", name: "Investigating", status: reported}
+        - {key: "beyond", name: "Exploring beyond the classroom", status: reported}
+      science:
+        - {key: "knowing", name: "Knowing and understanding", status: reported}
+        - {key: "investigating", name: "Investigating", status: reported}
+        - {key: "beyond", name: "Exploring beyond the classroom", status: reported}

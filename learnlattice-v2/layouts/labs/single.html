@@ -9,7 +9,7 @@
   <div class="labs-meta">
     {{ with .Params.grades }}<span>{{ delimit . ", " }}</span>{{ end }}
     {{ with .Params.topic }}<span>{{ . }}</span>{{ end }}
-    {{ with .Params.criteria }}<span>MYP Criteria {{ delimit . " and " }}</span>{{ end }}
+    {{ with .Params.criteria }}<span>{{ partial "criteria/label.html" (dict "page" $ "sep" " and ") }}</span>{{ end }}
   </div>
 </section>
 <div class="labs-main">

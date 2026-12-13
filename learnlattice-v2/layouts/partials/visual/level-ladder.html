@@ -3,6 +3,9 @@
 {{- $subj := .subject | default "math" -}}
 {{- $letter := upper (.criterion | default "A") -}}
 {{- $crit := index (where (index site.Data.criteria $subj) "criterion" $letter) 0 -}}
+{{- /* data/criteria.yaml holds one framework (its `framework` key, myp-2014). With an optional "page", a page on
+       another criteria framework (data/criteria_frameworks.yaml) gets no A to D ladder. */ -}}
+{{- with .page }}{{ if ne (partial "criteria/framework.html" .).key (site.Data.criteria.framework | default "myp-2014") }}{{ $crit = false }}{{ end }}{{ end -}}
 {{- with $crit -}}
 <figure class="ll-fig ll-fig--assess ll-ladder ll-ladder--{{ lower $letter }} ll-reveal" aria-labelledby="ladder-{{ $subj }}-{{ $letter }}">
   <div class="ll-fig-head">
