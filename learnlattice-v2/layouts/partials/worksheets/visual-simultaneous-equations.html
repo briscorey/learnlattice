@@ -1,0 +1,62 @@
+{{- /* worksheets/visual-simultaneous-equations.html: the animated diagram at the top of the simultaneous equations page.
+   x + y = 7 (blue, ①) and x − y = 1 (orange, ②) drawn on a grid; adding the equations removes y: 2x = 8, so x = 4,
+   then y = 3, and the purple point (4, 3) where the lines cross. Four steps, about 4 s. Inline SVG + CSS
+   (static/css/ws-simultaneous-equations.css) + a few lines of JS, no libraries. Plays once when it scrolls into view,
+   then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished frame. */ -}}
+<figure class="wsq-sim ws-vis" id="wsq" data-step="3" aria-labelledby="wsq-t">
+  <figcaption class="wsq-head"><span class="wsq-kind">Two equations, one point</span><b id="wsq-t">Add to remove y, then find where the lines cross</b></figcaption>
+  <svg class="wsq-svg" viewBox="0 0 400 240" role="img" aria-labelledby="wsq-alt">
+    <title id="wsq-alt">A grid with two straight lines: x + y = 7 in blue and x − y = 1 in orange. Adding the two equations removes y and gives 2x = 8, so x = 4. Then 4 + y = 7, so y = 3. The lines cross at the point (4, 3).</title>
+    <g aria-hidden="true">
+    <line class="wsq-g" x1="20" y1="32" x2="20" y2="224"/><line class="wsq-g" x1="44" y1="32" x2="44" y2="224"/><line class="wsq-g" x1="68" y1="32" x2="68" y2="224"/><line class="wsq-g" x1="92" y1="32" x2="92" y2="224"/><line class="wsq-g" x1="116" y1="32" x2="116" y2="224"/><line class="wsq-g" x1="140" y1="32" x2="140" y2="224"/><line class="wsq-g" x1="164" y1="32" x2="164" y2="224"/><line class="wsq-g" x1="188" y1="32" x2="188" y2="224"/><line class="wsq-g" x1="212" y1="32" x2="212" y2="224"/><line class="wsq-g" x1="20" y1="224" x2="212" y2="224"/><line class="wsq-g" x1="20" y1="200" x2="212" y2="200"/><line class="wsq-g" x1="20" y1="176" x2="212" y2="176"/><line class="wsq-g" x1="20" y1="152" x2="212" y2="152"/><line class="wsq-g" x1="20" y1="128" x2="212" y2="128"/><line class="wsq-g" x1="20" y1="104" x2="212" y2="104"/><line class="wsq-g" x1="20" y1="80" x2="212" y2="80"/><line class="wsq-g" x1="20" y1="56" x2="212" y2="56"/><line class="wsq-g" x1="20" y1="32" x2="212" y2="32"/>
+    <line class="wsq-ax" x1="16" y1="200" x2="220" y2="200"/><line class="wsq-ax" x1="44" y1="228" x2="44" y2="24"/>
+    <text class="wsq-n" x="68" y="213">1</text><text class="wsq-n" x="92" y="213">2</text><text class="wsq-n" x="116" y="213">3</text><text class="wsq-n" x="140" y="213">4</text><text class="wsq-n" x="164" y="213">5</text><text class="wsq-n" x="188" y="213">6</text><text class="wsq-n" x="212" y="213">7</text><text class="wsq-n" x="35" y="179.5">1</text><text class="wsq-n" x="35" y="155.5">2</text><text class="wsq-n" x="35" y="131.5">3</text><text class="wsq-n" x="35" y="107.5">4</text><text class="wsq-n" x="35" y="83.5">5</text><text class="wsq-n" x="35" y="59.5">6</text><text class="wsq-n" x="35" y="35.5">7</text>
+    <line class="wsq-l1" data-at="0" x1="44" y1="32" x2="212" y2="200"/>
+    <line class="wsq-l2" data-at="1" x1="44" y1="224" x2="212" y2="56"/>
+    <text class="wsq-eq wsq-e1" data-at="0" x="244" y="58">① x + y = 7</text>
+    <text class="wsq-eq wsq-e2" data-at="1" x="244" y="88">② x − y = 1</text>
+    <line class="wsq-bar" data-at="2" x1="244" y1="100" x2="380" y2="100"/>
+    <text class="wsq-eq" data-at="2" x="244" y="126">① + ②: 2x = 8</text>
+    <text class="wsq-eq wsq-ep" data-at="2" x="244" y="156">x = 4</text>
+    <text class="wsq-eq wsq-ep" data-at="3" x="244" y="186">y = 7 − 4 = 3</text>
+    <circle class="wsq-pt" data-at="3" cx="140" cy="128" r="7"/>
+    <text class="wsq-pl" data-at="3" x="151" y="133">(4, 3)</text>
+    </g>
+  </svg>
+  <p class="wsq-cap" aria-live="polite">
+    <span data-cap="0"><b class="wsq-k wsq-k1">①</b> Every point on the <b class="wsq-c1">blue line</b> has x + y = 7: (0, 7), (2, 5), (7, 0)…</span>
+    <span data-cap="1"><b class="wsq-k wsq-k2">②</b> Every point on the <b class="wsq-c2">orange line</b> has x − y = 1. Only one point is on both lines.</span>
+    <span data-cap="2"><b class="wsq-k">① + ②</b> The y terms have opposite signs, so add the equations: y − y = 0, which leaves 2x = 8, so x = 4.</span>
+    <span data-cap="3"><b class="wsq-k">(4, 3)</b> Put x = 4 into ①: 4 + y = 7, so y = 3. The lines cross at <b class="wsq-cp">(4, 3)</b>, and that pair fits both equations.</span>
+  </p>
+  <div class="wsq-btns" hidden>
+    <button type="button" class="wsq-btn" data-wsq-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wsq-btn" data-wsq-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wsq-btn wsq-btn--go" data-wsq-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wsq');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(-1,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wsq-nt');show(-1);void f.offsetWidth;f.classList.remove('wsq-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step<0?300:1300);})();}
+  f.classList.add('wsq-js');f.querySelector('.wsq-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wsq-play]').addEventListener('click',play);
+  f.querySelector('[data-wsq-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wsq-back]').addEventListener('click',function(){stop();show(Math.max(0,step-1));});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

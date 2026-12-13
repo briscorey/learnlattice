@@ -155,6 +155,21 @@ skills:
     blurb: "From x + 4 < 9 to −3 < 2x + 1 ≤ 9: balance steps, the sign flip shown, and a number line with open and filled circles."
     sample: "−2x < 8, so x > −4"
     levels: ["One and two steps", "Negatives, the sign flip, x on both sides", "Double inequalities, integer solutions"]
+  # Grade 10 batch: simultaneous equations (bronze and silver MYP Standard, gold MYP Extended).
+  - id: simultaneous-equations
+    title: Simultaneous equations
+    short: "Simultaneous equations"
+    status: live
+    url: /worksheets/algebra/simultaneous-equations/
+    branch: Algebra
+    topic: "Equations and inequalities"
+    icon: intersect
+    job: "solve two equations together"
+    grades: "Grades 8–10"
+    tags: ["MYP Years 4–5 (Standard; gold Extended)", "IGCSE 0580", "GCSE Higher", "Common Core HSA-REI.C.6, C.7"]
+    blurb: "Elimination, substitution, graphs and contexts, then a line meeting a parabola or a circle: equation ① blue, ② orange, the crossing points purple."
+    sample: "3x + 2y = 16, x + 2y = 8: x = 4, y = 2"
+    levels: ["Standard: add or subtract, substitute y = …", "Standard: multiply first, fractions, graphs, contexts", "Extended: line and curve, b² − 4ac, word problems"]
   - id: mixed
     title: Mixed algebra practice
     short: "Mixed algebra"
