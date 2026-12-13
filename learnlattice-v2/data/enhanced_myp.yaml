@@ -1,25 +1,30 @@
 # Single source of truth for Enhanced MYP facts used across the site
 # (update box shortcode, the Enhanced MYP hub, the crosswalk and the timeline).
-# Keep "confirmed" for things the IB itself has said, "reported" for things
-# described by others (conference reports, platform blogs) until the guides publish.
-last_checked: "2026-12-04"
+# No open IB page states the dates or the criteria yet (checked Dec 2026): the IB Transition Guide and
+# resources.ibo.org sit behind a login. So `dates` are REPORTED dates with the secondary source that reports them
+# (ManageBac+ cites the IB Transition Guide and IB conference material), and `reported` lists the reported changes.
+# Move a date to "confirmed" wording only when an open IB page states it. Research notes:
+# research_notes/Grade 10 MYP Year 5 expansion/criteria_change_timeline.md
+last_checked: "2026-12-13"
+# the date this page's facts were last changed (shown as "Last updated" on the hub, the timeline and the update box)
+last_updated: "2026-12-13"
 
-confirmed:
+dates:
   - date: "2028-02"
     label: "Feb 2028"
-    event: "New programme and subject guidance published"
-    source: "IB Voices podcast, episode 109"
-    url: "https://ibvoices.transistor.fm/109"
+    event: "New programme and subject guidance published (reported)"
+    source: "ManageBac+, The Enhanced MYP: what we know (4 Nov 2026)"
+    url: "https://www.managebac.com/blog/the-enhanced-myp-what-we-know"
   - date: "2028-09"
     label: "Sep 2028"
-    event: "First teaching of the Enhanced MYP"
-    source: "IB Voices podcast, episode 109"
-    url: "https://ibvoices.transistor.fm/109"
+    event: "First teaching of the Enhanced MYP (reported)"
+    source: "ManageBac+, The Enhanced MYP: what we know (4 Nov 2026)"
+    url: "https://www.managebac.com/blog/the-enhanced-myp-what-we-know"
   - date: "2030-05"
     label: "May 2030"
-    event: "First assessment (eAssessment) under the Enhanced MYP"
-    source: "IB Voices podcast, episode 109"
-    url: "https://ibvoices.transistor.fm/109"
+    event: "First eAssessment under the new model (reported)"
+    source: "ManageBac+ (4 Nov 2026) for the 2028 dates; Alison Yang's notes from the 2026 IB conferences for May 2030"
+    url: "https://alisonyang.com/myp-enhancement/"
 
 reported:
   - today: "Statement of inquiry"

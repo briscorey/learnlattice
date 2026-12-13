@@ -1,8 +1,8 @@
 ---
 title: "Enhanced MYP Hub: Timeline, Changes and Tools (2028)"
 card_title: "The Enhanced MYP: timeline, changes and free tools"
-description: "Everything MYP Maths and Science teachers need for the Enhanced MYP: the confirmed 2028 timeline, what is reported to change (central idea, MYP Themes, new criteria), a criteria crosswalk and a statement-to-central-idea converter."
-seo_description: "The Enhanced MYP for maths and science teachers: the confirmed 2028 timeline, what is reported to change, a criteria crosswalk and a central idea tool."
+description: "Everything MYP Maths and Science teachers need for the Enhanced MYP: the reported 2028 timeline, what is reported to change (central idea, MYP Themes, new criteria), a criteria crosswalk and a statement-to-central-idea converter."
+seo_description: "The Enhanced MYP for maths and science teachers: the reported 2028 timeline, what is reported to change, a criteria crosswalk and a central idea tool."
 seo_title: "Enhanced MYP 2028: Timeline, Changes, Crosswalk & Converter"
 url: "/enhanced-myp/"
 layout: "hub"
@@ -10,7 +10,8 @@ hub: true
 hub_card: "enhanced"
 eyebrow: "Enhanced MYP · living guide"
 hero_title: "The Enhanced MYP, without the panic"
-lead: "Confirmed dates from the IB, clearly separated from what conference reports describe, plus free tools to get your units ready for September 2028."
+lead: "The reported dates and changes, each with its source, plus free tools to get your units ready for September 2028."
+lastmod: 2026-12-13
 art_icon: "compass"
 color: "ll-c-sun"
 jump:
@@ -32,6 +33,8 @@ guides:
 ## The timeline {#timeline}
 
 {{< enhanced-timeline >}}
+
+The IB has not yet said how students who are already in MYP 4 or MYP 5 when the new guides arrive will move over, whether gradually or all at once. Until it does, plan Grade 9 and Grade 10 assessment on today's criteria A to D.
 
 ## What's reported to change {#reported}
 

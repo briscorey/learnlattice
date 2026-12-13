@@ -2,8 +2,8 @@
 <ol class="ll-timeline">
   <li class="is-now" style="--tc:var(--ll-sun)"><b>Now ({{ (time.AsTime $d.last_checked).Format "January 2006" }})</b><span>Teach and assess with today's MYP (criteria A to D). Start drafting central ideas alongside statements of inquiry.</span></li>
   {{- $cols := slice "var(--ll-pink)" "var(--ll-violet)" "var(--ll-teal)" -}}
-  {{- range $i, $e := $d.confirmed }}
+  {{- range $i, $e := $d.dates }}
   <li style="--tc:{{ index $cols (mod $i 3) | safeCSS }}"><b>{{ $e.label }}</b><span>{{ $e.event }}. <a href="{{ $e.url }}" rel="noopener">Source: {{ $e.source }}</a></span></li>
   {{- end }}
 </ol>
-<p class="ll-alt">Last checked {{ (time.AsTime $d.last_checked).Format "2 January 2006" }}. Dates confirmed by the IB.</p>
+<p class="ll-alt">Last updated {{ (time.AsTime ($d.last_updated | default $d.last_checked)).Format "2 January 2006" }}. Reported dates: <a href="https://www.managebac.com/blog/the-enhanced-myp-what-we-know" rel="noopener">ManageBac+ (4 November 2026)</a> cites the IB Transition Guide and IB conference material; no open IB page confirms them yet.</p>
