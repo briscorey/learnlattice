@@ -35,13 +35,13 @@
   "atomic-structure": {
    "pins": {
     "atomic-structure-1.png": {
-     "bytes": 79228,
-     "model": "401bdf95dbc1970c",
-     "png": "7b21e8930ae26bcc"
+     "bytes": 79067,
+     "model": "ec3b7774529d4db3",
+     "png": "64bcae334347a045"
     },
     "atomic-structure-2.png": {
      "bytes": 60218,
-     "model": "953c08a3906a5524",
+     "model": "77fcfec9b49de4e3",
      "png": "5e790d5b19cd34da"
     }
    },
@@ -110,13 +110,13 @@
   "density": {
    "pins": {
     "density-1.png": {
-     "bytes": 74284,
-     "model": "2dae809425ebf9c5",
-     "png": "c82f961bf0a8233e"
+     "bytes": 73848,
+     "model": "456a09215c891a6c",
+     "png": "8ddeeb0b4aca9d36"
     },
     "density-2.png": {
      "bytes": 66339,
-     "model": "036ea7c6f984b9eb",
+     "model": "9975e8226cef110a",
      "png": "46c89b9258610950"
     }
    },
@@ -320,14 +320,14 @@
   "pie-charts": {
    "pins": {
     "pie-charts-1.png": {
-     "bytes": 65559,
-     "model": "99b52c66ea167aac",
-     "png": "18f169c6651ede56"
+     "bytes": 67341,
+     "model": "79c9276280039b07",
+     "png": "57b9afc8ce9ba30b"
     },
     "pie-charts-2.png": {
-     "bytes": 63027,
-     "model": "515cec987b0fea4f",
-     "png": "826aa0ba7c5b4b3b"
+     "bytes": 61549,
+     "model": "efeeabab665a3f5c",
+     "png": "d1e80758f49fa228"
     }
    },
    "url": "/worksheets/statistics/pie-charts/"
@@ -351,12 +351,12 @@
    "pins": {
     "processing-data-1.png": {
      "bytes": 84031,
-     "model": "97d8da4117a9f219",
+     "model": "29ce13e43e39fe9d",
      "png": "0a64637b19bda23d"
     },
     "processing-data-2.png": {
      "bytes": 80293,
-     "model": "d3724d0a1012971a",
+     "model": "9f858c17755b6a6e",
      "png": "d36b2837afb704d1"
     }
    },

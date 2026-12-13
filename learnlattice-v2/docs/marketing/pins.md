@@ -536,22 +536,22 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 
 ### pie-charts-1.png
 
-![Pie charts worksheet generator: a bronze, silver and gold question with answers, for example The pie chart shows how a group of students travel to school. Angles: walk 90°, bus 90°, car 90°, bike 90°. What fraction of the students chose car? 1/4](../../static/img/pins/pie-charts-1.png)
+![Pie charts worksheet generator: a bronze, silver and gold question with answers, for example The pie chart shows the favourite subject of a group of students. Angles: maths 120°, science 90°, art 150°. What fraction of the students chose maths? 1/3](../../static/img/pins/pie-charts-1.png)
 
 - **Title** (64/100): Free Pie Charts Worksheet Generator with Answer Key (Grades 6–8)
-- **Description** (495/500): Free pie charts worksheets in one click, at three levels (Bronze: Fraction, percentage, frequency of a sector; Silver: Angles from a table, a missing angle; Gold: Compare two charts, percentages to angles). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: The pie chart shows how a group of students travel to school. Angles: walk 90°, bus 90°, car 90°, bike 90°. What fraction of the students chose.
+- **Description** (496/500): Free pie charts worksheets in one click, at three levels (Bronze: Fraction, percentage, frequency of a sector; Silver: Angles from a table, a missing angle; Gold: Compare two charts, percentages to angles). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: The pie chart shows the favourite subject of a group of students. Angles: maths 120°, science 90°, art 150°. What fraction of the students chose.
 - **Link:** https://learnlattice.org/worksheets/statistics/pie-charts/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=pie-charts-1
-- **Alt text:** Pie charts worksheet generator: a bronze, silver and gold question with answers, for example The pie chart shows how a group of students travel to school. Angles: walk 90°, bus 90°, car 90°, bike 90°. What fraction of the students chose car? 1/4
+- **Alt text:** Pie charts worksheet generator: a bronze, silver and gold question with answers, for example The pie chart shows the favourite subject of a group of students. Angles: maths 120°, science 90°, art 150°. What fraction of the students chose maths? 1/3
 - **Boards:** Free maths worksheets with answer keys; Middle school math: statistics and probability; MYP Mathematics
 
 ### pie-charts-2.png
 
-![Worked example in steps: The pie chart shows how 120 students travel to school. Angles: walk 60°, bus 60°, car 120°, bike 120°. How many students chose bus? 20, with the common mistake 120](../../static/img/pins/pie-charts-2.png)
+![Worked example in steps: The pie chart shows the favourite pet of 60 children. Angles: dog 60°, cat 60°, fish 60°, rabbit 180°. How many children chose fish? 10, with the common mistake 180](../../static/img/pins/pie-charts-2.png)
 
 - **Title** (74/100): Pie Charts, Step by Step: Worked Example and a Common Mistake (Grades 6–8)
-- **Description** (418/500): Pie charts, step by step: a worked example, step by step. The pie chart shows how 120 students travel to school. Angles: walk 60°, bus 60°, car 120°, bike 120°. How many students chose bus? 20. A common mistake is 120; the online mode's hint: Each one is 360° ÷ 120. Divide the angle by that. From a free pie charts worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–8.
+- **Description** (418/500): Pie charts, step by step: a worked example, step by step. The pie chart shows the favourite pet of 60 children. Angles: dog 60°, cat 60°, fish 60°, rabbit 180°. How many children chose fish? 10. A common mistake is 180; the online mode's hint: Each one is 360° ÷ 60. Divide the angle by that. From a free pie charts worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–8.
 - **Link:** https://learnlattice.org/worksheets/statistics/pie-charts/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=pie-charts-2
-- **Alt text:** Worked example in steps: The pie chart shows how 120 students travel to school. Angles: walk 60°, bus 60°, car 120°, bike 120°. How many students chose bus? 20, with the common mistake 120
+- **Alt text:** Worked example in steps: The pie chart shows the favourite pet of 60 children. Angles: dog 60°, cat 60°, fish 60°, rabbit 180°. How many children chose fish? 10, with the common mistake 180
 - **Boards:** Free maths worksheets with answer keys; Middle school math: statistics and probability; MYP Mathematics
 
 ## Scatter graphs and correlation
@@ -693,7 +693,7 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 ![Atomic structure worksheet generator: a bronze, silver and gold question with answers, for example solve An atom has 26 protons and 30 neutrons. What is its mass number?, so 56](../../static/img/pins/atomic-structure-1.png)
 
 - **Title** (70/100): Free Atomic Structure Worksheet Generator with Answer Key (Grades 7–9)
-- **Description** (493/500): Free atomic structure worksheets in one click, at three levels (Bronze: Particles from nuclide notation; Silver: Bohr diagrams, group and period, isotopes; Gold: Ions and relative atomic mass). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve An atom has 26 protons and 30 neutrons. What is its mass number?, so 56. Grades 7–9. MYP Sciences Years 2–4, GCSE Chemistry, NGSS MS-PS1-1, HS-PS1-1.
+- **Description** (483/500): Free atomic structure worksheets in one click, at three levels (Bronze: Particles from nuclide notation; Silver: Bohr diagrams, group and period, isotopes; Gold: Ions and relative atomic mass). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve An atom has 26 protons and 30 neutrons. What is its mass number?, so 56. Grades 7–9. MYP Sciences Years 2–4, GCSE Chemistry, NGSS HS-PS1-1.
 - **Link:** https://learnlattice.org/worksheets/science/chemistry/atomic-structure/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=atomic-structure-1
 - **Alt text:** Atomic structure worksheet generator: a bronze, silver and gold question with answers, for example solve An atom has 26 protons and 30 neutrons. What is its mass number?, so 56
 - **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
@@ -759,7 +759,7 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 ![Density worksheet generator: a bronze, silver and gold question with answers, for example solve A block of ice has mass 23 g and volume 25 cm³. Find its density in g/cm³., so 0.92 g/cm³](../../static/img/pins/density-1.png)
 
 - **Title** (61/100): Free Density Worksheet Generator with Answer Key (Grades 6–8)
-- **Description** (475/500): Free density worksheets in one click, at three levels (Bronze: Mass ÷ volume, float or sink; Silver: Rearranging, cuboids, displacement; Gold: kg/m³, identify it, other liquids). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve A block of ice has mass 23 g and volume 25 cm³. Find its density in g/cm³., so 0.92 g/cm³. Grades 6–8. MYP Years 1–3, GCSE Physics, NGSS MS-PS1-2.
+- **Description** (472/500): Free density worksheets in one click, at three levels (Bronze: Mass ÷ volume, float or sink; Silver: Rearranging, cuboids, displacement; Gold: kg/m³, identify it, other liquids). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve A block of ice has mass 23 g and volume 25 cm³. Find its density in g/cm³., so 0.92 g/cm³. Grades 6–8. MYP Years 1–3, GCSE Physics, NGSS PS1.A.
 - **Link:** https://learnlattice.org/worksheets/science/physics/density/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=density-1
 - **Alt text:** Density worksheet generator: a bronze, silver and gold question with answers, for example solve A block of ice has mass 23 g and volume 25 cm³. Find its density in g/cm³., so 0.92 g/cm³
 - **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
