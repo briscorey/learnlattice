@@ -15,7 +15,7 @@ const CX=[
 'places|Height above sea level (m)|the height above sea level|0,2000,200,400|Temperature (°C)|the temperature|0,20,2,4|-1|How high above sea level is this place, in metres?|What is the temperature at this place, in °C?|are more than {t} m above sea level|have a temperature above {t} °C|a place {v} m above sea level|a place with a temperature of {v} °C',
 'students|Height (cm)|the height|140,190,5,10|Spelling score (out of 20)|the spelling score|0,20,2,4|0|How tall is ~, in cm?|What was ~’s spelling score?|are taller than {t} cm|scored more than {t} in spelling',
 'students|Shoe size|shoe size|2,12,1,2|Test score (%)|the test score|0,100,5,10|0|What is ~’s shoe size?|What was ~’s test score?|have a shoe size bigger than {t}|scored more than {t}%',
-'students|TV per week (hours)|the hours of TV watched|0,20,2,4|Height (cm)|the height|130,180,5,10|0|How many hours of TV does ~ watch a week?|How tall is ~, in cm?|watch more than {t} hours of TV a week|are taller than {t} cm'
+'students|TV per week (hours)|the number of hours of TV watched|0,20,2,4|Height (cm)|the height|130,180,5,10|0|How many hours of TV does ~ watch a week?|How tall is ~, in cm?|watch more than {t} hours of TV a week|are taller than {t} cm'
 ].map(s=>{var a=s.replace(/~/g,'this student').split('|'),x=t=>{var v=t.split(',').map(Number);return {a:v[0],b:v[1],s:v[2],e:v[3]};};
   return {who:a[0],xl:a[1],xn:a[2],X:x(a[3]),yl:a[4],yn:a[5],Y:x(a[6]),sg:+a[7],rq:[a[8],a[9]],mq:[a[10],a[11]],at:[a[12],a[13]]};});
 const SG=[0,1,2,3,4,5,6];
@@ -61,7 +61,7 @@ function make(z){
   var C=CX[z.c],P=z.P,k=z.k,q={k,z,C},A,at,ah,lead,data='',ask,pic='',st=[],F=P&&fit(P),op,mc='',v=z.v,w=z.w;
   const fin=h=>st.push({k:'sc',html:`<span class="wsc-row wsc-fin"><span class="ws-m">${h}</span></span>`});
   if(P){var xs=P.map(p=>p[0]),xa=mn(...xs),xb=mx(...xs),XL=a0(C.xl),YL=a0(C.yl);lead=`The scatter graph shows ${C.xn} and ${C.yn} for ${P.length} ${C.who}`;data=`Points (${C.xl}, ${C.yl}): ${P.map(pt).join(', ')}.`;pic=graph(C,P);}
-  const MC=o3=>{op=z.o.map(i=>o3[i]);A=at=AB[z.o.indexOf(0)];q.opts=op;mc=op.map((x,i)=>`${AB[i]}: ${x}`).join(' ');ah=`${A} <small>${o3[0]}</small>`;};
+  const MC=o3=>{op=z.o.map(i=>o3[i]);A=at=AB[z.o.indexOf(0)];q.opts=op;mc=op.map((x,i)=>`${AB[i]}: ${x}`).join(' ');ah=A;q.full=`${A}: ${o3[0]}`;};
   if(k==='ty'||k==='dc'||k==='pl'){
     var t=Math.sign(F.r)*(ab(F.r)>0.5);q.t=t;lead+='.';
     if(k==='pl'){lead=`The table shows ${C.xn} and ${C.yn} for ${P.length} ${C.who}.`;data=`${C.xl}: ${xs.join(', ')}. ${C.yl}: ${P.map(p=>p[1]).join(', ')}.`;ask='Plot the points on the scatter graph. What type of correlation does it show?';
@@ -84,7 +84,7 @@ function make(z){
   } else if(k==='es'){
     var e=w?F.mx+(v-F.my)/F.b:F.my+F.b*(v-F.mx),ax=w?C.X:C.Y,E=f(rv(e,ax.s)),M=`(${f(rv(F.mx,.1))}, ${f(rv(F.my,.1))})`,U=(w?C.xl:C.yl).match(/£1000s/);
     q.e=e;q.lo=mx(ax.a,rv(e-ax.s,ax.s));q.hi=rv(e+ax.s,ax.s);A=e;at=ah=`about ${E} (accept ${f(q.lo)} to ${f(q.hi)})`;
-    lead+=', with a line of best fit. The cross marks the mean point.';data+=` The line of best fit passes through the mean point ${M} with gradient ${f(rv(F.b,.1))}.`;pic=graph(C,P,{lb:[xa,xb]});
+    lead+=', with a line of best fit. The cross marks the mean point.';data+=` The line of best fit passes through the mean point ${M} with gradient ${f(+F.b.toPrecision(2))}.`;pic=graph(C,P,{lb:[xa,xb]});
     ask=`Use the line of best fit to estimate ${w?C.xn:C.yn} for ${C.at[w].replace('{v}',f(v))}.${U?' Give your answer in £1000s.':''}`;
     st.push(row('m','mean',`the line goes through the mean point ${M}, marked +`),row('x',w?'across':'up',`from ${f(v)} on the ${w?YL:XL} axis go ${w?'across':'up'} to the line`),
       row('c',w?'down':'across',`then ${w?'down':'across'} to the ${w?XL:YL} axis: about ${E}`),vis(graph(C,P,{lb:[xa,xb],gd:w?[e,v]:[v,e]})));fin('about '+E);
@@ -93,10 +93,10 @@ function make(z){
     st.push(row('x','data',`the data go from ${f(xa)} to ${f(xb)} on the ${XL} axis`),row('c',out?'outside':'inside',`${V} is ${out?'outside':'inside'} the range of the data`));
     if(out) st.push(row('p','careful','the pattern may not continue outside the data, so the estimate is unreliable'));
     if(k==='ie'){ask+='Is this interpolation or extrapolation?';A=at=ah=out?'extrapolation':'interpolation';fin(A);}
-    else{ask+='Why is this estimate unreliable?';MC([`${V} is outside the range of the data, so the pattern may not continue.`,'The line of best fit does not pass through (0, 0).',`There is no correlation between ${C.xn} and ${C.yn}.`]);fin(A);}
+    else{ask+='Why is this estimate unreliable?';MC([`${V} is outside the range of the data, so the pattern may not continue.`,'The line of best fit does not pass through (0, 0).',`There is no correlation between ${C.xn} and ${C.yn}.`]);fin(q.full);}
   } else if(k==='cc'){
     var c=CC[z.i];lead=CR(c[0]);ask='Which is the best explanation? Answer A, B or C.';MC(c.slice(1));
-    st.push(row('p','correlation','the two things change together'),row('x','not cause','correlation alone does not prove that one causes the other'),row('c','reason',c[1]));fin(A);
+    st.push(row('p','correlation','the two things change together'),row('x','not cause','correlation alone does not prove that one causes the other'),row('c','reason',c[1]));fin(q.full);
   }
   q.html=`<span class="ws-m wsc-q">${lead}${pic?`<span class="wsc-pic">${pic}</span>`:' '}${data?`<span class="wsc-sr">${data}</span>`:''}<b class="wsc-ask">${ask}</b>${op?`<span class="wsc-mc">${op.map((x,i)=>`<span><b>${AB[i]}</b> ${x}</span>`).join('')}</span>`:''}</span>`;
   Object.assign(q,{answer:A,text:[lead,data,ask,mc].filter(x=>x).join(' '),equation:true,steps:st,answerText:at,answerHtml:`<span class="ws-m wsc-a">${ah}</span>`});

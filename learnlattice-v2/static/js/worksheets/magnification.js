@@ -79,36 +79,36 @@ const SP={onion:['onion epidermis cell',2e5,3e5,1e4],cheek:['cheek cell',5e4,7e4
   bac:['bacterium',1e3,2e3,500],mito:['mitochondrion',800,1500,100],virus:['virus',80,150,10],ribo:['ribosome',20,30,5],
   flea:['flea',15e5,3e6,5e5],ant:['ant',3e6,8e6,5e5],aphid:['aphid',1e6,3e6,5e5],lady:['ladybird',4e6,8e6,1e6],daph:['water flea',1e6,3e6,5e5]};
 const nm=s=>SP[s][0],uOf=s=>SP[s][2]<1e3?'nm':'µm';
-const LM=[20,25,40,50,80,100,150,200,250,300,400,500,600,800,1000,1200,1500,2000],EM=[5e3,8e3,1e4,15e3,2e4,25e3,4e4,5e4,8e4,1e5,15e4,2e5,25e4,3e5,4e5,5e5];
+const LM=[20,25,40,50,80,100,150,200,250,300,400,500,600,800,1000,1200,1500],EM=[5e3,8e3,1e4,15e3,2e4,25e3,4e4,5e4,8e4,1e5,15e4,2e5,25e4,3e5,4e5,5e5];
 function make(z){
   var k=z.k,s=z.s,q={k,s},A,at='L',u='',st=[],h,d='',x=z;
   const fin=t=>st.push({k:'mg',html:`<span class="wmg-row wmg-fin"><span class="ws-m">${t}</span></span>`});
   const I=v=>sp('i',v),C=v=>sp('c',v),Mg=v=>sp('m',v);
   const conv=(nmv,a,b)=>{st.push(vis(lad(a,b)),row('c','convert',`${LU(nmv,a)} ${UL.indexOf(b)>UL.indexOf(a)?'× '+dec([Math.pow(1000,UL.indexOf(b)-UL.indexOf(a)),0]):'÷ '+dec([Math.pow(1000,UL.indexOf(a)-UL.indexOf(b)),0])} = ${LU(nmv,b)}`));};
   const msr=(i,b)=>st.push(row('r','measure',`the drawing of the ${nm(s)} is ${dec([i/MM,0])} mm long`+(b?`, the scale bar is ${b} mm long`:'')));
-  const doA=(i,m,ua)=>{conv(i,'mm',ua);st.push(vis(tri('A')),row('w','divide',`${LU(i,ua)} ÷ ${m} = ${LU(i/m,ua)}`));fin(`actual size = ${sp('c',LU(i/m,ua))}`);};
+  const doA=(i,m,ua)=>{conv(i,'mm',ua);st.push(vis(tri('A')),row('w','divide',`${LU(i,ua)} ÷ ${dec([m,0])} = ${LU(i/m,ua)}`));fin(`actual size = ${sp('c',LU(i/m,ua))}`);};
   const doM=(i,a,ua)=>{conv(i,'mm',ua);st.push(vis(tri('M')),row('w','divide',`${LU(i,ua)} ÷ ${LU(a,ua)} = ${dec([i/a,0])}`));};
   if(k==='mag'){ // bronze: both in mm
     var i=x.a*x.m;A=x.m;at='M';Object.assign(q,{I:i,a:x.a});
     h=`A drawing of ${an(nm(s))} is ${I(LU(i,'mm'))} long. The real ${nm(s)} is ${C(LU(x.a,'mm'))} long. What is the magnification of the drawing?`;
-    st.push(vis(tri('M')),row('u','same units','both lengths are in mm ✓'),row('w','divide',`${LU(i,'mm')} ÷ ${LU(x.a,'mm')} = ${x.m}`));
+    st.push(vis(tri('M')),row('u','same units','both lengths are in mm ✓'),row('w','divide',`${LU(i,'mm')} ÷ ${LU(x.a,'mm')} = ${dec([x.m,0])}`));
   } else if(k==='tot'||k==='obj'){
     var T=x.e*x.o;Object.assign(q,{e:x.e,o:x.o});at='M';
     if(k==='tot'){A=T;h=`A student looks at ${an(nm(s))} with a ${Mg(mx(x.e))} eyepiece lens and a ${Mg(mx(x.o))} objective lens. What is the total magnification?`;d=scope(x.e,x.o);
-      st.push(row('f','rule','total magnification = eyepiece × objective'),row('w','multiply',`${x.e} × ${x.o} = ${T}`));}
+      st.push(row('f','rule','total magnification = eyepiece × objective'),row('w','multiply',`${x.e} × ${x.o} = ${dec([T,0])}`));}
     else{A=x.o;h=`A microscope gives a total magnification of ${Mg(mx(T))}. The eyepiece lens is ${Mg(mx(x.e))}. What is the magnification of the objective lens?`;d=scope(x.e,0);
-      st.push(row('f','rule','total = eyepiece × objective, so objective = total ÷ eyepiece'),row('w','divide',`${T} ÷ ${x.e} = ${x.o}`));}
+      st.push(row('f','rule','total = eyepiece × objective, so objective = total ÷ eyepiece'),row('w','divide',`${dec([T,0])} ÷ ${x.e} = ${x.o}`));}
   } else if(k==='img'){
     var ua=uOf(s),iv=x.a*x.m;A=iv;u='mm';Object.assign(q,{a:x.a,m:x.m});
     h=`${an(nm(s)).replace(/^a/,'A')} is ${C(LU(x.a,ua))} long. It is magnified ${Mg(mx(x.m))}. How long is the image, in mm?`;
-    conv(x.a,ua,'mm');st.push(vis(tri('I')),row('w','multiply',`${LU(x.a,'mm')} × ${x.m} = ${LU(iv,'mm')}`));
+    conv(x.a,ua,'mm');st.push(vis(tri('I')),row('w','multiply',`${LU(x.a,'mm')} × ${dec([x.m,0])} = ${LU(iv,'mm')}`));
   } else if(k==='act'||k==='ema'||k==='tota'){
     var i2=x.a*x.m;u=x.u||uOf(s);A=x.a;Object.assign(q,{I:i2,m:x.m});
     var ms=x.sf?Mg('×'+sfT(V(x.m,0))):Mg(mx(x.m));
     if(k==='act') h=`The image of ${an(nm(s))} is ${I(LU(i2,'mm'))} long. The magnification is ${ms}. What is the actual length of the ${nm(s)}, in ${u}?`;
     else if(k==='ema') h=`In an electron micrograph, ${an(nm(s))} is ${I(LU(i2,'mm'))} long. The magnification is ${ms}. What is its actual length, in ${u}?`;
     else{Object.assign(q,{e:x.e,o:x.o});h=`${an(nm(s)).replace(/^a/,'A')} is viewed with a ${Mg(mx(x.e))} eyepiece and a ${Mg(mx(x.o))} objective lens. Its image is ${I(LU(i2,'mm'))} long. What is its actual length, in ${u}?`;
-      st.push(row('f','total',`magnification = eyepiece × objective = ${x.e} × ${x.o} = ${x.m}`));}
+      st.push(row('f','total',`magnification = eyepiece × objective = ${x.e} × ${x.o} = ${dec([x.m,0])}`));}
     if(x.sf) st.push(row('f','power of 10',`${sfT(V(x.m,0))} = ${dec([x.m,0])}`));
     doA(i2,x.m,u);
   } else if(k==='magx'||k==='emm'){

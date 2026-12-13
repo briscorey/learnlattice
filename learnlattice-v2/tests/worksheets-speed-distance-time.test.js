@@ -40,7 +40,7 @@ function txt(a) {
 const N = '(\\d+(?:\\.\\d+)?(?:/\\d+)?)';
 const num = s => s.includes('/') ? Q(+s.split('/')[0], +s.split('/')[1]) : dec(s);
 // believable top speeds, in m/s
-const TOP = { cyclist: 20, runner: 10, swimmer: 2.5, car: 40, bus: 25, train: 70, plane: 260, ferry: 20, 'toy car': 2 };
+const TOP = { cyclist: 12, runner: 9, swimmer: 2.5, car: 35, bus: 25, train: 70, plane: 260, ferry: 20, 'toy car': 2 };
 const KMH = Q(5, 18), MIN = 60, HR = 3600;
 const toMS = (v, u) => u === 'km/h' ? mul(v, KMH) : u === 'cm/s' ? mul(v, Q(1, 100)) : v;
 

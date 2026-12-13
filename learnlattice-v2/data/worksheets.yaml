@@ -455,7 +455,7 @@ skills:
     icon: atom
     job: "count protons, neutrons and electrons"
     grades: "Grades 7–9"
-    tags: ["MYP Sciences Years 2–4", "GCSE Chemistry", "NGSS MS-PS1-1, HS-PS1-1"]
+    tags: ["MYP Sciences Years 2–4", "GCSE Chemistry", "NGSS HS-PS1-1"]
     blurb: "From ²³₁₁Na to Mg²⁺ and chlorine's 35.5: particle counts, electron arrangements drawn as Bohr diagrams, isotopes, ions and relative atomic mass, protons red, neutrons amber, electrons blue."
     sample: "²³₁₁Na: 11 protons, 12 neutrons, 11 electrons"
     levels: ["Particles from nuclide notation", "Bohr diagrams, group and period, isotopes", "Ions and relative atomic mass"]
@@ -499,7 +499,7 @@ skills:
     icon: flask
     job: "work out density, mass and volume"
     grades: "Grades 6–8"
-    tags: ["MYP Years 1–3", "GCSE Physics", "NGSS MS-PS1-2"]
+    tags: ["MYP Years 1–3", "GCSE Physics", "NGSS PS1.A"]
     blurb: "Blocks on a balance, cuboids, measuring cylinders and beakers drawn in colour: density = mass ÷ volume, float or sink, rearranging, kg/m³ and which material is it."
     sample: "60 g ÷ 24 cm³ = 2.5 g/cm³"
     levels: ["Mass ÷ volume, float or sink", "Rearranging, cuboids, displacement", "kg/m³, identify it, other liquids"]

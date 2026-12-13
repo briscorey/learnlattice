@@ -95,7 +95,7 @@ function readQ(t) {
     return { kind: 'iar', Z, c, want: arrOf(Z - c) };
   }
   if ((m = t.match(/^An ion has (\d+) protons? and (\d+) electrons?\. Write its symbol with its charge\.$/))) { const Z = +m[1], c = Z - +m[2]; return { kind: 'iid', Z, c, want: ionText(Z, c) }; }
-  if ((m = t.match(/^(.+) has (two|three) isotopes: (.+)\. Work out the relative atomic mass of (.+) to 1 decimal place\.$/))) {
+  if ((m = t.match(/^(.+) has (two|three) isotopes: (.+)\. Use the mass numbers to work out the relative atomic mass of (.+) to 1 decimal place\.$/))) {
     const parts = m[3].split(/, | and /).map(p => p.match(/^(\d+)% (?:([a-z]+)|X)-(\d+)$/));
     if (parts.some(p => !p)) throw new Error('isotopes: ' + t);
     const l = parts.map(p => [+p[3], +p[1]]), name = parts[0][2];
@@ -265,7 +265,7 @@ q = mk({ k: 'iar', Z: 17, c: -1 }); ok(q.text === 'Write the electron arrangemen
 q = mk({ k: 'iar', Z: 11, c: 1 }); ok(q.answerText === '2,8' && /neon/.test(q.steps.map(x => L.stepHtml(x)).join('')), 'example: Na⁺ 2,8 like neon');
 q = mk({ k: 'iid', Z: 11, c: 1 }); ok(q.answerText === 'Na⁺' && q.check('Na+').correct && q.check('na+').correct, 'example: Na⁺'); hint(q, 'Na-', /lost electrons/, 'sign');
 q = mk({ k: 'ram', Z: 17, l: [[35, 75], [37, 25]] });
-ok(q.text === 'Chlorine has two isotopes: 75% chlorine-35 and 25% chlorine-37. Work out the relative atomic mass of chlorine to 1 decimal place.' && q.answerText === '35.5', 'example: chlorine 35.5');
+ok(q.text === 'Chlorine has two isotopes: 75% chlorine-35 and 25% chlorine-37. Use the mass numbers to work out the relative atomic mass of chlorine to 1 decimal place.' && q.answerText === '35.5', 'example: chlorine 35.5');
 hint(q, '36', /plain average/, 'mean'); hint(q, '3550', /divide the total by 100/, 'no ÷ 100');
 q = mk({ k: 'ram', Z: 29, l: [[63, 69], [65, 31]] }); ok(q.answerText === '63.6' && q.check('63.62').correct, 'example: copper 63.6');
 q = mk({ k: 'ram', Z: 12, l: [[24, 79], [25, 10], [26, 11]] }); ok(q.answerText === '24.3', 'example: magnesium 24.3');

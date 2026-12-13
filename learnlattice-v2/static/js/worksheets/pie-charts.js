@@ -32,25 +32,25 @@ const tab=(hd,rs,h,foot)=>`<span class="wpc-tb" style="--c:${hd.length}" aria-hi
 const sw=(i,n)=>`<span class="wpc-sw wpc-c${i}">${n}</span>`;
 function make(z){
 var cx=CX[z.c],u=cx[1],u1=cx[2],nm=cx[3],q={k:z.k,z},A,T,st=[],lead,data='',ask,pic='';
-const H=(a,h)=>vis(fig(a,nm,{lab:1,hl:h})),D=N=>cx[0].replace('{N}',N==null?'a group of '+u:N==='the'?'the '+u:N+' '+u),deg=x=>x+'°';
+const H=(a,h)=>vis(fig(a,nm,{lab:1,hl:h})),ch=v=>z.c?'chose '+v:'said they '+(v==='walk'?v:'travel by '+v),D=N=>cx[0].replace('{N}',N==null?'a group of '+u:N==='the'?'the '+u:N+' '+u),deg=x=>x+'°';
 const angs=(a,qi)=>'Angles: '+lst(a.map((x,i)=>nm[i]+' '+(i===qi?'?':deg(x))))+'.';
 nm=q.nm=nm.slice(0,(z.a||z.f||z.p||z.fa).length);var i=z.i,c=nm[i];
 if(/^(frac|pct|big|small|freq|fa)$/.test(z.k)){
 var a=z.a,ai=a[i],N=z.N;lead=`The pie chart shows ${D(N)}.`;data=angs(a);
 pic=fig(a,nm,{lab:!/big|small/.test(z.k)});
-if(z.k==='frac'){T='fr';A=F(ai,360);ask=`What fraction of the ${u} chose ${c}?`;
+if(z.k==='frac'){T='fr';A=F(ai,360);ask=`What fraction of the ${u} ${ch(c)}?`;
 st.push(H(a,i),row('o','fraction',`${sw(i,c)} is ${ai}° out of 360°: ${ai}/360`));
 st.push(row('a','simplify',A[1]===360?'it does not simplify':`${ai}/360 = ${ft(A)} (divide both by ${ai/A[0]})`));}
-else if(z.k==='pct'){T='pct';A=F(ai*100,360);if(A[1]>1) return null;ask=`What percentage of the ${u} chose ${c}?`;var fq=F(ai,360);
+else if(z.k==='pct'){T='pct';A=F(ai*100,360);if(A[1]>1) return null;ask=`What percentage of the ${u} ${ch(c)}?`;var fq=F(ai,360);
 st.push(H(a,i),row('o','fraction',`${ai}/360 = ${ft(fq)}`),row('a','× 100',`${ft(fq)} × 100 = ${A[0]}%`));}
 else if(z.k==='big'||z.k==='small'){T='nm';var b=z.k==='big',v=b?Math.max(...a):Math.min(...a);if(a.filter(x=>x===v).length>1) return null;i=a.indexOf(v);c=nm[i];A=c;
 ask=`Which choice was the ${b?'most':'least'} popular?`;
 st.push(H(a,i),row('o',b?'biggest':'smallest',`the ${b?'biggest':'smallest'} sector is ${sw(i,c)}: ${v}°`));}
-else{T='n';var f=ai*N/360;if(f%1) return null;A=F(f);ask=`How many ${u} chose ${c}?`;var per=360/N;
+else{T='n';var f=ai*N/360;if(f%1) return null;A=F(f);ask=`How many ${u} ${ch(c)}?`;var per=360/N;
 st.push(H(a,i));
 st.push(row('o','one',`${N} ${u} share 360°: 360° ÷ ${N} = ${per}° for each ${u1}`),row('d','÷ '+per,`${ai}° ÷ ${per}° = ${f}`));}
 } else if(z.k==='per'||z.k==='ang'){
-var fs=z.f,N2=S(fs),pr=360/N2;T='deg';lead=`The table shows ${D('the')}.`;data='Frequencies: '+lst(fs.map((x,j)=>nm[j]+' '+x))+'.';
+var fs=z.f,N2=S(fs),pr=360/N2;T='deg';lead=`The table shows ${D()}.`;data='Frequencies: '+lst(fs.map((x,j)=>nm[j]+' '+x))+'.';
 pic=tab([CH,'frequency'],fs.map((x,j)=>[sw(j,nm[j]),x]));
 st.push(row('s','total',`${fs.join(' + ')} = ${N2} ${u}`),row('d','one',`360° ÷ ${N2} = ${pr}° for each ${u1}`));
 if(z.k==='per'){A=F(pr);ask=`A pie chart is drawn. How many degrees stand for one ${u1}?`;}
@@ -61,7 +61,7 @@ var a3=z.a,kn=a3.filter((x,j)=>j!==i);T='deg';A=F(a3[i]);lead=`The pie chart sho
 pic=fig(a3,nm,{lab:1,q:i});
 st.push(row('o','full turn','the angles in a pie chart add up to 360°'),row('s','known',`${kn.join(' + ')} = ${S(kn)}°`),row('d','360 −',`360° − ${S(kn)}° = ${a3[i]}°`),H(a3,i));
 } else if(z.k==='tba'||z.k==='tbf'){
-var f4=z.f,p4=z.per,j=z.j,m=z.m,ang=x=>x*p4;lead=`A pie chart is being drawn of ${D('the')}.`;
+var f4=z.f,p4=z.per,j=z.j,m=z.m,ang=x=>x*p4;lead=`A pie chart is being drawn of ${D()}.`;
 data='Frequencies and angles: '+lst(f4.map((x,t)=>`${nm[t]} ${t===m?'?':x} and ${t===i?'?':deg(ang(x))}`))+'.';
 pic=tab(TH,f4.map((x,t)=>[sw(t,nm[t]),t===m?'?':x,t===i?'?':deg(ang(x))]));
 st.push(row('o','one',`${nm[j]}: ${deg(ang(f4[j]))} ÷ ${f4[j]} = ${p4}° for each ${u1}`));
@@ -73,18 +73,18 @@ var sc=SCH[z.s],Ns=[S(z.fa),S(z.fb)],Fs=[z.fa,z.fb],As=Fs.map((g,t)=>g.map(x=>x*
 if(fi[0]===fi[1]) return null;var mo=fi[0]>fi[1]?0:1;
 lead=`The pie charts show ${D('the')} at two schools.`;data=[0,1].map(t=>`${sc[t]} has ${Ns[t]} ${u}: `+lst(As[t].map((x,j)=>nm[j]+' '+deg(x)))).join('. ')+'.';
 pic=`<span class="wpc-two">${J([0,1].map(t=>fig(As[t],nm,{lab:1},`${sc[t]}: ${Ns[t]} ${u}`)))}</span>${key(nm)}`;
-[0,1].forEach(t=>{var pp=360/Ns[t];st.push(row(t?'m':'s',sc[t],`360° ÷ ${Ns[t]} = ${pp}° each, so ${As[t][i]}° ÷ ${pp}° = ${fi[t]} ${u} chose ${c}`));});
+[0,1].forEach(t=>{var pp=360/Ns[t];st.push(row(t?'m':'s',sc[t],`360° ÷ ${Ns[t]} = ${pp}° each, so ${As[t][i]}° ÷ ${pp}° = ${fi[t]} ${u} ${ch(c)}`));});
 st.push(vis(`<span class="wpc-two">${J([0,1].map(t=>fig(As[t],nm,{lab:1,hl:i},`${sc[t]}: ${fi[t]} of ${Ns[t]}`)))}</span>`));
 if(As[0][i]>As[1][i]!==(mo===0)) st.push(row('o','careful',`the bigger sector is at ${sc[1-mo]}, but ${sc[mo]} has more ${u}: a sector is a share of its own total`));
-if(z.k==='cmpw'){T='nm';A=sc[mo];ask=`Which school had more ${u} who chose ${c}?`;st.push(row('a','compare',`${fi[mo]} > ${fi[1-mo]}`));}
-else{T='n';A=F(fi[mo]-fi[1-mo]);ask=`How many more ${u} chose ${c} at ${sc[mo]} than at ${sc[1-mo]}?`;st.push(row('d','difference',`${fi[mo]} − ${fi[1-mo]} = ${A[0]}`));}
+if(z.k==='cmpw'){T='nm';A=sc[mo];ask=`Which school had more ${u} who ${ch(c)}?`;st.push(row('a','compare',`${fi[mo]} > ${fi[1-mo]}`));}
+else{T='n';A=F(fi[mo]-fi[1-mo]);ask=`How many more ${u} ${ch(c)} at ${sc[mo]} than at ${sc[1-mo]}?`;st.push(row('d','difference',`${fi[mo]} − ${fi[1-mo]} = ${A[0]}`));}
 } else if(z.k==='ft'||z.k==='fb'){
-var f5=z.f,N5=S(f5),p5=360/N5,a5=f5.map(x=>x*p5),j5=z.j;T='n';lead=`The pie chart shows ${D('the')}.`;data=angs(a5);pic=fig(a5,nm,{lab:1});
+var f5=z.f,N5=S(f5),p5=360/N5,a5=f5.map(x=>x*p5),j5=z.j;T='n';lead=`The pie chart shows ${D()}.`;data=angs(a5);pic=fig(a5,nm,{lab:1});
 st.push(row('o','one',`${a5[i]}° stands for ${f5[i]}: ${a5[i]}° ÷ ${f5[i]} = ${p5}° for each ${u1}`));
 if(z.k==='ft'){A=F(N5);ask=`The ${c} sector stands for ${f5[i]} ${u}. How many ${u} are there altogether?`;st.push(row('d','360 ÷',`360° ÷ ${p5}° = ${N5}`));}
-else{A=F(f5[j5]);ask=`The ${c} sector stands for ${f5[i]} ${u}. How many ${u} chose ${nm[j5]}?`;st.push(row('d','÷ '+p5,`${nm[j5]}: ${a5[j5]}° ÷ ${p5}° = ${f5[j5]}`),H(a5,j5));}
+else{A=F(f5[j5]);ask=`The ${c} sector stands for ${f5[i]} ${u}. How many ${u} ${ch(nm[j5])}?`;st.push(row('d','÷ '+p5,`${nm[j5]}: ${a5[j5]}° ÷ ${p5}° = ${f5[j5]}`),H(a5,j5));}
 } else { // pa: percentages to an angle
-var ps=z.p;T='deg';A=F(ps[i]*18/5);if(A[1]>1) return null;lead=`The table shows ${D('the')} as percentages.`;data='Percentages: '+lst(ps.map((x,t)=>nm[t]+' '+x+'%'))+'.';
+var ps=z.p;T='deg';A=F(ps[i]*18/5);if(A[1]>1) return null;lead=`The table shows ${D()} as percentages.`;data='Percentages: '+lst(ps.map((x,t)=>nm[t]+' '+x+'%'))+'.';
 ask=`A pie chart is drawn. Work out the angle for ${c}.`;pic=tab([CH,'percentage'],ps.map((x,t)=>[sw(t,nm[t]),x+'%']));
 st.push(row('o','1%','100% is the whole 360°, so 1% is 360° ÷ 100 = 3.6°'),row('a','× '+ps[i],`${ps[i]} × 3.6° = ${A[0]}°`),H(ps.map(x=>x*18/5),i));
 }

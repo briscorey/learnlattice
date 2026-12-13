@@ -220,8 +220,9 @@ var levels={
       o=r.pick(hg?[['aluminium block','al','2.7',2,40],['iron nail','fe','7.87',1,4],['copper coin','cu','8.96',1,3],['gold ring','au','19.3',1,2],['steel bolt','mt','7.8',1,5]]:
         [['piece of cork','ck','0.24',4,40],['oak block','wd','0.75',10,90],['ice cube','ic','0.92',5,30],['candle','wx','0.9',20,80],['plastic toy','pl',r.pick(['0.95','1.05','1.1','1.2','1.4']),5,60],['aluminium block','al','2.7',2,40]]),
       V=r.int(o[3],o[4]);return {k:'liq',nm:o[0],c:o[1],lq,V:''+V,m:dt(mul(Q(o[2]),F(V)))};}),
-    W(2,r=>{var m=r.pick(TB.filter(x=>/oak|alu|iron|copper|ice/.test(x[0]))),a=r.int(2,20),b=r.int(2,10),h=r.int(2,10),g=mul(Q(m[2]),F(a*b*h));
-      return {k:'mix',nm:r.pick(['bar','block','slab','brick']),c:m[1],a:''+a,b:''+b,h:''+h,m:dt(div(g,K)),ku:r()<.35};})
+    W(2,r=>{var m=r.pick(TB.filter(x=>/oak|alu|iron|copper|ice/.test(x[0]))),a,b,h,g,t=0; // a whole number of grams: at most 3 d.p. in kg
+      do{a=r.int(2,20);b=r.int(2,10);h=r.int(2,10);g=mul(Q(m[2]),F(a*b*h));}while(g[1]>1&&++t<40);
+      return g[1]>1?null:{k:'mix',nm:r.pick(['bar','block','slab']),c:m[1],a:''+a,b:''+b,h:''+h,m:dt(div(g,K)),ku:r()<.35};})
   ]}
 };
 L.register({

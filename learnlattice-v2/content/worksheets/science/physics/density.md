@@ -18,7 +18,7 @@ curriculum:
   - label: "GCSE"
     value: "Physics and Combined Science, particle model of matter: density = mass ÷ volume (ρ = m/V) in kg/m³ and g/cm³, and the density required practical (regular solids from their sides, irregular solids by displacement)"
   - label: "NGSS"
-    value: "MS-PS1-2 (density as a characteristic property of a substance, used to identify it) and the middle school practices of using mathematics and computational thinking"
+    value: "Disciplinary core idea PS1.A: each pure substance has characteristic physical properties, such as density, that can identify it (density is also named in the assessment boundary of MS-PS1-2), and the practice of using mathematics and computational thinking"
   - label: "Levels"
     value: "Bronze density = mass ÷ volume with whole numbers, will it float in water; silver mass and volume from the density, the volume of a cuboid from its sides, volume by displacement; gold kg/m³ and g/cm³, which material is it (a table of real densities), floating and sinking in other liquids, mixed units"
 related:

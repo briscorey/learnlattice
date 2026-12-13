@@ -218,7 +218,7 @@ for (const level of L.LEVELS) {
         if (/^[ABC]$/.test(A)) for (const w of 'ABC'.replace(A, '')) H(w, kind === 'cc' ? /does not prove/ : kind === 'wy' ? /pattern|where the data/ : /The points/, 'wrong letter');
         if (kind === 'rd' && q._other !== +A) H(String(q._other), /other axis/, 'the other coordinate');
         if (kind === 'ct' && q._below !== +A) H(String(q._below), /below|left/, 'counted the other side');
-        if (kind === 'ol') { const [x, y] = A.slice(1, -1).split(', '); if (x !== y) H(`(${y}, ${x})`, /across first/, 'swapped'); const p = P.find(p => `(${p.x}, ${p.y})` !== A); H(`(${p.x}, ${p.y})`, /follows the pattern/, 'a point on the pattern'); }
+        if (kind === 'ol') { const [x, y] = A.slice(1, -1).split(', '); if (x !== y) H(`(${y}, ${x})`, /across first/, 'swapped'); const p = P.find(p => `(${p.x}, ${p.y})` !== A && `(${p.y}, ${p.x})` !== A); H(`(${p.x}, ${p.y})`, /follows the pattern/, 'a point on the pattern'); }
         if (kind === 'es') { H(String(+(q._lo - 0.5 * q._step).toFixed(2)), /to the line/, 'too low'); H(String(+(q._hi + 0.5 * q._step).toFixed(2)), /to the line/, 'too high'); }
         if (kind === 'ie') H(A === 'interpolation' ? 'extrapolation' : 'interpolation', /inside or outside/, 'swapped');
         for (const w of ['', 'banana', '1, 2, 3', 'positive and negative', 'D']) { const r = q.check(w); ok(!r.correct && typeof r.feedback === 'string' && r.feedback.length > 3, `reject: "${w}" accepted: ${tag}`); }

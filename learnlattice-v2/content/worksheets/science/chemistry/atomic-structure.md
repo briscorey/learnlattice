@@ -18,7 +18,7 @@ curriculum:
   - label: "GCSE"
     value: "Chemistry 4.1.1 (AQA; the same content in other boards): relative charges and masses of protons, neutrons and electrons, atomic number and mass number, isotopes, relative atomic mass from abundances, and the electronic structure of the first 20 elements; KS3 chemistry: atoms, elements and the periodic table"
   - label: "NGSS"
-    value: "MS-PS1-1 (models of atomic composition) for bronze; HS-PS1-1 (the periodic table as a model: patterns of electrons in the outer shell) for silver and the gold ions"
+    value: "Builds towards HS-PS1-1 (the periodic table as a model: patterns of electrons in the outer shell), which silver and the gold ions practise; bronze extends the middle school idea of atoms as particles (PS1.A)"
   - label: "Levels"
     value: "Bronze protons, neutrons and electrons from nuclide notation, the element from its atomic number, the mass number from protons and neutrons; silver electron arrangements of elements 1 to 20 as Bohr diagrams, naming an element from its Bohr diagram, group and period, isotopes; gold ions (particles, electron arrangement, symbol and charge) and relative atomic mass from isotope abundances"
 related:

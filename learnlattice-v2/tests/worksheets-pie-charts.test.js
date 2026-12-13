@@ -39,13 +39,13 @@ function readQ(t) {
     const lead = m[1], P = pairs(m[2], '°'), ask = m[3], nm = P.map(p => p.n), a = P.map(p => p.v), N = (lead.match(/ (\d+) [a-z]+/) || [])[1];
     const idx = n => { const i = nm.indexOf(n); if (i < 0) throw new Error('no sector ' + n); return i; };
     let k;
-    if ((k = ask.match(/^What fraction of the ([a-z]+) chose ([a-z]+)\?$/))) return { kind: 'frac', nm, a, want: fracText(a[idx(k[2])], 360), i: idx(k[2]) };
-    if ((k = ask.match(/^What percentage of the ([a-z]+) chose ([a-z]+)\?$/))) { const v = a[idx(k[2])] * 100; ok(v % 360 === 0, 'pct: the percentage is not whole: ' + t); return { kind: 'pct', nm, a, want: v / 360 + '%', i: idx(k[2]) }; }
+    if ((k = ask.match(/^What fraction of the ([a-z]+) (?:chose |said they (?:travel by )?)([a-z]+)\?$/))) return { kind: 'frac', nm, a, want: fracText(a[idx(k[2])], 360), i: idx(k[2]) };
+    if ((k = ask.match(/^What percentage of the ([a-z]+) (?:chose |said they (?:travel by )?)([a-z]+)\?$/))) { const v = a[idx(k[2])] * 100; ok(v % 360 === 0, 'pct: the percentage is not whole: ' + t); return { kind: 'pct', nm, a, want: v / 360 + '%', i: idx(k[2]) }; }
     if ((k = ask.match(/^Which choice was the (most|least) popular\?$/))) {
       const v = k[1] === 'most' ? Math.max(...a) : Math.min(...a); ok(a.filter(x => x === v).length === 1, 'tie: two sectors share the ' + k[1] + ' popular: ' + t);
       return { kind: k[1] === 'most' ? 'big' : 'small', nm, a, want: nm[a.indexOf(v)], i: a.indexOf(v), noLab: true };
     }
-    if ((k = ask.match(/^How many ([a-z]+) chose ([a-z]+)\?$/)) && N) {
+    if ((k = ask.match(/^How many ([a-z]+) (?:chose |said they (?:travel by )?)([a-z]+)\?$/)) && N) {
       const i = idx(k[2]); ok(a.every(x => x * N % 360 === 0), 'freq: a sector is not a whole number of ' + k[1] + ': ' + t);
       return { kind: 'freq', nm, a, N: +N, want: String(a[i] * N / 360), i };
     }
@@ -54,7 +54,7 @@ function readQ(t) {
       const v = 360 - sum(a.filter(x => x !== null)); const full = a.slice(); full[i] = v;
       return { kind: 'missa', nm, a: full, q: i, want: v + '°', i };
     }
-    if ((k = ask.match(/^The ([a-z]+) sector stands for (\d+) ([a-z]+)\. How many ([a-z]+) (are there altogether|chose ([a-z]+))\?$/))) {
+    if ((k = ask.match(/^The ([a-z]+) sector stands for (\d+) ([a-z]+)\. How many ([a-z]+) (are there altogether|(?:chose |said they (?:travel by )?)([a-z]+))\?$/))) {
       const i = idx(k[1]), f = +k[2]; ok(a[i] % f === 0 && 360 % (a[i] / f) === 0, 'ft: the angle for one is not whole: ' + t);
       const each = a[i] / f;
       ok(a.every(x => x % each === 0), 'ft: another sector is not a whole number: ' + t);
@@ -80,7 +80,7 @@ function readQ(t) {
     ok(r.f === null && Number.isInteger(r.a / each), 'tb: the frequency is not whole: ' + t);
     return { kind: 'tbf', nm: R.map(x => x.n), want: String(r.a / each), i, f: fa, each };
   }
-  if ((m = t.match(/^The pie charts show (.+?) at two schools\. (.+?) has (\d+) students: (.+?)\. (.+?) has (\d+) students: (.+?)\. (Which school had more students who chose ([a-z]+)\?|How many more students chose ([a-z]+) at (.+?) than at (.+?)\?)$/))) {
+  if ((m = t.match(/^The pie charts show (.+?) at two schools\. (.+?) has (\d+) students: (.+?)\. (.+?) has (\d+) students: (.+?)\. (Which school had more students who (?:chose |said they (?:travel by )?)([a-z]+)\?|How many more students (?:chose |said they (?:travel by )?)([a-z]+) at (.+?) than at (.+?)\?)$/))) {
     const sc = [m[2], m[5]], Ns = [+m[3], +m[6]], P = [pairs(m[4], '°'), pairs(m[7], '°')], nm = P[0].map(p => p.n);
     ok(P[1].map(p => p.n).join() === nm.join(), 'cmp: the two charts have different categories: ' + t);
     const A = P.map(p => p.map(x => x.v)), c = m[9] || m[10], i = nm.indexOf(c);
@@ -252,7 +252,7 @@ let q, r;
 const hint = (qq, a, re, msg) => { r = qq.check(a); ok(!r.correct && re.test(strip(r.feedback)), `hint: ${qq.text} "${a}" ${msg} (got: ${strip(r.feedback || '')})`); };
 // Example 1 (bronze): 120 students: walk 90°, bus 135°, car 135° -> walk is 1/4, 25%, 30 students
 q = mk({ k: 'frac', c: 0, a: [90, 135, 135], i: 0 });
-ok(q.text === 'The pie chart shows how a group of students travel to school. Angles: walk 90°, bus 135°, car 135°. What fraction of the students chose walk?' && q.answerText === '1/4', 'example 1: walk is 1/4');
+ok(q.text === 'The pie chart shows how a group of students travel to school. Angles: walk 90°, bus 135°, car 135°. What fraction of the students said they walk?' && q.answerText === '1/4', 'example 1: walk is 1/4');
 hint(q, '90', /angle/, 'the angle'); hint(q, '90/360', /simplify/, 'unsimplified');
 hint(q, '0.25', /fraction/, 'a decimal'); hint(q, '25%', /fraction/, 'a percentage');
 for (const a of ['1/4', ' 1 / 4 ']) ok(q.check(a).correct, `accept: example 1 "${a}"`);
@@ -270,7 +270,7 @@ hint(q, 'car', /biggest/, 'another sector'); r = q.check('plane'); ok(!r.correct
 ok(mk({ k: 'big', c: 0, a: [150, 150, 60], i: 0 }) === null, 'big: never asked with a tie');
 // Example 2 (silver): frequencies 5, 8, 11, 6 (30 students): 12° each, bus 96°
 q = mk({ k: 'ang', c: 0, f: [5, 8, 11, 6], i: 1 });
-ok(q.text === 'The table shows how the students travel to school. Frequencies: walk 5, bus 8, car 11, bike 6. A pie chart is drawn. Work out the angle for bus.' && q.answerText === '96°', 'example 2: bus 96°');
+ok(q.text === 'The table shows how a group of students travel to school. Frequencies: walk 5, bus 8, car 11, bike 6. A pie chart is drawn. Work out the angle for bus.' && q.answerText === '96°', 'example 2: bus 96°');
 hint(q, '8', /frequency/, 'the frequency'); hint(q, '12', /angle for one/, 'angle for one'); hint(q, '30', /total/, 'the total');
 q = mk({ k: 'ang', c: 0, f: [5, 8, 15, 12], i: 1 }); hint(q, '20', /percentage/, '8/40 × 100');
 q = mk({ k: 'per', c: 0, f: [5, 8, 11, 6], i: 0 }); ok(q.answerText === '12°', 'example 2: 12° each');

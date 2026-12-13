@@ -140,8 +140,9 @@ function make(z){
     slips=[[dV,'That is the change in volume. Divide it by the time taken.'],[G.v[b1]/G.t[b1],`Use the change in volume between ${G.t[a1]} s and ${G.t[b1]} s.`],[dT/dV,'Rate = change in volume ÷ time, not time ÷ volume.']];hint='Rate = change in volume ÷ time taken.';q.rnd=!ex(dV,dT,2);
   }
   if(num){at=(q.pm?'±':'')+fx(A,dp);q.A=A/P(dp);q.dp=dp;q.u=q.pct?/^(%|per ?cent)$/:k==='rate'?/^cm(³|3|\^3)\/s$/:X.du[0];}
-  ah=`<span class="ws-m wpd-a">${at}</span>`+(q.an?' '+q.an[1]:'')+(q.gr?`<span class="wpd-kg">${q.gr}</span>`:'');
-  fin(`${{mean:'mean',range:'range',anom:'anomaly',anmean:'mean without the anomaly',pc:'percentage '+(q.neg?'decrease':'increase'),perr:'percentage error',unc:'uncertainty',sf:'mean',rate:'rate'}[k]||'answer'} = <b class="wpd-v">${at}${q.pct?'%':k==='rate'?' cm³/s':''}</b>`);
+  var un=num?q.pct?'%':k==='rate'?' cm³/s':X.du?' '+X.du[1]:'':'';
+  ah=`<span class="ws-m wpd-a">${at}${un}</span>`+(q.an?' '+q.an[1]:'')+(q.gr?`<span class="wpd-kg">${q.gr}</span>`:'');
+  fin(`${{mean:'mean',range:'range',anom:'anomaly',anmean:'mean without the anomaly',pc:'percentage '+(q.neg?'decrease':'increase'),perr:'percentage error',unc:'uncertainty',sf:'mean',rate:'rate'}[k]||'answer'} = <b class="wpd-v">${at}${un}</b>`);
   txt=[lead,dt,ask].join(' ');
   q.html=`<span class="ws-m wpd-q">${lead}<span class="wpd-pic">${pic}</span><span class="wpd-sr">${dt}</span><b class="wpd-ask">${ask}</b></span><span class="wpd-al">Answer</span>`;
   Object.assign(q,{unitGuard:true,text:txt,equation:true,steps:st,answerText:at,answerHtml:ah,slips,hint:q.hint||hint});

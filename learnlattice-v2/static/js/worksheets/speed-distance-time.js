@@ -67,7 +67,7 @@ function journey(r,sys,n,stop){
 }
 // who could make this journey: the fastest section decides
 function whoFor(J,r){
-  var mx=Math.max(...secs(J).map(s=>qv(spd(J,s)))),T2=J.tu==='min'?[[30,['cyclist','bus']],[60,['bus','car']],[120,['car']],[240,['train']]]:[[2,['swimmer','toy']],[9,['runner']],[15,['cyclist']],[35,['car']]];
+  var mx=Math.max(...secs(J).map(s=>qv(spd(J,s)))),T2=J.tu==='min'?[[30,['cyclist','bus']],[60,['bus','car']],[120,['car']],[240,['train']]]:[[2,['swimmer','toy']],[9,['runner']],[12,['cyclist']],[35,['car']]];
   for(var i=0;i<T2.length;i++) if(mx<=T2[i][0]) return WHO[r.pick(T2[i][1])];
   return null;
 }
@@ -193,7 +193,7 @@ var levels={
     W(2,r=>{var o=pickWho(r,'ms');return {k:'ds',sys:'ms',w:o.w,s:Q(o.s),t:Q(r.int(2,12)*5)};}),
     W(3,r=>{var ms=r()<0.5,o=pickWho(r,ms?'ms':'kmh');return {k:'tm',sys:ms?'ms':'kmh',w:o.w,s:Q(o.s),t:ms?Q(r.int(2,12)*5):r()<0.6?Q(r.int(2,5)):Q(r.int(1,5)*2+1,2)};}),
     W(3,r=>{var o=pickWho(r,'kmh'),m=r.pick(o.s>200?[15,20,30,45,90]:[6,10,12,15,20,30,40,45,90]),d=Q(o.s*m,60);return nice(d)&&qv(d)>=1?{k:'mn',w:o.w,s:o.s,m,ask:r()<0.5?'d':'s'}:null;}),
-    W(2,r=>{var ms=r.pick([5,10,15,20,25,30,35,40,12.5,2.5,7.5]),w=r()<0.5?null:ms<=9?WHO.runner:ms<=20?WHO.cyclist:ms>=10?WHO.car:null;return {k:'cv',ms:F(ms*2,2),to:r()<0.5?'ms':'kh',w};})
+    W(2,r=>{var ms=r.pick([5,10,15,20,25,30,35,40,12.5,2.5,7.5]),w=r()<0.5?null:ms<=9?WHO.runner:ms<=12?WHO.cyclist:ms<=35?WHO.car:null;return {k:'cv',ms:F(ms*2,2),to:r()<0.5?'ms':'kh',w};})
   ]},
   gold:{label:'Gold',templates:[
     W(3,r=>{var n=r.int(3,4),z=gj(r,n,r.int(0,n-1),'gs');if(!z) return null;var S=secs(z.J),i=r.pick(S.map((s,i)=>i).filter(i=>S[i].dd[0]));z.sec=i;return nice(spd(z.J,S[i]))?z:null;}),

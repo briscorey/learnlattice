@@ -113,7 +113,7 @@ function make(z){
   } else if(k==='ram'){
     var l=z.l,X=Z?nm(Z):'element X',lb=m=>Z?`${nm(Z)}-${m}`:`X-${m}`,o=ramOf(l);A=o;ans='ram';Object.assign(q,{l});
     var lst=l.map(x=>`${x[1]}% ${lb(x[0])}`),ls=lst.slice(0,-1).join(', ')+' and '+lst[lst.length-1];
-    T=`${cap(X)} has ${l.length===2?'two':'three'} isotopes: ${ls}. Work out the relative atomic mass of ${X} to 1 decimal place.`;
+    T=`${cap(X)} has ${l.length===2?'two':'three'} isotopes: ${ls}. Use the mass numbers to work out the relative atomic mass of ${X} to 1 decimal place.`;
     var bar=`<span class="wat-bar">${l.map((x,i)=>`<span class="wat-seg wat-s${i}" style="flex:${x[1]}">${x[1]>=18?`${lb(x[0])} ${x[1]}%`:''}</span>`).join('')}</span>`;
     st.push(row('m','multiply',`each mass number × its percentage: ${l.map(x=>`${x[0]} × ${x[1]} = ${x[0]*x[1]}`).join('; ')}`,bar),
       row('a','add',`${l.map(x=>x[0]*x[1]).join(' + ')} = ${o.t}`),row('d','÷ 100',`${o.t} ÷ 100 = ${dx(o.t)}`));
