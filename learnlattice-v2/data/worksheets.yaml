@@ -489,3 +489,17 @@ skills:
     blurb: "From ×10 × ×40 = ×400 to a virus at ×250,000: real cell sizes, drawings to measure on the sheet, scale bars, and the units changed first every time."
     sample: "24,000 µm ÷ 400 = 60 µm"
     levels: ["Image ÷ actual in mm, eyepiece × objective", "Rearrange, mm ↔ µm, measure the drawing", "nm, electron micrographs, scale bars"]
+  - id: density
+    title: Density
+    status: live
+    subject: science
+    url: /worksheets/science/physics/density/
+    branch: Physics
+    topic: Density
+    icon: flask
+    job: "work out density, mass and volume"
+    grades: "Grades 6–8"
+    tags: ["MYP Years 1–3", "GCSE Physics", "NGSS MS-PS1-2"]
+    blurb: "Blocks on a balance, cuboids, measuring cylinders and beakers drawn in colour: density = mass ÷ volume, float or sink, rearranging, kg/m³ and which material is it."
+    sample: "60 g ÷ 24 cm³ = 2.5 g/cm³"
+    levels: ["Mass ÷ volume, float or sink", "Rearranging, cuboids, displacement", "kg/m³, identify it, other liquids"]

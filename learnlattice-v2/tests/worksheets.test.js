@@ -252,6 +252,7 @@ Object.assign(SKILL_KB, { 'magnification.js': 22 });
 Object.assign(SKILL_KB, { 'scatter-graphs.js': 20 });
 // two-way-tables.js draws two-way tables (gaps filled line by line) and two-set Venn diagrams; its own test holds it to 20 KB.
 Object.assign(SKILL_KB, { 'two-way-tables.js': 20 });
+SKILL_KB['density.js'] = 22; // draws a balance, cuboids, measuring cylinders and beakers, reads its own units (tests/worksheets-density.test.js)
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);

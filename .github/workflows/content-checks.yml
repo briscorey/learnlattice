@@ -162,6 +162,9 @@ jobs:
       - name: Circles generator tests
         if: always()
         run: node tests/worksheets-circles.test.js
+      - name: Density generator tests
+        if: always()
+        run: node tests/worksheets-density.test.js
       - name: Pythagoras generator tests
         if: always()
         run: node tests/worksheets-pythagoras.test.js
