@@ -11,7 +11,7 @@ html.dark .ws-preview--online,html.dark .wqv{--qd-a:#8CBDEB;--qd-b:#8FD1A8;--qd-
 
 /* ── the question: a method tag, then the equation (or the words of a problem) ── */
 .wqd-q{display:inline;line-height:1.5}
-.wqd-word{display:inline-block;white-space:normal;max-width:38em}
+.wqd-word{display:inline-block;vertical-align:top;white-space:normal;max-width:38em}
 .wqd-tag{display:inline-block;vertical-align:.12em;margin-right:.15em;padding:.08em .55em;border-radius:999px;font:700 .62em/1.35 'Atkinson Hyperlegible',sans-serif;letter-spacing:.03em;
   color:var(--k);background:color-mix(in srgb,var(--k) 13%,var(--qd-paper));border:1px solid color-mix(in srgb,var(--k) 40%,transparent);white-space:nowrap;
   -webkit-print-color-adjust:exact;print-color-adjust:exact}

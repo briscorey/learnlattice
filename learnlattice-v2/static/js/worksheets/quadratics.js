@@ -73,7 +73,7 @@ function facSteps(f1,f2,v,st){
   var [p1,q1]=f1,[p2,q2]=f2,A=p1*p2,B=p1*q2+p2*q1,C=q1*q2,E=pT(A,B,C,v),eh=pH(A,B,C,v),fh=bH(p1,q1,v)+bH(p2,q2,v);
   if(f1[0]===f2[0]&&f1[1]===-f2[1]&&!B) st.push(row('f','difference of two squares',`${eh} = ${p1>1?'('+vterm(p1,v,1)+')':iv(v)}<sup>2</sup> ${MI} ${ab(q1)}<sup>2</sup> = ${fh}`));
   else if(!q1) st.push(row('f','common factor',`${iv(v)} is in both terms: ${eh} = ${fh}`));
-  else if(A===1) st.push(row('f','two numbers',`multiply to ${cc(nT(C))}, add to ${cb(nT(B))}: ${nT(q1)} and ${nT(q2)} <small>(${par(nT(q1),q1)} × ${par(nT(q2),q2)} = ${nT(C)}, ${nT(q1)} + ${par(nT(q2),q2)} = ${nT(B)})</small>`));
+  else if(A===1) st.push(row('f','two numbers',`multiply to ${cc(nT(C))}, add to ${cb(nT(B))}: ${nT(q1)} and ${nT(q2)} <small>since ${par(nT(q1),q1)} × ${par(nT(q2),q2)} = ${nT(C)} and ${nT(q1)} + ${par(nT(q2),q2)} = ${nT(B)}</small>`));
   else{
     var m=p1*q2,n=q1*p2;
     st.push(row('f','a × c',`${ca(A)} × ${cc(par(nT(C),C))} = ${nT(A*C)}; two numbers that multiply to ${nT(A*C)} and add to ${cb(nT(B))}: ${nT(m)} and ${nT(n)}`));
@@ -313,6 +313,8 @@ function checkTP(q,input){
   return no('wrong','Complete the square first: halve the coefficient of '+q.v+'. The turning point of a(x + p)² + q is (−p, q).');
 }
 function checkForm(q,input){
+  input=String(input==null?'':input).replace(/^\s*[a-z]?\s*=\s*/i,'');
+  if(/=/.test(input)) return no('parse',`Type the expression only, in the form (${iv(q.v)} + ${iv('p')})<sup>2</sup> + ${iv('q')}, for example (x+3)^2 - 4.`);
   var r=L.parse(norm(input,q.v).replace(/\s+/g,''));if(!r.ok) return no('parse',r.error);
   var s=String(input).replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/²/g,'^2').toLowerCase(),re=new RegExp('^\\('+q.v+'[+-]\\d+\\)\\^2([+-]\\d+)?$');
   if(L.P.eq(r.poly,q.target)) return re.test(s)?yes:no('form',`That equals the expression, but write it in the form (${iv(q.v)} + ${iv('p')})<sup>2</sup> + ${iv('q')}: one squared bracket, then one number.`);
