@@ -368,3 +368,19 @@ skills:
     blurb: "Rectangles, triangles, parallelograms, trapezia and L-shapes drawn to scale, from 8 × 5 to missing sides and mixed units."
     sample: "½ × 10 × 6 = 30 cm²"
     levels: ["Rectangles, squares, right triangles", "Perpendicular heights, trapezia, L-shapes", "Missing sides, frames, units"]
+  # Science, Chemistry branch (Grades 7–9): /worksheets/science/chemistry/.
+  - id: atomic-structure
+    title: "Atoms: protons, neutrons and electrons"
+    short: "Atomic structure"
+    status: live
+    subject: science
+    url: /worksheets/science/chemistry/atomic-structure/
+    branch: Chemistry
+    topic: "Atoms and the periodic table"
+    icon: atom
+    job: "count protons, neutrons and electrons"
+    grades: "Grades 7–9"
+    tags: ["MYP Sciences Years 2–4", "GCSE Chemistry", "NGSS MS-PS1-1, HS-PS1-1"]
+    blurb: "From ²³₁₁Na to Mg²⁺ and chlorine's 35.5: particle counts, electron arrangements drawn as Bohr diagrams, isotopes, ions and relative atomic mass, protons red, neutrons amber, electrons blue."
+    sample: "²³₁₁Na: 11 protons, 12 neutrons, 11 electrons"
+    levels: ["Particles from nuclide notation", "Bohr diagrams, group and period, isotopes", "Ions and relative atomic mass"]

@@ -230,6 +230,10 @@ Object.assign(SKILL_KB, { 'averages.js': 20, 'probability.js': 20 });
 // angles.js and area-and-perimeter.js draw every question's diagram in SVG (true angles and arcs, shapes to scale with
 // labels that dodge each other); tests/worksheets-angles.test.js and tests/worksheets-area-and-perimeter.test.js hold them to 20 KB.
 Object.assign(SKILL_KB, { 'angles.js': 20, 'area-and-perimeter.js': 20 });
+// atomic-structure.js (science) carries the element table (26 elements, isotopes, ions, abundances), draws Bohr diagrams
+// and nucleus grids, and reads seven kinds of answer (counts, elements, arrangements, group and period, ions...);
+// tests/worksheets-atomic-structure.test.js holds it to 26 KB too.
+Object.assign(SKILL_KB, { 'atomic-structure.js': 26 });
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);

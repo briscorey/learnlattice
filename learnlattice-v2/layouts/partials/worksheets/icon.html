@@ -41,6 +41,7 @@
   "exponent" (printf `%s<text x="17.5" y="9" text-anchor="middle" font-size="8" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif" fill="currentColor" stroke="none">n</text>` (printf $t "13" "10"))
   "standard-form" (printf `%s<text x="18" y="9" text-anchor="middle" font-size="8" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif" fill="currentColor" stroke="none">n</text>` (printf $t "13" "10"))
   "graph" `<path d="M4 4v16h16"/><path d="M5 18 19 6"/><circle cx="9" cy="14.6" r="1.2"/><circle cx="15" cy="9.4" r="1.2"/>`
+  "atom" `<circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="4"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-60 12 12)"/>`
   "printer" `<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>`
 -}}
 {{- $id := .id | default "" -}}{{- $body := index $I $id | default (index $I (.fallback | default "number")) -}}

@@ -1,0 +1,27 @@
+# Worked examples on the atomic structure generator page. The generated questions are checked by
+# tests/worksheets-atomic-structure.test.js against a verified element table; these pin the page text.
+- page: worksheets/science/chemistry/atomic-structure
+  what: "Example 1: ²³₁₁Na has 11 protons, 23 − 11 = 12 neutrons, 11 electrons; 13 protons + 14 neutrons = mass number 27"
+  compute: "'{}, {}, {}'.format(11, 23 - 11, 11) if 13 + 14 == 27 else 'x'"
+  expect: "11, 12, 11"
+  contains: ["the atomic number is 11, so there are 11 protons", "23 − 11 = 12 neutrons", "electrons = protons = 11", "Its mass number is 13 + 14 = 27", "**Common mistake:** 23 neutrons"]
+- page: worksheets/science/chemistry/atomic-structure
+  what: "Example 2: sodium 2,8,1; calcium 2,8,8,2; 2,8,6 is group 6, period 3 (sulfur, 16 electrons)"
+  compute: "','.join(str(x) for x in [2, 8, 8, 20 - 18]) if 2 + 8 + 1 == 11 and 2 + 8 + 6 == 16 else 'x'"
+  expect: "2,8,8,2"
+  contains: ["2 + 8 + 1, so the arrangement is **2,8,1**", "2 + 8 + 8 + 2, so the arrangement is **2,8,8,2**", "so group 6 (group 16 on a table numbered 1 to 18); 3 shells, so period 3. It is sulfur", "**Common mistake:** 2,8,10 for calcium"]
+- page: worksheets/science/chemistry/atomic-structure
+  what: "Example 3: carbon-12 and carbon-14 have 6 and 8 neutrons; chlorine-35 and chlorine-37 have 18 and 20"
+  compute: "'{} neutrons'.format(14 - 6) if 12 - 6 == 6 and (35 - 17, 37 - 17) == (18, 20) else 'x'"
+  expect: "8 neutrons"
+  contains: ["12 − 6 = **6 neutrons**", "14 − 6 = **8 neutrons**", "35 − 17 = 18 and 37 − 17 = 20 neutrons"]
+- page: worksheets/science/chemistry/atomic-structure
+  what: "Example 4: Mg²⁺ has 12 − 2 = 10 electrons; O²⁻ 8 + 2 = 10 electrons, 2,8; Cl⁻ 2,8,8; 11 protons and 10 electrons is Na⁺"
+  compute: "str(12 - 2) if 24 - 12 == 12 and 8 + 2 == 10 and 17 + 1 == 2 + 8 + 8 and 11 - 10 == 1 else 'x'"
+  expect: "10"
+  contains: ["24 − 12 = 12 neutrons", "12 − 2 = **10 electrons**", "8 + 2 = 10, so the arrangement is **2,8**", "**2,8,8**, like argon", "so it is **Na⁺**"]
+- page: worksheets/science/chemistry/atomic-structure
+  what: "Example 5: chlorine (75% Cl-35, 25% Cl-37) = 35.5; copper (69% Cu-63, 31% Cu-65) = 63.62 = 63.6"
+  compute: "str(float(Fraction(35 * 75 + 37 * 25, 100))) if 35 * 75 == 2625 and 37 * 25 == 925 and round(Fraction(63 * 69 + 65 * 31, 100), 1) == Fraction(636, 10) and 63 * 69 + 65 * 31 == 6362 and (35 + 37) / 2 == 36 else 'x'"
+  expect: "35.5"
+  contains: ["35 × 75 = 2625 and 37 × 25 = 925", "2625 + 925 = 3550", "3550 ÷ 100 = **35.5**", "63 × 69 + 65 × 31 = 4347 + 2015 = 6362", "which is **63.6** to 1 decimal place", "**Common mistake:** 36 for chlorine"]
