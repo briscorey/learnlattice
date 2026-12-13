@@ -3,7 +3,7 @@
 (()=>{
 'use strict';
 var L=typeof module!=='undefined'&&module.exports?require('./engine.js'):window.LLWS;
-const ab=Math.abs,S=a=>a.reduce((x,y)=>x+y,0),f=x=>String(+x.toFixed(6)),mn=Math.min,mx=Math.max,rd=Math.round;
+const ab=Math.abs,S=a=>a.reduce((x,y)=>x+y,0),f=x=>String(+x.toFixed(6)).replace('-','−'),mn=Math.min,mx=Math.max,rd=Math.round;
 // who | x label | x noun | x0,x1,step,label step | y label | y noun | y axis | sign | read x | read y | count x | count y | at x | at y
 const CX=[
 'students|Hours revised|the number of hours revised|0,10,1,2|Test score (%)|the test score|0,100,5,10|1|How many hours did ~ revise?|What was ~’s test score?|revised for more than {t} hours|scored more than {t}%|a student who revised for {v} hours|a student who scored {v}%',
@@ -54,7 +54,7 @@ const row=(c,lab,h)=>({k:'sc',html:`<span class="wsc-row wsc-r${c}"><span class=
 const vis=h=>({k:'sc',html:`<div class="wsc-row wsc-vis">${h}</div>`});
 const sen=(C,t)=>t?`As ${C.xn} increases, ${C.yn} tends to ${t>0?'increase':'decrease'}.`:`There is no clear relationship between ${C.xn} and ${C.yn}.`;
 const way=t=>t?`go ${t>0?'up':'down'} from left to right`:'show no clear pattern: they are scattered all over the graph';
-const rv=(v,s)=>s>=100?rd(v/10)*10:s>=5?rd(v):rd(v*10)/10,rn=(v,s)=>s>=100?rd(v/10)*10:rd(v);
+const rv=(v,s)=>s>=100?rd(v/10)*10:s>=5?rd(v):rd(v*10)/10;
 const a0=l=>l.replace(/ \(.*/,'').replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase());
 const loo=P=>P.map((p,i)=>{var G=fit(P.filter((x,j)=>j!==i));return ab(p[1]-G.my-G.b*(p[0]-G.mx));});
 function make(z){
@@ -83,7 +83,7 @@ function make(z){
       row('c','outlier',`${at} is far ${o[1]>G.my+G.b*(o[0]-G.mx)?'above':'below'} the others: it is the outlier`));fin(at);
   } else if(k==='es'){
     var e=w?F.mx+(v-F.my)/F.b:F.my+F.b*(v-F.mx),ax=w?C.X:C.Y,E=f(rv(e,ax.s)),M=`(${f(rv(F.mx,.1))}, ${f(rv(F.my,.1))})`,U=(w?C.xl:C.yl).match(/£1000s/);
-    q.e=e;q.lo=mx(ax.a,rn(e-ax.s,ax.s));q.hi=rn(e+ax.s,ax.s);A=e;at=ah=`about ${E} (accept ${f(q.lo)} to ${f(q.hi)})`;
+    q.e=e;q.lo=mx(ax.a,rv(e-ax.s,ax.s));q.hi=rv(e+ax.s,ax.s);A=e;at=ah=`about ${E} (accept ${f(q.lo)} to ${f(q.hi)})`;
     lead+=', with a line of best fit. The cross marks the mean point.';data+=` The line of best fit passes through the mean point ${M} with gradient ${f(rv(F.b,.1))}.`;pic=graph(C,P,{lb:[xa,xb]});
     ask=`Use the line of best fit to estimate ${w?C.xn:C.yn} for ${C.at[w].replace('{v}',f(v))}.${U?' Give your answer in £1000s.':''}`;
     st.push(row('m','mean',`the line goes through the mean point ${M}, marked +`),row('x',w?'across':'up',`from ${f(v)} on the ${w?YL:XL} axis go ${w?'across':'up'} to the line`),

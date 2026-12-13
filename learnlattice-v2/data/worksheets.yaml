@@ -342,6 +342,20 @@ skills:
     blurb: "Bags of counters, spinners and dice, the probability scale, relative frequency, expected outcomes and two-dice sample space grids with the cells that count coloured in."
     sample: "3 red, 5 blue: P(red) = 3/8"
     levels: ["Bags, spinners, dice, the scale", "Missing P, relative frequency, expected", "Sample spaces and listing outcomes"]
+  - id: scatter-graphs
+    title: Scatter graphs and correlation
+    short: "Scatter graphs"
+    status: live
+    url: /worksheets/statistics/scatter-graphs/
+    branch: Statistics and probability
+    topic: Charts and graphs
+    icon: graph
+    job: "read, plot and describe scatter graphs"
+    grades: "Grades 7–9"
+    tags: ["MYP Years 2–4", "GCSE", "Common Core 8.SP.A.1–3"]
+    blurb: "Hours revised and test scores, ice creams and temperature, cars and their value: read and plot scatter graphs, name the correlation, find the outlier and estimate from a line of best fit."
+    sample: "Up from 6.5 hours to the line: about 63%"
+    levels: ["Read a graph: correlation, a point, how many", "Plot from a table, describe it, the outlier", "Line of best fit, estimates, causation"]
   - id: angles
     title: Angles
     status: live

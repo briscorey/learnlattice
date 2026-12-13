@@ -93,7 +93,7 @@ for (const level of L.LEVELS) {
       for (const q of sh.questions) {
         st.n++;
         const t = q.text, tag = `${level} ${sh.code} Q${q.num} ${t.slice(0, 160)} -> ${q.answerText}`, G = graphs(q.html);
-        ok(!/NaN|undefined|−0\b|-0\b|Infinity|null/.test(q.html + q.answerHtml + t + q.steps.map(L.stepHtml).join('')), `nice: a bad value appears: ${tag}`);
+        ok(!/NaN|undefined|[−-]0(?![.\d])|-\d|Infinity|null/.test(q.html + q.answerHtml + t + q.steps.map(L.stepHtml).join('')), `nice: a bad value appears: ${tag}`);
         ok(strip(q.html).length > 20 && strip(q.answerHtml).length > 0, `html: empty question or answer: ${tag}`);
         G.forEach(g => ok(g.ok && g.aria, `grid: unreadable or not aria-hidden: ${tag}`));
         if (G.length) ok(/class="wsc-sr"/.test(q.html), `a11y: a graph question has no text equivalent: ${tag}`);
@@ -272,7 +272,7 @@ const E3 = [[2, 25], [3, 30], [4, 45], [5, 45], [6, 55], [7, 65], [8, 70]];
 const F3 = lsq(E3.map(p => ({ x: p[0], y: p[1] })));
 ok(near(F3.mx, 5) && near(F3.my, 47.857142857, 1e-6) && near(F3.b, 7.678571428, 1e-6), `example: E3 mean point (5, 47.9), gradient ${F3.b}`);
 q = mk({ k: 'es', c: 0, P: E3, w: 0, v: 4 }); ok(q.answerText === 'about 40 (accept 35 to 45)', `example: estimate at 4 hours (${q.answerText})`);
-q = mk({ k: 'es', c: 0, P: E3, w: 1, v: 60 }); ok(q.answerText === 'about 6.6 (accept 6 to 8)', `example: estimate for 60% (${q.answerText})`);
+q = mk({ k: 'es', c: 0, P: E3, w: 1, v: 60 }); ok(q.answerText === 'about 6.6 (accept 5.6 to 7.6)', `example: estimate for 60% (${q.answerText})`);
 q = mk({ k: 'ie', c: 0, P: E3, v: 12 }); ok(q.answerText === 'extrapolation', 'example: 12 hours is extrapolation');
 q = mk({ k: 'ie', c: 0, P: E3, v: 5 }); ok(q.answerText === 'interpolation', 'example: 5 hours is interpolation');
 q = mk({ k: 'cc', i: 0, o: [2, 0, 1] }); ok(q.answerText === 'B' && /^B: Both go up on hot, sunny days\./.test(q.text.replace(/^.*?(?=B: )/, '')), `example: ice cream and sunburn (${q.answerText})`);
