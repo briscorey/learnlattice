@@ -1,15 +1,13 @@
-/* Skill (Science, Physics, Grades 6–8): density. Bronze density = mass ÷ volume and "float or sink in water?";
- silver mass and volume from the density, a cuboid's volume from its sides, volume by displacement (two measuring
- cylinders drawn); gold kg/m³ ↔ g/cm³, which material is it (a table of real densities), floating in other liquids
- and mixed units. Exact arithmetic (LLWS.frac); every question draws its object, worked solutions colour formula,
- substitution, calculation and rounding. Tests: tests/worksheets-density.test.js */
+/* Skill (Science, Physics, Grades 6–8): density. Bronze mass ÷ volume, float or sink; silver rearranging, cuboids,
+ displacement; gold kg/m³, which material, other liquids, mixed units. Exact fractions (LLWS.frac); every question draws
+ its object. Tests: tests/worksheets-density.test.js */
 (()=>{
 'use strict';
 var L=typeof module!=='undefined'&&module.exports?require('./engine.js'):window.LLWS;
 const Fr=L.frac,{F,mul,div,sub,val,eq}=Fr,ab=Math.abs;
 // '7.87' -> [787, 100]: densities and lengths are written as decimal strings, never floats
 const Q=s=>{s=String(s);var i=s.indexOf('.');return i<0?F(+s):F(+s.replace('.',''),Math.pow(10,s.length-i-1));};
-const dt=a=>Fr.text(a,1),K=F(1000),GC='g/cm³',KM='kg/m³';
+const UD='Upside down: density is mass ÷ volume, so the mass goes first.',dt=a=>Fr.text(a,1),K=F(1000),GC='g/cm³',KM='kg/m³';
 // a positive fraction to k decimal places: [text, too close to a rounding boundary]
 function rd(a,k){var p=Math.pow(10,k),n=a[0]*p,d=a[1],q=Math.floor(n/d),r=n-q*d,e=r&&ab(2*r-d)<d*.04;if(2*r>=d) q++;
   var s=String(q).padStart(k+1,'0');return [s.slice(0,-k)+'.'+s.slice(-k),e];}
@@ -71,7 +69,7 @@ function make(z){
     A=fl?'floats':'sinks';t='fs';x=fl;fin(`it ${B(A)}`);};
   if(k==='D'){
     var m=Q(z.m),V=Q(z.V);txt=`${an(nm)} has mass ${z.m} g and volume ${z.V} cm³. Find its density in g/cm³.`;fig=blk(c,z.m+' g',z.V+' cm³');
-    A=dens(m,V);s(div(V,m),'Upside down: density is mass ÷ volume, so the mass goes first.');s(mul(m,V),'Divide the mass by the volume, do not multiply.');
+    A=dens(m,V);s(div(V,m),UD);s(mul(m,V),'Divide the mass by the volume, do not multiply.');
     fin(`density = ${B(dt(A)+' '+GC)}`);
   } else if(k==='F'||k==='liq'){
     var m2=Q(z.m),V2=Q(z.V),lq=z.lq||'water',Dl=Q(LQ[lq][1]);
@@ -96,7 +94,7 @@ function make(z){
     A=div(mg,V5);if(!dp2(A)) return null;
     st.push(fD(),row('s','substitute',`density = ${cm(dt(mg)+' g')} ÷ ${cv(dt(V5)+' cm³')}`),row('c','calculate',`= ${dt(A)} ${GC}`));
     s(div(mg,add3(a,b,h)),'The volume of a cuboid multiplies the three sides: length × width × height.');s(div(m5,V5),kg?'Change the mass to grams first: 1 kg = 1000 g.':'');
-    s(div(V5,mg),'Upside down: density is mass ÷ volume.');s(V5,'That is the volume. Now divide the mass by it.');
+    s(div(V5,mg),UD);s(V5,'That is the volume. Now divide the mass by it.');
     if(k==='idc') return ident(A);
     if(z.ku){st.push(row('u','× 1000',`${dt(A)} ${GC} × 1000 = ${dt(mul(A,K))} ${KM}`));s(A,'That is in g/cm³. The question asks for kg/m³: multiply by 1000.');A=mul(A,K);unit=KM;}
     else if(kg) s(mul(A,K),'That is in kg/m³ (or the mass was left in kg). Use grams and cm³.');
@@ -111,7 +109,7 @@ function make(z){
     else{A=div(m6,V6);rnd=!dp2(A);if(rnd&&rd(A,2)[1]) return null;if(rnd) txt+=' Give your answer to 2 decimal places.';
       st.push(fD(),row('s','substitute',`density = ${cm(z.m+' g')} ÷ ${cv(dt(V6)+' cm³')}`),row('c','calculate',`= ${rnd?cut(A):dt(A)} ${GC}`));
       if(rnd) st.push(row('r','round',`${cut(A)} ≈ ${rd(A,2)[0]} (2 decimal places)`));
-      s(div(m6,F(z.b)),'You divided by the reading after. The volume is the rise: after − before.');s(div(V6,m6),'Upside down: density is mass ÷ volume.');
+      s(div(m6,F(z.b)),'You divided by the reading after. The volume is the rise: after − before.');s(div(V6,m6),UD);
       fin(`density = ${B((rnd?rd(A,2)[0]:dt(A))+' '+GC)}`);}
   } else if(k==='cv'){
     var up=z.u===GC,X=Q(z.x);A=up?mul(X,K):div(X,K);unit=up?KM:GC;
@@ -142,7 +140,7 @@ function make(z){
     if(t==='n'){if(A[0]<=0||val(A)>99999) return null;at=(rnd?rd(A,2)[0]:dt(A))+' '+unit;}else at=A;
     var q={k,t,A,x,unit,rnd,text:txt,equation:true,steps:st,answerText:at,slips:S.filter(y=>y[1]&&isFinite(y[0])&&(t!=='n'||ab(y[0]-val(A))>1e-9)),
       html:`<span class="wde-q">${fig}<span class="wde-qt">${txt}${k==='id'||k==='idc'?table():''}</span></span>`,answerHtml:`<span class="ws-m wde-a">${at}</span>`};
-    q.check=y=>check(q,y);
+    q.check=y=>check(q,y);q.unitGuard=true;
     return q;
   }
 }
@@ -163,10 +161,27 @@ function check(q,s0){
     if(got.length>1) return no('parse','Choose one material.');
     return got[0]===q.x?yes:no('wrong','Look again: work out the density in g/cm³ (mass ÷ volume) and find the closest value in the table.');
   }
-  s=s.replace(/(\d)[, ](?=\d{3}(\D|$))/g,'$1').replace(/(k?g|grams?|kilograms?)\s*(\/|per)\s*(c?m|ml)\s*(³|\^?3)?|(k?g)\s*(c?m)\s*-\s*3|(c?m)\s*(³|\^?3)|cubic (centi)?met(re|er)s?|(?<![a-z])(ml|kg|g|grams?|kilograms?)(?![a-z])/g,' ')
-    .replace(/^\s*(density|mass|volume|[dmvρ])?\s*[=≈~]/,'').trim();
-  if(/^\d*,\d+$/.test(s)) return no('parse','Use a decimal point, not a comma.');
+  s=s.replace(/(\d)[, ](?=\d{3}(\D|$))/g,'$1').replace(/^\s*(density|mass|volume|[dmvρ])?\s*[=≈~]/,'').trim();
+  if(/^\d*,\d+/.test(s)) return no('parse','Use a decimal point, not a comma.');
+  var mm=s.match(/^([-+]?[\d.]*\d(?:\s*\/\s*\d+)?)(.*)$/),u=mm?unitOf(mm[2]):'';
+  if(mm) s=mm[1];
+  if(u===null) return no('parse','Write the unit as '+q.unit+', or leave it off.');
   var r=L.readNumber(s);if(r.err) return no('parse',r.err);
+  var res=num(q,s,r);
+  if(u&&u!==q.unit){
+    if(res.correct) return no('unit','The number is right, but check your unit: the answer is in '+q.unit+'.');
+    var o={'g/cm³':'kg/m³','kg/m³':'g/cm³'}[q.unit];
+    if(u===o&&ab(val(r.n)-val(q.A)*(o===KM?1000:.001))<1e-9) return no('unit','That is right in '+o+', but the question asks for '+q.unit+'.');
+  }
+  return res;
+}
+// a typed unit, tidied: 'g/cm³', 'kg/m³', 'g', 'kg', 'cm³' (ml too), 'm³'; '' none; null unreadable
+function unitOf(u){
+  u=u.replace(/\s|\.$|\^/g,'').replace(/kilograms?/g,'kg').replace(/grams?/g,'g').replace(/per/g,'/').replace(/cubic(centi)?met(re|er)s?/g,(a,c)=>c?'cm³':'m³')
+    .replace(/centimet(re|er)s?/g,'cm').replace(/met(re|er)s?/g,'m').replace(/\^?3/g,'³').replace(/(c?m)-³/g,'/$1³').replace(/millilit(re|er)s?|ml|cc/g,'cm³');
+  return ['g/cm³','kg/m³','g','kg','cm³','m³'].indexOf(u)>=0?u:u?null:'';
+}
+function num(q,s,r){
   var v=val(r.n),V=val(q.A);
   if(q.rnd){var dp=(s.match(/\.(\d+)$/)||['',''])[1].length;
     if(dp>=2&&ab(v-V)<=.5*Math.pow(10,-dp)+1e-9) return yes;

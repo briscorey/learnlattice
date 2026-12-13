@@ -251,19 +251,24 @@ const hint = (qq, a, re, msg) => { r = qq.check(a); ok(!r.correct && re.test(r.f
 const acc = (qq, list) => list.forEach(a => ok(qq.check(a).correct, `checker-accept: ${qq.text} accepts "${a}"`));
 q = mk({ k: 'D', o: O('pebble', 'st'), m: '60', V: '24' }); ok(q.answerText === '2.5 g/cm³', 'make: 60 ÷ 24 = 2.5');
 hint(q, '0.4', /Upside down/, 'V ÷ m'); acc(q, ['2.5', '2.5 g/cm3', '2.50', '5/2', 'd = 2.5', '2.5g/cm³', '2.5 g cm-3']);
+acc(q, ['2.5 g/ml', '2.5 grams per cubic centimetre', '2.5 g cm^-3']);
+r = q.check('2500 kg/m³'); ok(!r.correct && r.kind === 'unit' && /right in kg\/m³/.test(r.feedback), 'units: 2500 kg/m³ for 2.5 g/cm³ named');
+r = q.check('2.5 kg'); ok(!r.correct && r.kind === 'unit', 'units: 2.5 kg is the wrong unit');
+r = q.check('2.5 furlongs'); ok(!r.correct && r.kind === 'parse', 'units: an unreadable unit');
 q = mk({ k: 'F', o: O('candle', 'wx'), m: '45', V: '50' }); ok(q.answerText === 'floats', 'make: candle 0.9 floats');
 q = mk({ k: 'F', o: O('plastic toy', 'pl'), m: '36', V: '30' }); ok(q.answerText === 'sinks', 'make: toy 1.2 sinks');
 r = q.check('floats and sinks'); ok(!r.correct && r.kind === 'parse', 'checker: both words');
 r = q.check('1.2'); ok(!r.correct && /density/.test(r.feedback), 'checker: the density instead of a word');
 q = mk({ k: 'm', o: O('stone', 'st'), D: '2.5', V: '40' }); ok(q.answerText === '100 g', 'make: 2.5 × 40 = 100');
 q = mk({ k: 'V', o: O('steel bolt', 'mt'), D: '7.8', m: '156' }); ok(q.answerText === '20 cm³', 'make: 156 ÷ 7.8 = 20');
-hint(q, '1216.8', /Divide/, 'm × D');
+hint(q, '1216.8', /Divide/, 'm × D'); acc(q, ['20 ml', '20 cm3', '20 cubic centimetres', '20cm^3']);
 q = mk({ k: 'cub', o: O('wooden block', 'wd'), a: '8', b: '5', h: '3', m: '90' }); ok(q.answerText === '0.75 g/cm³', 'make: cuboid 0.75');
 hint(q, '5.625', /multiplies the three sides/, 'sides added'); hint(q, '120', /That is the volume/, 'the volume');
 q = mk({ k: 'disp', o: O('pebble', 'st'), a: 50, b: 68, m: '47', w: 'D' }); ok(q.answerText === '2.61 g/cm³' && /2 decimal places\.$/.test(q.text), 'make: 47 ÷ 18 ≈ 2.61');
 hint(q, '0.69', /reading after/, 'the reading after'); hint(q, '2.6', /2 decimal places/, '1 dp'); acc(q, ['2.61', '2.611', '2.61 g/cm3']);
 q = mk({ k: 'cv', u: 'g/cm³', x: '2.7' }); ok(q.answerText === '2700 kg/m³', 'make: 2.7 → 2700'); hint(q, '270', /not 100/, '× 100'); hint(q, '0.0027', /multiply by 1000/, 'wrong way');
 acc(q, ['2700', '2,700', '2 700', '2700 kg/m3', '2700kg/m³']);
+r = q.check('2.7 g/cm³'); ok(!r.correct && r.kind === 'unit' && /right in g\/cm³/.test(r.feedback), 'units: 2.7 g/cm³ for 2700 kg/m³ named');
 q = mk({ k: 'cv', u: 'kg/m³', x: '920' }); ok(q.answerText === '0.92 g/cm³', 'make: 920 → 0.92');
 q = mk({ k: 'id', V: '12', m: '94.44' }); ok(q.answerText === 'iron', 'make: 7.87 is iron'); hint(q, 'copper', /closest value/, 'wrong material');
 r = q.check('7.87'); ok(!r.correct && /table/.test(r.feedback), 'checker: the density instead of the material');
@@ -284,19 +289,19 @@ for (let i = 0; i < 4000; i++) {
   }
 }
 
-// ── 4. online marking with units.js: a bare number or the right unit is right, a wrong unit is not ──
+// ── 4. online marking: the skill reads units itself (q.unitGuard, so units.js leaves it alone): a bare number or the right unit is right, a wrong unit is not ──
 require(path.join(DIR, 'units.js'));
 for (const lv of L.LEVELS) for (let k = 0; k < 30; k++) for (const qq of L.sheet(SK, { seed: 'UNIT' + k, level: lv, n: 12 }).questions) {
   if (/^[a-z]+$/.test(qq.answerText)) { ok(qq.check(qq.answerText).correct, `units: word answer ${qq.answerText} rejected`); continue; }
   const [v, u] = qq.answerText.split(' ');
   ok(qq.check(v).correct && qq.check(qq.answerText).correct, `units: ${qq.answerText} or its bare number rejected online`);
   const wrong = v + ' ' + { 'g/cm³': 'kg/m³', 'kg/m³': 'g/cm³', g: 'kg', 'cm³': 'g' }[u];
-  r = qq.check(wrong); ok(!r.correct, `units: "${wrong}" accepted for ${qq.answerText}`);
+  r = qq.check(wrong); ok(!r.correct && r.kind === 'unit', `units: "${wrong}" accepted for ${qq.answerText}`);
 }
 
 // ── 5. small, private, offline ──
 const src = fs.readFileSync(path.join(DIR, 'density.js'), 'utf8'), bytes = Buffer.byteLength(src);
-ok(bytes <= 20 * 1024, `size: density.js is ${bytes} bytes (budget 20 KB: it draws five kinds of diagram, like angles.js)`);
+ok(bytes <= 22 * 1024, `size: density.js is ${bytes} bytes (budget 22 KB: five kinds of diagram and its own unit reader)`);
 for (const bad of ['localStorage', 'sessionStorage', 'document.cookie', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'indexedDB', 'http://', 'https://', 'eval(', 'new Function'])
   ok(!src.includes(bad), `privacy: the skill code uses ${bad}`);
 
