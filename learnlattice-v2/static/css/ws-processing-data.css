@@ -9,7 +9,8 @@ html.dark .ws-preview--online{--pd-ink:#E8EEF4;--pd-mute:#A9B4BC;--pd-iv:#8CBDEB
 
 /* ── question ── */
 .wpd-q{display:block;white-space:normal;line-height:1.45}
-.wpd-pic{display:block;margin:.35em 0 .25em;overflow-x:auto}
+.wpd-pic{display:block;max-width:100%;margin:.35em 0 .25em;overflow-x:auto}
+.ws-qp:has(.wpd-q),.ws-sol-q:has(.wpd-q){min-width:0;max-width:100%}
 .wpd-ask{display:block;font-weight:700;margin-top:.1em}
 .wpd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .wpd-a,.ws-key .wpd-a{color:var(--pd-mn);font-weight:700}
@@ -53,7 +54,8 @@ html.dark .ws-preview--online{--pd-ink:#E8EEF4;--pd-mute:#A9B4BC;--pd-iv:#8CBDEB
 .wpd-b0{fill:#FF8787}.wpd-b1{fill:#74C0FC}.wpd-b2{fill:#8CE99A}.wpd-b3{fill:#FFD43B}
 html.dark .ws-preview--online .wpd-gl{stroke:#334155}
 .wpd-kg{display:block;margin-top:.2em}
-.ws-key .wpd-gr{width:min(100%,13em)}
+.ws-key .wpd-gr{width:min(100%,15em)}
+@media (max-width:560px){.wpd-tb{font-size:.8em;grid-template-columns:auto repeat(calc(var(--c) - 1),minmax(2.6em,auto))}.wpd-tb b,.wpd-tb i{padding:.14em .35em}.wpd-iv{max-width:6.5em}}
 
 /* ── answer key strip: the row's repeats with the anomaly ringed ── */
 .wpd-strip{display:inline-flex;gap:.25em;vertical-align:middle;margin-left:.3em}

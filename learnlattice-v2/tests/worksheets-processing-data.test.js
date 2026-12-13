@@ -11,7 +11,7 @@ const path = require('path');
 const DIR = path.join(__dirname, '../static/js/worksheets');
 const L = require(path.join(DIR, 'engine.js'));
 require(path.join(DIR, 'processing-data.js'));
-require(path.join(DIR, 'units.js')); // the online page loads it after the skill: a typed unit must match the answer's
+require(path.join(DIR, 'units.js')); // the online page loads it; q.unitGuard tells it this skill reads units itself
 const SK = L.skills['processing-data'];
 
 let pass = 0, fail = 0;
@@ -279,7 +279,7 @@ ok(q.answerText === '151.7' && /455 ÷ 3 = 151\.666… = 151\.7/.test(strip(q.st
 hint(q, '455', /total/, 'the total'); hint(q, '227.5', /divide by 3/, 'divided by 2'); hint(q, '151.6', /rounding/, 'cut off');
 hint(q, '151.67', /round to 1 decimal place/, 'too many places');
 for (const a of ['151.7', '151.7 s', 'mean = 151.7']) ok(q.check(a).correct, `accept: example 1 "${a}"`);
-ok(q.check('151.7 cm').kind === 'unit', 'units: a wrong unit is flagged by units.js');
+ok(q.check('151.7 cm').kind === 'unit', 'units: a wrong unit is flagged (the skill reads units itself, q.unitGuard)');
 q = mk({ ...TT, k: 'range', i: 0 }); ok(q.answerText === '7', 'example 1: range 155 − 148 = 7'); hint(q, '155', /largest/, 'the largest');
 q = mk({ ...TT, k: 'var', w: 0 }); ok(q.answerText === 'water temperature', 'example 1: independent variable');
 for (const a of ['temperature', 'Water temperature (°C)', 'the temperature of the water']) ok(q.check(a).correct, `accept: iv "${a}"`);

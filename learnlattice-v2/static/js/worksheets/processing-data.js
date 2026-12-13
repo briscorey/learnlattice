@@ -144,7 +144,7 @@ function make(z){
   fin(`${{mean:'mean',range:'range',anom:'anomaly',anmean:'mean without the anomaly',pc:'percentage '+(q.neg?'decrease':'increase'),perr:'percentage error',unc:'uncertainty',sf:'mean',rate:'rate'}[k]||'answer'} = <b class="wpd-v">${at}${q.pct?'%':k==='rate'?' cm³/s':''}</b>`);
   txt=[lead,dt,ask].join(' ');
   q.html=`<span class="ws-m wpd-q">${lead}<span class="wpd-pic">${pic}</span><span class="wpd-sr">${dt}</span><b class="wpd-ask">${ask}</b></span><span class="wpd-al">Answer</span>`;
-  Object.assign(q,{text:txt,equation:true,steps:st,answerText:at,answerHtml:ah,slips,hint:q.hint||hint});
+  Object.assign(q,{unitGuard:true,text:txt,equation:true,steps:st,answerText:at,answerHtml:ah,slips,hint:q.hint||hint});
   q.check=s=>check(q,s);
   return q;
 }
