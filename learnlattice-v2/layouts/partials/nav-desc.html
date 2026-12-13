@@ -1,4 +1,4 @@
-{{- /* Replaces {games}, {science}, {maths}, {maths-assessment}, {grade-6}…{grade-9} tokens in a menu description with live counts.
+{{- /* Replaces {games}, {science}, {maths}, {maths-assessment}, {grade-N} tokens (any grade in data/grades.yaml) in a menu description with live counts.
        Call: {{ partial "nav-desc.html" .description }} */ -}}
 {{- $res := partialCached "resources-live.html" site "live" -}}
 {{- $games := len (where $res "Params.resource_types" "intersect" (slice "Game" "Interactive Game")) -}}
@@ -17,9 +17,8 @@
 {{- $out = replace $out "{maths}" (string $maths) -}}
 {{- $mAssess := len (where (where $res "Params.subjects" "intersect" (slice "Mathematics")) "Params.resource_types" "intersect" (slice "Summative Task" "Criterion B Pack")) -}}
 {{- $out = replace $out "{maths-assessment}" (string $mAssess) -}}
-{{- range slice 6 7 8 9 -}}
-  {{- $g := printf "Grade %d" . -}}
-  {{- $n := len (where $res "Params.year_levels" "intersect" (slice $g)) -}}
-  {{- $out = replace $out (printf "{grade-%d}" .) (string $n) -}}
+{{- range partial "grades/list.html" "all" -}}
+  {{- $n := len (where $res "Params.year_levels" "intersect" (slice .label)) -}}
+  {{- $out = replace $out (printf "{%s}" .slug) (string $n) -}}
 {{- end -}}
 {{- $out -}}

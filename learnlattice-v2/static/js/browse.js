@@ -60,7 +60,8 @@
     return s + 1;
   }
 
-  /* Fetch and decode the index once per page: [{title, url, desc, subjects, grades, types, contexts, concepts, tags, crit, diff, text}] */
+  /* Fetch and decode the index once per page: [{title, url, desc, subjects, grades, types, contexts, concepts, tags, crit, diff, tier, course, text}]
+     (tier and course are optional: '' when the index row has no such field) */
   function load(src) {
     if (!cache[src]) {
       cache[src] = fetch(src).then(function (r) {
@@ -72,14 +73,15 @@
           var it = {
             title: r[0], url: r[1], desc: r[2],
             subjects: pick(d.s, r[3]), grades: pick(d.g, r[4]), types: pick(d.y, r[5]),
-            contexts: pick(d.x, r[6]), concepts: pick(d.k, r[7]), tags: pick(d.t, r[8]), diff: r[9] || ''
+            contexts: pick(d.x, r[6]), concepts: pick(d.k, r[7]), tags: pick(d.t, r[8]), diff: r[9] || '',
+            tier: r[10] || '', course: r[11] || ''
           };
           it.crit = [];
           it.tags.forEach(function (t) { var m = /^Criterion ([A-D])$/.exec(t); if (m && it.crit.indexOf(m[1]) < 0) it.crit.push(m[1]); });
           it.crit.sort();
           it.tw = words(it.title);
           it.ws = it.tw.concat(words([it.desc, it.subjects.join(' '), it.types.join(' '), it.grades.join(' '), it.tags.join(' '),
-            it.contexts.join(' '), it.concepts.join(' ')].join(' ')));
+            it.contexts.join(' '), it.concepts.join(' '), it.tier, it.course].join(' ')));
           return it;
         });
       });

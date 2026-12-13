@@ -15,6 +15,7 @@
 .bx-g7 { --gx: #15803d; --gw: #dcfce7; }
 .bx-g8 { --gx: #1d4ed8; --gw: #dbeafe; }
 .bx-g9 { --gx: #7e22ce; --gw: #f3e8ff; }
+.bx-g10 { --gx: #0f766e; --gw: #ccfbf1; }   /* grade colours = data/grades.yaml colour / colour_w */
 .bx-ca { --cx: #A0550C; }
 .bx-cb { --cx: #3566e8; }
 .bx-cc { --cx: #0b7f57; }

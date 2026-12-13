@@ -4,12 +4,7 @@
   (dict "title" "Lab Activities" "labels" (slice "Lab Activity") "url" "/resources/")
   (dict "title" "Assessment Toolkit" "labels" (slice "Assessment" "Summative Task" "Criterion B Pack") "url" "/assessment/")
 }}
-{{ $gradeLevels := slice
-  (dict "title" "Grade 6" "url" "/year-levels/grade-6/")
-  (dict "title" "Grade 7" "url" "/year-levels/grade-7/")
-  (dict "title" "Grade 8" "url" "/year-levels/grade-8/")
-  (dict "title" "Grade 9" "url" "/year-levels/grade-9/")
-}}
+{{ $gradeLevels := slice }}{{ range partial "grades/list.html" "live" }}{{ $gradeLevels = $gradeLevels | append (dict "title" .label "url" (printf "/year-levels/%s/" .slug)) }}{{ end }}
 <footer>
   <div class="footer-inner">
     <div>

@@ -233,7 +233,7 @@
         </div>
         <div class="exf-row" data-filter="grade">
           <button type="button" class="exf-chip on" data-v="all">All grades</button>
-          {{ range slice 6 7 8 9 }}<button type="button" class="exf-chip" data-v="{{ . }}">Grade {{ . }}</button>{{ end }}
+          {{ range partial "grades/list.html" "live" }}<button type="button" class="exf-chip" data-v="{{ .num }}">{{ .label }}</button>{{ end }}
         </div>
         <div class="exf-row" data-filter="kc">
           <button type="button" class="exf-chip on" data-v="all">Any key concept</button>
