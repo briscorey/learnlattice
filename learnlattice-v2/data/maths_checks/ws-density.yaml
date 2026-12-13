@@ -1,0 +1,71 @@
+# Worked examples on the density generator page. The generated questions are checked by
+# tests/worksheets-density.test.js; these pin the page text.
+- page: worksheets/science/physics/density
+  what: "Example 1: 60 g ÷ 24 cm³ = 2.5 g/cm³; the slip 24 ÷ 60 = 0.4"
+  compute: "60 / 24"
+  fmt: ".1f"
+  expect: "2.5"
+  contains: ["60 g ÷ 24 cm³ = **2.5 g/cm³**", "**Common mistake:** 0.4 g/cm³. That is 24 ÷ 60"]
+- page: worksheets/science/physics/density
+  what: "Example 1 slip: 24 ÷ 60 = 0.4"
+  compute: "24 / 60"
+  fmt: ".1f"
+  expect: "0.4"
+- page: worksheets/science/physics/density
+  what: "Example 2: candle 45 ÷ 50 = 0.9 (floats); toy 36 ÷ 30 = 1.2 (sinks)"
+  compute: "45 / 50 if 36 / 30 == 1.2 else 0"
+  fmt: ".1f"
+  expect: "0.9"
+  contains: ["45 ÷ 50 = 0.9 g/cm³. That is less than 1.00 g/cm³, so it **floats**", "36 ÷ 30 = 1.2 g/cm³. That is more than 1.00 g/cm³, so it **sinks**"]
+- page: worksheets/science/physics/density
+  what: "Example 3: mass 2.5 × 40 = 100; volume 156 ÷ 7.8 = 20; the slip 156 × 7.8 = 1216.8"
+  compute: "156 * 7.8 if round(2.5 * 40) == 100 and round(156 / 7.8, 9) == 20 else 0"
+  fmt: ".1f"
+  expect: "1216.8"
+  contains: ["2.5 × 40 = **100 g**", "156 ÷ 7.8 = **20 cm³**", "**Common mistake:** 1216.8 cm³"]
+- page: worksheets/science/physics/density
+  what: "Example 4: cuboid 8 × 5 × 3 = 120 cm³, 90 ÷ 120 = 0.75; the slip 90 ÷ 16 = 5.625"
+  compute: "90 / (8 * 5 * 3)"
+  fmt: ".2f"
+  expect: "0.75"
+  contains: ["V = 8 × 5 × 3 = 120 cm³", "90 g ÷ 120 cm³ = **0.75 g/cm³**", "**Common mistake:** 5.625 g/cm³", "8 + 5 + 3 = 16"]
+- page: worksheets/science/physics/density
+  what: "Example 4 slip: 90 ÷ (8 + 5 + 3)"
+  compute: "90 / (8 + 5 + 3)"
+  fmt: ".3f"
+  expect: "5.625"
+- page: worksheets/science/physics/density
+  what: "Example 5: displacement 68 − 50 = 18 cm³, 47 ÷ 18 = 2.6111… ≈ 2.61; the slip 47 ÷ 68 ≈ 0.69"
+  compute: "47 / (68 - 50)"
+  fmt: ".2f"
+  expect: "2.61"
+  contains: ["68 ml − 50 ml = 18 ml = 18 cm³", "47 g ÷ 18 cm³ = 2.6111… ≈ **2.61 g/cm³**", "**Common mistake:** 0.69 g/cm³. That is 47 ÷ 68"]
+- page: worksheets/science/physics/density
+  what: "Example 5 slip: 47 ÷ 68"
+  compute: "47 / 68"
+  fmt: ".2f"
+  expect: "0.69"
+- page: worksheets/science/physics/density
+  what: "Example 6: 1 m³ = 1 000 000 cm³; 2.7 g/cm³ = 2700 kg/m³; 920 kg/m³ = 0.92 g/cm³; the slip 270"
+  compute: "2.7 * 1000 if 100 ** 3 == 1000000 and 920 / 1000 == 0.92 else 0"
+  fmt: ".0f"
+  expect: "2700"
+  contains: ["100 cm × 100 cm × 100 cm = 1 000 000 cm³", "2.7 g/cm³ × 1000 = **2700 kg/m³**", "920 kg/m³ ÷ 1000 = **0.92 g/cm³**", "**Common mistake:** 270 kg/m³"]
+- page: worksheets/science/physics/density
+  what: "Example 7: 94.44 ÷ 12 = 7.87 (iron); 5.4 kg ÷ 0.002 m³ = 2700 kg/m³ (aluminium)"
+  compute: "94.44 / 12 if round(5.4 / 0.002) == 2700 else 0"
+  fmt: ".2f"
+  expect: "7.87"
+  contains: ["94.44 ÷ 12 = 7.87 g/cm³: it is **iron**", "5.4 ÷ 0.002 = 2700 kg/m³, which is 2.7 g/cm³: it is **aluminium**"]
+- page: worksheets/science/physics/density
+  what: "Example 7: bar 10 × 5 × 4 = 200 cm³, 1.792 kg = 1792 g, 1792 ÷ 200 = 8.96 (copper)"
+  compute: "1792 / (10 * 5 * 4) if round(1.792 * 1000) == 1792 else 0"
+  fmt: ".2f"
+  expect: "8.96"
+  contains: ["1.792 kg = 1792 g and V = 200 cm³, so the density is 1792 ÷ 200 = 8.96 g/cm³ (8960 kg/m³): it is **copper**"]
+- page: worksheets/science/physics/density
+  what: "Example 8: ice 18.4 ÷ 20 = 0.92 sinks in ethanol 0.79; iron 23.61 ÷ 3 = 7.87 floats on mercury; gold 38.6 ÷ 2 = 19.3 sinks"
+  compute: "18.4 / 20 if round(23.61 / 3, 2) == 7.87 and round(38.6 / 2, 1) == 19.3 else 0"
+  fmt: ".2f"
+  expect: "0.92"
+  contains: ["18.4 ÷ 20 = 0.92 g/cm³, more than 0.79, so it **sinks**", "23.61 ÷ 3 = 7.87 g/cm³, less than 13.5, so it **floats**", "38.6 ÷ 2 = 19.3 g/cm³, more than 13.5, so it **sinks**"]

@@ -1,0 +1,53 @@
+# Worked examples on the pie charts generator page. The generated questions are checked by
+# tests/worksheets-pie-charts.test.js; these pin the page text.
+- page: worksheets/statistics/pie-charts
+  what: "Example 1: 90° of 120 students is 90/360 = 1/4 = 25% = 30 students; 90% of 120 = 108 is the slip"
+  compute: "Fraction(90, 360) if 90 / 100 * 120 == 108 and 120 * Fraction(90, 360) == 30 else 0"
+  expect: "1/4"
+  contains: ["90/360 = 1/4", "1/4 × 100 = 25%", "360° ÷ 120 = 3° for each student, and 90° ÷ 3° = 30 students walk", "**Common mistake:** 108 students."]
+- page: worksheets/statistics/pie-charts
+  what: "Example 1: bus 135/360 = 3/8, 135 ÷ 3 = 45 students"
+  compute: "Fraction(135, 360) if 135 // 3 == 45 else 0"
+  expect: "3/8"
+  contains: ["135/360 = 3/8, and 135° ÷ 3° = 45 students"]
+- page: worksheets/statistics/pie-charts
+  what: "Example 2: 5, 8, 11, 6 (30 students): 12° each, sectors 60°, 96°, 132°, 72° adding to 360°"
+  compute: "8 * 360 // 30 if sum([5, 8, 11, 6]) == 30 and [f * 360 // 30 for f in [5, 8, 11, 6]] == [60, 96, 132, 72] and 60 + 96 + 132 + 72 == 360 else 0"
+  fmt: "d"
+  expect: "96"
+  contains: ["5 + 8 + 11 + 6 = 30", "360° ÷ 30 = 12°", "walk 5 × 12° = 60°, bus 8 × 12° = 96°, car 11 × 12° = 132°, bike 6 × 12° = 72°", "60 + 96 + 132 + 72 = 360"]
+- page: worksheets/statistics/pie-charts
+  what: "Missing angle: 360 − (90 + 72 + 90) = 108°"
+  compute: "360 - (90 + 72 + 90)"
+  fmt: "d"
+  expect: "108"
+  contains: ["90 + 72 + 90 = 252°", "360° − 252° = 108°", "**Common mistake:** 252°."]
+- page: worksheets/statistics/pie-charts
+  what: "Half-finished table: 96 ÷ 8 = 12° each; bus 5 × 12 = 60°, car 120 ÷ 12 = 10; the table is 360°"
+  compute: "120 // (96 // 8) if 5 * (96 // 8) == 60 and (8 + 5 + 10 + 7) * 12 == 360 and 7 * 12 == 84 else 0"
+  fmt: "d"
+  expect: "10"
+  contains: ["96° ÷ 8 = 12°", "5 × 12° = 60°", "120° ÷ 12° = 10 students"]
+- page: worksheets/statistics/pie-charts
+  what: "Two schools: 90° of 120 = 30, 135° of 40 = 15: Northfield has 15 more; the angle difference is 45"
+  compute: "90 * 120 // 360 - 135 * 40 // 360 if 135 - 90 == 45 else 0"
+  fmt: "d"
+  expect: "15"
+  contains: ["360° ÷ 120 = 3° each, so 90° ÷ 3° = 30 students", "360° ÷ 40 = 9° each, so 135° ÷ 9° = 15 students", "(15 more)", "**Common mistake:** 45."]
+- page: worksheets/statistics/pie-charts
+  what: "84° of 90 people: 4° each, 21 people"
+  compute: "84 * 90 // 360 if 84 * 90 % 360 == 0 else 0"
+  fmt: "d"
+  expect: "21"
+  contains: ["360° ÷ 90 = 4°", "84° ÷ 4° = 21 people"]
+- page: worksheets/statistics/pie-charts
+  what: "120° stands for 12: 10° each, 36 altogether, 60° is 6"
+  compute: "360 // (120 // 12) if 60 // (120 // 12) == 6 else 0"
+  fmt: "d"
+  expect: "36"
+  contains: ["120° ÷ 12 = 10°", "360° ÷ 10° = 36 children", "60° ÷ 10° = 6 children"]
+- page: worksheets/statistics/pie-charts
+  what: "35% is 35 × 3.6 = 126°"
+  compute: "Fraction(35 * 360, 100)"
+  expect: "126"
+  contains: ["1% is 3.6°", "35 × 3.6° = 126°", "**Common mistake:** 35°."]

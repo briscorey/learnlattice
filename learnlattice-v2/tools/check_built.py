@@ -39,12 +39,13 @@ what Google, the search box and a teacher actually get.
      `skill:`) carries the generator markup (app, preview, three levels, questions, versions, Print, Answer key,
      Worked solutions, Do it online) and loads engine.js plus its skill script, which exist; its canonical URL has
      no query string and it has WebApplication JSON-LD. Online (student) pages (`layout: online`) are noindexed,
-     out of the sitemap, in online mode and have no ad slots. The hub links every live skill. No ad code or ad slot
+     out of the sitemap, in online mode and have no ad slots. Each hub links every live skill of its subject
+     (/worksheets/ the maths skills, /worksheets/science/ the ones with `subject: science`). No ad code or ad slot
      anywhere in the build unless hugo.toml params.ads_enabled is true, and even then only on teacher-facing
      /worksheets/ pages.
  17. Email sign-ups, the free sample pack and the shop (data/shop.yaml): every Buttondown form in the build posts
      (method post) to exactly data/shop.yaml `buttondown`, with no tag or a known tag; sample-pack and waitlist forms
-     carry a privacy note (.wso-privacy). The /worksheets/ hub and every skill page offer the starter pack with a form
+     carry a privacy note (.wso-privacy). The /worksheets/ hub and every maths skill page offer the starter pack with a form
      tagged `sample_pack.tag` AND a plain "Download without signing up" link to the PDF. The PDF is built and current
      (tools/gen_sample_pack.py check: engine + skill + script hash, PDF SHA-256 and metadata). The thanks page is built,
      noindex, out of the sitemap, links the PDF and has no form or ad. /shop/ has a waitlist form with each waitlist pack's
@@ -573,17 +574,25 @@ def check_worksheets(pub, params, sitemap_locs):
             fails.append("online worksheet page %s has an ad slot or ad code (students use it: never)" % url)
         if "newsletter-form" in html:
             fails.append("online worksheet page %s shows the newsletter sign-up (student page)" % url)
-    hub = os.path.join(pub, "worksheets", "index.html")
+    # two hubs: /worksheets/ lists the maths skills, /worksheets/science/ the science ones (`subject: science`)
     data = os.path.join(ROOT, "data", "worksheets.yaml")
     if os.path.exists(data):
         listed = (yaml.safe_load(open(data, encoding="utf-8")) or {}).get("skills") or []
-        hub_html = open(hub, encoding="utf-8").read() if os.path.exists(hub) else ""
-        if not hub_html:
-            fails.append("/worksheets/ hub is not built")
+        hubs = {"maths": "/worksheets/", "science": "/worksheets/science/"}
+        hub_html = {}
+        for subj, hu in hubs.items():
+            f = os.path.join(pub, hu.strip("/"), "index.html")
+            hub_html[subj] = open(f, encoding="utf-8").read() if os.path.exists(f) else ""
+            if not hub_html[subj] and (subj == "maths" or any((s.get("subject") or "maths") == subj for s in listed)):
+                fails.append("%s hub is not built" % hu)
         for sk in listed:
+            subj = sk.get("subject") or "maths"
+            if subj not in hubs:
+                fails.append("data/worksheets.yaml: %s has subject %r (maths or science)" % (sk.get("id"), subj))
+                continue
             if sk.get("status") == "live":
-                if not sk.get("url") or ('href="%s"' % sk["url"]) not in hub_html:
-                    fails.append("/worksheets/ hub does not link live skill %s" % sk.get("id"))
+                if not sk.get("url") or ('href="%s"' % sk["url"]) not in hub_html[subj]:
+                    fails.append("%s hub does not link live skill %s" % (hubs[subj], sk.get("id")))
             elif sk.get("url"):
                 fails.append("data/worksheets.yaml: %s is not live but has a url (coming-soon items must not link)" % sk.get("id"))
     for f in glob.glob(os.path.join(pub, "**", "*"), recursive=True):
@@ -694,9 +703,15 @@ def check_offers(pub, sitemap_locs, root=None):
         except ImportError:  # pragma: no cover
             fails.append("tools/gen_sample_pack.py is missing")
         offer_pages[:] = ["/worksheets/"]
+        # the starter pack is algebra: the maths hub and maths skill pages offer it, science pages do not
+        try:
+            sci = {s.get("id") for s in (yaml.safe_load(open(os.path.join(root, "data", "worksheets.yaml"), encoding="utf-8")) or {}).get("skills") or []
+                   if s.get("subject") == "science"}
+        except OSError:
+            sci = set()
         for md in glob.glob(os.path.join(root, "content", "worksheets", "**", "*.md"), recursive=True):
             fm = front_matter(md)
-            if fm.get("skill") and fm.get("url") and fm.get("layout") != "online":
+            if fm.get("skill") and fm.get("url") and fm.get("layout") != "online" and fm.get("skill") not in sci:
                 offer_pages.append("/" + str(fm["url"]).strip("/") + "/")
         for url in offer_pages:
             html = page(url)

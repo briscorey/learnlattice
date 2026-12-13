@@ -2,7 +2,7 @@
        `sample` (data/worksheets.yaml), so it is never blank; when the band comes into view home-feat.js lazy-loads the
        real engine (static/js/worksheets/engine.js + the skill file, about 12 KB gzipped, cached) and writes a new
        question every few seconds. If the engine cannot load, the samples stay and the links still work. */ -}}
-{{- $gens := where site.Data.worksheets.skills "status" "live" -}}
+{{- $gens := where (partial "worksheets/skills.html" "maths") "status" "live" -}}
 {{- $demo := slice -}}
 {{- range slice "expanding-brackets" "solving-equations" "percentages" -}}{{- range where $gens "id" . -}}{{- $demo = $demo | append . -}}{{- end -}}{{- end -}}
 {{- $first := index $demo 0 -}}
@@ -14,8 +14,8 @@
       <h2 id="hf-gens-h"><span class="hf-big">{{ len $gens }}</span> maths generators. A fresh sheet every click.</h2>
       <p class="hf-dek">Bronze, silver and gold questions with the answers on a separate page. Print it, project it, or make a new one for the second class.</p>
       <ul class="hf-brs">
-        {{- range site.Data.worksheet_branches.branches }}{{ $b := . }}{{ $n := len (where $gens "branch" "in" (union (slice $b.name) ($b.also | default slice))) }}{{ if $n }}
-        <li><a href="/worksheets/{{ $b.dir }}/" class="hf-br-{{ $b.key }}"><b>{{ $n }}</b> {{ $b.short }}</a></li>
+        {{- range partial "worksheets/branches.html" "maths" }}{{ $b := . }}{{ $n := len (where $gens "branch" "in" (union (slice $b.name) ($b.also | default slice))) }}{{ if $n }}
+        <li><a href="{{ $b.url }}" class="hf-br-{{ $b.key }}"><b>{{ $n }}</b> {{ $b.short }}</a></li>
         {{- end }}{{ end }}
       </ul>
       <p class="hf-more"><a href="/worksheets/">Browse all {{ len $gens }} generators</a></p>

@@ -162,6 +162,9 @@ jobs:
       - name: Circles generator tests
         if: always()
         run: node tests/worksheets-circles.test.js
+      - name: Density generator tests
+        if: always()
+        run: node tests/worksheets-density.test.js
       - name: Pythagoras generator tests
         if: always()
         run: node tests/worksheets-pythagoras.test.js
@@ -171,18 +174,42 @@ jobs:
       - name: Standard form generator tests
         if: always()
         run: node tests/worksheets-standard-form.test.js
+      - name: Atomic structure generator tests
+        if: always()
+        run: node tests/worksheets-atomic-structure.test.js
       - name: Averages generator tests
         if: always()
         run: node tests/worksheets-averages.test.js
+      - name: Scatter graphs generator tests
+        if: always()
+        run: node tests/worksheets-scatter-graphs.test.js
       - name: Probability generator tests
         if: always()
         run: node tests/worksheets-probability.test.js
+      - name: Pie charts generator tests
+        if: always()
+        run: node tests/worksheets-pie-charts.test.js
+      - name: Two-way tables generator tests
+        if: always()
+        run: node tests/worksheets-two-way-tables.test.js
       - name: Angles generator tests
         if: always()
         run: node tests/worksheets-angles.test.js
       - name: Area and perimeter generator tests
         if: always()
         run: node tests/worksheets-area-and-perimeter.test.js
+      - name: Speed, distance and time generator tests
+        if: always()
+        run: node tests/worksheets-speed-distance-time.test.js
+      - name: Balancing chemical equations generator tests
+        if: always()
+        run: node tests/worksheets-balancing-equations.test.js
+      - name: Processing data generator tests (science)
+        if: always()
+        run: node tests/worksheets-processing-data.test.js
+      - name: Magnification generator tests
+        if: always()
+        run: node tests/worksheets-magnification.test.js
 
       - name: Set up Hugo 0.142.0 extended (same as the site)
         uses: peaceiris/actions-hugo@v3

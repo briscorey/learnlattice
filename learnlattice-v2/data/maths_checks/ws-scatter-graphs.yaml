@@ -1,0 +1,38 @@
+# Worked examples on the scatter graphs generator page. The generated questions are checked by
+# tests/worksheets-scatter-graphs.test.js (which also rebuilds these examples with the generator); these pin the page text.
+- page: worksheets/statistics/scatter-graphs
+  what: "Example 1: hours revised vs score is positive (r > 0.85); 4 scores above 60, 5 at or above 60"
+  compute: "sum(1 for y in [30, 40, 35, 50, 55, 65, 60, 75, 85, 90] if y > 60) if statistics.correlation([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [30, 40, 35, 50, 55, 65, 60, 75, 85, 90]) > 0.85 and sum(1 for y in [30, 40, 35, 50, 55, 65, 60, 75, 85, 90] if y >= 60) == 5 else 0"
+  fmt: "d"
+  expect: "4"
+  contains: ["(1, 30), (2, 40), (3, 35), (4, 50), (5, 55), (6, 65), (7, 60), (8, 75), (9, 85) and (10, 90)", "so there is positive correlation", "65, 75, 85 and 90, so 4 students", "**Common mistake:** 5."]
+- page: worksheets/statistics/scatter-graphs
+  what: "Example 2: the car outlier (5, 4) is 7.5 (£7500) below the line through the other eight, which gives 11.5 at 5 years"
+  compute: "statistics.linear_regression([1, 2, 3, 4, 6, 7, 8, 9], [18, 16, 14, 14, 10, 8, 6, 6]).intercept + 5 * statistics.linear_regression([1, 2, 3, 4, 6, 7, 8, 9], [18, 16, 14, 14, 10, 8, 6, 6]).slope"
+  fmt: ".1f"
+  expect: "11.5"
+  contains: ["(1, 18), (2, 16), (3, 14), (4, 14), (5, 4), (6, 10), (7, 8), (8, 6) and (9, 6)", "gives about 11.5 at 5 years", "worth £7500 less"]
+- page: worksheets/statistics/scatter-graphs
+  what: "Example 3: mean point (5, 47.9), least-squares gradient 7.68"
+  compute: "statistics.linear_regression([2, 3, 4, 5, 6, 7, 8], [25, 30, 45, 45, 55, 65, 70]).slope if statistics.mean([2, 3, 4, 5, 6, 7, 8]) == 5 and round(statistics.mean([25, 30, 45, 45, 55, 65, 70]), 1) == 47.9 else 0"
+  fmt: ".2f"
+  expect: "7.68"
+  contains: ["35 ÷ 7 = 5", "335 ÷ 7 = 47.9", "7.68 marks per hour"]
+- page: worksheets/statistics/scatter-graphs
+  what: "Example 3: estimate at 4 hours is 40.2, about 40"
+  compute: "statistics.mean([25, 30, 45, 45, 55, 65, 70]) + (4 - 5) * statistics.linear_regression([2, 3, 4, 5, 6, 7, 8], [25, 30, 45, 45, 55, 65, 70]).slope"
+  fmt: ".1f"
+  expect: "40.2"
+  contains: ["about 40 (47.9 − 7.68 = 40.2)"]
+- page: worksheets/statistics/scatter-graphs
+  what: "Example 3: 60% gives about 6.6 hours; 12 hours extrapolates to about 102%"
+  compute: "5 + (60 - statistics.mean([25, 30, 45, 45, 55, 65, 70])) / statistics.linear_regression([2, 3, 4, 5, 6, 7, 8], [25, 30, 45, 45, 55, 65, 70]).slope if round(statistics.mean([25, 30, 45, 45, 55, 65, 70]) + 7 * statistics.linear_regression([2, 3, 4, 5, 6, 7, 8], [25, 30, 45, 45, 55, 65, 70]).slope) == 102 else 0"
+  fmt: ".1f"
+  expect: "6.6"
+  contains: ["about 6.6 hours", "predict about 102%"]
+- page: worksheets/statistics/scatter-graphs
+  what: "Online tolerance for Example 3 at 4 hours: 40.2 ± 5 accepts 38, 40 and 44 (one small square is 5 marks)"
+  compute: "max(v for v in [38, 40, 44] if abs(v - 40.18) <= 5) if all(abs(v - 40.18) <= 5 for v in [38, 40, 44]) else 0"
+  fmt: "d"
+  expect: "44"
+  contains: ["so 38, 40 and 44 are all right for Example 3"]

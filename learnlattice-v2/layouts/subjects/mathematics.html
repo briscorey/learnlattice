@@ -60,7 +60,7 @@
 
 {{ partial "maths/tools.html" "" }}
 
-{{- with where site.Data.worksheets.skills "status" "live" }}
+{{- with where (partial "worksheets/skills.html" "maths") "status" "live" }}
 <section class="mh-sec" id="worksheets" aria-labelledby="mh-ws-h">
   <a class="mh-wsgen" href="/worksheets/">
     <span class="mh-wsgen-copy">

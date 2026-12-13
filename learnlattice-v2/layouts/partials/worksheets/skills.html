@@ -1,0 +1,6 @@
+{{- /* worksheets/skills.html: the generators of one subject (data/worksheets.yaml, status live or soon), in data order.
+       Call: partial "worksheets/skills.html" "science" ("maths" or "science"; a skill without `subject:` is maths). */ -}}
+{{- $sub := . | default "maths" -}}
+{{- $out := slice -}}
+{{- range site.Data.worksheets.skills }}{{ if and (in (slice "live" "soon") .status) (eq (.subject | default "maths") $sub) }}{{ $out = $out | append . }}{{ end }}{{ end -}}
+{{- return $out -}}

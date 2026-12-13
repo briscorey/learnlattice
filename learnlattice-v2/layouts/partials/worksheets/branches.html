@@ -1,0 +1,7 @@
+{{- /* worksheets/branches.html: the branches of one subject's hub, in data order, each with `subject` and `url` (as
+       worksheets/branch-of.html gives them). Call: partial "worksheets/branches.html" "science" ("maths" or "science";
+       a branch without `subject:` is maths). */ -}}
+{{- $sub := . | default "maths" -}}
+{{- $out := slice -}}
+{{- range site.Data.worksheet_branches.branches }}{{ if eq (.subject | default "maths") $sub }}{{ $out = $out | append (partial "worksheets/branch-of.html" .name) }}{{ end }}{{ end -}}
+{{- return $out -}}

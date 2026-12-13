@@ -230,6 +230,29 @@ Object.assign(SKILL_KB, { 'averages.js': 20, 'probability.js': 20 });
 // angles.js and area-and-perimeter.js draw every question's diagram in SVG (true angles and arcs, shapes to scale with
 // labels that dodge each other); tests/worksheets-angles.test.js and tests/worksheets-area-and-perimeter.test.js hold them to 20 KB.
 Object.assign(SKILL_KB, { 'angles.js': 20, 'area-and-perimeter.js': 20 });
+// speed-distance-time.js (the reference science generator) draws distance–time graphs to scale, nine little vehicles and
+// the formula triangle, and reads typed units (km/h, m/s, 2 h 30 min) itself; tests/worksheets-speed-distance-time.test.js
+// holds it to 24 KB too.
+Object.assign(SKILL_KB, { 'speed-distance-time.js': 24 });
+// balancing-equations.js carries its list of about 100 real reactions and their names (about 6 KB of data);
+// tests/worksheets-balancing-equations.test.js holds it to 20 KB.
+Object.assign(SKILL_KB, { 'balancing-equations.js': 20 });
+// atomic-structure.js (science) carries the element table (26 elements, isotopes, ions, abundances), draws Bohr diagrams
+// and nucleus grids, and reads seven kinds of answer (counts, elements, arrangements, group and period, ions...);
+// tests/worksheets-atomic-structure.test.js holds it to 24 KB too.
+Object.assign(SKILL_KB, { 'atomic-structure.js': 24 });
+// processing-data.js (science, Criterion C) draws results tables and line or bar graphs for eleven kinds of question;
+// tests/worksheets-processing-data.test.js holds it to 24 KB.
+Object.assign(SKILL_KB, { 'processing-data.js': 24 });
+// magnification.js (science) draws microscopes, specimens over an on-sheet ruler, scale bars, the I-A-M triangle and the
+// mm → µm → nm ladder, and reads lengths with units; tests/worksheets-magnification.test.js holds it to 22 KB.
+Object.assign(SKILL_KB, { 'magnification.js': 22 });
+// scatter-graphs.js draws every scatter graph in SVG (gridlines, axis titles, the line of best fit through the mean point,
+// reading guides) and carries ten real contexts; tests/worksheets-scatter-graphs.test.js holds it to 20 KB too.
+Object.assign(SKILL_KB, { 'scatter-graphs.js': 20 });
+// two-way-tables.js draws two-way tables (gaps filled line by line) and two-set Venn diagrams; its own test holds it to 20 KB.
+Object.assign(SKILL_KB, { 'two-way-tables.js': 20 });
+SKILL_KB['density.js'] = 22; // draws a balance, cuboids, measuring cylinders and beakers, reads its own units (tests/worksheets-density.test.js)
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);

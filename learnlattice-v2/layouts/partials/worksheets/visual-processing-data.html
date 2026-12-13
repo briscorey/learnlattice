@@ -1,0 +1,73 @@
+{{- /* worksheets/visual-processing-data.html: the animated diagram at the top of the processing data page.
+   A results table (water temperature vs time to dissolve, three repeats): the anomaly 131 is ringed, the means are
+   worked out without it (98 + 96) ÷ 2 = 97, the means are plotted, and the trend is read off. Five steps, about 5 s.
+   Inline SVG + CSS (static/css/ws-processing-data.css) + a few lines of JS, no libraries. Plays once when it scrolls
+   into view, then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished still frame.
+   Same pattern as visual-averages.html. */ -}}
+<figure class="wpdh ws-vis" id="wpdh" data-step="4" aria-labelledby="wpdh-t">
+  <figcaption class="wpdh-head"><span class="wpdh-kind">Results table</span><b id="wpdh-t">Spot the anomaly, find the means, plot them</b></figcaption>
+  <svg class="wpdh-svg" viewBox="0 0 400 250" role="img" aria-labelledby="wpdh-alt">
+    <title id="wpdh-alt">A results table of water temperature against time to dissolve, with three repeats. At 20 °C the times are 150, 154 and 152 seconds; at 40 °C they are 98, 131 and 96; at 60 °C they are 63, 61 and 62. 131 is an anomaly, far from 98 and 96, so it is left out: the mean at 40 °C is (98 + 96) ÷ 2 = 97. The means 152, 97 and 62 are plotted on a line graph: as the temperature increases, the time to dissolve decreases.</title>
+    <g aria-hidden="true">
+    <rect class="wpdh-iv" x="6" y="12" width="52" height="50" rx="6"/><text class="wpdh-h" x="32" y="34">Temp</text><text class="wpdh-h" x="32" y="50">(°C)</text>
+    <rect class="wpdh-dv" x="60" y="12" width="136" height="24" rx="6"/><text class="wpdh-h" x="128" y="29">Time to dissolve (s)</text>
+    <rect class="wpdh-dv" x="60" y="38" width="44" height="24" rx="5"/><text class="wpdh-h" x="82" y="55">Trial 1</text>
+    <rect class="wpdh-dv" x="106" y="38" width="44" height="24" rx="5"/><text class="wpdh-h" x="128" y="55">Trial 2</text>
+    <rect class="wpdh-dv" x="152" y="38" width="44" height="24" rx="5"/><text class="wpdh-h" x="174" y="55">Trial 3</text>
+    <text x="32" y="90" style="fill:var(--iv)">20</text><text x="82" y="90">150</text><text x="128" y="90">154</text><text x="174" y="90">152</text>
+    <text x="32" y="128" style="fill:var(--iv)">40</text><text x="82" y="128">98</text><text x="128" y="128">131</text><text x="174" y="128">96</text>
+    <text x="32" y="166" style="fill:var(--iv)">60</text><text x="82" y="166">63</text><text x="174" y="166">62</text><text x="128" y="166">61</text>
+    <g data-at="1"><rect class="wpdh-ring" x="108" y="106" width="40" height="30" rx="10"/><text class="wpdh-h" x="128" y="154" style="fill:var(--an)">anomaly</text></g>
+    <g data-at="2">
+      <rect class="wpdh-mn" x="198" y="38" width="46" height="24" rx="5"/><text class="wpdh-h" x="221" y="55">Mean</text>
+      <text class="wpdh-mv" x="221" y="90">152</text><text class="wpdh-mv" x="221" y="128">97</text><text class="wpdh-mv" x="221" y="166">62</text>
+      <text x="125" y="205" style="font-size:15px">(98 + 96) ÷ 2 = <tspan style="fill:var(--m)">97</tspan></text>
+    </g>
+    <g data-at="3">
+      <path class="wpdh-ax" d="M266 64V222H392"/>
+      <text class="wpdh-h" x="290" y="238">20</text><text class="wpdh-h" x="328" y="238">40</text><text class="wpdh-h" x="366" y="238">60</text>
+      <text class="wpdh-h" x="256" y="226" style="text-anchor:end">0</text><text class="wpdh-h" x="256" y="76" style="text-anchor:end">160</text>
+      <polyline class="wpdh-ln" points="290,79.5 328,131.1 366,163.9"/>
+      <path class="wpdh-pt" d="M285 74.5l10 10m0-10l-10 10M323 126.1l10 10m0-10l-10 10M361 158.9l10 10m0-10l-10 10"/>
+    </g>
+    <g data-at="4"><text x="330" y="44" style="font-size:13px;fill:var(--c)">time goes down</text></g>
+    </g>
+  </svg>
+  <p class="wpdh-cap" aria-live="polite">
+    <span data-cap="0"><b class="wpdh-k">table</b> Three repeats at each temperature. The independent variable is in the first column, the units in brackets.</span>
+    <span data-cap="1"><b class="wpdh-k">anomaly</b> 131 is far from 98 and 96: it is an <b>anomaly</b>. Leave it out (or repeat that trial).</span>
+    <span data-cap="2"><b class="wpdh-k">mean</b> Mean without it: (98 + 96) ÷ 2 = <b>97</b>. The other rows: 456 ÷ 3 = 152 and 186 ÷ 3 = 62.</span>
+    <span data-cap="3"><b class="wpdh-k">plot</b> Temperature is a number on a scale, so plot the means on a <b>line graph</b>.</span>
+    <span data-cap="4"><b class="wpdh-k">trend</b> As the temperature increases, the time to dissolve <b>decreases</b>: from 152 s to 62 s is a 59.2% decrease.</span>
+  </p>
+  <div class="wpdh-btns" hidden>
+    <button type="button" class="wpdh-btn" data-wpdh-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wpdh-btn" data-wpdh-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wpdh-btn wpdh-btn--go" data-wpdh-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wpdh');if(!f||f.wsv)return;f.wsv=1;
+  var n=5,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wpdh-nt');show(0);void f.offsetWidth;f.classList.remove('wpdh-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1100:900);})();}
+  f.classList.add('wpdh-js');f.querySelector('.wpdh-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wpdh-play]').addEventListener('click',play);
+  f.querySelector('[data-wpdh-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wpdh-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

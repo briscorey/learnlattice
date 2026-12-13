@@ -1,0 +1,27 @@
+# Worked examples on the speed, distance and time generator page. The generated questions are checked by
+# tests/worksheets-speed-distance-time.test.js; these pin the page text.
+- page: worksheets/science/physics/speed-distance-time
+  what: "Example 1: 45 km in 3 hours is 15 km/h; 400 m in 80 s is 5 m/s (80 ÷ 400 = 0.2 is time ÷ distance)"
+  compute: "str(Fraction(45, 3)) if Fraction(400, 80) == 5 and Fraction(80, 400) == Fraction(1, 5) else 'x'"
+  expect: "15"
+  contains: ["45 ÷ 3 = **15 km/h**", "400 ÷ 80 = **5 m/s**", "**Common mistake:** 0.2 m/s for the runner. That is 80 ÷ 400"]
+- page: worksheets/science/physics/speed-distance-time
+  what: "Example 2: 120 km/h for 2.5 h is 300 km; 150 km at 60 km/h takes 2.5 hours"
+  compute: "str(int(120 * Fraction(5, 2))) if Fraction(150, 60) == Fraction(5, 2) else 'x'"
+  expect: "300"
+  contains: ["120 × 2.5 = **300 km**", "150 ÷ 60 = **2.5 hours** (2 hours 30 minutes)"]
+- page: worksheets/science/physics/speed-distance-time
+  what: "Example 3: 36 km/h for 20 min is 12 km (36 × 20 = 720); 72 km/h = 20 m/s (72 × 3.6 = 259.2); 15 m/s = 54 km/h"
+  compute: "str(int(36 * Fraction(20, 60))) if Fraction(72 * 1000, 3600) == 20 and Fraction(15 * 3600, 1000) == 54 and 36 * 20 == 720 and Fraction(72) * Fraction(36, 10) == Fraction(2592, 10) else 'x'"
+  expect: "12"
+  contains: ["36 × 1/3 = **12 km**", "72 ÷ 3.6 = **20 m/s**", "15 × 3.6 = **54 km/h**", "**Common mistake:** 720 km for the bus", "**Common mistake:** 259.2 m/s for 72 km/h"]
+- page: worksheets/science/physics/speed-distance-time
+  what: "Example 4: 6 km in 20 min is 18 km/h, stopped 30 − 20 = 10 minutes, 12 km in 30 min is 24 km/h (12 ÷ 30 = 0.4 km per minute)"
+  compute: "str(int(Fraction(18 - 6) / Fraction(60 - 30, 60))) if Fraction(6) / Fraction(20, 60) == 18 and 30 - 20 == 10 and Fraction(12, 30) == Fraction(4, 10) else 'x'"
+  expect: "24"
+  contains: ["6 ÷ 1/3 = **18 km/h**", "30 − 20 = **10 minutes**", "12 ÷ 0.5 = **24 km/h**", "**Common mistake:** 0.4 for section C. That is 12 ÷ 30"]
+- page: worksheets/science/physics/speed-distance-time
+  what: "Example 5: 18 km in 60 min is 18 km/h; the mean of 18 and 24 is 21; without the stop 18 km in 50 min is 21.6 km/h"
+  compute: "str(float(Fraction(18) / Fraction(50, 60))) if Fraction(18, 1) == 18 and Fraction(18 + 24, 2) == 21 else 'x'"
+  expect: "21.6"
+  contains: ["18 km ÷ 1 h = **18 km/h**", "**Common mistake:** 21 km/h, the mean of 18 km/h and 24 km/h", "**Common mistake:** 21.6 km/h", "18 km ÷ 50 minutes"]

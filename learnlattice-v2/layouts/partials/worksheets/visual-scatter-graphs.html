@@ -1,0 +1,59 @@
+{{- /* worksheets/visual-scatter-graphs.html: the animated diagram at the top of the scatter graphs page.
+   Nine students: hours revised (1 to 9) and test score. The points go up from left to right (positive correlation),
+   the line of best fit goes through the mean point (5, 52.2), and reading up from 6.5 hours and across gives a score
+   of about 63 (52.2 + 7.08 × 1.5 = 62.8). Five steps, about 5 s. Inline SVG + CSS (static/css/ws-scatter-graphs.css) +
+   a few lines of JS, no libraries. Plays once when it scrolls into view, then Replay / Back / Next. Without JS, and
+   with prefers-reduced-motion, it shows the finished still frame. */ -}}
+<figure class="wsgh ws-vis" id="wsgh" data-step="4" aria-labelledby="wsgh-t">
+  <figcaption class="wsgh-head"><span class="wsgh-kind">Scatter graph</span><b id="wsgh-t">Plot the points, spot the pattern, draw the line, estimate</b></figcaption>
+  <svg class="wsgh-svg" viewBox="0 0 400 262" role="img" aria-labelledby="wsgh-alt">
+    <title id="wsgh-alt">A scatter graph of hours revised against test score for nine students. The points go up from left to right, so there is positive correlation. The line of best fit goes through the mean point, 5 hours and 52.2 marks. Reading up from 6.5 hours to the line and across gives an estimated score of about 63.</title>
+    <g aria-hidden="true">
+    <line class="wsgh-g" x1="50" x2="50" y1="15" y2="215"/><line class="wsgh-g" x1="83" x2="83" y1="15" y2="215"/><line class="wsgh-g" x1="116" x2="116" y1="15" y2="215"/><line class="wsgh-g" x1="149" x2="149" y1="15" y2="215"/><line class="wsgh-g" x1="182" x2="182" y1="15" y2="215"/><line class="wsgh-g" x1="215" x2="215" y1="15" y2="215"/><line class="wsgh-g" x1="248" x2="248" y1="15" y2="215"/><line class="wsgh-g" x1="281" x2="281" y1="15" y2="215"/><line class="wsgh-g" x1="314" x2="314" y1="15" y2="215"/><line class="wsgh-g" x1="347" x2="347" y1="15" y2="215"/><line class="wsgh-g" x1="380" x2="380" y1="15" y2="215"/><line class="wsgh-g" x1="50" x2="380" y1="215" y2="215"/><line class="wsgh-g" x1="50" x2="380" y1="195" y2="195"/><line class="wsgh-g" x1="50" x2="380" y1="175" y2="175"/><line class="wsgh-g" x1="50" x2="380" y1="155" y2="155"/><line class="wsgh-g" x1="50" x2="380" y1="135" y2="135"/><line class="wsgh-g" x1="50" x2="380" y1="115" y2="115"/><line class="wsgh-g" x1="50" x2="380" y1="95" y2="95"/><line class="wsgh-g" x1="50" x2="380" y1="75" y2="75"/><line class="wsgh-g" x1="50" x2="380" y1="55" y2="55"/><line class="wsgh-g" x1="50" x2="380" y1="35" y2="35"/><line class="wsgh-g" x1="50" x2="380" y1="15" y2="15"/>
+    <path class="wsgh-ax" d="M50 11V215H384"/>
+    <text class="wsgh-n" x="50" y="230">0</text><text class="wsgh-n" x="116" y="230">2</text><text class="wsgh-n" x="182" y="230">4</text><text class="wsgh-n" x="248" y="230">6</text><text class="wsgh-n" x="314" y="230">8</text><text class="wsgh-n" x="380" y="230">10</text><text class="wsgh-n" x="40" y="219" style="text-anchor:end">0</text><text class="wsgh-n" x="40" y="179" style="text-anchor:end">20</text><text class="wsgh-n" x="40" y="139" style="text-anchor:end">40</text><text class="wsgh-n" x="40" y="99" style="text-anchor:end">60</text><text class="wsgh-n" x="40" y="59" style="text-anchor:end">80</text><text class="wsgh-n" x="40" y="19" style="text-anchor:end">100</text>
+    <text class="wsgh-t" x="215" y="252">Hours revised</text><text class="wsgh-t" transform="translate(12 115) rotate(-90)">Test score (%)</text>
+    <g data-at="1"><circle class="wsgh-pt" cx="83" cy="165" r="6"/><circle class="wsgh-pt" cx="116" cy="155" r="6"/><circle class="wsgh-pt" cx="149" cy="135" r="6"/><circle class="wsgh-pt" cx="182" cy="135" r="6"/><circle class="wsgh-pt" cx="215" cy="105" r="6"/><circle class="wsgh-pt" cx="248" cy="95" r="6"/><circle class="wsgh-pt" cx="281" cy="85" r="6"/><circle class="wsgh-pt" cx="314" cy="65" r="6"/><circle class="wsgh-pt" cx="347" cy="55" r="6"/></g>
+    <g data-at="2"><path class="wsgh-up" d="M83 180 347 40"/><text class="wsgh-eq" x="70" y="38">positive correlation</text></g>
+    <g data-at="3"><line class="wsgh-lb" x1="83" y1="167.2" x2="347" y2="53.9"/><path class="wsgh-mn" d="M207 110.6h16M215 102.6v16"/></g>
+    <g data-at="4"><path class="wsgh-gd" d="M264.5 215V89.3H50"/><circle cx="264.5" cy="89.3" r="5" fill="var(--gd)"/><text class="wsgh-eq" x="275" y="140">about&#160;<tspan>63</tspan></text></g>
+    </g>
+  </svg>
+  <p class="wsgh-cap" aria-live="polite">
+    <span data-cap="0"><b class="wsgh-k">axes</b> Hours revised along the bottom, test score up the side.</span>
+    <span data-cap="1"><b class="wsgh-k">plot</b> Each student is one point: across for the hours, up for the score.</span>
+    <span data-cap="2"><b class="wsgh-k">pattern</b> The points go up from left to right: <b>positive correlation</b>.</span>
+    <span data-cap="3"><b class="wsgh-k">line</b> The line of best fit goes through the mean point (5, 52.2), marked +.</span>
+    <span data-cap="4"><b class="wsgh-k">estimate</b> Up from 6.5 hours to the line, then across: a score of <b>about 63</b>.</span>
+  </p>
+  <div class="wsgh-btns" hidden>
+    <button type="button" class="wsgh-btn" data-wsgh-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wsgh-btn" data-wsgh-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wsgh-btn wsgh-btn--go" data-wsgh-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wsgh');if(!f||f.wsv)return;f.wsv=1;
+  var n=5,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wsgh-nt');show(0);void f.offsetWidth;f.classList.remove('wsgh-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1200:900);})();}
+  f.classList.add('wsgh-js');f.querySelector('.wsgh-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wsgh-play]').addEventListener('click',play);
+  f.querySelector('[data-wsgh-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wsgh-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

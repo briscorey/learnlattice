@@ -1,0 +1,62 @@
+{{- /* worksheets/visual-speed-distance-time.html: the animated diagram at the top of the speed, distance and time page.
+   A car drives 120 m along a road (distance blue), a stopwatch reads 8 s (time orange), then the formula triangle and
+   speed = 120 m ÷ 8 s = 15 m/s (speed pink). Four steps, about 5 s. Inline SVG + CSS
+   (static/css/ws-speed-distance-time.css) + a few lines of JS, no libraries. Plays once when it scrolls into view, then
+   Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished frame. */ -}}
+<figure class="sdv ws-vis" id="sdv" data-step="3" aria-labelledby="sdv-t">
+  <figcaption class="sdv-head"><span class="sdv-kind">Speed</span><b id="sdv-t">How far, how long, how fast</b></figcaption>
+  <svg class="sdv-svg" viewBox="0 0 400 236" role="img" aria-labelledby="sdv-alt">
+    <title id="sdv-alt">A car drives 120 metres along a road in 8 seconds. Speed = distance ÷ time = 120 m ÷ 8 s = 15 m/s. The formula triangle has d on top and s and t underneath.</title>
+    <g aria-hidden="true">
+    <rect class="sdv-road" x="14" y="56" width="372" height="40" rx="8"/>
+    <line class="sdv-dash" x1="22" y1="76" x2="380" y2="76"/>
+    <line class="sdv-tick" x1="40" y1="96" x2="40" y2="106"/><line class="sdv-tick" x1="115" y1="96" x2="115" y2="102"/><line class="sdv-tick" x1="190" y1="96" x2="190" y2="106"/><line class="sdv-tick" x1="265" y1="96" x2="265" y2="102"/><line class="sdv-tick" x1="340" y1="96" x2="340" y2="106"/>
+    <text class="sdv-n" x="40" y="119">0 m</text><text class="sdv-n" x="190" y="119">60 m</text><text class="sdv-n" x="340" y="119">120 m</text>
+    <g class="sdv-car" data-at="1"><path class="sdv-cb" d="M296 70V64Q296 60 300 59.5L306 52Q309 49 313 49H329Q333 49 336 52.5L340 58H346Q352 58 352 63V70Z"/><path class="sdv-cw" d="M308 58 312 53H320V58ZM323 53H329L332 58H323Z"/><circle class="sdv-ct" cx="308" cy="71" r="5.5"/><circle class="sdv-ct" cx="340" cy="71" r="5.5"/></g>
+    <line class="sdv-dl" data-at="1" x1="40" y1="38" x2="340" y2="38"/><line class="sdv-dl" data-at="1" x1="40" y1="31" x2="40" y2="45"/><line class="sdv-dl" data-at="1" x1="340" y1="31" x2="340" y2="45"/>
+    <text class="sdv-dt" data-at="1" x="190" y="30">distance d = 120 m</text>
+    <g class="sdv-sw" data-at="2"><circle cx="50" cy="174" r="24"/><path d="M50 150v-6M44 143h12M50 174l9-10"/></g>
+    <text class="sdv-swt" data-at="2" x="82" y="170">time t</text><text class="sdv-swt" data-at="2" x="82" y="188">= 8 s</text>
+    <g data-at="3"><path class="sdv-trp" d="M342 132 386 206H298z"/><path class="sdv-trl" d="M320 172H364M342 172V206"/>
+    <text class="sdv-trt sdv-ed" x="342" y="162">d</text><text class="sdv-trt sdv-es" x="324" y="197">s</text><text class="sdv-trt sdv-et" x="360" y="197">t</text></g>
+    <text class="sdv-eq" data-at="3" x="134" y="166"><tspan class="sdv-es">s</tspan> = <tspan class="sdv-ed">d</tspan> ÷ <tspan class="sdv-et">t</tspan></text>
+    <text class="sdv-eq" data-at="3" x="134" y="200">= <tspan class="sdv-ed">120</tspan> ÷ <tspan class="sdv-et">8</tspan> = <tspan class="sdv-es">15 m/s</tspan></text>
+    </g>
+  </svg>
+  <p class="sdv-cap" aria-live="polite">
+    <span data-cap="0"><b class="sdv-k sdv-kt">go</b> A car sets off from the 0 m mark. The stopwatch starts.</span>
+    <span data-cap="1"><b class="sdv-k">d</b> It drives to the 120 m mark: the <b class="sdv-cd">distance</b> is 120 m.</span>
+    <span data-cap="2"><b class="sdv-k sdv-kt">t</b> The stopwatch reads 8 s: the <b class="sdv-ct2">time</b> is 8 s.</span>
+    <span data-cap="3"><b class="sdv-k sdv-ks">s</b> Cover s in the triangle: <b class="sdv-cs">speed</b> = distance ÷ time = 120 m ÷ 8 s = 15 m/s. Every second the car covers 15 m.</span>
+  </p>
+  <div class="sdv-btns" hidden>
+    <button type="button" class="sdv-btn" data-sdv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="sdv-btn" data-sdv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="sdv-btn sdv-btn--go" data-sdv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('sdv');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('sdv-nt');show(0);void f.offsetWidth;f.classList.remove('sdv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step===1?2400:1300);})();}
+  f.classList.add('sdv-js');f.querySelector('.sdv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-sdv-play]').addEventListener('click',play);
+  f.querySelector('[data-sdv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-sdv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

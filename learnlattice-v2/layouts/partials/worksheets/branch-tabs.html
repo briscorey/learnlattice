@@ -1,10 +1,13 @@
-{{- /* worksheets/branch-tabs.html: the pill tabs that move between the four branch pages in one tap.
-       Call: partial "worksheets/branch-tabs.html" "Geometry" (the current branch name, or "" on the hub). */ -}}
+{{- /* worksheets/branch-tabs.html: the pill tabs that move between the branch pages of one hub in one tap.
+       Call: partial "worksheets/branch-tabs.html" "Geometry" (the current branch name; its subject picks the tabs:
+       the maths branches, or the science ones). "All" goes to that subject's hub. */ -}}
 {{- $cur := . -}}
-<div class="wsb-tabs" role="navigation" aria-label="Worksheet generators by branch">
-  <a class="wsb-tab wsb-tab--all" href="/worksheets/"{{ if eq $cur "" }} aria-current="page"{{ end }}>All</a>
-  {{- range site.Data.worksheet_branches.branches }}
+{{- $sub := (partial "worksheets/branch-of.html" $cur).subject -}}
+{{- $hub := (partial "worksheets/subject.html" $sub).hub -}}
+<div class="wsb-tabs" role="navigation" aria-label="{{ if eq $sub "science" }}Science worksheet generators{{ else }}Worksheet generators{{ end }} by branch">
+  <a class="wsb-tab wsb-tab--all" href="{{ $hub }}"{{ if eq $cur "" }} aria-current="page"{{ end }}>All</a>
+  {{- range partial "worksheets/branches.html" $sub }}
   {{- $live := partialCached "worksheets/branch-count.html" . .name }}
-  <a class="wsb-tab b-{{ .key }}" href="/worksheets/{{ .dir }}/"{{ if eq $cur .name }} aria-current="page"{{ end }}><i aria-hidden="true"></i>{{ .short }}<small><span class="sr-only">, </span>{{ $live }}<span class="sr-only"> generators</span></small></a>
+  <a class="wsb-tab b-{{ .key }}" href="{{ .url }}"{{ if eq $cur .name }} aria-current="page"{{ end }}><i aria-hidden="true"></i>{{ .short }}<small><span class="sr-only">, </span>{{ $live }}<span class="sr-only"> generators</span></small></a>
   {{- end }}
 </div>

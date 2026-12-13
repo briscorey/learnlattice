@@ -104,6 +104,25 @@
   </div>
 </div>
 <div class="subj-labs-wrap">{{ partial "labs-strip.html" (dict "title" "Virtual science labs" "lead" "Run the experiment, see the particles and graph your own results. Free, no login, works on Chromebooks.") }}</div>
+{{- /* the science worksheet generators (/worksheets/science/): one card per science branch, from data */}}
+{{- $sciWs := where (partial "worksheets/skills.html" "science") "status" "live" }}
+<section class="subj-grid-section" id="worksheets" aria-labelledby="subj-ws-h">
+  <div class="section-header"><h2 class="section-title" id="subj-ws-h">Science worksheet generators</h2><a class="section-link" href="/worksheets/science/">{{ if $sciWs }}All {{ len $sciWs }} generators{{ else }}See what is coming{{ end }} →</a></div>
+  <div class="subj-grid">
+    {{- range partial "worksheets/branches.html" "science" }}
+    {{- $n := partialCached "worksheets/branch-count.html" . .name }}
+    {{- $ic := index (dict "physics" "stopwatch" "chemistry" "flask" "biology" "cell" "skills" "ruler") .key | default "worksheet" }}
+    <a class="subj-card subj-card--branch" href="{{ .url }}">
+      <div class="subj-card-top">
+        <span class="subj-card-branch-icon">{{ partial "icon.html" $ic }}</span>
+        <span class="subj-card-count">{{ if $n }}{{ $n }} generator{{ if ne $n 1 }}s{{ end }}{{ else }}Coming soon{{ end }}</span>
+      </div>
+      <h3>{{ .name }}</h3>
+      <p class="subj-card-desc">{{ with where (partial "worksheets/skills.html" "science") "branch" .name }}{{ range $i, $s := first 3 . }}{{ if $i }}, {{ end }}{{ $s.short | default $s.title }}{{ end }}{{ else }}{{ delimit (first 3 (.planned | default slice)) ", " }}{{ end }}</p>
+    </a>
+    {{- end }}
+  </div>
+</section>
 <section class="subj-grid-section">
   <div class="subj-grid">
     {{ range $scienceBranches }}
