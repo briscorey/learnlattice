@@ -53,7 +53,7 @@ function scope(e,o){
 function cell(s,x,y,W){
   var h,r=W/2,cx=x+r;
   if(s==='onion'){h=W*.36;return `<g class="wmg-on-c"><rect x="${x}" y="${y-h/2}" width="${W}" height="${h}" rx="4"/><rect class="wmg-in" x="${x+4}" y="${y-h/2+4}" width="${W-8}" height="${h-8}" rx="3"/><circle class="wmg-nu" cx="${x+W*.32}" cy="${y}" r="${h*.18}"/></g>`;}
-  if(s==='cheek'){h=W*.7;return `<g class="wmg-ch-c"><path d="M${x} ${y}C${x+W*.05} ${y-h*.55} ${x+W*.6} ${y-h*.62} ${x+W*.85} ${y-h*.3}S${x+W} ${y+h*.25} ${x+W*.7} ${y+h*.42}S${x+W*.08} ${y+h*.5} ${x} ${y}z"/><circle class="wmg-nu" cx="${x+W*.48}" cy="${y}" r="${W*.09}"/></g>`;}
+  if(s==='cheek'){h=W*.7;const P=(a,b)=>`${x+W*a} ${y+h*b}`;return `<g class="wmg-ch-c"><path d="M${P(0,0)}C${P(0,-.5)} ${P(.45,-.62)} ${P(.7,-.45)}C${P(.88,-.32)} ${P(1,-.15)} ${P(1,0)}C${P(1,.25)} ${P(.8,.5)} ${P(.5,.48)}C${P(.2,.46)} ${P(0,.3)} ${P(0,0)}z"/><circle class="wmg-nu" cx="${x+W*.46}" cy="${y}" r="${W*.09}"/></g>`;}
   if(s==='rbc') return `<g class="wmg-rb-c"><circle cx="${cx}" cy="${y}" r="${r}"/><circle class="wmg-in" cx="${cx}" cy="${y}" r="${r*.45}"/></g>`;
   if(s==='virus'){var k='',a;for(a=0;a<12;a++){var c=Math.cos(a*Math.PI/6),n=Math.sin(a*Math.PI/6);k+=`M${cx+c*r*.78} ${y+n*r*.78}L${cx+c*r} ${y+n*r}`;}
     return `<g class="wmg-vi-c"><path class="wmg-sp" d="${k}"/><circle cx="${cx}" cy="${y}" r="${r*.78}"/></g>`;}
@@ -73,7 +73,7 @@ function ruler(s,Lm,B,lab){
   g+=`<text class="wmg-rn" x="${x0+R*P+12}" y="${yr+12}">mm</text>`;
   return `<svg class="wmg-d" viewBox="0 0 ${w} ${yr+34}" style="--w:${w};--h:${Math.round(yr+34)}" aria-hidden="true">${g}</svg>`;
 }
-const HF={onion:.36,cheek:.8,rbc:1,virus:1,bac:.36,mito:.48,chlo:.48};
+const HF={onion:.36,cheek:.9,rbc:1,virus:1,bac:.36,mito:.48,chlo:.48};
 // specimens: name, smallest and biggest real size (nm), step (nm), drawing
 const SP={onion:['onion epidermis cell',2e5,3e5,1e4],cheek:['cheek cell',5e4,7e4,5e3],rbc:['red blood cell',7e3,8e3,500],chlo:['chloroplast',4e3,6e3,500],
   bac:['bacterium',1e3,2e3,500],mito:['mitochondrion',800,1500,100],virus:['virus',80,150,10],ribo:['ribosome',20,30,5],

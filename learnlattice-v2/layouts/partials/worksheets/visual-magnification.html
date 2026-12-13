@@ -1,0 +1,67 @@
+{{- /* worksheets/visual-magnification.html: the animated diagram at the top of the magnification page.
+   A microscope with a ×10 eyepiece (orange) and a ×40 objective (purple): total magnification ×400; a drawing of a
+   cheek cell (methylene-blue stain) measured on a ruler: 24 mm; the I-A-M triangle with A covered: A = I ÷ M,
+   24 mm = 24,000 µm, ÷ 400 = 60 µm (a real cheek cell is about 60 µm across). Four steps, about 4 s. Inline SVG + CSS
+   (static/css/ws-magnification.css) + a few lines of JS, no libraries. Plays once when it scrolls into view, then
+   Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished frame. */ -}}
+<figure class="wmv ws-vis" id="wmv" data-step="3" aria-labelledby="wmv-t">
+  <figcaption class="wmv-head"><span class="wmv-kind">Magnification</span><b id="wmv-t">Image ÷ magnification = actual size</b></figcaption>
+  <svg class="wmv-svg" viewBox="0 0 466 220" role="img" aria-labelledby="wmv-alt">
+    <title id="wmv-alt">A microscope with a times 10 eyepiece lens and a times 40 objective lens gives a total magnification of times 400. A drawing of a cheek cell measures 24 mm on a ruler. The I-A-M triangle with A covered gives actual size = image size ÷ magnification: 24 mm is 24,000 micrometres, divided by 400 is 60 micrometres.</title>
+    <g aria-hidden="true">
+    <g transform="translate(-30 30)">
+      <path class="wmv-arm" d="M96 128c-26-6-36-40-20-70l14-30"/><rect class="wmv-bs" x="50" y="128" width="96" height="14" rx="5"/>
+      <rect class="wmv-bd" x="84" y="24" width="18" height="62" rx="3" transform="rotate(14 93 55)"/><rect class="wmv-ey" x="88" y="6" width="14" height="22" rx="3" transform="rotate(14 93 55)"/>
+      <rect class="wmv-ob" x="96" y="86" width="12" height="18" rx="2"/><rect class="wmv-st" x="70" y="106" width="70" height="7" rx="2"/><circle class="wmv-lt" cx="104" cy="122" r="4"/>
+    </g>
+    <path class="wmv-ld" d="M74 46h22M78 126h18"/>
+    <g class="wmv-tag wmv-ke"><rect x="96" y="34" width="96" height="24"/><text x="144" y="50">eyepiece ×10</text></g>
+    <g class="wmv-tag wmv-ko"><rect x="96" y="114" width="96" height="24"/><text x="144" y="130">objective ×40</text></g>
+    <g class="wmv-tag wmv-kt" data-at="1"><rect x="8" y="182" width="150" height="26"/><text x="83" y="199">10 × 40 = ×400</text></g>
+    <g class="wmv-cell"><path d="M210 64C210 22 264 11.9 294 26.2C315.6 37.1 330 51.4 330 64C330 85 306 106 270 104.3C234 102.6 210 89.2 210 64z"/><circle cx="265" cy="64" r="10.8"/></g>
+    <g data-at="2"><path class="wmv-gd" d="M210 64V118M330 64V118"/><text class="wmv-me" x="270" y="166">image = 24 mm</text></g>
+    <rect class="wmv-rl" x="202" y="118" width="166" height="30" rx="3"/>
+    <path class="wmv-tk" d="M210 118v11M215 118v5M220 118v5M225 118v5M230 118v5M235 118v8M240 118v5M245 118v5M250 118v5M255 118v5M260 118v11M265 118v5M270 118v5M275 118v5M280 118v5M285 118v8M290 118v5M295 118v5M300 118v5M305 118v5M310 118v11M315 118v5M320 118v5M325 118v5M330 118v5M335 118v8M340 118v5M345 118v5M350 118v5M355 118v5M360 118v11"/>
+    <text class="wmv-rn" x="210" y="142">0</text><text class="wmv-rn" x="260" y="142">10</text><text class="wmv-rn" x="310" y="142">20</text><text class="wmv-rn" x="360" y="142">30</text><text class="wmv-rn" x="378" y="130">mm</text>
+    <g class="wmv-tri" data-at="3"><path d="M424 30 462 98H386z M398 76h52M424 76v22"/>
+      <g class="wmv-tI"><circle cx="424" cy="60" r="10"/><text x="424" y="65">I</text></g><g class="wmv-tA"><circle cx="405" cy="88" r="9"/><text x="405" y="93">A</text></g><g class="wmv-tM"><circle cx="443" cy="88" r="9"/><text x="443" y="93">M</text></g></g>
+    <text class="wmv-eq" x="318" y="200" data-at="3">A = <tspan class="wmv-ci">24,000 µm</tspan> ÷ <tspan class="wmv-cm">400</tspan> = <tspan class="wmv-ca">60 µm</tspan></text>
+    </g>
+  </svg>
+  <p class="wmv-cap" aria-live="polite">
+    <span data-cap="0"><b class="wmv-k wmv-ki">×10</b> The eyepiece lens magnifies 10 times and the objective lens 40 times.</span>
+    <span data-cap="1"><b class="wmv-k">×400</b> Total magnification = eyepiece × objective = 10 × 40 = ×400.</span>
+    <span data-cap="2"><b class="wmv-k wmv-ki">24 mm</b> Measure the image of the cheek cell with a ruler: it is 24 mm long.</span>
+    <span data-cap="3"><b class="wmv-k wmv-ka">60 µm</b> Cover A in the triangle: A = I ÷ M. Change units first: 24 mm = 24,000 µm, then 24,000 ÷ 400 = <b class="wmv-ce">60 µm</b>, the real size of a cheek cell.</span>
+  </p>
+  <div class="wmv-btns" hidden>
+    <button type="button" class="wmv-btn" data-wmv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wmv-btn" data-wmv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wmv-btn wmv-btn--go" data-wmv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wmv');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wmv-nt');show(0);void f.offsetWidth;f.classList.remove('wmv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1300:900);})();}
+  f.classList.add('wmv-js');f.querySelector('.wmv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wmv-play]').addEventListener('click',play);
+  f.querySelector('[data-wmv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wmv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

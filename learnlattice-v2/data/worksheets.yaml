@@ -368,3 +368,18 @@ skills:
     blurb: "Rectangles, triangles, parallelograms, trapezia and L-shapes drawn to scale, from 8 × 5 to missing sides and mixed units."
     sample: "½ × 10 × 6 = 30 cm²"
     levels: ["Rectangles, squares, right triangles", "Perpendicular heights, trapezia, L-shapes", "Missing sides, frames, units"]
+  # Science (Biology): /worksheets/science/biology/. The science hub and branch pages read subject: and branch:.
+  - id: magnification
+    title: Magnification
+    status: live
+    subject: science
+    url: /worksheets/science/biology/magnification/
+    branch: Biology
+    topic: "Cells and microscopes"
+    icon: microscope
+    job: "calculate magnification and real size"
+    grades: "Grades 7–10"
+    tags: ["MYP Sciences Years 2–5", "GCSE Biology", "IGCSE Biology", "NGSS MS-LS1-1"]
+    blurb: "From ×10 × ×40 = ×400 to a virus at ×250,000: real cell sizes, drawings to measure on the sheet, scale bars, and the units changed first every time."
+    sample: "24,000 µm ÷ 400 = 60 µm"
+    levels: ["Image ÷ actual in mm, eyepiece × objective", "Rearrange, mm ↔ µm, measure the drawing", "nm, electron micrographs, scale bars"]
