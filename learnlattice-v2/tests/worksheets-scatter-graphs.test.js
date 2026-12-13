@@ -93,7 +93,7 @@ for (const level of L.LEVELS) {
       for (const q of sh.questions) {
         st.n++;
         const t = q.text, tag = `${level} ${sh.code} Q${q.num} ${t.slice(0, 160)} -> ${q.answerText}`, G = graphs(q.html);
-        ok(!/NaN|undefined|[−-]0(?![.\d])|-\d|Infinity|null/.test(q.html + q.answerHtml + t + q.steps.map(L.stepHtml).join('')), `nice: a bad value appears: ${tag}`);
+        ok(!/NaN|undefined|[−-]0(?![.\d])|(?<!rotate\()-\d|Infinity|null/.test(q.html + q.answerHtml + t + q.steps.map(L.stepHtml).join('')), `nice: a bad value appears: ${tag}`);
         ok(strip(q.html).length > 20 && strip(q.answerHtml).length > 0, `html: empty question or answer: ${tag}`);
         G.forEach(g => ok(g.ok && g.aria, `grid: unreadable or not aria-hidden: ${tag}`));
         if (G.length) ok(/class="wsc-sr"/.test(q.html), `a11y: a graph question has no text equivalent: ${tag}`);

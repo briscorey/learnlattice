@@ -33,7 +33,7 @@ const fit=P=>{var n=P.length,a=S(P.map(p=>p[0]))/n,b=S(P.map(p=>p[1]))/n,xx=S(P.
 /* o: A labels a point, lb [x from, x to] the line of best fit (+ mean point unless nm), th ['x'|'y', t] a dashed
  line, gd [x, y] guides from the axes, ring, hl(p, i) a class, blank no points */
 function graph(C,P,o){
-  o=o||{};var X=C.X,Y=C.Y,l=46,R=290,T=12,B=184,px=v=>+(l+(v-X.a)/(X.b-X.a)*(R-l)).toFixed(2),py=v=>+(B-(v-Y.a)/(Y.b-Y.a)*(B-T)).toFixed(2),s='',v;
+  o=o||{};var X=C.X,Y=C.Y,l=46,R=284,T=12,B=184,px=v=>+(l+(v-X.a)/(X.b-X.a)*(R-l)).toFixed(2),py=v=>+(B-(v-Y.a)/(Y.b-Y.a)*(B-T)).toFixed(2),s='',v;
   for(v=X.a;v<=X.b+1e-9;v+=X.s) s+=`<line class="wsc-gl${(v-X.a)%X.e?'':' wsc-gm'}" x1="${px(v)}" x2="${px(v)}" y1="${T}" y2="${B}"/>`;
   for(v=Y.a;v<=Y.b+1e-9;v+=Y.s) s+=`<line class="wsc-gl${(v-Y.a)%Y.e?'':' wsc-gm'}" x1="${l}" x2="${R}" y1="${py(v)}" y2="${py(v)}"/>`;
   s+=`<path class="wsc-ax" d="M${l} ${T-4}V${B}H${R+4}"/>`;
@@ -146,7 +146,7 @@ var levels={
   bronze:{label:'Bronze',templates:[
     W(3,r=>base(r,'ty',r.int(8,12))),
     W(3,r=>{var z=base(r,'rd',r.int(7,10));if(!z) return null;var P=z.P,C=z.C,a=r.int(0,P.length-1),p=P[a];
-      return P.some((x,i)=>i!==a&&ab(x[0]-p[0])/(C.X.b-C.X.a)*244<11&&ab(x[1]-p[1])/(C.Y.b-C.Y.a)*172<11)?null:Object.assign(z,{a,w:r.int(0,1)});}),
+      return P.some((x,i)=>i!==a&&ab(x[0]-p[0])/(C.X.b-C.X.a)*238<11&&ab(x[1]-p[1])/(C.Y.b-C.Y.a)*172<11)?null:Object.assign(z,{a,w:r.int(0,1)});}),
     W(3,r=>{var z=base(r,'ct',r.int(8,12));if(!z) return null;var w=r.int(0,1),A=w?z.C.Y:z.C.X,t=A.a+A.e*r.int(1,rd((A.b-A.a)/A.e)-1),h=z.P.filter(p=>p[w]>t).length;
       return z.P.some(p=>p[w]===t)||h<2||h>z.P.length-2?null:Object.assign(z,{w,t});})
   ]},
