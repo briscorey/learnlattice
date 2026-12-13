@@ -400,3 +400,18 @@ skills:
     blurb: "From 120 km in 3 hours to the speed of section B of a distance–time graph, with every answer in its unit."
     sample: "s = 120 km ÷ 3 h = 40 km/h"
     levels: ["Speed = distance ÷ time", "Rearrange, minutes to hours, km/h ↔ m/s", "Distance–time graphs, average speed"]
+  - id: balancing-equations
+    title: Balancing chemical equations
+    short: "Balancing equations"
+    status: live
+    subject: science
+    url: /worksheets/science/chemistry/balancing-equations/
+    branch: Chemistry
+    topic: "Chemical reactions"
+    icon: balance
+    job: "balance chemical equations"
+    grades: "Grades 8–10"
+    tags: ["MYP Years 3–5", "GCSE Chemistry", "NGSS MS-PS1-5"]
+    blurb: "Real reactions, from H₂ + O₂ → H₂O to octane burning and Al₂(SO₄)₃: count atoms, balance, and turn word equations into symbol equations."
+    sample: "2H₂ + O₂ → 2H₂O"
+    levels: ["Count atoms, simple reactions", "Three or four substances, a missing number", "Combustion, brackets, word equations"]

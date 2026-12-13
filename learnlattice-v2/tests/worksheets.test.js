@@ -234,6 +234,9 @@ Object.assign(SKILL_KB, { 'angles.js': 20, 'area-and-perimeter.js': 20 });
 // the formula triangle, and reads typed units (km/h, m/s, 2 h 30 min) itself; tests/worksheets-speed-distance-time.test.js
 // holds it to 24 KB too.
 Object.assign(SKILL_KB, { 'speed-distance-time.js': 24 });
+// balancing-equations.js carries its list of about 100 real reactions and their names (about 6 KB of data);
+// tests/worksheets-balancing-equations.test.js holds it to 20 KB.
+Object.assign(SKILL_KB, { 'balancing-equations.js': 20 });
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);

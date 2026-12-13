@@ -1,0 +1,54 @@
+{{- /* worksheets/visual-balancing-equations.html: the balance at the top of the balancing equations page (single.html
+       puts it in the hero). H2 + O2 → H2O: the left pan (4 atoms) sinks, a 2 in front of H2O adds a water molecule and
+       tips it right, a 2 in front of H2 adds a hydrogen molecule and the beam levels: H 4 = 4, O 2 = 2. Atoms in the
+       element colours of the worksheet (O red, H blue). About 4.5 s, plays once when in view, Replay button.
+       Inline SVG + CSS (static/css/ws-balancing-equations.css), no libraries. Without JS or with reduced motion:
+       the last (level) frame. */ -}}
+<figure class="ws-vis wsv-bal" id="wsv-bal" aria-labelledby="wsv-bal-cap">
+  <svg viewBox="0 0 440 250" role="img" aria-labelledby="wsv-bal-t" focusable="false">
+    <title id="wsv-bal-t">A balance for 2H2 + O2 → 2H2O: 4 hydrogen and 2 oxygen atoms on each side, so the beam is level</title>
+    <g class="v-eqn" aria-hidden="true">
+      <text x="96" y="40" class="v-co v-add1">2</text>
+      <text x="122" y="40">H<tspan class="v-sub" dy="6">2</tspan></text>
+      <text x="160" y="40">+</text>
+      <text x="196" y="40">O<tspan class="v-sub" dy="6">2</tspan></text>
+      <text x="238" y="40">→</text>
+      <text x="276" y="40" class="v-co v-add2">2</text>
+      <text x="314" y="40">H<tspan class="v-sub" dy="6">2</tspan><tspan dy="-6">O</tspan></text>
+    </g>
+    <g aria-hidden="true">
+      <path class="v-post" d="M220 92V222"/>
+      <path class="v-base" d="M186 232h68l-10-12h-48z"/>
+      <g class="v-tilt">
+        <path class="v-beam" d="M70 92H370"/>
+        <circle cx="220" cy="92" r="6" class="v-base"/>
+        <g class="v-hang">
+          <path class="v-bond" d="M70 92 18 178M70 92l52 86" fill="none"/>
+          <path class="v-pan" d="M10 178h120l-12 12H22z"/>
+          <g><circle class="v-h" cx="38" cy="168" r="7"/><circle class="v-h" cx="50" cy="168" r="7"/></g>
+          <g><circle class="v-o" cx="68" cy="166" r="10"/><circle class="v-o" cx="84" cy="166" r="10"/></g>
+          <g class="v-add1"><circle class="v-h" cx="102" cy="168" r="7"/><circle class="v-h" cx="114" cy="168" r="7"/></g>
+        </g>
+        <g class="v-hang">
+          <path class="v-bond" d="M370 92 318 178M370 92l52 86" fill="none"/>
+          <path class="v-pan" d="M310 178h120l-12 12H322z"/>
+          <g><circle class="v-h" cx="332" cy="170" r="7"/><circle class="v-h" cx="356" cy="170" r="7"/><circle class="v-o" cx="344" cy="163" r="10"/></g>
+          <g class="v-add2"><circle class="v-h" cx="380" cy="170" r="7"/><circle class="v-h" cx="404" cy="170" r="7"/><circle class="v-o" cx="392" cy="163" r="10"/></g>
+        </g>
+      </g>
+      <g class="v-cnt">
+        <g class="v-st0"><text x="70" y="216"><tspan class="v-tx-h">H 2</tspan><tspan class="v-tx-o" dx="12">O 2</tspan></text><text x="370" y="216"><tspan class="v-tx-h">H 2</tspan><tspan class="v-tx-o" dx="12">O 1</tspan></text></g>
+        <g class="v-st1"><text x="70" y="216"><tspan class="v-tx-h">H 2</tspan><tspan class="v-tx-o" dx="12">O 2</tspan></text><text x="370" y="216"><tspan class="v-tx-h">H 4</tspan><tspan class="v-tx-o" dx="12">O 2</tspan></text></g>
+        <g class="v-st2"><text x="70" y="216"><tspan class="v-tx-h">H 4</tspan><tspan class="v-tx-o" dx="12">O 2</tspan></text><text x="370" y="216"><tspan class="v-tx-h">H 4</tspan><tspan class="v-tx-o" dx="12">O 2</tspan></text></g>
+      </g>
+    </g>
+  </svg>
+  <figcaption id="wsv-bal-cap">
+    <span>Count each element on both sides, then change only the big numbers in front: 2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O.</span>
+    <button type="button" class="wsv-replay" data-replay aria-label="Replay the animation"><span aria-hidden="true">↻</span> Replay</button>
+  </figcaption>
+</figure>
+<script>(function(){var v=document.getElementById('wsv-bal');if(!v||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+v.classList.add('is-armed');function play(){v.classList.remove('is-play');void v.getBoundingClientRect();v.classList.add('is-play');}
+v.querySelector('[data-replay]').addEventListener('click',play);
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();play();}},{threshold:.35});io.observe(v);}else play();})();</script>
