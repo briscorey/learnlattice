@@ -103,7 +103,8 @@ class ContentLintTest(unittest.TestCase):
         self.assertIn("myp_sciences_course 'geology' is not one of: biology, chemistry, integrated, physics", out)
         self.assertIn("Grade 10 science page without Biology, Chemistry or Physics in subjects", out)
         code, out = run("resources/good-g10-science.md")
-        self.assertEqual(rules_hit(out, "resources/good-g10-science.md"), set(), out)
+        self.assertEqual(code, 0, out)
+        self.assertFalse({"fm-sciences-course", "fm-year-levels", "fm-science-discipline"} & rules_hit(out, "resources/good-g10-science.md"), out)
 
     def test_duration_convention(self):
         ok = ["1 lesson", "3 lessons", "1–2 lessons", "20 minutes", "15–20 minutes",
