@@ -1,10 +1,10 @@
 ---
 title: "Enhancing the MYP: What Changes, What Doesn't, and When (Updated for 2028)"
-lastmod: 2026-12-04
+lastmod: 2026-12-13
 date: 2026-03-05
-description: "A plain-language guide to the Enhanced MYP: the confirmed 2028 timeline, what conference reports say is changing (central idea, MYP Themes, new criteria, community engagement) and how to prepare without panic."
-seo_title: "Enhancing the MYP: 2027 to 2028 Timeline, Changes & Prep"
-seo_description: "The Enhanced MYP now starts in September 2028. Confirmed dates, reported changes (central idea, MYP Themes, new criteria) and how to prepare, for teachers."
+description: "A plain-language guide to the Enhanced MYP: the reported 2028 timeline, what conference reports say is changing (central idea, MYP Themes, new criteria, community engagement) and how to prepare without panic."
+seo_title: "Enhancing the MYP: The 2028 Timeline, Changes & Prep"
+seo_description: "The Enhanced MYP is reported to start in September 2028. The reported dates and changes (central idea, MYP Themes, new criteria) and how to prepare."
 pillar: "IB Practice"
 reading_time: 14
 tags:
@@ -23,9 +23,9 @@ cover:
 
 ## The Short Version
 
-The IB is making the biggest changes to the MYP since the 2014 "Next Chapter" revision. Beta schools have been piloting since December 2024. The IB now says new guidance will be published in **February 2028**, with first teaching in **September 2028** and the first assessment in **May 2030**. (This post originally said September 2027, which was the date in the early beta materials.)
+The IB is making the biggest changes to the MYP since the 2014 "Next Chapter" revision. Beta schools have been piloting since December 2024. New guidance is reported to be published in **February 2028**, with first teaching in **September 2028** ([ManageBac+, 4 November 2026](https://www.managebac.com/blog/the-enhanced-myp-what-we-know), citing the IB Transition Guide and IB conference material), and notes from the 2026 IB conferences put the first eAssessment under the new model in **May 2030**. No open IB page confirms these dates yet, so treat them as reported. (This post originally said September 2027, which was the date in the early beta materials.)
 
-The changes affect four areas: how we use concepts, how we frame inquiry, how we connect to global contexts, and how we approach service learning. Assessment is changing too: reports from the 2026 IB conferences describe **three criteria for Sciences and Mathematics** (Knowing and understanding, Investigating, Exploring beyond the classroom) in place of A to D. Until the guides publish in February 2028, keep teaching and assessing with today's criteria A to D; they stay in force for current cohorts. Our [criteria crosswalk](/enhanced-myp/#crosswalk) shows how today's strands are likely to map across.
+The changes affect four areas: how we use concepts, how we frame inquiry, how we connect to global contexts, and how we approach service learning. Assessment is changing too: reports from the 2026 IB conferences describe **three criteria for Sciences and Mathematics** (Knowing and understanding, Investigating, Exploring beyond the classroom) in place of A to D. Until the guides publish in February 2028, keep teaching and assessing with today's criteria A to D. The IB has not yet said how students who are already in MYP 4 and 5 will move over. Our [criteria crosswalk](/enhanced-myp/#crosswalk) shows how today's strands are likely to map across.
 
 If you teach the current MYP well, most of what you do will still work. The changes are designed to make the programme more flexible, not more restrictive. But there are genuine shifts in language and expectation that are worth understanding now, especially if you are applying to new schools that may already be piloting the beta.
 

@@ -3,7 +3,7 @@ title: "From Statement of Inquiry to Central Idea: Getting Your Units Ready for 
 date: 2027-01-05
 description: "Conference reports say the Enhanced MYP replaces the statement of inquiry with a central idea. Here is how I'm drafting central ideas for my Science and Maths units now, without rewriting anything twice, plus a free converter."
 seo_title: "Statement of Inquiry to Central Idea: Enhanced MYP Unit Prep"
-seo_description: "How to turn MYP statements of inquiry into draft central ideas for the Enhanced MYP. Confirmed dates, what is still only reported, Science and Maths examples and a free converter."
+seo_description: "How to turn MYP statements of inquiry into draft central ideas for the Enhanced MYP. The reported dates, what is still unconfirmed, Science and Maths examples and a free converter."
 pillar: "IB Practice"
 reading_time: 7
 author: "Corey Zocchi"
@@ -18,7 +18,7 @@ cover:
   icons: [link, globe, note]
 ---
 
-{{< myp-update note="The dates in this post are confirmed by the IB. The central idea and its exact format are reported from 2026 IB conferences and will only be final when the guides are published in February 2028." >}}
+{{< myp-update note="The dates in this post are reported (ManageBac+, citing the IB Transition Guide); no open IB page confirms them yet. The central idea and its exact format are reported from 2026 IB conferences and will only be final when the guides are published in February 2028." >}}
 
 > **Quick answer:** keep the *idea* in your statement of inquiry and drop the planning scaffolding. Remove the global context name and the "through the lens of" phrasing, keep the conceptual relationship, and say it the way you'd say it to a student. That's a draft central idea.
 
@@ -30,7 +30,7 @@ Not because I have to yet. Because I'd rather make the change slowly over 18 mon
 
 {{< enhanced-timeline >}}
 
-**Confirmed by the IB:** new guides in February 2028, first teaching in September 2028, first assessment in May 2030.
+**Reported dates:** new guides in February 2028, first teaching in September 2028, first assessment in May 2030.
 
 **Reported, not final:** a *central idea* replacing the statement of inquiry, MYP Themes replacing global contexts, and changes to the criteria in Sciences and Mathematics. I'm treating all of those as likely but not certain. That's why I'm drafting alongside my current units, not replacing them.
 

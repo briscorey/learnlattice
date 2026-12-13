@@ -2,7 +2,7 @@
 title: "Linear Patterns Investigation: MYP Criteria B and C (Grade 7)"
 seo_title: "The Old Catchy Name | Free MYP Maths"
 subjects: ["Mathematics"]
-year_levels: ["Grade 7", "Grade 8"]
+year_levels: ["Grade 7", "Grade 8", "MYP Year 2", "MYP Year 3"]
 resource_types: ["Investigation", "Criterion B"]
 difficulty: "meeting"
 duration: "2 lessons"

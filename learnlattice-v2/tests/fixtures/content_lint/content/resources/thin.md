@@ -4,7 +4,7 @@ subjects: ["Mathematics"]
 resource_types: ["Investigation"]
 difficulty: "meeting"
 duration: "1 lesson"
-year_levels: ["Grade 7"]
+year_levels: ["Grade 7", "MYP Year 2"]
 tags: ["Algebra"]
 reasoning_branch: "Thinking with models"
 ---

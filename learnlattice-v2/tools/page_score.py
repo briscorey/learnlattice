@@ -49,6 +49,7 @@ TYPE_OF_RESOURCE = {
     "Worked Example": "explainer",
     "Exemplar": "exemplar",
     "IDU": "idu",
+    "Exam Practice": "task",   # Grade 10 eAssessment-style practice (data/content_model.yaml): scored as a task
 }
 BANDS = [(85, "flagship"), (65, "strong"), (40, "partial"), (0, "template")]
 

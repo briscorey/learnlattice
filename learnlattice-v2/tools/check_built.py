@@ -77,6 +77,10 @@ what Google, the search box and a teacher actually get.
      most 12, and points at a built JSON file of word details holding every listed id; eal-lang.js and eal-tips.js load. When none of its
      units has data the page shows no panel and loads no EAL script, and no page without eal_unit ever does.
      EAL_DATA_DIR=<dir> checks against another data folder (a fixture build). Self-test: python3 tests/eal_tooltips.test.py
+ 24. MYP-year term pages (/year-levels/myp-year-N/, duplicates of the grade hubs that Hugo would build from the
+     "MYP Year N" values in year_levels): not built, not in sitemap.xml, and no built page links to one (href, src or a
+     quoted path). static/_redirects sends them to /year-levels/grade-(N+5)/; a redirect to the hub of a grade that is
+     not live yet (data/grades.yaml status soon) may point at a page that is not built yet.
  23. SEO head: no article:*_time or JSON-LD date after today (a scheduled post must not leak into a list page's head),
      no canonical, og:url or sitemap <loc> ending in .html (Cloudflare Pages serves /x.html at /x and redirects the
      .html address), one robots meta tag per page. Self-test: python3 tests/check_seo_head.test.py
@@ -268,6 +272,8 @@ def main(argv):
     # 23. SEO head: no date in the future (a scheduled post must not leak its date into a list page's head),
     # canonicals never name a .html address (Cloudflare Pages redirects /x.html to /x), one robots tag per page
     fails.extend(check_seo_head(pub))
+    # 24. no /year-levels/myp-year-N/ pages, sitemap entries or links
+    fails.extend(check_myp_year_terms(pub, locs))
     # 14. qRange stages cover the question bank exactly
     for g in glob.glob(os.path.join(pub, "games", "**", "*.html"), recursive=True):
         msg = check_qranges(open(g, encoding="utf-8").read())
@@ -445,13 +451,50 @@ def check_redirects(pub, params):
         if dst in rules or dst.rstrip("/") + "/" in rules:
             fails.append("_redirects line %d: chain %s -> %s -> %s (point it at the final target)" % (
                 n, src, dst, (rules.get(dst) or rules.get(dst.rstrip("/") + "/"))[0]))
-        elif not built(pub, dst):
+        elif not built(pub, dst) and dst not in soon_grade_hubs():
             fails.append("_redirects line %d: target %s of %s does not exist in the build" % (n, dst, src))
     for r in params.get("retired_urls", []):
         if r not in rules and r.rstrip("/") + "/" not in rules:
             fails.append("retired URL %s (hugo.toml params.retired_urls) has no rule in static/_redirects" % r)
         if built(pub, r):
             fails.append("retired URL %s is still built (delete the page/file)" % r)
+    return fails
+
+
+def soon_grade_hubs(root=None):
+    """Grade hub URLs of grades known to data/grades.yaml but not live yet (status soon): not built until launch."""
+    path = os.path.join(root or ROOT, "data", "grades.yaml")
+    if not os.path.exists(path):
+        return set()
+    grades = (yaml.safe_load(open(path, encoding="utf-8")) or {}).get("grades") or []
+    return {"/year-levels/%s/" % g.get("slug") for g in grades if g.get("status") != "live" and g.get("slug")}
+
+
+MYP_YEAR_TERM = re.compile(r'(?:https?://learnlattice\.org)?/year-levels/myp-year-\d+/?(?=["\'#?\s<)]|$)')
+
+
+def check_myp_year_terms(pub, locs):
+    """24. The /year-levels/myp-year-N/ term pages duplicate the grade hubs: never built, in the sitemap or linked.
+    Self-test: python3 tests/check_myp_year.test.py"""
+    fails = []
+    for d in sorted(glob.glob(os.path.join(pub, "year-levels", "myp-year-*"))):
+        fails.append("/year-levels/%s/ is built (duplicate of a grade hub: content/year-levels/_index.md cascade "
+                     "must keep it unrendered)" % os.path.basename(d))
+    for loc in sorted(locs):
+        if loc.startswith("/year-levels/myp-year-"):
+            fails.append("sitemap.xml lists %s (MYP-year term pages redirect to the grade hubs)" % loc)
+    for f in glob.glob(os.path.join(pub, "**", "*"), recursive=True):
+        if not f.endswith((".html", ".xml", ".json", ".js")) or not os.path.isfile(f):
+            continue
+        rel = "/" + os.path.relpath(f, pub).replace(os.sep, "/")
+        if rel == "/sitemap.xml":
+            continue
+        text = open(f, encoding="utf-8", errors="replace").read()
+        if "myp-year-" not in text:
+            continue
+        m = MYP_YEAR_TERM.search(text)
+        if m:
+            fails.append("%s links to %s (link the grade hub /year-levels/grade-N/ instead)" % (rel, m.group(0)))
     return fails
 
 

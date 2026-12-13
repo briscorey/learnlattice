@@ -63,10 +63,13 @@ collections:
           - "Grade 7"
           - "Grade 8"
           - "Grade 9"
+          - "Grade 10"
           - "MYP Year 1"
           - "MYP Year 2"
           - "MYP Year 3"
           - "MYP Year 4"
+          - "MYP Year 5"
+        hint: "Pick each grade AND its MYP year (Grade n = MYP Year n−5, e.g. Grade 10 + MYP Year 5)"
 
       - label: "Resource Type"
         name: "resource_types"
@@ -145,6 +148,26 @@ collections:
           - { label: "🟢 Approaching", value: "approaching" }
           - { label: "🟡 Meeting", value: "meeting" }
           - { label: "🔴 Exceeding", value: "exceeding" }
+
+      - label: "Maths tier (Grades 9–10)"
+        name: "tier"
+        widget: "select"
+        required: false
+        options:
+          - { label: "Standard", value: "standard" }
+          - { label: "Extended", value: "extended" }
+        hint: "MYP Year 4–5 maths course. Required on Grade 10 maths; only allowed on Grade 9/10 pages"
+
+      - label: "MYP sciences course (Grade 10)"
+        name: "myp_sciences_course"
+        widget: "select"
+        required: false
+        options:
+          - { label: "Biology", value: "biology" }
+          - { label: "Chemistry", value: "chemistry" }
+          - { label: "Physics", value: "physics" }
+          - { label: "Integrated sciences", value: "integrated" }
+        hint: "Grade 10 science pages need Biology, Chemistry or Physics in Subjects unless this is Integrated"
 
       - label: "Duration"
         name: "duration"
