@@ -1,12 +1,13 @@
 ---
-title: "Good Staircase Task: MYP Criterion B (Grade 9)"
-seo_title: "Good Staircase Task: MYP Criterion B (Grade 9) | LearnLattice"
+title: "Good Staircase Task: MYP Criterion B (Grades 9–10, Extended)"
+seo_title: "Good Staircase Task: MYP Criterion B (Grades 9–10, Extended) | LearnLattice"
 subjects: ["Mathematics"]
 key-concepts: ["Form", "Logic"]
-year_levels: ["Grade 9", "MYP Year 4", "MYP Year 5"]
+year_levels: ["Grade 9", "Grade 10", "MYP Year 4", "MYP Year 5"]
 resource_types: ["Investigation", "Criterion B"]
 difficulty: "exceeding"
 tier: "extended"
+checked: 2026-12-13
 duration: "1–2 lessons"
 tags: ["Algebra"]
 reasoning_branch: "Numerical and abstract reasoning"

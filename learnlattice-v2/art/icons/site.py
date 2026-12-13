@@ -6,6 +6,9 @@ _GLYPHS = {
     "7": "M1 2 L11 2 L5 17",
     "8": "M6 9 C2 8 2 2 6 2 C10 2 10 8 6 9 C1 10 1 17 6 17 C11 17 11 10 6 9 Z",
     "9": "M10 7 C10 10 8 11 6 11 C3 11 2 9 2 7 C2 4 4 2 6 2 C9 2 10 4 10 8 C10 13 8 17 3 16",
+    # narrow forms for two-digit grades ("10"): same height as the single digits, about two thirds the width
+    "1": "M2 5 L6 2 L6 17",
+    "0": "M5 2 C8.5 2 9 6 9 9.5 C9 13 8.5 17 5 17 C1.5 17 1 13 1 9.5 C1 6 1.5 2 5 2 Z",
     "A": "M1 17 L6 1 L11 17 M3 11 L9 11",
     "B": "M2 1 L2 17 L7 17 C12 17 12 9 7 9 L2 9 M2 1 L6 1 C11 1 11 9 6 9",
     "C": "M11 4 C9 1 2 1 2 9 C2 17 9 17 11 14",
@@ -72,12 +75,28 @@ def _crit(letter):
     return draw
 
 
+def _xspan(ch):
+    """Left and right x of a glyph's drawn points (its ink box inside the 12 x 18 cell)."""
+    import re
+    xs = [float(n) for n in re.findall(r"-?[0-9.]+", _GLYPHS[ch])[0::2]]
+    return min(xs), max(xs)
+
+
 def _grade(num):
     def draw(a):
         shape = path("M24 4 L40 11 L40 26 C40 35 33 41 24 44 C15 41 8 35 8 26 L8 11 Z")
         a.wash(shape, "indigo")
         a.ink(shape)
-        _glyph(a, num, 18, 14, 1.0, w="bold")
+        if len(num) == 1:
+            _glyph(a, num, 18, 14, 1.0, w="bold")
+            return
+        # several digits: set them side by side, 4 units apart, and centre the ink on the shield (x = 24)
+        gap, spans = 4.0, [_xspan(ch) for ch in num]
+        width = sum(r - l for l, r in spans) + gap * (len(num) - 1)
+        x = 24 - width / 2
+        for ch, (l, r) in zip(num, spans):
+            _glyph(a, ch, x - l, 14, 1.0, w="bold")
+            x += (r - l) + gap
     return draw
 
 
@@ -342,6 +361,17 @@ SITE = {"worksheet": worksheet, "printer": printer, "answer-key": answer_key, "r
         "pencil": pencil_ruler, "thinking": brain_bolt}
 for _l in "ABCD":
     SITE["crit-" + _l.lower()] = _crit(_l)
-for _n in "6789":
+
+
+def _grade_nums():
+    """Every grade in the registry (data/grades.yaml, live and soon), so a new grade gets its icon with no edit here."""
+    import os
+    import yaml
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    with open(os.path.join(root, "data", "grades.yaml"), encoding="utf-8") as fh:
+        return [str(g["num"]) for g in yaml.safe_load(fh)["grades"]]
+
+
+for _n in _grade_nums():
     SITE["grade-" + _n] = _grade(_n)
 ICONS = SITE

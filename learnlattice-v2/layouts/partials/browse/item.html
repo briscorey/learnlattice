@@ -1,6 +1,8 @@
 {{- /* browse/item.html: the facts one browse card shows and filters on, shared by the server-rendered card
        (browse/card.html) and the JSON index (browse/index.html) so both always agree.
-       "MYP Year N" grades are folded into "Grade N+5". Call: {{ $it := partial "browse/item.html" $page }} */ -}}
+       "MYP Year N" grades are folded into "Grade N+5". Grade 10 content model (data/content_model.yaml): "tier"
+       (maths Standard/Extended label) and "course" (myp_sciences_course label) are added only when the page sets
+       them, so the card and the JSON index (which lists its fields) are unchanged for every other page. Call: {{ $it := partial "browse/item.html" $page }} */ -}}
 {{- $p := . -}}
 {{- $grades := slice -}}
 {{- range $p.Params.year_levels | default slice -}}
@@ -11,7 +13,7 @@
 {{- $crit := slice -}}
 {{- range $p.Params.tags | default slice -}}{{- with findRESubmatch `^Criterion ([A-D])$` . 1 -}}{{- $crit = $crit | append (index (index . 0) 1) -}}{{- end -}}{{- end -}}
 {{- $desc := $p.Description | default $p.Summary | plainify | htmlUnescape | truncate 110 | htmlUnescape -}}
-{{- return dict
+{{- $it := dict
   "title" $p.Title
   "url" $p.RelPermalink
   "desc" $desc
@@ -24,3 +26,6 @@
   "tags" ($p.Params.tags | default slice)
   "diff" ($p.Params.difficulty | default "")
 -}}
+{{- with $p.Params.tier }}{{ with index site.Data.content_model.tiers (lower (string .)) }}{{ $it = merge $it (dict "tier" .label) }}{{ end }}{{ end -}}
+{{- with $p.Params.myp_sciences_course }}{{ with index site.Data.content_model.sciences_courses (lower (string .)) }}{{ $it = merge $it (dict "course" .label) }}{{ end }}{{ end -}}
+{{- return $it -}}

@@ -19,7 +19,7 @@ jump:
   - { label: "Unit plans", url: "#units" }
 tools:
   - { title: "Statement of inquiry builder", url: "/statement-of-inquiry/#builder", icon: "pen", desc: "Build, check and improve a statement of inquiry, with 40 examples.", color: "ll-c-sky", meta: ["Tool", "Free"] }
-  - { title: "Enhanced MYP hub", url: "/enhanced-myp/", icon: "wave", desc: "Confirmed 2028 timeline, reported changes, crosswalk and converter.", color: "ll-c-sun", meta: ["2028", "Living guide"] }
+  - { title: "Enhanced MYP hub", url: "/enhanced-myp/", icon: "wave", desc: "Reported 2028 timeline and changes, crosswalk and converter.", color: "ll-c-sun", meta: ["2028", "Living guide"] }
   - { title: "Key concepts", url: "/key-concepts/", icon: "bulb", desc: "Every key concept with the resources that use it.", color: "ll-c-violet" }
   - { title: "Global contexts", url: "/global-contexts/", icon: "globe", desc: "Each context with Maths and Science units that fit it.", color: "ll-c-lime" }
   - { title: "Concept map", url: "/concept-map/", icon: "atom", desc: "An interactive map of how every resource connects.", color: "ll-c-pink" }

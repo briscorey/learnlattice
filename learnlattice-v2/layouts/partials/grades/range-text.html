@@ -1,0 +1,4 @@
+{{- /* grades/range-text.html: the site-wide grade range as text, from the LIVE grades in data/grades.yaml:
+       "Grades 6–9" today, "Grades 6–10" the day Grade 10 goes live. Call: partial "grades/range-text.html" . */ -}}
+{{- $g := slice }}{{ range partial "grades/list.html" "live" }}{{ $g = $g | append (int .num) }}{{ end -}}
+{{- return (partial "grades/label.html" $g) -}}

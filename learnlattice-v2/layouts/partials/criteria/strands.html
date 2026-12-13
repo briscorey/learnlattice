@@ -1,0 +1,8 @@
+{{- /* criteria/strands.html: the strands to show for one criterion entry of data/criteria.yaml or
+       data/rubric_cards.yaml on a given page. Year 5 pages (criteria/myp-year.html) get `year5.strands` when the
+       entry has them; everything else gets `strands` (Year 3), exactly as before.
+       Call: {{ $s := partial "criteria/strands.html" (dict "page" $ "entry" $card) }} -> dict "year" 3|5 "strands" [...] */ -}}
+{{- $e := .entry | default dict -}}
+{{- $year := 3 -}}{{- $strands := $e.strands | default slice -}}
+{{- if .page }}{{ if eq (partial "criteria/myp-year.html" .page) 5 }}{{ with $e.year5 }}{{ with .strands }}{{ $year = 5 }}{{ $strands = . }}{{ end }}{{ end }}{{ end }}{{ end -}}
+{{- return dict "year" $year "strands" $strands -}}

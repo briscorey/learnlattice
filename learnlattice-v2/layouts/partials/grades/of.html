@@ -1,0 +1,19 @@
+{{- /* grades/of.html: ANY page or data entry -> its grades as a sorted list of whole numbers, e.g. [8 9 10].
+       Reads every grade shape on the site: resources' year_levels ["Grade 8","MYP Year 3"] (MYP Year n -> n+5),
+       labs' grades ["Grade 8","Grade 9"], worksheets' grades string "Grades 8–10" (a range), EAL grades [6, 7, 8],
+       SOI examples' grade 7, shop strings "Grade 7 (MYP Year 2)". Works on a Page (reads .Params) or a map.
+       Call: {{ $g := partial "grades/of.html" . }}. Companions: grades/label.html, grades/ages.html. */ -}}
+{{- $p := dict -}}
+{{- if reflect.IsMap . }}{{ $p = . }}{{ else }}{{ with .Params }}{{ $p = . }}{{ end }}{{ end -}}
+{{- $vals := slice -}}
+{{- range slice "year_levels" "grades" "grade" }}{{ with index $p . }}{{ if reflect.IsSlice . }}{{ range . }}{{ $vals = $vals | append (printf "%v" .) }}{{ end }}{{ else }}{{ $vals = $vals | append (printf "%v" .) }}{{ end }}{{ end }}{{ end -}}
+{{- $out := slice -}}
+{{- range $vals }}
+  {{- $s := . -}}
+  {{- $myp := findRESubmatch `^\s*MYP Years? (\d+)\s*$` $s 1 -}}
+  {{- $rng := findRESubmatch `(\d+)\s*(?:–|—|-|to)\s*(\d+)` $s 1 -}}
+  {{- if $myp }}{{ $out = $out | append (add (int (index (index $myp 0) 1)) 5) }}
+  {{- else if and $rng (not (in $s "MYP")) }}{{ range seq (int (index (index $rng 0) 1)) (int (index (index $rng 0) 2)) }}{{ $out = $out | append . }}{{ end }}
+  {{- else }}{{ with findRE `\d+` $s 1 }}{{ $out = $out | append (int (index . 0)) }}{{ end }}{{ end -}}
+{{- end -}}
+{{- return (sort (uniq $out)) -}}

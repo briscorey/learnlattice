@@ -1,0 +1,9 @@
+{{- /* criteria/myp-year.html: which MYP year's rubric wording a page should show: 5 or 3.
+       5 when the page's grades (partial grades/of.html) are only Grade 10, or when it sets `rubric_year: 5`;
+       3 otherwise (Grades 6 to 9, mixed 9–10 pages and pages with no grades keep today's Year 3 wording).
+       Call: {{ $y := partial "criteria/myp-year.html" . }} */ -}}
+{{- $y := 3 -}}
+{{- $g := partial "grades/of.html" . -}}
+{{- if and (eq (len $g) 1) (eq (index $g 0) 10) }}{{ $y = 5 }}{{ end -}}
+{{- with .Params.rubric_year }}{{ if in (slice 3 5) (int .) }}{{ $y = int . }}{{ end }}{{ end -}}
+{{- return $y -}}

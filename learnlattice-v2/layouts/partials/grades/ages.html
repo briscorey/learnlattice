@@ -1,0 +1,9 @@
+{{- /* grades/ages.html: whole-number grades -> [youngest age, oldest age] from data/grades.yaml (Grade 10 -> [15 16]).
+       Empty -> the range of the live grades. Call: partial "grades/ages.html" (partial "grades/of.html" .) */ -}}
+{{- $reg := partial "grades/list.html" "all" -}}
+{{- $g := sort (uniq (. | default slice)) -}}
+{{- if not $g }}{{ $g = slice }}{{ range partial "grades/list.html" "live" }}{{ $g = $g | append (int .num) }}{{ end }}{{ end -}}
+{{- $lo := int (index $g 0) }}{{ $hi := int (index $g (sub (len $g) 1)) -}}
+{{- $a := add $lo 5 }}{{ $z := add $hi 6 -}}
+{{- range $reg }}{{ if eq (int .num) $lo }}{{ $a = int (index .ages 0) }}{{ end }}{{ if eq (int .num) $hi }}{{ $z = int (index .ages 1) }}{{ end }}{{ end -}}
+{{- return (slice $a $z) -}}

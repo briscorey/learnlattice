@@ -5,8 +5,8 @@
 {{- range where (where site.RegularPages "Section" "resources") "Params.subjects" "intersect" (slice "Mathematics") -}}
   {{- $i := partial "maths/info.html" . -}}
   {{- if and (not $i.skip) (or (eq $branch "") (eq $i.branch $branch)) -}}
-    {{- $g := index ($i.grades | default (slice "9")) 0 -}}
-    {{- $out = $out | append (dict "page" . "info" $i "key" (printf "%s %s" $g (lower .Title))) -}}
+    {{- $g := index ($i.grades | default (slice 9)) 0 -}}
+    {{- $out = $out | append (dict "page" . "info" $i "key" (printf "%02d %s" (int $g) (lower .Title))) -}}
   {{- end -}}
 {{- end -}}
 {{- return (sort $out "key") -}}

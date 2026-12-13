@@ -4,6 +4,11 @@
 # Level 0 (does not reach any of the descriptors below) is not shown as a band.
 # Maths strands paraphrase the IB MYP Mathematics criteria (Years 1, 3 and 5);
 # the band labels are short LearnLattice summaries of each IB band, not IB wording.
+# Strands and bands are Year 3 (end of Grade 8) unless noted. Each criterion's `year5.strands` is the
+# Grade 10 (MYP Year 5) version, written in LearnLattice's own student-friendly words (not IB wording);
+# partial criteria/strands.html picks it for pages whose grades are only Grade 10.
+# These criteria belong to the framework named below (registry: data/criteria_frameworks.yaml).
+framework: "myp-2014"
 
 math:
   - criterion: "A"
@@ -15,6 +20,11 @@ math:
       - "Select appropriate mathematics when solving problems in both familiar and unfamiliar situations"
       - "Apply the selected mathematics successfully when solving problems"
       - "Solve problems correctly in a variety of contexts"
+    year5:  # Grade 10 (MYP Year 5) strands in LearnLattice's own words; picked by partial criteria/strands.html
+      strands:
+        - "Choose the mathematics that fits a problem, whether it looks familiar or new"
+        - "Use the mathematics you chose accurately, one step at a time"
+        - "Reach correct answers across many different kinds of problem"
     bands:
       - level: "1–2"
         label: "Simple, familiar"
@@ -58,6 +68,11 @@ math:
       - "Select and apply mathematical problem-solving techniques to discover complex patterns"
       - "Describe patterns as relationships and/or general rules consistent with findings"
       - "Verify and justify relationships and/or general rules (Year 5: prove, or verify and justify)"
+    year5:  # Grade 10 (MYP Year 5) strands in LearnLattice's own words; picked by partial criteria/strands.html
+      strands:
+        - "Pick problem-solving methods and use them to uncover complex patterns"
+        - "State each pattern as a general rule or relationship that matches your results"
+        - "Prove the rule, or test it on new cases and explain why it must always hold"
     bands:
       - level: "1–2"
         label: "Simple, with support"
@@ -105,6 +120,13 @@ math:
       - "Move between different forms of mathematical representation (Years 3 and 5)"
       - "Communicate complete and coherent mathematical lines of reasoning"
       - "Organise information using a logical structure"
+    year5:  # Grade 10 (MYP Year 5) strands in LearnLattice's own words; picked by partial criteria/strands.html
+      strands:
+        - "Use precise notation, symbols and maths vocabulary when you write and when you talk"
+        - "Choose representations (tables, graphs, diagrams, algebra) that show the information well"
+        - "Switch between representations whenever it makes the explanation clearer"
+        - "Give a full chain of reasoning in which every step leads to the next"
+        - "Lay out the work in a logical order that a reader can follow"
     bands:
       - level: "1–2"
         label: "Reasoning hard to follow"
@@ -152,6 +174,13 @@ math:
       - "Apply the selected mathematical strategies successfully to reach a solution"
       - "Justify the degree of accuracy of a solution (Years 1 and 3: explain)"
       - "Justify whether a solution makes sense in the context of the authentic real-life situation (Year 1: describe; Year 3: explain)"
+    year5:  # Grade 10 (MYP Year 5) strands in LearnLattice's own words; picked by partial criteria/strands.html
+      strands:
+        - "Pick out the parts of a real situation that matter for the maths"
+        - "Choose mathematical strategies that suit the real situation"
+        - "Carry out those strategies correctly to reach a solution"
+        - "Justify how accurate your solution is, with reasons"
+        - "Justify whether your solution makes sense in the real situation"
     bands:
       - level: "1–2"
         label: "Some elements, limited success"
@@ -207,6 +236,11 @@ science:
       - "Describe scientific knowledge (Year 1: outline; Year 5: explain)"
       - "Apply scientific knowledge and understanding to solve problems set in familiar and unfamiliar situations (Year 1: solve familiar problems, suggest solutions to unfamiliar ones)"
       - "Analyse information to make scientifically supported judgements (Year 1: interpret; Year 5: analyse and evaluate)"
+    year5:  # Grade 10 (MYP Year 5) strands in LearnLattice's own words; picked by partial criteria/strands.html
+      strands:
+        - "Explain scientific ideas, giving the reasons behind them"
+        - "Use scientific knowledge to solve problems in situations you know and in new ones"
+        - "Analyse and evaluate information to reach judgements backed by science"
     bands:
       - level: "1–2"
         label: "Recalls; familiar problems"
@@ -255,6 +289,12 @@ science:
       - "Outline and explain a testable hypothesis using scientific reasoning (Year 1: outline a testable prediction; Year 5: formulate and explain)"
       - "Describe how to manipulate the variables, and describe how sufficient, relevant data will be collected (Year 1: outline how data will be collected; Year 5: explain)"
       - "Design scientific investigations: a logical, complete and safe method with appropriate materials and equipment"
+    year5:  # Grade 10 (MYP Year 5) strands in LearnLattice's own words; picked by partial criteria/strands.html
+      strands:
+        - "Explain the problem or question your investigation will test"
+        - "Write a testable hypothesis and explain the science that supports it"
+        - "Explain how you will change, measure and control the variables, and how you will collect enough useful data"
+        - "Plan a safe, complete method in a sensible order, with suitable materials and equipment"
     bands:
       - level: "1–2"
         label: "States, with limited success"
@@ -304,6 +344,13 @@ science:
       - "Discuss the validity of a hypothesis based on the outcome of the investigation (Year 1: of a prediction; Year 5: evaluate)"
       - "Discuss the validity of the method (Year 5: evaluate)"
       - "Describe improvements or extensions to the method (Year 5: explain)"
+    year5:  # Grade 10 (MYP Year 5) strands in LearnLattice's own words; picked by partial criteria/strands.html
+      strands:
+        - "Present your raw and processed data clearly"
+        - "Interpret the data and explain the results using scientific reasoning"
+        - "Evaluate whether your results support the hypothesis"
+        - "Evaluate how valid your method was"
+        - "Explain improvements or extensions to the method and why they would help"
     bands:
       - level: "1–2"
         label: "Presents; states, limited"
@@ -352,6 +399,12 @@ science:
       - "Discuss and analyse the various implications of using science and its application to solve a specific problem or issue (Year 1: describe and summarise; Year 5: discuss and evaluate)"
       - "Apply scientific language effectively"
       - "Document the work of others and sources of information used"
+    year5:  # Grade 10 (MYP Year 5) strands in LearnLattice's own words; picked by partial criteria/strands.html
+      strands:
+        - "Explain how science is used to tackle a specific problem or issue"
+        - "Discuss and evaluate the effects of using science to tackle it (for example social, economic, environmental or ethical)"
+        - "Use scientific language clearly and correctly"
+        - "Reference the work of others and every source you used"
     bands:
       - level: "1–2"
         label: "States, with limited success"

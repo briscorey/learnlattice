@@ -261,7 +261,7 @@ html.dark .la-card{border-color:#334155;border-top-color:var(--lc)}
 .la-chip{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#EEF2F7;color:#334155;line-height:1.3}
 .la-chip--kind{background:#F1E6FF;color:#5B2A9A}
 .la-chip--time{background:#E3EEF8;color:#1F4F80}
-.la-chip--g6{background:#DFF5E6;color:#1F5E39}.la-chip--g7{background:#E0F0FF;color:#1C4F86}.la-chip--g8{background:#FFE8D6;color:#8A3F06}.la-chip--g9{background:#FCE4F0;color:#8E1150}.la-chip--g10{background:#FFF3C4;color:#6B5200}
+.la-chip--g6{background:#DFF5E6;color:#1F5E39}.la-chip--g7{background:#E0F0FF;color:#1C4F86}.la-chip--g8{background:#FFE8D6;color:#8A3F06}.la-chip--g9{background:#FCE4F0;color:#8E1150}.la-chip--g10{background:#CCFBF1;color:#0F766E}
 html.dark .la-chip{background:rgba(255,255,255,.08);color:#e2e8f0}
 .la-card h3{margin:0;font-size:17px;line-height:1.3}
 .la-card h3 a{color:var(--ink);text-decoration:none}

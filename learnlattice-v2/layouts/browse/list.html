@@ -42,8 +42,8 @@
       {{- end }}{{ end }}
     </div>
     <div class="bx-tiles bx-tiles--sm" role="group" aria-label="Quick filters by grade and criterion">
-      {{- range $gr := slice "Grade 6" "Grade 7" "Grade 8" "Grade 9" }}{{ with index $gradeN $gr }}
-      <a class="bx-tile bx-gt bx-g{{ replace $gr "Grade " "" }}" href="{{ partial "term-url.html" (dict "tax" "year-levels" "term" $gr) }}" data-key="grade" data-value="{{ $gr }}"><b>{{ $gr }}</b><i>{{ . }}</i></a>
+      {{- range $reg := partial "grades/list.html" "live" }}{{ $gr := $reg.label }}{{ with index $gradeN $gr }}
+      <a class="bx-tile bx-gt bx-g{{ $reg.num }}" href="{{ partial "term-url.html" (dict "tax" "year-levels" "term" $gr) }}" data-key="grade" data-value="{{ $gr }}"><b>{{ $gr }}</b><i>{{ . }}</i></a>
       {{- end }}{{ end }}
       {{- range $c := slice "A" "B" "C" "D" }}{{ with index $critN $c }}
       <a class="bx-tile bx-ct bx-c{{ lower $c }}" href="{{ partial "term-url.html" (dict "tax" "tags" "term" (printf "Criterion %s" $c)) }}" data-key="criterion" data-value="{{ $c }}"><b>Criterion {{ $c }}</b><i>{{ . }}</i></a>

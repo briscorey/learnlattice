@@ -179,12 +179,17 @@
 .hf-stats div:nth-child(5) dd { color: var(--wash-pink-ink); }
 .hf-sub { font: 700 22px var(--se); margin: 0 0 10px; }
 .hf-sub.ll-hand { font: 600 30px/1 'Caveat', 'Caveat Fallback', cursive; color: var(--wash-pink-ink); }
-.hf-grades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+/* one column per live grade (--n from data/grades.yaml, set inline): 4 today, 5 when Grade 10 goes live */
+.hf-grades { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 14px; }
 .hf-grades .hf-sub { grid-column: 1 / -1; margin: 0; }
 .hf-grade { display: grid; justify-items: center; align-content: start; gap: 2px; padding: 10px 8px 14px; border: 2px solid var(--i-); border-radius: 14px;
   background: var(--p-); text-decoration: none; text-align: center; transition: transform .2s, box-shadow .2s; box-shadow: 5px 5px 0 var(--g); }
-.hf-grade:nth-of-type(1) { --g: var(--wash-orange); } .hf-grade:nth-of-type(2) { --g: var(--wash-green); }
-.hf-grade:nth-of-type(3) { --g: var(--wash-purple); } .hf-grade:nth-of-type(4) { --g: var(--wash-blue); }
+/* Shadow colour: the grade's registry wash (--gw, inline from data/grades.yaml colour_w); grades with a site wash token
+   use the token instead, so dark mode follows it */
+.hf-grade { --g: var(--gw, var(--wash-blue)); }
+.hf-grade[data-g="6"] { --g: var(--wash-orange); } .hf-grade[data-g="7"] { --g: var(--wash-green); }
+.hf-grade[data-g="8"] { --g: var(--wash-purple); } .hf-grade[data-g="9"] { --g: var(--wash-blue); }
+.hf-grade[data-g="10"] { --g: var(--wash-teal); }
 .hf-grade:hover { transform: translate(-2px, -3px) rotate(-1deg); box-shadow: 8px 8px 0 var(--g); }
 .hf-grade .art { width: 100%; height: auto; aspect-ratio: 1; }
 .hf-grade b { font: 700 19px var(--se); }
@@ -231,6 +236,10 @@ html.dark .hf-eal { background: color-mix(in srgb, var(--wash-teal) 16%, var(--p
   .hf-card-dl { font-size: 12px; }
   .hf-quote { padding: 44px 0 0; } .hf-quote::before { font-size: 110px; top: -18px; }
   .hf-grades { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* an odd number of grades (5 once Grade 10 is live): the last tile takes the full row, art beside the text */
+  .hf-grade:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; grid-template-columns: 96px minmax(0, 1fr); column-gap: 14px;
+    justify-items: start; align-items: center; text-align: left; }
+  .hf-grade:last-of-type:nth-of-type(odd) .art { grid-row: span 2; }
 }
 
 /* calm */

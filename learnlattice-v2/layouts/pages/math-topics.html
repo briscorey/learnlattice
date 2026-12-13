@@ -98,10 +98,10 @@
   </div>
 
   <div class="topicmap-links">
-    {{ range (slice "Grade 6" "Grade 7" "Grade 8" "Grade 9") }}
-      {{ $grade := . }}
+    {{ range partial "grades/list.html" "live" }}
+      {{ $grade := .label }}
       {{ $count := len (where $mathResources "Params.year_levels" "intersect" (slice $grade)) }}
-    <a href="/year-levels/{{ $grade | urlize }}/" class="topicmap-link-card">
+    <a href="/year-levels/{{ .slug }}/" class="topicmap-link-card">
       <span class="topicmap-link-icon">{{ $grade }}</span>
       <div>
         <strong>{{ $grade }} Mathematics</strong>

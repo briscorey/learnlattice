@@ -1,0 +1,47 @@
+# Grade 10 content model: labels and schemas for the front-matter fields added for Grade 10 (MYP Year 5).
+# Layouts read the labels here (partials/resources/glance-g10.html, browse/item.html); tools can read the schemas.
+# Every field is optional on Grades 6 to 9; see docs/content-model-grade-10.md for which are expected on Grade 10.
+# No em dashes in this file (site convention).
+
+# Maths Standard/Extended. Front matter: tier: "standard" | "extended" (lowercase; content_lint TIERS).
+tiers:
+  standard: {label: "Standard", title_suffix: "Standard"}
+  extended: {label: "Extended", title_suffix: "Extended"}
+
+# Science course. Front matter: myp_sciences_course: "integrated" | "biology" | "chemistry" | "physics".
+# Discipline pages still carry the discipline in `subjects` plus "Science"; integrated work carries "Science" only.
+sciences_courses:
+  integrated: {label: "Integrated science"}
+  biology: {label: "Biology"}
+  chemistry: {label: "Chemistry"}
+  physics: {label: "Physics"}
+
+# Resource types added for Grade 10 (the full list is spread across layouts and tools; see the doc for where).
+resource_types:
+  - name: "Exam Practice"
+    icon: "stopwatch"          # hand-inked icon name (partials/icon.html)
+    label: "Exam practice"     # card kicker / chip text
+    hub: "/exam-practice/"     # reserved URL; no hub page until there is content. Copy: "MYP eAssessment-style practice"
+    jsonld_type: "Practice problems"
+
+# exam_practice: block, required on "Exam Practice" resources, optional elsewhere.
+#   exam_practice:
+#     subject: "Mathematics Extended"     # one of `subjects` below
+#     criteria: ["A", "D"]                # keys from the page's criteria framework (data/criteria_frameworks.yaml)
+#     format: "on-screen"                 # one of `formats`
+#     task_style: "extended response"     # one of `task_styles`
+#     duration: "2 hours"                 # free text, e.g. "45 minutes", "2 hours"
+#     session: "May"                      # "May" | "November"
+exam_practice:
+  fields: [subject, criteria, format, task_style, duration, session]
+  required: [subject, criteria, format]
+  subjects: ["Mathematics Standard", "Mathematics Extended", "Biology", "Chemistry", "Physics", "Sciences"]
+  formats: ["on-screen", "paper", "either"]
+  task_styles: ["short response", "extended response", "investigation", "data analysis", "mixed"]
+  sessions: ["May", "November"]
+
+# checked: the date a person last checked the page against its framework, syllabus codes and facts.
+# Front matter: checked: 2027-01-15 (YYYY-MM-DD). Expected on every Grade 10 resource. Shown quietly in At a glance.
+checked:
+  format: "2006-01-02"
+  display: "2 Jan 2006"

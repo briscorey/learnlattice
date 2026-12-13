@@ -2,7 +2,8 @@
        /browse/cards.<hash>.json (fingerprinted, so it can be cached for good). Returns its URL.
        Used by /browse/ (filters and search over every resource) and the grade pages ("Show all" rows).
        Shape: {"s":[subjects],"g":[grades],"y":[types],"x":[global contexts],"k":[key concepts],"t":[tags],
-               "r":[[title, url, desc, [s], [g], [y], [x], [k], [t], difficulty], ...]}
+               "r":[[title, url, desc, [s], [g], [y], [x], [k], [t], difficulty, tier, course], ...]}
+       tier ("standard" | "extended") and course are optional: "" when browse/item.html has no such key.
        Lists in "r" hold indexes into the vocabularies; criteria come from the "Criterion X" tags.
        Call: {{ $src := partialCached "browse/index.html" site "browse" }} */ -}}
 {{- $items := partialCached "browse/items.html" site "browse" -}}
@@ -25,7 +26,7 @@
     {{- range index $it .f }}{{ $l = $l | append (string (index $m .)) }}{{ end -}}
     {{- $row = $row | append (printf "[%s]" (delimit $l ",")) -}}
   {{- end -}}
-  {{- $row = $row | append (jsonify .diff) -}}
+  {{- $row = $row | append (jsonify .diff) (jsonify (index $it "tier" | default "")) (jsonify (index $it "course" | default "")) -}}
   {{- $rows = $rows | append (printf "[%s]" (delimit $row ",")) -}}
 {{- end -}}
 {{- $head := dict "s" ($vocab.Get "s") "g" ($vocab.Get "g") "y" ($vocab.Get "y") "x" ($vocab.Get "x") "k" ($vocab.Get "k") "t" ($vocab.Get "t") -}}
