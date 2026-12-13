@@ -1,0 +1,27 @@
+# Worked examples on the magnification generator page. The generated questions are checked by
+# tests/worksheets-magnification.test.js; these pin the page text.
+- page: worksheets/science/biology/magnification
+  what: "Example 1: ant 80 mm ÷ 4 mm = ×20; ×10 eyepiece × ×40 objective = ×400; the slips 4 ÷ 80 = 0.05 and 10 + 40 = 50"
+  compute: "'×' + str(10 * 40) if 80 // 4 == 20 and Fraction(4, 80) == Fraction(5, 100) and 10 + 40 == 50 else 'x'"
+  expect: "×400"
+  contains: ["80 ÷ 4 = **×20**", "10 × 40 = **×400**", "4 ÷ 80 = 0.05", "10 + 40 = ×50"]
+- page: worksheets/science/biology/magnification
+  what: "Example 2: 24 mm = 24,000 µm ÷ 400 = 60 µm; 250 µm = 0.25 mm × 100 = 25 mm; 15 mm = 15,000 µm ÷ 7.5 µm = ×2000"
+  compute: "str(24 * 1000 // 400) + ' µm' if Fraction(250, 1000) * 100 == 25 and Fraction(15 * 1000) / Fraction(75, 10) == 2000 and Fraction(15) / Fraction(75, 10) == 2 else 'x'"
+  expect: "60 µm"
+  contains: ["24 mm × 1000 = 24,000 µm", "24,000 µm ÷ 400 = **60 µm**", "250 µm ÷ 1000 = 0.25 mm", "0.25 mm × 100 = **25 mm**", "15,000 ÷ 7.5 = **×2000**", "15 ÷ 7.5 = ×2"]
+- page: worksheets/science/biology/magnification
+  what: "Example 3: a 48 mm drawing at ×800 is 48,000 µm ÷ 800 = 60 µm"
+  compute: "str(48 * 1000 // 800) + ' µm' if 48 * 1000 % 800 == 0 else 'x'"
+  expect: "60 µm"
+  contains: ["48 mm = 48,000 µm, and 48,000 µm ÷ 800 = **60 µm**"]
+- page: worksheets/science/biology/magnification
+  what: "Example 4: virus 25 mm = 25,000,000 nm ÷ 100 nm = ×250,000 = 2.5 × 10⁵; mitochondrion 20 mm = 20,000 µm ÷ 20,000 = 1 µm; 0.1 µm = 100 nm; 0.05 mm = 50,000 nm"
+  compute: "'{:,}'.format(25 * 10 ** 6 // 100) if Fraction(25, 10) * 10 ** 5 == 250000 and 20 * 1000 // 20000 == 1 and Fraction(1, 10) * 1000 == 100 and Fraction(5, 100) * 10 ** 6 == 50000 else 'x'"
+  expect: "250,000"
+  contains: ["25 mm = 25,000,000 nm", "25,000,000 ÷ 100 = **×250,000**", "2.5 × 10⁵", "20,000 µm ÷ 20,000 = **1 µm**", "0.1 µm = 100 nm", "0.05 mm = 50,000 nm"]
+- page: worksheets/science/biology/magnification
+  what: "Example 5: a 20 mm scale bar for 5 µm gives ×4000; a 30 mm red blood cell is 30,000 µm ÷ 4000 = 7.5 µm"
+  compute: "str(Fraction(30 * 1000, 20 * 1000 // 5)).replace('15/2', '7.5') + ' µm' if 20 * 1000 // 5 == 4000 else 'x'"
+  expect: "7.5 µm"
+  contains: ["20,000 µm ÷ 5 µm = ×4000", "30,000 µm ÷ 4000 = **7.5 µm**"]

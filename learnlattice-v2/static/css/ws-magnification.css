@@ -1,0 +1,146 @@
+/* Magnification generator (/worksheets/science/biology/magnification/ and its online page). Loaded only there, after
+   worksheet-generator.css. Image size orange, actual size teal, magnification purple, everywhere: in the questions,
+   the I-A-M triangle and the step chips. The microscope with its lens tags, the specimens drawn over an on-sheet
+   ruler (stained like the real slides: onion yellow-brown, cheek blue, blood red), scale bars, the mm → µm → nm
+   ladder (static/js/worksheets/magnification.js) and the animated hero (layouts/partials/worksheets/visual-magnification.html).
+   Colours live on :root so printed sheets keep them. */
+:root{--mg-i:#E8590C;--mg-a:#0C8599;--mg-m:#7B3FBF;--mg-u:#1F6FB2;--mg-ok:#2E7A4C;--mg-r:#A16207;--mg-g:#5C6366;--mg-paper:#fff;--mg-ink:#1F2A2E;--mg-rul:#FFF4CC}
+html.dark .ws-preview--online{--mg-i:#FFA472;--mg-a:#66D9E8;--mg-m:#C4A3F0;--mg-u:#8CBDEB;--mg-ok:#8FD1A8;--mg-r:#F2C14E;--mg-g:#A9B4BC;--mg-paper:#1e293b;--mg-ink:#E8EEF4;--mg-rul:#3A3420}
+.wmg-rc{--k:var(--mg-u)}.wmg-rf,.wmg-rm{--k:var(--mg-m)}.wmg-rw{--k:var(--mg-i)}.wmg-ru{--k:var(--mg-ok)}.wmg-rr{--k:var(--mg-r)}
+
+/* ── question, answer ── */
+.wmg-q{display:block;white-space:normal;line-height:1.5}
+.wmg-i,.wmg-c,.wmg-m{font-weight:700;white-space:nowrap}
+.wmg-i{color:var(--mg-i)}.wmg-c{color:var(--mg-a)}.wmg-m{color:var(--mg-m)}
+.wmg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ws-key .wmg-a,.wmg-a{color:var(--mg-ok);font-weight:700}
+.ws-qs li:has(.wmg-d),.ws-qs li:has(.wmg-sc){position:relative}
+
+/* the drawings */
+.wmg-d,.wmg-sc{display:block;height:auto;max-width:100%;margin:.3em 0 .1em;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wmg-d{width:min(100%,calc(var(--w) * .058em))}
+.wmg-sc{width:min(100%,13em)}
+.ws-sol-q .wmg-d,.ws-sol-q .wmg-sc{width:min(100%,calc(var(--w) * .045em))}
+.ws-sol-q .wmg-sc{width:9em}
+.wmg-arm{fill:none;stroke:var(--mg-g);stroke-width:9;stroke-linecap:round}
+.wmg-bs{fill:var(--mg-g)}
+.wmg-bd{fill:#CED4DA;stroke:var(--mg-g);stroke-width:1.5}
+.wmg-ey{fill:var(--mg-i);stroke:var(--mg-ink);stroke-width:1}
+.wmg-ob{fill:var(--mg-m);stroke:var(--mg-ink);stroke-width:1}
+.wmg-st{fill:var(--mg-ink)}
+.wmg-lt{fill:#FCC419}
+.wmg-ld{fill:none;stroke:var(--mg-g);stroke-width:1.2;stroke-dasharray:3 2}
+.wmg-tag text{font-size:12px;font-weight:700;text-anchor:middle;fill:#fff}
+.wmg-ke rect{fill:var(--mg-i)}.wmg-ko rect{fill:var(--mg-m)}
+html.dark .ws-preview--online .wmg-tag text{fill:#141c26}
+/* specimens, stained like the real slides */
+.wmg-d g>*{stroke-width:2}
+.wmg-on-c rect{fill:#F6E3B0;stroke:#A16207}.wmg-on-c .wmg-in{fill:#FBEFCF;stroke:#D9A441;stroke-width:1}.wmg-on-c .wmg-nu{fill:#A16207}
+.wmg-ch-c path{fill:#D6E8FA;stroke:#1F6FB2}.wmg-ch-c .wmg-nu{fill:#1F4E8C;stroke:none}
+.wmg-rb-c circle{fill:#F59FA6;stroke:#C92A2A}.wmg-rb-c .wmg-in{fill:#FBD3D6;stroke:none}
+.wmg-vi-c circle{fill:#E9D8FD;stroke:#7B3FBF}.wmg-vi-c .wmg-sp{stroke:#7B3FBF;stroke-width:2.5;stroke-linecap:round}
+.wmg-bac-c rect{fill:#D3F9D8;stroke:#2B8A3E}.wmg-bac-c .wmg-nu{fill:#2B8A3E;stroke:none;opacity:.5}
+.wmg-mito-c rect{fill:#FFE3D3;stroke:#E8590C}.wmg-mito-c .wmg-cr{fill:none;stroke:#E8590C;stroke-width:1.5}
+.wmg-chlo-c rect{fill:#C3F0CA;stroke:#2B8A3E}.wmg-chlo-c .wmg-gr{fill:#2B8A3E;stroke:none}
+.wmg-gd{fill:none;stroke:var(--mg-i);stroke-width:1.2;stroke-dasharray:4 3}
+.wmg-gb{stroke:var(--mg-ink)}
+.wmg-bar{fill:var(--mg-ink)}
+.wmg-bl{font-size:12px;font-weight:700;text-anchor:middle;fill:var(--mg-ink)}
+.wmg-rl{fill:var(--mg-rul);stroke:#C9A227;stroke-width:1.2}
+.wmg-tk{stroke:#5C4B1A;stroke-width:1}
+html.dark .ws-preview--online .wmg-tk{stroke:#E8D9A8}
+.wmg-rn{font-size:10px;font-weight:700;text-anchor:middle;fill:var(--mg-ink)}
+
+/* ── worked solutions: a chip per step ── */
+.ws-sols ul:has(.wmg-row){padding-left:1.1em;gap:.34em}
+.wmg-row{display:grid;grid-template-columns:6.4em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wmg-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;
+  background:color-mix(in srgb,var(--k,#5C6366) 15%,#fff);color:var(--k,#5C6366);text-align:center;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .ws-preview--online .wmg-chip{background:color-mix(in srgb,var(--k) 18%,#1e293b)}
+.wmg-line{white-space:normal}
+.wmg-vis,.wmg-fin{display:block}
+.wmg-vis{margin:.1em 0 .25em}
+.wmg-fin .ws-m{font-size:1.08em;font-weight:700;color:var(--mg-ok)}
+/* the I-A-M triangle */
+.wmg-tri{display:inline-flex;align-items:center;gap:.7em;font:600 .86em 'Atkinson Hyperlegible',sans-serif;color:var(--mg-ink)}
+.wmg-tri svg{width:4.4em;height:auto;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wmg-tb{fill:color-mix(in srgb,var(--mg-m) 7%,var(--mg-paper));stroke:var(--mg-ink);stroke-width:2;stroke-linejoin:round}
+.wmg-tl{fill:none;stroke:var(--mg-ink);stroke-width:2}
+.wmg-tri circle{fill:var(--mg-paper);stroke-width:2}
+.wmg-tri text{font:800 14px 'Fraunces',Georgia,serif;text-anchor:middle}
+.wmg-tI circle{stroke:var(--mg-i)}.wmg-tI text{fill:var(--mg-i)}
+.wmg-tA circle{stroke:var(--mg-a)}.wmg-tA text{fill:var(--mg-a)}
+.wmg-tM circle{stroke:var(--mg-m)}.wmg-tM text{fill:var(--mg-m)}
+.wmg-tI.wmg-on circle{fill:var(--mg-i)}.wmg-tA.wmg-on circle{fill:var(--mg-a)}.wmg-tM.wmg-on circle{fill:var(--mg-m)}
+.wmg-tri .wmg-on text{fill:#fff}
+.wmg-tri .wmg-tx{font:700 12px 'Atkinson Hyperlegible',sans-serif;fill:var(--mg-g)}
+/* the unit ladder */
+.wmg-lad{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.3em;font:700 .82em 'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wmg-lad i{font-style:normal;min-width:2.4em;text-align:center;padding:.15em .5em;border-radius:.45em;border:1.5px solid color-mix(in srgb,var(--mg-u) 40%,transparent);color:var(--mg-g)}
+.wmg-lad i.wmg-from{border-color:var(--mg-u);color:var(--mg-u);background:color-mix(in srgb,var(--mg-u) 10%,var(--mg-paper))}
+.wmg-lad i.wmg-to{border-color:var(--mg-u);color:#fff;background:var(--mg-u)}
+html.dark .ws-preview--online .wmg-lad i.wmg-to{color:#141c26}
+.wmg-lad b{font-size:.82em;font-weight:600;color:color-mix(in srgb,var(--mg-g) 60%,transparent)}
+.wmg-lad b.wmg-on{color:var(--mg-u);font-weight:800}
+
+/* ── online, print ── */
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+@media print{
+  .wmv{display:none}
+  #ws-print-root .wmg-d{width:min(100%,calc(var(--w) * .2mm))}
+  #ws-print-root .wmg-sc{width:38mm}
+  #ws-print-root .ws-sol-q .wmg-d,#ws-print-root .ws-sol-q .wmg-sc{display:none}
+}
+
+/* ── hero: ×10 × ×40 = ×400, measure the cell, A = I ÷ M ── */
+.wmv{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--i:#E8590C;--a:#0C8599;--m:#7B3FBF;--g:#5C6366;--ok:#2E7A4C;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(123,63,191,.18);box-shadow:0 10px 30px rgba(123,63,191,.12)}
+html.dark .wmv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--i:#FFA472;--a:#66D9E8;--m:#C4A3F0;--g:#A9B4BC;--ok:#8FD1A8;border-color:#334155;box-shadow:none}
+.wmv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wmv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--m);background:color-mix(in srgb,var(--m) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wmv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wmv-svg{display:block;width:100%;height:auto;max-height:280px;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif}
+.wmv-arm{fill:none;stroke:var(--g);stroke-width:10;stroke-linecap:round}
+.wmv-bs{fill:var(--g)}.wmv-bd{fill:#CED4DA;stroke:var(--g);stroke-width:1.5}
+.wmv-ey{fill:var(--i)}.wmv-ob{fill:var(--m)}.wmv-st{fill:var(--ink)}.wmv-lt{fill:#FCC419}
+.wmv-tag rect{rx:12px}.wmv-tag text{font-size:13px;font-weight:700;text-anchor:middle;fill:#fff}
+html.dark .wmv-tag text{fill:#141c26}
+.wmv-ke rect{fill:var(--i)}.wmv-ko rect{fill:var(--m)}.wmv-kt rect{fill:var(--ok)}
+.wmv-ld{fill:none;stroke:var(--g);stroke-width:1.2;stroke-dasharray:3 2}
+.wmv-cell path{fill:#D6E8FA;stroke:#1F6FB2;stroke-width:2}.wmv-cell circle{fill:#1F4E8C}
+.wmv-gd{fill:none;stroke:var(--i);stroke-width:1.4;stroke-dasharray:4 3}
+.wmv-rl{fill:#FFF4CC;stroke:#C9A227;stroke-width:1.2}
+html.dark .wmv-rl{fill:#3A3420}
+.wmv-tk{stroke:#5C4B1A;stroke-width:1}
+html.dark .wmv-tk{stroke:#E8D9A8}
+.wmv-rn{font-size:10px;font-weight:700;text-anchor:middle;fill:var(--ink)}
+.wmv-me{font-size:14px;font-weight:800;text-anchor:middle;fill:var(--i)}
+.wmv-tri path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.wmv-tri circle{fill:transparent;stroke-width:2}
+.wmv-tri text{font:800 15px 'Fraunces',Georgia,serif;text-anchor:middle}
+.wmv-tI circle{stroke:var(--i)}.wmv-tI text{fill:var(--i)}.wmv-tM circle{stroke:var(--m)}.wmv-tM text{fill:var(--m)}
+.wmv-tA circle{fill:var(--a);stroke:var(--a)}.wmv-tA text{fill:#fff}
+html.dark .wmv-tA text{fill:#141c26}
+.wmv-eq{font:700 17px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wmv-ci{fill:var(--i)}.wmv-ca{fill:var(--a)}.wmv-cm{fill:var(--m)}
+.wmv-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wmv-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--m)}
+.wmv-ki{background:var(--i)}.wmv-ka{background:var(--a)}
+html.dark .wmv-k{color:#141c26}
+.wmv-ce{color:var(--ok)}
+.wmv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wmv-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wmv-btn:hover{border-color:var(--m)}
+.wmv-btn:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.wmv-btn--go{margin-left:auto;background:var(--m);border-color:var(--m);color:#fff}
+html.dark .wmv-btn--go{color:#141c26}
+.wmv:not(.wmv-js) [data-cap]:not([data-cap="3"]){display:none}
+.wmv-js [data-at]{opacity:0;transition:opacity .45s ease}
+.wmv-js .on{opacity:1}
+.wmv-js [data-cap]{display:none}
+.wmv-js [data-cap].on{display:inline}
+.wmv-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wmv *{transition:none!important;animation:none!important}}
+
+/* Pinterest pins (tools/gen_pins.py renders the worked steps inside .pin) */
+.pin .wmg-row *{animation:none!important}

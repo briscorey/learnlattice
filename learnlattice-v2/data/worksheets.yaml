@@ -447,3 +447,17 @@ skills:
     blurb: "Realistic results tables with three repeats: means and ranges, the anomaly ringed in red, percentage change and error, uncertainty, significant figures, and a line graph or bar chart drawn in the key."
     sample: "152, 148, 155: mean 151.7 s"
     levels: ["Mean, range, variables and units", "Anomalies, percentage change, the trend", "Error, uncertainty, s.f., graphs, rate"]
+  - id: magnification
+    title: Magnification
+    status: live
+    subject: science
+    url: /worksheets/science/biology/magnification/
+    branch: Biology
+    topic: Cells
+    icon: cell
+    job: "calculate magnification and real size"
+    grades: "Grades 7–10"
+    tags: ["MYP Sciences Years 2–5", "GCSE Biology", "IGCSE Biology", "NGSS MS-LS1-1"]
+    blurb: "From ×10 × ×40 = ×400 to a virus at ×250,000: real cell sizes, drawings to measure on the sheet, scale bars, and the units changed first every time."
+    sample: "24,000 µm ÷ 400 = 60 µm"
+    levels: ["Image ÷ actual in mm, eyepiece × objective", "Rearrange, mm ↔ µm, measure the drawing", "nm, electron micrographs, scale bars"]

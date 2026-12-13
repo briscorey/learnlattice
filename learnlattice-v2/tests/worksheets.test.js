@@ -244,6 +244,9 @@ Object.assign(SKILL_KB, { 'atomic-structure.js': 24 });
 // processing-data.js (science, Criterion C) draws results tables and line or bar graphs for eleven kinds of question;
 // tests/worksheets-processing-data.test.js holds it to 24 KB.
 Object.assign(SKILL_KB, { 'processing-data.js': 24 });
+// magnification.js (science) draws microscopes, specimens over an on-sheet ruler, scale bars, the I-A-M triangle and the
+// mm → µm → nm ladder, and reads lengths with units; tests/worksheets-magnification.test.js holds it to 22 KB.
+Object.assign(SKILL_KB, { 'magnification.js': 22 });
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);
