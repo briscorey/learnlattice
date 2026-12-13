@@ -230,6 +230,9 @@ Object.assign(SKILL_KB, { 'averages.js': 20, 'probability.js': 20 });
 // angles.js and area-and-perimeter.js draw every question's diagram in SVG (true angles and arcs, shapes to scale with
 // labels that dodge each other); tests/worksheets-angles.test.js and tests/worksheets-area-and-perimeter.test.js hold them to 20 KB.
 Object.assign(SKILL_KB, { 'angles.js': 20, 'area-and-perimeter.js': 20 });
+// processing-data.js (science, Criterion C) draws results tables and line or bar graphs for eleven kinds of question;
+// tests/worksheets-processing-data.test.js holds it to 24 KB.
+Object.assign(SKILL_KB, { 'processing-data.js': 24 });
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);
