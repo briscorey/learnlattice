@@ -157,7 +157,7 @@
 </div>
 
 {{/* Grade filter pills */}}
-{{ $grades := slice "Grade 6" "Grade 7" "Grade 8" "Grade 9" }}
+{{ $grades := slice }}{{ range partial "grades/list.html" "live" }}{{ $grades = $grades | append .label }}{{ end }}
 <div class="subj-filters" id="subjFilters">
   <div class="subj-filters-inner">
     <button class="subj-pill active" data-grade="all" onclick="filterGrade('all',this)">All</button>
@@ -271,38 +271,8 @@ function filterGrade(grade, btn) {
 {{/* ═══ GRADE PAGE ═══ */}}
 {{ else if $isGrade }}
 
-{{ if eq .Title "Grade Collections Grades 6-9" }}
-{{/* Grade index page */}}
-<section class="page-hero page-hero-subject" data-color="teal">
-  <div class="page-hero-copy">
-    <div class="page-hero-kicker">Browse by Grade</div>
-    <h1>Grade Collections</h1>
-    <p>{{ .Description }}</p>
-  </div>
-</section>
-<section class="section">
-  {{ $gradePages := slice
-    (.Site.GetPage "/year-levels/grade-6")
-    (.Site.GetPage "/year-levels/grade-7")
-    (.Site.GetPage "/year-levels/grade-8")
-    (.Site.GetPage "/year-levels/grade-9")
-  }}
-  <div class="taxonomy-grid">
-    {{ range $gradePages }}
-    {{ if . }}
-    {{ $count := len (where (where $.Site.RegularPages "Section" "resources") "Params.year_levels" "intersect" (slice .Title)) }}
-    <a class="taxonomy-card" href="{{ .RelPermalink }}">
-      <div class="taxonomy-card-count">{{ $count }} resources</div>
-      <h2>{{ .Title }}</h2>
-      <p>{{ .Description | default "Browse this collection of inquiry-based resources." }}</p>
-    </a>
-    {{ end }}
-    {{ end }}
-  </div>
-</section>
-
-{{ else }}
-{{/* Individual grade page */}}
+{{/* Grade pages never reach this template: the year-levels taxonomy has its own layouts/year-levels/taxonomy.html
+     and term.html (Hugo picks them first). This fallback only renders if those are ever removed. */}}
 {{ $pages := where (partialCached "resources-live.html" site "live") "Params.year_levels" "intersect" (slice .Title) }}
 <div class="subj-hero" data-color="teal">
   <div class="subj-hero-inner">
@@ -326,7 +296,6 @@ function filterGrade(grade, btn) {
     {{ end }}
   </div>
 </section>
-{{ end }}
 
 {{/* ═══ GENERIC LIST PAGE ═══ */}}
 {{ else }}

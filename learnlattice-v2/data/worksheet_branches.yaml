@@ -130,5 +130,5 @@ subjects:
 # "Most used" row on /worksheets/ (max 4; only live skills are shown)
 most_used: [percentages, solving-equations, expanding-brackets, fractions]
 
-# Grade chips of the finder
-grades: [6, 7, 8, 9]
+# Grade chips of the finder (grades that have live generators: 4 already reach Grade 10; owner-approved before Grade 10 goes live)
+grades: [6, 7, 8, 9, 10]

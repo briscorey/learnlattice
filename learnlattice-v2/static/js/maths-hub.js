@@ -1,5 +1,5 @@
 /* Maths hub filters (/subjects/mathematics/ and the maths branch hubs).
-   No framework: every card carries data-grades, data-crit, data-type, data-branch, data-text.
+   No framework: every card carries data-grades, data-crit, data-type, data-branch, data-text (and data-tier when it has one).
    One value per filter; filters combine with AND. State lives in the query string so links
    such as /subjects/mathematics/?type=exemplar#browse open pre-filtered.
    When the browser has data-mh-src, the page renders only the first cards; the full set (the same card
@@ -20,8 +20,9 @@
   var showAll = root.querySelector('[data-mh-all]');
   var src = root.getAttribute('data-mh-src');
   var loading = null;
-  var keys = ['topic', 'grade', 'crit', 'type'];
-  var state = { topic: '', grade: '', crit: '', type: '', text: '' };
+  var keys = ['topic', 'grade', 'tier', 'crit', 'type'];
+  function blank() { return { topic: '', grade: '', tier: '', crit: '', type: '', text: '' }; }
+  var state = blank();
 
   function has(list, v) { return (' ' + list + ' ').indexOf(' ' + v + ' ') > -1; }
 
@@ -52,6 +53,7 @@
     cards.forEach(function (c) {
       var ok = (!state.topic || c.dataset.branch === state.topic) &&
         (!state.grade || has(c.dataset.grades, state.grade)) &&
+        (!state.tier || c.dataset.tier === state.tier) &&
         (!state.crit || has(c.dataset.crit, state.crit)) &&
         (!state.type || c.dataset.type === state.type) &&
         (!state.text || c.dataset.text.indexOf(state.text) > -1);
@@ -86,7 +88,7 @@
   if (q) q.addEventListener('input', function () { state.text = q.value.trim().toLowerCase(); withAll(function () { apply(false); }); });
   [].slice.call(root.querySelectorAll('[data-mh-reset]')).forEach(function (b) {
     b.addEventListener('click', function () {
-      state = { topic: '', grade: '', crit: '', type: '', text: '' };
+      state = blank();
       if (q) q.value = '';
       withAll(function () { apply(true); });
     });
@@ -101,7 +103,7 @@
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
       e.preventDefault();
       var kv = a.getAttribute('data-mh-set').split('=');
-      state = { topic: '', grade: '', crit: '', type: '', text: '' };
+      state = blank();
       if (q) q.value = '';
       state[kv[0]] = kv[1];
       withAll(function () { apply(true); root.scrollIntoView({ block: 'start' }); });

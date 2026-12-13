@@ -33,8 +33,11 @@
 {{- end -}}
 {{- if and (eq $type "Criterion B Pack") (not (in $crit "B")) -}}{{- $crit = $crit | append "B" -}}{{- end -}}
 {{- $crit = sort $crit -}}
+{{- /* grades: whole numbers known to data/grades.yaml (all of them, live or soon), ascending */ -}}
+{{- $known := slice }}{{ range partial "grades/list.html" "all" }}{{ $known = $known | append (int .num) }}{{ end -}}
 {{- $grades := slice -}}
-{{- range $p.Params.year_levels -}}{{- with findRESubmatch `^Grade ([6-9])$` . 1 -}}{{- $grades = $grades | append (index (index . 0) 1) -}}{{- end -}}{{- end -}}
+{{- range partial "grades/of.html" (dict "year_levels" ($p.Params.year_levels | default slice)) }}{{ if in $known . }}{{ $grades = $grades | append . }}{{ end }}{{ end -}}
+{{- $tier := lower ($p.Params.tier | default "") -}}
 {{- $branchMap := dict "Number Sense" "number-sense" "Number" "number-sense" "Fractions" "fractions" "Fractions & Ratios" "fractions" "Algebra" "algebra" "Geometry" "geometry" "Geometry & Trigonometry" "geometry" "Statistics" "statistics" "Statistics & Probability" "statistics" -}}
 {{- $branch := index $branchMap ($p.Params.math_topic | default "") | default "" -}}
 {{- if not $branch -}}
@@ -43,4 +46,4 @@
   {{- end -}}
 {{- end -}}
 {{- $skip := or (partial "is-hidden.html" $p) (in (site.Params.retired_urls | default slice) $p.RelPermalink) -}}
-{{- return (dict "type" $type "typeKey" (urlize $type) "crit" $crit "grades" $grades "branch" $branch "skip" $skip) -}}
+{{- return (dict "type" $type "typeKey" (urlize $type) "crit" $crit "grades" $grades "tier" $tier "branch" $branch "skip" $skip) -}}

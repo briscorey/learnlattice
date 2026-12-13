@@ -24,10 +24,20 @@
   {{- end }}
   <div class="mh-frow" role="group" aria-label="Filter by grade">
     <span class="mh-flabel">Grade</span>
-    {{- range slice "6" "7" "8" "9" }}{{ $g := . }}{{ $n := 0 }}{{ range $items }}{{ if in .info.grades $g }}{{ $n = add $n 1 }}{{ end }}{{ end }}
-    {{- if $n }}<button type="button" class="mh-gchip" data-f="grade" data-v="{{ . }}" aria-pressed="false" aria-label="Grade {{ . }} ({{ $n }})">{{ . }}</button>{{ end }}
+    {{- range partial "grades/list.html" "live" }}{{ $g := int .num }}{{ $n := 0 }}{{ range $items }}{{ if in .info.grades $g }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+    {{- if $n }}<button type="button" class="mh-gchip" data-f="grade" data-v="{{ $g }}" aria-pressed="false" aria-label="Grade {{ $g }} ({{ $n }})">{{ $g }}</button>{{ end }}
     {{- end }}
   </div>
+  {{- /* MYP Years 4–5 Standard / Extended maths (front matter tier: standard|extended): only when a task has a tier */}}
+  {{- $tiers := slice }}{{ range $items }}{{ with .info.tier }}{{ $tiers = $tiers | append . }}{{ end }}{{ end }}
+  {{- with $tiers }}
+  <div class="mh-frow" role="group" aria-label="Filter by MYP maths tier">
+    <span class="mh-flabel">Tier</span>
+    {{- range slice "standard" "extended" }}{{ $t := . }}{{ $n := 0 }}{{ range $tiers }}{{ if eq . $t }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+    {{- if $n }}<button type="button" class="mh-tchip" data-f="tier" data-v="{{ . }}" aria-pressed="false">{{ title . }} <i>{{ $n }}</i></button>{{ end }}
+    {{- end }}
+  </div>
+  {{- end }}
   <div class="mh-frow" role="group" aria-label="Filter by MYP criterion">
     <span class="mh-flabel">Criterion</span>
     {{- range slice "A" "B" "C" "D" }}{{ $c := . }}{{ $n := 0 }}{{ range $items }}{{ if in .info.crit $c }}{{ $n = add $n 1 }}{{ end }}{{ end }}

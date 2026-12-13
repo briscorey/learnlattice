@@ -43,7 +43,7 @@ def front_matter(slug):
     def field(name):
         m = re.search(r'^%s:\s*"?(.*?)"?\s*$' % name, text, re.M)
         return m.group(1) if m else ""
-    grades = re.findall(r'"Grade (\d)"', field("grades") or "")
+    grades = sorted(re.findall(r'"Grade (\d+)"', field("grades") or ""), key=int)
     return field("title"), field("topic"), grades
 
 

@@ -58,7 +58,7 @@
   </div>
   <div class="lh-filters lh-grades" role="group" aria-label="Filter by grade">
     <span class="lh-filter-label">Grade</span>
-    {{ range slice 6 7 8 9 }}<button type="button" class="lh-gchip" data-grade="Grade {{ . }}" aria-pressed="false">{{ . }}</button>{{ end }}
+    {{ range partial "grades/list.html" "live" }}<button type="button" class="lh-gchip" data-grade="{{ .label }}" aria-pressed="false">{{ .num }}</button>{{ end }}
   </div>
 
   <p class="lh-count" aria-live="polite"><b id="lh-n">{{ len $labs }}</b> labs</p>
