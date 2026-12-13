@@ -16,6 +16,6 @@
     <li><a href="{{ .url }}"{{ if eq .topic $s.topic }} class="ws-more-same"{{ end }}><span class="ws-more-ic">{{ partial "worksheets/icon.html" (dict "id" .icon "fallback" $b.icon) }}</span>{{ .title }}</a></li>
     {{- end }}
   </ul>
-  <a class="ws-more-all" href="/worksheets/{{ $b.dir }}/">All {{ $n }} {{ lower $b.short }} generators <span aria-hidden="true">→</span></a>
+  <a class="ws-more-all" href="{{ $b.url }}">All {{ $n }} {{ lower $b.short }} generators <span aria-hidden="true">→</span></a>
 </div>
 {{- end }}

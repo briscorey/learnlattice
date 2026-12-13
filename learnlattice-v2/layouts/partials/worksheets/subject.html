@@ -1,0 +1,4 @@
+{{- /* worksheets/subject.html: one hub's facts from data/worksheet_branches.yaml `subjects` (name, label, title, hub,
+       subject_url, other), plus `key`. Call: partial "worksheets/subject.html" "science" (anything else: maths). */ -}}
+{{- $k := cond (eq . "science") "science" "maths" -}}
+{{- return (merge (index site.Data.worksheet_branches.subjects $k) (dict "key" $k)) -}}

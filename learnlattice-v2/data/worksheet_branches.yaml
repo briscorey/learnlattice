@@ -1,11 +1,16 @@
-# The four branches of the worksheet generators (/worksheets/ finder, branch pages, header menu, "More in" strip).
-# A skill joins a branch through `branch:` in data/worksheets.yaml; nothing here lists skills, so new generators
-# slot in by themselves. Order here = order of the tiles, the pill tabs and the header menu.
+# The branches of the worksheet generators (hub finders, branch pages, header menus, "More in" strip), for two subjects:
+# maths (/worksheets/, the hub of the four maths branches) and science (/worksheets/science/, physics, chemistry, biology
+# and science skills). A skill joins a branch through `branch:` in data/worksheets.yaml; nothing here lists skills, so
+# new generators slot in by themselves. Order here = order of the tiles, the pill tabs and the header menu.
+#   subject: science on a science branch (missing = maths). The branch page is then /worksheets/science/<dir>/ and the
+#            branch shows on the science hub, in the Science menu and nowhere on the maths hub (and the other way round).
 #   name:    the `branch:` value in data/worksheets.yaml (also: extra branch values shown with this one)
 #   short:   label on pills and in the header menu
-#   dir:     URL folder, /worksheets/<dir>/ (content/worksheets/<dir>/_index.md is the branch page)
+#   dir:     URL folder, /worksheets/<dir>/ (content/worksheets/<dir>/_index.md is the branch page); for a science
+#            branch /worksheets/science/<dir>/ (content/worksheets/science/<dir>/_index.md)
 #   key:     colour class b-<key> (static/css/maths-hub.css: number-sense blue, algebra purple, geometry green,
-#            statistics pink), the same colours as the maths branch hubs
+#            statistics pink; science: physics blue, chemistry pink, biology green, skills teal), the same colours as
+#            the maths branch hubs and the virtual labs
 #   colour:  the same colour as a hex value, for the header menu dots
 #   icon:    branch icon id (layouts/partials/worksheets/icon.html): pill tabs, rows, header menu
 #   art:     branch spot illustration (layouts/partials/art/<art>.html, from art/spots/): hub tiles and branch hero
@@ -57,6 +62,70 @@ branches:
     topics: ["Averages", "Probability"]
     start: averages
     planned: ["Averages", "Probability"]
+  # ── science (/worksheets/science/) ──
+  - name: Physics
+    subject: science
+    short: Physics
+    dir: physics
+    key: physics
+    colour: "#1F6FB2"
+    icon: bolt
+    art: physics
+    symbols: ["v", "÷", "m/s", "km/h", "⚡", "="]
+    topics: ["Motion", "Forces", "Energy", "Electricity", "Waves"]
+    start: speed-distance-time
+    planned: ["Speed, distance and time", "Forces and resultant force", "Energy and power", "Circuits"]
+  - name: Chemistry
+    subject: science
+    short: Chemistry
+    dir: chemistry
+    key: chemistry
+    colour: "#C0186A"
+    icon: flask
+    art: chemistry
+    symbols: ["H₂O", "→", "+", "pH", "g", "="]
+    topics: ["Particles and atoms", "Reactions", "Acids and bases", "Separating mixtures"]
+    planned: ["Atoms and the periodic table", "Word and symbol equations", "Acids, alkalis and pH", "Separating mixtures"]
+  - name: Biology
+    subject: science
+    short: Biology
+    dir: biology
+    key: biology
+    colour: "#2E7A4C"
+    icon: leaf
+    art: biology
+    symbols: ["µm", "×", "%", "O₂", "→", "="]
+    topics: ["Cells", "Body systems", "Ecology", "Genetics"]
+    planned: ["Cells and magnification", "Food chains and webs", "Body systems", "Inheritance"]
+  - name: Science skills
+    subject: science
+    short: Skills
+    dir: skills
+    key: skills
+    colour: "#0E7490"
+    icon: ruler
+    art: science-skills
+    symbols: ["±", "x̄", "cm", "g", "%", "="]
+    topics: ["Measuring and units", "Variables and fair tests", "Data and graphs"]
+    planned: ["Units and conversions", "Variables and fair tests", "Averages and anomalies", "Reading graphs"]
+
+# The two hubs. name: the subject (breadcrumbs); label: the hub's name in breadcrumbs and menus; hub: its URL;
+# subject_url: the subject hub (breadcrumbs, cross-links); other: the other hub, linked from this one.
+subjects:
+  maths:
+    name: Mathematics
+    label: Worksheet generators
+    title: Maths worksheet generators
+    hub: /worksheets/
+    subject_url: /subjects/mathematics/
+    other: science
+  science:
+    name: Science
+    label: Science worksheet generators
+    title: Science worksheet generators
+    hub: /worksheets/science/
+    subject_url: /subjects/science/
+    other: maths
 
 # "Most used" row on /worksheets/ (max 4; only live skills are shown)
 most_used: [percentages, solving-equations, expanding-brackets, fractions]

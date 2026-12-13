@@ -6,6 +6,7 @@
   --geo:#286C43; --geo-w:#DFF3E6;
   --stat:#AD1660; --stat-w:#FCE4F0;
   --cA:#1B63A0; --cB:#286C43; --cC:#934C0A; --cD:#AD1660;
+  --sk:#0E6A80; --sk-w:#DDF1F5;
   --mh-ink:#1F2A2E; --mh-muted:#5C6366; --mh-card:#fff; --mh-line:#E2E8E4; --mh-soft:#F6F8F7;
   color:var(--mh-ink); padding-bottom:64px; overflow-x:clip;
 }
@@ -16,6 +17,7 @@ html.dark .mh{
   --geo:#8FD1A8; --geo-w:rgba(143,209,168,.14);
   --stat:#F39AC4; --stat-w:rgba(243,154,196,.14);
   --cA:#8CBDEB; --cB:#8FD1A8; --cC:#EDB06A; --cD:#F39AC4;
+  --sk:#7DD3E0; --sk-w:rgba(125,211,224,.14);
   --mh-ink:#EEF2EC; --mh-muted:#B9C4BD; --mh-card:#1e293b; --mh-line:#334155; --mh-soft:#172131;
 }
 .mh,.mh *,.mh *::before,.mh *::after{box-sizing:border-box}
@@ -25,6 +27,9 @@ html.dark .mh{
 .mh .b-geometry{--c:var(--geo);--cw:var(--geo-w)}
 .mh .b-statistics{--c:var(--stat);--cw:var(--stat-w)}
 .mh .b-mixed{--c:var(--mh-muted);--cw:var(--mh-soft)}
+/* science worksheet generators (data/worksheet_branches.yaml, subject: science): the virtual labs' colours */
+.mh .b-physics{--c:var(--num);--cw:var(--num-w)}.mh .b-chemistry{--c:var(--stat);--cw:var(--stat-w)}
+.mh .b-biology{--c:var(--geo);--cw:var(--geo-w)}.mh .b-skills,.mh .b-science{--c:var(--sk);--cw:var(--sk-w)}
 .mh a{text-decoration:none}
 
 /* ── Hero ───────────────────────────────────────── */

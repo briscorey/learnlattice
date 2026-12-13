@@ -8,11 +8,11 @@
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": {{ .Title | jsonify }},
-  "description": {{ .Description | jsonify }},
-  "url": {{ .Permalink | jsonify }},
-  "isPartOf": {"@type": "WebSite", "name": "LearnLattice", "url": {{ site.BaseURL | jsonify }}},
-  "mainEntity": {"@type": "ItemList", "numberOfItems": {{ len $live }}, "itemListElement": [{{ range $i, $s := $live }}{{ if $i }}, {{ end }}{"@type": "ListItem", "position": {{ add $i 1 }}, "name": {{ $s.title | jsonify }}, "url": {{ (absURL $s.url) | jsonify }}}{{ end }}]}
+  "name": {{ .Title | jsonify | safeJS }},
+  "description": {{ .Description | jsonify | safeJS }},
+  "url": {{ .Permalink | jsonify | safeJS }},
+  "isPartOf": {"@type": "WebSite", "name": "LearnLattice", "url": {{ site.BaseURL | jsonify | safeJS }}},
+  "mainEntity": {"@type": "ItemList", "numberOfItems": {{ len $live }}, "itemListElement": [{{ range $i, $s := $live }}{{ if $i }}, {{ end }}{"@type": "ListItem", "position": {{ add $i 1 }}, "name": {{ $s.title | jsonify | safeJS }}, "url": {{ (absURL $s.url) | jsonify | safeJS }}}{{ end }}]}
 }
 </script>
 {{- with .Params.faq }}
@@ -20,21 +20,22 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": [{{ range $i, $f := . }}{{ if $i }}, {{ end }}{"@type": "Question", "name": {{ $f.q | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ $f.a | jsonify }}}}{{ end }}]
+  "mainEntity": [{{ range $i, $f := . }}{{ if $i }}, {{ end }}{"@type": "Question", "name": {{ $f.q | jsonify | safeJS }}, "acceptedAnswer": {"@type": "Answer", "text": {{ $f.a | jsonify | safeJS }}}}{{ end }}]
 }
 </script>
 {{- end }}
 {{- else if eq .Kind "section" -}}
-{{- $live := where site.Data.worksheets.skills "status" "live" -}}
+{{- /* a hub: /worksheets/ (maths) or /worksheets/science/ (front matter subject: science), its own subject's skills */ -}}
+{{- $live := where (partial "worksheets/skills.html" (.Params.subject | default "maths")) "status" "live" -}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": {{ .Title | jsonify }},
-  "description": {{ .Description | jsonify }},
-  "url": {{ .Permalink | jsonify }},
-  "isPartOf": {"@type": "WebSite", "name": "LearnLattice", "url": {{ site.BaseURL | jsonify }}},
-  "mainEntity": {"@type": "ItemList", "itemListElement": [{{ range $i, $s := $live }}{{ if $i }}, {{ end }}{"@type": "ListItem", "position": {{ add $i 1 }}, "name": {{ $s.title | jsonify }}, "url": {{ (absURL $s.url) | jsonify }}}{{ end }}]}
+  "name": {{ .Title | jsonify | safeJS }},
+  "description": {{ .Description | jsonify | safeJS }},
+  "url": {{ .Permalink | jsonify | safeJS }},
+  "isPartOf": {"@type": "WebSite", "name": "LearnLattice", "url": {{ site.BaseURL | jsonify | safeJS }}},
+  "mainEntity": {"@type": "ItemList", "itemListElement": [{{ range $i, $s := $live }}{{ if $i }}, {{ end }}{"@type": "ListItem", "position": {{ add $i 1 }}, "name": {{ $s.title | jsonify | safeJS }}, "url": {{ (absURL $s.url) | jsonify | safeJS }}}{{ end }}]}
 }
 </script>
 {{- else if .Params.skill -}}
@@ -44,9 +45,9 @@
 {
   "@context": "https://schema.org",
   "@type": ["WebApplication", "LearningResource"],
-  "name": {{ .Title | jsonify }},
-  "description": {{ .Description | jsonify }},
-  "url": {{ .Permalink | jsonify }},
+  "name": {{ .Title | jsonify | safeJS }},
+  "description": {{ .Description | jsonify | safeJS }},
+  "url": {{ .Permalink | jsonify | safeJS }},
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "Any (runs in a web browser)",
   "browserRequirements": "Requires JavaScript",
@@ -55,11 +56,11 @@
   "inLanguage": "en",
   "learningResourceType": ["Worksheet", "Answer key", "Practice problems"],
   "interactivityType": "mixed",
-  "educationalLevel": {{ $s.grades | jsonify }},
-  "teaches": {{ $s.title | jsonify }},
+  "educationalLevel": {{ $s.grades | jsonify | safeJS }},
+  "teaches": {{ $s.title | jsonify | safeJS }},
   "audience": [{"@type": "EducationalAudience", "educationalRole": "teacher"}, {"@type": "EducationalAudience", "educationalRole": "student"}],
-  "educationalAlignment": {{ $al | jsonify }},
-  "provider": {"@type": "Organization", "name": "LearnLattice", "url": {{ site.BaseURL | jsonify }}},
+  "educationalAlignment": {{ $al | jsonify | safeJS }},
+  "provider": {"@type": "Organization", "name": "LearnLattice", "url": {{ site.BaseURL | jsonify | safeJS }}},
   "author": {"@type": "Person", "name": "Corey Zocchi", "url": "{{ site.BaseURL }}about/"},
   "datePublished": "{{ .Date.Format "2006-01-02" }}",
   "dateModified": "{{ .Lastmod.Format "2006-01-02" }}"

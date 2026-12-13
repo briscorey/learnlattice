@@ -83,7 +83,7 @@ summaryLength = 30
       description = "A free starter every week"
   [[params.nav_dropdowns]]
     key = "mathematics"
-    worksheets = true   # adds the worksheet generators band (layouts/partials/worksheets/nav-menu.html)
+    worksheets = "maths"   # adds the worksheet generators band (layouts/partials/worksheets/nav-menu.html)
     [[params.nav_dropdowns.items]]
       title = "All Mathematics"
       icon = "books"
@@ -140,6 +140,7 @@ summaryLength = 30
 
   [[params.nav_dropdowns]]
     key = "science"
+    worksheets = "science"   # the science worksheet generators band (layouts/partials/worksheets/nav-menu.html)
     [[params.nav_dropdowns.items]]
       title = "All Sciences"
       icon = "microscope"

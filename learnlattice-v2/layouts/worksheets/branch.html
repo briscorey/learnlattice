@@ -6,13 +6,14 @@
 {{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/maths-hub.css" "/css/maths-hub.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-generator.css" "/css/worksheet-generator.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/ws-finder.css" "/css/ws-finder.css" }}">{{ end }}
 {{ define "main" }}
 {{- $b := partial "worksheets/branch-of.html" .Params.branch -}}
+{{- $sub := partial "worksheets/subject.html" $b.subject -}}{{- $sci := eq $sub.key "science" -}}
 {{- $groups := partial "worksheets/branch-skills.html" $b -}}
 {{- $n := partialCached "worksheets/branch-count.html" $b $b.name -}}
 {{- $start := false }}{{ range where (where site.Data.worksheets.skills "id" ($b.start | default "")) "status" "live" }}{{ $start = . }}{{ end -}}
 {{- if not $start }}{{ range $groups }}{{ range .skills }}{{ if and (not $start) (eq .status "live") }}{{ $start = . }}{{ end }}{{ end }}{{ end }}{{ end -}}
 <div class="mh ws wsb-page b-{{ $b.key }}">
 <div class="ws-wrap">
-  <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="/subjects/mathematics/">Mathematics</a><span class="bc-sep" aria-hidden="true">›</span><a href="/worksheets/">Worksheet generators</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">{{ $b.short }}</span></div>
+  <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="{{ $sub.subject_url }}">{{ $sub.name }}</a><span class="bc-sep" aria-hidden="true">›</span><a href="{{ $sub.hub }}">{{ $sub.label }}</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">{{ $b.short }}</span></div>
 
   {{ partial "worksheets/branch-tabs.html" $b.name }}
 
@@ -55,7 +56,12 @@
     <h2 id="wsb-empty-h">The first {{ lower $b.short }} generators are on their way</h2>
     <p>Each one is tested in a real classroom before it goes up, with answers checked by code. These come first:</p>
     {{- with $b.planned }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+    {{- if $sci }}
+    {{- $near := slice }}{{ range partial "worksheets/branches.html" "science" }}{{ if and (ne .name $b.name) (partialCached "worksheets/branch-count.html" . .name) }}{{ $near = $near | append . }}{{ end }}{{ end }}
+    <p>Until then, {{ with $near }}try the {{ range $i, $x := . }}{{ if $i }}{{ if eq (add $i 1) (len $near) }} or {{ else }}, {{ end }}{{ end }}<a href="{{ $x.url }}">{{ $x.short }}</a>{{ end }} generators, or {{ end }}browse the {{ lower $b.name }} investigations and virtual labs on the <a href="/subjects/{{ if eq $b.key "skills" }}science{{ else }}{{ $b.dir }}{{ end }}/">{{ if eq $b.key "skills" }}Science{{ else }}{{ $b.name }}{{ end }} hub</a>.</p>
+    {{- else }}
     <p>Until then, try the <a href="/worksheets/number/">Number</a> or <a href="/worksheets/algebra/">Algebra</a> generators, or browse the {{ lower $b.short }} tasks and investigations on the <a href="/subjects/mathematics/">Mathematics hub</a>.</p>
+    {{- end }}
   </section>
   {{- end }}
 

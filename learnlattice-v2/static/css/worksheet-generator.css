@@ -275,6 +275,9 @@ html.dark .ws-how li::before{color:#141c26}
 /* Geometry and Statistics and probability pages take the maths hub's green and pink (data/worksheet_branches.yaml key) */
 .mh.ws.b-geometry{--alg:var(--geo);--alg-w:var(--geo-w)}
 .mh.ws.b-statistics{--alg:var(--stat);--alg-w:var(--stat-w)}
+/* science branches (subject: science): physics blue, chemistry pink, biology green, skills and the science hub teal */
+.mh.ws.b-physics{--alg:var(--num);--alg-w:var(--num-w)}.mh.ws.b-chemistry{--alg:var(--stat);--alg-w:var(--stat-w)}
+.mh.ws.b-biology{--alg:var(--geo);--alg-w:var(--geo-w)}.mh.ws.b-skills,.mh.ws.b-science{--alg:var(--sk);--alg-w:var(--sk-w)}
 
 /* "More in <branch>" strip under the generator (layouts/partials/worksheets/more-in.html) */
 .ws-more{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:18px 0 6px;padding:10px 12px;border-radius:18px;background:var(--cw);border:1.5px solid color-mix(in srgb,var(--c) 25%,transparent)}

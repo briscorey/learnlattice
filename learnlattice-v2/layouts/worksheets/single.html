@@ -9,9 +9,11 @@
 {{- /* branch colours and hero symbols from data/worksheet_branches.yaml (Number blue, Algebra and Mixed revision purple,
        Geometry green, Statistics and probability pink) */ -}}
 {{- $b := partial "worksheets/branch-of.html" $s.branch -}}{{- $bk := $b.key -}}
+{{- /* the hub of the skill's subject (maths or science: `subject:` in data/worksheets.yaml), for the breadcrumbs */ -}}
+{{- $sub := partial "worksheets/subject.html" $b.subject -}}
 <div class="mh ws b-{{ $bk }}">
 <div class="ws-wrap">
-  <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="/subjects/mathematics/">Mathematics</a><span class="bc-sep" aria-hidden="true">›</span><a href="/worksheets/">Worksheet generators</a><span class="bc-sep" aria-hidden="true">›</span><a href="/worksheets/{{ $b.dir }}/">{{ $b.short }}</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">{{ $s.title }}</span></div>
+  <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="{{ $sub.subject_url }}">{{ $sub.name }}</a><span class="bc-sep" aria-hidden="true">›</span><a href="{{ $sub.hub }}">{{ $sub.label }}</a><span class="bc-sep" aria-hidden="true">›</span><a href="{{ $b.url }}">{{ $b.short }}</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">{{ $s.title }}</span></div>
   <header class="ws-hero{{ if $hasVis }} ws-hero--vis{{ end }}">
     <div class="mh-symbols" aria-hidden="true">{{ range $b.symbols }}<i>{{ . }}</i>{{ end }}</div>
     <p class="mh-kicker">Free generator · {{ $s.grades }} · no login</p>
@@ -30,7 +32,7 @@
 
   {{ partial "eal/support-panel.html" . }}
 
-  {{ partial "orn.html" (dict "name" "rule-wave" "tone" (index (dict "number-sense" "blue" "algebra" "purple" "geometry" "green" "statistics" "pink") $bk | default "purple") "lite" true "page" .) }}
+  {{ partial "orn.html" (dict "name" "rule-wave" "tone" (index (dict "number-sense" "blue" "algebra" "purple" "geometry" "green" "statistics" "pink" "physics" "blue" "chemistry" "pink" "biology" "green" "skills" "teal") $bk | default "purple") "lite" true "page" .) }}
   <section class="ws-examples" aria-label="Worked examples and common mistakes" data-pagefind-body>
     {{ .Content }}
   </section>
@@ -40,7 +42,10 @@
     <dl class="ws-curr-list">{{ range .Params.curriculum }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}</dl>
   </section>
 
+  {{- /* the free starter pack is algebra: maths pages only */}}
+  {{- if ne $sub.key "science" }}
   {{ partial "worksheets/sample-pack.html" "skill" }}
+  {{- end }}
 
   {{ partial "worksheets/ad-slot.html" "before-related" }}
 
@@ -51,7 +56,7 @@
       <a class="ws-rel" href="{{ .url }}"><b>{{ .title }}</b><small>{{ .note }}</small></a>
       {{- end }}
     </div>
-    {{- $soon := where site.Data.worksheets.skills "status" "soon" }}
+    {{- $soon := where (partial "worksheets/skills.html" $sub.key) "status" "soon" }}
     {{- with $soon }}
     <h3 class="mh-sub">More generators coming</h3>
     <ul class="ws-soon">{{ range first 4 . }}<li>{{ .title }} <span>coming soon</span></li>{{ end }}</ul>
