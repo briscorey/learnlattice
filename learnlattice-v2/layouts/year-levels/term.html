@@ -31,12 +31,42 @@
   "Ecology" "Ecosystems, food webs, biodiversity, and fieldwork"
   "Science" "Cross-disciplinary science investigations"
 }}
-{{ $typeOrder := slice "Investigation" "Thinking Task" "Three-Act Task" "Criterion B Pack" "Summative Task" "Exemplar" "IDU" "Lab Activity" "Game" "Explainer" "Worked Example" "Case Study" "Simulation Activity" "Fieldwork Study" "Comparison Task" }}
+{{ $typeOrder := slice "Investigation" "Thinking Task" "Three-Act Task" "Criterion B Pack" "Summative Task" "Exam Practice" "Exemplar" "IDU" "Lab Activity" "Game" "Explainer" "Worked Example" "Case Study" "Simulation Activity" "Fieldwork Study" "Comparison Task" }}
 {{ $legacy := dict "Interactive Game" "Game" "Exam Revision" "Game" "Visual Explainer" "Explainer" "Investigation Pack" "Investigation" }}
 {{/* Primary type = first resource_types entry, legacy names mapped to the Phase 1 names */}}
 {{ $typed := slice }}{{ range $allResources }}{{ $t0 := index (.Params.resource_types | default (slice "Investigation")) 0 }}{{ $typed = $typed | append (dict "p" . "t" (index $legacy $t0 | default $t0)) }}{{ end }}
-{{ $typeIcons := dict "Investigation" "magnifier" "Thinking Task" "brain" "Three-Act Task" "film" "Criterion B Pack" "target" "Summative Task" "flag" "Exemplar" "note" "IDU" "link" "Game" "gamepad" "Explainer" "idea" "Maths Lab" "testtube" "Investigation Pack" "magnifier" "Lab Activity" "testtube" "Interactive Game" "gamepad" "Visual Explainer" "chart" "Worked Example" "pencil" "Case Study" "folder" "Simulation Activity" "testtube" "Fieldwork Study" "leaf" "Observation Log" "eye" "Data Analysis" "chart" "Comparison Task" "scales" }}
-{{ $typeLabels := dict "Investigation" "Investigations" "Thinking Task" "Thinking Tasks" "Three-Act Task" "Three-Act Tasks" "Criterion B Pack" "Criterion B Packs" "Summative Task" "Summative Tasks" "Exemplar" "Exemplars" "IDU" "Interdisciplinary Units" "Game" "Games" "Explainer" "Explainers" "Investigation Pack" "Investigations" "Lab Activity" "Lab Activities" "Interactive Game" "Games" "Visual Explainer" "Visual Explainers" "Worked Example" "Worked Examples" "Case Study" "Case Studies" }}
+{{ $typeIcons := dict "Investigation" "magnifier" "Thinking Task" "brain" "Three-Act Task" "film" "Criterion B Pack" "target" "Summative Task" "flag" "Exam Practice" "stopwatch" "Exemplar" "note" "IDU" "link" "Game" "gamepad" "Explainer" "idea" "Maths Lab" "testtube" "Investigation Pack" "magnifier" "Lab Activity" "testtube" "Interactive Game" "gamepad" "Visual Explainer" "chart" "Worked Example" "pencil" "Case Study" "folder" "Simulation Activity" "testtube" "Fieldwork Study" "leaf" "Observation Log" "eye" "Data Analysis" "chart" "Comparison Task" "scales" }}
+{{ $typeLabels := dict "Investigation" "Investigations" "Thinking Task" "Thinking Tasks" "Three-Act Task" "Three-Act Tasks" "Criterion B Pack" "Criterion B Packs" "Summative Task" "Summative Tasks" "Exam Practice" "Exam Practice" "Exemplar" "Exemplars" "IDU" "Interdisciplinary Units" "Game" "Games" "Explainer" "Explainers" "Investigation Pack" "Investigations" "Lab Activity" "Lab Activities" "Interactive Game" "Games" "Visual Explainer" "Visual Explainers" "Worked Example" "Worked Examples" "Case Study" "Case Studies" }}
+
+{{/* ── Labs, worksheet generators and EAL word support for this grade: every item whose grades (partial
+     grades/of.html reads each shape: labs' grades list, worksheets' "Grades 7–8" string, EAL units' ints) include
+     this hub's grade. A few rows per group and a "See all" link to the hub page, so the section stays calm. ── */}}
+{{ $gradeNum := int (replaceRE `\D` "" $gradeTitle | default "0") }}
+{{ $toolCap := 4 }}
+{{ $gLabs := slice }}
+{{ range (where site.RegularPages "Section" "labs").ByWeight }}{{ if and (in (partial "grades/of.html" .) $gradeNum) (not (partial "is-hidden.html" .)) }}{{ $gLabs = $gLabs | append . }}{{ end }}{{ end }}
+{{ $gWsMaths := slice }}{{ $gWsSci := slice }}
+{{ range where (site.Data.worksheets.skills | default slice) "status" "live" }}
+  {{ if and .url (in (partial "grades/of.html" .) $gradeNum) }}
+    {{ if eq .subject "science" }}{{ $gWsSci = $gWsSci | append . }}{{ else }}{{ $gWsMaths = $gWsMaths | append . }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $gEal := slice }}
+{{ range site.Data.eal.units | default slice }}
+  {{ $u := . }}
+  {{ if in (partial "grades/of.html" $u) $gradeNum }}
+    {{ $url := "" }}
+    {{ range where (where site.Pages "Type" "eal") "Params.eal_unit" $u.id }}{{ if not $url }}{{ $url = .RelPermalink }}{{ end }}{{ end }}
+    {{ with $url }}{{ $gEal = $gEal | append (dict "title" $u.title "url" . "desc" $u.summary "grades" $u.grades) }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $toolGroups := slice
+  (dict "label" "Virtual labs" "icon" "flask" "all" "/labs/" "allText" "All virtual labs" "items" $gLabs "kind" "lab")
+  (dict "label" "Maths worksheet generators" "icon" "calculator" "all" "/worksheets/" "allText" "All maths worksheet generators" "items" $gWsMaths "kind" "ws")
+  (dict "label" "Science worksheet generators" "icon" "beaker" "all" "/worksheets/science/" "allText" "All science worksheet generators" "items" $gWsSci "kind" "ws")
+  (dict "label" "EAL word support" "icon" "globe-language" "all" "/eal/" "allText" "All EAL word banks" "items" $gEal "kind" "eal")
+}}
+{{ $toolTotal := add (add (len $gLabs) (len $gWsMaths)) (add (len $gWsSci) (len $gEal)) }}
 
 {{/* ── Count subjects with resources ── */}}
 {{ $activeSubjects := slice }}
@@ -65,6 +95,13 @@
           <span class="gl-pill-icon">{{ partial "icon.html" (index $subjectIcons $subj) }}</span>
           {{ $subj }}
           <span class="gl-pill-count">{{ $count }}</span>
+        </a>
+      {{ end }}
+      {{ if gt $toolTotal 0 }}
+        <a href="#labs-and-tools" class="gl-pill">
+          <span class="gl-pill-icon">{{ partial "icon.html" "flask" }}</span>
+          Labs and tools
+          <span class="gl-pill-count">{{ $toolTotal }}</span>
         </a>
       {{ end }}
     </div>
@@ -167,6 +204,55 @@
     {{ end }}
   {{ end }}
 
+</section>
+{{ end }}
+
+{{/* ── LABS AND TOOLS: virtual labs, worksheet generators and EAL word banks for this grade ── */}}
+{{ if gt $toolTotal 0 }}
+<section class="gl-subject gl-tools" id="labs-and-tools">
+  <div class="gl-subject-header">
+    <div class="gl-subject-icon">{{ partial "icon.html" "flask" }}</div>
+    <div class="gl-subject-info">
+      <h2>Labs and tools</h2>
+      <p>Virtual labs, worksheet generators and EAL word support for {{ $gradeTitle }} · {{ $toolTotal }} in all</p>
+    </div>
+  </div>
+  {{ range $toolGroups }}
+    {{ $grp := . }}
+    {{ $n := len .items }}
+    {{ if gt $n 0 }}
+    <div class="gl-type-group">
+      <div class="gl-type-label">
+        <span class="gl-type-label-icon">{{ partial "icon.html" .icon }}</span>
+        {{ .label }}
+        <span class="gl-type-label-count">{{ $n }}</span>
+      </div>
+      <div class="gl-resource-list">
+        {{ range first $toolCap .items }}
+          {{ $title := "" }}{{ $url := "" }}{{ $desc := "" }}{{ $g := slice }}
+          {{ if eq $grp.kind "lab" }}{{ $title = .Title }}{{ $url = .RelPermalink }}{{ $desc = .Params.question | default .Description }}{{ $g = partial "grades/of.html" . }}
+          {{ else if eq $grp.kind "ws" }}{{ $title = .title }}{{ $url = .url }}{{ $desc = .blurb | default .job }}{{ $g = partial "grades/of.html" . }}
+          {{ else }}{{ $title = .title }}{{ $url = .url }}{{ $desc = .desc }}{{ $g = partial "grades/of.html" . }}{{ end }}
+        <a class="gl-resource-row" href="{{ $url }}">
+          <div class="gl-row-main">
+            <span class="gl-row-title">{{ $title }}</span>
+            <span class="gl-row-desc">{{ $desc | plainify | truncate 90 }}</span>
+          </div>
+          <div class="gl-row-tags"><span class="gl-row-tag">{{ partial "grades/label.html" $g }}</span></div>
+          <svg class="gl-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        {{ end }}
+        <a class="gl-resource-row gl-see-all" href="{{ .all }}">
+          <div class="gl-row-main">
+            <span class="gl-row-title">{{ .allText }}</span>
+            <span class="gl-row-desc">{{ if gt $n $toolCap }}{{ sub $n $toolCap }} more for {{ $gradeTitle }}, and the other grades{{ else }}Every grade{{ end }}</span>
+          </div>
+          <svg class="gl-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+    </div>
+    {{ end }}
+  {{ end }}
 </section>
 {{ end }}
 
