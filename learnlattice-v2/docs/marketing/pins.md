@@ -224,6 +224,50 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Alt text:** Worked example in steps: solve 5t > 10, so t > 2, with the common mistake t > 5
 - **Boards:** Free maths worksheets with answer keys; Solving inequalities; Middle school algebra; MYP Mathematics
 
+## Quadratic equations
+
+### quadratics-1.png
+
+![Quadratic equations worksheet generator: a bronze, silver and gold question with answers, for example solve Solve: 3x² = 192, so x = −8 or x = 8](../../static/img/pins/quadratics-1.png)
+
+- **Title** (74/100): Free Quadratic Equations Worksheet Generator with Answer Key (Grades 9–10)
+- **Description** (494/500): Free quadratic equations worksheets in one click, at three levels (Bronze: Standard: factorise, x² = k; Silver: Standard to Extended: a ≠ 1, the formula, rearrange; Gold: Extended: complete the square, discriminant, problems). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve Solve: 3x² = 192, so x = −8 or x = 8. Grades 9–10. MYP Years 4–5, Standard and Extended, IGCSE Extended, GCSE Higher.
+- **Link:** https://learnlattice.org/worksheets/algebra/quadratics/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=quadratics-1
+- **Alt text:** Quadratic equations worksheet generator: a bronze, silver and gold question with answers, for example solve Solve: 3x² = 192, so x = −8 or x = 8
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+### quadratics-2.png
+
+![Worked example in steps: solve Solve: 3x² = 192, so x = −8 or x = 8, with the common mistake x = 64](../../static/img/pins/quadratics-2.png)
+
+- **Title** (84/100): Quadratic Equations, Step by Step: Worked Example and a Common Mistake (Grades 9–10)
+- **Description** (340/500): Quadratic equations, step by step: a worked example, step by step. Solve Solve: 3x² = 192, so x = −8 or x = 8. A common mistake is x = 64; the online mode's hint: That is x². Now take the square root: ±8. From a free quadratic equations worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 9–10.
+- **Link:** https://learnlattice.org/worksheets/algebra/quadratics/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=quadratics-2
+- **Alt text:** Worked example in steps: solve Solve: 3x² = 192, so x = −8 or x = 8, with the common mistake x = 64
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+## Simultaneous equations
+
+### simultaneous-equations-1.png
+
+![Simultaneous equations worksheet generator: a bronze, silver and gold question with answers, for example solve Solve the simultaneous equations 4x + y = 43 and 4x + 5y = 71., so x = 9, y = 7](../../static/img/pins/simultaneous-equations-1.png)
+
+- **Title** (77/100): Free Simultaneous Equations Worksheet Generator with Answer Key (Grades 8–10)
+- **Description** (498/500): Free simultaneous equations worksheets in one click, at three levels (Bronze: Standard: add or subtract, substitute y = …; Silver: Standard: multiply first, fractions, graphs, contexts; Gold: Extended: line and curve, b² − 4ac, word problems). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve Solve the simultaneous equations 4x + y = 43 and 4x + 5y = 71., so x = 9, y = 7. Grades 8–10. MYP Years.
+- **Link:** https://learnlattice.org/worksheets/algebra/simultaneous-equations/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=simultaneous-equations-1
+- **Alt text:** Simultaneous equations worksheet generator: a bronze, silver and gold question with answers, for example solve Solve the simultaneous equations 4x + y = 43 and 4x + 5y = 71., so x = 9, y = 7
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+### simultaneous-equations-2.png
+
+![Worked example in steps: solve Solve the simultaneous equations 4x + y = 43 and 4x + 5y = 71., so x = 9, y = 7, with the common mistake x = 4, y = 7](../../static/img/pins/simultaneous-equations-2.png)
+
+- **Title** (87/100): Simultaneous Equations, Step by Step: Worked Example and a Common Mistake (Grades 8–10)
+- **Description** (418/500): Simultaneous equations, step by step: a worked example, step by step. Solve Solve the simultaneous equations 4x + y = 43 and 4x + 5y = 71., so x = 9, y = 7. A common mistake is x = 4, y = 7; the online mode's hint: y = 7 is right. Put it back into one of the equations to find x. From a free simultaneous equations worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 8–10.
+- **Link:** https://learnlattice.org/worksheets/algebra/simultaneous-equations/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=simultaneous-equations-2
+- **Alt text:** Worked example in steps: solve Solve the simultaneous equations 4x + y = 43 and 4x + 5y = 71., so x = 9, y = 7, with the common mistake x = 4, y = 7
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
 ## Mixed algebra practice
 
 ### mixed-1.png
@@ -488,6 +532,28 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Alt text:** Worked example in steps: Write 9 × 10⁵ as an ordinary number: 900,000, with the common mistake 9,000
 - **Boards:** Free maths worksheets with answer keys; Middle school math: fractions, percent and ratio; MYP Mathematics
 
+## Indices and logarithms
+
+### indices-and-logarithms-1.png
+
+![Indices and logarithms worksheet generator: a bronze, silver and gold question with answers, for example Simplify (2x⁴y²)³: 8x¹²y⁶](../../static/img/pins/indices-and-logarithms-1.png)
+
+- **Title** (77/100): Free Indices and Logarithms Worksheet Generator with Answer Key (Grades 9–10)
+- **Description** (485/500): Free indices and logarithms worksheets in one click, at three levels (Bronze: Laws of indices (MYP Standard); Silver: Fractional indices, 9ˣ = 27 (Extended); Gold: Logarithms, 3ˣ = 20 (Extended)). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: Simplify (2x⁴y²)³: 8x¹²y⁶. Grades 9–10. MYP Years 4–5, Standard and Extended, IGCSE Extended, GCSE Higher, Common Core HSN-RN.A.1–2, HSF-LE.A.4.
+- **Link:** https://learnlattice.org/worksheets/number/indices-and-logarithms/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=indices-and-logarithms-1
+- **Alt text:** Indices and logarithms worksheet generator: a bronze, silver and gold question with answers, for example Simplify (2x⁴y²)³: 8x¹²y⁶
+- **Boards:** Free maths worksheets with answer keys; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+### indices-and-logarithms-2.png
+
+![Worked example in steps: Evaluate 7⁻²: 1/49, with the common mistake 1/7](../../static/img/pins/indices-and-logarithms-2.png)
+
+- **Title** (87/100): Indices and Logarithms, Step by Step: Worked Example and a Common Mistake (Grades 9–10)
+- **Description** (338/500): Indices and logarithms, step by step: a worked example, step by step. Evaluate 7⁻²: 1/49. A common mistake is 1/7; the online mode's hint: A negative power means one over; × adds powers, ÷ subtracts. From a free indices and logarithms worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 9–10.
+- **Link:** https://learnlattice.org/worksheets/number/indices-and-logarithms/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=indices-and-logarithms-2
+- **Alt text:** Worked example in steps: Evaluate 7⁻²: 1/49, with the common mistake 1/7
+- **Boards:** Free maths worksheets with answer keys; Middle school math: fractions, percent and ratio; MYP Mathematics
+
 ## Mean, median, mode and range
 
 ### averages-1.png
@@ -641,6 +707,28 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Link:** https://learnlattice.org/worksheets/geometry/area-and-perimeter/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=area-and-perimeter-2
 - **Alt text:** Worked example in steps: Find the perimeter of the square. Each side is 9 mm: 36 mm, with the common mistake 9 mm
 - **Boards:** Free maths worksheets with answer keys; Area and perimeter; Middle school math: geometry, angles and area; MYP Mathematics
+
+## Trigonometry
+
+### trigonometry-1.png
+
+![Trigonometry worksheet generator: a bronze, silver and gold question with answers, for example Triangle PQR has a right angle at P. PR = 13.5 mm and PQ = 22 mm. Find θ, the size of angle Q: 31.5°](../../static/img/pins/trigonometry-1.png)
+
+- **Title** (67/100): Free Trigonometry Worksheet Generator with Answer Key (Grades 9–10)
+- **Description** (499/500): Free trigonometry worksheets in one click, at three levels (Bronze: SOH CAH TOA, elevation and depression (MYP Standard); Silver: Sine and cosine rules (MYP Extended); Gold: Choose the rule, ½ab sin C, bearings, ambiguous case (Extended + enrichment)). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: Triangle PQR has a right angle at P. PR = 13.5 mm and PQ = 22 mm. Find θ, the size of angle Q: 31.5°..
+- **Link:** https://learnlattice.org/worksheets/geometry/trigonometry/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=trigonometry-1
+- **Alt text:** Trigonometry worksheet generator: a bronze, silver and gold question with answers, for example Triangle PQR has a right angle at P. PR = 13.5 mm and PQ = 22 mm. Find θ, the size of angle Q: 31.5°
+- **Boards:** Free maths worksheets with answer keys; Middle school math: geometry, angles and area; MYP Mathematics
+
+### trigonometry-2.png
+
+![Worked example in steps: The bearing of Y from X is 282°. Find the bearing of X from Y: 102°, with the common mistake 282°](../../static/img/pins/trigonometry-2.png)
+
+- **Title** (77/100): Trigonometry, Step by Step: Worked Example and a Common Mistake (Grades 9–10)
+- **Description** (393/500): Trigonometry, step by step: a worked example, step by step. The bearing of Y from X is 282°. Find the bearing of X from Y: 102°. A common mistake is 282°; the online mode's hint: That is the bearing of Y from X. Stand at Y, face north and turn clockwise to face X. From a free trigonometry worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 9–10.
+- **Link:** https://learnlattice.org/worksheets/geometry/trigonometry/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=trigonometry-2
+- **Alt text:** Worked example in steps: The bearing of Y from X is 282°. Find the bearing of X from Y: 102°, with the common mistake 282°
+- **Boards:** Free maths worksheets with answer keys; Middle school math: geometry, angles and area; MYP Mathematics
 
 ## Speed, distance and time
 

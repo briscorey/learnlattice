@@ -212,6 +212,21 @@
    },
    "url": "/worksheets/number/fractions/"
   },
+  "indices-and-logarithms": {
+   "pins": {
+    "indices-and-logarithms-1.png": {
+     "bytes": 73949,
+     "model": "139bc68c792a7e24",
+     "png": "b1713cf2fb8b62a9"
+    },
+    "indices-and-logarithms-2.png": {
+     "bytes": 60172,
+     "model": "0969c3882f5d7980",
+     "png": "f9a59fb5fccbe7f1"
+    }
+   },
+   "url": "/worksheets/number/indices-and-logarithms/"
+  },
   "inequalities": {
    "pins": {
     "inequalities-1.png": {
@@ -377,6 +392,21 @@
    },
    "url": "/worksheets/geometry/pythagoras/"
   },
+  "quadratics": {
+   "pins": {
+    "quadratics-1.png": {
+     "bytes": 64829,
+     "model": "ae55a3a53a9eb4dc",
+     "png": "37c346d9e506ee38"
+    },
+    "quadratics-2.png": {
+     "bytes": 55209,
+     "model": "e4b8ad9f9eb21386",
+     "png": "2dfe62441caa3467"
+    }
+   },
+   "url": "/worksheets/algebra/quadratics/"
+  },
   "ratio": {
    "pins": {
     "ratio-1.png": {
@@ -436,6 +466,21 @@
     }
    },
    "url": "/worksheets/algebra/simplifying-expressions/"
+  },
+  "simultaneous-equations": {
+   "pins": {
+    "simultaneous-equations-1.png": {
+     "bytes": 79680,
+     "model": "22c4c0865685f645",
+     "png": "15f5825e80592245"
+    },
+    "simultaneous-equations-2.png": {
+     "bytes": 65847,
+     "model": "b0b5102590b9ecc7",
+     "png": "a96b40ee888c3ef3"
+    }
+   },
+   "url": "/worksheets/algebra/simultaneous-equations/"
   },
   "solving-equations": {
    "pins": {
@@ -511,6 +556,21 @@
     }
    },
    "url": "/worksheets/algebra/substitution/"
+  },
+  "trigonometry": {
+   "pins": {
+    "trigonometry-1.png": {
+     "bytes": 86093,
+     "model": "025f293dec5c53d3",
+     "png": "58c612dd8128696e"
+    },
+    "trigonometry-2.png": {
+     "bytes": 70458,
+     "model": "67741396a36c2327",
+     "png": "534f77d9b7914fae"
+    }
+   },
+   "url": "/worksheets/geometry/trigonometry/"
   },
   "two-way-tables": {
    "pins": {

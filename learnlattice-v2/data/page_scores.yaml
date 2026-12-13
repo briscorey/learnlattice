@@ -373,6 +373,7 @@ pages:
 - {page: "resources/population-prediction-idu", type: idu, score: 46, missing: [assess, lessons, pack, summary, visual]}
 - {page: "resources/pressure-and-depth-investigation", type: task, score: 42, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/probability-lab-game", type: game, score: 32, missing: [lesson, how, next, words, covers]}
+- {page: "resources/rates-of-reaction-exam-style-investigation", type: task, score: 100, missing: []}
 - {page: "resources/ratio-recipe-investigation", type: task, score: 84, missing: [samples, rubric, words, kit]}
 - {page: "resources/reaction-rates-and-collision-theory-lab", type: task, score: 100, missing: []}
 - {page: "resources/reading-climate-data-idu", type: idu, score: 45, missing: [assess, lessons, pack, summary, visual]}
@@ -466,8 +467,10 @@ pages:
 - {page: "worksheets/algebra/inequalities", type: generator, score: 100, missing: []}
 - {page: "worksheets/algebra/mixed-algebra-practice", type: generator, score: 100, missing: []}
 - {page: "worksheets/algebra/nth-term", type: generator, score: 100, missing: []}
+- {page: "worksheets/algebra/quadratics", type: generator, score: 94, missing: [pins-img]}
 - {page: "worksheets/algebra/rearranging-formulas", type: generator, score: 100, missing: []}
 - {page: "worksheets/algebra/simplifying-expressions", type: generator, score: 100, missing: []}
+- {page: "worksheets/algebra/simultaneous-equations", type: generator, score: 94, missing: [pins-img]}
 - {page: "worksheets/algebra/solving-equations", type: generator, score: 100, missing: []}
 - {page: "worksheets/algebra/straight-line-graphs", type: generator, score: 100, missing: []}
 - {page: "worksheets/algebra/substitution", type: generator, score: 100, missing: []}
@@ -475,9 +478,11 @@ pages:
 - {page: "worksheets/geometry/area-and-perimeter", type: generator, score: 100, missing: []}
 - {page: "worksheets/geometry/circles", type: generator, score: 100, missing: []}
 - {page: "worksheets/geometry/pythagoras", type: generator, score: 100, missing: []}
+- {page: "worksheets/geometry/trigonometry", type: generator, score: 94, missing: [pins-img]}
 - {page: "worksheets/number/decimals", type: generator, score: 100, missing: []}
 - {page: "worksheets/number/factors-and-multiples", type: generator, score: 100, missing: []}
 - {page: "worksheets/number/fractions", type: generator, score: 100, missing: []}
+- {page: "worksheets/number/indices-and-logarithms", type: generator, score: 94, missing: [pins-img]}
 - {page: "worksheets/number/negative-numbers", type: generator, score: 100, missing: []}
 - {page: "worksheets/number/order-of-operations", type: generator, score: 100, missing: []}
 - {page: "worksheets/number/percentages", type: generator, score: 100, missing: []}
