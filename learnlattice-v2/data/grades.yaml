@@ -9,6 +9,7 @@
 #   num:      grade number (US / international convention used across the site)
 #   myp_year: MYP year (n − 5); resources pair "Grade n" with "MYP Year n−5" in year_levels
 #   slug:     /year-levels/<slug>/ grade hub
+#   blurb:    short line (home tiles); summary: fuller line (the /year-levels/ cards)
 #   ages:     typical ages [from, to] (JSON-LD typicalAgeRange)
 #   colour:   grade colour (light) and colour_w (soft wash); dark mode derives from these in CSS
 #   status:   live = shown everywhere; soon = known to the site (content may carry it, tools accept it, search keeps it)
@@ -16,12 +17,12 @@
 #             Flip to live in ONE place when the grade launches.
 grades:
   - {num: 6,  myp_year: 1, slug: grade-6,  label: "Grade 6",  myp: "MYP Year 1", ages: [11, 12], colour: "#c2410c", colour_w: "#ffedd5", status: live,
-     blurb: "Number sense, ecosystems and Earth systems"}
+     blurb: "Number sense, ecosystems, Earth systems", summary: "Number sense, ecosystems, Earth systems, mixtures, and the solar system."}
   - {num: 7,  myp_year: 2, slug: grade-7,  label: "Grade 7",  myp: "MYP Year 2", ages: [12, 13], colour: "#15803d", colour_w: "#dcfce7", status: live,
-     blurb: "Ratios, ecology, forces and tectonics"}
+     blurb: "Ratios, ecology, forces, tectonics", summary: "Ratios, ecology, forces, tectonics, and early algebra."}
   - {num: 8,  myp_year: 3, slug: grade-8,  label: "Grade 8",  myp: "MYP Year 3", ages: [13, 14], colour: "#1d4ed8", colour_w: "#dbeafe", status: live,
-     blurb: "Algebra, cells, energy and circuits"}
+     blurb: "Algebra, cells, energy, circuits", summary: "Algebra, cells, energy, circuits, and geometry."}
   - {num: 9,  myp_year: 4, slug: grade-9,  label: "Grade 9",  myp: "MYP Year 4", ages: [14, 15], colour: "#7e22ce", colour_w: "#f3e8ff", status: live,
-     blurb: "Statistics, chemistry, waves and space"}
+     blurb: "Statistics, chemistry, waves, space", summary: "Statistics, chemistry, waves, space, and advanced investigations."}
   - {num: 10, myp_year: 5, slug: grade-10, label: "Grade 10", myp: "MYP Year 5", ages: [15, 16], colour: "#0f766e", colour_w: "#ccfbf1", status: soon,
-     blurb: "Exam year: functions, trigonometry, genetics and chemical energetics"}
+     blurb: "Functions, trigonometry, genetics, energetics", summary: "Functions, trigonometry, genetics, chemical energetics and exam-style investigations."}

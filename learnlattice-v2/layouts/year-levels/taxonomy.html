@@ -20,7 +20,7 @@
         {{ partial "art.html" (dict "name" $reg.slug "class" "k-card-art" "page" $) }}
         <div class="taxonomy-card-count">{{ $count }} resources</div>
         <h2>{{ $grade }}</h2>
-        <p>{{ $reg.blurb }}.</p>
+        <p>{{ $reg.summary | default (printf "%s." $reg.blurb) }}</p>
       </a>
       {{ end }}
     {{ end }}
