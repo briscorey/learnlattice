@@ -138,7 +138,7 @@ function make(z){
   else if(k==='img'||k==='conv') fin(sp('c',luS(A,u)));
   var at2=at==='M'?mxS(A):luS(A,u);
   Object.assign(q,{answer:A,at,u,text:h.replace(/<[^>]+>/g,''),steps:st,answerText:at2,
-    html:`<span class="ws-m wmg-q">${h}${d}</span>`,answerHtml:`<span class="ws-m wmg-a">${at2}</span>`});
+    html:`<span class="ws-m wmg-q">${h}${d}</span>`,answerHtml:`<span class="ws-m wmg-a">${at2}</span>`,unitGuard:true});
   q.check=t=>check(q,t);
   return q;
 }
