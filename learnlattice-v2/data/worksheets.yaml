@@ -426,6 +426,21 @@ skills:
     blurb: "Rectangles, triangles, parallelograms, trapezia and L-shapes drawn to scale, from 8 × 5 to missing sides and mixed units."
     sample: "½ × 10 × 6 = 30 cm²"
     levels: ["Rectangles, squares, right triangles", "Perpendicular heights, trapezia, L-shapes", "Missing sides, frames, units"]
+  # Grade 10 batch: trigonometry (Geometry). Bronze is MYP Standard, silver MYP Extended, gold Extended + enrichment.
+  - id: trigonometry
+    title: "Trigonometry: SOH CAH TOA, sine and cosine rules"
+    short: "Trigonometry"
+    status: live
+    url: /worksheets/geometry/trigonometry/
+    branch: Geometry
+    topic: Triangles
+    icon: trig
+    job: "find sides and angles with trigonometry"
+    grades: "Grades 9–10"
+    tags: ["MYP Years 4–5, Standard and Extended", "IGCSE 0580 Extended", "GCSE Higher", "Common Core HSG-SRT.C.8, D.10–11"]
+    blurb: "SOH CAH TOA, the sine and cosine rules, ½ab sin C and bearings, every triangle drawn to scale with the given values in blue and the unknown in pink."
+    sample: "x = 12 × sin 35° = 6.88"
+    levels: ["SOH CAH TOA, elevation and depression (MYP Standard)", "Sine and cosine rules (MYP Extended)", "Choose the rule, ½ab sin C, bearings, ambiguous case (Extended + enrichment)"]
   # ── science (subject: science; the hub is /worksheets/science/). Append new science skills below, in branch order.
   - id: speed-distance-time
     title: Speed, distance and time

@@ -257,6 +257,9 @@ SKILL_KB['density.js'] = 22; // draws a balance, cuboids, measuring cylinders an
 // turning points, surds, the discriminant, four word problems), draws an area model and a parabola for each, and reads
 // roots, surds with ±, coordinates and completed squares; tests/worksheets-quadratics.test.js holds it to 36 KB too.
 SKILL_KB['quadratics.js'] = 36;
+// trigonometry.js covers three topics (SOH CAH TOA with contexts, sine and cosine rules, bearings and the ambiguous case),
+// each drawn to scale; tests/worksheets-trigonometry.test.js holds it to 32 KB.
+SKILL_KB['trigonometry.js'] = 32;
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);
