@@ -1,15 +1,7 @@
-/* Skill: quadratic equations (Grades 9–10; MYP Years 4–5 Standard and Extended, IGCSE 0580/0607 Extended, GCSE Higher,
- Common Core HSA-REI.B.4, HSA-SSE.B.3). Bronze (Standard) x² + bx + c = 0 by factorising (integer roots), the difference
- of two squares, x² + bx = 0 and ax² = k. Silver (Standard to Extended) ax² + bx + c = 0 with a ≠ 1 by factorising,
- the quadratic formula (exact when b² − 4ac is a perfect square, else 2 d.p.) and rearranging into standard form
- first. Gold (Extended) completing the square ((x + p)² + q and the turning point), solving by completing the square
- (exact surds), the discriminant, and word problems (rectangle area, right-angled triangle, consecutive integers,
- a projectile) where the invalid root is rejected.
- Worked solutions: a coloured area model for every factorisation, a, b and c colour-coded through the formula, and an
- SVG parabola with its roots and turning point marked. All answers are exact fractions or surds computed here;
- 2 d.p. answers are rounded from the exact value. Marking: both roots in any order ("or", commas, ±), fractions,
- √ or sqrt, decimals within the stated rounding; hints name the likely slip.
- Tests: tests/worksheets-quadratics.test.js */
+/* Skill: quadratic equations (Grades 9–10). Bronze (MYP Standard) factorising x² + bx + c = 0, x² − k² = 0, x² + bx = 0,
+ ax² = k; silver a ≠ 1, the formula (exact or 2 d.p.), rearranging first; gold (Extended) completing the square, turning
+ points, exact surds, the discriminant, word problems with a rejected root. Worked solutions: area models, a b c in
+ colour, an SVG parabola. Answers exact (fractions, surds), rounded only at the end. Tests: tests/worksheets-quadratics.test.js */
 (()=>{
 'use strict';
 var L=typeof module!=='undefined'&&module.exports?require('./engine.js'):window.LLWS;
@@ -30,6 +22,7 @@ const edge=x=>ab(x*100-Math.floor(x*100)-.5)<.02; // too close to a rounding bou
 const issq=n=>n>=0&&Math.round(sq(n))**2===n;
 function surd(n){var k=1;for(var i=2;i*i<=n;i++) while(n%(i*i)===0){n/=i*i;k*=i;}return [k,n];} // √(k²m) = k√m
 const rad=(k,m,h)=>(k>1?k:'')+(h?`√<span class="wqd-rad">${m}</span>`:'√'+m);
+const IA=iv('a'),IB=iv('b'),IC=iv('c');
 const ca=s=>`<b class="wqd-a">${s}</b>`,cb=s=>`<b class="wqd-b">${s}</b>`,cc=s=>`<b class="wqd-c">${s}</b>`;
 
 // ── step rows ──
@@ -238,9 +231,9 @@ function make(z){
     st.push(fin(q.answerHtml),vis(plot(a2,b2,c2,{v,aria: plotAria(v,txt)})));
     q.steps=st;
     var sd=sq(D);
-    q.slips=[[(-b2+sd)/2,`Divide by 2${iv('a')} = ${2*a2}, not by 2.`],[(-b2-sd)/2,`Divide by 2${iv('a')} = ${2*a2}, not by 2.`],[(b2+sd)/(2*a2),`Check the sign of ${MI}${iv('b')}: ${iv('b')} = ${b2}, so ${MI}${iv('b')} = ${nT(-b2)}.`],[(b2-sd)/(2*a2),`Check the sign of ${MI}${iv('b')}: ${iv('b')} = ${b2}, so ${MI}${iv('b')} = ${nT(-b2)}.`],
-      [-b2+sd/(2*a2),`The whole top of the fraction is divided by 2${iv('a')}, not only the square root.`],[-b2-sd/(2*a2),`The whole top of the fraction is divided by 2${iv('a')}, not only the square root.`]];
-    if(b2*b2+4*a2*c2>0){var s3=sq(b2*b2+4*a2*c2);q.slips.push([(-b2+s3)/(2*a2),`Check the discriminant: ${iv('b')}<sup>2</sup> ${MI} 4${iv('a')}${iv('c')} = ${b2*b2} ${MI} ${par(nT(4*a2*c2),4*a2*c2)} = ${D}. Watch the sign of ${iv('c')}.`],[(-b2-s3)/(2*a2),`Check the discriminant: ${iv('b')}<sup>2</sup> ${MI} 4${iv('a')}${iv('c')} = ${D}. Watch the sign of ${iv('c')}.`]);}
+    q.slips=[[(-b2+sd)/2,`Divide by 2${IA} = ${2*a2}, not by 2.`],[(-b2-sd)/2,`Divide by 2${IA} = ${2*a2}, not by 2.`],[(b2+sd)/(2*a2),`Check the sign of ${MI}${IB}: ${IB} = ${b2}, so ${MI}${IB} = ${nT(-b2)}.`],[(b2-sd)/(2*a2),`Check the sign of ${MI}${IB}: ${IB} = ${b2}, so ${MI}${IB} = ${nT(-b2)}.`],
+      [-b2+sd/(2*a2),`The whole top of the fraction is divided by 2${IA}, not only the square root.`],[-b2-sd/(2*a2),`The whole top of the fraction is divided by 2${IA}, not only the square root.`]];
+    if(b2*b2+4*a2*c2>0){var s3=sq(b2*b2+4*a2*c2);q.slips.push([(-b2+s3)/(2*a2),`Check the discriminant: ${IB}<sup>2</sup> ${MI} 4${IA}${IC} = ${b2*b2} ${MI} ${par(nT(4*a2*c2),4*a2*c2)} = ${D}. Watch the sign of ${IC}.`],[(-b2-s3)/(2*a2),`Check the discriminant: ${IB}<sup>2</sup> ${MI} 4${IA}${IC} = ${D}. Watch the sign of ${IC}.`]);}
     return q;
   }
   if(k==='ctsf'||k==='tp'){ // completing the square
@@ -286,17 +279,17 @@ function make(z){
     if(!c5||gcd(gcd(ab(a5),b5),c5)>1&&z.want!=null) return null;
     var E5=pT(a5,b5,c5,v),Eh5=pH(a5,b5,c5,v);
     q.text=`How many real roots does ${E5} = 0 have?`;q.html=qh(tag('d','discriminant'),Eh5+' = 0','How many real roots?');
-    st.push(row('a','a, b, c',`${ca(iv('a')+' = '+nT(a5))}, ${cb(iv('b')+' = '+nT(b5))}, ${cc(iv('c')+' = '+nT(c5))}`));
+    st.push(row('a','a, b, c',`${ca(IA+' = '+nT(a5))}, ${cb(IB+' = '+nT(b5))}, ${cc(IC+' = '+nT(c5))}`));
     st.push(row('d','b² − 4ac',`${cb(par(nT(b5),b5))}<sup>2</sup> ${MI} 4 × ${ca(par(nT(a5),a5))} × ${cc(par(nT(c5),c5))} = ${b5*b5} ${4*a5*c5<0?'+':MI} ${ab(4*a5*c5)} = ${nT(D5)}`));
     var why=n5===2?`${nT(D5)} &gt; 0: two different real roots`:n5?`= 0: one repeated root (the graph touches the axis)`:`${nT(D5)} &lt; 0: no real roots (the graph misses the axis)`;
     st.push(row('t','compare with 0',why),fin(n5===2?'2 real roots':n5?'1 real root (repeated)':'0 real roots'),vis(plot(a5,b5,c5,{v,aria: 'Sketch of the parabola: it '+(n5===2?'crosses the x-axis twice':n5?'touches the x-axis once':'does not meet the x-axis')})));
     q.answerText=n5===2?'2 (b² − 4ac = '+nT(D5)+' > 0)':n5?'1 (b² − 4ac = 0)':'0 (b² − 4ac = '+nT(D5)+' < 0)';
-    q.answerHtml=`<span class="ws-m">${n5} <small>(${iv('b')}<sup>2</sup> ${MI} 4${iv('a')}${iv('c')} = ${nT(D5)})</small></span>`;q.n=n5;q.D=D5;q.steps=st;
+    q.answerHtml=`<span class="ws-m">${n5} <small>(${IB}<sup>2</sup> ${MI} 4${IA}${IC} = ${nT(D5)})</small></span>`;q.n=n5;q.D=D5;q.steps=st;
     q.check=input=>{var t=String(input==null?'':input).toLowerCase().trim().replace(/real|roots?|solutions?|distinct|different|equal|repeated|\(.*$/g,' ').trim();
       var w={'0':0,'none':0,'no':0,'zero':0,'2':2,'two':2,'1':1,'one':1}[t.split(/\s+/)[0]];
       if(w==null) return no('parse','Type the number of real roots: 0, 1 or 2.');
       if(w===n5) return yes;
-      return no('wrong',`Work out ${iv('b')}<sup>2</sup> ${MI} 4${iv('a')}${iv('c')} with ${iv('a')} = ${nT(a5)}, ${iv('b')} = ${nT(b5)}, ${iv('c')} = ${nT(c5)}. Positive: 2 roots. Zero: 1. Negative: 0.`+(4*a5*c5<0?' Careful: '+MI+'4'+iv('a')+iv('c')+' is positive here.':''));};
+      return no('wrong',`Work out ${IB}<sup>2</sup> ${MI} 4${IA}${IC} with ${IA} = ${nT(a5)}, ${IB} = ${nT(b5)}, ${IC} = ${nT(c5)}. Positive: 2 roots. Zero: 1. Negative: 0.`+(4*a5*c5<0?' Careful: '+MI+'4'+IA+IC+' is positive here.':''));};
     return q;
   }
   return word(z,q,st);
@@ -304,9 +297,9 @@ function make(z){
 // the formula, a b c colour-coded
 function formulaSteps(st,a,b,c,v){
   var D=b*b-4*a*c;
-  st.push(row('a','a, b, c',`${ca(iv('a')+' = '+nT(a))}, ${cb(iv('b')+' = '+nT(b))}, ${cc(iv('c')+' = '+nT(c))}`));
+  st.push(row('a','a, b, c',`${ca(IA+' = '+nT(a))}, ${cb(IB+' = '+nT(b))}, ${cc(IC+' = '+nT(c))}`));
   st.push(row('d','b² − 4ac',`${cb(par(nT(b),b))}<sup>2</sup> ${MI} 4 × ${ca(a)} × ${cc(par(nT(c),c))} = ${b*b} ${4*a*c<0?'+':MI} ${ab(4*a*c)} = ${D}`));
-  st.push(row('q','formula',`${iv(v)} = ${fr(MI+cb(iv('b'))+' ± √('+cb(iv('b'))+'<sup>2</sup> '+MI+' 4'+ca(iv('a'))+cc(iv('c'))+')','2'+ca(iv('a')))} = ${fr(cb(nT(-b))+' ± √'+D,'2 × '+ca(a))}`));
+  st.push(row('q','formula',`${iv(v)} = ${fr(MI+cb(IB)+' ± √('+cb(IB)+'<sup>2</sup> '+MI+' 4'+ca(IA)+cc(IC)+')','2'+ca(IA))} = ${fr(cb(nT(-b))+' ± √'+D,'2 × '+ca(a))}`));
 }
 function checkTP(q,input){
   var s=norm(input,q.v).replace(/^[^(]*?(?=\()/,'').replace(/[()\s]/g,''),p=s.split(/[,;]/);

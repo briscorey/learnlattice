@@ -216,7 +216,7 @@ for (let i = 0; i < 4000; i++) {
 
 // ── 3. small, private, offline ──
 const src = fs.readFileSync(path.join(DIR, 'quadratics.js'), 'utf8'), bytes = Buffer.byteLength(src);
-ok(bytes <= 40 * 1024, `size: quadratics.js is ${bytes} bytes (budget 40 KB)`);
+ok(bytes <= 36 * 1024, `size: quadratics.js is ${bytes} bytes (budget 36 KB)`);
 for (const bad of ['localStorage', 'sessionStorage', 'document.cookie', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'indexedDB', 'http://', 'https://', 'eval(', 'new Function'])
   ok(!src.includes(bad), `privacy: the skill code uses ${bad}`);
 

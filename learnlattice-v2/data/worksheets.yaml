@@ -155,6 +155,20 @@ skills:
     blurb: "From x + 4 < 9 to −3 < 2x + 1 ≤ 9: balance steps, the sign flip shown, and a number line with open and filled circles."
     sample: "−2x < 8, so x > −4"
     levels: ["One and two steps", "Negatives, the sign flip, x on both sides", "Double inequalities, integer solutions"]
+  - id: quadratics
+    title: Quadratic equations
+    short: "Quadratics"
+    status: live
+    url: /worksheets/algebra/quadratics/
+    branch: Algebra
+    topic: "Equations and inequalities"
+    icon: parabola
+    job: "solve quadratic equations"
+    grades: "Grades 9–10"
+    tags: ["MYP Years 4–5, Standard and Extended", "IGCSE Extended", "GCSE Higher", "Common Core HSA-REI.B.4, HSA-SSE.B.3"]
+    blurb: "From x² + 5x + 6 = 0 to completing the square and projectile problems: area models, the formula in colour and every parabola drawn."
+    sample: "x² + 5x + 6 = 0, so x = −2 or x = −3"
+    levels: ["Standard: factorise, x² = k", "Standard to Extended: a ≠ 1, the formula, rearrange", "Extended: complete the square, discriminant, problems"]
   - id: mixed
     title: Mixed algebra practice
     short: "Mixed algebra"

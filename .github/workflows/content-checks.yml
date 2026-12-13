@@ -136,6 +136,9 @@ jobs:
       - name: Expanding double brackets generator tests
         if: always()
         run: node tests/worksheets-double-brackets.test.js
+      - name: Quadratic equations generator tests
+        if: always()
+        run: node tests/worksheets-quadratics.test.js
       - name: Rearranging formulas generator tests
         if: always()
         run: node tests/worksheets-rearranging.test.js

@@ -1,0 +1,136 @@
+/* Quadratic equations generator (/worksheets/algebra/quadratics/ and its online page). Loaded only there, after
+   worksheet-generator.css. The coloured method tag on each question, a step chip per line of working, a, b and c
+   colour-coded (a blue, b green, c orange) through the formula and the discriminant, the area model for every
+   factorisation (x² blue, x terms green, numbers orange), and the parabola in each worked solution: roots pink, the
+   turning point purple, a rejected root crossed out in grey (static/js/worksheets/quadratics.js). Hero: the animated
+   x² + 2x − 3 = 0 (layouts/partials/worksheets/visual-quadratics.html). Colours live on :root so printed sheets keep them. */
+:root{--qd-a:#1F6FB2;--qd-b:#2E7A4C;--qd-c:#C2570C;--qd-r:#D6336C;--qd-t:#7B3FBF;--qd-cv:#1F6FB2;--qd-ink:#1F2A2E;--qd-mute:#7A8796;--qd-paper:#fff;
+  --qd-tf:#2E7A4C;--qd-ts:#0C8599;--qd-tq:#1F6FB2;--qd-tr:#B4570C;--qd-tc:#7B3FBF;--qd-td:#C2255C;--qd-tw:#5F3DC4}
+html.dark .ws-preview--online,html.dark .wqv{--qd-a:#8CBDEB;--qd-b:#8FD1A8;--qd-c:#FFB27A;--qd-r:#F39AC4;--qd-t:#C4A3F0;--qd-cv:#8CBDEB;--qd-ink:#E8EEF4;--qd-mute:#9AA8B8;--qd-paper:#1e293b;
+  --qd-tf:#8FD1A8;--qd-ts:#66D9E8;--qd-tq:#8CBDEB;--qd-tr:#FFB27A;--qd-tc:#C4A3F0;--qd-td:#F39AC4;--qd-tw:#B197FC}
+
+/* ── the question: a method tag, then the equation (or the words of a problem) ── */
+.wqd-q{display:inline;line-height:1.5}
+.wqd-word{display:inline-block;white-space:normal;max-width:38em}
+.wqd-tag{display:inline-block;vertical-align:.12em;margin-right:.15em;padding:.08em .55em;border-radius:999px;font:700 .62em/1.35 'Atkinson Hyperlegible',sans-serif;letter-spacing:.03em;
+  color:var(--k);background:color-mix(in srgb,var(--k) 13%,var(--qd-paper));border:1px solid color-mix(in srgb,var(--k) 40%,transparent);white-space:nowrap;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wqd-tf{--k:var(--qd-tf)}.wqd-ts{--k:var(--qd-ts)}.wqd-tq{--k:var(--qd-tq)}.wqd-tr{--k:var(--qd-tr)}.wqd-tc{--k:var(--qd-tc)}.wqd-td{--k:var(--qd-td)}.wqd-tw{--k:var(--qd-tw)}
+.wqd-lead{font-size:.9em;color:var(--qd-mute)}
+.wqd-eq{white-space:nowrap}
+.ws-oq .wqd-word,.ws-oq .wqd-q{white-space:normal}
+/* a stacked fraction and a square root with its bar */
+.wqd-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.88em;line-height:1.1;margin:0 .08em}
+.wqd-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em .05em}
+.wqd-fr>span:last-child{padding:.05em .2em 0}
+.wqd-rad{border-top:1.5px solid currentColor;padding:0 .08em;margin-left:.02em}
+.wqd-a,.wqd-b,.wqd-c{font-weight:700}
+.wqd-a{color:var(--qd-a)}.wqd-b{color:var(--qd-b)}.wqd-c{color:var(--qd-c)}
+
+/* ── worked solutions: a chip per step ── */
+.ws-sols ul:has(.wqd-row){padding-left:1.1em;gap:.36em}
+.wqd-kf,.wqd-kz{--k:var(--qd-tf)}.wqd-ks{--k:var(--qd-ts)}.wqd-kd,.wqd-ka{--k:var(--qd-a)}.wqd-kq,.wqd-kt{--k:var(--qd-tq)}.wqd-kr,.wqd-ke{--k:var(--qd-tr)}
+.wqd-kh,.wqd-kk{--k:var(--qd-tc)}.wqd-kc{--k:#0C8599}.wqd-kj{--k:var(--qd-r)}.wqd-kv{--k:var(--qd-tw)}
+.wqd-row{display:grid;grid-template-columns:7.6em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wqd-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;
+  background:color-mix(in srgb,var(--k,#5C6366) 15%,var(--qd-paper));color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wqd-line{white-space:normal;line-height:1.7}
+.wqd-line small{color:var(--qd-mute)}
+.wqd-note,.wqd-vis,.wqd-fin{display:block}
+.wqd-note{font-size:.88em;color:var(--qd-mute);font-style:italic;padding-left:.2em}
+.wqd-vis{margin:.1em 0 .25em}
+.wqd-fin .ws-m{font-size:1.08em;font-weight:700;padding:.05em .4em;border-radius:.35em;background:#DFF3E6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .ws-preview--online .wqd-fin .ws-m{background:#1d3b2b}
+.wqd-ok{color:#2E7A4C}
+html.dark .ws-preview--online .wqd-ok{color:#8FD1A8}
+
+/* the area model: x² blue, x terms green, numbers orange */
+.wqd-grid{border-collapse:separate;border-spacing:.2em;margin:.05em 0 .1em -.2em;font-size:.98em}
+.wqd-grid th{font:600 1.02em 'Fraunces',Georgia,serif;color:var(--qd-ink);padding:.12em .45em;text-align:center}
+.wqd-grid tr:first-child th:not(.wqd-x){border-bottom:2px solid #9AA5A8}
+.wqd-grid tr th:first-child:not(.wqd-x){border-right:2px solid #9AA5A8;text-align:right}
+.wqd-x{color:var(--qd-mute)!important;font-family:'Atkinson Hyperlegible',sans-serif!important}
+.wqd-grid td{min-width:3em;padding:.45em .7em;text-align:center;border-radius:.45em;font-weight:700;border:2px solid var(--k);color:var(--k);
+  background:color-mix(in srgb,var(--k) 12%,var(--qd-paper));-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wqd-g2{--k:var(--qd-a)}.wqd-g1{--k:var(--qd-b)}.wqd-g0{--k:var(--qd-c)}
+.wqd-grid tr:nth-child(2) td{padding-top:.7em;padding-bottom:.7em}
+
+/* the parabola */
+.wqd-plot{display:block;width:min(100%,15em);height:auto;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wqd-ax{stroke:var(--qd-ink);stroke-width:1.3;opacity:.75}
+.wqd-axl{font-size:10px;font-style:italic;fill:var(--qd-mute)}
+.wqd-sym{stroke:var(--qd-t);stroke-width:1.2;stroke-dasharray:3 4;opacity:.7}
+.wqd-cv{fill:none;stroke:var(--qd-cv);stroke-width:3;stroke-linecap:round}
+.wqd-rt{fill:var(--qd-r);stroke:var(--qd-paper);stroke-width:1.5}
+.wqd-tp{fill:var(--qd-t);stroke:var(--qd-paper);stroke-width:1.5}
+.wqd-rl,.wqd-tpl{font-size:10.5px;font-weight:800;paint-order:stroke;stroke:var(--qd-paper);stroke-width:3px;stroke-linejoin:round}
+.wqd-rl{fill:var(--qd-r)}.wqd-tpl{fill:var(--qd-t)}
+.wqd-rj circle{fill:var(--qd-paper);stroke:var(--qd-mute);stroke-width:1.5}
+.wqd-rj path{stroke:var(--qd-mute);stroke-width:1.6;stroke-linecap:round}
+.wqd-plot .wqd-rjl{fill:var(--qd-mute);text-decoration:line-through}
+@media screen and (prefers-reduced-motion:no-preference){
+  .wqd-cv{stroke-dasharray:600;stroke-dashoffset:600;animation:wqd-draw 1s .1s both ease-out}
+  .wqd-rt,.wqd-tp{animation:wqd-pop .4s 1s both cubic-bezier(.3,1.4,.6,1);transform-box:fill-box;transform-origin:center}
+}
+@keyframes wqd-draw{to{stroke-dashoffset:0}}
+@keyframes wqd-pop{from{transform:scale(0)}}
+
+/* ── online, print ── */
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+.ws-key .wqd-fr{font-size:.8em}
+@media print{
+  .wqv{display:none}
+  #ws-print-root .wqd-plot{width:12em}
+  #ws-print-root .wqd-cv,#ws-print-root .wqd-rt,#ws-print-root .wqd-tp{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
+}
+
+/* ── hero: x² + 2x − 3 = 0 factorised, drawn, solved; then its turning point by completing the square ── */
+.wqv{--ink:#1F2A2E;--card:rgba(255,255,255,.88);position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);
+  border:1px solid rgba(123,63,191,.18);box-shadow:0 10px 30px rgba(95,61,196,.12)}
+html.dark .wqv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);border-color:#334155;box-shadow:none}
+.wqv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wqv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--qd-t);background:color-mix(in srgb,var(--qd-t) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wqv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wqv-svg{display:block;width:100%;height:auto;max-height:320px;overflow:visible}
+.wqv-eq{font:600 23px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wqv-eq .x,.wqv-ax-l{font-style:italic}
+.wqv-eq .a{fill:var(--qd-a)}.wqv-eq .b{fill:var(--qd-b)}.wqv-eq .c{fill:var(--qd-c)}
+.wqv-grid{stroke:var(--ink);opacity:.08;stroke-width:1}
+.wqv-ax{stroke:var(--ink);stroke-width:1.8;opacity:.7}
+.wqv-ax-l{font:600 15px 'Fraunces',Georgia,serif;fill:var(--ink);opacity:.7}
+.wqv-tick{font:600 12px 'Atkinson Hyperlegible',sans-serif;fill:var(--ink);opacity:.55;text-anchor:middle}
+.wqv-cv{fill:none;stroke:var(--qd-cv);stroke-width:4;stroke-linecap:round}
+.wqv-sym{stroke:var(--qd-t);stroke-width:2;stroke-dasharray:5 6}
+.wqv-rt{fill:var(--qd-r);stroke:var(--card);stroke-width:2.5}
+.wqv-tp{fill:var(--qd-t);stroke:var(--card);stroke-width:2.5}
+.wqv-lab{font:800 15px 'Atkinson Hyperlegible',sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.wqv-lab.r{fill:var(--qd-r)}.wqv-lab.t{fill:var(--qd-t)}
+.wqv-ok{fill:#2E7A4C}
+html.dark .wqv-ok{fill:#8FD1A8}
+.wqv-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wqv-cap .r{color:var(--qd-r);font-weight:700}.wqv-cap .t{color:var(--qd-t);font-weight:700}
+.wqv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wqv-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wqv-btn:hover{border-color:var(--qd-t)}
+.wqv-btn:focus-visible{outline:3px solid var(--qd-t);outline-offset:2px}
+.wqv-btn--go{margin-left:auto;background:var(--qd-t);border-color:var(--qd-t);color:#fff}
+html.dark .wqv-btn--go{color:#141c26}
+.wqv:not(.wqv-js) [data-until]{opacity:0}
+.wqv:not(.wqv-js) [data-cap]:not([data-cap="4"]){display:none}
+.wqv-js [data-at],.wqv-js [data-until]{opacity:0;transition:opacity .45s ease}
+.wqv-js .on{opacity:1}
+.wqv-js .wqv-cv{stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 1.1s ease-out,opacity .3s}
+.wqv-js .wqv-cv.on{stroke-dashoffset:0}
+.wqv-js [data-cap]{display:none}
+.wqv-js [data-cap].on{display:inline}
+.wqv-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wqv *{transition:none!important;animation:none!important}}
+
+/* ── the area model in the worked examples below the generator (a Markdown table) ── */
+.ws-examples table{border-collapse:separate;border-spacing:5px;margin:.4em 0 1em -5px;font-family:'Fraunces',Georgia,serif;font-size:1.08em}
+.ws-examples th,.ws-examples td{padding:.45em 1.1em;text-align:center;border-radius:10px}
+.ws-examples thead th{border-bottom:2px solid #9AA5A8;border-radius:0}
+.ws-examples tbody td:first-child{border-right:2px solid #9AA5A8;border-radius:0}
+.ws-examples tbody td:not(:first-child){font-weight:700;color:var(--k);background:color-mix(in srgb,var(--k) 12%,transparent);border:2px solid var(--k);--k:var(--qd-b)}
+.ws-examples tbody tr:first-child td:nth-child(2){--k:var(--qd-a)}.ws-examples tbody tr:nth-child(2) td:nth-child(3){--k:var(--qd-c)}
+html.dark .ws-examples{--qd-a:#8CBDEB;--qd-b:#8FD1A8;--qd-c:#FFB27A}
