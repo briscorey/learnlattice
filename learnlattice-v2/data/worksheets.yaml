@@ -5,7 +5,10 @@
 # Order follows the 6-month plan (first 10 generators).
 # Finder fields (the hub, the branch pages, the "More in <branch>" strip and the header menu read them; no layout
 # edits are needed for a new skill):
-#   branch: Number | Algebra | Geometry | Statistics and probability (Mixed revision is shown with Algebra).
+#   branch: Number | Algebra | Geometry | Statistics and probability (Mixed revision is shown with Algebra); for a
+#           science skill Physics | Chemistry | Biology | Science skills, with `subject: science`.
+#   subject: science for a science generator (missing = maths). Science skills live at
+#           /worksheets/science/<branch dir>/<id>/ and show on the /worksheets/science/ hub, never on /worksheets/.
 #           Branch colours, page URLs, topic order and intros live in data/worksheet_branches.yaml.
 #   topic:  a short group inside the branch ("Angles", "Fractions, decimals and percentages"); a topic not listed in
 #           worksheet_branches.yaml still works and is shown after the listed ones.
@@ -368,3 +371,19 @@ skills:
     blurb: "Rectangles, triangles, parallelograms, trapezia and L-shapes drawn to scale, from 8 × 5 to missing sides and mixed units."
     sample: "½ × 10 × 6 = 30 cm²"
     levels: ["Rectangles, squares, right triangles", "Perpendicular heights, trapezia, L-shapes", "Missing sides, frames, units"]
+  # ── science (subject: science; the hub is /worksheets/science/). Append new science skills below, in branch order.
+  - id: speed-distance-time
+    title: Speed, distance and time
+    short: "Speed, distance, time"
+    subject: science
+    status: live
+    url: /worksheets/science/physics/speed-distance-time/
+    branch: Physics
+    topic: Motion
+    icon: speed
+    job: "calculate speed, distance and time"
+    grades: "Grades 6–8"
+    tags: ["MYP Sciences Years 1–3", "GCSE Physics", "Common Core 6.RP.A.3b"]
+    blurb: "From 120 km in 3 hours to the speed of section B of a distance–time graph, with every answer in its unit."
+    sample: "s = 120 km ÷ 3 h = 40 km/h"
+    levels: ["Speed = distance ÷ time", "Rearrange, minutes to hours, km/h ↔ m/s", "Distance–time graphs, average speed"]

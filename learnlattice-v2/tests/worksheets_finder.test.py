@@ -10,7 +10,7 @@ Checks the data the layouts read, so a new generator slots in with no layout edi
     elsewhere names an unknown branch);
   - `subject:` (missing = maths) is maths or science on every branch and skill, a skill has its branch's subject, and
     a live skill's url sits under its branch page (/worksheets/<dir>/<id>/ or /worksheets/science/<dir>/<id>/);
-  - both hubs exist in data (subjects:) and content (the science hub has subject: science);
+  - both hubs exist in data (subjects:) and content (the science hub has ws_subject: science);
   - most_used names live skills (at most 4), grades are whole numbers;
   - finder.js never touches storage or the network.
 An icon id that layouts/partials/worksheets/icon.html does not draw is only a note (it falls back to the branch icon).
@@ -60,7 +60,7 @@ for k, v in SUBJ.items():
 ok((SUBJ.get("maths") or {}).get("hub") == "/worksheets/", "the maths hub must be /worksheets/")
 ok((SUBJ.get("science") or {}).get("hub") == "/worksheets/science/", "the science hub must be /worksheets/science/")
 sci_idx = os.path.join(ROOT, "content", "worksheets", "science", "_index.md")
-ok(os.path.exists(sci_idx) and front(sci_idx).get("subject") == "science", "content/worksheets/science/_index.md must exist with subject: science")
+ok(os.path.exists(sci_idx) and front(sci_idx).get("ws_subject") == "science", "content/worksheets/science/_index.md must exist with ws_subject: science")
 
 
 def subj(x):

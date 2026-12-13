@@ -454,13 +454,13 @@
       "position": 3,
       "name": "{{ .Title }}"
     }
-    {{- else if and (eq .Section "worksheets") (or .IsPage .Params.branch .Params.subject) }}
+    {{- else if and (eq .Section "worksheets") (or .IsPage .Params.branch .Params.ws_subject) }}
     {{- /* Home › Mathematics › Worksheet generators › <branch> › <skill>, as the visible breadcrumbs (science:
            Home › Science › Science worksheet generators › <branch> › <skill>; the science hub: Home › Science › Science
            worksheet generators) */}}
     {{- $wsb := false }}{{ with .Params.branch }}{{ $wsb = partial "worksheets/branch-of.html" . }}{{ end }}
     {{- with .Params.skill }}{{ range first 1 (where site.Data.worksheets.skills "id" .) }}{{ $wsb = partial "worksheets/branch-of.html" .branch }}{{ end }}{{ end }}
-    {{- $wsk := .Params.subject | default "maths" }}{{ with $wsb }}{{ $wsk = .subject }}{{ end }}{{ $wss := partial "worksheets/subject.html" $wsk }}
+    {{- $wsk := .Params.ws_subject | default "maths" }}{{ with $wsb }}{{ $wsk = .subject }}{{ end }}{{ $wss := partial "worksheets/subject.html" $wsk }}
     {{- $hubOnly := and (not .IsPage) (not .Params.branch) }},
     {
       "@type": "ListItem",

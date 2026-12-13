@@ -25,8 +25,8 @@
 </script>
 {{- end }}
 {{- else if eq .Kind "section" -}}
-{{- /* a hub: /worksheets/ (maths) or /worksheets/science/ (front matter subject: science), its own subject's skills */ -}}
-{{- $live := where (partial "worksheets/skills.html" (.Params.subject | default "maths")) "status" "live" -}}
+{{- /* a hub: /worksheets/ (maths) or /worksheets/science/ (front matter ws_subject: science), its own subject's skills */ -}}
+{{- $live := where (partial "worksheets/skills.html" (.Params.ws_subject | default "maths")) "status" "live" -}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

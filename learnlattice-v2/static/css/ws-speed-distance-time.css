@@ -1,0 +1,122 @@
+/* Speed, distance and time generator (/worksheets/science/physics/speed-distance-time/ and its online page). Loaded only
+   there, after worksheet-generator.css. Colour code everywhere: distance blue, time orange, speed pink. The little
+   vehicles, the formula triangle, distance–time graphs drawn to scale (static/js/worksheets/speed-distance-time.js) and
+   the animated hero (layouts/partials/worksheets/visual-speed-distance-time.html). Colours live on :root so printed
+   sheets keep them; the online page gets dark-mode values. */
+:root{--sd-d:#1F6FB2;--sd-t:#D9480F;--sd-s:#C2255C;--sd-ok:#2E7A4C;--sd-jn:#0C8599;--sd-grid:#DCE3E6;--sd-ax:#1F2A2E;--sd-lab:#5C6366;--sd-paper:#fff;--sd-ink:#1F2A2E;
+  --sd-v1:#1F6FB2;--sd-v2:#E8590C;--sd-v3:#0C8599;--sd-v4:#C2255C;--sd-v5:#E0A100;--sd-v6:#7B3FBF}
+html.dark .ws-preview--online{--sd-d:#8CBDEB;--sd-t:#FFA472;--sd-s:#F39AC4;--sd-ok:#8FD1A8;--sd-jn:#66D9E8;--sd-grid:#334155;--sd-ax:#E8EEF4;--sd-lab:#A9B4BC;--sd-paper:#1e293b;--sd-ink:#E8EEF4}
+.sdt-d{color:var(--sd-d)}.sdt-t{color:var(--sd-t)}.sdt-s{color:var(--sd-s)}
+.sdt-rf{--k:var(--sd-s)}.sdt-rn{--k:var(--sd-d)}.sdt-ra{--k:var(--sd-ok)}.sdt-rc{--k:var(--sd-t)}.sdt-rr{--k:var(--sd-jn)}
+.sdt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── the question: a little vehicle, then the words ── */
+.sdt-qv{display:inline-flex;align-items:flex-start;gap:.5em;white-space:normal;line-height:1.45}
+.sdt-q{white-space:normal}
+.sdt-veh{flex:none;width:2.6em;height:1.4em;margin-top:.05em;overflow:visible;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sdt-veh{--vc:var(--sd-v1)}.sdt-v2{--vc:var(--sd-v2)}.sdt-v3{--vc:var(--sd-v3)}.sdt-v4{--vc:var(--sd-v4)}.sdt-v5{--vc:var(--sd-v5)}.sdt-v6{--vc:var(--sd-v6)}
+.sdt-veh .vb{fill:var(--vc);stroke:#1F2A2E;stroke-width:1.1;stroke-linejoin:round}
+.sdt-veh .vw{fill:#E6F4FA;stroke:#1F2A2E;stroke-width:.8}
+.sdt-veh .vw2{fill:color-mix(in srgb,var(--vc) 55%,#fff);stroke:#1F2A2E;stroke-width:1}
+.sdt-veh .vt{fill:#2B3236;stroke:#fff;stroke-width:1.2}.sdt-veh .vt-o{fill:none;stroke:#2B3236;stroke-width:2}
+.sdt-veh .vf{fill:none;stroke:var(--vc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sdt-veh .vh{fill:var(--vc)}
+.sdt-veh .vr{fill:none;stroke:#74C0FC;stroke-width:1.6;stroke-linecap:round}
+.sdt-veh .vs{fill:none;stroke:color-mix(in srgb,var(--vc) 60%,#fff);stroke-width:1.6;stroke-linecap:round}
+html.dark .ws-preview--online .sdt-veh .vb,html.dark .ws-preview--online .sdt-veh .vw,html.dark .ws-preview--online .sdt-veh .vw2{stroke:#0f172a}
+.ws-key .sdt-a,.sdt-a{color:var(--sd-ok);font-weight:700}
+
+/* ── distance–time graph ── */
+.sdt-g{display:block;width:min(100%,300px);height:auto;margin:.35em 0 .1em;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sdt-gl{stroke:var(--sd-grid);stroke-width:1}
+.sdt-ax{fill:none;stroke:var(--sd-ax);stroke-width:1.6;stroke-linecap:round}
+.sdt-nx,.sdt-ny{font-size:9px;font-weight:700;fill:var(--sd-lab)}.sdt-nx{text-anchor:middle}.sdt-ny{text-anchor:end}
+.sdt-al{font-size:10px;font-weight:700;fill:var(--sd-ax);text-anchor:middle}
+.sdt-jn{fill:none;stroke:var(--sd-jn);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.sdt-pt{fill:var(--sd-jn);stroke:var(--sd-paper);stroke-width:1.4}
+.sdt-sec circle{fill:var(--sd-paper);stroke:var(--sd-jn);stroke-width:1.4}
+.sdt-sec text{font-size:10px;font-weight:800;fill:var(--sd-jn);text-anchor:middle}
+.sdt-sec.sdt-on circle{fill:var(--sd-s);stroke:var(--sd-s)}.sdt-sec.sdt-on text{fill:#fff}
+.sdt-run,.sdt-rise{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:5 4}
+.sdt-run{stroke:var(--sd-t)}.sdt-rise{stroke:var(--sd-d)}
+
+/* ── the formula triangle ── */
+.sdt-tri{width:5.4em;height:auto;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sdt-trp{fill:color-mix(in srgb,var(--sd-s) 8%,var(--sd-paper));stroke:var(--sd-ink);stroke-width:2.4;stroke-linejoin:round}
+.sdt-trl{fill:none;stroke:var(--sd-ink);stroke-width:2}
+.sdt-trc{fill:transparent}.sdt-trc.sdt-want{fill:var(--sd-s)}
+.sdt-trt{font:italic 700 20px 'Fraunces',Georgia,serif;text-anchor:middle}
+.sdt-trd{fill:var(--sd-d)}.sdt-trs{fill:var(--sd-s)}.sdt-trtt{fill:var(--sd-t)}.sdt-trt.sdt-want{fill:#fff}
+.sdt-trx{font:700 15px 'Atkinson Hyperlegible',sans-serif;fill:var(--sd-ink);text-anchor:middle}
+.sdt-trk{display:inline-block;margin-left:.6em;font-size:.92em;vertical-align:middle}
+
+/* ── the worksheet: graph questions take their own height ── */
+.ws-qs:has(.sdt-g){grid-auto-rows:auto}
+.ws-qs .sdt-g{width:min(100%,15em)}
+.ws-oq .sdt-q{font-size:18px}
+.ws-sol-q .sdt-g{display:none}
+
+/* ── worked solutions: a chip per step ── */
+.ws-sols ul:has(.sdt-row){padding-left:1.1em;gap:.34em}
+.sdt-row{display:grid;grid-template-columns:6.4em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.sdt-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;
+  background:color-mix(in srgb,var(--k,#5C6366) 15%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sdt-line{white-space:normal}
+.sdt-line small,.sdt-fin small{font:400 .8em 'Atkinson Hyperlegible',sans-serif;color:#5C6366}
+.sdt-vis,.sdt-fin{display:block}
+.sdt-vis{margin:.15em 0 .3em}
+.sdt-vis .sdt-g{width:min(100%,17em)}
+.sdt-fin .ws-m{font-size:1.08em;font-weight:700;color:var(--sd-ok)}
+html.dark .ws-preview--online .sdt-chip{background:color-mix(in srgb,var(--k) 18%,#1e293b)}
+html.dark .ws-preview--online .sdt-line small{color:#A9B4BC}
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+@media print{
+  .sdv{display:none}
+  #ws-print-root .ws-qs .sdt-g{width:58mm}
+  #ws-print-root .sdt-vis .sdt-g{width:56mm}
+  #ws-print-root .sdt-tri{width:16mm}
+}
+
+/* ── hero: a car on a road, timed, then s = d ÷ t ── */
+.sdv{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--d:#1F6FB2;--t:#D9480F;--s:#C2255C;--road:#5C6670;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(31,111,178,.2);box-shadow:0 10px 30px rgba(31,111,178,.12)}
+html.dark .sdv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--d:#8CBDEB;--t:#FFA472;--s:#F39AC4;--road:#94A3B8;border-color:#334155;box-shadow:none}
+.sdv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.sdv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--d);background:color-mix(in srgb,var(--d) 13%,transparent);padding:5px 9px;border-radius:999px}
+.sdv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.sdv-svg{display:block;width:100%;height:auto;max-height:280px;overflow:visible}
+.sdv-road{fill:color-mix(in srgb,var(--road) 22%,transparent)}
+.sdv-dash{stroke:var(--road);stroke-width:2;stroke-dasharray:10 8}
+.sdv-tick{stroke:var(--ink);stroke-width:1.6}
+.sdv-n{font:700 11px 'Atkinson Hyperlegible',sans-serif;fill:var(--ink);text-anchor:middle;opacity:.75}
+.sdv-dl{stroke:var(--d);stroke-width:3;stroke-linecap:round}
+.sdv-dt{font:800 14px 'Atkinson Hyperlegible',sans-serif;fill:var(--d);text-anchor:middle}
+.sdv-car{transition:transform 2.2s cubic-bezier(.4,0,.6,1)}
+.sdv-js .sdv-car:not(.on){transform:translateX(-300px)}
+.sdv-cb{fill:#E8590C;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}.sdv-cw{fill:#E6F4FA;stroke:var(--ink);stroke-width:1}.sdv-ct{fill:#2B3236;stroke:#fff;stroke-width:1.5}
+.sdv-sw circle{fill:#fff;stroke:var(--t);stroke-width:3}.sdv-sw path{stroke:var(--t);stroke-width:3;stroke-linecap:round;fill:none}
+.sdv-swt{font:800 15px 'Atkinson Hyperlegible',sans-serif;fill:var(--t)}
+.sdv-eq{font:700 21px 'Fraunces',Georgia,serif;fill:var(--ink)}
+.sdv-ed{fill:var(--d)}.sdv-et{fill:var(--t)}.sdv-es{fill:var(--s)}
+.sdv-trp{fill:color-mix(in srgb,var(--s) 10%,transparent);stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
+.sdv-trl{fill:none;stroke:var(--ink);stroke-width:2}
+.sdv-trt{font:italic 700 19px 'Fraunces',Georgia,serif;text-anchor:middle}
+.sdv-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.sdv-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--d)}
+.sdv-kt{background:var(--t)}.sdv-ks{background:var(--s)}
+html.dark .sdv-k{color:#141c26}
+.sdv-cd{color:var(--d)}.sdv-ct2{color:var(--t)}.sdv-cs{color:var(--s)}
+.sdv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.sdv-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.sdv-btn:hover{border-color:var(--d)}
+.sdv-btn:focus-visible{outline:3px solid var(--d);outline-offset:2px}
+.sdv-btn--go{margin-left:auto;background:var(--d);border-color:var(--d);color:#fff}
+html.dark .sdv-btn--go{color:#141c26}
+.sdv:not(.sdv-js) [data-cap]:not([data-cap="3"]){display:none}
+.sdv-js [data-at]{opacity:0;transition:opacity .4s ease}
+.sdv-js .on{opacity:1}
+.sdv-js .sdv-car{opacity:1}
+.sdv-js [data-cap]{display:none}
+.sdv-js [data-cap].on{display:inline}
+.sdv-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.sdv *{transition:none!important;animation:none!important}}

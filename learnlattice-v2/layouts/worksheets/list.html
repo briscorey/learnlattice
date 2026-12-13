@@ -10,7 +10,7 @@
 {{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/maths-hub.css" "/css/maths-hub.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-generator.css" "/css/worksheet-generator.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-offers.css" "/css/worksheet-offers.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/ws-finder.css" "/css/ws-finder.css" }}">{{ end }}
 {{ define "main" }}
 {{- $B := site.Data.worksheet_branches -}}
-{{- $sub := partial "worksheets/subject.html" (.Params.subject | default "maths") -}}
+{{- $sub := partial "worksheets/subject.html" (.Params.ws_subject | default "maths") -}}
 {{- $sci := eq $sub.key "science" -}}
 {{- $other := partial "worksheets/subject.html" $sub.other -}}
 {{- $branches := partial "worksheets/branches.html" $sub.key -}}
