@@ -195,6 +195,9 @@ jobs:
       - name: Balancing chemical equations generator tests
         if: always()
         run: node tests/worksheets-balancing-equations.test.js
+      - name: Processing data generator tests (science)
+        if: always()
+        run: node tests/worksheets-processing-data.test.js
 
       - name: Set up Hugo 0.142.0 extended (same as the site)
         uses: peaceiris/actions-hugo@v3
