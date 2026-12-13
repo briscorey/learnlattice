@@ -43,7 +43,6 @@ function bohr(Z,Nn,ne,c,hide){
   var lab=`Bohr diagram${c?' of an ion':''}: ${sh.length} shell${sh.length>1?'s':''} holding ${sh.join(', ')} electron${ne>1?'s':''}`;
   return `<svg class="wat-bohr" viewBox="${-W-3} ${-rm-(c?12:3)} ${2*W+6+(c?16:0)} ${2*rm+(c?15:6)}" style="--r:${W}" data-arr="${sh.join(',')}" role="img" aria-label="${lab}">${s}</svg>`;
 }
-// a nucleus as a grid of particles: protons first (red), then neutrons (amber)
 function nucleons(Z,Nn,cap0){
   var t=Z+Nn,per=t>40?10:t>16?8:6,s='';
   for(var i=0;i<t;i++) s+=`<circle class="${i<Z?'wat-dp':'wat-dn'}" cx="${6+i%per*9}" cy="${6+Math.floor(i/per)*9}" r="3.7"/>`;
@@ -125,7 +124,7 @@ function make(z){
   if(!T) return null;
   if(at==null) at=ans==='cnt'?cntT(A):ans==='el'?`${cap(nm(A))} (${sym(A)})`:ans==='arr'?arrT(A):ans==='gp'?`group ${A[0]}, period ${A[1]}`:ans==='two'?`${A[0]} and ${pl(A[1],'neutron')}`:String(A);
   if(ah==null) ah=ans==='cnt'?cntH(A):ans==='two'?`${N(A[0])} and ${N(A[1])} neutron${A[1]===1?'':'s'}`:ans==='arr'?`<span class="wat-arr">${A.map(E).join(',')}</span>`:at;
-  Object.assign(q,{answer:A,ans,text:T,html:`<span class="ws-m wat-q">${H||T}</span>`,steps:st,answerText:at,answerHtml:`<span class="ws-m wat-a">${ah}</span>`});
+  Object.assign(q,{answer:A,ans,text:T,html:`<span class="ws-m wat-q">${H||T.replace(/[A-Za-z]+-\d+/g,'<span class="wat-nw">$&</span>')}</span>`,steps:st,answerText:at,answerHtml:`<span class="ws-m wat-a">${ah}</span>`});
   q.check=s=>check(q,s);
   return q;
 }
@@ -229,7 +228,6 @@ function check(q,s0){
   if(A===q.A-q.Z) return no('wrong','Neutrons = mass number − atomic number (top number − bottom number).');
   return no('wrong','In an atom the protons, and the electrons, both equal the atomic number (the bottom number).');
 }
-// ── levels ──
 const W=(w,mk)=>({w,make:mk}),Z20=r=>r.int(1,20);
 var levels={
   bronze:{label:'Bronze',templates:[

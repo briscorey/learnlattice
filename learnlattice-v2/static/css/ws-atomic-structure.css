@@ -11,12 +11,13 @@ html.dark .ws-preview--online{--at-p:#FF8A8F;--at-n:#F5B84A;--at-nt:#F5B84A;--at
 /* ── particles, nuclide notation ── */
 .wat-p{color:var(--at-p)}.wat-n{color:var(--at-nt)}.wat-e{color:var(--at-e)}
 .wat-q{white-space:normal;line-height:1.55}
-.wat-nuc{display:inline-flex;align-items:center;white-space:nowrap;font-family:'Fraunces',Georgia,serif}
-.wat-ms{display:inline-flex;flex-direction:column;align-items:flex-end;font:700 .62em/1.02 'Atkinson Hyperlegible',sans-serif;margin-right:.08em}
+.wat-nw{white-space:nowrap}
+.wat-nuc{display:inline;white-space:nowrap;font-family:'Fraunces',Georgia,serif}
+.wat-ms{display:inline-flex;flex-direction:column;align-items:flex-end;vertical-align:.9em;font:700 .62em/1.02 'Atkinson Hyperlegible',sans-serif;margin-right:.08em}
 .wat-ms sup,.wat-ms sub{vertical-align:baseline;font-size:1em;line-height:1.02}
 .wat-ms sup{color:var(--at-ink)}.wat-ms sub{color:var(--at-p)}
 .wat-sym{font-weight:700;font-size:1.08em}
-.wat-ch{align-self:flex-start;font:700 .62em/1 'Atkinson Hyperlegible',sans-serif;color:var(--at-t);margin-left:.05em;vertical-align:baseline}
+.wat-nuc .wat-ch{position:relative;top:-.62em;font:700 .62em/0 'Atkinson Hyperlegible',sans-serif;color:var(--at-t);margin-left:.04em;vertical-align:baseline}
 .wat-a{font-weight:700;color:var(--at-ok)}
 .wat-pc{display:inline-block;margin:.08em 0;padding:0 .45em;border-radius:.5em;font-weight:700;white-space:nowrap;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .wat-cp{background:var(--at-p)}.wat-cn{background:var(--at-n);color:#2A1A00}.wat-ce{background:var(--at-e)}
