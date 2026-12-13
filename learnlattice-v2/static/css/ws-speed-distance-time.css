@@ -96,7 +96,7 @@ html.dark .sdv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--d:#8CBDEB;--t:#FFA472;-
 .sdv-cb{fill:#E8590C;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}.sdv-cw{fill:#E6F4FA;stroke:var(--ink);stroke-width:1}.sdv-ct{fill:#2B3236;stroke:#fff;stroke-width:1.5}
 .sdv-sw circle{fill:#fff;stroke:var(--t);stroke-width:3}.sdv-sw path{stroke:var(--t);stroke-width:3;stroke-linecap:round;fill:none}
 .sdv-swt{font:800 15px 'Atkinson Hyperlegible',sans-serif;fill:var(--t)}
-.sdv-eq{font:700 21px 'Fraunces',Georgia,serif;fill:var(--ink)}
+.sdv-eq{font:700 18px 'Fraunces',Georgia,serif;fill:var(--ink)}
 .sdv-ed{fill:var(--d)}.sdv-et{fill:var(--t)}.sdv-es{fill:var(--s)}
 .sdv-trp{fill:color-mix(in srgb,var(--s) 10%,transparent);stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
 .sdv-trl{fill:none;stroke:var(--ink);stroke-width:2}
@@ -120,3 +120,4 @@ html.dark .sdv-btn--go{color:#141c26}
 .sdv-js [data-cap].on{display:inline}
 .sdv-nt *{transition:none!important}
 @media (prefers-reduced-motion:reduce){.sdv *{transition:none!important;animation:none!important}}
+html.dark .ws-preview--online .sdt-veh .vt-o{stroke:#CBD5E1}html.dark .ws-preview--online .sdt-veh .vt{stroke:#0f172a}

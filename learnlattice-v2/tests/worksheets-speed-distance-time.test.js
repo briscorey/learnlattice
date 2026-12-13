@@ -138,6 +138,7 @@ for (const lv of LV) {
       const all = [q.text, q.html, q.answerHtml, q.answerText, ...q.steps.map(x => x.html)].join(' ');
       ok(!/NaN|undefined|Infinity|null|-0\b|\[object/.test(strip(all)), 'garbage: ' + strip(all).slice(0, 200));
       ok(q.unitGuard === true, 'unitGuard: units.js must leave ' + q.k + ' alone');
+      ok(!/\d\.\d{4,}/.test(strip(all)), 'long decimal: ' + strip(all).slice(0, 200));
       let r;
       try { r = solve(q); } catch (e) { ok(false, 'unreadable: ' + q.text + ' (' + e.message + ')'); continue; }
       // the answer

@@ -134,8 +134,7 @@
   {{- /* cross-link to the other subject's hub */}}
   {{- $on := len (where (partial "worksheets/skills.html" $other.key) "status" "live") }}
   {{- if $on }}
-  <a class="wsf-other b-{{ if $sci }}algebra{{ else }}science{{ end }}" href="{{ $other.hub }}">
-    <span class="wsf-other-ic" aria-hidden="true">{{ partial "worksheets/icon.html" (dict "id" (cond $sci "algebra" "flask")) }}</span>
+  <a class="wsf-other wsf-other--{{ $other.key }}" href="{{ $other.hub }}">
     <span class="wsf-other-t"><b>{{ $other.title }}</b><small>{{ $on }} free generator{{ if ne $on 1 }}s{{ end }} for {{ if $sci }}number, algebra, geometry and statistics{{ else }}physics, chemistry, biology and science skills{{ end }}</small></span>
     <span class="wsf-other-go" aria-hidden="true">→</span>
   </a>

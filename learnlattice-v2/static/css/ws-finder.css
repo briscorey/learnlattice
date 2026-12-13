@@ -178,12 +178,13 @@ html.dark .wsf-chip .wsf-ic{color:#141c26}
 .wsf-shelf-empty{margin:0 2px;color:var(--mh-muted)}
 
 /* ── The other hub (maths <-> science), one slim link ── */
-.wsf-other{display:flex;align-items:center;gap:14px;margin:26px 0 0;padding:12px 18px 12px 12px;border-radius:20px;color:var(--mh-ink);text-decoration:none;
+.wsf-other{display:flex;align-items:center;gap:16px;margin:26px 0 0;padding:14px 18px 14px 14px;border-radius:20px;color:var(--mh-ink);text-decoration:none;
   background:linear-gradient(100deg,var(--cw),var(--mh-card) 70%);border:1.5px solid color-mix(in srgb,var(--c) 30%,transparent);transition:border-color .15s,transform .15s}
 .wsf-other:hover,.wsf-other:focus-visible{border-color:var(--c);transform:translateY(-2px);outline:none}
 .wsf-other:focus-visible{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent)}
-.wsf-other-ic{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;background:var(--c);color:#fff}
-html.dark .wsf-other-ic{color:#141c26}
+.wsf-other::before{content:"";flex:none;width:14px;height:14px;margin-left:6px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px var(--cw)}
+.wsf-other--maths{--c:#7B3FBF;--cw:#EFE6FB}.wsf-other--science{--c:var(--sk);--cw:var(--sk-w)}
+html.dark .wsf-other--maths{--c:#C4A3F0;--cw:rgba(196,163,240,.14)}
 .wsf-other-t{display:grid;gap:2px;min-width:0;flex:1}
 .wsf-other-t b{font:700 18px/1.2 'Fraunces','Fraunces Fallback',serif}
 .wsf-other-t small{font-size:14px;color:var(--mh-muted)}

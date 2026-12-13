@@ -90,7 +90,7 @@ function make(z){
     if(z.ask==='d'){A=d3;AU='km';x=`${W0} at an average speed of ${qty(s3,'km/h')} for ${nT(m)} minutes. How far does ${The(w)} travel, in kilometres?`;
       P(cv,Fm(cD('distance'),cS('speed'),cT('time'),'×'),R('n','substitute',`distance = ${Sp(s3,'km/h')} × ${ht}`),R('a','answer',D(d3,'km')));al=[qm(s3,m),qm(s3,qd(m,Q(100)))];}
     else{A=s3;AU='km/h';x=`${W0} ${qty(d3,'km')} in ${nT(m)} minutes. Work out the average speed in km/h.`;
-      P(cv,Fm('speed',cD('distance'),cT('time'),'÷'),R('n','substitute',`speed = ${D(d3,'km')} ÷ ${ht}`),R('a','answer',`${Sp(s3,'km/h')} <small>(check: in 1 hour, ${60/z.m} × ${nT(d3)} km = ${nT(s3)} km)</small>`));al=[qd(d3,m),qd(d3,qd(m,Q(100)))];}
+      P(cv,Fm('speed',cD('distance'),cT('time'),'÷'),R('n','substitute',`speed = ${D(d3,'km')} ÷ ${ht}`),R('a','answer',`${Sp(s3,'km/h')}${60%z.m?'':` <small>(check: in 1 hour, ${60/z.m} × ${nT(d3)} km = ${nT(s3)} km)</small>`}`));al=[qd(d3,m),qd(d3,qd(m,Q(100)))];}
   } else if(k==='cv'){ // km/h and m/s
     var ms=F(z.ms),kh=qm(ms,Q(18,5)),to=z.to==='ms',a=to?kh:ms,au=to?'km/h':'m/s';Object.assign(q,{ms,kh,to:z.to});A=to?ms:kh;AU=to?'m/s':'km/h';
     x=w?`${W0} at ${qty(a,au)}. Convert this speed to ${AU}.`:`Convert ${qty(a,au)} to ${AU}.`;
@@ -199,7 +199,7 @@ var levels={
     W(3,r=>{var n=r.int(3,4),z=gj(r,n,r.int(0,n-1),'gs');if(!z) return null;var S=secs(z.J),i=r.pick(S.map((s,i)=>i).filter(i=>S[i].dd[0]));z.sec=i;return nice(spd(z.J,S[i]))?z:null;}),
     W(2,r=>gj(r,3,r.int(1,2),'gst')),
     W(2,r=>{var n=r.int(3,4),z=gj(r,n,r.int(0,n-1),'gf');if(!z) return null;var v=secs(z.J).map(s=>spd(z.J,s)),mx=Math.max(...v.map(qv));return v.filter(x=>qv(x)===mx).length===1&&v.every(nice)?z:null;}),
-    W(3,r=>{var z=gj(r,3,r.int(0,2),'ga'),e=z&&z.J.pts[3];return z&&nice(qd(qm(F(e[1]),Q(z.J.tu==='min'?60:1)),F(e[0])))?z:null;}),
+    W(3,r=>{var z=gj(r,3,r.int(0,1),'ga'),e=z&&z.J.pts[3];return z&&nice(qd(qm(F(e[1]),Q(z.J.tu==='min'?60:1)),F(e[0])))?z:null;}),
     W(2,r=>{var u=r()<0.5?'h':'min',o=pickWho(r,'kmh'),legs=[],TD=Q(0),TT=Q(0),i,t,d;if(o.w===WHO.plane) return null;
       for(i=0;i<3;i++){t=i===1?(u==='h'?Q(r.int(1,3),2):Q(r.pick([10,15,20,30]))):u==='h'?Q(r.int(1,6),2):Q(r.pick([10,15,20,30,40,45,60]));
         d=i===1?Q(0):qm(Q(o.s+r.int(-2,2)*(o.s>40?5:2)),u==='h'?t:qd(t,Q(60)));if(i!==1&&(!nice(d)||qv(d)<1)) return null;legs.push({d,t});TD=qa(TD,d);TT=qa(TT,t);}
