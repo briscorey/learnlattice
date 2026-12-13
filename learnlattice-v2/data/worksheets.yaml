@@ -169,6 +169,21 @@ skills:
     blurb: "From x² + 5x + 6 = 0 to completing the square and projectile problems: area models, the formula in colour and every parabola drawn."
     sample: "x² + 5x + 6 = 0, so x = −2 or x = −3"
     levels: ["Standard: factorise, x² = k", "Standard to Extended: a ≠ 1, the formula, rearrange", "Extended: complete the square, discriminant, problems"]
+  # Grade 10 batch: simultaneous equations (bronze and silver MYP Standard, gold MYP Extended).
+  - id: simultaneous-equations
+    title: Simultaneous equations
+    short: "Simultaneous equations"
+    status: live
+    url: /worksheets/algebra/simultaneous-equations/
+    branch: Algebra
+    topic: "Equations and inequalities"
+    icon: intersect
+    job: "solve two equations together"
+    grades: "Grades 8–10"
+    tags: ["MYP Years 4–5 (Standard; gold Extended)", "IGCSE 0580", "GCSE Higher", "Common Core HSA-REI.C.6, C.7"]
+    blurb: "Elimination, substitution, graphs and contexts, then a line meeting a parabola or a circle: equation ① blue, ② orange, the crossing points purple."
+    sample: "3x + 2y = 16, x + 2y = 8: x = 4, y = 2"
+    levels: ["Standard: add or subtract, substitute y = …", "Standard: multiply first, fractions, graphs, contexts", "Extended: line and curve, b² − 4ac, word problems"]
   - id: mixed
     title: Mixed algebra practice
     short: "Mixed algebra"

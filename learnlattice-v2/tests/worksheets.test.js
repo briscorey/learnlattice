@@ -260,6 +260,10 @@ SKILL_KB['quadratics.js'] = 36;
 // trigonometry.js covers three topics (SOH CAH TOA with contexts, sine and cosine rules, bearings and the ambiguous case),
 // each drawn to scale; tests/worksheets-trigonometry.test.js holds it to 32 KB.
 SKILL_KB['trigonometry.js'] = 32;
+// simultaneous-equations.js draws every graph to scale (lines, parabolas as exact Bézier pieces, circles, xy = k), reads
+// exact answers (fractions and surds, one or two pairs in any order), forms equations from contexts, and builds the online
+// x and y boxes; tests/worksheets-simultaneous-equations.test.js holds it to 32 KB too.
+SKILL_KB['simultaneous-equations.js'] = 32;
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);

@@ -1,0 +1,130 @@
+/* Simultaneous equations generator (/worksheets/algebra/simultaneous-equations/ and its online page). Loaded only there,
+   after worksheet-generator.css. Equation ① is blue and ② orange everywhere (question, worked steps, graph lines), the
+   crossing points purple; graphs drawn to scale (static/js/worksheets/simultaneous-equations.js); the online x and y
+   boxes; the animated hero (layouts/partials/worksheets/visual-simultaneous-equations.html). Colours live on :root so
+   printed sheets keep them. */
+:root{--ss-1:#1F6FB2;--ss-2:#D9480F;--ss-p:#7B3FBF;--ss-o:#9C36B5;--ss-x:#0C8599;--ss-s:#C2255C;--ss-k:#2E7A4C;--ss-m:#A16207;
+  --ss-grid:#DCE3E6;--ss-ax:#1F2A2E;--ss-lab:#5C6366;--ss-paper:#fff}
+html.dark .ws-preview--online{--ss-1:#8CBDEB;--ss-2:#FFA472;--ss-p:#C4A3F0;--ss-o:#E599F7;--ss-x:#66D9E8;--ss-s:#F39AC4;--ss-k:#8FD1A8;--ss-m:#F2C14E;
+  --ss-grid:#334155;--ss-ax:#E8EEF4;--ss-lab:#A9B4BC;--ss-paper:#1e293b}
+.wss-r1{--k:var(--ss-1)}.wss-r2{--k:var(--ss-2)}.wss-ro{--k:var(--ss-o)}.wss-rx{--k:var(--ss-x)}.wss-rs{--k:var(--ss-s)}.wss-rk{--k:var(--ss-k)}.wss-rm{--k:var(--ss-m)}.wss-rp{--k:var(--ss-p)}
+
+/* ── equations: ① blue, ② orange; a system is stacked behind a brace ── */
+.wss-q{white-space:normal;line-height:1.45}
+.wss-wp{display:block;max-width:44em}
+.wss-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wss-e{font-weight:700;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wss-c1{color:var(--ss-1)}.wss-c2{color:var(--ss-2)}
+.wss-sys{display:inline-flex;flex-direction:column;gap:.12em;margin:.25em 0 0 .2em;padding:.05em 0 .05em .55em;border-left:.16em solid #9AA5A8;border-radius:.5em 0 0 .5em;vertical-align:middle}
+.wss-sys .wss-e{display:block}
+.wss-sys .wss-c1::before,.wss-sys .wss-c2::before{display:inline-block;width:1.2em;margin-right:.3em;font-size:.82em;font-family:'Atkinson Hyperlegible',sans-serif;opacity:.85}
+.wss-sys .wss-c1::before{content:'①'}.wss-sys .wss-c2::before{content:'②'}
+.wss-f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.84em;line-height:1.05;margin:0 .1em;font-style:normal}
+.wss-f i{font-style:normal;padding:0 .18em}
+.wss-f i:first-child{border-bottom:.09em solid currentColor}
+.wss-rad{border-top:.08em solid currentColor;padding:0 .08em;margin-left:-.05em}
+.ws-key .wss-a,.wss-a{color:var(--ss-k);font-weight:700}
+.ws-key:has(.wss-a){grid-template-columns:1fr 1fr}
+.ws-key .wss-a{white-space:normal}
+.wss-or{font:700 .8em 'Atkinson Hyperlegible',sans-serif;color:var(--ss-lab);margin:0 .25em}
+
+/* ── the grid ── */
+.wss-g{display:block;width:min(100%,var(--w,240px));height:auto;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wss-gl{stroke:var(--ss-grid);stroke-width:1}
+.wss-ax{stroke:var(--ss-ax);stroke-width:1.6;stroke-linecap:round}
+.wss-al{font:italic 700 12px 'Fraunces',Georgia,serif;fill:var(--ss-ax)}
+.wss-nx,.wss-ny{font-size:8.5px;font-weight:700;fill:var(--ss-lab)}
+.wss-nx{text-anchor:middle}.wss-ny{text-anchor:end}
+.wss-ln{fill:none;stroke-width:2.6;stroke-linecap:round}
+.wss-k1{stroke:var(--ss-1)}.wss-k2{stroke:var(--ss-2);stroke-dasharray:7 4}
+.wss-pt{fill:var(--ss-p);stroke:var(--ss-paper);stroke-width:1.6}
+.wss-pl{font:800 10.5px 'Atkinson Hyperlegible',sans-serif;fill:var(--ss-p);paint-order:stroke;stroke:var(--ss-paper);stroke-width:3px}
+@media screen and (prefers-reduced-motion:no-preference){
+  .wss-vis .wss-ln{stroke-dasharray:700;animation:wss-draw 1.2s .1s both ease-out}
+  .wss-vis .wss-k2{animation-delay:.5s}
+  .wss-vis .wss-pt,.wss-vis .wss-pl{animation:wss-pop .4s 1.3s both ease-out}
+}
+@keyframes wss-draw{from{stroke-dashoffset:700}}
+@keyframes wss-pop{from{opacity:0}}
+
+/* ── worksheet: questions with a grid or a system get their own height ── */
+.ws-qs:has(.wss-g),.ws-qs:has(.wss-sys),.ws-qs:has(.wss-wp){grid-auto-rows:auto}
+.ws-qs .wss-g{width:9em;margin:.35em 0 .1em}
+.ws-qs .wss-wp{font-size:.92em}
+.ws-oq .wss-g{width:min(100%,260px);margin-top:8px}
+.ws-oq .wss-q{font-size:18px}
+.ws-oq .wss-sys{font-size:19px}
+.ws-sol-q .wss-g{display:none}
+.ws-sol-q .wss-wp{font-size:.92em}
+
+/* ── worked solutions: a chip per step ── */
+.ws-sols ul:has(.wss-row){padding-left:1.1em;gap:.34em}
+.wss-row{display:grid;grid-template-columns:6.2em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wss-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;
+  background:color-mix(in srgb,var(--k,#5C6366) 15%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wss-line{white-space:normal}
+.wss-line small{font-family:'Atkinson Hyperlegible',sans-serif;color:#5C6366;font-size:.8em}
+.wss-vis,.wss-fin{display:block}
+.wss-vis{margin:.15em 0 .3em}
+.wss-vis .wss-g{width:min(100%,15em)}
+.wss-fin .ws-m{font-size:1.08em;font-weight:700;color:var(--ss-k)}
+.wss-fin small{font:400 .78em 'Atkinson Hyperlegible',sans-serif;color:#5C6366}
+html.dark .ws-preview--online .wss-chip{background:color-mix(in srgb,var(--k) 18%,#1e293b)}
+html.dark .ws-preview--online .wss-line small,html.dark .ws-preview--online .wss-fin small{color:#A9B4BC}
+
+/* ── online: x and y boxes (a row per pair); the engine's own answer field stays hidden and is filled from them ── */
+.ws-oq li:has(.wss-in)>input,.ws-oq li:has(.wss-in) .ws-echo{display:none}
+.ws-oq li:has(.wss-in) .ws-oq-in{flex-wrap:wrap;align-items:center}
+.wss-bx{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.wss-pair{display:inline-flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.wss-pair>b{font:700 14px 'Atkinson Hyperlegible',sans-serif;color:var(--mh-mute,#5C6366);min-width:1.2em}
+.wss-pair label{display:inline-flex;align-items:center;gap:6px;font:700 19px 'Fraunces',Georgia,serif;color:var(--mh-ink)}
+.ws-oq input.wss-in{flex:none;width:5.2em;min-height:44px;height:44px;padding:4px 8px;text-align:center;font:700 18px/1 'Atkinson Hyperlegible',sans-serif;border-radius:10px}
+.ws-oq>li.is-right input.wss-in{border-color:var(--ok);background:transparent}
+
+/* ── print ── */
+@media print{
+  .wsq-sim{display:none}
+  #ws-print-root .ws-qs .wss-g{float:right;width:30mm;margin:0 0 0 2mm}
+  #ws-print-root .wss-vis .wss-g{width:44mm}
+  #ws-print-root .ws-key:has(.wss-a){grid-template-columns:1fr 1fr}
+  #ws-print-root .ws-qs:has(.wss-g) li{padding-bottom:3pt}
+}
+
+/* ── hero: x + y = 7 and x − y = 1, added, then the crossing point (4, 3) ── */
+.wsq-sim{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--e1:#1F6FB2;--e2:#D9480F;--p:#7B3FBF;--g:#DCE3E6;--ok:#2E7A4C;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(123,63,191,.2);box-shadow:0 10px 30px rgba(123,63,191,.12)}
+html.dark .wsq-sim{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--e1:#8CBDEB;--e2:#FFA472;--p:#C4A3F0;--g:#334155;--ok:#8FD1A8;border-color:#334155;box-shadow:none}
+.wsq-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wsq-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--p);background:color-mix(in srgb,var(--p) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wsq-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wsq-svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}
+.wsq-g{stroke:var(--g);stroke-width:1}
+.wsq-ax{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.wsq-n{font:700 10px 'Atkinson Hyperlegible',sans-serif;fill:var(--ink);opacity:.7;text-anchor:middle}
+.wsq-l1,.wsq-l2{stroke-width:4;stroke-linecap:round;stroke-dasharray:330;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s ease-out}
+.wsq-l1{stroke:var(--e1)}.wsq-l2{stroke:var(--e2)}
+.wsq-js .wsq-l1:not(.on),.wsq-js .wsq-l2:not(.on){stroke-dashoffset:330}
+.wsq-pt{fill:var(--p);stroke:#fff;stroke-width:2}
+.wsq-pl{font:800 15px 'Atkinson Hyperlegible',sans-serif;fill:var(--p)}
+.wsq-eq{font:700 19px 'Fraunces',Georgia,serif;fill:var(--ink)}
+.wsq-e1{fill:var(--e1)}.wsq-e2{fill:var(--e2)}.wsq-ep{fill:var(--p)}.wsq-ok{fill:var(--ok)}
+.wsq-bar{stroke:var(--ink);stroke-width:2;opacity:.5}
+.wsq-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wsq-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--p)}
+.wsq-k1{background:var(--e1)}.wsq-k2{background:var(--e2)}
+html.dark .wsq-k{color:#141c26}
+.wsq-c1{color:var(--e1)}.wsq-c2{color:var(--e2)}.wsq-cp{color:var(--p)}
+.wsq-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wsq-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wsq-btn:hover{border-color:var(--p)}
+.wsq-btn:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.wsq-btn--go{margin-left:auto;background:var(--p);border-color:var(--p);color:#fff}
+html.dark .wsq-btn--go{color:#141c26}
+.wsq-sim:not(.wsq-js) [data-cap]:not([data-cap="3"]){display:none}
+.wsq-js [data-at]{opacity:0;transition:opacity .4s ease,stroke-dashoffset 1s ease-out}
+.wsq-js .on{opacity:1}
+.wsq-js [data-cap]{display:none}
+.wsq-js [data-cap].on{display:inline}
+.wsq-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wsq-sim *{transition:none!important;animation:none!important}}
