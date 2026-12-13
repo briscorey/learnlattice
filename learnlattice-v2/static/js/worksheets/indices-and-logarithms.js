@@ -104,21 +104,20 @@ function make(z){
       if(!neg&&ks(R).some(x=>R.v[x][0]<0)) G('n','negative power',ks(R).filter(x=>R.v[x][0]<0).map(x=>`${Pw(V(x),R.v[x])} = ${FR(1,Pw(V(x),X.neg(R.v[x])))}`).join(', '));
       A=R;ans='mono';ah=ma(R);}
     Object.assign(q,{o,P,Q,e:e3,z});}
-  else if(k==='fe'){var B2=F(z.p,z.r),d2=z.d,n2=z.n,Bv=rp(B2,d2),rt=B2,Pv=rp(B2,ab(n2));A=rp(B2,n2);if(!A||gcd(ab(n2),d2)!==1||d2<2||ab(A[0])>1000||A[1]>1000) return null;
-    var bh=nb(Bv);h=`Evaluate ${bh}${S([n2,d2])}.`;ans='num';
-    if(n2<0) G('n','negative power',`${bh}${S([n2,d2])} = ${FR(1,bh+S([-n2,d2]))} <small>(deal with the minus last: one over)</small>`);
-    G('r','root',`the bottom of the index is ${d2}: ${RT(d2)}${bh} = ${nh(rt)}`);
-    if(ab(n2)>1) G('p','power',`the top of the index is ${ab(n2)}: ${Pw(nb(rt),ab(n2))} = ${nh(Pv)}`);
-    if(n2<0) G('n','one over',`${FR(1,nb(Pv))} = ${nh(A)}`);
+  else if(k==='fe'){var B2=F(z.p,z.r),d2=z.d,n2=z.n,Bv=rp(B2,d2);A=rp(B2,n2);if(!A||gcd(ab(n2),d2)!==1||d2<2||ab(A[0])>1000||A[1]>1000) return null;
+    var bh=nb(Bv),iv=[Bv[1],Bv[0]],fb=n2<0?nb(iv):bh,rt=n2<0?[B2[1],B2[0]]:B2;h=`Evaluate ${bh}${S([n2,d2])}.`;ans='num';
+    if(n2<0) G('n','negative power',`flip the base: ${bh}${S([n2,d2])} = ${fb}${S([-n2,d2])}`);
+    G('r','root',`the bottom of the index is ${d2}: ${RT(d2)}${fb} = ${nh(rt)}`);
+    if(ab(n2)>1) G('p','power',`the top of the index is ${ab(n2)}: ${Pw(nb(rt),ab(n2))} = ${nh(A)}`);
     ah=nh(A);st.push(fin(`${bh}${S([n2,d2])} = ${ah}`));Object.assign(q,{B:Bv,d:d2,n:n2});}
   else if(k==='eq'){var c=z.c,m3=z.m,a3=z.a,b3=z.b,n3=z.n,Bb=c**m3,Rv=rp(c,n3);A=F(n3-m3*b3,m3*a3);
-    if(Bb>1000||!Rv||X.eq(Rv,[Bb,1])&&!b3||val(Rv)>1000||Rv[1]>1000||m3*b3===n3&&!b3) return null;
+    if(Bb>1000||!Rv||X.eq(Rv,[Bb,1])||val(Rv)>1000||Rv[1]>1000||m3*b3===n3&&!b3) return null;
     var ex=(a3>1?a3:'')+V('x')+(b3?` ${b3<0?M:'+'} ${ab(b3)}`:''),exm=(m3*a3>1?m3*a3:'')+V('x')+(b3?` ${b3<0?M:'+'} ${ab(m3*b3)}`:'');
     h=`Solve ${Bb}${S(ex)} = ${nh(Rv)}.`;ans='x';
     G('b','same base',[m3>1?`${Bb} = ${Pw(c,m3)}`:'',`${nh(Rv)} = ${Pw(c,n3)}`].filter(x=>x).join(' and '));
     if(m3>1) G('p','multiply the powers',`(${Pw(c,m3)})${S(ex)} = ${b3||a3>1?c+S(m3+'('+ex+')')+' = ':''}${c}${S(exm)}`);
     G('b','match the powers',`${c}${S(exm)} = ${Pw(c,n3)}, so ${exm} = ${dn(n3)}`);
-    if(b3||m3*a3>1) G('c','solve',(b3?`${(m3*a3>1?m3*a3:'')+V('x')} = ${dn(n3)} ${b3<0?'+':M} ${ab(m3*b3)} = ${dn(n3-m3*b3)}`:'')+(m3*a3>1?`${b3?', ':''}${V('x')} = ${FR(dn(n3-m3*b3),m3*a3)}`:''));
+    if(b3||m3*a3>1) G('c','solve',(b3?`${(m3*a3>1?m3*a3:'')+V('x')} = ${dn(n3)} ${b3<0?'+':M} ${ab(m3*b3)} = ${dn(n3-m3*b3)}`:'')+(m3*a3>1?`${b3?', so ':''}${V('x')} = ${nh(A)}`:''));
     ah=`${V('x')} = ${nh(A)}`;Object.assign(q,{c,m:m3,a:a3,b:b3,n:n3,B:Bb,R:Rv});}
   else if(k==='cv'){var b4=z.b,e4=F(z.n),x4=rp(b4,e4);if(!x4||val(x4)>1e5||x4[1]>1e5) return null;
     var ix=`${Pw(b4,e4)} = ${nh(x4)}`,lg=`log<sub>${b4}</sub>${x4[1]>1?'('+nh(x4)+')':' '+nh(x4)} = ${nh(e4)}`;
