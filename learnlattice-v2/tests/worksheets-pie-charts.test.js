@@ -112,7 +112,7 @@ function pies(h) {
       return { c: +m[1], cls: m[2], a0, a, large: m[5] === '1', r0: Math.hypot(+m[3] - 86, +m[4] - 86), r1: Math.hypot(+m[6] - 86, +m[7] - 86) };
     });
     const labels = [...s.matchAll(/<text class="wpc-t[^"]*" x="[\d.]+" y="[\d.]+" dy="\.35em">([^<]+)<\/text>/g)].map(m => m[1]);
-    const ra = (s.match(/class="wpc-ra"/g) || []).length;
+    const ra = (s.match(/class="wpc-rt"/g) || []).length;
     return { sec, labels, ra };
   });
 }
@@ -310,7 +310,7 @@ for (let i = 0; i < 4000; i++) {
 
 // ── 4. small, private, offline ──
 const src = fs.readFileSync(path.join(DIR, 'pie-charts.js'), 'utf8'), bytes = Buffer.byteLength(src);
-ok(bytes <= 20 * 1024, `size: pie-charts.js is ${bytes} bytes (budget 20 KB)`);
+ok(bytes <= 16 * 1024, `size: pie-charts.js is ${bytes} bytes (budget 16 KB, as tests/worksheets.test.js)`);
 for (const bad of ['localStorage', 'sessionStorage', 'document.cookie', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'indexedDB', 'http://', 'https://', 'eval(', 'new Function'])
   ok(!src.includes(bad), `privacy: the skill code uses ${bad}`);
 

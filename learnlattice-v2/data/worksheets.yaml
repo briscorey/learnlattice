@@ -342,6 +342,19 @@ skills:
     blurb: "Bags of counters, spinners and dice, the probability scale, relative frequency, expected outcomes and two-dice sample space grids with the cells that count coloured in."
     sample: "3 red, 5 blue: P(red) = 3/8"
     levels: ["Bags, spinners, dice, the scale", "Missing P, relative frequency, expected", "Sample spaces and listing outcomes"]
+  - id: pie-charts
+    title: Pie charts
+    status: live
+    url: /worksheets/statistics/pie-charts/
+    branch: Statistics and probability
+    topic: "Charts and graphs"
+    icon: chart-pie
+    job: "read and draw pie charts"
+    grades: "Grades 6–8"
+    tags: ["MYP Years 1–3", "GCSE", "Common Core 6.RP.A.3c, 7.RP.A.3"]
+    blurb: "Read a sector as a fraction, a percentage or a frequency, share 360° out to draw one from a table, and compare two pie charts with different totals, every chart drawn to its true angles in colour."
+    sample: "30 students: 360° ÷ 30 = 12° each"
+    levels: ["Fraction, percentage, frequency of a sector", "Angles from a table, a missing angle", "Compare two charts, percentages to angles"]
   - id: angles
     title: Angles
     status: live
