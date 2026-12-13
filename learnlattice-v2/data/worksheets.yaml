@@ -62,7 +62,7 @@ skills:
     url: /worksheets/algebra/equations-with-brackets/
     branch: Algebra
     topic: "Equations and inequalities"
-    icon: flask
+    icon: balance
     job: "solve equations with brackets"
     grades: "Grades 7–9"
     tags: ["MYP Years 2–4", "GCSE", "Common Core 7.EE.B.4a, 8.EE.C.7b"]
