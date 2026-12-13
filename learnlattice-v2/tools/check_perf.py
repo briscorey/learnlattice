@@ -71,6 +71,9 @@ BUDGETS = {
     # critical 40 -> 43; lab html 90 -> 94; worksheet html 80 -> 88, css 430 -> 440.
     # Worksheet html 88 -> 92 KB (Dec 2026, generators hub shelves): the hub now carries a shelf tile with an inline
     # icon for each of the 26 generators (it replaced the A–Z list); only the hub is near the budget.
+    # 92 -> 100 KB (Dec 2026, statistics + science batch): 29 maths generators on the hub and the Science menu's
+    # generator band. About 36 KB of the hub is inline icon SVG (each icon twice: finder row + shelf tile); a shared
+    # <symbol> sprite would save about 12 KB and is the next step if the hub grows again.
     # Lowered Dec 2026 (audit batch 4, PERF-12): critical extraction keeps hidden elements only near the fold, only the
     # @font-face rules the first screen uses, and no hover/focus-only selectors (largest inline: pack 72 -> 65 KB,
     # resource 51 -> 49, home 33 -> 31, maths-hub 38 -> 36, blog 35 -> 32, lab 38 -> 34 KB). pack html 216 -> 205 follows. eal (EAL units)
@@ -79,7 +82,7 @@ BUDGETS = {
     "pack":      dict(html=205 * KB, css=400 * KB, js=105 * KB, critical=68 * KB),
     "blog":      dict(html=136 * KB, css=380 * KB, js=60 * KB, critical=34 * KB),
     "lab":       dict(html=94 * KB, css=400 * KB, js=200 * KB, critical=46 * KB),
-    "worksheet": dict(html=92 * KB, css=440 * KB, js=110 * KB, critical=0),
+    "worksheet": dict(html=100 * KB, css=440 * KB, js=110 * KB, critical=0),
     "eal":       dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=34 * KB),
     "games":     dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=31 * KB),
     "other":     dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=0),

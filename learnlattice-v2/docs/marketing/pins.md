@@ -532,6 +532,72 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Alt text:** Worked example in steps: A fair six-sided dice is rolled 60 times. How many times would you expect to roll a prime number? 30, with the common mistake 60
 - **Boards:** Free maths worksheets with answer keys; Probability; Middle school math: statistics and probability; MYP Mathematics
 
+## Pie charts
+
+### pie-charts-1.png
+
+![Pie charts worksheet generator: a bronze, silver and gold question with answers, for example The pie chart shows how a group of students travel to school. Angles: walk 90°, bus 90°, car 90°, bike 90°. What fraction of the students chose car? 1/4](../../static/img/pins/pie-charts-1.png)
+
+- **Title** (64/100): Free Pie Charts Worksheet Generator with Answer Key (Grades 6–8)
+- **Description** (495/500): Free pie charts worksheets in one click, at three levels (Bronze: Fraction, percentage, frequency of a sector; Silver: Angles from a table, a missing angle; Gold: Compare two charts, percentages to angles). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: The pie chart shows how a group of students travel to school. Angles: walk 90°, bus 90°, car 90°, bike 90°. What fraction of the students chose.
+- **Link:** https://learnlattice.org/worksheets/statistics/pie-charts/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=pie-charts-1
+- **Alt text:** Pie charts worksheet generator: a bronze, silver and gold question with answers, for example The pie chart shows how a group of students travel to school. Angles: walk 90°, bus 90°, car 90°, bike 90°. What fraction of the students chose car? 1/4
+- **Boards:** Free maths worksheets with answer keys; Middle school math: statistics and probability; MYP Mathematics
+
+### pie-charts-2.png
+
+![Worked example in steps: The pie chart shows how 120 students travel to school. Angles: walk 60°, bus 60°, car 120°, bike 120°. How many students chose bus? 20, with the common mistake 120](../../static/img/pins/pie-charts-2.png)
+
+- **Title** (74/100): Pie Charts, Step by Step: Worked Example and a Common Mistake (Grades 6–8)
+- **Description** (418/500): Pie charts, step by step: a worked example, step by step. The pie chart shows how 120 students travel to school. Angles: walk 60°, bus 60°, car 120°, bike 120°. How many students chose bus? 20. A common mistake is 120; the online mode's hint: Each one is 360° ÷ 120. Divide the angle by that. From a free pie charts worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–8.
+- **Link:** https://learnlattice.org/worksheets/statistics/pie-charts/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=pie-charts-2
+- **Alt text:** Worked example in steps: The pie chart shows how 120 students travel to school. Angles: walk 60°, bus 60°, car 120°, bike 120°. How many students chose bus? 20, with the common mistake 120
+- **Boards:** Free maths worksheets with answer keys; Middle school math: statistics and probability; MYP Mathematics
+
+## Scatter graphs and correlation
+
+### scatter-graphs-1.png
+
+![Scatter graphs and correlation worksheet generator: a bronze, silver and gold question with answers, for example The scatter graph shows the number of hours revised and the test score for 10 students. Points (Hours revised, Test score (%)): (5, 60), (2, 35), (7, 45), (10, 85), (10, 75), (9, 85), (1, 25), (8, 75), (9, 65), (5, 65). How many students revised for more than 4 hours? 8](../../static/img/pins/scatter-graphs-1.png)
+
+- **Title** (84/100): Free Scatter Graphs and Correlation Worksheet Generator with Answer Key (Grades 7–9)
+- **Description** (498/500): Free scatter graphs and correlation worksheets in one click, at three levels (Bronze: Read a graph: correlation, a point, how many; Silver: Plot from a table, describe it, the outlier; Gold: Line of best fit, estimates, causation). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: The scatter graph shows the number of hours revised and the test score for 10 students. Points (Hours revised, Test score.
+- **Link:** https://learnlattice.org/worksheets/statistics/scatter-graphs/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=scatter-graphs-1
+- **Alt text:** Scatter graphs and correlation worksheet generator: a bronze, silver and gold question with answers, for example The scatter graph shows the number of hours revised and the test score for 10 students. Points (Hours revised, Test score (%)): (5, 60), (2, 35), (7, 45), (10, 85), (10, 75), (9, 85), (1, 25), (8, 75), (9, 65), (5, 65). How many students revised for more than 4 hours? 8
+- **Boards:** Free maths worksheets with answer keys; Middle school math: statistics and probability; MYP Mathematics
+
+### scatter-graphs-2.png
+
+![Worked example in steps: The scatter graph shows the height and the arm span for 8 students. Points (Height (cm), Arm span (cm)): (150, 160), (170, 170), (185, 185), (190, 185), (150, 150), (150, 165), (150, 155), (165, 170). How many students are taller than 160 cm? 4, with the common mistake 8](../../static/img/pins/scatter-graphs-2.png)
+
+- **Title** (94/100): Scatter Graphs and Correlation, Step by Step: Worked Example and a Common Mistake (Grades 7–9)
+- **Description** (493/500): Scatter graphs and correlation, step by step: a worked example, step by step. The scatter graph shows the height and the arm span for 8 students. Points (Height (cm), Arm span (cm)): (150, 160), (170, 170), (185, 185), (190, 185), (150, 150), (150, 165), (150, 155), (165, 170). How many students are taller than 160 cm? 4. A common mistake is 8. The online mode explains why. From a free scatter graphs and correlation worksheet generator with bronze, silver and gold levels, answer keys and.
+- **Link:** https://learnlattice.org/worksheets/statistics/scatter-graphs/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=scatter-graphs-2
+- **Alt text:** Worked example in steps: The scatter graph shows the height and the arm span for 8 students. Points (Height (cm), Arm span (cm)): (150, 160), (170, 170), (185, 185), (190, 185), (150, 150), (150, 165), (150, 155), (165, 170). How many students are taller than 160 cm? 4, with the common mistake 8
+- **Boards:** Free maths worksheets with answer keys; Middle school math: statistics and probability; MYP Mathematics
+
+## Two-way tables and Venn diagrams
+
+### two-way-tables-1.png
+
+![Two-way tables and Venn diagrams worksheet generator: a bronze, silver and gold question with answers, for example Students in Grades 8 and 9 each chose one sport: basketball or swimming. The two-way table shows the results. The table reads: Grade 8: Basketball 9, Swimming 11, total 20; Grade 9: Basketball 14, Swimming 12, total 26; Total: Basketball 23, Swimming 23, total 46. How many students are there altogether? 46](../../static/img/pins/two-way-tables-1.png)
+
+- **Title** (86/100): Free Two-way Tables and Venn Diagrams Worksheet Generator with Answer Key (Grades 6–9)
+- **Description** (493/500): Free two-way tables and Venn diagrams worksheets in one click, at three levels (Bronze: Complete and read a two-way table; Silver: Build a table, two-set Venn diagrams; Gold: Probabilities, given that, two steps). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: Students in Grades 8 and 9 each chose one sport: basketball or swimming. The two-way table shows the results. The table reads: Grade 8.
+- **Link:** https://learnlattice.org/worksheets/statistics/two-way-tables/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=two-way-tables-1
+- **Alt text:** Two-way tables and Venn diagrams worksheet generator: a bronze, silver and gold question with answers, for example Students in Grades 8 and 9 each chose one sport: basketball or swimming. The two-way table shows the results. The table reads: Grade 8: Basketball 9, Swimming 11, total 20; Grade 9: Basketball 14, Swimming 12, total 26; Total: Basketball 23, Swimming 23, total 46. How many students are there altogether? 46
+- **Boards:** Free maths worksheets with answer keys; Middle school math: statistics and probability; MYP Mathematics
+
+### two-way-tables-2.png
+
+![Worked example in steps: The Venn diagram shows a group of students. The Venn diagram shows: French only 12, both 14, Spanish only 19, neither 6. How many students are in the group altogether? 51, with the common mistake 12](../../static/img/pins/two-way-tables-2.png)
+
+- **Title** (96/100): Two-way Tables and Venn Diagrams, Step by Step: Worked Example and a Common Mistake (Grades 6–9)
+- **Description** (490/500): Two-way tables and Venn diagrams, step by step: a worked example, step by step. The Venn diagram shows a group of students. The Venn diagram shows: French only 12, both 14, Spanish only 19, neither 6. How many students are in the group altogether? 51. A common mistake is 12; the online mode's hint: Add the numbers in every region that fits. From a free two-way tables and Venn diagrams worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–9.
+- **Link:** https://learnlattice.org/worksheets/statistics/two-way-tables/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=two-way-tables-2
+- **Alt text:** Worked example in steps: The Venn diagram shows a group of students. The Venn diagram shows: French only 12, both 14, Spanish only 19, neither 6. How many students are in the group altogether? 51, with the common mistake 12
+- **Boards:** Free maths worksheets with answer keys; Middle school math: statistics and probability; MYP Mathematics
+
 ## Angles
 
 ### angles-1.png
@@ -575,3 +641,135 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Link:** https://learnlattice.org/worksheets/geometry/area-and-perimeter/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=area-and-perimeter-2
 - **Alt text:** Worked example in steps: Find the perimeter of the square. Each side is 9 mm: 36 mm, with the common mistake 9 mm
 - **Boards:** Free maths worksheets with answer keys; Area and perimeter; Middle school math: geometry, angles and area; MYP Mathematics
+
+## Speed, distance and time
+
+### speed-distance-time-1.png
+
+![Speed, distance and time worksheet generator: a bronze, silver and gold question with answers, for example solve A bus travels 230 km in 5 hours. Work out the average speed of the bus., so 46 km/h](../../static/img/pins/speed-distance-time-1.png)
+
+- **Title** (78/100): Free Speed, Distance and Time Worksheet Generator with Answer Key (Grades 6–8)
+- **Description** (495/500): Free speed, distance and time worksheets in one click, at three levels (Bronze: Speed = distance ÷ time; Silver: Rearrange, minutes to hours, km/h ↔ m/s; Gold: Distance–time graphs, average speed). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve A bus travels 230 km in 5 hours. Work out the average speed of the bus., so 46 km/h. Grades 6–8. MYP Sciences Years 1–3, GCSE Physics, Common Core.
+- **Link:** https://learnlattice.org/worksheets/science/physics/speed-distance-time/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=speed-distance-time-1
+- **Alt text:** Speed, distance and time worksheet generator: a bronze, silver and gold question with answers, for example solve A bus travels 230 km in 5 hours. Work out the average speed of the bus., so 46 km/h
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+### speed-distance-time-2.png
+
+![Worked example in steps: solve A car travels 168 m in 8 s. Work out the average speed of the car., so 21 m/s, with the common mistake 168 m/s](../../static/img/pins/speed-distance-time-2.png)
+
+- **Title** (88/100): Speed, Distance and Time, Step by Step: Worked Example and a Common Mistake (Grades 6–8)
+- **Description** (383/500): Speed, distance and time, step by step: a worked example, step by step. Solve A car travels 168 m in 8 s. Work out the average speed of the car., so 21 m/s. A common mistake is 168 m/s; the online mode's hint: Speed = distance ÷ time: 168 ÷ 8. From a free speed, distance and time worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–8.
+- **Link:** https://learnlattice.org/worksheets/science/physics/speed-distance-time/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=speed-distance-time-2
+- **Alt text:** Worked example in steps: solve A car travels 168 m in 8 s. Work out the average speed of the car., so 21 m/s, with the common mistake 168 m/s
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+## Balancing chemical equations
+
+### balancing-equations-1.png
+
+![Balancing chemical equations worksheet generator: a bronze, silver and gold question with answers, for example solve Count: 3Na2CO3, so Na 6, C 3, O 9](../../static/img/pins/balancing-equations-1.png)
+
+- **Title** (83/100): Free Balancing Chemical Equations Worksheet Generator with Answer Key (Grades 8–10)
+- **Description** (455/500): Free balancing chemical equations worksheets in one click, at three levels (Bronze: Count atoms, simple reactions; Silver: Three or four substances, a missing number; Gold: Combustion, brackets, word equations). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve Count: 3Na2CO3, so Na 6, C 3, O 9. Grades 8–10. MYP Years 3–5, GCSE Chemistry, NGSS MS-PS1-5.
+- **Link:** https://learnlattice.org/worksheets/science/chemistry/balancing-equations/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=balancing-equations-1
+- **Alt text:** Balancing chemical equations worksheet generator: a bronze, silver and gold question with answers, for example solve Count: 3Na2CO3, so Na 6, C 3, O 9
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+### balancing-equations-2.png
+
+![Worked example in steps: solve Count: 5NaCl, so Na 5, Cl 5](../../static/img/pins/balancing-equations-2.png)
+
+- **Title** (93/100): Balancing Chemical Equations, Step by Step: Worked Example and a Common Mistake (Grades 8–10)
+- **Description** (255/500): Balancing chemical equations, step by step: a worked example, step by step. Solve Count: 5NaCl, so Na 5, Cl 5. From a free balancing chemical equations worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 8–10.
+- **Link:** https://learnlattice.org/worksheets/science/chemistry/balancing-equations/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=balancing-equations-2
+- **Alt text:** Worked example in steps: solve Count: 5NaCl, so Na 5, Cl 5
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+## Atomic structure
+
+### atomic-structure-1.png
+
+![Atomic structure worksheet generator: a bronze, silver and gold question with answers, for example solve An atom has 26 protons and 30 neutrons. What is its mass number?, so 56](../../static/img/pins/atomic-structure-1.png)
+
+- **Title** (70/100): Free Atomic Structure Worksheet Generator with Answer Key (Grades 7–9)
+- **Description** (493/500): Free atomic structure worksheets in one click, at three levels (Bronze: Particles from nuclide notation; Silver: Bohr diagrams, group and period, isotopes; Gold: Ions and relative atomic mass). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve An atom has 26 protons and 30 neutrons. What is its mass number?, so 56. Grades 7–9. MYP Sciences Years 2–4, GCSE Chemistry, NGSS MS-PS1-1, HS-PS1-1.
+- **Link:** https://learnlattice.org/worksheets/science/chemistry/atomic-structure/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=atomic-structure-1
+- **Alt text:** Atomic structure worksheet generator: a bronze, silver and gold question with answers, for example solve An atom has 26 protons and 30 neutrons. What is its mass number?, so 56
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+### atomic-structure-2.png
+
+![Worked example in steps: solve An atom has 26 protons and 30 neutrons. What is its mass number?, so 56, with the common mistake 26](../../static/img/pins/atomic-structure-2.png)
+
+- **Title** (80/100): Atomic Structure, Step by Step: Worked Example and a Common Mistake (Grades 7–9)
+- **Description** (392/500): Atomic structure, step by step: a worked example, step by step. Solve An atom has 26 protons and 30 neutrons. What is its mass number?, so 56. A common mistake is 26; the online mode's hint: The mass number is the number of protons plus the number of neutrons. From a free atomic structure worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 7–9.
+- **Link:** https://learnlattice.org/worksheets/science/chemistry/atomic-structure/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=atomic-structure-2
+- **Alt text:** Worked example in steps: solve An atom has 26 protons and 30 neutrons. What is its mass number?, so 56, with the common mistake 26
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+## Processing data: means, anomalies and percentage change
+
+### processing-data-1.png
+
+![Processing data: means, anomalies and percentage change worksheet generator: a bronze, silver and gold question with answers, for example solve A student counted the oxygen bubbles given off by pondweed at different light intensities. Results: Light intensity (lux) | Oxygen bubbles per minute (bubbles/min), trials 1 to 3. 2000: 21, 22, 22; 3000: 27, 26, 27; 4000: 30, 29, 30; 5000: 34, 32, 33. Work out the range of the repeats for light intensity = 4000 lux., so 1](../../static/img/pins/processing-data-1.png)
+
+- **Title** (93/100): Free Processing Data: Means, Anomalies and Percentage Change Worksheet Generator with Answers
+- **Description** (497/500): Free processing data: means, anomalies and percentage change worksheets in one click, at three levels (Bronze: Mean, range, variables and units; Silver: Anomalies, percentage change, the trend; Gold: Error, uncertainty, s.f., graphs, rate). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve A student counted the oxygen bubbles given off by pondweed at different light intensities. Results: Light.
+- **Link:** https://learnlattice.org/worksheets/science/skills/processing-data/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=processing-data-1
+- **Alt text:** Processing data: means, anomalies and percentage change worksheet generator: a bronze, silver and gold question with answers, for example solve A student counted the oxygen bubbles given off by pondweed at different light intensities. Results: Light intensity (lux) | Oxygen bubbles per minute (bubbles/min), trials 1 to 3. 2000: 21, 22, 22; 3000: 27, 26, 27; 4000: 30, 29, 30; 5000: 34, 32, 33. Work out the range of the repeats for light intensity = 4000 lux., so 1
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+### processing-data-2.png
+
+![Worked example in steps: solve A student measured the resistance of different lengths of the same wire. Results: Length of wire (cm) | Resistance (Ω), trials 1 to 3. 10: 0.52, 0.51, 0.51; 20: 1.03, 1.02, 1.04; 30: 1.57, 1.56, 1.50; 40: 2.03, 2.09, 2.06; 50: 2.57, 2.50, 2.50. Work out the range of the repeats for length of wire = 50 cm., so 0.07, with the common mistake 1.07](../../static/img/pins/processing-data-2.png)
+
+- **Title** (99/100): Processing Data: Means, Anomalies and Percentage Change, Step by Step: Worked Example and a Common.
+- **Description** (494/500): Processing data: means, anomalies and percentage change, step by step: a worked example, step by step. Solve A student measured the resistance of different lengths of the same wire. Results: Length of wire (cm) | Resistance (Ω), trials 1 to 3. 10: 0.52, 0.51, 0.51; 20: 1.03, 1.02, 1.04; 30: 1.57, 1.56, 1.50; 40: 2.03, 2.09, 2.06; 50: 2.57, 2.50, 2.50. Work out the range of the repeats for length of wire = 50 cm., so 0.07. A common mistake is 1.07. The online mode explains why. From a free.
+- **Link:** https://learnlattice.org/worksheets/science/skills/processing-data/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=processing-data-2
+- **Alt text:** Worked example in steps: solve A student measured the resistance of different lengths of the same wire. Results: Length of wire (cm) | Resistance (Ω), trials 1 to 3. 10: 0.52, 0.51, 0.51; 20: 1.03, 1.02, 1.04; 30: 1.57, 1.56, 1.50; 40: 2.03, 2.09, 2.06; 50: 2.57, 2.50, 2.50. Work out the range of the repeats for length of wire = 50 cm., so 0.07, with the common mistake 1.07
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+## Magnification
+
+### magnification-1.png
+
+![Magnification worksheet generator: a bronze, silver and gold question with answers, for example solve A student looks at a red blood cell with a ×5 eyepiece lens and a ×40 objective lens. What is the total magnification?, so ×200](../../static/img/pins/magnification-1.png)
+
+- **Title** (68/100): Free Magnification Worksheet Generator with Answer Key (Grades 7–10)
+- **Description** (499/500): Free magnification worksheets in one click, at three levels (Bronze: Image ÷ actual in mm, eyepiece × objective; Silver: Rearrange, mm ↔ µm, measure the drawing; Gold: nm, electron micrographs, scale bars). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve A student looks at a red blood cell with a ×5 eyepiece lens and a ×40 objective lens. What is the total magnification?, so ×200. Grades 7–10..
+- **Link:** https://learnlattice.org/worksheets/science/biology/magnification/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=magnification-1
+- **Alt text:** Magnification worksheet generator: a bronze, silver and gold question with answers, for example solve A student looks at a red blood cell with a ×5 eyepiece lens and a ×40 objective lens. What is the total magnification?, so ×200
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+### magnification-2.png
+
+![Worked example in steps: solve Convert 92 µm to mm., so 0.092 mm, with the common mistake 92.092 mm](../../static/img/pins/magnification-2.png)
+
+- **Title** (78/100): Magnification, Step by Step: Worked Example and a Common Mistake (Grades 7–10)
+- **Description** (389/500): Magnification, step by step: a worked example, step by step. Solve Convert 92 µm to mm., so 0.092 mm. A common mistake is 92.092 mm; the online mode's hint: There are 1000 µm in 1 mm and 1000 nm in 1 µm. Use the ladder: × 1000 for each step to a smaller unit. From a free magnification worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 7–10.
+- **Link:** https://learnlattice.org/worksheets/science/biology/magnification/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=magnification-2
+- **Alt text:** Worked example in steps: solve Convert 92 µm to mm., so 0.092 mm, with the common mistake 92.092 mm
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+## Density
+
+### density-1.png
+
+![Density worksheet generator: a bronze, silver and gold question with answers, for example solve A block of ice has mass 23 g and volume 25 cm³. Find its density in g/cm³., so 0.92 g/cm³](../../static/img/pins/density-1.png)
+
+- **Title** (61/100): Free Density Worksheet Generator with Answer Key (Grades 6–8)
+- **Description** (475/500): Free density worksheets in one click, at three levels (Bronze: Mass ÷ volume, float or sink; Silver: Rearranging, cuboids, displacement; Gold: kg/m³, identify it, other liquids). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve A block of ice has mass 23 g and volume 25 cm³. Find its density in g/cm³., so 0.92 g/cm³. Grades 6–8. MYP Years 1–3, GCSE Physics, NGSS MS-PS1-2.
+- **Link:** https://learnlattice.org/worksheets/science/physics/density/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=density-1
+- **Alt text:** Density worksheet generator: a bronze, silver and gold question with answers, for example solve A block of ice has mass 23 g and volume 25 cm³. Find its density in g/cm³., so 0.92 g/cm³
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+### density-2.png
+
+![Worked example in steps: solve A steel weight is lowered into a measuring cylinder of water. The level rises from 25 ml to 58 ml. Its mass is 264 g. Find its density in g/cm³., so 8 g/cm³, with the common mistake 58 g/cm³](../../static/img/pins/density-2.png)
+
+- **Title** (71/100): Density, Step by Step: Worked Example and a Common Mistake (Grades 6–8)
+- **Description** (476/500): Density, step by step: a worked example, step by step. Solve A steel weight is lowered into a measuring cylinder of water. The level rises from 25 ml to 58 ml. Its mass is 264 g. Find its density in g/cm³., so 8 g/cm³. A common mistake is 58 g/cm³; the online mode's hint: That is the reading after. The volume of the object is the rise: after − before. From a free density worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–8.
+- **Link:** https://learnlattice.org/worksheets/science/physics/density/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=density-2
+- **Alt text:** Worked example in steps: solve A steel weight is lowered into a measuring cylinder of water. The level rises from 25 ml to 58 ml. Its mass is 264 g. Find its density in g/cm³., so 8 g/cm³, with the common mistake 58 g/cm³
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics

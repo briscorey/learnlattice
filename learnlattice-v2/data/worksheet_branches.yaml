@@ -59,7 +59,7 @@ branches:
     icon: statistics
     art: statistics
     symbols: ["x̄", "%", "½", "Σ", "P", "="]
-    topics: ["Averages", "Probability"]
+    topics: ["Averages", "Probability", "Charts and graphs"]
     start: averages
     planned: ["Averages", "Probability"]
   # ── science (/worksheets/science/) ──
@@ -72,7 +72,7 @@ branches:
     icon: bolt
     art: physics
     symbols: ["v", "÷", "m/s", "km/h", "⚡", "="]
-    topics: ["Motion", "Forces", "Energy", "Electricity", "Waves"]
+    topics: ["Motion", "Density", "Forces", "Energy", "Electricity", "Waves"]
     start: speed-distance-time
     planned: ["Speed, distance and time", "Forces and resultant force", "Energy and power", "Circuits"]
   - name: Chemistry
