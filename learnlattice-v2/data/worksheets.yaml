@@ -372,6 +372,20 @@ skills:
     blurb: "Hours revised and test scores, ice creams and temperature, cars and their value: read and plot scatter graphs, name the correlation, find the outlier and estimate from a line of best fit."
     sample: "Up from 6.5 hours to the line: about 63%"
     levels: ["Read a graph: correlation, a point, how many", "Plot from a table, describe it, the outlier", "Line of best fit, estimates, causation"]
+  - id: two-way-tables
+    title: Two-way tables and Venn diagrams
+    short: "Two-way tables"
+    status: live
+    url: /worksheets/statistics/two-way-tables/
+    branch: Statistics and probability
+    topic: "Charts and graphs"
+    icon: grid
+    job: "complete tables and Venn diagrams"
+    grades: "Grades 6–9"
+    tags: ["MYP Years 1–4", "GCSE", "Common Core 8.SP.A.4, 7.SP.C.8"]
+    blurb: "Fill a two-way table from its totals, build one from a description, fill two-set Venn diagrams and find \"given that\" probabilities, every table and Venn diagram drawn in colour."
+    sample: "given Grade 8: P(pasta) = 8/25"
+    levels: ["Complete and read a two-way table", "Build a table, two-set Venn diagrams", "Probabilities, given that, two steps"]
   - id: angles
     title: Angles
     status: live

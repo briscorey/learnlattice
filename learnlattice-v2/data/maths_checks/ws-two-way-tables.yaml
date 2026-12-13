@@ -1,0 +1,38 @@
+# Worked examples on the two-way tables and Venn diagrams generator page. The generated questions are checked by
+# tests/worksheets-two-way-tables.test.js; these pin the page text.
+- page: worksheets/statistics/two-way-tables
+  what: "Example 1: lunch table, A = 12 + 9 + 4 = 25, B = 20 − 12 = 8, C = 50 − 20 − 20 = 10 = 4 + 6; Grade 8 salad 11"
+  compute: "50 - 20 - 20 if 12 + 9 + 4 == 25 and 20 - 12 == 8 and 4 + 6 == 10 and 8 + 11 + 6 == 25 and 25 + 25 == 50 else 0"
+  fmt: "d"
+  expect: "10"
+  contains: ["A = 12 + 9 + 4 = 25", "B = 20 − 12 = 8", "C = 50 − 20 − 20 = 10", "4 + 6 = 10", "they meet at **11**", "**Common mistake:** 25."]
+- page: worksheets/statistics/two-way-tables
+  what: "Example 2: pets, 60 students, 28 in Grade 6, 32 with a pet, 18 Grade 6 with a pet: Grade 7 no pet = 18"
+  compute: "(60 - 28) - (32 - 18) if 28 - 18 == 10 and 10 + (32 - 18) + 18 == 60 - 18 else 0"
+  fmt: "d"
+  expect: "18"
+  contains: ["28 − 18 = 10", "60 − 28 = 32", "32 − 18 = 14", "32 − 14 = **18**"]
+- page: worksheets/statistics/two-way-tables
+  what: "Venn: 30 students, 18 football, 12 tennis, 5 both: 13 only, 7 only, neither 5; 30 − 18 − 12 = 0 is the slip; both from neither = 5"
+  compute: "30 - (18 - 5) - 5 - (12 - 5) if 30 - 18 - 12 == 0 and (18 + 12) - (30 - 5) == 5 else -1"
+  fmt: "d"
+  expect: "5"
+  contains: ["18 − 5 = 13", "12 − 5 = 7", "30 − 13 − 5 − 7 = **5**", "**Common mistake:** 0, from 30 − 18 − 12.", "30 − 5 = 25", "18 + 12 = 30", "30 − 25 = 5"]
+- page: worksheets/statistics/two-way-tables
+  what: "Gold: P(Grade 8 and pasta) = 8/50 = 4/25, P(pasta | Grade 8) = 8/25, P(Grade 8 | pasta) = 8/20 = 2/5"
+  compute: "str(Fraction(8, 50)) if Fraction(8, 25) == Fraction(8, 8 + 11 + 6) and Fraction(8, 20) == Fraction(2, 5) else ''"
+  fmt: "s"
+  expect: "4/25"
+  contains: ["P = 8/50 = **4/25**", "P = **8/25**", "P = 8/20 = **2/5**", "**Common mistake:** 8/50"]
+- page: worksheets/statistics/two-way-tables
+  what: "Venn probabilities: P(tennis | football) = 5/18, P(neither) = 5/30 = 1/6"
+  compute: "str(Fraction(5, 13 + 5)) if Fraction(5, 30) == Fraction(1, 6) else ''"
+  fmt: "s"
+  expect: "5/18"
+  contains: ["13 + 5 = 18", "P = **5/18**", "5/30 = **1/6**", "**Common mistake:** 5/30"]
+- page: worksheets/statistics/two-way-tables
+  what: "Two steps: C = 50 − 20 − 10 = 20, B = 50 − 25 = 25, A = 25 − 9 − 4 = 12, check 12 + 8 = 20"
+  compute: "(50 - 25) - 9 - 4 if 50 - 20 - 10 == 20 and 12 + 8 == 20 else 0"
+  fmt: "d"
+  expect: "12"
+  contains: ["C = 50 − 20 − 10 = 20", "B = 50 − 25 = 25", "A = 25 − 9 − 4 = **12**", "12 + 8 = 20"]

@@ -1,0 +1,75 @@
+{{- /* worksheets/visual-two-way-tables.html: the animated diagram at the top of the two-way tables page.
+   A lunch table (Grades 7 and 8, pasta or salad) with three gaps: the Grade 7 row gives 25 − 12 = 13, the Pasta column
+   gives 12 + 8 = 20, the Total column gives 50 − 25 = 25, then "given Grade 8" picks the 25 Grade 8 students, so
+   P(salad) = 17/25. Five steps, about 5 s. Inline SVG + CSS (static/css/ws-two-way-tables.css) + a few lines of JS,
+   no libraries. Plays once when it scrolls into view, then Replay / Back / Next. Without JS, and with
+   prefers-reduced-motion, it shows the finished still frame. */ -}}
+<figure class="wtwh ws-vis" id="wtwh" data-step="4" aria-labelledby="wtwh-t">
+  <figcaption class="wtwh-head"><span class="wtwh-kind">Two-way table</span><b id="wtwh-t">Rows and columns add up to their totals</b></figcaption>
+  <svg class="wtwh-svg" viewBox="0 0 400 252" role="img" aria-labelledby="wtwh-alt">
+    <title id="wtwh-alt">A two-way table of lunch choices. Grade 7: pasta 12, salad 13, total 25. Grade 8: pasta 8, salad 17, total 25. Totals: pasta 20, salad 30, 50 students. The gaps are filled from the rows and columns: 25 − 12 = 13, 12 + 8 = 20 and 50 − 25 = 25. Given that a student is in Grade 8, the probability that they chose salad is 17/25.</title>
+    <g aria-hidden="true">
+    <rect class="wtwh-ch" x="135" y="10" width="160" height="36"/><rect class="wtwh-tot" x="295" y="10" width="80" height="144"/>
+    <rect class="wtwh-rh" x="25" y="46" width="110" height="72"/><rect class="wtwh-tot" x="25" y="118" width="270" height="36"/>
+    <g data-at="4"><rect class="wtwh-hlc" x="218" y="85" width="74" height="30" rx="5"/><rect class="wtwh-dn" x="298" y="85" width="74" height="30" rx="5"/></g>
+    <rect class="wtwh-grid" x="25" y="10" width="350" height="144" rx="8"/><g class="wtwh-grid"><line x1="25" x2="375" y1="46" y2="46"/><line x1="25" x2="375" y1="82" y2="82"/><line x1="25" x2="375" y1="118" y2="118"/><line x1="135" x2="135" y1="10" y2="154"/><line x1="215" x2="215" y1="10" y2="154"/><line x1="295" x2="295" y1="10" y2="154"/></g>
+    <text class="wtwh-chT" x="175.0" y="34">Pasta</text>
+    <text class="wtwh-chT" x="255.0" y="34">Salad</text>
+    <text class="wtwh-chT" x="335.0" y="34">Total</text>
+    <text class="wtwh-rhT" x="80.0" y="70">Grade 7</text>
+    <text x="175.0" y="70">12</text>
+    <g data-at="1" data-off><rect class="wtwh-gap" x="223" y="51" width="64" height="26" rx="5"/><text class="wtwh-q" x="255.0" y="70">?</text></g>
+    <text class="wtwh-new" data-at="1" x="255.0" y="70">13</text>
+    <text x="335.0" y="70">25</text>
+    <text class="wtwh-rhT" x="80.0" y="106">Grade 8</text>
+    <text x="175.0" y="106">8</text>
+    <text x="255.0" y="106">17</text>
+    <g data-at="3" data-off><rect class="wtwh-gap" x="303" y="87" width="64" height="26" rx="5"/><text class="wtwh-q" x="335.0" y="106">?</text></g>
+    <text class="wtwh-new" data-at="3" x="335.0" y="106">25</text>
+    <text class="wtwh-rhT" x="80.0" y="142">Total</text>
+    <g data-at="2" data-off><rect class="wtwh-gap" x="143" y="123" width="64" height="26" rx="5"/><text class="wtwh-q" x="175.0" y="142">?</text></g>
+    <text class="wtwh-new" data-at="2" x="175.0" y="142">20</text>
+    <text x="255.0" y="142">30</text>
+    <text x="335.0" y="142">50</text>
+    <text class="wtwh-eq" data-at="4" x="200" y="200">Given Grade 8: P(salad)&#160;=&#160;<tspan class="wtwh-ans">17/25</tspan></text>
+    <text data-at="1" x="200" y="240" style="font-size:13px;font-weight:600">Each row and each column adds up to its total</text>
+    </g>
+  </svg>
+  <p class="wtwh-cap" aria-live="polite">
+    <span data-cap="0"><b class="wtwh-k">table</b> 50 students in Grades 7 and 8 chose pasta or salad. Three numbers are missing.</span>
+    <span data-cap="1"><b class="wtwh-k">row</b> The Grade 7 row adds up to 25, so salad is 25 − 12 = 13.</span>
+    <span data-cap="2"><b class="wtwh-k">column</b> The Pasta column: 12 + 8 = 20 students chose pasta.</span>
+    <span data-cap="3"><b class="wtwh-k">total</b> The Total column adds up to 50, so Grade 8 has 50 − 25 = 25 students.</span>
+    <span data-cap="4"><b class="wtwh-k">given</b> Given that the student is in Grade 8, choose only from those 25: 17 chose salad, so P = <b>17/25</b>.</span>
+  </p>
+  <div class="wtwh-btns" hidden>
+    <button type="button" class="wtwh-btn" data-wtwh-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wtwh-btn" data-wtwh-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wtwh-btn wtwh-btn--go" data-wtwh-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wtwh');if(!f||f.wsv)return;f.wsv=1;
+  var n=5,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wtwh-nt');show(0);void f.offsetWidth;f.classList.remove('wtwh-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1100:900);})();}
+  f.classList.add('wtwh-js');f.querySelector('.wtwh-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wtwh-play]').addEventListener('click',play);
+  f.querySelector('[data-wtwh-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wtwh-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

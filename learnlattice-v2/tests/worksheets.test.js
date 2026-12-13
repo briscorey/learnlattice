@@ -250,6 +250,8 @@ Object.assign(SKILL_KB, { 'magnification.js': 22 });
 // scatter-graphs.js draws every scatter graph in SVG (gridlines, axis titles, the line of best fit through the mean point,
 // reading guides) and carries ten real contexts; tests/worksheets-scatter-graphs.test.js holds it to 20 KB too.
 Object.assign(SKILL_KB, { 'scatter-graphs.js': 20 });
+// two-way-tables.js draws two-way tables (gaps filled line by line) and two-set Venn diagrams; its own test holds it to 20 KB.
+Object.assign(SKILL_KB, { 'two-way-tables.js': 20 });
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);
