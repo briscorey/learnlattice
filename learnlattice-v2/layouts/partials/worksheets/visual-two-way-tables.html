@@ -1,30 +1,7 @@
 {{- /* worksheets/visual-two-way-tables.html: the animated diagram at the top of the two-way tables page.
    A lunch table (Grades 7 and 8, pasta or salad) with three gaps: the Grade 7 row gives 25 − 12 = 13, the Pasta column
    gives 12 + 8 = 20, the Total column gives 50 − 25 = 25, then "given Grade 8" picks the 25 Grade 8 students, so
-   P(salad) = 17/25. Five steps, about 5 s. Inline <rect class="wtwh-ch" x="135" y="10" width="160" height="36"/><rect class="wtwh-tot" x="295" y="10" width="80" height="144"/>
-    <rect class="wtwh-rh" x="25" y="46" width="110" height="72"/><rect class="wtwh-tot" x="25" y="118" width="270" height="36"/>
-    <g data-at="4"><rect class="wtwh-hlc" x="218" y="85" width="74" height="30" rx="5"/><rect class="wtwh-dn" x="298" y="85" width="74" height="30" rx="5"/></g>
-    <rect class="wtwh-grid" x="25" y="10" width="350" height="144" rx="8"/><g class="wtwh-grid"><line x1="25" x2="375" y1="46" y2="46"/><line x1="25" x2="375" y1="82" y2="82"/><line x1="25" x2="375" y1="118" y2="118"/><line x1="135" x2="135" y1="10" y2="154"/><line x1="215" x2="215" y1="10" y2="154"/><line x1="295" x2="295" y1="10" y2="154"/></g>
-    <text class="wtwh-chT" x="175.0" y="34">Pasta</text>
-    <text class="wtwh-chT" x="255.0" y="34">Salad</text>
-    <text class="wtwh-chT" x="335.0" y="34">Total</text>
-    <text class="wtwh-rhT" x="80.0" y="70">Grade 7</text>
-    <text x="175.0" y="70">12</text>
-    <g data-at="1" data-off><rect class="wtwh-gap" x="223" y="51" width="64" height="26" rx="5"/><text class="wtwh-q" x="255.0" y="70">?</text></g>
-    <text class="wtwh-new" data-at="1" x="255.0" y="70">13</text>
-    <text x="335.0" y="70">25</text>
-    <text class="wtwh-rhT" x="80.0" y="106">Grade 8</text>
-    <text x="175.0" y="106">8</text>
-    <text x="255.0" y="106">17</text>
-    <g data-at="3" data-off><rect class="wtwh-gap" x="303" y="87" width="64" height="26" rx="5"/><text class="wtwh-q" x="335.0" y="106">?</text></g>
-    <text class="wtwh-new" data-at="3" x="335.0" y="106">25</text>
-    <text class="wtwh-rhT" x="80.0" y="142">Total</text>
-    <g data-at="2" data-off><rect class="wtwh-gap" x="143" y="123" width="64" height="26" rx="5"/><text class="wtwh-q" x="175.0" y="142">?</text></g>
-    <text class="wtwh-new" data-at="2" x="175.0" y="142">20</text>
-    <text x="255.0" y="142">30</text>
-    <text x="335.0" y="142">50</text>
-    <text class="wtwh-eq" data-at="4" x="200" y="200">Given Grade 8: P(salad) = <tspan class="wtwh-ans">17/25</tspan></text>
-    <text data-at="1" x="200" y="240" style="font-size:13px;font-weight:600">Each row and each column adds up to its total</text> + CSS (static/css/ws-two-way-tables.css) + a few lines of JS,
+   P(salad) = 17/25. Five steps, about 5 s. Inline SVG + CSS (static/css/ws-two-way-tables.css) + a few lines of JS,
    no libraries. Plays once when it scrolls into view, then Replay / Back / Next. Without JS, and with
    prefers-reduced-motion, it shows the finished still frame. */ -}}
 <figure class="wtwh ws-vis" id="wtwh" data-step="4" aria-labelledby="wtwh-t">
@@ -54,7 +31,7 @@
     <text class="wtwh-new" data-at="2" x="175.0" y="142">20</text>
     <text x="255.0" y="142">30</text>
     <text x="335.0" y="142">50</text>
-    <text class="wtwh-eq" data-at="4" x="200" y="200">Given Grade 8: P(salad) = <tspan class="wtwh-ans">17/25</tspan></text>
+    <text class="wtwh-eq" data-at="4" x="200" y="200">Given Grade 8: P(salad)&#160;=&#160;<tspan class="wtwh-ans">17/25</tspan></text>
     <text data-at="1" x="200" y="240" style="font-size:13px;font-weight:600">Each row and each column adds up to its total</text>
     </g>
   </svg>
