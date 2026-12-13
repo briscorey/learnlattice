@@ -1,7 +1,8 @@
 /* Site search: the ranking engine, the header search dialog and the helpers /search/ uses.
    Loaded on demand: the header trigger (layouts/partials/header.html, data-search-js) and the stub in site.js
    load this file on first click, Enter/Space on the trigger, or Ctrl K / Cmd K; /search/ loads it directly.
-   Index: /index.json (layouts/index.json), {"v":2,"p":[[title, url, type, subjects, grades, summary, keywords]]}.
+   Index: /index.json (layouts/index.json), {"v":3,"p":[[title, url, type, subjects, grades, summary, keywords]]};
+   grades "8|9|10" (whole numbers joined by "|"). An older cached v2 index joined single digits ("678"): load() reads both.
 
    Matching (FUN-02): whole words, or the start of a word for words of 3+ letters ("photo" finds photosynthesis,
    "eal" does not find "real"). Plural "s" is ignored. Single letters and digits only count inside "criterion B"
@@ -42,9 +43,14 @@
     return out;
   }
 
+  /* Grades field -> ["8", "9", "10"] (strings, ascending by number). Accepts "8|9|10" or an array. */
+  function grades(g) {
+    var a = Array.isArray(g) ? g.map(String) : String(g || '').split('|');
+    return a.filter(Boolean).sort(function (x, y) { return x - y; });
+  }
   /* One index row -> a search item with its word lists. */
   function prep(r) {
-    var it = { title: r[0], url: r[1], type: r[2] || '', subjects: r[3] ? r[3].split('|') : [], grades: r[4] || '', desc: r[5] || '', kw: r[6] || '' };
+    var it = { title: r[0], url: r[1], type: r[2] || '', subjects: r[3] ? r[3].split('|') : [], grades: grades(r[4]), desc: r[5] || '', kw: r[6] || '' };
     it.tw = words(it.title);
     it.yw = words(it.type + ' ' + it.subjects.join(' '));
     it.kws = words(it.kw);
@@ -65,7 +71,7 @@
         continue;
       }
       if (/^(grade|grades|g|year)$/.test(w) && nx && /^([6-9]|1[0-2])$/.test(nx)) { grade = nx; i++; continue; }
-      if (/^g[6-9]$/.test(w)) { grade = w.slice(1); continue; }
+      if (/^g([6-9]|1[0-2])$/.test(w)) { grade = w.slice(1); continue; }
       if (STOP.indexOf(' ' + w + ' ') > -1) continue;
       toks.push(stem(w));
     }
@@ -130,7 +136,12 @@
       loading = fetch('/index.json').then(function (r) {
         if (!r.ok) throw new Error('index ' + r.status);
         return r.json();
-      }).then(function (d) { return (d.p || []).map(prep); });
+      }).then(function (d) {
+        var rows = d.p || [];
+        /* v2 (a cached older index): grades were single digits, "678" */
+        if (!(d.v >= 3)) rows.forEach(function (r) { r[4] = String(r[4] || '').split('').join('|'); });
+        return rows.map(prep);
+      });
       loading.catch(function () { loading = null; });
     }
     return loading;
@@ -147,9 +158,11 @@
   function typeChip(it) {
     return it.type ? '<span class="sr-type">' + icon(it.type) + esc(it.type) + '</span>' : '';
   }
+  /* ["8", "9", "10"] or "8|9|10" -> "Grades 8–10"; one grade -> "Grade 8"; none -> "". */
   function gradeLabel(g) {
-    if (!g) return '';
-    return g.length === 1 ? 'Grade ' + g : 'Grades ' + g.charAt(0) + '–' + g.charAt(g.length - 1);
+    var a = grades(g);
+    if (!a.length) return '';
+    return a.length === 1 ? 'Grade ' + a[0] : 'Grades ' + a[0] + '–' + a[a.length - 1];
   }
   function mark(text, toks) {
     var h = esc(text);
@@ -160,7 +173,7 @@
     return h;
   }
 
-  var api = { load: load, rank: rank, parse: parse, prep: prep, words: words, crits: crits, esc: esc, icon: icon, tone: tone, typeChip: typeChip, gradeLabel: gradeLabel, mark: mark };
+  var api = { load: load, rank: rank, parse: parse, prep: prep, words: words, crits: crits, esc: esc, icon: icon, tone: tone, typeChip: typeChip, gradeLabel: gradeLabel, grades: grades, mark: mark };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   root.llSearch = api;
 

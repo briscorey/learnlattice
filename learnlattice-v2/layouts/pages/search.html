@@ -20,7 +20,9 @@
         </div>
         <div class="pf-filter-group">
           <h2>Grade</h2>
-          <div id="pf-filter-grade"></div>
+          {{- /* filter boxes for the LIVE grades only (data/grades.yaml); pages may carry grades not live yet */}}
+          {{- $live := slice }}{{ range partial "grades/list.html" "live" }}{{ $live = $live | append (string .num) }}{{ end }}
+          <div id="pf-filter-grade" data-live="{{ delimit $live "|" }}"></div>
         </div>
         <div class="pf-filter-group">
           <h2>Criterion</h2>
@@ -67,9 +69,10 @@ document.addEventListener('DOMContentLoaded', function () {
   var PAGE = 30, shown = PAGE, items = [], active = {}, timer;
   if (!S) { statusEl.textContent = 'Search could not load. Please refresh the page.'; return; }
   var esc = S.esc;
+  var liveGrades = (document.getElementById('pf-filter-grade').getAttribute('data-live') || '').split('|');
   var facets = {
     subject:   function (it) { return it.subjects; },
-    grade:     function (it) { return it.grades.split('').map(function (g) { return 'Grade ' + g; }); },
+    grade:     function (it) { return it.grades.filter(function (g) { return liveGrades.indexOf(g) > -1; }).map(function (g) { return 'Grade ' + g; }); },
     criterion: function (it) { return it.crit.split('').map(function (c) { return 'Criterion ' + c; }); },
     type:      function (it) { return it.type ? [it.type] : []; }
   };

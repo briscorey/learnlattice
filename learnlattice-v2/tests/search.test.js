@@ -15,15 +15,15 @@ const top = (items, q, n) => (S.rank(items, q) || []).slice(0, n || 1).map(h => 
 const rows = [
   ['Granite or Basalt? Rock Identification', '/r/granite/', 'Lab Activity', 'Earth Science|Science', '7', 'Identify basalt and granite by grain size.', 'Rocks Criterion C'],
   ['Reading Every Baby’s Genome: Criterion D', '/r/genome/', 'Summative Task', 'Biology', '9', 'Ethics of genome screening.', 'Criterion D Genetics'],
-  ['The Bouncing Ball: MYP Criterion B (Grades 7–8)', '/r/ball/', 'Summative Task', 'Physics|Science', '78', 'Design an investigation.', 'Criterion B Energy'],
+  ['The Bouncing Ball: MYP Criterion B (Grades 7–8)', '/r/ball/', 'Summative Task', 'Physics|Science', '7|8', 'Design an investigation.', 'Criterion B Energy'],
   ['Criterion B: Investigating Patterns', '/assessment/criterion-b/', 'Rubric guide', '', '', 'Plain-language rubric.', 'Criterion B rubric assessment marking'],
   ['Healthy Meals and Real Data', '/r/meals/', 'Investigation', 'Mathematics', '6', 'A real-world survey of meal choices.', 'Statistics Health'],
-  ['Cells: EAL Word Bank and Word Mat', '/eal/cells/', 'EAL unit', 'Science|Biology', '78', 'EAL vocabulary for cells.', 'EAL ELL vocabulary word bank'],
-  ['Osmosis in Potato', '/labs/osmosis/', 'Virtual lab', 'Biology|Science', '89', 'Weigh potato cylinders in sugar solutions.', 'osmosis Criterion B Criterion C experiment'],
+  ['Cells: EAL Word Bank and Word Mat', '/eal/cells/', 'EAL unit', 'Science|Biology', '7|8', 'EAL vocabulary for cells.', 'EAL ELL vocabulary word bank'],
+  ['Osmosis in Potato', '/labs/osmosis/', 'Virtual lab', 'Biology|Science', '8|9', 'Weigh potato cylinders in sugar solutions.', 'osmosis Criterion B Criterion C experiment'],
   ['Osmosis in Potato Cells: Investigation Pack', '/r/osmosis-pack/', 'Investigation Pack', 'Biology', '8', 'Potato cylinders in six solutions.', 'Osmosis Cells Criterion C'],
-  ['Photosynthesis and Light', '/labs/photosynthesis/', 'Virtual lab', 'Biology|Science', '78', 'Count oxygen bubbles from pondweed.', 'photosynthesis Criterion B experiment'],
-  ['Friction on Different Surfaces', '/labs/friction/', 'Virtual lab', 'Physics|Science', '67', 'Pull a block over surfaces.', 'forces experiment practical'],
-  ['Pythagoras Worksheet Generator (Free, with Answers)', '/worksheets/geometry/pythagoras/', 'Worksheet generator', 'Mathematics', '89', 'Find a missing side.', 'Geometry Pythagoras worksheets printable answers'],
+  ['Photosynthesis and Light', '/labs/photosynthesis/', 'Virtual lab', 'Biology|Science', '7|8', 'Count oxygen bubbles from pondweed.', 'photosynthesis Criterion B experiment'],
+  ['Friction on Different Surfaces', '/labs/friction/', 'Virtual lab', 'Physics|Science', '6|7', 'Pull a block over surfaces.', 'forces experiment practical'],
+  ['Pythagoras Worksheet Generator (Free, with Answers)', '/worksheets/geometry/pythagoras/', 'Worksheet generator', 'Mathematics', '8|9|10', 'Find a missing side.', 'Geometry Pythagoras worksheets printable answers'],
   ['Pythagoras’ theorem', '/worked-examples/pythagoras.html', 'Worked example', 'Mathematics', '', 'Finding a missing side', 'Geometry students step by step'],
 ];
 const items = rows.map(S.prep);
@@ -32,6 +32,9 @@ ok(S.parse('criterion B').crit === 'B' && S.parse('criterion B').toks.length ===
 ok(S.parse('Criteria B and D').crit === 'BD', 'criteria B and D gives both letters');
 ok(S.parse('grade 8 forces').grade === '8' && S.parse('grade 8 forces').toks.join() === 'force', 'grade 8 is a filter; forces is stemmed');
 ok(S.parse('the labs').toks.join() === 'lab', 'stop words dropped, plural s ignored');
+ok(S.parse('grade 10 functions').grade === '10' && S.parse('g10 functions').grade === '10' && S.parse('g7').grade === '7', 'grade 10 and the g10 shorthand are grade filters');
+ok(S.gradeLabel('8|9|10') === 'Grades 8–10' && S.gradeLabel('10|8|9') === 'Grades 8–10' && S.gradeLabel('9') === 'Grade 9' && S.gradeLabel('') === '', 'grade labels read whole numbers, sorted by number');
+ok(S.prep(['T', '/t/', 'Page', '', '8|9|10', '', '']).grades.join() === '8,9,10', 'grades field "8|9|10" -> ["8","9","10"]');
 ok(S.crits('Water Quality IDU: MYP Criteria B, C and D') === 'BCD', 'criterion letters read from "Criteria B, C and D"');
 ok(S.crits('Criterion A: Knowing') === 'A' && S.crits('criteria assessed') === '', 'criterion letters need a capital letter');
 ok(S.rank(items, '') === null && S.rank(items, '   ') === null, 'empty query gives no ranking');
@@ -52,6 +55,7 @@ ok(top(items, 'photosynthesis lab')[0] === '/labs/photosynthesis/' && top(items,
 ok(top(items, 'pythagoras worksheet')[0] === '/worksheets/geometry/pythagoras/', 'pythagoras worksheet: the generator');
 ok(top(items, 'Osmosis in Potato')[0] === '/labs/osmosis/' && S.rank(items, 'Osmosis in Potato')[0].s >= 1000, 'an exact title ranks first');
 ok(top(items, 'grade 6 forces', 5).join() === '/labs/friction/', 'grade filter keeps only pages for that grade');
+ok(top(items, 'grade 10 pythagoras', 5).join() === '/worksheets/geometry/pythagoras/' && S.rank(items, Object.assign(S.parse('pythagoras'), { grade: '1' })).length === 0, 'grade 10 filter matches "10" as a whole grade, never "1"');
 const partial = S.rank(items, 'osmosis volcano');
 ok(partial.partial && partial[0].it.url === '/labs/osmosis/', 'when no page has every word, the best partial matches are shown and flagged');
 ok(S.mark('Osmosis in potato', ['osmosi']) === '<mark>Osmosis</mark> in potato', 'highlighting marks the whole word');
@@ -68,7 +72,7 @@ if (!fs.existsSync(idxFile)) {
   return finish();
 }
 const idx = JSON.parse(fs.readFileSync(idxFile, 'utf8'));
-ok(idx.v === 2 && Array.isArray(idx.p), 'index.json is the compact v2 format');
+ok(idx.v === 3 && Array.isArray(idx.p), 'index.json is the compact v3 format');
 const all = idx.p.map(S.prep);
 const urls = new Set(all.map(i => i.url));
 const types = new Set(all.map(i => i.type));
@@ -84,7 +88,10 @@ ok(all.filter(i => i.type === 'Worksheet generator').length >= 20, 'all workshee
 ok(!all.some(i => /\/online\/$|\/review\/|thanks/.test(i.url)), 'no online twins, review queue or thank-you pages');
 ok(all.every(i => i.title && i.url && i.type), 'every row has a title, URL and type');
 ok(all.every(i => i.desc.length <= 121), 'summaries are short');
-ok(all.every(i => /^[6-9]*$/.test(i.grades)), 'grades are digits 6 to 9');
+ok(idx.p.every(r => /^(\d+(\|\d+)*)?$/.test(r[4])), 'grades are whole numbers joined by "|" ("8|9|10")');
+ok(idx.p.every(r => { const g = r[4] ? r[4].split('|').map(Number) : []; return g.every((n, k) => n >= 6 && n <= 12 && (!k || n > g[k - 1])); }), 'grades are school grades, ascending, no repeats');
+ok(!all.some(i => i.url.startsWith('/year-levels/myp-year-')), 'no /year-levels/myp-year-N/ term page is indexed');
+ok((all.find(i => i.url === '/year-levels/') || { grades: [] }).grades.length >= 4, 'the grades hub carries the site grade range');
 ok(!all.some(i => /&#\d+;|&lt;|&amp;/.test(i.title + i.desc)), 'no HTML entities in titles or summaries');
 ok(fs.statSync(idxFile).size < 200 * 1024, 'index.json stays under 200 KB raw');
 
