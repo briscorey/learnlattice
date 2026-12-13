@@ -4,12 +4,21 @@
 # descriptors (IB MYP Mathematics guide); it is not a verbatim quotation.
 # Labels are short LearnLattice summaries of each band, not IB wording.
 # No em dashes in this file (site convention).
+# `year5.strands`: Grade 10 (MYP Year 5) strands in LearnLattice's own words (not IB wording), picked by
+# partial criteria/strands.html for pages whose grades are only Grade 10. Bands stay Year 3 for now.
+# These cards belong to the framework named below (registry: data/criteria_frameworks.yaml).
+framework: "myp-2014"
 
 A:
   strands:
     - "Select appropriate mathematics when solving problems in both familiar and unfamiliar situations"
     - "Apply the selected mathematics successfully when solving problems"
     - "Solve problems correctly in a variety of contexts"
+  year5:  # Grade 10 (MYP Year 5) strands in LearnLattice's own words; picked by partial criteria/strands.html
+    strands:
+      - "Choose the mathematics that fits a problem, whether it looks familiar or new"
+      - "Use the mathematics you chose accurately, one step at a time"
+      - "Reach correct answers across many different kinds of problem"
   bands:
     - level: "0"
       label: "Not yet"
@@ -53,6 +62,11 @@ B:
     - "Select and apply mathematical problem-solving techniques to discover complex patterns"
     - "Describe patterns as relationships and/or general rules consistent with findings"
     - "Verify and justify relationships and/or general rules (Year 5: prove, or verify and justify)"
+  year5:  # Grade 10 (MYP Year 5) strands in LearnLattice's own words; picked by partial criteria/strands.html
+    strands:
+      - "Pick problem-solving methods and use them to uncover complex patterns"
+      - "State each pattern as a general rule or relationship that matches your results"
+      - "Prove the rule, or test it on new cases and explain why it must always hold"
   bands:
     - level: "0"
       label: "Not yet"
@@ -99,6 +113,13 @@ C:
     - "Move between different forms of mathematical representation (Years 3 and 5 only)"
     - "Communicate complete and coherent mathematical lines of reasoning"
     - "Organise information using a logical structure"
+  year5:  # Grade 10 (MYP Year 5) strands in LearnLattice's own words; picked by partial criteria/strands.html
+    strands:
+      - "Use precise notation, symbols and maths vocabulary when you write and when you talk"
+      - "Choose representations (tables, graphs, diagrams, algebra) that show the information well"
+      - "Switch between representations whenever it makes the explanation clearer"
+      - "Give a full chain of reasoning in which every step leads to the next"
+      - "Lay out the work in a logical order that a reader can follow"
   bands:
     - level: "0"
       label: "Not yet"
@@ -144,6 +165,13 @@ D:
     - "Apply the selected mathematical strategies successfully to reach a solution"
     - "Justify the degree of accuracy of a solution (Years 1 and 3: explain)"
     - "Justify whether a solution makes sense in the context of the authentic real-life situation (Year 1: describe; Year 3: explain)"
+  year5:  # Grade 10 (MYP Year 5) strands in LearnLattice's own words; picked by partial criteria/strands.html
+    strands:
+      - "Pick out the parts of a real situation that matter for the maths"
+      - "Choose mathematical strategies that suit the real situation"
+      - "Carry out those strategies correctly to reach a solution"
+      - "Justify how accurate your solution is, with reasons"
+      - "Justify whether your solution makes sense in the real situation"
   bands:
     - level: "0"
       label: "Not yet"

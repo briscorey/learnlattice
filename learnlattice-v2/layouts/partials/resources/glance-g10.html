@@ -1,0 +1,30 @@
+{{- /* resources/glance-g10.html: extra "At a Glance" rows (inside <dl class="rs-glance">) for the Grade 10
+       content model. Each row appears only when its field is set, so pages without these fields are unchanged.
+         tier: standard|extended          -> "Course: [Standard]" badge (maths)
+         myp_sciences_course: integrated|biology|chemistry|physics -> "Course: [Integrated science]" badge
+         alignment: [{label, value, codes, syllabus_years}] -> "Also fits: IGCSE, GCSE" (MYP left out)
+         exam_practice: {session, duration, ...} -> "Exam style: May session, 2 hours"
+         checked: 2027-01-15               -> "Checked 15 Jan 2027", quiet
+       Labels: data/content_model.yaml, data/alignment.yaml. Docs: docs/content-model-grade-10.md
+       Call: {{ partial "resources/glance-g10.html" . }} */ -}}
+{{- $cm := site.Data.content_model -}}
+{{- $badge := "display:inline-block;padding:0 8px;border:1px solid var(--border);border-radius:999px;font-weight:600;line-height:1.6" -}}
+{{- with .Params.tier }}{{ with index $cm.tiers (lower (string .)) -}}
+<div class="rs-glance-row" data-g10="tier"><dt>Course</dt><dd><span class="rs-badge" style="{{ $badge | safeCSS }}">{{ .label }}</span></dd></div>
+{{- end }}{{ end -}}
+{{- with .Params.myp_sciences_course }}{{ with index $cm.sciences_courses (lower (string .)) -}}
+<div class="rs-glance-row" data-g10="course"><dt>Course</dt><dd><span class="rs-badge" style="{{ $badge | safeCSS }}">{{ .label }}</span></dd></div>
+{{- end }}{{ end -}}
+{{- with .Params.exam_practice -}}
+{{- $bits := slice }}{{ with index . "session" }}{{ $bits = $bits | append (printf "%s session" .) }}{{ end }}{{ with index . "duration" }}{{ $bits = $bits | append . }}{{ end -}}
+{{- with $bits }}<div class="rs-glance-row" data-g10="exam"><dt>Exam style</dt><dd>{{ delimit . ", " }}</dd></div>{{ end -}}
+{{- end -}}
+{{- with .Params.alignment -}}
+{{- $fits := slice }}{{ $tip := slice -}}
+{{- range . }}{{ $l := index (where site.Data.alignment.labels "key" (string .label)) 0 }}{{ if and $l $l.also_fits }}{{ if not (in $fits $l.key) }}{{ $fits = $fits | append $l.key }}{{ end }}{{ $tip = $tip | append (printf "%s%s" .value (cond (gt (len (.codes | default slice)) 0) (printf " (%s)" (delimit (.codes | default slice) ", ")) "")) }}{{ end }}{{ end -}}
+{{- with $fits }}<div class="rs-glance-row" data-g10="alignment"><dt>Also fits</dt><dd title="{{ delimit $tip "; " }}">{{ delimit . ", " }}</dd></div>{{ end -}}
+{{- end -}}
+{{- with .Params.checked -}}
+{{- $t := time.AsTime . -}}
+<div class="rs-glance-row" data-g10="checked"><dt>Checked</dt><dd style="color:var(--ink-muted);font-weight:400"><time datetime="{{ $t.Format "2006-01-02" }}">{{ $t.Format "2 Jan 2006" }}</time></dd></div>
+{{- end -}}

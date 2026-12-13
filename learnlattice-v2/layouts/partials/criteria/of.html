@@ -1,0 +1,30 @@
+{{- /* criteria/of.html: the criteria a page carries, resolved against its framework (criteria/framework.html).
+       Sources, in order: `criteria` (list or single value; labs), `criterion` (assessment pages),
+       `exam_practice.criteria`, and for letter frameworks (myp-2014) "Criterion X" tags and the
+       "Criterion B Pack" type. Keys the framework does not know are dropped.
+       Input: a page, or (dict "page" $p "subject" "math"|"science"); the subject defaults to "math" when
+       `subjects` has Mathematics and no science subject, else "science".
+       Returns dict: framework (key), label, status, subject, keys ([]string, framework order),
+       items ([{key, name, max}]).  Call: {{ $c := partial "criteria/of.html" . }} */ -}}
+{{- $page := . -}}{{- $subj := "" -}}
+{{- if reflect.IsMap . }}{{ $page = .page }}{{ $subj = .subject | default "" }}{{ end -}}
+{{- $fw := partial "criteria/framework.html" $page -}}
+{{- $subjects := $page.Params.subjects | default slice -}}
+{{- if not $subj -}}
+  {{- $sci := intersect $subjects (slice "Science" "Biology" "Chemistry" "Physics" "Earth Science" "Space Science" "Ecology") -}}
+  {{- $subj = cond (and (in $subjects "Mathematics") (not $sci)) "math" "science" -}}
+{{- end -}}
+{{- $raw := slice -}}
+{{- range slice "criteria" "criterion" -}}
+  {{- with index $page.Params . }}{{ if reflect.IsSlice . }}{{ range . }}{{ $raw = $raw | append (string .) }}{{ end }}{{ else }}{{ $raw = $raw | append (string .) }}{{ end }}{{ end -}}
+{{- end -}}
+{{- with $page.Params.exam_practice }}{{ with index . "criteria" }}{{ range . }}{{ $raw = $raw | append (string .) }}{{ end }}{{ end }}{{ end -}}
+{{- if eq $fw.key "myp-2014" -}}
+  {{- range $page.Params.tags | default slice }}{{ with findRESubmatch `^Criterion ([A-D])$` . 1 }}{{ $raw = $raw | append (index (index . 0) 1) }}{{ end }}{{ end -}}
+  {{- if in ($page.Params.resource_types | default slice) "Criterion B Pack" }}{{ $raw = $raw | append "B" }}{{ end -}}
+{{- end -}}
+{{- $keys := slice -}}{{- $items := slice -}}
+{{- range index $fw.criteria $subj | default slice -}}
+  {{- if in $raw .key }}{{ $keys = $keys | append .key }}{{ $items = $items | append . }}{{ end -}}
+{{- end -}}
+{{- return dict "framework" $fw.key "label" $fw.label "status" $fw.status "subject" $subj "keys" $keys "items" $items -}}

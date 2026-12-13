@@ -1,0 +1,22 @@
+{{- /* seo/alignment-jsonld.html: schema.org AlignmentObjects for a resource's `alignment:` list
+       (labels from data/alignment.yaml; unknown labels are skipped). Returns a slice of dicts, empty when the page
+       has no `alignment`, so including it changes nothing on existing pages.
+       Include inside a JSON-LD "educationalAlignment" array, after the last existing object:
+         {{ range partial "seo/alignment-jsonld.html" . }}, {{ . | jsonify | safeJS }}{{ end }}
+       Each entry {label, value, codes, syllabus_years} -> {"@type": "AlignmentObject", "alignmentType": "teaches",
+       "educationalFramework": <label's framework>, "targetName": value, "targetDescription": "Codes: ...; syllabus 2025–2027"}. */ -}}
+{{- $out := slice -}}
+{{- range .Params.alignment | default slice -}}
+  {{- $l := index (where site.Data.alignment.labels "key" (string .label)) 0 -}}
+  {{- if and $l .value -}}
+    {{- $d := slice -}}
+    {{- with .codes }}{{ $d = $d | append (printf "Codes: %s" (delimit . ", ")) }}{{ end -}}
+    {{- with .syllabus_years }}{{ $d = $d | append (printf "syllabus %s" .) }}{{ end -}}
+    {{- if $d -}}
+      {{- $out = $out | append (dict "@type" "AlignmentObject" "alignmentType" "teaches" "educationalFramework" $l.framework "targetName" .value "targetDescription" (delimit $d "; ")) -}}
+    {{- else -}}
+      {{- $out = $out | append (dict "@type" "AlignmentObject" "alignmentType" "teaches" "educationalFramework" $l.framework "targetName" .value) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

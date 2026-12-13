@@ -88,6 +88,7 @@ collections:
           - "Data Analysis"
           - "Comparison Task"
           - "Fieldwork Study"
+          - "Exam Practice"
 
       - label: "Tags"
         name: "tags"

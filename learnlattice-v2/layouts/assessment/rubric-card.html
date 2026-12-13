@@ -22,10 +22,12 @@
   {{/* Bands and strands come from data/rubric_cards.yaml (MYP Mathematics, corrected).
        Edit the data file, not this template. */}}
   {{ $card := index (site.Data.rubric_cards | default dict) $criterion }}
+  {{/* Year 5 strands (card.year5) for Grade 10-only pages or rubric_year: 5; Year 3 otherwise (criteria/strands.html) */}}
+  {{ $st := partial "criteria/strands.html" (dict "page" $ "entry" $card) }}
   {{ with $card }}
-  {{ with .strands }}
+  {{ with $st.strands }}
     <div class="rubric-level rubric-strands" data-level="strands" style="grid-column:1/-1">
-      <div class="rubric-level-header"><span class="rubric-level-num">{{ len . }}</span><span class="rubric-level-label">Strands (what Criterion {{ $criterion }} assesses)</span></div>
+      <div class="rubric-level-header"><span class="rubric-level-num">{{ len . }}</span><span class="rubric-level-label">Strands (what Criterion {{ $criterion }} assesses{{ if eq $st.year 5 }} in MYP Year 5{{ end }})</span></div>
       <div class="rubric-descriptor"><ol>{{ range . }}<li>{{ . }}</li>{{ end }}</ol></div>
     </div>
   {{ end }}

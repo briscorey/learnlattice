@@ -1,0 +1,12 @@
+{{- /* criteria/framework.html: the criteria framework of a page (or a front-matter map such as an exam_practice
+       block), from data/criteria_frameworks.yaml. Reads `criteria_framework`; missing or unknown -> the registry
+       default (myp-2014), so every existing page keeps its A to D criteria.
+       Returns the registry entry plus "key": .key, .label, .status (current|reported), .jsonld_framework,
+       .criteria.math / .criteria.science ([{key, name, max}]).
+       Call: {{ $fw := partial "criteria/framework.html" . }}. Companions: criteria/of.html, criteria/label.html. */ -}}
+{{- $reg := site.Data.criteria_frameworks -}}
+{{- $p := dict -}}
+{{- if reflect.IsMap . }}{{ $p = . }}{{ else }}{{ with .Params }}{{ $p = . }}{{ end }}{{ end -}}
+{{- $key := string (index $p "criteria_framework" | default $reg.default) -}}
+{{- if not (index $reg.frameworks $key) }}{{ $key = $reg.default }}{{ end -}}
+{{- return merge (index $reg.frameworks $key) (dict "key" $key) -}}

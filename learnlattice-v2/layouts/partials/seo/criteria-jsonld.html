@@ -1,0 +1,14 @@
+{{- /* seo/criteria-jsonld.html: framework-aware schema.org AlignmentObjects ("assesses") for the criteria a page
+       carries (criteria/of.html). For myp-2014 each object is {"alignmentType": "assesses",
+       "educationalFramework": "IB MYP Assessment Criteria", "targetName": "Criterion B"}, the same as the resource
+       JSON-LD builds from "Criterion X" tags today. Other frameworks use the criterion name as targetName.
+       Returns a slice of dicts. Include like seo/alignment-jsonld.html:
+         {{ range partial "seo/criteria-jsonld.html" . }}, {{ . | jsonify | safeJS }}{{ end }} */ -}}
+{{- $c := partial "criteria/of.html" . -}}
+{{- $fw := partial "criteria/framework.html" . -}}
+{{- $out := slice -}}
+{{- range $c.items -}}
+  {{- $name := cond (eq $fw.key "myp-2014") (printf "Criterion %s" .key) .name -}}
+  {{- $out = $out | append (dict "@type" "AlignmentObject" "alignmentType" "assesses" "educationalFramework" $fw.jsonld_framework "targetName" $name) -}}
+{{- end -}}
+{{- return $out -}}

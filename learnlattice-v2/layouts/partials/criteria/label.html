@@ -1,0 +1,18 @@
+{{- /* criteria/label.html: the short criteria label for a page's chips and meta lines, framework-aware.
+       myp-2014 (default): "MYP Criteria " + the page's `criteria` list as written, joined by .sep, which is
+       exactly what the lab templates printed before the framework key existed ("MYP Criteria B and C").
+       Other frameworks: the criteria names from data/criteria_frameworks.yaml, e.g. "MYP criteria: Investigating".
+       Call: {{ partial "criteria/label.html" (dict "page" . "sep" " and ") }} */ -}}
+{{- $p := .page -}}{{- $sep := .sep | default " and " -}}
+{{- $fw := partial "criteria/framework.html" $p -}}
+{{- $out := "" -}}
+{{- if eq $fw.key "myp-2014" -}}
+  {{- $raw := $p.Params.criteria | default slice -}}
+  {{- if not (reflect.IsSlice $raw) }}{{ $raw = slice $raw }}{{ end -}}
+  {{- $out = printf "MYP Criteria %s" (delimit $raw $sep) -}}
+{{- else -}}
+  {{- $c := partial "criteria/of.html" $p -}}
+  {{- $names := slice }}{{ range $c.items }}{{ $names = $names | append .name }}{{ end -}}
+  {{- $out = printf "MYP criteria: %s" (delimit $names ", " " and ") -}}
+{{- end -}}
+{{- return $out -}}
