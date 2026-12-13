@@ -368,3 +368,18 @@ skills:
     blurb: "Rectangles, triangles, parallelograms, trapezia and L-shapes drawn to scale, from 8 × 5 to missing sides and mixed units."
     sample: "½ × 10 × 6 = 30 cm²"
     levels: ["Rectangles, squares, right triangles", "Perpendicular heights, trapezia, L-shapes", "Missing sides, frames, units"]
+  - id: balancing-equations
+    title: Balancing chemical equations
+    short: "Balancing equations"
+    status: live
+    subject: science
+    url: /worksheets/science/chemistry/balancing-equations/
+    branch: Chemistry
+    topic: "Chemical reactions"
+    icon: balance
+    job: "balance chemical equations"
+    grades: "Grades 8–10"
+    tags: ["MYP Years 3–5", "GCSE Chemistry", "NGSS MS-PS1-5"]
+    blurb: "Real reactions, from H₂ + O₂ → H₂O to octane burning and Al₂(SO₄)₃: count atoms, balance, and turn word equations into symbol equations."
+    sample: "2H₂ + O₂ → 2H₂O"
+    levels: ["Count atoms, simple reactions", "Three or four substances, a missing number", "Combustion, brackets, word equations"]

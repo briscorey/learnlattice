@@ -1,0 +1,120 @@
+/* Balancing chemical equations generator (/worksheets/science/chemistry/balancing-equations/ and its online page).
+   Loaded only there, after worksheet-generator.css. Each element has its own colour (wsb-k0 to wsb-k11, chosen in
+   static/js/worksheets/balancing-equations.js: O red, H blue, C charcoal, N indigo, Cl green, Na purple, S amber,
+   Fe orange, others teal, pink, brown, olive). The atom tables are a small balance per element: left bar, = or ≠,
+   right bar. The paper stays light in dark mode; online mode and the hero switch to the dark set. */
+.ws,#ws-print-root{
+  --e0:#D62839;--e1:#1C72C4;--e2:#3D4448;--e3:#4B4FC4;--e4:#1E8A3C;--e5:#8A3FC2;
+  --e6:#A86F00;--e7:#C9541A;--e8:#0F8080;--e9:#C2337A;--e10:#8A5A2B;--e11:#5E7F12;--wsb-ok:#17803D;--wsb-no:#C62D3C}
+html.dark .ws-gen--online,html.dark .wsv-bal{
+  --e0:#FF7A85;--e1:#7CC0FF;--e2:#C9D1D4;--e3:#A9ACFF;--e4:#7EE29A;--e5:#D1A6FF;
+  --e6:#FFD266;--e7:#FFAA78;--e8:#6FE0DC;--e9:#FF9CCB;--e10:#E0B48A;--e11:#C4E57A;--wsb-ok:#7EE29A;--wsb-no:#FF8A95}
+.wsb-k0{--e:var(--e0)}.wsb-k1{--e:var(--e1)}.wsb-k2{--e:var(--e2)}.wsb-k3{--e:var(--e3)}.wsb-k4{--e:var(--e4)}.wsb-k5{--e:var(--e5)}
+.wsb-k6{--e:var(--e6)}.wsb-k7{--e:var(--e7)}.wsb-k8{--e:var(--e8)}.wsb-k9{--e:var(--e9)}.wsb-k10{--e:var(--e10)}.wsb-k11{--e:var(--e11)}
+
+/* ── formulae: upright letters, real subscripts, big numbers in bold ── */
+.wsb-q,.wsb-a,.wsb-eq{font-family:'Atkinson Hyperlegible',sans-serif;font-style:normal}
+.wsb-eq{white-space:normal;line-height:1.9}
+.wsb-s{white-space:nowrap}
+.wsb-eq sub,.wsb-help sub,.ws-fb sub,.wsb-do sub{font-size:.68em;line-height:0;vertical-align:-.32em}
+.wsb-c{font-weight:700;margin-right:.06em}
+.wsb-hi{background:#FFE873;color:#5C4300;border-radius:.3em;padding:0 .25em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wsb-ar{display:inline-block;margin:0 .25em;font-weight:700}
+.wsb-b{display:inline-block;width:1.45em;height:1.45em;margin-right:.14em;vertical-align:-.42em;border:1.5px solid #8C979A;border-radius:.32em;background:#fff}
+.wsb-el{display:inline-block;min-width:1.9em;text-align:center;padding:.02em .35em;border-radius:.45em;font:700 .92em/1.35 'Atkinson Hyperlegible',sans-serif;
+  color:var(--e);background:color-mix(in srgb,var(--e) 13%,transparent);border:1.5px solid color-mix(in srgb,var(--e) 45%,transparent);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wsb-tally{display:flex;flex-wrap:wrap;gap:.4em .9em;margin-top:.35em}
+.wsb-tl{display:inline-flex;align-items:center;gap:.35em}
+.wsb-a.wsb-tally{margin:0;display:inline-flex}
+.wsb-a.wsb-tally b{color:var(--e);font-weight:700;margin-left:-.1em}
+.wsb-cnt .wsb-eq{font-size:1.12em}
+.wsb-word .wsb-wd{display:block;font-weight:600}
+.wsb-help{display:block;font-size:.8em;color:#5C6366;margin-top:.15em}
+.wsb-sk{display:none}
+
+/* ── worksheet: equations get a full row from silver up; the boxes are the answer space ── */
+.ws-sheet:not(:has(.ws-lv-bronze)) .ws-qs:has(.wsb-q){grid-template-columns:1fr}
+.ws-qs:has(.wsb-q){grid-auto-rows:auto}
+.ws-qs li:has(.wsb-q:not(.wsb-word)) .ws-line{display:none}
+.ws-qs li:has(.wsb-q){padding-bottom:.5em}
+.ws-qs li:has(.wsb-word) .ws-line{min-height:2.4em}
+.ws-key:has(.wsb-a){grid-template-columns:1fr 1fr}
+.ws-key .wsb-a small{font-size:.86em;color:#5C6366}
+
+/* ── worked solutions: atom tables (a balance per element) and one line per element ── */
+.wsb-tab{display:grid;gap:.18em;margin:.2em 0 .35em;font:600 .9em/1.2 'Atkinson Hyperlegible',sans-serif;max-width:24em}
+.wsb-tr{display:grid;grid-template-columns:3em minmax(0,1fr) 1.4em minmax(0,1fr);align-items:center;column-gap:.3em}
+.wsb-th{font-size:.78em;letter-spacing:.04em;text-transform:uppercase;color:#5C6366}
+.wsb-th>span:nth-child(2){text-align:right}
+.wsb-bar{display:flex;align-items:center;gap:.3em}
+.wsb-lft .wsb-bar{flex-direction:row-reverse}
+.wsb-bar i{display:block;height:.75em;width:var(--w);border-radius:.4em;background:var(--e);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wsb-bar b{color:var(--e);min-width:1.2em}
+.wsb-lft .wsb-bar b{text-align:right}
+.wsb-mid{text-align:center;font-weight:700;font-size:1.1em}
+.wsb-tr.is-ok .wsb-mid{color:var(--wsb-ok)}
+.wsb-tr.is-no .wsb-mid{color:var(--wsb-no)}
+.wsb-tr.is-no .wsb-el{box-shadow:0 0 0 2px color-mix(in srgb,var(--wsb-no) 40%,transparent)}
+.wsb-do{display:block;font-size:.9em}
+.wsb-tick{color:var(--wsb-ok);font-weight:700}
+.ws-sols li.ws-st-bal>.wsb-eq{display:block;font-size:1.04em}
+.ws-sols>li:has(.wsb-tab){border-left-color:#D62839}
+
+/* ── online: one box per number; the engine's own answer field stays hidden and is filled from the boxes ── */
+.ws-oq>li:has(.wsb-q){grid-template-columns:1fr}
+.ws-oq .wsb-q{font-size:20px}
+.ws-oq .wsb-sk{display:block;margin-top:.3em}
+.ws-oq .wsb-help{display:none}
+.ws-oq li:has(.wsb-in) .ws-oq-in input,.ws-oq li:has(.wsb-in) .ws-echo{display:none}
+.ws-oq li:has(.wsb-in) .ws-oq-in{justify-content:flex-start}
+.ws-oq input.wsb-in{flex:none;width:2.3em;min-height:44px;height:44px;padding:2px;margin-right:.12em;text-align:center;font:700 20px/1 'Atkinson Hyperlegible',sans-serif;vertical-align:middle;border-radius:10px}
+.ws-oq>li.is-right input.wsb-in{border-color:var(--ok);background:transparent}
+.ws-fb .wsb-el{font-size:.86em}
+
+/* ── hero: 2H₂ + O₂ → 2H₂O on a balance that levels out ── */
+.wsv-bal{margin:0;padding:14px 16px 12px;border-radius:22px;background:color-mix(in srgb,var(--mh-card) 82%,transparent);border:1px solid var(--mh-line);box-shadow:0 12px 30px rgba(31,42,46,.08)}
+html.dark .wsv-bal{box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.wsv-bal svg{display:block;width:100%;height:auto;overflow:visible}
+.wsv-bal text{font:700 22px/1 'Atkinson Hyperlegible',sans-serif;fill:var(--mh-ink);text-anchor:middle}
+.wsv-bal .v-sub{font-size:14px}
+.wsv-bal .v-co{fill:var(--e0)}
+.wsv-bal .v-h{fill:var(--e1)}.wsv-bal .v-o{fill:var(--e0)}
+.wsv-bal .v-bond{stroke:var(--mh-muted);stroke-width:3}
+.wsv-bal .v-post,.wsv-bal .v-beam{stroke:var(--mh-ink);stroke-width:4;stroke-linecap:round;fill:none}
+.wsv-bal .v-pan{fill:color-mix(in srgb,var(--mh-ink) 8%,transparent);stroke:var(--mh-ink);stroke-width:2.5}
+.wsv-bal .v-base{fill:var(--mh-ink)}
+.wsv-bal .v-cnt text{font-size:15px}
+.wsv-bal .v-cnt .v-tx-h{fill:var(--e1)}.wsv-bal .v-cnt .v-tx-o{fill:var(--e0)}
+.wsv-bal figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;font-size:14px;line-height:1.45;color:var(--mh-muted)}
+.wsv-bal figcaption sub{font-size:.72em}
+.wsv-bal .wsv-replay{flex:none;font:700 13px/1 'Atkinson Hyperlegible',sans-serif;padding:8px 12px;min-height:36px;border-radius:999px;cursor:pointer;
+  color:var(--e0);background:color-mix(in srgb,var(--e0) 14%,transparent);border:2px solid transparent}
+.wsv-bal .wsv-replay:hover{border-color:var(--e0)}
+.wsv-bal .wsv-replay:focus-visible{outline:3px solid var(--e0);outline-offset:2px}
+.wsv-bal:not(.is-armed) .wsv-replay{display:none}
+/* timeline (about 4.5 s): tilted to the left (4 atoms against 3), the 2 in front of H2O tips it right, the 2 in front
+   of H2 levels it; without JS or with reduced motion the last (level) frame shows */
+.wsv-bal .v-tilt{transform-box:view-box;transform-origin:220px 92px}
+.wsv-bal .v-hang{transform-box:fill-box;transform-origin:50% 0}
+.wsv-bal.is-play .v-tilt{animation:wbTilt 4.4s ease-in-out both}
+.wsv-bal.is-play .v-hang{animation:wbHang 4.4s ease-in-out both}
+.wsv-bal.is-play .v-add2{animation:wbPop .5s 1.5s cubic-bezier(.3,1.6,.5,1) both}
+.wsv-bal.is-play .v-add1{animation:wbPop .5s 3s cubic-bezier(.3,1.6,.5,1) both}
+.wsv-bal.is-play .v-st0{animation:wbSt0 4.4s both}
+.wsv-bal.is-play .v-st1{animation:wbSt1 4.4s both}
+.wsv-bal.is-play .v-st2{animation:wbSt2 4.4s both}
+@keyframes wbTilt{0%,28%{transform:rotate(-7deg)}36%,62%{transform:rotate(6deg)}72%,100%{transform:rotate(0)}}
+@keyframes wbHang{0%,28%{transform:rotate(7deg)}36%,62%{transform:rotate(-6deg)}72%,100%{transform:rotate(0)}}
+@keyframes wbPop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes wbSt0{0%,30%{opacity:1}34%,100%{opacity:0}}
+@keyframes wbSt1{0%,31%{opacity:0}35%,64%{opacity:1}68%,100%{opacity:0}}
+@keyframes wbSt2{0%,65%{opacity:0}70%,100%{opacity:1}}
+.wsv-bal .v-add1,.wsv-bal .v-add2{transform-box:fill-box;transform-origin:50% 50%}
+.wsv-bal:not(.is-play) .v-st0,.wsv-bal:not(.is-play) .v-st1{opacity:0}
+
+@media print{
+  #ws-print-root .ws-key:has(.wsb-a){grid-template-columns:1fr 1fr}
+  #ws-print-root .wsb-b{border-color:#666}
+  #ws-print-root .ws-qs li:has(.wsb-q){padding:3pt 0 2pt}
+}

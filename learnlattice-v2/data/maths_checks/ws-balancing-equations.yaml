@@ -1,0 +1,38 @@
+# Worked examples on the balancing chemical equations generator page. The generated questions are checked by
+# tests/worksheets-balancing-equations.test.js (every reaction balanced, smallest whole numbers); these pin the page text.
+- page: worksheets/science/chemistry/balancing-equations
+  what: "Example 1: 2Ca(OH)2 has 2 Ca, 4 O and 4 H (O: 1 × 2 per formula, then × 2)"
+  compute: "2 * (1 * 2)"
+  fmt: "d"
+  expect: "4"
+  contains: ["So 2Ca(OH)₂ has 2 Ca, 4 O and 4 H atoms.", "2 × 2 = 4", "2 × 1 = 2"]
+- page: worksheets/science/chemistry/balancing-equations
+  what: "Example 1: 2H2 + O2 → 2H2O has H 4 = 4 and O 2 = 2"
+  compute: "2 * 2"
+  fmt: "d"
+  expect: "4"
+  contains: ["So 2H₂ + O₂ → 2H₂O.", "Check: H 4 = 4, O 2 = 2."]
+- page: worksheets/science/chemistry/balancing-equations
+  what: "Example 2: 4Al + 3O2 → 2Al2O3, oxygen 3 × 2 = 2 × 3 = 6 (the LCM of 2 and 3)"
+  compute: "math.lcm(2, 3)"
+  fmt: "d"
+  expect: "6"
+  contains: ["So 4Al + 3O₂ → 2Al₂O₃.", "Check: Al 4 = 4, O 6 = 6.", "8Al + 6O₂ → 4Al₂O₃", "Zn + 2HCl → ZnCl₂ + H₂"]
+- page: worksheets/science/chemistry/balancing-equations
+  what: "Example 3: propane needs 3 × 2 + 4 × 1 = 10 oxygen atoms, so 5O2"
+  compute: "3 * 2 + 4 * 1"
+  fmt: "d"
+  expect: "10"
+  contains: ["So C₃H₈ + 5O₂ → 3CO₂ + 4H₂O.", "Check: C 3 = 3, H 8 = 8, O 10 = 10."]
+- page: worksheets/science/chemistry/balancing-equations
+  what: "Example 3 odd oxygen: ethane 2 × 2 + 3 = 7 oxygen atoms, doubled 2C2H6 + 7O2 → 4CO2 + 6H2O has O 14 = 4 × 2 + 6"
+  compute: "4 * 2 + 6"
+  fmt: "d"
+  expect: "14"
+  contains: ["2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O", "O 14 = 14", "needs 7 oxygen atoms"]
+- page: worksheets/science/chemistry/balancing-equations
+  what: "Example 3 brackets and word equation: 3 SO4 groups; methane burns as CH4 + 2O2 → CO2 + 2H2O (O 2 × 2 = 4 on the left, 2 + 2 = 4 on the right)"
+  compute: "1 * 2 + 2 * 1"
+  fmt: "d"
+  expect: "4"
+  contains: ["2Al + 3H₂SO₄ → Al₂(SO₄)₃ + 3H₂", "CH₄ + 2O₂ → CO₂ + 2H₂O"]
