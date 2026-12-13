@@ -23,7 +23,7 @@ const SG=[0,1,2,3,4,5,6];
 const CC=[['In a seaside town, the number of ice creams sold and the number of people with sunburn each day{p}','Both go up on hot, sunny days.','Eating ice cream causes sunburn.','Getting sunburnt makes people buy ice cream.'],
 ['In a city, the number of umbrellas sold and the number of car crashes each day{p}','Both go up on rainy days.','Buying an umbrella causes car crashes.','Car crashes make people buy umbrellas.'],
 ['For children aged 5 to 11, shoe size and reading score{p}','Older children tend to have bigger feet and to read better.','Bigger feet make children better readers.','Reading more makes children’s feet grow.'],
-['For house fires, the number of firefighters sent and the cost of the damage{p}','Bigger fires need more firefighters and cause more damage.','Firefighters cause the damage.','Sending fewer firefighters would mean less damage.'],
+['For house fires, the number of firefighters sent and the cost of the damage{p}','Bigger fires need more firefighters and do more damage.','Firefighters cause the damage.','Sending fewer firefighters would mean less damage.'],
 ['In a town, swimming pool visits and the number of fans sold each week{p}','Both go up in hot weather.','Swimming makes people buy fans.','Buying a fan makes people go swimming.'],
 ['In a town, heating bills and ice cream sales each month{n}','Both depend on the temperature: cold months mean high heating bills and few ice creams.','Buying ice cream lowers heating bills.','High heating bills stop people buying ice cream.']];
 const CR=s=>s.replace(/\{(.)\}/,(m,c)=>` show strong ${c==='p'?'positive':'negative'} correlation.`);
@@ -38,7 +38,7 @@ function graph(C,P,o){
   for(v=Y.a;v<=Y.b+1e-9;v+=Y.s) s+=`<line class="wsc-gl${(v-Y.a)%Y.e?'':' wsc-gm'}" x1="${l}" x2="${R}" y1="${py(v)}" y2="${py(v)}"/>`;
   s+=`<path class="wsc-ax" d="M${l} ${T-4}V${B}H${R+4}"/>`;
   for(v=X.a;v<=X.b+1e-9;v+=X.e) s+=`<text class="wsc-nx" x="${px(v)}" y="${B+13}">${f(v)}</text>`;
-  for(v=Y.a;v<=Y.b+1e-9;v+=Y.e) s+=`<text class="wsc-ny" x="${l-5}" y="${py(v)+3.5}">${f(v)}</text>`;
+  for(v=Y.a;v<=Y.b+1e-9;v+=Y.e) s+=`<text class="wsc-ny" x="${l-5}" y="${(py(v)+3.5).toFixed(2)}">${f(v)}</text>`;
   s+=`<text class="wsc-tx" x="${(l+R)/2}" y="${B+31}">${C.xl}</text><text class="wsc-ty" transform="translate(11 ${(T+B)/2}) rotate(-90)">${C.yl}</text>`;
   if(o.th){var t=o.th[1];s+=`<line class="wsc-th" `+(o.th[0]==='y'?`x1="${l}" x2="${R}" y1="${py(t)}" y2="${py(t)}"/>`:`x1="${px(t)}" x2="${px(t)}" y1="${T}" y2="${B}"/>`);}
   if(o.lb){var F=fit(P),y=x=>F.my+F.b*(x-F.mx),e1=F.mx+(Y.a-F.my)/F.b,e2=F.mx+(Y.b-F.my)/F.b,a=mx(o.lb[0],X.a,mn(e1,e2)),b=mn(o.lb[1],X.b,mx(e1,e2));
@@ -83,7 +83,7 @@ function make(z){
       row('c','outlier',`${at} is far ${o[1]>G.my+G.b*(o[0]-G.mx)?'above':'below'} the others: it is the outlier`));fin(at);
   } else if(k==='es'){
     var e=w?F.mx+(v-F.my)/F.b:F.my+F.b*(v-F.mx),ax=w?C.X:C.Y,E=f(rv(e,ax.s)),M=`(${f(rv(F.mx,.1))}, ${f(rv(F.my,.1))})`,U=(w?C.xl:C.yl).match(/£1000s/);
-    q.e=e;q.lo=rn(e-ax.s,ax.s);q.hi=rn(e+ax.s,ax.s);A=e;at=ah=`about ${E} (accept ${f(q.lo)} to ${f(q.hi)})`;
+    q.e=e;q.lo=mx(ax.a,rn(e-ax.s,ax.s));q.hi=rn(e+ax.s,ax.s);A=e;at=ah=`about ${E} (accept ${f(q.lo)} to ${f(q.hi)})`;
     lead+=', with a line of best fit. The cross marks the mean point.';data+=` The line of best fit passes through the mean point ${M} with gradient ${f(rv(F.b,.1))}.`;pic=graph(C,P,{lb:[xa,xb]});
     ask=`Use the line of best fit to estimate ${w?C.xn:C.yn} for ${C.at[w].replace('{v}',f(v))}.${U?' Give your answer in £1000s.':''}`;
     st.push(row('m','mean',`the line goes through the mean point ${M}, marked +`),row('x',w?'across':'up',`from ${f(v)} on the ${w?YL:XL} axis go ${w?'across':'up'} to the line`),
@@ -108,7 +108,7 @@ const no=(kind,feedback)=>({correct:false,kind,feedback}),YES={correct:true,feed
 function check(q,s0){
   var s=String(s0==null?'':s0).toLowerCase().replace(/[−–—]/g,'-').trim(),k=q.k,z=q.z,A=q.answer,C=q.C,w=z.w;if(!s) return no('parse','Type your answer first.');
   if(q.opts){var m=s.replace(/^(option|answer)\s*/,'').match(/^\(?([a-z])\)?[.:)]?(\s|$)/),i=m?AB.indexOf(m[1].toUpperCase()):-1;
-    if(i<0) return no('parse','Answer with one letter: A, B or C.');if(AB[i]===A) return YES;
+    if(i<0) return no('parse','Answer A, B or C.');if(AB[i]===A) return YES;
     return no('wrong',k==='cc'?'Correlation does not prove that one causes the other: look for something that affects both.':
       k==='wy'?(z.o[i]>1?'Look at the graph: the points do follow a pattern.':'Compare the estimate with where the data are.'):`The points ${way(q.t)}.`);}
   if(k==='ty'||k==='pl'){var p=/pos|\+/.test(s),n=/neg/.test(s),o=/\b(no|none|zero)\b/.test(s);
@@ -116,8 +116,8 @@ function check(q,s0){
   if(k==='ie'){var x=/interp/.test(s),y=/extrap/.test(s);if(x===y) return no('parse','Answer interpolation or extrapolation.');
     return (x?'interpolation':'extrapolation')===A?YES:no('wrong',`Compare ${f(z.v)} with the range of the data: is it inside or outside?`);}
   // £8000 for a value in £1000s
-  var K=k==='rd'&&w||k==='es'&&!w?/1000s/.test(C.yl):0,v=(s.replace(/(\d),(\d{3})\b/g,'$1$2').match(/-?\d+(\.\d+)?/g)||[]).map(Number).map(u=>K&&u>=500?u/1000:u);
-  if(k==='ol'){if(v.length!==2) return no('parse','Write the coordinates as two numbers, like (4, 60).');
+  var K=k==='rd'&&w||k==='es'&&!w?/1000s/.test(C.yl):0,v=((K?s.replace(/(\d),(\d{3})\b/g,'$1$2'):s).match(/-?\d+(\.\d+)?/g)||[]).map(Number).map(u=>K&&u>=500?u/1000:u);
+  if(k==='ol'){if(v.length!==2) return no('parse','Write two numbers, like (4, 60).');
     if(v[0]===A[0]&&v[1]===A[1]) return YES;if(v[0]===A[1]&&v[1]===A[0]) return no('wrong','Coordinates go (x, y): across first.');
     return no('wrong',z.P.some(p=>p[0]===v[0]&&p[1]===v[1])?'That point follows the pattern.':'Find the point far from the pattern.');}
   if(v.length!==1) return no('parse','Type one number.');
