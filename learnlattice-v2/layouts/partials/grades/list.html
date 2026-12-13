@@ -1,0 +1,6 @@
+{{- /* grades/list.html: the grade registry entries (data/grades.yaml) to show. Call: partial "grades/list.html" "live"
+       (default: only status live, for navigation, tiles, chips and site-wide copy) or partial "grades/list.html" "all"
+       (every known grade, incl. status soon: for parsers, tools and pages that already carry that grade). */ -}}
+{{- $out := site.Data.grades.grades -}}
+{{- if ne . "all" }}{{ $out = where $out "status" "live" }}{{ end -}}
+{{- return $out -}}

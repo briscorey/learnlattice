@@ -1,0 +1,6 @@
+{{- /* grades/label.html: whole-number grades -> "Grade 10" or "Grades 8–10" (en dash, from the lowest to the highest;
+       the site convention). Empty -> "". Call: partial "grades/label.html" (partial "grades/of.html" .) */ -}}
+{{- $g := sort (uniq (. | default slice)) -}}
+{{- $out := "" -}}
+{{- with $g }}{{ $a := index . 0 }}{{ $z := index . (sub (len .) 1) }}{{ $out = cond (eq $a $z) (printf "Grade %d" $a) (printf "Grades %d–%d" $a $z) }}{{ end -}}
+{{- return $out -}}
