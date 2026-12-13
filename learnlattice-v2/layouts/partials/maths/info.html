@@ -3,7 +3,8 @@
     type    primary resource type (Phase 1 values; legacy values mapped as a fallback)
     typeKey urlized type, e.g. "criterion-b-pack"
     crit    slice of criterion letters ("A".."D")
-    grades  slice of grade numbers as strings ("6".."9")
+    grades  slice of whole-number grades (every grade in data/grades.yaml, e.g. 8 9 10)
+    tier    "standard" | "extended" (front matter tier, MYP Years 4–5 maths) or ""
     branch  hub key: number-sense | fractions | algebra | geometry | statistics | ""
     skip    true for hidden shells and retired URLs (never list or count these)
   Call: {{ $i := partial "maths/info.html" $page }}
@@ -13,7 +14,7 @@
 {{- $tags := $p.Params.tags | default slice -}}
 {{- $slug := path.Base (strings.TrimSuffix "/" $p.RelPermalink) -}}
 {{- $type := "" -}}
-{{- range slice "Summative Task" "Criterion B Pack" "Exemplar" "Three-Act Task" "IDU" "Thinking Task" "Explainer" "Worked Example" "Maths Lab" "Game" "Investigation" -}}
+{{- range slice "Summative Task" "Exam Practice" "Criterion B Pack" "Exemplar" "Three-Act Task" "IDU" "Thinking Task" "Explainer" "Worked Example" "Maths Lab" "Game" "Investigation" -}}
   {{- if and (not $type) (in $rt .) -}}{{- $type = . -}}{{- end -}}
 {{- end -}}
 {{- if not $type -}}

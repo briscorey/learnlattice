@@ -35,6 +35,7 @@ ok(S.parse('the labs').toks.join() === 'lab', 'stop words dropped, plural s igno
 ok(S.parse('grade 10 functions').grade === '10' && S.parse('g10 functions').grade === '10' && S.parse('g7').grade === '7', 'grade 10 and the g10 shorthand are grade filters');
 ok(S.gradeLabel('8|9|10') === 'Grades 8–10' && S.gradeLabel('10|8|9') === 'Grades 8–10' && S.gradeLabel('9') === 'Grade 9' && S.gradeLabel('') === '', 'grade labels read whole numbers, sorted by number');
 ok(S.prep(['T', '/t/', 'Page', '', '8|9|10', '', '']).grades.join() === '8,9,10', 'grades field "8|9|10" -> ["8","9","10"]');
+ok(S.icon('Exam Practice').includes('#stopwatch'), 'the Exam Practice type has its stopwatch icon');
 ok(S.crits('Water Quality IDU: MYP Criteria B, C and D') === 'BCD', 'criterion letters read from "Criteria B, C and D"');
 ok(S.crits('Criterion A: Knowing') === 'A' && S.crits('criteria assessed') === '', 'criterion letters need a capital letter');
 ok(S.rank(items, '') === null && S.rank(items, '   ') === null, 'empty query gives no ranking');
@@ -80,6 +81,8 @@ const types = new Set(all.map(i => i.type));
 // FUN-01: every indexable page type is in the index
 for (const t of ['Virtual lab', 'Worksheet generator', 'EAL unit', 'EAL support', 'Explainer', 'Worked example', 'Interactive', 'Game', 'Grade', 'Subject hub', 'Rubric guide', 'Student tool', 'Blog post', 'Hub'])
   ok(types.has(t), 'index has type ' + t);
+// Exam Practice (resource type, Grade 10): checked once a page of that type exists
+ok(all.filter(i => i.type === 'Exam Practice').every(i => i.grades.length), 'Exam Practice pages (when any exist) carry their grades');
 for (const u of ['/labs/', '/labs/osmosis/', '/worksheets/', '/worksheets/geometry/', '/worksheets/geometry/pythagoras/', '/eal/', '/eal/cells/',
   '/understand/cells/', '/worked-examples/pythagoras.html', '/year-levels/grade-7/', '/subjects/physics/', '/games/', '/students/help/'])
   ok(urls.has(u), 'index has ' + u);

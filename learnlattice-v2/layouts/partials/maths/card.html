@@ -1,6 +1,6 @@
 {{- /* maths/card.html: one filterable maths task card. Call with (dict "page" $p "info" $info) */ -}}
 {{- $p := .page -}}{{- $i := .info -}}
-{{- $icons := dict "Thinking Task" "brain" "Three-Act Task" "film" "Investigation" "magnifier" "Criterion B Pack" "target" "Summative Task" "flag" "Exemplar" "note" "IDU" "link" "Explainer" "idea" "Worked Example" "pencil" "Maths Lab" "testtube" "Game" "gamepad" -}}
+{{- $icons := dict "Exam Practice" "stopwatch" "Thinking Task" "brain" "Three-Act Task" "film" "Investigation" "magnifier" "Criterion B Pack" "target" "Summative Task" "flag" "Exemplar" "note" "IDU" "link" "Explainer" "idea" "Worked Example" "pencil" "Maths Lab" "testtube" "Game" "gamepad" -}}
 {{- $label := cond (eq $i.type "Game") "Warm-up game" $i.type -}}
 {{- $short := replaceRE `\s*\((Grades?|MYP Years?) [^)]*\)\s*$` "" $p.Title -}}
 {{- $short = replaceRE `:\s*MYP Criteri(on|a)\b.*$` "" $short -}}

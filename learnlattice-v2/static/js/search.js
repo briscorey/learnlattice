@@ -20,7 +20,7 @@
     'Subject hub': 'compass', 'Grade': 'cap', 'Rubric guide': 'rubric', 'Blog post': 'note', 'Student tool': 'student',
     'Unit plan': 'calendar-week', 'Key concept': 'brain', 'Global context': 'globe', 'Summative Task': 'clipboard',
     'Investigation': 'magnifier', 'Investigation Pack': 'magnifier', 'Exemplar': 'star', 'Thinking Task': 'thinking',
-    'Three-Act Task': 'film', 'IDU': 'link', 'Lab Activity': 'flask', 'Criterion B Pack': 'crit-b'
+    'Three-Act Task': 'film', 'IDU': 'link', 'Lab Activity': 'flask', 'Criterion B Pack': 'crit-b', 'Exam Practice': 'stopwatch'
   };
   var SUBJ_TONE = { mathematics: 'teal', biology: 'sky', physics: 'sky', chemistry: 'rose', 'earth science': 'amber', 'space science': 'amber', ecology: 'teal', science: 'sky' };
 

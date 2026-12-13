@@ -4,7 +4,7 @@
        the JSON index on first use (static/js/maths-hub.js), and without JavaScript the topic pages list every task.
        Filtering is client-side in /js/maths-hub.js; the URL keeps the state (?grade=7&crit=B&type=exemplar&topic=algebra). */ -}}
 {{- $items := .items -}}
-{{- $types := slice "Thinking Task" "Three-Act Task" "Investigation" "Criterion B Pack" "Summative Task" "Exemplar" "IDU" "Explainer" "Worked Example" "Maths Lab" "Game" -}}
+{{- $types := slice "Thinking Task" "Three-Act Task" "Investigation" "Criterion B Pack" "Summative Task" "Exam Practice" "Exemplar" "IDU" "Explainer" "Worked Example" "Maths Lab" "Game" -}}
 {{- $branches := slice (dict "k" "number-sense" "n" "Number" "i" "abacus") (dict "k" "fractions" "n" "Fractions & ratios" "i" "fraction") (dict "k" "algebra" "n" "Algebra" "i" "variable-x") (dict "k" "geometry" "n" "Geometry" "i" "protractor") (dict "k" "statistics" "n" "Statistics & probability" "i" "dice") -}}
 {{- $limit := .limit | default 0 -}}
 {{- $cut := and $limit .src (gt (len $items) $limit) -}}
