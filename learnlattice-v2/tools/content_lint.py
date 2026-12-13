@@ -77,7 +77,10 @@ RULES = {
     "fm-duration": ("error", "error", "duration must read \"1 lesson\", \"N lessons\", \"N–M lessons\" (en dash), \"N minutes\", or for work spread over days or weeks \"over 1 week\", \"over N weeks\", \"over N–M weeks\" or \"over several weeks\" (required on maths resources)"),
     "fm-singular-taxonomy": ("error", "error", "Singular key_concept / global_context: retired, use the plural taxonomy keys key-concepts / global-contexts"),
     "fm-branch": ("error", "error", "Maths-only resource needs a traditional branch tag (Number, Algebra, Geometry & Trigonometry, Statistics & Probability) and a valid reasoning_branch"),
-    "fm-maths-title": ("error", "error", "Maths resource title: '<Name>: MYP Criterion X (Grade n)' / 'Criteria A, B and C (Grades n–m)' or '<Name> (Grades n–m)'; <= 75 chars; grades = year_levels; criteria tagged"),
+    "fm-year-levels": ("error", "error", "year_levels: only Grade 6–10 / MYP Year 1–5 (data/grades.yaml), every Grade n paired with MYP Year n−5 and back, at least one on a resource"),
+    "fm-tier": ("error", "error", "Grade 10 maths needs `tier: standard|extended` (MYP Year 5 standard/extended mathematics); a tier in the title ('(Grade 10, Extended)') must match it"),
+    "fm-sciences-course": ("error", "error", "myp_sciences_course must be biology, chemistry, physics or integrated; Grade 10 science pages carry Biology, Chemistry or Physics in subjects unless the course is integrated"),
+    "fm-maths-title": ("error", "error", "Maths resource title: '<Name>: MYP Criterion X (Grade n)' / 'Criteria A, B and C (Grades n–m)' or '<Name> (Grades n–m)', a tier as '(Grade 10, Extended)'; <= 75 chars; grades = year_levels; criteria tagged"),
     "seo-title-maths": ("error", "error", "Maths resource seo_title must start with the title's name part (old catchy names in seo_title override <title>)"),
     # ---- Phase 1 consolidation: science (errors on science pages: science was cleaned in Phase 1)
     "science-strand-count": ("error", "error", "Wrong number of strands for a sciences criterion (MYP sciences: A 3, B 4, C 5, D 4); also checks data/criteria.yaml"),
@@ -216,8 +219,11 @@ TIERS = {"standard", "extended"}
 DURATION = re.compile(r"^(?:1 lesson|\d+ lessons|\d+–\d+ lessons|\d+(?:–\d+)? minutes|over 1 week|over (?!1 weeks)(?:several|\d+(?:–\d+)?) weeks)$")
 BRANCH_TAGS = {"Number", "Algebra", "Geometry & Trigonometry", "Statistics & Probability"}
 REASONING_BRANCHES = {"Numerical and abstract reasoning", "Thinking with models", "Spatial reasoning", "Reasoning with data"}
-TITLE_CRIT = re.compile(r"^(?P<name>.+): MYP Criteri(?:on (?P<one>[A-D])|a (?P<many>[A-D](?:, [A-D])* and [A-D])) \((?P<g>Grades? (?P<a>\d+)(?:–(?P<b>\d+))?)\)$")
-TITLE_PLAIN = re.compile(r"^(?P<name>.+) \((?P<g>Grades? (?P<a>\d+)(?:–(?P<b>\d+))?)\)$")
+# "(Grade 9)", "(Grades 7–8)", and for MYP 4-5 maths tiers "(Grade 10, Extended)" / "(Grades 9–10, Standard)"
+TITLE_CRIT = re.compile(r"^(?P<name>.+): MYP Criteri(?:on (?P<one>[A-D])|a (?P<many>[A-D](?:, [A-D])* and [A-D])) \((?P<g>Grades? (?P<a>\d+)(?:–(?P<b>\d+))?)(?:, (?P<tier>Standard|Extended))?\)$")
+TITLE_PLAIN = re.compile(r"^(?P<name>.+) \((?P<g>Grades? (?P<a>\d+)(?:–(?P<b>\d+))?)(?:, (?P<tier>Standard|Extended))?\)$")
+SCIENCES_COURSES = {"biology", "chemistry", "physics", "integrated"}
+SCIENCE_DISCIPLINES = {"Biology", "Chemistry", "Physics"}
 TITLE_MAX = 75
 SCI_MATHS_CRITERION = re.compile(
     r"\bCriterion [A-D]\s*[:(\u2013-]?\s*(?:Investigating patterns|Communicating\b|Applying (?:mathematics|maths|physics|science|chemistry|biology)? ?in real-life contexts|Generali[sz]ation|Justification)"
@@ -597,6 +603,17 @@ def shingles(body, n=5):
     return {" ".join(words[i:i + n]) for i in range(max(0, len(words) - n + 1))}
 
 
+def load_grade_nums(root):
+    """Whole-number grades known to data/grades.yaml (every status: content may carry a grade before it goes live).
+    Falls back to 6-10 when the file is missing (fixture roots)."""
+    path = os.path.join(root, "data", "grades.yaml")
+    try:
+        nums = [int(g["num"]) for g in (yaml.safe_load(open(path, encoding="utf-8")) or {}).get("grades") or []]
+    except (OSError, KeyError, TypeError, ValueError, yaml.YAMLError):
+        nums = []
+    return sorted(nums) or [6, 7, 8, 9, 10]
+
+
 def as_list(v):
     if v is None:
         return []
@@ -676,6 +693,7 @@ class Linter:
         self.allow_used = set()
         self.findings = []  # (rule, severity, rel, line, message)
         self.taxonomies = load_taxonomies(root)
+        self.grade_nums = load_grade_nums(root)
         self.retired = load_retired(root)
         self.with_data = True
 
@@ -1070,6 +1088,18 @@ class Linter:
                 self.report(page, "fm-difficulty", fm_line("tier"), "tier '%s' is not standard or extended" % tier)
             if not any(re.match(r"^(?:Grade (?:9|10)|MYP Year [45])$", g) for g in grades):
                 self.report(page, "fm-difficulty", fm_line("tier"), "tier (MYP 4-5 standard/extended) on a page not tagged Grade 9 or 10")
+        self.lint_year_levels(page, fm, grades, fm_line)
+        nums10 = "Grade 10" in grades or "MYP Year 5" in grades
+        if nums10 and "Mathematics" in page.subjects and page.section == "resources" and not page.is_index and tier is None:
+            self.report(page, "fm-tier", fm_line("year_levels"), "Grade 10 maths page without `tier` (standard or extended: MYP Year 5 has two maths courses)")
+        course = fm.get("myp_sciences_course")
+        if course is not None and str(course) not in SCIENCES_COURSES:
+            self.report(page, "fm-sciences-course", fm_line("myp_sciences_course"), "myp_sciences_course '%s' is not one of: %s" % (
+                course, ", ".join(sorted(SCIENCES_COURSES))))
+        if nums10 and page.science and page.section == "resources" and not page.is_index and str(course) != "integrated" \
+                and not SCIENCE_DISCIPLINES & set(page.subjects):
+            self.report(page, "fm-sciences-course", fm_line("subjects"), "Grade 10 science page without Biology, Chemistry or Physics in subjects "
+                        "(MYP Year 5 sciences are taught as separate courses; set `myp_sciences_course: integrated` for an integrated course)")
         dur = fm.get("duration")
         if dur is not None and not DURATION.match(str(dur)):
             hint = " (use an en dash: '%s')" % re.sub(r"(\d)\s*-\s*(\d)", "\\1–\\2", str(dur)) if re.search(r"\d\s*-\s*\d", str(dur)) else \
@@ -1121,6 +1151,9 @@ class Linter:
                 if nums and (a, b or a) != (nums[0], nums[-1]):
                     want = "Grade %d" % nums[0] if nums[0] == nums[-1] else "Grades %d–%d" % (nums[0], nums[-1])
                     self.report(page, "fm-maths-title", fm_line("title"), "title says '%s' but year_levels give %s" % (mm.group("g"), want))
+                ttier = mm.group("tier")
+                if ttier and ttier.lower() != str(tier).lower():
+                    self.report(page, "fm-tier", fm_line("title"), "title says '%s' but tier is %s" % (ttier, tier if tier is not None else "missing"))
                 if m:
                     letters = [m.group("one")] if m.group("one") else re.findall(r"[A-D]", m.group("many"))
                     tagged = set(re.findall(r"^Criterion ([A-D])$", "\n".join(types + tags), re.M))
@@ -1333,6 +1366,32 @@ class Linter:
     # ---- shells
     # Owner review queue (/review/, tools/review_status.py): known keys, checked so a typo cannot hide a page
     REVIEW_KEYS = ("owner_review", "reviewed", "review_notes")
+
+    def lint_year_levels(self, page, fm, grades, fm_line):
+        """fm-year-levels: allowed values (data/grades.yaml), Grade n <-> MYP Year n-5 pairs, at least one on a resource."""
+        has = "year_levels" in fm
+        if not has:
+            if page.section == "resources" and not page.is_index and not page.hidden:
+                self.report(page, "fm-year-levels", 1, "resource without year_levels (e.g. [\"Grade 8\", \"MYP Year 3\"])")
+            return
+        ln = fm_line("year_levels")
+        if not grades:
+            self.report(page, "fm-year-levels", ln, "year_levels is empty: give at least one grade and its MYP year")
+            return
+        lo, hi = self.grade_nums[0], self.grade_nums[-1]
+        g_nums, y_nums = set(), set()
+        for g in grades:
+            mg, my = re.match(r"^Grade (\d+)$", g), re.match(r"^MYP Year (\d+)$", g)
+            if mg and int(mg.group(1)) in self.grade_nums:
+                g_nums.add(int(mg.group(1)))
+            elif my and int(my.group(1)) + 5 in self.grade_nums:
+                y_nums.add(int(my.group(1)) + 5)
+            else:
+                self.report(page, "fm-year-levels", ln, "year_levels value '%s' is not Grade %d–%d or MYP Year %d–%d" % (g, lo, hi, lo - 5, hi - 5))
+        for n in sorted(g_nums - y_nums):
+            self.report(page, "fm-year-levels", ln, "Grade %d without its pair MYP Year %d" % (n, n - 5))
+        for n in sorted(y_nums - g_nums):
+            self.report(page, "fm-year-levels", ln, "MYP Year %d without its pair Grade %d" % (n - 5, n))
 
     def lint_review_keys(self, page, fm, fm_line):
         for k in fm:
