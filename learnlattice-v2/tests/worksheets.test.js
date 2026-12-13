@@ -264,6 +264,10 @@ SKILL_KB['trigonometry.js'] = 32;
 // exact answers (fractions and surds, one or two pairs in any order), forms equations from contexts, and builds the online
 // x and y boxes; tests/worksheets-simultaneous-equations.test.js holds it to 32 KB too.
 SKILL_KB['simultaneous-equations.js'] = 32;
+// indices-and-logarithms.js (Grades 9–10) is three units in one (laws of indices, fractional indices, logarithms: 15
+// question kinds), carries its own readers for terms like 1/(4x^6), log statements and expanded logs, and draws the
+// factor tokens; tests/worksheets-indices-and-logarithms.test.js holds it to 37 KB too (the page's 110 KB JS budget leaves no more).
+SKILL_KB['indices-and-logarithms.js'] = 37;
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);

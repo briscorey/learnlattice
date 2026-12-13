@@ -184,6 +184,9 @@ jobs:
       - name: Standard form generator tests
         if: always()
         run: node tests/worksheets-standard-form.test.js
+      - name: Indices and logarithms generator tests
+        if: always()
+        run: node tests/worksheets-indices-and-logarithms.test.js
       - name: Atomic structure generator tests
         if: always()
         run: node tests/worksheets-atomic-structure.test.js

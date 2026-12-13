@@ -1,0 +1,87 @@
+/* Indices and logarithms generator (/worksheets/number/indices-and-logarithms/ and its online page). Loaded only there,
+   after worksheet-generator.css. Each worked step wears the colour of the law it uses, and each log law the colour of the
+   index law it comes from: add the powers / product law blue, subtract / quotient law orange, multiply / power law
+   purple, negative powers pink, roots green, same base gold, "the log is the power" indigo. Also the stacked fractions,
+   the root sign, the factor tokens (static/js/worksheets/indices-and-logarithms.js) and the animated hero
+   (layouts/partials/worksheets/visual-indices-and-logarithms.html). Colours live on :root so printed sheets keep them. */
+:root{--ix-m:#1F6FB2;--ix-d:#D9480F;--ix-p:#7B3FBF;--ix-z:#0C8599;--ix-n:#C2255C;--ix-r:#2F7D32;--ix-b:#A16207;--ix-l:#4553C9;--ix-k:#0B7285;--ix-c:#5C6366;--ix-x:#9C4221;--ix-ok:#2E7A4C}
+html.dark .ws-preview--online{--ix-m:#8CBDEB;--ix-d:#FFA472;--ix-p:#C4A3F0;--ix-z:#66D9E8;--ix-n:#F39AC4;--ix-r:#8FD19A;--ix-b:#F2C14E;--ix-l:#A5B4FC;--ix-k:#66D9E8;--ix-c:#A9B4BC;--ix-x:#F0A672;--ix-ok:#8FD1A8}
+.wix-rm{--k:var(--ix-m)}.wix-rd{--k:var(--ix-d)}.wix-rp{--k:var(--ix-p)}.wix-rz{--k:var(--ix-z)}.wix-rn{--k:var(--ix-n)}.wix-rr{--k:var(--ix-r)}
+.wix-rb{--k:var(--ix-b)}.wix-rl{--k:var(--ix-l)}.wix-rk{--k:var(--ix-k)}.wix-rc{--k:var(--ix-c)}.wix-rx{--k:var(--ix-x)}
+
+/* ── maths: powers, stacked fractions, the root sign ── */
+.wix-q,.wix-line{white-space:normal;line-height:1.75}
+.wix-q sup,.wix-a sup{font-size:.68em;color:var(--ix-p);font-weight:700}
+.wix-q sub,.wix-a sub,.wix-line sub{font-size:.66em;line-height:0;color:var(--ix-l);font-weight:700}
+.wix-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.12;font-size:.92em;margin:0 .08em}
+.wix-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .18em}
+.wix-fr>span{padding:0 .18em;white-space:nowrap}
+sup .wix-fr{font-size:1em}
+.wix-rad{font-style:normal;border-top:1.5px solid currentColor;padding:0 .12em;margin-left:.04em}
+.ws-key .wix-a,.wix-a{color:var(--ix-ok);font-weight:700}
+.ws-key .wix-a sup,.ws-key .wix-a sub{color:var(--ix-ok)}
+
+/* ── worked solutions: a chip per step, coloured by the law ── */
+.ws-sols ul:has(.wix-row){padding-left:1.1em;gap:.34em}
+.wix-row{display:grid;grid-template-columns:8.4em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wix-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;
+  background:color-mix(in srgb,var(--k,#5C6366) 15%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .ws-preview--online .wix-chip{background:color-mix(in srgb,var(--k) 18%,#1e293b)}
+.wix-line sup{color:var(--k);font-weight:700}
+.wix-line small{font-family:'Atkinson Hyperlegible',sans-serif;color:#5C6366;font-size:.8em}
+html.dark .ws-preview--online .wix-line small{color:#A9B4BC}
+.wix-fin{display:block}
+.wix-fin .ws-m{font-size:1.08em;font-weight:700;color:var(--ix-ok)}
+.wix-fin sup,.wix-fin sub{color:var(--ix-ok)}
+.wix-eqv{color:var(--ix-l);font-weight:800;padding:0 .2em}
+/* factor tokens: 2 × 2 × 2 × 2 × 2, the first power blue, the second orange; cancelled ones struck through */
+.wix-t{display:inline-block;min-width:1.15em;padding:0 .18em;border-radius:.35em;text-align:center;font-weight:800;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wix-t1{color:var(--ix-m);background:color-mix(in srgb,var(--ix-m) 14%,transparent)}
+.wix-t2{color:var(--ix-d);background:color-mix(in srgb,var(--ix-d) 14%,transparent)}
+.wix-line s{color:#8A9497;text-decoration-thickness:2px;text-decoration-color:var(--ix-d)}
+
+/* ── online, print ── */
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+@media (max-width:560px){.wix-row{grid-template-columns:1fr;row-gap:.15em}}
+@media print{.wiv{display:none}}
+
+/* ── hero: 2³ × 2⁴ = 2⁷ = 128, so log₂ 128 = 7 ── */
+.wiv{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--m:#1F6FB2;--d:#D9480F;--p:#7B3FBF;--l:#4553C9;--ok:#2E7A4C;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(69,83,201,.18);box-shadow:0 10px 30px rgba(69,83,201,.12)}
+html.dark .wiv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--m:#8CBDEB;--d:#FFA472;--p:#C4A3F0;--l:#A5B4FC;--ok:#8FD1A8;border-color:#334155;box-shadow:none}
+.wiv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wiv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--l);background:color-mix(in srgb,var(--l) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wiv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wiv-svg{display:block;width:100%;height:auto;max-height:280px;overflow:visible}
+.wiv-bx{stroke-width:2}
+.wiv-b1{fill:color-mix(in srgb,var(--m) 14%,transparent);stroke:var(--m)}
+.wiv-b2{fill:color-mix(in srgb,var(--d) 14%,transparent);stroke:var(--d)}
+.wiv-dg{font:800 24px 'Fraunces',Georgia,serif;text-anchor:middle}
+.wiv-d1{fill:var(--m)}.wiv-d2{fill:var(--d)}
+.wiv-br path{fill:none;stroke-width:2.5;stroke-linecap:round}
+.wiv-br1 path{stroke:var(--m)}.wiv-br2 path{stroke:var(--d)}
+.wiv-br text{font:700 13px 'Atkinson Hyperlegible',sans-serif;text-anchor:middle}
+.wiv-br1 text{fill:var(--m)}.wiv-br2 text{fill:var(--d)}
+.wiv-eq{font:700 25px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wiv-cm{fill:var(--m)}.wiv-cd{fill:var(--d)}.wiv-cp{fill:var(--p)}.wiv-cl{fill:var(--l)}.wiv-ok{fill:var(--ok)}
+.wiv-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wiv-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--m)}
+.wiv-kd{background:var(--d)}.wiv-kp{background:var(--p)}.wiv-kl{background:var(--l)}
+html.dark .wiv-k{color:#141c26}
+.wiv-ce{color:var(--ok)}
+.wiv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wiv-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wiv-btn:hover{border-color:var(--l)}
+.wiv-btn:focus-visible{outline:3px solid var(--l);outline-offset:2px}
+.wiv-btn--go{margin-left:auto;background:var(--l);border-color:var(--l);color:#fff}
+html.dark .wiv-btn--go{color:#141c26}
+.wiv:not(.wiv-js) [data-cap]:not([data-cap="3"]){display:none}
+.wiv-js [data-at]{opacity:0;transition:opacity .45s ease}
+.wiv-js .on{opacity:1}
+.wiv-js [data-cap]{display:none}
+.wiv-js [data-cap].on{display:inline}
+.wiv-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wiv *{transition:none!important;animation:none!important}}
+
+/* Pinterest pins (tools/gen_pins.py renders the worked steps inside .pin): no animation */
+.pin .wix-row *{animation:none!important}

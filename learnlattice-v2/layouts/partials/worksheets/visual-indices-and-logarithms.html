@@ -1,0 +1,54 @@
+{{- /* worksheets/visual-indices-and-logarithms.html: the animated diagram at the top of the indices and logarithms page.
+   2³ × 2⁴ drawn as its factors: three blue 2s and four orange 2s. Count them: 7 twos, so 2³ × 2⁴ = 2⁷ (multiplying adds
+   the powers), 2⁷ = 128, and the log asks for that power: log₂ 128 = 7. Four steps, about 4 s. Inline SVG + CSS
+   (static/css/ws-indices-and-logarithms.css) + a few lines of JS, no libraries. Plays once when it scrolls into view,
+   then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished frame. */ -}}
+<figure class="wiv ws-vis" id="wiv" data-step="3" aria-labelledby="wiv-t">
+  <figcaption class="wiv-head"><span class="wiv-kind">Indices and logs</span><b id="wiv-t">Count the factors, then ask for the power</b></figcaption>
+  <svg class="wiv-svg" viewBox="0 0 400 214" role="img" aria-labelledby="wiv-alt">
+    <title id="wiv-alt">2 cubed times 2 to the power 4, drawn as three blue 2s and four orange 2s in a row. That is seven 2s, so 2 cubed times 2 to the power 4 is 2 to the power 7, which is 128. The logarithm asks for the power: log base 2 of 128 is 7.</title>
+    <g aria-hidden="true">
+    <rect class="wiv-bx wiv-b1" x="38" y="52" width="40" height="44" rx="9"/><text class="wiv-dg wiv-d1" x="58" y="83">2</text><rect class="wiv-bx wiv-b1" x="84" y="52" width="40" height="44" rx="9"/><text class="wiv-dg wiv-d1" x="104" y="83">2</text><rect class="wiv-bx wiv-b1" x="130" y="52" width="40" height="44" rx="9"/><text class="wiv-dg wiv-d1" x="150" y="83">2</text><rect class="wiv-bx wiv-b2" x="184" y="52" width="40" height="44" rx="9"/><text class="wiv-dg wiv-d2" x="204" y="83">2</text><rect class="wiv-bx wiv-b2" x="230" y="52" width="40" height="44" rx="9"/><text class="wiv-dg wiv-d2" x="250" y="83">2</text><rect class="wiv-bx wiv-b2" x="276" y="52" width="40" height="44" rx="9"/><text class="wiv-dg wiv-d2" x="296" y="83">2</text><rect class="wiv-bx wiv-b2" x="322" y="52" width="40" height="44" rx="9"/><text class="wiv-dg wiv-d2" x="342" y="83">2</text>
+    <g class="wiv-br wiv-br1"><path d="M40 104q0 8 8 8h46q8 0 10 8q2-8 10-8h46q8 0 8-8"/><text x="104" y="136">2<tspan dy="-7" font-size="10">3</tspan></text></g>
+    <g class="wiv-br wiv-br2"><path d="M186 104q0 8 8 8h69q8 0 10 8q2-8 10-8h69q8 0 8-8"/><text x="273" y="136">2<tspan dy="-7" font-size="10">4</tspan></text></g>
+    <text class="wiv-eq" x="200" y="174"><tspan class="wiv-cm">2<tspan dy="-11" font-size="16">3</tspan></tspan><tspan dy="11">&#160;×&#160;</tspan><tspan class="wiv-cd">2<tspan dy="-11" font-size="16">4</tspan></tspan><tspan dy="11" data-at="1">&#160;=&#160;2<tspan class="wiv-cp" dy="-11" font-size="16">7</tspan></tspan><tspan dy="11" data-at="2">&#160;=&#160;<tspan class="wiv-ok">128</tspan></tspan></text>
+    <text class="wiv-eq" x="200" y="208" data-at="3" font-size="22"><tspan class="wiv-cl">log<tspan dy="6" font-size="14">2</tspan></tspan><tspan dy="-6">&#160;128&#160;=&#160;</tspan><tspan class="wiv-cp">7</tspan></text>
+    </g>
+  </svg>
+  <p class="wiv-cap" aria-live="polite">
+    <span data-cap="0"><b class="wiv-k">2³ × 2⁴</b> Three 2s multiplied together, times four 2s.</span>
+    <span data-cap="1"><b class="wiv-k wiv-kp">2⁷</b> Count them: seven 2s. Multiplying adds the powers: 3 + 4 = 7.</span>
+    <span data-cap="2"><b class="wiv-k wiv-kd">128</b> 2⁷ = 2 × 2 × 2 × 2 × 2 × 2 × 2 = 128.</span>
+    <span data-cap="3"><b class="wiv-k wiv-kl">log₂ 128 = 7</b> A logarithm asks for the power: 2 to what power makes 128? <b class="wiv-ce">7</b>. So every log law comes from an index law.</span>
+  </p>
+  <div class="wiv-btns" hidden>
+    <button type="button" class="wiv-btn" data-wiv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wiv-btn" data-wiv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wiv-btn wiv-btn--go" data-wiv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wiv');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wiv-nt');show(0);void f.offsetWidth;f.classList.remove('wiv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1300:1000);})();}
+  f.classList.add('wiv-js');f.querySelector('.wiv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wiv-play]').addEventListener('click',play);
+  f.querySelector('[data-wiv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wiv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>
