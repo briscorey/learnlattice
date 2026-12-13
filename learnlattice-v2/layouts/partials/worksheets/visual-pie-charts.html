@@ -1,0 +1,65 @@
+{{- /* worksheets/visual-pie-charts.html: the animated diagram at the top of the pie charts page.
+   30 students: walk 5, bus 8, car 11, bike 6. 360° ÷ 30 = 12° for each student, so the sectors are 60°, 96°, 132°
+   and 72°, and they grow round the circle one by one until they fill 360°. Five steps, about 5 s. Inline SVG + CSS
+   (static/css/ws-pie-charts.css) + a few lines of JS, no libraries. Plays once when it scrolls into view, then
+   Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished still frame. */ -}}
+<figure class="wpch ws-vis" id="wpch" data-step="4" aria-labelledby="wpch-t">
+  <figcaption class="wpch-head"><span class="wpch-kind">Pie chart</span><b id="wpch-t">Share 360° out between the students</b></figcaption>
+  <svg class="wpch-svg" viewBox="0 0 420 260" role="img" aria-labelledby="wpch-alt">
+    <title id="wpch-alt">A table of how 30 students travel to school: walk 5, bus 8, car 11, bike 6. 360 degrees divided by 30 is 12 degrees for each student, so the sectors are walk 60 degrees, bus 96 degrees, car 132 degrees and bike 72 degrees, which add up to 360 degrees.</title>
+    <g aria-hidden="true">
+    <g class="wpch-tb">
+      <g class="wpc-c0"><rect x="20" y="22" width="16" height="16" rx="3"/><text class="wpch-tx" x="46" y="36">walk</text><text class="wpch-tx" x="128" y="36">5</text></g>
+      <g class="wpc-c1"><rect x="20" y="54" width="16" height="16" rx="3"/><text class="wpch-tx" x="46" y="68">bus</text><text class="wpch-tx" x="128" y="68">8</text></g>
+      <g class="wpc-c2"><rect x="20" y="86" width="16" height="16" rx="3"/><text class="wpch-tx" x="46" y="100">car</text><text class="wpch-tx" x="120" y="100">11</text></g>
+      <g class="wpc-c3"><rect x="20" y="118" width="16" height="16" rx="3"/><text class="wpch-tx" x="46" y="132">bike</text><text class="wpch-tx" x="128" y="132">6</text></g>
+      <line x1="20" x2="160" y1="146" y2="146" stroke="currentColor" stroke-width="1.5" style="color:var(--ink)"/>
+    </g>
+    <g data-at="1"><text class="wpch-tx" x="46" y="168">total</text><text class="wpch-tx" x="120" y="168">30</text>
+      <text class="wpch-eq" x="20" y="212">360° ÷ 30 =&#160;<tspan class="wpch-ans">12°</tspan></text><text class="wpch-tx" x="20" y="236" style="font-size:13px">for each student</text></g>
+    <circle cx="300" cy="128" r="100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 5" style="color:var(--ink);opacity:.45"/>
+    <g data-at="2"><path class="wpc-s wpc-c0" d="M300 128L300 28A100 100 0 0 1 386.6 78Z"/><text class="wpch-in" x="331" y="79">60°</text></g>
+    <g data-at="3"><path class="wpc-s wpc-c1" d="M300 128L386.6 78A100 100 0 0 1 340.67 219.35Z"/><text class="wpch-in" x="359" y="152">96°</text>
+      <path class="wpc-s wpc-c2" d="M300 128L340.67 219.35A100 100 0 0 1 204.89 97.1Z"/><text class="wpch-in" x="258.5" y="179">132°</text></g>
+    <g data-at="4"><path class="wpc-s wpc-c3" d="M300 128L204.89 97.1A100 100 0 0 1 300 28Z"/><text class="wpch-in" x="263.5" y="83">72°</text>
+      <text class="wpch-eq" x="300" y="254" style="text-anchor:middle">60 + 96 + 132 + 72 =&#160;<tspan class="wpch-ans">360°</tspan></text></g>
+    </g>
+  </svg>
+  <p class="wpch-cap" aria-live="polite">
+    <span data-cap="0"><b class="wpch-k">table</b> How 30 students travel to school: walk 5, bus 8, car 11, bike 6.</span>
+    <span data-cap="1"><b class="wpch-k">one</b> The whole circle is 360°, shared between 30 students: 360° ÷ 30 = 12° each.</span>
+    <span data-cap="2"><b class="wpch-k">walk</b> 5 students × 12° = 60°. Draw it from the top, clockwise.</span>
+    <span data-cap="3"><b class="wpch-k">bus, car</b> 8 × 12° = 96° and 11 × 12° = 132°, each one starting where the last one ended.</span>
+    <span data-cap="4"><b class="wpch-k">check</b> Bike is 6 × 12° = 72°, and the angles add up to 360°: a full circle.</span>
+  </p>
+  <div class="wpch-btns" hidden>
+    <button type="button" class="wpch-btn" data-wpch-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wpch-btn" data-wpch-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wpch-btn wpch-btn--go" data-wpch-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wpch');if(!f||f.wsv)return;f.wsv=1;
+  var n=5,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wpch-nt');show(0);void f.offsetWidth;f.classList.remove('wpch-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1200:900);})();}
+  f.classList.add('wpch-js');f.querySelector('.wpch-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wpch-play]').addEventListener('click',play);
+  f.querySelector('[data-wpch-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wpch-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

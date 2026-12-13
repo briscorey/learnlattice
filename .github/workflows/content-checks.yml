@@ -177,6 +177,9 @@ jobs:
       - name: Probability generator tests
         if: always()
         run: node tests/worksheets-probability.test.js
+      - name: Pie charts generator tests
+        if: always()
+        run: node tests/worksheets-pie-charts.test.js
       - name: Angles generator tests
         if: always()
         run: node tests/worksheets-angles.test.js
