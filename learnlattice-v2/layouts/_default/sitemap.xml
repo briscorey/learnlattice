@@ -7,6 +7,8 @@
     {{- if and .IsNode (eq .Data.Singular "tag") }}{{ $dominated = true }}{{ end -}}
     {{/* Skip resource_type taxonomy pages */}}
     {{- if and .IsNode (eq .Data.Singular "resource_type") }}{{ $dominated = true }}{{ end -}}
+    {{/* Skip the "MYP Year N" year-level terms: duplicates of the grade hubs, 301-redirected to them (static/_redirects) */}}
+    {{- if hasPrefix .RelPermalink "/year-levels/myp-year-" }}{{ $dominated = true }}{{ end -}}
     {{/* Skip /admin/ */}}
     {{- if in .RelPermalink "/admin/" }}{{ $dominated = true }}{{ end -}}
     {{/* Skip pages that opt out with sitemap.disable (e.g. /search/) */}}

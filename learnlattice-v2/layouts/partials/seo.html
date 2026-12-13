@@ -108,7 +108,9 @@
 {{- if and (eq .Section "labs") .IsPage }}
 {{- $topic := .Params.topic | default "" -}}
 {{- $parts := split $topic " · " -}}
-{{- $ages := slice -}}{{- range .Params.grades }}{{ $ages = $ages | append (add (int (replace . "Grade " "")) 5) }}{{ end -}}
+{{- /* Ages from the grade registry (data/grades.yaml) via grades/of.html, so any grade shape (Grade 10 too) works */ -}}
+{{- $labGrades := partial "grades/of.html" . -}}
+{{- $ages := cond (gt (len $labGrades) 0) (partial "grades/ages.html" $labGrades) slice -}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -124,7 +126,7 @@
   "inLanguage": "en",
   "license": "https://creativecommons.org/licenses/by-sa/4.0/",
   "educationalLevel": {{ .Params.grades | default (slice) | jsonify }},
-  {{- with $ages }}"typicalAgeRange": "{{ index . 0 }}-{{ add (index . (sub (len .) 1)) 1 }}",{{ end }}
+  {{- with $ages }}"typicalAgeRange": "{{ index . 0 }}-{{ index . 1 }}",{{ end }}
   "about": {{ index $parts 0 | jsonify }},
   "teaches": {{ (cond (gt (len $parts) 1) (index $parts 1) $topic) | jsonify }},
   {{- with .Params.question }}"abstract": {{ . | jsonify }},{{ end }}
@@ -196,16 +198,11 @@
 {{- else if $isResource }}
 {{/* ── LRMI-enhanced LearningResource schema ── */}}
 
-{{/* Map year_levels to age range */}}
-{{- $minAge := 11 -}}
-{{- $maxAge := 16 -}}
-{{- range .Params.year_levels -}}
-  {{- $level := . | lower -}}
-  {{- if or (in $level "grade 6") (in $level "myp year 1") }}{{ $minAge = 11 }}{{ end -}}
-  {{- if or (in $level "grade 7") (in $level "myp year 2") }}{{ if lt 12 $minAge }}{{ $minAge = 12 }}{{ end }}{{ end -}}
-  {{- if or (in $level "grade 9") (in $level "myp year 4") }}{{ $maxAge = 15 }}{{ end -}}
-  {{- if or (in $level "grade 10") (in $level "myp year 5") }}{{ $maxAge = 16 }}{{ end -}}
-{{- end -}}
+{{/* Age range from the page's grades (year_levels "Grade n" / "MYP Year n") through the grade registry:
+     Grade 8 only -> 13-14, Grade 10 only -> 15-16, Grades 6–8 -> 11-14. No grades -> the live site range. */}}
+{{- $resAges := partial "grades/ages.html" (partial "grades/of.html" .) -}}
+{{- $minAge := index $resAges 0 -}}
+{{- $maxAge := index $resAges 1 -}}
 
 {{/* Map resource_types to Schema.org learningResourceType */}}
 {{- $schemaResType := "LessonPlan" -}}
@@ -219,6 +216,7 @@
   {{- else if in $rt "simulation" }}{{ $schemaResType = "LearningActivity" }}
   {{- else if in $rt "case study" }}{{ $schemaResType = "TextDigitalDocument" }}
   {{- else if in $rt "data analysis" }}{{ $schemaResType = "LessonPlan" }}
+  {{- else if in $rt "exam practice" }}{{ $schemaResType = "Practice exam" }}
   {{- else }}{{ $schemaResType = "LessonPlan" }}
   {{- end -}}
 {{- end -}}
