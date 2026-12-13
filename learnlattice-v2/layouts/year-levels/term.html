@@ -245,7 +245,7 @@
         <a class="gl-resource-row gl-see-all" href="{{ .all }}">
           <div class="gl-row-main">
             <span class="gl-row-title">{{ .allText }}</span>
-            <span class="gl-row-desc">{{ if gt $n $toolCap }}{{ sub $n $toolCap }} more for {{ $gradeTitle }}, and the other grades{{ else }}Every grade{{ end }}</span>
+            <span class="gl-row-desc">{{ if gt $n $toolCap }}{{ sub $n $toolCap }} more for {{ $gradeTitle }}, plus the other grades{{ else }}Every grade{{ end }}</span>
           </div>
           <svg class="gl-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
