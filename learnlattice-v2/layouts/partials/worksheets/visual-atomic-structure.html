@@ -1,0 +1,56 @@
+{{- /* worksheets/visual-atomic-structure.html: the animated diagram at the top of the atomic structure page.
+   Sodium-23 in nuclide notation (²³₁₁Na) next to its Bohr diagram, built in four steps of about 1 s: the nucleus
+   (11 protons red, 12 neutrons amber), then the first shell (2 electrons, blue), the second (8), the third (1): 2,8,1.
+   Inline SVG + CSS (static/css/ws-atomic-structure.css) + a few lines of JS, no libraries. Plays once when it scrolls
+   into view, then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished frame. */ -}}
+<figure class="wav ws-vis" id="wav" data-step="3" aria-labelledby="wav-t">
+  <figcaption class="wav-head"><span class="wav-kind">Atomic structure</span><b id="wav-t">Build a sodium atom</b></figcaption>
+  <svg class="wav-svg" viewBox="0 0 400 210" role="img" aria-labelledby="wav-alt">
+    <title id="wav-alt">Sodium in nuclide notation: mass number 23 on top, atomic number 11 below. Its nucleus has 11 protons and 23 − 11 = 12 neutrons. Its 11 electrons fill the shells 2, then 8, then 1: the electron arrangement 2,8,1.</title>
+    <g aria-hidden="true">
+    <text class="wav-A" x="92" y="88">23</text><text class="wav-Z" x="92" y="126">11</text><text class="wav-sym" x="96" y="122">Na</text>
+    <text class="wav-lab" x="18" y="40">mass number</text><text class="wav-lab" x="18" y="54">protons + neutrons</text><path class="wav-arrow" d="M60 60Q70 70 78 78"/>
+    <text class="wav-lab" x="18" y="164">atomic number</text><text class="wav-lab" x="18" y="178">protons</text><path class="wav-arrow" d="M60 154Q70 142 80 130"/>
+    <circle class="wav-sh" data-at="1" cx="285" cy="105" r="36"/><circle class="wav-sh" data-at="2" cx="285" cy="105" r="56"/><circle class="wav-sh" data-at="3" cx="285" cy="105" r="76"/>
+    <circle class="wav-nu" cx="285" cy="105" r="22"/><text class="wav-np" x="285" y="103">11p</text><text class="wav-nn" x="285" y="119">12n</text>
+    <circle class="wav-el" data-at="1" cx="285.0" cy="69.0" r="5.5"/><circle class="wav-el" data-at="1" cx="285.0" cy="141.0" r="5.5"/><circle class="wav-el" data-at="2" cx="274.3" cy="50.0" r="5.5"/><circle class="wav-el" data-at="2" cx="340.0" cy="94.3" r="5.5"/><circle class="wav-el" data-at="2" cx="295.7" cy="160.0" r="5.5"/><circle class="wav-el" data-at="2" cx="230.0" cy="115.7" r="5.5"/><circle class="wav-el" data-at="2" cx="295.7" cy="50.0" r="5.5"/><circle class="wav-el" data-at="2" cx="340.0" cy="115.7" r="5.5"/><circle class="wav-el" data-at="2" cx="274.3" cy="160.0" r="5.5"/><circle class="wav-el" data-at="2" cx="230.0" cy="94.3" r="5.5"/><circle class="wav-el" data-at="3" cx="285.0" cy="29.0" r="5.5"/>
+    <text class="wav-eq" data-at="3" x="285" y="205">2,8,1</text>
+    </g>
+  </svg>
+  <p class="wav-cap" aria-live="polite">
+    <span data-cap="0"><b class="wav-k wav-kp">11p</b> The atomic number 11 gives 11 protons; the mass number 23 counts protons and neutrons, so there are <b class="wav-k wav-kn">23 − 11 = 12n</b> neutrons.</span>
+    <span data-cap="1"><b class="wav-k">2</b> An atom is neutral: 11 electrons. The first shell holds up to 2.</span>
+    <span data-cap="2"><b class="wav-k">8</b> The second shell holds up to 8: that is 10 electrons so far.</span>
+    <span data-cap="3"><b class="wav-k">2,8,1</b> The last electron starts the third shell. One outer electron and three shells: group 1, period 3.</span>
+  </p>
+  <div class="wav-btns" hidden>
+    <button type="button" class="wav-btn" data-wav-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wav-btn" data-wav-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wav-btn wav-btn--go" data-wav-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wav');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wav-nt');show(0);void f.offsetWidth;f.classList.remove('wav-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1300:1600);})();}
+  f.classList.add('wav-js');f.querySelector('.wav-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wav-play]').addEventListener('click',play);
+  f.querySelector('[data-wav-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wav-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

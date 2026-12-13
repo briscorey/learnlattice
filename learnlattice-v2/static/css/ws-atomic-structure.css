@@ -1,0 +1,114 @@
+/* Atomic structure generator (/worksheets/science/chemistry/atomic-structure/ and its online page). Loaded only there,
+   after worksheet-generator.css. Three particle colours everywhere: protons red, neutrons amber, electrons blue (in
+   counts, nuclide notation, Bohr diagrams and nucleus grids; the words p, n and e always go with them). Markup:
+   static/js/worksheets/atomic-structure.js; the animated hero: layouts/partials/worksheets/visual-atomic-structure.html.
+   Colours sit on :root so printed sheets keep them. */
+:root{--at-p:#D9363E;--at-n:#E8930C;--at-nt:#A65F00;--at-e:#1C6FD1;--at-sh:#9AA5A8;--at-ok:#2E7A4C;--at-ink:#1F2A2E;--at-mute:#5C6366;--at-paper:#fff;--at-g:#7B3FBF;--at-t:#0C8599}
+html.dark .ws-preview--online{--at-p:#FF8A8F;--at-n:#F5B84A;--at-nt:#F5B84A;--at-e:#8CBDEB;--at-sh:#6B7A86;--at-ok:#8FD1A8;--at-ink:#E8EEF4;--at-mute:#A9B4BC;--at-paper:#1e293b;--at-g:#C4A3F0;--at-t:#66D9E8}
+.wat-rp{--k:var(--at-p)}.wat-rn{--k:var(--at-nt)}.wat-re,.wat-rs,.wat-rd{--k:var(--at-e)}.wat-rg,.wat-rt{--k:var(--at-g)}
+.wat-rc,.wat-rm,.wat-ra{--k:var(--at-t)}.wat-rk,.wat-rr{--k:var(--at-ok)}
+
+/* ── particles, nuclide notation ── */
+.wat-p{color:var(--at-p)}.wat-n{color:var(--at-nt)}.wat-e{color:var(--at-e)}
+.wat-q{white-space:normal;line-height:1.55}
+.wat-nw{white-space:nowrap}
+.wat-nuc{display:inline;white-space:nowrap;font-family:'Fraunces',Georgia,serif}
+.wat-ms{display:inline-flex;flex-direction:column;align-items:flex-end;vertical-align:.9em;font:700 .62em/1.02 'Atkinson Hyperlegible',sans-serif;margin-right:.08em}
+.wat-ms sup,.wat-ms sub{vertical-align:baseline;font-size:1em;line-height:1.02}
+.wat-ms sup{color:var(--at-ink)}.wat-ms sub{color:var(--at-p)}
+.wat-sym{font-weight:700;font-size:1.08em}
+.wat-nuc .wat-ch{position:relative;top:-.62em;font:700 .62em/0 'Atkinson Hyperlegible',sans-serif;color:var(--at-t);margin-left:.04em;vertical-align:baseline}
+.wat-a{font-weight:700;color:var(--at-ok)}
+.wat-pc{display:inline-block;margin:.08em 0;padding:0 .45em;border-radius:.5em;font-weight:700;white-space:nowrap;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wat-cp{background:var(--at-p)}.wat-cn{background:var(--at-n);color:#2A1A00}.wat-ce{background:var(--at-e)}
+html.dark .ws-preview--online .wat-pc{color:#141c26}
+.wat-arr b{font-weight:800}
+.ws-key .wat-a{white-space:normal}
+/* the Bohr diagram in a "which element?" question */
+.wat-qd{display:block;margin:.3em 0 .1em}
+.wat-qd .wat-bohr{width:min(100%,8.5em)}
+
+/* ── worked solutions: a chip per step ── */
+.ws-sols ul:has(.wat-row){padding-left:1.1em;gap:.34em}
+.wat-row{display:grid;grid-template-columns:6.6em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wat-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;text-align:center;
+  background:color-mix(in srgb,var(--k,#5C6366) 15%,#fff);color:var(--k,#5C6366);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .ws-preview--online .wat-chip{background:color-mix(in srgb,var(--k) 18%,#1e293b)}
+.wat-say{min-width:0;font-family:'Atkinson Hyperlegible',sans-serif;font-size:.94em;color:var(--at-ink);line-height:1.55;white-space:normal}
+.wat-viz{display:flex;flex-wrap:wrap;gap:.4em 1.6em;align-items:flex-end;margin:.25em 0 .4em;min-width:0}
+.wat-row.wat-fin{display:block;margin-top:.15em}
+.wat-fin .ws-m{font-size:1.08em;font-weight:700;color:var(--at-ok);white-space:normal}
+
+/* Bohr diagrams: grey shells, a nucleus with its protons (red) and neutrons (amber), electrons as blue dots */
+.wat-bohr{display:block;width:min(100%,calc(var(--r) * .1em + 1.2em));height:auto;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wat-sh{fill:none;stroke:var(--at-sh);stroke-width:1.4}
+.wat-nu{fill:color-mix(in srgb,var(--at-n) 22%,var(--at-paper));stroke:var(--at-p);stroke-width:1.6}
+.wat-np,.wat-nn,.wat-nq{font-size:9.5px;font-weight:800;text-anchor:middle}
+.wat-np{fill:var(--at-p)}.wat-nn{fill:var(--at-nt)}.wat-nq{font-size:17px;fill:var(--at-mute)}
+.wat-el{fill:var(--at-e);stroke:var(--at-paper);stroke-width:1}
+.wat-br{fill:none;stroke:var(--at-ink);stroke-width:1.8}
+.wat-chg{font-size:13px;font-weight:800;fill:var(--at-t)}
+/* a nucleus as a grid of particles */
+.wat-nf{display:inline-flex;flex-direction:column;align-items:center;gap:.15em}
+.wat-nf small{font-size:.78em;color:var(--at-mute)}
+.wat-grid{display:block;max-width:100%;height:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wat-dp{fill:var(--at-p)}.wat-dn{fill:var(--at-n)}
+/* a periodic table tile */
+.wat-tile{display:inline-grid;justify-items:center;min-width:3.6em;padding:.2em .5em .25em;border-radius:.5em;border:2px solid var(--at-g);background:color-mix(in srgb,var(--at-g) 9%,var(--at-paper));line-height:1.1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wat-tile small{justify-self:start;font-weight:700;font-size:.72em;color:var(--at-p)}
+.wat-tile b{font:700 1.35em 'Fraunces',Georgia,serif;color:var(--at-ink)}
+.wat-tile span{font-size:.7em;color:var(--at-mute)}
+/* isotope abundances as one bar */
+.wat-bar{display:flex;width:min(100%,22em);height:1.5em;border-radius:.5em;overflow:hidden;font:700 .76em/1.5em 'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wat-seg{min-width:0;overflow:hidden;white-space:nowrap;text-align:center;color:#fff}
+.wat-s0{background:var(--at-e)}.wat-s1{background:var(--at-g)}.wat-s2{background:var(--at-t)}
+html.dark .ws-preview--online .wat-seg{color:#141c26}
+@media screen and (prefers-reduced-motion:no-preference){
+  .ws-sols .wat-el{animation:wat-in .3s both}
+}
+@keyframes wat-in{from{opacity:0}}
+
+/* ── online, print ── */
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+@media print{
+  .wav{display:none}
+  #ws-print-root .wat-bohr{max-width:34mm}
+  #ws-print-root .wat-qd .wat-bohr{max-width:30mm}
+}
+
+/* ── hero: building a sodium atom ── */
+.wav{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--p:#D9363E;--n:#E8930C;--nt:#A65F00;--e:#1C6FD1;--sh:#9AA5A8;--ok:#2E7A4C;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(28,111,209,.18);box-shadow:0 10px 30px rgba(28,111,209,.12)}
+html.dark .wav{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--p:#FF8A8F;--n:#F5B84A;--nt:#F5B84A;--e:#8CBDEB;--sh:#6B7A86;--ok:#8FD1A8;border-color:#334155;box-shadow:none}
+.wav-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wav-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--e);background:color-mix(in srgb,var(--e) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wav-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wav-svg{display:block;width:100%;height:auto;max-height:280px;overflow:visible}
+.wav-sh{fill:none;stroke:var(--sh);stroke-width:2}
+.wav-nu{fill:color-mix(in srgb,var(--n) 22%,transparent);stroke:var(--p);stroke-width:2.2}
+.wav-np{font:800 15px 'Atkinson Hyperlegible',sans-serif;fill:var(--p);text-anchor:middle}
+.wav-nn{font:800 15px 'Atkinson Hyperlegible',sans-serif;fill:var(--nt);text-anchor:middle}
+.wav-el{fill:var(--e)}
+.wav-sym{font:700 46px 'Fraunces',Georgia,serif;fill:var(--ink)}
+.wav-A{font:800 20px 'Atkinson Hyperlegible',sans-serif;fill:var(--ink);text-anchor:end}
+.wav-Z{font:800 20px 'Atkinson Hyperlegible',sans-serif;fill:var(--p);text-anchor:end}
+.wav-lab{font:700 12px 'Atkinson Hyperlegible',sans-serif;fill:var(--ink)}
+.wav-arrow{fill:none;stroke:var(--sh);stroke-width:1.6}
+.wav-eq{font:700 24px 'Fraunces',Georgia,serif;fill:var(--e);text-anchor:middle}
+.wav-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wav-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--e)}
+.wav-kp{background:var(--p)}.wav-kn{background:var(--n);color:#2A1A00}
+html.dark .wav-k{color:#141c26}
+.wav-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wav-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wav-btn:hover{border-color:var(--e)}
+.wav-btn:focus-visible{outline:3px solid var(--e);outline-offset:2px}
+.wav-btn--go{margin-left:auto;background:var(--e);border-color:var(--e);color:#fff}
+html.dark .wav-btn--go{color:#141c26}
+.wav:not(.wav-js) [data-cap]:not([data-cap="3"]){display:none}
+.wav-js [data-at]{opacity:0;transition:opacity .45s ease}
+.wav-js .on{opacity:1}
+.wav-js [data-cap]{display:none}
+.wav-js [data-cap].on{display:inline}
+.wav-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wav *{transition:none!important;animation:none!important}}

@@ -237,6 +237,10 @@ Object.assign(SKILL_KB, { 'speed-distance-time.js': 24 });
 // balancing-equations.js carries its list of about 100 real reactions and their names (about 6 KB of data);
 // tests/worksheets-balancing-equations.test.js holds it to 20 KB.
 Object.assign(SKILL_KB, { 'balancing-equations.js': 20 });
+// atomic-structure.js (science) carries the element table (26 elements, isotopes, ions, abundances), draws Bohr diagrams
+// and nucleus grids, and reads seven kinds of answer (counts, elements, arrangements, group and period, ions...);
+// tests/worksheets-atomic-structure.test.js holds it to 24 KB too.
+Object.assign(SKILL_KB, { 'atomic-structure.js': 24 });
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);
