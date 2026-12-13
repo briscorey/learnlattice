@@ -155,6 +155,35 @@ skills:
     blurb: "From x + 4 < 9 to −3 < 2x + 1 ≤ 9: balance steps, the sign flip shown, and a number line with open and filled circles."
     sample: "−2x < 8, so x > −4"
     levels: ["One and two steps", "Negatives, the sign flip, x on both sides", "Double inequalities, integer solutions"]
+  - id: quadratics
+    title: Quadratic equations
+    short: "Quadratics"
+    status: live
+    url: /worksheets/algebra/quadratics/
+    branch: Algebra
+    topic: "Equations and inequalities"
+    icon: parabola
+    job: "solve quadratic equations"
+    grades: "Grades 9–10"
+    tags: ["MYP Years 4–5, Standard and Extended (by school)", "IGCSE Extended", "GCSE Higher", "Common Core HSA-REI.B.4, HSA-SSE.B.3"]
+    blurb: "From x² + 5x + 6 = 0 to completing the square and projectile problems: area models, the formula in colour and every parabola drawn."
+    sample: "x² + 5x + 6 = 0, so x = −2 or x = −3"
+    levels: ["Usually Standard: factorise, x² = k", "Standard to Extended: a ≠ 1, the formula, rearrange", "Usually Extended: complete the square, discriminant, problems"]
+  # Grade 10 batch: simultaneous equations (bronze and silver usually MYP Standard, gold usually Extended; owner to check).
+  - id: simultaneous-equations
+    title: Simultaneous equations
+    short: "Simultaneous equations"
+    status: live
+    url: /worksheets/algebra/simultaneous-equations/
+    branch: Algebra
+    topic: "Equations and inequalities"
+    icon: intersect
+    job: "solve two equations together"
+    grades: "Grades 8–10"
+    tags: ["MYP Years 4–5 (Standard; gold usually Extended)", "IGCSE 0580", "GCSE Higher", "Common Core HSA-REI.C.6, C.7"]
+    blurb: "Elimination, substitution, graphs and contexts, then a line meeting a parabola or a circle: equation ① blue, ② orange, the crossing points purple."
+    sample: "3x + 2y = 16, x + 2y = 8: x = 4, y = 2"
+    levels: ["Usually Standard: add or subtract, substitute y = …", "Usually Standard: multiply first, fractions, graphs, contexts", "Usually Extended: line and curve, b² − 4ac, word problems"]
   - id: mixed
     title: Mixed algebra practice
     short: "Mixed algebra"
@@ -317,6 +346,20 @@ skills:
     blurb: "From 34,000 = 3.4 × 10⁴ to (3 × 10⁴) × (5 × 10⁶): the decimal point hops one numbered place at a time, small numbers, ordering, × and ÷."
     sample: "34,000 = 3.4 × 10⁴"
     levels: ["Large numbers in and out", "Small numbers, fix it, put in order", "Multiply and divide, contexts"]
+  - id: indices-and-logarithms
+    title: Indices and logarithms
+    short: "Indices and logs"
+    status: live
+    url: /worksheets/number/indices-and-logarithms/
+    branch: Number
+    topic: "Powers and standard form"
+    icon: exponent
+    job: "use indices and logarithms"
+    grades: "Grades 9–10"
+    tags: ["MYP Years 4–5, Standard and Extended (by school)", "IGCSE Extended", "GCSE Higher", "Common Core HSN-RN.A.1–2, HSF-LE.A.4"]
+    blurb: "From (3x²)³ = 27x⁶ to 8^(2/3) = 4 and log₈ 4 = 2/3: every step wears the colour of its law, then 3ˣ = 20 and growth and decay."
+    sample: "(3x²)³ = 27x⁶"
+    levels: ["Laws of indices (usually MYP Standard)", "Fractional indices, 9ˣ = 27 (usually Extended)", "Logarithms, 3ˣ = 20 (usually Extended)"]
   # Statistics and probability branch (Grades 6–8): /worksheets/statistics/.
   - id: averages
     title: Mean, median, mode and range
@@ -412,6 +455,21 @@ skills:
     blurb: "Rectangles, triangles, parallelograms, trapezia and L-shapes drawn to scale, from 8 × 5 to missing sides and mixed units."
     sample: "½ × 10 × 6 = 30 cm²"
     levels: ["Rectangles, squares, right triangles", "Perpendicular heights, trapezia, L-shapes", "Missing sides, frames, units"]
+  # Grade 10 batch: trigonometry (Geometry). Bronze usually MYP Standard, silver usually Extended, gold Extended and beyond (owner to check).
+  - id: trigonometry
+    title: "Trigonometry: SOH CAH TOA, sine and cosine rules"
+    short: "Trigonometry"
+    status: live
+    url: /worksheets/geometry/trigonometry/
+    branch: Geometry
+    topic: Triangles
+    icon: trig
+    job: "find sides and angles with trigonometry"
+    grades: "Grades 9–10"
+    tags: ["MYP Years 4–5, Standard and Extended (by school)", "IGCSE 0580 Extended", "GCSE Higher", "Common Core HSG-SRT.C.8, D.10–11"]
+    blurb: "SOH CAH TOA, the sine and cosine rules, ½ab sin C and bearings, every triangle drawn to scale with the given values in blue and the unknown in pink."
+    sample: "x = 12 × sin 35° = 6.88"
+    levels: ["SOH CAH TOA, elevation and depression (usually MYP Standard)", "Sine and cosine rules (usually MYP Extended)", "Choose the rule, ½ab sin C, bearings, ambiguous case (Extended and beyond)"]
   # ── science (subject: science; the hub is /worksheets/science/). Append new science skills below, in branch order.
   - id: speed-distance-time
     title: Speed, distance and time

@@ -1,0 +1,71 @@
+{{- /* worksheets/visual-quadratics.html: the animated diagram at the top of the quadratic equations page.
+   x² + 2x − 3 = 0 with a, b and c in colour; factorised to (x + 3)(x − 1) = 0; the parabola y = x² + 2x − 3 draws
+   itself; the roots −3 and 1 appear where it crosses the x-axis; completing the square, (x + 1)² − 4, gives the
+   turning point (−1, −4) on the dashed line of symmetry. Five steps, about 5 s. Inline SVG + CSS
+   (static/css/ws-quadratics.css) + a few lines of JS, no libraries. Plays once when it scrolls into view, then
+   Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished still frame and every step
+   is still reachable with Back / Next. Same pattern as visual-expanding-double-brackets.html. */ -}}
+<figure class="wqv ws-vis" id="wqv" data-step="4" aria-labelledby="wqv-t">
+  <figcaption class="wqv-head"><span class="wqv-kind">Factorise · graph · complete the square</span><b id="wqv-t">Where the curve meets the axis</b></figcaption>
+  <svg class="wqv-svg" viewBox="0 0 400 300" role="img" aria-labelledby="wqv-alt">
+    <title id="wqv-alt">The equation x² + 2x − 3 = 0 factorises to (x + 3)(x − 1) = 0, so x = −3 or x = 1. The graph of y = x² + 2x − 3 is a U-shaped parabola that crosses the x-axis at −3 and 1. Completing the square gives (x + 1)² − 4, so the turning point is (−1, −4), on the line of symmetry x = −1.</title>
+    <g aria-hidden="true">
+      <path class="wqv-grid" d="M67.5 52V286M113.3 52V286M159.2 52V286M205 52V286M296.7 52V286M342.5 52V286M40 265.7H370M40 130H370M40 62.2H370"/>
+      <path class="wqv-ax" d="M36 197.8H374M250.8 290V48"/>
+      <text class="wqv-ax-l" x="378" y="193">x</text><text class="wqv-ax-l" x="257" y="56">y</text>
+      <text class="wqv-tick" x="67.5" y="213">−4</text><text class="wqv-tick" x="159.2" y="213">−2</text><text class="wqv-tick" x="342.5" y="213">2</text>
+      <text class="wqv-eq" x="200" y="32" data-at="0" data-until="0"><tspan class="a"><tspan class="x">x</tspan>²</tspan>&#160;+&#160;<tspan class="b">2<tspan class="x">x</tspan></tspan>&#160;−&#160;<tspan class="c">3</tspan>&#160;=&#160;0</text>
+      <text class="wqv-eq" x="200" y="32" data-at="1" data-until="2">(<tspan class="x">x</tspan>&#160;+&#160;3)(<tspan class="x">x</tspan>&#160;−&#160;1)&#160;=&#160;0</text>
+      <text class="wqv-eq" x="200" y="32" data-at="3" data-until="3"><tspan class="x">x</tspan>&#160;=&#160;−3&#160;&#160;or&#160;&#160;<tspan class="x">x</tspan>&#160;=&#160;1</text>
+      <text class="wqv-eq wqv-ok" x="200" y="32" data-at="4">(<tspan class="x">x</tspan>&#160;+&#160;1)²&#160;−&#160;4</text>
+    </g>
+    <path class="wqv-cv" data-at="2" d="M49.2 69.6Q205 461.7 360.8 69.6"/>
+    <g data-at="3" aria-hidden="true">
+      <circle class="wqv-rt" cx="113.3" cy="197.8" r="7"/><circle class="wqv-rt" cx="296.7" cy="197.8" r="7"/>
+      <text class="wqv-lab r" x="104" y="186" text-anchor="end">−3</text><text class="wqv-lab r" x="306" y="186">1</text>
+    </g>
+    <g data-at="4" aria-hidden="true">
+      <path class="wqv-sym" d="M205 52V290"/>
+      <circle class="wqv-tp" cx="205" cy="265.7" r="7"/>
+      <text class="wqv-lab t" x="214" y="285">(−1, −4)</text>
+    </g>
+  </svg>
+  <p class="wqv-cap" aria-live="polite">
+    <span data-cap="0">Solve <i>x</i>² + 2<i>x</i> − 3 = 0. Here <span class="wqd-a"><i>a</i> = 1</span>, <span class="wqd-b"><i>b</i> = 2</span> and <span class="wqd-c"><i>c</i> = −3</span>.</span>
+    <span data-cap="1">Two numbers that multiply to −3 and add to 2: 3 and −1. So (<i>x</i> + 3)(<i>x</i> − 1) = 0.</span>
+    <span data-cap="2">The graph of <i>y</i> = <i>x</i>² + 2<i>x</i> − 3 is a parabola. The solutions are where it meets the <i>x</i>-axis (<i>y</i> = 0).</span>
+    <span data-cap="3">One bracket must be 0: <i>x</i> + 3 = 0 or <i>x</i> − 1 = 0, so <b class="r"><i>x</i> = −3 or <i>x</i> = 1</b>.</span>
+    <span data-cap="4">Completing the square: <i>x</i>² + 2<i>x</i> − 3 = (<i>x</i> + 1)² − 4, so the <b class="t">turning point is (−1, −4)</b>, halfway between the roots.</span>
+  </p>
+  <div class="wqv-btns" hidden>
+    <button type="button" class="wqv-btn" data-wqv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wqv-btn" data-wqv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wqv-btn wqv-btn--go" data-wqv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wqv');if(!f||f.wsv)return;f.wsv=1;
+  var n=5,step=4,timer=null,played=false,els=f.querySelectorAll('[data-at],[data-until]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++){var a=+(els[i].getAttribute('data-at')||0),u=els[i].getAttribute('data-until');
+      els[i].classList.toggle('on',a<=step&&(u===null||step<=+u));}
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wqv-nt');show(0);void f.offsetWidth;f.classList.remove('wqv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},1250);})();}
+  f.classList.add('wqv-js');f.querySelector('.wqv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wqv-play]').addEventListener('click',play);
+  f.querySelector('[data-wqv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wqv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

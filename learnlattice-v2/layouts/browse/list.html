@@ -66,6 +66,8 @@
         {{- $g := . }}{{ $n := $count.Get .f | default dict }}
         {{- $vals := slice }}{{ range $k, $v := $n }}{{ $vals = $vals | append $k }}{{ end }}
         {{- if eq .key "subject" }}{{ $o := slice }}{{ range $subjectOrder }}{{ if in $vals . }}{{ $o = $o | append . }}{{ end }}{{ end }}{{ range sort $vals }}{{ if not (in $o .) }}{{ $o = $o | append . }}{{ end }}{{ end }}{{ $vals = $o }}{{ else }}{{ $vals = sort $vals }}{{ end }}
+        {{- /* a grade that is not live yet (data/grades.yaml status soon) has no hub page: no filter link to it */ -}}
+        {{- if eq .key "grade" }}{{ $live := slice }}{{ range partial "grades/list.html" "live" }}{{ $live = $live | append .label }}{{ end }}{{ $o := slice }}{{ range $vals }}{{ if in $live . }}{{ $o = $o | append . }}{{ end }}{{ end }}{{ $vals = $o }}{{ end }}
         <details class="browse-filter-group bx-fg bx-fg-{{ .key }}" data-filter="{{ .key }}"{{ if .open }} open{{ end }}>
           <summary class="browse-filter-toggle"><span>{{ .label }}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
           <div class="browse-filter-options">

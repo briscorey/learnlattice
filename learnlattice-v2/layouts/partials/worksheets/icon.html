@@ -1,7 +1,8 @@
 {{- /* worksheets/icon.html: a small line icon for a worksheet skill or branch, inline SVG (24 × 24, currentColor),
        decorative (aria-hidden). Call: partial "worksheets/icon.html" (dict "id" .icon "fallback" "geometry").
        The ids are the `icon:` values in data/worksheets.yaml and data/worksheet_branches.yaml. An unknown id draws
-       the fallback (the branch icon), so a new skill never shows a blank. Add an id here: one SVG body string. */ -}}
+       the fallback (the branch icon), so a new skill never shows a blank. Add an id here: one SVG body string.
+       On a page that repeats icons (the /worksheets/ hubs): emit (dict "sprite" $ids) once, then call with "use" true. */ -}}
 {{- $t := `<text x="12" y="16.5" text-anchor="middle" font-size="%s" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif" fill="currentColor" stroke="none">%s</text>` -}}
 {{- $I := dict
   "number" (printf `<rect x="3" y="3" width="18" height="18" rx="4"/>%s` (printf $t "10" "123"))
@@ -18,6 +19,7 @@
   "rearrange" `<path d="M7 4v16l-3-3M17 20V4l3 3"/>`
   "sequence" `<circle cx="5" cy="16" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="8" r="2"/><path d="M6.8 15 10.2 13M13.8 11l3.4-2"/>`
   "inequality" `<path d="M3 16h18"/><circle cx="8" cy="16" r="2.4"/><path d="M10.4 16H20l-3-3M20 16l-3 3"/><path d="M5 8l6-3M5 8l6 3"/>`
+  "intersect" `<path d="M3 19 21 5M3 7l18 10"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/>`
   "shuffle" `<path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/>`
   "fraction" `<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5"/>`
   "decimal" (printf $t "12" "0.5")
@@ -32,6 +34,7 @@
   "circle" `<circle cx="12" cy="12" r="8.5"/><path d="M12 12h8.5"/><circle cx="12" cy="12" r=".8"/>`
   "triangle" `<path d="M4 20h16V6z"/><path d="M16.5 20v-3.5H20"/>`
   "pythagoras" `<path d="M5 19h14V7z"/><path d="M15.5 19v-3.5H19"/>`
+  "trig" `<path d="M3 19h18V6z"/><path d="M17.5 19v-3.5H21"/><path d="M9 19a6 6 0 0 0-1.5-4"/>`
   "chart-bar" `<path d="M4 20h16"/><rect x="5" y="12" width="3.5" height="8"/><rect x="10.25" y="6" width="3.5" height="14"/><rect x="15.5" y="9.5" width="3.5" height="10.5"/>`
   "chart-line" `<path d="M4 4v16h16"/><path d="M6 16l4-5 3 3 6-7"/>`
   "chart-dots" `<path d="M3 19h18"/><circle cx="6" cy="16" r="1.4"/><circle cx="10" cy="16" r="1.4"/><circle cx="10" cy="12.5" r="1.4"/><circle cx="14" cy="16" r="1.4"/><circle cx="14" cy="12.5" r="1.4"/><circle cx="14" cy="9" r="1.4"/><circle cx="18" cy="16" r="1.4"/>`
@@ -41,6 +44,7 @@
   "spinner" `<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/><path d="M12 12l4-4"/>`
   "exponent" (printf `%s<text x="17.5" y="9" text-anchor="middle" font-size="8" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif" fill="currentColor" stroke="none">n</text>` (printf $t "13" "10"))
   "standard-form" (printf `%s<text x="18" y="9" text-anchor="middle" font-size="8" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif" fill="currentColor" stroke="none">n</text>` (printf $t "13" "10"))
+  "parabola" `<path d="M4 4v16h16"/><path d="M6.5 5.5C8 17 16 17 17.5 5.5"/><circle cx="8.3" cy="12" r="1.2"/><circle cx="15.7" cy="12" r="1.2"/>`
   "graph" `<path d="M4 4v16h16"/><path d="M5 18 19 6"/><circle cx="9" cy="14.6" r="1.2"/><circle cx="15" cy="9.4" r="1.2"/>`
   "printer" `<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>`
   "bolt" `<path d="M13.5 2.5 5 13.5h6l-1.5 8 8.5-11h-6z"/>`
@@ -54,5 +58,11 @@
   "magnet" `<path d="M5 4v8a7 7 0 0 0 14 0V4h-4.5v8a2.5 2.5 0 0 1-5 0V4z"/><path d="M5 8h4.5M14.5 8H19"/>`
   "wave" `<path d="M2.5 12c2-5 4.5-5 6.3 0s4.4 5 6.3 0 4.4-5 6.4 0"/>`
 -}}
-{{- $id := .id | default "" -}}{{- $body := index $I $id | default (index $I (.fallback | default "number")) -}}
-<svg class="wsi{{ with .class }} {{ . }}{{ end }}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ $body | safeHTML }}</svg>
+{{- $id := .id | default "" -}}{{- $key := cond (isset $I $id) $id (.fallback | default "number") -}}
+{{- if .sprite }}{{/* sprite mode: (dict "sprite" (slice ids...)) -> one hidden <svg> of <symbol id="wsi-<id>"> for the page */}}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">{{ range uniq .sprite }}{{ $k := cond (isset $I .) . "number" }}<symbol id="wsi-{{ $k }}" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">{{ index $I $k | safeHTML }}</g></symbol>{{ end }}</svg>
+{{- else if .use }}{{/* use mode: points at the page's sprite (worksheets/icon.html with "sprite"), so a page that shows the same icon many times carries its drawing once */}}
+<svg class="wsi{{ with .class }} {{ . }}{{ end }}" width="24" height="24" aria-hidden="true"><use href="#wsi-{{ $key }}"/></svg>
+{{- else }}
+<svg class="wsi{{ with .class }} {{ . }}{{ end }}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ index $I $key | safeHTML }}</svg>
+{{- end }}

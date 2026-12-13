@@ -253,6 +253,22 @@ Object.assign(SKILL_KB, { 'scatter-graphs.js': 20 });
 // two-way-tables.js draws two-way tables (gaps filled line by line) and two-set Venn diagrams; its own test holds it to 20 KB.
 Object.assign(SKILL_KB, { 'two-way-tables.js': 20 });
 SKILL_KB['density.js'] = 22; // draws a balance, cuboids, measuring cylinders and beakers, reads its own units (tests/worksheets-density.test.js)
+// quadratics.js (Grades 9–10) has eleven kinds of question (factorising, the formula, rearranging, completing the square,
+// turning points, surds, the discriminant, four word problems), draws an area model and a parabola for each, and reads
+// roots, surds with ±, coordinates and completed squares; tests/worksheets-quadratics.test.js holds it to 36 KB too.
+SKILL_KB['quadratics.js'] = 36;
+// trigonometry.js covers three topics (SOH CAH TOA with contexts, sine and cosine rules, bearings and the ambiguous case),
+// each drawn to scale, and places every label of a bearings figure clear of the others (side lengths slide along their
+// side, bearing labels move along their arc); tests/worksheets-trigonometry.test.js holds it to 34 KB.
+SKILL_KB['trigonometry.js'] = 34;
+// simultaneous-equations.js draws every graph to scale (lines, parabolas as exact Bézier pieces, circles, xy = k), reads
+// exact answers (fractions and surds, one or two pairs in any order), forms equations from contexts, and builds the online
+// x and y boxes; tests/worksheets-simultaneous-equations.test.js holds it to 32 KB too.
+SKILL_KB['simultaneous-equations.js'] = 32;
+// indices-and-logarithms.js (Grades 9–10) is three units in one (laws of indices, fractional indices, logarithms: 15
+// question kinds), carries its own readers for terms like 1/(4x^6), log statements and expanded logs, and draws the
+// factor tokens; tests/worksheets-indices-and-logarithms.test.js holds it to 37 KB too (the page's 110 KB JS budget leaves no more).
+SKILL_KB['indices-and-logarithms.js'] = 37;
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);

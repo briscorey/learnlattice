@@ -136,6 +136,9 @@ jobs:
       - name: Expanding double brackets generator tests
         if: always()
         run: node tests/worksheets-double-brackets.test.js
+      - name: Quadratic equations generator tests
+        if: always()
+        run: node tests/worksheets-quadratics.test.js
       - name: Rearranging formulas generator tests
         if: always()
         run: node tests/worksheets-rearranging.test.js
@@ -169,12 +172,21 @@ jobs:
       - name: Pythagoras generator tests
         if: always()
         run: node tests/worksheets-pythagoras.test.js
+      - name: Trigonometry generator tests
+        if: always()
+        run: node tests/worksheets-trigonometry.test.js
       - name: Straight-line graphs generator tests
         if: always()
         run: node tests/worksheets-straight-line-graphs.test.js
+      - name: Simultaneous equations generator tests
+        if: always()
+        run: node tests/worksheets-simultaneous-equations.test.js
       - name: Standard form generator tests
         if: always()
         run: node tests/worksheets-standard-form.test.js
+      - name: Indices and logarithms generator tests
+        if: always()
+        run: node tests/worksheets-indices-and-logarithms.test.js
       - name: Atomic structure generator tests
         if: always()
         run: node tests/worksheets-atomic-structure.test.js

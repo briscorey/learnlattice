@@ -1,0 +1,63 @@
+# Worked examples on the quadratic equations generator page. The generated questions are checked by
+# tests/worksheets-quadratics.test.js; these pin the page text. Each compute re-solves the example from scratch and
+# returns the number the page states, or 0 if a stated root does not satisfy its equation.
+- page: worksheets/algebra/quadratics
+  what: "Example 1: x² + 5x + 6 = 0 gives x = −2 or x = −3; the check sums to 0; x = 2 gives 20"
+  compute: "2 ** 2 + 5 * 2 + 6 if (-2) ** 2 + 5 * (-2) + 6 == 0 and (-3) ** 2 + 5 * (-3) + 6 == 0 and 4 - 10 + 6 == 0 else 0"
+  fmt: "d"
+  expect: "20"
+  contains: ["So x = −2 or x = −3.", "(−2)² + 5 × (−2) + 6 = 4 − 10 + 6 = 0", "2² + 5 × 2 + 6 = 20, not 0"]
+- page: worksheets/algebra/quadratics
+  what: "Bronze extras: x² − 49 = 0, x² − 6x = 0, 3x² = 48"
+  compute: "4 if 7 ** 2 - 49 == 0 and (-7) ** 2 - 49 == 0 and 6 ** 2 - 6 * 6 == 0 and 3 * 4 ** 2 == 48 and 3 * (-4) ** 2 == 48 and 48 / 3 == 16 else 0"
+  fmt: "d"
+  expect: "4"
+  contains: ["(x + 7)(x − 7) = 0, so x = 7 or x = −7", "x(x − 6) = 0, so x = 0 or x = 6", "x² = 16", "x = 4 or x = −4"]
+- page: worksheets/algebra/quadratics
+  what: "Example 2: 2x² + 5x − 3 = (2x − 1)(x + 3), roots 1/2 and −3; a × c = −6 split as 6 and −1"
+  compute: "2 * 0.5 ** 2 + 5 * 0.5 - 3 + 0.5 if 2 * 9 + 5 * (-3) - 3 == 0 and 6 * (-1) == 2 * (-3) and 6 + (-1) == 5 and (2 * 3 - 1) * (3 + 3) == 2 * 9 + 15 - 3 else 0"
+  tol: 0.000001
+  expect: "0.5"
+  contains: ["2x² + 6x − x − 3 = 2x(x + 3) − 1(x + 3)", "(2x − 1)(x + 3) = 0", "So x = 1/2 or x = −3.", "2 × (1/2)² + 5 × 1/2 − 3 = 0.5 + 2.5 − 3 = 0"]
+- page: worksheets/algebra/quadratics
+  what: "Formula: 2x² + 3x − 4 = 0, b² − 4ac = 41, x = (−3 + √41)/4 = 0.85"
+  compute: "(-3 + math.sqrt(41)) / 4 if 3 ** 2 - 4 * 2 * (-4) == 41 and round((-3 - math.sqrt(41)) / 4, 2) == -2.35 else 0"
+  fmt: ".2f"
+  expect: "0.85"
+  contains: ["3² − 4 × 2 × (−4) = 9 + 32 = 41", "√41 = 6.4031…", "0.8507…", "−2.3507…", "So x = 0.85 or x = −2.35 (2 decimal places)."]
+- page: worksheets/algebra/quadratics
+  what: "Rearranging: x(x + 3) = 10 gives x = −5 or x = 2"
+  compute: "2 * (2 + 3) if (-5) * (-5 + 3) == 10 else 0"
+  fmt: "d"
+  expect: "10"
+  contains: ["x² + 3x − 10 = 0, so (x + 5)(x − 2) = 0 and x = −5 or x = 2", "2 × (2 + 3) = 10"]
+- page: worksheets/algebra/quadratics
+  what: "Completing the square: x² + 6x + 5 = (x + 3)² − 4, turning point (−3, −4)"
+  compute: "(0 + 3) ** 2 - 4 - 5 + 4 if all((x + 3) ** 2 - 4 == x * x + 6 * x + 5 for x in range(-5, 6)) else 0"
+  fmt: "d"
+  expect: "4"
+  contains: ["(x + 3)² − 9 + 5 = (x + 3)² − 4", "minimum turning point at (−3, −4)", "(x + 3)² − 4 = x² + 6x + 9 − 4 = x² + 6x + 5"]
+- page: worksheets/algebra/quadratics
+  what: "Solve x² + 6x + 4 = 0 by completing the square: x = −3 ± √5, about −0.76 or −5.24"
+  compute: "abs(-3 + math.sqrt(5)) if abs((-3 + math.sqrt(5)) ** 2 + 6 * (-3 + math.sqrt(5)) + 4) < 1e-9 and round(-3 - math.sqrt(5), 2) == -5.24 else 0"
+  fmt: ".2f"
+  expect: "0.76"
+  contains: ["(x + 3)² − 5 = 0", "x = −3 ± √5 (about −0.76 or −5.24)"]
+- page: worksheets/algebra/quadratics
+  what: "Discriminant of 2x² − 3x + 5 is −31"
+  compute: "abs((-3) ** 2 - 4 * 2 * 5)"
+  fmt: "d"
+  expect: "31"
+  contains: ["9 − 40 = −31"]
+- page: worksheets/algebra/quadratics
+  what: "Rectangle: x(x + 3) = 40 gives x = 5 (−8 rejected)"
+  compute: "max(x for x in range(-20, 20) if x * x + 3 * x - 40 == 0) if (-8) * (-5) == 40 else 0"
+  fmt: "d"
+  expect: "5"
+  contains: ["(x + 8)(x − 5) = 0", "the width is 5 cm"]
+- page: worksheets/algebra/quadratics
+  what: "Projectile: 20 + 15t − 5t² = 0 at t = 4 (−1 rejected)"
+  compute: "max(t for t in range(-10, 10) if 20 + 15 * t - 5 * t * t == 0) if 20 + 15 * (-1) - 5 * (-1) ** 2 == 0 else 0"
+  fmt: "d"
+  expect: "4"
+  contains: ["t² − 3t − 4 = 0, so (t − 4)(t + 1) = 0", "hits the sea after 4 seconds"]

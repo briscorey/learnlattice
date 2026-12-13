@@ -5,14 +5,14 @@
   "angles": {
    "pins": {
     "angles-1.png": {
-     "bytes": 60448,
-     "model": "da793fba8a0b0a10",
-     "png": "774908eef46fb7b7"
+     "bytes": 61051,
+     "model": "72b59ee6ca77409d",
+     "png": "9961f62835087ebf"
     },
     "angles-2.png": {
-     "bytes": 57293,
-     "model": "91f5d26a30fee298",
-     "png": "8707d8ddd37e2598"
+     "bytes": 57807,
+     "model": "e21b74646b7d0d87",
+     "png": "ff5a6a991c2971ed"
     }
    },
    "url": "/worksheets/geometry/angles/"
@@ -20,14 +20,14 @@
   "area-and-perimeter": {
    "pins": {
     "area-and-perimeter-1.png": {
-     "bytes": 73962,
-     "model": "c191c4d87e94d9d4",
-     "png": "55b808d83fd5a4ca"
+     "bytes": 74321,
+     "model": "23ea6125cf22cbb1",
+     "png": "45ec3a6701c4bdf4"
     },
     "area-and-perimeter-2.png": {
-     "bytes": 55941,
-     "model": "0af377114d96e63a",
-     "png": "8197f5b07a0c2b80"
+     "bytes": 56143,
+     "model": "2fb8ba52e1a16202",
+     "png": "2d631a83262fccc3"
     }
    },
    "url": "/worksheets/geometry/area-and-perimeter/"
@@ -35,14 +35,14 @@
   "atomic-structure": {
    "pins": {
     "atomic-structure-1.png": {
-     "bytes": 79067,
-     "model": "ec3b7774529d4db3",
-     "png": "64bcae334347a045"
+     "bytes": 78223,
+     "model": "cf32b1bf76409b34",
+     "png": "2b749b8698545b76"
     },
     "atomic-structure-2.png": {
-     "bytes": 60218,
-     "model": "77fcfec9b49de4e3",
-     "png": "5e790d5b19cd34da"
+     "bytes": 60056,
+     "model": "f37499c46f525f88",
+     "png": "1f49c1827746e079"
     }
    },
    "url": "/worksheets/science/chemistry/atomic-structure/"
@@ -50,14 +50,14 @@
   "averages": {
    "pins": {
     "averages-1.png": {
-     "bytes": 75471,
-     "model": "fc52fec50f9e291c",
-     "png": "3e254c552dae8979"
+     "bytes": 75533,
+     "model": "ef8ed363c3caf53f",
+     "png": "0d8da6bf6ac016f0"
     },
     "averages-2.png": {
-     "bytes": 59276,
-     "model": "360253bb58375c14",
-     "png": "65831cd9effd8726"
+     "bytes": 58910,
+     "model": "c57a8af35582891a",
+     "png": "f989a47b508c77d0"
     }
    },
    "url": "/worksheets/statistics/averages/"
@@ -65,14 +65,14 @@
   "balancing-equations": {
    "pins": {
     "balancing-equations-1.png": {
-     "bytes": 64259,
-     "model": "c380a96725867dc3",
-     "png": "896d83d4ec30568b"
+     "bytes": 63491,
+     "model": "c81a81662eae5c83",
+     "png": "ed33b4884b60f488"
     },
     "balancing-equations-2.png": {
-     "bytes": 61826,
-     "model": "405cc441538736c0",
-     "png": "8547dc13283999bd"
+     "bytes": 61400,
+     "model": "1031bf04f5312727",
+     "png": "6f3f6ea76ad368d6"
     }
    },
    "url": "/worksheets/science/chemistry/balancing-equations/"
@@ -80,14 +80,14 @@
   "circles": {
    "pins": {
     "circles-1.png": {
-     "bytes": 71617,
-     "model": "a6a2333c061f9e0b",
-     "png": "e9b0ea7d41a4e9de"
+     "bytes": 72395,
+     "model": "02cfae8fb2eefb70",
+     "png": "38bae547d91a3ca3"
     },
     "circles-2.png": {
-     "bytes": 60809,
-     "model": "0e1ae8d1c7cc6438",
-     "png": "d15ff84f7ca0485d"
+     "bytes": 60723,
+     "model": "02ea443e822d1914",
+     "png": "a17d74d2e6699ddf"
     }
    },
    "url": "/worksheets/geometry/circles/"
@@ -95,14 +95,14 @@
   "decimals": {
    "pins": {
     "decimals-1.png": {
-     "bytes": 62114,
-     "model": "32c2f110641e6e68",
-     "png": "c295f28b91e23190"
+     "bytes": 62129,
+     "model": "0090a835bf0c4b38",
+     "png": "6873d41c92ccf297"
     },
     "decimals-2.png": {
-     "bytes": 57775,
-     "model": "0b98b57da9af5673",
-     "png": "c497db823bae8836"
+     "bytes": 57726,
+     "model": "012e178a4c75ba85",
+     "png": "f497bf23e0a6c179"
     }
    },
    "url": "/worksheets/number/decimals/"
@@ -110,14 +110,14 @@
   "density": {
    "pins": {
     "density-1.png": {
-     "bytes": 73848,
-     "model": "456a09215c891a6c",
-     "png": "8ddeeb0b4aca9d36"
+     "bytes": 74437,
+     "model": "e0c784b6be9dc6f1",
+     "png": "1f3a56d2984536ee"
     },
     "density-2.png": {
-     "bytes": 66339,
-     "model": "9975e8226cef110a",
-     "png": "46c89b9258610950"
+     "bytes": 66887,
+     "model": "6cc87283be7d2222",
+     "png": "3e44023e8ec053ea"
     }
    },
    "url": "/worksheets/science/physics/density/"
@@ -185,14 +185,14 @@
   "factors-and-multiples": {
    "pins": {
     "factors-and-multiples-1.png": {
-     "bytes": 72709,
-     "model": "b516755db7ff40bd",
-     "png": "8ae3adb07b183d18"
+     "bytes": 72256,
+     "model": "3c15a42c0516a2f0",
+     "png": "52029356b02eab06"
     },
     "factors-and-multiples-2.png": {
-     "bytes": 64982,
-     "model": "cf074945c4bf3bbf",
-     "png": "0a9d497293ce4966"
+     "bytes": 64585,
+     "model": "725601540fe5c735",
+     "png": "d82a4bf5076122df"
     }
    },
    "url": "/worksheets/number/factors-and-multiples/"
@@ -200,17 +200,32 @@
   "fractions": {
    "pins": {
     "fractions-1.png": {
-     "bytes": 61267,
-     "model": "d8a925f77e3cd1cd",
-     "png": "d4347cbe65305b86"
+     "bytes": 61415,
+     "model": "338fc68884da7db8",
+     "png": "9946f2ac4129cb05"
     },
     "fractions-2.png": {
-     "bytes": 54716,
-     "model": "d885434bb2372889",
-     "png": "805178fd711577c1"
+     "bytes": 54336,
+     "model": "d2ca552f7ea96b0c",
+     "png": "043401ffb1d112a1"
     }
    },
    "url": "/worksheets/number/fractions/"
+  },
+  "indices-and-logarithms": {
+   "pins": {
+    "indices-and-logarithms-1.png": {
+     "bytes": 73949,
+     "model": "34823e2676ce74fc",
+     "png": "b1713cf2fb8b62a9"
+    },
+    "indices-and-logarithms-2.png": {
+     "bytes": 60172,
+     "model": "0969c3882f5d7980",
+     "png": "f9a59fb5fccbe7f1"
+    }
+   },
+   "url": "/worksheets/number/indices-and-logarithms/"
   },
   "inequalities": {
    "pins": {
@@ -230,14 +245,14 @@
   "magnification": {
    "pins": {
     "magnification-1.png": {
-     "bytes": 69231,
-     "model": "84c2de86aad0f264",
-     "png": "d65cc5d950e346c7"
+     "bytes": 69083,
+     "model": "b8846ae07e2e67ed",
+     "png": "ebc1f7ffadb1cb58"
     },
     "magnification-2.png": {
-     "bytes": 66621,
-     "model": "3353adf18e1ffcf4",
-     "png": "f6c3541f25f8085f"
+     "bytes": 66657,
+     "model": "d684117822d883f9",
+     "png": "843d8e1f0520493d"
     }
    },
    "url": "/worksheets/science/biology/magnification/"
@@ -245,14 +260,14 @@
   "mixed": {
    "pins": {
     "mixed-1.png": {
-     "bytes": 65407,
-     "model": "39e845b0b14004ed",
-     "png": "fb7b1323b7ca0a9d"
+     "bytes": 65674,
+     "model": "20d665a7c5df846c",
+     "png": "e22f5ebd324f0adc"
     },
     "mixed-2.png": {
-     "bytes": 54342,
-     "model": "9862d6d73043741e",
-     "png": "943942c1373fb614"
+     "bytes": 53996,
+     "model": "e7f635177be52258",
+     "png": "307f69b72b72ad0f"
     }
    },
    "url": "/worksheets/algebra/mixed-algebra-practice/"
@@ -260,14 +275,14 @@
   "negative-numbers": {
    "pins": {
     "negative-numbers-1.png": {
-     "bytes": 64579,
-     "model": "d3f69a921b81f31b",
-     "png": "3590771a081cd1ff"
+     "bytes": 65311,
+     "model": "43ee1d495cd517eb",
+     "png": "9ff9fe780c8a52c2"
     },
     "negative-numbers-2.png": {
-     "bytes": 55081,
-     "model": "3d1a8d42053d40cf",
-     "png": "6e1a5d2d76a2f23f"
+     "bytes": 54525,
+     "model": "3474f67824a9f59c",
+     "png": "c288ec30d4966c8a"
     }
    },
    "url": "/worksheets/number/negative-numbers/"
@@ -290,14 +305,14 @@
   "order-of-operations": {
    "pins": {
     "order-of-operations-1.png": {
-     "bytes": 71070,
-     "model": "76d970e3cc854dae",
-     "png": "1b5d84b19f9cc3ae"
+     "bytes": 70398,
+     "model": "970258c27cfd3ab8",
+     "png": "985003426356cccb"
     },
     "order-of-operations-2.png": {
-     "bytes": 60803,
-     "model": "12edf682ae96f65a",
-     "png": "d1746d2ef562e071"
+     "bytes": 60025,
+     "model": "d87107bb16569b48",
+     "png": "b2affc54cc51a717"
     }
    },
    "url": "/worksheets/number/order-of-operations/"
@@ -305,14 +320,14 @@
   "percentages": {
    "pins": {
     "percentages-1.png": {
-     "bytes": 67061,
-     "model": "7aae1eba8ef8fe90",
-     "png": "44e7464de2cc5cbd"
+     "bytes": 67190,
+     "model": "ce963006b3fa364d",
+     "png": "040f2989a656214c"
     },
     "percentages-2.png": {
-     "bytes": 59477,
-     "model": "af43d7091b54198a",
-     "png": "91bf111e5eff9479"
+     "bytes": 60121,
+     "model": "7ea9823bd61bbb34",
+     "png": "8ffa4881464d276d"
     }
    },
    "url": "/worksheets/number/percentages/"
@@ -320,14 +335,14 @@
   "pie-charts": {
    "pins": {
     "pie-charts-1.png": {
-     "bytes": 67341,
-     "model": "79c9276280039b07",
-     "png": "57b9afc8ce9ba30b"
+     "bytes": 67011,
+     "model": "2402cf7a578ff849",
+     "png": "d691a5d452cd93b9"
     },
     "pie-charts-2.png": {
-     "bytes": 61549,
-     "model": "efeeabab665a3f5c",
-     "png": "d1e80758f49fa228"
+     "bytes": 61662,
+     "model": "7ad9c3cc7d054a7a",
+     "png": "62bab993375aebca"
     }
    },
    "url": "/worksheets/statistics/pie-charts/"
@@ -335,14 +350,14 @@
   "probability": {
    "pins": {
     "probability-1.png": {
-     "bytes": 76149,
-     "model": "c21b0873f97d1a23",
-     "png": "dddd1e6c66ff219f"
+     "bytes": 76481,
+     "model": "523b5ace82d9279f",
+     "png": "ad22af846cc2f0c4"
     },
     "probability-2.png": {
-     "bytes": 64604,
-     "model": "8c77f938f6a4fdf7",
-     "png": "55f25fe8e85229f4"
+     "bytes": 64428,
+     "model": "14bb3b662c55a6c6",
+     "png": "ab44f2fb23184f15"
     }
    },
    "url": "/worksheets/statistics/probability/"
@@ -350,14 +365,14 @@
   "processing-data": {
    "pins": {
     "processing-data-1.png": {
-     "bytes": 84031,
-     "model": "29ce13e43e39fe9d",
-     "png": "0a64637b19bda23d"
+     "bytes": 83743,
+     "model": "1b66b096ab59dbcb",
+     "png": "f9057e319b728c9f"
     },
     "processing-data-2.png": {
-     "bytes": 80293,
-     "model": "9f858c17755b6a6e",
-     "png": "d36b2837afb704d1"
+     "bytes": 80352,
+     "model": "ad7fbd4d8882a3a5",
+     "png": "f2c7c82c255b3d40"
     }
    },
    "url": "/worksheets/science/skills/processing-data/"
@@ -365,29 +380,44 @@
   "pythagoras": {
    "pins": {
     "pythagoras-1.png": {
-     "bytes": 81786,
-     "model": "11da9d7082a62010",
-     "png": "1527894e70ad58c2"
+     "bytes": 81834,
+     "model": "dc87d2918d4eea85",
+     "png": "b36ee7c0206c4833"
     },
     "pythagoras-2.png": {
-     "bytes": 64358,
-     "model": "6b49d070480ead41",
-     "png": "4af7bc044fa57ab9"
+     "bytes": 64514,
+     "model": "f89c40c53bbf0b52",
+     "png": "2a8aac938abf6de7"
     }
    },
    "url": "/worksheets/geometry/pythagoras/"
   },
+  "quadratics": {
+   "pins": {
+    "quadratics-1.png": {
+     "bytes": 65085,
+     "model": "a4110b2e0f15408a",
+     "png": "0f507de9e3ea831b"
+    },
+    "quadratics-2.png": {
+     "bytes": 55209,
+     "model": "e4b8ad9f9eb21386",
+     "png": "2dfe62441caa3467"
+    }
+   },
+   "url": "/worksheets/algebra/quadratics/"
+  },
   "ratio": {
    "pins": {
     "ratio-1.png": {
-     "bytes": 64869,
-     "model": "2db307c7594d93ad",
-     "png": "2947a377b6b7248a"
+     "bytes": 64786,
+     "model": "5c8927fcba1c27b4",
+     "png": "f7067bb355c72fab"
     },
     "ratio-2.png": {
-     "bytes": 65636,
-     "model": "17f822f4481fa054",
-     "png": "6b271e7dfb76e633"
+     "bytes": 65556,
+     "model": "9822f022e2bda9f9",
+     "png": "10cdaec880ef90fe"
     }
    },
    "url": "/worksheets/number/ratio/"
@@ -410,14 +440,14 @@
   "scatter-graphs": {
    "pins": {
     "scatter-graphs-1.png": {
-     "bytes": 76034,
-     "model": "46eb8c894a74010f",
-     "png": "a7aa6457253b0903"
+     "bytes": 76505,
+     "model": "056a23794ab5911b",
+     "png": "9141be27e31d9dbb"
     },
     "scatter-graphs-2.png": {
-     "bytes": 67200,
-     "model": "10703a555f2aa844",
-     "png": "e625ab5ab94354ec"
+     "bytes": 68067,
+     "model": "8a683b093a5a640b",
+     "png": "6ab8ba906624a660"
     }
    },
    "url": "/worksheets/statistics/scatter-graphs/"
@@ -437,6 +467,21 @@
    },
    "url": "/worksheets/algebra/simplifying-expressions/"
   },
+  "simultaneous-equations": {
+   "pins": {
+    "simultaneous-equations-1.png": {
+     "bytes": 79680,
+     "model": "cf7c82acc1657062",
+     "png": "15f5825e80592245"
+    },
+    "simultaneous-equations-2.png": {
+     "bytes": 65847,
+     "model": "b0b5102590b9ecc7",
+     "png": "a96b40ee888c3ef3"
+    }
+   },
+   "url": "/worksheets/algebra/simultaneous-equations/"
+  },
   "solving-equations": {
    "pins": {
     "solving-equations-1.png": {
@@ -455,14 +500,14 @@
   "speed-distance-time": {
    "pins": {
     "speed-distance-time-1.png": {
-     "bytes": 76750,
-     "model": "b793d323f274b54b",
-     "png": "0dfffd5d91d5c385"
+     "bytes": 76799,
+     "model": "cde7998119e38f52",
+     "png": "cd39d1c52984df01"
     },
     "speed-distance-time-2.png": {
-     "bytes": 66673,
-     "model": "d9c3a7c3238dca78",
-     "png": "e73c0445111a8efc"
+     "bytes": 66394,
+     "model": "472151edd956acbc",
+     "png": "4b1b8e2a07cb413f"
     }
    },
    "url": "/worksheets/science/physics/speed-distance-time/"
@@ -470,14 +515,14 @@
   "standard-form": {
    "pins": {
     "standard-form-1.png": {
-     "bytes": 74046,
-     "model": "cc113b0e559ccab3",
-     "png": "606e090694070f54"
+     "bytes": 74014,
+     "model": "825a7ca170554e40",
+     "png": "352caa2bd65bbe43"
     },
     "standard-form-2.png": {
-     "bytes": 64964,
-     "model": "dac7289a0d6a27ac",
-     "png": "1190922005aa2489"
+     "bytes": 65497,
+     "model": "137b8e55828841cb",
+     "png": "4800ed62374eb322"
     }
    },
    "url": "/worksheets/number/standard-form/"
@@ -485,14 +530,14 @@
   "straight-line-graphs": {
    "pins": {
     "straight-line-graphs-1.png": {
-     "bytes": 72754,
-     "model": "42077c06cd6285ff",
-     "png": "4b322d810ad8feb9"
+     "bytes": 72294,
+     "model": "090a4a92bee649bd",
+     "png": "667fe1f7ba2208b8"
     },
     "straight-line-graphs-2.png": {
-     "bytes": 63972,
-     "model": "01289b81020f9684",
-     "png": "d541fb9d6dfa7d76"
+     "bytes": 64485,
+     "model": "94372791d9a60ab5",
+     "png": "f2a575783c7150d2"
     }
    },
    "url": "/worksheets/algebra/straight-line-graphs/"
@@ -512,17 +557,32 @@
    },
    "url": "/worksheets/algebra/substitution/"
   },
+  "trigonometry": {
+   "pins": {
+    "trigonometry-1.png": {
+     "bytes": 86116,
+     "model": "13b62eb26da49c5c",
+     "png": "1932c6a2db33849c"
+    },
+    "trigonometry-2.png": {
+     "bytes": 70409,
+     "model": "e35083c1b6d29b04",
+     "png": "ae8524f33a6a67d3"
+    }
+   },
+   "url": "/worksheets/geometry/trigonometry/"
+  },
   "two-way-tables": {
    "pins": {
     "two-way-tables-1.png": {
-     "bytes": 75798,
-     "model": "2a04c8b914bd24ab",
-     "png": "a6499492e979ae2e"
+     "bytes": 75698,
+     "model": "80cff5a5a9071494",
+     "png": "371d688a43e27964"
     },
     "two-way-tables-2.png": {
-     "bytes": 70726,
-     "model": "06affec7d9da27d4",
-     "png": "e9a3d6554df5c0bb"
+     "bytes": 70329,
+     "model": "2aed85ecfa4bbc8c",
+     "png": "144f74c5d544226d"
     }
    },
    "url": "/worksheets/statistics/two-way-tables/"

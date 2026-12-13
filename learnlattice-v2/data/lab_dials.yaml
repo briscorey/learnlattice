@@ -184,3 +184,19 @@ food-tests:
       detail: "for example blue-black, brick red, purple, milky white"
     - name: "Strength of result"
       detail: "0 (none) to 3 (strong), for the bar chart"
+reaction-rates:
+  title: "Rates of Reaction: Magnesium and Acid"
+  url: "/labs/reaction-rates/"
+  controls:
+    - name: "Acid concentration"
+      values: ["0.5 mol/dm³", "1.0 mol/dm³", "1.5 mol/dm³", "2.0 mol/dm³"]
+    - name: "Acid temperature"
+      values: ["15 °C", "20 °C", "25 °C", "30 °C", "35 °C", "40 °C", "45 °C", "50 °C", "55 °C"]
+    - name: "Magnesium (0.050 g)"
+      values: ["Ribbon", "Powder"]
+  measures:
+    - name: "Volume of hydrogen"
+      detail: "100 cm³ gas syringe, read to the nearest 1 cm³"
+    - name: "Time"
+      detail: "stopwatch; a reading every 10 s, or press Record reading"
+  note: "The acid is always in excess, so every run ends at about 49 cm³. The model has no random error: repeats give the same result."
