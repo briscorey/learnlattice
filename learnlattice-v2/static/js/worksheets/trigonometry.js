@@ -42,7 +42,7 @@ function draw(P,it,o){
       var mi=[(A[0]+B[0])/2,(A[1]+B[1])/2],d=u(A,B),nn=[-d[1],d[0]];if((nn[0]*(mi[0]-g[0])+nn[1]*(mi[1]-g[1])<0)!==(e[5]==='alt')) nn=[-nn[0],-nn[1]];
       out+=`<line class="wtg-s wtg-${e[3]}${e[5]?' wtg-'+e[5]:''}" data-k="${e[1]}${e[2]}" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}"/>`;
       // the label box (half width hl, half height 5) clears the line by 3 px along the outward normal
-      if(e[4]!==''){var hl=String(e[4]).length*3.45,D=ab(nn[0])*hl+ab(nn[1])*5.5+3;top+=tx('wtg-l wtg-'+e[3],[F(mi[0]+nn[0]*D),F(mi[1]+nn[1]*D+4.3)],e[4],e[1]+e[2]);}
+      if(e[4]!==''){var hl=String(e[4]).length*3.45,D=ab(nn[0])*hl+ab(nn[1])*5.5+3;top+=tx('wtg-l wtg-'+e[3],[F(Math.min(W-hl,Math.max(hl,mi[0]+nn[0]*D))),F(mi[1]+nn[1]*D+4.3)],e[4],e[1]+e[2]);}
     }
     if(e[0]==='r'){var a1=u(A,B),b1=u(A,Q[e[3]]),k=8,q1=[F(A[0]+a1[0]*k),F(A[1]+a1[1]*k)],q2=[F(q1[0]+b1[0]*k),F(q1[1]+b1[1]*k)],q3=[F(A[0]+b1[0]*k),F(A[1]+b1[1]*k)];
       out+=`<path class="wtg-ra" data-k="${e[1]}" d="M${q1}L${q2}L${q3}"/>`;}
@@ -52,9 +52,9 @@ function draw(P,it,o){
       // the label sits on the bisector, inside the triangle (bisector length bl), clear of both arms
       var p1=dst(A,B),p2=dst(A,C2),la=Math.min(p1,p2),bl=2*p1*p2*Math.cos(sw/2*RD)/(p1+p2),r=e[6]?12:Math.min(sw<35?24:sw<70?17:sw<100?14:11,.4*la),hw=String(e[4]).replace(/[₁₂]/g,'').length*3.6+2,
         nd=Math.max(...[f1,f1+sw].map(f=>hw*ab(Math.sin(f*RD))+6*ab(Math.cos(f*RD))+2)),lr=e[6]?r+15:Math.max(r+8,nd/Math.sin(Math.min(sw,150)/2*RD)),mid=f1+sw/2;
-      if(e[7]) lr=Math.min(lr,Math.max(r+9,.5*dst(A,Q[e[7]])));else if(!e[6]&&lr>.8*bl) lr=-(hw+16);
+      if(e[7]==='m');else if(e[7]) lr=Math.min(lr,Math.max(r+9,.5*dst(A,Q[e[7]])));else if(!e[6]&&lr>.8*bl) lr=-(hw+16);
       top+=`<g class="wtg-a wtg-${e[5]}" data-k="${e[1]}"><path d="M${at(A,r,f1)}A${F(r)} ${F(r)} 0 ${sw>180?1:0} 1 ${at(A,r,f1+sw)}"/>`+
-        (e[4]!==''?tx('',(p=>[p[0],F(p[1]+4)])(at(A,lr,mid)),e[4],e[1]).replace(' class=""',''):'')+'</g>';
+        (e[4]!==''?tx('',e[7]==='m'?[F(A[0]-Math.sign(B[0]-A[0])*4),F(A[1]+19)]:(p=>[p[0],F(p[1]+4)])(at(A,lr,mid)),e[4],e[1]).replace(' class=""',''):'')+'</g>';
     }
     if(e[0]==='v'){var dv=u(g,A);if(o.nv&&dv[1]<-.3) dv=u([0,0],[dv[0]<0?-1:1,.4]);var p=[F(A[0]+dv[0]*10),F(A[1]+dv[1]*11+4)];top+=tx('wtg-v',p,e[2],e[1]);}
   });
@@ -234,7 +234,7 @@ function amb(z){
   if(!(a<b&&r<.985&&B1-a0>=12&&180-a0-B1>=14&&cx-e>=.25*(cx+e))||edge(B1,1)) return null;
   var P={A:[0,0],B:[cx+e,0],C:[cx,h],D:[cx-e,0]},st=[],sl=[],slip=(v,m)=>sl.push([v,m]);
   var fig=draw(P,[['s','A','B','n',''],['s','A','C','g',g1(b)+' '+u],['s','C','B','g',g1(a)+' '+u],['s','C','D','g',g1(a)+' '+u,'alt'],
-    ['a','A','B','C',dg(a0),'g',0,'D'],['a','B','A','C','θ₁','u'],['a','D','A','C','θ₂','u',0,'A'],['v','A','A'],['v','C','C'],['v','B','B₁'],['v','D','B₂']],{t:['A','B','C'],c:['A','B','C'],fl:z.fl});
+    ['a','A','B','C',dg(a0),'g',0,'m'],['a','B','A','C','θ₁','u'],['a','D','A','C','θ₂','u',0,'A'],['v','A','A'],['v','C','C'],['v','B','B₁'],['v','D','B₂']],{t:['A','B','C'],c:['A','B','C'],fl:z.fl});
   st.push(row('l','ambiguous',`BC is shorter than AC and angle A is acute: the arc of radius BC from C cuts the base twice`),
     row('r','sine rule',`sin B ÷ AC = sin A ÷ BC`),row('s','substitute',`sin B = ${C('g',g1(b))} × sin ${C('g',dg(a0))} ÷ ${C('g',g1(a))} = ${cut(r)}`),
     row('c','first',`θ₁ = sin⁻¹(${cut(r)}) = ${cut(B1)}°`),row('c','second',`θ₂ = 180° − θ₁ = ${cut(B2)}°`),
@@ -350,7 +350,7 @@ L.register({
   id:'trigonometry',
   title:'Trigonometry',
   equation:true,
-  tip:'Round lengths and areas to 3 significant figures and angles to 1 decimal place (a more accurate answer counts too). Units are optional. Bearings take three figures: <kbd>050</kbd>. For two angles type <kbd>48.6 or 131.4</kbd>.',
+  tip:'A more accurate answer counts too, and units are optional. Bearings take three figures: <kbd>050</kbd>. For two angles type <kbd>48.6 or 131.4</kbd>.',
   instruction:{bronze:'Label the sides from the marked angle (opposite, adjacent, hypotenuse) and choose sin, cos or tan: SOH CAH TOA. Give lengths to 3 significant figures and angles to 1 decimal place.',
     silver:'Sine rule: a ÷ sin A = b ÷ sin B. Cosine rule: a² = b² + c² − 2bc cos A. Give lengths to 3 significant figures and angles to 1 decimal place.',
     gold:'Choose the rule: sine rule, cosine rule or area = ½ab sin C. Bearings are measured clockwise from north, with three figures. Give lengths and areas to 3 significant figures and angles to 1 decimal place.'},
