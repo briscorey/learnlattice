@@ -10,4 +10,11 @@ cascade:
     build:
       render: never
       list: never
+  # Grade 10 is not live yet (data/grades.yaml status: soon): hold its hub back even if a page already carries
+  # "Grade 10". At launch delete this entry and flip the status in data/grades.yaml (check_built.py 24 checks both).
+  - _target:
+      path: "/year-levels/grade-10"
+    build:
+      render: never
+      list: never
 ---
