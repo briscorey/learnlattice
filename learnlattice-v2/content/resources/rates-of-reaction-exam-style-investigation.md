@@ -230,20 +230,20 @@ In the on-screen MYP Year 5 science exams, half of the marks go to investigation
 <div class="rx-steps" aria-label="Lab settings for each step of the task">
 <p class="rx-kick">One click, the right settings</p>
 <ol>
-<li style="--c:#E8590C"><a href="/labs/reaction-rates/?lab=%7B%22conc%22%3A%222.0%22%2C%22temp%22%3A55%2C%22form%22%3A%22ribbon%22%7D"><b>Explore</b><span>2.0 mol/dm³ · 55 °C · ribbon</span></a></li>
-<li style="--c:#C0186A"><a href="/labs/reaction-rates/?lab=%7B%22conc%22%3A%220.5%22%2C%22temp%22%3A25%2C%22form%22%3A%22ribbon%22%7D"><b>Try the plan</b><span>0.5 mol/dm³ · 25 °C · ribbon</span></a></li>
-<li style="--c:#7B3FBF"><a href="/labs/reaction-rates/?lab=%7B%22conc%22%3A%220.5%22%2C%22temp%22%3A35%2C%22form%22%3A%22ribbon%22%7D"><b>Check Kai</b><span>0.5 mol/dm³ · 35 °C · ribbon</span></a></li>
-<li style="--c:#1F6FB2"><a href="/labs/reaction-rates/?lab=%7B%22conc%22%3A%221.0%22%2C%22temp%22%3A35%2C%22form%22%3A%22ribbon%22%7D"><b>Extend</b><span>1.0 mol/dm³ · 35 °C · ribbon</span></a></li>
+<li style="--c:#E8590C"><a href="/labs/reaction-rates/?lab=%7B%22conc%22%3A%222.0%22%2C%22temp%22%3A55%2C%22form%22%3A%22ribbon%22%7D"><b>Explore</b><span>2.0&nbsp;mol/dm³ · 55&nbsp;°C · ribbon</span></a></li>
+<li style="--c:#C0186A"><a href="/labs/reaction-rates/?lab=%7B%22conc%22%3A%220.5%22%2C%22temp%22%3A25%2C%22form%22%3A%22ribbon%22%7D"><b>Try the plan</b><span>0.5&nbsp;mol/dm³ · 25&nbsp;°C · ribbon</span></a></li>
+<li style="--c:#7B3FBF"><a href="/labs/reaction-rates/?lab=%7B%22conc%22%3A%220.5%22%2C%22temp%22%3A35%2C%22form%22%3A%22ribbon%22%7D"><b>Check Kai</b><span>0.5&nbsp;mol/dm³ · 35&nbsp;°C · ribbon</span></a></li>
+<li style="--c:#1F6FB2"><a href="/labs/reaction-rates/?lab=%7B%22conc%22%3A%221.0%22%2C%22temp%22%3A35%2C%22form%22%3A%22ribbon%22%7D"><b>Extend</b><span>1.0&nbsp;mol/dm³ · 35&nbsp;°C · ribbon</span></a></li>
 </ol>
 </div>
 
 <style>
-.rx-steps{margin:22px 0 28px;padding:18px 18px 8px;border-radius:20px;background:linear-gradient(135deg,#FFF4E6,#F3E8FF 60%,#E8F1FB);border:1px solid #E7DCEB}
+.rx-steps{margin:22px 0 28px;padding:18px;border-radius:20px;background:linear-gradient(135deg,#FFF4E6,#F3E8FF 60%,#E8F1FB);border:1px solid #E7DCEB}
 html.dark .rx-steps{background:linear-gradient(135deg,#2a1d14,#221633 60%,#13233a);border-color:#334155}
 .rx-kick{margin:0 0 10px;font:700 .72rem/1 'Atkinson Hyperlegible',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#C0186A}
 html.dark .rx-kick{color:#F39AC4}
 .rx-steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:rx}
-.rx-steps li{margin:0 0 10px;counter-increment:rx}
+.rx-steps li{margin:0;counter-increment:rx}
 .rx-steps a{display:flex;flex-direction:column;gap:3px;height:100%;padding:12px 14px 12px 48px;position:relative;border-radius:14px;text-decoration:none!important;background:var(--card,#fff);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);box-shadow:0 8px 20px -16px var(--c)}
 html.dark .rx-steps a{background:#172131}
 .rx-steps a::before{content:counter(rx);position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--c)}
