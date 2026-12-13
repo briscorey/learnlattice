@@ -282,7 +282,7 @@ for (let i = 0; i < 4000; i++) {
 
 // ── 4. small, private, offline ──
 const src = fs.readFileSync(path.join(DIR, 'atomic-structure.js'), 'utf8'), bytes = Buffer.byteLength(src);
-ok(bytes <= 26 * 1024, `size: atomic-structure.js is ${bytes} bytes (budget 26 KB: the element table and two kinds of diagram)`);
+ok(bytes <= 24 * 1024, `size: atomic-structure.js is ${bytes} bytes (budget 24 KB: the element table and two kinds of diagram)`);
 for (const bad of ['localStorage', 'sessionStorage', 'document.cookie', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'indexedDB', 'http://', 'https://', 'eval(', 'new Function'])
   ok(!src.includes(bad), `privacy: the skill code uses ${bad}`);
 

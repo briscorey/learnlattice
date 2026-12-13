@@ -1,10 +1,6 @@
-/* Skill (Science, Chemistry, Grades 7–9): atoms, protons, neutrons and electrons. Bronze reads nuclide notation
- (²³₁₁Na: protons, neutrons, electrons), the element from its atomic number and the mass number from protons and
- neutrons; silver electron arrangements for elements 1–20 (2,8,8,2) as Bohr diagrams, group and period from the
- arrangement, isotopes (carbon-12 and carbon-14, chlorine-35 and chlorine-37); gold ions (Na⁺, Mg²⁺, Cl⁻, O²⁻): their
- particles, their arrangement and their symbol, and relative atomic mass from isotope abundances. Protons are red,
- neutrons amber and electrons blue everywhere (static/css/ws-atomic-structure.css). Every answer comes from the
- element table below. Tests: tests/worksheets-atomic-structure.test.js */
+/* Skill (Science, Chemistry, Grades 7–9): atomic structure. Bronze particles from nuclide notation; silver electron
+ arrangements (Bohr diagrams), group and period, isotopes; gold ions and relative atomic mass. Protons red, neutrons
+ amber, electrons blue. Tests: tests/worksheets-atomic-structure.test.js */
 (()=>{
 'use strict';
 var L=typeof module!=='undefined'&&module.exports?require('./engine.js'):window.LLWS;
@@ -140,7 +136,7 @@ function readEl(s){
   var t=s.replace(/[()\[\],.:;=]/g,' ').trim().split(/\s+/).filter(x=>x&&!/^(it|is|its|the|element|an?|atom|of)$/i.test(x)),z=[],cs=1;
   if(!t.length) return {err:'Write the name or the symbol of the element, like magnesium or Mg.'};
   for(var w of t){var lw=w.toLowerCase(),f=ZS.find(Z=>nm(Z)===lw||sym(Z).toLowerCase()===lw)||ALT[lw];
-    if(!f) return {err:/\d/.test(w)?'Write the element, not a number: its name or its symbol, like Mg.':`I don’t know “${w}”. Check the spelling, or write the symbol (like Mg).`};
+    if(!f) return {err:/\d/.test(w)?'Write the element, not a number: its name or its symbol, like Mg.':`Check the spelling of “${w}”, or write the symbol (like Mg).`};
     if(sym(f).toLowerCase()===lw&&w!==sym(f)&&nm(f)!==lw) cs=0;z.push(f);}
   return new Set(z).size>1?{err:'Give one element.'}:{Z:z[0],cs};
 }
@@ -149,7 +145,7 @@ function readCnt(s){
   while((m=re.exec(s))){var w=(m[2]||m[3])[0];if(w in o) return {err:'Give each particle once.'};o[w]=+(m[1]||m[4]);c++;}
   if(c&&c<3) return {err:'Give all three: protons, neutrons and electrons.'};
   if(c===3) return {v:[o.p,o.n,o.e]};
-  var g=nums(s);if(/[a-z]/.test(s.replace(/\band\b/g,''))||g.length!==3||g.some(x=>x%1)) return {err:'Write three whole numbers in order: protons, neutrons, electrons (for example 11, 12, 11).'};
+  var g=nums(s);if(/[a-z]/.test(s.replace(/\band\b/g,''))||g.length!==3||g.some(x=>x%1)) return {err:'Write three numbers in order: protons, neutrons, electrons (like 11, 12, 11).'};
   return {v:g};
 }
 function check(q,s0){
@@ -166,7 +162,7 @@ function check(q,s0){
     if(q.c&&v[2]===q.Z) return no('wrong',`This is an ion, so the electrons do not equal the protons: the charge tells you how many were ${q.c>0?'lost':'gained'}.`);
     if(q.c&&v[2]===q.Z+q.c) return no('wrong','Wrong way round: a positive ion has lost electrons (fewer electrons than protons); a negative ion has gained them.');
     if(!q.c&&v[2]!==v[0]) return no('wrong','An atom has no overall charge: the number of electrons equals the number of protons.');
-    return no('wrong','Check each number: protons = atomic number, neutrons = mass number − atomic number.');
+    return no('wrong','Check each number: protons = atomic number; neutrons = mass number − atomic number.');
   }
   if(q.ans==='el'){
     r=readEl(raw);if(r.err) return no('parse',r.err);
