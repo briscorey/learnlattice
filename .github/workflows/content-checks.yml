@@ -177,6 +177,9 @@ jobs:
       - name: Averages generator tests
         if: always()
         run: node tests/worksheets-averages.test.js
+      - name: Scatter graphs generator tests
+        if: always()
+        run: node tests/worksheets-scatter-graphs.test.js
       - name: Probability generator tests
         if: always()
         run: node tests/worksheets-probability.test.js

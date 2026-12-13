@@ -358,6 +358,20 @@ skills:
     blurb: "Read a sector as a fraction, a percentage or a frequency, share 360° out to draw one from a table, and compare two pie charts with different totals, every chart drawn to its true angles in colour."
     sample: "30 students: 360° ÷ 30 = 12° each"
     levels: ["Fraction, percentage, frequency of a sector", "Angles from a table, a missing angle", "Compare two charts, percentages to angles"]
+  - id: scatter-graphs
+    title: Scatter graphs and correlation
+    short: "Scatter graphs"
+    status: live
+    url: /worksheets/statistics/scatter-graphs/
+    branch: Statistics and probability
+    topic: Charts and graphs
+    icon: graph
+    job: "read, plot and describe scatter graphs"
+    grades: "Grades 7–9"
+    tags: ["MYP Years 2–4", "GCSE", "Common Core 8.SP.A.1–3"]
+    blurb: "Hours revised and test scores, ice creams and temperature, cars and their value: read and plot scatter graphs, name the correlation, find the outlier and estimate from a line of best fit."
+    sample: "Up from 6.5 hours to the line: about 63%"
+    levels: ["Read a graph: correlation, a point, how many", "Plot from a table, describe it, the outlier", "Line of best fit, estimates, causation"]
   - id: angles
     title: Angles
     status: live
