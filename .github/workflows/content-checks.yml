@@ -172,6 +172,9 @@ jobs:
       - name: Straight-line graphs generator tests
         if: always()
         run: node tests/worksheets-straight-line-graphs.test.js
+      - name: Simultaneous equations generator tests
+        if: always()
+        run: node tests/worksheets-simultaneous-equations.test.js
       - name: Standard form generator tests
         if: always()
         run: node tests/worksheets-standard-form.test.js
