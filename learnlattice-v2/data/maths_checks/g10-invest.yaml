@@ -1,0 +1,74 @@
+# Grade 10 exam-style investigation: Rates of Reaction (December 2026). Kai's raw timings (time to collect
+# 20 cm³ of hydrogen, 0.050 g Mg ribbon in 25 cm³ of 0.5 mol/dm³ HCl) are copied from the page; every mean,
+# rate, ratio and percentage in the answer key, model responses and notes is recomputed here. Model values
+# use static/js/labs/reaction-rates.js: vmax = 0.050 / 24.31 × 24000 cm³, k = 0.020 × conc × 2^((T − 20) / 10).
+- page: resources/rates-of-reaction-exam-style-investigation
+  what: "Raw table rows as printed (35 °C trial 2 is the planted anomaly)"
+  compute: "20 / ((18.3 + 18.9) / 2)"
+  fmt: ".2f"
+  expect: "1.08"
+  contains: ["| 15 | 72.4 | 69.8 | 71.1 |", "| 25 | 36.7 | 37.4 | 36.1 |", "| 35 | 18.3 | 24.9 | 18.9 |", "| 45 | 9.5 | 9.9 | 9.4 |", "| 55 | 5.0 | 5.4 | 4.7 |"]
+- page: resources/rates-of-reaction-exam-style-investigation
+  what: "Answer key rebuilt from the raw times: mean (1 dp), rate 20 ÷ mean (3 sf), ratio to the run 10 °C cooler (2 dp)"
+  compute: "(lambda M: ' '.join('| %d | %.1f | %s | %s |' % (15 + 10 * i, m, ('%.3g' % (20 / m)), ('%.2f' % (M[i - 1] / m) if i else '–')) for i, m in enumerate(M)))([sum(u) / len(u) for u in [[72.4, 69.8, 71.1], [36.7, 37.4, 36.1], [18.3, 18.9], [9.5, 9.9, 9.4], [5.0, 5.4, 4.7]]])"
+  fmt: "{}"
+  expect: "| 15 | 71.1 | 0.281 | – | | 25 | 36.7 | 0.544 | 1.94 | | 35 | 18.6 | 1.08 | 1.97 | | 45 | 9.6 | 2.08 | 1.94 | | 55 | 5.0 | 3.97 | 1.91 |"
+- page: resources/rates-of-reaction-exam-style-investigation
+  what: "Worked examples: 15 °C mean and rate"
+  compute: "20 / ((72.4 + 69.8 + 71.1) / 3)"
+  fmt: ".3f"
+  expect: "0.281"
+  contains: ["(72.4 + 69.8 + 71.1) ÷ 3 = 71.1 s and 20 ÷ 71.1 = 0.281 cm³/s", "(18.3 + 18.9) ÷ 2 = 18.6 s and 20 ÷ 18.6 = 1.08 cm³/s", "71.1 ÷ 36.7 = 1.94"]
+- page: resources/rates-of-reaction-exam-style-investigation
+  what: "Overall factor 15 to 55 °C: 71.1 ÷ 5.03 = 14.1 against 2^4 = 16; shortfall about 12%"
+  compute: "(213.3 / 3) / (15.1 / 3) if round(1 - (213.3 / 15.1) / 16, 2) == 0.12 else None"
+  fmt: ".1f"
+  expect: "14.1"
+  contains: ["71.1 ÷ 5.0 = 14.1", "2 × 2 × 2 × 2 = 16", "about 12% over 40 °C", "14.1, not 16"]
+- page: resources/rates-of-reaction-exam-style-investigation
+  what: "35 °C mean with the anomaly included: 20.7 s, rate 0.966 cm³/s"
+  compute: "20 / ((18.3 + 24.9 + 18.9) / 3) if round((18.3 + 24.9 + 18.9) / 3, 1) == 20.7 else None"
+  fmt: ".3f"
+  expect: "0.966"
+  contains: ["35 °C mean would be 20.7 s and the rate 0.966 cm³/s", "down to 0.966 cm³/s"]
+- page: resources/rates-of-reaction-exam-style-investigation
+  what: "Reaction time 0.2 s as a share of the 55 °C and 15 °C means (4% and 0.3%); 55 °C spread 0.7 s = 14%; largest other spread 2.6 s"
+  compute: "(round(100 * 0.2 / (15.1 / 3)), round(100 * 0.2 / (213.3 / 3), 1)) if round(100 * (5.4 - 4.7) / (15.1 / 3)) == 14 and round(72.4 - 69.8, 1) == 2.6 else None"
+  fmt: "{0[0]}% of the 5.0 s reading at 55 °C but only {0[1]}% of the 71.1 s reading"
+  expect: "4% of the 5.0 s reading at 55 °C but only 0.3% of the 71.1 s reading"
+  contains: ["about 4% of the 5.0 s reading at 55 °C but only 0.3% of the 71.1 s reading", "(0.7 s, 14%)", "within 2.6 s of itself"]
+- page: resources/rates-of-reaction-exam-style-investigation
+  what: "Lab model, time to 20 cm³ at 0.5 mol/dm³ ribbon, 15 to 55 °C: about 73, 37, 18, 9.2 and 4.6 s"
+  compute: "(lambda v: [math.log(v / (v - 20)) / (0.020 * 0.5 * 2 ** ((T - 20) / 10)) for T in (15, 25, 35, 45, 55)])(0.050 / 24.31 * 24000)"
+  fmt: "{0[0]:.0f}, {0[1]:.0f}, {0[2]:.0f}, {0[3]:.1f} and {0[4]:.1f} s"
+  expect: "73, 37, 18, 9.2 and 4.6 s"
+  contains: ["The model alone gives about 73, 37, 18, 9.2 and 4.6 s", "about 49 cm³"]
+- page: resources/rates-of-reaction-exam-style-investigation
+  what: "Lab model at 2.0 mol/dm³ and 55 °C: 20 cm³ in about 1 s (1.15 s)"
+  compute: "(lambda v: math.log(v / (v - 20)) / (0.020 * 2.0 * 2 ** 3.5))(0.050 / 24.31 * 24000)"
+  fmt: ".0f"
+  expect: "1"
+  contains: ["in about 1 s, too fast to time", "reaches 20 cm³ in about 1 s"]
+- page: resources/rates-of-reaction-exam-style-investigation
+  what: "Collision frequency rises with the square root of the kelvin temperature: 25 to 35 °C is about 2%"
+  compute: "100 * (math.sqrt(308.15 / 298.15) - 1)"
+  fmt: ".0f"
+  expect: "2"
+  contains: ["by only about 2%"]
+- page: resources/rates-of-reaction-exam-style-investigation
+  what: "Activation energy for an exact doubling from 25 to 35 °C: R ln 2 ÷ (1/298.15 − 1/308.15) = 53 kJ/mol (about 50)"
+  compute: "round(8.314 * math.log(2) / (1 / 298.15 - 1 / 308.15) / 1000, -1)"
+  fmt: ".0f"
+  expect: "50"
+  contains: ["activation energy of about 50 kJ/mol"]
+- page: resources/rates-of-reaction-exam-style-investigation
+  what: "ln(rate) gradient for a doubling every 10 °C: ln 2 ÷ 10 = 0.069 per °C"
+  compute: "math.log(2) / 10"
+  fmt: ".3f"
+  expect: "0.069"
+- page: resources/rates-of-reaction-exam-style-investigation
+  what: "Quick check: 20 ÷ 8.0 = 2.5 cm³/s, doubling the rate halves the time to 4.0 s"
+  compute: "20 / 8.0"
+  fmt: ".1f"
+  expect: "2.5"
+  contains: ["20 ÷ 8.0 = 2.5 cm³/s", "about 4.0 s"]

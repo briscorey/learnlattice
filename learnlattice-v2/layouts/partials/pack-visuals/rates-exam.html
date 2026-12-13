@@ -1,0 +1,73 @@
+{{- /* Rates of Reaction exam-style investigation: Kai's mean times to collect 20 cm³ of hydrogen at 15 to 55 °C
+     (left, as coloured stopwatch chips) and his mean rates on a graph (right), with a dashed "doubles every 10 °C"
+     curve from the 15 °C rate for comparison; each 10 °C step ratio is labelled; the 35 °C mean with the anomaly
+     left in is ringed. Scale: x = 196 + 3.72 × (T − 10), y = 236 − 36 × rate. Drawn from the page's Table 1.
+     pack-check: "| 15 | 72.4 | 69.8 | 71.1 |" "| 55 | 5.0 | 5.4 | 4.7 |" "| 35 | 18.6 | 1.08 | 1.97 |" "| 55 | 5.0 | 3.97 | 1.91 |" "0.966 cm³/s" "71.1 ÷ 5.0 = 14.1" */ -}}
+<style>
+.pv-rx{--r1:#2F6FD0;--r2:#2A9DB0;--r3:#8A63D2;--r4:#E07A1F;--r5:#D9362B;--rfit:#C0186A;--rodd:#7B3FBF}
+html.dark .pv-rx{--r1:#8CBDEB;--r2:#7FD3DF;--r3:#C4A3F0;--r4:#F3A35A;--r5:#F49A8F;--rfit:#F39AC4;--rodd:#C4A3F0}
+.pv-rx-chip rect{stroke:none}.pv-rx-chip text{font-size:12.5px;font-weight:700;fill:#fff}
+.pv-rx-fit{fill:none;stroke:var(--rfit);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.pv-rx-dbl{fill:none;stroke:var(--pv-muted);stroke-width:1.8;stroke-dasharray:6 5}
+.pv-rx-pt{stroke:var(--pv-paper);stroke-width:2}
+.pv-rx-odd{fill:var(--pv-paper);stroke:var(--rodd);stroke-width:2.4}.pv-rx-ring{fill:none;stroke:var(--rodd);stroke-width:1.8;stroke-dasharray:4 3}
+.pv-rx-ratio{font-size:11.5px;font-weight:800}
+.pv.is-armed .pv-rx-fit{animation:pvFadeIn .9s ease-out 1.1s both}
+.pv-rx-hand{transform-origin:62px 41px}
+.pv.is-armed .pv-rx-hand{animation:pvRxTick 1.2s linear 0s 3}
+@keyframes pvRxTick{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pv.is-armed .pv-rx-hand{animation:none}}
+.pk--rates-exam{--pk-c:#C0186A;--pk-c2:#1F6FB2;--pk-w:#FCE4F0}
+html.dark .pk--rates-exam{--pk-c:#F39AC4;--pk-c2:#8CBDEB;--pk-w:rgba(243,154,196,.14)}
+</style>
+<div class="pv pv-rx" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-rx-t pv-rx-d">
+    <title id="pv-rx-t">Does the rate double every 10 °C?</title>
+    <desc id="pv-rx-d">Kai's mean times to collect 20 cm³ of hydrogen fall from 71.1 s at 15 °C to 5.0 s at 55 °C. On a graph of rate against temperature the five mean rates, from 0.281 to 3.97 cm³/s, rise on a curve that gets steeper. Each 10 °C step multiplies the rate by 1.94, 1.97, 1.94 and 1.91, a little less than the dashed curve for an exact doubling. The 35 °C rate with the anomaly left in, 0.966 cm³/s, is ringed below the curve.</desc>
+    <circle cx="62" cy="41" r="21" fill="none" stroke="var(--pv-ink)" stroke-width="3"/>
+    <rect x="57" y="12" width="10" height="7" rx="2" fill="var(--pv-ink)"/>
+    <line class="pv-rx-hand" x1="62" y1="41" x2="62" y2="26" stroke="var(--rfit)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="62" cy="41" r="3" fill="var(--pv-ink)"/>
+    <text class="pv-small pv-strong" x="92" y="36">time for</text>
+    <text class="pv-small pv-strong" x="92" y="52">20 cm³</text>
+    <g class="pv-rx-chip pv-a" style="--d:0.00s"><rect x="18" y="78" width="140" height="30" rx="15" fill="var(--r1)"/><text x="32" y="98">15 °C</text><text x="146" y="98" text-anchor="end">71.1 s</text></g>
+    <g class="pv-rx-chip pv-a" style="--d:0.15s"><rect x="18" y="118" width="140" height="30" rx="15" fill="var(--r2)"/><text x="32" y="138">25 °C</text><text x="146" y="138" text-anchor="end">36.7 s</text></g>
+    <g class="pv-rx-chip pv-a" style="--d:0.30s"><rect x="18" y="158" width="140" height="30" rx="15" fill="var(--r3)"/><text x="32" y="178">35 °C</text><text x="146" y="178" text-anchor="end">18.6 s</text></g>
+    <g class="pv-rx-chip pv-a" style="--d:0.45s"><rect x="18" y="198" width="140" height="30" rx="15" fill="var(--r4)"/><text x="32" y="218">45 °C</text><text x="146" y="218" text-anchor="end">9.6 s</text></g>
+    <g class="pv-rx-chip pv-a" style="--d:0.60s"><rect x="18" y="238" width="140" height="30" rx="15" fill="var(--r5)"/><text x="32" y="258">55 °C</text><text x="146" y="258" text-anchor="end">5.0 s</text></g>
+<g class="pv-grid">
+<line x1="196" x2="382" y1="236" y2="236"/>
+<line x1="196" x2="382" y1="164" y2="164"/>
+<line x1="196" x2="382" y1="92" y2="92"/>
+<line x1="214.6" x2="214.6" y1="236" y2="70"/>
+<line x1="289.0" x2="289.0" y1="236" y2="70"/>
+<line x1="363.4" x2="363.4" y1="236" y2="70"/>
+</g><g class="pv-ax">
+<text x="189" y="240" text-anchor="end">0</text>
+<text x="189" y="168" text-anchor="end">2</text>
+<text x="189" y="96" text-anchor="end">4</text>
+<text x="214.6" y="253" text-anchor="middle">15</text>
+<text x="289.0" y="253" text-anchor="middle">35</text>
+<text x="363.4" y="253" text-anchor="middle">55</text>
+</g>
+<line class="pv-axis" x1="196" x2="382" y1="236" y2="236"/>
+<line class="pv-axis" x1="196" x2="196" y1="236" y2="70"/>
+<text class="pv-small pv-muted" style="font-size:12px" x="289" y="270" text-anchor="middle">temperature (°C)</text>
+<text class="pv-small pv-muted" style="font-size:12px" x="202" y="64">rate (cm³/s)</text>
+<path class="pv-rx-dbl pv-a" style="--d:1.6s" d="M207.2 227.2 L210.9 226.6 L214.6 225.9 L218.3 225.1 L222.0 224.4 L225.8 223.5 L229.5 222.6 L233.2 221.7 L236.9 220.7 L240.6 219.5 L244.4 218.4 L248.1 217.1 L251.8 215.7 L255.5 214.3 L259.2 212.7 L263.0 211.1 L266.7 209.3 L270.4 207.4 L274.1 205.3 L277.8 203.1 L281.6 200.7 L285.3 198.2 L289.0 195.5 L292.7 192.6 L296.4 189.5 L300.2 186.1 L303.9 182.6 L307.6 178.7 L311.3 174.6 L315.0 170.2 L318.8 165.5 L322.5 160.4 L326.2 155.0 L329.9 149.2 L333.6 142.9 L337.4 136.3 L341.1 129.1 L344.8 121.4 L348.5 113.2 L352.2 104.4 L356.0 94.9 L359.7 84.8 L363.4 74.0"/>
+<text class="pv-small pv-muted pv-a" style="--d:1.7s;font-size:11px" x="340.8" y="119.4" text-anchor="end">doubling</text>
+<path class="pv-rx-fit" d="M207.2 227.1 L210.9 226.5 L214.6 225.8 L218.3 225.1 L222.0 224.4 L225.8 223.6 L229.5 222.8 L233.2 221.8 L236.9 220.9 L240.6 219.8 L244.4 218.7 L248.1 217.5 L251.8 216.3 L255.5 214.9 L259.2 213.5 L263.0 211.9 L266.7 210.3 L270.4 208.5 L274.1 206.6 L277.8 204.6 L281.6 202.5 L285.3 200.2 L289.0 197.7 L292.7 195.1 L296.4 192.3 L300.2 189.3 L303.9 186.1 L307.6 182.6 L311.3 179.0 L315.0 175.0 L318.8 170.9 L322.5 166.4 L326.2 161.6 L329.9 156.5 L333.6 151.1 L337.4 145.2 L341.1 139.0 L344.8 132.3 L348.5 125.2 L352.2 117.6 L356.0 109.5 L359.7 100.8 L363.4 91.5 L367.1 81.6 L370.8 71.0"/>
+<circle class="pv-rx-pt pv-a pv-pop" style="--d:0.30s;fill:var(--r1)" cx="214.6" cy="225.9" r="5"/>
+<circle class="pv-rx-pt pv-a pv-pop" style="--d:0.45s;fill:var(--r2)" cx="251.8" cy="216.4" r="5"/>
+<circle class="pv-rx-pt pv-a pv-pop" style="--d:0.60s;fill:var(--r3)" cx="289.0" cy="197.3" r="5"/>
+<circle class="pv-rx-pt pv-a pv-pop" style="--d:0.75s;fill:var(--r4)" cx="326.2" cy="161.0" r="5"/>
+<circle class="pv-rx-pt pv-a pv-pop" style="--d:0.90s;fill:var(--r5)" cx="363.4" cy="93.0" r="5"/>
+<g class="pv-a pv-pop" style="--d:2.3s"><circle class="pv-rx-odd" cx="289.0" cy="201.2" r="4.5"/><circle class="pv-rx-ring" cx="289.0" cy="201.2" r="9.5"/></g>
+<text class="pv-rx-ratio pv-a" style="--d:2.4s;fill:var(--rodd)" x="301.0" y="217.2">anomaly in</text>
+<text class="pv-rx-ratio pv-a" style="--d:2.60s;fill:var(--r2)" x="233.2" y="202.4" text-anchor="middle">×1.94</text>
+<text class="pv-rx-ratio pv-a" style="--d:2.80s;fill:var(--r3)" x="270.4" y="183.3" text-anchor="middle">×1.97</text>
+<text class="pv-rx-ratio pv-a" style="--d:3.00s;fill:var(--r4)" x="307.6" y="147.0" text-anchor="middle">×1.94</text>
+<text class="pv-rx-ratio pv-a" style="--d:3.20s;fill:var(--r5)" x="353.4" y="97.0" text-anchor="end">×1.91</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the rates animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
