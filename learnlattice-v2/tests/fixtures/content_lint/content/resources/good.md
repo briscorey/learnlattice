@@ -7,6 +7,7 @@ year_levels: ["Grade 9", "Grade 10", "MYP Year 4", "MYP Year 5"]
 resource_types: ["Investigation", "Criterion B"]
 difficulty: "exceeding"
 tier: "extended"
+checked: 2026-12-13
 duration: "1–2 lessons"
 tags: ["Algebra"]
 reasoning_branch: "Numerical and abstract reasoning"

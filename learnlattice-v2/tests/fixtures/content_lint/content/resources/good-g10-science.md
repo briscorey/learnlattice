@@ -3,6 +3,7 @@ title: "Good Grade 10 science page"
 subjects: ["Earth Science", "Science"]
 year_levels: ["Grade 10", "MYP Year 5"]
 myp_sciences_course: "integrated"
+checked: 2026-12-13
 resource_types: ["Case Study"]
 difficulty: "meeting"
 duration: "1 lesson"

@@ -1,0 +1,37 @@
+# Curriculum alignment: the controlled list of labels a resource's `alignment:` entries may use.
+# Front matter (resources):
+#   alignment:
+#     - label: "IGCSE"                       # must be one of `labels` below (key)
+#       value: "Cambridge IGCSE Mathematics (0580)"
+#       codes: ["E2.5", "E2.6"]               # optional syllabus codes
+#       syllabus_years: "2025–2027"           # optional; the exam years the codes were checked against
+# Rendered as an "Also fits" row in At a glance (MYP entries are left out of that row: every page is MYP)
+# and as schema.org AlignmentObjects by layouts/partials/seo/alignment-jsonld.html.
+# This generalises the worksheet `curriculum: [{label, value}]` field, which stays as it is.
+# Docs: docs/content-model-grade-10.md
+
+labels:
+  - key: "MYP"
+    framework: "IB Middle Years Programme"
+    also_fits: false          # not shown in the "Also fits" row
+  - key: "IGCSE"
+    framework: "IGCSE"
+    also_fits: true
+  - key: "GCSE"
+    framework: "GCSE (England)"
+    also_fits: true
+  - key: "KS3"
+    framework: "National Curriculum in England, Key Stage 3"
+    also_fits: true
+  - key: "KS4"
+    framework: "National Curriculum in England, Key Stage 4"
+    also_fits: true
+  - key: "NGSS"
+    framework: "Next Generation Science Standards"
+    also_fits: true
+  - key: "Common Core"
+    framework: "Common Core State Standards for Mathematics"
+    also_fits: true
+  - key: "IB DP prep"
+    framework: "Preparation for the IB Diploma Programme"
+    also_fits: true

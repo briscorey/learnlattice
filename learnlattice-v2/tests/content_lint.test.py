@@ -106,6 +106,32 @@ class ContentLintTest(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertFalse({"fm-sciences-course", "fm-year-levels", "fm-science-discipline"} & rules_hit(out, "resources/good-g10-science.md"), out)
 
+    def test_grade10_content_model(self):
+        """criteria_framework, alignment, exam_practice and checked against the content-model data files
+        (fixture copies of data/criteria_frameworks.yaml, data/alignment.yaml, data/content_model.yaml)."""
+        code, out = run("resources/bad-g10-model.md")
+        self.assertEqual(code, 1, out)
+        want = {"fm-criteria-framework", "fm-alignment", "fm-exam-practice", "fm-checked"}
+        self.assertEqual(want - rules_hit(out, "resources/bad-g10-model.md"), set(), out)
+        for msg in ("criteria_framework 'myp-enhanced' is only reported, not published",
+                    "alignment label 'A-level' is not in data/alignment.yaml", "alignment entry 'GCSE' has no value",
+                    "exam_practice.format is missing", "exam_practice.subject 'Mathematics Higher' is not one of",
+                    "exam_practice.task_style 'essay' is not one of", "exam_practice.marks is not a known field",
+                    "checked '13/12/2026' is not a YYYY-MM-DD date"):
+            self.assertIn(msg, out)
+        self.assertNotIn("not a maths type", out)  # Exam Practice is a maths type
+        code, out = run("resources/bad-g10-missing.md")
+        self.assertEqual(code, 1, out)
+        self.assertIn("Exam Practice resource without an exam_practice block", out)
+        self.assertIn("w content/resources/bad-g10-missing.md:5: Grade 10 resource without `checked: YYYY-MM-DD`", out)
+
+    def test_content_model_rules_skip_without_data(self):
+        lint = cl.Linter(FIX, [])
+        lint.frameworks = lint.alignment_labels = lint.content_model = None
+        page = cl.Page(FIX, os.path.join(FIX, "content", "resources", "bad-g10-model.md"))
+        lint.lint_content_model(page, page.fm, ["Exam Practice"], ["Grade 10", "MYP Year 5"], lambda k: 1)
+        self.assertEqual(lint.findings, [])
+
     def test_duration_convention(self):
         ok = ["1 lesson", "3 lessons", "1–2 lessons", "20 minutes", "15–20 minutes",
               "over 1 week", "over 3 weeks", "over 2–4 weeks", "over several weeks"]

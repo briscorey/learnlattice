@@ -4,7 +4,7 @@ lastmod: 2026-12-13
 date: 2026-03-05
 description: "A plain-language guide to the Enhanced MYP: the reported 2028 timeline, what conference reports say is changing (central idea, MYP Themes, new criteria, community engagement) and how to prepare without panic."
 seo_title: "Enhancing the MYP: The 2028 Timeline, Changes & Prep"
-seo_description: "The Enhanced MYP is reported to start in September 2028. Reported dates, reported changes (central idea, MYP Themes, new criteria) and how to prepare, for teachers."
+seo_description: "The Enhanced MYP is reported to start in September 2028. The reported dates and changes (central idea, MYP Themes, new criteria) and how to prepare."
 pillar: "IB Practice"
 reading_time: 14
 tags:

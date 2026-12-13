@@ -133,7 +133,7 @@
   "audience": [{"@type": "EducationalAudience", "educationalRole": "student"}, {"@type": "EducationalAudience", "educationalRole": "teacher"}],
   {{- $mypSubj := "MYP Sciences" -}}
   {{- if or (in (.Params.subjects | default slice) "Mathematics") (gt (len (findRE `(?i)\bmath` (printf "%s %v" $topic (.Params.subjects | default slice)) 1)) 0) }}{{ $mypSubj = "MYP Mathematics" }}{{ end -}}
-  "educationalAlignment": [{"@type": "AlignmentObject", "alignmentType": "educationalFramework", "educationalFramework": "IB Middle Years Programme", "targetName": "{{ $mypSubj }}"}{{ range .Params.criteria }}, {"@type": "AlignmentObject", "alignmentType": "assesses", "educationalFramework": "IB {{ $mypSubj }} assessment criteria", "targetName": "Criterion {{ . }}"}{{ end }}],
+  "educationalAlignment": [{"@type": "AlignmentObject", "alignmentType": "educationalFramework", "educationalFramework": "IB Middle Years Programme", "targetName": "{{ $mypSubj }}"}{{ range .Params.criteria }}, {"@type": "AlignmentObject", "alignmentType": "assesses", "educationalFramework": "IB {{ $mypSubj }} assessment criteria", "targetName": "Criterion {{ . }}"}{{ end }}{{ if templates.Exists "partials/seo/alignment-jsonld.html" }}{{ range partial "seo/alignment-jsonld.html" . }}, {{ . | jsonify | safeJS }}{{ end }}{{ end }}],
   "provider": {"@type": "Organization", "name": "LearnLattice", "url": "{{ .Site.BaseURL }}"},
   "author": {"@type": "Person", "name": "Corey Zocchi", "url": "{{ .Site.BaseURL }}about/"},
   "datePublished": "{{ .Date.Format "2006-01-02" }}",
@@ -216,7 +216,7 @@
   {{- else if in $rt "simulation" }}{{ $schemaResType = "LearningActivity" }}
   {{- else if in $rt "case study" }}{{ $schemaResType = "TextDigitalDocument" }}
   {{- else if in $rt "data analysis" }}{{ $schemaResType = "LessonPlan" }}
-  {{- else if in $rt "exam practice" }}{{ $schemaResType = "Practice exam" }}
+  {{- else if in $rt "exam practice" }}{{ $schemaResType = "Practice problems" }}{{ with site.Data.content_model }}{{ range where (.resource_types | default slice) "name" "Exam Practice" }}{{ with .jsonld_type }}{{ $schemaResType = . }}{{ end }}{{ end }}{{ end }}
   {{- else }}{{ $schemaResType = "LessonPlan" }}
   {{- end -}}
 {{- end -}}
@@ -316,6 +316,9 @@
       "targetName": "{{ . }}"
     }
     {{- end }}{{ end }}
+    {{- /* curriculum alignment (front matter `alignment:`, labels in data/alignment.yaml); nothing without it */}}
+    {{- if templates.Exists "partials/seo/alignment-jsonld.html" }}{{ range partial "seo/alignment-jsonld.html" . }},
+    {{ . | jsonify | safeJS }}{{ end }}{{ end }}
   ],
   {{- with .Params.statement_of_inquiry }}
   "abstract": "{{ . | htmlEscape }}",
