@@ -57,21 +57,23 @@ function grid(R,objs,pts){
   return `<svg class="wss-g" viewBox="0 0 ${Z} ${Z}" style="--w:${Z}px" aria-hidden="true">${o}</svg>`;
 }
 // a grid that holds the points (and the circle), or nothing if it would be too big to read
-function gridFor(objs,P,lab){
-  var m=Math.max(4,...P.map(p=>Math.ceil(ab(vv(p[0]))+0.01)),...P.map(p=>Math.ceil(ab(vv(p[1]))+0.01)),...objs.map(o=>o[0].t==='c'?Math.ceil(Math.sqrt(o[0].r2)):0))+1;
+function gridFor(objs,P,lab,fit){
+  var m=Math.max(4,...(fit||[]).map(v=>Math.ceil(ab(v))),...P.map(p=>Math.ceil(ab(vv(p[0]))+0.01)),...P.map(p=>Math.ceil(ab(vv(p[1]))+0.01)),...objs.map(o=>o[0].t==='c'?Math.ceil(Math.sqrt(o[0].r2)):0))+1;
   return m>10?'':grid(m%2&&m>6?m+1:m,objs,P.map(p=>[vv(p[0]),vv(p[1]),lab?pT(p[0],p[1]):'']));
 }
 
 // ── linear: elimination (multiplying first if needed), substitution ──
+// c × value, without "1 ×"
+const tm=(c,W)=>!W[0]&&c===-1?`${M}1 × 0`:c===1?vb(W):c===-1?M+vb(W):`${n(c)} × ${vb(W)}`;
 const sc=(E,k)=>Lin(E.a*k,E.b*k,E.c*k),add=(A,B,g)=>Lin(A.a+g*B.a,A.b+g*B.b,A.c+g*B.c);
 function back(E,w,W,st,nm){ // W (value of letter w) into E, find the other letter
-  var u=w==='x'?'y':'x',q=w==='x'?E.a:E.b,p=w==='x'?E.b:E.a,kn=`${n(q)} × ${vb(W)}`,ut=terms([[p,u]]);
-  var lhs=w==='x'?kn+(p<0?' − ':' + ')+terms([[ab(p),u]]):ut+(q<0?' − ':' + ')+`${ab(q)} × ${vb(W)}`,qW=fr.mul(F(q),W),rhs=fr.sub(F(E.c),qW),U=fr.div(rhs,F(p));
+  var u=w==='x'?'y':'x',q=w==='x'?E.a:E.b,p=w==='x'?E.b:E.a,kn=tm(q,W),ut=terms([[p,u]]);
+  var lhs=w==='x'?kn+(p<0?' − ':' + ')+terms([[ab(p),u]]):ut+(q<0?' − ':' + ')+tm(ab(q),W),qW=fr.mul(F(q),W),rhs=fr.sub(F(E.c),qW),U=fr.div(rhs,F(p));
   st.push(row('s','substitute',`put ${w} = ${vh(W)} into ${nm}: ${IH(lhs)} = ${n(E.c)}`),
     row('s',u,`${IH(ut)} = ${n(E.c)} − ${vb(qW)} = ${fh(rhs)}`+(p!==1?`, so ${u} = ${fh(rhs)} ÷ ${br(p)} = ${fh(U)}`:'')));
   return U;
 }
-const chk=(E,X,Y,nm)=>row('k','check',`${nm}: ${n(E.a)} × ${vb(X)} ${E.b<0?M:'+'} ${ab(E.b)} × ${vb(Y)} = ${n(E.c)} ✓`);
+const chk=(E,X,Y,nm)=>row('k','check',`${nm}: ${tm(E.a,X)} ${E.b<0?M:'+'} ${tm(ab(E.b),Y)} = ${n(E.c)} ✓`);
 function elim(E1,E2,st){
   var u=ab(E1.b)===ab(E2.b)?'y':ab(E1.a)===ab(E2.a)?'x':lcm(E1.b,E2.b)<=lcm(E1.a,E2.a)?'y':'x',w=u==='y'?'x':'y';
   const P=e=>u==='y'?e.b:e.a,Q=e=>u==='y'?e.a:e.b;
@@ -87,9 +89,9 @@ function elim(E1,E2,st){
 function subst(E1,E2,st){ // E1: y = mx + k; E2: ax + by = c
   var m=-E1.a,k=E1.c,a=E2.a,b=E2.b,c=E2.c,co=a+b*m,rh=c-b*k,X=F(rh,co),Y=fr.add(fr.mul(F(m),X),F(k));
   st.push(row('s','substitute',`① says y = ${IH(terms([[m,'x'],[k,'']]))}, so replace y in ②: ${IH(!k&&b===1?terms([[a,'x'],[m,'x']]):terms([[a,'x']])+(b<0?' − ':' + ')+(ab(b)===1?'':ab(b))+'('+terms([[m,'x'],[k,'']])+')')} = ${n(c)}`),
-    row('o','expand',`${IH(terms([[a,'x'],[b*m,'x'],[b*k,'']]))} = ${n(c)}, so ${IH(terms([[co,'x']]))} = ${n(c)} ${b*k<0?'+':M} ${ab(b*k)} = ${n(rh)}`));
+    row('o','expand',`${IH(terms([[a,'x'],[b*m,'x'],[b*k,'']]))} = ${n(c)}, so ${IH(terms([[co,'x']]))} = ${b*k?`${n(c)} ${b*k<0?'+':M} ${ab(b*k)} = `:''}${n(rh)}`));
   if(co!==1) st.push(row('x','x',`<i>x</i> = ${n(rh)} ÷ ${br(co)} = ${fh(X)}`));
-  st.push(row('s','y',`put <i>x</i> = ${vh(X)} into ①: <i>y</i> = ${n(m)} × ${vb(X)} ${k<0?M:'+'} ${ab(k)} = ${fh(Y)}`),chk(E2,X,Y,'②'));return [X,Y];
+  st.push(row('s','y',`put <i>x</i> = ${vh(X)} into ①: <i>y</i> = ${tm(m,X)}${k?` ${k<0?M:'+'} ${ab(k)}`:''} = ${fh(Y)}`),chk(E2,X,Y,'②'));return [X,Y];
 }
 
 // ── a line y = mx + k with a curve: substitute, rearrange to ax² + bx + c = 0, then solve or count ──
@@ -114,7 +116,7 @@ function quad(C,m,k,st,count){
     st.push(row('o','factorise',IH(D?fac(r1)+fac(r2):fac(r1)+'²')+' = 0'),row('x','x',D?`<i>x</i> = ${fh(r1)} or <i>x</i> = ${fh(r2)}`:`<i>x</i> = ${fh(r1)} only (a repeated root: the line is a tangent)`));}
   var P=xs.map(x=>{var X=x.length>2?x:[x[0],x[1],1],y=fr.add(fr.mul(F(m),[X[0],X[1]]),F(k)),Y=X[2]>1&&m?V(m*X[0],X[1],X[2]):[y[0],y[1],1];return [X,Y];});
   // y from the line, for each x
-  st.push(row('s','y',P.map(([X,Y])=>`<i>x</i> = ${vh(X)}: <i>y</i> = ${m&&X[0]?(m===1?'':m===-1?M:n(m)+' × ')+vb(X)+(k?` ${k<0?M:'+'} ${ab(k)}`:''):n(k)} = ${vh(Y)}`).join('; ')));
+  st.push(row('s','y',m?P.map(([X,Y])=>`<i>x</i> = ${vh(X)}: <i>y</i> = ${X[0]?(m===1?'':m===-1?M:n(m)+' × ')+vb(X)+(k?` ${k<0?M:'+'} ${ab(k)}`:''):n(k)} = ${vh(Y)}`).join('; '):`<i>y</i> = ${n(k)} for both`));
   return P;
 }
 
@@ -154,7 +156,7 @@ const WP=[
 function make(z){
   var k=z.k,st=[],q={k},txt,h,A,E,T0='';
   const fin=x=>st.push({k:'ss',html:`<span class="wss-row wss-fin"><span class="ws-m">${x}</span></span>`});
-  const sys=(E,w)=>`<span class="ws-m wss-q">${w}</span><span class="wss-sys">${eqH(E[0],1)}${eqH(E[1],2)}</span>`;
+  const sys=(E,w)=>`<span class="ws-m wss-q">${w}</span><span class="ws-m wss-sys">${eqH(E[0],1)}${eqH(E[1],2)}</span>`;
   if(k==='el'||k==='sb'||k==='gr'){
     E=k==='el'?z.e.map(e=>Lin(...e)):k==='sb'?[Yl(z.m,z.c),Lin(z.a,z.b,z.d)]:[Yl(z.m1,z.c1),Yl(z.m2,z.c2)];
     txt=`Solve the simultaneous equations ${eqT(E[0])} and ${eqT(E[1])}.`;h=sys(E,'Solve the simultaneous equations');
@@ -162,7 +164,7 @@ function make(z){
       var gx=(z.c2-z.c1)/(z.m1-z.m2),gy=z.m1*gx+z.c1;txt=`The lines ${eqT(E[0])} and ${eqT(E[1])} are drawn on the grid. Use the graph to solve the simultaneous equations.`;
       T0='The lines cross at a grid corner';h=`<span class="ws-m wss-q">The lines ${eqH(E[0],1)} and ${eqH(E[1],2)} are drawn on the grid. Use the graph to solve the simultaneous equations.</span><span class="wss-sr">(${T0}.)</span>`+grid(6,[[E[0],1],[E[1],2]],[]);
       A=[[F(gx),F(gy)]];st.push(row('p','read',`find where the blue line and the orange line cross: at (${n(gx)}, ${n(gy)})`),
-        row('k','check ①',`${n(z.m1)} × ${br(gx)} ${z.c1<0?M:'+'} ${ab(z.c1)} = ${n(gy)} ✓`),row('k','check ②',`${n(z.m2)} × ${br(gx)} ${z.c2<0?M:'+'} ${ab(z.c2)} = ${n(gy)} ✓`));}
+        ...[[z.m1,z.c1],[z.m2,z.c2]].map(([m,c],i)=>row('k','check '+'①②'[i],`${tm(m,F(gx))}${c?` ${c<0?M:'+'} ${ab(c)}`:''} = ${n(gy)} ✓`)));}
     else A=[k==='el'?elim(E[0],E[1],st):subst(E[0],E[1],st)];
   } else if(k==='cx'){
     var c=CX[z.t](z.p);E=c.e;txt=c.t;h=`<span class="ws-m wss-q wss-wp">${IH(c.t)}</span>`;
@@ -183,7 +185,7 @@ function make(z){
   } else if(k==='nm'){
     E=[z.C,Yl(z.m,z.c)];txt=`How many times does the line ${eqT(E[1])} meet the ${E[0].t==='c'?'circle':'curve'} ${eqT(E[0])}? Use b² − 4ac.`;
     h=`<span class="ws-m wss-q">How many times does the line ${eqH(E[1],2)} meet the ${E[0].t==='c'?'circle':'curve'} ${eqH(E[0],1)}? Use <i>b</i>² − 4<i>ac</i>.</span>`;
-    A=quad(E[0],z.m,z.c,st,1);q.ans='n';var G2=gridFor([[E[0],1],[E[1],2]],[],0);if(G2) st.push(vis(G2));
+    A=quad(E[0],z.m,z.c,st,1);q.ans='n';var C0=E[0],vx=C0.t==='q'?-C0.B/2/C0.A:0,vy=C0.t==='q'?C0.C-C0.B*C0.B/4/C0.A:0,G2=gridFor([[E[0],1],[E[1],2]],[],0,ab(vy)<9?[vx,vy]:[]);if(G2) st.push(vis(G2));
     fin(`${A} point${A===1?'':'s'}`);
   }
   if(!txt||A==null) return null;
@@ -279,7 +281,7 @@ var levels={
   ]},
   silver:{label:'Silver',templates:[
     W(3,r=>lin2(r,0)),W(2,r=>lin2(r,1)),
-    W(2,r=>{var m1=nz(r,-3,3),m2=nz(r,-3,3),x=r.int(-4,4),y=r.int(-4,4),c1=y-m1*x,c2=y-m2*x;return m1!==m2&&ab(c1)<=6&&ab(c2)<=6?{k:'gr',m1,c1,m2,c2}:null;}),
+    W(2,r=>{var m1=nz(r,-3,3),m2=nz(r,-3,3),x=r.int(-4,4),y=r.int(-4,4),c1=y-m1*x,c2=y-m2*x;return ab(m1-m2)>1&&ab(c1)<=6&&ab(c2)<=6?{k:'gr',m1,c1,m2,c2}:null;}),
     W(3,r=>{var t=r.int(0,4),p;
       if(t===0){var x=r.int(3,15),y=r.int(2,12),a1=r.int(1,5),b1=r.int(1,5),a2=r.int(1,5),b2=r.int(1,5);if(x===y||a1*b2===a2*b1||a1===a2||b1===b2) return null;p=[r.int(0,3),x,y,a1,b1,a2,b2];}
       else if(t===1){var v=r.pick([[10,20],[10,50],[20,50],[5,20],[20,100]]);p=[v[0],v[1],r.int(3,20),r.int(3,20)];}

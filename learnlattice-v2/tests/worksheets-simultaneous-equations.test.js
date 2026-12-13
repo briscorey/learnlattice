@@ -149,7 +149,7 @@ for (const level of L.LEVELS) {
         st.n++;
         const t = q.text, tag = `${level} ${sh.code} Q${q.num} ${t} -> ${q.answerText}`, Hs = q.steps.map(x => L.stepHtml(x));
         const all = [t, q.html, q.answerText, q.answerHtml, ...Hs].join(' ');
-        const flat = all.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), bad = /NaN|undefined|Infinity|null|[−-]0(?![\d.])|\+ −|− −|(^|[^\d\/.])1[xy]/;
+        const flat = all.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), bad = /NaN|undefined|Infinity|null|[−-]0(?![\d.])|\+ −|− −|(^|[^\d\/.])1[xy]|(?<![\d.−]|× )1 × /;
         ok(!bad.test(flat), `tidy: NaN, undefined, −0, "+ −" or 1x in: ${tag} :: ${(flat.match(new RegExp('.{0,30}(' + bad.source + ').{0,30}')) || [])[0]}`);
         let m, kind, E1, E2, want, count = null;
         try {
