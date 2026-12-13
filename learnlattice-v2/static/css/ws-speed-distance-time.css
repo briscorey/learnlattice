@@ -46,7 +46,7 @@ html.dark .ws-preview--online .sdt-veh .vb,html.dark .ws-preview--online .sdt-ve
 .sdt-trl{fill:none;stroke:var(--sd-ink);stroke-width:2}
 .sdt-trc{fill:transparent}.sdt-trc.sdt-want{fill:var(--sd-s)}
 .sdt-trt{font:italic 700 20px 'Fraunces',Georgia,serif;text-anchor:middle}
-.sdt-trd{fill:var(--sd-d)}.sdt-trs{fill:var(--sd-s)}.sdt-trtt{fill:var(--sd-t)}.sdt-trt.sdt-want{fill:#fff}
+.sdt-cd{fill:var(--sd-d)}.sdt-cs{fill:var(--sd-s)}.sdt-ct{fill:var(--sd-t)}.sdt-trt.sdt-want{fill:#fff}
 .sdt-trx{font:700 15px 'Atkinson Hyperlegible',sans-serif;fill:var(--sd-ink);text-anchor:middle}
 .sdt-trk{display:inline-block;margin-left:.6em;font-size:.92em;vertical-align:middle}
 

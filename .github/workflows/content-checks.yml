@@ -183,6 +183,9 @@ jobs:
       - name: Area and perimeter generator tests
         if: always()
         run: node tests/worksheets-area-and-perimeter.test.js
+      - name: Speed, distance and time generator tests
+        if: always()
+        run: node tests/worksheets-speed-distance-time.test.js
 
       - name: Set up Hugo 0.142.0 extended (same as the site)
         uses: peaceiris/actions-hugo@v3
