@@ -325,7 +325,7 @@ skills:
     branch: Number
     topic: "Powers and standard form"
     icon: exponent
-    job: "use the laws of indices and logs"
+    job: "use indices and logarithms"
     grades: "Grades 9–10"
     tags: ["MYP Years 4–5, Standard and Extended", "IGCSE Extended", "GCSE Higher", "Common Core HSN-RN.A.1–2, HSF-LE.A.4"]
     blurb: "From (3x²)³ = 27x⁶ to 8^(2/3) = 4 and log₈ 4 = 2/3: every step wears the colour of its law, then 3ˣ = 20 and growth and decay."

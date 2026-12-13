@@ -1,23 +1,20 @@
-/* Skill (Number, Grades 9–10): indices and logarithms. Bronze (MYP Standard) laws of indices with whole-number powers;
- silver (MYP Extended) fractional indices and 9^x = 27; gold (Extended) logarithms, their laws, 3^x = 20 to 3 s.f., growth
- and decay. Exact fractions (L.frac) except "take logs" answers (3 s.f., kept off rounding edges). Steps are coloured by
- the law used; each log law wears its index law's colour. Text is made from the HTML (T).
- Tests: tests/worksheets-indices-and-logarithms.test.js */
+/* Skill (Number, Grades 9–10): indices and logarithms. Bronze MYP Standard, silver and gold Extended. Exact fractions
+ except "take logs" answers (3 s.f.). Steps coloured by law. Tests: tests/worksheets-indices-and-logarithms.test.js */
 (()=>{
 'use strict';
 var L=typeof module!=='undefined'&&module.exports?require('./engine.js'):window.LLWS;
 const M=L.MINUS,X=L.frac,F=(n,d)=>Array.isArray(n)?X.F(n[0],n[1]):X.F(n,d),ab=Math.abs,gcd=L.gcd,SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',SUB='₀₁₂₃₄₅₆₇₈₉';
 // ── exact powers of fractions: null when a root is not exact ──
-function ir(n,k){if(n<0&&k%2===0) return null;var a=ab(n),r=Math.round(Math.pow(a,1/k));for(var t=Math.max(0,r-1);t<=r+1;t++) if(Math.pow(t,k)===a) return n<0?-t:t;return null;}
+function ir(n,k){if(n<0&&k%2===0) return null;var a=ab(n),r=Math.round(a**(1/k));for(var t=Math.max(0,r-1);t<=r+1;t++) if(t**k===a) return n<0?-t:t;return null;}
 function rp(c,e){c=F(c);e=F(e);var p=e[0],n=c[0],d=c[1];if(p<0){if(!n) return null;p=-p;var t=n;n=d;d=t;if(d<0){n=-n;d=-d;}}
-  var a=ir(n,e[1]),b=ir(d,e[1]);if(a==null||b==null) return null;a=Math.pow(a,p);b=Math.pow(b,p);return ab(a)>9e15||b>9e15?null:F(a,b);}
+  var a=ir(n,e[1]),b=ir(d,e[1]);if(a==null||b==null) return null;a=a**p;b=b**p;return ab(a)>9e15||b>9e15?null:F(a,b);}
 // monomials {c: fraction, v: {letter: fraction power}}
 const mo=(c,v)=>{var o={};for(var x in v||{}) if(v[x][0]) o[x]=F(v[x]);c=F(c);return {c:[c[0]||0,c[1]],v:o};};
 const mm=(A,B,s)=>{var v=Object.assign({},A.v);for(var x in B.v){var e=s<0?X.neg(B.v[x]):B.v[x];v[x]=v[x]?X.add(v[x],e):e;}return mo(s<0?X.div(A.c,B.c):X.mul(A.c,B.c),v);};
 const mp=(A,e)=>{var c=rp(A.c,e);if(!c) return null;var v={};for(var x in A.v) v[x]=X.mul(A.v[x],F(e));return mo(c,v);};
-const ks=A=>Object.keys(A.v).sort();
-const meq=(A,B)=>X.eq(A.c,B.c)&&ks(A).join()===ks(B).join()&&ks(A).every(x=>X.eq(A.v[x],B.v[x]));
-const val=q=>q[0]/q[1];
+const ks=A=>OK(A.v).sort();
+const one=a=>X.eq(F(a),[1,1]),meq=(A,B)=>X.eq(A.c,B.c)&&ks(A).join()===ks(B).join()&&ks(A).every(x=>X.eq(A.v[x],B.v[x]));
+const val=q=>q[0]/q[1],OK=Object.keys;
 // ── HTML (the question text is derived from it by T) ──
 const V=x=>`<i>${x}</i>`,FR=(a,b)=>`<span class="wix-fr"><span>${a}</span><span>${b}</span></span>`;
 const eh=e=>{e=F(e);return (e[0]<0?M:'')+ab(e[0])+(e[1]>1?'/'+e[1]:'');};
@@ -49,11 +46,10 @@ function law(o,b,m,n,e){var t=OP[o];return row(t[0],t[1],(o==='p'?`(${Pw(b,m)})$
 function why(o,b,m,n){
   if(o==='m'&&m>0&&n>0&&m+n<=9) return row('m','see why',`${tok(b,m,1)} × ${tok(b,n,2)} <small>(${m+n} of them)</small>`);
   if(o==='d'&&m>n&&n>0&&m<=8) return row('d','see why',FR(Array.from({length:m},(x,i)=>i<n?`<s>${b}</s>`:`<b class="wix-t wix-t1">${b}</b>`).join(' × '),Array.from({length:n},()=>`<s>${b}</s>`).join(' × '))+` <small>(${n} cancel, ${m-n} left)</small>`);
-  if(o==='p'&&m>1&&n>1&&m*n<=9) return row('p','see why',Array.from({length:n},(x,i)=>`(${tok(b,m,i%2+1)})`).join(' × ')+` <small>(${n} lots of ${m})</small>`);
   return null;}
 // 3 significant figures, and a step's long value
 const s3=x=>+x.toPrecision(3),p3=x=>dn(x.toPrecision(3)),s6=x=>dn(+x.toPrecision(6))+'…';
-const edge=x=>{if(ab(x)<0.1||ab(x)>=1000) return 1;var k=Math.floor(Math.log10(ab(x)))-2,f=ab(x)/Math.pow(10,k);f-=Math.floor(f);return ab(f-0.5)<0.03||f<0.005||f>0.995;};
+const edge=x=>{if(ab(x)<0.1||ab(x)>=1000) return 1;var k=Math.floor(Math.log10(ab(x)))-2,f=ab(x)/10**k;f-=Math.floor(f);return ab(f-0.5)<0.03||f<0.005||f>0.995;};
 const CX=[
   ['A colony of %P bacteria grows by %r% every hour. After how many whole hours will there first be more than %T bacteria?','hours','hour'],
   ['A car is worth $%P. Its value falls by %r% each year. After how many whole years will it first be worth less than $%T?','years','year'],
@@ -62,67 +58,67 @@ const CX=[
   ['The number of fish in a lake is modelled by N = %P × %g<sup><i>t</i></sup>, where <i>t</i> is the time in years. Find <i>t</i> when N = %T. Give <i>t</i> to 3 significant figures.','t','years'],
   ['The mass of a radioactive sample after <i>t</i> days is M = %P × %g<sup><i>t</i></sup> grams. Find <i>t</i> when M = %T grams. Give <i>t</i> to 3 significant figures.','t','days']];
 function make(z){
-  var k=z.k,q={k},h,A,ans,st=[],ah,s;
+  var k=z.k,q={k},h,A,ans,st=[],ah,s;const G=(c,l,x)=>st.push(row(c,l,x));
   if(k==='pw'){var b=z.b,m=z.m,n=z.n,o=z.o,e=o==='m'?m+n:o==='d'?m-n:m*n;if(e===0||e===1||m===1||n===1||!m||!n) return null;
     h=`Write ${o==='p'?`(${Pw(b,m)})${S(n)}`:`${Pw(b,m)} ${OP[o][2]} ${Pw(b,n)}`} as a single power of ${b}.`;
     st.push(law(o,b,m,n,e));s=why(o,b,m,n);if(s) st.push(s);
-    if(e<0) st.push(row('n','negative power',`a negative power is fine: ${Pw(b,e)} = ${FR(1,Pw(b,-e))}`));
+    if(e<0) G('n','negative power',`a negative power is fine: ${Pw(b,e)} = ${FR(1,Pw(b,-e))}`);
     A={b,e};ans='pow';ah=Pw(b,e);Object.assign(q,{o,m,n});}
   else if(k==='ev'){var f=z.f;ans='num';
     if(f==='z'){A=rp(z.c,z.n);h=`Evaluate ${nb(z.a)}${S(0)} × ${Pw(z.c,z.n)}.`;
       st.push(row('z','zero power',`${nb(z.a)}${S(0)} = 1 <small>(any number except 0 to the power 0 is 1)</small>`),row('c','work out',`${Pw(z.c,z.n)} = ${tok(z.c,z.n,1)} = ${nh(A)}`));}
     else if(f==='n'){A=rp(z.b,-z.n);h=`Evaluate ${Pw(z.b,-z.n)}.`;
-      st.push(row('n','negative power',`${Pw(z.b,-z.n)} = ${FR(1,Pw(z.b,z.n))} <small>(one over the positive power)</small>`));
-      if(z.n>1) st.push(row('c','work out',`${Pw(z.b,z.n)} = ${tok(z.b,z.n,1)} = ${Math.pow(z.b,z.n)}`));}
+      G('n','negative power',`${Pw(z.b,-z.n)} = ${FR(1,Pw(z.b,z.n))} <small>(one over the positive power)</small>`);
+      if(z.n>1) G('c','work out',`${Pw(z.b,z.n)} = ${tok(z.b,z.n,1)} = ${z.b**z.n}`);}
     else if(f==='q'){var B=F(z.p,z.r);if(B[1]===1||B[0]===1&&z.n===1) return null;A=rp(B,-z.n);h=`Evaluate ${nb(B)}${S(-z.n)}.`;
-      st.push(row('n','negative power',`flip the fraction: ${nb(B)}${S(-z.n)} = ${Pw(nb([B[1],B[0]]),z.n)}`));
-      if(z.n>1) st.push(row('c','work out',`${FR(Pw(B[1],z.n),Pw(B[0],z.n))} = ${nh(A)}`));}
+      G('n','negative power',`flip the fraction: ${nb(B)}${S(-z.n)} = ${Pw(nb([B[1],B[0]]),z.n)}`);
+      if(z.n>1) G('c','work out',`${FR(Pw(B[1],z.n),Pw(B[0],z.n))} = ${nh(A)}`);}
     else{var o2=z.o,e2=o2==='m'?z.m+z.n:z.m-z.n;A=rp(z.b,e2);if(!e2||e2===1||!A) return null;
       h=`Evaluate ${Pw(z.b,z.m)} ${OP[o2][2]} ${Pw(z.b,z.n)}.`;st.push(law(o2,z.b,z.m,z.n,e2));
-      if(e2<0) st.push(row('n','negative power',`${Pw(z.b,e2)} = ${FR(1,Pw(z.b,-e2))}`));Object.assign(q,{o:o2,m:z.m,n:z.n});}
+      if(e2<0) G('n','negative power',`${Pw(z.b,e2)} = ${FR(1,Pw(z.b,-e2))}`);Object.assign(q,{o:o2,m:z.m,n:z.n});}
     if(!A) return null;Object.assign(q,{f,z});ah=nh(A);st.push(fin(`${h.slice(9,-1)} = ${ah}`));}
   else if(k==='si'||k==='fs'){
     var o=z.o,P=mo(z.A[0],z.A[1]),Q=z.B&&mo(z.B[0],z.B[1]),R,e3=F(z.n||1),hx;
     if(o==='w'){var d=z.d,p=z.p,x=z.x;R=mo(1,{[x]:F(z.inv?-p:p,d)});
       hx=z.inv?FR(1,RD(d,Pw(V(x),p))):RD(d,Pw(V(x),p));h=`Write ${hx} as a single power of ${V(x)}.`;
-      st.push(row('r','root',`${RD(d,Pw(V(x),p))} = (${Pw(V(x),p)})${S([1,d])} = ${Pw(V(x),[p,d])} <small>(the ${d===2?'square':d===3?'cube':d+'th'} root is the power 1/${d})</small>`));
-      if(z.inv) st.push(row('n','negative power',`${FR(1,Pw(V(x),[p,d]))} = ${Pw(V(x),R.v[x])}`));
+      G('r','root',`${RD(d,Pw(V(x),p))} = (${Pw(V(x),p)})${S([1,d])} = ${Pw(V(x),[p,d])} <small>(the ${d===2?'square':d===3?'cube':d+'th'} root is the power 1/${d})</small>`);
+      if(z.inv) G('n','negative power',`${FR(1,Pw(V(x),[p,d]))} = ${Pw(V(x),R.v[x])}`);
       A=R;ans='xpow';ah=Pw(V(x),R.v[x]);}
     else{
       R=o==='m'?mm(P,Q):o==='d'?mm(P,Q,-1):mp(P,e3);if(!R||ab(val(R.c))>999||R.c[1]>999||!ks(R).length) return null;
       if(k==='si'&&R.c[1]>1&&o==='d'||k==='fs'&&[P,Q||P].every(U=>ks(U).every(x=>U.v[x][1]===1))&&e3[1]===1) return null;
       h=`Simplify ${o==='m'?`${mw(P)} × ${mw(Q)}`:o==='d'?`${mw(P)} ÷ ${mw(Q)}`:`(${mw(P)})${S(e3)}`}.`;
       var neg=e3[0]<0,E=neg?X.neg(e3):e3;
-      if(neg) st.push(row('n','negative power',`(${mw(P)})${S(e3)} = ${FR(1,`(${mw(P)})${S(E)}`)}`));
+      if(neg) G('n','negative power',`(${mw(P)})${S(e3)} = ${FR(1,`(${mw(P)})${S(E)}`)}`);
       var c1=P.c,c2=Q?Q.c:null;
-      if(o==='m'&&!(X.eq(c1,[1,1])&&X.eq(c2,[1,1]))) st.push(row('c','numbers',`${nh(c1)} × ${nh(c2)} = ${nh(R.c)}`));
-      if(o==='d'&&!(X.eq(c1,[1,1])&&X.eq(c2,[1,1]))) st.push(row('c','numbers',`${nh(c1)} ÷ ${nh(c2)} = ${nh(R.c)}`));
-      if(o==='p'&&!X.eq(c1,[1,1])){var cp=rp(c1,E),pr=E[1]>1?`${RT(E[1])}${nb(c1)} = ${nh(rp(c1,[1,E[1]]))}`+(E[0]>1?`, then ${nb(rp(c1,[1,E[1]]))}${S(E[0])} = ${nh(cp)}`:''):`${nb(c1)}${S(E)} = ${nh(cp)}`;
-        st.push(row(E[1]>1?'r':'c',E[1]>1?'root, then power':'numbers',pr+(c1[0]<0&&E[0]%2===0?' <small>(an even power of a negative is positive)</small>':'')));}
+      if(o==='m'&&!(one(c1)&&X.eq(c2,[1,1]))) G('c','numbers',`${nh(c1)} × ${nh(c2)} = ${nh(R.c)}`);
+      if(o==='d'&&!(one(c1)&&X.eq(c2,[1,1]))) G('c','numbers',`${nh(c1)} ÷ ${nh(c2)} = ${nh(R.c)}`);
+      if(o==='p'&&!one(c1)){var cp=rp(c1,E),pr=E[1]>1?`${RT(E[1])}${nb(c1)} = ${nh(rp(c1,[1,E[1]]))}`+(E[0]>1?`, then ${nb(rp(c1,[1,E[1]]))}${S(E[0])} = ${nh(cp)}`:''):`${nb(c1)}${S(E)} = ${nh(cp)}`;
+        G(E[1]>1?'r':'c',E[1]>1?'root, then power':'numbers',pr+(c1[0]<0&&E[0]%2===0?' <small>(an even power of a negative is positive)</small>':''));}
       Array.from(new Set(ks(P).concat(Q?ks(Q):[]))).sort().forEach(x=>{
         var a=P.v[x]||F(0),b2=Q&&Q.v[x]||F(0),r2=R.v[x]||F(0);
-        if(o==='p') st.push(row('p','multiply the powers',`(${Pw(V(x),a)})${S(E)} = ${V(x)}${S(ft(a)+' × '+ft(E))} = ${Pw(V(x),X.mul(a,E))}`));
-        else if(!a[0]||!b2[0]) st.push(row('k','stays',`${Pw(V(x),a[0]?a:b2)} has no partner, so it stays`+(o==='d'&&!a[0]?`: ÷ ${Pw(V(x),b2)} is × ${Pw(V(x),X.neg(b2))}`:'')));
-        else st.push(row(o,OP[o][1],`${Pw(V(x),a)} ${OP[o][2]} ${Pw(V(x),b2)} = ${V(x)}${S(ft(a)+' '+OP[o][3]+' '+bb(b2))} = ${r2[0]?Pw(V(x),r2):V(x)+S(0)+' = 1'}`+
-          (a[1]>1||b2[1]>1?` <small>(${ft(a)} ${OP[o][3]} ${bb(b2)} = ${ft(r2)})</small>`:'')));});
-      if(!neg&&ks(R).some(x=>R.v[x][0]<0)) st.push(row('n','negative power',ks(R).filter(x=>R.v[x][0]<0).map(x=>`${Pw(V(x),R.v[x])} = ${FR(1,Pw(V(x),X.neg(R.v[x])))}`).join(', ')));
+        if(o==='p') G('p','multiply the powers',`(${Pw(V(x),a)})${S(E)} = ${V(x)}${S(ft(a)+' × '+ft(E))} = ${Pw(V(x),X.mul(a,E))}`);
+        else if(!a[0]||!b2[0]) G('k','stays',`${Pw(V(x),a[0]?a:b2)} has no partner, so it stays`+(o==='d'&&!a[0]?`: ÷ ${Pw(V(x),b2)} is × ${Pw(V(x),X.neg(b2))}`:''));
+        else G(o,OP[o][1],`${Pw(V(x),a)} ${OP[o][2]} ${Pw(V(x),b2)} = ${V(x)}${S(ft(a)+' '+OP[o][3]+' '+bb(b2))} = ${r2[0]?Pw(V(x),r2):V(x)+S(0)+' = 1'}`+
+          (a[1]>1||b2[1]>1?` <small>(${ft(a)} ${OP[o][3]} ${bb(b2)} = ${ft(r2)})</small>`:''));});
+      if(!neg&&ks(R).some(x=>R.v[x][0]<0)) G('n','negative power',ks(R).filter(x=>R.v[x][0]<0).map(x=>`${Pw(V(x),R.v[x])} = ${FR(1,Pw(V(x),X.neg(R.v[x])))}`).join(', '));
       A=R;ans='mono';ah=ma(R);}
     Object.assign(q,{o,P,Q,e:e3,z});}
   else if(k==='fe'){var B2=F(z.p,z.r),d2=z.d,n2=z.n,Bv=rp(B2,d2),rt=B2,Pv=rp(B2,ab(n2));A=rp(B2,n2);if(!A||gcd(ab(n2),d2)!==1||d2<2||ab(A[0])>1000||A[1]>1000) return null;
     var bh=nb(Bv);h=`Evaluate ${bh}${S([n2,d2])}.`;ans='num';
-    if(n2<0) st.push(row('n','negative power',`${bh}${S([n2,d2])} = ${FR(1,bh+S([-n2,d2]))} <small>(deal with the minus last: one over)</small>`));
-    st.push(row('r','root',`the bottom of the index is ${d2}: ${RT(d2)}${bh} = ${nh(rt)}`));
-    if(ab(n2)>1) st.push(row('p','power',`the top of the index is ${ab(n2)}: ${Pw(nb(rt),ab(n2))} = ${nh(Pv)}`));
-    if(n2<0) st.push(row('n','one over',`${FR(1,nb(Pv))} = ${nh(A)}`));
+    if(n2<0) G('n','negative power',`${bh}${S([n2,d2])} = ${FR(1,bh+S([-n2,d2]))} <small>(deal with the minus last: one over)</small>`);
+    G('r','root',`the bottom of the index is ${d2}: ${RT(d2)}${bh} = ${nh(rt)}`);
+    if(ab(n2)>1) G('p','power',`the top of the index is ${ab(n2)}: ${Pw(nb(rt),ab(n2))} = ${nh(Pv)}`);
+    if(n2<0) G('n','one over',`${FR(1,nb(Pv))} = ${nh(A)}`);
     ah=nh(A);st.push(fin(`${bh}${S([n2,d2])} = ${ah}`));Object.assign(q,{B:Bv,d:d2,n:n2});}
-  else if(k==='eq'){var c=z.c,m3=z.m,a3=z.a,b3=z.b,n3=z.n,Bb=Math.pow(c,m3),Rv=rp(c,n3);A=F(n3-m3*b3,m3*a3);
+  else if(k==='eq'){var c=z.c,m3=z.m,a3=z.a,b3=z.b,n3=z.n,Bb=c**m3,Rv=rp(c,n3);A=F(n3-m3*b3,m3*a3);
     if(Bb>1000||!Rv||X.eq(Rv,[Bb,1])&&!b3||val(Rv)>1000||Rv[1]>1000||m3*b3===n3&&!b3) return null;
     var ex=(a3>1?a3:'')+V('x')+(b3?` ${b3<0?M:'+'} ${ab(b3)}`:''),exm=(m3*a3>1?m3*a3:'')+V('x')+(b3?` ${b3<0?M:'+'} ${ab(m3*b3)}`:'');
     h=`Solve ${Bb}${S(ex)} = ${nh(Rv)}.`;ans='x';
-    st.push(row('b','same base',[m3>1?`${Bb} = ${Pw(c,m3)}`:'',`${nh(Rv)} = ${Pw(c,n3)}`].filter(x=>x).join(' and ')));
-    if(m3>1) st.push(row('p','multiply the powers',`(${Pw(c,m3)})${S(ex)} = ${b3||a3>1?c+S(m3+'('+ex+')')+' = ':''}${c}${S(exm)}`));
-    st.push(row('b','match the powers',`${c}${S(exm)} = ${Pw(c,n3)}, so ${exm} = ${dn(n3)}`));
-    if(b3||m3*a3>1) st.push(row('c','solve',(b3?`${(m3*a3>1?m3*a3:'')+V('x')} = ${dn(n3)} ${b3<0?'+':M} ${ab(m3*b3)} = ${dn(n3-m3*b3)}`:'')+(m3*a3>1?`${b3?', ':''}${V('x')} = ${FR(dn(n3-m3*b3),m3*a3)}`:'')));
+    G('b','same base',[m3>1?`${Bb} = ${Pw(c,m3)}`:'',`${nh(Rv)} = ${Pw(c,n3)}`].filter(x=>x).join(' and '));
+    if(m3>1) G('p','multiply the powers',`(${Pw(c,m3)})${S(ex)} = ${b3||a3>1?c+S(m3+'('+ex+')')+' = ':''}${c}${S(exm)}`);
+    G('b','match the powers',`${c}${S(exm)} = ${Pw(c,n3)}, so ${exm} = ${dn(n3)}`);
+    if(b3||m3*a3>1) G('c','solve',(b3?`${(m3*a3>1?m3*a3:'')+V('x')} = ${dn(n3)} ${b3<0?'+':M} ${ab(m3*b3)} = ${dn(n3-m3*b3)}`:'')+(m3*a3>1?`${b3?', ':''}${V('x')} = ${FR(dn(n3-m3*b3),m3*a3)}`:''));
     ah=`${V('x')} = ${nh(A)}`;Object.assign(q,{c,m:m3,a:a3,b:b3,n:n3,B:Bb,R:Rv});}
   else if(k==='cv'){var b4=z.b,e4=F(z.n),x4=rp(b4,e4);if(!x4||val(x4)>1e5||x4[1]>1e5) return null;
     var ix=`${Pw(b4,e4)} = ${nh(x4)}`,lg=`log<sub>${b4}</sub>${x4[1]>1?'('+nh(x4)+')':' '+nh(x4)} = ${nh(e4)}`;
@@ -130,47 +126,47 @@ function make(z){
     st.push(row('l','the log is the power',`${ix} <span class="wix-eqv">⇔</span> ${lg}`),
       row('k','read it',`the base is ${b4}, the power is ${dn(ft(e4))} and the number is ${dn(ft(x4))}`));
     ans=z.dir;A={b:b4,e:e4,x:x4};ah=z.dir==='il'?lg:ix;}
-  else if(k==='lv'){var b5=Math.pow(z.c,z.m),x5=rp(z.c,z.j);A=F(z.j,z.m);if(b5>1000||!x5||val(x5)>1e4||x5[1]>1e4||z.c===10&&z.m>1) return null;
+  else if(k==='lv'){var b5=z.c**z.m,x5=rp(z.c,z.j);A=F(z.j,z.m);if(b5>1000||!x5||val(x5)>1e4||x5[1]>1e4||z.c===10&&z.m>1) return null;
     var la=z.c===10&&z.j<0?'log '+(1/x5[1]).toFixed(-z.j):LA(b5,x5);h=`Evaluate ${la}.`;ans='num';
-    st.push(row('l','the log is the power',`${la} asks: ${b5} to what power makes ${z.c===10&&z.j<0?la.slice(4):nh(x5)}?`));
+    G('l','the log is the power',`${la} asks: ${b5} to what power makes ${z.c===10&&z.j<0?la.slice(4):nh(x5)}?`);
     if(z.m>1){st.push(row('b','same base',`${b5} = ${Pw(z.c,z.m)} and ${nh(x5)} = ${Pw(z.c,z.j)}`),
       row('p','match the powers',`(${Pw(z.c,z.m)})${S(V('y'))} = ${Pw(z.c,z.j)}, so ${z.m}${V('y')} = ${dn(z.j)} and ${V('y')} = ${nh(A)}`));}
-    else st.push(row('b','check',`${Pw(b5,z.j)} = ${nh(x5)}`+(z.j<0?' <small>(a negative power: one over)</small>':'')));
+    else G('b','check',`${Pw(b5,z.j)} = ${nh(x5)}`+(z.j<0?' <small>(a negative power: one over)</small>':''));
     ah=nh(A);st.push(fin(`${la} = ${ah}`));Object.assign(q,{b:b5,x:x5});}
   else if(k==='lc'||k==='le'){var b6=z.b,t=z.t.map(u=>[F(u[0]),u[1]]),Rr=[1,1],ok=1,pre=[];
     t.forEach(u=>{var v=rp(u[1],ab(u[0][0])===u[0][0]?u[0]:X.neg(u[0]));if(!v){ok=0;return;}pre.push([u[0][0]<0?-1:1,v,u]);Rr=u[0][0]<0?X.div(Rr,v):X.mul(Rr,v);});
-    if(!ok||Rr[1]!==1||Rr[0]<2) return null;var lb=Math.round(Math.log(Rr[0])/Math.log(b6)),isP=Math.pow(b6,lb)===Rr[0];
+    if(!ok||Rr[1]!==1||Rr[0]<2) return null;var lb=Math.round(Math.log(Rr[0])/Math.log(b6)),isP=b6**lb===Rr[0];
     if(k==='le'?!isP||lb<1:isP||t.some(u=>u[1]===Rr[0])) return null;
     const co=c=>{c=X.abs(c);return X.eq(c,[1,1])?'':X.eq(c,[1,2])?'½ ':ft(c)+' ';};
     var expr=t.map((u,i)=>(i?(u[0][0]<0?` ${M} `:' + '):u[0][0]<0?M:'')+co(u[0])+LG(b6)+' '+u[1]).join('');
     h=k==='lc'?`Write ${expr} as a single logarithm.`:`Evaluate ${expr}.`;
-    t.forEach(u=>{if(!X.eq(X.abs(u[0]),[1,1])) st.push(row(u[0][1]>1?'r':'p','power law',`${co(u[0])}${LG(b6)} ${u[1]} = ${LG(b6)} ${Pw(u[1],X.abs(u[0]))} = ${LG(b6)} ${nh(rp(u[1],X.abs(u[0])))}`));});
+    t.forEach(u=>{if(!X.eq(X.abs(u[0]),[1,1])) G(u[0][1]>1?'r':'p','power law',`${co(u[0])}${LG(b6)} ${u[1]} = ${LG(b6)} ${Pw(u[1],X.abs(u[0]))} = ${LG(b6)} ${nh(rp(u[1],X.abs(u[0])))}`);});
     var cur=pre[0][1];if(pre[0][0]<0) return null;
     pre.slice(1).forEach(p=>{var nx=p[0]<0?X.div(cur,p[1]):X.mul(cur,p[1]);if(nx[1]!==1) ok=0;
-      st.push(row(p[0]<0?'d':'m',p[0]<0?'quotient law':'product law',`${LG(b6)} ${nh(cur)} ${p[0]<0?M:'+'} ${LG(b6)} ${nh(p[1])} = ${LG(b6)}(${nh(cur)} ${p[0]<0?'÷':'×'} ${nh(p[1])}) = ${LG(b6)} ${nh(nx)}`));cur=nx;});
+      G(p[0]<0?'d':'m',p[0]<0?'quotient law':'product law',`${LG(b6)} ${nh(cur)} ${p[0]<0?M:'+'} ${LG(b6)} ${nh(p[1])} = ${LG(b6)}(${nh(cur)} ${p[0]<0?'÷':'×'} ${nh(p[1])}) = ${LG(b6)} ${nh(nx)}`);cur=nx;});
     if(!ok) return null;
-    if(k==='le'){st.push(row('l','the log is the power',`${LG(b6)} ${Rr[0]} = ${lb} because ${Pw(b6,lb)} = ${Rr[0]}`));A=F(lb);ans='num';ah=''+lb;}
+    if(k==='le'){G('l','the log is the power',`${LG(b6)} ${Rr[0]} = ${lb} because ${Pw(b6,lb)} = ${Rr[0]}`);A=F(lb);ans='num';ah=''+lb;}
     else{A=Rr;ans='log';ah=`${LG(b6)} ${Rr[0]}`;}
     Object.assign(q,{b:b6,t});}
-  else if(k==='lx'){var e7=z.e,ls=Object.keys(e7),up=ls.filter(x=>e7[x][0]>0),lo=ls.filter(x=>e7[x][0]<0);if(!up.length) return null;
+  else if(k==='lx'){var e7=z.e,ls=OK(e7),up=ls.filter(x=>e7[x][0]>0),lo=ls.filter(x=>e7[x][0]<0);if(!up.length) return null;
     const pa=(x,e)=>X.eq(e,[1,2])?RD(2,V(x)):Pw(V(x),e);
     var nu=up.map(x=>pa(x,e7[x])).join(''),de=lo.map(x=>pa(x,X.neg(e7[x]))).join(''),arg=de?FR(nu,de):nu;
     var od=up.concat(lo),names=ls.map(x=>'log '+V(x)),cf=c=>X.eq(c,[1,1])?'':X.eq(c,[1,2])?'½ ':ft(c)+' ';
     h=`Write log(${arg}) in terms of ${names.slice(0,-1).join(', ')} and ${names[names.length-1]}.`;
-    if(de) st.push(row('d','quotient law',`log(${arg}) = log(${nu}) ${M} log(${de})`));
-    [[up,nu],[lo,de]].forEach(g=>{if(g[0].length>1) st.push(row('m','product law',`log(${g[1]}) = ${g[0].map(x=>'log '+pa(x,X.abs(e7[x]))).join(' + ')}`));});
-    ls.forEach(x=>{var e=X.abs(e7[x]);if(X.eq(e,[1,2])) st.push(row('r','root',`${RD(2,V(x))} = ${Pw(V(x),[1,2])}, so log ${RD(2,V(x))} = ½ log ${V(x)}`));
-      else if(e[0]>1) st.push(row('p','power law',`log ${Pw(V(x),e)} = ${ft(e)} log ${V(x)}`));});
+    if(de) G('d','quotient law',`log(${arg}) = log(${nu}) ${M} log(${de})`);
+    [[up,nu],[lo,de]].forEach(g=>{if(g[0].length>1) G('m','product law',`log(${g[1]}) = ${g[0].map(x=>'log '+pa(x,X.abs(e7[x]))).join(' + ')}`);});
+    ls.forEach(x=>{var e=X.abs(e7[x]);if(X.eq(e,[1,2])) G('r','root',`${RD(2,V(x))} = ${Pw(V(x),[1,2])}, so log ${RD(2,V(x))} = ½ log ${V(x)}`);
+      else if(e[0]>1) G('p','power law',`log ${Pw(V(x),e)} = ${ft(e)} log ${V(x)}`);});
     A=e7;ans='lx';ah=od.map((x,i)=>(i?(e7[x][0]<0?` ${M} `:' + '):'')+cf(X.abs(e7[x]))+'log '+V(x)).join('');}
   else if(k==='ls'){var a8=z.a,c8=z.c||1,s8=z.s||0,b8=z.b,r8=b8/c8,ex8=Math.log(r8)/Math.log(a8)-s8;
     if(edge(ex8)||ab(ex8-Math.round(ex8))<0.02||Math.abs(r8*1e4-Math.round(r8*1e4))>1e-6) return null;
     var xe=V('x')+(s8?` ${s8<0?M:'+'} ${ab(s8)}`:''),rs=dn(+r8.toFixed(4));
     h=`Solve ${c8>1?c8+' × ':''}${a8}${S(xe)} = ${b8}. Give ${V('x')} to 3 significant figures.`;
-    if(c8>1) st.push(row('d','divide',`${a8}${S(xe)} = ${b8} ÷ ${c8} = ${rs}`));
+    if(c8>1) G('d','divide',`${a8}${S(xe)} = ${b8} ÷ ${c8} = ${rs}`);
     st.push(row('k','take logs',`log ${a8}${S(xe)} = log ${rs}`),row('p','power law',`${s8?'('+xe+')':xe} log ${a8} = log ${rs}`),
       row('d','divide',`${xe} = log ${rs} ÷ log ${a8} = ${s6(ex8+s8)}`));
-    if(s8) st.push(row('c',s8>0?'subtract':'add',`${V('x')} = ${s6(ex8+s8)} ${s8>0?M:'+'} ${ab(s8)} = ${s6(ex8)}`));
-    A=s3(ex8);st.push(row('x','3 s.f.',`${V('x')} = ${p3(ex8)}`));ans='dec';q.v='x';q.ex=ex8;ah=`${V('x')} = ${p3(ex8)}`;Object.assign(q,{a:a8,r:r8,s:s8,c:c8});}
+    if(s8) G('c',s8>0?'subtract':'add',`${V('x')} = ${s6(ex8+s8)} ${s8>0?M:'+'} ${ab(s8)} = ${s6(ex8)}`);
+    A=s3(ex8);G('x','3 s.f.',`${V('x')} = ${p3(ex8)}`);ans='dec';q.v='x';q.ex=ex8;ah=`${V('x')} = ${p3(ex8)}`;Object.assign(q,{a:a8,r:r8,s:s8,c:c8});}
   else if(k==='gx'){var C=CX[z.f],P0=z.P,g=z.f>3?z.g:z.f%2?1-z.r/100:1+z.r/100,T0=z.T,up9=g>1,n9=Math.log(T0/P0)/Math.log(g),nm=z.f>3?'t':'n';
     if(!(n9>0)||T0%1||(z.f<4?n9%1<0.06||n9%1>0.94:edge(n9))) return null;
     h=C[0].replace('%P',grp(P0)).replace('%r',z.r).replace('%T',grp(T0)).replace('%g',z.g);
@@ -179,9 +175,9 @@ function make(z){
       row('k','model',`${grp(P0)} × ${gg}${S(V('n'))} ${up9?'&gt;':'&lt;'} ${grp(T0)}`));
     st.push(row('d','divide',`${gg}${S(V(nm))} ${z.f>3?'=':up9?'&gt;':'&lt;'} ${grp(T0)} ÷ ${grp(P0)} = ${kk}`),
       row('k','take logs',`${V(nm)} ${z.f>3?'=':'&gt;'} log${lk} ÷ log ${gg} = ${s6(n9)}`+(!up9&&z.f<4?` <small>(log ${gg} is negative, so the sign turns round)</small>`:'')));
-    if(z.f<4){var N=Math.ceil(n9),w=x=>{var y=P0*Math.pow(g,x);return Math.round(y)===T0?y.toFixed(1):grp(Math.round(y));};A=N;ans='whole';
+    if(z.f<4){var N=Math.ceil(n9),w=x=>{var y=P0*g**x;return Math.round(y)===T0?y.toFixed(1):grp(Math.round(y));};A=N;ans='whole';
       st.push(row('x','whole number',`the first whole number of ${C[1]} is ${N}`),row('c','check',`after ${N-1}: ${w(N-1)} (not yet); after ${N}: ${w(N)} ✓`));ah=`${N} ${C[1]}`;}
-    else{A=s3(n9);ans='dec';q.v='t';q.ex=n9;st.push(row('x','3 s.f.',`${V('t')} = ${p3(n9)}`));ah=`${V('t')} = ${p3(n9)}`;}
+    else{A=s3(n9);ans='dec';q.v='t';q.ex=n9;G('x','3 s.f.',`${V('t')} = ${p3(n9)}`);ah=`${V('t')} = ${p3(n9)}`;}
     Object.assign(q,{P:P0,g,T:T0,n:n9,u:C[1]});}
   if(!h||A==null) return null;
   if(k!=='ev'&&k!=='fe'&&k!=='lv') st.push(fin(ah));
@@ -192,7 +188,7 @@ function make(z){
 // ── reading answers ──
 const no=(kind,feedback)=>({correct:false,kind,feedback}),YES={correct:true,feedback:'Correct!'};
 const pre=s0=>String(s0==null?'':s0).toLowerCase().replace(/[−–—﹣－]/g,'-').replace(/[×·⋅∙]/g,'*').replace(/÷/g,'/')
-  .replace(/½/g,'(1/2)').replace(/⅓/g,'(1/3)').replace(/¼/g,'(1/4)').replace(/¾/g,'(3/4)').replace(/[₀₁₂₃₄₅₆₇₈₉]+/g,m=>'_'+m.split('').map(c=>SUB.indexOf(c)).join(''))
+  .replace(/½/g,'(1/2)').replace(/[₀₁₂₃₄₅₆₇₈₉]+/g,m=>'_'+m.split('').map(c=>SUB.indexOf(c)).join(''))
   .replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^('+m.split('').map(c=>c==='⁻'?'-':SUP.indexOf(c)).join('')+')').replace(/sqrt/g,'√').trim();
 function rat(t){var m=String(t).match(/^([+-]?)(\d+(?:\.\d+)?)(?:\/(\d+))?$/);if(!m||m[3]==='0') return null;var p=m[2].split('.'),d=Math.pow(10,(p[1]||'').length);
   return F((m[1]==='-'?-1:1)*+(p[0]+(p[1]||'')),d*(m[3]?+m[3]:1));}
@@ -229,105 +225,87 @@ function check(q,s0){
     if(/\^|log|[⁰¹²³⁴⁵⁶⁷⁸⁹√]/.test(s)) return no('parse','Work it out to a single number, like 3, '+M+'2, 1/8 or 0.125.');
     r=rnum(s,a==='x'?'x':a==='whole'?'n':null);if(a==='whole'&&r.n&&r.n[1]>1) return no('wrong',dg(q,r.n));
     return L.checkNumber(a==='whole'?F(A):A,r,v=>dg(q,v));}
-  if(a==='dec'){r=rnum(s,q.v);if(r.err) return no('parse',r.err);var v=val(r.n),ex=q.ex;
-    if(ab(v-A)<1e-9) return YES;if(+v.toPrecision(3)===A) return no('form','Right. Now round it to 3 significant figures.');return no('wrong',dg(q,v));}
+  if(a==='dec'){r=rnum(s,q.v);if(r.err) return no('parse',r.err);var v=val(r.n);
+    if(ab(v-A)<1e-9) return YES;if(+v.toPrecision(3)===A) return no('form','Right. Now round to 3 significant figures.');return no('wrong',dg(q,v));}
   if(a==='log'){r=rlog(pre(s));if(!r) return no('parse',`Write one logarithm, like ${q.b===10?'log 7':'log_'+q.b+' 7'}.`);
-    if(r.b&&r.b!==q.b) return no('wrong',`Keep the same base, ${q.b}: the laws of logs never change the base.`);
+    if(r.b&&r.b!==q.b) return no('wrong',`Keep the base, ${q.b}.`);
     if(X.eq(r.x,A)) return r.b||q.b===10?YES:no('form',`Right number. Write the base too: log_${q.b} ${A[0]}.`);return no('wrong',dg(q,r.x));}
   if(a==='il'||a==='li'){var p=pre(s).replace(/\s+/g,' ').split('=').map(x=>x.trim());if(p.length!==2) return no('parse','Write a statement with one equals sign.');
     var lgS=p.map(rlog),ixS=p.map(x=>{var m=x.replace(/\s/g,'').match(/^\(?(\d+)\)?\^\(?([+-]?[\d.]+(?:\/\d+)?)\)?$/);return m&&{b:+m[1],e:rat(m[2])};});
     var li=lgS[0]?0:lgS[1]?1:-1,ii=ixS[0]?0:ixS[1]?1:-1;
     if(li>=0){var g=lgS[li],o=rat(p[1-li].replace(/\s/g,''));if(!o) return no('parse','Write it like log_2 8 = 3.');
-      if(X.eq(g.x,A.x)&&X.eq(o,A.e)&&(g.b===A.b||!g.b&&A.b===10)) return a==='il'?YES:no('form','That is the logarithm form again. Write it in index form, like 2^3 = 8.');
+      if(X.eq(g.x,A.x)&&X.eq(o,A.e)&&(g.b===A.b||!g.b&&A.b===10)) return a==='il'?YES:no('form','Now write it in index form, like 2^3 = 8.');
       if(!g.b) return no('form','Write the base of the log, like log_2 8 = 3.');
-      if(g.b===A.b&&X.eq(g.x,A.e)&&X.eq(o,A.x)) return no('wrong','Swapped: the log gives the power. The number goes inside the log, the power on the other side.');
-      return no('wrong','The base of the power is the base of the log, and the log equals the power.');}
+      if(g.b===A.b&&X.eq(g.x,A.e)&&X.eq(o,A.x)) return no('wrong','Swapped: the number goes inside the log, the log equals the power.');
+      return no('wrong','The base of the power is the base of the log; the log is the power.');}
     if(ii>=0){var w=ixS[ii],o2=rat(p[1-ii].replace(/\s/g,''));if(!o2||!w.e) return no('parse','Write it like 2^3 = 8.');
-      if(w.b===A.b&&X.eq(w.e,A.e)&&X.eq(o2,A.x)) return a==='li'?YES:no('form','That is the index form again. Write it with log, like log_2 8 = 3.');
-      if(w.b===A.b&&X.eq(w.e,A.x)&&X.eq(o2,A.e)) return no('wrong','Swapped: the log is the power, so it goes up in the index.');
-      return no('wrong','The base of the log is the base of the power, and the log is the power.');}
+      if(w.b===A.b&&X.eq(w.e,A.e)&&X.eq(o2,A.x)) return a==='li'?YES:no('form','Now write it with log, like log_2 8 = 3.');
+      if(w.b===A.b&&X.eq(w.e,A.x)&&X.eq(o2,A.e)) return no('wrong','Swapped: the log is the power, so it goes in the index.');
+      return no('wrong','The base of the log is the base of the power; the log is the power.');}
     return no('parse',a==='il'?'Write it like log_2 8 = 3 (type log_2 for log₂).':'Write it like 2^3 = 8 (type ^ for the power).');}
   if(a==='lx'){var tm=pre(s).replace(/\s+/g,'').replace(/^=/,'').match(/[+-]?[^+-]+/g)||[],got={},flag=0,bad=0;
     tm.forEach(u=>{var m=u.match(/^([+-]?)(\(?\d*\.?\d+(?:\/\d+)?\)?)?\*?(?:log|lg)(?:_?10)?\(?(√?)([a-z])(?:\^\(?([+-]?\d+(?:\/\d+)?)\)?)?\)?$/);
       if(!m||m[4]==='l'){bad=1;return;}var c=m[2]?rat(m[2].replace(/[()]/g,'')):F(1),e=m[5]?rat(m[5]):F(1);if(!c||!e){bad=1;return;}
       if(m[3]||m[5]) flag=1;if(m[3]) e=X.mul(e,[1,2]);c=X.mul(c,e);if(m[1]==='-') c=X.neg(c);got[m[4]]=got[m[4]]?X.add(got[m[4]],c):c;});
-    if(bad||!tm.length) return no('parse','Write it like 2 log x + log y '+M+' log z (one log for each letter).');
-    var lt=Object.keys(A),okk=lt.every(x=>got[x]&&X.eq(got[x],A[x]))&&Object.keys(got).every(x=>A[x]&&got[x][0]);
-    if(okk) return flag?no('form','Right value, but finish it: bring each power or root to the front, like 3 log x.'):YES;
+    if(bad||!tm.length) return no('parse','Write it like 2 log x + log y '+M+' log z.');
+    var lt=OK(A),okk=lt.every(x=>got[x]&&X.eq(got[x],A[x]))&&OK(got).every(x=>A[x]&&got[x][0]);
+    if(okk) return flag?no('form','Right value: now bring each power to the front, like 3 log x.'):YES;
     return no('wrong',dg(q,got));}
   if(a==='pow'){var gg=pre(s).replace(/\s+/g,'').match(/^\(?(\d+)\)?\^\(?([+-]?\d+)\)?$/);if(gg) return +gg[1]===A.b&&+gg[2]===A.e?YES:no('wrong',dg(q,{b:+gg[1],e:+gg[2]}));
     r=pe(s);if(r.err) return no('parse',r.err);if(ks(r.m).length) return no('parse','There are no letters in this question.');
-    var w=rp(A.b,A.e);return w&&X.eq(r.m.c,w)?no('form',`That is the right value. The question asks for a single power of ${A.b}, written like ${A.b}^n.`):no('wrong',dg(q,{}));}
+    var w=rp(A.b,A.e);return w&&X.eq(r.m.c,w)?no('form',`Right value. Write it as a single power of ${A.b}, like ${A.b}^n.`):no('wrong',dg(q,{}));}
   r=pe(s);if(r.err) return no('parse',r.err);var m=r.m;
   if(meq(m,A)){if(a==='xpow') return /^[a-z]\^(\([+-]?\d+(\.\d+)?(\/\d+)?\)|[+-]?\d+(\.\d+)?)$/.test(r.s)?YES:no('form','Right value. Now write it as one power, like x^(3/4).');
-    return simp(r.st)?YES:no('form','That is the right value, but simplify it fully: one number and each letter once, with no brackets left.');}
-  return no('wrong',(r.st.bare?'Put a fractional power in brackets: x^(2/3), not x^2/3. ':'')+dg(q,m));
+    return simp(r.st)?YES:no('form','Right value, but simplify fully: one number, each letter once, no brackets.');}
+  return no('wrong',(r.st.bare?'Put fractional powers in brackets: x^(2/3). ':'')+dg(q,m));
 }
 // ── hints aimed at the slip ──
+const NEG='A negative power does not make the answer negative: it means one over.',UP='Upside down: ';
 function dg(q,v){
-  var k=q.k,A=q.answer,eq=(a,b)=>a&&b&&X.eq(F(a),F(b)),o=q.o;
-  if(k==='pw'){var m=q.m,n=q.n;if(v.b&&v.b!==A.b) return `Keep the base, ${A.b}. The laws of indices only change the power.`;
-    if(v.e===-A.e) return 'Check the sign of the power.';
-    if(o==='m'&&v.e===m*n) return 'Multiplying powers of the same base: add the indices, do not multiply them.';
-    if(o==='d'&&(v.e===m+n||n&&v.e===m/n)) return 'Dividing powers of the same base: subtract the indices.';
-    if(o==='p'&&(v.e===m+n||v.e===Math.pow(m,n))) return 'A power of a power: multiply the indices.';
-    return 'Look again: × adds the powers, ÷ subtracts them, a power of a power multiplies them.';}
-  if(k==='ev'){var z=q.z;if(z.f==='z'&&(eq(v,0)||eq(v,[z.c*z.n,1]))) return eq(v,0)?'Any number (except 0) to the power 0 is 1, not 0.':`${z.c}${SU(''+z.n)} means ${z.c} multiplied by itself ${z.n} times, not ${z.c} × ${z.n}.`;
-    if(v[0]<0&&A[0]>0) return 'A negative power does not make the answer negative: it means one over the positive power.';
-    if(z.f==='n'&&eq(v,[1,z.b*z.n])) return `${z.b}${SU(''+z.n)} means ${z.b} multiplied by itself ${z.n} times, not ${z.b} × ${z.n}.`;
-    if(eq(v,[A[1],A[0]])) return z.f==='c'&&!(q.m+(o==='m'?q.n:-q.n)<0)?'Upside down: this power is positive.':'A negative power means one over: flip it.';
-    return z.f==='c'?'Work out the power first (× add, ÷ subtract), then its value.':'Look again: a negative power means one over the positive power.';}
-  if(k==='fe'){var B=q.B;if(eq(v,X.mul(B,[q.n,q.d]))) return 'A fractional index is not a multiplication: the bottom of the index is a root, the top a power.';
-    if(v[0]<0) return 'A negative index never makes the answer negative: it means one over.';
-    if(eq(v,[A[1],A[0]])) return q.n<0?'Then the minus in the index flips it: one over.':'The index is positive, so nothing flips.';
-    if(eq(v,rp(B,[q.d,q.n]))) return 'Root and power the other way round: the bottom of the index is the root.';
-    return 'Work in order: the root (bottom of the index), then the power (top), then one over if the index is negative.';}
+  var k=q.k,A=q.answer,eq=(a,b)=>a&&b&&X.eq(F(a),F(b)),o=q.o,m=q.m,n=q.n,z=q.z;
+  if(k==='pw'){if(v.b&&v.b!==A.b) return `Keep the base, ${A.b}: only the power changes.`;if(v.e===-A.e) return 'Check the sign of the power.';
+    if(o==='m'&&v.e===m*n) return 'Multiplying: add the indices, do not multiply them.';
+    if(o==='d'&&(v.e===m+n||v.e===m/n)) return 'Dividing: subtract the indices.';
+    return o==='p'?'A power of a power: multiply the indices.':'× adds the powers, ÷ subtracts them.';}
+  if(k==='ev'){if(z.f==='z'&&eq(v,0)) return 'A power 0 gives 1, not 0.';
+    if(v[0]<0&&A[0]>0) return NEG;var c=z.f==='z'?z.c:z.b;
+    if(c&&(eq(v,[c*z.n,1])||eq(v,[1,c*z.n]))) return `${c}${SU(''+z.n)} means ${z.n} ${c}s multiplied, not ${c} × ${z.n}.`;
+    if(eq(v,[A[1],A[0]])) return UP+'check whether the power is negative.';return 'A negative power means one over; × adds powers, ÷ subtracts.';}
+  if(k==='fe'){var B=q.B;if(eq(v,X.mul(B,[q.n,q.d]))) return 'An index is not a multiplication: the bottom is a root, the top a power.';
+    if(v[0]<0) return NEG;if(eq(v,[A[1],A[0]])) return q.n<0?'Then the minus flips it: one over.':'The index is positive, so nothing flips.';
+    return 'Root (bottom of the index), then power (top), then one over if negative.';}
   if(k==='eq'){var x=val(v);if(x===q.n) return `Write ${q.B} as a power of ${q.c} first, then match the powers.`;
-    if(ab(x-val(q.R)/q.B)<1e-9) return 'Match the powers, not the numbers: write both sides as powers of the same base.';
-    if(q.b&&eq(v,F(q.n,q.m*q.a))) return 'Keep the number in the power: it is part of the power you match.';
     return 'Write both sides as powers of the same base, then set the powers equal.';}
-  if(k==='lv'){if(v[0]<0!==A[0]<0) return 'Check the sign: a number less than 1 has a negative log (for a base bigger than 1).';
-    if(eq(v,[A[1],A[0]])) return `Upside down: you want the power of ${q.b} that makes ${ft(q.x)}.`;
-    return `A log is a power: ask "${q.b} to what power makes ${ft(q.x)}?"`;}
-  if(k==='le'){var R=q.t.reduce((p,u)=>X.mul(p,rp(u[1],u[0])),[1,1]);if(eq(v,R)) return 'Nearly: now evaluate the single log. It is the power of the base that makes that number.';
-    return 'Combine into one log first (+ multiplies, − divides, a number in front is a power), then evaluate it.';}
-  if(k==='lc'){var t=q.t,sm=t.reduce((p,u)=>p+(u[0][0]<0?-1:1)*u[1]*(u[0][1]>1?1:ab(u[0][0])),0),pm=t.reduce((p,u)=>u[0][0]<0?X.div(p,F(u[1]*ab(u[0][0]))):X.mul(p,F(u[1]*ab(u[0][0]))),[1,1]);
-    if(eq(v,F(t.reduce((p,u)=>p+(u[0][0]<0?-1:1)*u[1],0)))||eq(v,F(sm))) return 'log a + log b = log(a × b), not log(a + b). And a minus sign divides.';
-    if(t.some(u=>!X.eq(X.abs(u[0]),[1,1]))&&eq(v,pm)) return 'The power law: 2 log 3 = log 3², not log 6. A number in front becomes a power.';
-    return 'Use the laws one at a time: a number in front becomes a power, + multiplies, − divides.';}
-  if(k==='lx'){var bad=Object.keys(A).filter(x=>!(v[x]&&X.eq(v[x],A[x])));
-    if(bad.some(x=>v[x]&&X.eq(v[x],X.neg(A[x])))) return 'Dividing inside a log gives a minus: log(a/b) = log a '+M+' log b.';
-    if(bad.some(x=>X.eq(A[x],[1,2])||X.eq(A[x],[-1,2]))) return 'A square root is the power ½, so log √x = ½ log x.';
-    if(bad.some(x=>v[x]&&ab(val(v[x]))===1)) return 'The power law: log x³ = 3 log x. Bring each power to the front.';
-    return 'Split it with the laws: × becomes +, ÷ becomes '+M+', and each power moves to the front.';}
-  if(k==='ls'||k==='gx'&&q.ans==='dec'){var x2=v,ex=q.ex,rr=q.r||q.T/q.P,aa=q.a||q.g,s=q.s||0,c=x=>x&&ab(x2-s3(x))<1e-9;
-    if(c(Math.log(rr/aa)/Math.LN10-s)||c(Math.log10(rr)/aa-s)) return 'Divide the logs: log '+ft(rr)+' ÷ log '+aa+', not log('+ft(rr)+' ÷ '+aa+').';
-    if(c(rr/aa-s)||c(rr/aa)) return 'Take logs of both sides first; then the power law brings the power down.';
-    if(s&&c(ex+s)) return `Then ${s>0?'subtract':'add'} ${ab(s)}: the power is ${V('x')} ${s>0?'+':M} ${ab(s)}.`;
-    if(ab(x2-ex)<Math.pow(10,Math.floor(Math.log10(ab(ex)))-1)) return 'Close. Give exactly 3 significant figures, rounded: look at the 4th figure.';
-    if(k==='gx') return 'Divide by the starting amount first, then take logs: '+V('t')+' = log(ratio) ÷ log(multiplier).';
+  if(k==='lv') return v[0]<0!==A[0]<0?'Check the sign: a number less than 1 has a negative log.':eq(v,[A[1],A[0]])?UP+`which power of ${q.b} makes ${ft(q.x)}?`:`A log is a power: ${q.b} to what power makes ${ft(q.x)}?`;
+  if(k==='le') return eq(v,q.t.reduce((p,u)=>X.mul(p,rp(u[1],u[0])),[1,1]))?'Now evaluate the single log: the power of the base that makes it.':'Make one log first (+ multiplies, − divides, a number in front is a power).';
+  if(k==='lc'){var t=q.t,sg=u=>u[0][0]<0?-1:1,ac=u=>ab(u[0][0]),pm=t.reduce((p,u)=>(sg(u)<0?X.div:X.mul)(p,F(u[1]*ac(u))),[1,1]);
+    if(eq(v,F(t.reduce((p,u)=>p+sg(u)*u[1],0)))||eq(v,F(t.reduce((p,u)=>p+sg(u)*u[1]*(u[0][1]>1?1:ac(u)),0)))) return 'log a + log b = log(a × b), not log(a + b).';
+    if(t.some(u=>u[0][1]>1||ac(u)>1)&&eq(v,pm)) return 'The power law: 2 log 3 = log 3², not log 6.';
+    return 'A number in front becomes a power, + multiplies, − divides.';}
+  if(k==='lx'){var bd=OK(A).filter(x=>!(v[x]&&X.eq(v[x],A[x])));
+    if(bd.some(x=>v[x]&&X.eq(v[x],X.neg(A[x])))) return 'Dividing inside a log gives a minus: log(a/b) = log a '+M+' log b.';
+    if(bd.some(x=>A[x][1]>1)) return 'A square root is the power ½: log √x = ½ log x.';
+    return 'The power law: log x³ = 3 log x. Split × into +, ÷ into '+M+'.';}
+  if(q.ans==='dec'){var rr=q.r||q.T/q.P,aa=q.a||q.g,sh=q.s||0,ex=q.ex,c=x=>x&&ab(v-s3(x))<1e-9;
+    if(c(Math.log10(rr/aa)-sh)||c(Math.log10(rr)/aa-sh)) return `Divide the logs: log ${ft(rr)} ÷ log ${aa}, not log(${ft(rr)} ÷ ${aa}).`;
+    if(sh&&c(ex+sh)) return `Then ${sh>0?'subtract':'add'} ${ab(sh)}.`;
+    if(ab(v-ex)<Math.pow(10,Math.floor(Math.log10(ab(ex)))-1)) return 'Close: give 3 significant figures, rounded (look at the 4th).';
     return 'Take logs of both sides, bring the power down, then divide.';}
-  if(k==='gx'){var n=q.n,x3=val(v);if(x3===Math.floor(n)) return `Not yet: after ${x3} ${q.u} it has not passed ${grp(q.T)}. Round up to the next whole number.`;
-    if(ab(x3-n)<0.1) return `That is the exact solution. The question asks for whole ${q.u}: which whole number first passes the target?`;
-    return 'Write the rule: start × multiplierⁿ, divide by the start, then take logs.';}
+  if(k==='gx'){var x3=val(v);if(x3===Math.floor(q.n)) return `Not yet: after ${x3} ${q.u} it has not passed ${grp(q.T)}. Round up.`;
+    return 'Start × multiplierⁿ, divide by the start, then take logs.';}
   // monomials
-  var Pp=q.P,Q=q.Q,E=q.e;if(!v||!v.c) return 'Look again.';
-  if(o==='w'){var x=ks(A)[0],w=v.v[x];if(w&&eq(w,[A.v[x][1],A.v[x][0]])) return 'Upside down: the root goes on the bottom of the fraction, the power on top.';
-    if(w&&eq(w,X.neg(A.v[x]))) return 'Check the sign: one over means a negative power.';return 'A root is a fractional power: the cube root of x is x^(1/3), and the power inside goes on top.';}
-  if(ks(v).join()!==ks(A).join()&&ks(A).every(x=>v.v[x])) return 'Look again at which letters are left.';
+  var P=q.P,Q=q.Q,E=q.e;
+  if(o==='w'){var y=ks(A)[0],w=v.v[y];return w&&eq(w,[A.v[y][1],A.v[y][0]])?UP+'the root goes on the bottom, the power on top.':w&&eq(w,X.neg(A.v[y]))?'One over means a negative power.':'A root is a fractional power: the cube root of x is x^(1/3).';}
   if(!X.eq(v.c,A.c)){
-    if(o==='p'&&Pp&&(eq(v.c,X.mul(Pp.c,E))||eq(v.c,Pp.c))) return 'The number in the bracket gets the power too: work out '+ft(Pp.c)+' to the power '+ft(E)+'.';
-    if(o==='p'&&eq(v.c,X.neg(A.c))) return 'Check the sign: a negative number to an even power is positive, to an odd power negative.';
-    if(o==='m'&&eq(v.c,X.add(Pp.c,Q.c))) return 'Multiply the numbers in front, do not add them.';
-    if(o==='d'&&eq(v.c,X.sub(Pp.c,Q.c))) return 'Divide the numbers in front, do not subtract them.';
-    if(E[0]<0&&eq(v.c,[A.c[1],A.c[0]])) return 'The negative power puts everything on the bottom, the number too.';
-    return 'Check the number in front: work it out separately from the letters.';}
-  var bad2=ks(A).find(x=>!eq(v.v[x],A.v[x]));if(!bad2) return 'Look again at the letters.';var a=Pp.v[bad2]||F(0),b=Q&&Q.v[bad2]||F(0),gv=v.v[bad2];
-  if(gv&&eq(gv,X.neg(A.v[bad2]))) return 'Check the sign of the power of '+bad2+'.';
-  if(o==='m'&&gv&&eq(gv,X.mul(a,b))) return 'Multiplying: add the powers of '+bad2+', do not multiply them.';
-  if(o==='d'&&gv&&(eq(gv,X.add(a,b))||b[0]&&eq(gv,X.div(a,b)))) return 'Dividing: subtract the powers of '+bad2+'.';
-  if(o==='p'&&gv&&eq(gv,X.add(a,X.abs(E)))) return 'A power of a power: multiply the powers, do not add them.';
-  return 'Check the power of '+bad2+': '+(o==='m'?'add':o==='d'?'subtract':'multiply')+' the powers.';
+    if(o==='p'&&(eq(v.c,X.mul(P.c,E))||eq(v.c,P.c))) return 'The number in the bracket gets the power too.';
+    if(o==='p'&&eq(v.c,X.neg(A.c))) return 'Check the sign: an even power of a negative is positive.';
+    if(o==='m'&&eq(v.c,X.add(P.c,Q.c))) return 'Multiply the numbers in front, do not add them.';
+    return 'Check the number in front: work it out on its own.';}
+  var l=ks(A).find(x=>!eq(v.v[x],A.v[x]));if(!l) return 'Look again at the letters.';var a=P.v[l]||F(0),b=Q&&Q.v[l]||F(0),g=v.v[l];
+  if(g&&eq(g,X.neg(A.v[l]))) return 'Check the sign of the power of '+l+'.';
+  if(o==='m'&&eq(g,X.mul(a,b))) return 'Multiplying: add the powers of '+l+', do not multiply them.';
+  if(o==='p'&&eq(g,X.add(a,X.abs(E)))) return 'A power of a power: multiply the powers, do not add them.';
+  return 'Check the power of '+l+': '+(o==='m'?'add':o==='d'?'subtract':'multiply')+' the powers.';
 }
 // ── levels ──
 const W=(w,make)=>({w,make}),LT=['xy','ab','mn','pq'],FB=[[1,2],[2,3],[3,4],[1,3],[2,5],[3,5],[4,5],[5,2],[3,2],[4,3]];
@@ -352,7 +330,7 @@ var levels={
     W(1,r=>{var d=r.pick([2,3,4]),e=[r.int(2,4*d),d],f=[r.int(1,2*d),r.pick([d,d,2,3])],x=r.pick(['x','y','a']);return {k:'fs',o:'d',A:[r.int(1,3)*r.pick([2,3]),{[x]:e}],B:[r.pick([1,2,3]),{[x]:f}]};}),
     W(1,r=>{var x=r.pick(['x','y','a']),d=r.pick([2,3,4]);return {k:'fs',o:'p',A:[1,{[x]:[r.pick([d,2*d,3*d,r.int(1,5)]),r.pick([1,1,2,3])]}],n:[r.sign(.25)*r.int(1,3),d]};}),
     W(2,r=>{var d=r.pick([2,2,3,3,4]),k=r.int(2,d>2?3:5),x=r.pick(['x','y']),n=r.sign(.3)*r.pick([1,1,2,3].filter(p=>gcd(p,d)===1));
-      return {k:'fs',o:'p',A:[Math.pow(k,d),{[x]:[d*r.int(1,4),1]}],n:[n,d]};}),
+      return {k:'fs',o:'p',A:[k**d,{[x]:[d*r.int(1,4),1]}],n:[n,d]};}),
     W(3,r=>{var c=r.pick([2,2,3,3,5,7,10]),m=r.pick([1,2,2,3]),n=r.int(-4,7);if(!n) n=r.int(2,5);var a=r.pick([1,1,1,2,3]),b=r.pick([0,0,0,1,-1,2]);return {k:'eq',c,m,a,b,n};})
   ]},
   gold:{label:'Gold',templates:[
@@ -360,7 +338,7 @@ var levels={
     W(2,r=>{var c=r.pick([2,2,3,3,5,10]),m=c===10?1:r.pick([1,1,2,3]),kk=r.int(-3,c>5?3:6);if(!kk) kk=r.int(1,4);return {k:'lv',c,m,j:kk};}),
     W(2,r=>{var b=r.pick([10,10,10,2,3,5]),p=r.int(0,4),a=r.int(2,9),c=r.int(2,9),d=r.int(2,6);
       var t=p===0?[[1,a],[1,c]]:p===1?[[1,a*c],[-1,c]]:p===2?[[r.int(2,3),r.int(2,5)],[1,c]]:p===3?[[2,r.int(2,5)],[1,a*d],[-1,d]]:[[[1,2],a*a],[1,c]];return {k:'lc',b,t};}),
-    W(1,r=>{var b=r.pick([2,2,3,5,6,10]),kk=r.int(1,b>5?2:3),R=Math.pow(b,kk),p=r.int(0,2),c=r.pick([2,3,4,5,6,7,8].filter(x=>x%b||b===6));
+    W(1,r=>{var b=r.pick([2,2,3,5,6,10]),kk=r.int(1,b>5?2:3),R=b**kk,p=r.int(0,2),c=r.pick([2,3,4,5,6,7,8].filter(x=>x%b||b===6));
       var t=p===0?[[1,R*c],[-1,c]]:p===1?[[1,c],[1,R*r.int(2,5)],[-1,0]]:[[1,R*c*c],[-2,c]];if(p===1) t[2][1]=t[1][1]/R*c;return {k:'le',b,t};}),
     W(2,r=>{var l=r.pick(['xyz','xyz','abc','pqr']),n=r.int(2,3),e={},E=[1,2,3,-1,-2,[1,2],-1,1];for(var i=0;i<n;i++){var v=r.pick(E);if(Array.isArray(v)&&Object.values(e).some(w=>w[1]>1)) v=2;e[l[i]]=Array.isArray(v)?F(v[0],v[1]):F(v);}
       if(Object.values(e).every(v=>X.eq(v,[1,1]))) e[l[0]]=F(r.int(2,3));return {k:'lx',e};}),
@@ -379,11 +357,11 @@ L.register({
   id:'indices-and-logarithms',
   title:'Indices and logarithms',
   equation:true,
-  tip:'Type powers with ^: <kbd>x^6</kbd>, <kbd>x^-2</kbd> or <kbd>1/x^2</kbd>, <kbd>x^(2/3)</kbd>. Logs: <kbd>log_2 32 = 5</kbd> or <kbd>log 15</kbd>. Fractions like <kbd>3/2</kbd> or decimals like <kbd>1.5</kbd>.',
-  instruction:{bronze:'Use the laws of indices: × add the powers, ÷ subtract them, a power of a power multiplies them. A negative power means one over. Give exact answers.',
-    silver:'A fractional index is a root and a power: the bottom of the index is the root, the top is the power. Give exact answers.',
-    gold:'log means log₁₀. The log is the power: logₐ x = n means aⁿ = x. Round to 3 significant figures where the answer is not exact.'},
-  levels,util:{T,rp,pe,rlog},
+  tip:'Type powers with ^: <kbd>x^6</kbd>, <kbd>x^-2</kbd>, <kbd>x^(2/3)</kbd>. Logs: <kbd>log_2 32 = 5</kbd>, <kbd>log 15</kbd>. Fractions: <kbd>3/2</kbd> or <kbd>1.5</kbd>.',
+  instruction:{bronze:'× adds the powers, ÷ subtracts them, a power of a power multiplies them. A negative power means one over. Give exact answers.',
+    silver:'A fractional index: the bottom is a root, the top is a power. Give exact answers.',
+    gold:'log means log₁₀. The log is the power: logₐ x = n means aⁿ = x. Round to 3 significant figures where not exact.'},
+  levels,
   make:z=>z&&make(z)
 });
 })();
