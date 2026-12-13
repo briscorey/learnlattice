@@ -169,6 +169,9 @@ jobs:
       - name: Pythagoras generator tests
         if: always()
         run: node tests/worksheets-pythagoras.test.js
+      - name: Trigonometry generator tests
+        if: always()
+        run: node tests/worksheets-trigonometry.test.js
       - name: Straight-line graphs generator tests
         if: always()
         run: node tests/worksheets-straight-line-graphs.test.js

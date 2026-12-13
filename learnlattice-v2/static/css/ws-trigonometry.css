@@ -63,3 +63,43 @@ html.dark .ws-preview--online .wtg-fin .wtg-a{background:#1d3b2b}
   #ws-print-root .wtg-fig{width:9em}
   #ws-print-root .wtg-chip,#ws-print-root .wtg-fig{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* ── hero: SOH CAH TOA on one right-angled triangle ── */
+.wtv{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--h:#7B3FBF;--o:#E8590C;--a:#1F6FB2;--t:#2E7A4C;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(46,122,76,.22);box-shadow:0 10px 30px rgba(46,122,76,.12)}
+html.dark .wtv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--h:#C4A3F0;--o:#FFA472;--a:#8CBDEB;--t:#8FD1A8;border-color:#334155;box-shadow:none}
+.wtv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wtv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--t);background:color-mix(in srgb,var(--t) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wtv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wtv-svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}
+.wtv-tri{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.wtv-base{fill:none;stroke:var(--ink);stroke-opacity:.35;stroke-width:3;stroke-linejoin:round}
+.wtv-ra{fill:none;stroke:var(--ink);stroke-width:2}
+.wtv-th{fill:none;stroke:var(--t);stroke-width:3}
+.wtv-h,.wtv-o,.wtv-a{stroke-width:6;stroke-linecap:round}
+.wtv-h{stroke:var(--h)}.wtv-o{stroke:var(--o)}.wtv-a{stroke:var(--a)}
+.wtv-t{font:800 18px 'Atkinson Hyperlegible',sans-serif;text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.wtv-tt{fill:var(--t);font-style:italic}.wtv-th2{fill:var(--h)}.wtv-to{fill:var(--o)}.wtv-ta{fill:var(--a)}
+.wtv-eq{font:700 17px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wtv-k{fill:var(--t);font-weight:800}
+.wtv-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wtv-c{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--t)}
+.wtv-ch{background:var(--h)}.wtv-co{background:var(--o)}.wtv-ca{background:var(--a)}
+html.dark .wtv-c{color:#141c26}
+.wtv-cH{color:var(--h)}.wtv-cO{color:var(--o)}.wtv-cA{color:var(--a)}
+.wtv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wtv-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wtv-btn:hover{border-color:var(--t)}
+.wtv-btn:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.wtv-btn--go{margin-left:auto;background:var(--t);border-color:var(--t);color:#fff}
+html.dark .wtv-btn--go{color:#141c26}
+.wtv:not(.wtv-js) [data-cap]:not([data-cap="4"]){display:none}
+.wtv-js [data-at]{opacity:0;transition:opacity .5s ease}
+.wtv-js .on{opacity:1}
+.wtv-js [data-cap]{display:none}
+.wtv-js [data-cap].on{display:inline}
+.wtv-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wtv *{transition:none!important;animation:none!important}}
+
+/* Pinterest pins (tools/gen_pins.py renders the worked steps inside .pin): the finished frame */
+.pin .wtg-q{flex-wrap:nowrap;align-items:center}.pin .wtg-q>svg{width:170px}.pin .wtg-qt{font-size:.72em;line-height:1.3}

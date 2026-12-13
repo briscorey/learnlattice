@@ -1,0 +1,62 @@
+{{- /* worksheets/visual-trigonometry.html: the animated diagram at the top of the trigonometry page. A right-angled
+   triangle with the angle θ marked: the hypotenuse lights up (purple, opposite the right angle), then the opposite
+   side (orange, across from θ), then the adjacent side (blue, next to θ), then SOH CAH TOA. Five steps, about 6 s.
+   Inline SVG + CSS (static/css/ws-trigonometry.css) + a few lines of JS, no libraries. Plays once when it scrolls into
+   view, then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished frame. */ -}}
+<figure class="wtv ws-vis" id="wtv" data-step="4" aria-labelledby="wtv-t">
+  <figcaption class="wtv-head"><span class="wtv-kind">Trigonometry</span><b id="wtv-t">SOH CAH TOA</b></figcaption>
+  <svg class="wtv-svg" viewBox="0 0 400 240" role="img" aria-labelledby="wtv-alt">
+    <title id="wtv-alt">A right-angled triangle with an angle θ marked. The hypotenuse is the longest side, opposite the right angle. The opposite side is across from θ. The adjacent side is next to θ. sin θ = opposite ÷ hypotenuse, cos θ = adjacent ÷ hypotenuse, tan θ = opposite ÷ adjacent.</title>
+    <g aria-hidden="true">
+    <path class="wtv-tri" d="M30 200H200V70Z"/>
+    <path class="wtv-base" d="M30 200H200V70Z"/>
+    <path class="wtv-ra" d="M188 200V188H200"/>
+    <path class="wtv-th" d="M66 200A36 36 0 0 0 58.6 178.1"/><text class="wtv-t wtv-tt" x="80" y="193">θ</text>
+    <g data-at="1"><line class="wtv-h" x1="30" y1="200" x2="200" y2="70"/><text class="wtv-t wtv-th2" x="100" y="124">hyp</text></g>
+    <g data-at="2"><line class="wtv-o" x1="200" y1="200" x2="200" y2="70"/><text class="wtv-t wtv-to" x="228" y="140">opp</text></g>
+    <g data-at="3"><line class="wtv-a" x1="30" y1="200" x2="200" y2="200"/><text class="wtv-t wtv-ta" x="115" y="226">adj</text></g>
+    <g data-at="4">
+      <text class="wtv-eq" x="318" y="92"><tspan class="wtv-k">S</tspan>OH: sin θ = <tspan class="wtv-to">O</tspan>÷<tspan class="wtv-th2">H</tspan></text>
+      <text class="wtv-eq" x="318" y="140"><tspan class="wtv-k">C</tspan>AH: cos θ = <tspan class="wtv-ta">A</tspan>÷<tspan class="wtv-th2">H</tspan></text>
+      <text class="wtv-eq" x="318" y="188"><tspan class="wtv-k">T</tspan>OA: tan θ = <tspan class="wtv-to">O</tspan>÷<tspan class="wtv-ta">A</tspan></text>
+    </g>
+    </g>
+  </svg>
+  <p class="wtv-cap" aria-live="polite">
+    <span data-cap="0"><b class="wtv-c">θ</b> Start from the marked angle θ: every side is named from there.</span>
+    <span data-cap="1"><b class="wtv-c wtv-ch">hyp</b> The <b class="wtv-cH">hypotenuse</b> is the longest side, opposite the right angle.</span>
+    <span data-cap="2"><b class="wtv-c wtv-co">opp</b> The <b class="wtv-cO">opposite</b> side is across from θ: it does not touch θ.</span>
+    <span data-cap="3"><b class="wtv-c wtv-ca">adj</b> The <b class="wtv-cA">adjacent</b> side is next to θ (and is not the hypotenuse).</span>
+    <span data-cap="4"><b class="wtv-c">SOH CAH TOA</b> Pick the ratio with the two sides you have: sin uses <b class="wtv-cO">O</b> and <b class="wtv-cH">H</b>, cos uses <b class="wtv-cA">A</b> and <b class="wtv-cH">H</b>, tan uses <b class="wtv-cO">O</b> and <b class="wtv-cA">A</b>.</span>
+  </p>
+  <div class="wtv-btns" hidden>
+    <button type="button" class="wtv-btn" data-wtv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wtv-btn" data-wtv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wtv-btn wtv-btn--go" data-wtv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wtv');if(!f||f.wsv)return;f.wsv=1;
+  var n=5,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wtv-nt');show(0);void f.offsetWidth;f.classList.remove('wtv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1500:1000);})();}
+  f.classList.add('wtv-js');f.querySelector('.wtv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wtv-play]').addEventListener('click',play);
+  f.querySelector('[data-wtv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wtv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

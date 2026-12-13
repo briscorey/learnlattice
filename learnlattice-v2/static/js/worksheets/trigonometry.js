@@ -1,9 +1,7 @@
-/* Skill (Geometry, Grades 9–10): trigonometry. Bronze (MYP Standard) right-angled triangles: a side or an angle with
- sin, cos or tan, angles of elevation and depression drawn in context; silver (MYP Extended) the sine rule (a side, an
- angle, never the ambiguous case) and the cosine rule (a side, an angle); gold (Extended + enrichment) choosing the rule,
- area = ½ab sin C, bearings drawn with north lines, and the ambiguous case of the sine rule, signposted. Every triangle
- is drawn to scale from its true angles: given values blue, the unknown pink, right angles marked. Lengths and areas
- to 3 s.f., angles to 1 d.p. Tests: tests/worksheets-trigonometry.test.js */
+/* Skill (Geometry, Grades 9–10): trigonometry. Bronze (MYP Standard) SOH CAH TOA, elevation and depression drawn in
+ context; silver (MYP Extended) the sine rule (no ambiguous case) and the cosine rule; gold choosing the rule, ½ab sin C,
+ bearings, the ambiguous case. Triangles drawn to scale: given blue, unknown pink. Lengths and areas to 3 s.f., angles
+ to 1 d.p. Tests: tests/worksheets-trigonometry.test.js */
 (()=>{
 'use strict';
 var L=typeof module!=='undefined'&&module.exports?require('./engine.js'):window.LLWS;
@@ -20,12 +18,10 @@ const C=(c,h)=>`<b class="wtg-c${c}">${h}</b>`;
 const row=(c,lab,h)=>({k:'tg',html:`<span class="wtg-row wtg-k${c}"><span class="wtg-chip">${lab}</span><span class="ws-m wtg-line">${h}</span></span>`});
 const vis=h=>({k:'tg',html:`<div class="wtg-row wtg-vis">${h}</div>`});
 
-/* The drawing. P: named points in maths coordinates (y up); it: items; o.rot turns, o.fl mirrors, o.c the points whose
- centre labels move away from. Items: ['s',a,b,cl,lab,x] a side (cl g given, u unknown, n neither; x an extra class),
- ['a',v,a,b,lab,cl,cw] an angle at v between the rays to a and b (cw: clockwise from a, for bearings), ['r',v,a,b] a
- right-angle mark, ['v',k,t] a vertex letter, ['n',k] a north line (to the point 'n'+k), ['g',a,b] level ground,
- ['h',a,b] a dashed horizontal, ['k',k] a kite. The triangle o.t (three keys) is drawn first, filled; every element
- carries data-k so the test can read the drawing back. */
+/* The drawing: named points P (maths coordinates, y up), turned (o.rot), mirrored (o.fl), fitted to 200 × 150.
+ Items: ['s',a,b,class,label,extra] side; ['a',v,a,b,label,class,clockwise,capKey] angle; ['r',v,a,b] right angle;
+ ['v',k,letter]; ['n',k] north line; ['g',a,b] ground; ['h',a,b] horizontal; ['k',k] kite. Every element carries
+ data-k so the test reads the drawing back. */
 function draw(P,it,o){
   var t=(o.rot||0)*RD,ks=Object.keys(P),Q={},W=200,H=150,m=o.m||24;
   ks.forEach(k=>{var p=P[k],x=p[0]*Math.cos(t)-p[1]*Math.sin(t),y=p[0]*Math.sin(t)+p[1]*Math.cos(t);Q[k]=[o.fl?-x:x,-y];});
@@ -76,7 +72,8 @@ function baseRot(P,j){var a=P[(j+1)%3],b=P[(j+2)%3],c=P[j],f=Math.atan2(b[1]-a[1
 const OBJ=['tower','tree','flagpole','building'],CLF=['cliff','lighthouse'];
 const FN={sin:sn,cos:cs,tan:tn},INV={sin:asn,cos:acs,tan:atn},PR={sin:['O','H'],cos:['A','H'],tan:['O','A']},MN={sin:'SOH',cos:'CAH',tan:'TOA'},
   WD={O:'opposite',A:'adjacent',H:'hypotenuse'},SI={O:0,H:1,A:2};
-const RAD='Your calculator is in radians: switch it to degrees (DEG or D) and work it out again.';
+const CR=(a,b,f)=>`Check the ratio: label the sides from the angle. You have the ${WD[a]} and the ${WD[b]}, so use ${f} (${MN[f]}).`,
+  RAD='Your calculator is in radians: switch it to degrees (DEG or D) and work it out again.';
 
 const n4=v=>String(+v.toFixed(4)),list=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0];
 
@@ -111,14 +108,14 @@ function right(z){
     var r=S[q1]/S[q2];
     st.push(row('s','substitute',`${f} θ = ${val(q1)} ÷ ${val(q2)} = ${cut(r)}`),row('c','inverse',`θ = ${f}⁻¹(${cut(r)}) = ${cut(V)}°`));
     slip(r,`That is ${f} θ, a ratio. Use ${f}⁻¹ (shift ${f}) to turn it into the angle.`);
-    others.forEach(x=>{if(x==='tan'||r<1) slip(INV[x](r),`Check the ratio: you have the ${WD[q1]} and the ${WD[q2]}, so use ${f} (${MN[f]}).`);});
+    others.forEach(x=>{if(x==='tan'||r<1) slip(INV[x](r),CR(q1,q2,f));});
     slip(Math['a'+f](r),RAD);slip(90-V,`That is the other angle. Label the sides from θ: the opposite side is the one across from θ.`);
   } else {
     var top=unk===q1,kk=S[top?q2:q1],fx=FN[f](th);
     st.push(row('s','substitute',`${f} ${T} = ${val(q1)} ÷ ${val(q2)}`),
       row('e','rearrange',`${C('u',sym)} = ${C('g',g1(kk))} ${top?'×':'÷'} ${f} ${T}`),row('c','calculate',`${sym} = ${cut(V)}`));
     slip(top?kk/fx:kk*fx,top?`${sym} is on the top of the fraction: multiply, ${sym} = ${g1(kk)} × ${f} ${T}.`:`${sym} is on the bottom of the fraction: divide, ${sym} = ${g1(kk)} ÷ ${f} ${T}.`);
-    others.forEach(x=>slip(top?kk*FN[x](th):kk/FN[x](th),`Check the ratio: label the sides from the angle ${T}. You have the ${WD[q1]} and the ${WD[q2]}, so use ${f} (${MN[f]}).`));
+    others.forEach(x=>slip(top?kk*FN[x](th):kk/FN[x](th),CR(q1,q2,f)));
     slip(top?kk*Math[f](th):kk/Math[f](th),RAD);
   }
   return fin({V,m:unk==='t'?'a':'s',u,sym,txt,fig,st,sl,gen:unk==='t'?`Label the sides from θ, choose ${MN[f]} and use ${f}⁻¹.`:`Label the sides from the angle, choose sin, cos or tan (SOH CAH TOA), then rearrange.`});
@@ -136,10 +133,8 @@ function ctx(z){
   return right(z);
 }
 
-/* triangles without a right angle. Canonical V0, V1, V2 with angles al and sides sd (side i opposite V i). Kinds:
- ss sine rule side (al0, al1, sd0 → sd1), ss3 the same after the angle sum (al0, al2, sd0 → sd1), sa sine rule angle
- (al0, sd0, sd1 with sd1 < sd0 → al1: never ambiguous), cs cosine rule side (sd1, sd2, al0 → sd0), ca cosine rule
- angle (three sides → al0), ar area ½ab sin C (sd1, sd2, al0). z.ch: gold, the rule is not named. */
+/* other triangles, canonical V0, V1, V2 (side i opposite V i): ss sine rule side, ss3 the same after the angle sum,
+ sa sine rule angle (opposite the shorter side: never ambiguous), cs/ca cosine rule side/angle, ar ½ab sin C. z.ch: gold. */
 function other(z){
   var k=z.k,nm=names(z),u=z.u,U=v=>v+' '+u,al,s0,T,gs=[],ga=[],V,unk,st=[],sl=[],slip=(v,m)=>sl.push([v,m]);
   if(k==='ss'||k==='ss3'){al=k==='ss'?[z.a0,z.a1,180-z.a0-z.a1]:[z.a0,180-z.a0-z.a2,z.a2];s0=z.s0;T=tri3(al,s0);gs=[0];ga=k==='ss'?[0,1]:[0,2];unk=['s',1];}
@@ -192,7 +187,7 @@ function other(z){
       row('s','substitute',`cos θ = (${G(1)}² + ${G(2)}² − ${G(0)}²) ÷ (2 × ${G(1)} × ${G(2)}) = ${n4(N)} ÷ ${n4(D)} = ${cut(rc)}`),
       row('c','inverse',`θ = cos⁻¹(${cut(rc)}) = ${cut(V)}°`));
     if(rc>0) slip(rc,'That is cos θ. Use cos⁻¹ (shift cos) to find the angle.');
-    slip(al[1],`The side opposite θ is ${SD[0]}: that is the one you subtract.`);slip(al[2],`The side opposite θ is ${SD[0]}: that is the one you subtract.`);slip(Math.acos(rc),RAD);
+    slip(al[1],(m=>(slip(al[2],m),m))(`The side opposite θ is ${SD[0]}: that is the one you subtract.`));slip(Math.acos(rc),RAD);
   }
   if(k==='ar'){
     st.push(row('r','formula',`area = ½ × ${SD[1]} × ${SD[2]} × sin ${v[0]}, using the angle between the two sides`),

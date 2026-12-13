@@ -1,0 +1,98 @@
+# Worked examples on the trigonometry generator page. The generated questions are checked by
+# tests/worksheets-trigonometry.test.js; these pin the page text.
+- page: worksheets/geometry/trigonometry
+  what: "Example 1: 12 sin 35° ≈ 6.88 (slips 12 cos 35° ≈ 9.83, 12 ÷ sin 35° ≈ 20.9)"
+  compute: "12 * math.sin(math.radians(35))"
+  fmt: ".3g"
+  expect: "6.88"
+  contains: ["x = 12 × sin 35° = 6.8829… ≈ **6.88 cm**", "**Common mistake:** 9.83 cm", "**Common mistake:** 20.9 cm"]
+- page: worksheets/geometry/trigonometry
+  what: "Example 1 slip: 12 cos 35° (12 ÷ sin 35° = 20.92…)"
+  compute: "12 * math.cos(math.radians(35)) if round(12 / math.sin(math.radians(35)), 1) == 20.9 else 0"
+  fmt: ".2f"
+  expect: "9.83"
+- page: worksheets/geometry/trigonometry
+  what: "Example 2: tan⁻¹(5/8) ≈ 32.0° (radians 0.559)"
+  compute: "math.degrees(math.atan(5 / 8))"
+  fmt: ".1f"
+  expect: "32.0"
+  contains: ["θ = tan⁻¹(0.625) = 32.0053…° ≈ **32.0°**", "**Common mistake:** 0.559"]
+- page: worksheets/geometry/trigonometry
+  what: "Example 2 slip: the answer in radians"
+  compute: "math.atan(5 / 8)"
+  fmt: ".3f"
+  expect: "0.559"
+- page: worksheets/geometry/trigonometry
+  what: "Example 3: elevation 40 tan 32° ≈ 25.0"
+  compute: "40 * math.tan(math.radians(32))"
+  fmt: ".1f"
+  expect: "25.0"
+  contains: ["h = 40 × tan 32° = 24.9947… ≈ **25.0 m**"]
+- page: worksheets/geometry/trigonometry
+  what: "Example 3: depression 60 ÷ tan 25° ≈ 129 (slip 60 tan 25° ≈ 28.0)"
+  compute: "60 / math.tan(math.radians(25))"
+  fmt: ".0f"
+  expect: "129"
+  contains: ["d = 60 ÷ tan 25° = 128.6704… ≈ **129 m**", "**Common mistake:** 28.0 m"]
+- page: worksheets/geometry/trigonometry
+  what: "Example 4: sine rule 8.4 sin 63° ÷ sin 42° ≈ 11.2 (slip 6.31)"
+  compute: "8.4 * math.sin(math.radians(63)) / math.sin(math.radians(42))"
+  fmt: ".1f"
+  expect: "11.2"
+  contains: ["x = 8.4 × sin 63° ÷ sin 42° = 11.1853… ≈ **11.2 cm**", "**Common mistake:** 6.31 cm"]
+- page: worksheets/geometry/trigonometry
+  what: "Example 4 slip: 8.4 sin 42° ÷ sin 63°"
+  compute: "8.4 * math.sin(math.radians(42)) / math.sin(math.radians(63))"
+  fmt: ".2f"
+  expect: "6.31"
+- page: worksheets/geometry/trigonometry
+  what: "Example 4: sine rule angle sin⁻¹(6 sin 50° ÷ 9) ≈ 30.7"
+  compute: "math.degrees(math.asin(6 * math.sin(math.radians(50)) / 9))"
+  fmt: ".1f"
+  expect: "30.7"
+  contains: ["sin B = 6 × sin 50° ÷ 9 = 0.5106…, so B = 30.7102…° ≈ **30.7°**"]
+- page: worksheets/geometry/trigonometry
+  what: "Example 5: cosine rule side ≈ 7.00 (x² = 49.0087…, slip 14.5)"
+  compute: "math.sqrt(7 ** 2 + 9 ** 2 - 2 * 7 * 9 * math.cos(math.radians(50)))"
+  fmt: ".2f"
+  expect: "7.00"
+  contains: ["= 49 + 81 − 126 × cos 50° = 49.0087…", "x = √49.0087… = 7.0006… ≈ **7.00 cm**", "**Common mistake:** 14.5 cm", "**Common mistake:** 49.0"]
+- page: worksheets/geometry/trigonometry
+  what: "Example 5 slip: adding 2bc cos A"
+  compute: "math.sqrt(7 ** 2 + 9 ** 2 + 2 * 7 * 9 * math.cos(math.radians(50)))"
+  fmt: ".1f"
+  expect: "14.5"
+- page: worksheets/geometry/trigonometry
+  what: "Example 5: cosine rule angle cos⁻¹(94/126) ≈ 41.8"
+  compute: "math.degrees(math.acos((7 ** 2 + 9 ** 2 - 6 ** 2) / (2 * 7 * 9)))"
+  fmt: ".1f"
+  expect: "41.8"
+  contains: ["= 94 ÷ 126 = 0.7460…, so A = cos⁻¹(0.7460…) = 41.7522…° ≈ **41.8°**"]
+- page: worksheets/geometry/trigonometry
+  what: "Example 6: area ½ × 7 × 9 × sin 50° ≈ 24.1 (no ½: 48.3)"
+  compute: "0.5 * 7 * 9 * math.sin(math.radians(50))"
+  fmt: ".1f"
+  expect: "24.1"
+  contains: ["area = ½ × 7 × 9 × sin 50° = 24.1303… ≈ **24.1 cm²**", "**Common mistake:** 48.3 cm²"]
+- page: worksheets/geometry/trigonometry
+  what: "Example 6 slip: 7 × 9 × sin 50°"
+  compute: "7 * 9 * math.sin(math.radians(50))"
+  fmt: ".1f"
+  expect: "48.3"
+- page: worksheets/geometry/trigonometry
+  what: "Example 7: 12 km on 050° then 8 km on 140° → √208 ≈ 14.4 (as vectors)"
+  compute: "math.hypot(12 * math.sin(math.radians(50)) + 8 * math.sin(math.radians(140)), 12 * math.cos(math.radians(50)) + 8 * math.cos(math.radians(140)))"
+  fmt: ".1f"
+  expect: "14.4"
+  contains: ["angle PQR = 230° − 140° = 90°", "PR = √208 = 14.4222… ≈ **14.4 km**", "065° + 180° = **245°**"]
+- page: worksheets/geometry/trigonometry
+  what: "Example 8: ambiguous case sin⁻¹(10 sin 35° ÷ 7) ≈ 55.0, and 180° − it ≈ 125.0"
+  compute: "math.degrees(math.asin(10 * math.sin(math.radians(35)) / 7))"
+  fmt: ".1f"
+  expect: "55.0"
+  contains: ["sin B = 10 × sin 35° ÷ 7 = 0.8193…", "θ₁ = sin⁻¹(0.8193…) = 55.0242…° ≈ **55.0°**", "θ₂ = 180° − θ₁ = 124.9757…° ≈ **125.0°**"]
+- page: worksheets/geometry/trigonometry
+  what: "Example 8: the obtuse angle"
+  compute: "180 - math.degrees(math.asin(10 * math.sin(math.radians(35)) / 7))"
+  fmt: ".1f"
+  expect: "125.0"
