@@ -31,15 +31,15 @@ html.dark .ws-preview--online{--pc-ink:#E8EEF4;--pc-mute:#A9B4BC;--pc-paper:#1e2
 .wpc-t.wpc-out{fill:var(--pc-ink);font-size:11px}
 .wpc-t.wpc-dim{opacity:.55}
 .wpc-rt{fill:none;stroke:#1F2A2E;stroke-width:1.4}
-.wpc-two{display:flex;flex-wrap:wrap;gap:.3em 1.4em}
-.wpc-two .wpc-fig{flex-direction:column;align-items:flex-start}
-.wpc-two .wpc-pie{width:min(100%,150px)}
-.wpc-cap{font-size:.86em;color:var(--pc-ink)}
+.wpc-two{display:flex;gap:.3em .9em;max-width:22em}
+.wpc-two .wpc-fig{flex:1 1 0;min-width:0;flex-direction:column;align-items:flex-start}
+.wpc-two .wpc-pie{width:min(100%,124px)}
+.wpc-cap{font-size:.8em;line-height:1.25;color:var(--pc-ink)}
 
 /* ── key and colour labels ── */
 .wpc-key{display:flex;flex-direction:column;gap:.15em;font-size:.88em}
 .wpc-two+.wpc-key{flex-direction:row;flex-wrap:wrap;gap:.15em .8em;margin-top:.2em}
-.wpc-k,.wpc-sw{font-style:normal;display:inline-flex;align-items:center;gap:.35em;white-space:nowrap}
+.wpc-key i.wpc-k,.wpc-k,.wpc-sw{font-style:normal;display:inline-flex;align-items:center;gap:.35em;white-space:nowrap}
 .wpc-k::before,.wpc-sw::before{content:"";width:.85em;height:.85em;border-radius:.2em;background:var(--f);border:1.5px solid var(--e);flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .wpc-k.wpc-hl{font-weight:700}
 .wpc-sw{font-weight:600}
