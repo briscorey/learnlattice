@@ -34,7 +34,7 @@ guides:
 
 {{< enhanced-timeline >}}
 
-The IB has not yet said how students who are already in MYP 4 or MYP 5 when the new guides arrive will move over, whether gradually or all at once. Until it does, plan Grade 9 and Grade 10 assessment on today's criteria A to D.
+The IB has not yet said how students who are already in MYP 4 or MYP 5 when the new guides arrive will move over, whether gradually or all at once. Until it does, plan MYP 4 and 5 assessment on today's criteria A to D.
 
 ## What's reported to change {#reported}
 
