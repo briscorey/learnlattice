@@ -17,8 +17,8 @@ html.dark .ws-preview--online{--de-m:#FFA472;--de-v:#8CBDEB;--de-d:#C4A3F0;--de-
 .wde-qt{flex:1 1 9em}
 .wde-q>svg{order:2}
 .wde-fig{flex:none;width:7.6em;height:auto;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.wde-cy{width:9em}
-.ws-oq .wde-fig{width:10em}.ws-oq .wde-cy{width:12em}
+.wde-cy{width:10.5em}
+.ws-oq .wde-fig{width:10em}.ws-oq .wde-cy{width:13em}
 .wde-o polygon,.wde-o rect,.wde-fr{stroke:var(--de-ink);stroke-width:1.4;stroke-linejoin:round}
 .wde-fr{fill:var(--c)}.wde-tp{fill:color-mix(in srgb,var(--c) 60%,#fff)}.wde-sd{fill:color-mix(in srgb,var(--c) 75%,#000)}
 .wde-t{font-size:14px;font-weight:800;text-anchor:middle;fill:var(--de-ink);paint-order:stroke;stroke:var(--de-paper);stroke-width:4px;stroke-linejoin:round}
@@ -42,6 +42,7 @@ html.dark .ws-preview--online{--de-m:#FFA472;--de-v:#8CBDEB;--de-d:#C4A3F0;--de-
 .wde-m{display:inline-flex;gap:.3em;align-items:baseline;padding:.12em .45em;border-radius:.45em;border-left:.4em solid var(--c);background:color-mix(in srgb,var(--c) 20%,var(--de-paper));
   -webkit-print-color-adjust:exact;print-color-adjust:exact}
 .wde-m b{font-weight:800}
+.wde-line .wde-m{display:inline;padding:.05em .4em;white-space:nowrap}
 .wde-tu{align-self:center;color:#5C6366;font-weight:700}
 html.dark .ws-preview--online .wde-tu{color:#A9B4BC}
 

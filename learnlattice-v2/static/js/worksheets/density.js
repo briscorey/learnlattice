@@ -30,15 +30,15 @@ function blk(c,ml,vl,u){
 // a cuboid a (across) × b (deep) × h (up), to scale, sides labelled; the mass on a tag
 function cub(c,a,b,h,ml){
   var A=val(a),B=val(b),H=val(h),s=Math.min(100/(A+B*.45),66/(H+B*.45)),w=A*s,d=B*s*.45,hh=H*s,x=14,y=8+(66-hh-d)/2,r=x+w+d+4;
-  return svg(176,128,box(x,y,w,hh,d,c)+tx(x+w/2,y+d+hh+15,dt(a)+' cm','wde-ta')+`<text class="wde-t wde-tb2" x="${r}" y="${y+d/2+hh/2+5}" text-anchor="start">${dt(h)} cm</text>`+
-    `<text class="wde-t wde-tc" x="${x+w+d/2+3}" y="${y+d/2-2}" text-anchor="start">${dt(b)} cm</text>`+tx(88,y+d+hh+34,ml,'wde-tm'));
+  return svg(176,128,box(x,y,w,hh,d,c)+tx(x+w/2,y+d+hh+15,dt(a)+' cm','wde-ta')+`<text class="wde-t wde-tb2" x="${r}" y="${y+d/2+hh/2+5}" style="text-anchor:start">${dt(h)} cm</text>`+
+    `<text class="wde-t wde-tc" x="${x+w+d/2+3}" y="${y+d/2-2}" style="text-anchor:start">${dt(b)} cm</text>`+tx(88,y+d+hh+34,ml,'wde-tm'));
 }
 // two measuring cylinders (0 to 100 ml): water before, water and the object after
 function cyl(a,b,c){
   var one=(x,v,o)=>{var y=114-v;var g='';for(var k=10;k<100;k+=10) g+=`<line class="wde-gr" x1="${x}" y1="${114-k}" x2="${x+(k%50?7:12)}" y2="${114-k}"/>`;
     return `<rect class="wde-wt" x="${x}" y="${y}" width="34" height="${v}"/>`+g+(o?`<path class="wde-o wde-c-${c} wde-fr" d="M${x+8} 112c-3-6 2-13 9-12 7-2 12 4 9 10-2 4-15 5-18 2z"/>`:'')+
-      `<path class="wde-gl" d="M${x-3} 10h3v104h34V10h3"/><line class="wde-mn" x1="${x}" y1="${y}" x2="${x+34}" y2="${y}"/>`+`<text class="wde-t wde-tr" x="${x+38}" y="${y+5}" text-anchor="start">${v} ml</text>`;};
-  return svg(206,124,one(10,a,0)+one(116,b,1)+`<path class="wde-ar" d="M88 64h20m-5-5 5 5-5 5"/>`,'wde-cy');
+      `<path class="wde-gl" d="M${x-3} 10h3v104h34V10h3"/><line class="wde-mn" x1="${x}" y1="${y}" x2="${x+34}" y2="${y}"/>`+`<text class="wde-t wde-tr" x="${x+38}" y="${y+5}" style="text-anchor:start">${v} ml</text>`;};
+  return svg(218,124,one(10,a,0)+one(128,b,1)+`<path class="wde-ar" d="M96 40h22m-5-5 5 5-5 5"/>`,'wde-cy');
 }
 // a beaker of liquid; the object waits above it (st '?'), floats (its density / the liquid's of it under the surface) or sinks
 const LQ={water:['wa','1.00'],ethanol:['et','0.79'],'cooking oil':['oi','0.92'],seawater:['se','1.03'],glycerol:['gy','1.26'],mercury:['hg','13.5']};
