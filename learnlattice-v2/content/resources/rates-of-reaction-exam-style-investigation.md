@@ -2,7 +2,7 @@
 title: "Rates of Reaction: Exam-Style Investigation (Grade 10)"
 date: 2026-12-13
 description: "Exam-style investigation practice for Grade 10 (MYP Year 5) chemistry: design an investigation into temperature and the rate of the magnesium and acid reaction in a virtual lab, then process repeat timings, test the 'doubles every 10 °C' rule and evaluate the method. 50 marks, mark scheme, model answers, Word booklet."
-hook: "Kai's rule of thumb says a reaction goes twice as fast for every 10 °C rise. His magnesium takes 71.1 s to make 20 cm³ of hydrogen at 15 °C and 5.0 s at 55 °C. Is that a doubling every 10 °C, and can a 5-second stopwatch reading be trusted?"
+hook: "Kai's rule of thumb says a reaction goes twice as fast for every 10 °C rise. His magnesium takes 71.1 s to make 20 cm³ of hydrogen at 15 °C and 5.03 s at 55 °C. Is that a doubling every 10 °C, and can a 5-second stopwatch reading be trusted?"
 subjects:
   - "Chemistry"
   - "Science"
@@ -35,7 +35,7 @@ alignment:
     codes: ["6.2", "AO3"]
     syllabus_years: "2026–2028"
   - label: "GCSE"
-    value: "GCSE Chemistry (AQA 8462): rate of reaction, collision theory and the rates required practical (gas volume method)"
+    value: "GCSE Chemistry (AQA 8462): rate of reaction, collision theory and the rates required practical (the gas-volume method from required practical 5)"
     codes: ["4.6.1.1", "4.6.1.2", "4.6.1.3", "Required practical 5"]
   - label: "NGSS"
     value: "Effect of temperature or concentration on reaction rate, explained with particles"
@@ -130,10 +130,10 @@ quick_check:
     q: "Why does a 10 °C rise increase the rate by far more than it increases the collision frequency?"
     a: "Only collisions with at least the activation energy react. A small rise in average energy moves a large extra share of particles past that threshold, so the fraction of successful collisions roughly doubles."
 differentiated:
-  approaching: "Give the research question frame 'How does the temperature of ___ (15 to 55 °C) affect the time taken to collect ___ of hydrogen?' and a variables table with the controlled rows named. In Part B, give the processing table with the 15 °C row done and the axes on the graph grid already labelled."
+  approaching: "Give the research question frame 'How does the temperature of ___ (15 to 55 °C) affect the time taken to collect ___ of hydrogen?' and a variables table with the controlled rows named. In Part 2, give the processing table with the 15 °C row done and the axes on the graph grid already labelled."
   meeting: "Complete Parts A and B as written: a focused question, a hypothesis explained with collisions and activation energy, a full variables table with how each is controlled, a method in the lab, a safety note, then means, rates, the graph, the ratio test, and an evaluation with matched improvements."
   exceeding: "Explain why the overall factor from 15 to 55 °C is 14.1, not 16, using the spread of the repeats and the size of reaction-time error at each temperature. Then explain why the simulation cannot be used to test the doubling rule, and design the extra real data that could."
-timeline: "0–5 min: Read the context and open the lab. | 5–25 min: Part A, Design (20 marks). | 25–55 min: Part B, Process and evaluate (30 marks). | 55–60 min: Check units, the anomaly and every ratio. | Lesson 2 (optional): Run the plan in the virtual lab, then mark with the scheme and redraft one answer."
+timeline: "0–5 min: Read the context and open the lab. | 5–25 min: Part 1, Design (20 marks). | 25–55 min: Part 2, Process and evaluate (30 marks). | 55–60 min: Check units, the anomaly and every ratio. | Lesson 2 (optional): Run the plan in the virtual lab, then mark with the scheme and redraft one answer."
 parent_summary: "Your child is practising the kind of investigation questions found in Grade 10 science exams: planning an experiment on how temperature changes the speed of a reaction, then working with a set of results and judging how far they can be trusted. Ask them why food lasts longer in the fridge."
 journal_prompts:
   - "Where in daily life do people slow reactions down by keeping things cold?"
@@ -158,7 +158,7 @@ eal_unit: "chemical-reactions"
 
 Take two glow sticks. Put one in iced water and one in a cup of warm water for a minute, then turn the lights down. The warm one is clearly brighter. Ask: **"How much faster is the warm one reacting?"** Students guess "a bit". Then tell them a rule of thumb that chemists use: near room temperature, many reactions go about **twice as fast for every 10 °C rise**.
 
-That rule is the claim this task tests. In Part A students design an investigation into it with magnesium and acid in the virtual lab. In Part B they meet a real-looking set of results from Kai, who did the experiment in a school lab, and decide whether his numbers back the rule, and how far his method can be trusted.
+That rule is the claim this task tests. In Part 1 students design an investigation into it with magnesium and acid in the virtual lab. In Part 2 they meet a real-looking set of results from Kai, who did the experiment in a school lab, and decide whether his numbers back the rule, and how far his method can be trusted.
 
 ---
 
@@ -184,7 +184,7 @@ That rule is the claim this task tests. In Part A students design an investigati
 <div class="tm-phase">
   <span class="tm-phase-time">5–25 min</span>
   <div class="tm-phase-body">
-    <div class="tm-phase-title">Part A: Design</div>
+    <div class="tm-phase-title">Part 1: Design</div>
     <p>Individual and silent if this is exam practice. Students may use the lab to try their method; remind them the marks are for the plan, not the lab results.</p>
   </div>
 </div>
@@ -192,7 +192,7 @@ That rule is the claim this task tests. In Part A students design an investigati
 <div class="tm-phase">
   <span class="tm-phase-time">25–60 min</span>
   <div class="tm-phase-body">
-    <div class="tm-phase-title">Part B: Process and evaluate</div>
+    <div class="tm-phase-title">Part 2: Process and evaluate</div>
     <p>Kai's data, the graph and the evaluation. That is about 70 seconds per mark (60 minutes for 50 marks), the pace of a two-hour, 100-mark paper. Collect the scripts and mark with the scheme, or swap and peer-mark with the model answers.</p>
   </div>
 </div>
@@ -223,7 +223,7 @@ That rule is the claim this task tests. In Part A students design an investigati
 
 ## Why This Task Works
 
-In the on-screen MYP Year 5 science exams, half of the marks go to investigation skills: designing an investigation and processing data from one that someone else carried out, sometimes through a simulation. This task practises both halves on one reaction. Part A asks for a full design with the lab as the equipment, including the decision that matters most: an acid weak enough to give times that can be measured at 55 °C. Part B gives a realistic data set with repeats, scatter and one anomaly, and a precise, quantitative hypothesis that the data nearly, but not perfectly, support. The strongest evaluations come from the numbers: reaction time is 4% of the 55 °C reading but 0.3% of the 15 °C one, and the lab itself was built on the rule being tested.
+In the on-screen MYP Year 5 science exams, half of the marks go to investigation skills: designing an investigation and processing data from one that someone else carried out, sometimes through a simulation. This task practises both halves on one reaction. Part 1 asks for a full design with the lab as the equipment, including the decision that matters most: an acid weak enough to give times that can be measured at 55 °C. Part 2 gives a realistic data set with repeats, scatter and one anomaly, and a precise, quantitative hypothesis that the data nearly, but not perfectly, support. The strongest evaluations come from the numbers: reaction time is 4% of the 55 °C reading but 0.3% of the 15 °C one, and the lab itself was built on the rule being tested.
 
 {{< lab-dials lab="reaction-rates" >}}
 
@@ -255,7 +255,7 @@ html.dark .rx-steps b{color:color-mix(in srgb,var(--c) 55%,#fff)}
 
 ## Student Task Sheet
 
-**Exam-style investigation, for MYP Year 5 (Grade 10) sciences.** Part A practises Criterion B (Inquiring and designing) and Part B (B1 and B2) practises Criterion C (Processing and evaluating). Total: **50 marks**. Suggested time: **60 minutes**. Show your working, give units, and use the virtual lab whenever the task tells you to.
+**Exam-style investigation, for MYP Year 5 (Grade 10) sciences.** Part 1 practises Criterion B (Inquiring and designing) and Part 2 (sections 2a and 2b) practises Criterion C (Processing and evaluating). Total: **50 marks**. Suggested time: **60 minutes**. Show your working, give units, and use the virtual lab whenever the task tells you to.
 
 ### The Context
 
@@ -281,14 +281,14 @@ The lab shows a stopwatch and the volume of hydrogen in the syringe (to the near
 
 | Step | Settings | Open the lab |
 |---|---|---|
-| 1. Explore (Part A) | 2.0 mol/dm³, 55 °C, ribbon | [Open: 2.0 mol/dm³ at 55 °C](/labs/reaction-rates/?lab=%7B%22conc%22%3A%222.0%22%2C%22temp%22%3A55%2C%22form%22%3A%22ribbon%22%7D) |
-| 2. Try your plan (Part A) | 0.5 mol/dm³, 25 °C, ribbon | [Open: 0.5 mol/dm³ at 25 °C](/labs/reaction-rates/?lab=%7B%22conc%22%3A%220.5%22%2C%22temp%22%3A25%2C%22form%22%3A%22ribbon%22%7D) |
-| 3. Check Kai's data (Part B) | 0.5 mol/dm³, 35 °C, ribbon | [Open: 0.5 mol/dm³ at 35 °C](/labs/reaction-rates/?lab=%7B%22conc%22%3A%220.5%22%2C%22temp%22%3A35%2C%22form%22%3A%22ribbon%22%7D) |
-| 4. Extension (Part B) | 1.0 mol/dm³, 35 °C, ribbon | [Open: 1.0 mol/dm³ at 35 °C](/labs/reaction-rates/?lab=%7B%22conc%22%3A%221.0%22%2C%22temp%22%3A35%2C%22form%22%3A%22ribbon%22%7D) |
+| 1. Explore (Part 1) | 2.0 mol/dm³, 55 °C, ribbon | [Open: 2.0 mol/dm³ at 55 °C](/labs/reaction-rates/?lab=%7B%22conc%22%3A%222.0%22%2C%22temp%22%3A55%2C%22form%22%3A%22ribbon%22%7D) |
+| 2. Try your plan (Part 1) | 0.5 mol/dm³, 25 °C, ribbon | [Open: 0.5 mol/dm³ at 25 °C](/labs/reaction-rates/?lab=%7B%22conc%22%3A%220.5%22%2C%22temp%22%3A25%2C%22form%22%3A%22ribbon%22%7D) |
+| 3. Check Kai's data (Part 2) | 0.5 mol/dm³, 35 °C, ribbon | [Open: 0.5 mol/dm³ at 35 °C](/labs/reaction-rates/?lab=%7B%22conc%22%3A%220.5%22%2C%22temp%22%3A35%2C%22form%22%3A%22ribbon%22%7D) |
+| 4. Extension (Part 2) | 1.0 mol/dm³, 35 °C, ribbon | [Open: 1.0 mol/dm³ at 35 °C](/labs/reaction-rates/?lab=%7B%22conc%22%3A%221.0%22%2C%22temp%22%3A35%2C%22form%22%3A%22ribbon%22%7D) |
 
 On paper: open the lab at learnlattice.org/labs/reaction-rates/ and set the three controls to the values in the Settings column.
 
-### Part A: Design (Criterion B, 20 marks)
+### Part 1: Design (Criterion B, 20 marks)
 
 Open the lab with **Step 1** and press Start. Watch how quickly the syringe fills.
 
@@ -322,14 +322,14 @@ Kai carried out the investigation in a real school lab. He used 0.050 g of magne
 
 *The data are illustrative: they behave like real class results, including one reading that went wrong.*
 
-### Part B1: Process and Interpret (Criterion C, 16 marks)
+### Part 2a: Process and Interpret (Criterion C, 16 marks)
 
 7. Identify the anomaly in Table 1. Explain how you know, and suggest one possible cause. [2 marks]
 8. Calculate the mean time at each temperature (leave out the anomaly), and the mean rate of reaction in cm³/s as 20 ÷ mean time. Present your results in a new table with units in the headings, to 3 significant figures. [4 marks]
 9. Plot a graph of mean rate (y-axis) against temperature (x-axis) on the graph grid. Choose sensible scales and draw a smooth curve of best fit. [4 marks]
 10. Describe the trend shown by your graph. Use values from your table. [2 marks]
 11. Explain the trend using collision theory. Your answer should explain why a 10 °C rise has such a large effect on the rate. [4 marks]
-### Part B2: Evaluate (Criterion C, 14 marks)
+### Part 2b: Evaluate (Criterion C, 14 marks)
 
 12. Evaluate Kai's hypothesis. Calculate the ratio of the rates for each 10 °C step, and the overall ratio from 15 °C to 55 °C, and compare them with what the hypothesis predicts. [4 marks]
 13. Open the lab with **Step 3** and find the time the syringe takes to reach 20 cm³. Compare it with Kai's mean at 35 °C. Explain why the lab gives the same time on every repeat, and why this means the lab cannot test Kai's hypothesis. [2 marks]
@@ -340,7 +340,7 @@ Kai carried out the investigation in a real school lab. He used 0.050 g of magne
 
 Each part is marked out of its marks, then your teacher finds the level (0 to 8) that best fits your work as a whole. The descriptions are LearnLattice's own wording for the Year 5 strands, written for this task; they are not the official assessment criteria.
 
-| Level | Criterion B: Design (Part A) |
+| Level | Criterion B: Design (Part 1) |
 |---|---|
 | 0 | No part of the design reaches level 1–2. |
 | 1–2 | Names the temperature and the gas, with a hypothesis that only says "hotter is faster". Some variables named but not how to control them. A method with gaps that another student could not follow. |
@@ -348,7 +348,7 @@ Each part is marked out of its marks, then your teacher finds the level (0 to 8)
 | 5–6 | A focused question with the range. The hypothesis predicts a doubling and is explained with collisions and energy. Three or more controls with how and why. Concentration, range and repeats chosen with reasons. A complete, safe method in the lab, with the rate calculated. |
 | 7–8 | Everything at 5–6, with correct reasoning about activation energy (a larger fraction of successful collisions, not only more collisions). Choices justified from the lab (the 2.0 mol/dm³ run is over in about a second). A logical method that someone else could repeat exactly, with a results table and a matched safety note. |
 
-| Level | Criterion C: Process and evaluate (Part B) |
+| Level | Criterion C: Process and evaluate (Part 2) |
 |---|---|
 | 0 | No part of the processing reaches level 1–2. |
 | 1–2 | Some means calculated. A graph or a trend statement ("faster when hotter") with little use of the data. The hypothesis is called right or wrong with no numbers. |
@@ -358,7 +358,7 @@ Each part is marked out of its marks, then your teacher finds the level (0 to 8)
 
 ## Marking Guide
 
-Mark each question with the points below, then use the totals as a guide to the level, with best fit deciding. LearnLattice's guide for this task: Part A, 1–4 marks is about level 1–2, 5–9 about 3–4, 10–14 about 5–6 and 15–20 about 7–8. Part B, 1–7 marks is about level 1–2, 8–15 about 3–4, 16–23 about 5–6 and 24–30 about 7–8. These are not IB grade boundaries. Accept rates within 0.01 cm³/s and ratios within 0.03 of the key when students round differently.
+Mark each question with the points below, then use the totals as a guide to the level, with best fit deciding. LearnLattice's guide for this task: Part 1, 1–4 marks is about level 1–2, 5–9 about 3–4, 10–14 about 5–6 and 15–20 about 7–8. Part 2, 1–7 marks is about level 1–2, 8–15 about 3–4, 16–23 about 5–6 and 24–30 about 7–8. These are not IB grade boundaries. Accept rates within 0.01 cm³/s and ratios within 0.03 of the key when students round differently.
 
 ### Answer key: processed data
 
@@ -369,12 +369,12 @@ The anomaly (35 °C, trial 2, 24.9 s) is left out, so the 35 °C mean uses two r
 | 15 | 71.1 | 0.281 | – |
 | 25 | 36.7 | 0.544 | 1.94 |
 | 35 | 18.6 | 1.08 | 1.97 |
-| 45 | 9.6 | 2.08 | 1.94 |
-| 55 | 5.0 | 3.97 | 1.91 |
+| 45 | 9.60 | 2.08 | 1.94 |
+| 55 | 5.03 | 3.97 | 1.91 |
 
-Worked examples: 15 °C, (72.4 + 69.8 + 71.1) ÷ 3 = 71.1 s and 20 ÷ 71.1 = 0.281 cm³/s. 35 °C, (18.3 + 18.9) ÷ 2 = 18.6 s and 20 ÷ 18.6 = 1.08 cm³/s. Each ratio is the slower time divided by the faster one (the same as the faster rate divided by the slower rate): 71.1 ÷ 36.7 = 1.94. Overall, 71.1 ÷ 5.0 = 14.1, against 2 × 2 × 2 × 2 = 16 for a doubling every 10 °C. With the anomaly included, the 35 °C mean would be 20.7 s and the rate 0.966 cm³/s, a point well below the curve.
+Worked examples: 15 °C, (72.4 + 69.8 + 71.1) ÷ 3 = 71.1 s and 20 ÷ 71.1 = 0.281 cm³/s. 35 °C, (18.3 + 18.9) ÷ 2 = 18.6 s and 20 ÷ 18.6 = 1.08 cm³/s. Each ratio is the slower time divided by the faster one (the same as the faster rate divided by the slower rate): 71.1 ÷ 36.7 = 1.94. Overall, 71.1 ÷ 5.03 = 14.1, against 2 × 2 × 2 × 2 = 16 for a doubling every 10 °C. With the anomaly included, the 35 °C mean would be 20.7 s and the rate 0.966 cm³/s, a point well below the curve.
 
-### Part A: Design (20 marks)
+### Part 1: Design (20 marks)
 
 1. **[2]** One mark for the independent variable with its range (temperature of the acid, 15 to 55 °C); one for the measured dependent variable (time to collect 20 cm³ of hydrogen, or the rate) and the reaction. Example: "How does the temperature of 0.5 mol/dm³ hydrochloric acid, from 15 to 55 °C, affect the time taken for 0.050 g of magnesium ribbon to produce 20 cm³ of hydrogen?"
 2. **[4]** One for a testable, quantitative prediction (the rate doubles, so the time halves, for each 10 °C rise). One for particles moving faster with more kinetic energy. One for more frequent collisions. One for a greater fraction of collisions having at least the activation energy, so more successful collisions per second. A hypothesis that only says "hotter is faster" can earn at most 2.
@@ -383,7 +383,7 @@ Worked examples: 15 °C, (72.4 + 69.8 + 71.1) ÷ 3 = 71.1 s and 20 ÷ 71.1 = 0.2
 5. **[4]** One for the settings (0.5 mol/dm³, ribbon, each temperature). One for the reading and when (start the run, note the time when the syringe reads 20 cm³; or record every 10 s and read the time from a graph). One for the rate (20 ÷ time, in cm³/s). One for a results table with temperature and three trial columns, with units in the headings.
 6. **[2]** One for each hazard with a matched control: hydrochloric acid irritates eyes and cuts (eye protection, wipe up spills); hydrogen is flammable (no flames nearby, work in a ventilated room); hot water in the bath can scald at 55 °C (use a thermostatic water bath, not a Bunsen burner, and handle warm flasks with care); magnesium is flammable (keep it away from flames).
 
-### Part B: Process and evaluate (30 marks: B1 16, B2 14)
+### Part 2: Process and evaluate (30 marks: 2a 16, 2b 14)
 
 7. **[2]** One for 24.9 s at 35 °C (trial 2), because the other two trials are 18.3 and 18.9 s, and every other set of repeats is within 2.6 s of itself. One for a plausible cause: the ribbon was not cleaned so the oxide layer slowed the start, the acid had cooled before the run, the bung leaked, or the stopwatch was stopped late.
 8. **[4]** One for leaving out the anomaly. One for correct means. One for correct rates in cm³/s. One for a table with headings and units and consistent 3 significant figures. See the answer key.
@@ -392,32 +392,32 @@ Worked examples: 15 °C, (72.4 + 69.8 + 71.1) ÷ 3 = 71.1 s and 20 ÷ 71.1 = 0.2
 11. **[4]** One for faster-moving particles with more kinetic energy. One for more frequent collisions. One for the greater proportion of collisions with energy at least equal to the activation energy. One for linking these to more successful collisions per second, and for saying the energy effect is much larger than the collision-frequency effect (a 10 °C rise raises the collision frequency by only about 2%).
 12. **[4]** One for the four ratios (1.94, 1.97, 1.94, 1.91). One for the overall ratio, 14.1, against 16 predicted. One for a judgement: the hypothesis is broadly supported, since every step is close to 2. One for a limit: every ratio is slightly below 2 and the shortfall adds up to about 12% over 40 °C, so the rule describes this reaction approximately, not exactly; the lowest ratio is at the highest temperature, where the times are shortest and least precise.
 13. **[2]** One for the lab reading: about 18 s, close to Kai's 18.6 s mean (Kai's real reaction is slightly slower). One for the reason: the lab is a model with no random error, so every repeat is the same; its notes say it was built on the rule that the rate doubles every 10 °C, so it will always show a doubling and cannot test that rule. Only real measurements can.
-14. **[4]** Strengths (up to one mark): three repeats, five temperatures over 40 °C, only temperature changed, mostly small spreads. Weaknesses (up to three marks, each with its size): human reaction time of about 0.2 s is about 4% of the 5.0 s reading at 55 °C but only 0.3% of the 71.1 s reading at 15 °C, which fits the largest spread (0.7 s, 14%) being at 55 °C; the acid cools towards room temperature while it is poured and as the reaction runs, most at 55 °C, so the true temperature is lower than recorded and the rate lower than expected; the end point of 20 cm³ is judged by eye on a moving plunger; the plunger can stick, adding a delay; the reaction itself releases a little heat.
+14. **[4]** Strengths (up to one mark): three repeats, five temperatures over 40 °C, only temperature changed, mostly small spreads. Weaknesses (up to three marks, each with its size): human reaction time of about 0.2 s is about 4% of the 5.03 s reading at 55 °C but only 0.3% of the 71.1 s reading at 15 °C, which fits the largest relative spread (0.7 s, 14%) being at 55 °C; the acid cools towards room temperature while it is poured and as the reaction runs, most at 55 °C, so the true temperature is lower than recorded and the rate lower than expected; the end point of 20 cm³ is judged by eye on a moving plunger; the plunger can stick, adding a delay; the reaction itself releases a little heat.
 15. **[4]** Up to two marks for improvements, each with the weakness it fixes: use a longer end point at high temperatures (for example 30 cm³), or a data logger with a pressure or gas sensor, so reaction time matters less; keep the flask in the water bath during the reaction and record the temperature at the start and end of each run, using the mean; take five repeats at 45 and 55 °C, where the spread is largest. Up to two marks for an extension with a reason: repeat at 1.0 mol/dm³ (Step 4) to see whether the doubling depends on concentration; add 5 °C steps to see the shape of the curve more clearly; plot the full volume against time curve at each temperature and compare initial rates from tangents; test a different reaction to see whether the rule is general.
 
 ### Model response at level 3–4 (both parts)
 
-> **Part A.** How does temperature affect how fast magnesium reacts with acid? I think that if the temperature goes up, the reaction will be faster, because the particles move faster and collide more often. I will change the temperature from 15 to 55 °C. I will measure the time to get 20 cm³ of gas. I will keep the same mass of magnesium, the same acid and the same volume of acid. I will use 0.5 mol/dm³ acid because it is slower. In the lab I will set the temperature, press Start and time how long it takes to get to 20 cm³. Then I will do the next temperature. Safety: wear goggles because acid is harmful.
+> **Part 1.** How does temperature affect how fast magnesium reacts with acid? I think that if the temperature goes up, the reaction will be faster, because the particles move faster and collide more often. I will change the temperature from 15 to 55 °C. I will measure the time to get 20 cm³ of gas. I will keep the same mass of magnesium, the same acid and the same volume of acid. I will use 0.5 mol/dm³ acid because it is slower. In the lab I will set the temperature, press Start and time how long it takes to get to 20 cm³. Then I will do the next temperature. Safety: wear goggles because acid is harmful.
 >
-> **Part B.** The anomaly is 24.9 s because it is bigger than the others. Means: 71.1, 36.7, 18.6, 9.6 and 5.0 s. Rates: 0.281, 0.544, 1.08, 2.08 and 3.97 cm³/s. The graph is a curve going up. As the temperature increases the rate increases, from 0.281 at 15 °C to 3.97 at 55 °C. This is because particles have more energy and collide more often. The hypothesis is right because the rate goes from 0.544 to 1.08, which is about double. The method was good because there were three repeats. It could be improved by using a data logger.
+> **Part 2.** The anomaly is 24.9 s because it is bigger than the others. Means: 71.1, 36.7, 18.6, 9.60 and 5.03 s. Rates: 0.281, 0.544, 1.08, 2.08 and 3.97 cm³/s. The graph is a curve going up. As the temperature increases the rate increases, from 0.281 at 15 °C to 3.97 at 55 °C. This is because particles have more energy and collide more often. The hypothesis is right because the rate goes from 0.544 to 1.08, which is about double. The method was good because there were three repeats. It could be improved by using a data logger.
 
-**Why this level:** the processing is correct and the trend is described with values, so Part B reaches level 3–4. The design names the right variables and a safe method, but the question has no range, the controls say what but not how, the choice of 0.5 mol/dm³ is not justified from the lab, and the hypothesis is not quantitative. In Part B, only one ratio is tested, activation energy is missing, and the method is evaluated without the size of any error. **What would lift it:** a hypothesis that predicts a doubling and uses activation energy; every ratio; reaction time compared at 15 and 55 °C.
+**Why this level:** the processing is correct and the trend is described with values, so Part 2 reaches level 3–4. The design names the right variables and a safe method, but the question has no range, the controls say what but not how, the choice of 0.5 mol/dm³ is not justified from the lab, and the hypothesis is not quantitative. In Part 2, only one ratio is tested, activation energy is missing, and the method is evaluated without the size of any error. **What would lift it:** a hypothesis that predicts a doubling and uses activation energy; every ratio; reaction time compared at 15 and 55 °C.
 
 ### Model response at level 7–8 (both parts)
 
-> **Part A.** *Research question:* How does the temperature of 25 cm³ of 0.5 mol/dm³ hydrochloric acid (15, 25, 35, 45 and 55 °C) affect the time for 0.050 g of magnesium ribbon to produce 20 cm³ of hydrogen, and so the rate?
+> **Part 1.** *Research question:* How does the temperature of 25 cm³ of 0.5 mol/dm³ hydrochloric acid (15, 25, 35, 45 and 55 °C) affect the time for 0.050 g of magnesium ribbon to produce 20 cm³ of hydrogen, and so the rate?
 >
 > *Hypothesis:* If the temperature rises by 10 °C, the rate will double, so the time will halve. At a higher temperature the particles have more kinetic energy, so they collide a little more often, but more importantly a much larger fraction of the collisions have at least the activation energy. More successful collisions per second means a faster reaction.
 >
 > *Variables:* Independent: acid temperature, set in the lab (or with a water bath, checked by a thermometer in the flask). Dependent: time for the syringe to reach 20 cm³, giving rate = 20 ÷ time in cm³/s. Controlled: 0.050 g of ribbon from one roll, cleaned (surface area and the oxide layer change the rate); 25 cm³ of 0.5 mol/dm³ acid from one bottle, by measuring cylinder (concentration changes the collision frequency); the same 20 cm³ end point, flask and syringe.
 >
-> *Choices:* In the lab, 2.0 mol/dm³ at 55 °C reaches 20 cm³ in about 1 s, which I could not time. At 0.5 mol/dm³ the fastest run (55 °C) is about 5 s and the slowest (15 °C) just over a minute, so every run can be timed and nothing takes too long. Five temperatures at 10 °C steps let me test the doubling four times. In a real lab I would do three repeats to find anomalies and use means.
+> *Choices:* In the lab, 2.0 mol/dm³ at 55 °C reaches 20 cm³ in about 1 s, which I could not time. At 0.5 mol/dm³ the fastest run (55 °C) is about 5 s and the slowest (15 °C) a little over a minute, so every run can be timed and nothing takes too long. Five temperatures at 10 °C steps let me test the doubling four times. In a real lab I would do three repeats to find anomalies and use means.
 >
 > *Method:* (1) Open the lab at 0.5 mol/dm³, ribbon, 15 °C. (2) Press Start. (3) Press Pause when the syringe reads 20 cm³ and record the time; or record every 10 s and read the time from the graph. (4) Reset and repeat. (5) Repeat for 25, 35, 45 and 55 °C. (6) Rate = 20 ÷ mean time. Table: temperature (°C), trial 1, 2, 3 (s), mean time (s), rate (cm³/s).
 >
 > *Safety (real version):* acid irritates eyes, so wear eye protection; hydrogen is flammable, so no flames near the apparatus; warm the acid in a thermostatic water bath, not over a Bunsen, and handle the 55 °C flask with care.
 >
-> **Part B.** 24.9 s (35 °C, trial 2) is an anomaly: the other trials are 18.3 and 18.9 s; perhaps the ribbon still had oxide on it. Mean times 71.1, 36.7, 18.6, 9.6, 5.0 s; rates 0.281, 0.544, 1.08, 2.08, 3.97 cm³/s. The curve gets steeper as the temperature rises. The ratios for each 10 °C step are 1.94, 1.97, 1.94 and 1.91, so each step is close to doubling and the hypothesis is broadly supported. But every ratio is below 2, and over 40 °C they compound to 14.1, not 16: the rule is an approximation for this reaction. The lowest ratio is at 55 °C, where the time is only 5.0 s. A reaction time of about 0.2 s is 4% of that, but 0.3% of the 71.1 s run, and the spread at 55 °C (0.7 s) is the largest relative spread in the table. The hot acid also cools while it is poured and reacting, so the real temperature was probably a little under 55 °C, which also lowers that ratio.
+> **Part 2.** 24.9 s (35 °C, trial 2) is an anomaly: the other trials are 18.3 and 18.9 s; perhaps the ribbon still had oxide on it. Mean times 71.1, 36.7, 18.6, 9.60, 5.03 s; rates 0.281, 0.544, 1.08, 2.08, 3.97 cm³/s. The curve gets steeper as the temperature rises. The ratios for each 10 °C step are 1.94, 1.97, 1.94 and 1.91, so each step is close to doubling and the hypothesis is broadly supported. But every ratio is below 2, and over 40 °C they compound to 14.1, not 16: the rule is an approximation for this reaction. The lowest ratio is at 55 °C, where the time is only 5.03 s. A reaction time of about 0.2 s is 4% of that, but 0.3% of the 71.1 s run, and the spread at 55 °C (0.7 s) is the largest relative spread in the table. The hot acid also cools while it is poured and reacting, so the real temperature was probably a little under 55 °C, which also lowers that ratio.
 >
 > Collision theory: a 10 °C rise increases the collision frequency by only about 2%, so most of the doubling comes from the larger fraction of collisions with at least the activation energy.
 >
@@ -425,9 +425,9 @@ Worked examples: 15 °C, (72.4 + 69.8 + 71.1) ÷ 3 = 71.1 s and 20 ÷ 71.1 = 0.2
 
 **Why this level:** a focused question with the full range; a quantitative hypothesis explained with activation energy; controls with how and why; choices justified with evidence from the lab; a method another student could repeat; the anomaly handled; every ratio and the overall factor used to judge the hypothesis and its limits; errors judged by their size; the simulation's limits explained; improvements matched to weaknesses.
 
-### Sample response at level 5–6 (Part B)
+### Sample response at level 5–6 (Part 2)
 
-> 24.9 s is the anomaly because the other two times at 35 °C are 18.3 and 18.9 s. Means: 71.1, 36.7, 18.6, 9.6 and 5.0 s; rates: 0.281, 0.544, 1.08, 2.08 and 3.97 cm³/s. The rate rises more and more steeply as the temperature goes up. From 25 to 35 °C the time falls from 36.7 to 18.6 s, which is 1.97 times faster, and from 45 to 55 °C it is 1.91 times faster, so the rate nearly doubles every 10 °C and the hypothesis is supported. At a higher temperature the particles have more energy, so they collide more often and more of the collisions have the activation energy. At 55 °C the time is only 5.0 s, so the reaction time on the stopwatch makes a big difference; a data logger would fix this. The lab gave about 18 s at 35 °C, close to Kai's mean.
+> 24.9 s is the anomaly because the other two times at 35 °C are 18.3 and 18.9 s. Means: 71.1, 36.7, 18.6, 9.60 and 5.03 s; rates: 0.281, 0.544, 1.08, 2.08 and 3.97 cm³/s. The rate rises more and more steeply as the temperature goes up. From 25 to 35 °C the time falls from 36.7 to 18.6 s, which is 1.97 times faster, and from 45 to 55 °C it is 1.91 times faster, so the rate nearly doubles every 10 °C and the hypothesis is supported. At a higher temperature the particles have more energy, so they collide more often and more of the collisions have the activation energy. At 55 °C the time is only about 5 s, so the reaction time on the stopwatch makes a big difference; a data logger would fix this. The lab gave about 18 s at 35 °C, close to Kai's mean.
 
 **Why this level (about 20 of 30):** the anomaly is handled, the processing is correct, the hypothesis is tested with two ratios and activation energy is used, and one weakness is matched with an improvement. **What would lift it:** every ratio and the overall factor of 14.1 against 16; the size of reaction-time error at 15 and 55 °C; heat loss from the hot acid; why the lab cannot test a rule it was built on; an extension.
 
@@ -445,7 +445,7 @@ Worked examples: 15 °C, (72.4 + 69.8 + 71.1) ÷ 3 = 71.1 s and 20 ÷ 71.1 = 0.2
 
 ## Teaching Notes
 
-**Exam practice or lesson.** As exam practice, give 60 minutes, closed book, with the lab open. As a lesson, run Part A in pairs with the lab, then Part B individually, and mark Part B with the scheme. The marks (20 for design, 30 for processing) make 50, about half of a two-hour science paper, matching the weight that investigation skills carry in the on-screen exams.
+**Exam practice or lesson.** As exam practice, give 60 minutes, closed book, with the lab open. As a lesson, run Part 1 in pairs with the lab, then Part 2 individually, and mark Part 2 with the scheme. The marks (20 for design, 30 for processing) make 50, about half of a two-hour science paper, matching the weight that investigation skills carry in the on-screen exams.
 
 **About the data.** Kai's times come from the lab's own model (0.050 g of magnesium, 25 cm³ of 0.5 mol/dm³ acid, rate doubling for every 10 °C) with realistic scatter of a few per cent, a slight loss of heat at 45 and 55 °C (those runs behave as if up to about 1.5 °C cooler), a little warming of the 15 °C acid, and one planted anomaly. The model alone gives about 73, 37, 18, 9.2 and 4.6 s. The doubling rule is consistent with an activation energy of about 50 kJ/mol near room temperature; real magnesium and acid will not follow it exactly.
 

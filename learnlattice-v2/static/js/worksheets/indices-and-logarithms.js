@@ -130,12 +130,13 @@ function make(z){
     G('l','the log is the power',`${la} asks: ${b5} to what power makes ${z.c===10&&z.j<0?la.slice(4):nh(x5)}?`);
     if(z.m>1){st.push(row('b','same base',`${b5} = ${Pw(z.c,z.m)} and ${nh(x5)} = ${Pw(z.c,z.j)}`),
       row('p','match the powers',`(${Pw(z.c,z.m)})${S(V('y'))} = ${Pw(z.c,z.j)}, so ${z.m}${V('y')} = ${dn(z.j)} and ${V('y')} = ${nh(A)}`));}
-    else G('b','check',`${Pw(b5,z.j)} = ${nh(x5)}`+(z.j<0?' <small>(a negative power: one over)</small>':''));
+    else G('b','check',`${b5+S(z.j)} = ${nh(x5)}`+(z.j<0?' <small>(a negative power: one over)</small>':''));
     ah=nh(A);st.push(fin(`${la} = ${ah}`));Object.assign(q,{b:b5,x:x5});}
   else if(k==='lc'||k==='le'){var b6=z.b,t=z.t.map(u=>[F(u[0]),u[1]]),Rr=[1,1],ok=1,pre=[];
     t.forEach(u=>{var v=rp(u[1],ab(u[0][0])===u[0][0]?u[0]:X.neg(u[0]));if(!v){ok=0;return;}pre.push([u[0][0]<0?-1:1,v,u]);Rr=u[0][0]<0?X.div(Rr,v):X.mul(Rr,v);});
     if(!ok||Rr[1]!==1||Rr[0]<2) return null;var lb=Math.round(Math.log(Rr[0])/Math.log(b6)),isP=b6**lb===Rr[0];
-    if(k==='le'?!isP||lb<1:isP||t.some(u=>u[1]===Rr[0])) return null;
+    // two terms with the same number (log 3 + log 3) is the power law in disguise: not this question
+    if((k==='le'?!isP||lb<1:isP||t.some(u=>u[1]===Rr[0]))||new Set(t.map(u=>u[1])).size<t.length) return null;
     const co=c=>{c=X.abs(c);return X.eq(c,[1,1])?'':X.eq(c,[1,2])?'½ ':ft(c)+' ';};
     var expr=t.map((u,i)=>(i?(u[0][0]<0?` ${M} `:' + '):u[0][0]<0?M:'')+co(u[0])+LG(b6)+' '+u[1]).join('');
     h=k==='lc'?`Write ${expr} as a single logarithm.`:`Evaluate ${expr}.`;
@@ -144,7 +145,7 @@ function make(z){
     pre.slice(1).forEach(p=>{var nx=p[0]<0?X.div(cur,p[1]):X.mul(cur,p[1]);if(nx[1]!==1) ok=0;
       G(p[0]<0?'d':'m',p[0]<0?'quotient law':'product law',`${LG(b6)} ${nh(cur)} ${p[0]<0?M:'+'} ${LG(b6)} ${nh(p[1])} = ${LG(b6)}(${nh(cur)} ${p[0]<0?'÷':'×'} ${nh(p[1])}) = ${LG(b6)} ${nh(nx)}`);cur=nx;});
     if(!ok) return null;
-    if(k==='le'){G('l','the log is the power',`${LG(b6)} ${Rr[0]} = ${lb} because ${Pw(b6,lb)} = ${Rr[0]}`);A=F(lb);ans='num';ah=''+lb;}
+    if(k==='le'){G('l','the log is the power',`${LG(b6)} ${Rr[0]} = ${lb} because ${b6+S(lb)} = ${Rr[0]}`);A=F(lb);ans='num';ah=''+lb;}
     else{A=Rr;ans='log';ah=`${LG(b6)} ${Rr[0]}`;}
     Object.assign(q,{b:b6,t});}
   else if(k==='lx'){var e7=z.e,ls=OK(e7),up=ls.filter(x=>e7[x][0]>0),lo=ls.filter(x=>e7[x][0]<0);if(!up.length) return null;

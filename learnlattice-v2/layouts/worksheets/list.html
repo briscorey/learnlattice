@@ -15,6 +15,9 @@
 {{- $other := partial "worksheets/subject.html" $sub.other -}}
 {{- $branches := partial "worksheets/branches.html" $sub.key -}}
 {{- $all := partial "worksheets/skills.html" $sub.key -}}
+{{- /* every icon this hub shows, drawn once in a hidden sprite; the rows, tiles and shelf chips <use> it */ -}}
+{{- $ids := slice "number" }}{{ range $branches }}{{ $ids = $ids | append .icon }}{{ end }}{{ range $all }}{{ with .icon }}{{ $ids = $ids | append . }}{{ end }}{{ end -}}
+{{ partial "worksheets/icon.html" (dict "sprite" $ids) }}
 {{- $live := where $all "status" "live" -}}
 <div class="mh ws wsf-page {{ if $sci }}wsf-page--sci b-science{{ else }}b-algebra{{ end }}">
 <div class="ws-wrap">
@@ -49,7 +52,7 @@
         {{- $b := partial "worksheets/branch-of.html" .branch }}
         <li class="wsf-row b-{{ $b.key }}" data-wsf-item data-g="{{ partial "worksheets/grade-list.html" .grades }}" data-s="{{ lower (delimit (slice .title (.job | default "") (.topic | default "") $b.name .sample .blurb (delimit (.levels | default slice) " ")) " ") }}" hidden>
           {{- if eq .status "live" }}<a href="{{ .url }}">{{ else }}<span class="wsf-soon">{{ end }}
-          <span class="wsf-ic">{{ partial "worksheets/icon.html" (dict "id" .icon "fallback" $b.icon) }}</span>
+          <span class="wsf-ic">{{ partial "worksheets/icon.html" (dict "id" .icon "fallback" $b.icon "use" true) }}</span>
           <span class="wsf-rt"><b>{{ .title }}</b><small>{{ with .job }}{{ . | strings.FirstUpper }}{{ end }}</small></span>
           <span class="wsf-rm"><span class="wsf-br">{{ $b.short }}</span><span class="wsf-gr">{{ .grades }}</span>{{ if ne .status "live" }}<span class="wsf-cs">coming soon</span>{{ end }}</span>
           {{- if eq .status "live" }}</a>{{ else }}</span>{{ end }}
@@ -71,7 +74,7 @@
       {{- $n := partialCached "worksheets/branch-count.html" . .name }}
       <a class="wsf-tile b-{{ .key }}{{ with .art }} wsf-tile--art{{ end }}" href="{{ .url }}" data-wsf-tab="{{ .dir }}">
         {{- with .art }}<span class="wsf-tile-spot">{{ partial "art-use.html" (dict "name" . "page" $) }}</span>
-        {{- else }}<span class="wsf-tile-art" aria-hidden="true">{{ partial "worksheets/icon.html" (dict "id" .icon) }}</span>{{ end }}
+        {{- else }}<span class="wsf-tile-art" aria-hidden="true">{{ partial "worksheets/icon.html" (dict "id" .icon "use" true) }}</span>{{ end }}
         <span class="wsf-tile-n">{{ if $n }}{{ $n }} generator{{ if ne $n 1 }}s{{ end }}{{ else }}Coming soon{{ end }}</span>
         <b class="wsf-tile-t">{{ .name }}</b>
         <span class="wsf-tile-go" aria-hidden="true">→</span>
@@ -96,7 +99,7 @@
           {{- range $list }}
           <li>
             {{- if eq .status "live" }}<a class="wsf-chip" href="{{ .url }}" title="{{ .title }}" data-g="{{ partial "worksheets/grade-list.html" .grades }}">{{ else }}<span class="wsf-chip wsf-chip--soon">{{ end }}
-            <span class="wsf-ic">{{ partial "worksheets/icon.html" (dict "id" .icon "fallback" $icon) }}</span>
+            <span class="wsf-ic">{{ partial "worksheets/icon.html" (dict "id" .icon "fallback" $icon "use" true) }}</span>
             <span class="wsf-chip-t">{{ .short | default .title }}</span>
             {{- if eq .status "live" }}</a>{{ else }}<small>soon</small></span>{{ end }}
           </li>

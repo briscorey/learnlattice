@@ -7,7 +7,8 @@
 // the vertices sit where their letters say, the triangle's drawn angles and side ratios match the solved triangle (so
 // every triangle is valid and drawn to scale), right-angle marks sit on the right angle, every given side and angle
 // carries its value in blue, the unknown is pink, angle arcs start and end on their arms, bearing lines point along
-// their bearings from vertical north lines, and the depression angle is measured from a horizontal.
+// their bearings from vertical north lines, no two labels on a bearings figure overlap, and the depression angle is
+// measured from a horizontal.
 // Run: node tests/worksheets-trigonometry.test.js
 const fs = require('fs');
 const path = require('path');
@@ -130,6 +131,7 @@ function readFig(svg) {
   for (const m of svg.matchAll(/<path class="wtg-ra" data-k="([^"]+)" d="M([-\d.]+),([-\d.]+)L([-\d.]+),([-\d.]+)L([-\d.]+),([-\d.]+)"\/>/g)) f.ra[m[1]] = m.slice(2).map(Number);
   const hz = svg.match(/<path class="wtg-hz" data-k="(\w)(\w)" d="M([-\d.]+),([-\d.]+)H([-\d.]+)"\/>/); if (hz) f.hz = { from: hz[1], p: [+hz[3], +hz[4]], x2: +hz[5] };
   for (const m of svg.matchAll(/<path class="wtg-nl" data-k="n(\w)" d="M([-\d.]+),([-\d.]+)V([-\d.]+)m/g)) (f.north = f.north || {})[m[1]] = { p: [+m[2], +m[3]], y2: +m[4] };
+  f.nt = [...svg.matchAll(/<text class="wtg-nt" data-k="[^"]+" x="([-\d.]+)" y="([-\d.]+)">N<\/text>/g)].map(m => [+m[1], +m[2]]);
   f.ground = /class="wtg-gr"/.test(svg); f.kite = /class="wtg-kite"/.test(svg);
   f.nums = [...svg.matchAll(/ (?:x\d?|y\d?|cx|cy)="([-\d.]+)"/g)].map(m => +m[1]);
   return f;
@@ -257,6 +259,19 @@ for (const level of L.LEVELS) {
             ok(B0 && B0.t === '?' && B0.cl === 'u' && dAng(bearingOf(VB, B0.s), 0) < 2.5 && dAng(bearingOf(VB, B0.e), P.ans) < 2.5, `bearings: the unknown arc does not sweep to the answer: ${tag}`);
           }
         }
+        if (P.kind === 'bd' || P.kind === 'bb') {
+          // no two labels overlap: boxes from the text size (12.5 px bold, about 6.9 px a character; letters 9 px; N 8 px)
+          const bxs = [], box = (p, hw, hh, t) => bxs.push({ t, b: [p[0] - hw, p[1] - 4.3 - hh, p[0] + hw, p[1] - 4.3 + hh] });
+          for (const k in f.labs) box(f.labs[k].p, f.labs[k].t.length * 3.45, 5, f.labs[k].t);
+          for (const k in f.angs) if (f.angs[k].tp) box(f.angs[k].tp, f.angs[k].t.length * 3.45, 5, f.angs[k].t);
+          for (const k in f.vl) box(f.vl[k].p, 4.5, 5, f.vl[k].t);
+          for (const p of f.nt) box([p[0], p[1] + 1], 3.5, 4, 'N');
+          for (let i = 0; i < bxs.length; i++) for (let j = i + 1; j < bxs.length; j++) {
+            const a = bxs[i].b, b = bxs[j].b;
+            ok(!(a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]), `bearings: the labels "${bxs[i].t}" and "${bxs[j].t}" overlap: ${tag}`);
+          }
+          stats.lab = (stats.lab || 0) + 1;
+        }
         if (P.kind === 'am') {
           const V = f.V, cd = f.sides.CD, D = cd && cd.q;
           if (ok(f.tri === 'ABC' && cd && f.vl.B.t === 'B₁' && f.vl.D.t === 'B₂', `ambiguous: the figure: ${tag}`)) {
@@ -295,6 +310,7 @@ for (const level of L.LEVELS) {
         // ── the worked solution, read back ──
         const Hs = q.steps.map(x => L.stepHtml(x)), all = strip(Hs.join(' | ')), last = strip(Hs[Hs.length - 1]);
         ok(last.endsWith('= ' + q.answerText), `steps: the last line (${last}) does not end with the answer: ${tag}`);
+        ok(!/-\d/.test(all), `steps: a hyphen for a minus sign (${all}): ${tag}`);
         if (P.m === 's' || P.m === 'a') {
           const cut = v => Math.abs(v * 1e4 - Math.round(v * 1e4)) < 1e-6 ? null : (Math.floor(v * 1e4 + 1e-7) / 1e4).toFixed(4) + '…', c = cut(P.ans);
           if (c) ok(all.includes(c), `steps: the calculator value ${c} is missing: ${tag}`);
@@ -391,7 +407,7 @@ for (let i = 0; i < 4000; i++) {
 
 // ── 4. small, private, offline ──
 const src = fs.readFileSync(path.join(DIR, 'trigonometry.js'), 'utf8'), bytes = Buffer.byteLength(src);
-ok(bytes <= 32 * 1024, `size: trigonometry.js is ${bytes} bytes (budget 32 KB)`);
+ok(bytes <= 34 * 1024, `size: trigonometry.js is ${bytes} bytes (budget 34 KB)`);
 for (const bad of ['localStorage', 'sessionStorage', 'document.cookie', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'indexedDB', 'http://', 'https://', 'eval(', 'new Function'])
   ok(!src.includes(bad), `privacy: the skill code uses ${bad}`);
 

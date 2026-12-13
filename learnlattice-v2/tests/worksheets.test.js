@@ -258,8 +258,9 @@ SKILL_KB['density.js'] = 22; // draws a balance, cuboids, measuring cylinders an
 // roots, surds with ±, coordinates and completed squares; tests/worksheets-quadratics.test.js holds it to 36 KB too.
 SKILL_KB['quadratics.js'] = 36;
 // trigonometry.js covers three topics (SOH CAH TOA with contexts, sine and cosine rules, bearings and the ambiguous case),
-// each drawn to scale; tests/worksheets-trigonometry.test.js holds it to 32 KB.
-SKILL_KB['trigonometry.js'] = 32;
+// each drawn to scale, and places every label of a bearings figure clear of the others (side lengths slide along their
+// side, bearing labels move along their arc); tests/worksheets-trigonometry.test.js holds it to 34 KB.
+SKILL_KB['trigonometry.js'] = 34;
 // simultaneous-equations.js draws every graph to scale (lines, parabolas as exact Bézier pieces, circles, xy = k), reads
 // exact answers (fractions and surds, one or two pairs in any order), forms equations from contexts, and builds the online
 // x and y boxes; tests/worksheets-simultaneous-equations.test.js holds it to 32 KB too.

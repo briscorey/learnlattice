@@ -11,18 +11,20 @@ promise: "New questions every click, from x = 12 × sin 35° to both angles of t
 grades: "Grades 9–10"
 math: false
 # The worked examples and common mistakes below were drafted for the owner to check before launch.
+# The MYP Standard/Extended split follows the Grade 10 expansion report, which reads it from a secondary source: check
+# it against the MYP mathematics guide before launch.
 owner_review: true
 curriculum:
   - label: "MYP"
-    value: "Year 4 (Grade 9) and Year 5 (Grade 10), Criterion A: Knowing and understanding, and Criterion D: Applying mathematics in real-life contexts for elevation, depression and bearings. Bronze (right-angled trigonometry) is MYP Standard mathematics; silver (the sine and cosine rules) is Extended mathematics; gold is Extended plus enrichment: area = ½ab sin C is MYP enrichment (not examined in the MYP eAssessment) but core for IGCSE Extended and GCSE Higher"
+    value: "Year 4 (Grade 9) and Year 5 (Grade 10), Criterion A: Knowing and understanding, and Criterion D: Applying mathematics in real-life contexts for elevation, depression and bearings. In most MYP schools bronze (right-angled trigonometry) is taught in Standard mathematics and silver (the sine and cosine rules) is usually taught in Extended mathematics; gold goes further: area = ½ab sin C is often treated as enrichment in the MYP but is core in IGCSE Extended and GCSE Higher. Schools draw the line a little differently, so check your own scheme"
   - label: "IGCSE"
-    value: "Cambridge IGCSE Mathematics (0580), syllabus for 2025–2027: C6.2 and E6.2 (sine, cosine and tangent in right-angled triangles, angles of elevation and depression, bearings) for bronze; Extended E6.5 (the sine rule, the cosine rule and area = ½ab sin C, including obtuse angles and the ambiguous case) for silver and gold"
+    value: "Cambridge IGCSE Mathematics (0580), syllabus for 2025–2027: C6.2 and E6.2 (sine, cosine and tangent in right-angled triangles, angles of elevation and depression) for bronze; C4.3 and E4.3 (scale drawings, including bearings) for the bearings questions at gold; Extended E6.5 (the sine rule, the cosine rule and area = ½ab sin C, including obtuse angles) for silver and gold. The ambiguous case is not named in the syllabus, so treat it as stretch"
   - label: "GCSE"
     value: "Foundation and Higher tier, G20: the trigonometric ratios in right-angled triangles in two dimensions (bronze); Higher tier, G22: the sine rule and the cosine rule for unknown lengths and angles, and G23: area = ½ab sin C (silver and gold); bearings G15"
   - label: "Common Core"
     value: "HSG-SRT.C.8 (use trigonometric ratios and the Pythagorean Theorem to solve right triangles in applied problems) for bronze; HSG-SRT.D.10 and HSG-SRT.D.11 (+) (the Laws of Sines and Cosines, used to find unknown measurements in non-right triangles) for silver and gold, with HSG-SRT.D.9 (+) for A = ½ab sin(C)"
   - label: "Levels"
-    value: "Bronze (MYP Standard): a side or an angle with sin, cos or tan, angles of elevation and depression, a kite and a ladder; silver (MYP Extended): the sine rule for a side or an angle (never the ambiguous case) and the cosine rule for a side or an angle; gold (Extended + enrichment): choose the rule, area = ½ab sin C, bearings with north lines, the ambiguous case"
+    value: "Bronze (usually MYP Standard): a side or an angle with sin, cos or tan, angles of elevation and depression, a kite and a ladder; silver (usually MYP Extended): the sine rule for a side or an angle (never the ambiguous case) and the cosine rule for a side or an angle; gold (Extended and beyond): choose the rule, area = ½ab sin C, bearings with north lines, the ambiguous case"
 related:
   - title: "Pythagoras generator"
     url: "/worksheets/geometry/pythagoras/"
@@ -43,9 +45,9 @@ related:
 
 ## What each level covers
 
-- **Bronze (MYP Standard):** right-angled triangles. Find a side or an angle with sin, cos or tan, after labelling the opposite, adjacent and hypotenuse from the marked angle. Angles of elevation and depression come with a drawn picture: a tower, a cliff and a boat, a kite, a ladder.
-- **Silver (MYP Extended):** triangles without a right angle. The sine rule for a missing side or angle, and the cosine rule for a missing side or angle. The question names the rule, and the sine rule angle is always opposite the shorter given side, so there is only one answer.
-- **Gold (Extended + enrichment):** the rule is not named, so students choose it. Area = ½ab sin C (MYP enrichment, core for IGCSE Extended and GCSE Higher), journeys on three-figure bearings drawn with north lines, back bearings, and the ambiguous case of the sine rule, signposted with both possible triangles drawn.
+- **Bronze (usually MYP Standard):** right-angled triangles. Find a side or an angle with sin, cos or tan, after labelling the opposite, adjacent and hypotenuse from the marked angle. Angles of elevation and depression come with a drawn picture: a tower, a cliff and a boat, a kite, a ladder.
+- **Silver (usually MYP Extended):** triangles without a right angle. The sine rule for a missing side or angle, and the cosine rule for a missing side or angle. The question names the rule, and the sine rule angle is always opposite the shorter given side, so there is only one answer.
+- **Gold (Extended and beyond):** the rule is not named, so students choose it. Area = ½ab sin C (often treated as enrichment in the MYP, core in IGCSE Extended and GCSE Higher), journeys on three-figure bearings drawn with north lines, back bearings, and the ambiguous case of the sine rule, signposted with both possible triangles drawn.
 
 Every triangle is drawn to scale from its true angles: given sides and angles in **blue**, the unknown in **pink** (a dashed side or a pink arc), right angles marked. Lengths and areas are given to 3 significant figures and angles to 1 decimal place, as the sheet says.
 
@@ -137,7 +139,7 @@ Units are optional (6.88, 6.88 cm, x = 6.88), and so is the degree sign. Lengths
 
 ## FAQ
 
-**Which parts are MYP Standard and which are Extended?** Right-angled trigonometry (bronze) is Standard mathematics. The sine and cosine rules (silver) are Extended. At gold, area = ½ab sin C is MYP enrichment, so it is not examined in the MYP eAssessment, but it is core for IGCSE Extended and GCSE Higher.
+**Which parts are MYP Standard and which are Extended?** In most MYP schools right-angled trigonometry (bronze) is taught in Standard mathematics, and the sine and cosine rules (silver) are usually taught in Extended mathematics. At gold, area = ½ab sin C is often treated as enrichment in the MYP, but it is core in IGCSE Extended and GCSE Higher. Schools draw the line a little differently, so check your own scheme.
 
 **Why 3 significant figures for lengths and 1 decimal place for angles?** Cambridge IGCSE uses this rule when a question does not say otherwise, and it suits GCSE and MYP work too. Every sheet states it, and the worked solutions show the calculator value before it is rounded.
 

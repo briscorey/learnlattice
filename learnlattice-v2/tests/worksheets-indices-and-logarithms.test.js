@@ -238,6 +238,8 @@ for (const level of L.LEVELS) {
         if (P.kind === 'ev' && /⁻|\^\(−/.test(P.expr) && !/×|÷/.test(P.expr)) ok(has('negative power'), `steps: no negative power step: ${tag}`);
         if (P.kind === 'eq') ok(has('match the powers') && has('same base'), `steps: same base and match the powers: ${tag}`);
         if (P.kind === 'lc' || P.kind === 'le') { if (/ \+ log/.test(q.text)) ok(has('product law'), `steps: no product law: ${tag}`); if (/ − (\d )?log/.test(q.text)) ok(has('quotient law'), `steps: no quotient law: ${tag}`); }
+        { const sa = Hs.map(strip).join(' | '); ok(!/(?:check|because) (\d+) = \1(?!\d)/.test(sa), `steps: a check without its power (10 = 10, not 10¹ = 10): ${sa}: ${tag}`); }
+        if (P.kind === 'lc' || P.kind === 'le') { const args = [...q.text.matchAll(/log(?:_\d+|[₀-₉]+)? (\d+)/g)].map(m => m[1]); ok(new Set(args).size === args.length, `gold: two logs of the same number (${args}): ${tag}`); }
         if (P.kind === 'ls' || P.kind === 'gm' || P.kind === 'gx') ok(has('take logs'), `steps: no take logs: ${tag}`);
         if (P.kind === 'ls') ok(has('power law') && has('3 s.f.'), `steps: power law and rounding: ${tag}`);
         if (P.kind === 'gx') { const ck = strip(Hs[Hs.length - 2]), mm = ck.match(/after (\d+): ([\d,.]+) \(not yet\); after (\d+): ([\d,.]+) ✓/);

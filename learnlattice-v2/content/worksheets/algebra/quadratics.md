@@ -12,11 +12,11 @@ grades: "Grades 9–10"
 math: false
 # The worked examples and common mistakes below were drafted for the owner to check before launch.
 # The MYP Standard/Extended split follows the Grade 10 expansion report, which reads it from a secondary source: check
-# it against the maths guide before launch.
+# it against the MYP mathematics guide before launch.
 owner_review: true
 curriculum:
   - label: "MYP"
-    value: "Year 4 (Grade 9) and Year 5 (Grade 10), Criterion A: Knowing and understanding. Bronze and silver: Standard mathematics (factorising, square roots, the quadratic formula). Gold: pitched at Extended mathematics (completing the square, the discriminant, modelling with quadratics)"
+    value: "Year 4 (Grade 9) and Year 5 (Grade 10), Criterion A: Knowing and understanding. Bronze and silver: usually taught in Standard mathematics (factorising, square roots, the quadratic formula). Gold: pitched at what most MYP schools teach in Extended mathematics (completing the square, the discriminant, modelling with quadratics)"
   - label: "IGCSE"
     value: "Cambridge IGCSE Mathematics (0580) Extended and International Mathematics (0607) Extended: solving quadratic equations by factorising, completing the square and the quadratic formula"
   - label: "GCSE"
@@ -24,7 +24,7 @@ curriculum:
   - label: "Common Core"
     value: "HSA-REI.B.4 (solve quadratic equations by inspection, square roots, completing the square, the formula and factoring), HSA-SSE.B.3 (factor to reveal the zeros, complete the square to reveal the maximum or minimum)"
   - label: "Levels"
-    value: "Bronze (Standard) x² + bx + c = 0 by factorising, x² − k² = 0, x² + bx = 0 and ax² = k; silver (Standard to Extended) a ≠ 1, the formula to 2 d.p. or exact, rearranging first; gold (Extended) completing the square, turning points, exact surd solutions, the discriminant and word problems"
+    value: "Bronze (usually Standard) x² + bx + c = 0 by factorising, x² − k² = 0, x² + bx = 0 and ax² = k; silver (Standard to Extended) a ≠ 1, the formula to 2 d.p. or exact, rearranging first; gold (usually Extended) completing the square, turning points, exact surd solutions, the discriminant and word problems"
 related:
   - title: "Expanding double brackets generator"
     url: "/worksheets/algebra/expanding-double-brackets/"
@@ -121,14 +121,14 @@ A stone is thrown upwards from a cliff 20 m above the sea, and a simple model fo
 
 ## Teaching with the generator
 
-- **Standard and Extended in one page.** Bronze and silver cover the Standard mathematics core (factorising, square roots and the formula). Gold is pitched at Extended mathematics, IGCSE Extended and GCSE Higher: completing the square, the discriminant and modelling. A mixed class can work from one sheet code at two levels.
+- **Standard and Extended in one page.** Bronze and silver cover what most MYP schools teach in Standard mathematics (factorising, square roots and the formula). Gold is pitched at what is usually taught in Extended mathematics, and at IGCSE Extended and GCSE Higher: completing the square, the discriminant and modelling. A mixed class can work from one sheet code at two levels.
 - **Read the tags.** Each silver and gold question carries a coloured tag that names the method (factorise, formula, rearrange first, complete the square). Cover the tags for a lesson on choosing the method: factorise when the numbers allow it, the formula when they do not.
 - **Sketch every time.** The worked solutions draw the parabola for each question, roots in pink and the turning point in purple. Ask students to predict the shape and the roots before they look.
 - **Exam habits.** Gold word problems need the full chain: define the letter, form the equation, solve, reject, answer with units. Ask for a sentence that says why the rejected value fails.
 
 ## FAQ
 
-**Which MYP course is this for?** Both. In Grade 10 (MYP Year 5) schools teach Standard or Extended mathematics. Factorising and the quadratic formula are in the Standard course, so bronze and silver suit every student. Gold is written for Extended classes, and it matches the quadratics sections of IGCSE Extended (0580 and 0607) and GCSE Higher too. Schools draw the line a little differently, so check your own scheme.
+**Which MYP course is this for?** Both. In Grade 10 (MYP Year 5) most schools teach Standard or Extended mathematics. Factorising and the quadratic formula are usually in the Standard course, so bronze and silver suit every student. Gold is written for Extended classes, and it matches the quadratics sections of IGCSE Extended (0580 and 0607) and GCSE Higher too. Schools draw the line a little differently, so check your own scheme.
 
 **How are answers marked online?** Both solutions are needed, in any order, separated by "or", "and" or a comma: x = 2 or x = −5, or 2, −5. Fractions such as 3/2 are fine. Factorising questions want exact answers, so 0.33 is not accepted for 1/3. Formula questions marked 2 d.p. accept any answer that rounds correctly to 2 decimal places, and the exact form too. Exact surd answers are typed with sqrt and +- (for example −3 +- 2sqrt3); an unsimplified surd such as √12 gets a nudge to write 2√3. Word problems want the valid answer only, and a rejected root gets a hint that says why it fails.
 

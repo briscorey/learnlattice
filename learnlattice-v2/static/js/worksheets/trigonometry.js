@@ -13,7 +13,7 @@ const P10=k=>Math.pow(10,k),ex=(v,k)=>ab(v*P10(k)-Math.round(v*P10(k)))<1e-7;
 function k3(v){var k=Math.max(0,2-Math.floor(Math.log10(v)));if(+v.toFixed(k)>=P10(3-k)) k=Math.max(0,k-1);return k;}
 const s3=v=>ex(v,k3(v))?String(+v.toFixed(k3(v))):v.toFixed(k3(v)),d1=v=>ex(v,1)?String(+v.toFixed(1)):v.toFixed(1),
   edge=(v,k)=>{var f=v*P10(k);f-=Math.floor(f);return !ex(v,k)&&ab(f-.5)<.02;},
-  cut=v=>ex(v,4)?String(+v.toFixed(4)):(Math.floor(v*1e4+1e-7)/1e4).toFixed(4)+'…';
+  cut=v=>ex(v,4)?n4(v):(v<0?M:'')+(Math.floor(ab(v)*1e4+1e-7)/1e4).toFixed(4)+'…',n4=v=>String(+v.toFixed(4)).replace('-',M);
 const C=(c,h)=>`<b class="wtg-c${c}">${h}</b>`;
 const row=(c,lab,h)=>({k:'tg',html:`<span class="wtg-row wtg-k${c}"><span class="wtg-chip">${lab}</span><span class="ws-m wtg-line">${h}</span></span>`});
 const vis=h=>({k:'tg',html:`<div class="wtg-row wtg-vis">${h}</div>`});
@@ -30,19 +30,28 @@ function draw(P,it,o){
   ks.forEach(k=>Q[k]=[F(dx+s*Q[k][0]),F(dy+s*Q[k][1])]);
   var c=(o.c||o.t).map(k=>Q[k]),g=[c.reduce((a,p)=>a+p[0],0)/c.length,c.reduce((a,p)=>a+p[1],0)/c.length],
     u=(p,q)=>{var l=dst(p,q)||1;return [(q[0]-p[0])/l,(q[1]-p[1])/l];},at=(v,r,f)=>[F(v[0]+r*Math.cos(f*RD)),F(v[1]+r*Math.sin(f*RD))],
-    tx=(cl,p,h,k,an)=>`<text class="${cl}" data-k="${k}" x="${p[0]}" y="${p[1]}"${an||''}>${h}</text>`,out='',top='';
+    tx=(cl,p,h,k,an)=>`<text class="${cl}" data-k="${k}" x="${p[0]}" y="${p[1]}"${an||''}>${h}</text>`,out='',top='',
+    // label boxes (bx), lines (sg) and the bearing labels placed last (dl), so no label sits on another
+    bx=[],sg=[],dl=[],bo=(p,w,h)=>[p[0]-w,p[1]-4.3-h,p[0]+w,p[1]-4.3+h],ov=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3],
+    hit=b=>sg.some(([p,q])=>[...Array(25).keys()].some(i=>(x=>x[0]>b[0]&&x[0]<b[2]&&x[1]>b[1]&&x[1]<b[3])([p[0]+(q[0]-p[0])*i/24,p[1]+(q[1]-p[1])*i/24]))),
+    // the first place in cn (in order) clear of every label and line, else of every label, else cn[0]; then booked
+    pick=(cn,w)=>{var ok=(p,s)=>{var b=bo(p,w,5.5);return b[0]>0&&b[2]<W&&b[1]>0&&b[3]<H&&!bx.some(c=>ov(b,c))&&(s||!hit(b));},q=cn.find(p=>ok(p))||cn.find(p=>ok(p,1))||cn[0];bx.push(bo(q,w,5.5));return q;},
+    VP={};
+  it.forEach(e=>{if(e[0]==='v'){var A=Q[e[1]],dv=u(g,A);if(o.nv&&dv[1]<-.3) dv=u([0,0],[dv[0]<0?-1:1,.4]);bx.push(bo(VP[e[1]]=[F(A[0]+dv[0]*10),F(A[1]+dv[1]*11+4)],4.5,5.5));}});
   if(o.t) out+=`<path class="wtg-tri${o.area?' wtg-ar':''}" data-k="${o.t.join('')}" d="M${o.t.map(k=>Q[k]).join('L')}Z"/>`;
   it.forEach(e=>{
     var A=Q[e[1]],B=Q[e[2]];
     if(e[0]==='g') out+=`<path class="wtg-gr" d="M${F(Math.min(A[0],B[0])-12)},${A[1]}H${F(Math.max(A[0],B[0])+12)}"/>`;
     if(e[0]==='h') out+=`<path class="wtg-hz" data-k="${e[1]}${e[2]}" d="M${A}H${B[0]}"/>`;
     if(e[0]==='k') top+=`<path class="wtg-kite" d="M${A[0]},${F(A[1]-7)}l5,7-5,9-5-9z"/>`;
-    if(e[0]==='n'){var N=Q['n'+e[1]];out+=`<path class="wtg-nl" data-k="n${e[1]}" d="M${A}V${N[1]}m-3.5,6 3.5,-6 3.5,6"/>`+tx('wtg-nt',[A[0],F(N[1]-3)],'N','N'+e[1]);}
+    if(e[0]==='n'){var N=Q['n'+e[1]];out+=`<path class="wtg-nl" data-k="n${e[1]}" d="M${A}V${N[1]}m-3.5,6 3.5,-6 3.5,6"/>`+tx('wtg-nt',pick([[A[0],F(N[1]-3)],[A[0]-9,F(N[1]+7)],[A[0]+9,F(N[1]+7)]],4),'N','N'+e[1]);sg.push([A,N]);}
     if(e[0]==='s'){
       var mi=[(A[0]+B[0])/2,(A[1]+B[1])/2],d=u(A,B),nn=[-d[1],d[0]];if((nn[0]*(mi[0]-g[0])+nn[1]*(mi[1]-g[1])<0)!==(e[5]==='alt')) nn=[-nn[0],-nn[1]];
-      out+=`<line class="wtg-s wtg-${e[3]}${e[5]?' wtg-'+e[5]:''}" data-k="${e[1]}${e[2]}" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}"/>`;
+      sg.push([A,B]);out+=`<line class="wtg-s wtg-${e[3]}${e[5]?' wtg-'+e[5]:''}" data-k="${e[1]}${e[2]}" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}"/>`;
       // the label box (half width hl, half height 5) clears the line by 3 px along the outward normal
-      if(e[4]!==''){var hl=String(e[4]).length*3.45,D=ab(nn[0])*hl+ab(nn[1])*5.5+3;top+=tx('wtg-l wtg-'+e[3],[F(Math.min(W-hl,Math.max(hl,mi[0]+nn[0]*D))),F(mi[1]+nn[1]*D+4.3)],e[4],e[1]+e[2]);}
+      // if that box meets another label, it slides along the side or moves further out
+      if(e[4]!==''){var hl=String(e[4]).length*3.45,D=ab(nn[0])*hl+ab(nn[1])*5.5+3,cn=[];[0,5,10,16,-2*D].forEach(x=>[.5,.38,.62,.28,.72,.2,.8].forEach(t=>{var m=[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t];cn.push([F(Math.min(W-hl,Math.max(hl,m[0]+nn[0]*(D+x)))),F(m[1]+nn[1]*(D+x)+4.3)]);}));
+        top+=tx('wtg-l wtg-'+e[3],pick(cn,hl),e[4],e[1]+e[2]);}
     }
     if(e[0]==='r'){var a1=u(A,B),b1=u(A,Q[e[3]]),k=8,q1=[F(A[0]+a1[0]*k),F(A[1]+a1[1]*k)],q2=[F(q1[0]+b1[0]*k),F(q1[1]+b1[1]*k)],q3=[F(A[0]+b1[0]*k),F(A[1]+b1[1]*k)];
       out+=`<path class="wtg-ra" data-k="${e[1]}" d="M${q1}L${q2}L${q3}"/>`;}
@@ -53,11 +62,17 @@ function draw(P,it,o){
       var p1=dst(A,B),p2=dst(A,C2),la=Math.min(p1,p2),bl=2*p1*p2*Math.cos(sw/2*RD)/(p1+p2),r=e[6]?12:Math.min(sw<35?24:sw<70?17:sw<100?14:11,.4*la),hw=String(e[4]).replace(/[₁₂]/g,'').length*3.6+2,
         nd=Math.max(...[f1,f1+sw].map(f=>hw*ab(Math.sin(f*RD))+6*ab(Math.cos(f*RD))+2)),lr=e[6]?r+15:Math.max(r+8,nd/Math.sin(Math.min(sw,150)/2*RD)),mid=f1+sw/2;
       if(e[7]==='m');else if(e[7]) lr=Math.min(lr,Math.max(r+9,.5*dst(A,Q[e[7]])));else if(!e[6]&&lr>.8*bl) lr=-(hw+16);
-      top+=`<g class="wtg-a wtg-${e[5]}" data-k="${e[1]}"><path d="M${at(A,r,f1)}A${F(r)} ${F(r)} 0 ${sw>180?1:0} 1 ${at(A,r,f1+sw)}"/>`+
-        (e[4]!==''?tx('',e[7]==='m'?[F(A[0]-Math.sign(B[0]-A[0])*4),F(A[1]+19)]:(p=>[p[0],F(p[1]+4)])(at(A,lr,mid)),e[4],e[1]).replace(' class=""',''):'')+'</g>';
+      var gh=`<g class="wtg-a wtg-${e[5]}" data-k="${e[1]}"><path d="M${at(A,r,f1)}A${F(r)} ${F(r)} 0 ${sw>180?1:0} 1 ${at(A,r,f1+sw)}"/>`,
+        lt=p=>tx('',p,e[4],e[1]).replace(' class=""','')+'</g>',lp=e[7]==='m'?[F(A[0]-Math.sign(B[0]-A[0])*4),F(A[1]+19)]:(p=>[p[0],F(p[1]+4)])(at(A,lr,mid));
+      if(e[4]==='') top+=gh+'</g>';else if(e[6]) dl.push([A,r,f1,sw,hw,gh,lt]);else{bx.push(bo(lp,hw,5.5));top+=gh+lt(lp);}
     }
-    if(e[0]==='v'){var dv=u(g,A);if(o.nv&&dv[1]<-.3) dv=u([0,0],[dv[0]<0?-1:1,.4]);var p=[F(A[0]+dv[0]*10),F(A[1]+dv[1]*11+4)];top+=tx('wtg-v',p,e[2],e[1]);}
+    if(e[0]==='v') top+=tx('wtg-v',VP[e[1]],e[2],e[1]);
   });
+  // a bearing label: on the bisector of its arc if that is clear, else further out or turned along the arc
+  dl.forEach(([A,r,f1,sw,hw,gh,lt])=>{
+    // (last resort for a thin wedge: a little outside it, beside the north line or the leg)
+    var cn=[];[.5,.4,.6,.3,.7,.2,.8,.12,.88,-1,2].forEach(fr=>[15,21,28,36,46,58].forEach(k=>cn.push([k+90*ab(fr-.5),(p=>[p[0],F(p[1]+4)])(at(A,r+k,fr<0?f1-28:fr>1?f1+sw+28:f1+sw*fr))])));
+    top+=gh+lt(pick(cn.sort((a,b)=>a[0]-b[0]).map(c=>c[1]),hw));});
   return `<svg class="wtg-fig" viewBox="0 0 ${W} ${H}" aria-hidden="true">${out}${top}</svg>`;
 }
 
@@ -75,7 +90,7 @@ const FN={sin:sn,cos:cs,tan:tn},INV={sin:asn,cos:acs,tan:atn},PR={sin:['O','H'],
 const CR=(a,b,f)=>`Check the ratio: label the sides from the angle. You have the ${WD[a]} and the ${WD[b]}, so use ${f} (${MN[f]}).`,
   RAD='Your calculator is in radians: switch it to degrees (DEG or D) and work it out again.';
 
-const n4=v=>String(+v.toFixed(4)),list=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0];
+const list=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0];
 
 /* right-angled triangles: θ at V0, the right angle at V1; O = side 0, H = side 1, A = side 2. z.un: 'O', 'A', 'H' or
  't' (the angle); z.gv the given lengths (in the order of PR[f] for an angle). z.cx: a drawn context (no letters). */

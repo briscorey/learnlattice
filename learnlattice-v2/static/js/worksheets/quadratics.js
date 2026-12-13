@@ -403,7 +403,9 @@ var levels={
     T(3,r=>({k: 'ctsf',b: 2*nz(r,1,7),c: nz(r,1,15)})),
     T(3,r=>{var a=r.pick([1,1,1,2,3,-1,-2]);return {k: 'tp',a,b: a===1?nz(r,1,9):2*a*nz(r,1,4),c: nz(r,1,12)};}),
     T(3,r=>({k: 'ctss',m: nz(r,1,6),c: nz(r,1,12)})),
-    T(3,r=>{var t=r.int(0,2),a=r.int(1,4)*r.sign(.2);
+    // repeated roots (t = 1) end up about 1 in 6 (about half the none/two tries are rejected below), so a sheet
+    // rarely gets several
+    T(3,r=>{var t=r()<.09?1:r()<.5?0:2,a=r.int(1,4)*r.sign(.2);
       if(t===1){var p=r.int(1,3),qv=nz(r,1,5),s=r.sign(.25);return {k: 'disc',a: s*p*p,b: s*2*p*qv,c: s*qv*qv};}
       return {k: 'disc',a,b: nz(r,1,9),c: nz(r,1,9),want: t};}),
     T(2,r=>{var d=r.int(1,9);return r()<.75?{k: 'area',d,A: (w=>w*(w+d))(r.int(2,14))}:{k: 'area',d,A: r.int(12,90),dp: 1};}),

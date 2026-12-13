@@ -86,12 +86,14 @@ function elim(E1,E2,st){
   var W=F(R.c,Q(R));if(Q(R)!==1) st.push(row('x',w,`${IH(w)} = ${n(R.c)} ÷ ${br(Q(R))} = ${fh(W)}`));
   var U=back(E1,w,W,st,'①'),S=w==='x'?[W,U]:[U,W];st.push(chk(E2,S[0],S[1],'②'));return S;
 }
+// e = v, or only v when the working e is already the value (y = 3, not y = 3 = 3)
+const sk=(e,v)=>e===v?v:e+' = '+v;
 function subst(E1,E2,st){ // E1: y = mx + k; E2: ax + by = c
   var m=-E1.a,k=E1.c,a=E2.a,b=E2.b,c=E2.c,co=a+b*m,rh=c-b*k,X=F(rh,co),Y=fr.add(fr.mul(F(m),X),F(k));
   st.push(row('s','substitute',`① says y = ${IH(terms([[m,'x'],[k,'']]))}, so replace y in ②: ${IH(!k&&b===1?terms([[a,'x'],[m,'x']]):terms([[a,'x']])+(b<0?' − ':' + ')+(ab(b)===1?'':ab(b))+'('+terms([[m,'x'],[k,'']])+')')} = ${n(c)}`),
     row('o','expand',`${IH(terms([[a,'x'],[b*m,'x'],[b*k,'']]))} = ${n(c)}, so ${IH(terms([[co,'x']]))} = ${b*k?`${n(c)} ${b*k<0?'+':M} ${ab(b*k)} = `:''}${n(rh)}`));
   if(co!==1) st.push(row('x','x',`<i>x</i> = ${n(rh)} ÷ ${br(co)} = ${fh(X)}`));
-  st.push(row('s','y',`put <i>x</i> = ${vh(X)} into ①: <i>y</i> = ${tm(m,X)}${k?` ${k<0?M:'+'} ${ab(k)}`:''} = ${fh(Y)}`),chk(E2,X,Y,'②'));return [X,Y];
+  st.push(row('s','y',`put <i>x</i> = ${vh(X)} into ①: <i>y</i> = ${sk(tm(m,X)+(k?` ${k<0?M:'+'} ${ab(k)}`:''),fh(Y))}`),chk(E2,X,Y,'②'));return [X,Y];
 }
 
 // ── a line y = mx + k with a curve: substitute, rearrange to ax² + bx + c = 0, then solve or count ──
@@ -112,11 +114,12 @@ function quad(C,m,k,st,count){
     if(xs[0][2]===1) xs=[F(xs[0][0],xs[0][1]),F(xs[1][0],xs[1][1])];
     st.push(row('x','x',`<i>x</i> = ±√${fh(K)} = ${vh(xs[1])} or ${vh(xs[0])}`));}
   else{var r=Math.round(Math.sqrt(D)),r1=F(-b-r,2*a),r2=F(-b+r,2*a);xs=D?[r1,r2]:[r1];
-    const fac=x=>`(x ${x[0]<0?'+':M} ${fr.text(fr.abs(x))})`;
-    st.push(row('o','factorise',IH(D?fac(r1)+fac(r2):fac(r1)+'²')+' = 0'),row('x','x',D?`<i>x</i> = ${fh(r1)} or <i>x</i> = ${fh(r2)}`:`<i>x</i> = ${fh(r1)} only (a repeated root: the line is a tangent)`));}
+    // a zero root is the factor x, written first: x(x − 3)
+    const fac=x=>x[0]?`(x ${x[0]<0?'+':M} ${fr.text(fr.abs(x))})`:'x';
+    st.push(row('o','factorise',IH(D?r2[0]?fac(r1)+fac(r2):fac(r2)+fac(r1):fac(r1)+'²')+' = 0'),row('x','x',D?`<i>x</i> = ${fh(r1)} or <i>x</i> = ${fh(r2)}`:`<i>x</i> = ${fh(r1)} only (a repeated root: the line is a tangent)`));}
   var P=xs.map(x=>{var X=x.length>2?x:[x[0],x[1],1],y=fr.add(fr.mul(F(m),[X[0],X[1]]),F(k)),Y=X[2]>1&&m?V(m*X[0],X[1],X[2]):[y[0],y[1],1];return [X,Y];});
   // y from the line, for each x
-  st.push(row('s','y',m?P.map(([X,Y])=>`<i>x</i> = ${vh(X)}: <i>y</i> = ${X[0]?(m===1?'':m===-1?M:n(m)+' × ')+vb(X)+(k?` ${k<0?M:'+'} ${ab(k)}`:''):n(k)} = ${vh(Y)}`).join('; '):`<i>y</i> = ${n(k)} for both`));
+  st.push(row('s','y',m?P.map(([X,Y])=>`<i>x</i> = ${vh(X)}: <i>y</i> = ${sk(X[0]?(m===1?'':m===-1?M:n(m)+' × ')+vb(X)+(k?` ${k<0?M:'+'} ${ab(k)}`:''):n(k),vh(Y))}`).join('; '):`<i>y</i> = ${n(k)} for both`));
   return P;
 }
 
@@ -298,8 +301,9 @@ var levels={
       var t=r.pick(LT);return {k:'lc',r2:t[0],m:t[1],c:t[2],tan:true};}),
     W(2,r=>{var want=r.int(0,2),pp=r.int(-6,6),qq;
       if(r()<0.65){if(want===1){pp+=pp%2;qq=pp*pp/4;}else qq=want?Math.floor(pp*pp/4)-r.int(1,8):Math.floor(pp*pp/4)+r.int(1,8);
-        var m=nz(r,-3,3),c=r.int(-5,6),B=pp+m,C=qq+c;return ab(B)<=8&&ab(C)<=14?{k:'nm',C:{t:'q',A:1,B,C},m,c}:null;}
-      if(want===1){var t=r.pick(LT);return {k:'nm',C:{t:'c',r2:t[0]},m:t[1],c:t[2]};}
+        // pp = qq = 0 (and a flat tangent to a circle, m = 0) would leave x² = 0: too trivial to count with b² − 4ac
+        var m=nz(r,-3,3),c=r.int(-5,6),B=pp+m,C=qq+c;return ab(B)<=8&&ab(C)<=14&&(pp||qq)?{k:'nm',C:{t:'q',A:1,B,C},m,c}:null;}
+      if(want===1){var t=r.pick(LT);return t[1]?{k:'nm',C:{t:'c',r2:t[0]},m:t[1],c:t[2]}:null;}
       var r2=r.pick([4,9,16,25,8,18,5,10,20]),m2=r.pick([0,1,-1,2,-2]),c2=nz(r,-8,8),D=4*m2*m2*c2*c2-4*(1+m2*m2)*(c2*c2-r2);if(want===1!==(D===0)) return null;
       return {k:'nm',C:{t:'c',r2},m:m2,c:c2};}),
     W(2,r=>{var t=r.int(0,3),p;

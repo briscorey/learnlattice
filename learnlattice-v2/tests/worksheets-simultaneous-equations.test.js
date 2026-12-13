@@ -180,8 +180,12 @@ for (const level of L.LEVELS) {
           ok(q.check(String(sol.count)).correct && q.check(['none', 'one', 'two'][sol.count]).correct && q.check(sol.count + ' points').correct, `accept: count forms: ${tag}`);
           ok(!q.check(String((sol.count + 1) % 3)).correct && /b² − 4ac/.test(q.check(String((sol.count + 1) % 3)).feedback), `hint: a wrong count gets b² − 4ac: ${tag}`);
           const Dl = strip(Hs.find(h => /b² − 4ac/.test(h)) || ''); ok(/= −?\d+$/.test(Dl), `steps: no discriminant line (${Dl}): ${tag}`);
+          ok(!/b = 0, c = 0:/.test(Dl), `trivial: the line and curve reduce to x² = 0: ${tag}`);
           continue;
         }
+        { const all = Hs.map(strip).join(' | ');
+          ok(!/\(x [+−] 0\)/.test(all), `steps: a factor (x − 0) instead of x: ${tag}`);
+          ok(!/y = ([^=;|]+) = \1(?:;|$| \|)/.test(all), `steps: a repeated value y = a = a: ${tag}`); }
         if (!ok(!sol.mixed && sol.pairs.length && sol.pairs.every(p => p[1]), `solve: no exact solution here (${sol.count}): ${tag}`)) continue;
         want = sol.pairs;
         if (/length is greater than its width/.test(t)) want = want.filter(p => sval(p[0]) > sval(p[1]));

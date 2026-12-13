@@ -79,7 +79,10 @@ BUDGETS = {
     # resource 51 -> 49, home 33 -> 31, maths-hub 38 -> 36, blog 35 -> 32, lab 38 -> 34 KB). pack html 216 -> 205 follows. eal (EAL units)
     # and games (games index) got critical CSS in the same batch (PERF-06/07). Lab left at 46: its critical CSS
     # is being reworked for the lab brief (PERF-02).
-    "pack":      dict(html=205 * KB, css=400 * KB, js=105 * KB, critical=68 * KB),
+    # pack html 205 -> 216 KB (Dec 2026, first Grade 10 exam-style investigation): a full task (design + process),
+    # two 0–8 band tables, a mark scheme, three model answers and lab deep links on one page (214 KB). The worksheet
+    # hubs dropped below 100 KB again by drawing each icon once (worksheets/icon.html sprite mode).
+    "pack":      dict(html=216 * KB, css=400 * KB, js=105 * KB, critical=68 * KB),
     "blog":      dict(html=136 * KB, css=380 * KB, js=60 * KB, critical=34 * KB),
     "lab":       dict(html=94 * KB, css=400 * KB, js=200 * KB, critical=46 * KB),
     "worksheet": dict(html=100 * KB, css=440 * KB, js=110 * KB, critical=0),

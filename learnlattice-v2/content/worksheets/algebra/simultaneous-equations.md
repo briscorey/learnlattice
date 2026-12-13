@@ -1,7 +1,7 @@
 ---
 title: "Simultaneous Equations Worksheet Generator (Free, with Answers)"
 seo_title: "Simultaneous Equations Worksheet Generator (Free, with Answers)"
-description: "Free simultaneous equations worksheet generator for Grades 8–10: elimination and substitution, multiplying first, exact fraction answers, reading the solution from a graph, forming equations from a context, and a line with a parabola or a circle (MYP Extended), at bronze, silver and gold, with graphs drawn to scale, an answer key, colourful worked solutions and an online mode with x and y boxes."
+description: "Free simultaneous equations worksheet generator for Grades 8–10: elimination and substitution, multiplying first, exact fraction answers, reading the solution from a graph, forming equations from a context, and a line with a parabola or a circle (usually MYP Extended), at bronze, silver and gold, with graphs drawn to scale, an answer key, colourful worked solutions and an online mode with x and y boxes."
 seo_description: "Free simultaneous equations worksheet generator for Grades 8–10: elimination, substitution, graphs, contexts and linear–quadratic pairs, with worked solutions."
 date: 2026-12-13
 url: "/worksheets/algebra/simultaneous-equations/"
@@ -11,10 +11,12 @@ promise: "New questions every click, from 3x + 2y = 16 and x + 2y = 8 to where y
 grades: "Grades 8–10"
 math: false
 # The worked examples and common mistakes below were drafted for the owner to check before launch.
+# The MYP Standard/Extended split follows the Grade 10 expansion report, which reads it from a secondary source: check
+# it against the MYP mathematics guide before launch.
 owner_review: true
 curriculum:
   - label: "MYP"
-    value: "Year 4 (Grade 9) and Year 5 (Grade 10), Criterion A: Knowing and understanding. Bronze and silver (two linear equations: elimination, substitution, graphs, forming equations from a context) are MYP Standard; gold (one linear and one quadratic equation, including circles, and counting intersections with b² − 4ac) is MYP Extended. Bronze also suits Grade 8 classes that have met linear equations and straight-line graphs"
+    value: "Year 4 (Grade 9) and Year 5 (Grade 10), Criterion A: Knowing and understanding. Bronze and silver (two linear equations: elimination, substitution, graphs, forming equations from a context) are usually taught in Standard mathematics; gold (one linear and one quadratic equation, including circles, and counting intersections with b² − 4ac) is usually taught in Extended mathematics in most MYP schools. Bronze also suits Grade 8 classes that have met linear equations and straight-line graphs"
   - label: "IGCSE"
     value: "Cambridge IGCSE Mathematics (0580), syllabus for 2025–2027. Core and Extended C2.5/E2.5: solve simultaneous linear equations in two unknowns (bronze and silver); Extended E2.5: simultaneous equations with one linear and one non-linear equation (gold); C2.10/E2.10: solve equations graphically, including where a line meets a curve"
   - label: "GCSE"
@@ -22,7 +24,7 @@ curriculum:
   - label: "Common Core"
     value: "8.EE.C.8 (pairs of linear equations, by graphing and algebraically) for bronze and silver; HSA-REI.C.6 (solve systems of linear equations exactly and approximately, with graphs) for silver; HSA-REI.C.7 (a linear equation with a quadratic in two variables, including a line and a circle, algebraically and graphically) for gold"
   - label: "Levels"
-    value: "Bronze (MYP Standard): elimination where one letter already has matching coefficients, and substitution when one equation is y = …, whole-number answers. Silver (MYP Standard): elimination after multiplying one or both equations, negative and exact fraction answers, reading the solution where two drawn lines cross, and forming the equations from tickets, coins, ages, hens and goats or two numbers. Gold (MYP Extended): a line with a parabola, a circle x² + y² = r² (whole-number or square-root points) or xy = k, tangents, how many points (two, one or none) from b² − 4ac, and word problems"
+    value: "Bronze (usually MYP Standard): elimination where one letter already has matching coefficients, and substitution when one equation is y = …, whole-number answers. Silver (usually MYP Standard): elimination after multiplying one or both equations, negative and exact fraction answers, reading the solution where two drawn lines cross, and forming the equations from tickets, coins, ages, hens and goats or two numbers. Gold (usually MYP Extended): a line with a parabola, a circle x² + y² = r² (whole-number or square-root points) or xy = k, tangents, how many points (two, one or none) from b² − 4ac, and word problems"
 related:
   - title: "Simultaneous Equations with Balances"
     url: "/resources/investigating-simultaneous-equations-through-balances/"
@@ -49,7 +51,7 @@ related:
 
 ## Worked examples
 
-Two equations with two letters are both true for the same pair of numbers, and that pair is where their graphs cross. The generator colours equation **①** blue and equation **②** orange in every question, worked step and graph, and marks the crossing points in purple, so students can see that the algebra and the picture agree. Bronze and silver are MYP Standard; gold, where one equation is a curve, is MYP Extended.
+Two equations with two letters are both true for the same pair of numbers, and that pair is where their graphs cross. The generator colours equation **①** blue and equation **②** orange in every question, worked step and graph, and marks the crossing points in purple, so students can see that the algebra and the picture agree. In most MYP schools bronze and silver are Standard content; gold, where one equation is a curve, is usually taught in Extended mathematics.
 
 ### Example 1 (bronze): elimination when a coefficient already matches
 
@@ -101,7 +103,7 @@ At a school concert, 3 adult tickets and 2 child tickets cost \$34, and 2 adult 
 
 > **Common mistake:** writing 3x + 5y = 34, mixing numbers from the two sentences. Each sentence gives one equation, with its own numbers.
 
-### Example 6 (gold, MYP Extended): a line and a parabola
+### Example 6 (gold, usually MYP Extended): a line and a parabola
 
 **Solve y = x² + 1 ① and y = 2x + 4 ②.**
 
@@ -112,7 +114,7 @@ At a school concert, 3 adult tickets and 2 child tickets cost \$34, and 2 adult 
 
 > **Common mistake:** stopping at x = −1 or x = 3. Each x has its own y, and both pairs are answers.
 
-### Example 7 (gold, MYP Extended): a line and a circle
+### Example 7 (gold, usually MYP Extended): a line and a circle
 
 **Solve x² + y² = 25 and y = x + 1.** Substitute: x² + (x + 1)² = 25, so 2x² + 2x + 1 = 25, which is 2x² + 2x − 24 = 0. Divide by 2: x² + x − 12 = 0, so (x + 4)(x − 3) = 0. The points are (3, 4) and (−4, −3).
 
@@ -120,7 +122,7 @@ Square roots can appear. For x² + y² = 10 and y = 2x: x² + 4x² = 10, so x² 
 
 > **Common mistake:** writing (x + 1)² as x² + 1. Squaring a bracket gives x² + 2x + 1.
 
-### Example 8 (gold, MYP Extended): two, one or no points
+### Example 8 (gold, usually MYP Extended): two, one or no points
 
 Rearrange to ax² + bx + c = 0 and look at **b² − 4ac**: positive means two points, zero means one point (the line is a tangent), negative means the line misses the curve.
 
@@ -128,7 +130,7 @@ Rearrange to ax² + bx + c = 0 and look at **b² − 4ac**: positive means two p
 - y = 2x + 2 and y = x² + 3: x² − 2x + 1 = 0, b² − 4ac = 4 − 4 = 0, so **1 point**, (1, 4).
 - y = 2x + 1 and y = x² + 5: x² − 2x + 4 = 0, b² − 4ac = 4 − 16 = −12, so **no points**.
 
-### Example 9 (gold, MYP Extended): a word problem
+### Example 9 (gold, usually MYP Extended): a word problem
 
 A rectangle has perimeter 34 cm and area 60 cm², and its length x is greater than its width y. Then 2x + 2y = 34, so y = 17 − x, and xy = 60. Substitute: x(17 − x) = 60, so x² − 17x + 60 = 0 and (x − 5)(x − 12) = 0. The equations give two pairs, but the length is the longer side, so x = 12 and y = 5.
 
@@ -146,7 +148,7 @@ Each question has an x box and a y box (two rows of boxes when there are two pai
 
 ## FAQ
 
-**Which part is MYP Extended?** Simultaneous equations where both are linear sit in MYP Standard mathematics, so bronze and silver suit every Grade 9 and 10 class. A linear equation with a quadratic (a parabola, a circle or xy = k) and counting intersections with b² − 4ac is Extended content, so gold is for Extended classes (and for IGCSE Extended and GCSE Higher).
+**Which part is MYP Extended?** Simultaneous equations where both are linear are usually taught in MYP Standard mathematics, so bronze and silver suit every Grade 9 and 10 class. A linear equation with a quadratic (a parabola, a circle or xy = k) and counting intersections with b² − 4ac is usually taught in Extended mathematics in most MYP schools, so gold is written for Extended classes (and for IGCSE Extended and GCSE Higher). Schools draw the line a little differently, so check your own scheme.
 
 **Why are the gold answers whole numbers or square roots?** Each gold question is built so that the quadratic factorises, or has the form x² = k, so the exact answers are whole numbers or simple surds. That keeps the focus on the method, and every answer can be checked exactly.
 

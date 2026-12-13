@@ -15,6 +15,7 @@ const SK = L.skills.quadratics;
 
 let pass = 0, fail = 0;
 const fails = {};
+const DISC = [0, 0, 0];   // discriminant questions by number of roots
 function ok(cond, msg) {
   if (cond) { pass++; return true; }
   fail++; const k = msg.split(':')[0]; fails[k] = (fails[k] || 0) + 1;
@@ -119,6 +120,7 @@ for (const level of L.LEVELS) {
         } else if (q.k === 'disc') {
           const m = q.text.match(/^How many real roots does (.+) = 0 have\?$/), { a, b, c } = coeffs(m[1], '0'), D = b * b - 4 * a * c;
           ok(+q.answerText[0] === (D > 0 ? 2 : D === 0 ? 1 : 0) && q.answerText.includes('= ' + String(D).replace('-', '−')), `discriminant: wrong count or value (${D}): ${tag}`);
+          DISC[D > 0 ? 2 : D === 0 ? 1 : 0]++;
         } else {
           const n = (q.text.match(/\d+/g) || []).map(Number), dp = /2 decimal places/.test(q.text), A = answerVals(q.answerText).v;
           let want;
@@ -187,6 +189,8 @@ for (const a of ['-3 +- 2sqrt3', 'x = -3 ± 2√3', '-3+2√3, -3-2√3', '-3 + 
 r = q.check('-3 +- sqrt12'); ok(!r.correct && r.kind === 'simplify', `simplify surd: ${r.feedback}`);
 r = q.check('0.46, -6.46'); ok(!r.correct && r.kind === 'round', `exact wanted: ${r.feedback}`);
 r = q.check('3 +- 2sqrt3'); ok(!r.correct && /sign/.test(r.feedback), `ctss sign: ${r.feedback}`);
+// repeated roots are about 1 in 6 of the discriminant questions (not 1 in 3), so a sheet rarely gets several
+{ const n = DISC[0] + DISC[1] + DISC[2]; ok(DISC[1] / n > 0.1 && DISC[1] / n < 0.24 && DISC[0] / n > 0.18 && DISC[2] / n > 0.4, `discriminant: mix of 0, 1 and 2 roots ${JSON.stringify(DISC)}`); }
 q = mk({ k: 'disc', a: 2, b: -3, c: 5 });
 ok(q.answerText === '0 (b² − 4ac = −31 < 0)', `make: disc (${q.answerText})`);
 ok(q.check('0').correct && q.check('none').correct && q.check('no real roots').correct, 'accept no real roots');
