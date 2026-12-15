@@ -21,7 +21,7 @@ function fmt(a){
   return {t:(q/Math.pow(10,p)).toFixed(p),r:1};
 }
 // an unrounded value for a step: exact if short, else 5 s.f. and …
-const sh=a=>{if(Fr.ends(a)){var s=dt(a);if(s.length<=9) return s;}return +val(a).toPrecision(5)+'…';};
+const sh=a=>{if(Fr.ends(a)){var s=dt(a);if(s.length<=9) return s;}var v=val(a),k=Math.max(0,4-Math.floor(Math.log10(v))),p=Math.pow(10,k);return (Math.floor(v*p*(1+1e-12))/p).toFixed(k)+'…';};
 const an=w=>(/^[aeiou]/.test(w)?'An ':'A ')+w,a1=w=>an(w).toLowerCase();
 // ── worked steps: a coloured chip per line ──
 const row=(c,lab,h)=>({k:'el',html:`<span class="wel-row wel-k${c}"><span class="wel-chip">${lab}</span><span class="ws-m wel-line">${h}</span></span>`});
@@ -84,22 +84,22 @@ function make(z){
   if(k==='V'||k==='I'||k==='R'){
     var c=z.c,I=z.I,R=z.R,V=z.V;
     if(k==='V'){txt=`${an(c[0])} has a current of ${G(I)} through it and a resistance of ${G(R)}. Find the potential difference across it in V.`;
-      fig=circ({c:'? V',R:[G(R)],a:G(I),l:c[1]});FM('V = I × R');var i=base(I),r=base(R);
+      fig=circ({c:'? V',R:[G(R)],a:G(I),l:c[1]});var i=base(I),r=base(R);FM('V = I × R');
       st.push(row('s','substitute',`V = ${cI(dt(i)+' A')} × ${cR(dt(r)+' '+O)}`));var a=mul(i,r);calc('V',a,'V');if(!ans(a,'V','V')) return null;
       if(CV[I.u]) s(mul(Q(I.s),r),'Change mA to A first: ÷ 1000.');
       if(CV[R.u]) s(mul(i,Q(R.s)),'Change kΩ to Ω first: × 1000.');
       s(div(i,r),'V = I × R: multiply the current by the resistance.');s(div(r,i),'V = I × R: multiply, do not divide.');
     } else if(k==='I'){var u=z.u;txt=`${an(c[0])} has a resistance of ${G(R)} and a potential difference of ${V} V across it. Find the current through it in ${u}.`;
-      fig=circ({c:V+' V',R:[G(R)],a:'? '+u,l:c[1]});FM('I = V ÷ R');var r2=base(R),v=Q(V);
+      fig=circ({c:V+' V',R:[G(R)],a:'? '+u,l:c[1]});var r2=base(R),v=Q(V);FM('I = V ÷ R');
       st.push(row('s','substitute',`I = ${cV(V+' V')} ÷ ${cR(dt(r2)+' '+O)}`));var a2=div(v,r2);calc('I',a2,'A');if(!ans(a2,'A',u)) return null;
       var w=u==='mA'?K:F(1);s(mul(div(r2,v),w),'Upside down: I = V ÷ R, so the p.d. goes on top.');s(mul(mul(v,r2),w),'Divide: I = V ÷ R.');
       if(CV[R.u]) s(mul(div(v,Q(R.s)),w),'Change kΩ to Ω first: × 1000.');if(u==='mA') s(a2,'That is in amps. The question asks for mA: × 1000.');
     } else {txt=`${an(c[0])} has a potential difference of ${V} V across it and a current of ${G(I)} through it. Find its resistance in ${O}.`;
-      fig=circ({c:V+' V',R:['? '+O],a:G(I),l:c[1]});FM('R = V ÷ I');var i3=base(I),v3=Q(V);
+      fig=circ({c:V+' V',R:['? '+O],a:G(I),l:c[1]});var i3=base(I),v3=Q(V);FM('R = V ÷ I');
       st.push(row('s','substitute',`R = ${cV(V+' V')} ÷ ${cI(dt(i3)+' A')}`));var a3=div(v3,i3);calc('R',a3,O);if(!ans(a3,O,O)) return null;
       s(div(i3,v3),'Upside down: R = V ÷ I.');s(mul(v3,i3),'Divide: R = V ÷ I.');if(CV[I.u]) s(div(v3,Q(I.s)),'Change mA to A first: ÷ 1000.');}
   } else if(k==='Q'){var I4=z.I,t4=z.t;txt=`A current of ${G(I4)} flows for ${G(t4)}. Find the charge that flows in C.`;
-    fig=circ({R:[''],a:G(I4),t:'t = '+G(t4)});FM('Q = I × t');var i4=base(I4),s4=base(t4);
+    fig=circ({R:[''],a:G(I4),t:'t = '+G(t4)});var i4=base(I4),s4=base(t4);FM('Q = I × t');
     st.push(row('s','substitute',`Q = ${cI(dt(i4)+' A')} × ${cX(dt(s4)+' s')}`));var a4=mul(i4,s4);calc('Q',a4,'C');if(!ans(a4,'C','C')) return null;
     if(CV[t4.u]) s(mul(i4,Q(t4.s)),'Change minutes to seconds first: × 60.');if(CV[I4.u]) s(mul(Q(I4.s),s4),'Change mA to A first: ÷ 1000.');s(div(s4,i4),'Q = I × t: multiply.');
   } else if(k==='Qi'||k==='Qt'){var q5=Q(z.Q);
@@ -108,7 +108,7 @@ function make(z){
     else{txt=`A current of ${z.I} A carries a charge of ${z.Q} C. Find the time this takes in s.`;fig=circ({R:[''],a:z.I+' A',t:'t = ?'});FM('t = Q ÷ I');
       st.push(row('s','substitute',`t = ${cX(z.Q+' C')} ÷ ${cI(z.I+' A')}`));var a6=div(q5,Q(z.I));calc('t',a6,'s');if(!ans(a6,'s','s')) return null;s(div(Q(z.I),q5),'Upside down: t = Q ÷ I.');s(mul(q5,Q(z.I)),'Divide: t = Q ÷ I.');}
   } else if(k==='P'){var c7=z.c,I7=z.I;txt=`${an(c7[0])} has a potential difference of ${z.V} V across it and a current of ${G(I7)} through it. Find its power in W.`;
-    fig=circ({c:z.V+' V',R:['P = ? W'],a:G(I7),l:c7[1]});FM('P = V × I');var i7=base(I7);
+    fig=circ({c:z.V+' V',R:['P = ? W'],a:G(I7),l:c7[1]});var i7=base(I7);FM('P = V × I');
     st.push(row('s','substitute',`P = ${cV(z.V+' V')} × ${cI(dt(i7)+' A')}`));var a7=mul(Q(z.V),i7);calc('P',a7,'W');if(!ans(a7,'W','W')) return null;
     s(div(Q(z.V),i7),'P = V × I: multiply.');if(CV[I7.u]) s(mul(Q(z.V),Q(I7.s)),'Change mA to A first: ÷ 1000.');
   } else if(k==='P2'){var c8=z.c;txt=`A current of ${z.I} A flows through ${a1(c8[0])} of resistance ${z.R} ${O}. Find the power in W.`;
@@ -119,7 +119,7 @@ function make(z){
     FM('I = P ÷ V');st.push(row('s','substitute',`I = ${cX(z.P+' W')} ÷ ${cV(z.V+' V')}`));var a9=div(Q(z.P),Q(z.V));calc('I',a9,'A');if(!ans(a9,'A','A')) return null;
     s(div(Q(z.V),Q(z.P)),'Upside down: P = V × I, so I = P ÷ V.');s(mul(Q(z.P),Q(z.V)),'Divide: I = P ÷ V.');
   } else if(k==='E'){var t0=z.t,u0=z.u;txt=`${an(z.a)} rated ${z.P} W is switched on for ${G(t0)}. Find the energy it transfers in ${u0}.`;fig=plate(z.a,z.P+' W',G(t0));
-    FM('E = P × t');var s0=base(t0);st.push(row('s','substitute',`E = ${cX(z.P+' W')} × ${cX(dt(s0)+' s')}`));var a0=mul(Q(z.P),s0);calc('E',a0,'J');if(!ans(a0,'J',u0)) return null;
+    var s0=base(t0);FM('E = P × t');st.push(row('s','substitute',`E = ${cX(z.P+' W')} × ${cX(dt(s0)+' s')}`));var a0=mul(Q(z.P),s0);calc('E',a0,'J');if(!ans(a0,'J',u0)) return null;
     var w0=u0==='kJ'?div(F(1),K):F(1);if(CV[t0.u]) s(mul(mul(Q(z.P),Q(t0.s)),w0),`Change ${t0.u==='h'?'hours':'minutes'} to seconds first.`);if(u0==='kJ') s(a0,'That is in J. The question asks for kJ: ÷ 1000.');
   } else if(k==='kWh'||k==='cost'){var t1=z.t,kw=div(Q(z.P),K),h1=t1.u==='h'?Q(t1.s):div(Q(t1.s),F(60)),d=z.d||1,ht=mul(h1,F(d));
     txt=`${an(z.a)} rated ${z.P} W is used for ${G(t1)}${z.d?` a day for ${z.d} days`:''}.`;

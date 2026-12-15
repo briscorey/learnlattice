@@ -1,0 +1,83 @@
+# Worked examples on the electricity calculations generator page. The generated questions are checked by
+# tests/worksheets-electricity.test.js; these pin the page text.
+- page: worksheets/science/physics/electricity
+  what: "Example 1: 250 mA = 0.25 A, V = 0.25 × 12 = 3 V; the slip 250 × 12 = 3000"
+  compute: "250 / 1000 * 12 if 250 * 12 == 3000 else 0"
+  fmt: ".0f"
+  expect: "3"
+  contains: ["250 mA ÷ 1000 = 0.25 A", "0.25 A × 12 Ω = **3 V**", "**Common mistake:** 3000 V. That is 250 × 12"]
+- page: worksheets/science/physics/electricity
+  what: "Example 2: 6 ÷ 4700 = 0.0012765… A = 1.2765… mA ≈ 1.28 mA; the slip 4700 ÷ 6 ≈ 783"
+  compute: "6 / 4700 * 1000"
+  fmt: ".2f"
+  expect: "1.28"
+  contains: ["4.7 kΩ × 1000 = 4700 Ω", "6 V ÷ 4700 Ω = 0.0012765… A", "1.2765… mA ≈ **1.28 mA** (3 s.f.)"]
+- page: worksheets/science/physics/electricity
+  what: "Example 2: unrounded 6 ÷ 4700 cut to 5 s.f. (0.00127659…)"
+  compute: "math.floor(6 / 4700 * 1e7) / 1e7"
+  fmt: ".7f"
+  expect: "0.0012765"
+- page: worksheets/science/physics/electricity
+  what: "Example 2 slip: 4700 ÷ 6"
+  compute: "4700 / 6"
+  fmt: ".0f"
+  expect: "783"
+- page: worksheets/science/physics/electricity
+  what: "Example 3: 4 min = 240 s, Q = 1.5 × 240 = 360 C; the slip 1.5 × 4 = 6"
+  compute: "1.5 * 4 * 60 if 1.5 * 4 == 6 else 0"
+  fmt: ".0f"
+  expect: "360"
+  contains: ["4 min × 60 = 240 s", "1.5 A × 240 s = **360 C**", "**Common mistake:** 6 C. That is 1.5 × 4"]
+- page: worksheets/science/physics/electricity
+  what: "Example 4: 12 × 0.6 = 7.2 W; 0.5² × 12 = 3 W; the slips 0.5 × 12 = 6 and 0.5 × 2 = 1"
+  compute: "12 * 0.6 if 0.5 ** 2 * 12 == 3 and 0.5 * 12 == 6 else 0"
+  fmt: ".1f"
+  expect: "7.2"
+  contains: ["P = V × I = 12 × 0.6 = **7.2 W**", "0.5² × 12 = 0.25 × 12 = **3 W**", "**Common mistake:** 6 W for the resistor"]
+- page: worksheets/science/physics/electricity
+  what: "Example 5: 2000 W × 180 s = 360 000 J = 360 kJ"
+  compute: "2000 * 3 * 60 / 1000"
+  fmt: ".0f"
+  expect: "360"
+  contains: ["3 min × 60 = 180 s", "2000 W × 180 s = 360 000 J", "360 000 J ÷ 1000 = **360 kJ**"]
+- page: worksheets/science/physics/electricity
+  what: "Example 6: 2 kW × 0.75 h = 1.5 kWh; slips 2000 × 0.75 = 1500 and 2 × 45 = 90"
+  compute: "2000 / 1000 * 45 / 60 if 2000 * 0.75 == 1500 and 2 * 45 == 90 else 0"
+  fmt: ".1f"
+  expect: "1.5"
+  contains: ["2 kW × 0.75 h = **1.5 kWh**", "**Common mistake:** 1500 kWh or 90 kWh"]
+- page: worksheets/science/physics/electricity
+  what: "Example 6: 3 h × 7 = 21 h, 2 kW × 21 h = 42 kWh, 42 × 30 = 1260 cents = $12.60"
+  compute: "2 * 3 * 7 * 30 if 2 * 21 == 42 else 0"
+  fmt: ".0f"
+  expect: "1260"
+  contains: ["3 h × 7 = 21 h", "2 kW × 21 h = 42 kWh", "42 × 30 = **1260 cents** (\\$12.60)"]
+- page: worksheets/science/physics/electricity
+  what: "Example 7: series 10 + 20 = 30 Ω, 12 ÷ 30 = 0.4 A, 0.4 × 20 = 8 V, 0.4 × 10 = 4 V"
+  compute: "12 / (10 + 20) * 20 if round(12 / 30 * 10, 9) == 4 else 0"
+  fmt: ".0f"
+  expect: "8"
+  contains: ["R = 10 Ω + 20 Ω = 30 Ω", "12 V ÷ 30 Ω = 0.4 A", "0.4 A × 20 Ω = **8 V**", "4 V + 8 V = 12 V", "**Common mistake:** 6 V"]
+- page: worksheets/science/physics/electricity
+  what: "Example 8: 6 Ω ∥ 3 Ω = 2 Ω (1/R = 0.5); series slip 9"
+  compute: "1 / (Fraction(1, 6) + Fraction(1, 3))"
+  fmt: ".0f"
+  expect: "2"
+  contains: ["1/R = 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 0.5", "R = 1 ÷ 0.5 = **2 Ω**", "**Common mistake:** 9 Ω or 0.5 Ω"]
+- page: worksheets/science/physics/electricity
+  what: "Example 8: 22 Ω ∥ 100 Ω = 18.032… ≈ 18.0 Ω"
+  compute: "1 / (1 / 22 + 1 / 100)"
+  fmt: ".1f"
+  expect: "18.0"
+  contains: ["1/22 + 1/100 = 0.045454… + 0.01 = 0.055454…", "R = 1 ÷ 0.055454… = 18.032… ≈ **18.0 Ω** (3 s.f.)"]
+- page: worksheets/science/physics/electricity
+  what: "Example 8: 22 Ω ∥ 100 Ω unrounded, cut to 5 s.f. (18.0327…)"
+  compute: "math.floor(1 / (1 / 22 + 1 / 100) * 1000) / 1000"
+  fmt: ".3f"
+  expect: "18.032"
+- page: worksheets/science/physics/electricity
+  what: "Example 9: parallel 12 ÷ 4 = 3 A, 12 ÷ 6 = 2 A, total 5 A; the slip 12 ÷ 10 = 1.2"
+  compute: "12 / 4 + 12 / 6 if 12 / (4 + 6) == 1.2 else 0"
+  fmt: ".0f"
+  expect: "5"
+  contains: ["I₁ = 12 V ÷ 4 Ω = 3 A and I₂ = 12 V ÷ 6 Ω = 2 A", "I = 3 A + 2 A = **5 A**", "**Common mistake:** 1.2 A. That is 12 ÷ (4 + 6)"]

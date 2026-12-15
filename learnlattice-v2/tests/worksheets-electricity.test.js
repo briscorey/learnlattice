@@ -270,6 +270,9 @@ acc(q, ['1260', '1,260', '$12.60', '1260c', '1260 cents']); hint(q, '180', /one 
 q = mk({ k: 'sV', V: '12', R: ['10', '20'], n: 1 }); ok(q.answerText === '8 V', 'make: series 12 V, 20 Ω of 30 Ω = 8 V'); hint(q, '4', /other resistor/, 'other'); hint(q, '6', /proportion/, 'equal share');
 q = mk({ k: 'pR', R: ['6', '3'] }); ok(q.answerText === '2 Ω' && /wel-ext/.test(q.html), 'make: 6 ∥ 3 = 2'); hint(q, '9', /series total/, 'sum'); hint(q, '0.5', /Flip it/, '1/R');
 q = mk({ k: 'pR', R: ['10', '15'] }); ok(q.answerText === '6 Ω', 'make: 10 ∥ 15 = 6');
+q = mk({ k: 'P', c: ['lamp', 1], V: '12', I: g('0.6', 'A') }); ok(q.answerText === '7.2 W', 'make: 12 × 0.6 = 7.2 W');
+q = mk({ k: 'pR', R: ['22', '100'] }); ok(q.answerText === '18.0 Ω' && /3 significant figures/.test(q.text), 'make: 22 ∥ 100 = 18.0 (3 s.f.)'); acc(q, ['18.0', '18.03', '18.0 ohms']);
+q = mk({ k: 'kWh', a: 'electric heater', P: '2000', t: g('3', 'h'), d: 7 }); ok(q.answerText === '42 kWh', 'make: 2 kW × 21 h = 42 kWh');
 q = mk({ k: 'pI', V: '12', R: ['4', '6'] }); ok(q.answerText === '5 A', 'make: 3 + 2 = 5 A'); hint(q, '1.2', /treats them as series/, 'series'); hint(q, '3', /one branch/, 'branch');
 q = mk({ k: 'V', c: ['resistor', 0], I: g('250', 'mA'), R: g('12', 'Ω') });
 for (const bad of ['', '   ', 'abc', '3,5', '1/0', '--5', '9'.repeat(50), '3 furlongs']) { r = q.check(bad); ok(r && !r.correct && r.feedback.length > 3, `fuzz: "${bad}"`); }

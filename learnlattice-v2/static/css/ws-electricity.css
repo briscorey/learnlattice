@@ -1,0 +1,106 @@
+/* Electricity calculations generator (/worksheets/science/physics/electricity/ and its online page). Loaded only there,
+   after worksheet-generator.css. The circuit in each question (standard symbols: cell, resistor, lamp, ammeter, junction
+   dots), the appliance rating plates, the Extended label, the coloured steps of the worked solutions
+   (static/js/worksheets/electricity.js) and the animated hero (layouts/partials/worksheets/visual-electricity.html).
+   Potential difference blue, current orange, resistance purple, charge, time and power teal. Colours live on :root so
+   printed sheets keep them. */
+:root{--el-v:#1F6FB2;--el-i:#C2410C;--el-r:#7B3FBF;--el-x:#0C8599;--el-a:#2E7A4C;--el-un:#D6336C;--el-ink:#1F2A2E;--el-paper:#fff;--el-wire:#33414A;
+  --el-kf:#7B3FBF;--el-ks:#1F6FB2;--el-kc:#C2410C;--el-kr:#0C8599;--el-kk:#2B8A3E;--el-ku:#A61E4D;--el-plate:#FFF4D6;--el-bolt:#F2B705}
+html.dark .ws-preview--online{--el-v:#8CBDEB;--el-i:#FFA472;--el-r:#C4A3F0;--el-x:#66D9E8;--el-a:#8FD1A8;--el-un:#F39AC4;--el-ink:#E8EEF4;--el-paper:#1e293b;--el-wire:#C9D3DB;
+  --el-kf:#C4A3F0;--el-ks:#8CBDEB;--el-kc:#FFA472;--el-kr:#66D9E8;--el-kk:#8FD1A8;--el-ku:#F39AC4;--el-plate:#3a3320;--el-bolt:#FFD43B}
+
+/* ── question: the circuit or plate beside the words ── */
+.wel-q{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.3em .8em;white-space:normal;line-height:1.4}
+.wel-qt{flex:1 1 9em}
+.wel-q>svg{order:2}
+.wel-fig{flex:none;width:11em;height:auto;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wel-ap{width:8.6em}
+.ws-oq .wel-fig{width:13em}.ws-oq .wel-ap{width:10em}
+.wel-ext{display:inline-block;padding:0 .5em;margin-right:.2em;border-radius:999px;font:700 .72em/1.5 'Atkinson Hyperlegible',sans-serif;letter-spacing:.03em;
+  color:#fff;background:var(--el-r);vertical-align:.12em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .ws-preview--online .wel-ext{color:#141c26}
+/* circuit symbols */
+.wel-w{stroke:var(--el-wire);stroke-width:2.4;stroke-linecap:round}
+.wel-gap{fill:var(--el-paper)}
+.wel-cl{stroke:var(--el-ink);stroke-width:2.6;stroke-linecap:round}
+.wel-cs{stroke:var(--el-ink);stroke-width:6}
+.wel-r{fill:color-mix(in srgb,var(--el-r) 16%,var(--el-paper));stroke:var(--el-ink);stroke-width:2.2}
+.wel-r.wel-hi{fill:color-mix(in srgb,var(--el-un) 28%,var(--el-paper));stroke:var(--el-un);stroke-width:3}
+.wel-lp{fill:#FFF3BF;stroke:var(--el-ink);stroke-width:2.2}
+.wel-x{stroke:var(--el-ink);stroke-width:2;stroke-linecap:round}
+.wel-am{fill:color-mix(in srgb,var(--el-i) 14%,var(--el-paper));stroke:var(--el-ink);stroke-width:2.2}
+.wel-j{fill:var(--el-ink)}
+.wel-t{font-size:14px;font-weight:800;text-anchor:middle;fill:var(--el-ink);paint-order:stroke;stroke:var(--el-paper);stroke-width:4px;stroke-linejoin:round}
+.wel-tc{fill:var(--el-v)}.wel-tr{fill:var(--el-r)}.wel-ta{fill:var(--el-i)}.wel-tt,.wel-tk{fill:var(--el-x)}
+.wel-ai{font-size:12px;stroke:none;fill:var(--el-ink)}
+.wel-t.wel-un{fill:var(--el-un)}
+/* appliance rating plate */
+.wel-pl{fill:var(--el-plate);stroke:var(--el-ink);stroke-width:1.6}
+.wel-bt{fill:var(--el-bolt);stroke:var(--el-ink);stroke-width:1.3;stroke-linejoin:round}
+.wel-tn{font-size:13px;font-weight:700;stroke:var(--el-plate)}
+.wel-tp{fill:var(--el-x);font-size:17px;stroke:var(--el-plate)}
+.wel-ap .wel-tt,.wel-ap .wel-tk{stroke:var(--el-plate)}
+.wel-tk{font-size:12.5px}
+
+/* ── answer, worked solutions: a chip per step ── */
+.ws-key .wel-a,.wel-a{color:var(--el-a);font-weight:700}
+.wel-cv{color:var(--el-v)}.wel-ci{color:var(--el-i)}.wel-cr{color:var(--el-r)}.wel-cx{color:var(--el-x)}
+.ws-sols ul:has(.wel-row){padding-left:1.1em;gap:.34em}
+.wel-kf{--k:var(--el-kf)}.wel-ks{--k:var(--el-ks)}.wel-kc{--k:var(--el-kc)}.wel-kr{--k:var(--el-kr)}.wel-kk{--k:var(--el-kk)}.wel-ku{--k:var(--el-ku)}
+.wel-row{display:grid;grid-template-columns:6.8em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wel-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;
+  background:color-mix(in srgb,var(--k,#5C6366) 15%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .ws-preview--online .wel-chip{background:color-mix(in srgb,var(--k,#A9B4BC) 22%,#1e293b)}
+.wel-line{white-space:normal}
+.wel-fin{display:block}
+.wel-fin .ws-m{font-size:1.08em;font-weight:700}
+.wel-fin .wel-a{padding:0 .3em;border-radius:.35em;background:#DFF3E6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .ws-preview--online .wel-fin .wel-a{background:#1d3b2b}
+
+/* ── online, print ── */
+.ws-oq .wel-q{white-space:normal}
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+@media print{
+  .wev{display:none}
+  #ws-print-root .wel-fig{width:9.4em}#ws-print-root .wel-ap{width:7.4em}
+  #ws-print-root .wel-chip,#ws-print-root .wel-fig,#ws-print-root .wel-ext{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ── hero: a circuit lights up, V = IR, then series and parallel ── */
+.wev{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--v:#1F6FB2;--i:#C2410C;--r:#7B3FBF;--e:#2E7A4C;--ln:#1F6FB2;--wire:#33414A;--glow:#FFD43B;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(31,111,178,.2);box-shadow:0 10px 30px rgba(31,111,178,.12)}
+html.dark .wev{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--v:#8CBDEB;--i:#FFA472;--r:#C4A3F0;--e:#8FD1A8;--ln:#8CBDEB;--wire:#C9D3DB;border-color:#334155;box-shadow:none}
+.wev-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wev-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ln);background:color-mix(in srgb,var(--ln) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wev-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wev-svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}
+.wev-w{fill:none;stroke:var(--wire);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.wev-gap{fill:var(--card)}
+.wev-cell{stroke:var(--ink);stroke-width:3}.wev-cell2{stroke:var(--ink);stroke-width:7}
+.wev-r{fill:color-mix(in srgb,var(--r) 18%,transparent);stroke:var(--ink);stroke-width:2.4}
+.wev-lp{fill:#FFF3BF;stroke:var(--ink);stroke-width:2.4}
+.wev-x{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.wev-am{fill:color-mix(in srgb,var(--i) 16%,transparent);stroke:var(--ink);stroke-width:2.4}
+.wev-glow{fill:var(--glow);opacity:.55}
+.wev-flow{fill:none;stroke:var(--i);stroke-width:3;stroke-dasharray:3 13;stroke-linecap:round}
+.wev-t{font:800 15px 'Atkinson Hyperlegible',sans-serif;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.wev-tv{fill:var(--v)}.wev-ti{fill:var(--i)}.wev-tr{fill:var(--r)}.wev-te{fill:var(--e)}
+.wev-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wev-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--v)}
+.wev-ki{background:var(--i)}.wev-kr{background:var(--r)}.wev-ke{background:var(--e)}
+html.dark .wev-k{color:#141c26}
+.wev-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wev-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wev-btn:hover{border-color:var(--ln)}
+.wev-btn:focus-visible{outline:3px solid var(--ln);outline-offset:2px}
+.wev-btn--go{margin-left:auto;background:var(--ln);border-color:var(--ln);color:#fff}
+html.dark .wev-btn--go{color:#141c26}
+.wev:not(.wev-js) [data-cap]:not([data-cap="3"]){display:none}
+.wev-js [data-at]{opacity:0;transition:opacity .45s ease}
+.wev-js .on{opacity:1}
+.wev-js [data-cap]{display:none}
+.wev-js [data-cap].on{display:inline}
+.wev-nt *{transition:none!important}
+@media screen and (prefers-reduced-motion:no-preference){.wev-js .on .wev-flow{animation:wev-run 1.2s linear infinite}}
+@keyframes wev-run{to{stroke-dashoffset:-32}}
+@media (prefers-reduced-motion:reduce){.wev *{transition:none!important;animation:none!important}}

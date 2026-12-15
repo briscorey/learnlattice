@@ -561,3 +561,18 @@ skills:
     blurb: "Blocks on a balance, cuboids, measuring cylinders and beakers drawn in colour: density = mass ÷ volume, float or sink, rearranging, kg/m³ and which material is it."
     sample: "60 g ÷ 24 cm³ = 2.5 g/cm³"
     levels: ["Mass ÷ volume, float or sink", "Rearranging, cuboids, displacement", "kg/m³, identify it, other liquids"]
+  - id: electricity
+    title: Electricity calculations
+    short: "Electricity"
+    status: live
+    subject: science
+    url: /worksheets/science/physics/electricity/
+    branch: Physics
+    topic: Electricity
+    icon: bolt
+    job: "calculate current, voltage, power and cost"
+    grades: "Grades 8–10"
+    tags: ["MYP Years 3–5", "GCSE Physics", "IGCSE Physics 0625", "NGSS HS-PS3-1"]
+    blurb: "Circuits drawn with standard symbols: V = IR and Q = It with mA and kΩ, power, kWh and the cost of electricity, then series and parallel circuits, answers to 3 s.f. where needed."
+    sample: "I = 6 V ÷ 4700 Ω = 1.28 mA"
+    levels: ["V = IR, Q = It, mA, kΩ, minutes", "P = VI, P = I²R, E = Pt, kWh, cost", "Series and parallel circuits"]
