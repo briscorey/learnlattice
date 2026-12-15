@@ -30,7 +30,7 @@ function graph(o){
   var [xm,xs]=ax(o.xm),[ym,ys]=ax(o.ym),x0=34,y0=146,sx=176/xm,sy=132/ym,X=x=>f1(x0+x*sx),Y=y=>f1(y0-y*sy),s='',i,p=[];
   for(i=0;i<=xm;i+=xs) s+=`<line class="wpp-gl" x1="${X(i)}" x2="${X(i)}" y1="${y0}" y2="12"/><text class="wpp-nx" x="${X(i)}" y="${y0+13}">${i}</text>`;
   for(i=ys;i<=ym;i+=ys) s+=`<line class="wpp-gl" x1="${x0}" x2="${X(xm)}" y1="${Y(i)}" y2="${Y(i)}"/><text class="wpp-ny" x="${x0-4}" y="${f1(Y(i)+3.5)}">${i}</text>`;
-  s+=`<path class="wpp-ax" d="M${x0} 8V${y0}H${X(xm)+6}"/><text class="wpp-axl" x="${X(xm)+4}" y="${y0+13}">${o.X||'x'}</text><text class="wpp-axl" x="${x0-14}" y="12">${o.Y||'y'}</text>`;
+  s+=`<path class="wpp-ax" d="M${x0} 8V${y0}H${X(xm)+6}"/><text class="wpp-axl" x="${X(xm)+9}" y="${y0+4}">${o.X||'x'}</text><text class="wpp-axl" x="${x0+5}" y="9">${o.Y||'y'}</text>`;
   var a=typeof o.from==='function'?o.from(ym):o.from||0;
   for(i=0;i<=48;i++){var x=a+(xm-a)*(o.inv?(i/48)*(i/48):i/48),y=o.f(x);if(y>=-1e-9&&y<=ym+1e-9) p.push(X(x)+','+Y(y));}
   s+=`<polyline class="wpp-cu" points="${p.join(' ')}"/>`+o.pts.map(q=>`<circle class="wpp-pt wpp-${q[2]||'a'}" cx="${X(q[0])}" cy="${Y(q[1])}" r="3.6"/>`).join('');
@@ -114,7 +114,7 @@ function make(z){
     if((t==='d')!==sR||(t==='i')!==sP) return null;
     if(k==='tab'){
       T=`Table: x = ${xs.join(', ')}; y = ${ys.map(nt).join(', ')}. `+Q;H=`<span class="wpp-ask">${Q}</span>${htab([['x',xs],['y',ys.map(nt)]])}`;
-      st=[vis(htab([['x',xs],['y',ys.map(nt)],['y ÷ x',xs.map((x,i)=>`${nt(ys[i])} ÷ ${x} ${nd(ys[i]/x)}`),sR?'wpp-same':'wpp-diff'],['x × y',pr,sP?'wpp-same':'wpp-diff']])),
+      st=[vis(htab([['x',xs],['y',ys.map(nt)],['y ÷ x',xs.map((x,i)=>nd(ys[i]/x).replace('= ','')),sR?'wpp-same':'wpp-diff'],['x × y',pr,sP?'wpp-same':'wpp-diff']])),
         row('d','y ÷ x',sR?`always ${rq[0]}: the same every time`:'not the same every time'),row('i','x × y',sP?`always ${pr[0]}: the same every time`:'not the same every time')];
     } else {
       var pts=xs.map((x,i)=>[x,ys[i]]),shape=t==='i'?'a curve':'a straight line',ptx=pts.map(p=>`(${p[0]}, ${nt(p[1])})`);
@@ -134,7 +134,7 @@ function make(z){
       var S=SC[z.f%SC.length],M=powR(S[0],p);
       T=`${Y} is ${ph}. ${X} is ${S[1]}. What happens to ${Y}?`;at='s';A=M;al=Y+' is';
       ans=M[1]===1?`${Y} is multiplied by ${M[0]}`:`${Y} is divided by ${M[1]}`;
-      st=[row('r','rule',p>0?`${Y} = k${X}${SQ[p]}`:`${Y} = k/${X}${SQ[-p]}`),row('m','× '+tx(S[0]),`${X} is multiplied by ${tx(S[0])}`),
+      st=[row('r','rule',p>0?`${Y} = k${X}${SQ[p]}`:`${Y} = k/${X}${SQ[-p]}`),row('m','× '+Fr.text(S[0]),`${X} is ${S[1]}: multiplied by ${Fr.text(S[0])}`),
         row('p',p>0?'power':'one over',`${p>0?'':'1 ÷ '}${Math.abs(p)>1?(S[0][1]>1?'('+Fr.text(S[0])+')²':S[0][0]+'²'):Fr.text(S[0])} = ${Fr.text(M)}`)];
       q.f=S[0];q.p=p;fin(ans.replace(/(\d+)$/,cv('b','$1')));H=T;
     } else {
