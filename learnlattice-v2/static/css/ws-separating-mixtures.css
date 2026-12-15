@@ -1,0 +1,132 @@
+/* Separating mixtures generator (/worksheets/science/chemistry/separating-mixtures/ and its online page). Loaded only
+   there, after worksheet-generator.css. One colour per technique (filtration teal, evaporation orange, crystallisation
+   purple, magnet red, sieving amber, decanting blue, distillation indigo, chromatography pink, fractional green), on
+   chips in the answers and on each step of a worked solution. Apparatus is drawn in grey glass with blue liquids.
+   Markup: static/js/worksheets/separating-mixtures.js; the hero: layouts/partials/worksheets/visual-separating-mixtures.html.
+   Colours sit on :root so printed sheets keep them. */
+:root{--sp-fil:#0C8599;--sp-eva:#D9480F;--sp-cry:#7B3FBF;--sp-mag:#D9363E;--sp-sie:#A65F00;--sp-dec:#1C6FD1;--sp-dis:#4C5BD4;--sp-chr:#C2255C;--sp-fra:#2E7A4C;--sp-sol:#1098AD;
+  --sp-ink:#1F2A2E;--sp-mute:#5C6366;--sp-paper:#fff;--sp-gl:#6B7A86;--sp-liq:#A5D8FF;--sp-sand:#E3B866;--sp-ok:#2E7A4C}
+html.dark .ws-preview--online{--sp-fil:#66D9E8;--sp-eva:#FFA94D;--sp-cry:#C4A3F0;--sp-mag:#FF8A8F;--sp-sie:#F5B84A;--sp-dec:#8CBDEB;--sp-dis:#A5B4FC;--sp-chr:#F783AC;--sp-fra:#8FD1A8;--sp-sol:#66D9E8;
+  --sp-ink:#E8EEF4;--sp-mute:#A9B4BC;--sp-paper:#1e293b;--sp-gl:#A9B4BC;--sp-liq:#1971C2;--sp-sand:#C99A45;--sp-ok:#8FD1A8}
+.wsp-rfil,.wsp-t-fil{--k:var(--sp-fil)}.wsp-reva,.wsp-t-eva{--k:var(--sp-eva)}.wsp-rcry,.wsp-t-cry{--k:var(--sp-cry)}.wsp-rmag,.wsp-t-mag{--k:var(--sp-mag)}
+.wsp-rsie,.wsp-t-sie{--k:var(--sp-sie)}.wsp-t-dec{--k:var(--sp-dec)}.wsp-rdis,.wsp-t-dis{--k:var(--sp-dis)}.wsp-rchr,.wsp-t-chr{--k:var(--sp-chr)}.wsp-t-fra{--k:var(--sp-fra)}.wsp-rsol{--k:var(--sp-sol)}
+.wsp-p-size{--k:var(--sp-sie)}.wsp-p-sol{--k:var(--sp-sol)}.wsp-p-bp{--k:var(--sp-eva)}.wsp-p-mag{--k:var(--sp-mag)}.wsp-p-den{--k:var(--sp-dec)}
+.wsp-rm,.wsp-rd{--k:var(--sp-dec)}.wsp-rp,.wsp-rf{--k:var(--sp-cry)}.wsp-rt,.wsp-rk{--k:var(--sp-ok)}.wsp-rc,.wsp-rr{--k:var(--sp-fil)}
+
+/* ── answers: technique and property chips ── */
+.wsp-q{white-space:normal;line-height:1.55}
+.wsp-a{font-weight:700;color:var(--sp-ok);white-space:normal}
+.wsp-tq,.wsp-pr{display:inline-block;padding:0 .5em;border-radius:.5em;font-weight:700;white-space:nowrap;color:#fff;background:var(--k);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wsp-pr{border-radius:999px;background:color-mix(in srgb,var(--k) 16%,var(--sp-paper));color:var(--k);border:1.5px solid var(--k)}
+html.dark .ws-preview--online .wsp-tq{color:#141c26}
+.wsp-pn{color:var(--sp-ok)}
+/* the drawing in a question */
+.wsp-qd{display:block;margin:.35em 0 .1em}
+.wsp-qd .wsp-fig{width:min(100%,15em)}
+/* step cards and options */
+.wsp-cards,.wsp-opts{display:grid;gap:.3em;margin:.45em 0 .15em}
+.wsp-card,.wsp-opt{display:grid;grid-template-columns:1.7em minmax(0,1fr);align-items:baseline;padding:.25em .55em .3em .3em;border:1.5px solid color-mix(in srgb,var(--sp-dis) 35%,transparent);border-radius:.6em;background:color-mix(in srgb,var(--sp-dis) 6%,var(--sp-paper));font-family:'Atkinson Hyperlegible',sans-serif;font-size:.92em;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wsp-card b,.wsp-opt b{justify-self:center;font:700 1em 'Fraunces',Georgia,serif;color:var(--sp-dis)}
+.wsp-opt{border-color:color-mix(in srgb,var(--sp-chr) 35%,transparent);background:color-mix(in srgb,var(--sp-chr) 5%,var(--sp-paper))}
+.wsp-opt b{color:var(--sp-chr)}
+
+/* ── worked solutions: a chip per step ── */
+.ws-sols ul:has(.wsp-row){padding-left:1.1em;gap:.34em}
+.wsp-row{display:grid;grid-template-columns:6.6em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wsp-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;text-align:center;
+  background:color-mix(in srgb,var(--k,#5C6366) 15%,#fff);color:var(--k,#5C6366);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .ws-preview--online .wsp-chip{background:color-mix(in srgb,var(--k) 18%,#1e293b)}
+.wsp-say{min-width:0;font-family:'Atkinson Hyperlegible',sans-serif;font-size:.94em;color:var(--sp-ink);line-height:1.55;white-space:normal}
+.wsp-say>b{color:var(--k);font-family:'Fraunces',Georgia,serif}
+.wsp-why{display:block;font-size:.9em;color:var(--sp-mute)}
+.wsp-viz{display:flex;flex-wrap:wrap;gap:.4em 1.6em;align-items:flex-end;margin:.25em 0 .4em;min-width:0}
+.wsp-viz .wsp-fig{width:min(100%,14em)}
+.wsp-row.wsp-fin{display:block;margin-top:.15em}
+.wsp-fin .ws-m{font-size:1.08em;font-weight:700;color:var(--sp-ok);white-space:normal}
+/* a part of a whole (recovered mass), the excess over 100% hatched */
+.wsp-bar{display:flex;width:min(100%,20em);height:1.4em;border-radius:.5em;overflow:hidden;background:color-mix(in srgb,var(--sp-mute) 18%,transparent);font:700 .76em/1.4em 'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wsp-seg{min-width:0;overflow:hidden;white-space:nowrap;padding-left:.5em;color:#fff;background:var(--sp-fil)}
+.wsp-ex{background:repeating-linear-gradient(45deg,var(--sp-mag) 0 4px,transparent 4px 8px)}
+html.dark .ws-preview--online .wsp-seg{color:#141c26}
+/* boiling-point ladder */
+.wsp-lad{display:flex;flex-wrap:wrap;gap:.3em}
+.wsp-rung{display:inline-grid;justify-items:center;padding:.15em .6em;border-radius:.5em;border:1.5px solid color-mix(in srgb,var(--sp-fra) 40%,transparent);font-size:.82em;line-height:1.25;color:var(--sp-ink)}
+.wsp-rung b{color:var(--sp-eva)}
+.wsp-rung.wsp-on{background:color-mix(in srgb,var(--sp-fra) 16%,var(--sp-paper));border-color:var(--sp-fra);font-weight:700}
+
+/* ── drawings ── */
+.wsp-fig{display:block;height:auto;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wsp-gl,.wsp-dish{fill:none;stroke:var(--sp-gl);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.wsp-dish{stroke-width:3}
+.wsp-liq,.wsp-sv{fill:var(--sp-liq);opacity:.85}
+.wsp-pap,.wsp-cp{fill:#FFFDF6;stroke:#C9B98F;stroke-width:1.2}
+.wsp-sand{fill:var(--sp-sand)}
+.wsp-drop{fill:var(--sp-dec)}
+.wsp-stm{fill:none;stroke:var(--sp-gl);stroke-width:1.4;stroke-dasharray:3 3;opacity:.7}
+.wsp-gz{fill:#ADB5BD}.wsp-tri{fill:none;stroke:#495057;stroke-width:3}
+.wsp-bn{fill:#868E96}.wsp-fl{fill:#FFA94D;opacity:.9}.wsp-fi{fill:#4DABF7}
+.wsp-stp{fill:#495057}.wsp-th{stroke:#ADB5BD;stroke-width:4;stroke-linecap:round}.wsp-thb{fill:var(--sp-mag)}
+.wsp-cj{fill:color-mix(in srgb,var(--sp-liq) 40%,transparent);stroke:var(--sp-gl);stroke-width:2}.wsp-wa{fill:none;stroke:var(--sp-dec);stroke-width:2.4}
+.wsp-rod{fill:#868E96}
+.wsp-wet{fill:color-mix(in srgb,var(--sp-liq) 28%,transparent)}
+.wsp-sf{stroke:var(--sp-dec);stroke-width:1.6;stroke-dasharray:5 3}
+.wsp-pl{stroke:#495057;stroke-width:1.4}
+.wsp-dye{stroke:rgba(0,0,0,.18);stroke-width:1}
+.wsp-c0{fill:#E03131}.wsp-c1{fill:#1C7ED6}.wsp-c2{fill:#F2C200}.wsp-c3{fill:#2F9E44}.wsp-c4{fill:#9C36B5}
+.wsp-lb line{stroke:var(--sp-mute);stroke-width:1.1}.wsp-lb circle{fill:var(--sp-mute)}
+.wsp-lb .wsp-lc{fill:var(--sp-paper);stroke:var(--sp-dis);stroke-width:1.8}
+.wsp-lb text{font-size:11px;font-weight:800;text-anchor:middle;fill:var(--sp-dis)}
+.wsp-hl line{stroke:var(--sp-mag);stroke-width:2}.wsp-hl circle{fill:var(--sp-mag)}.wsp-hl .wsp-lc{fill:var(--sp-mag);stroke:var(--sp-mag)}.wsp-hl text{fill:#fff}
+.wsp-tl{font-size:10px;fill:var(--sp-mute)}
+.wsp-dm{fill:none;stroke:var(--sp-chr);stroke-width:1.6}.wsp-dmf{stroke:var(--sp-dec)}
+.wsp-dt{font-size:11px;font-weight:800;fill:var(--sp-chr);text-anchor:end}.wsp-dmf+.wsp-dt{fill:var(--sp-dec);text-anchor:start}
+.wsp-xl{stroke:var(--sp-mute);stroke-width:1;stroke-dasharray:2 3}
+.wsp-tc{font:700 12px 'Fraunces',Georgia,serif;fill:var(--sp-ink);text-anchor:middle}.wsp-tx{fill:var(--sp-chr)}
+@media screen and (prefers-reduced-motion:no-preference){.ws-sols .wsp-hl{animation:wsp-in .5s both}}
+@keyframes wsp-in{from{opacity:.2}}
+
+/* ── online, print ── */
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+@media print{
+  .wsv{display:none}
+  #ws-print-root .wsp-qd .wsp-fig{max-width:52mm}
+  #ws-print-root .wsp-viz .wsp-fig{max-width:44mm}
+  #ws-print-root .wsp-card,#ws-print-root .wsp-opt{break-inside:avoid}
+}
+
+/* ── hero: iron, sand and salt in three steps ── */
+.wsv{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--gl:#6B7A86;--liq:#A5D8FF;--sand:#E3B866;--mag:#D9363E;--fil:#0C8599;--eva:#D9480F;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(12,133,153,.2);box-shadow:0 10px 30px rgba(12,133,153,.12)}
+html.dark .wsv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--gl:#A9B4BC;--liq:#1971C2;--sand:#C99A45;--mag:#FF8A8F;--fil:#66D9E8;--eva:#FFA94D;border-color:#334155;box-shadow:none}
+.wsv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wsv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--fil);background:color-mix(in srgb,var(--fil) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wsv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wsv-svg{display:block;width:100%;height:auto;max-height:260px;overflow:visible}
+.wsv-gl{fill:none;stroke:var(--gl);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wsv-liq{fill:var(--liq);opacity:.85}
+.wsv-sand{fill:var(--sand)}
+.wsv-fe{stroke:#495057;stroke-width:2.2;stroke-linecap:round}
+html.dark .wsv-fe{stroke:#CED4DA}
+.wsv-salt{fill:#fff;stroke:#868E96;stroke-width:1}
+.wsv-mag{fill:var(--mag)}.wsv-tip{fill:#ADB5BD}
+.wsv-pap{fill:#FFFDF6;stroke:#C9B98F;stroke-width:1.2}
+.wsv-fl{fill:#FFA94D}.wsv-fi{fill:#4DABF7}
+.wsv-ar{fill:none;stroke:var(--gl);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wsv-lab{font:700 13px 'Atkinson Hyperlegible',sans-serif;fill:var(--ink);text-anchor:middle}
+.wsv-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wsv-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--fil)}
+.wsv-kmag{background:var(--mag)}.wsv-keva{background:var(--eva)}
+html.dark .wsv-k{color:#141c26}
+.wsv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wsv-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wsv-btn:hover{border-color:var(--fil)}
+.wsv-btn:focus-visible{outline:3px solid var(--fil);outline-offset:2px}
+.wsv-btn--go{margin-left:auto;background:var(--fil);border-color:var(--fil);color:#fff}
+html.dark .wsv-btn--go{color:#141c26}
+.wsv:not(.wsv-js) [data-cap]:not([data-cap="3"]){display:none}
+.wsv-js [data-at]{opacity:0;transition:opacity .45s ease}
+.wsv-js .on{opacity:1}
+.wsv-js [data-cap]{display:none}
+.wsv-js [data-cap].on{display:inline}
+.wsv-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wsv *{transition:none!important;animation:none!important}}

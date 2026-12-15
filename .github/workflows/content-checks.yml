@@ -197,6 +197,9 @@ jobs:
       - name: Atomic structure generator tests
         if: always()
         run: node tests/worksheets-atomic-structure.test.js
+      - name: Separating mixtures generator tests
+        if: always()
+        run: node tests/worksheets-separating-mixtures.test.js
       - name: Averages generator tests
         if: always()
         run: node tests/worksheets-averages.test.js
