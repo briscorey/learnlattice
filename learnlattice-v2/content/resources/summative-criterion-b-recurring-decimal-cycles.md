@@ -30,7 +30,7 @@ related_concepts:
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Generalising a pattern in how numbers are written, and justifying why it must hold, lets us predict what no calculator display can show."
-formula: "Period of 1/n = the smallest k for which n divides 10^k − 1"
+formula: "Period of 1/n = the smallest k for which n divides 10ᵏ − 1"
 difficulty: "exceeding"
 duration: "60 minutes"
 seo_title: "Recurring Decimal Cycles: MYP Criterion B (Grade 9) | LearnLattice"
@@ -60,7 +60,7 @@ misconceptions:
     truth: "A fraction in lowest terms terminates only if the denominator has no prime factors other than 2 and 5. 1/14 has a factor of 2 and recurs: 0.0714285714285..., with one digit before the 6-digit block starts."
   - myth: "Checking ten denominators proves the rule"
     why: "Students think verification and proof are the same thing"
-    truth: "Checks show the rule works for those denominators. A proof explains why it works for every denominator, for example with the remainders of the long division or by showing that n divides 10^k − 1."
+    truth: "Checks show the rule works for those denominators. A proof explains why it works for every denominator, for example with the remainders of the long division or by showing that n divides 10ᵏ − 1."
 listen_for:
   - level: "3-4"
     phrase: "1/7 repeats every 6 digits and 1/13 also every 6, so maybe it's always 6 for big primes."
@@ -90,7 +90,7 @@ sentence_starters:
     - "1/44 = 1/(4 × 11), so I predict ___ digits before the repeat because..."
   exceeding:
     - "The digits must repeat because the remainders..."
-    - "If the period is k, then 10^k × 1/n − 1/n is a whole number, so..."
+    - "If the period is k, then 10ᵏ × 1/n − 1/n is a whole number, so..."
 exit_ticket:
   - "Without dividing, predict how many digits come before the repeat in 1/60, and the period. Then check."
   - "The period of 1/p is 4. Which primes up to 120 could p be? (Hint: p divides 9999.)"
@@ -121,7 +121,7 @@ summary_card:
     - "Divide by hand and track the remainders"
     - "Find rules for the period and the digits before it"
     - "Verify on new denominators, then prove the rules"
-  level_top: "States the p − 1 and 2-and-5 rules, verifies them, and proves them with remainders and 10^k − 1"
+  level_top: "States the p − 1 and 2-and-5 rules, verifies them, and proves them with remainders and 10ᵏ − 1"
 pack_docx: /downloads/packs/summative-criterion-b-recurring-decimal-cycles.docx
 ---
 
@@ -243,15 +243,15 @@ Some fractions give decimals that stop (terminating decimals). The others give d
 9. Use the remainders in a long division to explain why the decimal of 1/n must repeat when n has a prime factor other than 2 and 5, and why its period can never be more than n − 1. (3 marks)
 10. Suppose 1/n is a recurring decimal with no digits before the repeat, and its period is k.
 
-    a) Prove that n divides 10^k − 1 (the number made of k nines). Hint: compare 10^k × (1/n) with 1/n.
+    a) Prove that n divides 10ᵏ − 1 (the number made of k nines). Hint: compare 10ᵏ × (1/n) with 1/n.
 
     b) Use this to explain why 1/7 = 142857/999999 and why 1/37 has period 3. (3 marks)
-11. Explain why 1/28 has exactly 2 digits before the repeat, and why its period is the same as the period of 1/7. Then explain why your rule from Q5 works for any denominator of the form 2^a × 5^b × m, where m has no factor 2 or 5. (3 marks)
+11. Explain why 1/28 has exactly 2 digits before the repeat, and why its period is the same as the period of 1/7. Then explain why your rule from Q5 works for any denominator of the form 2ᵃ × 5ᵇ × m, where m has no factor 2 or 5. (3 marks)
 
 ### Part E: Stretch
 
-12. The remainders in the long division of 1/13 are 1, 10, 9, 12, 3, 4, and for 2/13 they are 2, 7, 5, 11, 6, 8. Explain how these two cycles, between them, use every possible remainder exactly once.
-13. Use the idea in Q12 to explain why the period of 1/p must divide p − 1 for every prime p other than 2 and 5.
+12. Write out the remainders in the long division of 2/13 and compare them with the remainders of 1/13 from Q2. Explain how the two cycles, between them, use every possible remainder exactly once.
+13. Use the idea in Q12 to explain why your rule from Q4 must hold for every prime p other than 2 and 5.
 
 ## Task-Specific Rubric
 
@@ -293,7 +293,7 @@ For 1/7 = 0.142857142857... the remainders are 1, 3, 2, 6, 4, 5 and then 1 again
 
 **Q4** (3 marks): table of p, p − 1 and the period: 3 (2, 1), 7 (6, 6), 11 (10, 2), 13 (12, 6), 17 (16, 16), 19 (18, 18), 23 (22, 22), 31 (30, 15), 37 (36, 3), 41 (40, 5) (1 mark). Rule: for a prime p other than 2 and 5, the period of 1/p is always a divisor of p − 1 (2 marks); "the period is at most p − 1" alone earns 1 mark.
 
-**Q5** (4 marks): 1/6 = 0.1666... (1 digit before, period 1); 1/12 = 0.08333... (2, period 1); 1/14 = 0.0714285714285... (1, period 6); 1/15 = 0.0666... (1, period 1); 1/22 = 0.04545... (1, period 2); 1/28 = 0.03571428571428... (2, period 6) (2 marks for the table, 1 mark for at least four rows). Rule: write the denominator as 2^a × 5^b × m, where m has no factor 2 or 5. The number of digits before the repeat is the larger of a and b, and the period is the period of 1/m (1 mark for each half of the rule).
+**Q5** (4 marks): 1/6 = 0.1666... (1 digit before, period 1); 1/12 = 0.08333... (2, period 1); 1/14 = 0.0714285714285... (1, period 6); 1/15 = 0.0666... (1, period 1); 1/22 = 0.04545... (1, period 2); 1/28 = 0.03571428571428... (2, period 6) (2 marks for the table, 1 mark for at least four rows). Rule: write the denominator as 2ᵃ × 5ᵇ × m, where m has no factor 2 or 5. The number of digits before the repeat is the larger of a and b, and the period is the period of 1/m (1 mark for each half of the rule).
 
 **Q6** (2 marks): 2/7 = 0.285714285714... and 3/7 = 0.428571428571...: the same six digits as 1/7, starting at a different place; 2/13 = 0.153846153846..., a different block from 1/13 but also period 6 (1 mark). Rule: for a fraction k/n in lowest terms, the period depends only on n, not on k (1 mark).
 
@@ -307,9 +307,9 @@ For 1/7 = 0.142857142857... the remainders are 1, 3, 2, 6, 4, 5 and then 1 again
 
 **Q9** (3 marks): at each step of the long division of 1 by n the remainder is a whole number from 0 to n − 1 (1 mark). It is never 0, because a remainder of 0 would make the decimal stop, and a decimal that stops is a fraction over a power of 10, which needs a denominator made of 2s and 5s only (1 mark). So there are at most n − 1 possible remainders. Each remainder decides every digit after it, so as soon as a remainder comes back the digits repeat, and that must happen within n − 1 steps: the period is at most n − 1 (1 mark). For 1/7 all six remainders 1, 3, 2, 6, 4, 5 appear before 1 comes back, so the period is exactly 6 = 7 − 1.
 
-**Q10** (3 marks): (a) let x = 1/n and let the repeating block be the k-digit whole number B. Then 10^k × x = B + x, because moving the decimal point k places shifts one whole block in front of it. So 10^k × x − x = B, which gives (10^k − 1) × x = B and 10^k − 1 = n × B. So n divides 10^k − 1 (2 marks: 1 for the subtraction idea, 1 for the conclusion). (b) 999999 = 7 × 142857, so 1/7 = 142857/999999 = 0.142857142857...; and 999 = 27 × 37, so 1/37 = 27/999 = 0.027027..., period 3 (1 mark).
+**Q10** (3 marks): (a) let x = 1/n and let the repeating block be the k-digit whole number B. Then 10ᵏ × x = B + x, because moving the decimal point k places shifts one whole block in front of it. So 10ᵏ × x − x = B, which gives (10ᵏ − 1) × x = B and 10ᵏ − 1 = n × B. So n divides 10ᵏ − 1 (2 marks: 1 for the subtraction idea, 1 for the conclusion). (b) 999999 = 7 × 142857, so 1/7 = 142857/999999 = 0.142857142857...; and 999 = 27 × 37, so 1/37 = 27/999 = 0.027027..., period 3 (1 mark).
 
-**Q11** (3 marks): 28 = 2² × 7. 100 × 1/28 = 25/7 = 3.571428571428..., a whole number plus a pure recurring decimal with period 6, so moving the point back 2 places gives 1/28 = 0.03571428571428...: 2 digits before the repeat, then the period of 1/7 (1 mark). With fewer than 2 places the factor 2² is not cleared (10 × 1/28 = 5/14, still with a factor 2 in the denominator), so the repeat cannot start sooner (1 mark). In general, multiplying 1/(2^a × 5^b × m) by 10^c, where c is the larger of a and b, cancels every 2 and 5 and leaves a whole number over m, which recurs with the period of 1/m; any smaller power of 10 leaves a 2 or a 5 in the denominator (1 mark).
+**Q11** (3 marks): 28 = 2² × 7. 100 × 1/28 = 25/7 = 3.571428571428..., a whole number plus a pure recurring decimal with period 6, so moving the point back 2 places gives 1/28 = 0.03571428571428...: 2 digits before the repeat, then the period of 1/7 (1 mark). With fewer than 2 places the factor 2² is not cleared (10 × 1/28 = 5/14, still with a factor 2 in the denominator), so the repeat cannot start sooner (1 mark). In general, multiplying 1/(2ᵃ × 5ᵇ × m) by 10ᶜ, where c is the larger of a and b, cancels every 2 and 5 and leaves a whole number over m, which recurs with the period of 1/m; any smaller power of 10 leaves a 2 or a 5 in the denominator (1 mark).
 
 ### Part E (stretch, not marked)
 
@@ -360,17 +360,17 @@ For 1/7 = 0.142857142857... the remainders are 1, 3, 2, 6, 4, 5 and then 1 again
 
 ### Sample response at level 7–8
 
-> Rules: for a prime p (not 2 or 5) the period of 1/p divides p − 1. For n = 2^a × 5^b × m, there are max(a, b) digits before the repeat and the period is the period of 1/m. Checked on 1/44, 1/35 and 1/52 (all ✓, workings attached).
+> Rules: for a prime p (not 2 or 5) the period of 1/p divides p − 1. For n = 2ᵃ × 5ᵇ × m, there are max(a, b) digits before the repeat and the period is the period of 1/m. Checked on 1/44, 1/35 and 1/52 (all ✓, workings attached).
 >
 > Why it repeats: in the long division of 1 ÷ n the remainders can only be 1, 2, ..., n − 1 (0 would mean it terminates, which needs only 2s and 5s). Each remainder gives the next digit and the next remainder, so the first time a remainder repeats, everything after it repeats. There are only n − 1 remainders, so that happens within n − 1 steps.
 >
-> Why 999...9: if x = 1/n has block B of length k, then 10^k x = B + x, so (10^k − 1)x = B and n × B = 10^k − 1. For 7: 142857 × 7 = 999999. For 37: 27 × 37 = 999, so 1/37 = 027/999 = 0.027027...
+> Why 999...9: if x = 1/n has block B of length k, then 10ᵏ x = B + x, so (10ᵏ − 1)x = B and n × B = 10ᵏ − 1. For 7: 142857 × 7 = 999999. For 37: 27 × 37 = 999, so 1/37 = 027/999 = 0.027027...
 >
 > 1/28: × 100 gives 25/7 = 3.571428571428..., so 1/28 = 0.03571428571428...: 2 digits before (the 2²), then the 6 digits of 1/7. In general 10^max(a, b) cancels all the 2s and 5s and leaves something over m.
 >
 > Part E: 1/13 uses remainders 1, 10, 9, 12, 3, 4 and 2/13 uses 2, 7, 5, 11, 6, 8. That's all 12, in two cycles of 6, and 6 × 2 = 12.
 
-**Why this level:** all three strands are met, correct throughout. The rules are verified and then proved: the remainders argument explains the repeat and the bound, the algebra with 10^k − 1 explains the link with nines and is used on two examples, and the 2 and 5 rule is explained in general. The answer to Q11 does not say why fewer than 2 places would not do (one mark lost). 32 marks. Best fit: 8.
+**Why this level:** all three strands are met, correct throughout. The rules are verified and then proved: the remainders argument explains the repeat and the bound, the algebra with 10ᵏ − 1 explains the link with nines and is used on two examples, and the 2 and 5 rule is explained in general. The answer to Q11 does not say why fewer than 2 places would not do (one mark lost). 32 marks. Best fit: 8.
 
 ## Teaching Notes
 
@@ -382,6 +382,6 @@ For 1/7 = 0.142857142857... the remainders are 1, 3, 2, 6, 4, 5 and then 1 again
 
 **Moderation.** Use the three sample responses to standardise before marking: two teachers mark the same five scripts independently, then compare levels, not marks. Disagreements are almost always about whether an answer to Q9 is a reason or a description.
 
-**Going further.** The period of 1/n is the smallest k with n dividing 10^k − 1. Students who enjoy Part E can look at 1/49 (period 42 = 7 × 6) and ask why prime powers behave differently, or try other bases: in base 2, 1/3 = 0.010101... has period 2.
+**Going further.** The period of 1/n is the smallest k with n dividing 10ᵏ − 1. Students who enjoy Part E can look at 1/49 (period 42 = 7 × 6) and ask why prime powers behave differently, or try other bases: in base 2, 1/3 = 0.010101... has period 2.
 
 **EAL key words:** recurring, terminating, repeating block, period, remainder, denominator, numerator, prime, factor, divisor, rule, verify, prove. Accept a long division with circled remainders and short labels as part of a justification.
