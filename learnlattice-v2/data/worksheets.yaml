@@ -387,6 +387,20 @@ skills:
     blurb: "From × 1.15 for a 15% rise to £2,500 at 3% compound interest: before and after bars, reverse percentages and a year-by-year chain."
     sample: "£240 × 1.15 = £276"
     levels: ["Multipliers, increase, decrease, % change", "Reverse %, successive changes, profit and loss", "Compound interest, depreciation, trial"]
+  - id: proportion
+    title: Direct and inverse proportion
+    short: "Proportion"
+    status: live
+    url: /worksheets/number/proportion/
+    branch: Number
+    topic: "Ratio"
+    icon: proportion
+    job: "use direct and inverse proportion"
+    grades: "Grades 8–10"
+    tags: ["MYP Years 3–5 (gold usually Extended)", "IGCSE (gold Extended)", "GCSE (gold Higher)", "Common Core 6.RP.A.3b, 7.RP.A.2"]
+    blurb: "From 5 pens for £3.40 to y ∝ 1/x²: find one first, keep the product the same, and see the line or the curve on graphs drawn to scale."
+    sample: "y ∝ x², x = 3, y = 36: y = 4x²"
+    levels: ["Unitary method, best buys, exchange rates", "Inverse proportion, tables and graphs", "y ∝ x², 1/x, 1/x² (MYP Extended, GCSE Higher)"]
   # Statistics and probability branch (Grades 6–8): /worksheets/statistics/.
   - id: averages
     title: Mean, median, mode and range

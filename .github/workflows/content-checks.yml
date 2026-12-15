@@ -152,6 +152,9 @@ jobs:
       - name: Ratio generator tests
         if: always()
         run: node tests/worksheets-ratio.test.js
+      - name: Direct and inverse proportion generator tests
+        if: always()
+        run: node tests/worksheets-proportion.test.js
       - name: Fractions generator tests
         if: always()
         run: node tests/worksheets-fractions.test.js

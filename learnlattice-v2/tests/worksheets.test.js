@@ -289,6 +289,11 @@ SKILL_KB['punnett-squares.js'] = 38;
 // compound growth and depreciation with trial for the rate or the years) and exact BigInt powers for the rounding;
 // tests/worksheets-percentage-change.test.js holds it to 26 KB too.
 SKILL_KB['percentage-change.js'] = 26;
+// proportion.js (Grades 8–10) has eleven kinds of question over three units (unitary method and best buys, inverse
+// proportion and direct/inverse/neither from tables and graphs, y ∝ x² and 1/x²), draws every graph to scale, area models
+// and best-buy bars, and reads formulas (y = 36/x^2), multipliers (÷ 9) and words; tests/worksheets-proportion.test.js
+// holds it to 30 KB.
+SKILL_KB['proportion.js'] = 30;
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);
