@@ -1,0 +1,109 @@
+/* Fractions and recurring decimals generator (/worksheets/number/recurring-decimals/ and its online page). Loaded only
+   there, after worksheet-generator.css. Dot notation (a dot drawn over the first and last digit of the repeating block,
+   as text so it prints), stacked fractions, the bus stop with the remainder that comes back ringed, prime factor chips,
+   the subtraction whose repeating tails cancel, the ordering table (static/js/worksheets/recurring-decimals.js) and the
+   animated hero (layouts/partials/worksheets/visual-recurring-decimals.html). Colours on :root so printed sheets keep them. */
+:root{--rd-a:#2E7A4C;--rd-x:#1F6FB2;--rd-k:#0C8599;--rd-n:#D6336C;--rd-d:#7B3FBF;--rd-s:#E8590C;--rd-p:#2B9348;--rd-bad:#E03131;
+  --rd-rep:#D6336C;--rd-ink:#1F2A2E;--rd-paper:#fff;--rd-b0:#D6336C;--rd-b1:#1F6FB2;--rd-b2:#E8590C}
+html.dark .ws-preview--online{--rd-a:#8FD1A8;--rd-x:#8CBDEB;--rd-k:#66D9E8;--rd-n:#F39AC4;--rd-d:#C4A3F0;--rd-s:#FFA472;--rd-p:#8FD1A8;--rd-bad:#FF8787;
+  --rd-rep:#F39AC4;--rd-ink:#E8EEF4;--rd-paper:#1e293b;--rd-b0:#F39AC4;--rd-b1:#8CBDEB;--rd-b2:#FFA472}
+.wrd-ra{--k:var(--rd-a)}.wrd-rx{--k:var(--rd-x)}.wrd-rk{--k:var(--rd-k)}.wrd-rn{--k:var(--rd-n)}.wrd-rd{--k:var(--rd-d)}.wrd-rs{--k:var(--rd-s)}.wrd-rp{--k:var(--rd-p)}
+
+/* dot notation: the dot is a text character, so it prints without background colours */
+.wrd-n{display:inline-block;padding-top:.22em;line-height:1.15;white-space:nowrap}
+.wrd-d{position:relative;display:inline-block}
+.wrd-d::after{content:"\2022";position:absolute;left:0;right:0;top:-.62em;text-align:center;font-size:.62em;line-height:1;color:var(--rd-rep)}
+.wrd-tl{color:var(--rd-rep);font-weight:700}
+.wrd-fx{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;font-size:.84em;line-height:1.08;margin:0 .12em}
+.wrd-fx>span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em .05em}
+.wrd-fx>span:last-child{padding-top:.06em}
+.wrd-q{white-space:normal;line-height:1.7}
+.ws-key .wrd-a,.wrd-a{color:var(--rd-a);font-weight:700}
+
+/* worked solutions: a chip per step */
+.ws-sols ul:has(.wrd-row){padding-left:1.1em;gap:.34em}
+.wrd-row{display:grid;grid-template-columns:6.4em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wrd-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;
+  background:color-mix(in srgb,var(--k,#5C6366) 15%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrd-line{white-space:normal;line-height:1.6}
+.wrd-line small{font-family:'Atkinson Hyperlegible',sans-serif;color:#5C6366;font-size:.8em}
+.wrd-v{color:var(--k);font-weight:700}
+.wrd-vis,.wrd-fin{display:block}
+.wrd-vis{margin:.2em 0 .35em;overflow-x:auto}
+.wrd-fin .ws-m{font-size:1.08em;font-weight:700}
+.wrd-fin .wrd-v{padding:0 .3em;border-radius:.35em;background:#DFF3E6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrd-pf{display:inline-block;min-width:1.4em;padding:0 .3em;border-radius:.4em;text-align:center;color:#fff;background:var(--rd-p);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrd-pf.wrd-bad{background:var(--rd-bad)}
+.wrd-bk{font-weight:700;padding:0 .06em;border-bottom:.14em solid}
+.wrd-bk0{color:var(--rd-b0)}.wrd-bk1{color:var(--rd-b1)}.wrd-bk2{color:var(--rd-b2)}
+.wrd-o0{color:var(--rd-x)}.wrd-o1{color:var(--rd-p)}.wrd-o2{color:var(--rd-s)}.wrd-o3{color:var(--rd-n)}
+
+/* the bus stop: quotient on top, remainders carried as small red digits, the one that comes back ringed */
+.wrd-bus{display:inline-grid;font:700 1.1em/1 'Atkinson Hyperlegible',sans-serif;color:var(--rd-ink);padding:.2em .35em .3em .15em;border-radius:.6em;
+  background:var(--rd-paper);border:1.5px solid color-mix(in srgb,var(--rd-ink) 14%,transparent);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrd-bus>i{position:relative;display:flex;align-items:flex-end;justify-content:center;height:1.6em;font-style:normal}
+.wrd-bus>.wrd-q{color:var(--rd-x)}
+.wrd-bus>.wrd-q.wrd-rp{color:var(--rd-rep);background:color-mix(in srgb,var(--rd-rep) 12%,var(--rd-paper))}
+.wrd-bus>.wrd-dv{padding:0 .35em;color:var(--rd-x);border-right:2.5px solid var(--rd-ink);border-top-right-radius:.55em}
+.wrd-bus>.wrd-dv~i:not(.wrd-q){border-top:2.5px solid var(--rd-ink)}
+.wrd-bus>.wrd-z{opacity:.55}
+.wrd-bus sup{position:absolute;left:.02em;top:.12em;font-size:.55em;color:var(--rd-bad)}
+.wrd-bus sup.wrd-hl{outline:.14em solid var(--rd-rep);outline-offset:.06em;border-radius:50%;color:var(--rd-rep)}
+
+/* the subtraction: the two repeating tails line up and cancel */
+.wrd-sub{display:inline-grid;grid-template-columns:auto auto auto auto auto;column-gap:.35em;align-items:baseline;font:700 1.05em/1.5 'Atkinson Hyperlegible',sans-serif;color:var(--rd-ink);
+  padding:.2em .6em;border-radius:.6em;background:var(--rd-paper);border:1.5px solid color-mix(in srgb,var(--rd-ink) 14%,transparent);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrd-sub>i{font-style:normal}
+.wrd-sub>.wrd-i{text-align:right}
+.wrd-sub>.wrd-t{color:var(--rd-rep);margin-left:-.35em;text-decoration:line-through 2px color-mix(in srgb,var(--rd-rep) 60%,transparent)}
+.wrd-sub>.wrd-o{color:var(--rd-n)}
+.wrd-sub>.wrd-ln{grid-column:1/-1;border-top:2px solid var(--rd-ink);height:0}
+
+/* ordering: each number as a decimal, with its rank */
+.wrd-ord{display:inline-grid;grid-template-columns:auto auto auto auto;column-gap:.6em;row-gap:.2em;align-items:center}
+.wrd-ord>i{font-style:normal}
+.wrd-ord>.wrd-dg{font:700 1em 'Atkinson Hyperlegible',monospace;letter-spacing:.04em}
+.wrd-ord>.wrd-rk{display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;border-radius:50%;font-size:.75em;color:#fff;
+  background:linear-gradient(135deg,var(--rd-x),var(--rd-d));-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+.ws-oq .wrd-q{white-space:normal}
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+@media print{.wrv{display:none}}
+
+/* hero: 0.454545… = 5/11, the tails cancel */
+.wrv{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--b:#7B3FBF;--rep:#D6336C;--x:#1F6FB2;--a:#2E7A4C;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(123,63,191,.18);box-shadow:0 10px 30px rgba(123,63,191,.12)}
+html.dark .wrv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--b:#C4A3F0;--rep:#F39AC4;--x:#8CBDEB;--a:#8FD1A8;border-color:#334155;box-shadow:none}
+.wrv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wrv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--b);background:color-mix(in srgb,var(--b) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wrv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wrv-svg{display:block;width:100%;height:auto;max-height:280px;overflow:visible}
+.wrv-t{font:700 30px 'Atkinson Hyperlegible',sans-serif;fill:var(--ink)}
+.wrv-l{fill:var(--x)}
+.wrv-r{fill:var(--rep)}
+.wrv-a{fill:var(--a)}
+.wrv-dot{fill:var(--rep)}
+.wrv-cut{stroke:var(--rep);stroke-width:3;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset .9s ease}
+.wrv[data-step="2"] .wrv-cut,.wrv[data-step="3"] .wrv-cut{stroke-dashoffset:0}
+.wrv-rule{stroke:var(--ink);stroke-width:2}
+.wrv-pill rect{fill:var(--b)}
+.wrv-pill text{font:700 15px 'Atkinson Hyperlegible',sans-serif;fill:#fff;text-anchor:middle}
+html.dark .wrv-pill text{fill:#141c26}
+.wrv-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wrv-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--b)}
+html.dark .wrv-k{color:#141c26}
+.wrv-cr{color:var(--rep)}.wrv-ca{color:var(--a)}
+.wrv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wrv-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wrv-btn:hover{border-color:var(--b)}
+.wrv-btn:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.wrv-btn--go{margin-left:auto;background:var(--b);border-color:var(--b);color:#fff}
+html.dark .wrv-btn--go{color:#141c26}
+.wrv-js [data-at]{opacity:0;transition:opacity .5s ease}
+.wrv-js .on{opacity:1}
+.wrv:not(.wrv-js) [data-cap]:not([data-cap="3"]){display:none}
+.wrv-js [data-cap]{display:none}
+.wrv-js [data-cap].on{display:inline}
+.wrv-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wrv *{transition:none!important;animation:none!important}}
+.pin .wrd-row *{animation:none!important}
