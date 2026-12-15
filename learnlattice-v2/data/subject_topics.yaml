@@ -1,0 +1,160 @@
+# Subject topics for the shelves (subject-pages redesign, step 1, Dec 2026): the ONE place that says which topic
+# every item belongs to. Read by layouts/partials/shelf/collect.html and the hidden review page
+# /internal/shelf-review/ (with its JSON twin, checked by tools/check_shelf.py). No page a teacher sees reads it yet.
+#
+# Per subject:
+#   key, label, page          the subject and its hub
+#   subject_value             the value in a resource's front matter `subjects:` that puts it on this subject
+#   gen_subject               data/worksheets.yaml `subject` (missing there = "maths")
+#   tag_order                 (maths) when a resource has no math_topic, the first of these tags it carries decides
+#   topics                    the topic tiles, in page order. Each topic:
+#     key, label              key is what front matter `home:` names (unique across both subjects)
+#     colour                  the existing branch / discipline colour class (maths-hub.css, ws-finder.css)
+#     wash                    the art.css wash the review page draws it in (var(--wash-<wash>-ink), light/dark safe)
+#     see_all                 the topic page(s) a "See all" link goes to (two for a merged topic; no combined URL)
+#     math_topic              resource front matter math_topic values (maths)
+#     tags                    tag fallback for a resource without math_topic / discipline
+#     disciplines             resource `subjects` values (science); the first one in a page's list is its home
+#     lab_prefix              the part of a lab's `topic:` before " · " (content/labs)
+#     gen_branches            data/worksheets.yaml `branch` values
+#     gen_topics              data/worksheets.yaml `topic` values; a topic match wins over a branch match
+#     featured                proposed hand-picked first card per column (URL), at most one each
+#   buckets                   groups that are NOT tiles (science skills): shown separately on the review page
+#   no_discipline             (science) where a Science page with no discipline in `subjects`, `science_topic` or
+#                             tags goes; flagged for a decision on the review page
+#   lab_overrides             lab slug -> topic key, for labs filed under the wrong prefix
+#
+# Every key and value is quoted: YAML reads bare n / y / no / yes / on / off as true or false.
+"subjects":
+  - "key": "mathematics"
+    "label": "Mathematics"
+    "page": "/subjects/mathematics/"
+    "subject_value": "Mathematics"
+    "gen_subject": "maths"
+    "tag_order": ["Statistics & Probability", "Geometry & Trigonometry", "Algebra", "Number"]
+    "topics":
+      - "key": "number"
+        "label": "Number"
+        "colour": "b-number-sense"
+        "wash": "blue"
+        "see_all": ["/subjects/number-sense/"]
+        "featured":  # proposed — owner to approve (highest page score in topic/column; flagship first)
+          "teach": "/resources/the-power-of-doubling/"  # proposed — owner to approve (score 100)
+          "practise": "/worksheets/number/indices-and-logarithms/"  # proposed — owner to approve (score 100)
+          "assess": "/resources/currency-exchange-for-a-trip/"  # proposed — owner to approve (score 100)
+        "math_topic": ["Number Sense", "Number"]
+        "tags": ["Number"]
+        "gen_branches": ["Number"]
+      - "key": "fractions-ratio"
+        "label": "Fractions and ratio"
+        "colour": "b-fractions"
+        "wash": "orange"
+        "see_all": ["/subjects/fractions/"]
+        "featured":  # proposed — owner to approve (highest page score in topic/column; flagship first)
+          "teach": "/resources/nutrition-labels-do-the-numbers-add-up/"  # proposed — owner to approve (score 100, flagship)
+          "practise": "/worksheets/number/fractions/"  # proposed — owner to approve (score 100)
+          "assess": "/resources/summative-criterion-a-fractions-decimals-percentages/"  # proposed — owner to approve (score 100)
+        "math_topic": ["Fractions", "Fractions & Ratios"]
+        "gen_topics": ["Fractions, decimals and percentages", "Ratio"]
+      - "key": "algebra"
+        "label": "Algebra"
+        "colour": "b-algebra"
+        "wash": "purple"
+        "see_all": ["/subjects/algebra/"]
+        "featured":  # proposed — owner to approve (highest page score in topic/column; flagship first)
+          "teach": "/resources/pandemic-math-modeling-disease-transmission/"  # proposed — owner to approve (score 37, flagship)
+          "practise": "/worksheets/algebra/quadratics/"  # proposed — owner to approve (score 100)
+          "assess": "/resources/modelling-taxi-fares/"  # proposed — owner to approve (score 100)
+        "math_topic": ["Algebra"]
+        "tags": ["Algebra"]
+        "gen_branches": ["Algebra", "Mixed revision"]
+      - "key": "geometry"
+        "label": "Geometry"
+        "colour": "b-geometry"
+        "wash": "green"
+        "see_all": ["/subjects/geometry/"]
+        "featured":  # proposed — owner to approve (highest page score in topic/column; flagship first)
+          "teach": "/resources/the-mathematics-of-gerrymandering/"  # proposed — owner to approve (score 36, flagship)
+          "practise": "/worksheets/geometry/trigonometry/"  # proposed — owner to approve (score 100)
+          "assess": "/resources/criterion-b-assessment-geometric-investigation/"  # proposed — owner to approve (score 91)
+        "math_topic": ["Geometry", "Geometry & Trigonometry"]
+        "tags": ["Geometry & Trigonometry"]
+        "gen_branches": ["Geometry"]
+      - "key": "statistics"
+        "label": "Statistics and probability"
+        "colour": "b-statistics"
+        "wash": "pink"
+        "see_all": ["/subjects/statistics/"]
+        "featured":  # proposed — owner to approve (highest page score in topic/column; flagship first)
+          "teach": "/resources/is-your-streaming-habit-sustainable/"  # proposed — owner to approve (score 36, flagship)
+          "practise": "/worksheets/statistics/scatter-graphs/"  # proposed — owner to approve (score 100)
+          "assess": "/resources/is-our-school-canteen-healthy/"  # proposed — owner to approve (score 88)
+        "math_topic": ["Statistics", "Statistics & Probability"]
+        "tags": ["Statistics & Probability"]
+        "gen_branches": ["Statistics and probability"]
+
+  - "key": "science"
+    "label": "Science"
+    "page": "/subjects/science/"
+    "subject_value": "Science"
+    "gen_subject": "science"
+    "no_discipline": "skills"
+    "lab_overrides":
+      "density": "chemistry"
+      "gas-pressure": "chemistry"
+      "heating-curve": "chemistry"
+    "topics":
+      - "key": "physics"
+        "label": "Physics"
+        "colour": "b-physics"
+        "wash": "blue"
+        "see_all": ["/subjects/physics/"]
+        "featured":  # proposed — owner to approve (highest page score in topic/column; flagship first)
+          "teach": "/labs/newtons-second-law/"  # proposed — owner to approve (score 100)
+          "practise": "/worksheets/science/physics/density/"  # proposed — owner to approve (score 100)
+          "assess": "/resources/keep-it-hot-insulation-challenge/"  # proposed — owner to approve (score 100)
+        "disciplines": ["Physics"]
+        "lab_prefix": ["Physics"]
+        "gen_branches": ["Physics"]
+      - "key": "chemistry"
+        "label": "Chemistry"
+        "colour": "b-chemistry"
+        "wash": "pink"
+        "see_all": ["/subjects/chemistry/"]
+        "featured":  # proposed — owner to approve (highest page score in topic/column; flagship first)
+          "teach": "/labs/rusting/"  # proposed — owner to approve (score 100)
+          "practise": "/worksheets/science/chemistry/atomic-structure/"  # proposed — owner to approve (score 100)
+          "assess": "/resources/camping-stove-fuels-criterion-c/"  # proposed — owner to approve (score 100)
+        "disciplines": ["Chemistry"]
+        "lab_prefix": ["Chemistry"]
+        "gen_branches": ["Chemistry"]
+      - "key": "biology"
+        "label": "Biology"
+        "colour": "b-biology"
+        "wash": "green"
+        "see_all": ["/subjects/biology/", "/subjects/ecology/"]
+        "featured":  # proposed — owner to approve (highest page score in topic/column; flagship first)
+          "teach": "/labs/quadrats/"  # proposed — owner to approve (score 100)
+          "practise": "/worksheets/science/biology/magnification/"  # proposed — owner to approve (score 100)
+          "assess": "/resources/dead-or-alive-biology-investigation/"  # proposed — owner to approve (score 100)
+        "disciplines": ["Biology", "Ecology"]
+        "lab_prefix": ["Biology"]
+        "gen_branches": ["Biology"]
+      - "key": "earth-space"
+        "label": "Earth and space"
+        "colour": "nb-lab-earth"
+        "wash": "amber"
+        "see_all": ["/subjects/earth-science/", "/subjects/space-science/"]
+        "featured":  # proposed — owner to approve (highest page score in topic/column; flagship first)
+          "teach": "/labs/moon-phases/"  # proposed — owner to approve (score 100)
+          "practise": "/resources/tectonic-puzzle-game/"  # proposed — owner to approve (score 73)
+          "assess": "/resources/granite-or-basalt-cooling-crystals-challenge/"  # proposed — owner to approve (score 98)
+        "disciplines": ["Earth Science", "Space Science"]
+        "lab_prefix": ["Earth and space"]
+    "buckets":
+      - "key": "skills"
+        "label": "Science skills"
+        "colour": "b-skills"
+        "wash": "teal"
+        "see_all": ["/worksheets/science/", "/understand/"]
+        "gen_branches": ["Science skills"]

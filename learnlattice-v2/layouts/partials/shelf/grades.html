@@ -1,0 +1,11 @@
+{{- /* shelf/grades.html: the ONE grade normaliser for the shelves. Any page or data entry (what grades/of.html reads)
+       -> sorted whole-number grades the site knows (data/grades.yaml, live or soon: 6–10). Grade 5 (some worksheet
+       generators start there) counts as Grade 6; anything else outside the registry is dropped.
+       Call: {{ $g := partial "shelf/grades.html" . }} */ -}}
+{{- $known := slice }}{{ range partial "grades/list.html" "all" }}{{ $known = $known | append (int .num) }}{{ end -}}
+{{- $out := slice -}}
+{{- range partial "grades/of.html" . -}}
+  {{- $n := cond (eq (int .) 5) 6 (int .) -}}
+  {{- if in $known $n }}{{ $out = $out | append $n }}{{ end -}}
+{{- end -}}
+{{- return (sort (uniq $out)) -}}

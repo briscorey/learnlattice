@@ -1,0 +1,31 @@
+{{- /* shelf/gaps.html: the gap matrix behind /internal/shelf-review/ (page and index.json).
+       Counting rule: an item counts once for EVERY grade in its grade list, in its home topic and its column.
+       Returns (dict "cells" … "list" …):
+         cells  every subject × topic (tiles and buckets) × column × grade (data/grades.yaml, live and soon):
+                (dict subject topic label bucket column grade live count)
+         list   the gap list: cells of a topic TILE in a LIVE grade with fewer than 4 items, worst first
+                (fewest first; then subject, topic, column and grade order).
+       Call (cached): {{ $gaps := partialCached "shelf/gaps.html" site "gaps" }} */ -}}
+{{- $items := partialCached "shelf/collect.html" site "shelf" -}}
+{{- $sc := newScratch -}}
+{{- range $items }}{{ $it := . }}{{ range .grades }}{{ $sc.Add (printf "%s|%s|%s|%d" $it.subject $it.topic $it.column .) 1 }}{{ end }}{{ end -}}
+{{- $cells := slice }}{{ $list := slice -}}
+{{- range $si, $S := site.Data.subject_topics.subjects -}}
+  {{- $places := slice -}}
+  {{- range $S.topics }}{{ $places = $places | append (dict "t" . "bucket" false) }}{{ end -}}
+  {{- range $S.buckets }}{{ $places = $places | append (dict "t" . "bucket" true) }}{{ end -}}
+  {{- range $ti, $pl := $places -}}
+    {{- range $ci, $c := site.Data.jobs.columns -}}
+      {{- range partial "grades/list.html" "all" -}}
+        {{- $g := int .num }}{{ $isLive := eq .status "live" -}}
+        {{- $n := $sc.Get (printf "%s|%s|%s|%d" $S.key $pl.t.key $c.key $g) | default 0 -}}
+        {{- $cell := dict "subject" $S.key "topic" $pl.t.key "label" $pl.t.label "bucket" $pl.bucket "column" $c.key "grade" $g "live" $isLive "count" $n -}}
+        {{- $cells = $cells | append $cell -}}
+        {{- if and $isLive (not $pl.bucket) (lt $n 4) -}}
+          {{- $list = $list | append (merge $cell (dict "sort" (printf "%d|%d|%02d|%d|%02d" $n $si $ti $ci $g))) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "cells" $cells "list" (sort $list "sort")) -}}
