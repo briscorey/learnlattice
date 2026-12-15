@@ -1,0 +1,179 @@
+# Teach-column gap fillers (Dec 2026): Is It Always Proportional?, Up 50% Down 50%, Parallax in the Playground.
+# Every value is recomputed from the data printed on the page. See tools/README-checks.md.
+
+# ---------------------------------------------------------------- is-it-always-proportional
+- page: resources/is-it-always-proportional
+  what: Data set A, shadow ÷ height for each object (2 dp)
+  compute: "', '.join('%.2f' % (s / h) for h, s in zip([0.50, 1.20, 1.75, 2.40, 3.10], [0.81, 1.90, 2.82, 3.83, 4.97]))"
+  fmt: "s"
+  expect: "1.62, 1.58, 1.61, 1.60, 1.60"
+- page: resources/is-it-always-proportional
+  what: Data set A, mean ratio is k = 1.60
+  compute: "statistics.mean(s / h for h, s in zip([0.50, 1.20, 1.75, 2.40, 3.10], [0.81, 1.90, 2.82, 3.83, 4.97]))"
+  fmt: "shadow = {:.2f} × height"
+  expect: "shadow = 1.60 × height"
+- page: resources/is-it-always-proportional
+  what: Data set B, turns × teeth is 48 for every sprocket
+  compute: "', '.join('%g' % (n * t) for n, t in zip([12, 16, 24, 32, 48], [4, 3, 2, 1.5, 1]))"
+  fmt: "s"
+  expect: "48, 48, 48, 48, 48"
+- page: resources/is-it-always-proportional
+  what: Data set C, products p × V and their mean
+  compute: "', '.join(str(v * p) for v, p in zip([20, 16, 12, 10, 8], [101, 126, 168, 202, 253]))"
+  fmt: "s"
+  expect: "2020, 2016, 2016, 2020, 2024"
+  contains: ["mean product 2019.2"]
+- page: resources/is-it-always-proportional
+  what: Data set C, p ÷ V (2 dp)
+  compute: "', '.join('%.2f' % (math.floor(p / v * 100 + 0.5) / 100) for v, p in zip([20, 16, 12, 10, 8], [101, 126, 168, 202, 253]))"
+  fmt: "s"
+  expect: "5.05, 7.88, 14.00, 20.20, 31.63"
+- page: resources/is-it-always-proportional
+  what: Data set D, cost ÷ time and cost × time
+  compute: "('%s | %s' % (', '.join('%.2f' % (c / t) for t, c in zip([10, 20, 30, 40, 60], [3.5, 5, 6.5, 8, 11])), ', '.join('%g' % (c * t) for t, c in zip([10, 20, 30, 40, 60], [3.5, 5, 6.5, 8, 11]))))"
+  fmt: "s"
+  expect: "0.35, 0.25, 0.22, 0.20, 0.18 | 35, 100, 195, 320, 660"
+- page: resources/is-it-always-proportional
+  what: Data set E, time × shadow
+  compute: "', '.join('%.2f' % (t * s) for t, s in zip([8, 9, 10, 11, 12], [2.23, 1.41, 0.99, 0.77, 0.70]))"
+  fmt: "s"
+  expect: "17.84, 12.69, 9.90, 8.47, 8.40"
+- page: resources/is-it-always-proportional
+  what: Data set E is computed for latitude 35°N on the equinox (1 m stick, solar time)
+  compute: "' | '.join('%.2f' % (1 / math.tan(math.asin(math.cos(math.radians(35)) * math.cos(math.radians(15 * (t - 12)))))) for t in [8, 9, 10, 11, 12])"
+  fmt: "| Length of shadow (m) | {} |"
+  expect: "| Length of shadow (m) | 2.23 | 1.41 | 0.99 | 0.77 | 0.70 |"
+  contains: ["elevation 24.2° at 8:00 and 55.0° at noon"]
+- page: resources/is-it-always-proportional
+  what: Part D predictions (flagpole, tree, 20-tooth sprocket, syringe at 5 and 25 cm³)
+  compute: "(1.60 * 7.5, 9.6 / 1.60, 48 / 20, 48 / 20 * 2.1, 2020 / 5, 2020 / 25)"
+  fmt: "1.60 × 7.5 = {0[0]:.1f} m. Height of the tree: 9.6 ÷ 1.60 = {0[1]:.1f} m. 20-tooth sprocket: 48 ÷ 20 = {0[2]:.1f} turns, so the bike travels 2.4 × 2.1 = {0[3]:.2f} m per pedal turn. Syringe at 5 cm³: 2020 ÷ 5 = {0[4]:.0f} kPa. At 25 cm³: 2020 ÷ 25 = {0[5]:.1f} kPa"
+  expect: "1.60 × 7.5 = 12.0 m. Height of the tree: 9.6 ÷ 1.60 = 6.0 m. 20-tooth sprocket: 48 ÷ 20 = 2.4 turns, so the bike travels 2.4 × 2.1 = 5.04 m per pedal turn. Syringe at 5 cm³: 2020 ÷ 5 = 404 kPa. At 25 cm³: 2020 ÷ 25 = 80.8 kPa"
+- page: resources/is-it-always-proportional
+  what: Sun's elevation that gives shadow ÷ height = 1.60
+  compute: "math.degrees(math.atan(1 / 1.60))"
+  fmt: "tan⁻¹(1 ÷ 1.60) ≈ {:.0f}°"
+  expect: "tan⁻¹(1 ÷ 1.60) ≈ 32°"
+- page: resources/is-it-always-proportional
+  what: Extension, circle areas over d and d², light readings × d and × d²
+  compute: "(', '.join('%.2f' % (math.floor(a / d * 100 + 0.5) / 100) for d, a in zip([10, 20, 30, 40], [78.5, 314.2, 706.9, 1256.6])), ', '.join('%.4f' % (a / d ** 2) for d, a in zip([10, 20, 30, 40], [78.5, 314.2, 706.9, 1256.6])), ', '.join('%g' % (i * d) for d, i in zip([0.5, 1, 2], [1600, 400, 100])))"
+  fmt: "A ÷ d = {0[0]}: not constant, so the area is not proportional to the diameter. A ÷ d² = {0[1]}"
+  expect: "A ÷ d = 7.85, 15.71, 23.56, 31.42: not constant, so the area is not proportional to the diameter. A ÷ d² = 0.7850, 0.7855, 0.7854, 0.7854"
+  contains: ["Reading × distance = 800, 400, 200"]
+
+# ---------------------------------------------------------------- up-50-down-50-percentage-change
+- page: resources/up-50-down-50-percentage-change
+  what: The jacket, £40 up 50% then down 50%
+  compute: "(40 * 1.5, 40 * 1.5 * 0.5)"
+  fmt: "£40 → £{0[0]:.0f} → £{0[1]:.0f}"
+  expect: "£40 → £60 → £30"
+  contains: ["1.5 × 0.5 = 0.75"]
+- page: resources/up-50-down-50-percentage-change
+  what: Part A table from £100, up p% then down p%
+  compute: "' |\\n| '.join('%d%% | £%g | £%g | %g%% fall' % (p, 100 + p, (100 + p) * (100 - p) / 100, p * p / 100) for p in [10, 20, 25, 30, 40, 50])"
+  fmt: "| {} |"
+  expect: "| 10% | £110 | £99 | 1% fall |\n| 20% | £120 | £96 | 4% fall |\n| 25% | £125 | £93.75 | 6.25% fall |\n| 30% | £130 | £91 | 9% fall |\n| 40% | £140 | £84 | 16% fall |\n| 50% | £150 | £75 | 25% fall |"
+- page: resources/up-50-down-50-percentage-change
+  what: Predictions for p = 60 and p = 80
+  compute: "(160 * 0.4, 180 * 0.2)"
+  fmt: "£100 → £160 → £{0[0]:.0f}, a 36% fall. For p = 80%: £100 → £180 → £{0[1]:.0f}, a 64% fall"
+  expect: "£100 → £160 → £64, a 36% fall. For p = 80%: £100 → £180 → £36, a 64% fall"
+- page: resources/up-50-down-50-percentage-change
+  what: Fall that undoes a rise of p% is 100p/(100 + p)
+  compute: "(100 * 25 / 125, 100 * 50 / 150, 100 * 100 / 200, (1 / 0.7 - 1) * 100)"
+  fmt: "{0[2]:.0f}%"
+  expect: "50%"
+  contains: ["2500 ÷ 125 = 20", "a fall of 33⅓%", "a rise of about 42.9%"]
+- page: resources/up-50-down-50-percentage-change
+  what: Three 10% rises
+  compute: "1.1 ** 3"
+  fmt: "1.1 × 1.1 × 1.1 = {:.3f}"
+  expect: "1.1 × 1.1 × 1.1 = 1.331"
+  contains: ["a rise of 33.1%"]
+- page: resources/up-50-down-50-percentage-change
+  what: Savings table, £100 at 10% for 10 years
+  compute: "' | '.join('%.2f' % (100 * 1.1 ** n) for n in range(1, 11))"
+  fmt: "| Amount (£) | {} |"
+  expect: "| Amount (£) | 110.00 | 121.00 | 133.10 | 146.41 | 161.05 | 177.16 | 194.87 | 214.36 | 235.79 | 259.37 |"
+- page: resources/up-50-down-50-percentage-change
+  what: Doubling times and the rule of 72
+  compute: "(math.log(2) / math.log(1.1), 1.04 ** 18, math.log(2) / math.log(1.04), 1.06 ** 12, math.log(2) / math.log(1.06))"
+  fmt: "about {0[0]:.2f} years"
+  expect: "about 7.27 years"
+  contains: ["1.04¹⁸ ≈ 2.03, exact time 17.7 years", "1.06¹² ≈ 2.01, exact time 11.9 years"]
+- page: resources/up-50-down-50-percentage-change
+  what: Extension answers (stacked discounts, four alternating changes, VAT)
+  compute: "(0.8 * 0.9, 50 * 0.72, 40 * 0.75 ** 2, 72 / 1.2, 57.60 * 1.2)"
+  fmt: "0.8 × 0.9 = {0[0]:.2f}, which is 28% off. Shop B is cheaper: 30% off. On a £50 item, A charges £{0[1]:.0f}"
+  expect: "0.8 × 0.9 = 0.72, which is 28% off. Shop B is cheaper: 30% off. On a £50 item, A charges £36"
+  contains: ["£40 × 0.75 × 0.75 = £22.50", "£72 ÷ 1.2 = £60", "£57.60 × 1.2 = £69.12"]
+
+# ---------------------------------------------------------------- parallax-in-the-playground
+- page: resources/parallax-in-the-playground
+  what: Processed class data, the 2 m marker (Group 1 63.5, 63.0; Group 2 63.5, 64.0)
+  compute: "((180 - 63.5 - 63.0) / 2, (180 - 63.5 - 64.0) / 2, (360 - 63.5 - 63.0 - 63.5 - 64.0) / 4, 1 / math.tan(math.radians((360 - 63.5 - 63.0 - 63.5 - 64.0) / 4)), (1 / math.tan(math.radians((360 - 63.5 - 63.0 - 63.5 - 64.0) / 4)) - 2) / 2 * 100, 50 / ((360 - 63.5 - 63.0 - 63.5 - 64.0) / 4)) + (abs((1 / math.tan(math.radians((360 - 63.5 - 63.0 - 63.5 - 64.0) / 4)) - 2) / 2 * 100),)"
+  fmt: "| 2.00 | {0[0]:.2f} | {0[1]:.2f} | {0[2]:.2f} | {0[3]:.2f} | +{0[6]:.1f}% | {0[5]:.0f}% |"
+  expect: "| 2.00 | 26.75 | 26.25 | 26.50 | 2.01 | +0.3% | 2% |"
+- page: resources/parallax-in-the-playground
+  what: Processed class data, the 4 m marker (Group 1 76.0, 76.5; Group 2 75.5, 76.0)
+  compute: "((180 - 76.0 - 76.5) / 2, (180 - 75.5 - 76.0) / 2, (360 - 76.0 - 76.5 - 75.5 - 76.0) / 4, 1 / math.tan(math.radians((360 - 76.0 - 76.5 - 75.5 - 76.0) / 4)), (1 / math.tan(math.radians((360 - 76.0 - 76.5 - 75.5 - 76.0) / 4)) - 4) / 4 * 100, 50 / ((360 - 76.0 - 76.5 - 75.5 - 76.0) / 4)) + (abs((1 / math.tan(math.radians((360 - 76.0 - 76.5 - 75.5 - 76.0) / 4)) - 4) / 4 * 100),)"
+  fmt: "| 4.00 | {0[0]:.2f} | {0[1]:.2f} | {0[2]:.2f} | {0[3]:.2f} | +{0[6]:.1f}% | {0[5]:.0f}% |"
+  expect: "| 4.00 | 13.75 | 14.25 | 14.00 | 4.01 | +0.3% | 4% |"
+- page: resources/parallax-in-the-playground
+  what: Processed class data, the 6 m marker (Group 1 80.5, 81.0; Group 2 80.5, 80.0)
+  compute: "((180 - 80.5 - 81.0) / 2, (180 - 80.5 - 80.0) / 2, (360 - 80.5 - 81.0 - 80.5 - 80.0) / 4, 1 / math.tan(math.radians((360 - 80.5 - 81.0 - 80.5 - 80.0) / 4)), (1 / math.tan(math.radians((360 - 80.5 - 81.0 - 80.5 - 80.0) / 4)) - 6) / 6 * 100, 50 / ((360 - 80.5 - 81.0 - 80.5 - 80.0) / 4)) + (abs((1 / math.tan(math.radians((360 - 80.5 - 81.0 - 80.5 - 80.0) / 4)) - 6) / 6 * 100),)"
+  fmt: "| 6.00 | {0[0]:.2f} | {0[1]:.2f} | {0[2]:.2f} | {0[3]:.2f} | −{0[6]:.1f}% | {0[5]:.0f}% |"
+  expect: "| 6.00 | 9.25 | 9.75 | 9.50 | 5.98 | −0.4% | 5% |"
+- page: resources/parallax-in-the-playground
+  what: Processed class data, the 10 m marker (Group 1 84.5, 84.0; Group 2 84.5, 85.0)
+  compute: "((180 - 84.5 - 84.0) / 2, (180 - 84.5 - 85.0) / 2, (360 - 84.5 - 84.0 - 84.5 - 85.0) / 4, 1 / math.tan(math.radians((360 - 84.5 - 84.0 - 84.5 - 85.0) / 4)), (1 / math.tan(math.radians((360 - 84.5 - 84.0 - 84.5 - 85.0) / 4)) - 10) / 10 * 100, 50 / ((360 - 84.5 - 84.0 - 84.5 - 85.0) / 4)) + (abs((1 / math.tan(math.radians((360 - 84.5 - 84.0 - 84.5 - 85.0) / 4)) - 10) / 10 * 100),)"
+  fmt: "| 10.00 | {0[0]:.2f} | {0[1]:.2f} | {0[2]:.2f} | {0[3]:.2f} | +{0[6]:.1f}% | {0[5]:.0f}% |"
+  expect: "| 10.00 | 5.75 | 5.25 | 5.50 | 10.39 | +3.9% | 9% |"
+- page: resources/parallax-in-the-playground
+  what: Processed class data, the 15 m marker (Group 1 86.5, 86.0; Group 2 86.0, 85.5)
+  compute: "((180 - 86.5 - 86.0) / 2, (180 - 86.0 - 85.5) / 2, (360 - 86.5 - 86.0 - 86.0 - 85.5) / 4, 1 / math.tan(math.radians((360 - 86.5 - 86.0 - 86.0 - 85.5) / 4)), (1 / math.tan(math.radians((360 - 86.5 - 86.0 - 86.0 - 85.5) / 4)) - 15) / 15 * 100, 50 / ((360 - 86.5 - 86.0 - 86.0 - 85.5) / 4)) + (abs((1 / math.tan(math.radians((360 - 86.5 - 86.0 - 86.0 - 85.5) / 4)) - 15) / 15 * 100),)"
+  fmt: "| 15.00 | {0[0]:.2f} | {0[1]:.2f} | {0[2]:.2f} | {0[3]:.2f} | −{0[6]:.1f}% | {0[5]:.0f}% |"
+  expect: "| 15.00 | 3.75 | 4.25 | 4.00 | 14.30 | −4.7% | 12% |"
+- page: resources/parallax-in-the-playground
+  what: Processed class data, the 20 m marker (Group 1 87.0, 87.5; Group 2 87.5, 88.0)
+  compute: "((180 - 87.0 - 87.5) / 2, (180 - 87.5 - 88.0) / 2, (360 - 87.0 - 87.5 - 87.5 - 88.0) / 4, 1 / math.tan(math.radians((360 - 87.0 - 87.5 - 87.5 - 88.0) / 4)), (1 / math.tan(math.radians((360 - 87.0 - 87.5 - 87.5 - 88.0) / 4)) - 20) / 20 * 100, 50 / ((360 - 87.0 - 87.5 - 87.5 - 88.0) / 4)) + (abs((1 / math.tan(math.radians((360 - 87.0 - 87.5 - 87.5 - 88.0) / 4)) - 20) / 20 * 100),)"
+  fmt: "| 20.00 | {0[0]:.2f} | {0[1]:.2f} | {0[2]:.2f} | {0[3]:.2f} | +{0[6]:.1f}% | {0[5]:.0f}% |"
+  expect: "| 20.00 | 2.75 | 2.25 | 2.50 | 22.90 | +14.5% | 20% |"
+- page: resources/parallax-in-the-playground
+  what: Processed class data, the 30 m marker (Group 1 88.5, 87.5; Group 2 88.5, 88.5)
+  compute: "((180 - 88.5 - 87.5) / 2, (180 - 88.5 - 88.5) / 2, (360 - 88.5 - 87.5 - 88.5 - 88.5) / 4, 1 / math.tan(math.radians((360 - 88.5 - 87.5 - 88.5 - 88.5) / 4)), (1 / math.tan(math.radians((360 - 88.5 - 87.5 - 88.5 - 88.5) / 4)) - 30) / 30 * 100, 50 / ((360 - 88.5 - 87.5 - 88.5 - 88.5) / 4)) + (abs((1 / math.tan(math.radians((360 - 88.5 - 87.5 - 88.5 - 88.5) / 4)) - 30) / 30 * 100),)"
+  fmt: "| 30.00 | {0[0]:.2f} | {0[1]:.2f} | {0[2]:.2f} | {0[3]:.2f} | +{0[6]:.1f}% | {0[5]:.0f}% |"
+  expect: "| 30.00 | 2.00 | 1.50 | 1.75 | 32.73 | +9.1% | 29% |"
+- page: resources/parallax-in-the-playground
+  what: p × d for each marker
+  compute: "', '.join('%.1f' % (p * d) for d, p in zip([2, 4, 6, 10, 15, 20, 30], [26.5, 14.0, 9.5, 5.5, 4.0, 2.5, 1.75]))"
+  fmt: "s"
+  expect: "53.0, 56.0, 57.0, 55.0, 60.0, 50.0, 52.5"
+- page: resources/parallax-in-the-playground
+  what: Group distances at 30 m, and the ±0.5° range
+  compute: "(1 / math.tan(math.radians(2.0)), 1 / math.tan(math.radians(1.5)), 1 / math.tan(math.radians(2.25)), 1 / math.tan(math.radians(1.25)))"
+  fmt: "distances of {0[0]:.1f} m and {0[1]:.1f} m"
+  expect: "distances of 28.6 m and 38.2 m"
+  contains: ["gives 25.5 m to 45.8 m"]
+- page: resources/parallax-in-the-playground
+  what: Model distances at p = 1° (Part A)
+  compute: "1 / math.tan(math.radians(1))"
+  fmt: "1.00 ÷ tan 1° = {:.2f} m"
+  expect: "1.00 ÷ tan 1° = 57.29 m"
+- page: resources/parallax-in-the-playground
+  what: Star distances in parsecs (d = 1/p)
+  compute: "['%.2f pc, about %.2g light-years' % (1 / p, 3.26 / p) for p in [0.768, 0.547, 0.379, 0.195, 0.130]]"
+  fmt: "1 ÷ 0.768 = {0[0]}"
+  expect: "1 ÷ 0.768 = 1.30 pc, about 4.2 light-years"
+  contains: ["Barnard's Star: 1.83 pc, about 6.0 light-years", "Sirius: 2.64 pc, about 8.6 light-years", "Altair: 5.13 pc, about 17 light-years", "Vega: 7.69 pc, about 25 light-years"]
+- page: resources/parallax-in-the-playground
+  what: Proxima in the 1 m = 1 AU model
+  compute: "(206265 / 0.768 / 1000, 0.768 / 3600)"
+  fmt: "about {0[0]:.0f} km away"
+  expect: "about 269 km away"
+  contains: ["about 268,600 AU", "about 0.0002 of a degree"]
+- page: resources/parallax-in-the-playground
+  what: Bessel's 61 Cygni distance and its error
+  compute: "(3.26 / 0.314, 3.26 / 0.286, abs(3.26 / 0.314 - 3.26 / 0.286) / (3.26 / 0.286) * 100)"
+  fmt: "3.26 ÷ 0.314 ≈ {0[0]:.1f} light-years. Modern: 3.26 ÷ 0.286 ≈ {0[1]:.1f} light-years. Bessel's distance is about {0[2]:.0f}% too small"
+  expect: "3.26 ÷ 0.314 ≈ 10.4 light-years. Modern: 3.26 ÷ 0.286 ≈ 11.4 light-years. Bessel's distance is about 9% too small"
