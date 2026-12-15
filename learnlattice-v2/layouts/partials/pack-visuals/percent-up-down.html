@@ -12,6 +12,8 @@ html.dark .pk--percent-up-down{--pk-c:#F39AC4;--pk-c2:#F3A35A;--pk-w:rgba(243,15
 .pv-pu .pu-start{stroke:var(--pv-d);stroke-width:2;stroke-dasharray:6 5}
 .pv-pu .pu-gap{fill:color-mix(in srgb,var(--pv-c) 16%,transparent);stroke:var(--pv-c);stroke-width:1.6;stroke-dasharray:4 3}
 .pv-pu .pu-price{font:700 20px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;fill:var(--pv-ink)}
+.pv-pu .pu-in{fill:#fff}
+html.dark .pv-pu .pu-in{fill:#0f172a}
 .pv-pu .pu-lab{font-size:12.5px;fill:var(--pv-muted)}
 .pv-pu .pu-arrow{fill:none;stroke:var(--pv-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pv-pu .pu-m{font-size:14px;font-weight:800}
@@ -34,10 +36,10 @@ html.dark .pv-pu .pv-pill{fill:#F39AC4}
     <text class="pu-price pv-a" style="--d:1.4s" x="200" y="62" text-anchor="middle">£60</text>
     <text class="pu-lab" x="200" y="244" text-anchor="middle">up 50%</text>
     <rect class="pu-bar pu-b2" style="--d:2.0s" x="290" y="148" width="64" height="78" rx="8"/>
-    <text class="pu-price pv-a" style="--d:2.3s" x="322" y="140" text-anchor="middle">£30</text>
+    <text class="pu-price pu-in pv-a" style="--d:2.3s" x="322" y="174" text-anchor="middle">£30</text>
     <text class="pu-lab" x="322" y="244" text-anchor="middle">down 50%</text>
     <rect class="pu-gap pv-a" style="--d:2.8s" x="290" y="122" width="64" height="26" rx="4"/>
-    <text class="pu-note pv-a" style="--d:3.0s" x="322" y="114" text-anchor="middle">£10 short</text>
+    <text class="pu-note pv-a" style="--d:3.0s" x="322" y="139" text-anchor="middle">£10 short</text>
     <g class="pv-a" style="--d:0.9s"><text class="pu-m pu-up" x="139" y="176" text-anchor="middle">× 1.5</text><path class="pu-arrow" d="M120 188h36m-6 -5 6 5 -6 5"/></g>
     <g class="pv-a" style="--d:1.8s"><text class="pu-m pu-down" x="261" y="176" text-anchor="middle">× 0.5</text><path class="pu-arrow" d="M242 188h36m-6 -5 6 5 -6 5"/></g>
     <line class="pu-ground" x1="36" x2="364" y1="226" y2="226"/>

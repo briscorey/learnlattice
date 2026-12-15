@@ -347,6 +347,7 @@ pages:
 - {page: "resources/investigating-quadratic-patterns", type: task, score: 100, missing: []}
 - {page: "resources/investigating-simultaneous-equations-through-balances", type: task, score: 41, missing: [pack, samples, summary, visual, rubric]}
 - {page: "resources/is-e10-petrol-greener-criterion-d", type: task, score: 100, missing: []}
+- {page: "resources/is-it-always-proportional", type: task, score: 100, missing: []}
 - {page: "resources/is-our-school-canteen-healthy", type: task, score: 88, missing: [kit, hook, why]}
 - {page: "resources/is-there-life-on-other-planets", type: task, score: 33, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/is-this-die-cheating-probability-investigation", type: task, score: 100, missing: []}
@@ -364,6 +365,7 @@ pages:
 - {page: "resources/noise-next-to-the-school-criterion-d", type: task, score: 100, missing: []}
 - {page: "resources/nutrition-labels-do-the-numbers-add-up", type: task, score: 100, missing: []}
 - {page: "resources/pandemic-math-modeling-disease-transmission", type: task, score: 37, missing: [pack, rubric, samples, sheet, summary]}
+- {page: "resources/parallax-in-the-playground", type: task, score: 98, missing: [lab]}
 - {page: "resources/particle-party-game", type: game, score: 32, missing: [lesson, how, next, words, covers]}
 - {page: "resources/pattern-lab-game", type: game, score: 38, missing: [lesson, how, next, words, covers]}
 - {page: "resources/pea-plant-ratios-criterion-c", type: task, score: 98, missing: [seo]}
@@ -449,6 +451,7 @@ pages:
 - {page: "resources/understand-scatter-graphs", type: explainer, score: 100, missing: []}
 - {page: "resources/understand-standard-form", type: explainer, score: 97, missing: [words-key]}
 - {page: "resources/understand-trigonometric-ratios", type: explainer, score: 97, missing: [words-key, words]}
+- {page: "resources/up-50-down-50-percentage-change", type: thinking, score: 100, missing: []}
 - {page: "resources/warm-homes-for-winter-criterion-d", type: task, score: 100, missing: []}
 - {page: "resources/waves-and-sound-investigation", type: task, score: 36, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/what-keeps-satellites-in-orbit", type: task, score: 37, missing: [pack, rubric, samples, summary, visual]}

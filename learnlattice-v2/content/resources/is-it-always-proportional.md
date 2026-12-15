@@ -125,6 +125,9 @@ summary_card:
     - "Write the rules y = kx and y = k/x, then graph them"
     - "Predict, test, and justify why each rule must hold"
   level_top: "Correct rules with k, all five verdicts backed by tests and graphs, and a reason why the gear and shadow rules must hold"
+card_art:
+  subject: maths
+  icons: [ratio, gear, graph]
 pack_docx: /downloads/packs/is-it-always-proportional.docx
 ---
 

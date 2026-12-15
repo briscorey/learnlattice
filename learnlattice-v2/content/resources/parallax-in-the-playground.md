@@ -128,6 +128,9 @@ summary_card:
     - "Two stools"
     - "30 m tape measure"
     - "Marker pole and cones"
+card_art:
+  subject: space
+  icons: [telescope, star, protractor]
 pack_docx: /downloads/packs/parallax-in-the-playground.docx
 ---
 

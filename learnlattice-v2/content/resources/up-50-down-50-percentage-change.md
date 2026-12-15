@@ -122,6 +122,9 @@ summary_card:
     - "Spot the loss and explain it with multipliers"
     - "Undo rises, chain percentages and grow savings"
   level_top: "Explains with multipliers that (1 + p/100)(1 − p/100) = 1 − (p/100)², so equal rises and falls always lose value"
+card_art:
+  subject: maths
+  icons: [percent, calculator, graph]
 pack_docx: /downloads/packs/up-50-down-50-percentage-change.docx
 eal_unit: "fractions-decimals-percentages"
 ---
