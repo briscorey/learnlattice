@@ -9,7 +9,9 @@ html.dark .ws-preview--online{--sp-f:#C4A2F0;--sp-n:#8CBDEB;--sp-c:#FFA472;--sp-
 .sp-jupiter{--c:#D39A62}.sp-saturn{--c:#E2C27A}.sp-uranus{--c:#5EC8D0}.sp-neptune{--c:#3E5FD9}
 
 /* ── the question: a small picture, then the words ── */
-.sp-q{display:inline-flex;align-items:flex-start;gap:.55em;flex-wrap:wrap;white-space:normal;line-height:1.45}
+.sp-q{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.3em .7em;white-space:normal;line-height:1.42}
+.sp-q>.ws-m{flex:1 1 12em;min-width:0;white-space:normal;font-size:.9em}
+.ws-oq .sp-q>.ws-m{font-size:.86em}
 .sp-pic{flex:none;max-width:100%}
 .sp-svg{display:block;max-width:100%;height:auto;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sp-b{fill:var(--c);stroke:rgba(31,42,46,.55);stroke-width:1}

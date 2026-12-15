@@ -571,7 +571,7 @@ skills:
     branch: Physics
     topic: Space
     icon: planet
-    job: "work with scale models, light-years and parsecs"
+    job: "work out distances in space"
     grades: "Grades 6–9"
     tags: ["MYP Sciences Years 1–4", "GCSE Physics (space)", "NGSS MS-ESS1-3"]
     blurb: "From a model Jupiter on a classroom scale to light from a star 12.5 parsecs away: NASA's planet data, the speed of light, AU, light-years and parsecs, with every answer rounded as the question says."

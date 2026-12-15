@@ -276,7 +276,7 @@ const base={
   id:'space-scale',
   title:'Scale and distance in space',
   equation:true,
-  tip:'Type the number and its unit, like <kbd>8.31 min</kbd> or <kbd>4.01 × 10^13 km</kbd> (<kbd>4.01e13</kbd> works too). Round as the question says.',
+  tip:'Type the number and its unit, like <kbd>8.31 min</kbd>. For standard form type <kbd>4.01 × 10^13</kbd> or <kbd>4.01e13</kbd>.',
   instruction:{bronze:'Use the scale: model size = real size ÷ scale. Round as each question says. The data table has NASA’s values.',
     silver:'Change million km into km first (1 million = 10⁶). Time = distance ÷ speed. Round to the significant figures asked, in standard form where asked.',
     gold:'1 pc = 3.26 light-years. Put distances in the same unit before you compare them. Give answers in standard form where asked.'},
