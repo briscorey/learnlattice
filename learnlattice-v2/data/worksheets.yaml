@@ -547,6 +547,21 @@ skills:
     blurb: "From ×10 × ×40 = ×400 to a virus at ×250,000: real cell sizes, drawings to measure on the sheet, scale bars, and the units changed first every time."
     sample: "24,000 µm ÷ 400 = 60 µm"
     levels: ["Image ÷ actual in mm, eyepiece × objective", "Rearrange, mm ↔ µm, measure the drawing", "nm, electron micrographs, scale bars"]
+  - id: punnett-squares
+    title: Genetics and Punnett squares
+    short: "Punnett squares"
+    status: live
+    subject: science
+    url: /worksheets/science/biology/punnett-squares/
+    branch: Biology
+    topic: Genetics
+    icon: grid
+    job: "complete Punnett squares and genetic crosses"
+    grades: "Grades 8–10"
+    tags: ["MYP Sciences Years 3–5", "GCSE Biology", "IGCSE Biology", "NGSS MS-LS3-2"]
+    blurb: "From Rr × rr to a carrier fruit fly and a guinea pig pedigree: Punnett squares drawn on the sheet, real single-gene traits, probabilities, ratios and expected numbers, worked out by counting the boxes."
+    sample: "Rr × Rr: 1/4 = 25% wrinkled"
+    levels: ["Genotype, phenotype, complete the square", "Probabilities, ratios, expected numbers, parents", "Sex-linked, codominance, test crosses, pedigrees"]
   - id: density
     title: Density
     status: live
