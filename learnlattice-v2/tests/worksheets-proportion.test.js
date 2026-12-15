@@ -204,7 +204,9 @@ for (const level of L.LEVELS) {
         for (const a of forms) { const r = q.check(a); ok(r.correct, `accept: "${a}" rejected (${strip(r.feedback || '')}): ${tag}`); }
         // rejections
         const bad = [];
-        if (P.at === 'n') bad.push(String(+(P.val + 1).toFixed(2)), String(+(P.val * 2).toFixed(2)));
+        // val + 1 is a genuine near-miss (a rounding slip) once it is within 1% of a 3 s.f. answer, so the checker rightly
+        // answers it with a rounding hint; only use it as a plain wrong answer when it is further away.
+        if (P.at === 'n') { if (!P.sf || 1 / Math.abs(P.val) >= 0.01) bad.push(String(+(P.val + 1).toFixed(2))); bad.push(String(+(P.val * 2).toFixed(2))); }
         if (P.at === 'w') bad.push(...'din'.split('').filter(x => x !== P.val).map(x => WORDS[x][0]));
         if (P.at === 'ab') bad.push(P.other, 'Pack ' + P.other);
         if (P.at === 's') bad.push(P.M[1] === 1 ? `÷ ${P.M[0]}` : `× ${P.M[1]}`, String(qn(P.M) + 1));
