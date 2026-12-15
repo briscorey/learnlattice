@@ -250,7 +250,7 @@ The amount first passes £200 in year 8 (£194.87 after 7 years, £214.36 after 
 
 13. For example, up 25% then down 20%: 1.25 × 0.8 = 1. Or up 100% then down 50%. Every pair: a rise of p% is cancelled by a fall of 100p ÷ (100 + p) percent (the rule from Part C), because (1 + p/100) × 100/(100 + p) = 1.
 14. Shop A: 0.8 × 0.9 = 0.72, which is 28% off. Shop B is cheaper: 30% off. On a £50 item, A charges £36 and B charges £35.
-15. Each pair of changes multiplies by 1.5 × 0.5 = 0.75. After four changes: £40 × 0.75 × 0.75 = £22.50. It never gets back to £40: every pair multiplies by 0.75, so the price keeps falling. It never reaches £0 either: multiplying a positive amount by 1.5 or 0.5 always leaves a positive amount, although it gets as close to £0 as you like.
+15. Each pair of changes multiplies by 1.5 × 0.5 = 0.75. After four changes: £40 × 0.75 × 0.75 = £22.50. The prices go £60, £30, £45, £22.50, £33.75, ... After 3 changes it is £45, above the start, but it is never exactly £40 again (that would need a power of 0.75 to equal 1 or 2/3, and none does), and after 5 changes it stays below £40 for good, because every pair multiplies by 0.75. It never reaches £0: multiplying a positive amount by 1.5 or 0.5 always leaves a positive amount, although it gets as close to £0 as you like.
 16. The £72 is 120% of the price without VAT, so the 20% must be taken off as a multiplier: £72 ÷ 1.2 = £60. Lily took 20% of the wrong amount (20% of £72, which includes the VAT). Check: £60 × 1.2 = £72, but £57.60 × 1.2 = £69.12.
 
 ## Teaching Notes

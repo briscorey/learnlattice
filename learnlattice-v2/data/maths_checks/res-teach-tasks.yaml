@@ -177,3 +177,8 @@
   compute: "(3.26 / 0.314, 3.26 / 0.286, abs(3.26 / 0.314 - 3.26 / 0.286) / (3.26 / 0.286) * 100)"
   fmt: "3.26 ÷ 0.314 ≈ {0[0]:.1f} light-years. Modern: 3.26 ÷ 0.286 ≈ {0[1]:.1f} light-years. Bessel's distance is about {0[2]:.0f}% too small"
   expect: "3.26 ÷ 0.314 ≈ 10.4 light-years. Modern: 3.26 ÷ 0.286 ≈ 11.4 light-years. Bessel's distance is about 9% too small"
+- page: resources/up-50-down-50-percentage-change
+  what: Alternating up 50% and down 50% from £40, first five changes
+  compute: "', '.join('£%.2f' % (40 * 1.5 ** ((k + 1) // 2) * 0.5 ** (k // 2)) for k in range(1, 6)).replace('.00', '')"
+  fmt: "The prices go {}, ..."
+  expect: "The prices go £60, £30, £45, £22.50, £33.75, ..."

@@ -306,7 +306,7 @@ For example, at 10 m Group 1: 180 − 84.5 − 84.0 = 11.5°, so p = 5.75°.
 18. Proxima Centauri: 1 ÷ 0.768 = 1.30 pc, about 4.2 light-years. Barnard's Star: 1.83 pc, about 6.0 light-years. Sirius: 2.64 pc, about 8.6 light-years. Altair: 5.13 pc, about 17 light-years. Vega: 7.69 pc, about 25 light-years.
 19. 1 parsec is 206,265 AU, so Proxima at 1.30 pc is about 268,600 AU. In the model that is about 269 km away, with a parallax angle of 0.768 arcseconds, about 0.0002 of a degree. Star parallaxes are far too small for a protractor: they need telescopes and photographs taken six months apart.
 20. Bessel: 3.26 ÷ 0.314 ≈ 10.4 light-years. Modern: 3.26 ÷ 0.286 ≈ 11.4 light-years. Bessel's distance is about 9% too small. An error of only 0.028 arcseconds, less than a hundred-thousandth of a degree, made a 9% difference: the same "small angle, big percentage error" problem as the 30 m marker.
-21. The percentage error depends on the reading error compared with the angle. Above the atmosphere, which blurs and wobbles starlight, Gaia's reading error is tens of thousands of times smaller than Bessel's, so it can measure much smaller angles, and therefore much greater distances, before the percentage error becomes too big.
+21. The percentage error depends on the reading error compared with the angle. Above the atmosphere, which blurs and wobbles starlight, Gaia's angle error is more than a thousand times smaller than Bessel's, so it can measure much smaller angles, and therefore much greater distances, before the percentage error becomes too big.
 
 ### Finding the level
 
@@ -346,7 +346,7 @@ Criterion B is judged on Part B only. Criterion C is judged on Parts C and D: th
 
 **The parsec.** If p = 1 arcsecond (1/3600 of a degree), the star is 1 parsec away: 206,265 AU, about 3.26 light-years or 3.09 × 10¹³ km. Because star parallaxes are tiny, p is inversely proportional to the distance: d (parsecs) = 1 ÷ p (arcseconds).
 
-**The limit.** Every angle measurement has an uncertainty. As stars get further away, p gets smaller while the uncertainty stays the same, so the percentage error grows. Ground-based telescopes could reach only a few hundred light-years; the Hipparcos satellite (1989 to 1993) measured about 118,000 stars to about 1 milliarcsecond; Gaia has measured parallaxes for about 1.5 billion stars. Beyond that, astronomers use other methods (such as the brightness of standard stars) that are calibrated using parallax distances.
+**The limit.** Every angle measurement has an uncertainty. As stars get further away, p gets smaller while the uncertainty stays the same, so the percentage error grows. Ground-based telescopes could measure useful parallaxes only out to roughly 100 light-years; the Hipparcos satellite (1989 to 1993) measured about 118,000 stars to about 1 milliarcsecond; Gaia has measured parallaxes for about 1.5 billion stars. Beyond that, astronomers use other methods (such as the brightness of standard stars) that are calibrated using parallax distances.
 
 ## Teaching Notes
 
@@ -356,7 +356,7 @@ Criterion B is judged on Part B only. Criterion C is judged on Parts C and D: th
 
 **Why the class data:** student readings on the day can be noisier than the class data set, especially if the protractors are not level. Process your own data alongside the given data set, or use the given set for the assessment so every student meets the same pattern.
 
-**On Part D, question 14:** this links to inverse proportion in mathematics: p × d is close to constant only when the angles are small. It is a good moment to show why astronomers can write d = 1/p for stars: their angles are a million times smaller than ours.
+**On Part D, question 14:** this links to inverse proportion in mathematics: p × d is close to constant only when the angles are small. It is a good moment to show why astronomers can write d = 1/p for stars: their angles are about ten thousand times smaller than ours.
 
 **On the units:** p for stars is in arcseconds and d in parsecs; p for the field is in degrees and d in metres. The structure of the formula is the same; only the units change.
 
