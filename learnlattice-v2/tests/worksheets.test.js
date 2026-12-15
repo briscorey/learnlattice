@@ -253,6 +253,7 @@ Object.assign(SKILL_KB, { 'scatter-graphs.js': 20 });
 // two-way-tables.js draws two-way tables (gaps filled line by line) and two-set Venn diagrams; its own test holds it to 20 KB.
 Object.assign(SKILL_KB, { 'two-way-tables.js': 20 });
 SKILL_KB['density.js'] = 22; // draws a balance, cuboids, measuring cylinders and beakers, reads its own units (tests/worksheets-density.test.js)
+SKILL_KB['electricity.js'] = 28; // draws series and parallel circuits and rating plates, six kinds of question per level, reads its own units (tests/worksheets-electricity.test.js)
 // quadratics.js (Grades 9–10) has eleven kinds of question (factorising, the formula, rearranging, completing the square,
 // turning points, surds, the discriminant, four word problems), draws an area model and a parabola for each, and reads
 // roots, surds with ±, coordinates and completed squares; tests/worksheets-quadratics.test.js holds it to 36 KB too.

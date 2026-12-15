@@ -17,7 +17,7 @@ function fmt(a){
   var v=val(a),e=Math.floor(Math.log10(v));if(e>2||ab(v/Math.pow(10,e)-1)<1e-9) return null;
   var p=2-e,N=a[0]*Math.pow(10,p),D=a[1],q=Math.floor(N/D),r=N-q*D;
   if(!isFinite(N)||N>9e15||ab(2*r-D)<D*.04) return null;
-  if(2*r>D) q++;if(q>=1000) return null;
+  if(2*r>D) q++;if(q>=1000||!p&&q%10===0) return null;
   return {t:(q/Math.pow(10,p)).toFixed(p),r:1};
 }
 // an unrounded value for a step: exact if short, else 5 s.f. and …
@@ -32,7 +32,7 @@ const CV={mA:[1000,0,'A',cI],[`k${O}`]:[1000,1,O,cR],min:[60,1,'s',cX],h:[3600,1
 const svg=(w,h,b,c)=>`<svg class="wel-fig${c?' '+c:''}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${b}</svg>`;
 const tx=(x,y,t,c,st)=>`<text class="wel-t ${c||''}" x="${x}" y="${y}"${st?' style="text-anchor:start"':''}>${t}</text>`;
 const ln=(x1,y1,x2,y2,c)=>`<line class="${c||'wel-w'}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
-const lab=(t,c)=>t[0]==='?'?c+' wel-un':c;
+const lab=(t,c)=>t.indexOf('?')>=0?c+' wel-un':c;
 // a cell at (x, y) on a horizontal wire, its p.d. above it
 const cell=(x,y,t)=>`<rect class="wel-gap" x="${x-6}" y="${y-3}" width="12" height="6"/>`+ln(x-5,y-13,x-5,y+13,'wel-cl')+ln(x+5,y-7,x+5,y+7,'wel-cs')+(t?tx(x,y-19,t,lab(t,'wel-tc')):'');
 // a resistor (rectangle) or a lamp (circle and cross) centred at (x, y) on a horizontal wire
@@ -48,7 +48,7 @@ function circ(o){
     var xs=n===1?[110]:n===2?[75,145]:[56,110,164];
     R.forEach((t,i)=>{b+=`<rect class="wel-gap" x="${xs[i]-18}" y="98" width="36" height="12"/>`+res(xs[i],104,o.l,i)+tx(xs[i],132,t,lab(t,'wel-tr'));});
     if(o.a!=null) b+=`<rect class="wel-gap" x="194" y="56" width="12" height="26"/>`+amm(200,69,o.a);
-    if(o.t) b+=tx(110,72,o.t,'wel-tt');
+    if(o.t) b+=tx(110,72,o.t,lab(o.t,'wel-tt'));
     return svg(260,140,b,'wel-cc');
   }
   b+=ln(40,30,180,30)+ln(40,30,40,124)+ln(180,30,180,124)+ln(40,80,180,80)+ln(40,124,180,124)+cell(110,30,o.c)+dot(40,80)+dot(180,80);
@@ -133,7 +133,7 @@ function make(z){
     if(k==='kWh'){txt+=' Find the energy it transfers in kWh.';fig=plate(z.a,z.P+' W',G(t1)+(z.d?' × '+z.d:''));if(!ans(e1,'kWh','kWh')) return null;}
     else{txt+=` Electricity costs ${z.c} cents per kWh. Find the cost in cents.`;fig=plate(z.a,z.P+' W',G(t1)+(z.d?' × '+z.d:''),z.c+' cents per kWh');
       FM('cost = energy (kWh) × price per kWh');var a1c=mul(e1,Q(z.c));st.push(row('s','substitute',`cost = ${dt(e1)} kWh × ${z.c} cents`));calc('cost',a1c,'cents');
-      if(a1c[1]>1) return null;A=a1c;unit='cents';f={t:dt(a1c),r:0};s(div(a1c,F(100)),'That is in dollars. The question asks for cents.');}
+      if(a1c[1]>1||val(a1c)>2000) return null;A=a1c;unit='cents';f={t:dt(a1c),r:0};s(div(a1c,F(100)),'That is in dollars. The question asks for cents.');}
   } else {
     // circuits: z.R the resistances (Ω), z.p parallel, z.V the battery, z.n the resistor asked about
     var Rs=z.R.map(Q),V2=z.V&&Q(z.V),Ls=z.R.map(x=>x+' '+O),lst=z.R.length===2?`${Ls[0]} and ${Ls[1]}`:`${Ls[0]}, ${Ls[1]} and ${Ls[2]}`,sum=Rs.reduce(add),bt=z.V?`A ${z.V} V battery is connected to resistors of ${lst} in ${k[0]==='p'?'parallel':'series'}.`:'',
@@ -213,7 +213,7 @@ function num(q,s,r){
   if(Fr.eq(r.n,q.A)) return yes;
   if(q.rnd){if(dg[0]>=3&&ab(v-V)<=tol) return yes;
     if(dg[0]<3&&ab(v-V)<=.06*V&&!q.slips.some(y=>ab(v-y[0])<=tol)) return no('wrong','Nearly: give your answer to 3 significant figures.');}
-  for(var y of q.slips) if(ab(v-y[0])<=Math.max(1e-9*Math.max(1,ab(y[0])),(q.rnd||dg[1]<0)&&dg[0]>=2?tol:0)) return no('wrong',y[1]);
+  var hit=q.slips.filter(y=>ab(v-y[0])<=Math.max(1e-9*Math.max(1,ab(y[0])),dg[0]>=2?tol:0)).sort((x,y)=>ab(v-x[0])-ab(v-y[0]))[0];if(hit) return no('wrong',hit[1]);
   if(q.rnd&&ab(v-V)<.01*V) return no('wrong','Round to 3 significant figures: look at the fourth to decide.');
   return no('wrong','Look again. '+({V:'V = I × R, with I in A and R in Ω.',I:'I = V ÷ R, with R in Ω.',R:'R = V ÷ I, with I in A.',Q:'Q = I × t, with t in seconds.',Qi:'I = Q ÷ t.',Qt:'t = Q ÷ I.',
     P:'P = V × I.',P2:'P = I² × R.',IP:'I = P ÷ V.',E:'E = P × t, with t in seconds.',kWh:'kWh = kW × hours.',cost:'Find the kWh first, then multiply by the price.',
