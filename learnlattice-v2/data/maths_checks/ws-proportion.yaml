@@ -1,0 +1,50 @@
+# Worked examples on the direct and inverse proportion generator page. The generated questions are checked by
+# tests/worksheets-proportion.test.js; these pin the page text.
+- page: worksheets/number/proportion
+  what: "Example 1: 300 g for 4 people, 75 g each, 450 g for 6 (not 1800 g, not 302 g); 5 pens £3.40, 8 pens £5.44"
+  compute: "300 // 4 * 6 if 300 * 6 == 1800 and 340 // 5 * 8 == 544 else 0"
+  fmt: "d"
+  expect: "450"
+  contains: ["300 ÷ 4 = 75 g", "75 × 6 = 450 g", "£3.40 ÷ 5 = £0.68 and 8 pens cost £0.68 × 8 = £5.44", "**Common mistake:** 1800 g, from 300 × 6"]
+- page: worksheets/number/proportion
+  what: "Example 2: tape 45p against 42p, cereal 48p against 46p per 100 g"
+  compute: "4.20 / 10 if 2.70 / 6 > 4.20 / 10 and 240 / 5 == 48 and abs(345 / 7.5 - 46) < 1e-9 else 0"
+  fmt: ".2f"
+  expect: "0.42"
+  contains: ["£2.70 ÷ 6 = £0.45 and £4.20 ÷ 10 = £0.42", "£2.40 ÷ 5 = £0.48 per 100 g", "£3.45 ÷ 7.5 = £0.46 per 100 g"]
+- page: worksheets/number/proportion
+  what: "Example 2: £40 at £1 = €1.16 is €46.40; €58 is £50; 58 × 1.16 = 67.28"
+  compute: "round(40 * 1.16, 2) if abs(58 / 1.16 - 50) < 1e-9 and abs(58 * 1.16 - 67.28) < 1e-9 else 0"
+  fmt: ".2f"
+  expect: "46.40"
+  contains: ["40 × 1.16 = €46.40", "58 ÷ 1.16 = £50", "50 × 1.16 = 58", "**Common mistake:** €67.28"]
+- page: worksheets/number/proportion
+  what: "Example 3: 4 builders 6 days = 24 builder-days, 3 builders 8 days (not 4.5); 60 km/h for 3 h = 180 km, 4 h at 45 km/h"
+  compute: "4 * 6 // 3 if 6 / 4 * 3 == 4.5 and 60 * 3 / 45 == 4 else 0"
+  fmt: "d"
+  expect: "8"
+  contains: ["4 × 6 = 24 builder-days of work", "24 ÷ 3 = **8 days**", "60 × 3 = 180 km", "180 ÷ 45 = 4 hours", "**Common mistake:** 4.5 days, from 6 ÷ 4 × 3"]
+- page: worksheets/number/proportion
+  what: "Example 4: 12/x table, 3x table, 2x + 3 line (3.5 and 2.75), falling line 12 − 2x (x × y = 10, 16, 18)"
+  compute: "1 * 12 if len({1 * 12, 2 * 6, 3 * 4, 4 * 3}) == 1 and len({6 / 2, 12 / 4, 18 / 6}) == 1 and 7 / 2 == 3.5 and 11 / 4 == 2.75 and [x * (12 - 2 * x) for x in (1, 2, 3)] == [10, 16, 18] else 0"
+  fmt: "d"
+  expect: "12"
+  contains: ["x × y is 12 every time", "y ÷ x is 3 every time", "7 ÷ 2 = 3.5 but 11 ÷ 4 = 2.75", "x × y is 10, 16 and 18"]
+- page: worksheets/number/proportion
+  what: "Example 5: y = kx², 36 = 9k, k = 4; y(5) = 100; 50 = 4x², x = √12.5 = 3.54 (not y = 12x)"
+  compute: "math.sqrt(50 / (36 / 3 ** 2)) if 36 / 9 * 5 ** 2 == 100 else 0"
+  fmt: ".2f"
+  expect: "3.54"
+  contains: ["36 = k × 3² = 9k, so k = 36 ÷ 9 = 4", "y = 4 × 5² = 4 × 25 = 100", "x² = 50 ÷ 4 = 12.5 and x = √12.5 = 3.5355… = **3.54**", "**Common mistake:** y = 12x"]
+- page: worksheets/number/proportion
+  what: "Example 6: 9 = k ÷ 4, k = 36, y(3) = 4 (not 20.25); k = 60, 60 ÷ 4.5 = 13.3"
+  compute: "60 / 4.5 if 9 * 2 ** 2 / 3 ** 2 == 4 and 9 / 4 * 3 ** 2 == 20.25 else 0"
+  fmt: ".1f"
+  expect: "13.3"
+  contains: ["k = 9 × 4 = 36", "y = 36 ÷ 3² = 36 ÷ 9 = 4", "k = 15 × 4 = 60", "60 ÷ 4.5 = 13.333… = **13.3**", "**Common mistake:** 20.25"]
+- page: worksheets/number/proportion
+  what: "Example 7: ×4 for x² doubled, ÷9 for 1/x² tripled, ×2 for 1/x halved"
+  compute: "3 ** 2 if 2 ** 2 == 4 and 1 / 0.5 == 2 else 0"
+  fmt: "d"
+  expect: "9"
+  contains: ["2² = 4, so y is multiplied by 4", "1 ÷ 3² = 1/9, so y is divided by 9", "1 ÷ ½ = 2, so y is multiplied by 2"]

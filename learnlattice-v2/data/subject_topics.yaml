@@ -151,6 +151,7 @@
           "assess": "/resources/granite-or-basalt-cooling-crystals-challenge/"  # proposed — owner to approve (score 98)
         "disciplines": ["Earth Science", "Space Science"]
         "lab_prefix": ["Earth and space"]
+        "gen_topics": ["Space"]  # Physics-branch generators with topic "Space" (space-scale) live on this shelf
     "buckets":
       - "key": "skills"
         "label": "Science skills"

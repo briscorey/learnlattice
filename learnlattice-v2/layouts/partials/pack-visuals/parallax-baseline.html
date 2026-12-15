@@ -1,0 +1,86 @@
+{{- /* Parallax: the Sun with Earth in January and July on opposite sides of its orbit (1 AU each side), a nearby star
+     in front of distant background stars. Sight lines from the two Earth positions through the star land on two
+     different background points, so the star seems to shift; the parallax angle p is half the angle at the star.
+     The pill gives the rule d = 1 ÷ p (parsecs and arcseconds).
+     pack-check: "about 3.26 light-years" "Sirius: 2.64 pc" "d = 1.00 ÷ tan p" */ -}}
+<style>
+.pk--parallax-baseline{--pk-c:#4338CA;--pk-c2:#A0550C;--pk-w:#E7E5FA}
+html.dark .pk--parallax-baseline{--pk-c:#AAB4F5;--pk-c2:#E3B68A;--pk-w:rgba(170,180,245,.14)}
+.pv-px .px-space{fill:#0B1026}
+.pv-px .px-bg{fill:#CBD5E1}
+.pv-px .px-star{fill:#FDE68A;stroke:#FDB813;stroke-width:1.5}
+.pv-px .px-ghost{fill:none;stroke:#FDE68A;stroke-width:1.8;stroke-dasharray:3 2}
+.pv-px .px-orbit{fill:none;stroke:#64748B;stroke-width:1.4;stroke-dasharray:4 5}
+.pv-px .px-sun{fill:#FDB813}
+.pv-px .px-earth{fill:#3B82F6;stroke:#fff;stroke-width:1.5}
+.pv-px .px-sight1{stroke:#7DD3FC;stroke-width:1.8;fill:none}
+.pv-px .px-sight2{stroke:#FDBA74;stroke-width:1.8;fill:none}
+.pv-px .px-mid{stroke:#94A3B8;stroke-width:1.2;stroke-dasharray:3 3;fill:none}
+.pv-px .px-arc{fill:none;stroke:#F472B6;stroke-width:2.2}
+.pv-px .px-p{font:700 16px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;fill:#F472B6}
+.pv-px .px-t{font-size:11.5px;fill:#E2E8F0}
+.pv-px .px-tb{font-size:12px;font-weight:700;fill:#fff}
+.pv-px .pv-pill{fill:#4338CA}
+html.dark .pv-px .pv-pill{fill:#AAB4F5}
+.pv.is-armed .px-sight1,.pv.is-armed .px-sight2{stroke-dasharray:300;stroke-dashoffset:300;animation:pxDraw 1s ease-out var(--d) forwards}
+@keyframes pxDraw{to{stroke-dashoffset:0}}
+</style>
+<div class="pv pv-px" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-px-t pv-px-d">
+    <title id="pv-px-t">Stellar parallax</title>
+    <desc id="pv-px-d">Earth orbits the Sun. In January and in July it is on opposite sides, 1 AU either side of the Sun. A nearby star sits in front of much more distant background stars. Seen from January, the star lines up with one background point; seen from July, with another, so it appears to shift. The parallax angle p is half the angle between the two lines of sight at the star. A star with a parallax of 1 arcsecond is 1 parsec away, about 3.26 light-years, and in general the distance in parsecs is 1 divided by the parallax in arcseconds.</desc>
+    <rect class="px-space" x="4" y="4" width="392" height="248" rx="14"/>
+    <circle class="px-bg" cx="135.2" cy="20.9" r="1.8"/>
+    <circle class="px-bg" cx="33.8" cy="51.8" r="1.1"/>
+    <circle class="px-bg" cx="95" cy="18" r="1.4"/>
+    <circle class="px-bg" cx="41.7" cy="18.2" r="1.4"/>
+    <circle class="px-bg" cx="37.8" cy="40" r="1.1"/>
+    <circle class="px-bg" cx="228.4" cy="32.2" r="1.1"/>
+    <circle class="px-bg" cx="33.1" cy="53.5" r="1.4"/>
+    <circle class="px-bg" cx="170.2" cy="38.9" r="1.8"/>
+    <circle class="px-bg" cx="129.5" cy="51.5" r="1.1"/>
+    <circle class="px-bg" cx="53.9" cy="40.3" r="1.1"/>
+    <circle class="px-bg" cx="223.7" cy="42.5" r="1.4"/>
+    <circle class="px-bg" cx="266.4" cy="33.7" r="1.4"/>
+    <circle class="px-bg" cx="187.3" cy="56.5" r="1.4"/>
+    <circle class="px-bg" cx="126.3" cy="50.5" r="1.8"/>
+    <circle class="px-bg" cx="303" cy="17.8" r="1.4"/>
+    <circle class="px-bg" cx="209.3" cy="54.3" r="1.8"/>
+    <circle class="px-bg" cx="181.2" cy="42" r="1.1"/>
+    <circle class="px-bg" cx="59.4" cy="33.2" r="1.4"/>
+    <circle class="px-bg" cx="71.9" cy="36.5" r="1.1"/>
+    <circle class="px-bg" cx="370" cy="17.6" r="1.8"/>
+    <circle class="px-bg" cx="226.9" cy="54.3" r="1.4"/>
+    <circle class="px-bg" cx="229.4" cy="35" r="1.1"/>
+    <circle class="px-bg" cx="363.6" cy="35.8" r="1.8"/>
+    <circle class="px-bg" cx="39.9" cy="47.6" r="1.4"/>
+    <circle class="px-bg" cx="120.7" cy="31.7" r="1.8"/>
+    <circle class="px-bg" cx="77.8" cy="19.4" r="1.1"/>
+    <circle class="px-bg" cx="96.3" cy="27.2" r="1.8"/>
+    <circle class="px-bg" cx="107.1" cy="32" r="1.4"/>
+    <text class="px-t" x="384" y="76" text-anchor="end">distant stars</text>
+    <ellipse class="px-orbit" cx="200" cy="232" rx="72" ry="14"/>
+    <circle class="px-sun" cx="200" cy="232" r="9"/>
+    <path class="px-mid" d="M200 232L200 112"/>
+    <path class="px-sight1" style="--d:1.0s" d="M128 232L251.6 26"/>
+    <path class="px-sight2" style="--d:1.8s" d="M272 232L148.4 26"/>
+    <path class="px-arc pv-a" style="--d:2.6s" d="M200 138A26 26 0 0 1 186.6 134.3"/>
+    <text class="px-p pv-a" style="--d:2.7s" x="178" y="156">p</text>
+    <circle class="px-ghost pv-a" style="--d:1.6s" cx="251.6" cy="26" r="6"/>
+    <circle class="px-ghost pv-a" style="--d:2.4s" cx="148.4" cy="26" r="6"/>
+    <text class="px-t pv-a" style="--d:1.6s" x="261.6" y="30" text-anchor="start">seen in January</text>
+    <text class="px-t pv-a" style="--d:2.4s" x="138.4" y="30" text-anchor="end">seen in July</text>
+    <circle class="px-star pv-a pv-pop" style="--d:.4s" cx="200" cy="112" r="7"/>
+    <text class="px-tb" x="212" y="116">nearby star</text>
+    <circle class="px-earth pv-a pv-pop" style="--d:.7s" cx="128" cy="232" r="6"/>
+    <circle class="px-earth pv-a pv-pop" style="--d:1.4s" cx="272" cy="232" r="6"/>
+    <text class="px-t" x="128" y="246" text-anchor="middle">Earth, January</text>
+    <text class="px-t" x="272" y="246" text-anchor="middle">Earth, July</text>
+    <text class="px-t" x="164" y="222" text-anchor="middle">1 AU</text>
+    <g class="pv-a pv-pop" style="--d:3.2s">
+      <rect class="pv-pill" x="14" y="258" width="372" height="36" rx="18"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="282" text-anchor="middle">d = 1 ÷ p   (1 pc ≈ 3.26 light-years)</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the parallax animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

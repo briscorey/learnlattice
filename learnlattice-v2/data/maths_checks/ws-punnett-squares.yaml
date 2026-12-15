@@ -1,0 +1,32 @@
+# Worked examples on the Punnett squares generator page. The generated questions are checked by
+# tests/worksheets-punnett-squares.test.js; these pin the page text.
+- page: worksheets/science/biology/punnett-squares
+  what: "Example 1: Rr × rr gives boxes Rr, rr, Rr, rr, so the offspring are Rr or rr"
+  compute: "', '.join(sorted(set(''.join(sorted(a + b, key=lambda c: (c.islower(), c))) for b in 'rr' for a in 'Rr')))"
+  expect: "Rr, rr"
+  contains: ["The four boxes are Rr, rr, Rr and rr", "**Rr or rr**", "**heterozygous**", "genotype is **rr**"]
+- page: worksheets/science/biology/punnett-squares
+  what: "Example 2: Rr × Rr: P(rr) = 1/4 = 25%, round : wrinkled 3 : 1, RR : Rr : rr 1 : 2 : 1, 1/4 of 240 = 60"
+  compute: "str(Fraction(sum(1 for a in 'Rr' for b in 'Rr' if a + b == 'rr'), 4)) if 240 * 1 // 4 == 60 and sum(1 for a in 'Rr' for b in 'Rr' if 'R' in a + b) == 3 else 'x'"
+  expect: "1/4"
+  contains: ["1/4 = **25%**", "so **3 : 1**", "is **1 : 2 : 1**", "240 × 1 ÷ 4 = **60**"]
+- page: worksheets/science/biology/punnett-squares
+  what: "Example 3: 312 : 108 is near 3 : 1 (Rr × Rr); 206 : 194 is near 1 : 1 (Rr × rr)"
+  compute: "'Rr and Rr' if 0.2 < Fraction(108, 420) < 0.3 and 0.45 < Fraction(194, 400) < 0.55 else 'x'"
+  expect: "Rr and Rr"
+  contains: ["312 round seeds and 108 wrinkled seeds", "**Rr and Rr**", "206 round and 194 wrinkled", "**Rr and rr**"]
+- page: worksheets/science/biology/punnett-squares
+  what: "Example 4: XX × XY girl 2/4 = 1/2; XRXr × XRY: P(white | male) = 1/2, P(white male) = 1/4"
+  compute: "str(Fraction(1, 2)) if Fraction(2, 4) == Fraction(1, 2) and Fraction(1, 4) == Fraction(1, 4) else 'x'"
+  expect: "1/2"
+  contains: ["2/4 = **1/2**", "XᴿXᴿ, XᴿXʳ, XᴿY and XʳY", "has white eyes is **1/2**", "1 of all 4 boxes, **1/4**"]
+- page: worksheets/science/biology/punnett-squares
+  what: "Example 5: roan × roan 1 : 2 : 1; IAi × IBi each group 1/4 = 25%"
+  compute: "str(int(Fraction(1, 4) * 100)) + '%'"
+  expect: "25%"
+  contains: ["**1 red : 2 roan : 1 white**", "1/4 = **25%**"]
+- page: worksheets/science/biology/punnett-squares
+  what: "Example 6: test cross 52 : 48 gives Tt; Hh × Hh next pup long hair 1/4"
+  compute: "str(Fraction(sum(1 for a in 'Hh' for b in 'Hh' if a + b == 'hh'), 4))"
+  expect: "1/4"
+  contains: ["52 tall and 48 short", "so it is **Tt**", "both parents are **Hh**", "1 box of 4, **1/4**"]

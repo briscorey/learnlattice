@@ -1,0 +1,74 @@
+# Worked examples on the percentage change generator page. The generated questions are checked by
+# tests/worksheets-percentage-change.test.js; these pin the page text.
+- page: worksheets/number/percentage-change
+  what: "Increase £240 by 15%: × 1.15 = £276; £36 is the increase only"
+  compute: "int(240 * Fraction(115, 100) if 240 * Fraction(15, 100) == 36 else 0)"
+  fmt: "d"
+  expect: "276"
+  contains: ["100% + 15% = 115% = 1.15", "£240 × 1.15 = £276", "**Common mistake:** £36"]
+- page: worksheets/number/percentage-change
+  what: "£64 reduced by 35%: × 0.65 = £41.60"
+  compute: "64 * Fraction(65, 100)"
+  fmt: ".2f"
+  expect: "41.60"
+  contains: ["£64 × 0.65 = £41.60"]
+- page: worksheets/number/percentage-change
+  what: "£40 to £46 is 46 ÷ 40 = 1.15, a 15% increase; 6 ÷ 46 = 13.0% is the slip"
+  compute: "float((Fraction(46, 40) - 1) * 100) if round(6 / 46 * 100, 1) == 13.0 else 0"
+  fmt: ".0f"
+  expect: "15"
+  contains: ["46 ÷ 40 = 1.15, which is 115%", "115% − 100% = 15%", "**Common mistake:** 13.0%. That is 6 ÷ 46"]
+- page: worksheets/number/percentage-change
+  what: "12,500 to 11,800 people: 0.944 = 94.4%, a 5.6% decrease"
+  compute: "float((1 - Fraction(11800, 12500)) * 100)"
+  fmt: ".1f"
+  expect: "5.6"
+  contains: ["11,800 ÷ 12,500 = 0.944 = 94.4%", "100% − 94.4% = 5.6%"]
+- page: worksheets/number/percentage-change
+  what: "In a 15% sale a coat costs £68: £68 ÷ 0.85 = £80; £68 × 1.15 = £78.20 is the slip"
+  compute: "int(Fraction(68) / Fraction(85, 100) if 68 * Fraction(115, 100) == Fraction(7820, 100) else 0)"
+  fmt: "d"
+  expect: "80"
+  contains: ["£68 ÷ 0.85 = £80", "**Common mistake:** £78.20"]
+- page: worksheets/number/percentage-change
+  what: "£80 up 10% then down 10% = £79.20; +20% then −20% = 0.96, a 4% decrease"
+  compute: "float(80 * Fraction(11, 10) * Fraction(9, 10)) if Fraction(12, 10) * Fraction(8, 10) == Fraction(96, 100) else 0"
+  fmt: ".2f"
+  expect: "79.20"
+  contains: ["£80 × 1.1 = £88, then £88 × 0.9 = £79.20", "1.2 × 0.8 = 0.96 = 96%", "a 4% decrease", "**Common mistake:** 0%"]
+- page: worksheets/number/percentage-change
+  what: "Bought £40, sold £52: 1.3 = 130%, 30% profit; 12 ÷ 52 = 23.1% is the slip"
+  compute: "float((Fraction(52, 40) - 1) * 100) if round(12 / 52 * 100, 1) == 23.1 else 0"
+  fmt: ".0f"
+  expect: "30"
+  contains: ["52 ÷ 40 = 1.3 = 130%", "percentage profit is 30%", "**Common mistake:** 23.1%"]
+- page: worksheets/number/percentage-change
+  what: "£2,500 at 3% compound for 4 years = £2,813.77 (2,575, 2,652.25, 2,731.82); simple interest gives £2,800"
+  compute: "float(2500 * Fraction(103, 100) ** 4) if [round(float(2500 * Fraction(103, 100) ** k), 2) for k in (1, 2, 3)] == [2575, 2652.25, 2731.82] and 2500 + 75 * 4 == 2800 else 0"
+  fmt: ",.2f"
+  expect: "2,813.77"
+  contains: ["£2,500 × 1.03⁴ = £2,813.7720… = £2,813.77", "£2,575, then £2,652.25, then £2,731.82", "**Common mistake:** £2,800"]
+- page: worksheets/number/percentage-change
+  what: "£18,000 losing 12% a year for 3 years = £12,266.50"
+  compute: "float(18000 * Fraction(88, 100) ** 3)"
+  fmt: ",.2f"
+  expect: "12,266.50"
+  contains: ["£18,000 × 0.88³ = £12,266.50"]
+- page: worksheets/number/percentage-change
+  what: "£5,000 to £5,788.13 in 3 years: 4% gives £5,624.32, 5% gives £5,788.13"
+  compute: "float(5000 * Fraction(105, 100) ** 3 + Fraction(1, 1000)) if round(float(5000 * Fraction(104, 100) ** 3), 2) == 5624.32 else 0"
+  fmt: ",.2f"
+  expect: "5,788.13"
+  contains: ["£5,000 × 1.04³ = £5,624.32, too low", "£5,000 × 1.05³ = £5,788.13, so the rate is 5%"]
+- page: worksheets/number/percentage-change
+  what: "£3,000 at 4%: £3,374.59 after 3 years, £3,509.58 after 4 years, first above £3,500"
+  compute: "float(3000 * Fraction(104, 100) ** 4) if round(float(3000 * Fraction(104, 100) ** 3), 2) == 3374.59 else 0"
+  fmt: ",.2f"
+  expect: "3,509.58"
+  contains: ["£3,000 × 1.04³ = £3,374.59, not yet", "After 4 years it is £3,509.58, so the answer is 4 years"]
+- page: worksheets/number/percentage-change
+  what: "£2,205 after 2 years at 5%: £2,205 ÷ 1.1025 = £2,000"
+  compute: "int(Fraction(2205) / Fraction(105, 100) ** 2) if Fraction(105, 100) ** 2 == Fraction(11025, 10000) else 0"
+  fmt: ",d"
+  expect: "2,000"
+  contains: ["£2,205 ÷ 1.1025 = £2,000"]

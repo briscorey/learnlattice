@@ -241,6 +241,9 @@ Object.assign(SKILL_KB, { 'balancing-equations.js': 20 });
 // and nucleus grids, and reads seven kinds of answer (counts, elements, arrangements, group and period, ions...);
 // tests/worksheets-atomic-structure.test.js holds it to 24 KB too.
 Object.assign(SKILL_KB, { 'atomic-structure.js': 24 });
+// separating-mixtures.js (science) draws four labelled apparatus set-ups, chromatograms to scale and the step cards, and
+// carries its scenario lists (24 mixtures, 7 separations, boiling points, sources of error); its own test holds it to 37 KB.
+Object.assign(SKILL_KB, { 'separating-mixtures.js': 37 });
 // processing-data.js (science, Criterion C) draws results tables and line or bar graphs for eleven kinds of question;
 // tests/worksheets-processing-data.test.js holds it to 24 KB.
 Object.assign(SKILL_KB, { 'processing-data.js': 24 });
@@ -253,6 +256,11 @@ Object.assign(SKILL_KB, { 'scatter-graphs.js': 20 });
 // two-way-tables.js draws two-way tables (gaps filled line by line) and two-set Venn diagrams; its own test holds it to 20 KB.
 Object.assign(SKILL_KB, { 'two-way-tables.js': 20 });
 SKILL_KB['density.js'] = 22; // draws a balance, cuboids, measuring cylinders and beakers, reads its own units (tests/worksheets-density.test.js)
+// space-scale.js (science, Grades 6–9) has 23 kinds of question over three levels, carries NASA's planet table, stars and
+// probes, rounds to stated decimal places or significant figures, and reads standard form and twelve units itself;
+// tests/worksheets-space-scale.test.js holds it to 32 KB too.
+SKILL_KB['space-scale.js'] = 32;
+SKILL_KB['electricity.js'] = 28; // draws series and parallel circuits and rating plates, six kinds of question per level, reads its own units (tests/worksheets-electricity.test.js)
 // quadratics.js (Grades 9–10) has eleven kinds of question (factorising, the formula, rearranging, completing the square,
 // turning points, surds, the discriminant, four word problems), draws an area model and a parabola for each, and reads
 // roots, surds with ±, coordinates and completed squares; tests/worksheets-quadratics.test.js holds it to 36 KB too.
@@ -269,6 +277,23 @@ SKILL_KB['simultaneous-equations.js'] = 32;
 // question kinds), carries its own readers for terms like 1/(4x^6), log statements and expanded logs, and draws the
 // factor tokens; tests/worksheets-indices-and-logarithms.test.js holds it to 37 KB too (the page's 110 KB JS budget leaves no more).
 SKILL_KB['indices-and-logarithms.js'] = 37;
+// recurring-decimals.js draws the bus stop with the remainder that comes back ringed, prime factor chips and the
+// subtraction whose repeating tails cancel, and carries its own reader for recurring decimals typed as 0.1(6), 0.16̇ or
+// 0.1666… and for proof lines like 90x = 25; tests/worksheets-recurring-decimals.test.js holds it to 21 KB too.
+SKILL_KB['recurring-decimals.js'] = 21;
+// punnett-squares.js (science, Grades 8–10) covers monohybrid, sex, sex-linked, codominant (roan cattle) and ABO crosses,
+// draws Punnett squares and pedigree charts, carries nine real single-gene traits, and reads genotypes (Rr, XRY, IAi), lists
+// of genotypes or blood groups, probabilities, ratios and counts; tests/worksheets-punnett-squares.test.js holds it to 38 KB.
+SKILL_KB['punnett-squares.js'] = 38;
+// percentage-change.js (Grades 7–9) has 13 question kinds over three levels (multipliers, reverse and successive changes,
+// compound growth and depreciation with trial for the rate or the years) and exact BigInt powers for the rounding;
+// tests/worksheets-percentage-change.test.js holds it to 26 KB too.
+SKILL_KB['percentage-change.js'] = 26;
+// proportion.js (Grades 8–10) has eleven kinds of question over three units (unitary method and best buys, inverse
+// proportion and direct/inverse/neither from tables and graphs, y ∝ x² and 1/x²), draws every graph to scale, area models
+// and best-buy bars, and reads formulas (y = 36/x^2), multipliers (÷ 9) and words; tests/worksheets-proportion.test.js
+// holds it to 30 KB.
+SKILL_KB['proportion.js'] = 30;
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);

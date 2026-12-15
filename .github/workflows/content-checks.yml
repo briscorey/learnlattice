@@ -146,9 +146,15 @@ jobs:
       - name: Percentages generator tests
         if: always()
         run: node tests/worksheets-percentages.test.js
+      - name: Percentage change generator tests
+        if: always()
+        run: node tests/worksheets-percentage-change.test.js
       - name: Ratio generator tests
         if: always()
         run: node tests/worksheets-ratio.test.js
+      - name: Direct and inverse proportion generator tests
+        if: always()
+        run: node tests/worksheets-proportion.test.js
       - name: Fractions generator tests
         if: always()
         run: node tests/worksheets-fractions.test.js
@@ -161,6 +167,9 @@ jobs:
       - name: Decimals generator tests
         if: always()
         run: node tests/worksheets-decimals.test.js
+      - name: Recurring decimals generator tests
+        if: always()
+        run: node tests/worksheets-recurring-decimals.test.js
       - name: Negative numbers generator tests
         if: always()
         run: node tests/worksheets-negative-numbers.test.js
@@ -170,6 +179,9 @@ jobs:
       - name: Density generator tests
         if: always()
         run: node tests/worksheets-density.test.js
+      - name: Electricity generator tests
+        if: always()
+        run: node tests/worksheets-electricity.test.js
       - name: Pythagoras generator tests
         if: always()
         run: node tests/worksheets-pythagoras.test.js
@@ -191,6 +203,9 @@ jobs:
       - name: Atomic structure generator tests
         if: always()
         run: node tests/worksheets-atomic-structure.test.js
+      - name: Separating mixtures generator tests
+        if: always()
+        run: node tests/worksheets-separating-mixtures.test.js
       - name: Averages generator tests
         if: always()
         run: node tests/worksheets-averages.test.js
@@ -215,6 +230,9 @@ jobs:
       - name: Speed, distance and time generator tests
         if: always()
         run: node tests/worksheets-speed-distance-time.test.js
+      - name: Scale and distance in space generator tests
+        if: always()
+        run: node tests/worksheets-space-scale.test.js
       - name: Balancing chemical equations generator tests
         if: always()
         run: node tests/worksheets-balancing-equations.test.js
@@ -224,6 +242,9 @@ jobs:
       - name: Magnification generator tests
         if: always()
         run: node tests/worksheets-magnification.test.js
+      - name: Punnett squares generator tests
+        if: always()
+        run: node tests/worksheets-punnett-squares.test.js
 
       - name: Set up Hugo 0.142.0 extended (same as the site)
         uses: peaceiris/actions-hugo@v3

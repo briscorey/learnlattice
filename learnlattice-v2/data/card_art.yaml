@@ -117,6 +117,7 @@ pages:
   investigating-quadratic-patterns: algebra--parabola-coordinate-grid-sequence
   investigating-simultaneous-equations-through-balances: algebra--balance-equals-brackets
   is-e10-petrol-greener-criterion-d: chemistry--thermometer-flame-checklist
+  is-it-always-proportional: maths--ratio-gear-graph
   is-our-school-canteen-healthy: statistics--clipboard-pie-histogram
   is-there-life-on-other-planets: space--planet-star-telescope
   is-this-die-cheating-probability-investigation: statistics--dice-pair-spinner-histogram
@@ -135,6 +136,7 @@ pages:
   noise-next-to-the-school-criterion-d: physics--sound-wave-checklist
   nutrition-labels-do-the-numbers-add-up: maths--percent-fraction-pie
   pandemic-math-modeling-disease-transmission: statistics--histogram-sigma-chart
+  parallax-in-the-playground: space--telescope-star-protractor
   particle-party-game: science--particles-molecule-beaker
   pattern-lab-game: algebra--sequence-dots-brackets
   pea-plant-ratios-criterion-c: biology--dna-footprint-seedling
@@ -157,9 +159,12 @@ pages:
   simple-machines-investigation: physics--force-spring-weight
   speed-distance-time-investigation: physics--force-spring-weight
   stretching-a-spring-criterion-c: physics--force-spring-weight
+  summative-criterion-a-class-garden-fractions: maths--percent-fraction-pie
   summative-criterion-a-fractions-decimals-percentages: maths--percent-fraction-pie
   summative-criterion-b-growing-garden-sequences: algebra--parabola-coordinate-grid-sequence
+  summative-criterion-b-recurring-decimal-cycles: algebra--fraction-pie-sigma
   summative-criterion-c-screen-time-data: statistics--clipboard-pie-clock
+  summative-criterion-d-mural-paint-order: maths--percent-calculator-fraction
   summative-criterion-d-school-market-percentages: maths--percent-calculator-abacus
   superbugs-antibiotic-resistance-criterion-d: biology--dna-footprint-checklist
   tectonic-puzzle-game: earth--earthquake-globe-puzzle
@@ -222,6 +227,7 @@ pages:
   understand-scatter-graphs: statistics--scatter-ruler-histogram
   understand-standard-form: algebra--layers-graph-abacus
   understand-trigonometric-ratios: geometry--ratio-map-angle
+  up-50-down-50-percentage-change: maths--percent-calculator-graph
   warm-homes-for-winter-criterion-d: physics--thermometer-flame-checklist
   waves-and-sound-investigation: physics--sound-wave-ratio
   what-keeps-satellites-in-orbit: space--orbit-planet-force

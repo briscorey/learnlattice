@@ -1,0 +1,68 @@
+{{- /* worksheets/visual-separating-mixtures.html: the animated diagram at the top of the separating mixtures page.
+   Iron filings, sand and salt separated in three steps of about 1.3 s: a magnet lifts the iron, water and a filter
+   paper hold back the sand, heating the filtrate leaves salt crystals. Inline SVG + CSS (static/css/ws-separating-mixtures.css)
+   + a few lines of JS, no libraries. Plays once when it scrolls into view, then Replay / Back / Next. Without JS, and
+   with prefers-reduced-motion, it shows the finished frame. */ -}}
+<figure class="wsv ws-vis" id="wsv" data-step="3" aria-labelledby="wsv-t">
+  <figcaption class="wsv-head"><span class="wsv-kind">Separating mixtures</span><b id="wsv-t">Iron, sand and salt</b></figcaption>
+  <svg class="wsv-svg" viewBox="0 0 400 184" role="img" aria-labelledby="wsv-alt">
+    <title id="wsv-alt">A mixture of iron filings, sand and salt. Step 1: a magnet lifts out the iron filings. Step 2: water dissolves the salt and a filter paper holds back the sand. Step 3: heating the filtrate in an evaporating basin leaves salt crystals.</title>
+    <g aria-hidden="true">
+    <path class="wsv-gl" d="M20 108q32 40 64 0"/>
+    <circle class="wsv-sand" cx="36" cy="116" r="3"/><circle class="wsv-sand" cx="45" cy="123" r="3"/><circle class="wsv-sand" cx="56" cy="125" r="3"/><circle class="wsv-sand" cx="66" cy="119" r="3"/><circle class="wsv-sand" cx="50" cy="115" r="3"/><circle class="wsv-sand" cx="73" cy="113" r="3"/>
+    <rect class="wsv-salt" x="40" y="109" width="5" height="5"/><rect class="wsv-salt" x="58" y="113" width="5" height="5"/><rect class="wsv-salt" x="30" y="109" width="5" height="5"/>
+    <path class="wsv-fe" d="M34 122l5-2M52 120l4 3M62 113l5-1M68 124l3-3M44 112l4 2"/>
+    <text class="wsv-lab" x="52" y="164">mixture</text>
+    <path class="wsv-ar" data-at="1" d="M88 104h14m-5-5 5 5-5 5"/>
+    <g data-at="1"><path class="wsv-mag" d="M134 90V64a18 18 0 0 1 36 0v26h-12V64a6 6 0 0 0-12 0v26z"/><rect class="wsv-tip" x="134" y="84" width="12" height="8"/><rect class="wsv-tip" x="158" y="84" width="12" height="8"/>
+      <path class="wsv-fe" d="M136 95l2 6M141 94l-1 6M144 96l2 5M160 95l2 6M165 94l-1 6M168 96l2 5"/>
+      <path class="wsv-gl" d="M120 118q32 40 64 0"/><circle class="wsv-sand" cx="138" cy="126" r="3"/><circle class="wsv-sand" cx="150" cy="133" r="3"/><circle class="wsv-sand" cx="162" cy="130" r="3"/><circle class="wsv-sand" cx="170" cy="124" r="3"/>
+      <rect class="wsv-salt" x="142" y="121" width="5" height="5"/><rect class="wsv-salt" x="156" y="123" width="5" height="5"/>
+      <text class="wsv-lab" x="152" y="164">magnet</text></g>
+    <path class="wsv-ar" data-at="2" d="M188 104h14m-5-5 5 5-5 5"/>
+    <g data-at="2"><path class="wsv-pap" d="M226 40 252 76 278 40z"/><path class="wsv-sand" d="M242 62h20l-10 14z"/><path class="wsv-gl" d="M219 38 249 78v20M285 38l-30 40v20"/>
+      <path class="wsv-liq" d="M234 120h36v18h-36z"/><path class="wsv-gl" d="M231 104v35h42v-35"/><circle class="wsv-liq" cx="252" cy="110" r="2.6"/>
+      <text class="wsv-lab" x="252" y="164">dissolve, filter</text></g>
+    <path class="wsv-ar" data-at="3" d="M290 104h14m-5-5 5 5-5 5"/>
+    <g data-at="3"><path class="wsv-gl" d="M324 80q28 34 56 0" style="stroke-width:3"/><rect class="wsv-salt" x="340" y="87" width="6" height="6"/><rect class="wsv-salt" x="349" y="91" width="6" height="6"/><rect class="wsv-salt" x="358" y="87" width="6" height="6"/><rect class="wsv-salt" x="345" y="82" width="5" height="5"/>
+      <rect x="318" y="100" width="68" height="4" fill="#ADB5BD"/><path class="wsv-fl" d="M352 106c-7 11-7 22 0 26 7-4 7-15 0-26z"/><path class="wsv-fi" d="M352 118c-3 6-3 11 0 13 3-2 3-7 0-13z"/><rect x="346" y="132" width="12" height="16" fill="#868E96"/>
+      <text class="wsv-lab" x="352" y="164">evaporate</text></g>
+    </g>
+  </svg>
+  <p class="wsv-cap" aria-live="polite">
+    <span data-cap="0"><b class="wsv-k">3 solids</b> Iron filings, sand and salt: each one has a property the others do not.</span>
+    <span data-cap="1"><b class="wsv-k wsv-kmag">magnet</b> Iron is magnetic, so a magnet lifts it out of the dry mixture.</span>
+    <span data-cap="2"><b class="wsv-k">dissolve, filter</b> Salt dissolves in water; sand does not, so the filter paper holds back the sand.</span>
+    <span data-cap="3"><b class="wsv-k wsv-keva">evaporate</b> Heating the filtrate boils off the water. Salt, with its much higher boiling point, is left as crystals.</span>
+  </p>
+  <div class="wsv-btns" hidden>
+    <button type="button" class="wsv-btn" data-wsv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wsv-btn" data-wsv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wsv-btn wsv-btn--go" data-wsv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wsv');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wsv-nt');show(0);void f.offsetWidth;f.classList.remove('wsv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1300:1600);})();}
+  f.classList.add('wsv-js');f.querySelector('.wsv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wsv-play]').addEventListener('click',play);
+  f.querySelector('[data-wsv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wsv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

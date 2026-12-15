@@ -228,6 +228,8 @@ function bear(z){
   var t1=z.t1,t2=z.t2,d1=z.d1,d2=z.d2,w=WHO[z.w%3],back=(t1+180)%360,df=ab(back-t2),be=df>180?360-df:df;
   var x2=d1*d1+d2*d2-2*d1*d2*cs(be),V=Math.sqrt(x2);
   if(be<40||be>130||Math.max(d1,d2)>2*Math.min(d1,d2)||!(V>=1)||edge(V,k3(V))) return null;
+  // a bearing within 12° of north leaves no room for its label beside the N line
+  if(Math.min(t1,360-t1)<12||Math.min(t2,360-t2)<12) return null;
   var Q=[d1*sn(t1),d1*cs(t1)],R=[Q[0]+d2*sn(t2),Q[1]+d2*cs(t2)],Ln=.28*Math.max(d1,d2),P={P:[0,0],Q,R,nP:[0,Ln],nQ:[Q[0],Q[1]+Ln]};
   var fig=draw(P,[['n','P'],['n','Q'],['s','P','Q','g',g1(d1)+' km'],['s','Q','R','g',g1(d2)+' km'],['s','P','R','u','x'],
     ['a','P','nP','Q',b3(t1),'g',1],['a','Q','nQ','R',b3(t2),'g',1],['v','P','P'],['v','Q','Q'],['v','R','R']],{t:['P','Q','R'],c:['P','Q','R'],nv:1});

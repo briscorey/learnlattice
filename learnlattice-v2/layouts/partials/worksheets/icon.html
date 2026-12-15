@@ -24,6 +24,7 @@
   "fraction" `<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5"/>`
   "decimal" (printf $t "12" "0.5")
   "percent" `<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>`
+  "percent-change" `<path d="M12 11 3 20"/><circle cx="4.5" cy="12.5" r="2"/><circle cx="10.5" cy="18.5" r="2"/><path d="M13 11 20 4M15 4h5v5"/>`
   "ratio" `<rect x="3" y="7" width="7" height="10" rx="1.5"/><rect x="14" y="7" width="7" height="10" rx="1.5"/><circle cx="12" cy="10" r=".6"/><circle cx="12" cy="14" r=".6"/>`
   "negative" `<path d="M3 15h18M6 12.5v5M12 12.5v5M18 12.5v5"/><path d="M5 7h4"/>`
   "bidmas" (printf `<path d="M6 4c-3 4-3 12 0 16M18 4c3 4 3 12 0 16"/>%s` (printf $t "9" "×÷"))
@@ -46,6 +47,7 @@
   "standard-form" (printf `%s<text x="18" y="9" text-anchor="middle" font-size="8" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif" fill="currentColor" stroke="none">n</text>` (printf $t "13" "10"))
   "parabola" `<path d="M4 4v16h16"/><path d="M6.5 5.5C8 17 16 17 17.5 5.5"/><circle cx="8.3" cy="12" r="1.2"/><circle cx="15.7" cy="12" r="1.2"/>`
   "graph" `<path d="M4 4v16h16"/><path d="M5 18 19 6"/><circle cx="9" cy="14.6" r="1.2"/><circle cx="15" cy="9.4" r="1.2"/>`
+  "proportion" `<path d="M4 4v16h16"/><path d="M4 20 13 7"/><path d="M8 4.5c.6 7.5 4.6 12 12 12.6"/>`
   "printer" `<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>`
   "bolt" `<path d="M13.5 2.5 5 13.5h6l-1.5 8 8.5-11h-6z"/>`
   "flask" `<path d="M9.5 3h5M10 3v6l-5.2 9.2A1.9 1.9 0 0 0 6.5 21h11a1.9 1.9 0 0 0 1.7-2.8L14 9V3"/><path d="M7.2 15h9.6"/>`
@@ -57,6 +59,7 @@
   "thermometer" `<path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 9v8"/>`
   "magnet" `<path d="M5 4v8a7 7 0 0 0 14 0V4h-4.5v8a2.5 2.5 0 0 1-5 0V4z"/><path d="M5 8h4.5M14.5 8H19"/>`
   "wave" `<path d="M2.5 12c2-5 4.5-5 6.3 0s4.4 5 6.3 0 4.4-5 6.4 0"/>`
+  "planet" `<circle cx="12" cy="12" r="5.5"/><ellipse cx="12" cy="12" rx="10.2" ry="3.3" transform="rotate(-22 12 12)"/>`
 -}}
 {{- $id := .id | default "" -}}{{- $key := cond (isset $I $id) $id (.fallback | default "number") -}}
 {{- if .sprite }}{{/* sprite mode: (dict "sprite" (slice ids...)) -> one hidden <svg> of <symbol id="wsi-<id>"> for the page */}}

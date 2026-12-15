@@ -82,10 +82,13 @@ BUDGETS = {
     # pack html 205 -> 216 KB (Dec 2026, first Grade 10 exam-style investigation): a full task (design + process),
     # two 0–8 band tables, a mark scheme, three model answers and lab deep links on one page (214 KB). The worksheet
     # hubs dropped below 100 KB again by drawing each icon once (worksheets/icon.html sprite mode).
+    # worksheet html 100 -> 108 KB (Dec 2026, shelf-gap batch): seven new generators add about 3 KB of rows and
+    # three sprite icons to the /worksheets/ hub (103 KB). Each new generator adds about 0.45 KB; past 108, split the
+    # hub's maths and science shelves into their branch pages rather than raising this again.
     "pack":      dict(html=216 * KB, css=400 * KB, js=105 * KB, critical=68 * KB),
     "blog":      dict(html=136 * KB, css=380 * KB, js=60 * KB, critical=34 * KB),
     "lab":       dict(html=94 * KB, css=400 * KB, js=200 * KB, critical=46 * KB),
-    "worksheet": dict(html=100 * KB, css=440 * KB, js=110 * KB, critical=0),
+    "worksheet": dict(html=108 * KB, css=440 * KB, js=110 * KB, critical=0),
     "eal":       dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=34 * KB),
     "games":     dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=31 * KB),
     "other":     dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=0),
