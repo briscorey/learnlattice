@@ -82,7 +82,6 @@ html.dark .ws-preview--online .wsp-seg{color:#141c26}
 .wsp-dt{font-size:11px;font-weight:800;fill:var(--sp-chr);text-anchor:end}.wsp-dmf+.wsp-dt{fill:var(--sp-dec);text-anchor:start}
 .wsp-xl{stroke:var(--sp-mute);stroke-width:1;stroke-dasharray:2 3}
 .wsp-tc{font:700 12px 'Fraunces',Georgia,serif;fill:var(--sp-ink);text-anchor:middle}.wsp-tx{fill:var(--sp-chr)}
-.wsp-strip{width:min(100%,11em)}.wsp-chrom{width:min(100%,15em)}
 @media screen and (prefers-reduced-motion:no-preference){.ws-sols .wsp-hl{animation:wsp-in .5s both}}
 @keyframes wsp-in{from{opacity:.2}}
 

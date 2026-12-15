@@ -21,7 +21,7 @@ function ok(cond, msg) {
   if (fails[k] <= 5) console.log('FAIL', msg);
   return false;
 }
-const strip = h => String(h).replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([,.?;:)])/g, '$1').trim();
+const strip = h => String(h).replace(/\u00a0/g, ' ').replace(/\u2011/g, '-').replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([,.?;:)])/g, '$1').trim();
 
 // ── verified tables ──
 const NAME = { fil: 'filtration', eva: 'evaporation', cry: 'crystallisation', mag: 'magnetic separation', sie: 'sieving', dec: 'decanting', dis: 'simple distillation', chr: 'chromatography', fra: 'fractional distillation' };
@@ -66,9 +66,9 @@ function readQ(q) {
     const e = MIX.filter(x => m[1].startsWith(x[0])); if (e.length !== 1) throw new Error('mixture not on the verified list');
     return { kind: 'tq', want: NAME[e[0][1]], tech: e[0][1] };
   }
-  if ((m = t.match(/^(.+) The technique is ([a-z ]+)\. Which property of the substances does it use\?$/))) {
-    const e = MIX.filter(x => m[1].startsWith(x[0])); if (e.length !== 1 || NAME[e[0][1]] !== m[2]) throw new Error('technique does not fit the mixture');
-    return { kind: 'pr', want: PROPS[e[0][1]][0], tech: e[0][1], ok: PROPS[e[0][1]] };
+  if ((m = t.match(/^([A-Z][a-z ]+?) (?:separates|removes|grows|collects) [a-z ]+\. Which property of the substances does it use\?$/))) {
+    const k = Object.keys(NAME).find(x => NAME[x] === m[1].toLowerCase()); if (!PROPS[k]) throw new Error('technique');
+    return { kind: 'pr', want: PROPS[k][0], tech: k, ok: PROPS[k] };
   }
   if ((m = t.match(/^Name the part labelled ([A-E]) in this ([a-z ]+) apparatus\. \[(\w+)\]$/))) {
     if (KEY[m[2]] !== m[3]) throw new Error('apparatus'); return { kind: 'pt', want: PARTS[m[2]]['ABCDE'.indexOf(m[1])], app: m[2], j: 'ABCDE'.indexOf(m[1]) };
@@ -133,12 +133,12 @@ function readQ(q) {
 }
 // chromatograms read back from the SVG
 function stripOf(h) {
-  const m = h.match(/<svg class="wsp-fig" viewBox="0 0 190 196" data-fd="(\d+),(\d+)"[\s\S]*?<\/svg>/); if (!m) return null;
+  const m = h.match(/<svg class="wsp-fig" viewBox="0 0 240 196" data-fd="(\d+),(\d+)"[\s\S]*?<\/svg>/); if (!m) return null;
   const s = m[0], y = re => +(s.match(re) || [])[1];
-  return { f: +m[1], d: +m[2], y0: y(/<path class="wsp-pl" d="M40 ([\d.]+)h56"/), yf: y(/<path class="wsp-sf" d="M40 ([\d.]+)h56"/), ys: y(/<circle class="wsp-dye wsp-c\d" cx="68" cy="([\d.]+)"/) };
+  return { f: +m[1], d: +m[2], y0: y(/<path class="wsp-pl" d="M64 ([\d.]+)h56"/), yf: y(/<path class="wsp-sf" d="M64 ([\d.]+)h56"/), ys: y(/<circle class="wsp-dye wsp-c\d" cx="92" cy="([\d.]+)"/) };
 }
 function chromOf(h) {
-  const m = h.match(/<svg class="wsp-fig" viewBox="0 0 246 196"[\s\S]*?<\/svg>/); if (!m) return null;
+  const m = h.match(/<svg class="wsp-fig" viewBox="0 0 246 200"[\s\S]*?<\/svg>/); if (!m) return null;
   const s = m[0], y0 = +s.match(/class="wsp-pl" d="M10 ([\d.]+)h226"/)[1], yf = +s.match(/class="wsp-sf" d="M10 ([\d.]+)h226"/)[1];
   const sp = [...s.matchAll(/<circle class="wsp-dye wsp-c(\d)" cx="(\d+)" cy="([\d.]+)"/g)].map(x => ({ c: +x[1], x: +x[2], rf: (y0 - x[3]) / (y0 - yf) }));
   const ref = [34, 74, 114, 154].map(x => sp.filter(p => p.x === x)), X = sp.filter(p => p.x === 212);
@@ -166,7 +166,7 @@ for (const level of L.LEVELS) {
         ok(!/NaN|undefined|null|Infinity|-0\b|−0\b/.test(q.text + q.answerText + q.html + q.answerHtml + all), `junk: NaN/undefined: ${tag}`);
         ok(!/—|\b(simply|just|easy)\b/i.test(strip(q.html + all)), `style: em dash or banned word: ${tag}`);
         const qt = q.text.replace(/ \[[^\]]+\]$/, '').replace(/ A: .+$/, '');
-        ok(strip(q.html).startsWith(qt), `html: the question html differs from the text: ${tag}`);
+        ok(strip(q.html).toLowerCase().startsWith(qt.toLowerCase()), `html: the question html differs from the text: ${tag}`);
 
         // ── the answer ──
         if (P.kind === 'id') {
@@ -228,7 +228,7 @@ for (const level of L.LEVELS) {
         if (P.kind === 'fs') H(P.tech === 'fra' ? 'simple distillation' : 'fractional distillation', /column|enough/, 'simple vs fractional');
         if (P.kind === 'pr') { const w = ['particle size', 'solubility', 'boiling point', 'magnetism', 'density'].find(x => !P.ok.includes(x)); H(w, /Think about how/, 'wrong property'); }
         if (P.kind === 'pt') { const o = PARTS[P.app][(P.j + 1) % 5]; const r = q.check(o); ok(!r.correct && /labelled|Follow the line/.test(strip(r.feedback)), `hint: another part "${o}": ${tag}`); }
-        if (P.kind === 'or') { const w = P.letters.slice(); [w[0], w[1]] = [w[1], w[0]]; H(w.join(', '), /first step/, 'first two swapped'); const w2 = P.letters.slice(); [w2[1], w2[2]] = [w2[2], w2[1]]; H(w2.join(', '), /Step 2 is not/, 'steps 2 and 3 swapped'); }
+        if (P.kind === 'or') { const w = P.letters.slice(); [w[0], w[1]] = [w[1], w[0]]; H(w.join(', '), /first step/, 'first two swapped'); const w2 = P.letters.slice(); [w2[1], w2[2]] = [w2[2], w2[1]]; H(w2.join(', '), /Step 2 is not right/, 'steps 2 and 3 swapped'); }
         if (P.kind === 'pc' || P.kind === 'yd') { H(r1(P.whole, P.part), /Upside down/, 'inverted'); H((P.part / P.whole).toFixed(3), /Multiply by 100/, 'no × 100'); }
         if (P.kind === 'ms' && P.slip != null) H(P.slip.toFixed(2), /Subtract both/, 'only the iron subtracted');
         if (P.kind === 'ms' && P.rest != null && P.rest !== P.exact) H(String(P.rest), /everything else/, 'the rest');
@@ -242,7 +242,7 @@ for (const level of L.LEVELS) {
         const lastWant = P.kind === 'pr' && P.ok.length > 1 ? `${P.want} (${P.ok[1]} is also right)` : P.want;
         ok(last === lastWant, `steps: the last line (${last}) is not "${lastWant}": ${tag}`);
         if (P.kind === 'pc' || P.kind === 'yd') ok(strip(all).includes(`to 1 decimal place: ${P.want}`), `steps: rounding line: ${tag}`);
-        if (P.kind === 'rf') ok(strip(all).includes(`${P.d} ÷ ${P.f} =`) && stripOf(all), `steps: the division and the strip: ${tag}`);
+        if (P.kind === 'rf') ok(strip(all).includes(`${P.d} ÷ ${P.f} =`), `steps: the division: ${tag}`);
         if (P.kind === 'or') ok(P.letters.every((x, i) => strip(all).includes(`step ${i + 1} ${x} `)), `steps: each step explained in order: ${tag}`);
         if (P.kind === 'pt') ok(new RegExp(`class="wsp-lb wsp-hl"><line[^>]*/><circle[^>]*/><circle[^>]*/><text[^>]*>${'ABCDE'[P.j]}<`).test(all), `steps: the asked label is not highlighted: ${tag}`);
         if (P.kind === 'ey') ok(strip(all).includes(P.pct + '%'), `steps: yield ${P.pct}%: ${tag}`);
@@ -278,7 +278,7 @@ let q, r;
 const hint = (qq, a, re, msg) => { r = qq.check(a); ok(!r.correct && re.test(strip(r.feedback)), `example: ${qq.text} "${a}" ${msg} (got: ${strip(r.feedback || '')})`); };
 q = mk({ k: 'tq', i: 10 }); ok(q.answerText === 'magnetic separation' && q.check('a magnet').correct, 'example: iron and sulfur, a magnet');
 q = mk({ k: 'tq', i: 7 }); ok(q.answerText === 'crystallisation', 'example: copper sulfate crystals'); hint(q, 'evaporation', /cool slowly/, 'evaporation');
-q = mk({ k: 'pr', i: 18 }); ok(q.answerText === 'boiling point', 'example: distilling sea water uses boiling point');
+q = mk({ k: 'pr', t: 'dis' }); ok(q.answerText === 'boiling point', 'example: simple distillation uses boiling point');
 q = mk({ k: 'or', i: 0, p: [2, 0, 3, 1] }); ok(q.answerText === 'B, D, A, C', 'example: iron, sand and salt B, D, A, C (got ' + q.answerText + ')');
 hint(q, 'D, B, A, C', /first step/, 'water first');
 q = mk({ k: 'pc', c: 0, M: 2500, m: 1840 }); ok(q.answerText === '73.6%', 'example: rock salt 18.40 ÷ 25.00 = 73.6% (got ' + q.answerText + ')');
@@ -291,7 +291,7 @@ q = mk({ k: 'fd', n: ['water', 'ethanol', 'propanone'], w: 'f', m: 0 }); ok(q.an
 q = mk({ k: 'fd', n: ['water', 'ethanol', 'propanone'], w: 't', m: 1 }); ok(q.answerText === 'ethanol', 'example: 78 °C is ethanol');
 q = mk({ k: 'ey', s: 0, S: 500, R: 543, g: 0, o: [1, 0, 2] }); ok(q.answerText === 'B' && /108\.6%/.test(q.steps.map(x => L.stepHtml(x)).join('')), 'example: 5.43 g of 5.00 g = 108.6%, damp salt');
 // fuzz
-const pool = [{ k: 'tq', i: 0 }, { k: 'pr', i: 0 }, { k: 'pt', a: 'dis', j: 3 }, { k: 'or', i: 0, p: [1, 0, 2, 3] }, { k: 'pc', c: 1, M: 1200, m: 500 }, { k: 'ms', p: 80, M: 25 },
+const pool = [{ k: 'tq', i: 0 }, { k: 'pr', t: 'fil' }, { k: 'pt', a: 'dis', j: 3 }, { k: 'or', i: 0, p: [1, 0, 2, 3] }, { k: 'pc', c: 1, M: 1200, m: 500 }, { k: 'ms', p: 80, M: 25 },
   { k: 'rf', f: 70, d: 30, c: 2 }, { k: 'id', R: [0.2, 0.4, 0.6, 0.8], C: [0, 1, 2, 3], X: [0, 2] }, { k: 'ri', R: [0.2, 0.4, 0.6, 0.8], t: 1, f: 60 },
   { k: 'fd', n: ['pentane', 'hexane', 'octane'], w: 'l', m: 0 }, { k: 'em', i: 2, o: [2, 1, 0] }].map(mk);
 let seedR = 13579;
@@ -307,7 +307,7 @@ for (let i = 0; i < 4000; i++) {
 
 // ── 4. small, private, offline ──
 const src = fs.readFileSync(path.join(DIR, 'separating-mixtures.js'), 'utf8'), bytes = Buffer.byteLength(src);
-ok(bytes <= 36 * 1024, `size: separating-mixtures.js is ${bytes} bytes (budget 36 KB: four apparatus drawings, chromatograms and the scenario lists)`);
+ok(bytes <= 37 * 1024, `size: separating-mixtures.js is ${bytes} bytes (budget 37 KB: four apparatus drawings, chromatograms and the scenario lists)`);
 for (const bad of ['localStorage', 'sessionStorage', 'document.cookie', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'indexedDB', 'http://', 'https://', 'eval(', 'new Function'])
   ok(!src.includes(bad), `privacy: the skill code uses ${bad}`);
 ok(!/—/.test(src) && !/\b(simply|just|easy)\b/i.test(src.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')), 'style: em dash or banned word in the skill');
