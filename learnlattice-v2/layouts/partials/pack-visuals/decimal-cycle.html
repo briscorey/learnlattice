@@ -1,0 +1,68 @@
+{{- /* Decimal cycle: the long division of 1 ÷ 7 as a wheel of remainders. Six remainder nodes (1, 3, 2, 6, 4, 5)
+     sit round a circle; each arrow is one step of the division and is labelled with the digit it writes
+     (1, 4, 2, 8, 5, 7). The steps appear one by one in the panel (10 ÷ 7 = 1 r 3 ...), the last remainder is 1
+     again, and the pill gives the result: six possible remainders, so the period of 1/7 is 6 = 7 − 1.
+     pack-check: "1/7 = 0.142857142857..." "the remainders are 1, 3, 2, 6, 4, 5" */ -}}
+<style>
+.pk--decimal-cycle{--pk-c:#7B3FBF;--pk-c2:#C0186A;--pk-w:#EFE6FB}
+html.dark .pk--decimal-cycle{--pk-c:#C4A3F0;--pk-c2:#F39AC4;--pk-w:rgba(196,163,240,.14)}
+.pv-dc .dc-top{font:700 19px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;fill:var(--pv-ink)}
+.pv-dc .dc-rep{fill:var(--pv-c)}
+.pv-dc .dc-track{fill:none;stroke:var(--pv-line);stroke-width:2;stroke-dasharray:3 5}
+.pv-dc .dc-arc{fill:none;stroke:var(--pv-a);stroke-width:2.6;stroke-linecap:round}
+.pv-dc .dc-head{fill:var(--pv-a)}
+.pv-dc .dc-node{fill:color-mix(in srgb,var(--pv-a) 16%,var(--pv-paper));stroke:var(--pv-a);stroke-width:2}
+.pv-dc .dc-node--start{fill:var(--pv-a)}
+.pv-dc .dc-r{font-size:15px;font-weight:700;fill:var(--pv-ink)}
+.pv-dc .dc-node--start + .dc-r{fill:var(--pv-paper)}
+.pv-dc .dc-d{font:700 17px 'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;fill:var(--pv-c)}
+.pv-dc .dc-step{font-size:12.5px;fill:var(--pv-ink)}
+.pv-dc .dc-step tspan{font-weight:700;fill:var(--pv-c)}
+.pv-dc .dc-back{font-size:12px;font-weight:700;fill:var(--pv-a)}
+.pv-dc .dc-cap{font-size:12px;fill:var(--pv-muted)}
+.pv-dc .pv-pill{fill:var(--pv-a)}
+</style>
+<div class="pv pv-dc" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-dc-t pv-dc-d">
+    <title id="pv-dc-t">Why 1/7 repeats every 6 digits</title>
+    <desc id="pv-dc-d">The long division of 1 by 7 drawn as a wheel. The remainders are 1, 3, 2, 6, 4 and 5, placed round a circle. Each step of the division moves to the next remainder and writes one digit: 10 ÷ 7 = 1 remainder 3, 30 ÷ 7 = 4 remainder 2, 20 ÷ 7 = 2 remainder 6, 60 ÷ 7 = 8 remainder 4, 40 ÷ 7 = 5 remainder 5, and 50 ÷ 7 = 7 remainder 1. The remainder 1 has come back, so the digits 142857 repeat for ever: 1/7 = 0.142857142857... Only six remainders are possible, so the period of 1/7 is 6, which is 7 − 1.</desc>
+    <text class="dc-top" x="200" y="30" text-anchor="middle">1/7 = 0.<tspan class="dc-rep">142857</tspan>142857...</text>
+    <circle class="dc-track" cx="118" cy="152" r="74"/>
+    <defs><marker id="pv-dc-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="dc-head" d="M0 0L10 5L0 10z"/></marker></defs>
+    <path class="dc-arc pv-a" style="--d:0.9s" marker-end="url(#pv-dc-arr)" d="M135.9 80.2A74 74 0 0 1 171.2 100.6"/>
+    <path class="dc-arc pv-a" style="--d:1.4s" marker-end="url(#pv-dc-arr)" d="M189.1 131.6A74 74 0 0 1 189.1 172.4"/>
+    <path class="dc-arc pv-a" style="--d:1.9s" marker-end="url(#pv-dc-arr)" d="M171.2 203.4A74 74 0 0 1 135.9 223.8"/>
+    <path class="dc-arc pv-a" style="--d:2.4s" marker-end="url(#pv-dc-arr)" d="M100.1 223.8A74 74 0 0 1 64.8 203.4"/>
+    <path class="dc-arc pv-a" style="--d:2.9s" marker-end="url(#pv-dc-arr)" d="M46.9 172.4A74 74 0 0 1 46.9 131.6"/>
+    <path class="dc-arc pv-a" style="--d:3.4s" marker-end="url(#pv-dc-arr)" d="M64.8 100.6A74 74 0 0 1 100.1 80.2"/>
+    {{- /* digits written by each step, outside the arcs */}}
+    <text class="dc-d pv-a pv-pop" style="--d:1.0s" x="166" y="74" text-anchor="middle">1</text>
+    <text class="dc-d pv-a pv-pop" style="--d:1.5s" x="212" y="158" text-anchor="middle">4</text>
+    <text class="dc-d pv-a pv-pop" style="--d:2.0s" x="166" y="241" text-anchor="middle">2</text>
+    <text class="dc-d pv-a pv-pop" style="--d:2.5s" x="70" y="241" text-anchor="middle">8</text>
+    <text class="dc-d pv-a pv-pop" style="--d:3.0s" x="24" y="158" text-anchor="middle">5</text>
+    <text class="dc-d pv-a pv-pop" style="--d:3.5s" x="70" y="74" text-anchor="middle">7</text>
+    {{- /* remainder nodes */}}
+    <g class="pv-a pv-pop" style="--d:0.3s"><circle class="dc-node dc-node--start" cx="118" cy="78" r="15"/><text class="dc-r" x="118" y="83" text-anchor="middle">1</text></g>
+    <g class="pv-a pv-pop" style="--d:1.2s"><circle class="dc-node" cx="182.1" cy="115" r="15"/><text class="dc-r" x="182.1" y="120" text-anchor="middle">3</text></g>
+    <g class="pv-a pv-pop" style="--d:1.7s"><circle class="dc-node" cx="182.1" cy="189" r="15"/><text class="dc-r" x="182.1" y="194" text-anchor="middle">2</text></g>
+    <g class="pv-a pv-pop" style="--d:2.2s"><circle class="dc-node" cx="118" cy="226" r="15"/><text class="dc-r" x="118" y="231" text-anchor="middle">6</text></g>
+    <g class="pv-a pv-pop" style="--d:2.7s"><circle class="dc-node" cx="53.9" cy="189" r="15"/><text class="dc-r" x="53.9" y="194" text-anchor="middle">4</text></g>
+    <g class="pv-a pv-pop" style="--d:3.2s"><circle class="dc-node" cx="53.9" cy="115" r="15"/><text class="dc-r" x="53.9" y="120" text-anchor="middle">5</text></g>
+    <text class="dc-cap pv-a" style="--d:0.5s" x="118" y="157" text-anchor="middle">remainders</text>
+    {{- /* the division, one step a line */}}
+    <text class="dc-cap pv-a" style="--d:0.6s" x="246" y="74">Long division of 1 ÷ 7</text>
+    <text class="dc-step pv-a" style="--d:1.0s" x="246" y="98">10 ÷ 7 = <tspan>1</tspan> r 3</text>
+    <text class="dc-step pv-a" style="--d:1.5s" x="246" y="120">30 ÷ 7 = <tspan>4</tspan> r 2</text>
+    <text class="dc-step pv-a" style="--d:2.0s" x="246" y="142">20 ÷ 7 = <tspan>2</tspan> r 6</text>
+    <text class="dc-step pv-a" style="--d:2.5s" x="246" y="164">60 ÷ 7 = <tspan>8</tspan> r 4</text>
+    <text class="dc-step pv-a" style="--d:3.0s" x="246" y="186">40 ÷ 7 = <tspan>5</tspan> r 5</text>
+    <text class="dc-step pv-a" style="--d:3.5s" x="246" y="208">50 ÷ 7 = <tspan>7</tspan> r 1</text>
+    <text class="dc-back pv-a" style="--d:3.9s" x="246" y="230">remainder 1 again: repeat</text>
+    <g class="pv-a pv-pop" style="--d:4.4s">
+      <rect class="pv-pill" x="30" y="252" width="340" height="38" rx="19"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="277" text-anchor="middle">6 remainders, so the period is 6 = 7 − 1</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the remainder wheel animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

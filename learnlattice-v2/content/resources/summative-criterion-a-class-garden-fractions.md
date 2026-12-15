@@ -350,8 +350,8 @@ This test is assessed with MYP Criterion A, Knowing and understanding, using the
 | 0 | does not reach the standard of any band below. | No correct answers. |
 | 1–2 | chooses suitable mathematics for simple problems in familiar situations, uses it with success and usually solves these problems correctly. | Part A: writes most crops as a fraction, decimal and percentage; the table is mostly correct. |
 | 3–4 | chooses suitable mathematics for more complex problems in familiar situations, uses it with success and usually solves these problems correctly. | Parts A and B: orders the four estimates by changing them to one form, finds fractions of 48 tomatoes, and uses the 3 : 2 ratio to find the mint plants. |
-| 5–6 | chooses suitable mathematics for challenging problems in familiar situations, uses it with success and usually solves these problems correctly. | Part C: shares 40 kg in the ratio 2 : 3, finds the most compost from 10 kg of green waste, works through two steps of seed losses, and shows that the harvest rose by 20%, not 5%. |
-| 7–8 | chooses suitable mathematics for challenging problems in familiar and unfamiliar situations, uses it with success and usually solves these problems correctly. | Part D: shares 18 beds in the ratio 3 : 2 : 1, explains why 20 beds cannot be shared in that ratio, and finds the full tank (120 litres) from three quarters of it. |
+| 5–6 | chooses suitable mathematics for challenging problems in familiar situations, uses it with success and usually solves these problems correctly. | Part C: shares an amount of compost in a ratio, finds the most compost a limited amount of green waste allows, works through two steps of seed losses, and tests Mia's claim with a calculation. |
+| 7–8 | chooses suitable mathematics for challenging problems in familiar and unfamiliar situations, uses it with success and usually solves these problems correctly. | Part D: shares the beds in a three-part ratio and checks the total, explains when a number of beds cannot be shared in that ratio, and finds the full tank from a fraction of it. |
 
 ## Marking Guide
 

@@ -1,0 +1,42 @@
+{{- /* Class garden: the page's 20 beds in 4 rows of 5 pop in, coloured by crop (8 tomatoes, 5 carrots, 4 herbs,
+     3 flowers). Beside the grid each crop is written in every form: tomatoes 8/20 = 2/5 = 0.4 = 40%, carrots
+     5/20 = 1/4 = 0.25 = 25%, herbs 4/20 = 1/5 = 0.2 = 20%, flowers 3/20 = 0.15 = 15%. The pill adds them to 100%.
+     pack-check: "8/20 = 2/5 = 0.4 = 40%" "5/20 = 1/4 = 0.25 = 25%" "4/20 = 1/5 = 0.2 = 20%" "3/20 = 0.15 = 15%" */ -}}
+<style>
+.pk--class-garden{--pk-c:#2E7A4C;--pk-c2:#E07A1F;--pk-w:#DFF3E6}
+html.dark .pk--class-garden{--pk-c:#8FD1A8;--pk-c2:#F3A35A;--pk-w:rgba(143,209,168,.14)}
+.pv-cg .cg-soil{fill:color-mix(in srgb,var(--pv-b) 10%,var(--pv-paper));stroke:var(--pv-line);stroke-width:1.5}
+.pv-cg .cg-bed{stroke:var(--pv-paper);stroke-width:2}
+.pv-cg .cg-t{fill:var(--pv-c)}.pv-cg .cg-c{fill:var(--pv-b)}.pv-cg .cg-h{fill:var(--pv-e)}.pv-cg .cg-f{fill:var(--pv-a)}
+.pv-cg .cg-name{font-size:13px;font-weight:700}
+.pv-cg .cg-name.cg-t{fill:var(--pv-c)}.pv-cg .cg-name.cg-c{fill:var(--pv-b)}.pv-cg .cg-name.cg-h{fill:var(--pv-e)}.pv-cg .cg-name.cg-f{fill:var(--pv-a)}
+.pv-cg .cg-eq{font-size:11.5px;fill:var(--pv-ink)}
+.pv-cg .cg-cap{font-size:12px;fill:var(--pv-muted)}
+.pv-cg .pv-pill{fill:var(--pv-e)}
+</style>
+<div class="pv pv-cg" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-cg-t pv-cg-d">
+    <title id="pv-cg-t">The class garden in fractions, decimals and percentages</title>
+    <desc id="pv-cg-d">A garden of 20 equal beds in 4 rows of 5. 8 beds are tomatoes, 5 are carrots, 4 are herbs and 3 are flowers. Tomatoes are 8/20 = 2/5 = 0.4 = 40% of the garden, carrots 5/20 = 1/4 = 0.25 = 25%, herbs 4/20 = 1/5 = 0.2 = 20% and flowers 3/20 = 0.15 = 15%. Together they make 100%.</desc>
+    <text class="cg-cap" x="16" y="26">20 beds, 4 rows of 5</text>
+    <rect class="cg-soil" x="12" y="34" width="246" height="166" rx="10"/>
+    {{- $crop := slice "t" "t" "t" "t" "t" "t" "t" "t" "c" "c" "c" "c" "c" "h" "h" "h" "h" "f" "f" "f" }}
+    {{- range $k, $c := $crop }}
+    <rect class="cg-bed cg-{{ $c }} pv-a pv-pop" style="--d:{{ add 0.2 (mul $k 0.09) }}s" x="{{ add 20 (mul (mod $k 5) 47) }}" y="{{ add 42 (mul (div $k 5) 39) }}" width="43" height="35" rx="6"/>
+    {{- end }}
+    {{- /* the four crops in every form */}}
+    {{- range $k, $p := slice (slice "t" "Tomatoes 8/20" "= 2/5 = 0.4 = 40%") (slice "c" "Carrots 5/20" "= 1/4 = 0.25 = 25%") (slice "h" "Herbs 4/20" "= 1/5 = 0.2 = 20%") (slice "f" "Flowers 3/20" "= 0.15 = 15%") }}
+    <g class="pv-a" style="--d:{{ add 2.2 (mul $k 0.45) }}s">
+      <rect class="cg-bed cg-{{ index $p 0 }}" x="268" y="{{ add 40 (mul $k 41) }}" width="12" height="12" rx="3"/>
+      <text class="cg-name cg-{{ index $p 0 }}" x="286" y="{{ add 51 (mul $k 41) }}">{{ index $p 1 }}</text>
+      <text class="cg-eq" x="268" y="{{ add 68 (mul $k 41) }}">{{ index $p 2 }}</text>
+    </g>
+    {{- end }}
+    <text class="cg-cap pv-a" style="--d:4.2s" x="200" y="226" text-anchor="middle">Same beds, four forms: a fraction, a decimal, a percentage</text>
+    <g class="pv-a pv-pop" style="--d:4.6s">
+      <rect class="pv-pill" x="30" y="244" width="340" height="40" rx="20"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="270" text-anchor="middle">40% + 25% + 20% + 15% = 100%</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the garden animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
