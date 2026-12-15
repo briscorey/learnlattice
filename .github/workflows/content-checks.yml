@@ -58,6 +58,7 @@ jobs:
           python3 tests/ornaments.test.py
           python3 tests/standalone.test.py
           python3 tests/content_model_g10.test.py
+          python3 tests/check_shelf.test.py
 
       - name: Word packs and their EAL versions match their pages (static/downloads/packs, tools/check_packs.py)
         if: always()
@@ -246,6 +247,10 @@ jobs:
       - name: Worksheet generator finder (hub, branch pages, "More in" strip, header band; data/worksheet_branches.yaml)
         if: always() && steps.build.outcome == 'success'
         run: python3 tests/worksheets_finder.test.py "$RUNNER_TEMP/public"
+
+      - name: Subject shelves (every live maths and science item once, one topic and column; /internal/shelf-review/ private; gap list)
+        if: always() && steps.build.outcome == 'success'
+        run: python3 tools/check_shelf.py "$RUNNER_TEMP/public"
 
       - name: Performance budget (bytes per page type, no render-blocking third parties, image sizes, content-versioned assets, critical CSS current)
         if: always() && steps.build.outcome == 'success'

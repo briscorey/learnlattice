@@ -1,0 +1,165 @@
+{{- /*
+  shelf/collect.html: every live maths and science item, placed on ONE topic and ONE column per subject.
+  Step 1 of the subject-pages redesign (Dec 2026). Only the hidden review page (/internal/shelf-review/ and its
+  index.json, checked by tools/check_shelf.py) reads it so far.
+  Call (cached; build once): {{ $items := partialCached "shelf/collect.html" site "shelf" }}
+
+  Sources: resources (partial resources-live.html, minus is-hidden.html), virtual labs (content/labs), live worksheet
+  generators (data/worksheets.yaml) and the teach tools (data/teach_tools.yaml: worked examples, interactive and
+  /understand/ explainers). Registries: data/jobs.yaml (type or kind -> column + tag), data/subject_topics.yaml
+  (raw topic values -> topic key). Grades: partial shelf/grades.html (5 -> 6, 6–10 kept).
+  A page tagged Mathematics AND Science (or a discipline) is placed once on EACH subject, flagged multi_subject.
+  Front matter overrides: `shelf:` (column) and `home:` (topic key); data entries may carry the same two fields.
+
+  Returns a slice of dicts, sorted by subject, topic, column, then rank (featured, flagship, page score, newest,
+  title). Each item:
+    subject topic column tag type title url grades criteria flagship featured score date source
+    alt_topics (the other topics a multi-topic page could live on)  rank (sort key)
+    flags: multi_topic multi_subject no_grade inferred_grade override grade10_only no_discipline lab_override
+           warmup unmapped_type unmapped_topic
+  ONE return, at the end.
+*/ -}}
+{{- $J := site.Data.jobs -}}
+{{- $ST := site.Data.subject_topics.subjects -}}
+{{- $live := slice }}{{ range partial "grades/list.html" "live" }}{{ $live = $live | append (int .num) }}{{ end -}}
+{{- $scores := dict }}{{ range site.Data.page_scores.pages }}{{ $scores = merge $scores (dict (printf "/%s/" .page) .score) }}{{ end -}}
+{{- $colIdx := dict }}{{ range $i, $c := $J.columns }}{{ $colIdx = merge $colIdx (dict $c.key $i) }}{{ end -}}
+{{- $keep := site.Params.maths_games_keep | default slice -}}
+{{- $res := partialCached "resources-live.html" site "live" -}}
+{{- $labs := where site.RegularPages "Section" "labs" -}}
+{{- $gens := where site.Data.worksheets.skills "status" "live" -}}
+{{- $tools := site.Data.teach_tools.tools | default slice -}}
+{{- $out := slice -}}
+
+{{- range $si, $S := $ST -}}
+  {{- $isM := eq $S.key "mathematics" -}}
+  {{- /* lookups for this subject: lower-cased raw value -> topic key; topic key -> (index, entry) */ -}}
+  {{- $places := $S.topics | append ($S.buckets | default slice) -}}
+  {{- $tIdx := dict }}{{ $tByKey := dict -}}
+  {{- $byMT := dict }}{{ $byTag := dict }}{{ $byDisc := dict }}{{ $byLab := dict }}{{ $byGB := dict }}{{ $byGT := dict -}}
+  {{- range $ti, $t := $places -}}
+    {{- $tIdx = merge $tIdx (dict $t.key $ti) }}{{ $tByKey = merge $tByKey (dict $t.key $t) -}}
+    {{- range $t.math_topic }}{{ $byMT = merge $byMT (dict (lower .) $t.key) }}{{ end -}}
+    {{- range $t.tags }}{{ $byTag = merge $byTag (dict (lower .) $t.key) }}{{ end -}}
+    {{- range $t.disciplines }}{{ $byDisc = merge $byDisc (dict (lower .) $t.key) }}{{ end -}}
+    {{- range $t.lab_prefix }}{{ $byLab = merge $byLab (dict (lower .) $t.key) }}{{ end -}}
+    {{- range $t.gen_branches }}{{ $byGB = merge $byGB (dict (lower .) $t.key) }}{{ end -}}
+    {{- range $t.gen_topics }}{{ $byGT = merge $byGT (dict (lower .) $t.key) }}{{ end -}}
+  {{- end -}}
+  {{- $raw := slice -}}
+
+  {{- /* 1. resources */ -}}
+  {{- range $res -}}
+    {{- $p := . -}}
+    {{- if not (partial "is-hidden.html" $p) -}}
+      {{- $subs := $p.Params.subjects | default slice -}}
+      {{- $discs := slice }}{{ range $subs }}{{ with index $byDisc (lower .) }}{{ $discs = $discs | append . }}{{ end }}{{ end -}}
+      {{- $hasM := in $subs "Mathematics" -}}
+      {{- $hasS := or (in $subs "Science") (gt (len $discs) 0) -}}
+      {{- if cond $isM $hasM $hasS -}}
+        {{- $rt := $p.Params.resource_types | default slice -}}
+        {{- $type := "" }}{{ with $rt }}{{ $type = index . 0 }}{{ end -}}
+        {{- $cands := slice }}{{ $noDisc := false -}}
+        {{- if $isM -}}
+          {{- $mts := $p.Params.math_topic | default slice }}{{ if not (reflect.IsSlice $mts) }}{{ $mts = slice $mts }}{{ end -}}
+          {{- range $mts }}{{ with index $byMT (lower .) }}{{ $cands = $cands | append . }}{{ end }}{{ end -}}
+          {{- if not $cands -}}
+            {{- $tags := $p.Params.tags | default slice -}}
+            {{- range $S.tag_order }}{{ if and (not $cands) (in $tags .) }}{{ with index $byTag (lower .) }}{{ $cands = slice . }}{{ end }}{{ end }}{{ end -}}
+          {{- end -}}
+        {{- else -}}
+          {{- $cands = $discs -}}
+          {{- if not $cands }}{{ with $p.Params.science_topic }}{{ with index $byDisc (lower .) }}{{ $cands = slice . }}{{ end }}{{ end }}{{ end -}}
+          {{- if not $cands }}{{ range $p.Params.tags }}{{ with index $byDisc (lower .) }}{{ $cands = $cands | append . }}{{ end }}{{ end }}{{ end -}}
+          {{- if not $cands }}{{ with $S.no_discipline }}{{ $cands = slice . }}{{ $noDisc = true }}{{ end }}{{ end -}}
+        {{- end -}}
+        {{- $crit := slice -}}
+        {{- range ($p.Params.tags | default slice) | append $rt }}{{ with findRESubmatch `^Criterion ([A-D])$` . 1 }}{{ $crit = $crit | append (index (index . 0) 1) }}{{ end }}{{ end -}}
+        {{- with $p.Params.bank_criterion }}{{ $crit = $crit | append (upper (printf "%v" .)) }}{{ end -}}
+        {{- if eq $type "Criterion B Pack" }}{{ $crit = $crit | append "B" }}{{ end -}}
+        {{- $slug := path.Base (strings.TrimSuffix "/" $p.RelPermalink) -}}
+        {{- $raw = $raw | append (dict
+            "src" "resource" "title" $p.Title "url" $p.RelPermalink "type" $type "jobkey" $type "jobset" "types"
+            "cands" (uniq $cands) "grades" (partial "shelf/grades.html" $p) "inferred" false
+            "criteria" (sort (uniq $crit)) "flagship" (eq $p.Params.flagship true) "date" $p.Lastmod
+            "shelf" ($p.Params.shelf | default "") "home" ($p.Params.home | default "")
+            "multi_subject" (and $hasM $hasS) "no_discipline" $noDisc "lab_override" false "warmup" (in $keep $slug)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* 2. virtual labs (science): topic "Physics · motion" -> prefix; data lab_overrides by slug first */ -}}
+  {{- if not $isM -}}
+    {{- range $labs -}}
+      {{- if not (partial "is-hidden.html" .) -}}
+        {{- $slug := .File.ContentBaseName -}}
+        {{- $ov := index ($S.lab_overrides | default dict) $slug | default "" -}}
+        {{- $pre := strings.TrimSpace (index (split (.Params.topic | default "") "·") 0) -}}
+        {{- $k := $ov | default (index $byLab (lower $pre) | default "") -}}
+        {{- $raw = $raw | append (dict
+            "src" "lab" "title" .Title "url" .RelPermalink "type" "Virtual lab" "jobkey" "lab" "jobset" "kinds"
+            "cands" (cond (ne $k "") (slice $k) slice) "grades" (partial "shelf/grades.html" .) "inferred" false
+            "criteria" slice "flagship" (eq .Params.flagship true) "date" .Lastmod
+            "shelf" (.Params.shelf | default "") "home" (.Params.home | default "")
+            "multi_subject" false "no_discipline" false "lab_override" (ne $ov "") "warmup" false) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* 3. worksheet generators: topic match first (Ratio, FDP -> fractions-ratio), then branch */ -}}
+  {{- range $gens -}}
+    {{- if eq (.subject | default "maths") $S.gen_subject -}}
+      {{- $k := index $byGT (lower (.topic | default "")) | default (index $byGB (lower (.branch | default "")) | default "") -}}
+      {{- $pg := site.GetPage (strings.TrimSuffix "/" .url) -}}
+      {{- $date := time "2000-01-01" }}{{ with $pg }}{{ $date = .Lastmod }}{{ end -}}
+      {{- $raw = $raw | append (dict
+          "src" "generator" "title" .title "url" .url "type" "Worksheet generator" "jobkey" "generator" "jobset" "kinds"
+          "cands" (cond (ne $k "") (slice $k) slice) "grades" (partial "shelf/grades.html" .) "inferred" false
+          "criteria" slice "flagship" false "date" $date "shelf" (.shelf | default "") "home" (.home | default "")
+          "multi_subject" false "no_discipline" false "lab_override" false "warmup" false) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* 4. teach tools (data/teach_tools.yaml) */ -}}
+  {{- range $tools -}}
+    {{- if eq .subject $S.key -}}
+      {{- $pg := "" }}{{ if hasSuffix .url "/" }}{{ $pg = site.GetPage (strings.TrimSuffix "/" .url) }}{{ end -}}
+      {{- $date := time "2000-01-01" }}{{ with $pg }}{{ $date = .Lastmod }}{{ end -}}
+      {{- $raw = $raw | append (dict
+          "src" "tool" "title" .title "url" .url "type" (cond (eq .kind "worked-example") "Worked example" (cond (eq .kind "understand") "Understand explainer" "Interactive explainer")) "jobkey" .kind "jobset" "kinds"
+          "cands" (cond (isset . "topic") (slice .topic) slice) "grades" (partial "shelf/grades.html" (dict "grades" .grades)) "inferred" (eq .grades_inferred true)
+          "criteria" slice "flagship" false "date" $date "shelf" (.shelf | default "") "home" (.home | default "")
+          "multi_subject" false "no_discipline" false "lab_override" false "warmup" false) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* finish: column, tag, home topic, score, featured, flags, rank */ -}}
+  {{- range $raw -}}
+    {{- $r := . -}}
+    {{- $job := index (index $J $r.jobset) $r.jobkey | default dict -}}
+    {{- $col := $job.column | default "" -}}
+    {{- $override := false -}}
+    {{- if and $r.shelf (isset $colIdx $r.shelf) }}{{ $col = $r.shelf }}{{ $override = true }}{{ end -}}
+    {{- $topic := cond (gt (len $r.cands) 0) (index $r.cands 0) "" -}}
+    {{- if and $r.home (isset $tByKey $r.home) }}{{ $topic = $r.home }}{{ $override = true }}{{ end -}}
+    {{- $alt := slice }}{{ range $r.cands }}{{ if ne . $topic }}{{ $alt = $alt | append . }}{{ end }}{{ end -}}
+    {{- $okTopic := isset $tByKey $topic -}}
+    {{- $tEntry := cond $okTopic (index $tByKey $topic) dict -}}
+    {{- $score := index $scores $r.url | default 50 -}}
+    {{- $featured := and $okTopic (ne $col "") (eq (index ($tEntry.featured | default dict) $col | default "") $r.url) -}}
+    {{- $liveG := intersect $r.grades $live -}}
+    {{- $flags := dict
+        "multi_topic" (gt (len $alt) 0) "multi_subject" $r.multi_subject "no_grade" (eq (len $r.grades) 0)
+        "inferred_grade" $r.inferred "override" $override "grade10_only" (and (gt (len $r.grades) 0) (eq (len $liveG) 0))
+        "no_discipline" $r.no_discipline "lab_override" $r.lab_override "warmup" $r.warmup
+        "unmapped_type" (eq $col "") "unmapped_topic" (not $okTopic) -}}
+    {{- $rank := printf "%d%d|%03d|%010d|%s" (cond $featured 0 1) (cond $r.flagship 0 1) (sub 100 (int $score)) (sub 9999999999 $r.date.Unix) (lower $r.title) -}}
+    {{- $order := printf "%d|%02d|%d|%s" $si (cond $okTopic (index $tIdx $topic) 99) (cond (ne $col "") (index $colIdx $col) 9) $rank -}}
+    {{- $out = $out | append (dict
+        "subject" $S.key "topic" $topic "column" $col "tag" ($job.tag | default "") "type" $r.type
+        "title" $r.title "url" $r.url "grades" $r.grades "criteria" $r.criteria
+        "flagship" $r.flagship "featured" $featured "score" (int $score) "date" ($r.date.Format "2006-01-02")
+        "source" $r.src "alt_topics" $alt "flags" $flags "rank" $rank "order" $order) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (sort $out "order") -}}

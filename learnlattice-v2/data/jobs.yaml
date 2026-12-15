@@ -1,0 +1,50 @@
+# The shelf registry: what every kind of item is FOR on the subject pages (Teach it / Practise it / Assess it).
+# Step 1 of the subject-pages redesign (plan v2, Dec 2026). Read by layouts/partials/shelf/collect.html and the
+# hidden review page /internal/shelf-review/. Nothing a teacher sees reads this file yet.
+#
+#   columns: the three columns, in page order (key, label).
+#   types:   every resource_types value (content/resources) -> its column and the plain tag shown on a card.
+#            A new resource type needs ONE line here; tools/check_shelf.py fails on a type that is missing.
+#   kinds:   items that are not resource pages (worked examples, interactive explainers, /understand/ pages,
+#            virtual labs, worksheet generators, warm-up games) -> column and tag.
+#
+# Per page override (front matter, rare, at most 10 site-wide; check_shelf counts them):
+#   shelf: teach | practise | assess   moves one page to another column
+#   home:  <topic key>                 puts a multi-topic page on one topic (keys in data/subject_topics.yaml)
+# Never `job:` (data/worksheets.yaml already uses `job` for the teacher phrase on generators).
+#
+# Every key and value is quoted: YAML reads bare n / y / no / yes / on / off as true or false.
+"columns":
+  - {"key": "teach", "label": "Teach it"}
+  - {"key": "practise", "label": "Practise it"}
+  - {"key": "assess", "label": "Assess it"}
+
+"types":
+  "Investigation": {"column": "teach", "tag": "investigation"}
+  "Thinking Task": {"column": "teach", "tag": "thinking task"}
+  "Three-Act Task": {"column": "teach", "tag": "3-act task"}
+  "IDU": {"column": "teach", "tag": "interdisciplinary unit"}
+  "Lab Activity": {"column": "teach", "tag": "lab activity"}
+  "Case Study": {"column": "teach", "tag": "case study"}
+  "Simulation Activity": {"column": "teach", "tag": "simulation"}
+  "Comparison Task": {"column": "teach", "tag": "comparison task"}
+  "Fieldwork Study": {"column": "teach", "tag": "fieldwork"}
+  "Explainer": {"column": "teach", "tag": "explainer"}
+  "Worked Example": {"column": "teach", "tag": "worked example"}
+  "Maths Lab": {"column": "teach", "tag": "maths lab"}
+  "Game": {"column": "practise", "tag": "game"}
+  "Summative Task": {"column": "assess", "tag": "summative task"}
+  "Criterion B Pack": {"column": "assess", "tag": "criterion B pack"}
+  "Investigation Pack": {"column": "assess", "tag": "investigation pack"}
+  "Exemplar": {"column": "assess", "tag": "exemplar"}
+  "Exam Practice": {"column": "assess", "tag": "exam practice"}
+
+"kinds":
+  "worked-example": {"column": "teach", "tag": "worked example"}
+  "explainer": {"column": "teach", "tag": "interactive explainer"}
+  "understand": {"column": "teach", "tag": "explainer"}
+  "lab": {"column": "teach", "tag": "lab"}
+  "generator": {"column": "practise", "tag": "generator"}
+  # The warm-up games (hugo.toml maths_games_keep) are also Game resources: they are collected ONCE, as resources,
+  # and only marked warm-up. This entry documents the column if one ever exists outside content/resources.
+  "warm-up-game": {"column": "practise", "tag": "game"}

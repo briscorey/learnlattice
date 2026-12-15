@@ -1,0 +1,17 @@
+{{- /* /internal/shelf-review/index.json: the shelf data for scripts (tools/check_shelf.py). Same source as the page:
+       partial shelf/collect.html, data/jobs.yaml, data/subject_topics.yaml. Private: the page is noindex and
+       build.list never, so neither appears in the sitemap, search index or any feed. */ -}}
+{{- $items := partialCached "shelf/collect.html" site "shelf" -}}
+{{- $live := slice }}{{ $soon := slice -}}
+{{- range partial "grades/list.html" "all" }}{{ if eq .status "live" }}{{ $live = $live | append (int .num) }}{{ else }}{{ $soon = $soon | append (int .num) }}{{ end }}{{ end -}}
+{{- $subjects := slice -}}
+{{- range site.Data.subject_topics.subjects -}}
+  {{- $topics := slice -}}
+  {{- range .topics }}{{ $topics = $topics | append (dict "key" .key "label" .label "bucket" false "see_all" .see_all "featured" (.featured | default dict)) }}{{ end -}}
+  {{- range .buckets }}{{ $topics = $topics | append (dict "key" .key "label" .label "bucket" true "see_all" .see_all "featured" (.featured | default dict)) }}{{ end -}}
+  {{- $subjects = $subjects | append (dict "key" .key "label" .label "page" .page "topics" $topics) -}}
+{{- end -}}
+{{- $cols := slice }}{{ range site.Data.jobs.columns }}{{ $cols = $cols | append .key }}{{ end -}}
+{{- $types := slice }}{{ range $k, $_ := site.Data.jobs.types }}{{ $types = $types | append $k }}{{ end -}}
+{{- $gaps := partialCached "shelf/gaps.html" site "gaps" -}}
+{{- dict "v" 1 "columns" $cols "grades" (dict "live" $live "soon" $soon) "subjects" $subjects "types" $types "items" $items "gaps" $gaps | jsonify -}}
