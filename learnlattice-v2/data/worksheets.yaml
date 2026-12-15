@@ -360,6 +360,20 @@ skills:
     blurb: "From (3x²)³ = 27x⁶ to 8^(2/3) = 4 and log₈ 4 = 2/3: every step wears the colour of its law, then 3ˣ = 20 and growth and decay."
     sample: "(3x²)³ = 27x⁶"
     levels: ["Laws of indices (usually MYP Standard)", "Fractional indices, 9ˣ = 27 (usually Extended)", "Logarithms, 3ˣ = 20 (usually Extended)"]
+  - id: proportion
+    title: Direct and inverse proportion
+    short: "Proportion"
+    status: live
+    url: /worksheets/number/proportion/
+    branch: Number
+    topic: "Ratio"
+    icon: proportion
+    job: "use direct and inverse proportion"
+    grades: "Grades 8–10"
+    tags: ["MYP Years 3–5 (gold usually Extended)", "IGCSE (gold Extended)", "GCSE (gold Higher)", "Common Core 6.RP.A.3b, 7.RP.A.2"]
+    blurb: "From 5 pens for £3.40 to y ∝ 1/x²: find one first, keep the product the same, and see the line or the curve on graphs drawn to scale."
+    sample: "y ∝ x², x = 3, y = 36: y = 4x²"
+    levels: ["Unitary method, best buys, exchange rates", "Inverse proportion, tables and graphs", "y ∝ x², 1/x, 1/x² (MYP Extended, GCSE Higher)"]
   # Statistics and probability branch (Grades 6–8): /worksheets/statistics/.
   - id: averages
     title: Mean, median, mode and range

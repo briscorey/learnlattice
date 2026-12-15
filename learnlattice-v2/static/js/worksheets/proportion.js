@@ -30,7 +30,7 @@ function graph(o){
   var [xm,xs]=ax(o.xm),[ym,ys]=ax(o.ym),x0=34,y0=146,sx=176/xm,sy=132/ym,X=x=>f1(x0+x*sx),Y=y=>f1(y0-y*sy),s='',i,p=[];
   for(i=0;i<=xm;i+=xs) s+=`<line class="wpp-gl" x1="${X(i)}" x2="${X(i)}" y1="${y0}" y2="12"/><text class="wpp-nx" x="${X(i)}" y="${y0+13}">${i}</text>`;
   for(i=ys;i<=ym;i+=ys) s+=`<line class="wpp-gl" x1="${x0}" x2="${X(xm)}" y1="${Y(i)}" y2="${Y(i)}"/><text class="wpp-ny" x="${x0-4}" y="${f1(Y(i)+3.5)}">${i}</text>`;
-  s+=`<path class="wpp-ax" d="M${x0} 8V${y0}H${X(xm)+6}"/><text class="wpp-al" x="${X(xm)+4}" y="${y0+13}">${o.X||'x'}</text><text class="wpp-al" x="${x0-14}" y="12">${o.Y||'y'}</text>`;
+  s+=`<path class="wpp-ax" d="M${x0} 8V${y0}H${X(xm)+6}"/><text class="wpp-axl" x="${X(xm)+4}" y="${y0+13}">${o.X||'x'}</text><text class="wpp-axl" x="${x0-14}" y="12">${o.Y||'y'}</text>`;
   var a=typeof o.from==='function'?o.from(ym):o.from||0;
   for(i=0;i<=48;i++){var x=a+(xm-a)*(o.inv?(i/48)*(i/48):i/48),y=o.f(x);if(y>=-1e-9&&y<=ym+1e-9) p.push(X(x)+','+Y(y));}
   s+=`<polyline class="wpp-cu" points="${p.join(' ')}"/>`+o.pts.map(q=>`<circle class="wpp-pt wpp-${q[2]||'a'}" cx="${X(q[0])}" cy="${Y(q[1])}" r="3.6"/>`).join('');
