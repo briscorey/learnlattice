@@ -633,3 +633,18 @@ skills:
     blurb: "From a model Jupiter on a classroom scale to light from a star 12.5 parsecs away: NASA's planet data, the speed of light, AU, light-years and parsecs, with every answer rounded as the question says."
     sample: "149.6 million km ÷ 3.00 × 10⁵ km/s = 8.31 min"
     levels: ["Scale models, scale bars, how many times bigger", "AU, light time, light-years in km, spacecraft speed", "Parsecs, comparing distances, orders of magnitude, rounding error"]
+  - id: electricity
+    title: Electricity calculations
+    short: "Electricity"
+    status: live
+    subject: science
+    url: /worksheets/science/physics/electricity/
+    branch: Physics
+    topic: Electricity
+    icon: bolt
+    job: "calculate current, voltage, power and cost"
+    grades: "Grades 8–10"
+    tags: ["MYP Years 3–5", "GCSE Physics", "IGCSE Physics 0625", "NGSS HS-PS3-1"]
+    blurb: "Circuits drawn with standard symbols: V = IR and Q = It with mA and kΩ, power, kWh and the cost of electricity, then series and parallel circuits, answers to 3 s.f. where needed."
+    sample: "I = 6 V ÷ 4700 Ω = 1.28 mA"
+    levels: ["V = IR, Q = It, mA, kΩ, minutes", "P = VI, P = I²R, E = Pt, kWh, cost", "Series and parallel circuits"]

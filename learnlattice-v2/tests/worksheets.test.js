@@ -260,6 +260,7 @@ SKILL_KB['density.js'] = 22; // draws a balance, cuboids, measuring cylinders an
 // probes, rounds to stated decimal places or significant figures, and reads standard form and twelve units itself;
 // tests/worksheets-space-scale.test.js holds it to 32 KB too.
 SKILL_KB['space-scale.js'] = 32;
+SKILL_KB['electricity.js'] = 28; // draws series and parallel circuits and rating plates, six kinds of question per level, reads its own units (tests/worksheets-electricity.test.js)
 // quadratics.js (Grades 9–10) has eleven kinds of question (factorising, the formula, rearranging, completing the square,
 // turning points, surds, the discriminant, four word problems), draws an area model and a parabola for each, and reads
 // roots, surds with ±, coordinates and completed squares; tests/worksheets-quadratics.test.js holds it to 36 KB too.

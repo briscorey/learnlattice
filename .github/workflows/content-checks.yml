@@ -176,6 +176,9 @@ jobs:
       - name: Density generator tests
         if: always()
         run: node tests/worksheets-density.test.js
+      - name: Electricity generator tests
+        if: always()
+        run: node tests/worksheets-electricity.test.js
       - name: Pythagoras generator tests
         if: always()
         run: node tests/worksheets-pythagoras.test.js
