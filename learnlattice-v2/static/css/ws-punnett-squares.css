@@ -13,7 +13,7 @@ html.dark .ws-preview--online{--pq-d:#C4A3F0;--pq-r:#66D9E8;--pq-t:#FFA472;--pq-
 
 /* ── question, answer, alleles ── */
 .wpq-q{display:block;white-space:normal;line-height:1.5}
-.wpq-a{font-weight:700}
+.wpq-a{font-weight:700;font-family:'Atkinson Hyperlegible',sans-serif;font-variant-ligatures:none;font-feature-settings:'liga' 0}
 .wpq-a sup{font-size:.68em;line-height:0}
 .wpq-g{white-space:nowrap}
 .wpq-d{color:var(--pq-d)}.wpq-r{color:var(--pq-r)}.wpq-y{color:var(--pq-s)}.wpq-x{color:var(--pq-pink)}
@@ -23,7 +23,7 @@ html.dark .ws-preview--online{--pq-d:#C4A3F0;--pq-r:#66D9E8;--pq-t:#FFA472;--pq-
 .wpq-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ── the Punnett square: a 3 × 3 grid of boxes ── */
-.wpq-sq{display:inline-grid;grid-template-columns:repeat(3,2.7em);grid-auto-rows:2.3em;gap:3px;margin:.45em 0 .15em;vertical-align:top;font:700 1.02em/1 'Atkinson Hyperlegible',sans-serif;
+.wpq-sq{display:grid;width:max-content;grid-template-columns:repeat(3,2.7em);grid-auto-rows:2.3em;gap:3px;margin:.45em 0 .15em;vertical-align:top;font:700 1.02em/1 'Atkinson Hyperlegible',sans-serif;
   -webkit-print-color-adjust:exact;print-color-adjust:exact}
 .wpq-sq>span{display:flex;align-items:center;justify-content:center;border-radius:6px}
 .wpq-k{color:var(--pq-g);font-weight:400}

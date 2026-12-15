@@ -325,8 +325,8 @@ var levels={
     W(2,r=>{var t=ti(r),rat=r.pick([31,11]);return Object.assign({k:'par',t,r:rat},counts(r,t,rat));})
   ]},
   gold:{label:'Gold',templates:[
-    W(1.4,r=>{var v=r.pick([0,0,1,1,2,3]);return {k:'sex',v,b:r.int(0,1),s:r.int(0,1),n:r.int(0,2),f:F2(r)};}),
-    W(2.4,r=>({k:'sl',s:r.int(0,1),m:r.int(0,2),fa:r.int(0,1),e:r.pick(['son','dau','car','mt']),f:F2(r)})),
+    W(1.1,r=>{var v=r.pick([0,1,2,3]);return {k:'sex',v,b:r.int(0,1),s:r.int(0,1),n:r.int(0,2),f:F2(r)};}),
+    W(2.4,r=>({k:'sl',s:r.int(0,1),m:r.int(0,2),fa:r.int(0,1),e:r.pick(['son','dau','car','mt','mt']),f:F2(r)})),
     W(.8,r=>({k:'slg',s:r.int(0,1),e:r.int(0,3)})),
     W(1.6,r=>{var v=r.pick(['ph','rat','rat','p','n']);return {k:'cod',v,a:r.int(0,2),b:r.int(0,2),p:r.int(0,2),f:F2(r),N:r.pick([20,24,32,40,48,60])};}),
     W(1.6,r=>{var v=r.pick(['ph','grp','grp','p']);return {k:'abo',v,a:r.int(0,5),b:r.int(0,5),p:r.int(0,3),f:F2(r)};}),
