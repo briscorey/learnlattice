@@ -38,7 +38,7 @@ const cell=(x,y,t)=>`<rect class="wel-gap" x="${x-6}" y="${y-3}" width="12" heig
 // a resistor (rectangle) or a lamp (circle and cross) centred at (x, y) on a horizontal wire
 const res=(x,y,lamp,i)=>lamp?`<circle class="wel-lp" cx="${x}" cy="${y}" r="11"/><path class="wel-x" d="M${x-7.8} ${y-7.8}l15.6 15.6m0-15.6-15.6 15.6"/>`:
   `<rect class="wel-r wel-r${i||0}" x="${x-17}" y="${y-7}" width="34" height="14"/>`;
-const amm=(x,y,t)=>`<circle class="wel-am" cx="${x}" cy="${y}" r="10"/>`+tx(x,y+5,'A','wel-ai')+(t?tx(x+16,y+5,t,lab(t,'wel-ta'),1):'');
+const amm=(x,y,t,e)=>`<circle class="wel-am" cx="${x}" cy="${y}" r="10"/>`+tx(x,y+5,'A','wel-ai')+(t?e?`<text class="wel-t ${lab(t,'wel-ta')}" x="${x-15}" y="${y+5}" style="text-anchor:end">${t}</text>`:tx(x+16,y+5,t,lab(t,'wel-ta'),1):'');
 const dot=(x,y)=>`<circle class="wel-j" cx="${x}" cy="${y}" r="3.2"/>`;
 // o: {c: cell label, R: [labels], p: parallel, a: ammeter label, l: lamp, t: time label}
 function circ(o){
@@ -47,19 +47,19 @@ function circ(o){
     b+=ln(20,34,200,34)+ln(20,34,20,104)+ln(200,34,200,104)+ln(20,104,200,104)+cell(110,34,o.c);
     var xs=n===1?[110]:n===2?[75,145]:[56,110,164];
     R.forEach((t,i)=>{b+=`<rect class="wel-gap" x="${xs[i]-18}" y="98" width="36" height="12"/>`+res(xs[i],104,o.l,i)+tx(xs[i],132,t,lab(t,'wel-tr'));});
-    if(o.a!=null) b+=`<rect class="wel-gap" x="194" y="56" width="12" height="26"/>`+amm(200,69,o.a);
-    if(o.t) b+=tx(110,72,o.t,lab(o.t,'wel-tt'));
-    return svg(260,140,b,'wel-cc');
+    if(o.a!=null) b+=`<rect class="wel-gap" x="194" y="56" width="12" height="26"/>`+amm(200,69,o.a,1);
+    if(o.t) b+=tx(o.a?72:110,74,o.t,lab(o.t,'wel-tt'));
+    return svg(220,140,b,'wel-cc');
   }
   b+=ln(40,30,180,30)+ln(40,30,40,124)+ln(180,30,180,124)+ln(40,80,180,80)+ln(40,124,180,124)+cell(110,30,o.c)+dot(40,80)+dot(180,80);
   R.forEach((t,i)=>{var y=i?124:80;b+=`<rect class="wel-gap" x="92" y="${y-6}" width="36" height="12"/>`+res(110,y,0,i)+tx(110,y+(i?24:-13),t,lab(t,'wel-tr'));});
   if(o.a!=null) b+=`<rect class="wel-gap" x="34" y="45" width="12" height="22"/>`+amm(40,56,o.a);
-  return svg(260,150,b,'wel-cc wel-pa');
+  return svg(220,150,b,'wel-cc wel-pa');
 }
 // an appliance's rating plate: name, power, time (and the price)
 function plate(nm,P,t,c){
-  return svg(176,82,`<rect class="wel-pl" x="3" y="3" width="170" height="${c?76:58}" rx="10"/><path class="wel-bt" d="M24 10 12 32h9l-3 16 13-22h-9z"/>`+
-    tx(42,26,nm,'wel-tn',1)+tx(42,48,P,'wel-tp',1)+(t?tx(112,48,t,'wel-tt',1):'')+(c?tx(42,70,c,'wel-tk',1):''),'wel-ap');
+  return svg(176,c?96:78,`<rect class="wel-pl" x="3" y="3" width="170" height="${c?90:72}" rx="10"/><path class="wel-bt" d="M24 10 12 32h9l-3 16 13-22h-9z"/>`+
+    tx(42,24,nm,'wel-tn',1)+tx(42,46,P,'wel-tp',1)+(t?tx(42,66,t,'wel-tt',1):'')+(c?tx(42,85,c,'wel-tk',1):''),'wel-ap');
 }
 // ── things in circuits and on plates ──
 const CO=[['resistor',0],['lamp',1],['heating element',0]];
