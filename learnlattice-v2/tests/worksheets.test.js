@@ -277,6 +277,10 @@ SKILL_KB['indices-and-logarithms.js'] = 37;
 // subtraction whose repeating tails cancel, and carries its own reader for recurring decimals typed as 0.1(6), 0.16̇ or
 // 0.1666… and for proof lines like 90x = 25; tests/worksheets-recurring-decimals.test.js holds it to 21 KB too.
 SKILL_KB['recurring-decimals.js'] = 21;
+// punnett-squares.js (science, Grades 8–10) covers monohybrid, sex, sex-linked, codominant (roan cattle) and ABO crosses,
+// draws Punnett squares and pedigree charts, carries nine real single-gene traits, and reads genotypes (Rr, XRY, IAi), lists
+// of genotypes or blood groups, probabilities, ratios and counts; tests/worksheets-punnett-squares.test.js holds it to 38 KB.
+SKILL_KB['punnett-squares.js'] = 38;
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);

@@ -1,0 +1,49 @@
+{{- /* worksheets/visual-punnett-squares.html: the animated diagram at the top of the Punnett squares page.
+   Two pea plants with round seeds, both Rr (R round, dominant; r wrinkled, recessive). Their gametes go along the top
+   (orange) and down the side (blue); each box takes one allele from each: RR, Rr, Rr, rr, with a round or wrinkled
+   seed drawn in it; then 3 round : 1 wrinkled, and the chance of a wrinkled seed, 1/4 = 25%. Four steps, about 4 s.
+   Inline SVG + CSS (static/css/ws-punnett-squares.css) + a few lines of JS, no libraries. Plays once when it scrolls
+   into view, then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished frame. */ -}}
+<figure class="wpv ws-vis" id="wpv" data-step="3" aria-labelledby="wpv-t">
+  <figcaption class="wpv-head"><span class="wpv-kind">Punnett square</span><b id="wpv-t">Rr × Rr gives 3 round : 1 wrinkled</b></figcaption>
+  <svg class="wpv-svg" viewBox="0 0 466 220" role="img" aria-labelledby="wpv-alt">
+    <title id="wpv-alt">Two pea plants with round seeds, both with genotype capital R small r, are crossed. Each passes on R or r in its gametes, written along the top and down the side of a Punnett square. The four boxes are RR, Rr, Rr and rr: three round seeds and one wrinkled seed, a 3 to 1 ratio. The probability of a wrinkled seed is 1 in 4, or 25 percent.</title>
+    <g aria-hidden="true"><g data-at="0"><g class="wpv-sd"><circle cx="52" cy="62" r="13"/><circle class="wpv-hl" cx="47.45" cy="57.45" r="3.64"/></g><text class="wpv-pg" x="52" y="96"><tspan class="wpv-d">R</tspan><tspan class="wpv-r">r</tspan></text><text class="wpv-x" x="52" y="122">×</text><g class="wpv-sd"><circle cx="52" cy="146" r="13"/><circle class="wpv-hl" cx="47.45" cy="141.45" r="3.64"/></g><text class="wpv-pg" x="52" y="180"><tspan class="wpv-d">R</tspan><tspan class="wpv-r">r</tspan></text><text class="wpv-lb" x="52" y="206">parents</text></g><g class="wpv-h1" data-at="1"><rect x="224" y="30" width="50" height="50" rx="7"/><text x="249" y="62"><tspan class="wpv-d">R</tspan></text></g><g class="wpv-h2" data-at="1"><rect x="170" y="84" width="50" height="50" rx="7"/><text x="195" y="116"><tspan class="wpv-d">R</tspan></text></g><g class="wpv-h1" data-at="1"><rect x="278" y="30" width="50" height="50" rx="7"/><text x="303" y="62"><tspan class="wpv-r">r</tspan></text></g><g class="wpv-h2" data-at="1"><rect x="170" y="138" width="50" height="50" rx="7"/><text x="195" y="170"><tspan class="wpv-r">r</tspan></text></g><rect class="wpv-c" x="224" y="84" width="50" height="50" rx="7"/><g class="wpv-cf wpv-cr" data-at="2"><rect x="224" y="84" width="50" height="50" rx="7"/><text x="249" y="103"><tspan class="wpv-d">R</tspan><tspan class="wpv-d">R</tspan></text><g class="wpv-sd"><circle cx="249" cy="119" r="8"/><circle class="wpv-hl" cx="246.2" cy="116.2" r="2.24"/></g></g><rect class="wpv-c" x="278" y="84" width="50" height="50" rx="7"/><g class="wpv-cf wpv-cr" data-at="2"><rect x="278" y="84" width="50" height="50" rx="7"/><text x="303" y="103"><tspan class="wpv-d">R</tspan><tspan class="wpv-r">r</tspan></text><g class="wpv-sd"><circle cx="303" cy="119" r="8"/><circle class="wpv-hl" cx="300.2" cy="116.2" r="2.24"/></g></g><rect class="wpv-c" x="224" y="138" width="50" height="50" rx="7"/><g class="wpv-cf wpv-cr" data-at="2"><rect x="224" y="138" width="50" height="50" rx="7"/><text x="249" y="157"><tspan class="wpv-d">R</tspan><tspan class="wpv-r">r</tspan></text><g class="wpv-sd"><circle cx="249" cy="173" r="8"/><circle class="wpv-hl" cx="246.2" cy="170.2" r="2.24"/></g></g><rect class="wpv-c" x="278" y="138" width="50" height="50" rx="7"/><g class="wpv-cf wpv-cw" data-at="2"><rect x="278" y="138" width="50" height="50" rx="7"/><text x="303" y="157"><tspan class="wpv-r">r</tspan><tspan class="wpv-r">r</tspan></text><g class="wpv-sd wpv-wr"><path d="M300.4 165.9Q303.0 165.0 305.0 166.6Q307.0 168.2 308.9 169.9Q310.9 171.6 309.6 173.9Q308.4 176.1 307.1 178.3Q305.7 180.5 303.3 179.7Q300.9 178.9 298.5 177.9Q296.1 177.0 296.5 174.5Q296.9 171.9 297.4 169.4Q297.9 166.9 300.4 165.9z"/></g></g><text class="wpv-x" x="195" y="62">×</text><g data-at="3"><g class="wpv-sd"><circle cx="362" cy="62" r="9"/><circle class="wpv-hl" cx="358.85" cy="58.85" r="2.52"/></g><text class="wpv-ct" x="380" y="67">3 round</text><g class="wpv-sd wpv-wr"><path d="M359.1 88.1Q362.0 87.0 364.3 88.8Q366.5 90.6 368.7 92.5Q370.9 94.4 369.5 97.0Q368.1 99.5 366.6 102.0Q365.1 104.5 362.3 103.5Q359.6 102.6 356.9 101.5Q354.2 100.5 354.6 97.6Q355.1 94.8 355.7 91.9Q356.2 89.1 359.1 88.1z"/></g><text class="wpv-ct" x="380" y="101">1 wrinkled</text><text class="wpv-eq" x="404" y="140">3 : 1</text><text class="wpv-pr" x="404" y="170">P(wrinkled)</text><text class="wpv-pr wpv-big" x="404" y="194">1/4 = 25%</text></g></g>
+  </svg>
+  <p class="wpv-cap" aria-live="polite">
+    <span data-cap="0"><b class="wpv-k">Rr × Rr</b> Two pea plants with round seeds. R (round) is dominant; r (wrinkled) is recessive.</span>
+    <span data-cap="1"><b class="wpv-k wpv-kt">R or r</b> Each gamete carries one allele. Write one parent's along the top and the other's down the side.</span>
+    <span data-cap="2"><b class="wpv-k">RR Rr Rr rr</b> Each box takes one allele from the top and one from the side. Any box with an R is round.</span>
+    <span data-cap="3"><b class="wpv-k wpv-kr">3 : 1</b> Three round boxes and one wrinkled: the chance of a wrinkled seed is <b class="wpv-ce">1/4 = 25%</b>.</span>
+  </p>
+  <div class="wpv-btns" hidden>
+    <button type="button" class="wpv-btn" data-wpv-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wpv-btn" data-wpv-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wpv-btn wpv-btn--go" data-wpv-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wpv');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wpv-nt');show(0);void f.offsetWidth;f.classList.remove('wpv-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1300:900);})();}
+  f.classList.add('wpv-js');f.querySelector('.wpv-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wpv-play]').addEventListener('click',play);
+  f.querySelector('[data-wpv-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wpv-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>
