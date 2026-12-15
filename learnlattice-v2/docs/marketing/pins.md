@@ -554,6 +554,72 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Alt text:** Worked example in steps: Evaluate 7⁻²: 1/49, with the common mistake 1/7
 - **Boards:** Free maths worksheets with answer keys; Middle school math: fractions, percent and ratio; MYP Mathematics
 
+## Fractions and recurring decimals
+
+### recurring-decimals-1.png
+
+![Fractions and recurring decimals worksheet generator: a bronze, silver and gold question with answers, for example Write 5/12 as a decimal: 0.416̇](../../static/img/pins/recurring-decimals-1.png)
+
+- **Title** (87/100): Free Fractions and Recurring Decimals Worksheet Generator with Answer Key (Grades 8–10)
+- **Description** (494/500): Free fractions and recurring decimals worksheets in one click, at three levels (Bronze: Terminating or recurring, dot notation; Silver: 0.777… and 0.454545… to fractions; Gold: 0.1666…, proofs, ordering (usually Extended)). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: Write 5/12 as a decimal: 0.416̇. Grades 8–10. MYP Years 3–5 (gold usually Extended), IGCSE Extended, GCSE Higher, Common Core.
+- **Link:** https://learnlattice.org/worksheets/number/recurring-decimals/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=recurring-decimals-1
+- **Alt text:** Fractions and recurring decimals worksheet generator: a bronze, silver and gold question with answers, for example Write 5/12 as a decimal: 0.416̇
+- **Boards:** Free maths worksheets with answer keys; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+### recurring-decimals-2.png
+
+![Worked example in steps: Write 3/22 as a decimal: 0.13̇6̇, with the common mistake 0.13̇3̇](../../static/img/pins/recurring-decimals-2.png)
+
+- **Title** (97/100): Fractions and Recurring Decimals, Step by Step: Worked Example and a Common Mistake (Grades 8–10)
+- **Description** (406/500): Fractions and recurring decimals, step by step: a worked example, step by step. Write 3/22 as a decimal: 0.13̇6̇. A common mistake is 0.13̇3̇; the online mode's hint: Check where the repeat starts: only the digits that repeat get the dots (or the brackets). From a free fractions and recurring decimals worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 8–10.
+- **Link:** https://learnlattice.org/worksheets/number/recurring-decimals/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=recurring-decimals-2
+- **Alt text:** Worked example in steps: Write 3/22 as a decimal: 0.13̇6̇, with the common mistake 0.13̇3̇
+- **Boards:** Free maths worksheets with answer keys; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+## Percentage change
+
+### percentage-change-1.png
+
+![Percentage change worksheet generator: a bronze, silver and gold question with answers, for example A town has 8,800 people. The population grows by 30%. Find the new population: 11,440](../../static/img/pins/percentage-change-1.png)
+
+- **Title** (71/100): Free Percentage Change Worksheet Generator with Answer Key (Grades 7–9)
+- **Description** (495/500): Free percentage change worksheets in one click, at three levels (Bronze: Multipliers, increase, decrease, % change; Silver: Reverse %, successive changes, profit and loss; Gold: Compound interest, depreciation, trial). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: A town has 8,800 people. The population grows by 30%. Find the new population: 11,440. Grades 7–9. MYP Years 2–4, GCSE, Common Core.
+- **Link:** https://learnlattice.org/worksheets/number/percentage-change/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=percentage-change-1
+- **Alt text:** Percentage change worksheet generator: a bronze, silver and gold question with answers, for example A town has 8,800 people. The population grows by 30%. Find the new population: 11,440
+- **Boards:** Free maths worksheets with answer keys; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+### percentage-change-2.png
+
+![Worked example in steps: Write the multiplier for a 20% increase: 1.2, with the common mistake 20.2](../../static/img/pins/percentage-change-2.png)
+
+- **Title** (81/100): Percentage Change, Step by Step: Worked Example and a Common Mistake (Grades 7–9)
+- **Description** (339/500): Percentage change, step by step: a worked example, step by step. Write the multiplier for a 20% increase: 1.2. A common mistake is 20.2; the online mode's hint: Start from 100%, add 20%, then divide by 100. From a free percentage change worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 7–9.
+- **Link:** https://learnlattice.org/worksheets/number/percentage-change/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=percentage-change-2
+- **Alt text:** Worked example in steps: Write the multiplier for a 20% increase: 1.2, with the common mistake 20.2
+- **Boards:** Free maths worksheets with answer keys; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+## Direct and inverse proportion
+
+### proportion-1.png
+
+![Direct and inverse proportion worksheet generator: a bronze, silver and gold question with answers, for example Use the exchange rate €1 = $1.12. Change $313.60 into euros: €280](../../static/img/pins/proportion-1.png)
+
+- **Title** (84/100): Free Direct and Inverse Proportion Worksheet Generator with Answer Key (Grades 8–10)
+- **Description** (498/500): Free direct and inverse proportion worksheets in one click, at three levels (Bronze: Unitary method, best buys, exchange rates; Silver: Inverse proportion, tables and graphs; Gold: y ∝ x², 1/x, 1/x² (MYP Extended, GCSE Higher)). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: Use the exchange rate €1 = $1.12. Change $313.60 into euros: €280. Grades 8–10. MYP Years 3–5 (gold usually Extended), IGCSE.
+- **Link:** https://learnlattice.org/worksheets/number/proportion/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=proportion-1
+- **Alt text:** Direct and inverse proportion worksheet generator: a bronze, silver and gold question with answers, for example Use the exchange rate €1 = $1.12. Change $313.60 into euros: €280
+- **Boards:** Free maths worksheets with answer keys; Middle school math: fractions, percent and ratio; MYP Mathematics
+
+### proportion-2.png
+
+![Worked example in steps: Use the exchange rate €1 = £0.88. Change £198 into euros: €225, with the common mistake €1](../../static/img/pins/proportion-2.png)
+
+- **Title** (94/100): Direct and Inverse Proportion, Step by Step: Worked Example and a Common Mistake (Grades 8–10)
+- **Description** (363/500): Direct and inverse proportion, step by step: a worked example, step by step. Use the exchange rate €1 = £0.88. Change £198 into euros: €225. A common mistake is €1; the online mode's hint: Divide by the exchange rate. From a free direct and inverse proportion worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 8–10.
+- **Link:** https://learnlattice.org/worksheets/number/proportion/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=proportion-2
+- **Alt text:** Worked example in steps: Use the exchange rate €1 = £0.88. Change £198 into euros: €225, with the common mistake €1
+- **Boards:** Free maths worksheets with answer keys; Middle school math: fractions, percent and ratio; MYP Mathematics
+
 ## Mean, median, mode and range
 
 ### averages-1.png
@@ -796,6 +862,28 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Alt text:** Worked example in steps: solve An atom has 26 protons and 30 neutrons. What is its mass number?, so 56, with the common mistake 26
 - **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
 
+## Separating mixtures
+
+### separating-mixtures-1.png
+
+![Separating mixtures worksheet generator: a bronze, silver and gold question with answers, for example solve Sieving separates solid pieces of different sizes. Which property of the substances does it use?, so particle size](../../static/img/pins/separating-mixtures-1.png)
+
+- **Title** (73/100): Free Separating Mixtures Worksheet Generator with Answer Key (Grades 6–8)
+- **Description** (498/500): Free separating mixtures worksheets in one click, at three levels (Bronze: The technique, the property, the apparatus; Silver: Steps in order, percentage and yield; Gold: Rf values, fractional distillation, errors). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve Sieving separates solid pieces of different sizes. Which property of the substances does it use?, so particle size. Grades 6–8. MYP.
+- **Link:** https://learnlattice.org/worksheets/science/chemistry/separating-mixtures/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=separating-mixtures-1
+- **Alt text:** Separating mixtures worksheet generator: a bronze, silver and gold question with answers, for example solve Sieving separates solid pieces of different sizes. Which property of the substances does it use?, so particle size
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+### separating-mixtures-2.png
+
+![Worked example in steps: solve Rock salt is 83% salt by mass. What mass of salt can be recovered from 50 g of rock salt?, so 41.5 g, with the common mistake 83.5 g](../../static/img/pins/separating-mixtures-2.png)
+
+- **Title** (83/100): Separating Mixtures, Step by Step: Worked Example and a Common Mistake (Grades 6–8)
+- **Description** (420/500): Separating mixtures, step by step: a worked example, step by step. Solve Rock salt is 83% salt by mass. What mass of salt can be recovered from 50 g of rock salt?, so 41.5 g. A common mistake is 83.5 g; the online mode's hint: Check your working against the method in the instructions. From a free separating mixtures worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–8.
+- **Link:** https://learnlattice.org/worksheets/science/chemistry/separating-mixtures/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=separating-mixtures-2
+- **Alt text:** Worked example in steps: solve Rock salt is 83% salt by mass. What mass of salt can be recovered from 50 g of rock salt?, so 41.5 g, with the common mistake 83.5 g
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
 ## Processing data: means, anomalies and percentage change
 
 ### processing-data-1.png
@@ -840,6 +928,28 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Alt text:** Worked example in steps: solve Convert 92 µm to mm., so 0.092 mm, with the common mistake 92.092 mm
 - **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
 
+## Genetics and Punnett squares
+
+### punnett-squares-1.png
+
+![Genetics and Punnett squares worksheet generator: a bronze, silver and gold question with answers, for example solve In guinea pigs, the allele for short hair (H) is dominant to the allele for long hair (h). A guinea pig has the genotype hh. Is it homozygous or heterozygous?, so homozygous](../../static/img/pins/punnett-squares-1.png)
+
+- **Title** (83/100): Free Genetics and Punnett Squares Worksheet Generator with Answer Key (Grades 8–10)
+- **Description** (499/500): Free genetics and Punnett squares worksheets in one click, at three levels (Bronze: Genotype, phenotype, complete the square; Silver: Probabilities, ratios, expected numbers, parents; Gold: Sex-linked, codominance, test crosses, pedigrees). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve In guinea pigs, the allele for short hair (H) is dominant to the allele for long hair (h). A guinea pig has.
+- **Link:** https://learnlattice.org/worksheets/science/biology/punnett-squares/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=punnett-squares-1
+- **Alt text:** Genetics and Punnett squares worksheet generator: a bronze, silver and gold question with answers, for example solve In guinea pigs, the allele for short hair (H) is dominant to the allele for long hair (h). A guinea pig has the genotype hh. Is it homozygous or heterozygous?, so homozygous
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+### punnett-squares-2.png
+
+![Worked example in steps: solve In rabbits, the allele for coloured fur (F) is dominant to the allele for albino fur (f). A rabbit has the genotype ff. Is it homozygous or heterozygous?, so homozygous, with the common mistake −homozygous](../../static/img/pins/punnett-squares-2.png)
+
+- **Title** (93/100): Genetics and Punnett Squares, Step by Step: Worked Example and a Common Mistake (Grades 8–10)
+- **Description** (459/500): Genetics and Punnett squares, step by step: a worked example, step by step. Solve In rabbits, the allele for coloured fur (F) is dominant to the allele for albino fur (f). A rabbit has the genotype ff. Is it homozygous or heterozygous?, so homozygous. A common mistake is −homozygous. The online mode explains why. From a free genetics and Punnett squares worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 8–10.
+- **Link:** https://learnlattice.org/worksheets/science/biology/punnett-squares/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=punnett-squares-2
+- **Alt text:** Worked example in steps: solve In rabbits, the allele for coloured fur (F) is dominant to the allele for albino fur (f). A rabbit has the genotype ff. Is it homozygous or heterozygous?, so homozygous, with the common mistake −homozygous
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
 ## Density
 
 ### density-1.png
@@ -860,4 +970,48 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Description** (476/500): Density, step by step: a worked example, step by step. Solve A steel weight is lowered into a measuring cylinder of water. The level rises from 25 ml to 58 ml. Its mass is 264 g. Find its density in g/cm³., so 8 g/cm³. A common mistake is 58 g/cm³; the online mode's hint: That is the reading after. The volume of the object is the rise: after − before. From a free density worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–8.
 - **Link:** https://learnlattice.org/worksheets/science/physics/density/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=density-2
 - **Alt text:** Worked example in steps: solve A steel weight is lowered into a measuring cylinder of water. The level rises from 25 ml to 58 ml. Its mass is 264 g. Find its density in g/cm³., so 8 g/cm³, with the common mistake 58 g/cm³
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+## Scale and distance in space
+
+### space-scale-1.png
+
+![Scale and distance in space worksheet generator: a bronze, silver and gold question with answers, for example solve On a diagram, a scale bar shows that 2 cm stands for 10 000 km. On the diagram, Neptune is 9.9 cm wide. Use the scale bar to find the real diameter in km., so 49 500 km](../../static/img/pins/space-scale-1.png)
+
+- **Title** (81/100): Free Scale and Distance in Space Worksheet Generator with Answer Key (Grades 6–9)
+- **Description** (496/500): Free scale and distance in space worksheets in one click, at three levels (Bronze: Scale models, scale bars, how many times bigger; Silver: AU, light time, light-years in km, spacecraft speed; Gold: Parsecs, comparing distances, orders of magnitude, rounding error). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve On a diagram, a scale bar shows that 2 cm stands for 10 000 km. On the diagram.
+- **Link:** https://learnlattice.org/worksheets/science/physics/space-scale/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=space-scale-1
+- **Alt text:** Scale and distance in space worksheet generator: a bronze, silver and gold question with answers, for example solve On a diagram, a scale bar shows that 2 cm stands for 10 000 km. On the diagram, Neptune is 9.9 cm wide. Use the scale bar to find the real diameter in km., so 49 500 km
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+### space-scale-2.png
+
+![Worked example in steps: solve Saturn’s diameter is 120 536 km and Venus’s diameter is 12 104 km. How many times wider is Saturn than Venus? Give your answer to 1 decimal place., so 10.0 times, with the common mistake 120.0 times](../../static/img/pins/space-scale-2.png)
+
+- **Title** (91/100): Scale and Distance in Space, Step by Step: Worked Example and a Common Mistake (Grades 6–9)
+- **Description** (487/500): Scale and distance in space, step by step: a worked example, step by step. Solve Saturn’s diameter is 120 536 km and Venus’s diameter is 12 104 km. How many times wider is Saturn than Venus? Give your answer to 1 decimal place., so 10.0 times. A common mistake is 120.0 times; the online mode's hint: Divide the bigger value by the smaller one. From a free scale and distance in space worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–9.
+- **Link:** https://learnlattice.org/worksheets/science/physics/space-scale/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=space-scale-2
+- **Alt text:** Worked example in steps: solve Saturn’s diameter is 120 536 km and Venus’s diameter is 12 104 km. How many times wider is Saturn than Venus? Give your answer to 1 decimal place., so 10.0 times, with the common mistake 120.0 times
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+## Electricity calculations
+
+### electricity-1.png
+
+![Electricity calculations worksheet generator: a bronze, silver and gold question with answers, for example solve A lamp has a potential difference of 9 V across it and a current of 25 mA through it. Find its resistance in Ω., so 360 Ω](../../static/img/pins/electricity-1.png)
+
+- **Title** (79/100): Free Electricity Calculations Worksheet Generator with Answer Key (Grades 8–10)
+- **Description** (494/500): Free electricity calculations worksheets in one click, at three levels (Bronze: V = IR, Q = It, mA, kΩ, minutes; Silver: P = VI, P = I²R, E = Pt, kWh, cost; Gold: Series and parallel circuits). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve A lamp has a potential difference of 9 V across it and a current of 25 mA through it. Find its resistance in Ω., so 360 Ω. Grades 8–10. MYP Years 3–5.
+- **Link:** https://learnlattice.org/worksheets/science/physics/electricity/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=electricity-1
+- **Alt text:** Electricity calculations worksheet generator: a bronze, silver and gold question with answers, for example solve A lamp has a potential difference of 9 V across it and a current of 25 mA through it. Find its resistance in Ω., so 360 Ω
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+### electricity-2.png
+
+![Worked example in steps: solve Resistors of 30 Ω and 12 Ω are connected in parallel. Find their combined resistance in Ω. Give your answer to 3 significant figures., so 8.57 Ω, with the common mistake 8.3 Ω](../../static/img/pins/electricity-2.png)
+
+- **Title** (89/100): Electricity Calculations, Step by Step: Worked Example and a Common Mistake (Grades 8–10)
+- **Description** (466/500): Electricity calculations, step by step: a worked example, step by step. Solve Resistors of 30 Ω and 12 Ω are connected in parallel. Find their combined resistance in Ω. Give your answer to 3 significant figures., so 8.57 Ω. A common mistake is 8.3 Ω; the online mode's hint: Nearly: give your answer to 3 significant figures. From a free electricity calculations worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 8–10.
+- **Link:** https://learnlattice.org/worksheets/science/physics/electricity/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=electricity-2
+- **Alt text:** Worked example in steps: solve Resistors of 30 Ω and 12 Ω are connected in parallel. Find their combined resistance in Ω. Give your answer to 3 significant figures., so 8.57 Ω, with the common mistake 8.3 Ω
 - **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
