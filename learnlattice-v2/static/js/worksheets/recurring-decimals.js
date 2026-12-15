@@ -82,7 +82,7 @@ function make(z){
     var x3=ex(F(z.n,z.d));if(!x3.rep) return null;q.x=x3;
     var src=z.lg?lg(x3):dT(x3),srh=z.lg?lg(x3):dH(x3),c3=conv(x3,k==='prf'?', as required':'');st=c3.st;Object.assign(q,{K:c3.K,N:c3.N});
     if(k==='prf'){var gf=F(z.n,z.d);A=F(c3.N,c3.K);txt=`Prove that ${dT(x3)} = ${iT(gf)}.`;h=`Prove that ${dH(x3)} = ${iH(gf)}.`;
-      at=`${c3.K}x = ${c3.N}, so x = ${c3.N}/${c3.K} = ${iT(gf)}`;ah=`${c3.K}x = ${c3.N}, so x = ${iH([c3.N,c3.K])} = ${iH(gf)}`;}
+      at=ah=`${c3.K}x = ${c3.N}`;}
     else {A=F(z.n,z.d);txt=`Write ${src} as a fraction in its simplest form.`;h=`Write ${srh} as a fraction in its simplest form.`;at=fT(A);ah=fH(A);}
   } else if(k==='ord'){
     var it=z.l.map(o=>o.f?{v:F(o.f[0],o.f[1]),t:iT(o.f),h:iH(o.f)}:(o=ex(F(o.n,o.d)),{v:o.f,t:dT(o),h:dH(o)})),srt=it.slice().sort((a,b)=>cmp(a.v,b.v));

@@ -182,7 +182,8 @@ for (const level of L.LEVELS) {
             if (prove) {
               const g = [+m[2], +m[3]];
               ok(same(g, v) && gcd(g[0], g[1]) === 1 && !tenK(g[1]), `value: ${src} is not ${g[0]}/${g[1]} (or the fraction is trivial): ${tag}`);
-              ok(A === `${K}x = ${N}, so x = ${N}/${K} = ${g[0]}/${g[1]}`, `value: the proof line reads ${A}, worked out ${K}x = ${N}: ${tag}`);
+              ok(A === `${K}x = ${N}`, `value: the proof line reads ${A}, worked out ${K}x = ${N}: ${tag}`);
+              ok(strip(Hs[Hs.length - 2] + ' ' + Hs[Hs.length - 3]).includes(`${N}/${K}`) || strip(all).includes(`so x = ${N}/${K}`), `steps: x = ${N}/${K} is not shown: ${tag}`);
               for (const w of [`${K}x = ${N}`, `x = ${N}/${K}`, `${K}x=${N}`, `${P10(a + p)}x - ${a ? P10(a) : ''}x = ${K}x = ${N}`]) ok(q.check(w).correct, `accept: "${w}" (${q.check(w).feedback}): ${tag}`);
               ok(q.check(`${g[0]}/${g[1]}`).kind === 'form', `form: the given fraction typed back: ${tag}`);
               ok(!q.check(`${K}x = ${N + 1}`).correct, `reject: ${K}x = ${N + 1}: ${tag}`);
@@ -273,7 +274,7 @@ ok(/stops/.test(q.check('45/100').feedback), 'page: 45/100 named');
 q = mk({ k: 'rf', n: 7, d: 9 }); ok(q.answerText === '7/9', 'page: 0.7̇ = 7/9');
 q = mk({ k: 'rfm', n: 1, d: 6 }); ok(q.answerText === '1/6' && q.N === 15 && q.K === 90 && /Only 6 repeats/.test(q.check('16/99').feedback), 'page: 0.16̇ = 15/90 = 1/6, 16/99 named');
 q = mk({ k: 'rfm', n: 27, d: 110 }); ok(q.text === 'Write 0.24' + DOT + '5' + DOT + ' as a fraction in its simplest form.' && q.N === 243 && q.K === 990, 'page: 0.24̇5̇ = 243/990 = 27/110');
-q = mk({ k: 'prf', n: 5, d: 18 }); ok(q.text === 'Prove that 0.27' + DOT + ' = 5/18.' && q.answerText === '90x = 25, so x = 25/90 = 5/18', 'page: prove 0.27̇ = 5/18');
+q = mk({ k: 'prf', n: 5, d: 18 }); ok(q.text === 'Prove that 0.27' + DOT + ' = 5/18.' && q.answerText === '90x = 25', 'page: prove 0.27̇ = 5/18');
 q = mk({ k: 'ord', l: [{ n: 28, d: 45 }, { n: 62, d: 99 }, { f: [5, 8] }, { n: 31, d: 50 }] });
 ok(q.text === 'Write in order, smallest first: 0.62' + DOT + ', 0.6' + DOT + '2' + DOT + ', 5/8, 0.62' && q.answerText === '0.62, 0.62' + DOT + ', 5/8, 0.6' + DOT + '2' + DOT, 'page: the ordering example: ' + q.answerText);
 ok(q.check('0.62, 0.6(2), 5/8, 0.(62)').correct && q.check('31/50, 28/45, 0.625, 62/99').correct, 'page: ordering typed in brackets or fractions');
