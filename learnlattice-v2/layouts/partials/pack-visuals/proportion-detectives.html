@@ -1,0 +1,55 @@
+{{- /* Is it always proportional? Left: data set A, five objects and their shadows, plotted to scale with the line
+     shadow = 1.60 × height through the origin (direct: y ÷ x stays the same). Right: data set B, the back wheel turns
+     for sprockets of 12 to 48 teeth on the curve turns = 48 ÷ teeth (inverse: x × y stays the same). The pill gives
+     the two rules.
+     pack-check: "shadow = 1.60 × height" "turns = 48 ÷ teeth" "| B Gears | 0.33, 0.19, 0.08, 0.05, 0.02 | 48, 48, 48, 48, 48 |" */ -}}
+<style>
+.pk--proportion-detectives{--pk-c:#E07A1F;--pk-c2:#1F6FB2;--pk-w:#FDEBDD}
+html.dark .pk--proportion-detectives{--pk-c:#F3A35A;--pk-c2:#8CBDEB;--pk-w:rgba(243,163,90,.14)}
+.pv-pd .pd-panel{fill:color-mix(in srgb,var(--pv-muted) 6%,var(--pv-paper));stroke:var(--pv-line);stroke-width:1.2}
+.pv-pd .pd-ax{stroke:var(--pv-ink);stroke-width:1.6;stroke-linecap:round;fill:none}
+.pv-pd .pd-line{stroke:var(--pv-d);stroke-width:2.4;stroke-dasharray:6 4;fill:none}
+.pv-pd .pd-curve{stroke:var(--pv-b);stroke-width:2.4;stroke-dasharray:6 4;fill:none}
+.pv-pd .pd-dA{fill:var(--pv-d);stroke:var(--pv-paper);stroke-width:1.5}
+.pv-pd .pd-dB{fill:var(--pv-b);stroke:var(--pv-paper);stroke-width:1.5}
+.pv-pd .pd-h{font-size:13px;font-weight:800;fill:var(--pv-ink)}
+.pv-pd .pd-ax-t{font-size:10.5px;fill:var(--pv-muted)}
+.pv-pd .pd-kA{font-size:13px;font-weight:800;fill:var(--pv-d)}
+.pv-pd .pd-kB{font-size:13px;font-weight:800;fill:var(--pv-b)}
+.pv-pd .pd-tag{fill:var(--pv-paper);stroke-width:1.6}
+.pv-pd .pd-tagA{stroke:var(--pv-d)}.pv-pd .pd-tagB{stroke:var(--pv-b)}
+.pv-pd .pv-pill{fill:#C2410C}
+html.dark .pv-pd .pv-pill{fill:#F3A35A}
+.pv.is-armed .pd-line,.pv.is-armed .pd-curve{stroke-dasharray:400;stroke-dashoffset:400;animation:pdDraw 1.2s ease-out var(--d) forwards}
+@keyframes pdDraw{to{stroke-dashoffset:0;stroke-dasharray:6 4}}
+</style>
+<div class="pv pv-pd" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-pd-t pv-pd-d">
+    <title id="pv-pd-t">Direct and inverse proportion from real data</title>
+    <desc id="pv-pd-d">Left: five objects and their shadows measured at one moment. The points lie on a straight line through the origin, shadow = 1.60 times height, because shadow divided by height stays about 1.60. Right: back wheel turns per pedal turn for sprockets with 12, 16, 24, 32 and 48 teeth: 4, 3, 2, 1.5 and 1 turns. The points lie on a curve, turns = 48 divided by teeth, because turns times teeth is always 48. The rules are y = kx and y = k/x.</desc>
+    <rect class="pd-panel" x="8" y="8" width="186" height="240" rx="14"/><rect class="pd-panel" x="206" y="8" width="186" height="240" rx="14"/>
+    <text class="pd-h" x="20" y="30">A · shadows: direct</text><text class="pd-h" x="218" y="30">B · gears: inverse</text>
+    <path class="pd-ax" d="M40 50V226H186"/><path class="pd-ax" d="M226 50V226H384"/>
+    <text class="pd-ax-t" x="186" y="240" text-anchor="end">height (m)</text><text class="pd-ax-t" x="44" y="46">shadow (m)</text>
+    <text class="pd-ax-t" x="384" y="240" text-anchor="end">teeth</text><text class="pd-ax-t" x="230" y="46">turns</text>
+    <path class="pd-line" style="--d:1.4s" d="M40 226L185.2 57"/>
+    <polyline class="pd-curve" style="--d:1.4s" points="260.1,77.6 261.6,84.1 263.2,90 264.8,95.4 266.3,100.5 267.9,105.1 269.4,109.4 270.9,113.4 272.5,117.2 274.1,120.7 275.6,124 277.1,127.1 278.7,130 280.2,132.7 281.8,135.3 283.4,137.8 284.9,140.1 286.4,142.3 288,144.4 289.6,146.4 291.1,148.3 292.6,150.1 294.2,151.8 295.8,153.5 297.3,155 298.9,156.6 300.4,158 301.9,159.4 303.5,160.7 305.1,162 306.6,163.2 308.1,164.4 309.7,165.6 311.2,166.7 312.8,167.7 314.4,168.7 315.9,169.7 317.4,170.7 319,171.6 320.6,172.5 322.1,173.4 323.6,174.2 325.2,175 326.8,175.8 328.3,176.5 329.9,177.3 331.4,178 332.9,178.7 334.5,179.4 336.1,180 337.6,180.7 339.1,181.3 340.7,181.9 342.2,182.5 343.8,183.1 345.4,183.6 346.9,184.2 348.4,184.7 350,185.2 351.6,185.7 353.1,186.2 354.6,186.7 356.2,187.1 357.8,187.6 359.3,188 360.9,188.5 362.4,188.9 364,189.3 365.5,189.7 367.1,190.1 368.6,190.5 370.1,190.9 371.7,191.3 373.2,191.6 374.8,192 376.4,192.4 377.9,192.7 379.5,193 381,193.4 382.6,193.7 384.1,194"/>
+    <circle class="pd-dA pv-a pv-pop" style="--d:0.20s" cx="62" cy="200.1" r="5"/>
+    <circle class="pd-dA pv-a pv-pop" style="--d:0.38s" cx="92.8" cy="165.2" r="5"/>
+    <circle class="pd-dA pv-a pv-pop" style="--d:0.56s" cx="117" cy="135.8" r="5"/>
+    <circle class="pd-dA pv-a pv-pop" style="--d:0.74s" cx="145.6" cy="103.4" r="5"/>
+    <circle class="pd-dA pv-a pv-pop" style="--d:0.92s" cx="176.4" cy="67" r="5"/>
+    <circle class="pd-dB pv-a pv-pop" style="--d:0.30s" cx="263.2" cy="90" r="5"/>
+    <circle class="pd-dB pv-a pv-pop" style="--d:0.48s" cx="275.6" cy="124" r="5"/>
+    <circle class="pd-dB pv-a pv-pop" style="--d:0.66s" cx="300.4" cy="158" r="5"/>
+    <circle class="pd-dB pv-a pv-pop" style="--d:0.84s" cx="325.2" cy="175" r="5"/>
+    <circle class="pd-dB pv-a pv-pop" style="--d:1.02s" cx="374.8" cy="192" r="5"/>
+    <g class="pv-a" style="--d:2.4s"><rect class="pd-tag pd-tagA" x="50" y="66" width="104" height="24" rx="12"/><text class="pd-kA" x="102" y="83" text-anchor="middle">y ÷ x = 1.60</text></g>
+    <g class="pv-a" style="--d:2.6s"><rect class="pd-tag pd-tagB" x="272" y="112" width="104" height="24" rx="12"/><text class="pd-kB" x="324" y="129" text-anchor="middle">x × y = 48</text></g>
+    <g class="pv-a pv-pop" style="--d:3.1s">
+      <rect class="pv-pill" x="14" y="258" width="372" height="36" rx="18"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="282" text-anchor="middle">y = 1.60x   and   y = 48/x</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the proportion animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
