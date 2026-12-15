@@ -110,8 +110,8 @@ function readDec(s){
     for(var ch of m[2]) ch===DOT?ix.push(j-1):j++;
     return ix.length<3&&ix[ix.length-1]===ds.length-1?{x:{w:+(m[1]||0),pre:ds.slice(0,ix[0]),rep:ds.slice(ix[0])},how:'dots'}:null;}
   if((m=s.match(/^(\d*)\.(\d+)(?:\.{2,3}|…)$/))){w=+(m[1]||0);ds=m[2];
-    for(var p=1;2*p<=ds.length;p++) if(ds.slice(-p)===ds.slice(-2*p,-p)){var b=ds.length-p;while(b>0&&ds[b-1]===ds[b-1+p]) b--;return {x:{w,pre:ds.slice(0,b),rep:ds.slice(b,b+p)},how:'ell'};}
-    return {x:{w,pre:ds,rep:''},how:'cut'};}
+    for(var p=1;2*p<=ds.length;p++) if(ds.slice(-p)===ds.slice(-2*p,-p)){var b=ds.length-p;while(b>0&&ds[b-1]===ds[b-1+p]) b--;return {x:{w,pre:ds.slice(0,b),rep:ds.slice(b,b+p)},how:'ell',ds};}
+    return {x:{w,pre:ds,rep:''},how:'cut',ds};}
   if((m=s.match(/^(\d*)\.?(\d*)$/))&&(m[1]||m[2])) return {x:{w:+(m[1]||0),pre:m[2],rep:''},how:'plain'};
   return null;
 }
@@ -133,9 +133,9 @@ function check(q,s){
     if(s.includes(',')) return NO('parse','Use a decimal point, not a comma: for example 0.375.');
     r=readDec(s);if(!r) return NO('parse','Write a decimal, with the repeating digits in brackets: 0.1(6) means 0.1666…, 0.(27) means 0.272727…');
     var v=val(r.x),same=eq(v,x.f);
-    if(same&&(r.how==='plain'||r.x.pre===x.pre&&r.x.rep===x.rep)) return YES;
+    if(same&&r.how!=='ell'&&(r.how==='plain'||r.x.pre===x.pre&&r.x.rep===x.rep)) return YES;
     if(same) return NO('form',r.how==='ell'?'Right digits. Now show which digits repeat: type them in brackets, like 0.1(6).':'Right value, but use the shortest block that repeats, starting as early as possible.');
-    if(r.how==='ell'&&x.rep&&lg(r.x)===lg(x)) return NO('form','Right digits. Now show which digits repeat: type them in brackets, like 0.1(6).');
+    if(r.ds&&x.rep&&r.x.w===x.w&&r.ds===(x.pre+x.rep.repeat(r.ds.length)).slice(0,r.ds.length)) return NO('form','Right digits. Now show which digits repeat: type them in brackets, like 0.1(6).');
     if(x.rep&&(r.how==='plain'||r.how==='cut')&&Math.abs(cmp(v,x.f))*1000<v[1]*x.f[1]*5) return NO('round','Very close, but that decimal is cut off or rounded. The digits go on for ever: type the repeating digits in brackets, like 0.1(6).');
     if(x.rep&&r.x.rep&&r.x.w===x.w&&(r.x.pre+r.x.rep).slice(0,2)===(x.pre+x.rep+x.rep).slice(0,2)) return NO('wrong','Check where the repeat starts: only the digits that repeat get the dots (or the brackets).');
     var g2=q.text.match(/(\d+)\/(\d+)/);
@@ -194,9 +194,9 @@ function ord(r){ // a recurring decimal, its first two decimals, the same digits
   var d=r.pick([6,12,15,18,22,30,45,3,9,11]),f=F(co(r,d),d),x=ex(f),dg=(x.pre+x.rep+x.rep).slice(0,2),best=null,e,u;
   var alt=x.pre.length===1&&x.rep.length===1?{w:0,pre:'',rep:dg}:{w:0,pre:dg[0],rep:dg[1]};
   for(e=3;e<=12;e++) for(u=1;u<e;u++){var g=F(u,e);if(g[1]===e&&!eq(g,f)&&(!best||Math.abs(cmp(g,f))*best[1]<Math.abs(cmp(best,f))*g[1])) best=g;}
-  var c=[f,F(+dg,100),val(alt),F(+dg+1,100)].map(v=>({n:v[0],d:v[1],v}));c.push({f:best,v:best});
+  var c=[f,best,F(+dg,100),val(alt),F(+dg+1,100)].map((v,i)=>i===1?{f:v,v}:{n:v[0],d:v[1],v});
   c=c.filter((o,i)=>o.v[0]>0&&c.findIndex(p=>eq(p.v,o.v))===i);
-  var l=[c[0]].concat(c.slice(1).sort(()=>r()-.5).slice(0,3)).sort(()=>r()-.5);
+  var l=c.slice(0,2).concat(c.slice(2).sort(()=>r()-.5).slice(0,2)).sort(()=>r()-.5);
   return l.length<4?null:{k:'ord',l:l.map(o=>o.f?{f:o.f}:{n:o.n,d:o.d})};
 }
 var levels={

@@ -161,6 +161,9 @@ jobs:
       - name: Decimals generator tests
         if: always()
         run: node tests/worksheets-decimals.test.js
+      - name: Recurring decimals generator tests
+        if: always()
+        run: node tests/worksheets-recurring-decimals.test.js
       - name: Negative numbers generator tests
         if: always()
         run: node tests/worksheets-negative-numbers.test.js

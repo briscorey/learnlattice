@@ -360,6 +360,20 @@ skills:
     blurb: "From (3x²)³ = 27x⁶ to 8^(2/3) = 4 and log₈ 4 = 2/3: every step wears the colour of its law, then 3ˣ = 20 and growth and decay."
     sample: "(3x²)³ = 27x⁶"
     levels: ["Laws of indices (usually MYP Standard)", "Fractional indices, 9ˣ = 27 (usually Extended)", "Logarithms, 3ˣ = 20 (usually Extended)"]
+  - id: recurring-decimals
+    title: Fractions and recurring decimals
+    short: "Recurring decimals"
+    status: live
+    url: /worksheets/number/recurring-decimals/
+    branch: Number
+    topic: "Fractions, decimals and percentages"
+    icon: decimal
+    job: "convert recurring decimals and fractions"
+    grades: "Grades 8–10"
+    tags: ["MYP Years 3–5 (gold usually Extended)", "IGCSE Extended", "GCSE Higher", "Common Core 7.NS.A.2d, 8.NS.A.1"]
+    blurb: "From 5/6 = 0.8333… to 0.454545… = 5/11 and 0.1666… = 1/6: the remainder that comes back is ringed, and the repeating tails cancel."
+    sample: "0.454545… = 5/11"
+    levels: ["Terminating or recurring, dot notation", "0.777… and 0.454545… to fractions", "0.1666…, proofs, ordering (usually Extended)"]
   # Statistics and probability branch (Grades 6–8): /worksheets/statistics/.
   - id: averages
     title: Mean, median, mode and range

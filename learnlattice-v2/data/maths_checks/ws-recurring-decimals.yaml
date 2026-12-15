@@ -1,0 +1,37 @@
+# Worked examples on the fractions and recurring decimals generator page. The generated questions are checked by
+# tests/worksheets-recurring-decimals.test.js; these pin the page text.
+- page: worksheets/number/recurring-decimals
+  what: "7/40 terminates (40 = 2 × 2 × 2 × 5, 0.175); 9/12 = 3/4 terminates (0.75); 7/30 recurs (0.2333…)"
+  compute: "str(Fraction(7, 40)) if 2*2*2*5 == 40 and float(Fraction(7, 40)) == 0.175 and Fraction(9, 12) == Fraction(3, 4) and 2*3*5 == 30 and (7 * 10 // 30, 7 * 100 // 30, 7 * 1000 // 30) == (2, 23, 233) else 0"
+  expect: "7/40"
+  contains: ["40 = 2 × 2 × 2 × 5", "(7/40 = 0.175)", "9/12 = 3/4, and 4 = 2 × 2", "30 = 2 × 3 × 5", "7/30 recurs: 0.2333…"]
+- page: worksheets/number/recurring-decimals
+  what: "5/6: 50 ÷ 6 = 8 r 2, 20 ÷ 6 = 3 r 2 (remainder 2 back), 0.8333…; 5/22: 2 r 6, 2 r 16, 7 r 6, 0.2272727…"
+  compute: "str(Fraction(5, 6)) if divmod(50, 6) == (8, 2) and divmod(20, 6) == (3, 2) and divmod(50, 22) == (2, 6) and divmod(60, 22) == (2, 16) and divmod(160, 22) == (7, 6) and Fraction(5, 22) == Fraction(2, 10) + Fraction(27, 990) else 0"
+  expect: "5/6"
+  contains: ["50 ÷ 6 = 8 remainder 2; 20 ÷ 6 = 3 remainder 2", "5/6 = 0.8333…", "50 ÷ 22 = 2 remainder 6; 60 ÷ 22 = 2 remainder 16; 160 ÷ 22 = 7 remainder 6", "5/22 = 0.2272727…"]
+- page: worksheets/number/recurring-decimals
+  what: "0.454545…: 100x − x = 99x = 45, x = 45/99 = 5/11; 0.777… = 7/9; 45/100 is the slip"
+  compute: "str(Fraction(45, 99)) if Fraction(45, 99) == Fraction(5, 11) and Fraction(7, 9) == Fraction(7, 9) else 0"
+  expect: "5/11"
+  contains: ["100x = 45.454545…", "99x = 45", "x = 45/99 = 5/11 (dividing both by 9)", "so 9x = 7 and 0.777… = 7/9", "**Common mistake:** 45/100"]
+- page: worksheets/number/recurring-decimals
+  what: "0.1666…: 100x − 10x = 90x = 15, 15/90 = 1/6; 0.2454545…: 990x = 245 − 2 = 243, 243/990 = 27/110; 16/99 is the slip"
+  compute: "str(Fraction(16 - 1, 90)) if Fraction(245 - 2, 990) == Fraction(27, 110) and Fraction(15, 90) == Fraction(1, 6) else 0"
+  expect: "1/6"
+  contains: ["100x − 10x = 90x, and the tails cancel: 90x = 15, so x = 15/90 = 1/6", "990x = 243 and x = 243/990 = 27/110", "**Common mistake:** 16/99"]
+- page: worksheets/number/recurring-decimals
+  what: "Prove 0.2777… = 5/18: 100x − 10x = 90x = 27 − 2 = 25, 25/90 = 5/18"
+  compute: "str(Fraction(27 - 2, 90))"
+  expect: "5/18"
+  contains: ["100x − 10x = 90x = 25, so x = 25/90 = 5/18, as required"]
+- page: worksheets/number/recurring-decimals
+  what: "Order 0.6222… (28/45), 0.626262… (62/99), 5/8, 0.62: 0.62 < 28/45 < 5/8 < 62/99"
+  compute: "', '.join(x[1] for x in sorted([(Fraction(56, 90), '0.6222…'), (Fraction(62, 99), '0.626262…'), (Fraction(5, 8), '5/8'), (Fraction(62, 100), '0.62')]))"
+  expect: "0.62, 0.6222…, 5/8, 0.626262…"
+  contains: ["0.6222…, 0.6262…, 0.6250, 0.6200", "**Order:** 0.62, 0.6222…, 5/8, 0.626262…"]
+- page: worksheets/number/recurring-decimals
+  what: "0.999…: 9x = 9, x = 1"
+  compute: "str(Fraction(9 - 0, 9))"
+  expect: "1"
+  contains: ["so 9x = 9 and x = 1"]
