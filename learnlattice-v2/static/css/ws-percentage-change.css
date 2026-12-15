@@ -1,0 +1,103 @@
+/* Percentage change generator (/worksheets/number/percentage-change/ and its online page). Loaded only there, after
+   worksheet-generator.css. The before/after bars and the year-by-year chain in the worked solutions, the coloured chip
+   beside each step (static/js/worksheets/percentage-change.js) and the animated hero
+   (layouts/partials/worksheets/visual-percentage-change.html). */
+:root{--pg-m:#1F6FB2;--pg-x:#E8590C;--pg-p:#7B3FBF;--pg-r:#A16207;--pg-d:#0C8599;--pg-g:#5C6366;--pg-a:#2E7A4C;--pg-n:#D6336C;--pg-up:#2B9348;--pg-dn:#E03131;--pg-ink:#1F2A2E}
+html.dark .ws-preview--online{--pg-m:#8CBDEB;--pg-x:#FFA472;--pg-p:#C4A3F0;--pg-r:#F2C14E;--pg-d:#66D9E8;--pg-g:#A9B4BC;--pg-a:#8FD1A8;--pg-n:#F39AC4;--pg-up:#8FD1A8;--pg-dn:#FF8787;--pg-ink:#E8EEF4}
+.wpg-rm{--k:var(--pg-m)}.wpg-rx{--k:var(--pg-x)}.wpg-rp{--k:var(--pg-p)}.wpg-rr{--k:var(--pg-r)}.wpg-rd{--k:var(--pg-d)}.wpg-rg{--k:var(--pg-g)}.wpg-ra,.wpg-a{--k:var(--pg-a)}.wpg-rn{--k:var(--pg-n)}
+
+/* ── question, answer ── */
+.wpg-q{white-space:normal;line-height:1.45}
+.wpg-pc{display:inline-block;padding:0 .38em;border-radius:.45em;background:#E3F0FB;color:var(--pg-m);font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wpg-al{display:none}
+.ws-key .wpg-a,.wpg-a{color:var(--pg-a);font-weight:700}
+html.dark .ws-oq .wpg-pc{background:rgba(140,189,235,.16)}
+.ws-qs li:has(.wpg-q){position:relative;padding-bottom:2.2em}
+.ws-qs li:has(.wpg-q) .ws-line{border-bottom:0;min-height:2.4em}
+.ws-qs .wpg-al{display:flex;align-items:baseline;gap:.35em;position:absolute;right:0;bottom:.45em;font:600 .8em 'Atkinson Hyperlegible',sans-serif;color:#5C6366}
+.ws-qs .wpg-al::after{content:"";width:6.5em;border-bottom:1.5px solid #9AA5A8}
+
+/* ── worked solutions: a chip per step ── */
+.ws-sols ul:has(.wpg-row){padding-left:1.1em;gap:.32em}
+.wpg-row{display:grid;grid-template-columns:6.4em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wpg-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;
+  background:color-mix(in srgb,var(--k,#5C6366) 14%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wpg-line{white-space:normal}
+.wpg-line s{color:var(--pg-dn);text-decoration-thickness:2px}
+.wpg-v{color:var(--k);font-weight:700}
+.wpg-vis,.wpg-fin{display:block}
+.wpg-fin .ws-m{font-size:1.08em;font-weight:700}
+.wpg-fin .wpg-v{padding:0 .3em;border-radius:.35em;background:#DFF3E6}
+
+/* before (100%) and after bars on one scale */
+.wpg-bars{display:flex;flex-direction:column;gap:.3em;max-width:30em;margin:.15em 0 .5em;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wpg-tr{position:relative;display:flex;align-items:center;height:1.75em}
+.wpg-f{position:absolute;left:0;top:0;bottom:0;border-radius:.4em;border:2px solid var(--pg-ink);box-sizing:border-box}
+.wpg-f0{background:var(--pg-m)}
+.wpg-f1{background:var(--pg-up)}
+.wpg-f2{background:var(--pg-x)}
+.wpg-gh{position:absolute;top:0;bottom:0;box-sizing:border-box;border:2px dashed var(--pg-dn);border-left:0;border-radius:0 .4em .4em 0;
+  background:repeating-linear-gradient(135deg,rgba(224,49,49,.28) 0 4px,transparent 4px 8px)}
+.wpg-tr em{position:relative;margin-left:.45em;font-style:normal;font-weight:700;font-size:.72em;line-height:1.2;color:var(--pg-ink);background:rgba(255,255,255,.92);border-radius:.4em;padding:.05em .35em;white-space:nowrap}
+html.dark .ws-preview--online .wpg-tr em{background:rgba(20,28,38,.9)}
+
+/* the year-by-year chain */
+.wpg-chain{display:flex;flex-wrap:wrap;align-items:center;gap:.25em .2em;margin:.1em 0 .45em;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wpg-yr{display:inline-flex;flex-direction:column;align-items:center;padding:.15em .5em;border-radius:.55em;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);font-weight:700;font-size:.82em;color:var(--pg-ink)}
+.wpg-yr em{font-style:normal;font-size:.72em;font-weight:700;color:var(--c);letter-spacing:.03em}
+.wpg-y0{--c:var(--pg-m)}.wpg-y1{--c:var(--pg-d)}.wpg-y2{--c:var(--pg-up)}.wpg-y3{--c:var(--pg-r)}.wpg-y4,.wpg-y5{--c:var(--pg-x)}
+html.dark .ws-preview--online .wpg-yr{background:color-mix(in srgb,var(--c) 18%,#141c26)}
+.wpg-arr{font-size:.72em;font-weight:700;color:var(--pg-g);white-space:nowrap}
+.wpg-arr::after{content:" →"}
+
+/* ── online ── */
+.ws-oq .wpg-q{white-space:normal}
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+
+/* ── hero: up 15%, then down 15%, is not back to the start ── */
+.wgv{--ink:#1F2A2E;--card:rgba(255,255,255,.88);--m:#1F6FB2;--up:#2B9348;--dn:#E8590C;--x:#E03131;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(31,111,178,.18);box-shadow:0 10px 30px rgba(31,111,178,.12)}
+html.dark .wgv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--m:#8CBDEB;--up:#8FD1A8;--dn:#FFA472;--x:#FF8787;border-color:#334155;box-shadow:none}
+.wgv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wgv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--m);background:color-mix(in srgb,var(--m) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wgv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wgv-svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}
+.wgv-m{fill:var(--m)}.wgv-up{fill:var(--up)}.wgv-dn{fill:var(--dn)}
+.wgv-bar{stroke:var(--ink);stroke-width:2}
+.wgv-gh{fill:none;stroke:var(--x);stroke-width:2;stroke-dasharray:5 4}
+.wgv-lab{font:700 14px 'Atkinson Hyperlegible',sans-serif;fill:#fff}
+html.dark .wgv-lab{fill:#141c26}
+.wgv-cap{font:700 13px 'Atkinson Hyperlegible',sans-serif;fill:var(--ink);text-anchor:middle}
+.wgv-line{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 4;opacity:.6}
+.wgv-pill{font:700 14px 'Atkinson Hyperlegible',sans-serif;text-anchor:middle;fill:#fff}
+html.dark .wgv-pill{fill:#141c26}
+.wgv-eq{font:700 20px 'Fraunces',Georgia,serif;fill:var(--ink);text-anchor:middle}
+.wgv-eq .wgv-ans{fill:var(--x)}
+.wgv-cap2{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wgv-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif}
+.wgv-km{background:var(--m)}.wgv-kup{background:var(--up)}.wgv-kdn{background:var(--dn)}.wgv-kx{background:var(--x)}
+html.dark .wgv-k{color:#141c26}
+.wgv-cup{color:var(--up)}.wgv-cdn{color:var(--dn)}.wgv-cx{color:var(--x)}
+.wgv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wgv-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wgv-btn:hover{border-color:var(--m)}
+.wgv-btn:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.wgv-btn--go{margin-left:auto;background:var(--m);border-color:var(--m);color:#fff}
+html.dark .wgv-btn--go{color:#141c26}
+/* without JS the finished frame; with JS only what is switched on for this step */
+.wgv:not(.wgv-js) [data-cap]:not([data-cap="4"]){display:none}
+.wgv-js [data-at]{opacity:0;transition:opacity .4s ease,transform .55s cubic-bezier(.3,1.5,.5,1)}
+.wgv-js .on{opacity:1}
+.wgv-grow{transform-box:fill-box;transform-origin:0 50%}
+.wgv-js .wgv-grow:not(.on){transform:scaleX(.1)}
+.wgv-js [data-cap]{display:none}
+.wgv-js [data-cap].on{display:inline}
+.wgv-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wgv *{transition:none!important;animation:none!important}}
+
+/* ── print ── */
+@media print{
+  .wgv{display:none}
+  #ws-print-root .wpg-chip,#ws-print-root .wpg-bars,#ws-print-root .wpg-chain,#ws-print-root .wpg-pc{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #ws-print-root .ws-qs li:has(.wpg-q){padding-bottom:16pt}
+}
