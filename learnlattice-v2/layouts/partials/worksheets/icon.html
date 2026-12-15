@@ -57,6 +57,7 @@
   "thermometer" `<path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 9v8"/>`
   "magnet" `<path d="M5 4v8a7 7 0 0 0 14 0V4h-4.5v8a2.5 2.5 0 0 1-5 0V4z"/><path d="M5 8h4.5M14.5 8H19"/>`
   "wave" `<path d="M2.5 12c2-5 4.5-5 6.3 0s4.4 5 6.3 0 4.4-5 6.4 0"/>`
+  "planet" `<circle cx="12" cy="12" r="5.5"/><ellipse cx="12" cy="12" rx="10.2" ry="3.3" transform="rotate(-22 12 12)"/>`
 -}}
 {{- $id := .id | default "" -}}{{- $key := cond (isset $I $id) $id (.fallback | default "number") -}}
 {{- if .sprite }}{{/* sprite mode: (dict "sprite" (slice ids...)) -> one hidden <svg> of <symbol id="wsi-<id>"> for the page */}}
