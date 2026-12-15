@@ -517,6 +517,20 @@ skills:
     blurb: "From ²³₁₁Na to Mg²⁺ and chlorine's 35.5: particle counts, electron arrangements drawn as Bohr diagrams, isotopes, ions and relative atomic mass, protons red, neutrons amber, electrons blue."
     sample: "²³₁₁Na: 11 protons, 12 neutrons, 11 electrons"
     levels: ["Particles from nuclide notation", "Bohr diagrams, group and period, isotopes", "Ions and relative atomic mass"]
+  - id: separating-mixtures
+    title: "Separating mixtures"
+    status: live
+    subject: science
+    url: /worksheets/science/chemistry/separating-mixtures/
+    branch: Chemistry
+    topic: "Mixtures and separation"
+    icon: magnet
+    job: "choose and order separation techniques"
+    grades: "Grades 6–8"
+    tags: ["MYP Sciences Years 1–3", "KS3 and GCSE Chemistry", "NGSS MS-PS1-2"]
+    blurb: "From a magnet for iron filings to the order that separates iron, sand and salt, percentage yield and Rf values: labelled apparatus and chromatograms drawn to scale, one colour per technique."
+    sample: "Iron, sand, salt: magnet, dissolve, filter, evaporate"
+    levels: ["The technique, the property, the apparatus", "Steps in order, percentage and yield", "Rf values, fractional distillation, errors"]
   # Science skills branch (Grades 6–9): /worksheets/science/skills/.
   - id: processing-data
     title: "Processing data: means, anomalies and percentage change"

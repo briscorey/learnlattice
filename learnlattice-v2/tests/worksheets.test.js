@@ -241,6 +241,9 @@ Object.assign(SKILL_KB, { 'balancing-equations.js': 20 });
 // and nucleus grids, and reads seven kinds of answer (counts, elements, arrangements, group and period, ions...);
 // tests/worksheets-atomic-structure.test.js holds it to 24 KB too.
 Object.assign(SKILL_KB, { 'atomic-structure.js': 24 });
+// separating-mixtures.js (science) draws four labelled apparatus set-ups, chromatograms to scale and the step cards, and
+// carries its scenario lists (24 mixtures, 7 separations, boiling points, sources of error); its own test holds it to 36 KB.
+Object.assign(SKILL_KB, { 'separating-mixtures.js': 36 });
 // processing-data.js (science, Criterion C) draws results tables and line or bar graphs for eleven kinds of question;
 // tests/worksheets-processing-data.test.js holds it to 24 KB.
 Object.assign(SKILL_KB, { 'processing-data.js': 24 });
