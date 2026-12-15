@@ -1,0 +1,77 @@
+# Worked examples on the scale and distance in space generator page. The generated questions are checked by
+# tests/worksheets-space-scale.test.js; these pin the page text.
+- page: worksheets/science/physics/space-scale
+  what: "Example 1: model Jupiter 142 984 ÷ 2000 = 71.492 → 71.5 cm; Earth 12 756 ÷ 2000 = 6.378 → 6.4 cm; 142 984 × 2000 = 285 968 000"
+  compute: "142984 / 2000 if round(12756 / 2000, 1) == 6.4 and 142984 * 2000 == 285968000 else 0"
+  fmt: ".1f"
+  expect: "71.5"
+  contains: ["142 984 ÷ 2000 = 71.492", "**71.5 cm**", "about **6.4 cm**", "**Common mistake:** 285 968 000 cm"]
+- page: worksheets/science/physics/space-scale
+  what: "Example 2: Neptune 4515.0 ÷ 50 = 90.3 m, Earth 149.6 ÷ 50 = 2.992 → 3.0 m, Mars 228.0 ÷ 50 under 5 m"
+  compute: "4515.0 / 50 if round(149.6 / 50, 1) == 3.0 and 228.0 / 50 < 5 else 0"
+  fmt: ".1f"
+  expect: "90.3"
+  contains: ["4515.0 ÷ 50 = **90.3 m**", "149.6 ÷ 50 = 2.992, about **3.0 m**", "first 5 m"]
+- page: worksheets/science/physics/space-scale
+  what: "Example 3: 50 000 ÷ 2 = 25 000 km per cm; 5.7 × 25 000 = 142 500 km; the slip 5.7 × 50 000 = 285 000"
+  compute: "'{:,}'.format(int(Fraction(57, 10) * 25000)).replace(',', ' ') if Fraction(57, 10) * 50000 == 285000 else 'x'"
+  expect: "142 500"
+  contains: ["5.7 × 25 000 = **142 500 km**", "**Common mistake:** 285 000 km"]
+- page: worksheets/science/physics/space-scale
+  what: "Example 4: 1 391 400 ÷ 12 756 = 109.078 → 109.1 times; 12 756 ÷ 1 391 400 ≈ 0.009"
+  compute: "1391400 / 12756 if round(12756 / 1391400, 3) == 0.009 else 0"
+  fmt: ".1f"
+  expect: "109.1"
+  contains: ["1 391 400 ÷ 12 756 = 109.078…", "**109.1 times**", "**Common mistake:** 0.009"]
+- page: worksheets/science/physics/space-scale
+  what: "Example 5: 7.785 × 10^8 ÷ 1.496 × 10^8 = 5.2038… → 5.20 AU"
+  compute: "7.785e8 / 1.496e8"
+  fmt: ".2f"
+  expect: "5.20"
+  contains: ["= 5.2038…", "**5.20 AU**"]
+- page: worksheets/science/physics/space-scale
+  what: "Example 6: 1.496 × 10^8 ÷ 3.00 × 10^5 = 498.67 s = 8.31 min; Mars at 78 million km: 260 s = 4.33 min"
+  compute: "1.496e8 / 3.00e5 / 60 if round(1.496e8 / 3e5, 2) == 498.67 and 7.8e7 / 3e5 == 260 and round(260 / 60, 2) == 4.33 else 0"
+  fmt: ".2f"
+  expect: "8.31"
+  contains: ["= 498.67 s, and 498.67 ÷ 60 = **8.31 minutes**", "= 260 s = **4.33 minutes**", "**Common mistake:** 499"]
+- page: worksheets/science/physics/space-scale
+  what: "Example 7: 4.24 × 9.46 × 10^12 = 4.01104 × 10^13 → 4.01 × 10^13 km"
+  compute: "4.24 * 9.46e12 / 1e13"
+  fmt: ".5f"
+  expect: "4.01104"
+  contains: ["4.24 × 9.46 × 10¹² = 4.01104 × 10¹³", "**4.01 × 10¹³ km**", "**Common mistake:** 40.1 × 10¹² km"]
+- page: worksheets/science/physics/space-scale
+  what: "Example 8: 3.5 × 10^8 ÷ 22 = 1.5909 × 10^7 s; ÷ 86 400 = 184.13 → 184 days"
+  compute: "3.5e8 / 22 / 86400 if round(3.5e8 / 22 / 1e7, 4) == 1.5909 else 0"
+  fmt: ".2f"
+  expect: "184.13"
+  contains: ["= 1.5909 × 10⁷ s", "86 400 = 184.13…", "**184 days**"]
+- page: worksheets/science/physics/space-scale
+  what: "Example 9: 12.0 pc × 3.26 = 39.12 → 39.1 ly; 25.0 ÷ 3.26 = 7.6687 → 7.67 pc; the slip 12.0 ÷ 3.26 = 3.68"
+  compute: "25.0 / 3.26 if round(12.0 * 3.26, 1) == 39.1 and round(12.0 / 3.26, 2) == 3.68 else 0"
+  fmt: ".2f"
+  expect: "7.67"
+  contains: ["12.0 × 3.26 = **39.1 light-years**", "25.0 ÷ 3.26 = 7.668…, which is **7.67 pc**", "**Common mistake:** 3.68 light-years"]
+- page: worksheets/science/physics/space-scale
+  what: "Example 10: 2.5 × 10^6 ÷ 8.60 = 290 697.6 → 2.9 × 10^5 times"
+  compute: "2.5e6 / 8.60 / 1e5 if int(2.5e6 / 8.60 * 10) == 2906976 else 0"
+  fmt: ".3f"
+  expect: "2.907"
+  contains: ["2.5 × 10⁶ ÷ 8.60 = 290 697.6…, or 2.907 × 10⁵", "**2.9 × 10⁵ times**"]
+- page: worksheets/science/physics/space-scale
+  what: "Example 11: 4.515e9 / 3.844e5 = 1.17 × 10^4 (4 orders); 2.4e19 / 4.01e13 = 5.98 × 10^5 (5 orders, not 19 − 13 = 6)"
+  compute: "math.floor(math.log10(2.4e19 / 4.01e13)) if math.floor(math.log10(4.515e9 / 3.844e5)) == 4 and round(4.515 / 3.844, 4) == 1.1746 and round(2.4 / 4.01, 3) == 0.599 else 0"
+  expect: "5"
+  contains: ["4.515 ÷ 3.844 = 1.1745…", "so the ratio is 1.17 × 10⁴: **4** orders of magnitude", "5.98 × 10⁵: **5** orders of magnitude", "**Common mistake:** 6 for Andromeda"]
+- page: worksheets/science/physics/space-scale
+  what: "Example 12: (1 × 10^13 − 9.46 × 10^12) ÷ 9.46 × 10^12 × 100 = 5.708 → 5.7%; ÷ 1 × 10^13 gives 5.4%; 4.24 × 5.4 × 10^11 = 2.29 × 10^12"
+  compute: "(1e13 - 9.46e12) / 9.46e12 * 100 if round((1e13 - 9.46e12) / 1e13 * 100, 1) == 5.4 and round(4.24 * 5.4e11 / 1e12, 2) == 2.29 else 0"
+  fmt: ".3f"
+  expect: "5.708"
+  contains: ["× 100 = 5.708…, a **5.7%** error", "4.24 × 5.4 × 10¹¹ = **2.29 × 10¹² km**", "**Common mistake:** 5.4%"]
+- page: worksheets/science/physics/space-scale
+  what: "Example 13: 4.01104 × 10^13 ÷ 17 = 2.3594 × 10^12 s; ÷ 3.16 × 10^7 = 74 666 → 7.5 × 10^4 years"
+  compute: "'{:,.0f}'.format(4.24 * 9.46e12 / 17 / 3.16e7).replace(',', ' ') if round(4.24 * 9.46e12 / 17 / 1e12, 4) == 2.3594 else 'x'"
+  expect: "74 666"
+  contains: ["= 2.3594 × 10¹² s", "= 74 666, which is **7.5 × 10⁴ years**"]

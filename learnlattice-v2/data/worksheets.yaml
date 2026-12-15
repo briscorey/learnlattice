@@ -575,3 +575,19 @@ skills:
     blurb: "Blocks on a balance, cuboids, measuring cylinders and beakers drawn in colour: density = mass ÷ volume, float or sink, rearranging, kg/m³ and which material is it."
     sample: "60 g ÷ 24 cm³ = 2.5 g/cm³"
     levels: ["Mass ÷ volume, float or sink", "Rearranging, cuboids, displacement", "kg/m³, identify it, other liquids"]
+  # Physics · Space: lands on the Earth and space shelf (data/subject_topics.yaml gen_topics "Space").
+  - id: space-scale
+    title: Scale and distance in space
+    short: "Space scale"
+    status: live
+    subject: science
+    url: /worksheets/science/physics/space-scale/
+    branch: Physics
+    topic: Space
+    icon: planet
+    job: "work out distances in space"
+    grades: "Grades 6–9"
+    tags: ["MYP Sciences Years 1–4", "GCSE Physics (space)", "NGSS MS-ESS1-3"]
+    blurb: "From a model Jupiter on a classroom scale to light from a star 12.5 parsecs away: NASA's planet data, the speed of light, AU, light-years and parsecs, with every answer rounded as the question says."
+    sample: "149.6 million km ÷ 3.00 × 10⁵ km/s = 8.31 min"
+    levels: ["Scale models, scale bars, how many times bigger", "AU, light time, light-years in km, spacecraft speed", "Parsecs, comparing distances, orders of magnitude, rounding error"]

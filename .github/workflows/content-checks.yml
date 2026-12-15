@@ -218,6 +218,9 @@ jobs:
       - name: Speed, distance and time generator tests
         if: always()
         run: node tests/worksheets-speed-distance-time.test.js
+      - name: Scale and distance in space generator tests
+        if: always()
+        run: node tests/worksheets-space-scale.test.js
       - name: Balancing chemical equations generator tests
         if: always()
         run: node tests/worksheets-balancing-equations.test.js
