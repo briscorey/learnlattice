@@ -281,6 +281,10 @@ SKILL_KB['recurring-decimals.js'] = 21;
 // draws Punnett squares and pedigree charts, carries nine real single-gene traits, and reads genotypes (Rr, XRY, IAi), lists
 // of genotypes or blood groups, probabilities, ratios and counts; tests/worksheets-punnett-squares.test.js holds it to 38 KB.
 SKILL_KB['punnett-squares.js'] = 38;
+// percentage-change.js (Grades 7–9) has 13 question kinds over three levels (multipliers, reverse and successive changes,
+// compound growth and depreciation with trial for the rate or the years) and exact BigInt powers for the rounding;
+// tests/worksheets-percentage-change.test.js holds it to 26 KB too.
+SKILL_KB['percentage-change.js'] = 26;
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);

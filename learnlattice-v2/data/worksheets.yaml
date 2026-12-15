@@ -374,6 +374,19 @@ skills:
     blurb: "From 5/6 = 0.8333… to 0.454545… = 5/11 and 0.1666… = 1/6: the remainder that comes back is ringed, and the repeating tails cancel."
     sample: "0.454545… = 5/11"
     levels: ["Terminating or recurring, dot notation", "0.777… and 0.454545… to fractions", "0.1666…, proofs, ordering (usually Extended)"]
+  - id: percentage-change
+    title: Percentage change
+    status: live
+    url: /worksheets/number/percentage-change/
+    branch: Number
+    topic: "Fractions, decimals and percentages"
+    icon: percent-change
+    job: "use multipliers for percentage change"
+    grades: "Grades 7–9"
+    tags: ["MYP Years 2–4", "GCSE", "Common Core 7.RP.A.3, HSF-LE.A.1c"]
+    blurb: "From × 1.15 for a 15% rise to £2,500 at 3% compound interest: before and after bars, reverse percentages and a year-by-year chain."
+    sample: "£240 × 1.15 = £276"
+    levels: ["Multipliers, increase, decrease, % change", "Reverse %, successive changes, profit and loss", "Compound interest, depreciation, trial"]
   # Statistics and probability branch (Grades 6–8): /worksheets/statistics/.
   - id: averages
     title: Mean, median, mode and range
