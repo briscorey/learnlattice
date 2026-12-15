@@ -146,6 +146,9 @@ jobs:
       - name: Percentages generator tests
         if: always()
         run: node tests/worksheets-percentages.test.js
+      - name: Percentage change generator tests
+        if: always()
+        run: node tests/worksheets-percentage-change.test.js
       - name: Ratio generator tests
         if: always()
         run: node tests/worksheets-ratio.test.js

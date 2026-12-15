@@ -269,6 +269,10 @@ SKILL_KB['simultaneous-equations.js'] = 32;
 // question kinds), carries its own readers for terms like 1/(4x^6), log statements and expanded logs, and draws the
 // factor tokens; tests/worksheets-indices-and-logarithms.test.js holds it to 37 KB too (the page's 110 KB JS budget leaves no more).
 SKILL_KB['indices-and-logarithms.js'] = 37;
+// percentage-change.js (Grades 7–9) has 13 question kinds over three levels (multipliers, reverse and successive changes,
+// compound growth and depreciation with trial for the rate or the years) and exact BigInt powers for the rounding;
+// tests/worksheets-percentage-change.test.js holds it to 26 KB too.
+SKILL_KB['percentage-change.js'] = 26;
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);
