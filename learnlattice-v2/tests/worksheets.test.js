@@ -269,6 +269,10 @@ SKILL_KB['simultaneous-equations.js'] = 32;
 // question kinds), carries its own readers for terms like 1/(4x^6), log statements and expanded logs, and draws the
 // factor tokens; tests/worksheets-indices-and-logarithms.test.js holds it to 37 KB too (the page's 110 KB JS budget leaves no more).
 SKILL_KB['indices-and-logarithms.js'] = 37;
+// punnett-squares.js (science, Grades 8–10) covers monohybrid, sex, sex-linked, codominant (roan cattle) and ABO crosses,
+// draws Punnett squares and pedigree charts, carries nine real single-gene traits, and reads genotypes (Rr, XRY, IAi), lists
+// of genotypes or blood groups, probabilities, ratios and counts; tests/worksheets-punnett-squares.test.js holds it to 38 KB.
+SKILL_KB['punnett-squares.js'] = 38;
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);

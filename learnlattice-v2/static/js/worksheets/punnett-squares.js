@@ -298,7 +298,7 @@ const W=(w,mk)=>({w,make:mk}),F2=r=>r.pick(['frac','pct']);
 const ti=(r,big)=>{for(;;){var i=r.int(0,T.length-1);if(big==null||!!T[i].big===!!big) return i;}};
 const pairs=[[0,1],[1,0],[0,2],[2,0],[1,1],[1,2],[2,1]];
 function counts(r,t,rat){ // offspring counts near a 3 : 1 or 1 : 1 ratio (or all dominant: rat 0)
-  var N=T[t].big?r.int(10,60)*10:r.int(8,24)*2,e=T[t].big?r.int(-6,6):r.int(-1,1),R=rat===31?Math.round(N/4)+e:rat===11?N/2+e:0;
+  var N=T[t].big?r.int(10,60)*10:r.int(8,24)*2,e=T[t].big?r.int(-1,1)*r.int(0,Math.round(N*.03)):N<32&&rat===31?0:r.int(-1,1),R=rat===31?Math.round(N/4)+e:rat===11?N/2+e:0;
   return {D:N-R,R};
 }
 const PED=[5,7,8];
