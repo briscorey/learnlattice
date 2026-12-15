@@ -89,7 +89,7 @@ html.dark .wgv-btn--go{color:#141c26}
 .wgv-js [data-at]{opacity:0;transition:opacity .4s ease,transform .55s cubic-bezier(.3,1.5,.5,1)}
 .wgv-js .on{opacity:1}
 .wgv-grow{transform-box:fill-box;transform-origin:0 50%}
-.wgv-js .wgv-grow:not(.on){transform:scaleX(.1)}
+.wgv-js [data-at]:not(.on) .wgv-grow{transform:scaleX(.1)}
 .wgv-js [data-cap]{display:none}
 .wgv-js [data-cap].on{display:inline}
 .wgv-nt *{transition:none!important}
