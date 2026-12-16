@@ -25,6 +25,7 @@
 .rq-tile strong{color:var(--rq-ink);display:block;font-family:'Fraunces',serif;font-size:2.2rem;line-height:1}
 .rq-tile span{font-weight:700;font-size:.92rem}
 .rq-tile.rq-zero{opacity:.5}
+.rq .rq-tile.rq-zero:hover{transform:none}
 .rq-how{border:2px dashed var(--rq-muted);background:var(--rq-deep);border-radius:4px;padding:1rem 1.2rem;margin:1.2rem 0}
 .rq-how h2{margin:0 0 .4rem;font-size:1.25rem}
 .rq-how ol{margin:.2rem 0 .3rem 1.2rem;padding:0}
@@ -124,7 +125,12 @@
 
   <div class="rq-tiles" role="group" aria-label="Groups">
     {{- range $groups }}{{ $k := .key }}{{ $n := 0 }}{{ range $pending }}{{ if eq (partial "review-group.html" .) $k }}{{ $n = add $n 1 }}{{ end }}{{ end }}
-    <a class="rq-tile{{ if not $n }} rq-zero{{ end }}" style="--c:{{ .colour }}" href="#rq-{{ .key }}"><strong>{{ if $n }}{{ $n }}{{ else }}no{{ end }}</strong><span>{{ partial "icon.html" .icon }} {{ .label }}</span></a>
+    {{- /* An empty group has no section below, so its tile is not a link (a link would point at a missing #rq-key). */}}
+    {{- if $n }}
+    <a class="rq-tile" style="--c:{{ .colour }}" href="#rq-{{ .key }}"><strong>{{ $n }}</strong><span>{{ partial "icon.html" .icon }} {{ .label }}</span></a>
+    {{- else }}
+    <span class="rq-tile rq-zero" style="--c:{{ .colour }}"><strong>no</strong><span>{{ partial "icon.html" .icon }} {{ .label }}</span></span>
+    {{- end }}
     {{- end }}
     <a class="rq-tile" style="--c:#16a34a" href="#rq-approved"><strong>{{ $nA }}</strong><span>{{ partial "icon.html" "tick" }} Approved</span></a>
     {{- with site.Data.page_scores }}<a class="rq-tile" style="--c:#be185d" href="#fg"><strong>{{ len .pages }}</strong><span>{{ partial "icon.html" "flag" }} Flagship gap</span></a>{{ end }}
