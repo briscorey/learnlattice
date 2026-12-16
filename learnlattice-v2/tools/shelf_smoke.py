@@ -14,7 +14,8 @@ Loads the subject page (default /subjects/mathematics/) in headless Chromium (Pl
   4. Grade 8 narrows (fewer cards, every card in the open shelf covers Grade 8 or says nothing for Grade 8);
   5. one criterion (maths D, science C) with no topic opens All topics with only Teach and Assess columns, and every
      card there carries that criterion;
-  6. searches find what they should (maths "Pythagoras"; science "forces" and "lab report");
+  6. searches find what they should (maths "Pythagoras"; science "forces", and "lab report" shows the marked lab
+     report as a card or in the "Also see" line);
   7. old links land (maths #assessment, ?type=exemplar#browse, ?topic=number-sense, #fractions, #worked-examples;
      science #worksheets, #labs, #assessment, #physics, ?topic=physics, and #browse-by-discipline opens the
      About text);
@@ -177,7 +178,8 @@ def main(argv):
             pg.fill("#sp-q", word)
             pg.wait_for_timeout(1300)
             if where == "href":
-                hits = pg.evaluate("[...document.querySelectorAll('#sp-all .sp-c')].map(a=>a.getAttribute('href'))")
+                # cards and the "Also see" link line (an alias word such as "lab report" links the marked example)
+                hits = pg.evaluate("[...document.querySelectorAll('#sp-all .sp-c, #sp-all [data-sp-links] a')].map(a=>a.getAttribute('href'))")
             else:
                 hits = pg.evaluate("[...document.querySelectorAll('#sp-all .sp-c b')].map(b=>b.textContent)")
             check(any(re.search(want, h, re.I) for h in hits), "search \"%s\": %d cards, e.g. %s" % (word, len(hits), hits[:2]))

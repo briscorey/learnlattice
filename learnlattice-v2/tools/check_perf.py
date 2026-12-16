@@ -67,10 +67,8 @@ BUDGETS = {
     # js 77 KB (site scripts + shelf-core.js + shelf.js), critical 32 KB. Budgets ~15% above. The shelves render a
     # fixed preview (data/jobs.yaml preview.size per column; the rest is in the fingerprinted pool JSON), so the HTML
     # grows only with new topics or chips, not with each resource; 132 keeps it under the 85% listing note.
-    # One type, two pages: /subjects/science/ joined it on 2026-12-16 (critical CSS sampled on both). Measured then:
-    # maths html 112 KB (critical 35 KB inline: the science page, with no Start here picks yet, shows every shelf on a
-    # plain load, so shelf rules are above the fold), science html 105 KB. Re-run gen_critical_css.py shelf-hub when
-    # the science Start here picks land.
+    # One type, two pages: /subjects/science/ joined it on 2026-12-16 (critical CSS sampled on both). Measured then
+    # (with the science shelf data merged): maths html 112 KB, science 105 KB; critical about 35 KB inline.
     "shelf-hub": dict(html=132 * KB, css=390 * KB, js=90 * KB, critical=37 * KB),
     "resource":  dict(html=200 * KB, css=360 * KB, js=105 * KB, critical=51 * KB),
     # pack and lab critical raised 2026-12 (Dec 2026, geometry/statistics generator batch): regenerating critical CSS
