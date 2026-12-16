@@ -6,6 +6,7 @@ subjects:
   - "Mathematics"
   - "Science"
 math_topic: Algebra
+home: "biology"  # science shelf: no discipline in subjects; disease spread sits with Disease Detectives (shelf data audit, Dec 2026)
 year_levels:
   - "Grade 8"
   - "Grade 9"

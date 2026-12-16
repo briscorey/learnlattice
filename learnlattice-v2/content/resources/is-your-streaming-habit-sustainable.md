@@ -6,6 +6,7 @@ subjects:
   - "Mathematics"
   - "Science"
 math_topic: Statistics
+home: "physics"  # science shelf: no discipline in subjects; an energy-use task, so the Energy chip (shelf data audit, Dec 2026)
 year_levels:
   - "Grade 7"
   - "Grade 8"

@@ -7,7 +7,7 @@
 #   subject_value             the value in a resource's front matter `subjects:` that puts it on this subject
 #   gen_subject               data/worksheets.yaml `subject` (missing there = "maths")
 #   tag_order                 (maths) when a resource has no math_topic, the first of these tags it carries decides
-#   chip_ignore_tags          (maths) tags that never place an item on a subtopic chip (branch, criterion, format)
+#   chip_ignore_tags          tags that never place an item on a subtopic chip (branch, criterion, format)
 #   hero                      (maths) the subject page hero (layouts/subjects/shelf-hub.html): h1, sub (the smaller
 #                             second line of the H1), lead (one line)
 #   subject_featured          the subject page's "Start here" strip (no topic open): one pick per column. Each must be
@@ -24,8 +24,8 @@
 #     lab_prefix              the part of a lab's `topic:` before " · " (content/labs)
 #     gen_branches            data/worksheets.yaml `branch` values
 #     gen_topics              data/worksheets.yaml `topic` values; a topic match wins over a branch match
-#     subtitle                (maths) one line under the tile label: what the topic covers, in teachers' words
-#     old_keys                (maths) older names for the topic that links may still carry: old ?topic= values and
+#     subtitle                one line under the tile label: what the topic covers, in teachers' words
+#     old_keys                older names for the topic that links may still carry: old ?topic= values and
 #                             #fragments on the subject page (the old branch keys and the concept map's topic words). The subject page
 #                             (layouts/subjects/shelf-hub.html) gives each one an anchor on the topic's shelf and maps
 #                             it to the topic in its URL state (static/js/shelf-core.js).
@@ -33,7 +33,9 @@
 #                             (phase 2 data audit, Dec 2026): a maths-first page (never a science-first IDU), a
 #                             Grade 6-8 or 7-9 item where one exists (no Grade 9-10-only generator on a G6-9 shelf),
 #                             reviewed or at page score 80+; the owner approves pages still marked owner_review.
-#     subtopics               (maths) the chips over a topic's shelf, 4-6 per topic. Each chip:
+#                             Science picks follow the same rules (science data audit, Dec 2026), with maths-first
+#                             IDUs never leading a science shelf. tools/check_shelf.py checks both subjects.
+#     subtopics               the chips over a topic's shelf, 4-6 per topic. Each chip:
 #                               key, label    key is what an item's `subtopic:` override names (front matter or data)
 #                               gen_topics    data/worksheets.yaml `topic` values that put a generator on this chip
 #                               match         a case-insensitive RE2 pattern tried on an item's title (and, for
@@ -177,55 +179,104 @@
       "density": "chemistry"
       "gas-pressure": "chemistry"
       "heating-curve": "chemistry"
+    "chip_ignore_tags": ["Science", "Physics", "Chemistry", "Biology", "Mathematics", "Criterion A", "Criterion B",
+                         "Criterion C", "Criterion D", "Assessment", "Annotated Student Work", "Exemplars", "Virtual Lab",
+                         "Lab Activity", "Investigation", "Investigation Pack", "Companion Resource", "Interdisciplinary",
+                         "Cross-Disciplinary", "Real-World Application", "Variables", "Experimental Design",
+                         "Data Processing", "Data Analysis", "Data Collection", "Data", "Observation", "Measurement",
+                         "Graphs", "Statistics", "Statistics & Probability", "Probability", "Algebra", "Number",
+                         "Fractions", "Ratio", "Percentages", "Proportional Reasoning", "Angles",
+                         "Geometry & Trigonometry", "Grade 6", "Grade 7", "Grade 8", "Grade 9", "Revision", "Interactive",
+                         "Models", "Systems Thinking", "Engineering", "Fieldwork", "Sustainability"]
+    # Start here (audited Dec 2026, phase 2 science data audit): one Grade 6-8 pick per column, none a topic's first card.
+    "subject_featured":
+      "teach": "/labs/microscope/"  # Biology, virtual lab, score 100, G6-8: the lab most Grade 6 units start with
+      "practise": "/worksheets/science/chemistry/separating-mixtures/"  # Chemistry, generator, G6-8
+      "assess": "/resources/dead-or-alive-biology-investigation/"  # Biology, Investigation Pack, score 100, G6-8, A+B+D
     "topics":
       - "key": "physics"
         "label": "Physics"
+        "subtitle": "Forces and motion, energy, electricity and magnetism, waves, light and sound"
         "colour": "b-physics"
         "wash": "blue"
         "see_all": ["/subjects/physics/"]
-        "featured":  # proposed — owner to approve (highest page score in topic/column; flagship first)
-          "teach": "/labs/newtons-second-law/"  # proposed — owner to approve (score 100)
-          "practise": "/worksheets/science/physics/density/"  # proposed — owner to approve (score 100)
-          "assess": "/resources/keep-it-hot-insulation-challenge/"  # proposed — owner to approve (score 100)
+        # Featured picks audited Dec 2026 (phase 2 science data audit): science-first, a Grade 6-8 or 7-8 item where one
+        # exists, never Grade 10-only or a Grades 9-10 generator; the owner approves pages still marked owner_review.
+        "featured":
+          "teach": "/labs/electromagnet/"  # virtual lab, score 100, G7-8 (was Newton's second law, G9 only)
+          "practise": "/worksheets/science/physics/speed-distance-time/"  # generator, G6-8, the forces and motion unit
+          "assess": "/resources/keep-it-hot-insulation-challenge/"  # Summative Task, score 100, G6-7, B (owner_review)
+        "subtopics":
+          - {"key": "forces", "label": "Forces and motion", "gen_topics": ["Motion"], "match": 'force|motion|speed|friction|newton|gravity|falling|feather|pendulum|ramp|spring|machine|lift|bridge|egg drop|robot race|bouncing|accelerat|kinematic|body in motion'}
+          - {"key": "energy", "label": "Energy and heat", "match": 'energy|heat|insulat|thermal|hot\b|warm|cold|streaming'}
+          - {"key": "electricity", "label": "Electricity and magnetism", "gen_topics": ["Electricity"], "match": 'electric|circuit|resistance of a wire|ohm|magnet|current|voltage'}
+          - {"key": "waves", "label": "Waves, light and sound", "match": 'wave|light|sound|refract|reflect|shadow|optic|music|noise|oscillo|frequency|aquarium'}
+          - {"key": "density", "label": "Density and pressure", "gen_topics": ["Density"], "match": 'densit|float|sink|pressure|ears pop|bike pump'}
         "disciplines": ["Physics"]
         "lab_prefix": ["Physics"]
         "gen_branches": ["Physics"]
       - "key": "chemistry"
         "label": "Chemistry"
+        "subtitle": "Particles and atoms, mixtures and separation, reactions, acids and alkalis"
         "colour": "b-chemistry"
         "wash": "pink"
         "see_all": ["/subjects/chemistry/"]
-        "featured":  # proposed — owner to approve (highest page score in topic/column; flagship first)
-          "teach": "/labs/rusting/"  # proposed — owner to approve (score 100)
-          "practise": "/worksheets/science/chemistry/atomic-structure/"  # proposed — owner to approve (score 100)
-          "assess": "/resources/camping-stove-fuels-criterion-c/"  # proposed — owner to approve (score 100)
+        "featured":
+          "teach": "/labs/conservation-of-mass/"  # virtual lab, score 100, G7-8 (was What Makes Iron Rust?, G8-9)
+          "practise": "/worksheets/science/chemistry/atomic-structure/"  # generator, G7-9 (Separating mixtures is the subject pick)
+          "assess": "/resources/acids-bases-and-neutralisation-investigation/"  # Investigation Pack, score 100, G6-8, B+C (owner_review)
+        "subtopics":
+          - {"key": "particles", "label": "Particles and states of matter", "match": 'particle|states? of matter|heating curve|ice to steam|melt|boil|diffusion|dissolv|gas pressure|kinetic|densit|sunrise drink'}
+          - {"key": "atoms", "label": "Atoms and the periodic table", "gen_topics": ["Particles and atoms"], "match": 'atom|periodic|element|proton|electron|group 1|flame test|fireworks|\bions?\b'}
+          - {"key": "mixtures", "label": "Mixtures and separation", "gen_topics": ["Separating mixtures"], "match": 'mixture|separat|filter|chromatograph|clean water|water quality|ink\b|who wrote|solution|crystal|distil'}
+          - {"key": "reactions", "label": "Chemical reactions", "gen_topics": ["Reactions"], "match": 'reaction|react|rust|combust|fuel|stove|petrol|conservation of mass|mass go|exotherm|endotherm|cold pack|equation|electroly|plating|splitting water|displacement|candle|metal|chemical change|packaging|classifier'}
+          - {"key": "acids", "label": "Acids and alkalis", "match": 'acid|alkali|\bbases?\b|\bph\b|indicator|neutralis|antacid|indigestion|cabbage|mystery powders'}
         "disciplines": ["Chemistry"]
         "lab_prefix": ["Chemistry"]
         "gen_branches": ["Chemistry"]
       - "key": "biology"
         "label": "Biology"
+        "old_keys": ["ecology"]
+        "subtitle": "Cells, body systems, plants, genetics and evolution, ecosystems"
         "colour": "b-biology"
         "wash": "green"
         "see_all": ["/subjects/biology/", "/subjects/ecology/"]
-        "featured":  # proposed — owner to approve (highest page score in topic/column; flagship first)
-          "teach": "/labs/quadrats/"  # proposed — owner to approve (score 100)
-          "practise": "/worksheets/science/biology/magnification/"  # proposed — owner to approve (score 100)
-          "assess": "/resources/dead-or-alive-biology-investigation/"  # proposed — owner to approve (score 100)
+        "featured":
+          "teach": "/labs/quadrats/"  # virtual lab, score 100, G7-8 (Cells Under the Microscope is the subject pick)
+          "practise": "/worksheets/science/biology/magnification/"  # generator, G7-10 (starts at Grade 7, so allowed)
+          "assess": "/resources/salt-in-the-fields-criterion-d/"  # Summative Task, score 100, G7-8, D (Dead or Alive is the subject pick)
+        "subtopics":
+          - {"key": "cells", "label": "Cells and living things", "gen_topics": ["Cells"], "match": 'cell|microscop|magnif|osmosis|mitosis|alive|living'}
+          - {"key": "body", "label": "Body systems and health", "match": 'body|heart|breath|exercise|nutrition|food tests?|lunchbox|sugar|digest|disease|bacteria|superbug|antibiotic|enzyme|catalase|respiration|yeast|microorganism'}
+          - {"key": "plants", "label": "Plants and photosynthesis", "match": 'plant|photosynth|seed race|seeds after|germinat'}
+          - {"key": "genetics", "label": "Genetics and evolution", "gen_topics": ["Genetics"], "match": 'genet|genome|inherit|punnett|evolution|natural selection|adapt|beaks|moths|parents|\bpea\b'}
+          - {"key": "ecosystems", "label": "Ecosystems", "match": 'ecolog|ecosystem|habitat|food web|population|quadrat|biodivers|decompos|schoolyard|heat island|salt in the fields|human impact|before and after|invisible thread|otters'}
         "disciplines": ["Biology", "Ecology"]
         "lab_prefix": ["Biology"]
         "gen_branches": ["Biology"]
       - "key": "earth-space"
         "label": "Earth and space"
+        "old_keys": ["earth-science", "space-science"]
+        "subtitle": "Rocks, plate tectonics, climate, the solar system, stars"
         "colour": "nb-lab-earth"
         "wash": "amber"
         "see_all": ["/subjects/earth-science/", "/subjects/space-science/"]
-        "featured":  # proposed — owner to approve (highest page score in topic/column; flagship first)
-          "teach": "/labs/moon-phases/"  # proposed — owner to approve (score 100)
-          "practise": "/resources/tectonic-puzzle-game/"  # proposed — owner to approve (score 73)
-          "assess": "/resources/granite-or-basalt-cooling-crystals-challenge/"  # proposed — owner to approve (score 98)
+        "featured":
+          "teach": "/labs/planet-weight/"  # virtual lab, score 94, G6-7 (was Phases of the Moon, G6 only)
+          "practise": "/worksheets/science/physics/space-scale/"  # generator, G6-9 (was Tectonic Puzzle, score 73)
+          "assess": "/resources/granite-or-basalt-cooling-crystals-challenge/"  # Summative Task, score 98, G6-7, B (owner_review)
+        "subtopics":
+          - {"key": "rocks", "label": "Rocks and minerals", "match": 'rock|granite|basalt|crystal|volcano|mineral'}
+          - {"key": "tectonics", "label": "Plate tectonics and earthquakes", "match": 'tecton|earthquake|seafloor|crust|continental|plate'}
+          - {"key": "climate", "label": "Weather and climate", "match": 'climate|season|weather|atmospher'}
+          - {"key": "solar", "label": "Earth, Moon and the solar system", "gen_topics": ["Space"], "match": 'moon|solar system|planet|crater|orbit|satellite|weight|in space'}
+          - {"key": "stars", "label": "Stars and the universe", "match": '\bstars?\b|starlight|light-year|parallax|universe|galax|exoplanet|habitable|life on other'}
         "disciplines": ["Earth Science", "Space Science"]
         "lab_prefix": ["Earth and space"]
         "gen_topics": ["Space"]  # Physics-branch generators with topic "Space" (space-scale) live on this shelf
+    # Not a tile: the science skills items show in the subject page's help strip, not on a shelf. Today (Dec 2026):
+    # Fair tests and variables (/understand/fair-tests/), Processing data (generator) and The Cup Tower 3-Act Task (a
+    # maths-first page with no science discipline, kept here as a measuring and graphing task).
     "buckets":
       - "key": "skills"
         "label": "Science skills"
