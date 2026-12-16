@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
-"""Browser smoke test of the maths subject page on the shelf layout (layouts/subjects/shelf-hub.html).
+"""Browser smoke test of a subject page on the shelf layout (layouts/subjects/shelf-hub.html): maths or science.
 
 Run by hand (or by an agent) against a preview deploy, production or a local build; NOT run in CI:
 
-    python3 tools/shelf_smoke.py https://learnlattice.org [OUT_DIR]
-    python3 -m http.server 8742 -d /tmp/public &  python3 tools/shelf_smoke.py http://localhost:8742
+    python3 tools/shelf_smoke.py https://learnlattice.org [OUT_DIR] [--subject mathematics|science]
+    python3 -m http.server 8742 -d /tmp/public &  python3 tools/shelf_smoke.py http://localhost:8742 --subject science
 
-Loads /subjects/mathematics/ in headless Chromium (Playwright) and checks, failing (exit 1) on any miss:
+Loads the subject page (default /subjects/mathematics/) in headless Chromium (Playwright) and checks, failing
+(exit 1) on any miss (the topic, grade, criterion and search words per subject are in SUBJECTS below):
   1. no console errors or page errors (KaTeX / CDN noise ignored);
-  2. without JavaScript all 5 shelves show, each with cards;
-  3. clicking the Algebra tile opens only that shelf (?topic=algebra), and Back restores the page with no topic;
+  2. without JavaScript every shelf shows, each with cards;
+  3. clicking a tile (Algebra / Chemistry) opens only that shelf (?topic=), and Back restores the page with no topic;
   4. Grade 8 narrows (fewer cards, every card in the open shelf covers Grade 8 or says nothing for Grade 8);
-  5. criterion D with no topic opens All topics with only Teach and Assess columns;
-  6. searching "Pythagoras" finds a Pythagoras card;
-  7. old links land: #assessment and ?type=exemplar#browse open All topics, ?topic=number-sense opens Number;
-  8. at 390 px wide the page has no horizontal overflow;
+  5. one criterion (maths D, science C) with no topic opens All topics with only Teach and Assess columns, and every
+     card there carries that criterion;
+  6. searches find what they should (maths "Pythagoras"; science "forces" and "lab report");
+  7. old links land (maths #assessment, ?type=exemplar#browse, ?topic=number-sense, #fractions, #worked-examples;
+     science #worksheets, #labs, #assessment, #physics, ?topic=physics, and #browse-by-discipline opens the
+     About text);
+  8. at 390 px wide the page has no horizontal overflow, also with a topic open;
   9. a keyboard pass: Tab reaches the search box, a grade button and a topic tile, and Enter on a tile opens it.
-Screenshots (light, dark, phone, nojs, All topics D, Grade 8 Algebra, search) go to OUT_DIR (default
-/tmp/shelf-smoke/): look at them, the checks cannot judge layout.
+Screenshots (light, dark, phone, nojs, All topics by criterion, Grade 8 + a topic, search) go to OUT_DIR (default
+/tmp/shelf-smoke/<subject>/): look at them, the checks cannot judge layout.
 
 Needs: pip install playwright; a Chromium (playwright install chromium) or CHROME=/path/to/chrome.
 """
@@ -25,8 +29,20 @@ import os
 import re
 import sys
 
-PATH = "/subjects/mathematics/"
-TOPICS = 5
+SUBJECTS = {
+    "mathematics": dict(
+        path="/subjects/mathematics/", topics=5, tile="algebra", g8="algebra", crit="D", phone="geometry",
+        searches=[("Pythagoras", r"pythagoras", "b")],
+        old=[("#assessment", "all"), ("?type=exemplar#browse", "all"), ("?topic=number-sense", "number"),
+             ("#fractions", "fractions-ratio"), ("#worked-examples", "all")],
+        exemplars="?type=exemplar#browse", about=None),
+    "science": dict(
+        path="/subjects/science/", topics=4, tile="chemistry", g8="physics", crit="C", phone="biology",
+        searches=[("forces", r"force", "b"), ("lab report", r"lab-report", "href")],
+        old=[("#worksheets", "all"), ("#labs", "all"), ("#assessment", "all"), ("#physics", "physics"),
+             ("?topic=physics", "physics")],
+        exemplars=None, about="#browse-by-discipline"),
+}
 IGNORE = re.compile(r"katex|cdn\.jsdelivr|favicon|net::ERR_|Failed to load resource", re.I)
 
 
@@ -42,13 +58,21 @@ def launch(p):
 
 def main(argv):
     from playwright.sync_api import sync_playwright
-    if len(argv) < 2:
+    argv = list(argv)
+    subject = "mathematics"
+    if "--subject" in argv:
+        i = argv.index("--subject")
+        subject = argv[i + 1] if i + 1 < len(argv) else ""
+        del argv[i:i + 2]
+    if len(argv) < 2 or subject not in SUBJECTS:
         print(__doc__)
         return 2
+    C = SUBJECTS[subject]
+    TOPICS = C["topics"]
     base = argv[1].rstrip("/")
-    out = argv[2] if len(argv) > 2 else "/tmp/shelf-smoke"
+    out = argv[2] if len(argv) > 2 else os.path.join("/tmp/shelf-smoke", subject)
     os.makedirs(out, exist_ok=True)
-    url = base + PATH
+    url = base + C["path"]
     fails, notes = [], []
 
     def check(ok, msg):
@@ -98,25 +122,28 @@ def main(argv):
         shot(pg, "nojs")
         ctx.close()
 
-        # 3. Algebra tile, then Back
-        ctx, pg, errs = open_page("algebra")
-        pg.click(".sp-tiles [data-sp-topic='algebra']")
+        # 3. a tile, then Back
+        T = C["tile"]
+        ctx, pg, errs = open_page("tile")
+        plain = visible_shelves(pg)
+        pg.click(".sp-tiles [data-sp-topic='%s']" % T)
         pg.wait_for_timeout(600)
-        check("topic=algebra" in pg.url and visible_shelves(pg) == ["algebra"],
-              "Algebra tile opens only the Algebra shelf (%s, shelves %s)" % (pg.url[len(base):], visible_shelves(pg)))
+        check("topic=" + T in pg.url and visible_shelves(pg) == [T],
+              "%s tile opens only its shelf (%s, shelves %s)" % (T, pg.url[len(base):], visible_shelves(pg)))
         pg.go_back()
         pg.wait_for_timeout(700)
-        check(sp(pg) == "none" and "topic=" not in pg.url and len(visible_shelves(pg)) == 0,
-              "Back restores the plain page (data-sp=%s, %s)" % (sp(pg), pg.url[len(base):]))
+        check(sp(pg) == "none" and "topic=" not in pg.url and visible_shelves(pg) == plain,
+              "Back restores the plain page (data-sp=%s, %s, shelves %s)" % (sp(pg), pg.url[len(base):], visible_shelves(pg)))
         check(not errs, "tile and Back: no console errors %s" % (errs[:3] if errs else ""))
         ctx.close()
 
-        # 4. Grade 8 + Algebra
-        ctx, pg, errs = open_page("g8", "?topic=algebra")
-        before = pg.evaluate("document.querySelectorAll('#shelf-algebra .sp-c').length")
+        # 4. Grade 8 + a topic
+        G = C["g8"]
+        ctx, pg, errs = open_page("g8", "?topic=" + G)
+        before = pg.evaluate("document.querySelectorAll('#shelf-%s .sp-c').length" % G)
         pg.click("[data-sp-g='8']")
         pg.wait_for_timeout(1200)
-        grades = pg.evaluate("[...document.querySelectorAll('#shelf-algebra .sp-c .sp-m > span:first-child')].map(s=>s.textContent)")
+        grades = pg.evaluate("[...document.querySelectorAll('#shelf-%s .sp-c .sp-m > span:first-child')].map(s=>s.textContent)" % G)
 
         def covers8(t):
             m = re.findall(r"\d+", t)
@@ -124,45 +151,57 @@ def main(argv):
         off = [g for g in grades if not covers8(g)]
         check("grade=8" in pg.url and pg.get_attribute("[data-sp-g='8']", "aria-pressed") == "true",
               "Grade 8 is on (%s)" % pg.url[len(base):])
-        check(grades and not off, "Grade 8 narrows Algebra: %d cards before, %d after, none outside Grade 8 %s" % (
-            before, len(grades), off[:3]))
-        shot(pg, "g8_algebra")
+        check(grades and not off, "Grade 8 narrows %s: %d cards before, %d after, none outside Grade 8 %s" % (
+            G, before, len(grades), off[:3]))
+        shot(pg, "g8_" + G)
         check(not errs, "Grade 8: no console errors %s" % (errs[:3] if errs else ""))
         ctx.close()
 
-        # 5. criterion D, no topic
-        ctx, pg, errs = open_page("crit_d")
-        pg.click("[data-sp-c='D']")
+        # 5. one criterion, no topic
+        K = C["crit"]
+        ctx, pg, errs = open_page("crit")
+        pg.click("[data-sp-c='%s']" % K)
         pg.wait_for_timeout(1200)
         cols = all_cols(pg)
         n = pg.evaluate("document.querySelectorAll('#sp-all .sp-c').length")
-        check(sp(pg) == "all" and n > 0 and sorted(cols) == ["assess", "teach"],
-              "criterion D: All topics (data-sp=%s), %d cards, columns %s" % (sp(pg), n, cols))
-        shot(pg, "all_topics_d")
-        check(not errs, "criterion D: no console errors %s" % (errs[:3] if errs else ""))
+        bad = pg.evaluate("[...document.querySelectorAll('#sp-all .sp-c')].filter(a=>!(a.querySelector('.sp-cr')||{textContent:''}).textContent.includes('%s')).length" % K)
+        check(sp(pg) == "all" and n > 0 and sorted(cols) == ["assess", "teach"] and not bad,
+              "criterion %s: All topics (data-sp=%s), %d cards (%d without %s), columns %s" % (K, sp(pg), n, bad, K, cols))
+        shot(pg, "all_topics_" + K.lower())
+        check(not errs, "criterion %s: no console errors %s" % (K, errs[:3] if errs else ""))
         ctx.close()
 
         # 6. search
-        ctx, pg, errs = open_page("search")
-        pg.fill("#sp-q", "Pythagoras")
-        pg.wait_for_timeout(1300)
-        hits = pg.evaluate("[...document.querySelectorAll('#sp-all .sp-c b')].map(b=>b.textContent)")
-        check(any("pythagoras" in h.lower() for h in hits), "search \"Pythagoras\": %d cards, e.g. %s" % (len(hits), hits[:2]))
-        shot(pg, "search_pythagoras")
-        check(not errs, "search: no console errors %s" % (errs[:3] if errs else ""))
-        ctx.close()
+        for word, want, where in C["searches"]:
+            ctx, pg, errs = open_page("search")
+            pg.fill("#sp-q", word)
+            pg.wait_for_timeout(1300)
+            if where == "href":
+                hits = pg.evaluate("[...document.querySelectorAll('#sp-all .sp-c')].map(a=>a.getAttribute('href'))")
+            else:
+                hits = pg.evaluate("[...document.querySelectorAll('#sp-all .sp-c b')].map(b=>b.textContent)")
+            check(any(re.search(want, h, re.I) for h in hits), "search \"%s\": %d cards, e.g. %s" % (word, len(hits), hits[:2]))
+            shot(pg, "search_" + re.sub(r"\W+", "_", word.lower()))
+            check(not errs, "search %s: no console errors %s" % (word, errs[:3] if errs else ""))
+            ctx.close()
 
         # 7. old links
-        for q, want in (("#assessment", "all"), ("?type=exemplar#browse", "all"), ("?topic=number-sense", "number"),
-                        ("#fractions", "fractions-ratio"), ("#worked-examples", "all")):
+        for q, want in C["old"]:
             ctx, pg, errs = open_page("old", q)
             pg.wait_for_timeout(800)
             extra = ""
-            if "exemplar" in q:
+            if q == C["exemplars"]:
                 n = pg.evaluate("document.querySelectorAll('#sp-all .sp-c').length")
                 extra = ", %d exemplar cards" % n
                 check(n > 0, "old link %s shows exemplars (%d)" % (q, n))
             check(sp(pg) == want and not errs, "old link %s lands (data-sp=%s, want %s%s) %s" % (q, sp(pg), want, extra, errs[:2] if errs else ""))
+            ctx.close()
+
+        if C["about"]:
+            ctx, pg, errs = open_page("about", C["about"])
+            pg.wait_for_timeout(800)
+            ok = pg.evaluate("(e=>!!e&&!!e.closest('details')&&e.closest('details').open&&e.getBoundingClientRect().top<innerHeight)(document.getElementById('%s'))" % C["about"][1:])
+            check(ok and not errs, "old link %s opens the About text at that heading %s" % (C["about"], errs[:2] if errs else ""))
             ctx.close()
 
         # 8. phone
@@ -170,11 +209,11 @@ def main(argv):
         sw = pg.evaluate("document.documentElement.scrollWidth")
         check(sw <= 390, "390 px: no horizontal overflow (scrollWidth %d)" % sw)
         shot(pg, "phone")
-        pg.click(".sp-tiles [data-sp-topic='geometry']")
+        pg.click(".sp-tiles [data-sp-topic='%s']" % C["phone"])
         pg.wait_for_timeout(700)
         sw = pg.evaluate("document.documentElement.scrollWidth")
-        check(sw <= 390, "390 px, Geometry open: no horizontal overflow (scrollWidth %d)" % sw)
-        shot(pg, "phone_geometry", full=False)
+        check(sw <= 390, "390 px, %s open: no horizontal overflow (scrollWidth %d)" % (C["phone"], sw))
+        shot(pg, "phone_" + C["phone"], full=False)
         ctx.close()
 
         # 9. keyboard

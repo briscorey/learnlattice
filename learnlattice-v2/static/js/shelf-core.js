@@ -8,6 +8,10 @@
      cfg.crit    {A: "Knowing", ...}   cfg.types [{k: slug, l: card tag}]   cfg.tiers ["extended"]
      cfg.size    preview cards per column (4)   cfg.cap  teach tools among them (1)   cfg.allCap  cards per cell in
                  the All topics view before "Show more" (6)
+     cfg.key     this subject ("mathematics", "science")   cfg.short  its word in a sentence ("maths", "science")
+     cfg.others  {subject key: {l: label, p: page, s: short}} the other shelf subjects (the "sounds like a science
+                 unit" link)   cfg.stop  extra words the search ignores   cfg.hashes  extra old #fragments, as HASHES
+     (all from data/shelf_pages.yaml; a config without them behaves as the maths page always did)
    Pool items (shelf-hub/pool.html): u t k c g r y s d b x, and f h o m e when true.
 
    URL state: ?topic= &sub= &grade= &crit= &type= &tier= &col= &all= &q=  (serialize() writes them in that order).
@@ -18,7 +22,8 @@
      all    the column shown in full ("See all") in the open topic        a topic shelf opens its phone tab)
      q      the search box
    Old #fragments: #<topic or old name>, #<topic>-<column>, #assessment (Assess), #worksheets (Practise),
-   #worked-examples (worked examples). A URL parameter always wins over a fragment.
+   #worked-examples (worked examples), and cfg.hashes (science: #labs = the virtual labs). A URL parameter always wins
+   over a fragment.
    view(state): "<topic>", "all" (a search, or a filter with no topic) or "none" (Start here). */
 (function (root, factory) {
   var api = factory();
@@ -67,7 +72,10 @@
     var topics = cfg.topics || [], cols = (cfg.cols || []).map(function (c) { return c.k; });
     var grades = (cfg.grades || []).map(Number), hi = Number(cfg.hi || grades[grades.length - 1] || 99);
     var size = cfg.size || 4, cap = cfg.cap == null ? 1 : cfg.cap, allCap = cfg.allCap || 6;
-    var tmap = {}, tby = {}, types = {}, tiers = {};
+    var tmap = {}, tby = {}, types = {}, tiers = {}, hashes = {}, self = cfg.key || '';
+    var stopW = STOP + (cfg.stop || []).join(' ').toLowerCase() + ' ';
+    Object.keys(HASHES).forEach(function (h) { hashes[h] = HASHES[h]; });
+    Object.keys(cfg.hashes || {}).forEach(function (h) { var v = cfg.hashes[h]; if (v && typeof v === 'object') hashes[h] = v; });
     topics.forEach(function (t) { tmap[t.k] = t.k; tby[t.k] = t; (t.old || []).forEach(function (o) { if (!tmap[o]) tmap[o] = t.k; }); });
     (cfg.types || []).forEach(function (t) { types[t.k] = t.l; });
     (cfg.tiers || []).forEach(function (t) { tiers[t] = 1; });
@@ -95,7 +103,7 @@
       s.q = cleanQ(p.q);
       var h = decode(String(hash || '').replace(/^#/, '')).toLowerCase();
       if (h) {
-        var leg = HASHES[h], m = h.match(/^(.+)-(teach|practise|assess)$/);
+        var leg = hashes[h], m = h.match(/^(.+)-(teach|practise|assess)$/);
         if (leg) {
           if (leg.col && !s.col) s.col = leg.col;
           if (leg.type && !s.type) s.type = typeOf(leg.type);
@@ -167,7 +175,7 @@
       aliases = aliases || {};
       var units = aliases.units || {}, wordsA = aliases.words || {};
       var toks = qn.split(' '), used = toks.map(function () { return false; });
-      var targets = [], w = {}, links = [], science = false, matchedKeys = [], aliasWords = [];
+      var targets = [], w = {}, links = [], others = [], matchedKeys = [], aliasWords = [];
       function mark(key) {
         var kt = key.split(' ');
         for (var i = 0; i + kt.length <= toks.length; i++) {
@@ -182,11 +190,13 @@
       Object.keys(wordsA).forEach(function (k) { keys.push({ k: norm(k), w: wordsA[k] }); });
       keys.sort(function (a, b) { return b.k.split(' ').length - a.k.split(' ').length || b.k.length - a.k.length; });
       keys.forEach(function (e) {
+        /* a unit that only points at this very subject is no alias here: the word is searched as text */
+        if (e.u && self && e.u.every(function (t) { return t.subject === self; })) return;
         if (!e.k || !mark(e.k)) return;
         matchedKeys.push(e.k);
         if (e.u) {
-          e.u.forEach(function (t) { if (t.subject) science = true; else targets.push(t); });
-          e.k.split(' ').forEach(function (x) { if (STOP.indexOf(' ' + x + ' ') < 0) aliasWords.push(stem(x)); });
+          e.u.forEach(function (t) { if (t.subject) { if (t.subject !== self && others.indexOf(t.subject) < 0) others.push(t.subject); } else targets.push(t); });
+          e.k.split(' ').forEach(function (x) { if (stopW.indexOf(' ' + x + ' ') < 0) aliasWords.push(stem(x)); });
         }
         if (e.w) {
           if (e.w.column && !w.column) w.column = e.w.column;
@@ -196,7 +206,7 @@
         }
       });
       var rest = [];
-      toks.forEach(function (t, i) { if (!used[i] && STOP.indexOf(' ' + t + ' ') < 0) rest.push(stem(t)); });
+      toks.forEach(function (t, i) { if (!used[i] && stopW.indexOf(' ' + t + ' ') < 0) rest.push(stem(t)); });
       function idx(it) {
         if (!it._w) {
           var ws = {}; words((it.x || '') + ' ' + (it.t || '') + ' ' + (it.y || '')).forEach(function (x) { ws[stem(x)] = 1; ws[x] = 1; });
@@ -213,7 +223,7 @@
         }
         return false;
       }
-      var cand, text = {};
+      var cand, text = {}, science = others.indexOf('science') > -1;
       if (targets.length) {
         cand = pool.filter(function (it) {
           var tx = aliasWords.length && hitAll(it, aliasWords);
@@ -226,13 +236,13 @@
         if (!narrowed.length && targets.length) narrowed = pool.filter(function (it) { return hitAll(it, rest); });
         narrowed.forEach(function (it) { text[it.u] = 1; });
         cand = narrowed;
-      } else if (!targets.length && !w.column && !w.tag && !w.crit && !links.length && !science) {
+      } else if (!targets.length && !w.column && !w.tag && !w.crit && !links.length && !others.length) {
         cand = []; /* only stop words, or nothing an alias knows */
         if (!matchedKeys.length) cand = pool.filter(function (it) { return (it.x || '').indexOf(qn) > -1; });
         cand.forEach(function (it) { text[it.u] = 1; });
       }
       if (w.tag) { var tg = slug(w.tag); cand = cand.filter(function (it) { return slug(it.y) === tg; }); }
-      return { items: cand, text: text, col: w.column || '', crit: w.crit || '', tag: w.tag ? slug(w.tag) : '', links: links, science: science, topics: uniqTopics(targets) };
+      return { items: cand, text: text, col: w.column || '', crit: w.crit || '', tag: w.tag ? slug(w.tag) : '', links: links, science: science, others: others, topics: uniqTopics(targets) };
     }
     function uniqTopics(ts) { var o = []; ts.forEach(function (t) { if (o.indexOf(t.topic) < 0) o.push(t.topic); }); return o; }
 
@@ -244,7 +254,7 @@
       var crit = cleanCrit(s.crit + (sr ? sr.crit : '')), col = s.col || (sr ? sr.col : ''), tag = s.type;
       var set = sr ? sr.items : pool;
       var out = { view: v, topics: {}, counts: {}, perTopic: {}, total: 0, crit: crit, col: col, critNote: !!crit,
-        links: sr ? sr.links : [], science: sr ? sr.science : false, search: sr, grade: s.grade };
+        links: sr ? sr.links : [], science: sr ? sr.science : false, others: sr ? sr.others : [], search: sr, grade: s.grade };
       cols.forEach(function (c) { out.counts[c] = 0; });
       topics.forEach(function (t) { out.perTopic[t.k] = 0; out.topics[t.k] = {}; cols.forEach(function (c) { out.topics[t.k][c] = []; }); });
       set.forEach(function (it) {
@@ -304,7 +314,7 @@
       if (s.grade) f.push('Grade ' + s.grade);
       if (r.crit) f.push((r.crit.length > 1 ? 'Criteria ' : 'Criterion ') + r.crit.split('').join(', '));
       if (s.type) f.push(types[s.type]);
-      if (s.tier) f.push(s.tier.charAt(0).toUpperCase() + s.tier.slice(1) + ' maths');
+      if (s.tier) f.push(s.tier.charAt(0).toUpperCase() + s.tier.slice(1) + ' ' + (cfg.short || 'maths'));
       cols.forEach(function (c) {
         if (r.col && r.view === 'all' && c !== r.col) return;
         if (r.critNote && c === 'practise' && r.view === 'all') return;
@@ -316,7 +326,7 @@
     }
 
     return {
-      cfg: cfg, KEYS: KEYS, LEGACY_TYPES: LEGACY_TYPES, blank: blank, parse: parse, serialize: serialize, fix: fix,
+      cfg: cfg, KEYS: KEYS, LEGACY_TYPES: LEGACY_TYPES, hashes: hashes, blank: blank, parse: parse, serialize: serialize, fix: fix,
       view: view, filtered: filtered, applySaved: applySaved, order: order, preview: preview, search: search,
       results: results, topicCounts: topicCounts, nearest: nearest, status: status, slug: slug, norm: norm, stem: stem,
       size: size, cap: cap, allCap: allCap, topicOf: topicOf

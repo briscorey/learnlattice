@@ -168,6 +168,10 @@
     "page": "/subjects/science/"
     "subject_value": "Science"
     "gen_subject": "science"
+    "hero":  # the subject page hero (layouts/subjects/shelf-hub.html), same shape as the maths one
+      "h1": "MYP Science"
+      "sub": "virtual labs, investigations and marked tasks"
+      "lead": "Labs, lessons, worksheet generators and assessment tasks for physics, chemistry, biology, and earth and space. Pick a topic, or filter by grade and MYP criterion."
     "no_discipline": "skills"
     "lab_overrides":
       "density": "chemistry"

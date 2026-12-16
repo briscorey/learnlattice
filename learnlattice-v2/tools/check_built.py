@@ -85,9 +85,10 @@ what Google, the search box and a teacher actually get.
  25. Fragment links: every internal link with a #fragment (another page's or the same page's, and SVG sprite
      references /icons/...svg#id) points at an id (or <a name>) on the target; ids inside <details> count. Skipped: "#",
      "#top", text fragments (#:~:), and targets that route the hash in JavaScript and say so with a `data-hash-routes`
-     attribute on <body> or a container (/students/help/). Duplicate ids on a page are warnings. The maths page
-     (/subjects/mathematics/) is checked on whichever layout it uses: the shelf layout (head script, one shelf per
-     topic, never hidden, each item once, the old links' anchors) or the old filter hub after a rollback.
+     attribute on <body> or a container (/students/help/). Duplicate ids on a page are warnings. The maths and science
+     pages (/subjects/mathematics/, /subjects/science/) are checked on whichever layout they use: the shelf layout
+     (head script, one shelf per topic, never hidden, each item once, the old links' anchors from
+     data/shelf_pages.yaml) or the old hub after a rollback.
  23. SEO head: no article:*_time or JSON-LD date after today (a scheduled post must not leak into a list page's head),
      no canonical, og:url or sitemap <loc> ending in .html (Cloudflare Pages serves /x.html at /x and redirects the
      .html address), one robots meta tag per page. Self-test: python3 tests/check_seo_head.test.py
@@ -1038,15 +1039,21 @@ def check_listings(pub):
                     fails.append("maths hub counts %s tasks but %s holds %d cards" % (n.group(1), ms.group(1), len(cards)))
             except (OSError, ValueError, KeyError) as e:
                 fails.append("maths hub JSON %s does not load: %s" % (ms.group(1), e))
+    # subject pages on the shelf layout: the pool behind filters, search and "See all" holds every item the tiles count
+    for subj in ("mathematics", "science"):
+        f = os.path.join(pub, "subjects", subj, "index.html")
+        if not os.path.exists(f):
+            continue
+        h = open(f, encoding="utf-8").read()
         sp = re.search(r'data-sp-src="([^"]+)"', h)
-        if sp:  # the shelf layout: the pool behind filters, search and "See all" holds every item the tiles count
+        if sp:
             tiles = [int(n) for n in re.findall(r'<em class="sp-tile-n" data-sp-n>(\d+) resources</em>', h)]
             try:
                 items = json.load(open(os.path.join(pub, sp.group(1).lstrip("/")), encoding="utf-8"))["items"]
                 if not items or len(items) != sum(tiles):
-                    fails.append("maths page tiles count %d items but %s holds %d" % (sum(tiles), sp.group(1), len(items)))
+                    fails.append("%s page tiles count %d items but %s holds %d" % (subj, sum(tiles), sp.group(1), len(items)))
             except (OSError, ValueError, KeyError) as e:
-                fails.append("maths page pool %s does not load: %s" % (sp.group(1), e))
+                fails.append("%s page pool %s does not load: %s" % (subj, sp.group(1), e))
     return fails
 
 
@@ -1275,40 +1282,60 @@ def term_counts(retired):
     return out
 
 
-MATHS_OLD_ANCHORS = ("assessment", "worked-examples", "worksheets", "browse", "start", "maths-labs")
+# Old layouts (the rollback of each subject page): markup the old page must keep. A page on the shelf layout is
+# checked by check_subject_page instead.
+OLD_LAYOUT_MARKS = {
+    "mathematics": ("data-mh-browser", 'data-f="grade"', 'data-f="crit"', 'data-f="type"', 'data-f="topic"', 'id="assessment"', 'id="worked-examples"'),
+    "science": ("subj-labs-wrap", 'id="worksheets"', 'href="/labs/"', 'href="/worksheets/science/"'),
+}
+
+
+def subject_shelf_conf(key, root=None):
+    """(topics [(key, [old keys])], start: has Start here picks, anchors the page must keep) for a subject in
+    data/subject_topics.yaml and data/shelf_pages.yaml (anchors: each `hashes` fragment and each `anchors` id, plus
+    #start when the subject has Start here picks)."""
+    root = root or ROOT
+    data = yaml.safe_load(open(os.path.join(root, "data", "subject_topics.yaml"), encoding="utf-8")) or {}
+    try:
+        pages = yaml.safe_load(open(os.path.join(root, "data", "shelf_pages.yaml"), encoding="utf-8")) or {}
+    except OSError:
+        pages = {}
+    for s in data.get("subjects") or []:
+        if s.get("key") == key:
+            p = pages.get(key) or pages.get("mathematics") or {}
+            start = bool(s.get("subject_featured"))
+            anchors = list((p.get("hashes") or {}).keys()) + list(p.get("anchors") or []) + (["start"] if start else [])
+            return [(t["key"], list(t.get("old_keys") or [])) for t in s.get("topics") or []], start, anchors
+    return [], False, []
 
 
 def maths_topics(root=None):
     """[(key, [old keys])] of the maths topics in data/subject_topics.yaml."""
-    data = yaml.safe_load(open(os.path.join(root or ROOT, "data", "subject_topics.yaml"), encoding="utf-8")) or {}
-    for s in data.get("subjects") or []:
-        if s.get("key") == "mathematics":
-            return [(t["key"], list(t.get("old_keys") or [])) for t in s.get("topics") or []]
-    return []
+    return subject_shelf_conf("mathematics", root)[0]
 
 
-def check_maths_page(html, root=None):
-    """/subjects/mathematics/ on whichever layout it uses. Shelf layout (layouts/subjects/shelf-hub.html, data-sp-root):
-    the head script that sets <html data-sp> before first paint, one shelf per maths topic (id shelf-<key>), never
-    `hidden` in the HTML, each item at most once across the shelves, and the old links' anchors: #assessment,
-    #worked-examples, #worksheets, #browse, #start, #maths-labs, each topic key and old topic name. Old layout
-    (layouts/subjects/mathematics.html, the rollback): the filter browser markup."""
+def check_subject_page(html, key, url, root=None):
+    """A subject page (/subjects/mathematics/, /subjects/science/) on whichever layout it uses. Shelf layout
+    (layouts/subjects/shelf-hub.html, data-sp-root): the head script that sets <html data-sp> before first paint, one
+    shelf per topic (id shelf-<key>), never `hidden` in the HTML, each item at most once across the shelves, and the
+    old links' anchors (data/shelf_pages.yaml `hashes` and `anchors`, #start when there are Start here picks, each topic
+    key and old topic name). Old layout (the rollback): the old page's markup (OLD_LAYOUT_MARKS)."""
     out = []
-    name = "maths page /subjects/mathematics/"
+    name = "%s page %s" % (key, url)
     if "data-sp-root" not in html:
-        for f in ("data-mh-browser", 'data-f="grade"', 'data-f="crit"', 'data-f="type"', 'data-f="topic"', 'id="assessment"', 'id="worked-examples"'):
+        for f in OLD_LAYOUT_MARKS.get(key, ()):
             if f not in html:
                 out.append("%s lacks %s" % (name, f))
         return out
     head = html.split("</head>", 1)[0]
     if 'setAttribute("data-sp"' not in head:
         out.append("%s: the head script that sets <html data-sp> before first paint is missing (partial shelf-hub/head.html)" % name)
-    topics = maths_topics(root)
+    topics, _, anchors = subject_shelf_conf(key, root)
     tags = re.findall(r'<section class="sp-shelf\b[^>]*>', html)
     ids = [re.search(r'\sid="shelf-([^"]+)"', t) for t in tags]
     got = [m.group(1) for m in ids if m]
     if len(tags) != len(topics) or sorted(got) != sorted(k for k, _ in topics):
-        out.append("%s has shelves %s, expected one per maths topic: %s" % (name, got, [k for k, _ in topics]))
+        out.append("%s has shelves %s, expected one per %s topic: %s" % (name, got, key, [k for k, _ in topics]))
     for t in tags:
         if re.search(r"\shidden\b", t):
             out.append("%s: a shelf is hidden in the HTML (%s): never `hidden`, the head CSS hides closed shelves" % (name, t[:80]))
@@ -1320,10 +1347,15 @@ def check_maths_page(html, root=None):
         if n > 1:
             out.append("%s shows %s %d times across the shelves (each item once)" % (name, u, n))
     page_ids = set(re.findall(r'\sid="([^"]+)"', html))
-    for a in list(MATHS_OLD_ANCHORS) + [x for k, old in topics for x in [k] + old]:
+    for a in anchors + [x for k, old in topics for x in [k] + old]:
         if a not in page_ids:
             out.append("%s lacks the anchor #%s (old links land on it)" % (name, a))
     return out
+
+
+def check_maths_page(html, root=None):
+    """/subjects/mathematics/ on whichever layout it uses (check_subject_page)."""
+    return check_subject_page(html, "mathematics", "/subjects/mathematics/", root)
 
 
 # ── 25. fragment links ───────────────────────────────────────────────────────
@@ -1413,8 +1445,10 @@ def check_navigation(pub, params):
         m = re.search(r'subj-card-count">0 resources|subj-hero-count">0<', html)
         if m:
             fails.append("subject hub %s shows a zero count (%s)" % (url, m.group(0)))
-    # maths page: the shelf layout or (after a rollback) the old filter hub
+    # maths and science pages: the shelf layout or (after a rollback) the old hub
     fails.extend(check_maths_page(page("/subjects/mathematics/") or ""))
+    # science page: the shelf layout or (after a rollback) the old science hub
+    fails.extend(check_subject_page(page("/subjects/science/") or "", "science", "/subjects/science/"))
     for b in ("number-sense", "fractions", "algebra", "geometry", "statistics"):
         html = page("/subjects/%s/" % b) or ""
         for f in ('data-f="crit"', 'data-f="type"', 'data-f="grade"'):

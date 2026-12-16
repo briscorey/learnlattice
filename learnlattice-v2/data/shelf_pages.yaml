@@ -1,0 +1,113 @@
+# The words and links of each subject page on the shelf layout (layouts/subjects/shelf-hub.html), per subject key in
+# data/subject_topics.yaml. The shelves themselves (topics, chips, featured, Start here, hero) live in
+# data/subject_topics.yaml; columns in data/jobs.yaml. A subject with no entry here gets the maths wording.
+#
+#   short         the subject in a sentence ("Free MYP maths", "Search maths resources")
+#   placeholder   the search box hint
+#   crit          finder chip words after the letter (keep them short: they sit on one row)
+#   crit_links    where each criterion chip goes without JavaScript (the subject's own criterion guide)
+#   col_sub       (optional) a column's one line under its heading, instead of data/jobs.yaml `sub`
+#   labs_line     (optional) the label of the Teach column line that lists a topic's other virtual labs
+#   about         the summary line of the About <details> (the page's own _index.md text)
+#   stop          (optional) extra words the search ignores (the subject's own name)
+#   hashes        old #fragments that open the All topics view: fragment -> {col} or {type} (a card tag slug).
+#                 Each gets an anchor in the All topics section (tools/check_built.py checks they exist).
+#   anchors       other ids the page must keep for old links (check_built); the finder is #browse
+#   words_drop    (optional) data/unit_aliases.yaml `words` that do not apply on this page (the other subject's
+#                 criterion names)
+#   words         (optional) extra search words for this page only, same shape as data/unit_aliases.yaml `words`
+#   link_map      (optional) alias link lines -> this subject's page (the maths criterion guides -> the science ones)
+#   help          the "MYP help and planning" strip: three cards, each {title, tone: a | p | m, items}. An item is
+#                 {url, label, note} (note: markdown, one line) or {id, label, note} (no link, an anchor), or
+#                 {bucket: <key>} = every item of that data/subject_topics.yaml bucket (science skills), as links.
+#                 A url with {L} is the criterion letter, lower case; {crit: true} expands to the four criteria.
+# Every key and value is quoted: YAML reads bare n / y / no / yes / on / off as true or false.
+"mathematics":
+  "short": "maths"
+  "placeholder": "fractions, Pythagoras, rubric…"
+  "crit": {"A": "Knowing", "B": "Patterns", "C": "Communicating", "D": "Real-life"}
+  "crit_links": {"A": "/assessment/criterion-a/", "B": "/assessment/criterion-b/", "C": "/assessment/criterion-c/", "D": "/assessment/criterion-d/"}
+  "crit_notes": {"A": "knowing and understanding", "B": "investigating patterns", "C": "communicating", "D": "applying maths in real-life contexts"}
+  "about": "How the collection works, MYP criteria and EAL support"
+  "hashes":
+    "assessment": {"col": "assess"}
+    "worksheets": {"col": "practise"}
+    "worked-examples": {"type": "worked-example"}
+  "anchors": ["browse", "start", "maths-labs"]
+  "help":
+    - "title": "Assessment"
+      "tone": "a"
+      "items":
+        - {"crit": true}
+        - {"url": "/assessment/", "label": "Assessment toolkit", "note": "packs, exemplars, report comments"}
+        - {"url": "/free-rubric-pack/", "label": "Free rubric pack"}
+    - "title": "Planning"
+      "tone": "p"
+      "items":
+        - {"url": "/unit-planning/", "label": "Unit planning"}
+        - {"url": "/sequences/", "label": "Teaching sequences", "note": "including the [full algebra unit](/sequences/algebra-unit/)"}
+        - {"url": "/year-levels/", "label": "Year levels", "note": "everything for one grade"}
+        - {"url": "/concept-map/", "label": "Concept map"}
+    - "title": "Also useful"
+      "tone": "m"
+      "items":
+        - {"url": "/worksheets/", "label": "Worksheet generators", "note": "every maths generator in one place"}
+        - {"url": "/eal/", "label": "EAL hub", "note": "word pages and a model [maths justification](/eal/writing-guides/#wg-justify)"}
+        - {"url": "/assessment/comments/", "label": "Report comment bank"}
+        - {"id": "maths-labs", "label": "Maths Labs", "note": "coming in 2027: conjecture, test, generalise, justify"}
+
+"science":
+  "short": "science"
+  "placeholder": "forces, cells, lab report…"
+  "crit": {"A": "Knowing", "B": "Inquiring and designing", "C": "Processing and evaluating", "D": "Reflecting"}
+  "crit_links": {"A": "/blog/myp-science-criterion-a-complete-guide/", "B": "/blog/myp-science-criterion-b-complete-guide/", "C": "/blog/myp-science-criterion-c-complete-guide/", "D": "/blog/myp-science-criterion-d-complete-guide/"}
+  "crit_notes": {"A": "knowing and understanding", "B": "inquiring and designing", "C": "processing and evaluating", "D": "reflecting on the impacts of science"}
+  "col_sub":
+    "teach": "lessons, investigations, virtual labs and worked examples"
+    "assess": "summatives, criterion tasks, investigation packs and exemplars"
+  "labs_line": "Virtual labs"
+  "about": "How the collection works, MYP sciences criteria and EAL support"
+  "stop": ["science", "sciences"]
+  "hashes":
+    "assessment": {"col": "assess"}
+    "worksheets": {"col": "practise"}
+    "worked-examples": {"type": "worked-example"}
+    "labs": {"type": "lab"}
+  "anchors": ["browse"]
+  "words_drop": ["investigating patterns", "communicating", "real-life", "applying mathematics in real-life contexts"]
+  "words":
+    "inquiring and designing": {"crit": "B"}
+    "processing and evaluating": {"crit": "C"}
+    "reflecting on the impacts of science": {"crit": "D"}
+    "virtual lab": {"column": "teach", "tag": "lab"}
+    "virtual labs": {"column": "teach", "tag": "lab"}
+  "link_map":
+    "/assessment/criterion-a/": "/blog/myp-science-criterion-a-complete-guide/"
+    "/assessment/criterion-b/": "/blog/myp-science-criterion-b-complete-guide/"
+    "/assessment/criterion-c/": "/blog/myp-science-criterion-c-complete-guide/"
+    "/assessment/criterion-d/": "/blog/myp-science-criterion-d-complete-guide/"
+  "help":
+    - "title": "Assessment"
+      "tone": "a"
+      "items":
+        - {"crit": true}
+        - {"url": "/assessment/myp-science-assessment-tasks/", "label": "Science assessment tasks", "note": "Criterion B, C and D tasks built on the virtual labs"}
+        - {"url": "/resources/criterion-c-exemplar-lab-report/", "label": "Marked lab report", "note": "what level 7 looks like in Criterion C"}
+        - {"url": "/students/command-terms/", "label": "Command term trainer", "note": "describe, explain, evaluate and the rest"}
+        - {"url": "/assessment/", "label": "Assessment toolkit", "note": "level ladders, exemplars, report comments"}
+        - {"url": "/free-rubric-pack/", "label": "Free rubric pack"}
+    - "title": "Labs and science skills"
+      "tone": "m"
+      "items":
+        - {"url": "/labs/", "label": "All virtual labs", "note": "run the experiment, graph your own results"}
+        - {"url": "/worksheets/science/", "label": "Science worksheet generators", "note": "physics, chemistry, biology and skills"}
+        - {"bucket": "skills"}
+        - {"url": "/understand/", "label": "Understand It explainers", "note": "interactive, for maths and science"}
+    - "title": "Planning and support"
+      "tone": "p"
+      "items":
+        - {"url": "/unit-planning/", "label": "Unit planning"}
+        - {"url": "/year-levels/", "label": "Year levels", "note": "everything for one grade"}
+        - {"url": "/blog/five-myp-science-investigations/", "label": "Five investigations to run this week", "note": "for teachers new to MYP science"}
+        - {"url": "/eal/", "label": "EAL hub", "note": "word pages and [model lab reports](/eal/writing-guides/)"}
+        - {"url": "/assessment/comments/", "label": "Report comment bank"}

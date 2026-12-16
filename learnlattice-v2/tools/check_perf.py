@@ -408,7 +408,8 @@ def main(argv):
     for path, must in (("/css/*", "immutable"), ("/js/*", "immutable"), ("/fonts/*", "immutable"), ("/icons/v/*", "immutable"),
                        ("/art/*", "immutable"), ("/eal/data/*", "immutable"), ("/browse/cards.*.json", "immutable"),
                        ("/subjects/mathematics/tasks.*.json", "immutable"),
-                       ("/subjects/mathematics/shelf.*.json", "immutable"), ("/*", "stale-while-revalidate")):
+                       ("/subjects/mathematics/shelf.*.json", "immutable"), ("/subjects/science/shelf.*.json", "immutable"),
+                       ("/*", "stale-while-revalidate")):
         block = re.search(r"^%s\n((?:[ \t]+.*\n?)+)" % re.escape(path), hdr, re.M)
         if not block or must not in block.group(1):
             errors.append("static/_headers: %s must keep a Cache-Control with %s" % (path, must))

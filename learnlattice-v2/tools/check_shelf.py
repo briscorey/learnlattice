@@ -24,9 +24,12 @@ Fails when:
      page that is not built;
  10. an item has an empty short title, or the default preview of a topic column holds more than `preview.tool_cap`
      teach tools or more than `preview.size` cards.
- 11. a subject page on the shelf layout (data-sp-root; today /subjects/mathematics/) shows an item twice across its
-     shelves, has a topic column with neither a card nor the empty line, links a "See all" or topic page that is not
-     built, or its fingerprinted pool JSON (data-sp-src) does not hold exactly that subject's items on the review page.
+ 11. a subject page on the shelf layout (data-sp-root; today /subjects/mathematics/ and /subjects/science/) shows an
+     item twice across its shelves, has a topic column with neither a card nor the empty line, links a "See all" or
+     topic page that is not built, does not link a bucket item (science skills, listed in the help strip), or its
+     fingerprinted pool JSON (data-sp-src) does not hold exactly that subject's shelf items on the review page;
+ 12. data/shelf_pages.yaml (the subject pages' own words) names an unknown subject, column, card tag or criterion,
+     links a page that is not built, or a help strip bucket that is not a bucket of that subject.
 Then prints the gap list (empty and thin cells, worst first) and the short titles still over 60 characters, which
 never fail the check.
 
@@ -376,8 +379,14 @@ def check_subject_pages(data, pub):
             for link in set(re.findall(r'<a (?:class="sp-more" )?href="(/[^"#?]*)"', body)):
                 if not os.path.exists(os.path.join(pub, link.strip("/"), "index.html")) and not os.path.isfile(os.path.join(pub, link.lstrip("/"))):
                     out.append("shelf: %s %s shelf links %s, which is not built" % (url, key, link))
-        if len(bodies) != len([t for t in s.get("topics") or []]):
-            out.append("shelf: %s renders %d shelves for %d topics" % (url, len(bodies), len(s.get("topics") or [])))
+        shelf_topics = [t for t in s.get("topics") or [] if not t.get("bucket")]
+        buckets = {t.get("key") for t in s.get("topics") or [] if t.get("bucket")}
+        if len(bodies) != len(shelf_topics):
+            out.append("shelf: %s renders %d shelves for %d topics" % (url, len(bodies), len(shelf_topics)))
+        # bucket items (science skills) are no shelf: the help strip links each one
+        for i in data.get("items") or []:
+            if i.get("subject") == s.get("key") and i.get("topic") in buckets and 'href="%s"' % i.get("url") not in html:
+                out.append("shelf: %s does not link %s (a %s item: the help strip lists them)" % (url, i.get("url"), i.get("topic")))
         for u, n in sorted(seen.items()):
             if n > 1:
                 out.append("shelf: %s shows %s %d times across its shelves (each item once)" % (url, u, n))
@@ -391,7 +400,7 @@ def check_subject_pages(data, pub):
             out.append("shelf: %s pool %s does not load: %s" % (url, src.group(1), e))
             continue
         a = sorted(i.get("u") for i in pool.get("items") or [])
-        b = sorted(i.get("url") for i in data.get("items") or [] if i.get("subject") == s.get("key"))
+        b = sorted(i.get("url") for i in data.get("items") or [] if i.get("subject") == s.get("key") and i.get("topic") not in buckets)
         if a != b:
             out.append("shelf: %s pool %s differs from the review page: %d only in the pool (%s), %d only on the review page (%s)" % (
                 url, src.group(1), len(set(a) - set(b)), ", ".join(sorted(set(a) - set(b))[:3]),
@@ -399,6 +408,64 @@ def check_subject_pages(data, pub):
         if len(a) != len(set(a)):
             out.append("shelf: %s pool %s lists an item twice" % (url, src.group(1)))
     return out, done
+
+
+def check_shelf_pages(data, root=ROOT, pub=None):
+    """Rule 12: data/shelf_pages.yaml points at things that exist."""
+    path = os.path.join(root, "data", "shelf_pages.yaml")
+    if not os.path.exists(path):
+        return []
+    sp = load_yaml(path) or {}
+    out = []
+    subjects = {s["key"]: s for s in data.get("subjects") or []}
+    cols = set(data.get("columns") or [])
+    tags = set(data.get("tags") or [])
+
+    def page_ok(url):
+        if pub is None:
+            return True
+        url = url.split("#", 1)[0]
+        return os.path.exists(os.path.join(pub, url.strip("/"), "index.html"))
+
+    for key, p in sorted(sp.items()):
+        if key not in subjects:
+            out.append("shelf: data/shelf_pages.yaml names unknown subject %r" % key)
+            continue
+        buckets = {t.get("key") for t in subjects[key].get("topics") or [] if t.get("bucket")}
+        for c in (p.get("col_sub") or {}):
+            if c not in cols:
+                out.append("shelf: shelf_pages %s col_sub names unknown column %r" % (key, c))
+        for l, u in sorted((p.get("crit_links") or {}).items()):
+            if l not in ("A", "B", "C", "D"):
+                out.append("shelf: shelf_pages %s crit_links names unknown criterion %r" % (key, l))
+            elif not page_ok(u):
+                out.append("shelf: shelf_pages %s criterion %s links %s, which is not built" % (key, l, u))
+        for h, t in sorted((p.get("hashes") or {}).items()):
+            if "col" in t and t["col"] not in cols:
+                out.append("shelf: shelf_pages %s #%s opens unknown column %r" % (key, h, t["col"]))
+            if "type" in t and t["type"] not in {re.sub(r"[^a-z0-9]+", "-", x.lower()).strip("-") for x in tags}:
+                out.append("shelf: shelf_pages %s #%s filters unknown card tag %r" % (key, h, t["type"]))
+        for w, t in sorted((p.get("words") or {}).items()):
+            if "column" in t and t["column"] not in cols:
+                out.append("shelf: shelf_pages %s word %r: unknown column %r" % (key, w, t["column"]))
+            if "tag" in t and t["tag"] not in tags:
+                out.append("shelf: shelf_pages %s word %r: unknown card tag %r" % (key, w, t["tag"]))
+            if "crit" in t and t["crit"] not in ("A", "B", "C", "D"):
+                out.append("shelf: shelf_pages %s word %r: unknown criterion %r" % (key, w, t["crit"]))
+            for u in t.get("links") or []:
+                if not page_ok(u):
+                    out.append("shelf: shelf_pages %s word %r links %s, which is not built" % (key, w, u))
+        for a, b in sorted((p.get("link_map") or {}).items()):
+            if not page_ok(b):
+                out.append("shelf: shelf_pages %s link_map sends %s to %s, which is not built" % (key, a, b))
+        for card in p.get("help") or []:
+            for it in card.get("items") or []:
+                if it.get("bucket") and it["bucket"] not in buckets:
+                    out.append("shelf: shelf_pages %s help lists unknown bucket %r" % (key, it["bucket"]))
+                for u in [it.get("url")] + re.findall(r"\]\((/[^)]*)\)", str(it.get("note") or "")):
+                    if u and not page_ok(u):
+                        out.append("shelf: shelf_pages %s help links %s, which is not built" % (key, u))
+    return out
 
 
 def long_titles(data):
@@ -433,6 +500,7 @@ def main(argv):
         print("check_shelf: FAIL\n  %s does not decode: %s" % (path, e))
         return 1
     fails = check_items(data, root=ROOT) + check_aliases(data, root=ROOT, pub=pub) + check_private(pub)
+    fails += check_shelf_pages(data, root=ROOT, pub=pub)
     page_fails, pages = check_subject_pages(data, pub)
     fails += page_fails
     if "-q" not in argv:
