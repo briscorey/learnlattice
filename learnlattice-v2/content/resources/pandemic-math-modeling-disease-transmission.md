@@ -38,7 +38,6 @@ global-contexts:
 statement_of_inquiry: "Mathematical models of change reveal patterns that intuition cannot detect, empowering communities to act before it is too late."
 difficulty: "exceeding"
 tier: "extended"
-flagship: true
 download_url: ""
 download_label: "Investigation Pack"
 duration: "2–3 lessons"

@@ -35,7 +35,6 @@ global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Understanding the patterns within local systems empowers communities to design more equitable environments."
 difficulty: "meeting"
-flagship: true
 download_url: ""
 download_label: "Investigation Pack"
 duration: "2–3 lessons"
