@@ -14,6 +14,10 @@
 # Never `job:` (data/worksheets.yaml already uses `job` for the teacher phrase on generators).
 #
 # Every key and value is quoted: YAML reads bare n / y / no / yes / on / off as true or false.
+# preview: the default (no grade chosen) top of each topic column on a subject page: `size` cards, of which at most
+#          `tool_cap` are teach tools (data/teach_tools.yaml). collect.html marks them (`preview_slot`).
+"preview": {"size": 4, "tool_cap": 1}
+
 "columns":
   - {"key": "teach", "label": "Teach it"}
   - {"key": "practise", "label": "Practise it"}
