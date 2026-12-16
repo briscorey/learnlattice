@@ -11,18 +11,32 @@
   A page tagged Mathematics AND Science (or a discipline) is placed once on EACH subject, flagged multi_subject.
   Front matter overrides: `shelf:` (column) and `home:` (topic key); data entries may carry the same two fields.
 
-  Returns a slice of dicts, sorted by subject, topic, column, then rank (featured, flagship, page score, newest,
-  title). Each item:
-    subject topic column tag type title url grades criteria flagship featured score date source
-    alt_topics (the other topics a multi-topic page could live on)  rank (sort key)
+  Shelf order (phase 2, Dec 2026; the old front matter `flagship` label no longer ranks anything):
+    featured (data/subject_topics.yaml) → grade match (at RENDER time: the collector knows no grade) → page score
+    (data/page_scores.yaml; teach tools: `score` in data/teach_tools.yaml; else 50) → front matter `date`, newest
+    first (generators: their content page's date; teach tools: `date` in data/teach_tools.yaml; NOT git lastmod)
+    → title.
+  `rank` is that key without the grade step; `rank_tail` is `rank` without the featured step, so a template sorts
+  by featured, then its own grade match, then rank_tail.
+  Default preview (no grade chosen): the first `preview.size` items of each topic and column (data/jobs.yaml), with
+  at most `preview.tool_cap` teach tools among them; a tool past the cap gives its slot to the next item.
+  `preview_slot` (1..size, 0 = not in the preview) records it; a grade view applies the same cap.
+
+  Returns a slice of dicts, sorted by subject, topic, column, then rank. Each item:
+    subject topic column tag type title short_title url grades criteria flagship featured start_here score date
+    source subtopics (chip keys it matches, data/subject_topics.yaml `subtopics`) subtopic (the first; "" none)
+    alt_topics (the other topics a multi-topic page could live on)  rank rank_tail (sort keys)  preview_slot
     flags: multi_topic multi_subject no_grade inferred_grade override grade10_only no_discipline lab_override
            warmup unmapped_type unmapped_topic
+  Overrides for a chip: front matter (or data entry) `subtopic: <chip key>` puts the item on that one chip.
   ONE return, at the end.
 */ -}}
 {{- $J := site.Data.jobs -}}
 {{- $ST := site.Data.subject_topics.subjects -}}
 {{- $live := slice }}{{ range partial "grades/list.html" "live" }}{{ $live = $live | append (int .num) }}{{ end -}}
 {{- $scores := dict }}{{ range site.Data.page_scores.pages }}{{ $scores = merge $scores (dict (printf "/%s/" .page) .score) }}{{ end -}}
+{{- $prev := site.Data.jobs.preview | default dict -}}
+{{- $pSize := int ($prev.size | default 4) }}{{ $pTools := int ($prev.tool_cap | default 1) -}}
 {{- $colIdx := dict }}{{ range $i, $c := $J.columns }}{{ $colIdx = merge $colIdx (dict $c.key $i) }}{{ end -}}
 {{- $keep := site.Params.maths_games_keep | default slice -}}
 {{- $res := partialCached "resources-live.html" site "live" -}}
@@ -47,6 +61,7 @@
     {{- range $t.gen_topics }}{{ $byGT = merge $byGT (dict (lower .) $t.key) }}{{ end -}}
   {{- end -}}
   {{- $raw := slice -}}
+  {{- $noChip := slice }}{{ range ($S.chip_ignore_tags | default slice) }}{{ $noChip = $noChip | append (lower .) }}{{ end -}}
 
   {{- /* 1. resources */ -}}
   {{- range $res -}}
@@ -81,7 +96,8 @@
         {{- $raw = $raw | append (dict
             "src" "resource" "title" $p.Title "url" $p.RelPermalink "type" $type "jobkey" $type "jobset" "types"
             "cands" (uniq $cands) "grades" (partial "shelf/grades.html" $p) "inferred" false
-            "criteria" (sort (uniq $crit)) "flagship" (eq $p.Params.flagship true) "date" $p.Lastmod
+            "criteria" (sort (uniq $crit)) "flagship" (eq $p.Params.flagship true) "date" $p.Date "dscore" 50
+            "words" (delimit (partial "shelf/chip-words.html" (dict "tags" $p.Params.tags "skip" $noChip)) " ") "subtopic" ($p.Params.subtopic | default "")
             "shelf" ($p.Params.shelf | default "") "home" ($p.Params.home | default "")
             "multi_subject" (and $hasM $hasS) "no_discipline" $noDisc "lab_override" false "warmup" (in $keep $slug)) -}}
       {{- end -}}
@@ -99,7 +115,8 @@
         {{- $raw = $raw | append (dict
             "src" "lab" "title" .Title "url" .RelPermalink "type" "Virtual lab" "jobkey" "lab" "jobset" "kinds"
             "cands" (cond (ne $k "") (slice $k) slice) "grades" (partial "shelf/grades.html" .) "inferred" false
-            "criteria" slice "flagship" (eq .Params.flagship true) "date" .Lastmod
+            "criteria" slice "flagship" (eq .Params.flagship true) "date" .Date "dscore" 50
+            "words" (delimit (partial "shelf/chip-words.html" (dict "tags" .Params.tags "skip" $noChip)) " ") "subtopic" (.Params.subtopic | default "")
             "shelf" (.Params.shelf | default "") "home" (.Params.home | default "")
             "multi_subject" false "no_discipline" false "lab_override" (ne $ov "") "warmup" false) -}}
       {{- end -}}
@@ -111,11 +128,13 @@
     {{- if eq (.subject | default "maths") $S.gen_subject -}}
       {{- $k := index $byGT (lower (.topic | default "")) | default (index $byGB (lower (.branch | default "")) | default "") -}}
       {{- $pg := site.GetPage (strings.TrimSuffix "/" .url) -}}
-      {{- $date := time "2000-01-01" }}{{ with $pg }}{{ $date = .Lastmod }}{{ end -}}
+      {{- $date := time "2000-01-01" }}{{ with $pg }}{{ $date = .Date }}{{ end -}}
       {{- $raw = $raw | append (dict
           "src" "generator" "title" .title "url" .url "type" "Worksheet generator" "jobkey" "generator" "jobset" "kinds"
           "cands" (cond (ne $k "") (slice $k) slice) "grades" (partial "shelf/grades.html" .) "inferred" false
-          "criteria" slice "flagship" false "date" $date "shelf" (.shelf | default "") "home" (.home | default "")
+          "criteria" slice "flagship" false "date" $date "dscore" 50 "subtopic" (.subtopic | default "")
+          "words" "" "gtopic" (.topic | default "")
+          "shelf" (.shelf | default "") "home" (.home | default "")
           "multi_subject" false "no_discipline" false "lab_override" false "warmup" false) -}}
     {{- end -}}
   {{- end -}}
@@ -124,11 +143,12 @@
   {{- range $tools -}}
     {{- if eq .subject $S.key -}}
       {{- $pg := "" }}{{ if hasSuffix .url "/" }}{{ $pg = site.GetPage (strings.TrimSuffix "/" .url) }}{{ end -}}
-      {{- $date := time "2000-01-01" }}{{ with $pg }}{{ $date = .Lastmod }}{{ end -}}
+      {{- $date := time "2000-01-01" }}{{ with $pg }}{{ $date = .Date }}{{ end }}{{ with .date }}{{ $date = time . }}{{ end -}}
       {{- $raw = $raw | append (dict
           "src" "tool" "title" .title "url" .url "type" (cond (eq .kind "worked-example") "Worked example" (cond (eq .kind "understand") "Understand explainer" "Interactive explainer")) "jobkey" .kind "jobset" "kinds"
           "cands" (cond (isset . "topic") (slice .topic) slice) "grades" (partial "shelf/grades.html" (dict "grades" .grades)) "inferred" (eq .grades_inferred true)
-          "criteria" slice "flagship" false "date" $date "shelf" (.shelf | default "") "home" (.home | default "")
+          "criteria" slice "flagship" false "date" $date "dscore" (.score | default 50) "subtopic" (.subtopic | default "")
+          "words" "" "shelf" (.shelf | default "") "home" (.home | default "")
           "multi_subject" false "no_discipline" false "lab_override" false "warmup" false) -}}
     {{- end -}}
   {{- end -}}
@@ -145,21 +165,51 @@
     {{- $alt := slice }}{{ range $r.cands }}{{ if ne . $topic }}{{ $alt = $alt | append . }}{{ end }}{{ end -}}
     {{- $okTopic := isset $tByKey $topic -}}
     {{- $tEntry := cond $okTopic (index $tByKey $topic) dict -}}
-    {{- $score := index $scores $r.url | default 50 -}}
+    {{- $score := index $scores $r.url | default $r.dscore -}}
     {{- $featured := and $okTopic (ne $col "") (eq (index ($tEntry.featured | default dict) $col | default "") $r.url) -}}
+    {{- $startHere := and $okTopic (ne $col "") (eq (index ($S.subject_featured | default dict) $col | default "") $r.url) -}}
+    {{- /* subtopic chips: an override names one chip; else every chip whose gen_topics holds the generator topic or
+           whose `match` (a case-insensitive RE2 pattern) hits the title or, for resources and labs, the tags minus the
+           subject's `chip_ignore_tags` (branch, criterion and format tags that say nothing about a subtopic; generator
+           tags are curriculum codes, so a generator matches on its title and its `topic` via gen_topics) */ -}}
+    {{- $chips := slice -}}
+    {{- $text := lower (printf "%s %s" $r.title ($r.words | default "")) -}}
+    {{- range ($tEntry.subtopics | default slice) -}}
+      {{- if $r.subtopic -}}{{ if eq .key $r.subtopic }}{{ $chips = $chips | append .key }}{{ end -}}
+      {{- else if or (and $r.gtopic (in (.gen_topics | default slice) ($r.gtopic | default ""))) (and .match (findRE (printf "(?i)%s" .match) $text 1)) -}}
+        {{- $chips = $chips | append .key -}}
+      {{- end -}}
+    {{- end -}}
     {{- $liveG := intersect $r.grades $live -}}
     {{- $flags := dict
         "multi_topic" (gt (len $alt) 0) "multi_subject" $r.multi_subject "no_grade" (eq (len $r.grades) 0)
         "inferred_grade" $r.inferred "override" $override "grade10_only" (and (gt (len $r.grades) 0) (eq (len $liveG) 0))
         "no_discipline" $r.no_discipline "lab_override" $r.lab_override "warmup" $r.warmup
         "unmapped_type" (eq $col "") "unmapped_topic" (not $okTopic) -}}
-    {{- $rank := printf "%d%d|%03d|%010d|%s" (cond $featured 0 1) (cond $r.flagship 0 1) (sub 100 (int $score)) (sub 9999999999 $r.date.Unix) (lower $r.title) -}}
+    {{- $tail := printf "%03d|%010d|%s" (sub 100 (int $score)) (sub 9999999999 $r.date.Unix) (lower $r.title) -}}
+    {{- $rank := printf "%d|%s" (cond $featured 0 1) $tail -}}
     {{- $order := printf "%d|%02d|%d|%s" $si (cond $okTopic (index $tIdx $topic) 99) (cond (ne $col "") (index $colIdx $col) 9) $rank -}}
     {{- $out = $out | append (dict
         "subject" $S.key "topic" $topic "column" $col "tag" ($job.tag | default "") "type" $r.type
-        "title" $r.title "url" $r.url "grades" $r.grades "criteria" $r.criteria
-        "flagship" $r.flagship "featured" $featured "score" (int $score) "date" ($r.date.Format "2006-01-02")
-        "source" $r.src "alt_topics" $alt "flags" $flags "rank" $rank "order" $order) -}}
+        "title" $r.title "short_title" (partial "shelf/short-title.html" $r.title) "url" $r.url "grades" $r.grades
+        "criteria" $r.criteria "flagship" $r.flagship "featured" $featured "start_here" $startHere "score" (int $score)
+        "date" ($r.date.Format "2006-01-02") "source" $r.src "subtopics" $chips
+        "subtopic" (cond (gt (len $chips) 0) (index $chips 0) "") "alt_topics" $alt "flags" $flags
+        "rank" $rank "rank_tail" $tail "order" $order) -}}
   {{- end -}}
 {{- end -}}
-{{- return (sort $out "order") -}}
+{{- /* default preview: first preview.size per topic and column, at most preview.tool_cap teach tools */ -}}
+{{- $sorted := sort $out "order" -}}
+{{- $cnt := newScratch }}{{ $final := slice -}}
+{{- range $sorted -}}
+  {{- $cell := printf "%s|%s|%s" .subject .topic .column -}}
+  {{- $n := $cnt.Get $cell | default 0 }}{{ $nt := $cnt.Get (printf "%s|t" $cell) | default 0 -}}
+  {{- $slot := 0 -}}
+  {{- $isTool := eq .source "tool" -}}
+  {{- if and (lt $n $pSize) (or (not $isTool) (lt $nt $pTools)) -}}
+    {{- $slot = add $n 1 }}{{ $cnt.Set $cell $slot -}}
+    {{- if $isTool }}{{ $cnt.Set (printf "%s|t" $cell) (add $nt 1) }}{{ end -}}
+  {{- end -}}
+  {{- $final = $final | append (merge . (dict "preview_slot" $slot)) -}}
+{{- end -}}
+{{- return $final -}}

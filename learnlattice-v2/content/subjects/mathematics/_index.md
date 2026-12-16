@@ -1,6 +1,7 @@
 ---
 title: "Mathematics"
-description: "Free MYP mathematics investigations, games, and assessment resources for Grades 6-9. Inquiry-driven tasks aligned to IB MYP criteria, covering number sense, algebra, geometry, fractions, and statistics."
+seo_title: "MYP Mathematics Tasks, Worksheets and Lessons | LearnLattice"
+description: "Free MYP maths lessons, worksheet generators and Criterion A–D tasks for Grades 6 to 9, by topic: number, fractions, algebra, geometry, statistics."
 layout: "mathematics"
 ---
 

@@ -1,0 +1,169 @@
+# Unit names and search words teachers type -> where they land on the MYP Mathematics subject page (subject-pages
+# redesign, phase 2 step 1, Dec 2026; source: the phase 2 data audit, section 5). Read by the subject page search
+# (static/js/shelf.js, step 2) and checked by tools/check_shelf.py. No page a teacher sees reads it yet.
+#
+# How the search uses it: the box is lower-cased and trimmed; an exact match on a key below (or, for keys of two or
+# more words, the key appearing inside the query) adds the targets to the ordinary title/tag/description search.
+# A target never hides anything: it opens a topic or chip, narrows a column, filters a tag or criterion, or adds a
+# link line above the results.
+#
+#   units:  a unit name or topic word -> a LIST of targets, each one of
+#             {"topic": <topic key>, "subtopic": <chip key in that topic>}   (subtopic optional)
+#             {"subject": "science"}   a science unit: send the teacher to /subjects/science/
+#   words:  a task or format word -> ONE target with any of
+#             "column"  teach | practise | assess            narrows to that column
+#             "tag"     a card tag from data/jobs.yaml        (e.g. "game", "worked example", "exemplar")
+#             "crit"    A | B | C | D                         the criterion filter (Teach and Assess only)
+#             "links"   site pages shown as a line above the results (criterion guides, rubric pack, EAL hub)
+# Keys are lower case, as typed. check_shelf fails a topic, chip, column, tag or criterion that does not exist, or a
+# link that is not a built page.
+# Every key and value is quoted: YAML reads bare n / y / no / yes / on / off as true or false.
+"units":
+  # Number
+  "number": [{"topic": "number"}]
+  "number sense": [{"topic": "number"}]
+  "integers": [{"topic": "number", "subtopic": "negatives"}]
+  "negative numbers": [{"topic": "number", "subtopic": "negatives"}]
+  "directed numbers": [{"topic": "number", "subtopic": "negatives"}]
+  "order of operations": [{"topic": "number", "subtopic": "negatives"}]
+  "bidmas": [{"topic": "number", "subtopic": "negatives"}]
+  "bodmas": [{"topic": "number", "subtopic": "negatives"}]
+  "pemdas": [{"topic": "number", "subtopic": "negatives"}]
+  "factors": [{"topic": "number", "subtopic": "factors"}]
+  "multiples": [{"topic": "number", "subtopic": "factors"}]
+  "primes": [{"topic": "number", "subtopic": "factors"}]
+  "prime numbers": [{"topic": "number", "subtopic": "factors"}]
+  "indices": [{"topic": "number", "subtopic": "powers"}]
+  "exponents": [{"topic": "number", "subtopic": "powers"}]
+  "powers": [{"topic": "number", "subtopic": "powers"}]
+  "standard form": [{"topic": "number", "subtopic": "powers"}]
+  "scientific notation": [{"topic": "number", "subtopic": "powers"}]
+  "financial literacy": [{"topic": "number", "subtopic": "money"}]
+  "money": [{"topic": "number", "subtopic": "money"}]
+  "interest": [{"topic": "number", "subtopic": "money"}]
+  "estimation": [{"topic": "number", "subtopic": "estimation"}]
+  "unit conversion": [{"topic": "number", "subtopic": "estimation"}]
+  "measurement": [{"topic": "geometry", "subtopic": "area"}, {"topic": "number", "subtopic": "estimation"}]
+  # Fractions and ratio
+  "fdp": [{"topic": "fractions-ratio"}]
+  "fractions, decimals and percentages": [{"topic": "fractions-ratio"}]
+  "fractions decimals percentages": [{"topic": "fractions-ratio"}]
+  "fractions": [{"topic": "fractions-ratio", "subtopic": "fractions"}]
+  "decimals": [{"topic": "fractions-ratio", "subtopic": "decimals"}]
+  "percentages": [{"topic": "fractions-ratio", "subtopic": "percentages"}]
+  "percentage change": [{"topic": "fractions-ratio", "subtopic": "percentages"}]
+  "ratio and proportion": [{"topic": "fractions-ratio", "subtopic": "ratio"}]
+  "ratio": [{"topic": "fractions-ratio", "subtopic": "ratio"}]
+  "proportion": [{"topic": "fractions-ratio", "subtopic": "ratio"}]
+  "rates": [{"topic": "fractions-ratio", "subtopic": "ratio"}]
+  # Algebra
+  "algebra": [{"topic": "algebra"}]
+  "patterns and sequences": [{"topic": "algebra", "subtopic": "sequences"}]
+  "sequences": [{"topic": "algebra", "subtopic": "sequences"}]
+  "patterns": [{"topic": "algebra", "subtopic": "sequences"}]
+  "nth term": [{"topic": "algebra", "subtopic": "sequences"}]
+  "linear relationships": [{"topic": "algebra", "subtopic": "graphs"}]
+  "linear graphs": [{"topic": "algebra", "subtopic": "graphs"}]
+  "straight line graphs": [{"topic": "algebra", "subtopic": "graphs"}]
+  "functions": [{"topic": "algebra", "subtopic": "graphs"}]
+  "modelling": [{"topic": "algebra", "subtopic": "graphs"}]
+  "equations": [{"topic": "algebra", "subtopic": "equations"}]
+  "solving equations": [{"topic": "algebra", "subtopic": "equations"}]
+  "inequalities": [{"topic": "algebra", "subtopic": "equations"}]
+  "expressions": [{"topic": "algebra", "subtopic": "expressions"}]
+  "algebraic expressions": [{"topic": "algebra", "subtopic": "expressions"}]
+  "brackets": [{"topic": "algebra", "subtopic": "expressions"}]
+  "expanding brackets": [{"topic": "algebra", "subtopic": "expressions"}]
+  "factorising": [{"topic": "algebra", "subtopic": "expressions"}]
+  "formulas": [{"topic": "algebra", "subtopic": "expressions"}]
+  "substitution": [{"topic": "algebra", "subtopic": "expressions"}]
+  # Geometry
+  "geometry": [{"topic": "geometry"}]
+  "geometry and trigonometry": [{"topic": "geometry"}]
+  "angles": [{"topic": "geometry", "subtopic": "angles"}]
+  "polygons": [{"topic": "geometry", "subtopic": "angles"}]
+  "area": [{"topic": "geometry", "subtopic": "area"}]
+  "perimeter": [{"topic": "geometry", "subtopic": "area"}]
+  "volume": [{"topic": "geometry", "subtopic": "area"}]
+  "surface area": [{"topic": "geometry", "subtopic": "area"}]
+  "mensuration": [{"topic": "geometry", "subtopic": "area"}]
+  "circles": [{"topic": "geometry", "subtopic": "circles"}]
+  "pi": [{"topic": "geometry", "subtopic": "circles"}]
+  "pythagoras": [{"topic": "geometry", "subtopic": "triangles"}]
+  "trigonometry": [{"topic": "geometry", "subtopic": "triangles"}]
+  "trig": [{"topic": "geometry", "subtopic": "triangles"}]
+  "right-angled triangles": [{"topic": "geometry", "subtopic": "triangles"}]
+  "transformations": [{"topic": "geometry", "subtopic": "transformations"}]
+  "similarity": [{"topic": "geometry", "subtopic": "transformations"}]
+  "scale drawing": [{"topic": "geometry", "subtopic": "transformations"}]
+  "coordinates": [{"topic": "geometry", "subtopic": "transformations"}]
+  # Statistics and probability
+  "statistics": [{"topic": "statistics"}]
+  "data handling": [{"topic": "statistics"}]
+  "statistics and probability": [{"topic": "statistics"}]
+  "probability": [{"topic": "statistics", "subtopic": "probability"}]
+  "chance": [{"topic": "statistics", "subtopic": "probability"}]
+  "averages": [{"topic": "statistics", "subtopic": "averages"}]
+  "mean median mode": [{"topic": "statistics", "subtopic": "averages"}]
+  "charts": [{"topic": "statistics", "subtopic": "charts"}]
+  "scatter graphs": [{"topic": "statistics", "subtopic": "charts"}]
+  "correlation": [{"topic": "statistics", "subtopic": "charts"}]
+  "surveys": [{"topic": "statistics", "subtopic": "data"}]
+  "data collection": [{"topic": "statistics", "subtopic": "data"}]
+  # Science units typed on the maths page
+  "matter and atoms": [{"subject": "science"}]
+  "particles": [{"subject": "science"}]
+  "forces": [{"subject": "science"}]
+  "forces and motion": [{"subject": "science"}]
+  "cells": [{"subject": "science"}]
+  "ecosystems": [{"subject": "science"}]
+  "light": [{"subject": "science"}]
+  "electricity": [{"subject": "science"}]
+  "chemical reactions": [{"subject": "science"}]
+  "separating mixtures": [{"subject": "science"}]
+  "earth and space": [{"subject": "science"}]
+
+"words":
+  "rubric": {"column": "assess", "links": ["/assessment/criterion-a/", "/assessment/criterion-b/", "/assessment/criterion-c/", "/assessment/criterion-d/", "/free-rubric-pack/"]}
+  "rubrics": {"column": "assess", "links": ["/assessment/criterion-a/", "/assessment/criterion-b/", "/assessment/criterion-c/", "/assessment/criterion-d/", "/free-rubric-pack/"]}
+  "mark scheme": {"column": "assess", "links": ["/free-rubric-pack/"]}
+  "task-specific clarification": {"column": "assess", "links": ["/free-rubric-pack/"]}
+  "summative": {"column": "assess"}
+  "summatives": {"column": "assess"}
+  "assessment": {"column": "assess", "links": ["/assessment/"]}
+  "test": {"column": "assess"}
+  "exam": {"column": "assess"}  # no Exam Practice items in maths yet: lands on Assess
+  "exemplar": {"column": "assess", "tag": "exemplar"}
+  "exemplars": {"column": "assess", "tag": "exemplar"}
+  "student sample": {"column": "assess", "tag": "exemplar"}
+  "worksheet": {"column": "practise"}
+  "worksheets": {"column": "practise"}
+  "practice": {"column": "practise"}
+  "homework": {"column": "practise"}
+  "generator": {"column": "practise", "tag": "generator"}
+  "game": {"column": "practise", "tag": "game"}
+  "games": {"column": "practise", "tag": "game"}
+  "lesson": {"column": "teach"}
+  "lessons": {"column": "teach"}
+  "worked example": {"column": "teach", "tag": "worked example"}
+  "worked examples": {"column": "teach", "tag": "worked example"}
+  "investigation": {"column": "teach", "tag": "investigation"}
+  "investigations": {"column": "teach", "tag": "investigation"}
+  "3-act": {"column": "teach", "tag": "3-act task"}
+  "three-act": {"column": "teach", "tag": "3-act task"}
+  "idu": {"column": "teach", "tag": "interdisciplinary unit"}
+  "interdisciplinary": {"column": "teach", "tag": "interdisciplinary unit"}
+  "explainer": {"column": "teach", "tag": "interactive explainer"}
+  "criterion a": {"crit": "A", "links": ["/assessment/criterion-a/"]}
+  "criterion b": {"crit": "B", "links": ["/assessment/criterion-b/"]}
+  "criterion c": {"crit": "C", "links": ["/assessment/criterion-c/"]}
+  "criterion d": {"crit": "D", "links": ["/assessment/criterion-d/"]}
+  "knowing and understanding": {"crit": "A"}
+  "investigating patterns": {"crit": "B"}
+  "communicating": {"crit": "C"}
+  "real-life": {"crit": "D"}
+  "applying mathematics in real-life contexts": {"crit": "D"}
+  "eal": {"links": ["/eal/"]}
+  "ell": {"links": ["/eal/"]}
+  "unit plan": {"links": ["/unit-planning/"]}
+  "unit planner": {"links": ["/unit-planning/"]}

@@ -5,44 +5,63 @@
 # this file copies (same URLs and titles, kept in step by hand until step 2 switches the hubs over to this file).
 #
 # Fields: title, url, kind (worked-example | explainer | understand, see data/jobs.yaml kinds), subject
-# (mathematics | science), topic (a topic or bucket key in data/subject_topics.yaml), grades (whole numbers).
-# None of these pages states a grade, so every grade list is INFERRED from the matching worksheet generator, lab or
-# topic and marked `grades_inferred: true`; the owner confirms or changes them, then deletes the flag.
+# (mathematics | science), topic (a topic or bucket key in data/subject_topics.yaml), grades (whole numbers),
+# score and date (rules below); optional `subtopic:` (a chip key in data/subject_topics.yaml).
+# Grades: two pages state theirs (Particles and states of matter: "Grades 6 to 8"; Separating mixtures: "Grades 6 to
+# 7", in the page eyebrow), so those are confirmed. No other page states a grade or links a generator that does, so
+# those grade lists are still INFERRED from the matching worksheet generator, lab or topic and marked
+# `grades_inferred: true`; the owner confirms or changes them, then deletes the flag (checked Dec 2026).
+#
+# date: when the page first went live (git: the static worked examples and interactives 2026-03-30, the /understand/
+# pages 2026-12-04). The shelves sort newest first on this, never on git lastmod.
+#
+# score (0-100): the shelf rank, on the same scale as data/page_scores.yaml (tools/page_score.py scores content pages
+# only). Estimated by hand from what each page itself has (Dec 2026), by this rule:
+#     30  base: a working, student-facing page on one idea
+#   +10  walks through at least one complete worked problem, step by step
+#   +10  a model the student changes (slider, drag, buttons) and the page responds
+#   +10  practice on the page with answers or feedback (quiz, "try it", extension questions)
+#   +10  names common mistakes or misconceptions
+#    +5  key-term definitions
+#    +5  links on to practice or a guide
+#   None has a teacher guide, task sheet, rubric or printable pack (what page_score rewards on resources), so the
+#   scale tops out at 80 here. Worked examples: 40 (+10 with a "Common mistake" note); /interactives/ explainers 55
+#   (model, 5-question practice, key terms); /understand/ pages 55-75.
 # Optional, like front matter: `shelf:` (column) and `home:` (topic) overrides.
 # Every key and value is quoted: YAML reads bare n / y / no / yes / on / off as true or false.
 "tools":
   # Worked examples (maths): static-tools.html $worked
-  - {"title": "Finding the nth term", "url": "/worked-examples/nth-term.html", "kind": "worked-example", "subject": "mathematics", "topic": "algebra", "grades": [7, 8, 9], "grades_inferred": true}
-  - {"title": "Solving a linear equation", "url": "/worked-examples/solving-linear-equation.html", "kind": "worked-example", "subject": "mathematics", "topic": "algebra", "grades": [6, 7, 8], "grades_inferred": true}
-  - {"title": "Substituting into a formula", "url": "/worked-examples/substitution.html", "kind": "worked-example", "subject": "mathematics", "topic": "algebra", "grades": [6, 7, 8], "grades_inferred": true}
-  - {"title": "Reading distance-time graphs", "url": "/worked-examples/distance-time-graphs.html", "kind": "worked-example", "subject": "mathematics", "topic": "algebra", "grades": [7, 8, 9], "grades_inferred": true}
-  - {"title": "Speed, distance and time", "url": "/worked-examples/speed-distance-time.html", "kind": "worked-example", "subject": "mathematics", "topic": "algebra", "grades": [6, 7, 8], "grades_inferred": true}
-  - {"title": "Percentage change", "url": "/worked-examples/percentage-change.html", "kind": "worked-example", "subject": "mathematics", "topic": "fractions-ratio", "grades": [7, 8], "grades_inferred": true}
-  - {"title": "Converting units", "url": "/worked-examples/unit-conversion.html", "kind": "worked-example", "subject": "mathematics", "topic": "number", "grades": [6, 7], "grades_inferred": true}
-  - {"title": "Pythagoras' theorem", "url": "/worked-examples/pythagoras.html", "kind": "worked-example", "subject": "mathematics", "topic": "geometry", "grades": [8, 9], "grades_inferred": true}
-  - {"title": "Mean from a frequency table", "url": "/worked-examples/mean-from-table.html", "kind": "worked-example", "subject": "mathematics", "topic": "statistics", "grades": [7, 8], "grades_inferred": true}
-  - {"title": "Drawing a line of best fit", "url": "/worked-examples/line-of-best-fit.html", "kind": "worked-example", "subject": "mathematics", "topic": "statistics", "grades": [7, 8, 9], "grades_inferred": true}
+  - {"title": "Finding the nth term", "url": "/worked-examples/nth-term.html", "kind": "worked-example", "subject": "mathematics", "topic": "algebra", "grades": [7, 8, 9], "grades_inferred": true, "score": 40, "date": "2026-03-30"}
+  - {"title": "Solving a linear equation", "url": "/worked-examples/solving-linear-equation.html", "kind": "worked-example", "subject": "mathematics", "topic": "algebra", "grades": [6, 7, 8], "grades_inferred": true, "score": 40, "date": "2026-03-30"}
+  - {"title": "Substituting into a formula", "url": "/worked-examples/substitution.html", "kind": "worked-example", "subject": "mathematics", "topic": "algebra", "grades": [6, 7, 8], "grades_inferred": true, "score": 50, "date": "2026-03-30"}
+  - {"title": "Reading distance-time graphs", "url": "/worked-examples/distance-time-graphs.html", "kind": "worked-example", "subject": "mathematics", "topic": "algebra", "grades": [7, 8, 9], "grades_inferred": true, "score": 50, "date": "2026-03-30"}
+  - {"title": "Speed, distance and time", "url": "/worked-examples/speed-distance-time.html", "kind": "worked-example", "subject": "mathematics", "topic": "algebra", "grades": [6, 7, 8], "grades_inferred": true, "score": 50, "date": "2026-03-30"}
+  - {"title": "Percentage change", "url": "/worked-examples/percentage-change.html", "kind": "worked-example", "subject": "mathematics", "topic": "fractions-ratio", "grades": [7, 8], "grades_inferred": true, "score": 40, "date": "2026-03-30"}
+  - {"title": "Converting units", "url": "/worked-examples/unit-conversion.html", "kind": "worked-example", "subject": "mathematics", "topic": "number", "grades": [6, 7], "grades_inferred": true, "score": 50, "date": "2026-03-30"}
+  - {"title": "Pythagoras' theorem", "url": "/worked-examples/pythagoras.html", "kind": "worked-example", "subject": "mathematics", "topic": "geometry", "grades": [8, 9], "grades_inferred": true, "score": 40, "date": "2026-03-30"}
+  - {"title": "Mean from a frequency table", "url": "/worked-examples/mean-from-table.html", "kind": "worked-example", "subject": "mathematics", "topic": "statistics", "grades": [7, 8], "grades_inferred": true, "score": 50, "date": "2026-03-30"}
+  - {"title": "Drawing a line of best fit", "url": "/worked-examples/line-of-best-fit.html", "kind": "worked-example", "subject": "mathematics", "topic": "statistics", "grades": [7, 8, 9], "grades_inferred": true, "score": 50, "date": "2026-03-30"}
   # Worked examples (science): static-tools.html, b "science" (no discipline there; topic chosen here)
-  - {"title": "Balancing chemical equations", "url": "/worked-examples/balancing-equations.html", "kind": "worked-example", "subject": "science", "topic": "chemistry", "grades": [8, 9, 10], "grades_inferred": true}
-  - {"title": "Calculating density", "url": "/worked-examples/calculating-density.html", "kind": "worked-example", "subject": "science", "topic": "physics", "grades": [6, 7, 8], "grades_inferred": true}
-  - {"title": "Punnett squares", "url": "/worked-examples/punnett-squares.html", "kind": "worked-example", "subject": "science", "topic": "biology", "grades": [9, 10], "grades_inferred": true}
+  - {"title": "Balancing chemical equations", "url": "/worked-examples/balancing-equations.html", "kind": "worked-example", "subject": "science", "topic": "chemistry", "grades": [8, 9, 10], "grades_inferred": true, "score": 50, "date": "2026-03-30"}
+  - {"title": "Calculating density", "url": "/worked-examples/calculating-density.html", "kind": "worked-example", "subject": "science", "topic": "physics", "grades": [6, 7, 8], "grades_inferred": true, "score": 40, "date": "2026-03-30"}
+  - {"title": "Punnett squares", "url": "/worked-examples/punnett-squares.html", "kind": "worked-example", "subject": "science", "topic": "biology", "grades": [9, 10], "grades_inferred": true, "score": 50, "date": "2026-03-30"}
   # Interactive explainers (maths): static-tools.html $inter
-  - {"title": "Growing patterns", "url": "/understand/growing-patterns/", "kind": "explainer", "subject": "mathematics", "topic": "algebra", "grades": [6, 7, 8], "grades_inferred": true}
-  - {"title": "Equations as a balance", "url": "/interactives/algebra.html", "kind": "explainer", "subject": "mathematics", "topic": "algebra", "grades": [6, 7, 8], "grades_inferred": true}
-  - {"title": "Sequences: find the rule", "url": "/interactives/sequences.html", "kind": "explainer", "subject": "mathematics", "topic": "algebra", "grades": [6, 7, 8], "grades_inferred": true}
-  - {"title": "Reading graphs", "url": "/interactives/graph-reading.html", "kind": "explainer", "subject": "mathematics", "topic": "algebra", "grades": [6, 7, 8], "grades_inferred": true}
-  - {"title": "Negative numbers", "url": "/interactives/negative-numbers.html", "kind": "explainer", "subject": "mathematics", "topic": "number", "grades": [6, 7], "grades_inferred": true}
-  - {"title": "Comparing fractions", "url": "/interactives/fractions.html", "kind": "explainer", "subject": "mathematics", "topic": "fractions-ratio", "grades": [6, 7], "grades_inferred": true}
-  - {"title": "Percentages", "url": "/interactives/percentages.html", "kind": "explainer", "subject": "mathematics", "topic": "fractions-ratio", "grades": [6, 7], "grades_inferred": true}
-  - {"title": "Ratio", "url": "/interactives/ratio.html", "kind": "explainer", "subject": "mathematics", "topic": "fractions-ratio", "grades": [6, 7], "grades_inferred": true}
-  - {"title": "Area and perimeter", "url": "/interactives/area-perimeter.html", "kind": "explainer", "subject": "mathematics", "topic": "geometry", "grades": [6, 7, 8], "grades_inferred": true}
-  - {"title": "Coordinates", "url": "/interactives/coordinates.html", "kind": "explainer", "subject": "mathematics", "topic": "geometry", "grades": [6, 7], "grades_inferred": true}
-  - {"title": "Transformations", "url": "/interactives/transformations.html", "kind": "explainer", "subject": "mathematics", "topic": "geometry", "grades": [7, 8], "grades_inferred": true}
-  - {"title": "Mean, median and mode", "url": "/interactives/mean-median-mode.html", "kind": "explainer", "subject": "mathematics", "topic": "statistics", "grades": [6, 7, 8], "grades_inferred": true}
-  - {"title": "Does probability work?", "url": "/interactives/probability.html", "kind": "explainer", "subject": "mathematics", "topic": "statistics", "grades": [6, 7, 8], "grades_inferred": true}
-  - {"title": "Graphs and anomalies", "url": "/understand/graphs-and-anomalies/", "kind": "explainer", "subject": "mathematics", "topic": "statistics", "grades": [7, 8, 9], "grades_inferred": true}
+  - {"title": "Growing patterns", "url": "/understand/growing-patterns/", "kind": "explainer", "subject": "mathematics", "topic": "algebra", "grades": [6, 7, 8], "grades_inferred": true, "score": 75, "date": "2026-12-04"}
+  - {"title": "Equations as a balance", "url": "/interactives/algebra.html", "kind": "explainer", "subject": "mathematics", "topic": "algebra", "grades": [6, 7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
+  - {"title": "Sequences: find the rule", "url": "/interactives/sequences.html", "kind": "explainer", "subject": "mathematics", "topic": "algebra", "grades": [6, 7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
+  - {"title": "Reading graphs", "url": "/interactives/graph-reading.html", "kind": "explainer", "subject": "mathematics", "topic": "algebra", "grades": [6, 7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
+  - {"title": "Negative numbers", "url": "/interactives/negative-numbers.html", "kind": "explainer", "subject": "mathematics", "topic": "number", "grades": [6, 7], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
+  - {"title": "Comparing fractions", "url": "/interactives/fractions.html", "kind": "explainer", "subject": "mathematics", "topic": "fractions-ratio", "grades": [6, 7], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
+  - {"title": "Percentages", "url": "/interactives/percentages.html", "kind": "explainer", "subject": "mathematics", "topic": "fractions-ratio", "grades": [6, 7], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
+  - {"title": "Ratio", "url": "/interactives/ratio.html", "kind": "explainer", "subject": "mathematics", "topic": "fractions-ratio", "grades": [6, 7], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
+  - {"title": "Area and perimeter", "url": "/interactives/area-perimeter.html", "kind": "explainer", "subject": "mathematics", "topic": "geometry", "grades": [6, 7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
+  - {"title": "Coordinates", "url": "/interactives/coordinates.html", "kind": "explainer", "subject": "mathematics", "topic": "geometry", "grades": [6, 7], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
+  - {"title": "Transformations", "url": "/interactives/transformations.html", "kind": "explainer", "subject": "mathematics", "topic": "geometry", "grades": [7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
+  - {"title": "Mean, median and mode", "url": "/interactives/mean-median-mode.html", "kind": "explainer", "subject": "mathematics", "topic": "statistics", "grades": [6, 7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
+  - {"title": "Does probability work?", "url": "/interactives/probability.html", "kind": "explainer", "subject": "mathematics", "topic": "statistics", "grades": [6, 7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
+  - {"title": "Graphs and anomalies", "url": "/understand/graphs-and-anomalies/", "kind": "explainer", "subject": "mathematics", "topic": "statistics", "grades": [7, 8, 9], "grades_inferred": true, "score": 75, "date": "2026-12-04"}
   # Science /understand/ explainers (content/understand; not in static-tools.html)
-  - {"title": "Plant cells", "url": "/understand/cells/", "kind": "understand", "subject": "science", "topic": "biology", "grades": [6, 7], "grades_inferred": true}
-  - {"title": "Fair tests and variables", "url": "/understand/fair-tests/", "kind": "understand", "subject": "science", "topic": "skills", "grades": [6, 7, 8, 9], "grades_inferred": true}
-  - {"title": "Particles and states of matter", "url": "/understand/particles-and-states/", "kind": "understand", "subject": "science", "topic": "chemistry", "grades": [6, 7], "grades_inferred": true}
-  - {"title": "Separating mixtures", "url": "/understand/separating-mixtures/", "kind": "understand", "subject": "science", "topic": "chemistry", "grades": [6, 7], "grades_inferred": true}
+  - {"title": "Plant cells", "url": "/understand/cells/", "kind": "understand", "subject": "science", "topic": "biology", "grades": [6, 7], "grades_inferred": true, "score": 55, "date": "2026-12-04"}
+  - {"title": "Fair tests and variables", "url": "/understand/fair-tests/", "kind": "understand", "subject": "science", "topic": "skills", "grades": [6, 7, 8, 9], "grades_inferred": true, "score": 75, "date": "2026-12-04"}
+  - {"title": "Particles and states of matter", "url": "/understand/particles-and-states/", "kind": "understand", "subject": "science", "topic": "chemistry", "grades": [6, 7, 8], "score": 75, "date": "2026-12-04"}
+  - {"title": "Separating mixtures", "url": "/understand/separating-mixtures/", "kind": "understand", "subject": "science", "topic": "chemistry", "grades": [6, 7], "score": 65, "date": "2026-12-04"}

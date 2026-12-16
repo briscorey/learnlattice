@@ -34,7 +34,6 @@ global-contexts:
 statement_of_inquiry: "Mathematical measures of space and proportion can reveal, and challenge, hidden unfairness in how communities are represented."
 difficulty: "exceeding"
 tier: "extended"
-flagship: true
 download_url: ""
 download_label: "Investigation Pack"
 duration: "2–3 lessons"

@@ -12,10 +12,20 @@ Fails when:
   2. an item sits in two columns or on two home topics of the same subject (listed twice);
   3. an item has no column or no known topic, or a resource type in the source is missing from data/jobs.yaml;
   4. more than 10 front matter overrides (`shelf:` / `home:`) are in use;
-  5. a proposed featured pick (data/subject_topics.yaml) is not an item of that topic and column;
+  5. a featured pick (data/subject_topics.yaml) is not an item of that topic and column; or it is a Grade 10-only
+     item, or a worksheet generator for Grades 9-10 only; or, on maths, a page whose `subjects:` list puts a science
+     subject first (a science-first IDU never leads a maths shelf);
   6. the review page is indexable: no robots noindex, in sitemap.xml, in the search index (/index.json), in a feed,
-     marked data-pagefind-body, or linked from another built page.
-Then prints the gap list (empty and thin cells, worst first), which never fails the check.
+     marked data-pagefind-body, or linked from another built page;
+  7. a subject's `subject_featured` (the "Start here" strip) pick is not an item of that column on that subject, is
+     any topic's first card in that column, or breaks rule 5's grade and science-first limits;
+  8. a subtopic chip matches no item, a topic has more than 2 items on no chip, or an item names an unknown chip;
+  9. data/unit_aliases.yaml points at a topic, chip, column, card tag or criterion that does not exist, or links a
+     page that is not built;
+ 10. an item has an empty short title, or the default preview of a topic column holds more than `preview.tool_cap`
+     teach tools or more than `preview.size` cards.
+Then prints the gap list (empty and thin cells, worst first) and the short titles still over 60 characters, which
+never fail the check.
 
 Usage: python3 tools/check_shelf.py PUBLIC_DIR [-q]      (exit 1 on any failure)
 Self-test: python3 tests/check_shelf.test.py
@@ -34,11 +44,15 @@ except ImportError:  # pragma: no cover
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = "/internal/shelf-review/"
 MAX_OVERRIDES = 10
+MAX_UNCHIPPED = 2
+SHORT_MAX = 60
 DISCIPLINES = {"Physics", "Chemistry", "Biology", "Ecology", "Earth Science", "Space Science"}
+SCIENCE_SUBJECTS = DISCIPLINES | {"Science"}
 
 
 def front_matter(path):
-    text = open(path, encoding="utf-8").read()
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
     if not text.startswith("---"):
         return {}
     try:
@@ -65,6 +79,30 @@ def retired(root):
 
 def hidden(fm):
     return fm.get("shell") is True or fm.get("noindex") is True or (fm.get("build") or {}).get("list") == "never"
+
+
+def first_subjects(root):
+    """{url: first value of `subjects:`} for every resource (rule 5: science-first pages never lead a maths shelf)."""
+    out = {}
+    for path in glob.glob(os.path.join(root, "content", "resources", "*.md")):
+        fm = front_matter(path)
+        subs = fm.get("subjects") or []
+        if subs:
+            out[fm.get("url") or "/resources/%s/" % os.path.basename(path)[:-3]] = subs[0]
+    return out
+
+
+def pick_problems(it, subj, firsts):
+    """Rule 5 limits for one featured or Start-here item: reasons it may not lead a shelf."""
+    out = []
+    grades = it.get("grades") or []
+    if (it.get("flags") or {}).get("grade10_only"):
+        out.append("is Grade 10 only")
+    elif it.get("source") == "generator" and grades and min(grades) >= 9:
+        out.append("is a Grades %d-%d generator" % (min(grades), max(grades)))
+    if subj == "mathematics" and firsts.get(it.get("url")) in SCIENCE_SUBJECTS:
+        out.append("is science-first (subjects: %s first)" % firsts[it.get("url")])
+    return out
 
 
 def expected(root):
@@ -135,10 +173,142 @@ def check_items(data, root=ROOT):
     n_over = len({it.get("url") for it in items if (it.get("flags") or {}).get("override")})
     if n_over > MAX_OVERRIDES:
         fails.append("shelf: %d front matter overrides (shelf:/home:) in use, at most %d: fix the data rules instead" % (n_over, MAX_OVERRIDES))
+    firsts = first_subjects(root)
     for (subj, tk), t in sorted(topics.items()):
         for col, url in sorted((t.get("featured") or {}).items()):
-            if not any(i.get("url") == url and i.get("column") == col for i in seen.get((subj, url), []) if i.get("topic") == tk):
+            hit = [i for i in seen.get((subj, url), []) if i.get("topic") == tk and i.get("column") == col]
+            if not hit:
                 fails.append("shelf: featured %s for %s/%s %s is not an item of that topic and column" % (url, subj, tk, col))
+            for why in (pick_problems(hit[0], subj, firsts) if hit else []):
+                fails.append("shelf: featured %s for %s/%s %s %s" % (url, subj, tk, col, why))
+    fails += check_start_here(data, seen, firsts)
+    fails += check_subtopics(data)
+    fails += check_cards(data)
+    return fails
+
+
+def first_cards(items):
+    """{(subject, topic, column): url} of the first card in each topic column's default preview."""
+    out = {}
+    for it in items:
+        if it.get("preview_slot") == 1:
+            out[(it.get("subject"), it.get("topic"), it.get("column"))] = it.get("url")
+    return out
+
+
+def check_start_here(data, seen, firsts):
+    """Rule 7: the subject-level Start here picks."""
+    fails = []
+    firsts_card = first_cards(data.get("items") or [])
+    for s in data.get("subjects") or []:
+        for col, url in sorted((s.get("subject_featured") or {}).items()):
+            hit = [i for i in seen.get((s["key"], url), []) if i.get("column") == col]
+            if not hit:
+                fails.append("shelf: start-here %s for %s %s is not an item of that column on %s" % (url, s["key"], col, s["key"]))
+                continue
+            for why in pick_problems(hit[0], s["key"], firsts):
+                fails.append("shelf: start-here %s for %s %s %s" % (url, s["key"], col, why))
+            for t in s.get("topics") or []:
+                if firsts_card.get((s["key"], t["key"], col)) == url:
+                    fails.append("shelf: start-here %s for %s %s is also the first %s card of %s: pick another so the page "
+                                 "does not open with it twice" % (url, s["key"], col, col, t["key"]))
+    return fails
+
+
+def check_subtopics(data):
+    """Rule 8: every chip matches something; few items sit on no chip; overrides name real chips."""
+    fails = []
+    items = data.get("items") or []
+    for s in data.get("subjects") or []:
+        for t in s.get("topics") or []:
+            chips = t.get("subtopics") or []
+            if not chips:
+                continue
+            keys = [c.get("key") for c in chips]
+            mine = [i for i in items if i.get("subject") == s["key"] and i.get("topic") == t["key"]]
+            for k in keys:
+                if not any(k in (i.get("subtopics") or []) for i in mine):
+                    fails.append("shelf: subtopic chip %s/%s matches no item (fix its match or gen_topics)" % (t["key"], k))
+            bare = [i.get("url") for i in mine if not i.get("subtopics")]
+            if len(bare) > MAX_UNCHIPPED:
+                fails.append("shelf: %d %s items sit on no subtopic chip (at most %d): %s" % (len(bare), t["key"], MAX_UNCHIPPED, ", ".join(sorted(bare))))
+            for i in mine:
+                for k in i.get("subtopics") or []:
+                    if k not in keys:
+                        fails.append("shelf: %s names unknown subtopic %r on %s" % (i.get("url"), k, t["key"]))
+    return fails
+
+
+def check_cards(data):
+    """Rule 10: short titles and the default preview's limits."""
+    fails = []
+    prev = data.get("preview") or {}
+    size, cap = int(prev.get("size", 4)), int(prev.get("tool_cap", 1))
+    cells = {}
+    for it in data.get("items") or []:
+        if not str(it.get("short_title") or "").strip():
+            fails.append("shelf: %s (%s) has an empty short title" % (it.get("url"), it.get("subject")))
+        if it.get("preview_slot"):
+            cells.setdefault((it.get("subject"), it.get("topic"), it.get("column")), []).append(it)
+    for key, its in sorted(cells.items()):
+        if len(its) > size:
+            fails.append("shelf: the %s preview holds %d cards, at most %d" % ("/".join(key), len(its), size))
+        n_tools = sum(i.get("source") == "tool" for i in its)
+        if n_tools > cap:
+            fails.append("shelf: the %s preview holds %d teach tools, at most %d" % ("/".join(key), n_tools, cap))
+    return fails
+
+
+def check_aliases(data, root=ROOT, pub=None):
+    """Rule 9: data/unit_aliases.yaml targets exist."""
+    path = os.path.join(root, "data", "unit_aliases.yaml")
+    if not os.path.exists(path):
+        return ["shelf: data/unit_aliases.yaml is missing"]
+    al = load_yaml(path)
+    fails = []
+    subjects = {s["key"]: s for s in data.get("subjects") or []}
+    maths = subjects.get("mathematics") or {}
+    chips = {t["key"]: {c.get("key") for c in (t.get("subtopics") or [])} for t in maths.get("topics") or [] if not t.get("bucket")}
+    cols = set(data.get("columns") or [])
+    tags = set(data.get("tags") or [])
+
+    def page_ok(url):
+        if pub is None:
+            return True
+        return os.path.exists(os.path.join(pub, url.strip("/"), "index.html"))
+
+    for key, targets in sorted((al.get("units") or {}).items()):
+        if not isinstance(key, str) or key != key.lower():
+            fails.append("shelf: unit alias %r: keys are lower-case strings (quote them)" % (key,))
+        if not isinstance(targets, list) or not targets:
+            fails.append("shelf: unit alias %r needs a list of targets" % (key,))
+            continue
+        for t in targets:
+            if "subject" in t:
+                if t["subject"] not in subjects:
+                    fails.append("shelf: unit alias %r points at unknown subject %r" % (key, t["subject"]))
+                elif not page_ok(subjects[t["subject"]].get("page", "")):
+                    fails.append("shelf: unit alias %r: subject page %s is not built" % (key, subjects[t["subject"]].get("page")))
+                continue
+            if t.get("topic") not in chips:
+                fails.append("shelf: unit alias %r points at unknown maths topic %r" % (key, t.get("topic")))
+            elif t.get("subtopic") and t["subtopic"] not in chips[t["topic"]]:
+                fails.append("shelf: unit alias %r points at unknown chip %s/%s" % (key, t["topic"], t["subtopic"]))
+    for key, t in sorted((al.get("words") or {}).items()):
+        if not isinstance(key, str) or key != key.lower():
+            fails.append("shelf: alias word %r: keys are lower-case strings (quote them)" % (key,))
+        if not isinstance(t, dict) or not t:
+            fails.append("shelf: alias word %r needs a target" % (key,))
+            continue
+        if "column" in t and t["column"] not in cols:
+            fails.append("shelf: alias word %r points at unknown column %r" % (key, t["column"]))
+        if "tag" in t and t["tag"] not in tags:
+            fails.append("shelf: alias word %r points at unknown card tag %r (data/jobs.yaml)" % (key, t["tag"]))
+        if "crit" in t and t["crit"] not in ("A", "B", "C", "D"):
+            fails.append("shelf: alias word %r points at unknown criterion %r" % (key, t["crit"]))
+        for url in t.get("links") or []:
+            if not page_ok(url):
+                fails.append("shelf: alias word %r links %s, which is not a built page" % (key, url))
     return fails
 
 
@@ -171,6 +341,13 @@ def check_private(pub):
     return out
 
 
+def long_titles(data):
+    rows = sorted({(len(i["short_title"]), i["short_title"]) for i in data.get("items") or []
+                   if len(str(i.get("short_title") or "")) > SHORT_MAX}, reverse=True)
+    return ["Short titles over %d characters (%d, shown in full on cards):" % (SHORT_MAX, len(rows))] + \
+        ["  %d  %s" % r for r in rows]
+
+
 def gap_report(data):
     labels = {(s["key"], t["key"]): t.get("label", t["key"]) for s in data.get("subjects") or [] for t in s.get("topics") or []}
     rows = (data.get("gaps") or {}).get("list") or []
@@ -195,9 +372,10 @@ def main(argv):
     except ValueError as e:
         print("check_shelf: FAIL\n  %s does not decode: %s" % (path, e))
         return 1
-    fails = check_items(data, root=ROOT) + check_private(pub)
+    fails = check_items(data, root=ROOT) + check_aliases(data, root=ROOT, pub=pub) + check_private(pub)
     if "-q" not in argv:
         print("\n".join(gap_report(data)))
+        print("\n".join(long_titles(data)))
     items = data.get("items") or []
     print("check_shelf: %d placements (%d maths, %d science)" % (
         len(items), sum(i["subject"] == "mathematics" for i in items), sum(i["subject"] == "science" for i in items)))

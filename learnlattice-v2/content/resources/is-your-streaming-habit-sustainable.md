@@ -35,7 +35,6 @@ global-contexts:
   - "Globalization and Sustainability"
 statement_of_inquiry: "Representing hidden relationships between personal choices and global systems can change how we act."
 difficulty: "meeting"
-flagship: true
 download_url: ""
 download_label: "Investigation Pack"
 duration: "2–3 lessons"

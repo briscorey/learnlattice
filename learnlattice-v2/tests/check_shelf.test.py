@@ -18,11 +18,12 @@ import check_shelf as cs  # noqa: E402
 NOINDEX = '<meta name="robots" content="noindex, follow">'
 
 
-def item(subject, url, topic, column, source="resource", **flags):
-    fl = {"override": False, "unmapped_type": False, "unmapped_topic": False}
+def item(subject, url, topic, column, source="resource", grades=(7,), slot=0, chips=(), **flags):
+    fl = {"override": False, "unmapped_type": False, "unmapped_topic": False, "grade10_only": False}
     fl.update(flags)
     return {"subject": subject, "url": url, "topic": topic, "column": column, "source": source, "type": "Investigation",
-            "title": url, "grades": [7], "flags": fl}
+            "title": url, "short_title": url, "grades": list(grades), "flags": fl, "preview_slot": slot,
+            "subtopics": list(chips)}
 
 
 class Shelf(unittest.TestCase):
@@ -38,20 +39,29 @@ class Shelf(unittest.TestCase):
         self.write("data/worksheets.yaml", 'skills:\n  - {id: ratio, status: live, url: /worksheets/number/ratio/}\n'
                    '  - {id: soon, status: soon, url: /worksheets/x/}\n')
         self.write("data/teach_tools.yaml", '"tools":\n  - {"title": "T", "url": "/worked-examples/t.html", "subject": "mathematics", "topic": "number"}\n')
+        self.write("data/unit_aliases.yaml", '"units":\n  "ratio and proportion": [{"topic": "number", "subtopic": "ratio"}]\n'
+                   '  "forces": [{"subject": "science"}]\n'
+                   '"words":\n  "rubric": {"column": "assess", "links": ["/assessment/criterion-a/"]}\n'
+                   '  "game": {"column": "practise", "tag": "game"}\n  "criterion d": {"crit": "D"}\n')
         self.data = {
             "columns": ["teach", "practise", "assess"],
             "types": ["Investigation", "IDU", "Exemplar", "Game"],
+            "tags": ["investigation", "game", "generator", "exemplar"],
+            "preview": {"size": 4, "tool_cap": 1},
             "subjects": [
-                {"key": "mathematics", "topics": [{"key": "number"}, {"key": "algebra", "featured": {"teach": "/resources/ratio-task/"}}]},
-                {"key": "science", "topics": [{"key": "physics"}]},
+                {"key": "mathematics", "page": "/subjects/mathematics/",
+                 "subject_featured": {"teach": "/resources/both/"},
+                 "topics": [{"key": "number", "subtopics": [{"key": "ratio", "label": "Ratio"}, {"key": "other", "label": "Other"}]},
+                            {"key": "algebra", "featured": {"teach": "/resources/ratio-task/"}}]},
+                {"key": "science", "page": "/subjects/science/", "topics": [{"key": "physics"}]},
             ],
             "items": [
-                item("mathematics", "/resources/ratio-task/", "algebra", "teach"),
-                item("mathematics", "/resources/both/", "algebra", "teach", multi_subject=True),
-                item("mathematics", "/worksheets/number/ratio/", "number", "practise", "generator"),
-                item("mathematics", "/worked-examples/t.html", "number", "teach", "tool"),
-                item("science", "/resources/both/", "physics", "teach", multi_subject=True),
-                item("science", "/labs/ramp/", "physics", "teach", "lab"),
+                item("mathematics", "/resources/ratio-task/", "algebra", "teach", slot=1),
+                item("mathematics", "/resources/both/", "algebra", "teach", slot=2, multi_subject=True),
+                item("mathematics", "/worksheets/number/ratio/", "number", "practise", "generator", slot=1, chips=["ratio"]),
+                item("mathematics", "/worked-examples/t.html", "number", "teach", "tool", slot=1, chips=["other"]),
+                item("science", "/resources/both/", "physics", "teach", slot=1, multi_subject=True),
+                item("science", "/labs/ramp/", "physics", "teach", "lab", slot=2),
             ],
             "gaps": {"list": [{"subject": "science", "topic": "physics", "column": "assess", "grade": 7, "count": 0}]},
         }
@@ -59,6 +69,8 @@ class Shelf(unittest.TestCase):
         self.write("public/sitemap.xml", "<urlset><url><loc>https://learnlattice.org/</loc></url></urlset>")
         self.write("public/index.json", '{"v":3,"p":[["Home","/","Page"]]}')
         self.write("public/index.html", '<a href="/subjects/mathematics/">Maths</a>')
+        for page in ("subjects/science", "assessment/criterion-a"):
+            self.write("public/%s/index.html" % page, "<main>x</main>")
 
     def tearDown(self):
         shutil.rmtree(self.root)
@@ -78,6 +90,10 @@ class Shelf(unittest.TestCase):
     def test_clean_passes(self):
         self.assertEqual(self.items(), [])
         self.assertEqual(cs.check_private(self.pub), [])
+        self.assertEqual(cs.check_aliases(self.data, root=self.root, pub=self.pub), [])
+
+    def aliases(self):
+        return cs.check_aliases(self.data, root=self.root, pub=self.pub)
 
     def test_missing_resource_fails(self):
         self.data["items"] = [i for i in self.data["items"] if i["url"] != "/resources/ratio-task/"]
@@ -128,6 +144,57 @@ class Shelf(unittest.TestCase):
     def test_stale_featured_fails(self):
         self.data["subjects"][0]["topics"][1]["featured"] = {"assess": "/resources/ratio-task/"}
         self.assertFails(self.items(), "featured /resources/ratio-task/ for mathematics/algebra assess")
+
+    def test_featured_grade10_generator_and_science_first_fail(self):
+        self.write("content/resources/sci.md", '---\ntitle: S\nsubjects: ["Science", "Mathematics"]\nresource_types: ["IDU"]\n---\n')
+        self.data["items"].append(item("mathematics", "/resources/sci/", "algebra", "assess", grades=[10], grade10_only=True))
+        self.data["items"].append(item("science", "/resources/sci/", "physics", "assess"))
+        self.data["items"][2]["grades"] = [9, 10]
+        self.data["subjects"][0]["topics"][1]["featured"] = {"teach": "/resources/ratio-task/", "assess": "/resources/sci/"}
+        self.data["subjects"][0]["topics"][0]["featured"] = {"practise": "/worksheets/number/ratio/"}
+        fails = self.items()
+        self.assertFails(fails, "/resources/sci/ for mathematics/algebra assess is Grade 10 only")
+        self.assertFails(fails, "/resources/sci/ for mathematics/algebra assess is science-first")
+        self.assertFails(fails, "/worksheets/number/ratio/ for mathematics/number practise is a Grades 9-10 generator")
+
+    def test_start_here_must_exist_and_differ_from_first_cards(self):
+        self.data["subjects"][0]["subject_featured"] = {"teach": "/resources/ratio-task/", "assess": "/resources/nope/"}
+        fails = self.items()
+        self.assertFails(fails, "start-here /resources/ratio-task/ for mathematics teach is also the first teach card of algebra")
+        self.assertFails(fails, "start-here /resources/nope/ for mathematics assess is not an item")
+
+    def test_subtopic_chips(self):
+        self.data["subjects"][0]["topics"][0]["subtopics"].append({"key": "empty", "label": "Empty"})
+        self.data["items"][3]["subtopics"] = []
+        for n in range(3):
+            url = "/resources/n%d/" % n
+            self.write("content/resources/n%d.md" % n, '---\ntitle: N\nsubjects: ["Mathematics"]\nresource_types: ["Investigation"]\n---\n')
+            self.data["items"].append(item("mathematics", url, "number", "teach", chips=["bogus"] if n == 0 else []))
+        fails = self.items()
+        self.assertFails(fails, "subtopic chip number/empty matches no item")
+        self.assertFails(fails, "subtopic chip number/other matches no item")
+        self.assertFails(fails, "3 number items sit on no subtopic chip")
+        self.assertFails(fails, "/resources/n0/ names unknown subtopic 'bogus'")
+
+    def test_short_title_and_preview_caps(self):
+        self.data["items"][0]["short_title"] = " "
+        self.write("data/teach_tools.yaml", '"tools":\n  - {"title": "T", "url": "/worked-examples/t.html", "subject": "mathematics", "topic": "number"}\n'
+                   '  - {"title": "U", "url": "/worked-examples/u.html", "subject": "mathematics", "topic": "number"}\n')
+        self.data["items"].append(item("mathematics", "/worked-examples/u.html", "number", "teach", "tool", slot=2, chips=["other"]))
+        fails = self.items()
+        self.assertFails(fails, "/resources/ratio-task/ (mathematics) has an empty short title")
+        self.assertFails(fails, "the mathematics/number/teach preview holds 2 teach tools, at most 1")
+
+    def test_bad_aliases_fail(self):
+        self.write("data/unit_aliases.yaml", '"units":\n  "Ratio": [{"topic": "number", "subtopic": "nope"}]\n'
+                   '  "x": [{"topic": "trig"}]\n  "y": [{"subject": "art"}]\n'
+                   '"words":\n  "rubric": {"column": "mark", "links": ["/no-such-page/"]}\n'
+                   '  "game": {"tag": "toy", "crit": "E"}\n')
+        fails = self.aliases()
+        for needle in ("'Ratio': keys are lower-case", "unknown chip number/nope", "unknown maths topic 'trig'",
+                       "unknown subject 'art'", "unknown column 'mark'", "/no-such-page/, which is not a built page",
+                       "unknown card tag 'toy'", "unknown criterion 'E'"):
+            self.assertFails(fails, needle)
 
     def test_review_page_must_stay_private(self):
         self.write("public/internal/shelf-review/index.html", "<main data-pagefind-body>review</main>")

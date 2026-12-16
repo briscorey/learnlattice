@@ -1,0 +1,24 @@
+{{- /* shelf/short-title.html: the ONE place that shortens an item title for a shelf card (subject-pages redesign,
+       phase 2 step 1). The card already shows grades and criteria as badges, so the title drops them:
+         1. a trailing grade bracket: " (Grades 7–9)", " (Grade 7)", " (Gr 8)", " (Years 7–8)", " (Ages 11–12)"
+         2. a trailing criterion part: ": MYP Criterion B", " – MYP Criteria B, C and D", ": An MYP Maths Criterion D…"
+         3. a trailing grade part: " – Grade 7", ": Grades 6–7"
+         4. a trailing criterion bracket: " (Criterion B)", " (MYP Criteria A and B)"
+         (rules 1–4 run twice, so "X: MYP Criterion B (Grades 7–8)" loses both), then stray end punctuation goes.
+         5. still over 60 characters and holding ": " with at least 12 characters before it: keep the part before.
+       Never empty: if the rules leave nothing, the full title comes back. tools/check_shelf.py checks every card has a
+       non-empty short title and lists any still over 60 characters.
+       Call: {{ $short := partial "shelf/short-title.html" "The Weighing Puzzle: MYP Criterion B (Grades 7–8)" }} */ -}}
+{{- $t := strings.TrimSpace (printf "%v" .) -}}
+{{- $s := $t -}}
+{{- range seq 2 -}}
+  {{- $s = replaceRE `(?i)\s*\((?:grades?|gr\.?|years?|ages?)\s[^)]*\)\s*$` "" $s -}}
+  {{- $s = replaceRE `(?i)\s*[:–—|-]\s*(?:an?\s+)?MYP\s+(?:maths\s+|mathematics\s+|science\s+)?criteri(?:on|a)\b.*$` "" $s -}}
+  {{- $s = replaceRE `(?i)\s*[:–—|-]\s*grades?\s+\d.*$` "" $s -}}
+  {{- $s = replaceRE `(?i)\s*\((?:MYP\s+)?criteri(?:on|a)\s+[A-D][^)]*\)\s*$` "" $s -}}
+{{- end -}}
+{{- $s = strings.Trim $s " :–—-|" -}}
+{{- if gt (strings.RuneCount $s) 60 -}}
+  {{- with findRESubmatch `^(.{12,}?):\s` $s 1 }}{{ $s = index (index . 0) 1 }}{{ end -}}
+{{- end -}}
+{{- return (cond (ne $s "") $s $t) -}}

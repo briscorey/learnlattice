@@ -1,0 +1,6 @@
+{{- /* shelf/chip-words.html: a page's tags that can place it on a subtopic chip (shelf/collect.html): every tag
+       whose lower-case form is not in .skip (data/subject_topics.yaml `chip_ignore_tags`, lower-cased by the caller).
+       Call: {{ $w := partial "shelf/chip-words.html" (dict "tags" .Params.tags "skip" $lowerSkipList) }} */ -}}
+{{- $out := slice -}}
+{{- range (.tags | default slice) }}{{ if not (in $.skip (lower .)) }}{{ $out = $out | append . }}{{ end }}{{ end -}}
+{{- return $out -}}
