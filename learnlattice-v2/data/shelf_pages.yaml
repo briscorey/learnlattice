@@ -14,7 +14,7 @@
 #                 Each gets an anchor in the All topics section (tools/check_built.py checks they exist).
 #   anchors       other ids the page must keep for old links (check_built); the finder is #browse
 #   words_drop    (optional) data/unit_aliases.yaml `words` that do not apply on this page (the other subject's
-#                 criterion names)
+#                 criterion names: on science, "communicating" is not Criterion C)
 #   words         (optional) extra search words for this page only, same shape as data/unit_aliases.yaml `words`
 #   link_map      (optional) alias link lines -> this subject's page (the maths criterion guides -> the science ones)
 #   help          the "MYP help and planning" strip: three cards, each {title, tone: a | p | m, items}. An item is
@@ -73,14 +73,11 @@
     "worksheets": {"col": "practise"}
     "worked-examples": {"type": "worked-example"}
     "labs": {"type": "lab"}
-  "anchors": ["browse"]
+  # the old science page's own section ids (now in the About text, which opens when a link targets one) and its
+  # generator section (#worksheets, above)
+  "anchors": ["browse", "free-myp-science-resources", "inquiry-based-not-recipe-based", "myp-science-criteria",
+              "browse-by-discipline", "for-teachers-new-to-myp-science", "support-for-eal-learners"]
   "words_drop": ["investigating patterns", "communicating", "real-life", "applying mathematics in real-life contexts"]
-  "words":
-    "inquiring and designing": {"crit": "B"}
-    "processing and evaluating": {"crit": "C"}
-    "reflecting on the impacts of science": {"crit": "D"}
-    "virtual lab": {"column": "teach", "tag": "lab"}
-    "virtual labs": {"column": "teach", "tag": "lab"}
   "link_map":
     "/assessment/criterion-a/": "/blog/myp-science-criterion-a-complete-guide/"
     "/assessment/criterion-b/": "/blog/myp-science-criterion-b-complete-guide/"

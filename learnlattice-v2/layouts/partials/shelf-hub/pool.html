@@ -8,7 +8,8 @@
           u url  t short title  k topic  c column  g grades  r criteria ("BC")  y card tag  s page score  d date
           (front matter, YYYY-MM-DD)  b subtopic chips  x search text (lower case: full title, description, tags,
           chip labels)  and only when true: f featured  h Start here  o teach tool  m on both subjects  e tier ],
-        "units", "words": data/unit_aliases.yaml (the search aliases) as they apply on THIS subject's page: a target on
+        "units", "words": data/unit_aliases.yaml (the search aliases: `units` for maths, `<key>_units` for another
+          subject, e.g. `science_units`) as they apply on THIS subject's page: a target on
           another subject's topic becomes {"subject": <that subject>} (the "that sounds like a ... unit" link), a
           {"subject"} target naming this subject is dropped (the word is then searched as text), and data/shelf_pages.yaml
           `words_drop`, `words` and `link_map` adjust the words (science criterion names, science guides),
@@ -36,7 +37,10 @@
 {{- $P := $D.P | default dict -}}
 {{- $owner := dict }}{{ range site.Data.subject_topics.subjects }}{{ $sk := .key }}{{ range .topics }}{{ $owner = merge $owner (dict .key $sk) }}{{ end }}{{ end -}}
 {{- $units := dict -}}
-{{- range $k, $ts := $A.units -}}
+{{- /* each subject page reads its own map: maths `units`, science `science_units` (<key>_units); without one, the
+       shared `units` map (targets on another subject's topics become subject links below) */ -}}
+{{- $srcU := index $A (cond (eq $S.key "mathematics") "units" (printf "%s_units" $S.key)) | default $A.units | default dict -}}
+{{- range $k, $ts := $srcU -}}
   {{- $keep := slice }}{{ $subs := slice -}}
   {{- range $ts -}}
     {{- if .subject }}{{ if ne .subject $S.key }}{{ $subs = $subs | append .subject }}{{ end -}}

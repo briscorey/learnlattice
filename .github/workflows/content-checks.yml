@@ -272,11 +272,11 @@ jobs:
         if: always() && steps.build.outcome == 'success'
         run: python3 tests/worksheets_finder.test.py "$RUNNER_TEMP/public"
 
-      - name: Shelf subject page logic on the built maths pool (/subjects/mathematics/ and its shelf JSON; skipped on the old layout)
+      - name: Shelf subject page logic on the built maths and science pools (/subjects/mathematics/, /subjects/science/ and their shelf JSON; skipped on the old layout)
         if: always() && steps.build.outcome == 'success'
         run: node tests/shelf-core.test.js "$RUNNER_TEMP/public"
 
-      - name: Subject shelves (every live maths and science item once, one topic and column; /internal/shelf-review/ private; the shelf-layout maths page and its pool; gap list)
+      - name: Subject shelves (every live maths and science item once, one topic and column; /internal/shelf-review/ private; the shelf-layout maths and science pages and their pools; data/shelf_pages.yaml; gap list)
         if: always() && steps.build.outcome == 'success'
         run: python3 tools/check_shelf.py "$RUNNER_TEMP/public"
 
