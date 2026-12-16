@@ -1,7 +1,7 @@
 ---
 title: "Privacy"
 seo_title: "Privacy: What LearnLattice Collects (Almost Nothing)"
-description: "What LearnLattice collects and why: only cookie-free page view counts, no tracking, no accounts. The newsletter is for teachers and runs on Buttondown. Student work stays in your browser."
+description: "What LearnLattice collects: cookie-free page view counts only. No tracking, no accounts. The newsletter runs on Buttondown. Student work stays on your device."
 url: "/privacy/"
 ---
 
