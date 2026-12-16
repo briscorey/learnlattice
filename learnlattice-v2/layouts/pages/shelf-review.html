@@ -64,6 +64,13 @@
 .sr-box ul{margin:0;padding-left:1.1rem;font-size:.9rem}
 .sr-box li{margin:.2rem 0}
 .sr-ok{font-weight:800;color:var(--wash-green-ink,#2E7A4C)}
+.sr-sub{display:block;font-size:.8rem;font-weight:600;color:var(--sr-muted);margin:-.3rem 0 .45rem}
+.sr-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0 .2rem;padding:0;list-style:none;font-size:.84rem;font-weight:700}
+.sr-chips li{border:1.5px solid var(--c);border-radius:999px;padding:.12rem .65rem;background:color-mix(in srgb,var(--cw) 25%,var(--sr-paper))}
+.sr-chips li.sr-nochip{border-style:dashed;background:none}
+.sr-start{display:inline-block;border-radius:4px;padding:.05rem .45rem;font-size:.76rem;font-weight:800;margin-right:.3rem;background:var(--sr-ink);color:var(--sr-paper)}
+.sr-slot{display:inline-block;min-width:1.5em;text-align:center;border-radius:999px;font-weight:800;border:1.5px solid var(--sr-ink)}
+.sr-full{display:block;font-size:.78rem;color:var(--sr-muted);font-weight:400}
 </style>
 {{ end }}
 {{ define "main" }}
@@ -90,7 +97,7 @@
       <span>{{ $nThin }} thin cells (1–3)</span>
       <span>of {{ $nCells }} live cells</span>
     </div>
-    <nav class="sr-nav" aria-label="On this page"><a href="#summary">Summary</a><a href="#gap-matrix">Gap matrix</a><a href="#gap-list">Gap list</a><a href="#decide">Needs your decision</a><a href="#items">All items</a><a href="index.json">JSON</a></nav>
+    <nav class="sr-nav" aria-label="On this page"><a href="#summary">Summary</a><a href="#gap-matrix">Gap matrix</a><a href="#gap-list">Gap list</a><a href="#decide">Needs your decision</a><a href="#start-here">Start here</a><a href="#items">All items</a><a href="index.json">JSON</a></nav>
   </section>
 
   <h2 id="summary">a. Summary</h2>
@@ -103,6 +110,7 @@
     {{- $t := . }}{{ $mine := where (where $items "subject" $S.key) "topic" $t.key }}
     <div class="sr-tile sr-w-{{ $t.wash }}">
       <h4>{{ $t.label }} <small>· {{ len $mine }}{{ if in $bk $t.key }} · not a tile{{ end }}</small></h4>
+      {{- with $t.subtitle }}<span class="sr-sub">{{ . }}</span>{{ end }}
       <dl>{{ range $cols }}<div><dt>{{ .label }}</dt><dd>{{ len (where $mine "column" .key) }}</dd></div>{{ end }}</dl>
     </div>
     {{- end }}
@@ -178,8 +186,27 @@
       {{- range $g10 }}<li><a href="{{ .url }}">{{ .title }}</a> ({{ .subject }})</li>{{ else }}<li class="sr-ok">None.</li>{{ end }}</ul></section>
   </div>
 
+  <h2 id="start-here">f. Start here</h2>
+  <p class="sr-lede">The subject page's "Start here" strip, shown when no topic is open: one pick per column (<code>subject_featured</code> in <code>data/subject_topics.yaml</code>). Never a topic's first card in that column (tools/check_shelf.py).</p>
+  {{- $byUrl := dict }}{{ range $items }}{{ $byUrl = merge $byUrl (dict (printf "%s|%s" .subject .url) .) }}{{ end }}
+  {{- range site.Data.subject_topics.subjects }}{{ $S := . }}
+  {{- with .subject_featured }}
+  <h3>{{ $S.label }}</h3>
+  <div class="sr-scroll"><table class="sr-tbl sr-w-teal">
+    <thead><tr><th>Column</th><th>Pick</th><th>Topic</th><th>Grades</th><th>Criteria</th><th>Score</th></tr></thead>
+    <tbody>
+    {{- range $cols }}{{ $u := index $S.subject_featured .key }}{{ $it := index $byUrl (printf "%s|%s" $S.key $u) }}
+      <tr><td>{{ .label }}</td><td>{{ with $it }}<a href="{{ .url }}">{{ .short_title }}</a>{{ else }}{{ $u | default "none" }}{{ end }}</td>
+        <td>{{ with $it }}{{ (index $tInfo (printf "%s|%s" .subject .topic)).label }}{{ end }}</td>
+        <td>{{ with $it }}{{ delimit .grades ", " }}{{ end }}</td><td>{{ with $it }}{{ delimit .criteria " " }}{{ end }}</td><td>{{ with $it }}{{ .score }}{{ end }}</td></tr>
+    {{- end }}
+    </tbody>
+  </table></div>
+  {{- end }}
+  {{- end }}
+
   <h2 id="items">d. All items</h2>
-  <p class="sr-lede">Grouped by subject, topic and column, in shelf order: proposed featured pick (star), then flagship, page score (<code>data/page_scores.yaml</code>, 50 when unscored), newest. Featured picks are proposals in <code>data/subject_topics.yaml</code> for the owner to approve.</p>
+  <p class="sr-lede">Grouped by subject, topic and column, in shelf order: featured pick (star) first, then (on the real page) the chosen grade, then page score (<code>data/page_scores.yaml</code>; teach tools: <code>score</code> in <code>data/teach_tools.yaml</code>; 50 when unscored), then the front matter date, newest first, then title. The old <code>flagship</code> label no longer ranks anything. <b>#</b> is the card's place in the default four-card preview (no grade chosen; at most one teach tool); "Start here" marks the subject-level pick. Cards show the short title; the full title is under it when they differ. Chips: the subtopics each topic's shelf offers, with how many items each matches (an item can match several).</p>
   {{- range site.Data.subject_topics.subjects }}
   {{- $S := . }}{{ $bk := slice }}{{ range .buckets }}{{ $bk = $bk | append .key }}{{ end }}
   <h3>{{ .label }}</h3>
@@ -187,20 +214,34 @@
   {{- $t := . }}{{ $mine := where (where $items "subject" $S.key) "topic" $t.key }}
   <div class="sr-w-{{ $t.wash }}">
   <h4 class="sr-topic" id="t-{{ $S.key }}-{{ $t.key }}">{{ $t.label }} · {{ len $mine }}{{ with $t.see_all }} <small>· see all: {{ range $i, $u := . }}{{ if $i }}, {{ end }}<a href="{{ $u }}">{{ $u }}</a>{{ end }}</small>{{ end }}</h4>
+  {{- with $t.subtopics }}
+  {{- $chipLab := dict }}{{ range . }}{{ $chipLab = merge $chipLab (dict .key .label) }}{{ end }}
+  <ul class="sr-chips" aria-label="Subtopic chips">
+    {{- range . }}{{ $k := .key }}{{ $n := 0 }}{{ range $mine }}{{ if in .subtopics $k }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+    <li>{{ .label }} · {{ $n }}</li>
+    {{- end }}
+    {{- $none := 0 }}{{ range $mine }}{{ if not .subtopics }}{{ $none = add $none 1 }}{{ end }}{{ end }}
+    <li class="sr-nochip">no chip · {{ $none }}</li>
+  </ul>
+  {{- end }}
   {{- range $cols }}
   {{- $c := . }}{{ $in := where $mine "column" $c.key }}
   <p class="sr-col"><b>{{ $c.label }}</b> · {{ len $in }}</p>
   {{- if $in }}
   <div class="sr-scroll"><table class="sr-tbl">
-    <thead><tr><th>Title</th><th>Tag</th><th>Grades</th><th>Criteria</th><th>Source</th><th>Score</th><th>Flags</th></tr></thead>
+    <thead><tr><th>#</th><th>Card title</th><th>Tag</th><th>Subtopics</th><th>Grades</th><th>Criteria</th><th>Source</th><th>Score</th><th>Date</th><th>Flags</th></tr></thead>
     <tbody>
+    {{- $chipLab := dict }}{{ range $t.subtopics }}{{ $chipLab = merge $chipLab (dict .key .label) }}{{ end }}
     {{- range $in }}
-      <tr><td>{{ if .featured }}<span class="sr-star" title="proposed featured">{{ partial "icon.html" "star" }}</span> {{ end }}<a href="{{ .url }}">{{ .title }}</a></td>
+      <tr><td>{{ with .preview_slot }}<span class="sr-slot">{{ . }}</span>{{ end }}</td>
+        <td>{{ if .featured }}<span class="sr-star" title="featured: first card of this topic column">{{ partial "icon.html" "star" }}</span> {{ end }}{{ if .start_here }}<span class="sr-start">Start here</span>{{ end }}<a href="{{ .url }}">{{ .short_title }}</a>{{ if ne .short_title .title }}<span class="sr-full">{{ .title }}</span>{{ end }}</td>
         <td><span class="sr-tag">{{ .tag }}</span></td>
+        <td>{{ range $i, $k := .subtopics }}{{ if $i }}, {{ end }}{{ index $chipLab $k | default $k }}{{ end }}</td>
         <td>{{ with .grades }}{{ delimit . ", " }}{{ else }}none{{ end }}</td>
         <td>{{ delimit .criteria " " }}</td>
         <td>{{ .source }}</td>
         <td>{{ .score }}</td>
+        <td>{{ .date }}</td>
         <td>{{ if .flagship }}<span class="sr-flag">flagship</span>{{ end }}{{ range $k, $v := .flags }}{{ if $v }}<span class="sr-flag">{{ replace $k "_" " " }}</span>{{ end }}{{ end }}</td></tr>
     {{- end }}
     </tbody>
