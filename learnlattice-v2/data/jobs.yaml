@@ -18,10 +18,12 @@
 #          `tool_cap` are teach tools (data/teach_tools.yaml). collect.html marks them (`preview_slot`).
 "preview": {"size": 4, "tool_cap": 1}
 
+#   heading, sub: the column heading and the one line under it on the subject page (layouts/subjects/shelf-hub.html);
+#                 the sub keeps the words teachers search for.
 "columns":
-  - {"key": "teach", "label": "Teach it"}
-  - {"key": "practise", "label": "Practise it"}
-  - {"key": "assess", "label": "Assess it"}
+  - {"key": "teach", "label": "Teach it", "heading": "Teach", "sub": "lessons, investigations and worked examples"}
+  - {"key": "practise", "label": "Practise it", "heading": "Practise", "sub": "worksheet generators and games"}
+  - {"key": "assess", "label": "Assess it", "heading": "Assess", "sub": "summatives, criterion tasks and exemplars"}
 
 "types":
   "Investigation": {"column": "teach", "tag": "investigation"}

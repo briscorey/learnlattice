@@ -1,0 +1,4 @@
+{{- /* shelf-hub/slug.html: a card tag -> its URL value for ?type= ("3-act task" -> "3-act-task", "criterion B pack" ->
+       "criterion-b-pack"). static/js/shelf-core.js slug() is the same rule: lower case, every run of other characters
+       becomes one "-", none at either end. */ -}}
+{{- return (strings.Trim (replaceRE `[^a-z0-9]+` "-" (lower (printf "%v" .))) "-") -}}

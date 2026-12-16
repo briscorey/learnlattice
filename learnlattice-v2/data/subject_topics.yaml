@@ -8,6 +8,8 @@
 #   gen_subject               data/worksheets.yaml `subject` (missing there = "maths")
 #   tag_order                 (maths) when a resource has no math_topic, the first of these tags it carries decides
 #   chip_ignore_tags          (maths) tags that never place an item on a subtopic chip (branch, criterion, format)
+#   hero                      (maths) the subject page hero (layouts/subjects/shelf-hub.html): h1, sub (the smaller
+#                             second line of the H1), lead (one line)
 #   subject_featured          the subject page's "Start here" strip (no topic open): one pick per column. Each must be
 #                             an item of that column on this subject and must NOT be any topic's first card in that
 #                             column (else the page shows it twice at the top); tools/check_shelf.py checks both.
@@ -23,6 +25,10 @@
 #     gen_branches            data/worksheets.yaml `branch` values
 #     gen_topics              data/worksheets.yaml `topic` values; a topic match wins over a branch match
 #     subtitle                (maths) one line under the tile label: what the topic covers, in teachers' words
+#     old_keys                (maths) older names for the topic that links may still carry: old ?topic= values and
+#                             #fragments on the subject page (the old branch keys and the concept map's topic words). The subject page
+#                             (layouts/subjects/shelf-hub.html) gives each one an anchor on the topic's shelf and maps
+#                             it to the topic in its URL state (static/js/shelf-core.js).
 #     featured                hand-picked first card per column (URL), at most one each. Maths picks were audited
 #                             (phase 2 data audit, Dec 2026): a maths-first page (never a science-first IDU), a
 #                             Grade 6-8 or 7-9 item where one exists (no Grade 9-10-only generator on a G6-9 shelf),
@@ -52,6 +58,10 @@
                          "Assessment", "Building Thinking Classrooms", "Thinking Task", "Real-World Application",
                          "Interdisciplinary", "Cross-Disciplinary", "Annotated Student Work", "Student Work", "Exemplars",
                          "3-Act Task", "EAL Friendly", "Problem Solving", "Biology", "Ecology", "Physics", "Chemistry"]
+    "hero":
+      "h1": "MYP Mathematics"
+      "sub": "tasks that make students think"
+      "lead": "Lessons, worksheet generators and assessment tasks for every topic. Pick a topic, or filter by grade and MYP criterion."
     "subject_featured":
       "teach": "/resources/btc-how-many-squares-on-a-chessboard/"  # Number, score 100, G6-8, B+C
       "practise": "/worksheets/algebra/mixed-algebra-practice/"  # Algebra, G6-9, every algebra skill in one sheet
@@ -59,6 +69,7 @@
     "topics":
       - "key": "number"
         "label": "Number"
+        "old_keys": ["number-sense"]
         "subtitle": "Integers, factors and primes, powers, money, estimation"
         "colour": "b-number-sense"
         "wash": "blue"
@@ -79,6 +90,7 @@
         "gen_branches": ["Number"]
       - "key": "fractions-ratio"
         "label": "Fractions and ratio"
+        "old_keys": ["fractions", "decimals"]
         "subtitle": "Fractions, decimals, percentages, ratio, proportion"
         "colour": "b-fractions"
         "wash": "orange"
@@ -133,6 +145,7 @@
         "gen_branches": ["Geometry"]
       - "key": "statistics"
         "label": "Statistics and probability"
+        "old_keys": ["probability"]
         "subtitle": "Averages, charts and graphs, probability, data and surveys"
         "colour": "b-statistics"
         "wash": "pink"
