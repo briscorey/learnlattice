@@ -1,5 +1,6 @@
-# Unit names and search words teachers type -> where they land on the MYP Mathematics subject page (subject-pages
-# redesign, phase 2 step 1, Dec 2026; source: the phase 2 data audit, section 5). Read by the subject page search
+# Unit names and search words teachers type -> where they land on the MYP Mathematics and MYP Science subject pages
+# (subject-pages redesign, phase 2 step 1, Dec 2026; sources: the phase 2 maths data audit, section 5, and the
+# science data audit). Read by the subject page search
 # (static/js/shelf.js, step 2) and checked by tools/check_shelf.py. No page a teacher sees reads it yet.
 #
 # How the search uses it: the box is lower-cased and trimmed; an exact match on a key below (or, for keys of two or
@@ -7,15 +8,22 @@
 # A target never hides anything: it opens a topic or chip, narrows a column, filters a tag or criterion, or adds a
 # link line above the results.
 #
-#   units:  a unit name or topic word -> a LIST of targets, each one of
+#   units:  (the maths page) a unit name or topic word -> a LIST of targets, each one of
 #             {"topic": <topic key>, "subtopic": <chip key in that topic>}   (subtopic optional)
 #             {"subject": "science"}   a science unit: send the teacher to /subjects/science/
+#   science_units:  the same for the science page (one `<subject key>_units` map per subject after maths): targets
+#             are science topic and chip keys, and {"subject": "mathematics"} sends the teacher to the maths page.
+#             A key may sit in both maps ("forces" is a science redirect on the maths page and the Physics chip on
+#             the science page). Each subject page reads only its own map, so a science word here never changes the
+#             maths page search.
 #   words:  a task or format word -> ONE target with any of
 #             "column"  teach | practise | assess            narrows to that column
 #             "tag"     a card tag from data/jobs.yaml        (e.g. "game", "worked example", "exemplar")
 #             "crit"    A | B | C | D                         the criterion filter (Teach and Assess only)
 #             "links"   site pages shown as a line above the results (criterion guides, rubric pack, EAL hub)
-# Keys are lower case, as typed. check_shelf fails a topic, chip, column, tag or criterion that does not exist, or a
+#           Both subject pages read every word, so a word must make sense on both (no science card tag on a word a
+#           maths teacher types, such as "variables" or "simulation").
+# Keys are lower case, as typed. check_shelf fails (per subject) a topic, chip, column, tag or criterion that does not exist, or a
 # link that is not a built page.
 # Every key and value is quoted: YAML reads bare n / y / no / yes / on / off as true or false.
 "units":
@@ -123,6 +131,160 @@
   "separating mixtures": [{"subject": "science"}]
   "earth and space": [{"subject": "science"}]
 
+
+"science_units":
+  # Physics
+  "physics": [{"topic": "physics"}]
+  "forces and motion": [{"topic": "physics", "subtopic": "forces"}]
+  "forces": [{"topic": "physics", "subtopic": "forces"}]
+  "motion": [{"topic": "physics", "subtopic": "forces"}]
+  "friction": [{"topic": "physics", "subtopic": "forces"}]
+  "newton's laws": [{"topic": "physics", "subtopic": "forces"}]
+  "gravity": [{"topic": "physics", "subtopic": "forces"}, {"topic": "earth-space", "subtopic": "solar"}]
+  "simple machines": [{"topic": "physics", "subtopic": "forces"}]
+  "energy": [{"topic": "physics", "subtopic": "energy"}]
+  "energy transfer": [{"topic": "physics", "subtopic": "energy"}]
+  "heat": [{"topic": "physics", "subtopic": "energy"}]
+  "heat transfer": [{"topic": "physics", "subtopic": "energy"}]
+  "thermal energy": [{"topic": "physics", "subtopic": "energy"}]
+  "insulation": [{"topic": "physics", "subtopic": "energy"}]
+  "electricity": [{"topic": "physics", "subtopic": "electricity"}]
+  "circuits": [{"topic": "physics", "subtopic": "electricity"}]
+  "electric circuits": [{"topic": "physics", "subtopic": "electricity"}]
+  "magnetism": [{"topic": "physics", "subtopic": "electricity"}]
+  "magnets": [{"topic": "physics", "subtopic": "electricity"}]
+  "electromagnetism": [{"topic": "physics", "subtopic": "electricity"}]
+  "electricity and magnetism": [{"topic": "physics", "subtopic": "electricity"}]
+  "light": [{"topic": "physics", "subtopic": "waves"}]
+  "light and the em spectrum": [{"topic": "physics", "subtopic": "waves"}]
+  "em spectrum": [{"topic": "physics", "subtopic": "waves"}]
+  "electromagnetic spectrum": [{"topic": "physics", "subtopic": "waves"}]
+  "waves": [{"topic": "physics", "subtopic": "waves"}]
+  "sound": [{"topic": "physics", "subtopic": "waves"}]
+  "light and sound": [{"topic": "physics", "subtopic": "waves"}]
+  "reflection": [{"topic": "physics", "subtopic": "waves"}]
+  "refraction": [{"topic": "physics", "subtopic": "waves"}]
+  "density": [{"topic": "physics", "subtopic": "density"}, {"topic": "chemistry", "subtopic": "particles"}]
+  "pressure": [{"topic": "physics", "subtopic": "density"}]
+  # Chemistry
+  "chemistry": [{"topic": "chemistry"}]
+  "matter and atoms": [{"topic": "chemistry", "subtopic": "particles"}, {"topic": "chemistry", "subtopic": "atoms"}]
+  "matter": [{"topic": "chemistry", "subtopic": "particles"}]
+  "particles": [{"topic": "chemistry", "subtopic": "particles"}]
+  "particle theory": [{"topic": "chemistry", "subtopic": "particles"}]
+  "particle model": [{"topic": "chemistry", "subtopic": "particles"}]
+  "states of matter": [{"topic": "chemistry", "subtopic": "particles"}]
+  "kinetic theory": [{"topic": "chemistry", "subtopic": "particles"}]
+  "diffusion": [{"topic": "chemistry", "subtopic": "particles"}]
+  "atoms": [{"topic": "chemistry", "subtopic": "atoms"}]
+  "atomic structure": [{"topic": "chemistry", "subtopic": "atoms"}]
+  "periodic table": [{"topic": "chemistry", "subtopic": "atoms"}]
+  "elements": [{"topic": "chemistry", "subtopic": "atoms"}]
+  "separating mixtures": [{"topic": "chemistry", "subtopic": "mixtures"}]
+  "mixtures": [{"topic": "chemistry", "subtopic": "mixtures"}]
+  "separation techniques": [{"topic": "chemistry", "subtopic": "mixtures"}]
+  "filtration": [{"topic": "chemistry", "subtopic": "mixtures"}]
+  "chromatography": [{"topic": "chemistry", "subtopic": "mixtures"}]
+  "distillation": [{"topic": "chemistry", "subtopic": "mixtures"}]
+  "solutions": [{"topic": "chemistry", "subtopic": "mixtures"}]
+  "dissolving": [{"topic": "chemistry", "subtopic": "mixtures"}, {"topic": "chemistry", "subtopic": "particles"}]
+  "chemical reactions": [{"topic": "chemistry", "subtopic": "reactions"}]
+  "reactions": [{"topic": "chemistry", "subtopic": "reactions"}]
+  "chemical change": [{"topic": "chemistry", "subtopic": "reactions"}]
+  "rates of reaction": [{"topic": "chemistry", "subtopic": "reactions"}]
+  "reaction rates": [{"topic": "chemistry", "subtopic": "reactions"}]
+  "combustion": [{"topic": "chemistry", "subtopic": "reactions"}]
+  "rusting": [{"topic": "chemistry", "subtopic": "reactions"}]
+  "conservation of mass": [{"topic": "chemistry", "subtopic": "reactions"}]
+  "balancing equations": [{"topic": "chemistry", "subtopic": "reactions"}]
+  "electrolysis": [{"topic": "chemistry", "subtopic": "reactions"}]
+  "reactivity series": [{"topic": "chemistry", "subtopic": "reactions"}]
+  "acids and alkalis": [{"topic": "chemistry", "subtopic": "acids"}]
+  "acids and bases": [{"topic": "chemistry", "subtopic": "acids"}]
+  "acids": [{"topic": "chemistry", "subtopic": "acids"}]
+  "alkalis": [{"topic": "chemistry", "subtopic": "acids"}]
+  "ph": [{"topic": "chemistry", "subtopic": "acids"}]
+  "neutralisation": [{"topic": "chemistry", "subtopic": "acids"}]
+  "neutralization": [{"topic": "chemistry", "subtopic": "acids"}]
+  "indicators": [{"topic": "chemistry", "subtopic": "acids"}]
+  # Biology
+  "biology": [{"topic": "biology"}]
+  "cells": [{"topic": "biology", "subtopic": "cells"}]
+  "cell biology": [{"topic": "biology", "subtopic": "cells"}]
+  "microscopes": [{"topic": "biology", "subtopic": "cells"}]
+  "microscopy": [{"topic": "biology", "subtopic": "cells"}]
+  "osmosis": [{"topic": "biology", "subtopic": "cells"}]
+  "living things": [{"topic": "biology", "subtopic": "cells"}]
+  "characteristics of life": [{"topic": "biology", "subtopic": "cells"}]
+  "mitosis": [{"topic": "biology", "subtopic": "cells"}]
+  "body systems": [{"topic": "biology", "subtopic": "body"}]
+  "human body": [{"topic": "biology", "subtopic": "body"}]
+  "digestion": [{"topic": "biology", "subtopic": "body"}]
+  "circulatory system": [{"topic": "biology", "subtopic": "body"}]
+  "respiration": [{"topic": "biology", "subtopic": "body"}]
+  "nutrition": [{"topic": "biology", "subtopic": "body"}]
+  "health and disease": [{"topic": "biology", "subtopic": "body"}]
+  "disease": [{"topic": "biology", "subtopic": "body"}]
+  "microorganisms": [{"topic": "biology", "subtopic": "body"}]
+  "enzymes": [{"topic": "biology", "subtopic": "body"}]
+  "plants": [{"topic": "biology", "subtopic": "plants"}]
+  "photosynthesis": [{"topic": "biology", "subtopic": "plants"}]
+  "germination": [{"topic": "biology", "subtopic": "plants"}]
+  "genetics": [{"topic": "biology", "subtopic": "genetics"}]
+  "inheritance": [{"topic": "biology", "subtopic": "genetics"}]
+  "evolution": [{"topic": "biology", "subtopic": "genetics"}]
+  "natural selection": [{"topic": "biology", "subtopic": "genetics"}]
+  "adaptation": [{"topic": "biology", "subtopic": "genetics"}]
+  "dna": [{"topic": "biology", "subtopic": "genetics"}]
+  "ecosystems": [{"topic": "biology", "subtopic": "ecosystems"}]
+  "ecology": [{"topic": "biology", "subtopic": "ecosystems"}]
+  "food webs": [{"topic": "biology", "subtopic": "ecosystems"}]
+  "food chains": [{"topic": "biology", "subtopic": "ecosystems"}]
+  "habitats": [{"topic": "biology", "subtopic": "ecosystems"}]
+  "biodiversity": [{"topic": "biology", "subtopic": "ecosystems"}]
+  "human impact": [{"topic": "biology", "subtopic": "ecosystems"}]
+  # Earth and space
+  "earth and space": [{"topic": "earth-space"}]
+  "earth science": [{"topic": "earth-space"}]
+  "space science": [{"topic": "earth-space"}]
+  "astronomy": [{"topic": "earth-space"}]
+  "rocks": [{"topic": "earth-space", "subtopic": "rocks"}]
+  "rock cycle": [{"topic": "earth-space", "subtopic": "rocks"}]
+  "rocks and minerals": [{"topic": "earth-space", "subtopic": "rocks"}]
+  "volcanoes": [{"topic": "earth-space", "subtopic": "rocks"}]
+  "earth's dynamic crust": [{"topic": "earth-space", "subtopic": "tectonics"}]
+  "dynamic crust": [{"topic": "earth-space", "subtopic": "tectonics"}]
+  "plate tectonics": [{"topic": "earth-space", "subtopic": "tectonics"}]
+  "earthquakes": [{"topic": "earth-space", "subtopic": "tectonics"}]
+  "continental drift": [{"topic": "earth-space", "subtopic": "tectonics"}]
+  "climate": [{"topic": "earth-space", "subtopic": "climate"}]
+  "climate change": [{"topic": "earth-space", "subtopic": "climate"}]
+  "weather": [{"topic": "earth-space", "subtopic": "climate"}]
+  "seasons": [{"topic": "earth-space", "subtopic": "climate"}]
+  "solar system": [{"topic": "earth-space", "subtopic": "solar"}]
+  "the moon": [{"topic": "earth-space", "subtopic": "solar"}]
+  "moon phases": [{"topic": "earth-space", "subtopic": "solar"}]
+  "planets": [{"topic": "earth-space", "subtopic": "solar"}]
+  "orbits": [{"topic": "earth-space", "subtopic": "solar"}]
+  "stars and space": [{"topic": "earth-space", "subtopic": "stars"}, {"topic": "earth-space", "subtopic": "solar"}]
+  "stars": [{"topic": "earth-space", "subtopic": "stars"}]
+  "universe": [{"topic": "earth-space", "subtopic": "stars"}]
+  "light years": [{"topic": "earth-space", "subtopic": "stars"}]
+  "exoplanets": [{"topic": "earth-space", "subtopic": "stars"}]
+  # Maths units typed on the science page: send the teacher to /subjects/mathematics/
+  "algebra": [{"subject": "mathematics"}]
+  "fractions": [{"subject": "mathematics"}]
+  "percentages": [{"subject": "mathematics"}]
+  "ratio": [{"subject": "mathematics"}]
+  "geometry": [{"subject": "mathematics"}]
+  "trigonometry": [{"subject": "mathematics"}]
+  "pythagoras": [{"subject": "mathematics"}]
+  "probability": [{"subject": "mathematics"}]
+  "statistics": [{"subject": "mathematics"}]
+  "equations": [{"subject": "mathematics"}]
+  "sequences": [{"subject": "mathematics"}]
+  "number": [{"subject": "mathematics"}]
+
 "words":
   "rubric": {"column": "assess", "links": ["/assessment/criterion-a/", "/assessment/criterion-b/", "/assessment/criterion-c/", "/assessment/criterion-d/", "/free-rubric-pack/"]}
   "rubrics": {"column": "assess", "links": ["/assessment/criterion-a/", "/assessment/criterion-b/", "/assessment/criterion-c/", "/assessment/criterion-d/", "/free-rubric-pack/"]}
@@ -167,3 +329,22 @@
   "ell": {"links": ["/eal/"]}
   "unit plan": {"links": ["/unit-planning/"]}
   "unit planner": {"links": ["/unit-planning/"]}
+  # Science words (the science data audit, Dec 2026). Science criteria: A knowing and understanding, B inquiring and
+  # designing, C processing and evaluating, D reflecting on the impacts of science.
+  "inquiring and designing": {"crit": "B", "links": ["/assessment/criterion-b/"]}
+  "processing and evaluating": {"crit": "C", "links": ["/assessment/criterion-c/"]}
+  "reflecting on the impacts of science": {"crit": "D", "links": ["/assessment/criterion-d/"]}
+  "fair test": {"crit": "B", "links": ["/understand/fair-tests/"]}
+  "fair tests": {"crit": "B", "links": ["/understand/fair-tests/"]}
+  "fair testing": {"crit": "B", "links": ["/understand/fair-tests/"]}
+  "scientific method": {"links": ["/understand/fair-tests/"]}
+  "lab report": {"crit": "C", "links": ["/assessment/criterion-c/", "/resources/criterion-c-exemplar-lab-report/"]}
+  "lab reports": {"crit": "C", "links": ["/assessment/criterion-c/", "/resources/criterion-c-exemplar-lab-report/"]}
+  "practical": {"column": "teach"}
+  "practicals": {"column": "teach"}
+  "experiment": {"column": "teach"}
+  "experiments": {"column": "teach"}
+  "virtual lab": {"column": "teach", "tag": "lab"}
+  "virtual labs": {"column": "teach", "tag": "lab"}
+  "investigation pack": {"column": "assess", "tag": "investigation pack"}
+  "investigation packs": {"column": "assess", "tag": "investigation pack"}
