@@ -1,0 +1,69 @@
+{{- /* shelf-hub/data.html: everything the subject page (layouts/subjects/shelf-hub.html) draws, for ONE subject.
+       Call (cached; built once per subject): {{ $D := partialCached "shelf-hub/data.html" "mathematics" "mathematics" }}
+
+       Items come from partial shelf/collect.html (already sorted: topic, column, featured, page score, newest, title).
+       Server order per topic column (data/jobs.yaml `preview`): the collector's order, except that an item whose
+       LOWEST grade is the highest live grade or above (Grade 9 today) goes after the others unless it is featured,
+       so a Grade 9-10 generator never takes slot 2 by default. The default preview is the first `size` of that order
+       with at most `tool_cap` teach tools; static/js/shelf-core.js applies the same rules to the full pool.
+
+       Returns (dict
+         S          the data/subject_topics.yaml subject entry
+         items      the subject's items, in server order (topic, column, then the order above): the JSON pool order
+         cells      "topic|column" -> ordered items           preview  "topic|column" -> the preview items
+         tools      topic -> teach tools NOT in the preview (the "Interactives and worked examples" line)
+         topicN     topic -> item count                       gradeN   grade (string) -> item count
+         critN      criterion letter -> Teach + Assess items with it
+         types      [(dict k label n)] card tags in use, most items first (the "More filters" row)
+         tiers      tiers in use ("standard", "extended")      hi       the highest live grade
+         live       live grade entries (data/grades.yaml)) */ -}}
+{{- $key := . -}}
+{{- $S := index (where site.Data.subject_topics.subjects "key" $key) 0 -}}
+{{- $all := where (partialCached "shelf/collect.html" site "shelf") "subject" $key -}}
+{{- $prev := site.Data.jobs.preview | default dict -}}
+{{- $size := int ($prev.size | default 4) }}{{ $cap := int ($prev.tool_cap | default 1) -}}
+{{- $live := partial "grades/list.html" "live" -}}
+{{- $nums := slice }}{{ range $live }}{{ $nums = $nums | append (int .num) }}{{ end -}}
+{{- $hi := index (last 1 (sort $nums)) 0 -}}
+{{- $res := dict }}{{ range partialCached "resources-live.html" site "live" }}{{ $res = merge $res (dict .RelPermalink .) }}{{ end -}}
+{{- $cells := dict }}{{ $preview := dict }}{{ $tools := dict }}{{ $topicN := dict }}{{ $items := slice -}}
+{{- range $S.topics -}}
+  {{- $t := . }}{{ $n := 0 -}}
+  {{- range site.Data.jobs.columns -}}
+    {{- $c := .key -}}
+    {{- $front := slice }}{{ $back := slice -}}
+    {{- range where (where $all "topic" $t.key) "column" $c -}}
+      {{- $lo := cond (gt (len .grades) 0) (index .grades 0) 0 -}}
+      {{- if and (not .featured) (ge $lo $hi) }}{{ $back = $back | append . }}{{ else }}{{ $front = $front | append . }}{{ end -}}
+    {{- end -}}
+    {{- $ord := $front }}{{ range $back }}{{ $ord = $ord | append . }}{{ end -}}
+    {{- $pv := slice }}{{ $nt := 0 }}{{ $pvU := slice -}}
+    {{- range $ord -}}
+      {{- if lt (len $pv) $size -}}
+        {{- $isT := eq .source "tool" -}}
+        {{- if or (not $isT) (lt $nt $cap) }}{{ $pv = $pv | append . }}{{ $pvU = $pvU | append .url }}{{ if $isT }}{{ $nt = add $nt 1 }}{{ end }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if eq $c "teach" -}}
+      {{- $tl := slice }}{{ range $ord }}{{ if and (eq .source "tool") (not (in $pvU .url)) }}{{ $tl = $tl | append . }}{{ end }}{{ end -}}
+      {{- $tools = merge $tools (dict $t.key $tl) -}}
+    {{- end -}}
+    {{- $cells = merge $cells (dict (printf "%s|%s" $t.key $c) $ord) -}}
+    {{- $preview = merge $preview (dict (printf "%s|%s" $t.key $c) $pv) -}}
+    {{- range $ord }}{{ $items = $items | append . }}{{ end -}}
+    {{- $n = add $n (len $ord) -}}
+  {{- end -}}
+  {{- $topicN = merge $topicN (dict $t.key $n) -}}
+{{- end -}}
+{{- $gradeN := dict -}}
+{{- range $nums }}{{ $g := . }}{{ $k := 0 }}{{ range $items }}{{ if in .grades $g }}{{ $k = add $k 1 }}{{ end }}{{ end }}{{ $gradeN = merge $gradeN (dict (string $g) $k) }}{{ end -}}
+{{- $cn := slice -}}
+{{- range slice "A" "B" "C" "D" }}{{ $l := . }}{{ $k := 0 }}{{ range $items }}{{ if and (ne .column "practise") (in .criteria $l) }}{{ $k = add $k 1 }}{{ end }}{{ end }}{{ $cn = $cn | append $k }}{{ end -}}
+{{- $critN := dict "A" (index $cn 0) "B" (index $cn 1) "C" (index $cn 2) "D" (index $cn 3) -}}
+{{- /* card tags in use (a Scratch, not merge, keeps a key such as "criterion B pack" as written) */ -}}
+{{- $sc := newScratch }}{{ $tagL := slice }}{{ range $items }}{{ $sc.Add .tag 1 }}{{ $tagL = $tagL | append .tag }}{{ end -}}
+{{- $types := slice }}{{ range uniq $tagL }}{{ $k := $sc.Get . }}{{ $types = $types | append (dict "k" (partial "shelf-hub/slug.html" .) "label" . "n" $k "sort" (printf "%04d|%s" (sub 9999 $k) .)) }}{{ end -}}
+{{- $tiers := slice -}}
+{{- range $items }}{{ with index $res .url }}{{ with .Params.tier }}{{ $tiers = $tiers | append (lower .) }}{{ end }}{{ end }}{{ end -}}
+{{- return (dict "S" $S "items" $items "cells" $cells "preview" $preview "tools" $tools "topicN" $topicN "gradeN" $gradeN
+      "critN" $critN "types" (sort $types "sort") "tiers" (uniq (sort $tiers)) "hi" $hi "live" $live "res" $res) -}}

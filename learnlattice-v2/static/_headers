@@ -53,6 +53,13 @@
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
+# The shelf page's pool (layouts/partials/shelf-hub/pool.html): fingerprinted name, so it never goes stale. One rule
+# per subject page on the shelf layout: Cloudflare allows only one * per rule. The tasks.*.json rule above serves the
+# old maths layout (the rollback).
+/subjects/mathematics/shelf.*.json
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
 # Images are not versioned (same name after an edit): a week fresh, then revalidated in the background.
 /img/*
   ! Cache-Control

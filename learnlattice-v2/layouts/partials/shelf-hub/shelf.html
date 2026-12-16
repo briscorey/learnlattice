@@ -1,0 +1,42 @@
+{{- /* shelf-hub/shelf.html: one topic's shelf on the subject page: H2 (a link to the topic page), the subtopic chips,
+       phone jump tabs, then the three columns (H3 + one-line sub) with the default preview cards, the teach tools line
+       and "See all N" (a real link to the topic page; static/js/shelf.js turns it into "Show N more" in place).
+       Every shelf is in the HTML and none is `hidden` (shelf-hub/head.html hides the closed ones before first paint).
+       Anchors: #<topic key> and each data/subject_topics.yaml `old_keys` name (old links), #<topic>-<column>.
+       Call: {{ partial "shelf-hub/shelf.html" (dict "D" $D "t" $topic) }} */ -}}
+{{- $D := .D }}{{ $t := .t -}}
+{{- $see := index $t.see_all 0 -}}
+<section class="sp-shelf {{ $t.colour }}" id="shelf-{{ $t.key }}" data-sp-shelf="{{ $t.key }}" data-tab="teach" aria-labelledby="sp-h-{{ $t.key }}">
+  <span class="sp-anchor" id="{{ $t.key }}"></span>{{ range $t.old_keys }}<span class="sp-anchor" id="{{ . }}"></span>{{ end }}
+  <div class="sp-shelf-head">
+    <h2 id="sp-h-{{ $t.key }}" tabindex="-1"><a href="{{ $see }}">{{ $t.label }}</a><span class="sp-shelf-sub">teach, practise and assess</span></h2>
+    {{- with $t.subtopics }}
+    <ul class="sp-chips" aria-label="{{ $t.label }} subtopics">{{ range . }}<li><span class="sp-chip" data-sp-sub="{{ .key }}">{{ .label }}</span></li>{{ end }}</ul>
+    {{- end }}
+  </div>
+  <div class="sp-tabs" role="navigation" aria-label="{{ $t.label }}: jump to a column">
+    {{- range site.Data.jobs.columns }}
+    <a href="#{{ $t.key }}-{{ .key }}" data-sp-tab="{{ .key }}">{{ .heading }} <i>{{ len (index $D.cells (printf "%s|%s" $t.key .key)) }}</i></a>
+    {{- end }}
+  </div>
+  <div class="sp-cols">
+    {{- range site.Data.jobs.columns }}
+    {{- $c := .key }}{{ $all := index $D.cells (printf "%s|%s" $t.key $c) }}{{ $pv := index $D.preview (printf "%s|%s" $t.key $c) }}
+    <div class="sp-col sp-col--{{ $c }}" id="{{ $t.key }}-{{ $c }}" data-sp-col="{{ $c }}">
+      <h3 class="sp-col-h">{{ .heading }} <span>{{ .sub }}</span></h3>
+      {{- if $pv }}
+      <ul class="sp-list" data-sp-list>{{ range $pv }}{{ partial "shelf-hub/card.html" . }}{{ end }}</ul>
+      {{- else }}
+      <p class="sp-empty" data-sp-list>Nothing here yet. <a href="{{ $see }}">See the {{ $t.label }} page</a></p>
+      {{- end }}
+      {{- if eq $c "teach" }}{{ with index $D.tools $t.key }}
+      <p class="sp-tools"><span>Interactives and worked examples:</span> {{ range $i, $x := . }}{{ if $i }} · {{ end }}<a href="{{ $x.url }}">{{ $x.short_title }}</a>{{ end }}</p>
+      {{- end }}{{ end }}
+      {{- if gt (len $all) (len $pv) }}
+      <a class="sp-more" href="{{ $see }}" data-sp-more="{{ $c }}">See all {{ len $all }}<span class="sr-only"> {{ $t.label }} {{ lower .heading }} resources</span></a>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{- /**/ -}}

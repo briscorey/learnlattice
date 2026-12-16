@@ -2,12 +2,15 @@
        tools/gen_critical_css.py) and the byte budgets in tools/check_perf.py. "" = no critical CSS: the page
        keeps one render-blocking stylesheet (always correct, just one round trip slower). Worksheet generators have
        none on purpose: their first screen needed 71 KB of critical CSS (maths-hub.css, the generator and skill
-       sheets), which does not fit their 88 KB HTML budget (Dec 2026, audit batch 4). */ -}}
+       sheets), which does not fit their 88 KB HTML budget (Dec 2026, audit batch 4).
+       "shelf-hub" = a subject page on the shelf layout (layouts/subjects/shelf-hub.html, front matter
+       `layout: "shelf-hub"`); "maths-hub" = the old maths page layout (the rollback) and the five maths topic pages. */ -}}
 {{- $t := "" -}}
 {{- if .IsHome -}}{{- $t = "home" -}}
 {{- else if and (eq .Kind "page") (eq .Section "resources") (eq (.Params.layout | default "") "") -}}{{- $t = cond (not (not .Params.summary_card)) "pack" "resource" -}}
 {{- else if and (eq .Kind "page") (eq .Section "blog") (eq (.Params.layout | default "") "") -}}{{- $t = "blog" -}}
 {{- else if and (eq .Kind "page") (eq .Section "labs") (eq (.Params.layout | default "") "") -}}{{- $t = "lab" -}}
+{{- else if eq (.Params.layout | default "") "shelf-hub" -}}{{- $t = "shelf-hub" -}}
 {{- else if and (eq .Section "subjects") (in (slice "mathematics" "maths-branch") (.Params.layout | default "")) -}}{{- $t = "maths-hub" -}}
 {{- else if and (eq .Type "eal") (eq (.Params.layout | default "") "unit") -}}{{- $t = "eal" -}}
 {{- else if and (eq .Kind "section") (eq .Section "games") -}}{{- $t = "games" -}}

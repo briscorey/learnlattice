@@ -88,7 +88,7 @@ summaryLength = 30
       title = "All Mathematics"
       icon = "books"
       url = "/subjects/mathematics/"
-      description = "{maths} tasks: filter by grade, criterion, type and topic."
+      description = "Lessons, worksheets and tasks by topic, grade and MYP criterion."
     [[params.nav_dropdowns.items]]
       title = "Number Sense"
       icon = "abacus"

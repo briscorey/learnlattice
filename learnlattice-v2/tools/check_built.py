@@ -82,6 +82,12 @@ what Google, the search box and a teacher actually get.
      quoted path). static/_redirects sends them to /year-levels/grade-(N+5)/; a redirect to the hub of a grade that is
      not live yet (data/grades.yaml status soon) may point at a page that is not built yet. 24b: the hub of every live
      grade is built and the hub of a grade that is not live yet is not (content/year-levels/_index.md holds it back).
+ 25. Fragment links: every internal link with a #fragment (another page's or the same page's, and SVG sprite
+     references /icons/...svg#id) points at an id (or <a name>) on the target; ids inside <details> count. Skipped: "#",
+     "#top", text fragments (#:~:), and targets that route the hash in JavaScript and say so with a `data-hash-routes`
+     attribute on <body> or a container (/students/help/). Duplicate ids on a page are warnings. The maths page
+     (/subjects/mathematics/) is checked on whichever layout it uses: the shelf layout (head script, one shelf per
+     topic, never hidden, each item once, the old links' anchors) or the old filter hub after a rollback.
  23. SEO head: no article:*_time or JSON-LD date after today (a scheduled post must not leak into a list page's head),
      no canonical, og:url or sitemap <loc> ending in .html (Cloudflare Pages serves /x.html at /x and redirects the
      .html address), one robots meta tag per page. Self-test: python3 tests/check_seo_head.test.py
@@ -277,6 +283,10 @@ def main(argv):
     fails.extend(check_myp_year_terms(pub, locs))
     # 24b. grade hubs follow data/grades.yaml: live grades built, not-yet-live grades held back
     fails.extend(check_grade_hubs(pub))
+    # 25. fragment links land on an id
+    ff, fw = check_fragments(pub)
+    fails.extend(ff)
+    warns.extend(fw)
     # 14. qRange stages cover the question bank exactly
     for g in glob.glob(os.path.join(pub, "games", "**", "*.html"), recursive=True):
         msg = check_qranges(open(g, encoding="utf-8").read())
@@ -1028,6 +1038,15 @@ def check_listings(pub):
                     fails.append("maths hub counts %s tasks but %s holds %d cards" % (n.group(1), ms.group(1), len(cards)))
             except (OSError, ValueError, KeyError) as e:
                 fails.append("maths hub JSON %s does not load: %s" % (ms.group(1), e))
+        sp = re.search(r'data-sp-src="([^"]+)"', h)
+        if sp:  # the shelf layout: the pool behind filters, search and "See all" holds every item the tiles count
+            tiles = [int(n) for n in re.findall(r'<em class="sp-tile-n" data-sp-n>(\d+) resources</em>', h)]
+            try:
+                items = json.load(open(os.path.join(pub, sp.group(1).lstrip("/")), encoding="utf-8"))["items"]
+                if not items or len(items) != sum(tiles):
+                    fails.append("maths page tiles count %d items but %s holds %d" % (sum(tiles), sp.group(1), len(items)))
+            except (OSError, ValueError, KeyError) as e:
+                fails.append("maths page pool %s does not load: %s" % (sp.group(1), e))
     return fails
 
 
@@ -1256,6 +1275,121 @@ def term_counts(retired):
     return out
 
 
+MATHS_OLD_ANCHORS = ("assessment", "worked-examples", "worksheets", "browse", "start", "maths-labs")
+
+
+def maths_topics(root=None):
+    """[(key, [old keys])] of the maths topics in data/subject_topics.yaml."""
+    data = yaml.safe_load(open(os.path.join(root or ROOT, "data", "subject_topics.yaml"), encoding="utf-8")) or {}
+    for s in data.get("subjects") or []:
+        if s.get("key") == "mathematics":
+            return [(t["key"], list(t.get("old_keys") or [])) for t in s.get("topics") or []]
+    return []
+
+
+def check_maths_page(html, root=None):
+    """/subjects/mathematics/ on whichever layout it uses. Shelf layout (layouts/subjects/shelf-hub.html, data-sp-root):
+    the head script that sets <html data-sp> before first paint, one shelf per maths topic (id shelf-<key>), never
+    `hidden` in the HTML, each item at most once across the shelves, and the old links' anchors: #assessment,
+    #worked-examples, #worksheets, #browse, #start, #maths-labs, each topic key and old topic name. Old layout
+    (layouts/subjects/mathematics.html, the rollback): the filter browser markup."""
+    out = []
+    name = "maths page /subjects/mathematics/"
+    if "data-sp-root" not in html:
+        for f in ("data-mh-browser", 'data-f="grade"', 'data-f="crit"', 'data-f="type"', 'data-f="topic"', 'id="assessment"', 'id="worked-examples"'):
+            if f not in html:
+                out.append("%s lacks %s" % (name, f))
+        return out
+    head = html.split("</head>", 1)[0]
+    if 'setAttribute("data-sp"' not in head:
+        out.append("%s: the head script that sets <html data-sp> before first paint is missing (partial shelf-hub/head.html)" % name)
+    topics = maths_topics(root)
+    tags = re.findall(r'<section class="sp-shelf\b[^>]*>', html)
+    ids = [re.search(r'\sid="shelf-([^"]+)"', t) for t in tags]
+    got = [m.group(1) for m in ids if m]
+    if len(tags) != len(topics) or sorted(got) != sorted(k for k, _ in topics):
+        out.append("%s has shelves %s, expected one per maths topic: %s" % (name, got, [k for k, _ in topics]))
+    for t in tags:
+        if re.search(r"\shidden\b", t):
+            out.append("%s: a shelf is hidden in the HTML (%s): never `hidden`, the head CSS hides closed shelves" % (name, t[:80]))
+    seen = {}
+    for body in re.findall(r'<section class="sp-shelf\b.*?</section>', html, re.S):
+        for u in re.findall(r'<a class="sp-c" href="([^"]+)"', body):
+            seen[u] = seen.get(u, 0) + 1
+    for u, n in sorted(seen.items()):
+        if n > 1:
+            out.append("%s shows %s %d times across the shelves (each item once)" % (name, u, n))
+    page_ids = set(re.findall(r'\sid="([^"]+)"', html))
+    for a in list(MATHS_OLD_ANCHORS) + [x for k, old in topics for x in [k] + old]:
+        if a not in page_ids:
+            out.append("%s lacks the anchor #%s (old links land on it)" % (name, a))
+    return out
+
+
+# ── 25. fragment links ───────────────────────────────────────────────────────
+FRAG_HREF = re.compile(r'href="((?:https?://learnlattice\.org)?/[^"#]*|)#([^"]*)"')
+FRAG_SKIP = ("", "top")
+
+
+def _frag_html(text):
+    """Markup a browser shows as elements: no <script>/<template> bodies (their href="#..." strings and ids are
+    built at run time) and no comments."""
+    text = re.sub(r"<(script|template)\b.*?</\1>", " ", text, flags=re.S | re.I)
+    return re.sub(r"<!--.*?-->", " ", text, flags=re.S)
+
+
+def check_fragments(pub):
+    """25. Every internal link with a fragment (href="/page/#frag", "#frag", or an SVG sprite "/icons/x.svg#id") points
+    at an id (or <a name>) that exists on the target, <details> contents included. Skipped: "#", "#top", text
+    fragments (#:~:), targets that are not in the build (rule 10 reports those) and targets that route the hash in
+    JavaScript and declare it with a `data-hash-routes` attribute (on <body> or a container: /students/help/#algebra
+    opens a topic). Duplicate ids on a page are warnings. Returns (fails, warnings)."""
+    from urllib.parse import unquote
+    fails, warns, cache = [], [], {}
+
+    def target_file(path):
+        p = os.path.join(pub, path.lstrip("/"))
+        for c in ((os.path.join(p, "index.html"),) if path.endswith("/") else (p, p + ".html", os.path.join(p, "index.html"))):
+            if os.path.isfile(c):
+                return c
+        return None
+
+    def info(f):
+        if f not in cache:
+            text = _frag_html(open(f, encoding="utf-8", errors="ignore").read())
+            ids = re.findall(r'\sid="([^"]+)"', text) + re.findall(r"\sid='([^']+)'", text)
+            names = re.findall(r'<a\s[^>]*\bname="([^"]+)"', text)
+            cache[f] = (text, set(ids) | set(names), "data-hash-routes" in text, ids)
+        return cache[f]
+
+    pages = sorted(glob.glob(os.path.join(pub, "**", "*.html"), recursive=True))
+    bad = {}
+    for f in pages:
+        rel = "/" + os.path.relpath(f, pub).replace(os.sep, "/")
+        own = rel[: -len("index.html")] if rel.endswith("/index.html") else rel
+        text, _, _, ids = info(f)
+        dup = sorted({i for i in ids if ids.count(i) > 1}) if len(ids) != len(set(ids)) else []
+        if dup:
+            warns.append("%s has %d duplicate id(s): %s" % (own, len(dup), ", ".join(dup[:5])))
+        for path, frag in set(FRAG_HREF.findall(text)):
+            frag = unquote(frag.replace("&amp;", "&"))
+            if frag in FRAG_SKIP or frag.startswith(":~:"):
+                continue
+            path = re.sub(r"^https?://learnlattice\.org", "", path).split("?", 1)[0]
+            tf = target_file(path) if path else f
+            if not tf:
+                continue
+            _, tids, routes, _ = info(tf)
+            if routes or frag in tids:
+                continue
+            tgt = path or own
+            bad.setdefault((tgt, frag), []).append(own)
+    for (tgt, frag), froms in sorted(bad.items()):
+        fails.append("%s links to %s#%s, but that page has no id \"%s\"%s" % (
+            froms[0], tgt, frag, frag, " (and %d more pages)" % (len(froms) - 1) if len(froms) > 1 else ""))
+    return fails, warns
+
+
 def check_navigation(pub, params):
     fails = []
     retired = set(params.get("retired_urls", []))
@@ -1279,11 +1413,8 @@ def check_navigation(pub, params):
         m = re.search(r'subj-card-count">0 resources|subj-hero-count">0<', html)
         if m:
             fails.append("subject hub %s shows a zero count (%s)" % (url, m.group(0)))
-    # maths hub filters
-    maths = page("/subjects/mathematics/") or ""
-    for f in ("data-mh-browser", 'data-f="grade"', 'data-f="crit"', 'data-f="type"', 'data-f="topic"', 'id="assessment"', 'id="worked-examples"'):
-        if f not in maths:
-            fails.append("maths hub /subjects/mathematics/ lacks %s" % f)
+    # maths page: the shelf layout or (after a rollback) the old filter hub
+    fails.extend(check_maths_page(page("/subjects/mathematics/") or ""))
     for b in ("number-sense", "fractions", "algebra", "geometry", "statistics"):
         html = page("/subjects/%s/" % b) or ""
         for f in ('data-f="crit"', 'data-f="type"', 'data-f="grade"'):

@@ -1,0 +1,41 @@
+{{- /* shelf-hub/pool.html: the subject's FULL shelf pool as one fingerprinted JSON file, e.g.
+       /subjects/mathematics/shelf.<sha256>.json (same pattern as the old maths tasks.<hash>.json). static/js/shelf.js
+       fetches it the first time a teacher filters, searches or opens "See all". Returns the resource.
+       Call: {{ $pool := partial "shelf-hub/pool.html" $D }}   ($D from partial shelf-hub/data.html)
+
+       {"v":1,
+        "items": [ in server order (shelf-hub/data.html), short keys:
+          u url  t short title  k topic  c column  g grades  r criteria ("BC")  y card tag  s page score  d date
+          (front matter, YYYY-MM-DD)  b subtopic chips  x search text (lower case: full title, description, tags,
+          chip labels)  and only when true: f featured  h Start here  o teach tool  m on both subjects  e tier ],
+        "units", "words": data/unit_aliases.yaml (the search aliases),
+        "lt": link URL -> page title for the alias link lines}
+*/ -}}
+{{- $D := . -}}
+{{- $S := $D.S -}}
+{{- $chipL := dict }}{{ range $S.topics }}{{ range .subtopics }}{{ $chipL = merge $chipL (dict .key .label) }}{{ end }}{{ end -}}
+{{- $out := slice -}}
+{{- range $D.items -}}
+  {{- $p := index $D.res .url -}}
+  {{- $words := slice .title -}}
+  {{- with $p }}{{ with .Description }}{{ $words = $words | append . }}{{ end }}{{ range .Params.tags }}{{ $words = $words | append . }}{{ end }}{{ end -}}
+  {{- range .subtopics }}{{ with index $chipL . }}{{ $words = $words | append . }}{{ end }}{{ end -}}
+  {{- $m := dict "u" .url "t" .short_title "k" .topic "c" .column "g" .grades "r" (delimit .criteria "") "y" .tag
+        "s" .score "d" .date "b" .subtopics "x" (lower (delimit $words " ")) -}}
+  {{- if .featured }}{{ $m = merge $m (dict "f" 1) }}{{ end -}}
+  {{- if .start_here }}{{ $m = merge $m (dict "h" 1) }}{{ end -}}
+  {{- if eq .source "tool" }}{{ $m = merge $m (dict "o" 1) }}{{ end -}}
+  {{- if .flags.multi_subject }}{{ $m = merge $m (dict "m" 1) }}{{ end -}}
+  {{- with $p }}{{ with .Params.tier }}{{ $m = merge $m (dict "e" (lower .)) }}{{ end }}{{ end -}}
+  {{- $out = $out | append $m -}}
+{{- end -}}
+{{- $A := site.Data.unit_aliases -}}
+{{- $lt := dict -}}
+{{- $urls := slice }}{{ range $k, $w := $A.words }}{{ range $w.links }}{{ $urls = $urls | append . }}{{ end }}{{ end -}}
+{{- range uniq $urls -}}
+  {{- $u := . }}{{ $pg := site.GetPage (strings.TrimSuffix "/" $u) -}}
+  {{- if not $pg }}{{ range first 1 (where site.Pages "RelPermalink" $u) }}{{ $pg = . }}{{ end }}{{ end -}}
+  {{- with $pg }}{{ $lt = merge $lt (dict $u (.LinkTitle | default .Title)) }}{{ end -}}
+{{- end -}}
+{{- $json := dict "v" 1 "items" $out "units" $A.units "words" $A.words "lt" $lt | jsonify -}}
+{{- return (resources.FromString (printf "subjects/%s/shelf.json" $S.key) $json | fingerprint "sha256") -}}

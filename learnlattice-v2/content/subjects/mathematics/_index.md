@@ -2,7 +2,8 @@
 title: "Mathematics"
 seo_title: "MYP Mathematics Tasks, Worksheets and Lessons | LearnLattice"
 description: "Free MYP maths lessons, worksheet generators and Criterion A–D tasks for Grades 6 to 9, by topic: number, fractions, algebra, geometry, statistics."
-layout: "mathematics"
+layout: "shelf-hub"
+shelf_subject: "mathematics"
 ---
 
 ## Free MYP Mathematics Resources

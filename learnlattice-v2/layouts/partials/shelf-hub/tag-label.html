@@ -1,0 +1,6 @@
+{{- /* shelf-hub/tag-label.html: the tag a shelf card shows for an item: its data/jobs.yaml tag in plainer words for two
+       of them, and "with Science" (or "with Maths") on a page that is on both subjects. Same rule as static/js/shelf.js tagText(). */ -}}
+{{- $words := dict "interdisciplinary unit" "cross-subject (IDU)" "exemplar" "marked example" -}}
+{{- $t := index $words .tag | default .tag -}}
+{{- if .flags.multi_subject }}{{ $t = printf "%s · with %s" $t (cond (eq .subject "mathematics") "Science" "Maths") }}{{ end -}}
+{{- return $t -}}

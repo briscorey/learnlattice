@@ -62,6 +62,12 @@ BUDGETS = {
     # home/pack critical +1 KB (Dec 2026, audit batch 2: dark-mode and contrast rules for above-the-fold parts)
     "home":      dict(html=112 * KB, css=360 * KB, js=60 * KB, critical=33 * KB),
     "maths-hub": dict(html=230 * KB, css=390 * KB, js=60 * KB, critical=38 * KB),
+    # shelf-hub = a subject page on the shelf layout (layouts/subjects/shelf-hub.html; /subjects/mathematics/ from Dec 2026).
+    # Measured 2026-12-16 on the maths page: html 108 KB (76 KB of page + 32 KB inline critical CSS), css 341 KB,
+    # js 77 KB (site scripts + shelf-core.js + shelf.js), critical 32 KB. Budgets ~15% above. The shelves render a
+    # fixed preview (data/jobs.yaml preview.size per column; the rest is in the fingerprinted pool JSON), so the HTML
+    # grows only with new topics or chips, not with each resource; 132 keeps it under the 85% listing note.
+    "shelf-hub": dict(html=132 * KB, css=390 * KB, js=90 * KB, critical=37 * KB),
     "resource":  dict(html=200 * KB, css=360 * KB, js=105 * KB, critical=51 * KB),
     # pack and lab critical raised 2026-12 (Dec 2026, geometry/statistics generator batch): regenerating critical CSS
     # brought in the EAL support panel and home-language switch (above the fold on desktop since EAL batch 2) and the
@@ -181,6 +187,8 @@ def page_type(rel, html):
         return "blog"
     if re.match(r"labs/[^/]+/index\.html$", rel):
         return "lab"
+    if "data-sp-root" in html:  # a subject page on the shelf layout (layouts/subjects/shelf-hub.html)
+        return "shelf-hub"
     if re.match(r"subjects/(mathematics|algebra|geometry|statistics|fractions|number-sense)/index\.html$", rel):
         return "maths-hub"
     return "other"
@@ -384,7 +392,13 @@ def main(argv):
             now = "missing %s" % e.filename
         for url in (re.search(r"sampled: ([^*]+)\*/", head) or re.search("()", "")).group(1).split():
             sp = os.path.join(public, url.strip("/"), "index.html")
-            if os.path.exists(sp) and '<style data-critical="%s">' % name[:-4] not in read_text(sp):
+            if not os.path.exists(sp) or '<style data-critical="%s">' % name[:-4] in read_text(sp):
+                continue
+            other = re.search(r'<style data-critical="([a-z-]+)">', read_text(sp))
+            if other:  # the page changed layout on purpose (e.g. the maths page rolled back): its old type's file is stale
+                notes.append("%s was sampled for %s critical CSS but now inlines %s (layout switched?): re-run "
+                             "python3 tools/gen_critical_css.py %s %s" % (url, name[:-4], other.group(1), name[:-4], other.group(1)))
+            else:
                 errors.append("%s: sampled %s page does not inline its critical CSS (layouts/partials/perf-type.html?)" % (url, name[:-4]))
         if now != mh.group(1):
             errors.append("assets/critical/%s is out of date (its CSS changed): run python3 tools/gen_critical_css.py %s" % (name, name[:-4]))
@@ -393,7 +407,8 @@ def main(argv):
     hdr = read_text(os.path.join(ROOT, "static", "_headers"))
     for path, must in (("/css/*", "immutable"), ("/js/*", "immutable"), ("/fonts/*", "immutable"), ("/icons/v/*", "immutable"),
                        ("/art/*", "immutable"), ("/eal/data/*", "immutable"), ("/browse/cards.*.json", "immutable"),
-                       ("/subjects/mathematics/tasks.*.json", "immutable"), ("/*", "stale-while-revalidate")):
+                       ("/subjects/mathematics/tasks.*.json", "immutable"),
+                       ("/subjects/mathematics/shelf.*.json", "immutable"), ("/*", "stale-while-revalidate")):
         block = re.search(r"^%s\n((?:[ \t]+.*\n?)+)" % re.escape(path), hdr, re.M)
         if not block or must not in block.group(1):
             errors.append("static/_headers: %s must keep a Cache-Control with %s" % (path, must))

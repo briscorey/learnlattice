@@ -1,0 +1,176 @@
+{{- /*
+  The shelf subject page (subject-pages redesign, phase 2): one calm page per subject, by topic and by job.
+  Hero → finder (search over the whole pool, grade and MYP criterion toggles, "More filters" by type) → topic tiles →
+  All topics view (filters or a search with no topic) → Start here (no topic open) → one shelf per topic (Teach /
+  Practise / Assess) → MYP help strip → About (the subject page's own text, in <details>).
+
+  Use: front matter `layout: "shelf-hub"` + `shelf_subject: "mathematics"` (a key in data/subject_topics.yaml).
+  The name is NOT subject/section/list on purpose: those would capture the science topic pages (phase 2 tech audit).
+  Live on /subjects/mathematics/ since December 2026. Rollback: set that page's `layout:` back to "mathematics"
+  (layouts/subjects/mathematics.html is kept; every check accepts either layout).
+
+  Data: partial shelf-hub/data.html (items, order, preview, counts), shelf-hub/pool.html (the fingerprinted JSON
+  pool), data/jobs.yaml (columns), data/subject_topics.yaml (topics, chips, hero, Start here), data/grades.yaml.
+  Behaviour: static/js/shelf-core.js (pure: URL state, filters, order, search; tests/shelf-core.test.js) and
+  static/js/shelf.js (DOM only). Styles: static/css/shelf-hub.css (prefix sp-). Never loads maths-hub.css or .js.
+  No JavaScript: every shelf shows with its preview cards, tiles jump to their shelf, the search goes to /search/.
+*/ -}}
+{{ define "head" }}
+{{- $D := partialCached "shelf-hub/data.html" (.Params.shelf_subject | default "mathematics") (.Params.shelf_subject | default "mathematics") -}}
+{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}
+{{ partial "shelf-hub/head.html" $D }}
+{{- end }}
+{{ define "main" }}
+{{- $key := .Params.shelf_subject | default "mathematics" -}}
+{{- $D := partialCached "shelf-hub/data.html" $key $key -}}
+{{- $S := $D.S -}}
+{{- $sp := site.GetPage (strings.TrimSuffix "/" $S.page) -}}
+{{- $pool := partial "shelf-hub/pool.html" $D -}}
+{{- $cols := site.Data.jobs.columns -}}
+{{- $critW := dict "A" "Knowing" "B" "Patterns" "C" "Communicating" "D" "Real-life" -}}
+{{- $topics := slice -}}
+{{- range $S.topics }}{{ $ch := dict }}{{ range .subtopics }}{{ $ch = merge $ch (dict .key .label) }}{{ end }}{{ $topics = $topics | append (dict "k" .key "l" .label "old" (.old_keys | default slice) "see" (index .see_all 0) "chips" $ch) }}{{ end -}}
+{{- $cfgCols := slice }}{{ range $cols }}{{ $cfgCols = $cfgCols | append (dict "k" .key "l" .heading "s" .sub) }}{{ end -}}
+{{- $cfgTypes := slice }}{{ range $D.types }}{{ $cfgTypes = $cfgTypes | append (dict "k" .k "l" .label) }}{{ end -}}
+{{- $grades := slice }}{{ range $D.live }}{{ $grades = $grades | append (int .num) }}{{ end -}}
+{{- $cfg := dict "subject" $S.label "page" $S.page "topics" $topics "grades" $grades "hi" $D.hi "cols" $cfgCols "crit" $critW
+      "types" $cfgTypes "tiers" $D.tiers "size" (int (site.Data.jobs.preview.size | default 4)) "cap" (int (site.Data.jobs.preview.tool_cap | default 1)) "allCap" 6 -}}
+{{- $short := cond (eq $key "mathematics") "maths" (lower $S.label) -}}
+<div class="sp" data-sp-root data-sp-src="{{ $pool.RelPermalink }}" data-sp-cfg="{{ $cfg | jsonify }}">
+
+<div class="sp-hero">
+  <div class="sp-hero-copy">
+    <p class="sp-kicker">Free MYP {{ $short }} · {{ partial "grades/range-text.html" . }} · no login</p>
+    <h1>{{ $S.hero.h1 | default (printf "MYP %s" $S.label) }}{{ with $S.hero.sub }} <span class="sp-h-sub">{{ . }}</span>{{ end }}</h1>
+    {{- with $S.hero.lead }}<p class="sp-lead">{{ . }}</p>{{ end }}
+  </div>
+  {{- with partial "subject-art.html" $key }}<span class="sp-hero-art">{{ partial "art-use.html" (dict "name" . "page" $) }}</span>{{ end }}
+</div>
+
+{{- /* Finder: works as plain links without JS (grades → year-level pages, criteria → criterion guides, search →
+       /search/). static/js/shelf.js turns the links into aria-pressed toggle buttons. */}}
+<section class="sp-find" id="browse" aria-labelledby="sp-find-h" data-sp-find>
+  <h2 class="sr-only" id="sp-find-h">Find {{ $short }} resources</h2>
+  <form class="sp-search" action="/search/" method="get" role="search" data-sp-form>
+    <label class="sr-only" for="sp-q">Search {{ $short }} resources</label>
+    <svg class="sp-glass" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="sp-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="fractions, Pythagoras, rubric…" data-sp-q>
+    <button type="button" class="sp-clear" data-sp-clear hidden>Clear</button>
+  </form>
+  <div class="sp-frow">
+    <div class="sp-fgroup" role="group" aria-labelledby="sp-gl">
+      <span class="sp-fl" id="sp-gl">Grade</span>
+      {{- range $D.live }}{{ $n := index $D.gradeN (string .num) | default 0 }}
+      <a class="sp-f sp-g" href="/year-levels/{{ .slug }}/" data-sp-g="{{ .num }}"{{ if not $n }} aria-disabled="true"{{ end }}>{{ .label }}<span class="sp-f-myp"> · MYP {{ .myp_year }}</span> <i>{{ $n }}</i></a>
+      {{- end }}
+    </div>
+    <div class="sp-fgroup" role="group" aria-labelledby="sp-cl">
+      <span class="sp-fl" id="sp-cl">MYP criterion</span>
+      {{- range slice "A" "B" "C" "D" }}{{ $n := index $D.critN . | default 0 }}
+      <a class="sp-f sp-k" href="/assessment/criterion-{{ lower . }}/" data-sp-c="{{ . }}"{{ if not $n }} aria-disabled="true"{{ end }}><b>{{ . }}</b> {{ index $critW . }} <i>{{ $n }}</i></a>
+      {{- end }}
+    </div>
+  </div>
+  <details class="sp-moref" data-sp-moref hidden>
+    <summary>More filters</summary>
+    <div class="sp-fgroup sp-fgroup--types" role="group" aria-label="Type of resource">
+      {{- range $D.types }}
+      <span class="sp-f sp-t" data-sp-t="{{ .k }}">{{ .label }} <i>{{ .n }}</i></span>
+      {{- end }}
+      {{- range $D.tiers }}
+      <span class="sp-f sp-t" data-sp-tier="{{ . }}">{{ title . }} maths (MYP 4–5)</span>
+      {{- end }}
+    </div>
+  </details>
+  <div class="sp-statusrow">
+    <p class="sp-status" role="status" data-sp-status></p>
+    <button type="button" class="sp-reset" data-sp-reset hidden>Clear filters</button>
+  </div>
+</section>
+
+<div class="sp-tiles" role="navigation" aria-label="{{ $S.label }} topics">
+  {{- range $S.topics }}
+  <a class="sp-tile {{ .colour }}" href="?topic={{ .key }}" data-sp-topic="{{ .key }}">
+    {{- with partial "subject-art.html" (index .see_all 0 | path.Base) }}<span class="sp-tile-art">{{ partial "art-use.html" (dict "name" . "page" $) }}</span>{{ end }}
+    <b class="sp-tile-t">{{ .label }}</b>
+    {{- with .subtitle }}<span class="sp-tile-sub">{{ . }}</span>{{ end }}
+    <em class="sp-tile-n" data-sp-n>{{ index $D.topicN .key }} resources</em>
+  </a>
+  {{- end }}
+</div>
+
+{{- /* All topics: filled by shelf.js for a filter or search with no topic (and for the old #assessment, #worksheets
+       and #worked-examples links). Without JavaScript it is a list of jumps to every topic's columns. */}}
+<section class="sp-all" id="sp-all" aria-labelledby="sp-all-h" data-sp-all>
+  <span class="sp-anchor" id="assessment"></span><span class="sp-anchor" id="worksheets"></span><span class="sp-anchor" id="worked-examples"></span>
+  <h2 id="sp-all-h" tabindex="-1">All topics</h2>
+  <div class="sp-links" data-sp-links hidden></div>
+  <div class="sp-all-body" data-sp-allbody>
+    {{- range $cols }}{{ $c := . }}
+    <p class="sp-jump"><b>{{ .heading }}:</b> {{ range $i, $t := $S.topics }}{{ if $i }} · {{ end }}<a href="#{{ $t.key }}-{{ $c.key }}">{{ $t.label }}</a>{{ end }}</p>
+    {{- end }}
+  </div>
+</section>
+
+{{- with where $D.items "start_here" true }}
+<section class="sp-start" id="start" aria-labelledby="sp-start-h">
+  <div class="sp-start-head"><h2 id="sp-start-h">Start here</h2><p>One strong pick for each job. Or open a topic above.</p></div>
+  <div class="sp-start-row">
+    {{- range $cols }}{{ $c := .key }}{{ $h := .heading }}
+    {{- range first 1 (where (where $D.items "start_here" true) "column" $c) }}
+    <div class="sp-pick sp-pick--{{ $c }}"><p class="sp-pick-k">{{ $h }}</p><ul class="sp-list">{{ partial "shelf-hub/card.html" . }}</ul></div>
+    {{- end }}
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- range $S.topics }}
+{{ partial "shelf-hub/shelf.html" (dict "D" $D "t" .) }}
+{{- end }}
+
+<section class="sp-help" aria-labelledby="sp-help-h">
+  <h2 id="sp-help-h">MYP help and planning</h2>
+  <div class="sp-help-grid">
+    <div class="sp-hcard sp-hcard--a">
+      <h3>Assessment</h3>
+      <ul>
+        {{- range slice "A" "B" "C" "D" }}<li><a href="/assessment/criterion-{{ lower . }}/">Criterion {{ . }} guide</a> <span>{{ index (dict "A" "knowing and understanding" "B" "investigating patterns" "C" "communicating" "D" "applying maths in real-life contexts") . }}</span></li>{{ end }}
+        <li><a href="/assessment/">Assessment toolkit</a> <span>packs, exemplars, report comments</span></li>
+        <li><a href="/free-rubric-pack/">Free rubric pack</a></li>
+      </ul>
+    </div>
+    <div class="sp-hcard sp-hcard--p">
+      <h3>Planning</h3>
+      <ul>
+        <li><a href="/unit-planning/">Unit planning</a></li>
+        <li><a href="/sequences/">Teaching sequences</a> <span>including the <a href="/sequences/algebra-unit/">full algebra unit</a></span></li>
+        <li><a href="/year-levels/">Year levels</a> <span>everything for one grade</span></li>
+        <li><a href="/concept-map/">Concept map</a></li>
+      </ul>
+    </div>
+    <div class="sp-hcard sp-hcard--m">
+      <h3>Also useful</h3>
+      <ul>
+        <li><a href="/worksheets/">Worksheet generators</a> <span>every {{ $short }} generator in one place</span></li>
+        <li><a href="/eal/">EAL hub</a> <span>word pages and a model <a href="/eal/writing-guides/#wg-justify">maths justification</a></span></li>
+        <li><a href="/assessment/comments/">Report comment bank</a></li>
+        <li id="maths-labs"><b>Maths Labs</b> <span>coming in 2027: conjecture, test, generalise, justify</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{{- with $sp }}{{ with .Content }}
+<section class="sp-about" aria-labelledby="sp-about-h">
+  <h2 id="sp-about-h">About these resources</h2>
+  <details class="sp-about-d" data-sp-about>
+    <summary>How the collection works, MYP criteria and EAL support</summary>
+    <div class="sp-about-body">{{ . | replaceRE `<(/?)h2` `<${1}h3` | safeHTML }}</div>
+  </details>
+</section>
+{{- end }}{{ end }}
+</div>
+<script src="{{ partialCached "asset.html" "/js/shelf-core.js" "/js/shelf-core.js" }}" defer></script>
+<script src="{{ partialCached "asset.html" "/js/shelf.js" "/js/shelf.js" }}" defer></script>
+{{ end }}
