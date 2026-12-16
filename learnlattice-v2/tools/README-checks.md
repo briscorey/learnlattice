@@ -28,13 +28,28 @@ CI (`.github/workflows/content-checks.yml`, on every pull request and push to `m
 | `python3 tools/gen_eal_mats.py --check` | every EAL unit with a word list (data/eal) has a current Word word mat in `static/downloads/eal/` (stale or missing: run `python3 tools/gen_eal_mats.py`); self-test `python3 tests/eal_pages.test.py` |
 | `python3 tools/check_eal.py` (and `python3 tests/check_eal.test.py`) | EAL word banks in `data/eal/`: schema, unique ids, definitions of 15 words or fewer, every unit file and picture partial exists, translations present and in the right script, links resolve (see `data/eal/README.md`) |
 | `python3 tools/check_packs.py` | every page with `pack_docx` has an up-to-date Word pack that agrees with its pinned answers |
-| `hugo` then `python3 tools/check_built.py PUBLIC_DIR` | the built site: shells hidden, no widget on assessments, KaTeX wherever maths appears, no unrenderable maths, worksheet generator markup, no adverts where they must not be |
+| `hugo` then `python3 tools/check_built.py PUBLIC_DIR` | the built site: shells hidden, no widget on assessments, KaTeX wherever maths appears, no unrenderable maths, worksheet generator markup, no adverts where they must not be; every `page#fragment` link lands on an id (rule 25: ids inside `<details>` count; `#`, `#top` and `#:~:` skipped; a page that routes its hash in JavaScript declares it with a `data-hash-routes` attribute, like `/students/help/`; duplicate ids are warnings); the maths page on whichever layout it uses (shelf layout or the old hub after a rollback) |
 | `python3 tools/check_art.py` (and `python3 tests/art.test.py`) | the ink + wash art: generated art current with `art/` (`tools/gen_ink.py`), house rules (viewBox, currentColor, wash variables, no hard-coded colours, no `<text>`, icon <= 2.5 KB, spot <= 14 KB), icon and art references resolve, emoji-as-icon ratchet (see "Art" below) |
 | `python3 tests/ornaments.test.py` (fix: `python3 tools/orn_masks.py`) | the ornament layer: the bullet mask in `static/css/art-ornaments.css` is current with `orn-bullet`, every `partial "orn.html"` name exists, ornaments stay under 4 KB, art-ornaments.css stays out of critical CSS |
 | `python3 tools/check_perf.py PUBLIC_DIR` (and `python3 tests/check_perf.test.py`) | performance budget on the same build: see "Page speed" below |
-| `python3 tools/check_shelf.py PUBLIC_DIR` (and `python3 tests/check_shelf.test.py`) | subject shelves (`data/jobs.yaml`, `data/subject_topics.yaml`, `data/teach_tools.yaml`, `data/unit_aliases.yaml`, `layouts/partials/shelf/collect.html`): every live maths and science resource, lab, generator and teach tool sits on exactly one topic and column per subject, no unmapped type or topic, at most 10 `shelf:`/`home:` overrides, featured and Start-here (`subject_featured`) picks valid (right topic and column, not Grade 10 only, no Grades 9–10 generator, never science-first on maths, Start here never a topic's first card), every subtopic chip matches an item and at most 2 items per topic sit on none, unit aliases point at real topics, chips, columns, tags, criteria and built pages, every card has a short title, the default preview holds at most 4 cards and 1 teach tool, and the private review page `/internal/shelf-review/` stays out of the sitemap, search, feeds and links; prints the gap list and short titles over 60 characters |
+| `python3 tools/check_shelf.py PUBLIC_DIR` (and `python3 tests/check_shelf.test.py`) | subject shelves (`data/jobs.yaml`, `data/subject_topics.yaml`, `data/teach_tools.yaml`, `data/unit_aliases.yaml`, `layouts/partials/shelf/collect.html`): every live maths and science resource, lab, generator and teach tool sits on exactly one topic and column per subject, no unmapped type or topic, at most 10 `shelf:`/`home:` overrides, featured and Start-here (`subject_featured`) picks valid (right topic and column, not Grade 10 only, no Grades 9–10 generator, never science-first on maths, Start here never a topic's first card), every subtopic chip matches an item and at most 2 items per topic sit on none, unit aliases point at real topics, chips, columns, tags, criteria and built pages, every card has a short title, the default preview holds at most 4 cards and 1 teach tool, and the private review page `/internal/shelf-review/` stays out of the sitemap, search, feeds and links; a subject page on the shelf layout (`/subjects/mathematics/`) shows each item once across its shelves, every topic column has a card or the empty line, every See-all link is built, and its fingerprinted pool JSON holds exactly the review page's items; prints the gap list and short titles over 60 characters |
 
 Run them locally before you push (`pip install pyyaml` once).
+
+**By hand, not in CI: `python3 tools/shelf_smoke.py BASE_URL [OUT_DIR]`.** A Playwright smoke test of the maths page on
+the shelf layout (`layouts/subjects/shelf-hub.html`), for a local build (`python3 -m http.server 8742 -d PUBLIC_DIR`,
+then `http://localhost:8742`), a preview deploy or production: no console errors; without JavaScript all 5 shelves
+show; the Algebra tile opens only its shelf and Back restores the page; Grade 8 narrows; criterion D with no topic
+opens All topics with Teach and Assess only; "Pythagoras" finds Pythagoras; the old links (`#assessment`,
+`?type=exemplar#browse`, `?topic=number-sense`, `#fractions`, `#worked-examples`) land; no horizontal overflow at
+390 px; a keyboard pass reaches the search box, a grade and a tile, and Enter opens the tile. It saves screenshots
+(light, dark, phone, no-JS, All topics D, Grade 8 Algebra, search) to OUT_DIR (default `/tmp/shelf-smoke/`): look at
+them, the checks cannot judge layout. Run it after any change to the shelf page and after each deploy of one.
+
+**Rollback of the maths page:** set `layout: "mathematics"` in `content/subjects/mathematics/_index.md` (and drop
+`shelf_subject`). The old template is kept and every check accepts either layout; `node tests/shelf-core.test.js PUBLIC`
+skips its built-pool tests then, and `check_perf.py` notes that the critical CSS was sampled for the other layout
+(re-run `python3 tools/gen_critical_css.py maths-hub shelf-hub` if the rollback is for more than a day).
 
 ## Maths checks (`data/maths_checks/*.yaml`)
 
@@ -566,21 +581,21 @@ Every slow-page fix from the December 2026 speed pass is pinned by `check_perf.p
 
 | Rule | Fails when | Fix |
 |---|---|---|
-| byte budgets | a page's HTML, linked CSS, up-front JS or inlined critical CSS is over `BUDGETS` for its type (home, maths-hub, resource, pack, blog, lab, worksheet, eal, games, other) | make it smaller; raise a budget only on purpose, in the same PR, and say why |
+| byte budgets | a page's HTML, linked CSS, up-front JS or inlined critical CSS is over `BUDGETS` for its type (home, maths-hub, shelf-hub, resource, pack, blog, lab, worksheet, eal, games, other) | make it smaller; raise a budget only on purpose, in the same PR, and say why |
 | third parties | `<link rel="stylesheet" href="https://...">` outside `<noscript>`, a third-party `<script src>` without `async`/`defer`, a `preconnect` to an origin the page never uses | preload + swap (as KaTeX does), defer, drop the preconnect |
 | asset versions | a local `/css/` or `/js/` file without a version that follows its content | `{{ partialCached "asset.html" "/js/x.js" "/js/x.js" }}` gives `/js/x.js?v=<sha256 prefix>`; dynamic names: `{{ $js := printf "/js/labs/%s.js" .Params.lab }}{{ partialCached "asset.html" $js $js }}`. Pages copied from `static/` (games, interactives) and `/icons/v/` URLs in `static/js` are checked too: type `?v=<first 10 hex of the file's SHA-256>` there (the failure message gives it) |
 | images | an `<img>` without `width` and `height` | add the intrinsic size (CSS still sets the shown size; add `height:auto` where CSS sets only the width) |
 | font preloads | a `rel=preload as=font` URL that is not exactly a `url()` in the page's CSS (downloads twice) | preload through `asset.html`: the bundle's font URLs are versioned the same way |
 | critical CSS | `assets/critical/*.css` older than the CSS it was made from, a sampled page that does not inline it, or a page that inlines it but still has a render-blocking local stylesheet | `python3 tools/gen_critical_css.py`; page CSS through `{{ partial "css.html" (dict "page" . "href" "/css/x.css") }}` |
 | listing pages (note) | a page that lists resources (`LISTING_PAGES`: /browse/, grade, subject, tag and other term pages, the maths hub...) passes 85% of its HTML budget. A note, not a failure: these pages grow with every batch, so it comes early. `check_perf.py -v` lists the fullest | give the page a fixed size: a fixed number of cards, the rest loaded on demand and still reachable as plain links (see "Listing pages" below) |
-| `_headers` | the year-long immutable caching of `/css/*`, `/js/*`, `/fonts/*`, `/icons/v/*`, the fingerprinted `/art/*`, `/eal/data/*`, `/browse/cards.*.json`, `/subjects/mathematics/tasks.*.json`, or the HTML default with `stale-while-revalidate` is gone | restore it |
+| `_headers` | the year-long immutable caching of `/css/*`, `/js/*`, `/fonts/*`, `/icons/v/*`, the fingerprinted `/art/*`, `/eal/data/*`, `/browse/cards.*.json`, `/subjects/mathematics/tasks.*.json`, `/subjects/mathematics/shelf.*.json`, or the HTML default with `stale-while-revalidate` is gone | restore it |
 
 Exceptions go in `tools/check_perf_allow.yaml` (page glob, asset, reason); stale entries are reported. There are none:
 `layouts/worksheets/**` moved to `asset.html` in December 2026, and `/js/worksheets/*` and the worksheet CSS are immutable again.
 
 **How the CSS loads.** `layouts/partials/critical-css.html` bundles the site CSS into `/css/site.min.css?v=<hash>`
 (a stable path, so a page cached from an older deploy never asks for a deleted file). On the main page types
-(`layouts/partials/perf-type.html`: home, resource, pack, maths-hub, lab, blog, EAL unit, games index) it
+(`layouts/partials/perf-type.html`: home, resource, pack, maths-hub, shelf-hub, lab, blog, EAL unit, games index) it
 inlines `assets/critical/<type>.css`
 and loads the bundle and the page CSS without blocking the first paint; every other page links the bundle normally.
 **After changing anything in `static/css/` that those pages use, or the markup at the top of those pages, run
