@@ -60,6 +60,10 @@
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
+/subjects/science/shelf.*.json
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
 # Images are not versioned (same name after an edit): a week fresh, then revalidated in the background.
 /img/*
   ! Cache-Control

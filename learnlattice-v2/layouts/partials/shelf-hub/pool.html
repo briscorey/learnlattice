@@ -8,7 +8,11 @@
           u url  t short title  k topic  c column  g grades  r criteria ("BC")  y card tag  s page score  d date
           (front matter, YYYY-MM-DD)  b subtopic chips  x search text (lower case: full title, description, tags,
           chip labels)  and only when true: f featured  h Start here  o teach tool  m on both subjects  e tier ],
-        "units", "words": data/unit_aliases.yaml (the search aliases),
+        "units", "words": data/unit_aliases.yaml (the search aliases: `units` for maths, `<key>_units` for another
+          subject, e.g. `science_units`) as they apply on THIS subject's page: a target on
+          another subject's topic becomes {"subject": <that subject>} (the "that sounds like a ... unit" link), a
+          {"subject"} target naming this subject is dropped (the word is then searched as text), and data/shelf_pages.yaml
+          `words_drop`, `words` and `link_map` adjust the words (science criterion names, science guides),
         "lt": link URL -> page title for the alias link lines}
 */ -}}
 {{- $D := . -}}
@@ -30,12 +34,35 @@
   {{- $out = $out | append $m -}}
 {{- end -}}
 {{- $A := site.Data.unit_aliases -}}
+{{- $P := $D.P | default dict -}}
+{{- $owner := dict }}{{ range site.Data.subject_topics.subjects }}{{ $sk := .key }}{{ range .topics }}{{ $owner = merge $owner (dict .key $sk) }}{{ end }}{{ end -}}
+{{- $units := dict -}}
+{{- /* each subject page reads its own map: maths `units`, science `science_units` (<key>_units); without one, the
+       shared `units` map (targets on another subject's topics become subject links below) */ -}}
+{{- $srcU := index $A (cond (eq $S.key "mathematics") "units" (printf "%s_units" $S.key)) | default $A.units | default dict -}}
+{{- range $k, $ts := $srcU -}}
+  {{- $keep := slice }}{{ $subs := slice -}}
+  {{- range $ts -}}
+    {{- if .subject }}{{ if ne .subject $S.key }}{{ $subs = $subs | append .subject }}{{ end -}}
+    {{- else }}{{ $o := index $owner (.topic | default "") | default $S.key }}{{ if eq $o $S.key }}{{ $keep = $keep | append . }}{{ else }}{{ $subs = $subs | append $o }}{{ end }}{{ end -}}
+  {{- end -}}
+  {{- range uniq $subs }}{{ $keep = $keep | append (dict "subject" .) }}{{ end -}}
+  {{- if $keep }}{{ $units = merge $units (dict $k $keep) }}{{ end -}}
+{{- end -}}
+{{- $lmap := $P.link_map | default dict -}}
+{{- $words := dict -}}
+{{- range $k, $w := merge ($A.words | default dict) ($P.words | default dict) -}}
+  {{- if not (in ($P.words_drop | default slice) $k) -}}
+    {{- with $w.links }}{{ $ls := slice }}{{ range . }}{{ $ls = $ls | append (index $lmap . | default .) }}{{ end }}{{ $w = merge $w (dict "links" $ls) }}{{ end -}}
+    {{- $words = merge $words (dict $k $w) -}}
+  {{- end -}}
+{{- end -}}
 {{- $lt := dict -}}
-{{- $urls := slice }}{{ range $k, $w := $A.words }}{{ range $w.links }}{{ $urls = $urls | append . }}{{ end }}{{ end -}}
+{{- $urls := slice }}{{ range $k, $w := $words }}{{ range $w.links }}{{ $urls = $urls | append . }}{{ end }}{{ end -}}
 {{- range uniq $urls -}}
   {{- $u := . }}{{ $pg := site.GetPage (strings.TrimSuffix "/" $u) -}}
   {{- if not $pg }}{{ range first 1 (where site.Pages "RelPermalink" $u) }}{{ $pg = . }}{{ end }}{{ end -}}
   {{- with $pg }}{{ $lt = merge $lt (dict $u (.LinkTitle | default .Title)) }}{{ end -}}
 {{- end -}}
-{{- $json := dict "v" 1 "items" $out "units" $A.units "words" $A.words "lt" $lt | jsonify -}}
+{{- $json := dict "v" 1 "items" $out "units" $units "words" $words "lt" $lt | jsonify -}}
 {{- return (resources.FromString (printf "subjects/%s/shelf.json" $S.key) $json | fingerprint "sha256") -}}

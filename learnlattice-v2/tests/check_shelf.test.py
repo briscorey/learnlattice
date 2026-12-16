@@ -196,6 +196,65 @@ class Shelf(unittest.TestCase):
                        "unknown card tag 'toy'", "unknown criterion 'E'"):
             self.assertFails(fails, needle)
 
+    def test_science_featured_maths_first_fails(self):
+        self.write("content/resources/mx.md", '---\ntitle: M\nsubjects: ["Mathematics", "Science"]\nresource_types: ["IDU"]\n---\n')
+        self.data["items"].append(item("mathematics", "/resources/mx/", "algebra", "teach"))
+        self.data["items"].append(item("science", "/resources/mx/", "physics", "teach", multi_subject=True))
+        self.data["subjects"][1]["topics"][0]["featured"] = {"teach": "/resources/mx/"}
+        self.assertFails(self.items(), "featured /resources/mx/ for science/physics teach is maths-first")
+        self.data["subjects"][1]["topics"][0]["featured"] = {"teach": "/labs/ramp/"}
+        self.data["subjects"][1]["subject_featured"] = {"teach": "/resources/mx/"}
+        self.assertFails(self.items(), "start-here /resources/mx/ for science teach is maths-first")
+
+    def test_science_chips_are_checked_too(self):
+        self.data["subjects"][1]["topics"][0]["subtopics"] = [{"key": "forces", "label": "Forces"}, {"key": "waves", "label": "Waves"}]
+        self.data["items"][5]["subtopics"] = ["forces"]
+        fails = self.items()
+        self.assertFails(fails, "subtopic chip physics/waves matches no item")
+        self.data["items"][4]["subtopics"] = ["light"]
+        self.assertFails(self.items(), "/resources/both/ names unknown subtopic 'light' on physics")
+
+    def test_every_subject_needs_complete_shelf_data(self):
+        chips = [{"key": k, "label": k} for k in ("a", "b", "c", "d")]
+        full = {"teach": "/t/", "practise": "/p/", "assess": "/a/"}
+        for s in self.data["subjects"]:
+            s["subject_featured"] = dict(full)
+            for t in s["topics"]:
+                t.update({"subtitle": "Line", "featured": dict(full), "subtopics": list(chips)})
+        self.data["subjects"][1]["topics"].append({"key": "skills", "bucket": True})  # a bucket needs none of it
+        self.assertEqual(cs.check_complete(self.data), [])
+        sci = self.data["subjects"][1]
+        sci["subject_featured"].pop("assess")
+        sci["topics"][0].update({"subtitle": " ", "featured": {"teach": "/t/"}, "subtopics": chips[:3] + [chips[0]] * 4})
+        fails = cs.check_complete(self.data)
+        for needle in ("science has no Start here pick (subject_featured) for assess", "topic science/physics has no subtitle",
+                       "topic science/physics has no featured practise pick", "topic science/physics has 7 subtopic chips (4-6)",
+                       "topic science/physics has two subtopic chips with key 'a'"):
+            self.assertFails(fails, needle)
+        self.data["subjects"][0]["topics"][0]["subtopics"] = chips[:3]
+        self.assertFails(cs.check_complete(self.data), "topic mathematics/number has 3 subtopic chips (4-6)")
+
+    def test_science_aliases_checked_against_science_topics(self):
+        self.data["subjects"][1]["topics"][0]["subtopics"] = [{"key": "forces", "label": "Forces"}]
+        self.write("data/unit_aliases.yaml", '"units":\n  "forces": [{"subject": "science"}]\n'
+                   '"science_units":\n  "forces and motion": [{"topic": "physics", "subtopic": "forces"}]\n'
+                   '  "algebra": [{"subject": "mathematics"}]\n'
+                   '"words":\n  "fair test": {"crit": "B"}\n')
+        self.write("public/subjects/mathematics/index.html", "<main>x</main>")
+        self.assertEqual(self.aliases(), [])
+        self.write("data/unit_aliases.yaml", '"units":\n  "physics": [{"topic": "physics"}]\n'
+                   '"science_units":\n  "cells": [{"topic": "biology"}]\n  "waves": [{"topic": "physics", "subtopic": "waves"}]\n'
+                   '  "ratio": [{"topic": "number"}]\n  "self": [{"subject": "science"}]\n'
+                   '"art_units":\n  "x": [{"topic": "y"}]\n')
+        fails = self.aliases()
+        for needle in ("unit alias 'physics' points at unknown maths topic 'physics'",
+                       "science_units alias 'cells' points at unknown science topic 'biology'",
+                       "science_units alias 'waves' points at unknown chip physics/waves",
+                       "science_units alias 'ratio' points at unknown science topic 'number'",
+                       "science_units alias 'self' sends the science page to itself",
+                       "unit_aliases map 'art_units' belongs to no subject"):
+            self.assertFails(fails, needle)
+
     def test_review_page_must_stay_private(self):
         self.write("public/internal/shelf-review/index.html", "<main data-pagefind-body>review</main>")
         self.write("public/sitemap.xml", "<loc>https://learnlattice.org/internal/shelf-review/</loc>")
@@ -208,8 +267,9 @@ class Shelf(unittest.TestCase):
 
     def test_main_reads_built_json_and_prints_gaps(self):
         self.write("public/internal/shelf-review/index.json", json.dumps(self.data))
-        old = cs.ROOT
+        old, old_complete = cs.ROOT, cs.check_complete
         cs.ROOT = self.root
+        cs.check_complete = lambda data: []  # the tiny fixture has no chips or subtitles; rule 12 has its own tests
         try:
             import io
             import contextlib
@@ -217,7 +277,7 @@ class Shelf(unittest.TestCase):
             with contextlib.redirect_stdout(buf):
                 rc = cs.main(["check_shelf.py", self.pub])
         finally:
-            cs.ROOT = old
+            cs.ROOT, cs.check_complete = old, old_complete
         self.assertEqual(rc, 0, buf.getvalue())
         self.assertIn("0  science", buf.getvalue())
 

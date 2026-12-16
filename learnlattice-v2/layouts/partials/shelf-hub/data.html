@@ -12,6 +12,10 @@
          items      the subject's items, in server order (topic, column, then the order above): the JSON pool order
          cells      "topic|column" -> ordered items           preview  "topic|column" -> the preview items
          tools      topic -> teach tools NOT in the preview (the "Interactives and worked examples" line)
+         labs       topic -> virtual labs in Teach NOT in the preview (the "Virtual labs" line, when data/shelf_pages.yaml
+                    gives the subject a labs_line)
+         bucket     bucket key -> its items (data/subject_topics.yaml `buckets`: not shelves; the help strip lists them)
+         P          the data/shelf_pages.yaml entry (page words and links; the maths one when the subject has none)
          topicN     topic -> item count                       gradeN   grade (string) -> item count
          critN      criterion letter -> Teach + Assess items with it
          types      [(dict k label n)] card tags in use, most items first (the "More filters" row)
@@ -26,7 +30,8 @@
 {{- $nums := slice }}{{ range $live }}{{ $nums = $nums | append (int .num) }}{{ end -}}
 {{- $hi := index (last 1 (sort $nums)) 0 -}}
 {{- $res := dict }}{{ range partialCached "resources-live.html" site "live" }}{{ $res = merge $res (dict .RelPermalink .) }}{{ end -}}
-{{- $cells := dict }}{{ $preview := dict }}{{ $tools := dict }}{{ $topicN := dict }}{{ $items := slice -}}
+{{- $P := index site.Data.shelf_pages $key | default (index site.Data.shelf_pages "mathematics") | default dict -}}
+{{- $cells := dict }}{{ $preview := dict }}{{ $tools := dict }}{{ $labs := dict }}{{ $topicN := dict }}{{ $items := slice -}}
 {{- range $S.topics -}}
   {{- $t := . }}{{ $n := 0 -}}
   {{- range site.Data.jobs.columns -}}
@@ -47,6 +52,8 @@
     {{- if eq $c "teach" -}}
       {{- $tl := slice }}{{ range $ord }}{{ if and (eq .source "tool") (not (in $pvU .url)) }}{{ $tl = $tl | append . }}{{ end }}{{ end -}}
       {{- $tools = merge $tools (dict $t.key $tl) -}}
+      {{- $ll := slice }}{{ if $P.labs_line }}{{ range $ord }}{{ if and (eq .source "lab") (not (in $pvU .url)) }}{{ $ll = $ll | append . }}{{ end }}{{ end }}{{ end -}}
+      {{- $labs = merge $labs (dict $t.key $ll) -}}
     {{- end -}}
     {{- $cells = merge $cells (dict (printf "%s|%s" $t.key $c) $ord) -}}
     {{- $preview = merge $preview (dict (printf "%s|%s" $t.key $c) $pv) -}}
@@ -55,6 +62,7 @@
   {{- end -}}
   {{- $topicN = merge $topicN (dict $t.key $n) -}}
 {{- end -}}
+{{- $bucket := dict }}{{ range $S.buckets }}{{ $bucket = merge $bucket (dict .key (where $all "topic" .key)) }}{{ end -}}
 {{- $gradeN := dict -}}
 {{- range $nums }}{{ $g := . }}{{ $k := 0 }}{{ range $items }}{{ if in .grades $g }}{{ $k = add $k 1 }}{{ end }}{{ end }}{{ $gradeN = merge $gradeN (dict (string $g) $k) }}{{ end -}}
 {{- $cn := slice -}}
@@ -65,5 +73,5 @@
 {{- $types := slice }}{{ range uniq $tagL }}{{ $k := $sc.Get . }}{{ $types = $types | append (dict "k" (partial "shelf-hub/slug.html" .) "label" . "n" $k "sort" (printf "%04d|%s" (sub 9999 $k) .)) }}{{ end -}}
 {{- $tiers := slice -}}
 {{- range $items }}{{ with index $res .url }}{{ with .Params.tier }}{{ $tiers = $tiers | append (lower .) }}{{ end }}{{ end }}{{ end -}}
-{{- return (dict "S" $S "items" $items "cells" $cells "preview" $preview "tools" $tools "topicN" $topicN "gradeN" $gradeN
+{{- return (dict "S" $S "items" $items "cells" $cells "preview" $preview "tools" $tools "labs" $labs "bucket" $bucket "P" $P "topicN" $topicN "gradeN" $gradeN
       "critN" $critN "types" (sort $types "sort") "tiers" (uniq (sort $tiers)) "hi" $hi "live" $live "res" $res) -}}

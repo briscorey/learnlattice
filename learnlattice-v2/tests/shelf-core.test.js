@@ -1,7 +1,7 @@
 // Tests for the shelf subject page logic (static/js/shelf-core.js): URL state, old links, filters, the All topics
 // view, ordering, nearest grade, search with aliases, the remembered grade and Back/Forward.
 // Run: node tests/shelf-core.test.js            (a small fixture pool, below)
-//      node tests/shelf-core.test.js PUBLIC_DIR (also the real maths pool and config from the built preview page)
+//      node tests/shelf-core.test.js PUBLIC_DIR (also the real maths and science pools and configs from the built pages)
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -273,6 +273,67 @@ test('search: a science unit points to the Science page', () => {
   assert.ok(sr.science);
 });
 
+// ── a second subject (science): the same core with data/shelf_pages.yaml settings ──
+const SCFG = {
+  subject: 'Science', key: 'science', short: 'science', page: '/subjects/science/', hi: 9, size: 4, cap: 1, allCap: 6,
+  grades: [6, 7, 8, 9],
+  topics: [
+    { k: 'physics', l: 'Physics', old: [], see: '/subjects/physics/', chips: {}, c: 'b-physics' },
+    { k: 'chemistry', l: 'Chemistry', old: [], see: '/subjects/chemistry/', chips: {}, c: 'b-chemistry' },
+    { k: 'earth-space', l: 'Earth and space', old: ['earth-science', 'space-science'], see: '/subjects/earth-science/', chips: {}, c: 'nb-lab-earth' }
+  ],
+  cols: CFG.cols,
+  crit: { A: 'Knowing', B: 'Inquiring and designing', C: 'Processing and evaluating', D: 'Reflecting' },
+  types: [{ k: 'lab', l: 'lab' }, { k: 'investigation-pack', l: 'investigation pack' }, { k: 'generator', l: 'generator' }, { k: 'worked-example', l: 'worked example' }],
+  tiers: [],
+  others: { mathematics: { l: 'Mathematics', p: '/subjects/mathematics/', s: 'maths' } },
+  stop: ['science', 'sciences'],
+  hashes: { assessment: { col: 'assess' }, worksheets: { col: 'practise' }, 'worked-examples': { type: 'worked-example' }, labs: { type: 'lab' } }
+};
+const SPOOL = [
+  it('/labs/ramp/', 'physics', 'teach', [6, 7], { y: 'lab', x: 'speed down a ramp forces motion' }),
+  it('/labs/em/', 'physics', 'teach', [7, 8], { y: 'lab', x: 'electromagnet coils current' }),
+  it('/p-pack/', 'physics', 'assess', [7, 8], { r: 'BC', y: 'investigation pack', x: 'forces friction trainers lab report' }),
+  it('/p-gen/', 'physics', 'practise', [6, 7, 8], { y: 'generator', x: 'speed distance time' }),
+  it('/labs/rust/', 'chemistry', 'teach', [8, 9], { y: 'lab', x: 'what makes iron rust' }),
+  it('/c-pack/', 'chemistry', 'assess', [8, 9], { r: 'C', y: 'investigation pack', x: 'camping stove fuels lab report' }),
+  it('/labs/moon/', 'earth-space', 'teach', [6], { y: 'lab', x: 'phases of the moon' })
+];
+const SALIAS = {
+  units: { forces: [{ subject: 'science' }], algebra: [{ subject: 'mathematics' }], 'moon phases': [{ topic: 'earth-space' }] },
+  words: { 'criterion c': { crit: 'C', links: ['/blog/myp-science-criterion-c-complete-guide/'] }, 'virtual labs': { column: 'teach', tag: 'lab' } }
+};
+const SS = L.make(SCFG);
+test('science: a unit that points at this subject is searched as text ("forces" finds the forces items, not the whole pool)', () => {
+  const r = SS.search(SPOOL, 'forces', SALIAS);
+  assert.deepStrictEqual(r.items.map((x) => x.u).sort(), ['/labs/ramp/', '/p-pack/']);
+  assert.strictEqual(r.others.length, 0);
+  assert.strictEqual(r.science, false);
+});
+test('science: a maths unit offers the Mathematics page; the maths page still offers Science', () => {
+  assert.strictEqual(SS.search(SPOOL, 'algebra', SALIAS).others.join(), 'mathematics');
+  assert.strictEqual(S.search(POOL, 'forces', ALIASES).others.join(), 'science');
+});
+test('science: "science" is a stop word; "lab report" is plain text search', () => {
+  assert.deepStrictEqual(SS.search(SPOOL, 'science lab report', SALIAS).items.map((x) => x.u).sort(), ['/c-pack/', '/p-pack/']);
+});
+test('science: #labs opens All topics on the virtual labs; old discipline names open Earth and space', () => {
+  const s = SS.parse('', '#labs');
+  assert.strictEqual(s.type, 'lab'); assert.strictEqual(SS.view(s), 'all');
+  const r = SS.results(SPOOL, s, SALIAS);
+  assert.strictEqual(r.total, 4);
+  assert.strictEqual(SS.parse('?topic=space-science', '').topic, 'earth-space');
+  assert.strictEqual(SS.parse('', '#earth-science').topic, 'earth-space');
+  assert.strictEqual(S.parse('', '#labs').type, '', 'the maths page has no #labs: nothing opens');
+  assert.strictEqual(S.view(S.parse('', '#labs')), 'none');
+});
+test('science: Grade 8 and criterion C narrow; "virtual labs" lists the labs in Teach', () => {
+  const r = SS.results(SPOOL, SS.parse('?grade=8&crit=C', ''), SALIAS);
+  assert.deepStrictEqual([].concat.apply([], SS.cfg.topics.map((t) => r.topics[t.k].assess)).map((x) => x.u).sort(), ['/c-pack/', '/p-pack/']);
+  const v = SS.results(SPOOL, SS.parse('?q=virtual+labs', ''), SALIAS);
+  assert.strictEqual(v.counts.teach, 4); assert.strictEqual(v.total, 4);
+});
+
 // ── remembered grade and history ──────────────
 test('remembered grade: the URL wins; only on a first load with a topic; junk ignored', () => {
   assert.strictEqual(S.applySaved(S.parse('?topic=algebra', ''), '7', true).state.grade, '7');
@@ -299,50 +360,94 @@ test('slug matches the template rule (shelf-hub/slug.html)', () => {
   assert.strictEqual(L.slug(' interdisciplinary unit '), 'interdisciplinary-unit');
 });
 
-// ── optional: the real pool from a build ───────
+// ── optional: the real pools from a build ───────
 const pub = process.argv[2];
-// The live maths page uses the shelf layout (content/subjects/mathematics/_index.md `layout: "shelf-hub"`). After a
-// rollback to the old layout ("mathematics") it has no shelf config: these build tests are then skipped, not failed.
-const page = pub && path.join(pub, 'subjects/mathematics/index.html');
-const htmlS = page && fs.existsSync(page) ? fs.readFileSync(page, 'utf8') : '';
-if (pub && htmlS.indexOf('data-sp-cfg=') < 0) console.log('skip built-pool tests: /subjects/mathematics/ does not use the shelf layout');
-if (pub && htmlS.indexOf('data-sp-cfg=') > -1) {
+// Both subject pages use the shelf layout (content/subjects/<subject>/_index.md `layout: "shelf-hub"`). After a
+// rollback of one page to its old layout it has no shelf config: its build tests are then skipped, not failed.
+function built(subject) {
+  const page = path.join(pub, 'subjects', subject, 'index.html');
+  const htmlS = fs.existsSync(page) ? fs.readFileSync(page, 'utf8') : '';
+  if (htmlS.indexOf('data-sp-cfg=') < 0) { console.log('skip built-pool tests: /subjects/' + subject + '/ does not use the shelf layout'); return null; }
   const unesc = (s) => s.replace(/&#34;|&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#43;/g, '+').replace(/&amp;/g, '&');
   const m = htmlS.match(/data-sp-cfg=(?:"([^"]*)"|'([^']*)')/);
   const cfg = JSON.parse(unesc(m[1] || m[2]));
   const src = htmlS.match(/data-sp-src="?([^"' >]*)/)[1];
   const data = JSON.parse(fs.readFileSync(path.join(pub, src), 'utf8'));
-  const R = L.make(cfg), al = { units: data.units, words: data.words };
-  const review = JSON.parse(fs.readFileSync(path.join(pub, 'internal/shelf-review/index.json'), 'utf8'));
-  test('built pool: the same maths items as the review page', () => {
-    const a = data.items.map((x) => x.u).sort(), b = review.items.filter((x) => x.subject === 'mathematics').map((x) => x.url).sort();
+  return { cfg: cfg, data: data, R: L.make(cfg), al: { units: data.units, words: data.words } };
+}
+function commonBuilt(subject, B, review) {
+  const cfg = B.cfg, data = B.data, R = B.R, al = B.al;
+  const buckets = {};
+  review.subjects.filter((s) => s.key === subject).forEach((s) => s.topics.forEach((t) => { if (t.bucket) buckets[t.key] = 1; }));
+  test('built ' + subject + ' pool: the same shelf items as the review page', () => {
+    const a = data.items.map((x) => x.u).sort(), b = review.items.filter((x) => x.subject === subject && !buckets[x.topic]).map((x) => x.url).sort();
     assert.deepStrictEqual(a, b);
   });
-  test('built pool: "Pythagoras" finds the Pythagoras generator first in Practise', () => {
-    const r = R.results(data.items, R.parse('?q=Pythagoras', ''), al);
-    assert.ok(/pythagoras/i.test(r.topics.geometry.practise[0].t), r.topics.geometry.practise[0].t);
-  });
-  test('built pool: "rubric" is every Assess item plus the criterion guides', () => {
-    const r = R.results(data.items, R.parse('?q=rubric', ''), al);
-    assert.strictEqual(r.counts.assess, data.items.filter((x) => x.c === 'assess').length);
-    assert.ok(r.links.indexOf('/assessment/criterion-a/') > -1);
-  });
-  test('built pool: "ratio and proportion" lands on Fractions and ratio', () => {
-    const r = R.results(data.items, R.parse('?q=ratio+and+proportion', ''), al);
-    const top = Object.keys(r.perTopic).sort((a, b) => r.perTopic[b] - r.perTopic[a])[0];
-    assert.strictEqual(top, 'fractions-ratio');
-    assert.ok(r.perTopic['fractions-ratio'] >= 0.8 * r.total, JSON.stringify(r.perTopic));
-  });
-  test('built pool: Criterion D count equals the D items of Teach and Assess', () => {
+  test('built ' + subject + ' pool: Criterion D count equals the D items of Teach and Assess', () => {
     const r = R.results(data.items, R.parse('?crit=D', ''), al);
     assert.strictEqual(r.total, data.items.filter((x) => x.c !== 'practise' && x.r.indexOf('D') > -1).length);
   });
-  test('built pool: no empty topic column at any live grade without a nearest grade or the whole column empty', () => {
+  test('built ' + subject + ' pool: no empty topic column at any live grade without a nearest grade or the whole column empty', () => {
     cfg.grades.forEach((g) => cfg.topics.forEach((t) => cfg.cols.forEach((c) => {
       const s = R.parse('?topic=' + t.k + '&grade=' + g, ''), r = R.results(data.items, s, al);
-      if (!r.topics[t.k][c.k].length) assert.ok(R.nearest(data.items, s, t.k, c.k, al), t.k + ' ' + c.k + ' G' + g);
+      const any = data.items.some((x) => x.k === t.k && x.c === c.k);
+      if (!r.topics[t.k][c.k].length && any) assert.ok(R.nearest(data.items, s, t.k, c.k, al), t.k + ' ' + c.k + ' G' + g);
     })));
   });
+  test('built ' + subject + ' pool: aliases name only this page\'s topics (others become a subject link)', () => {
+    const mine = {}; cfg.topics.forEach((t) => { mine[t.k] = 1; });
+    Object.keys(data.units).forEach((k) => data.units[k].forEach((t) => {
+      if (t.subject) assert.notStrictEqual(t.subject, subject, k); else assert.ok(mine[t.topic], k + ' -> ' + t.topic);
+    }));
+  });
+}
+if (pub) {
+  const review = JSON.parse(fs.readFileSync(path.join(pub, 'internal/shelf-review/index.json'), 'utf8'));
+  const M = built('mathematics');
+  if (M) {
+    const data = M.data, R = M.R, al = M.al;
+    commonBuilt('mathematics', M, review);
+    test('built pool: "Pythagoras" finds the Pythagoras generator first in Practise', () => {
+      const r = R.results(data.items, R.parse('?q=Pythagoras', ''), al);
+      assert.ok(/pythagoras/i.test(r.topics.geometry.practise[0].t), r.topics.geometry.practise[0].t);
+    });
+    test('built pool: "rubric" is every Assess item plus the criterion guides', () => {
+      const r = R.results(data.items, R.parse('?q=rubric', ''), al);
+      assert.strictEqual(r.counts.assess, data.items.filter((x) => x.c === 'assess').length);
+      assert.ok(r.links.indexOf('/assessment/criterion-a/') > -1);
+    });
+    test('built pool: "ratio and proportion" lands on Fractions and ratio', () => {
+      const r = R.results(data.items, R.parse('?q=ratio+and+proportion', ''), al);
+      const top = Object.keys(r.perTopic).sort((a, b) => r.perTopic[b] - r.perTopic[a])[0];
+      assert.strictEqual(top, 'fractions-ratio');
+      assert.ok(r.perTopic['fractions-ratio'] >= 0.8 * r.total, JSON.stringify(r.perTopic));
+    });
+  }
+  const Sc = built('science');
+  if (Sc) {
+    const data = Sc.data, R = Sc.R, al = Sc.al;
+    commonBuilt('science', Sc, review);
+    test('built science pool: "forces" finds forces items (not the whole pool), mostly Physics', () => {
+      const r = R.results(data.items, R.parse('?q=forces', ''), al);
+      assert.ok(r.total > 0 && r.total < data.items.length / 2, r.total + ' of ' + data.items.length);
+      assert.ok(r.perTopic.physics >= r.total / 2, JSON.stringify(r.perTopic));
+    });
+    test('built science pool: "lab report" finds the marked lab report; criterion C links the science guide', () => {
+      const r = R.results(data.items, R.parse('?q=lab+report', ''), al);
+      assert.ok(r.total > 0);
+      const c = R.results(data.items, R.parse('?q=criterion+c', ''), al);
+      assert.ok(c.links.indexOf('/blog/myp-science-criterion-c-complete-guide/') > -1, JSON.stringify(c.links));
+      assert.strictEqual(c.links.indexOf('/assessment/criterion-c/'), -1);
+    });
+    test('built science pool: #labs lists every virtual lab', () => {
+      const r = R.results(data.items, R.parse('', '#labs'), al);
+      assert.strictEqual(r.total, data.items.filter((x) => x.y === 'lab').length);
+      assert.ok(r.total > 20);
+    });
+    test('built science pool: "algebra" offers the Mathematics page', () => {
+      assert.ok(R.search(data.items, 'algebra', al).others.indexOf('mathematics') > -1);
+    });
+  }
 }
 
 console.log('\n' + (count - failures) + '/' + count + ' passed');

@@ -1,6 +1,7 @@
 {{- /* shelf-hub/shelf.html: one topic's shelf on the subject page: H2 (a link to the topic page), the subtopic chips,
-       phone jump tabs, then the three columns (H3 + one-line sub) with the default preview cards, the teach tools line
-       and "See all N" (a real link to the topic page; static/js/shelf.js turns it into "Show N more" in place).
+       phone jump tabs, then the three columns (H3 + one-line sub, data/shelf_pages.yaml `col_sub` or data/jobs.yaml) with
+       the default preview cards, the "Virtual labs" line (science: the topic's other labs), the teach tools line and
+       "See all N" (a real link to the topic page; static/js/shelf.js turns it into "Show N more" in place).
        Every shelf is in the HTML and none is `hidden` (shelf-hub/head.html hides the closed ones before first paint).
        Anchors: #<topic key> and each data/subject_topics.yaml `old_keys` name (old links), #<topic>-<column>.
        Call: {{ partial "shelf-hub/shelf.html" (dict "D" $D "t" $topic) }} */ -}}
@@ -23,12 +24,15 @@
     {{- range site.Data.jobs.columns }}
     {{- $c := .key }}{{ $all := index $D.cells (printf "%s|%s" $t.key $c) }}{{ $pv := index $D.preview (printf "%s|%s" $t.key $c) }}
     <div class="sp-col sp-col--{{ $c }}" id="{{ $t.key }}-{{ $c }}" data-sp-col="{{ $c }}">
-      <h3 class="sp-col-h">{{ .heading }} <span>{{ .sub }}</span></h3>
+      <h3 class="sp-col-h">{{ .heading }} <span>{{ index ($D.P.col_sub | default dict) $c | default .sub }}</span></h3>
       {{- if $pv }}
       <ul class="sp-list" data-sp-list>{{ range $pv }}{{ partial "shelf-hub/card.html" . }}{{ end }}</ul>
       {{- else }}
       <p class="sp-empty" data-sp-list>Nothing here yet. <a href="{{ $see }}">See the {{ $t.label }} page</a></p>
       {{- end }}
+      {{- if eq $c "teach" }}{{ with index $D.labs $t.key }}
+      <p class="sp-tools sp-tools--labs"><span>{{ $D.P.labs_line }}:</span> {{ range $i, $x := . }}{{ if $i }} · {{ end }}<a href="{{ $x.url }}">{{ $x.short_title }}</a>{{ end }}</p>
+      {{- end }}{{ end }}
       {{- if eq $c "teach" }}{{ with index $D.tools $t.key }}
       <p class="sp-tools"><span>Interactives and worked examples:</span> {{ range $i, $x := . }}{{ if $i }} · {{ end }}<a href="{{ $x.url }}">{{ $x.short_title }}</a>{{ end }}</p>
       {{- end }}{{ end }}

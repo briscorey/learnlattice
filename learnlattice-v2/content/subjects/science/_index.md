@@ -1,8 +1,9 @@
 ---
 title: "Science"
-seo_title: "MYP Science Lessons and Investigations | LearnLattice"
-description: "Free MYP science investigations, lab activities, and assessment resources for Grades 6-9. Inquiry-based tasks aligned to IB MYP criteria across biology, chemistry, physics, earth science, ecology and space science."
-layout: "science"
+seo_title: "MYP Science Labs, Worksheets and Assessments | LearnLattice"
+description: "Free MYP science virtual labs, lessons, worksheet generators and Criterion A–D tasks for Grades 6 to 9: physics, chemistry, biology, earth and space."
+layout: "shelf-hub"
+shelf_subject: "science"
 ---
 
 ## Free MYP Science Resources

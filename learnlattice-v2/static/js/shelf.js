@@ -28,14 +28,14 @@
   function topicCfg(k) { for (var i = 0; i < cfg.topics.length; i++) if (cfg.topics[i].k === k) return cfg.topics[i]; return null; }
   function colCfg(k) { for (var i = 0; i < cfg.cols.length; i++) if (cfg.cols[i].k === k) return cfg.cols[i]; return null; }
   function gradeLabel(g) { if (!g || !g.length) return ''; var a = g[0], z = g[g.length - 1]; return a === z ? 'Grade ' + a : 'Grades ' + a + '–' + z; }
-  var TAG_WORDS = { 'interdisciplinary unit': 'cross-subject (IDU)', 'exemplar': 'marked example' };
+  var TAG_WORDS = { 'interdisciplinary unit': 'cross-subject (IDU)', 'exemplar': 'marked example', 'lab': 'virtual lab' };
   function tagText(it) { var t = TAG_WORDS[it.y] || it.y || ''; if (it.m) t += ' · with ' + (cfg.subject === 'Mathematics' ? 'Science' : 'Maths'); return t; }
   /* the same markup as partial shelf-hub/card.html */
   function card(it) {
     return '<li><a class="sp-c" href="' + esc(it.u) + '"><b>' + esc(it.t) + '</b><span class="sp-m">' +
       (it.g && it.g.length ? '<span>' + gradeLabel(it.g) + '</span>' : '') +
       (it.r ? '<span class="sp-cr"><span class="sr-only">Criteria </span>' + it.r.split('').join(' ') + '</span>' : '') +
-      '<span class="sp-tg">' + esc(tagText(it)) + '</span></span></a></li>';
+      '<span class="sp-tg' + (it.y === 'lab' ? ' sp-lab' : '') + '">' + esc(tagText(it)) + '</span></span></a></li>';
   }
 
   /* links and spans -> real toggle buttons (same class, data and content) */
@@ -59,9 +59,9 @@
   var orig = {}, toolsLine = {};
   $$('[data-sp-shelf]').forEach(function (sh) {
     $$('[data-sp-col]', sh).forEach(function (c) {
-      var key = sh.getAttribute('data-sp-shelf') + '|' + c.getAttribute('data-sp-col'), tl = c.querySelector('.sp-tools');
+      var key = sh.getAttribute('data-sp-shelf') + '|' + c.getAttribute('data-sp-col'), tl = $$('.sp-tools', c);
       orig[key] = c.innerHTML;
-      if (tl) toolsLine[key] = tl.outerHTML;
+      if (tl.length) toolsLine[key] = tl.map(function (x) { return x.outerHTML; }).join('');
     });
   });
   var allBody = $('[data-sp-allbody]'), allOrig = allBody ? allBody.innerHTML : '';
@@ -138,7 +138,10 @@
     if (links) {
       var ls = [];
       (r.links || []).forEach(function (u) { ls.push('<a href="' + esc(u) + '">' + esc((aliases.lt || {})[u] || u) + '</a>'); });
-      if (r.science) ls.push('<a href="/subjects/science/">Science</a> (that sounds like a science unit)');
+      (r.others || []).forEach(function (k) {
+        var o = (cfg.others || {})[k] || (k === 'science' ? { l: 'Science', p: '/subjects/science/', s: 'science' } : null);
+        if (o) ls.push('<a href="' + esc(o.p) + '">' + esc(o.l) + '</a> (that sounds like a ' + esc(o.s) + ' unit)');
+      });
       links.innerHTML = ls.length ? 'Also see: ' + ls.join(' · ') : '';
       links.hidden = !ls.length;
     }
@@ -158,8 +161,7 @@
       if (!r.perTopic[t.k]) return;
       /* a search shows only the columns it found something in */
       var cols = state.q ? allCols.filter(function (c) { return r.counts[c.k]; }) : allCols;
-      var b = (root.querySelector('[data-sp-shelf="' + t.k + '"]') || {}).className || '';
-      var colour = (b.match(/\bb-[a-z-]+/) || [''])[0];
+      var colour = t.c || (((root.querySelector('[data-sp-shelf="' + t.k + '"]') || {}).className || '').match(/\bb-[a-z-]+/) || [''])[0];
       out += '<section class="sp-group ' + colour + '" aria-labelledby="sp-gh-' + t.k + '"><h3 class="sp-group-h" id="sp-gh-' + t.k + '"><a href="?topic=' + t.k + '" data-sp-topic="' + t.k + '">' + esc(t.l) + '</a> <small>' + r.perTopic[t.k] + '</small></h3>' +
         '<div class="sp-cols' + (cols.length === 1 ? ' sp-cols--one' : cols.length === 2 ? ' sp-cols--two' : '') + '">';
       cols.forEach(function (c) {

@@ -104,7 +104,8 @@
     {{- end -}}
   {{- end -}}
 
-  {{- /* 2. virtual labs (science): topic "Physics · motion" -> prefix; data lab_overrides by slug first */ -}}
+  {{- /* 2. virtual labs (science): topic "Physics · motion" -> prefix; data lab_overrides by slug first; criteria from
+         front matter `criteria` */ -}}
   {{- if not $isM -}}
     {{- range $labs -}}
       {{- if not (partial "is-hidden.html" .) -}}
@@ -112,10 +113,13 @@
         {{- $ov := index ($S.lab_overrides | default dict) $slug | default "" -}}
         {{- $pre := strings.TrimSpace (index (split (.Params.topic | default "") "·") 0) -}}
         {{- $k := $ov | default (index $byLab (lower $pre) | default "") -}}
+        {{- /* a lab's front matter `criteria: ["B", "C"]` (every lab has one) feeds the criterion filter */ -}}
+        {{- $lcrit := slice }}{{ range (.Params.criteria | default slice) }}{{ with findRESubmatch `^([A-D])$` (upper (printf "%v" .)) 1 }}{{ $lcrit = $lcrit | append (index (index . 0) 1) }}{{ end }}{{ end -}}
+        {{- $lcrit = sort (uniq $lcrit) -}}
         {{- $raw = $raw | append (dict
             "src" "lab" "title" .Title "url" .RelPermalink "type" "Virtual lab" "jobkey" "lab" "jobset" "kinds"
             "cands" (cond (ne $k "") (slice $k) slice) "grades" (partial "shelf/grades.html" .) "inferred" false
-            "criteria" slice "flagship" (eq .Params.flagship true) "date" .Date "dscore" 50
+            "criteria" $lcrit "flagship" (eq .Params.flagship true) "date" .Date "dscore" 50
             "words" (delimit (partial "shelf/chip-words.html" (dict "tags" .Params.tags "skip" $noChip)) " ") "subtopic" (.Params.subtopic | default "")
             "shelf" (.Params.shelf | default "") "home" (.Params.home | default "")
             "multi_subject" false "no_discipline" false "lab_override" (ne $ov "") "warmup" false) -}}

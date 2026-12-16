@@ -67,6 +67,8 @@ BUDGETS = {
     # js 77 KB (site scripts + shelf-core.js + shelf.js), critical 32 KB. Budgets ~15% above. The shelves render a
     # fixed preview (data/jobs.yaml preview.size per column; the rest is in the fingerprinted pool JSON), so the HTML
     # grows only with new topics or chips, not with each resource; 132 keeps it under the 85% listing note.
+    # One type, two pages: /subjects/science/ joined it on 2026-12-16 (critical CSS sampled on both). Measured then
+    # (with the science shelf data merged): maths html 112 KB, science 105 KB; critical about 35 KB inline.
     "shelf-hub": dict(html=132 * KB, css=390 * KB, js=90 * KB, critical=37 * KB),
     "resource":  dict(html=200 * KB, css=360 * KB, js=105 * KB, critical=51 * KB),
     # pack and lab critical raised 2026-12 (Dec 2026, geometry/statistics generator batch): regenerating critical CSS
@@ -408,7 +410,8 @@ def main(argv):
     for path, must in (("/css/*", "immutable"), ("/js/*", "immutable"), ("/fonts/*", "immutable"), ("/icons/v/*", "immutable"),
                        ("/art/*", "immutable"), ("/eal/data/*", "immutable"), ("/browse/cards.*.json", "immutable"),
                        ("/subjects/mathematics/tasks.*.json", "immutable"),
-                       ("/subjects/mathematics/shelf.*.json", "immutable"), ("/*", "stale-while-revalidate")):
+                       ("/subjects/mathematics/shelf.*.json", "immutable"), ("/subjects/science/shelf.*.json", "immutable"),
+                       ("/*", "stale-while-revalidate")):
         block = re.search(r"^%s\n((?:[ \t]+.*\n?)+)" % re.escape(path), hdr, re.M)
         if not block or must not in block.group(1):
             errors.append("static/_headers: %s must keep a Cache-Control with %s" % (path, must))

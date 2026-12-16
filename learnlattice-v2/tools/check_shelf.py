@@ -13,20 +13,27 @@ Fails when:
   3. an item has no column or no known topic, or a resource type in the source is missing from data/jobs.yaml;
   4. more than 10 front matter overrides (`shelf:` / `home:`) are in use;
   5. a featured pick (data/subject_topics.yaml) is not an item of that topic and column; or it is a Grade 10-only
-     item, or a worksheet generator for Grades 9-10 only; or, on maths, a page whose `subjects:` list puts a science
-     subject first (a science-first IDU never leads a maths shelf);
+     item, or a worksheet generator for Grades 9-10 only; or a page whose `subjects:` list puts the OTHER subject
+     first (a science-first IDU never leads a maths shelf; a maths-first IDU never leads a science shelf);
   6. the review page is indexable: no robots noindex, in sitemap.xml, in the search index (/index.json), in a feed,
      marked data-pagefind-body, or linked from another built page;
   7. a subject's `subject_featured` (the "Start here" strip) pick is not an item of that column on that subject, is
      any topic's first card in that column, or breaks rule 5's grade and science-first limits;
   8. a subtopic chip matches no item, a topic has more than 2 items on no chip, or an item names an unknown chip;
   9. data/unit_aliases.yaml points at a topic, chip, column, card tag or criterion that does not exist, or links a
-     page that is not built;
+     page that is not built (`units` is the maths page's map, `<subject>_units` each other subject's: each is checked
+     against its own subject's topics and chips, and a {"subject": ...} target must name another subject);
  10. an item has an empty short title, or the default preview of a topic column holds more than `preview.tool_cap`
      teach tools or more than `preview.size` cards.
- 11. a subject page on the shelf layout (data-sp-root; today /subjects/mathematics/) shows an item twice across its
-     shelves, has a topic column with neither a card nor the empty line, links a "See all" or topic page that is not
-     built, or its fingerprinted pool JSON (data-sp-src) does not hold exactly that subject's items on the review page.
+ 11. a subject page on the shelf layout (data-sp-root; today /subjects/mathematics/ and /subjects/science/) shows an
+     item twice across its shelves, has a topic column with neither a card nor the empty line, links a "See all" or
+     topic page that is not built, does not link a bucket item (science skills, listed in the help strip), or its
+     fingerprinted pool JSON (data-sp-src) does not hold exactly that subject's shelf items on the review page;
+ 12. a subject's shelf data is incomplete: a topic tile (not a bucket) without a subtitle, without a featured pick for
+     every column, or with fewer than 4 or more than 6 subtopic chips (or two chips with one key); or a subject
+     without a Start here pick for every column. Every subject is held to the same rules as maths.
+ 13. data/shelf_pages.yaml (the subject pages' own words) names an unknown subject, column, card tag or criterion,
+     links a page that is not built, or a help strip bucket that is not a bucket of that subject.
 Then prints the gap list (empty and thin cells, worst first) and the short titles still over 60 characters, which
 never fail the check.
 
@@ -51,6 +58,8 @@ MAX_UNCHIPPED = 2
 SHORT_MAX = 60
 DISCIPLINES = {"Physics", "Chemistry", "Biology", "Ecology", "Earth Science", "Space Science"}
 SCIENCE_SUBJECTS = DISCIPLINES | {"Science"}
+MATHS_SUBJECTS = {"Mathematics"}
+CHIPS_MIN, CHIPS_MAX = 4, 6
 
 
 def front_matter(path):
@@ -85,7 +94,8 @@ def hidden(fm):
 
 
 def first_subjects(root):
-    """{url: first value of `subjects:`} for every resource (rule 5: science-first pages never lead a maths shelf)."""
+    """{url: first value of `subjects:`} for every resource (rule 5: a page led by the other subject never leads a
+    shelf)."""
     out = {}
     for path in glob.glob(os.path.join(root, "content", "resources", "*.md")):
         fm = front_matter(path)
@@ -103,8 +113,11 @@ def pick_problems(it, subj, firsts):
         out.append("is Grade 10 only")
     elif it.get("source") == "generator" and grades and min(grades) >= 9:
         out.append("is a Grades %d-%d generator" % (min(grades), max(grades)))
-    if subj == "mathematics" and firsts.get(it.get("url")) in SCIENCE_SUBJECTS:
-        out.append("is science-first (subjects: %s first)" % firsts[it.get("url")])
+    first = firsts.get(it.get("url"))
+    if subj == "mathematics" and first in SCIENCE_SUBJECTS:
+        out.append("is science-first (subjects: %s first)" % first)
+    elif subj == "science" and first in MATHS_SUBJECTS:
+        out.append("is maths-first (subjects: %s first)" % first)
     return out
 
 
@@ -190,6 +203,33 @@ def check_items(data, root=ROOT):
     return fails
 
 
+def check_complete(data):
+    """Rule 12: every subject's tiles carry the same shelf data as maths."""
+    fails = []
+    cols = data.get("columns") or []
+    for s in data.get("subjects") or []:
+        tiles = [t for t in s.get("topics") or [] if not t.get("bucket")]
+        if not tiles:
+            continue
+        sf = s.get("subject_featured") or {}
+        for col in cols:
+            if not sf.get(col):
+                fails.append("shelf: %s has no Start here pick (subject_featured) for %s" % (s["key"], col))
+        for t in tiles:
+            where = "%s/%s" % (s["key"], t["key"])
+            if not str(t.get("subtitle") or "").strip():
+                fails.append("shelf: topic %s has no subtitle" % where)
+            for col in cols:
+                if not (t.get("featured") or {}).get(col):
+                    fails.append("shelf: topic %s has no featured %s pick" % (where, col))
+            keys = [c.get("key") for c in t.get("subtopics") or []]
+            if not CHIPS_MIN <= len(keys) <= CHIPS_MAX:
+                fails.append("shelf: topic %s has %d subtopic chips (%d-%d)" % (where, len(keys), CHIPS_MIN, CHIPS_MAX))
+            for k in sorted({k for k in keys if keys.count(k) > 1}):
+                fails.append("shelf: topic %s has two subtopic chips with key %r" % (where, k))
+    return fails
+
+
 def first_cards(items):
     """{(subject, topic, column): url} of the first card in each topic column's default preview."""
     out = {}
@@ -262,41 +302,59 @@ def check_cards(data):
     return fails
 
 
+def alias_map(subj, first):
+    """The data/unit_aliases.yaml map a subject page reads: `units` for maths (the first subject), else <key>_units."""
+    return "units" if subj == first else "%s_units" % subj
+
+
 def check_aliases(data, root=ROOT, pub=None):
-    """Rule 9: data/unit_aliases.yaml targets exist."""
+    """Rule 9: data/unit_aliases.yaml targets exist, each map checked against its own subject."""
     path = os.path.join(root, "data", "unit_aliases.yaml")
     if not os.path.exists(path):
         return ["shelf: data/unit_aliases.yaml is missing"]
     al = load_yaml(path)
     fails = []
-    subjects = {s["key"]: s for s in data.get("subjects") or []}
-    maths = subjects.get("mathematics") or {}
-    chips = {t["key"]: {c.get("key") for c in (t.get("subtopics") or [])} for t in maths.get("topics") or [] if not t.get("bucket")}
+    subj_list = data.get("subjects") or []
+    subjects = {s["key"]: s for s in subj_list}
     cols = set(data.get("columns") or [])
     tags = set(data.get("tags") or [])
+    first = subj_list[0]["key"] if subj_list else "mathematics"
+    known_maps = {alias_map(k, first): k for k in subjects}
+    for name in sorted(al):
+        if name != "words" and name not in known_maps:
+            fails.append("shelf: unit_aliases map %r belongs to no subject (use units or <subject key>_units)" % name)
 
     def page_ok(url):
         if pub is None:
             return True
-        return os.path.exists(os.path.join(pub, url.strip("/"), "index.html"))
+        return os.path.exists(os.path.join(pub, url.strip("/"), "index.html")) or os.path.isfile(os.path.join(pub, url.lstrip("/")))
 
-    for key, targets in sorted((al.get("units") or {}).items()):
-        if not isinstance(key, str) or key != key.lower():
-            fails.append("shelf: unit alias %r: keys are lower-case strings (quote them)" % (key,))
-        if not isinstance(targets, list) or not targets:
-            fails.append("shelf: unit alias %r needs a list of targets" % (key,))
-            continue
-        for t in targets:
-            if "subject" in t:
-                if t["subject"] not in subjects:
-                    fails.append("shelf: unit alias %r points at unknown subject %r" % (key, t["subject"]))
-                elif not page_ok(subjects[t["subject"]].get("page", "")):
-                    fails.append("shelf: unit alias %r: subject page %s is not built" % (key, subjects[t["subject"]].get("page")))
+    for name, skey in sorted(known_maps.items()):
+        S = subjects[skey]
+        label = "unit alias" if name == "units" else "%s alias" % name
+        chips = {t["key"]: {c.get("key") for c in (t.get("subtopics") or [])} for t in S.get("topics") or [] if not t.get("bucket")}
+        for key, targets in sorted((al.get(name) or {}).items()):
+            if not isinstance(key, str) or key != key.lower():
+                fails.append("shelf: %s %r: keys are lower-case strings (quote them)" % (label, key))
+            if not isinstance(targets, list) or not targets:
+                fails.append("shelf: %s %r needs a list of targets" % (label, key))
                 continue
-            if t.get("topic") not in chips:
-                fails.append("shelf: unit alias %r points at unknown maths topic %r" % (key, t.get("topic")))
-            elif t.get("subtopic") and t["subtopic"] not in chips[t["topic"]]:
-                fails.append("shelf: unit alias %r points at unknown chip %s/%s" % (key, t["topic"], t["subtopic"]))
+            for t in targets:
+                if not isinstance(t, dict):
+                    fails.append("shelf: %s %r has a target that is not a mapping" % (label, key))
+                    continue
+                if "subject" in t:
+                    if t["subject"] not in subjects:
+                        fails.append("shelf: %s %r points at unknown subject %r" % (label, key, t["subject"]))
+                    elif t["subject"] == skey:
+                        fails.append("shelf: %s %r sends the %s page to itself: name a topic instead" % (label, key, skey))
+                    elif not page_ok(subjects[t["subject"]].get("page", "")):
+                        fails.append("shelf: %s %r: subject page %s is not built" % (label, key, subjects[t["subject"]].get("page")))
+                    continue
+                if t.get("topic") not in chips:
+                    fails.append("shelf: %s %r points at unknown %s topic %r" % (label, key, "maths" if skey == "mathematics" else skey, t.get("topic")))
+                elif t.get("subtopic") and t["subtopic"] not in chips[t["topic"]]:
+                    fails.append("shelf: %s %r points at unknown chip %s/%s" % (label, key, t["topic"], t["subtopic"]))
     for key, t in sorted((al.get("words") or {}).items()):
         if not isinstance(key, str) or key != key.lower():
             fails.append("shelf: alias word %r: keys are lower-case strings (quote them)" % (key,))
@@ -376,8 +434,14 @@ def check_subject_pages(data, pub):
             for link in set(re.findall(r'<a (?:class="sp-more" )?href="(/[^"#?]*)"', body)):
                 if not os.path.exists(os.path.join(pub, link.strip("/"), "index.html")) and not os.path.isfile(os.path.join(pub, link.lstrip("/"))):
                     out.append("shelf: %s %s shelf links %s, which is not built" % (url, key, link))
-        if len(bodies) != len([t for t in s.get("topics") or []]):
-            out.append("shelf: %s renders %d shelves for %d topics" % (url, len(bodies), len(s.get("topics") or [])))
+        shelf_topics = [t for t in s.get("topics") or [] if not t.get("bucket")]
+        buckets = {t.get("key") for t in s.get("topics") or [] if t.get("bucket")}
+        if len(bodies) != len(shelf_topics):
+            out.append("shelf: %s renders %d shelves for %d topics" % (url, len(bodies), len(shelf_topics)))
+        # bucket items (science skills) are no shelf: the help strip links each one
+        for i in data.get("items") or []:
+            if i.get("subject") == s.get("key") and i.get("topic") in buckets and 'href="%s"' % i.get("url") not in html:
+                out.append("shelf: %s does not link %s (a %s item: the help strip lists them)" % (url, i.get("url"), i.get("topic")))
         for u, n in sorted(seen.items()):
             if n > 1:
                 out.append("shelf: %s shows %s %d times across its shelves (each item once)" % (url, u, n))
@@ -391,7 +455,7 @@ def check_subject_pages(data, pub):
             out.append("shelf: %s pool %s does not load: %s" % (url, src.group(1), e))
             continue
         a = sorted(i.get("u") for i in pool.get("items") or [])
-        b = sorted(i.get("url") for i in data.get("items") or [] if i.get("subject") == s.get("key"))
+        b = sorted(i.get("url") for i in data.get("items") or [] if i.get("subject") == s.get("key") and i.get("topic") not in buckets)
         if a != b:
             out.append("shelf: %s pool %s differs from the review page: %d only in the pool (%s), %d only on the review page (%s)" % (
                 url, src.group(1), len(set(a) - set(b)), ", ".join(sorted(set(a) - set(b))[:3]),
@@ -399,6 +463,64 @@ def check_subject_pages(data, pub):
         if len(a) != len(set(a)):
             out.append("shelf: %s pool %s lists an item twice" % (url, src.group(1)))
     return out, done
+
+
+def check_shelf_pages(data, root=ROOT, pub=None):
+    """Rule 13: data/shelf_pages.yaml points at things that exist."""
+    path = os.path.join(root, "data", "shelf_pages.yaml")
+    if not os.path.exists(path):
+        return []
+    sp = load_yaml(path) or {}
+    out = []
+    subjects = {s["key"]: s for s in data.get("subjects") or []}
+    cols = set(data.get("columns") or [])
+    tags = set(data.get("tags") or [])
+
+    def page_ok(url):
+        if pub is None:
+            return True
+        url = url.split("#", 1)[0]
+        return os.path.exists(os.path.join(pub, url.strip("/"), "index.html"))
+
+    for key, p in sorted(sp.items()):
+        if key not in subjects:
+            out.append("shelf: data/shelf_pages.yaml names unknown subject %r" % key)
+            continue
+        buckets = {t.get("key") for t in subjects[key].get("topics") or [] if t.get("bucket")}
+        for c in (p.get("col_sub") or {}):
+            if c not in cols:
+                out.append("shelf: shelf_pages %s col_sub names unknown column %r" % (key, c))
+        for l, u in sorted((p.get("crit_links") or {}).items()):
+            if l not in ("A", "B", "C", "D"):
+                out.append("shelf: shelf_pages %s crit_links names unknown criterion %r" % (key, l))
+            elif not page_ok(u):
+                out.append("shelf: shelf_pages %s criterion %s links %s, which is not built" % (key, l, u))
+        for h, t in sorted((p.get("hashes") or {}).items()):
+            if "col" in t and t["col"] not in cols:
+                out.append("shelf: shelf_pages %s #%s opens unknown column %r" % (key, h, t["col"]))
+            if "type" in t and t["type"] not in {re.sub(r"[^a-z0-9]+", "-", x.lower()).strip("-") for x in tags}:
+                out.append("shelf: shelf_pages %s #%s filters unknown card tag %r" % (key, h, t["type"]))
+        for w, t in sorted((p.get("words") or {}).items()):
+            if "column" in t and t["column"] not in cols:
+                out.append("shelf: shelf_pages %s word %r: unknown column %r" % (key, w, t["column"]))
+            if "tag" in t and t["tag"] not in tags:
+                out.append("shelf: shelf_pages %s word %r: unknown card tag %r" % (key, w, t["tag"]))
+            if "crit" in t and t["crit"] not in ("A", "B", "C", "D"):
+                out.append("shelf: shelf_pages %s word %r: unknown criterion %r" % (key, w, t["crit"]))
+            for u in t.get("links") or []:
+                if not page_ok(u):
+                    out.append("shelf: shelf_pages %s word %r links %s, which is not built" % (key, w, u))
+        for a, b in sorted((p.get("link_map") or {}).items()):
+            if not page_ok(b):
+                out.append("shelf: shelf_pages %s link_map sends %s to %s, which is not built" % (key, a, b))
+        for card in p.get("help") or []:
+            for it in card.get("items") or []:
+                if it.get("bucket") and it["bucket"] not in buckets:
+                    out.append("shelf: shelf_pages %s help lists unknown bucket %r" % (key, it["bucket"]))
+                for u in [it.get("url")] + re.findall(r"\]\((/[^)]*)\)", str(it.get("note") or "")):
+                    if u and not page_ok(u):
+                        out.append("shelf: shelf_pages %s help links %s, which is not built" % (key, u))
+    return out
 
 
 def long_titles(data):
@@ -432,7 +554,8 @@ def main(argv):
     except ValueError as e:
         print("check_shelf: FAIL\n  %s does not decode: %s" % (path, e))
         return 1
-    fails = check_items(data, root=ROOT) + check_aliases(data, root=ROOT, pub=pub) + check_private(pub)
+    fails = check_items(data, root=ROOT) + check_complete(data) + check_aliases(data, root=ROOT, pub=pub) + check_private(pub)
+    fails += check_shelf_pages(data, root=ROOT, pub=pub)
     page_fails, pages = check_subject_pages(data, pub)
     fails += page_fails
     if "-q" not in argv:

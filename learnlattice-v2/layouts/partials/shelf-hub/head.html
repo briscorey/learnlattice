@@ -3,13 +3,16 @@
           old #fragments, and any filter) and sets <html data-sp="<topic key>|all|none">. static/js/shelf.js re-checks
           it with the full rules (static/js/shelf-core.js view()) and corrects it if a value was junk.
        2. Rules generated from the topic list: under html[data-sp] only the open topic's shelf shows, the All topics view
-          only for "all", and Start here only for "none". With no JavaScript the attribute is never set, so every shelf
+          only for "all", and Start here only for "none" (a subject with no Start here picks yet shows every shelf
+          for "none", like the no-JS page). The old #fragments that open All topics come from data/shelf_pages.yaml
+          `hashes`. With no JavaScript the attribute is never set, so every shelf
           shows (the crawlable, no-JS page). Never `hidden` on a shelf in the HTML.
        Call: {{ partial "shelf-hub/head.html" $D }} */ -}}
 {{- $map := dict -}}
 {{- range $T := .S.topics }}{{ $map = merge $map (dict .key .key) }}{{ range .old_keys }}{{ $map = merge $map (dict . $T.key) }}{{ end }}{{ end -}}
 {{- $g := slice }}{{ range .live }}{{ $g = $g | append (string .num) }}{{ end -}}
-{{- $js := printf `(function(){try{var d=document.documentElement,s=location.search,h=decodeURIComponent(location.hash.slice(1)).toLowerCase(),A=%s,g=function(k){var m=s.match(new RegExp("[?&]"+k+"=([^&#]*)"));return m?decodeURIComponent(m[1].replace(/\+/g," ")).trim().toLowerCase():""},t=A[g("topic")],H=A[h.replace(/-(teach|practise|assess)$/,"")],v=t||H||"none";if(g("q")||(!t&&!H&&(/^(assessment|worksheets|worked-examples)$/.test(h)||/^(%s)$/.test(g("grade"))||/[a-d]/.test(g("crit"))||g("type")||g("tier")||g("col"))))v="all";d.setAttribute("data-sp",v)}catch(e){}})()` (jsonify $map) (delimit $g "|") -}}
+{{- $hs := slice }}{{ range $k, $_ := .P.hashes | default (dict "assessment" 1 "worksheets" 1 "worked-examples" 1) }}{{ $hs = $hs | append $k }}{{ end -}}
+{{- $js := printf `(function(){try{var d=document.documentElement,s=location.search,h=decodeURIComponent(location.hash.slice(1)).toLowerCase(),A=%s,g=function(k){var m=s.match(new RegExp("[?&]"+k+"=([^&#]*)"));return m?decodeURIComponent(m[1].replace(/\+/g," ")).trim().toLowerCase():""},t=A[g("topic")],H=A[h.replace(/-(teach|practise|assess)$/,"")],v=t||H||"none";if(g("q")||(!t&&!H&&(/^(%s)$/.test(h)||/^(%s)$/.test(g("grade"))||/[a-d]/.test(g("crit"))||g("type")||g("tier")||g("col"))))v="all";d.setAttribute("data-sp",v)}catch(e){}})()` (jsonify $map) (delimit (sort $hs) "|") (delimit $g "|") -}}
 <script>{{ $js | safeJS }}</script>
-<style>html[data-sp] .sp-shelf,html[data-sp] .sp-all{display:none}html[data-sp]:not([data-sp=none]) .sp-start{display:none}html[data-sp=all] .sp-all{display:block}{{ range $i, $t := .S.topics }}{{ if $i }},{{ end }}html[data-sp="{{ .key }}"] #shelf-{{ .key }}{{ end }}{display:block}</style>
+<style>html[data-sp] .sp-shelf,html[data-sp] .sp-all{display:none}html[data-sp]:not([data-sp=none]) .sp-start{display:none}html[data-sp=all] .sp-all{display:block}{{ if not (where .items "start_here" true) }}html[data-sp=none] .sp-shelf{display:block}{{ end }}{{ range $i, $t := .S.topics }}{{ if $i }},{{ end }}html[data-sp="{{ .key }}"] #shelf-{{ .key }}{{ end }}{display:block}</style>
 {{- /**/ -}}
