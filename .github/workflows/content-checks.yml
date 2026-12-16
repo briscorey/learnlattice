@@ -106,6 +106,9 @@ jobs:
       - name: EAL home-language switch tests (static/js/eal-lang.js)
         if: always()
         run: node tests/eal-lang.test.js
+      - name: Shelf subject page logic (static/js/shelf-core.js; URL state, old links, filters, order, search)
+        if: always()
+        run: node tests/shelf-core.test.js
 
       - name: Worksheet generator tests (every generated answer verified, parser, reproducible sheets)
         if: always()
@@ -268,6 +271,10 @@ jobs:
       - name: Worksheet generator finder (hub, branch pages, "More in" strip, header band; data/worksheet_branches.yaml)
         if: always() && steps.build.outcome == 'success'
         run: python3 tests/worksheets_finder.test.py "$RUNNER_TEMP/public"
+
+      - name: Shelf subject page logic on the built maths pool (/internal/maths-preview/ and its shelf JSON)
+        if: always() && steps.build.outcome == 'success'
+        run: node tests/shelf-core.test.js "$RUNNER_TEMP/public"
 
       - name: Subject shelves (every live maths and science item once, one topic and column; /internal/shelf-review/ private; gap list)
         if: always() && steps.build.outcome == 'success'

@@ -308,6 +308,7 @@
       cols.forEach(function (c) {
         if (r.col && r.view === 'all' && c !== r.col) return;
         if (r.critNote && c === 'practise' && r.view === 'all') return;
+        if (!r.counts[c] && r.view === 'all') return;
         bits.push(r.counts[c] + ' to ' + lab(c));
       });
       if (!r.total) return head + (f.length ? ' · ' + f.join(' · ') : '') + ': nothing matches yet.';

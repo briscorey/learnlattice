@@ -148,7 +148,7 @@
         (state.q ? ' or <a href="/search/?q=' + encodeURIComponent(state.q) + '">search the whole site</a>' : '') + '.</p>';
       return;
     }
-    var cols = cfg.cols.filter(function (c) {
+    var allCols = cfg.cols.filter(function (c) {
       if (r.col && c.k !== r.col) return false;
       return !(r.critNote && c.k === 'practise');
     });
@@ -156,10 +156,12 @@
     if (r.critNote && !r.col) out += critNote().replace('this column ignores that filter', 'the Practise column is left out here');
     cfg.topics.forEach(function (t) {
       if (!r.perTopic[t.k]) return;
+      /* a search shows only the columns it found something in */
+      var cols = state.q ? allCols.filter(function (c) { return r.counts[c.k]; }) : allCols;
       var b = (root.querySelector('[data-sp-shelf="' + t.k + '"]') || {}).className || '';
       var colour = (b.match(/\bb-[a-z-]+/) || [''])[0];
       out += '<section class="sp-group ' + colour + '" aria-labelledby="sp-gh-' + t.k + '"><h3 class="sp-group-h" id="sp-gh-' + t.k + '"><a href="?topic=' + t.k + '" data-sp-topic="' + t.k + '">' + esc(t.l) + '</a> <small>' + r.perTopic[t.k] + '</small></h3>' +
-        '<div class="sp-cols' + (cols.length === 1 ? ' sp-cols--one' : '') + '">';
+        '<div class="sp-cols' + (cols.length === 1 ? ' sp-cols--one' : cols.length === 2 ? ' sp-cols--two' : '') + '">';
       cols.forEach(function (c) {
         var list = r.topics[t.k][c.k], key = t.k + '|' + c.k, open = !!cellOpen[key];
         var shown = open ? list : S.preview(list, S.allCap);
