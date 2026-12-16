@@ -3,7 +3,8 @@
 
 Why: the site CSS is one big bundle (~340 KB minified). Linking it normally makes every page wait for it
 before the first paint: on a slow phone network that is a whole extra round trip plus the download. The
-main page types (home, resource, pilot pack, maths hub, lab, blog post, EAL unit, games index) instead
+main page types (home, resource, pilot pack, maths hub, shelf-layout subject page, lab, blog post, EAL unit, games
+index) instead
 inline the few rules that
 style what is visible before scrolling, and load the bundle (and their page CSS) without blocking.
 
@@ -125,6 +126,26 @@ def front_matter(path):
     return m.group(1) if m else ""
 
 
+def layout_pages(layouts):
+    """URLs of the content pages whose front matter `layout:` is one of layouts (sorted by source path). A page type
+    keyed on a layout reads its sample pages from the content, so switching a page to that layout needs no edit here."""
+    out = []
+    content = os.path.join(ROOT, "content")
+    for path in sorted(glob.glob(os.path.join(content, "**", "*.md"), recursive=True)):
+        fm = front_matter(path)
+        m = re.search(r"^layout:\s*[\"']?([A-Za-z0-9_-]+)", fm, re.M)
+        if not m or m.group(1) not in layouts or re.search(r"^draft:\s*true", fm, re.M):
+            continue
+        url = re.search(r"^url:\s*[\"']?([^\"'\n]+)", fm, re.M)
+        if url:
+            out.append("/" + url.group(1).strip().strip("/") + "/")
+            continue
+        rel = os.path.relpath(path, content).replace(os.sep, "/")[:-3]
+        rel = rel[: -len("_index")] if rel.endswith("_index") else rel + "/"
+        out.append("/" + rel.strip("/") + "/")
+    return out
+
+
 def sample_pages(public):
     """Deterministic sample URLs per type (only pages that exist in the build)."""
     res_dir = os.path.join(ROOT, "content", "resources")
@@ -165,7 +186,10 @@ def sample_pages(public):
         "eal": eal[::max(1, len(eal) // 4)][:4],
         "games": existing(["/games/"]),
         "home": ["/"],
-        "maths-hub": existing(["/subjects/mathematics/", "/subjects/algebra/", "/subjects/geometry/", "/subjects/statistics/"]),
+        # maths-hub: the five maths topic pages (layout maths-branch), and the maths page itself only while it uses the
+        # old layout (the rollback); shelf-hub: every subject page on the shelf layout. Both read from front matter.
+        "maths-hub": existing(layout_pages({"mathematics", "maths-branch"})),
+        "shelf-hub": existing(layout_pages({"shelf-hub"})),
         "resource": resources[:10],
         "pack": packs,
         "blog": ["/blog/%s/" % d for d in blog[::max(1, len(blog) // 6)]][:7],
@@ -224,6 +248,9 @@ def main(argv):
         browser = p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"), args=["--no-sandbox"])
         for ptype, urls in samples.items():
             if only and ptype not in only:
+                continue
+            if not urls:  # no page of this type in the build (e.g. no page uses the shelf layout): keep the old file
+                print("%-10s no sample pages in the build: skipped" % ptype)
                 continue
             trees, keeps, order = {}, {}, []
             for vw, vh in VIEWPORTS:

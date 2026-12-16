@@ -181,6 +181,8 @@ def page_type(rel, html):
         return "blog"
     if re.match(r"labs/[^/]+/index\.html$", rel):
         return "lab"
+    if "data-sp-root" in html:  # a subject page on the shelf layout (layouts/subjects/shelf-hub.html)
+        return "shelf-hub"
     if re.match(r"subjects/(mathematics|algebra|geometry|statistics|fractions|number-sense)/index\.html$", rel):
         return "maths-hub"
     return "other"
@@ -393,7 +395,8 @@ def main(argv):
     hdr = read_text(os.path.join(ROOT, "static", "_headers"))
     for path, must in (("/css/*", "immutable"), ("/js/*", "immutable"), ("/fonts/*", "immutable"), ("/icons/v/*", "immutable"),
                        ("/art/*", "immutable"), ("/eal/data/*", "immutable"), ("/browse/cards.*.json", "immutable"),
-                       ("/subjects/mathematics/tasks.*.json", "immutable"), ("/*", "stale-while-revalidate")):
+                       ("/subjects/mathematics/tasks.*.json", "immutable"),
+                       ("/subjects/mathematics/shelf.*.json", "immutable"), ("/*", "stale-while-revalidate")):
         block = re.search(r"^%s\n((?:[ \t]+.*\n?)+)" % re.escape(path), hdr, re.M)
         if not block or must not in block.group(1):
             errors.append("static/_headers: %s must keep a Cache-Control with %s" % (path, must))

@@ -24,6 +24,9 @@ Fails when:
      page that is not built;
  10. an item has an empty short title, or the default preview of a topic column holds more than `preview.tool_cap`
      teach tools or more than `preview.size` cards.
+ 11. a subject page on the shelf layout (data-sp-root; today /subjects/mathematics/) shows an item twice across its
+     shelves, has a topic column with neither a card nor the empty line, links a "See all" or topic page that is not
+     built, or its fingerprinted pool JSON (data-sp-src) does not hold exactly that subject's items on the review page.
 Then prints the gap list (empty and thin cells, worst first) and the short titles still over 60 characters, which
 never fail the check.
 
@@ -341,6 +344,63 @@ def check_private(pub):
     return out
 
 
+def check_subject_pages(data, pub):
+    """Rule 11: each subject page on the shelf layout (layouts/subjects/shelf-hub.html, marked data-sp-root) as served:
+    each item at most once across its .sp-shelf sections; every topic column shows at least one card or the empty
+    line; every "See all" link and topic heading link is a built page; and the fingerprinted pool JSON (data-sp-src)
+    holds exactly the subject's items on the review page. A subject page on another layout (the old maths page after
+    a rollback) is skipped. Returns (fails, names of the pages checked)."""
+    out, done = [], []
+    for s in data.get("subjects") or []:
+        url = s.get("page")
+        f = os.path.join(pub, str(url or "").strip("/"), "index.html")
+        if not url or not os.path.exists(f):
+            continue
+        html = open(f, encoding="utf-8").read()
+        if "data-sp-root" not in html:
+            continue
+        done.append(url)
+        shelves = re.findall(r'<section class="sp-shelf\b[^>]*\bid="shelf-([^"]+)".*?</section>', html, re.S)
+        bodies = re.findall(r'(<section class="sp-shelf\b.*?</section>)', html, re.S)
+        seen = {}
+        for key, body in zip(shelves, bodies):
+            for u in re.findall(r'<a class="sp-c" href="([^"]+)"', body):
+                seen[u] = seen.get(u, 0) + 1
+            for col in data.get("columns") or []:
+                m = re.search(r'<div class="sp-col[^"]*" id="%s-%s"(.*?)(?=<div class="sp-col|</div>\s*</section>)' % (
+                    re.escape(key), re.escape(col)), body, re.S)
+                if not m:
+                    out.append("shelf: %s has no %s column on the %s shelf" % (url, col, key))
+                elif 'class="sp-c"' not in m.group(1) and 'class="sp-empty"' not in m.group(1):
+                    out.append("shelf: %s %s/%s shows neither a card nor the empty line" % (url, key, col))
+            for link in set(re.findall(r'<a (?:class="sp-more" )?href="(/[^"#?]*)"', body)):
+                if not os.path.exists(os.path.join(pub, link.strip("/"), "index.html")) and not os.path.isfile(os.path.join(pub, link.lstrip("/"))):
+                    out.append("shelf: %s %s shelf links %s, which is not built" % (url, key, link))
+        if len(bodies) != len([t for t in s.get("topics") or []]):
+            out.append("shelf: %s renders %d shelves for %d topics" % (url, len(bodies), len(s.get("topics") or [])))
+        for u, n in sorted(seen.items()):
+            if n > 1:
+                out.append("shelf: %s shows %s %d times across its shelves (each item once)" % (url, u, n))
+        src = re.search(r'data-sp-src="([^"]+)"', html)
+        if not src:
+            out.append("shelf: %s has no data-sp-src (the pool JSON)" % url)
+            continue
+        try:
+            pool = json.load(open(os.path.join(pub, src.group(1).lstrip("/")), encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            out.append("shelf: %s pool %s does not load: %s" % (url, src.group(1), e))
+            continue
+        a = sorted(i.get("u") for i in pool.get("items") or [])
+        b = sorted(i.get("url") for i in data.get("items") or [] if i.get("subject") == s.get("key"))
+        if a != b:
+            out.append("shelf: %s pool %s differs from the review page: %d only in the pool (%s), %d only on the review page (%s)" % (
+                url, src.group(1), len(set(a) - set(b)), ", ".join(sorted(set(a) - set(b))[:3]),
+                len(set(b) - set(a)), ", ".join(sorted(set(b) - set(a))[:3])))
+        if len(a) != len(set(a)):
+            out.append("shelf: %s pool %s lists an item twice" % (url, src.group(1)))
+    return out, done
+
+
 def long_titles(data):
     rows = sorted({(len(i["short_title"]), i["short_title"]) for i in data.get("items") or []
                    if len(str(i.get("short_title") or "")) > SHORT_MAX}, reverse=True)
@@ -373,12 +433,15 @@ def main(argv):
         print("check_shelf: FAIL\n  %s does not decode: %s" % (path, e))
         return 1
     fails = check_items(data, root=ROOT) + check_aliases(data, root=ROOT, pub=pub) + check_private(pub)
+    page_fails, pages = check_subject_pages(data, pub)
+    fails += page_fails
     if "-q" not in argv:
         print("\n".join(gap_report(data)))
         print("\n".join(long_titles(data)))
     items = data.get("items") or []
     print("check_shelf: %d placements (%d maths, %d science)" % (
         len(items), sum(i["subject"] == "mathematics" for i in items), sum(i["subject"] == "science" for i in items)))
+    print("check_shelf: subject pages on the shelf layout: %s" % (", ".join(pages) or "none"))
     if fails:
         print("check_shelf: FAIL (%d)" % len(fails))
         for f in fails:

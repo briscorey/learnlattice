@@ -260,7 +260,7 @@ jobs:
         if: always()
         run: hugo --quiet -d "$RUNNER_TEMP/public"
 
-      - name: Built-site checks (shells hidden, widgets off on assessments, KaTeX where maths is, worksheet and ad rules)
+      - name: Built-site checks (shells hidden, widgets off on assessments, KaTeX where maths is, worksheet and ad rules, fragment links)
         if: always() && steps.build.outcome == 'success'
         run: python3 tools/check_built.py "$RUNNER_TEMP/public"
 
@@ -272,11 +272,11 @@ jobs:
         if: always() && steps.build.outcome == 'success'
         run: python3 tests/worksheets_finder.test.py "$RUNNER_TEMP/public"
 
-      - name: Shelf subject page logic on the built maths pool (/internal/maths-preview/ and its shelf JSON)
+      - name: Shelf subject page logic on the built maths pool (/subjects/mathematics/ and its shelf JSON; skipped on the old layout)
         if: always() && steps.build.outcome == 'success'
         run: node tests/shelf-core.test.js "$RUNNER_TEMP/public"
 
-      - name: Subject shelves (every live maths and science item once, one topic and column; /internal/shelf-review/ private; gap list)
+      - name: Subject shelves (every live maths and science item once, one topic and column; /internal/shelf-review/ private; the shelf-layout maths page and its pool; gap list)
         if: always() && steps.build.outcome == 'success'
         run: python3 tools/check_shelf.py "$RUNNER_TEMP/public"
 

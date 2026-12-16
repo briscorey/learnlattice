@@ -301,9 +301,12 @@ test('slug matches the template rule (shelf-hub/slug.html)', () => {
 
 // ── optional: the real pool from a build ───────
 const pub = process.argv[2];
-if (pub) {
-  const page = path.join(pub, 'internal/maths-preview/index.html');
-  const htmlS = fs.readFileSync(page, 'utf8');
+// The live maths page uses the shelf layout (content/subjects/mathematics/_index.md `layout: "shelf-hub"`). After a
+// rollback to the old layout ("mathematics") it has no shelf config: these build tests are then skipped, not failed.
+const page = pub && path.join(pub, 'subjects/mathematics/index.html');
+const htmlS = page && fs.existsSync(page) ? fs.readFileSync(page, 'utf8') : '';
+if (pub && htmlS.indexOf('data-sp-cfg=') < 0) console.log('skip built-pool tests: /subjects/mathematics/ does not use the shelf layout');
+if (pub && htmlS.indexOf('data-sp-cfg=') > -1) {
   const unesc = (s) => s.replace(/&#34;|&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#43;/g, '+').replace(/&amp;/g, '&');
   const m = htmlS.match(/data-sp-cfg=(?:"([^"]*)"|'([^']*)')/);
   const cfg = JSON.parse(unesc(m[1] || m[2]));
