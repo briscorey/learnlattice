@@ -1,0 +1,51 @@
+{{- /* Reading corner: the page's L-shaped corner on a 1 square = 50 cm grid (8 by 6 squares with a 4 by 3 corner left
+     out), the two walls drawn thick, the four open edges (2 + 1.5 + 2 + 1.5 = 7 m) dashed for the edging strip, and the
+     triangular shelf (2 by 1.5 squares) in the walls' corner with its 37° angle. Beside it: 36 tiles and the area.
+     pack-check: "4 × 3 − 2 × 1.5 = 12 − 3 = 9 m²" "8 × 6 − 4 × 3 = 48 − 12 = 36" "2 + 1.5 + 2 + 1.5 = 7 m" "180 − 90 − 37 = 53°" */ -}}
+<style>
+.pk--reading-corner{--pk-c:#2E7A4C;--pk-c2:#1F6FB2;--pk-w:#DFF3E6}
+html.dark .pk--reading-corner{--pk-c:#8FD1A8;--pk-c2:#8CBDEB;--pk-w:rgba(143,209,168,.14)}
+.pv-rc .rc-floor{fill:color-mix(in srgb,var(--pv-e) 22%,var(--pv-paper))}
+.pv-rc .rc-grid{stroke:color-mix(in srgb,var(--pv-e) 45%,var(--pv-paper));stroke-width:1}
+.pv-rc .rc-wall{stroke:var(--pv-ink);stroke-width:5;stroke-linecap:square}
+.pv-rc .rc-edge{fill:none;stroke:var(--pv-a);stroke-width:3;stroke-dasharray:7 4}
+.pv-rc .rc-shelf{fill:color-mix(in srgb,var(--pv-c) 45%,var(--pv-paper));stroke:var(--pv-ink);stroke-width:1.6}
+.pv-rc .rc-arc{fill:none;stroke:var(--pv-c);stroke-width:2}
+.pv-rc .rc-ang{font-size:11.5px;font-weight:700;fill:var(--pv-c)}
+.pv-rc .rc-dim{font-size:11.5px;fill:var(--pv-muted)}
+.pv-rc .rc-dim--edge{fill:var(--pv-a);font-weight:700}
+.pv-rc .rc-lab{font-size:12.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-rc .rc-eq{font-size:11.5px;fill:var(--pv-ink)}
+.pv-rc .pv-pill{fill:var(--pv-e)}
+</style>
+<div class="pv pv-rc" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-rc-t pv-rc-d">
+    <title id="pv-rc-t">The L-shaped reading corner on a scale grid</title>
+    <desc id="pv-rc-d">A scale drawing with 1 square for 50 cm. The reading corner is an L-shape 4 m along the back wall and 3 m along the side wall, with a 2 m by 1.5 m corner left out: 8 by 6 squares with 4 by 3 squares removed, 48 − 12 = 36 squares, so 36 carpet tiles. Its area is 4 × 3 − 2 × 1.5 = 12 − 3 = 9 m². The four edges not against a wall, 2 + 1.5 + 2 + 1.5 = 7 m, need edging strip. A triangular shelf in the corner, 1 m by 75 cm, meets the back wall at about 37°, so it meets the side wall at 180 − 90 − 37 = 53°.</desc>
+    <polygon class="rc-floor pv-a" style="--d:0.2s" points="40,34 208,34 208,97 124,97 124,160 40,160"/>
+    <path class="rc-grid pv-a" style="--d:0.5s" d="M61 34V160M82 34V160M103 34V160M124 34V160M145 34V97M166 34V97M187 34V97M40 55H208M40 76H208M40 97H124M40 118H124M40 139H124"/>
+    <path class="rc-wall" d="M40 34H208M40 34V160"/>
+    <text class="rc-dim" x="124" y="25" text-anchor="middle">back wall: 4 m</text>
+    <text class="rc-dim" x="30" y="97" text-anchor="middle" transform="rotate(-90 30 97)">side wall: 3 m</text>
+    <path class="rc-edge pv-a" style="--d:1.4s" d="M208 34 L208 97 L124 97 L124 160 L40 160"/>
+    <text class="rc-dim rc-dim--edge pv-a" style="--d:1.6s" x="202.8" y="69.5" text-anchor="end">1.5 m</text>
+    <text class="rc-dim rc-dim--edge pv-a" style="--d:1.6s" x="166" y="116.8" text-anchor="middle">2 m</text>
+    <text class="rc-dim rc-dim--edge pv-a" style="--d:1.6s" x="129.2" y="134.6" text-anchor="start">1.5 m</text>
+    <text class="rc-dim rc-dim--edge pv-a" style="--d:1.6s" x="82" y="180.8" text-anchor="middle">2 m</text>
+    <polygon class="rc-shelf pv-a pv-pop" style="--d:2.2s" points="40,34 82,34 40,65.5"/>
+    <path class="rc-arc pv-a" style="--d:2.7s" d="M66 34A16 16 0 0 0 69.2 43.6"/>
+    <text class="rc-ang pv-a" style="--d:2.7s" x="86" y="50">37°</text>
+    <text class="rc-lab pv-a" style="--d:3s" x="232" y="52">36 carpet tiles</text>
+    <text class="rc-eq pv-a" style="--d:3s" x="232" y="69">8 × 6 − 4 × 3 = 48 − 12 = 36</text>
+    <text class="rc-lab pv-a" style="--d:3.6s" x="232" y="95">Edging strip: 7 m</text>
+    <text class="rc-eq pv-a" style="--d:3.6s" x="232" y="112">2 + 1.5 + 2 + 1.5 = 7 m</text>
+    <text class="rc-lab pv-a" style="--d:4.2s" x="232" y="138">Shelf angles</text>
+    <text class="rc-eq pv-a" style="--d:4.2s" x="232" y="155">180 − 90 − 37 = 53°</text>
+    <text class="rc-dim" x="232" y="183">1 square = 50 cm</text>
+    <g class="pv-a pv-pop" style="--d:4.8s">
+      <rect class="pv-pill" x="30" y="236" width="340" height="44" rx="22"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="264" text-anchor="middle">4 × 3 − 2 × 1.5 = 12 − 3 = 9 m²</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the reading corner animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
