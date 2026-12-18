@@ -28,14 +28,16 @@
   function topicCfg(k) { for (var i = 0; i < cfg.topics.length; i++) if (cfg.topics[i].k === k) return cfg.topics[i]; return null; }
   function colCfg(k) { for (var i = 0; i < cfg.cols.length; i++) if (cfg.cols[i].k === k) return cfg.cols[i]; return null; }
   function gradeLabel(g) { if (!g || !g.length) return ''; var a = g[0], z = g[g.length - 1]; return a === z ? 'Grade ' + a : 'Grades ' + a + '–' + z; }
-  var TAG_WORDS = { 'interdisciplinary unit': 'cross-subject (IDU)', 'exemplar': 'marked example', 'lab': 'virtual lab' };
-  function tagText(it) { var t = TAG_WORDS[it.y] || it.y || ''; if (it.m) t += ' · with ' + (cfg.subject === 'Mathematics' ? 'Science' : 'Maths'); return t; }
+  var TAG_WORDS = { 'exemplar': 'marked example', 'lab': 'virtual lab' };
+  function tagText(it) { return TAG_WORDS[it.y] || it.y || ''; }
+  /* a page on both subjects: the short "+ Science" / "+ Maths" pill (partial shelf-hub/cross.html) */
+  function crossPill(it) { return it.m ? '<span class="sp-x"><span aria-hidden="true">+ </span><span class="sr-only">also </span>' + (cfg.subject === 'Mathematics' ? 'Science' : 'Maths') + '</span>' : ''; }
   /* the same markup as partial shelf-hub/card.html */
   function card(it) {
     return '<li><a class="sp-c" href="' + esc(it.u) + '"><b>' + esc(it.t) + '</b><span class="sp-m">' +
       (it.g && it.g.length ? '<span>' + gradeLabel(it.g) + '</span>' : '') +
       (it.r ? '<span class="sp-cr"><span class="sr-only">Criteria </span>' + it.r.split('').join(' ') + '</span>' : '') +
-      '<span class="sp-tg' + (it.y === 'lab' ? ' sp-lab' : '') + '">' + esc(tagText(it)) + '</span></span></a></li>';
+      '<span class="sp-tg' + (it.y === 'lab' ? ' sp-lab' : '') + '">' + esc(tagText(it)) + '</span>' + crossPill(it) + '</span></a></li>';
   }
 
   /* links and spans -> real toggle buttons (same class, data and content) */

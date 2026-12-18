@@ -159,6 +159,11 @@ html.dark .sp-chip[aria-pressed="true"]{color:#141c26}
 .sp-m{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:4px;font-size:12.5px;line-height:1.3;color:var(--muted)}
 .sp-cr{font-weight:700;letter-spacing:.06em;padding:0 6px;border-radius:5px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
 .sp-tg{font-style:italic}
+/* a page on both subjects: "+ Science" / "+ Maths" (text, so the meaning is never colour alone) */
+.sp-x{padding:0 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line));background:var(--acc-w);color:var(--ink);font-weight:700;font-size:12px;white-space:nowrap}
+.sp--mathematics .sp-x{--acc:var(--sk);--acc-w:var(--sk-w)}
+.sp--science .sp-x{--acc:var(--alg);--acc-w:var(--alg-w)}
+.sp-hcard li .sp-x{margin-left:4px}
 /* a virtual lab's tag: a small flask (mask, so it takes the text colour in light and dark) */
 .sp-lab{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-weight:700;color:var(--c)}
 .sp-lab::before,.sp-tools--labs>span::before{content:"";flex:none;width:13px;height:13px;background:currentColor;

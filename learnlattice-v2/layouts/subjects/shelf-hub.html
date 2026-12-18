@@ -148,7 +148,7 @@
         {{- range slice "A" "B" "C" "D" }}<li><a href="{{ index $critL . | default (printf "/assessment/criterion-%s/" (lower .)) }}">Criterion {{ . }} guide</a> <span>{{ index ($P.crit_notes | default dict) . }}</span></li>{{ end }}
         {{- else if .bucket }}
         {{- range index $D.bucket .bucket }}
-        <li><a href="{{ .url }}">{{ .short_title }}</a> <span>{{ partial "shelf-hub/tag-label.html" . }}{{ with .grades }}, {{ partial "grades/label.html" . }}{{ end }}</span></li>
+        <li><a href="{{ .url }}">{{ .short_title }}</a> <span>{{ partial "shelf-hub/tag-label.html" . }}{{ with .grades }}, {{ partial "grades/label.html" . }}{{ end }}</span>{{ partial "shelf-hub/cross.html" . }}</li>
         {{- end }}
         {{- else if .url }}
         <li><a href="{{ .url }}">{{ .label }}</a>{{ with .note }} <span>{{ replace . "{short}" $short | markdownify }}</span>{{ end }}</li>
