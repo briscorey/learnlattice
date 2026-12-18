@@ -60,6 +60,14 @@
   - {"title": "Mean, median and mode", "url": "/interactives/mean-median-mode.html", "kind": "explainer", "subject": "mathematics", "topic": "statistics", "grades": [6, 7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
   - {"title": "Does probability work?", "url": "/interactives/probability.html", "kind": "explainer", "subject": "mathematics", "topic": "statistics", "grades": [6, 7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
   - {"title": "Graphs and anomalies", "url": "/understand/graphs-and-anomalies/", "kind": "explainer", "subject": "mathematics", "topic": "statistics", "grades": [7, 8, 9], "grades_inferred": true, "score": 75, "date": "2026-12-04"}
+  # The older static science explainers (static/understand/*.html, live since 2026-03-30; reviewed Dec 2026: correct,
+  # one working model each, so they go on the shelves; scored by the rule above: base 30 + model 10, + 5 where the page
+  # states the rule or formula). particles.html is NOT listed: /understand/particles-and-states/ replaces it, and its
+  # solid-below-15 °C / gas-above-65 °C cut-offs match no real substance.
+  - {"title": "Float or sink? Density", "url": "/understand/density.html", "kind": "explainer", "subject": "science", "topic": "physics", "subtopic": "density", "grades": [6, 7, 8], "grades_inferred": true, "score": 45, "date": "2026-03-30"}
+  - {"title": "Where does the energy go? Efficiency", "url": "/understand/energy.html", "kind": "explainer", "subject": "science", "topic": "physics", "subtopic": "energy", "grades": [7, 8, 9], "grades_inferred": true, "score": 45, "date": "2026-03-30"}
+  - {"title": "Balanced and unbalanced forces", "url": "/understand/forces.html", "kind": "explainer", "subject": "science", "topic": "physics", "subtopic": "forces", "grades": [6, 7, 8], "grades_inferred": true, "score": 45, "date": "2026-03-30"}
+  - {"title": "Food webs: remove a species", "url": "/understand/food-webs.html", "kind": "explainer", "subject": "science", "topic": "biology", "subtopic": "ecosystems", "grades": [6, 7, 8], "grades_inferred": true, "score": 40, "date": "2026-03-30"}
   # Science /understand/ explainers (content/understand; not in static-tools.html)
   - {"title": "Plant cells", "url": "/understand/cells/", "kind": "understand", "subject": "science", "topic": "biology", "grades": [6, 7], "grades_inferred": true, "score": 55, "date": "2026-12-04"}
   - {"title": "Fair tests and variables", "url": "/understand/fair-tests/", "kind": "understand", "subject": "science", "topic": "skills", "grades": [6, 7, 8, 9], "grades_inferred": true, "score": 75, "date": "2026-12-04"}

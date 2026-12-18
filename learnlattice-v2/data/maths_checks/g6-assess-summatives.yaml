@@ -1,0 +1,120 @@
+# Grade 6 Assess shelf gap (Dec 2026): The Party Tables (G6 Algebra, Criterion B) and The Reading Corner
+# (G6 Geometry, Criterion D). Every number below is copied from the page and recomputed here.
+
+# --- summative-criterion-b-party-tables-patterns ---
+- page: resources/summative-criterion-b-party-tables-patterns
+  what: "Q1 seats at rows of 1 to 6 square tables (2n + 2), Q2 7 tables"
+  compute: "[2 * n + 2 for n in range(1, 8)]"
+  fmt: "{0[0]}, {0[1]}, {0[2]}, {0[3]}, {0[4]}, {0[5]} seats for 1 to 6 tables"
+  expect: "4, 6, 8, 10, 12, 14 seats for 1 to 6 tables"
+  contains: ["**Q2** (2 marks): 16 seats", "and 14 + 2 = 16"]
+- page: resources/summative-criterion-b-party-tables-patterns
+  what: "Q4 25 square tables; quick check 6 tables; exit-ticket answers"
+  compute: "(2 * 25 + 2, 2 * 6 + 2)"
+  fmt: "2 × 25 + 2 = {0[0]} seats"
+  expect: "2 × 25 + 2 = 52 seats"
+  contains: ["2 × 6 + 2 = 14 people"]
+- page: resources/summative-criterion-b-party-tables-patterns
+  what: "Q5 hexagon tables 1 to 5 by counting free sides (6n - 2(n - 1)), equal to 4n + 2"
+  compute: "[6 * n - 2 * (n - 1) for n in range(1, 6)] if all(6 * n - 2 * (n - 1) == 4 * n + 2 for n in range(1, 50)) else None"
+  fmt: "{0[0]}, {0[1]}, {0[2]}, {0[3]}, {0[4]} seats for 1 to 5 tables"
+  expect: "6, 10, 14, 18, 22 seats for 1 to 5 tables"
+- page: resources/summative-criterion-b-party-tables-patterns
+  what: "Square rule from sides: 4n - 2(n - 1) = 2n + 2 for every n; Mo's 4n wrong for 2 tables"
+  compute: "'2n + 2' if all(4 * n - 2 * (n - 1) == 2 * n + 2 for n in range(1, 50)) and 4 * 2 != 2 * 2 + 2 else 'wrong'"
+  fmt: "4n − 2(n − 1) = {}"
+  expect: "4n − 2(n − 1) = 2n + 2"
+  contains: ["Mo's rule gives 4 × 2 = 8 for two tables, but two tables seat 6"]
+- page: resources/summative-criterion-b-party-tables-patterns
+  what: "Q6 verify: 8 hexagon tables (34) and 10 square tables (22), with the continued tables"
+  compute: "(4 * 8 + 2, [4 * n + 2 for n in (5, 6, 7, 8)], 2 * 10 + 2, [2 * n + 2 for n in (6, 7, 8, 9, 10)])"
+  fmt: "4 × 8 + 2 = {0[0]} seats"
+  expect: "4 × 8 + 2 = 34 seats"
+  contains: ["continuing the table 22, 26, 30, 34", "16 seats on top, 16 underneath and 2 at the ends", "2 × 10 + 2 = 22 seats, checked by continuing the table 14, 16, 18, 20, 22"]
+- page: resources/summative-criterion-b-party-tables-patterns
+  what: "Q7 working backwards: 30 people at square tables, 50 at hexagon tables; quick check 30 at hexagons; exit ticket 42"
+  compute: "((30 - 2) // 2, (50 - 2) // 4, (30 - 2) // 4, (42 - 2) // 4)"
+  fmt: "so 2n = 28 and n = {0[0]} square tables"
+  expect: "so 2n = 28 and n = 14 square tables"
+  contains: ["so 4n = 48 and n = 12 hexagon tables", "2 × 14 + 2 = 30 and 4 × 12 + 2 = 50", "so 4n = 28 and n = 7 tables. Check: 4 × 7 + 2 = 30"]
+- page: resources/summative-criterion-b-party-tables-patterns
+  what: "Q10 100 seats impossible (n = 24.5), 98 seats with 24 tables"
+  compute: "((100 - 2) / 4, (98 - 2) // 4, 4 * 24 + 2)"
+  fmt: "4n = 98 and n = {0[0]:g}"
+  expect: "4n = 98 and n = 24.5"
+  contains: ["98 − 2 = 96 and 96 ÷ 4 = 24", "a row of 24 hexagon tables seats exactly 98"]
+- page: resources/summative-criterion-b-party-tables-patterns
+  what: "Q11 double row: seats counted for n = 1..4 per row (top n + bottom n + 2 per end) and 24 tables compared"
+  compute: "([n + n + 2 + 2 for n in range(1, 5)], 2 * 24 + 2, 2 * 12 + 4, (2 * 24 + 2) - (2 * 12 + 4))"
+  fmt: "seats {0[0][0]}, {0[0][1]}, {0[0][2]}, {0[0][3]} for 1, 2, 3, 4 tables in each row"
+  expect: "seats 6, 8, 10, 12 for 1, 2, 3, 4 tables in each row"
+  contains: ["2 × 24 + 2 = 50 seats; two rows of 12: 2 × 12 + 4 = 28 seats, so the single row seats 22 more people"]
+- page: resources/summative-criterion-b-party-tables-patterns
+  what: "Misconception: 10 tables seat 22, not double the 12 of 5 tables"
+  compute: "(2 * 5 + 2, 2 * 10 + 2)"
+  fmt: "10 tables seat 2 × 10 + 2 = {0[1]}"
+  expect: "10 tables seat 2 × 10 + 2 = 22"
+- page: resources/summative-criterion-b-party-tables-patterns
+  what: "Mark total"
+  compute: "sum([3, 2, 2, 3, 4, 3, 3, 2, 3, 3, 4])"
+  fmt: "**Total: {} marks**"
+  expect: "**Total: 32 marks**"
+
+# --- summative-criterion-d-reading-corner-area ---
+- page: resources/summative-criterion-d-reading-corner-area
+  what: "Q3 area of the L two ways (4 x 1.5 + 2 x 1.5 and 4 x 3 - 2 x 1.5), perimeter and edging length"
+  compute: "(4 * 1.5 + 2 * 1.5, 4 * 3 - 2 * 1.5, 4 + 1.5 + 2 + 1.5 + 2 + 3, 2 + 1.5 + 2 + 1.5)"
+  fmt: "4 × 3 − 2 × 1.5 = 12 − 3 = {0[1]:g} m²"
+  expect: "4 × 3 − 2 × 1.5 = 12 − 3 = 9 m²"
+  contains: ["4 × 1.5 + 2 × 1.5 = 6 + 3 = 9 m²", "4 + 1.5 + 2 + 1.5 + 2 + 3 = 14 m", "2 + 1.5 + 2 + 1.5 = 7 m"]
+- page: resources/summative-criterion-d-reading-corner-area
+  what: "Q4 tiles: 9 m² x 4, and 8 x 6 - 4 x 3 squares on the 1 square = 50 cm drawing"
+  compute: "(int(9 * (1 / 0.5) ** 2), int(4 / 0.5) * int(3 / 0.5) - int(2 / 0.5) * int(1.5 / 0.5))"
+  fmt: "8 × 6 − 4 × 3 = 48 − 12 = {0[1]} squares"
+  expect: "8 × 6 − 4 × 3 = 48 − 12 = 36 squares"
+  contains: ["so 9 × 4 = 36 tiles"]
+- page: resources/summative-criterion-d-reading-corner-area
+  what: "Q5 tile costs: 36 singles, 4 boxes, 2 boxes + 16, 3 boxes + 6 (cheapest of every mix covering 36)"
+  compute: "(36 * 1.90, 4 * 16.50, 2 * 16.50 + 16 * 1.90, 3 * 16.50 + 6 * 1.90, min(b * 16.50 + max(0, 36 - 10 * b) * 1.90 for b in range(0, 5)), 16.50 / 10)"
+  fmt: "3 boxes and 6 single tiles: £49.50 + £11.40 = £{0[3]:.2f}"
+  expect: "3 boxes and 6 single tiles: £49.50 + £11.40 = £60.90"
+  contains: ["36 × £1.90 = £68.40", "4 × £16.50 = £66.00", "£33.00 + £30.40 = £63.40", "a box tile is £1.65"]
+- page: resources/summative-criterion-d-reading-corner-area
+  what: "Q6 / Q11a edging: no two edges (2, 1.5, 2, 1.5) fit in one 2.5 m length, so 4 lengths; 7 / 2.5 = 2.8"
+  compute: "(4 if all(a + b > 2.5 for i, a in enumerate([2, 1.5, 2, 1.5]) for b in [2, 1.5, 2, 1.5][i + 1:]) else 3, 4 * 4.20, 3 * 4.20, 7 / 2.5)"
+  fmt: "so 4 lengths are needed, £{0[1]:.2f}, not £{0[2]:.2f}"
+  expect: "so 4 lengths are needed, £16.80, not £12.60"
+  contains: ["2 + 1.5 = 3.5 m, 1.5 + 1.5 = 3 m and 2 + 2 = 4 m", "7 ÷ 2.5 = 2.8"]
+- page: resources/summative-criterion-d-reading-corner-area
+  what: "Q7 shelf angles (legs 1 m and 0.75 m, front 1.25 m) and floor area"
+  compute: "(round(math.degrees(math.atan2(0.75, 1)), 2), round(math.degrees(math.atan2(1, 0.75)), 2), math.hypot(1, 0.75), 1 * 0.75 / 2)"
+  fmt: "the exact angles are {0[0]}° and {0[1]}°"
+  expect: "the exact angles are 36.87° and 53.13°"
+  contains: ["180 − 90 − 37 = 53°", "1 × 0.75 ÷ 2 = 0.375 m², which is 1.5 tiles' worth of floor", "its front edge is 1.25 m long"]
+- page: resources/summative-criterion-d-reading-corner-area
+  what: "Q8 example plans and the alternatives in the teacher note and samples"
+  compute: "(60.90 + 16.80 + 32 + 7.50, 60.90 + 16.80 + 19 + 3 * 7.50, 66 + 16.80 + 32, 120 - (60.90 + 16.80 + 32 + 7.50), 120 - (66 + 16.80 + 32))"
+  fmt: "With the shelf, £120.00 − £117.20 = £{0[3]:.2f} is left"
+  expect: "With the shelf, £120.00 − £117.20 = £2.80 is left"
+  contains: ["**£117.20**", "**£119.20**", "1 beanbag and 3 cushions, £41.50", "spends £114.80 and has £5.20 left"]
+- page: resources/summative-criterion-d-reading-corner-area
+  what: "Sample totals: 3-4 (£118.10), 5-6 (£124.50 then £113), 7-8 (£5.10 more, £114.80)"
+  compute: "(66 + 12.60 + 32 + 7.50, 60.90 + 12.60 + 32 + 19, 60.90 + 12.60 + 32 + 7.50, 66 - 60.90)"
+  fmt: "Total £{0[0]:.2f}"
+  expect: "Total £118.10"
+  contains: ["Total £124.50", "cushion instead: £113", "£5.10 more, and 4 spare tiles", "tiles £66, strip £16.80, shelf £32 = £114.80"]
+- page: resources/summative-criterion-d-reading-corner-area
+  what: "Q11b floor left for six readers"
+  compute: "(9 - 0.375, 6 * 1)"
+  fmt: "9 − 0.375 = {0[0]} m²"
+  expect: "9 − 0.375 = 8.625 m²"
+- page: resources/summative-criterion-d-reading-corner-area
+  what: "Exit ticket and challenge: 5 x 4 - 2 x 2 L-shape; 3 m square needs 6 m of strip"
+  compute: "(5 * 4 - 2 * 2, 3 + 3, 180 - 90 - 40)"
+  fmt: "{0[1]} m of strip"
+  expect: "6 m of strip"
+- page: resources/summative-criterion-d-reading-corner-area
+  what: "Mark total"
+  compute: "sum([3, 3, 3, 2, 3, 2, 3, 4, 2, 2, 4])"
+  fmt: "**Total: {} marks**"
+  expect: "**Total: 31 marks**"
