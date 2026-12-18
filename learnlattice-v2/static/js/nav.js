@@ -15,4 +15,4 @@ h(t,"click",()=>z(!o()));
 h(p,"click",e=>o()&&!e.defaultPrevented&&e.target.closest("a")&&z(!1));
 h(d,"keydown",e=>o()&&m()&&(e.key=="Escape"?z(!1,1):(e.ctrlKey||e.metaKey)&&e.key=="k"&&z(!1)),!0);
 h(d,"click",e=>o()&&e.target.closest("#search-trigger")&&z(!1),!0);
-w=m();h(window,"resize",()=>{if(m()!=w){w=m();w||!o()?y():z(!1)}})}(document);
+y();w=m();h(window,"resize",()=>{if(m()!=w){w=m();w||!o()?y():z(!1)}})}(document);
