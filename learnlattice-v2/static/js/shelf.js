@@ -208,7 +208,9 @@
     var counts = pool ? S.topicCounts(pool, state, aliases) : null;
     $$('.sp-tiles [data-sp-topic]').forEach(function (t) {
       var k = t.getAttribute('data-sp-topic'), n = $('[data-sp-n]', t);
-      if (n) n.textContent = counts ? counts[k] + ' match' + (counts[k] === 1 ? '' : 'es') : tileN[k];
+      if (n) n.textContent = counts ? (counts[k] ? counts[k] + ' match' + (counts[k] === 1 ? '' : 'es') : 'No matches') : tileN[k];
+      /* nothing here for this search or filter: dimmed, still a working link (no aria-disabled: it still opens) */
+      t.classList.toggle('sp-tile--none', !!counts && !counts[k]);
     });
     drawOffer();
     say(r ? S.status(state, r) : (v !== 'none' && v !== 'all' && topicCfg(v) ? topicCfg(v).l : ''));
