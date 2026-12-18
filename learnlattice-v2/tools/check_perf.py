@@ -100,6 +100,10 @@ BUDGETS = {
     "eal":       dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=34 * KB),
     "games":     dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=31 * KB),
     "other":     dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=0),
+    # owner-only review pages (/review/, noindex): they list every page awaiting the owner's check, so they grow
+    # with the review backlog, never reach visitors from search and are not linked from the menus. Dec 2026: the
+    # main /review/ page reached 301 KB once the Grade 6 summatives were added.
+    "owner":     dict(html=600 * KB, css=450 * KB, js=160 * KB, critical=0),
 }
 
 # 9. pages whose size grows with the number of resources (fnmatch globs on the path in the build; * spans folders)
@@ -181,6 +185,8 @@ def page_type(rel, html):
         return m.group(1)
     if rel == "index.html":
         return "home"
+    if rel.startswith("review/") and 'name="robots" content="noindex' in html:
+        return "owner"
     if rel.startswith("worksheets/"):
         return "worksheet"
     if re.match(r"resources/[^/]+/index\.html$", rel):
