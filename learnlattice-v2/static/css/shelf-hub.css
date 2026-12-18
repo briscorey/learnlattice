@@ -271,8 +271,10 @@ html.dark .sp-chip[aria-pressed="true"]{color:#141c26}
   html.sp-ready .sp-shelf[data-tab="practise"] .sp-col:not(.sp-col--practise),
   html.sp-ready .sp-shelf[data-tab="assess"] .sp-col:not(.sp-col--assess){display:none}
   .sp-shelf-sub{display:none}
-  .sp-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin:0 -10px;padding-left:10px;padding-right:10px;scrollbar-width:thin}
-  .sp-chip{white-space:nowrap}
+  .sp-chips{gap:6px 5px}
+  .sp-chip{min-height:32px;padding:4px 10px;font-size:13px}
+  .sp-chip-cut{display:none}
+  .sp-chip--more{border-style:dashed;background:transparent;color:var(--c);font-weight:700}
 }
 @media (prefers-reduced-motion:reduce){
   .sp-tile,.sp-c,.sp-f{transition:none}

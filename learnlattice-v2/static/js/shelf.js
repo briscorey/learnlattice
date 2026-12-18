@@ -178,6 +178,43 @@
     allBody.innerHTML = out;
   }
 
+  /* Phone: a shelf's subtopic chips wrap onto at most two lines; the rest hide behind a "+N more" button (a chip that
+     is pressed is never hidden). Wider screens, or once opened, show them all. Measured, so it follows the real
+     label widths; done again when the screen width changes. */
+  function fitChips(ul, force) {
+    if (!ul) return;
+    var w = String(window.innerWidth);
+    if (!force && ul.getAttribute('data-fit') === w) return;
+    var lis = $$('li', ul), more = $('.sp-chipmore', ul);
+    if (more) ul.removeChild(more);
+    lis = $$('li', ul);
+    lis.forEach(function (li) { li.classList.remove('sp-chip-cut'); });
+    if (!phone.matches || !lis.length || !lis[0].offsetParent) { ul.removeAttribute('data-fit'); return; }
+    ul.setAttribute('data-fit', w);
+    var tops = [];
+    lis.forEach(function (li) { if (tops.indexOf(li.offsetTop) < 0) tops.push(li.offsetTop); });
+    if (tops.length <= 2) return;
+    var open = ul.getAttribute('data-open') === '1';
+    var li = document.createElement('li'); li.className = 'sp-chipmore';
+    li.innerHTML = '<button type="button" class="sp-chip sp-chip--more" data-sp-chipmore aria-expanded="' + open + '"></button>';
+    ul.appendChild(li);
+    var btn = li.firstChild;
+    if (open) { btn.textContent = 'Fewer'; return; }
+    var limit = tops[1], n = 0;
+    btn.textContent = '+' + lis.length + ' more';  /* the label's width, before measuring */
+    for (var i = lis.length - 1; i >= 0 && li.offsetTop > limit; i--) { lis[i].classList.add('sp-chip-cut'); n++; }
+    if ($('.sp-chip-cut [aria-pressed="true"]', ul)) { ul.setAttribute('data-open', '1'); fitChips(ul, true); return; }
+    btn.textContent = '+' + n + ' more';
+    btn.setAttribute('aria-label', 'Show ' + n + ' more subtopics');
+  }
+  function fitShown() { $$('[data-sp-shelf] .sp-chips').forEach(function (ul) { fitChips(ul); }); }
+  var fitT = 0;
+  window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fitShown, 150); });
+  /* the web fonts change the label widths: measure again once they are in */
+  function refitAll() { $$('[data-sp-shelf] .sp-chips').forEach(function (ul) { fitChips(ul, true); }); }
+  if (document.fonts) { if (document.fonts.ready) document.fonts.ready.then(refitAll); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refitAll); }
+  window.addEventListener('load', refitAll);
+
   function draw() {
     var v = S.view(state);
     html.setAttribute('data-sp', v);
@@ -212,6 +249,7 @@
       /* nothing here for this search or filter: dimmed, still a working link (no aria-disabled: it still opens) */
       t.classList.toggle('sp-tile--none', !!counts && !counts[k]);
     });
+    $$('[data-sp-shelf] .sp-chips').forEach(function (ul) { fitChips(ul, true); });
     drawOffer();
     say(r ? S.status(state, r) : (v !== 'none' && v !== 'all' && topicCfg(v) ? topicCfg(v).l : ''));
   }
@@ -267,6 +305,14 @@
     if ((v = el.getAttribute('data-sp-c'))) { t.crit = state.crit.indexOf(v) > -1 ? state.crit.replace(v, '') : state.crit + v; go(t); return; }
     if ((v = el.getAttribute('data-sp-t'))) { t.type = state.type === v ? '' : v; go(t); return; }
     if ((v = el.getAttribute('data-sp-tier'))) { t.tier = state.tier === v ? '' : v; go(t); return; }
+    if (el.hasAttribute('data-sp-chipmore')) {
+      var ul = el.closest('.sp-chips'), opening2 = ul.getAttribute('data-open') !== '1';
+      var cut = $$('.sp-chip-cut', ul);
+      if (opening2) ul.setAttribute('data-open', '1'); else ul.removeAttribute('data-open');
+      fitChips(ul, true);
+      if (opening2 && cut[0]) cut[0].querySelector('button,a,span').focus(); else { var mb = $('[data-sp-chipmore]', ul); if (mb) mb.focus(); }
+      return;
+    }
     if ((v = el.getAttribute('data-sp-sub'))) { t.sub = state.sub === v ? '' : v; go(t); return; }
     if ((v = el.getAttribute('data-sp-more'))) {
       e.preventDefault();
