@@ -1,22 +1,29 @@
 {{/*
   header.html
   ─────────────────────────────────────────────────────────────
-  Renders site nav. Each dropdown is a disclosure: the top link has
-  aria-expanded + aria-controls, the panel is a plain div.
+  Renders site nav: six top items (hugo.toml [menu]) with their dropdowns
+  (hugo.toml params.nav_dropdowns). A subject menu item with `topic` takes
+  its label, link and line from data/subject_topics.yaml; `group` starts a
+  heading (Assessment menu: Assess, Plan). Each dropdown is a disclosure:
+  the top link has aria-expanded + aria-controls, the panel is a plain div.
   static/js/nav.js (kept small for the JS budgets):
   - desktop: Enter, Space or Down on a top link opens its panel and
     focuses the first item; Up/Down move; Escape closes and returns
     focus; Tab out closes. Closed panel links are tabindex=-1.
-  - mobile (hamburger shown): opening the menu makes every link in it
-    tabbable (top links report aria-expanded=true), makes the rest of
-    the page inert so focus cannot reach content behind the panel,
+  - mobile (hamburger shown): the panel lists the six items as closed
+    accordions; a top link opens its section (aria-expanded=true, its
+    links tabbable) and closes the others. Opening the menu makes the rest
+    of the page inert so focus cannot reach content behind the panel,
     and focuses the first link. Escape closes and refocuses the
     hamburger; a link, the search button or Ctrl/Cmd K closes it.
+  The header must stay on one line from 1024 px up: tools/nav_smoke.py.
 */}}
 {{ $dropdowns := newScratch }}
 {{ range .Site.Params.nav_dropdowns }}
   {{ $dropdowns.Set .key . }}
 {{ end }}
+{{ $topics := dict }}
+{{ range site.Data.subject_topics.subjects }}{{ $s := . }}{{ range .topics }}{{ $topics = merge $topics (dict .key (dict "label" .label "url" (index .see_all 0) "description" .subtitle)) }}{{ end }}{{ end }}
 
 <nav role="navigation" aria-label="Main navigation">
   <a class="nav-brand" href="/">
@@ -59,12 +66,10 @@
       {{ range .Site.Menus.main }}
       {{ $dropdown := $dropdowns.Get .Identifier }}
       {{ $items    := slice }}
-      {{ $isMega   := false }}
       {{ $feature  := false }}
       {{ with $dropdown }}
         {{ $feature = .feature | default false }}
         {{ $items  = .items  | default (slice) }}
-        {{ $isMega = .mega   | default false }}
       {{ end }}
       {{ $hasDropdown := gt (len $items) 0 }}
 
@@ -88,44 +93,28 @@
 
         {{ if $hasDropdown }}
         <div
-          class="nav-dropdown{{ if $isMega }} nav-mega{{ end }}{{ if $feature }} nav-dropdown--feature{{ end }}"
+          class="nav-dropdown{{ if $feature }} nav-dropdown--feature{{ end }}"
           data-key="{{ .Identifier }}"
           id="nav-menu-{{ .Identifier }}"
         >
-          {{ if $isMega }}
-          {{/* ── Mega-menu: icon + title + desc card grid ── */}}
-          <div class="nav-mega-grid">
-            {{ range $items }}
-            <a
-              class="nav-mega-card"
-              href="{{ .url }}"
-              tabindex="-1"
-            >
-              {{ with .icon }}
-              <span class="nav-mega-icon" aria-hidden="true">{{ partial "icon.html" . }}</span>
-              {{ end }}
-              <div class="nav-mega-text">
-                <span class="nav-mega-title">{{ .title }}</span>
-                {{ with .description }}
-                <span class="nav-mega-desc">{{ partialCached "nav-desc.html" . . }}</span>
-                {{ end }}
-              </div>
-            </a>
-            {{ end }}
-          </div>
-
-          {{ else }}
-          {{/* ── Colourful dropdown: icon tiles, two columns for long lists, optional feature card ── */}}
-          <div class="nav-dd-grid{{ if ge (len $items) 6 }} nav-dd-grid--2{{ end }}">
+          {{/* ── Colourful dropdown: icon tiles, two columns for long lists (or one column per group), optional feature card ── */}}
+          {{ $grouped := false }}{{ range $items }}{{ if .group }}{{ $grouped = true }}{{ end }}{{ end }}
+          <div class="nav-dd-grid{{ if $grouped }} nav-dd-grid--groups{{ else if ge (len $items) 6 }} nav-dd-grid--2{{ end }}">
           {{ range $i, $it := $items }}
-          <a class="nav-dropdown-item nav-dd-c{{ mod $i 6 }}" href="{{ $it.url }}" tabindex="-1"{{ with $it.color }} style="--dd:{{ . }}"{{ end }}>
+          {{ $t := dict }}{{ with $it.topic }}{{ $t = index $topics . }}{{ end }}
+          {{ $title := $it.title | default $t.label }}
+          {{ $url := $it.url | default $t.url }}
+          {{ $desc := $it.description | default $t.description }}
+          {{ with $it.group }}{{ if $i }}</div>{{ end }}<div class="nav-dd-col"><span class="nav-dd-group">{{ . }}</span>{{ end }}
+          <a class="nav-dropdown-item nav-dd-c{{ mod $i 6 }}" href="{{ $url }}" tabindex="-1"{{ with $it.color }} style="--dd:{{ . }}"{{ end }}>
             {{ with $it.icon }}<span class="nav-dd-icon" aria-hidden="true"><svg><use href="{{ partialCached "icon-href.html" . . }}"></use></svg></span>{{ end }}
             <span class="nav-dd-text">
-              <span class="nav-dropdown-title">{{ $it.title }}</span>
-              {{ with $it.description }}<span class="nav-dropdown-copy">{{ partialCached "nav-desc.html" . . }}</span>{{ end }}
+              <span class="nav-dropdown-title">{{ $title }}</span>
+              {{ with $desc }}<span class="nav-dropdown-copy">{{ partialCached "nav-desc.html" . . }}</span>{{ end }}
             </span>
           </a>
           {{ end }}
+          {{ if $grouped }}</div>{{ end }}
           </div>
           {{ with and $dropdown (index $dropdown "worksheets") }}{{ $ws := cond (eq . "science") "science" "maths" }}{{ partialCached "worksheets/nav-menu.html" $ws $ws }}{{ end }}
           {{ with $feature }}
@@ -135,7 +124,6 @@
             <b>{{ .title }}</b>
             <span>{{ partialCached "nav-desc.html" .text .text }}</span>
           </a>
-          {{ end }}
           {{ end }}
         </div>
         {{ end }}

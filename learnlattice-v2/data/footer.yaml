@@ -1,0 +1,31 @@
+# The site footer (layouts/partials/footer.html; menu spec Dec 2026). Five columns: Mathematics and Science are built
+# from data/subject_topics.yaml (every topic page, so the 11 topic URLs keep a sitewide link), Grades from
+# data/grades.yaml, and the two below from this file. A URL appears once in the whole footer
+# (tools/check_built.py, rule 9: footer links).
+#   math_extra / science_extra   links after a subject's topics
+#   columns                      {title, links: [{label, url, icon (optional ink icon id)}]}
+# Every key and value is quoted: YAML reads bare n / y / no / yes / on / off as true or false.
+"math_extra":
+  - {"label": "Worksheet generators", "url": "/worksheets/"}
+"science_extra":
+  - {"label": "Virtual labs", "url": "/labs/", "icon": "testtube"}
+"columns":
+  - "title": "Teaching"
+    "links":
+      - {"label": "Assessment toolkit", "url": "/assessment/"}
+      - {"label": "Investigations", "url": "/investigations/"}
+      - {"label": "EAL support", "url": "/eal/"}
+      - {"label": "Unit planning", "url": "/unit-planning/"}
+      - {"label": "Maths teaching sequences", "url": "/sequences/"}
+      - {"label": "Warm-up games", "url": "/games/"}
+      - {"label": "Browse all resources", "url": "/browse/"}
+      - {"label": "What's new", "url": "/new/"}
+  - "title": "About"
+    "links":
+      - {"label": "About LearnLattice", "url": "/about/"}
+      - {"label": "Teaching blog", "url": "/blog/"}
+      - {"label": "Newsletter", "url": "/newsletter/"}
+      - {"label": "Concept map", "url": "/concept-map/"}
+      - {"label": "Contact", "url": "/about/#contact"}
+      - {"label": "Support the labs", "url": "/support/", "icon": "heart"}
+      - {"label": "Privacy", "url": "/privacy/"}
