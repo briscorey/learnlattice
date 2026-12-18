@@ -1,0 +1,4 @@
+{{- /* shelf-hub/cross.html: the "+ Science" / "+ Maths" pill on a card for a page that is on both subjects
+       (flags.multi_subject). Visible text, not colour: a screen reader hears "also Science". Empty otherwise.
+       Same markup as static/js/shelf.js crossPill(). */ -}}
+{{- if .flags.multi_subject }}<span class="sp-x"><span aria-hidden="true">+ </span><span class="sr-only">also </span>{{ cond (eq .subject "mathematics") "Science" "Maths" }}</span>{{ end -}}

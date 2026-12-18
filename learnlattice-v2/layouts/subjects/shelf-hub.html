@@ -135,6 +135,9 @@
 {{ partial "shelf-hub/shelf.html" (dict "D" $D "t" .) }}
 {{- end }}
 
+{{- /* one quiet line under the shelves (outside them, so it shows in every view): the footer's Contact link */}}
+<p class="sp-ask">Can't find what you need? <a href="/about/#contact">Tell me</a> and I'll see what I can make.</p>
+
 {{- /* the help strip: data/shelf_pages.yaml `help` (three cards) */}}
 <section class="sp-help" aria-labelledby="sp-help-h">
   <h2 id="sp-help-h">MYP help and planning</h2>
@@ -148,7 +151,7 @@
         {{- range slice "A" "B" "C" "D" }}<li><a href="{{ index $critL . | default (printf "/assessment/criterion-%s/" (lower .)) }}">Criterion {{ . }} guide</a> <span>{{ index ($P.crit_notes | default dict) . }}</span></li>{{ end }}
         {{- else if .bucket }}
         {{- range index $D.bucket .bucket }}
-        <li><a href="{{ .url }}">{{ .short_title }}</a> <span>{{ partial "shelf-hub/tag-label.html" . }}{{ with .grades }}, {{ partial "grades/label.html" . }}{{ end }}</span></li>
+        <li><a href="{{ .url }}">{{ .short_title }}</a> <span>{{ partial "shelf-hub/tag-label.html" . }}{{ with .grades }}, {{ partial "grades/label.html" . }}{{ end }}</span>{{ partial "shelf-hub/cross.html" . }}</li>
         {{- end }}
         {{- else if .url }}
         <li><a href="{{ .url }}">{{ .label }}</a>{{ with .note }} <span>{{ replace . "{short}" $short | markdownify }}</span>{{ end }}</li>

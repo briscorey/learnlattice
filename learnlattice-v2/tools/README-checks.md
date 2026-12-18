@@ -43,8 +43,9 @@ the shelf layout (`layouts/subjects/shelf-hub.html`), for a local build (`python
 then `http://localhost:8742`), a preview deploy or production: no console errors; without JavaScript all 5 shelves
 show; the Algebra tile opens only its shelf and Back restores the page; Grade 8 narrows; criterion D with no topic
 opens All topics with Teach and Assess only; "Pythagoras" finds Pythagoras; the old links (`#assessment`,
-`?type=exemplar#browse`, `?topic=number-sense`, `#fractions`, `#worked-examples`) land; no horizontal overflow at
-390 px; a keyboard pass reaches the search box, a grade and a tile, and Enter opens the tile. It saves screenshots
+`?type=exemplar#browse`, `?topic=number-sense`, `#fractions`, `#worked-examples`) land; during a search, topic tiles
+with nothing say "No matches" and are dimmed but stay links; no horizontal overflow at 390 px, where the open shelf's
+subtopic chips sit on at most two lines and "+N more" shows the rest; a keyboard pass reaches the search box, a grade and a tile, and Enter opens the tile. It saves screenshots
 (light, dark, phone, no-JS, All topics D, Grade 8 Algebra, search) to OUT_DIR (default `/tmp/shelf-smoke/<subject>/`): look at
 them, the checks cannot judge layout. Run it after any change to the shelf page and after each deploy of one.
 
