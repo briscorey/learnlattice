@@ -51,7 +51,7 @@ ctx.fillStyle=ink;ctx.beginPath();ctx.moveTo(130,125);ctx.lineTo(190,125);ctx.li
 // Label
 ctx.fillStyle=muted;ctx.font='13px '+serif;ctx.fillText('Efficiency = useful output \u00f7 total input \u00d7 100',250,225);
 var info=document.getElementById('info');
-if(e>80)info.innerHTML='At <strong>'+e+'%</strong> efficiency, almost all energy is useful. LEDs and electric motors achieve this.';
+if(e>80)info.innerHTML='At <strong>'+e+'%</strong> efficiency, almost all energy is useful. Large electric motors and transformers do this well.';
 else if(e>40)info.innerHTML='At <strong>'+e+'%</strong> efficiency, '+(100-e)+'% is wasted as heat. A car engine is about 25-30% efficient.';
 else info.innerHTML='At <strong>'+e+'%</strong> efficiency, most energy is wasted! An incandescent light bulb is only about 5% efficient at producing light.';}
 draw();

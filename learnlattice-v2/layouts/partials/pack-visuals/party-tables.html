@@ -1,0 +1,85 @@
+{{- /* Party tables: rows of 1, 2 and 3 square tables pop in with a dot for every seat (4, 6, 8: up by 2), then a row of
+     3 hexagon tables joined side to side (14 seats = 4 x 3 + 2). The two rules sit under the pictures.
+     pack-check: "4, 6, 8, 10, 12, 14" "6, 10, 14, 18, 22" "2n + 2" "4n + 2" */ -}}
+<style>
+.pk--party-tables{--pk-c:#6B4FB3;--pk-c2:#E07A1F;--pk-w:#EEE8FA}
+html.dark .pk--party-tables{--pk-c:#B9A5F0;--pk-c2:#F3A35A;--pk-w:rgba(185,165,240,.14)}
+.pv-tbl .pt-tab{fill:color-mix(in srgb,var(--pv-b) 22%,var(--pv-paper));stroke:var(--pv-ink);stroke-width:1.6}
+.pv-tbl .pt-hex{fill:color-mix(in srgb,var(--pv-c) 22%,var(--pv-paper));stroke:var(--pv-ink);stroke-width:1.6}
+.pv-tbl .pt-seat{fill:var(--pv-b)}
+.pv-tbl .pt-seat--end{fill:var(--pv-a)}
+.pv-tbl .pt-hseat{fill:var(--pv-c)}
+.pv-tbl .pt-lab{font-size:12.5px;font-weight:700;fill:var(--pv-ink)}
+.pv-tbl .pt-cap{font-size:12px;fill:var(--pv-muted)}
+.pv-tbl .pt-step{font-size:12px;font-weight:700;fill:var(--pv-a)}
+.pv-tbl .pv-pill{fill:var(--pv-b)}
+</style>
+<div class="pv pv-tbl" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-tbl-t pv-tbl-d">
+    <title id="pv-tbl-t">Seats at rows of square and hexagon tables</title>
+    <desc id="pv-tbl-d">Rows of 1, 2 and 3 square tables pushed together seat 4, 6 and 8 people: one seat above and one below each table, and one at each end, so n tables seat 2n + 2. Then 1 to 6 tables seat 4, 6, 8, 10, 12, 14. A row of 3 hexagon tables seats 14 people: two seats above and two below each table, and one at each end, so n hexagon tables seat 4n + 2, giving 6, 10, 14, 18, 22 for 1 to 5 tables.</desc>
+    <text class="pt-cap" x="16" y="22">Square tables pushed into a row</text>
+    <g class="pv-a" style="--d:0.2s">
+      <rect class="pt-tab" x="22" y="46" width="30" height="30" rx="3"/>
+    </g>
+    <circle class="pt-seat pv-a pv-pop" style="--d:0.5s" cx="37" cy="37" r="5"/>
+    <circle class="pt-seat pv-a pv-pop" style="--d:0.5s" cx="37" cy="85" r="5"/>
+    <circle class="pt-seat pt-seat--end pv-a pv-pop" style="--d:0.6s" cx="13" cy="61" r="5"/>
+    <circle class="pt-seat pt-seat--end pv-a pv-pop" style="--d:0.6s" cx="61" cy="61" r="5"/>
+    <text class="pt-lab pv-a" style="--d:0.8s" x="37" y="108" text-anchor="middle">4 seats</text>
+    <g class="pv-a" style="--d:1.1s">
+      <rect class="pt-tab" x="104" y="46" width="30" height="30" rx="3"/>
+      <rect class="pt-tab" x="134" y="46" width="30" height="30" rx="3"/>
+    </g>
+    <circle class="pt-seat pv-a pv-pop" style="--d:1.4s" cx="119" cy="37" r="5"/>
+    <circle class="pt-seat pv-a pv-pop" style="--d:1.4s" cx="119" cy="85" r="5"/>
+    <circle class="pt-seat pv-a pv-pop" style="--d:1.5s" cx="149" cy="37" r="5"/>
+    <circle class="pt-seat pv-a pv-pop" style="--d:1.5s" cx="149" cy="85" r="5"/>
+    <circle class="pt-seat pt-seat--end pv-a pv-pop" style="--d:1.6s" cx="95" cy="61" r="5"/>
+    <circle class="pt-seat pt-seat--end pv-a pv-pop" style="--d:1.6s" cx="173" cy="61" r="5"/>
+    <text class="pt-lab pv-a" style="--d:1.7s" x="134" y="108" text-anchor="middle">6 seats</text>
+    <g class="pv-a" style="--d:2s">
+      <rect class="pt-tab" x="214" y="46" width="30" height="30" rx="3"/>
+      <rect class="pt-tab" x="244" y="46" width="30" height="30" rx="3"/>
+      <rect class="pt-tab" x="274" y="46" width="30" height="30" rx="3"/>
+    </g>
+    <circle class="pt-seat pv-a pv-pop" style="--d:2.2s" cx="229" cy="37" r="5"/>
+    <circle class="pt-seat pv-a pv-pop" style="--d:2.3s" cx="229" cy="85" r="5"/>
+    <circle class="pt-seat pv-a pv-pop" style="--d:2.4s" cx="259" cy="37" r="5"/>
+    <circle class="pt-seat pv-a pv-pop" style="--d:2.4s" cx="259" cy="85" r="5"/>
+    <circle class="pt-seat pv-a pv-pop" style="--d:2.5s" cx="289" cy="37" r="5"/>
+    <circle class="pt-seat pv-a pv-pop" style="--d:2.5s" cx="289" cy="85" r="5"/>
+    <circle class="pt-seat pt-seat--end pv-a pv-pop" style="--d:2.5s" cx="205" cy="61" r="5"/>
+    <circle class="pt-seat pt-seat--end pv-a pv-pop" style="--d:2.6s" cx="313" cy="61" r="5"/>
+    <text class="pt-lab pv-a" style="--d:2.6s" x="259" y="108" text-anchor="middle">8 seats</text>
+    <text class="pt-step pv-a" style="--d:1.7s" x="78" y="65" text-anchor="middle">+2</text>
+    <text class="pt-step pv-a" style="--d:2.6s" x="189" y="65" text-anchor="middle">+2</text>
+    <text class="pt-cap pv-a" style="--d:3s" x="16" y="142">A row of 3 hexagon tables</text>
+    <g class="pv-a" style="--d:3.2s">
+      <polygon class="pt-hex" points="76.8,196 56,208 35.2,196 35.2,172 56,160 76.8,172"/>
+      <polygon class="pt-hex" points="118.4,196 97.6,208 76.8,196 76.8,172 97.6,160 118.4,172"/>
+      <polygon class="pt-hex" points="159.9,196 139.1,208 118.4,196 118.4,172 139.1,160 159.9,172"/>
+    </g>
+    <circle class="pt-hseat pv-a pv-pop" style="--d:3.5s" cx="42.1" cy="159.9" r="4.5"/>
+    <circle class="pt-hseat pv-a pv-pop" style="--d:3.6s" cx="69.9" cy="159.9" r="4.5"/>
+    <circle class="pt-hseat pv-a pv-pop" style="--d:3.6s" cx="69.9" cy="208.1" r="4.5"/>
+    <circle class="pt-hseat pv-a pv-pop" style="--d:3.7s" cx="42.1" cy="208.1" r="4.5"/>
+    <circle class="pt-hseat pv-a pv-pop" style="--d:3.7s" cx="83.7" cy="159.9" r="4.5"/>
+    <circle class="pt-hseat pv-a pv-pop" style="--d:3.8s" cx="111.5" cy="159.9" r="4.5"/>
+    <circle class="pt-hseat pv-a pv-pop" style="--d:3.9s" cx="111.5" cy="208.1" r="4.5"/>
+    <circle class="pt-hseat pv-a pv-pop" style="--d:3.9s" cx="83.7" cy="208.1" r="4.5"/>
+    <circle class="pt-hseat pv-a pv-pop" style="--d:4s" cx="125.2" cy="159.9" r="4.5"/>
+    <circle class="pt-hseat pv-a pv-pop" style="--d:4s" cx="153" cy="159.9" r="4.5"/>
+    <circle class="pt-hseat pv-a pv-pop" style="--d:4.1s" cx="153" cy="208.1" r="4.5"/>
+    <circle class="pt-hseat pv-a pv-pop" style="--d:4.2s" cx="125.2" cy="208.1" r="4.5"/>
+    <circle class="pt-hseat pv-a pv-pop" style="--d:4.2s" cx="28.2" cy="184" r="4.5"/>
+    <circle class="pt-hseat pv-a pv-pop" style="--d:4.3s" cx="166.9" cy="184" r="4.5"/>
+    <text class="pt-lab pv-a" style="--d:4.4s" x="184.9" y="180">14 seats: 4 for each table,</text>
+    <text class="pt-lab pv-a" style="--d:4.4s" x="184.9" y="197">and 1 at each end</text>
+    <g class="pv-a pv-pop" style="--d:5s">
+      <rect class="pv-pill" x="30" y="236" width="340" height="44" rx="22"/>
+      <text class="pv-formula pv-formula--sm" x="200" y="264" text-anchor="middle">square: 2n + 2 · hexagon: 4n + 2</text>
+    </g>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the party tables animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

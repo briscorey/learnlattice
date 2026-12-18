@@ -92,6 +92,12 @@ what Google, the search box and a teacher actually get.
  23. SEO head: no article:*_time or JSON-LD date after today (a scheduled post must not leak into a list page's head),
      no canonical, og:url or sitemap <loc> ending in .html (Cloudflare Pages serves /x.html at /x and redirects the
      .html address), one robots meta tag per page. Self-test: python3 tests/check_seo_head.test.py
+  9b. Header and footer (menu spec, Dec 2026): every hugo.toml params.nav_dropdowns key is a [menu] main identifier (no
+     dead dropdown config) and every subject-menu `topic` is a data/subject_topics.yaml topic; on the home page, a
+     sample subject page and a sample resource, the header has one top link per menu entry, no ?query link (links into
+     a subject page are #fragments; rule 25 checks they land), and reaches /blog/ from a dropdown; the footer has five
+     columns, no URL twice, and links every topic page (`see_all` of each topic), /blog/ and /about/. Self-test:
+     python3 tests/check_header_footer.test.py
 
 Usage: python3 tools/check_built.py PUBLIC_DIR      (exit 1 on any failure)
 """
@@ -257,6 +263,8 @@ def main(argv):
     # 9-10. navigation, hubs, retired and dead links
     nav_fails = check_navigation(pub, params)
     fails.extend(nav_fails)
+    # 9b. header and footer
+    fails.extend(check_header_footer(pub))
     # 11. redirects
     fails.extend(check_redirects(pub, params))
     # 12. quoted paths in scripts and data
@@ -1357,6 +1365,68 @@ def check_maths_page(html, root=None):
     """/subjects/mathematics/ on whichever layout it uses (check_subject_page)."""
     return check_subject_page(html, "mathematics", "/subjects/mathematics/", root)
 
+
+
+# ── 9b. header and footer ────────────────────────────────────────────────────
+HF_SAMPLES = ("/", "/subjects/mathematics/", "/labs/")
+MAIN_NAV = re.compile(r'<nav\b[^>]*aria-label="?Main navigation"?[^>]*>(.*?)</nav>', re.S)
+FOOTER = re.compile(r"<footer\b[^>]*>(.*?)</footer>", re.S)
+
+
+def check_header_footer(pub, root=None):
+    """9b. The header menu and the footer: config that renders, the six top links, no ?query links, Blog one step
+    from the header, and a footer of five columns with no URL twice that links every topic page, /blog/ and /about/."""
+    import tomllib
+    root = root or ROOT
+    fails = []
+    cfg = tomllib.load(open(os.path.join(root, "hugo.toml"), "rb"))
+    menu = [m.get("identifier") for m in (cfg.get("menu") or {}).get("main") or []]
+    data = yaml.safe_load(open(os.path.join(root, "data", "subject_topics.yaml"), encoding="utf-8")) or {}
+    topics = {t["key"]: t for s in data.get("subjects") or [] for t in s.get("topics") or []}
+    for dd in (cfg.get("params") or {}).get("nav_dropdowns") or []:
+        if dd.get("key") not in menu:
+            fails.append("hugo.toml nav_dropdowns %r matches no [menu] main identifier: dead config, delete it" % dd.get("key"))
+        for it in dd.get("items") or []:
+            if it.get("topic") and it["topic"] not in topics:
+                fails.append("hugo.toml nav_dropdowns %s: topic %r is not in data/subject_topics.yaml" % (dd.get("key"), it["topic"]))
+            if not it.get("topic") and not (it.get("title") and it.get("url")):
+                fails.append("hugo.toml nav_dropdowns %s: an item needs a topic, or a title and a url" % dd.get("key"))
+    want = sorted({u for t in topics.values() if not t.get("bucket") for u in t.get("see_all") or []})
+    for url in HF_SAMPLES:
+        f = os.path.join(pub, url.strip("/"), "index.html")
+        if not os.path.exists(f):
+            continue
+        html = open(f, encoding="utf-8").read()
+        m = MAIN_NAV.search(html)
+        if not m:
+            fails.append("%s has no main navigation" % url)
+            continue
+        nav = m.group(1)
+        tops = re.findall(r'<a\b[^>]*\bclass="?nav-link\b', nav)
+        if len(tops) != len(menu):
+            fails.append("%s: the header has %d top links, hugo.toml [menu] has %d" % (url, len(tops), len(menu)))
+        hrefs = re.findall(r'href="?([^" >]+)', nav)
+        q = sorted({h for h in hrefs if "?" in h and not h.startswith("/icons/")})
+        if q:
+            fails.append("%s: the header links query URLs %s (use a #fragment the page routes)" % (url, q))
+        if "/blog/" not in hrefs:
+            fails.append("%s: the header does not link /blog/ (Assessment menu, Plan)" % url)
+        m = FOOTER.search(html)
+        if not m:
+            fails.append("%s has no footer" % url)
+            continue
+        foot = m.group(1)
+        cols = len(re.findall(r'class="?footer-col"?[ >]', foot))
+        if cols != 5:
+            fails.append("%s: the footer has %d link columns, want 5" % (url, cols))
+        links = re.findall(r'<a\b[^>]*href="?(/[^" >]*)', foot)
+        dup = sorted({h for h in links if links.count(h) > 1})
+        if dup:
+            fails.append("%s: the footer links %s more than once" % (url, ", ".join(dup)))
+        miss = [u for u in want + ["/blog/", "/about/"] if u not in links]
+        if miss:
+            fails.append("%s: the footer does not link %s" % (url, ", ".join(miss)))
+    return fails
 
 # ── 25. fragment links ───────────────────────────────────────────────────────
 FRAG_HREF = re.compile(r'href="((?:https?://learnlattice\.org)?/[^"#]*|)#([^"]*)"')

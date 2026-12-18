@@ -1,10 +1,26 @@
-{{ $featuredSubjects := .Site.Params.featured_subjects }}
-{{ $resourceTypes := slice
-  (dict "title" "Investigations" "labels" (slice "Investigation" "Investigation Pack") "url" "/resources/")
-  (dict "title" "Lab Activities" "labels" (slice "Lab Activity") "url" "/resources/")
-  (dict "title" "Assessment Toolkit" "labels" (slice "Assessment" "Summative Task" "Criterion B Pack") "url" "/assessment/")
-}}
-{{ $gradeLevels := slice }}{{ range partial "grades/list.html" "live" }}{{ $gradeLevels = $gradeLevels | append (dict "title" .label "url" (printf "/year-levels/%s/" .slug)) }}{{ end }}
+{{- /* footer.html: five link columns (menu spec, Dec 2026). Mathematics and Science list every topic page from
+       data/subject_topics.yaml (a topic with two pages, like Biology + Ecology, lists both, named from the URL), so all
+       11 topic URLs keep a sitewide link now the header names fewer; Teaching and About come from data/footer.yaml;
+       Grades from data/grades.yaml. No URL twice (tools/check_built.py). */ -}}
+{{- $F := site.Data.footer -}}
+{{- $cols := slice -}}
+{{- range site.Data.subject_topics.subjects -}}
+  {{- $links := slice (dict "label" (printf "All %s" (cond (eq .key "mathematics") "maths" (lower .label))) "url" .page) -}}
+  {{- range .topics -}}
+    {{- if not .bucket -}}
+      {{- $t := . -}}
+      {{- range $j, $u := .see_all -}}
+        {{- $l := cond (eq (len $t.see_all) 1) $t.label (path.Base (strings.TrimSuffix "/" $u) | humanize) -}}
+        {{- $links = $links | append (dict "label" $l "url" $u) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $links = $links | append (index $F (cond (eq .key "mathematics") "math_extra" "science_extra")) -}}
+  {{- $cols = $cols | append (dict "title" .label "links" $links) -}}
+{{- end -}}
+{{- $grades := slice (dict "label" "Overview" "url" "/year-levels/") -}}
+{{- range partial "grades/list.html" "live" }}{{ $grades = $grades | append (dict "label" .label "url" (printf "/year-levels/%s/" .slug)) }}{{ end -}}
+{{- $cols = $cols | append (index $F.columns 0) (dict "title" "Grades" "links" $grades) (index $F.columns 1) -}}
 <footer>
   <div class="footer-inner">
     <div>
@@ -31,50 +47,19 @@
     </div>
 
     <div class="footer-links">
+      {{- range $cols }}
       <div class="footer-col">
-        <h2 class="footer-h">Subjects</h2>
-        {{ range first 8 $featuredSubjects }}
-        <a href="{{ .url }}">{{ .title }}</a>
-        {{ end }}
-        <a href="/subjects/">All subjects</a>
+        <h2 class="footer-h">{{ .title }}</h2>
+        {{- range .links }}
+        <a href="{{ .url }}"{{ with .icon }} class="ft-ic"{{ end }}>{{ .label }}{{ with .icon }} {{ partial "icon.html" . }}{{ end }}</a>
+        {{- end }}
       </div>
-      <div class="footer-col">
-        <h2 class="footer-h">Resources</h2>
-        {{ range $resourceTypes }}
-          {{ $count := len (where (partialCached "resources-live.html" site "live") "Params.resource_types" "intersect" .labels) }}
-          {{ if gt $count 0 }}
-        <a href="{{ .url }}">{{ .title }}</a>
-          {{ end }}
-        {{ end }}
-        <a href="/labs/" class="ft-ic">Virtual Labs {{ partial "icon.html" "testtube" }}</a>
-        <a href="/games/">Warm-up games</a>
-        <a href="/sequences/">Maths teaching sequences</a>
-        <a href="/browse/">Browse all resources</a>
-        <a href="/new/">What's new</a>
-      </div>
-      <div class="footer-col">
-        <h2 class="footer-h">About</h2>
-        <a href="/about/">Teaching Philosophy</a>
-        <a href="/about/">About LearnLattice</a>
-        <a href="/concept-map/">Concept Map</a>
-        <a href="/blog/">Blog</a>
-        <a href="/newsletter/">Newsletter</a>
-        <a href="/about/#contact">Contact</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="/support/" class="ft-ic">Support the labs {{ partial "icon.html" "heart" }}</a>
-      </div>
-      <div class="footer-col">
-        <h2 class="footer-h">Grades</h2>
-        <a href="/year-levels/">Overview</a>
-        {{ range $gradeLevels }}
-        <a href="{{ .url }}">{{ .title }}</a>
-        {{ end }}
-      </div>
+      {{- end }}
     </div>
   </div>
   <div class="footer-bottom">
     <span class="footer-flourish" style="color:var(--ink-muted);display:inline-block;vertical-align:-5px;margin-right:8px">{{ partial "orn.html" (dict "name" "flourish" "width" 76) }}</span>
-    © {{ now.Year }} LearnLattice. Made by hand, by a classroom teacher. Original LearnLattice content is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:var(--teal);text-decoration:underline">CC BY-SA 4.0</a> unless marked otherwise. MYP criteria wording is © International Baccalaureate Organization; fonts are under the <a href="/fonts/LICENSE-OFL.txt" style="color:var(--teal);text-decoration:underline">SIL Open Font License</a>; code libraries keep their own licences. <a href="/privacy/" style="color:var(--teal);text-decoration:underline">Privacy</a>
+    © {{ now.Year }} LearnLattice. Made by hand, by a classroom teacher. Original LearnLattice content is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:var(--teal);text-decoration:underline">CC BY-SA 4.0</a> unless marked otherwise. MYP criteria wording is © International Baccalaureate Organization; fonts are under the <a href="/fonts/LICENSE-OFL.txt" style="color:var(--teal);text-decoration:underline">SIL Open Font License</a>; code libraries keep their own licences.
     <br><span style="font-size:11px">International Baccalaureate, IB and MYP are trademarks of the International Baccalaureate Organization. LearnLattice is an independent site and is not affiliated with or endorsed by the IB.</span>
   </div>
 </footer>

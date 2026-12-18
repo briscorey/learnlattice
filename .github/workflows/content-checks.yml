@@ -59,6 +59,7 @@ jobs:
           python3 tests/standalone.test.py
           python3 tests/content_model_g10.test.py
           python3 tests/check_shelf.test.py
+          python3 tests/check_header_footer.test.py
 
       - name: Word packs and their EAL versions match their pages (static/downloads/packs, tools/check_packs.py)
         if: always()

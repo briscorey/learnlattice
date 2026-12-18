@@ -28,7 +28,7 @@ CI (`.github/workflows/content-checks.yml`, on every pull request and push to `m
 | `python3 tools/gen_eal_mats.py --check` | every EAL unit with a word list (data/eal) has a current Word word mat in `static/downloads/eal/` (stale or missing: run `python3 tools/gen_eal_mats.py`); self-test `python3 tests/eal_pages.test.py` |
 | `python3 tools/check_eal.py` (and `python3 tests/check_eal.test.py`) | EAL word banks in `data/eal/`: schema, unique ids, definitions of 15 words or fewer, every unit file and picture partial exists, translations present and in the right script, links resolve (see `data/eal/README.md`) |
 | `python3 tools/check_packs.py` | every page with `pack_docx` has an up-to-date Word pack that agrees with its pinned answers |
-| `hugo` then `python3 tools/check_built.py PUBLIC_DIR` | the built site: shells hidden, no widget on assessments, KaTeX wherever maths appears, no unrenderable maths, worksheet generator markup, no adverts where they must not be; every `page#fragment` link lands on an id (rule 25: ids inside `<details>` count; `#`, `#top` and `#:~:` skipped; a page that routes its hash in JavaScript declares it with a `data-hash-routes` attribute, like `/students/help/`; duplicate ids are warnings); the maths and science pages on whichever layout they use (shelf layout, with the old links' anchors from `data/shelf_pages.yaml`, or the old hub after a rollback) |
+| `hugo` then `python3 tools/check_built.py PUBLIC_DIR` | the built site: shells hidden, no widget on assessments, KaTeX wherever maths appears, no unrenderable maths, worksheet generator markup, no adverts where they must not be; every `page#fragment` link lands on an id (rule 25: ids inside `<details>` count; `#`, `#top` and `#:~:` skipped; a page that routes its hash in JavaScript declares it with a `data-hash-routes` attribute, like `/students/help/`; duplicate ids are warnings); the maths and science pages on whichever layout they use (shelf layout, with the old links' anchors from `data/shelf_pages.yaml`, or the old hub after a rollback); the header and footer (rule 9b: no dead `nav_dropdowns` config, one top link per `[menu]` entry, no `?query` menu link, Blog reachable from a dropdown, a five-column footer with no URL twice that links every topic page, /blog/ and /about/; self-test `python3 tests/check_header_footer.test.py`) |
 | `python3 tools/check_art.py` (and `python3 tests/art.test.py`) | the ink + wash art: generated art current with `art/` (`tools/gen_ink.py`), house rules (viewBox, currentColor, wash variables, no hard-coded colours, no `<text>`, icon <= 2.5 KB, spot <= 14 KB), icon and art references resolve, emoji-as-icon ratchet (see "Art" below) |
 | `python3 tests/ornaments.test.py` (fix: `python3 tools/orn_masks.py`) | the ornament layer: the bullet mask in `static/css/art-ornaments.css` is current with `orn-bullet`, every `partial "orn.html"` name exists, ornaments stay under 4 KB, art-ornaments.css stays out of critical CSS |
 | `python3 tools/check_perf.py PUBLIC_DIR` (and `python3 tests/check_perf.test.py`) | performance budget on the same build: see "Page speed" below |
@@ -43,10 +43,28 @@ the shelf layout (`layouts/subjects/shelf-hub.html`), for a local build (`python
 then `http://localhost:8742`), a preview deploy or production: no console errors; without JavaScript all 5 shelves
 show; the Algebra tile opens only its shelf and Back restores the page; Grade 8 narrows; criterion D with no topic
 opens All topics with Teach and Assess only; "Pythagoras" finds Pythagoras; the old links (`#assessment`,
-`?type=exemplar#browse`, `?topic=number-sense`, `#fractions`, `#worked-examples`) land; no horizontal overflow at
-390 px; a keyboard pass reaches the search box, a grade and a tile, and Enter opens the tile. It saves screenshots
+`?type=exemplar#browse`, `?topic=number-sense`, `#fractions`, `#worked-examples`) land; during a search, topic tiles
+with nothing say "No matches" and are dimmed but stay links; no horizontal overflow at 390 px, where the open shelf's
+subtopic chips sit on at most two lines and "+N more" shows the rest; a keyboard pass reaches the search box, a grade and a tile, and Enter opens the tile. It saves screenshots
 (light, dark, phone, no-JS, All topics D, Grade 8 Algebra, search) to OUT_DIR (default `/tmp/shelf-smoke/<subject>/`): look at
 them, the checks cannot judge layout. Run it after any change to the shelf page and after each deploy of one.
+
+**By hand, not in CI: `python3 tools/nav_smoke.py BASE_URL [OUT_DIR] [--no-shots]`.** A Playwright smoke test of the
+header and footer (`layouts/partials/header.html`, `footer.html`, `static/js/nav.js`; menu spec, December 2026), for a
+local build (`python3 -m http.server 8764 -d PUBLIC_DIR`, then `http://localhost:8764`), a preview deploy or production:
+the header stays on one line on the home, maths and labs pages at every 10 px from 1024 to 1440 px, after the fonts
+load and with a 17 px scrollbar as on Windows (no wrapped label, no link under the search and dark-mode buttons, no
+sideways overflow, header under 70 px, the search an icon below 1200 px); every dropdown opens inside the window at 1024
+and 1440 px; Enter and Escape work on a top link; the menu's subject-page links (`#exemplars` on both subjects,
+`#earth-space`, `#labs`) land and the header has no `?query` link; on a 390 px phone the menu opens with every section
+closed (closed list under one screen is the target, two the limit), each section opens alone without navigating and
+with its links tabbable, each open section stays under two screens, Assessment > Teaching blog reaches /blog/, Escape
+closes the menu; the footer has five columns, no URL twice, every topic page, and no sideways overflow on a phone; no
+console errors. Screenshots (header at 1100/1230/1280/1440, each dropdown, phone menu, footer desktop and phone, light
+and dark) go to OUT_DIR (default `/tmp/nav-smoke/`): look at them. Run it after any change to the header, footer, menu
+config or the site CSS they use, and after each deploy of one. After changing the header or `static/css/nav-colour.css`
+also run `python3 tools/gen_critical_css.py` (the header is above the fold on every page type) and, after changing a
+menu icon, `python3 tools/gen_ink.py` (menu icons share `/icons/v/core.svg`).
 
 **Rollback of the maths or science page:** set `layout: "mathematics"` in `content/subjects/mathematics/_index.md`, or
 `layout: "science"` in `content/subjects/science/_index.md` (the science branch of `layouts/_default/list.html`), and

@@ -28,14 +28,16 @@
   function topicCfg(k) { for (var i = 0; i < cfg.topics.length; i++) if (cfg.topics[i].k === k) return cfg.topics[i]; return null; }
   function colCfg(k) { for (var i = 0; i < cfg.cols.length; i++) if (cfg.cols[i].k === k) return cfg.cols[i]; return null; }
   function gradeLabel(g) { if (!g || !g.length) return ''; var a = g[0], z = g[g.length - 1]; return a === z ? 'Grade ' + a : 'Grades ' + a + '–' + z; }
-  var TAG_WORDS = { 'interdisciplinary unit': 'cross-subject (IDU)', 'exemplar': 'marked example', 'lab': 'virtual lab' };
-  function tagText(it) { var t = TAG_WORDS[it.y] || it.y || ''; if (it.m) t += ' · with ' + (cfg.subject === 'Mathematics' ? 'Science' : 'Maths'); return t; }
+  var TAG_WORDS = { 'exemplar': 'marked example', 'lab': 'virtual lab' };
+  function tagText(it) { return TAG_WORDS[it.y] || it.y || ''; }
+  /* a page on both subjects: the short "+ Science" / "+ Maths" pill (partial shelf-hub/cross.html) */
+  function crossPill(it) { return it.m ? '<span class="sp-x"><span aria-hidden="true">+ </span><span class="sr-only">also </span>' + (cfg.subject === 'Mathematics' ? 'Science' : 'Maths') + '</span>' : ''; }
   /* the same markup as partial shelf-hub/card.html */
   function card(it) {
     return '<li><a class="sp-c" href="' + esc(it.u) + '"><b>' + esc(it.t) + '</b><span class="sp-m">' +
       (it.g && it.g.length ? '<span>' + gradeLabel(it.g) + '</span>' : '') +
       (it.r ? '<span class="sp-cr"><span class="sr-only">Criteria </span>' + it.r.split('').join(' ') + '</span>' : '') +
-      '<span class="sp-tg' + (it.y === 'lab' ? ' sp-lab' : '') + '">' + esc(tagText(it)) + '</span></span></a></li>';
+      '<span class="sp-tg' + (it.y === 'lab' ? ' sp-lab' : '') + '">' + esc(tagText(it)) + '</span>' + crossPill(it) + '</span></a></li>';
   }
 
   /* links and spans -> real toggle buttons (same class, data and content) */
@@ -178,6 +180,43 @@
     allBody.innerHTML = out;
   }
 
+  /* Phone: a shelf's subtopic chips wrap onto at most two lines; the rest hide behind a "+N more" button (a chip that
+     is pressed is never hidden). Wider screens, or once opened, show them all. Measured, so it follows the real
+     label widths; done again when the screen width changes. */
+  function fitChips(ul, force) {
+    if (!ul) return;
+    var w = String(window.innerWidth);
+    if (!force && ul.getAttribute('data-fit') === w) return;
+    var lis = $$('li', ul), more = $('.sp-chipmore', ul);
+    if (more) ul.removeChild(more);
+    lis = $$('li', ul);
+    lis.forEach(function (li) { li.classList.remove('sp-chip-cut'); });
+    if (!phone.matches || !lis.length || !lis[0].offsetParent) { ul.removeAttribute('data-fit'); return; }
+    ul.setAttribute('data-fit', w);
+    var tops = [];
+    lis.forEach(function (li) { if (tops.indexOf(li.offsetTop) < 0) tops.push(li.offsetTop); });
+    if (tops.length <= 2) return;
+    var open = ul.getAttribute('data-open') === '1';
+    var li = document.createElement('li'); li.className = 'sp-chipmore';
+    li.innerHTML = '<button type="button" class="sp-chip sp-chip--more" data-sp-chipmore aria-expanded="' + open + '"></button>';
+    ul.appendChild(li);
+    var btn = li.firstChild;
+    if (open) { btn.textContent = 'Fewer'; return; }
+    var limit = tops[1], n = 0;
+    btn.textContent = '+' + lis.length + ' more';  /* the label's width, before measuring */
+    for (var i = lis.length - 1; i >= 0 && li.offsetTop > limit; i--) { lis[i].classList.add('sp-chip-cut'); n++; }
+    if ($('.sp-chip-cut [aria-pressed="true"]', ul)) { ul.setAttribute('data-open', '1'); fitChips(ul, true); return; }
+    btn.textContent = '+' + n + ' more';
+    btn.setAttribute('aria-label', 'Show ' + n + ' more subtopics');
+  }
+  function fitShown() { $$('[data-sp-shelf] .sp-chips').forEach(function (ul) { fitChips(ul); }); }
+  var fitT = 0;
+  window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fitShown, 150); });
+  /* the web fonts change the label widths: measure again once they are in */
+  function refitAll() { $$('[data-sp-shelf] .sp-chips').forEach(function (ul) { fitChips(ul, true); }); }
+  if (document.fonts) { if (document.fonts.ready) document.fonts.ready.then(refitAll); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refitAll); }
+  window.addEventListener('load', refitAll);
+
   function draw() {
     var v = S.view(state);
     html.setAttribute('data-sp', v);
@@ -208,8 +247,11 @@
     var counts = pool ? S.topicCounts(pool, state, aliases) : null;
     $$('.sp-tiles [data-sp-topic]').forEach(function (t) {
       var k = t.getAttribute('data-sp-topic'), n = $('[data-sp-n]', t);
-      if (n) n.textContent = counts ? counts[k] + ' match' + (counts[k] === 1 ? '' : 'es') : tileN[k];
+      if (n) n.textContent = counts ? (counts[k] ? counts[k] + ' match' + (counts[k] === 1 ? '' : 'es') : 'No matches') : tileN[k];
+      /* nothing here for this search or filter: dimmed, still a working link (no aria-disabled: it still opens) */
+      t.classList.toggle('sp-tile--none', !!counts && !counts[k]);
     });
+    $$('[data-sp-shelf] .sp-chips').forEach(function (ul) { fitChips(ul, true); });
     drawOffer();
     say(r ? S.status(state, r) : (v !== 'none' && v !== 'all' && topicCfg(v) ? topicCfg(v).l : ''));
   }
@@ -265,6 +307,14 @@
     if ((v = el.getAttribute('data-sp-c'))) { t.crit = state.crit.indexOf(v) > -1 ? state.crit.replace(v, '') : state.crit + v; go(t); return; }
     if ((v = el.getAttribute('data-sp-t'))) { t.type = state.type === v ? '' : v; go(t); return; }
     if ((v = el.getAttribute('data-sp-tier'))) { t.tier = state.tier === v ? '' : v; go(t); return; }
+    if (el.hasAttribute('data-sp-chipmore')) {
+      var ul = el.closest('.sp-chips'), opening2 = ul.getAttribute('data-open') !== '1';
+      var cut = $$('.sp-chip-cut', ul);
+      if (opening2) ul.setAttribute('data-open', '1'); else ul.removeAttribute('data-open');
+      fitChips(ul, true);
+      if (opening2 && cut[0]) cut[0].querySelector('button,a,span').focus(); else { var mb = $('[data-sp-chipmore]', ul); if (mb) mb.focus(); }
+      return;
+    }
     if ((v = el.getAttribute('data-sp-sub'))) { t.sub = state.sub === v ? '' : v; go(t); return; }
     if ((v = el.getAttribute('data-sp-more'))) {
       e.preventDefault();

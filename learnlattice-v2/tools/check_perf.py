@@ -60,7 +60,9 @@ BUDGETS = {
     # home html raised 90 -> 112 KB (Dec 2026 homepage redesign: hero, four feature bands, the explore map and proof,
     # with 41 KB of inline critical CSS; the page is 26 KB gzipped; section CSS/JS load below the fold)
     # home/pack critical +1 KB (Dec 2026, audit batch 2: dark-mode and contrast rules for above-the-fold parts)
-    "home":      dict(html=112 * KB, css=360 * KB, js=60 * KB, critical=33 * KB),
+    # home css 360 -> 364 KB (Dec 2026, menu spec step 1: the one-line header, phone accordions, grouped Assessment
+    # menu and five-column footer add 2.5 KB to the site bundle; the home page sat 4 bytes under 360 before it)
+    "home":      dict(html=112 * KB, css=364 * KB, js=60 * KB, critical=33 * KB),
     "maths-hub": dict(html=230 * KB, css=390 * KB, js=60 * KB, critical=38 * KB),
     # shelf-hub = a subject page on the shelf layout (layouts/subjects/shelf-hub.html; /subjects/mathematics/ from Dec 2026).
     # Measured 2026-12-16 on the maths page: html 108 KB (76 KB of page + 32 KB inline critical CSS), css 341 KB,
@@ -100,6 +102,10 @@ BUDGETS = {
     "eal":       dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=34 * KB),
     "games":     dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=31 * KB),
     "other":     dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=0),
+    # owner-only review pages (/review/, noindex): they list every page awaiting the owner's check, so they grow
+    # with the review backlog, never reach visitors from search and are not linked from the menus. Dec 2026: the
+    # main /review/ page reached 301 KB once the Grade 6 summatives were added.
+    "owner":     dict(html=600 * KB, css=450 * KB, js=160 * KB, critical=0),
 }
 
 # 9. pages whose size grows with the number of resources (fnmatch globs on the path in the build; * spans folders)
@@ -181,6 +187,8 @@ def page_type(rel, html):
         return m.group(1)
     if rel == "index.html":
         return "home"
+    if rel.startswith("review/") and 'name="robots" content="noindex' in html:
+        return "owner"
     if rel.startswith("worksheets/"):
         return "worksheet"
     if re.match(r"resources/[^/]+/index\.html$", rel):

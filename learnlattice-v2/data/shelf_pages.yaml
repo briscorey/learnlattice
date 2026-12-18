@@ -33,6 +33,7 @@
     "assessment": {"col": "assess"}
     "worksheets": {"col": "practise"}
     "worked-examples": {"type": "worked-example"}
+    "exemplars": {"type": "exemplar"}
   "anchors": ["browse", "start", "maths-labs"]
   "help":
     - "title": "Assessment"
@@ -72,6 +73,7 @@
     "assessment": {"col": "assess"}
     "worksheets": {"col": "practise"}
     "worked-examples": {"type": "worked-example"}
+    "exemplars": {"type": "exemplar"}
     "labs": {"type": "lab"}
   # the old science page's own section ids (now in the About text, which opens when a link targets one) and its
   # generator section (#worksheets, above)
