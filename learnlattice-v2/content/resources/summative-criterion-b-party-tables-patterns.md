@@ -124,6 +124,9 @@ summary_card:
   level_top: "States, verifies and explains 2n + 2 and 4n + 2 from the picture, shows why 100 seats is impossible and finds the double-row rule"
 pack_docx: /downloads/packs/summative-criterion-b-party-tables-patterns.docx
 eal_unit: "sequences-and-patterns"
+card_art:
+  subject: algebra
+  icons: [group, sequence, gift]
 ---
 
 ## The Hook

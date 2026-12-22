@@ -13,7 +13,7 @@
   {{- else if eq .Kind "taxonomy" -}}
     {{- $d = printf "Browse LearnLattice by %s. Free MYP Mathematics and Science resources for Grades 6–10, organised the way teachers plan." (lower .Title) -}}
   {{- else if gt $n 0 -}}
-    {{- $d = printf "%s: %d free MYP %s for Grades 6–10 on LearnLattice. Inquiry-based, criterion-mapped and classroom-tested." .Title $n $noun -}}
+    {{- $d = printf "%s: %d free MYP %s for Grades 6–10 on LearnLattice. Inquiry-based, criterion-mapped and made by a teacher." .Title $n $noun -}}
   {{- else -}}
     {{- $d = printf "%s on LearnLattice: free MYP Mathematics and Science resources for Grades 6–10." .Title -}}
   {{- end -}}

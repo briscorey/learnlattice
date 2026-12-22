@@ -1,0 +1,63 @@
+{{- /* The chocolate bar to snap: a real, playable bar in the first screen (static/js/chocolate-snap.js). Without JavaScript the
+     drawn 4 by 6 bar and the question stay.
+     pack-check: "**A bar of 24 squares always takes 23 snaps**" "every snap turns one piece into two" "The number of snaps is always one less than the number of squares" */ -}}
+<style>
+.pk--chocolate-snap{--pk-c:#8A4B12;--pk-c2:#C0186A;--pk-w:#FBEBDC}
+html.dark .pk--chocolate-snap{--pk-c:#F0B377;--pk-c2:#F39AC4;--pk-w:rgba(240,179,119,.14)}
+.pv-cs{--ch1:#7A4422;--ch2:#5E3016;--ch3:#94592F;--cut:#FFE08A}
+.pv-cs{padding-top:16px}.pv-cs svg{touch-action:manipulation}
+.cs-piece{transition:transform .32s cubic-bezier(.2,.9,.25,1.15)}
+.cs-sq{fill:var(--ch1);stroke:var(--ch2);stroke-width:1.2}
+.cs-in{fill:var(--ch3);stroke:var(--ch2);stroke-width:1}
+.cs-hi{fill:none;stroke:#fff;stroke-opacity:.28;stroke-width:2;stroke-linecap:round}
+.cs-one .cs-in{fill:#B87333}
+.cs-hit{fill:transparent}.cs-gr{cursor:pointer;outline:none}
+.cs-cut{fill:none;stroke:var(--cut);stroke-width:4;stroke-linecap:round;stroke-dasharray:7 6;opacity:0}
+.cs-gr:hover .cs-cut,.cs-gr:focus-visible .cs-cut{opacity:1}
+.cs-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:center;margin:0 0 8px}
+.cs-row button,.cs-why{min-height:36px;padding:6px 13px;border-radius:999px;border:1.5px solid var(--pv-line);background:var(--pv-paper);color:var(--pv-ink);font:700 14px/1.1 'Atkinson Hyperlegible',system-ui,sans-serif;cursor:pointer}
+.cs-row button:hover{border-color:var(--pk-c)}
+.cs-row button:focus-visible,.cs-why:focus-visible{outline:3px solid var(--pk-c);outline-offset:2px}
+.cs-row button[aria-pressed="true"]{background:var(--pk-c);border-color:var(--pk-c);color:#fff}
+html.dark .cs-row button[aria-pressed="true"]{color:#1b120a}
+.cs-row button:disabled{opacity:.45;cursor:default}
+.cs-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 8px;text-align:center}
+.cs-nums div{padding:6px 4px;border-radius:12px;background:var(--pk-w);color:var(--pv-ink);font-size:13px}
+.cs-nums b{display:block;font:700 25px/1.05 'Fraunces','Fraunces Fallback',serif;color:var(--pk-c)}
+.cs-nums .cs-hot b{color:var(--pk-c2)}
+.cs-say{margin:0 0 8px;min-height:2.7em;text-align:center;font-size:15px;line-height:1.35;color:var(--pv-ink)}
+.cs-log{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:13px;color:var(--pv-muted)}
+.cs-why{display:block;margin:0 auto 8px;border-color:var(--pk-c2);color:var(--pk-c2)}
+.cs-why[hidden],.cs-proof[hidden]{display:none}
+.cs-proof{margin:0 0 8px;padding:10px 14px;border-radius:12px;background:var(--pk-w);color:var(--pv-ink);font-size:14.5px;line-height:1.45}
+.pv-cs:not(.is-live) .cs-row,.pv-cs:not(.is-live) .cs-nums{display:none}
+.pv-cs.is-done .cs-nums .cs-hot{animation:csPop .5s ease-out}
+@keyframes csPop{40%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.cs-piece{transition:none}.pv-cs.is-done .cs-nums .cs-hot{animation:none}}
+@media print{.cs-row,.cs-nums,.cs-say,.cs-log,.cs-why{display:none}}
+</style>
+<div class="pv pv-cs" data-pv>
+  <div class="cs-row" role="group" aria-label="Size of the bar">
+    <button type="button" data-choc-size="2x3" aria-pressed="false">2 × 3</button>
+    <button type="button" data-choc-size="3x4" aria-pressed="false">3 × 4</button>
+    <button type="button" data-choc-size="4x6" aria-pressed="true">4 × 6</button>
+    <button type="button" data-choc-size="1x8" aria-pressed="false">1 × 8</button>
+  </div>
+  <svg viewBox="0 0 400 268" role="group" aria-label="A chocolate bar. Each line between squares is a button that snaps the piece there." data-choc-bar>
+    {{- range $r := seq 0 3 }}{{ range $c := seq 0 5 }}{{ $x := add 38 (mul $c 54) }}{{ $y := add 26 (mul $r 54) }}
+    <rect class="cs-sq" x="{{ $x }}" y="{{ $y }}" width="53" height="53" rx="5"/><rect class="cs-in" x="{{ add $x 9 }}" y="{{ add $y 9 }}" width="35" height="35" rx="5"/>
+    {{- end }}{{ end }}
+  </svg>
+  <div class="cs-nums"><div>squares<b data-choc-squares>24</b></div><div class="cs-hot">snaps<b data-choc-snaps>0</b></div><div>pieces<b data-choc-pieces>1</b></div></div>
+  <p class="cs-say" role="status" data-choc-say>How many snaps to break a 4 by 6 bar into single squares?</p>
+  <button type="button" class="cs-why" data-choc-why aria-expanded="false" hidden>Why is it always the same?</button>
+  <p class="cs-proof" data-choc-proof hidden>Watch the pieces counter. You start with <b>1</b> piece, and every snap turns one piece into two, so the count goes up by exactly <b>1</b>. To reach 24 pieces you need 23 snaps, in any order.</p>
+  <div class="cs-row">
+    <button type="button" data-choc-undo disabled>Undo</button>
+    <button type="button" data-choc-again>Start again</button>
+    <button type="button" data-choc-auto data-pv-replay>Snap it for me</button>
+    <button type="button" data-choc-two aria-pressed="false">Two players</button>
+  </div>
+  <div class="cs-log" data-choc-log aria-label="Your results so far"></div>
+</div>
+<script src="{{ partialCached "asset.html" "/js/chocolate-snap.js" "/js/chocolate-snap.js" }}" defer></script>

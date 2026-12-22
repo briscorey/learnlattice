@@ -54,7 +54,7 @@
   {{- if not $n }}
   <section class="wsb-empty" aria-labelledby="wsb-empty-h">
     <h2 id="wsb-empty-h">The first {{ lower $b.short }} generators are on their way</h2>
-    <p>Each one is tested in a real classroom before it goes up, with answers checked by code. These come first:</p>
+    <p>Each one goes up when its answers have been checked by code. These come first:</p>
     {{- with $b.planned }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
     {{- if $sci }}
     {{- $near := slice }}{{ range partial "worksheets/branches.html" "science" }}{{ if and (ne .name $b.name) (partialCached "worksheets/branch-count.html" . .name) }}{{ $near = $near | append . }}{{ end }}{{ end }}

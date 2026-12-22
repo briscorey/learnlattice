@@ -27,7 +27,12 @@
   <div class="blog-single-body orn-list">
     {{ $isCriterion := gt (len (intersect (.Params.tags | default slice) (slice "Criterion A" "Criterion B" "Criterion C" "Criterion D"))) 0 }}
     {{ if $isCriterion }}{{ partial "rubric-pack-cta.html" (dict "variant" "slim") }}{{ end }}
-    {{ .Content }}
+    {{/* Criterion guides: a ready-to-use task per grade goes in after the quick answer, before the first heading */}}
+    {{ $body := .Content }}
+    {{ with findRESubmatch `myp-(math|science)-criterion-([a-d])-complete-guide` .File.ContentBaseName 1 }}{{ $m := index . 0 }}
+      {{ $body = replace $body "<h2" (printf "%s<h2" (partial "criterion-picks.html" (dict "subject" (index $m 1) "criterion" (index $m 2)))) 1 | safeHTML }}
+    {{ end }}
+    {{ $body }}
     {{/* Criterion guides: the level ladder for that criterion */}}
     {{ with findRESubmatch `myp-(math|science)-criterion-([a-d])-complete-guide` .File.ContentBaseName 1 }}
       {{ $m := index . 0 }}

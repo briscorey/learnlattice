@@ -124,6 +124,9 @@ summary_card:
   level_top: "Links 4n to the four sides and + 4 to the corners, proves 4(n + 1) = 4n + 4, and explains why 150 is impossible"
 pack_docx: /downloads/packs/summative-criterion-b-growing-garden-sequences.docx
 eal_unit: "sequences-and-patterns"
+card_art:
+  subject: algebra
+  icons: [flower, sequence, sun]
 ---
 
 ## The Hook

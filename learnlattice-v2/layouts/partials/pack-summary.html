@@ -87,6 +87,9 @@
       </ol>
       {{ with $sc.materials }}<h2 class="pk-label pk-label--mats">You need</h2>
       <ul class="pk-mats" aria-label="Materials">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+      {{- /* summary_card.answer: the short answer, one tap away, for pages people find by searching the question */ -}}
+      {{ with $sc.answer }}<details class="pk-answer"><summary>Show me the answer</summary><p>{{ . | markdownify }}</p></details>
+      <style>.pk-answer{margin:14px 0;border:1.5px dashed var(--pk-c);border-radius:12px;background:var(--pk-w)}.pk-answer summary{padding:10px 14px;font-weight:700;cursor:pointer;color:var(--pk-c)}.pk-answer summary:focus-visible{outline:3px solid var(--pk-c);outline-offset:2px;border-radius:12px}.pk-answer p{margin:0;padding:0 14px 12px;line-height:1.5}</style>{{ end }}
       {{ with $sc.level_top }}<p class="pk-top"><span class="pk-top-badge">Level 7–8</span><span>{{ . }}</span></p>{{ end }}
 
       <div class="pk-actions">

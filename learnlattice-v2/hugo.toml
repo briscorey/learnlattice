@@ -47,7 +47,7 @@ summaryLength = 30
   # AdSense is approved: while false, layouts/partials/worksheets/ad-slot.html renders nothing and
   # tools/check_built.py fails if any ad markup or ad script appears anywhere in the build.
   ads_enabled = false
-  description = "Free inquiry-based MYP Mathematics & Science investigations for Grades 6–10. Criterion-mapped, EAL-scaffolded, and classroom-tested by a working teacher."
+  description = "Free inquiry-based MYP Mathematics & Science investigations for Grades 6–10. Criterion-mapped, EAL-scaffolded, and made by a working teacher."
 
   # The header menu (layouts/partials/header.html; menu spec Dec 2026: six top items, listed in menu.main below). One
   # entry per dropdown, keyed by the menu identifier. An item is {title, icon, url, description, color} or, in the two
