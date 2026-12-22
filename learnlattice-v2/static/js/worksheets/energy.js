@@ -289,7 +289,7 @@ function num(q,s,r){
   if(ab(v-V)<=1e-10*V) return yes;
   if(q.rnd){if(dg[0]>=3&&ab(v-V)<=tol) return yes;
     if(dg[0]===2&&ab(v-V)<=tol||dg[0]<3&&ab(v-V)<=.06*V&&!q.slips.some(y=>ab(v-y[0])<=tol)) return no('wrong','Nearly: give your answer to 3 significant figures.');}
-  var hit=q.slips.filter(y=>ab(v-y[0])<=(dg[0]>1?tol:1e-9*ab(y[0]))).sort((x,y)=>ab(v-x[0])-ab(v-y[0]))[0];if(hit) return no('wrong',hit[1]);
+  var hit=q.slips.filter(y=>ab(v-y[0])<=(dg[0]>1?tol:Math.max(1e-9*ab(y[0]),.5*10**(dg[1]-2)))).sort((x,y)=>ab(v-x[0])-ab(v-y[0]))[0];if(hit) return no('wrong',hit[1]);
   if(q.rnd&&ab(v-V)<.01*V) return no('wrong','Round to 3 significant figures: look at the fourth to decide.');
   return no('wrong','Look again. Start from '+q.fm+'.');
 }

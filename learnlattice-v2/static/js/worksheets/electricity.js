@@ -213,7 +213,7 @@ function num(q,s,r){
   if(Fr.eq(r.n,q.A)) return yes;
   if(q.rnd){if(dg[0]>=3&&ab(v-V)<=tol) return yes;
     if(dg[0]<3&&ab(v-V)<=.06*V&&!q.slips.some(y=>ab(v-y[0])<=tol)) return no('wrong','Nearly: give your answer to 3 significant figures.');}
-  var hit=q.slips.filter(y=>ab(v-y[0])<=Math.max(1e-9*Math.max(1,ab(y[0])),dg[0]>=2?tol:0)).sort((x,y)=>ab(v-x[0])-ab(v-y[0]))[0];if(hit) return no('wrong',hit[1]);
+  var hit=q.slips.filter(y=>ab(v-y[0])<=Math.max(1e-9*Math.max(1,ab(y[0])),dg[0]>1?tol:.5*Math.pow(10,dg[1]-2))).sort((x,y)=>ab(v-x[0])-ab(v-y[0]))[0];if(hit) return no('wrong',hit[1]);
   if(q.rnd&&ab(v-V)<.01*V) return no('wrong','Round to 3 significant figures: look at the fourth to decide.');
   return no('wrong','Look again. '+({V:'V = I × R, with I in A and R in Ω.',I:'I = V ÷ R, with R in Ω.',R:'R = V ÷ I, with I in A.',Q:'Q = I × t, with t in seconds.',Qi:'I = Q ÷ t.',Qt:'t = Q ÷ I.',
     P:'P = V × I.',P2:'P = I² × R.',IP:'I = P ÷ V.',E:'E = P × t, with t in seconds.',kWh:'kWh = kW × hours.',cost:'Find the kWh first, then multiply by the price.',
