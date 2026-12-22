@@ -1025,7 +1025,7 @@ class Linter:
         self.lint_mark_total(page, lines, off)
 
     # ---- Pack pilot: the summary card (layouts/partials/pack-summary.html)
-    SC_KEYS = {"visual", "steps", "level_top", "materials"}  # materials: optional, a short list (science packs)
+    SC_KEYS = {"visual", "steps", "level_top", "materials", "answer"}  # materials: optional, a short list (science packs); answer: optional, a short answer behind a tap
 
     def summary_card_problems(self, page, sc):
         """Problems with a summary_card block. The diagram partial lists, in a `pack-check:` comment,
@@ -1036,7 +1036,7 @@ class Linter:
         out = []
         extra = set(sc) - self.SC_KEYS
         if extra:
-            out.append("summary_card has unknown key(s) %s (allowed: visual, steps, level_top, materials)" % ", ".join(sorted(map(str, extra))))
+            out.append("summary_card has unknown key(s) %s (allowed: visual, steps, level_top, materials, answer)" % ", ".join(sorted(map(str, extra))))
         visual = str(sc.get("visual") or "")
         partial = os.path.join(self.root, "layouts", "partials", "pack-visuals", visual + ".html")
         if not re.match(r"^[a-z0-9][a-z0-9-]*$", visual):

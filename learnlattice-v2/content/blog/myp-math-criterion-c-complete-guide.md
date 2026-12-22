@@ -2,8 +2,8 @@
 title: "MYP Mathematics Criterion C: The Complete Teacher's Guide to Communicating"
 date: 2026-02-03
 description: "A comprehensive guide to MYP Criterion C in mathematics: what mathematical communication really means at each level, how to teach students to choose the right representation, and why 'show your working' is not enough."
-seo_title: "MYP Maths Criterion C Guide | Communicating | LearnLattice"
-seo_description: "A complete free guide to MYP Mathematics Criterion C: what mathematical communication looks like at every level, with annotated exemplars."
+seo_title: "MYP Maths Criterion C: Levels 1–8 Explained, with Tasks"
+seo_description: "What Communicating really means in MYP Maths: Criterion C level by level from 1–2 to 7–8, EAL teaching support, common questions and free tasks."
 pillar: "Craft"
 reading_time: 11
 tags:

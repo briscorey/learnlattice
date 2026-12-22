@@ -1,0 +1,57 @@
+# The "Ready to use" strip near the top of each criterion guide (layouts/partials/criterion-picks.html): one strong task per
+# grade, hand picked. Every slug must be a live page tagged with that criterion and that grade (the build stops if not).
+# `more` is the way on: a filtered list or a set of tools that fits the criterion.
+math-a:
+  picks:
+    - {grade: 6, slug: summative-criterion-a-class-garden-fractions}
+    - {grade: 7, slug: summative-criterion-a-fractions-decimals-percentages}
+  more: {url: /worksheets/, text: "Practise any skill with a worksheet generator"}
+math-b:
+  picks:
+    - {grade: 6, slug: summative-criterion-b-party-tables-patterns}
+    - {grade: 7, slug: summative-criterion-b-growing-garden-sequences}
+    - {grade: 8, slug: the-power-of-doubling}
+    - {grade: 9, slug: summative-criterion-b-recurring-decimal-cycles}
+    - {grade: 10, slug: investigating-quadratic-patterns}
+  more: {url: /assessment/, text: "All assessment tasks"}
+math-c:
+  picks:
+    - {grade: 7, slug: zero-point-nine-repeating-decimals-investigation}
+    - {grade: 8, slug: grade-8-scatter-graphs-investigation}
+    - {grade: 9, slug: is-it-always-proportional}
+  more: {url: /assessment/, text: "All assessment tasks"}
+math-d:
+  picks:
+    - {grade: 6, slug: summative-criterion-d-reading-corner-area}
+    - {grade: 7, slug: summative-criterion-d-school-market-percentages}
+    - {grade: 8, slug: summative-criterion-d-mural-paint-order}
+    - {grade: 9, slug: modelling-taxi-fares}
+  more: {url: /assessment/, text: "All assessment tasks"}
+science-a:
+  picks:
+    - {grade: 7, slug: forces-and-falling-investigation}
+  more: {url: /worksheets/science/, text: "Practise any topic with a science worksheet generator"}
+science-b:
+  picks:
+    - {grade: 6, slug: keep-it-hot-insulation-challenge}
+    - {grade: 7, slug: lunchbox-detectives-food-tests-challenge}
+    - {grade: 8, slug: the-pendulum-clock-challenge}
+    - {grade: 9, slug: thirsty-cells-osmosis-challenge}
+    - {grade: 10, slug: newtons-second-law-exam-style-investigation}
+  more: {url: /labs/, text: "Collect the data in a virtual lab"}
+science-c:
+  picks:
+    - {grade: 6, slug: grade-6-mixtures-and-separation-companion-lab}
+    - {grade: 7, slug: filter-layer-order-criterion-c}
+    - {grade: 8, slug: metal-league-table-reactivity-criterion-c}
+    - {grade: 9, slug: resistance-of-a-wire-criterion-c}
+    - {grade: 10, slug: natural-selection-exam-style-investigation}
+  more: {url: /labs/, text: "Collect the data in a virtual lab"}
+science-d:
+  picks:
+    - {grade: 6, slug: the-sugar-detectives-criterion-d}
+    - {grade: 7, slug: clean-water-for-riverside-criterion-d}
+    - {grade: 8, slug: the-cost-of-rust-criterion-d}
+    - {grade: 9, slug: superbugs-antibiotic-resistance-criterion-d}
+    - {grade: 10, slug: reading-every-babys-genome-criterion-d}
+  more: {url: /assessment/, text: "All assessment tasks"}

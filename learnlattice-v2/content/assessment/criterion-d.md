@@ -1,7 +1,8 @@
 ---
 title: "Criterion D: Applying Mathematics in Real-Life Contexts"
 description: "A plain-language rubric reference for MYP Mathematics Criterion D: what applying mathematics to real-life problems looks like at every level, with examples and common assessment mistakes."
-seo_description: "A plain-language guide to MYP Mathematics Criterion D: applying maths to real-life problems at every level, with examples and common marking mistakes."
+seo_title: "MYP Maths Criterion D Rubric in Plain English (1–8)"
+seo_description: "MYP Maths Criterion D explained level by level, from 1–2 to 7–8: applying maths in real-life contexts, with examples and common marking mistakes."
 url: "/assessment/criterion-d/"
 layout: "rubric-card"
 criterion: "D"

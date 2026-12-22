@@ -33,6 +33,7 @@
   {{ $pack := .Params.summary_card }}
   {{ if $pack }}
   {{ partial "pack-summary.html" . }}
+  {{ partial "corey-note.html" . }}
   {{ partial "eal/support-panel.html" . }}
   <details class="pk-full" id="full-pack">
     <summary class="pk-full-summary"><span class="pk-full-icon" aria-hidden="true"></span><span class="pk-full-text"><b>Open the full teacher pack</b><small>The complete lesson, teacher notes, answers and student tools</small></span><svg class="pk-full-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -45,6 +46,7 @@
     </div>
   {{ else }}
   {{ partial "resource-hero.html" . }}
+  {{ partial "corey-note.html" . }}
   {{ end }}
 
   <div class="rs-layout" id="rs-start">

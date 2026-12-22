@@ -122,6 +122,9 @@ summary_card:
   level_top: "Shares beds in a three-part ratio, explains why 20 beds will not split 3 : 2 : 1, and finds the full tank from 3/4"
 pack_docx: /downloads/packs/summative-criterion-a-class-garden-fractions.docx
 eal_unit: "fractions-decimals-percentages"
+card_art:
+  subject: maths
+  icons: [flower, fraction, tree]
 ---
 
 ## The Hook

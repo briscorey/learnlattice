@@ -406,6 +406,7 @@ pages:
 - {page: "resources/the-breathing-rate-mystery", type: task, score: 30, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/the-bridges-of-konigsberg", type: task, score: 48, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/the-carbon-footprint-calculator", type: task, score: 86, missing: [kit, hook, seo, why]}
+- {page: "resources/the-chocolate-bar-problem", type: thinking, score: 100, missing: []}
 - {page: "resources/the-colour-changing-cabbage", type: task, score: 38, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/the-cost-of-rust-criterion-d", type: task, score: 100, missing: []}
 - {page: "resources/the-decomposition-race", type: task, score: 30, missing: [pack, rubric, samples, sheet, summary]}

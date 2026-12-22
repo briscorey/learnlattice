@@ -1,0 +1,54 @@
+{{- /* criterion-picks.html: "Ready to use: pick your grade" on a criterion guide. One hand-picked task per grade from
+       data/criterion_picks.yaml, as picture cards. The build stops if a pick is missing, hidden, or not tagged with the
+       criterion and the grade it is shown under.
+       Call: {{ partial "criterion-picks.html" (dict "subject" "math" "criterion" "c") }} */ -}}
+{{- $cr := upper .criterion -}}{{- $set := index site.Data.criterion_picks (printf "%s-%s" .subject .criterion) -}}
+{{- with $set -}}
+{{- $n := len .picks -}}
+<style>
+.blog-single-body .rp-slim{margin-top:20px}
+.cpk{margin:26px 0 30px}
+.cpk h2{margin:0 0 4px!important}
+.cpk-lead{margin:0 0 14px;color:var(--ink-light)}
+.blog-single-body .cpk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.blog-single-body .cpk-grid li{margin:0;padding:0;display:flex}.blog-single-body .cpk-grid li::before{content:none}
+.blog-single-body a.cpk-card{--g:#1F6FB2;position:relative;display:flex;flex-direction:column;width:100%;border:1.5px solid var(--border);border-top:5px solid var(--g);border-radius:14px;overflow:hidden;background:var(--surface-card);color:var(--ink);text-decoration:none;transition:transform .16s,box-shadow .16s}
+.cpk-card[data-g="6"]{--g:#C0186A!important}.cpk-card[data-g="7"]{--g:#C2410C!important}.cpk-card[data-g="8"]{--g:#15803D!important}.cpk-card[data-g="9"]{--g:#1F6FB2!important}.cpk-card[data-g="10"]{--g:#7E22CE!important}
+.cpk-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(30,20,60,.14)}
+.cpk-card:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.cpk-art{display:block;height:92px;background:color-mix(in srgb,var(--g) 9%,transparent)}
+.cpk-art svg{display:block;width:100%;height:100%}
+.cpk-g{position:absolute;top:8px;left:8px;padding:3px 10px;border-radius:999px;background:var(--g);color:#fff;font:700 13px/1.35 'Atkinson Hyperlegible',system-ui,sans-serif}
+.cpk-t{display:block;padding:10px 12px 0;font-weight:700;font-size:15.5px;line-height:1.3}
+.cpk-m{display:block;margin-top:auto;padding:6px 12px 12px;font-size:13.5px;color:var(--ink-light)}
+.cpk-more{margin:12px 0 0;font-size:15.5px}
+@media (max-width:640px){.blog-single-body .cpk-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+.blog-single-body a.cpk-card{display:grid;grid-template-columns:104px minmax(0,1fr);border-top-width:1.5px;border-left:5px solid var(--g)}
+.cpk-art{height:auto;min-height:84px;grid-row:1/3}.cpk-g{top:6px;left:6px}.cpk-t{padding-top:9px}}
+@media (prefers-reduced-motion:reduce){.cpk-card{transition:none}.cpk-card:hover{transform:none}}
+@media print{.cpk{display:none}}
+</style>
+<section class="cpk" aria-labelledby="ready-to-use">
+  <h2 id="ready-to-use">Ready to use: {{ if gt $n 1 }}pick your grade{{ else }}a task for Criterion {{ $cr }}{{ end }}</h2>
+  <p class="cpk-lead">{{ if gt $n 1 }}Criterion {{ $cr }} tasks for Grades {{ (index .picks 0).grade }} {{ if eq $n 2 }}and{{ else }}to{{ end }} {{ (index (last 1 .picks) 0).grade }}, each {{ else }}A full task {{ end }}with a student sheet, a marking guide and a free Word pack.</p>
+  <ul class="cpk-grid">
+    {{- range .picks }}
+    {{- $slug := .slug }}{{ $g := .grade }}{{ $p := site.GetPage (printf "/resources/%s" .slug) }}
+    {{- if not $p }}{{ errorf "data/criterion_picks.yaml: no page %s" $slug }}{{ else }}
+    {{- if partial "is-hidden.html" $p }}{{ errorf "data/criterion_picks.yaml: %s is hidden" $slug }}{{ end }}
+    {{- if not (in $p.Params.tags (printf "Criterion %s" $cr)) }}{{ errorf "data/criterion_picks.yaml: %s is not tagged Criterion %s" $slug $cr }}{{ end }}
+    {{- if not (in (partial "grades/of.html" $p) $g) }}{{ errorf "data/criterion_picks.yaml: %s is not for Grade %v" $slug $g }}{{ end }}
+    {{- if not $p.Params.pack_docx }}{{ errorf "data/criterion_picks.yaml: %s has no Word pack" $slug }}{{ end }}
+    {{- $art := index site.Data.card_art.pages $slug | default "" }}
+    <li><a class="cpk-card" href="{{ $p.RelPermalink }}" data-g="{{ $g }}">
+      <span class="cpk-art">{{ with $art }}{{ partialCached "card-art-use.html" . . }}{{ end }}</span>
+      <span class="cpk-g">Grade {{ $g }}</span>
+      <span class="cpk-t">{{ strings.TrimSuffix " Summative" (index (split (index (split $p.Title ": MYP") 0) " (Grade") 0) }}</span>
+      <span class="cpk-m">{{ with $p.Params.duration }}{{ . }} · {{ end }}Word pack</span>
+    </a></li>
+    {{- end }}
+    {{- end }}
+  </ul>
+  {{ with .more }}<p class="cpk-more"><a href="{{ .url }}">{{ .text }}</a></p>{{ end }}
+</section>
+{{- end -}}

@@ -1,0 +1,18 @@
+{{- /* corey-note.html: real classroom evidence on a resource page, shown only when Corey has filled it in himself.
+       Front matter:
+         tried: "Grade 7, October 2026"          a stamp: "Tried in my class"
+         corey_note: "What happened, in his own words."
+       Never fill these in for him: they are first-hand statements. */ -}}
+{{- if or .Params.tried .Params.corey_note -}}
+<style>
+.cn{position:relative;max-width:900px;margin:18px auto;padding:16px 20px;border:1.5px solid #E7C56B;border-radius:14px;background:#FFF8E3;color:#3b2c08}
+html.dark .cn{background:#2c2612;border-color:#7a6528;color:#f3e6bf}
+.cn-stamp{display:inline-block;margin:0 0 6px;padding:4px 12px;border:2.5px solid #C0186A;border-radius:9px;color:#C0186A;font-weight:700;font-size:14px;transform:rotate(-2deg)}
+html.dark .cn-stamp{border-color:#F39AC4;color:#F39AC4}
+.cn p{margin:0;font-size:16.5px;line-height:1.5}.cn .ll-hand{margin-top:4px;font-size:24px}
+</style>
+<aside class="cn" aria-label="From Corey's classroom">
+  {{ with .Params.tried }}<span class="cn-stamp">Tried in my class · {{ . }}</span>{{ end }}
+  {{ with .Params.corey_note }}<p>{{ . | markdownify }}</p><p class="ll-hand">Corey</p>{{ end }}
+</aside>
+{{- end -}}

@@ -264,7 +264,7 @@ function num(q,s,x){
   q.A[0]<0?'The size is right, but it is slowing down: a negative acceleration.':'The size is right, but this answer is positive.');}
   if(!x[0]) return no('wrong',q.k==='res'?'The forces do not balance: one total is bigger.':'Look again: the answer is not 0. '+q.hint);
   if(!q.A[0]) return no('wrong',q.k==='res'?'Compare the two totals. Are they equal?':'Look at the line: does the velocity change?');
-  var hit=q.slips.filter(y=>ab(a-ab(y[0]))<=max(1e-9*max(1,ab(y[0])),dg[0]>=2?tol:0)).sort((x,y)=>ab(a-ab(x[0]))-ab(a-ab(y[0])))[0];
+  var hit=q.slips.filter(y=>ab(a-ab(y[0]))<=max(1e-9*max(1,ab(y[0])),dg[0]>1?tol:.5*pow(10,dg[1]-2))).sort((x,y)=>ab(a-ab(x[0]))-ab(a-ab(y[0])))[0];
   if(q.rnd&&dg[0]<3&&ab(a-M)<=.06*M&&!hit) return no('wrong','Nearly: give your answer to 3 significant figures.');
   if(hit) return no('wrong',hit[1]);
   if(q.rnd&&ab(a-M)<.01*M) return no('wrong','Check your rounding to 3 significant figures.');

@@ -8,7 +8,7 @@
   <div class="abn-hero-text">
     <p class="ll-hand abn-hi">Hi, I'm Corey.</p>
     <h1>The classroom should feel like students are <mark class="nb-mark">doing</mark> mathematics, not watching it.</h1>
-    <p class="abn-lead">I teach MYP Science and Maths. More than a decade in classrooms, in Australian state schools and international schools. Everything on this site is something I made for my own lessons first.</p>
+    <p class="abn-lead">I teach MYP Science and Maths. More than a decade in classrooms, in Australian state schools and international schools. It started as the tasks I made for my own lessons.</p>
   </div>
   <figure class="abn-desk">
     {{ partial "visual/ink-desk.html" . }}
@@ -48,7 +48,11 @@
     <h2>Why LearnLattice exists</h2>
     <p>I needed tasks that were genuinely open: low enough for students building fraction fluency, high enough for students ready for rate of change. Everything I found was too procedural or too thin on MYP alignment.</p>
     <p>So I built the task I needed. Then the next one. After two years of collecting things I'd actually used in a classroom, I built the site to share them.</p>
-    <p>The teaching design is mine, and so is the classroom testing. AI helps me with the website itself. Everything is free under a CC BY-SA licence and always will be.</p>
+    <p>Everything is free under a CC BY-SA licence and always will be.</p>
+    <h2 id="how-pages-are-made" style="margin-top:34px">How the pages are made</h2>
+    <p>I choose what to build and how it should be taught. AI helps me draft many of the pages and build the labs, the games and the worksheet generators.</p>
+    <p>Code then works out the answers again. {{ $n := 0 }}{{ range site.Data.maths_checks }}{{ $n = add $n (len .) }}{{ end }}{{ if gt $n 100 }}More than {{ mul (div $n 100) 100 }} answers on this site are recalculated every time I change it, and a wrong one is flagged before it goes live.{{ end }}</p>
+    <p>I have not taught every page yet, and newer ones may still have rough edges. If you find a mistake, <a href="mailto:corey@learnlattice.org">tell me</a> and I'll fix it.</p>
     {{ partial "art.html" (dict "name" "about" "class" "art-md k-about-art" "page" .) }}
   </div>
   <aside class="nb-sticky abn-now">

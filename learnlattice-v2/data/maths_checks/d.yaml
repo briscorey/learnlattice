@@ -617,3 +617,35 @@
   fmt: ".2f"
   contains: ["profit of 8.50 × 85 = \\$722.50"]
   forbid: ["10(200 − 10p) × (p − 3)"]
+
+# --- the-chocolate-bar-problem (breaking the bar into squares) ---
+- page: resources/the-chocolate-bar-problem
+  what: a 4 by 6 bar takes 23 snaps
+  compute: "4 * 6 - 1"
+  expect: "23"
+  fmt: "d"
+  contains: ["4 × 6 − 1 = 23 snaps", "3 + 4 × 5 = 23"]
+- page: resources/the-chocolate-bar-problem
+  what: a 10 by 10 bar takes 99 snaps
+  compute: "10 * 10 - 1"
+  expect: "99"
+  fmt: "d"
+  contains: ["10 × 10 − 1 = 99 snaps"]
+- page: resources/the-chocolate-bar-problem
+  what: rows first on a 3 by 4 bar
+  compute: "2 + 3 * 3"
+  expect: "11"
+  fmt: "d"
+  contains: ["2 + 3 × 3 = 11"]
+- page: resources/the-chocolate-bar-problem
+  what: fewest cuts with stacking, 4 by 6
+  compute: "len([1 for n in (4, 6) for k in range(9) if 2 ** k < n])"
+  expect: "5"
+  fmt: "d"
+  contains: ["5 cuts. One cut"]
+- page: resources/the-chocolate-bar-problem
+  what: 5 by 8 bar in the quick check
+  compute: "5 * 8 - 1"
+  expect: "39"
+  fmt: "d"
+  contains: ["5 × 8 − 1 = 39"]
