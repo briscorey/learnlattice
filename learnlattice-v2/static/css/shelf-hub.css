@@ -256,6 +256,7 @@ html.dark .st .st-hero{border-color:color-mix(in srgb,var(--c) 34%,transparent);
 .st-chips .sp-chip{min-height:40px;padding:6px 15px;font-size:15px;font-weight:700;gap:7px}
 .sp-chip i,.st .sp-col-h i{font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}
 .sp-chip[aria-pressed="true"] i{color:inherit}
+.st .sp-tabs{position:static}  /* sticky cannot work here (main.css hides section overflow on phones) and pushed the tabs over the heading */
 .st .sp-cols{align-items:start}
 .st .sp-col-h{font-family:'Fraunces','Fraunces Fallback',serif}
 .st .sp-col-h i{font-family:'Atkinson Hyperlegible',sans-serif;font-size:14px;margin-left:2px}

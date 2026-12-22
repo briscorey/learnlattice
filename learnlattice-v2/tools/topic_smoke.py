@@ -14,7 +14,7 @@ Pages are read from content/subjects/*/_index.md (layout: "shelf-topic"). On eac
   5. a search finds a card by its own title; a nonsense search offers "Search all maths / science";
   6. the URL carries the filters (reload keeps them) and Back leaves the page (nothing is pushed);
   7. if the pool JSON fails, a filter click leaves every card on the page;
-  8. at 390 px: no horizontal overflow (plain and filtered), one column at a time, the tabs switch it;
+  8. at 390 px: no horizontal overflow (plain and filtered), the tabs sit above the column and switch it;
   9. Tab reaches the search box and a grade button; Enter on it filters.
 Screenshots (light, dark, phone) go to OUT_DIR (default /tmp/topic-smoke/): look at them.
 Needs what tools/shelf_smoke.py needs (Playwright and a Chromium, or CHROME=/path/to/chrome).
@@ -166,6 +166,8 @@ def main(argv):
             pg.wait_for_selector("html.sp-ready")
             wide = "document.documentElement.scrollWidth - document.documentElement.clientWidth"
             check(pg.evaluate(wide) <= 0, "%s: %d px too wide on a phone" % (slug, pg.evaluate(wide)))
+            gap = "document.querySelector('#teach .sp-col-h').getBoundingClientRect().top - document.querySelector('.st .sp-tabs').getBoundingClientRect().bottom"
+            check(pg.evaluate(gap) >= 0, slug + ": the phone tabs cover the column heading")
             for k in ("practise", "assess", "teach"):
                 pg.click('[data-sp-tab="%s"]' % k)
                 vis = [x for x in ("teach", "practise", "assess") if pg.locator("#" + x).is_visible()]
