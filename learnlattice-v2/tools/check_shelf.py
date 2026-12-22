@@ -34,6 +34,11 @@ Fails when:
      without a Start here pick for every column. Every subject is held to the same rules as maths.
  13. data/shelf_pages.yaml (the subject pages' own words) names an unknown subject, column, card tag or criterion,
      links a page that is not built, or a help strip bucket that is not a bucket of that subject.
+ 14. a topic page (content/subjects/*/_index.md with `layout: "shelf-topic"`; layouts/subjects/shelf-topic.html) does not
+     show exactly the review page's items of its topic (or of its `shelf_subs` chips), each once and in its own column;
+     hides one in the HTML; has a chip, grade or criterion number that is wrong; offers a grade or criterion with
+     nothing behind it; has no filled finder pool; or its breadcrumb and its BreadcrumbList JSON-LD differ, or do not
+     start at Home and the subject. The old designs (the rollback: maths-branch, or no layout) are skipped page by page.
 Then prints the gap list (empty and thin cells, worst first) and the short titles still over 60 characters, which
 never fail the check.
 
@@ -41,6 +46,7 @@ Usage: python3 tools/check_shelf.py PUBLIC_DIR [-q]      (exit 1 on any failure)
 Self-test: python3 tests/check_shelf.test.py
 """
 import glob
+import html as html_lib
 import json
 import os
 import re
@@ -465,6 +471,86 @@ def check_subject_pages(data, pub):
     return out, done
 
 
+def _text(s):
+    return html_lib.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+
+
+def check_topic_pages(data, pub, root=ROOT):
+    """Rule 14 (module docstring). Returns (fails, URLs of the topic pages checked)."""
+    out, done = [], []
+    pages = {s.get("key"): s for s in data.get("subjects") or []}
+    for md in sorted(glob.glob(os.path.join(root, "content", "subjects", "*", "_index.md"))):
+        fm = front_matter(md)
+        if fm.get("layout") != "shelf-topic":
+            continue
+        url = "/subjects/%s/" % os.path.basename(os.path.dirname(md))
+        f = os.path.join(pub, url.strip("/"), "index.html")
+        if not os.path.exists(f):
+            out.append("shelf: topic page %s is not built" % url)
+            continue
+        done.append(url)
+        html = open(f, encoding="utf-8").read()
+        subj, topic, subs = fm.get("shelf_subject"), fm.get("shelf_topic"), set(fm.get("shelf_subs") or [])
+        items = [i for i in data.get("items") or [] if i.get("subject") == subj and i.get("topic") == topic
+                 and (not subs or subs & set(i.get("subtopics") or []))]
+        if not items:
+            out.append("shelf: topic page %s matches no item (%s / %s / %s)" % (url, subj, topic, sorted(subs)))
+        shelf = re.search(r'<section class="sp-shelf st-shelf.*?</section>', html, re.S)
+        cols = re.split(r'(?=<div class="sp-col )', shelf.group(0) if shelf else "")[1:]
+        got = {}
+        for c in cols:
+            k = re.search(r'data-st-col="([^"]+)"', c)
+            for u in re.findall(r'<a class="sp-c" href="([^"]+)"', c):
+                got.setdefault(u, []).append(k.group(1) if k else "?")
+            if re.search(r"<li[^>]*\shidden\b", c):
+                out.append("shelf: topic page %s hides a card in the HTML (only static/js/shelf-topic.js may)" % url)
+        want = {i["url"]: i["column"] for i in items}
+        for u in sorted(set(want) - set(got)):
+            out.append("shelf: topic page %s lacks %s" % (url, u))
+        for u in sorted(set(got) - set(want)):
+            out.append("shelf: topic page %s shows %s, which is not one of its items" % (url, u))
+        for u, ks in sorted(got.items()):
+            if len(ks) > 1:
+                out.append("shelf: topic page %s shows %s %d times" % (url, u, len(ks)))
+            elif u in want and ks[0] != want[u]:
+                out.append("shelf: topic page %s has %s under %s, not %s" % (url, u, ks[0], want[u]))
+        # numbers on the chips and grade buttons
+        for k, n in re.findall(r'data-sp-sub="([^"]+)">[^<]*<i>(\d+)</i>', html):
+            real = sum(k in (i.get("subtopics") or []) for i in items)
+            if int(n) != real or (subs and k not in subs):
+                out.append("shelf: topic page %s chip %s says %s, its items say %d" % (url, k, n, real))
+        for g, off, n in re.findall(r'data-sp-g="(\d+)"( aria-disabled="true")?>.*?<i>(\d+)</i>', html):
+            real = sum(int(g) in [int(x) for x in i.get("grades") or []] for i in items)
+            if int(n) != real:
+                out.append("shelf: topic page %s Grade %s says %s, its items say %d" % (url, g, n, real))
+        for what, off, n in re.findall(r'data-sp-([gc]="[^"]+)"( aria-disabled="true")?>.*?<i>(\d+)</i>', html):
+            if (int(n) == 0) != bool(off):
+                out.append("shelf: topic page %s: %s has %s items and is %s" % (url, what.replace('="', " "), n, "off" if off else "on"))
+        src = re.search(r'data-sp-src="([^"]+)"', html)
+        if not src or not os.path.isfile(os.path.join(pub, src.group(1).lstrip("/"))):
+            out.append("shelf: topic page %s has no built pool JSON (data-sp-src)" % url)
+        # breadcrumb: visible = structured, from Home and the subject page
+        m = re.search(r'<div class="st-crumbs"[^>]*>(.*?)</div>', html, re.S)
+        seen = [(_text(t), u) for u, t in re.findall(r'<a href="([^"]+)">(.*?)</a>', m.group(1), re.S)] if m else []
+        last = re.search(r'<span aria-current="page">(.*?)</span>', m.group(1), re.S) if m else None
+        seen.append((_text(last.group(1)) if last else "", ""))
+        ld = []
+        for body in re.findall(r'<script type="?application/ld\+json"?>(.*?)</script>', html, re.S):
+            try:
+                d = json.loads(body)
+            except ValueError:
+                continue
+            for g in d.get("@graph", [d]) if isinstance(d, dict) else d:
+                if isinstance(g, dict) and g.get("@type") == "BreadcrumbList":
+                    ld = [(e.get("name"), re.sub(r"^https?://[^/]+", "", e.get("item") or "")) for e in g.get("itemListElement") or []]
+        if seen != ld:
+            out.append("shelf: topic page %s breadcrumb %s differs from its JSON-LD %s" % (url, seen, ld))
+        home = (pages.get(subj) or {}).get("page")
+        if len(seen) < 3 or seen[0][1] != "/" or seen[1][1] != home:
+            out.append("shelf: topic page %s breadcrumb does not start Home, %s: %s" % (url, home, seen))
+    return out, done
+
+
 def check_shelf_pages(data, root=ROOT, pub=None):
     """Rule 13: data/shelf_pages.yaml points at things that exist."""
     path = os.path.join(root, "data", "shelf_pages.yaml")
@@ -558,6 +644,8 @@ def main(argv):
     fails += check_shelf_pages(data, root=ROOT, pub=pub)
     page_fails, pages = check_subject_pages(data, pub)
     fails += page_fails
+    topic_fails, topic_pages = check_topic_pages(data, pub, root=ROOT)
+    fails += topic_fails
     if "-q" not in argv:
         print("\n".join(gap_report(data)))
         print("\n".join(long_titles(data)))
@@ -565,6 +653,7 @@ def main(argv):
     print("check_shelf: %d placements (%d maths, %d science)" % (
         len(items), sum(i["subject"] == "mathematics" for i in items), sum(i["subject"] == "science" for i in items)))
     print("check_shelf: subject pages on the shelf layout: %s" % (", ".join(pages) or "none"))
+    print("check_shelf: topic pages on the shelf design: %s" % (", ".join(topic_pages) or "none"))
     if fails:
         print("check_shelf: FAIL (%d)" % len(fails))
         for f in fails:

@@ -265,6 +265,43 @@ class Shelf(unittest.TestCase):
         for needle in ("lacks the robots noindex", "data-pagefind-body", "sitemap.xml", "search index", "feed blog/index.xml", "about/index.html links"):
             self.assertFails(fails, needle)
 
+    TOPIC = """<div data-st data-sp-src="/pool.json"><div class="st-crumbs"><a href="/">Home</a><a href="/subjects/mathematics/">Maths</a><span aria-current="page">Number</span></div>
+<a data-sp-g="6" aria-disabled="true">Grade 6 <i>0</i></a><a data-sp-g="7">Grade 7 <i>2</i></a><a data-sp-c="A" aria-disabled="true">A <i>0</i></a>
+<section class="sp-shelf st-shelf"><span data-sp-sub="ratio">Ratio <i>1</i></span><span data-sp-sub="other">Other <i>1</i></span>
+<div class="sp-col sp-col--teach" data-st-col="teach"><ul><li><a class="sp-c" href="/worked-examples/t.html">T</a></li></ul></div>
+<div class="sp-col sp-col--practise" data-st-col="practise"><ul><li><a class="sp-c" href="/worksheets/number/ratio/">R</a></li></ul></div></section></div>
+<script type="application/ld+json">{"@graph":[{"@type":"BreadcrumbList","itemListElement":[{"name":"Home","item":"https://learnlattice.org/"},{"name":"Maths","item":"https://learnlattice.org/subjects/mathematics/"},{"name":"Number"}]}]}</script>"""
+
+    def topic(self, html, subs=""):
+        self.write("content/subjects/number-sense/_index.md", '---\ntitle: N\nlayout: "shelf-topic"\nshelf_subject: "mathematics"\nshelf_topic: "number"\n%s---\n' % subs)
+        self.write("public/subjects/number-sense/index.html", html)
+        self.write("public/pool.json", "{}")
+        return cs.check_topic_pages(self.data, self.pub, root=self.root)
+
+    def test_topic_page_shows_exactly_its_items(self):
+        self.assertEqual(self.topic(self.TOPIC), ([], ["/subjects/number-sense/"]))
+        fails = self.topic(self.TOPIC.replace("/worked-examples/t.html", "/resources/both/"))[0]
+        self.assertFails(fails, "lacks /worked-examples/t.html")
+        self.assertFails(fails, "shows /resources/both/, which is not one of its items")
+        twice = self.TOPIC.replace("<li><a class=\"sp-c\" href=\"/worksheets", "<li hidden><a class=\"sp-c\" href=\"/worked-examples/t.html\">T</a></li><li><a class=\"sp-c\" href=\"/worksheets")
+        fails = self.topic(twice)[0]
+        self.assertFails(fails, "shows /worked-examples/t.html 2 times")
+        self.assertFails(fails, "hides a card in the HTML")
+        moved = self.TOPIC.replace('data-st-col="teach"', 'data-st-col="assess"')
+        self.assertFails(self.topic(moved)[0], "has /worked-examples/t.html under assess, not teach")
+
+    def test_topic_page_numbers_and_breadcrumb(self):
+        self.assertFails(self.topic(self.TOPIC.replace("Ratio <i>1", "Ratio <i>9"))[0], "chip ratio says 9, its items say 1")
+        self.assertFails(self.topic(self.TOPIC.replace("Grade 7 <i>2", "Grade 7 <i>3"))[0], "Grade 7 says 3, its items say 2")
+        self.assertFails(self.topic(self.TOPIC.replace('data-sp-g="6" aria-disabled="true"', 'data-sp-g="6"'))[0], "g 6 has 0 items and is on")
+        self.assertFails(self.topic(self.TOPIC.replace('"name":"Maths"', '"name":"Mathematics"'))[0], "differs from its JSON-LD")
+        # a subset page: only the chip's items belong on it
+        fails = self.topic(self.TOPIC, 'shelf_subs: ["ratio"]\n')[0]
+        self.assertFails(fails, "shows /worked-examples/t.html, which is not one of its items")
+        # rolled back to the old design: skipped
+        self.write("content/subjects/number-sense/_index.md", '---\ntitle: N\nlayout: "maths-branch"\n---\n')
+        self.assertEqual(cs.check_topic_pages(self.data, self.pub, root=self.root), ([], []))
+
     def test_main_reads_built_json_and_prints_gaps(self):
         self.write("public/internal/shelf-review/index.json", json.dumps(self.data))
         old, old_complete = cs.ROOT, cs.check_complete

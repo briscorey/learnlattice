@@ -3,8 +3,11 @@ title: "Algebra"
 seo_title: "MYP Algebra Investigations for Grades 7 to 9 | LearnLattice"
 description: "Free MYP algebra investigations for Grades 7-9. Pattern-based, inquiry-driven tasks covering expressions, equations, functions, and generalisation, aligned to IB MYP Criterion B."
 seo_description: "Free MYP algebra investigations for Grades 7–9: pattern-based inquiry tasks on expressions, equations, functions and generalisation."
-layout: "maths-branch"
 branch: "algebra"
+layout: "shelf-topic"
+shelf_subject: "mathematics"
+shelf_topic: "algebra"
+refresher: {id: "algebra", label: "algebra"}
 ---
 
 ## Free MYP Algebra Resources

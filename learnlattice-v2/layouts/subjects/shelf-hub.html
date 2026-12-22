@@ -53,46 +53,8 @@
   {{- with partial "subject-art.html" $key }}<span class="sp-hero-art">{{ partial "art-use.html" (dict "name" . "page" $) }}</span>{{ end }}
 </div>
 
-{{- /* Finder: works as plain links without JS (grades → year-level pages, criteria → criterion guides, search →
-       /search/). static/js/shelf.js turns the links into aria-pressed toggle buttons. */}}
-<section class="sp-find" id="browse" aria-labelledby="sp-find-h" data-sp-find>
-  <h2 class="sr-only" id="sp-find-h">Find {{ $short }} resources</h2>
-  <form class="sp-search" action="/search/" method="get" role="search" data-sp-form>
-    <label class="sr-only" for="sp-q">Search {{ $short }} resources</label>
-    <svg class="sp-glass" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-    <input id="sp-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="{{ $P.placeholder | default "fractions, Pythagoras, rubric…" }}" data-sp-q>
-    <button type="button" class="sp-clear" data-sp-clear hidden>Clear</button>
-  </form>
-  <div class="sp-frow">
-    <div class="sp-fgroup" role="group" aria-labelledby="sp-gl">
-      <span class="sp-fl" id="sp-gl">Grade</span>
-      {{- range $D.live }}{{ $n := index $D.gradeN (string .num) | default 0 }}
-      <a class="sp-f sp-g" href="/year-levels/{{ .slug }}/" data-sp-g="{{ .num }}"{{ if not $n }} aria-disabled="true"{{ end }}>{{ .label }}<span class="sp-f-myp"> · MYP {{ .myp_year }}</span> <i>{{ $n }}</i></a>
-      {{- end }}
-    </div>
-    <div class="sp-fgroup" role="group" aria-labelledby="sp-cl">
-      <span class="sp-fl" id="sp-cl">MYP criterion</span>
-      {{- range slice "A" "B" "C" "D" }}{{ $n := index $D.critN . | default 0 }}
-      <a class="sp-f sp-k" href="{{ index $critL . | default (printf "/assessment/criterion-%s/" (lower .)) }}" data-sp-c="{{ . }}"{{ if not $n }} aria-disabled="true"{{ end }}><b>{{ . }}</b> {{ index $critW . }} <i>{{ $n }}</i></a>
-      {{- end }}
-    </div>
-  </div>
-  <details class="sp-moref" data-sp-moref hidden>
-    <summary>More filters</summary>
-    <div class="sp-fgroup sp-fgroup--types" role="group" aria-label="Type of resource">
-      {{- range $D.types }}
-      <span class="sp-f sp-t" data-sp-t="{{ .k }}">{{ cond (eq .label "lab") "virtual lab" .label }} <i>{{ .n }}</i></span>
-      {{- end }}
-      {{- range $D.tiers }}
-      <span class="sp-f sp-t" data-sp-tier="{{ . }}">{{ title . }} maths (MYP 4–5)</span>
-      {{- end }}
-    </div>
-  </details>
-  <div class="sp-statusrow">
-    <p class="sp-status" role="status" data-sp-status></p>
-    <button type="button" class="sp-reset" data-sp-reset hidden>Clear filters</button>
-  </div>
-</section>
+{{- /* the finder: search, grade and criterion toggles, More filters (shared with the topic pages) */}}
+{{ partial "shelf-hub/finder.html" (dict "noun" $short "placeholder" ($P.placeholder | default "fractions, Pythagoras, rubric…") "live" $D.live "gradeN" $D.gradeN "critN" $D.critN "critW" $critW "critL" $critL "types" $D.types "tiers" $D.tiers) }}
 
 <div class="sp-tiles sp-tiles--{{ len $S.topics }}" role="navigation" aria-label="{{ $S.label }} topics">
   {{- range $S.topics }}

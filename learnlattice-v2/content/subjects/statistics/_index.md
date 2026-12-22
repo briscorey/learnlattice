@@ -2,8 +2,11 @@
 title: "Statistics & Probability"
 description: "Free MYP statistics and probability investigations for Grades 6-9. Data-driven tasks covering surveys, graphs, measures of centre, scatter plots, and probability, aligned to IB MYP criteria."
 seo_description: "Free MYP statistics and probability investigations for Grades 6–9: surveys, graphs, averages, scatter plots and probability, mapped to the MYP criteria."
-layout: "maths-branch"
 branch: "statistics"
+layout: "shelf-topic"
+shelf_subject: "mathematics"
+shelf_topic: "statistics"
+refresher: {id: "mean-median-mode", label: "mean, median and mode"}
 ---
 
 ## Free MYP Statistics and Probability Resources

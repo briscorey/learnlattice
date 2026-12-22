@@ -49,6 +49,12 @@ subtopic chips sit on at most two lines and "+N more" shows the rest; a keyboard
 (light, dark, phone, no-JS, All topics D, Grade 8 Algebra, search) to OUT_DIR (default `/tmp/shelf-smoke/<subject>/`): look at
 them, the checks cannot judge layout. Run it after any change to the shelf page and after each deploy of one.
 
+**By hand, not in CI: `python3 tools/topic_smoke.py BASE_URL [OUT_DIR] [--only biology,ecology]`.** The same for the 11
+topic pages (`layout: "shelf-topic"`, `layouts/subjects/shelf-topic.html`, `static/js/shelf-topic.js`): every grade,
+criterion and subtopic button shows as many cards as its number says; a resource is found by its own title; a reload
+keeps the filters and Back leaves the page; without JavaScript, or when the pool JSON fails, every card is still there;
+phone tabs; keyboard; no sideways overflow. Run it after any change to those files or to `static/js/shelf-core.js`.
+
 **By hand, not in CI: `python3 tools/nav_smoke.py BASE_URL [OUT_DIR] [--no-shots]`.** A Playwright smoke test of the
 header and footer (`layouts/partials/header.html`, `footer.html`, `static/js/nav.js`; menu spec, December 2026), for a
 local build (`python3 -m http.server 8764 -d PUBLIC_DIR`, then `http://localhost:8764`), a preview deploy or production:
@@ -72,6 +78,11 @@ drop `shelf_subject`. The old templates are kept and every check accepts either 
 2026-12-16: check_built, check_shelf, the node tests and check_perf green); `node tests/shelf-core.test.js PUBLIC`
 skips that page's built-pool tests then, and `check_perf.py` notes that the critical CSS was sampled for the other layout
 (re-run `python3 tools/gen_critical_css.py maths-hub shelf-hub` if the rollback is for more than a day).
+
+**Rollback of a topic page** (one at a time, in `content/subjects/<slug>/_index.md`): a maths page gets
+`layout: "maths-branch"` back; a science page loses its `layout` line (`layouts/_default/list.html`). The `shelf_*` and
+`refresher` lines can stay. The first maths page rolled back also needs `python3 tools/gen_critical_css.py maths-hub`:
+no page uses that type now, so its file is kept but not refreshed.
 
 ## Maths checks (`data/maths_checks/*.yaml`)
 
@@ -603,7 +614,7 @@ Every slow-page fix from the December 2026 speed pass is pinned by `check_perf.p
 
 | Rule | Fails when | Fix |
 |---|---|---|
-| byte budgets | a page's HTML, linked CSS, up-front JS or inlined critical CSS is over `BUDGETS` for its type (home, maths-hub, shelf-hub, resource, pack, blog, lab, worksheet, eal, games, other) | make it smaller; raise a budget only on purpose, in the same PR, and say why |
+| byte budgets | a page's HTML, linked CSS, up-front JS or inlined critical CSS is over `BUDGETS` for its type (home, maths-hub, shelf-hub, shelf-topic, resource, pack, blog, lab, worksheet, eal, games, other) | make it smaller; raise a budget only on purpose, in the same PR, and say why |
 | third parties | `<link rel="stylesheet" href="https://...">` outside `<noscript>`, a third-party `<script src>` without `async`/`defer`, a `preconnect` to an origin the page never uses | preload + swap (as KaTeX does), defer, drop the preconnect |
 | asset versions | a local `/css/` or `/js/` file without a version that follows its content | `{{ partialCached "asset.html" "/js/x.js" "/js/x.js" }}` gives `/js/x.js?v=<sha256 prefix>`; dynamic names: `{{ $js := printf "/js/labs/%s.js" .Params.lab }}{{ partialCached "asset.html" $js $js }}`. Pages copied from `static/` (games, interactives) and `/icons/v/` URLs in `static/js` are checked too: type `?v=<first 10 hex of the file's SHA-256>` there (the failure message gives it) |
 | images | an `<img>` without `width` and `height` | add the intrinsic size (CSS still sets the shown size; add `height:auto` where CSS sets only the width) |
@@ -617,7 +628,7 @@ Exceptions go in `tools/check_perf_allow.yaml` (page glob, asset, reason); stale
 
 **How the CSS loads.** `layouts/partials/critical-css.html` bundles the site CSS into `/css/site.min.css?v=<hash>`
 (a stable path, so a page cached from an older deploy never asks for a deleted file). On the main page types
-(`layouts/partials/perf-type.html`: home, resource, pack, maths-hub, shelf-hub, lab, blog, EAL unit, games index) it
+(`layouts/partials/perf-type.html`: home, resource, pack, maths-hub, shelf-hub, shelf-topic, lab, blog, EAL unit, games index) it
 inlines `assets/critical/<type>.css`
 and loads the bundle and the page CSS without blocking the first paint; every other page links the bundle normally.
 **After changing anything in `static/css/` that those pages use, or the markup at the top of those pages, run

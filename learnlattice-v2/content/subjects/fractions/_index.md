@@ -1,8 +1,11 @@
 ---
 title: "Fractions & Ratios"
 description: "Free MYP fractions, ratios, and proportional reasoning investigations for Grades 6-8. Visual, inquiry-based tasks building conceptual understanding, aligned to IB MYP criteria."
-layout: "maths-branch"
 branch: "fractions"
+layout: "shelf-topic"
+shelf_subject: "mathematics"
+shelf_topic: "fractions-ratio"
+refresher: {id: "fractions", label: "fractions"}
 ---
 
 ## Free MYP Fractions and Ratios Resources
