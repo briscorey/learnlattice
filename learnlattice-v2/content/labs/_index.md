@@ -1,6 +1,6 @@
 ---
 title: "Virtual Labs"
-seo_title: "Virtual Science Labs for MYP Grades 6 to 9 | LearnLattice"
+seo_title: "Virtual Science Labs for MYP Grades 6 to 10 | LearnLattice"
 cascade:
   - _target:
       kind: page

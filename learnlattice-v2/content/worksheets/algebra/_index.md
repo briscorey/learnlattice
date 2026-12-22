@@ -1,8 +1,8 @@
 ---
 title: "Algebra worksheet generators"
 seo_title: "Free Algebra Worksheet Generators (with Answers) | LearnLattice"
-description: "Free algebra worksheet generators for Grades 6–9: expanding and factorising, simplifying, substitution, solving equations and inequalities, the nth term and rearranging formulas, with answer keys, worked solutions and an online mode."
-seo_description: "Free algebra worksheet generators for Grades 6–9: brackets, simplifying, substitution, equations, inequalities and the nth term, with answers."
+description: "Free algebra worksheet generators for Grades 6–10: expanding and factorising, simplifying, substitution, solving equations and inequalities, the nth term and rearranging formulas, with answer keys, worked solutions and an online mode."
+seo_description: "Free algebra worksheet generators for Grades 6–10: brackets, simplifying, substitution, equations, inequalities and the nth term, with answers."
 layout: branch
 branch: "Algebra"
 date: 2026-12-11
@@ -17,7 +17,7 @@ faq:
   - q: "Can I print different versions for a test?"
     a: "Yes. Choose up to four versions: each has different questions at the same level, and each answer key prints on its own page."
   - q: "Which curricula do these fit?"
-    a: "MYP Years 1–4, GCSE Foundation and Higher algebra statements, and Common Core 6.EE to HSA. Each page lists its exact standards."
+    a: "MYP Years 1–5, GCSE Foundation and Higher algebra statements, and Common Core 6.EE to HSA. Each page lists its exact standards."
 ---
 
 The algebra generators follow the order most schemes of work teach: expressions first, then equations and inequalities, then sequences and formulas. Each skill has **bronze**, **silver** and **gold** levels, an answer key, step-by-step worked solutions and an online mode that marks as students type.

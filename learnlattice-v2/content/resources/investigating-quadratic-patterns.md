@@ -1,5 +1,5 @@
 ---
-title: "Quadratic Sequences: MYP Criterion B (Grades 8–9)"
+title: "Quadratic Sequences: MYP Criterion B (Grades 8–10)"
 date: 2026-01-05
 description: "When the first differences keep changing, look at the differences of the differences. Students build growing squares and rectangles, discover constant second differences, find the nth term of a quadratic sequence and justify why the second difference is 2a. Criterion B rubric, answers, samples and Word pack."
 subjects:
@@ -7,8 +7,10 @@ subjects:
 year_levels:
   - "Grade 8"
   - "Grade 9"
+  - "Grade 10"
   - "MYP Year 3"
   - "MYP Year 4"
+  - "MYP Year 5"
 math_topic: "Algebra"
 resource_types:
   - "Investigation"
@@ -31,8 +33,8 @@ difficulty: "exceeding"
 duration: "1–2 lessons"
 owner_review: true
 hook: "The first differences keep changing. But what about the differences of the differences?"
-seo_title: "Quadratic Sequences: MYP Criterion B (Grades 8–9) | LearnLattice"
-seo_description: "Quadratic sequences investigation for Grades 8–9: growing squares, second differences, the nth term an² + bn + c and why the second difference is 2a. MYP Criterion B rubric, answers, Word pack."
+seo_title: "Quadratic Sequences: MYP Criterion B (Grades 8–10) | LearnLattice"
+seo_description: "Quadratic sequences investigation for Grades 8–10: growing squares, second differences, the nth term an² + bn + c and why the second difference is 2a. MYP Criterion B rubric, answers, Word pack."
 teacher_moves:
   - title: "Build before you subtract"
     description: "Students build the squares from tiles or on squared paper and colour the new tiles each time. The L-shapes (3, 5, 7, 9) make the first differences visible before any table is drawn."
@@ -115,6 +117,7 @@ summary_card:
   level_top: "Finds 2n² + n + 1, verifies it on new terms and proves the second difference of an² + bn + c is 2a"
 pack_docx: /downloads/packs/investigating-quadratic-patterns.docx
 eal_unit: "sequences-and-patterns"
+tier: "extended"
 ---
 
 ## The Hook

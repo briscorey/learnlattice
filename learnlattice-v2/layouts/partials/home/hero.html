@@ -14,13 +14,13 @@
 
 <section class="hc-hero" aria-labelledby="hc-h1">
   <div class="hc-dateline" aria-hidden="true">
-    <span>LearnLattice</span><span class="hc-dl-season">The {{ $season.label }}</span><span>Grades 6 to 9</span><span>Free · no login · no adverts</span>
+    <span>LearnLattice</span><span class="hc-dl-season">The {{ $season.label }}</span><span>Grades 6 to 10</span><span>Free · no login · no adverts</span>
   </div>
   <div class="hc-hero-grid">
     <div class="hc-hero-copy">
       <p class="hc-hello ll-hand">Hi, I'm Corey. Grab whatever helps.</p>
       <h1 id="hc-h1" class="hc-h1">Science you can <em>see</em>. Maths you can <span class="hc-hl orn-mark orn-mark-hl">try{{ partial "orn.html" (dict "name" "hl" "tone" "yellow" "stretch" true "lite" true "page" .) }}</span>.</h1>
-      <p class="hc-lead">Free MYP lessons for Grades 6 to 9, tried in my classroom first: <a href="/labs/">{{ len $labs }} virtual labs</a>, <a href="/worksheets/">{{ len $gens }} worksheet generators</a>, <a href="/assessment/">{{ len $packs }} assessment packs</a> with Word downloads, and <a href="/eal/">{{ len $units }} EAL word units</a> in Chinese, Korean and Japanese.</p>
+      <p class="hc-lead">Free MYP lessons for Grades 6 to 10, tried in my classroom first: <a href="/labs/">{{ len $labs }} virtual labs</a>, <a href="/worksheets/">{{ len $gens }} worksheet generators</a>, <a href="/assessment/">{{ len $packs }} assessment packs</a> with Word downloads, and <a href="/eal/">{{ len $units }} EAL word units</a> in Chinese, Korean and Japanese.</p>
       <div class="hc-actions">
         <a class="hc-btn hc-btn--ink" href="/resources/">Find a lesson for Monday</a>
         <a class="hc-btn" href="/labs/">{{ partial "icon.html" "testtube" }} Try a lab</a>

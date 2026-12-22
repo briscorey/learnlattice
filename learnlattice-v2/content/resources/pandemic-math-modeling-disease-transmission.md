@@ -1,5 +1,5 @@
 ---
-title: "Modelling Disease Spread: MYP Criteria B, C and D (Grades 8–9)"
+title: "Modelling Disease Spread: MYP Criteria B, C and D (Grades 8–10)"
 date: 2026-02-09
 description: "Students use real WHO epidemiological data to explore how diseases spread exponentially, build SIR models in spreadsheets, and evaluate how mathematical models informed public health decisions, discovering that exponential growth is the most dangerous pattern humans consistently fail to understand."
 subjects:
@@ -10,8 +10,10 @@ home: "biology"  # science shelf: no discipline in subjects; disease spread sits
 year_levels:
   - "Grade 8"
   - "Grade 9"
+  - "Grade 10"
   - "MYP Year 3"
   - "MYP Year 4"
+  - "MYP Year 5"
 resource_types:
   - "Investigation"
 tags:
@@ -128,8 +130,9 @@ btc_practices:
   - "Visibly Random Groups"
   - "Vertical Non-Permanent Surfaces"
   - "Thinking Tasks"
-seo_title: "Modelling Disease Spread: MYP Criteria B, C and D (Grades 8–9)"
+seo_title: "Modelling Disease Spread: MYP Criteria B, C and D (Grades 8–10)"
 seo_description: "Students use real WHO data to explore exponential spread, build SIR models in spreadsheets and evaluate how models informed public health decisions."
+myp_sciences_course: "integrated"
 ---
 
 ## The Hook

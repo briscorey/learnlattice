@@ -1,14 +1,16 @@
 ---
 title: "Adaptation and Natural Selection Case Study: The Peppered Moth"
 date: 2025-12-26
-description: "A Grade 9 biology case study. Students analyse simplified survey data on peppered moths before and after air pollution was cut, explain the change with natural selection and critique common wrong explanations. Evidence set, tasks and a Criterion A marking guide."
+description: "A Grades 9–10 biology case study. Students analyse simplified survey data on peppered moths before and after air pollution was cut, explain the change with natural selection and critique common wrong explanations. Evidence set, tasks and a Criterion A marking guide."
 hook: "Over about 50 years, the moths around Manchester went from mostly dark to mostly pale. No single moth changed colour. What happened?"
 subjects:
   - "Biology"
   - "Science"
 year_levels:
   - "Grade 9"
+  - "Grade 10"
   - "MYP Year 4"
+  - "MYP Year 5"
 difficulty: "exceeding"
 duration: "1–2 lessons"
 resource_types:
@@ -31,8 +33,8 @@ related_concepts:
 global-contexts:
   - "Globalization and Sustainability"
 statement_of_inquiry: "Human changes to the environment can change which inherited traits help a population survive."
-seo_title: "Peppered Moth Natural Selection Case Study | MYP Biology Grade 9"
-seo_description: "Grade 9 natural selection case study: peppered moth data before and after the Clean Air Act, evidence cards and a Criterion A task with a marking guide."
+seo_title: "Peppered Moth Natural Selection Case Study | MYP Biology Grades 9–10"
+seo_description: "Grades 9–10 natural selection case study: peppered moth data before and after the Clean Air Act, evidence cards and a Criterion A task with a marking guide."
 misconceptions:
   - myth: "The moths turned dark to hide from birds"
     why: "Everyday language says animals 'adapt' on purpose"

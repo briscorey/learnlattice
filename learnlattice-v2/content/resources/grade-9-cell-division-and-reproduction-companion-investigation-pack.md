@@ -1,5 +1,5 @@
 ---
-title: "Catching Cells in the Act: Mitosis in an Onion Root Tip (Grade 9)"
+title: "Catching Cells in the Act: Mitosis in an Onion Root Tip (Grades 9–10)"
 date: 2026-03-09
 description: "Look down a microscope at an onion root tip and you can catch cells in every stage of division. Students count cells in each stage and use the counts to estimate how long each stage of the cell cycle lasts."
 hook: "A root tip grows a few millimetres a day by dividing its cells. You cannot watch one cell divide for a day, but you can photograph hundreds at once. Can a snapshot tell you how long each stage takes?"
@@ -8,7 +8,9 @@ subjects:
   - "Science"
 year_levels:
   - "Grade 9"
+  - "Grade 10"
   - "MYP Year 4"
+  - "MYP Year 5"
 difficulty: "exceeding"
 duration: "1–2 lessons"
 resource_types:
@@ -31,8 +33,8 @@ related_concepts:
 global-contexts:
   - "Identities and Relationships"
 statement_of_inquiry: "Living systems grow and repair themselves through a controlled cycle of cell division, and a single snapshot of many cells can reveal the timing of that cycle."
-seo_title: "Mitosis in an Onion Root Tip | Cell Cycle Counts | MYP Biology Grade 9"
-seo_description: "Students count onion root tip cells in each stage of mitosis, calculate the mitotic index and estimate the length of each stage. Free MYP Biology Grade 9."
+seo_title: "Mitosis in an Onion Root Tip | MYP Biology Grades 9–10"
+seo_description: "Students count onion root tip cells in each stage of mitosis, calculate the mitotic index and estimate the length of each stage. Free MYP Biology Grades 9–10."
 teacher_moves:
   - title: "Use prepared slides for counting"
     description: "Commercial prepared slides of onion (Allium) root tip give clear, consistent results and avoid the hot acid and stain steps. If students make their own squashes, follow the safety box and supervise closely."

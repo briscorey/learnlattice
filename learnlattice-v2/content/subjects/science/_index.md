@@ -1,7 +1,7 @@
 ---
 title: "Science"
 seo_title: "MYP Science Labs, Worksheets and Assessments | LearnLattice"
-description: "Free MYP science virtual labs, lessons, worksheet generators and Criterion A–D tasks for Grades 6 to 9: physics, chemistry, biology, earth and space."
+description: "Free MYP science virtual labs, lessons, worksheet generators and Criterion A–D tasks for Grades 6 to 10: physics, chemistry, biology, earth and space."
 layout: "shelf-hub"
 shelf_subject: "science"
 ---

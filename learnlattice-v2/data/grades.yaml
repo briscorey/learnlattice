@@ -24,5 +24,5 @@ grades:
      blurb: "Algebra, cells, energy, circuits", summary: "Algebra, cells, energy, circuits, and geometry."}
   - {num: 9,  myp_year: 4, slug: grade-9,  label: "Grade 9",  myp: "MYP Year 4", ages: [14, 15], colour: "#7e22ce", colour_w: "#f3e8ff", status: live,
      blurb: "Statistics, chemistry, waves, space", summary: "Statistics, chemistry, waves, space, and advanced investigations."}
-  - {num: 10, myp_year: 5, slug: grade-10, label: "Grade 10", myp: "MYP Year 5", ages: [15, 16], colour: "#0f766e", colour_w: "#ccfbf1", status: soon,
+  - {num: 10, myp_year: 5, slug: grade-10, label: "Grade 10", myp: "MYP Year 5", ages: [15, 16], colour: "#0f766e", colour_w: "#ccfbf1", status: live,
      blurb: "Functions, trigonometry, genetics, energetics", summary: "Functions, trigonometry, genetics, chemical energetics and exam-style investigations."}

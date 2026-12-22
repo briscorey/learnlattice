@@ -1,5 +1,5 @@
 ---
-title: "Proving √2 Is Irrational: MYP Criteria A, B and C (Grades 8–9)"
+title: "Proving √2 Is Irrational: MYP Criteria A, B and C (Grades 8–10)"
 date: 2025-09-23
 description: The Pythagoreans believed all numbers were ratios of whole numbers. Then someone calculated the diagonal of a unit square and found a number that isn't. This investigation uses that 2500-year-old
   crisis to build genuine understanding of irrational numbers, and what it means for a number to be 'real'.
@@ -7,10 +7,12 @@ subjects:
 - Mathematics
 math_topic: Number Sense
 year_levels:
-- Grade 8
-- Grade 9
-- MYP Year 3
-- MYP Year 4
+  - "Grade 8"
+  - "Grade 9"
+  - "Grade 10"
+  - "MYP Year 3"
+  - "MYP Year 4"
+  - "MYP Year 5"
 difficulty: "exceeding"
 duration: "1–2 lessons"
 resource_types:
@@ -104,8 +106,9 @@ differentiated:
   approaching: Complete the guided investigation with scaffolded questions. Focus on describing what you observe.
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
-seo_title: "Proving √2 Is Irrational: MYP Criteria A, B and C (Grades 8–9)"
+seo_title: "Proving √2 Is Irrational: MYP Criteria A, B and C (Grades 8–10)"
 seo_description: "The Pythagoreans believed all numbers were ratios of whole numbers. Then someone calculated the diagonal of a unit square and found a number that isn't."
+tier: "extended"
 ---
 
 

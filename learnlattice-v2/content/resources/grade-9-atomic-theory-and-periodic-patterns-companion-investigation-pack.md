@@ -1,5 +1,5 @@
 ---
-title: "Patterns in the Periodic Table: Group 1 and Group 7 (Grade 9)"
+title: "Patterns in the Periodic Table: Group 1 and Group 7 (Grades 9–10)"
 date: 2025-12-02
 description: "Real data for the alkali metals and the halogens. Students find the trends in melting point, atomic radius and reactivity, explain them with electron arrangements, and predict the properties of francium and astatine."
 hook: "Nobody has ever collected enough francium to see it. Yet chemists can predict how it would behave. How? The periodic table is a pattern you can use."
@@ -8,7 +8,9 @@ subjects:
   - "Science"
 year_levels:
   - "Grade 9"
+  - "Grade 10"
   - "MYP Year 4"
+  - "MYP Year 5"
 difficulty: "exceeding"
 duration: "1–2 lessons"
 resource_types:
@@ -31,8 +33,8 @@ related_concepts:
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "The arrangement of electrons in atoms explains the patterns in the properties of elements, and those patterns let us predict the behaviour of elements we have never seen."
-seo_title: "Periodic Table Patterns: Group 1 and Group 7 | MYP Chemistry Grade 9"
-seo_description: "Data on the alkali metals and halogens: students find trends, explain them with electron arrangements and predict francium and astatine. Free MYP Grade 9."
+seo_title: "Periodic Table Patterns: Group 1 and 7 (Grades 9–10)"
+seo_description: "Data on the alkali metals and halogens: students find trends, explain them with electron arrangements and predict francium and astatine. Free MYP Grades 9–10."
 teacher_moves:
   - title: "Data first, explanation second"
     description: "Give the data tables before any talk of electron shells. Students find the trends themselves; the electron arrangements then explain what they have already noticed."

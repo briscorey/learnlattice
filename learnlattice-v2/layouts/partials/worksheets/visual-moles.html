@@ -1,0 +1,81 @@
+{{- /* worksheets/visual-moles.html: the animated diagram at the top of the moles page. 18 g of water on a balance; the
+   molar mass of H₂O, 2 × 1 + 16 = 18 g/mol; n = m ÷ M = 18 ÷ 18 = 1 mol; that is 6.02 × 10²³ molecules. Four steps, about
+   5 s. Inline SVG + CSS (static/css/ws-moles.css) + a few lines of JS, no libraries. Plays once when it scrolls into view,
+   then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished frame. */ -}}
+<figure class="mov ws-vis" id="mov" data-step="3" aria-labelledby="mov-t">
+  <figcaption class="mov-head"><span class="mov-kind">Moles</span><b id="mov-t">From grams to moles to molecules</b></figcaption>
+  <svg class="mov-svg" viewBox="0 0 410 226" role="img" aria-labelledby="mov-alt">
+    <title id="mov-alt">A beaker of water on a balance reading 18 grams. The molar mass of H2O is 2 × 1 + 16 = 18 grams per mole, so 18 grams of water is 18 ÷ 18 = 1 mole, which is 6.02 × 10 to the power 23 molecules.</title>
+    <g aria-hidden="true">
+    <path class="mov-lq" d="M32 84h60v34a7 7 0 0 1-7 7H39a7 7 0 0 1-7-7z"/>
+    <path class="mov-gl" style="fill:none" d="M32 52v66a7 7 0 0 0 7 7h46a7 7 0 0 0 7-7V52"/>
+    <rect class="mov-bd" x="8" y="125" width="108" height="8" rx="4"/><rect class="mov-bd" x="54" y="133" width="16" height="10"/>
+    <rect class="mov-bd" x="4" y="142" width="116" height="42" rx="10"/><rect class="mov-sc" x="20" y="149" width="84" height="27" rx="6"/>
+    <text class="mov-lcd" x="62" y="169">18 g</text>
+    <text class="mov-t mov-tm" x="62" y="208">mass m</text>
+    <g data-at="1">
+      <rect class="mov-tile" x="144" y="24" width="130" height="86" rx="12"/>
+      <g transform="translate(209 46) scale(1.15)"><circle class="mov-h" cx="-11" cy="8" r="6.5"/><circle class="mov-h" cx="11" cy="8" r="6.5"/><circle class="mov-o" r="10"/></g>
+      <text class="mov-t mov-tM" x="209" y="84">2 × 1 + 16</text>
+      <text class="mov-t mov-tM" x="209" y="102">= 18 g/mol</text>
+      <text class="mov-t mov-tM" x="209" y="16">molar mass M</text>
+    </g>
+    <g data-at="2">
+      <path class="mov-ar" d="M136 160h146m-10-9 10 9-10 9"/>
+      <text class="mov-t mov-tn" x="209" y="146">n = 18 ÷ 18</text>
+      <text class="mov-t mov-tn" x="209" y="184">= 1 mol</text>
+    </g>
+    <g data-at="3">
+      <rect class="mov-gl" x="298" y="62" width="104" height="122" rx="16"/><rect class="mov-bd" x="306" y="48" width="88" height="16" rx="5"/>
+      <g class="mov-jig" style="animation-delay:-0.0s"><g transform="translate(334 92) scale(0.72)"><circle class="mov-h" cx="-11" cy="8" r="6.5"/><circle class="mov-h" cx="11" cy="8" r="6.5"/><circle class="mov-o" r="10"/></g></g>
+      <g class="mov-jig" style="animation-delay:-0.4s"><g transform="translate(366 84) scale(0.72)"><circle class="mov-h" cx="-11" cy="8" r="6.5"/><circle class="mov-h" cx="11" cy="8" r="6.5"/><circle class="mov-o" r="10"/></g></g>
+      <g class="mov-jig" style="animation-delay:-0.7s"><g transform="translate(318 118) scale(0.72)"><circle class="mov-h" cx="-11" cy="8" r="6.5"/><circle class="mov-h" cx="11" cy="8" r="6.5"/><circle class="mov-o" r="10"/></g></g>
+      <g class="mov-jig" style="animation-delay:-1.1s"><g transform="translate(350 112) scale(0.72)"><circle class="mov-h" cx="-11" cy="8" r="6.5"/><circle class="mov-h" cx="11" cy="8" r="6.5"/><circle class="mov-o" r="10"/></g></g>
+      <g class="mov-jig" style="animation-delay:-1.5s"><g transform="translate(382 110) scale(0.72)"><circle class="mov-h" cx="-11" cy="8" r="6.5"/><circle class="mov-h" cx="11" cy="8" r="6.5"/><circle class="mov-o" r="10"/></g></g>
+      <g class="mov-jig" style="animation-delay:-0.2s"><g transform="translate(334 142) scale(0.72)"><circle class="mov-h" cx="-11" cy="8" r="6.5"/><circle class="mov-h" cx="11" cy="8" r="6.5"/><circle class="mov-o" r="10"/></g></g>
+      <g class="mov-jig" style="animation-delay:-0.6s"><g transform="translate(366 138) scale(0.72)"><circle class="mov-h" cx="-11" cy="8" r="6.5"/><circle class="mov-h" cx="11" cy="8" r="6.5"/><circle class="mov-o" r="10"/></g></g>
+      <g class="mov-jig" style="animation-delay:-1.0s"><g transform="translate(318 166) scale(0.72)"><circle class="mov-h" cx="-11" cy="8" r="6.5"/><circle class="mov-h" cx="11" cy="8" r="6.5"/><circle class="mov-o" r="10"/></g></g>
+      <g class="mov-jig" style="animation-delay:-1.4s"><g transform="translate(350 164) scale(0.72)"><circle class="mov-h" cx="-11" cy="8" r="6.5"/><circle class="mov-h" cx="11" cy="8" r="6.5"/><circle class="mov-o" r="10"/></g></g>
+      <g class="mov-jig" style="animation-delay:-0.1s"><g transform="translate(382 160) scale(0.72)"><circle class="mov-h" cx="-11" cy="8" r="6.5"/><circle class="mov-h" cx="11" cy="8" r="6.5"/><circle class="mov-o" r="10"/></g></g>
+      <text class="mov-t mov-tp" x="350" y="204">6.02 × 10<tspan dy="-6" style="font-size:11px">23</tspan></text>
+      <text class="mov-t mov-tp" x="350" y="221">molecules</text>
+    </g>
+    </g>
+  </svg>
+  <p class="mov-cap" aria-live="polite">
+    <span data-cap="0"><b class="mov-k">mass</b> A balance reads grams: here, 18 g of water.</span>
+    <span data-cap="1"><b class="mov-k mov-kM">molar mass</b> H₂O has two H (1 each) and one O (16): 2 × 1 + 16 = 18, so M = 18 g/mol.</span>
+    <span data-cap="2"><b class="mov-k mov-kn">moles</b> n = m ÷ M = 18 g ÷ 18 g/mol = 1 mol.</span>
+    <span data-cap="3"><b class="mov-k mov-kp">particles</b> 1 mol always holds 6.02 × 10<sup>23</sup> particles: the Avogadro constant. The jar draws ten of them.</span>
+  </p>
+  <div class="mov-btns" hidden>
+    <button type="button" class="mov-btn" data-mov-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="mov-btn" data-mov-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="mov-btn mov-btn--go" data-mov-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('mov');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('mov-nt');show(0);void f.offsetWidth;f.classList.remove('mov-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1500:1000);})();}
+  f.classList.add('mov-js');f.querySelector('.mov-btns').hidden=false;show(n-1);
+  f.querySelector('[data-mov-play]').addEventListener('click',play);
+  f.querySelector('[data-mov-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-mov-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

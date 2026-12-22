@@ -85,7 +85,7 @@
     {{- if templates.Exists (printf "partials/art/%s.html" $gArt) }}{{ partial "art.html" (dict "name" $gArt "class" "k-float-art" "page" .) }}{{ end }}
     <div class="gl-hero-kicker">MYP Year Level Collection</div>
     <h1>{{ $gradeTitle }}</h1>
-    <p class="gl-hero-stat"><strong>{{ $totalCount }}</strong> resources across <strong>{{ len $activeSubjects }}</strong> subjects</p>
+    <p class="gl-hero-stat"><strong>{{ $totalCount }}</strong> resources across <strong>{{ len $activeSubjects }}</strong> subjects{{ with len $gLabs }}, <strong>{{ . }}</strong> virtual labs{{ end }}{{ with add (len $gWsMaths) (len $gWsSci) }} and <strong>{{ . }}</strong> worksheet generators{{ end }}</p>
 
     <div class="gl-pills" role="navigation" aria-label="Jump to subject">
       {{ range $activeSubjects }}
@@ -122,6 +122,9 @@
     {{ end }}
   </div>
 </div>
+
+{{ $tools := dict "groups" $toolGroups "total" $toolTotal "grade" $gradeTitle "cap" (cond (not (not .Params.tools_first)) 40 $toolCap) }}
+{{ if .Params.tools_first }}{{ partial "year-tools.html" $tools }}{{ end }}
 
 {{/* ── SUBJECT SECTIONS ── */}}
 {{ range $activeSubjects }}
@@ -207,54 +210,7 @@
 </section>
 {{ end }}
 
-{{/* ── LABS AND TOOLS: virtual labs, worksheet generators and EAL word banks for this grade ── */}}
-{{ if gt $toolTotal 0 }}
-<section class="gl-subject gl-tools" id="labs-and-tools">
-  <div class="gl-subject-header">
-    <div class="gl-subject-icon">{{ partial "icon.html" "flask" }}</div>
-    <div class="gl-subject-info">
-      <h2>Labs and tools</h2>
-      <p>Virtual labs, worksheet generators and EAL word support for {{ $gradeTitle }} · {{ $toolTotal }} in all</p>
-    </div>
-  </div>
-  {{ range $toolGroups }}
-    {{ $grp := . }}
-    {{ $n := len .items }}
-    {{ if gt $n 0 }}
-    <div class="gl-type-group">
-      <div class="gl-type-label">
-        <span class="gl-type-label-icon">{{ partial "icon.html" .icon }}</span>
-        {{ .label }}
-        <span class="gl-type-label-count">{{ $n }}</span>
-      </div>
-      <div class="gl-resource-list">
-        {{ range first $toolCap .items }}
-          {{ $title := "" }}{{ $url := "" }}{{ $desc := "" }}{{ $g := slice }}
-          {{ if eq $grp.kind "lab" }}{{ $title = .Title }}{{ $url = .RelPermalink }}{{ $desc = .Params.question | default .Description }}{{ $g = partial "grades/of.html" . }}
-          {{ else if eq $grp.kind "ws" }}{{ $title = .title }}{{ $url = .url }}{{ $desc = .blurb | default .job }}{{ $g = partial "grades/of.html" . }}
-          {{ else }}{{ $title = .title }}{{ $url = .url }}{{ $desc = .desc }}{{ $g = partial "grades/of.html" . }}{{ end }}
-        <a class="gl-resource-row" href="{{ $url }}">
-          <div class="gl-row-main">
-            <span class="gl-row-title">{{ $title }}</span>
-            <span class="gl-row-desc">{{ $desc | plainify | truncate 90 }}</span>
-          </div>
-          <div class="gl-row-tags"><span class="gl-row-tag">{{ partial "grades/label.html" $g }}</span></div>
-          <svg class="gl-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-        {{ end }}
-        <a class="gl-resource-row gl-see-all" href="{{ .all }}">
-          <div class="gl-row-main">
-            <span class="gl-row-title">{{ .allText }}</span>
-            <span class="gl-row-desc">{{ if gt $n $toolCap }}{{ sub $n $toolCap }} more for {{ $gradeTitle }}, plus the other grades{{ else }}Every grade{{ end }}</span>
-          </div>
-          <svg class="gl-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-      </div>
-    </div>
-    {{ end }}
-  {{ end }}
-</section>
-{{ end }}
+{{ if not .Params.tools_first }}{{ partial "year-tools.html" $tools }}{{ end }}
 
 {{ partial "newsletter.html" . }}
 {{ if $more.Get "on" }}<script src="{{ partialCached "asset.html" "/js/browse.js" "/js/browse.js" }}" defer></script>{{ end }}

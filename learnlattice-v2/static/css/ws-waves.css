@@ -1,0 +1,135 @@
+/* Wave calculations generator (/worksheets/science/physics/waves/ and its online page). Loaded only there, after
+   worksheet-generator.css. The waves, graphs, echoes, electromagnetic spectrum, unit ladder and ray diagrams of the
+   questions, the Extended label, the coloured steps of the worked solutions
+   (static/js/worksheets/waves.js) and the animated hero (layouts/partials/worksheets/visual-waves.html).
+   Wavelength blue, frequency orange, speed purple, time, period and angles teal. Colours live on :root so printed sheets
+   keep them. */
+:root{--wv-l:#1F6FB2;--wv-f:#C2410C;--wv-v:#7B3FBF;--wv-t:#0B7285;--wv-r:#A0590A;--wv-a:#2E7A4C;--wv-un:#D6336C;--wv-ink:#1F2A2E;--wv-soft:#5C6366;--wv-paper:#fff;--wv-grid:#D3DCE1;
+  --wv-sea:#CBE6F6;--wv-seal:#1F7FC0;--wv-rock:#D9C7A8;--wv-med:#D8ECFA;--wv-air:#F7F3E6;--wv-on:#FFF0C7;
+  --wv-kf:#7B3FBF;--wv-ks:#1F6FB2;--wv-kc:#C2410C;--wv-kr:#0B7285;--wv-kk:#2B8A3E;--wv-ku:#A61E4D}
+html.dark .ws-preview--online{--wv-l:#8CBDEB;--wv-f:#FFA472;--wv-v:#C4A3F0;--wv-t:#66D9E8;--wv-r:#F2BE74;--wv-a:#8FD1A8;--wv-un:#F39AC4;--wv-ink:#E8EEF4;--wv-soft:#B7C2CC;--wv-paper:#1e293b;--wv-grid:#3B4A5E;
+  --wv-sea:#1D4463;--wv-seal:#6CB8EE;--wv-rock:#6B5A3C;--wv-med:#234A68;--wv-air:#2A3444;--wv-on:#4A401F;
+  --wv-kf:#C4A3F0;--wv-ks:#8CBDEB;--wv-kc:#FFA472;--wv-kr:#66D9E8;--wv-kk:#8FD1A8;--wv-ku:#F39AC4}
+
+/* ── question: the picture with the words ── */
+.ws-qs li:has(.wwv-q),.wwv-q{min-width:0}
+.wwv-q{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.35em .8em;white-space:normal;line-height:1.4}
+.wwv-qt{flex:1 1 10em}
+.wwv-fig{flex:none;width:min(13em,100%);height:auto;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wwv-q>svg{order:2}
+.wwv-gf{width:min(17.6em,100%)}.wwv-sp{width:min(21em,100%)}.wwv-tw{width:min(15em,100%)}.wwv-ra{width:min(12em,100%)}
+.ws-oq .wwv-fig{width:min(15em,100%)}.ws-oq .wwv-gf{width:min(21em,100%)}.ws-oq .wwv-sp{width:min(26em,100%)}.ws-oq .wwv-ra{width:min(14em,100%)}
+.wwv-ext{display:inline-block;padding:0 .5em;margin-right:.2em;border-radius:999px;font:700 .72em/1.5 'Atkinson Hyperlegible',sans-serif;letter-spacing:.03em;
+  color:#fff;background:var(--wv-v);vertical-align:.12em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wwv-ex2{background:var(--wv-f)}
+html.dark .ws-preview--online .wwv-ext{color:#141c26}
+.wwv-q sup,.wwv-row sup,.wwv-a sup{font-size:.72em;line-height:0;vertical-align:.42em}
+
+/* text */
+.wwv-t{font-size:15px;font-weight:800;text-anchor:middle;fill:var(--wv-ink);paint-order:stroke;stroke:var(--wv-paper);stroke-width:4px;stroke-linejoin:round}
+.wwv-tl{fill:var(--wv-l)}.wwv-tf{fill:var(--wv-f)}.wwv-tv{fill:var(--wv-v)}.wwv-tt{fill:var(--wv-t)}.wwv-tr{fill:var(--wv-r)}.wwv-tp{fill:var(--wv-un)}
+.wwv-n{font-size:11px;font-weight:700;stroke-width:3px}
+.wwv-sm{font-size:11px;font-weight:700;fill:var(--wv-soft)}
+.wwv-ti{font-weight:700;fill:var(--wv-soft)}
+.wwv-t.wwv-un{fill:var(--wv-un)}
+/* waves */
+.wwv-w{fill:none;stroke:var(--wv-l);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.wwv-m-r{stroke:#C2410C}.wwv-m-w{stroke:var(--wv-seal)}.wwv-m-e{stroke:var(--wv-v)}.wwv-m-t{stroke:var(--wv-t)}
+html.dark .ws-preview--online .wwv-m-r{stroke:#FFA472}
+.wwv-w.wwv-sea{fill:var(--wv-sea);stroke:none}
+.wwv-pt{stroke:var(--wv-f);stroke-width:1.7;stroke-linecap:round}.wwv-tw .wwv-pt{stroke-width:1.2}
+.wwv-rest{stroke:var(--wv-soft);stroke-width:1.2;stroke-dasharray:4 4}
+.wwv-h-red{stroke:#D62F2F}.wwv-h-orange{stroke:#E8760A}.wwv-h-yellow{stroke:#C99A00}.wwv-h-green{stroke:#2B8A3E}.wwv-h-blue{stroke:#1C6FD8}.wwv-h-violet{stroke:#7B3FBF}
+html.dark .ws-preview--online :is(.wwv-h-red){stroke:#FF8A8A}html.dark .ws-preview--online .wwv-h-orange{stroke:#FFAC5E}html.dark .ws-preview--online .wwv-h-yellow{stroke:#FFD43B}
+html.dark .ws-preview--online .wwv-h-green{stroke:#7BD88F}html.dark .ws-preview--online .wwv-h-blue{stroke:#7FB5FF}html.dark .ws-preview--online .wwv-h-violet{stroke:#C4A3F0}
+.wwv-ar{fill:none;stroke:var(--wv-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wwv-al{stroke:var(--wv-l)}.wwv-at{stroke:var(--wv-t)}.wwv-av{stroke:var(--wv-v)}.wwv-ae{stroke:var(--wv-t)}.wwv-ap{stroke:var(--wv-un);stroke-width:2.4}.wwv-ag{stroke:var(--wv-soft);stroke-width:1.6}
+.wwv-tk{stroke:var(--wv-soft);stroke-width:1.4}
+/* graphs: the reading is marked in pink in the worked solutions only */
+.wwv-gr{stroke:var(--wv-grid);stroke-width:1}
+.wwv-ax{stroke:var(--wv-ink);stroke-width:1.7}
+.wwv-an{display:none}
+.ws-sols .wwv-an{display:inline}
+/* echoes */
+.wwv-se{fill:var(--wv-sea)}.wwv-rk{fill:var(--wv-rock);stroke:var(--wv-ink);stroke-width:1.4;stroke-linejoin:round}
+.wwv-gd{stroke:var(--wv-ink);stroke-width:2}.wwv-sh{fill:#D9480F;stroke:var(--wv-ink);stroke-width:1.4;stroke-linejoin:round}.wwv-sk{fill:#FFF3BF;stroke:var(--wv-ink);stroke-width:1.4}
+.wwv-pr{fill:#FFD8A8;stroke:var(--wv-ink);stroke-width:1.6}.wwv-ps{fill:none;stroke:var(--wv-ink);stroke-width:2.4;stroke-linecap:round}.wwv-bt{fill:#6741D9;stroke:var(--wv-ink);stroke-width:1}
+.wwv-ec .wwv-t{font-size:14px}
+/* the electromagnetic spectrum */
+.wwv-em{stroke:var(--wv-ink);stroke-width:1.2}
+.wwv-em0{fill:#FFD8D8}.wwv-em1{fill:#FFE3C2}.wwv-em2{fill:#FFC9B0}.wwv-em3{fill:#fff}.wwv-em4{fill:#E5D4FA}.wwv-em5{fill:#CFE2FB}.wwv-em6{fill:#C6EFD6}
+.wwv-hb{stroke:none}.wwv-b-red{fill:#E03131}.wwv-b-orange{fill:#F08C00}.wwv-b-yellow{fill:#FFD43B}.wwv-b-green{fill:#2F9E44}.wwv-b-blue{fill:#1C7ED6}.wwv-b-violet{fill:#7048E8}
+.wwv-et{font-size:11px;font-weight:700;fill:#1F2A2E;stroke:none}
+.wwv-hi{fill:#fff;stroke:var(--wv-un);stroke-width:2.6}
+.wwv-et.wwv-un{font-size:18px;fill:#D6336C}
+.wwv-ed{font-size:10.5px}
+/* unit ladder */
+.wwv-lb{fill:var(--wv-paper);stroke:var(--wv-soft);stroke-width:1.5}.wwv-lb.wwv-on{fill:var(--wv-on);stroke:var(--wv-ink);stroke-width:2}
+.wwv-ld .wwv-l{font-size:14px;stroke:none}.wwv-ld .wwv-n{font-size:10px;fill:var(--wv-soft)}
+/* two media, rays */
+.wwv-m1{fill:var(--wv-air)}.wwv-m2{fill:var(--wv-med)}.wwv-m2w{fill:var(--wv-sea)}
+.wwv-tw .wwv-t{font-size:14px}.wwv-tw .wwv-n{font-size:11px;stroke:none;fill:var(--wv-ink)}
+.wwv-bd{stroke:var(--wv-ink);stroke-width:2}.wwv-nl{stroke:var(--wv-soft);stroke-width:1.4;stroke-dasharray:5 4}
+.wwv-ry,.wwv-rh{stroke:#D62F2F;stroke-width:2.8;stroke-linecap:round}
+html.dark .ws-preview--online :is(.wwv-ry,.wwv-rh){stroke:#FF8A8A}
+.wwv-ac{fill:none;stroke-width:2.2}.wwv-ai{stroke:var(--wv-t)}.wwv-aj{stroke:var(--wv-r)}
+.wwv-ra .wwv-n{stroke:none;fill:var(--wv-ink);font-size:12px}
+.wwv-ra .wwv-tr,.wwv-ra .wwv-tt{stroke-width:3px}
+
+/* ── answer, worked solutions: a chip per step ── */
+.ws-key .wwv-a,.wwv-a{color:var(--wv-a);font-weight:700}
+.wwv-cl{color:var(--wv-l)}.wwv-cf{color:var(--wv-f)}.wwv-cv{color:var(--wv-v)}.wwv-ct{color:var(--wv-t)}.wwv-cr{color:var(--wv-r)}
+.ws-sols ul:has(.wwv-row){padding-left:1.1em;gap:.34em}
+.wwv-kf{--k:var(--wv-kf)}.wwv-ks{--k:var(--wv-ks)}.wwv-kc{--k:var(--wv-kc)}.wwv-kr{--k:var(--wv-kr)}.wwv-kk{--k:var(--wv-kk)}.wwv-ku{--k:var(--wv-ku)}
+.wwv-row{display:grid;grid-template-columns:6.8em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wwv-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;
+  background:color-mix(in srgb,var(--k,#5C6366) 15%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .ws-preview--online .wwv-chip{background:color-mix(in srgb,var(--k,#A9B4BC) 22%,#1e293b)}
+.wwv-line{white-space:normal}
+.wwv-fin{display:block}
+.wwv-fin .ws-m{font-size:1.08em;font-weight:700}
+.wwv-fin .wwv-a{padding:0 .3em;border-radius:.35em;background:#DFF3E6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .ws-preview--online .wwv-fin .wwv-a{background:#1d3b2b}
+
+/* ── online, print ── */
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+@media print{
+  .wvh{display:none}
+  #ws-print-root .wwv-fig{width:min(10.5em,100%)}#ws-print-root .wwv-gf{width:min(15em,100%)}#ws-print-root .wwv-sp{width:min(20em,100%)}#ws-print-root .wwv-tw{width:min(12em,100%)}#ws-print-root .wwv-ra{width:min(9.6em,100%)}
+}
+
+/* ── hero: amplitude, wavelength, v = fλ, then the electromagnetic spectrum ── */
+.wvh{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--l:#1F6FB2;--f:#C2410C;--v:#7B3FBF;--a:#D6336C;--ln:#1F6FB2;--soft:#5C6366;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(31,111,178,.2);box-shadow:0 10px 30px rgba(31,111,178,.12)}
+html.dark .wvh{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--l:#8CBDEB;--f:#FFA472;--v:#C4A3F0;--a:#F39AC4;--ln:#8CBDEB;--soft:#B7C2CC;border-color:#334155;box-shadow:none}
+.wvh-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wvh-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ln);background:color-mix(in srgb,var(--ln) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wvh-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wvh-svg{display:block;width:100%;height:auto;max-height:300px}
+.wvh-w{fill:none;stroke:var(--f);stroke-width:5;stroke-linecap:round}
+.wvh-rest{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 5}
+.wvh-ar{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.wvh-t{font:800 15px 'Atkinson Hyperlegible',sans-serif;text-anchor:middle;fill:var(--ink)}
+.wvh-e{font:700 11.5px 'Atkinson Hyperlegible',sans-serif;text-anchor:middle;fill:#1F2A2E}
+.wvh-s{font:700 12px 'Atkinson Hyperlegible',sans-serif;fill:var(--soft)}
+.wvh-b{stroke:var(--ink);stroke-width:1.2}
+.wvh-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wvh-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--a)}
+.wvh-kl{background:var(--l)}.wvh-kv{background:var(--v)}.wvh-ke{background:var(--f)}
+html.dark .wvh-k{color:#141c26}
+.wvh-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wvh-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wvh-btn:hover{border-color:var(--ln)}
+.wvh-btn:focus-visible{outline:3px solid var(--ln);outline-offset:2px}
+.wvh-btn--go{margin-left:auto;background:var(--ln);border-color:var(--ln);color:#fff}
+html.dark .wvh-btn--go{color:#141c26}
+.wvh:not(.wvh-js) [data-cap]:not([data-cap="3"]){display:none}
+.wvh-js [data-at]{opacity:0;transition:opacity .45s ease}
+.wvh-js .on{opacity:1}
+.wvh-js [data-cap]{display:none}
+.wvh-js [data-cap].on{display:inline}
+.wvh-nt *{transition:none!important}
+/* at the speed step the wave moves on by two whole wavelengths, so it ends where the labels point */
+@media screen and (prefers-reduced-motion:no-preference){.wvh-js[data-step="2"] .wvh-w{animation:wvh-run 2.4s linear 1}}
+@keyframes wvh-run{from{transform:translateX(0)}to{transform:translateX(240px)}}
+@media (prefers-reduced-motion:reduce){.wvh *{transition:none!important;animation:none!important}}

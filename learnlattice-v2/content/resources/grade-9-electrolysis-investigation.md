@@ -2,13 +2,15 @@
 title: "Splitting Water"
 date: 2026-03-28
 lastmod: 2026-12-09
-description: "Electrolysis of water for MYP Chemistry (Grade 9): split water into hydrogen and oxygen, test both gases, plan how current affects the volume of hydrogen, then process realistic Hofmann voltameter data to test the 2 : 1 ratio. Criterion B and C rubric, annotated samples and a Word pack."
+description: "Electrolysis of water for MYP Chemistry (Grades 9–10): split water into hydrogen and oxygen, test both gases, plan how current affects the volume of hydrogen, then process realistic Hofmann voltameter data to test the 2 : 1 ratio. Criterion B and C rubric, annotated samples and a Word pack."
 subjects:
   - "Chemistry"
   - "Science"
 year_levels:
   - "Grade 9"
+  - "Grade 10"
   - "MYP Year 4"
+  - "MYP Year 5"
 resource_types:
   - "Investigation Pack"
 tags:
@@ -104,8 +106,8 @@ journal_prompts:
   - "Electrolysis needs energy. Where does that energy go, and where does it come back?"
   - "Could hydrogen made by electrolysis replace petrol? What would have to be true first?"
 parent_summary: "Your child used electricity to split water into hydrogen and oxygen, tested both gases and analysed how the current changes the amount of hydrogen made. Ask them: why does one tube fill twice as fast as the other?"
-seo_title: "Electrolysis of Water: Hydrogen and Oxygen (Grade 9)"
-seo_description: "Splitting Water: an electrolysis of water investigation for MYP Grade 9. Collect and test hydrogen and oxygen, plan a current test, process 2 : 1 ratio data. Criterion B and C rubric, samples, answers, Word pack."
+seo_title: "Electrolysis of Water: Hydrogen and Oxygen (Grades 9–10)"
+seo_description: "Splitting Water: an electrolysis of water investigation for MYP Grades 9–10. Collect and test hydrogen and oxygen, plan a current test, process 2 : 1 ratio data. Criterion B and C rubric, samples, answers, Word pack."
 owner_review: true
 review_notes:
   - "Voltameter readings and the current data are illustrative (close to Faraday's law, with an anomaly)"

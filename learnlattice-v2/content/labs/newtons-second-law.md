@@ -4,7 +4,7 @@ seo_title: "Newton's Second Law Virtual Lab: Trolley and Light Gates | LearnLatt
 description: "Pull a trolley with hanging masses and time it through two light gates. Find how acceleration depends on force and on mass."
 lab: "newtons-second-law"
 weight: 17
-grades: ["Grade 9"]
+grades: ["Grade 9", "Grade 10"]
 topic: "Physics · forces and motion"
 criteria: ["B", "C"]
 question: "How does the resultant force on a trolley affect its acceleration?"
@@ -17,6 +17,7 @@ steps:
   - "Repeat with the 1.00 kg trolley. How does the line change?"
   - "Run a flat runway (friction not cancelled). Where does the line cross the force axis, and why?"
   - "Evaluate: the hanging masses accelerate too. How could you keep the total mass the same?"
+grade10: "The gradient of acceleration against force is 1 ÷ mass. Work out the mass your 0.50 kg trolley graph gives. It comes out larger than 0.50 kg: explain why."
 safety: "Put a buffer or catch box at the end of the runway and keep feet clear of falling masses."
 lessons: ["/resources/forces-and-falling-investigation"]
 worksheet:

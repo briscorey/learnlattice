@@ -1,0 +1,63 @@
+{{- /* year-tools.html: the "Labs and tools" section of a grade hub (layouts/year-levels/term.html): virtual labs, worksheet
+       generators and EAL word banks for the grade. `tools_first: true` in a hub's front matter puts it above the subjects
+       and lists every item (Grade 10: labs and generators are most of what it has).
+       Call: {{ partial "year-tools.html" (dict "groups" .. "total" n "grade" "Grade 10" "cap" 4) }} */ -}}
+{{- $cap := .cap }}
+{{ if gt .total 0 }}
+{{ if gt $cap 4 }}<style>
+.gl-tools--grid .gl-resource-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border:0;background:none;box-shadow:none;overflow:visible}
+.gl-tools--grid .gl-resource-row{align-items:flex-start;border:1px solid var(--border);border-top:4px solid var(--gt);border-radius:12px;background:var(--surface-card);padding:12px 14px;min-height:78px}
+.gl-tools--grid .gl-row-title{white-space:normal}
+.gl-tools--grid .gl-row-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow:hidden}
+.gl-tools--grid .gl-row-tags,.gl-tools--grid .gl-row-arrow{display:none}
+.gl-tools--grid .gl-type-group{--gt:#C0186A}.gl-tools--grid .gl-type-group:nth-of-type(3){--gt:#7B3FBF}.gl-tools--grid .gl-type-group:nth-of-type(4){--gt:#1F6FB2}
+.gl-tools--grid .gl-see-all{border-style:dashed;border-top-width:1px;background:none;align-items:center}
+@media (max-width:980px){.gl-tools--grid .gl-resource-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.gl-tools--grid .gl-resource-list{grid-template-columns:minmax(0,1fr);gap:7px}.gl-tools--grid .gl-row-desc{-webkit-line-clamp:1}.gl-tools--grid .gl-resource-row{min-height:0;padding:10px 12px}}
+</style>{{ end }}
+<section class="gl-subject gl-tools{{ if gt $cap 4 }} gl-tools--grid{{ end }}" id="labs-and-tools">
+  <div class="gl-subject-header">
+    <div class="gl-subject-icon">{{ partial "icon.html" "flask" }}</div>
+    <div class="gl-subject-info">
+      <h2>Labs and tools</h2>
+      <p>Virtual labs, worksheet generators and EAL word support for {{ $.grade }} · {{ .total }} in all</p>
+    </div>
+  </div>
+  {{ range .groups }}
+    {{ $grp := . }}
+    {{ $n := len .items }}
+    {{ if gt $n 0 }}
+    <div class="gl-type-group">
+      <div class="gl-type-label">
+        <span class="gl-type-label-icon">{{ partial "icon.html" .icon }}</span>
+        {{ .label }}
+        <span class="gl-type-label-count">{{ $n }}</span>
+      </div>
+      <div class="gl-resource-list">
+        {{ range first $cap .items }}
+          {{ $title := "" }}{{ $url := "" }}{{ $desc := "" }}{{ $g := slice }}
+          {{ if eq $grp.kind "lab" }}{{ $title = .Title }}{{ $url = .RelPermalink }}{{ $desc = .Params.question | default .Description }}{{ $g = partial "grades/of.html" . }}
+          {{ else if eq $grp.kind "ws" }}{{ $title = .title }}{{ $url = .url }}{{ $desc = .blurb | default .job }}{{ $g = partial "grades/of.html" . }}
+          {{ else }}{{ $title = .title }}{{ $url = .url }}{{ $desc = .desc }}{{ $g = partial "grades/of.html" . }}{{ end }}
+        <a class="gl-resource-row" href="{{ $url }}">
+          <div class="gl-row-main">
+            <span class="gl-row-title">{{ $title }}</span>
+            <span class="gl-row-desc">{{ $desc | plainify | truncate 90 }}</span>
+          </div>
+          <div class="gl-row-tags"><span class="gl-row-tag">{{ partial "grades/label.html" $g }}</span></div>
+          <svg class="gl-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        {{ end }}
+        <a class="gl-resource-row gl-see-all" href="{{ .all }}">
+          <div class="gl-row-main">
+            <span class="gl-row-title">{{ .allText }}</span>
+            <span class="gl-row-desc">{{ if gt $n $cap }}{{ sub $n $cap }} more for {{ $.grade }}, plus the other grades{{ else }}Every grade{{ end }}</span>
+          </div>
+          <svg class="gl-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+    </div>
+    {{ end }}
+  {{ end }}
+</section>
+{{ end }}

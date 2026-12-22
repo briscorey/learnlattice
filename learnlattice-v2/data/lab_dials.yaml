@@ -200,3 +200,17 @@ reaction-rates:
     - name: "Time"
       detail: "stopwatch; a reading every 10 s, or press Record reading"
   note: "The acid is always in excess, so every run ends at about 49 cm³. The model has no random error: repeats give the same result."
+natural-selection:
+  title: "Natural Selection in Peppered Moths"
+  url: "/labs/natural-selection/"
+  controls:
+    - name: "Tree bark"
+      values: ["Pale, covered in lichen", "Dark, covered in soot"]
+    - name: "Dark moths at the start"
+      values: ["5%", "50%", "95%"]
+  measures:
+    - name: "Dark moths in the population"
+      detail: "a count out of 200 and a percentage, every generation"
+    - name: "Generation"
+      detail: "0 to 20, with a reading recorded each generation"
+  note: "Each new generation is partly chance, so a repeat with the same settings gives a slightly different result. Press Reset for a new run."

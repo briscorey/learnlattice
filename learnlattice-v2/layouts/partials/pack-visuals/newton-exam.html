@@ -1,0 +1,76 @@
+{{- /* Newton's second law exam-style investigation: left, Amara's trolley on a flat runway with the pull and the
+     friction drawn as arrows, and what the graph gives (mass from the gradient, friction from the intercept); right, her
+     mean accelerations against pulling force with the best-fit line carried on to the force axis at 0.14 N, a dashed
+     line for "directly proportional" through the 0.39 N point, and the anomaly ringed. Scale: x = 198 + 148 × F,
+     y = 236 − 94 × a. Drawn from the page's Table 1 and answer key.
+     pack-check: "| 4 | 0.78 | 1.02 | 0.84 | 1.04 |" "| 0.39 | 0.390 | – |" "| 0.59 | 0.710 | × 1.82 |" "| 0.78 | 1.03 | × 2.64 |" "| 0.98 | 1.34 | × 3.44 |" "| 1.18 | 1.65 | × 4.23 |" "gradient of 1.60 (m/s²)/N and meets the force axis at 0.14 N" "1 ÷ 1.60 = 0.625 kg" */ -}}
+<style>
+.pv-nx{--n1:#1F6FB2;--nfit:#C0186A;--npull:#C2410C;--nfr:#0F766E;--nodd:#7B3FBF}
+html.dark .pv-nx{--n1:#8CBDEB;--nfit:#F39AC4;--npull:#F3A35A;--nfr:#5FD0C0;--nodd:#C4A3F0}
+.pv-nx-fit{fill:none;stroke:var(--nfit);stroke-width:3.2;stroke-linecap:round}
+.pv-nx-prop{fill:none;stroke:var(--pv-muted);stroke-width:1.8;stroke-dasharray:6 5}
+.pv-nx-pt{fill:var(--n1);stroke:var(--pv-paper);stroke-width:2}
+.pv-nx-odd{fill:var(--pv-paper);stroke:var(--nodd);stroke-width:2.4}.pv-nx-ring{fill:none;stroke:var(--nodd);stroke-width:1.8;stroke-dasharray:4 3}
+.pv-nx-lab{font-size:11.5px;font-weight:800}
+.pv-nx-chip rect{stroke:none}.pv-nx-chip text{font-size:12px;font-weight:700;fill:#fff}
+html.dark .pv-nx-chip text{fill:#0f172a}
+.pv.is-armed .pv-nx-fit{animation:pvFadeIn .9s ease-out 1s both}
+.pv.is-armed .pv-nx-car{animation:pvNxGo 1.6s ease-in 0s 1 both}
+@keyframes pvNxGo{from{transform:translateX(-14px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.pv.is-armed .pv-nx-car,.pv.is-armed .pv-nx-fit{animation:none}}
+.pk--newton-exam{--pk-c:#1F6FB2;--pk-c2:#C0186A;--pk-w:#E3EEF9}
+html.dark .pk--newton-exam{--pk-c:#8CBDEB;--pk-c2:#F39AC4;--pk-w:rgba(140,189,235,.14)}
+</style>
+<div class="pv pv-nx" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-nx-t pv-nx-d">
+    <title id="pv-nx-t">A straight line that misses the origin</title>
+    <desc id="pv-nx-d">A trolley on a flat runway is pulled forwards by hanging masses while friction acts backwards. On a graph of acceleration against pulling force, Amara's five means, from 0.390 m/s² at 0.39 N to 1.65 m/s² at 1.18 N, lie on a straight line that meets the force axis at 0.14 N, not at the origin. The gradient of 1.60 gives a total mass of 0.625 kg. A dashed line shows what direct proportion would look like. The anomaly, 0.84 m/s² at 0.78 N, is ringed below the line.</desc>
+    <text class="pv-small pv-strong" x="16" y="36">flat runway</text>
+    <line x1="14" x2="138" y1="104" y2="104" stroke="var(--pv-ink)" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="145" cy="98" r="7" fill="none" stroke="var(--pv-ink)" stroke-width="2.6"/>
+    <path d="M100 82H145M152 98V126" fill="none" stroke="var(--pv-ink)" stroke-width="1.8"/>
+    <g fill="#D4A017" stroke="#7a5c08" stroke-width="0.9"><rect x="142" y="126" width="20" height="7" rx="2"/><rect x="142" y="134" width="20" height="7" rx="2"/><rect x="142" y="142" width="20" height="7" rx="2"/><rect x="142" y="150" width="20" height="7" rx="2"/></g>
+    <g class="pv-nx-car">
+      <rect x="66" y="56" width="22" height="15" rx="2" fill="var(--pv-ink)"/>
+      <rect x="50" y="72" width="50" height="20" rx="5" fill="var(--n1)"/>
+      <circle cx="61" cy="96" r="6" fill="var(--pv-ink)"/><circle cx="89" cy="96" r="6" fill="var(--pv-ink)"/>
+    </g>
+    <g class="pv-a" style="--d:0.5s"><path d="M102 66H128" stroke="var(--npull)" stroke-width="4.5" stroke-linecap="round"/><path d="M139 66l-12 -7v14z" fill="var(--npull)"/><text class="pv-nx-lab" x="122" y="54" text-anchor="middle" fill="var(--npull)">pull</text></g>
+    <g class="pv-a" style="--d:0.8s"><path d="M46 84H36" stroke="var(--nfr)" stroke-width="4.5" stroke-linecap="round"/><path d="M26 84l12 -7v14z" fill="var(--nfr)"/><text class="pv-nx-lab" x="9" y="68" fill="var(--nfr)">friction</text></g>
+    <g class="pv-nx-chip pv-a" style="--d:1.9s"><rect x="14" y="180" width="150" height="42" rx="14" fill="var(--nfit)"/><text x="89" y="197" text-anchor="middle">gradient 1.60</text><text x="89" y="213" text-anchor="middle">mass = 0.625 kg</text></g>
+    <g class="pv-nx-chip pv-a" style="--d:2.2s"><rect x="14" y="230" width="150" height="42" rx="14" fill="var(--nfr)"/><text x="89" y="247" text-anchor="middle">meets axis at 0.14 N</text><text x="89" y="263" text-anchor="middle">= friction</text></g>
+<g class="pv-grid">
+<line x1="198" x2="384" y1="236.0" y2="236.0"/>
+<line x1="198" x2="384" y1="189.0" y2="189.0"/>
+<line x1="198" x2="384" y1="142.0" y2="142.0"/>
+<line x1="198" x2="384" y1="95.0" y2="95.0"/>
+<line x1="257.2" x2="257.2" y1="236" y2="66"/>
+<line x1="316.4" x2="316.4" y1="236" y2="66"/>
+<line x1="375.6" x2="375.6" y1="236" y2="66"/>
+</g><g class="pv-ax">
+<text x="192" y="240.0" text-anchor="end">0</text>
+<text x="192" y="193.0" text-anchor="end">0.5</text>
+<text x="192" y="146.0" text-anchor="end">1.0</text>
+<text x="192" y="99.0" text-anchor="end">1.5</text>
+<text x="257.2" y="253" text-anchor="middle">0.4</text>
+<text x="316.4" y="253" text-anchor="middle">0.8</text>
+<text x="375.6" y="253" text-anchor="middle">1.2</text>
+</g>
+<line class="pv-axis" x1="198" x2="384" y1="236" y2="236"/>
+<line class="pv-axis" x1="198" x2="198" y1="236" y2="66"/>
+<text class="pv-small pv-muted" style="font-size:12px" x="291" y="272" text-anchor="middle">pulling force (N)</text>
+<text class="pv-small pv-muted" style="font-size:12px" x="172" y="54">acceleration (m/s²)</text>
+<path class="pv-nx-prop pv-a" style="--d:1.5s" d="M198 236L378.6 121.3"/>
+<text class="pv-small pv-muted pv-a" style="--d:1.6s;font-size:11px" x="324" y="208" text-anchor="middle">dashed: proportional</text>
+<path class="pv-nx-fit" d="M219.4 236L378.6 74.0"/>
+<circle class="pv-nx-pt pv-a pv-pop" style="--d:0.30s" cx="255.7" cy="199.3" r="5"/>
+<circle class="pv-nx-pt pv-a pv-pop" style="--d:0.45s" cx="285.3" cy="169.3" r="5"/>
+<circle class="pv-nx-pt pv-a pv-pop" style="--d:0.60s" cx="313.4" cy="139.2" r="5"/>
+<circle class="pv-nx-pt pv-a pv-pop" style="--d:0.75s" cx="343.0" cy="110.0" r="5"/>
+<circle class="pv-nx-pt pv-a pv-pop" style="--d:0.90s" cx="372.6" cy="80.9" r="5"/>
+<g class="pv-a pv-pop" style="--d:1.8s"><circle class="pv-nx-odd" cx="313.4" cy="157.0" r="4.5"/><circle class="pv-nx-ring" cx="313.4" cy="157.0" r="9.5"/></g>
+<text class="pv-nx-lab pv-a" style="--d:1.9s;fill:var(--nodd)" x="328.0" y="168.0">anomaly</text>
+<circle class="pv-a pv-pop" style="--d:2.2s" cx="219.4" cy="236" r="5.5" fill="var(--nfr)" stroke="var(--pv-paper)" stroke-width="2"/>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the trolley animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

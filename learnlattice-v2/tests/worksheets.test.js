@@ -260,11 +260,19 @@ SKILL_KB['density.js'] = 22; // draws a balance, cuboids, measuring cylinders an
 // probes, rounds to stated decimal places or significant figures, and reads standard form and twelve units itself;
 // tests/worksheets-space-scale.test.js holds it to 32 KB too.
 SKILL_KB['space-scale.js'] = 32;
+// energy.js (Grades 9–10) has sixteen kinds of question, each with its own picture (moving things, heights, pushes, Sankey
+// diagrams and efficiency chains to scale, heating, falling, a roller coaster), and reads its own units;
+// tests/worksheets-energy.test.js holds it to 36.8 KB, inside the 110 KB script budget
+// of the online page.
+SKILL_KB['energy.js'] = 37;
 SKILL_KB['electricity.js'] = 28; // draws series and parallel circuits and rating plates, six kinds of question per level, reads its own units (tests/worksheets-electricity.test.js)
 // quadratics.js (Grades 9–10) has eleven kinds of question (factorising, the formula, rearranging, completing the square,
 // turning points, surds, the discriminant, four word problems), draws an area model and a parabola for each, and reads
 // roots, surds with ±, coordinates and completed squares; tests/worksheets-quadratics.test.js holds it to 36 KB too.
 SKILL_KB['quadratics.js'] = 36;
+// forces.js (science, Grades 9–10) has seventeen kinds of question over three levels, draws force diagrams, velocity–time graphs
+// and collisions to scale, and reads units and directions itself; tests/worksheets-forces.test.js holds it to 37 KB (37.7 kB) too.
+SKILL_KB['forces.js'] = 37;
 // trigonometry.js covers three topics (SOH CAH TOA with contexts, sine and cosine rules, bearings and the ambiguous case),
 // each drawn to scale, and places every label of a bearings figure clear of the others (side lengths slide along their
 // side, bearing labels move along their arc); tests/worksheets-trigonometry.test.js holds it to 34 KB.
@@ -294,6 +302,14 @@ SKILL_KB['percentage-change.js'] = 26;
 // and best-buy bars, and reads formulas (y = 36/x^2), multipliers (÷ 9) and words; tests/worksheets-proportion.test.js
 // holds it to 30 KB.
 SKILL_KB['proportion.js'] = 30;
+// moles.js (Grades 9–10) has 20 kinds of question (Mr, moles, particles, concentration, gas volumes, reacting masses, limiting
+// reactant, yield, empirical formula), 21 balanced equations and the names of about 55 substances, draws balances, flasks and
+// gas syringes, and reads units, standard form and formulae; tests/worksheets-moles.test.js holds it to 37 KB too.
+SKILL_KB['moles.js'] = 37;
+// waves.js (science, Grades 8–10) has seventeen kinds of question over three levels, draws graphs to scale, waves, sound as
+// compressions, echoes, the electromagnetic spectrum, unit ladders and rays at true angles, and reads standard form and
+// units itself; tests/worksheets-waves.test.js holds it to 37 KB (the page's 110 KB JS budget leaves no more).
+SKILL_KB['waves.js'] = 37;
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);

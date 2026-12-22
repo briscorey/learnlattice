@@ -1,5 +1,5 @@
 ---
-title: "Reading Every Baby's Genome: MYP Criterion D (Grade 9)"
+title: "Reading Every Baby's Genome: MYP Criterion D (Grades 9–10)"
 date: 2026-12-09
 description: "MYP Sciences Criterion D summative: students cross pea plants in the virtual inheritance lab, then use NHS England and Cystic Fibrosis Trust information to discuss whether every newborn's genome should be sequenced. Year 3 rubric, annotated samples and Word pack."
 hook: "The heel prick test checks newborns for nine conditions. Reading a baby's whole genome could find over 200. Should every baby's genome be read, and who decides?"
@@ -8,7 +8,9 @@ subjects:
   - "Science"
 year_levels:
   - "Grade 9"
+  - "Grade 10"
   - "MYP Year 4"
+  - "MYP Year 5"
 resource_types:
   - "Summative Task"
 tags:
@@ -30,7 +32,7 @@ statement_of_inquiry: "Understanding how alleles are inherited lets us test for 
 difficulty: "meeting"
 duration: "2 lessons"
 seo_title: "Reading Every Baby's Genome: MYP Science Criterion D Task | LearnLattice"
-seo_description: "Free MYP Sciences Criterion D task (Grade 9): inheritance, cystic fibrosis and newborn genome sequencing ethics. Year 3 rubric with task-specific bands, annotated samples, virtual lab and Word pack."
+seo_description: "Free MYP Sciences Criterion D task (Grades 9–10): inheritance, cystic fibrosis and newborn genome sequencing ethics. Year 3 rubric with task-specific bands, annotated samples, virtual lab and Word pack."
 task_bank: "science-bc"
 bank_criterion: "D"
 lab: "/labs/inheritance/"

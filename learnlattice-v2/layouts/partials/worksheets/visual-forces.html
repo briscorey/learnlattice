@@ -1,0 +1,68 @@
+{{- /* worksheets/visual-forces.html: the animated diagram at the top of the forces page. A 2 kg trolley pulled with 8 N
+   against 2 N of friction (arrows 10 px per newton); resultant 8 − 2 = 6 N to the right; a = F ÷ m = 6 ÷ 2 = 3 m/s²;
+   then the trolley, at 3 m/s, hits a 1 kg trolley at rest and they stick: 2 × 3 = 6 kg m/s, 6 ÷ (2 + 1) = 2 m/s. Four
+   steps, about 5 s. Inline SVG + CSS (static/css/ws-forces.css) + a few lines of JS, no libraries. Plays once when it
+   scrolls into view, then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished
+   frame. */ -}}
+<figure class="wfh ws-vis" id="wfh" data-step="3" aria-labelledby="wfh-t">
+  <figcaption class="wfh-head"><span class="wfh-kind">Forces</span><b id="wfh-t">Resultant force, then a = F ÷ m</b></figcaption>
+  <svg class="wfh-svg" viewBox="0 0 400 252" role="img" aria-labelledby="wfh-alt">
+    <title id="wfh-alt">A 2 kg trolley is pulled to the right with 8 N against 2 N of friction. The resultant force is 6 N to the right, so the acceleration is 6 ÷ 2 = 3 m/s². Below, the same trolley moving at 3 m/s hits a 1 kg trolley at rest. They stick together and move at 2 m/s, because the total momentum stays 6 kg m/s.</title>
+    <g aria-hidden="true">
+    <line class="wfh-tk" x1="20" y1="110" x2="380" y2="110"/>
+    <rect class="wfh-ca" x="120" y="66" width="84" height="30" rx="6"/><circle class="wfh-w" cx="140" cy="101" r="8"/><circle class="wfh-w" cx="184" cy="101" r="8"/>
+    <text class="wfh-t wfh-on" x="162" y="87">2 kg</text>
+    <path class="wfh-l wfh-F" d="M206 81H274"/><path class="wfh-h wfh-F" d="M286 81l-13-8v16z"/><text class="wfh-t wfh-F" x="310" y="86" style="text-anchor:start">pull 8 N</text>
+    <path class="wfh-l wfh-D" d="M118 81H109"/><path class="wfh-h wfh-D" d="M98 81l12-8v16z"/><text class="wfh-t wfh-D" x="90" y="78" style="text-anchor:end">friction</text><text class="wfh-t wfh-D" x="90" y="96" style="text-anchor:end">2 N</text>
+    <g data-at="1"><g class="wfh-go"><path class="wfh-l wfh-R" d="M132 50H180"/><path class="wfh-h wfh-R" d="M192 50l-13-8v16z"/></g><text class="wfh-t wfh-R" x="162" y="34">resultant 6 N</text></g>
+    <text class="wfh-t wfh-A" data-at="2" x="318" y="34">a = 6 ÷ 2 = 3 m/s²</text>
+    <path class="wfh-l wfh-A" data-at="2" d="M286 48H340"/><path class="wfh-h wfh-A" data-at="2" d="M352 48l-13-8v16z"/>
+    <g data-at="3">
+      <line class="wfh-tk" x1="20" y1="222" x2="380" y2="222"/>
+      <rect class="wfh-ca" x="36" y="184" width="62" height="24" rx="5"/><circle class="wfh-w" cx="50" cy="214" r="7"/><circle class="wfh-w" cx="84" cy="214" r="7"/><text class="wfh-t wfh-on" x="67" y="201">2 kg</text>
+      <rect class="wfh-cb" x="140" y="184" width="44" height="24" rx="5"/><circle class="wfh-w" cx="151" cy="214" r="6"/><circle class="wfh-w" cx="173" cy="214" r="6"/><text class="wfh-t wfh-on" x="162" y="201">1 kg</text>
+      <path class="wfh-l wfh-D" d="M44 170H86"/><path class="wfh-h wfh-D" d="M98 170l-13-8v16z"/><text class="wfh-t wfh-D" x="68" y="155">3 m/s</text><text class="wfh-t" x="162" y="172">at rest</text>
+      <text class="wfh-t" x="216" y="203" style="font-size:22px">→</text>
+      <g class="wfh-go"><rect class="wfh-ca" x="252" y="184" width="62" height="24" rx="5"/><circle class="wfh-w" cx="266" cy="214" r="7"/><circle class="wfh-w" cx="300" cy="214" r="7"/><rect class="wfh-cb" x="316" y="184" width="44" height="24" rx="5"/><circle class="wfh-w" cx="327" cy="214" r="6"/><circle class="wfh-w" cx="349" cy="214" r="6"/><text class="wfh-t wfh-on" x="283" y="201">2 kg</text><text class="wfh-t wfh-on" x="338" y="201">1 kg</text>
+      <path class="wfh-l wfh-D" d="M286 170H312"/><path class="wfh-h wfh-D" d="M322 170l-13-8v16z"/></g><text class="wfh-t wfh-D" x="306" y="155">2 m/s</text>
+      <text class="wfh-t wfh-R" x="200" y="246">momentum: 2 × 3 = 6 kg m/s = 3 × 2</text>
+    </g>
+    </g>
+  </svg>
+  <p class="wfh-cap" aria-live="polite">
+    <span data-cap="0"><b class="wfh-k wfh-F">forces</b> A 2 kg trolley: a pull of 8 N to the right, friction of 2 N to the left. The arrows are to scale.</span>
+    <span data-cap="1"><b class="wfh-k wfh-R">resultant</b> Opposite directions, so subtract: 8 N − 2 N = 6 N to the right.</span>
+    <span data-cap="2"><b class="wfh-k wfh-A">acceleration</b> a = F ÷ m = 6 N ÷ 2 kg = 3 m/s², in the direction of the resultant force.</span>
+    <span data-cap="3"><b class="wfh-k wfh-R">momentum</b> At 3 m/s it hits a 1 kg trolley and they stick. The total momentum stays 6 kg m/s, so 6 ÷ 3 = 2 m/s.</span>
+  </p>
+  <div class="wfh-btns" hidden>
+    <button type="button" class="wfh-btn" data-wfh-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wfh-btn" data-wfh-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wfh-btn wfh-btn--go" data-wfh-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wfh');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wfh-nt');show(0);void f.offsetWidth;f.classList.remove('wfh-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1500:1000);})();}
+  f.classList.add('wfh-js');f.querySelector('.wfh-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wfh-play]').addEventListener('click',play);
+  f.querySelector('[data-wfh-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wfh-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

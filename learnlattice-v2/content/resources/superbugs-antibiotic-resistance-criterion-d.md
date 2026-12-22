@@ -1,5 +1,5 @@
 ---
-title: "Superbugs: MYP Criterion D (Grades 8–9)"
+title: "Superbugs: MYP Criterion D (Grades 8–10)"
 date: 2026-12-09
 description: "MYP Sciences Criterion D summative: students watch natural selection in the virtual peppered-moth lab, then use the GRAM studies in The Lancet to advise a health board on slowing antibiotic resistance. Year 3 rubric, annotated samples and Word pack."
 hook: "Resistant bacteria directly killed 1.27 million people in 2019, more than HIV or malaria. The health board can fund one plan to slow resistance down. Which one, and why?"
@@ -9,8 +9,10 @@ subjects:
 year_levels:
   - "Grade 8"
   - "Grade 9"
+  - "Grade 10"
   - "MYP Year 3"
   - "MYP Year 4"
+  - "MYP Year 5"
 resource_types:
   - "Summative Task"
 tags:
@@ -32,7 +34,7 @@ statement_of_inquiry: "Natural selection explains how bacteria become resistant 
 difficulty: "meeting"
 duration: "2 lessons"
 seo_title: "Superbugs: MYP Science Criterion D Task on Antibiotic Resistance | LearnLattice"
-seo_description: "Free MYP Sciences Criterion D task (Grades 8–9): natural selection, antibiotic resistance and real GRAM data from The Lancet. Year 3 rubric, annotated samples, virtual lab and Word pack."
+seo_description: "Free MYP Sciences Criterion D task (Grades 8–10): natural selection, antibiotic resistance and real GRAM data from The Lancet. Year 3 rubric, annotated samples, virtual lab and Word pack."
 task_bank: "science-bc"
 bank_criterion: "D"
 lab: "/labs/natural-selection/"

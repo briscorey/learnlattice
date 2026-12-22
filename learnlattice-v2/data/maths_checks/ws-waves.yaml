@@ -1,0 +1,91 @@
+# Worked examples on the wave calculations generator page. The generated questions are checked by
+# tests/worksheets-waves.test.js; these pin the page text.
+- page: worksheets/science/physics/waves
+  what: "Example 1: crests at 0.5 m and 2.5 m, λ = 2 m; the slip 2 × 6 = 12 cm"
+  compute: "2.5 - 0.5 if 2 * 6 == 12 else 0"
+  fmt: ".0f"
+  expect: "2"
+  contains: ["2.5 − 0.5 = **2 m**", "**Common mistake:** an amplitude of 12 cm"]
+- page: worksheets/science/physics/waves
+  what: "Example 2: 4 ms = 0.004 s, f = 1 ÷ 0.004 = 250 Hz; the slip 1 ÷ 4 = 0.25"
+  compute: "1 / (4 / 1000) if 1 / 4 == 0.25 else 0"
+  fmt: ".0f"
+  expect: "250"
+  contains: ["4 ms ÷ 1000 = 0.004 s", "1 ÷ 0.004 s = **250 Hz**", "**Common mistake:** 0.25 Hz. That is 1 ÷ 4"]
+- page: worksheets/science/physics/waves
+  what: "Example 3: 680 × 0.5 = 340 m/s"
+  compute: "680 * 0.5"
+  fmt: ".0f"
+  expect: "340"
+  contains: ["v = f × λ = 680 × 0.5 = **340 m/s**"]
+- page: worksheets/science/physics/waves
+  what: "Example 3: 10 × 0.025 = 0.25 m/s; the slip 10 × 2.5 = 25"
+  compute: "10 * 2.5 / 100 if 10 * 2.5 == 25 else 0"
+  fmt: ".2f"
+  expect: "0.25"
+  contains: ["2.5 cm ÷ 100 = 0.025 m, so v = 10 × 0.025 = **0.25 m/s**", "**Common mistake:** 25 m/s"]
+- page: worksheets/science/physics/waves
+  what: "Example 4: 3.00 × 10⁸ ÷ 9.35 × 10⁷ = 3.2085… ≈ 3.21 m"
+  compute: "3.00e8 / 93.5e6"
+  fmt: ".2f"
+  expect: "3.21"
+  contains: ["93.5 MHz × 10⁶ = 9.35 × 10⁷ Hz", "3.00 × 10⁸ ÷ (9.35 × 10⁷) = 3.2085… m ≈ **3.21 m** (3 s.f.)"]
+- page: worksheets/science/physics/waves
+  what: "Example 4: unrounded, cut to 5 s.f."
+  compute: "math.floor(3.00e8 / 93.5e6 * 1e4) / 1e4"
+  fmt: ".4f"
+  expect: "3.2085"
+- page: worksheets/science/physics/waves
+  what: "Example 5: 1500 ÷ 0.0005 = 3 000 000 Hz = 3 MHz"
+  compute: "1500 / (0.5 / 1000) / 1e6"
+  fmt: ".0f"
+  expect: "3"
+  contains: ["0.5 mm ÷ 1000 = 0.0005 m", "1500 ÷ 0.0005 = 3 000 000 Hz", "3 000 000 Hz ÷ 10⁶ = **3 MHz**"]
+- page: worksheets/science/physics/waves
+  what: "Example 6: 1500 × 0.8 = 1200 m, ÷ 2 = 600 m"
+  compute: "1500 * 0.8 / 2 if 1500 * 0.8 == 1200 else 0"
+  fmt: ".0f"
+  expect: "600"
+  contains: ["1500 m/s × 0.8 s = 1200 m", "1200 m ÷ 2 = **600 m**", "**Common mistake:** 1200 m"]
+- page: worksheets/science/physics/waves
+  what: "Example 7: 250 nm lies between 10 nm and 400 nm"
+  compute: "250 if 10 < 250 < 400 else 0"
+  fmt: ".0f"
+  expect: "250"
+  contains: ["| Ultraviolet | 10 nm to 400 nm |", "250 nm is between 10 nm and 400 nm, so it is **ultraviolet**"]
+- page: worksheets/science/physics/waves
+  what: "Example 8: 3.00 × 10⁸ ÷ 5.2 × 10⁻⁷ = 5.7692… × 10¹⁴ ≈ 5.77 × 10¹⁴ Hz"
+  compute: "3.00e8 / 520e-9 / 1e14"
+  fmt: ".2f"
+  expect: "5.77"
+  contains: ["520 nm × 10⁻⁹ = 5.2 × 10⁻⁷ m", "= 5.7692… × 10¹⁴ Hz ≈ **5.77 × 10¹⁴ Hz** (3 s.f.)"]
+- page: worksheets/science/physics/waves
+  what: "Example 9: 550 × 2.26 ÷ 3.00 = 414.33… ≈ 414 nm; the slip 550 × 3.00 ÷ 2.26 ≈ 730"
+  compute: "550 * 2.26 / 3.00 if round(550 * 3.00 / 2.26) == 730 else 0"
+  fmt: ".0f"
+  expect: "414"
+  contains: ["= 414.33… nm ≈ **414 nm** (3 s.f.)", "**Common mistake:** 730 nm"]
+- page: worksheets/science/physics/waves
+  what: "Example 10: diamond 3.00 ÷ 1.24 = 2.4193… ≈ 2.42"
+  compute: "3.00 / 1.24"
+  fmt: ".2f"
+  expect: "2.42"
+  contains: ["3.00 × 10⁸ ÷ (1.24 × 10⁸) = 2.4193… ≈ **2.42**"]
+- page: worksheets/science/physics/waves
+  what: "Example 10: sin 50° ÷ sin 30.3° = 1.5183… ≈ 1.52; the slip 50 ÷ 30.3 ≈ 1.65"
+  compute: "math.sin(math.radians(50)) / math.sin(math.radians(30.3)) if round(50 / 30.3, 2) == 1.65 else 0"
+  fmt: ".2f"
+  expect: "1.52"
+  contains: ["0.76604… ÷ 0.50452… = 1.5183… ≈ **1.52**", "**Common mistake:** 1.65 for the crown glass. That is 50 ÷ 30.3"]
+- page: worksheets/science/physics/waves
+  what: "Example 10: sin⁻¹(sin 40° ÷ 1.33) = 28.9°"
+  compute: "math.degrees(math.asin(math.sin(math.radians(40)) / 1.33))"
+  fmt: ".1f"
+  expect: "28.9"
+  contains: ["sin 40° ÷ 1.33 = 0.48329…", "≈ **28.9°** (1 d.p.)"]
+- page: worksheets/science/physics/waves
+  what: "Example 11: sin⁻¹(1 ÷ 1.52) = 41.1°"
+  compute: "math.degrees(math.asin(1 / 1.52))"
+  fmt: ".1f"
+  expect: "41.1"
+  contains: ["1 ÷ 1.52 = 0.65789…", "C = sin⁻¹(0.65789…) ≈ **41.1°** (1 d.p.)"]

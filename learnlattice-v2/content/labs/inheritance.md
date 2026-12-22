@@ -4,7 +4,7 @@ seo_title: "Inheritance Virtual Lab: Pea Plant Crosses and Punnett Squares | Lea
 description: "Cross tall and short pea plants, grow their seeds and count the offspring. Compare your ratios with a Punnett square and see why big samples matter."
 lab: "inheritance"
 weight: 35
-grades: ["Grade 9"]
+grades: ["Grade 9", "Grade 10"]
 topic: "Biology · genetics"
 criteria: ["B", "C"]
 question: "How do the genotypes of two parent pea plants affect the proportion of tall and short offspring?"
@@ -17,6 +17,7 @@ steps:
   - "Compare your percentage of tall plants with the Punnett square."
   - "Try Tt × tt and TT × tt. Which crosses never give short plants?"
   - "Why does a bigger sample get closer to the expected ratio?"
+grade10: "For Tt × Tt, work out how many tall plants you expect in 100. Find the percentage difference between your count and the expected number at 20, 100 and 200 plants. What does this say about sample size?"
 safety: "In a real garden or greenhouse, wash your hands after handling soil and wear gloves if you have cuts."
 lessons: ["/resources/adaptation-and-natural-selection-case-study"]
 assessments: ["/resources/why-do-we-look-like-our-parents"]

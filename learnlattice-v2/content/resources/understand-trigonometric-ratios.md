@@ -1,5 +1,5 @@
 ---
-title: "Trigonometric Ratios Explained (Grade 9)"
+title: "Trigonometric Ratios Explained (Grades 9–10)"
 date: 2026-01-19
 lastmod: 2026-12-06
 description: "Why does SOH CAH TOA work? An animated right triangle shows how to label the opposite, adjacent and hypotenuse from the angle, and why the ratios stay the same when the triangle grows. Then four worked examples (sides and angles), the classic mistakes and a self-check with answers."
@@ -7,7 +7,9 @@ subjects:
   - "Mathematics"
 year_levels:
   - "Grade 9"
+  - "Grade 10"
   - "MYP Year 4"
+  - "MYP Year 5"
 math_topic: "Geometry"
 resource_types:
   - "Explainer"
@@ -38,8 +40,9 @@ teacher_moves:
     description: "Make labelling H, then O, then A from the marked angle a separate step that is checked before any calculator comes out. Most wrong answers in trigonometry are labelling errors, not calculator errors."
   - title: "Degrees check first"
     description: "Start every lesson by having everyone type sin 30. Anyone who does not get 0.5 switches their calculator to degrees (DEG) before the lesson starts."
-seo_title: "Trigonometric Ratios Explained (Grade 9) | LearnLattice"
+seo_title: "Trigonometric Ratios Explained (Grades 9–10) | LearnLattice"
 seo_description: "Label opposite, adjacent and hypotenuse with an animated right triangle, see why SOH CAH TOA works, then worked examples, mistakes and a self-check."
+tier: "standard"
 ---
 
 ## The hook

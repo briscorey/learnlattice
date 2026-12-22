@@ -1,0 +1,64 @@
+{{- /* worksheets/visual-energy.html: the animated diagram at the top of the energy page. A 500 kg roller coaster car
+   starts from rest 10 m up: Ep = 500 × 9.8 × 10 = 49 000 J = 49 kJ. Half-way down (5 m) 24.5 kJ is kinetic energy, at the
+   bottom all 49 kJ is, so v = √(2 × 9.8 × 10) = 14 m/s; at the top of a 7.5 m hill Ep = 36.75 kJ, Ek = 12.25 kJ and
+   v = √(2 × 9.8 × 2.5) = 7 m/s. Two bars show the two stores, always 49 kJ in total. Four steps, about 6 s. Inline SVG +
+   CSS (static/css/ws-energy.css) + a few lines of JS, no libraries. Plays once when it scrolls into view, then Replay /
+   Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished frame. */ -}}
+<figure class="env ws-vis" id="env" data-step="3" aria-labelledby="env-t">
+  <figcaption class="env-head"><span class="env-kind">Energy</span><b id="env-t">Potential energy lost = kinetic energy gained</b></figcaption>
+  <svg class="env-svg" viewBox="0 0 400 236" role="img" aria-labelledby="env-alt">
+    <title id="env-alt">A 500 kg roller coaster car starts from rest at the top of a 10 m hill with 49 kJ of potential energy. At the bottom all 49 kJ is kinetic energy and its speed is 14 m/s. At the top of the next hill, 7.5 m high, it has 36.75 kJ of potential energy and 12.25 kJ of kinetic energy, and its speed is 7 m/s. The two bars always add up to 49 kJ.</title>
+    <g aria-hidden="true">
+    <rect class="env-sky" x="6" y="8" width="272" height="196" rx="14"/>
+    <path class="env-gr" d="M6 204h272v10a14 14 0 0 1-14 14H20a14 14 0 0 1-14-14z"/>
+    <path class="env-po" d="M34 62V204M58 62V204M88 90V204M110 132V204M212 160V204M232 106V204M262 97V204"/>
+    <path class="env-tk" d="M22 60H62C110 60 110 200 165 200C215 200 215 95 262 95H272"/>
+    <path class="env-dm" d="M20 66V198m-4-6 4 6 4-6M16 72l4-6 4 6"/><text class="env-t env-th" x="29" y="140" style="text-anchor:start">10 m</text>
+    <path class="env-dm" d="M250 102V198m-4-6 4 6 4-6M246 108l4-6 4 6"/><text class="env-t env-th" x="243" y="156" style="text-anchor:end">7.5 m</text>
+    <g class="env-cart"><rect x="-17" y="-18" width="34" height="13" rx="4"/><circle class="env-hd" cx="-7" cy="-22" r="5"/><circle class="env-hd" cx="7" cy="-22" r="5"/><circle class="env-wh" cx="-10" cy="-4" r="3.4"/><circle class="env-wh" cx="10" cy="-4" r="3.4"/></g>
+    <text class="env-t env-tv env-s env-s0" x="80" y="36" style="text-anchor:start">0 m/s</text>
+    <text class="env-t env-tv env-s env-s1" x="138" y="128" style="text-anchor:start">9.90 m/s</text>
+    <text class="env-t env-tv env-s env-s2" x="165" y="166">14 m/s</text>
+    <text class="env-t env-tv env-s env-s3" x="240" y="60">7 m/s</text>
+    <path class="env-tot" d="M290 66H394"/><text class="env-t env-sm" x="342" y="58">49 kJ in total</text>
+    <rect class="env-slot" x="298" y="66" width="36" height="138" rx="6"/><rect class="env-slot" x="350" y="66" width="36" height="138" rx="6"/>
+    <rect class="env-bar env-bp" x="298" y="66" width="36" height="138" rx="4"/><rect class="env-bar env-bk" x="350" y="66" width="36" height="138" rx="4"/>
+    <text class="env-t env-tp" x="316" y="222">E<tspan dy="4" font-size="10">p</tspan></text><text class="env-t env-te" x="368" y="222">E<tspan dy="4" font-size="10">k</tspan></text>
+    </g>
+  </svg>
+  <p class="env-cap" aria-live="polite">
+    <span data-cap="0"><b class="env-k">at the top</b> A 500 kg car, 10 m up, at rest: m × g × h = 500 × 9.8 × 10 = 49 000 J = 49 kJ of potential energy.</span>
+    <span data-cap="1"><b class="env-k env-kv">half-way down</b> At 5 m, half of it is now kinetic energy: 24.5 kJ in each bar.</span>
+    <span data-cap="2"><b class="env-k env-ke">at the bottom</b> All 49 kJ is kinetic energy: v = √(2 × 9.8 × 10) = 14 m/s.</span>
+    <span data-cap="3"><b class="env-k env-kh">next hill</b> 7.5 m up, it has lost 2.5 m of height: v = √(2 × 9.8 × 2.5) = 7 m/s. With no friction, the total stays 49 kJ.</span>
+  </p>
+  <div class="env-btns" hidden>
+    <button type="button" class="env-btn" data-env-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="env-btn" data-env-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="env-btn env-btn--go" data-env-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('env');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=n-1,timer=null,played=false,caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('env-nt');show(0);void f.offsetWidth;f.classList.remove('env-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?2000:1500);})();}
+  f.classList.add('env-js');f.querySelector('.env-btns').hidden=false;show(n-1);
+  f.querySelector('[data-env-play]').addEventListener('click',play);
+  f.querySelector('[data-env-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-env-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>
