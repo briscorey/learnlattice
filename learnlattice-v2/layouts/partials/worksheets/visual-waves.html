@@ -1,0 +1,66 @@
+{{- /* worksheets/visual-waves.html: the animated diagram at the top of the wave calculations page. A wave on a rope:
+   amplitude 10 cm (rest line to crest), wavelength 0.8 m (crest to crest), 2 waves each second, so v = f × λ =
+   2 × 0.8 = 1.6 m/s; then the electromagnetic spectrum in order, longest wavelength first, where the same rule holds
+   at 3.00 × 10⁸ m/s. Four steps, about 6 s. Inline SVG + CSS (static/css/ws-waves.css) + a few lines of JS, no
+   libraries. Plays once when it scrolls into view, then Replay / Back / Next. Without JS, and with
+   prefers-reduced-motion, it shows the finished frame. */ -}}
+<figure class="wvh ws-vis" id="wvh" data-step="3" aria-labelledby="wvh-t">
+  <figcaption class="wvh-head"><span class="wvh-kind">Waves</span><b id="wvh-t">v = f × λ</b></figcaption>
+  <svg class="wvh-svg" viewBox="0 0 400 224" role="img" aria-labelledby="wvh-alt">
+    <title id="wvh-alt">A wave on a rope. Its amplitude, from the rest line to a crest, is 10 cm. Its wavelength, from one crest to the next, is 0.8 m. Its frequency is 2 Hz, so its speed is 2 × 0.8 = 1.6 m/s. Below, the electromagnetic spectrum from the longest wavelength to the shortest: radio, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays.</title>
+    <g aria-hidden="true">
+    <clipPath id="wvh-c"><rect x="18" y="38" width="364" height="72"/></clipPath>
+    <line class="wvh-rest" x1="18" y1="74" x2="382" y2="74"/>
+    <g clip-path="url(#wvh-c)"><path class="wvh-w" d="M-220 74c21.9-37.3 38.1-37.3 60 0s38.1 37.3 60 0c21.9-37.3 38.1-37.3 60 0s38.1 37.3 60 0c21.9-37.3 38.1-37.3 60 0s38.1 37.3 60 0c21.9-37.3 38.1-37.3 60 0s38.1 37.3 60 0c21.9-37.3 38.1-37.3 60 0s38.1 37.3 60 0c21.9-37.3 38.1-37.3 60 0s38.1 37.3 60 0"/></g>
+    <g data-at="0"><path class="wvh-ar" style="stroke:var(--a)" d="M290 73V49M285 55l5-6 5 6M285 67l5 6 5-6"/><text class="wvh-t" style="fill:var(--a)" x="290" y="34">A = 10 cm</text></g>
+    <g data-at="1"><path class="wvh-ar" style="stroke:var(--l)" d="M50 34H170M57 29l-7 5 7 5M163 29l7 5-7 5"/><text class="wvh-t" style="fill:var(--l)" x="110" y="24">λ = 0.8 m</text></g>
+    <g data-at="2"><text class="wvh-t" style="fill:var(--f)" x="80" y="134">f = 2 Hz</text><text class="wvh-t" style="fill:var(--v)" x="250" y="134">v = 2 × 0.8 = 1.6 m/s</text><path class="wvh-ar" style="stroke:var(--v)" d="M338 129H376M369 124l7 5-7 5"/></g>
+    <g data-at="3">
+      <rect class="wvh-b" x="18" y="160" width="52" height="38" style="fill:#FFD8D8"/><text class="wvh-e" x="44" y="183">radio</text>
+      <rect class="wvh-b" x="70" y="160" width="52" height="38" style="fill:#FFE3C2"/><text class="wvh-e" x="96" y="176">micro-</text><text class="wvh-e" x="96" y="190">waves</text>
+      <rect class="wvh-b" x="122" y="160" width="52" height="38" style="fill:#FFC9B0"/><text class="wvh-e" x="148" y="176">infra-</text><text class="wvh-e" x="148" y="190">red</text>
+      <rect class="wvh-b" x="174" y="160" width="52" height="38" style="fill:#fff"/><rect x="175.0" y="190" width="8.4" height="7" style="fill:#E03131"/><rect x="183.3" y="190" width="8.4" height="7" style="fill:#F08C00"/><rect x="191.7" y="190" width="8.4" height="7" style="fill:#FFD43B"/><rect x="200.0" y="190" width="8.4" height="7" style="fill:#2F9E44"/><rect x="208.3" y="190" width="8.4" height="7" style="fill:#1C7ED6"/><rect x="216.7" y="190" width="8.4" height="7" style="fill:#7048E8"/><text class="wvh-e" x="200" y="180">visible</text>
+      <rect class="wvh-b" x="226" y="160" width="52" height="38" style="fill:#E5D4FA"/><text class="wvh-e" x="252" y="176">ultra-</text><text class="wvh-e" x="252" y="190">violet</text>
+      <rect class="wvh-b" x="278" y="160" width="52" height="38" style="fill:#CFE2FB"/><text class="wvh-e" x="304" y="183">X-rays</text>
+      <rect class="wvh-b" x="330" y="160" width="52" height="38" style="fill:#C6EFD6"/><text class="wvh-e" x="356" y="183">gamma</text>
+      <text class="wvh-s" x="18" y="216">long wavelength</text><text class="wvh-s" x="382" y="216" style="text-anchor:end">short wavelength</text><path class="wvh-ar" style="stroke:var(--soft);stroke-width:1.8" d="M124 212H272M266 208l6 4-6 4"/>
+    </g>
+    </g>
+  </svg>
+  <p class="wvh-cap" aria-live="polite">
+    <span data-cap="0"><b class="wvh-k">amplitude</b> From the rest line to a crest: 10 cm. Not from crest to trough.</span>
+    <span data-cap="1"><b class="wvh-k wvh-kl">wavelength</b> From one crest to the next: λ = 0.8 m.</span>
+    <span data-cap="2"><b class="wvh-k wvh-kv">speed</b> 2 waves pass each second, each 0.8 m long: v = f × λ = 2 × 0.8 = 1.6 m/s.</span>
+    <span data-cap="3"><b class="wvh-k wvh-ke">spectrum</b> v = f × λ works for light too, at 3.00 × 10<sup>8</sup> m/s in a vacuum: the shorter the wavelength, the higher the frequency.</span>
+  </p>
+  <div class="wvh-btns" hidden>
+    <button type="button" class="wvh-btn" data-wvh-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wvh-btn" data-wvh-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wvh-btn wvh-btn--go" data-wvh-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wvh');if(!f||f.wsv)return;f.wsv=1;
+  var n=4,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wvh-nt');show(0);void f.offsetWidth;f.classList.remove('wvh-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step===2?2600:1500);})();}
+  f.classList.add('wvh-js');f.querySelector('.wvh-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wvh-play]').addEventListener('click',play);
+  f.querySelector('[data-wvh-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wvh-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

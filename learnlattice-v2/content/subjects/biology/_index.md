@@ -1,8 +1,8 @@
 ---
 title: "Biology"
 seo_title: "MYP Biology Lessons and Investigations | LearnLattice"
-description: "Free MYP biology investigations and lab activities for Grades 6-9. Inquiry-based tasks covering cells, body systems, ecology, genetics and evolution, aligned to the IB MYP sciences criteria."
-seo_description: "Free MYP biology investigations and labs for Grades 6–9: cells, body systems, ecology, genetics and evolution, mapped to the MYP sciences criteria."
+description: "Free MYP biology investigations and lab activities for Grades 6-10. Inquiry-based tasks covering cells, body systems, ecology, genetics and evolution, aligned to the IB MYP sciences criteria."
+seo_description: "Free MYP biology investigations and labs for Grades 6–10: cells, body systems, ecology, genetics and evolution, mapped to the MYP sciences criteria."
 layout: "shelf-topic"
 shelf_subject: "science"
 shelf_topic: "biology"

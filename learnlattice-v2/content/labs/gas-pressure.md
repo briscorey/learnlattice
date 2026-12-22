@@ -4,7 +4,7 @@ seo_title: "Gas Pressure Virtual Lab: Boyle's Law with a Syringe | LearnLattice"
 description: "Squash the air in a sealed syringe and read the pressure gauge. Discover how pressure and volume are linked, and what happens when the air is warmer."
 lab: "gas-pressure"
 weight: 33
-grades: ["Grade 8", "Grade 9"]
+grades: ["Grade 8", "Grade 9", "Grade 10"]
 topic: "Physics · gases and pressure"
 criteria: ["B", "C"]
 question: "How does the volume of a fixed mass of air affect its pressure?"
@@ -17,6 +17,7 @@ steps:
   - "Calculate p × V for each reading. What do you notice?"
   - "Plot pressure against 1/V. What shape is the graph?"
   - "Repeat with the air at 60 °C. How does the line change?"
+grade10: "Take one reading at 60 cm³. Use p₁V₁ = p₂V₂ to predict the pressure at 20 cm³, then test it. Explain the result using how often particles hit the walls."
 safety: "Never point a syringe at anyone. Do not over-pressurise: the plunger can fly out. Take care with hot water baths."
 lessons: ["/resources/pressure-and-depth-investigation"]
 worksheet:

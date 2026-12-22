@@ -1,5 +1,5 @@
 ---
-title: "The Mathematics of Gerrymandering: MYP Criteria B, C and D (Grade 9)"
+title: "The Mathematics of Gerrymandering: MYP Criteria B, C and D (Grades 9–10)"
 date: 2025-11-24
 description: "Students use geometry (area, perimeter and compactness ratios) to investigate how drawing district boundaries can manipulate election outcomes. They calculate efficiency gaps, analyse real district maps, and evaluate whether mathematics can define political fairness."
 subjects:
@@ -7,7 +7,9 @@ subjects:
 math_topic: Geometry
 year_levels:
   - "Grade 9"
+  - "Grade 10"
   - "MYP Year 4"
+  - "MYP Year 5"
 resource_types:
   - "Investigation"
 tags:
@@ -123,7 +125,7 @@ btc_practices:
   - "Visibly Random Groups"
   - "Vertical Non-Permanent Surfaces"
   - "Thinking Tasks"
-seo_title: "The Mathematics of Gerrymandering: MYP Criteria B, C and D (Grade 9)"
+seo_title: "The Mathematics of Gerrymandering (Grades 9–10 Maths)"
 seo_description: "Students use geometry (area, perimeter and compactness ratios) to investigate how drawing district boundaries can manipulate election outcomes."
 ---
 

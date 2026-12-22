@@ -4,9 +4,9 @@
 # TONES in tools/gen_covers.py), and either `spot` (an illustration in art/spots/) or `icons` (1-3 sprite ids).
 # After editing: python3 tools/gen_og.py (CI runs --check).
 cards:
-  - {path: "/", file: home, kicker: "free for every MYP teacher", title: "Maths and science lessons, labs and worksheets for Grades 6 to 9", subject: science, icons: [flask, compass, graph]}
+  - {path: "/", file: home, kicker: "free for every MYP teacher", title: "Maths and science lessons, labs and worksheets for Grades 6 to 10", subject: science, icons: [flask, compass, graph]}
   - {path: "/subjects/", file: subjects, kicker: "browse by subject", title: "MYP Maths and Science, subject by subject", subject: maths, icons: [books, atom, ruler]}
-  - {path: "/subjects/mathematics/", file: mathematics, kicker: "MYP Mathematics", title: "Lessons, investigations and practice for Grades 6 to 9", subject: maths, spot: mathematics}
+  - {path: "/subjects/mathematics/", file: mathematics, kicker: "MYP Mathematics", title: "Lessons, investigations and practice for Grades 6 to 10", subject: maths, spot: mathematics}
   - {path: "/subjects/science/", file: science, kicker: "MYP Sciences", title: "Science lessons and investigations that work first time", subject: chemistry, spot: chemistry}
   - {path: "/worksheets/", file: worksheets, kicker: "new questions every click", title: "Free maths worksheet generators with answer keys", subject: maths, icons: [note, abacus, pen]}
   - {path: "/worksheets/algebra/", prefix: true, file: worksheets-algebra, kicker: "worksheet generators", title: "Algebra worksheets with worked solutions", subject: algebra, icons: [puzzle, abacus, pen]}

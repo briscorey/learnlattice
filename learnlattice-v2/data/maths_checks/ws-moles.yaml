@@ -1,0 +1,74 @@
+# Worked examples on the moles generator page. The generated questions are checked by tests/worksheets-moles.test.js;
+# these pin the page text.
+- page: worksheets/science/chemistry/moles
+  what: "Example 1: Ca(OH)2 = 40 + 2 × 16 + 2 × 1 = 74; the slip 40 + 16 + 2 = 58"
+  compute: "40 + 2 * 16 + 2 * 1 if 40 + 16 + 2 == 58 else 0"
+  fmt: ".0f"
+  expect: "74"
+  contains: ["M<sub>r</sub> = 40 + 32 + 2 = **74**", "**Common mistake:** 58. That is 40 + 16 + 2"]
+- page: worksheets/science/chemistry/moles
+  what: "Example 2: 8 g NaOH ÷ 40 = 0.2 mol; the slip 40 ÷ 8 = 5"
+  compute: "8 / (23 + 16 + 1) if 40 / 8 == 5 else 0"
+  fmt: ".1f"
+  expect: "0.2"
+  contains: ["M = 23 + 16 + 1 = 40 g/mol", "8 ÷ 40 = **0.2 mol**", "**Common mistake:** 5 mol"]
+- page: worksheets/science/chemistry/moles
+  what: "Example 2: 0.25 mol CaCO3 × 100 = 25 g"
+  compute: "0.25 * (40 + 12 + 3 * 16)"
+  fmt: ".0f"
+  expect: "25"
+  contains: ["40 + 12 + 3 × 16 = 100 g/mol", "0.25 × 100 = **25 g**"]
+- page: worksheets/science/chemistry/moles
+  what: "Example 3: 0.5 × 6.02 = 3.01 (× 10^23)"
+  compute: "0.5 * 6.02"
+  fmt: ".2f"
+  expect: "3.01"
+  contains: ["0.5 × 6.02 × 10²³ = **3.01 × 10²³ molecules**"]
+- page: worksheets/science/chemistry/moles
+  what: "Example 4: 0.05 ÷ 0.25 = 0.2 mol/dm³; the slip 0.05 ÷ 250 = 0.0002"
+  compute: "0.05 / (250 / 1000) if round(0.05 / 250, 9) == 0.0002 else 0"
+  fmt: ".1f"
+  expect: "0.2"
+  contains: ["250 cm³ ÷ 1000 = 0.25 dm³", "0.05 ÷ 0.25 = **0.2 mol/dm³**", "**Common mistake:** 0.0002"]
+- page: worksheets/science/chemistry/moles
+  what: "Example 5: N in NH4NO3 = 28 ÷ 80 = 35%; the slip 14 ÷ 80 = 17.5%"
+  compute: "100 * 2 * 14 / (2 * 14 + 4 * 1 + 3 * 16) if 100 * 14 / 80 == 17.5 else 0"
+  fmt: ".0f"
+  expect: "35"
+  contains: ["2 × 14 + 4 × 1 + 3 × 16 = 80 g/mol", "28 ÷ 80 × 100 = **35%**", "**Common mistake:** 17.5%"]
+- page: worksheets/science/chemistry/moles
+  what: "Example 6: 11 g CO2 = 0.25 mol = 6 dm³"
+  compute: "11 / (12 + 2 * 16) * 24"
+  fmt: ".0f"
+  expect: "6"
+  contains: ["n = 11 ÷ 44 = 0.25 mol", "0.25 × 24 = **6 dm³**"]
+- page: worksheets/science/chemistry/moles
+  what: "Example 7: 80 g Fe2O3 = 0.5 mol, 1 mol Fe = 56 g; the slip 0.5 × 56 = 28"
+  compute: "80 / (2 * 56 + 3 * 16) * 2 * 56 if 0.5 * 56 == 28 else 0"
+  fmt: ".0f"
+  expect: "56"
+  contains: ["2 × 56 + 3 × 16 = 160 g/mol", "n = 80 ÷ 160 = 0.5 mol", "1 × 56 = **56 g**", "**Common mistake:** 28 g"]
+- page: worksheets/science/chemistry/moles
+  what: "Example 8: Fe 0.2 mol limits S 0.3 mol, 0.2 × 88 = 17.6 g; the slip 11.2 + 9.6 = 20.8"
+  compute: "min(11.2 / 56, 9.6 / 32) * (56 + 32) if round(11.2 + 9.6, 9) == 20.8 else 0"
+  fmt: ".1f"
+  expect: "17.6"
+  contains: ["11.2 ÷ 56 = 0.2 mol", "9.6 ÷ 32 = 0.3 mol", "0.2 × 88 = **17.6 g**", "**Common mistake:** 20.8 g"]
+- page: worksheets/science/chemistry/moles
+  what: "Example 9: 10.5 ÷ 14 = 75%; the slip 10.5 ÷ 25 = 42%"
+  compute: "10.5 / (25 / 100 * 56) * 100 if round(10.5 / 25 * 100, 9) == 42 else 0"
+  fmt: ".0f"
+  expect: "75"
+  contains: ["0.25 × 56 = 14 g", "10.5 ÷ 14 × 100 = **75%**", "**Common mistake:** 42%"]
+- page: worksheets/science/chemistry/moles
+  what: "Example 10: Fe 0.2, O 0.3, ratio 1.5"
+  compute: "(4.8 / 16) / (11.2 / 56)"
+  fmt: ".1f"
+  expect: "1.5"
+  contains: ["Fe 11.2 ÷ 56 = 0.2, O 4.8 ÷ 16 = 0.3", "O 0.3 ÷ 0.2 = 1.5", "The empirical formula is **Fe₂O₃**"]
+- page: worksheets/science/chemistry/moles
+  what: "Teaching tip: 0.1 mol of NaCl is 5.85 g and of NaHCO3 8.4 g"
+  compute: "0.1 * (23 + 35.5) if round(0.1 * (23 + 1 + 12 + 48), 9) == 8.4 else 0"
+  fmt: ".2f"
+  expect: "5.85"
+  contains: ["5.85 g of table salt and 8.4 g of baking soda"]

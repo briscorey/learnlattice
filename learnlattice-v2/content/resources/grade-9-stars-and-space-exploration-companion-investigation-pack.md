@@ -1,5 +1,5 @@
 ---
-title: "Bright or Near? The Inverse Square Law of Starlight (Grade 9)"
+title: "Bright or Near? The Inverse Square Law of Starlight (Grades 9–10)"
 date: 2025-10-27
 description: "A dim star might be weak or simply far away. Students measure how the brightness of a lamp falls with distance using a light meter, discover the inverse square law, and use it to compare stars."
 hook: "Two stars look equally bright in the night sky. One could be a feeble star close by, the other a giant far away. How can astronomers tell which is which?"
@@ -8,7 +8,9 @@ subjects:
   - "Science"
 year_levels:
   - "Grade 9"
+  - "Grade 10"
   - "MYP Year 4"
+  - "MYP Year 5"
 difficulty: "exceeding"
 duration: "1–2 lessons"
 resource_types:
@@ -31,8 +33,8 @@ related_concepts:
 global-contexts:
   - "Orientation in Space and Time"
 statement_of_inquiry: "Observing patterns in the cosmos reveals relationships that connect local and universal phenomena: the same law that dims a lamp across a room dims a star across light years."
-seo_title: "Inverse Square Law of Starlight: Grade 9 Light Meter Lab"
-seo_description: "Students measure lamp brightness at different distances with a light meter, find the inverse square law and apply it to stars. Free MYP Grade 9 investigation."
+seo_title: "Inverse Square Law of Starlight: Grades 9–10 Light Meter Lab"
+seo_description: "Students measure lamp brightness at different distances with a light meter, find the inverse square law and apply it to stars. Free MYP Grades 9–10 investigation."
 teacher_moves:
   - title: "Predict halving"
     description: "Ask: if you move the light meter twice as far away, what happens to the reading? Most students say it halves. The data shows it falls to about a quarter, and that surprise motivates the explanation."
@@ -108,6 +110,7 @@ differentiated:
   meeting: "Calculate brightness × distance² for each reading and decide whether it is constant. Plot brightness against 1/d²."
   exceeding: "Apply the law to stars: if two stars look equally bright and one is 10 times further away, how many times more light must it give out? Evaluate where the lamp model differs from a real star."
 parent_summary: "Your child measured how the brightness of a lamp falls with distance and discovered that twice as far means a quarter as bright. They used this to explain how astronomers compare stars. Ask them: why can a bright star be very far away?"
+myp_sciences_course: "integrated"
 ---
 
 ## The Hook

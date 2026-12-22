@@ -1,0 +1,91 @@
+# Worked examples on the energy calculations generator page. The generated questions are checked by
+# tests/worksheets-energy.test.js; these pin the page text.
+- page: worksheets/science/physics/energy
+  what: "Example 1: 400 g = 0.4 kg, ½ × 0.4 × 20² = 80 J; the slip ½ × 0.4 × 20 = 4"
+  compute: "0.5 * 400 / 1000 * 20 ** 2 if abs(0.5 * 0.4 * 20 - 4) < 1e-9 else 0"
+  fmt: ".0f"
+  expect: "80"
+  contains: ["400 g ÷ 1000 = 0.4 kg", "½ × 0.4 × 400 = **80 J**", "**Common mistake:** 4 J. That is ½ × 0.4 × 20"]
+- page: worksheets/science/physics/energy
+  what: "Example 2: 60 × 9.8 × 15 = 8820 J; the slip 60 × 15 = 900"
+  compute: "60 * 9.8 * 15 if 60 * 15 == 900 else 0"
+  fmt: ".0f"
+  expect: "8820"
+  contains: ["60 kg × 9.8 N/kg × 15 m = **8820 J**", "**Common mistake:** 900 J. That is 60 × 15"]
+- page: worksheets/science/physics/energy
+  what: "Example 3: 3 km = 3000 m, 20 × 3000 = 60 000 J = 60 kJ"
+  compute: "20 * 3 * 1000 / 1000"
+  fmt: ".0f"
+  expect: "60"
+  contains: ["3 km × 1000 = 3000 m", "20 N × 3000 m = 60 000 J", "60 000 J ÷ 1000 = **60 kJ**"]
+- page: worksheets/science/physics/energy
+  what: "Example 4: 90 000 J ÷ 20 s = 4500 W"
+  compute: "90 * 1000 / 20"
+  fmt: ".0f"
+  expect: "4500"
+  contains: ["90 000 J ÷ 20 s = **4500 W**"]
+- page: worksheets/science/physics/energy
+  what: "Example 4: 50 × 9.8 × 4 = 1960 J, ÷ 7 s = 280 W"
+  compute: "50 * 9.8 * 4 / 7 if abs(50 * 9.8 * 4 - 1960) < 1e-9 else 0"
+  fmt: ".0f"
+  expect: "280"
+  contains: ["50 × 9.8 × 4 = 1960 J", "1960 J ÷ 7 s = **280 W**", "**Common mistake:** 1960 W for the student"]
+- page: worksheets/science/physics/energy
+  what: "Example 5: 80 ÷ 200 = 0.4 = 40%, wasted 120 J; the slip 200 ÷ 80 = 2.5"
+  compute: "80 / 200 * 100 if 200 - 80 == 120 and 200 / 80 == 2.5 else 0"
+  fmt: ".0f"
+  expect: "40"
+  contains: ["80 J ÷ 200 J = **0.4**, or 0.4 × 100 = **40%**", "200 J − 80 J = 120 J", "**Common mistake:** 2.5. That is 200 ÷ 80"]
+- page: worksheets/science/physics/energy
+  what: "Example 6: 1.5 × 4200 × 80 = 504 000 J = 504 kJ; the slip 1.5 × 4200 × 100 = 630 kJ"
+  compute: "1.5 * 4200 * (100 - 20) / 1000 if 1.5 * 4200 * 100 == 630000 else 0"
+  fmt: ".0f"
+  expect: "504"
+  contains: ["ΔT = 100 − 20 = 80 °C", "1.5 kg × 4200 × 80 °C = 504 000 J", "504 000 J ÷ 1000 = **504 kJ**", "**Common mistake:** 630 kJ. That is 1.5 × 4200 × 100"]
+- page: worksheets/science/physics/energy
+  what: "Example 7: √(2 × 240 000 ÷ 1200) = √400 = 20 m/s"
+  compute: "math.sqrt(2 * 240000 / 1200) if 2 * 240000 / 1200 == 400 else 0"
+  fmt: ".0f"
+  expect: "20"
+  contains: ["240 kJ × 1000 = 240 000 J", "√(2 × 240 000 ÷ 1200) = √400 = **20 m/s**", "**Common mistake:** 400 m/s"]
+- page: worksheets/science/physics/energy
+  what: "Example 8: height lost 25 m, √(2 × 9.8 × 25) = √490 = 22.1 m/s"
+  compute: "math.sqrt(2 * 9.8 * (40 - 15))"
+  fmt: ".1f"
+  expect: "22.1"
+  contains: ["40 m − 15 m = 25 m", "√(2 × 9.8 × 25) = √490 = 22.135… ≈ **22.1 m/s** (3 s.f.)"]
+- page: worksheets/science/physics/energy
+  what: "Example 8: √490 unrounded, cut to 5 s.f. (22.135…)"
+  compute: "math.floor(math.sqrt(490) * 1000) / 1000"
+  fmt: ".3f"
+  expect: "22.135"
+- page: worksheets/science/physics/energy
+  what: "Example 8 slip: √(2 × 9.8 × 40) = 28"
+  compute: "math.sqrt(2 * 9.8 * 40)"
+  fmt: ".0f"
+  expect: "28"
+  contains: ["**Common mistake:** 28 m/s. That is √(2 × 9.8 × 40)"]
+- page: worksheets/science/physics/energy
+  what: "Example 9: 0.5 × 0.92 × 0.4 = 0.184 = 18.4%, 184 J of 1000 J"
+  compute: "0.5 * 0.92 * 0.4 * 100"
+  fmt: ".1f"
+  expect: "18.4"
+  contains: ["0.5 × 0.92 × 0.4 = 0.184", "0.184 × 100 = **18.4%**", "Out of every 1000 J in the gas, 184 J ends up as light"]
+- page: worksheets/science/physics/energy
+  what: "Example 9 slip: the average of 50, 92 and 40"
+  compute: "(50 + 92 + 40) / 3"
+  fmt: ".1f"
+  expect: "60.7"
+  contains: ["**Common mistake:** 60.7%"]
+- page: worksheets/science/physics/energy
+  what: "Example 10: 1.2 × 4200 × 80 = 403 200 J, 0.8 × 2400 = 1920 W, 210 s = 3.5 min; the slip 168 s"
+  compute: "1.2 * 4200 * 80 / (0.8 * 2400) if abs(1.2 * 4200 * 80 - 403200) < 1e-6 and abs(403200 / 2400 - 168) < 1e-9 and 210 / 60 == 3.5 else 0"
+  fmt: ".0f"
+  expect: "210"
+  contains: ["1.2 × 4200 × 80 = 403 200 J", "0.8 × 2400 W = 1920 W", "403 200 J ÷ 1920 W = **210 s**, which is 3.5 minutes", "**Common mistake:** 168 s. That is 403 200 ÷ 2400"]
+- page: worksheets/science/physics/energy
+  what: "Example 11: (0.2 × 80 + 0.3 × 20) ÷ 0.5 = 44 °C; the slip (80 + 20) ÷ 2 = 50"
+  compute: "(0.2 * 80 + 0.3 * 20) / (0.2 + 0.3) if (80 + 20) / 2 == 50 else 0"
+  fmt: ".0f"
+  expect: "44"
+  contains: ["0.2 × (80 − T) = 0.3 × (T − 20)", "16 + 6 = 0.5 × T, so T = 22 ÷ 0.5 = **44 °C**", "**Common mistake:** 50 °C"]

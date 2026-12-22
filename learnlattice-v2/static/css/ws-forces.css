@@ -1,0 +1,124 @@
+/* Forces, acceleration and momentum generator (/worksheets/science/physics/forces/ and its online page). Loaded only
+   there, after worksheet-generator.css. Force diagrams with arrows to scale, moving things, trolleys before and after,
+   velocity–time graphs, the coloured steps of the worked solutions (static/js/worksheets/forces.js) and the animated
+   hero (layouts/partials/worksheets/visual-forces.html). Force orange, mass and weight purple, acceleration blue,
+   velocity teal, time and distance brown, momentum magenta. Colours live on :root so printed sheets keep them. */
+:root{--fo-f:#C2410C;--fo-m:#7B3FBF;--fo-a:#1F6FB2;--fo-v:#0B7285;--fo-t:#8A5A00;--fo-p:#A61E4D;--fo-ok:#2E7A4C;--fo-un:#D6336C;--fo-ink:#1F2A2E;--fo-paper:#fff;--fo-grid:#D9E1E6;
+  --fo-kf:#7B3FBF;--fo-ks:#1F6FB2;--fo-kc:#C2410C;--fo-kr:#0C8599;--fo-kk:#2B8A3E;--fo-ku:#A61E4D;--fo-body:#FFC078;--fo-glass:#D0EBFF;--fo-dim:#5C6B73}
+html.dark .ws-preview--online{--fo-f:#FFA472;--fo-m:#C4A3F0;--fo-a:#8CBDEB;--fo-v:#66D9E8;--fo-t:#F2C94C;--fo-p:#F39AC4;--fo-ok:#8FD1A8;--fo-un:#FF8FB8;--fo-ink:#E8EEF4;--fo-paper:#1e293b;--fo-grid:#3B4A5E;
+  --fo-kf:#C4A3F0;--fo-ks:#8CBDEB;--fo-kc:#FFA472;--fo-kr:#66D9E8;--fo-kk:#8FD1A8;--fo-ku:#F39AC4;--fo-dim:#A9B4BC}
+
+/* ── question: the drawing beside the words ── */
+.wfo-q{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.3em .8em;white-space:normal;line-height:1.4}
+.wfo-qt{flex:1 1 9em}
+.wfo-q>svg{order:2}
+.wfo-fig{flex:none;height:auto;max-width:100%;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wfo-fh{width:15em}.wfo-fv{width:11.2em}.wfo-mo{width:13em}.wfo-wt{width:11em}.wfo-st{width:14.4em}.wfo-dp{width:11em}.wfo-cl{width:15em}.wfo-wa{width:13.4em}.wfo-gr{width:16em}
+.ws-oq :is(.wfo-gr,.wfo-fh,.wfo-cl,.wfo-st){width:14.4em}
+.ws-qs:has(.wfo-q){grid-auto-rows:auto}
+.wfo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wfo-ext{display:inline-block;padding:0 .55em;margin-right:.2em;border-radius:999px;font:700 .72em/1.5 'Atkinson Hyperlegible',sans-serif;letter-spacing:.03em;
+  color:#fff;background:var(--fo-m);vertical-align:.12em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wfo-gv{background:var(--fo-v)}
+html.dark .ws-preview--online .wfo-ext{color:#141c26}
+/* text and arrows: one colour per quantity */
+.wfo-t{font-size:16px;font-weight:800;text-anchor:middle;fill:var(--fo-ink);paint-order:stroke;stroke:var(--fo-paper);stroke-width:4px;stroke-linejoin:round}
+.wfo-nm{font-size:14px;font-weight:700}
+.wfo-f-f{--c:var(--fo-f)}.wfo-f-m{--c:var(--fo-m)}.wfo-f-a{--c:var(--fo-a)}.wfo-f-v{--c:var(--fo-v)}.wfo-f-t{--c:var(--fo-t)}.wfo-f-p{--c:var(--fo-p)}
+.wfo-t[class*="wfo-f-"]{fill:var(--c)}
+.wfo-t .wfo-un{fill:var(--fo-un)}
+.wfo-ar{fill:none;stroke:var(--c);stroke-width:4.4}
+.wfo-ah{fill:var(--c)}
+.wfo-ab{font-size:13px;fill:#1F2A2E;stroke:none}
+.wfo-ba{font-size:13px;font-weight:700;fill:var(--fo-dim)}
+/* pictures */
+.wfo-ic{stroke:var(--fo-ink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.wfo-ic .a{fill:var(--b,var(--fo-body))}
+.wfo-ic .w{fill:var(--fo-glass)}
+.wfo-ic .s{fill:#F6C99F}
+.wfo-ic .k{fill:#33414A}
+.wfo-ic .o{stroke-width:2.4}
+.wfo-ic .b{stroke:var(--fo-a);stroke-width:5}
+.wfo-i-car{--b:#FF8787}.wfo-i-train{--b:#74C0FC}.wfo-i-trolley,.wfo-ic.tr0{--b:#FFC078}.wfo-ic.tr1{--b:#99E9F2}.wfo-i-sledge{--b:#E599F7}.wfo-i-drone{--b:#8CE99A}.wfo-i-rocket{--b:#FF8787}.wfo-i-box{--b:#E9C46A}.wfo-i-ball{--b:#FFE066}
+.wfo-i-box .l{stroke:#1F2A2E}
+.wfo-pl{stroke:var(--fo-ink);stroke-width:1.4}
+.wfo-pg{font-size:15px;fill:#1F2A2E;stroke:none}
+.wfo-mb{fill:color-mix(in srgb,var(--fo-m) 14%,var(--fo-paper));stroke:var(--fo-m);stroke-width:2}
+.wfo-mb+.wfo-t{stroke:none}
+.wfo-dm{fill:none;stroke:var(--fo-t);stroke-width:2}
+.wfo-gd{stroke:var(--fo-ink);stroke-width:3;stroke-linecap:round}
+.wfo-dv{stroke:var(--fo-grid);stroke-width:1.6;stroke-dasharray:4 5}
+.wfo-wl{fill:#CED4DA;stroke:var(--fo-ink);stroke-width:1.8}
+/* velocity–time graph */
+.wfo-gl{stroke:var(--fo-grid);stroke-width:1}
+.wfo-ax{fill:none;stroke:var(--fo-ink);stroke-width:2.2;stroke-linecap:round}
+.wfo-nx,.wfo-ny,.wfo-al{font-size:12.5px;font-weight:600;fill:var(--fo-ink);text-anchor:middle}
+.wfo-ny{text-anchor:end}
+.wfo-al{font-weight:700}
+.wfo-jn{fill:none;stroke:var(--fo-v);stroke-width:3.6;stroke-linejoin:round}
+.wfo-pt{fill:var(--fo-paper);stroke:var(--fo-v);stroke-width:2.4}
+.wfo-sh{fill:color-mix(in srgb,var(--c) 30%,transparent)}
+.wfo-s0{--c:var(--fo-f)}.wfo-s1{--c:var(--fo-a)}.wfo-s2{--c:var(--fo-m)}
+.wfo-rt,.wfo-rv{fill:none;stroke-width:3.4;stroke-dasharray:6 4}
+.wfo-rt{stroke:var(--fo-t)}.wfo-rv{stroke:var(--fo-f)}
+.wfo-sec circle{fill:var(--fo-paper);stroke:var(--fo-dim);stroke-width:1.5}
+.wfo-sec text{font-size:11.5px;font-weight:800;text-anchor:middle;fill:var(--fo-ink)}
+.wfo-on circle{fill:var(--fo-un);stroke:var(--fo-un)}.wfo-on text{fill:var(--fo-paper)}
+
+/* ── answer, worked solutions: a chip per step ── */
+.ws-key .wfo-a,.wfo-a{color:var(--fo-ok);font-weight:700}
+.wfo-cf{color:var(--fo-f)}.wfo-cm{color:var(--fo-m)}.wfo-ca{color:var(--fo-a)}.wfo-cv{color:var(--fo-v)}.wfo-ct{color:var(--fo-t)}.wfo-cp{color:var(--fo-p)}
+.ws-sols ul:has(.wfo-row){padding-left:1.1em;gap:.34em}
+.wfo-kf{--k:var(--fo-kf)}.wfo-ks{--k:var(--fo-ks)}.wfo-kc{--k:var(--fo-kc)}.wfo-kr{--k:var(--fo-kr)}.wfo-kk{--k:var(--fo-kk)}.wfo-ku{--k:var(--fo-ku)}
+.wfo-row{display:grid;grid-template-columns:6.8em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wfo-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;
+  background:color-mix(in srgb,var(--k,#5C6366) 15%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wfo-line{white-space:normal}
+.wfo-vis{display:block}
+.ws-sols li:has(.wfo-vis) .ws-sol-q .wfo-fig{display:none} /* the graph is drawn again, shaded, in the first step */
+.wfo-fin{display:block}
+.wfo-fin .ws-m{font-size:1.08em;font-weight:700}
+.wfo-fin .wfo-a{padding:0 .3em;border-radius:.35em;background:#DFF3E6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* ── online, print ── */
+.ws-oq .wfo-q{white-space:normal}
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+@media print{
+  .wfh{display:none}
+  #ws-print-root .wfo-fig{zoom:.78}
+  #ws-print-root .wfo-chip,#ws-print-root .wfo-fig,#ws-print-root .wfo-ext{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ── hero: forces on a trolley, the resultant, the acceleration, then a collision ── */
+.wfh{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--f:#C2410C;--m:#7B3FBF;--a:#1F6FB2;--v:#0B7285;--p:#A61E4D;--g:#2E7A4C;--ln:#1F6FB2;--track:#8FA1AC;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(31,111,178,.2);box-shadow:0 10px 30px rgba(31,111,178,.12)}
+html.dark .wfh{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--f:#FFA472;--m:#C4A3F0;--a:#8CBDEB;--v:#66D9E8;--p:#F39AC4;--g:#8FD1A8;--ln:#8CBDEB;--track:#5B6B80;border-color:#334155;box-shadow:none}
+.wfh-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wfh-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ln);background:color-mix(in srgb,var(--ln) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wfh-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wfh-svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}
+.wfh-tk{stroke:var(--track);stroke-width:3;stroke-linecap:round}
+.wfh-ca{fill:#FFC078;stroke:var(--ink);stroke-width:2}.wfh-cb{fill:#99E9F2;stroke:var(--ink);stroke-width:2}
+.wfh-w{fill:#33414A;stroke:var(--ink);stroke-width:1.4}
+.wfh-l{fill:none;stroke:var(--c);stroke-width:6}.wfh-h{fill:var(--c)}
+.wfh-F{--c:var(--f)}.wfh-D{--c:var(--v)}.wfh-R{--c:var(--p)}.wfh-A{--c:var(--a)}.wfh-M{--c:var(--m)}
+.wfh-t{font:800 15px 'Atkinson Hyperlegible',sans-serif;text-anchor:middle;fill:var(--c,var(--ink));paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.wfh-on{fill:#1F2A2E;stroke:none}
+.wfh-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wfh-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--c)}
+html.dark .wfh-k{color:#141c26}
+.wfh-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wfh-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wfh-btn:hover{border-color:var(--ln)}
+.wfh-btn:focus-visible{outline:3px solid var(--ln);outline-offset:2px}
+.wfh-btn--go{margin-left:auto;background:var(--ln);border-color:var(--ln);color:#fff}
+html.dark .wfh-btn--go{color:#141c26}
+.wfh:not(.wfh-js) [data-cap]:not([data-cap="3"]){display:none}
+.wfh-js [data-at]{opacity:0;transition:opacity .45s ease}
+.wfh-js .on{opacity:1}
+.wfh-js [data-cap]{display:none}
+.wfh-js [data-cap].on{display:inline}
+.wfh-nt *{transition:none!important}
+@media screen and (prefers-reduced-motion:no-preference){.wfh-js .on .wfh-go{animation:wfh-go 1.1s ease-out}}
+@keyframes wfh-go{from{transform:translateX(-46px)}}
+@media (prefers-reduced-motion:reduce){.wfh *{transition:none!important;animation:none!important}}

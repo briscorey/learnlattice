@@ -16,7 +16,9 @@
 # Every key and value is quoted: YAML reads bare n / y / no / yes / on / off as true or false.
 # preview: the default (no grade chosen) top of each topic column on a subject page: `size` cards, of which at most
 #          `tool_cap` are teach tools (data/teach_tools.yaml). collect.html marks them (`preview_slot`).
-"preview": {"size": 4, "tool_cap": 1}
+# back_from: items whose LOWEST grade is this or above sort last until a grade is picked, so exam-year work never leads
+# a mixed-grade shelf
+"preview": {"size": 4, "tool_cap": 1, "back_from": 9}
 
 #   heading, sub: the column heading and the one line under it on the subject page (layouts/subjects/shelf-hub.html);
 #                 the sub keeps the words teachers search for.

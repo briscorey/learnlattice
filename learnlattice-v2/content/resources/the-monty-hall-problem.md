@@ -1,5 +1,5 @@
 ---
-title: "The Monty Hall Problem: MYP Criterion B (Grades 8–9)"
+title: "The Monty Hall Problem: MYP Criterion B (Grades 8–10)"
 date: 2025-09-08
 description: "Three doors, one car, two goats. You pick a door, the host opens another to show a goat: should you switch? Students play the game, pool class data, list every case, test variations and justify why switching wins 2/3 of the time. Criterion B rubric, answers, samples and Word pack."
 subjects:
@@ -8,8 +8,10 @@ math_topic: Statistics
 year_levels:
   - "Grade 8"
   - "Grade 9"
+  - "Grade 10"
   - "MYP Year 3"
   - "MYP Year 4"
+  - "MYP Year 5"
 difficulty: "exceeding"
 duration: "1–2 lessons"
 resource_types:
@@ -108,8 +110,8 @@ differentiated:
   meeting: "Complete Parts A to E as written: play, pool, list the nine cases, test the four-door and ten-door games, and write the reply to the letter."
   exceeding: "Prove the general rule for n doors when the host opens all but one other door: P(win | switch) = (n − 1)/n. Then work out the random-host version with a tree diagram and explain why it gives 1/2."
 parent_summary: "Your child is investigating the famous Monty Hall problem: on a game show, should you switch doors after the host reveals a goat? They play the game, collect data and prove the surprising answer. Ask them to play it with you using three cups."
-seo_title: "The Monty Hall Problem: MYP Criterion B (Grades 8–9) | LearnLattice"
-seo_description: "The Monty Hall problem lesson for Grades 8–9: play the game, pool class data, simulate 10,000 games, list the 9 cases and prove switching wins 2/3. Criterion B rubric, answers, Word pack."
+seo_title: "The Monty Hall Problem: MYP Criterion B (Grades 8–10) | LearnLattice"
+seo_description: "The Monty Hall problem lesson for Grades 8–10: play the game, pool class data, simulate 10,000 games, list the 9 cases and prove switching wins 2/3. Criterion B rubric, answers, Word pack."
 summary_card:
   visual: monty-hall-doors
   steps:
@@ -118,6 +120,7 @@ summary_card:
     - "Test bigger games and justify why switching wins 2/3"
   level_top: "Lists the nine cases, verifies the rule with 4 and 10 doors and explains why the host's knowledge matters"
 pack_docx: /downloads/packs/the-monty-hall-problem.docx
+tier: "standard"
 ---
 
 ## The Hook

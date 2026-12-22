@@ -1,7 +1,7 @@
 ---
-title: "Camping Stove Fuels: MYP Criterion C (Grades 8–9)"
+title: "Camping Stove Fuels: MYP Criterion C (Grades 8–10)"
 date: 2026-12-09
-description: "MYP Sciences Criterion C summative task for Grades 8–9: process three trials of spirit-burner data for four alcohols, calculate energy per gram, find the anomaly, graph the trend and compare it with data-book values. Rubric, answer key, samples, Word pack."
+description: "MYP Sciences Criterion C summative task for Grades 8–10: process three trials of spirit-burner data for four alcohols, calculate energy per gram, find the anomaly, graph the trend and compare it with data-book values. Rubric, answer key, samples, Word pack."
 hook: "Maya predicts that every extra carbon atom in an alcohol adds the same energy per gram. Methanol to ethanol, she gains 2.11 kJ/g. Propan-1-ol to butan-1-ol, she gains 0.74. And all four fuels lose most of their energy before it reaches the water."
 subjects:
   - "Chemistry"
@@ -9,8 +9,10 @@ subjects:
 year_levels:
   - "Grade 8"
   - "Grade 9"
+  - "Grade 10"
   - "MYP Year 3"
   - "MYP Year 4"
+  - "MYP Year 5"
 resource_types:
   - "Summative Task"
 tags:
@@ -37,7 +39,7 @@ bank_criterion: "C"
 lab: "/labs/fuels/"
 owner_review: true
 seo_title: "Camping Stove Fuels: Energy From Alcohols Criterion C Task | LearnLattice"
-seo_description: "Free MYP Sciences Criterion C task for Grades 8–9: spirit-burner data from methanol to butan-1-ol, energy per gram and efficiency, with a rubric."
+seo_description: "Free MYP Sciences Criterion C task for Grades 8–10: spirit-burner data from methanol to butan-1-ol, energy per gram and efficiency, with a rubric."
 warmup: "Show a camping stove and two bottles of fuel. Ask: which gives more energy for the weight you carry? Then ask how you could measure the energy in a fuel with only a can of water, a thermometer and a balance."
 teacher_moves:
   - title: "Let the calculation be theirs"

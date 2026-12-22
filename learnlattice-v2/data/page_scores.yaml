@@ -257,7 +257,7 @@ pages:
 - {page: "resources/change-classifier-game", type: game, score: 100, missing: []}
 - {page: "resources/circuit-challenge-game", type: game, score: 100, missing: []}
 - {page: "resources/clean-water-for-riverside-criterion-d", type: task, score: 100, missing: []}
-- {page: "resources/copper-plating-electrolysis-criterion-c", type: task, score: 100, missing: []}
+- {page: "resources/copper-plating-electrolysis-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/criterion-a-exemplar-biology-systems", type: exemplar, score: 62, missing: [criteria, visual, pack, summary, kit]}
 - {page: "resources/criterion-a-exemplar-particle-theory", type: exemplar, score: 60, missing: [criteria, visual, pack, summary, kit]}
 - {page: "resources/criterion-b-assessment-bouncing-ball", type: task, score: 83, missing: [marking, hook, kit, words, seo]}
@@ -362,6 +362,8 @@ pages:
 - {page: "resources/metal-league-table-reactivity-criterion-c", type: task, score: 100, missing: []}
 - {page: "resources/modelling-taxi-fares", type: task, score: 100, missing: []}
 - {page: "resources/mystery-fireworks-flame-test-challenge", type: task, score: 98, missing: [seo]}
+- {page: "resources/natural-selection-exam-style-investigation", type: task, score: 100, missing: []}
+- {page: "resources/newtons-second-law-exam-style-investigation", type: task, score: 100, missing: []}
 - {page: "resources/noise-next-to-the-school-criterion-d", type: task, score: 100, missing: []}
 - {page: "resources/nutrition-labels-do-the-numbers-add-up", type: task, score: 100, missing: []}
 - {page: "resources/pandemic-math-modeling-disease-transmission", type: task, score: 37, missing: [pack, rubric, samples, sheet, summary]}
@@ -379,7 +381,7 @@ pages:
 - {page: "resources/ratio-recipe-investigation", type: task, score: 84, missing: [samples, rubric, words, kit]}
 - {page: "resources/reaction-rates-and-collision-theory-lab", type: task, score: 100, missing: []}
 - {page: "resources/reading-climate-data-idu", type: idu, score: 45, missing: [assess, lessons, pack, summary, visual]}
-- {page: "resources/reading-every-babys-genome-criterion-d", type: task, score: 100, missing: []}
+- {page: "resources/reading-every-babys-genome-criterion-d", type: task, score: 98, missing: [seo]}
 - {page: "resources/reading-rocks-earth-science-investigation", type: task, score: 52, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/resistance-of-a-wire-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/salt-in-the-fields-criterion-d", type: task, score: 100, missing: []}
@@ -503,11 +505,15 @@ pages:
 - {page: "worksheets/science/biology/punnett-squares", type: generator, score: 100, missing: []}
 - {page: "worksheets/science/chemistry/atomic-structure", type: generator, score: 100, missing: []}
 - {page: "worksheets/science/chemistry/balancing-equations", type: generator, score: 100, missing: []}
+- {page: "worksheets/science/chemistry/moles", type: generator, score: 100, missing: []}
 - {page: "worksheets/science/chemistry/separating-mixtures", type: generator, score: 100, missing: []}
 - {page: "worksheets/science/physics/density", type: generator, score: 100, missing: []}
 - {page: "worksheets/science/physics/electricity", type: generator, score: 100, missing: []}
+- {page: "worksheets/science/physics/energy", type: generator, score: 100, missing: []}
+- {page: "worksheets/science/physics/forces", type: generator, score: 100, missing: []}
 - {page: "worksheets/science/physics/space-scale", type: generator, score: 100, missing: []}
 - {page: "worksheets/science/physics/speed-distance-time", type: generator, score: 100, missing: []}
+- {page: "worksheets/science/physics/waves", type: generator, score: 100, missing: []}
 - {page: "worksheets/science/skills/processing-data", type: generator, score: 100, missing: []}
 - {page: "worksheets/statistics/averages", type: generator, score: 100, missing: []}
 - {page: "worksheets/statistics/pie-charts", type: generator, score: 100, missing: []}

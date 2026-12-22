@@ -1,14 +1,16 @@
 ---
-title: "Plating With Copper: MYP Criterion C (Grade 9)"
+title: "Plating With Copper: MYP Criterion C (Grades 9–10)"
 date: 2026-12-09
-description: "MYP Sciences Criterion C summative task for Grade 9: process three trials of electrolysis data, calculate charge, graph mass of copper against charge, find the anomaly and compare the gradient with Faraday's law. Rubric, answer key, samples, Word pack."
+description: "MYP Sciences Criterion C summative task for Grades 9–10: process three trials of electrolysis data, calculate charge, graph mass of copper against charge, find the anomaly and compare the gradient with Faraday's law. Rubric, answer key, samples, Word pack."
 hook: "Leo says it does not matter whether you use a big current for a short time or a small current for a long time: only the charge decides how much copper you get. Eight runs and one damp electrode put him to the test."
 subjects:
   - "Chemistry"
   - "Science"
 year_levels:
   - "Grade 9"
+  - "Grade 10"
   - "MYP Year 4"
+  - "MYP Year 5"
 resource_types:
   - "Summative Task"
 tags:
@@ -34,7 +36,7 @@ task_bank: "science-bc"
 bank_criterion: "C"
 lab: "/labs/electrolysis/"
 owner_review: true
-seo_title: "Plating With Copper: Electrolysis Criterion C Task (Grade 9) | LearnLattice"
+seo_title: "Plating With Copper: Electrolysis Criterion C Task (Grades 9–10) | LearnLattice"
 seo_description: "Free MYP Sciences Criterion C task on copper plating by electrolysis: charge, means, a gradient through the origin and Faraday's law, with a rubric."
 warmup: "Show a copper-plated object (a coin or a key) and a beaker of blue copper sulfate solution. Ask: if we pass twice as much electricity, will we get twice as much copper? What does 'twice as much electricity' even mean: twice the current, or twice the time?"
 teacher_moves:

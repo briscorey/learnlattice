@@ -1,0 +1,129 @@
+/* Moles and molar mass generator (/worksheets/science/chemistry/moles/ and its online page). Loaded only there, after
+   worksheet-generator.css. The drawing on each question (balance, jar of particles, volumetric flask, gas syringe, bars by
+   mass), the relative atomic mass tiles, the balanced equation, the coloured steps of the worked solutions
+   (static/js/worksheets/moles.js) and the animated hero (layouts/partials/worksheets/visual-moles.html).
+   Mass blue, moles purple, molar mass orange, volume teal, the unknown pink. Each element keeps its own colour
+   (mo-k0 to mo-k11, as in balancing equations). Colours live on :root so printed sheets keep them. */
+:root{--mo-m:#1F6FB2;--mo-n:#7B3FBF;--mo-mm:#B4460C;--mo-v:#0B7285;--mo-a:#2E7A4C;--mo-un:#D6336C;--mo-ink:#1F2A2E;--mo-paper:#fff;
+  --mo-kf:#7B3FBF;--mo-ks:#1F6FB2;--mo-kc:#C2410C;--mo-kr:#0B7285;--mo-kk:#2B8A3E;--mo-ku:#A61E4D;--mo-km:#B4460C;
+  --mo-glass:#EAF5FB;--mo-liq:#BFE3F5;--mo-body:#E9EDF0;
+  --mo0:#D62839;--mo1:#1C72C4;--mo2:#3D4448;--mo3:#4B4FC4;--mo4:#1E8A3C;--mo5:#8A3FC2;--mo6:#946200;--mo7:#C9541A;--mo8:#0F7A7A;--mo9:#C2337A;--mo10:#8A5A2B;--mo11:#5A7A10}
+html.dark .ws-preview--online{--mo-m:#8CBDEB;--mo-n:#C4A3F0;--mo-mm:#FFA472;--mo-v:#66D9E8;--mo-a:#8FD1A8;--mo-un:#F39AC4;--mo-ink:#E8EEF4;--mo-paper:#1e293b;
+  --mo-kf:#C4A3F0;--mo-ks:#8CBDEB;--mo-kc:#FFA472;--mo-kr:#66D9E8;--mo-kk:#8FD1A8;--mo-ku:#F39AC4;--mo-km:#FFA472;
+  --mo-glass:#24354A;--mo-liq:#2F6C8F;--mo-body:#33414F;
+  --mo0:#FF7A85;--mo1:#7CC0FF;--mo2:#C9D1D4;--mo3:#A9ACFF;--mo4:#7EE29A;--mo5:#D1A6FF;--mo6:#FFD266;--mo7:#FFAA78;--mo8:#6FE0DC;--mo9:#FF9CCB;--mo10:#E0B48A;--mo11:#C4E57A}
+.mo-k0{--e:var(--mo0)}.mo-k1{--e:var(--mo1)}.mo-k2{--e:var(--mo2)}.mo-k3{--e:var(--mo3)}.mo-k4{--e:var(--mo4)}.mo-k5{--e:var(--mo5)}
+.mo-k6{--e:var(--mo6)}.mo-k7{--e:var(--mo7)}.mo-k8{--e:var(--mo8)}.mo-k9{--e:var(--mo9)}.mo-k10{--e:var(--mo10)}.mo-k11{--e:var(--mo11)}
+
+/* ── question: the drawing beside the words, the tiles under them ── */
+.mo-q{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.3em .8em;white-space:normal;line-height:1.4}
+.mo-qt{flex:1 1 8.4em}
+.mo-q>svg{order:2}
+.mo-fig{flex:none;width:6.3em;height:auto;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mo-w2{width:12.4em}
+.ws-oq .mo-fig{width:8.6em}.ws-oq .mo-w2{width:13.6em}
+.mo-wide>.mo-qt{flex-basis:12em}
+.mo-wide>.mo-bar{order:2;flex:1 1 100%;margin:.1em 0 .2em}
+.mo-ext{display:inline-block;padding:0 .5em;margin-right:.2em;border-radius:999px;font:700 .72em/1.5 'Atkinson Hyperlegible',sans-serif;letter-spacing:.03em;white-space:nowrap;
+  color:#fff;background:var(--mo-n);vertical-align:.12em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .ws-preview--online .mo-ext{color:#141c26}
+.mo-f{white-space:nowrap}
+.mo-q sub,.mo-a sub,.mo-line sub,.ws-fb sub{font-size:.7em;line-height:0;vertical-align:-.3em}
+.mo-q sup,.mo-a sup,.mo-line sup,.ws-fb sup,.ws-echo sup{font-size:.7em;line-height:0;vertical-align:.5em}
+.mo-eq{display:block;width:fit-content;margin:.3em 0 .1em;padding:.12em .6em;border-radius:.5em;font-weight:600;background:color-mix(in srgb,var(--mo-n) 9%,var(--mo-paper));-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mo-s{white-space:nowrap}
+.mo-co{color:var(--mo-un);margin-right:.06em}
+.mo-arr{font-weight:700;margin:0 .15em}
+.mo-note{display:block;width:fit-content;margin:.3em 0 .1em;padding:.08em .6em;border-radius:.5em;font-size:.86em;font-weight:600;color:var(--mo-v);background:color-mix(in srgb,var(--mo-v) 11%,var(--mo-paper));-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* relative atomic mass tiles, like cells of a periodic table */
+.mo-ars{display:flex;flex-wrap:wrap;align-items:center;gap:.25em .35em;margin-top:.35em;font-size:.88em}
+.mo-arl{color:var(--mo-ink)}
+.mo-tile{white-space:nowrap;padding:.06em .5em;border-radius:.4em;color:var(--mo-ink);border:1.5px solid color-mix(in srgb,var(--e) 55%,transparent);background:color-mix(in srgb,var(--e) 13%,var(--mo-paper));-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mo-tile b{color:var(--e);margin-right:.15em}
+.mo-el{display:inline-block;min-width:1.9em;text-align:center;border-radius:.4em;font-weight:700;color:var(--e);background:color-mix(in srgb,var(--e) 14%,var(--mo-paper));-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mo-bar{display:flex;height:1.75em;max-width:26em;border-radius:.5em;overflow:hidden;font:700 .84em/1.75em 'Atkinson Hyperlegible',sans-serif}
+.mo-bar span{min-width:0;text-align:center;white-space:nowrap;overflow:hidden;color:#fff;background:var(--e);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mo-bar span+span{border-left:2px solid var(--mo-paper)}
+html.dark .ws-preview--online .mo-bar span{color:#141c26}
+/* the drawings */
+.mo-gl{fill:var(--mo-glass);stroke:var(--mo-ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mo-lq+.mo-gl{fill:none}
+.mo-lq{fill:var(--mo-liq)}
+.mo-cork,.mo-lid{fill:#D9A066;stroke:var(--mo-ink);stroke-width:1.6}
+.mo-lid{fill:#F2B8CF}
+.mo-heap{stroke:var(--mo-ink);stroke-width:2;stroke-linejoin:round}
+.mo-gr{fill:none;stroke:#5C6366;stroke-width:1.8;stroke-linecap:round}
+.mo-pan,.mo-body{fill:var(--mo-body);stroke:var(--mo-ink);stroke-width:1.8}
+.mo-post{stroke:var(--mo-ink);stroke-width:6}
+.mo-scr{fill:#17323B}
+.mo-lcd{font-size:14px;font-weight:700;text-anchor:middle;fill:#9FF0C8}
+.mo-lcd.mo-lq2{fill:#FFA8CF}
+.mo-dot{fill:var(--e);stroke:var(--mo-ink);stroke-width:1}
+.mo-mk,.mo-rod{fill:none;stroke:var(--mo-ink);stroke-width:1.8;stroke-linecap:round}
+.mo-rod{stroke-width:4}
+.mo-plg{fill:#8C979A;stroke:var(--mo-ink);stroke-width:1.6}
+.mo-ar{fill:none;stroke:var(--mo-un);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.mo-t{font-size:14.5px;font-weight:800;text-anchor:middle;fill:var(--mo-ink)}
+.mo-tm{fill:var(--mo-m)}.mo-tn{fill:var(--mo-n)}.mo-tM{fill:var(--mo-mm)}.mo-tv{fill:var(--mo-v)}
+.mo-t.mo-un{fill:var(--mo-un)}
+
+/* ── answer, worked solutions: a chip per step ── */
+.ws-key .mo-a,.mo-a{color:var(--mo-a);font-weight:700}
+.mo-cm{color:var(--mo-m)}.mo-cn{color:var(--mo-n)}.mo-cM{color:var(--mo-mm)}.mo-cv{color:var(--mo-v)}
+.ws-sols ul:has(.mo-row){padding-left:1.1em;gap:.34em}
+.mo-rf{--k:var(--mo-kf)}.mo-rs{--k:var(--mo-ks)}.mo-rc{--k:var(--mo-kc)}.mo-rr{--k:var(--mo-kr)}.mo-rk{--k:var(--mo-kk)}.mo-ru{--k:var(--mo-ku)}.mo-rm{--k:var(--mo-km)}
+.mo-row{display:grid;grid-template-columns:5.8em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.mo-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;
+  background:color-mix(in srgb,var(--k,#5C6366) 15%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .ws-preview--online .mo-chip{background:color-mix(in srgb,var(--k,#A9B4BC) 22%,#1e293b)}
+.mo-line{white-space:normal}
+.mo-fin{display:block}
+.mo-fin .ws-m{font-size:1.08em;font-weight:700}
+.mo-fin .mo-a{padding:0 .3em;border-radius:.35em;background:#DFF3E6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .ws-preview--online .mo-fin .mo-a{background:#1d3b2b}
+
+/* ── online, print ── */
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+@media print{
+  .mov{display:none}
+  #ws-print-root .mo-fig{width:6.4em}#ws-print-root .mo-w2{width:10.4em}
+}
+
+/* ── hero: 18 g of water, its molar mass, 1 mol, 6.02 × 10²³ molecules ── */
+.mov{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--m:#1F6FB2;--n:#7B3FBF;--mm:#B4460C;--p:#0B7285;--ln:#C0186A;--o:#D62839;--h:#EAF1F6;--glass:#EAF5FB;--body:#E9EDF0;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(192,24,106,.2);box-shadow:0 10px 30px rgba(192,24,106,.12)}
+html.dark .mov{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--m:#8CBDEB;--n:#C4A3F0;--mm:#FFA472;--p:#66D9E8;--ln:#F39AC4;--o:#FF7A85;--h:#DCE6EE;--glass:#24354A;--body:#33414F;border-color:#334155;box-shadow:none}
+.mov-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.mov-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ln);background:color-mix(in srgb,var(--ln) 13%,transparent);padding:5px 9px;border-radius:999px}
+.mov-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.mov-svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}
+.mov-gl{fill:var(--glass);stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.mov-lq{fill:#8CCBEA}
+.mov-bd{fill:var(--body);stroke:var(--ink);stroke-width:2.2}
+.mov-sc{fill:#17323B}
+.mov-lcd{font:700 18px 'Atkinson Hyperlegible',sans-serif;text-anchor:middle;fill:#9FF0C8}
+.mov-o{fill:var(--o);stroke:var(--ink);stroke-width:1.6}
+.mov-h{fill:var(--h);stroke:var(--ink);stroke-width:1.6}
+.mov-tile{fill:color-mix(in srgb,var(--mm) 12%,transparent);stroke:var(--mm);stroke-width:2}
+.mov-ar{fill:none;stroke:var(--n);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.mov-t{font:800 15px 'Atkinson Hyperlegible',sans-serif;text-anchor:middle;fill:var(--ink)}
+.mov-tm{fill:var(--m)}.mov-tn{fill:var(--n)}.mov-tM{fill:var(--mm)}.mov-tp{fill:var(--p)}
+.mov-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.mov-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--m)}
+.mov-kM{background:var(--mm)}.mov-kn{background:var(--n)}.mov-kp{background:var(--p)}
+html.dark .mov-k{color:#141c26}
+.mov-btns{display:flex;gap:8px;flex-wrap:wrap}
+.mov-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.mov-btn:hover{border-color:var(--ln)}
+.mov-btn:focus-visible{outline:3px solid var(--ln);outline-offset:2px}
+.mov-btn--go{margin-left:auto;background:var(--ln);border-color:var(--ln);color:#fff}
+html.dark .mov-btn--go{color:#141c26}
+.mov:not(.mov-js) [data-cap]:not([data-cap="3"]){display:none}
+.mov-js [data-at]{opacity:0;transition:opacity .45s ease}
+.mov-js .on{opacity:1}
+.mov-js [data-cap]{display:none}
+.mov-js [data-cap].on{display:inline}
+.mov-nt *{transition:none!important}
+@media screen and (prefers-reduced-motion:no-preference){.mov-js .on .mov-jig{animation:mov-jig 1.6s ease-in-out infinite alternate}}
+@keyframes mov-jig{from{transform:translate(-1.5px,1px)}to{transform:translate(1.5px,-1.5px)}}
+@media (prefers-reduced-motion:reduce){.mov *{transition:none!important;animation:none!important}}

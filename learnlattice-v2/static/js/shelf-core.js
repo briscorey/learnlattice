@@ -4,7 +4,7 @@
 
    LLShelf.make(cfg) -> the functions below, bound to one page's config (the data-sp-cfg JSON on the page):
      cfg.topics  [{k, l, old: [old names], see: topic page, chips: {key: label}}]   cfg.grades  live grades [6,7,8,9]
-     cfg.hi      highest live grade (the "Grade 9 and up last" rule)                cfg.cols    [{k, l, s}]
+     cfg.hi      the "Grade 9 and up last" rule (jobs.yaml back_from)               cfg.cols    [{k, l, s}]
      cfg.crit    {A: "Knowing", ...}   cfg.types [{k: slug, l: card tag}]   cfg.tiers ["extended"]
      cfg.size    preview cards per column (4)   cfg.cap  teach tools among them (1)   cfg.allCap  cards per cell in
                  the All topics view before "Show more" (6)

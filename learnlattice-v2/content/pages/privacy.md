@@ -55,7 +55,7 @@ To delete all of it, clear the site data for learnlattice.org in your browser's 
 
 ## Children
 
-LearnLattice is used by students aged about 11 to 15. Students can use every game, lab and practice page without giving any personal information, and nothing they type leaves their device. The only place the site asks for personal information is the email sign-up, which is for teachers.
+LearnLattice is used by students aged about 11 to 16. Students can use every game, lab and practice page without giving any personal information, and nothing they type leaves their device. The only place the site asks for personal information is the email sign-up, which is for teachers.
 
 ## Contact
 

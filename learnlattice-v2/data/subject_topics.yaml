@@ -208,7 +208,7 @@
           "assess": "/resources/keep-it-hot-insulation-challenge/"  # Summative Task, score 100, G6-7, B (owner_review)
         "subtopics":
           - {"key": "forces", "label": "Forces and motion", "gen_topics": ["Motion"], "match": 'force|motion|speed|friction|newton|gravity|falling|feather|pendulum|ramp|spring|machine|lift|bridge|egg drop|robot race|bouncing|accelerat|kinematic|body in motion'}
-          - {"key": "energy", "label": "Energy and heat", "match": 'energy|heat|insulat|thermal|hot\b|warm|cold|streaming'}
+          - {"key": "energy", "label": "Energy and heat", "gen_topics": ["Energy"], "match": 'energy|heat|insulat|thermal|hot\b|warm|cold|streaming'}
           - {"key": "electricity", "label": "Electricity and magnetism", "gen_topics": ["Electricity"], "match": 'electric|circuit|resistance of a wire|ohm|magnet|current|voltage'}
           - {"key": "waves", "label": "Waves, light and sound", "match": 'wave|light|sound|refract|reflect|shadow|optic|music|noise|oscillo|frequency|aquarium'}
           - {"key": "density", "label": "Density and pressure", "gen_topics": ["Density"], "match": 'densit|float|sink|pressure|ears pop|bike pump'}
@@ -229,7 +229,7 @@
           - {"key": "particles", "label": "Particles and states of matter", "match": 'particle|states? of matter|heating curve|ice to steam|melt|boil|diffusion|dissolv|gas pressure|kinetic|densit|sunrise drink'}
           - {"key": "atoms", "label": "Atoms and the periodic table", "gen_topics": ["Particles and atoms"], "match": 'atom|periodic|element|proton|electron|group 1|flame test|fireworks|\bions?\b'}
           - {"key": "mixtures", "label": "Mixtures and separation", "gen_topics": ["Separating mixtures"], "match": 'mixture|separat|filter|chromatograph|clean water|water quality|ink\b|who wrote|solution|crystal|distil'}
-          - {"key": "reactions", "label": "Chemical reactions", "gen_topics": ["Reactions"], "match": 'reaction|react|rust|combust|fuel|stove|petrol|conservation of mass|mass go|exotherm|endotherm|cold pack|equation|electroly|plating|splitting water|displacement|candle|metal|chemical change|packaging|classifier'}
+          - {"key": "reactions", "label": "Chemical reactions", "gen_topics": ["Reactions", "Moles"], "match": 'reaction|react|rust|combust|fuel|stove|petrol|conservation of mass|mass go|exotherm|endotherm|cold pack|equation|electroly|plating|splitting water|displacement|candle|metal|chemical change|packaging|classifier'}
           - {"key": "acids", "label": "Acids and alkalis", "match": 'acid|alkali|\bbases?\b|\bph\b|indicator|neutralis|antacid|indigestion|cabbage|mystery powders'}
         "disciplines": ["Chemistry"]
         "lab_prefix": ["Chemistry"]

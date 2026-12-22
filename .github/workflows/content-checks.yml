@@ -186,6 +186,18 @@ jobs:
       - name: Electricity generator tests
         if: always()
         run: node tests/worksheets-electricity.test.js
+      - name: Moles generator tests
+        if: always()
+        run: node tests/worksheets-moles.test.js
+      - name: Energy generator tests
+        if: always()
+        run: node tests/worksheets-energy.test.js
+      - name: Forces generator tests
+        if: always()
+        run: node tests/worksheets-forces.test.js
+      - name: Waves generator tests
+        if: always()
+        run: node tests/worksheets-waves.test.js
       - name: Pythagoras generator tests
         if: always()
         run: node tests/worksheets-pythagoras.test.js

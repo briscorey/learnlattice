@@ -1,5 +1,5 @@
 ---
-title: "Does Every Component Obey Ohm's Law? (Grade 9 Lab)"
+title: "Does Every Component Obey Ohm's Law? (Grades 9–10 Lab)"
 date: 2026-01-21
 description: "Students measure current and voltage for a fixed resistor and a filament lamp, find that only one gives a straight line, explain why the lamp's resistance rises as it heats up, and link power to the cost of using appliances."
 hook: "Double the voltage across a resistor and the current doubles. Do the same to a light bulb and it does not. What is the bulb doing differently?"
@@ -8,7 +8,9 @@ subjects:
   - "Science"
 year_levels:
   - "Grade 9"
+  - "Grade 10"
   - "MYP Year 4"
+  - "MYP Year 5"
 difficulty: "exceeding"
 duration: "2 lessons"
 resource_types:
@@ -31,8 +33,8 @@ related_concepts:
 global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Components in an electrical system transfer energy in different ways, and measuring how current responds to voltage reveals how each one behaves."
-seo_title: "Ohm's Law Lab: Resistor vs Filament Lamp | MYP Physics Grade 9"
-seo_description: "Students plot current against voltage for a resistor and a filament lamp, explain the curve, and calculate power and energy cost. Free MYP Grade 9 lab."
+seo_title: "Ohm's Law Lab: Resistor vs Filament Lamp | MYP Physics Grades 9–10"
+seo_description: "Students plot current against voltage for a resistor and a filament lamp, explain the curve, and calculate power and energy cost. Free MYP Grades 9–10 lab."
 teacher_moves:
   - title: "Predict the lamp graph"
     description: "After the resistor gives a straight line, ask students to sketch what they expect for the lamp. Most draw another straight line. The curve is the discovery."

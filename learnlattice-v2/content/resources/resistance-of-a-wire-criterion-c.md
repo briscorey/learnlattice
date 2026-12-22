@@ -1,5 +1,5 @@
 ---
-title: "Resistance of a Wire: MYP Criterion C (Grades 8–9)"
+title: "Resistance of a Wire: MYP Criterion C (Grades 8–10)"
 date: 2026-12-08
 description: "MYP Sciences Criterion C summative task: calculate resistance from voltmeter and ammeter readings for two constantan wires, compare gradients, find the anomaly and evaluate the hypothesis that resistance is proportional to length. Rubric, answer key, samples, Word pack."
 hook: "Double the wire, double the resistance? Leo's meters say yes, mostly. One loose clip and the limits of an ammeter say it is more complicated."
@@ -9,8 +9,10 @@ subjects:
 year_levels:
   - "Grade 8"
   - "Grade 9"
+  - "Grade 10"
   - "MYP Year 3"
   - "MYP Year 4"
+  - "MYP Year 5"
 resource_types:
   - "Summative Task"
 tags:
@@ -35,7 +37,7 @@ task_bank: "science-bc"
 bank_criterion: "C"
 lab: "/labs/resistance/"
 owner_review: true
-seo_title: "Resistance of a Wire: MYP Sciences Criterion C Task (Grades 8–9) | LearnLattice"
+seo_title: "Resistance of a Wire: MYP Sciences Criterion C Task (Grades 8–10) | LearnLattice"
 seo_description: "Free MYP Sciences Criterion C task: voltmeter and ammeter data for two wires, R = V ÷ I, means, gradients, an anomaly and meter resolution. Rubric, answer key, samples, Word pack."
 warmup: "Show two readings: 1.30 V and 0.33 A. Ask: what is the resistance? Then: the ammeter only shows two decimal places, so what could the current really be? How much does that change the resistance?"
 teacher_moves:

@@ -1,5 +1,5 @@
 ---
-title: "Compound Interest Explained (Grades 8–9)"
+title: "Compound Interest Explained (Grades 8–10)"
 date: 2026-02-02
 lastmod: 2026-12-06
 description: "Why does compound interest beat simple interest? Animated bar towers show the gap growing year by year, then four worked examples (simple, year by year, the multiplier method and depreciation), the three classic mistakes and a self-check with answers."
@@ -8,8 +8,10 @@ subjects:
 year_levels:
   - "Grade 8"
   - "Grade 9"
+  - "Grade 10"
   - "MYP Year 3"
   - "MYP Year 4"
+  - "MYP Year 5"
 math_topic: "Number Sense"
 resource_types:
   - "Explainer"
@@ -40,8 +42,9 @@ teacher_moves:
     description: "Have students build the compound table one row at a time (multiply the new total by 1.1 each year) before you show the power. When they see 1000 × 1.1 × 1.1 × 1.1, the index form 1000 × 1.1³ becomes obvious rather than a rule to remember."
   - title: "Multiplier mini-whiteboards"
     description: "Call out a change and ask for the multiplier only: up 4% (1.04), down 15% (0.85), up 0.5% (1.005), down 100% (0). Most errors in this topic are multiplier errors, so a two-minute drill pays off."
-seo_title: "Compound Interest Explained (Grades 8–9) | LearnLattice"
+seo_title: "Compound Interest Explained (Grades 8–10) | LearnLattice"
 seo_description: "Simple vs compound interest with animated bar towers, the multiplier method, depreciation, the classic mistakes and a self-check with answers."
+tier: "standard"
 ---
 
 ## The hook

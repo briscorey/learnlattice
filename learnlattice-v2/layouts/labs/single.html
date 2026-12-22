@@ -42,6 +42,8 @@
   <div data-lab="{{ .Params.lab }}" aria-label="{{ .Title }}"></div>
   <div class="labs-brief">
     {{ with .Params.steps }}<section><h2>Try this</h2><ol>{{ range . }}<li>{{ . }}</li>{{ end }}</ol></section>{{ end }}
+    {{- /* grade10: one exam-level step for Grade 10 classes (only on labs whose `grades` include it) */}}
+    {{ with .Params.grade10 }}<section class="labs-g10"><h2>Grade 10 challenge</h2><p>{{ . }}</p></section>{{ end }}
     {{ with .Params.safety }}<section><h2>In the real lab</h2><p>{{ . }}</p></section>{{ end }}
   </div>
   {{- /* clean URLs (partial lab-sub-url.html): Cloudflare serves worksheet.html at /worksheet */}}

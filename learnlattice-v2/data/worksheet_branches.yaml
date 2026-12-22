@@ -84,7 +84,7 @@ branches:
     icon: flask
     art: chemistry
     symbols: ["H₂O", "→", "+", "pH", "g", "="]
-    topics: ["Particles and atoms", "Reactions", "Acids and bases", "Separating mixtures"]
+    topics: ["Particles and atoms", "Reactions", "Moles", "Acids and bases", "Separating mixtures"]
     planned: ["Atoms and the periodic table", "Word and symbol equations", "Acids, alkalis and pH", "Separating mixtures"]
   - name: Biology
     subject: science

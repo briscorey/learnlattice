@@ -884,6 +884,28 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Alt text:** Worked example in steps: solve Rock salt is 83% salt by mass. What mass of salt can be recovered from 50 g of rock salt?, so 41.5 g, with the common mistake 83.5 g
 - **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
 
+## Moles and molar mass
+
+### moles-1.png
+
+![Moles and molar mass worksheet generator: a bronze, silver and gold question with answers, for example solve Find the relative formula mass (Mr) of zinc chloride, ZnCl₂. | Zn 65, Cl 35.5, so 136](../../static/img/pins/moles-1.png)
+
+- **Title** (75/100): Free Moles and Molar Mass Worksheet Generator with Answer Key (Grades 9–10)
+- **Description** (491/500): Free moles and molar mass worksheets in one click, at three levels (Bronze: Relative formula mass, n = m ÷ M; Silver: Particles, concentration, % by mass, gases; Gold: Reacting masses, limiting reactant, yield). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve Find the relative formula mass (Mr) of zinc chloride, ZnCl₂. | Zn 65, Cl 35.5, so 136. Grades 9–10. MYP Sciences Years 4–5, GCSE.
+- **Link:** https://learnlattice.org/worksheets/science/chemistry/moles/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=moles-1
+- **Alt text:** Moles and molar mass worksheet generator: a bronze, silver and gold question with answers, for example solve Find the relative formula mass (Mr) of zinc chloride, ZnCl₂. | Zn 65, Cl 35.5, so 136
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+### moles-2.png
+
+![Worked example in steps: solve Find the percentage by mass of carbon in carbon dioxide, CO₂. Give your answer to 3 significant figures. | C 12, O 16, so 27.3%, with the common mistake 27.12%](../../static/img/pins/moles-2.png)
+
+- **Title** (85/100): Moles and Molar Mass, Step by Step: Worked Example and a Common Mistake (Grades 9–10)
+- **Description** (453/500): Moles and molar mass, step by step: a worked example, step by step. Solve Find the percentage by mass of carbon in carbon dioxide, CO₂. Give your answer to 3 significant figures. | C 12, O 16, so 27.3%. A common mistake is 27.12%; the online mode's hint: Round to 3 significant figures: look at the fourth to decide. From a free moles and molar mass worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 9–10.
+- **Link:** https://learnlattice.org/worksheets/science/chemistry/moles/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=moles-2
+- **Alt text:** Worked example in steps: solve Find the percentage by mass of carbon in carbon dioxide, CO₂. Give your answer to 3 significant figures. | C 12, O 16, so 27.3%, with the common mistake 27.12%
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
 ## Processing data: means, anomalies and percentage change
 
 ### processing-data-1.png
@@ -1014,4 +1036,70 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Description** (466/500): Electricity calculations, step by step: a worked example, step by step. Solve Resistors of 30 Ω and 12 Ω are connected in parallel. Find their combined resistance in Ω. Give your answer to 3 significant figures., so 8.57 Ω. A common mistake is 8.3 Ω; the online mode's hint: Nearly: give your answer to 3 significant figures. From a free electricity calculations worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 8–10.
 - **Link:** https://learnlattice.org/worksheets/science/physics/electricity/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=electricity-2
 - **Alt text:** Worked example in steps: solve Resistors of 30 Ω and 12 Ω are connected in parallel. Find their combined resistance in Ω. Give your answer to 3 significant figures., so 8.57 Ω, with the common mistake 8.3 Ω
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+## Energy calculations
+
+### energy-1.png
+
+![Energy calculations worksheet generator: a bronze, silver and gold question with answers, for example solve A car of mass 1200 kg travels at 23 m/s. Find its kinetic energy in kJ. Give your answer to 3 significant figures., so 317 kJ](../../static/img/pins/energy-1.png)
+
+- **Title** (74/100): Free Energy Calculations Worksheet Generator with Answer Key (Grades 9–10)
+- **Description** (494/500): Free energy calculations worksheets in one click, at three levels (Bronze: Ek = ½mv², Ep = mgh, W = Fd; Silver: Power, efficiency, E = mcΔT; Gold: Rearranging, energy conservation, chains). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve A car of mass 1200 kg travels at 23 m/s. Find its kinetic energy in kJ. Give your answer to 3 significant figures., so 317 kJ. Grades 9–10. MYP Years 4–5.
+- **Link:** https://learnlattice.org/worksheets/science/physics/energy/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=energy-1
+- **Alt text:** Energy calculations worksheet generator: a bronze, silver and gold question with answers, for example solve A car of mass 1200 kg travels at 23 m/s. Find its kinetic energy in kJ. Give your answer to 3 significant figures., so 317 kJ
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+### energy-2.png
+
+![Worked example in steps: solve A tennis ball of mass 59 g moves at 38 m/s. Find its kinetic energy in J. Give your answer to 3 significant figures., so 42.6 J, with the common mistake 42.59 J](../../static/img/pins/energy-2.png)
+
+- **Title** (84/100): Energy Calculations, Step by Step: Worked Example and a Common Mistake (Grades 9–10)
+- **Description** (452/500): Energy calculations, step by step: a worked example, step by step. Solve A tennis ball of mass 59 g moves at 38 m/s. Find its kinetic energy in J. Give your answer to 3 significant figures., so 42.6 J. A common mistake is 42.59 J; the online mode's hint: Round to 3 significant figures: look at the fourth to decide. From a free energy calculations worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 9–10.
+- **Link:** https://learnlattice.org/worksheets/science/physics/energy/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=energy-2
+- **Alt text:** Worked example in steps: solve A tennis ball of mass 59 g moves at 38 m/s. Find its kinetic energy in J. Give your answer to 3 significant figures., so 42.6 J, with the common mistake 42.59 J
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+## Forces, acceleration and momentum
+
+### forces-1.png
+
+![Forces, acceleration and momentum worksheet generator: a bronze, silver and gold question with answers, for example solve A train of mass 200 000 kg accelerates at 0.5 m/s². Find the resultant force in N., so 100 000 N](../../static/img/pins/forces-1.png)
+
+- **Title** (88/100): Free Forces, Acceleration and Momentum Worksheet Generator with Answer Key (Grades 9–10)
+- **Description** (496/500): Free forces, acceleration and momentum worksheets in one click, at three levels (Bronze: Resultant force, W = mg, F = ma; Silver: a = (v − u) ÷ t, thrust and drag, velocity–time graphs; Gold: Momentum, collisions, crash force (Higher / Extended)). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve A train of mass 200 000 kg accelerates at 0.5 m/s². Find the resultant force in N., so 100 000 N..
+- **Link:** https://learnlattice.org/worksheets/science/physics/forces/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=forces-1
+- **Alt text:** Forces, acceleration and momentum worksheet generator: a bronze, silver and gold question with answers, for example solve A train of mass 200 000 kg accelerates at 0.5 m/s². Find the resultant force in N., so 100 000 N
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+### forces-2.png
+
+![Worked example in steps: solve A student has a mass of 50 kg. Find the weight on Earth in N, where g = 9.8 N/kg., so 490 N, with the common mistake 50 N](../../static/img/pins/forces-2.png)
+
+- **Title** (98/100): Forces, Acceleration and Momentum, Step by Step: Worked Example and a Common Mistake (Grades 9–10)
+- **Description** (428/500): Forces, acceleration and momentum, step by step: a worked example, step by step. Solve A student has a mass of 50 kg. Find the weight on Earth in N, where g = 9.8 N/kg., so 490 N. A common mistake is 50 N; the online mode's hint: That is the mass. Weight = mass × g, in newtons. From a free forces, acceleration and momentum worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 9–10.
+- **Link:** https://learnlattice.org/worksheets/science/physics/forces/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=forces-2
+- **Alt text:** Worked example in steps: solve A student has a mass of 50 kg. Find the weight on Earth in N, where g = 9.8 N/kg., so 490 N, with the common mistake 50 N
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+## Wave calculations
+
+### waves-1.png
+
+![Wave calculations worksheet generator: a bronze, silver and gold question with answers, for example solve A sound wave in air has a frequency of 170 Hz and a wavelength of 2 m. Find its speed in m/s., so 340 m/s](../../static/img/pins/waves-1.png)
+
+- **Title** (72/100): Free Wave Calculations Worksheet Generator with Answer Key (Grades 8–10)
+- **Description** (494/500): Free wave calculations worksheets in one click, at three levels (Bronze: Wave graphs, f = 1 ÷ T, v = f × λ; Silver: λ = v ÷ f, unit prefixes, echoes, the EM spectrum; Gold: Speed of light, new media, refractive index (Extended)). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve A sound wave in air has a frequency of 170 Hz and a wavelength of 2 m. Find its speed in m/s., so 340 m/s. Grades.
+- **Link:** https://learnlattice.org/worksheets/science/physics/waves/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=waves-1
+- **Alt text:** Wave calculations worksheet generator: a bronze, silver and gold question with answers, for example solve A sound wave in air has a frequency of 170 Hz and a wavelength of 2 m. Find its speed in m/s., so 340 m/s
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+### waves-2.png
+
+![Worked example in steps: solve A water wave in a ripple tank has a period of 0.2 s. Find its frequency in Hz., so 5 Hz, with the common mistake −5 Hz](../../static/img/pins/waves-2.png)
+
+- **Title** (82/100): Wave Calculations, Step by Step: Worked Example and a Common Mistake (Grades 8–10)
+- **Description** (417/500): Wave calculations, step by step: a worked example, step by step. Solve A water wave in a ripple tank has a period of 0.2 s. Find its frequency in Hz., so 5 Hz. A common mistake is −5 Hz; the online mode's hint: The answer is positive. If you used sin, set your calculator to degrees. From a free wave calculations worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 8–10.
+- **Link:** https://learnlattice.org/worksheets/science/physics/waves/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=waves-2
+- **Alt text:** Worked example in steps: solve A water wave in a ripple tank has a period of 0.2 s. Find its frequency in Hz., so 5 Hz, with the common mistake −5 Hz
 - **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics

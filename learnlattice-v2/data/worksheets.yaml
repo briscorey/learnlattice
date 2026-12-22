@@ -572,6 +572,21 @@ skills:
     blurb: "From a magnet for iron filings to the order that separates iron, sand and salt, percentage yield and Rf values: labelled apparatus and chromatograms drawn to scale, one colour per technique."
     sample: "Iron, sand, salt: magnet, dissolve, filter, evaporate"
     levels: ["The technique, the property, the apparatus", "Steps in order, percentage and yield", "Rf values, fractional distillation, errors"]
+  - id: moles
+    title: "Moles and molar mass"
+    short: "Moles"
+    status: live
+    subject: science
+    url: /worksheets/science/chemistry/moles/
+    branch: Chemistry
+    topic: "Moles"
+    icon: flask
+    job: "calculate moles, masses and yields"
+    grades: "Grades 9–10"
+    tags: ["MYP Sciences Years 4–5", "GCSE Chemistry (Higher)", "IGCSE Chemistry 0620", "NGSS HS-PS1-7"]
+    blurb: "From the Mr of Ca(OH)₂ to the limiting reactant: n = m ÷ M, the Avogadro constant, concentration, gas volumes, reacting masses, percentage yield and empirical formulae, every equation balanced."
+    sample: "8 g of NaOH ÷ 40 g/mol = 0.2 mol"
+    levels: ["Relative formula mass, n = m ÷ M", "Particles, concentration, % by mass, gases", "Reacting masses, limiting reactant, yield"]
   # Science skills branch (Grades 6–9): /worksheets/science/skills/.
   - id: processing-data
     title: "Processing data: means, anomalies and percentage change"
@@ -662,3 +677,48 @@ skills:
     blurb: "Circuits drawn with standard symbols: V = IR and Q = It with mA and kΩ, power, kWh and the cost of electricity, then series and parallel circuits, answers to 3 s.f. where needed."
     sample: "I = 6 V ÷ 4700 Ω = 1.28 mA"
     levels: ["V = IR, Q = It, mA, kΩ, minutes", "P = VI, P = I²R, E = Pt, kWh, cost", "Series and parallel circuits"]
+  - id: energy
+    title: Energy calculations
+    short: "Energy"
+    status: live
+    subject: science
+    url: /worksheets/science/physics/energy/
+    branch: Physics
+    topic: Energy
+    icon: thermometer
+    job: "calculate energy, work, power and efficiency"
+    grades: "Grades 9–10"
+    tags: ["MYP Years 4–5", "GCSE Physics", "IGCSE Physics 0625", "NGSS HS-PS3-1"]
+    blurb: "A picture for every question: kinetic and potential energy, work and power, Sankey diagrams drawn to scale, specific heat capacity, then roller coasters, falling objects, efficiency chains and kettle times."
+    sample: "v = √(2 × 9.8 × 25) = 22.1 m/s"
+    levels: ["Ek = ½mv², Ep = mgh, W = Fd", "Power, efficiency, E = mcΔT", "Rearranging, energy conservation, chains"]
+  - id: forces
+    title: "Forces, acceleration and momentum"
+    short: "Forces and momentum"
+    status: live
+    subject: science
+    url: /worksheets/science/physics/forces/
+    branch: Physics
+    topic: Forces
+    icon: force
+    job: "calculate forces, acceleration and momentum"
+    grades: "Grades 9–10"
+    tags: ["MYP Years 4–5", "GCSE Physics", "IGCSE Physics 0625", "NGSS HS-PS2"]
+    blurb: "Force diagrams with arrows to scale, W = mg, F = ma, velocity–time graphs, then momentum, collisions, recoil and crash forces, with directions marked too."
+    sample: "a = 2400 N ÷ 1200 kg = 2 m/s²"
+    levels: ["Resultant force, W = mg, F = ma", "a = (v − u) ÷ t, thrust and drag, velocity–time graphs", "Momentum, collisions, crash force (Higher / Extended)"]
+  - id: waves
+    title: Wave calculations
+    short: "Waves"
+    status: live
+    subject: science
+    url: /worksheets/science/physics/waves/
+    branch: Physics
+    topic: Waves
+    icon: wave
+    job: "use the wave equation and graphs"
+    grades: "Grades 8–10"
+    tags: ["MYP Years 3–5", "GCSE Physics", "IGCSE Physics 0625", "NGSS HS-PS4-1"]
+    blurb: "Amplitude, wavelength and period from graphs drawn to scale, v = f × λ with MHz and nm, echoes and sonar, the electromagnetic spectrum, then the speed of light in standard form and refractive index."
+    sample: "λ = 3.00 × 10⁸ m/s ÷ 93.5 MHz = 3.21 m"
+    levels: ["Wave graphs, f = 1 ÷ T, v = f × λ", "λ = v ÷ f, unit prefixes, echoes, the EM spectrum", "Speed of light, new media, refractive index (Extended)"]

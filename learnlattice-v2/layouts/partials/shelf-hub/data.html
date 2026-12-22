@@ -19,7 +19,7 @@
          topicN     topic -> item count                       gradeN   grade (string) -> item count
          critN      criterion letter -> Teach + Assess items with it
          types      [(dict k label n)] card tags in use, most items first (the "More filters" row)
-         tiers      tiers in use ("standard", "extended")      hi       the highest live grade
+         tiers      tiers in use ("standard", "extended")      hi       the lowest grade that sorts last (data/jobs.yaml preview.back_from)
          live       live grade entries (data/grades.yaml)) */ -}}
 {{- $key := . -}}
 {{- $S := index (where site.Data.subject_topics.subjects "key" $key) 0 -}}
@@ -28,7 +28,7 @@
 {{- $size := int ($prev.size | default 4) }}{{ $cap := int ($prev.tool_cap | default 1) -}}
 {{- $live := partial "grades/list.html" "live" -}}
 {{- $nums := slice }}{{ range $live }}{{ $nums = $nums | append (int .num) }}{{ end -}}
-{{- $hi := index (last 1 (sort $nums)) 0 -}}
+{{- $hi := site.Data.jobs.preview.back_from | default (index (last 1 (sort $nums)) 0) -}}
 {{- $res := dict }}{{ range partialCached "resources-live.html" site "live" }}{{ $res = merge $res (dict .RelPermalink .) }}{{ end -}}
 {{- $P := index site.Data.shelf_pages $key | default (index site.Data.shelf_pages "mathematics") | default dict -}}
 {{- $cells := dict }}{{ $preview := dict }}{{ $tools := dict }}{{ $labs := dict }}{{ $topicN := dict }}{{ $items := slice -}}
