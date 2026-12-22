@@ -82,7 +82,7 @@ Third, distinguish between language errors and mathematical errors when assessin
 
 For the simple and more complex familiar problems in the lower bands, secure procedures still matter. The free [maths worksheet generators](/worksheets/) make a new practice sheet at bronze, silver or gold every click, with an answer key and worked solutions, so you can give each student the right level before a Criterion A task.
 
-See also: [Criterion A Rubric Reference Card](/assessment/criterion-a/) for a printable desk reference with student voice examples at every level.
+See also: [Criterion A Rubric Reference Card](/assessment/criterion-a/) for a printable desk reference with student voice examples at every level. To turn your four levels into a final grade, use the [MYP grade calculator](/blog/myp-grade-boundaries-calculator/).
 
 
 ## Frequently Asked Questions

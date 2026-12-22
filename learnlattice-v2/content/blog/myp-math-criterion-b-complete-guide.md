@@ -122,7 +122,7 @@ These investigations are designed for classroom use: low-floor, high-ceiling, wi
 
 Peter Liljedahl's research on Building Thinking Classrooms aligns naturally with Criterion B. His emphasis on starting with thinking tasks (not review), using vertical non-permanent surfaces for visible reasoning, and random grouping to prevent passive copying all support the kind of genuine mathematical investigation that Criterion B demands. Read more: [Thinking Classrooms Meet MYP Mathematics](/blog/thinking-classrooms-meet-myp/).
 
-See also: [Criterion B Rubric Reference Card](/assessment/criterion-b/) for a printable desk reference.
+See also: [Criterion B Rubric Reference Card](/assessment/criterion-b/) for a printable desk reference. To turn your four levels into a final grade, use the [MYP grade calculator](/blog/myp-grade-boundaries-calculator/).
 
 ## Frequently Asked Questions
 

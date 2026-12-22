@@ -91,7 +91,7 @@ Criterion D tasks naturally connect to MYP Global Contexts. The strongest pairin
 - [Population Prediction](/resources/population-prediction-idu/). Grade 8, Grade 9
 - [The Recipe Problem](/resources/ratio-recipe-investigation/). Grade 6, Grade 7
 
-See also: [Criterion D Rubric Reference Card](/assessment/criterion-d/) for a printable desk reference.
+See also: [Criterion D Rubric Reference Card](/assessment/criterion-d/) for a printable desk reference. To turn your four levels into a final grade, use the [MYP grade calculator](/blog/myp-grade-boundaries-calculator/).
 
 ## Frequently Asked Questions
 

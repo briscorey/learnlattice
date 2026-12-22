@@ -83,6 +83,10 @@ maths-criterion-a-familiar-and-unfamiliar:
   icons: [puzzle, question, tick]
   subject: maths
   tone: blue
+myp-grade-boundaries-calculator:
+  icons: [calculator, ladder, tick]
+  subject: assessment
+  tone: purple
 myp-math-criterion-a-complete-guide:
   icons: [books, abacus, tick]
   subject: maths

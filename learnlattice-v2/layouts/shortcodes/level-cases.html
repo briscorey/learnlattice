@@ -1,0 +1,18 @@
+{{- /* "Which level would you report?": four sets of results for one criterion, tap a level, then read a second opinion.
+     Without JavaScript every opinion is open. Script and styles: grade-calculator.js / .css */ -}}
+{{- $cases := slice
+  (dict "n" "The climber" "lv" (slice 3 4 6 6) "say" "A 6, and you can defend it." "why" "The average is 4.75, but the last two pieces are both at 6. The student can now do this, and early attempts should not hold them down.")
+  (dict "n" "The bad day" "lv" (slice 6 6 3 6) "say" "A 6, after one check." "why" "Three pieces agree and one does not. Find out what happened with the 3. If it was illness, or a task that was hard to read, it tells you little about the mathematics or science.")
+  (dict "n" "The surprise" "lv" (slice 4 4 4 7) "say" "Not a 7 yet." "why" "One strong piece is not a pattern. Read it again: was there more help, or a kinder task? A 4 or a 5 is fair today, and one more short task would settle it.")
+  (dict "n" "The zigzag" "lv" (slice 5 7 4 6) "say" "A 5 or a 6. The numbers cannot decide." "why" "Go back to the work. Which pieces tested the whole criterion, and which tested one strand? Give more weight to the fuller tasks, then match the work to the descriptor.") -}}
+<div class="lc-grid">
+{{- range $i, $c := $cases }}
+<section class="lc lc--{{ add $i 1 }}" data-lc aria-labelledby="lc-{{ $i }}">
+  <h3 id="lc-{{ $i }}">{{ $c.n }}</h3>
+  <ol class="lc-bars" aria-label="Levels on four tasks, oldest first">{{ range $c.lv }}<li><i style="height:{{ mul . 11 }}px"></i><b>{{ . }}</b></li>{{ end }}</ol>
+  <p class="lc-ax" aria-hidden="true"><span>oldest</span><span>newest</span></p>
+  <div class="lc-pick" role="group" aria-label="Your level for {{ $c.n | lower }}"><span>Your level:</span>{{ range seq 3 7 }}<button type="button" data-v="{{ . }}" aria-pressed="false">{{ . }}</button>{{ end }}</div>
+  <div class="lc-out" role="status"><p data-lc-out><span data-lc-pick></span><b>{{ $c.say }}</b> {{ $c.why }}</p></div>
+</section>
+{{- end }}
+</div>
