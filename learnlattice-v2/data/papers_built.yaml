@@ -1,0 +1,61 @@
+# Written by tools/gen_papers.py. Do not edit.
+algebra-test-criterion-a:
+  source: dfd2305300530a97
+  student_kb: 202
+  student_pages: 6
+  teacher_kb: 162
+  teacher_pages: 3
+algebra-test-criterion-a-b:
+  source: ab6ea6f64b139cd0
+  student_kb: 206
+  student_pages: 6
+  teacher_kb: 163
+  teacher_pages: 3
+cells-test-criterion-a:
+  source: 4e12e74506e10c3b
+  student_kb: 219
+  student_pages: 6
+  teacher_kb: 161
+  teacher_pages: 3
+cells-test-criterion-a-b:
+  source: f96f2c7fb359b5d9
+  student_kb: 222
+  student_pages: 7
+  teacher_kb: 157
+  teacher_pages: 3
+measuring-cells-microscope-criterion-c:
+  source: 327510ef7dc277f8
+  student_kb: 205
+  student_pages: 7
+  teacher_kb: 200
+  teacher_pages: 6
+meat-without-the-animal-criterion-d:
+  source: 313c49d47586d15a
+  student_kb: 175
+  student_pages: 6
+  teacher_kb: 149
+  teacher_pages: 3
+summative-criterion-b-growing-garden-sequences:
+  source: 834a09a553700c22
+  student_kb: 193
+  student_pages: 5
+  teacher_kb: 223
+  teacher_pages: 5
+the-fish-tank-criterion-c:
+  source: 8aba8ec3a7fe5f08
+  student_kb: 196
+  student_pages: 5
+  teacher_kb: 161
+  teacher_pages: 3
+the-mobile-phone-plan-problem:
+  source: 8dbfa2786628bf09
+  student_kb: 201
+  student_pages: 7
+  teacher_kb: 184
+  teacher_pages: 5
+thirsty-cells-osmosis-challenge:
+  source: 7fd8dd0c3129c7af
+  student_kb: 175
+  student_pages: 6
+  teacher_kb: 112
+  teacher_pages: 3

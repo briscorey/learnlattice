@@ -335,6 +335,7 @@
   {{ if $pack }}
     </div>
   </details>
+  {{ with site.Data.papers }}{{ with index .pages $.File.ContentBaseName }}{{ if .b }}{{ partial "version-b.html" (dict "slug" $.File.ContentBaseName "name" (index (split $.Title ": MYP") 0)) }}{{ end }}{{ end }}{{ end }}
   {{ end }}
 </article>
 
@@ -476,5 +477,5 @@
 
 {{ end }}
 
-{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/pack-card.css") }}{{ if .Params.summary_card }}{{ partial "css.html" (dict "page" . "href" "/css/pack.css") }}{{ end }}{{ partial "eal/head.html" . }}{{ end }}
-{{ define "scripts" }}{{ if .Params.summary_card }}<script src="{{ partialCached "asset.html" "/js/pack.js" "/js/pack.js" }}" defer></script>{{ end }}{{ end }}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/pack-card.css") }}{{ if .Params.summary_card }}{{ partial "css.html" (dict "page" . "href" "/css/pack.css") }}{{ end }}{{ partial "eal/head.html" . }}{{ $vb := index (index (site.Data.papers | default dict) "pages" | default dict) .File.ContentBaseName }}{{ if and $vb $vb.b }}{{ partial "css.html" (dict "page" . "href" "/css/rubric-pack.css") }}{{ end }}{{ end }}
+{{ define "scripts" }}{{ if .Params.summary_card }}<script src="{{ partialCached "asset.html" "/js/pack.js" "/js/pack.js" }}" defer></script>{{ end }}{{ $vb := index (index (site.Data.papers | default dict) "pages" | default dict) .File.ContentBaseName }}{{ if and $vb $vb.b }}<script src="{{ partialCached "asset.html" "/js/rubric-pack.js" "/js/rubric-pack.js" }}" defer></script>{{ end }}{{ end }}

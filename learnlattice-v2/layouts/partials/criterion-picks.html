@@ -44,7 +44,7 @@
       <span class="cpk-art">{{ with $art }}{{ partialCached "card-art-use.html" . . }}{{ end }}</span>
       <span class="cpk-g">Grade {{ $g }}</span>
       <span class="cpk-t">{{ strings.TrimSuffix " Summative" (index (split (index (split $p.Title ": MYP") 0) " (Grade") 0) }}</span>
-      <span class="cpk-m">{{ with $p.Params.duration }}{{ . }} · {{ end }}Word pack</span>
+      <span class="cpk-m">{{ with $p.Params.duration }}{{ . }} · {{ end }}{{ if and site.Data.papers (index site.Data.papers.pages $slug) }}PDF and Word{{ else }}Word pack{{ end }}</span>
     </a></li>
     {{- end }}
     {{- end }}

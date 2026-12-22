@@ -1,0 +1,13 @@
+{{- /* paper-buttons.html: "Student paper (PDF)" and "Teacher copy (PDF)" buttons for a page listed in data/papers.yaml
+       (files: tools/gen_papers.py). Call inside .pk-actions with the page as context. */ -}}
+{{- $slug := .File.ContentBaseName -}}
+{{- if and site.Data.papers (index site.Data.papers.pages $slug) -}}
+{{- $b := index site.Data.papers_built $slug -}}
+<a class="pk-btn pk-btn--dl" href="/downloads/papers/{{ $slug }}-student.pdf" download data-paper="student">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+  <span><b>Student paper</b><small>PDF · {{ $b.student_pages }} pages · ready to print</small></span>
+</a>
+<a class="pk-btn pk-btn--open" href="/downloads/papers/{{ $slug }}-teacher.pdf" download data-paper="teacher">
+  <span><b>Teacher copy</b><small>PDF · {{ $b.teacher_pages }} pages · answers and rubric</small></span>
+</a>
+{{- end -}}

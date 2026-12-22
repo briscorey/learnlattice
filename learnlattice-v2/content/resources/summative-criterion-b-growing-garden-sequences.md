@@ -212,7 +212,7 @@ A gardener builds a square garden bed and surrounds it with square border tiles 
 - **Week 2:** a 2 × 2 garden bed surrounded by border tiles
 - **Week 3:** a 3 × 3 garden bed surrounded by border tiles
 
-The garden bed (shaded) grows. Only the border tiles (unshaded) are counted.
+Shade the garden bed in your drawings and leave the border white. Count only the border tiles.
 
 **Key words:** border (the ring of tiles round the bed), week number (n, also the side of the bed), general rule (a formula that gives the tiles straight from n), verify (test on examples), justify (explain why it must always work), equivalent (always equal, for every n).
 

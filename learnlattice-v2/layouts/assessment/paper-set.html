@@ -1,0 +1,70 @@
+{{- /* A full A to D set of printable assessments on one topic (/assessment/algebra/, /assessment/cells/).
+     Front matter: layout "paper-set", set: a key of data/papers.yaml `sets`. The cards come from the data, so a new paper
+     appears here on its own. PDFs and page pictures: tools/gen_papers.py. */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/rubric-pack.css") }}
+<style>
+.pst{max-width:1180px;margin:0 auto;padding:22px 24px 40px;color:var(--ink)}
+.pst-crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:.88rem;color:var(--ink-light)}.pst-crumbs a{color:inherit}
+.pst-hero{max-width:820px;margin:14px 0 26px}
+.pst-hero h1{margin:0 0 10px;font:700 clamp(2rem,4.8vw,3.1rem)/1.06 'Fraunces','Fraunces Fallback',serif}
+.pst-hero p{margin:0;font-size:1.13rem;line-height:1.55;color:var(--ink-light)}
+.pst-jump{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 0;padding:0;list-style:none}
+.pst-jump a{display:inline-flex;align-items:center;gap:8px;padding:7px 15px 7px 8px;border-radius:999px;border:1.5px solid var(--c);color:var(--ink);font-weight:700;text-decoration:none;background:var(--surface-card)}
+.pst-jump b,.pst-l{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font:700 1rem/1 'Atkinson Hyperlegible',sans-serif}
+.pst-card{--c:#1F6FB2;--t:#E3EEF8;display:grid;grid-template-columns:270px minmax(0,1fr);gap:34px;align-items:center;margin:0 0 24px;padding:26px 30px 26px 34px;border-radius:20px;border:1.5px solid var(--border);border-left:9px solid var(--c);background:var(--surface-card);scroll-margin-top:90px}
+.pst-card[data-c="A"],.pst-jump [data-c="A"]{--c:#1F6FB2;--t:#E3EEF8}.pst-card[data-c="B"],.pst-jump [data-c="B"]{--c:#2E7A4C;--t:#DFF3E6}.pst-card[data-c="C"],.pst-jump [data-c="C"]{--c:#B4570C;--t:#FBEBDC}.pst-card[data-c="D"],.pst-jump [data-c="D"]{--c:#A6155B;--t:#FCE4F0}
+.pst-pages{position:relative;display:block;height:330px}
+.pst-pages img{position:absolute;width:196px;height:auto;aspect-ratio:620/877;border:1.4px solid #9AA8AE;border-radius:4px;background:#fff;transition:transform .22s}
+.pst-pages img:nth-child(1){left:66px;top:44px;transform:rotate(6deg)}.pst-pages img:nth-child(2){left:34px;top:26px;transform:rotate(1deg)}.pst-pages img:nth-child(3){left:0;top:10px;transform:rotate(-4deg)}
+.pst-card:hover .pst-pages img:nth-child(1){transform:rotate(9deg) translateX(8px)}.pst-card:hover .pst-pages img:nth-child(3){transform:rotate(-7deg) translateX(-5px)}
+.pst-k{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-weight:700;color:var(--ink-light)}
+.pst-card h2{margin:0 0 8px;font:700 clamp(1.45rem,3vw,1.95rem)/1.14 'Fraunces','Fraunces Fallback',serif}.pst-card h2 a{color:var(--ink);text-decoration:none}.pst-card h2 a:hover{text-decoration:underline}
+.pst-card p{margin:0 0 12px;line-height:1.55;font-size:1.04rem}
+.pst-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px;padding:0;list-style:none}.pst-chips li{padding:3px 12px;border-radius:999px;background:var(--t);color:#1F2A2E;font-size:.9rem;font-weight:700}
+.pst-b{display:flex;flex-wrap:wrap;gap:10px}
+.pst-b a{display:inline-flex;flex-direction:column;justify-content:center;min-height:52px;padding:7px 19px;border-radius:13px;border:2px solid var(--c);font-weight:700;line-height:1.2;text-decoration:none;color:var(--ink);background:var(--surface-card)}
+.pst-b a small{font-weight:400;font-size:.82rem;opacity:.92}.pst-b a.pst-main{background:var(--c);color:#fff}.pst-b a:hover{transform:translateY(-2px)}.pst-b a:focus-visible,.pst-jump a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.pst-more{margin:12px 0 0!important;font-size:.98rem!important}.pst-more a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.pst-body{max-width:800px;margin:34px 0 0;font-size:1.06rem;line-height:1.65}.pst-body h2{font:700 1.6rem/1.2 'Fraunces','Fraunces Fallback',serif;margin:32px 0 8px}.pst-body h3{font-size:1.12rem;margin:20px 0 4px}.pst-body a{color:var(--teal)}.pst-body table{border-collapse:collapse;width:100%}.pst-body th,.pst-body td{border:1px solid var(--border);padding:8px 11px;text-align:left}
+.pst .psx{padding:0;margin-top:36px}
+@media (max-width:760px){.pst{padding:16px 16px 34px}.pst-card{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 16px 20px 18px}.pst-pages{height:214px;width:210px;margin:0 auto}.pst-pages img{width:128px}.pst-b a{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.pst-pages img,.pst-b a{transition:none}.pst-b a:hover{transform:none}}
+</style>{{ end }}
+{{ define "main" }}
+{{- $set := index site.Data.papers.sets .Params.set -}}
+{{- $names := cond (eq $set.subject "math") (dict "A" "Knowing and understanding" "B" "Investigating patterns" "C" "Communicating" "D" "Real-life contexts") (dict "A" "Knowing and understanding" "B" "Inquiring and designing" "C" "Processing and evaluating" "D" "Impacts of science") -}}
+<article class="pst" data-pagefind-body>
+  <div class="pst-crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/assessment/">Assessment</a><span aria-hidden="true">›</span><span aria-current="page">{{ $set.title }}</span></div>
+  <header class="pst-hero">
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Params.lede }}</p>
+    <ul class="pst-jump" aria-label="Jump to a criterion">{{ range $set.papers }}<li><a href="#criterion-{{ lower .criterion }}" data-c="{{ .criterion }}"><b>{{ .criterion }}</b>{{ index $names .criterion }}</a></li>{{ end }}</ul>
+  </header>
+  {{- $vb := slice }}
+  {{- range $set.papers }}
+  {{- $slug := .slug }}{{ $c := .criterion }}{{ $p := site.GetPage (printf "/resources/%s" $slug) }}{{ $b := index site.Data.papers_built $slug }}
+  {{- if not $p }}{{ errorf "data/papers.yaml: no page %s" $slug }}{{ end }}
+  {{- if (index site.Data.papers.pages $slug).b }}{{ $vb = $vb | append $slug }}{{ end }}
+  {{- $name := index (split $p.Title ": MYP") 0 }}
+  <section class="pst-card" id="criterion-{{ lower $c }}" data-c="{{ $c }}" aria-labelledby="pst-{{ $c }}">
+    <a class="pst-pages" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ range slice 3 2 1 }}<img src="/img/papers/pages/{{ $slug }}-{{ . }}.webp" width="196" height="277" alt="" {{ if ne $c "A" }}loading="lazy" {{ end }}decoding="async">{{ end }}</a>
+    <div>
+      <p class="pst-k"><span class="pst-l">{{ $c }}</span>Criterion {{ $c }}: {{ index $names $c }}</p>
+      <h2 id="pst-{{ $c }}"><a href="{{ $p.RelPermalink }}">{{ $name }}</a></h2>
+      <p>{{ $p.Params.hook }}</p>
+      <ul class="pst-chips"><li>{{ partial "grades/label.html" (partial "grades/of.html" $p) }}</li>{{ with $p.Params.duration }}<li>{{ . }}</li>{{ end }}<li>{{ $b.student_pages }} pages</li></ul>
+      <div class="pst-b">
+        <a class="pst-main" href="/downloads/papers/{{ $slug }}-student.pdf" download data-paper="student">Student paper<small>PDF, ready to print</small></a>
+        <a href="/downloads/papers/{{ $slug }}-teacher.pdf" download data-paper="teacher">Teacher copy<small>PDF, answers and rubric</small></a>
+        {{ with $p.Params.pack_docx }}<a href="{{ . }}" download>Edit it<small>Word document</small></a>{{ end }}
+      </div>
+      <p class="pst-more"><a href="{{ $p.RelPermalink }}">Look inside and see the teaching notes</a></p>
+    </div>
+  </section>
+  {{- end }}
+  {{ range $vb }}{{ $p := site.GetPage (printf "/resources/%s" .) }}{{ partial "version-b.html" (dict "slug" . "name" (index (split $p.Title ": MYP") 0)) }}{{ end }}
+  <div class="pst-body">{{ .Content }}</div>
+  {{ partial "paper-sets.html" (dict "page" . "skip" .Params.set) }}
+</article>
+{{ end }}
+{{ define "scripts" }}<script src="{{ partialCached "asset.html" "/js/rubric-pack.js" "/js/rubric-pack.js" }}" defer></script>{{ end }}

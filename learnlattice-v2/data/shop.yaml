@@ -7,7 +7,7 @@ buttondown: "https://buttondown.com/api/emails/embed-subscribe/learnlattice"
 # and creating the tags in Buttondown.
 tags_enabled: false
 # Tags used by other forms on the site (the rubric pack on /free-rubric-pack/ and /welcome/).
-other_tags: ["rubric-pack"]
+other_tags: ["rubric-pack", "version-b"]
 
 # Free sample pack. The PDF and data/worksheets_sample_pack.json are made by tools/gen_sample_pack.py.
 sample_pack:

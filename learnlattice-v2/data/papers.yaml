@@ -1,0 +1,86 @@
+# Printable assessment papers: one entry per resource page that offers a PDF student paper and a PDF teacher copy.
+# tools/gen_papers.py builds static/downloads/papers/<slug>-student.pdf and <slug>-teacher.pdf from the page's own Markdown
+# ("## Student Task Sheet", "## Task-Specific Rubric", "## Marking Guide"), plus preview pictures in static/img/papers/pages/.
+# The page shows its download buttons when its slug is here (layouts/partials/paper-buttons.html).
+#   set      which A to D set it belongs to (data key under `sets`)
+#   score    parts: four parts of 8 marks, a level for each | marks: one total | strands: a level for each strand
+#   space    question number -> writing space on the student paper. line = one answer line; work N = N cm of blank space
+#            with an answer line; lines N = N ruled lines; grid N = N cm of squared paper; axes = a blank graph; none
+#            table H R = rows H cm high, at least R of them; letters, chain, solution = see space_html
+#   break    parts that start on a new page (default: every part when score is parts)
+#   b        an unseen version B for newsletter readers: papers/<slug>-b.md
+sets:
+  algebra:
+    title: "Algebra"
+    subject: math
+    grades: "Grades 7–8"
+    url: /assessment/algebra/
+    papers:
+      - {criterion: A, slug: algebra-test-criterion-a}
+      - {criterion: B, slug: summative-criterion-b-growing-garden-sequences}
+      - {criterion: C, slug: the-fish-tank-criterion-c}
+      - {criterion: D, slug: the-mobile-phone-plan-problem}
+  cells:
+    title: "Cells"
+    subject: science
+    grades: "Grades 6–9"
+    url: /assessment/cells/
+    papers:
+      - {criterion: A, slug: cells-test-criterion-a}
+      - {criterion: B, slug: thirsty-cells-osmosis-challenge}
+      - {criterion: C, slug: measuring-cells-microscope-criterion-c}
+      - {criterion: D, slug: meat-without-the-animal-criterion-d}
+pages:
+  algebra-test-criterion-a:
+    set: algebra
+    score: parts
+    need: "Pen, pencil and ruler. No calculator."
+    space: {1: line, 2: line, 3: "work 1.5", 4: "work 1.5", 5: "work 1.5", 6: none, 7: none, 8: "work 1.4", 9: "work 1.4", 10: "work 3.4", 11: "work 3.4", 12: line, 13: "work 1.6",
+            14: "work 1.9", 15: "work 0.8", 16: "work 1.9", 17: line, 18: "work 1.9", 19: "work 6", 20: "work 6.5", 21: "work 9"}
+    b: {space: {}}
+  the-fish-tank-criterion-c:
+    set: algebra
+    score: parts
+    need: "Pen, pencil and ruler. No calculator."
+    space: {1: none, 2: line, 3: "lines 1", 4: none, 5: "lines 3", 6: axes, 7: line, 8: "lines 3", 9: "lines 2", 10: "blank 7.4", 11: "blank 6.6", 12: "blank 2.4", 13: "solution"}
+  cells-test-criterion-a:
+    set: cells
+    right: [cell-cubes]     # this diagram sits beside its text
+    score: parts
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "letters P Q R S", 2: none, 3: "lines 1", 4: "chain 4", 5: "lines 1", 6: "lines 3", 7: "work 1.2", 8: "work 2.2", 9: "lines 3", 10: "lines 3", 11: none, 12: "lines 4", 13: "lines 10", 14: "lines 11"}
+    b: {space: {12: "lines 3"}}
+  meat-without-the-animal-criterion-d:
+    set: cells
+    score: strands
+    strands: ["Science and problem", "Implications", "Science words", "Sources"]
+    need: "Pen."
+    space: {1: "lines 6", 2: "lines 9", 3: "lines 5", 4: "table 4.4", 5: "lines 9", 6: "lines 21", 7: "lines 7", 8: "lines 8"}
+    break: ["Source Cards", "Part A", "Part B", "Part C", "Part D"]
+  summative-criterion-b-growing-garden-sequences:
+    set: algebra
+    score: marks
+    need: "Pen, pencil and ruler. No calculator."
+    space: {1: "grid 5.5", 2: none, 3: "lines 3", 4: "work 1.6", 5: "work 2.6", 6: "blank 3.2", 7: "blank 4", 8: "blank 6", 9: "blank 5", 10: "lines 4", 11: "blank 3.4", 12: "blank 3.4"}
+    break: ["Part B", "Part D"]
+  the-mobile-phone-plan-problem:
+    set: algebra
+    score: strands
+    strands: ["Identify", "Model", "Solve", "Accuracy", "Makes sense"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 5", 2: "lines 3", 3: "blank 2.8", 4: "table5 Plan A;Plan B;Plan C|Data (GB);0;4;8;12;16", 5: "grid 16", 6: "blank 6", 7: "blank 6.5", 8: "blank 7", 9: "blank 8", 10: "lines 9", 11: "lines 11", 12: "lines 11"}
+    break: ["Part A", "Part C", "Part E"]
+  thirsty-cells-osmosis-challenge:
+    set: cells
+    score: strands
+    strands: ["Question", "Hypothesis", "Variables and data", "Method"]
+    need: "Pen, pencil and ruler."
+    space: {1: "lines 4", 2: "lines 3", 3: "lines 3", 4: "lines 7", 5: "table 2.6", 6: "lines 4", 7: "lines 6", 8: "lines 5", 9: "lines 14", 10: "blank 5.5", 11: "table 1.9 5", 12: "lines 3"}
+    break: ["Part A", "Part C", "Part D", "Part E"]
+  measuring-cells-microscope-criterion-c:
+    set: cells
+    score: strands
+    strands: ["Present data", "Interpret", "Prediction", "Method", "Improve"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "work 1.6", 2: "lines 4", 3: "blank 7.5", 4: "grid 12", 5: "blank 3.4", 6: "blank 3.4", 7: "lines 4", 8: "lines 9", 9: "lines 9", 10: "lines 10", 11: "lines 10"}
+    break: ["Part A", "Part B", "Part C", "Part D", "Part E"]

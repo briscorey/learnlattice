@@ -65,6 +65,10 @@ jobs:
         if: always()
         run: python3 tools/check_packs.py -v
 
+      - name: Printable assessment papers match their pages (static/downloads/papers, tools/gen_papers.py, tools/gen_paper_figs.py)
+        if: always()
+        run: python3 tools/gen_paper_figs.py --check && python3 tools/gen_papers.py --check
+
       - name: EAL Word word mats match data/eal (static/downloads/eal, tools/gen_eal_mats.py)
         if: always()
         run: python3 tools/gen_eal_mats.py --check -v
