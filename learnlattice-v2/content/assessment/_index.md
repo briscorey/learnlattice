@@ -26,6 +26,10 @@ This toolkit includes rubric reference cards for all four MYP criteria ([A](/ass
 
 Each criterion is marked from 0 to 8. Each link opens a full teacher's guide with the strands, what each level looks like and example tasks. For complete science summatives, see the [MYP science assessment task bank](/assessment/myp-science-assessment-tasks/): Criterion B, C and D tasks built around the virtual labs.
 
+### From Four Levels to One Grade
+
+The [MYP grade calculator](/blog/myp-grade-boundaries-calculator/) adds the four levels and gives the 1 to 7 grade, for one student or a whole class. The same page has the boundary table and examples of how to choose a level when the evidence is mixed.
+
 ### Why This Matters
 
 Most MYP teachers spend hours writing assessment tasks, grading student work, and then second-guessing whether their judgement aligns with the IB standard. These tools save that time. Print a rubric card for your desk. Open an exemplar during moderation. Copy a comment from the bank and adapt it. The goal is assessment that is accurate, efficient, and consistent across your department.

@@ -1,0 +1,42 @@
+{{- /* MYP grade calculator: four criterion levels to a 1-7 grade, one student or a pasted class list. Model and events:
+     static/js/grade-calculator.js. Styles: static/css/grade-calculator.css. Both load only on posts that use it (blog/single.html). */ -}}
+{{- $start := slice 6 5 7 6 -}}
+<figure class="gc" data-gc aria-labelledby="gc-t">
+  <h3 class="gc-title" id="gc-t">MYP grade calculator</h3>
+  <noscript><p class="gc-nojs">The calculator needs JavaScript. Add your four levels by hand and use the table below: it gives the same answer.</p><style>.gc-tabs,.gc-pane{display:none!important}</style></noscript>
+  <div class="gc-tabs" role="group" aria-label="What do you want to work out?">
+    <button type="button" data-gc-tab="one" aria-pressed="true">One student</button>
+    <button type="button" data-gc-tab="many" aria-pressed="false">A whole class</button>
+  </div>
+  <div class="gc-pane gc-one" data-gc-one>
+    <div class="gc-picks">
+      {{- range $i, $c := slice "a" "b" "c" "d" }}
+      <fieldset class="gc-row gc-row--{{ $c }}"><legend>Criterion {{ upper $c }}</legend><div class="gc-lv">
+        {{- range $n := seq 0 8 }}<label><input type="radio" name="gc-{{ $c }}" data-c="{{ $c }}" value="{{ $n }}"{{ if eq $n (index $start $i) }} checked{{ end }}><span>{{ $n }}</span></label>{{ end -}}
+      </div></fieldset>
+      {{- end }}
+    </div>
+    <div class="gc-res" data-gc-dial data-g="6">
+      <p class="gc-cap">MYP grade</p>
+      <p class="gc-big" data-gc-grade>6</p>
+      <p class="gc-tot"><b data-gc-total>24</b> out of 32</p>
+    </div>
+    <div class="gc-strip" aria-hidden="true">
+      <span class="gc-mark" data-gc-mark style="left:73.4375%">24</span>
+      {{- range $i, $w := slice 5 4 5 4 5 4 5 }}<i data-g="{{ add $i 1 }}" style="flex:{{ $w }}">{{ add $i 1 }}</i>{{ end -}}
+    </div>
+    <p class="gc-say" data-gc-say role="status">4 levels more would make a 7. Criterion B is the lowest, so start there.</p>
+  </div>
+  <div class="gc-pane gc-many" data-gc-many hidden>
+    <label class="gc-lab" for="gc-paste">Paste from your spreadsheet: a name, then the levels for A, B, C and D. One student on each line.</label>
+    <textarea id="gc-paste" data-gc-paste rows="6" spellcheck="false" autocomplete="off" placeholder="Student 1, 6, 5, 7, 6"></textarea>
+    <div class="gc-btns"><button type="button" class="gc-btn gc-btn--main" data-gc-go>Work out the grades</button><button type="button" class="gc-btn" data-gc-example>Try an example class</button></div>
+    <p class="gc-priv">Your list stays in this browser tab. Nothing is sent or saved.</p>
+    <p class="gc-say" data-gc-sum role="status"></p>
+    <div data-gc-out hidden>
+      <div class="gc-bars" aria-hidden="true">{{ range $n := seq 1 7 }}<div><i data-g="{{ $n }}" data-gc-bar="{{ $n }}"></i><small>0</small><b>{{ $n }}</b></div>{{ end }}</div>
+      <div class="gc-scroll" tabindex="0" role="region" aria-label="Class results"><table><thead><tr><th scope="col">Student</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">Total</th><th scope="col">Grade</th><th scope="col">Look again</th></tr></thead><tbody data-gc-rows></tbody></table></div>
+      <button type="button" class="gc-btn" data-gc-copy>Copy the results</button>
+    </div>
+  </div>
+</figure>

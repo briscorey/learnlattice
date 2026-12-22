@@ -63,7 +63,7 @@ VISUAL_SHORTCODES = {
     "ray-box", "roll-the-circle", "root-two", "scale-stretcher", "sci-task-graph", "scroll-story", "see-the-sound",
     "shadow-triangles", "smart-diagram", "squares-on-the-sides", "story-graph", "survivor-circle",
     "tear-slide-unroll", "three-answers", "two-views-of-the-sky", "variable-lab", "worked-example", "lab-dials",
-    "command-meter", "converter", "exemplar-viewer",
+    "command-meter", "converter", "exemplar-viewer", "grade-calculator",
 }
 TAXONOMY_PREFIXES = ("/tags/", "/subjects/", "/year-levels/", "/resource-types/", "/key-concepts/", "/global-contexts/")
 

@@ -167,6 +167,7 @@ pages:
 - {page: "blog/integers-without-the-tricks", type: blog, score: 59, missing: [practice, faq, words]}
 - {page: "blog/making-the-particle-model-visible", type: blog, score: 63, missing: [faq, practice, words]}
 - {page: "blog/maths-criterion-a-familiar-and-unfamiliar", type: blog, score: 60, missing: [practice, faq, words]}
+- {page: "blog/myp-grade-boundaries-calculator", type: blog, score: 100, missing: []}
 - {page: "blog/myp-math-criterion-a-complete-guide", type: blog, score: 98, missing: [author]}
 - {page: "blog/myp-math-criterion-b-complete-guide", type: blog, score: 98, missing: [author]}
 - {page: "blog/myp-math-criterion-c-complete-guide", type: blog, score: 95, missing: [words, author]}

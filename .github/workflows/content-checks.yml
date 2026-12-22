@@ -115,6 +115,10 @@ jobs:
         if: always()
         run: node tests/shelf-core.test.js
 
+      - name: MYP grade calculator tests (static/js/grade-calculator.js and the numbers in the post)
+        if: always()
+        run: node tests/grade-calculator.test.js
+
       - name: Worksheet generator tests (every generated answer verified, parser, reproducible sheets)
         if: always()
         run: node tests/worksheets.test.js

@@ -1,0 +1,14 @@
+{{- /* The MYP 1-7 table (criterion levels total to grade) with our own short description of each grade. */ -}}
+<div class="gb-wrap"><table class="gb"><caption>MYP grade boundaries: total of the four criterion levels, out of 32</caption>
+<thead><tr><th scope="col">Grade</th><th scope="col">Total</th><th scope="col">In plain words</th></tr></thead><tbody>
+{{- range slice
+  (slice 7 "28–32" "Excellent and often original. Works independently, even in new situations.")
+  (slice 6 "24–27" "Very strong. Thinks critically, and often manages new situations alone.")
+  (slice 5 "19–23" "Secure. Handles familiar work well and some new situations with help.")
+  (slice 4 "15–18" "Good basic understanding, with a few gaps. Needs help when the situation is new.")
+  (slice 3 "10–14" "Acceptable. Understands many ideas, with clear gaps.")
+  (slice 2 "6–9" "Limited. Significant gaps in many ideas.")
+  (slice 1 "1–5" "Very limited. Most ideas are not yet understood.") }}
+<tr><th scope="row"><b data-g="{{ index . 0 }}">{{ index . 0 }}</b></th><td>{{ index . 1 }}</td><td>{{ index . 2 }}</td></tr>
+{{- end }}
+</tbody></table></div>

@@ -91,5 +91,5 @@
 
 {{ end }}
 
-{{ define "head" }}{{ if gt (len (intersect (.Params.tags | default slice) (slice "Criterion A" "Criterion B" "Criterion C" "Criterion D"))) 0 }}{{ partial "css.html" (dict "page" . "href" "/css/rubric-pack.css") }}{{ end }}{{ end }}
-{{ define "scripts" }}{{ if gt (len (intersect (.Params.tags | default slice) (slice "Criterion A" "Criterion B" "Criterion C" "Criterion D"))) 0 }}<script src="{{ partialCached "asset.html" "/js/rubric-pack.js" "/js/rubric-pack.js" }}" defer></script>{{ end }}{{ end }}
+{{ define "head" }}{{ if .HasShortcode "grade-calculator" }}{{ partial "css.html" (dict "page" . "href" "/css/grade-calculator.css") }}{{ end }}{{ if gt (len (intersect (.Params.tags | default slice) (slice "Criterion A" "Criterion B" "Criterion C" "Criterion D"))) 0 }}{{ partial "css.html" (dict "page" . "href" "/css/rubric-pack.css") }}{{ end }}{{ end }}
+{{ define "scripts" }}{{ if .HasShortcode "grade-calculator" }}<script src="{{ partialCached "asset.html" "/js/grade-calculator.js" "/js/grade-calculator.js" }}" defer></script>{{ end }}{{ if gt (len (intersect (.Params.tags | default slice) (slice "Criterion A" "Criterion B" "Criterion C" "Criterion D"))) 0 }}<script src="{{ partialCached "asset.html" "/js/rubric-pack.js" "/js/rubric-pack.js" }}" defer></script>{{ end }}{{ end }}

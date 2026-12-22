@@ -79,7 +79,7 @@ Hours of practice, Test score (%)
 - [Shadow Detectives](/resources/light-and-shadows-investigation/). Grade 6, Grade 7
 - [Nutrition Labels: Do the Numbers Add Up?](/resources/nutrition-labels-do-the-numbers-add-up/). Grade 6, Grade 7
 
-See also: [Criterion C Rubric Reference Card](/assessment/criterion-c/) for a printable desk reference.
+See also: [Criterion C Rubric Reference Card](/assessment/criterion-c/) for a printable desk reference. To turn your four levels into a final grade, use the [MYP grade calculator](/blog/myp-grade-boundaries-calculator/).
 
 ## Frequently Asked Questions
 

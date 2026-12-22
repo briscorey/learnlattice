@@ -96,7 +96,7 @@ Students choose the independent variable, control the rest and run repeat trials
 - [The Sinking Orange](/resources/density-and-floating-investigation/): Grades 6–7
 - [The Circuit Detective](/resources/electricity-and-circuits-investigation/): Grades 8–9
 
-See also: the [level ladders on the Assessment hub](/assessment/#ladders) for student-friendly versions of every band.
+See also: the [level ladders on the Assessment hub](/assessment/#ladders) for student-friendly versions of every band. To turn your four levels into a final grade, use the [MYP grade calculator](/blog/myp-grade-boundaries-calculator/).
 
 ## Frequently Asked Questions
 

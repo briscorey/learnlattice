@@ -88,7 +88,7 @@ The most common mistake is creating tests that only assess the lowest bands. A t
 - [The Invisible Force Field](/resources/magnetism-and-fields-investigation/): Grades 7–8
 - [Nutrition Labels: Do the Numbers Add Up?](/resources/nutrition-labels-do-the-numbers-add-up/): Grades 6–7
 
-See also: the [level ladders on the Assessment hub](/assessment/#ladders) for student-friendly versions of every band in all four science criteria.
+See also: the [level ladders on the Assessment hub](/assessment/#ladders) for student-friendly versions of every band in all four science criteria. To turn your four levels into a final grade, use the [MYP grade calculator](/blog/myp-grade-boundaries-calculator/).
 
 ## Frequently Asked Questions
 
