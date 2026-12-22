@@ -65,11 +65,47 @@ html.dark .nav-dd-ws-br small{color:#e2e8f0}
   .nav-dd-icon{width:32px;height:32px;font-size:16px;border-radius:9px}
   .nav-dd-icon>svg{width:23px;height:23px}
 }
-/* Tablet widths: keep menu labels on one line */
+/* The header stays on one line from 769 px up (menu spec Dec 2026; tools/nav_smoke.py checks every 10 px from
+   1024 to 1440 with a 17 px scrollbar): labels never wrap, the Ctrl K hint goes below 1360 px and below 1200 px the
+   search is an icon button (its label stays for screen readers) */
+nav .nav-link{white-space:nowrap}
+@media (max-width:1199px) and (min-width:769px){
+  nav .nav-search span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  nav .nav-search kbd{display:none}
+  nav .nav-search{padding:7px 9px!important}
+}
+@media (max-width:1359px) and (min-width:1200px){
+  nav .nav-search kbd{display:none}
+  nav .nav-links{gap:12px}
+}
 @media (max-width:1080px) and (min-width:769px){
   nav .nav-links{gap:10px!important}
-  nav .nav-link{white-space:nowrap;font-size:14px}
-  nav .nav-search span,nav .nav-search kbd{display:none}
+  nav .nav-link{font-size:14px}
+}
+
+/* Grouped dropdown (Assessment: Assess | Plan), one column per group */
+.nav-dd-col{display:grid;gap:4px;align-content:start}
+.nav-dd-group{font:700 11px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);padding:6px 14px 4px}
+@media (min-width:769px){.nav-dd-grid--groups{grid-template-columns:1fr 1fr;min-width:600px;gap:4px 8px}}
+
+/* Phone menu: the six items are accordions, closed until tapped, one open at a time (static/js/nav.js) */
+@media (max-width:768px){
+  nav.nav-open{align-content:flex-start}
+  nav.nav-open .nav-links>.nav-item{padding:0!important;background:none!important}
+  nav .nav-item>.nav-link{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 6px;font-size:16px;border-bottom:1px solid var(--border)}
+  nav .nav-item.has-dropdown>.nav-dropdown{display:none}
+  nav .nav-item.has-dropdown>.nav-link[aria-expanded=true]+.nav-dropdown{display:block;margin:8px 0 10px 6px;padding:2px 0 2px 8px!important;
+    border:0!important;border-left:3px solid var(--teal)!important;border-radius:0!important;box-shadow:none!important;background:none!important}
+  nav .nav-item.has-dropdown:hover .nav-caret,nav .nav-item.has-dropdown:focus-within .nav-caret{transform:none}
+  nav .nav-item.has-dropdown>.nav-link[aria-expanded=true] .nav-caret{transform:rotate(180deg)}
+  nav .nav-caret{width:16px;height:16px}
+  .nav-dd-grid--groups{grid-template-columns:1fr}
+  .nav-dd-group{padding:8px 0 2px 14px}
+}
+@media (max-width:640px){
+  nav .nav-dropdown-copy,.nav-dd-ws-br,.nav-dd-feature{display:none!important}
+  nav .nav-dropdown-item{padding:6px 0 6px 10px!important;align-items:center}
+  nav .nav-dd-ws{margin-top:4px;padding:6px 0 0}
 }
 @media (max-width:960px) and (min-width:769px){
   nav{padding:0 14px!important;gap:12px!important}
@@ -78,6 +114,15 @@ html.dark .nav-dd-ws-br small{color:#e2e8f0}
   nav .nav-link{font-size:13.5px}
   nav .nav-search{margin-left:0;padding:7px 9px!important}
 }
+
+/* Footer: brand, then five link columns (layouts/partials/footer.html) */
+.footer-inner{gap:40px}
+.footer-inner>div:first-child{flex:0 0 240px}
+.footer-links{display:grid!important;grid-template-columns:repeat(5,minmax(0,auto));gap:24px 40px!important;flex:1;justify-content:end}
+.footer-col a{line-height:1.35}
+@media (max-width:1180px){.footer-inner{flex-direction:column}.footer-inner>div:first-child{flex:none}.footer-links{width:100%;justify-content:start}}
+@media (max-width:860px){.footer-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.footer-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px!important}.footer-col .footer-h{margin-top:20px}.footer-col a{font-size:13.5px;margin-bottom:8px}}
 
 /* Footer column titles are h2 (they follow the page's own h1/h2 content); styled as the old small caps labels */
 .footer-col .footer-h{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',Georgia,serif;font-size:12px;font-weight:600;line-height:1.7;text-transform:uppercase;letter-spacing:.1em;color:var(--ll-violet,var(--ink-muted));margin:1.33em 0 16px}

@@ -49,38 +49,13 @@ summaryLength = 30
   ads_enabled = false
   description = "Free inquiry-based MYP Mathematics & Science investigations for Grades 6–9. Criterion-mapped, EAL-scaffolded, and classroom-tested by a working teacher."
 
-  [[params.nav_dropdowns]]
-    key = "assessment"
-    [[params.nav_dropdowns.items]]
-      title = "Assessment hub"
-      icon = "rubric"
-      url = "/assessment/"
-      description = "Level ladders, exemplars, command terms"
-    [[params.nav_dropdowns.items]]
-      title = "Investigations library"
-      icon = "microscope"
-      url = "/investigations/"
-      description = "Search and filter every pack"
-    [[params.nav_dropdowns.items]]
-      title = "Unit planning hub"
-      icon = "compass"
-      url = "/unit-planning/"
-      description = "Concepts, contexts, unit plans"
-    [[params.nav_dropdowns.items]]
-      title = "Enhanced MYP (2028)"
-      icon = "wave"
-      url = "/enhanced-myp/"
-      description = "Timeline, crosswalk, converter"
-    [[params.nav_dropdowns.items]]
-      title = "Statement of inquiry"
-      icon = "pen"
-      url = "/statement-of-inquiry/"
-      description = "Builder and 40 examples"
-    [[params.nav_dropdowns.items]]
-      title = "Thinking task of the week"
-      icon = "thinking"
-      url = "/thinking-task/"
-      description = "A free starter every week"
+  # The header menu (layouts/partials/header.html; menu spec Dec 2026: six top items, listed in menu.main below). One
+  # entry per dropdown, keyed by the menu identifier. An item is {title, icon, url, description, color} or, in the two
+  # subject menus, {topic = "<data/subject_topics.yaml topic key>", icon, color}: its label, link (the topic's first
+  # `see_all` page, or `url` to override) and one-line description come from the data file. `group` starts a small
+  # heading (Assessment menu: Assess, Plan). Menu links into the subject pages are #fragments that page routes
+  # (data/shelf_pages.yaml `hashes`), never ?queries, so the ~950 pages do not each link a crawlable query URL.
+  # Icons here are served from the shared sprite /icons/v/core.svg: run python3 tools/gen_ink.py after changing them.
   [[params.nav_dropdowns]]
     key = "mathematics"
     worksheets = "maths"   # adds the worksheet generators band (layouts/partials/worksheets/nav-menu.html)
@@ -90,35 +65,25 @@ summaryLength = 30
       url = "/subjects/mathematics/"
       description = "Lessons, worksheets and tasks by topic, grade and MYP criterion."
     [[params.nav_dropdowns.items]]
-      title = "Number Sense"
+      topic = "number"
       icon = "abacus"
       color = "#1F6FB2"
-      url = "/subjects/number-sense/"
-      description = "Place value, powers, number systems."
     [[params.nav_dropdowns.items]]
-      title = "Fractions & Ratios"
+      topic = "fractions-ratio"
       icon = "fraction"
       color = "#B4570C"
-      url = "/subjects/fractions/"
-      description = "Fractions, ratios, proportional reasoning."
     [[params.nav_dropdowns.items]]
-      title = "Algebra"
+      topic = "algebra"
       icon = "variable-x"
       color = "#7B3FBF"
-      url = "/subjects/algebra/"
-      description = "Patterns, equations, functions."
     [[params.nav_dropdowns.items]]
-      title = "Geometry"
+      topic = "geometry"
       icon = "protractor"
       color = "#2E7A4C"
-      url = "/subjects/geometry/"
-      description = "Shape, angle, similarity, Pythagoras."
     [[params.nav_dropdowns.items]]
-      title = "Statistics & Probability"
+      topic = "statistics"
       icon = "dice-pair"
       color = "#C0186A"
-      url = "/subjects/statistics/"
-      description = "Data, chance, inference."
     [[params.nav_dropdowns.items]]
       title = "Assessment tasks"
       icon = "target"
@@ -129,10 +94,10 @@ summaryLength = 30
       title = "Exemplars"
       icon = "answer-key"
       color = "#A16207"
-      url = "/subjects/mathematics/?type=exemplar#browse"
+      url = "/subjects/mathematics/#exemplars"
       description = "Annotated student work with levels."
     [[params.nav_dropdowns.items]]
-      title = "Explainers & worked examples"
+      title = "Worked examples"
       icon = "idea"
       color = "#4F46E5"
       url = "/subjects/mathematics/#worked-examples"
@@ -142,68 +107,45 @@ summaryLength = 30
     key = "science"
     worksheets = "science"   # the science worksheet generators band (layouts/partials/worksheets/nav-menu.html)
     [[params.nav_dropdowns.items]]
-      title = "All Sciences"
+      title = "All Science"
       icon = "microscope"
       url = "/subjects/science/"
-      description = "Browse all {science} science investigations."
+      description = "Browse all {science} science resources."
     [[params.nav_dropdowns.items]]
-      title = "Biology"
-      icon = "cell"
-      url = "/subjects/biology/"
-      description = "Cells, systems, adaptation, inheritance."
-    [[params.nav_dropdowns.items]]
-      title = "Chemistry"
-      icon = "flask"
-      url = "/subjects/chemistry/"
-      description = "Reactions, particles, acids, materials."
-    [[params.nav_dropdowns.items]]
-      title = "Physics"
+      topic = "physics"
       icon = "bulb-on"
-      url = "/subjects/physics/"
-      description = "Forces, energy, waves, circuits."
+      color = "#1F6FB2"
     [[params.nav_dropdowns.items]]
-      title = "Earth Science"
-      icon = "volcano"
-      url = "/subjects/earth-science/"
-      description = "Rocks, tectonics, earthquakes."
+      topic = "chemistry"
+      icon = "flask"
+      color = "#C0186A"
     [[params.nav_dropdowns.items]]
-      title = "Space Science"
-      icon = "rocket"
-      url = "/subjects/space-science/"
-      description = "Stars, planets, orbits."
+      topic = "biology"
+      icon = "cell"
+      color = "#2E7A4C"
     [[params.nav_dropdowns.items]]
-      title = "Ecology"
-      icon = "tree"
-      url = "/subjects/ecology/"
-      description = "Ecosystems, food webs, biodiversity."
-
-  [[params.nav_dropdowns]]
-    key = "grades"
+      topic = "earth-space"
+      icon = "orbit"
+      color = "#A0550C"
+      url = "/subjects/science/#earth-space"   # two topic pages (earth-science, space-science): the shelf instead
     [[params.nav_dropdowns.items]]
-      title = "All Grades"
-      icon = "layers"
-      url = "/year-levels/"
-      description = "Browse the complete Grades 6–9 library."
+      title = "Assessment tasks"
+      icon = "target"
+      color = "#0F766E"
+      url = "/subjects/science/#assessment"
+      description = "Summatives, criterion tasks and investigation packs."
     [[params.nav_dropdowns.items]]
-      title = "Grade 6"
-      icon = "grade-6"
-      url = "/year-levels/grade-6/"
-      description = "{grade-6} resources · Number sense, ecosystems, Earth systems."
+      title = "Exemplars"
+      icon = "answer-key"
+      color = "#A16207"
+      url = "/subjects/science/#exemplars"
+      description = "Marked student work and model lab reports."
     [[params.nav_dropdowns.items]]
-      title = "Grade 7"
-      icon = "grade-7"
-      url = "/year-levels/grade-7/"
-      description = "{grade-7} resources · Ratios, ecology, forces, tectonics."
-    [[params.nav_dropdowns.items]]
-      title = "Grade 8"
-      icon = "grade-8"
-      url = "/year-levels/grade-8/"
-      description = "{grade-8} resources · Algebra, cells, energy, circuits."
-    [[params.nav_dropdowns.items]]
-      title = "Grade 9"
-      icon = "grade-9"
-      url = "/year-levels/grade-9/"
-      description = "{grade-9} resources · Statistics, chemistry, waves, space."
+      title = "Virtual labs"
+      icon = "bunsen"
+      color = "#7E22CE"
+      url = "/subjects/science/#labs"
+      description = "The labs on the science shelves, by topic."
 
   [[params.nav_dropdowns]]
     key = "labs"
@@ -250,34 +192,74 @@ summaryLength = 30
       description = "Lesson slides and worksheets for every lab"
 
   [[params.nav_dropdowns]]
+    key = "assessment"
+    [[params.nav_dropdowns.items]]
+      group = "Assess"
+      title = "Assessment hub"
+      icon = "rubric"
+      url = "/assessment/"
+      description = "Level ladders, exemplars, command terms"
+    [[params.nav_dropdowns.items]]
+      title = "Investigations library"
+      icon = "microscope"
+      url = "/investigations/"
+      description = "Search and filter every pack"
+    [[params.nav_dropdowns.items]]
+      title = "Report comment bank"
+      icon = "speech"
+      url = "/assessment/comments/"
+      description = "Comments by criterion and level"
+    [[params.nav_dropdowns.items]]
+      group = "Plan"
+      title = "Unit planning hub"
+      icon = "compass"
+      url = "/unit-planning/"
+      description = "Concepts, contexts, unit plans"
+    [[params.nav_dropdowns.items]]
+      title = "Statement of inquiry"
+      icon = "pen"
+      url = "/statement-of-inquiry/"
+      description = "Builder and 40 examples"
+    [[params.nav_dropdowns.items]]
+      title = "Enhanced MYP (2028)"
+      icon = "wave"
+      url = "/enhanced-myp/"
+      description = "Timeline, crosswalk, converter"
+    [[params.nav_dropdowns.items]]
+      title = "Thinking task of the week"
+      icon = "thinking"
+      url = "/thinking-task/"
+      description = "A free starter every week"
+    [[params.nav_dropdowns.items]]
+      title = "Teaching blog"
+      icon = "book"
+      url = "/blog/"
+      description = "Guides to MYP planning and assessment"
+
+  [[params.nav_dropdowns]]
     key = "students"
+    [[params.nav_dropdowns.items]]
+      title = "Student hub"
+      icon = "cap"
+      url = "/students/"
+      description = "Your starting point for learning."
     [[params.nav_dropdowns.items]]
       title = "Understand it"
       icon = "idea"
       url = "/understand/"
       description = "Interactive explainers: predict, try, explain."
     [[params.nav_dropdowns.items]]
-      title = "Virtual labs"
-      icon = "testtube"
-      url = "/labs/"
-      description = "Run experiments and graph your own results."
-    [[params.nav_dropdowns.items]]
-      title = "Student Hub"
-      icon = "cap"
-      url = "/students/"
-      description = "Your starting point for learning."
-    [[params.nav_dropdowns.items]]
-      title = "Revision Mode"
+      title = "Revision mode"
       icon = "sticky-note"
       url = "/revision/"
       description = "Flashcards, quizzes, formula practice."
     [[params.nav_dropdowns.items]]
-      title = "Visual Vocabulary"
+      title = "Visual vocabulary"
       icon = "abc"
       url = "/vocabulary/"
       description = "102 key terms with pictures."
     [[params.nav_dropdowns.items]]
-      title = "Quick Check Quizzes"
+      title = "Quick check quizzes"
       icon = "stopwatch"
       url = "/students/quick-check/"
       description = "5 questions, 2 minutes. Test yourself."
@@ -315,6 +297,7 @@ summaryLength = 30
   global_contexts = "global-contexts"
 
 [menu]
+  # Six top items (menu spec, Dec 2026). Blog lives in the Assessment menu (Plan) and the footer; About in the footer.
   [[menu.main]]
     name = "Mathematics"
     identifier = "mathematics"
@@ -326,35 +309,25 @@ summaryLength = 30
     url = "/subjects/science/"
     weight = 2
   [[menu.main]]
-    name = "Virtual Labs"
+    name = "Virtual labs"
     identifier = "labs"
     url = "/labs/"
     weight = 3
   [[menu.main]]
-    name = "EAL"
-    identifier = "eal"
-    url = "/eal/"
-    weight = 4
-  [[menu.main]]
     name = "Assessment"
     identifier = "assessment"
     url = "/assessment/"
-    weight = 5
+    weight = 4
   [[menu.main]]
-    name = "Blog"
-    identifier = "blog"
-    url = "/blog/"
-    weight = 6
+    name = "EAL"
+    identifier = "eal"
+    url = "/eal/"
+    weight = 5
   [[menu.main]]
     name = "Students"
     identifier = "students"
     url = "/students/"
-    weight = 7
-  [[menu.main]]
-    name = "About"
-    identifier = "about"
-    url = "/about/"
-    weight = 8
+    weight = 6
 
 [permalinks]
   [permalinks.taxonomy]
