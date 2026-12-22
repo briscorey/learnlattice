@@ -190,6 +190,8 @@ def sample_pages(public):
         # old layout (the rollback); shelf-hub: every subject page on the shelf layout. Both read from front matter.
         "maths-hub": existing(layout_pages({"mathematics", "maths-branch"})),
         "shelf-hub": existing(layout_pages({"shelf-hub"})),
+        # the topic pages (every third one, so both subjects and a page with no text of its own are in the sample)
+        "shelf-topic": existing(layout_pages({"shelf-topic"}))[::3],
         "resource": resources[:10],
         "pack": packs,
         "blog": ["/blog/%s/" % d for d in blog[::max(1, len(blog) // 6)]][:7],

@@ -1521,6 +1521,8 @@ def check_navigation(pub, params):
     fails.extend(check_subject_page(page("/subjects/science/") or "", "science", "/subjects/science/"))
     for b in ("number-sense", "fractions", "algebra", "geometry", "statistics"):
         html = page("/subjects/%s/" % b) or ""
+        if "data-st" in html:  # the topic page design (layouts/subjects/shelf-topic.html): tools/check_shelf.py rule 14
+            continue
         for f in ('data-f="crit"', 'data-f="type"', 'data-f="grade"'):
             if f not in html:
                 fails.append("maths branch hub /subjects/%s/ lacks the %s filter" % (b, f))

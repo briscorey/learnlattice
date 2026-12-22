@@ -242,7 +242,16 @@
         cand.forEach(function (it) { text[it.u] = 1; });
       }
       if (w.tag) { var tg = slug(w.tag); cand = cand.filter(function (it) { return slug(it.y) === tg; }); }
-      return { items: cand, text: text, col: w.column || '', crit: w.crit || '', tag: w.tag ? slug(w.tag) : '', links: links, science: science, others: others, topics: uniqTopics(targets) };
+      /* two or more words typed as they stand in a title always find that item, whatever an alias made of them
+         ("Data Investigation Assessment" is a page, not only a column) */
+      var exact = {};
+      if (toks.length > 1) pool.forEach(function (it) {
+        if ((' ' + norm(it.t)).indexOf(' ' + qn) < 0) return;
+        exact[it.u] = 1;
+        if (cand.indexOf(it) < 0) cand = cand.concat([it]);
+        text[it.u] = 1;
+      });
+      return { items: cand, exact: exact, text: text, col: w.column || '', crit: w.crit || '', tag: w.tag ? slug(w.tag) : '', links: links, science: science, others: others, topics: uniqTopics(targets) };
     }
     function uniqTopics(ts) { var o = []; ts.forEach(function (t) { if (o.indexOf(t.topic) < 0) o.push(t.topic); }); return o; }
 
@@ -251,14 +260,15 @@
        view (critNote says so). The search's own column/tag/criterion (from an alias word) apply like filters. */
     function results(pool, s, aliases) {
       var v = view(s), sr = s.q ? search(pool, s.q, aliases) : null;
-      var crit = cleanCrit(s.crit + (sr ? sr.crit : '')), col = s.col || (sr ? sr.col : ''), tag = s.type;
+      var allCrit = cleanCrit(s.crit + (sr ? sr.crit : '')), allCol = s.col || (sr ? sr.col : ''), tag = s.type;
       var set = sr ? sr.items : pool;
-      var out = { view: v, topics: {}, counts: {}, perTopic: {}, total: 0, crit: crit, col: col, critNote: !!crit,
+      var out = { view: v, topics: {}, counts: {}, perTopic: {}, total: 0, crit: allCrit, col: allCol, critNote: !!allCrit,
         links: sr ? sr.links : [], science: sr ? sr.science : false, others: sr ? sr.others : [], search: sr, grade: s.grade };
       cols.forEach(function (c) { out.counts[c] = 0; });
       topics.forEach(function (t) { out.perTopic[t.k] = 0; out.topics[t.k] = {}; cols.forEach(function (c) { out.topics[t.k][c] = []; }); });
       set.forEach(function (it) {
         if (!out.topics[it.k] || !out.topics[it.k][it.c]) return;
+        var own = !!(sr && sr.exact[it.u]), crit = own ? cleanCrit(s.crit) : out.crit, col = own ? s.col : out.col;
         if (v !== 'all' && it.k !== v) return;
         if (s.sub && v !== 'all' && (it.b || []).indexOf(s.sub) < 0) return;
         if (s.grade && !has(it.g, s.grade)) return;

@@ -72,6 +72,9 @@ BUDGETS = {
     # One type, two pages: /subjects/science/ joined it on 2026-12-16 (critical CSS sampled on both). Measured then
     # (with the science shelf data merged): maths html 112 KB, science 105 KB; critical about 35 KB inline.
     "shelf-hub": dict(html=132 * KB, css=390 * KB, js=90 * KB, critical=37 * KB),
+    # shelf-topic = a topic page (layouts/subjects/shelf-topic.html), 11 pages from 2026-12-22. Every card of the topic is
+    # in the HTML, so this one does grow with new resources (about 0.5 KB each; Biology, the largest, has 60).
+    "shelf-topic": dict(html=132 * KB, css=390 * KB, js=90 * KB, critical=37 * KB),
     "resource":  dict(html=200 * KB, css=360 * KB, js=105 * KB, critical=51 * KB),
     # pack and lab critical raised 2026-12 (Dec 2026, geometry/statistics generator batch): regenerating critical CSS
     # brought in the EAL support panel and home-language switch (above the fold on desktop since EAL batch 2) and the
@@ -197,8 +200,8 @@ def page_type(rel, html):
         return "blog"
     if re.match(r"labs/[^/]+/index\.html$", rel):
         return "lab"
-    if "data-sp-root" in html:  # a subject page on the shelf layout (layouts/subjects/shelf-hub.html)
-        return "shelf-hub"
+    if "data-sp-root" in html:  # a subject or topic page on the shelf design (layouts/subjects/shelf-hub.html, shelf-topic.html)
+        return "shelf-topic" if "data-st" in html else "shelf-hub"
     if re.match(r"subjects/(mathematics|algebra|geometry|statistics|fractions|number-sense)/index\.html$", rel):
         return "maths-hub"
     return "other"
@@ -410,7 +413,10 @@ def main(argv):
                              "python3 tools/gen_critical_css.py %s %s" % (url, name[:-4], other.group(1), name[:-4], other.group(1)))
             else:
                 errors.append("%s: sampled %s page does not inline its critical CSS (layouts/partials/perf-type.html?)" % (url, name[:-4]))
-        if now != mh.group(1):
+        if now != mh.group(1) and not sizes.get(name[:-4]) and name[:-4] in BUDGETS:
+            # no page of this type in the build: a rollback's file (maths-hub since the topic pages moved, Dec 2026)
+            notes.append("assets/critical/%s is not used by any page (kept for a rollback; re-run the generator for %s after one)" % (name, name[:-4]))
+        elif now != mh.group(1):
             errors.append("assets/critical/%s is out of date (its CSS changed): run python3 tools/gen_critical_css.py %s" % (name, name[:-4]))
 
     # 8. cache headers

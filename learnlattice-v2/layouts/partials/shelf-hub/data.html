@@ -63,15 +63,6 @@
   {{- $topicN = merge $topicN (dict $t.key $n) -}}
 {{- end -}}
 {{- $bucket := dict }}{{ range $S.buckets }}{{ $bucket = merge $bucket (dict .key (where $all "topic" .key)) }}{{ end -}}
-{{- $gradeN := dict -}}
-{{- range $nums }}{{ $g := . }}{{ $k := 0 }}{{ range $items }}{{ if in .grades $g }}{{ $k = add $k 1 }}{{ end }}{{ end }}{{ $gradeN = merge $gradeN (dict (string $g) $k) }}{{ end -}}
-{{- $cn := slice -}}
-{{- range slice "A" "B" "C" "D" }}{{ $l := . }}{{ $k := 0 }}{{ range $items }}{{ if and (ne .column "practise") (in .criteria $l) }}{{ $k = add $k 1 }}{{ end }}{{ end }}{{ $cn = $cn | append $k }}{{ end -}}
-{{- $critN := dict "A" (index $cn 0) "B" (index $cn 1) "C" (index $cn 2) "D" (index $cn 3) -}}
-{{- /* card tags in use (a Scratch, not merge, keeps a key such as "criterion B pack" as written) */ -}}
-{{- $sc := newScratch }}{{ $tagL := slice }}{{ range $items }}{{ $sc.Add .tag 1 }}{{ $tagL = $tagL | append .tag }}{{ end -}}
-{{- $types := slice }}{{ range uniq $tagL }}{{ $k := $sc.Get . }}{{ $types = $types | append (dict "k" (partial "shelf-hub/slug.html" .) "label" . "n" $k "sort" (printf "%04d|%s" (sub 9999 $k) .)) }}{{ end -}}
-{{- $tiers := slice -}}
-{{- range $items }}{{ with index $res .url }}{{ with .Params.tier }}{{ $tiers = $tiers | append (lower .) }}{{ end }}{{ end }}{{ end -}}
-{{- return (dict "S" $S "items" $items "cells" $cells "preview" $preview "tools" $tools "labs" $labs "bucket" $bucket "P" $P "topicN" $topicN "gradeN" $gradeN
-      "critN" $critN "types" (sort $types "sort") "tiers" (uniq (sort $tiers)) "hi" $hi "live" $live "res" $res) -}}
+{{- $N := partial "shelf-hub/counts.html" (dict "items" $items "nums" $nums "res" $res) -}}
+{{- return (dict "S" $S "items" $items "cells" $cells "preview" $preview "tools" $tools "labs" $labs "bucket" $bucket "P" $P "topicN" $topicN "gradeN" $N.gradeN
+      "critN" $N.critN "types" $N.types "tiers" $N.tiers "hi" $hi "live" $live "res" $res) -}}

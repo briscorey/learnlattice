@@ -1,0 +1,117 @@
+{{- /*
+  A topic page on the shelf design: ONE topic (or a subset of its subtopics), everything it has, by job.
+  Breadcrumb → hero → finder (search, grade, criterion, More filters) → subtopic chips → Teach / Practise / Assess
+  → the page's own text (open) → the subject's other topics.
+
+  Use (content/subjects/<slug>/_index.md):
+    layout: "shelf-topic"
+    shelf_subject: "science"          a subject key in data/subject_topics.yaml
+    shelf_topic: "biology"            one of its topic keys
+    shelf_subs: ["ecosystems"]        optional: only these subtopic chips (Ecology is Biology's ecosystems)
+    refresher: {id, label}            optional: the student refresher at /students/help/#<id>
+  Title, seo_title, description and text stay the page's own.
+
+  Every item of the topic is in the HTML once: the first $cap cards of a column show, the rest sit in a native <details>
+  ("Show 14 more"; one or two left over just show), so nothing depends on JavaScript. static/js/shelf-topic.js only shows and hides these cards, with
+  the rules of static/js/shelf-core.js over the subject's pool JSON. Cards, columns, finder and numbers are the subject
+  page's partials (shelf-hub/*), so the two designs cannot drift. Styles: static/css/shelf-hub.css (sp-, st-).
+
+  Rollback, one page at a time: maths pages go back to `layout: "maths-branch"`; science pages drop the layout and
+  shelf_* lines (layouts/_default/list.html). Both are kept and every check accepts either.
+*/ -}}
+{{ define "head" }}
+{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}
+{{- end }}
+{{ define "main" }}
+{{- $cap := 8 -}}
+{{- $key := .Params.shelf_subject -}}
+{{- $D := partialCached "shelf-hub/data.html" $key $key -}}
+{{- $S := $D.S }}{{ $P := $D.P -}}
+{{- $T := partial "shelf-hub/topic.html" . -}}
+{{- $t := $T.topic -}}
+{{- $short := $P.short | default (lower $S.label) -}}
+{{- $cols := site.Data.jobs.columns -}}
+{{- $nums := slice }}{{ range $D.live }}{{ $nums = $nums | append (int .num) }}{{ end -}}
+{{- $N := partial "shelf-hub/counts.html" (dict "items" $T.items "nums" $nums "res" $D.res) -}}
+{{- $pool := partial "shelf-hub/pool.html" $D -}}
+{{- $critW := $P.crit | default (dict "A" "Knowing" "B" "Patterns" "C" "Communicating" "D" "Real-life") -}}
+{{- $name := .Title -}}
+{{- $chips := dict }}{{ range $T.chips }}{{ $chips = merge $chips (dict .key .label) }}{{ end -}}
+{{- $cfgCols := slice }}{{ range $cols }}{{ $cfgCols = $cfgCols | append (dict "k" .key "l" .heading) }}{{ end -}}
+{{- $cfgTypes := slice }}{{ range $N.types }}{{ $cfgTypes = $cfgTypes | append (dict "k" .k "l" .label) }}{{ end -}}
+{{- $cfg := dict "key" $key "short" $short "page" $S.page "name" $name "topic" $t.key "grades" $nums "hi" $D.hi "cols" $cfgCols "types" $cfgTypes "tiers" $N.tiers
+      "stop" ($P.stop | default slice) "topics" (slice (dict "k" $t.key "l" $name "old" slice "see" .RelPermalink "chips" $chips)) -}}
+<div class="sp sp--{{ $key }} st" data-sp-root data-st data-sp-src="{{ $pool.RelPermalink }}" data-sp-cfg="{{ $cfg | jsonify }}">
+
+<div class="sp-hero st-hero {{ $t.colour }}">
+  <div class="sp-hero-copy">
+    <div class="st-crumbs" role="navigation" aria-label="Breadcrumb">
+      {{- range $T.crumbs }}<a href="{{ .url }}">{{ .name }}</a><span aria-hidden="true">›</span>{{ end }}<span aria-current="page">{{ $name }}</span></div>
+    <h1>{{ $name }} <span class="sp-h-sub">MYP {{ $short }}, {{ partial "grades/range-text.html" . }}</span></h1>
+    {{- with .Description }}<p class="sp-lead">{{ . }}</p>{{ end }}
+  </div>
+  {{- with partial "subject-art.html" (path.Base .RelPermalink) }}<span class="sp-hero-art">{{ partial "art-use.html" (dict "name" . "page" $) }}</span>{{ end }}
+</div>
+
+{{ partial "shelf-hub/finder.html" (dict "noun" $name "placeholder" (printf "Search %d %s resources…" (len $T.items) $name) "live" $D.live "gradeN" $N.gradeN "critN" $N.critN "critW" $critW "critL" ($P.crit_links | default dict) "types" $N.types "tiers" $N.tiers) }}
+
+<section class="sp-shelf st-shelf {{ $t.colour }}" id="shelf-{{ $t.key }}" data-st-shelf data-tab="teach" aria-label="{{ $name }}: teach, practise and assess">
+  {{- if gt (len $T.chips) 1 }}
+  <ul class="sp-chips st-chips" aria-label="{{ $name }} subtopics">{{ range $T.chips }}<li><span class="sp-chip" data-sp-sub="{{ .key }}">{{ .label }} <i>{{ .n }}</i></span></li>{{ end }}</ul>
+  {{- end }}
+  <div class="sp-tabs" role="navigation" aria-label="Jump to a column">
+    {{- range $cols }}
+    <a href="#{{ .key }}" data-sp-tab="{{ .key }}">{{ .heading }} <i>{{ len (index $T.cells .key) }}</i></a>
+    {{- end }}
+  </div>
+  <div class="sp-cols">
+    {{- range $cols }}
+    {{- $c := .key }}{{ $all := index $T.cells $c }}{{ $f := false }}{{ with $all }}{{ $f = (index . 0).featured }}{{ end }}
+    <div class="sp-col sp-col--{{ $c }}{{ if $f }} st-lead{{ end }}" id="{{ $c }}" data-st-col="{{ $c }}">
+      <h2 class="sp-col-h">{{ .heading }} <i data-st-n>{{ len $all }}</i> <span>{{ index ($P.col_sub | default dict) $c | default .sub }}</span></h2>
+      {{- if eq $c "practise" }}
+      <p class="sp-note" data-st-critnote hidden>Practice is not marked by MYP criterion, so this column ignores that filter.</p>
+      {{- end }}
+      <p class="sp-empty" data-st-empty{{ if $all }} hidden{{ end }}>{{ if not $all }}Nothing here yet. <a href="{{ $S.page }}">See all {{ $short }}</a>{{ end }}</p>
+      {{- with $all }}
+      {{- $show := cond (gt (len .) (add $cap 2)) $cap (len .) }}
+      <ul class="sp-list">{{ range first $show . }}{{ partial "shelf-hub/card.html" . }}{{ end }}</ul>
+      {{- if gt (len .) $show }}
+      <details class="st-rest"><summary>Show {{ sub (len .) $show }} more</summary><ul class="sp-list">{{ range after $show . }}{{ partial "shelf-hub/card.html" . }}{{ end }}</ul></details>
+      {{- end }}
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+  <p class="st-none" data-st-none hidden></p>
+</section>
+
+<p class="sp-ask">Can't find what you need? <a href="/about/#contact">Tell me</a> and I'll see what I can make.</p>
+
+<div class="st-foot">
+  {{- with .Content }}
+  <section class="st-about sp-about-body">{{ . }}</section>
+  {{- end }}
+  <aside class="st-more" aria-label="More {{ $short }}">
+    {{- with $T.parent }}
+    <p>{{ $name }} is part of <a href="{{ .url }}">{{ .name }}</a>.</p>
+    {{- end }}
+    {{- with $T.siblings }}
+    <p>{{ if $T.parent }}See also {{ end }}{{ range $i, $x := . }}{{ if $i }}, {{ end }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}{{ if not $T.parent }} also has its own page{{ end }}.</p>
+    {{- end }}
+    {{- with .Params.refresher }}
+    <p>For students: a quick refresher on <a href="/students/help/#{{ .id }}">{{ .label }}</a>.</p>
+    {{- end }}
+    <h2>More {{ $short }}</h2>
+    <div class="st-tiles">
+      {{- range $T.others }}
+      <a class="st-tile {{ .colour }}" href="{{ .url }}">{{ with partial "subject-art.html" (path.Base .url) }}<span>{{ partial "art-use.html" (dict "name" . "page" $) }}</span>{{ end }}<b>{{ .name }}</b></a>
+      {{- end }}
+      <a class="st-tile st-tile--all" href="{{ $S.page }}"><b>All {{ $short }}</b></a>
+    </div>
+  </aside>
+</div>
+</div>
+<script src="{{ partialCached "asset.html" "/js/shelf-core.js" "/js/shelf-core.js" }}" defer></script>
+<script src="{{ partialCached "asset.html" "/js/shelf-topic.js" "/js/shelf-topic.js" }}" defer></script>
+{{ end }}

@@ -7,10 +7,14 @@
        Call: {{ partial "shelf-hub/shelf.html" (dict "D" $D "t" $topic) }} */ -}}
 {{- $D := .D }}{{ $t := .t -}}
 {{- $see := index $t.see_all 0 -}}
+{{- /* a topic with no page of its own (Earth and space: each of its pages holds part of it): the heading is plain and
+       the line under it links those pages */ -}}
+{{- $parts := slice }}{{ range $t.see_all }}{{ with site.GetPage (strings.TrimSuffix "/" .) }}{{ if .Params.shelf_subs }}{{ $parts = $parts | append . }}{{ end }}{{ end }}{{ end -}}
+{{- $split := eq (len $parts) (len $t.see_all) -}}
 <section class="sp-shelf {{ $t.colour }}" id="shelf-{{ $t.key }}" data-sp-shelf="{{ $t.key }}" data-tab="teach" aria-labelledby="sp-h-{{ $t.key }}">
   <span class="sp-anchor" id="{{ $t.key }}"></span>{{ range $t.old_keys }}<span class="sp-anchor" id="{{ . }}"></span>{{ end }}
   <div class="sp-shelf-head">
-    <h2 id="sp-h-{{ $t.key }}" tabindex="-1"><a href="{{ $see }}">{{ $t.label }}</a><span class="sp-shelf-sub">teach, practise and assess</span></h2>
+    <h2 id="sp-h-{{ $t.key }}" tabindex="-1">{{ if $split }}{{ $t.label }}{{ else }}<a href="{{ $see }}">{{ $t.label }}</a>{{ end }}<span class="sp-shelf-sub">{{ if $split }}by page: {{ range $i, $x := $parts }}{{ if $i }} and {{ end }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ else }}teach, practise and assess{{ end }}</span></h2>
     {{- with $t.subtopics }}
     <ul class="sp-chips" aria-label="{{ $t.label }} subtopics">{{ range . }}<li><span class="sp-chip" data-sp-sub="{{ .key }}">{{ .label }}</span></li>{{ end }}</ul>
     {{- end }}

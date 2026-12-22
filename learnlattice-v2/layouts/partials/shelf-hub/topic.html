@@ -1,0 +1,51 @@
+{{- /* shelf-hub/topic.html: what one topic page (layouts/subjects/shelf-topic.html) holds, from its front matter
+       (shelf_subject, shelf_topic, optional shelf_subs). Also used for its breadcrumb JSON-LD (partials/seo.html), so the
+       visible and the structured breadcrumb are one list.
+       Call: {{ $T := partial "shelf-hub/topic.html" $page }}
+       Returns (dict
+         topic     the data/subject_topics.yaml topic
+         items     its items in the subject page's order (only those on a shelf_subs chip, when given)
+         cells     column key -> items
+         chips     [(dict key label n)] the topic's chips (only shelf_subs, when given) that hold an item here
+         crumbs    [(dict name url)] Home, the subject, and the parent topic page of a subset (not the page itself)
+         parent    the page this one is a subset of: a topic page (Biology for Ecology) or the subject page's shelf
+                   (Earth and space, which has no page of its own); false for a whole topic
+         siblings  the topic's other pages    others  [(dict name url colour)] the subject's pages for its other topics) */ -}}
+{{- $p := . -}}
+{{- $key := .Params.shelf_subject }}{{ $tk := .Params.shelf_topic }}{{ $subs := .Params.shelf_subs | default slice -}}
+{{- $D := partialCached "shelf-hub/data.html" $key $key -}}
+{{- $S := $D.S -}}
+{{- $m := where $S.topics "key" $tk -}}
+{{- if not $m }}{{ errorf "%s: shelf_topic %q is not a topic of %q in data/subject_topics.yaml" $p.File.Path $tk $key }}{{ end -}}
+{{- $t := index $m 0 -}}
+{{- $items := slice }}{{ $cells := dict -}}
+{{- range site.Data.jobs.columns -}}
+  {{- $col := slice -}}
+  {{- range index $D.cells (printf "%s|%s" $tk .key) -}}
+    {{- if or (not $subs) (intersect (.subtopics | default slice) $subs) }}{{ $col = $col | append . }}{{ $items = $items | append . }}{{ end -}}
+  {{- end -}}
+  {{- $cells = merge $cells (dict .key $col) -}}
+{{- end -}}
+{{- $chips := slice -}}
+{{- range $t.subtopics }}{{ $c := . -}}
+  {{- if or (not $subs) (in $subs .key) -}}
+    {{- $n := 0 }}{{ range $items }}{{ if in (.subtopics | default slice) $c.key }}{{ $n = add $n 1 }}{{ end }}{{ end -}}
+    {{- if $n }}{{ $chips = $chips | append (dict "key" .key "label" .label "n" $n) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- range $subs }}{{ if not (where $t.subtopics "key" .) }}{{ errorf "%s: shelf_subs %q is not a subtopic of %q" $p.File.Path . $tk }}{{ end }}{{ end -}}
+{{- $crumbs := slice (dict "name" "Home" "url" "/") (dict "name" $S.label "url" $S.page) -}}
+{{- $parent := false }}{{ $sib := slice -}}
+{{- range $t.see_all -}}
+  {{- $u := . -}}
+  {{- if ne $u $p.RelPermalink -}}
+    {{- with site.GetPage (strings.TrimSuffix "/" $u) -}}
+      {{- $e := dict "name" .Title "url" $u -}}
+      {{- if and $subs (not .Params.shelf_subs) }}{{ $parent = $e }}{{ $crumbs = $crumbs | append $e }}{{ else }}{{ $sib = $sib | append $e }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if and $subs (not $parent) }}{{ $parent = dict "name" $t.label "url" (printf "%s#%s" $S.page $tk) }}{{ end -}}
+{{- $others := slice -}}
+{{- range $S.topics }}{{ if ne .key $tk }}{{ $c := .colour }}{{ range .see_all }}{{ $u := . }}{{ with site.GetPage (strings.TrimSuffix "/" $u) }}{{ $others = $others | append (dict "name" .Title "url" $u "colour" $c) }}{{ end }}{{ end }}{{ end }}{{ end -}}
+{{- return (dict "topic" $t "items" $items "cells" $cells "chips" $chips "crumbs" $crumbs "parent" $parent "siblings" $sib "others" $others) -}}

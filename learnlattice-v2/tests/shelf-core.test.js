@@ -376,6 +376,14 @@ function built(subject) {
   return { cfg: cfg, data: data, R: L.make(cfg), al: { units: data.units, words: data.words } };
 }
 function commonBuilt(subject, B, review) {
+  test('built ' + subject + ' pool: every item is found by its own title', () => {
+    const { data, R, al } = B;
+    const miss = data.items.filter((x) => x.t.trim().split(/\s+/).length > 1).filter((x) => {
+      const r = R.results(data.items, R.parse('?q=' + encodeURIComponent(x.t), ''), al);
+      return !Object.values(r.topics[x.k]).some((list) => list.some((y) => y.u === x.u));
+    });
+    assert.deepStrictEqual(miss.map((x) => x.t), []);
+  });
   const cfg = B.cfg, data = B.data, R = B.R, al = B.al;
   const buckets = {};
   review.subjects.filter((s) => s.key === subject).forEach((s) => s.topics.forEach((t) => { if (t.bucket) buckets[t.key] = 1; }));

@@ -3,6 +3,10 @@ title: "Chemistry"
 seo_title: "MYP Chemistry Lessons and Investigations | LearnLattice"
 description: "Free MYP chemistry investigations for Grades 6-9. Hands-on lab activities covering particle theory, chemical reactions, acids and bases, and separating mixtures, aligned to the IB MYP sciences criteria."
 seo_description: "Free MYP chemistry investigations for Grades 6–9: particle theory, chemical reactions, acids and bases and separating mixtures, mapped to the MYP criteria."
+layout: "shelf-topic"
+shelf_subject: "science"
+shelf_topic: "chemistry"
+refresher: {id: "ph-scale", label: "the pH scale"}
 ---
 
 ## Free MYP Chemistry Resources

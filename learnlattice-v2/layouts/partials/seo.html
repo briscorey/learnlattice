@@ -455,6 +455,22 @@
       "position": 3,
       "name": "{{ .Title }}"
     }
+    {{- else if eq (.Params.layout | default "") "shelf-topic" }}
+    {{- /* a topic page: the same list as its visible breadcrumb (partial shelf-hub/topic.html) */}}
+    {{- $tc := after 1 (partial "shelf-hub/topic.html" .).crumbs }}
+    {{- range $i, $c := $tc }},
+    {
+      "@type": "ListItem",
+      "position": {{ add $i 2 }},
+      "name": {{ $c.name | jsonify | safeJS }},
+      "item": "{{ $.Site.BaseURL }}{{ strings.TrimPrefix "/" $c.url }}"
+    }
+    {{- end }},
+    {
+      "@type": "ListItem",
+      "position": {{ add (len $tc) 2 }},
+      "name": {{ .Title | jsonify | safeJS }}
+    }
     {{- else if and (eq .Section "worksheets") (or .IsPage .Params.branch .Params.ws_subject) }}
     {{- /* Home › Mathematics › Worksheet generators › <branch> › <skill>, as the visible breadcrumbs (science:
            Home › Science › Science worksheet generators › <branch> › <skill>; the science hub: Home › Science › Science
