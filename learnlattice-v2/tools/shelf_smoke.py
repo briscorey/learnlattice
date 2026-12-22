@@ -183,6 +183,12 @@ def main(argv):
             else:
                 hits = pg.evaluate("[...document.querySelectorAll('#sp-all .sp-c b')].map(b=>b.textContent)")
             check(any(re.search(want, h, re.I) for h in hits), "search \"%s\": %d cards, e.g. %s" % (word, len(hits), hits[:2]))
+            # tiles with nothing for this search say "No matches" and are dimmed, but stay working links
+            tl = pg.evaluate("[...document.querySelectorAll('.sp-tiles [data-sp-topic]')].map(t=>[t.dataset.spTopic,t.querySelector('[data-sp-n]').textContent,t.classList.contains('sp-tile--none'),t.tagName==='A'&&!!t.getAttribute('href')&&!t.hasAttribute('aria-disabled'),getComputedStyle(t).opacity])")
+            none = [t for t in tl if t[1] == "No matches"]
+            check(not any(re.match(r"0 match", t[1]) for t in tl) and all(t[2] and t[3] and float(t[4]) < 1 for t in none)
+                  and not any(t[2] for t in tl if t[1] != "No matches"),
+                  "search \"%s\": tile counts %s, %d dimmed (\"No matches\", still links)" % (word, [t[1] for t in tl], len(none)))
             shot(pg, "search_" + re.sub(r"\W+", "_", word.lower()))
             check(not errs, "search %s: no console errors %s" % (word, errs[:3] if errs else ""))
             ctx.close()
@@ -216,6 +222,17 @@ def main(argv):
         sw = pg.evaluate("document.documentElement.scrollWidth")
         check(sw <= 390, "390 px, %s open: no horizontal overflow (scrollWidth %d)" % (C["phone"], sw))
         shot(pg, "phone_" + C["phone"], full=False)
+        # the subtopic chips wrap to at most two lines; "+N more" shows the rest
+        rows = "(()=>{const u=document.querySelector('#shelf-%s .sp-chips');return new Set([...u.children].filter(l=>l.offsetParent).map(l=>l.offsetTop)).size})()" % C["phone"]
+        nrows, more = pg.evaluate(rows), pg.query_selector("#shelf-%s [data-sp-chipmore]" % C["phone"])
+        check(nrows <= 2, "390 px, %s chips: %d line(s)%s" % (C["phone"], nrows, ", " + more.text_content() if more else ""))
+        if more:
+            more.click()
+            pg.wait_for_timeout(200)
+            hidden = pg.evaluate("document.querySelectorAll('#shelf-%s .sp-chip-cut').length" % C["phone"])
+            exp = pg.get_attribute("#shelf-%s [data-sp-chipmore]" % C["phone"], "aria-expanded")  # the button is drawn again
+            check(hidden == 0 and exp == "true", "390 px, %s chips: \"more\" shows them all (%d hidden)" % (C["phone"], hidden))
+            shot(pg, "phone_chips_" + C["phone"], full=False)
         ctx.close()
 
         # 9. keyboard

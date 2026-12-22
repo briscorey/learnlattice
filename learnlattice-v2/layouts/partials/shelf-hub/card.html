@@ -1,6 +1,6 @@
 {{- /* shelf-hub/card.html: one shelf card (about 300 bytes): short title, grade range, criteria (neutral badges, never
-       the topic colour) and one plain tag (a virtual lab's has a flask, drawn by CSS: .sp-lab). static/js/shelf.js card() draws the same markup from the JSON pool, so
+       the topic colour) and one plain tag (a virtual lab's has a flask, drawn by CSS: .sp-lab) and, for a page on both subjects, the "+ Science" or "+ Maths" pill (shelf-hub/cross.html). static/js/shelf.js card() draws the same markup from the JSON pool, so
        change both together. Call: {{ partial "shelf-hub/card.html" $item }} */ -}}
 {{- $tag := partial "shelf-hub/tag-label.html" . -}}
-<li><a class="sp-c" href="{{ .url }}"><b>{{ .short_title }}</b><span class="sp-m">{{ with .grades }}<span>{{ partial "grades/label.html" . }}</span>{{ end }}{{ with .criteria }}<span class="sp-cr"><span class="sr-only">Criteria </span>{{ delimit . " " }}</span>{{ end }}<span class="sp-tg{{ if eq .tag "lab" }} sp-lab{{ end }}">{{ $tag }}</span></span></a></li>
+<li><a class="sp-c" href="{{ .url }}"><b>{{ .short_title }}</b><span class="sp-m">{{ with .grades }}<span>{{ partial "grades/label.html" . }}</span>{{ end }}{{ with .criteria }}<span class="sp-cr"><span class="sr-only">Criteria </span>{{ delimit . " " }}</span>{{ end }}<span class="sp-tg{{ if eq .tag "lab" }} sp-lab{{ end }}">{{ $tag }}</span>{{ partial "shelf-hub/cross.html" . }}</span></a></li>
 {{- /**/ -}}
