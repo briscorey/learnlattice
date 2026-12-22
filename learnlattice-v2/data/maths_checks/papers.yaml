@@ -1,0 +1,154 @@
+# Printable assessment papers (data/papers.yaml): every answer in the marking guides, worked out again.
+- page: resources/algebra-test-criterion-a
+  what: Q3 value
+  compute: "2 * 7 + 5"
+  expect: "19"
+  fmt: "d"
+  contains: ["2 × 7 + 5 = 19"]
+
+- page: resources/algebra-test-criterion-a
+  what: Q4 solution
+  compute: "[x for x in range(-200, 201) if x + 9 == 23][0]"
+  expect: "14"
+  fmt: "d"
+  contains: ["x = 14."]
+
+- page: resources/algebra-test-criterion-a
+  what: Q5 solution
+  compute: "[x for x in range(-200, 201) if 4 * x == 32][0]"
+  expect: "8"
+  fmt: "d"
+  contains: ["y = 8."]
+
+- page: resources/algebra-test-criterion-a
+  what: Q7 outputs
+  compute: "', '.join(str(3 * x + 1) for x in (1, 2, 5))"
+  expect: "4, 7, 16"
+  fmt: "s"
+  contains: ["4, 7, 16"]
+
+- page: resources/algebra-test-criterion-a
+  what: Q9 value
+  compute: "20 - 3 * 5"
+  expect: "5"
+  fmt: "d"
+  contains: ["20 − 15 = 5"]
+
+- page: resources/algebra-test-criterion-a
+  what: Q10 solution
+  compute: "[x for x in range(-200, 201) if 3 * x + 7 == 40][0]"
+  expect: "11"
+  fmt: "d"
+  contains: ["so x = 11"]
+
+- page: resources/algebra-test-criterion-a
+  what: Q11 solution
+  compute: "[x for x in range(-200, 201) if x == 4 * (3 + 2)][0]"
+  expect: "20"
+  fmt: "d"
+  contains: ["so n = 20"]
+
+- page: resources/algebra-test-criterion-a
+  what: Q13 cost
+  compute: "2 * 9 + 4"
+  expect: "22"
+  fmt: "d"
+  contains: ["2 × 9 + 4 = 22 dollars"]
+
+- page: resources/algebra-test-criterion-a
+  what: Q14 solution
+  compute: "[x for x in range(-200, 201) if 2 * (x + 5) == 24][0]"
+  expect: "7"
+  fmt: "d"
+  contains: ["so x = 7"]
+
+- page: resources/algebra-test-criterion-a
+  what: Q16 solution
+  compute: "[x for x in range(-200, 201) if 2 * x + 2 * (x + 3) == 42][0]"
+  expect: "9"
+  fmt: "d"
+  contains: ["x = 9 (1 mark)"]
+
+- page: resources/algebra-test-criterion-a
+  what: Q18 shape
+  compute: "[x for x in range(-200, 201) if 5 * x + 1 == 86][0]"
+  expect: "17"
+  fmt: "d"
+  contains: ["n = 17"]
+
+- page: resources/algebra-test-criterion-a
+  what: Q19 pyramid
+  compute: "[x for x in range(-200, 201) if (5 + x) + (x + 8) == 37][0]"
+  expect: "12"
+  fmt: "d"
+  contains: ["x = 12"]
+
+- page: resources/algebra-test-criterion-a
+  what: Q20 visits
+  compute: "[x for x in range(-200, 201) if 18 + 4 * x == 7 * x][0]"
+  expect: "6"
+  fmt: "d"
+  contains: ["v = 6 visits"]
+
+- page: resources/the-fish-tank-criterion-c
+  what: Q4 table
+  compute: "', '.join(str(4 * t + 6) for t in range(5))"
+  expect: "6, 10, 14, 18, 22"
+  fmt: "s"
+  contains: ["6, 10, 14, 18, 22"]
+
+- page: resources/the-fish-tank-criterion-c
+  what: Q10 full tank
+  compute: "[x for x in range(-200, 201) if 4 * x + 6 == 54][0]"
+  expect: "12"
+  fmt: "d"
+  contains: ["then t = 12"]
+
+- page: resources/the-fish-tank-criterion-c
+  what: Q11 Ben
+  compute: "[x for x in range(-200, 201) if 4 * x + 6 == 30][0]"
+  expect: "6"
+  fmt: "d"
+  contains: ["then t = 6"]
+
+- page: resources/the-fish-tank-criterion-c
+  what: Q13 equal time
+  compute: "[x for x in range(-200, 201) if 4 * x + 6 == 30 - 2 * x][0]"
+  expect: "4"
+  fmt: "d"
+  contains: ["then t = 4"]
+
+- page: resources/the-fish-tank-criterion-c
+  what: Q13 equal water
+  compute: "30 - 2 * 4"
+  expect: "22"
+  fmt: "d"
+  contains: ["30 − 2 × 4 = 22"]
+
+- page: resources/cells-test-criterion-a
+  what: Q7 magnification
+  compute: "10 * 40"
+  expect: "400"
+  fmt: "d"
+  contains: ["10 × 40 = ×400"]
+
+- page: resources/cells-test-criterion-a
+  what: Q8 real length
+  compute: "30 / 600"
+  expect: "0.05"
+  fmt: ".2f"
+  contains: ["30 ÷ 600 (1 mark) = 0.05 mm"]
+
+- page: resources/cells-test-criterion-a
+  what: Q11 ratio
+  compute: "24 // 8"
+  expect: "3"
+  fmt: "d"
+  contains: ["24 ÷ 8 = 3"]
+
+- page: resources/cells-test-criterion-a
+  what: Q11 surface area
+  compute: "6 * 3 * 3"
+  expect: "54"
+  fmt: "d"
+  contains: ["6 × 3 × 3 = 54"]

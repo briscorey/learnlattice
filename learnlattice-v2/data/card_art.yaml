@@ -2,6 +2,7 @@
 pages:
   acids-bases-and-neutralisation-investigation: chemistry--testtube-pipette-flame
   adaptation-and-natural-selection-case-study: biology--dna-footprint-microscope
+  algebra-test-criterion-a: algebra--variable-x-equals-checklist
   btc-always-sometimes-never: maths--abacus-number-line-sigma
   btc-area-vs-perimeter: geometry--cube-ruler-protractor
   btc-crossing-the-river: algebra--abacus-number-line-brackets
@@ -21,6 +22,7 @@ pages:
   catalase-and-temperature-criterion-c: biology--thermometer-flame-graph
   cell-explorer-game: biology--plant-cell-microscope-cell
   cell-systems-and-microscopy-inquiry: biology--plant-cell-microscope-cell
+  cells-test-criterion-a: biology--plant-cell-microscope-checklist
   change-classifier-game: science--testtube-pipette-flame
   circuit-challenge-game: physics--circuit-battery-bulb
   clean-water-for-riverside-criterion-d: chemistry--funnel-filter-drop
@@ -130,6 +132,7 @@ pages:
   magnets-at-the-recycling-centre-criterion-d: physics--magnet-magnet-field-recycle
   mapping-our-school: geometry--ratio-map-protractor
   measuring-cells-microscope-criterion-c: biology--plant-cell-microscope-cell
+  meat-without-the-animal-criterion-d: biology--cell-petri-balance
   metal-league-table-reactivity-criterion-c: chemistry--flame-flask-histogram
   modelling-taxi-fares: algebra--histogram-chart-clipboard
   mystery-fireworks-flame-test-challenge: chemistry--checklist-pen-flask
@@ -185,6 +188,7 @@ pages:
   the-discount-shopping-challenge: maths--percent-calculator-abacus
   the-egg-drop-challenge: physics--force-spring-weight
   the-fairness-problem-fractions-inquiry: maths--fraction-pie-ratio
+  the-fish-tank-criterion-c: algebra--graph-chat-pencil
   the-growing-squares: algebra--sequence-dots-brackets
   the-hand-bacteria-experiment: biology--bacterium-petri-microscope
   the-heat-island-effect: science--thermometer-flame-cloud

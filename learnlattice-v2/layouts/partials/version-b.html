@@ -1,0 +1,24 @@
+{{- /* version-b.html: a second version of a test that a class has not seen, for newsletter readers (Buttondown sign-up, then
+       the links appear on the page: static/js/rubric-pack.js). Needs /css/rubric-pack.css and /js/rubric-pack.js on the page.
+       Call: {{ partial "version-b.html" (dict "slug" "algebra-test-criterion-a" "name" "The Algebra Test") }} */ -}}
+{{- $s := .slug -}}
+<section class="rp-card rp-card--b" aria-labelledby="vb-{{ $s }}">
+  <div class="rp-copy">
+    <p class="rp-kicker">For newsletter readers</p>
+    <h2 id="vb-{{ $s }}">Need a version your class has not seen?</h2>
+    <p class="rp-lead">{{ .name }}, version B: the same skills, the same marks and new questions. Use it for a retake, a second class or a student who was away. Newsletter readers get the links.</p>
+    <form class="rp-form" action="https://buttondown.com/api/emails/embed-subscribe/learnlattice" method="post" target="_blank" data-rp-form data-tag="version-b">
+      {{- if site.Data.shop.tags_enabled }}<input type="hidden" name="tag" value="version-b">{{ end }}
+      <label class="rp-sr" for="vb-email-{{ $s }}">Email address</label>
+      <input id="vb-email-{{ $s }}" type="email" name="email" placeholder="your@school-email.org" required>
+      <button type="submit">Show me version B</button>
+    </form>
+    <div class="rp-fine"><p class="wso-privacy" style="margin:0">Your email goes to Buttondown, the service that sends LearnLattice emails, and is never sold or shared. You'll also get the LearnLattice newsletter (one email every two weeks). Unsubscribe anytime. <a href="/privacy/">Privacy</a></p></div>
+    <div class="rp-done" hidden>
+      <p><b>{{ partial "icon.html" "sparkle" }} Thank you!</b> Check your inbox to confirm your subscription. Version B is ready now:</p>
+      <a class="rp-dl" href="/downloads/papers/b/{{ $s }}-version-b-student.pdf" download>{{ partial "icon.html" "download" }} Student paper (PDF)</a>
+      <a class="rp-dl" href="/downloads/papers/b/{{ $s }}-version-b-teacher.pdf" download>{{ partial "icon.html" "download" }} Teacher copy (PDF)</a>
+    </div>
+  </div>
+</section>
+<style>.rp-card--b{grid-template-columns:minmax(0,1fr)}.rp-card--b .rp-dl{margin:0 8px 8px 0}.resource-single .rp-card--b{max-width:1180px;margin:26px auto}@media (max-width:1240px){.resource-single .rp-card--b{margin:22px 14px}}</style>

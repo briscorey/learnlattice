@@ -93,9 +93,10 @@
       {{ with $sc.level_top }}<p class="pk-top"><span class="pk-top-badge">Level 7–8</span><span>{{ . }}</span></p>{{ end }}
 
       <div class="pk-actions">
-        {{ with $docx }}<a class="pk-btn pk-btn--dl" href="{{ . }}" download data-pack-download>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          <span><b>Download pack</b><small>Word document · .docx{{ with $size }} · {{ . }}{{ end }}</small></span>
+        {{- $pdf := partial "paper-buttons.html" . }}{{ $pdf }}
+        {{ with $docx }}<a class="pk-btn {{ if $pdf }}pk-btn--open{{ else }}pk-btn--dl{{ end }}" href="{{ . }}" download data-pack-download>
+          {{ if not $pdf }}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>{{ end }}
+          <span><b>{{ if $pdf }}Editable version{{ else }}Download pack{{ end }}</b><small>Word document · .docx{{ with $size }} · {{ . }}{{ end }}</small></span>
         </a>{{ end }}
         {{ with $eal }}<a class="pk-btn pk-btn--open" href="{{ . }}" download data-pack-download="eal">
           <span><b>{{ partial "icon.html" "globe" }} EAL version (Word)</b><small>Same task · key words with pictures · sentence frames · {{ $ealSize }}</small></span>

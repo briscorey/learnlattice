@@ -235,6 +235,7 @@ pages:
 - {page: "labs/yeast", type: lab, score: 100, missing: []}
 - {page: "resources/acids-bases-and-neutralisation-investigation", type: task, score: 100, missing: []}
 - {page: "resources/adaptation-and-natural-selection-case-study", type: task, score: 15, missing: [kit, pack, rubric, samples, sheet]}
+- {page: "resources/algebra-test-criterion-a", type: task, score: 86, missing: [samples, hook, words]}
 - {page: "resources/btc-always-sometimes-never", type: thinking, score: 100, missing: []}
 - {page: "resources/btc-area-vs-perimeter", type: thinking, score: 35, missing: [answers, pack, sheet, summary, visual]}
 - {page: "resources/btc-crossing-the-river", type: thinking, score: 100, missing: []}
@@ -254,6 +255,7 @@ pages:
 - {page: "resources/catalase-and-temperature-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/cell-explorer-game", type: game, score: 77, missing: [next, covers, kitlite]}
 - {page: "resources/cell-systems-and-microscopy-inquiry", type: task, score: 24, missing: [pack, rubric, samples, sheet, summary]}
+- {page: "resources/cells-test-criterion-a", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/change-classifier-game", type: game, score: 100, missing: []}
 - {page: "resources/circuit-challenge-game", type: game, score: 100, missing: []}
 - {page: "resources/clean-water-for-riverside-criterion-d", type: task, score: 100, missing: []}
@@ -359,6 +361,7 @@ pages:
 - {page: "resources/magnetism-and-fields-investigation", type: task, score: 100, missing: []}
 - {page: "resources/magnets-at-the-recycling-centre-criterion-d", type: task, score: 98, missing: [seo]}
 - {page: "resources/measuring-cells-microscope-criterion-c", type: task, score: 98, missing: [seo]}
+- {page: "resources/meat-without-the-animal-criterion-d", type: task, score: 84, missing: [samples, hook, words, lab]}
 - {page: "resources/metal-league-table-reactivity-criterion-c", type: task, score: 100, missing: []}
 - {page: "resources/modelling-taxi-fares", type: task, score: 100, missing: []}
 - {page: "resources/mystery-fireworks-flame-test-challenge", type: task, score: 98, missing: [seo]}
@@ -414,6 +417,7 @@ pages:
 - {page: "resources/the-discount-shopping-challenge", type: task, score: 98, missing: [seo]}
 - {page: "resources/the-egg-drop-challenge", type: task, score: 96, missing: [lab, seo]}
 - {page: "resources/the-fairness-problem-fractions-inquiry", type: task, score: 54, missing: [pack, samples, summary, visual, marking]}
+- {page: "resources/the-fish-tank-criterion-c", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/the-growing-squares", type: thinking, score: 46, missing: [answers, pack, summary, visual, words]}
 - {page: "resources/the-hand-bacteria-experiment", type: task, score: 84, missing: [samples, sheet, words, lab]}
 - {page: "resources/the-heat-island-effect", type: task, score: 34, missing: [pack, rubric, samples, sheet, summary]}

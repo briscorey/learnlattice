@@ -1,0 +1,9 @@
+{{- /* Markdown images. A paper diagram (/img/papers/*.svg) gets its real width and height from the file, so the page does not
+       jump while it loads. Every other image keeps Hugo's own output. */ -}}
+{{- $src := .Destination | safeURL -}}
+{{- if strings.HasPrefix .Destination "/img/papers/" -}}
+{{- $f := readFile (printf "static%s" .Destination) -}}
+{{- with findRESubmatch `width="(\d+)" height="(\d+)"` $f 1 -}}<img src="{{ $src }}" alt="{{ $.PlainText }}" width="{{ index (index . 0) 1 }}" height="{{ index (index . 0) 2 }}" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:8px">{{- end -}}
+{{- else -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- end -}}

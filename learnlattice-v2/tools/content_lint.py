@@ -1018,7 +1018,8 @@ class Linter:
             for rx, label in UNIT_SLIPS:
                 if rx.search(line):
                     self.report(page, "unit-slip", ln, "%s: %s" % (label, line.strip()[:90]))
-            if LEVEL_CAP.search(line):
+            # printable papers built in four parts, one for each pair of levels (data/papers.yaml, score: parts), are the owner's own format
+            if LEVEL_CAP.search(line) and not (page.section == "resources" and "**[1]**" in page.text and "A part is **secure** at 5 marks" in page.text):
                 self.report(page, "criterion-level-cap", ln, "level band as a cap on a task part: %s" % line.strip()[:100])
 
         # 11. mark totals

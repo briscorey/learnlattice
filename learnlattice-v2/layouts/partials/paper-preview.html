@@ -1,0 +1,31 @@
+{{- /* paper-preview.html: look through the student paper before you download it. Real pages (tools/gen_papers.py), arrows,
+       and "Flip through" (static/js/paper-preview.js). Without JavaScript the first page shows.
+       Call: {{ partial "paper-preview.html" . }} from a pack visual, with the page as context. */ -}}
+{{- $slug := .File.ContentBaseName -}}{{- $b := index site.Data.papers_built $slug -}}
+<style>
+.pv-pp{padding:14px 14px 16px;text-align:center}
+.pp-stage{position:relative;max-width:372px;margin:0 auto}
+.pp-stage::before,.pp-stage::after{content:"";position:absolute;inset:0;border:1.5px solid var(--pv-line);background:#fff;border-radius:4px}
+.pp-stage::before{transform:rotate(2.4deg) translate(6px,3px)}.pp-stage::after{transform:rotate(-1.6deg) translate(-4px,2px)}
+.pp-stage img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:620/877;border:1.5px solid #9AA8AE;border-radius:4px;background:#fff}
+.pp-stage img.is-turn{animation:ppTurn .34s ease-out}
+@keyframes ppTurn{0%{transform:translateX(26px) rotate(1.4deg);opacity:.2}100%{transform:none;opacity:1}}
+.pp-bar{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px}
+.pp-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:42px;border-radius:999px;border:1.5px solid var(--pv-line);background:var(--pv-paper);color:var(--pv-ink);font:700 14.5px/1 'Atkinson Hyperlegible',system-ui,sans-serif;cursor:pointer;padding:0 12px}
+.pp-bar button:hover{border-color:var(--pk-c)}.pp-bar button:focus-visible{outline:3px solid var(--pk-c);outline-offset:2px}
+.pp-bar button[data-pp-flip]{white-space:nowrap}.pp-bar output{min-width:98px;font-weight:700;font-size:15px;color:var(--pv-ink)}
+.pv-pp:not(.is-live) .pp-bar{display:none}
+@media (max-width:640px){.pp-stage{max-width:290px}}
+@media (prefers-reduced-motion:reduce){.pp-stage img.is-turn{animation:none}}
+@media print{.pp-bar{display:none}}
+</style>
+<div class="pv pv-pp" data-pv>
+  <div class="pp-stage" data-pp="/img/papers/pages/{{ $slug }}-" data-pages="{{ $b.student_pages }}"><img src="/img/papers/pages/{{ $slug }}-1.webp" width="620" height="877" alt="Page 1 of the student paper" decoding="async" data-pp-img></div>
+  <div class="pp-bar" role="group" aria-label="Look through the student paper">
+    <button type="button" data-pp-go="-1" aria-label="Page before"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+    <output data-pp-n>Page 1 of {{ $b.student_pages }}</output>
+    <button type="button" data-pp-go="1" aria-label="Next page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    <button type="button" data-pp-flip data-pv-replay>Flip through</button>
+  </div>
+</div>
+<script src="{{ partialCached "asset.html" "/js/paper-preview.js" "/js/paper-preview.js" }}" defer></script>
