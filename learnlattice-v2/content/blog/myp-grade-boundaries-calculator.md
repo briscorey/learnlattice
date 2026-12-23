@@ -12,6 +12,7 @@ tags:
   - "Marking"
   - "MYP"
   - "Workload"
+search_terms: ["grade calculator", "myp calculator", "myp grade calculator", "grade boundaries", "myp grade boundaries", "calculator"]
 cover:
   subject: assessment
   icons: [calculator, ladder, tick]
@@ -86,7 +87,7 @@ The full [algebra set](/assessment/algebra/) and [cells set](/assessment/cells/)
 
 Don't put a 0 in the gap. A 0 means the work did not reach any of the descriptors. No evidence is different. If a student was absent or you haven't assessed that criterion yet, the honest report is "not yet assessed", with no final grade.
 
-A short task can fill the gap. The [task finder](/investigations/) lets you filter by criterion and grade, and each of these guides starts with a ready-to-use task:
+A short task can fill the gap. The [task finder](/resources/) lets you filter by criterion and grade, and each of these guides starts with a ready-to-use task:
 
 | | Maths | Science |
 |---|---|---|

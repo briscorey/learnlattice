@@ -15,7 +15,7 @@
   data/shelf_pages.yaml (the page's own words: criterion chips and guides, column lines, help strip, old #links).
   Behaviour: static/js/shelf-core.js (pure: URL state, filters, order, search; tests/shelf-core.test.js) and
   static/js/shelf.js (DOM only). Styles: static/css/shelf-hub.css (prefix sp-). Never loads maths-hub.css or .js.
-  No JavaScript: every shelf shows with its preview cards, tiles jump to their shelf, the search goes to /search/.
+  No JavaScript: every shelf shows with its preview cards, tiles jump to their shelf, the search goes to /resources/.
 */ -}}
 {{ define "head" }}
 {{- $D := partialCached "shelf-hub/data.html" (.Params.shelf_subject | default "mathematics") (.Params.shelf_subject | default "mathematics") -}}

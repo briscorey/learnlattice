@@ -96,7 +96,7 @@ Temperature (°C), Time (s)
 - [Grade 6 Mixtures and Separation Companion Lab Activity](/resources/grade-6-mixtures-and-separation-companion-lab/): Grade 6
 - [The Moon Journal](/resources/grade-6-moon-journal-investigation/): Grade 6
 
-See also: the [level ladders on the Assessment hub](/assessment/#ladders) for student-friendly versions of every band. To turn your four levels into a final grade, use the [MYP grade calculator](/blog/myp-grade-boundaries-calculator/).
+See also: the [level ladders](/assessment/levels/#ladders) for student-friendly versions of every band. To turn your four levels into a final grade, use the [MYP grade calculator](/blog/myp-grade-boundaries-calculator/).
 
 ## Frequently Asked Questions
 

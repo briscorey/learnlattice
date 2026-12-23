@@ -2,7 +2,6 @@
 # {{ partial "icon.html" "name" }} (static/icons/ink.svg), then python3 tools/check_art.py --update-baseline
 "layouts/404.html": 1
 "layouts/assessment/comment-bank.html": 1
-"layouts/browse/list.html": 1
 "layouts/pages/revision.html": 7
 "layouts/pages/support-thanks.html": 1
 "layouts/pages/support.html": 1

@@ -1,12 +1,12 @@
 {{- /* shelf-hub/finder.html: the search box, grade and MYP criterion toggles and "More filters", shared by the subject
        page (layouts/subjects/shelf-hub.html) and the topic pages (layouts/subjects/shelf-topic.html). Works as plain
        links without JavaScript (grades go to the year-level pages, criteria to the criterion guides, search to
-       /search/); static/js/shelf.js and static/js/shelf-topic.js turn the links into aria-pressed toggle buttons.
+       /resources/); static/js/shelf.js and static/js/shelf-topic.js turn the links into aria-pressed toggle buttons.
        Call: {{ partial "shelf-hub/finder.html" (dict "noun" "maths" "placeholder" "..." "live" $D.live "gradeN" ..
               "critN" .. "critW" (letter -> word) "critL" (letter -> guide URL) "types" .. "tiers" ..) }} */ -}}
 <section class="sp-find" id="browse" aria-labelledby="sp-find-h" data-sp-find>
   <h2 class="sr-only" id="sp-find-h">Find {{ .noun }} resources</h2>
-  <form class="sp-search" action="/search/" method="get" role="search" data-sp-form>
+  <form class="sp-search" action="/resources/" method="get" role="search" data-sp-form>
     <label class="sr-only" for="sp-q">Search {{ .noun }} resources</label>
     <svg class="sp-glass" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
     <input id="sp-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="{{ .placeholder }}" data-sp-q>

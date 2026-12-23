@@ -1,0 +1,34 @@
+/* /resources/ (layouts/resources/list.html): the parts the subject pages' shelf-hub.css does not have. Prefix fd-. */
+.fd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.fd-row .sp-fl { flex: 0 0 82px; }
+.fd .sp-f i:empty { display: none; }
+.fd .sp-f[disabled] { opacity: .5; cursor: default; }
+.fd-need .ink-icon { width: 20px; height: 20px; }
+.fd-need--teach, .fd-card--teach { --k: var(--alg); --kw: var(--alg-w); } .fd-need--lab, .fd-card--lab { --k: var(--sk); --kw: var(--sk-w); }
+.fd-need--practise, .fd-card--practise { --k: var(--geo); --kw: var(--geo-w); } .fd-need--assess, .fd-card--assess { --k: var(--stat); --kw: var(--stat-w); }
+.fd-need--eal, .fd-card--eal { --k: var(--frac); --kw: var(--frac-w); } .fd-card--more { --k: var(--num); --kw: var(--num-w); }
+.fd-need:not([aria-pressed="true"]) { background: var(--kw); border-color: color-mix(in srgb, var(--k) 35%, transparent); }
+.fd .sp-f[aria-pressed="true"] .ink-icon { display: none; }
+.fd-see { display: none; }
+.fd-results { scroll-margin-top: 84px; margin-top: 20px; }
+.fd-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.sp .fd-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; border-radius: 16px; background: var(--card); border: 2px solid color-mix(in srgb, var(--k) 30%, transparent); border-top: 7px solid var(--k); color: var(--ink); }
+.sp .fd-card:hover { border-color: var(--k); }
+.sp .fd-card:focus-visible, .fd-az summary:focus-visible { outline: 3px solid var(--k, var(--acc)); outline-offset: 3px; }
+.fd-card .sr-type { background: var(--kw); color: var(--k); font-size: 13px; }
+.fd-card b { font: 700 18px/1.25 'Fraunces', 'Fraunces Fallback', serif; }
+.fd-d { color: var(--muted); font-size: 15px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fd-m { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: auto; padding-top: 4px; font-size: 14px; font-weight: 700; }
+.fd-card mark { background: #FBE896; color: #1b2338; border-radius: 3px; }
+.fd-moreb { display: block; margin: 18px auto 0; }
+.fd-moreb[hidden] { display: none; }
+.fd-none { grid-column: 1 / -1; padding: 22px; border-radius: 16px; background: var(--card); border: 2px dashed var(--line); } .sp .fd-none a { color: var(--acc); text-decoration: underline; }
+.fd-topics { margin-top: 26px; } .fd-topics h2 { font-size: 25px; margin: 0 0 12px; }
+.fd-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; } .fd-tiles .sp-tile { min-height: 132px; }
+.fd-az { margin-top: 26px; padding: 6px 18px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+.fd-az summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+.fd-az summary::before { content: "＋"; margin-right: 8px; color: var(--acc); } .fd-az[open] summary::before { content: "－"; }
+.fd-az h3 { margin: 16px 0 6px; font-size: 19px; } .fd-az ul { columns: 2; column-gap: 32px; margin: 0 0 12px; padding: 0; list-style: none; } .fd-az li { break-inside: avoid; } .sp .fd-az a { display: block; padding: 5px 0; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+@media (max-width: 1000px) { .fd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fd-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .fd-grid { grid-template-columns: minmax(0, 1fr); } .fd-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fd-tiles .sp-tile-sub { display: none; } .fd-tiles .sp-tile { min-height: 104px; } .fd-row .sp-fl { flex-basis: 100%; } .fd-row .sp-f { padding: 6px 10px; } .fd-see:not([hidden]) { display: block; position: fixed; left: 16px; bottom: 14px; z-index: 40; width: calc(100% - 32px); min-height: 50px; box-shadow: 0 8px 24px rgba(31, 42, 46, .3); border: 0; border-radius: 14px; background: var(--acc); color: var(--on-t); font: 700 17px/1 'Atkinson Hyperlegible', sans-serif; cursor: pointer; } .fd-az ul { columns: 1; } }
+.fd.fd-at .fd-see { display: none !important; }

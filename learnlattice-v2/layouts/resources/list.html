@@ -1,172 +1,77 @@
+{{- /* /resources/: the one page for finding anything (Dec 2026; it replaced /browse/, /search/ and /investigations/,
+       which redirect here with their ?q= and filters: static/_redirects).
+       Three plain questions (subject, grade, what do you need?), a search box and "More filters". With no filter it shows
+       the nine topics; a filter or a search shows matching cards from the site index (/index.json, static/js/search.js),
+       so tasks, labs, worksheet generators, games and EAL units are all here.
+       Rules: static/js/find.js (LLFind, tested in tests/find.test.js). Styles: shelf-hub.css (the subject pages' look)
+       + find.css. Without JavaScript every chip is a link and the A to Z list links every resource. */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/find.css") }}{{ end }}
 {{ define "main" }}
-{{ $allPages := where .Pages.ByDate.Reverse "RelPermalink" "not in" (site.Params.retired_urls | default slice) }}
-
-{{- /* Collect unique subjects and types for filter buttons */ -}}
-{{ $subjects := slice }}
-{{ $types := slice }}
-{{ range $allPages }}
-  {{ range .Params.subjects }}
-    {{ if not (in $subjects .) }}{{ $subjects = $subjects | append . }}{{ end }}
-  {{ end }}
-  {{ range .Params.resource_types }}
-    {{ if not (in $types .) }}{{ $types = $types | append . }}{{ end }}
-  {{ end }}
-{{ end }}
-
-<div class="page-header resources-page-header">
-  <div class="resources-page-eyebrow">Free · MYP-aligned · Made by a teacher</div>
-  <h1>All Resources</h1>
-  <p>{{ .Description }}</p>
+{{- $all := partialCached "resources-live.html" site "live" -}}
+{{- $needs := slice
+  (dict "k" "teach" "l" "Teach a lesson" "i" "magnifier" "u" "/year-levels/")
+  (dict "k" "lab" "l" "Run a virtual lab" "i" "beaker" "u" "/labs/")
+  (dict "k" "practise" "l" "Give practice" "i" "worksheet" "u" "/worksheets/")
+  (dict "k" "assess" "l" "Assess" "i" "clipboard" "u" "/assessment/")
+  (dict "k" "eal" "l" "Support EAL students" "i" "globe-language" "u" "/eal/") -}}
+{{- $subs := slice
+  (dict "k" "Mathematics" "l" "Maths" "u" "/subjects/mathematics/") (dict "k" "Biology" "l" "Biology" "u" "/subjects/biology/")
+  (dict "k" "Chemistry" "l" "Chemistry" "u" "/subjects/chemistry/") (dict "k" "Physics" "l" "Physics" "u" "/subjects/physics/")
+  (dict "k" "Earth and space" "l" "Earth and space" "u" "/subjects/earth-science/") (dict "k" "Science" "l" "All science" "u" "/subjects/science/") -}}
+<div class="sp fd" data-fd data-src="{{ partialCached "asset.html" "/js/search.js" "/js/search.js" }}">
+<div class="sp-hero">
+  <div class="sp-hero-copy">
+    <p class="sp-kicker">Free · {{ partial "grades/range-text.html" . }} · no login</p>
+    <h1>Find a lesson, lab or worksheet</h1>
+    <p class="sp-lead">Answer one or two of these, or type a topic.</p>
+  </div>
+  <span class="sp-hero-art">{{ partial "art-use.html" (dict "name" "search-empty" "page" .) }}</span>
 </div>
-
-<div class="resources-page-counts reveal">
-  <div class="resources-page-counts-inner">
-    {{ $labs := len (where $allPages "Params.resource_types" "intersect" (slice "Lab Activity")) }}
-    {{ $invPacks := len (where $allPages "Params.resource_types" "intersect" (slice "Investigation" "Investigation Pack" "Thinking Task" "Three-Act Task" "IDU" "Criterion B Pack" "Summative Task")) }}
-    {{ $games := len (where $allPages "Params.resource_types" "intersect" (slice "Game" "Interactive Game")) }}
-    {{ $exemplars := len (where $allPages "Params.tags" "intersect" (slice "Annotated Student Work")) }}
-    {{ $explainers := len (where $allPages "Params.resource_types" "intersect" (slice "Explainer" "Visual Explainer")) }}
-    <div class="rpc-stat"><span class="rpc-num">{{ len $allPages }}</span><span class="rpc-label">Total resources</span></div>
-    <div class="rpc-divider"></div>
-    <div class="rpc-stat"><span class="rpc-num">{{ add $labs $invPacks }}</span><span class="rpc-label">Investigations</span></div>
-    <div class="rpc-divider"></div>
-    <div class="rpc-stat"><span class="rpc-num">{{ $games }}</span><span class="rpc-label">Interactive Games</span></div>
-    <div class="rpc-divider"></div>
-    <div class="rpc-stat"><span class="rpc-num">{{ $exemplars }}</span><span class="rpc-label">Annotated Exemplars</span></div>
-    <div class="rpc-divider"></div>
-    <div class="rpc-stat"><span class="rpc-num">{{ $explainers }}</span><span class="rpc-label">Explainers</span></div>
-  </div>
-</div>
-
-<section class="section">
-
-  <!-- Filter bar -->
-  <div class="filter-bar">
-    <div class="filter-group">
-      <span class="filter-label">Subject</span>
-      <div class="filter-pills" id="subjectFilters">
-        <button class="filter-pill active" data-filter="subject" data-value="all" onclick="applyFilter('subject','all',this)">All</button>
-        {{ range $subjects | sort }}
-        <button class="filter-pill" data-filter="subject" data-value="{{ . | urlize }}" onclick="applyFilter('subject','{{ . | urlize }}',this)">{{ . }}</button>
-        {{ end }}
-      </div>
-    </div>
-    <div class="filter-group">
-      <span class="filter-label">Type</span>
-      <div class="filter-pills" id="typeFilters">
-        <button class="filter-pill active" data-filter="type" data-value="all" onclick="applyFilter('type','all',this)">All</button>
-        {{ range $types | sort }}
-        <button class="filter-pill" data-filter="type" data-value="{{ . | urlize }}" onclick="applyFilter('type','{{ . | urlize }}',this)">{{ . }}</button>
-        {{ end }}
-      </div>
-    </div>
-  </div>
-
-  <div class="filter-count" id="filterCount">Showing all {{ len $allPages }} resources</div>
-
-  <!-- Resource list -->
-  <div class="resource-list" id="resourceList">
-    {{ range $allPages }}
-      {{ $subject := "" }}
-      {{ $subjectSlug := "" }}
-      {{ with .Params.subjects }}
-        {{ $subject = index . 0 }}
-        {{ $subjectSlug = index . 0 | urlize }}
-      {{ end }}
-      {{ $resourceType := "" }}
-      {{ $typeSlug := "" }}
-      {{ with .Params.resource_types }}
-        {{ $resourceType = index . 0 }}
-        {{ $typeSlug = index . 0 | urlize }}
-      {{ end }}
-      <a class="resource-list-item"
-         href="{{ .RelPermalink }}"
-         data-subject="{{ $subjectSlug }}"
-         data-type="{{ $typeSlug }}">
-        <div class="resource-list-main">
-          <div class="resource-list-top">
-            {{ with $subject }}<span class="resource-list-label">{{ . }}</span>{{ end }}
-            {{ with $resourceType }}<span class="resource-list-type">{{ . }}</span>{{ end }}
-            {{ if .Params.teacher_moves }}<span class="resource-tm-badge-inline">Teacher Moves</span>{{ end }}
-          </div>
-          <h2>{{ .Title }}</h2>
-          <p>{{ .Description | default .Summary }}</p>
-        </div>
-        <div class="resource-list-meta">
-          {{ range first 2 .Params.year_levels }}
-            <span class="resource-tag">{{ . }}</span>
-          {{ end }}
-          {{ range first 2 .Params.tags }}
-            <span class="resource-tag">{{ . }}</span>
-          {{ end }}
-        </div>
-      </a>
-    {{ end }}
-  </div>
-
-  <div class="filter-empty" id="filterEmpty" style="display:none">
-    <p>No resources match those filters. <button onclick="resetFilters()" class="filter-reset-link">Clear filters</button></p>
-  </div>
-
+<section class="sp-find" aria-labelledby="fd-h">
+  <h2 class="sr-only" id="fd-h">Search and filter</h2>
+  <form class="sp-search" action="/resources/" method="get" role="search" data-fd-form>
+    <label class="sr-only" for="fd-q">Search every resource</label>
+    <svg class="sp-glass" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="fd-q" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="fractions, cells, lab report…" data-fd-q>
+    <button type="button" class="sp-clear" data-fd-clear hidden>Clear</button>
+  </form>
+  <div class="fd-row" role="group" aria-labelledby="fd-l1"><span class="sp-fl" id="fd-l1">Subject</span>
+    {{- range $subs }}<a class="sp-f" href="{{ .u }}" data-fd-f="subject" data-v="{{ .k }}">{{ .l }}<i></i></a>{{ end }}</div>
+  <div class="fd-row" role="group" aria-labelledby="fd-l2"><span class="sp-fl" id="fd-l2">Grade</span>
+    {{- range partial "grades/list.html" "live" }}<a class="sp-f" href="/year-levels/{{ .slug }}/" data-fd-f="grade" data-v="{{ .num }}">{{ .label }}<i></i></a>{{ end }}</div>
+  <div class="fd-row" role="group" aria-labelledby="fd-l3"><span class="sp-fl" id="fd-l3">I want to</span>
+    {{- range $needs }}<a class="sp-f fd-need fd-need--{{ .k }}" href="{{ .u }}" data-fd-f="need" data-v="{{ .k }}">{{ partial "icon.html" .i }}{{ .l }}<i></i></a>{{ end }}</div>
+  <details class="sp-moref" data-fd-more hidden><summary>More filters</summary>
+    <div class="fd-row" role="group" aria-label="MYP criterion"><span class="sp-fl" aria-hidden="true">Criterion</span>
+      {{- range slice "A" "B" "C" "D" }}<a class="sp-f" href="/assessment/criterion-{{ lower . }}/" data-fd-f="crit" data-v="{{ . }}">Criterion {{ . }}<i></i></a>{{ end }}</div>
+    <div class="fd-row sp-fgroup--types" role="group" aria-label="Type of resource" data-fd-types><span class="sp-fl" aria-hidden="true">Type</span></div>
+  </details>
+  <div class="sp-statusrow"><p class="sp-status" role="status" data-fd-status></p><button type="button" class="sp-reset" data-fd-reset hidden>Start again</button></div>
+  <button type="button" class="fd-see" data-fd-see hidden></button>
 </section>
-
-<script>
-var activeSubject = 'all';
-var activeType = 'all';
-
-function applyFilter(dimension, value, btn) {
-  if (dimension === 'subject') activeSubject = value;
-  if (dimension === 'type') activeType = value;
-
-  // Update button states
-  document.querySelectorAll('[data-filter="' + dimension + '"]').forEach(function(b) {
-    b.classList.remove('active');
-  });
-  btn.classList.add('active');
-
-  filterList();
-}
-
-function filterList() {
-  var items = document.querySelectorAll('#resourceList .resource-list-item');
-  var visible = 0;
-
-  items.forEach(function(item) {
-    var subjectMatch = activeSubject === 'all' || item.getAttribute('data-subject') === activeSubject;
-    var typeMatch = activeType === 'all' || item.getAttribute('data-type') === activeType;
-    if (subjectMatch && typeMatch) {
-      item.style.display = '';
-      visible++;
-    } else {
-      item.style.display = 'none';
-    }
-  });
-
-  var countEl = document.getElementById('filterCount');
-  var emptyEl = document.getElementById('filterEmpty');
-  var total = items.length;
-
-  if (visible === 0) {
-    countEl.style.display = 'none';
-    emptyEl.style.display = 'block';
-  } else {
-    emptyEl.style.display = 'none';
-    countEl.style.display = 'block';
-    countEl.textContent = visible === total
-      ? 'Showing all ' + total + ' resources'
-      : 'Showing ' + visible + ' of ' + total + ' resources';
-  }
-}
-
-function resetFilters() {
-  activeSubject = 'all';
-  activeType = 'all';
-  document.querySelectorAll('.filter-pill').forEach(function(b) {
-    b.classList.remove('active');
-    if (b.getAttribute('data-value') === 'all') b.classList.add('active');
-  });
-  filterList();
-}
-</script>
-
+<section class="fd-results" aria-labelledby="fd-rh" data-fd-results hidden>
+  <h2 class="sr-only" id="fd-rh">Results</h2>
+  <div class="fd-grid" data-fd-grid></div>
+  <button type="button" class="sp-more fd-moreb" data-fd-showmore hidden></button>
+</section>
+<section class="fd-topics" aria-labelledby="fd-th" data-fd-topics>
+  <h2 id="fd-th">Or open a topic</h2>
+  <div class="fd-tiles">
+  {{- range site.Data.subject_topics.subjects }}{{ range .topics }}
+    <a class="sp-tile {{ .colour }}" href="{{ index .see_all 0 }}">
+      {{- with partial "subject-art.html" (index .see_all 0 | path.Base) }}<span class="sp-tile-art">{{ partial "art-use.html" (dict "name" . "page" $) }}</span>{{ end }}
+      <b class="sp-tile-t">{{ .label }}</b><span class="sp-tile-sub">{{ .subtitle }}</span></a>
+  {{- end }}{{ end }}
+  </div>
+</section>
+<details class="fd-az" id="a-z"><summary>See all {{ len $all }} tasks, games and packs in one list</summary>
+  {{- $order := slice "Mathematics" "Biology" "Chemistry" "Physics" "Earth Science" "Space Science" "Ecology" "Science" -}}
+  {{- range $s := $order }}{{ $list := slice }}{{ range $all.ByTitle }}{{ if eq (index (.Params.subjects | default (slice "Science")) 0) $s }}{{ $list = $list | append . }}{{ end }}{{ end }}
+  {{- with $list }}
+  <h3>{{ $s }}</h3><ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>{{ end }}
+  {{- end }}
+</details>
+</div>
+<script src="{{ partialCached "asset.html" "/js/search.js" "/js/search.js" }}" defer></script>
+<script src="{{ partialCached "asset.html" "/js/find.js" "/js/find.js" }}" defer></script>
 {{ end }}

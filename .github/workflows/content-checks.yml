@@ -288,6 +288,9 @@ jobs:
       - name: Site search (index covers every page type; word matching and ranking for teacher queries)
         if: always() && steps.build.outcome == 'success'
         run: node tests/search.test.js "$RUNNER_TEMP/public"
+      - name: Find page rules (/resources/, static/js/find.js)
+        if: always() && steps.build.outcome == 'success'
+        run: node tests/find.test.js "$RUNNER_TEMP/public"
 
       - name: Worksheet generator finder (hub, branch pages, "More in" strip, header band; data/worksheet_branches.yaml)
         if: always() && steps.build.outcome == 'success'

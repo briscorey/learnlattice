@@ -1,0 +1,23 @@
+/* /assessment/ and /assessment/levels/ (layouts/assessment/). Uses the subject pages' shelf-hub.css; prefix ah-. */
+.ah { padding-bottom: 30px; }
+.ah-doors { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: -24px 18px 0; }
+.sp .ah-door { --k: var(--stat); --kw: var(--stat-w); display: grid; grid-template-columns: 54px minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 18px; border-radius: 20px; background: linear-gradient(160deg, var(--kw), var(--card) 80%), var(--card); border: 2px solid color-mix(in srgb, var(--k) 40%, transparent); box-shadow: 0 10px 24px rgba(31, 42, 46, .10); transition: transform .2s, border-color .2s; }
+.sp .ah-door--c { --k: var(--alg); --kw: var(--alg-w); } .sp .ah-door--r { --k: var(--geo); --kw: var(--geo-w); }
+.ah-door .ink-icon { grid-row: 1 / 3; width: 50px; height: 50px; }
+.ah-door b { font: 700 22px/1.15 'Fraunces', 'Fraunces Fallback', serif; } .ah-door span { color: var(--muted); font-size: 15.5px; }
+.sp .ah-door:hover { transform: translateY(-3px); border-color: var(--k); }
+.sp .ah a:focus-visible, .ah a:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
+.ah-sec { margin-top: 40px; scroll-margin-top: 84px; } .ah-sec .psx { padding: 0; margin: 0; }
+.ah-sec > h2 { margin: 0 0 4px; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; } .ah-lead { margin: 0 0 16px; color: var(--muted); font-size: 1.02rem; }
+.ah-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; } .ah-links--big { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sp .ah-links a { display: flex; align-items: center; gap: 12px; height: 100%; min-height: 64px; padding: 10px 14px; border-radius: 14px; background: var(--card); border: 1.5px solid var(--line); } .sp .ah-links a:hover { border-color: var(--acc); }
+.ah-links .ink-icon { flex: none; width: 32px; height: 32px; } .ah-links span { color: var(--muted); font-size: 15px; line-height: 1.35; } .ah-links b { display: block; color: var(--ink); font-size: 16.5px; }
+.ah-crit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ah-subj { padding: 14px 16px 16px; border-radius: 20px; background: var(--card); border: 1.5px solid var(--line); } .ah-subj h3 { margin: 0 0 10px; font-size: 21px; } .ah-subj ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sp .ah-k { --k: var(--num); --kw: var(--num-w); display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 6px 12px 6px 6px; border-radius: 12px; background: var(--kw); font-weight: 700; font-size: 16.5px; border: 1.5px solid transparent; } .sp .ah-k:hover { border-color: var(--k); }
+.sp .ah-k--b { --k: var(--geo); --kw: var(--geo-w); } .sp .ah-k--c { --k: var(--frac); --kw: var(--frac-w); } .sp .ah-k--d { --k: var(--stat); --kw: var(--stat-w); }
+.ah-k i { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 9px; background: var(--k); color: #fff; font: 700 19px/1 'Atkinson Hyperlegible', sans-serif; } html.dark .ah-k i { color: #141c26; }
+.ah-cards { margin: 14px 0 0; } .sp .ah-cards a, .sp .ah-levels p a, .sp .ah-about a, .sp .ah .sp-about-body a { text-decoration: underline; text-underline-offset: 3px; }
+.ah-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; } .sp .ah-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border-radius: 999px; background: var(--card); border: 1.5px solid var(--line); font-weight: 700; }
+.sp .ah-levels { max-width: none; padding-left: 0; padding-right: 0; } .ah-levels h2 { scroll-margin-top: 84px; } .ah-lad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; align-items: start; }
+@media (max-width: 760px) { .ah-doors { grid-template-columns: minmax(0, 1fr); gap: 10px; margin: -24px 10px 0; } .sp .ah-door { padding: 12px 14px; } .ah-door .ink-icon { width: 42px; height: 42px; } .ah-links, .ah-links--big, .ah-crit, .ah-lad { grid-template-columns: minmax(0, 1fr); } .ah-sec { margin-top: 30px; } }

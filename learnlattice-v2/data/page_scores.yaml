@@ -146,7 +146,7 @@ labels:
   three-act.visual: "A visual: pack-visuals diagram or a visual shortcode"
   three-act.words: "Depth: 1,500+ words"
 pages:
-- {page: "blog/12-phenomena-to-open-science-units", type: blog, score: 60, missing: [practice, faq, words]}
+- {page: "blog/12-phenomena-to-open-science-units", type: blog, score: 63, missing: [faq, practice, words]}
 - {page: "blog/anomalies-are-a-gift-criterion-c", type: blog, score: 64, missing: [faq, practice, words]}
 - {page: "blog/build-scoring-into-summative-tasks", type: blog, score: 64, missing: [faq, practice, words]}
 - {page: "blog/clean-water-challenge-filtration-task", type: blog, score: 65, missing: [faq, practice, words]}
@@ -176,7 +176,7 @@ pages:
 - {page: "blog/myp-science-criterion-b-complete-guide", type: blog, score: 98, missing: [author]}
 - {page: "blog/myp-science-criterion-c-complete-guide", type: blog, score: 97, missing: [author, words]}
 - {page: "blog/myp-science-criterion-d-complete-guide", type: blog, score: 81, missing: [visual, author]}
-- {page: "blog/new-eal-student-first-two-weeks-in-science", type: blog, score: 65, missing: [faq, practice, words]}
+- {page: "blog/new-eal-student-first-two-weeks-in-science", type: blog, score: 69, missing: [faq, practice, words]}
 - {page: "blog/onion-and-cheek-cells-practical", type: blog, score: 65, missing: [faq, practice, words]}
 - {page: "blog/science-criterion-d-without-the-essay-groans", type: blog, score: 61, missing: [practice, faq, words]}
 - {page: "blog/separating-iron-sand-and-salt", type: blog, score: 64, missing: [faq, practice, words]}

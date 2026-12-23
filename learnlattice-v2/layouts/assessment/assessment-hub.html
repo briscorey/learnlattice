@@ -1,146 +1,59 @@
+{{- /* /assessment/: three doors (print, understand, report), then a short section for each. The level ladders, marked
+       examples and command terms moved to /assessment/levels/ in December 2026; old #links are sent on below. */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/assess-hub.css") }}
+<script>(function(h){if(['#ladders','#exemplars-interactive','#three-answers','#command-terms'].indexOf(h)>-1)location.replace('/assessment/levels/'+h)})(location.hash)</script>{{ end }}
 {{ define "main" }}
-
-<section class="assess-hero">
-  <div class="assess-hero-inner">
-    {{ partial "art.html" (dict "name" "assessment" "class" "art-center k-hero-top" "page" .) }}
-    <div class="assess-hero-kicker">For Teachers</div>
-    <h1>Assessment Toolkit</h1>
-    <p>Rubric cards you can project. A comment bank you can search. Exemplars you can use for moderation. Everything here is designed to save you time and make assessment consistent.</p>
+<div class="sp ah">
+<div class="sp-hero">
+  <div class="sp-hero-copy">
+    <p class="sp-kicker">Free · {{ partial "grades/range-text.html" . }} · no login</p>
+    <h1>MYP assessment, sorted</h1>
+    <p class="sp-lead">Tests to print, criteria in plain words and help with reports. What do you need today?</p>
   </div>
-</section>
-
-{{/* ── Quick reference strip ── */}}
-<div class="assess-strip">
-  <div class="assess-strip-inner">
-    <div class="assess-strip-item" style="--asc:#1F6FB2"><span class="assess-strip-letter">A</span><span class="assess-strip-name">Knowing &amp; Understanding</span></div>
-    <div class="assess-strip-item" style="--asc:#1F6FB2"><span class="assess-strip-letter">B</span><span class="assess-strip-name">Investigating Patterns</span></div>
-    <div class="assess-strip-item" style="--asc:#2E7A4C"><span class="assess-strip-letter">C</span><span class="assess-strip-name">Communicating</span></div>
-    <div class="assess-strip-item" style="--asc:#A0550C"><span class="assess-strip-letter">D</span><span class="assess-strip-name">Applying in Real-Life</span></div>
-  </div>
+  <span class="sp-hero-art">{{ partial "art-use.html" (dict "name" "assessment" "page" .) }}</span>
+</div>
+<div class="ah-doors" role="navigation" aria-label="Assessment help">
+  <a class="ah-door ah-door--p" href="#print">{{ partial "icon.html" "printer" }}<b>Print a test</b><span>Ready-made papers and mark schemes</span></a>
+  <a class="ah-door ah-door--c" href="#criteria">{{ partial "icon.html" "ladder" }}<b>Understand a criterion</b><span>What each level looks like</span></a>
+  <a class="ah-door ah-door--r" href="#reports">{{ partial "icon.html" "speech" }}<b>Write reports</b><span>Grades and comments</span></a>
 </div>
 
-{{/* ── ASSESSMENT BUILDER. featured ── */}}
-<section style="max-width:1200px;margin:24px auto 0;padding:0 48px">
-  <a href="/assessment/builder/" style="display:flex;align-items:center;gap:20px;padding:20px 24px;background:color-mix(in srgb,var(--teal) 6%,var(--surface-card));border:2px solid var(--teal);border-radius:16px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s">
-    <span style="font-size:2.2rem"></span>
-    <div style="flex:1">
-      <strong style="display:block;font-size:1.05rem;color:var(--ink);margin-bottom:2px">Assessment Builder</strong>
-      <span style="font-size:.82rem;color:var(--ink-muted);line-height:1.4">Build criterion-aligned tasks in minutes. Get a task prompt, task-specific rubric, printable student sheet, and marking guide. All in one workflow.</span>
-    </div>
-    <span style="font-size:.82rem;font-weight:600;color:var(--teal);white-space:nowrap">Build now →</span>
-  </a>
-</section>
+<div class="ah-sec" id="print">{{ partial "paper-sets.html" (dict "page" .) }}
+  <ul class="ah-links">
+    <li><a href="/resources/?need=assess">{{ partial "icon.html" "magnifier" }}<span><b>Find any task or test</b>By subject, grade and criterion</span></a></li>
+    <li><a href="/assessment/myp-science-assessment-tasks/">{{ partial "icon.html" "beaker" }}<span><b>Science task bank</b>Criterion B, C and D tasks</span></a></li>
+    <li><a href="/assessment/builder/">{{ partial "icon.html" "puzzle" }}<span><b>Assessment builder</b>Make your own task and rubric</span></a></li>
+  </ul>
+</div>
 
-{{ partial "paper-sets.html" (dict "page" .) }}
-
-<section class="assess-grid-section">
-  <div class="assess-grid">
-
-    <a href="/assessment/criterion-a/" class="assess-card" style="--ac: #1F6FB2">
-      <div class="assess-card-badge" style="background: #1F6FB2">A</div>
-      <h2>Criterion A</h2>
-      <h3>Knowing and Understanding</h3>
-      <p>Selecting and applying knowledge, demonstrating understanding of concepts, and using mathematical and scientific terminology.</p>
-      <span class="assess-card-cta">Open rubric card →</span>
-    </a>
-
-    <a href="/assessment/criterion-b/" class="assess-card" style="--ac: #1F6FB2">
-      <div class="assess-card-badge" style="background: #1F6FB2">B</div>
-      <h2>Criterion B</h2>
-      <h3>Investigating Patterns</h3>
-      <p>Selecting techniques, describing patterns as general rules, proving and justifying generalisations.</p>
-      <span class="assess-card-cta">Open rubric card →</span>
-    </a>
-
-    <a href="/assessment/criterion-c/" class="assess-card" style="--ac: #2E7A4C">
-      <div class="assess-card-badge" style="background: #2E7A4C">C</div>
-      <h2>Criterion C</h2>
-      <h3>Communicating</h3>
-      <p>Using mathematical language, creating visual representations, organising information logically.</p>
-      <span class="assess-card-cta">Open rubric card →</span>
-    </a>
-
-    <a href="/assessment/criterion-d/" class="assess-card" style="--ac: #A0550C">
-      <div class="assess-card-badge" style="background: #A0550C">D</div>
-      <h2>Criterion D</h2>
-      <h3>Applying in Real-Life Contexts</h3>
-      <p>Identifying relevant elements, applying mathematics and science, justifying the degree of accuracy.</p>
-      <span class="assess-card-cta">Open rubric card →</span>
-    </a>
-
-    <a href="/assessment/comments/" class="assess-card assess-card-wide" style="--ac: #1F6FB2">
-      <div class="assess-card-badge" style="background: #1F6FB2; --icon-ink: #fff; --icon-accent: rgba(255,255,255,.4)">{{ partial "icon.html" "speech" }}</div>
-      <h2>Report Comment Bank</h2>
-      <h3>Search · Filter · Copy · Paste</h3>
-      <p>Criterion-referenced report comments for every subject, criterion, and achievement level. Select, personalise, paste into ManageBac or Toddle.</p>
-      <span class="assess-card-cta">Open comment bank →</span>
-    </a>
-
+<section class="ah-sec" id="criteria" aria-labelledby="ah-c">
+  <h2 id="ah-c">Understand a criterion</h2><p class="ah-lead">Each guide explains the levels and starts with a ready-to-use task for your grade.</p>
+  <div class="ah-crit">
+  {{- range $k := slice "math" "science" }}
+    <div class="ah-subj"><h3>{{ cond (eq $k "math") "Maths" "Science" }}</h3><ul>
+    {{- range slice "A" "B" "C" "D" }}<li><a class="ah-k ah-k--{{ lower . }}" href="/blog/myp-{{ $k }}-criterion-{{ lower . }}-complete-guide/"><i>{{ . }}</i><span>{{ (index (where (index site.Data.criteria $k) "criterion" .) 0).name }}</span></a></li>{{ end }}
+    </ul></div>
+  {{- end }}
   </div>
+  <ul class="ah-links">
+    <li><a href="/assessment/levels/">{{ partial "icon.html" "ladder" }}<span><b>See the levels side by side</b>Ladders and marked answers</span></a></li>
+    <li><a href="/resources/?type=Exemplar">{{ partial "icon.html" "star" }}<span><b>Marked student work</b>With notes on every level</span></a></li>
+    <li><a href="/free-rubric-pack/">{{ partial "icon.html" "rubric" }}<span><b>Free rubric pack</b>Student-friendly, all criteria</span></a></li>
+  </ul>
+  <p class="ah-cards">Rubric cards for your desk: {{ range $i, $c := slice "a" "b" "c" "d" }}{{ if $i }} · {{ end }}<a href="/assessment/criterion-{{ $c }}/">Criterion {{ upper $c }}</a>{{ end }}</p>
 </section>
 
-<section class="assess-exemplars-section">
-  <div class="assess-exemplars-inner">
-    <h2>Annotated Student Work</h2>
-    <p>Real student responses at levels 3-4, 5-6, and 7-8, with detailed annotations explaining every level.</p>
-
-    {{ $allExemplars := where (partialCached "resources-live.html" site "live") "Params.tags" "intersect" (slice "Annotated Student Work") }}
-
-    {{ range $criterion := slice "A" "B" "C" "D" }}
-      {{ $tag := printf "Criterion %s" $criterion }}
-      {{ $critExemplars := where $allExemplars "Params.tags" "intersect" (slice $tag) }}
-      {{ if gt (len $critExemplars) 0 }}
-      <div style="margin-bottom:28px">
-        <h3 style="font-family:'Fraunces',serif;font-size:1.1rem;color:var(--ink);margin-bottom:12px;display:flex;align-items:center;gap:8px">
-          <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;font-size:.82rem;font-weight:700;color:#fff;
-          {{ if eq $criterion "A" }}background:#1F6FB2{{ end }}
-          {{ if eq $criterion "B" }}background:#1F6FB2{{ end }}
-          {{ if eq $criterion "C" }}background:#2E7A4C{{ end }}
-          {{ if eq $criterion "D" }}background:#A0550C{{ end }}
-          ">{{ $criterion }}</span>
-          Criterion {{ $criterion }} Exemplars
-          <span style="font-size:.72rem;color:var(--ink-muted);font-weight:400;font-family:'Atkinson Hyperlegible',monospace">{{ len $critExemplars }}</span>
-        </h3>
-        <div class="resources-grid">
-          {{ range $critExemplars }}
-            {{ partial "resource-card.html" . }}
-          {{ end }}
-        </div>
-      </div>
-      {{ end }}
-    {{ end }}
-  </div>
+<section class="ah-sec" id="reports" aria-labelledby="ah-r">
+  <h2 id="ah-r">Write reports</h2>
+  <ul class="ah-links ah-links--big">
+    <li><a href="/blog/myp-grade-boundaries-calculator/">{{ partial "icon.html" "calculator" }}<span><b>Grade calculator</b>Four levels to a 1 to 7 grade, for a student or a class</span></a></li>
+    <li><a href="/assessment/comments/">{{ partial "icon.html" "speech" }}<span><b>Report comment bank</b>Search by criterion and level, then copy</span></a></li>
+  </ul>
 </section>
-
-{{ partial "newsletter.html" . }}
-
-<section class="ll-hub-body">
-  <h2 id="ladders">Level ladders: what changes from band to band</h2>
-  <p>Open a criterion to see the student-friendly descriptor for each band and exactly what it takes to climb to the next one.</p>
-  {{ range $subj := slice "math" "science" }}
-  <h3>{{ cond (eq $subj "math") "Mathematics" "Sciences" }}</h3>
-  {{ range slice "A" "B" "C" "D" }}
-  <details class="ll-callout" style="--c:var(--crit-{{ lower . }});border-left-color:var(--crit-{{ lower . }})"><summary><span class="ll-crit ll-crit--{{ lower . }}">Criterion {{ . }}</span> {{ (index (where (index site.Data.criteria $subj) "criterion" .) 0).name }}</summary>{{ partial "visual/level-ladder.html" (dict "subject" $subj "criterion" .) }}</details>
-  {{ end }}{{ end }}
-  <h2 id="exemplars-interactive">See the difference between bands</h2>
-  {{ partial "visual/exemplar.html" "math-b-dots" }}
-  {{ partial "visual/exemplar.html" "science-b-hypothesis" }}
-  <h2 id="three-answers">Three answers, side by side</h2>
-  {{ partial "visual/c-three-answers.html" (dict "set" "sci-c" "id" "hub-sci") }}
-  {{ partial "visual/c-three-answers.html" (dict "set" "maths-b" "id" "hub-math") }}
-  <h2 id="command-terms">Command terms, measured</h2>
-  {{ partial "visual/c-command-meter.html" (dict "id" "hub") }}
-  <div class="ll-callout"><b>Enhanced MYP:</b> reports describe three new criteria for Sciences and Maths from September 2028. See the <a href="/enhanced-myp/#crosswalk">criteria crosswalk</a>.</div>
-</section>
-
 {{ with .Content }}
-<section class="seo-content-section">
-  <div class="seo-content-inner">
-    {{ . }}
-  </div>
-</section>
+<section class="sp-about" aria-labelledby="ah-about"><h2 id="ah-about">New to MYP assessment?</h2>
+  <details class="sp-about-d"><summary>How the criteria work, and where to start</summary><div class="sp-about-body">{{ . | replaceRE `<(/?)h2` `<${1}h3` | safeHTML }}</div></details></section>
 {{ end }}
-
+</div>
+{{ partial "newsletter.html" . }}
 {{ end }}
-
-{{ define "head" }}{{ partial "art-css.html" . }}{{ end }}

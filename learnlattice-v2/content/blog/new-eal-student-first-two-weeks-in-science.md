@@ -86,4 +86,4 @@ For separating mixtures, the five might be *mixture, filter, dissolve, magnet, e
 
 Check in after two weeks with the student and, if you can, their family. A short message home, with a translation, that says something specific they did well. It costs five minutes and it can change how a family feels about a new school.
 
-Most investigations on this site include EAL scaffolds and visual vocabulary. Find them in [Investigations](/investigations/), or send students to the [Understand it](/understand/) explainers, which are built around pictures first.
+Most investigations on this site include EAL scaffolds and visual vocabulary. Find them in [Investigations](/resources/), or send students to the [Understand it](/understand/) explainers, which are built around pictures first.

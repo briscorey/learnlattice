@@ -1,4 +1,4 @@
-{{- /* index.json: the site search index, read by static/js/search.js (header overlay and /search/).
+{{- /* index.json: the site search index, read by static/js/search.js (header overlay) and find.js (/resources/).
        Every indexable page type: resources (tasks, packs, games), blog posts, virtual labs, worksheet generators and
        their branch pages, EAL units and support pages, explainers (/understand/), student tools, grades, subject,
        concept and context hubs, rubric guides and unit plans, plus the static worked examples and interactives
@@ -6,7 +6,8 @@
        sitemap, retired URLs, /review/, /admin/, thank-you and welcome pages, and the "/online/" twins of generators
        (folded into the generator's keywords as "online").
        Never the /year-levels/myp-year-N/ term pages either (the "MYP Year N" twins of the grade hubs).
-       Compact format, one array per page:  {"v":3,"p":[[title, url, type, subjects, grades, summary, keywords], ...]}
+       Compact format, one array per page:  {"v":3,"p":[[title, url, type, subjects, grades, summary, keywords, exact searches], ...]}
+         exact searches: front matter search_terms, lower case, joined by "|": a search for one of them puts the page first
          subjects "Physics|Science"   grades "8|9|10" (Grades 8, 9 and 10; whole numbers, ascending, joined by "|";
          every grade in data/grades.yaml, including grades not live yet)   summary at most 120 characters
        v2 (before Dec 2026) joined single digits: "678". static/js/search.js still reads a cached v2 index.
@@ -23,7 +24,7 @@
   {{- $okKind := or (in (slice "page" "section") .Kind) (and (in (slice "taxonomy" "term") .Kind) (in (slice "subjects" "year-levels" "key-concepts" "global-contexts") .Section)) -}}
   {{- $skip := or (not $okKind) (partial "is-hidden.html" .) (in $retired $u) -}}
   {{- with .Params.sitemap }}{{ if .disable }}{{ $skip = true }}{{ end }}{{ end -}}
-  {{- if or (eq $u "/pages/") (eq $u "/search/") (hasPrefix $u "/review/") (in $u "/admin/") (hasSuffix $u "/online/") (in $u "thanks") (hasPrefix $u "/welcome") (eq $u "/privacy/") (hasPrefix $u "/year-levels/myp-year-") -}}{{ $skip = true }}{{ end -}}
+  {{- if or (eq $u "/pages/") (eq $u "/resources/") (hasPrefix $u "/review/") (in $u "/admin/") (hasSuffix $u "/online/") (in $u "thanks") (hasPrefix $u "/welcome") (eq $u "/privacy/") (hasPrefix $u "/year-levels/myp-year-") -}}{{ $skip = true }}{{ end -}}
   {{- if not $skip -}}
     {{- $sec := .Section -}}
     {{- $type := "Page" -}}
@@ -110,7 +111,7 @@
     {{- $sum := (.Description | default .Summary) | plainify | htmlUnescape | truncate 120 "…" | htmlUnescape -}}
     {{- /* Grades: whole numbers known to data/grades.yaml (all of them, live or soon), ascending, "8|9|10" */ -}}
     {{- $g := slice }}{{ range $grades }}{{ $n := int . }}{{ if and (in $known $n) (not (in $g $n)) }}{{ $g = $g | append $n }}{{ end }}{{ end -}}
-    {{- $rows = $rows | append (jsonify (slice .Title $u $type (delimit (uniq $subj) "|") (delimit (sort $g) "|") $sum (delimit (uniq $kw) " "))) -}}
+    {{- $rows = $rows | append (jsonify (slice .Title $u $type (delimit (uniq $subj) "|") (delimit (sort $g) "|") $sum (delimit (uniq $kw) " ") (delimit ($p.Params.search_terms | default slice) "|"))) -}}
   {{- end -}}
 {{- end -}}
 {{- /* Static worked examples and interactives (no Hugo page of their own) */ -}}
