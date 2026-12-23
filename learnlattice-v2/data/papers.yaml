@@ -30,6 +30,17 @@ sets:
       - {criterion: B, slug: thirsty-cells-osmosis-challenge}
       - {criterion: C, slug: measuring-cells-microscope-criterion-c}
       - {criterion: D, slug: meat-without-the-animal-criterion-d}
+  grade-10-maths:
+    title: "Grade 10 maths"
+    subject: math
+    grades: "Grade 10"
+    url: /assessment/grade-10-maths/
+    papers:       # topic: a set with several topics names each paper by its topic, not only by its criterion
+      - {criterion: A, slug: quadratics-test-criterion-a, topic: Quadratics}
+      - {criterion: A, slug: trigonometry-test-criterion-a, topic: Trigonometry}
+      - {criterion: B, slug: matchstick-grids-criterion-b, topic: Sequences}
+      - {criterion: C, slug: the-cooling-cup-criterion-c, topic: Functions}
+      - {criterion: D, slug: bus-or-tram-criterion-d, topic: Statistics}
 pages:
   algebra-test-criterion-a:
     set: algebra
@@ -84,3 +95,35 @@ pages:
     need: "Pen, pencil, ruler and calculator."
     space: {1: "work 1.6", 2: "lines 4", 3: "blank 7.5", 4: "grid 12", 5: "blank 3.4", 6: "blank 3.4", 7: "lines 4", 8: "lines 9", 9: "lines 9", 10: "lines 10", 11: "lines 10"}
     break: ["Part A", "Part B", "Part C", "Part D", "Part E"]
+  quadratics-test-criterion-a:
+    set: grade-10-maths
+    score: parts
+    need: "Pen, pencil and ruler. No calculator."
+    beside: [quadratics-garden]
+    space: {1: "work 1.9", 2: "work 0.8", 3: "work 0.8", 4: "work 1.9", 5: "work 0.8", 6: none, 7: none, 8: "work 2.5", 9: line, 10: "work 2", 11: line, 12: line, 13: line, 14: "work 2.9", 15: "work 2.6", 16: "work 1.5",
+            17: "blank 3", 18: "work 3", 19: "work 3.6", 20: "work 5", 21: "blank 6"}
+  trigonometry-test-criterion-a:
+    set: grade-10-maths
+    beside: [trig-sides, trig-find-side, trig-find-tan, trig-find-angle, trig-sine-rule, trig-cosine-rule, trig-ship, trig-identity]
+    score: parts
+    need: "Pen, pencil, ruler and a calculator in degree mode."
+    space: {1: "letters p q r", 2: line, 3: line, 4: none, 5: "work 1.3", 6: "work 2.9", 7: "work 3.4", 8: "work 2.4", 9: "work 3.2", 10: "work 3.2", 11: "work 3", 12: "work 2.8", 13: "work 0.5", 14: "blank 2.8", 15: "work 0.5", 16: "work 0.6",
+            17: "work 3.8", 18: "blank 3.2", 19: "blank 4.6"}
+  matchstick-grids-criterion-b:
+    set: grade-10-maths
+    score: marks
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "grid 5.5", 2: none, 3: "lines 4", 4: "work 3.9", 5: "work 1.8", 6: "blank 3.4", 7: "work 3.2", 8: "blank 7.5", 9: "blank 5", 10: "blank 5", 11: "blank 8", 12: "blank 6"}
+    break: ["Part B", "Part D", "Part E"]
+  the-cooling-cup-criterion-c:
+    set: grade-10-maths
+    score: parts
+    need: "Pen, pencil and ruler. No calculator."
+    space: {1: none, 2: line, 3: "lines 1", 4: none, 5: "lines 2", 6: axes, 7: line, 8: "lines 3", 9: line, 10: "blank 7.2", 11: "blank 6.6", 12: "blank 2.2", 13: "solution"}
+  bus-or-tram-criterion-d:
+    set: grade-10-maths
+    score: strands
+    strands: ["Identify", "Model", "Solve", "Accuracy", "Makes sense"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 5", 2: "lines 4", 3: "table 1.1", 4: "grid 10", 5: "blank 8", 6: "blank 5.5", 7: "blank 5.5", 8: "lines 7", 9: "lines 6", 10: "lines 10", 11: "lines 9"}
+    break: ["The Situation", "Part B", "Part C", "Part D", "Part E"]

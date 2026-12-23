@@ -74,7 +74,7 @@ class Layouts(unittest.TestCase):
         units = read(os.path.join(ROOT, "layouts", "partials", "eal-hub", "units.html"))
         self.assertIn('where site.Pages "RelPermalink"', units, "unit word pages must be linked only when built")
         hub = read(LAYOUTS[0])
-        self.assertIn("{{ if .url }}", hub)
+        self.assertIn(".url | default", hub, "a unit without its own page must still get a link that works")
 
     def test_no_em_dashes_in_new_text(self):
         for path in LAYOUTS + glob.glob(os.path.join(ROOT, "content", "pages", "eal*.md")):

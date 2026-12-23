@@ -251,6 +251,7 @@ pages:
 - {page: "resources/btc-the-tax-collector", type: thinking, score: 98, missing: [why]}
 - {page: "resources/btc-the-water-jug-problem", type: thinking, score: 100, missing: []}
 - {page: "resources/build-a-volcano", type: task, score: 29, missing: [pack, rubric, samples, sheet, summary]}
+- {page: "resources/bus-or-tram-criterion-d", type: task, score: 74, missing: [pack, samples, hook, links, words]}
 - {page: "resources/camping-stove-fuels-criterion-c", type: task, score: 100, missing: []}
 - {page: "resources/can-you-find-a-planet", type: task, score: 29, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/catalase-and-temperature-criterion-c", type: task, score: 98, missing: [seo]}
@@ -361,6 +362,7 @@ pages:
 - {page: "resources/lunchbox-detectives-food-tests-challenge", type: task, score: 98, missing: [seo]}
 - {page: "resources/magnetism-and-fields-investigation", type: task, score: 100, missing: []}
 - {page: "resources/magnets-at-the-recycling-centre-criterion-d", type: task, score: 98, missing: [seo]}
+- {page: "resources/matchstick-grids-criterion-b", type: task, score: 86, missing: [samples, hook, words]}
 - {page: "resources/measuring-cells-microscope-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/meat-without-the-animal-criterion-d", type: task, score: 84, missing: [samples, hook, words, lab]}
 - {page: "resources/metal-league-table-reactivity-criterion-c", type: task, score: 100, missing: []}
@@ -381,6 +383,7 @@ pages:
 - {page: "resources/population-prediction-idu", type: idu, score: 46, missing: [assess, lessons, pack, summary, visual]}
 - {page: "resources/pressure-and-depth-investigation", type: task, score: 42, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/probability-lab-game", type: game, score: 32, missing: [lesson, how, next, words, covers]}
+- {page: "resources/quadratics-test-criterion-a", type: task, score: 86, missing: [samples, hook, words]}
 - {page: "resources/rates-of-reaction-exam-style-investigation", type: task, score: 100, missing: []}
 - {page: "resources/ratio-recipe-investigation", type: task, score: 84, missing: [samples, rubric, words, kit]}
 - {page: "resources/reaction-rates-and-collision-theory-lab", type: task, score: 100, missing: []}
@@ -412,6 +415,7 @@ pages:
 - {page: "resources/the-carbon-footprint-calculator", type: task, score: 86, missing: [kit, hook, seo, why]}
 - {page: "resources/the-chocolate-bar-problem", type: thinking, score: 100, missing: []}
 - {page: "resources/the-colour-changing-cabbage", type: task, score: 38, missing: [pack, rubric, samples, summary, visual]}
+- {page: "resources/the-cooling-cup-criterion-c", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/the-cost-of-rust-criterion-d", type: task, score: 100, missing: []}
 - {page: "resources/the-decomposition-race", type: task, score: 30, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/the-disappearing-candle-chemistry-investigation", type: task, score: 89, missing: [samples, lab, kit]}
@@ -456,6 +460,7 @@ pages:
 - {page: "resources/three-act-the-ticket-price", type: three-act, score: 46, missing: [pack, answers, summary, visual, sheet]}
 - {page: "resources/three-act-the-water-tank", type: three-act, score: 46, missing: [pack, answers, summary, visual, sheet]}
 - {page: "resources/transform-game", type: game, score: 31, missing: [lesson, how, next, words, covers]}
+- {page: "resources/trigonometry-test-criterion-a", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/understand-compound-interest", type: explainer, score: 100, missing: []}
 - {page: "resources/understand-expanding-brackets", type: explainer, score: 96, missing: [words-key, words]}
 - {page: "resources/understand-factorising-expressions", type: explainer, score: 96, missing: [words-key, words]}

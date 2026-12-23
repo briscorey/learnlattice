@@ -17,6 +17,7 @@ pages:
   btc-the-tax-collector: maths--percent-calculator-abacus
   btc-the-water-jug-problem: maths--abacus-number-line-sigma
   build-a-volcano: earth--volcano-rock-layers-globe
+  bus-or-tram-criterion-d: statistics--histogram-clock-scales
   camping-stove-fuels-criterion-c: chemistry--flame-flask-thermometer
   can-you-find-a-planet: space--planet-star-telescope
   catalase-and-temperature-criterion-c: biology--thermometer-flame-graph
@@ -131,6 +132,7 @@ pages:
   magnetism-and-fields-investigation: physics--magnet-magnet-field-force
   magnets-at-the-recycling-centre-criterion-d: physics--magnet-magnet-field-recycle
   mapping-our-school: geometry--ratio-map-protractor
+  matchstick-grids-criterion-b: algebra--sequence-coordinate-grid-checklist
   measuring-cells-microscope-criterion-c: biology--plant-cell-microscope-cell
   meat-without-the-animal-criterion-d: biology--cell-petri-balance
   metal-league-table-reactivity-criterion-c: chemistry--flame-flask-histogram
@@ -151,6 +153,7 @@ pages:
   population-prediction-idu: algebra--layers-graph-brackets
   pressure-and-depth-investigation: physics--particles-molecule-force
   probability-lab-game: statistics--dice-pair-spinner-histogram
+  quadratics-test-criterion-a: algebra--parabola-brackets-checklist
   rates-of-reaction-exam-style-investigation: chemistry--flame-flask-histogram
   ratio-recipe-investigation: maths--fraction-pie-ratio
   reaction-rates-and-collision-theory-lab: chemistry--flame-flask-testtube
@@ -182,6 +185,7 @@ pages:
   the-carbon-footprint-calculator: maths--abacus-number-line-recycle
   the-chocolate-bar-problem: maths--fraction-cube-idea
   the-colour-changing-cabbage: chemistry--testtube-pipette-flask
+  the-cooling-cup-criterion-c: algebra--cup-graph-thermometer
   the-cost-of-rust-criterion-d: chemistry--weight-molecule-rain
   the-decomposition-race: ecology--stopwatch-footprint-mushroom
   the-disappearing-candle-chemistry-investigation: chemistry--flame-flask-particles
@@ -228,6 +232,7 @@ pages:
   three-act-the-ticket-price: algebra--percent-calculator-layers
   three-act-the-water-tank: algebra--ratio-map-abacus
   transform-game: geometry--shapes-diamond-ray
+  trigonometry-test-criterion-a: geometry--triangle-right-protractor-checklist
   understand-compound-interest: maths--percent-calculator-abacus
   understand-expanding-brackets: geometry--cube-ruler-brackets
   understand-factorising-expressions: geometry--sigma-puzzle-cube

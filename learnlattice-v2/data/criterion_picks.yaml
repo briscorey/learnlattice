@@ -6,6 +6,7 @@ math-a:
     - {grade: 6, slug: summative-criterion-a-class-garden-fractions}
     - {grade: 7, slug: summative-criterion-a-fractions-decimals-percentages}
     - {grade: 8, slug: algebra-test-criterion-a}
+    - {grade: 10, slug: quadratics-test-criterion-a}
   more: {url: /worksheets/, text: "Practise any skill with a worksheet generator"}
 math-b:
   picks:
@@ -13,13 +14,14 @@ math-b:
     - {grade: 7, slug: summative-criterion-b-growing-garden-sequences}
     - {grade: 8, slug: the-power-of-doubling}
     - {grade: 9, slug: summative-criterion-b-recurring-decimal-cycles}
-    - {grade: 10, slug: investigating-quadratic-patterns}
+    - {grade: 10, slug: matchstick-grids-criterion-b}
   more: {url: /assessment/, text: "All assessment tasks"}
 math-c:
   picks:
     - {grade: 7, slug: the-fish-tank-criterion-c}
     - {grade: 8, slug: grade-8-scatter-graphs-investigation}
     - {grade: 9, slug: is-it-always-proportional}
+    - {grade: 10, slug: the-cooling-cup-criterion-c}
   more: {url: /assessment/, text: "All assessment tasks"}
 math-d:
   picks:
@@ -27,6 +29,7 @@ math-d:
     - {grade: 7, slug: summative-criterion-d-school-market-percentages}
     - {grade: 8, slug: summative-criterion-d-mural-paint-order}
     - {grade: 9, slug: modelling-taxi-fares}
+    - {grade: 10, slug: bus-or-tram-criterion-d}
   more: {url: /assessment/, text: "All assessment tasks"}
 science-a:
   picks:

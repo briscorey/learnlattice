@@ -1,61 +1,91 @@
 # Written by tools/gen_papers.py. Do not edit.
 algebra-test-criterion-a:
-  source: dfd2305300530a97
+  source: 06a91d4e31568f9a
   student_kb: 202
   student_pages: 6
   teacher_kb: 162
   teacher_pages: 3
 algebra-test-criterion-a-b:
-  source: ab6ea6f64b139cd0
+  source: c1e1e3f835c0f73a
   student_kb: 206
   student_pages: 6
   teacher_kb: 163
   teacher_pages: 3
+bus-or-tram-criterion-d:
+  source: b1fd0fd1fec08c1e
+  student_kb: 184
+  student_pages: 6
+  teacher_kb: 143
+  teacher_pages: 3
 cells-test-criterion-a:
-  source: 4e12e74506e10c3b
+  source: a3a698e38a6923d7
   student_kb: 219
   student_pages: 6
   teacher_kb: 161
   teacher_pages: 3
 cells-test-criterion-a-b:
-  source: f96f2c7fb359b5d9
+  source: 63521385b9fb5655
   student_kb: 222
   student_pages: 7
   teacher_kb: 157
   teacher_pages: 3
+matchstick-grids-criterion-b:
+  source: 418051b8c241ff5c
+  student_kb: 190
+  student_pages: 5
+  teacher_kb: 154
+  teacher_pages: 3
 measuring-cells-microscope-criterion-c:
-  source: 327510ef7dc277f8
+  source: cbf2b98040583316
   student_kb: 205
   student_pages: 7
   teacher_kb: 200
   teacher_pages: 6
 meat-without-the-animal-criterion-d:
-  source: 313c49d47586d15a
+  source: 50e2a3021bb85d1e
   student_kb: 175
   student_pages: 6
   teacher_kb: 149
   teacher_pages: 3
+quadratics-test-criterion-a:
+  source: 0f7eed3239e6795a
+  student_kb: 199
+  student_pages: 5
+  teacher_kb: 165
+  teacher_pages: 3
 summative-criterion-b-growing-garden-sequences:
-  source: 834a09a553700c22
+  source: 94e40d86fdcef791
   student_kb: 193
   student_pages: 5
   teacher_kb: 223
   teacher_pages: 5
+the-cooling-cup-criterion-c:
+  source: 52d1f577bee4b482
+  student_kb: 200
+  student_pages: 5
+  teacher_kb: 167
+  teacher_pages: 4
 the-fish-tank-criterion-c:
-  source: 8aba8ec3a7fe5f08
+  source: 37602c93a726f56d
   student_kb: 196
   student_pages: 5
   teacher_kb: 161
   teacher_pages: 3
 the-mobile-phone-plan-problem:
-  source: 8dbfa2786628bf09
+  source: 7d79cb5965f89af7
   student_kb: 201
   student_pages: 7
   teacher_kb: 184
   teacher_pages: 5
 thirsty-cells-osmosis-challenge:
-  source: 7fd8dd0c3129c7af
+  source: 9c5cc033f634b15b
   student_kb: 175
   student_pages: 6
   teacher_kb: 112
+  teacher_pages: 3
+trigonometry-test-criterion-a:
+  source: 98753d9b4f65d1ac
+  student_kb: 206
+  student_pages: 5
+  teacher_kb: 166
   teacher_pages: 3

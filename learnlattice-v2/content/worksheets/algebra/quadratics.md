@@ -26,6 +26,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze (usually Standard) x² + bx + c = 0 by factorising, x² − k² = 0, x² + bx = 0 and ax² = k; silver (Standard to Extended) a ≠ 1, the formula to 2 d.p. or exact, rearranging first; gold (usually Extended) completing the square, turning points, exact surd solutions, the discriminant and word problems"
 related:
+  - title: "The Quadratics Test"
+    url: "/resources/quadratics-test-criterion-a/"
+    note: "A printable Criterion A test: 32 marks, answers and a level guide"
   - title: "Expanding double brackets generator"
     url: "/worksheets/algebra/expanding-double-brackets/"
     note: "The skill in reverse: every factorisation here expands back to the question"
