@@ -113,3 +113,13 @@
 /year-levels/myp-year-3/ /year-levels/grade-8/ 301
 /year-levels/myp-year-4/ /year-levels/grade-9/ 301
 /year-levels/myp-year-5/ /year-levels/grade-10/ 301
+
+# One Find page (Dec 2026): /resources/ replaced three pages that did the same job. Cloudflare passes ?q= and the
+# filters on; static/js/find.js reads the old names. Never redirect /browse/*: /browse/cards.<hash>.json is live.
+/browse /resources/ 301
+/browse/ /resources/ 301
+/browse/page/* /resources/ 301
+/search /resources/ 301
+/search/ /resources/ 301
+/investigations /resources/ 301
+/investigations/ /resources/ 301

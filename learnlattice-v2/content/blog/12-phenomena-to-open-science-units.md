@@ -70,4 +70,4 @@ The food colouring race opens our particle model unit. Here's what's happening u
 
 Show the real thing first, then the simulation. A simulation is a model of something. If students haven't seen the something, the model has nothing to explain.
 
-Want more? Most investigations on the site open with a phenomenon or a hook question. Browse them in [Investigations](/investigations/).
+Want more? Most investigations on the site open with a phenomenon or a hook question. Browse them in [Investigations](/resources/).

@@ -1,0 +1,33 @@
+{{- /* /assessment/levels/: ladders, marked answers and command terms (split from the assessment hub, December 2026). */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/assess-hub.css") }}{{ end }}
+{{ define "main" }}
+<div class="sp ah">
+<div class="sp-hero"><div class="sp-hero-copy">
+    <p class="sp-kicker"><a href="/assessment/">← Assessment</a></p>
+    <h1>What each MYP level looks like</h1>
+    <p class="sp-lead">Open a ladder, compare real answers, then check what a command word asks for.</p></div>
+  <span class="sp-hero-art">{{ partial "art-use.html" (dict "name" "assessment" "page" .) }}</span></div>
+<div class="ah-jump" role="navigation" aria-label="On this page"><a href="#ladders">Level ladders</a><a href="#exemplars-interactive">Marked answers</a><a href="#three-answers">Three answers</a><a href="#command-terms">Command terms</a></div>
+<section class="ll-hub-body ah-levels">
+  <h2 id="ladders">Level ladders</h2>
+  <p>Open a criterion to see each pair of levels in student language, and what it takes to climb to the next one.</p>
+  <div class="ah-lad">
+  {{ range $subj := slice "math" "science" }}
+  <div><h3>{{ cond (eq $subj "math") "Maths" "Science" }}</h3>
+  {{ range slice "A" "B" "C" "D" }}
+  <details class="ll-callout" style="--c:var(--crit-{{ lower . }});border-left-color:var(--crit-{{ lower . }})"><summary><span class="ll-crit ll-crit--{{ lower . }}">Criterion {{ . }}</span> {{ (index (where (index site.Data.criteria $subj) "criterion" .) 0).name }}</summary>{{ partial "visual/level-ladder.html" (dict "subject" $subj "criterion" .) }}</details>
+  {{ end }}</div>{{ end }}
+  </div>
+  <h2 id="exemplars-interactive">Marked answers: what changes between levels</h2>
+  {{ partial "visual/exemplar.html" "math-b-dots" }}
+  {{ partial "visual/exemplar.html" "science-b-hypothesis" }}
+  <p><a href="/resources/?type=Exemplar">See all marked student work</a></p>
+  <h2 id="three-answers">Three answers, side by side</h2>
+  {{ partial "visual/c-three-answers.html" (dict "set" "sci-c" "id" "hub-sci") }}
+  {{ partial "visual/c-three-answers.html" (dict "set" "maths-b" "id" "hub-math") }}
+  <h2 id="command-terms">Command terms, measured</h2>
+  {{ partial "visual/c-command-meter.html" (dict "id" "hub") }}
+  <div class="ll-callout"><b>Enhanced MYP:</b> reports describe three new criteria for Sciences and Maths from September 2028. See the <a href="/enhanced-myp/#crosswalk">criteria crosswalk</a>.</div>
+</section>
+</div>
+{{ end }}

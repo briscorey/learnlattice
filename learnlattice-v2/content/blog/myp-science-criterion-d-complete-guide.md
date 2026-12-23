@@ -94,7 +94,7 @@ Start with the [Criterion D section of the science task bank](/assessment/myp-sc
 - [The Feather and the Hammer](/resources/forces-and-falling-investigation/): Grades 7–8
 - [Grade 6 Body Systems Inquiry Companion Investigation Pack](/resources/grade-6-body-systems-inquiry-companion-investigation-pack/): Grade 6
 
-See also: the [level ladders on the Assessment hub](/assessment/#ladders) for student-friendly versions of every band. To turn your four levels into a final grade, use the [MYP grade calculator](/blog/myp-grade-boundaries-calculator/).
+See also: the [level ladders](/assessment/levels/#ladders) for student-friendly versions of every band. To turn your four levels into a final grade, use the [MYP grade calculator](/blog/myp-grade-boundaries-calculator/).
 
 ## Frequently Asked Questions
 

@@ -18,5 +18,5 @@ cards:
   - {path: "/blog/", file: blog, kicker: "notes from my classroom", title: "Ideas for teaching MYP maths and science", subject: teaching, icons: [pen, bulb, book]}
   - {path: "/students/", file: students, kicker: "for students", title: "Revise, practise and check your understanding", subject: thinking, icons: [brain, star, books]}
   - {path: "/understand/", file: understand, kicker: "understand it", title: "Interactive explainers for MYP maths and science", subject: physics, icons: [bulb, magnifier, magnet]}
-  - {path: "/investigations/", file: investigations, kicker: "investigations library", title: "Free MYP maths and science investigation packs", subject: maths, icons: [magnifier, graph, clipboard]}
+  - {path: "/resources/", file: investigations, kicker: "find anything", title: "Free MYP maths and science lessons, labs and worksheets", subject: maths, icons: [magnifier, graph, clipboard]}
   - {path: "/unit-planning/", file: unit-planning, kicker: "unit planning hub", title: "Plan MYP maths and science units that hang together", subject: planning, icons: [map, compass, note]}

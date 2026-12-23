@@ -54,9 +54,9 @@ what Google, the search box and a teacher actually get.
  19. Owner review queue (/review/, content/pages/review.md): built, robots noindex, no data-pagefind-body, absent from
      sitemap.xml, index.json and every feed, linked from no other page, and it lists exactly the source pages with
      `owner_review: true` (tools/review_status.py), each once, in the group review_status gives it.
- 20. Listing pages stay small and complete (the guard against size is tools/check_perf.py, rule 9): /browse/ and its
-     pages /browse/page/N/ render at most pager_size cards each and, together, link every resource in the browse JSON
-     index (so every resource is reachable without JavaScript); the index exists and decodes. The maths hub's JSON
+ 20. Listing pages stay small and complete (the guard against size is tools/check_perf.py, rule 9): /resources/
+     links every resource in the browse JSON index (so every resource is reachable without JavaScript); the index
+     exists and decodes. The maths hub's JSON
      (data-mh-src) holds exactly as many cards as the hub counts. Grade pages' "Show all" links point at the index.
  18. Virtual labs (content/labs/*.md): every lab page has the "Assess it" panel (partials/lab-assess.html,
      section.lab-assess[data-lab-assess]) with at least one link to a page in the build, and no link in it is dead.
@@ -997,37 +997,26 @@ def check_review(pub, locs, idx_urls, feeds, root=None):
 
 
 def check_listings(pub):
-    """20. /browse/ pages and the JSON indexes behind the listing pages."""
+    """20. /resources/ (the one Find page) links every resource; the JSON indexes behind the listing pages load."""
     fails = []
-    home = os.path.join(pub, "browse", "index.html")
+    home = os.path.join(pub, "resources", "index.html")
     if not os.path.exists(home):
-        return ["/browse/ is not built"]
+        return ["/resources/ is not built"]
     html = open(home, encoding="utf-8").read()
-    m = re.search(r'data-browse data-src="([^"]+)" data-total="(\d+)" data-size="(\d+)"', html)
-    if not m:
-        return ["/browse/ lacks its data-browse root (data-src, data-total, data-size)"]
-    src, total, size = m.group(1), int(m.group(2)), int(m.group(3))
+    if "data-fd " not in html:
+        return ["/resources/ lacks its data-fd root (layouts/resources/list.html)"]
+    srcs = glob.glob(os.path.join(pub, "browse", "cards.*.json"))
+    if len(srcs) != 1:
+        return ["expected one /browse/cards.<hash>.json (the grade pages' rows), found %d" % len(srcs)]
+    src = "/browse/" + os.path.basename(srcs[0])
     try:
-        idx = json.load(open(os.path.join(pub, src.lstrip("/")), encoding="utf-8"))
-        urls = [r[1] for r in idx["r"]]
-    except (OSError, ValueError, KeyError, IndexError) as e:
-        return ["/browse/ JSON index %s does not load: %s" % (src, e)]
-    if len(urls) != total:
-        fails.append("/browse/ says %d resources but its JSON index holds %d" % (total, len(urls)))
-    linked = set()
-    pages = [home] + sorted(glob.glob(os.path.join(pub, "browse", "page", "*", "index.html")))
-    for f in pages:
-        h = open(f, encoding="utf-8").read()
-        if 'http-equiv="refresh"' in h[:600]:
-            continue
-        n = len(re.findall(r'<a class="browse-card bx-card ', h))
-        rel = "/" + os.path.relpath(os.path.dirname(f), pub).replace(os.sep, "/") + "/"
-        if n == 0 or n > size:
-            fails.append("%s renders %d cards (expected 1 to %d per page)" % (rel, n, size))
-        linked |= set(re.findall(r'<a class="browse-card bx-card [^"]*" href="([^"]+)"', h))
-    missing = [u for u in urls if u not in linked]
+        urls = [r[1] for r in json.load(open(srcs[0], encoding="utf-8"))["r"]]
+    except (ValueError, KeyError, IndexError) as e:
+        return ["%s does not load: %s" % (src, e)]
+    az = html[html.find('id="a-z"'):]
+    missing = [u for u in urls if 'href="%s"' % u not in az and "href=%s" % u not in az]
     if missing:
-        fails.append("%d resource(s) in the browse index are on no /browse/ page (no link without JavaScript), e.g. %s" % (
+        fails.append("%d resource(s) are not in the A to Z list on /resources/ (no link without JavaScript), e.g. %s" % (
             len(missing), ", ".join(missing[:3])))
     # grade pages: "Show all" rows load from the same index
     for f in glob.glob(os.path.join(pub, "year-levels", "*", "index.html")):

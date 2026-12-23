@@ -620,7 +620,7 @@ Every slow-page fix from the December 2026 speed pass is pinned by `check_perf.p
 | images | an `<img>` without `width` and `height` | add the intrinsic size (CSS still sets the shown size; add `height:auto` where CSS sets only the width) |
 | font preloads | a `rel=preload as=font` URL that is not exactly a `url()` in the page's CSS (downloads twice) | preload through `asset.html`: the bundle's font URLs are versioned the same way |
 | critical CSS | `assets/critical/*.css` older than the CSS it was made from, a sampled page that does not inline it, or a page that inlines it but still has a render-blocking local stylesheet | `python3 tools/gen_critical_css.py`; page CSS through `{{ partial "css.html" (dict "page" . "href" "/css/x.css") }}` |
-| listing pages (note) | a page that lists resources (`LISTING_PAGES`: /browse/, grade, subject, tag and other term pages, the maths hub...) passes 85% of its HTML budget. A note, not a failure: these pages grow with every batch, so it comes early. `check_perf.py -v` lists the fullest | give the page a fixed size: a fixed number of cards, the rest loaded on demand and still reachable as plain links (see "Listing pages" below) |
+| listing pages (note) | a page that lists resources (`LISTING_PAGES`: grade, subject, tag and other term pages, the maths hub...) passes 85% of its HTML budget. A note, not a failure: these pages grow with every batch, so it comes early. `check_perf.py -v` lists the fullest | give the page a fixed size: a fixed number of cards, the rest loaded on demand and still reachable as plain links (see "Listing pages" below) |
 | `_headers` | the year-long immutable caching of `/css/*`, `/js/*`, `/fonts/*`, `/icons/v/*`, the fingerprinted `/art/*`, `/eal/data/*`, `/browse/cards.*.json`, `/subjects/mathematics/tasks.*.json`, `/subjects/mathematics/shelf.*.json`, `/subjects/science/shelf.*.json`, or the HTML default with `stale-while-revalidate` is gone | restore it |
 
 Exceptions go in `tools/check_perf_allow.yaml` (page glob, asset, reason); stale entries are reported. There are none:
@@ -638,15 +638,13 @@ that style anything visible before scrolling (hidden elements only where they wo
 only for families those rules use). To check it by eye, block `/css/` in the browser's network panel:
 the top of the page must look the same.
 
-**Listing pages.** Pages that list resources must not grow with the library. `/browse/` (`layouts/browse/list.html`,
-a section so Hugo can paginate it) renders 48 cards per page (`/browse/page/2/` ...), each filter name is a link to its
-collection page, and `static/js/browse.js` runs filters and search over every resource from a compact, fingerprinted
-JSON index (`layouts/partials/browse/index.html`, fetched on first use). Server and script build the same card
-(`partials/browse/card.html` and `card()` in browse.js: change both together). Grade pages show 4 flagship cards and 6
-rows per type for each subject; "Show all" loads the rest from the same index (without JavaScript it opens the
-subject page). The maths hub renders 24 task cards and 12 + 12 in "Start here"; the rest come from
-`partials/maths/index.html`, and the topic pages list every task. `check_built.py` (rule 20) checks that every
-resource in the browse index is linked from some `/browse/` page and that the JSON files load.
+**Listing pages.** Pages that list resources must not grow with the library. `/resources/` (`layouts/resources/list.html`,
+`static/js/find.js`) is the one page for finding anything: chips and a search over `/index.json`, 12 cards at a time, and a
+closed A to Z list that links every resource without JavaScript. It replaced `/browse/`, `/search/` and `/investigations/`
+(redirects in `static/_redirects`). Grade pages show 4 flagship cards and 6 rows per type for each subject; "Show all"
+(`static/js/browse.js`) loads the rest from a compact, fingerprinted JSON index (`layouts/partials/browse/index.html`).
+`check_built.py` (rule 20) checks that every resource is in the A to Z list and that the JSON files load;
+`tests/find.test.js` checks the filters, old links and that every type in the index has a job.
 
 **Fonts.** Fraunces is the fontsource "soft" file instanced at SOFT=0 with `fonttools varLib.instancer` (40% smaller,
 same outlines). `fonts.css` also defines metric-matched fallbacks (`Fraunces Fallback`, `Atkinson Fallback`, limited

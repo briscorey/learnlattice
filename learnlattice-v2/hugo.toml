@@ -198,12 +198,12 @@ summaryLength = 30
       title = "Assessment hub"
       icon = "rubric"
       url = "/assessment/"
-      description = "Level ladders, exemplars, command terms"
+      description = "Tests, criteria and reports"
     [[params.nav_dropdowns.items]]
-      title = "Investigations library"
+      title = "Find a resource"
       icon = "microscope"
-      url = "/investigations/"
-      description = "Search and filter every pack"
+      url = "/resources/"
+      description = "By subject, grade and criterion"
     [[params.nav_dropdowns.items]]
       title = "Report comment bank"
       icon = "speech"

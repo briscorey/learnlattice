@@ -11,7 +11,7 @@
     {{- if hasPrefix .RelPermalink "/year-levels/myp-year-" }}{{ $dominated = true }}{{ end -}}
     {{/* Skip /admin/ */}}
     {{- if in .RelPermalink "/admin/" }}{{ $dominated = true }}{{ end -}}
-    {{/* Skip pages that opt out with sitemap.disable (e.g. /search/) */}}
+    {{/* Skip pages that opt out with sitemap.disable (e.g. thank-you pages) */}}
     {{- with .Params.sitemap }}{{ if .disable }}{{ $dominated = true }}{{ end }}{{ end -}}
     {{/* Skip pages canonicalised to another URL (front matter canonical:) */}}
     {{- if and .Params.canonical (ne (.Params.canonical | absURL) .Permalink) }}{{ $dominated = true }}{{ end -}}
@@ -54,14 +54,8 @@
     {{- else if and .IsNode (eq .Data.Singular "year_level") }}
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-    {{- else if in .RelPermalink "/browse/" }}
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
     {{- else if in .RelPermalink "/new/" }}
     <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-    {{- else if in .RelPermalink "/search/" }}
-    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     {{- else if in .RelPermalink "/students/" }}
     <changefreq>monthly</changefreq>

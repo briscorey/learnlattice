@@ -12,13 +12,12 @@
 "columns":
   - "title": "Teaching"
     "links":
-      - {"label": "Assessment toolkit", "url": "/assessment/"}
-      - {"label": "Investigations", "url": "/investigations/"}
+      - {"label": "Assessment", "url": "/assessment/"}
       - {"label": "EAL support", "url": "/eal/"}
       - {"label": "Unit planning", "url": "/unit-planning/"}
       - {"label": "Maths teaching sequences", "url": "/sequences/"}
       - {"label": "Warm-up games", "url": "/games/"}
-      - {"label": "Browse all resources", "url": "/browse/"}
+      - {"label": "Find a resource", "url": "/resources/"}
       - {"label": "What's new", "url": "/new/"}
   - "title": "About"
     "links":

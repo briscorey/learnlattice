@@ -1,7 +1,7 @@
-/* Site search: the ranking engine, the header search dialog and the helpers /search/ uses.
+/* Site search: the ranking engine, the header search dialog and the helpers /resources/ (static/js/find.js) uses.
    Loaded on demand: the header trigger (layouts/partials/header.html, data-search-js) and the stub in site.js
-   load this file on first click, Enter/Space on the trigger, or Ctrl K / Cmd K; /search/ loads it directly.
-   Index: /index.json (layouts/index.json), {"v":3,"p":[[title, url, type, subjects, grades, summary, keywords]]};
+   load this file on first click, Enter/Space on the trigger, or Ctrl K / Cmd K; /resources/ loads it directly.
+   Index: /index.json (layouts/index.json), {"v":3,"p":[[title, url, type, subjects, grades, summary, keywords, exact searches]]};
    grades "8|9|10" (whole numbers joined by "|"). An older cached v2 index joined single digits ("678"): load() reads both.
 
    Matching (FUN-02): whole words, or the start of a word for words of 3+ letters ("photo" finds photosynthesis,
@@ -51,6 +51,7 @@
   /* One index row -> a search item with its word lists. */
   function prep(r) {
     var it = { title: r[0], url: r[1], type: r[2] || '', subjects: r[3] ? r[3].split('|') : [], grades: grades(r[4]), desc: r[5] || '', kw: r[6] || '' };
+    it.also = (r[7] || '').split('|').filter(Boolean);
     it.tw = words(it.title);
     it.yw = words(it.type + ' ' + it.subjects.join(' '));
     it.kws = words(it.kw);
@@ -104,6 +105,7 @@
       if (best) { matched++; s += best; }
     }
     if (p.toks.length && !matched) return null;
+    if (p.phrase && it.also.indexOf(p.phrase) > -1) s += 600; /* front matter searches: this page IS the answer */
     if (p.phrase && it.ft === p.phrase) s += 1000;
     else if (p.phrase.length > 2 && it.ft.lastIndexOf(p.phrase, 0) === 0) s += 120;
     if (p.toks.length > 1 && p.toks.every(function (w) { return hit(it.tw, w); })) s += 40;
@@ -154,7 +156,7 @@
     return '<svg class="ink-icon" aria-hidden="true" focusable="false"><use href="/icons/ink.svg#' + (TYPE_ICONS[type] || 'book') + '"></use></svg>';
   }
   function tone(it) { return SUBJ_TONE[(it.subjects[0] || '').toLowerCase()] || 'teal'; }
-  /* The type chip shown on every result, in the dialog and on /search/. */
+  /* The type chip shown on every result, in the dialog and on /resources/. */
   function typeChip(it) {
     return it.type ? '<span class="sr-type">' + icon(it.type) + esc(it.type) + '</span>' : '';
   }
@@ -206,7 +208,7 @@
       '<ul id="searchList" class="search-list" role="listbox" aria-label="Search results"></ul></div>' +
       '<p id="searchStatus" class="sr-only" role="status" aria-live="polite"></p>' +
       '<div class="search-footer"><span aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> move</span><span aria-hidden="true"><kbd>↵</kbd> open</span>' +
-      '<span aria-hidden="true"><kbd>Esc</kbd> close</span><a href="/search/" id="searchAll" class="search-all">All results and filters <span aria-hidden="true">→</span></a></div></div>';
+      '<span aria-hidden="true"><kbd>Esc</kbd> close</span><a href="/resources/" id="searchAll" class="search-all">All results and filters <span aria-hidden="true">→</span></a></div></div>';
     document.body.appendChild(overlay);
     input = overlay.querySelector('#searchInput');
     list = overlay.querySelector('#searchList');
@@ -272,7 +274,7 @@
 
   function run() {
     var q = input.value.trim();
-    overlay.querySelector('#searchAll').setAttribute('href', '/search/' + (q ? '?q=' + encodeURIComponent(q) : ''));
+    overlay.querySelector('#searchAll').setAttribute('href', '/resources/' + (q ? '?q=' + encodeURIComponent(q) : ''));
     active = -1;
     if (!q) { show('empty'); status.textContent = ''; return; }
     if (!items) { status.textContent = 'Loading…'; return; }

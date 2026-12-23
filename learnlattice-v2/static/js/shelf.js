@@ -150,7 +150,7 @@
     if (!r.total) {
       allBody.innerHTML = '<p class="sp-all-none">No matches for ' + (state.q ? '“' + esc(state.q) + '”' : 'these filters') + '. ' +
         '<button type="button" data-sp-reset>Clear filters</button>' +
-        (state.q ? ' or <a href="/search/?q=' + encodeURIComponent(state.q) + '">search the whole site</a>' : '') + '.</p>';
+        (state.q ? ' or <a href="/resources/?q=' + encodeURIComponent(state.q) + '">search the whole site</a>' : '') + '.</p>';
       return;
     }
     var allCols = cfg.cols.filter(function (c) {
@@ -176,7 +176,7 @@
       });
       out += '</div></section>';
     });
-    if (state.q) out += '<p class="sp-jump">Not here? <a href="/search/?q=' + encodeURIComponent(state.q) + '">Search the whole site for “' + esc(state.q) + '”</a></p>';
+    if (state.q) out += '<p class="sp-jump">Not here? <a href="/resources/?q=' + encodeURIComponent(state.q) + '">Search the whole site for “' + esc(state.q) + '”</a></p>';
     allBody.innerHTML = out;
   }
 
