@@ -304,7 +304,7 @@ Teacher note: at last year's prices every item sells for 5/3 of its cost (10 ÷ 
 
 **Q7a** (2 marks): revenue at 80% of the planned quantities; the cost stays the same because every item is made before the fair (1 mark for applying 80% to the quantities, 1 for the correct profit). Items sold must be whole numbers: 80% of 50 = 40, but 80% of 47 = 37.6, which should become 37 (or 38 with a reason). For the example plan: 40 fruit cups and 32 popcorn bags sold, revenue 480 + 192 = €672, profit 672 - 500 = €172, so it no longer meets the goal.
 
-**Q7b** (2 marks): gives the profit to a sensible accuracy (whole yen at most, or a rounded estimate such as "about €170"), not a long decimal, and recognises it is an estimate (1 mark). Explains why with a reason from the context: last year's figures were only "about" 60 and 90, the 80% rate comes from one stall in one year, so the third figure of €172 is not reliable (1 mark).
+**Q7b** (2 marks): gives the profit to a sensible accuracy (whole euros at most, or a rounded estimate such as "about €170"), not a long decimal, and recognises it is an estimate (1 mark). Explains why with a reason from the context: last year's figures were only "about" 60 and 90, the 80% rate comes from one stall in one year, so the third figure of €172 is not reliable (1 mark).
 
 ### Part E (strand v)
 
@@ -347,7 +347,7 @@ Teacher note: at last year's prices every item sells for 5/3 of its cost (10 ÷ 
 >
 > With 80% sold: 40 cups and 32 popcorn, revenue 480 + 192 = €672, profit €172. This is an estimate because we don't know how many people will come. It does not reach €300, so I would raise popcorn to €7, but then fewer people might buy it.
 
-**Why this level:** a correct model, correct percentage profit and a valid plan, recalculated correctly at 80% with whole items. Accuracy is described ("an estimate") but not explained, and the profit is given to the yen with no rounding decision. A trade-off is named, but its effect is not worked out. About 20 marks. Best fit: 6.
+**Why this level:** a correct model, correct percentage profit and a valid plan, recalculated correctly at 80% with whole items. Accuracy is described ("an estimate") but not explained, and the profit is given to the euro with no rounding decision. A trade-off is named, but its effect is not worked out. About 20 marks. Best fit: 6.
 
 ### Sample response at level 7–8
 
