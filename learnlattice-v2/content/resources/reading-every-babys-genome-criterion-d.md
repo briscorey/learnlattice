@@ -2,7 +2,7 @@
 title: "Reading Every Baby's Genome: MYP Criterion D (Grades 9–10)"
 date: 2026-12-09
 description: "MYP Sciences Criterion D summative: students cross pea plants in the virtual inheritance lab, then use NHS England and Cystic Fibrosis Trust information to discuss whether every newborn's genome should be sequenced. Year 3 rubric, annotated samples and Word pack."
-hook: "The heel prick test checks newborns for nine conditions. Reading a baby's whole genome could find over 200. Should every baby's genome be read, and who decides?"
+hook: "The heel prick test checks newborns for ten conditions. Reading a baby's whole genome could find over 200. Should every baby's genome be read, and who decides?"
 subjects:
   - "Biology"
   - "Science"
@@ -234,9 +234,11 @@ In October 2024, NHS England and Genomics England announced that the first babie
 - the study aims to sequence the genomes of **up to 100,000 newborns** in England;
 - it looks for **over 200 rare genetic conditions** that can be treated in the NHS in early childhood;
 - the conditions were chosen after consultation with the public, families affected by rare conditions, health professionals, policy makers and scientists;
-- the standard heel prick test detects **nine** rare but serious conditions.
+- the standard heel prick test detected **nine** rare but serious conditions at that time.
 
-*Source: Genomics England (2024). First newborn babies tested for over 200 genetic conditions as world-leading study begins in NHS hospitals. News, 3 October 2024, [genomicsengland.co.uk](https://www.genomicsengland.co.uk/news/first-newborn-babies-tested-for-over-200-genetic-conditions-as-world-leading-study-begins-in-nhs-hospitals).*
+**Update:** in October 2025 the NHS in England added one more condition, hereditary tyrosinaemia type 1 (HT1), so the heel prick test now checks for **ten**.
+
+*Sources: Genomics England (2024). First newborn babies tested for over 200 genetic conditions as world-leading study begins in NHS hospitals. News, 3 October 2024, [genomicsengland.co.uk](https://www.genomicsengland.co.uk/news/first-newborn-babies-tested-for-over-200-genetic-conditions-as-world-leading-study-begins-in-nhs-hospitals); NHS England (2025). NHS to screen all newborn babies for life-threatening metabolic disorder. News, October 2025, [england.nhs.uk](https://www.england.nhs.uk/2025/10/nhs-to-screen-all-newborn-babies-for-life-threatening-metabolic-disorder/).*
 
 ### Source C: A Survey of Parents
 
@@ -316,7 +318,7 @@ These are typical responses written for this task. Each is followed by the reaso
 
 > **Inheritance.** In the virtual lab, Tt × Tt gave 16 tall and 4 short out of 20 (80% tall), and 91 tall out of 120 (about 76%) when I grew more. The Punnett square predicts 75%: TT, Tt, Tt and tt. Cystic fibrosis is recessive. A carrier (Ff) is healthy, but two carriers have a 1 in 4 chance of a child with CF (ff), 1 in 2 of a carrier and 1 in 4 of neither (Cystic Fibrosis Trust, 2020).
 >
-> **How the tests work.** The heel prick test checks a drop of blood for nine conditions, including CF. Genome sequencing reads the baby's DNA and looks for over 200 conditions that can be treated in early childhood (Genomics England, 2024).
+> **How the tests work.** The heel prick test checks a drop of blood for ten conditions, including CF (NHS England, 2025). Genome sequencing reads the baby's DNA and looks for over 200 conditions that can be treated in early childhood (Genomics England, 2024).
 >
 > **Numbers.** Both parents carriers: 1/25 × 1/25 = 1/625. Baby with CF: 1/625 × 1/4 = 1/2,500. So in 100,000 babies about 40 would have CF. In Source C, 70% of parents would accept sequencing.
 >
@@ -324,7 +326,7 @@ These are typical responses written for this task. Each is followed by the reaso
 >
 > **My position:** offer it to every baby, but parents can say no.
 >
-> References: Cystic Fibrosis Trust (2020). Genomics England (2024). Source C. LearnLattice inheritance lab.
+> References: Cystic Fibrosis Trust (2020). Genomics England (2024). NHS England (2025). Source C. LearnLattice inheritance lab.
 
 **Why this level:** The student summarises inheritance with lab results and a Punnett square, and how both tests are applied, and describes implications across four factors with correct numbers. Language is usually precise and sources are usually documented. It does not reach 7–8 because the implications are described rather than discussed and analysed: the assumptions behind the 1 in 2,500 are not given, consent is named but not weighed against the benefit, uncertain results are not discussed, and the position has only one safeguard. References are incomplete and Source C is not labelled illustrative. **Best fit: 6.**
 
@@ -332,7 +334,7 @@ These are typical responses written for this task. Each is followed by the reaso
 
 > **How recessive conditions are inherited.** Each person has two alleles of each gene, one from each parent. In the virtual lab, crossing two heterozygous tall pea plants (Tt × Tt) gave 16 tall and 4 short out of 20 (80% tall), then 91 out of 120 (76%). The Punnett square (TT, Tt, Tt, tt) predicts 75%: each seed independently has a 1 in 4 chance of being tt, so small batches wander from 3:1 and large ones settle near it. Cystic fibrosis follows the same pattern. The CF allele is recessive, so a carrier (Ff) is healthy. If two carriers have a child, each pregnancy has a 25% chance of CF (ff), 50% of a carrier and 25% of neither (Cystic Fibrosis Trust, 2020). As with the seeds, a family of four children could have none affected or several.
 >
-> **How the science is applied.** The heel prick test measures substances in a drop of blood that signal nine serious conditions, including CF, which is then confirmed with a sweat test (NHS, n.d.). Genome sequencing reads the baby's DNA directly. The Generation Study is sequencing up to 100,000 newborns in England and looking for over 200 rare conditions chosen because they can be treated in early childhood (Genomics England, 2024).
+> **How the science is applied.** The heel prick test measures substances in a drop of blood that signal ten serious conditions (NHS England, 2025), including CF, which is then confirmed with a sweat test (NHS, n.d.). Genome sequencing reads the baby's DNA directly. The Generation Study is sequencing up to 100,000 newborns in England and looking for over 200 rare conditions chosen because they can be treated in early childhood (Genomics England, 2024).
 >
 > **How common is CF?** If 1 in 25 people are carriers and parents pair up at random, both parents are carriers with probability 1/25 × 1/25 = 1/625, and the baby has CF with probability 1/625 × 1/4 = 1/2,500: about 40 babies in 100,000. The model assumes carrier rates are the same in every community and that people choose partners regardless of carrier status; neither is exactly true, since carrier frequency differs between populations.
 >
@@ -349,6 +351,7 @@ These are typical responses written for this task. Each is followed by the reaso
 > Cystic Fibrosis Trust (2020). What is cystic fibrosis? Factsheet, January 2020. https://www.cysticfibrosis.org.uk/sites/default/files/2020-12/Spread%20the%20word%20%20What%20is%20CF%20factsheet%20Jan%202020.pdf
 > Genomics England (2024). First newborn babies tested for over 200 genetic conditions as world-leading study begins in NHS hospitals. 3 October 2024. https://www.genomicsengland.co.uk/news/first-newborn-babies-tested-for-over-200-genetic-conditions-as-world-leading-study-begins-in-nhs-hospitals
 > LearnLattice (2026). Inheritance in Pea Plants virtual lab. https://learnlattice.org/labs/inheritance/
+> NHS England (2025). NHS to screen all newborn babies for life-threatening metabolic disorder. October 2025. https://www.england.nhs.uk/2025/10/nhs-to-screen-all-newborn-babies-for-life-threatening-metabolic-disorder/
 > NHS (n.d.). Cystic fibrosis. https://www.nhs.uk/conditions/cystic-fibrosis/ (accessed December 2026)
 > Sources C and D: illustrative survey data and views written for this task.
 
@@ -359,7 +362,7 @@ These are typical responses written for this task. Each is followed by the reaso
 Decide the level by best fit across the four strands, not by averaging.
 
 - **Lab answers.** Tt × Tt predicts 75% tall (3:1); Tt × tt predicts 50% (1:1). Batches of 20 vary (often 13 to 17 tall); larger samples come closer to 75%. Each seed has an independent 1 in 4 chance of being short.
-- **Part A (strand i).** Ff × Ff: FF, Ff, Ff, ff, giving 25% CF, 50% carriers, 25% neither. Heel prick: blood test for nine conditions; sequencing: reads the DNA, over 200 treatable conditions.
+- **Part A (strand i).** Ff × Ff: FF, Ff, Ff, ff, giving 25% CF, 50% carriers, 25% neither. Heel prick: blood test for ten conditions (nine until October 2025: accept nine if the student cites the 2024 announcement); sequencing: reads the DNA, over 200 treatable conditions.
 - **Part B (strand ii).** Both carriers: \\( \frac{1}{25} \times \frac{1}{25} = \frac{1}{625} \\). Baby with CF: \\( \frac{1}{625} \times \frac{1}{4} = \frac{1}{2500} \\), so about \\( 100\,000 \div 2500 = 40 \\) babies in 100,000. Carriers among 100,000 people: about \\( 100\,000 \div 25 = 4000 \\). Assumptions: same carrier rate everywhere, random partnering. Source C: \\( 700 \div 1000 = 70\% \\) accept, 18% unsure, 12% decline. Factors: medical, ethical (consent, adult-onset results), social (privacy, trust), economic.
 - **Part C (strand iii).** Key words used correctly: allele, genotype, phenotype, recessive, carrier, heterozygous, genome.
 - **Part D (strand iv).** CF Trust and Genomics England referenced in the text and the list; the lab referenced; Sources C and D labelled illustrative at 7–8.
