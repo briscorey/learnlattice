@@ -26,6 +26,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze (usually MYP Standard): a side or an angle with sin, cos or tan, angles of elevation and depression, a kite and a ladder; silver (usually MYP Extended): the sine rule for a side or an angle (never the ambiguous case) and the cosine rule for a side or an angle; gold (Extended and beyond): choose the rule, area = ½ab sin C, bearings with north lines, the ambiguous case"
 related:
+  - title: "The Trigonometry Test"
+    url: "/resources/trigonometry-test-criterion-a/"
+    note: "A printable Criterion A test: 32 marks, answers and a level guide"
   - title: "Pythagoras generator"
     url: "/worksheets/geometry/pythagoras/"
     note: "The other right-angled triangle tool"

@@ -1,4 +1,5 @@
-{{- /* A full A to D set of printable assessments on one topic (/assessment/algebra/, /assessment/cells/).
+{{- /* A set of printable assessments: one topic, A to D (/assessment/algebra/, /assessment/cells/), or one grade with a topic for
+     each paper (/assessment/grade-10-maths/: papers carry `topic`, which names the jump links and the cards).
      Front matter: layout "paper-set", set: a key of data/papers.yaml `sets`. The cards come from the data, so a new paper
      appears here on its own. PDFs and page pictures: tools/gen_papers.py. */ -}}
 {{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/rubric-pack.css") }}
@@ -38,19 +39,19 @@
   <header class="pst-hero">
     <h1>{{ .Title }}</h1>
     <p>{{ .Params.lede }}</p>
-    <ul class="pst-jump" aria-label="Jump to a criterion">{{ range $set.papers }}<li><a href="#criterion-{{ lower .criterion }}" data-c="{{ .criterion }}"><b>{{ .criterion }}</b>{{ index $names .criterion }}</a></li>{{ end }}</ul>
+    <ul class="pst-jump" aria-label="Jump to a paper">{{ range $set.papers }}<li><a href="#{{ with .topic }}{{ urlize . }}{{ else }}criterion-{{ lower .criterion }}{{ end }}" data-c="{{ .criterion }}"><b>{{ .criterion }}</b>{{ .topic | default (index $names .criterion) }}</a></li>{{ end }}</ul>
   </header>
   {{- $vb := slice }}
   {{- range $set.papers }}
-  {{- $slug := .slug }}{{ $c := .criterion }}{{ $p := site.GetPage (printf "/resources/%s" $slug) }}{{ $b := index site.Data.papers_built $slug }}
+  {{- $slug := .slug }}{{ $c := .criterion }}{{ $id := cond (ne (.topic | default "") "") (urlize (.topic | default "")) (printf "criterion-%s" (lower .criterion)) }}{{ $topic := .topic }}{{ $p := site.GetPage (printf "/resources/%s" $slug) }}{{ $b := index site.Data.papers_built $slug }}
   {{- if not $p }}{{ errorf "data/papers.yaml: no page %s" $slug }}{{ end }}
   {{- if (index site.Data.papers.pages $slug).b }}{{ $vb = $vb | append $slug }}{{ end }}
   {{- $name := index (split $p.Title ": MYP") 0 }}
-  <section class="pst-card" id="criterion-{{ lower $c }}" data-c="{{ $c }}" aria-labelledby="pst-{{ $c }}">
+  <section class="pst-card" id="{{ $id }}" data-c="{{ $c }}" aria-labelledby="pst-{{ $id }}">
     <a class="pst-pages" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ range slice 3 2 1 }}<img src="/img/papers/pages/{{ $slug }}-{{ . }}.webp" width="196" height="277" alt="" {{ if ne $c "A" }}loading="lazy" {{ end }}decoding="async">{{ end }}</a>
     <div>
-      <p class="pst-k"><span class="pst-l">{{ $c }}</span>Criterion {{ $c }}: {{ index $names $c }}</p>
-      <h2 id="pst-{{ $c }}"><a href="{{ $p.RelPermalink }}">{{ $name }}</a></h2>
+      <p class="pst-k"><span class="pst-l">{{ $c }}</span>{{ with $topic }}{{ . }} · {{ end }}Criterion {{ $c }}: {{ index $names $c }}</p>
+      <h2 id="pst-{{ $id }}"><a href="{{ $p.RelPermalink }}">{{ $name }}</a></h2>
       <p>{{ $p.Params.hook }}</p>
       <ul class="pst-chips"><li>{{ partial "grades/label.html" (partial "grades/of.html" $p) }}</li>{{ with $p.Params.duration }}<li>{{ . }}</li>{{ end }}<li>{{ $b.student_pages }} pages</li></ul>
       <div class="pst-b">

@@ -167,7 +167,138 @@ def cubes(sides):
     return svg(int(x0 - 46 + 34), H, b)
 
 
+def garden_bed(extra):
+    b = rect(70, 34, 250, 122, "#EAF6E4") + text(195, 26, "(x + %d) m" % extra, 20) + text(334, 101, "x m", 20, "start")
+    b += "".join('<circle cx="%d" cy="%d" r="6" fill="#FCE4F0" stroke-width="1.6"/>' % (x, y) for y in (64, 95, 126) for x in range(100, 300, 38))
+    return svg(410, 174, b)
+
+
+def parabola():
+    """y = x^2 - 4x + 3 on a grid: x from -1 to 5, y from -2 to 8."""
+    u, ox, oy = 34, 78, 292
+    X, Y = (lambda x: ox + x * u), (lambda y: oy - y * u)
+    b = '<g stroke="#C3CFD4" stroke-width="1">' + "".join('<path d="M%d %dV%d"/>' % (X(i), Y(-2), Y(8)) for i in range(-1, 6))
+    b += "".join('<path d="M%d %dH%d"/>' % (X(-1), Y(j), X(5)) for j in range(-2, 9)) + "</g>"
+    b += '<path d="M%d %dH%dM%d %dV%d"/>' % (X(-1) - 8, Y(0), X(5) + 14, X(0), Y(-2) + 8, Y(8) - 12)
+    b += '<path d="M%d %dl10 6l-10 6M%d %dl6 -10l6 10"/>' % (X(5) + 6, Y(0) - 6, X(0) - 6, Y(8) - 2)
+    pts = [(-1 + i * .05, (-1 + i * .05) ** 2 - 4 * (-1 + i * .05) + 3) for i in range(121)]
+    b += '<path d="M%s" stroke="#7B3FBF" stroke-width="3.6"/>' % "L".join("%.1f %.1f" % (X(x), Y(y)) for x, y in pts)
+    b += "".join(text(X(i) + (0 if i > 0 else -2), Y(0) + 20, str(i).replace("-", "−"), 15) for i in (-1, 1, 2, 3, 4, 5))
+    b += "".join(text(X(0) + (9 if j > 2 else -9), Y(j) + 5, str(j).replace("-", "−"), 15, "start" if j > 2 else "end") for j in (-2, -1, 1, 2, 3, 4, 5, 6, 7, 8))
+    b += text(X(5) + 24, Y(0) + 6, "x", 18, "start", italic=True) + text(X(0) - 20, Y(8) - 4, "y", 18, "start", italic=True)
+    b += text(X(5) + 14, Y(6), "y = x² − 4x + 3", 17, "start", fill="#5B2A94")
+    return svg(400, 372, b)
+
+
+def right_triangle(deg, hyp=None, opp=None, adj=None, ang=None, long=230, tint="#E3EEF8"):
+    """A right-angled triangle drawn to scale: the marked angle (deg) sits bottom left, the right angle bottom right."""
+    r = math.radians(deg)
+    a, o = math.cos(r) * long, math.sin(r) * long
+    x0, y0 = 60, o + 30
+    b = '<path d="M%.1f %.1fh%.1fv-%.1fz" fill="%s"/>' % (x0, y0, a, o, tint)
+    b += '<path d="M%.1f %.1fv-15h15" stroke-width="1.8"/>' % (x0 + a - 15, y0)
+    R = 40
+    b += '<path d="M%.1f %.1fA%d %d 0 0 0 %.1f %.1f" stroke-width="1.8"/>' % (x0 + R, y0, R, R, x0 + R * math.cos(r), y0 - R * math.sin(r))
+    b += text(x0 + 60 * math.cos(r / 2) + 2, y0 - 60 * math.sin(r / 2) + 7, ang or "θ", 19)
+    if adj:
+        b += text(x0 + a / 2, y0 + 26, adj, 19)
+    if opp:
+        b += text(x0 + a + 13, y0 - o / 2 + 7, opp, 19, "start")
+    if hyp:
+        b += text(x0 + a / 2 - 14 * math.sin(r) - 4, y0 - o / 2 - 14 * math.cos(r), hyp, 19, "end")
+    return svg(int(x0 + a + 90), int(y0 + 40), b)
+
+
+def triangle(A, B, c, la, lb, lc, names="ABC", aa=None, bb=None, tint="#FBEBDC"):
+    """Any triangle to scale from two base angles (degrees) and the base length in pixels. la, lb, lc label the sides opposite each corner."""
+    ra, rb = math.radians(A), math.radians(B)
+    b_ = c * math.sin(rb) / math.sin(math.pi - ra - rb)
+    h, px = b_ * math.sin(ra), b_ * math.cos(ra)
+    x0, y0 = 60, h + 44
+    P = [(x0, y0), (x0 + c, y0), (x0 + px, y0 - h)]
+    b = '<path d="M%sZ" fill="%s"/>' % ("L".join("%.1f %.1f" % q for q in P), tint)
+    b += text(x0 - 16, y0 + 8, names[0], 20, weight=700) + text(x0 + c + 16, y0 + 8, names[1], 20, weight=700) + text(x0 + px, y0 - h - 11, names[2], 20, weight=700)
+    if lc:
+        b += text(x0 + c / 2, y0 + 26, lc, 19)
+    if la:
+        b += text((P[1][0] + P[2][0]) / 2 + 13, (P[1][1] + P[2][1]) / 2, la, 19, "start")
+    if lb:
+        b += text((P[0][0] + P[2][0]) / 2 - 13, (P[0][1] + P[2][1]) / 2, lb, 19, "end")
+    R = 34
+    if aa:
+        b += '<path d="M%.1f %.1fA%d %d 0 0 0 %.1f %.1f" stroke-width="1.8"/>' % (x0 + R, y0, R, R, x0 + R * math.cos(ra), y0 - R * math.sin(ra)) + text(x0 + 57 * math.cos(ra / 2), y0 - 57 * math.sin(ra / 2) + 7, aa, 18)
+    if bb:
+        b += '<path d="M%.1f %.1fA%d %d 0 0 1 %.1f %.1f" stroke-width="1.8"/>' % (x0 + c - R, y0, R, R, x0 + c - R * math.cos(rb), y0 - R * math.sin(rb)) + text(x0 + c - 57 * math.cos(rb / 2), y0 - 57 * math.sin(rb / 2) + 7, bb, 18)
+    return svg(int(x0 + c + 70), int(y0 + 40), b)
+
+
+def ship():
+    """P to Q: 12 km on 050 degrees. Q to R: 9 km on 140 degrees."""
+    k, px, py = 13, 80, 188
+    s = lambda d, br: (d * k * math.sin(math.radians(br)), -d * k * math.cos(math.radians(br)))
+    q = (px + s(12, 50)[0], py + s(12, 50)[1])
+    r = (q[0] + s(9, 140)[0], q[1] + s(9, 140)[1])
+    b = "".join('<path d="M%.1f %.1fv-58m-5 9l5 -10l5 10" stroke-width="1.8"/>' % pt + text(pt[0], pt[1] - 64, "N", 15, weight=700) for pt in ((px, py), q))
+    b += '<path d="M%d %dL%.1f %.1fL%.1f %.1f" stroke="#1F6FB2" stroke-width="3.4"/>' % (px, py, q[0], q[1], r[0], r[1])
+    b += "".join('<circle cx="%.1f" cy="%.1f" r="5" fill="%s" stroke="none"/>' % (x, y, INK) for x, y in ((px, py), q, r))
+    b += '<path d="M%.1f %.1fA26 26 0 0 1 %.1f %.1f" stroke-width="1.8"/>' % (px, py - 26, px + 26 * math.sin(math.radians(50)), py - 26 * math.cos(math.radians(50)))
+    b += '<path d="M%.1f %.1fA26 26 0 0 1 %.1f %.1f" stroke-width="1.8"/>' % (q[0], q[1] - 26, q[0] + 26 * math.sin(math.radians(140)), q[1] - 26 * math.cos(math.radians(140)))
+    b += text(px + 8, py - 36, "050°", 15, "start") + text(q[0] + 32, q[1] - 4, "140°", 16, "start")
+    b += text(px - 4, py + 26, "P", 20, weight=700) + text(q[0] - 18, q[1] + 2, "Q", 20, weight=700) + text(r[0] + 16, r[1] + 8, "R", 20, weight=700)
+    b += text((px + q[0]) / 2 + 12, (py + q[1]) / 2 + 26, "12 km", 18, "start") + text((q[0] + r[0]) / 2 + 13, (q[1] + r[1]) / 2 - 2, "9 km", 18, "start")
+    return svg(int(r[0] + 50), 220, b)
+
+
+def cliff():
+    """A person on a 60 m cliff looks down at two boats. To scale: 1 px = 0.5 m."""
+    k = 2
+    x0, y0, h = 120, 146, 60 * k
+    d1, d2 = 60 / math.tan(math.radians(35)) * k, 60 / math.tan(math.radians(22)) * k
+    b = '<path d="M10 %dV%dH%dV%dz" fill="#E9E2D6"/>' % (y0, y0 - h, x0, y0)
+    b += '<path d="M%d %dH%d" stroke="#1F6FB2"/>' % (x0, y0, x0 + d2 + 60)
+    b += '<path d="M%d %dH%d" stroke-width="1.6" stroke-dasharray="7 6"/>' % (x0, y0 - h, x0 + d2 + 40)
+    b += "".join('<path d="M%d %dL%.1f %d" stroke-width="1.8"/>' % (x0, y0 - h, x0 + d, y0) for d in (d1, d2))
+    for d, n in ((d1, "Boat 1"), (d2, "Boat 2")):
+        b += '<path d="M%.1f %dh32l-6 11h-20z" fill="#FCE4F0"/>' % (x0 + d - 16, y0 - 2) + text(x0 + d, y0 + 30, n, 16)
+    b += text(x0 - 10, y0 - h / 2 + 6, "60 m", 19, "end")
+    return svg(int(x0 + d2 + 80), y0 + 44, b)
+
+
+def identity_triangle():
+    return right_triangle(38, "c", "a", "b", "θ", 220, "#EFE6FB")
+
+
+def tea():
+    """The story as a picture: the tea at 84, the room at 20, and the gap that halves."""
+    b = '<path d="M60 64h110v70q0 34 -34 34h-42q-34 0 -34 -34z" fill="#FBEBDC"/><path d="M170 82h16q22 0 22 24t-22 24h-16"/><path d="M42 182h146"/>'
+    b += '<path d="M92 48q-9 -12 0 -22t0 -20M118 48q-9 -12 0 -22t0 -20M144 48q-9 -12 0 -22t0 -20" stroke="#B4570C" stroke-width="2"/>'
+    b += '<path d="M272 26v136" stroke-width="2"/><path d="M262 26h20M262 162h20"/>'
+    b += text(294, 33, "84 °C  tea at the start", 18, "start") + text(294, 169, "20 °C  room", 18, "start") + text(294, 100, "The gap halves every 10 minutes", 18, "start")
+    return svg(570, 196, b)
+
+
+def match_grids():
+    u, b, x0, base = 38, "", 30, 150
+    for n in (1, 2, 3):
+        for i in range(n + 1):
+            for j in range(n):
+                for (x1, y1, x2, y2) in ((x0 + j * u, base - i * u, x0 + (j + 1) * u, base - i * u), (x0 + i * u, base - j * u, x0 + i * u, base - (j + 1) * u)):
+                    dx, dy = (4 if x2 != x1 else 0), (-4 if y2 != y1 else 0)
+                    b += '<path d="M%g %gL%g %g" stroke="#B08850" stroke-width="4"/>' % (x1 + dx, y1 + dy, x2 - dx, y2 - dy)
+                    b += '<circle cx="%g" cy="%g" r="3.6" fill="#C0392B" stroke="none"/>' % (x1 + dx, y1 + dy)
+        b += text(x0 + n * u / 2, base + 30, "Size %d" % n, 17)
+        x0 += n * u + 56
+    return svg(int(x0 - 56 + 30), base + 44, b)
+
+
 FIGS = {
+    "quadratics-graph": parabola, "quadratics-garden": lambda: garden_bed(4),
+    "trig-sides": lambda: right_triangle(34, "p", "q", "r"), "trig-find-side": lambda: right_triangle(35, "12 cm", "x", None, "35°"),
+    "trig-find-tan": lambda: right_triangle(52, None, "y", "9 cm", "52°", 210), "trig-find-angle": lambda: right_triangle(math.degrees(math.asin(5 / 13)), "13 cm", "5 cm"),
+    "trig-sine-rule": lambda: triangle(48, 67, 190, "9.5 cm", "x", None, "ABC", "48°", "67°"),
+    "trig-cosine-rule": lambda: triangle(60, math.degrees(math.acos((100 + 79 - 49) / (2 * 10 * 79 ** .5))), 215, "y", "7 cm", "10 cm", "DEF", "60°"),
+    "trig-ship": ship, "trig-cliff": cliff, "trig-identity": identity_triangle,
+    "cooling-cup": tea, "matchstick-grids": match_grids,
     "algebra-rectangle": lambda: rectangle(3), "algebra-rectangle-b": lambda: rectangle(5),
     "algebra-hexagons": hexagons, "algebra-pentagons": pentagons,
     "algebra-pyramid": lambda: pyramid(5, 8, 37), "algebra-pyramid-b": lambda: pyramid(6, 9, 43),

@@ -164,6 +164,7 @@ def blocks_html(blocks, ctx=None):
                 if spec.startswith("grid"):
                     txt = txt.replace(" on squared paper", " on the squares")
                 kids = ""
+                side, ctx["side"] = ctx.get("side") or "", ""
                 for ch in it["children"]:
                     if ch[0] == "ul":
                         kids += '<div class="ticks">%s</div>' % "".join('<div><s></s><span>%s</span></div>' % inline(x["text"]) for x in ch[1])
@@ -178,8 +179,8 @@ def blocks_html(blocks, ctx=None):
                     kids += table_html(nxt[1], body, True, cm)
                     pend = k + 1
                 ctx["total"] += marks or 0
-                out.append('<div class="q"><div class="qn">%s</div><div class="qb"><div class="qt">%s</div>%s%s</div>%s</div>' % (
-                    n, inline(txt), kids, space_html(spec), '<div class="mk"><i></i><span>/ %d</span></div>' % marks if marks else ""))
+                out.append('<div class="q"><div class="qn">%s</div><div class="qb">%s<div class="qt">%s</div>%s%s</div>%s</div>' % (
+                    n, side, inline(txt), kids, space_html(spec), '<div class="mk"><i></i><span>/ %d</span></div>' % marks if marks else ""))
         elif t == "table":
             if pend != k:
                 out.append(table_html(b[1], b[2], ctx is not None))
@@ -244,6 +245,7 @@ blockquote{margin:0 0 8pt;border:1.3pt solid var(--c);border-radius:9pt;padding:
 .T h2{font-size:16pt;margin:17pt 0 6pt;padding-bottom:3pt;border-bottom:2pt solid var(--c);break-after:avoid}.T h3{font-size:12.4pt;margin:11pt 0 5pt;color:var(--c);break-after:avoid}.T h4{margin:8pt 0 3pt}
 .T table{font-size:9.8pt;width:calc(100%% - 1.5pt);break-inside:auto}.T tr{break-inside:avoid}.T p{margin:0 0 6pt}.T ul,.T ol{margin:0 0 7pt;padding-left:17pt}.T li{margin:0 0 2.5pt}
 .key>tbody>tr>td:first-child{width:30pt;font-weight:700;color:var(--c)}.key>tbody>tr>td:last-child{width:38pt;text-align:center;font-weight:700}.key td table{margin:4pt 0 2pt}.T table.short{break-inside:avoid}
+figure.side{float:right;margin:0 0 2pt 10pt}.qb:has(>.side){display:flow-root}.side~.letters{grid-template-columns:1fr}
 figure.right{float:right;margin:0 0 4pt 12pt}.stem .q{clear:both}.key p,.key ul{margin:0}.key ul{margin-top:2pt}
 .glance{margin-top:12pt}.glance td:first-child{width:3.3cm;font-weight:700;background:var(--t)}
 """
@@ -384,6 +386,11 @@ class Paper:
             if b[0] == "ol":
                 nxt = bl[i + 1] if i + 1 < len(bl) else None
                 take = [b] + ([nxt] if nxt and nxt[0] == "table" else [])
+                beside = self.cfg.get("beside") or []
+                if len(group) == 1 and group[0][0] == "p" and IMG.match(group[0][1]) and any(r in group[0][1] for r in beside):
+                    m = IMG.match(group[0][1])       # the diagram goes inside its question, on the right
+                    ctx["side"] = figure(m.group(2), m.group(1)).replace("<figure ", '<figure class="side" ', 1)
+                    group = []
                 if group:      # wrap the stem with the first question of the list
                     right = self.cfg.get("right") or []
                     group.sort(key=lambda g: 0 if g[0] == "p" and any(r in g[1] for r in right) and IMG.match(g[1]) else 1)
