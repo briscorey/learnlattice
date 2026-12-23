@@ -1,15 +1,11 @@
+{{- /* A grade page (/year-levels/grade-7/): the Find page's tool with the grade already chosen, six places to start, and
+       closed lists that link everything for the grade (no JavaScript needed). Until December 2026 it printed every
+       resource in full (17 screens for Grade 7). Panel: partials/find/panel.html; rules: static/js/find.js; checks:
+       check_built.py rule 20. Old #mathematics, #biology... links open the matching list. */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/find.css") }}{{ end }}
 {{ define "main" }}
-
-{{ $gradeTitle := .Title }}
-{{ $allResources := where (partialCached "resources-live.html" site "live") "Params.year_levels" "intersect" (slice $gradeTitle) }}
-{{ $totalCount := len $allResources }}
-{{/* Size caps: the page grows with the number of subjects and types, not with the number of resources.
-     Rows past $rowCap load on demand from the browse index (partial browse/index.html); see check_perf.py. */}}
-{{ $flagCap := 4 }}{{ $rowCap := 6 }}
-{{ $src := partialCached "browse/index.html" site "browse" }}
-{{ $more := newScratch }}
-
-{{/* ── Subject config ── */}}
+{{ $gradeTitle := .Title }}{{ $gradeNum := int (replaceRE `\D` "" $gradeTitle | default "0") }}
+{{ $all := where (partialCached "resources-live.html" site "live") "Params.year_levels" "intersect" (slice $gradeTitle) }}
 {{ $subjectOrder := slice "Mathematics" "Biology" "Chemistry" "Physics" "Earth Science" "Space Science" "Ecology" "Science" }}
 {{ $subjectIcons := dict
   "Mathematics" "abacus"
@@ -21,28 +17,14 @@
   "Ecology" "leaf"
   "Science" "microscope"
 }}
-{{ $subjectDescriptions := dict
-  "Mathematics" "Number sense, algebra, geometry, probability, statistics, and fractions"
-  "Biology" "Cells, body systems, adaptation, and life processes"
-  "Chemistry" "Reactions, particles, properties of matter, and lab techniques"
-  "Physics" "Forces, energy, waves, circuits, magnetism, and motion"
-  "Earth Science" "Rocks, tectonics, climate, and earth systems"
-  "Space Science" "Moon phases, solar system, scale, and stellar evidence"
-  "Ecology" "Ecosystems, food webs, biodiversity, and fieldwork"
-  "Science" "Cross-disciplinary science investigations"
-}}
 {{ $typeOrder := slice "Investigation" "Thinking Task" "Three-Act Task" "Criterion B Pack" "Summative Task" "Exam Practice" "Exemplar" "IDU" "Lab Activity" "Game" "Explainer" "Worked Example" "Case Study" "Simulation Activity" "Fieldwork Study" "Comparison Task" }}
 {{ $legacy := dict "Interactive Game" "Game" "Exam Revision" "Game" "Visual Explainer" "Explainer" "Investigation Pack" "Investigation" }}
-{{/* Primary type = first resource_types entry, legacy names mapped to the Phase 1 names */}}
-{{ $typed := slice }}{{ range $allResources }}{{ $t0 := index (.Params.resource_types | default (slice "Investigation")) 0 }}{{ $typed = $typed | append (dict "p" . "t" (index $legacy $t0 | default $t0)) }}{{ end }}
 {{ $typeIcons := dict "Investigation" "magnifier" "Thinking Task" "brain" "Three-Act Task" "film" "Criterion B Pack" "target" "Summative Task" "flag" "Exam Practice" "stopwatch" "Exemplar" "note" "IDU" "link" "Game" "gamepad" "Explainer" "idea" "Maths Lab" "testtube" "Investigation Pack" "magnifier" "Lab Activity" "testtube" "Interactive Game" "gamepad" "Visual Explainer" "chart" "Worked Example" "pencil" "Case Study" "folder" "Simulation Activity" "testtube" "Fieldwork Study" "leaf" "Observation Log" "eye" "Data Analysis" "chart" "Comparison Task" "scales" }}
 {{ $typeLabels := dict "Investigation" "Investigations" "Thinking Task" "Thinking Tasks" "Three-Act Task" "Three-Act Tasks" "Criterion B Pack" "Criterion B Packs" "Summative Task" "Summative Tasks" "Exam Practice" "Exam practice" "Exemplar" "Exemplars" "IDU" "Interdisciplinary Units" "Game" "Games" "Explainer" "Explainers" "Investigation Pack" "Investigations" "Lab Activity" "Lab Activities" "Interactive Game" "Games" "Visual Explainer" "Visual Explainers" "Worked Example" "Worked Examples" "Case Study" "Case Studies" }}
+{{/* Primary type = first resource_types entry, legacy names mapped to today's names */}}
+{{ $typed := slice }}{{ range $all }}{{ $t0 := index (.Params.resource_types | default (slice "Investigation")) 0 }}{{ $typed = $typed | append (dict "p" . "t" (index $legacy $t0 | default $t0)) }}{{ end }}
 
-{{/* ── Labs, worksheet generators and EAL word support for this grade: every item whose grades (partial
-     grades/of.html reads each shape: labs' grades list, worksheets' "Grades 7–8" string, EAL units' ints) include
-     this hub's grade. A few rows per group and a "See all" link to the hub page, so the section stays calm. ── */}}
-{{ $gradeNum := int (replaceRE `\D` "" $gradeTitle | default "0") }}
-{{ $toolCap := 4 }}
+{{/* Labs, generators and EAL units for this grade (partial grades/of.html reads each shape) */}}
 {{ $gLabs := slice }}
 {{ range (where site.RegularPages "Section" "labs").ByWeight }}{{ if and (in (partial "grades/of.html" .) $gradeNum) (not (partial "is-hidden.html" .)) }}{{ $gLabs = $gLabs | append . }}{{ end }}{{ end }}
 {{ $gWsMaths := slice }}{{ $gWsSci := slice }}
@@ -60,160 +42,62 @@
     {{ with $url }}{{ $gEal = $gEal | append (dict "title" $u.title "url" . "desc" $u.summary "grades" $u.grades) }}{{ end }}
   {{ end }}
 {{ end }}
-{{ $toolGroups := slice
-  (dict "label" "Virtual labs" "icon" "flask" "all" "/labs/" "allText" "All virtual labs" "items" $gLabs "kind" "lab")
-  (dict "label" "Maths worksheet generators" "icon" "calculator" "all" "/worksheets/" "allText" "All maths worksheet generators" "items" $gWsMaths "kind" "ws")
-  (dict "label" "Science worksheet generators" "icon" "beaker" "all" "/worksheets/science/" "allText" "All science worksheet generators" "items" $gWsSci "kind" "ws")
-  (dict "label" "EAL word support" "icon" "globe-language" "all" "/eal/" "allText" "All EAL word banks" "items" $gEal "kind" "eal")
-}}
-{{ $toolTotal := add (add (len $gLabs) (len $gWsMaths)) (add (len $gWsSci) (len $gEal)) }}
 
-{{/* ── Count subjects with resources ── */}}
-{{ $activeSubjects := slice }}
-{{ range $subjectOrder }}
-  {{ $subj := . }}
-  {{ $count := len (partial "year-subject-pages.html" (dict "all" $allResources "subj" $subj)) }}
-  {{ if gt $count 0 }}
-    {{ $activeSubjects = $activeSubjects | append $subj }}
-  {{ end }}
+{{/* ── Six places to start: one task per subject with different jobs, a lab and a generator; gaps are filled from the rest ── */}}
+{{ $assess := slice "Summative Task" "Criterion B Pack" "Exemplar" "Exam Practice" }}
+{{ $cards := slice }}{{ $used := slice }}
+{{ $pick := newScratch }}
+{{ range $slot := slice (dict "s" "Mathematics" "a" true) (dict "s" "Biology" "a" false) (dict "s" "Chemistry" "a" true) (dict "s" "Physics" "a" false) }}
+  {{ $pick.Set "c" false }}
+  {{ range $pass := slice 1 2 3 }}{{ range $typed }}{{ if and (not ($pick.Get "c")) (in (.p.Params.subjects | default slice) $slot.s) (not (in $used .p.RelPermalink)) (not (in (slice "Game" "Explainer") .t)) }}
+    {{ $isA := in $assess .t }}
+    {{ if or (eq $pass 3) (and (eq $isA $slot.a) (or (eq $pass 2) .p.Params.teacher_moves)) }}
+      {{ $pick.Set "c" (dict "need" (cond $isA "assess" "teach") "type" .t "icon" (index $typeIcons .t) "title" .p.Title "url" .p.RelPermalink "desc" .p.Description "meta" (slice $slot.s)) }}{{ $used = $used | append .p.RelPermalink }}
+    {{ end }}{{ end }}{{ end }}{{ end }}
+  {{ with $pick.Get "c" }}{{ $cards = $cards | append . }}{{ end }}
 {{ end }}
+{{ $toolCards := slice }}
+{{ range $gLabs }}{{ $toolCards = $toolCards | append (dict "need" "lab" "type" "Virtual lab" "icon" "flask" "title" .Title "url" .RelPermalink "desc" (.Params.question | default .Description) "meta" (slice (index (split (.Params.topic | default "Science") " · ") 0))) }}{{ end }}
+{{ $genCards := slice }}
+{{ range $gWsMaths }}{{ $genCards = $genCards | append (dict "need" "practise" "type" "Worksheet generator" "icon" "calculator" "title" .title "url" .url "desc" (.blurb | default .job) "meta" (slice "Mathematics")) }}{{ end }}
+{{ $sciCards := slice }}
+{{ range $gWsSci }}{{ $sciCards = $sciCards | append (dict "need" "practise" "type" "Worksheet generator" "icon" "beaker" "title" .title "url" .url "desc" (.blurb | default .job) "meta" (slice "Science")) }}{{ end }}
+{{ $cards = $cards | append (first 1 $toolCards) | append (first 1 $genCards) }}
+{{ range slice (after 1 $toolCards) $sciCards (after 1 $genCards) }}{{ if lt (len $cards) 6 }}{{ $cards = $cards | append (first 1 .) }}{{ end }}{{ end }}
 
-{{/* ── HERO ── */}}
-<section class="gl-hero">
-  <div class="gl-hero-inner k-flow">
-    {{- $gArt := printf "grade-%s" (replaceRE `\D` "" $gradeTitle) }}
-    {{- if templates.Exists (printf "partials/art/%s.html" $gArt) }}{{ partial "art.html" (dict "name" $gArt "class" "k-float-art" "page" .) }}{{ end }}
-    <div class="gl-hero-kicker">MYP Year Level Collection</div>
-    <h1>{{ $gradeTitle }}</h1>
-    <p class="gl-hero-stat"><strong>{{ $totalCount }}</strong> resources across <strong>{{ len $activeSubjects }}</strong> subjects{{ with len $gLabs }}, <strong>{{ . }}</strong> virtual labs{{ end }}{{ with add (len $gWsMaths) (len $gWsSci) }} and <strong>{{ . }}</strong> worksheet generators{{ end }}</p>
-
-    <div class="gl-pills" role="navigation" aria-label="Jump to subject">
-      {{ range $activeSubjects }}
-        {{ $subj := . }}
-        {{ $count := len (partial "year-subject-pages.html" (dict "all" $allResources "subj" $subj)) }}
-        <a href="#{{ $subj | urlize }}" class="gl-pill">
-          <span class="gl-pill-icon">{{ partial "icon.html" (index $subjectIcons $subj) }}</span>
-          {{ $subj }}
-          <span class="gl-pill-count">{{ $count }}</span>
-        </a>
-      {{ end }}
-      {{ if gt $toolTotal 0 }}
-        <a href="#labs-and-tools" class="gl-pill">
-          <span class="gl-pill-icon">{{ partial "icon.html" "flask" }}</span>
-          Labs and tools
-          <span class="gl-pill-count">{{ $toolTotal }}</span>
-        </a>
-      {{ end }}
-    </div>
+<div class="sp fd fd--grade" data-fd data-grade="{{ $gradeNum }}">
+<div class="sp-hero">
+  <div class="sp-hero-copy">
+    <p class="sp-kicker">Free · MYP · no login</p>
+    <h1>{{ $gradeTitle }} maths and science</h1>
+    <p class="sp-lead">{{ len $all }} tasks, tests and games{{ with len $gLabs }}, {{ . }} virtual labs{{ end }}{{ with add (len $gWsMaths) (len $gWsSci) }} and {{ . }} worksheet generators{{ end }}. What do you need?</p>
   </div>
-</section>
-
-{{/* ── Type summary strip ── */}}
-<div class="gl-type-strip">
-  <div class="gl-type-strip-inner">
-    {{ range $typeOrder }}
-      {{ $t := . }}
-      {{ $tc := len (where $typed "t" $t) }}
-      {{ if gt $tc 0 }}
-      <span class="gl-type-chip">
-        {{ partial "icon.html" (index $typeIcons $t) }} <strong>{{ $tc }}</strong> {{ index $typeLabels $t }}
-      </span>
-      {{ end }}
-    {{ end }}
-  </div>
+  {{- $gArt := printf "grade-%d" $gradeNum }}
+  {{- if templates.Exists (printf "partials/art/%s.html" $gArt) }}<span class="sp-hero-art">{{ partial "art-use.html" (dict "name" $gArt "page" .) }}</span>{{ end }}
 </div>
-
-{{ $tools := dict "groups" $toolGroups "total" $toolTotal "grade" $gradeTitle "cap" (cond (not (not .Params.tools_first)) 40 $toolCap) }}
-{{ if .Params.tools_first }}{{ partial "year-tools.html" $tools }}{{ end }}
-
-{{/* ── SUBJECT SECTIONS ── */}}
-{{ range $activeSubjects }}
-  {{ $subj := . }}
-  {{ $subjResources := partial "year-subject-pages.html" (dict "all" $allResources "subj" $subj) }}
-  {{ $count := len $subjResources }}
-
-<section class="gl-subject" id="{{ $subj | urlize }}">
-  <div class="gl-subject-header">
-    <div class="gl-subject-icon">{{ partial "icon.html" (index $subjectIcons $subj) }}</div>
-    <div class="gl-subject-info">
-      <h2>{{ $subj }}</h2>
-      <p>{{ index $subjectDescriptions $subj }} · {{ $count }} resource{{ if gt $count 1 }}s{{ end }}</p>
-    </div>
-    <a href="/subjects/{{ $subj | urlize }}/" class="gl-subject-link">
-      All {{ $subj }}
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </a>
-  </div>
-
-  {{/* ── Flagships: the first few full cards; the rest are listed as rows below, so the page stays small ── */}}
-  {{ $flagships := slice }}
-  {{ range $subjResources }}
-    {{ if and .Params.teacher_moves (lt (len $flagships) $flagCap) }}
-      {{ $flagships = $flagships | append . }}
-    {{ end }}
-  {{ end }}
-
-  {{ if gt (len $flagships) 0 }}
-  <div class="gl-flagships resources-grid">
-    {{ range $flagships }}
-      {{ partial "resource-card.html" . }}
-    {{ end }}
-  </div>
-  {{ end }}
-
-  {{/* ── Resources grouped by type ── */}}
-  {{ range $typeOrder }}
-    {{ $typeName := . }}
-    {{ $displayResources := slice }}
-    {{ range where $typed "t" $typeName }}
-      {{ if and (in $subjResources .p) (not (in $flagships .p)) }}
-        {{ $displayResources = $displayResources | append .p }}
-      {{ end }}
-    {{ end }}
-
-    {{ if gt (len $displayResources) 0 }}
-    <div class="gl-type-group">
-      <div class="gl-type-label">
-        <span class="gl-type-label-icon">{{ partial "icon.html" (index $typeIcons $typeName) }}</span>
-        {{ index $typeLabels $typeName }}
-        <span class="gl-type-label-count">{{ len $displayResources }}</span>
-      </div>
-      <div class="gl-resource-list">
-        {{ range first $rowCap $displayResources }}
-        <a class="gl-resource-row" href="{{ .RelPermalink }}">
-          <div class="gl-row-main">
-            <span class="gl-row-title">{{ .Title }}</span>
-            <span class="gl-row-desc">{{ .Description | truncate 90 }}</span>
-          </div>
-          <div class="gl-row-tags">
-            {{ range first 2 .Params.tags }}<span class="gl-row-tag">{{ . }}</span>{{ end }}
-          </div>
-          <svg class="gl-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
-        {{ end }}
-        {{- $extra := sub (len $displayResources) $rowCap }}
-        {{- if gt $extra 0 }}{{ $more.Set "on" true }}
-        {{- /* Without JavaScript this opens the subject's full list; with it (static/js/browse.js) the rows load here */}}
-        <a class="gl-resource-row gl-more" href="/subjects/{{ $subj | urlize }}/" data-gl-more="{{ $src }}" data-grade="{{ $gradeTitle }}" data-subj="{{ $subj }}" data-type="{{ $typeName }}">
-          <div class="gl-row-main">
-            <span class="gl-row-title">Show all {{ len $displayResources }} {{ index $typeLabels $typeName | default $typeName }}</span>
-            <span class="gl-row-desc">{{ $extra }} more {{ $subj }} resource{{ if gt $extra 1 }}s{{ end }} for {{ $gradeTitle }}</span>
-          </div>
-          <svg class="gl-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </a>
-        {{- end }}
-      </div>
-    </div>
-    {{ end }}
-  {{ end }}
-
+{{ partial "find/panel.html" (dict "page" . "grade" $gradeNum) }}
+<section class="fd-topics" aria-labelledby="gs-h" data-fd-topics>
+  <h2 id="gs-h">Good places to start</h2>
+  <div class="fd-grid">{{ range first 6 $cards }}{{ partial "find/card.html" . }}{{ end }}</div>
 </section>
-{{ end }}
-
-{{ if not .Params.tools_first }}{{ partial "year-tools.html" $tools }}{{ end }}
-
+<section class="gl-lists" aria-labelledby="ga-h">
+  <h2 id="ga-h">Everything for {{ $gradeTitle }}</h2>
+  {{ range $subj := $subjectOrder }}{{ $res := partial "year-subject-pages.html" (dict "all" $all "subj" $subj) }}{{ with $res }}
+  <details class="fd-az gl-g gl-g--{{ $subj | urlize }}" id="{{ $subj | urlize }}"><summary>{{ partial "icon.html" (index $subjectIcons $subj) }}<span>{{ $subj }}</span><i>{{ len . }}</i></summary>
+    {{- range $ty := $typeOrder }}{{ $rows := slice }}{{ range where $typed "t" $ty }}{{ if in $res .p }}{{ $rows = $rows | append .p }}{{ end }}{{ end }}
+    {{- with $rows }}<h3>{{ index $typeLabels $ty | default $ty }}</h3><ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>{{ end }}{{ end }}
+    <p><a href="/subjects/{{ $subj | urlize }}/">{{ $subj }} for every grade</a></p></details>
+  {{ end }}{{ end }}
+  {{ if or $gLabs $gWsMaths $gWsSci $gEal }}
+  <details class="fd-az gl-g gl-g--tools" id="labs-and-tools"><summary>{{ partial "icon.html" "beaker" }}<span>Labs, worksheets and language support</span><i>{{ add (add (len $gLabs) (len $gWsMaths)) (add (len $gWsSci) (len $gEal)) }}</i></summary>
+    {{- with $gLabs }}<h3>Virtual labs</h3><ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>{{ end }}
+    {{- with $gWsMaths }}<h3>Maths worksheet generators</h3><ul>{{ range . }}<li><a href="{{ .url }}">{{ .title }}</a></li>{{ end }}</ul>{{ end }}
+    {{- with $gWsSci }}<h3>Science worksheet generators</h3><ul>{{ range . }}<li><a href="{{ .url }}">{{ .title }}</a></li>{{ end }}</ul>{{ end }}
+    {{- with $gEal }}<h3>EAL word support</h3><ul>{{ range . }}<li><a href="{{ .url }}">{{ .title }}</a></li>{{ end }}</ul>{{ end }}
+  </details>{{ end }}
+</section>
+</div>
 {{ partial "newsletter.html" . }}
-{{ if $more.Get "on" }}<script src="{{ partialCached "asset.html" "/js/browse.js" "/js/browse.js" }}" defer></script>{{ end }}
+<script src="{{ partialCached "asset.html" "/js/search.js" "/js/search.js" }}" defer></script>
+<script src="{{ partialCached "asset.html" "/js/find.js" "/js/find.js" }}" defer></script>
 {{ end }}
-
-{{ define "head" }}{{ partial "art-css.html" . }}{{ end }}

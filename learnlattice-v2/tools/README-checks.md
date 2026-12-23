@@ -641,10 +641,10 @@ the top of the page must look the same.
 **Listing pages.** Pages that list resources must not grow with the library. `/resources/` (`layouts/resources/list.html`,
 `static/js/find.js`) is the one page for finding anything: chips and a search over `/index.json`, 12 cards at a time, and a
 closed A to Z list that links every resource without JavaScript. It replaced `/browse/`, `/search/` and `/investigations/`
-(redirects in `static/_redirects`). Grade pages show 4 flagship cards and 6 rows per type for each subject; "Show all"
-(`static/js/browse.js`) loads the rest from a compact, fingerprinted JSON index (`layouts/partials/browse/index.html`).
-`check_built.py` (rule 20) checks that every resource is in the A to Z list and that the JSON files load;
-`tests/find.test.js` checks the filters, old links and that every type in the index has a job.
+(redirects in `static/_redirects`). Grade pages (`layouts/year-levels/term.html`)
+use the same panel (`layouts/partials/find/panel.html`) with the grade chosen, six places to start, and closed lists that
+link everything. `check_built.py` (rule 20) checks both; `tests/find.test.js` checks the filters, old links and that every
+type in the index has a job.
 
 **Fonts.** Fraunces is the fontsource "soft" file instanced at SOFT=0 with `fonttools varLib.instancer` (40% smaller,
 same outlines). `fonts.css` also defines metric-matched fallbacks (`Fraunces Fallback`, `Atkinson Fallback`, limited

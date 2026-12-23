@@ -22,6 +22,10 @@ assert.strictEqual(F.parse('?criterion=B').crit, 'B');
 for (const q of ['', '?q=a+b&subject=Physics&grade=8&need=lab&crit=B&type=Game']) assert.strictEqual(F.url(F.parse(q)), q);
 assert.strictEqual(F.count(S, R, F.parse('?grade=7'), 'need', 'assess'), 1);
 assert.strictEqual(F.on(F.parse('')), false);
+// a grade page: its own grade is not a filter of the reader's and stays out of the address
+const lock = F.parse('?need=lab'); lock.grade = '9';
+assert.strictEqual(F.url(lock, '9'), '?need=lab'); assert.strictEqual(F.on(lock, '9'), true);
+lock.need = ''; assert.strictEqual(F.on(lock, '9'), false); assert.strictEqual(F.on(lock), true); assert.strictEqual(F.url(lock, '9'), '');
 let built = 0; const dir = process.argv[2];
 if (dir) {
   const items = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'))).p.map(S.prep), run = q => F.results(S, items, F.parse(q)).hits;
