@@ -14,8 +14,8 @@
 
 # ---- Assessment hub and rubric pages ----
 - page: assessment/_index
-  what: Broken list ("..., a comment bank") repaired; maths vs science criteria stated
-  contains: ["and a [comment bank](/assessment/comments/)", "MYP Sciences uses different criteria B, C and D"]
+  what: A level is a best-fit judgement, never a percentage (the hub names maths and science criteria separately, layouts/assessment/assessment-hub.html)
+  contains: ["so a level is a judgement and not a percentage", "a total out of 32"]
   forbid: ["7-8, a comment bank"]
 - page: assessment/criterion-a
   what: Maths Criterion A strands and level bands (familiar / unfamiliar)
