@@ -35,6 +35,7 @@ lots of paper showing.
 | Icon sprites | `static/icons/v/core.svg` (menu icons), `static/icons/v/<id>.svg` (one per icon), `static/icons/ink.svg` (all, for scripts), `data/ink.json` | `python3 tools/gen_ink.py` |
 | Spot sources | `art/spots/<name>.py` (320x240 default) | you |
 | Spot partials | `layouts/partials/art/<name>.html` | `python3 tools/gen_ink.py` |
+| Page pictures | `art/pages/maths.py`, `science.py` (shared parts in `_kit.py`) make `layouts/partials/page-art/<page slug>.html` | you, then `python3 tools/gen_ink.py --only pages` |
 | Render a spot | `layouts/partials/art.html` | |
 | Render an icon | `layouts/partials/icon.html` (unchanged API; legacy emoji map still works) | |
 | Palette, dark mode, sizes, animations | `static/css/art.css` (per page, linked by `art.html`) | |
@@ -90,6 +91,17 @@ shape never changes the others, and two agents drawing the same thing get the sa
 2. `python3 tools/gen_ink.py --only icons`, check it at `/review/art/#icons` at 20, 28, 40 px, light and dark.
 3. Use `{{ partial "icon.html" "<id>" }}`. If it replaces an emoji, update the baseline:
    `python3 tools/check_art.py --update-baseline`.
+
+### Add a picture for one page
+
+Every resource page without a `summary_card` opens on `resource-hero.html`, which shows that page's own picture. Draw
+what is in the task: its shapes, its numbers, its story (the Painting the Cube page shows a 3 by 3 by 3 painted cube).
+
+1. Write `def name(a):` in `art/pages/maths.py` or `science.py` and add `"page-slug": name` to `PAGES`.
+2. `python3 tools/gen_ink.py --only page:<slug>`, then look at it in light and dark.
+3. `python3 tools/check_art.py` fails when a page has no picture, a picture has no page, or one is over 14 KB.
+
+Dots in page pictures sit exactly on the point you give (`true_dots`), so plotted points land on their lines.
 
 ### The DSL (full reference: docstring at the top of `tools/gen_ink.py`)
 

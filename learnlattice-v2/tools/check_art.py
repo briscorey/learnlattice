@@ -3,11 +3,12 @@
 
 Fails (exit 1) when:
  1. Generated art is stale: static/icons/ink.svg or layouts/partials/art/*.html differ from what tools/gen_ink.py
-    makes from art/icons/*.py and art/spots/*.py (fix: python3 tools/gen_ink.py).
+    makes from art/icons/*.py, art/spots/*.py and art/pages/*.py (page pictures, layouts/partials/page-art/) (fix: python3 tools/gen_ink.py).
  2. An art file breaks the house rules: every icon symbol and spot illustration has a viewBox, draws in
     currentColor, colours its washes with variables (var(--icon-wash...) in icons, var(--wash-<tone>) in spots), has
     no hard-coded colour (hex, rgb(), hsl() or a named colour; colours live only in static/css/art.css), no <text>,
     and fits its size budget (icon symbol <= 2.5 KB, spot <svg> <= 14 KB). The 63 original icon ids all exist.
+    Page pictures (layouts/partials/page-art/) follow the spot rules, and every page on the resource hero has one.
  3. A reference does not resolve: every literal name passed to partial "icon.html" (or an emoji it maps) in
     layouts/, every `art_icon:` in content/, every plain-word `icon` value in hugo.toml is a sprite id (data/*.yaml
     icon words belong to their own systems, e.g. the worksheet generator); every literal partial "art.html" (dict "name" "...") has layouts/partials/art/<name>.html.
@@ -37,6 +38,7 @@ import gen_ink  # noqa: E402
 
 SPRITE = os.path.join(ROOT, "static", "icons", "ink.svg")
 SPOT_DIR = os.path.join(ROOT, "layouts", "partials", "art")
+PAGE_DIR = os.path.join(ROOT, "layouts", "partials", "page-art")
 BASELINE = os.path.join(ROOT, "tools", "check_art_baseline.yaml")
 ICON_BUDGET = int(2.5 * 1024)
 SPOT_BUDGET = 14 * 1024
@@ -91,7 +93,7 @@ def check_art_files():
             errs.append("static/icons/ink.svg: icon id %r is missing (layouts use it)" % i)
     for i, s in syms:
         errs += check_svg("icon %s" % i, s, "icon")
-    for f in sorted(glob.glob(os.path.join(SPOT_DIR, "*.html"))):
+    for f in sorted(glob.glob(os.path.join(SPOT_DIR, "*.html")) + glob.glob(os.path.join(PAGE_DIR, "*.html"))):
         t = _read(f)
         m = re.search(r"<svg\b.*</svg>", t, re.S)
         if not m:
@@ -99,6 +101,25 @@ def check_art_files():
             continue
         errs += check_svg(rel(f), m.group(0), "spot")
     return errs, set(ids)
+
+
+def check_page_art():
+    """Every resource page that opens on the shared resource hero has its own picture (art/pages/), so two pages never
+    show the same one. Pages with a summary card draw their own hero, and games are the game."""
+    errs = []
+    have = {os.path.basename(f)[:-5] for f in glob.glob(os.path.join(PAGE_DIR, "*.html"))}
+    need = set()
+    for f in glob.glob(os.path.join(ROOT, "content", "resources", "*.md")):
+        slug, t = os.path.basename(f)[:-3], _read(f)
+        front = t.split("\n---", 1)[0]
+        if slug == "_index" or re.search(r"^(summary_card:|layout:\s*[\"']?game\b)", front, re.M):
+            continue
+        need.add(slug)
+    for s in sorted(need - have):
+        errs.append("content/resources/%s.md: no picture of its own (draw one in art/pages/, then python3 tools/gen_ink.py --only pages)" % s)
+    for s in sorted(have - need):
+        errs.append("layouts/partials/page-art/%s.html: no page on the resource hero uses it" % s)
+    return errs
 
 
 def check_css_braces():
@@ -256,6 +277,7 @@ def main(argv):
     art_errs, ids = check_art_files()
     errs += art_errs
     errs += check_css_braces()
+    errs += check_page_art()
     errs += check_references(ids)
     errs += check_full_sprite_links()
     counts, base = emoji_counts(), read_baseline()
