@@ -8,11 +8,11 @@
 .psx-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
 .psx-c{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;padding:18px 20px;border:1.5px solid var(--border);border-radius:16px;background:var(--surface-card);color:var(--ink)!important;text-decoration:none!important;transition:transform .16s,box-shadow .16s}
 .psx-c:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(30,20,60,.14)}.psx-c:focus-visible{outline:3px solid #7B3FBF;outline-offset:3px}
-.psx-f{position:relative;height:158px}.psx-f img{position:absolute;width:88px;height:auto;aspect-ratio:620/877;border:1.2px solid #9AA8AE;border-radius:3px;background:#fff;left:calc(var(--i)*19px);top:calc(12px + var(--i)*3px);transform:rotate(calc((var(--i) - 1.5)*5deg));transition:transform .2s}
-.psx-c:hover .psx-f img{transform:rotate(calc((var(--i) - 1.5)*8deg)) translateY(-3px)}
+.psx-f{position:relative;height:158px}.psx-f img{position:absolute;width:88px;height:auto;aspect-ratio:620/877;border:1.2px solid #9AA8AE;border-radius:3px;background:#fff;left:calc(var(--i)*57px/(var(--n) - 1));top:calc(12px + var(--i)*3px);transform:rotate(calc((var(--i)/(var(--n) - 1) - .5)*15deg));transition:transform .2s}
+.psx-c:hover .psx-f img{transform:rotate(calc((var(--i)/(var(--n) - 1) - .5)*24deg)) translateY(-3px)}
 .psx-c b{display:block;font:700 1.3rem/1.2 'Fraunces','Fraunces Fallback',serif}.psx-c small{display:block;margin:4px 0 10px;font-size:.95rem;line-height:1.4;color:var(--ink-light)}
 .psx-l{display:flex;gap:6px}.psx-l i{display:grid;place-items:center;width:27px;height:27px;border-radius:7px;color:#fff;font:700 .95rem/1 'Atkinson Hyperlegible',sans-serif;background:var(--c)}
-@media (max-width:700px){.psx{padding:0 18px}.psx-c{grid-template-columns:128px minmax(0,1fr);gap:12px;padding:14px}.psx-f img{width:76px;left:calc(var(--i)*15px)}}
+@media (max-width:700px){.psx{padding:0 18px}.psx-c{grid-template-columns:128px minmax(0,1fr);gap:12px;padding:14px}.psx-f img{width:76px;left:calc(var(--i)*45px/(var(--n) - 1))}}
 @media (prefers-reduced-motion:reduce){.psx-c,.psx-f img{transition:none}}
 </style>
 {{- $col := dict "A" "#1F6FB2" "B" "#2E7A4C" "C" "#B4570C" "D" "#A6155B" }}
@@ -22,7 +22,7 @@
   <div class="psx-g">
     {{- range $k, $s := site.Data.papers.sets }}{{ if ne $k $skip }}
     <a class="psx-c" href="{{ $s.url }}">
-      <span class="psx-f" aria-hidden="true">{{ range $i, $p := $s.papers }}<img src="/img/papers/pages/{{ $p.slug }}-1.webp" alt="" width="88" height="124" loading="lazy" decoding="async" style="--i:{{ $i }}">{{ end }}</span>
+      <span class="psx-f" aria-hidden="true" style="--n:{{ len $s.papers }}">{{ range $i, $p := $s.papers }}<img src="/img/papers/pages/{{ $p.slug }}-1.webp" alt="" width="88" height="124" loading="lazy" decoding="async" style="--i:{{ $i }}">{{ end }}</span>
       <span><b>{{ $s.title }}</b><small>MYP {{ if eq $s.subject "math" }}Mathematics{{ else }}Sciences{{ end }}, {{ $s.grades }}</small><span class="psx-l">{{ range $s.papers }}<i style="--c:{{ index $col .criterion }}">{{ .criterion }}</i>{{ end }}</span></span>
     </a>
     {{- end }}{{ end }}

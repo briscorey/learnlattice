@@ -65,11 +65,20 @@ html.dark .lab{--lab-well:#0b1424;--lab-glass:#8cbdeb;--c1:#8CBDEB}
 .lab-bench .lcd-text{fill:#9ff5c1;font-family:ui-monospace,Menlo,monospace;font-size:22px;font-weight:700}
 html.dark .lab-bench .metal{fill:#7b8490}
 /* lab pages */
-.labs-hero{max-width:1180px;margin:0 auto;padding:28px 20px 8px}
-.labs-hero h1{font-size:clamp(1.6rem,3vw,2.2rem);margin:6px 0 8px}
-.labs-hero p{max-width:760px;color:var(--ink-muted);line-height:1.6}
-.labs-main{max-width:1180px;margin:0 auto;padding:8px 20px 40px;display:grid;gap:22px}
-.labs-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+/* The experiment comes first: a slim title with the question, then the bench on the first screen. */
+.labs-hero{max-width:1180px;margin:0 auto;padding:14px 20px 4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:center}
+.lh-top{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.lh-back{display:inline-flex;align-items:center;min-height:28px;font-size:.85rem;font-weight:700;color:var(--teal)}
+.labs-hero h1{grid-column:1;font-size:clamp(1.5rem,2.6vw,2.05rem);line-height:1.15;margin:0}
+.labs-hero .lh-q{grid-column:1;margin:0;color:var(--ink-muted);font-size:1.02rem;line-height:1.4}
+.lh-go{grid-column:2;grid-row:2/4;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;max-width:620px}
+.lh-go .ks{gap:8px}html:not(.no-js) .lh-go .ks[hidden]{display:flex;visibility:hidden}.lh-go .ks .ks-b{border-radius:999px;border-color:var(--border);background:var(--surface-card,#fff);box-shadow:none;font-size:.92rem}
+.lh-pill{display:inline-flex;align-items:center;gap:7px;min-height:44px;box-sizing:border-box;padding:4px 14px;border-radius:999px;border:1.5px solid var(--border);background:var(--surface-card,#fff);color:var(--ink);font-weight:700;font-size:.92rem;text-decoration:none}
+.lh-pill:hover{border-color:var(--teal);color:var(--teal)}.lh-pill:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.lh-pill svg{width:19px;height:19px}
+#explore,#eal-support{scroll-margin-top:84px}
+.labs-main{max-width:1180px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:22px}
+.labs-meta{display:flex;flex-wrap:wrap;gap:6px}
 .labs-meta span{font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:6px;background:var(--teal-wash);color:var(--teal)}
 .labs-brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .labs-brief section{background:var(--surface-card);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
@@ -190,6 +199,14 @@ html.dark .lab-btn-rec{background:transparent;border-color:#F5A36B}html.dark .la
 .lab-results{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .lab-graph{order:-1}
 .lab-table tbody tr:nth-child(even){background:var(--lab-well)}
+/* one column: the bench, then Start straight under it, the settings, the zoomed-in view, the results */
+@media (max-width:860px){.lab-top{display:contents}.lab-bench{order:1}.lab-bar{order:2}.lab-controls{order:3}.lab-particles{order:4}.lab-results{order:5}.lab-note{order:6}
+ .labs-hero{grid-template-columns:minmax(0,1fr);padding-top:10px}.lh-go{grid-column:1;grid-row:auto;justify-content:flex-start;max-width:none;margin-top:6px}}
+@media (max-width:1100px) and (min-width:861px){.lh-go{max-width:400px}}
+@media (max-width:600px){.lh-go .ks{width:100%;flex-wrap:nowrap}.lh-go .ks .ks-b,.lh-pill{padding:4px 12px;font-size:.88rem;gap:6px}.labs-hero{padding-left:16px;padding-right:16px}.labs-hero .labs-meta{display:none}.labs-main{padding-left:12px;padding-right:12px}.lab{gap:10px}.lab-bench{padding:8px}.lab-tiles{margin-top:8px;gap:6px}.lab-tile{flex:1 1 90px;padding:6px 8px 6px 13px}
+ .lab-bar{padding:8px;gap:6px}.lab-bar .lab-btn-go{padding-left:18px;padding-right:18px}}
+/* the few moments before the lab script arrives: an empty bench, not a blank page */
+[data-lab]:empty{border-radius:12px;background:linear-gradient(var(--border,#d5e5e0),var(--border,#d5e5e0)) 0 460px/100% 12px no-repeat,repeating-linear-gradient(0deg,transparent 0 27px,rgba(120,150,180,.12) 27px 28px),repeating-linear-gradient(90deg,transparent 0 55px,rgba(120,150,180,.12) 55px 56px);background-size:100% 12px,100% 460px,100% 460px;background-repeat:no-repeat}
 /* full screen for projectors */
 .labs-main:fullscreen{background:var(--surface,#fffaf2);overflow:auto;padding:24px 32px;max-width:none}
 html.dark .labs-main:fullscreen{background:#0b1220}

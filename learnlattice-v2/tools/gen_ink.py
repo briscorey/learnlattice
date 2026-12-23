@@ -474,6 +474,13 @@ def _stroke_d(pts, closed, corners, noise, shift, step, trim=(0.0, 1.0), over=(0
     return "".join(d) if not closed_out else "".join(d) + "Z"
 
 
+def _var(k, v):
+    """A move's setting as a CSS value: x, y in units, r in degrees, dl and du in seconds, c a wash tone."""
+    if k == "c":
+        return "var(--wash-%s)" % v
+    return (_fmt(v) if isinstance(v, (int, float)) else v) + {"x": "px", "x2": "px", "y": "px", "r": "deg", "dl": "s", "du": "s"}.get(k, "")
+
+
 class Canvas:
     def __init__(self, name, kind, w, h, seed=None):
         self.name, self.kind, self.w, self.h = name, kind, w, h
@@ -499,12 +506,12 @@ class Canvas:
             self.layers.append((self._group, order, key, d))
 
     class _G:
-        def __init__(self, c, cls, origin):
-            self.c, self.cls, self.origin = c, cls, origin
+        def __init__(self, c, cls, origin, style="", uid=0):
+            self.c, self.key = c, (cls, origin, style, uid)
 
         def __enter__(self):
             self.prev = self.c._group
-            self.c._group = (self.cls, self.origin)
+            self.c._group = self.key
 
         def __exit__(self, *a):
             self.c._group = self.prev
@@ -513,6 +520,19 @@ class Canvas:
         """Idle animation group: art-float, art-sway, art-bubble, art-orbit, art-blink, art-pulse.
         origin=(x, y) sets the transform origin (viewBox units) for sway/orbit."""
         return Canvas._G(self, cls, origin)
+
+    def move(self, kind, at=None, **v):
+        """Page pictures only: a part that shows the idea once the picture has drawn itself. The motion is in
+        layouts/partials/page-art-motion.html. Whatever you draw is the part's final place, so a still picture is right.
+          "from"   comes in from x=, y= (units), r= (deg), s=, sx=, sy= (scale), o= (opacity)
+          "to"     goes from x= to x2= and stays there
+          "swing"  swings from its place to r= and back, n half-swings       "spin"   turns r= degrees into its place
+          "beat"   pulses to scale s=, n times                               "pluck"  vibrates up and down, n times
+          "trace"  its lines are drawn slowly                                "turn"   its washes start as colour c=
+        at=(x, y) is the point it turns or grows from; dl= wait and du= length in seconds; e= CSS easing."""
+        st = "".join(";--%s:%s" % (k, _var(k, v[k])) for k in sorted(v))
+        self._moves = getattr(self, "_moves", 0) + 1
+        return Canvas._G(self, "mv mv-" + kind, at, st, self._moves)
 
     # ---- layers
     def ink(self, shape, w="main", passes=None, jitter=None):
@@ -655,10 +675,10 @@ class Canvas:
             if l[0] is not None and l[0] not in groups:
                 groups.append(l[0])
         for g in groups:
-            cls, origin = g
-            style = ""
-            if origin:
-                style = ' style="transform-origin:%spx %spx"' % (_fmt(origin[0]), _fmt(origin[1]))
+            cls, origin, extra, _ = g
+            style = ("transform-origin:%spx %spx" % (_fmt(origin[0]), _fmt(origin[1])) if origin else "") + extra
+            if style:
+                style = ' style="%s"' % style.lstrip(";")
             out.append('<g class="%s"%s>%s</g>' % (cls, style, "".join(self._paint([l for l in self.layers if l[0] == g]))))
         return "".join(out)
 
