@@ -188,3 +188,12 @@ html.dark .lh-teach-card.t2,html.dark .lh-teach-card.t3{background:var(--lh-card
 .lh-search .ink-icon{width:22px;height:22px}
 .lh-teach li .ink-icon{width:1.45em;height:1.45em;margin:-.2em .2em 0 0;--icon-accent:var(--chem)}
 .lh-teach-card b .ink-icon{width:1.1em;height:1.1em;--icon-accent:#C0186A}
+
+/* Dec 2026: 12 labs first, and two small cards side by side on a phone */
+.lh-more{margin:26px 0 0;text-align:center}.lh-more[hidden]{display:none}.lh-more .lh-btn{border:0;font-family:inherit;cursor:pointer}
+@media (max-width:560px){
+  .lh-hero h1{font-size:34px;margin-bottom:10px}.lh-lead{font-size:17px;line-height:1.5;margin-bottom:16px}.lh-stats{display:none}
+  .lh-how{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lh-how li{padding:12px 10px 10px 50px;align-content:center;min-height:60px}.lh-how li>span:last-child{display:none}.lh-how-i{left:7px;top:10px}.lh-how b{font-size:15.5px;line-height:1.2}
+  .lh-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lh-card{border-radius:16px}.lh-body{padding:10px 12px 12px;gap:6px}.lh-body h3{font-size:17px;overflow-wrap:break-word}
+  .lh-q,.lh-foot,.lh-play,.lh-grade{display:none}
+}

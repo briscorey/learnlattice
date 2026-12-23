@@ -137,7 +137,7 @@ and, when `criteria_framework` is not `myp-2014`, replace the "Criterion X" tag 
 
 Both render as a small "Course" badge in At a Glance (`partials/resources/glance-g10.html`) and add `tier` /
 `course` (the display label) to the dict from `partials/browse/item.html`, only when set. The browse JSON index
-lists its fields explicitly, so exposing a tier filter there needs a field in `browse/index.html` and `browse.js`.
+lists its fields explicitly, so exposing a tier filter there needs a field in `layouts/index.json` and `static/js/find.js`.
 
 ## 5. Exam practice
 

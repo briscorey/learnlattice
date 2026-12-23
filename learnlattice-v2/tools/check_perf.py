@@ -29,8 +29,8 @@ Fails (exit 1) when a change makes pages slower in a way we have already fixed o
  9. Listing pages (LISTING_PAGES: grade, subject, tag and other term pages...) list many resources, so
     they grow with the library. Past LISTING_WARN (85%) of their HTML budget a note names the page and its size;
     -v prints the headroom of the fullest ones. Keep their size independent of the number of resources: render a
-    fixed number of cards and load the rest on demand (static/js/browse.js with its JSON index,
-    maths/browser.html "limit", the caps in layouts/year-levels/term.html).
+    fixed number of cards and plain links for the rest (partials/find/panel.html draws cards from /index.json,
+    see layouts/year-levels/term.html).
 10. No Google Fonts anywhere in the build: no file (HTML, CSS, JS, JSON, XML, text) may mention
     fonts.googleapis.com or fonts.gstatic.com, including @import and pages copied from static/ (games,
     interactives). Every font is self-hosted from /fonts/ (static/css/fonts.css), so no player's IP address

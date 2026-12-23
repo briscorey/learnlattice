@@ -63,7 +63,7 @@
 
   <p class="lh-count" aria-live="polite"><b id="lh-n">{{ len $labs }}</b> labs</p>
 
-  <div class="lh-grid">
+  <div class="lh-grid" id="lh-list">
     {{ range $labs }}
     {{ $topic := .Params.topic | default "" }}
     {{ $subj := "physics" }}{{ range $subjects }}{{ if hasPrefix (lower $topic) .key }}{{ $subj = .key }}{{ end }}{{ end }}
@@ -89,6 +89,8 @@
     </a>
     {{ end }}
   </div>
+  {{- /* the first 12, then a button; every card is in the page, and without JavaScript all of them show */}}
+  <p class="lh-more" hidden><button type="button" class="lh-btn lh-btn-go" id="lh-all">Show all {{ len $labs }} labs</button></p>
   <p class="lh-empty" hidden>No lab matches that yet. <button type="button" id="lh-reset">Show all labs</button></p>
 </section>
 {{ partial "orn.html" (dict "name" "rule-dots" "page" .) }}
@@ -142,16 +144,16 @@
   var chips=[].slice.call(document.querySelectorAll('.lh-chip'));
   var gchips=[].slice.call(document.querySelectorAll('.lh-gchip'));
   var q=document.getElementById('lh-q'), n=document.getElementById('lh-n'), empty=document.querySelector('.lh-empty');
-  var state={subject:'all',grade:'',text:''};
+  var state={subject:'all',grade:'',text:''}, CAP=12, all=false, more=document.querySelector('.lh-more');
   function apply(){
-    var shown=0;
+    var shown=0, cap=!all&&state.subject==='all'&&!state.grade&&!state.text;
     cards.forEach(function(c){
       var ok=(state.subject==='all'||c.dataset.subject===state.subject)
         &&(!state.grade||c.dataset.grades.split('|').indexOf(state.grade)>-1)
         &&(!state.text||c.dataset.text.indexOf(state.text)>-1);
-      c.hidden=!ok; if(ok) shown++;
+      if(ok) shown++; c.hidden=!ok||(cap&&shown>CAP);
     });
-    n.textContent=shown; empty.hidden=shown>0;
+    n.textContent=shown; empty.hidden=shown>0; more.hidden=!cap||shown<=CAP;
     chips.forEach(function(b){var on=b.dataset.subject===state.subject;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on);});
     gchips.forEach(function(b){var on=b.dataset.grade===state.grade;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on);});
   }
@@ -162,6 +164,8 @@
   gchips.forEach(function(b){b.addEventListener('click',function(){state.grade=state.grade===b.dataset.grade?'':b.dataset.grade;apply();});});
   q.addEventListener('input',function(){state.text=q.value.trim().toLowerCase();apply();});
   document.getElementById('lh-reset').addEventListener('click',function(){state={subject:'all',grade:'',text:''};q.value='';apply();});
+  document.getElementById('lh-all').addEventListener('click',function(){all=true;apply();cards[CAP].focus();});
+  apply();
   function fromHash(){
     var h=location.hash.slice(1);
     if(['chemistry','biology','physics','earth'].indexOf(h)>-1){

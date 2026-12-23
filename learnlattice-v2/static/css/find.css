@@ -38,3 +38,8 @@ html.dark .fd-shelf { background: color-mix(in srgb, #FBE896 9%, var(--card)); }
 .fd-shelf li button { align-self: flex-start; min-height: 40px; padding: 0 6px; border: 0; background: none; color: var(--ink); font: 700 14px/1 'Atkinson Hyperlegible', sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .fd-shelf li button:focus-visible { outline: 3px solid var(--acc); outline-offset: 1px; }
 .fd-shelf .fd-shelf-n { margin: 12px 0 0; color: var(--muted); font-size: 15px; } .fd-shelf-e[hidden] { display: none; }
 @media (max-width: 1000px) { .fd-shelf ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 640px) { .fd-shelf ul { grid-template-columns: minmax(0, 1fr); } }
+/* grade pages (layouts/year-levels/term.html) */
+.fd--grade .fd-row a.sp-f[aria-current] { background: var(--acc); border-color: var(--acc); color: var(--on-t); }
+.gl-lists { margin: 30px 0 36px; } .gl-lists > h2 { margin: 0 0 12px; font-size: 25px; }
+.gl-g { --k: var(--alg); margin-top: 8px; border-left: 7px solid var(--k); border-radius: 12px; scroll-margin-top: 84px; } .gl-g--biology, .gl-g--ecology { --k: var(--geo); } .gl-g--chemistry { --k: var(--stat); } .gl-g--physics { --k: var(--num); } .gl-g--earth-science, .gl-g--space-science { --k: var(--frac); } .gl-g--science { --k: var(--sk); } .gl-g--tools { --k: var(--acc); }
+.gl-g summary { gap: 10px; font-size: 18px; } .gl-g summary::before { margin-right: 0; color: var(--k); } .gl-g summary i { margin-left: auto; min-width: 40px; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--k) 16%, transparent); font-style: normal; font-size: 15px; text-align: center; } .gl-g .ink-icon { width: 26px; height: 26px; }

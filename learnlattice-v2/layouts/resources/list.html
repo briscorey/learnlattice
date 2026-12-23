@@ -8,16 +8,6 @@
 {{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/find.css") }}{{ end }}
 {{ define "main" }}
 {{- $all := partialCached "resources-live.html" site "live" -}}
-{{- $needs := slice
-  (dict "k" "teach" "l" "Teach a lesson" "i" "magnifier" "u" "/year-levels/")
-  (dict "k" "lab" "l" "Run a virtual lab" "i" "beaker" "u" "/labs/")
-  (dict "k" "practise" "l" "Give practice" "i" "worksheet" "u" "/worksheets/")
-  (dict "k" "assess" "l" "Assess" "i" "clipboard" "u" "/assessment/")
-  (dict "k" "eal" "l" "Support EAL students" "i" "globe-language" "u" "/eal/") -}}
-{{- $subs := slice
-  (dict "k" "Mathematics" "l" "Maths" "u" "/subjects/mathematics/") (dict "k" "Biology" "l" "Biology" "u" "/subjects/biology/")
-  (dict "k" "Chemistry" "l" "Chemistry" "u" "/subjects/chemistry/") (dict "k" "Physics" "l" "Physics" "u" "/subjects/physics/")
-  (dict "k" "Earth and space" "l" "Earth and space" "u" "/subjects/earth-science/") (dict "k" "Science" "l" "All science" "u" "/subjects/science/") -}}
 <div class="sp fd" data-fd data-src="{{ partialCached "asset.html" "/js/search.js" "/js/search.js" }}">
 <div class="sp-hero">
   <div class="sp-hero-copy">
@@ -27,33 +17,7 @@
   </div>
   <span class="sp-hero-art">{{ partial "art-use.html" (dict "name" "search-empty" "page" .) }}</span>
 </div>
-<section class="sp-find" aria-labelledby="fd-h">
-  <h2 class="sr-only" id="fd-h">Search and filter</h2>
-  <form class="sp-search" action="/resources/" method="get" role="search" data-fd-form>
-    <label class="sr-only" for="fd-q">Search every resource</label>
-    <svg class="sp-glass" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-    <input id="fd-q" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="fractions, cells, lab report…" data-fd-q>
-    <button type="button" class="sp-clear" data-fd-clear hidden>Clear</button>
-  </form>
-  <div class="fd-row" role="group" aria-labelledby="fd-l1"><span class="sp-fl" id="fd-l1">Subject</span>
-    {{- range $subs }}<a class="sp-f" href="{{ .u }}" data-fd-f="subject" data-v="{{ .k }}">{{ .l }}<i></i></a>{{ end }}</div>
-  <div class="fd-row" role="group" aria-labelledby="fd-l2"><span class="sp-fl" id="fd-l2">Grade</span>
-    {{- range partial "grades/list.html" "live" }}<a class="sp-f" href="/year-levels/{{ .slug }}/" data-fd-f="grade" data-v="{{ .num }}">{{ .label }}<i></i></a>{{ end }}</div>
-  <div class="fd-row" role="group" aria-labelledby="fd-l3"><span class="sp-fl" id="fd-l3">I want to</span>
-    {{- range $needs }}<a class="sp-f fd-need fd-need--{{ .k }}" href="{{ .u }}" data-fd-f="need" data-v="{{ .k }}">{{ partial "icon.html" .i }}{{ .l }}<i></i></a>{{ end }}</div>
-  <details class="sp-moref" data-fd-more hidden><summary>More filters</summary>
-    <div class="fd-row" role="group" aria-label="MYP criterion"><span class="sp-fl" aria-hidden="true">Criterion</span>
-      {{- range slice "A" "B" "C" "D" }}<a class="sp-f" href="/assessment/criterion-{{ lower . }}/" data-fd-f="crit" data-v="{{ . }}">Criterion {{ . }}<i></i></a>{{ end }}</div>
-    <div class="fd-row sp-fgroup--types" role="group" aria-label="Type of resource" data-fd-types><span class="sp-fl" aria-hidden="true">Type</span></div>
-  </details>
-  <div class="sp-statusrow"><p class="sp-status" role="status" data-fd-status></p><button type="button" class="sp-reset" data-fd-reset hidden>Start again</button></div>
-  <button type="button" class="fd-see" data-fd-see hidden></button>
-</section>
-<section class="fd-results" aria-labelledby="fd-rh" data-fd-results hidden>
-  <h2 class="sr-only" id="fd-rh">Results</h2>
-  <div class="fd-grid" data-fd-grid></div>
-  <button type="button" class="sp-more fd-moreb" data-fd-showmore hidden></button>
-</section>
+{{ partial "find/panel.html" (dict "page" .) }}
 <section class="fd-shelf" id="my-shelf" aria-labelledby="fd-sh" data-fd-shelf hidden>
   <h2 id="fd-sh" tabindex="-1">My shelf</h2>
   <p class="fd-shelf-e" data-fd-shelf-empty>Nothing here yet. Open a lab, task or worksheet and press <b>Save to my shelf</b>.</p>

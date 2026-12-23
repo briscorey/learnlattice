@@ -152,24 +152,7 @@ html.dark .eh-lang-btn[aria-pressed="true"]{color:#141c26}
 .eh-tool .eh-lang{margin-top:12px;box-shadow:none}
 
 /* ── Unit cards ────────────────────────────────── */
-.eh-units{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
-.eh-unit{--uw:color-mix(in srgb,var(--uc) 13%,transparent);display:flex;flex-direction:column;background:var(--eh-card);border-radius:22px;border:1px solid var(--eh-line);
-  border-top:8px solid var(--uc);padding:18px 20px 18px;box-shadow:0 6px 20px rgba(31,42,46,.06);transition:transform .2s,box-shadow .2s}
-.eh-unit:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(31,42,46,.12)}
-html.dark .eh-unit{--uc2:color-mix(in srgb,var(--uc) 55%,#fff)}
-.eh-unit-band{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.eh-unit-icon{width:54px;height:54px;border-radius:16px;background:var(--uw);color:var(--uc);display:flex;align-items:center;justify-content:center}
-html.dark .eh-unit-icon,html.dark .eh-unit h3 a,html.dark .eh-unit-go{color:var(--uc2)}
-.eh-unit-meta{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
-.eh-unit h3{font-size:22px;line-height:1.15;margin-bottom:6px}
-.eh-unit h3 a{text-decoration:none;color:var(--eh-ink)}
-.eh-unit h3 a:hover{color:var(--uc)}
-.eh-unit-sum{font-size:14.5px;line-height:1.5;color:var(--eh-muted)}
-.eh-unit-big{margin-top:10px!important;font-size:13.5px;line-height:1.45;padding:9px 12px;border-radius:12px;background:var(--uw)}
-.eh-unit-big span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--uc);margin-bottom:2px}
-html.dark .eh-unit-big span{color:var(--uc2)}
-.eh-unit-words{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.eh-unit-words li{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:12px;border:1.5px solid var(--eh-line);background:var(--eh-soft);min-width:0}
+
 .eh-w-pic{width:30px;height:30px;flex-shrink:0;display:flex;--eal-pic-bg:var(--eh-soft)}
 .eh-w-pic svg{width:100%;height:100%}
 .eh-w-txt{display:flex;flex-direction:column;min-width:0;flex:1}
@@ -179,17 +162,6 @@ html.dark .eh-unit-big span{color:var(--uc2)}
 [data-eh-lang="ko"] .eh-gl[data-l="ko"],[data-eh-lang="ja"] .eh-gl[data-l="ja"]{display:block}
 .eh-say{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:none;background:var(--eh-card);color:var(--eh-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .eh-say:hover{color:var(--uc,var(--c2));background:var(--uw,var(--c2w))}
-.eh-unit-count{margin-top:10px!important;font-size:12.5px;color:var(--eh-muted)}
-.eh-unit-foot{margin-top:auto;padding-top:14px}
-.eh-unit-go,.eh-unit-soon{display:inline-flex;font-weight:700;font-size:14.5px;padding:10px 16px;border-radius:999px;text-decoration:none}
-.eh-unit-go{background:var(--uc);color:#fff!important}
-html.dark .eh-unit-go{background:var(--uw)}
-.eh-unit-go::after{content:" →";white-space:pre}
-.eh-unit-soon{background:var(--eh-soft);color:var(--eh-muted);border:1.5px dashed var(--eh-line)}
-.eh-unit-links{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed var(--eh-line);display:flex;flex-direction:column;gap:5px}
-.eh-unit-links a{font-size:13.5px;color:var(--eh-muted);text-decoration:none}
-.eh-unit-links a::before{content:"↗ ";color:var(--uc)}
-.eh-unit-links a:hover{color:var(--uc);text-decoration:underline}
 
 /* ── Tools ─────────────────────────────────────── */
 .eh-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -597,12 +569,12 @@ html.dark .eh-model .an{background:#1F2A2E}
   .eh-hero h1{font-size:26pt}
   .eh-kicker{background:#1F2A2E!important}
   .eh-sec{margin-top:8mm}
-  .eh-unit,.eh-role,.eh-pr,.eh-tool,.eh-card,.eh-cj,.eh-timeline li,.eh-wtype,.eh-as-col,.eh-pcard,.eh-faq details,.go-frayer,.go-wordmap,.go-seq li,.go-cer-r,.eh-model,.eh-notes,.eh-try,.eh-table-wrap tr{break-inside:avoid}
+.eh-role,.eh-pr,.eh-tool,.eh-card,.eh-cj,.eh-timeline li,.eh-wtype,.eh-as-col,.eh-pcard,.eh-faq details,.go-frayer,.go-wordmap,.go-seq li,.go-cer-r,.eh-model,.eh-notes,.eh-try,.eh-table-wrap tr{break-inside:avoid}
   .eh-faq details{display:block}
   .eh-faq details>p{display:block!important}
   .eh-cite{text-decoration:none}
   .eh-sources a::after{content:" (" attr(href) ")";font-size:8pt;word-break:break-all;color:#555}
-  .eh-unit:hover,.eh-tool:hover{transform:none}
+.eh-tool:hover{transform:none}
   .eh-table{min-width:0;font-size:9.5pt}
   .eh-table-wrap{overflow:visible}
   .eh-roles,.eh-promise,.eh-principles{grid-template-columns:1fr 1fr}
@@ -651,3 +623,28 @@ html.dark .eh-model .an{background:#1F2A2E}
 /* write-in tick boxes on the printable planner and organisers (were the character U+2610) */
 .tick-box{display:inline-block;width:.85em;height:.85em;border:1.5px solid currentColor;border-radius:2px;vertical-align:-.1em;margin-right:.15em}
 .eh-pl-n .ink-icon{width:18px;height:18px;vertical-align:-3px;color:#fff;--icon-wash-o:.35}
+
+/* Dec 2026: the EAL hub is short. Small unit cards, steps and evidence closed until asked for */
+.eh-sec--first{margin-top:40px}
+.eh-us{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.eh-us li{display:grid}
+.eh-u{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px;align-items:center;align-content:center;min-height:84px;padding:14px 16px;border-radius:18px;background:linear-gradient(150deg,color-mix(in srgb,var(--uc) 14%,var(--eh-card)),var(--eh-card) 75%);border:1.5px solid color-mix(in srgb,var(--uc) 40%,transparent);border-top:6px solid var(--uc);color:var(--eh-ink);text-decoration:none;transition:transform .2s}
+.eh-u:hover{transform:translateY(-3px)}.eh-u:hover b{text-decoration:underline;text-underline-offset:3px}
+.eh-u:focus-visible,.eh-rsteps summary:focus-visible,.eh-why>summary:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
+.eh-u-ic{grid-row:1/3;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--uc) 16%,var(--eh-card));color:var(--uc)}.eh-u-ic .ink-icon{width:32px;height:32px}
+html.dark .eh-u-ic{color:color-mix(in srgb,var(--uc) 55%,#fff)}
+.eh-u b{align-self:end;font:700 18px/1.2 'Fraunces','Fraunces Fallback',serif}.eh-u-m{align-self:start;margin-top:4px;font-size:14px;color:var(--eh-muted)}
+.eh-rsteps{flex:1;margin:0 22px 10px}.eh-rsteps summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--eh-ink)}.eh-rsteps .eh-steps-mini{padding:8px 0 0}
+.eh-role-head{margin-bottom:8px}
+.eh-why{padding:0 22px;background:var(--eh-card);border:1.5px solid var(--eh-line);border-left:8px solid var(--c2);border-radius:18px}.eh-why[open]{padding-bottom:22px}
+.eh-why>summary{min-height:64px;display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}.eh-why>summary::-webkit-details-marker{display:none}.eh-why>summary h2{font-size:22px;margin:0}.eh-why>summary::after{content:"+";margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;background:var(--c2w);color:var(--c2);text-align:center;font:700 21px/30px sans-serif}.eh-why[open]>summary::after{content:"−"}
+.eh-src-h{margin:26px 0 12px!important;font-size:20px}
+@media (max-width:1000px){.eh-us{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:680px){
+  .eh-us{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.eh-u{grid-template-columns:minmax(0,1fr);row-gap:6px;padding:12px;align-content:start}.eh-u-ic{grid-row:auto;width:42px;height:42px}.eh-u b{align-self:start;font-size:16.5px;overflow-wrap:break-word}.eh-u-m{margin-top:0}
+  .eh-hero:not(.eh-hero-slim) .eh-hero-art{display:none}.eh-hero .eh-stats{display:none}
+  .eh-promise{gap:10px}.eh-pcard{padding:14px 16px 12px 56px}.eh-pcard p{display:none}.eh-pcard h2{margin:0}
+  .eh-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.eh-tool{padding:14px}.eh-tool>p{display:none}.eh-tool h3{font-size:16.5px}.eh-tool.t4{grid-column:1/-1}
+}
+.eh-tools{grid-auto-flow:dense}
+.eh-rsteps summary::before{content:"+";flex:none;width:26px;height:26px;margin-right:10px;border-radius:50%;background:var(--rw);color:var(--rc);text-align:center;font:700 19px/26px sans-serif}.eh-rsteps[open] summary::before{content:"−"}

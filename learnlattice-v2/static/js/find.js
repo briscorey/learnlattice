@@ -20,7 +20,8 @@
     return it.subjects.indexOf(v) > -1;
   }
   function blank() { return { q: '', subject: '', grade: '', need: '', crit: '', type: '' }; }
-  function on(s) { return !!(s.q || KEYS.some(function (k) { return s[k]; })); }
+  /* lock: a grade page's own grade. It is always on, so it is no filter of the reader's and stays out of the address */
+  function on(s, lock) { return !!(s.q || KEYS.some(function (k) { return s[k] && !(lock && k === 'grade'); })); }
   /* also reads old links: ?grade=Grade+8, ?criterion=B, ?criterion=Criterion+B, ?subject=Space+Science */
   function parse(search) {
     var p = new URLSearchParams(search), s = blank();
@@ -31,9 +32,9 @@
     s.crit = ((p.get('crit') || p.get('criterion') || '').match(/[A-D]$/) || [''])[0];
     return s;
   }
-  function url(s) {
+  function url(s, lock) {
     var p = new URLSearchParams();
-    ['q'].concat(KEYS).forEach(function (k) { if (s[k]) p.set(k, s[k]); });
+    ['q'].concat(KEYS).forEach(function (k) { if (s[k] && !(lock && k === 'grade')) p.set(k, s[k]); });
     var t = p.toString(); return t ? '?' + t : '';
   }
   function pool(items, s, skip) {
@@ -63,9 +64,10 @@
 
   var box = document.querySelector('[data-fd]'), S = root.llSearch;
   if (!box || !S) return;
-  var $ = function (n) { return box.querySelector('[data-fd-' + n + ']'); }, PAGE = 12, shown = PAGE, items = null, failed = false, state = parse(location.search), timer, wait;
+  var $ = function (n) { return box.querySelector('[data-fd-' + n + ']'); }, PAGE = 12, shown = PAGE, items = null, failed = false, LOCK = box.getAttribute('data-grade') || '', state = read(), timer, wait;
   var input = $('q'), grid = $('grid'), status = $('status'), more = $('showmore'), esc = S.esc;
 
+  function read() { var s = parse(location.search); if (LOCK) s.grade = LOCK; return s; }
   function button(k, v, html, cls) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.setAttribute('data-fd-f', k); b.setAttribute('data-v', v); b.setAttribute('aria-pressed', 'false'); b.innerHTML = html; return b; }
   [].forEach.call(box.querySelectorAll('a[data-fd-f]'), function (a) { a.parentNode.replaceChild(button(a.getAttribute('data-fd-f'), a.getAttribute('data-v'), a.innerHTML, a.className), a); });
   $('more').hidden = false; box.classList.add('is-live');
@@ -97,7 +99,7 @@
     $('shelf-list').innerHTML = l.map(function (x) { return '<li><a class="fd-card fd-card--' + (NEED[x.y] || 'more') + '" href="' + esc(x.u) + '">' + S.typeChip({ type: x.y }) + '<b>' + esc(x.t) + '</b></a><button type="button" data-fd-off="' + esc(x.u) + '">Remove<span class="sr-only"> ' + esc(x.t) + '</span></button></li>'; }).join('');
   }
   function draw() {
-    var live = on(state);
+    var live = on(state, LOCK);
     input.value === state.q || document.activeElement === input || (input.value = state.q);
     $('clear').hidden = !state.q; $('reset').hidden = !live; $('results').hidden = !live; $('topics').hidden = live;
     if (state.crit || state.type) $('more').open = true;
@@ -114,22 +116,24 @@
       : '<div class="fd-none"><p><b>Nothing matches yet.</b> Remove a filter, or try a shorter word such as density or fractions.</p><p>Can’t find it? <a href="/about/#contact">Tell me</a> and I’ll see what I can make.</p></div>';
     more.hidden = n <= shown; more.textContent = 'Show ' + Math.min(PAGE, n - shown) + ' more';
   }
-  function set(push) { shown = PAGE; var u = location.pathname + url(state) + (on(state) ? '' : location.hash); try { history[push ? 'pushState' : 'replaceState'](null, '', u); } catch (e) { /* private mode */ } draw(); }
+  function set(push) { shown = PAGE; var u = location.pathname + url(state, LOCK) + (on(state, LOCK) ? '' : location.hash); try { history[push ? 'pushState' : 'replaceState'](null, '', u); } catch (e) { /* private mode */ } draw(); }
 
   box.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-fd-f]');
     if (b) { var k = b.getAttribute('data-fd-f'), v = b.getAttribute('data-v'); state[k] = state[k] === v ? '' : v; set(true); return; }
     var off = e.target.closest('[data-fd-off]');
     if (off) { var K = root.LLKeep; K.write(K.read().filter(function (x) { return x.u !== off.getAttribute('data-fd-off'); })); draw(); $('shelf').hidden = false; $('shelf').querySelector('h2').focus(); return; }
-    if (e.target === $('reset')) { state = blank(); input.value = ''; $('more').open = false; set(true); input.focus(); }
+    if (e.target === $('reset')) { state = blank(); state.grade = LOCK; input.value = ''; $('more').open = false; set(true); input.focus(); }
     if (e.target === $('clear')) { state.q = ''; input.value = ''; set(false); input.focus(); }
     if (e.target === $('see')) $('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     if (e.target === more) { var from = shown; shown += PAGE; draw(); var c = grid.children[from]; if (c) c.focus(); }
   });
   input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { state.q = input.value.trim(); set(false); }, 150); });
   $('form').addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(timer); state.q = input.value.trim(); set(false); });
-  root.addEventListener('hashchange', draw); root.addEventListener('pageshow', function (e) { if (e.persisted) draw(); });
-  root.addEventListener('popstate', function () { state = parse(location.search); input.value = state.q; shown = PAGE; draw(); });
+  /* grade pages: #mathematics (an old link) opens that list */
+  function openList() { var d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS' && box.contains(d)) { d.open = true; d.scrollIntoView(); } }
+  root.addEventListener('hashchange', function () { draw(); openList(); }); root.addEventListener('pageshow', function (e) { if (e.persisted) draw(); });
+  root.addEventListener('popstate', function () { state = read(); input.value = state.q; shown = PAGE; draw(); });
 
   function start() {
     S.load().then(function (d) {
@@ -141,5 +145,6 @@
   /* phone: the button to the results goes away once they are on the screen */
   if (root.IntersectionObserver) new IntersectionObserver(function (e) { box.classList.toggle('fd-at', e[0].isIntersecting); }, { rootMargin: '0px 0px -30% 0px' }).observe($('results'));
   input.value = state.q; draw(); start();
-  if (location.hash === '#my-shelf' && !$('shelf').hidden) $('shelf').scrollIntoView();
+  openList();
+  if (location.hash === '#my-shelf' && $('shelf') && !$('shelf').hidden) $('shelf').scrollIntoView();
 })(typeof window !== 'undefined' ? window : this);

@@ -54,10 +54,10 @@ what Google, the search box and a teacher actually get.
  19. Owner review queue (/review/, content/pages/review.md): built, robots noindex, no data-pagefind-body, absent from
      sitemap.xml, index.json and every feed, linked from no other page, and it lists exactly the source pages with
      `owner_review: true` (tools/review_status.py), each once, in the group review_status gives it.
- 20. Listing pages stay small and complete (the guard against size is tools/check_perf.py, rule 9): /resources/
-     links every resource in the browse JSON index (so every resource is reachable without JavaScript); the index
-     exists and decodes. The maths hub's JSON
-     (data-mh-src) holds exactly as many cards as the hub counts. Grade pages' "Show all" links point at the index.
+ 20. Listing pages stay small and complete (the guard against size is tools/check_perf.py, rule 9): /resources/ links
+     every resource in /index.json and each grade page links every task, lab and worksheet generator of its grade, so
+     nothing needs JavaScript to be reached. The maths hub's JSON (data-mh-src) holds exactly as many cards as the
+     hub counts.
  18. Virtual labs (content/labs/*.md): every lab page has the "Assess it" panel (partials/lab-assess.html,
      section.lab-assess[data-lab-assess]) with at least one link to a page in the build, and no link in it is dead.
      Tasks come from resources whose `lab` names the lab and the lab's own `assessments` list; with none, the panel
@@ -997,7 +997,7 @@ def check_review(pub, locs, idx_urls, feeds, root=None):
 
 
 def check_listings(pub):
-    """20. /resources/ (the one Find page) links every resource; the JSON indexes behind the listing pages load."""
+    """20. /resources/ (the one Find page) and the grade pages link everything they stand for."""
     fails = []
     home = os.path.join(pub, "resources", "index.html")
     if not os.path.exists(home):
@@ -1005,24 +1005,26 @@ def check_listings(pub):
     html = open(home, encoding="utf-8").read()
     if "data-fd " not in html:
         return ["/resources/ lacks its data-fd root (layouts/resources/list.html)"]
-    srcs = glob.glob(os.path.join(pub, "browse", "cards.*.json"))
-    if len(srcs) != 1:
-        return ["expected one /browse/cards.<hash>.json (the grade pages' rows), found %d" % len(srcs)]
-    src = "/browse/" + os.path.basename(srcs[0])
     try:
-        urls = [r[1] for r in json.load(open(srcs[0], encoding="utf-8"))["r"]]
-    except (ValueError, KeyError, IndexError) as e:
-        return ["%s does not load: %s" % (src, e)]
-    az = html[html.find('id="a-z"'):]
-    missing = [u for u in urls if 'href="%s"' % u not in az and "href=%s" % u not in az]
+        rows = json.load(open(os.path.join(pub, "index.json"), encoding="utf-8"))["p"]
+    except (OSError, ValueError, KeyError) as e:
+        return ["/index.json (the site index behind /resources/ and the grade pages) does not load: %s" % e]
+
+    def lacks(html, urls):
+        return [u for u in urls if 'href="%s"' % u not in html and "href=%s " % u not in html and "href=%s>" % u not in html]
+    tasks = [r for r in rows if r[1].startswith("/resources/") and r[1] != "/resources/"]
+    missing = lacks(html[html.find('id="a-z"'):], [r[1] for r in tasks])
     if missing:
         fails.append("%d resource(s) are not in the A to Z list on /resources/ (no link without JavaScript), e.g. %s" % (
             len(missing), ", ".join(missing[:3])))
-    # grade pages: "Show all" rows load from the same index
-    for f in glob.glob(os.path.join(pub, "year-levels", "*", "index.html")):
-        for u in set(re.findall(r'data-gl-more="([^"]+)"', open(f, encoding="utf-8").read())):
-            if u != src:
-                fails.append("/year-levels/%s/ loads rows from %s, not the browse index %s" % (os.path.basename(os.path.dirname(f)), u, src))
+    # grade pages: the closed lists link every task, lab and worksheet generator the index gives that grade
+    for f in sorted(glob.glob(os.path.join(pub, "year-levels", "grade-*", "index.html"))):
+        g = os.path.basename(os.path.dirname(f)).split("-")[1]
+        page = open(f, encoding="utf-8").read()
+        want = [r[1] for r in tasks + [r for r in rows if r[2] in ("Virtual lab", "Worksheet generator")] if g in r[4].split("|")]
+        missing = lacks(page, want)
+        if missing:
+            fails.append("/year-levels/grade-%s/ does not link %d of its %d resources, e.g. %s" % (g, len(missing), len(want), ", ".join(missing[:3])))
     # maths hub: the JSON behind "Show all" holds every task the hub counts
     mh = os.path.join(pub, "subjects", "mathematics", "index.html")
     if os.path.exists(mh):

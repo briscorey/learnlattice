@@ -1,0 +1,42 @@
+{{- /* find/panel.html: the search box, chips and results of the Find page (/resources/), also used by the grade pages with
+       the grade already chosen. Rules: static/js/find.js, which looks for the nearest [data-fd].
+       Call inside <div class="sp fd" data-fd>: {{ partial "find/panel.html" (dict "page" . "grade" 7) }}  (grade 0 or absent: all) */ -}}
+{{- $lock := int (.grade | default 0) -}}
+{{- $needs := slice
+  (dict "k" "teach" "l" "Teach a lesson" "i" "magnifier" "u" "/year-levels/")
+  (dict "k" "lab" "l" "Run a virtual lab" "i" "beaker" "u" "/labs/")
+  (dict "k" "practise" "l" "Give practice" "i" "worksheet" "u" "/worksheets/")
+  (dict "k" "assess" "l" "Assess" "i" "clipboard" "u" "/assessment/")
+  (dict "k" "eal" "l" "Support EAL students" "i" "globe-language" "u" "/eal/") -}}
+{{- $subs := slice
+  (dict "k" "Mathematics" "l" "Maths" "u" "/subjects/mathematics/") (dict "k" "Biology" "l" "Biology" "u" "/subjects/biology/")
+  (dict "k" "Chemistry" "l" "Chemistry" "u" "/subjects/chemistry/") (dict "k" "Physics" "l" "Physics" "u" "/subjects/physics/")
+  (dict "k" "Earth and space" "l" "Earth and space" "u" "/subjects/earth-science/") (dict "k" "Science" "l" "All science" "u" "/subjects/science/") -}}
+<section class="sp-find" aria-labelledby="fd-h">
+  <h2 class="sr-only" id="fd-h">Search and filter</h2>
+  <form class="sp-search" action="/resources/" method="get" role="search" data-fd-form>
+    {{- with $lock }}<input type="hidden" name="grade" value="{{ . }}">{{ end }}
+    <label class="sr-only" for="fd-q">{{ with $lock }}Search Grade {{ . }}{{ else }}Search every resource{{ end }}</label>
+    <svg class="sp-glass" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="fd-q" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="{{ with $lock }}Search Grade {{ . }}…{{ else }}fractions, cells, lab report…{{ end }}" data-fd-q>
+    <button type="button" class="sp-clear" data-fd-clear hidden>Clear</button>
+  </form>
+  <div class="fd-row" role="group" aria-labelledby="fd-l1"><span class="sp-fl" id="fd-l1">Subject</span>
+    {{- range $subs }}<a class="sp-f" href="{{ .u }}" data-fd-f="subject" data-v="{{ .k }}">{{ .l }}<i></i></a>{{ end }}</div>
+  <div class="fd-row" role="group" aria-labelledby="fd-l2"><span class="sp-fl" id="fd-l2">Grade</span>
+    {{- range partial "grades/list.html" "live" }}<a class="sp-f" href="/year-levels/{{ .slug }}/"{{ if $lock }}{{ if eq (int .num) $lock }} aria-current="page"{{ end }}{{ else }} data-fd-f="grade" data-v="{{ .num }}"{{ end }}>{{ .label }}<i></i></a>{{ end }}</div>
+  <div class="fd-row" role="group" aria-labelledby="fd-l3"><span class="sp-fl" id="fd-l3">I want to</span>
+    {{- range $needs }}<a class="sp-f fd-need fd-need--{{ .k }}" href="{{ .u }}" data-fd-f="need" data-v="{{ .k }}">{{ partial "icon.html" .i }}{{ .l }}<i></i></a>{{ end }}</div>
+  <details class="sp-moref" data-fd-more hidden><summary>More filters</summary>
+    <div class="fd-row" role="group" aria-label="MYP criterion"><span class="sp-fl" aria-hidden="true">Criterion</span>
+      {{- range slice "A" "B" "C" "D" }}<a class="sp-f" href="/assessment/criterion-{{ lower . }}/" data-fd-f="crit" data-v="{{ . }}">Criterion {{ . }}<i></i></a>{{ end }}</div>
+    <div class="fd-row sp-fgroup--types" role="group" aria-label="Type of resource" data-fd-types><span class="sp-fl" aria-hidden="true">Type</span></div>
+  </details>
+  <div class="sp-statusrow"><p class="sp-status" role="status" data-fd-status></p><button type="button" class="sp-reset" data-fd-reset hidden>Start again</button></div>
+  <button type="button" class="fd-see" data-fd-see hidden></button>
+</section>
+<section class="fd-results" aria-labelledby="fd-rh" data-fd-results hidden>
+  <h2 class="sr-only" id="fd-rh">Results</h2>
+  <div class="fd-grid" data-fd-grid></div>
+  <button type="button" class="sp-more fd-moreb" data-fd-showmore hidden></button>
+</section>

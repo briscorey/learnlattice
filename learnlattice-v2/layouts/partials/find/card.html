@@ -1,0 +1,5 @@
+{{- /* find/card.html: one resource card in the Find page's style (static/js/find.js draws the same markup).
+       Call: partial "find/card.html" (dict "need" "lab" "type" "Virtual lab" "icon" "flask" "title" .. "url" .. "desc" .. "meta" (slice ..)) */ -}}
+<a class="fd-card fd-card--{{ .need }}" href="{{ .url }}"><span class="sr-type">{{ partial "icon.html" .icon }}{{ .type }}</span><b>{{ .title }}</b>
+{{- with .desc }}<span class="fd-d">{{ . | plainify | truncate 130 }}</span>{{ end -}}
+<span class="fd-m">{{ range .meta }}{{ with . }}<span>{{ . }}</span>{{ end }}{{ end }}</span></a>
