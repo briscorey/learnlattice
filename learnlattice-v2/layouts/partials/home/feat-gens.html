@@ -12,13 +12,8 @@
     <header class="hf-head hf-rv">
       <p class="hf-k"><span>02</span> Worksheet generators</p>
       <h2 id="hf-gens-h"><span class="hf-big">{{ len $gens }}</span> maths generators. A fresh sheet every click.</h2>
-      <p class="hf-dek">Bronze, silver and gold questions with the answers on a separate page. Print it, project it, or make a new one for the second class.</p>
-      <ul class="hf-brs">
-        {{- range partial "worksheets/branches.html" "maths" }}{{ $b := . }}{{ $n := len (where $gens "branch" "in" (union (slice $b.name) ($b.also | default slice))) }}{{ if $n }}
-        <li><a href="{{ $b.url }}" class="hf-br-{{ $b.key }}"><b>{{ $n }}</b> {{ $b.short }}</a></li>
-        {{- end }}{{ end }}
-      </ul>
-      <p class="hf-more"><a href="/worksheets/">Browse all {{ len $gens }} generators</a></p>
+      <p class="hf-dek">Bronze, silver and gold questions, with answers.</p>
+      <p class="hf-more"><a href="/worksheets/">See every generator</a></p>
     </header>
     <div class="hf-gen hf-rv" data-hf-gen data-engine="{{ $engine }}">
       <div class="hf-pills" role="group" aria-label="Choose a generator">

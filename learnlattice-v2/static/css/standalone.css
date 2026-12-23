@@ -114,6 +114,17 @@ html.dark .lls-dark .lls-sun { display: block; }
 .lls .ink-icon.lls-head-icon { width: 56px; height: 56px; flex-shrink: 0; --icon-wash-o: 1; }
 .lls-head--center { flex-direction: column; text-align: center; }
 .lls-head--center .lls-lead { margin-inline: auto; }
+/* "Finished? Try one of these" under a game (data/game_next.yaml) */
+.lls-tonext { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 4px; border: 1.5px solid var(--ink-pen); background: #FBE896; color: #1F2A2E !important; font-weight: 700; font-size: .95rem; text-decoration: none; }
+.lls-next { flex-shrink: 0; padding: 26px clamp(14px, 4vw, 28px) 30px; border-top: 1.5px solid var(--ink-pen); }
+.lls-next h2 { margin: 0 0 14px; text-align: center; font: 700 1.5rem/1.2 var(--serif); color: var(--ink); }
+.lls-next ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 1000px; margin: 0 auto; padding: 0; list-style: none; }
+.lls-n { --k: #D9C6F5; display: block; height: 100%; box-sizing: border-box; padding: 14px 16px; border: 1.5px solid var(--ink-pen); border-radius: 6px; background: var(--card); color: var(--ink) !important; text-decoration: none; box-shadow: 4px 4px 0 var(--k); }
+.lls-n small { display: inline-block; margin-bottom: 8px; padding: 3px 10px; border-radius: 3px; background: var(--k); color: #1F2A2E; font-size: .88rem; font-weight: 700; }
+.lls-n b { display: block; font-size: 1.05rem; line-height: 1.35; }
+.lls-n:hover b { text-decoration: underline; } .lls-n:focus-visible, .lls-tonext:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.lls-n--lab { --k: #A9D3F5; } .lls-n--practise { --k: #A9E2CB; } .lls-n--test { --k: #F6C3D8; } .lls-n--teach { --k: #FBD3A6; }
+@media (max-width: 700px) { .lls-next ul { grid-template-columns: minmax(0, 1fr); } .lls-tonext { padding: 0 10px; } }
 .lls-foot {
   flex-shrink: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px;
   padding: 14px 16px; border-top: 1.5px solid var(--ink-pen); background: var(--paper-deep); color: var(--ink-muted); font-size: .88rem;
@@ -217,7 +228,7 @@ html.dark .lls-dark .lls-sun { display: block; }
 @media (max-width: 480px) { .ll-opts { grid-template-columns: 1fr; } .ll-vt .ll-vd { width: 190px; } }
 
 /* ── Embedded in an iframe (or ?embed=1): the host page has its own header and footer ─────────────────── */
-html.lls-embed .lls-bar, html.lls-embed .lls-foot, html.lls-embed .lls-skip { display: none !important; }
+html.lls-embed .lls-bar, html.lls-embed .lls-foot, html.lls-embed .lls-next, html.lls-embed .lls-skip { display: none !important; }
 html.lls-embed body.lls { min-height: 0; background-image: none; }
 
 /* ── Motion ───────────────────────────────────────────────────────────────────────────────────────────── */
@@ -238,7 +249,7 @@ html.lls-embed body.lls { min-height: 0; background-image: none; }
     --wash-teal: #99D6D1; --wash-yellow: #FBE27D; --wash-red: #F3A69C; --wash-brown: #D9B992; --wash-orange: #F6AC80; --wash-indigo: #AEB3EA;
   }
   body.lls { background: #FFFFFF !important; min-height: 0; display: block; font-size: 11pt; }
-  .lls-bar, .lls-foot, .lls-skip, .lls-dark, .lls-noprint { display: none !important; }
+  .lls-bar, .lls-foot, .lls-next, .lls-skip, .lls-dark, .lls-noprint { display: none !important; }
   .lls-btn, .lls-card, .ll-q, .ll-tab.on { box-shadow: none !important; }
   .lls-wrap { max-width: none; padding: 0; }
   .lls a { color: inherit; text-decoration: none; }

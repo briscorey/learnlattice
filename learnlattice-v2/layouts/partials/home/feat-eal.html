@@ -9,11 +9,8 @@
   <div class="hf-in">
     <header class="hf-head hf-rv">
       <p class="hf-k"><span>04</span> EAL support</p>
-      <h2 id="hf-eal-h"><span class="hf-big">{{ len $units }}</span> word units for students still learning English.</h2>
-      <p class="hf-dek">Each science and maths word with a plain definition, an example and help in Chinese, Korean and Japanese. Print the word mat, or let students tap a word.</p>
-      <ul class="hf-units">
-        {{- range $units }}<li><a href="/eal/{{ .id }}/">{{ .title }}</a></li>{{ end }}
-      </ul>
+      <h2 id="hf-eal-h"><span class="hf-big">{{ len $units }}</span> word units for English learners.</h2>
+      <p class="hf-dek">Key words with help in Chinese, Korean and Japanese.</p>
       <p class="hf-more"><a href="/eal/">Open the EAL hub</a></p>
     </header>
     <div class="hf-flipw hf-rv" data-hf-flip="{{ $flip | jsonify }}">

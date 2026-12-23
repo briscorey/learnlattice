@@ -89,12 +89,19 @@
       if (k === 'type') b.hidden = !c && !pressed;
     });
   }
+  /* My shelf (static/js/keep.js): shown when no filter is on and something is saved, or when a link asked for it */
+  function shelf(live) {
+    var K = root.LLKeep, el = $('shelf'); if (!K || !el) return;
+    var l = K.read(), asked = location.hash === '#my-shelf';
+    el.hidden = live || !(l.length || asked); $('shelf-empty').hidden = !!l.length;
+    $('shelf-list').innerHTML = l.map(function (x) { return '<li><a class="fd-card fd-card--' + (NEED[x.y] || 'more') + '" href="' + esc(x.u) + '">' + S.typeChip({ type: x.y }) + '<b>' + esc(x.t) + '</b></a><button type="button" data-fd-off="' + esc(x.u) + '">Remove<span class="sr-only"> ' + esc(x.t) + '</span></button></li>'; }).join('');
+  }
   function draw() {
     var live = on(state);
     input.value === state.q || document.activeElement === input || (input.value = state.q);
     $('clear').hidden = !state.q; $('reset').hidden = !live; $('results').hidden = !live; $('topics').hidden = live;
     if (state.crit || state.type) $('more').open = true;
-    chips();
+    shelf(live); chips();
     $('see').hidden = true;
     if (!live) { status.textContent = ''; return; }
     if (failed) { status.textContent = 'The list could not load. Please refresh the page, or open the full list below.'; return; }
@@ -107,11 +114,13 @@
       : '<div class="fd-none"><p><b>Nothing matches yet.</b> Remove a filter, or try a shorter word such as density or fractions.</p><p>Can’t find it? <a href="/about/#contact">Tell me</a> and I’ll see what I can make.</p></div>';
     more.hidden = n <= shown; more.textContent = 'Show ' + Math.min(PAGE, n - shown) + ' more';
   }
-  function set(push) { shown = PAGE; var u = location.pathname + url(state); try { history[push ? 'pushState' : 'replaceState'](null, '', u); } catch (e) { /* private mode */ } draw(); }
+  function set(push) { shown = PAGE; var u = location.pathname + url(state) + (on(state) ? '' : location.hash); try { history[push ? 'pushState' : 'replaceState'](null, '', u); } catch (e) { /* private mode */ } draw(); }
 
   box.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-fd-f]');
     if (b) { var k = b.getAttribute('data-fd-f'), v = b.getAttribute('data-v'); state[k] = state[k] === v ? '' : v; set(true); return; }
+    var off = e.target.closest('[data-fd-off]');
+    if (off) { var K = root.LLKeep; K.write(K.read().filter(function (x) { return x.u !== off.getAttribute('data-fd-off'); })); draw(); $('shelf').hidden = false; $('shelf').querySelector('h2').focus(); return; }
     if (e.target === $('reset')) { state = blank(); input.value = ''; $('more').open = false; set(true); input.focus(); }
     if (e.target === $('clear')) { state.q = ''; input.value = ''; set(false); input.focus(); }
     if (e.target === $('see')) $('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -119,6 +128,7 @@
   });
   input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { state.q = input.value.trim(); set(false); }, 150); });
   $('form').addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(timer); state.q = input.value.trim(); set(false); });
+  root.addEventListener('hashchange', draw); root.addEventListener('pageshow', function (e) { if (e.persisted) draw(); });
   root.addEventListener('popstate', function () { state = parse(location.search); input.value = state.q; shown = PAGE; draw(); });
 
   function start() {
@@ -131,4 +141,5 @@
   /* phone: the button to the results goes away once they are on the screen */
   if (root.IntersectionObserver) new IntersectionObserver(function (e) { box.classList.toggle('fd-at', e[0].isIntersecting); }, { rootMargin: '0px 0px -30% 0px' }).observe($('results'));
   input.value = state.q; draw(); start();
+  if (location.hash === '#my-shelf' && !$('shelf').hidden) $('shelf').scrollIntoView();
 })(typeof window !== 'undefined' ? window : this);

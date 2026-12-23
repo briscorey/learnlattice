@@ -1,12 +1,12 @@
 {{- /*
-  Homepage section "Explore the lattice" (from concept B, "The lattice world"): the LearnLattice logo's lattice as a
+  Section "Explore the lattice" on the About page (on the homepage until Dec 2026) (from concept B, "The lattice world"): the LearnLattice logo's lattice as a
   little island world. Each node is a place you can visit; each place is a real link with its name, and the numbered
   list beside the map (under it on phones) is its text equivalent and the map's legend.
   Art: ONE cached SVG file (partial home/map-sprite.html, from art/spots/home-map-*.py via tools/gen_ink.py) drawn
   with <use>, so the page's HTML carries only the roads, nodes and links. Styles assets/css/home-map.css (minified,
   loaded without blocking, only for this section), behaviour assets/js/home-map.js: the lattice draws itself when the map
   scrolls into view, and pointing at a place in the list zooms the map to it. No JS or reduced motion: all shown, still.
-  Counts come from the site's data, never typed in. Call: {{ partial "home/map.html" . }} (the home page).
+  Counts come from the site's data, never typed in. Call: {{ partial "home/map.html" . }} inside a .hc wrapper.
 */ -}}
 {{- $resources := partialCached "resources-live.html" site "live" -}}
 {{- $labs := where site.RegularPages "Section" "labs" -}}
@@ -47,7 +47,7 @@
 <section class="hm{{ with $fx }} hm-fx-{{ . }}{{ end }}" id="explore" aria-labelledby="hm-h">
   <div class="hm-in">
     <div class="hm-head">
-      <p class="hm-kicker"><span>05</span> Explore the lattice</p>
+      <p class="hm-kicker">Explore the lattice</p>
       <h2 id="hm-h">Every dot is a place you can visit.</h2>
       <p class="hm-dek">The LearnLattice logo is a lattice of dots. Here it is as a little island world. Pick a place and I'll take you there.</p>
     </div>

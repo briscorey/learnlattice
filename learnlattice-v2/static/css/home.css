@@ -41,7 +41,19 @@ body{margin:0}
 .hc-lead{font-size:clamp(17px,1.45vw,20px);line-height:1.6;max-width:34em;color:var(--hc-muted);margin:0 0 26px}
 .hc-lead a{color:var(--hc-ink);font-weight:700;text-decoration:none;background:linear-gradient(transparent 64%,var(--wash-yellow) 0 92%,transparent 0)}
 .hc-lead a:hover{background-color:var(--wash-pink)}
-.hc-actions{display:flex;flex-wrap:wrap;gap:14px 10px;margin-bottom:34px}
+.hc-pick{display:grid;gap:14px;max-width:520px;margin:0 0 14px;padding:18px 20px 20px;border:2px solid var(--hc-ink);border-radius:14px;background:var(--hc-paper);box-shadow:7px 7px 0 var(--wash-yellow)}
+.hc-pick fieldset{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;border:0;margin:0;padding:0;min-width:0}
+.hc-pick legend{float:left;padding:0;font:700 16px/1.2 var(--hc-sans)}
+.hc-opts{display:flex;gap:8px}
+.hc-opts label{position:relative;flex:1}
+.hc-opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.hc-opts label>span{display:grid;place-items:center;min-height:46px;border:2px solid var(--hc-ink);border-radius:10px;font:700 17px/1 var(--hc-sans)}
+.hc-opts input:hover+span{background:color-mix(in srgb,var(--wash-teal) 35%,transparent)}
+.hc-opts input:checked+span{background:var(--wash-teal);box-shadow:inset 0 0 0 2px var(--hc-ink)}
+.hc-opts input:focus-visible+span{outline:3px solid var(--wash-blue-ink);outline-offset:3px}
+.hc-pick .hc-btn{justify-content:center}
+.hc-also{display:flex;gap:22px;margin:0 0 26px}
+.hc-also a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
 
 /* the seasonal card: a taped-in paper card (concept A), its tape and shadow in the season's tone */
 .hc-season{--t:var(--wash-blue);--ti:var(--wash-blue-ink);position:relative;display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:14px;max-width:480px;padding:12px 20px 12px 12px;background:var(--hc-paper);border:1.5px solid var(--hc-ink);border-radius:4px;text-decoration:none;--s:7px;box-shadow:var(--s) var(--s) 0 var(--t);transform:rotate(-1.3deg);transition:.25s}
@@ -86,11 +98,6 @@ body{margin:0}
 @keyframes hc-ring{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.9);opacity:0}}
 
 /* "Inside": the hubs, as a magazine contents line */
-.hc-inside{display:grid;grid-template-columns:auto repeat(4,minmax(0,max-content));justify-content:space-between;align-items:center;gap:0 22px;margin-top:30px;padding:10px 0;border-top:1px solid var(--hc-ink);border-bottom:3px solid var(--hc-ink)}
-.hc-inside-k{grid-row:span 2;align-self:center;padding-right:6px;font:700 12px/1 var(--hc-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--wash-pink-ink)}
-.hc-inside a{display:inline-flex;align-items:center;gap:7px;min-height:40px;font-weight:700;font-size:15px;text-decoration:none}
-.hc-inside a:hover{color:var(--wash-pink-ink)}
-.hc-inside .ink-icon,.hc-btn .ink-icon{width:24px;height:24px;flex:none;--icon-accent:var(--wash-teal-ink)}
 
 /* ── newsletter ── */
 .hc-news{padding:48px clamp(18px,4vw,48px) 88px}
@@ -115,8 +122,6 @@ html.dark .hc-blob{opacity:.32;mix-blend-mode:normal}
 @media (max-width:600px){
   .hc-dateline span:nth-child(n+3){display:none}
   .hc-hello{font-size:24px}
-  .hc-actions{margin-bottom:30px}
-  .hc-actions .hc-btn{flex:1 1 auto;justify-content:center}
   .hc-season{grid-template-columns:104px minmax(0,1fr);padding:10px 14px 10px 10px;max-width:none}
   .hc-season-note{font-size:20px}
   /* phones: fewer, smaller objects so nothing crowds; two notes only */
@@ -124,9 +129,6 @@ html.dark .hc-blob{opacity:.32;mix-blend-mode:normal}
   .hc-note{font-size:16px}
   .hc-note--r,.hc-note--c{display:none}
   .hc-ghost{display:none}
-  .hc-inside{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
-  .hc-inside-k{grid-column:1/-1;margin:2px 0 4px}
-  .hc-inside a{font-size:14px}
   .hc-news-in{grid-template-columns:1fr;gap:10px;box-shadow:8px 8px 0 var(--wash-yellow)}
   .hc-news-art{width:150px}
 }

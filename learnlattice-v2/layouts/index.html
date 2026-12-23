@@ -1,9 +1,8 @@
-{{- /* The homepage: concept C ("Studio editorial") with B's island map and A's seasonal card.
+{{- /* The homepage: concept C ("Studio editorial") with A's seasonal card; B's island map is on /about/.
        Sections are partials under layouts/partials/home/, each with its own below-the-fold stylesheet and script:
-         home/hero.html      hero, season card, "Inside" hub links      css/home.css (shell, critical)  js/home.js
+         home/hero.html      hero, subject and grade picker, season        css/home.css (shell, critical)  js/home.js
          home/features.html  labs, generators, assessment, EAL bands    css/home-feat.css               js/home-feat.js
-         home/map.html       "Explore the lattice" island map           css/home-map.css                js/home-map.js
-         home/proof.html     quote, stats, grades, notebook posts
+         home/proof.html     quote, this week, notebook posts
        then the newsletter. home.css holds the shared shell (.hc tokens, buttons, kicker, scroll reveal) the other
        sections build on; home.js runs the hero, the season preview (?season=<id>) and the scroll reveal (.hc-reveal).
        Critical CSS for the fold: python3 tools/gen_critical_css.py home. */ -}}
@@ -15,7 +14,6 @@
 <div class="hc">
 {{ partial "home/hero.html" . }}
 {{ if templates.Exists "partials/home/features.html" }}{{ partial "home/features.html" . }}{{ end }}
-{{ if templates.Exists "partials/home/map.html" }}{{ partial "home/map.html" . }}{{ end }}
 {{ if templates.Exists "partials/home/proof.html" }}{{ partial "home/proof.html" . }}{{ end }}
 
 <section class="hc-news" id="newsletter" aria-labelledby="hc-news-h">
