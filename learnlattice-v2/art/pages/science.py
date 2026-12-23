@@ -42,10 +42,12 @@ def transit(a):                              # a planet crosses its star and the
     fill(a, circle(160, 76, 52), "yellow", "bold")
     for x, w in ((58, "hair"), (262, "hair")):
         a.ink(circle(x, 82, 9), w=w, passes=1)
-    solid(a, circle(146, 82, 9), "slate"); a.dot(146, 82, 8)
+    with a.group("mv-cross"):
+        solid(a, circle(146, 82, 9), "slate"); a.dot(146, 82, 8)
     a.accent(line(74, 82, 100, 82), "purple"); arrow(a, 222, 82, 248, 82, "purple", "fine", 6)
     a.ink(poly([(36, 142), (36, 212), (288, 212)]))
-    a.accent(poly([(42, 162), (108, 162), (120, 190), (200, 190), (212, 162), (284, 162)]), "red", w="main")
+    with a.group("mv-trace"):
+        a.accent(poly([(42, 162), (108, 162), (120, 190), (200, 190), (212, 162), (284, 162)]), "red", w="main")
     for i, x in enumerate(range(50, 284, 13)):
         y = 162 if x < 108 or x > 212 else 190 if 120 <= x <= 200 else 176
         a.dot(x, y + (-4, 3, 0, 4, -2)[i % 5], 2.2, "blue")
@@ -236,8 +238,10 @@ def heartbeat(a):
     H = path("M110 178 L56 122 Q36 92 54 70 Q82 44 110 80 Q138 44 166 70 Q184 92 164 122 Z")
     with a.group("art-pulse"):
         a.accent(arc(110, 108, 88, 150, 200), "red"); a.accent(arc(110, 108, 88, -20, 30), "red")
-    a.wash(H, "red"); a.ink(H, w="bold"); a.hl(curve([(64, 92), (70, 80), (82, 74)]))
-    a.accent(poly([(18, 206), (84, 206), (94, 196), (104, 214), (114, 172), (126, 222), (134, 206), (184, 206), (194, 196), (204, 214), (214, 172), (226, 222), (234, 206), (304, 206)]), "purple", w="main")
+    with a.group("mv-beat", origin=(110, 118)):
+        a.wash(H, "red"); a.ink(H, w="bold"); a.hl(curve([(64, 92), (70, 80), (82, 74)]))
+    with a.group("mv-trace"):
+        a.accent(poly([(18, 206), (84, 206), (94, 196), (104, 214), (114, 172), (126, 222), (134, 206), (184, 206), (194, 196), (204, 214), (214, 172), (226, 222), (234, 206), (304, 206)]), "purple", w="main")
     stopwatch(a, 248, 96, 38, 10)
 
 
@@ -604,7 +608,8 @@ def cabbage(a):                              # one purple juice, five colours
         a.ink(curve(P), w="fine")
     a.ink(rect(130, 100, 170, 14, 3), w="bold"); a.wash(rect(130, 100, 170, 14, 3), "brown", o=.8); a.ink(rect(130, 186, 170, 12, 3), w="main")
     for i, t in enumerate(("red", "pink", "purple", "teal", "yellow")):
-        tube(a, 148 + i * 33.5, 188, 128, .52, t, 21)
+        with a.group("mv-turn"):
+            tube(a, 148 + i * 33.5, 188, 128, .52, t, 21)
     ground(a, 24, 304, 206)
 
 
@@ -641,7 +646,7 @@ def pendulums(a):                            # three lengths, same angle
         p = (x + L * math.sin(math.radians(20)), 30 + L * math.cos(math.radians(20))); q = (x - L * math.sin(math.radians(20)), p[1])
         a.ink(line(x, 30, x, 30 + L), w="hair"); a.accent(arc(x, 30, L, 70, 110), t)
         a.ink(circle(*q, 10), w="hair", passes=1)
-        with a.group("art-sway", origin=(x, 30)):
+        with a.group("mv-swing", origin=(x, 30)):
             a.ink(line(x, 30, *p)); fill(a, circle(*p, 12), t, "bold", **SMALL)
         a.dot(x, 30, 3.4)
     ground(a, 40, 280, 216)

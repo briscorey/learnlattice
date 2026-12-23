@@ -19,7 +19,8 @@ def four_consecutive(a):                     # four towers, each one block talle
 
 def painting_cube(a):                        # a painted 3 by 3 by 3 cube with one corner cube taken out
     big_cube(a, 124, 208, 29, 3, "red")
-    cube(a, 262, 116, 29, "red", "red", "red")
+    with a.group("mv-pull"):
+        cube(a, 262, 116, 29, "red", "red", "red")
     a.accent(curve([(172, 96), (204, 66), (240, 72)]), "red")
     arrow(a, 232, 68, 243, 74, "red", "fine", 6)
 
@@ -464,7 +465,7 @@ def plastic_audit(a):
 
 
 def ruler_drop(a):                           # a ruler falling between a finger and a thumb
-    with a.group("art-float"):
+    with a.group("mv-drop"):
         fill(a, rect(146, 14, 28, 142, 2), "yellow", "bold")
         for i in range(1, 14):
             a.ink(line(146, 14 + i * 10.2, 146 + (12 if i % 5 == 0 else 7), 14 + i * 10.2), w="hair", passes=1)
