@@ -296,3 +296,14 @@ html.dark .rs-toolkit-warmup h4 { color: #1F2A2E !important; }
 html.dark .rs-toolkit-warmup h4 span, html.dark .rs-toolkit-warmup p { color: #1F2A2E !important; }
 html.dark .rs-meta-row > span, html.dark .rs-meta-row .resource-difficulty { background: none !important; color: var(--ink-muted) !important; }
 html.dark .rs-meta-row > .rs-subject { color: var(--acc, var(--copper)) !important; }
+
+/* blog post top: the title first, the drawing beside it (under it on a phone, small); jump buttons on the criterion guides */
+.blog-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 12px 36px; align-items: center; }
+.blog-top .blog-cover { margin: 0; padding: 0; } .blog-top .blog-cover .art-cover { max-width: 100%; }
+.blog-top .blog-single-title { max-width: none; font-size: clamp(2rem, 3.7vw, 2.9rem) !important; }
+.blog-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.blog-jump .bj { --k: #A9E2CB; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 6px 16px; border: 1.5px solid var(--ink-pen); border-radius: 4px; background: var(--surface-card); color: var(--ink); font-weight: 700; text-decoration: none; box-shadow: 3px 3px 0 var(--k); }
+.blog-jump .bj:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--k); } .blog-jump .bj:focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; }
+.blog-jump .bj--l { --k: #D9C6F5; } .blog-jump .bj--g { --k: #A9D3F5; } .blog-jump .ink-icon { width: 24px; height: 24px; }
+#ready, #guide, #levels { scroll-margin-top: 90px; } span#ready, span#guide { display: block; }
+@media (max-width: 860px) { .blog-top { grid-template-columns: minmax(0, 1fr); } .blog-top .blog-cover { max-width: 300px; margin-top: 4px; } }

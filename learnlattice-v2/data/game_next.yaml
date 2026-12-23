@@ -1,0 +1,52 @@
+# "Finished? Try one of these": three next steps for each game (static/games/<key>.html). Shown under the game itself
+# (tools/standalone.py writes it between the lls-next markers) and on the game's resource page (partial game-next.html).
+#   do: lab | learn | practise | test | teach   the label and colour; title: plain words; url: a live page (check_built follows it)
+# After an edit: python3 tools/standalone.py
+"cell-explorer":
+  - {"do": "lab", "title": "Look at real cells with a virtual microscope", "url": "/labs/microscope/"}
+  - {"do": "learn", "title": "See what each part of a cell does", "url": "/understand/cells/"}
+  - {"do": "test", "title": "The Cells Test, ready to print", "url": "/resources/cells-test-criterion-a/"}
+"change-classifier":
+  - {"do": "lab", "title": "Watch iron rust, a chemical change", "url": "/labs/rusting/"}
+  - {"do": "lab", "title": "Does the mass change in a reaction?", "url": "/labs/conservation-of-mass/"}
+  - {"do": "practise", "title": "Balance chemical equations", "url": "/worksheets/science/chemistry/balancing-equations/"}
+"circuit-challenge":
+  - {"do": "lab", "title": "Build and measure your own circuit", "url": "/labs/circuits/"}
+  - {"do": "practise", "title": "Electricity questions with answers", "url": "/worksheets/science/physics/electricity/"}
+  - {"do": "teach", "title": "The Circuit Detective, a full lesson", "url": "/resources/electricity-and-circuits-investigation/"}
+"density-dash":
+  - {"do": "lab", "title": "Measure the density of real objects", "url": "/labs/density/"}
+  - {"do": "practise", "title": "Density questions with answers", "url": "/worksheets/science/physics/density/"}
+  - {"do": "teach", "title": "The Sinking Orange, a full lesson", "url": "/resources/density-and-floating-investigation/"}
+"ecosystem-architect":
+  - {"do": "lab", "title": "Count plants with quadrats", "url": "/labs/quadrats/"}
+  - {"do": "learn", "title": "Learn the key words for ecosystems", "url": "/eal/ecosystems/"}
+  - {"do": "teach", "title": "Energy and biodiversity, a full study", "url": "/resources/ecosystem-energy-and-biodiversity-study/"}
+"factor-frenzy":
+  - {"do": "practise", "title": "Factorising questions with answers", "url": "/worksheets/algebra/factorising/"}
+  - {"do": "learn", "title": "Factorising, explained step by step", "url": "/resources/understand-factorising-expressions/"}
+  - {"do": "test", "title": "Algebra tests, ready to print", "url": "/assessment/algebra/"}
+"fraction-fighter":
+  - {"do": "practise", "title": "Fraction questions with answers", "url": "/worksheets/number/fractions/"}
+  - {"do": "learn", "title": "Fractions, decimals and percentages, explained", "url": "/resources/understand-fractions-decimals-and-percentages/"}
+  - {"do": "test", "title": "A Criterion A test on fractions", "url": "/resources/summative-criterion-a-fractions-decimals-percentages/"}
+"particle-party":
+  - {"do": "learn", "title": "Heat a solid and watch the particles", "url": "/understand/particles-and-states/"}
+  - {"do": "lab", "title": "Plot a heating curve", "url": "/labs/heating-curve/"}
+  - {"do": "lab", "title": "Watch a colour spread through water", "url": "/labs/diffusion/"}
+"pattern-lab":
+  - {"do": "learn", "title": "Grow a pattern and find its rule", "url": "/understand/growing-patterns/"}
+  - {"do": "practise", "title": "nth term questions with answers", "url": "/worksheets/algebra/nth-term/"}
+  - {"do": "test", "title": "The Party Tables, a Criterion B task", "url": "/resources/summative-criterion-b-party-tables-patterns/"}
+"probability-lab":
+  - {"do": "practise", "title": "Probability questions with answers", "url": "/worksheets/statistics/probability/"}
+  - {"do": "teach", "title": "Investigate with spinners", "url": "/resources/investigating-probability-with-spinners/"}
+  - {"do": "teach", "title": "Is this die cheating?", "url": "/resources/is-this-die-cheating-probability-investigation/"}
+"tectonic-puzzle":
+  - {"do": "teach", "title": "Read the seafloor and test the theory", "url": "/resources/grade-8-plate-tectonic-theory-companion-investigation-pack/"}
+  - {"do": "teach", "title": "Locate an earthquake", "url": "/resources/grade-7-earths-dynamic-crust-companion-investigation-pack/"}
+  - {"do": "learn", "title": "More on Earth science", "url": "/subjects/earth-science/"}
+"transform":
+  - {"do": "teach", "title": "Tessellations and bee hexagons", "url": "/resources/grade-6-tessellation-explorer-investigation/"}
+  - {"do": "practise", "title": "Angle questions with answers", "url": "/worksheets/geometry/angles/"}
+  - {"do": "learn", "title": "More on geometry", "url": "/subjects/geometry/"}

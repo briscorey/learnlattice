@@ -11,6 +11,7 @@
     {{ with .Params.topic }}<span>{{ . }}</span>{{ end }}
     {{ with .Params.criteria }}<span>{{ partial "criteria/label.html" (dict "page" $ "sep" " and ") }}</span>{{ end }}
   </div>
+  {{ partial "keep-share.html" (dict "page" . "type" "Virtual lab" "class" true) }}
 </section>
 <div class="labs-main">
   {{ partial "eal/support-panel.html" . }}

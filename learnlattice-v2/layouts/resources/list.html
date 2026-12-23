@@ -54,6 +54,12 @@
   <div class="fd-grid" data-fd-grid></div>
   <button type="button" class="sp-more fd-moreb" data-fd-showmore hidden></button>
 </section>
+<section class="fd-shelf" id="my-shelf" aria-labelledby="fd-sh" data-fd-shelf hidden>
+  <h2 id="fd-sh" tabindex="-1">My shelf</h2>
+  <p class="fd-shelf-e" data-fd-shelf-empty>Nothing here yet. Open a lab, task or worksheet and press <b>Save to my shelf</b>.</p>
+  <ul data-fd-shelf-list></ul>
+  <p class="fd-shelf-n">Saved in this browser only, so there is no account to make.</p>
+</section>
 <section class="fd-topics" aria-labelledby="fd-th" data-fd-topics>
   <h2 id="fd-th">Or open a topic</h2>
   <div class="fd-tiles">
@@ -73,5 +79,6 @@
 </details>
 </div>
 <script src="{{ partialCached "asset.html" "/js/search.js" "/js/search.js" }}" defer></script>
+<script src="{{ partialCached "asset.html" "/js/keep.js" "/js/keep.js" }}" defer></script>
 <script src="{{ partialCached "asset.html" "/js/find.js" "/js/find.js" }}" defer></script>
 {{ end }}

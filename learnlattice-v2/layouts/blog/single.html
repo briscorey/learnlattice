@@ -4,8 +4,8 @@
   <div data-pagefind-filter="type:Blog Post"></div>
   <div data-pagefind-meta="title:{{ .Title }}, description:{{ .Description | default "" | truncate 150 }}"></div>
   {{ $slug := .File.ContentBaseName }}
-  {{ with partial "blog-cover.html" (dict "page" .) }}<div class="blog-cover">{{ . }}</div>{{ end }}
-
+  {{- $guide := findRESubmatch `myp-(math|science)-criterion-([a-d])-complete-guide` $slug 1 }}
+  <div class="blog-top">
   <header class="blog-single-header">
     <a href="/blog/" class="blog-single-back">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
@@ -21,7 +21,16 @@
     <h1 class="blog-single-title">{{ .Title }}</h1>
     {{ with .Description }}<p class="blog-single-desc">{{ . }}</p>{{ end }}
     <p class="blog-byline"><span class="blog-mono" aria-hidden="true">C</span><span><b>Corey</b> · teaches MYP Science and Maths</span></p>
+    {{- with $guide }}
+    <div class="blog-jump" role="navigation" aria-label="Go straight to">
+      <a class="bj bj--t" href="#ready">{{ partial "icon.html" "clipboard" }}Get a task</a>
+      <a class="bj bj--l" href="#levels">{{ partial "icon.html" "ladder" }}See the levels</a>
+      <a class="bj bj--g" href="#guide">{{ partial "icon.html" "book" }}Read the guide</a>
+    </div>
+    {{- end }}
   </header>
+  {{ with partial "blog-cover.html" (dict "page" .) }}<div class="blog-cover">{{ . }}</div>{{ end }}
+  </div>
 
   <div class="blog-spread">
   <div class="blog-single-body orn-list">
@@ -30,13 +39,13 @@
     {{/* Criterion guides: a ready-to-use task per grade goes in after the quick answer, before the first heading */}}
     {{ $body := .Content }}
     {{ with findRESubmatch `myp-(math|science)-criterion-([a-d])-complete-guide` .File.ContentBaseName 1 }}{{ $m := index . 0 }}
-      {{ $body = replace $body "<h2" (printf "%s<h2" (partial "criterion-picks.html" (dict "subject" (index $m 1) "criterion" (index $m 2)))) 1 | safeHTML }}
+      {{ $body = replace $body "<h2" (printf "<span id=\"ready\"></span>%s<span id=\"guide\"></span><h2" (partial "criterion-picks.html" (dict "subject" (index $m 1) "criterion" (index $m 2)))) 1 | safeHTML }}
     {{ end }}
     {{ $body }}
     {{/* Criterion guides: the level ladder for that criterion */}}
     {{ with findRESubmatch `myp-(math|science)-criterion-([a-d])-complete-guide` .File.ContentBaseName 1 }}
       {{ $m := index . 0 }}
-      <h2>Climb the levels: Criterion {{ upper (index $m 2) }} at a glance</h2>
+      <h2 id="levels">Climb the levels: Criterion {{ upper (index $m 2) }} at a glance</h2>
       {{ partial "visual/level-ladder.html" (dict "subject" (index $m 1) "criterion" (index $m 2)) }}
       {{ $taSet := cond (eq (index $m 1) "math") (cond (eq (index $m 2) "b") "maths-b" "") (cond (eq (index $m 2) "c") "sci-c" (cond (eq (index $m 2) "b") "sci-b" "")) }}
       {{ with $taSet }}<h2>Three answers, side by side</h2>{{ partial "visual/c-three-answers.html" (dict "set" . "id" "blog-ta") }}{{ end }}

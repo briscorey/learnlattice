@@ -1,15 +1,10 @@
 {{- /* Homepage hero (layouts/index.html): masthead dateline, the headline, the seasonal card, and the logo's lattice
-       coming alive (its nodes become maths and science objects floating in parallax layers). Then the "Inside" strip:
-       the key hubs the homepage must always link to (the lesson I'd teach this week is in home/proof.html).
+       coming alive (its nodes become maths and science objects floating in parallax layers). The picker opens
+       /resources/ with the subject and grade chosen.
        Styles: static/css/home.css (above-the-fold rules inlined via assets/critical/home.css). Motion: static/js/home.js
        (intro only with JS and motion allowed; everything is still under prefers-reduced-motion).
        The objects are drawn by <use> from cached SVG files (art-use.html), keeping the page inside its HTML budget;
        their motion (landing, bobbing, parallax) is on the wrappers. */ -}}
-{{- $resources := partialCached "resources-live.html" site "live" -}}
-{{- $labs := where site.RegularPages "Section" "labs" -}}
-{{- $gens := where site.Data.worksheets.skills "status" "live" -}}
-{{- $packs := where $resources "Params.pack_docx" "!=" nil -}}
-{{- $units := site.Data.eal.units -}}
 {{- $season := partial "home/season-pick.html" now.Month -}}
 
 <section class="hc-hero" aria-labelledby="hc-h1">
@@ -20,12 +15,16 @@
     <div class="hc-hero-copy">
       <p class="hc-hello ll-hand">Hi, I'm Corey. Grab whatever helps.</p>
       <h1 id="hc-h1" class="hc-h1">Science you can <em>see</em>. Maths you can <span class="hc-hl orn-mark orn-mark-hl">try{{ partial "orn.html" (dict "name" "hl" "tone" "yellow" "stretch" true "lite" true "page" .) }}</span>.</h1>
-      <p class="hc-lead">Free MYP lessons for Grades 6 to 10, made by a working teacher: <a href="/labs/">{{ len $labs }} virtual labs</a>, <a href="/worksheets/">{{ len $gens }} worksheet generators</a>, <a href="/assessment/">{{ len $packs }} assessment packs</a> with Word downloads, and <a href="/eal/">{{ len $units }} EAL word units</a> in Chinese, Korean and Japanese.</p>
-      <div class="hc-actions">
-        <a class="hc-btn hc-btn--ink" href="/resources/">Find a lesson for Monday</a>
-        <a class="hc-btn" href="/labs/">{{ partial "icon.html" "testtube" }} Try a lab</a>
-        <a class="hc-btn hc-btn--ghost" href="/students/">I'm a student</a>
-      </div>
+      <p class="hc-lead">Free MYP lessons, labs, worksheets and tests, made by a working teacher. What do you teach?</p>
+      {{- /* the picker is a plain GET form to /resources/, so it works without JavaScript */}}
+      <form class="hc-pick" action="/resources/" method="get" aria-label="Find a resource">
+        <fieldset><legend>Subject</legend><div class="hc-opts">
+          {{- range slice (dict "v" "Mathematics" "l" "Maths") (dict "v" "Science" "l" "Science") }}<label><input type="radio" name="subject" value="{{ .v }}"><span>{{ .l }}</span></label>{{ end }}</div></fieldset>
+        <fieldset><legend>Grade</legend><div class="hc-opts">
+          {{- range partial "grades/list.html" "live" }}<label><input type="radio" name="grade" value="{{ .num }}"><span><span class="hc-sr">Grade </span>{{ .num }}</span></label>{{ end }}</div></fieldset>
+        <button type="submit" class="hc-btn hc-btn--ink">Show me what you have</button>
+      </form>
+      <p class="hc-also"><a href="/labs/">Try a lab</a> <a href="/students/">I'm a student</a></p>
       {{ partial "home/season.html" . }}
     </div>
 
@@ -69,19 +68,4 @@
     <button type="button" class="hc-motion" data-hc-motion hidden><span class="hc-motion-i" aria-hidden="true"></span><span class="hc-motion-t">Pause animations</span></button>
   </div>
 
-  <div class="hc-inside" role="navigation" aria-label="Inside LearnLattice">
-    <span class="hc-inside-k">Inside</span>
-    {{- range slice
-      (dict "t" "Virtual labs" "u" "/labs/" "i" "flask")
-      (dict "t" "Worksheet generators" "u" "/worksheets/" "i" "worksheet")
-      (dict "t" "Assessment hub" "u" "/assessment/" "i" "rubric")
-      (dict "t" "EAL support" "u" "/eal/" "i" "globe-language")
-      (dict "t" "Find anything" "u" "/resources/" "i" "magnifier")
-      (dict "t" "Unit planning" "u" "/unit-planning/" "i" "clipboard")
-      (dict "t" "Enhanced MYP" "u" "/enhanced-myp/" "i" "compass")
-      (dict "t" "Thinking task" "u" "/thinking-task/" "i" "bulb")
-    }}
-    <a href="{{ .u }}">{{ partial "icon.html" .i }}<span>{{ .t }}</span></a>
-    {{- end }}
-  </div>
 </section>

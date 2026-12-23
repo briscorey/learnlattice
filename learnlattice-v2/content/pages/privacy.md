@@ -34,6 +34,8 @@ Some tools remember your progress so you can pick up where you left off. They sa
 | What is saved | Where it comes from |
 |---|---|
 | Dark mode on or off | the dark mode button (`ll-dark`) |
+| The labs, tasks and worksheets you save to My shelf | the "Save to my shelf" button (`ll-keep`) |
+| The grade you last chose, and whether you paused the animations | subject pages and the home page (`ll-shelf-grade`, `ll-motion`) |
 | Your EAL language choice (Chinese, Korean or Japanese help) | EAL word pages and units (`ll-eal-lang`) |
 | Your predictions and explanations in a virtual lab | the Predict, Investigate, Explain steps in each lab (`ll-lab-…`) |
 | Points, badges, streaks and practice history | the student area and practice tools (`ll_eng_…`, `ll_ct_…`, `ll_vocab_…`) |

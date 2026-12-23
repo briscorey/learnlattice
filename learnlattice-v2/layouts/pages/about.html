@@ -94,6 +94,12 @@
 </section>
 {{ end }}
 
+</div>
+{{/* ── The island map: the logo as places to visit (partial home/map.html; its pause button is home.js) ── */}}
+{{ partial "css.html" (dict "page" . "href" "/css/home.css") }}
+<div class="hc abn-map">{{ partial "home/map.html" . }}</div>
+<script src="{{ partialCached "asset.html" "/js/home.js" "/js/home.js" }}" defer></script>
+<div class="abn">
 {{/* ── Contact ── */}}
 <section class="abn-contact" id="contact">
   <aside class="nb-sticky abn-write">

@@ -1,6 +1,6 @@
 {{- /*
-  Homepage feature bands (production homepage, from concept C "Studio editorial"): four big moments, one per part of
-  the site, each counted from the data, never hard-coded. Called from layouts/index.html with the page as context.
+  Homepage feature bands (production homepage, from concept C "Studio editorial"): the labs in full, then three tools
+  side by side, each counted from the data, never hard-coded. Called from layouts/index.html with the page as context.
     01 labs        home/feat-labs.html   auto-cycling lab previews (tabs; pause; calm under reduced motion)
     02 generators  home/feat-gens.html   a live mini generator on the real worksheet engine, lazy-loaded in view
     03 assessment  home/feat-packs.html  four criterion packs dealt out as cards
@@ -10,7 +10,9 @@
 {{- partial "home/feat-assets.html" (dict "page" . "js" true) -}}
 <div class="hf" id="features">
 {{ partial "home/feat-labs.html" . }}
+<div class="hf-trio">
 {{ partial "home/feat-gens.html" . }}
 {{ partial "home/feat-packs.html" . }}
 {{ partial "home/feat-eal.html" . }}
+</div>
 </div>

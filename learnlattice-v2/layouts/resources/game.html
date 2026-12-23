@@ -63,6 +63,9 @@
 
 </div>
 
+{{ with .Params.game_url }}<div class="gks">{{ partial "keep-share.html" (dict "page" $ "type" "Game" "class" true "url" (index (split . "?") 0)) }}</div>{{ end }}
+{{ partial "game-next.html" . }}
+
 {{/* Language support under the game (pages with eal_unit), outside the full-height game frame */}}
 {{ with partialCached "eal/model.html" . .RelPermalink }}<div class="game-eal">{{ partial "eal/support-panel.html" $ }}</div>{{ end }}
 

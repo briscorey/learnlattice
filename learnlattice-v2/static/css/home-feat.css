@@ -15,7 +15,7 @@
 .hf-band { padding: clamp(56px, 7.5vw, 104px) 0; position: relative; }
 
 /* shared pill: chips, links and buttons */
-.hf-brs a, .hf-pills button, .hf-langs button, .hf-new, .hf-pause { display: inline-flex; border: 2px solid var(--i-);
+.hf-pills button, .hf-langs button, .hf-new, .hf-pause { display: inline-flex; border: 2px solid var(--i-);
   border-radius: 999px; background: var(--p-); text-decoration: none; font-weight: 700; }
 
 /* type */
@@ -77,11 +77,6 @@
 .hf-gens { --t: var(--wash-purple); --tk: var(--wash-purple-ink); background: color-mix(in srgb, var(--t) 24%, var(--p-)); border-block: 2px solid var(--i-); }
 .hf-gens .hf-in { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
 .hf-gens .hf-head { order: 2; }
-.hf-brs { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.hf-brs a { gap: 6px; align-items: baseline; padding: 8px 14px; border-radius: 10px; box-shadow: 3px 3px 0 var(--c, var(--t)); }
-.hf-brs b { font: 800 19px var(--se); color: var(--ck, var(--tk)); }
-.hf-br-number-sense { --c: var(--wash-blue); --ck: var(--wash-blue-ink); } .hf-br-geometry { --c: var(--wash-green); --ck: var(--wash-green-ink); }
-.hf-br-statistics { --c: var(--wash-pink); --ck: var(--wash-pink-ink); }
 .hf-pills, .hf-langs { display: flex; flex-wrap: wrap; gap: 8px; }
 .hf-pills { margin-bottom: 20px; }
 .hf-pills button, .hf-langs button { padding: 7px 14px; min-height: 40px; }
@@ -141,9 +136,6 @@
 
 /* 04 EAL */
 .hf-eal { --t: var(--wash-teal); --tk: var(--wash-teal-ink); background: color-mix(in srgb, var(--t) 22%, var(--p-)); border-block: 2px solid var(--i-); }
-.hf-units { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.hf-units a { display: inline-block; padding: 5px 11px; border-radius: 999px; border: 1.5px solid var(--ru); background: var(--p-); font-size: 13.5px; text-decoration: none; }
-.hf-units a:hover { border-color: var(--tk); color: var(--tk); }
 .hf-flipw { display: grid; justify-items: center; gap: 18px; perspective: 1400px; }
 .hf-flip { position: relative; width: min(440px, 100%); aspect-ratio: 5 / 3; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.4, 1.4, .5, 1); }
 .hf-flip.is-b { transform: rotateY(180deg); }
@@ -165,35 +157,13 @@
 .hf-proof .hf-in { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; gap: 34px 24px; }
 .hf-proof .hf-in > * { grid-column: span 4; }
 .hf-proof .hf-k, .hf-proof .hf-notes { grid-column: 1 / -1; margin: 0; }
-.hf-proof .hf-quote, .hf-proof .hf-grades { grid-column: 1 / span 8; }
+.hf-proof .hf-quote { grid-column: 1 / span 8; }
 .hf-quote { margin: 0; position: relative; padding-left: 88px; }
 .hf-quote::before { content: "\201C"; position: absolute; left: -4px; top: -30px; font: 800 170px/1 var(--se); color: var(--wash-pink); }
 .hf-quote p:first-child { font: italic 500 clamp(25px, 3vw, 40px)/1.22 var(--se); letter-spacing: -.015em; margin: 0 0 10px; text-wrap: pretty; }
 .hf-sign { margin: 0; font-size: 34px; color: var(--wash-blue-ink); }
-.hf-stats { margin: 0; border-top: 3px solid var(--i-); }
-.hf-stats div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--ru); }
-.hf-stats dt { order: 2; text-align: right; font-size: 15px; color: var(--mu); }
-.hf-stats dd { margin: 0; font: 800 38px/1 var(--se); }
-.hf-stats div:nth-child(1) dd { color: var(--wash-amber-ink); } .hf-stats div:nth-child(2) dd { color: var(--wash-purple-ink); }
-.hf-stats div:nth-child(3) dd { color: var(--wash-green-ink); } .hf-stats div:nth-child(4) dd { color: var(--wash-teal-ink); }
-.hf-stats div:nth-child(5) dd { color: var(--wash-pink-ink); }
 .hf-sub { font: 700 22px var(--se); margin: 0 0 10px; }
 .hf-sub.ll-hand { font: 600 30px/1 'Caveat', 'Caveat Fallback', cursive; color: var(--wash-pink-ink); }
-/* one column per live grade (--n from data/grades.yaml, set inline): 4 today, 5 when Grade 10 goes live */
-.hf-grades { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 14px; }
-.hf-grades .hf-sub { grid-column: 1 / -1; margin: 0; }
-.hf-grade { display: grid; justify-items: center; align-content: start; gap: 2px; padding: 10px 8px 14px; border: 2px solid var(--i-); border-radius: 14px;
-  background: var(--p-); text-decoration: none; text-align: center; transition: transform .2s, box-shadow .2s; box-shadow: 5px 5px 0 var(--g); }
-/* Shadow colour: the grade's registry wash (--gw, inline from data/grades.yaml colour_w); grades with a site wash token
-   use the token instead, so dark mode follows it */
-.hf-grade { --g: var(--gw, var(--wash-blue)); }
-.hf-grade[data-g="6"] { --g: var(--wash-orange); } .hf-grade[data-g="7"] { --g: var(--wash-green); }
-.hf-grade[data-g="8"] { --g: var(--wash-purple); } .hf-grade[data-g="9"] { --g: var(--wash-blue); }
-.hf-grade[data-g="10"] { --g: var(--wash-teal); }
-.hf-grade:hover { transform: translate(-2px, -3px) rotate(-1deg); box-shadow: 8px 8px 0 var(--g); }
-.hf-grade .art { width: 100%; height: auto; aspect-ratio: 1; }
-.hf-grade b { font: 700 19px var(--se); }
-.hf-grade small { font-size: 12.5px; line-height: 1.35; color: var(--mu); }
 .hf-week > a:not(.hf-all), .hf-notes > a { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px dashed var(--ru); text-decoration: none; }
 .hf-week small, .hf-notes small { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--mu); }
 .hf-week span, .hf-notes span { font: 600 17px/1.3 var(--se); }
@@ -235,11 +205,6 @@ html.dark .hf-eal { background: color-mix(in srgb, var(--wash-teal) 16%, var(--p
   .hf-card-t { font-size: 16px; }
   .hf-card-dl { font-size: 12px; }
   .hf-quote { padding: 44px 0 0; } .hf-quote::before { font-size: 110px; top: -18px; }
-  .hf-grades { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* an odd number of grades (5 once Grade 10 is live): the last tile takes the full row, art beside the text */
-  .hf-grade:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; grid-template-columns: 96px minmax(0, 1fr); column-gap: 14px;
-    justify-items: start; align-items: center; text-align: left; }
-  .hf-grade:last-of-type:nth-of-type(odd) .art { grid-row: span 2; }
 }
 
 /* calm */
@@ -248,3 +213,16 @@ html.dark .hf-eal { background: color-mix(in srgb, var(--wash-teal) 16%, var(--p
   .hf-js .hf-rv, .hf-js .hf-deal .hf-card { opacity: 1; transform: rotate(var(--r)); }
   .hf-js .hf-rv { transform: none; }
 }
+
+/* three tools side by side: head on top, the live piece under it */
+.hf-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 2px solid var(--i-); }
+.hf-trio .hf-band { padding: clamp(36px, 4vw, 56px) 0; border-block: 0; display: grid; } .hf-trio .hf-band + .hf-band { border-left: 2px solid var(--i-); }
+.hf-trio .hf-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 26px; padding-inline: clamp(18px, 2.2vw, 34px); max-width: none; width: 100%; box-sizing: border-box; align-items: center; }
+.hf-trio .hf-head { order: 0; align-self: start; } .hf-trio .hf-head h2 { font-size: clamp(23px, 1.9vw, 29px); line-height: 1.12; } .hf-trio .hf-big { font-size: 2.7em; }
+.hf-trio .hf-dek { font-size: 16.5px; margin: 0; } .hf-trio .hf-pills { display: none; }
+.hf-trio .hf-sheet { min-height: 0; padding: 20px 18px 16px; box-shadow: 8px 8px 0 var(--t); } .hf-trio .hf-qs { height: 176px; } .hf-trio .hf-sheet-t { font-size: 17px; }
+.hf-trio .hf-qs li { font-size: 17px; grid-template-columns: 24px minmax(0, 1fr) auto; } .hf-trio .hf-a { font-size: 22px; }
+.hf-trio .hf-deal { gap: 14px; padding: 4px 8px 8px 0; } .hf-trio .hf-card { min-height: 158px; padding: 12px; gap: 6px; box-shadow: 5px 5px 0 var(--t); } .hf-trio .hf-card:nth-child(2n) { margin-top: 10px; }
+.hf-trio .hf-card-c { font-size: 38px; } .hf-trio .hf-card-t { font-size: 16.5px; } .hf-trio .hf-card-k { letter-spacing: .02em; text-transform: none; font-size: 12px; } .hf-trio .hf-card-top { gap: 8px; padding-bottom: 6px; } .hf-trio .hf-rub { display: none; }
+.hf-trio .hf-face { box-shadow: 8px 8px 0 var(--t); } .hf-trio .hf-face b { font-size: clamp(32px, 3.2vw, 50px); } .hf-trio .hf-def { font-size: 16px; min-height: 4.5em; }
+@media (max-width: 960px) { .hf-trio { grid-template-columns: minmax(0, 1fr); } .hf-trio .hf-band + .hf-band { border-left: 0; border-top: 2px solid var(--i-); } }

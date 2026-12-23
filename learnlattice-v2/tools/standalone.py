@@ -38,7 +38,7 @@ ART = os.path.join(ROOT, "layouts", "partials", "art")
 URL_RE = re.compile(r"(?<=[\"'(=])(?P<path>/(?:css/[\w./-]+\.css|js/[\w./-]+\.js|icons/v/[\w-]+\.svg))(?P<q>\?v=[0-9a-f]*)?(?=[#\"')\s])")
 SPOT_RE = re.compile(r"<!--lls-spot (?P<args>[^>]*?)-->(?P<body>.*?)<!--/lls-spot-->", re.S)
 _hash_cache = {}
-SHELL_RE = re.compile(r"<!--lls-(?P<kind>head|bar|foot)(?P<args>[^>]*?)-->(?P<body>.*?)<!--/lls-(?P=kind)-->", re.S)
+SHELL_RE = re.compile(r"<!--lls-(?P<kind>head|bar|next|foot)(?P<args>[^>]*?)-->(?P<body>.*?)<!--/lls-(?P=kind)-->", re.S)
 
 LOGO = ('<svg class="lls-logo" viewBox="0 0 120 120" aria-hidden="true" focusable="false">'
         '<path d="M35 30 60 15 85 30V62L60 78 35 62ZM60 78v27" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -55,7 +55,22 @@ DARK_JS = ("(function(){var c=document.documentElement.classList;try{var d=local
            "try{if(self!==top||/[?&]embed=1/.test(location.search))c.add('lls-embed')}catch(e){c.add('lls-embed')}})()")
 
 
+NEXT_WORDS = {"lab": "Try the lab", "learn": "Learn it", "practise": "Practise", "test": "Test", "teach": "For teachers"}
+
+
+def next_steps(game):
+    """The three links under a game, from data/game_next.yaml (the same data as partial game-next.html)."""
+    import yaml
+    with open(os.path.join(ROOT, "data", "game_next.yaml"), encoding="utf-8") as fh:
+        rows = yaml.safe_load(fh)[game]
+    return ('<nav class="lls-next" id="next" aria-labelledby="lls-next-h"><h2 id="lls-next-h">Finished? Try one of these</h2><ul>%s</ul></nav>'
+            % "".join('<li><a class="lls-n lls-n--%s" href="%s"><small>%s</small><b>%s</b></a></li>' % (
+                r["do"], html.escape(r["url"]), NEXT_WORDS[r["do"]], html.escape(r["title"])) for r in rows))
+
+
 def shell(kind, attrs):
+    if kind == "next":
+        return next_steps(attrs["game"])
     hub, label = attrs.get("hub", ""), html.escape(attrs.get("label", ""))
     if kind == "head":
         out = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32">'
@@ -69,8 +84,9 @@ def shell(kind, attrs):
         crumb = ('<nav class="lls-crumbs" aria-label="Breadcrumb"><a href="%s">%s</a></nav>' % (html.escape(hub), label)) if hub and label else ""
         return ('<a class="lls-skip" href="#main">Skip to content</a><header class="lls-bar">'
                 '<a class="lls-brand" href="/" title="Back to LearnLattice">%s<span>LearnLattice</span></a>%s'
-                '<div class="lls-bar-end"><button type="button" class="lls-dark" aria-label="Dark mode" aria-pressed="false" '
-                'title="Dark mode">%s%s</button></div></header>' % (LOGO, crumb, MOON, SUN))
+                '<div class="lls-bar-end">%s<button type="button" class="lls-dark" aria-label="Dark mode" aria-pressed="false" '
+                'title="Dark mode">%s%s</button></div></header>' % (
+                    LOGO, crumb, '<a class="lls-tonext" href="#next">What next?</a>' if attrs.get("next") else "", MOON, SUN))
     links = '<a href="/">LearnLattice home</a>'
     if hub and label:
         links += '<a href="%s">%s</a>' % (html.escape(hub), label)

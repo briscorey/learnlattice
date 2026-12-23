@@ -20,6 +20,7 @@
     <h1>{{ .Title }}</h1>
     <p class="ws-promise">{{ .Params.promise }}</p>
     <ul class="ws-chips" aria-label="Curriculum">{{ range $s.tags }}<li>{{ . }}</li>{{ end }}<li class="ws-chip-lv">Bronze · Silver · Gold</li></ul>
+    {{ partial "keep-share.html" (dict "page" . "type" "Worksheet generator") }}
     {{- if $hasVis }}{{ partial $vis . }}{{ end }}
   </header>
 </div>

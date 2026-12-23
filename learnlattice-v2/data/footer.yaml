@@ -18,6 +18,7 @@
       - {"label": "Maths teaching sequences", "url": "/sequences/"}
       - {"label": "Warm-up games", "url": "/games/"}
       - {"label": "Find a resource", "url": "/resources/"}
+      - {"label": "My shelf", "url": "/resources/#my-shelf"}
       - {"label": "What's new", "url": "/new/"}
   - "title": "About"
     "links":
