@@ -251,7 +251,7 @@ pages:
 - {page: "resources/btc-the-tax-collector", type: thinking, score: 98, missing: [why]}
 - {page: "resources/btc-the-water-jug-problem", type: thinking, score: 100, missing: []}
 - {page: "resources/build-a-volcano", type: task, score: 29, missing: [pack, rubric, samples, sheet, summary]}
-- {page: "resources/bus-or-tram-criterion-d", type: task, score: 74, missing: [pack, samples, hook, links, words]}
+- {page: "resources/bus-or-tram-criterion-d", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/camping-stove-fuels-criterion-c", type: task, score: 100, missing: []}
 - {page: "resources/can-you-find-a-planet", type: task, score: 29, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/catalase-and-temperature-criterion-c", type: task, score: 98, missing: [seo]}
