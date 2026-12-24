@@ -92,6 +92,12 @@ shape never changes the others, and two agents drawing the same thing get the sa
 3. Use `{{ partial "icon.html" "<id>" }}`. If it replaces an emoji, update the baseline:
    `python3 tools/check_art.py --update-baseline`.
 
+### Buttons
+
+One family on every page: a pill with a 2 px ink edge and a hard 4 px shadow, no gradients. The main button is solid ink with a pink
+shadow on hubs and solid subject colour with a yellow shadow on tasks and labs; every other button is white. On hover it lifts 2 px towards
+the top left. Small labels above a title are white pills, never gradient ones.
+
 ### Add a picture for one page
 
 Every resource page without a `summary_card` opens on `resource-hero.html`, which shows that page's own picture. Draw
@@ -100,6 +106,11 @@ what is in the task: its shapes, its numbers, its story (the Painting the Cube p
 1. Write `def name(a):` in `art/pages/maths.py` or `science.py` and add `"page-slug": name` to `PAGES`.
 2. `python3 tools/gen_ink.py --only page:<slug>`, then look at it in light and dark.
 3. `python3 tools/check_art.py` fails when a page has no picture, a picture has no page, or one is over 14 KB.
+
+**On cards.** `gen_ink.py` also writes each page picture standing still, as `assets/page-art/<slug>.svg`. Cards on the grade
+pages, the subject pages' Start here, the Students page and the resource listings show it (`layouts/partials/pick-pic.html`, `page-pic.html`).
+A task whose page opens on an interactive can have a picture for its cards only: add it to `CARDS` in `art/pages/cards.py`
+(worksheet generators are named `ws-` and the last part of their address). Without one, a card falls back to its scene.
 
 **Make it move (optional).** Every page picture draws itself once (`layouts/partials/page-art-motion.html`). To show the
 idea as well, wrap the part that matters: `with a.move("from", x=-88, y=34, o=0):`. Draw the part in its **final** place, so

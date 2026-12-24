@@ -2,7 +2,7 @@
        closed lists that link everything for the grade (no JavaScript needed). Until December 2026 it printed every
        resource in full (17 screens for Grade 7). Panel: partials/find/panel.html; rules: static/js/find.js; checks:
        check_built.py rule 20. Old #mathematics, #biology... links open the matching list. */ -}}
-{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/find.css") }}{{ end }}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/find.css") }}{{ partial "art-css.html" . }}{{ end }}
 {{ define "main" }}
 {{ $gradeTitle := .Title }}{{ $gradeNum := int (replaceRE `\D` "" $gradeTitle | default "0") }}
 {{ $all := where (partialCached "resources-live.html" site "live") "Params.year_levels" "intersect" (slice $gradeTitle) }}

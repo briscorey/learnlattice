@@ -1,5 +1,16 @@
+{{- /* /students/ (content/pages/students.md): the way in for students. Four doors, topics people get stuck on, tools, and six tasks with
+       their own pictures. Styles: the shelf-hub, assess-hub and find sheets, like the other hubs, plus a few lines here.
+       The streak line shows only from the second day in a row: a first visit used to open on a row of empty grey boxes. */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/assess-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/find.css") }}{{ partial "art-css.html" . }}
+<style>
+.stu .ah-doors{grid-template-columns:repeat(4,minmax(0,1fr))}.stu .ah-door--p{--k:var(--num);--kw:var(--num-w)}.sp.stu .ah-door{grid-template-rows:auto auto;align-content:center}.stu .ah-door b{font-size:20px;align-self:end}.stu .ah-door span{align-self:start}
+.stu-pills{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}.sp .stu-pills a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:5px 16px 5px 10px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-weight:700;font-size:16px}
+.stu-pills .ink-icon{width:26px;height:26px}.sp .stu-pills a:hover{border-color:var(--geo);background:var(--geo-w)}.sp .stu-pills .stu-all{padding-left:18px;background:var(--geo-w);border-color:color-mix(in srgb,var(--geo) 40%,transparent)}
+.stu-run{margin:14px 0 0}.stu-run[hidden]{display:none}
+@media (max-width:1000px){.stu .ah-doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.stu .ah-doors{gap:8px}.sp.stu .ah-door{grid-template-columns:minmax(0,1fr);gap:4px;align-content:start;padding:12px}.stu .ah-door .ink-icon{grid-row:auto;width:36px;height:36px}.stu .ah-door b{font-size:18px}.stu .ah-door span{font-size:14.5px;line-height:1.35}}
+</style>{{ end }}
 {{ define "main" }}
-
 {{ $allResources := partialCached "resources-live.html" site "live" }}
 {{ $st := partialCached "maths/static-tools.html" site "st" }}
 {{ $explainers := (where $allResources "Params.resource_types" "intersect" (slice "Explainer" "Visual Explainer")) | append $st.inter }}
@@ -8,227 +19,66 @@
 {{ $examRevisions := slice }}
 {{ range $allResources }}{{ if or (in (.Params.resource_types | default slice) "Exam Revision") (strings.Contains (.Params.game_url | default "") "/games/revision/") }}{{ $examRevisions = $examRevisions | append . }}{{ end }}{{ end }}
 
-<div class="sd">
-
-  <!-- ── TOP BAR: streak + XP + title ── -->
-  <header class="sd-top">
-    <div class="sd-top-inner">
-      {{ partial "art.html" (dict "name" "students" "class" "k-stu-art" "page" .) }}
-      <div class="sd-top-left">
-        <h1 class="sd-title">What are you working on?</h1>
-        <p class="sd-subtitle">No login. No tracking. Just pick where you want to start.</p>
-      </div>
-      <div class="sd-top-right" id="sdEngBar"></div>
-    </div>
-    <div class="sd-week" id="sdWeekMap"></div>
-  </header>
-
-  <!-- ── MAIN DASHBOARD GRID ── -->
-  <div class="sd-main">
-
-    <!-- LEFT: Tools + Help topics -->
-    <div class="sd-col-left">
-
-      <!-- Tools grid: 3 featured + 4 standard -->
-      <section class="sd-section">
-        <h2 class="sd-section-title">Your tools</h2>
-        <div class="sd-tools">
-          <a href="/students/command-terms/" class="sd-tool sd-tool--lg sd-tool--teal">
-            <span class="sd-tool-badge">NEW</span>
-            <span class="sd-tool-icon">{{ partial "icon.html" "target" }}</span>
-            <div class="sd-tool-body">
-              <strong>Command Term Trainer</strong>
-              <span>Master the 40 words in every MYP assessment. Browse, test, match.</span>
-            </div>
-          </a>
-          <a href="/students/criteria/" class="sd-tool sd-tool--lg sd-tool--blue">
-            <span class="sd-tool-badge">NEW</span>
-            <span class="sd-tool-icon">{{ partial "icon.html" "clipboard" }}</span>
-            <div class="sd-tool-body">
-              <strong>Criterion Self-Assessment</strong>
-              <span>What does a 6 actually look like? Read, compare, rate your work.</span>
-            </div>
-          </a>
-          <a href="/students/vocabulary/" class="sd-tool sd-tool--lg sd-tool--violet">
-            <span class="sd-tool-badge">NEW</span>
-            <span class="sd-tool-icon">{{ partial "icon.html" "book" }}</span>
-            <div class="sd-tool-body">
-              <strong>Vocabulary Practice</strong>
-              <span>102 terms with spaced repetition. Wrong answers come back sooner.</span>
-            </div>
-          </a>
-          <a href="/students/quick-check/" class="sd-tool">
-            <span class="sd-tool-icon">{{ partial "icon.html" "bolt" }}</span>
-            <div class="sd-tool-body">
-              <strong>Quick Check</strong>
-              <span>5 questions, 2 minutes.</span>
-            </div>
-          </a>
-          <a href="/students/checklist/" class="sd-tool">
-            <span class="sd-tool-icon">{{ partial "icon.html" "tick" }}</span>
-            <div class="sd-tool-body">
-              <strong>Investigation Checklist</strong>
-              <span>Am I done? Check before you submit.</span>
-            </div>
-          </a>
-          <a href="/students/formulas/" class="sd-tool">
-            <span class="sd-tool-icon">{{ partial "icon.html" "protractor" }}</span>
-            <div class="sd-tool-body">
-              <strong>Formula Sheets</strong>
-              <span>Every formula. Print or bookmark.</span>
-            </div>
-          </a>
-          <a href="/students/simple-explainers/" class="sd-tool">
-            <span class="sd-tool-icon">{{ partial "icon.html" "idea" }}</span>
-            <div class="sd-tool-body">
-              <strong>Simple Explainers</strong>
-              <span>Key topics in plain language.</span>
-            </div>
-          </a>
-          <a href="/students/atl/" class="sd-tool sd-tool--lg" style="border-left-color:#D0457F">
-            <span class="sd-tool-badge">NEW</span>
-            <span class="sd-tool-icon">{{ partial "icon.html" "mirror" }}</span>
-            <div class="sd-tool-body">
-              <strong>ATL Self-Reflection</strong>
-              <span>Rate your learning skills. See your radar chart profile.</span>
-            </div>
-          </a>
-          <a href="/students/plan/" class="sd-tool sd-tool--lg" style="border-left-color:#A0550C">
-            <span class="sd-tool-badge">NEW</span>
-            <span class="sd-tool-icon">{{ partial "icon.html" "calendar" }}</span>
-            <div class="sd-tool-body">
-              <strong>Study Planner</strong>
-              <span>Add assessments. Get a spaced revision schedule.</span>
-            </div>
-          </a>
-          <a href="/students/connections/" class="sd-tool sd-tool--lg" style="border-left-color:#3D86C6">
-            <span class="sd-tool-badge">NEW</span>
-            <span class="sd-tool-icon">{{ partial "icon.html" "brain" }}</span>
-            <div class="sd-tool-body">
-              <strong>Concept Map</strong>
-              <span>See how topics connect across subjects.</span>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <!-- I don't understand.... compact topic pills -->
-      <section class="sd-section">
-        <h2 class="sd-section-title">I don't understand...</h2>
-        <div class="sd-help-pills">
-          {{ $topics := slice
-            (dict "label" "Negative numbers" "url" "/students/help/#negative-numbers" "icon" "plus-minus")
-            (dict "label" "Fractions" "url" "/students/help/#fractions" "icon" "fraction")
-            (dict "label" "Algebra" "url" "/students/help/#algebra" "icon" "variable-x")
-            (dict "label" "Graphs" "url" "/students/help/#graph-reading" "icon" "graph")
-            (dict "label" "Probability" "url" "/students/help/#probability" "icon" "dice")
-            (dict "label" "Density" "url" "/students/help/#density" "icon" "scales")
-            (dict "label" "Forces" "url" "/students/help/#forces" "icon" "force")
-            (dict "label" "Energy" "url" "/students/help/#energy" "icon" "bolt")
-            (dict "label" "Particles" "url" "/students/help/#particles" "icon" "atom")
-            (dict "label" "Food webs" "url" "/students/help/#food-webs" "icon" "leaf")
-            (dict "label" "Circuits" "url" "/students/help/#circuits" "icon" "plug")
-            (dict "label" "Cells" "url" "/students/help/#cells" "icon" "microscope")
-          }}
-          {{ range $topics }}
-          <a href="{{ .url }}" class="sd-help-pill">
-            <span>{{ partial "icon.html" .icon }}</span> {{ .label }}
-          </a>
-          {{ end }}
-          <a href="/students/help/" class="sd-help-pill sd-help-pill--all">All 24 topics →</a>
-        </div>
-      </section>
-    </div>
-
-    <!-- RIGHT: Pathways + Featured -->
-    <div class="sd-col-right">
-
-      <!-- 4 pathway cards. compact -->
-      <section class="sd-section">
-        <h2 class="sd-section-title">Start here</h2>
-        <div class="sd-paths">
-          <a href="/students/help/" class="sd-path" style="--path-color:#1F6FB2">
-            <div class="sd-path-head">
-              <span class="sd-path-emoji">{{ partial "icon.html" "books" }}</span>
-              <strong>Learn</strong>
-            </div>
-            <span class="sd-path-desc">Visual explainers for when concepts don't click yet.</span>
-            <span class="sd-path-count">{{ len $explainers }} explainers</span>
-          </a>
-          <a href="/students/practise/" class="sd-path" style="--path-color:#1F6FB2">
-            <div class="sd-path-head">
-              <span class="sd-path-emoji">{{ partial "icon.html" "pencil" }}</span>
-              <strong>Practise</strong>
-            </div>
-            <span class="sd-path-desc">Step-by-step worked examples at your own pace.</span>
-            <span class="sd-path-count">{{ len $workedExamples }} examples</span>
-          </a>
-          <a href="/games/" class="sd-path" style="--path-color:#C0186A">
-            <div class="sd-path-head">
-              <span class="sd-path-emoji">{{ partial "icon.html" "gamepad" }}</span>
-              <strong>Play</strong>
-            </div>
-            <span class="sd-path-desc">The maths and science IS the game. No pressure.</span>
-            <span class="sd-path-count">{{ len $games }} games</span>
-          </a>
-          <a href="/vocabulary/" class="sd-path" style="--path-color:#A0550C">
-            <div class="sd-path-head">
-              <span class="sd-path-emoji">{{ partial "icon.html" "abc" }}</span>
-              <strong>Vocabulary</strong>
-            </div>
-            <span class="sd-path-desc">102 key terms with visual definitions and examples.</span>
-            <span class="sd-path-count">Browse all →</span>
-          </a>
-          <a href="/revision/" class="sd-path" style="--path-color:#C0186A">
-            <div class="sd-path-head">
-              <span class="sd-path-emoji">{{ partial "icon.html" "stopwatch" }}</span>
-              <strong>Revision Mode</strong>
-            </div>
-            <span class="sd-path-desc">Timed flashcards, quizzes, and formula practice.</span>
-            <span class="sd-path-count">Start a session →</span>
-          </a>
-          <a href="/students/exam-revision/" class="sd-path" style="--path-color:#C0186A">
-            <div class="sd-path-head">
-              <span class="sd-path-emoji">{{ partial "icon.html" "note" }}</span>
-              <strong>Exam Revision</strong>
-            </div>
-            <span class="sd-path-desc">Full unit reviews with scaffolded stages before your assessment.</span>
-            <span class="sd-path-count">{{ len $examRevisions }} review{{ if gt (len $examRevisions) 1 }}s{{ end }} →</span>
-          </a>
-        </div>
-      </section>
-
-      <!-- Try something fascinating. compact -->
-      <section class="sd-section">
-        <h2 class="sd-section-title">Try something fascinating</h2>
-        <div class="sd-featured">
-          {{ $featured := slice
-            (dict "title" "The Monty Hall Problem" "desc" "Three doors. One prize. Should you switch?" "url" "/resources/the-monty-hall-problem/" "color" "#C0186A")
-            (dict "title" "The Egg Drop Challenge" "desc" "Protect a raw egg from 3 metres. Paper and tape only." "url" "/resources/the-egg-drop-challenge/" "color" "#1F6FB2")
-            (dict "title" "The Colour-Changing Cabbage" "desc" "One vegetable. Six liquids. A rainbow." "url" "/resources/the-colour-changing-cabbage/" "color" "#C0186A")
-            (dict "title" "The Power of Doubling" "desc" "$1 million or a penny doubled for 30 days?" "url" "/resources/the-power-of-doubling/" "color" "#A0550C")
-            (dict "title" "The Pizza Problem" "desc" "A 16-inch pizza ≈ TWO 12-inch pizzas." "url" "/resources/the-pizza-problem/" "color" "#1F6FB2")
-            (dict "title" "Can You Find a Planet?" "desc" "7 planets. 40 light-years away. Never seen." "url" "/resources/can-you-find-a-planet/" "color" "#2E7A4C")
-          }}
-          {{ range $featured }}
-          <a href="{{ .url }}" class="sd-feat" style="--feat-color:{{ .color }}">
-            <strong>{{ .title }}</strong>
-            <span>{{ .desc }}</span>
-          </a>
-          {{ end }}
-        </div>
-      </section>
-
-    </div>
+<div class="sp ah stu">
+<div class="sp-hero">
+  <div class="sp-hero-copy">
+    <p class="sp-kicker">For students · free · no login</p>
+    <h1>What are you working on?</h1>
+    <p class="sp-lead">Pick a door. Anything you save stays on this device.</p>
+    <div class="stu-run" id="stuRun" hidden></div>
   </div>
+  <span class="sp-hero-art">{{ partial "art-use.html" (dict "name" "students" "page" .) }}</span>
+</div>
+<div class="ah-doors">
+  <a class="ah-door ah-door--r" href="/students/help/">{{ partial "icon.html" "idea" }}<b>I'm stuck</b><span>{{ len $explainers }} explainers with pictures</span></a>
+  <a class="ah-door ah-door--p" href="/students/practise/">{{ partial "icon.html" "pencil" }}<b>I want to practise</b><span>{{ len $workedExamples }} worked examples, step by step</span></a>
+  <a class="ah-door" href="/students/exam-revision/">{{ partial "icon.html" "stopwatch" }}<b>I have a test</b><span>{{ len $examRevisions }} full unit review{{ if ne (len $examRevisions) 1 }}s{{ end }}</span></a>
+  <a class="ah-door ah-door--c" href="/games/">{{ partial "icon.html" "gamepad" }}<b>I want to play</b><span>{{ len $games }} games where the maths or science is the game</span></a>
+</div>
+
+<section class="ah-sec" aria-labelledby="stu-stuck">
+  <h2 id="stu-stuck">I don't understand…</h2>
+  <p class="ah-lead">Tap a topic for a short explanation with a picture.</p>
+  <ul class="stu-pills">
+    {{- range slice (dict "l" "Negative numbers" "k" "negative-numbers" "i" "plus-minus") (dict "l" "Fractions" "k" "fractions" "i" "fraction") (dict "l" "Algebra" "k" "algebra" "i" "variable-x") (dict "l" "Graphs" "k" "graph-reading" "i" "graph") (dict "l" "Probability" "k" "probability" "i" "dice") (dict "l" "Density" "k" "density" "i" "scales") (dict "l" "Forces" "k" "forces" "i" "force") (dict "l" "Energy" "k" "energy" "i" "bolt") (dict "l" "Particles" "k" "particles" "i" "atom") (dict "l" "Food webs" "k" "food-webs" "i" "leaf") (dict "l" "Circuits" "k" "circuits" "i" "plug") (dict "l" "Cells" "k" "cells" "i" "microscope") }}
+    <li><a href="/students/help/#{{ .k }}">{{ partial "icon.html" .i }}{{ .l }}</a></li>
+    {{- end }}
+    <li><a class="stu-all" href="/students/help/">All 24 topics</a></li>
+  </ul>
+</section>
+
+<section class="ah-sec" aria-labelledby="stu-wow">
+  <h2 id="stu-wow">Try something fascinating</h2>
+  <p class="ah-lead">Six questions with surprising answers.</p>
+  <div class="fd-grid">
+    {{- range slice
+      (dict "t" "The Monty Hall Problem" "d" "Three doors. One prize. Should you switch?" "u" "the-monty-hall-problem" "s" "Maths" "i" "dice" "n" "assess")
+      (dict "t" "The Egg Drop Challenge" "d" "Protect a raw egg from 3 metres. Paper and tape only." "u" "the-egg-drop-challenge" "s" "Physics" "i" "force" "n" "more")
+      (dict "t" "The Colour-Changing Cabbage" "d" "One vegetable. Six liquids. A rainbow." "u" "the-colour-changing-cabbage" "s" "Chemistry" "i" "flask" "n" "teach")
+      (dict "t" "The Power of Doubling" "d" "$1 million, or a penny doubled for 30 days?" "u" "the-power-of-doubling" "s" "Maths" "i" "calculator" "n" "eal")
+      (dict "t" "The Pizza Problem" "d" "How many 12-inch pizzas make one 16-inch pizza?" "u" "the-pizza-problem" "s" "Maths" "i" "pie" "n" "practise")
+      (dict "t" "Can You Find a Planet?" "d" "7 planets. 40 light-years away. Never seen." "u" "can-you-find-a-planet" "s" "Space" "i" "planet" "n" "lab") }}
+    {{ partial "find/card.html" (dict "need" .n "type" .s "icon" .i "title" .t "url" (printf "/resources/%s/" .u) "desc" .d "meta" slice) }}
+    {{- end }}
+  </div>
+</section>
+
+<section class="ah-sec" aria-labelledby="stu-tools">
+  <h2 id="stu-tools">Tools for your work</h2>
+  <p class="ah-lead">Use them for homework, for a report or the night before a test.</p>
+  <ul class="ah-links">
+    {{- range slice (dict "u" "/students/command-terms/" "i" "target" "t" "Command term trainer" "d" "The 40 words in every MYP assessment") (dict "u" "/students/criteria/" "i" "clipboard" "t" "Mark your own work" "d" "What does a 6 look like? Compare and rate") (dict "u" "/students/quick-check/" "i" "bolt" "t" "Quick check" "d" "5 questions, 2 minutes") (dict "u" "/revision/" "i" "stopwatch" "t" "Revision mode" "d" "Timed flashcards and quizzes") (dict "u" "/students/vocabulary/" "i" "book" "t" "Vocabulary practice" "d" "Words you miss come back sooner") (dict "u" "/vocabulary/" "i" "abc" "t" "Picture word list" "d" "102 key words with pictures") (dict "u" "/students/checklist/" "i" "tick" "t" "Investigation checklist" "d" "Check it before you hand it in") (dict "u" "/students/formulas/" "i" "protractor" "t" "Formula sheets" "d" "Every formula, to print or keep") (dict "u" "/students/simple-explainers/" "i" "speech" "t" "Simple explainers" "d" "Big ideas in plain words") (dict "u" "/students/plan/" "i" "calendar" "t" "Study planner" "d" "Add your tests, get a plan") (dict "u" "/students/atl/" "i" "mirror" "t" "Learning skills check" "d" "Rate your ATL skills, see a chart") (dict "u" "/students/connections/" "i" "brain" "t" "Concept map" "d" "How the topics link up") }}
+    <li><a href="{{ .u }}">{{ partial "icon.html" .i }}<span><b>{{ .t }}</b>{{ .d }}</span></a></li>
+    {{- end }}
+  </ul>
+</section>
 </div>
 
 <script src="{{ partialCached "asset.html" "/js/student-engine.js" "/js/student-engine.js" }}"></script>
 <script>
 if (typeof LL !== 'undefined') {
   LL.streak.update();
-  LL.render.bar('sdEngBar');
-  LL.render.weekHeatmap('sdWeekMap');
+  if (LL.streak.get().count > 1) { document.getElementById('stuRun').hidden = false; LL.render.bar('stuRun'); }
 }
 </script>
 {{ end }}

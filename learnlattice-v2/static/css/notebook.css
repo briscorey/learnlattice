@@ -98,12 +98,12 @@ footer { background: var(--paper-deep) !important; border-top: 1.5px solid var(-
 
 /* ── Buttons: ink with an offset pen shadow ───────────────────────────── */
 .btn-primary, html.dark .btn-primary, .newsletter-btn, .soi-btn {
-  background: var(--ink-pen) !important; color: var(--paper) !important; border: none !important;
-  border-radius: 4px !important; box-shadow: 3px 3px 0 var(--copper) !important;
+  background: var(--ink-pen) !important; color: var(--paper) !important; border: 2px solid var(--ink-pen) !important;
+  border-radius: 999px !important; box-shadow: 4px 4px 0 var(--wash-pink, #F5B8D3) !important;
 }
-.btn-primary:hover, .newsletter-btn:hover, .soi-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--copper) !important; background: var(--ink-pen) !important; }
-.btn-secondary { border: 1.5px solid var(--ink-pen) !important; color: var(--ink-pen) !important; border-radius: 4px !important; background: transparent !important; }
-.ll-btn { border-radius: 4px; border: 1.5px solid var(--ink-pen); color: var(--ink-pen); background: var(--surface-card); }
+.btn-primary:hover, .newsletter-btn:hover, .soi-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--wash-pink, #F5B8D3) !important; background: var(--ink-pen) !important; }
+.btn-secondary { border: 2px solid var(--ink-pen) !important; color: var(--ink-pen) !important; border-radius: 999px !important; background: transparent !important; }
+.ll-btn { border-radius: 999px; border: 1.5px solid var(--ink-pen); color: var(--ink-pen); background: var(--surface-card); }
 .ll-btn--solid, .ll-btn[aria-pressed="true"] { background: var(--ink-pen); color: var(--paper); }
 
 /* ── Cards: paper slips with an ink outline and a solid offset shadow ─── */
@@ -177,7 +177,7 @@ html.dark, html.dark body, .dark body { background-color: var(--paper) !importan
 .nb-sticky .nb-sign { font-size: 34px; margin: 0; }
 .newsletter-cta { border: 1.5px solid var(--ink-pen) !important; border-radius: 4px !important; box-shadow: 5px 5px 0 var(--chlorophyll) !important; background: var(--surface-card) !important; }
 .newsletter-cta::before { display: none !important; }
-.newsletter-input { border: 1.5px solid var(--ink-pen) !important; border-radius: 3px !important; }
+.newsletter-input { border: 2px solid var(--ink-pen) !important; border-radius: 999px !important; padding-left: 20px !important; }
 html.dark nav, .dark nav { background: color-mix(in srgb, var(--paper) 94%, transparent) !important; border-bottom-color: var(--ink-pen) !important; }
 html.dark footer, .dark footer { background: var(--paper-deep) !important; border-top-color: var(--ink-pen) !important; }/* Homepage virtual labs strip */
 

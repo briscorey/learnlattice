@@ -19,10 +19,11 @@
 
 {{ $art := "" }}
 {{ if and .File (eq .Section "resources") }}{{ $art = index site.Data.card_art.pages .File.ContentBaseName }}{{ end }}
+{{ $own := "" }}{{ if .File }}{{ $own = partialCached "page-pic.html" .File.ContentBaseName .File.ContentBaseName }}{{ end }}{{/* its own picture first (art/pages/) */}}
 {{ if not $art }}{{ $art = index site.Data.card_art.subjects $subject | default (index site.Data.card_art.subjects "general") }}{{ end }}
 
 <a class="resource-card rc-inkcard" href="{{ .RelPermalink }}" data-subject="{{ $subjectColor }}">
-  <div class="resource-thumb rc-art rc-{{ $subjectColor }}">{{ partialCached "card-art-use.html" $art $art }}</div>
+  <div class="resource-thumb rc-art rc-{{ $subjectColor }}">{{ if findRE `<svg` $own 1 }}{{ $own }}{{ else }}{{ partialCached "card-art-use.html" $art $art }}{{ end }}</div>
   <div class="resource-body">
     <div class="resource-body-subject rc-text-{{ $subjectColor }}">{{ $subjectLabel }}{{ with $resourceType }}<span class="rc-type">{{ . }}</span>{{ end }}</div>
     <h3>{{ .Title }}</h3>

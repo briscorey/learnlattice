@@ -209,6 +209,9 @@ html.dark .sp-chip[aria-pressed="true"]{color:#141c26}
 .sp-start-head p{margin:0;color:var(--muted);font-size:15px}
 .sp-start-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .sp-pick{padding:12px;border-radius:18px;background:linear-gradient(170deg,var(--soft),var(--card));border:1px solid var(--line)}
+.sp-pick{position:relative}.sp-pick-p{display:grid;place-items:center;grid-template-rows:minmax(0,1fr);height:150px;margin:-12px -12px 12px;border-radius:17px 17px 0 0;overflow:hidden;background:var(--cw)}
+.sp-pick-p svg{display:block;height:138px;width:auto;max-width:100%}.sp-pick-p .art-card{width:100%;height:100%}.sp-pick-p img{width:100%;height:100%;object-fit:cover}
+.sp-pick .sp-c:hover,.sp-pick .sp-c:focus-visible{transform:none}.sp-pick .sp-c::after{content:"";position:absolute;inset:0;border-radius:18px}
 .sp-pick-k{margin:0 2px 8px;font:700 12px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .sp-pick--teach{--c:var(--num);--cw:var(--num-w)}.sp-pick--practise{--c:var(--alg);--cw:var(--alg-w)}.sp-pick--assess{--c:var(--stat);--cw:var(--stat-w)}
 
@@ -322,8 +325,9 @@ html.dark .st-lead>.sp-list>li:first-child .sp-c::before{color:#141c26}
   .sp-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
   .sp-tile{min-height:0;padding:10px 12px;border-radius:16px;gap:2px}
   .sp-tile:last-child:nth-child(odd){grid-column:1/-1}
-  .sp-tile-art{display:none}
-  .sp-tile-t{font-size:16.5px;padding-right:22px}
+  .sp-pick{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:12px}.sp-pick-p{grid-row:1/3;height:auto;min-height:92px;margin:-12px 0 -12px -12px;border-radius:17px 0 0 17px}.sp-pick-p svg{width:96px;height:auto}
+  .sp-tile-art{position:absolute;right:8px;top:8px;width:46px;height:36px;margin:0}.sp-tile[aria-current="true"] .sp-tile-art{display:none}
+  .sp-tile-t{font-size:16.5px;padding-right:48px;min-height:38px}
   .sp-tile-sub{display:none}
   .sp-tile[aria-current="true"]::before{width:22px;height:22px;font-size:13px;top:8px;right:8px}
   .sp-shelf,.sp-group{padding:12px 10px;border-radius:18px}

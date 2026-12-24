@@ -18,7 +18,7 @@ html.dark .ef,html.dark .efp{--t1:#C9A9F0;--t2:#6AAAE0;--t3:#4CC9A0}
 .ef-hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--t1),var(--t2) 55%,var(--t3));-webkit-background-clip:text;background-clip:text;color:transparent}
 .ef-sub{font-size:1.06rem;line-height:1.6;color:var(--ink-light,#2d6a5e);margin:0 0 16px;max-width:620px}
 .ef-actions{display:flex;flex-wrap:wrap;gap:8px}
-.ef-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 16px;border-radius:12px;border:2px solid var(--ef-line);background:var(--ef-card);color:var(--ef-ink);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;text-decoration:none;transition:border-color .15s,transform .1s,background .15s}
+.ef-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 16px;border-radius:999px;border:2px solid var(--ef-line);background:var(--ef-card);color:var(--ef-ink);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;text-decoration:none;transition:border-color .15s,transform .1s,background .15s}
 .ef-btn:hover{border-color:var(--teal);color:var(--teal)}
 .ef-btn:active{transform:translateY(1px)}
 .ef-btn:focus-visible,.ef-chip:focus-visible,.ef-copy:focus-visible,.ef-seg button:focus-visible,.ef-strip:focus-visible,.ef-bin:focus-visible{outline:3px solid var(--t2);outline-offset:2px}
