@@ -1,0 +1,32 @@
+{{- /* page-art-motion.html: a page's own picture draws itself once, then its moving part shows the idea. Call it straight after the
+       page-art/<slug>.html partial: the script reads the <svg> just before it, so nothing flashes (it runs before the first paint).
+       Moving parts are marked in art/pages/*.py with a.move(kind, ...); the kinds are explained in tools/gen_ink.py.
+       Calm by design: the drawing runs once and the moving part stops within 5 seconds of the picture appearing, a tap or click plays it again,
+       and with "reduce motion", no JavaScript or on paper the finished picture shows and nothing moves. */ -}}
+<style>
+@media screen and (prefers-reduced-motion:no-preference){
+.pa{cursor:pointer}
+.pa .st{stroke-dasharray:1 1.1;stroke-dashoffset:1.05}.pa .w,.pa .dt,.pa .mv{opacity:0}
+.pa-go .st{animation:pa-dr var(--t,.5s) ease-out var(--d,0s) forwards}.pa-go .w{opacity:1;animation:pa-in .55s ease-out .75s both}.pa-go .dt{opacity:1;animation:pa-in .3s ease-out .9s both}.pa-go .mv{opacity:1}
+.pa-go .mv-from{animation:pa-from var(--du,1s) var(--e,cubic-bezier(.3,1.2,.5,1)) var(--dl,1.1s) both}
+.pa-go .mv-to{animation:pa-to var(--du,1s) var(--e,ease) var(--dl,1.1s) both}
+.pa-go .mv-swing{animation:pa-swing var(--du,1s) ease-in-out var(--dl,1.1s) var(--n,4) alternate}
+.pa-go .mv-spin{animation:pa-spin var(--du,4s) linear var(--dl,1.1s) both}
+.pa-go .mv-beat{animation:pa-beat var(--du,.9s) ease-in-out var(--dl,1.1s) var(--n,4)}
+.pa-go .mv-pluck{animation:pa-pluck var(--du,.2s) ease-in-out var(--dl,1.1s) var(--n,12)}
+.pa-go .mv-trace .st{animation:pa-dr var(--du,1s) var(--e,ease-in-out) var(--dl,1.1s) forwards}
+.pa-go .mv-turn .w{animation:pa-in .55s ease-out .75s both,pa-turn var(--du,1s) ease-in-out var(--dl,1.1s) both}
+}
+@keyframes pa-dr{to{stroke-dashoffset:0}}@keyframes pa-in{from{opacity:0}}
+@keyframes pa-from{from{transform:translate(var(--x,0px),var(--y,0px)) rotate(var(--r,0deg)) scale(var(--sx,var(--s,1)),var(--sy,var(--s,1)));opacity:var(--o,1)}}
+@keyframes pa-to{from{transform:translateX(var(--x,0px))}to{transform:translateX(var(--x2,0px))}}
+@keyframes pa-swing{to{transform:rotate(var(--r,8deg))}}@keyframes pa-spin{from{transform:rotate(var(--r,-360deg))}}
+@keyframes pa-beat{30%{transform:scale(var(--s,1.06))}}@keyframes pa-pluck{50%{transform:scaleY(.15)}}
+@keyframes pa-turn{0%,15%{fill:var(--c)}}
+</style>
+<script>(function(s){if(!s||!window.IntersectionObserver||!matchMedia('(prefers-reduced-motion:no-preference)').matches)return;
+var a=[];s.querySelectorAll('path').forEach(function(p){var y=p.getAttribute('style')||'';if(y.indexOf('stroke:none')>-1){if(!p.classList.contains('w')&&y.indexOf('art-paper')<0)p.classList.add('dt');return}
+p.getAttribute('d').split(/(?=M)/).forEach(function(d){var n=p.cloneNode();n.setAttribute('d',d);n.setAttribute('pathLength',1);n.classList.add('st');p.before(n);a.push([n,d.length])});p.remove()});
+a.forEach(function(x,i){x[0].style.setProperty('--d',(i/a.length*.75).toFixed(2)+'s');x[0].style.setProperty('--t',Math.min(.9,.25+x[1]/700).toFixed(2)+'s')});
+s.classList.add('pa');function go(){s.classList.remove('pa-go');s.getBoundingClientRect();s.classList.add('pa-go')}
+new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersecting})){o.disconnect();go()}},{threshold:.35}).observe(s);s.addEventListener('click',go)})(document.currentScript.previousElementSibling.previousElementSibling)</script>

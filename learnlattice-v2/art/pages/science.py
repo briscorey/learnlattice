@@ -31,7 +31,7 @@ def volcano(a):                              # cut open: magma chamber, pipe, la
     a.wash(path("M150 78 L170 78 L170 168 Q208 176 204 196 Q200 214 160 214 Q120 214 116 196 Q112 176 150 168 Z"), "red", dx=0, dy=0)
     a.ink(path("M150 78 L150 168 Q112 176 116 196 Q120 214 160 214 Q200 214 204 196 Q208 176 170 168 L170 78"))
     a.ink(poly([(30, 206), (126, 76)]), w="bold"); a.ink(poly([(194, 76), (290, 206)]), w="bold"); a.ink(curve([(126, 76), (140, 82), (150, 78)])); a.ink(curve([(170, 78), (180, 82), (194, 76)]))
-    with a.group("art-float"):
+    with a.move("from", s=.1, o=0, at=(160, 78), dl=1, du=.8):
         for p in ([(154, 70), (146, 44), (126, 32)], [(160, 68), (160, 38), (160, 18)], [(166, 70), (174, 44), (194, 32)]):
             a.accent(curve(p), "red", w="bold")
         for x, y in ((112, 46), (206, 46), (140, 20), (182, 20)):
@@ -42,10 +42,12 @@ def transit(a):                              # a planet crosses its star and the
     fill(a, circle(160, 76, 52), "yellow", "bold")
     for x, w in ((58, "hair"), (262, "hair")):
         a.ink(circle(x, 82, 9), w=w, passes=1)
-    solid(a, circle(146, 82, 9), "slate"); a.dot(146, 82, 8)
+    with a.move("to", x=-88, x2=116, dl=1.1, du=3.2, e="linear"):
+        solid(a, circle(146, 82, 9), "slate"); a.dot(146, 82, 8)
     a.accent(line(74, 82, 100, 82), "purple"); arrow(a, 222, 82, 248, 82, "purple", "fine", 6)
     a.ink(poly([(36, 142), (36, 212), (288, 212)]))
-    a.accent(poly([(42, 162), (108, 162), (120, 190), (200, 190), (212, 162), (284, 162)]), "red", w="main")
+    with a.move("trace", dl=1.1, du=3.2, e="linear"):
+        a.accent(poly([(42, 162), (108, 162), (120, 190), (200, 190), (212, 162), (284, 162)]), "red", w="main")
     for i, x in enumerate(range(50, 284, 13)):
         y = 162 if x < 108 or x > 212 else 190 if 120 <= x <= 200 else 176
         a.dot(x, y + (-4, 3, 0, 4, -2)[i % 5], 2.2, "blue")
@@ -90,7 +92,8 @@ def floating_ice(a):                         # ice floats: its particles are hel
     a.wash(rect(38, 90, 116, 112, 6), "blue", dx=0, dy=0, o=.8)
     a.ink(path("M30 48 L36 194 Q37 206 48 206 L146 206 Q156 206 157 194 L162 48"), w="bold")
     a.accent(wave(36, 158, 90, 2, 40), "blue", w="main")
-    for x, y, g in ((64, 92, -8), (106, 88, 10), (84, 122, 24)):
+    for i, (x, y, g) in enumerate(((64, 92, -8), (106, 88, 10), (84, 122, 24))):
+      with a.move("from", y=-46, o=0, dl=1 + i * .3, du=.7):
         q = poly(rot([(x - 17, y - 17), (x + 17, y - 17), (x + 17, y + 17), (x - 17, y + 17)], g, x, y), closed=True); a.paper(q); a.wash(q, "teal", o=.5, **SMALL); a.ink(q)
     a.ink(circle(236, 66, 46)); a.ink(circle(236, 170, 46))
     for i in range(-1, 2):
@@ -103,7 +106,8 @@ def floating_ice(a):                         # ice floats: its particles are hel
 
 def sugar(a):                                # a cube and crushed sugar, same water, same time
     beaker(a, 92, 200, 88, 96, .7, "blue"); beaker(a, 226, 200, 88, 96, .7, "blue")
-    cube(a, 92, 194, 21, "yellow", "yellow", "yellow", "fine")
+    with a.move("from", y=-70, o=0, dl=1, du=.9):
+        cube(a, 92, 194, 21, "yellow", "yellow", "yellow", "fine")
     for i in range(22):
         a.dot(200 + (i * 37 % 54), 190 - (i * 23 % 44) * (.3 if i % 3 else 1), 2, "ink" if i % 2 else "amber")
     cube(a, 92, 62, 17, None, None, None, "fine")
@@ -116,7 +120,9 @@ def sugar(a):                                # a cube and crushed sugar, same wa
 def three_pots(a):                           # light and water; no light; no water
     ground(a, 24, 296, 212)
     for x, h, t, l in ((62, 74, "green", 0), (160, 58, "yellow", 12), (258, 34, "brown", 16)):
-        pot(a, x, 210, 44, 34); plant(a, x, 166, h, 2, t, l, 20)
+        pot(a, x, 210, 44, 34)
+        with a.move("from", s=.1, at=(x, 166), dl=.9, du=.6 + h * .012):
+            plant(a, x, 166, h, 2, t, l, 20)
     sun(a, 40, 40, 15)
     a.ink(poly([(122, 206), (122, 72), (198, 72), (198, 206)]), w="bold"); a.wash(rect(122, 72, 76, 30), "slate", dx=0, dy=0, o=.8)
     for x in (92, 104, 98):
@@ -126,8 +132,11 @@ def three_pots(a):                           # light and water; no light; no wat
 
 def dark_plant(a):                           # tall and pale in the dark, short and green in the light
     ground(a, 24, 296, 212)
-    pot(a, 92, 210); plant(a, 92, 166, 122, 2, "yellow", 14, 13)
-    pot(a, 226, 210); plant(a, 226, 166, 62, 3, "green", 0, 28)
+    pot(a, 92, 210); pot(a, 226, 210)
+    with a.move("from", s=.1, at=(92, 166), dl=.9, du=2.2):
+        plant(a, 92, 166, 122, 2, "yellow", 14, 13)
+    with a.move("from", s=.1, at=(226, 166), dl=.9, du=1.2):
+        plant(a, 226, 166, 62, 3, "green", 0, 28)
     a.ink(poly([(48, 206), (48, 28), (142, 28), (142, 206)]), w="bold"); a.wash(rect(48, 28, 94, 178), "slate", dx=0, dy=0, o=.45)
     fill(a, rect(154, 40, 14, 166, 2), "yellow", "fine", **SMALL)
     for i in range(1, 16):
@@ -138,7 +147,9 @@ def dark_plant(a):                           # tall and pale in the dark, short 
 def lab_report(a):
     card(a, 34, 30, 134, 176, "blue", 4)
     a.ink(line(48, 48, 118, 48)); rows(a, 48, 62, 104, 3, 10)
-    axes(a, 58, 160, 96, 60); a.accent(curve([(62, 154), (84, 142), (108, 124), (134, 104)]), "red", w="main")
+    axes(a, 58, 160, 96, 60); 
+    with a.move("trace", dl=1.1, du=1.3):
+        a.accent(curve([(62, 154), (84, 142), (108, 124), (134, 104)]), "red", w="main")
     for p in ((66, 152), (84, 141), (104, 128), (122, 114), (136, 104)):
         a.dot(*p, 2.8, "red")
     rows(a, 48, 178, 104, 3, 10)
@@ -170,8 +181,9 @@ def footbridge(a):                           # an arch in compression, with the 
     a.ink(curve([(58, 186), (100, 142), (160, 124), (220, 142), (262, 186)]), w="bold")
     for x, y in ((82, 158), (108, 138), (134, 128), (186, 128), (212, 138), (238, 158)):
         a.ink(line(x, 121, x, y), w="fine")
-    for x in (110, 160, 210):
-        arrow(a, x, 58, x, 100, "red", "main", 9)
+    with a.move("beat", s=1.12, at=(160, 104), dl=1, n=3):
+        for x in (110, 160, 210):
+            arrow(a, x, 58, x, 100, "red", "main", 9)
     arrow(a, 72, 168, 50, 192, "purple", "main", 9); arrow(a, 248, 168, 270, 192, "purple", "main", 9)
 
 
@@ -206,13 +218,18 @@ def bounce(a):                               # each bounce is lower
     ground(a, 20, 300, 206)
     H = (0, 128, 84, 54, 34, 20); x = 40
     p = [(x + t * 4.2, 192 - 146 * (1 - (t / 5) ** 2)) for t in range(6)]
-    a.accent(curve(p), "orange"); fill(a, circle(38, 44, 14), "red", "bold")
-    x = 61
+    with a.move("trace", dl=.8, du=.5, e="ease-in"):
+        a.accent(curve(p), "orange")
+    fill(a, circle(38, 44, 14), "red", "bold")
+    x = 61; t0 = 1.3
     for h in H[1:]:
         w = 15 + h * .42
-        a.accent(curve([(x + w * t / 8, 192 - h * (1 - (t / 4 - 1) ** 2)) for t in range(9)]), "orange")
-        a.wash(circle(x + w / 2, 192 - h, 12), "red", **SMALL); a.ink(circle(x + w / 2, 192 - h, 12), w="fine")
-        x += w
+        T = .075 * math.sqrt(h)                   # time in the air grows with the square root of the height
+        with a.move("trace", dl=t0, du=T, e="linear"):
+            a.accent(curve([(x + w * t / 8, 192 - h * (1 - (t / 4 - 1) ** 2)) for t in range(9)]), "orange")
+        with a.move("from", o=0, dl=t0 + T / 2, du=.15):
+            a.wash(circle(x + w / 2, 192 - h, 12), "red", **SMALL); a.ink(circle(x + w / 2, 192 - h, 12), w="fine")
+        x += w; t0 += T
         a.accent(line(x - 5, 200, x + 5, 200), "red", w="main")
     for k in range(3):
         a.accent(curve([(244 + k * 16, 150), (249 + k * 16, 138), (244 + k * 16, 126), (249 + k * 16, 114)]), "red")
@@ -236,8 +253,10 @@ def heartbeat(a):
     H = path("M110 178 L56 122 Q36 92 54 70 Q82 44 110 80 Q138 44 166 70 Q184 92 164 122 Z")
     with a.group("art-pulse"):
         a.accent(arc(110, 108, 88, 150, 200), "red"); a.accent(arc(110, 108, 88, -20, 30), "red")
-    a.wash(H, "red"); a.ink(H, w="bold"); a.hl(curve([(64, 92), (70, 80), (82, 74)]))
-    a.accent(poly([(18, 206), (84, 206), (94, 196), (104, 214), (114, 172), (126, 222), (134, 206), (184, 206), (194, 196), (204, 214), (214, 172), (226, 222), (234, 206), (304, 206)]), "purple", w="main")
+    with a.move("beat", s=1.06, at=(110, 118), n=4, dl=1.1):
+        a.wash(H, "red"); a.ink(H, w="bold"); a.hl(curve([(64, 92), (70, 80), (82, 74)]))
+    with a.move("trace", dl=1.1, du=3.8, e="linear"):
+        a.accent(poly([(18, 206), (84, 206), (94, 196), (104, 214), (114, 172), (126, 222), (134, 206), (184, 206), (194, 196), (204, 214), (214, 172), (226, 222), (234, 206), (304, 206)]), "purple", w="main")
     stopwatch(a, 248, 96, 38, 10)
 
 
@@ -254,21 +273,21 @@ def under_rock(a):                           # what lives under the rock
 
 def moon(a, x, y, r_, lit):
     """lit: -1..1. 1 = full, 0 = new, .5 = right half (waxing), -.5 = left half (waning)."""
-    a.wash(circle(x, y, r_), "slate", dx=0, dy=0, j=.3, o=.75)
-    if lit:
-        d = 1 if lit > 0 else -1; k = abs(lit) * 2 - 1
-        edge = [(x + d * r_ * math.cos(math.radians(g)), y + r_ * math.sin(math.radians(g))) for g in range(-90, 91, 10)]
-        term = [(x - d * k * r_ * math.cos(math.radians(g)), y + r_ * math.sin(math.radians(g))) for g in range(90, -91, -10)]
-        q = poly(edge + term, closed=True); a.paper(q); 
-        with a.group("art-page-lit"):
-            a.paper(q); a.wash(q, "yellow", dx=0, dy=0, j=.2)
-    a.ink(circle(x, y, r_), w="main")
+    d = 1 if lit > 0 else -1; k = abs(lit) * 2 - 1
+    edge = [(x + d * r_ * math.cos(math.radians(g)), y + r_ * math.sin(math.radians(g))) for g in range(-90, 91, 10)]
+    term = [(x - d * k * r_ * math.cos(math.radians(g)), y + r_ * math.sin(math.radians(g))) for g in range(90, -91, -10)]
+    dark = [(2 * x - p, q) for p, q in edge]
+    a.wash(poly(edge + term, closed=True), "yellow", dx=0, dy=0, j=.2)
+    if k < 1:
+        a.wash(poly(dark + term, closed=True), "slate", dx=0, dy=0, j=.2, o=.75)
+    a.ink(circle(x, y, r_), w="main", passes=1 if r_ < 20 else None)
 
 
 def moon_journal(a):
     card(a, 44, 96, 232, 112, "indigo", 5); a.ink(line(160, 96, 160, 208), w="fine")
     for i, l in enumerate((.1, .3, .5, .75, 1, -.75, -.5, -.2)):
-        moon(a, (74, 126, 194, 246)[i % 4], 128 + (i // 4) * 48, 16, l)
+        with a.move("from", o=0, dl=.9 + i * .28, du=.3):
+            moon(a, (74, 126, 194, 246)[i % 4], 128 + (i // 4) * 48, 16, l)
     moon(a, 160, 50, 32, .72)
     for x, y in ((84, 48), (236, 44)):
         star(a, x, y, 6, "yellow")
@@ -307,7 +326,8 @@ def seed_race(a):                            # four seedlings in four lanes
     for i, (h, n) in enumerate(((112, 3), (70, 2), (92, 3), (28, 1))):
         x = 60 + i * 56
         a.ink(line(x - 28, 60, x - 28, 206), w="hair")
-        plant(a, x, 182, h, n, "green", 0, 21)
+        with a.move("from", s=.1, at=(x, 182), dl=.9, du=2.4, e="cubic-bezier(.3,.%d,.6,1)" % (6 + i % 3)):
+            plant(a, x, 182, h, n, "green", 0, 21)
         a.wash(rect(x - 24, 182, 48, 24, 3), "brown", dx=0, dy=0, j=.5)
     a.ink(line(256, 60, 256, 206), w="hair"); a.ink(rect(32, 182, 224, 25, 3), w="bold")
     a.accent(line(24, 62, 262, 62), "red", w="main"); flag(a, 270, 206, 150)
@@ -329,9 +349,11 @@ def epicentre(a):                            # three stations, three circles, on
     X = (164, 108)
     a.wash(curve([(36, 60), (110, 30), (190, 42), (262, 34), (286, 96), (250, 150), (170, 168), (84, 158), (40, 116)], closed=True), "amber", dx=0, dy=0, o=.7)
     for p, t in (((108, 82), "blue"), ((226, 84), "green"), ((158, 152), "purple")):
-        a.accent(circle(*p, math.dist(p, X)), t, w="main")
+        with a.move("from", s=.1, o=0, at=p, dl=1 + "bgp".index(t[0]) * .7, du=.9):
+            a.accent(circle(*p, math.dist(p, X)), t, w="main")
         solid(a, poly(ngon(*p, 10, 3), closed=True), t)
-    star(a, *X, 13, "red")
+    with a.move("from", s=.1, o=0, at=X, dl=3.3, du=.5):
+        star(a, *X, 13, "red")
     a.accent(poly([(24, 212), (96, 212), (102, 206), (108, 217), (114, 208), (120, 212), (158, 212)] + [(164 + i * 7, 212 + (-1) ** i * h) for i, h in enumerate((8, 13, 15, 12, 14, 9, 10, 5))] + [(224, 212), (296, 212)]), "red", w="main")
 
 
@@ -348,7 +370,10 @@ def finch(a, x, y, d, deep):
 
 
 def finches(a):                              # a deep beak for hard seeds, a slim one for small seeds
-    finch(a, 82, 96, 1, True); finch(a, 238, 96, -1, False)
+    with a.move("swing", r=16, at=(82, 150), dl=1.2, du=.3, n=6):
+        finch(a, 82, 96, 1, True)
+    with a.move("swing", r=-16, at=(238, 150), dl=1.4, du=.26, n=8):
+        finch(a, 238, 96, -1, False)
     ground(a, 24, 296, 166)
     for x, y in ((64, 190), (92, 194), (118, 188)):
         solid(a, ellipse(x, y, 11, 8, 20), "amber"); a.ink(line(x - 6, y - 2, x + 6, y + 2), w="hair")
@@ -372,7 +397,8 @@ def dam(a):                                  # the same valley with a dam across
 
 def heating_curve(a):                        # the temperature stops rising twice
     axes(a, 150, 200, 146, 162)
-    a.accent(poly([(154, 192), (170, 164), (200, 164), (232, 84), (268, 84), (284, 58)]), "red", w="bold")
+    with a.move("trace", dl=1, du=3.4, e="linear"):
+        a.accent(poly([(154, 192), (170, 164), (200, 164), (232, 84), (268, 84), (284, 58)]), "red", w="bold")
     for y in (164, 84):
         a.accent(line(152, y, 288, y), "blue", w="hair")
     a.wash(rect(38, 92, 76, 56, 4), "blue", dx=0, dy=0, o=.8)
@@ -394,10 +420,12 @@ def ridge(a):                                # matching magnetic stripes on both
     for d in (-1, 1):
         for i, t in enumerate(T):
             x0, x1 = 160 + d * (8 + i * 22), 160 + d * (8 + (i + 1) * 22); y0, y1 = 84 + i * 5, 84 + (i + 1) * 5
-            q = poly([(x0, y0), (x1, y1), (x1, y1 + 46), (x0, y0 + 46)], closed=True); a.paper(q)
-            if t:
-                a.wash(q, t, dx=0, dy=0, j=.3)
-            a.ink(q, w="fine")
+            q = poly([(x0, y0), (x1, y1), (x1, y1 + 46), (x0, y0 + 46)], closed=True)
+            with a.move("from", x=-d * 22, y=-5, o=0, dl=1 + (5 - i) * .4, du=.5):    # the oldest rock is furthest out
+                a.paper(q)
+                if t:
+                    a.wash(q, t, dx=0, dy=0, j=.3)
+                a.ink(q, w="fine")
         arrow(a, 160 + d * 50, 172, 160 + d * 104, 178, None, "bold", 10)
     a.wash(poly([(152, 84), (168, 84), (190, 214), (130, 214)], closed=True), "red", dx=0, dy=0); a.ink(line(152, 84, 130, 214)); a.ink(line(168, 84, 190, 214))
     arrow(a, 160, 206, 160, 150, "red", "main", 9)
@@ -417,8 +445,9 @@ def periodic(a):                             # shells filling, and the column th
     cx, cy = 88, 120
     for r_, n in ((24, 2), (44, 8), (64, 1)):
         a.ink(circle(cx, cy, r_), w="fine", passes=1)
-        for k in range(n):
-            a.dot(*pol(cx, cy, r_, 360 * k / n - 90), 4.6, "red" if n == 1 else "blue")
+        with a.move("spin", r=-360, at=(cx, cy), dl=1, du=1.4 + r_ * .045):
+            for k in range(n):
+                a.dot(*pol(cx, cy, r_, 360 * k / n - 90), 4.6, "red" if n == 1 else "blue")
     fill(a, circle(cx, cy, 11), "yellow", "bold", **SMALL)
 
 
@@ -455,8 +484,10 @@ def dividing_cells(a):                       # onion root tip cells caught at di
 
 def lamp_graph(a):                           # the resistor gives a line, the lamp gives a curve
     axes(a, 46, 200, 160, 160)
-    a.accent(line(46, 200, 176, 62), "blue", w="bold")
-    a.accent(curve([(46, 200), (70, 152), (98, 124), (132, 108), (186, 98)]), "red", w="bold")
+    with a.move("trace", dl=1, du=1.2, e="linear"):
+        a.accent(line(46, 200, 176, 62), "blue", w="bold")
+    with a.move("trace", dl=2, du=1.4, e="linear"):
+        a.accent(curve([(46, 200), (70, 152), (98, 124), (132, 108), (186, 98)]), "red", w="bold")
     for x, y in ((72, 172), (98, 145), (124, 117), (150, 90)):
         a.dot(x, y, 4, "blue")
     for x, y in ((62, 166), (84, 137), (114, 115), (150, 104)):
@@ -478,9 +509,10 @@ def inverse_square(a):                       # twice as far, four times the area
         x, h = S[0] + n * k, n * 23; sk = n * 9
         q = [(x - sk, 120 - h - sk * .5), (x + sk, 120 - h + sk * .5), (x + sk, 120 + h + sk * .5), (x - sk, 120 + h - sk * .5)]
         P = lambda u, v: (x - sk + 2 * sk * u, 120 - h - sk * .5 + sk * u + 2 * h * v)
-        a.wash(poly(q, closed=True), "yellow", dx=0, dy=0, j=.3, o=(1, .7, .45)[n - 1]); a.ink(poly(q, closed=True))
-        for i in range(1, n):
-            a.ink(line(*P(i / n, 0), *P(i / n, 1)), w="fine"); a.ink(line(*P(0, i / n), *P(1, i / n)), w="fine")
+        with a.move("from", s=(.4, .5, .667)[n - 1], o=0, at=S, dl=.4 + n * .7, du=.8):
+            a.wash(poly(q, closed=True), "yellow", dx=0, dy=0, j=.3, o=(1, .7, .45)[n - 1]); a.ink(poly(q, closed=True))
+            for i in range(1, n):
+                a.ink(line(*P(i / n, 0), *P(i / n, 1)), w="fine"); a.ink(line(*P(0, i / n), *P(1, i / n)), w="fine")
     for v in (-1, 1):
         a.accent(line(S[0] + 12, 120 + v * 4, 34 + 240 - 27, 120 + v * 69 - 13), "amber"); 
     star(a, 58, 34, 7, "yellow"); star(a, 96, 206, 5, "yellow"); star(a, 34, 188, 5)
@@ -547,8 +579,9 @@ def water_jets(a):                           # the deeper the hole, the further 
     a.ink(path("M46 30 L46 196 Q46 206 56 206 L112 206 Q122 206 122 196 L122 30"), w="bold"); a.accent(wave(48, 120, 50, 2, 28), "blue", w="main")
     for y, x1 in ((82, 164), (122, 208), (162, 246)):
         a.dot(122, y, 4)
-        a.accent(curve([(124 + (x1 - 124) * t / 5, y + (206 - y) * (t / 5) ** 2) for t in range(6)]), "blue", w="main")
-        a.accent(curve([(124 + (x1 + 5 - 124) * t / 5, y + 3 + (203 - y) * (t / 5) ** 2) for t in range(6)]), "blue")
+        with a.move("trace", dl=1, du=.8, e="ease-in"):
+            a.accent(curve([(124 + (x1 - 124) * t / 5, y + (206 - y) * (t / 5) ** 2) for t in range(6)]), "blue", w="main")
+            a.accent(curve([(124 + (x1 + 5 - 124) * t / 5, y + 3 + (203 - y) * (t / 5) ** 2) for t in range(6)]), "blue")
     for y, L in ((82, 10), (122, 18), (162, 26)):
         arrow(a, 112 - L, y, 113, y, "red", "main", 6)
     ground(a, 30, 296, 212)
@@ -576,9 +609,10 @@ def inside_earth(a):                         # crust, mantle, outer core, inner 
 
 def lever(a):                                # a small push far from the block lifts a big weight
     solid(a, poly([(92, 206), (124, 206), (108, 172)], closed=True), "yellow", "bold")
-    T = rot([(36, 166), (292, 166), (292, 174), (36, 174)], -13, 108, 170); fill(a, poly(T, closed=True), "brown", "bold", dx=-1.6, dy=1.3)
-    b = rot([(40, 166), (84, 166), (84, 122), (40, 122)], -13, 108, 170); solid(a, poly(b, closed=True), "slate", "bold")
-    a.ink(arc(*rot([(62, 118)], -13, 108, 170)[0], 9, 170, 350))
+    T = rot([(36, 166), (292, 166), (292, 174), (36, 174)], -13, 108, 170); b = rot([(40, 166), (84, 166), (84, 122), (40, 122)], -13, 108, 170)
+    with a.move("swing", r=20, at=(108, 170), dl=1.1, du=1.1, n=2):
+        fill(a, poly(T, closed=True), "brown", "bold", dx=-1.6, dy=1.3); solid(a, poly(b, closed=True), "slate", "bold")
+        a.ink(arc(*rot([(62, 118)], -13, 108, 170)[0], 9, 170, 350))
     p = rot([(282, 162)], -13, 108, 170)[0]; arrow(a, p[0], p[1] - 62, p[0], p[1] - 6, "red", "bold", 12)
     q = rot([(62, 108)], -13, 108, 170)[0]; arrow(a, q[0], q[1] - 12, q[0], q[1] - 46, "green", "bold", 12)
     ground(a, 24, 296, 210)
@@ -590,10 +624,12 @@ def lungs(a):
         a.ink(line(154, 34 + i * 12, 166, 34 + i * 12), w="fine")
     for d in (-1, 1):
         L = curve([(160 + d * 14, 88), (160 + d * 34, 58), (160 + d * 66, 78), (160 + d * 84, 128), (160 + d * 78, 172), (160 + d * 44, 164), (160 + d * 18, 158), (160 + d * 20, 120)], closed=True)
-        fill(a, L, "pink", "bold")
+        with a.move("beat", s=1.07, at=(160 + d * 20, 90), dl=1, du=.95, n=4):
+            fill(a, L, "pink", "bold")
         for q in ([(160 + d * 5, 80), (160 + d * 30, 100), (160 + d * 50, 118)], [(160 + d * 30, 100), (160 + d * 34, 128), (160 + d * 48, 146)], [(160 + d * 40, 108), (160 + d * 58, 104), (160 + d * 66, 122)]):
             a.accent(curve(q), "red", w="main")
-    a.accent(curve([(24 + i * 4, 204 - (6 if i < 24 else 16) * math.sin((i * .42) if i < 24 else (i - 24) * .85 + 24 * .42)) for i in range(69)]), "blue", w="main")
+    with a.move("trace", dl=1, du=3.8, e="linear"):
+        a.accent(curve([(24 + i * 4, 204 - (6 if i < 24 else 16) * math.sin((i * .42) if i < 24 else (i - 24) * .85 + 24 * .42)) for i in range(69)]), "blue", w="main")
     with a.group("art-float"):
         arrow(a, 206, 40, 184, 28, "blue", "main", 7); arrow(a, 136, 28, 114, 40, "red", "main", 7)
 
@@ -604,7 +640,8 @@ def cabbage(a):                              # one purple juice, five colours
         a.ink(curve(P), w="fine")
     a.ink(rect(130, 100, 170, 14, 3), w="bold"); a.wash(rect(130, 100, 170, 14, 3), "brown", o=.8); a.ink(rect(130, 186, 170, 12, 3), w="main")
     for i, t in enumerate(("red", "pink", "purple", "teal", "yellow")):
-        tube(a, 148 + i * 33.5, 188, 128, .52, t, 21)
+        with a.move("turn", c="purple", dl=1.1 + i * .35, du=1):
+            tube(a, 148 + i * 33.5, 188, 128, .52, t, 21)
     ground(a, 24, 304, 206)
 
 
@@ -641,7 +678,7 @@ def pendulums(a):                            # three lengths, same angle
         p = (x + L * math.sin(math.radians(20)), 30 + L * math.cos(math.radians(20))); q = (x - L * math.sin(math.radians(20)), p[1])
         a.ink(line(x, 30, x, 30 + L), w="hair"); a.accent(arc(x, 30, L, 70, 110), t)
         a.ink(circle(*q, 10), w="hair", passes=1)
-        with a.group("art-sway", origin=(x, 30)):
+        with a.move("swing", at=(x, 30), r=40, du=.08 * math.sqrt(L), n=(6, 4, 4)[i], dl=.8):   # slower when longer, as in the real thing
             a.ink(line(x, 30, *p)); fill(a, circle(*p, 12), t, "bold", **SMALL)
         a.dot(x, 30, 3.4)
     ground(a, 40, 280, 216)
@@ -650,7 +687,9 @@ def pendulums(a):                            # three lengths, same angle
 def boom_crash(a):                           # doubling every year, then almost none; and the bare island they left
     axes(a, 34, 178, 176, 144)
     P = [(38, 176), (70, 172), (98, 160), (122, 134), (140, 92), (152, 46), (160, 48), (166, 110), (174, 162), (204, 173)]
-    a.wash(poly([(38, 177)] + pts(curve(P)) + [(204, 177)], closed=True), "green", dx=0, dy=0, o=.75); a.accent(curve(P), "green", w="bold")
+    a.wash(poly([(38, 177)] + pts(curve(P)) + [(204, 177)], closed=True), "green", dx=0, dy=0, o=.75); 
+    with a.move("trace", dl=1, du=2.6, e="linear"):
+        a.accent(curve(P), "green", w="bold")
     a.wash(ellipse(256, 206, 48, 12), "blue", dx=0, dy=0); solid(a, curve([(214, 200), (232, 184), (262, 180), (292, 190), (300, 202), (256, 208)], closed=True), "brown")
     tree(a, 246, 184, 74, bare=True); tree(a, 280, 188, 52, bare=True)
     for x, y in ((50, 200), (72, 208), (94, 200), (116, 208), (138, 200)):
@@ -678,16 +717,17 @@ def orbiting(a):                             # always falling, always missing
     for P in ([(108, 112), (126, 96), (144, 106), (134, 128), (114, 130)], [(146, 140), (166, 132), (172, 150), (152, 164)]):
         a.wash(curve(P, closed=True), "green", dx=0, dy=0); a.ink(curve(P, closed=True), w="fine")
     a.accent(circle(cx, cy, 86), "purple")
-    p = pol(cx, cy, 86, -48)
-    b = lambda pts_: rot([(p[0] + x, p[1] + y) for x, y in pts_], 42, *p)
-    for d in (-1, 1):
-        fill(a, poly(b([(d * 10, -7), (d * 34, -7), (d * 34, 7), (d * 10, 7)]), closed=True), "blue", "main", **SMALL)
-        for k in (18, 26):
-            u = b([(d * k, -7), (d * k, 7)]); a.ink(line(*u[0], *u[1]), w="hair", passes=1)
-    solid(a, poly(b([(-9, -11), (9, -11), (9, 11), (-9, 11)]), closed=True), "yellow", "bold", **SMALL)
-    t = (p[0] + 62 * math.sin(math.radians(48)), p[1] + 62 * math.cos(math.radians(48)))
-    arrow(a, p[0] + 16, p[1] + 16, t[0] + 16, t[1] + 14, "green", "main", 9)
-    q = pol(cx, cy, 56, -48); arrow(a, *pol(cx, cy, 72, -48), *q, "red", "main", 8)
+    with a.move("spin", r=-360, at=(cx, cy), dl=.9, du=4):
+        p = pol(cx, cy, 86, -48)
+        b = lambda pts_: rot([(p[0] + x, p[1] + y) for x, y in pts_], 42, *p)
+        for d in (-1, 1):
+            fill(a, poly(b([(d * 10, -7), (d * 34, -7), (d * 34, 7), (d * 10, 7)]), closed=True), "blue", "main", **SMALL)
+            for k in (18, 26):
+                u = b([(d * k, -7), (d * k, 7)]); a.ink(line(*u[0], *u[1]), w="hair", passes=1)
+        solid(a, poly(b([(-9, -11), (9, -11), (9, 11), (-9, 11)]), closed=True), "yellow", "bold", **SMALL)
+        t = (p[0] + 62 * math.sin(math.radians(48)), p[1] + 62 * math.cos(math.radians(48)))
+        arrow(a, p[0] + 16, p[1] + 16, t[0] + 16, t[1] + 14, "green", "main", 9)
+        q = pol(cx, cy, 56, -48); arrow(a, *pol(cx, cy, 72, -48), *q, "red", "main", 8)
     for x, y in ((36, 40), (270, 180), (240, 214), (28, 206), (284, 36)):
         star(a, x, y, 5, "yellow")
 

@@ -101,6 +101,12 @@ what is in the task: its shapes, its numbers, its story (the Painting the Cube p
 2. `python3 tools/gen_ink.py --only page:<slug>`, then look at it in light and dark.
 3. `python3 tools/check_art.py` fails when a page has no picture, a picture has no page, or one is over 14 KB.
 
+**Make it move (optional).** Every page picture draws itself once (`layouts/partials/page-art-motion.html`). To show the
+idea as well, wrap the part that matters: `with a.move("from", x=-88, y=34, o=0):`. Draw the part in its **final** place, so
+the still picture is right for print and for people who turn motion off. Kinds: from, to, swing, spin, beat, pluck, trace,
+turn (settings in the `move` docstring in `tools/gen_ink.py`). Keep `dl + du x n` under 5 seconds, and use true motion: the
+long pendulum swings more slowly, a bounce half as high takes less time.
+
 Dots in page pictures sit exactly on the point you give (`true_dots`), so plotted points land on their lines.
 
 ### The DSL (full reference: docstring at the top of `tools/gen_ink.py`)

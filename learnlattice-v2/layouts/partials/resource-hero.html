@@ -84,7 +84,7 @@
     </div>
     <figure class="pk-visual pk-visual--spot">{{ partial "orn-css.html" . }}<span class="orn-tape orn-tape--stripes orn-tone-pink" aria-hidden="true"></span>
       {{ $own := printf "page-art/%s.html" .File.ContentBaseName -}}
-      {{ if templates.Exists (printf "partials/%s" $own) }}{{ partial "art-css.html" . }}{{ partial $own (dict "class" "art-center pk-spot") }}
+      {{ if templates.Exists (printf "partials/%s" $own) }}{{ partial "art-css.html" . }}{{ partial $own (dict "class" "art-center pk-spot") }}{{ partial "page-art-motion.html" . }}
       {{- else }}{{ partial "art.html" (dict "name" $art "class" "art-center pk-spot" "page" .) }}{{ end }}
     </figure>
   </div>

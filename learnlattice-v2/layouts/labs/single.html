@@ -1,20 +1,27 @@
 {{ define "head" }}{{/* PERF-02: hold the lab's space and the brief's grid before labs.css and the lab script arrive, so nothing below jumps */}}
-<style>html:not(.no-js) [data-lab]:empty{min-height:1100px}.labs-brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}@media (max-width:860px){html:not(.no-js) [data-lab]:empty{min-height:1400px}}</style>
+<style>html:not(.no-js) [data-lab]:empty{min-height:1240px}.labs-brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}@media (max-width:860px){html:not(.no-js) [data-lab]:empty{min-height:1900px}}</style>
 {{ partial "css.html" (dict "page" . "href" "/css/labs.css") }}{{ partial "css.html" (dict "page" . "href" "/css/support.css") }}{{ partial "eal/head.html" . }}{{ end }}
 {{ define "main" }}
 <section class="labs-hero">
-  <a href="/labs/" style="font-size:.85rem;color:var(--teal);font-weight:600">&larr; All virtual labs</a>
-  <h1>{{ .Title }}</h1>
-  <p>{{ .Description }}</p>
-  <div class="labs-meta">
-    {{ with .Params.grades }}<span>{{ delimit . ", " }}</span>{{ end }}
-    {{ with .Params.topic }}<span>{{ . }}</span>{{ end }}
-    {{ with .Params.criteria }}<span>{{ partial "criteria/label.html" (dict "page" $ "sep" " and ") }}</span>{{ end }}
+  <div class="lh-top">
+    <a class="lh-back" href="/labs/">&larr; All virtual labs</a>
+    <div class="labs-meta">
+      {{ with .Params.grades }}<span>{{ delimit . ", " }}</span>{{ end }}
+      {{ with .Params.topic }}<span>{{ . }}</span>{{ end }}
+      {{ with .Params.criteria }}<span>{{ partial "criteria/label.html" (dict "page" $ "sep" " and ") }}</span>{{ end }}
+    </div>
   </div>
-  {{ partial "keep-share.html" (dict "page" . "type" "Virtual lab" "class" true) }}
+  <h1>{{ .Title }}</h1>
+  <p class="lh-q">{{ .Params.question }}</p>
+  <div class="lh-go">
+    <a class="lh-pill" href="#explore">{{ partial "icon.html" "pencil" }}Predict first</a>
+    {{- if or .Params.eal_unit .Params.eal_units }}<a class="lh-pill" href="#eal-support">{{ partial "icon.html" "speech" }}Key words</a>{{ end }}
+    {{ partial "keep-share.html" (dict "page" . "type" "Virtual lab" "class" true "bare" true) }}
+  </div>
 </section>
 <div class="labs-main">
-  {{ partial "eal/support-panel.html" . }}
+  {{- /* the experiment first: teachers and students see the bench on the first screen, then the words */}}
+  <div data-lab="{{ .Params.lab }}" aria-label="{{ .Title }}"></div>
   <section class="lab-mission" id="explore" aria-label="Your mission">
     <div class="lm-q"><span class="lm-tag">Your mission</span><p>{{ .Params.question }}</p></div>
     <div class="lm-steps" role="tablist" aria-label="Investigation steps">
@@ -40,8 +47,9 @@
       <textarea id="lm-explain" data-field="explain" rows="2" placeholder="My prediction was … because the results show …"></textarea>
     </div>
   </section>
-  <div data-lab="{{ .Params.lab }}" aria-label="{{ .Title }}"></div>
+  {{ partial "eal/support-panel.html" . }}
   <div class="labs-brief">
+    <section><h2>About this lab</h2><p>{{ .Description }}</p></section>
     {{ with .Params.steps }}<section><h2>Try this</h2><ol>{{ range . }}<li>{{ . }}</li>{{ end }}</ol></section>{{ end }}
     {{- /* grade10: one exam-level step for Grade 10 classes (only on labs whose `grades` include it) */}}
     {{ with .Params.grade10 }}<section class="labs-g10"><h2>Grade 10 challenge</h2><p>{{ . }}</p></section>{{ end }}

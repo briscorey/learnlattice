@@ -100,6 +100,8 @@
     try { var qs = new URLSearchParams(location.search).get('lab'); if (qs) shared = JSON.parse(qs) || {}; } catch (e) { shared = {}; }
 
     /* ---------- layout ---------- */
+    // Start and Record come first, above the bench (on narrow screens the CSS puts them straight under it)
+    var bar = el('div', { class: 'lab-bar' }, root);
     var top = el('div', { class: 'lab-top' }, root);
     var benchWrap = el('figure', { class: 'lab-bench' }, top);
     var bench = svg('svg', { viewBox: '0 0 640 400', role: 'img', 'aria-label': spec.title + ': lab bench' }, benchWrap);
@@ -187,7 +189,6 @@
     });
 
     if (!(spec.controls || []).length) ctrl.style.display = 'none';
-    var bar = el('div', { class: 'lab-bar' }, root);
     var startBtn, speedBtn, autoBox, clock;
     if (timed) {
       startBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-go', 'data-icon': '▶' }, bar, 'Start');

@@ -12,14 +12,18 @@ def area_perimeter(a):                       # 12 tiles: a 12 by 1 strip and a 4
 
 def four_consecutive(a):                     # four towers, each one block taller
     for i, n in enumerate((3, 4, 5, 6)):
-        for k in range(n):
-            fill(a, rect(66 + i * 50, 182 - k * 24, 36, 23, 2), ("blue" if k < 3 else "yellow"), "fine", **SMALL)
+        for k in range(3):
+            fill(a, rect(66 + i * 50, 182 - k * 24, 36, 23, 2), "blue", "fine", **SMALL)
+        for k in range(3, n):
+            with a.move("from", y=-34, o=0, dl=1 + k * .16 + i * .2, du=.45):
+                fill(a, rect(66 + i * 50, 182 - k * 24, 36, 23, 2), "yellow", "fine", **SMALL)
     ground(a, 46, 274, 207)
 
 
 def painting_cube(a):                        # a painted 3 by 3 by 3 cube with one corner cube taken out
     big_cube(a, 124, 208, 29, 3, "red")
-    cube(a, 262, 116, 29, "red", "red", "red")
+    with a.move("from", x=-88, y=34, o=0, du=1):
+        cube(a, 262, 116, 29, "red", "red", "red")
     a.accent(curve([(172, 96), (204, 66), (240, 72)]), "red")
     arrow(a, 232, 68, 243, 74, "red", "fine", 6)
 
@@ -118,8 +122,9 @@ def number_pattern(a):                       # 4, 7, 10, 13: one start tile and 
         x = 46 + i * 62
         fill(a, circle(x + 16, 186, 7.5), "pink", "fine", **SMALL)
         for k in range(i + 1):
-            for c in range(3):
-                fill(a, circle(x + c * 16, 166 - k * 19, 7), "blue", "fine", **SMALL)
+            with a.move("from", x=-62 if i else 0, o=0, dl=.9 + i * .5, du=.5):
+                for c in range(3):
+                    fill(a, circle(x + c * 16, 166 - k * 19, 7), "blue", "fine", **SMALL)
     ground(a, 36, 284, 204)
 
 
@@ -127,10 +132,11 @@ def claim_check(a):                          # a headline chart under a magnifyi
     newspaper(a, 44, 34, 150, 172)
     axes(a, 108, 176, 74, 86)
     bars(a, 116, 175, (30, 38, 62), 14, 6, ("yellow",))
-    a.paper(circle(214, 112, 46))
-    bars(a, 184, 142, (46, 50, 56), 17, 5, ("yellow",))
-    a.ink(line(174, 142, 254, 142), w="fine")
-    magnifier(a, 214, 112, 46, 52)
+    with a.move("from", x=70, y=40, o=0, dl=1, du=1.1):
+        a.paper(circle(214, 112, 46))
+        bars(a, 184, 142, (46, 50, 56), 17, 5, ("yellow",))
+        a.ink(line(174, 142, 254, 142), w="fine")
+        magnifier(a, 214, 112, 46, 52)
 
 
 def angle_proof(a):                          # the three angles of a triangle, moved to one straight line
@@ -150,7 +156,8 @@ def starting_number(a):                      # y = 2x + 1, 2x + 5, 2x - 3: same 
     axes(a, X, 214, 196, 192); a.ink(line(60, Y, 290, Y), w="hair")
     for c, t in ((5, "pink"), (1, "blue"), (-3, "green")):
         x1 = (10.6 - c) / 2
-        a.accent(line(X, Y - c * u, X + x1 * 2 * u, Y - (2 * x1 + c) * u), t, w="bold")
+        with a.move("trace", dl=1 + (5 - c) * .12, du=1):
+            a.accent(line(X, Y - c * u, X + x1 * 2 * u, Y - (2 * x1 + c) * u), t, w="bold")
         a.dot(X, Y - c * u, 5.5, t)
         for k in range(1, int(x1) + 1):
             a.dot(X + k * 2 * u, Y - (2 * k + c) * u, 3, t)
@@ -202,7 +209,8 @@ def interest_race(a):                        # simple interest is a line, compou
         x = 74 + i * 38
         coins(a, x - 8, 201, 3 + round(i * .8), 8.5, "slate")
         coins(a, x + 11, 201, round(3 * 1.33 ** i), 8.5, "yellow")
-    a.accent(curve([(85 + i * 38, 172 - 18 * (1.33 ** i - 1)) for i in range(6)]), "red", w="main")
+    with a.move("trace", dl=1.1, du=1.8):
+        a.accent(curve([(85 + i * 38, 172 - 18 * (1.33 ** i - 1)) for i in range(6)]), "red", w="main")
 
 
 def body_motion(a):                          # a running shoe, a stopwatch and lanes on the track
@@ -210,11 +218,12 @@ def body_motion(a):                          # a running shoe, a stopwatch and l
         a.accent(line(24, 178 + i * 14, 296, 178 + i * 14), "orange")
     sole = [(48, 160), (58, 168), (120, 170), (182, 168), (196, 158)]
     up = [(52, 158), (50, 128), (62, 104), (84, 108), (100, 116), (128, 134), (160, 142), (192, 150), (196, 160)]
-    solid(a, curve(up + [(120, 164)], closed=True), "blue", "bold")
-    a.ink(curve(sole))
-    for k in range(4):
-        a.ink(line(98 + k * 13, 121 + k * 6, 90 + k * 13, 134 + k * 5), w="fine")
-    a.accent(curve([(66, 150), (96, 146), (118, 152)]), "pink", w="main")
+    with a.move("from", x=-40, dl=1, du=.9):
+        solid(a, curve(up + [(120, 164)], closed=True), "blue", "bold")
+        a.ink(curve(sole))
+        for k in range(4):
+            a.ink(line(98 + k * 13, 121 + k * 6, 90 + k * 13, 134 + k * 5), w="fine")
+        a.accent(curve([(66, 150), (96, 146), (118, 152)]), "pink", w="main")
     stopwatch(a, 236, 92, 40, 20)
     for y, x in ((112, 22), (130, 14), (148, 22)):
         a.ink(line(x, y, x + 20, y), w="fine")
@@ -226,10 +235,13 @@ def circle_string(a):                        # the string round a circle is thre
     a.accent(circle(160, 82, d / 2 + 6), "pink", w="main")
     a.ink(line(160 - d / 2, 82, 160 + d / 2, 82), w="fine"); a.dot(160, 82, 2.6)
     x0 = 160 - math.pi * d / 2
-    a.accent(line(x0, 160, x0 + math.pi * d, 160), "pink", w="bold")
+    with a.move("trace", dl=.9, du=1.5):
+        a.accent(line(x0, 160, x0 + math.pi * d, 160), "pink", w="bold")
     for k in range(3):
-        fill(a, rect(x0 + k * d, 174, d, 13), "blue", "fine", **SMALL)
-    a.wash(rect(x0 + 3 * d, 174, .1416 * d, 13), "yellow", dx=0, dy=0, j=.3); a.ink(rect(x0 + 3 * d, 174, .1416 * d, 13), w="fine")
+        with a.move("from", y=-92, o=0, dl=1.6 + k * .4, du=.5):
+            fill(a, rect(x0 + k * d, 174, d, 13), "blue", "fine", **SMALL)
+    with a.move("from", s=.1, o=0, at=(x0 + 3 * d, 180), dl=2.9, du=.5):
+        a.wash(rect(x0 + 3 * d, 174, .1416 * d, 13), "yellow", dx=0, dy=0, j=.3); a.ink(rect(x0 + 3 * d, 174, .1416 * d, 13), w="fine")
 
 
 def golden(a):                               # golden rectangle and its spiral, beside a sunflower
@@ -245,8 +257,11 @@ def golden(a):                               # golden rectangle and its spiral, 
         elif k % 4 == 2: sq.append((X + W - s, Y, s, 0, 90)); W -= s; a.ink(line(X + W, Y, X + W, Y + H), w="fine")
         else: sq.append((X + s, Y + H - s, s, 90, 180)); H -= s; a.ink(line(X, Y + H, X + W, Y + H), w="fine")
         k += 1
+    t0 = 1
     for cx, cy, s, g0, g1 in sq:
-        a.accent(arc(cx, cy, s, g0, g1), "red", w="main")
+        with a.move("trace", dl=t0, du=max(.12, s / 130), e="linear"):
+            a.accent(arc(cx, cy, s, g0, g1), "red", w="main")
+        t0 += max(.12, s / 130)
     a.ink(curve([(256, 214), (260, 180), (256, 148)]))
     leaf(a, 259, 186, 26, -30)
     for i in range(13):
@@ -341,8 +356,9 @@ def spread(a):                               # one infects two, two infect four
             for k in (0, 1):
                 q = rows_[r_ + 1][2 * i + k]; a.ink(line(*p, *q), w="fine")
     for r_, (rad, t) in enumerate(((17, "red"), (14, "orange"), (12, "amber"), (10, "yellow"))):
-        for p in rows_[r_]:
-            solid(a, circle(*p, rad), t, **SMALL)
+        with a.move("from", y=-14, o=0, dl=.7 + r_ * .5, du=.4):
+            for p in rows_[r_]:
+                solid(a, circle(*p, rad), t, **SMALL)
 
 
 def bridges(a):                              # Konigsberg: two islands, two banks, seven bridges
@@ -383,9 +399,12 @@ def fair_pizza(a):                           # three plates for two pizzas, two 
 def growing_squares(a):                      # each new L adds 3, 5, 7, 9 tiles
     s = 31; x0, y0 = 82, 200
     T = ("red", "yellow", "green", "blue", "purple")
-    for i in range(5):
-        for j in range(5):
-            fill(a, rect(x0 + i * s, y0 - (j + 1) * s, s - 2, s - 2, 2), T[max(i, j)], "fine", **SMALL)
+    for n in range(5):
+        with a.move("from", x=12 if n else 0, y=-12 if n else 0, o=0, dl=.5 + n * .45, du=.45):
+            for i in range(5):
+                for j in range(5):
+                    if max(i, j) == n:
+                        fill(a, rect(x0 + i * s, y0 - (j + 1) * s, s - 2, s - 2, 2), T[n], "fine", **SMALL)
     arrow(a, 246, 50, 268, 28, None, "main")
 
 
@@ -417,13 +436,19 @@ def line_walk(a):                            # three steps right, then five step
     a.ink(line(22, y, 298, y), w="bold")
     for i in range(-5, 6):
         a.ink(line(160 + i * 25, y - (9 if i == 0 else 6), 160 + i * 25, y + (9 if i == 0 else 6)), w="fine")
-    a.dot(160, y, 5, "purple"); a.dot(160 - 50, y, 6, "pink")
+    a.dot(160, y, 5, "purple")
     for i in range(3):
-        a.accent(arc(172.5 + i * 25, y - 12, 12.5, 180, 360), "blue", w="main")
-    arrow(a, 233, 146, 235, 156, "blue", "main", 7)
+        with a.move("trace", dl=.9 + i * .28, du=.28):
+            a.accent(arc(172.5 + i * 25, y - 12, 12.5, 180, 360), "blue", w="main")
+    with a.move("trace", dl=1.7, du=.2):
+        arrow(a, 233, 146, 235, 156, "blue", "main", 7)
     for i in range(5):
-        a.accent(arc(222.5 - i * 25, y - 44, 12.5, 180, 360), "pink", w="main")
-    arrow(a, 111, 114, 110, 125, "pink", "main", 7)
+        with a.move("trace", dl=2.1 + i * .28, du=.28):
+            a.accent(arc(222.5 - i * 25, y - 44, 12.5, 360, 180), "pink", w="main")
+    with a.move("trace", dl=3.5, du=.2):
+        arrow(a, 111, 114, 110, 125, "pink", "main", 7)
+    with a.move("from", s=.1, o=0, at=(110, y), dl=3.6, du=.35):
+        a.dot(160 - 50, y, 6, "pink")
     for i in range(4):
         x, yy = 60 + i * 34, 70 - (i % 2) * 24
         fill(a, ellipse(x, yy, 13, 6.5), "yellow", "fine", **SMALL); fill(a, ellipse(x - 19, yy, 5, 5), "yellow", "fine", **SMALL)
@@ -433,11 +458,13 @@ def root_two(a):                             # the diagonal of a unit square, sw
     u = 96; x, y = 70, 178
     a.wash(rect(x, y - u, u, u), "blue"); a.ink(rect(x, y - u, u, u), w="bold")
     a.accent(line(x, y, x + u, y - u), "red", w="bold")
-    a.accent(arc(x, y, u * 1.4142, -45, 0), "red")
+    with a.move("trace", dl=1, du=1.3):
+        a.accent(arc(x, y, u * 1.4142, -45, 0), "red")
     a.ink(line(40, y, 292, y), w="main")
     for k in (0, 1, 2):
         a.ink(line(x + k * u, y - 6, x + k * u, y + 8), w="fine")
-    a.dot(x + u * 1.4142, y, 6, "red")
+    with a.move("from", s=.1, o=0, at=(x + u * 1.4142, y), dl=2.2, du=.35):
+        a.dot(x + u * 1.4142, y, 6, "red")
     spark(a, (x + u * 1.4142 + 18, y - 26, 6), (238, 128, 4))
 
 
@@ -464,7 +491,7 @@ def plastic_audit(a):
 
 
 def ruler_drop(a):                           # a ruler falling between a finger and a thumb
-    with a.group("art-float"):
+    with a.move("from", y=-26, dl=1.3, du=.45, e="cubic-bezier(.5,0,.9,.5)"):
         fill(a, rect(146, 14, 28, 142, 2), "yellow", "bold")
         for i in range(1, 14):
             a.ink(line(146, 14 + i * 10.2, 146 + (12 if i % 5 == 0 else 7), 14 + i * 10.2), w="hair", passes=1)
@@ -476,7 +503,8 @@ def ruler_drop(a):                           # a ruler falling between a finger 
 
 def scaling(a):                              # double every edge and eight small boxes fit inside
     cube(a, 74, 196, 42, "yellow", "yellow", "yellow", "bold")
-    big_cube(a, 212, 208, 42, 2, "blue")
+    with a.move("from", s=.5, at=(212, 208), dl=1, du=1.1):
+        big_cube(a, 212, 208, 42, 2, "blue")
     arrow(a, 112, 150, 138, 142, "red")
 
 
@@ -534,7 +562,8 @@ def photo(a, x, y, w, h, tone):
 
 def stretched_photo(a):                      # 4 : 3 pulled out to 16 : 9
     photo(a, 28, 42, 92, 69, "green")
-    photo(a, 128, 124, 160, 90, "red")
+    with a.move("from", sx=.72, at=(128, 214), dl=1.1, du=1.1):
+        photo(a, 128, 124, 160, 90, "red")
     arrow(a, 84, 130, 112, 152, None, "main")
     cross(a, 278, 104, 9); tick(a, 140, 60, 10)
 
@@ -542,8 +571,10 @@ def stretched_photo(a):                      # 4 : 3 pulled out to 16 : 9
 def ticket_price(a):                         # income climbs, peaks and falls as the price goes up
     axes(a, 42, 200, 170, 150)
     a.wash(curve([(48, 198), (74, 130), (100, 88), (124, 74), (150, 88), (176, 132), (202, 198)], closed=True), "pink", dx=0, dy=0, o=.6)
-    a.accent(curve([(46, 198), (74, 128), (100, 86), (124, 74), (150, 86), (176, 130), (204, 198)]), "pink", w="bold")
-    a.dot(124, 74, 6.5, "purple"); a.accent(line(124, 82, 124, 198), "purple")
+    with a.move("trace", dl=.9, du=1.7):
+        a.accent(curve([(46, 198), (74, 128), (100, 86), (124, 74), (150, 86), (176, 130), (204, 198)]), "pink", w="bold")
+    with a.move("from", y=-20, o=0, dl=2.4, du=.5):
+        a.dot(124, 74, 6.5, "purple"); a.accent(line(124, 82, 124, 198), "purple")
     T = rot([(196, 66), (286, 66), (286, 110), (196, 110)], -12, 240, 88)
     a.wash(poly(T, closed=True), "yellow", dx=5, dy=5, under=True); a.paper(poly(T, closed=True)); a.ink(poly(T, closed=True), w="bold")
     p = rot([(262, 68), (262, 108)], -12, 240, 88)
@@ -554,7 +585,8 @@ def ticket_price(a):                         # income climbs, peaks and falls as
 
 
 def water_tank(a):                           # ten seconds of water, and a long way still to go
-    a.wash(rect(52, 176, 136, 26), "blue", dx=0, dy=0); a.accent(wave(52, 188, 176, 2.5, 34), "blue", w="main")
+    with a.move("from", sy=.12, at=(120, 202), dl=1, du=3, e="linear"):
+        a.wash(rect(52, 176, 136, 26), "blue", dx=0, dy=0); a.accent(wave(52, 188, 176, 2.5, 34), "blue", w="main")
     a.ink(poly([(50, 88), (50, 204), (190, 204), (190, 88)]), w="bold")
     for i in range(1, 7):
         a.ink(line(178, 204 - i * 16, 188, 204 - i * 16), w="hair", passes=1)
@@ -566,19 +598,24 @@ def water_tank(a):                           # ten seconds of water, and a long 
 
 def money_plant(a):                          # interest that earns its own interest: a plant that grows faster each year
     ground(a, 30, 290, 206)
-    for x, h, n in ((62, 34, 1), (116, 56, 1), (180, 92, 2)):
-        plant(a, x, 200, h, n)
+    for i, (x, h, n) in enumerate(((62, 34, 1), (116, 56, 1), (180, 92, 2))):
         coins(a, x, 206, 1, 14)
-        coin(a, x, 200 - h - 6, 9, "yellow", 1)
-    plant(a, 256, 200, 142, 3, L=28); coins(a, 256, 206, 1, 17)
-    for dx, dy in ((0, -148), (-24, -120), (24, -116), (-28, -84), (28, -78)):
-        coin(a, 256 + dx, 200 + dy, 10, "yellow", 1)
+        with a.move("from", s=.1, o=0, at=(x, 200), dl=.8 + i * .4, du=.6):
+            plant(a, x, 200, h, n)
+            coin(a, x, 200 - h - 6, 9, "yellow", 1)
+    coins(a, 256, 206, 1, 17)
+    with a.move("from", s=.1, o=0, at=(256, 200), dl=2, du=1):
+        plant(a, 256, 200, 142, 2, L=30)
+        for dx, dy in ((0, -148), (-24, -120), (24, -116), (-28, -84), (28, -78)):
+            coin(a, 256 + dx, 200 + dy, 10, "yellow", 1)
 
 
 def area_model(a):                           # 3(x + 5): three rows of x, and three rows of five
     x, y, u = 52, 72, 26
-    fill(a, rect(x, y, 92, 3 * u), "blue", "bold"); fill(a, rect(x + 92, y, 5 * u, 3 * u), "yellow", "bold")
-    grid(a, x + 92, y, 5 * u, 3 * u, 5, 3)
+    fill(a, rect(x, y, 92, 3 * u), "blue", "bold")
+    with a.move("from", x=34, o=0, dl=1, du=.8):
+        fill(a, rect(x + 92, y, 5 * u, 3 * u), "yellow", "bold")
+        grid(a, x + 92, y, 5 * u, 3 * u, 5, 3)
     for j in (1, 2):
         a.ink(line(x, y + j * u, x + 92, y + j * u), w="hair")
     for x0, x1, t in ((x, x + 90, "blue"), (x + 94, x + 92 + 5 * u, "amber")):
@@ -609,7 +646,10 @@ def hundred_grid(a):                         # 35 out of 100, and its place on t
     a.ink(line(48, 200, 272, 200))
     for i in range(11):
         a.ink(line(54 + i * 21.2, 200 - (8 if i % 5 == 0 else 5), 54 + i * 21.2, 200 + (8 if i % 5 == 0 else 5)), w="fine", passes=1)
-    a.accent(line(54, 200, 54 + 3.5 * 21.2, 200), "pink", w="bold"); a.dot(54 + 3.5 * 21.2, 200, 6.5, "pink")
+    with a.move("trace", dl=1.1, du=1.2, e="linear"):
+        a.accent(line(54, 200, 54 + 3.5 * 21.2, 200), "pink", w="bold")
+    with a.move("from", x=-3.5 * 21.2, dl=1.1, du=1.2, e="linear"):
+        a.dot(54 + 3.5 * 21.2, 200, 6.5, "pink")
 
 
 def index_blocks(a):                         # three 2s and four 2s in one chain of seven
@@ -622,22 +662,25 @@ def index_blocks(a):                         # three 2s and four 2s in one chain
     arrow(a, 160, 104, 160, 130, "pink")
     for i in range(7):
         x = 48 + i * (s + 4)
-        fill(a, rect(x, 146, s, s, 4), "purple" if i < 3 else "yellow", "main", **SMALL)
-        if i:
-            a.ink(line(x - 4, 160, x, 160), w="main")
+        with a.move("from", x=-8 if i < 3 else 10, y=-86, o=0, dl=1 + (i >= 3) * .7, du=.8):
+            fill(a, rect(x, 146, s, s, 4), "purple" if i < 3 else "yellow", "main", **SMALL)
+            if i:
+                a.ink(line(x - 4, 160, x, 160), w="main")
     a.accent(poly([(48, 184), (48, 192), (268, 192), (268, 184)]), "pink", w="main")
 
 
 def shark_icecream(a):                       # both go up in summer: correlation, not cause
     axes(a, 40, 156, 168, 122)
     P = [(56, 142), (72, 128), (84, 134), (98, 112), (112, 118), (126, 96), (140, 102), (154, 78), (168, 82), (186, 56)]
-    a.accent(line(48, 148, 198, 52), "pink", w="main")
+    with a.move("trace", dl=1.1, du=1.1):
+        a.accent(line(48, 148, 198, 52), "pink", w="main")
     for p in P:
         a.dot(*p, 4.2, "blue")
     fill(a, poly([(236, 84), (276, 84), (256, 142)], closed=True), "amber"); a.ink(line(246, 110, 266, 92), w="hair"); a.ink(line(262, 118, 246, 94), w="hair")
     solid(a, circle(256, 66, 21), "pink"); solid(a, circle(256, 44, 14), "yellow", "main")
     a.wash(rect(24, 194, 272, 22), "blue", dx=0, dy=0)
-    solid(a, path("M150 196 Q164 172 194 166 Q188 184 200 196 Z"), "slate", "bold")
+    with a.move("from", x=-100, dl=.9, du=2.6):
+        solid(a, path("M150 196 Q164 172 194 166 Q188 184 200 196 Z"), "slate", "bold")
     a.accent(wave(24, 296, 196, 4, 44), "blue", w="main"); a.accent(wave(50, 270, 208, 3, 38), "blue")
 
 
@@ -655,8 +698,11 @@ def point_hops(a):                           # the decimal point hops along; fro
         else:
             a.ink(ellipse(x + 13.5, 176, 6, 10), w="hair", passes=1)
     for i in range(6):
-        a.accent(arc(74.5 + 17 + i * 34 - 0, 152, 14, 180, 360), "pink", w="fine")
-    a.dot(75, 196, 5, "pink"); arrow(a, 82, 144, 77, 152, "pink", "fine", 6)
+        with a.move("trace", dl=1 + (5 - i) * .3, du=.3, e="linear"):
+            a.accent(arc(74.5 + 17 + i * 34 - 0, 152, 14, 360, 180), "pink", w="fine")
+    with a.move("from", x=204, dl=1, du=1.8, e="linear"):
+        a.dot(75, 196, 5, "pink")
+    arrow(a, 82, 144, 77, 152, "pink", "fine", 6)
 
 
 def two_ramps(a):                            # a small ramp and a big ramp, equally steep
@@ -667,20 +713,22 @@ def two_ramps(a):                            # a small ramp and a big ramp, equa
         a.ink(poly([(x + b - 11, y), (x + b - 11, y - 11), (x + b, y - 11)]), w="fine")
         a.accent(arc(x, y, 30, -27, 0), "red", w="main")
     p = (140 + 78, 196 - 78 * math.tan(g))
-    for dx in (0, 34):
-        q = (p[0] + dx - 4, p[1] - dx * math.tan(g) - 9)
-        solid(a, circle(q[0], q[1], 9), "slate", "main", **SMALL); a.dot(*q, 2)
-    b = rot([(p[0] - 12, p[1] - 20), (p[0] + 44, p[1] - 20), (p[0] + 44, p[1] - 42), (p[0] - 12, p[1] - 42)], -27, p[0], p[1])
-    solid(a, poly(b, closed=True), "pink")
+    with a.move("from", x=-44, y=44 * math.tan(g), dl=1, du=1.5):
+        for dx in (0, 34):
+            q = (p[0] + dx - 4, p[1] - dx * math.tan(g) - 9)
+            solid(a, circle(q[0], q[1], 9), "slate", "main", **SMALL); a.dot(*q, 2)
+        b = rot([(p[0] - 12, p[1] - 20), (p[0] + 44, p[1] - 20), (p[0] + 44, p[1] - 42), (p[0] - 12, p[1] - 42)], -27, p[0], p[1])
+        solid(a, poly(b, closed=True), "pink")
 
 
 def slow_race(a):                            # the slowest wins: a snail on a track with a finish flag
     for i in range(3):
         a.accent(line(24, 196 + i * 10, 296, 196 + i * 10), "orange")
-    solid(a, curve([(66, 192), (80, 178), (150, 180), (190, 172), (204, 142), (218, 146), (216, 176), (196, 194)], closed=True), "amber")
-    solid(a, circle(130, 138, 46), "purple", "bold")
-    a.ink(curve([pol(130, 138, 42 - i * 2.6, 60 + i * 42) for i in range(15)]), w="main")
-    a.ink(line(208, 142, 204, 120), w="fine"); a.ink(line(214, 144, 220, 122), w="fine"); a.dot(204, 118, 3); a.dot(221, 120, 3)
+    with a.move("from", x=-34, dl=1, du=3.8, e="linear"):
+        solid(a, curve([(66, 192), (80, 178), (150, 180), (190, 172), (204, 142), (218, 146), (216, 176), (196, 194)], closed=True), "amber")
+        solid(a, circle(130, 138, 46), "purple", "bold")
+        a.ink(curve([pol(130, 138, 42 - i * 2.6, 60 + i * 42) for i in range(15)]), w="main")
+        a.ink(line(208, 142, 204, 120), w="fine"); a.ink(line(214, 144, 220, 122), w="fine"); a.dot(204, 118, 3); a.dot(221, 120, 3)
     flag(a, 262, 192, 96, "red")
     for i in range(3):
         a.ink(line(36 + i * 6, 120 + i * 20, 62 + i * 4, 120 + i * 20), w="fine")
@@ -699,11 +747,13 @@ def quake_map(a):
     card(a, 34, 34, 150, 116, "teal", 5)
     a.wash(curve([(58, 56), (96, 46), (118, 70), (104, 104), (128, 128), (92, 138), (64, 108)], closed=True), "green", dx=0, dy=0); a.ink(curve([(58, 56), (96, 46), (118, 70), (104, 104), (128, 128), (92, 138), (64, 108)], closed=True), w="fine")
     for r_ in (10, 21, 33):
-        a.accent(circle(132, 88, r_), "red", w="main" if r_ < 20 else "fine")
+        with a.move("from", s=.1, o=0, at=(132, 88), dl=.9 + r_ * .025, du=.9):
+            a.accent(circle(132, 88, r_), "red", w="main" if r_ < 20 else "fine")
     a.dot(132, 88, 4, "red")
     card(a, 34, 168, 252, 42, "yellow", 3)
     P = [(40, 189), (96, 189), (104, 182), (112, 196), (120, 189), (150, 189)] + [(156 + i * 8, 189 + (-1) ** i * h) for i, h in enumerate((8, 15, 18, 14, 17, 10, 12, 6, 8, 3))] + [(244, 189), (280, 189)]
-    a.accent(poly(P), "red", w="main")
+    with a.move("trace", dl=1, du=2.4, e="linear"):
+        a.accent(poly(P), "red", w="main")
     house(a, 236, 150, 46, 36, "orange", "red"); a.ink(poly([(222, 118), (230, 130), (224, 138), (232, 148)]), w="fine")
 
 
@@ -711,7 +761,8 @@ def harmony(a):                              # strings of length 1, two thirds a
     fill(a, rect(28, 176, 264, 26, 4), "brown", "bold")
     for y, L, t in ((70, 1, "blue"), (108, 2 / 3, "pink"), (146, .5, "amber")):
         x0, x1 = 44, 44 + 232 * L
-        a.accent(curve([(x0, y), ((x0 + x1) / 2, y - 15), (x1, y)]), t, w="main"); a.accent(curve([(x0, y), ((x0 + x1) / 2, y + 15), (x1, y)]), t, w="fine")
+        with a.move("pluck", at=(x0, y), dl=1, du=.3 * L, n=round(10 / L)):   # half the length, twice the speed
+            a.accent(curve([(x0, y), ((x0 + x1) / 2, y - 15), (x1, y)]), t, w="main"); a.accent(curve([(x0, y), ((x0 + x1) / 2, y + 15), (x1, y)]), t, w="fine")
         for x in (x0, x1):
             solid(a, poly([(x - 7, y + 13), (x, y - 6), (x + 7, y + 13)], closed=True), "yellow", "fine", **SMALL)
     for x, y in ((250, 138), (222, 40)):
@@ -734,14 +785,16 @@ def water_quality(a):                        # tap, bottle, river: clearer to cl
 
 
 def bacteria_growth(a):                      # 1, 2, 4, 8 in the dish, until the dish is full
-    for k, (cx, n) in enumerate(((52, 1), (128, 4), (230, 28))):
+    for k, (cx, n) in enumerate(((52, 1), (128, 4), (230, 26))):
         R = (28, 34, 54)[k]; cy = 96
         a.wash(circle(cx, cy, R), "yellow", o=.8); a.ink(circle(cx, cy, R), w="bold"); a.ink(circle(cx, cy, R + 5), w="hair")
-        for i in range(n):
-            q = pol(cx, cy, (R - 9) * math.sqrt((i + .3) / n) if n > 1 else 0, i * 137.5)
-            g = i * 47 % 180
-            e = ellipse(q[0], q[1], 7 if n < 10 else 5.6, 3.6 if n < 10 else 3, g); a.wash(e, "green", dx=0, dy=0, j=.2); a.ink(e, w="hair", passes=1)
-    a.accent(curve([(30, 214), (110, 212), (170, 204), (214, 184), (250, 176), (292, 174)]), "red", w="main")
+        with a.move("from", s=.2, o=0, at=(cx, cy), dl=.9 + k * .6, du=.7):
+            for i in range(n):
+                q = pol(cx, cy, (R - 9) * math.sqrt((i + .3) / n) if n > 1 else 0, i * 137.5)
+                g = i * 47 % 180
+                e = ellipse(q[0], q[1], 7 if n < 10 else 5.6, 3.6 if n < 10 else 3, g); a.wash(e, "green", dx=0, dy=0, j=.2); a.ink(e, w="hair", passes=1)
+    with a.move("trace", dl=.9, du=2.2):
+        a.accent(curve([(30, 214), (110, 212), (170, 204), (214, 184), (250, 176), (292, 174)]), "red", w="main")
 
 
 def warming(a):                              # yearly stripes from cool to warm, and the line that climbs
@@ -750,7 +803,8 @@ def warming(a):                              # yearly stripes from cool to warm,
         a.wash(rect(34 + i * 11.6, 46, 11.8, 148), t, dx=0, dy=0, j=.1, o=.8)
     a.ink(rect(34, 46, 197, 148, 3), w="bold")
     P = [(40, 168), (52, 172), (64, 160), (76, 166), (88, 156), (100, 148), (112, 158), (124, 144), (136, 136), (148, 142), (160, 122), (172, 128), (184, 108), (196, 92), (208, 98), (218, 76), (226, 66)]
-    a.ink(poly(P), w="main")
+    with a.move("trace", dl=1, du=2, e="linear"):
+        a.ink(poly(P), w="main")
     thermo(a, 268, 184, 140, .8, "red", 16)
 
 
