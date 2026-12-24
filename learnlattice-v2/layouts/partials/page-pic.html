@@ -1,0 +1,7 @@
+{{- /* page-pic.html: a task's own picture, standing still, for a card that links to it: "" when it has none. The file is
+       assets/page-art/<name>.svg (tools/gen_ink.py, drawn in art/pages/), fingerprinted and cached for a year; colours follow dark
+       mode, so the page must link art.css (partial "art-css.html"). Decorative. Input: a page's file name, or "ws-" and the last
+       part of a worksheet generator's address. Call: partialCached "page-pic.html" $name $name */ -}}
+{{- with resources.Get (printf "page-art/%s.svg" .) -}}{{- $r := . | fingerprint "sha256" -}}
+<svg class="art art-pic" viewBox="0 0 320 240" focusable="false" aria-hidden="true"><use href="{{ $r.RelPermalink }}#c"/></svg>
+{{- end -}}

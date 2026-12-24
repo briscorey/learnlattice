@@ -100,6 +100,8 @@ def check_art_files():
             errs.append("%s: no <svg>" % rel(f))
             continue
         errs += check_svg(rel(f), m.group(0), "spot")
+    for f in sorted(glob.glob(os.path.join(ROOT, "assets", "page-art", "*.svg"))):   # the still pictures cards show
+        errs += check_svg(rel(f), _read(f), "spot")
     return errs, set(ids)
 
 

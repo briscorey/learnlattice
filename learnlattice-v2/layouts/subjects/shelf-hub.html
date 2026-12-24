@@ -19,7 +19,7 @@
 */ -}}
 {{ define "head" }}
 {{- $D := partialCached "shelf-hub/data.html" (.Params.shelf_subject | default "mathematics") (.Params.shelf_subject | default "mathematics") -}}
-{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}
+{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "art-css.html" . }}
 {{ partial "shelf-hub/head.html" $D }}
 {{- end }}
 {{ define "main" }}
@@ -86,7 +86,7 @@
   <div class="sp-start-row">
     {{- range $cols }}{{ $c := .key }}{{ $h := .heading }}
     {{- range first 1 (where (where $D.items "start_here" true) "column" $c) }}
-    <div class="sp-pick sp-pick--{{ $c }}"><p class="sp-pick-k">{{ $h }}</p><ul class="sp-list">{{ partial "shelf-hub/card.html" . }}</ul></div>
+    <div class="sp-pick sp-pick--{{ $c }}">{{ with partial "pick-pic.html" .url }}<span class="sp-pick-p">{{ . }}</span>{{ end }}<p class="sp-pick-k">{{ $h }}</p><ul class="sp-list">{{ partial "shelf-hub/card.html" . }}</ul></div>
     {{- end }}
     {{- end }}
   </div>

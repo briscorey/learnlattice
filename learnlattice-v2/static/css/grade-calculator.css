@@ -31,7 +31,7 @@
 .gc-lab { display: block; font-weight: 700; margin-bottom: .4rem; }
 .gc textarea { width: 100%; box-sizing: border-box; padding: .7rem; font: 1rem/1.5 ui-monospace, Menlo, monospace; color: inherit; background: var(--surface, transparent); border: 1.5px solid var(--ink-pen, #1b2338); border-radius: 4px; }
 .gc-btns { display: flex; flex-wrap: wrap; gap: .6rem; margin: .7rem 0; }
-.gc-btn { min-height: 44px; padding: .5rem 1rem; border: 1.5px solid var(--ink-pen, #1b2338); border-radius: 4px; background: transparent; }
+.gc-btn { min-height: 44px; padding: .5rem 1rem; border: 2px solid var(--ink-pen, #1b2338); border-radius: 999px; background: transparent; }
 .gc .gc-btn--main { background: #A9E2CB; color: #1b2338; }
 .gc .gc-priv { margin: 0 0 .6rem; font-size: .95rem; }
 .gc-bars { display: flex; align-items: flex-end; gap: 6px; margin: 1rem 0; } .gc-bars div { flex: 1; display: grid; justify-items: center; align-content: end; } .gc-bars i { width: 100%; max-width: 56px; border-radius: 4px 4px 0 0; } .gc-bars small { font-size: .9rem; } .gc-bars div > b { border-top: 1.5px solid currentColor; width: 100%; text-align: center; }

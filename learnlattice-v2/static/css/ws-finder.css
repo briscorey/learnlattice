@@ -203,11 +203,9 @@ html.dark .wss{background:radial-gradient(circle at 0% 0%,rgba(237,176,106,.12),
 .wss h2{margin:0;font:700 20px/1.2 'Fraunces','Fraunces Fallback',serif}
 .wss-sub{margin:3px 0 0;font-size:14.5px;line-height:1.45;color:var(--mh-muted)}
 .wss-act{display:grid;justify-items:end;gap:6px}
-.wss-dl{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font:700 15px/1 'Atkinson Hyperlegible',sans-serif;color:#fff;text-decoration:none;white-space:nowrap;
-  background:linear-gradient(90deg,var(--num),var(--alg) 55%,var(--stat));transition:transform .15s,box-shadow .15s}
-html.dark .wss-dl{color:#141c26}
-.wss-dl:hover,.wss-dl:focus-visible{transform:translateY(-2px);box-shadow:0 8px 18px rgba(123,63,191,.25);outline:none}
-.wss-dl:focus-visible{box-shadow:0 0 0 4px var(--alg-w)}
+.wss-dl{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font:700 15px/1 'Atkinson Hyperlegible',sans-serif;text-decoration:none;white-space:nowrap;color:var(--paper,#FBF6EC);border:2px solid var(--ink-pen,#1F2A2E);background:var(--ink-pen,#1F2A2E);box-shadow:4px 4px 0 var(--wash-pink,#F5B8D3);transition:transform .15s,box-shadow .15s}
+.wss-dl:hover,.wss-dl:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--wash-pink,#F5B8D3);outline:none}
+.wss-dl:focus-visible{outline:3px solid var(--alg);outline-offset:3px}
 .wss-mail{grid-column:1/-1;justify-self:end;text-align:right}
 .wss-mail summary{display:inline-block;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--alg);text-decoration:underline;text-underline-offset:3px;list-style:none}
 .wss-mail summary::-webkit-details-marker{display:none}

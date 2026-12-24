@@ -61,8 +61,7 @@ html.dark .mh-hero{background:
 @keyframes mhDrift{50%{transform:translateY(-12px) rotate(8deg)}}
 .mh-hero-copy,.mh-hero-art{position:relative;z-index:1}
 .mh-kicker{display:inline-block;font:600 13px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.08em;text-transform:uppercase;
-  color:#fff;background:linear-gradient(90deg,var(--num),var(--alg),var(--stat));padding:8px 14px;border-radius:999px;margin:0 0 18px}
-html.dark .mh-kicker{color:#141c26}
+  color:var(--alg);background:var(--mh-card);border:1.5px solid color-mix(in srgb,var(--alg) 30%,transparent);padding:8px 14px;border-radius:999px;margin:0 0 18px}
 .mh-hero h1{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;font-size:clamp(36px,5vw,60px);line-height:1.02;letter-spacing:-.03em;margin:0 0 14px}
 .mh-hero--branch h1{font-size:clamp(32px,4.4vw,50px)}
 .mh-h-sub{display:block;font:600 clamp(24px,3vw,32px)/1.1 'Caveat','Caveat Fallback',cursive;color:var(--alg);letter-spacing:0;margin-top:6px}
@@ -77,10 +76,9 @@ html.dark .mh-kicker{color:#141c26}
 .mh-stat.s1{--c:var(--num)}.mh-stat.s2{--c:var(--alg)}.mh-stat.s3{--c:var(--geo)}.mh-stat.s4{--c:var(--stat)}
 .mh-actions{display:flex;flex-wrap:wrap;gap:12px}
 .mh-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;min-height:44px;
-  color:var(--mh-ink);background:var(--mh-card);border:2px solid var(--mh-ink);transition:transform .2s,box-shadow .2s}
-.mh-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,42,46,.14)}
-.mh-btn-go{color:#fff;border-color:transparent;background:linear-gradient(90deg,var(--num),var(--alg) 55%,var(--stat))}
-html.dark .mh-btn-go{color:#141c26}
+  color:var(--mh-ink);background:var(--mh-card);border:2px solid var(--ink-pen,#1F2A2E);box-shadow:4px 4px 0 var(--wash-yellow,#FBE27D);transition:transform .2s,box-shadow .2s}
+.mh-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--wash-yellow,#FBE27D)}
+.mh-btn-go{color:var(--paper,#FBF6EC);border-color:var(--ink-pen,#1F2A2E);background:var(--ink-pen,#1F2A2E);box-shadow:4px 4px 0 var(--wash-pink,#F5B8D3)}.mh-btn-go:hover{box-shadow:6px 6px 0 var(--wash-pink,#F5B8D3)}
 
 /* Branch tiles in the hero */
 .mh-branches{display:grid;grid-template-columns:1fr 1fr;gap:12px}

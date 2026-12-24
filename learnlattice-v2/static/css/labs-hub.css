@@ -33,7 +33,7 @@ html.dark .lh-hero{background:
     radial-gradient(circle at 70% 95%,rgba(143,209,168,.14),transparent 45%),
     linear-gradient(135deg,#141c26,#1a2433);border-color:#334155}
 .lh-kicker{display:inline-block;font:600 13px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.08em;text-transform:uppercase;
-  color:#fff;background:linear-gradient(90deg,var(--chem),#7B3FBF,var(--phy));padding:8px 14px;border-radius:999px;margin-bottom:18px}
+  color:var(--chem);background:var(--lh-card);border:1.5px solid color-mix(in srgb,var(--chem) 30%,transparent);padding:8px 14px;border-radius:999px;margin-bottom:18px}
 .lh-hero h1{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;font-size:clamp(38px,5vw,62px);line-height:1.02;letter-spacing:-.03em;margin:0 0 16px}
 .lh-h-sub{display:block;font:600 clamp(26px,3vw,34px)/1.1 'Caveat','Caveat Fallback',cursive;color:var(--chem);letter-spacing:0;margin-top:6px}
 .lh-lead{font-size:18px;line-height:1.6;color:var(--lh-muted);max-width:560px;margin:0 0 24px}
@@ -49,10 +49,9 @@ html.dark .lh-hero{background:
 .lh-stat.s4{border-color:var(--earth)}.lh-stat.s4 b{color:var(--earth)}
 .lh-actions{display:flex;flex-wrap:wrap;gap:12px}
 .lh-btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15px;
-  text-decoration:none;color:var(--lh-ink);background:var(--lh-card);border:2px solid var(--lh-ink);transition:transform .2s,box-shadow .2s}
-.lh-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,42,46,.14)}
-.lh-btn-go{color:#fff;border-color:transparent;background:linear-gradient(90deg,var(--chem),#7B3FBF 55%,var(--phy))}
-html.dark .lh-btn-go{color:#141c26}
+  text-decoration:none;color:var(--lh-ink);background:var(--lh-card);border:2px solid var(--ink-pen,#1F2A2E);box-shadow:4px 4px 0 var(--wash-yellow,#FBE27D);transition:transform .2s,box-shadow .2s}
+.lh-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--wash-yellow,#FBE27D)}
+.lh-btn-go{color:var(--paper,#FBF6EC);border-color:var(--ink-pen,#1F2A2E);background:var(--ink-pen,#1F2A2E);box-shadow:4px 4px 0 var(--wash-pink,#F5B8D3)}.lh-btn-go:hover{box-shadow:6px 6px 0 var(--wash-pink,#F5B8D3)}
 
 .lh-hero-art{position:relative;height:420px}
 .lh-float{position:absolute;width:64%;height:auto;border-radius:18px;border:6px solid #fff;background:#fff;
@@ -104,7 +103,7 @@ html.dark .lh-float{border-color:#263244;background:#263244}
 .lh-chip i{font-style:normal;font-size:12px;padding:3px 8px;border-radius:999px;background:var(--lh-line)}
 .lh-chip:hover,.lh-gchip:hover{transform:translateY(-1px)}
 .lh-chip.c-chemistry{border-color:var(--chem)}.lh-chip.c-biology{border-color:var(--bio)}.lh-chip.c-physics{border-color:var(--phy)}.lh-chip.c-earth{border-color:var(--earth)}
-.lh-chip[data-subject=all].is-on{background:linear-gradient(90deg,var(--chem),#7B3FBF,var(--phy));border-color:transparent;color:#fff}
+.lh-chip[data-subject=all].is-on{background:var(--ink-pen,#1F2A2E);border-color:var(--ink-pen,#1F2A2E);color:var(--paper,#FBF6EC)}
 .lh-chip.c-chemistry.is-on{background:var(--chem);color:#fff}.lh-chip.c-biology.is-on{background:var(--bio);color:#fff}
 .lh-chip.c-physics.is-on{background:var(--phy);color:#fff}.lh-chip.c-earth.is-on{background:var(--earth);color:#fff}
 html.dark .lh-chip.is-on{color:#141c26}

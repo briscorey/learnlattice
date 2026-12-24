@@ -47,7 +47,7 @@ html.dark .eh-hero{background:
     radial-gradient(circle at 75% 96%,rgba(127,214,194,.12),transparent 44%),
     linear-gradient(135deg,#141c26,#1a2433);border-color:#334155}
 .eh-kicker{display:inline-block;font:700 12.5px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.08em;text-transform:uppercase;
-  color:#fff;background:linear-gradient(90deg,#C0186A,#6D3BB8 50%,#1F6FB2);padding:8px 14px;border-radius:999px;margin-bottom:18px}
+  color:var(--c1);background:var(--eh-card);border:1.5px solid color-mix(in srgb,var(--c1) 30%,transparent);padding:8px 14px;border-radius:999px;margin-bottom:18px}
 .eh-hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.03;letter-spacing:-.03em;margin-bottom:16px}
 .eh-hand{display:block;font:600 clamp(25px,2.8vw,33px)/1.15 'Caveat','Caveat Fallback',cursive;color:var(--c1);letter-spacing:0;margin-top:8px}
 .eh-lead{font-size:18px;line-height:1.6;color:var(--eh-muted);max-width:600px;margin-bottom:22px!important}
@@ -63,10 +63,10 @@ html.dark .eh-hero{background:
 .eh-stat.s4{border-color:var(--c4)}.eh-stat.s4 b{color:var(--c4)}
 .eh-actions{display:flex;flex-wrap:wrap;gap:12px}
 .eh-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer;
-  text-decoration:none;color:var(--eh-ink);background:var(--eh-card);border:2px solid var(--eh-ink);transition:transform .2s,box-shadow .2s;font-family:inherit}
-.eh-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,42,46,.14)}
-.eh-btn-go{color:#fff!important;border-color:transparent;background:linear-gradient(90deg,#C0186A,#6D3BB8 55%,#1F6FB2)}
-.eh-btn-sm{padding:8px 16px;font-size:13.5px}
+  text-decoration:none;color:var(--eh-ink);background:var(--eh-card);border:2px solid var(--ink-pen,#1F2A2E);box-shadow:4px 4px 0 var(--wash-yellow,#FBE27D);transition:transform .2s,box-shadow .2s;font-family:inherit}
+.eh-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--wash-yellow,#FBE27D)}
+.eh-btn-go{color:var(--paper,#FBF6EC)!important;border-color:var(--ink-pen,#1F2A2E);background:var(--ink-pen,#1F2A2E);box-shadow:4px 4px 0 var(--wash-pink,#F5B8D3)}.eh-btn-go:hover{box-shadow:6px 6px 0 var(--wash-pink,#F5B8D3)}
+.eh-btn-sm{padding:8px 16px;font-size:13.5px;box-shadow:none}
 
 /* hero art: mock word card, frame strip, sort tiles */
 .eh-hero-art{position:relative;height:400px}

@@ -97,17 +97,17 @@ html.dark .pk-card{background:
 .pk-top-badge{flex:none;padding:4px 9px;border-radius:999px;background:var(--pk-gold-w);color:var(--pk-gold);font:700 12px/1.2 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;white-space:nowrap}
 
 .pk-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.pk-btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:9px 20px;border-radius:16px;text-decoration:none!important;
+.pk-btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:9px 22px;border-radius:999px;border:2px solid var(--ink-pen,#1F2A2E);text-decoration:none!important;
   font-family:'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
 .pk-btn span{display:flex;flex-direction:column;gap:3px;line-height:1.1}
 .pk-btn b{font-size:16px;font-weight:700}
 .pk-btn small{font-size:12.5px;font-weight:400;opacity:.85}
-.pk-btn--dl{background:var(--pk-c);color:var(--pk-on);box-shadow:0 10px 24px -12px var(--pk-c)}
-.pk-btn--dl:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px var(--pk-c)}
-.pk-btn--open{background:var(--pk-card);color:var(--pk-ink);border:1.5px solid var(--pk-line)}
+.pk-btn--dl{background:var(--pk-c);color:var(--pk-on);box-shadow:4px 4px 0 var(--wash-yellow,#FBE27D)}
+.pk-btn--dl:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--wash-yellow,#FBE27D)}
+.pk-btn--open{background:var(--pk-card);color:var(--pk-ink)}
 .pk-btn--open small{color:var(--pk-muted);opacity:1}
 .pk-btn--open svg{color:var(--pk-c)}
-.pk-btn--open:hover{border-color:var(--pk-c);transform:translateY(-2px)}
+.pk-btn--open:hover{background:color-mix(in srgb,var(--pk-c) 10%,var(--pk-card))}
 .pk-btn:focus-visible,.pk-full-summary:focus-visible,.pv-replay:focus-visible{outline:3px solid color-mix(in srgb,var(--pk-c) 60%,transparent);outline-offset:3px}
 
 /* ── Folded full pack ───────────────────────────── */

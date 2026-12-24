@@ -99,6 +99,7 @@
 .rc-inkcard .resource-thumb.rc-art::after { display: none !important; }
 .rc-art .art-card { display: block; width: 100%; height: 100%; color: var(--ink-pen, currentColor); transition: transform .4s cubic-bezier(.22,1,.36,1); }
 .rc-inkcard:hover .art-card { transform: translateY(-2px); }
+.rc-art .art-pic { display: block; width: 100%; height: 100%; color: var(--ink-pen, currentColor); }
 .rc-inkcard .resource-body { flex: 1; }
 .rc-inkcard .resource-body-subject { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
 .rc-type { font-weight: 600; letter-spacing: .02em; text-transform: none; color: var(--ink-muted); }

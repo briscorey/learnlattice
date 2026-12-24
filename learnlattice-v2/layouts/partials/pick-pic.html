@@ -1,0 +1,11 @@
+{{- /* pick-pic.html: the picture for a card, from the address it links to: the task's own picture (page-pic.html), a virtual lab's
+       bench, or for a task without one the scene its listing cards use; "" when there is none. Still and decorative.
+       The page must link art.css. Call: {{ with partial "pick-pic.html" .url }}<span class="fd-p">{{ . }}</span>{{ end }} */ -}}
+{{- $k := path.Base . }}{{ $pic := "" }}
+{{- if hasPrefix . "/labs/" }}{{ $f := printf "/img/labs/%s-320.webp" $k }}
+  {{- if fileExists (printf "static%s" $f) }}{{ $pic = printf `<img src="%s" alt="" width="320" height="200" loading="lazy" decoding="async">` $f }}{{ end }}
+{{- else }}
+  {{- $n := cond (hasPrefix . "/worksheets/") (printf "ws-%s" $k) $k }}{{ $pic = partialCached "page-pic.html" $n $n }}
+  {{- if not (findRE `<svg` $pic 1) }}{{ $pic = "" }}{{ if hasPrefix . "/resources/" }}{{ with index site.Data.card_art.pages $k }}{{ $pic = partialCached "card-art-use.html" . . }}{{ end }}{{ end }}{{ end }}
+{{- end -}}
+{{- return ($pic | safeHTML) -}}

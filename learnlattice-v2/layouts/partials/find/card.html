@@ -1,5 +1,8 @@
 {{- /* find/card.html: one resource card in the Find page's style (static/js/find.js draws the same markup).
+       The picture on top (still, decorative) is the task's own (page-pic.html), a lab's bench photo, or for a task with none the scene its
+       listing cards use. The search results that find.js draws stay without pictures: they are for scanning.
        Call: partial "find/card.html" (dict "need" "lab" "type" "Virtual lab" "icon" "flask" "title" .. "url" .. "desc" .. "meta" (slice ..)) */ -}}
-<a class="fd-card fd-card--{{ .need }}" href="{{ .url }}"><span class="sr-type">{{ partial "icon.html" .icon }}{{ .type }}</span><b>{{ .title }}</b>
+{{- $pic := partial "pick-pic.html" .url -}}
+<a class="fd-card fd-card--{{ .need }}{{ if $pic }} fd-card--pic{{ end }}" href="{{ .url }}">{{ with $pic }}<span class="fd-p">{{ . }}</span>{{ end }}<span class="sr-type">{{ partial "icon.html" .icon }}{{ .type }}</span><b>{{ .title }}</b>
 {{- with .desc }}<span class="fd-d">{{ . | plainify | truncate 130 }}</span>{{ end -}}
 <span class="fd-m">{{ range .meta }}{{ with . }}<span>{{ . }}</span>{{ end }}{{ end }}</span></a>
