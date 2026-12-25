@@ -1,0 +1,20 @@
+# Start screens of the warm-up games (static/games/, layouts/resources/game.html) and their cards on /games/.
+# One entry per game page (its file name in content/resources/). tools/standalone.py writes the start screen into the game's own
+# file between <!--lls-cover game="..."--> and <!--/lls-cover-->; layouts/games/list.html reads the same lines for the cards.
+#   name   the game's name        line   what you do, one sentence        steps   the stages, in order (four or five)
+#   tone   a wash tone (static/css/standalone.css)        topic, mins   for the card on /games/        kind   maths or science        wide   a double card on /games/, so the rows come out full
+# The picture is art/pages/games.py. After a change: python3 tools/standalone.py
+factor-frenzy-game: {name: Factor Frenzy, line: "Take brackets apart and put them back together, with Brax the monster cheering you on.", tone: yellow, kind: maths, topic: Expanding and factorising, mins: 10, wide: true}
+fraction-fighter-game: {name: Fraction Fighter, line: "Spot them, match them, compare them, then add and take them away.", steps: [See it, Same value, Compare, Calculate, Real world], tone: orange, kind: maths, topic: Fractions, mins: 10}
+probability-lab-game: {name: Probability Lab, line: "Roll the dice, flip the coin and find out if chance does what the maths says.", steps: [Language, Calculate, Experiment, Reason], tone: pink, kind: maths, topic: Probability, mins: 10}
+transform-game: {name: "Transform!", line: "Slide it, flip it, turn it. Work out how the flag got from A to B.", steps: [Identify, Translate, Reflect, Describe], tone: blue, kind: maths, topic: Transformations, mins: 10}
+pattern-lab-game: {name: Pattern Lab, line: "Numbers go in and different numbers come out. What is the machine doing to them?", steps: [Look, Predict, Test, Find the rule], tone: green, kind: maths, topic: Patterns and rules, mins: 10}
+change-classifier-game: {name: Change Classifier, line: "Melting, rusting, baking, burning. Did something new get made?", steps: [Identify, Classify, Reason, Connect], tone: purple, kind: science, topic: Physical and chemical changes, mins: 12}
+particle-party-game: {name: Particle Party, line: "Solids stand in rows, liquids mingle and gases run wild. Who is at the party?", steps: [Identify, Change, Explain, Apply], tone: purple, kind: science, topic: Particle model, mins: 10}
+density-dash-game: {name: Density Dash, line: "A rock, a ship, a beach ball. Will it float or will it sink?", steps: [Float or sink, Calculate, Rearrange, Design], tone: teal, kind: science, topic: Density, mins: 10}
+circuit-challenge-game: {name: Circuit Challenge, line: "Name the parts, finish the circuit, then find out why the light went off.", steps: [Components, Complete, Predict, Troubleshoot], tone: amber, kind: science, topic: Electric circuits, mins: 10}
+cell-explorer-game: {name: Cell Explorer, line: "Look inside an animal cell, name what glows, then build one of your own.", steps: [Explore, Quiz, Build], tone: teal, kind: science, topic: Cells, mins: 10}
+ecosystem-architect-game: {name: Ecosystem Architect, line: "Build the food chains, then take one animal away and see who goes hungry.", steps: [Classify, Food chains, Connections, Predict], tone: green, kind: science, topic: Ecosystems, mins: 10, wide: true}
+tectonic-puzzle-game: {name: Tectonic Puzzle, line: "All the land on Earth was once one continent. Use the clues to put it back together.", steps: [Find clues, Fit the pieces, Watch it split], tone: blue, kind: science, topic: Continental drift, mins: 10, wide: true}
+earth-science-review-g6: {name: Earth Science Review, line: "From the crust to the core, and why the ground sometimes shakes.", steps: [Layers, Convection, Plate boundaries, Drift, Putting it together], tone: orange, kind: science, topic: Grade 6 revision, mins: 20}
+forces-motion-review-g7: {name: Forces and Motion Review, line: "Pushes, pulls, levers and gears. What makes things speed up, slow down or stay put?", steps: [Recall, Calculate, Diagrams, Real life, Think it through], tone: teal, kind: science, topic: Grade 7 revision, mins: 25}

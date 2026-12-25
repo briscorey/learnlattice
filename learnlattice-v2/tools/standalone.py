@@ -21,6 +21,9 @@ build verbatim, so Hugo cannot version their assets. This tool does it for them,
     hub/label (optional): the hub page this page belongs to, shown after the logo and in the footer. Add
     art="1" to lls-head on a page with a spot slot (links /css/art.css).
 
+      <!--lls-cover game="circuit-challenge-game"--><!--/lls-cover-->     first thing in a game's <main>: its start screen, from
+                                                                            data/game_covers.yaml and its picture in art/pages/games.py
+
 With no FILES it scans every static/**/*.html that uses the kit (has an <!--lls- marker); --all scans every page. --check changes nothing and exits 1 when a file is out of date
 (tests/standalone.test.py runs it in CI).
 """
@@ -38,7 +41,7 @@ ART = os.path.join(ROOT, "layouts", "partials", "art")
 URL_RE = re.compile(r"(?<=[\"'(=])(?P<path>/(?:css/[\w./-]+\.css|js/[\w./-]+\.js|icons/v/[\w-]+\.svg))(?P<q>\?v=[0-9a-f]*)?(?=[#\"')\s])")
 SPOT_RE = re.compile(r"<!--lls-spot (?P<args>[^>]*?)-->(?P<body>.*?)<!--/lls-spot-->", re.S)
 _hash_cache = {}
-SHELL_RE = re.compile(r"<!--lls-(?P<kind>head|bar|next|foot)(?P<args>[^>]*?)-->(?P<body>.*?)<!--/lls-(?P=kind)-->", re.S)
+SHELL_RE = re.compile(r"<!--lls-(?P<kind>head|bar|next|foot|cover)(?P<args>[^>]*?)-->(?P<body>.*?)<!--/lls-(?P=kind)-->", re.S)
 
 LOGO = ('<svg class="lls-logo" viewBox="0 0 120 120" aria-hidden="true" focusable="false">'
         '<path d="M35 30 60 15 85 30V62L60 78 35 62ZM60 78v27" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -68,7 +71,25 @@ def next_steps(game):
                 r["do"], html.escape(r["url"]), NEXT_WORDS[r["do"]], html.escape(r["title"])) for r in rows))
 
 
+def cover(game):
+    """A game's start screen: its picture (which draws itself, partial page-art-motion.html), name, one line, stages and Play."""
+    import yaml
+    with open(os.path.join(ROOT, "data", "game_covers.yaml"), encoding="utf-8") as fh:
+        c = yaml.safe_load(fh)[game]
+    parts = []
+    for f in (os.path.join("page-art", game + ".html"), "page-art-motion.html"):
+        with open(os.path.join(ROOT, "layouts", "partials", f), encoding="utf-8") as fh:
+            parts.append(re.sub(r"\{\{-?\s*/\*.*?\*/\s*-?\}\}\s*", "", fh.read(), flags=re.S).strip().replace("{{ with .class }} {{ . }}{{ end }}", ""))
+    if "{{" in "".join(parts):
+        raise SystemExit("lls-cover: unexpected template code left in %s" % game)
+    steps = "".join("<li>%s</li>" % html.escape(x) for x in c["steps"])
+    return ('<section class="gcov" id="gcov" aria-labelledby="gcov-h"><div class="gcov-pic">%s</div><div class="gcov-txt"><h2 id="gcov-h">%s</h2><p>%s</p>'
+            '<ol>%s</ol><button type="button" class="gcov-play">Play</button></div></section>' % ("".join(parts), html.escape(c["name"]), html.escape(c["line"], quote=False), steps))
+
+
 def shell(kind, attrs):
+    if kind == "cover":
+        return cover(attrs["game"])
     if kind == "next":
         return next_steps(attrs["game"])
     hub, label = attrs.get("hub", ""), html.escape(attrs.get("label", ""))

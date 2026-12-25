@@ -107,14 +107,14 @@ def check_art_files():
 
 def check_page_art():
     """Every resource page that opens on the shared resource hero has its own picture (art/pages/), so two pages never
-    show the same one. Pages with a summary card draw their own hero, and games are the game."""
+    show the same one. Pages with a summary card draw their own hero. A game's picture (art/pages/games.py) is on its start screen."""
     errs = []
     have = {os.path.basename(f)[:-5] for f in glob.glob(os.path.join(PAGE_DIR, "*.html"))}
     need = set()
     for f in glob.glob(os.path.join(ROOT, "content", "resources", "*.md")):
         slug, t = os.path.basename(f)[:-3], _read(f)
         front = t.split("\n---", 1)[0]
-        if slug == "_index" or re.search(r"^(summary_card:|layout:\s*[\"']?game\b)", front, re.M):
+        if slug == "_index" or re.search(r"^summary_card:", front, re.M):
             continue
         need.add(slug)
     for s in sorted(need - have):
