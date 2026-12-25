@@ -1,0 +1,28 @@
+sample:
+  caption: "One student's protractor readings for a mirror, with one test of foil"
+  columns: ["Surface", "Incidence (°)", "Reflection (°)", "Light sensor (%)"]
+  rows:
+    - ["Mirror", "0", "0", "91"]
+    - ["Mirror", "20", "19", "90"]
+    - ["Mirror", "40", "41", "89"]
+    - ["Mirror", "60", "60", "92"]
+    - ["Mirror", "80", "79", "90"]
+    - ["Crinkled foil", "40", "39", "37"]
+  plot: {xcol: 1, ycol: 2}
+  look_for:
+    - "The two angles are equal, within 1° for reading the protractor."
+    - "The graph is a straight line through zero with a gradient of 1."
+    - "Foil sends far less light in one direction, and white card has no beam to measure, because their surfaces are bumpy."
+differentiation:
+  support:
+    - "Draw the normal first: a dashed line at 90° to the mirror. Measure both angles from the normal, not from the mirror."
+    - "Do the mirror only. Leave foil and card for the class discussion."
+    - "Sentence starter: The angle of reflection is always ... the angle of incidence."
+  challenge:
+    - "A ray hits a mirror at 30°. The mirror then turns by 10°. How far does the reflected ray turn? Draw it to check."
+    - "Two mirrors meet at 90°. Show that a ray always goes back parallel to the way it came."
+  eal:
+    - {word: "reflect", simple: "to send light back from a surface", icon: "🪞"}
+    - {word: "normal", simple: "a line drawn straight out from the surface, at 90°", icon: "⊥"}
+    - {word: "scatter", simple: "to send light in many directions", icon: "💥"}
+    - {word: "rough", simple: "bumpy, not smooth", icon: "🧱"}

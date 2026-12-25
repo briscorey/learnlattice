@@ -310,6 +310,9 @@ SKILL_KB['moles.js'] = 37;
 // compressions, echoes, the electromagnetic spectrum, unit ladders and rays at true angles, and reads standard form and
 // units itself; tests/worksheets-waves.test.js holds it to 37 KB (the page's 110 KB JS budget leaves no more).
 SKILL_KB['waves.js'] = 37;
+// light.js (science, Grades 6–10) has fourteen kinds of question over three levels, draws mirrors with true angles, two mirrors,
+// refraction paths, filters, lenses and the spectrum, and reads words, letters and units; tests/worksheets-light.test.js holds it to 28 KB.
+SKILL_KB['light.js'] = 28;
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);

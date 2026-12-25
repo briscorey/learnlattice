@@ -212,3 +212,17 @@
     - { label: "Why do we look like our parents?", url: "/resources/why-do-we-look-like-our-parents/" }
     - { label: "Superbugs task (Criterion D)", url: "/resources/superbugs-antibiotic-resistance-criterion-d/" }
     - { label: "Reading every baby's genome (Criterion D)", url: "/resources/reading-every-babys-genome-criterion-d/" }
+
+- id: light
+  title: Light
+  subject: Science
+  grades: [6, 7, 8, 9]
+  colour: "#D9A012"
+  icon: "🔦"
+  summary: "Words for mirrors, lenses, colour and the electromagnetic spectrum, from ray and normal to infrared."
+  big_idea: "Light travels in straight lines until it is reflected, refracted or absorbed."
+  links:
+    - { label: "Reflection lab", url: "/labs/reflection/" }
+    - { label: "Refraction lab", url: "/labs/refraction/" }
+    - { label: "Convex lens lab", url: "/labs/lenses/" }
+    - { label: "Coloured light and filters lab", url: "/labs/colour/" }

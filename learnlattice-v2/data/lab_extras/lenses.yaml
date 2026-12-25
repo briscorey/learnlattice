@@ -1,0 +1,29 @@
+sample:
+  caption: "One group's sharp images with the 10 cm lens and a slide 2.0 cm tall"
+  columns: ["Focal length (cm)", "Slide to lens (cm)", "Lens to screen (cm)", "Image height (cm)"]
+  rows:
+    - ["10", "15", "30.0", "4.0"]
+    - ["10", "20", "20.0", "2.0"]
+    - ["10", "30", "15.0", "1.0"]
+    - ["10", "40", "13.5", "0.7"]
+    - ["10", "50", "12.5", "0.5"]
+    - ["10", "60", "12.0", "0.4"]
+  plot: {xcol: 1, ycol: 2}
+  look_for:
+    - "As the slide moves away, the image moves closer to the lens and gets smaller."
+    - "The graph is a curve that flattens out near 10 cm, the focal length."
+    - "At 20 cm, twice the focal length, the image is the same size as the slide."
+    - "Every image on the screen is upside down."
+differentiation:
+  support:
+    - "Start with the screen close to the lens and move it away slowly. Stop when the edges of the boat are clear."
+    - "Use only the 10 cm lens and the distances 60, 40, 30 and 20 cm."
+    - "Sentence starter: When the slide is closer to the lens, the image is ... from the lens and ..."
+  challenge:
+    - "Predict the image distance for the 15 cm lens at 45 cm, then test it."
+    - "Swap the two distances from one of your sharp images. Does the lens still make a sharp image? Why?"
+  eal:
+    - {word: "convex lens", simple: "a piece of glass that is thicker in the middle", icon: "🔍"}
+    - {word: "sharp", simple: "with clear edges, not blurred", icon: "🎯"}
+    - {word: "image", simple: "the picture that a lens or mirror makes", icon: "🖼️"}
+    - {word: "focal length", simple: "the distance from the lens to its focus", icon: "📏"}

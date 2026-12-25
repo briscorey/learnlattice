@@ -1,5 +1,5 @@
 ---
-title: "Temperature and Reaction Rate"
+title: "Alka-Seltzer Experiment: Temperature and Reaction Rate (Grades 8–9)"
 date: 2026-03-28
 description: "Drop an Alka-Seltzer tablet into cold water, warm water, and hot water. Time how long until the fizzing stops. The hot water finishes in seconds. Students discover how strongly temperature affects reaction rate, and learn to explain why using particle theory."
 subjects:
@@ -105,8 +105,8 @@ journal_prompts:
   - "If you wanted a glow stick to last all night at a concert, what would you do? Why?"
   - "Why do car engines run hot? What would happen if they ran at room temperature?"
 parent_summary: "Your child investigated how temperature affects reaction rate by timing fizzing tablets at five different temperatures. They discovered that hotter water dramatically speeds up reactions and learned to explain this using particle theory: faster particles collide more often with more energy. Ask them: why do we refrigerate food?"
-seo_title: "Effect of Temperature on Reaction Rate: Free Practical"
-seo_description: "How does temperature affect reaction rate? Time fizzing tablets at 5 temperatures, draw the graph and explain it with collision theory. Free, Grades 8–9."
+seo_title: "Alka-Seltzer Experiment: Temperature and Reaction Rate (Free)"
+seo_description: "Does an Alka-Seltzer tablet fizz faster in hot water? Free lab for Grades 8–9 with a method, example results, the graph and a collision theory explanation."
 summary_card:
   visual: reaction-rates
   steps:
@@ -182,6 +182,24 @@ Prepare five beakers with 100 mL of water at different temperatures:
 Plot temperature (x-axis) against reaction time (y-axis). Draw a smooth curve of best fit.
 
 **The curve is the discovery.** It is not a straight line. The reaction time drops sharply at first, then levels off. This tells you the relationship between temperature and rate is non-linear.
+
+### Example Results
+
+These numbers are an example, so you can plan your graph or check that your results look sensible. Your own times will be different: they depend on the tablets, the amount of water and how you decide that the fizzing has stopped.
+
+| Temperature (°C) | Time for the fizzing to stop (s) | Rate, 1 ÷ time (per second) |
+|---|---|---|
+| 5 | 160 | 0.006 |
+| 15 | 88 | 0.011 |
+| 22 | 60 | 0.017 |
+| 40 | 26 | 0.038 |
+| 60 | 14 | 0.071 |
+
+**How to read them:** from 5°C to 15°C the time falls by 72 seconds. From 40°C to 60°C it falls by only 12 seconds. The tablet in the hottest water finishes more than 11 times faster than the one in ice water.
+
+**A one-sentence answer:** a higher temperature makes the reaction faster, because the particles collide more often and with more energy.
+
+No tablets today? Run the same idea in the [reaction rates virtual lab](/labs/reaction-rates/), where you can change the temperature, the concentration and the surface area.
 
 ---
 

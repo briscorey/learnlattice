@@ -1,0 +1,63 @@
+# The printable papers on light, forces and electricity (December 2026). Values are worked out here again from the
+# numbers in the questions, then looked for in the marking guides.
+- page: resources/light-test-criterion-a
+  what: "Q8 magnification 12 ÷ 4; Q9 90 − 25 = 65"
+  compute: "str(90 - 25) + '°' if 12 / 4 == 3 else 'x'"
+  expect: "65°"
+  contains: ["12 ÷ 4 = ×3", "90 − 25 = 65°"]
+- page: resources/light-test-criterion-a
+  what: "Part 3 table is a 10 cm lens: 1/v = 1/10 − 1/u; 25 cm gives 16.7 cm"
+  compute: "'%.1f' % (1 / (1 / 10 - 1 / 25)) if ['%.1f' % (1 / (1 / 10 - 1 / u)) for u in (60, 40, 30, 20)] == ['12.0', '13.3', '15.0', '20.0'] else 'x'"
+  expect: "16.7"
+  contains: ["| 60 | 12.0 |", "| 40 | 13.3 |", "| 30 | 15.0 |", "| 20 | 20.0 |", "between 15.0 cm and 20.0 cm"]
+- page: resources/forces-test-criterion-a
+  what: "Q4 resultant 6 − 2 = 4 N; Q7 weight 3 × 9.8 = 29.4 N; Q9 100 ÷ 20 = 5 m/s"
+  compute: "'%.1f N' % (3 * 9.8) if 6 - 2 == 4 and 100 / 20 == 5 else 'x'"
+  expect: "29.4 N"
+  contains: ["6 − 2 = 4 N", "100 ÷ 20 = 5 m/s"]
+- page: resources/forces-test-criterion-a
+  what: "Q10 2.5 N gives 5.0 cm; Q11 the pattern gives 10.0 cm at 5 N; Q13 sections A and C"
+  compute: "'%.1f cm' % (2.5 * 2) if 5 * 2.0 == 10 and (200 - 100) / (60 - 50) == 10 and 100 / 20 == 5 else 'x'"
+  expect: "5.0 cm"
+  contains: ["predicts 10.0 cm", "100 m ÷ 10 s = 10 m/s", "100 m ÷ 20 s = 5 m/s", "| 5 | 13.0 |"]
+- page: resources/electricity-test-criterion-a
+  what: "Q7 6 ÷ 0.5 = 12 Ω; Q10 40 cm should be 6.0 Ω; Q12 50 turns lift 15; Q14 9 + 4 + 9 = 22 A"
+  compute: "str(9 + 4 + 9) + ' A' if 6 / 0.5 == 12 and abs(0.15 * 40 - 6) < 1e-9 and 6 / 20 * 50 == 15 and 9 + 4 == 13 else 'x'"
+  expect: "22 A"
+  contains: ["6 ÷ 0.5 (1 mark) = 12 Ω", "about 6.0 Ω", "15 paperclips", "9 + 4 = 13 A"]
+- page: resources/catching-the-picture-criterion-c
+  what: "Means of the screen distances, with 16.3 left out"
+  compute: "' | '.join('%.1f' % statistics.mean(r) for r in ([30.2, 29.8, 30.0], [20.1, 19.8, 20.1], [16.6, 16.9, 16.6], [15.0, 15.2, 14.8], [13.2, 13.4], [12.5, 12.4, 12.6], [12.1, 12.0, 11.9]))"
+  expect: "30.0 | 20.0 | 16.7 | 15.0 | 13.3 | 12.5 | 12.0"
+  contains: ["| 40 | 13.2 | 13.4 | 16.3 | 0.7 |"]
+- page: resources/catching-the-picture-criterion-c
+  what: "With the anomaly, the mean at 40 cm is 14.3 cm"
+  compute: "statistics.mean([13.2, 13.4, 16.3])"
+  fmt: ".1f"
+  expect: "14.3"
+- page: resources/catching-the-picture-criterion-c
+  what: "Q5: a 10 cm lens at 35 cm gives 14.0 cm; Q6 magnifications match"
+  compute: "'%.1f cm' % (1 / (1 / 10 - 1 / 35)) if [round(h / 2, 2) for h in (4.0, 2.0, 1.0, 0.4)] == [round(v / u, 2) for v, u in ((30, 15), (20, 20), (15, 30), (12, 60))] == [2.0, 1.0, 0.5, 0.2] else 'x'"
+  expect: "14.0 cm"
+  contains: ["| Image height ÷ 2.0 | 2.00 | 1.00 | 0.50 | 0.20 |", "| Screen distance ÷ slide distance | 2.00 | 1.00 | 0.50 | 0.20 |"]
+- page: resources/slower-streets-speed-limit-criterion-d
+  what: "Stopping distance at 30 km/h: 1 s reaction, 7 m/s² braking"
+  compute: "30 / 3.6 + (30 / 3.6) ** 2 / 14"
+  fmt: ".1f"
+  expect: "13.3"
+  contains: ["| 30 km/h | 8 m | 5 m | 13 m |"]
+- page: resources/slower-streets-speed-limit-criterion-d
+  what: "Stopping distance at 50 km/h; braking 14 ÷ 5 = 2.8 times and thinking 14 ÷ 8 = 1.75 times"
+  compute: "'%.1f' % (50 / 3.6 + (50 / 3.6) ** 2 / 14) if 14 / 5 == 2.8 and 14 / 8 == 1.75 else 'x'"
+  expect: "27.7"
+  contains: ["| 50 km/h | 14 m | 14 m | 28 m |", "1.75 times", "2.8 times"]
+- page: resources/slower-streets-speed-limit-criterion-d
+  what: "2 km takes 2.4 minutes at 50 km/h and 4 minutes at 30 km/h; 30 mph is 48 km/h and 20 mph is 32 km/h"
+  compute: "'%.1f minutes' % (2 / 50 * 60) if round(2 / 30 * 60, 9) == 4 and round(30 * 1.609) == 48 and round(20 * 1.609) == 32 else 'x'"
+  expect: "2.4 minutes"
+  contains: ["4 minutes at 30 km/h", "(48 km/h)", "(32 km/h)"]
+- page: resources/grade-8-reaction-rates-temperature
+  what: "Example results: rate = 1 ÷ time; the falls of 72 s and 12 s; 160 ÷ 14 is more than 11"
+  compute: "'%.3f' % (1 / 14) if ['%.3f' % (1 / t) for t in (160, 88, 60, 26)] == ['0.006', '0.011', '0.017', '0.038'] and 160 - 88 == 72 and 26 - 14 == 12 and 11 < 160 / 14 < 12 else 'x'"
+  expect: "0.071"
+  contains: ["| 5 | 160 | 0.006 |", "| 15 | 88 | 0.011 |", "| 22 | 60 | 0.017 |", "| 40 | 26 | 0.038 |", "| 60 | 14 | 0.071 |", "falls by 72 seconds", "falls by only 12 seconds"]

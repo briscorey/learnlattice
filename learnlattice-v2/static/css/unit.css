@@ -13,7 +13,7 @@
   --k-task:#C0186A; --k-task-w:#FCE4F0;
   --k-summative:#B91C1C; --k-summative-w:#FDE3E3;
   --k-reflect:#475569; --k-reflect-w:#EEF1F5;
-  --w1:#1F6FB2; --w2:#7B3FBF; --w3:#C0186A; --w4:#B4570C; --w5:#2E7A4C; --w6:#0F7C86; --w7:#B91C1C;
+  --w1:#1F6FB2; --w2:#7B3FBF; --w3:#C0186A; --w4:#B4570C; --w5:#2E7A4C; --w6:#0F7C86; --w7:#B91C1C; --w8:#4338CA;
   --bronze:#934C0A; --bronze-w:#F6E5D4; --silver:#566573; --silver-w:#E8ECEF; --gold:#8A6A00; --gold-w:#FBF0C4;
 }
 html.dark .au{
@@ -29,11 +29,11 @@ html.dark .au{
   --k-task:#F39AC4; --k-task-w:rgba(243,154,196,.13);
   --k-summative:#F8A0A0; --k-summative-w:rgba(248,160,160,.13);
   --k-reflect:#B9C4D0; --k-reflect-w:rgba(185,196,208,.13);
-  --w1:#8CBDEB; --w2:#C4A3F0; --w3:#F39AC4; --w4:#EDB06A; --w5:#8FD1A8; --w6:#5ECFD6; --w7:#F8A0A0;
+  --w1:#8CBDEB; --w2:#C4A3F0; --w3:#F39AC4; --w4:#EDB06A; --w5:#8FD1A8; --w6:#5ECFD6; --w7:#F8A0A0; --w8:#A5A1F5;
   --bronze:#E3A56E; --bronze-w:rgba(227,165,110,.14); --silver:#C3CCD5; --silver-w:rgba(195,204,213,.14); --gold:#F2CF5B; --gold-w:rgba(242,207,91,.14);
 }
 .au .ink-icon{width:1.2em;height:1.2em;flex:none;vertical-align:-.2em}
-.au .w1{--wc:var(--w1)}.au .w2{--wc:var(--w2)}.au .w3{--wc:var(--w3)}.au .w4{--wc:var(--w4)}.au .w5{--wc:var(--w5)}.au .w6{--wc:var(--w6)}.au .w7{--wc:var(--w7)}
+.au .w1{--wc:var(--w1)}.au .w2{--wc:var(--w2)}.au .w3{--wc:var(--w3)}.au .w4{--wc:var(--w4)}.au .w5{--wc:var(--w5)}.au .w6{--wc:var(--w6)}.au .w7{--wc:var(--w7)}.au .w8{--wc:var(--w8)}
 .au .breadcrumbs{margin-bottom:14px;font-size:14px}
 .au .mh-hero{grid-template-columns:1.25fr .75fr}
 
@@ -157,6 +157,7 @@ html.dark .au-go{color:#141c26}
 .au-card.k-worked{--kc:var(--k-worked);--kw:var(--k-worked-w)}
 .au-card.k-interactive{--kc:var(--k-interactive);--kw:var(--k-interactive-w)}
 .au-card.k-checkpoint{--kc:var(--k-checkpoint);--kw:var(--k-checkpoint-w)}
+.au-card.k-lab{--kc:var(--k-interactive);--kw:var(--k-interactive-w)}.au-card.k-words{--kc:var(--k-worked);--kw:var(--k-worked-w)}
 .au-card.k-investigation{--kc:var(--k-investigation);--kw:var(--k-investigation-w)}
 .au-card.k-exemplar{--kc:var(--k-exemplar);--kw:var(--k-exemplar-w)}
 .au-card.k-practice{--kc:var(--k-practice);--kw:var(--k-practice-w)}
@@ -227,3 +228,4 @@ html.dark .au-go{color:#141c26}
   .au-week-head>.au-stop-marks{flex-basis:100%;justify-content:flex-start}
 }
 @media (prefers-reduced-motion:reduce){.au-card,.au-stop a,.au-fcard,.au-more a,.au-go{transition:none}}
+@media (min-width:1101px){.au-route:has(>:nth-child(8)){grid-template-columns:repeat(4,1fr);row-gap:22px}}

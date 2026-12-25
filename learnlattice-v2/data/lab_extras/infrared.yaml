@@ -1,0 +1,28 @@
+sample:
+  caption: "One group's results after 8 minutes, bulbs painted black"
+  columns: ["Place", "Start (°C)", "After 8 minutes (°C)", "Rise (°C)"]
+  rows:
+    - ["in the shade", "20.0", "20.0", "0.0"]
+    - ["violet", "20.0", "21.2", "1.2"]
+    - ["blue", "20.0", "21.8", "1.8"]
+    - ["green", "20.0", "22.6", "2.6"]
+    - ["yellow", "20.0", "23.2", "3.2"]
+    - ["red", "20.0", "24.1", "4.1"]
+    - ["just past the red", "20.0", "25.3", "5.3"]
+  look_for:
+    - "The rise gets bigger from violet to red."
+    - "The biggest rise is just past the red, where the eye sees nothing."
+    - "The shade stays at 20.0 °C, so the light causes the warming and not the room."
+differentiation:
+  support:
+    - "Run three places only: the shade, green and just past the red. Use Speed ×20."
+    - "Compare the rise, not the final temperature."
+    - "Sentence starter: There must be invisible light past the red, because ..."
+  challenge:
+    - "Violet light carries more energy in each packet than red light, but violet warmed the bulb least here. Suggest a reason. (Hint: a glass prism squeezes the red end of the spectrum together.)"
+    - "In 1801 another scientist looked just past the violet end. Find out what he found and how."
+  eal:
+    - {word: "spectrum", simple: "all the colours of light in order", icon: "🌈"}
+    - {word: "prism", simple: "a triangle-shaped block of glass that splits light", icon: "🔺"}
+    - {word: "infrared", simple: "light you cannot see, just past red", icon: "🌡️"}
+    - {word: "control", simple: "a test you use to compare with the others", icon: "⚖️"}

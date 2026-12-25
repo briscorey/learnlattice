@@ -287,6 +287,21 @@
    },
    "url": "/worksheets/algebra/inequalities/"
   },
+  "light": {
+   "pins": {
+    "light-1.png": {
+     "bytes": 68493,
+     "model": "d190a486eadb0738",
+     "png": "8d3ed1f484c95850"
+    },
+    "light-2.png": {
+     "bytes": 58721,
+     "model": "fc6d2362427b4fb7",
+     "png": "73733e4708b15439"
+    }
+   },
+   "url": "/worksheets/science/physics/light/"
+  },
   "magnification": {
    "pins": {
     "magnification-1.png": {
@@ -740,14 +755,14 @@
   "waves": {
    "pins": {
     "waves-1.png": {
-     "bytes": 78781,
-     "model": "69fb445ebe6f6ccb",
-     "png": "2a6ad2deebc1492d"
+     "bytes": 78392,
+     "model": "00e6a68f2de9d0c1",
+     "png": "51a947418fc1f607"
     },
     "waves-2.png": {
-     "bytes": 61521,
-     "model": "8d53edd223037eea",
-     "png": "7e2717f1fbc39ca6"
+     "bytes": 61584,
+     "model": "1c9bf418db9d4074",
+     "png": "59181cd25221c891"
     }
    },
    "url": "/worksheets/science/physics/waves/"

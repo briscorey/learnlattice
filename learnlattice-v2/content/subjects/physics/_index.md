@@ -17,6 +17,8 @@ LearnLattice offers free MYP physics resources built around the principle that s
 
 Our physics resources cover forces and motion (including friction, gravity and air resistance), energy transfer and conservation, electricity and circuits (with an [interactive Circuit Challenge game](/resources/circuit-challenge-game/)), waves and sound, light and optics, simple machines, magnetism and pressure. Grade 9 resources extend into momentum, Ohm's law and the electromagnetic spectrum.
 
+Teaching light next? [Light and the electromagnetic spectrum](/sequences/light-unit/) is an eight-week unit in teaching order, with five virtual labs. There are printable assessments for Criteria A to D on [light](/assessment/light/), [forces](/assessment/forces/) and [electricity](/assessment/electricity/).
+
 ### Bridging Mathematics and Science
 
 Physics is where MYP mathematics and science naturally connect. Our investigations emphasise the mathematical relationships in physical systems: distance-time graphs, proportional relationships in circuits and data analysis in experimental science. In science, that work is assessed through [Criterion B](/blog/myp-science-criterion-b-complete-guide/) (Inquiring and Designing: planning how to manipulate the variables and collect sufficient data) and [Criterion C](/blog/myp-science-criterion-c-complete-guide/) (Processing and Evaluating: transforming and interpreting the data). The graphing and pattern-spotting skills transfer to maths Criterion B (Investigating Patterns), but the two criteria are assessed differently.

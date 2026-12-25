@@ -9,9 +9,9 @@ Run after adding or redrawing a lab:
 Writes static/img/labs/<slug>.webp (720x450 bench thumbnail, used on /labs/ and the homepage),
 static/img/labs/<slug>-320.webp (320x200 copy for the small cards in the labs strip, via srcset)
 and static/img/og/labs/<slug>.jpg (1200x630 share card for Google Classroom, Teams, social).
-Needs Playwright and Pillow; uses Google Chrome at /usr/bin/google-chrome.
+Needs Playwright and Pillow; uses Google Chrome at /usr/bin/google-chrome, or the program named in CHROME.
 """
-import base64, glob, io, os, re, sys
+import base64, glob, io, json, os, re, sys, urllib.parse
 from playwright.sync_api import sync_playwright
 from PIL import Image
 
@@ -33,6 +33,9 @@ ACT = {"sound-waves": ["Strike the fork"], "electromagnet": ["Switch on and dip 
        "flame-tests": ["Hold the loop in the flame"], "planet-weight": ["Add a 100 g mass"] * 4,
        "quadrats": ["Place 5 quadrats"] * 2, "inheritance": ["Grow 20 seeds"],
        "antacid": ["Add 5 cm³ acid"] * 2, "gas-pressure": ["Push in 5 cm³"] * 3}
+
+# Settings for labs whose first screen is not the best photo (the same ?lab= link as the Copy link button)
+SETUP = {"reflection": {"i": 40}, "lenses": {"u": 25, "s": 16.5}, "colour": {"filt": "green", "obj": "tomato"}, "infrared": {"place": "past"}}
 
 COLOURS = {"chemistry": ("#C0186A", "#FCE4F0"), "biology": ("#2E7A4C", "#DFF3E6"),
            "physics": ("#1F6FB2", "#E3EEF8"), "earth": ("#A0550C", "#F7EADB")}
@@ -107,11 +110,11 @@ def main():
         slugs = [s for s in slugs if s in want]
     os.makedirs(THUMBS, exist_ok=True); os.makedirs(OG, exist_ok=True)
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
+        b = p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"))
         pg = b.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=1.5)
         card = b.new_page(viewport={"width": 1200, "height": 630})
         for s in slugs:
-            pg.goto(f"{BASE}/labs/{s}/"); pg.wait_for_timeout(900)
+            pg.goto(f"{BASE}/labs/{s}/" + ("?lab=" + urllib.parse.quote(json.dumps(SETUP[s])) if s in SETUP else "")); pg.wait_for_timeout(900)
             for label in ACT.get(s, []):
                 try: pg.get_by_role("button", name=label, exact=True).click(timeout=1500); pg.wait_for_timeout(150)
                 except Exception: pass

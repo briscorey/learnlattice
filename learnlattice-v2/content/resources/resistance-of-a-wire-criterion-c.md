@@ -209,7 +209,7 @@ Leo used the [Resistance of a Wire virtual lab](/labs/resistance/) to test this 
 
 A constantan wire was stretched along a metre rule and connected to a 1.5 V cell with crocodile clips. An ammeter measured the current through the wire and a voltmeter measured the voltage across it. Leo moved one clip to change the length of wire in the circuit. Both meters read to 0.01. He used a thick wire (diameter 0.40 mm) twice, and a thin wire (diameter 0.25 mm) once.
 
-**Key words:** voltage (V), current (A), resistance (Ω, ohms), \\( R = V \div I \\), ammeter, voltmeter, cross-sectional area, gradient, resolution, directly proportional, anomaly.
+**Key words:** voltage (V), current (A), resistance (Ω, ohms), R = V ÷ I, ammeter, voltmeter, cross-sectional area, gradient, resolution, directly proportional, anomaly.
 
 ### Safety
 
@@ -244,7 +244,7 @@ In a real laboratory, short lengths of wire carry the largest current and can be
 
 ### Part A: Transform and Organise the Data
 
-1. Calculate the resistance, \\( R = V \div I \\), for every reading in Tables 1 and 2. Give each to 2 decimal places.
+1. Calculate the resistance, R = V ÷ I, for every reading in Tables 1 and 2. Give each to 2 decimal places.
 2. One reading in Table 1 is an anomaly. Identify it, explain how your calculations show it, and suggest a likely cause.
 3. Make one results table that shows, for each length, the resistance of each trial and the mean resistance of the thick wire (leave the anomaly out and say so), and the resistance of the thin wire.
 
@@ -257,7 +257,7 @@ In a real laboratory, short lengths of wire carry the largest current and can be
 
 6. Describe the relationship between length and resistance for each wire. Use values from your table.
 7. Calculate the gradient of each line in ohms per centimetre, then convert it to ohms per metre.
-8. How many times greater is the thin wire's gradient than the thick wire's? The thin wire's cross-sectional area is \\( (0.25 \div 0.40)^2 \\) of the thick wire's. Compare your ratio with the ratio of the areas.
+8. How many times greater is the thin wire's gradient than the thick wire's? The thin wire's cross-sectional area is (0.25 ÷ 0.40)² of the thick wire's. Compare your ratio with the ratio of the areas.
 9. Explain your results using electrons moving through the metal.
 
 ### Part D: How Valid Is the Hypothesis?
@@ -320,7 +320,7 @@ Worked examples: 40 cm, trial 1: 1.08 ÷ 0.69 = 1.565..., so 1.57 Ω; trial 2: 1
 
 6. For both wires the resistance increases steadily with length in a straight line through the origin. Thick wire: 0.39 Ω at 10 cm, 1.94 Ω at 50 cm and 3.94 Ω at 100 cm, about 0.39 Ω for every 10 cm. Thin wire: 1.98 Ω at 20 cm and 10.07 Ω at 100 cm, about 1.0 Ω for every 10 cm.
 7. Thick: from the line, for example 3.94 ÷ 100 = 0.0394 Ω/cm = **3.9 Ω per metre** (a least-squares line through the origin gives 0.0391 Ω/cm). Thin: 10.07 ÷ 100 = 0.1007 Ω/cm = **10 Ω per metre** (least squares 0.1008 Ω/cm). Accept 0.038 to 0.040 Ω/cm (3.8 to 4.0 Ω/m) and 0.098 to 0.103 Ω/cm (9.8 to 10.3 Ω/m).
-8. 0.1008 ÷ 0.0391 = **2.6**. Area ratio: the thick wire's area is \\( (0.40 \div 0.25)^2 = 2.56 \\) times the thin wire's, so the thin wire should have 2.56 times the resistance per metre. The measured ratio agrees within about 1%.
+8. 0.1008 ÷ 0.0391 = **2.6**. Area ratio: the thick wire's area is (0.40 ÷ 0.25)² = 2.56 times the thin wire's, so the thin wire should have 2.56 times the resistance per metre. The measured ratio agrees within about 1%.
 9. A current is a flow of electrons through the metal. The electrons collide with the vibrating metal ions, which opposes their flow: that is resistance. A wire twice as long has twice as many ions in the electrons' path, so twice the resistance. A thinner wire has a smaller cross-sectional area, so fewer electrons can pass side by side through each section and the resistance per metre is larger, in proportion to 1 ÷ area.
 
 ### Part D (strand iii)
@@ -370,7 +370,7 @@ Worked examples: 40 cm, trial 1: 1.08 ÷ 0.69 = 1.565..., so 1.57 Ω; trial 2: 1
 
 **Support:** give the results table with the first three resistances calculated. Students who struggle with the graph plot the thick wire first, then add the thin wire in a second colour once the first line is drawn.
 
-**Challenge:** resistivity, \\( \rho = R A \div L \\). With the gradient 3.91 Ω/m and the thick wire's area \\( \pi \times (0.20 \times 10^{-3})^2 = 1.26 \times 10^{-7} \\) m², \\( \rho \approx 4.9 \times 10^{-7} \\) Ω m, the value the virtual lab uses for constantan. Ask students to repeat it with the thin wire and explain any difference using the meter resolution.
+**Challenge:** resistivity, ρ = R × A ÷ L. With the gradient 3.91 Ω/m and the thick wire's area π × (0.20 × 10⁻³)² = 1.26 × 10⁻⁷ m², ρ ≈ 4.9 × 10⁻⁷ Ω m, the value the virtual lab uses for constantan. Ask students to repeat it with the thin wire and explain any difference using the meter resolution.
 
 **Using the virtual lab:** the data come from the [Resistance of a Wire lab](/labs/resistance/). The lab models a cell with a small internal resistance and leads of 0.1 Ω, so the voltmeter reads less than 1.5 V and less still for short wires; students often ask why. The lab gives identical readings on repeats, so trial 2 here adds the small differences real clips and meters give, plus one loose-clip anomaly. If students collect their own data, ask them to explain why their repeats agree perfectly, which is itself a good evaluation point about simulations.
 

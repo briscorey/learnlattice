@@ -17,6 +17,7 @@ steps:
   - "Plot refraction against incidence. Is it a straight line?"
   - "Compare the three materials. Which bends light the most?"
   - "Extension: calculate sin i ÷ sin r for each reading. What do you notice?"
+eal_unit: "light"
 grade10: "Plot sin i against sin r and draw a line of best fit. Its gradient is the refractive index. Find it for glass and for water, then work out the speed of light in each."
 safety: "Ray boxes get hot. Work in a dimmed room carefully and keep bags off the floor."
 worksheet:

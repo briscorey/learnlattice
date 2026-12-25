@@ -21,6 +21,7 @@ pages:
   camping-stove-fuels-criterion-c: chemistry--flame-flask-thermometer
   can-you-find-a-planet: space--planet-star-telescope
   catalase-and-temperature-criterion-c: biology--thermometer-flame-graph
+  catching-the-picture-criterion-c: physics--lens-graph-ruler
   cell-explorer-game: biology--plant-cell-microscope-cell
   cell-systems-and-microscopy-inquiry: biology--plant-cell-microscope-cell
   cells-test-criterion-a: biology--plant-cell-microscope-checklist
@@ -58,6 +59,7 @@ pages:
   ecosystem-architect-game: ecology--bee-tree-bird
   ecosystem-energy-and-biodiversity-study: ecology--thermometer-flame-bee
   electricity-and-circuits-investigation: physics--circuit-battery-bulb
+  electricity-test-criterion-a: physics--circuit-magnet-checklist
   energy-transfer-investigation: physics--force-spring-weight
   estimating-crowd-sizes: geometry--abacus-number-line-cube
   exercise-and-heart-rate-criterion-c: biology--heart-organ-stopwatch-histogram
@@ -66,6 +68,7 @@ pages:
   food-web-disruption-simulation: ecology--bee-tree-bird
   forces-and-falling-investigation: physics--orbit-planet-force
   forces-motion-review-g7: physics--force-spring-weight
+  forces-test-criterion-a: physics--force-stopwatch-checklist
   fraction-fighter-game: maths--fraction-pie-abacus
   grade-6-body-systems-inquiry-companion-investigation-pack: biology--heart-organ-stopwatch-microscope
   grade-6-force-and-motion-companion-lab: physics--force-spring-weight
@@ -128,6 +131,8 @@ pages:
   is-your-streaming-habit-sustainable: statistics--thermometer-graph-histogram
   keep-it-hot-insulation-challenge: physics--thermometer-flame-checklist
   light-and-shadows-investigation: physics--ray-prism-lens
+  light-test-criterion-a: physics--ray-prism-checklist
+  lights-out-streetlights-criterion-d: physics--bulb-on-star-balance
   lunchbox-detectives-food-tests-challenge: biology--cup-testtube-checklist
   magnetism-and-fields-investigation: physics--magnet-magnet-field-force
   magnets-at-the-recycling-centre-criterion-d: physics--magnet-magnet-field-recycle
@@ -165,6 +170,7 @@ pages:
   scaling-the-solar-system-idu: geometry--layers-graph-ratio
   seeds-after-the-flood: biology--bacterium-petri-seedling
   simple-machines-investigation: physics--force-spring-weight
+  slower-streets-speed-limit-criterion-d: physics--stopwatch-force-balance
   speed-distance-time-investigation: physics--force-spring-weight
   stretching-a-spring-criterion-c: physics--force-spring-weight
   summative-criterion-a-class-garden-fractions: maths--flower-fraction-tree

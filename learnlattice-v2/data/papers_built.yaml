@@ -17,6 +17,12 @@ bus-or-tram-criterion-d:
   student_pages: 6
   teacher_kb: 143
   teacher_pages: 3
+catching-the-picture-criterion-c:
+  source: d3683ba43c35e36a
+  student_kb: 199
+  student_pages: 7
+  teacher_kb: 175
+  teacher_pages: 4
 cells-test-criterion-a:
   source: a3a698e38a6923d7
   student_kb: 219
@@ -28,6 +34,36 @@ cells-test-criterion-a-b:
   student_kb: 222
   student_pages: 7
   teacher_kb: 157
+  teacher_pages: 3
+electricity-test-criterion-a:
+  source: 0df88249f21e748b
+  student_kb: 209
+  student_pages: 6
+  teacher_kb: 161
+  teacher_pages: 3
+forces-test-criterion-a:
+  source: 8ef0b9a7328196f8
+  student_kb: 209
+  student_pages: 6
+  teacher_kb: 158
+  teacher_pages: 3
+light-test-criterion-a:
+  source: b1798d4c63caf60b
+  student_kb: 206
+  student_pages: 5
+  teacher_kb: 161
+  teacher_pages: 3
+lights-out-streetlights-criterion-d:
+  source: 28119829eff5df40
+  student_kb: 171
+  student_pages: 6
+  teacher_kb: 143
+  teacher_pages: 3
+magnets-at-the-recycling-centre-criterion-d:
+  source: 15b4031338817956
+  student_kb: 215
+  student_pages: 8
+  teacher_kb: 119
   teacher_pages: 3
 matchstick-grids-criterion-b:
   source: 418051b8c241ff5c
@@ -53,12 +89,36 @@ quadratics-test-criterion-a:
   student_pages: 5
   teacher_kb: 165
   teacher_pages: 3
+resistance-of-a-wire-criterion-c:
+  source: 1f89e5ecc35420ce
+  student_kb: 227
+  student_pages: 8
+  teacher_kb: 218
+  teacher_pages: 6
+slower-streets-speed-limit-criterion-d:
+  source: 0b3e14d70a308c05
+  student_kb: 175
+  student_pages: 6
+  teacher_kb: 153
+  teacher_pages: 3
+stretching-a-spring-criterion-c:
+  source: a50638a65e9981c2
+  student_kb: 221
+  student_pages: 8
+  teacher_kb: 216
+  teacher_pages: 6
 summative-criterion-b-growing-garden-sequences:
   source: 94e40d86fdcef791
   student_kb: 193
   student_pages: 5
   teacher_kb: 223
   teacher_pages: 5
+the-aquarium-window-refraction-challenge:
+  source: 677f54bae0de898c
+  student_kb: 187
+  student_pages: 6
+  teacher_kb: 125
+  teacher_pages: 3
 the-cooling-cup-criterion-c:
   source: 52d1f577bee4b482
   student_kb: 200
@@ -77,6 +137,18 @@ the-mobile-phone-plan-problem:
   student_pages: 7
   teacher_kb: 184
   teacher_pages: 5
+the-robot-race-forces-challenge:
+  source: 001fb44e7f748800
+  student_kb: 182
+  student_pages: 6
+  teacher_kb: 117
+  teacher_pages: 3
+the-scrapyard-electromagnet:
+  source: 05646d1c1844bb72
+  student_kb: 188
+  student_pages: 6
+  teacher_kb: 130
+  teacher_pages: 3
 thirsty-cells-osmosis-challenge:
   source: 9c5cc033f634b15b
   student_kb: 175

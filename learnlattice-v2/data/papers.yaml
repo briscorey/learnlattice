@@ -30,6 +30,36 @@ sets:
       - {criterion: B, slug: thirsty-cells-osmosis-challenge}
       - {criterion: C, slug: measuring-cells-microscope-criterion-c}
       - {criterion: D, slug: meat-without-the-animal-criterion-d}
+  light:
+    title: "Light"
+    subject: science
+    grades: "Grades 7–9"
+    url: /assessment/light/
+    papers:
+      - {criterion: A, slug: light-test-criterion-a}
+      - {criterion: B, slug: the-aquarium-window-refraction-challenge}
+      - {criterion: C, slug: catching-the-picture-criterion-c}
+      - {criterion: D, slug: lights-out-streetlights-criterion-d}
+  forces:
+    title: "Forces"
+    subject: science
+    grades: "Grades 7–9"
+    url: /assessment/forces/
+    papers:
+      - {criterion: A, slug: forces-test-criterion-a}
+      - {criterion: B, slug: the-robot-race-forces-challenge}
+      - {criterion: C, slug: stretching-a-spring-criterion-c}
+      - {criterion: D, slug: slower-streets-speed-limit-criterion-d}
+  electricity:
+    title: "Electricity and magnets"
+    subject: science
+    grades: "Grades 7–10"
+    url: /assessment/electricity/
+    papers:
+      - {criterion: A, slug: electricity-test-criterion-a}
+      - {criterion: B, slug: the-scrapyard-electromagnet}
+      - {criterion: C, slug: resistance-of-a-wire-criterion-c}
+      - {criterion: D, slug: magnets-at-the-recycling-centre-criterion-d}
   grade-10-maths:
     title: "Grade 10 maths"
     subject: math
@@ -127,3 +157,83 @@ pages:
     need: "Pen, pencil, ruler and calculator."
     space: {1: "lines 5", 2: "lines 4", 3: "table 1.1", 4: "grid 10", 5: "blank 8", 6: "blank 5.5", 7: "blank 5.5", 8: "lines 7", 9: "lines 6", 10: "lines 10", 11: "lines 9"}
     break: ["The Situation", "Part B", "Part C", "Part D", "Part E"]
+  light-test-criterion-a:
+    set: light
+    beside: [light-glass]
+    score: parts
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "letters P Q R S", 2: none, 3: line, 4: "chain 4", 5: line, 6: "lines 3", 7: "lines 3", 8: "work 0.8", 9: "work 1.8", 10: "lines 3", 11: "lines 5", 12: none, 13: "lines 7", 14: "lines 7"}
+  forces-test-criterion-a:
+    set: forces
+    beside: [forces-journey]
+    score: parts
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "letters P Q R S", 2: none, 3: line, 4: "work 0.8", 5: line, 6: "lines 3", 7: "work 1.8", 8: "lines 3", 9: "work 0.8", 10: line, 11: "lines 4", 12: "lines 1", 13: "lines 4", 14: "lines 9", 15: "lines 9"}
+  electricity-test-criterion-a:
+    set: electricity
+    score: parts
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "letters P Q R S", 2: none, 3: line, 4: "lines 2", 5: "lines 1", 6: "lines 3", 7: "work 1.8", 8: "lines 3", 9: "lines 1", 10: "lines 2", 11: "lines 3", 12: line, 13: "lines 5", 14: "lines 7", 15: "lines 7"}
+  catching-the-picture-criterion-c:
+    set: light
+    score: strands
+    strands: ["Present data", "Interpret", "Hypothesis", "Method", "Improve"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 4", 2: "table 1.1", 3: "grid 14", 4: "lines 5", 5: line, 6: "table 1.1", 7: "lines 7", 8: "lines 7", 9: "lines 8", 10: "lines 10", 11: "lines 10"}
+    break: ["Part A", "Part B", "Part C", "Part D", "Part E"]
+  lights-out-streetlights-criterion-d:
+    set: light
+    score: strands
+    strands: ["Science and problem", "Implications", "Science words", "Sources"]
+    need: "Pen."
+    space: {1: "lines 6", 2: "lines 8", 3: "lines 5", 4: "table 4.4", 5: "lines 7", 6: "lines 21", 7: "lines 7", 8: "lines 8"}
+    break: ["Part A", "Part B", "Part C", "Part D"]
+  slower-streets-speed-limit-criterion-d:
+    set: forces
+    score: strands
+    strands: ["Science and problem", "Implications", "Science words", "Sources"]
+    need: "Pen."
+    space: {1: "lines 6", 2: "lines 8", 3: "lines 6", 4: "table 4.4", 5: "lines 7", 6: "lines 21", 7: "lines 7", 8: "lines 8"}
+    break: ["Part A", "Part B", "Part C", "Part D"]
+  the-aquarium-window-refraction-challenge:
+    set: light
+    score: strands
+    strands: ["Question", "Hypothesis", "Variables and data", "Method"]
+    need: "Pen, pencil and ruler."
+    space: {1: "lines 5", 2: "lines 3", 3: "lines 3", 4: "lines 7", 5: "table 2.6", 6: "lines 6", 7: "lines 5", 8: "lines 14", 9: "blank 5.5", 10: "table 1.9 4", 11: "lines 3"}
+    break: ["Part A", "Part C", "Part D"]
+  the-robot-race-forces-challenge:
+    set: forces
+    score: strands
+    strands: ["Question", "Hypothesis", "Variables and data", "Method"]
+    need: "Pen, pencil and ruler."
+    space: {1: "lines 5", 2: "lines 3", 3: "lines 3", 4: "lines 7", 5: "table 2.6", 6: "lines 6", 7: "lines 5", 8: "lines 14", 9: "blank 5.5", 10: "table 1.9 4", 11: "lines 3"}
+    break: ["Part A", "Part C", "Part D"]
+  the-scrapyard-electromagnet:
+    set: electricity
+    score: strands
+    strands: ["Question", "Hypothesis", "Variables and data", "Method"]
+    need: "Pen, pencil and ruler."
+    space: {1: "lines 5", 2: "lines 3", 3: "lines 3", 4: "lines 7", 5: "table 2.6", 6: "lines 3", 7: "lines 5", 8: "blank 6", 9: "lines 14", 10: "blank 5.5", 11: "table 1.9 4", 12: "lines 3"}
+    break: ["Part A", "Part C", "Part D"]
+  stretching-a-spring-criterion-c:
+    set: forces
+    score: strands
+    strands: ["Present data", "Interpret", "Hypothesis", "Method", "Improve"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 3", 2: "table5 0;100;200;300;400;500;600;700;800;900;1000;1100;1200|Mass (g);Force (N);Mean length (cm);Mean extension (cm);Range (cm)", 3: "grid 15", 4: "lines 2", 5: "lines 4", 6: "blank 4.5", 7: "lines 3", 8: "lines 4", 9: "lines 8", 10: "lines 6", 11: "lines 9", 12: "lines 9"}
+    break: ["Raw Data", "Part A", "Part B", "Part C", "Part D", "Part E"]
+  resistance-of-a-wire-criterion-c:
+    set: electricity
+    score: strands
+    strands: ["Present data", "Interpret", "Hypothesis", "Method", "Improve"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 1", 2: "lines 4", 3: "table5 10;20;30;40;50;60;70;80;90;100|Length (cm);Thick, trial 1 (Ω);Thick, trial 2 (Ω);Thick, mean (Ω);Thin (Ω)", 4: "grid 15", 5: none, 6: "lines 4", 7: "blank 4.5", 8: "blank 3.5", 9: "lines 4", 10: "lines 8", 11: "lines 6", 12: "lines 9", 13: "lines 9"}
+    break: ["Raw Data", "Part A", "Part B", "Part C", "Part D", "Part E"]
+  magnets-at-the-recycling-centre-criterion-d:
+    set: electricity
+    score: strands
+    strands: ["Science and problem", "Implications", "Science words", "Sources"]
+    need: "Pen and calculator, and a device for the virtual lab."
+    space: {1: "lines 3", 2: "lines 3", 3: "lines 3", 4: "lines 9", 5: "lines 5", 6: "blank 5", 7: "blank 6", 8: "lines 15", 9: "lines 6", 10: "lines 48", 11: "lines 6"}
+    break: ["Source A", "Part A", "Part B", "Part C"]

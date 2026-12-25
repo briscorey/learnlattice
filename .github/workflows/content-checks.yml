@@ -208,6 +208,9 @@ jobs:
       - name: Forces generator tests
         if: always()
         run: node tests/worksheets-forces.test.js
+      - name: Light generator tests
+        if: always()
+        run: node tests/worksheets-light.test.js
       - name: Waves generator tests
         if: always()
         run: node tests/worksheets-waves.test.js

@@ -118,6 +118,7 @@ summary_card:
     - "Design a fair, repeated, safe test, then run it in the lab"
   level_top: "Measures from the normal, explains bending with the change in speed, predicts a curve and repeats by re-placing the block"
 pack_docx: /downloads/packs/the-aquarium-window-refraction-challenge.docx
+eal_unit: "light"
 ---
 
 ## The Hook
@@ -333,13 +334,13 @@ Decide the level by best fit across the four strands, not by averaging. Use this
 
 ## Teaching Notes
 
-**What the virtual lab shows.** The lab uses Snell's law, \\( \sin i = n \sin r \\), with refractive indices of 1.50 for glass, 1.49 for acrylic and 1.33 for water, rounded to the nearest degree with a placement error of up to 1°. In glass the angle of refraction is about 7° at 10°, 19° at 30°, 31° at 50° and 41° at 80°: the graph rises and flattens. In water it is about 8°, 22°, 35° and 48° at the same angles, so water bends light less than glass. Glass and acrylic differ by less than half a degree even at 80° (about 41.0° and 41.4°), which is smaller than the protractor error, so the lab cannot reliably tell them apart. That is a good result for the aquarium: the choice between glass and acrylic can be made on strength, weight and cost, not on how the fish look.
+**What the virtual lab shows.** The lab uses Snell's law, sin i = n × sin r, with refractive indices of 1.50 for glass, 1.49 for acrylic and 1.33 for water, rounded to the nearest degree with a placement error of up to 1°. In glass the angle of refraction is about 7° at 10°, 19° at 30°, 31° at 50° and 41° at 80°: the graph rises and flattens. In water it is about 8°, 22°, 35° and 48° at the same angles, so water bends light less than glass. Glass and acrylic differ by less than half a degree even at 80° (about 41.0° and 41.4°), which is smaller than the protractor error, so the lab cannot reliably tell them apart. That is a good result for the aquarium: the choice between glass and acrylic can be made on strength, weight and cost, not on how the fish look.
 
-**The science.** Light travels more slowly in glass, acrylic and water than in air. The refractive index n is the ratio of the speed of light in air to its speed in the material. At a slant, one edge of a beam reaches the boundary first and slows first, so the beam changes direction. A graph of \\( \sin i \\) against \\( \sin r \\) is a straight line with gradient n.
+**The science.** Light travels more slowly in glass, acrylic and water than in air. The refractive index n is the ratio of the speed of light in air to its speed in the material. At a slant, one edge of a beam reaches the boundary first and slows first, so the beam changes direction. A graph of sin i against sin r is a straight line with gradient n.
 
 **Support:** give the research question frame, a ray diagram with the normal drawn and the angles labelled, and a variables table with labelled rows. Model one controlled variable in full ("I will keep the block in the same place by ...") and ask students to write the others the same way.
 
-**Challenge:** ask students to predict the angle of refraction in water at 60° before testing it, and to plan how they would use \\( \sin i \div \sin r \\) to find the refractive index of each material.
+**Challenge:** ask students to predict the angle of refraction in water at 60° before testing it, and to plan how they would use sin i ÷ sin r to find the refractive index of each material.
 
 **EAL:** the labelled ray diagram carries most of the vocabulary. Students can write the variables table before any sentences, then turn each row into a sentence for the method.
 

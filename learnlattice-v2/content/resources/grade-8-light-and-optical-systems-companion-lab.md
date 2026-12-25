@@ -131,6 +131,7 @@ summary_card:
     - "Water in a clear box"
     - "Protractor, A3 paper"
 pack_docx: /downloads/packs/grade-8-light-and-optical-systems-companion-lab.docx
+eal_unit: "light"
 ---
 
 ## The Hook

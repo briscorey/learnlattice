@@ -18,12 +18,24 @@
   "task"          (dict "label" "Criterion D task" "icon" "globe" "stage" "apply")
   "summative"     (dict "label" "Summative" "icon" "cap" "stage" "assess")
   "reflect"       (dict "label" "Reflect" "icon" "mirror" "stage" "assess")
+  "lab"           (dict "label" "Virtual lab" "icon" "microscope" "stage" "investigate")
+  "words"         (dict "label" "Key words" "icon" "speech" "stage" "explain")
 -}}
+{{- /* ui: what a unit says about itself in its front matter (`unit_ui`). The algebra unit is the default. */ -}}
+{{- $ui := merge (dict
+  "theme" "algebra" "subject" "Algebra" "subject_url" "/subjects/algebra/" "crumb" "Algebra unit"
+  "sub" "a complete MYP algebra unit, lesson by lesson"
+  "lead" "From <em>3(x + 4) = 3x + 12</em> to the nth term and a real modelling task: every lesson links a free explainer, generator, investigation or assessment, in teaching order."
+  "symbols" (slice "𝑥" "( )" "=" "n" "+" "²")
+  "tiles" (slice "3(x + 4) = 3x + 12" "6x + 15 = 3(2x + 5)" "2x + 5 = 11 → x = 3" "5, 8, 11, 14 → 3n + 2" "C = 10 + 0.5d")
+  "concepts_note" "Equivalent forms in weeks 1 to 4, general rules in weeks 5 and 6, a model in the Criterion D task."
+  "investigate" "Criterion B investigations" "apply" "The Criterion D task" "generators_url" "/worksheets/"
+) (.Params.unit_ui | default dict) -}}
 {{- $stages := slice
   (dict "k" "explain" "n" "Explain" "d" "Hooks, explainers, worked examples" "i" "book")
   (dict "k" "practise" "n" "Practise" "d" "Generators and checkpoints" "i" "note")
-  (dict "k" "investigate" "n" "Investigate" "d" "Criterion B investigations" "i" "magnifier")
-  (dict "k" "apply" "n" "Apply" "d" "The Criterion D task" "i" "globe")
+  (dict "k" "investigate" "n" "Investigate" "d" $ui.investigate "i" "magnifier")
+  (dict "k" "apply" "n" "Apply" "d" $ui.apply "i" "globe")
   (dict "k" "assess" "n" "Assess" "d" "Summative and self-assessment" "i" "cap")
 -}}
 {{- $lvIdx := dict "bronze" 0 "silver" 1 "gold" 2 -}}
@@ -43,6 +55,7 @@
     {{- range $l.steps -}}
       {{- $st := . -}}
       {{- $k := index $kinds $st.kind -}}
+      {{- with $st.label }}{{ $k = merge $k (dict "label" .) }}{{ end -}}
       {{- if not $k }}{{ errorf "unit %s: unknown step kind %q (%s)" $.File.Path $st.kind $st.page }}{{ end -}}
       {{- $u := $st.page -}}{{- $title := $st.title | default "" -}}{{- $crit := slice -}}{{- $meta := "" -}}{{- $levels := slice -}}
       {{- if hasPrefix $u "/worksheets/" -}}
@@ -91,14 +104,14 @@
 {{- $pack := false }}{{ range first 1 (where site.Data.shop.packs "id" (.Params.pack_id | default "")) }}{{ $pack = . }}{{ end -}}
 {{- if and .Params.pack_id (not $pack) }}{{ errorf "unit %s: pack_id %q is not in data/shop.yaml" .File.Path .Params.pack_id }}{{ end -}}
 
-<div class="mh au b-algebra" data-unit>
+<div class="mh au b-{{ $ui.theme }}" data-unit>
 <section class="mh-hero au-hero" aria-labelledby="mh-h">
-  <div class="mh-symbols" aria-hidden="true"><i>𝑥</i><i>( )</i><i>=</i><i>n</i><i>+</i><i>²</i></div>
+  <div class="mh-symbols" aria-hidden="true">{{ range $ui.symbols }}<i>{{ . }}</i>{{ end }}</div>
   <div class="mh-hero-copy">
-    <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="/subjects/algebra/">Algebra</a><span class="bc-sep" aria-hidden="true">›</span><a href="/sequences/">Teaching sequences</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">Algebra unit</span></div>
+    <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="{{ $ui.subject_url }}">{{ $ui.subject }}</a><span class="bc-sep" aria-hidden="true">›</span><a href="/sequences/">Teaching sequences</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">{{ $ui.crumb }}</span></div>
     <p class="mh-kicker">Free MYP unit · {{ .Params.grades }} · {{ .Params.length | lower }}</p>
-    <h1 id="mh-h">{{ .Params.card_title | default .Title }} <span class="mh-h-sub">a complete MYP algebra unit, lesson by lesson</span></h1>
-    <p class="mh-lead">From <em>3(x + 4) = 3x + 12</em> to the nth term and a real modelling task: every lesson links a free explainer, generator, investigation or assessment, in teaching order.</p>
+    <h1 id="mh-h">{{ .Params.card_title | default .Title }} <span class="mh-h-sub">{{ $ui.sub }}</span></h1>
+    <p class="mh-lead">{{ $ui.lead | safeHTML }}</p>
     <div class="mh-stats">
       <div class="mh-stat s1"><b>{{ len $weeks }}</b><span>weeks</span></div>
       <div class="mh-stat s2"><b>{{ $nLessons }}</b><span>lessons</span></div>
@@ -112,11 +125,7 @@
     </div>
   </div>
   <div class="au-hero-art" aria-hidden="true">
-    <span class="au-tile t1">3(x + 4) = 3x + 12</span>
-    <span class="au-tile t2">6x + 15 = 3(2x + 5)</span>
-    <span class="au-tile t3">2x + 5 = 11 → x = 3</span>
-    <span class="au-tile t4">5, 8, 11, 14 → 3n + 2</span>
-    <span class="au-tile t5">C = 10 + 0.5d</span>
+    {{ range $i, $t := $ui.tiles }}<span class="au-tile t{{ add $i 1 }}">{{ $t }}</span>{{ end }}
   </div>
 </section>
 
@@ -156,7 +165,7 @@
     <div class="au-fcard f-rc">
       <span class="au-fk">Related concepts</span>
       <span class="au-chips">{{ range .Params.related_concepts }}<i>{{ . }}</i>{{ end }}</span>
-      <small>Equivalent forms in weeks 1 to 4, general rules in weeks 5 and 6, a model in the Criterion D task.</small></div>
+      <small>{{ $ui.concepts_note }}</small></div>
     <a class="au-fcard f-gc" href="{{ partial "term-url.html" (dict "tax" "global-contexts" "term" .Params.myp_global_context) }}">
       <span class="au-fk">Global context</span><b>{{ .Params.myp_global_context }}</b><small>{{ .Params.myp_global_context_why }}</small></a>
   </div>
@@ -254,7 +263,7 @@
 <section class="mh-sec" aria-label="More planning">
   <div class="au-more">
     <a href="/sequences/">{{ partial "icon.html" "clipboard" }}<b>Shorter sequences</b><small>Six 2 to 3 week sequences for other topics</small></a>
-    <a href="/worksheets/">{{ partial "icon.html" "note" }}<b>All worksheet generators</b><small>Free, printable, with answer keys</small></a>
+    <a href="{{ $ui.generators_url }}">{{ partial "icon.html" "note" }}<b>All worksheet generators</b><small>Free, printable, with answer keys</small></a>
     <a href="/unit-planning/">{{ partial "icon.html" "compass" }}<b>Unit planning hub</b><small>Concepts, contexts and unit plans</small></a>
   </div>
 </section>

@@ -530,3 +530,51 @@ quadrats:
   truth: "Choosing spots gives a biased sample and overestimates. Random coordinates give a fair estimate."
   expect: "The true population is 8220. With random quadrats the estimate swings widely for the first 5–10 quadrats, then settles near 8000–8500. Placing by eye gives estimates around 14 000, far too high."
   world: "Conservationists use sampling to estimate populations of endangered species and plan how to protect them."
+
+reflection:
+  hook: "Why can you see your face in a window at night, but not in a white wall?"
+  big_idea: "Light bounces off a surface at the same angle as it arrives, measured from the normal. A smooth surface sends all the rays the same way. A rough surface scatters them."
+  words:
+    - {term: "Normal", def: "A line at 90° to the surface. Both angles are measured from it."}
+    - {term: "Angle of reflection", def: "The angle between the reflected ray and the normal."}
+    - {term: "Scatter", def: "To send light in many directions."}
+  myth: "Only shiny things reflect light."
+  truth: "Everything you can see reflects light. Shiny things send it all in one direction."
+  expect: "Angle of reflection equals angle of incidence, within 1° for the protractor. The mirror sends about 90% of the light to the sensor, foil about 40% and card about 6%."
+  world: "Reflective strips on bags and coats send car headlights back to the driver."
+
+lenses:
+  hook: "How can a small glass lens put a whole classroom upside down on a piece of paper?"
+  big_idea: "A convex lens bends light so that rays from one point meet at one point again. Move the object closer and the image moves further away and gets bigger."
+  words:
+    - {term: "Convex lens", def: "A lens that is thicker in the middle. It brings rays together."}
+    - {term: "Focal length", def: "The distance from the lens to the point where parallel rays meet."}
+    - {term: "Real image", def: "A picture that you can catch on a screen."}
+  myth: "The image is always at the focal point."
+  truth: "Only an object that is very far away makes an image there. Closer objects make images further from the lens."
+  expect: "With the 10 cm lens: 60 cm gives 12 cm, 30 cm gives 15 cm, 20 cm gives 20 cm. All images are upside down. At 10 cm there is no image."
+  world: "Your eye does not move its screen. It changes the shape of its lens to keep things sharp."
+
+colour:
+  hook: "A ripe red tomato goes into a room with only green light. What colour is it now?"
+  big_idea: "Objects do not make their own colour. They reflect some colours of light and absorb the others. Your eye sees what is left."
+  words:
+    - {term: "Filter", def: "A clear coloured sheet that lets some colours of light through."}
+    - {term: "Absorb", def: "To take in light, so that it does not come out again."}
+    - {term: "Transmit", def: "To let light pass through."}
+  myth: "A red filter adds red to the light."
+  truth: "A red filter takes away the green and the blue. The red was already there in white light."
+  expect: "The tomato looks red behind red, yellow and magenta filters, and black behind green, blue and cyan ones. The banana can look yellow, red or green."
+  world: "Stage lights use filters, and a phone screen makes every colour from red, green and blue."
+
+infrared:
+  hook: "In 1800 a scientist moved his thermometer out of the light. It got hotter. How?"
+  big_idea: "Sunlight has more in it than we can see. Just past red is infrared, with a longer wavelength. We cannot see it, but it carries energy and warms things up."
+  words:
+    - {term: "Spectrum", def: "Light spread out in order of wavelength."}
+    - {term: "Infrared", def: "Light with a wavelength a little longer than red. Our eyes cannot see it."}
+    - {term: "Control", def: "A test that you compare the others with."}
+  myth: "If you cannot see any light, there is none there."
+  truth: "Our eyes detect only a small part of the electromagnetic spectrum. A thermometer can find some of the rest."
+  expect: "After 8 minutes with black bulbs: shade 0.0, violet 1.2, green 2.6, red 4.1 and just past the red 5.3 °C. Clear bulbs warm about a third as much."
+  world: "TV remotes, heat cameras and automatic doors all use infrared."
