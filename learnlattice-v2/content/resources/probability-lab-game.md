@@ -37,7 +37,7 @@ A 4-stage probability game from language to critical reasoning:
 
 1. **Language**: Match events to probability words (impossible, unlikely, even chance, likely, certain)
 2. **Calculate**: Work out P(event) as fractions, decimals, and percentages
-3. **Experiment**: Run simulated dice rolls, coin flips, and spinner experiments; compare experimental results to theoretical probability
+3. **Experiment**: Roll a die, flip a coin and spin a spinner, one at a time or ten at a time, while a graph draws the results so far next to the theoretical probability. Then try 1,000 more and watch the line settle
 4. **Reason**: Apply probability to real-world decisions (fair games, medical tests, gambler's fallacy)
 
 The experiment stage lets students physically interact with randomness and see how experimental probability converges towards theoretical probability over many trials.

@@ -37,7 +37,7 @@ class Standalone(unittest.TestCase):
     def test_kit_pages_shell_and_fonts(self):
         for f in kit_pages():
             s, rel = read(f), os.path.relpath(f, ROOT)
-            self.assertIn("<!--lls-head-->", s, rel)
+            self.assertRegex(s, r"<!--lls-head( art=\"1\")?-->", rel)
             self.assertIn("<!--lls-bar", s, rel)
             self.assertIn('id="main"', s, rel + ": the skip link needs a #main target")
             self.assertIsNone(OLD_FONTS.search(s), "%s uses an old font family: %s" % (rel, OLD_FONTS.search(s) and OLD_FONTS.search(s).group(0)))

@@ -370,3 +370,12 @@ Emoji never act as icons (use the sprite); no Google Fonts or other font familie
 navy: flat paper, ink outlines, offset coloured shadows. A game may keep its own playful palette **inside its play
 area** (the board or canvas), but the chrome around it (header, buttons, panels, text) uses the kit. Check light and
 dark at 1440 and 390 px with no horizontal scroll, and play the page through after a change.
+
+## Warm-up games (`static/games/`)
+
+- **Start screen.** Every game except Factor Frenzy opens on its own picture, name, one line, stages and a Play button. The words are in `data/game_covers.yaml`, the picture in `art/pages/games.py`; `python3 tools/standalone.py` writes both into the game between the `lls-cover` markers. The `/games/` page and every card use the same words and picture.
+- **Shared look:** `static/css/game-shell.css` (`.gs` quiz games, `.gx` games with their own board, `.rv` the two review games). Each page sets `--g` (ink tone) and `--gw` (wash) on the body. No words under 13 px, answers at least 50 px tall, the button family above.
+- **Shared feel:** `static/js/game-feel.js`: a small burst for a right answer, a shower for a stage with at least half right, dots for "Question 2 of 6". Nothing flies with "reduce motion". It only watches the page, so a game must keep its class names (`.fb-ok`, `.sd`, `.results`...).
+- **Movement carries the idea:** particles that shake, slide or fly; a circuit that lights only if it works; a flag that makes the move; a tank where the thing floats or sinks. It plays after the answer whenever it would give the answer away.
+- **No emoji.** Living things for food chains are drawn once in `art/pages/games.py` and shown by name from `static/icons/v/organisms.svg#rabbit`.
+- **Rules a test guards** (`tests/games.test.py`): the right answer is never always first, every "put in order" question can be right, and the cell quiz never names the glowing part.

@@ -103,7 +103,7 @@ pack_docx: /downloads/packs/fraction-fighter-game.docx
 
 **Fraction Fighter** takes students from seeing a fraction to using one in five stages of 5 questions: 25 questions a round. The first four stages make new questions every time, so a class can play again and again.
 
-- **Stage 1, See It:** a bar is cut into equal parts and some are shaded. What fraction is shaded? (Denominators 2, 3, 4, 5, 6 and 8.)
+- **Stage 1, See It:** a bar or a circle is cut into equal parts and some are shaded. What fraction is shaded? (Denominators 2, 3, 4, 5, 6 and 8.)
 - **Stage 2, Same Value:** which fraction is equivalent to the one shown? A bar model shows the starting fraction.
 - **Stage 3, Compare:** is the first fraction bigger than, smaller than or equal to the second? A bar model shows each fraction.
 - **Stage 4, Calculate:** add or subtract two fractions with different denominators.

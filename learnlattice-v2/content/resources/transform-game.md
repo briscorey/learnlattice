@@ -37,7 +37,7 @@ global-contexts:
 ---
 A 4-stage geometry transformations game with interactive coordinate grids:
 
-1. **Identify**: name the transformation (translation, reflection, rotation) from visual examples
+1. **Identify**: name the transformation (translation, reflection, rotation) of a flag on a grid. After each answer the flag makes the move, so students see it happen
 2. **Translate**: apply translation vectors to move points on a grid
 3. **Reflect**: reflect points across the x-axis and y-axis
 4. **Describe**: describe transformations using correct mathematical language, including combined transformations
