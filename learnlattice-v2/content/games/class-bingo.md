@@ -4,6 +4,7 @@ seo_title: "Free Classroom Bingo: Printable Cards for Maths, Science"
 description: "Print up to 36 different bingo cards for any maths or science topic. The screen asks the questions and checks the winning card."
 seo_description: "Free printable bingo cards for 35 maths and science topics. The screen asks the questions and checks the winner. No login, no student devices."
 date: 2026-12-26
+weight: 7
 game: class-bingo
 mode: class
 name: "Class Bingo"

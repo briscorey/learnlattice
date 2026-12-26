@@ -369,7 +369,7 @@ Use the marks to locate the work, then decide the final level by best fit agains
 
 ## Teaching Notes
 
-**Where it fits.** A Criterion B summative for a Grade 6 unit on patterns and first expressions, after students have continued patterns, described them in words and substituted into simple expressions such as 3n + 1. [The Growing Squares](/resources/the-growing-squares/) and [Pattern Lab](/resources/pattern-lab-game/) make good lessons in the weeks before, and the [substitution](/worksheets/algebra/substitution/) and [nth term](/worksheets/algebra/nth-term/) generators (bronze level) give practice. In Grade 7, [The Growing Garden](/resources/summative-criterion-b-growing-garden-sequences/) takes the same skills further.
+**Where it fits.** A Criterion B summative for a Grade 6 unit on patterns and first expressions, after students have continued patterns, described them in words and substituted into simple expressions such as 3n + 1. [The Growing Squares](/resources/the-growing-squares/) and [Rule Machine](/resources/pattern-lab-game/) make good lessons in the weeks before, and the [substitution](/worksheets/algebra/substitution/) and [nth term](/worksheets/algebra/nth-term/) generators (bronze level) give practice. In Grade 7, [The Growing Garden](/resources/summative-criterion-b-growing-garden-sequences/) takes the same skills further.
 
 **Conditions.** Individual, 50 minutes, calculator allowed (it does not help with the rules). Squared paper for the square tables and dotty or isometric paper for the hexagons. A student who cannot draw hexagons neatly may draw them as circles with six seats round them: the count is what matters.
 

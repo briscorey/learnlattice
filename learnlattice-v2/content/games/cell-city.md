@@ -1,11 +1,14 @@
 ---
+home: "/resources/cell-explorer-game/"
+build: {render: never, list: always}
 title: "Cell Parts Game: Cell City"
 seo_title: "Cell Organelles Game: Free, No Login (Grades 6–9)"
 description: "Run a living cell. Send each job to the right part, see what goes wrong if you do not, and build animal, plant and special cells to order."
 seo_description: "A free cell organelles game. Send jobs to the right part of a cell, repair faults and build special cells. Three levels, no login."
 date: 2026-12-26
+weight: 14
 game: cell-city
-kind: topic
+mode: topic
 name: "Cell City"
 line: "Run a living cell: every job must reach the right part."
 subject: science

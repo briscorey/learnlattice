@@ -30,7 +30,7 @@ related:
   - title: "Cells under the microscope"
     url: "/understand/cells/"
     note: "Explainer: plant and animal cells, what each part does"
-  - title: "Cell Explorer game"
+  - title: "Cell City game"
     url: "/resources/cell-explorer-game/"
     note: "Interactive: the parts of an animal cell"
   - title: "Microscope lab"

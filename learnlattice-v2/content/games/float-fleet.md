@@ -1,11 +1,14 @@
 ---
+home: "/resources/density-dash-game/"
+build: {render: never, list: always}
 title: "Density Game: Float Fleet"
 seo_title: "Density Game: Float or Sink, Free, No Login (Grades 7–9)"
 description: "Run a shipyard: choose material, size and hollow space, then drop your boat in the harbour. It settles at the true depth."
 seo_description: "A free density game. Build boats, rafts and submarines, work out mass ÷ volume, and test them in the water. Three levels, no login, any screen."
 date: 2026-12-26
+weight: 21
 game: float-fleet
-kind: topic
+mode: topic
 name: "Float Fleet"
 line: "Build it, drop it in, and let the water answer."
 subject: science

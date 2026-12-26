@@ -4,6 +4,7 @@ seo_title: "Rock Cycle Game: Free, No Login (Grades 6–8)"
 description: "Students send one small rock through weathering, burial, heat and magma to make the rock someone ordered. Its texture shows its true history."
 seo_description: "A free rock cycle game. Choose the processes that turn granite into sandstone or limestone into marble, then read the layers of a cliff."
 date: 2026-12-26
+weight: 27
 game: rock-road
 mode: topic
 name: "Rock Road"

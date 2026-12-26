@@ -28,7 +28,7 @@
   c: "Why can one quantity be written in infinitely many ways?"
   d: "Is an equal share always a fair share?"
   link: /resources/fraction-fighter-game/
-  link_label: Fraction Fighter game
+  link_label: Potion Pour game
 
 - id: m3
   subject: Mathematics
@@ -56,7 +56,7 @@
   c: "What stays the same when a shape is transformed?"
   d: "Is mathematical symmetry what makes a design beautiful?"
   link: /resources/transform-game/
-  link_label: Transform! game
+  link_label: Shape Shift game
 
 - id: m5
   subject: Mathematics
@@ -305,7 +305,7 @@
   c: "How does the shape of a cell help it do its job?"
   d: "Have microscopes changed what it means to be alive?"
   link: /resources/cell-explorer-game/
-  link_label: Cell Explorer game
+  link_label: Cell City game
 
 - id: s3
   subject: Biology
@@ -361,7 +361,7 @@
   c: "Why can removing one species affect a whole ecosystem?"
   d: "Should humans reintroduce predators that were once removed?"
   link: /resources/ecosystem-architect-game/
-  link_label: Ecosystem Architect game
+  link_label: Web Keeper game
 
 - id: s7
   subject: Chemistry
@@ -375,7 +375,7 @@
   c: "Why does adding energy change the state of a substance?"
   d: "Is a model useful even when we know it is not exactly true?"
   link: /resources/particle-party-game/
-  link_label: Particle Party game
+  link_label: State Shifter game
 
 - id: s8
   subject: Chemistry

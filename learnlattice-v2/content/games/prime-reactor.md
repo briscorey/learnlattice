@@ -4,6 +4,7 @@ seo_title: "Prime Factors, HCF and LCM Game: Free (Grades 6–8)"
 description: "Split number atoms into factor pairs until only primes are left, then use the primes to find the HCF and the LCM."
 seo_description: "A free game for factors, primes, factor trees, HCF and LCM. Split number atoms, freeze the primes and fill a Venn diagram. No login."
 date: 2026-12-26
+weight: 43
 game: prime-reactor
 mode: topic
 name: "Prime Reactor"

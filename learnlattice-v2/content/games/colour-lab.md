@@ -4,8 +4,9 @@ seo_title: "Ratio Game: Free, No Login (Grades 6–8)"
 description: "Mix scoops of paint in a ratio and paint the other half. If the ratio is right, nobody can see the join."
 seo_description: "A free ratio game with paint. Mix 2 : 3 or 4 : 6 and get the same shade, then share, scale and compare ratios. Three levels, no login."
 date: 2026-12-26
+weight: 36
 game: colour-lab
-kind: topic
+mode: topic
 name: "Colour Lab"
 line: "Get the ratio right and nobody can see the join."
 subject: maths

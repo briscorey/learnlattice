@@ -4,6 +4,7 @@ seo_title: "Pair Up: Free Matching Game for Key Words and Mistakes"
 description: "Match words, answers and corrected mistakes, then choose the reason. Each pair becomes a butterfly in a night garden."
 seo_description: "A free matching pairs game for maths and science words, questions and mistakes. Face up or face down. One student or up to 4 teams."
 date: 2026-12-26
+weight: 11
 game: pair-up
 mode: class
 name: "Pair Up"

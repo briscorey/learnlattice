@@ -45,7 +45,7 @@ hints:
   - "Count how many times each face came up. A fair die should give about 10 of each in 60 rolls. How far off is each face?"
   - "Add up how far each face is from 10, ignoring signs. That total distance is one number that says how far your die is from perfectly even."
   - "Now look at the simulation table: out of 1,000 fair dice, how many give a total distance at least as big as yours? If it is many, your result is ordinary for a fair die."
-  - "Try the Probability Lab game to roll thousands of times: the pattern becomes much clearer with more rolls."
+  - "Roll many more times with a spreadsheet: the pattern becomes much clearer with more rolls. The Snail Derby game shows the same idea with races."
 
 reasoning_branch: "Reasoning with data"
 handout_url: "/handouts/probability-die.html"
@@ -375,7 +375,7 @@ Decide each criterion separately. For **Criterion B**, look first at Parts B and
 
 **Running the hook.** Say only the one sentence, then walk away. After about five minutes, stop the room: "How many rolls did you do? Are you confident?" List the different roll counts on the board. Ask the group that rolled 6 times: "If you rolled a 3 twice out of 6 rolls, is that suspicious?" Then hand out the tally sheets: "Roll 60 times." The number 60 is deliberate: it is divisible by 6, so the expected frequency is a clean 10.
 
-**On the simulation tables.** The numbers in Tables 1 and 2 are exact: they count every possible way 60 rolls can fall. Students can check them roughly with a simulation: the [Probability Lab game](/resources/probability-lab-game/) rolls thousands of dice in seconds, or a spreadsheet with =RANDBETWEEN(1,6) in 60 cells, copied down 100 rows, gives 100 fair experiments to compare with the tables.
+**On the simulation tables.** The numbers in Tables 1 and 2 are exact: they count every possible way 60 rolls can fall. Students can check them roughly with a simulation: a spreadsheet with =RANDBETWEEN(1,6) in 60 cells, copied down 100 rows, gives 100 fair experiments to compare with the tables.
 
 **Why not chi-squared?** At Grade 7 and 8, a statistic students invent (the total distance from 10) and a table of what fair dice do is more honest than a test they cannot explain. The logic is the same: how often would a fair die produce a result at least this extreme? Students who meet hypothesis testing later will recognise it.
 

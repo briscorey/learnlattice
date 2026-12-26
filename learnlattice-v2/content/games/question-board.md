@@ -4,8 +4,10 @@ seo_title: "Question Board: Free Class Review Game, No Devices"
 description: "A class review game for 2 to 6 teams on one screen. One team chooses a square, every team writes an answer, every right team scores."
 seo_description: "A free classroom review game for maths and science. Choose a topic, 2 to 6 teams and play from one screen. No student devices, no login."
 date: 2026-12-26
+weight: 1
 game: question-board
 mode: class
+for: "2 to 6 teams"
 name: "Question Board"
 line: "One team chooses. Every team answers. Every right team scores."
 subject: any

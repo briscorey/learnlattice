@@ -4,8 +4,9 @@ seo_title: "Build an Atom Game: Isotopes and Ions, Free (Grades 7–10)"
 description: "Serve atoms in a space diner. Add protons, neutrons and electrons to match each order, then find its place in the periodic table."
 seo_description: "A free build an atom game: protons, neutrons, electrons, isotopes, ions and the periodic table. Three levels, no login, works on any screen."
 date: 2026-12-26
+weight: 20
 game: atom-builder
-kind: topic
+mode: topic
 name: "Atom Builder"
 line: "Read the order, build the atom, serve the customer."
 subject: science

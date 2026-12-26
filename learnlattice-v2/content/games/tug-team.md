@@ -4,6 +4,7 @@ seo_title: "Tug Team: Free Two Team Quiz Game for the Board, No Login"
 description: "Two teams play side by side on one screen. Each right answer pulls the rope. A wrong answer shows the reason, then the idea returns."
 seo_description: "A free tug of war quiz game for maths and science. Two teams, one touch board or laptop, a reason for every wrong answer. No login."
 date: 2026-12-26
+weight: 10
 game: tug-team
 mode: class
 name: "Tug Team"

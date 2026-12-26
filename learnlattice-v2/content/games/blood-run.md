@@ -4,6 +4,7 @@ seo_title: "Circulatory System Game: Free, No Login (Grades 7–9)"
 description: "Guide a drop of blood through the heart, lungs and body. Swap gases, fetch glucose and plan the route for each organ."
 seo_description: "A free circulatory system game. Steer blood through the heart, lungs and organs, swap gases and plan each route. Three levels, no login."
 date: 2026-12-26
+weight: 26
 game: blood-run
 mode: topic
 name: "Blood Run"

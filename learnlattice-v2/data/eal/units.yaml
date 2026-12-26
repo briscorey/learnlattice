@@ -24,7 +24,7 @@
   links:
     - { label: "Diffusion lab", url: "/labs/diffusion/" }
     - { label: "Heating curve lab", url: "/labs/heating-curve/" }
-    - { label: "Particle Party game", url: "/resources/particle-party-game/" }
+    - { label: "State Shifter game", url: "/resources/particle-party-game/" }
 
 - id: cells
   title: Cells
@@ -39,7 +39,7 @@
     - { label: "Osmosis lab", url: "/labs/osmosis/" }
     - { label: "Measuring cells task (Criterion C)", url: "/resources/measuring-cells-microscope-criterion-c/" }
     - { label: "Thirsty Cells osmosis challenge", url: "/resources/thirsty-cells-osmosis-challenge/" }
-    - { label: "Cell Explorer game", url: "/resources/cell-explorer-game/" }
+    - { label: "Cell City game", url: "/resources/cell-explorer-game/" }
 
 - id: expanding-brackets
   title: Expanding Brackets
@@ -177,7 +177,7 @@
     - { label: "Quadrats lab", url: "/labs/quadrats/" }
     - { label: "What lives in our schoolyard?", url: "/resources/grade-6-schoolyard-ecosystem-investigation/" }
     - { label: "Biodiversity in two habitats", url: "/resources/investigating-biodiversity-in-two-habitats/" }
-    - { label: "Ecosystem Architect game", url: "/resources/ecosystem-architect-game/" }
+    - { label: "Web Keeper game", url: "/resources/ecosystem-architect-game/" }
     - { label: "Ecosystems and evolution pack (Grade 7)", url: "/resources/grade-7-ecosystems-and-evolution-companion-investigation-pack/" }
 
 - id: life-processes

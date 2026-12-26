@@ -4,8 +4,9 @@ seo_title: "Punnett Square Game: Free Genetics Game (Grades 8–10)"
 description: "Students breed monsters to match orders, fill Punnett squares, predict ratios, then hatch eggs and see real chance at work."
 seo_description: "A free Punnett square game. Choose parents, fill the square, predict the ratio and hatch the eggs. Three levels, no login, works on any screen."
 date: 2026-12-26
+weight: 19
 game: monster-genes
-kind: topic
+mode: topic
 name: "Monster Genes"
 line: "Choose the parents, predict the babies, hatch the eggs."
 subject: science

@@ -4,8 +4,10 @@ seo_title: "Castle Guard: Tower Defence Review Game for Class"
 description: "A tower defence game for any maths or science topic. Answer questions between waves, earn coins and build towers to guard the castle."
 seo_description: "A free tower defence review game for maths and science. Questions come between waves, never during one. Three maps, three levels, no login."
 date: 2026-12-26
+weight: 5
 game: castle-guard
 mode: class
+for: "One student"
 name: "Castle Guard"
 line: "Answer, earn coins, build towers and guard the cake."
 subject: any

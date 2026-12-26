@@ -4,8 +4,9 @@ seo_title: "Coordinates Game: Four Quadrants and Vectors, Free"
 description: "A coordinates treasure hunt. Students read true clues, work out the one point that fits, and dig. Four quadrants, vectors, lines and regions."
 seo_description: "Free coordinates game with four quadrants. Work out the point from the clues, then dig. Vectors, midpoints and lines too. No login."
 date: 2026-12-26
+weight: 42
 game: treasure-dig
-kind: topic
+mode: topic
 name: "Treasure Dig"
 line: "The clues are true. Work out the point, then dig."
 subject: maths

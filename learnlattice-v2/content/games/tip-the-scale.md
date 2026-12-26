@@ -4,6 +4,7 @@ seo_title: "Solving Equations Game: Free, No Login (Grades 6–8)"
 description: "A balance scale game for solving equations. Take things off, watch the scale tip, and do the same on both sides until x is alone."
 seo_description: "A free solving equations game with a real balance scale. Do the same to both sides until x is alone. Three levels, no login, works on any screen."
 date: 2026-12-26
+weight: 29
 game: tip-the-scale
 mode: topic
 name: "Tip the Scale"

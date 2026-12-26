@@ -1,11 +1,14 @@
 ---
+home: "/resources/transform-game/"
+build: {render: never, list: always}
 title: "Transformations Game: Shape Shift"
 seo_title: "Transformations Game: Reflect, Rotate, Translate (Free)"
 description: "Program real moves on a grid so a paper animal lands exactly on its leaf. Translate, reflect, rotate and enlarge."
 seo_description: "A free transformations game on a coordinate grid. Translate, reflect, rotate and enlarge a paper animal until it fits. Three levels, no login."
 date: 2026-12-26
+weight: 34
 game: shape-shift
-kind: topic
+mode: topic
 name: "Shape Shift"
 line: "Slide, flip, turn or grow: land each paper animal."
 subject: maths

@@ -4,6 +4,7 @@ seo_title: "Say It: Free Vocabulary Speaking Game, Maths and Science"
 description: "One student explains a key word without the forbidden words and the class guesses. Sentence starters help learners of English."
 seo_description: "A free speaking game for maths and science words. Explain the word, avoid the forbidden words. Sentence starters built in. No login, one screen."
 date: 2026-12-26
+weight: 9
 game: say-it
 mode: class
 name: "Say It"

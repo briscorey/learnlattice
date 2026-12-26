@@ -25,7 +25,7 @@ related:
   - title: "Density and Floating: The Sinking Orange"
     url: "/resources/density-and-floating-investigation/"
     note: "Investigation: measure, calculate, predict"
-  - title: "Density Dash"
+  - title: "Float Fleet"
     url: "/resources/density-dash-game/"
     note: "Game: float or sink, rearrange D = m/V"
   - title: "Understand density"

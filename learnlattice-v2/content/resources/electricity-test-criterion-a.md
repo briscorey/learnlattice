@@ -282,4 +282,4 @@ If Part 1 is not secure but there is some correct science, the level is 1. This 
 
 **After the test.** Give the paper back with the four part totals. Ask each student to redo one question from the first part that was not secure.
 
-**Practice before or after:** the [electricity worksheet generator](/worksheets/science/physics/electricity/), the [circuits lab](/labs/circuits/), the [resistance of a wire lab](/labs/resistance/) and the [Circuit Challenge game](/resources/circuit-challenge-game/).
+**Practice before or after:** the [electricity worksheet generator](/worksheets/science/physics/electricity/), the [circuits lab](/labs/circuits/), the [resistance of a wire lab](/labs/resistance/) and the [Circuit Rescue game](/resources/circuit-challenge-game/).

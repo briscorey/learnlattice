@@ -4,8 +4,9 @@ seo_title: "Balancing Equations Game: Free, No Login (Grades 7–10)"
 description: "Add whole molecules to two trays until every atom has a place, then press React and watch the atoms rearrange."
 seo_description: "A free balancing chemical equations game with 62 real reactions. Add molecules, match the atoms, press React. Three levels, no login, any screen."
 date: 2026-12-26
+weight: 13
 game: reaction-bench
-kind: topic
+mode: topic
 name: "Reaction Bench"
 line: "Give every atom a place, then press React."
 subject: science

@@ -4,8 +4,9 @@ seo_title: "Expanding and Factorising Game: Algebra Tiles, Free"
 description: "An algebra tiles game. Students fill a plot to expand brackets, and make one full rectangle to factorise. The sides are the brackets."
 seo_description: "Free algebra tiles game for expanding and factorising. Fill the plot, or make one rectangle and read its sides. Three levels, no login."
 date: 2026-12-26
+weight: 33
 game: tile-garden
-kind: topic
+mode: topic
 name: "Tile Garden"
 line: "Make one full rectangle of tiles and watch it bloom."
 subject: maths

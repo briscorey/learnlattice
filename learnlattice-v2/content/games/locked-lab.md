@@ -4,6 +4,7 @@ seo_title: "Digital Escape Room for Class: Free, No Printing"
 description: "A classroom escape room for any maths or science topic. Search five rooms, answer questions to open the locks. Nothing to print."
 seo_description: "A free digital escape room for maths and science, Grades 6 to 10. Choose a topic, open the page and play. Nothing to print, no accounts, no login."
 date: 2026-12-26
+weight: 4
 game: locked-lab
 mode: class
 for: "One, a pair or the class"

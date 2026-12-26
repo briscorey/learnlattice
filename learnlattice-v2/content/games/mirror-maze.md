@@ -4,8 +4,9 @@ seo_title: "Light Game: Mirrors, Colour, Refraction (Grades 7–9)"
 description: "Plan the path of a beam through a dark crystal cave. Turn mirrors by degrees, choose filters, bend light with glass and split it with a prism."
 seo_description: "A free light game with true optics: law of reflection, colour filters, refraction, prisms and lenses. Plan first, then switch on the lamp. No login."
 date: 2026-12-26
+weight: 12
 game: mirror-maze
-kind: topic
+mode: topic
 name: "Mirror Maze"
 line: "Plan the path of the light and wake the crystals."
 subject: science

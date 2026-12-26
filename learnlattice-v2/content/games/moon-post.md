@@ -4,6 +4,7 @@ seo_title: "Moon Phases and Seasons Game: Free, No Login"
 description: "Students move the Earth and the Moon in space and see at once what a person on the ground sees: day, night, phases, seasons and eclipses."
 seo_description: "A free Moon phases and seasons game. Move the Earth and Moon in space and watch the sky change from the ground. For Grades 6 to 8."
 date: 2026-12-26
+weight: 28
 game: moon-post
 mode: topic
 name: "Moon Post"

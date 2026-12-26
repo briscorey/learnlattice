@@ -4,6 +4,7 @@ seo_title: "Area and Perimeter Game: Free, No Login (Grades 6–8)"
 description: "Students draw parks, ponds and schools to fit an order. Squares count the area, a fence walks round the edge, and a town grows."
 seo_description: "A free area and perimeter game. Draw shapes to fit an order, from rectangles to circles and scale. Three levels, no login, any correct shape works."
 date: 2026-12-26
+weight: 41
 game: tiny-town
 mode: topic
 name: "Tiny Town"

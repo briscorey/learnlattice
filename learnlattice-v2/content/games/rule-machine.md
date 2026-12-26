@@ -1,11 +1,14 @@
 ---
+home: "/resources/pattern-lab-game/"
+build: {render: never, list: always}
 title: "Sequences and nth Term Game: Rule Machine"
 seo_title: "nth Term Game: Function Machines, Free (Grades 6–9)"
 description: "Feed a cartoon function machine, read what comes out, and set the dials to its rule. Then prove the rule on a surprise number."
 seo_description: "A free function machine game for sequences and the nth term. Choose good tests, find the rule and prove it. Three levels, no login, any screen."
 date: 2026-12-26
+weight: 39
 game: rule-machine
-kind: topic
+mode: topic
 name: "Rule Machine"
 line: "Feed the machine, find its rule, prove it."
 subject: maths

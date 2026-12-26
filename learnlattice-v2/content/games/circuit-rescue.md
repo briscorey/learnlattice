@@ -1,11 +1,14 @@
 ---
+home: "/resources/circuit-challenge-game/"
+build: {render: never, list: always}
 title: "Electric Circuits Game: Circuit Rescue"
 seo_title: "Electric Circuits Game: Free, No Login (Grades 6–9)"
 description: "Build and repair real circuits to light a dark town. Find faults, compare series and parallel, place ammeters and use V = IR."
 seo_description: "A free circuit game with a true circuit solver. Fix faults, wire lamps in series and parallel, place ammeters and use V = IR. Three levels, no login."
 date: 2026-12-26
+weight: 15
 game: circuit-rescue
-kind: topic
+mode: topic
 name: "Circuit Rescue"
 line: "Repair the circuits and light the dark town."
 subject: science

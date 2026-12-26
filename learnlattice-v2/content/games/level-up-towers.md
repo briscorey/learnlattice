@@ -4,6 +4,7 @@ seo_title: "Mean, Median, Mode Game: Free, No Login (Grades 6–8)"
 description: "Students share bricks to see the mean, line towers up for the median, and build data sets to fit an order. Any correct set works."
 seo_description: "A free averages game with brick towers. Level them for the mean, line them up for the median, then design your own data. Three levels, no login."
 date: 2026-12-26
+weight: 44
 game: level-up-towers
 mode: topic
 name: "Tower Shuffle"

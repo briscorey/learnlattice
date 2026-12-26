@@ -29,7 +29,7 @@ maths:
     t: "Algebra"
     icon: variable-x
     next:
-      - {t: "Pattern Lab", u: /resources/pattern-lab-game/}
+      - {t: "Rule Machine", u: /resources/pattern-lab-game/}
       - {t: "nth term step by step", u: /worked-examples/nth-term.html}
   - k: sequences
     t: "Sequences"
@@ -41,13 +41,13 @@ maths:
     t: "Coordinates"
     icon: coordinate-grid
     next:
-      - {t: "Transform! game", u: /resources/transform-game/}
+      - {t: "Shape Shift game", u: /resources/transform-game/}
       - {t: "Scatter graphs investigation", u: /resources/grade-8-scatter-graphs-investigation/}
   - k: transformations
     t: "Transformations"
     icon: mirror
     next:
-      - {t: "Transform! game", u: /resources/transform-game/}
+      - {t: "Shape Shift game", u: /resources/transform-game/}
       - {t: "Tessellation Explorer", u: /resources/grade-6-tessellation-explorer-investigation/}
   - k: graph-reading
     t: "Graphs"
@@ -66,19 +66,19 @@ maths:
     icon: shapes
     next:
       - {t: "Tessellation Explorer", u: /resources/grade-6-tessellation-explorer-investigation/}
-      - {t: "Transform! game", u: /resources/transform-game/}
+      - {t: "Shape Shift game", u: /resources/transform-game/}
   - k: probability
     t: "Probability"
     icon: dice
     next:
-      - {t: "Probability Lab game", u: /resources/probability-lab-game/}
+      - {t: "Snail Derby game", u: /resources/probability-lab-game/}
       - {t: "Is This Die Cheating?", u: /resources/is-this-die-cheating-probability-investigation/}
 science:
   - k: cells
     t: "Cells"
     icon: cell
     next:
-      - {t: "Cell Explorer game", u: /resources/cell-explorer-game/}
+      - {t: "Cell City game", u: /resources/cell-explorer-game/}
       - {t: "Body Systems Inquiry", u: /resources/grade-6-body-systems-inquiry-companion-investigation-pack/}
   - k: genetics
     t: "Genetics"
@@ -114,13 +114,13 @@ science:
     t: "Circuits"
     icon: circuit
     next:
-      - {t: "Circuit Challenge game", u: /resources/circuit-challenge-game/}
+      - {t: "Circuit Rescue game", u: /resources/circuit-challenge-game/}
       - {t: "The Circuit Detective", u: /resources/electricity-and-circuits-investigation/}
   - k: particles
     t: "Particles"
     icon: particles
     next:
-      - {t: "Particle Party game", u: /resources/particle-party-game/}
+      - {t: "State Shifter game", u: /resources/particle-party-game/}
       - {t: "Disappearing Candle", u: /resources/the-disappearing-candle-chemistry-investigation/}
   - k: ph-scale
     t: "pH Scale"
@@ -144,5 +144,5 @@ science:
     t: "Food Webs"
     icon: leaf
     next:
-      - {t: "Cell Explorer", u: /resources/cell-explorer-game/}
+      - {t: "Cell City", u: /resources/cell-explorer-game/}
       - {t: "The Invisible Thread", u: /resources/the-invisible-thread-ecology-investigation/}

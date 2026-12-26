@@ -4,6 +4,7 @@ seo_title: "Forces and Motion Game: Free, No Login (Grades 6–9)"
 description: "Plan the forces on a little lander, then let go. The resultant force decides if it speeds up, slows down or keeps steady."
 seo_description: "A free forces and motion game. Set the arrows, find the resultant force and land gently. Balanced forces, terminal speed, F = ma. No login."
 date: 2026-12-26
+weight: 22
 game: force-lander
 mode: topic
 name: "Force Lander"

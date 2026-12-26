@@ -4,6 +4,7 @@ seo_title: "Waves and Sound Game: Free, No Login (Grades 7–9)"
 description: "Shape real waves in a night harbour: amplitude, wavelength, frequency, v = f × λ and echoes. The sea shows if you are right."
 seo_description: "A free waves game. Drag amplitude and wavelength, read oscilloscope traces, use v = f × λ and echoes. Three levels, no login, any screen."
 date: 2026-12-26
+weight: 24
 game: wave-match
 mode: topic
 name: "Wave Match"

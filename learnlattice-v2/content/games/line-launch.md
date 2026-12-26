@@ -4,8 +4,9 @@ seo_title: "Straight Line Graphs Game: y = mx + c (Grades 7–10)"
 description: "Set a gradient and a start height, launch a comet along your line and catch the stars. Every miss shows what the line really did."
 seo_description: "A free y = mx + c game. Set the gradient and intercept, launch a comet along your line and catch the stars. Three levels, no login, any screen."
 date: 2026-12-26
+weight: 32
 game: line-launch
-kind: topic
+mode: topic
 name: "Line Launch"
 line: "Set a line, launch the comet, bring the stars home."
 subject: maths

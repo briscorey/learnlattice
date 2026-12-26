@@ -4,6 +4,7 @@ seo_title: "Acids and Alkalis Game: pH, Free, No Login (Grades 7–9)"
 description: "Test lakes, pools and gardens, then pump in acid or alkali. Near pH 7 one pour too many tips it to the other side."
 seo_description: "A free pH game. Read indicators, neutralise lakes on a true pH curve, name salts and count H⁺ ions. Three levels, no login, any screen."
 date: 2026-12-26
+weight: 25
 game: lake-rescue
 mode: topic
 name: "Lake Rescue"

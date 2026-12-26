@@ -1,11 +1,14 @@
 ---
+home: "/resources/fraction-fighter-game/"
+build: {render: never, list: always}
 title: "Fractions Game: Potion Pour"
 seo_title: "Fractions Game: Free, No Login (Grades 6–7)"
 description: "Pour true amounts into one glass, cut its marks until every vial fits, and mark where the potion will stop."
 seo_description: "A free fractions game with real pouring. Cut the glass into equal parts, find a common denominator and see 1/2 + 1/3 land on 5/6. No login."
 date: 2026-12-26
+weight: 31
 game: potion-pour
-kind: topic
+mode: topic
 name: "Potion Pour"
 line: "Cut the marks, tie the ribbon, pour the potion."
 subject: maths

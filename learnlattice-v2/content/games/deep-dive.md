@@ -4,8 +4,9 @@ seo_title: "Negative Numbers Game: Free, No Login (Grades 6–8)"
 description: "A submarine on a number line. Move air tanks (+1) and weights (−1) in or out, and see why taking away a negative makes it go up."
 seo_description: "A free negative numbers game. Steer a submarine up and down a number line and see why − (−5) goes up. Three levels, no login, any screen."
 date: 2026-12-26
+weight: 30
 game: deep-dive
-kind: topic
+mode: topic
 name: "Deep Dive"
 line: "Load tanks and weights to stop at the right depth."
 subject: maths

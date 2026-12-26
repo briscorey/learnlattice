@@ -4,8 +4,9 @@ seo_title: "Separating Mixtures Game: Free, No Login (Grades 6–8)"
 description: "Students load a train with separation methods in the right order and watch the mixture run through. A wrong order fills the wrong jar."
 seo_description: "A free separating mixtures game. Choose filter, distil, magnet and more, in the right order, and see what lands in each jar. No login needed."
 date: 2026-12-26
+weight: 16
 game: separation-station
-kind: topic
+mode: topic
 name: "Separation Station"
 line: "Load the train, run the mixture, fill pure jars."
 subject: science

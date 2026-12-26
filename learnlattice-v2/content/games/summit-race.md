@@ -4,6 +4,7 @@ seo_title: "Summit Race: Free Team Review Game, One Screen, No Login"
 description: "Teams answer the same question and decide how sure they are: walk, climb or leap. They learn to judge what they really know."
 seo_description: "A free team review game for maths and science. Teams bet steps on how sure they are, then climb. One screen, no student devices."
 date: 2026-12-26
+weight: 8
 game: summit-race
 mode: class
 name: "Summit Race"

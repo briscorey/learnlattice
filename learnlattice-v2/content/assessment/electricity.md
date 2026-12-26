@@ -37,4 +37,4 @@ Yes, because the pages are public. For a test that must be unseen, change the nu
 
 ### Where can students practise first?
 
-The [electricity generator](/worksheets/science/physics/electricity/) makes a new worksheet every click, with answers. The [Circuit Challenge game](/resources/circuit-challenge-game/) is a good five-minute starter.
+The [electricity generator](/worksheets/science/physics/electricity/) makes a new worksheet every click, with answers. The [Circuit Rescue game](/resources/circuit-challenge-game/) is a good five-minute starter.

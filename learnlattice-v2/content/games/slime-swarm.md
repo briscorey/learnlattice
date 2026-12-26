@@ -4,6 +4,7 @@ seo_title: "Slime Swarm: Free Revision Arcade Game, No Login"
 description: "Walk, pop slimes and pick up gems. A full bar stops the action for one question, and right answers make the hero strong."
 seo_description: "A free revision arcade for maths and science. The action stops for each question, and right answers unlock stronger tools. No login."
 date: 2026-12-26
+weight: 6
 game: slime-swarm
 mode: class
 name: "Slime Swarm"

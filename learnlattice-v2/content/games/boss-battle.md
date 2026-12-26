@@ -4,8 +4,10 @@ seo_title: "Boss Battle: Free Whole Class Review Game, No Devices"
 description: "The whole class plays together against one silly monster. Talk to a partner, vote with fingers, and hit harder when more hands agree."
 seo_description: "A free cooperative review game for maths and science classes. Students vote with their fingers. One screen, no student devices, no login."
 date: 2026-12-26
+weight: 2
 game: boss-battle
 mode: class
+for: "Whole class"
 name: "Boss Battle"
 line: "One class, one monster. Agree on the answer to hit harder."
 subject: any

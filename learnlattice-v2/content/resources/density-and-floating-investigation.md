@@ -452,6 +452,6 @@ Salt solutions (mass of 50 cm³ ÷ 50): 0 g 1.00 g/cm³; 10 g 1.03 g/cm³; 20 g 
 
 **EAL:** the tank does the explaining. Students can sort picture cards of the seven objects on a number line from 0 to 2.5 g/cm³ with a blue line at 1.00 before writing.
 
-**The virtual lab.** The [Measuring Density lab](/labs/density/) has seven objects, displacement, and water and salt water tanks, so students can repeat Part A, check their densities and practise the calculation. The [Density Dash game](/resources/density-dash-game/) gives quick practice.
+**The virtual lab.** The [Measuring Density lab](/labs/density/) has seven objects, displacement, and water and salt water tanks, so students can repeat Part A, check their densities and practise the calculation. The [Float Fleet game](/resources/density-dash-game/) gives quick practice.
 
 **Using it as a summative:** collect Part B at the end of lesson 1 if you assess Criterion B on the plan alone. Part C works individually in lesson 2 with the group's own results or with the worked class data.

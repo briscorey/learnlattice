@@ -279,4 +279,4 @@ If Part 1 is not secure but there is some correct science, the level is 1. This 
 
 **After the test.** Give the paper back with the four part totals. Ask each student to redo one question from the first part that was not secure.
 
-**Practice before or after:** the [magnification generator](/worksheets/science/biology/magnification/), the [microscope virtual lab](/labs/microscope/) and the [Cell Explorer game](/resources/cell-explorer-game/).
+**Practice before or after:** the [magnification generator](/worksheets/science/biology/magnification/), the [microscope virtual lab](/labs/microscope/) and the [Cell City game](/resources/cell-explorer-game/).

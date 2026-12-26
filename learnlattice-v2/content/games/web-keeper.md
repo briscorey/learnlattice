@@ -1,11 +1,14 @@
 ---
+home: "/resources/ecosystem-architect-game/"
+build: {render: never, list: always}
 title: "Food Web Game: Web Keeper"
 seo_title: "Food Web Game: Free, No Login (Grades 6–9)"
 description: "Draw food webs from clue cards, then predict which populations go up or down when a disease, a drought or overfishing changes them."
 seo_description: "A free food web game. Draw the arrows, bring seven habitats to life and predict how each population changes. Three levels, no login."
 date: 2026-12-26
+weight: 18
 game: web-keeper
-kind: topic
+mode: topic
 name: "Web Keeper"
 line: "Build a food web, change one thing, and see who goes up or down."
 subject: science

@@ -79,7 +79,7 @@ The most common mistake is creating tests that only assess the lowest bands. A t
 
 ## Free Criterion A Science Resources on LearnLattice
 
-- [Cell Explorer: Interactive Animal Cell Game](/resources/cell-explorer-game/): Grade 8
+- [Cell City: Interactive Animal Cell Game](/resources/cell-explorer-game/): Grade 8
 - [What Does Level 7 Look Like? Explaining Body Systems](/resources/criterion-a-exemplar-biology-systems/): Grades 8–9
 - [What Does Level 7 Look Like? Particle Theory](/resources/criterion-a-exemplar-particle-theory/): Grades 8–9
 - [Dead or Alive? The Criteria Problem](/resources/dead-or-alive-biology-investigation/): Grades 6–8

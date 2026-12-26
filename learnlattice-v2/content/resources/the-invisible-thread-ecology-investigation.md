@@ -48,7 +48,7 @@ hints:
   - "Pick one organism in the food web. List everything it eats and everything that eats it."
   - "Now remove that organism. What happens to the things that ate it? What happens to the things it ate?"
   - "The cascade effect means one removal can affect the whole web. Which organism causes the most damage when removed?"
-  - "Try the [Ecosystem Architect](/resources/ecosystem-architect-game/) game to test your predictions visually."
+  - "Try the [Web Keeper](/resources/ecosystem-architect-game/) game to test your predictions visually."
 
 difficulty: "exceeding"
 duration: "2–3 lessons"

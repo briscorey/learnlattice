@@ -4,6 +4,7 @@ seo_title: "Energy Transfer Game: Free, No Login (Grades 6–9)"
 description: "Connect machines to carry energy from a full store to a goal. Every joule is followed on a flow diagram, and none is used up."
 seo_description: "A free energy stores and transfers game. Build a chain of machines, name the stores and follow every joule. Efficiency and power. No login."
 date: 2026-12-26
+weight: 23
 game: energy-relay
 mode: topic
 name: "Energy Relay"

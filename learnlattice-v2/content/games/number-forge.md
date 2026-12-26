@@ -4,8 +4,9 @@ seo_title: "Order of Operations Game: Free, No Login (Grades 6–9)"
 description: "Build a calculation that makes the target. Then watch the machine work it out in the right order, one glowing step at a time."
 seo_description: "A free order of operations game (BIDMAS, PEMDAS). Build a calculation to hit the target and see each step. Brackets, powers, no login."
 date: 2026-12-26
+weight: 35
 game: number-forge
-kind: topic
+mode: topic
 name: "Number Forge"
 line: "Build a calculation and see what the machine does first."
 subject: maths

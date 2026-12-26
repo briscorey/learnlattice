@@ -4,6 +4,7 @@ seo_title: "Percentages Game: Free, No Login (Grades 6–9)"
 description: "Run a market stall and cut a price bar into 50, 25, 10, 5 and 1% pieces to give every customer the right price."
 seo_description: "A free percentages game with a bar model. Discounts, tax, percentage change and reverse percentages in eight markets. Three levels, no login."
 date: 2026-12-26
+weight: 37
 game: market-day
 mode: topic
 name: "Market Day"

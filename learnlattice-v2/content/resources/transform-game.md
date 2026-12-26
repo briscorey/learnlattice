@@ -1,43 +1,39 @@
 ---
-title: "Transform! Transformations Game (Grades 6–8)"
-layout: "game"
-visual: "c-move-the-shape"
-date: 2025-10-06
-description: "Identify, apply, and describe geometric transformations. Visual grid-based game covering translations, reflections, and rotations."
-hook: "Identify, apply, and describe geometric transformations"
+layout: llgame
+play: shape-shift
+title: 'Transformations Game: Shape Shift'
+date: '2025-10-06'
+lastmod: '2026-12-26'
+description: Program real moves on a grid so a paper animal lands exactly on its leaf. Translate, reflect, rotate and enlarge.
+hook: 'Slide, flip, turn or grow: land each paper animal.'
+seo_title: 'Transformations Game: Reflect, Rotate, Translate (Free)'
+seo_description: A free transformations game on a coordinate grid. Translate, reflect, rotate and enlarge a paper animal until it fits. Three levels, no login.
+resource_types:
+- Game
+duration: 10 minutes
 subjects:
-  - "Mathematics"
+- Mathematics
 math_topic: Geometry
 year_levels:
-  - "MYP Year 1"
-  - "MYP Year 2"
-  - "MYP Year 3"
-  - "Grade 6"
-  - "Grade 7"
-  - "Grade 8"
-difficulty: "approaching"
-duration: "15 minutes"
-resource_types:
-  - "Game"
+- Grade 6
+- Grade 7
+- Grade 8
+- Grade 9
+- MYP Year 1
+- MYP Year 2
+- MYP Year 3
+- MYP Year 4
+reasoning_branch: Spatial reasoning
+difficulty: approaching
 tags:
-  - "Transformations"
-  - "Geometry"
-  - "Translations"
-  - "Reflections"
-  - "Rotations"
-  - "Geometry & Trigonometry"
-reasoning_branch: "Spatial reasoning"
-game_url: "/games/transform.html?embed=1"
-seo_title: "Transform! Transformations Game (Grades 6–8) | LearnLattice"
-seo_description: "Identify, apply, and describe geometric transformations. Visual grid-based game covering translations, reflections, and rotations."
+- Transformations
+- Geometry
+- Translations
+- Reflections
+- Rotations
+- Geometry & Trigonometry
 key-concepts:
-  - "Form"
+- Form
 global-contexts:
-  - "Personal and Cultural Expression"
+- Personal and Cultural Expression
 ---
-A 4-stage geometry transformations game with interactive coordinate grids:
-
-1. **Identify**: name the transformation (translation, reflection, rotation) of a flag on a grid. After each answer the flag makes the move, so students see it happen
-2. **Translate**: apply translation vectors to move points on a grid
-3. **Reflect**: reflect points across the x-axis and y-axis
-4. **Describe**: describe transformations using correct mathematical language, including combined transformations

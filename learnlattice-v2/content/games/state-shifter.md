@@ -1,11 +1,14 @@
 ---
+home: "/resources/particle-party-game/"
+build: {render: never, list: always}
 title: "States of Matter Game: State Shifter"
 seo_title: "States of Matter Game: Free, No Login (Grades 6–8)"
 description: "Heat and cool 40 moving particles to melt, freeze, boil and condense through a set of rooms. The particle model is the game."
 seo_description: "A free states of matter game. Heat and cool real moving particles to melt, freeze, boil and condense. Three levels, live heating curve, no login."
 date: 2026-12-26
+weight: 17
 game: state-shifter
-kind: topic
+mode: topic
 name: "State Shifter"
 line: "Heat and cool Mo, 40 particles with a face."
 subject: science

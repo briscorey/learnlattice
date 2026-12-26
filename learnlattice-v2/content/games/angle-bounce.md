@@ -4,6 +4,7 @@ seo_title: "Angles Game: Estimate, Measure, Calculate (Grades 6–8)"
 description: "Mini-golf with angles. Estimate, measure or work out the angle, then watch the ball go exactly where that number sends it."
 seo_description: "A free angles game. Estimate, use a protractor or work out missing angles to send the ball to the flag. Three levels, no login, any screen."
 date: 2026-12-26
+weight: 40
 game: angle-bounce
 mode: topic
 name: "Angle Bounce"
