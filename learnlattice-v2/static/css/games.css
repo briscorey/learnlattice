@@ -72,7 +72,7 @@
 .llg-print{display:none}
 
 /* small upright screens */
-@container (max-width:640px){.llg-bar{flex-wrap:wrap;gap:0 8px;padding:2px 10px 5px;font-size:14.5px}.llg-name{flex:1 1 40%;overflow:hidden;text-overflow:ellipsis;font-size:17px}.llg-say{order:8;flex:1 1 50%;font-size:16px;text-align:left}.llg-hud{order:9;flex-wrap:wrap;justify-content:flex-end;gap:4px 8px}.llg-tools{gap:0}.llg-tool{min-width:36px;min-height:36px;padding:8px}
+@container (max-width:640px){.llg-bar{flex-wrap:wrap;gap:0 8px;padding:2px 10px 5px;font-size:14.5px}.llg-name{flex:1 1 40%;overflow:hidden;text-overflow:ellipsis;font-size:15.5px}.llg-say{order:8;flex:1 1 50%;font-size:16px;text-align:left}.llg-hud{order:9;flex-wrap:wrap;justify-content:flex-end;gap:4px 8px}.llg-tools{gap:0}.llg-tool{min-width:36px;min-height:36px;padding:8px}
 .llg-start,.llg-end{grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;padding:12px 14px 18px}.llg-cover{height:clamp(110px,22cqh,200px)}.llg-cast{width:62%}.llg-card h2{font-size:2.2em}.llg-goal{font-size:1.12em}.llg-go .llg-btn{flex:1 1 auto}.llg-start .llg-btn--main{flex-basis:100%}.llg-end-pic svg{width:120px}.llg-look{max-height:none}.llg-share-g{grid-template-columns:1fr}.llg-qr{width:min(60cqw,240px)}
 .llg-fb{flex-wrap:wrap;gap:8px 10px;padding:12px 14px;font-size:16px}.llg-fb-face{width:52px}.llg-fb .llg-btn{flex:1 0 100%}.llg-opts{grid-template-columns:1fr;gap:9px}.llg-opts button{min-height:54px;font-size:19px}.llg-ask{padding:16px}.llg .llg-ask-q{font-size:22px;margin-bottom:12px}.llg-askwrap{padding:708px}}
 @media (max-width:640px){.llg{height:calc(100dvh - 74px);border-radius:16px;border-width:2px}}

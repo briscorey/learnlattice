@@ -219,7 +219,7 @@ function start(g) {
 
   /* ── which rounds, with fresh numbers ── */
   const I = r.int, sign = p => r.chance(p) ? -1 : 1;
-  const lin = (lo, hi, b) => ({a: I(lo, hi), b}), Q = () => r.pick([squares(0, I(1, 3)), squares(1, I(0, 2)), squares(2, I(0, 1))]);
+  const used = {}, lin = (lo, hi, b) => { let a; do a = I(lo, hi); while (used[a + ',' + b]); used[a + ',' + b] = 1; return {a, b}; }, Q = () => r.pick([squares(0, I(1, 3)), squares(1, I(0, 2)), squares(2, I(0, 1))]);
   function aim(yes, a, b, q) { const x = q ? I(6, 11) : I(12, 28), v = (q || 0) * x * x + a * x + b; return yes ? {q, a, b, x, T: v} : {q, a, b, T: q ? v + I(2, 2 * x - 2) : v + sign(.5) * I(1, Math.abs(a) - 1)}; }
   function chain() { const a = I(2, 4), b = I(2, 6), first = r.chance(.6), B = first ? a * b : b, o = [['+', b], ['×', a], ['+', first ? a * b : b + a], ['×', a + 1], [M, b]]; return {sol: first ? [o[0], o[1]] : [o[1], o[0]], shelf: o, B}; }
   function undo(first) { const a = I(2, 5); let b; do b = I(2, 9); while (b === a); const m = r.chance(.3), plus = [m ? M : '+', b], back = [m ? '+' : M, b], x = ['×', a], d = ['÷', a]; return {fix: first ? [plus, x] : [x, plus], sol: first ? [d, back] : [back, d], shelf: [back, d, plus, x, ['÷', b]]}; }
