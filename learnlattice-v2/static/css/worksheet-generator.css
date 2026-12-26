@@ -40,6 +40,12 @@ html.dark .ws-hero{background:radial-gradient(circle at 8% 20%,rgba(140,189,235,
 .ws-field legend,.ws-field label,.ws-coderow label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mh-muted);padding:0;margin-bottom:6px}
 .ws-field label{margin:0;display:flex;justify-content:space-between;align-items:baseline}
 .ws-field output{font:700 18px/1 'Fraunces',serif;color:var(--alg);letter-spacing:0;text-transform:none}
+/* topic chips (a page with front matter `topics:`): a real checkbox inside each chip */
+.ws-topics{display:flex;flex-wrap:wrap;gap:7px}.ws-topics legend{margin-bottom:8px}
+.ws-field.ws-topics label{display:inline-flex;justify-content:flex-start;align-items:center;gap:7px;min-height:36px;padding:5px 12px 5px 9px;border:1.5px solid var(--mh-line,#D8DDE0);border-radius:999px;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--mh-ink);cursor:pointer}
+.ws-topics input{width:16px;height:16px;margin:0;accent-color:#1F6FB2}
+.ws-topics label:has(:checked){border-color:#1F6FB2;background:rgba(31,111,178,.11)}html.dark .ws-topics label:has(:checked){border-color:#8CBDEB;background:rgba(140,189,235,.16)}
+.ws-topics label:has(:disabled){opacity:.5;cursor:default}.ws-topics label:has(:focus-visible){outline:3px solid #1F6FB2;outline-offset:2px}
 .ws-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ws-lvbtn{--c:var(--bronze);--cw:var(--bronze-w);display:grid;gap:3px;text-align:left;padding:10px 10px 9px;border-radius:14px;cursor:pointer;
   font:inherit;color:var(--mh-ink);background:var(--mh-card);border:2px solid var(--mh-line);border-top:5px solid var(--c);min-height:44px;transition:transform .15s,background .15s,border-color .15s}

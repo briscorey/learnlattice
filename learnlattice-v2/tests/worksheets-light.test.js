@@ -136,6 +136,29 @@ for (let s = 0; s < 150; s++) {
   const c = L.parseCode(a[2].code); ok(c && L.sheet(SK, c).questions.map(q => q.text).join() === a[2].questions.map(q => q.text).join(), `code: ${a[2].code}`);
 }
 
+// ── topic sheets: only the chosen topics, no question twice, the code and the link rebuild the sheet ──
+const TOPIC = { src: 1, mat: 1, refl: 2, surf: 2, betw: 2, corn: 2, turn: 2, bend: 3, mag: 4, hgt: 4, thin: 4, filt: 5, obj: 5, em: 6, time: 6 };
+const HAS = { bronze: '1245', silver: '23456', gold: '2456' };
+const fm = require('fs').readFileSync(path.join(__dirname, '../content/worksheets/science/physics/light.md'), 'utf8').match(/^topics: (\[.*\])$/m);
+ok(fm && fm[1] === JSON.stringify(SK.topics.map(t => t.name)).replace(/","/g, '", "'), 'topics: the page lists the same names in the same order');
+for (const level of L.LEVELS) {
+  for (const m of [...HAS[level], '24', '45', HAS[level].slice(1)]) {
+    const used = new Set();
+    for (let s = 0; s < 40; s++) {
+    const seed = L.newCode(), k = s % 2 ? 30 : 12, x = L.sheets(SK, { seed, level, n: k, v: 4, mix: m });
+    x.forEach(sh => {
+      sh.questions.forEach(q => { const r = readQ(strip(q.text)) || readQ(q.text); ok(r && m.includes(TOPIC[r.k]), `topic: ${level} ${m} has ${q.text}`); if (r) used.add(TOPIC[r.k]); });
+      ok(new Set(sh.questions.map(q => q.text)).size === k, `topic: ${level} ${m} n=${k} repeats a question`);
+      ok(sh.mix === m && sh.code.endsWith('-' + m) && sh.line, `topic: ${level} ${m} code ${sh.code}`);
+      const c = L.parseCode(sh.code); ok(c && L.sheet(SK, c).questions.map(q => q.text).join() === sh.questions.map(q => q.text).join(), `topic: code ${sh.code}`);
+    });
+    }
+    ok(used.size === m.length, `topic: ${level} ${m} uses every chosen topic`);
+  }
+  const full = L.sheet(SK, { seed: 'K7QM4', level, n: 12 });
+  ['', HAS[level], '123456', level === 'bronze' ? '3' : '1'].forEach(m => ok(L.sheet(SK, { seed: 'K7QM4', level, n: 12, mix: m }).code === full.code, `topic: ${level} "${m}" is the full sheet`));
+}
+
 // ── the page's worked examples and named slips ──
 const mk = z => SK.make(z), hint = (q, a, re) => { const r = q.check(a); ok(!r.correct && re.test(r.feedback), `example: ${q.text} "${a}" got: ${r.feedback}`); };
 const ex = (z, a) => { const q = mk(z); ok(q && q.answerText === a, `example: ${q && q.text} ${q && q.answerText}, want ${a}`); return q; };

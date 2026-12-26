@@ -63,7 +63,7 @@ weeks:
           - { kind: hook, page: "/resources/light-and-shadows-investigation/", why: "Move the lamp, measure the shadow. Students see that light travels in straight lines before anyone tells them." }
       - focus: "Sources and materials"
         steps:
-          - { kind: generator, page: "/worksheets/science/physics/light/", level: bronze, why: "Light sources, transparent, translucent and opaque, and a first look at rays. Do two questions together, then print." }
+          - { kind: generator, page: "/worksheets/science/physics/light/", level: bronze, mix: "1", title: "Light sources and materials", why: "Light sources, then transparent, translucent and opaque. Nothing on mirrors yet. Do two questions together, then print." }
           - { kind: investigation, page: "/resources/how-far-is-a-light-year/", stretch: true, why: "For students who ask how fast light is: build a light-year from the speed of light." }
   - title: "Mirrors"
     question: "Why can you see your face in glass but not in paper?"
@@ -74,7 +74,7 @@ weeks:
           - { kind: lab, page: "/labs/reflection/", why: "Students predict, then measure angles from 0 to 80°. The graph is a straight line through zero." }
       - focus: "Practise with angles"
         steps:
-          - { kind: generator, page: "/worksheets/science/physics/light/", level: bronze, level_to: silver, why: "Angles from the normal first, then angles from the mirror: the slip that costs the most marks." }
+          - { kind: generator, page: "/worksheets/science/physics/light/", level: bronze, level_to: silver, mix: "2", title: "Mirror angles", why: "Angles from the normal first, then angles from the mirror: the slip that costs the most marks." }
       - focus: "Rough and smooth"
         steps:
           - { kind: investigation, page: "/resources/grade-8-light-and-optical-systems-companion-lab/", why: "With ray boxes: test the law of reflection on the bench, then keep the glass blocks out for next week." }
@@ -85,7 +85,7 @@ weeks:
       - focus: "Into glass"
         steps:
           - { kind: lab, page: "/labs/refraction/", why: "Measure the angle in and the angle out. Is the pattern a straight line this time?" }
-          - { kind: generator, page: "/worksheets/science/physics/light/", level: silver, why: "Towards or away from the normal? Students choose the path on a drawing." }
+          - { kind: generator, page: "/worksheets/science/physics/light/", level: silver, mix: "3", title: "Which way does the ray bend?", why: "Towards or away from the normal? Students choose the path on a drawing." }
       - focus: "Criterion B task"
         span: 2
         steps:
@@ -99,7 +99,7 @@ weeks:
           - { kind: lab, page: "/labs/lenses/", why: "Move the screen until the boat is sharp. It is upside down, and that is the best question of the lesson." }
       - focus: "Checkpoint"
         steps:
-          - { kind: checkpoint, page: "/worksheets/science/physics/light/", level: silver, why: "A mixed sheet of twelve questions. Look at the mirror angles and the bending rays, and re-teach before the next task." }
+          - { kind: checkpoint, page: "/worksheets/science/physics/light/", level: silver, mix: "234", title: "Checkpoint: mirrors, refraction and lenses", why: "Twelve questions on weeks 2 to 4 only. Look at the mirror angles and the bending rays, and re-teach before the next task." }
       - focus: "Criterion C task"
         span: 2
         steps:
@@ -113,7 +113,7 @@ weeks:
           - { kind: lab, page: "/labs/colour/", why: "Predict first. Then follow red, green and blue light through the filter to the eye." }
       - focus: "Practise colour"
         steps:
-          - { kind: generator, page: "/worksheets/science/physics/light/", level: silver, level_to: gold, why: "Objects in coloured light at silver, two filters at gold." }
+          - { kind: generator, page: "/worksheets/science/physics/light/", level: silver, level_to: gold, mix: "5", title: "Coloured light and filters", why: "Objects in coloured light at silver, two filters at gold." }
   - title: "Light you cannot see"
     question: "How do you find something invisible?"
     icon: "wave"
