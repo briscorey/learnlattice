@@ -17,6 +17,8 @@
     {{- if and .Params.canonical (ne (.Params.canonical | absURL) .Permalink) }}{{ $dominated = true }}{{ end -}}
     {{/* Skip shells and noindex pages: a noindexed URL must never be in the sitemap */}}
     {{- if partial "is-hidden.html" . }}{{ $dominated = true }}{{ end -}}
+    {{/* Skip pages that are not built at their own address (a rebuilt game lives on its older /resources/ page) */}}
+    {{- if not .RelPermalink }}{{ $dominated = true }}{{ end -}}
     {{/* Skip /pages/ list */}}
     {{- if eq .RelPermalink "/pages/" }}{{ $dominated = true }}{{ end -}}
     {{- if not $dominated }}

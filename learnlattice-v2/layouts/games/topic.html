@@ -24,7 +24,7 @@
   <ul class="gc-grid gc-grid--4">{{ range $class }}{{ partial "games/card.html" (dict "g" . "topic" $id) }}{{ end }}</ul>
 </section>
 <section class="gp-sec gp-print" aria-labelledby="qs"><div class="gp-qh"><h2 id="qs">{{ len $t.qs }} {{ lower $t.name }} review questions</h2><button type="button" class="gp-btn" data-gp-print hidden>{{ partial "icon.html" "printer" }}Print with answers</button></div>
-  <ol class="gp-q">{{ range $t.qs }}<li><p>{{ .q | safeHTML }}</p><details><summary>Answer</summary><p><b>{{ .a | safeHTML }}</b>{{ with .x }} {{ . | safeHTML }}{{ end }}</p></details></li>{{ end }}</ol>
+  <ol class="gp-q">{{ range $t.qs }}<li><p>{{ .q | safeHTML }}</p>{{ with .o }}<p class="gp-o">{{ range . }}<span>{{ . | safeHTML }}</span>{{ end }}</p>{{ end }}<details><summary>Answer</summary><p><b>{{ .a | safeHTML }}</b>{{ with .x }}<br>{{ . | safeHTML }}{{ end }}</p></details></li>{{ end }}</ol>
 </section>
 {{- with $t.words }}
 <section class="gp-sec" aria-labelledby="ws"><h2 id="ws">Words to know</h2><dl class="gp-words">{{ range . }}<div><dt>{{ .t }}</dt><dd>{{ .d }}</dd></div>{{ end }}</dl></section>
