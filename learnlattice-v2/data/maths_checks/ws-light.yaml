@@ -1,0 +1,22 @@
+# Worked examples on the light generator page. The generated questions are checked by
+# tests/worksheets-light.test.js; these pin the page text.
+- page: worksheets/science/physics/light
+  what: "Example 1: the slip is the angle between the rays, 2 × 35 = 70; magnification 12 ÷ 3 = 4"
+  compute: "'×' + str(12 // 3) if 2 * 35 == 70 else 'x'"
+  expect: "×4"
+  contains: ["angle of reflection is **35°**", "writing 70°", "12 ÷ 3 = **×4**"]
+- page: worksheets/science/physics/light
+  what: "Example 2: 90 − 35 = 55"
+  compute: "str(90 - 35) + '°'"
+  expect: "55°"
+  contains: ["90° − 35° = 55°"]
+- page: worksheets/science/physics/light
+  what: "Example 6: mirrors at 110°, 50° in: 40° to the surface, 30° to the second, 60° from its normal"
+  compute: "str(90 - (180 - 110 - (90 - 50))) + '°' if 180 - 110 - 40 == 30 else 'x'"
+  expect: "60°"
+  contains: ["90° − 50° = 40°", "180° − 110° − 40° = 30°", "90° − 30° = **60°**"]
+- page: worksheets/science/physics/light
+  what: "Example 7: 1/6 − 1/10 = 2/30, v = 15 cm"
+  compute: "str(1 / (Fraction(1, 6) - Fraction(1, 10))) + ' cm' if Fraction(5, 30) - Fraction(3, 30) == Fraction(2, 30) else 'x'"
+  expect: "15 cm"
+  contains: ["5/30 − 3/30 = 2/30", "v = 30 ÷ 2 = **15 cm**"]

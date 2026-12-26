@@ -97,8 +97,8 @@ journal_prompts:
   - "What was the most surprising thing you saw on the agar plates?"
   - "If bacteria are everywhere, why are we not sick all the time?"
 parent_summary: "Your child grew bacteria from their own hands, safely and at room temperature, to test whether hand washing works. They compared unwashed and washed samples on sealed agar plates. Ask them: does soap kill bacteria, or does it do something else?"
-seo_title: "Hand Bacteria Experiment: Handwashing Agar Plates"
-seo_description: "Free handwashing agar plate experiment for Grades 6–7: before and after plates, safe incubation, colony counts and a Criterion C rubric."
+seo_title: "Hand Washing Experiment with Agar Plates (Free, Grades 6–7)"
+seo_description: "Does washing your hands remove bacteria? Free agar plate experiment for Grades 6–7: a safe method, what you should find, colony counts and a rubric."
 owner_review: true
 review_notes:
   - "Safety: incubate sealed at room temperature (no warmer than 25°C), plates never opened, disposal by autoclave or disinfectant: match your school's microbiology rules"

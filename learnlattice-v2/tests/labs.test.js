@@ -288,5 +288,24 @@ let qs = 0; for (let i = 0; i < 4000; i++) { const x = qr() * 29.5, y = qr() * 1
 ok(near(QD.estimate(qs / 4000), QD.TRUE, 600), 'random quadrats: estimate close to the true population');
 ok(QD.estimate(24 * QD.A) > QD.TRUE * 1.5, 'only sampling the sunny side overestimates');
 
+// ---- Batch 11: light ----
+const RL = require(path.join(__dirname, '../static/js/labs/reflection.js'));
+const LN = require(path.join(__dirname, '../static/js/labs/lenses.js'));
+const CO = require(path.join(__dirname, '../static/js/labs/colour.js'));
+const IF = require(path.join(__dirname, '../static/js/labs/infrared.js'));
+for (let i = 0; i <= 80; i += 10) ok(RL.reflected(i) === i, 'law of reflection at ' + i);
+ok(RL.facet(30, 5) === 40, 'tilt a mirror by 5 degrees: the reflected ray turns by 10');
+ok(RL.sensor('Mirror') > RL.sensor('Crinkled foil') && RL.sensor('Crinkled foil') > RL.sensor('White card'), 'mirror sends most light along the beam');
+ok(near(LN.image(10, 30), 15, 1e-9) && near(LN.image(10, 20), 20, 1e-9) && near(LN.image(15, 20), 60, 1e-9), 'thin lens: 10 cm lens at 30 and 20 cm, 15 cm lens at 20 cm');
+ok(LN.image(10, 10) === null && LN.image(15, 10) === null, 'slide at or inside the focal length: no real image');
+ok(near(LN.height(10, 20), 2, 1e-9) && near(LN.height(10, 30), 1, 1e-9), 'image height = 2.0 x v / u');
+[5, 10, 15].forEach(f => { for (let u = 10; u <= 60; u += 5) if (LN.image(f, u) != null) { let n = 0; for (let s = 5; s <= 60; s += 0.5) if (LN.sharp(f, u, s)) n++; ok(n >= 1 && n <= 2, 'a sharp place exists on the slider: f ' + f + ', u ' + u); } });
+ok(near(LN.blur(10, 20, 20), 0, 1e-9) && LN.blur(10, 20, 25) > LN.blur(10, 20, 22), 'blur grows away from the image');
+ok(CO.looks(CO.eye('white', 'none', 'tomato')) === 'red' && CO.looks(CO.eye('green', 'none', 'tomato')) === 'black' && CO.looks(CO.eye('white', 'blue', 'banana')) === 'black', 'red tomato is black in green light; yellow banana is black through a blue filter');
+ok(CO.looks(CO.eye('white', 'magenta', 'card')) === 'magenta' && CO.looks(CO.eye('yellow', 'none', 'banana')) === 'yellow' && CO.looks(CO.eye('yellow', 'cyan', 'card')) === 'green', 'magenta, yellow, and yellow lamp through cyan is green');
+ok(CO.looks(CO.eye('red', 'green', 'card')) === 'black', 'red light through a green filter: nothing');
+['violet', 'blue', 'green', 'yellow', 'red'].forEach((k, i, a) => ok(IF.temp(a[i + 1] || 'past', 'black', 480) > IF.temp(k, 'black', 480), k + ': cooler than the next place along'));
+ok(IF.temp('shade', 'black', 480) === 20 && IF.temp('past', 'clear', 480) < IF.temp('past', 'black', 480), 'the control stays at 20 degC; black paint absorbs more');
+
 console.log(pass + '/' + (pass + fail) + ' checks passed');
 process.exit(fail ? 1 : 0);

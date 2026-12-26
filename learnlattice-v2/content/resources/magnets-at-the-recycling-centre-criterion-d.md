@@ -352,7 +352,7 @@ Decide the level by best fit across the four strands, not by averaging.
 
 - **Lab answers.** Clips = 0.12 × turns × current with an iron core: 30 turns, 2.0 A: 7.2 (about 7); 60 turns, 2.0 A: 14.4 (about 14); 60 turns, 2.5 A: 18.0 (about 18). Steel bolt: 75% of iron (13.5); no core: one tenth (1.8). Each test varies by about one clip. Switching off drops the clips. Aluminium is not a magnetic material.
 - **Part A (strand i).** Coil, current, magnetic field, iron core magnetised, switch off to release; only ferrous metals attracted. At 7–8 described fully with lab evidence and the link to raw materials.
-- **Part B (strand ii).** Extra steel \\( 1200 \times (0.95 - 0.60) = 420 \\) t. CO₂ \\( 420 \times 1.5 = 630 \\) t; ore \\( 420 \times 1.4 = 588 \\) t; coal \\( 420 \times 0.74 = 310.8 \\) t, about 311 t. Income \\( 420 \times 150 = 63\,000 \\) pounds; electricity \\( 30\,000 \times 0.25 = 7500 \\) pounds; net about 55,500 pounds a year; payback \\( 250\,000 \div 55\,500 = 4.5 \\) years. At £100 a tonne: net 34,500 pounds, payback 7.2 years. At 85% recovery: extra steel 300 t.
+- **Part B (strand ii).** Extra steel 1200 × (0.95 − 0.60) = 420 t. CO₂ 420 × 1.5 = 630 t; ore 420 × 1.4 = 588 t; coal 420 × 0.74 = 310.8 t, about 311 t. Income 420 × 150 = 63,000 pounds; electricity 30,000 × 0.25 = 7500 pounds; net about 55,500 pounds a year; payback 250,000 ÷ 55,500 = 4.5 years. At £100 a tonne: net 34,500 pounds, payback 7.2 years. At 85% recovery: extra steel 300 t.
 - **Part C (strand iii).** Key words used correctly: electromagnet, core, magnetic material, ferrous, emissions.
 - **Part D (strand iv).** worldsteel referenced in the text and the list; the lab referenced; Sources B and C labelled illustrative at 7–8.
 

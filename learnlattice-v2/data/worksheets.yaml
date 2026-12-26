@@ -707,6 +707,20 @@ skills:
     blurb: "Force diagrams with arrows to scale, W = mg, F = ma, velocity–time graphs, then momentum, collisions, recoil and crash forces, with directions marked too."
     sample: "a = 2400 N ÷ 1200 kg = 2 m/s²"
     levels: ["Resultant force, W = mg, F = ma", "a = (v − u) ÷ t, thrust and drag, velocity–time graphs", "Momentum, collisions, crash force (Higher / Extended)"]
+  - id: light
+    title: Light
+    status: live
+    subject: science
+    url: /worksheets/science/physics/light/
+    branch: Physics
+    topic: Light
+    icon: sun
+    job: "practise reflection, refraction and colour"
+    grades: "Grades 6–10"
+    tags: ["MYP Years 1–5", "GCSE Physics", "IGCSE Physics 0625", "NGSS MS-PS4-2"]
+    blurb: "Mirrors with true angles, rays that bend towards or away from the normal, a tomato in green light, the electromagnetic spectrum, then two mirrors, two filters and the lens equation. Every question is drawn."
+    sample: "35° to the mirror: 90° − 35° = 55°"
+    levels: ["Mirrors, light sources, one filter", "Refraction, coloured light, the EM spectrum", "Two mirrors, two filters, lenses"]
   - id: waves
     title: Wave calculations
     short: "Waves"

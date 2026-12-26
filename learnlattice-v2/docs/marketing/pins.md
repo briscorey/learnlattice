@@ -1082,6 +1082,28 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Alt text:** Worked example in steps: solve A student has a mass of 50 kg. Find the weight on Earth in N, where g = 9.8 N/kg., so 490 N, with the common mistake 50 N
 - **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
 
+## Light
+
+### light-1.png
+
+![Light worksheet generator: a bronze, silver and gold question with answers, for example solve A ray leaves a mirror at an angle of reflection of 40°. What is the angle of incidence?, so 40°](../../static/img/pins/light-1.png)
+
+- **Title** (60/100): Free Light Worksheet Generator with Answer Key (Grades 6–10)
+- **Description** (494/500): Free light worksheets in one click, at three levels (Bronze: Mirrors, light sources, one filter; Silver: Refraction, coloured light, the EM spectrum; Gold: Two mirrors, two filters, lenses). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve A ray leaves a mirror at an angle of reflection of 40°. What is the angle of incidence?, so 40°. Grades 6–10. MYP Years 1–5, GCSE Physics, IGCSE Physics.
+- **Link:** https://learnlattice.org/worksheets/science/physics/light/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=light-1
+- **Alt text:** Light worksheet generator: a bronze, silver and gold question with answers, for example solve A ray leaves a mirror at an angle of reflection of 40°. What is the angle of incidence?, so 40°
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+### light-2.png
+
+![Worked example in steps: solve An object is 5 cm tall. A lens makes an image that is 25 cm tall. What is the magnification?, so ×5, with the common mistake ×25](../../static/img/pins/light-2.png)
+
+- **Title** (70/100): Light, Step by Step: Worked Example and a Common Mistake (Grades 6–10)
+- **Description** (376/500): Light, step by step: a worked example, step by step. Solve An object is 5 cm tall. A lens makes an image that is 25 cm tall. What is the magnification?, so ×5. A common mistake is ×25; the online mode's hint: Divide the image height by the object height. From a free light worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 6–10.
+- **Link:** https://learnlattice.org/worksheets/science/physics/light/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=light-2
+- **Alt text:** Worked example in steps: solve An object is 5 cm tall. A lens makes an image that is 25 cm tall. What is the magnification?, so ×5, with the common mistake ×25
+- **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
 ## Wave calculations
 
 ### waves-1.png

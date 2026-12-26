@@ -1,0 +1,108 @@
+/* Light generator (/worksheets/science/physics/light/ and its online page). Loaded only there, after
+   worksheet-generator.css. Rays red-orange, the angle of incidence blue, the angle of reflection green, other given
+   angles purple, everywhere: in the questions, the drawings and the step chips. Ray diagrams are drawn to scale
+   (static/js/worksheets/light.js); the animated hero is layouts/partials/worksheets/visual-light.html.
+   Colours live on :root so printed sheets keep them. */
+:root{--lt-ray:#D9480F;--lt-i:#1F6FB2;--lt-r:#2E7A4C;--lt-s:#7B3FBF;--lt-g:#5C6366;--lt-ink:#1F2A2E;--lt-mir:#9FC9E4;--lt-m1:#F4F8FB;--lt-m2:#CFE8F7;--lt-paper:#fff}
+html.dark .ws-preview--online{--lt-ray:#FF9466;--lt-i:#8CBDEB;--lt-r:#8FD1A8;--lt-s:#C4A3F0;--lt-g:#A9B4BC;--lt-ink:#E8EEF4;--lt-mir:#4B7F9B;--lt-m1:#22303F;--lt-m2:#2C4A61;--lt-paper:#1e293b}
+.wlt-ru{--k:var(--lt-s)}.wlt-rf{--k:var(--lt-i)}.wlt-rw{--k:var(--lt-ray)}
+
+/* ── question, answer ── */
+.wlt-qq{display:block;white-space:normal;line-height:1.5}
+.wlt-ci,.wlt-cr,.wlt-cq{font-weight:700;white-space:nowrap}
+.wlt-ci{color:var(--lt-i)}.wlt-cr{color:var(--lt-r)}.wlt-cq{color:var(--lt-s)}
+.ws-key .wlt-a,.wlt-a,.wlt-ca{color:var(--lt-r);font-weight:700}
+
+/* ── drawings ── */
+.wlt-d{display:block;height:auto;width:min(100%,calc(var(--w) * .054em));margin:.35em 0 .1em;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ws-sol-q .wlt-d{width:min(100%,calc(var(--w) * .044em))}
+.wlt-t{font-size:14px;font-weight:700;text-anchor:middle;fill:var(--lt-ink)}
+.wlt-sm{font-size:11px;fill:var(--lt-g)}.wlt-em{font-size:10px}.wlt-q{font-size:20px;fill:var(--lt-s)}
+.wlt-st{text-anchor:start}.wlt-en{text-anchor:end}
+.wlt-ti{fill:var(--lt-i)}.wlt-tr{fill:var(--lt-r)}.wlt-ts,.wlt-tb{fill:var(--lt-s)}
+.wlt-ray{fill:none;stroke:var(--lt-ray);stroke-width:2.6;stroke-linecap:round}
+.wlt-hd{fill:var(--lt-ray)}
+.wlt-arc{stroke-width:1.4;fill-opacity:.2}
+.wlt-ai{fill:var(--lt-i);stroke:var(--lt-i)}.wlt-ar{fill:var(--lt-r);stroke:var(--lt-r)}.wlt-as,.wlt-ab{fill:var(--lt-s);stroke:var(--lt-s)}
+.wlt-mir{fill:var(--lt-mir);stroke:var(--lt-ink);stroke-width:1.2}
+.wlt-hat{fill:none;stroke:var(--lt-g);stroke-width:1.3}
+.wlt-mr2{fill:none;stroke:var(--lt-i);stroke-width:5;stroke-linecap:round}
+.wlt-nor{fill:none;stroke:var(--lt-g);stroke-width:1.4;stroke-dasharray:5 4}
+.wlt-ma{fill:var(--lt-m1);stroke:var(--lt-g);stroke-width:1}.wlt-mb{fill:var(--lt-m2);stroke:var(--lt-g);stroke-width:1}
+.wlt-opt{fill:none;stroke:var(--lt-s);stroke-width:2.4;stroke-dasharray:7 4}
+.wlt-to{font-size:15px;fill:var(--lt-s)}
+.wlt-lamp{fill:var(--lt-g)}
+.wlt-bm{stroke:var(--lt-g);stroke-width:1;stroke-opacity:.6}
+.wlt-nb{fill:none;stroke:var(--lt-g);stroke-width:2;stroke-dasharray:3 4}
+.wlt-fil{stroke:var(--lt-ink);stroke-width:1.2}
+.wlt-ob{fill:var(--lt-paper);stroke:var(--lt-g);stroke-width:2}
+.wlt-lens{fill:var(--lt-m2);stroke:var(--lt-i);stroke-width:1.8}
+.wlt-ar2{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.wlt-o1{stroke:var(--lt-i)}.wlt-o2{stroke:var(--lt-r)}
+.wlt-dim{fill:none;stroke:var(--lt-g);stroke-width:1.2}
+.wlt-d [class^=wlt-e]{stroke:var(--lt-paper);stroke-width:1.5}
+.wlt-e0{fill:#F7C9C9}.wlt-e1{fill:#FBD9B0}.wlt-e2{fill:#F9B4A6}.wlt-e3{fill:#D8F0B4}.wlt-e4{fill:#D9C8F7}.wlt-e5{fill:#BFD9F5}.wlt-e6{fill:#C3ECD9}
+html.dark .ws-preview--online .wlt-em{fill:#1F2A2E}
+
+/* ── worked solutions: a chip per step ── */
+.ws-sols ul:has(.wlt-row){padding-left:1.1em;gap:.34em}
+.wlt-row{display:grid;grid-template-columns:7em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wlt-vis{display:block}.wlt-vis .wlt-d{width:min(100%,19em)}
+.wlt-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;
+  background:color-mix(in srgb,var(--k,#5C6366) 15%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .ws-preview--online .wlt-chip{background:color-mix(in srgb,var(--k) 18%,#1e293b)}
+.wlt-line{white-space:normal}
+.wlt-fin{display:block}
+.wlt-fin .ws-m{font-size:1.08em;font-weight:700}
+.wlt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ws-qs li:has(.wlt-d){position:relative}
+
+/* ── online, print ── */
+.ws-instr kbd{font:600 .92em 'Atkinson Hyperlegible',monospace;padding:.05em .4em;border-radius:6px;border:1px solid var(--mh-line,#D5DCDD);background:var(--mh-soft,#F6F8F7)}
+@media print{
+  .wlv{display:none}
+  #ws-print-root .wlt-d{width:min(100%,calc(var(--w) * .19mm))}
+  #ws-print-root .ws-sol-q .wlt-d,#ws-print-root .wlt-vis{display:none}
+}
+
+/* ── hero: in at 40°, out at 40°, into glass, a tomato in green light ── */
+.wlv{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--ray:#D9480F;--i:#1F6FB2;--r:#2E7A4C;--s:#7B3FBF;--g:#5C6366;--gl:#CFE8F7;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(31,111,178,.2);box-shadow:0 10px 30px rgba(31,111,178,.12)}
+html.dark .wlv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--ray:#FF9466;--i:#8CBDEB;--r:#8FD1A8;--s:#C4A3F0;--g:#A9B4BC;--gl:#2C4A61;border-color:#334155;box-shadow:none}
+.wlv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wlv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--i);background:color-mix(in srgb,var(--i) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wlv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wlv-svg{display:block;width:100%;height:auto;max-height:280px;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif}
+.wlv-svg text{font-size:15px;font-weight:700;text-anchor:middle;fill:var(--ink)}
+.wlv-svg .wlv-sm{font-size:12px;fill:var(--g)}
+.wlv-svg .wlv-ti{fill:var(--i)}.wlv-svg .wlv-tr{fill:var(--r)}
+.wlv-ray{fill:none;stroke:var(--ray);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.wlv-hd{fill:var(--ray)}
+.wlv-nor{fill:none;stroke:var(--g);stroke-width:1.6;stroke-dasharray:6 5}
+.wlv-mir{fill:#9FC9E4;stroke:var(--ink);stroke-width:1.5}
+.wlv-ai{fill:var(--i);fill-opacity:.2;stroke:var(--i);stroke-width:1.5}.wlv-ar{fill:var(--r);fill-opacity:.2;stroke:var(--r);stroke-width:1.5}
+.wlv-gl{fill:var(--gl);stroke:var(--i);stroke-width:1.5}
+.wlv-lamp{fill:var(--g)}
+.wlv-bm{fill:#2B8A3E;fill-opacity:.45}
+.wlv-tom{fill:#212529;stroke:var(--g);stroke-width:2}
+.wlv-leaf{fill:#2B8A3E}
+.wlv-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wlv-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--i)}
+.wlv-kr{background:var(--r)}.wlv-ks{background:var(--s)}
+html.dark .wlv-k{color:#141c26}
+.wlv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wlv-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wlv-btn:hover{border-color:var(--i)}
+.wlv-btn:focus-visible{outline:3px solid var(--i);outline-offset:2px}
+.wlv-btn--go{margin-left:auto;background:var(--i);border-color:var(--i);color:#fff}
+html.dark .wlv-btn--go{color:#141c26}
+.wlv:not(.wlv-js) [data-cap]:not([data-cap="3"]){display:none}
+.wlv-js [data-at]{opacity:0;transition:opacity .45s ease}
+.wlv-js .on{opacity:1}
+.wlv-js [data-cap]{display:none}
+.wlv-js [data-cap].on{display:inline}
+.wlv-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wlv *{transition:none!important;animation:none!important}}
+
+/* Pinterest pins (tools/gen_pins.py renders the worked steps inside .pin) */
+.pin .wlt-row *{animation:none!important}

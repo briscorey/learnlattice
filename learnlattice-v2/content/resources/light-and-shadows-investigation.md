@@ -117,6 +117,8 @@ journal_prompts:
 - "How does this investigation connect to something you already knew?"
 - "If you had more time, what would you investigate next?"
 parent_summary: 'Your child is working on "Shadow Detectives", a physics investigation designed for Grade 6 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+eal_unit: "light"
+pack_docx: /downloads/packs/light-and-shadows-investigation.docx
 ---
 
 ## The Hook

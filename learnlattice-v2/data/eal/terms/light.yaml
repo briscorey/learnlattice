@@ -1,0 +1,439 @@
+# Light: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match /labs/reflection/, /labs/refraction/, /labs/lenses/, /labs/colour/, /labs/infrared/ and the light tasks and tests.
+# Translations are headword-only and need native-speaker review.
+
+- id: light-source
+  term: light source
+  pos: noun
+  tier: 2
+  def: "Something that makes its own light, such as the Sun or a lamp."
+  example: "The Sun is the light source for most life on Earth."
+  family: [source of light]
+  confusion: "The Moon is not a light source. It reflects light from the Sun."
+  picture: lt-source
+  zh_hans: "光源"
+  zh_hant: "光源"
+  ko: "광원"
+  ja: "光源"
+  review: true
+
+- id: ray-light
+  term: ray
+  pos: noun
+  tier: 3
+  def: "A thin, straight line that shows the path of light."
+  example: "We drew the ray with a ruler and an arrow."
+  family: [rays]
+  confusion: "A ray is a line on a diagram. A real beam of light has some width."
+  picture: lt-ray
+  zh_hans: "光线"
+  zh_hant: "光線"
+  ko: "광선"
+  ja: "光線"
+  review: true
+
+- id: shadow
+  term: shadow
+  pos: noun
+  tier: 2
+  def: "A dark shape where an object stops the light."
+  example: "My shadow is longest early in the morning."
+  family: [shadows]
+  confusion: "A shadow is not a reflection. It has no colours or details inside it."
+  picture: lt-shadow
+  zh_hans: "影子"
+  zh_hant: "影子"
+  ko: "그림자"
+  ja: "影"
+  review: true
+
+- id: transparent
+  term: transparent
+  pos: adjective
+  tier: 3
+  def: "Lets light pass straight through, so you can see clearly."
+  example: "The window is transparent, so we can see the trees."
+  confusion: "Transparent does not mean colourless. A red filter is transparent to red light."
+  picture: lt-transparent
+  zh_hans: "透明"
+  zh_hant: "透明"
+  ko: "투명한"
+  ja: "透明な"
+  review: true
+
+- id: translucent
+  term: translucent
+  pos: adjective
+  tier: 3
+  def: "Lets some light through, but you cannot see clearly."
+  example: "Tracing paper is translucent, so the words behind it look blurred."
+  picture: lt-translucent
+  zh_hans: "半透明"
+  zh_hant: "半透明"
+  ko: "반투명한"
+  ja: "半透明な"
+  review: true
+
+- id: opaque
+  term: opaque
+  pos: adjective
+  tier: 3
+  def: "Lets no light pass through."
+  example: "The opaque card made a dark shadow on the wall."
+  picture: lt-opaque
+  zh_hans: "不透明"
+  zh_hant: "不透明"
+  ko: "불투명한"
+  ja: "不透明な"
+  review: true
+
+- id: reflection-light
+  term: reflection
+  pos: noun
+  tier: 3
+  def: "Light bouncing off a surface."
+  example: "The reflection of the lamp in the mirror was very bright."
+  family: [reflect, reflected]
+  confusion: "In everyday English, reflection also means thinking carefully about something."
+  picture: lt-reflection
+  zh_hans: "反射"
+  zh_hant: "反射"
+  ko: "반사"
+  ja: "反射"
+  review: true
+
+- id: plane-mirror
+  term: plane mirror
+  pos: noun
+  tier: 3
+  def: "A flat mirror."
+  example: "The image in a plane mirror is the same size as you."
+  confusion: "Plane means flat here. It has nothing to do with aeroplanes."
+  picture: lt-mirror
+  zh_hans: "平面镜"
+  zh_hant: "平面鏡"
+  ko: "평면거울"
+  ja: "平面鏡"
+  review: true
+
+- id: normal-light
+  term: normal
+  pos: noun
+  tier: 2
+  def: "A line drawn at 90° to a surface, used to measure angles."
+  example: "Draw the normal first, then measure the angle from it."
+  family: [normal line]
+  confusion: "In everyday English, normal means usual or not strange."
+  picture: lt-normal
+  zh_hans: "法线"
+  zh_hant: "法線"
+  ko: "법선"
+  ja: "法線"
+  review: true
+
+- id: angle-of-incidence
+  term: angle of incidence
+  pos: noun
+  tier: 3
+  def: "The angle between the ray coming in and the normal."
+  example: "The angle of incidence was 40°."
+  family: [incident ray]
+  confusion: "Measure it from the normal, not from the mirror."
+  picture: lt-incidence
+  zh_hans: "入射角"
+  zh_hant: "入射角"
+  ko: "입사각"
+  ja: "入射角"
+  review: true
+
+- id: angle-of-reflection
+  term: angle of reflection
+  pos: noun
+  tier: 3
+  def: "The angle between the reflected ray and the normal."
+  example: "The angle of reflection was 40° too."
+  family: [reflected ray]
+  picture: lt-angle-reflection
+  zh_hans: "反射角"
+  zh_hant: "反射角"
+  ko: "반사각"
+  ja: "反射角"
+  review: true
+
+- id: diffuse-reflection
+  term: diffuse reflection
+  pos: noun
+  tier: 3
+  def: "Light bouncing off a rough surface in many directions."
+  example: "Diffuse reflection is why we can see white paper from every seat."
+  family: [scatter, scattering]
+  confusion: "The light still follows the law of reflection at every tiny point."
+  picture: lt-diffuse
+  zh_hans: "漫反射"
+  zh_hant: "漫反射"
+  ko: "난반사"
+  ja: "乱反射"
+  review: true
+
+- id: refraction-light
+  term: refraction
+  pos: noun
+  tier: 3
+  def: "Light changing direction when it passes into a new material."
+  example: "Refraction makes the straw look bent in the water."
+  family: [refract, refracted]
+  confusion: "Reflection bounces back. Refraction goes through and bends."
+  picture: lt-refraction
+  zh_hans: "折射"
+  zh_hant: "折射"
+  ko: "굴절"
+  ja: "屈折"
+  review: true
+
+- id: medium-light
+  term: medium
+  pos: noun
+  tier: 2
+  def: "The material that light travels through, such as air, water or glass."
+  example: "Light slows down when it goes into a denser medium."
+  family: [media]
+  confusion: "In everyday English, medium means a middle size."
+  picture: lt-medium
+  zh_hans: "介质"
+  zh_hant: "介質"
+  ko: "매질"
+  ja: "媒質"
+  review: true
+
+- id: convex-lens
+  term: convex lens
+  pos: noun
+  tier: 3
+  def: "A lens that is thicker in the middle and brings rays together."
+  example: "A convex lens made a small image of the window."
+  family: [lens, lenses]
+  picture: lt-convex
+  zh_hans: "凸透镜"
+  zh_hant: "凸透鏡"
+  ko: "볼록렌즈"
+  ja: "凸レンズ"
+  review: true
+
+- id: focus-light
+  term: focus
+  pos: noun
+  tier: 2
+  def: "The point where rays of light meet after a lens."
+  example: "All the rays met at the focus, 10 cm from the lens."
+  family: [focal point]
+  confusion: "In everyday English, focus means to give all your attention."
+  picture: lt-focus
+  zh_hans: "焦点"
+  zh_hant: "焦點"
+  ko: "초점"
+  ja: "焦点"
+  review: true
+
+- id: focal-length
+  term: focal length
+  pos: noun
+  tier: 3
+  def: "The distance from the centre of a lens to its focus."
+  example: "This lens has a focal length of 10 cm."
+  confusion: "It is a distance, not the length of the lens."
+  picture: lt-focal-length
+  zh_hans: "焦距"
+  zh_hant: "焦距"
+  ko: "초점 거리"
+  ja: "焦点距離"
+  review: true
+
+- id: image-light
+  term: image
+  pos: noun
+  tier: 2
+  def: "A picture of an object made by a mirror or a lens."
+  example: "The image on the screen was upside down."
+  family: [images]
+  picture: lt-image
+  zh_hans: "像"
+  zh_hant: "像"
+  ko: "상"
+  ja: "像"
+  review: true
+
+- id: prism
+  term: prism
+  pos: noun
+  tier: 3
+  def: "A triangular block of glass that splits white light into colours."
+  example: "The prism made a band of colours on the wall."
+  family: [prisms]
+  confusion: "In maths, a prism is any 3D shape with the same cross-section all along."
+  picture: lt-prism
+  zh_hans: "三棱镜"
+  zh_hant: "三稜鏡"
+  ko: "프리즘"
+  ja: "プリズム"
+  review: true
+
+- id: visible-light
+  term: visible light
+  pos: noun
+  tier: 3
+  def: "The light that human eyes can see, from red to violet."
+  example: "Visible light is only a small part of the electromagnetic spectrum."
+  picture: lt-visible
+  zh_hans: "可见光"
+  zh_hant: "可見光"
+  ko: "가시광선"
+  ja: "可視光線"
+  review: true
+
+- id: electromagnetic-spectrum
+  term: electromagnetic spectrum
+  pos: noun
+  tier: 3
+  def: "All the electromagnetic waves in order, from radio waves to gamma rays."
+  example: "Microwaves and X-rays are both in the electromagnetic spectrum."
+  family: [spectrum]
+  picture: lt-em-spectrum
+  zh_hans: "电磁波谱"
+  zh_hant: "電磁波譜"
+  ko: "전자기파 스펙트럼"
+  ja: "電磁波のスペクトル"
+  note: "Some textbooks shorten this to the word for electromagnetic wave."
+  review: true
+
+- id: wavelength-light
+  term: wavelength
+  pos: noun
+  tier: 3
+  def: "The distance from one peak of a wave to the next."
+  example: "Red light has a longer wavelength than blue light."
+  family: [wavelengths]
+  picture: lt-wavelength
+  zh_hans: "波长"
+  zh_hant: "波長"
+  ko: "파장"
+  ja: "波長"
+  review: true
+
+- id: infrared
+  term: infrared
+  pos: noun
+  tier: 3
+  def: "Waves just longer than red light. We feel them as warmth."
+  example: "The heat camera detects infrared from our bodies."
+  family: [infrared radiation]
+  picture: lt-infrared
+  zh_hans: "红外线"
+  zh_hant: "紅外線"
+  ko: "적외선"
+  ja: "赤外線"
+  review: true
+
+- id: ultraviolet
+  term: ultraviolet
+  pos: noun
+  tier: 3
+  def: "Waves just shorter than violet light. They can burn skin."
+  example: "Sun cream protects your skin from ultraviolet."
+  family: [UV]
+  confusion: "Ultraviolet is not violet light. Our eyes cannot see it."
+  picture: lt-ultraviolet
+  zh_hans: "紫外线"
+  zh_hant: "紫外線"
+  ko: "자외선"
+  ja: "紫外線"
+  review: true
+
+- id: filter-light
+  term: filter
+  pos: noun
+  tier: 2
+  def: "A clear coloured sheet that lets only some colours of light through."
+  example: "The green filter stopped the red light."
+  family: [filters]
+  confusion: "A filter in chemistry separates a solid from a liquid."
+  picture: lt-filter
+  zh_hans: "滤光片"
+  zh_hant: "濾光片"
+  ko: "필터"
+  ja: "フィルター"
+  note: "Taiwan classrooms also use the word for coloured cellophane sheets."
+  review: true
+
+- id: absorb-light
+  term: absorb
+  pos: verb
+  tier: 2
+  def: "To take in light, so that it does not come out again."
+  example: "Black clothes absorb most of the light that hits them."
+  family: [absorbs, absorption]
+  confusion: "A sponge absorbs water. A black surface absorbs light."
+  picture: lt-absorb
+  zh_hans: "吸收"
+  zh_hant: "吸收"
+  ko: "흡수하다"
+  ja: "吸収する"
+  review: true
+
+- id: transmit-light
+  term: transmit
+  pos: verb
+  tier: 2
+  def: "To let light pass through."
+  example: "Clear glass will transmit most of the light."
+  family: [transmits, transmission]
+  confusion: "People also transmit messages, by sending them."
+  picture: lt-transmit
+  zh_hans: "透射"
+  zh_hant: "透射"
+  ko: "투과하다"
+  ja: "透過する"
+  note: "Taiwan classrooms also use the word for passing through."
+  review: true
+
+- id: measure-light
+  term: measure
+  pos: verb
+  tier: 1
+  def: "To find a number and a unit with an instrument."
+  example: "Measure the angle with a protractor."
+  family: [measurement]
+  picture: lt-measure
+  zh_hans: "测量"
+  zh_hant: "測量"
+  ko: "측정하다"
+  ja: "測定する"
+  review: true
+
+- id: explain-light
+  term: explain
+  pos: verb
+  tier: 1
+  def: "To give a detailed account, including reasons or causes."
+  example: "Explain why the tomato looks black in green light."
+  family: [explanation]
+  picture: lt-explain
+  zh_hans: "解释"
+  zh_hant: "解釋"
+  ko: "설명하다"
+  ja: "説明する"
+  note: "MYP command term."
+  review: true
+
+- id: compare-light
+  term: compare
+  pos: verb
+  tier: 1
+  def: "To say how two or more things are the same and different."
+  example: "Compare reflection from a mirror and from white card."
+  family: [comparison]
+  picture: lt-compare
+  zh_hans: "比较"
+  zh_hant: "比較"
+  ko: "비교하다"
+  ja: "比較する"
+  review: true

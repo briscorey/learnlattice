@@ -72,7 +72,7 @@ branches:
     icon: bolt
     art: physics
     symbols: ["v", "÷", "m/s", "km/h", "⚡", "="]
-    topics: ["Motion", "Density", "Forces", "Energy", "Electricity", "Waves", "Space"]
+    topics: ["Motion", "Density", "Forces", "Energy", "Electricity", "Light", "Waves", "Space"]
     start: speed-distance-time
     planned: ["Speed, distance and time", "Forces and resultant force", "Energy and power", "Circuits"]
   - name: Chemistry

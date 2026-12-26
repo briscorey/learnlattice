@@ -102,8 +102,8 @@
 - page: resources/resistance-of-a-wire-criterion-c
   what: "Area ratio (0.40 ÷ 0.25)² = 2.56"
   compute: "(0.40 / 0.25) ** 2"
-  fmt: "(0.40 \\div 0.25)^2 = {:.2f}"
-  expect: "(0.40 \\div 0.25)^2 = 2.56"
+  fmt: "(0.40 ÷ 0.25)² = {:.2f}"
+  expect: "(0.40 ÷ 0.25)² = 2.56"
 - page: resources/resistance-of-a-wire-criterion-c
   what: "Two-point gradients from 100 cm: 0.0394 and 0.1007 Ω/cm"
   compute: "(3.94 / 100, 10.07 / 100)"
@@ -134,8 +134,8 @@
 - page: resources/resistance-of-a-wire-criterion-c
   what: "Resistivity: area of a 0.40 mm wire 1.26 × 10⁻⁷ m², 3.91 Ω/m × area ≈ 4.9 × 10⁻⁷ Ω m"
   compute: "(math.pi * 0.20e-3 ** 2 * 1e7, 3.91 * math.pi * 0.20e-3 ** 2 * 1e7)"
-  fmt: "= {0[0]:.2f} \\times 10^{{-7}} \\\\) m², \\\\( \\rho \\approx {0[1]:.1f} \\times 10^{{-7}}"
-  expect: "= 1.26 \\times 10^{-7} \\\\) m², \\\\( \\rho \\approx 4.9 \\times 10^{-7}"
+  fmt: "= {0[0]:.2f} × 10⁻⁷ m², ρ ≈ {0[1]:.1f} × 10⁻⁷"
+  expect: "= 1.26 × 10⁻⁷ m², ρ ≈ 4.9 × 10⁻⁷"
   contains: ["≈ 4.9 × 10⁻⁷ Ω m"]
 - page: resources/resistance-of-a-wire-criterion-c
   what: "Quick checks: 3.9 × 2.5 = 9.75 Ω; 0.80 mm wire: 3.9 ÷ 4 ≈ 0.98 Ω per metre"

@@ -107,6 +107,7 @@
       "items":
         - {"url": "/unit-planning/", "label": "Unit planning"}
         - {"url": "/year-levels/", "label": "Year levels", "note": "everything for one grade"}
+        - {"url": "/sequences/light-unit/", "label": "Full light unit", "note": "eight weeks in teaching order, Grades 7–9"}
         - {"url": "/blog/five-myp-science-investigations/", "label": "Five investigations to run this week", "note": "for teachers new to MYP science"}
         - {"url": "/eal/", "label": "EAL hub", "note": "word pages and [model lab reports](/eal/writing-guides/)"}
         - {"url": "/assessment/comments/", "label": "Report comment bank"}

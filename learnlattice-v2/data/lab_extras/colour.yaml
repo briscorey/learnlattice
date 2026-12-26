@@ -1,0 +1,27 @@
+sample:
+  caption: "One pair's results with the white lamp"
+  columns: ["Filter", "Object", "Red (%)", "Green (%)", "Blue (%)", "Looks"]
+  rows:
+    - ["none", "red tomato", "85", "8", "6", "red"]
+    - ["red", "red tomato", "75", "0", "0", "red"]
+    - ["green", "red tomato", "3", "6", "0", "black"]
+    - ["blue", "red tomato", "2", "0", "5", "black"]
+    - ["none", "yellow banana", "88", "76", "8", "yellow"]
+    - ["green", "yellow banana", "4", "61", "0", "green"]
+  look_for:
+    - "A filter only takes light away. It never adds colour."
+    - "The tomato reflects red light. When no red light reaches it, it looks black."
+    - "The banana reflects red and green light, so it can look red, green or yellow."
+differentiation:
+  support:
+    - "Use the zoom view and follow one colour at a time: does it pass the filter? Does the object reflect it?"
+    - "Fill in a table with ticks for red, green and blue at each step."
+    - "Sentence starter: The filter lets ... light through and absorbs ..."
+  challenge:
+    - "Which two filters, one behind the other, would stop all the light? Use the numbers to explain your choice."
+    - "A shop uses slightly red lights above its tomatoes. Explain why, and say if you think it is fair to customers."
+  eal:
+    - {word: "filter", simple: "a clear coloured sheet that stops some colours of light", icon: "🟥"}
+    - {word: "absorb", simple: "to take in light", icon: "🧽"}
+    - {word: "reflect", simple: "to send light back from a surface", icon: "🪞"}
+    - {word: "transmit", simple: "to let light pass through", icon: "➡️"}

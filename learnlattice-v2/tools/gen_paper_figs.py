@@ -291,6 +291,72 @@ def match_grids():
     return svg(int(x0 - 56 + 30), base + 44, b)
 
 
+def ray_line(x1, y1, x2, y2, w=3.4):
+    """A ray with an arrowhead half way along."""
+    a = math.atan2(y2 - y1, x2 - x1)
+    mx, my = (x1 + x2) / 2 + 5 * math.cos(a), (y1 + y2) / 2 + 5 * math.sin(a)
+    h = " L".join("%.1f %.1f" % (mx - 15 * math.cos(a + k), my - 15 * math.sin(a + k)) for k in (0.45, -0.45))
+    return '<path d="M%.1f %.1fL%.1f %.1f" stroke-width="%g"/><path d="M%.1f %.1fL%sZ" fill="%s" stroke="none"/>' % (x1, y1, x2, y2, w, mx, my, h, INK)
+
+
+def mirror_rays(deg=42):
+    x, y, r = 250, 186, 158
+    dx, dy = r * math.sin(math.radians(deg)), r * math.cos(math.radians(deg))
+    b = rect(90, y, 320, 13, "#CFE4F6") + '<path d="%s" stroke-width="1.6"/>' % "".join("M%d %dl-10 12" % (108 + i * 18, y + 14) for i in range(17))
+    b += '<path d="M%g %gV28" stroke-width="2" stroke-dasharray="9 7"/>' % (x, y)
+    b += ray_line(x - dx, y - dy, x, y) + ray_line(x, y, x + dx, y - dy)
+    b += label(x - dx * 0.78, y - dy * 0.78, 76, 60, "P") + label(x + dx * 0.78, y - dy * 0.78, 424, 60, "Q")
+    b += label(x, 44, 306, 26, "R") + label(396, y + 5, 454, 158, "S")
+    return svg(500, 222, b)
+
+
+def glass_ray(deg=45, n=1.5):
+    x, y, r = 210, 104, 116
+    out = math.asin(math.sin(math.radians(deg)) / n)
+    b = rect(60, y, 300, 116, "#DCEFF7") + '<path d="M%d 16V206" stroke-width="2" stroke-dasharray="9 7"/>' % x
+    b += ray_line(x - r * math.sin(math.radians(deg)), y - r * math.cos(math.radians(deg)), x, y)
+    b += ray_line(x, y, x + 112 * math.tan(out), y + 112)
+    b += text(90, 90, "air", 19, "start") + text(90, 200, "glass", 19, "start") + text(218, 26, "normal", 17, "start")
+    return svg(420, 234, b)
+
+
+def big_arrow(x1, y1, x2, y2, fill="#fff"):
+    a = math.atan2(y2 - y1, x2 - x1)
+    h = " L".join("%.1f %.1f" % (x2 - 20 * math.cos(a + k), y2 - 20 * math.sin(a + k)) for k in (0.5, -0.5))
+    return '<path d="M%g %gL%.1f %.1f" stroke-width="5"/><path d="M%g %gL%sZ" fill="%s" stroke="none"/>' % (x1, y1, x2 - 12 * math.cos(a), y2 - 12 * math.sin(a), x2, y2, h, INK)
+
+
+def box_forces():
+    b = '<path d="M40 176H460" stroke-width="3.4"/><path d="%s" stroke-width="1.6"/>' % "".join("M%d 178l-10 11" % (58 + i * 20) for i in range(21))
+    b += rect(190, 96, 120, 80, "#F6E3C5", 4) + '<path d="M190 122h120M250 96v80" stroke-width="1.6"/>'
+    b += big_arrow(250, 96, 250, 30) + big_arrow(250, 136, 250, 232) + big_arrow(310, 136, 424, 136) + big_arrow(190, 166, 120, 166)
+    b += label(250, 212, 306, 214, "P") + label(250, 52, 306, 40, "Q") + label(384, 136, 424, 96, "R") + label(142, 166, 96, 126, "S")
+    return svg(500, 246, b)
+
+
+def journey():
+    """Distance-time graph: 100 m in 20 s, still for 30 s, 100 m in 10 s."""
+    X, Y = lambda t: 74 + t * 5.6, lambda d: 214 - d * 0.88
+    b = "".join('<path d="M%g %gV%g" stroke="#C3CFD4" stroke-width="1.2"/>' % (X(t), Y(0), Y(200)) for t in range(10, 61, 10))
+    b += "".join('<path d="M%g %gH%g" stroke="#C3CFD4" stroke-width="1.2"/>' % (X(0), Y(d), X(60)) for d in range(50, 201, 50))
+    b += '<path d="M%g %gV%gH%g"/>' % (X(0), Y(208), Y(0), X(62))
+    b += "".join(text(X(t), Y(0) + 24, str(t), 17) for t in range(0, 61, 10)) + "".join(text(X(0) - 9, Y(d) + 6, str(d), 17, "end") for d in range(0, 201, 50))
+    b += '<path d="M%g %gL%g %gH%gL%g %g" stroke="#1F6FB2" stroke-width="4.6"/>' % (X(0), Y(0), X(20), Y(100), X(50), X(60), Y(200))
+    b += text(X(9), Y(66), "A", 21, weight=700) + text(X(35), Y(110), "B", 21, weight=700) + text(X(52), Y(160), "C", 21, weight=700)
+    b += text(X(30), 262, "time (s)", 18) + '<g transform="translate(20 %g) rotate(-90)">%s</g>' % (Y(100), text(0, 0, "distance (m)", 18))
+    return svg(440, 276, b)
+
+
+def circuit():
+    b = '<path d="M110 60H226M258 60H390V110M390 150V200H282M218 200H110V146M110 102V60" stroke-width="3"/>'
+    b += '<path d="M226 36V84" stroke-width="3"/><path d="M258 48V72" stroke-width="7"/>'
+    b += '<circle cx="390" cy="130" r="20" fill="#FFF4CC"/><path d="M376 116l28 28M404 116l-28 28"/>'
+    b += '<circle cx="218" cy="200" r="4.5" fill="%s"/><circle cx="282" cy="200" r="4.5" fill="%s"/><path d="M220 198L274 170" stroke-width="3"/>' % (INK, INK)
+    b += '<circle cx="110" cy="124" r="22" fill="#E3F1FA"/>' + text(110, 131, "A", 22, weight=700)
+    b += label(242, 84, 242, 116, "P") + label(408, 130, 456, 130, "Q") + label(248, 182, 300, 152, "R") + label(90, 124, 40, 124, "S")
+    return svg(500, 234, b)
+
+
 FIGS = {
     "quadratics-graph": parabola, "quadratics-garden": lambda: garden_bed(4),
     "trig-sides": lambda: right_triangle(34, "p", "q", "r"), "trig-find-side": lambda: right_triangle(35, "12 cm", "x", None, "35°"),
@@ -303,6 +369,7 @@ FIGS = {
     "algebra-hexagons": hexagons, "algebra-pentagons": pentagons,
     "algebra-pyramid": lambda: pyramid(5, 8, 37), "algebra-pyramid-b": lambda: pyramid(6, 9, 43),
     "fish-tank": tank, "leaf-cell": leaf_cell, "animal-cell": animal_cell, "root-hair-cell": root_hair, "nerve-cell": nerve_cell,
+    "light-mirror": mirror_rays, "light-glass": glass_ray, "forces-box": box_forces, "forces-journey": journey, "electric-circuit": circuit,
     "cell-cubes": lambda: cubes((1, 2, 3)), "cell-cubes-b": lambda: cubes((1, 2, 4)),
 }
 
