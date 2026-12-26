@@ -16,6 +16,7 @@ tags:
 cover:
   subject: maths
   icons: [puzzle, question, tick]
+paper_band: "math-a"
 ---
 
 > **Quick answer:** Criterion A asks students to select and apply mathematics to solve problems in **familiar and unfamiliar** situations. If your test only has familiar questions, the top band is out of reach. Aim for roughly a third of the marks on questions students haven't seen in that form before.
