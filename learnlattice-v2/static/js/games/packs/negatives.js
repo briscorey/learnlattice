@@ -21,8 +21,9 @@ function mk(q, a, c, x, o) {
 function ask(r, e) { return r.pick(['Work out ' + e + '.', 'What is ' + e + '?', 'What is the value of ' + e + '?', 'Find ' + e + '.']); }
 SIGNED = true;
 function p(v) { return v < 0 ? '(' + num(v) + ')' : num(v); }
-function deg(v) { return num(v) + '\u00a0°C'; }
-function gbp(v) { return (v < 0 ? M : '') + '£' + Math.abs(v); }
+function nw(s) { return '<span style="white-space:nowrap">' + s + '</span>'; } /* no new line inside */
+function deg(v) { return nw(num(v) + '\u00a0°C'); }
+function gbp(v) { return v < 0 ? nw(M + '£' + -v) : '£' + v; }
 function list(a) { return a.map(num).join(', '); }
 function orList(a) { return a.slice(0, -1).map(num).join(', ') + ' or ' + num(a[a.length - 1]); }
 var COLD = ['Oslo', 'Harbin', 'Helsinki', 'Sapporo', 'Winnipeg', 'Astana', 'Nuuk', 'Tallinn', 'Reykjavik', 'Ulaanbaatar', 'Ushuaia', 'Yakutsk'];
@@ -308,7 +309,7 @@ real: function (r, l) {
 },
 qs: [
 {c: 'line', l: 1, q: 'Which sentence about zero is true?', a: 'It is greater than every negative number', w: [['It is the smallest number there is', 'Negative numbers are all smaller than zero.'], ['It is a negative number', 'Zero is not negative and not positive.'], ['It is less than ' + M + '1', M + '1 is to the left of zero, so it is smaller.']], x: 'Zero is to the right of every negative number on the number line.'},
-{c: 'line', l: 2, q: 'Diego says, "' + M + '9 is greater than ' + M + '4 because 9 is greater than 4." What is wrong?', a: M + '9 is further below zero, so it is less', w: [['Nothing. Diego is right', 'Try temperatures: ' + M + '9\u00a0°C is colder than ' + M + '4\u00a0°C.'], ['The two numbers are equal', 'They are at two different places on the number line.'], ['You can never compare negative numbers', 'You can. The one further to the right is greater.']], x: 'On the number line, ' + M + '9 is to the left of ' + M + '4.'},
+{c: 'line', l: 2, q: 'Diego says, “' + M + '9 is greater than ' + M + '4 because 9 is greater than 4.” What is wrong?', a: M + '9 is further below zero, so it is less', w: [['Nothing. Diego is right', 'Try temperatures: ' + M + '9\u00a0°C is colder than ' + M + '4\u00a0°C.'], ['The two numbers are equal', 'They are at two different places on the number line.'], ['You can never compare negative numbers', 'You can. The one further to the right is greater.']], x: 'On the number line, ' + M + '9 is to the left of ' + M + '4.'},
 {c: 'line', l: 3, q: 'A number n is negative. Which one is always positive?', a: 'The opposite of n', w: [['n + 5', 'Try n = ' + M + '9. Then n + 5 is ' + M + '4.'], ['Double n', 'Double a negative number is still negative.'], ['Half of n', 'Half of a negative number is still negative.']], x: 'The opposite is the same distance from zero on the positive side.'},
 {c: 'addsub', l: 1, q: 'You start at ' + M + '5 and add a positive number. What must happen?', a: 'You move right on the number line', w: [['You move left on the number line', 'Left is the direction for taking away a positive number.'], ['You end above zero', 'Not always. ' + M + '5 + 2 is still below zero.'], ['You stay at ' + M + '5', 'You only stay if you add 0.']], x: 'Adding a positive number always moves right.'},
 {c: 'addsub', l: 2, q: 'Hana writes ' + M + '3 ' + M + ' 4 = 7 and says, “Two minuses make a plus.” What is wrong?', a: 'Taking 4 from ' + M + '3 goes further down', w: [['Nothing. The answer is 7', 'Start at ' + M + '3 and go down 4. You cannot end above zero.'], ['The answer should be 1', 'That is ' + M + '3 + 4. The question takes 4 away.'], ['The answer should be ' + M + '1', 'That is 3 ' + M + ' 4. The question starts at ' + M + '3.']], x: M + '3 ' + M + ' 4 = ' + M + '7. “Two minuses” only helps when you take away a negative number.'},

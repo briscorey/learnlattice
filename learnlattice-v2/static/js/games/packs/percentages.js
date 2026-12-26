@@ -39,7 +39,14 @@ function how(p, n) {
   return '1% is ' + num(n / 100) + ', so ' + p + '% is ' + num(n / 100) + ' × ' + p + ' = ' + num(p * n / 100) + '.';
 }
 
-LLG.pack({id: 'percentages', name: 'Percentages', subject: 'maths', grades: '6 to 9',
+/* a fraction keeps its minus sign, whole number, brackets and full stop: no new line between them */
+function keep(p) {
+  var fr = '<span class="llg-fr"><span>(?:(?!</span>).)*</span><span>(?:(?!</span>).)*</span></span>', re = new RegExp('[\u2212\\d(]+' + fr + '[.,?;:)!%]*|' + fr + '[.,?;:)!%]+', 'g');
+  function fix(s) { return s && typeof s === 'string' ? s.replace(re, '<span style="white-space:nowrap">$&</span>') : s; }
+  function all(q) { if (q) { q.q = fix(q.q); q.a = fix(q.a); q.x = fix(q.x); q.w = q.w.map(function (c) { return [fix(c[0]), fix(c[1])]; }); } return q; }
+  p.qs = p.qs.map(all); Object.keys(p.gen).forEach(function (k) { var f = p.gen[k]; p.gen[k] = function (r, l) { return all(f(r, l)); }; }); return p;
+}
+keep(LLG.pack({id: 'percentages', name: 'Percentages', subject: 'maths', grades: '6 to 9',
 cats: [{id: 'of', name: 'Percentage of an amount'}, {id: 'convert', name: 'Converting'}, {id: 'up', name: 'Percentage increase'}, {id: 'down', name: 'Percentage decrease'}, {id: 'express', name: 'Write as a percentage'}],
 gen: {
 of: function (r, l) {
@@ -173,5 +180,5 @@ words: [
 {t: 'whole', d: 'All of something: 100%.', no: ['all', 'one', 'hundred', 'full']},
 {t: 'out of', d: 'These two words link a part to its total: 68 ... 80 is 68/80.', no: ['total', 'score', 'test', 'divide']},
 {t: 'deposit', d: 'Money you put in a bank, or the first part of a payment.', no: ['bank', 'money', 'pay', 'first']}
-]});
+]}));
 })();

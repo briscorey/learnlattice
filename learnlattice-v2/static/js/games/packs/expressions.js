@@ -9,7 +9,7 @@ function maths(s) {
     return b !== undefined ? L.frac(maths(a), maths(b)) : p ? '<sup>' + maths(p) + '</sup>' : v ? L.v(v).replace(/(<\/?)i\b/g, '$1em') : op ? '&nbsp;' + (op === '-' ? L.MINUS : op) + '&nbsp;' : t === ', ' ? ',&nbsp;' : t === '<' ? '&lt;' : t === '>' ? '&gt;' : L.MINUS;
   });
 }
-function m(s) { return String(s).replace(/ ([-+]) -(\d+)/g, ' $1 (-$2)').replace(/\[([^\]]*)\]/g, function (t, a) { return maths(a); }).replace(/(^|[\s(=])-(?=\d)/g, '$1' + L.MINUS).replace(/ - /g, ' ' + L.MINUS + ' '); }
+function m(s) { return String(s).replace(/ ([-+]) -(\d+)/g, ' $1 (-$2)').replace(/\[([^\]]*)\]/g, function (t, a) { var h = maths(a); return a.length < 17 ? h.replace(/ = /g, '&nbsp;=&nbsp;') : h; }).replace(/(^|[\s(=])-(?=\d)/g, '$1' + L.MINUS).replace(/ - /g, ' ' + L.MINUS + ' '); }
 /* T([[3,'a'],[-1,'b'],[5,'']]) -> 3a - b + 5    P([1,-5,6]) -> x^2 - 5x + 6    F(6,-4) -> -{3|2} */
 function T(ts) { var s = ''; ts.forEach(function (t) { var c = t[0], k = Math.abs(c); if (c) s += (s ? (c < 0 ? ' - ' : ' + ') : c < 0 ? '-' : '') + (k === 1 && t[1] ? '' : k) + (t[1] || ''); }); return s || '0'; }
 function P(c, x) { var d = c.length - 1; x = x || 'x'; return T(c.map(function (k, i) { return [k, i === d ? '' : d - i === 1 ? x : x + '^' + (d - i)]; })); }
@@ -160,7 +160,14 @@ function formulas(r, l) {
   ])();
 }
 
-L.pack({id: 'expressions', name: 'Algebraic expressions', subject: 'maths', grades: '6 to 9',
+/* a fraction keeps its minus sign, whole number, brackets and full stop: no new line between them */
+function keep(p) {
+  var fr = '<span class="llg-fr"><span>(?:(?!</span>).)*</span><span>(?:(?!</span>).)*</span></span>', re = new RegExp('[\u2212\\d(]+' + fr + '[.,?;:)!%]*|' + fr + '[.,?;:)!%]+', 'g');
+  function fix(s) { return s && typeof s === 'string' ? s.replace(re, '<span style="white-space:nowrap">$&</span>') : s; }
+  function all(q) { if (q) { q.q = fix(q.q); q.a = fix(q.a); q.x = fix(q.x); q.w = q.w.map(function (c) { return [fix(c[0]), fix(c[1])]; }); } return q; }
+  p.qs = p.qs.map(all); Object.keys(p.gen).forEach(function (k) { var f = p.gen[k]; p.gen[k] = function (r, l) { return all(f(r, l)); }; }); return p;
+}
+keep(L.pack({id: 'expressions', name: 'Algebraic expressions', subject: 'maths', grades: '6 to 9',
 cats: [{id: 'write', name: 'Writing expressions'}, {id: 'simplify', name: 'Simplifying'}, {id: 'sub', name: 'Substituting'}, {id: 'powers', name: 'Powers'}, {id: 'formulas', name: 'Formulas'}],
 gen: {write: writing, simplify: simplify, sub: substitute, powers: powers, formulas: formulas},
 qs: [
@@ -205,5 +212,5 @@ words: [
 ['algebra', 'Maths that uses letters to stand for numbers.', 'letters|x|maths|equation'],
 ['product', 'The answer when you multiply.', 'multiply|times|answer|shop'],
 ['sum', 'The answer when you add.', 'add|plus|total|answer']
-].map(word)});
+].map(word)}));
 })();

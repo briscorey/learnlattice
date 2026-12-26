@@ -245,6 +245,7 @@ function mount(box) {
       stop(); ov.hidden = true; bar.classList.remove('is-start'); bPause.hidden = bHome.hidden = bHelp.hidden = false; box.classList.add('is-play'); size();
       var r = stage.getBoundingClientRect(); wide = r.width / r.height > 1; size();
       g = root.__llg = session(); size();
+      fit.style.pointerEvents = 'none'; setTimeout(function () { fit.style.pointerEvents = ''; }, 380); // the second click of a double click on Play
       def.start(g);
       if (set.mins && def.timed) g.timer(set.mins * 60, function () { if (def.timeUp) def.timeUp(g); else g.end({title: 'Time is up'}); });
     });

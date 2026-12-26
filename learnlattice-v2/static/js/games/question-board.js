@@ -13,7 +13,7 @@ var NEEDS = /\bwhich (?!(is|are|has|part|layer|planet|star|force|tool|particle|w
 function tags(q) { return q.opts.some(function (o) { return /\b[A-D]\b/.test(L.text(o.t)); }) ? '1234' : 'ABCD'; }
 
 /* a pair of coordinates, or a fraction and the full stop after it, never breaks over two lines */
-function nb(s) { return String(s).replace(/\(([^()<>]{1,7}), ([^()<>]{1,7})\)/g, '($1,&nbsp;$2)').replace(/(<span class="llg-fr">.*?<\/span><\/span>|<span style="display:inline-flex.*?\)<\/span><\/span>)([.,?!;:])/g, '<span style="white-space:nowrap">$1$2</span>'); }
+function nb(s) { return String(s).replace(/\(([^()<>]{1,7}), ([^()<>]{1,7})\)/g, '($1,&nbsp;$2)').replace(/(<span class="llg-fr">.*?<\/span><\/span>|<span style="display:inline-flex.*?\)<\/span><\/span>)((?:<(em|i) class="llg-v">[^<]*<\/\3>)?[.,?!;:]?)/g, function (m, a, b) { return b ? '<span style="white-space:nowrap">' + m + '</span>' : m; }); }
 function start(g) {
   var W = g.W, H = g.H, wide = g.wide, T = g.teams, N = T.length, cats = g.pack.cats, turn = 0, hist = [], fresh = 0, S = {m: 'board'}, sand = null, r = g.rng,
     B = wide ? {x: 22, y: 10, w: 962, h: 436} : {x: 8, y: 6, w: 404, h: 384}, C = wide ? {x: 1000, y: 10, w: 184, h: 436} : {x: 8, y: 396, w: 404, h: 50};

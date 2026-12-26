@@ -202,7 +202,14 @@ function nums(n) { var a = [], i; for (i = 1; i <= n; i++) a.push(i); return ban
 function letters(w) { var a = w.split(''); return band(pic('Letter cards', row(a, Math.min(38, 300 / a.length - 5), 5))); }
 function chart(cs, f, m) { var o = ln([70, 140], [262, 140], 3.5), h = 104 / m; f.forEach(function (v, i) { o += '<rect x="' + (82 + i * 60) + '" y="' + n2(140 - v * h) + '" width="44" height="' + n2(v * h) + '" fill="' + COL[cs[i]] + '" stroke="' + INK + '" stroke-width="3" data-f="' + v + '"/>' + txt(104 + i * 60, 140 - v * h - 12, v) + txt(104 + i * 60, 157, cs[i], ' font-size="15"'); }); return pic('A bar chart of the results', o); }
 
-L.pack({id: 'probability', name: 'Probability', subject: 'maths', grades: '6 to 10',
+/* a fraction keeps its minus sign, whole number, brackets and full stop: no new line between them */
+function keep(p) {
+  var fr = '<span class="llg-fr"><span>(?:(?!</span>).)*</span><span>(?:(?!</span>).)*</span></span>', re = new RegExp('[\u2212\\d(]+' + fr + '[.,?;:)!%]*|' + fr + '[.,?;:)!%]+', 'g');
+  function fix(s) { return s && typeof s === 'string' ? s.replace(re, '<span style="white-space:nowrap">$&</span>') : s; }
+  function all(q) { if (q) { q.q = fix(q.q); q.a = fix(q.a); q.x = fix(q.x); q.w = q.w.map(function (c) { return [fix(c[0]), fix(c[1])]; }); } return q; }
+  p.qs = p.qs.map(all); Object.keys(p.gen).forEach(function (k) { var f = p.gen[k]; p.gen[k] = function (r, l) { return all(f(r, l)); }; }); return p;
+}
+keep(L.pack({id: 'probability', name: 'Probability', subject: 'maths', grades: '6 to 10',
 cats: [{id: 'word', name: 'Words and the scale'}, {id: 'one', name: 'Simple probability'}, {id: 'exp', name: 'Expected results'}, {id: 'two', name: 'Two events'}, {id: 'trial', name: 'Experiments, fairness'}],
 gen: gen,
 qs: [
@@ -245,5 +252,5 @@ words: [
 {t: 'Sample space', d: 'A list or table of all the possible outcomes', no: ['list', 'all', 'table', 'outcomes']},
 {t: 'Independent', d: 'Describes events that do not change each other’s chances', no: ['change', 'depend', 'alone', 'other']},
 {t: 'Estimate', d: 'A careful guess that is close to the real value', no: ['guess', 'about', 'close', 'exact']}
-]});
+]}));
 })();

@@ -9,7 +9,7 @@ function maths(s) {
     return b !== undefined ? L.frac(maths(a), maths(b)) : p ? '<sup>' + maths(p) + '</sup>' : v ? L.v(v).replace(/(<\/?)i\b/g, '$1em') : op ? '&nbsp;' + (op === '-' ? L.MINUS : op) + '&nbsp;' : t === ', ' ? ',&nbsp;' : t === '<' ? '&lt;' : t === '>' ? '&gt;' : L.MINUS;
   });
 }
-function m(s) { return String(s).replace(/ ([-+]) -(\d+)/g, ' $1 (-$2)').replace(/\[([^\]]*)\]/g, function (t, a) { return maths(a); }).replace(/(^|[\s(=])-(?=\d)/g, '$1' + L.MINUS).replace(/ - /g, ' ' + L.MINUS + ' '); }
+function m(s) { return String(s).replace(/ ([-+]) -(\d+)/g, ' $1 (-$2)').replace(/\[([^\]]*)\]/g, function (t, a) { var h = maths(a); return a.length < 17 ? h.replace(/ = /g, '&nbsp;=&nbsp;') : h; }).replace(/(^|[\s(=])-(?=\d)/g, '$1' + L.MINUS).replace(/ - /g, ' ' + L.MINUS + ' '); }
 /* T([[3,'a'],[-1,'b'],[5,'']]) -> 3a - b + 5    P([1,-5,6]) -> x^2 - 5x + 6    F(6,-4) -> -{3|2} */
 function T(ts) { var s = ''; ts.forEach(function (t) { var c = t[0], k = Math.abs(c); if (c) s += (s ? (c < 0 ? ' - ' : ' + ') : c < 0 ? '-' : '') + (k === 1 && t[1] ? '' : k) + (t[1] || ''); }); return s || '0'; }
 function P(c, x) { var d = c.length - 1; x = x || 'x'; return T(c.map(function (k, i) { return [k, i === d ? '' : d - i === 1 ? x : x + '^' + (d - i)]; })); }

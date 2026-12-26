@@ -124,7 +124,7 @@ function land(b, W, gy) {
 }
 
 /* a pair of coordinates, or a fraction and the full stop after it, never breaks over two lines */
-function nb(s) { return String(s).replace(/\(([^()<>]{1,7}), ([^()<>]{1,7})\)/g, '($1,&nbsp;$2)').replace(/(<span class="llg-fr">.*?<\/span><\/span>|<span style="display:inline-flex.*?\)<\/span><\/span>)([.,?!;:])/g, '<span style="white-space:nowrap">$1$2</span>'); }
+function nb(s) { return String(s).replace(/\(([^()<>]{1,7}), ([^()<>]{1,7})\)/g, '($1,&nbsp;$2)').replace(/(<span class="llg-fr">.*?<\/span><\/span>|<span style="display:inline-flex.*?\)<\/span><\/span>)((?:<(em|i) class="llg-v">[^<]*<\/\3>)?[.,?!;:]?)/g, function (m, a, b) { return b ? '<span style="white-space:nowrap">' + m + '</span>' : m; }); }
 function start(g) {
   var W = g.W, wide = g.wide, r = g.rng, S = {m: 'pick'}, busy = false, b, hp, max = HP[g.level] || 180, hearts = HEARTS, power = 0, keys = 1, fresh = 0, used = {}, on = {}, asked = 0, right = 0, back = [], q, sel = -1, wind = false, fixed = 0, bad = false;
   var CX = wide ? 960 : 296, CY = wide ? 260 : 150, KX = wide ? 170 : 86, KY = wide ? 520 : 222, sv = g.svg(''), el = {}, TALK = ['Think first. Then tell your partner your answer and why.', 'Which answer is surely wrong? Tell your partner why.', 'Explain your choice in your own words.', 'Do you both agree? If not, who has the better reason?'];

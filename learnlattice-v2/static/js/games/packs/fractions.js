@@ -32,7 +32,14 @@ function val(z) { return z[0] / z[1]; }
 function orF(v) { return v.slice(0, -1).map(function (z) { return fr(z); }).join(', ') + ' or ' + fr(v[v.length - 1]); }
 function gbp(v) { return '£' + v; }
 
-LLG.pack({id: 'fractions', name: 'Fractions', subject: 'maths', grades: '6 to 8',
+/* a fraction keeps its minus sign, whole number, brackets, unit and full stop: no new line between them */
+function keep(p) {
+  var fr = '<span class="llg-fr"><span>(?:(?!</span>).)*</span><span>(?:(?!</span>).)*</span></span>', re = new RegExp('[\u2212\\d(]+' + fr + '(?:\u00a0[a-zA-Z²]+)?[.,?;:)!%]*|' + fr + '(?:\u00a0[a-zA-Z²]+[.,?;:)!%]*|[.,?;:)!%]+)', 'g');
+  function fix(s) { return s && typeof s === 'string' ? s.replace(re, '<span style="white-space:nowrap">$&</span>') : s; }
+  function all(q) { if (q) { q.q = fix(q.q); q.a = fix(q.a); q.x = fix(q.x); q.w = q.w.map(function (c) { return [fix(c[0]), fix(c[1])]; }); } return q; }
+  p.qs = p.qs.map(all); Object.keys(p.gen).forEach(function (k) { var f = p.gen[k]; p.gen[k] = function (r, l) { return all(f(r, l)); }; }); return p;
+}
+keep(LLG.pack({id: 'fractions', name: 'Fractions', subject: 'maths', grades: '6 to 8',
 cats: [{id: 'equiv', name: 'Equivalent and ordering'}, {id: 'addsub', name: 'Adding and subtracting'}, {id: 'mul', name: 'Multiplying'}, {id: 'div', name: 'Dividing'}, {id: 'of', name: 'Fractions of amounts'}],
 gen: {
 equiv: function (r, l) {
@@ -173,5 +180,5 @@ words: [
 {t: 'remainder', d: 'What is left over when you divide.', no: ['left', 'over', 'divide', 'rest']},
 {t: 'fraction', d: 'A part of a whole, written with a top and a bottom number, like 3/4.', no: ['part', 'top', 'bottom', 'half']},
 {t: 'tenth', d: 'One of ten equal parts. It is the first place after the decimal point.', no: ['ten', 'decimal', 'point', 'one']}
-]});
+]}));
 })();

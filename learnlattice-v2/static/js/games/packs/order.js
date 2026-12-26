@@ -25,7 +25,14 @@ function eq(q, a, c, x) { return mk(q, a, c, x); }   /* options are calculations
 /* the value of a calculation written with + − × ÷ and brackets */
 function val(e) { return Function('return (' + e.replace(/<sup>(\d)<\/sup>/g, '**$1').replace(/\u2212/g, '-').replace(/×/g, '*').replace(/÷/g, '/') + ')')(); }
 
-LLG.pack({id: 'order', name: 'Order of operations', subject: 'maths', grades: '6 to 8',
+/* a fraction keeps its minus sign, whole number, brackets and full stop: no new line between them */
+function keep(p) {
+  var fr = '<span class="llg-fr"><span>(?:(?!</span>).)*</span><span>(?:(?!</span>).)*</span></span>', re = new RegExp('[\u2212\\d(]+' + fr + '[.,?;:)!%]*|' + fr + '[.,?;:)!%]+', 'g');
+  function fix(s) { return s && typeof s === 'string' ? s.replace(re, '<span style="white-space:nowrap">$&</span>') : s; }
+  function all(q) { if (q) { q.q = fix(q.q); q.a = fix(q.a); q.x = fix(q.x); q.w = q.w.map(function (c) { return [fix(c[0]), fix(c[1])]; }); } return q; }
+  p.qs = p.qs.map(all); Object.keys(p.gen).forEach(function (k) { var f = p.gen[k]; p.gen[k] = function (r, l) { return all(f(r, l)); }; }); return p;
+}
+keep(LLG.pack({id: 'order', name: 'Order of operations', subject: 'maths', grades: '6 to 8',
 cats: [{id: 'first', name: 'What comes first?'}, {id: 'four', name: 'The four operations'}, {id: 'brackets', name: 'Brackets'}, {id: 'powers', name: 'Powers and roots'}, {id: 'insert', name: 'Placing brackets'}],
 gen: {
 first: function (r, l) {
@@ -172,7 +179,7 @@ insert: function (r, l) {
       return eq('Which one is equal to ' + t + '?', '(' + a + ' + ' + b + ') × ' + c, [[a + ' + ' + b + ' × ' + c, 'Multiply first: this is ' + (a + b * c) + '.'], [a + ' + (' + b + ' × ' + c + ')', 'This is ' + (a + b * c) + '. The brackets are around the wrong part.'], ['(' + a + ' × ' + c + ') + ' + b, 'This is ' + (a * c + b) + '. The ' + b + ' is not multiplied.']], a + ' + ' + b + ' = ' + (a + b) + ', then ' + (a + b) + ' × ' + c + ' = ' + t + '.');
     },
     function () {
-      var T = r.pick([['cinema ticket', 'popcorn', 'friends'], ['train ticket', 'lunch', 'students'], ['shirt', 'cap', 'players'], ['bowl of rice', 'tea', 'people'], ['swim', 'locker', 'children']]); a = r.int(5, 12); b = r.int(2, 4); c = r.int(3, 9);
+      var T = r.pick([['cinema ticket', 'box of popcorn', 'friends'], ['train ticket', 'lunch', 'students'], ['shirt', 'cap', 'players'], ['bowl of rice', 'tea', 'people'], ['swim', 'locker', 'children']]); a = r.int(5, 12); b = r.int(2, 4); c = r.int(3, 9);
       return eq('For one person, a ' + T[0] + ' costs £' + a + ' and a ' + T[1] + ' costs £' + b + '. Which one gives the cost for ' + c + ' ' + T[2] + '?', '(' + a + ' + ' + b + ') × ' + c, [[a + ' + ' + b + ' × ' + c, 'This pays for one ' + T[0] + ' only.'], [a + ' × ' + c + ' + ' + b, 'This pays for one ' + T[1] + ' only.'], ['(' + a + ' + ' + b + ') + ' + c, c + ' is the number of ' + T[2] + ', not a price.']], 'Add the cost for one person, then multiply by ' + c + '.');
     }
   ], [
@@ -235,5 +242,5 @@ words: [
 {t: 'inverse', d: 'The operation that undoes another one, as ÷ undoes ×.', no: ['opposite', 'undo', 'backwards', 'reverse']},
 {t: 'fraction line', d: 'The bar between top and bottom. It means divide, and works like brackets.', no: ['divide', 'top', 'bottom', 'bar']},
 {t: 'nested', d: 'One pair of brackets inside another pair.', no: ['inside', 'bird', 'brackets', 'pair']}
-]});
+]}));
 })();

@@ -28,7 +28,7 @@ related:
   - title: "Probability interactive"
     url: "/interactives/probability.html"
     note: "Interactive: spin, roll and compare with theory"
-  - title: "Snail Derby game"
+  - title: "Snail Race game"
     url: "/resources/probability-lab-game/"
     note: "Run thousands of trials: experimental against theoretical"
   - title: "Is This Game Fair?"

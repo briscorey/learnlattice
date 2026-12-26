@@ -71,7 +71,7 @@ maths:
     t: "Probability"
     icon: dice
     next:
-      - {t: "Snail Derby game", u: /resources/probability-lab-game/}
+      - {t: "Snail Race game", u: /resources/probability-lab-game/}
       - {t: "Is This Die Cheating?", u: /resources/is-this-die-cheating-probability-investigation/}
 science:
   - k: cells

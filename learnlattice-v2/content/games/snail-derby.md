@@ -1,7 +1,7 @@
 ---
 home: "/resources/probability-lab-game/"
 build: {render: never, list: always}
-title: "Probability Game: Snail Derby"
+title: "Probability Game: Snail Race"
 seo_title: "Probability Game: Dice, Spinners, Trees (Grades 6–9)"
 description: "Snails race on dice, spinners and bags. Students choose the best chance and prove it before the race. Good choices score, not luck."
 seo_description: "A free probability game with snail races. Prove the best chance first, then test it hundreds of times. Dice, spinners, bags and trees. No login."
@@ -9,7 +9,7 @@ date: 2026-12-26
 weight: 38
 game: snail-derby
 mode: topic
-name: "Snail Derby"
+name: "Snail Race"
 line: "Choose the snail with the best chance, then watch the race."
 subject: maths
 topic_id: probability

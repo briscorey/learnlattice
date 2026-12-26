@@ -404,7 +404,7 @@ function start(g) {
   g.bot = function (wrong) {
     if (phase === 'setup') { begin(g.level === 'silver' ? 1 : g.level === 'gold' ? 2 : 0); return true; }
     if (phase === 'wave') { advance(2.4); return true; } if (phase !== 'build') return false;
-    if (wrong) { choose('arch'); tap(lay.end[0], lay.end[1] + 1); return true; }
+    if (wrong) { choose('arch'); tap(lay.end[0], Math.ceil(lay.end[1])); return true; }
     var a = S.plan(rb); if (!a) launch(); else if (a.k) { pick = a.k; tap(a.c, a.r); } else if (a.up.lv === 2) { sel = a.up; power(a.up); } else { sel = a.up; act('up'); } return true;
   };
 }

@@ -25,7 +25,7 @@ var ART = {
 function fish(c) { return '<g ' + S4 + ' stroke-width="3">' + P('M14 0L30-11 28 11z', c) + P('M-22 0Q-6-17 16 0-6 17-22 0z', c) + '<circle cx="-11" cy="-3" r="2.2" fill="' + INK + '" stroke="none"/></g>'; }
 
 /* a pair of coordinates, or a fraction and the full stop after it, never breaks over two lines */
-function nb(s) { return String(s).replace(/\(([^()<>]{1,7}), ([^()<>]{1,7})\)/g, '($1,&nbsp;$2)').replace(/(<span class="llg-fr">.*?<\/span><\/span>|<span style="display:inline-flex.*?\)<\/span><\/span>)([.,?!;:])/g, '<span style="white-space:nowrap">$1$2</span>'); }
+function nb(s) { return String(s).replace(/\(([^()<>]{1,7}), ([^()<>]{1,7})\)/g, '($1,&nbsp;$2)').replace(/(<span class="llg-fr">.*?<\/span><\/span>|<span style="display:inline-flex.*?\)<\/span><\/span>)((?:<(em|i) class="llg-v">[^<]*<\/\3>)?[.,?!;:]?)/g, function (m, a, b) { return b ? '<span style="white-space:nowrap">' + m + '</span>' : m; }); }
 function start(g) {
   var W = g.W, H = g.H, wide = g.wide, R = wide ? 66 : 47, dx = R * 1.732, step = R * 1.5 + (wide ? 2 : 1), x0 = W / 2 - 2 * dx, y0 = wide ? 86 : 54, cells = [], turn = 0, busy = false, taken = 0, T = g.teams, N = T.length, cats = g.pack.cats, hist = [], best = [], sure = 0, i;
   ROWS.forEach(function (n, r) { for (var i = 0; i < n; i++) cells.push({r: r, i: i, x: x0 + (n === 4 ? dx / 2 : 0) + i * dx, y: y0 + r * step, own: -1}); });

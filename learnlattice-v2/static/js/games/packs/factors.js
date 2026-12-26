@@ -33,7 +33,14 @@ function ord(n) { return n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && 
 function clock(m) { var h = Math.floor(m / 60) % 24, k = Math.round(m % 60); return (h < 10 ? '0' : '') + h + ':' + (k < 10 ? '0' : '') + k; }
 function range(a, b) { for (var v = [], i = a; i <= b; i++) v.push(i); return v; }
 
-LLG.pack({id: 'factors', name: 'Factors and multiples', subject: 'maths', grades: '6 to 8',
+/* a fraction keeps its minus sign, whole number, brackets and full stop: no new line between them */
+function keep(p) {
+  var fr = '<span class="llg-fr"><span>(?:(?!</span>).)*</span><span>(?:(?!</span>).)*</span></span>', re = new RegExp('[\u2212\\d(]+' + fr + '[.,?;:)!%]*|' + fr + '[.,?;:)!%]+', 'g');
+  function fix(s) { return s && typeof s === 'string' ? s.replace(re, '<span style="white-space:nowrap">$&</span>') : s; }
+  function all(q) { if (q) { q.q = fix(q.q); q.a = fix(q.a); q.x = fix(q.x); q.w = q.w.map(function (c) { return [fix(c[0]), fix(c[1])]; }); } return q; }
+  p.qs = p.qs.map(all); Object.keys(p.gen).forEach(function (k) { var f = p.gen[k]; p.gen[k] = function (r, l) { return all(f(r, l)); }; }); return p;
+}
+keep(LLG.pack({id: 'factors', name: 'Factors and multiples', subject: 'maths', grades: '6 to 8',
 cats: [{id: 'fm', name: 'Factors and multiples'}, {id: 'primes', name: 'Prime numbers'}, {id: 'hcf', name: 'Highest common factor'}, {id: 'lcm', name: 'Lowest common multiple'}, {id: 'pf', name: 'Prime factors'}],
 gen: {
 fm: function (r, l) {
@@ -262,5 +269,5 @@ words: [
 {t: 'digit', d: 'One of the ten symbols 0 to 9. The number 472 has three.', no: ['number', 'finger', 'symbol', 'figure']},
 {t: 'factor pair', d: 'Two numbers that multiply to make a number: 3 and 8 for 24.', no: ['two', 'multiply', 'together', 'times']},
 {t: 'index form', d: 'A short way to write repeated multiplying with powers: 2³ × 5.', no: ['power', 'small', 'short', 'repeat']}
-]});
+]}));
 })();

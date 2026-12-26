@@ -45,7 +45,7 @@ hints:
   - "Count how many times each face came up. A fair die should give about 10 of each in 60 rolls. How far off is each face?"
   - "Add up how far each face is from 10, ignoring signs. That total distance is one number that says how far your die is from perfectly even."
   - "Now look at the simulation table: out of 1,000 fair dice, how many give a total distance at least as big as yours? If it is many, your result is ordinary for a fair die."
-  - "Roll many more times with a spreadsheet: the pattern becomes much clearer with more rolls. The Snail Derby game shows the same idea with races."
+  - "Roll many more times with a spreadsheet: the pattern becomes much clearer with more rolls. The Snail Race game shows the same idea with races."
 
 reasoning_branch: "Reasoning with data"
 handout_url: "/handouts/probability-die.html"

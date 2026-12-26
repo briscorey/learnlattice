@@ -1,7 +1,7 @@
 ---
 layout: llgame
 play: snail-derby
-title: "Probability Game: Snail Derby (Grades 6–9)"
+title: "Probability Game: Snail Race (Grades 6–9)"
 date: 2026-01-22
 lastmod: 2026-12-26
 description: Snails race on dice, spinners and bags. Students choose the best chance and prove it before the race. Good choices score, not luck.

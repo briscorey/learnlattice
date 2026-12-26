@@ -9,7 +9,7 @@ function maths(s) {
     return b !== undefined ? L.frac(maths(a), maths(b)) : p ? '<sup>' + maths(p) + '</sup>' : v ? L.v(v).replace(/(<\/?)i\b/g, '$1em') : op ? '&nbsp;' + (op === '-' ? L.MINUS : op) + '&nbsp;' : t === ', ' ? ',&nbsp;' : t === '<' ? '&lt;' : t === '>' ? '&gt;' : L.MINUS;
   });
 }
-function m(s) { return String(s).replace(/ ([-+]) -(\d+)/g, ' $1 (-$2)').replace(/\[([^\]]*)\]/g, function (t, a) { return maths(a); }).replace(/(^|[\s(=])-(?=\d)/g, '$1' + L.MINUS).replace(/ - /g, ' ' + L.MINUS + ' '); }
+function m(s) { return String(s).replace(/ ([-+]) -(\d+)/g, ' $1 (-$2)').replace(/\[([^\]]*)\]/g, function (t, a) { var h = maths(a); return a.length < 17 ? h.replace(/ = /g, '&nbsp;=&nbsp;') : h; }).replace(/(^|[\s(=])-(?=\d)/g, '$1' + L.MINUS).replace(/ - /g, ' ' + L.MINUS + ' '); }
 /* T([[3,'a'],[-1,'b'],[5,'']]) -> 3a - b + 5    P([1,-5,6]) -> x^2 - 5x + 6    F(6,-4) -> -{3|2} */
 function T(ts) { var s = ''; ts.forEach(function (t) { var c = t[0], k = Math.abs(c); if (c) s += (s ? (c < 0 ? ' - ' : ' + ') : c < 0 ? '-' : '') + (k === 1 && t[1] ? '' : k) + (t[1] || ''); }); return s || '0'; }
 function P(c, x) { var d = c.length - 1; x = x || 'x'; return T(c.map(function (k, i) { return [k, i === d ? '' : d - i === 1 ? x : x + '^' + (d - i)]; })); }
@@ -118,14 +118,14 @@ var KINDS = [
   {what: 'chairs', name: 'tables pushed together', f: [0, 2, 2], each: 'Each new table adds 2 chairs. The 2 ends stay.', w: function (n) { return n * 1.4 + 1.6; }, h: 3, d: function (n) { var s = '', i, c = function (x, y) { return '<circle class="c" cx="' + x * U + '" cy="' + y * U + '" r="7" fill="' + TN.orange.wash + '" stroke="#1F2A2E" stroke-width="2.5"/>'; }; for (i = 0; i < n; i++) s += '<rect x="' + (.8 + 1.4 * i) * U + '" y="' + .8 * U + '" width="' + 1.4 * U + '" height="' + 1.4 * U + '" fill="' + TN.brown.wash + '" stroke="#1F2A2E" stroke-width="2.5"/>' + c(1.5 + 1.4 * i, .4) + c(1.5 + 1.4 * i, 2.6); return s + c(.4, 1.5) + c(1.2 + 1.4 * n, 1.5); }}
 ];
 var QUAD = [
-  {what: 'tiles', name: 'growing squares', f: [1, 0, 0], t: '[n^2]', each: 'Pattern [n] has [n] rows of [n] tiles.', w: function (n) { return n; }, h: function (n) { return n; }, d: function (n) { var s = '', i, j; for (i = 0; i < n; i++) for (j = 0; j < n; j++) s += tile(i, j, 'teal'); return s; }},
-  {what: 'tiles', name: 'growing rectangles', f: [1, 1, 0], t: '[n(n + 1)]', each: 'Pattern [n] has [n] rows of [n + 1] tiles.', w: function (n) { return n + 1; }, h: function (n) { return n; }, d: function (n) { var s = '', i, j; for (i = 0; i <= n; i++) for (j = 0; j < n; j++) s += tile(i, j, 'purple'); return s; }},
-  {what: 'tiles', name: 'squares with 1 extra tile', f: [1, 0, 1], t: '[n^2 + 1]', each: 'Pattern [n] is a square with [n] rows of [n] tiles, plus 1.', w: function (n) { return n + 1; }, h: function (n) { return n; }, d: function (n) { var s = tile(n, n - 1, 'yellow'), i, j; for (i = 0; i < n; i++) for (j = 0; j < n; j++) s += tile(i, j, 'blue'); return s; }}
+  {what: 'tiles', name: 'growing squares', f: [1, 0, 0], t: '[n^2]', each: 'Pattern&nbsp;[n] has [n] rows of [n] tiles.', w: function (n) { return n; }, h: function (n) { return n; }, d: function (n) { var s = '', i, j; for (i = 0; i < n; i++) for (j = 0; j < n; j++) s += tile(i, j, 'teal'); return s; }},
+  {what: 'tiles', name: 'growing rectangles', f: [1, 1, 0], t: '[n(n + 1)]', each: 'Pattern&nbsp;[n] has [n] rows of [n + 1] tiles.', w: function (n) { return n + 1; }, h: function (n) { return n; }, d: function (n) { var s = '', i, j; for (i = 0; i <= n; i++) for (j = 0; j < n; j++) s += tile(i, j, 'purple'); return s; }},
+  {what: 'tiles', name: 'squares with 1 extra tile', f: [1, 0, 1], t: '[n^2 + 1]', each: 'Pattern&nbsp;[n] is a square with [n] rows of [n] tiles, plus 1.', w: function (n) { return n + 1; }, h: function (n) { return n; }, d: function (n) { var s = tile(n, n - 1, 'yellow'), i, j; for (i = 0; i < n; i++) for (j = 0; j < n; j++) s += tile(i, j, 'blue'); return s; }}
 ];
 function count(K, n) { return K.f[0] * n * n + K.f[1] * n + K.f[2]; }
 function draw(K) {
   function hh(n) { return typeof K.h === 'function' ? K.h(n) : K.h; }
-  var x = 14, H = hh(3) * U, s = '', n, k = Math.min(1.9, 168 / (H + 38)), fs = Math.round(170 / k) / 10; for (n = 1; n <= 3; n++) { var w = Math.max(K.w(n) * U, 62); s += '<g transform="translate(' + (x + (w - K.w(n) * U) / 2) + ' ' + (8 + H - hh(n) * U) + ')" class="p' + n + '" fill="none">' + K.d(n) + '</g><text x="' + (x + w / 2) + '" y="' + (H + 15 + fs) + '" text-anchor="middle" font-size="' + fs + '" font-weight="700" fill="#1F2A2E">Pattern ' + n + '</text>'; x += w + 30; }
+  var x = 14, H = hh(3) * U, s = '', n, k = Math.min(1.9, 168 / (H + 38)), W = 72, fs; for (n = 1; n <= 3; n++) W += Math.max(K.w(n) * U, 62); fs = Math.round(10 * Math.max(17 / k, 11.5 * W / 300)) / 10; /* a phone gives the picture about 300 px */ for (n = 1; n <= 3; n++) { var w = Math.max(K.w(n) * U, 62); s += '<g transform="translate(' + (x + (w - K.w(n) * U) / 2) + ' ' + (8 + H - hh(n) * U) + ')" class="p' + n + '" fill="none">' + K.d(n) + '</g><text x="' + (x + w / 2) + '" y="' + (H + 15 + fs) + '" text-anchor="middle" font-size="' + fs + '" font-weight="700" fill="#1F2A2E">Pattern ' + n + '</text>'; x += w + 30; }
   return '<svg viewBox="0 0 ' + (x - 16) + ' ' + (H + 38) + '" width="' + Math.round((x - 16) * k) + '" height="' + Math.round((H + 38) * k) + '" style="height:auto" role="img" aria-label="Patterns 1, 2 and 3: ' + K.name + '">' + s + '</svg>';
 }
 function pattern(r, l) {
@@ -136,15 +136,15 @@ function pattern(r, l) {
     function () { var u = r.int(3, 8), f = u + r.int(1, 6), k = r.int(4, 6); return made('Pattern 1 has ' + f + ' beads. Each new pattern has ' + u + ' more beads. How many beads are in Pattern ' + k + '?', String(f + (k - 1) * u), [[String(f + k * u), 'From Pattern 1 there are ' + (k - 1) + ' steps, not ' + k + '.'], [String(k * u), 'Do not forget that Pattern 1 has ' + f + '.'], [String(f + u), 'That is Pattern 2.']].concat(near(f + (k - 1) * u)), f + ' + ' + (k - 1) + ' × ' + u + ' = ' + (f + (k - 1) * u) + '.'); }
   ])();
   if (l === 2) return r.pick([
-    function () { return made('Which rule gives the number of ' + K.what + ' in Pattern [n]? (' + K.name + ')', ex, [[e(first + 'n'), 'With [n = 2] this gives ' + 2 * first + '. Count: there are ' + t[1] + '.'], [e(nn([1, a])), 'The number added each time goes in front of [n].'], [e(nn([a, first])), 'With [n = 1] this gives ' + (a + first) + '. Count: there are ' + first + '.'], [e(nn([a, b + 1])), 'With [n = 1] this gives ' + (first + 1) + '. Count: there are ' + first + '.']], K.each + ' So the rule starts with [' + a + 'n].', draw(K)); },
+    function () { return made('Which rule gives the number of ' + K.what + ' in Pattern&nbsp;[n]? (' + K.name + ')', ex, [[e(first + 'n'), 'With [n = 2] this gives ' + 2 * first + '. Count: there are ' + t[1] + '.'], [e(nn([1, a])), 'The number added each time goes in front of [n].'], [e(nn([a, first])), 'With [n = 1] this gives ' + (a + first) + '. Count: there are ' + first + '.'], [e(nn([a, b + 1])), 'With [n = 1] this gives ' + (first + 1) + '. Count: there are ' + first + '.']], K.each + ' So the rule starts with [' + a + 'n].', draw(K)); },
     function () { n = r.pick([10, 20, 30, 50, 100]); N = count(K, n); return made('How many ' + K.what + ' are in Pattern&nbsp;' + n + '? (' + K.name + ')', String(N), [[String(n * first), 'Pattern ' + n + ' is not ' + n + ' copies of Pattern 1. Parts are shared.'], [String(a * n), 'The rule is ' + ex + '. Do not forget the ' + b + '.'], [String(a * n + first), 'There are ' + (n - 1) + ' steps from Pattern 1, not ' + n + '.']].concat(near(N)), 'The rule is ' + ex + ': ' + a + ' × ' + n + ' + ' + b + ' = ' + N + '.', draw(K)); },
-    function () { var u = r.int(3, 8), f = u + r.int(1, 6); return made('Pattern 1 has ' + f + ' beads, Pattern 2 has ' + (f + u) + ' and Pattern 3 has ' + (f + 2 * u) + '. How many are in Pattern [n]?', e(nn([u, f - u])), [[e(nn([u, f])), 'With [n = 1] this gives ' + (u + f) + ', not ' + f + '.'], [e(nn([1, u])), 'The step ' + u + ' goes in front of [n].'], [e(nn([f, u])), 'The step ' + u + ' goes in front of [n], not the first number.']], 'It goes up by ' + u + ', so start with [' + u + 'n]. Then add ' + (f - u) + '.'); }
+    function () { var u = r.int(3, 8), f = u + r.int(1, 6); return made('Pattern 1 has ' + f + ' beads, Pattern 2 has ' + (f + u) + ' and Pattern 3 has ' + (f + 2 * u) + '. How many are in Pattern&nbsp;[n]?', e(nn([u, f - u])), [[e(nn([u, f])), 'With [n = 1] this gives ' + (u + f) + ', not ' + f + '.'], [e(nn([1, u])), 'The step ' + u + ' goes in front of [n].'], [e(nn([f, u])), 'The step ' + u + ' goes in front of [n], not the first number.']], 'It goes up by ' + u + ', so start with [' + u + 'n]. Then add ' + (f - u) + '.'); }
   ])();
   return r.pick([
     function () { n = r.int(6, 25); N = count(K, n); return made('Which pattern has ' + N + ' ' + K.what + '? (' + K.name + ')', 'Pattern ' + n, [['Pattern ' + (n + 1), 'That one has ' + (N + a) + '.'], ['Pattern ' + (n - 1), 'That one has ' + (N - a) + '.'], [N % a ? 'Pattern ' + (n + 2) : 'Pattern ' + N / a, 'That one has ' + (N % a ? N + 2 * a : count(K, N / a)) + '.'], ['Pattern ' + (n - 2), 'That one has ' + (N - 2 * a) + '.']], 'Solve [' + nn([a, b]) + ' = ' + N + ']: [' + a + 'n = ' + a * n + '], so [n = ' + n + '].', draw(K)); },
     function () { n = r.int(5, 15); var left = r.int(1, a - 1) || 1, T1 = count(K, n) + left; return made('You have ' + T1 + ' ' + K.what + '. Which is the biggest pattern you can make? (' + K.name + ')', 'Pattern ' + n, [['Pattern ' + (n + 1), 'That one needs ' + count(K, n + 1) + '.'], ['Pattern ' + (n - 1), 'You can go one bigger: ' + count(K, n) + ' ' + K.what + '.'], ['Pattern ' + (n + 2), 'That one needs ' + count(K, n + 2) + '.']], 'Pattern ' + n + ' needs ' + count(K, n) + ', so ' + left + (left === 1 ? ' is' : ' are') + ' left over.', draw(K)); },
     function () { K = r.pick(QUAD); n = r.pick([5, 6, 7, 8, 9, 10, 12, 20]); N = count(K, n); var g = count(K, 2) - count(K, 1); return made('The picture shows ' + K.name + '. How many tiles are in Pattern ' + n + '?', String(N), [[String(count(K, 1) + (n - 1) * g), 'The step is not always ' + g + '. It grows.'], [String(2 * n + K.f[2]), 'Think of rows: [n × n], not [2n].'], [String(count(K, n - 1)), 'That is Pattern ' + (n - 1) + '.']].concat(near(N)), K.each + ' So there are ' + N + '.', draw(K)); },
-    function () { K = r.pick(QUAD); var i = QUAD.indexOf(K), g = count(K, 2) - count(K, 1), f = count(K, 1); return made('Which rule gives the number of tiles in Pattern [n]? (' + K.name + ')', K.t, [[e(nn([g, f - g])), 'This works for patterns 1 and 2, but Pattern 3 has ' + count(K, 3) + '.'], i === 1 ? ['[n^2]', 'Each row has one more tile than that.'] : ['[2n' + (i ? ' + 1' : '') + ']', 'With [n = 1] this gives ' + (2 + (i ? 1 : 0)) + '. Count: there ' + (f === 1 ? 'is 1.' : 'are ' + f + '.')], i === 2 ? ['[(n + 1)^2]', 'Only 1 tile is added, not a new row and column.'] : [i ? '[(n + 1)^2]' : '[n(n + 1)]', 'With [n = 1] this gives ' + (i ? 4 : 2) + '. Count: there ' + (f === 1 ? 'is 1.' : 'are ' + f + '.')]], K.each, draw(K)); }
+    function () { K = r.pick(QUAD); var i = QUAD.indexOf(K), g = count(K, 2) - count(K, 1), f = count(K, 1); return made('Which rule gives the number of tiles in Pattern&nbsp;[n]? (' + K.name + ')', K.t, [[e(nn([g, f - g])), 'This works for patterns 1 and 2, but Pattern 3 has ' + count(K, 3) + '.'], i === 1 ? ['[n^2]', 'Each row has one more tile than that.'] : ['[2n' + (i ? ' + 1' : '') + ']', 'With [n = 1] this gives ' + (2 + (i ? 1 : 0)) + '. Count: there ' + (f === 1 ? 'is 1.' : 'are ' + f + '.')], i === 2 ? ['[(n + 1)^2]', 'Only 1 tile is added, not a new row and column.'] : [i ? '[(n + 1)^2]' : '[n(n + 1)]', 'With [n = 1] this gives ' + (i ? 4 : 2) + '. Count: there ' + (f === 1 ? 'is 1.' : 'are ' + f + '.')]], K.each, draw(K)); }
   ])();
 }
 
@@ -171,7 +171,14 @@ function special(r, l) {
   ])();
 }
 
-L.pack({id: 'sequences', name: 'Sequences', subject: 'maths', grades: '6 to 9',
+/* a fraction keeps its minus sign, whole number, brackets and full stop: no new line between them */
+function keep(p) {
+  var fr = '<span class="llg-fr"><span>(?:(?!</span>).)*</span><span>(?:(?!</span>).)*</span></span>', re = new RegExp('[\u2212\\d(]+' + fr + '[.,?;:)!%]*|' + fr + '[.,?;:)!%]+', 'g');
+  function fix(s) { return s && typeof s === 'string' ? s.replace(re, '<span style="white-space:nowrap">$&</span>') : s; }
+  function all(q) { if (q) { q.q = fix(q.q); q.a = fix(q.a); q.x = fix(q.x); q.w = q.w.map(function (c) { return [fix(c[0]), fix(c[1])]; }); } return q; }
+  p.qs = p.qs.map(all); Object.keys(p.gen).forEach(function (k) { var f = p.gen[k]; p.gen[k] = function (r, l) { return all(f(r, l)); }; }); return p;
+}
+keep(L.pack({id: 'sequences', name: 'Sequences', subject: 'maths', grades: '6 to 9',
 cats: [{id: 'next', name: 'Next terms'}, {id: 'rule', name: 'Term-to-term rules'}, {id: 'nth', name: 'The nth term'}, {id: 'pattern', name: 'Growing patterns'}, {id: 'special', name: 'Special sequences'}],
 gen: {next: next, rule: rule, nth: nth, pattern: pattern, special: special},
 qs: [
@@ -213,5 +220,5 @@ words: [
 ['even number', 'A whole number that 2 divides into exactly: 2, 4, 6, 8.', 'two|odd|half|divide'],
 ['odd number', 'A whole number that leaves 1 when you divide by 2: 1, 3, 5, 7.', 'two|even|half|one'],
 ['predict', 'To say what will come next, using the rule.', 'guess|next|future|think']
-].map(word)});
+].map(word)}));
 })();

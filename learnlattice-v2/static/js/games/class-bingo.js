@@ -26,7 +26,7 @@ function clash(a, b, maths) {
 }
 function make(pack, level, code, n) {
   var r = L.rng([code, pack.id, level].join('|')), lv = {bronze: 1, silver: 2, gold: 3}[level] || 1, maths = pack.subject === 'maths', T = L.text;
-  function item(o) { o.t = T(o.a); o.cell = /\)\(/.test(o.t) ? o.a.replace(/\)\(/g, ')<wbr>(') : o.a.replace(/&nbsp;([+\u2212×÷])&nbsp;(?![^<]*<\/sup>)/g, ' $1&nbsp;'); if (o.t.length < 14) o.cell = o.cell.replace(/^(\([^()<>]{1,6},) ([^()<>]{1,6}\))$/, '$1&nbsp;$2').replace(/^([\d.,\u2212]+) (\S{1,6})$/, '$1&nbsp;$2'); o.s = stems(o.t); o.v = val(o.t); return o; }
+  function item(o) { o.t = T(o.a); o.cell = /\)\(/.test(o.t) ? o.a.replace(/\)\(/g, ')<wbr>(') : o.a.replace(/&nbsp;([+\u2212×÷])&nbsp;(?![^<]*<\/sup>)/g, ' $1&nbsp;'); if (o.t.length < 14) o.cell = o.cell.replace(/^(\([^()<>]{1,6},) ([^()<>]{1,6}\))$/, '$1&nbsp;$2').replace(/^([\d.,\u2212]+) (\S{1,6})$/, '$1&nbsp;$2'); o.cell = nb(o.cell); o.s = stems(o.t); o.v = val(o.t); return o; }
   function fits(o) { return o.t.length <= 26 && o.t.split(/[\s-]/).every(function (w) { return w.length < 15; }) && !/^(yes|no)\b/i.test(o.t); }
   var words = r.shuffle((pack.words || []).map(function (w) { return item({a: /^[a-z]{3}/.test(w.t) && !/^nth/.test(w.t) ? w.t.charAt(0).toUpperCase() + w.t.slice(1) : w.t, q: w.d, w: 1, x: '', pic: w.pic}); })).filter(fits), by = pack.cats.map(function (c) {
     var qs = r.shuffle((pack.qs || []).filter(function (q) { return q.c === c.id && !OPEN.test(T(q.q)) && T(q.q).length < 116; })).map(function (q) { return item({a: q.a, q: q.q, x: q.x, c: c, l: q.l, pic: q.pic}); }), f = (pack.gen || {})[c.id];
@@ -47,7 +47,7 @@ function star(s) { return '<svg class="cb-star" viewBox="0 0 24 24" aria-hidden=
 function mini(goal, k) { var on = goal === 'line' ? [k, k + 1, k + 2, k + 3].slice(0, k) : shapes(goal, k)[0], s = '', c = 40 / k; for (var i = 0; i < k * k; i++) s += '<rect x="' + (2 + (i % k) * c) + '" y="' + (2 + Math.floor(i / k) * c) + '" width="' + c + '" height="' + c + '" fill="' + (on.indexOf(i) >= 0 ? '#F0719F' : '#fff') + '"/>'; return '<svg viewBox="0 0 44 44" stroke="' + INK + '" stroke-width="2.4" aria-hidden="true">' + s + '</svg>'; }
 
 /* a pair of coordinates, or a fraction and the full stop after it, never breaks over two lines */
-function nb(s) { return String(s).replace(/\(([^()<>]{1,7}), ([^()<>]{1,7})\)/g, '($1,&nbsp;$2)').replace(/(<span class="llg-fr">.*?<\/span><\/span>|<span style="display:inline-flex.*?\)<\/span><\/span>)([.,?!;:])/g, '<span style="white-space:nowrap">$1$2</span>'); }
+function nb(s) { return String(s).replace(/\(([^()<>]{1,7}), ([^()<>]{1,7})\)/g, '($1,&nbsp;$2)').replace(/(<span class="llg-fr">.*?<\/span><\/span>|<span style="display:inline-flex.*?\)<\/span><\/span>)((?:<(em|i) class="llg-v">[^<]*<\/\3>)?[.,?!;:]?)/g, function (m, a, b) { return b ? '<span style="white-space:nowrap">' + m + '</span>' : m; }); }
 function start(g) {
   var W = g.W, H = g.H, wide = g.wide, pack = g.pack, r = g.rng, cap = g.level.charAt(0).toUpperCase() + g.level.slice(1), base = ((g.box._api && g.box._api.set.code) || L.newCode()).slice(0, 6),
     opt = {n: 24, k: 3, per: 4, paper: 'A4'}, S = {m: 'setup'}, set, own = false, order = [], called = [], goal = 'line', wins = [], busy = false, printed = 0, turns = 0, fresh = 0, sure = 0;
