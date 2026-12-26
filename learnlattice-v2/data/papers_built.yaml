@@ -24,19 +24,19 @@ catching-the-picture-criterion-c:
   teacher_kb: 175
   teacher_pages: 4
 cells-test-criterion-a:
-  source: a3a698e38a6923d7
+  source: ce21ea0edeb9aafd
   student_kb: 219
   student_pages: 6
   teacher_kb: 161
   teacher_pages: 3
 cells-test-criterion-a-b:
-  source: 63521385b9fb5655
+  source: 0177311be7372ee3
   student_kb: 222
   student_pages: 7
   teacher_kb: 157
   teacher_pages: 3
 electricity-test-criterion-a:
-  source: 0df88249f21e748b
+  source: 43d62942501cd57b
   student_kb: 209
   student_pages: 6
   teacher_kb: 161
