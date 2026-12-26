@@ -213,7 +213,7 @@ function start(g) {
       miss++; m = null; face('wow'); g.say('Look where the digger went.'); if (!sea) holes.push({at: p, lab: 1, junk: JUNK[(miss + n) % 3]}); g.no();
       var bi = e.clues.findIndex(function (c) { return !c.f(p[0], p[1]); }), c = e.clues[bi], why = c ? c.no(p[0], p[1]) : wrote(p); if (c && miss > 1) shown = e.clues.map(function () { return 1; }); else if (c) shown[bi] = 1;
       draw(); panel(); var d = [T[0] - p[0], T[1] - p[1]];
-      return g.feedback({ok: false, title: sea ? 'Splash! That is off the map.' : e.clues.length > 1 ? 'Clue ' + (bi + 1) + ' does not fit here.' : 'Nothing here.', why: why, show: miss < 3 ? 'From here the chest is <b>' + way(d[0], d[1]) + '</b>.' : '', next: miss < 3 ? 'Try again' : 'Show me'}).then(function () { if (miss > 2) return found(false); face(); rest(); foot = []; draw(); panel(); busy = false; g.say(e.t === 'write' ? 'Change the numbers and walk again.' : (3 - miss) + (miss < 2 ? ' digs' : ' dig') + ' left. Read the clue again.'); });
+      return g.feedback({ok: false, title: sea ? 'Splash! That is off the map.' : e.clues.length > 1 ? 'Clue ' + (bi + 1) + ' does not fit here.' : 'Nothing here.', why: why, show: miss < 3 && (e.clues.length < 2 || miss > 1) ? 'From here the chest is <b>' + way(d[0], d[1]) + '</b>.' : '', next: miss < 3 ? 'Try again' : 'Show me'}).then(function () { if (miss > 2) return found(false); face(); rest(); foot = []; draw(); panel(); busy = false; g.say(e.t === 'write' ? 'Change the numbers and walk again.' : (3 - miss) + (miss < 2 ? ' digs' : ' dig') + ' left. Read the clue again.'); });
     });
   }
   function wrote(p) {

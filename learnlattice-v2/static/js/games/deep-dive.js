@@ -239,7 +239,7 @@ function start(g) {
     if (e.a) mate(); else { pal.style.display = 'none'; showPrize(); }
     busy = false; draw(); tell();
   }
-  function tell() { g.say(e.a && !n && !tries ? 'Each tank lifts by 1. Drag your friend to where the sub stops.' : e.a ? 'Where will the sub stop? Drag your friend there, then dive.' : e.haz.length ? 'Use ' + e.k + ' cards in order. Do not stop at the pufferfish.' : e.k === 1 ? 'Which card takes the sub to the treasure?' : miss ? 'Tap a card in your plan to take it back. Then change it.' : 'Use ' + e.k + ' cards to stop at the treasure.'); }
+  function tell() { g.say(e.a && !n && !tries ? {bronze: 'Each tank lifts by 1.', silver: 'A weight pulls down by 1. Now weights go out.', gold: face(e.c) + ' makes the trip from 0 ' + (e.c.n === 2 ? 'two' : 'three') + ' times.'}[lv] + ' Drag your friend to the stop.' : e.a ? 'Where will the sub stop? Drag your friend there, then dive.' : e.haz.length ? 'Use ' + e.k + ' cards in order. Do not stop at the pufferfish.' : e.k === 1 ? 'Which card takes the sub to the treasure?' : miss ? 'Tap a card in your plan to take it back. Then change it.' : 'Use ' + e.k + ' cards to stop at the treasure.'); }
   function reset() { // back to the start, with a few spare pairs on board so there is something to take away
     pos = e.s; rot = 0; var x = e.a && /[+-]/.test(e.c.op) ? e.c.op === '-' ? Math.max(0, Math.min(3, e.c.n > 0 ? e.c.n - Math.max(0, e.s) : -e.c.n - Math.max(0, -e.s))) : 0 : 2;
     if (lv === 'gold') x = 0; setCargo(Math.max(0, e.s) + x, Math.max(0, -e.s) + x); trail = []; lines = []; drawTrail(); cg.style.opacity = 1; place();

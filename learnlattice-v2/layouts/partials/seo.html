@@ -64,6 +64,8 @@
   {{- else if and .prefix (hasPrefix $.RelPermalink .path) (gt (len .path) $ogLen) -}}{{- $ogCard = .file -}}{{- $ogLen = len .path -}}{{- end -}}
 {{- end -}}
 {{- with $ogCard -}}{{- $ogImage = printf "/img/og/p/%s.png" . -}}{{- $ogImageType = "image/png" -}}{{- $ogHeight = "630" -}}{{- end -}}
+{{- /* A game: its own cover (tools/gen_game_og.py); a rebuilt game keeps a /resources/ address and names its game in `play` */ -}}
+{{- with .Params.game | default .Params.play -}}{{- $f := printf "img/games/og/%s.jpg" . -}}{{- if fileExists (printf "static/%s" $f) -}}{{- $ogImage = printf "/%s" $f -}}{{- $ogImageType = "image/jpeg" -}}{{- $ogHeight = "630" -}}{{- end -}}{{- end -}}
 
 {{/* Canonical URL */}}
 {{ if ne .Kind "404" }}<link rel="canonical" href="{{ $url }}">{{ end }}

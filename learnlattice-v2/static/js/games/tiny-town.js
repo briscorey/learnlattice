@@ -269,7 +269,7 @@ function start(g) {
 
   /* ── press Build ── */
   function build() {
-    if (busy || g.paused) return; var s = shape(), v = o.tool === 'num' ? parseFloat(typed) : null; if (!s) { g.say(o.tip); return; } if (o.tool === 'num' && !(v > 0)) { g.say('Type a number first.'); return; }
+    if (busy || g.paused) return; var s = shape(), v = o.tool === 'num' ? parseFloat(typed) : null; if (!s) { g.sfx('bump'); g.say('Nothing to build yet. Drag on the grass first.'); return; } if (o.tool === 'num' && !(v > 0)) { g.say('Type a number first.'); return; }
     busy = true; hov = null; grab = null; draw(); gHand.innerHTML = ''; ctl.classList.add('off'); if (o.live) gCount.innerHTML = gFence.innerHTML = '';
     var res = o.check(o.tool === 'num' ? v : s), ci = function (k) { for (var i = 0; i < o.chips.length; i++) if (k.indexOf(o.chips[i].k) >= 0) return i; return -1; }, a = ci('A'), p = ci('P'), job;
     if (o.tool === 'num') job = o.ask === 'turf' ? layArea(s, v, 0) : o.ask === 'fence' ? layFence(s, v, 0) : layWall(s, v);

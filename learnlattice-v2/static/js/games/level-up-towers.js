@@ -117,7 +117,8 @@ function start(g) {
     t.b.forEach(function (c, j) { z += brick(-w / 2, -(j + 1) * bh - (lift && j === h - 1 ? 16 : 0), w, bh, c, j + i, j === 0); }); if (t.f) z += '<rect x="' + -w / 2 + '" y="' + -(h + t.f) * bh + '" width="' + w + '" height="' + t.f * bh + '" fill="' + L.tones[t.tone].soft + '" stroke="' + INK + '" stroke-width="2.6" stroke-dasharray="6 4"/>';
     else if (h) z += studs(-w / 2, -h * bh - (lift ? 16 : 0), w, t.b[h - 1]);
     if (on) z += '<path d="M' + (-w / 2 - 6) + ' 2v' + (-h * bh - 14) + 'h' + (w + 12) + 'v' + (h * bh + 14) + 'z" fill="none" stroke="#B0155F" stroke-width="5" stroke-linejoin="round"/>';
-    if (o.crown && h === Math.max.apply(0, data())) z += '<path d="M-14 ' + (-h * bh - 8) + 'l-4-18 10 7 8-12 8 12 10-7-4 18z" fill="#FBD34D" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>' + txt(0, -h * bh - 38, h, fz + 3); else z += t.f ? '' : txt(0, -h * bh - (lift ? 30 : 14) - (on ? 8 : 0), h || '', fz + 3);
+    if (o.crown && h === Math.max.apply(0, data())) z += '<path d="M-14 ' + (-h * bh - 8) + 'l-4-18 10 7 8-12 8 12 10-7-4 18z" fill="#FBD34D" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>'; else z += t.f || o.tool === 'pick' ? '' : txt(0, -h * bh - (lift ? 30 : 14) - (on ? 8 : 0), h || '', fz + 3);
+    if (o.tool === 'pick') z += txt(0, wide ? 28 : 24, h, fz + 3); // the lines would hide a number on top
     t.g.innerHTML = z; t.g.setAttribute('opacity', t.dim ? .35 : 1); pos(i);
   }
   function pos(i) { tw[i].g.setAttribute('transform', 'translate(' + tw[i].x.toFixed(1) + ' ' + BY + ')'); }

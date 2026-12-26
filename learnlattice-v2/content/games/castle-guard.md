@@ -25,7 +25,7 @@ run:
 levels:
   bronze: "Questions to remember, and new monsters that arrive one kind at a time"
   silver: "Questions that use an idea in a new case, with armour and flyers sooner"
-  gold: "Compare, predict and find the fault, against mixed waves and two bosses at the end"
+  gold: "Compare, predict and find the fault, against mixed waves from the start"
 examples:
   - {q: "In the 12-wave game, all three answers after a wave are right.", steps: ["3 × 50 = 150 coins", "All three right first time adds 25 coins and 2 hearts"], a: "175 coins and 2 hearts"}
   - {q: "One answer is wrong, and the next question like it is right.", steps: ["Read why the first answer was wrong", "The similar question pays half: 25 coins"], a: "25 coins, and the first question comes back later"}

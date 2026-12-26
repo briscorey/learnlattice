@@ -39,7 +39,7 @@ var WAVES = {
   gold: ['b6 h4', 's3 f4', 'u5 m12', 'A1 s4', 'g7 r5', 'f9 &e2 s5', 'p6 u6', 'Q1 g6 e2', 's9 &r6', 'f12 u8', 'g8 &e3 p7 s6', 'D1 &e3 f10 r8']
 };
 var SHORT = [0, 2, 3, 5, 6, 7, 9, 11], PAY = 50, BONUS = 25, CURE = 2, COINS = 190, HEARTS = 12;
-var HARD = {bronze: [.95, .24, .95], silver: [1.05, .27, 1], gold: [1.02, .27, 1]}; // monster health: at wave 1, how much of that it grows by each wave, and a factor for the 8-wave game
+var HARD = {bronze: [.95, .24, 1], silver: [1.05, .245, 1.06], gold: [1.02, .275, 1.04]}; // monster health: at wave 1, how much of that it grows by each wave, and a factor for the 8-wave game
 function waveOf(level, len, w) { return WAVES[level][len === 8 ? SHORT[w] : w].split(' ').map(function (s) { var a = s[0] === '&'; if (a) s = s.slice(1); return {k: s[0], n: +s.slice(1), with: a}; }); }
 
 /* the three maps. w = laptop (15 × 10 tiles), p = phone (9 × 10). The path runs from the cave up to the castle gate. */
@@ -116,7 +116,7 @@ function Sim(lay, level, len) {
       best(t, C); var f = C[0], dmg = K.dmg[lv] * t.hard; t.cd = K.cd[lv]; t.kick = .16; t.n++; t.ang = Math.atan2(f.y - t.y, f.x - t.x); ev('fire', t.x, t.y, t);
       if (t.k === 'arch') for (var i = 0; i < K.num[lv]; i++) S.shots.push({k: 'arch', x: t.x, y: t.y - .4, f: C[i % C.length], dmg: dmg});
       else if (t.k === 'cat') { var T = .6, p = at(f.d + (f.stun > 0 ? 0 : f.f.sp * pace * (f.slowT > 0 ? f.slow : 1) * T)); S.shots.push({k: 'cat', x: t.x, y: t.y - .3, x0: t.x, y0: t.y - .3, tx: p[0], ty: p[1], t: 0, T: T, dmg: dmg, g: K.num[lv], fire: lv > 2}); }
-      else if (t.k === 'frost') { ev('ring', t.x, t.y, t.rng); C.forEach(function (o) { hit(o, dmg, 'frost'); if (o.f.cold || o.dead) return; o.slow = K.num[lv] + (o.f.boss ? .2 : 0); o.slowT = 1.5; if (lv > 2 && t.n % 3 === 0) o.stun = o.f.boss ? .3 : .8; }); }
+      else if (t.k === 'frost') { ev('ring', t.x, t.y, t.rng); C.forEach(function (o) { hit(o, dmg, 'frost'); if (o.f.cold || o.dead) return; var cold = K.num[lv] + (o.f.boss ? .2 : 0); o.slow = o.slowT > 0 ? Math.min(o.slow, cold) : cold; o.slowT = 1.5; if (lv > 2 && t.n % 3 === 0) o.stun = o.f.boss ? .3 : .8; }); }
       else if (t.k === 'storm') { var pts = [[t.x, t.y - .75]], seen = [], o = f; while (o && seen.length < K.num[lv]) { seen.push(o); pts.push([o.x, o.y - (o.f.fly ? .4 : .1)]); hit(o, dmg, 'storm'); if (lv > 2 && !o.f.boss) o.stun = Math.max(o.stun, .35); o = near(o.x, o.y, 1.7).filter(function (z) { return seen.indexOf(z) < 0; })[0]; } ev('zap', 0, 0, pts); }
       else if (t.k === 'bow') S.shots.push({k: 'bow', x: t.x, y: t.y, a: t.ang, left: t.rng * 1.25, dmg: dmg, n: K.num[lv], hit: [], big: lv > 2});
     });
@@ -218,8 +218,9 @@ function sceneOf(lay, T, W, H) {
   far.sort(function (a, b) { return a[1] - b[1]; }); s += '<g ' + O + '>' + far.map(function (f) { return put(f[2], f[0], f[1], f[3]); }).join('') + '</g>';
   X = (lay.start[0] + .5) * T; Y = (lay.start[1] + .5) * T; if (lay.start[1]) X -= T * .34;
   s += '<g transform="translate(' + X + ' ' + Y + ') scale(' + z * 1.05 + ')" ' + O + '>' + pa('M-40 27q-6-52 20-64 22-14 44 2 24 14 18 62-9 5-15 0-2-34-24-34T-22 27q-9 5-18 0z', id === 'ice' ? '#A9B6E6' : id === 'desert' ? '#E0996B' : '#B9A58C') + pa('M-22 27q3-34 25-34t24 34z', '#3B2F52', ' opacity=".55"') + pa('M-26-18l9 6M12-28l8 8', 0, ' stroke-width="2.4"') + '</g>';
-  return s + '<g transform="translate(' + (lay.end[0] + .5) * T + ' ' + T * 3.02 + ') scale(' + T / 60 * .98 + ')"><ellipse cx="0" cy="-2" rx="86" ry="14" fill="' + INK + '" opacity=".2"/><g class="cg-castle"><g transform="translate(-80 -168)">' + CASTLE + '</g></g></g>';
+  return s;
 }
+function castleOf(lay, T) { return '<g transform="translate(' + (lay.end[0] + .5) * T + ' ' + T * 3.02 + ') scale(' + T / 60 * .98 + ')"><ellipse cx="0" cy="-2" rx="86" ry="14" fill="' + INK + '" opacity=".2"/><g transform="translate(-80 -168)">' + CASTLE + '</g></g>'; }
 
 /* ── 3. the game on the screen ──────────────────────────────────────────────────────────────────── */
 var COIN = '<svg class="cg-i" viewBox="0 0 24 24" aria-label="coins"><circle cx="12" cy="12" r="9.5" fill="#FBD34D" stroke="' + INK + '" stroke-width="2.4"/><path d="M12 7v10M9 9.5h4.5a2 2 0 0 1 0 4H9" fill="none" stroke="' + INK + '" stroke-width="0"/><circle cx="12" cy="12" r="5" fill="none" stroke="' + INK + '" stroke-width="1.6"/></svg>',
@@ -227,7 +228,7 @@ var COIN = '<svg class="cg-i" viewBox="0 0 24 24" aria-label="coins"><circle cx=
 var WIZ = svgOf('-6 -44 132 160', 44, 52, L.creature('wiz', {tone: 'purple', body: 'blob', top: 'none', eyes: 2, pattern: 'belly'}).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '<g ' + O + '>' + pa('M14 34q46-18 92 0-10-10-24-13L66-40 38 21q-14 3-24 13z', '#8E6BD6') + '<g transform="translate(62 4)">' + pa(STAR, '#FBD34D', ' stroke-width="2"') + '</g></g>');
 
 function start(g) {
-  var W = g.W, H = g.H, wide = g.wide, T = wide ? 60 : W / 9, k60 = T / 60, PAD = 60, len = 12, lay, S, phase = 'setup', pick = null, sel = null, hov = null, cur = null, drag = 0, speed = 1, fx = [], clock = 0, hush = {}, wiz = 1, cv, ctx, castle, spr = {}, board, shop, info, nextBox, go, spd, rb = L.rng('bot');
+  var W = g.W, H = g.H, wide = g.wide, T = wide ? 60 : W / 9, k60 = T / 60, PAD = 60, len = 12, lay, S, phase = 'setup', pick = null, sel = null, hov = null, cur = null, drag = 0, speed = 1, fx = [], clock = 0, hush = {}, wiz = 1, cv, ctx, castle, spr = {}, board, shop, info, nextBox, seenNext = '', drawn = false, go, spd, rb = L.rng('bot');
   g.el.classList.toggle('cg-p', !wide);
   function sprite(key, svg, w, h) { var o = spr[key]; if (o) return o; o = spr[key] = {w: w, h: h}; var im = new Image(); im.onload = function () { var c = document.createElement('canvas'), q = 2.2 * Math.max(.8, k60); c.width = w * q; c.height = h * q; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); o.c = c; }; im.src = 'data:image/svg+xml,' + encodeURIComponent(svg); return o; }
   function tSpr(k, lv) { return sprite(k + lv, svgOf('0 -8 80 104', 160, 208, bodyOf(k, lv)), 80, 104); }
@@ -236,15 +237,15 @@ function start(g) {
 
   /* choose a map */
   var back = g.svg('<path d="M-700 ' + (H - 130) + 'q500-90 1000-20t1700-10v900H-700z" fill="#A5DB8B" ' + O + '/><path d="M-700 ' + (H - 60) + 'q700-50 1300 0t1300 0v900H-700z" fill="#86C974"/><g transform="translate(' + (wide ? 60 : 8) + ' ' + (H - (wide ? 160 : 150)) + ') scale(' + (wide ? .84 : .76) + ')">' + CASTLE + '</g>' + ['b', 'h', 's', 'f', 'e', 'r'].slice(0, wide ? 6 : 3).map(function (k, i) { return '<svg x="' + (wide ? 330 + i * 138 : 150 + i * 88) + '" y="' + (H - (wide ? 132 : 108) - i % 2 * 12) + '" width="' + (wide ? 118 : 86) + '" height="' + (wide ? 112 : 82) + '" viewBox="-10 -14 140 134">' + foePic(k).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg>'; }).join('')),
-    pre = g.div('cg-set', '<div class="cg-len">' + [[8, '8 waves', 'about 8 minutes'], [12, '12 waves', 'about 12 minutes']].map(function (x) { return '<button type="button" class="llg-key" data-len="' + x[0] + '" aria-pressed="' + (x[0] === 12) + '">' + x[1] + '<small>' + x[2] + '</small></button>'; }).join('') + '</div><div class="cg-maps">' + MAPS.map(function (m, i) { var l = layout(i, wide), t = wide ? 60 : W / 9; return '<button type="button" data-m="' + i + '"><svg viewBox="0 0 ' + l.C * t + ' ' + 10 * t + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + sceneOf(l, t, l.C * t, 10 * t) + '</svg><b>' + m.name + '</b><small>' + m.tip + '</small></button>'; }).join('') + '</div>', 0, 0, W, H);
+    pre = g.div('cg-set', '<div class="cg-len">' + [[8, '8 waves', 'about 8 minutes'], [12, '12 waves', 'about 12 minutes']].map(function (x) { return '<button type="button" class="llg-key" data-len="' + x[0] + '" aria-pressed="' + (x[0] === 12) + '">' + x[1] + '<small>' + x[2] + '</small></button>'; }).join('') + '</div><div class="cg-maps">' + MAPS.map(function (m, i) { var l = layout(i, wide), t = wide ? 60 : W / 9; return '<button type="button" data-m="' + i + '"><svg viewBox="0 0 ' + l.C * t + ' ' + 10 * t + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + sceneOf(l, t, l.C * t, 10 * t) + castleOf(l, t) + '</svg><b>' + m.name + '</b><small>' + m.tip + '</small></button>'; }).join('') + '</div>', 0, 0, W, H);
   g.say('Choose a map to guard.');
   g.on(pre, 'click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.len) { len = +b.dataset.len; pre.querySelectorAll('[data-len]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); g.sfx('pop'); } else begin(+b.dataset.m); });
 
   function begin(m) {
     if (phase !== 'setup') return; pre.remove(); back.remove(); lay = layout(m, wide); S = Sim(lay, g.level, len);
-    castle = g.svg(sceneOf(lay, T, W, H)).querySelector('.cg-castle');
+    g.svg(sceneOf(lay, T, W, H)); castle = g.svg(castleOf(lay, T), 'cg-castle');
     cv = L.h('canvas', 'cg-cv'); cv.setAttribute('aria-label', 'The map. Arrow keys move, Enter builds.'); ctx = cv.getContext('2d'); g.el.appendChild(cv); var cw = lay.C * T + 2 * PAD, ch = lay.R * T + 2 * PAD; cv.style.cssText = 'left:' + -PAD + 'px;top:' + -PAD + 'px;width:' + cw + 'px;height:' + ch + 'px';
-    function fit(k) { var d = Math.min(2, (k || 1) * (window.devicePixelRatio || 1)); cv.width = Math.round(cw * d); cv.height = Math.round(ch * d); ctx.setTransform(d, 0, 0, d, PAD * d, PAD * d); ctx.lineJoin = ctx.lineCap = 'round'; } fit(g.scale); g.onSize(fit);
+    function fit(k) { var d = Math.min(2, (k || 1) * (window.devicePixelRatio || 1)); cv.width = Math.round(cw * d); cv.height = Math.round(ch * d); ctx.setTransform(d, 0, 0, d, PAD * d, PAD * d); ctx.lineJoin = ctx.lineCap = 'round'; drawn = false; if (g.paused) draw(); } fit(g.scale); g.onSize(fit);
     board = g.div('cg-board', '<div class="cg-next"></div><div class="cg-shop">' + TK.map(function (k, i) { var K = TW[k]; return '<button type="button" data-k="' + k + '" style="--c:' + L.tones[K.tone].wash + '" aria-label="' + K.n + ', ' + K.cost + ' coins. ' + K.role + '">' + towerPic(k, 0, wide ? 72 : 48) + (wide ? '<b>' + K.n + '</b>' : '') + '<span>' + COIN + K.cost + '</span></button>'; }).join('') + '</div><div class="cg-info"></div><div class="cg-go"><button type="button" class="llg-key cg-spd" data-a="speed" aria-label="Speed">×1</button><button type="button" class="llg-key llg-key--main" data-a="go">Start wave 1</button></div>', wide ? 908 : 0, wide ? 7 : 469, wide ? 286 : W, wide ? 586 : 171);
     shop = board.querySelector('.cg-shop'); info = board.querySelector('.cg-info'); nextBox = board.querySelector('.cg-next'); go = board.querySelector('[data-a=go]'); spd = board.querySelector('.cg-spd');
     TK.forEach(function (k) { for (var i = 0; i < 4; i++) tSpr(k, i); if (HEAD[k]) hSpr(k); }); Object.keys(FO).forEach(function (k) { fSpr(k); fSpr(k, 'wow'); });
@@ -263,11 +264,12 @@ function start(g) {
   /* a tap on a tile: build, or open the tower that stands there */
   function tap(c, r) {
     if (g.paused || phase !== 'build' && phase !== 'wave') return; var t = S.tower(c, r), x = (c + .5) * T, y = (r + .5) * T;
+    if (t && clock - t.at < .4) return; // the second half of a double click
     if (t) { sel = sel === t ? null : t; pick = null; g.sfx('pop'); refresh(); if (!sel) tell(); return; }
     if (!pick) { if (sel) { sel = null; refresh(); } if (S.can(c, r)) g.say('Choose a tower first. Then tap the ' + ground() + '.'); return; }
     if (!S.can(c, r)) { g.sfx('no'); g.say(lay.tile[c + ',' + r] === 'path' ? 'Monsters walk here. Build beside the path.' : 'Something is there already. Choose a free place.'); return; }
     if (S.coins < TW[pick].cost) { g.sfx('no'); g.say('That costs ' + TW[pick].cost + ' coins. Right answers earn coins.'); return; }
-    S.build(pick, c, r); g.sfx('bump'); puff(x / T, y / T + .3, '#fff', 8, 1.6); pick = null; refresh(); tell();
+    S.build(pick, c, r).at = clock; g.sfx('bump'); puff(x / T, y / T + .3, '#fff', 8, 1.6); pick = null; refresh(); tell();
   }
   function ground() { return ['grass', 'sand', 'snow'][lay.i]; }
   function act(a) {
@@ -280,7 +282,7 @@ function start(g) {
   function better(t) { g.sfx('up'); puff(t.x, t.y - .3, '#FBD34D', 10, 2.4, 1); refresh(); }
   function power(t) { // the last upgrade is earned with a question from the next level
     if (phase !== 'build' || t.no === S.wave || S.coins < upCost(t.k, 2)) return; phase = 'ask'; var n = TW[t.k].ups[2][0];
-    g.say('Challenge question: a step harder.');
+    g.say(g.level === 'gold' ? 'Challenge question. Take your time.' : 'Challenge question: a step harder.');
     ask(g.deck.next({l: Math.min(3, {bronze: 1, silver: 2, gold: 3}[g.level] + 1)}), 'Challenge for ' + n).then(function (r) { phase = 'build'; if (r.ok) { S.up(t); better(t); g.say(n + '! ' + TW[t.k].ups[2][1] + '.'); } else { t.no = S.wave; refresh(); g.say('You can try for ' + n + ' again after the next wave.'); } });
   }
 
@@ -291,10 +293,12 @@ function start(g) {
     g.say('Next: ' + star().say);
   }
   function star() { var q = S.next(), old = '', i; for (i = 0; i < S.wave; i++) old += waveOf(g.level, len, i).map(function (x) { return x.k; }).join(''); q = q.map(function (x) { return x.k; }); return FO[q.filter(function (k) { return FO[k].boss; })[0] || q.filter(function (k) { return old.indexOf(k) < 0; })[0] || q[q.length - 1]] || FO.b; }
-  function refresh() {
+  function pills() {
     g.hud('<span class="llg-pill">' + HEART + S.hearts + '</span><span class="llg-pill cg-coins">' + COIN + S.coins + '</span><span class="llg-pill">Wave ' + Math.min(S.wave + 1, len) + ' of ' + len + '</span>');
-    var n = {}; S.next().forEach(function (q) { n[q.k] = (n[q.k] || 0) + q.n; });
-    nextBox.innerHTML = '<b>' + (phase === 'wave' ? 'This wave' : 'Next wave') + '</b><div>' + Object.keys(n).map(function (k) { return '<span title="' + FO[k].n + '">' + foePic(k) + (n[k] > 1 ? '×' + n[k] : FO[k].boss ? 'Boss' : '×1') + '</span>'; }).join('') + '</div>';
+  }
+  function refresh() {
+    pills(); drawn = false; var n = {}, now; S.next().forEach(function (q) { n[q.k] = (n[q.k] || 0) + q.n; });
+    now = '<b>' + (phase === 'wave' ? 'This wave' : 'Next wave') + '</b><div>' + Object.keys(n).map(function (k) { return '<span title="' + FO[k].n + '">' + foePic(k) + (n[k] > 1 ? '×' + n[k] : FO[k].boss ? 'Boss' : '×1') + '</span>'; }).join('') + '</div>'; if (phase + S.wave !== seenNext) { seenNext = phase + S.wave; nextBox.innerHTML = now; }
     shop.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', pick === b.dataset.k); b.classList.toggle('poor', S.coins < TW[b.dataset.k].cost); });
     board.classList.toggle('has-sel', !!sel); var K = sel ? TW[sel.k] : pick ? TW[pick] : null;
     if (sel) {
@@ -310,12 +314,12 @@ function start(g) {
   /* questions, only between waves */
   function ask(q, head) {
     var p = g.ask(q, {head: '<span>' + head + '</span>'}), h = g.el.querySelector('.llg-ask-h'), A = g._ask;
-    if (wiz && h) { var b = L.h('button', 'cg-wiz', WIZ + 'Ask the wizard'); b.type = 'button'; h.appendChild(b); g.on(b, 'click', function () { var i = q.opts.findIndex(function (o) { return !o.ok && o.why; }), was = A.choose; if (!wiz || i < 0 || g._ask !== A) return; wiz = 0; g.sfx('up'); A.choose = function (j) { if (j !== i) was(j); }; var o = h.parentNode.querySelectorAll('.llg-opts button')[i]; o.disabled = true; o.classList.add('cg-out'); b.outerHTML = '<p class="cg-tip">' + WIZ + '<span>Not <b>' + q.opts[i].t + '</b>. ' + q.opts[i].why + '</span></p>'; }); }
+    if (wiz && h) { var b = L.h('button', 'cg-wiz', WIZ + (wide ? 'Ask the wizard' : 'Wizard')); b.type = 'button'; h.appendChild(b); g.on(b, 'click', function () { var i = q.opts.findIndex(function (o) { return !o.ok && o.why; }), was = A.choose; if (!wiz || i < 0 || g._ask !== A) return; wiz = 0; g.sfx('up'); A.choose = function (j) { if (j !== i) was(j); }; var o = h.parentNode.querySelectorAll('.llg-opts button')[i]; o.disabled = true; o.classList.add('cg-out'); b.outerHTML = '<p class="cg-tip">' + WIZ + '<span>Not <b>' + q.opts[i].t + '</b>. ' + q.opts[i].why + '</span></p>'; }); }
     return p;
   }
-  function earn(n, why) { S.coins += n; g.sfx('coin'); refresh(); g.float(wide ? 430 : 210, wide ? 130 : 110, (why ? why + ' ' : '') + '+' + n + ' coins', '#8A5A00'); }
+  function earn(n, why) { S.coins += n; g.sfx('coin'); refresh(); g.float(wide ? why ? 430 : 1060 : why ? 210 : 320, wide ? why ? 130 : 44 : why ? 110 : 30, (why ? why + ' ' : '') + '+' + n + ' coins', '#8A5A00'); }
   async function quiz() {
-    phase = 'ask'; sel = pick = null; wiz = 1; refresh(); g.sfx('win'); g.say('Wave ' + S.wave + ' held! Three questions for coins.'); g.float(lay.C * T / 2, lay.R * T * .45, 'Wave ' + S.wave + ' held!'); await g.wait(1000);
+    phase = 'ask'; sel = pick = null; wiz = 1; refresh(); g.sfx('win'); g.say('Wave ' + S.wave + ' held! Three questions for coins.'); g.float(lay.C * T / 2, lay.R * T * .45, 'Wave ' + S.wave + ' held!'); await g.wait(1350);
     for (var i = 0, first = 0; i < 3; i++) {
       var q = g.deck.next(), r = await ask(q, 'Question ' + (i + 1) + ' of 3 · ' + (q.id[0] === 'r' ? 'this one came back · ' : '') + S.pay + ' coins');
       if (r.ok) { first++; earn(S.pay); } else { r = await ask(g.deck.next({cat: q.c, l: q.l}), 'One more like that · ' + (S.pay >> 1) + ' coins'); if (r.ok) earn(S.pay >> 1); }
@@ -342,10 +346,10 @@ function start(g) {
       else if (k === 'ring') fx.push({k: 'ring', x: x, y: y, t: 0, l: .5, g: a, c: '#8FD8F5'}); else if (k === 'zap') { sound('tick'); fx.push({k: 'zap', p: a, t: 0, l: .2}); }
       else if (k === 'heal') fx.push({k: 'ring', x: x, y: y, t: 0, l: .6, g: 1.7, c: '#8FE0A6'}); else if (k === 'leak') leak += a.f.boss ? 6 : 1;
     });
-    if (leak) { sound('down', .2); g.float((lay.end[0] + .5) * T, 2.4 * T, L.MINUS + leak, '#A92B1E'); if (!g.still) { castle.classList.remove('hit'); void castle.getBoundingClientRect(); castle.classList.add('hit'); } refresh(); }
+    if (leak) { sound('down', .2); g.float((lay.end[0] + .5) * T, 2.4 * T, L.MINUS + leak, '#A92B1E'); if (!g.still) { castle.classList.remove('hit'); void castle.getBoundingClientRect(); castle.classList.add('hit'); } pills(); }
     if (!S.on && phase === 'wave') { if (S.hearts <= 0 || S.wave >= len) over(); else quiz(); }
   }
-  function frame(dt) { clock += dt; if (phase === 'wave') advance(dt * speed); var v = phase === 'wave' ? dt * speed : dt; fx = fx.filter(function (f) { f.t += v; if (f.vx != null) { f.x += f.vx * v; f.y += f.vy * v; f.vy += 4 * v; } return f.t < f.l; }); draw(); }
+  function frame(dt) { clock += dt; if (phase === 'wave') advance(dt * speed); var v = phase === 'wave' ? dt * speed : dt; fx = fx.filter(function (f) { f.t += v; if (f.vx != null) { f.x += f.vx * v; f.y += f.vy * v; f.vy += 4 * v; } return f.t < f.l; }); if (phase !== 'ask' || fx.length || !drawn) draw(); drawn = !fx.length; } // nothing moves behind a question, so it is drawn once
 
   /* drawing: tiles to stage units inside each helper */
   function disc(x, y, r, fill, st, lw) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (st) { ctx.strokeStyle = st; ctx.lineWidth = lw || 2.5; ctx.stroke(); } }
@@ -365,7 +369,7 @@ function start(g) {
     if (f.bub) disc(x, y - up - z * .4, z * .62, 'rgba(190,230,250,.35)', 'rgba(255,255,255,.95)', 3);
     if (f.hp < f.max) { var bw = (F.boss ? 1.3 : .62) * T, bx = x - bw / 2, by = y - up - z * (F.boss ? 1.2 : 1.12), bh = F.boss ? 9 : 6; ctx.fillStyle = INK; ctx.fillRect(bx - 2, by - 2, bw + 4, bh + 4); ctx.fillStyle = '#fff'; ctx.fillRect(bx, by, bw, bh); ctx.fillStyle = f.hp > f.max * .4 ? '#4FA86A' : '#E0653A'; ctx.fillRect(bx, by, bw * Math.max(0, f.hp / f.max), bh); }
   }
-  function starAt(x, y, r, c) { ctx.beginPath(); for (var i = 0; i < 10; i++) { var a = i * .628 - 1.57, q = i % 2 ? r * .45 : r; ctx.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } ctx.closePath(); ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.8; ctx.stroke(); }
+  function starAt(x, y, r, c) { var o = sprite('star' + c, svgOf('-11 -11 22 22', 44, 44, '<path d="' + STAR + '" fill="' + c + '" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>'), 22, 22); if (o.c) ctx.drawImage(o.c, x - r * 1.2, y - r * 1.2, r * 2.4, r * 2.4); }
   function draw() {
     var i, p, x, y, a = cur || hov; ctx.clearRect(-PAD, -PAD, lay.C * T + 2 * PAD, lay.R * T + 2 * PAD);
     if (phase === 'build' && !g.still) for (i = 0; i < 9; i++) { var d = (clock * 1.6 + i * lay.len / 9) % lay.len, j = d / STEP | 0, m = lay.way[Math.min(j + 4, lay.way.length - 1)]; p = lay.way[j]; if (!p || !m) continue; ctx.save(); ctx.globalAlpha = .5; ctx.translate(p[0] * T, p[1] * T); ctx.rotate(Math.atan2(m[1] - p[1], m[0] - p[0])); ctx.beginPath(); ctx.moveTo(-5, -9); ctx.lineTo(5, 0); ctx.lineTo(-5, 9); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.stroke(); ctx.restore(); }
@@ -388,6 +392,7 @@ function start(g) {
   }
 
   g.key = function (k, e) {
+    if (e.repeat && !/^Arrow/.test(k)) return;
     if (g._ask) { if (k === 'w' || k === 'W') { var b = g.el.querySelector('.cg-wiz'); if (b) b.click(); } return; }
     if (phase === 'setup') { if (/^[1-3]$/.test(k)) begin(+k - 1); return; } if (phase !== 'build' && phase !== 'wave') return;
     var mv = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[k], f = document.activeElement;
@@ -407,11 +412,11 @@ function start(g) {
 document.head.appendChild(L.h('style', '', '.cg-cv{position:absolute;touch-action:manipulation}.cg-i{width:1.15em;height:1.15em;flex:none}.cg-coins{background:#FFF1B8}.cg-castle.hit{animation:llgShake .4s}.cg-set{display:grid;align-content:start;justify-items:center;gap:16px;padding-top:14px}.cg-len{display:flex;gap:14px}.cg-len .llg-key{display:grid;justify-items:center;gap:0;min-width:200px}.cg-len small,.cg-up small{font-size:16px;font-weight:400}.cg-maps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:1080px}.cg-maps button{display:grid;padding:0 0 10px;border:3px solid ' + INK + ';border-radius:22px;background:#fff;overflow:hidden;cursor:pointer;box-shadow:0 6px 0 ' + INK + ';transition:transform .12s}.cg-maps button:hover{transform:translateY(-5px)}.cg-maps svg{display:block;width:100%;height:206px;border-bottom:3px solid ' + INK + '}.cg-maps b{margin-top:6px;font:700 27px/1.2 Fraunces,serif}.cg-maps small{font-size:19px}' +
   '.cg-board{display:flex;flex-direction:column;gap:9px;padding:11px;border:3px solid ' + INK + ';border-radius:22px;background:#FFF9E9;box-shadow:0 6px 0 rgba(31,42,46,.25)}.cg-next{padding:6px 10px 8px;border:2.5px solid ' + INK + ';border-radius:15px;background:#E1D3FA}.cg-next>b{font:700 21px/1.2 Fraunces,serif}.cg-next>div{display:flex;flex-wrap:wrap;gap:0 9px;min-height:48px;align-items:center}.cg-next span{display:flex;align-items:center;font-size:19px;font-weight:700}.cg-next svg{width:46px;height:44px}.cg-shop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cg-shop button{display:grid;justify-items:center;padding:5px 2px;border:2.5px solid ' + INK + ';border-radius:15px;background:var(--c);cursor:grab;line-height:1.1}.cg-shop svg:first-child{display:block;margin:-2px 0}.cg-shop b{font-size:19px}.cg-shop span{display:flex;align-items:center;gap:4px;font-size:19px;font-weight:700}.cg-shop .poor{background:#EFE9DB}.cg-shop .poor>*{opacity:.5}.cg-shop [aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px ' + INK + '}.cg-info{flex:1;min-height:0;font-size:20px;line-height:1.28}.cg-info>p+p{margin-top:4px!important}.cg-go{display:flex;gap:9px}.cg-go .llg-key{flex:1;padding:8px 6px;min-height:58px;font-size:23px!important}.cg-go .cg-spd{flex:0 0 72px}.has-sel .cg-shop{display:none}.cg-board .llg-key,.cg-len .llg-key{font-weight:700}.cg-board .llg-key--main{color:#fff}' +
   '.cg-h{display:flex;align-items:center;gap:8px}.cg-h p{flex:1;font-size:25px}.cg-h i{display:flex}.cg-h i svg{width:25px}.cg-x{align-self:start;width:46px;height:46px;border:2.5px solid ' + INK + ';border-radius:50%;background:#fff;font-size:27px!important;line-height:1;cursor:pointer}.cg-info .cg-up{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;margin:14px 0 12px;padding:12px 16px;background:#C9EBD2;text-align:left}.cg-up small{grid-row:2;grid-column:1/-1;font-size:19px;line-height:1.2}.cg-up span,.cg-two .llg-key{display:flex;align-items:center;gap:5px}.cg-two{display:grid;gap:12px}.cg-two .llg-key{font-size:20px!important}' +
-  '.llg-ask-h{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px}.llg-ask-h>span{flex:none}.cg-wiz{display:flex;align-items:center;gap:8px;padding:2px 16px 2px 8px;border:2.5px solid ' + INK + ';border-radius:16px;background:#E1D3FA;font-weight:700;cursor:pointer}.cg-tip{display:flex;align-items:center;gap:8px;padding:4px 12px;border-radius:14px;background:#F1E9FD;color:' + INK + ';font-weight:400;font-size:19px;line-height:1.25}.cg-wiz svg,.cg-tip svg{flex:none}.llg-opts .cg-out{opacity:.35!important}.cg-out span{text-decoration:line-through}' +
+  '.llg-ask-h{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px}.llg-ask-h>span{flex:none}.cg-wiz{display:flex;align-items:center;gap:8px;padding:2px 16px 2px 8px;border:2.5px solid ' + INK + ';border-radius:16px;background:#E1D3FA;font-weight:700;cursor:pointer}.cg-tip{display:flex;align-items:center;gap:8px;padding:4px 12px;border-radius:14px;background:#F1E9FD;color:' + INK + ';font-weight:400;font-size:19px;line-height:1.25}.cg-wiz svg,.cg-tip svg{flex:none}.llg-opts .cg-out{opacity:.35!important}.cg-out span{text-decoration:line-through}.cg-p .llg-opts .cg-out{display:none}' +
   '.cg-p .cg-set{gap:10px;padding-top:10px}.cg-p .cg-len{gap:8px}.cg-p .cg-len .llg-key{min-width:190px;min-height:48px;padding:4px;font-size:18px!important}.cg-p .cg-len small{font-size:15px}.cg-p .cg-maps{grid-template-columns:1fr;gap:9px;width:396px}.cg-p .cg-maps button{grid-template-columns:176px 1fr;grid-template-rows:1fr 1fr;padding:0;border-radius:18px;text-align:left;column-gap:14px}.cg-p .cg-maps svg{grid-row:1/3;height:124px;border:0;border-right:3px solid ' + INK + '}.cg-p .cg-maps b{align-self:end;font-size:23px}.cg-p .cg-maps small{font-size:16px;padding-right:8px}' +
   '.cg-p .cg-info{min-height:auto}.cg-p .cg-board{display:grid;grid-template-columns:1fr auto;gap:7px 8px;padding:6px;border-width:3px 0 0;border-radius:0;align-content:start;box-shadow:0 300px 0 300px #FFF9E9}.cg-p .cg-board::before{content:"";position:absolute;left:-400px;right:-400px;top:-3px;height:3px;background:' + INK + '}.cg-p .cg-shop,.cg-p .cg-info{grid-area:1/1/2/3}.cg-p .cg-shop{grid-template-columns:repeat(6,1fr);gap:5px}.cg-p .cg-shop button{height:84px;padding:4px 0}.cg-p .cg-shop span{font-size:17px}.cg-p .cg-info:empty,.cg-p .has-sel .cg-next{display:none}@container (max-width:640px){[data-game=castle-guard] .llg-say{display:grid;align-content:center;min-height:2.5em}}.cg-p .cg-next{grid-area:2/1;padding:3px 8px;min-width:0}.cg-p .cg-next>b{font-size:15px}.cg-p .cg-next>div{gap:0 5px;min-height:36px;flex-wrap:nowrap}.cg-p .cg-next span{font-size:15px}.cg-p .cg-next svg{width:32px;height:32px}.cg-p .cg-go{grid-area:2/2}.cg-p .cg-go .llg-key{padding:4px 10px;font-size:17px!important;flex:0 0 auto}.cg-p .cg-go .cg-spd{flex:0 0 50px}.cg-p .has-sel .cg-go{grid-column:1/3;justify-self:end}' +
   '.cg-p .has-sel{align-content:start}.cg-p .cg-info{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px}.cg-p .cg-h{display:contents}.cg-p .cg-h p{font-size:18px;align-self:center}.cg-p .cg-h i svg{width:19px}.cg-p .cg-x{grid-area:1/3;width:44px;height:44px}.cg-p .cg-info .cg-up{grid-area:1/2;margin:0;padding:3px 12px;min-height:48px;gap:0 8px;font-size:17px!important}.cg-p .cg-info .cg-up small{font-size:15px;line-height:1.1}.cg-p .has-sel .cg-go .llg-key{min-height:44px;padding:2px 14px}.cg-p .cg-two{grid-area:2/1/3/4;display:flex;gap:8px}.cg-p .cg-two .llg-key{min-height:44px;padding:2px 14px;font-size:17px!important}' +
-  '.cg-p .llg-opts{grid-template-columns:1fr;gap:9px}.cg-p .llg-ask-h{font-size:16px;flex-wrap:wrap;gap:6px}.cg-p .cg-tip{font-size:16px}.cg-p .cg-wiz svg,.cg-p .cg-tip svg{width:34px;height:40px}'));
+  '.cg-p .llg-opts{grid-template-columns:1fr;gap:8px}.cg-p .llg-ask-h{font-size:16px;flex-wrap:wrap;gap:6px}.cg-p .cg-tip{font-size:16px}.cg-p .cg-wiz svg,.cg-p .cg-tip svg{width:30px;height:35px}.cg-p .cg-wiz{padding:0 14px 0 6px}.cg-p .llg-ask{padding:11px 14px 13px}.cg-p .llg-ask-h{min-height:40px;margin-bottom:4px}.cg-p .llg-ask-p{margin-bottom:4px}.cg-p .llg-ask-p svg{max-height:180px!important}.cg-p .llg-ask-q{margin-bottom:9px}'));
 
 L.game({
   id: 'castle-guard', name: 'Castle Guard', grades: '6 to 10', time: '8 to 14 min', tone: 'purple', packs: true, action: true, rules: {Sim: Sim, layout: layout, PAY: PAY, BONUS: BONUS, CURE: CURE, HEARTS: HEARTS, MAPS: MAPS},
