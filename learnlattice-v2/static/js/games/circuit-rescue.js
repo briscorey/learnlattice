@@ -98,7 +98,7 @@ function same(a, b) { return Math.abs(a - b) < .03; }
 /* What is wrong? Always answered by asking the solver, never by comparing with the stored solution. null = it works. */
 function judge(P) {
   var B = P.B, I = solve(B), ids = Object.keys(B).filter(function (i) { return B[i]; }), lv = levels(P, I), of = function (k) { return ids.filter(function (i) { return B[i].k === k; }); }, any = ids.some(function (i) { return Math.abs(I[i] || 0) > 1e-4; }), am = of('amm')[0];
-  if (shorted(B, I)) return {t: 'Short circuit!', w: (P.type === 'amm' || P.type === 'combo') && Math.abs(I[am] || 0) > 60 ? 'The ammeter has almost no resistance, so beside a lamp it makes a short circuit. Put it <b>in series</b>, in the path.' : 'There is a path from + to ' + M + ' with only wire. It has almost no resistance, so a huge current flows and the wires get hot. Every path needs a lamp or another part.', hot: ids.filter(function (i) { return Math.abs(I[i] || 0) > 60; })};
+  if (shorted(B, I)) return {t: 'Short circuit!', w: (P.type === 'amm' || P.type === 'combo') && Math.abs(I[am] || 0) > 60 ? 'The ammeter has almost no resistance, so beside a lamp it makes a short circuit. Put it <b>in series</b>, in the path.' : 'There is a path from + to ' + M + ' with only wire. It has almost no resistance, so a huge current flows and the wires get hot. Every path needs a lamp or a resistor.', hot: ids.filter(function (i) { return Math.abs(I[i] || 0) > 60; })};
   var f = of('fuse').filter(function (i) { return Math.abs(I[i] || 0) > B[i].A; })[0]; if (f) return {t: 'The fuse melted.', w: 'The circuit needs ' + num(Math.abs(I[f])) + ' A, but this fuse melts above ' + B[f].A + ' A. Add the currents of both paths.', melt: f, mark: [f]};
   if (P.hole && !B[P.hole]) return {t: 'There is still a gap.', w: 'Choose a part from the tray for the empty place.', ends: ends(B)};
   if (P.dial) { var id = ids.filter(function (i) { return B[i].ask; })[0], x = Math.abs(I[id]), d = P.dial, l = P.type === 'read' && !P.V; return Math.abs(d.v - x) < .02 ? null : {t: 'It reads ' + num(x) + ' A, not ' + num(d.v) + ' A.', w: Object.keys(P.read).length && !of('lamp').some(function (i) { return !same(Math.abs(I[i]), x); }) && of('amm').every(function (i) { return same(Math.abs(I[i]), x); }) ? 'Lamps do not use up current. Watch the dots: the same number pass every point in a single loop each second.' : l ? 'Watch the dots at the junctions. The current from the battery splits, then joins again. Total = path 1 + path 2.' : 'Each path has the full 6 V, so its current is 6 V ÷ its resistance. The battery carries the sum of the paths.', mark: [id]}; }
@@ -134,6 +134,7 @@ function judge(P) {
   if (P.fuse) { var fu = of('fuse')[0]; if (!fu) return {t: 'There is no fuse.', w: 'Plain wire would never melt first. Put a fuse in the gap.'}; if (B[fu].A !== P.fuse) return {t: 'It works, but it is not safe.', w: 'The circuit takes ' + num(Math.abs(I[fu])) + ' A. A ' + B[fu].A + ' A fuse lets far more through before it melts, and the wires could get hot. Choose a smaller one.', mark: [fu]}; }
   return null;
 }
+function nb(t) { return t.replace(/(\d) (?=[AVΩ](?![a-z]))/g, '$1\u00a0'); }
 function num(x) { return String(Math.round(x * 100) / 100); }
 function ends(B) { var d = {}; Object.keys(B).forEach(function (i) { if (!B[i]) return; var e = EDGES[i]; [e.a, e.b].forEach(function (n, k) { d[n] = (d[n] || 0) + (B[i].k === 'snap' ? 0 : 1); }); }); return Object.keys(d).filter(function (n) { return d[n] === 1; }).map(Number); }
 function apply(P, s) { if (s.dial != null) { P.dial.v = s.dial; return; } if (s.cut) { delete P.B[s.id]; return; } if (!s.t) { P.B[s.id].plus = s.plus; return; } place(P, s.id, s.t); if (s.plus) P.B[s.id].plus = s.plus; }
@@ -259,12 +260,12 @@ function start(g) {
     var T = g.still ? 500 : 1000; g.wait(T * (hot ? 1.5 : 1)).then(function () { if (j && j.melt) { B[j.melt].blown = true; power(true); g.sfx('bump'); draw(); return g.wait(T); } if (!demo && P.one != null && !hot && (!j || j.demo)) { return g.wait(T * .4).then(function () { open2 = true; power(true); g.say('Now the new switch opens…'); g.sfx('tick'); draw(); return g.wait(T * 1.6); }); } return g.wait(T * .5); }).then(function () {
       if (demo) { if (hot) power(false); busy = false; draw(); tools(); return; }
       if (!j) return won(); if (touched || !P.demo) slips++; g.no(); marks = j.mark || []; tips = j.ends || []; if (hot) power(false); draw();
-      return g.feedback({ok: false, title: j.t, why: j.w, next: 'Try again'}).then(function () { if (j.melt) delete B[j.melt].blown; open2 = false; power(false); busy = false; g.say(P.say); draw(); tools(); });
+      return g.feedback({ok: false, title: nb(j.t), why: nb(j.w), next: 'Try again'}).then(function () { if (j.melt) delete B[j.melt].blown; open2 = false; power(false); busy = false; g.say(P.say); draw(); tools(); });
     });
   }
   function won() {
     var ok = slips === 0; if (!ok) bad.push(n); done = true; open2 = false; power(true); litN = n + 1; g.say('Light!'); draw(); g.log({ok: ok, q: P.q, a: P.a, why: P.why, skill: P.type}); g.ok(wide ? 200 : 210, wide ? 210 : 80, 'Light!');
-    g.wait(g.still ? 500 : 1300).then(function () { return g.feedback({ok: true, title: P.good[0], why: P.good[1], next: n === N - 1 ? 'Finish' : 'Next building'}); }).then(function () { n++; next(); });
+    g.wait(g.still ? 500 : 1300).then(function () { return g.feedback({ok: true, title: nb(P.good[0]), why: nb(P.good[1]), next: n === N - 1 ? 'Finish' : 'Next building'}); }).then(function () { n++; next(); });
   }
 
   g.on(tray, 'click', function (ev) { var b = ev.target.closest('button'); if (!b || busy || g.paused) return; if (b.dataset.n) return turn(+b.dataset.n); if (b.dataset.t && Date.now() - hush < 80) return; cur = 'cut' in b.dataset ? 'cut' : P.tray[+b.dataset.t]; g.sfx('tick'); g.say(cur === 'cut' ? 'Tap a wire or part to take it off.' : cur.k === 'wire' ? 'Drag from peg to peg, or tap a gap.' : 'Tap the board to put it there.'); tools(); });

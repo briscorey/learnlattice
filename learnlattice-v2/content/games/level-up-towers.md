@@ -41,7 +41,7 @@ questions:
   - {q: "Three numbers are 4, 9 and 5. Add a fourth so that the mean is 7.", a: "10"}
   - {q: "The numbers 3, 5, 6 and 10 have mean 6. Which number can you add to keep the mean the same?", a: "6"}
   - {q: "Give five numbers with median 4 and mean 5.", a: "For example 2, 3, 4, 7, 9"}
-  - {q: "Heights 2, 3 and 6 come up 3, 1 and 4 times. Find the mean.", a: "33 ÷ 8 = 4.125"}
+  - {q: "Heights 2, 3 and 5 come up 4, 2 and 2 times. Find the mean.", a: "24 ÷ 8 = 3"}
 talk:
   - "One worker earns ten times as much as the others. Which average changes a lot, and which one hardly moves?"
   - "You add one tower and the mean goes up. What do you know about that tower?"

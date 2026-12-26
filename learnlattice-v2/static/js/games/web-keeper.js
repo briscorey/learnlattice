@@ -64,6 +64,7 @@ function art(k) {
   }).join('');
 }
 var NM = {alg: 'tiny algae', weed: 'pondweed', flea: 'water fleas', snail: 'pond snails', larva: 'dragonfly larvae', stick: 'sticklebacks', tduck: 'tufted ducks', heron: 'herons', bact: 'bacteria', fungi: 'fungi', grass: 'grass', acacia: 'acacia trees', zebra: 'zebras', impala: 'impalas', giraffe: 'giraffes', lion: 'lions', cheetah: 'cheetahs', sweed: 'seaweed', zoo: 'zooplankton', damsel: 'damselfish', parrot: 'parrotfish', urchin: 'sea urchins', trigger: 'triggerfish', shark: 'reef sharks', oak: 'oak trees', bramble: 'brambles', cat: 'caterpillars', mouse: 'wood mice', tit: 'blue tits', hawk: 'sparrowhawks', owl: 'tawny owls', fox: 'foxes', cope: 'copepods', bow: 'bowhead whales', cod: 'Arctic cod', seal: 'ringed seals', beluga: 'beluga whales', bear: 'polar bears', orca: 'orcas', rice: 'rice', hopper: 'planthoppers', asnail: 'apple snails', rat: 'rats', spider: 'spiders', frog: 'frogs', duck: 'ducks', snake: 'snakes', dgrass: 'desert grass', cactus: 'cacti', ants: 'harvester ants', krat: 'kangaroo rats', jack: 'jackrabbits', lizard: 'horned lizards', rattle: 'rattlesnakes', rthawk: 'red-tailed hawks'},
+  PART = {oak: {cat: 'the leaves of oak trees', mouse: 'acorns from oak trees'}, bramble: {all: 'berries from brambles'}, acacia: {all: 'the leaves of acacia trees'}, dgrass: {ants: 'the seeds of desert grass', krat: 'the seeds of desert grass'}},
   MASS = {weed: 1, grass: 1, sweed: 1, rice: 1, dgrass: 1}, PLANT = {alg: 1, weed: 1, grass: 1, acacia: 1, sweed: 1, oak: 1, bramble: 1, rice: 1, dgrass: 1, cactus: 1}, DEC = {bact: 1, fungi: 1}, TREE = {oak: 1, acacia: 1}; // a tree lives so long that its number stays the same here
 /* every feeding link is true for the real species. s: key x y (0 to 1). c: bronze chain, cx: one more. d: decomposer x y eats what. cut: silver leaves one of these sets out. e: [who, -1 or 1, icon, text, visitor] */
 var HB = [
@@ -131,10 +132,11 @@ function start(g) {
   var W = g.W, H = g.H, wide = g.wide, lv = g.level, ROUNDS = lv === 'bronze' ? 5 : 4, S = wide ? 1.08 : .72, X0 = wide ? 74 : 48, X1 = wide ? 818 : 372, Y0 = wide ? 74 : 44, Y1 = wide ? 478 : 386,
     n = 0, bad = [], order = g.rng.shuffle(HB), h, sp, ln, st, N, pos, sel = -1, phase = '', busy = false, resolve, slips, firstBad, old = 0, copies = [], flows = [], time = 0, tag, ev, ask = [], guess = [], tiles, slot, en, root, side, bubs = [], tags = [], ghost, hot = [];
   function nm(i, c) { var s = NM[sp[i]]; return c ? cap(s) : s; }
+  function fd(f, e) { var q = PART[sp[f]]; q = q && (q[sp[e]] || q.all); return q || nm(f); } // the part that is really eaten: leaves, seeds, acorns
   function list(a) { return a.length < 2 ? a[0] : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
   function food(i) { return ln.filter(function (l) { return l[1] === i; }).map(function (l) { return l[0]; }); }
   function has(a, b) { return ln.findIndex(function (l) { return l[0] === a && l[1] === b; }); }
-  function eats(i) { var f = food(i); return DEC[sp[i]] ? nm(i, 1) + ' break down dead ' + NM[sp[f[0]]] + '.' : f.length ? nm(i, 1) + ' eat ' + list(f.map(function (j) { return nm(j); })) + '.' : nm(i, 1) + (MASS[sp[i]] ? ' makes its' : ' make their') + ' own food from sunlight.'; }
+  function eats(i) { var f = food(i); return DEC[sp[i]] ? nm(i, 1) + ' break down dead ' + NM[sp[f[0]]] + '.' : f.length ? nm(i, 1) + ' eat ' + list(f.map(function (j) { return fd(j, i); })) + '.' : nm(i, 1) + (MASS[sp[i]] ? ' makes its' : ' make their') + ' own food from sunlight.'; }
 
   /* ── a round ── */
   function next() {
@@ -164,12 +166,12 @@ function start(g) {
   function back() { return st.filter(function (x) { return x === 2; }).length; }
   var CD;
   function cards() { // one card for each eater; on silver and gold some cards start from the food instead
-    var mix = g.rng.shuffle(sp.map(function (_, i) { return i; })), k = lv === 'bronze' ? 0 : 3; do deal(k); while (CD.length > 7 && k--);
+    var mix = g.rng.shuffle(sp.map(function (_, i) { return i; })), k = lv === 'bronze' ? 0 : 3; do deal(k); while ((CD.length > 7 || CD.reduce(function (s, c) { return s + 9 + Math.max(58, Math.ceil(c.t.length / 16) * 21 + 9); }, 0) > 495) && k--);
     CD = g.rng.shuffle(CD);
     function deal(k) {
       var left = ln.map(function (_, i) { return i; }); CD = [];
-      mix.forEach(function (i) { var m = left.filter(function (q) { return ln[q][0] === i; }); if (!m.length || m.length < 2 && lv === 'silver' || CD.length >= k) return; left = left.filter(function (q) { return m.indexOf(q) < 0; }); CD.push({i: i, l: m, t: nm(i, 1) + (MASS[sp[i]] ? ' is' : ' are') + ' eaten by ' + list(m.map(function (q) { return nm(ln[q][1]); })) + '.'}); });
-      sp.forEach(function (_, i) { var m = left.filter(function (q) { return ln[q][1] === i; }); if (m.length) CD.push({i: i, l: m, t: DEC[sp[i]] ? eats(i) : nm(i, 1) + ' eat ' + list(m.map(function (q) { return nm(ln[q][0]); })) + '.'}); });
+      mix.forEach(function (i) { var m = left.filter(function (q) { return ln[q][0] === i; }); if (!m.length || m.length < 2 && lv === 'silver' || CD.length >= k) return; left = left.filter(function (q) { return m.indexOf(q) < 0; }); CD.push({i: i, l: m, t: PLANT[sp[i]] ? cap(list(m.map(function (q) { return nm(ln[q][1]); }))) + ' feed on ' + nm(i) + '.' : nm(i, 1) + ' are eaten by ' + list(m.map(function (q) { return nm(ln[q][1]); })) + '.'}); });
+      sp.forEach(function (_, i) { var m = left.filter(function (q) { return ln[q][1] === i; }); if (m.length) CD.push({i: i, l: m, t: DEC[sp[i]] ? eats(i) : nm(i, 1) + ' eat ' + list(m.map(function (q) { return fd(ln[q][0], i); })) + '.'}); });
     }
   }
 
@@ -195,7 +197,7 @@ function start(g) {
   function at(q) { var b = -1, m = 70 * S; pos.forEach(function (p, i) { var d = Math.hypot(p.x - q.x, (p.y + 8 * S - q.y) * 1.1); if (d < m) { m = d; b = i; } }); return b; }
   function curve(a, b, k) { // from the edge of one to the edge of the other
     var A = {x: a.x, y: a.y + 9 * S}, B = {x: b.x, y: b.y + 9 * S}, dx = B.x - A.x, dy = B.y - A.y, D = Math.hypot(dx, dy) || 1, u = dx / D, v = dy / D,
-      out = function (p, q, s, gap) { for (var r = 30 * S; r < D * .45; r += 2) { var x = q.x + s * u * r, y = q.y + s * v * r, lx = Math.abs(x - (p.L || p.x)), e = Math.hypot((x - p.x) / 60, (y - p.y - 3 * S) / 49) / S; if (e > 1 && (!p.yb || lx > p.w / 2 + gap || y > p.yb + gap + (phase === 'web' || phase === 'tag' ? 0 : 15) || y < p.y + 40 * S - gap)) break; } return {x: x, y: y}; };
+      out = function (p, q, s, gap) { for (var x = q.x, y = q.y, r = 30 * S; r < D * .45; r += 2) { x = q.x + s * u * r; y = q.y + s * v * r; var lx = Math.abs(x - (p.L || p.x)), e = Math.hypot((x - p.x) / 60, (y - p.y - 3 * S) / 49) / S; if (e > 1 && (!p.yb || lx > p.w / 2 + gap || y > p.yb + gap + (phase === 'web' || phase === 'tag' ? 0 : 15) || y < p.y + 40 * S - gap)) break; } return {x: x, y: y}; };
     A = out(a, A, 1, 2); B = out(b, B, -1, 7); var C = {x: (A.x + B.x) / 2 - v * k * D, y: (A.y + B.y) / 2 + u * k * D};
     return {A: A, B: B, C: C, at: function (t) { var w = 1 - t; return {x: w * w * A.x + 2 * w * t * C.x + t * t * B.x, y: w * w * A.y + 2 * w * t * C.y + t * t * B.y}; }};
   }
@@ -243,7 +245,7 @@ function start(g) {
     else { var m = sp.findIndex(function (_, q) { return has(a, q) >= 0 && has(q, b) >= 0; }); t = 'No card says that.'; why = m >= 0 ? 'The energy goes through the ' + nm(m) + ' first: ' + nm(a) + ' → ' + nm(m) + ' → ' + nm(b) + '.' : 'No card says that ' + nm(b) + ' eat ' + nm(a) + '. ' + eats(b); }
     g.feedback({ok: false, title: t, why: why, next: 'Try again'}).then(function () { busy = false; draw(); tell(); });
   }
-  function eats2(f, e) { return DEC[sp[e]] ? nm(e, 1) + ' break down dead ' + nm(f) + '.' : nm(e, 1) + ' eat ' + nm(f) + '.'; }
+  function eats2(f, e) { return DEC[sp[e]] ? nm(e, 1) + ' break down dead ' + nm(f) + '.' : nm(e, 1) + ' eat ' + fd(f, e) + '.'; }
   function good(i) {
     var c = curve(pos[ln[i][0]], pos[ln[i][1]], .07).at(.5); g.sfx('ok'); g.burst(c.x, c.y, 8); draw(); panel(); tell();
     if (st.every(function (x) { return x === 1; })) { busy = true; g.wait(500).then(resolve); }
@@ -297,7 +299,7 @@ function start(g) {
   function result() {
     var miss = [], all; ask.forEach(function (a, j) { var ok = guess[j] === a.up; if (!ok) miss.push(a); bubs[j].className = 'wk-b res ' + (ok ? 'ok' : 'no'); bubs[j].innerHTML = '<b class="' + (a.up ? 'u' : 'd') + '">' + (a.up ? UP : DOWN) + '</b><span>' + (ok ? '✓' : '✗') + '</span>'; g.log({ok: ok, q: h.t + ': ' + ev.e[3] + ' What happens to the ' + nm(a.t) + '?', a: MASS[sp[a.t]] ? (a.up ? 'It goes up' : 'It goes down') : a.up ? 'They go up' : 'They go down', why: story(a), skill: a.path.length > 2 ? 'indirect effects' : 'direct effects'}); });
     done(!miss.length); all = miss.length ? miss : [ask.slice().sort(function (a, b) { return b.path.length - a.path.length; })[0]]; if (miss.length) g.no(); else g.sfx('ok');
-    var q = Promise.resolve(); all.slice(0, 2).forEach(function (a, i) { q = q.then(function () { hot = []; for (var k = 1; k < a.path.length; k++) hot.push(Math.max(has(a.path[k - 1], a.path[k]), has(a.path[k], a.path[k - 1]))); draw(); return g.feedback({ok: !miss.length, title: miss.length ? nm(a.t, 1) + ' went ' + (a.up ? 'up' : 'down') + '. Follow the yellow arrow' + (a.path.length > 2 ? 's' : '') + '.' : ask.length > 1 ? 'You saw it coming.' : 'Yes, ' + nm(a.t) + ' went ' + (a.up ? 'up' : 'down') + '.', why: story(a), next: 'Next'}); }); });
+    var q = Promise.resolve(); all.slice(0, 2).forEach(function (a, i) { q = q.then(function () { hot = []; for (var k = 1; k < a.path.length; k++) hot.push(Math.max(has(a.path[k - 1], a.path[k]), has(a.path[k], a.path[k - 1]))); draw(); return g.feedback({ok: !miss.length, title: miss.length ? nm(a.t, 1) + ' went ' + (a.up ? 'up' : 'down') + '. Follow the yellow arrow' + (a.path.length > 2 ? 's' : '') + '.' : ask.length > 1 ? 'You saw it coming.' : 'Yes, ' + nm(a.t) + ' went ' + (a.up ? 'up' : 'down') + '.', why: !miss.length && ask.length === 2 && ask[0].path.length + ask[1].path.length < 5 ? story(ask[0]) + ' ' + story(ask[1]) : story(a), next: 'Next'}); }); });
     q.then(function () { hot = []; if (lv === 'gold') return energy(); over(); });
   }
   function over() { n++; next(); }

@@ -15,7 +15,7 @@ var so4 = 'S 0 0,~O -.95 -.85,~O -.95 .85', xo3 = ' 0 0,O 0 -1.25,~O -1.08 .62';
 var MOL = {
   H2: '~H -.47 0', O2: '~O -.6 0', N2: '~N -.58 0', Cl2: '~Cl -.76 0', O3: 'O 0 -.35,~O -1.06 .32',
   H2O: 'O 0 0,~H -.85 .66', H2O2: '@H -1.2 -.75,~O -.62 0', CO2: '~O -1.22 0,C 0 0', CO: 'C -.62 0,O .62 0', NO: 'N -.6 0,O .6 0', NO2: '~O -1.1 .47,N 0 0', SO2: '~O -1.14 .67,S 0 0', SO3: 'O 0 -1.25,~O -1.08 .62,S 0 0',
-  H2S: 'S 0 0,~H -.86 .82', HCl: 'H -.85 0,Cl .3 0', NH3: '~H -1.02 .42,N 0 -.1,H .05 .98', CH4: 'H 0 -1.16,~H -1.1 .42,C 0 0,H .08 1.06',
+  H2S: 'S 0 0,~H -.86 .82', HCl: 'Cl .3 0,H -.92 0', NH3: '~H -1.02 .42,N 0 -.1,H .05 .98', CH4: 'H 0 -1.16,~H -1.1 .42,C 0 0,H .08 1.06',
   C2H2: '~H -1.72 0,~C -.62 0', C2H4: '~H -1.24 -.95,~H -1.24 .95,~C -.65 0', C2H6: '@H -1.02 -1,@H -1.75 .25,@H -.75 1.08,~C -.65 0',
   C3H8: '~H -.45 -1.38,~H -2.12 -.15,~H -1.75 1.2,~H -.85 1.35,~C -1.12 .3,C 0 -.35',
   C4H10: '@H -2.68 -.15,@H -2.3 1.2,@H -1.35 1.35,@H -1.05 -1.38,@H -.12 -1.38,@C -1.68 .3,@C -.56 -.35',
@@ -25,7 +25,7 @@ var MOL = {
   HNO3: 'H 1.9 .15,N' + xo3, H2SO4: 'H -1.85 1.15,H 1.85 1.15,' + so4,
   NaCl: 'Na -.9 0,Cl .9 0', KCl: 'K -.92 0,Cl .92 0', MgO: 'Mg -.8 0,O .8 0', CaO: 'Ca -.84 0,O .84 0', CuO: 'Cu -.82 0,O .82 0', FeS: 'Fe -.9 0,S .9 0', Na2O: '~Na -1.6 0,O 0 0',
   Fe3O4: '@O -2.4 -.8,@Fe -.8 -.8,@O .8 -.8,Fe -2.4 .8',
-  NaOH: 'Na -1.4 0,H 1.15 -.1,O .2 0', CaCO3: 'Ca -1.5 0,@O 0 -1.05,O 1.8 0,C .6 0', Na2CO3: 'Na -1.65 -.95,Na 1.65 -.95,C' + xo3, NaHCO3: 'Na -1.65 -.95,H 1.92 .2,C' + xo3, CuSO4: 'Cu -2.25 0,' + so4, Na2SO4: 'Na -2.2 0,Na 2.2 0,' + so4,
+  NaOH: 'Na -1.4 0,O .2 0,H 1.22 -.3', CaCO3: 'Ca -1.5 0,@O 0 -1.05,O 1.8 0,C .6 0', Na2CO3: 'Na -1.65 -.95,Na 1.65 -.95,C' + xo3, NaHCO3: 'Na -1.65 -.95,H 1.92 .2,C' + xo3, CuSO4: 'Cu -2.25 0,' + so4, Na2SO4: 'Na -2.2 0,Na 2.2 0,' + so4,
   KClO3: 'K -1.75 -.95,Cl' + xo3, AgNO3: 'Ag -1.75 -.95,N' + xo3, 'Cu(NO3)2': '~O -1.55 -1.05,~O -1.55 1.05,~O -3.4 0,~N -2.15 0,Cu 0 0'
 };
 ['Mg', 'Ca', 'Zn', 'Cu', 'Fe', 'Al'].forEach(function (m, i) {
@@ -120,7 +120,7 @@ function eqHtml(e, n, st) { return [0, 1].map(function (s) { return e.sp.map(fun
 var cache = {};
 function model(f) {
   if (cache[f]) return cache[f];
-  var a = [], b = [9, 9, -9, -9]; (MOL[f] || f + ' 0 0').split(',').forEach(function (t) { var m = /([~@]?)(\w+) (\S+) (\S+)/.exec(t), y = +m[4], q = {e: m[2], x: +m[3], y: y, r: EL[m[2]][3]}; a.push(q); if (m[1]) a.push({e: q.e, x: -q.x, y: m[1] === '~' ? y : -y, r: q.r}); });
+  var a = [], b = [9, 9, -9, -9]; (MOL[f] || f + ' 0 0').split(',').forEach(function (t) { var m = /([~@]?)(\w+) (\S+) (\S+)/.exec(t), y = +m[4], q = {e: m[2], x: +m[3], y: y, r: EL[m[2]][3]}; a.push(q); if (m[1]) a.push({e: q.e, x: -q.x, y: m[1] === '~' ? y : -y, r: q.r}); }); a.sort(function (p, q) { return (p.e === 'H') - (q.e === 'H'); });
   a.forEach(function (q) { b = [Math.min(b[0], q.x - q.r), Math.min(b[1], q.y - q.r), Math.max(b[2], q.x + q.r), Math.max(b[3], q.y + q.r)]; });
   var cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, ion = METAL.test(f) && a.length > 1, pad = ion ? .22 : .06; a.forEach(function (q) { q.x -= cx; q.y -= cy; });
   return cache[f] = {a: a, w: b[2] - b[0] + 2 * pad, h: b[3] - b[1] + 2 * pad, ion: ion, one: a.length < 2};
@@ -133,7 +133,7 @@ function pic(f, w, h) { var m = model(f), a = m.w * U + 4, b = m.h * U + 4; retu
 
 function start(g) {
   var W = g.W, wide = g.wide, r = g.rng, still = g.still, n = 0, bad = [], e, cnt, awake, slips, hints, tries, busy = true, tilt = 0, goal = 0, held = null, rows,
-    TR = wide ? [{x: 30, y: 98, w: 416, h: 292}, {x: 754, y: 98, w: 416, h: 292}] : [{x: 6, y: 96, w: 201, h: 186}, {x: 213, y: 96, w: 201, h: 186}],
+    TR = wide ? [{x: 30, y: 108, w: 416, h: 282}, {x: 754, y: 108, w: 416, h: 282}] : [{x: 6, y: 102, w: 201, h: 180}, {x: 213, y: 102, w: 201, h: 180}],
     BD = wide ? {x: 464, y: 98, w: 272, h: 312} : {x: 6, y: 318, w: 408, h: 122}, by = wide ? 440 : 304, smax = wide ? 46 : 26;
 
   /* the room */
@@ -144,15 +144,15 @@ function start(g) {
     '<g stroke="'+INK+'" stroke-width="3.5" stroke-linejoin="round"><g transform="translate(0 -78)">'+shelf+'<path d="M-600 60H'+(W + 600)+'v14H-600z" fill="#E0A878"/></g>' +
     (wide ? '<g transform="translate(600 250)"><path d="M-660 -160h-190v240h190zM660 -160h190v240h-190z" fill="#FFF6D2"/><path d="M-660 20q-50-60-95-10t-95-20v90h190zM660 20q50-60 95-10t95-20v90h-190z" fill="#ADDCB9"/><path d="M-755 -160v240M755 -160v240" fill="none"/></g>' : '') +
     '<path d="M-600 '+bench+'H'+(W + 600)+'v900H-600z" fill="#F2C48D"/><path d="M-600 '+bench+'H'+(W + 600)+'v13H-600z" fill="#D99A5B"/></g><g stroke="#DDA468" stroke-width="3" fill="none"><path d="M-600 '+(bench + 52)+'q300 14 620-4t700 6 1000-4M-600 '+(bench + 104)+'q400-12 800 2t1500-4"/></g>');
-  var sv = g.svg('<g stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"><path d="M'+(W / 2 - (wide ? 62 : 40))+' '+(bench + 8)+'h'+(wide ? 124 : 80)+'l-20-'+(wide ? 22 : 100)+'h-'+(wide ? 84 : 40)+'z" fill="#B79AE8"/>'+'</g><g class="beam"></g><g class="sd"></g><g class="sd"></g><g class="pin"></g><g class="fly"></g>', 'rb-sv');
-  var beam = sv.querySelector('.beam'), sds = sv.querySelectorAll('.sd'), fly = sv.querySelector('.fly'), pin = sv.querySelector('.pin'), layer = [];
+  var sv = g.svg('<g stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"><path d="M'+(W / 2 - (wide ? 62 : 40))+' '+(bench + 8)+'h'+(wide ? 124 : 80)+'l-20-'+(wide ? 22 : 100)+'h-'+(wide ? 84 : 40)+'z" fill="#B79AE8"/>'+'</g><g class="beam"></g><g class="sd"></g><g class="sd"></g><g class="pin"></g>', 'rb-sv');
+  var beam = sv.querySelector('.beam'), sds = sv.querySelectorAll('.sd'), pin = sv.querySelector('.pin'), layer = [];
   sds.forEach(function (s, k) {
     var t = TR[k], c = k ? ['#A6CBEE', '#E2F0FC'] : ['#F6AC80', '#FFEBDC'];
     s.innerHTML = '<g stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"><path d="M'+(t.x + t.w / 2 - 9)+' '+(t.y + t.h)+'h18v'+(by - t.y - t.h)+'h-18z" fill="#FBE27D"/><rect x="'+(t.x - 4)+'" y="'+(t.y + t.h - 4)+'" width="'+(t.w + 8)+'" height="13" rx="6" fill="#B79AE8"/><rect x="'+t.x+'" y="'+t.y+'" width="'+t.w+'" height="'+t.h+'" rx="22" fill="'+c[1]+'"/><path d="M'+(t.x + 14)+' '+(t.y + t.h - 26)+'q0 14 14 14h'+(t.w - 56)+'" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M'+(t.x + 2)+' '+(t.y + 34)+'v-12q0-20 20-20h'+(t.w - 44)+'q20 0 20 20v12z" fill="'+c[0]+'" stroke="none"/><path d="M'+t.x+' '+(t.y + 34)+'h'+t.w+'" stroke-width="3"/></g><text x="'+(t.x + t.w / 2)+'" y="'+(t.y + 26)+'" font-size="'+(wide ? 21 : 18)+'">'+(k ? 'Products' : 'Reactants')+'</text><g class="ms"></g>';
     layer[k] = s.querySelector('.ms');
   });
   beam.innerHTML = '<path d="M'+(TR[0].x + TR[0].w / 2 - 14)+' '+by+'L'+W / 2+' '+(by - 9)+'L'+(TR[1].x + TR[1].w / 2 + 14)+' '+by+'L'+W / 2+' '+(by + 9)+'z" fill="#FBE27D" stroke="'+INK+'" stroke-width="4" stroke-linejoin="round"/><circle cx="'+W / 2+'" cy="'+by+'" r="11" fill="#F5B8D3" stroke="'+INK+'" stroke-width="4"/>';
-  var ban = g.div('rb-ban', '', wide ? 30 : 6, wide ? 8 : 4, wide ? 1140 : 408, wide ? 78 : 86), board = g.svg('', 'rb-board'), ctl = g.div('rb-ctl', '', 0, wide ? 486 : 452, W, wide ? 110 : 132);
+  var ban = g.div('rb-ban', '', wide ? 30 : 6, wide ? 8 : 4, wide ? 1140 : 408, wide ? 78 : 86), board = g.svg('', 'rb-board'), fly = g.svg('', 'rb-sv'), ctl = g.div('rb-ctl', '', 0, wide ? 486 : 452, W, wide ? 110 : 132);
   board.style.pointerEvents = 'none';
   var go = g.div('rb-go', '<div class="rb-face"></div><button type="button" class="llg-key llg-key--main" data-go>React!</button><button type="button" class="llg-key" data-hint>Hint</button>', wide ? 464 : 6, wide ? 484 : 588, wide ? 272 : 408, wide ? 112 : 50), face = go.firstChild, buddy = 'bench'+r.int(1, 99);
   function mood(m) { face.innerHTML = g.creature(buddy, {tone: 'green', mood: m, body: 'blob', top: 'antennae', eyes: 2}); }
@@ -186,7 +186,7 @@ function start(g) {
       }
     });
     var m = [0, 1].map(function (s) { return e.els.reduce(function (a, q) { return a + atoms(s, q) * EL[q][2]; }, 0); }), d = m[1] - m[0];
-    e.tip = !d ? 0 : (d > 0 ? 1 : -1) * Math.max(4, Math.min(wide ? 15 : 11, Math.abs(d) / 4)); goal = awake ? e.tip : 0;
+    e.tip = !d ? 0 : (d > 0 ? 1 : -1) * Math.max(4, Math.min(wide ? 13 : 8, Math.abs(d) / 4)); goal = awake ? e.tip : 0;
   }
   function columns() {
     var k = e.els.length, cw = Math.min(wide ? 92 : 100, (BD.w - 16) / k), x0 = BD.x + BD.w / 2 - cw * k / 2, base = BD.y + BD.h - (wide ? 50 : 34), top = BD.y + (wide ? 66 : 50), max = 1, s = '', bw = Math.min(wide ? 30 : 32, cw / 2 - 4);
@@ -239,10 +239,10 @@ function start(g) {
   /* the small numbers are part of the substance */
   function locked(i) {
     if (busy || g.paused) return; busy = true; var x = e.sp[i], a = ALT[x.f], why, show = '';
-    if (!/\d/.test(x.f)) why = 'No small number means 1. ' + (model(x.f).one ? sub(x.f) + ' is one atom.' : 'One ' + sub(x.f) + ' has ' + Object.keys(x.el).map(function (q) { return '1 ' + EL[q][1]; }).join(' and ') + '.') + ' To get more, add another ' + sub(x.f) + '.';
+    if (!/\d/.test(x.f)) why = 'No number means 1. ' + (model(x.f).one ? sub(x.f) + ' is one atom.' : 'One ' + sub(x.f) + ' has ' + Object.keys(x.el).map(function (q) { return '1 ' + EL[q][1]; }).join(' and ') + '.') + ' To get more, add another ' + sub(x.f) + '.';
     else if (a) { why = sub(x.f)+' is '+name(x)+'. Change a small number and you could get <b>'+sub(a[0])+'</b>: '+a[1]+'. Add more '+sub(x.f)+', never a new number inside.'; if (MOL[a[0]] && MOL[x.f] && model(a[0]).a.length < 12) show = '<span class="rb-alt">'+pic(x.f, 74, 44)+'<b>is not</b>'+pic(a[0], 74, 44)+'</span>'; }
     else why = model(x.f).ion ? 'The charges in ' + name(x) + ' cancel only in this ratio. No other small numbers make this solid.' : 'In ' + name(x) + ' gas, atoms always go in twos: ' + sub(x.f) + '. Add more ' + sub(x.f) + ' to get more atoms.';
-    g.sfx('bump'); g.feedback({ok: false, title: 'The small numbers are locked.', why: why, show: show, next: 'Got it'}).then(function () { busy = false; });
+    g.sfx('bump'); g.feedback({ok: false, title: /\d/.test(x.f) ? 'The small numbers are locked.' : 'No small number here.', why: why, show: show, next: 'Got it'}).then(function () { busy = false; });
   }
 
   /* React!: the atoms leave the reactants and look for a place in the products */
@@ -270,9 +270,9 @@ function start(g) {
   }
   function clear() { if (e.stop) e.stop(); fly.innerHTML = ''; layer[0].style.opacity = layer[1].style.opacity = 1; go.classList.remove('off'); mood('happy'); }
   function landed(d) {
-    var a = awake;
+    awake = true; columns();
     if (d.length) {
-      slips++; awake = true; columns(); goal = e.tip; mood('sad'); g.no();
+      slips++; goal = e.tip; mood('sad'); g.no(); g.say('Which atoms do not match?');
       var over = d.filter(function (q) { return atoms(0, q) > atoms(1, q); }), less = d.filter(function (q) { return atoms(0, q) < atoms(1, q); }), z = over[0] || less[0], c = Math.abs(atoms(0, z) - atoms(1, z)), nl = 0, nr = 0; cnt.forEach(function (v, i) { if (e.sp[i].side) nr += v; else nl += v; });
       g.feedback({ok: false, title: c + ' ' + EL[z][1] + ' atom' + (c > 1 ? 's' : '') + (over.length ? (c > 1 ? ' have' : ' has') + ' nowhere to go.' : (c > 1 ? ' are' : ' is') + ' missing.'),
         why: (nl === nr ? 'You have '+nl+' on each side, but it is the <b>atoms</b> that must match. ' : over.length ? 'Atoms cannot disappear. ' : 'Atoms cannot be made. The dashed circles are still empty. ')+'Try this: '+tipText(), next: 'Go back'}).then(function () { clear(); e.guide = tries > 2; refresh(); busy = false; });
@@ -327,7 +327,7 @@ function start(g) {
   next();
 }
 
-document.head.appendChild(L.h('style', '', '.rb-sv text,.rb-board text{font-weight:700;text-anchor:middle}.rb-m{cursor:pointer;transition:transform .28s cubic-bezier(.3,1.3,.5,1),opacity .22s}.rb-m:hover{filter:drop-shadow(0 0 5px #F6AC80)}.rb-sv{pointer-events:none}.rb-sv .rb-m{pointer-events:auto}.rb-ban{display:flex;align-items:center;gap:14px;padding:0 18px;border:4px solid #1F2A2E;border-radius:20px;background:#fff;box-shadow:0 5px 0 #B79AE8}.rb-ban>div{flex:1;min-width:0}.rb-badge{display:grid;place-items:center;flex:none;width:56px;height:56px;border:3px solid #1F2A2E;border-radius:50%;background:#FBE27D}.rb-badge svg{width:36px;height:36px}.rb-w{display:flex;gap:14px;align-items:baseline;font-size:19px;line-height:1.15;white-space:nowrap}.rb-w span{color:#4B5659}.rb-eq{display:flex;align-items:center;gap:10px;font:700 31px/1.1 Atkinson Hyperlegible,sans-serif}.rb-h{display:inline-flex;align-items:center;gap:10px}.rb-h i{font-style:normal}.rb-flash{opacity:0;transform-box:fill-box;transform-origin:center;animation:rbFl 1.5s .3s ease-out}@keyframes rbFl{0%{opacity:0;transform:scale(.1)}35%{opacity:.75}to{opacity:0;transform:scale(1.7)}}.rb-q{animation:llgBob 1s infinite}.rb-t{display:inline-flex;align-items:center}.rb-t small{font-size:.58em;font-weight:400;color:#4B5659;align-self:flex-end;margin:0 0 6px 1px}.rb-k{display:inline-grid;place-items:center;min-width:36px;height:36px;padding:0 7px;border:3px solid #1F2A2E;border-radius:11px;background:#ADDCB9;font-size:26px}.rb-k.one{border-style:dashed;border-color:#8A979B;background:#fff;color:#66757A}.rb-k.pop{animation:rbPop .3s}@keyframes rbPop{40%{transform:scale(1.35)}}.rb-f{min-height:42px;padding:0 5px;border:0;border-radius:9px;background:none;cursor:pointer}.rb-f:hover{background:#FFF0C2}.rb-f sub{display:inline-block;margin:0 1px;padding:.62em .16em;border-radius:6px;background:#FFE9A8;font-size:.68em;vertical-align:-.28em}' +
+document.head.appendChild(L.h('style', '', '.rb-sv text,.rb-board text{font-weight:700;text-anchor:middle}.rb-m{cursor:pointer;transition:transform .28s cubic-bezier(.3,1.3,.5,1),opacity .22s}.rb-m:hover{filter:drop-shadow(0 0 5px #F6AC80)}.rb-sv{pointer-events:none}.rb-sv .rb-m{pointer-events:auto}.rb-ban{display:flex;align-items:center;gap:14px;padding:0 18px;border:4px solid #1F2A2E;border-radius:20px;background:#fff;box-shadow:0 5px 0 #B79AE8}.rb-ban>div{flex:1;min-width:0}.rb-badge{display:grid;place-items:center;flex:none;width:56px;height:56px;border:3px solid #1F2A2E;border-radius:50%;background:#FBE27D}.rb-badge svg{width:36px;height:36px}.rb-w{display:flex;gap:14px;align-items:baseline;font-size:19px;line-height:1.15;white-space:nowrap}.rb-w span{color:#4B5659}.rb-eq{display:flex;align-items:center;gap:10px;font:700 34px/1.1 Atkinson Hyperlegible,sans-serif}.long .rb-eq{font-size:30px}.rb-h{display:inline-flex;align-items:center;gap:10px}.rb-h i{font-style:normal}.rb-flash{opacity:0;transform-box:fill-box;transform-origin:center;animation:rbFl 1.5s .3s ease-out}@keyframes rbFl{0%{opacity:0;transform:scale(.1)}35%{opacity:.75}to{opacity:0;transform:scale(1.7)}}.rb-q{animation:llgBob 1s infinite}.rb-t{display:inline-flex;align-items:center}.rb-t small{font-size:.58em;font-weight:400;color:#4B5659;align-self:flex-end;margin:0 0 6px 1px}.rb-k{display:inline-grid;place-items:center;min-width:36px;height:36px;padding:0 7px;border:3px solid #1F2A2E;border-radius:11px;background:#ADDCB9;font-size:26px}.rb-k.one{border-style:dashed;border-color:#8A979B;background:#fff;color:#66757A}.rb-k.pop{animation:rbPop .3s}@keyframes rbPop{40%{transform:scale(1.35)}}.rb-f{min-height:42px;padding:0 5px;border:0;border-radius:9px;background:none;cursor:pointer}.rb-f:hover{background:#FFF0C2}.rb-f sub{display:inline-block;margin:0 1px;padding:.62em .16em;border-radius:6px;background:#FFE9A8;font-size:.68em;vertical-align:-.28em}' +
   '.rb-side{position:absolute;top:0;height:100%;display:flex;gap:9px}.rb-d{flex:1;min-width:0;display:flex;height:106px;border:3.5px solid #1F2A2E;border-radius:18px;background:#FFFDF6;box-shadow:0 5px 0 #A96F35;overflow:hidden}.rb-d button{border:0;background:none;cursor:pointer;padding:0}.rb-b{flex:0 0 44px;font-size:32px!important;font-weight:700!important;background:#FFE0C9!important}.rb-b:last-child{background:#CBEBD3!important}.rb-b:hover,.rb-p:hover{filter:brightness(.95)}.rb-b:active,.rb-p:active{filter:brightness(.88)}.rb-p{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#FFFDF6!important;border-left:2.5px solid #1F2A2E!important;border-right:2.5px solid #1F2A2E!important;font-weight:700!important;font-size:22px!important;line-height:1.1!important;white-space:nowrap}.n3 .rb-b{flex-basis:34px}.n3 .rb-p{font-size:18px!important}.rb-go{display:grid;grid-template-columns:76px 1fr;grid-template-rows:60px 44px;gap:5px 10px}.rb-face{grid-row:1/3;align-self:end}.rb-go .llg-key{min-height:0;padding:0;font-weight:700}.rb-go .llg-key--main{color:#fff;font-size:29px!important;font-family:Fraunces,serif}.rb-go.off{opacity:.55}.rb-alt{display:flex;align-items:center;gap:12px}.rb-win small{font-size:.62em;font-weight:400}' +
   '@container (max-width:640px){.rb-ban{gap:9px;padding:0 8px;border-width:3px;border-radius:15px}.rb-badge{width:36px;height:36px}.rb-badge svg{width:23px;height:23px}.rb-w{font-size:16px}.rb-eq{flex-wrap:wrap;gap:1px 4px;font-size:18.5px}.rb-h{gap:4px;flex-wrap:wrap}.long .rb-eq{font-size:16px}.rb-t small{margin:0 0 5px;font-size:.62em}.rb-k{min-width:24px;height:26px;padding:0 4px;border-width:2px;border-radius:7px;font-size:17px}.rb-f{min-height:29px;padding:0 2px}.rb-side{flex-direction:column;gap:5px}.rb-d{height:auto;border-width:3px;border-radius:13px;box-shadow:0 3px 0 #A96F35}.rb-d.n1{flex:0 0 66px}.rb-p{flex-direction:row;gap:6px;font-size:17px!important}.n3 .rb-b,.rb-b{flex-basis:40px}.n3 .rb-p{font-size:16px!important}.rb-go{grid-template-columns:50px 1fr 100px;grid-template-rows:48px}.rb-face{grid-row:1}.rb-go .llg-key--main{font-size:24px!important}}'));
 

@@ -149,7 +149,7 @@ var KIND = {
   king: {hp: 420, sp: 62, d: 15, r: 52, g: 0, m: 'king', boss: 'King Wobble', s: 2.1}, bur2: {hp: 900, sp: 70, d: 17, r: 48, g: 0, m: 'charge', boss: 'Baroness Burr', s: 1.75}, moth: {hp: 1500, sp: 96, d: 15, r: 46, g: 0, m: 'moth', boss: 'Madame Moth', s: 1.35},
   gloop: {hp: 5200, sp: 66, d: 20, r: 76, g: 0, m: 'gloop', boss: 'The Great Gloop', s: 2.35}
 };
-var LEVEL = {bronze: {T: 330, hp: .8, d: .56, sp: .87, n: .82, b: .72}, silver: {T: 360, hp: 1, d: .82, sp: 1, n: 1, b: 1}, gold: {T: 390, hp: 1.1, d: .95, sp: 1.05, n: 1.1, b: 1.12}};
+var LEVEL = {bronze: {T: 330, hp: .8, d: .56, sp: .87, n: .82, b: .72}, silver: {T: 360, hp: 1, d: .82, sp: 1, n: 1, b: 1}, gold: {T: 390, hp: 1.06, d: .9, sp: 1.05, n: 1.1, b: 1.12}};
 var GRID = 40, CELL = 64, CAP = 150;
 
 function World(opt) {

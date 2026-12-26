@@ -86,7 +86,7 @@ function place(f, rot, mir, B) {
   o.lines = f.lines.map(function (l) { return Object.assign({}, l, {a: mp(l.a), b: mp(l.b)}); }); o.arcs = f.arcs.map(function (a) { return Object.assign({}, a, {p: mp(a.p), from: ma(mir ? a.from + a.size : a.from)}); }); o.poly = f.poly && f.poly.map(mp); o.wall = f.wall && f.wall.map(mp); if (f.box) o.box = [ma(mir ? f.box[0] + f.box[1] : f.box[0]), f.box[1]];
   var pts = [o.tee, o.hole, o.aimEnd].concat(o.wall || []); o.lines.forEach(function (l) { pts.push(l.a, l.b); }); if (B.round) pts = [add(o.tee, 0, B.round), add(o.tee, 90, B.round), add(o.tee, 180, B.round), add(o.tee, f.x > 180 ? 270 : 90, f.x > 180 ? B.round : 0), o.tee, o.hole, o.aimEnd];
   var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; pts.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
-  var k = Math.min(B.w / (x1 - x0), B.h / (y1 - y0), B.max || 1.6), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, t = function (p) { return [B.x + B.w / 2 + (p[0] - cx) * k, B.y + B.h / 2 - (p[1] - cy) * k]; };
+  var k = Math.min(B.w / (x1 - x0), B.h / (y1 - y0), B.max || 2.6), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, t = function (p) { return [B.x + B.w / 2 + (p[0] - cx) * k, B.y + B.h / 2 - (p[1] - cy) * k]; };
   o.k = k; o.L = f.len * k; o.T = t(o.tee); o.H = t(o.hole); o.A = t(o.aimEnd); o.lines.forEach(function (l) { l.a = t(l.a); l.b = t(l.b); }); o.arcs.forEach(function (a) { a.p = t(a.p); }); o.poly = o.poly && o.poly.map(t); o.wall = o.wall && o.wall.map(t); o.t = t; return o;
 }
 if (typeof module !== 'undefined' && module.exports) { module.exports = {MAKE: MAKE, rounds: rounds, place: place, CARDS: CARDS, FACT: FACT}; return; }
@@ -114,7 +114,7 @@ function start(g) {
   g.wait(0); var isle = $('path[fill="#9ED98A"]');
   function inside(p) { var q = sv.createSVGPoint(); q.x = p[0]; q.y = p[1]; return isle.isPointInFill(q); }
   function segD(p, a, b) { var x = b[0] - a[0], y = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x * x + y * y || 1))); return Math.hypot(p[0] - a[0] - t * x, p[1] - a[1] - t * y); }
-  function clear(p) { var d = Math.min(Math.hypot(p[0] - F.T[0], p[1] - F.T[1]), Math.hypot(p[0] - F.H[0], p[1] - F.H[1]) - 8, segD(p, F.T, F.A), segD(p, F.T, F.H)); F.lines.forEach(function (l) { d = Math.min(d, segD(p, l.a, l.b)); }); (F.labs || []).forEach(function (q) { d = Math.min(d, Math.hypot(p[0] - q[0], p[1] - q[1]) - 14); }); if (F.wall) d = Math.min(d, segD(p, F.wall[0], F.wall[1])); return d; }
+  function clear(p) { var d = Math.min(Math.hypot(p[0] - F.T[0], p[1] - F.T[1]), Math.hypot(p[0] - F.H[0], p[1] - F.H[1]) - 8, segD(p, F.T, F.A), segD(p, F.T, F.H)); F.lines.forEach(function (l) { d = Math.min(d, segD(p, l.a, l.b)); }); (F.labs || []).forEach(function (q) { d = Math.min(d, Math.hypot(p[0] - q[0], p[1] - q[1]) - 14); }); if (F.wall) d = Math.min(d, segD(p, F.wall[0], F.wall[1])); if (F.o.guide && F0().kind === 'est') d = Math.min(d, segD(p, F.T, pt(F.T, 90, 250 * U)), segD(p, pt(F.T, 90, 232 * U), add(pt(F.T, 90, 232 * U), 0, 90 * U)), segD(p, pt(F.T, 90, 232 * U), add(pt(F.T, 90, 232 * U), 180, 90 * U))); return d; }
 
   /* ── one hole ── */
   function box() { var m = F0().kind; return m ? {x: wide ? 60 : 26, y: wide ? 60 : 40, w: wide ? 710 : 368, h: wide ? 420 : 312, max: wide ? 1 : .64, round: wide ? 215 : 230} : {x: wide ? 96 : 44, y: wide ? 74 : 56, w: wide ? 640 : 332, h: wide ? 384 : 286}; }

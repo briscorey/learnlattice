@@ -4,10 +4,13 @@
 (function () {
 'use strict';
 var L = window.LLG, INK = '#1F2A2E', TONE = ['pink', 'blue', 'yellow', 'green', 'orange'], BONUS = 100, SAFE = 100,
-  LV = {bronze: [1, 1, 1, 2, 2], silver: [1, 1, 2, 2, 3], gold: [1, 2, 2, 3, 3]}, AZ = 'ABCD',
+  LV = {bronze: [1, 1, 1, 2, 2], silver: [1, 1, 2, 2, 3], gold: [1, 2, 2, 3, 3]}, 
   BODY = ['blob', 'box', 'tall', 'drop', 'cloud', 'ghost', 'bean', 'star'], TOP = ['none', 'horns', 'antennae', 'leaf', 'cat', 'bunny', 'tuft', 'crown'];
 /* "Which material…?" makes no sense until the choices are there; "Which planet is nearest to the Sun?" does. Safe side: only these stay open. */
 var NEEDS = /\bwhich (?!(is|are|has|part|layer|planet|star|force|tool|particle|waves?|blood|scientist|gas|cells?|organ|element|process|angles?|sides?|direction|way|instrument|letter|box|bulb|three|average|colours?|quadrant|unit|units|state|type|kind|word|store|electromagnetic)\b)|\bwhich (is|are) (true|false|right|correct|the right)\b|\b(of these|following)\b/i;
+
+/* A to D, but 1 to 4 when the choices are letters themselves ("Which letter marks…") */
+function tags(q) { return q.opts.some(function (o) { return /\b[A-D]\b/.test(L.text(o.t)); }) ? '1234' : 'ABCD'; }
 
 function start(g) {
   var W = g.W, H = g.H, wide = g.wide, T = g.teams, N = T.length, cats = g.pack.cats, turn = 0, hist = [], S = {m: 'board'}, sand = null, r = g.rng,
@@ -67,8 +70,8 @@ function start(g) {
     else {
       var show = S.m === 'choices' || S.m === 'answer', ans = S.m === 'answer';
       h = '<div class="qb-band" style="--c:' + L.tones[TONE[s.c]].wash + '"><b>' + cats[s.c].name + '</b><span>' + (s.last ? 'Last question' : s.val + ' points') + '</span>' + (s.dbl ? '<em>Double! ' + s.val * 2 + '</em>' : '') + (S.m === 'think' && !s.last ? '<button type="button" data-a="back" title="Wrong square: back to the board" aria-label="Wrong square: back to the board">×</button>' : '') + '</div><div class="qb-body' + (show ? ' has' + (q.pic ? ' pic' : '') : '') + '">' + (q.pic ? '<div class="qb-pic">' + q.pic + '</div>' : '') + '<p class="qb-q">' + q.q + '</p>' +
-        (show ? '<div class="qb-opts">' + q.opts.map(function (o, i) { return '<' + (ans ? 'button type="button" data-why="' + i + '"' : 'div') + ' class="qb-opt' + (ans ? o.ok ? ' ok' : ' dim' : '') + (S.why === i ? ' look' : '') + '"><i>' + (ans && o.ok ? '✓' : AZ[i]) + '</i><span>' + o.t + '</span></' + (ans ? 'button' : 'div') + '>'; }).join('') + '</div>' : '<p class="qb-do"><svg viewBox="0 0 60 44" aria-hidden="true"><g stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"><rect x="3" y="6" width="42" height="32" rx="4" fill="#fff"/><path d="M11 17h18M11 26h12" fill="none"/><path class="qb-pen" d="M30 30l3-9 17-17 7 7-17 17z" fill="#FBE27D"/></g></svg>Every team writes one answer.</p>') +
-        (ans ? '<p class="qb-why">' + (S.why != null && !q.opts[S.why].ok ? '<b>' + AZ[S.why] + ':</b> ' + (q.opts[S.why].why || 'Not this one.') : '<b>Why?</b> ' + q.x) + '</p>' : '') + '</div>';
+        (show ? '<div class="qb-opts">' + q.opts.map(function (o, i) { return '<' + (ans ? 'button type="button" data-why="' + i + '"' : 'div') + ' class="qb-opt' + (ans ? o.ok ? ' ok' : ' dim' : '') + (S.why === i ? ' look' : '') + '"><i>' + (ans && o.ok ? '✓' : tags(q)[i]) + '</i><span>' + o.t + '</span></' + (ans ? 'button' : 'div') + '>'; }).join('') + '</div>' : '<p class="qb-do"><svg viewBox="0 0 60 44" aria-hidden="true"><g stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"><rect x="3" y="6" width="42" height="32" rx="4" fill="#fff"/><path d="M11 17h18M11 26h12" fill="none"/><path class="qb-pen" d="M30 30l3-9 17-17 7 7-17 17z" fill="#FBE27D"/></g></svg>Every team writes one answer.</p>') +
+        (ans ? '<p class="qb-why">' + (S.why != null && !q.opts[S.why].ok ? '<b>' + tags(q)[S.why] + ':</b> ' + (q.opts[S.why].why || 'Not this one.') : '<b>Why?</b> ' + q.x) + '</p>' : '') + '</div>';
     }
     card.hidden = false; card.innerHTML = h; var bd = card.querySelector('.qb-body'); if (S.m === 'think') fit(bd, wide ? 54 : 34, 18); else if (S.m === 'set') fit(bd, wide ? 40 : 24, 16); else fit(bd, wide ? 38 : 24, wide ? 20 : 13);
   }
@@ -89,7 +92,7 @@ function start(g) {
   function drawSand() { var e = side.querySelector('.qb-glass'), s = side.querySelector('.qb-sec'), f = sand ? sand.t / 30 : 1; if (e) { e.innerHTML = glass(Math.max(0, f)); e.classList.toggle('end', !!sand && sand.t <= 0); e.classList.toggle('idle', !sand); } if (s) s.textContent = sand.t > 0 ? Math.ceil(sand.t) + ' s left' : 'Again, 30 s'; }
   function say() {
     var m = S.m, L1 = S.sq && S.sq.last;
-    g.say(m === 'board' ? (left() ? L.esc(T[turn].name) + ', choose a square.' : 'Time for the last question.') : m === 'think' ? (S.sq.dbl ? 'Double points for everyone! Talk, then write.' : r2(['Talk quietly. Then write one answer.', 'Pass the pen. A new writer this time.', 'Agree on one answer. Can everyone explain it?'])) : m === 'choices' ? 'Write A, B, C or D, and your reason.' : m === 'answer' ? 'Boards up! Tap every team that was right.' : 'How sure are you? Set some points aside.');
+    g.say(m === 'board' ? (left() ? L.esc(T[turn].name) + ', choose a square.' : 'Time for the last question.') : m === 'think' ? (S.sq.dbl ? 'Double points for everyone! Talk, then write.' : r2(['Talk quietly. Then write one answer.', 'Pass the pen. A new writer this time.', 'Agree on one answer. Can everyone explain it?'])) : m === 'choices' ? (tags(S.q) === '1234' ? 'Write 1, 2, 3 or 4, and your reason.' : 'Write A, B, C or D, and your reason.') : m === 'answer' ? 'Boards up! Tap every team that was right.' : 'How sure are you? Set some points aside.');
     g.hud('<span class="llg-pill">' + (L1 ? 'Last question' : left() + ' left') + '</span>');
   }
   function r2(a) { return a[hist.length % a.length]; }
@@ -120,7 +123,7 @@ function start(g) {
     var part = cats.map(function () { return [0, 0]; }); T.forEach(function (t, i) { t.score = score(i); });
     hist.forEach(function (h) { var n = h.marks.filter(Boolean).length; part[h.sq.c][0] += n; part[h.sq.c][1] += N; g.log({ok: n * 2 >= N, q: h.q.q, a: h.q.a, why: h.q.x, skill: h.q.c}); });
     var weak = -1; part.forEach(function (p, i) { if (p[1] && p[0] < p[1] && (weak < 0 || p[0] / p[1] < part[weak][0] / part[weak][1])) weak = i; }); S = {m: 'over'}; T.forEach(function (t) { t.creature = t.face('glad'); });
-    g.end({line: weak < 0 ? 'Every team was right every time.' : 'The part to look at again: <b>' + cats[weak].name + '</b>.'});
+    g.end({line: weak < 0 ? 'Every team was right every time.' : hist.every(function (h) { return h.marks.filter(Boolean).length * 2 >= N; }) ? 'At least half the teams were right every time.' : 'The part to look at again: <b>' + cats[weak].name + '</b>.'});
   }
   /* names: tap, type, Enter */
   function rename(i) {

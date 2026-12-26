@@ -142,6 +142,8 @@ function start(g) {
     if (S.m === 'play') { if (/^h$/i.test(k)) act.hide(); else if (k === 'ArrowRight' || /^g$/i.test(k)) did('got'); else if (/^p$/i.test(k)) did('pass'); else if (/^x$/i.test(k)) did('oops'); return; }
     if (S.m === 'think' && N === 1 && /^[1-3]$/.test(k)) vote(0, +k - 1); else if (k === 'Enter' && e.target.tagName !== 'BUTTON') { var b = panel.querySelector('.llg-key--main'); if (b && !panel.hidden) b.click(); }
   };
+  /* a focused button outside the picture must never scroll the stage */
+  g.on(g.stage, 'scroll', function () { g.stage.scrollLeft = g.stage.scrollTop = 0; });
   g._si = {opt: opt, get S() { return S; }};
   g.bot = function (wrong) {
     if (busy || g._ask) return false;
