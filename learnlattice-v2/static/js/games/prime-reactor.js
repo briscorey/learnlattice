@@ -119,7 +119,7 @@ function start(g) {
       if (!t.kids) r = wide ? 46 : 34;
       (function put(q, d) { q.y = t.kids ? y0 + d * dy : cy0 + (cy1 - cy0) * .42; q.r = r; if (q.kids) { put(q.kids[0], d + 1); put(q.kids[1], d + 1); q.x = (q.kids[0].x + q.kids[1].x) / 2; } else q.x = x0 + (x1 - x0) * (k++ + .5) / lv.length; })(t, 0);
       (function lines(q) { if (q.kids) q.kids.forEach(function (z) { s += '<path d="M' + q.x + ' ' + (q.y + r * .8) + 'L' + z.x + ' ' + (z.y - r * .8) + '" stroke="#C9D3FF" stroke-width="4" stroke-linecap="round"/>'; lines(z); }); })(t);
-      (function nodes(q) { var a = 'data-id="' + i + '" role="button" tabindex="0" aria-label="' + q.n + '"'; s += q.ice ? crystal(q.x, q.y, r * .92, q.n, {cls: q.new_ ? 'new' : ''}) : '<g' + (q.kids ? ' opacity=".62"' : '') + '>' + atom(q.x, q.y, r, q.n, {sel: q === cur, cls: (q.new_ ? 'new ' : '') + (q.kids ? '' : 'pick'), at: q.kids ? '' : 'data-l="' + i + '.' + lv.indexOf(q) + '" role="button" tabindex="0" aria-label="' + q.n + '"'}) + '</g>'; q.new_ = 0; if (q.kids) q.kids.forEach(nodes); })(t);
+      (function nodes(q) { var a = 'data-id="' + i + '" role="button" tabindex="0" aria-label="' + q.n + '"'; s += q.ice ? crystal(q.x, q.y, r, q.n, {cls: q.new_ ? 'new' : ''}) : '<g' + (q.kids ? ' opacity=".62"' : '') + '>' + atom(q.x, q.y, r, q.n, {sel: q === cur, cls: (q.new_ ? 'new ' : '') + (q.kids ? '' : 'pick'), at: q.kids ? '' : 'data-l="' + i + '.' + lv.indexOf(q) + '" role="button" tabindex="0" aria-label="' + q.n + '"'}) + '</g>'; q.new_ = 0; if (q.kids) q.kids.forEach(nodes); })(t);
     });
     if (two) s = '<path d="M' + mx + ' ' + (cy0 + 40) + 'V' + (cy1 - 40) + '" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="4 12"/>' + s;
     return s;

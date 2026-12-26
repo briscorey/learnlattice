@@ -85,7 +85,11 @@ function start(g) {
   function key(s, k) { return '<i>' + KEYS[s.i][k] + '</i>'; }
   function stars(i) { for (var h = '', k = 0; k < NEED; k++) h += '<svg viewBox="0 0 24 24" class="' + (k < wins[i] ? 'on' : '') + '"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>'; return h; }
   function shell(s, tip, body) { s.el.innerHTML = '<div class="tt-h"><b>' + T[s.i].name + '</b><span class="tt-st">' + stars(s.i) + '</span><em>' + tip + '</em></div>' + body; fitIn(s.el); }
-  function fitIn(el) { var q = el.querySelector('.tt-q'); if (!q) return; var f = wide ? 26 : 20; q.style.fontSize = f + 'px'; while (el.scrollHeight > el.clientHeight + 1 && f > (wide ? 19 : 15)) q.style.fontSize = --f + 'px'; var o = el.querySelector('.tt-o'); f = wide ? 20 : 17; while (o && el.scrollHeight > el.clientHeight + 1 && f > 14) o.style.fontSize = --f + 'px'; }
+  function fitIn(el) {
+    var q = el.querySelector('.tt-q,.tt-w'), o = el.querySelector('.tt-o'), ask = q.classList.contains('tt-q'), f = wide ? (ask ? 26 : 21) : ask ? 20 : 16.5, lo = wide ? 17 : 14.5, r = document.createRange(); r.selectNodeContents(q);
+    function big() { return el.scrollHeight > el.clientHeight + 1 || r.getBoundingClientRect().height > q.getBoundingClientRect().height - 8 * (g.scale || 1); }
+    for (q.style.fontSize = f + 'px'; big() && f > lo;) q.style.fontSize = (f -= .5) + 'px'; for (f = wide ? 20 : 17; o && big() && f > 14;) o.style.fontSize = (f -= .5) + 'px';
+  }
   function ask(s) {
     s.mode = 'ask'; s.lock = LOCK;
     shell(s, 'Talk first<span class="tt-bar"><i></i></span>', '<p class="tt-q">' + s.q.q + '</p><div class="tt-o is-lock">' + s.q.opts.map(function (o, k) { return '<button type="button" data-k="' + k + '" disabled' + (s.out.indexOf(k) >= 0 ? ' class="out"' : '') + '>' + key(s, k) + '<span>' + o.t + '</span></button>'; }).join('') + '</div>');
@@ -124,7 +128,7 @@ function start(g) {
     g.wait(350).then(function () { cast(0); cast(1); g.sfx('bump'); mud(); g.ok(cx + (i ? 1 : -1) * z.gap * 1.3, z.y - 30 * z.h); });
     sides.forEach(function (s) { s.mode = 'wait'; shell(s, s.i === i ? 'You did it!' : 'Splash!', '<div class="tt-w ' + (s.i === i ? 'yes' : '') + '"><b class="big">' + (s.i === i ? 'The rope is yours.' : 'Mud bath!') + '</b><p>' + (s.i === i ? 'Tell the other team one reason you were sure of.' : 'Shake it off. Which question was hardest? Talk about it.') + '</p></div>'); });
     var last = wins[i] >= NEED; g.say(T[i].name + ' wins pull ' + round + '!');
-    g.wait(2600).then(function () { return g.feedback({ok: true, title: T[i].name + (last ? ' wins the match!' : ' wins this pull.'), why: 'Pulls: ' + T[0].name + ' ' + wins[0] + ', ' + T[1].name + ' ' + wins[1] + '. ' + (last ? '' : 'First to win ' + NEED + '.'), next: last ? 'See how it went' : 'Next pull'}); }).then(function () {
+    g.wait(2600).then(function () { return g.feedback({ok: true, title: T[i].name + (last ? ' wins the match!' : ' wins this pull.'), why: T[0].name + ': ' + wins[0] + '. ' + T[1].name + ': ' + wins[1] + '. ' + (last ? '' : 'First to win ' + NEED + '.'), next: last ? 'See how it went' : 'Next pull'}); }).then(function () {
       if (last) return g.end({line: 'Pulls won: ' + wins[0] + ' and ' + wins[1] + '. Now read the questions below together. Both teams can use them next time.'});
       round++; pos = 0; pulls = 0; reach = REACH; over = null; hv = [0, 0]; lastMood = ['', '']; busy = false; splash.innerHTML = ''; begin();
     });

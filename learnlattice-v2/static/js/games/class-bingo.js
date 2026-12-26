@@ -26,7 +26,7 @@ function clash(a, b, maths) {
 }
 function make(pack, level, code, n) {
   var r = L.rng([code, pack.id, level].join('|')), lv = {bronze: 1, silver: 2, gold: 3}[level] || 1, maths = pack.subject === 'maths', T = L.text;
-  function item(o) { o.t = T(o.a); o.cell = o.a.replace(/&nbsp;([+\u2212×÷])&nbsp;(?![^<]*<\/sup>)/g, ' $1&nbsp;'); o.s = stems(o.t); o.v = val(o.t); return o; }
+  function item(o) { o.t = T(o.a); o.cell = /\)\(/.test(o.t) ? o.a.replace(/\)\(/g, ')<wbr>(') : o.a.replace(/&nbsp;([+\u2212×÷])&nbsp;(?![^<]*<\/sup>)/g, ' $1&nbsp;'); o.s = stems(o.t); o.v = val(o.t); return o; }
   function fits(o) { return o.t.length <= 26 && o.t.split(/[\s-]/).every(function (w) { return w.length < 15; }) && !/^(yes|no)\b/i.test(o.t); }
   var words = r.shuffle((pack.words || []).map(function (w) { return item({a: /^[a-z]{3}/.test(w.t) && !/^nth/.test(w.t) ? w.t.charAt(0).toUpperCase() + w.t.slice(1) : w.t, q: w.d, w: 1, x: '', pic: w.pic}); })).filter(fits), by = pack.cats.map(function (c) {
     var qs = r.shuffle((pack.qs || []).filter(function (q) { return q.c === c.id && !OPEN.test(T(q.q)) && T(q.q).length < 116; })).map(function (q) { return item({a: q.a, q: q.q, x: q.x, c: c, l: q.l, pic: q.pic}); }), f = (pack.gen || {})[c.id];
@@ -109,7 +109,8 @@ function start(g) {
   /* ── printing: black ink on white, one section, nothing else on the page ── */
   function sheets() {
     var k = opt.k, two = opt.per === 2, pw = (opt.paper === 'A4' ? 210 : 215.9) - 16, ph = (opt.paper === 'A4' ? 297 : 279.4) - 17, cw = two ? pw : pw / 2, ch = ph / 2, gw = cw - (two ? 14 : 9), gh = ch - (two ? 37 : 34), a = gw / k - 1.6, b = gh / k - 2.4, h = '', per = opt.per;
-    function size(o) { var frac = /llg-fr/.test(o.a), ws = o.cell.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, '_').replace(/&\w+;/g, 'x').split(' '), t = ws.join(' '), m = Math.max.apply(null, ws.map(function (w) { return w.length; })), f = Math.min(two ? 7.6 : 5.6, a / (.585 * m)); while (f > 2.2 && Math.ceil(t.length * .56 * f / a + (ws.length > 1 ? .35 : 0)) * f * (frac ? 2.4 : 1.2) > b) f -= .1; return f.toFixed(2); }
+    function size(o) { var frac = /llg-fr/.test(o.a), ws = o.cell.replace(/<wbr>/g, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, '_').replace(/&\w+;/g, 'x').split(' ').map(function (w) { return w.length + (w.match(/[mwMW]/g) || []).length * .6; }), f = Math.min(two ? 7.6 : 5.6, a / (.585 * Math.max.apply(null, ws)));
+      function rows() { var c = a / (.575 * f), n = 1, x = 0; ws.forEach(function (w) { if (x && x + 1 + w > c) { n++; x = w; } else x += (x ? 1 : 0) + w; }); return n; } while (f > 2.2 && rows() * f * (frac ? 2.4 : 1.2) > b) f -= .1; return f.toFixed(2); }
     for (var p = 0; p < opt.n; p += per) {
       h += '<div class="cbp-page" style="width:' + pw + 'mm;height:' + ph + 'mm;grid-template-columns:repeat(' + (two ? 1 : 2) + ',' + cw + 'mm);grid-template-rows:' + ch + 'mm ' + ch + 'mm">';
       for (var j = p; j < Math.min(opt.n, p + per); j++) h += '<div class="cbp-card' + (two ? '' : ' four') + '"><div class="cbp-top"><b>Class Bingo: ' + L.esc(pack.name) + '</b><span>Name</span></div><div class="cbp-grid" style="height:' + gh + 'mm;grid-template-columns:repeat(' + k + ',1fr);grid-template-rows:repeat(' + k + ',1fr)">' + set.cards[j].map(function (x) { return '<div>' + (x === FREE ? star() + '<i>free</i>' : '<span style="font-size:' + size(set.pool[x]) + 'mm">' + set.pool[x].cell + '</span>') + '</div>'; }).join('') + '</div><div class="cbp-foot"><b>Card ' + (j + 1) + '</b><span>Hear the question. Mark the answer.</span><span>' + L.esc(pack.name) + ', ' + cap + ', set ' + set.code + '</span></div></div>';

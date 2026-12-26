@@ -83,7 +83,7 @@ function start(g) {
   function page(html) { // the largest text that fits; the notes on wrong choices give way before the text gets small
     pan.innerHTML = html; var e = pan.querySelector('.sr-in'), notes = e.querySelector('.sr-why'), f; function big() { return pan.scrollHeight > pan.clientHeight + 1; }
     function fit(lo) { for (f = wide ? 20 : 16.5; e.style.fontSize = f + 'px', big() && f > lo; f -= .5); return !big(); }
-    if (fit(wide ? (notes ? 16.5 : 15.5) : 14) || !notes) return; notes.remove(); fit(15.5);
+    if (fit(wide ? (notes ? 16.5 : 15.5) : 14) && (wide || !big())) return; var q0 = e.querySelector('.sr-q.s'); if (notes) notes.remove(); else if (q0) q0.remove(); fit(14);
   }
   function main(label, on) { return '<button type="button" class="llg-key llg-key--main sr-main" data-a="go"' + (on ? '' : ' disabled') + '>' + label + '</button>'; }
   function head(x) { return '<div class="sr-h"><b>Question ' + (round + 1) + ' of ' + ROUNDS + '</b><span>' + x + '</span></div>'; }
@@ -104,7 +104,7 @@ function start(g) {
     g.hud('<span class="llg-pill">Question ' + (round + 1) + ' of ' + ROUNDS + '</span>'); g.say('Talk quietly. How sure are you? Show 1, 2 or 3 fingers.'); sure();
   }
   function Q() { return (q.pic ? '<div class="sr-pic">' + q.pic + '</div>' : '') + '<p class="sr-q">' + q.q + '</p>'; }
-  function sure() { page('<div class="sr-in">' + head('How sure are you?') + Q() + '<div class="sr-key">' + [1, 2, 3].map(function (c) { return '<span>' + chev(c) + NAME[c] + '</span>'; }).join('') + '</div>' + rows('sure') + '</div>' + main('Show the choices', T.every(function (t) { return t.sure; }))); }
+  function sure() { page('<div class="sr-in">' + head(/^r/.test(q.id) ? 'It is back! How sure now?' : 'How sure are you?') + Q() + '<div class="sr-key">' + [1, 2, 3].map(function (c) { return '<span>' + chev(c) + NAME[c] + '</span>'; }).join('') + '</div>' + rows('sure') + '</div>' + main('Show the choices', T.every(function (t) { return t.sure; }))); }
   function choices() { phase = 'choose'; g.say('Write 1, 2, 3 or 4. Hold it up together.'); page('<div class="sr-in">' + head('Choose one') + Q() + '<div class="sr-o">' + q.opts.map(function (o, i) { return '<div><i>' + (i + 1) + '</i><span>' + o.t + '</span></div>'; }).join('') + '</div></div>' + main('Show the answer', true)); }
   function mark() {
     phase = 'mark'; g.say('Who was right? Tap a tick or a cross for each team.');
@@ -132,9 +132,9 @@ function start(g) {
     Promise.all(T.map(function (t, i) { t.did[t.sure][0]++; if (t.ok) t.did[t.sure][1]++; return g.wait(i * 160).then(function () { var p = px(at(t)); g.float(p[0], p[1] - size * k - 6, t.ok ? '+' + UP[t.sure] : DOWN[t.sure] ? M + DOWN[t.sure] : '0', t.ok ? '#22693C' : '#A92B1E'); return walk(t, t.at + (t.ok ? UP[t.sure] : -DOWN[t.sure])); }); })).then(function () { round++; light(round / ROUNDS); return g.wait(500); }).then(function () { if (round < ROUNDS && ropeTime()) return; go(); });
   }
   /* rope help: a team far ahead may teach the last team, and both go up */
-  var pair = null;
+  var pair = null, ropes = 0;
   function ropeTime() {
-    if (round < 2) return false; var o = T.slice().sort(function (a, b) { return b.at - a.at; }), last = o[n - 1], lead = o.filter(function (t) { return t.rope && t.at - last.at >= 4; })[0]; if (!lead) return false;
+    if (round < 2 || ropes >= 3) return false; var o = T.slice().sort(function (a, b) { return b.at - a.at; }), last = o[n - 1], lead = o.filter(function (t) { return t.rope && t.at - last.at >= 4; })[0]; if (!lead) return false;
     pair = [lead, last]; phase = 'rope'; busy = false; var a = at(lead), b = at(last), hy = size * .45; look(last, 'happy');
     $('.rope').innerHTML = P('M' + a[0] + ' ' + (a[1] - hy) + 'Q' + (a[0] + b[0]) / 2 + ' ' + ((a[1] + b[1]) / 2 + 40) + ' ' + b[0] + ' ' + (b[1] - hy), 'none', wide ? 9 : 15) + '<path d="M' + a[0] + ' ' + (a[1] - hy) + 'Q' + (a[0] + b[0]) / 2 + ' ' + ((a[1] + b[1]) / 2 + 40) + ' ' + b[0] + ' ' + (b[1] - hy) + '" fill="none" stroke="#FBE27D" stroke-width="' + (wide ? 4.5 : 8) + '" stroke-linecap="round"/>';
     g.say('Rope help! Will ' + lead.name + ' teach ' + last.name + '?');
@@ -142,7 +142,7 @@ function start(g) {
   }
   function face(t, m) { return {tone: t.tone, mood: m || 'glad', body: ['bean', 'ghost', 'drop', 'tall', 'box', 'cloud'][t.i], top: ['horns', 'antennae', 'leaf', 'tuft', 'none', 'crown'][t.i], eyes: [2, 2, 1, 2, 3, 2][t.i]}; }
   function pull(yes) {
-    if (busy || phase !== 'rope') return; busy = true; var a = pair[0], b = pair[1]; $('.rope').innerHTML = ''; if (!yes) return go(); a.rope = 0; a.gave = 1; g.sfx('whoosh'); pan.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+    if (busy || phase !== 'rope') return; busy = true; var a = pair[0], b = pair[1]; $('.rope').innerHTML = ''; if (!yes) return go(); a.rope = 0; a.gave = 1; ropes++; g.sfx('whoosh'); pan.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
     a.ok = b.ok = true; Promise.all([walk(b, b.at + 2, true), g.wait(300).then(function () { return walk(a, a.at + 1); })]).then(function () { return g.wait(500); }).then(go);
   }
   function go() { if (round >= ROUNDS) return finale(); ask(); }
@@ -151,7 +151,7 @@ function start(g) {
   function times(x) { return x === 1 ? '1 time' : x + ' times'; }
   function judge(t) {
     var d = t.did, w = d[1], c = d[2], l = d[3], s;
-    if (l[0]) { s = 'You leapt ' + times(l[0]) + ' and were right ' + times(l[1]) + '. '; s += l[1] / l[0] > .67 ? (w[0] > 2 && w[1] / w[0] > .7 ? 'Your walks were right too. You know more than you think.' : 'Good judgement.') : 'Say the reason out loud before you leap.'; }
+    if (l[0]) { s = 'You leapt ' + times(l[0]) + ' and were right ' + times(l[1]) + '. '; s += l[1] / l[0] > .66 ? (w[0] > 2 && w[1] / w[0] > .7 ? 'Your walks were right too. You know more than you think.' : 'Good judgement.') : 'Say the reason out loud before you leap.'; }
     else if (w[0] >= c[0]) { s = 'You walked ' + times(w[0]) + ' and were right ' + times(w[1]) + '. ' + (w[1] / w[0] > .6 ? 'You know more than you think. Try a leap.' : 'You knew when you were not sure.'); }
     else s = 'You climbed ' + times(c[0]) + ' and were right ' + times(c[1]) + '. ' + (c[1] / c[0] > .67 ? 'You could leap more often.' : 'Good to be careful.');
     return s;

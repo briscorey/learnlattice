@@ -98,7 +98,7 @@ function start(g) {
   /* the small periodic table: a lookup while you build, a puzzle when you place the atom */
   function drawTable() {
     g.el.classList.toggle('ab-placing', placing);
-    var w = wide ? 372 : 408, x = wide ? 806 : 6, y = placing ? (wide ? 18 : 340) : wide ? 208 : 338, H = placing ? (wide ? 428 : 232) : wide ? 232 : 120, s = '', top = placing ? (wide ? 62 : 38) : 0, pw = placing ? 26 : 0, h = (H - top) / 4, cw = (w - pw) / 8, z;
+    var w = wide ? 372 : 408, x = wide ? 806 : 6, y = placing ? (wide ? 18 : 340) : wide ? 208 : 333, H = placing ? (wide ? 428 : 232) : wide ? 232 : 132, s = '', top = placing ? (wide ? 62 : 38) : 0, pw = placing ? 26 : 0, h = (H - top) / 4, cw = (w - pw) / 8, z;
     table.style.cssText = 'position:absolute;left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + H + 'px'; table.className = 'ab-tab' + (placing ? ' big' : '');
     if (placing) { for (var k = 0; k < 8; k++) s += '<i class="ab-gn" style="left:' + (pw + k * cw) + 'px;width:' + cw + 'px">' + (k ? '' : '') + GN[k] + '</i>'; for (k = 0; k < 4; k++) s += '<i class="ab-pn" style="top:' + (top + k * h) + 'px;height:' + h + 'px">' + (k + 1) + '</i>'; if (wide) s += '<em>Groups across, periods down</em>'; }
     for (z = 1; z < 21; z++) { var p = home(z), on = lit[z]; s += '<button type="button" class="ab-c' + (on ? ' on' : '') + '" data-z="' + z + '" style="left:' + (pw + p.col * cw + 1.5) + 'px;top:' + (top + p.row * h + 1.5) + 'px;width:' + (cw - 3) + 'px;height:' + (h - 3) + 'px;' + (on ? 'background:' + g.tones[GT[p.col]].wash : '') + '" aria-label="' + (placing && !on ? 'Group ' + GN[p.col] + ', period ' + (p.row + 1) : EL[z].name) + '">' + (placing && !on ? '' : '<small>' + z + '</small>' + EL[z].s) + '</button>'; }

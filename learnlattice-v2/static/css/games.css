@@ -22,7 +22,7 @@
 .llg-pill{display:inline-flex;align-items:center;gap:.4em;padding:.15em .75em;border:2px solid var(--ink);border-radius:99px;background:#fff}
 
 /* the field */
-.llg-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--g-sky)}
+.llg-stage{position:relative;flex:1;min-height:0;overflow:hidden;overflow:clip;background:var(--g-sky)}
 .llg-fit{position:absolute;left:0;top:0;transform-origin:0 0;font-size:20px}
 .llg-svg,.llg-cv{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.llg-svg text{font-family:'Atkinson Hyperlegible',sans-serif}
 @keyframes llgShake{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}}.llg-shake{animation:llgShake .32s}
