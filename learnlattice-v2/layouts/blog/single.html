@@ -50,6 +50,7 @@
       {{ $taSet := cond (eq (index $m 1) "math") (cond (eq (index $m 2) "b") "maths-b" "") (cond (eq (index $m 2) "c") "sci-c" (cond (eq (index $m 2) "b") "sci-b" "")) }}
       {{ with $taSet }}<h2>Three answers, side by side</h2>{{ partial "visual/c-three-answers.html" (dict "set" . "id" "blog-ta") }}{{ end }}
     {{ end }}
+    {{ with .Params.paper_band }}{{ partial "paper-band.html" (dict "key" .) }}{{ end }}
     {{ if $isCriterion }}{{ partial "rubric-pack-cta.html" (dict "variant" "card" "id" "post") }}{{ end }}
     {{ if or .Params.labs_strip (findRE `myp-science-criterion-[bc]-complete-guide|criterion-b-investigation|criterion-b-mistakes` $slug) }}
     {{ partial "labs-strip.html" (dict "title" "Practise with a virtual lab" "lead" "Every lab gives students a question, variables to control and their own data to graph: ideal Criterion B and C practice before the real practical.") }}

@@ -1,0 +1,31 @@
+{{- /* paper-band.html: one printable paper with direct PDF buttons, then small links to every other paper for the same
+       criterion. On the criterion guides (above "pick your grade"), the maths rubric cards and posts with front matter
+       `paper_band: science-c`. The featured paper is `print:` in data/criterion_picks.yaml; the links come from
+       data/papers.yaml, so a new paper appears by itself. The build stops if the featured paper is not in a set.
+       Call: {{ partial "paper-band.html" (dict "key" "science-c") }} */ -}}
+{{- $key := .key -}}{{- $subject := index (split $key "-") 0 -}}{{- $cr := upper (index (split $key "-") 1) -}}
+{{- $slug := (index site.Data.criterion_picks $key).print -}}
+{{- $main := false -}}{{- $more := slice -}}
+{{- range $s := site.Data.papers.sets }}{{ if eq $s.subject $subject }}{{ range $s.papers }}{{ if eq .criterion $cr -}}
+  {{- $label := $s.title }}{{ with .topic }}{{ $label = printf "%s (Grade 10)" . }}{{ end -}}
+  {{- $x := dict "slug" .slug "label" $label "set" $s -}}
+  {{- if eq .slug $slug }}{{ $main = $x }}{{ else }}{{ $more = $more | append $x }}{{ end -}}
+{{- end }}{{ end }}{{ end }}{{ end -}}
+{{- if not $main }}{{ errorf "data/criterion_picks.yaml: print paper %q of %s is not a Criterion %s paper in data/papers.yaml" $slug $key $cr }}{{ else -}}
+{{- $p := site.GetPage (printf "/resources/%s" $slug) -}}{{- $b := index site.Data.papers_built $slug -}}
+{{- $names := dict "A" "#1F6FB2" "B" "#2E7A4C" "C" "#B4570C" "D" "#A6155B" -}}{{- $wash := dict "A" "#E3EEF8" "B" "#DFF3E6" "C" "#FBEBDC" "D" "#FBE3EE" -}}
+<style>.pbd{display:grid;grid-template-columns:176px minmax(0,1fr);gap:26px;align-items:center;margin:26px 0;padding:20px 24px;border:1.5px solid var(--border);border-left:8px solid var(--c);border-radius:18px;background:var(--surface-card);color:var(--ink)}.pbd-f{position:relative;display:block;height:204px}.pbd .pbd-f img{position:absolute;width:128px;height:auto;aspect-ratio:620/877;margin:0;border:1.3px solid #9AA8AE;border-radius:4px;background:#fff}.pbd-f img:nth-child(1){left:42px;top:20px;transform:rotate(7deg)}.pbd-f img:nth-child(2){left:22px;top:12px;transform:rotate(1.5deg)}.pbd-f img:nth-child(3){left:2px;top:7px;transform:rotate(-4deg)}.pbd p.pbd-k{margin:0 0 4px;font-size:15px;font-weight:700;color:var(--ink-light)}.pbd h2.pbd-t{margin:0 0 9px!important;font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.16}.pbd h2.pbd-t::after{content:none}.pbd .pbd-t a{color:inherit;text-decoration:none}.pbd p.pbd-m{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}.pbd-m span{padding:2px 11px;border-radius:999px;background:var(--w);color:#1F2A2E;font-size:14.5px;font-weight:700}.pbd-b{display:flex;flex-wrap:wrap;gap:10px}.pbd .pbd-b a{display:inline-flex;flex-direction:column;justify-content:center;min-height:50px;padding:6px 18px;border:2px solid var(--c);border-radius:13px;color:inherit;font-weight:700;line-height:1.2;text-decoration:none}.pbd .pbd-b a:first-child{background:var(--c);color:#fff}.pbd-b small{font-size:13px;font-weight:400}.pbd a:focus-visible{outline:3px solid var(--c);outline-offset:3px}.pbd p.pbd-x{grid-column:1/-1;margin:0;padding-top:13px;border-top:1.5px solid var(--border);font-size:15.5px;line-height:2}.pbd-x a{margin-right:12px;white-space:nowrap}@media (max-width:640px){.pbd{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px 14px 12px}.pbd-f{width:138px;height:156px;margin:0 auto}.pbd .pbd-f img{width:98px}.pbd-b{gap:8px}.pbd .pbd-b a{flex:1 1 0;padding:6px 12px}.pbd p.pbd-x{line-height:1.85}}@media print{.pbd{display:none}}</style>
+<section class="pbd" style="--c:{{ index $names $cr }};--w:{{ index $wash $cr }}" aria-labelledby="paper-band">
+  <a class="pbd-f" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ range slice 3 2 1 }}<img src="/img/papers/pages/{{ $slug }}-{{ . }}.webp" width="128" height="181" alt="" loading="lazy">{{ end }}</a>
+  <div>
+    <p class="pbd-k">Print a Criterion {{ $cr }} {{ if eq $cr "A" }}test{{ else }}task{{ end }}, free</p>
+    <h2 class="pbd-t" id="paper-band"><a href="{{ $p.RelPermalink }}">{{ index (split (index (split $p.Title ": MYP") 0) " (Grade") 0 }}</a></h2>
+    <p class="pbd-m"><span>{{ partial "grades/label.html" (partial "grades/of.html" $p) }}</span>{{ with $p.Params.duration }}<span>{{ . }}</span>{{ end }}</p>
+    <div class="pbd-b">
+      <a href="/downloads/papers/{{ $slug }}-student.pdf" download data-paper="student">Student paper<small>PDF, {{ $b.student_pages }} pages</small></a>
+      <a href="/downloads/papers/{{ $slug }}-teacher.pdf" download data-paper="teacher">Teacher copy<small>Answers and rubric</small></a>
+    </div>
+  </div>
+  <p class="pbd-x"><b>More Criterion {{ $cr }} papers:</b> {{ range $more }}<a href="{{ (site.GetPage (printf "/resources/%s" .slug)).RelPermalink }}">{{ .label }}</a> {{ end }}<br><b>Criteria A to D on one topic:</b> <a href="{{ $main.set.url }}">{{ $main.set.title }}</a></p>
+</section>
+{{- end -}}

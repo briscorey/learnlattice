@@ -105,7 +105,7 @@
         var ang = -90 + (i / max) * 180;
         if (needle) needle.setAttribute('transform', 'rotate(' + ang + ' 70 70)');
         def.innerHTML = '<strong>' + t.term + '</strong>' + t.definition +
-          '<br><small>' + (t.tier || '') + '-order · e.g. “' + (mathOn ? t.math_example : t.science_example) + '”</small>';
+          '<br><small>' + (t.tier || '') + '-order · e.g. “' + (mathOn ? t.me : t.se) + '”</small>';
         el._i = i;
       }
       btns.forEach(function (b, i) { b.addEventListener('click', function () { pick(i); }); });

@@ -16,6 +16,7 @@ tags:
 cover:
   subject: science
   icons: [palette, speech, pen]
+paper_band: "science-d"
 ---
 
 > **Quick answer:** Criterion D asks students to describe how science is applied to a real issue, discuss and analyse its implications (in Grade 6, describe and summarise them), communicate with scientific language and document their sources. Any format that makes them do those four things counts. An essay is just one option, and often not the best one for Grade 6 to 8.

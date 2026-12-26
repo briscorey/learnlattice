@@ -1,7 +1,10 @@
 # The "Ready to use" strip near the top of each criterion guide (layouts/partials/criterion-picks.html): one strong task per
 # grade, hand picked. Every slug must be a live page tagged with that criterion and that grade (the build stops if not).
+# `print` is the printable paper shown above the grades, with its PDF buttons (layouts/partials/paper-band.html). If it is also
+# a pick, it is not shown a second time among the grades.
 # `more` is the way on: a filtered list or a set of tools that fits the criterion.
 math-a:
+  print: algebra-test-criterion-a
   picks:
     - {grade: 6, slug: summative-criterion-a-class-garden-fractions}
     - {grade: 7, slug: summative-criterion-a-fractions-decimals-percentages}
@@ -9,6 +12,7 @@ math-a:
     - {grade: 10, slug: quadratics-test-criterion-a}
   more: {url: /worksheets/, text: "Practise any skill with a worksheet generator"}
 math-b:
+  print: summative-criterion-b-growing-garden-sequences
   picks:
     - {grade: 6, slug: summative-criterion-b-party-tables-patterns}
     - {grade: 7, slug: summative-criterion-b-growing-garden-sequences}
@@ -17,6 +21,7 @@ math-b:
     - {grade: 10, slug: matchstick-grids-criterion-b}
   more: {url: /assessment/, text: "All assessment tasks"}
 math-c:
+  print: the-fish-tank-criterion-c
   picks:
     - {grade: 7, slug: the-fish-tank-criterion-c}
     - {grade: 8, slug: grade-8-scatter-graphs-investigation}
@@ -24,6 +29,7 @@ math-c:
     - {grade: 10, slug: the-cooling-cup-criterion-c}
   more: {url: /assessment/, text: "All assessment tasks"}
 math-d:
+  print: the-mobile-phone-plan-problem
   picks:
     - {grade: 6, slug: summative-criterion-d-reading-corner-area}
     - {grade: 7, slug: summative-criterion-d-school-market-percentages}
@@ -32,11 +38,13 @@ math-d:
     - {grade: 10, slug: bus-or-tram-criterion-d}
   more: {url: /assessment/, text: "All assessment tasks"}
 science-a:
+  print: light-test-criterion-a
   picks:
     - {grade: 7, slug: cells-test-criterion-a}
     - {grade: 8, slug: forces-and-falling-investigation}
   more: {url: /worksheets/science/, text: "Practise any topic with a science worksheet generator"}
 science-b:
+  print: the-aquarium-window-refraction-challenge
   picks:
     - {grade: 6, slug: keep-it-hot-insulation-challenge}
     - {grade: 7, slug: lunchbox-detectives-food-tests-challenge}
@@ -45,6 +53,7 @@ science-b:
     - {grade: 10, slug: newtons-second-law-exam-style-investigation}
   more: {url: /labs/, text: "Collect the data in a virtual lab"}
 science-c:
+  print: stretching-a-spring-criterion-c
   picks:
     - {grade: 6, slug: grade-6-mixtures-and-separation-companion-lab}
     - {grade: 7, slug: filter-layer-order-criterion-c}
@@ -53,6 +62,7 @@ science-c:
     - {grade: 10, slug: natural-selection-exam-style-investigation}
   more: {url: /labs/, text: "Collect the data in a virtual lab"}
 science-d:
+  print: lights-out-streetlights-criterion-d
   picks:
     - {grade: 6, slug: the-sugar-detectives-criterion-d}
     - {grade: 7, slug: clean-water-for-riverside-criterion-d}

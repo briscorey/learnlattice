@@ -16,6 +16,7 @@ tags:
 cover:
   subject: statistics
   icons: [graph, magnifier, pen]
+paper_band: "science-c"
 ---
 
 > **Quick answer:** an anomaly is a result that doesn't fit the pattern of the others. Students should **identify** it (with its values), **suggest** a specific cause from the method, and **decide** what to do: repeat it, or leave it out of the trend and say so.

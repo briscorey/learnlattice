@@ -18,6 +18,7 @@ reading_time: 14
 cover:
   subject: maths
   icons: [magnifier, graph, pen]
+paper_band: "math-b"
 ---
 
 ## The Problem with Most Criterion B Investigations

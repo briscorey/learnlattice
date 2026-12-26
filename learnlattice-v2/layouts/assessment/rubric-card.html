@@ -53,7 +53,7 @@
   </div>
 </section>
 
-<section class="rubric-seo-content"><div class="rubric-seo-inner">{{ partial "rubric-pack-cta.html" (dict "variant" "card" "id" "rubric") }}</div></section>
+<section class="rubric-seo-content"><div class="rubric-seo-inner">{{ partial "paper-band.html" (dict "key" (printf "math-%s" (lower .Params.criterion))) }}{{ partial "rubric-pack-cta.html" (dict "variant" "card" "id" "rubric") }}</div></section>
 
 {{ with .Content }}
 <section class="rubric-seo-content" style="--rc: {{ $color }}">
