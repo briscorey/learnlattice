@@ -1,0 +1,56 @@
+{{- /* A game page: the game first, then what a teacher needs, in short pieces. "page" is the page being built, "g" the game's page
+       in content/games (the same one, or the rebuilt game behind an older /resources/...-game/ address). */ -}}
+{{- $g := .g -}}{{- $p := .page -}}{{- $c := $g.Params -}}
+{{ partial "games/stage.html" . }}
+<div class="sp gp">
+<header class="gp-head">
+  <p class="gp-crumb"><a href="/games/">All games</a>{{ with index site.Data.game_topics ($c.topic_id | default "") }}<span aria-hidden="true">›</span><a href="/games/topics/{{ $c.topic_id }}/">{{ .name }}</a>{{ end }}</p>
+  <h1>{{ $p.Title }}</h1>
+  <p class="gp-lead">{{ $p.Description }}</p>
+  <ul class="gp-facts"><li>{{ partial "icon.html" "student" }}{{ partial "games/grades.html" $g }}</li><li>{{ partial "icon.html" "stopwatch" }}{{ $c.minutes }} minutes</li><li>{{ partial "icon.html" "group" }}{{ $c.players }}</li><li>{{ partial "icon.html" "lock" }}No login, nothing saved about students</li></ul>
+  <div class="gp-acts">{{ partial "keep-share.html" (dict "page" $p "type" "Game" "class" false "bare" true) }}<button type="button" class="gp-btn" data-gp-dl="{{ partialCached "asset.html" "/js/games/download.js" "/js/games/download.js" }}" title="One file to use offline or add to your learning platform">{{ partial "icon.html" "download" }}Download the game</button></div>
+</header>
+{{- if eq $c.mode "class" }}
+<section class="gp-sec" aria-labelledby="gp-topics"><h2 id="gp-topics">Choose a topic</h2><p class="gp-sub">One tap loads the questions into the game.</p>
+  {{ range slice (dict "k" "science" "t" "Science") (dict "k" "maths" "t" "Maths") }}<h3 class="gp-h3">{{ .t }}</h3><ul class="gp-topics">{{ $k := .k }}{{ range $id, $t := site.Data.game_topics }}{{ if eq $t.subject $k }}<li><a href="#topic={{ $id }}" data-gp-topic="{{ $id }}" style="--c:var(--wash-{{ $t.tone }})">{{ partial "icon.html" $t.icon }}{{ $t.name }}</a></li>{{ end }}{{ end }}</ul>{{ end }}
+</section>
+{{- end }}
+<section class="gp-sec" aria-labelledby="gp-run"><h2 id="gp-run">Three ways to use it</h2>
+  <ul class="gp-run">{{ range $i, $r := $c.run }}<li style="--c:var(--wash-{{ index (slice "yellow" "blue" "pink") $i }})">{{ partial "icon.html" (index (slice "teacher" "group" "checklist") $i) }}<h3>{{ .t }}</h3><p>{{ .d }}</p></li>{{ end }}</ul>
+</section>
+<section class="gp-sec gp-two">
+  <div><h2>What it practises</h2><ul class="gp-ticks">{{ range $c.practises }}<li>{{ . }}</li>{{ end }}</ul></div>
+  {{ with $c.levels }}<div><h2>Three levels</h2><dl class="gp-lv">{{ range slice "bronze" "silver" "gold" }}{{ $k := . }}{{ with index $c.levels . }}<div class="{{ $k }}"><dt>{{ humanize $k }}</dt><dd>{{ . }}</dd></div>{{ end }}{{ end }}</dl></div>{{ end }}
+</section>
+<div class="gp-one" data-one>
+<p class="gp-tabs" data-one-nav role="navigation" aria-label="Teaching notes">{{ with $c.examples }}<a href="#examples">Worked examples</a>{{ end }}{{ with $c.mistakes }}<a href="#mistakes">Common mistakes</a>{{ end }}{{ with $c.questions }}<a href="#paper">On paper</a>{{ end }}{{ with $c.talk }}<a href="#talk">Talk about it</a>{{ end }}</p>
+<script>document.querySelector("[data-one]").classList.add("one-js")</script>
+{{- with $c.examples }}
+<section class="gp-sec is-on" data-one-s id="examples" aria-labelledby="gp-ex"><h2 id="gp-ex">Worked examples</h2>
+  <ol class="gp-ex">{{ range . }}<li><h3>{{ .q }}</h3><ol>{{ range .steps }}<li>{{ . }}</li>{{ end }}</ol><p><b>{{ .a }}</b></p></li>{{ end }}</ol>
+</section>
+{{- end }}
+{{- with $c.mistakes }}
+<section class="gp-sec" data-one-s id="mistakes" aria-labelledby="gp-mi"><h2 id="gp-mi">Common mistakes, and what to say</h2>
+  <dl class="gp-mi">{{ range . }}<div><dt>{{ .m }}</dt><dd>{{ .f }}</dd></div>{{ end }}</dl>
+</section>
+{{- end }}
+{{- with $c.questions }}
+<section class="gp-sec gp-print{{ if not $c.examples }} is-on{{ end }}" data-one-s id="paper" aria-labelledby="gp-q"><div class="gp-qh"><h2 id="gp-q">{{ if eq $c.mode "class" }}Try these with a class{{ else }}The same idea on paper{{ end }}</h2><button type="button" class="gp-btn" data-gp-print hidden>{{ partial "icon.html" "printer" }}Print with answers</button></div>
+  <ol class="gp-q">{{ range . }}<li><p>{{ .q }}</p><details><summary>Answer</summary><p>{{ .a }}</p></details></li>{{ end }}</ol>
+</section>
+{{- end }}
+{{- with $c.talk }}
+<section class="gp-sec" data-one-s id="talk" aria-labelledby="gp-t"><h2 id="gp-t">Talk about it after the game</h2><ul class="gp-talk">{{ range . }}<li>{{ . }}</li>{{ end }}</ul></section>
+{{- end }}
+</div>
+<script src="{{ partialCached "asset.html" "/js/one-at-a-time.js" "/js/one-at-a-time.js" }}" defer></script>
+<section class="gp-sec" aria-labelledby="gp-n"><h2 id="gp-n">What next?</h2>
+  {{ with $c.next }}<p class="gp-next">{{ range . }}<a href="{{ .url }}">{{ .t }}</a>{{ end }}</p>{{ end }}
+  {{- $more := slice }}{{ range where site.RegularPages "Section" "games" }}{{ if and .Params.game (ne .Params.game $c.game) }}{{ if and $c.topic_id (eq .Params.topic_id $c.topic_id) }}{{ $more = $more | append . }}{{ end }}{{ end }}{{ end }}
+  {{- range where site.RegularPages "Section" "games" }}{{ if and .Params.game (ne .Params.game $c.game) (eq .Params.mode $c.mode) (or (eq $c.mode "class") (eq .Params.subject $c.subject)) (not (in $more .)) }}{{ $more = $more | append . }}{{ end }}{{ end }}
+  <ul class="gc-grid gc-grid--4">{{ range first 4 $more }}{{ partial "games/card.html" (dict "g" .) }}{{ end }}</ul>
+</section>
+</div>
+<script>(function(){var w=document.querySelector('[data-gp-dl]');w.addEventListener('click',function(){if(window.LLGdownload)return LLGdownload(w);var s=document.createElement('script');s.src=w.dataset.gpDl;s.onload=function(){LLGdownload(w)};document.head.appendChild(s)});var b=document.querySelector('[data-gp-print]');if(b){b.hidden=false;b.addEventListener('click',function(){var d=document.documentElement;d.classList.add('gp-printing');document.querySelectorAll('.gp-q details').forEach(function(x){x.open=true});window.print();setTimeout(function(){d.classList.remove('gp-printing')},500)})}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-gp-topic]'),x=document.querySelector('.llg');if(!a||!x||!x._api)return;e.preventDefault();x._api.set.topic=a.dataset.gpTopic;history.replaceState(null,'','#topic='+a.dataset.gpTopic);x._api.stop();x.scrollIntoView({block:'center'})})})()</script>

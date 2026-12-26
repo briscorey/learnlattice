@@ -1,55 +1,27 @@
-{{- /* /games/ (content/games/_index.md): every warm-up game as a card with its own picture (art/pages/games.py) and its one line
-       (data/game_covers.yaml, the same words as the game's start screen). Maths keeps the games in site.Params.maths_games_keep,
-       science shows the rest; the two unit reviews have their own row. Styles: the shelf-hub and assess-hub sheets, plus the lines here. */ -}}
-{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/assess-hub.css") }}{{ partial "art-css.html" . }}
-<style>
-.gh-hero{align-items:center}.gh-hero .sp-hero-art{width:min(300px,30vw);padding:8px;border:2px solid var(--ink);border-radius:22px;background:color-mix(in srgb,var(--wash-purple) 42%,var(--card));box-shadow:6px 6px 0 var(--wash-purple);transform:rotate(1.2deg)}.gh-hero .sp-hero-art svg{--art-max:100%}
-.gh-btns{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 0}.sp .gh-b{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:8px 22px;border:2px solid var(--ink);border-radius:999px;background:var(--card);font:700 17px/1.2 'Atkinson Hyperlegible',sans-serif;color:var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--gw,var(--wash-yellow));transition:transform .12s,box-shadow .12s}.sp .gh-b:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--gw,var(--wash-yellow))}.sp .gh-b--main{background:var(--ink);color:var(--card);--gw:var(--wash-pink)}.gh-b .ink-icon{width:26px;height:26px}
-.gh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px;margin:0;padding:0;list-style:none}.gh-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.sp .gh-c{display:flex;flex-direction:column;height:100%;border:2px solid var(--ink);border-radius:22px;background:var(--card);box-shadow:5px 5px 0 var(--gw);overflow:hidden;transition:transform .15s,box-shadow .15s}.sp .gh-c:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--gw)}.sp .gh-c:focus-visible{outline:3px solid var(--num);outline-offset:3px}
-.gh-p{display:grid;place-items:center;padding:12px;border-bottom:2px solid var(--ink);background:color-mix(in srgb,var(--gw) 42%,var(--card))}.gh-p svg{--art-max:250px;transition:transform .25s}.gh-c:hover .gh-p svg{transform:scale(1.05) rotate(-1.2deg)}
-.gh-t{display:flex;flex-direction:column;flex:1;gap:6px;padding:14px 18px 16px}.gh-t b{font:700 23px/1.12 'Fraunces','Fraunces Fallback',serif}.gh-t>span{font-size:16px;line-height:1.42}.gh-m{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:8px}.gh-m i{padding:3px 11px;border-radius:999px;background:color-mix(in srgb,var(--gw) 38%,var(--card));font:700 14px/1.4 'Atkinson Hyperlegible',sans-serif}.gh-m i+i{background:var(--soft)}
-.gh-grid{grid-auto-flow:row dense}@media (min-width:981px){.gh-w{grid-column:span 2}.gh-w .gh-c{flex-direction:row}.gh-w .gh-p{flex:0 0 46%;border-bottom:0;border-right:2px solid var(--ink)}.gh-w .gh-p svg{--art-max:300px}.gh-w .gh-t{padding:22px 24px;justify-content:center}.gh-w .gh-m{margin-top:4px}.gh-w .gh-t b{font-size:29px}.gh-w .gh-t>span{font-size:17.5px}}.gh-grid--2 .gh-c{flex-direction:row}.gh-grid--2 .gh-p{flex:0 0 42%;border-bottom:0;border-right:2px solid var(--ink)}
-.gh-note{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:center;margin:44px 0 0;padding:22px 26px;border:2px solid var(--ink);border-radius:22px;background:color-mix(in srgb,var(--wash-yellow) 42%,var(--card))}.gh-note .ink-icon{grid-row:1/3;width:72px;height:72px}.gh-note h2{margin:0;font-size:24px}.gh-note p{margin:0;font-size:16.5px;line-height:1.5}
-@media (prefers-reduced-motion:reduce){.gh-c,.gh-c *,.gh-b{transition:none!important}}
-@media (max-width:980px){.gh-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}}
-@media (max-width:640px){.gh-hero .sp-hero-art{display:none}.gh-grid,.gh-grid--2{grid-template-columns:minmax(0,1fr);gap:16px}.sp .gh-c,.gh-grid{grid-auto-flow:row dense}@media (min-width:981px){.gh-w{grid-column:span 2}.gh-w .gh-c{flex-direction:row}.gh-w .gh-p{flex:0 0 46%;border-bottom:0;border-right:2px solid var(--ink)}.gh-w .gh-p svg{--art-max:300px}.gh-w .gh-t{padding:22px 24px;justify-content:center}.gh-w .gh-m{margin-top:4px}.gh-w .gh-t b{font-size:29px}.gh-w .gh-t>span{font-size:17.5px}}.gh-grid--2 .gh-c{flex-direction:row}.gh-p,.gh-grid--2 .gh-p{flex:0 0 118px;padding:7px;border-bottom:0;border-right:2px solid var(--ink)}.gh-t{padding:11px 13px 12px;gap:4px}.gh-t b{font-size:20px}.gh-t>span{font-size:15px}.gh-m{gap:5px;padding-top:4px}.gh-m i{font-size:13px;padding:2px 9px}.gh-btns .gh-b{flex:1 1 100%;justify-content:center}.gh-note{grid-template-columns:1fr;padding:18px}.gh-note .ink-icon{grid-row:auto;width:56px;height:56px}}
-</style>{{ end }}
+{{- /* /games/ (content/games/_index.md): "What are you teaching?" first (a topic opens its own page of games), then the class games for
+       any topic, then every topic game. A game is one page in content/games and one file in static/js/games (docs/games.md). */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/games-pages.css") }}{{ partial "art-css.html" . }}{{ end }}
 {{ define "main" }}
-{{ $covers := site.Data.game_covers }}
-{{ $maths := slice }}{{ $sci := slice }}{{ $rev := slice }}
-{{ range site.Params.maths_games_keep }}{{ with site.GetPage (printf "/resources/%s" .) }}{{ $maths = $maths | append . }}{{ end }}{{ end }}
-{{ range partial "pages-of-type.html" "Game" }}
-  {{ if strings.Contains (.Params.game_url | default "") "/revision/" }}{{ $rev = $rev | append . }}
-  {{ else if not (in (.Params.subjects | default slice) "Mathematics") }}{{ $sci = $sci | append . }}{{ end }}
-{{ end }}
-<div class="sp ah gh">
-<div class="sp-hero gh-hero">
+{{- $class := slice }}{{ $maths := slice }}{{ $sci := slice }}
+{{- range sort (where site.RegularPages "Section" "games") "Params.weight" }}{{ if .Params.game }}{{ if eq .Params.mode "class" }}{{ $class = $class | append . }}{{ else if eq .Params.subject "maths" }}{{ $maths = $maths | append . }}{{ else }}{{ $sci = $sci | append . }}{{ end }}{{ end }}{{ end }}
+{{- $subs := slice (dict "k" "science" "t" "Science" "i" "flask") (dict "k" "maths" "t" "Maths" "i" "shapes") }}
+<div class="sp gp" data-hash-routes>
+<div class="sp-hero">
   <div class="sp-hero-copy">
-    <p class="sp-kicker">Free · no login · any browser</p>
-    <h1>Warm-up games</h1>
-    <p class="sp-lead">Short games for the first five or ten minutes of a lesson: {{ len $maths }} for maths and {{ add (len $sci) (len $rev) }} for science. Pick one, press Play and put it on the board.</p>
-    <p class="gh-btns"><a class="gh-b gh-b--main" href="#maths">Maths games</a><a class="gh-b" href="#science">Science games</a><button type="button" class="gh-b" id="ghAny" hidden>{{ partial "icon.html" "dice" }}Surprise me</button></p>
+    <p class="sp-kicker">Free · no login · no prep</p>
+    <h1>Maths and science games</h1>
+    <p class="sp-lead">Pick a topic and play in under a minute, on the board or on student laptops. {{ add (len $class) (add (len $maths) (len $sci)) }} games, {{ len site.Data.game_topics }} topics.</p>
   </div>
-  <span class="sp-hero-art">{{ partial "page-pic.html" "particle-party-game" }}</span>
+  <span class="sp-hero-art gh-cast" aria-hidden="true">{{ partial "games/cast.html" (dict "seed" "hub") }}</span>
 </div>
-{{ range slice (dict "id" "maths" "h" "Maths" "l" "Five to ten minutes each." "g" $maths) (dict "id" "science" "h" "Science" "l" "About ten minutes each." "g" $sci) (dict "id" "reviews" "h" "Before a test" "l" "Longer games that go over a whole unit. They remember where you stopped." "g" $rev "c" "gh-grid--2") }}
-<section class="ah-sec" aria-labelledby="{{ .id }}">
-  <h2 id="{{ .id }}">{{ .h }}</h2>
-  <p class="ah-lead">{{ .l }}</p>
-  <ul class="gh-grid {{ .c }}">
-    {{- range .g }}{{ $s := .File.ContentBaseName }}{{ $c := index $covers $s }}{{ if not $c }}{{ errorf "data/game_covers.yaml has no entry for %s" $s }}{{ else }}
-    <li{{ if $c.wide }} class="gh-w"{{ end }}><a class="gh-c" href="{{ .RelPermalink }}" style="--gw:var(--wash-{{ $c.tone }})"><span class="gh-p">{{ partial "page-pic.html" $s }}</span><span class="gh-t"><b>{{ $c.name }}</b><span>{{ $c.line }}</span><span class="gh-m"><i>{{ $c.topic }}</i>{{ with intersect (slice "Grade 6" "Grade 7" "Grade 8" "Grade 9" "Grade 10") (.Params.year_levels | default slice) }}<i>{{ if gt (len .) 1 }}Grades {{ replace (index . 0) "Grade " "" }} to {{ replace (index (last 1 .) 0) "Grade " "" }}{{ else }}{{ index . 0 }}{{ end }}</i>{{ end }}<i>{{ $c.mins }} min</i></span></span></a></li>
-    {{- end }}{{ end }}
-  </ul>
+<section class="gp-sec" id="topics" aria-labelledby="gh-t"><h2 id="gh-t">What are you teaching?</h2>
+  <div class="gh-subs" role="group" aria-label="Subject" hidden>{{ range $i, $s := $subs }}<button type="button" data-gh="{{ .k }}" aria-pressed="{{ eq $i 0 }}">{{ partial "icon.html" .i }}{{ .t }}</button>{{ end }}</div>
+  {{- range $subs }}{{ $k := .k }}<div class="gh-g" data-gh-g="{{ $k }}"><h3 class="gp-h3 visually-hidden">{{ .t }}</h3><ul class="gp-topics">{{ range $id, $t := site.Data.game_topics }}{{ if eq $t.subject $k }}<li><a href="/games/topics/{{ $id }}/" style="--c:var(--wash-{{ $t.tone }})">{{ partial "icon.html" $t.icon }}{{ $t.name }}</a></li>{{ end }}{{ end }}</ul></div>{{ end }}
 </section>
-{{ end }}
-<aside class="gh-note">
-  {{ partial "icon.html" "teacher" }}
-  <h2>How I use these</h2>
-  <p>As the "doing" part of a lesson, not a reward at the end. Ten minutes of play, then we stop and talk about what they noticed. For a full lesson, use a <a href="/subjects/mathematics/"><u>maths task</u></a> or a <a href="/labs/"><u>virtual science lab</u></a>. <span class="nb-sign ll-hand">Corey</span></p>
-</aside>
+<section class="gp-sec" id="class" aria-labelledby="gh-c"><h2 id="gh-c">Class games for any topic</h2><p class="gp-sub">Choose the game, then choose the topic. The questions are ready.</p><ul class="gc-grid gc-grid--4">{{ range $class }}{{ partial "games/card.html" (dict "g" .) }}{{ end }}</ul></section>
+<section class="gp-sec" id="science" aria-labelledby="gh-s"><h2 id="gh-s">Science games</h2><p class="gp-sub">The science is the game: build it, heat it, breed it, aim it.</p><ul class="gc-grid gc-grid--4">{{ range $sci }}{{ partial "games/card.html" (dict "g" .) }}{{ end }}{{ partial "games/old-card.html" "tectonic-puzzle-game" }}</ul></section>
+<section class="gp-sec" id="maths" aria-labelledby="gh-m"><h2 id="gh-m">Maths games</h2><p class="gp-sub">The maths is the move, not a question in the way.</p><ul class="gc-grid gc-grid--4">{{ range $maths }}{{ partial "games/card.html" (dict "g" .) }}{{ end }}{{ partial "games/old-card.html" "factor-frenzy-game" }}</ul></section>
 </div>
-<script>(function(){var b=document.getElementById('ghAny'),c=document.querySelectorAll('.gh-c');b.hidden=false;b.addEventListener('click',function(){location.href=c[Math.floor(Math.random()*c.length)].href})})()</script>
+<script>(function(){var s=document.querySelector('.gh-subs'),b=s.querySelectorAll('button'),g=document.querySelectorAll('[data-gh-g]');function on(k){b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.gh===k)});g.forEach(function(x){x.hidden=x.dataset.ghG!==k});try{localStorage.setItem('ll-gh',k)}catch(e){}}s.hidden=false;var k='science';try{k=localStorage.getItem('ll-gh')||k}catch(e){}on(k);s.addEventListener('click',function(e){var x=e.target.closest('button');if(x)on(x.dataset.gh)})})()</script>
 {{ partial "newsletter.html" . }}
 {{ end }}

@@ -1,6 +1,6 @@
 ---
-title: "Warm-up Games"
-seo_title: "Free Maths and Science Warm-up Games for MYP | LearnLattice"
-description: "Short browser games for MYP Grades 6–9 lesson starters: five maths warm-ups (factorising, fractions, probability, transformations, patterns) and a set of science games. No login, no app."
-seo_description: "Short browser games for MYP Grades 6–9 lesson starters: five maths warm-ups and a set of science games. No login, no app."
+title: "Maths and Science Games"
+seo_title: "Free Maths and Science Review Games for Class | LearnLattice"
+description: "Free, no-login games for Grades 6 to 10. Pick a topic and play in under a minute: class games on the board, and games where the maths or science is the move."
+seo_description: "Free maths and science games for Grades 6–10: class review games for any topic, and games where the maths or science is the move. No login, no prep."
 ---

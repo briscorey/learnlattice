@@ -1,0 +1,126 @@
+{
+ "light": {
+  "name": "Light",
+  "subject": "science",
+  "icon": "ray",
+  "tone": "yellow",
+  "grades": "6 to 9",
+  "cats": [
+   "How light travels",
+   "Reflection",
+   "Refraction and lenses",
+   "Colour",
+   "The EM spectrum"
+  ],
+  "n": 6,
+  "makers": 0,
+  "words": [],
+  "qs": [
+   {
+    "c": "How light travels",
+    "l": 1,
+    "q": "Which one is a light source?",
+    "a": "A burning candle",
+    "x": "A light source makes its own light."
+   },
+   {
+    "c": "How light travels",
+    "l": 2,
+    "q": "Which one is a light source?",
+    "a": "A burning candle",
+    "x": "A light source makes its own light."
+   },
+   {
+    "c": "How light travels",
+    "l": 3,
+    "q": "Which one is a light source?",
+    "a": "A burning candle",
+    "x": "A light source makes its own light."
+   },
+   {
+    "c": "Reflection",
+    "l": 1,
+    "q": "A ray hits a mirror with an angle of incidence of 35°. What is the angle of reflection?",
+    "a": "35°",
+    "x": "The angle of reflection equals the angle of incidence."
+   },
+   {
+    "c": "Reflection",
+    "l": 2,
+    "q": "A ray hits a mirror with an angle of incidence of 35°. What is the angle of reflection?",
+    "a": "35°",
+    "x": "The angle of reflection equals the angle of incidence."
+   },
+   {
+    "c": "Reflection",
+    "l": 3,
+    "q": "A ray hits a mirror with an angle of incidence of 35°. What is the angle of reflection?",
+    "a": "35°",
+    "x": "The angle of reflection equals the angle of incidence."
+   },
+   {
+    "c": "Refraction and lenses",
+    "l": 1,
+    "q": "Why does a straw look bent in water?",
+    "a": "Light changes direction as it leaves the water",
+    "x": "Light changes speed between water and air, so it changes direction. This is refraction."
+   },
+   {
+    "c": "Refraction and lenses",
+    "l": 2,
+    "q": "Why does a straw look bent in water?",
+    "a": "Light changes direction as it leaves the water",
+    "x": "Light changes speed between water and air, so it changes direction. This is refraction."
+   },
+   {
+    "c": "Refraction and lenses",
+    "l": 3,
+    "q": "Why does a straw look bent in water?",
+    "a": "Light changes direction as it leaves the water",
+    "x": "Light changes speed between water and air, so it changes direction. This is refraction."
+   },
+   {
+    "c": "Colour",
+    "l": 1,
+    "q": "A green leaf is in white light. What happens to the red light?",
+    "a": "The leaf absorbs it",
+    "x": "A green leaf reflects green light and absorbs most of the other colours."
+   },
+   {
+    "c": "Colour",
+    "l": 2,
+    "q": "A green leaf is in white light. What happens to the red light?",
+    "a": "The leaf absorbs it",
+    "x": "A green leaf reflects green light and absorbs most of the other colours."
+   },
+   {
+    "c": "Colour",
+    "l": 3,
+    "q": "A green leaf is in white light. What happens to the red light?",
+    "a": "The leaf absorbs it",
+    "x": "A green leaf reflects green light and absorbs most of the other colours."
+   },
+   {
+    "c": "The EM spectrum",
+    "l": 1,
+    "q": "Which wave has the longest wavelength?",
+    "a": "Radio waves",
+    "x": "Radio waves are at the long-wavelength end of the electromagnetic spectrum."
+   },
+   {
+    "c": "The EM spectrum",
+    "l": 2,
+    "q": "Which wave has the longest wavelength?",
+    "a": "Radio waves",
+    "x": "Radio waves are at the long-wavelength end of the electromagnetic spectrum."
+   },
+   {
+    "c": "The EM spectrum",
+    "l": 3,
+    "q": "Which wave has the longest wavelength?",
+    "a": "Radio waves",
+    "x": "Radio waves are at the long-wavelength end of the electromagnetic spectrum."
+   }
+  ]
+ }
+}

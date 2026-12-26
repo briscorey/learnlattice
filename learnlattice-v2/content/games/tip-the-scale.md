@@ -5,7 +5,7 @@ description: "A balance scale game for solving equations. Take things off, watch
 seo_description: "A free solving equations game with a real balance scale. Do the same to both sides until x is alone. Three levels, no login, works on any screen."
 date: 2026-12-26
 game: tip-the-scale
-kind: topic
+mode: topic
 name: "Tip the Scale"
 line: "Keep it level and find out who is in the box."
 subject: maths

@@ -4,7 +4,7 @@
 Everything else is served from static/, never cached."""
 import glob, http.server, os, sys
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static")
-SKIP = {"engine", "topics"}
+SKIP = {"engine", "topics", "download"}
 PAGE = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{id}</title>
 <link rel="stylesheet" href="/css/fonts.css"><link rel="stylesheet" href="/css/games.css">
 <style>body{{margin:0;background:#FBF6EC}}header{{height:58px;border-bottom:1px solid #1F2A2E}}main{{padding:8px 12px}}</style>

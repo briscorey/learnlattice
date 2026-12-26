@@ -67,7 +67,7 @@ description: "One or two sentences on what students do and learn."     # 150 cha
 seo_description: "…"
 date: 2026-12-26
 game: tip-the-scale
-kind: topic            # topic | class
+mode: topic            # topic | class
 name: "Tip the Scale"
 line: "Keep it level and find out who is in the box."      # for the card, 70 characters at most
 subject: maths         # maths | science | any

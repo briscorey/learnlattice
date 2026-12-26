@@ -10,8 +10,16 @@ CH = os.environ.get("CHROME", "/opt/pw-browsers/chromium-1243/chrome-linux64/chr
 STEP = """(wrong)=>{var f=document.querySelector('.llg-fb');if(!window.__llg||__llg.over)return 'end';if(!f.hidden){f.querySelector('button').click();return 'fb'}
  if(__llg._ask){var o=__llg._ask.q.opts,i=o.findIndex(x=>!!x.ok===!wrong);__llg._ask.choose(i<0?0:i);return 'ask'} return __llg.bot(wrong)===false?'wait':'move'}"""
 SMALL = """()=>{var k=document.querySelector('.llg-fit').getBoundingClientRect(),s=document.querySelector('.llg-stage').getBoundingClientRect(),o=[];document.querySelectorAll('.llg-fit button,.llg-fit .llg-key').forEach(b=>{var r=b.getBoundingClientRect();if(!r.width||getComputedStyle(b).visibility==='hidden')return;var n=(b.textContent||b.getAttribute('aria-label')||'?').trim().slice(0,24);if(r.right>s.right+2||r.left<s.left-2||r.bottom>s.bottom+2||r.top<s.top-2)o.push('off the stage: '+n);else if(r.height<28||r.width<24)o.push('too small: '+n)});return [...new Set(o)].slice(0,6)}"""
-with open("/tmp/games-chrome.lock", "w") as lock:
-    fcntl.flock(lock, fcntl.LOCK_EX)
+def slot():  # two of these may run at the same time (2 CPU cores)
+    fs = [open("/tmp/games-chrome-%d.lock" % i, "w") for i in range(2)]
+    while True:
+        for f in fs:
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); return f
+            except OSError:
+                pass
+        time.sleep(1)
+with slot():
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CH)
         for nm, w, h in (("desk", 1280, 700), ("phone", 390, 800))[:1 if a.desk_only else 2]:

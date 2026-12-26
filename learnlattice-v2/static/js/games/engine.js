@@ -48,7 +48,9 @@ var T = LLG.tones = {
 };
 var TK = Object.keys(T), INK = LLG.INK = '#1F2A2E', PAPER = LLG.PAPER = '#FBF6EC';
 LLG.teamTones = ['pink', 'blue', 'yellow', 'green', 'purple', 'orange'];
-LLG.icon = function (id, size) { return '<svg class="llg-ic" aria-hidden="true"' + (size ? ' style="width:' + size + ';height:' + size + '"' : '') + '><use href="/icons/v/' + id + '.svg#' + id + '"></use></svg>'; };
+LLG.icon = function (id, size) { // the downloaded one-file game carries its icons inside (LLG.offline)
+  return '<svg class="llg-ic" aria-hidden="true"' + (size ? ' style="width:' + size + ';height:' + size + '"' : '') + '><use href="' + (LLG.offline ? '' : '/icons/v/' + id + '.svg') + '#' + id + '"></use></svg>';
+};
 
 /* ── the cast: hand-inked creatures. LLG.creature(seed, {tone, mood, body, top, eyes}) -> <svg> ───
    mood: happy glad wow sad sleep cross. The same seed is always the same creature. */
@@ -117,7 +119,7 @@ function deckOf(pack, level, r, cats) {
     var L = l || lv, pool = (pack.qs || []).filter(function (q) { return !cat || q.c === cat; }), g = pack.gen || {}, gk = Object.keys(g).filter(function (k) { return !cat || k === cat; });
     if (cats) { pool = pool.filter(function (q) { return cats.indexOf(q.c) >= 0; }); gk = gk.filter(function (k) { return cats.indexOf(k) >= 0; }); }
     var near = pool.filter(function (q) { return l ? q.l === L : q.l <= L && q.l >= L - 1; }); if (near.length < 3) near = pool;
-    var useGen = gk.length && (!near.length || r() < gk.length * 6 / (gk.length * 6 + near.length));
+    var left = near.filter(function (q) { return !seen[LLG.text(q.q)]; }).length, useGen = gk.length && (!left || r() < gk.length * 6 / (gk.length * 6 + near.length));
     if (useGen) {
       for (var i = 0, q, key; i < 40; i++) { var k = r.pick(gk); q = g[k](r, L); q.c = k; q.l = L; key = LLG.text(q.q); if (!seen[key]) break; }
       seen[key] = 1; return dress(q, k, 'g' + (++n));
@@ -153,7 +155,8 @@ function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.cla
 LLG.h = h;
 function mount(box) {
   var def = LLG.games[box.dataset.game]; if (!def || box._llg) return; box._llg = 1;
-  var q = new URLSearchParams(location.search), still = matchMedia('(prefers-reduced-motion: reduce)');
+  if (box.dataset.v) LLG.v_ = box.dataset.v;
+  var q = new URLSearchParams(location.search.slice(1) + '&' + (/=/.test(location.hash) ? location.hash.slice(1) : '')), still = matchMedia('(prefers-reduced-motion: reduce)');
   soundOn = store.get('sound') === '1';
   var packIds = def.packs ? Object.keys(LLG.packs) : [], pl = def.players, set = {
     level: LV[q.get('level')] && (!def.levels || def.levels[q.get('level')]) ? q.get('level') : def.levels ? Object.keys(def.levels)[0] : 'bronze',
@@ -196,11 +199,11 @@ function mount(box) {
     var lv = def.levels ? Object.keys(def.levels) : [], tp = topicOf(set.topic);
     var html = '<div class="llg-start"><div class="llg-cover">' + (def.cover ? def.cover(LLG) : cast(def.id, 3)) + '</div><div class="llg-card"><p class="llg-kick">' + esc(def.topic || 'Any topic') + (def.grades ? ' · Grades ' + def.grades : '') + (def.time ? ' · ' + def.time : '') + '</p><h2>' + esc(def.name) + '</h2><p class="llg-goal">' + def.goal + '</p>' +
       '<ol class="llg-how">' + def.how.map(function (x, i) { return '<li><b>' + (i + 1) + '</b><span>' + x + '</span></li>'; }).join('') + '</ol>';
-    if (def.packs) html += '<div class="llg-row"><span>Topic</span><button type="button" class="llg-topic" data-a="topics">' + (tp ? LLG.icon(tp.icon) + '<b>' + esc(tp.name) + '</b>' : '<b>Choose a topic</b>') + '<i>Change</i></button></div>';
+    if (def.packs) html += '<div class="llg-row"><span>Topic</span><button type="button" class="llg-topic" data-a="topics">' + (tp ? LLG.icon(tp.icon) + '<b>' + esc(tp.name) + '</b>' : '<b>Choose a topic</b>') + '' + (box.dataset.offline ? '' : '<i>Change</i>') + '</button></div>';
     if (lv.length > 1) html += '<div class="llg-row" role="group" aria-label="Level"><span>Level</span><div class="llg-chips">' + lv.map(function (k) { return '<button type="button" data-lv="' + k + '" aria-pressed="' + (set.level === k) + '" style="--c:' + LV[k][1] + '"><b>' + LV[k][0] + '</b><small>' + def.levels[k] + '</small></button>'; }).join('') + '</div></div>';
     if (pl) html += '<div class="llg-row" role="group" aria-label="Teams"><span>' + (pl.label || 'Teams') + '</span><div class="llg-chips llg-chips--n">' + range(pl.min, pl.max).map(function (n) { return '<button type="button" data-tm="' + n + '" aria-pressed="' + (set.teams === n) + '"><b>' + (n === 1 ? pl.one || '1' : n) + '</b></button>'; }).join('') + '</div></div>';
     if (def.timed) html += '<div class="llg-row" role="group" aria-label="Time"><span>Time</span><div class="llg-chips llg-chips--n">' + [0, 3, 5, 10].map(function (n) { return '<button type="button" data-mn="' + n + '" aria-pressed="' + (set.mins === n) + '"><b>' + (n ? n + ' min' : 'No timer') + '</b></button>'; }).join('') + '</div></div>';
-    html += '<div class="llg-go"><button type="button" class="llg-btn llg-btn--main" data-a="play">Play</button><button type="button" class="llg-btn" data-a="share">Share with a class</button></div></div></div>';
+    html += '<div class="llg-go"><button type="button" class="llg-btn llg-btn--main" data-a="play">Play</button>' + (box.dataset.offline ? '' : '<button type="button" class="llg-btn" data-a="share">Share with a class</button>') + '</div></div></div>';
     over('llg-ov--start', html); bar.classList.add('is-start'); bPause.hidden = bHome.hidden = bHelp.hidden = true; size();
   }
   function range(a, b) { for (var o = []; a <= b; a++) o.push(a); return o; }
@@ -228,7 +231,7 @@ function mount(box) {
     else if (d.tm) { set.teams = +d.tm; start(); refocus('[data-tm="' + d.tm + '"]'); }
     else if (d.mn) { set.mins = +d.mn; start(); refocus('[data-mn="' + d.mn + '"]'); }
     else if (d.tp) { set.topic = d.tp; start(); refocus('[data-a="play"]'); }
-    else if (a === 'topics') topics(); else if (a === 'back') start(); else if (a === 'share') share();
+    else if (a === 'topics') { if (!box.dataset.offline) topics(); } else if (a === 'back') start(); else if (a === 'share') share();
     else if (a === 'copy') { var u = link(), ok = function () { b.textContent = 'Copied'; }; if (navigator.clipboard) navigator.clipboard.writeText(u).then(ok, function () {}); }
     else if (a === 'play' || a === 'again') play(); else if (a === 'harder') { var k = Object.keys(def.levels); set.level = k[Math.min(k.length - 1, k.indexOf(set.level) + 1)]; play(); }
     else if (a === 'home') { stop(); start(); } else if (a === 'resume') { ov.hidden = true; g.pause(false); } else if (a === 'print') printResult(); else if (a === 'look') { ov.querySelector('.llg-end').classList.toggle('show-look'); }
@@ -355,7 +358,7 @@ function mount(box) {
     w.innerHTML = '<h1>' + esc(def.name) + (tp ? ': ' + esc(tp.name) : '') + '</h1><p>Name: ______________________________ &nbsp; Class: ____________ &nbsp; Date: ____________</p><p>Level: <b>' + LV[L.s.level][0] + '</b> &nbsp; Right first time: <b>' + L.ok + ' of ' + L.log.length + '</b></p>' + (L.bad.length ? '<h2>Look at these again</h2><ol>' + L.bad.map(function (x) { return '<li>' + x.q + '<br><b>' + x.a + '</b> ' + (x.why || '') + '</li>'; }).join('') + '</ol>' : '') + '<h2>One thing I know now that I did not know before</h2><p class="lines">&nbsp;</p><p class="lines">&nbsp;</p><p class="foot">learnlattice.org/games</p>';
     document.documentElement.classList.add('llg-printing'); root.print(); setTimeout(function () { document.documentElement.classList.remove('llg-printing'); }, 500);
   }
-  box._api = {play: play, set: set, start: start, get g() { return g; }};
+  box._api = {play: play, set: set, start: start, stop: function () { stop(); start(); }, get g() { return g; }};
   size(); start(); if (q.get('play') === '1') play();
 }
 LLG.mount = function () { document.querySelectorAll('[data-game]').forEach(mount); };

@@ -1,0 +1,41 @@
+{{- /* /games/topics/<topic>/: every game for one topic, then 15 review questions and the key words (data/game_topics.json, made by
+       tools/gen_game_data.js from the class games' question sets). Pages made by tools/gen_game_topics.py. */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/games-pages.css") }}{{ partial "art-css.html" . }}{{ end }}
+{{ define "main" }}
+{{- $id := .Params.topic }}{{ $t := index site.Data.game_topics $id }}{{ if not $t }}{{ errorf "data/game_topics.json has no topic %s" $id }}{{ end }}
+{{- $all := where site.RegularPages "Section" "games" }}{{ $own := slice }}{{ $class := slice }}
+{{- range sort $all "Params.weight" }}{{ if .Params.game }}{{ if eq .Params.mode "class" }}{{ $class = $class | append . }}{{ else if or (eq .Params.topic_id $id) (in (.Params.also | default slice) $id) }}{{ $own = $own | append . }}{{ end }}{{ end }}{{ end }}
+{{- $st := false }}{{ range slice "science" "maths" }}{{ range index site.Data.student_topics . }}{{ if eq .id $id }}{{ $st = . }}{{ end }}{{ end }}{{ end }}
+<div class="sp gp">
+<div class="sp-hero">
+  <div class="sp-hero-copy">
+    <p class="sp-kicker"><a href="/games/"><u>All games</u></a> · Free · no login · no prep</p>
+    <h1>{{ .Title }}</h1>
+    <p class="sp-lead">{{ .Description }}</p>
+  </div>
+  <span class="sp-hero-art gh-cast" aria-hidden="true">{{ partial "games/cast.html" (dict "seed" $id) }}</span>
+</div>
+{{- with $own }}
+<section class="gp-sec" aria-labelledby="own"><h2 id="own">Learn it by playing</h2><p class="gp-sub">Here {{ lower $t.name }} is the game itself.</p>
+  <ul class="gc-grid">{{ range . }}{{ partial "games/card.html" (dict "g" .) }}{{ end }}</ul>
+</section>
+{{- end }}
+<section class="gp-sec" aria-labelledby="cls"><h2 id="cls">Review it as a class</h2><p class="gp-sub">Each game opens with {{ lower $t.name }} questions already loaded.</p>
+  <ul class="gc-grid gc-grid--4">{{ range $class }}{{ partial "games/card.html" (dict "g" . "topic" $id) }}{{ end }}</ul>
+</section>
+<section class="gp-sec gp-print" aria-labelledby="qs"><div class="gp-qh"><h2 id="qs">{{ len $t.qs }} {{ lower $t.name }} review questions</h2><button type="button" class="gp-btn" data-gp-print hidden>{{ partial "icon.html" "printer" }}Print with answers</button></div>
+  <ol class="gp-q">{{ range $t.qs }}<li><p>{{ .q | safeHTML }}</p><details><summary>Answer</summary><p><b>{{ .a | safeHTML }}</b>{{ with .x }} {{ . | safeHTML }}{{ end }}</p></details></li>{{ end }}</ol>
+</section>
+{{- with $t.words }}
+<section class="gp-sec" aria-labelledby="ws"><h2 id="ws">Words to know</h2><dl class="gp-words">{{ range . }}<div><dt>{{ .t }}</dt><dd>{{ .d }}</dd></div>{{ end }}</dl></section>
+{{- end }}
+{{- with $st }}
+<section class="gp-sec" aria-labelledby="nx"><h2 id="nx">Before or after the games</h2><p class="gp-next">
+  {{- range first 2 (.labs | default slice) }}{{ with site.GetPage (printf "/labs/%s" .) }}<a href="{{ .RelPermalink }}">Virtual lab: {{ .Title }}</a>{{ end }}{{ end }}
+  {{- with .practise }}{{ $w := . }}{{ range site.Data.worksheets }}{{ end }}{{ range where site.RegularPages "Section" "worksheets" }}{{ if eq .File.ContentBaseName $w }}<a href="{{ .RelPermalink }}">Printable worksheets</a>{{ end }}{{ end }}{{ end }}
+  {{- with .words }}<a href="/eal/{{ . }}/">Words with pictures</a>{{ end }}<a href="/students/#{{ .id }}">The student path</a></p></section>
+{{- end }}
+</div>
+<script>(function(){var b=document.querySelector('[data-gp-print]');b.hidden=false;b.addEventListener('click',function(){var d=document.documentElement;d.classList.add('gp-printing');document.querySelectorAll('.gp-q details').forEach(function(x){x.open=true});window.print();setTimeout(function(){d.classList.remove('gp-printing')},500)})})()</script>
+{{ partial "newsletter.html" . }}
+{{ end }}
