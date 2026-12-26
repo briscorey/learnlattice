@@ -7,12 +7,12 @@ D = json.load(open(ROOT + "/data/game_topics.json", encoding="utf-8")); check = 
 G = {"quadratics": "9–10", "pythagoras": "8–9", "genetics": "8–10", "atoms": "7–10", "reactions": "7–10", "graphs": "7–9", "brackets": "7–9", "equations": "6–9", "expressions": "6–8", "light": "7–9", "waves": "7–9", "density": "7–9", "acids": "7–9", "electricity": "7–9", "energy": "7–9", "transformations": "7–9", "probability": "7–9", "sequences": "6–9"}
 stale = 0
 for t, d in D.items():
-    n, g = d["name"], G.get(t, "6–8"); parts = [c[0].lower() + c[1:] if not c[:2].isupper() and not c.startswith(("Moon", "Earth", "Punnett", "DNA")) else c for c in d["cats"]]
+    n, g = d["name"], G.get(t, "6–8"); parts = [c[0].lower() + c[1:] if not (len(c) > 1 and c[:2].isalpha() and c[:2].isupper()) and not c.startswith(("Moon", "Earth", "Punnett", "DNA")) else c for c in [x.rstrip("?").replace(": ", " ") for x in d["cats"]]]
     title = "%s Review Games" % n
-    desc = "No-prep %s games for Grades %s: %s and %s." % (n.lower() if n not in ("Pythagoras", "Earth") else n, g, ", ".join(parts[:4]), parts[4])
+    desc = "No-prep games on %s for Grades %s: %s, plus %s." % (n.lower() if n not in ("Pythagoras", "Earth") else n, g, ", ".join(parts[:4]), parts[4])
     seo = "%s Review Games: Free, No Prep (Grades %s)" % (n, g)
     if len(seo) > 60: seo = "%s Review Games, Free (Grades %s)" % (n, g)
-    sd = "Free %s review games for class, Grades %s. Teams on the board or one student on a laptop, 15 questions with answers to print, no login." % (n.lower() if n not in ("Pythagoras", "Earth") else n, g)
+    sd = "Free review games on %s for Grades %s. Teams on the board or one student on a laptop, 15 questions with answers to print, no login." % (n.lower() if n not in ("Pythagoras", "Earth") else n, g)
     if len(sd) > 155: sd = sd.replace(", no login", "")
     s = '---\ntitle: "%s"\nseo_title: "%s"\ndescription: "%s"\nseo_description: "%s"\ndate: 2026-12-26\nlayout: topic\ntopic: %s\n---\n' % (title, seo, desc, sd, t)
     f = "%s/content/games/topics/%s.md" % (ROOT, t); old = open(f, encoding="utf-8").read() if os.path.exists(f) else None

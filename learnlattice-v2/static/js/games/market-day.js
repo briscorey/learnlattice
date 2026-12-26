@@ -1,5 +1,5 @@
 /* Market Day: percentages on a bar you cut. 100% is the full price. Pieces of 50, 25, 10, 5 and 1% are cut off, joined on or
-   put together, and the price sits at the end of the bar. Every round is a market in another country. A wrong price is hung on the
+   put together, and the price sits at the end of the bar. Every round is a market in another place. A wrong price is hung on the
    same bar, so the player sees which percentage it really is. Jobs are made of legs {k: part|sign|pct|off|on|rev|mult}. */
 (function () {
 'use strict';
@@ -85,7 +85,7 @@ function job(r, t, P, used) {
     J.say = 'My voucher pays ' + b + ' of the price. Show me that as a percentage.'; J.q = 'Write ' + b + ' as a percentage.'; J.a = p + '%'; J.legs = [{k: 'sign', p: p, W: W, live: 1, help: 1}];
   } else if (/^left/.test(t)) {
     for (i = 0; i < 99; i++) { W = r.pick(t === 'left0' ? [10, 20, 50] : [20, 25, 40, 50]); a = r.int(1, W - 1); p = 100 * a / W; ps = greedy(p); if (whole(p) && ps.length <= 5 && p !== 50 && (t === 'left0' ? p % 5 === 0 : p % 10)) break; }
-    J.count = [W, a]; J.say = a + ' of the ' + W + ' ' + P.fr[0] + ' are left. What percentage is that?'; J.q = 'What percentage is ' + a + ' out of ' + W + '?'; J.a = p + '%'; J.legs = [{k: 'pct', m: 'part', p: p, W: W, T: a, live: t === 'left0', help: t === 'left0' ? 1 : 0, cnt: 1}];
+    J.count = [W, a]; J.say = a + ' of the ' + W + ' ' + P.fr[0] + (a > 1 ? ' are' : ' is') + ' left. What percentage is that?'; J.q = 'What percentage is ' + a + ' out of ' + W + '?'; J.a = p + '%'; J.legs = [{k: 'pct', m: 'part', p: p, W: W, T: a, live: t === 'left0', help: t === 'left0' ? 1 : 0, cnt: 1}];
   } else if (/^(off|on)\d?$/.test(t)) {
     var on = t[1] === 'n'; p = pickP(t === 'off0' ? [10, 20, 30] : t === 'on1' ? [5, 10, 20] : on ? [15, 5, 25, 12, 30] : [15, 35, 45, 25, 40, 60]);
     W = price(function (w) { return whole(w * p / 100) && w * p / 100 !== p && w !== 2 * p; }, p === 12 ? [100, 200] : 0);
@@ -111,7 +111,7 @@ function job(r, t, P, used) {
     var tx = a[1] + '% ' + a[0] + ', then ' + a[3] + '% ' + a[2], end = a[0] === 'on' && a[2] === 'on' ? 'That is ' + 2 * a[1] + '% on.' : a[0] === 'off' && a[2] === 'off' ? 'Now it is free!' : 'That is the full price again.';
     J.true_ = i === W; J.say = '“' + tx + '. ' + end + '”'; J.q = 'True or false? ' + tx + '. ' + end; J.a = J.true_ ? 'True' : 'False'; J.pick = [['True', J.true_], ['False', !J.true_]]; J.legs = [{k: a[0], p: a[1], W: W}, {k: a[2], p: a[3], W: b}]; J.rows = [['Full price', W], [a[1] + '% ' + a[0], b], [a[3] + '% ' + a[2], i]];
   } else if (t === 'offers') {
-    a = r.pick([[25, 20, 10], [30, 20, 10], [40, 25, 20], [35, 20, 20], [50, 25, 25], [50, 40, 20], [30, 25, 10], [45, 30, 20]]); W = price(function (w) { return whole(w * a[0] / 100) && whole(w * (100 - a[1]) / 100) && whole(w * (100 - a[1]) * (100 - a[2]) / 1e4); }, [100, 200, 80, 160]);
+    a = r.pick([[25, 20, 10], [30, 20, 10], [45, 25, 25], [35, 20, 20], [50, 25, 25], [50, 40, 20], [30, 25, 10], [45, 30, 20]]); W = price(function (w) { return whole(w * a[0] / 100) && whole(w * (100 - a[1]) / 100) && whole(w * (100 - a[1]) * (100 - a[2]) / 1e4); }, [100, 200, 80, 160]);
     var A = r2(W * (100 - a[0]) / 100), B1 = r2(W * (100 - a[1]) / 100), B = r2(B1 * (100 - a[2]) / 100), n1 = a[0] + '% off', n2 = a[1] + '% off, then ' + a[2] + '% off'; J.say = 'Two signs for ' + it + '. Which one is cheaper for me?';
     J.q = 'Full price ' + fm(W) + '. Which is cheaper: ' + n1 + ', or ' + n2 + '?'; J.a = A < B ? n1 : n2; J.pick = [[n1, A < B, [{k: 'off', p: a[0], W: W}]], [n2, B < A, [{k: 'off', p: a[1], W: W}, {k: 'off', p: a[2], W: B1}]]]; J.legs = J.pick[1][2]; J.rows = [[n1, A], [n2, B]]; J.off = [A, B, W, a];
   }
@@ -177,18 +177,18 @@ function start(g) {
     for (i = 0; i <= J.max + .1; i += 5) if (X(i) <= bx + bl + 1) s += '<path d="M' + X(i) + ' ' + (by + bh + 2) + 'v' + (i % 10 ? 5 : 9) + '" stroke="' + INK + '" stroke-width="2"/>' + (i % 10 || !wide && i % 50 && !(J.max === 100 && i % 20 === 0 && i !== 40 && i !== 60) || wide && J.max === 200 && i % 20 ? '' : '<text x="' + X(i) + '" y="' + (by + bh + (wide ? 27 : 23)) + '" text-anchor="middle" font-size="' + (wide ? 15.5 : 13) + '" font-weight="' + (i % 50 ? 400 : 700) + '" fill="' + INK + '">' + i + '%</text>');
     if (grid) { for (i = 0; i <= Math.max(100, want()) + .1; i += grid) s += '<path d="M' + X(i) + ' ' + (by - 3) + 'v' + (bh + 6) + '" stroke="#B0155F" stroke-width="3"/>'; if (help) for (i = 0; i < Math.max(100, want()) - .1; i += grid) s += lab(i, i + grid, wide ? J.fm(leg.W * grid / 100) : r2(leg.W * grid / 100) + ''); }
     /* flags */
-    var hi1 = wide ? 66 : 52, near = Math.abs(X(e) - X(100)) < (wide ? 120 : 84);
-    if (show && leg.k !== 'mult') { s += flag(100, full, {w: '#fff', f: wide ? 18 : 14, up: wide ? 36 : 30});
+    var hi1 = wide ? 67 : 54, lo1 = wide ? 33 : 27, near = Math.abs(X(e) - X(100)) < (wide ? 120 : 84);
+    if (show && leg.k !== 'mult') { s += flag(100, full, {w: '#fff', f: wide ? 18 : 14, up: lo1});
       if (leg.k === 'rev') s += flag(want(), J.fm(leg.T), {w: L.tones.yellow.wash, up: hi1});
       else if ((sum() || m === 'part') && wrongAt == null) s += flag(e, leg.k === 'sign' || leg.cnt && !leg.live ? r2(e) + '%' : leg.live || won ? amt(e) : '?', {w: L.tones.yellow.wash, up: near ? hi1 : 0, c: fresh ? 'mkd-pop' : ''}); }
     if (hung === false && leg.k === 'rev') [100, want()].forEach(function (p, i) { s += '<path d="M' + hookX(i) + ' ' + (by - (wide ? 20 : 14)) + 'L' + X(p) + ' ' + by + 'v' + bh + '" fill="none" stroke="#B0155F" stroke-width="3.5"/><circle cx="' + X(p) + '" cy="' + by + '" r="5" fill="#B0155F"/>'; });
-    if (leg.k === 'mult') s += flag(100, '× 1', {w: '#fff', f: wide ? 18 : 14, up: wide ? 36 : 30}) + (sum() && wrongAt == null ? flag(e, won ? '× ' + dec(e / 100) : '× ?', {w: L.tones.yellow.wash, up: near ? hi1 : 0}) : '');
+    if (leg.k === 'mult') s += flag(100, '× 1', {w: '#fff', f: wide ? 18 : 14, up: lo1}) + (sum() && wrongAt == null ? flag(e, won ? '× ' + dec(e / 100) : '× ?', {w: L.tones.yellow.wash, up: near ? hi1 : 0}) : '');
     if (wrongAt) s += flag(wrongAt[0], wrongAt[1], {w: '#F6AC80', up: hi1, c: 'mkd-pop', dash: 1});
     sv.innerHTML = s;
   }
   function strips() { // compare finished prices, one under the other, on one scale
     var mx = Math.max.apply(null, rows.map(function (r) { return r[1]; }).concat(J.W)), k = rows.length, h = (wide ? 106 : 92) / k, y0 = by - (wide ? 40 : 34), lw = wide ? 270 : 130, s = '<rect x="' + (bx - (wide ? 26 : 20)) + '" y="' + (by - (wide ? 71 : 56)) + '" width="' + (bl + (wide ? 52 : 40)) + '" height="' + (bh + (wide ? 106 : 85)) + '" rx="16" fill="#FFF8E6" stroke="' + INK + '" stroke-width="3.5"/>', cs = ['blue', 'yellow', 'pink'];
-    rows.forEach(function (r, i) { var y = y0 + i * (h + 8) - (k > 2 ? 14 : 0), w = (bl - lw - (wide ? 90 : 66)) * r[1] / mx; s += '<text x="' + (bx + 2) + '" y="' + (y + h / 2 + 6) + '" font-size="' + (wide ? 18 : r[0].length > 14 ? 11.5 : 14) + '" font-weight="700" fill="' + INK + '">' + r[0] + '</text><rect class="mkd-in" x="' + (bx + lw) + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" fill="' + L.tones[cs[i]].wash + '" stroke="' + INK + '" stroke-width="3"/><text x="' + (bx + lw + w + 8) + '" y="' + (y + h / 2 + 7) + '" font-size="' + (wide ? 21 : 15) + '" font-weight="700" fill="' + INK + '">' + J.fm(r[1]) + '</text>'; });
+    rows.forEach(function (r, i) { var y = y0 + i * (h + 8) - (k > 2 ? 14 : 0), w = (bl - lw - (wide ? 90 : 66)) * r[1] / mx; s += '<text x="' + (bx + 2) + '" y="' + (y + h / 2 + 6) + '" font-size="' + (wide ? 18 : r[0].length > 14 ? 11.5 : 14) + '" font-weight="700" fill="' + INK + '">' + r[0] + '</text><rect class="mkd-in" x="' + (bx + lw) + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" fill="' + L.tones[cs[i]].wash + '" stroke="' + INK + '" stroke-width="3"/><text x="' + (bx + lw + w + 8) + '" y="' + (y + h / 2 + 7) + '" font-size="' + (wide ? 21 : 15) + '" font-weight="700" stroke="#FFF8E6" stroke-width="6" paint-order="stroke" fill="' + INK + '">' + J.fm(r[1]) + '</text>'; });
     s += '<path d="M' + (bx + lw + (bl - lw - (wide ? 90 : 66)) * J.W / mx) + ' ' + (by - (wide ? 62 : 50)) + 'v' + (bh + (wide ? 82 : 68)) + '" stroke="' + INK + '" stroke-width="2.5" stroke-dasharray="6 6"/>'; sv.innerHTML = s;
   }
 
@@ -268,7 +268,7 @@ function start(g) {
     no('The bar shows ' + s + '%, not ' + p + '%.', (greedy(p).length > 1 ? p + '% can be ' + greedy(p).map(function (x) { return x + '%'; }).join(' + ') : 'One piece is enough: ' + p + '%') + '. Tap the arrow to take a piece back.');
   }
   function wrongPrice(v, w, m) {
-    var p = leg.p, V = leg.W, part = r2(V * p / 100), R = r2(V * w / 100), f = J.fm, over = v > R, t = m === 'part' ? (over ? 'Too much!' : 'Too little!') : over ? 'Too much! The customer is over-charged.' : 'Too little! You lose money.', y, ten = ' 10% of ' + f(V) + ' is ' + f(V / 10) + '.';
+    var p = leg.p, V = leg.W, part = r2(V * p / 100), R = r2(V * w / 100), f = J.fm, over = v > R, t = m === 'part' ? (over ? 'Too much!' : 'Too little!') : over ? 'Too much! The customer is overcharged.' : 'Too little! You lose money.', y, ten = ' 10% of ' + f(V) + ' is ' + f(V / 10) + '.';
     if (leg.k === 'rev') { var back2 = r2(v * w / 100), wr = r2(leg.T * (m === 'off' ? 100 + p : 100 - p) / 100); wrongAt = null; return no('Test it: ' + p + '% ' + (m === 'off' ? 'off ' : 'on ') + f(v) + ' makes ' + f(back2) + ', not ' + f(leg.T) + '.', v === wr ? 'You found ' + p + '% of ' + f(leg.T) + '. But the ' + p + '% was measured from the full price.' : f(leg.T) + ' is ' + w + '% of the full price. ' + (grid && w % grid === 0 ? w / grid + ' pieces make ' + f(leg.T) + '. How much is one?' : 'Cut the bar into equal pieces and find one piece.')); }
     if (leg.k === 'mult') { wrongAt = [Math.min(v * 100, J.max), '× ' + entry]; return no('× ' + entry + ' makes the price ' + r2(v * 100) + '% of what it was.', v === p / 100 ? 'That is only the part that changes. The bar ends at ' + w + '%.' : v === w ? w + '% means ' + w + ' out of 100. Write it as a decimal.' : 'The bar ends at ' + w + '%. Write ' + w + '% as a decimal.', v * 100 > w ? 'cross' : 'wow'); }
     var pv = v / V * 100; wrongAt = [Math.min(pv, J.max), f(v)];
@@ -307,7 +307,7 @@ function start(g) {
     trays(); all(); hint(); if (from) hint();
   }
   function next() {
-    if (n >= ROUNDS) { leg = null; busy = true; return g.end({line: 'You ran a stall in ' + ROUNDS + ' countries. ' + (ROUNDS - bad.length) + ' customers paid the right price first time.'}); }
+    if (n >= ROUNDS) { leg = null; busy = true; return g.end({line: 'You ran a stall in ' + ROUNDS + ' cities. ' + (ROUNDS - bad.length) + ' customers paid the right price first time.'}); }
     P = order[n]; J = job(g.rng, plan(g.rng, g.level, n), P, used); slips = 0; picked = null; g.dots(n, ROUNDS, bad); leg = J.legs[0]; scene(); setLeg(0);
   }
 

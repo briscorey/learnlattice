@@ -1,9 +1,9 @@
 ---
 layout: llgame
 play: rule-machine
-title: 'Sequences and nth Term Game: Rule Machine'
-date: '2025-11-21'
-lastmod: '2026-12-26'
+title: "Sequences and nth Term Game: Rule Machine (Grades 6–9)"
+date: 2025-11-21
+lastmod: 2026-12-26
 description: Feed a cartoon function machine, read what comes out, and set the dials to its rule. Then prove the rule on a surprise number.
 hook: Feed the machine, find its rule, prove it.
 seo_title: 'nth Term Game: Function Machines, Free (Grades 6–9)'

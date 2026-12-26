@@ -1,9 +1,9 @@
 ---
 layout: llgame
 play: web-keeper
-title: 'Food Web Game: Web Keeper'
-date: '2025-12-18'
-lastmod: '2026-12-26'
+title: "Food Web Game: Web Keeper (Grades 6–9)"
+date: 2025-12-18
+lastmod: 2026-12-26
 description: Draw food webs from clue cards, then predict which populations go up or down when a disease, a drought or overfishing changes them.
 hook: Build a food web, change one thing, and see who goes up or down.
 seo_title: 'Food Web Game: Free, No Login (Grades 6–9)'

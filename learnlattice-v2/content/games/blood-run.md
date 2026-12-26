@@ -30,7 +30,7 @@ levels:
 examples:
   - {q: "Blood is in the right side of the heart. The brain needs oxygen. Which way?", steps: ["Right side of the heart to the lungs: oxygen in, carbon dioxide out", "Lungs to the left side of the heart", "Left side of the heart to the brain"], a: "Lungs → left heart → brain"}
   - {q: "Blood is in the lungs. The leg needs glucose. Which way?", steps: ["Left heart to the small intestine: glucose enters the blood", "Through the liver to the right heart, then the lungs", "Left heart to the leg"], a: "Left heart → small intestine → liver → right heart → lungs → left heart → leg"}
-  - {q: "Each beat pushes out 80 mL. The body needs 12 L a minute. What is the heart rate?", steps: ["12 L = 12 000 mL", "12 000 ÷ 80 = 150"], a: "150 beats a minute"}
+  - {q: "Each beat pushes out 80 mL. The body needs 12 L a minute. What is the heart rate?", steps: ["12 L = 12,000 mL", "12,000 ÷ 80 = 150"], a: "150 beats a minute"}
 mistakes:
   - {m: "Sending blood from the right side of the heart straight to the body", f: "This blood is dark red. What does it need first, and where does it get it?"}
   - {m: "Thinking every artery carries blood with a lot of oxygen", f: "Artery means away from the heart. Which artery goes to the lungs, and what colour is its blood?"}
@@ -41,7 +41,7 @@ questions:
   - {q: "Which gas goes from the blood into the air sacs?", a: "Carbon dioxide"}
   - {q: "Name the four chambers in order, starting where blood comes back from the body.", a: "Right atrium, right ventricle, left atrium, left ventricle"}
   - {q: "A vessel has a thin wall, valves and dark red blood. Is it an artery or a vein?", a: "A vein"}
-  - {q: "A heart beats 70 times a minute and pushes out 70 mL each time. How much is that in one minute?", a: "4900 mL, or 4.9 L"}
+  - {q: "A heart beats 70 times a minute and pushes out 70 mL each time. How much is that in one minute?", a: "4,900 mL, or 4.9 L"}
   - {q: "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O. How many oxygen molecules are needed for 4 glucose molecules?", a: "24"}
 talk:
   - "Why does blood go back to the heart after the lungs, and not straight to the body?"

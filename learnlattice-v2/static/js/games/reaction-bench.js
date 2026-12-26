@@ -1,6 +1,6 @@
 /* Reaction Bench: balancing equations. The player adds whole molecules to two trays on a balance; every element has a pair of
    columns that must match. React! breaks the molecules apart: spare atoms have nowhere to go, missing atoms leave holes.
-   Every equation, name, shape and state is checked by /tmp/games/reaction-bench/check.js (counts, lowest ratio, shapes). */
+   Every equation is written in its lowest ratio; the shapes in MOL hold the same atoms as the formulas. */
 (function () {
 'use strict';
 var L = window.LLG, ROUNDS = 8, INK = '#1F2A2E';
@@ -222,6 +222,8 @@ function start(g) {
   function tipText() {
     var m = Math.max.apply(null, cnt.map(function (v, i) { return Math.ceil(v / e.sp[i].k); })), d = off(), best;
     if (!d.length) return 'Every pair matches. Press React!';
+    /* more of something than the answer needs: take it away, do not double everything (the tray may be too small) */
+    if (m > 1 && e.sp.some(function (x, i) { return cnt[i] > x.k && Object.keys(x.el).some(function (q) { var a = atoms(0, q), b = atoms(1, q); if (x.side ? b > a : a > b) { best = {q: q, x: x}; return true; } }); })) return '<b>'+best.q+'</b>: '+atoms(0, best.q)+' left, '+atoms(1, best.q)+' right. Take one '+sub(best.x.f)+' away.';
     d.sort(function (a, b) { return use(a) - use(b); });
     d.some(function (q) { var s = atoms(0, q) < atoms(1, q) ? 0 : 1; return e.sp.some(function (x, i) { if (x.side === s && x.el[q] && cnt[i] < x.k * m) { best = {q: q, x: x}; return true; } }); });
     return best ? '<b>'+best.q+'</b>: '+atoms(0, best.q)+' left, '+atoms(1, best.q)+' right. Add '+sub(best.x.f)+'.' : 'Compare the two columns of each element.';

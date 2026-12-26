@@ -3,7 +3,7 @@
 /* helpers: num() writes a number, mk() builds a question from real slips (no two equal answers, by value) */
 var M = '\u2212', SIGNED = false,
   NAMES = ['Amara', 'Kenji', 'Sofia', 'Omar', 'Lin', 'Priya', 'Mateo', 'Zainab', 'Aiko', 'Tariq', 'Leila', 'Diego', 'Hana', 'Kofi', 'Ingrid', 'Ravi', 'Mei', 'Yusuf', 'Chloe', 'Tane', 'Nia', 'Ivan', 'Thandi', 'Minh', 'Jonas', 'Fatima', 'Lucas', 'Sione'];
-function num(v) { v = Math.round(v * 1e6) / 1e6; var s = String(Math.abs(v)); if (Math.abs(v) >= 10000) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); return (v < 0 ? M : '') + s; }
+function num(v) { v = Math.round(v * 1e6) / 1e6; var s = String(Math.abs(v)); if (Math.abs(v) >= 10000) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); return (v < 0 ? M : '') + s; }
 function mk(q, a, c, x, o) {
   o = o || {}; var f = o.f || (typeof a === 'string' ? String : num), seen = {}, w = [], whole = typeof a === 'number' && Math.abs(a - Math.round(a)) < 1e-9;
   function key(v) { return typeof v === 'number' ? 'v' + Math.round(v * 1e6) : Array.isArray(v) && !o.same ? 'v' + Math.round(v[0] / v[1] * 1e6) : LLG.text(f(v)); }
@@ -21,7 +21,7 @@ function mk(q, a, c, x, o) {
 function ask(r, e) { return r.pick(['Work out ' + e + '.', 'What is ' + e + '?', 'What is the value of ' + e + '?', 'Find ' + e + '.']); }
 SIGNED = true;
 function p(v) { return v < 0 ? '(' + num(v) + ')' : num(v); }
-function deg(v) { return num(v) + ' °C'; }
+function deg(v) { return num(v) + '\u00a0°C'; }
 function gbp(v) { return (v < 0 ? M : '') + '£' + Math.abs(v); }
 function list(a) { return a.map(num).join(', '); }
 function orList(a) { return a.slice(0, -1).map(num).join(', ') + ' or ' + num(a[a.length - 1]); }
@@ -258,7 +258,7 @@ real: function (r, l) {
   return r.pick([[
     function () {
       a = r.int(-12, 4); b = r.int(3, 12); var up = r.chance(.5); e = up ? a + b : a - b;
-      return mk('It is ' + deg(a) + ' in ' + city + '. The temperature ' + (up ? 'rises' : 'falls') + ' by ' + b + ' °C. What is it now?', e, [[up ? a - b : a + b, 'That is a ' + (up ? 'fall' : 'rise') + ' of ' + b + ' °C.'], [-e, 'Check the sign. Is it above or below zero?'], [up ? -(Math.abs(a) + b) : Math.abs(a) + b, 'Picture a thermometer. Start at ' + num(a) + ' and move ' + (up ? 'up.' : 'down.')], [up ? e - 1 : e + 1, 'Count the steps. Do not count the starting temperature.']], num(a) + (up ? ' + ' : ' ' + M + ' ') + b + ' = ' + num(e) + ', so it is ' + deg(e) + '.', {f: deg});
+      return mk('It is ' + deg(a) + ' in ' + city + '. The temperature ' + (up ? 'rises' : 'falls') + ' by ' + b + '\u00a0°C. What is it now?', e, [[up ? a - b : a + b, 'That is a ' + (up ? 'fall' : 'rise') + ' of ' + b + '\u00a0°C.'], [-e, 'Check the sign. Is it above or below zero?'], [up ? -(Math.abs(a) + b) : Math.abs(a) + b, 'Picture a thermometer. Start at ' + num(a) + ' and move ' + (up ? 'up.' : 'down.')], [up ? e - 1 : e + 1, 'Count the steps. Do not count the starting temperature.']], num(a) + (up ? ' + ' : ' ' + M + ' ') + b + ' = ' + num(e) + ', so it is ' + deg(e) + '.', {f: deg});
     },
     function () {
       a = r.int(-4, -1); b = r.int(3, 12); if (r.chance(.3)) { a = r.int(1, 6); b = -(a + r.int(1, 3)); } e = a + b;
@@ -271,11 +271,11 @@ real: function (r, l) {
   ], [
     function () {
       a = r.int(-22, -3); b = r.int(1, 15); if (r.chance(.25)) b = r.int(a + 1, -1); if (a === b) b = a + 6; e = b - a; var c2 = r.pick(COLD.filter(function (z) { return z !== city; }));
-      return mk(r.pick(['At night it was ' + deg(a) + ' in ' + city + '. At noon it was ' + deg(b) + '. By how much did the temperature rise?', 'It is ' + deg(a) + ' in ' + city + ' and ' + deg(b) + ' in ' + c2 + '. How much warmer is it in ' + c2 + '?']), e, [[Math.abs(Math.abs(b) - Math.abs(a)), 'That subtracts the digits. Look at the minus sign.'], [b < 0 ? -a - b : null, 'Both are below zero, so do not add the distances.'], [-e, 'It is warmer, so the answer is positive.'], [b + a, 'That adds the temperatures. Find the distance between them.']], (b > 0 ? -a + ' up to zero and ' + b + ' more: ' : 'From ' + num(a) + ' up to ' + num(b) + ' is ') + e + ' °C.', {f: deg});
+      return mk(r.pick(['At night it was ' + deg(a) + ' in ' + city + '. At noon it was ' + deg(b) + '. By how much did the temperature rise?', 'It is ' + deg(a) + ' in ' + city + ' and ' + deg(b) + ' in ' + c2 + '. How much warmer is it in ' + c2 + '?']), e, [[Math.abs(Math.abs(b) - Math.abs(a)), 'That subtracts the digits. Look at the minus sign.'], [b < 0 ? -a - b : null, 'Both are below zero, so do not add the distances.'], [-e, 'It is warmer, so the answer is positive.'], [b + a, 'That adds the temperatures. Find the distance between them.']], (b > 0 ? -a + ' up to zero and ' + b + ' more: ' : 'From ' + num(a) + ' up to ' + num(b) + ' is ') + e + '\u00a0°C.', {f: deg});
     },
     function () {
       a = -5 * r.int(8, 30); b = 5 * r.int(1, 7); c = 5 * r.int(1, 7); if (b === c) c += 5; e = a + b - c;
-      return mk('A submarine is at ' + num(a) + ' m. It rises ' + b + ' m, then dives ' + c + ' m. Where is it now?', e, [[a - b + c, 'Rising adds and diving takes away. You swapped them.'], [a + b + c, 'Diving goes down, so take away ' + c + '.'], [-e, 'It is still below the sea, so the answer is negative.'], [a + b, 'You forgot the dive.']], num(a) + ' + ' + b + ' ' + M + ' ' + c + ' = ' + num(e) + ' m.', {f: function (v) { return num(v) + ' m'; }, up: 5});
+      return mk('A submarine is at ' + num(a) + '\u00a0m. It rises ' + b + '\u00a0m, then dives ' + c + '\u00a0m. Where is it now?', e, [[a - b + c, 'Rising adds and diving takes away. You swapped them.'], [a + b + c, 'Diving goes down, so take away ' + c + '.'], [-e, 'It is still below the sea, so the answer is negative.'], [a + b, 'You forgot the dive.']], num(a) + ' + ' + b + ' ' + M + ' ' + c + ' = ' + num(e) + '\u00a0m.', {f: function (v) { return num(v) + '\u00a0m'; }, up: 5});
     },
     function () {
       a = r.int(3, 45); b = r.int(5, 60); if (a === b) b++; e = a + b;
@@ -283,17 +283,17 @@ real: function (r, l) {
     },
     function () {
       a = -r.int(3, 9); b = r.int(1, 8); e = b - a; var kind = r.pick([['A bird flies', 'above the sea', 'A fish swims', 'below it'], ['A kite is', 'above the lake', 'A diver is', 'below the surface'], ['A crane hook is', 'above the street', 'A tunnel is', 'below the street']]); a *= 5; b *= 5; e *= 5;
-      return mk(kind[0] + ' ' + b + ' m ' + kind[1] + '. ' + kind[2] + ' ' + -a + ' m ' + kind[3] + '. How far apart are their heights?', e, [[Math.abs(-a - b), 'One is above and one is below, so the distances add.'], [-a, 'That is only the part below zero.'], [b, 'That is only the part above zero.']], b + ' down to zero and ' + -a + ' more: ' + e + ' m.', {f: function (v) { return num(v) + ' m'; }, up: 5});
+      return mk(kind[0] + ' ' + b + '\u00a0m ' + kind[1] + '. ' + kind[2] + ' ' + -a + '\u00a0m ' + kind[3] + '. How far apart are their heights?', e, [[Math.abs(-a - b), 'One is above and one is below, so the distances add.'], [-a, 'That is only the part below zero.'], [b, 'That is only the part above zero.']], b + ' down to zero and ' + -a + ' more: ' + e + '\u00a0m.', {f: function (v) { return num(v) + '\u00a0m'; }, up: 5});
     }
   ], [
     function () {
       var v = [r.int(-9, -1), r.int(-9, 4), r.int(-6, 3)]; v.push(-(v[0] + v[1] + v[2]) % 4); var s = v[0] + v[1] + v[2] + v[3]; e = s / 4; if (e % 1) { v[3] -= ((s % 4) + 4) % 4; s = v[0] + v[1] + v[2] + v[3]; e = s / 4; } if (e === 0) { v[3] -= 4; s -= 4; e = -1; }
       var ab = v.reduce(function (t, z) { return t + Math.abs(z); }, 0);
-      return mk('Four mornings in ' + city + ': ' + list(v) + ' °C. What is the mean temperature?', e, [[-e, 'Check the sign of the total: it is ' + num(s) + '.'], [ab / 4, 'That forgets the minus signs.'], [s, 'That is the total. Now divide by 4.'], [s / 2, 'Divide by 4, because there are 4 mornings.']], 'The total is ' + num(s) + ', and ' + num(s) + ' ÷ 4 = ' + num(e) + '.', {f: deg});
+      return mk('Four mornings in ' + city + ': ' + list(v) + '\u00a0°C. What is the mean temperature?', e, [[-e, 'Check the sign of the total: it is ' + num(s) + '.'], [ab / 4, 'That forgets the minus signs.'], [s, 'That is the total. Now divide by 4.'], [s / 2, 'Divide by 4, because there are 4 mornings.']], 'The total is ' + num(s) + ', and ' + num(s) + ' ÷ 4 = ' + num(e) + '.', {f: deg});
     },
     function () {
       a = r.int(1, 12); b = r.int(2, 4); c = r.int(4, 8); while (a >= b * c) c++; e = a - b * c;
-      return mk('It is ' + deg(a) + ' at sunset. The temperature falls ' + b + ' °C every hour. What is it after ' + c + ' hours?', e, [[a - b, 'That is after one hour.'], [a + b * c, 'The temperature falls, so subtract.'], [-e, 'Check the sign. It has gone below zero.'], [-b * c, 'That is the change. Start from ' + deg(a) + '.']], 'It falls ' + b + ' × ' + c + ' = ' + b * c + ' °C, and ' + a + ' ' + M + ' ' + b * c + ' = ' + num(e) + '.', {f: deg});
+      return mk('It is ' + deg(a) + ' at sunset. The temperature falls ' + b + '\u00a0°C every hour. What is it after ' + c + ' hours?', e, [[a - b, 'That is after one hour.'], [a + b * c, 'The temperature falls, so subtract.'], [-e, 'Check the sign. It has gone below zero.'], [-b * c, 'That is the change. Start from ' + deg(a) + '.']], 'It falls ' + b + ' × ' + c + ' = ' + b * c + '\u00a0°C, and ' + a + ' ' + M + ' ' + b * c + ' = ' + num(e) + '.', {f: deg});
     },
     function () {
       var g = r.int(2, 5), bad = r.int(1, 3); a = r.int(2, 9); b = r.int(3, 9); e = a * g - b * bad;
@@ -308,10 +308,10 @@ real: function (r, l) {
 },
 qs: [
 {c: 'line', l: 1, q: 'Which sentence about zero is true?', a: 'It is greater than every negative number', w: [['It is the smallest number there is', 'Negative numbers are all smaller than zero.'], ['It is a negative number', 'Zero is not negative and not positive.'], ['It is less than ' + M + '1', M + '1 is to the left of zero, so it is smaller.']], x: 'Zero is to the right of every negative number on the number line.'},
-{c: 'line', l: 2, q: 'Diego says, "' + M + '9 is greater than ' + M + '4 because 9 is greater than 4." What is wrong?', a: M + '9 is further below zero, so it is less', w: [['Nothing. Diego is right', 'Try temperatures: ' + M + '9 °C is colder than ' + M + '4 °C.'], ['The two numbers are equal', 'They are at two different places on the number line.'], ['You can never compare negative numbers', 'You can. The one further to the right is greater.']], x: 'On the number line, ' + M + '9 is to the left of ' + M + '4.'},
+{c: 'line', l: 2, q: 'Diego says, "' + M + '9 is greater than ' + M + '4 because 9 is greater than 4." What is wrong?', a: M + '9 is further below zero, so it is less', w: [['Nothing. Diego is right', 'Try temperatures: ' + M + '9\u00a0°C is colder than ' + M + '4\u00a0°C.'], ['The two numbers are equal', 'They are at two different places on the number line.'], ['You can never compare negative numbers', 'You can. The one further to the right is greater.']], x: 'On the number line, ' + M + '9 is to the left of ' + M + '4.'},
 {c: 'line', l: 3, q: 'A number n is negative. Which one is always positive?', a: 'The opposite of n', w: [['n + 5', 'Try n = ' + M + '9. Then n + 5 is ' + M + '4.'], ['Double n', 'Double a negative number is still negative.'], ['Half of n', 'Half of a negative number is still negative.']], x: 'The opposite is the same distance from zero on the positive side.'},
 {c: 'addsub', l: 1, q: 'You start at ' + M + '5 and add a positive number. What must happen?', a: 'You move right on the number line', w: [['You move left on the number line', 'Left is the direction for taking away a positive number.'], ['You end above zero', 'Not always. ' + M + '5 + 2 is still below zero.'], ['You stay at ' + M + '5', 'You only stay if you add 0.']], x: 'Adding a positive number always moves right.'},
-{c: 'addsub', l: 2, q: 'Hana writes ' + M + '3 ' + M + ' 4 = 7 and says, "Two minuses make a plus." What is wrong?', a: 'Taking 4 from ' + M + '3 goes further down', w: [['Nothing. The answer is 7', 'Start at ' + M + '3 and go down 4. You cannot end above zero.'], ['The answer should be 1', 'That is ' + M + '3 + 4. The question takes 4 away.'], ['The answer should be ' + M + '1', 'That is 3 ' + M + ' 4. The question starts at ' + M + '3.']], x: M + '3 ' + M + ' 4 = ' + M + '7. "Two minuses" only helps when you take away a negative number.'},
+{c: 'addsub', l: 2, q: 'Hana writes ' + M + '3 ' + M + ' 4 = 7 and says, “Two minuses make a plus.” What is wrong?', a: 'Taking 4 from ' + M + '3 goes further down', w: [['Nothing. The answer is 7', 'Start at ' + M + '3 and go down 4. You cannot end above zero.'], ['The answer should be 1', 'That is ' + M + '3 + 4. The question takes 4 away.'], ['The answer should be ' + M + '1', 'That is 3 ' + M + ' 4. The question starts at ' + M + '3.']], x: M + '3 ' + M + ' 4 = ' + M + '7. “Two minuses” only helps when you take away a negative number.'},
 {c: 'addsub', l: 2, q: 'Which one is the same as 6 ' + M + ' (' + M + '2)?', a: '6 + 2', w: [['6 ' + M + ' 2', 'That takes away positive 2. Here you take away negative 2.'], [M + '6 + 2', 'The 6 is positive. Its sign does not change.'], [M + '6 ' + M + ' 2', 'Both signs are wrong. Only the taking away changes to adding.']], x: 'Taking away a negative number is the same as adding the positive number.'},
 {c: 'addsub', l: 3, q: 'When does a + b come out smaller than a?', a: 'When b is negative', w: [['When a is negative', 'Try ' + M + '5 + 2 = ' + M + '3. That is greater than ' + M + '5.'], ['When b is smaller than a', 'Try 5 + 2 = 7. That is greater than 5.'], ['Never. Adding makes things bigger', 'Try 5 + (' + M + '2) = 3. That is smaller than 5.']], x: 'Adding a negative number moves left, so the result is smaller.'},
 {c: 'addsub', l: 3, q: 'Two different numbers add up to 0. What do you know about them?', a: 'They are opposites, like 4 and ' + M + '4', w: [['Both of them are 0', 'The question says they are different.'], ['Both of them are negative', 'Two negatives add up to a negative number.'], ['One of them is 0', 'Then the other must be 0 too, and they would not be different.']], x: 'A number and its opposite always add up to zero.'},
@@ -323,9 +323,9 @@ qs: [
 {c: 'mixed', l: 2, q: 'Omar says ' + M + '5<sup>2</sup> and (' + M + '5)<sup>2</sup> are the same. Which answer is right?', a: 'No: they are ' + M + '25 and 25', w: [['Yes: they are both 25', 'With no brackets, only the 5 is squared, then the minus is put on.'], ['Yes: they are both ' + M + '25', 'With brackets, ' + M + '5 is multiplied by itself, which is positive.'], ['No: they are ' + M + '10 and 10', 'Squared means times itself, not times 2.']], x: 'The brackets show that the minus sign is squared too.'},
 {c: 'mixed', l: 3, q: 'n is a negative whole number. Which one is the greatest?', a: 'n × n', w: [['n + n', 'Two negatives add up to a negative number.'], ['n ' + M + ' 1', 'That is one less than n, so it is still negative.'], ['n × 1', 'That is n itself, which is negative.']], x: 'n × n is the only positive one.'},
 {c: 'mixed', l: 3, q: 'Which number makes □ × □ = ' + M + '16 true if both boxes hold the same number?', a: 'No such number', w: [[M + '4', M + '4 × (' + M + '4) = 16, which is positive.'], ['4', '4 × 4 = 16, which is positive.'], [M + '8', M + '8 × (' + M + '8) = 64. You halved 16, but the box is multiplied by itself.']], x: 'A number times itself is never negative.'},
-{c: 'real', l: 1, q: 'Which one would you write as a negative number?', a: '20 metres below sea level', w: [['20 metres above sea level', 'Above sea level is positive.'], ['20 °C above freezing', 'Above zero is positive.'], ['A deposit of £20 in the bank', 'Money put in is positive.']], x: 'Below sea level is below zero, so we write ' + M + '20 m.'},
-{c: 'real', l: 2, q: 'It is ' + M + '6 °C in Astana and ' + M + '2 °C in Oslo. Which sentence is true?', a: 'Oslo is 4 °C warmer', w: [['Astana is 4 °C warmer', M + '6 °C is colder than ' + M + '2 °C.'], ['Oslo is 8 °C warmer', 'You added 6 and 2. Both are on the same side of zero.'], ['Oslo is 4 °C colder', M + '2 °C is closer to zero, so it is warmer.']], x: 'From ' + M + '6 up to ' + M + '2 is 4 degrees.'},
-{c: 'real', l: 3, q: 'A freezer goes from ' + M + '18 °C to ' + M + '12 °C. Mei says it is colder now, because 12 is less than 18. What is true?', a: 'It is 6 °C warmer', w: [['It is 6 °C colder', M + '12 °C is closer to zero than ' + M + '18 °C, so it is warmer.'], ['It is 30 °C warmer', 'You added 18 and 12. Both are on the same side of zero.'], ['It is 30 °C colder', 'It moved up the thermometer, and only from ' + M + '18 to ' + M + '12.']], x: 'From ' + M + '18 up to ' + M + '12 is 6 degrees.'}
+{c: 'real', l: 1, q: 'Which one would you write as a negative number?', a: '20 metres below sea level', w: [['20 metres above sea level', 'Above sea level is positive.'], ['20\u00a0°C above freezing', 'Above zero is positive.'], ['A deposit of £20 in the bank', 'Money put in is positive.']], x: 'Below sea level is below zero, so we write ' + M + '20\u00a0m.'},
+{c: 'real', l: 2, q: 'It is ' + M + '6\u00a0°C in Astana and ' + M + '2\u00a0°C in Oslo. Which sentence is true?', a: 'Oslo is 4\u00a0°C warmer', w: [['Astana is 4\u00a0°C warmer', M + '6\u00a0°C is colder than ' + M + '2\u00a0°C.'], ['Oslo is 8\u00a0°C warmer', 'You added 6 and 2. Both are on the same side of zero.'], ['Oslo is 4\u00a0°C colder', M + '2\u00a0°C is closer to zero, so it is warmer.']], x: 'From ' + M + '6 up to ' + M + '2 is 4 degrees.'},
+{c: 'real', l: 3, q: 'A freezer goes from ' + M + '18\u00a0°C to ' + M + '12\u00a0°C. Mei says it is colder now, because 12 is less than 18. What is true?', a: 'It is 6\u00a0°C warmer', w: [['It is 6\u00a0°C colder', M + '12\u00a0°C is closer to zero than ' + M + '18\u00a0°C, so it is warmer.'], ['It is 30\u00a0°C warmer', 'You added 18 and 12. Both are on the same side of zero.'], ['It is 30\u00a0°C colder', 'It moved up the thermometer, and only from ' + M + '18 to ' + M + '12.']], x: 'From ' + M + '18 up to ' + M + '12 is 6 degrees.'}
 ],
 words: [
 {t: 'negative number', d: 'A number less than zero, like ' + M + '3.', no: ['minus', 'zero', 'below', 'less']},
@@ -335,8 +335,8 @@ words: [
 {t: 'number line', d: 'A straight line marked with values in order, smaller on the left.', no: ['ruler', 'left', 'right', 'order']},
 {t: 'opposite', d: 'The partner on the other side of zero, the same distance away: 5 and ' + M + '5.', no: ['other', 'side', 'zero', 'different']},
 {t: 'temperature', d: 'How hot or cold something is, measured in °C.', no: ['hot', 'cold', 'weather', 'degrees']},
-{t: 'freezing point', d: 'For water, this is 0 °C: liquid turns to ice.', no: ['ice', 'water', 'cold', 'zero']},
-{t: 'sea level', d: 'The height called 0 m on maps. Places can be above it or below it.', no: ['ocean', 'water', 'height', 'beach']},
+{t: 'freezing point', d: 'For water, this is 0\u00a0°C: liquid turns to ice.', no: ['ice', 'water', 'cold', 'zero']},
+{t: 'sea level', d: 'The height called 0\u00a0m on maps. Places can be above it or below it.', no: ['ocean', 'water', 'height', 'beach']},
 {t: 'debt', d: 'Money that you must pay back.', no: ['money', 'owe', 'bank', 'borrow']},
 {t: 'balance', d: 'How much money is in a bank account. It can go below zero.', no: ['bank', 'money', 'account', 'scales']},
 {t: 'difference', d: 'What you get when you subtract. It tells you how far apart two numbers are.', no: ['subtract', 'minus', 'take away', 'apart']},

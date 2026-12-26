@@ -148,32 +148,6 @@ summaryLength = 30
       description = "The labs on the science shelves, by topic."
 
   [[params.nav_dropdowns]]
-    key = "games"
-    [[params.nav_dropdowns.items]]
-      title = "All games"
-      icon = "gamepad"
-      url = "/games/"
-      description = "Pick a topic and play in under a minute."
-    [[params.nav_dropdowns.items]]
-      title = "Class games"
-      icon = "group"
-      color = "#1F6FB2"
-      url = "/games/#class"
-      description = "Teams on the board, any topic, questions ready."
-    [[params.nav_dropdowns.items]]
-      title = "Science games"
-      icon = "flask"
-      color = "#C0186A"
-      url = "/games/#science"
-      description = "Build it, heat it, breed it, aim it."
-    [[params.nav_dropdowns.items]]
-      title = "Maths games"
-      icon = "balance"
-      color = "#7B3FBF"
-      url = "/games/#maths"
-      description = "The maths is the move."
-
-  [[params.nav_dropdowns]]
     key = "labs"
     [params.nav_dropdowns.feature]
       kicker = "New this term"

@@ -47,6 +47,7 @@ questions:
 talk:
   - "Mo always has 40 particles. What does that tell you about the mass when ice melts in a closed jar?"
   - "The game does not draw the air. Where would air particles be, and is there anything between them?"
+  - "Ice floats on water, but the game does not show why. What must be different about the spaces between the particles in ice?"
 next:
   - {t: "Heating curve virtual lab", url: "/labs/heating-curve/"}
   - {t: "Gas pressure virtual lab", url: "/labs/gas-pressure/"}

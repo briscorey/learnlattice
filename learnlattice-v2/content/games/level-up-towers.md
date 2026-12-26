@@ -44,7 +44,7 @@ questions:
   - {q: "Give five numbers with median 4 and mean 5.", a: "For example 2, 3, 4, 7, 9"}
   - {q: "Heights 2, 3 and 5 come up 4, 2 and 2 times. Find the mean.", a: "24 ÷ 8 = 3"}
 talk:
-  - "One worker earns ten times as much as the others. Which average changes a lot, and which one hardly moves?"
+  - "One worker earns ten times as much as the others. Which average does this pull up a lot? What happens to the median and the mode?"
   - "You add one tower and the mean goes up. What do you know about that tower?"
 next:
   - {t: "Mean, median, mode and range worksheets", url: "/worksheets/statistics/averages/"}

@@ -29,7 +29,8 @@ function makePairs(g, count, len) {
   var size = function (s) { return L.text(s).length + (String(s).split('llg-fr').length - 1) * 7; }, low = function (s) { return L.text(s).toLowerCase(); }, common = {};
   qs.forEach(function (q) { toks(q.x || '').forEach(function (w, i, a) { if (a.indexOf(w) === i) common[w] = (common[w] || 0) + 1; }); }); Object.keys(common).forEach(function (w) { common[w] = common[w] > qs.length * .2; });
   function key(s) { return toks(s).filter(function (w) { return !common[w]; }); }
-  function clash(a, b) { return back[low(b)] || out.some(function (p) { return low(p.a) === low(a) || low(p.b) === low(b) || p.kind === 'q' && low(p.b).indexOf(low(b)) >= 0; }); }
+  function val(s) { s = L.text(s).replace(/\u2212/g, '-').replace(/\s/g, '').replace(/^[a-z]=/, ''); var m = s.match(/^(-?\d+(?:\.\d+)?)(%|\/(\d+))?$/); return m ? m[1] / (m[3] || (m[2] ? 100 : 1)) : null; } // 1/2, 0.5 and 50% never meet
+  function clash(a, b) { var n = val(b); if (n !== null && out.some(function (p) { var z = val(p.b); return z !== null && Math.abs(z - n) < 1e-9; })) return true; return back[low(b)] || out.some(function (p) { return low(p.a) === low(a) || low(p.b) === low(b) || p.kind === 'q' && low(p.b).indexOf(low(b)) >= 0; }); }
   /* a question that makes sense without its choices, and is short enough for a card */
   function plain(q, max) { return !q.pic && q.x && size(q.q) <= max && size(q.a) <= Math.min(60, max) && !/\bthese\b|which one\b|one of\b|which of\b|closest|which (list|sentence|pair|statement)|\bchoose\b|___/i.test(L.text(q.q)); }
   function draw(max) { // one question near this level: from a maker when the topic has them
@@ -109,7 +110,7 @@ function start(g) {
 
   /* ── choose the cards ── */
   function setup() {
-    g.say(solo ? 'Choose your cards.' : 'Choose the cards for your teams.'); var sizes = [12, 16, 20];
+    g.say(solo ? 'Choose your cards.' : 'Choose the cards for your teams.'); var sizes = wide ? [12, 16, 20] : [12, 16];
     field.innerHTML = '<div class="pu-set"><h3>How many cards?</h3><div>' + sizes.map(function (n) { return '<button type="button" class="llg-key" data-n="' + n + '" aria-pressed="' + (n === num) + '">' + n + '</button>'; }).join('') + '</div><h3>How do they lie?</h3><div>' + [['0', 'Face down', 'Find and remember'], ['1', 'Face up', 'Read and think']].map(function (x) { return '<button type="button" class="llg-key pu-way" data-up="' + x[0] + '" aria-pressed="' + (up === (x[0] === '1')) + '"><b>' + x[1] + '</b><small>' + x[2] + '</small></button>'; }).join('') + '</div><button type="button" class="llg-key llg-key--main pu-go" data-go>Open the garden</button></div>';
   }
   var cols, rows, cw, ch, x0, y0;
@@ -191,7 +192,7 @@ function start(g) {
   g.on(g.el, 'click', function (e) { var b = e.target.closest('[data-w]'); if (b) reason(+b.dataset.w); });
   g.key = function (k) { if (phase === 'why' && /^[12]$/.test(k)) reason(+k - 1); else if (phase === 'miss' && k === 'Escape') shut(); };
   g.bot = function (wrong) {
-    if (phase === 'set') { if (T.length > 2) num = 20; deal(); return true; } if (busy || phase === 'end') return false; if (phase === 'miss') { shut(); return true; }
+    if (phase === 'set') { if (T.length > 2) num = wide ? 20 : 16; deal(); return true; } if (busy || phase === 'end') return false; if (phase === 'miss') { shut(); return true; }
     if (phase === 'why') { reason(cur.opts.findIndex(function (o) { return !!o.ok === !wrong; })); return true; }
     if (!open.length) { pick(cards.findIndex(function (c) { return !c.gone && !c.h; })); return true; }
     pick(cards.findIndex(function (c) { return !c.gone && c.h && (c.p === open[0].p) === !wrong; })); return true;

@@ -2,7 +2,7 @@
        in content/games (the same one, or the rebuilt game behind an older /resources/...-game/ address). */ -}}
 {{- $g := .g -}}{{- $p := .page -}}{{- $c := $g.Params -}}
 {{ partial "games/stage.html" . }}
-<div class="sp gp">
+<div class="sp gp" data-hash-routes>
 <header class="gp-head">
   <p class="gp-crumb"><a href="/games/">All games</a>{{ with index site.Data.game_topics ($c.topic_id | default "") }}<span aria-hidden="true">›</span><a href="/games/topics/{{ $c.topic_id }}/">{{ .name }}</a>{{ end }}</p>
   <h1>{{ $p.Title }}</h1>

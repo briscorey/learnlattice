@@ -1,9 +1,9 @@
 ---
 layout: llgame
 play: cell-city
-title: 'Cell Parts Game: Cell City'
-date: '2026-01-05'
-lastmod: '2026-12-26'
+title: "Cell Parts Game: Cell City (Grades 6–9)"
+date: 2026-01-05
+lastmod: 2026-12-26
 description: Run a living cell. Send each job to the right part, see what goes wrong if you do not, and build animal, plant and special cells to order.
 hook: 'Run a living cell: every job must reach the right part.'
 seo_title: 'Cell Organelles Game: Free, No Login (Grades 6–9)'

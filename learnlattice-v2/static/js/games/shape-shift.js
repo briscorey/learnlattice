@@ -92,6 +92,7 @@ function make(r, level, kind, n, old) {
     if (way.some(m => m.t !== 'slide' && m.t !== 'flip' && (m.cx < -XM || m.cx > XM || Math.abs(m.cy) > YM))) continue;
     if (way.some((m, i) => { if (m.t !== 'turn') return false; var c = bx[i]; return Math.hypot((c[0] + c[2]) / 2 - m.cx, (c[1] + c[3]) / 2 - m.cy) > 4.6; })) continue; // a turn stays near its centre
     var s1 = singles(R.tools, R.S, R.D); if (way.length === 1 ? !s1.length : kind === 'one' ? !s1.length : s1.length) continue; if (kind === 'one') R.sol = [s1[0]]; R.par = R.sol.length;
+    if (/two|rocks|combo/.test(kind)) { var whole = run(I, way); if (eqm(mul(whole, whole), I)) continue; } // the two moves must not add up to one mirror that has no button
     if (kind === 'one' && old && old.one === s1[0].t) continue; if (kind === 'one') R.one = s1[0].t; R.one = R.one || old && old.one;
     if (kind === 'rocks') { // one rock spoils the other order, so the player has to plan
       var free = c => !rockHit(an, R.S, [c]) && R.mids.every(p => !rockHit(an, p, [c])), alt = mul(mat(R.sol[1]), R.S), cs = []; for (var i = -XM; i < XM; i++) for (var j = -YM; j < YM; j++) if (free([i, j])) cs.push([i, j]);

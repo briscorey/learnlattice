@@ -17,7 +17,7 @@ var SEG = {
   'LV-brain': [UP + 'C280 160 288 150 300 148C298 125 290 100 280 74', 'artery', 'aorta, then an artery to the head'], 'LV-arm': [UP + 'C280 150 312 140 332 150C392 126 468 138 486 190C496 230 498 280 500 322', 'artery', 'aorta, then an artery to the arm'],
   'LV-gut': [ARCH + 'L344 404C344 426 328 436 258 446', 'artery', 'aorta, then an artery to the gut'], 'LV-liver': [ARCH + 'L344 362C344 380 300 382 132 398', 'artery', 'aorta, then an artery to the liver'], 'LV-leg': [ARCH + 'L344 480C344 508 384 516 398 552', 'artery', 'aorta, then an artery to the leg'],
   'brain-RA': ['M262 62C240 84 242 128 226 142C208 154 206 172 208 195L214 226', 'thin', 'vena cava'], 'arm-RA': ['M500 322C524 240 516 176 482 142C440 108 330 112 244 130C210 138 206 165 208 195L214 226', 'vein', 'vein, then the vena cava'],
-  'gut-liver': ['M258 446C225 422 205 410 132 398', 'thin', 'portal vein'], 'liver-RA': ['M132 398C150 372 170 372 172 345C170 300 172 270 188 254L214 226', 'thin', 'vena cava'], 'leg-RA': ['M398 552C352 520 262 516 206 508C176 500 172 480 172 440L172 300C172 272 186 252 214 226', 'vein', 'vein, then the vena cava']
+  'gut-liver': ['M258 446C225 422 205 410 132 398', 'thin', 'hepatic portal vein'], 'liver-RA': ['M132 398C150 372 170 372 172 345C170 300 172 270 188 254L214 226', 'thin', 'vena cava'], 'leg-RA': ['M398 552C352 520 262 516 206 508C176 500 172 480 172 440L172 300C172 272 186 252 214 226', 'vein', 'vein, then the vena cava']
 };
 function hop(lv, a, b) { // the pieces between two stops, or null when blood cannot go there
   if (lv === 'bronze') {
@@ -43,6 +43,7 @@ function whyNot(a, b) {
   if (o(a) && bl) return ['Wrong side of the heart.', 'This blood gave its oxygen away. Veins take it to the <b>right</b> side of the heart, then it can go to the lungs.', 'none'];
   if (o(a) && b === 'RV') return ['One stop too far.', 'Blood always enters the heart through an atrium. The atrium fills the ventricle.', 'none'];
   if (o(a) && b === 'lungs') return ['No vessel goes that way.', 'Veins from the body lead to the heart first. The heart gives the push to the lungs.', 'none'];
+  if (a === 'gut') return ['No vessel goes that way.', 'Blood from the small intestine goes to the liver first. After the liver it goes back to the heart.', 'none'];
   return ['No vessel goes that way.', 'Each organ has its own artery and its own vein. The vein leads back to the heart.', 'none'];
 }
 
@@ -115,7 +116,7 @@ function closeup(kind, bright, org) {
 /* which clues fit which vessel ("where am I?") */
 var VES = [
   {id: 'ao', n: 'aorta', at: [344, 330], k: 'artery', b: 1, d: ['bright red', '2 mm', '100 mmHg', 'away from the heart'], c: 'Thick wall and away from the heart: an artery. Bright red: full of oxygen, on its way to the body.'},
-  {id: 'vl', n: 'vein from the leg', at: [292, 519], k: 'vein', b: 0, d: ['dark red', '0.5 mm', '10 mmHg', 'back to the heart'], c: 'Thin wall and back to the heart: a vein. Dark red: it gave its oxygen to the leg. Valves stop it falling back down.'},
+  {id: 'vl', n: 'vein from the leg', at: [177, 486], k: 'vein', b: 0, d: ['dark red', '0.5 mm', '10 mmHg', 'back to the heart'], c: 'Thin wall and back to the heart: a vein. Dark red: it gave its oxygen to the leg. Valves stop it falling back down.'},
   {id: 'pa', n: 'pulmonary artery', at: [352, 188], k: 'artery', b: 0, d: ['dark red', '1 mm', '15 mmHg', 'away from the heart'], c: 'It leaves the heart, so it is an artery. Its blood is dark red because it has not reached the lungs yet.'},
   {id: 'pv', n: 'pulmonary vein', at: [382, 262], k: 'thin', b: 1, d: ['bright red', '0.5 mm', '8 mmHg', 'back to the heart'], c: 'Thin wall and back to the heart: a vein. Bright red: it comes from the lungs, so it is full of oxygen.'},
   {id: 'ca', n: 'capillaries in the arm', at: [500, 322], k: 'cap', b: 1, d: ['turning darker', '0.001 mm', '25 mmHg', 'between the cells'], c: 'A wall one cell thick is a capillary. Here oxygen and glucose can cross to the cells.'}];
@@ -136,7 +137,7 @@ function start(g) {
     var h = wide ? 15.5 : 19, two = function (x, y, a, b) { return '<g class="hl">' + txt(x, y, h, a, 0, '#fff') + txt(x, y + h, h, b, 0, '#fff') + '</g>'; };
     var list = (bz ? ['R', 'L'] : ['RA', 'RV', 'LA', 'LV']).concat(['lungs'], ORG);
     stops.innerHTML = '<g class="br-side">' + (wide ? txt(66, 60, 19, 'the body\'s') + txt(66, 82, 19, 'right side') + txt(492, 60, 19, 'the body\'s') + txt(492, 82, 19, 'left side') : txt(34, 512, 21, 'body\'s') + txt(34, 535, 21, 'right') + txt(508, 512, 21, 'body\'s') + txt(508, 535, 21, 'left')) + '</g>' + list.map(function (k) {
-      return '<g class="br-stop" data-s="' + k + '" role="button" tabindex="0" aria-label="' + NAME[k] + '"><g class="hit">' + sh[k] + '</g>' + (lab[k] ? pill(lab[k][0], lab[k][1], k === 'leg' ? 'leg' : k === 'arm' ? 'arm' : NAME[k], f) : k === 'R' ? two(222, 250, 'right', 'side') : k === 'L' ? two(320, 250, 'left', 'side') : k === 'RA' ? two(220, 226, 'right', 'atrium') : k === 'RV' ? two(229, 281, 'right', 'ventr.') : k === 'LA' ? two(322, 226, 'left', 'atrium') : two(313, 279, 'left', 'ventr.')) + '</g>';
+      return '<g class="br-stop" data-s="' + k + '" role="button" tabindex="0" aria-label="' + NAME[k] + '"><g class="hit">' + sh[k] + '</g>' + (lab[k] ? pill(lab[k][0], lab[k][1], k === 'leg' ? 'leg' : k === 'arm' ? 'arm' : NAME[k], f) : k === 'R' ? two(230, 274, 'right', 'side') : k === 'L' ? two(313, 274, 'left', 'side') : k === 'RA' ? two(220, 226, 'right', 'atrium') : k === 'RV' ? two(229, 281, 'right', 'ventr.') : k === 'LA' ? two(322, 226, 'left', 'atrium') : two(313, 279, 'left', 'ventr.')) + '</g>';
     }).join('');
   }
   function mood() { faces.innerHTML = ORG.concat(['lungs']).map(function (k) { var p = {brain: [268, 56, 1], arm: [500, 316, .8], liver: [112, 392, .85], gut: [262, 440, .9], leg: [398, 546, 1], lungs: [126, 226, .9]}[k], q = need.filter(function (x) { return x.at === k; })[0]; return face(p[0], p[1], p[2], q ? q.done ? 'glad' : 'sad' : 'happy'); }).join('') + face(430, 226, .9, 'happy'); }
@@ -245,7 +246,7 @@ function start(g) {
   /* the order card and the planned route */
   function board() {
     mood(); if (!need.length) { card.innerHTML = '<p>' + (R && R.text || '') + '</p>'; return; }
-    card.innerHTML = '<p>' + (wide ? R.text : R.brief) + '</p><div>' + need.map(function (q) { return '<span class="' + (q.done ? 'done' : '') + '"><svg viewBox="-44 -32 88 64">' + ({o2: trio('o2'), glu: trio('glu'), co2: trio('co2'), germ: white(0, 0, .66), cut: plat(0, 2, .9)})[q.what] + '</svg>' + (need.length > 1 || wide ? '<b>' + (q.what === 'co2' ? 'out of the body' : 'to the ' + SHORT[q.at]) + '</b>' : '') + (q.done ? '<i>✓</i>' : '') + '</span>'; }).join('') + '</div>';
+    card.innerHTML = '<p>' + (!wide ? R.brief : need.length > 1 ? 'Two orders, one drop of blood.' : R.text) + '</p><div>' + need.map(function (q) { return '<span class="' + (q.done ? 'done' : '') + '"><svg viewBox="-44 -32 88 64">' + ({o2: trio('o2'), glu: trio('glu'), co2: trio('co2'), germ: white(0, 0, .66), cut: plat(0, 2, .9)})[q.what] + '</svg>' + (need.length > 1 || wide ? '<b>' + (q.what === 'co2' ? 'out of the body' : 'to the ' + SHORT[q.at]) + '</b>' : '') + (q.done ? '<i>✓</i>' : '') + '</span>'; }).join('') + '</div>';
   }
   function strip() {
     var h = '<div class="br-plan"><b class="here">' + SHORT[st.pos] + '</b>' + plan.map(function (k, i) { return '<b><i>' + (i + 1) + '</i>' + SHORT[k] + '</b>'; }).join('') + (plan.length ? '' : '<em>Tap the stops on the body, in order.</em>') + '</div>', b = '<button type="button" class="llg-key" data-a="undo"' + (plan.length ? '' : ' disabled') + '>Undo</button><button type="button" class="llg-key llg-key--main" data-a="go"' + (plan.length ? '' : ' disabled') + '>Go</button>';
@@ -267,8 +268,8 @@ function start(g) {
     need = R.need; board(); token.apply(null, where()); look('cap', ORG.indexOf(st.pos) >= 0 || st.pos === 'lungs' ? st.pos : 'leg'); if (ORG.indexOf(st.pos) < 0 && st.pos !== 'lungs') look('room', null, NAME[st.pos]);
     var first = st.pos; trail = [[first, st.o2]];
     while (open_().length) {
-      if (!R.plan) { plan = null; mode('steer'); road(); if (R.guide) glow(best()); g.say(R.guide ? 'The blood is in the ' + NAME[st.pos] + '. Tap the glowing stop.' : 'Tap the next stop for the blood.'); busy = false; var k = await new Promise(function (r) { pickCb = r; }); busy = true; await step(k); }
-      else { plan = []; mode('plan'); strip(); g.say(g.wide ? 'Plan the route: tap the stops in order, then Go.' : 'Tap the stops in order, then Go.'); busy = false; await new Promise(function (r) { act = r; }); busy = true; act = null; var list = plan; mode('steer'); road(); over.innerHTML = ''; g.say('There they go!'); for (var i = 0; i < list.length && open_().length; i++) if (!await step(list[i])) break; if (open_().length && i >= list.length) g.sfx('bump'); }
+      if (!R.plan) { plan = null; mode('steer'); road(); if (R.guide) glow(best()); g.say(R.guide ? 'Tap the glowing stop. The blood goes there next.' : 'Tap the next stop for the blood.'); busy = false; var k = await new Promise(function (r) { pickCb = r; }); busy = true; await step(k); }
+      else { plan = []; mode('plan'); strip(); g.say(trail.length > 1 ? 'The blood is in the ' + NAME[st.pos] + '. Plan the rest.' : wide ? 'Plan the route: tap the stops in order, then Go.' : 'Tap the stops in order, then Go.'); busy = false; await new Promise(function (r) { act = r; }); busy = true; act = null; var list = plan; mode('steer'); road(); over.innerHTML = ''; g.say('There they go!'); for (var i = 0; i < list.length && open_().length; i++) if (!await step(list[i])) break; if (open_().length && i >= list.length) g.sfx('bump'); }
     }
     plan = null; mode('steer'); road(); crew('glad'); g.ok(Math.min(ox + where()[0] * S, wide ? 480 : 330), where()[1] * S, 'Done');
     g.log({ok: !slips, q: R.text + ' Which way does the blood go?', a: way(first), why: R.fact, skill: 'the route'});
@@ -287,7 +288,7 @@ function start(g) {
 
   /* 1. build an air sac that works */
   async function sac() {
-    R.text = 'Build the lungs so that 12 oxygen cross in one breath.'; board(); mode('extra'); var o = g.rng.pick([[1, 1, 0], [1, 0, 1], [0, 1, 1], [1, 1, 1]]).slice(), OPT = [['Wall', 'one cell thick', 'ten cells thick'], ['Shape', 'many small sacs', 'one big sac'], ['Blood', 'keeps moving', 'stands still']];
+    R.text = 'Build the lungs so that all 12 oxygen molecules cross.'; board(); mode('extra'); var o = g.rng.pick([[1, 1, 0], [1, 0, 1], [0, 1, 1], [1, 1, 1]]).slice(), OPT = [['Wall', 'one cell thick', 'four cells thick'], ['Shape', 'many small sacs', 'one big sac'], ['Blood', 'keeps moving', 'stands still']];
     function draw(cnt) {
       var th = o[0] ? 58 : 13, y = 178, s = '<rect width="600" height="310" fill="#F9C3D6"/>'; // air sacs above, blood below
       s += o[1] ? P('M280-20V22C160 26 96 60 96 ' + (y - 60) + 'Q96 ' + (y - 2) + ' 160 ' + (y - 2) + 'H440Q504 ' + (y - 2) + ' 504 ' + (y - 60) + 'C504 60 440 26 320 22V-20', '#EEF8FE', 4) : '<path d="M300-20V60M300 30Q200 20 130 70M300 30Q400 20 470 70" fill="none" stroke="' + I + '" stroke-width="30" stroke-linecap="round"/>' + [0, 1].map(function (z) { return '<g ' + (z ? 'fill="#EEF8FE"' : 'fill="' + I + '"') + '>' + [[88, 128], [172, 126], [257, 128], [343, 128], [428, 126], [512, 128], [130, 76], [215, 74], [300, 70], [385, 74], [470, 76], [257, 66], [343, 66], [215, 100], [385, 100]].map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + (z ? 45 : 49) + '"/>'; }).join('') + '</g>'; }).join('') + '<path d="M300-20V60M300 30Q200 20 130 70M300 30Q400 20 470 70" fill="none" stroke="#EEF8FE" stroke-width="22" stroke-linecap="round"/><g fill="none" stroke="#9CC3DB" stroke-width="3.4" stroke-linecap="round">' + [130, 215, 300, 385, 470].map(function (x) { return '<path d="M' + x + ' 172V118"/>'; }).join('') + '</g>';
@@ -309,7 +310,7 @@ function start(g) {
 
   /* 2. where am I? read the wall and the colour, then find the vessel on the map */
   async function lost() {
-    var gold = lv === 'gold', qs = g.rng.sample(VES, 2), ok1; if (!wide) $('.map').style.display = '';
+    var gold = lv === 'gold', qs = LOST.splice(0, 2), ok1; if (!wide) $('.map').style.display = '';
     for (var j = 0; j < 2; j++) {
       var v = qs[j]; ok1 = slips; mode('steer'); st.o2 = !!v.b; R.text = 'The crew is lost. Which vessel are they in?'; R.brief = 'Which vessel are they in?'; need = []; board(); tok.style.display = 'none'; look(v.k, 'arm'); c$('.br-name').hidden = false; c$('.br-name').textContent = 'where is this?';
       var row = [['Blood', v.d[0]], ['Wall', v.d[1]], ['Pressure', v.d[2]], ['Flows', v.d[3]]]; if (gold) c$('.tk').innerHTML = '<rect x="40" y="20" width="520" height="270" rx="22" fill="#fff" stroke="' + I + '" stroke-width="4"/>' + row.map(function (r, i) { return '<path d="M60 ' + (84 + i * 64) + 'H540" stroke="#D9CDB4" stroke-width="' + (i < 3 ? 2.5 : 0) + '"/>' + txt(70, 64 + i * 64, 28, r[0], 'start', '#5C6366') + txt(530, 64 + i * 64, 30, r[1], 'end'); }).join(''); if (gold) c$('.br-name').hidden = true;
@@ -328,7 +329,7 @@ function start(g) {
   /* 3. the pump: beats × volume per beat */
   async function pump() {
     var r = g.rng, ask = R.v, vol, rate, val, lo, hi, stp;
-    if (ask) { rate = r.pick([50, 60, 80, 120, 150]); vol = r.pick([70, 80, 90, 100, 110]); while (rate * vol % 500) { rate = r.pick([50, 60, 80, 120, 150]); vol = r.pick([70, 80, 90, 100, 110]); } lo = 40; hi = 130; stp = 5; val = 60; if (vol === 60) val = 80; } else { vol = r.pick([60, 80, 90, 100]); rate = r.pick([90, 100, 110, 120, 130, 140, 150, 160]); while (rate * vol % 1000) rate = r.pick([100, 110, 120, 130, 140, 150, 160, 200]); if (rate > 180) { rate = 100; } lo = 60; hi = 200; stp = 5; val = 70; }
+    if (ask) { rate = r.pick([50, 60, 80, 120, 150]); vol = r.pick([70, 80, 90, 100, 110]); while (rate * vol % 500 || rate * vol < 4500) { rate = r.pick([50, 60, 80, 120, 150]); vol = r.pick([70, 80, 90, 100, 110]); } lo = 40; hi = 130; stp = 5; val = 60; } else { vol = r.pick([60, 80, 90, 100]); rate = r.pick([90, 100, 110, 120, 130, 140, 150, 160]); while (rate * vol % 1000) rate = r.pick([100, 110, 120, 130, 140, 150, 160, 200]); if (rate > 180) { rate = 100; } lo = 60; hi = 200; stp = 5; val = 70; }
     var want = rate * vol / 1000, who = ask ? r.pick(['Ravi', 'Mei', 'Amara', 'Leo']) : '', target = ask ? vol : rate; R.text = ask ? who + '\'s body needs ' + want + ' litres of blood a minute. The heart beats ' + rate + ' times a minute.' : 'You are running. The body needs ' + want + ' litres a minute. Each beat pushes out ' + vol + ' mL.'; need = []; board(); mode('extra');
     var got = 0, bpm = ask ? rate : val, tm = 0;
     function draw(show) {
@@ -346,7 +347,7 @@ function start(g) {
     }
     off(); xt = null; await closeEnd(ask ? vol + ' mL each beat.' : rate + ' beats a minute.', rate + ' × ' + vol + ' mL = ' + num(want * 1000) + ' mL = ' + want + ' L a minute. ' + (ask ? 'Training can make the heart push out more with each beat.' : 'More blood brings more oxygen and glucose, and takes away more carbon dioxide.'), ask ? 'The body needs ' + want + ' L a minute at ' + rate + ' beats a minute. How much is each beat?' : 'The body needs ' + want + ' L a minute and each beat is ' + vol + ' mL. What is the heart rate?', ask ? vol + ' mL' : rate + ' beats a minute');
   }
-  function num(x) { return String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, ' '); }
+  function num(x) { return String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, ','); }
 
   /* 4. respiration in a muscle cell, with the numbers from the equation */
   async function resp() {
@@ -380,7 +381,7 @@ function start(g) {
   /* ── the eight rounds ── */
   function mk(what, at, o) {
     var m = /leg|arm/.test(at), nm = NAME[at], T = {
-      o2: [m ? 'The ' + nm + ' are ' + (at === 'leg' ? 'running' : 'lifting') + '. They need oxygen.' : 'The brain needs oxygen.', (at === 'brain' ? 'Brain' : at === 'leg' ? 'Leg' : 'Arm') + ' needs oxygen', 'Oxygen delivered.', 'Right heart, lungs, left heart, body: blood passes through the heart twice in every full trip.'],
+      o2: [m ? 'The ' + nm + ' are ' + (at === 'leg' ? 'working hard' : 'lifting a box') + '. They need oxygen.' : 'The brain needs oxygen.', (at === 'brain' ? 'Brain' : at === 'leg' ? 'Leg' : 'Arm') + ' needs oxygen', 'Oxygen delivered.', 'Right heart, lungs, left heart, body: blood passes through the heart twice in every full trip.'],
       glu: [m ? 'The ' + nm + ' are tired. They need glucose.' : 'The brain needs glucose.', (at === 'brain' ? 'Brain' : at === 'leg' ? 'Leg' : 'Arm') + ' needs glucose', 'Glucose delivered.', 'Glucose enters the blood at the small intestine. Then it goes through the heart and lungs before it reaches the ' + nm + '.'],
       co2: ['Carbon dioxide is building up in the ' + nm + '. Fetch it and get it out of the body.', 'Fetch carbon dioxide: ' + SHORT[at], 'Breathed out.', 'Cells make carbon dioxide all the time. The blood takes it to the lungs and we breathe it out.'],
       germ: ['Germs have got into the ' + (at === 'arm' ? 'arm' : 'leg') + '. Bring help.', 'Germs in the ' + at + '!', 'The germs are gone.', 'White blood cells travel in the blood to every part of the body and fight germs.'],
@@ -389,12 +390,12 @@ function start(g) {
   }
   function rounds() {
     var r = g.rng, o = r.shuffle(['leg', 'arm', 'brain']), m = r.shuffle(['leg', 'arm']), x;
-    if (bz) return [mk('o2', 'leg', {guide: 1}), mk('o2', 'brain'), mk('glu', r.pick(['arm', 'leg']))].concat(r.shuffle([mk('co2', o[0], {plan: 1}), mk('germ', m[0], {plan: 1}), mk('cut', m[1], {plan: 1}), mk('glu', o[1], {plan: 1})]), [mk('glu', o[2], {plan: 1})]);
+    if (bz) return [mk('o2', 'leg', {guide: 1}), mk('o2', 'brain'), mk('glu', o[0])].concat(r.shuffle([mk('co2', o[0], {plan: 1}), mk('germ', m[0], {plan: 1}), mk('cut', m[1], {plan: 1}), mk('glu', o[1], {plan: 1})]), [mk('glu', o[2], {plan: 1})]);
     if (lv === 'silver') return [mk('o2', m[0], {guide: 1}), {k: 'sac'}, mk('glu', 'brain'), {k: 'lost'}].concat(r.shuffle([mk('co2', o[0], {plan: 1}), mk(r.pick(['germ', 'cut']), m[1], {plan: 1})]), [{k: 'lost'}, mk('glu', m[0], {plan: 1})]);
-    x = mk('glu', o[0], {plan: 1}); x.need.push({what: 'o2', at: o[1]}); x.text = 'Two orders: glucose for the ' + NAME[o[0]] + ' and oxygen for the ' + NAME[o[1]] + '.'; x.brief = 'Two orders'; x.win = 'Both delivered.'; x.fact = 'One drop of blood visits one organ on each trip. Then it goes back through the heart and lungs.';
+    x = mk('glu', o[0], {plan: 1}); x.need.push({what: 'o2', at: o[1]}); x.text = 'Two orders: glucose for the ' + NAME[o[0]] + ' and oxygen for the ' + NAME[o[1]] + '.'; x.brief = 'Two orders'; x.win = 'Both delivered.'; x.fact = 'No vessel joins the ' + NAME[o[0]] + ' to the ' + NAME[o[1]] + '. Between them, blood goes back through the heart and lungs.';
     return [mk('glu', m[0], {plan: 1}), {k: 'pump', v: 0}, {k: 'resp'}, {k: 'lost'}, mk(r.pick(['germ', 'cut', 'co2']), m[1], {plan: 1}), {k: 'pump', v: 1}, {k: 'hole'}, x];
   }
-  var JOB = {map: order, sac: sac, lost: lost, pump: pump, resp: resp, hole: hole}, LIST = rounds();
+  var JOB = {map: order, sac: sac, lost: lost, pump: pump, resp: resp, hole: hole}, LIST = rounds(), LOST = g.rng.shuffle(VES);
   async function main() {
     for (n = 0; n < RND; n++) { R = LIST[n]; slips = 0; miss = 0; busy = true; need = []; g.dots(n, RND, bad); over.innerHTML = ''; glow(null); mode('steer'); token.apply(null, where()); await JOB[R.k](); if (slips) bad.push(n); }
     g.dots(RND, RND, bad); g.end({line: 'You finished ' + RND + ' jobs, ' + (RND - bad.length) + ' without a wrong turn.', pic: '<svg viewBox="-60 -50 120 100">' + red(0, 0, 1.2, true, 'glad', true) + '</svg>'});

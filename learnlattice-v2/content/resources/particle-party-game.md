@@ -1,9 +1,9 @@
 ---
 layout: llgame
 play: state-shifter
-title: 'States of Matter Game: State Shifter'
-date: '2026-02-12'
-lastmod: '2026-12-26'
+title: "States of Matter Game: State Shifter (Grades 6–8)"
+date: 2026-02-12
+lastmod: 2026-12-26
 description: Heat and cool 40 moving particles to melt, freeze, boil and condense through a set of rooms. The particle model is the game.
 hook: Heat and cool Mo, 40 particles with a face.
 seo_title: 'States of Matter Game: Free, No Login (Grades 6–8)'

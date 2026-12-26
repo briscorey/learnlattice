@@ -28,7 +28,7 @@ levels:
   gold: "Brackets or a power every time, such as 8 + 5 × (7 − 5)² = 28"
 examples:
   - {q: "2 + 3 × 4", steps: ["× goes before +: 3 × 4 = 12", "2 + 12 = 14"], a: "14"}
-  - {q: "Make 20 with 2, 3 and 4", steps: ["2 + 3 × 4 is 14, because × goes first", "Clamp the +, so that it goes first: (2 + 3) × 4", "5 × 4 = 20"], a: "(2 + 3) × 4"}
+  - {q: "Make 20 with 2, 3 and 4", steps: ["2 + 3 × 4 is 14, because × goes first", "Put brackets round the +, so that it goes first: (2 + 3) × 4", "5 × 4 = 20"], a: "(2 + 3) × 4"}
   - {q: "8 + 5 × (7 − 5)²", steps: ["Brackets: 7 − 5 = 2", "Power: 2² = 4", "×: 5 × 4 = 20", "+: 8 + 20 = 28"], a: "28"}
 mistakes:
   - {m: "2 + 3 × 4 = 20, working from left to right", f: "Which operation glows first on the machine? What does it make?"}
@@ -40,7 +40,7 @@ questions:
   - {q: "18 ÷ 3 × 2", a: "12"}
   - {q: "9 − 4 + 3", a: "8"}
   - {q: "3 × (10 − 4)", a: "18"}
-  - {q: "Use 2, 4 and 5 once each, with one pair of brackets, to make 18.", a: "(4 + 5) × 2"}
+  - {q: "Use 2, 4 and 5 once each, with one pair of brackets, to make 28.", a: "(2 + 5) × 4"}
   - {q: "20 − 2 × (1 + 2)²", a: "2"}
 talk:
   - "Put brackets round 3 × 4 in 2 + 3 × 4. Why does the answer stay the same?"

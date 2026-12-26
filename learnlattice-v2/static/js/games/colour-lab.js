@@ -194,7 +194,7 @@ function start(g) {
     if (zero >= 0) return [`There is no ${p[zero]} in it.`, `The recipe needs ${p.join(' : ')} = ${ratio(from)}.`];
     if (r.k === 'pots' && same(x, a)) return ['The old pots count too.', `Your scoops are ${ratio(a)}, but the pots hold ${count(p, r.base)}. The whole tub must be ${ratio(a)}.`];
     if (r.k === 'pots') return ['Look at the whole tub.', `The pots hold ${count(p, r.base)}. With yours it is ${ratio(X)}. That is not ${ratio(a)}.`];
-    if (d.every(v => v === d[0])) return [`${d[0] > 0 ? 'Adding' : 'Taking'} the same to each changes the shade.`, `${ratio(X)} has a bigger share of ${much} than ${ratio(from)}. <b>${d[0] > 0 ? 'Multiply' : 'Divide'}</b> each part by the same number.`];
+    if (d.every(v => v === d[0])) return [`${d[0] > 0 ? 'Adding the same to' : 'Taking the same from'} each changes the shade.`, `${ratio(X)} has a bigger share of ${much} than ${ratio(from)}. <b>${d[0] > 0 ? 'Multiply' : 'Divide'}</b> each part by the same number.`];
     if (p.length === 2 && same([X[1], X[0]], a)) return ['The two numbers changed places.', `The order matters. ${p[0][0].toUpperCase() + p[0].slice(1)} comes first, so ${p[0]} is ${from[0]}.`];
     if (r.k === 'frac' && X[0] * sum(a) === X[1] * a[0]) return [`That is ${a[0]} ${p[0]} for ${t} ${p[1]}.`, `${frac(a[0], t)} means ${a[0]} out of <b>all</b> ${t} scoops. So ${t - a[0]} of every ${t} are ${p[1]}.`];
     if (r.k === 'few') return ['Look closely at the join.', `There is too much ${much}. <b>Divide</b> ${list(r.show)} by the same number, as far as you can.`];

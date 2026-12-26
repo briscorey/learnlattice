@@ -21,7 +21,7 @@ practises:
 run:
   - {t: "On the board", d: "Every team works out every question, because a wrong answer can be stolen. Ask the next team for its answer before you tap."}
   - {t: "In small groups", d: "Four students can play on one laptop, two against two. The colours show which part of the topic each hex belongs to."}
-  - {t: "At the end", d: "Look at the last screen together. Choose two questions from the review list and answer them in full sentences."}
+  - {t: "At the end", d: "Press Finish at any time. Choose two questions from the review list and answer them in full sentences."}
 levels:
   bronze: "Questions to remember, such as naming a part or a rule"
   silver: "Questions that use an idea in a new case"
@@ -33,7 +33,7 @@ examples:
 mistakes:
   - {m: "One student answers for the whole team", f: "Choose a different speaker each turn. Everyone must be ready to give the reason."}
   - {m: "A team stops thinking when it is not its turn", f: "Ask: if they are wrong, what will you say? The steal comes quickly."}
-  - {m: "Choosing hexes far apart", f: "Which hex would join your land? Which hex would block the other team?"}
+  - {m: "Choosing hexes far apart", f: "Land that is asleep does not score yet. Which hex would join it and wake it up?"}
   - {m: "Always choosing the part of the topic they know best", f: "Look at the colours. Can you win without the parts you find hard?"}
 questions:
   - {q: "What is −4 − (−9)?", a: "5"}

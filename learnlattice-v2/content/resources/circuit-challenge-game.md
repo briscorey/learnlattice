@@ -1,9 +1,9 @@
 ---
 layout: llgame
 play: circuit-rescue
-title: 'Electric Circuits Game: Circuit Rescue'
-date: '2026-01-02'
-lastmod: '2026-12-26'
+title: "Electric Circuits Game: Circuit Rescue (Grades 6–9)"
+date: 2026-01-02
+lastmod: 2026-12-26
 description: Build and repair real circuits to light a dark town. Find faults, compare series and parallel, place ammeters and use V = IR.
 hook: Repair the circuits and light the dark town.
 seo_title: 'Electric Circuits Game: Free, No Login (Grades 6–9)'

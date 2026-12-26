@@ -100,7 +100,7 @@ function scene(W, H, wide) {
 }
 
 function start(g) {
-  var W = g.W, H = g.H, wide = g.wide, U = wide ? 46 : 32.4, BX = wide ? 8 : 6, ox = wide ? 400 : 210, oy = wide ? 254 : 177, n = 0, bad = [], R, st, busy = false, slips = 0, flights = 0, got = 0, left = [], ghosts = [], prev = null, cur = null;
+  var W = g.W, H = g.H, wide = g.wide, U = wide ? 46 : 32.4, BX = wide ? 8 : 6, ox = wide ? 400 : 210, oy = wide ? 254 : 177, n = 0, bad = [], R, st, busy = false, slips = 0, flights = 0, got = 0, left = [], ghosts = [], prev = null, cur = null, seen = {}, tags = [];
   function X(x) { return ox + x * U; } function Y(y) { return oy - y * U; }
   var fs = wide ? 19 : 15, B = wide ? 20 : 11, gr = '', i;
   for (i = -BX; i <= BX; i++) gr += '<path d="M' + X(i) + ' ' + Y(YM) + 'V' + Y(-YM) + '"/>'; for (i = -YM; i <= YM; i++) gr += '<path d="M' + X(-BX) + ' ' + Y(i) + 'H' + X(BX) + '"/>';
@@ -130,9 +130,10 @@ function start(g) {
     [r[1], r[0], r[0] * .25 + r[1] * .75, r[0] * .75 + r[1] * .25].forEach(t => [-w - 14, 14].forEach(d => {
       var x = Math.min(X(BX) - w, Math.max(X(-BX), X(l.x + l.dx * t) + d)), y = Math.min(Y(-YM) - h, Math.max(Y(YM), Y(l.y + l.dy * t) - h / 2)), n = 0;
       R.stars.concat(R.storms).forEach(s => { if (X(s[0]) > x - 20 && X(s[0]) < x + w + 20 && Y(s[1]) > y - 20 && Y(s[1]) < y + h + 20) n += 9; });
-      for (var k = 0; k <= 8; k++) if (l.dx && Math.abs(Y(l.y + l.dy * ((x + w * k / 8 - ox) / U - l.x) / l.dx) - y - h / 2) < h * .4) n++; if (x < X(0) + 8 && x + w > X(0) - 24) n += 2;
+      for (var k = 0; k <= 8; k++) if (l.dx && Math.abs(Y(l.y + l.dy * ((x + w * k / 8 - ox) / U - l.x) / l.dx) - y - h / 2) < h * .4) n++; if (x < X(0) + 8 && x + w > X(0) - 24) n += 2; if (wide && y + h > 476) n += 3; // the explanation panel lies there
+      tags.forEach(z => { if (Math.abs(z.x - x) < w + 4 && Math.abs(z.y - y) < h + 4) n += 9; });
       if (!best || n < best.n) best = {n: n, x: x, y: y};
-    }));
+    })); tags.push(best);
     return '<foreignObject x="' + best.x + '" y="' + best.y + '" width="' + w + '" height="' + h + '"><div class="lnl-tag ' + (cls || '') + '"><span>' + html + '</span></div></foreignObject>';
   }
   function lineOf(s) { s = s || st; if (R.kind === 'beam') return s.ax === 'x' ? {x: s.k, y: 0, dx: 0, dy: 1} : {x: 0, y: s.k, dx: 1, dy: 0}; if (R.kind === 'plot') { var a = s.pts[0], b = s.pts[1], d = b[0] < a[0] || b[0] === a[0] && b[1] < a[1] ? -1 : 1; return {x: a[0], y: a[1], dx: (b[0] - a[0]) * d, dy: (b[1] - a[1]) * d}; } return slope(s.p, s.q, s.c); }
@@ -144,18 +145,18 @@ function start(g) {
     q('.stars').innerHTML = R.stars.map((s, i) => '<g data-i="' + i + '" transform="translate(' + X(s[0]) + ' ' + Y(s[1]) + ') scale(' + sc + ')" style="' + (R.hide || left.indexOf(i) < 0 ? 'display:none' : '') + '"><circle r="25" fill="#FBE27D" opacity=".22"/><g class="lnl-tw2" style="animation-delay:-' + i * .5 + 's">' + starArt() + '</g>' + (R.tag ? '<text class="lnl-n2" x="' + (s[0] > 3 ? -24 : 24) + '" y="' + (s[1] > 3 ? 8 : -14) + '" text-anchor="' + (s[0] > 3 ? 'end' : 'start') + '" font-size="' + (wide ? 22 : 21) + '">' + pt(s) + '</text>' : '') + '</g>').join('');
   }
   function draw() {
-    var live = R.view !== 'none' && 'p' in st && !busy, l = 'p' in st && lineOf(), c = Y(st.c), a, side = st.sd;
+    var live = R.view !== 'none' && 'p' in st && !busy, hv = hint(), l = 'p' in st && lineOf(), c = Y(st.c), a, side = st.sd;
     q('.see').innerHTML = q('.tri').innerHTML = ''; hc.style.display = live && !R.lock ? '' : 'none'; hm.style.display = 'none'; q('.tap').style.display = R.kind === 'plot' || R.kind === 'meet' ? '' : 'none';
     if (live) {
       if (Math.abs(st.c + side * st.p) > YM || st.q > BX) side = -side; a = [side * st.q, st.c + side * st.p]; var inn = Math.abs(a[1]) <= YM;
       q('.see').innerHTML = (R.view === 'full' ? whole(l, '#fff', 3, '2 11') : '') + seg(l, 0, side, INK, 11) + seg(l, 0, side, '#fff', 6); hc.setAttribute('transform', 'translate(' + X(0) + ' ' + c + ')');
-      if (inn) { hm.style.display = ''; hm.setAttribute('transform', 'translate(' + X(a[0]) + ' ' + Y(a[1]) + ')'); if (st.p) q('.tri').innerHTML = tri(side > 0 ? [0, st.c] : a, side > 0 ? a : [0, st.c]); }
+      if (inn) { hm.style.display = ''; hm.setAttribute('transform', 'translate(' + X(a[0]) + ' ' + Y(a[1]) + ')'); if (st.p && !hv) q('.tri').innerHTML = tri(side > 0 ? [0, st.c] : a, side > 0 ? a : [0, st.c]); }
     }
     q('.trail').innerHTML = ghosts.map(z => whole(z.l, '#F5B8D3', 4, '3 10')).join('');
     q('.track').innerHTML = R.tr ? whole(slope(R.tr.p, R.tr.q, R.tr.c), INK, 13) + whole(slope(R.tr.p, R.tr.q, R.tr.c), '#F5B8D3', 7) : R.kind === 'read' ? whole(R.l, INK, 13) + whole(R.l, '#F5B8D3', 7) : '';
-    var mk = ghosts.map(z => tag(z.eq, z.l, 'old')).join('') + (R.tr ? tag(eq(R.tr.p, R.tr.q, R.tr.c), slope(R.tr.p, R.tr.q, R.tr.c), 'tr') : '');
+    tags = []; var mk = ghosts.map(z => tag(z.eq, z.l, 'old')).join('') + (R.tr ? tag(eq(R.tr.p, R.tr.q, R.tr.c), slope(R.tr.p, R.tr.q, R.tr.c), 'tr') : '');
     if (st.pts) mk += st.pts.map(s => beacon(s)).join(''); if (cur) mk += '<circle cx="' + X(cur[0]) + '" cy="' + Y(cur[1]) + '" r="' + U * .42 + '" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 6"/>';
-    q('.marks').innerHTML = mk; q('.hint').innerHTML = hint();
+    q('.marks').innerHTML = mk; q('.hint').innerHTML = hv;
     cardDraw(); go.firstChild.disabled = busy || !ready();
   }
   function beacon(s) { var k = wide ? 1 : .75; return '<g transform="translate(' + X(s[0]) + ' ' + Y(s[1]) + ') scale(' + k + ')"' + K + '3" stroke-linejoin="round"><circle r="20" fill="#99D6D1" opacity=".5" stroke="none"/><circle r="11" fill="#99D6D1"/><circle r="4" fill="#fff" stroke-width="2"/></g>'; }
@@ -189,7 +190,8 @@ function start(g) {
   var SAY = {plot: 'Light the two points. Your comet flies through both.', beam: 'Choose x or y, then the number. Catch every star.', origin: 'For each 1 across, how many up? Set it, then launch.', line: 'You see one step only. Your comet carries on.', fall: 'These stars go down. What does the gradient need?', frac: 'Find steps that fit every star: up and across.', fallfrac: 'Down or up? How far across? Then launch.', read: 'Read the pink trail. Set the same line and follow it.', two: 'Two points, one line. Where does it cross the y-axis?', blind: 'No picture now. Work out the line, then launch.', par: 'Fly parallel to the pink track and catch the star.', perp: 'Cross the pink track at a right angle. Catch the star.', meet: 'The comets will meet. Tap the exact place.', field: 'Clear the sky: 6 stars, 3 flights at most.'};
   function next() {
     if (n >= ROUNDS) return g.end({line: 'You brought ' + got + ' stars home and lit every house in the valley.'});
-    R = make(g.rng, g.level, PLAN[g.level][n], n, prev); prev = R; slips = 0; flights = 0; ghosts = []; cur = null; dial.classList.remove('off'); left = R.stars.map((_, i) => i); busy = false;
+    for (var t = 0; t < 60; t++) { R = make(g.rng, g.level, PLAN[g.level][n], n, prev); var key = R.kind === 'field' ? 'f' : R.at ? 'at' + R.at : R.ax ? R.ax + R.k : R.p / R.q + ',' + R.c; if (!seen[key]) break; } seen[key] = 1; prev = R; // no line twice in one game
+    slips = 0; flights = 0; ghosts = []; cur = null; dial.classList.remove('off'); left = R.stars.map((_, i) => i); busy = false;
     st = R.kind === 'plot' || R.kind === 'meet' ? {pts: []} : R.kind === 'beam' ? {ax: null, k: 0} : {p: 1, q: 1, c: 0, sd: 1};
     dots(); g.say(SAY[R.kind]); dials(); drawStars(); draw();
   }
@@ -238,7 +240,7 @@ function start(g) {
     else if (R.kind === 'beam') { ask = 'Stars at ' + list() + '. Which line goes through them all?'; ans = eqNow(); w = 'Every star has the same ' + L.v(R.ax) + ': ' + L.num(R.k) + '. So the line is ' + (R.ax === 'x' ? 'upright.' : 'flat.'); }
     else if (R.kind === 'par') { ask = 'Which line is parallel to ' + eq(R.tr.p, R.tr.q, R.tr.c) + ' and goes through ' + pt(R.stars[0]) + '?'; ans = eq(R.p, R.q, R.c); w = 'Parallel lines have the same gradient, ' + grad(R.p, R.q) + '. Only the start height changes.'; }
     else if (R.kind === 'perp') { ask = 'Which line crosses ' + eq(R.tr.p, R.tr.q, R.tr.c) + ' at a right angle and goes through ' + pt(R.stars[0]) + '?'; ans = eq(R.p, R.q, R.c); w = 'Turn ' + grad(R.tr.p, R.tr.q) + ' upside down and change its sign: ' + grad(R.p, R.q) + '. Multiply the two and you get ' + M + '1.'; q('.tri').innerHTML = right(R.cross, R.tr); }
-    else { ask = R.kind === 'read' ? 'A line crosses the y-axis at ' + L.num(R.c) + '. It goes through ' + pt(steps()[1]) + '. What is its equation?' : 'Stars at ' + list() + '. Which line catches them all?'; ans = eq(R.p, R.q, R.c); }
+    else { ask = R.kind === 'read' ? 'A line crosses the y-axis at ' + L.num(R.c) + '. It goes through ' + pt(steps().filter(s => s[0]).pop()) + '. What is its equation?' : 'Stars at ' + list() + '. Which line catches them all?'; ans = eq(R.p, R.q, R.c); }
     end(ask, ans, w, ttl, sk, R.stars.length > 2 ? 1 : 0);
   }
   function eqNow2() { return R.kind === 'plot' ? '' : eqNow(); }
@@ -328,10 +330,10 @@ document.head.appendChild(L.h('style', '', '.lnl-nw{white-space:nowrap}.lnl-n2{f
   '.lnl-h .w{fill:#5E6190}.lnl-h.lit .w{fill:#FBD34D;filter:drop-shadow(0 0 7px #FBD34D)}.hc,.hm{outline:none}.hc .p,.hm .p{transition:r .12s}.hc:hover .p,.hm:hover .p{r:19px}' +
   '.lnl-card{display:grid;align-content:center;justify-items:center;border:3px solid #1F2A2E;border-radius:20px;background:#FFFBEF;box-shadow:6px 6px 0 #1F2A2E;text-align:center}.lnl-card small{font-size:19px;font-weight:700;color:#4B4F5C}.lnl-eq{display:grid;place-items:center;min-height:70px;font:700 42px/1 Fraunces,serif}.lnl-eq .llg-fr{font-size:.72em}.lnl-m{color:#A4460A}.lnl-c{color:#1A5E98}.lnl-q{display:inline-grid;place-items:center;width:1.1em;height:1.1em;border:3px dashed #1F2A2E;border-radius:10px;font-size:.8em}' +
   '.lnl-two{display:flex;justify-content:center;gap:12px;margin-top:6px;font:700 30px/1 Fraunces,serif}.lnl-two span{padding:9px 15px;border:2.5px solid #1F2A2E;border-radius:14px;background:#E1F5F3}.lnl-two.eq{gap:8px;font-size:24px}.lnl-two.eq>span{display:block;line-height:46px!important;min-height:56px;padding:2px 11px;white-space:nowrap}.lnl-two.eq span span{padding:0;border-width:0;border-radius:0;background:none}.lnl-two.eq .llg-fr>span:first-child{border-bottom:2px solid}.lnl-two .pk{background:#F5B8D3}.lnl-two .bl{background:#A6CBEE}' +
-  '.lnl-dials{display:grid;gap:10px;transition:opacity .2s}.lnl-dials.off{opacity:.55;pointer-events:none}.lnl-d{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 16px;border:3px solid #1F2A2E;border-radius:18px}.lnl-d.m{background:#F9C7A8}.lnl-d.c{background:#BFD9F3}.lnl-d>span{display:grid;line-height:1.15}.lnl-d b{font-size:22px}.lnl-d small{font-size:16px}.lnl-d>div{display:flex;align-items:center;gap:8px}.lnl-d .llg-key{width:52px;min-height:48px;padding:0;font-size:28px!important}.lnl-d output{min-width:46px;font:700 32px/1 Fraunces,serif;text-align:center}' +
+  '.lnl-dials{display:grid;gap:10px;transition:opacity .2s}.lnl-dials.off{opacity:.72;pointer-events:none}.lnl-d{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 16px;border:3px solid #1F2A2E;border-radius:18px}.lnl-d.m{background:#F9C7A8}.lnl-d.c{background:#BFD9F3}.lnl-d>span{display:grid;line-height:1.15}.lnl-d b{font-size:22px}.lnl-d small{font-size:16px}.lnl-d>div{display:flex;align-items:center;gap:8px}.lnl-d .llg-key{width:52px;min-height:48px;padding:0;font-size:28px!important}.lnl-d output{min-width:46px;font:700 32px/1 Fraunces,serif;text-align:center}' +
   '.lnl-ax{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lnl-ax .llg-key{min-height:76px;font-size:34px!important;background:#FFFBEF}.lnl-ax .llg-key[aria-pressed=true]{background:#FBE27D}.lnl-note{display:grid;gap:6px;padding:16px 20px;border:3px solid #1F2A2E;border-radius:18px;background:#E1F5F3;font-size:21px;line-height:1.35}.lnl-note b{font:700 25px/1.2 Fraunces,serif}.lnl-go .llg-key{width:100%;font-weight:700;min-height:66px;font-size:27px!important;background:#FBD34D;color:#1F2A2E;box-shadow:0 5px 0 #1F2A2E}.lnl-go .llg-key:hover{background:#FFE27A}.lnl-go .llg-key:disabled{opacity:1;background:#CFC7E6;color:#4B4F5C}' +
   '.lnl-tag{display:flex;align-items:center;justify-content:center;height:100%}.lnl-tag>span{display:inline-block;padding:2px 9px;border:2.5px solid #1F2A2E;border-radius:10px;background:#FFFBEF;font:700 19px/1.1 Fraunces,serif;white-space:nowrap}.lnl-tag.tr>span{background:#F5B8D3}.lnl-tag.old>span{background:#FDEAF3;opacity:.92}.lnl-tag .llg-fr{font-size:.8em}.lnl-tag>span:empty{display:none}' +
-  '@container (max-width:640px){.lnl-card{border-radius:15px;box-shadow:3px 3px 0 #1F2A2E}.lnl-card small{font-size:15px;line-height:1}.lnl-eq{min-height:42px;font-size:27px}.lnl-eq .llg-fr{font-size:.6em}.lnl-two{font-size:21px;margin-top:3px}.lnl-two span{padding:4px 12px}.lnl-two.eq{font-size:19px}.lnl-two.eq>span{min-height:36px;padding:0 9px;line-height:34px!important}.lnl-dials{gap:7px}.lnl-dials.n3{grid-template-columns:repeat(3,1fr)}.lnl-dials:not(.n3){grid-auto-flow:column;grid-auto-columns:1fr}.lnl-d{flex-direction:column;gap:5px;padding:6px 0 8px;border-radius:15px}.lnl-d b{font-size:18px}.lnl-d>div{gap:2px}.lnl-d .llg-key{width:44px;min-height:46px;border-radius:13px}.lnl-dials.n3{gap:5px}.lnl-d output{min-width:30px;font-size:24px}.lnl-ax{grid-template-columns:1fr 1fr}.lnl-ax .llg-key{min-height:84px;font-size:27px!important;padding:4px}.lnl-note{padding:10px 14px;font-size:18px}.lnl-note b{font-size:20px}.lnl-go .llg-key{min-height:52px;font-size:22px!important}.lnl-tag>span{font-size:15px;padding:1px 6px}.lnl-n text.ax{font-size:19px}}'));
+  '@container (max-width:640px){.lnl-card{border-radius:15px;box-shadow:3px 3px 0 #1F2A2E}.lnl-card{padding-top:3px}.lnl-card small{font-size:15px;line-height:1.1}.lnl-eq{min-height:36px;font-size:26px}.lnl-eq .llg-fr{font-size:.6em}.lnl-two{font-size:21px;margin-top:3px}.lnl-two span{padding:4px 12px}.lnl-two.eq{font-size:19px}.lnl-two.eq>span{min-height:36px;padding:0 9px;line-height:34px!important}.lnl-dials{gap:7px}.lnl-dials.n3{grid-template-columns:repeat(3,1fr)}.lnl-dials:not(.n3){grid-auto-flow:column;grid-auto-columns:1fr}.lnl-d{flex-direction:column;gap:5px;padding:6px 0 8px;border-radius:15px}.lnl-d b{font-size:18px}.lnl-d>div{gap:2px}.lnl-d .llg-key{width:44px;min-height:46px;border-radius:13px}.lnl-dials.n3{gap:5px}.lnl-d output{min-width:30px;font-size:24px}.lnl-ax{grid-template-columns:1fr 1fr}.lnl-ax .llg-key{min-height:84px;font-size:27px!important;padding:4px}.lnl-note{padding:10px 14px;font-size:18px}.lnl-note b{font-size:20px}.lnl-go .llg-key{min-height:52px;font-size:22px!important}.lnl-tag>span{font-size:15px;padding:1px 6px}.lnl-n text.ax{font-size:19px}}'));
 
 L.game({
   id: 'line-launch', name: 'Line Launch', topic: 'Straight line graphs', grades: '7 to 10', time: '10 min', tone: 'indigo',

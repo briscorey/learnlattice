@@ -7,13 +7,13 @@ var L = window.LLG, INK = '#1F2A2E', TONE = ['pink', 'blue', 'yellow', 'green', 
   LV = {bronze: [1, 1, 1, 2, 2], silver: [1, 1, 2, 2, 3], gold: [1, 2, 2, 3, 3]}, 
   BODY = ['blob', 'box', 'tall', 'drop', 'cloud', 'ghost', 'bean', 'star'], TOP = ['none', 'horns', 'antennae', 'leaf', 'cat', 'bunny', 'tuft', 'crown'];
 /* "Which material…?" makes no sense until the choices are there; "Which planet is nearest to the Sun?" does. Safe side: only these stay open. */
-var NEEDS = /\bwhich (?!(is|are|has|part|layer|planet|star|force|tool|particle|waves?|blood|scientist|gas|cells?|organ|element|process|angles?|sides?|direction|way|instrument|letter|box|bulb|three|average|colours?|quadrant|unit|units|state|type|kind|word|store|electromagnetic)\b)|\bwhich (is|are) (true|false|right|correct|the right)\b|\b(of these|following)\b/i;
+var NEEDS = /\bwhich (?!(is|are|has|part|layer|planet|star|force|tool|particle|waves?|blood|scientist|gas|cells?|organ|element|process|angles?|sides?|direction|way|instrument|letter|box|bulb|three|average|colours?|quadrant|unit|units|state|type|kind|word|store|electromagnetic)\b)|\bwhich (is|are) (true|false|right|correct|the right|the best|a fair|safe|also)\b|\bwhich has the (most|least)\b|\b(of these|following)\b/i;
 
 /* A to D, but 1 to 4 when the choices are letters themselves ("Which letter marks…") */
 function tags(q) { return q.opts.some(function (o) { return /\b[A-D]\b/.test(L.text(o.t)); }) ? '1234' : 'ABCD'; }
 
 function start(g) {
-  var W = g.W, H = g.H, wide = g.wide, T = g.teams, N = T.length, cats = g.pack.cats, turn = 0, hist = [], S = {m: 'board'}, sand = null, r = g.rng,
+  var W = g.W, H = g.H, wide = g.wide, T = g.teams, N = T.length, cats = g.pack.cats, turn = 0, hist = [], fresh = 0, S = {m: 'board'}, sand = null, r = g.rng,
     B = wide ? {x: 22, y: 10, w: 962, h: 436} : {x: 8, y: 6, w: 404, h: 384}, C = wide ? {x: 1000, y: 10, w: 184, h: 436} : {x: 8, y: 396, w: 404, h: 50};
   var plan = LV[g.level] || LV.silver, sq = [];
   plan.forEach(function (l, row) { cats.forEach(function (c, col) { sq.push({c: col, r: row, val: 100 * (row + 1), l: l, q: g.deck.next({cat: c.id, l: l}), by: null}); }); });
@@ -69,7 +69,7 @@ function start(g) {
     if (S.m === 'set') h = '<div class="qb-band" style="--c:#CDB6F1"><b>Last question</b><span>about ' + cats[s.c].name + '</span></div><div class="qb-body qb-setup"><p class="qb-q">How sure is your team about <u>' + cats[s.c].name + '</u>?</p><div class="qb-rules"><div style="--c:#ADDCB9"><b>Right</b><span>You gain the points you set aside.</span></div><div style="--c:#F6AC80"><b>Wrong</b><span>You lose them.</span></div><div style="--c:#A6CBEE"><b>100 is safe</b><span>It never costs you a point.</span></div></div></div>';
     else {
       var show = S.m === 'choices' || S.m === 'answer', ans = S.m === 'answer';
-      h = '<div class="qb-band" style="--c:' + L.tones[TONE[s.c]].wash + '"><b>' + cats[s.c].name + '</b><span>' + (s.last ? 'Last question' : s.val + ' points') + '</span>' + (s.dbl ? '<em>Double! ' + s.val * 2 + '</em>' : '') + (S.m === 'think' && !s.last ? '<button type="button" data-a="back" title="Wrong square: back to the board" aria-label="Wrong square: back to the board">×</button>' : '') + '</div><div class="qb-body' + (show ? ' has' + (q.pic ? ' pic' : '') : '') + '">' + (q.pic ? '<div class="qb-pic">' + q.pic + '</div>' : '') + '<p class="qb-q">' + q.q + '</p>' +
+      h = '<div class="qb-band" style="--c:' + L.tones[TONE[s.c]].wash + '"><b>' + cats[s.c].name + '</b><span>' + (s.last ? 'Last question' : s.val + ' points') + '</span>' + (s.dbl ? '<em>Double! ' + s.val * 2 + '</em>' : '') + (S.m === 'think' && !s.last ? '<button type="button" data-a="back" title="Wrong square: back to the board" aria-label="Wrong square: back to the board">×</button>' : '') + '</div><div class="qb-body' + (show ? ' has' + (q.pic ? ' pic' : '') : '') + '">' + (q.pic ? '<div class="qb-pic">' + q.pic + '</div>' : '') + '<p class="qb-q">' + q.q.replace(/\(([^()<>]{1,7}), ([^()<>]{1,7})\)/g, '($1,&nbsp;$2)') + '</p>' +
         (show ? '<div class="qb-opts">' + q.opts.map(function (o, i) { return '<' + (ans ? 'button type="button" data-why="' + i + '"' : 'div') + ' class="qb-opt' + (ans ? o.ok ? ' ok' : ' dim' : '') + (S.why === i ? ' look' : '') + '"><i>' + (ans && o.ok ? '✓' : tags(q)[i]) + '</i><span>' + o.t + '</span></' + (ans ? 'button' : 'div') + '>'; }).join('') + '</div>' : '<p class="qb-do"><svg viewBox="0 0 60 44" aria-hidden="true"><g stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"><rect x="3" y="6" width="42" height="32" rx="4" fill="#fff"/><path d="M11 17h18M11 26h12" fill="none"/><path class="qb-pen" d="M30 30l3-9 17-17 7 7-17 17z" fill="#FBE27D"/></g></svg>Every team writes one answer.</p>') +
         (ans ? '<p class="qb-why">' + (S.why != null && !q.opts[S.why].ok ? '<b>' + tags(q)[S.why] + ':</b> ' + (q.opts[S.why].why || 'Not this one.') : '<b>Why?</b> ' + q.x) + '</p>' : '') + '</div>';
     }
@@ -84,7 +84,7 @@ function start(g) {
     if (m === 'board') h = (wide ? '<div class="qb-host"><p>' + (left() ? '<b>' + L.esc(T[turn].name) + '</b>, choose a square!' : 'The board is empty. One more to go!') + '</p>' + L.creature('host', {tone: 'purple', body: 'tall', top: 'tuft', eyes: 2, mood: 'glad', pattern: 'belly'}) + '</div>' : '') + key('last', 'Last question', !left()) + (n ? key('undo', 'Undo points') : '') + (wide && rounds && n % N === 0 && left() ? '<small>Fair time to stop: ' + rounds + (rounds > 1 ? ' turns' : ' turn') + ' each.</small>' : '');
     else if (m === 'set') h = (wide ? '<div class="qb-host"><p>Talk in your team. Then set your points.</p>' + L.creature('host', {tone: 'purple', body: 'tall', top: 'tuft', eyes: 2, mood: 'wow', pattern: 'belly'}) + '</div>' : '') + key('ready', 'All teams ready', true) + (left() ? key('back', wide ? 'Back to board' : 'Back') : '');
     else {
-      h = m === 'answer' ? (wide ? '<div class="qb-host"><p>Tap <b>every team</b> that was right.</p>' + L.creature('host', {tone: 'purple', body: 'tall', top: 'tuft', eyes: 2, mood: 'glad', pattern: 'belly'}) + '</div>' : '') + key('give', S.sq.last ? 'See the result' : S.marks.some(Boolean) ? 'Give the points' : 'No team this time', true) :
+      h = m === 'answer' ? (wide ? '<div class="qb-host"><p>Tap <b>every team</b> that was right.</p>' + L.creature('host', {tone: 'purple', body: 'tall', top: 'tuft', eyes: 2, mood: 'glad', pattern: 'belly'}) + '</div>' : '') + key('give', S.sq.last ? S.marks.some(Boolean) ? 'See the result' : 'No team: finish' : S.marks.some(Boolean) ? 'Give the points' : 'No team this time', true) :
         (wide ? '<div class="qb-glass"></div>' : '') + (m === 'think' ? key('choices', wide ? 'Show choices' : 'Choices', true) : '') + key('answer', wide ? 'Show the answer' : 'Answer', m !== 'think') + sw + key('sand', sand ? '<span class="qb-sec"></span>' : wide ? 'Sand-glass, 30 s' : '30 s');
     }
     side.innerHTML = h; side.classList.toggle('row', !wide); drawSand();
@@ -96,7 +96,7 @@ function start(g) {
     g.hud('<span class="llg-pill">' + (L1 ? 'Last question' : left() + ' left') + '</span>');
   }
   function r2(a) { return a[hist.length % a.length]; }
-  function draw(moods) { board.classList.toggle('off', S.m !== 'board'); if (S.m === 'board') { card.hidden = true; drawBoard(); } else drawCard(); drawTeams(moods); drawSide(); say(); }
+  function draw(moods) { fresh = Date.now(); board.classList.toggle('off', S.m !== 'board'); if (S.m === 'board') { card.hidden = true; drawBoard(); } else drawCard(); drawTeams(moods); drawSide(); say(); }
 
   /* ── moves ── */
   function open(k) {
@@ -121,7 +121,7 @@ function start(g) {
   function setBy(i, d) { if (S.m !== 'set') return; S.set[i] = Math.max(SAFE, Math.min(cap(i), S.set[i] + d)); g.sfx('tick'); drawTeams(); }
   function finish() {
     var part = cats.map(function () { return [0, 0]; }); T.forEach(function (t, i) { t.score = score(i); });
-    hist.forEach(function (h) { var n = h.marks.filter(Boolean).length; part[h.sq.c][0] += n; part[h.sq.c][1] += N; g.log({ok: n * 2 >= N, q: h.q.q, a: h.q.a, why: h.q.x, skill: h.q.c}); });
+    hist.forEach(function (h) { var n = h.marks.filter(Boolean).length; part[h.sq.c][0] += n; part[h.sq.c][1] += N; g.log({ok: n * 2 >= N, q: (h.q.pic ? '<span class="qb-rev">' + h.q.pic + '</span>' : '') + h.q.q, a: h.q.a, why: h.q.x, skill: h.q.c}); });
     var weak = -1; part.forEach(function (p, i) { if (p[1] && p[0] < p[1] && (weak < 0 || p[0] / p[1] < part[weak][0] / part[weak][1])) weak = i; }); S = {m: 'over'}; T.forEach(function (t) { t.creature = t.face('glad'); });
     g.end({line: weak < 0 ? 'Every team was right every time.' : hist.every(function (h) { return h.marks.filter(Boolean).length * 2 >= N; }) ? 'At least half the teams were right every time.' : 'The part to look at again: <b>' + cats[weak].name + '</b>.'});
   }
@@ -134,9 +134,10 @@ function start(g) {
   var act = {choices: choices, answer: answer, give: give, undo: undo, swap: swap, back: back, ready: ready, last: lastQ, sand: function () { sand = {t: 30}; g.sfx('tick'); drawSide(); }};
   g.on(g.el, 'click', function (ev) {
     var b = ev.target.closest('button'); if (!b || g.paused || !g.el.contains(b)) return; var d = b.dataset;
+    if (!d.mark && !d.set && ev.detail > 1 || Date.now() - fresh < 380) return; /* a double tap must not press what opens under the finger */
     if (d.k) open(+d.k); else if (d.mark) mark(+d.mark); else if (d.set) setBy(+d.set, +d.by); else if (d.name) rename(+d.name); else if (d.why) { S.why = S.why === +d.why ? null : +d.why; drawCard(); } else if (act[d.a]) act[d.a]();
   });
-  g.key = function (k, e) { if (/^[1-6]$/.test(k)) mark(+k - 1); else if (k === 'Enter' && e.target.tagName !== 'BUTTON') { var b = side.querySelector('.llg-key--main'); if (b) b.click(); } };
+  g.key = function (k, e) { if (e.repeat) return; if (/^[1-6]$/.test(k)) mark(+k - 1); else if (k === 'Enter' && e.target.tagName !== 'BUTTON') { var b = side.querySelector('.llg-key--main'); if (b) b.click(); } };
   g.loop(function (dt) { if (!sand || sand.t <= 0) return; var a = Math.ceil(sand.t); sand.t -= dt; if (sand.t <= 0) { sand.t = 0; g.sfx('ok'); drawSand(); } else if (Math.ceil(sand.t) !== a || wide) drawSand(); });
   var bad = false, made = 0;
   g.bot = function (wrong) {
@@ -150,7 +151,7 @@ function start(g) {
 
 document.head.appendChild(L.h('style', '', '.qb-rays{animation:qbTurn 160s linear infinite}@keyframes qbTurn{to{transform:rotate(360deg)}}.qb-lamp{animation:qbLamp 2.5s steps(2) infinite}@keyframes qbLamp{50%{fill:#F6AC80}}' +
   '.qb-board{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:66px repeat(5,1fr);gap:7px;padding:8px;border:3px solid #1F2A2E;border-radius:16px;background:#34506B}.qb-cat{display:grid;place-items:center;padding:3px 8px;border:3px solid #1F2A2E;border-radius:12px;background:#FFFDF6;border-bottom:9px solid var(--c);font:700 22px/1.08 "Atkinson Hyperlegible",sans-serif;text-align:center;text-wrap:balance}' +
-  '.qb-sq{border:3px solid #1F2A2E;border-radius:14px;background:var(--c);font:700 40px/1 Fraunces,serif!important;cursor:pointer;box-shadow:inset 0 -7px 0 rgba(31,42,46,.13),0 3px 0 #1F2A2E;transition:transform .12s}.qb-sq:hover,.qb-sq:focus-visible{transform:translateY(-3px) scale(1.03);z-index:2}.in .qb-sq{animation:qbIn .45s var(--d) cubic-bezier(.2,.9,.3,1.4) both}@keyframes qbIn{from{transform:rotateY(90deg) scale(.6);opacity:0}}' +
+  '.qb-rev svg{display:block;width:auto;height:6.4em;max-width:100%}.qb-sq{border:3px solid #1F2A2E;border-radius:14px;background:var(--c);font:700 40px/1 Fraunces,serif!important;cursor:pointer;box-shadow:inset 0 -7px 0 rgba(31,42,46,.13),0 3px 0 #1F2A2E;transition:transform .12s}.qb-sq:hover,.qb-sq:focus-visible{transform:translateY(-3px) scale(1.03);z-index:2}.in .qb-sq{animation:qbIn .45s var(--d) cubic-bezier(.2,.9,.3,1.4) both}@keyframes qbIn{from{transform:rotateY(90deg) scale(.6);opacity:0}}' +
   '.qb-done{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px;border:2.5px dashed #6F8CA8;border-radius:14px;background:#2B4359}.qb-done i{width:21px;height:21px;border:2.5px solid #6F8CA8;border-radius:50%}.qb-done i.y{border-color:#fff;background:var(--t)}.qb-board.off{visibility:hidden}' +
   '.qb-card{display:flex;flex-direction:column;border:3px solid #1F2A2E;border-radius:16px;background:#fff;overflow:hidden}.qb-band{display:flex;align-items:center;gap:16px;min-height:56px;padding:5px 20px;border-bottom:3px solid #1F2A2E;background:var(--c);font-size:26px}.qb-band b{font-family:Fraunces,serif}.qb-band span{font-weight:700}.qb-band em{margin-left:auto;padding:2px 16px;border:3px solid #1F2A2E;border-radius:99px;background:#FBD34D;font:700 25px/1.25 Fraunces,serif;transform:rotate(-2deg)}.qb-band button{width:44px;height:44px;margin-left:auto;border:2.5px solid #1F2A2E;border-radius:50%;background:#fff;font-size:26px;line-height:1;cursor:pointer}.qb-band em+button{margin-left:0}' +
   '.qb-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.55em;padding:12px 26px;overflow:hidden}.llg .qb-q{font:700 1em/1.24 Fraunces,serif;text-align:center;text-wrap:balance}.has .qb-q{font-size:.98em}.qb-pic{display:grid;place-items:center}.qb-pic svg{max-height:150px;max-width:100%}.llg .qb-do{display:flex;align-items:center;justify-content:center;gap:12px;font-size:28px;font-weight:700;color:#3E46A8}.qb-do svg{width:72px}.qb-pen{animation:qbPen 1.6s ease-in-out infinite}@keyframes qbPen{50%{transform:translate(-9px,5px)}}' +

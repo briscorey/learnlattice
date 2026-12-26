@@ -125,7 +125,7 @@ function start(g) {
     return wait({
       put: async function (ti, bi) {
         if (s.box(bi).classList.contains('in')) return; var t = ts[ti], me = cur;
-        if (t[0] + t[1] === s.bs[bi][0] + s.bs[bi][1]) { fillBox(s, bi); while (at < 4 && s.box(at).classList.contains('in')) at++; if (at > 3) return me.end(); ring(); return; }
+        if (t[0] + t[1] === s.bs[bi][0] + s.bs[bi][1]) { fillBox(s, bi); at = [0, 1, 2, 3].findIndex(function (i) { return !s.box(i).classList.contains('in'); }); if (at < 0) return me.end(); ring(); return; }
         slips++; cur = null; g.no(); var x = s.bs[bi];
         await g.feedback({ok: false, title: 'Follow the two lines into the box.', why: 'From above: ' + tok(gn, a[bi % 2]) + ' From the side: ' + tok(gn, b[bi >> 1]) + ' Together that is ' + tx(gn, x) + '.', next: 'Try again'}); cur = me;
       },
@@ -179,7 +179,7 @@ function start(g) {
     for (var i = 0; i < 4; i++) { var b = make(); if (b.hit) k++; es[i].innerHTML = mon(breed, b.look, {baby: 1}); es[i].className = 'born' + (b.hit ? ' hit' : ''); g.sfx('pop'); await g.wait(g.still ? 80 : 330); }
     ct.innerHTML = '4 eggs: <b>' + k + '</b><br>' + name; await g.wait(800); g.say('Now ' + N + ' eggs from the same pair.');
     for (i = 1; i <= 25; i++) { for (var j = 0; j < N / 25; j++) if (make().hit) big++; fi.style.width = big / N * 100 + '%'; ct.innerHTML = Math.round(i * N / 25) + ' eggs: <b>' + big + '</b><br>' + name; await g.wait(g.still ? 10 : 45); }
-    return {k: k, big: big, say: N + ' eggs: ' + big + ' ' + name + '. The square says ' + want + '.' + (!want || want === N ? ' Every box is the same, so there is no luck here.' : big === want ? ' Exactly on it this time.' : Math.abs(big - want) > N * .08 ? ' Luck moved it more than usual.' : ' Close, not exact.') + (want && want < N && k !== want / N * 4 ? ' In a small family, luck shows more: ' + k + ' of 4.' : '')};
+    return {k: k, big: big, say: N + ' eggs: ' + big + ' ' + name + '. The square says ' + want + '.' + (!want || want === N ? ' All four boxes agree, so there is no luck here.' : big === want ? ' Exactly on it this time.' : Math.abs(big - want) > N * .08 ? ' Luck moved it more than usual.' : ' Close, not exact.') + (want && want < N && k !== want / N * 4 ? ' In a small family, luck shows more: ' + k + ' of 4.' : '')};
   }
   function maker(gene, a, b, ph) { return function () { var x = r.pick(boxes(a, b)); return {look: look(gene, x), hit: pheno(gene, x) === ph}; }; }
 
@@ -188,6 +188,7 @@ function start(g) {
     var A = G.ph[o.ph][0]; if (o.word) return 'My pair: ' + o.word + '.'; if (o.some) return 'One baby <b>' + A + '</b>, please. None of these parents has any!'.replace('any', G.ph[o.ph][1]);
     if (o.style === 'pct') return '<b>' + PC[o.k] + '</b> of the babies <b>' + A + '</b>, please.';
     if (o.style === 'ratio') return 'Babies in the ratio <b>' + o.k + ' : ' + (4 - o.k) + '</b>, ' + G.ph[o.ph][1] + ' : ' + G.ph[1 - o.ph][1] + '.';
+    if (/^that are/.test(A)) return 'I want about <b>' + (o.k === 2 ? 'half' : FR[o.k]) + '</b> of the babies to be <b>' + G.ph[o.ph][1] + '</b>.';
     return o.k === 4 ? 'Every baby <b>' + A + '</b>, please.' : o.k === 0 ? 'A pair that can <b>never</b> have a baby <b>' + A + '</b>.' : (o.k === 2 ? 'About <b>half</b> of the babies <b>' : 'About <b>' + FR[o.k] + '</b> babies <b>') + A + '</b>, please.';
   }
   function good(o, a, b) { if (o.both) { var w = [word(a), word(b)].sort().join(); return w === o.both.slice().sort().join(); } var k = count(gn, a, b, o.ph); return o.some ? k > 0 : k === o.k; }
@@ -220,7 +221,7 @@ function start(g) {
       mood('happy'); sel = [null, null]; nest(0); nest(1); if (wide) square(board, gn); show(board, wide); show(key, wide); show(pens, 1);
     }
     if (o.teach) await tiles(s); else await autoFill(s);
-    g.log_.x = 0; await predictAndHatch(s, a.p, b.p, o, o.log || 'Which parents fit this order? ' + L.text(pairText(o)), tx(gn, a.p) + ' × ' + tx(gn, b.p));
+    await predictAndHatch(s, a.p, b.p, o, o.log || 'Which parents fit this order? ' + L.text(pairText(o)), tx(gn, a.p) + ' × ' + tx(gn, b.p));
   }
   function tip(o, t) {
     var d = G.al[0], c = G.al[1];
@@ -231,7 +232,7 @@ function start(g) {
     return k === 4 ? 'To hide ' + c + ' in every box, one parent must give ' + d + ' each time' + (t > 1 ? ': ' + d + d : '') + '.' : k === 3 ? 'You need one box in four with ' + c + c + '. Both parents must carry ' + c + (t > 1 ? ': ' + d + c + ' × ' + d + c : ' and show ' + G.ph[0][1]) + '.' : k === 2 ? 'Half the boxes need ' + c + c + '. One parent can give only ' + c + (t > 1 ? ', the other ' + d + ' or ' + c + ': ' + d + c + ' × ' + c + c : '') + '.' : 'No baby may get ' + d + ', so no parent may have it.';
   }
   async function predictAndHatch(s, a, b, o, q, ans) {
-    var k = count(gn, a, b, o.ph), N = 100, P = G.ph[o.ph], nm = P[0].replace('that are ', '');
+    var k = count(gn, a, b, o.ph), N = 100, P = G.ph[o.ph], nm = P[0].replace('that are ', '').replace('red and white ', '');
     if (g.level === 'bronze') { await mark(s, o.ph); await g.wait(250); }
     else { N = r.pick([100, 200, 400]); await flag({N: N, step: N / 20, want: N * k / 4, label: N + ' eggs from this pair. How many ' + nm + '?', why: function (v) { return 'Count the boxes ' + nm + ': ' + k + ' of 4, so ' + PC[k] + ' of ' + N + '.' + (v === N - N * k / 4 && k !== 2 ? ' You marked the other babies.' : ''); }}); s.bs.forEach(function (x, i) { if (pheno(gn, x) === o.ph) s.box(i).classList.add('hit'); }); }
     var h = await hatch(maker(gn, a, b, o.ph), nm, N * k / 4, N); mood('glad');
@@ -304,10 +305,11 @@ function start(g) {
     nests[0].querySelector('.mg-gt').innerHTML = '<span>' + tok(gn, 0) + '<button type="button" class="mg-slot" data-slot="01" aria-label="Hidden allele">' + tok(gn, null) + '</button></span>';
     await slotStep([{p: p, v: [0, null], lock: [1, 0]}], async function () { await g.feedback({ok: false, title: p[1] ? 'Look at the babies on yellow.' : 'Count the babies with ' + G.ph[1][1] + '.', why: p[1] ? 'They are ' + tx(gn, [1, 1]) + '. One ' + c + ' came from the partner. Where did the other come from?' : 'There are none. With a hidden ' + c + ', about half would show it.', next: 'Try again'}); });
     s = square(board, gn, p, mate.p); nest(0, [[gn, p]], {acc: ac[0], cap: word(p)}); await autoFill(s); mood('glad');
-    await finish('A monster shows ' + D + ' (dominant). How do you find out if it is ' + L.text(tx(gn, [0, 0])) + ' or ' + L.text(tx(gn, [0, 1])) + '?', 'Breed it with ' + tx(gn, [1, 1]) + ' and look at the babies', 'The recessive partner gives only ' + c + ', so it hides nothing.', 'It is ' + tx(gn, p), p[1] ? 'One baby with ' + G.ph[1][1] + ' is enough proof: it got ' + (/[hnf]/.test(c) ? 'an ' : 'a ') + c + ' from this parent.' : 'If it were ' + tx(gn, [0, 1]) + ', six in a row would be 1 chance in 64. So ' + tx(gn, p) + ' is very likely, not certain.');
+    await finish('A monster shows ' + D + ' (dominant). How do you find out if it is ' + L.text(tx(gn, [0, 0])) + ' or ' + L.text(tx(gn, [0, 1])) + '?', 'Breed it with ' + tx(gn, [1, 1]) + ' and look at the babies', 'The recessive partner gives only ' + c + ', so it hides nothing.', (p[1] ? 'It is ' : 'Almost surely ') + tx(gn, p), p[1] ? 'One baby with ' + G.ph[1][1] + ' is enough proof: it got ' + (/[hnf]/.test(c) ? 'an ' : 'a ') + c + ' from this parent.' : 'If it were ' + tx(gn, [0, 1]) + ', six in a row would be 1 chance in 64. So we are nearly sure, not certain.');
   }
+  var twoOld = '';
   async function twoRound() {
-    var gs = r.sample(['horns', 'tail', 'wings', 'spots', 'colour'], 2); if (gs.indexOf('colour') < 0 && r.chance(.6)) gs[0] = 'colour'; var cr = [[[0, 1], [0, 1]], [[0, 1], [1, 1]], [[0, 1], [0, 1]]], c = r.sample(cr, 2), ph, k; if (c[0][1][0] + c[1][1][0] === 2) c[0] = cr[0];
+    var gs; do { gs = r.sample(['horns', 'tail', 'wings', 'spots', 'colour'], 2); if (gs.indexOf('colour') < 0 && r.chance(.6)) gs[0] = 'colour'; } while (gs.slice().sort().join() === twoOld); twoOld = gs.slice().sort().join(); var cr = [[[0, 1], [0, 1]], [[0, 1], [1, 1]], [[0, 1], [0, 1]]], c = r.sample(cr, 2), ph, k; if (c[0][1][0] + c[1][1][0] === 2) c[0] = cr[0];
     ph = gs.map(function (x, i) { return c[i][1][0] ? r.int(0, 1) : r.chance(.75) ? 0 : 1; }); breed.x = {}; if (gs.indexOf('colour') >= 0) breed.col = '#D9D3C7'; k = gs.map(function (x, i) { return count(x, c[i][0], c[i][1], ph[i]); });
     var nm = gs.map(function (x, i) { return GENES[x].ph[ph[i]]; }), txt = nm[0][1] + ' <b>and</b> ' + nm[1][1], ac = r.shuffle([0, 1, 2, 3, 4]); order('I want babies with <b>' + nm[0][1] + '</b> <i>and</i> <b>' + nm[1][1] + '</b>. How many can I expect?');
     show(pens, 0); show(key, 0); show(low, 0); show(board, 1); board.classList.add('two');

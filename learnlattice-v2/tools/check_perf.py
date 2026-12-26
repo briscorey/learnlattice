@@ -107,6 +107,9 @@ BUDGETS = {
     "worksheet": dict(html=108 * KB, css=440 * KB, js=116 * KB, critical=0),
     "eal":       dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=34 * KB),
     "games":     dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=31 * KB),
+    # Dec 2026, the games suite: a game is one app-like script (engine 43 KB + its own file, most 45-90 KB with all its drawings,
+    # about a third of that gzipped). Nothing else on the page is heavy.
+    "game":      dict(html=300 * KB, css=450 * KB, js=236 * KB, critical=51 * KB),
     "other":     dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=0),
     # owner-only review pages (/review/, noindex): they list every page awaiting the owner's check, so they grow
     # with the review backlog, never reach visitors from search and are not linked from the menus. Dec 2026: the
@@ -188,6 +191,8 @@ def load_allow():
 
 
 def page_type(rel, html):
+    if re.search(r'<div class="llg" data-game="', html):  # a page that plays one of the games (layouts/games/single.html, resources/llgame.html)
+        return "game"
     m = re.search(r'<style data-critical="([a-z-]+)"', html)
     if m:
         return m.group(1)

@@ -97,7 +97,7 @@ var FIRST = {
 function predict(r, lv, n) {
   var f = r.pick(FIRST[lv][n < 2 ? 0 : n < 5 ? 1 : 2]), o = f[0].split(''), c = o.map(function (_, i) { return (f[1] || []).indexOf(i) >= 0; });
   for (var i = 0; i < 4000; i++) {
-    var x = {n: o.concat(1).map(function () { return r.int(2, 12); }), o: o, c: c, b: f[2] == null ? null : f[2], g: f[3] == null ? null : f[3]}, v = run(tokens(x)), a = x.n.slice(), l2r = a.slice(1).reduce(function (s, y, j) { return calc(s, o[j], y); }, a[0]);
+    var x = {n: o.concat(1).map(function (_, j) { return !j && o[0] === '-' ? r.int(10, 40) : r.int(2, 12); }), o: o, c: c, b: f[2] == null ? null : f[2], g: f[3] == null ? null : f[3]}, v = run(tokens(x)), a = x.n.slice(), l2r = a.slice(1).reduce(function (s, y, j) { return calc(s, o[j], y); }, a[0]);
     if (v.bad || v.steps.neg || v.v < 2 || v.v > 120 || (x.b != null || x.g != null) && Math.max.apply(0, v.steps.map(function (s) { return +s.split('= ')[1]; })) > 144 || v.steps.slice(0, -1).some(function (s) { return +s.split('= ')[1] < 2; })) continue;
     if (/^(-\+|\/\*)$/.test(f[0]) ? calc(a[0], o[0], calc(a[1], o[1], a[2])) === v.v || a[1] === a[2] : l2r === v.v) continue; if (x.b != null && x.n[x.b] > 7) continue; return {x: x, v: v.v, steps: v.steps};
   }
@@ -132,7 +132,7 @@ function clamp(side) { var p = side === '(' ? 'M19 6Q5 30 5 50t14 44' : 'M5 6q14
 
 /* ── the game ── */
 function start(g) {
-  var wide = g.wide, lv = g.level, n = 0, bad = [], busy = true, e, R, mode = null, sel = null, miss = 0, hints = 0, live = null, book = [], lit = '', hot = [], tint = ['#F8BBD6', '#A9D3F5', '#FFE07A', '#B4E3C1'];
+  var wide = g.wide, lv = g.level, n = 0, bad = [], seen = {}, busy = true, e, R, mode = null, sel = null, miss = 0, hints = 0, live = null, book = [], lit = '', hot = [], tint = ['#F8BBD6', '#A9D3F5', '#FFE07A', '#B4E3C1'];
   var bg = g.svg(room(g.W, g.H, wide)), made = []; var bs = g.div('nf-smith', '', wide ? 66 : 172, wide ? 424 : 556, wide ? 132 : 76),
     goal = g.div('nf-goal', '', wide ? 36 : 6, wide ? 14 : 6, wide ? 172 : 104), lamps = g.div('nf-lamps', '', wide ? 306 : 116, wide ? 58 : 8, wide ? 530 : 298, wide ? 66 : 80), rail = g.div('nf-rail', '', wide ? 264 : 10, wide ? 142 : 112, wide ? 608 : 400, wide ? 118 : 84),
     tools = g.div('nf-tools', '', wide ? 306 : 10, wide ? 290 : 216, wide ? 530 : 400, wide ? 68 : 58), pad = g.div('nf-book', '', wide ? 908 : 8, wide ? 20 : 290, wide ? 274 : 404, wide ? 440 : 136), tray = g.div('nf-tray', '', wide ? 290 : 8, wide ? 386 : 434, wide ? 552 : 404, wide ? 100 : 66), keys = g.div('nf-keys', '', wide ? 290 : 8, wide ? 522 : 508, wide ? 552 : 404, 60),
@@ -144,17 +144,17 @@ function start(g) {
   function draw() {
     var P = e.P, t = live || tokens(now());
     goal.innerHTML = P ? '<span>What goes</span><b class="q">first?</b>' : '<span>Make</span><b>' + e.T + '</b>';
-    var L4 = [['b', '( )', 'clamps'], ['p', '3²', 'powers'], ['m', '× ÷', 'left first'], ['a', '+ ' + M, 'left first']].filter(function (x) { return lv === 'gold' || x[0] !== 'p' && (lv === 'silver' || x[0] !== 'b'); });
+    var L4 = [['b', '( )', 'brackets'], ['p', '3²', 'powers'], ['m', '× ÷', 'left first'], ['a', '+ ' + M, 'left first']].filter(function (x) { return lv === 'gold' || x[0] !== 'p' && (lv === 'silver' || x[0] !== 'b'); });
     lamps.innerHTML = L4.map(function (x, i) { return '<div class="' + (lit === x[0] ? 'on' : '') + '"><em>' + (i + 1) + '</em><b>' + x[1] + '</b><small>' + x[2] + '</small></div>'; }).join('');
     var room4 = t.length > 8; rail.className = 'nf-rail' + (mode ? ' m' + mode : '') + (P ? ' ask' : '') + (room4 ? ' tight' : '') + (busy ? ' busy' : '');
     rail.innerHTML = t.map(function (z, i) {
       var h = hot.indexOf(i) >= 0 ? ' hot' : '';
       if (z.k === 'n') z.par = i > 0; if (e.bolt && !live && z.id === 0) return bar({v: z.v, col: '#C6D0D9'}, '', 'bolt', 'span'); if (e.bolt && !live && z.j === 0 && mode !== 'cl') return '<span class="nf-op bolt">' + SIGN[z.v] + '</span>'; if (z.k === 'n') return live || P ? bar(z, z.sq && P && !busy ? 'data-tap="' + i + '" aria-label="' + z.v + ' squared"' : 'tabindex="-1"', h + (z.fresh ? ' fresh' : '') + (z.sq && P ? ' can' : ''), z.sq && P ? '' : 'span') : z.v == null ? '<span class="nf-slot" data-slot="' + z.id + '"></span>' : bar({v: z.v, sq: z.sq, col: tint[R.b[z.id]]}, 'data-back="' + z.id + '" data-slot="' + z.id + '" aria-label="' + z.v + (z.sq ? ' squared' : '') + ' on the rail"', '');
       if (z.k === 'o') return '<button type="button" class="nf-op' + (z.v ? '' : ' none') + (!P && sel === z.j ? ' sel' : '') + h + '" ' + (P ? 'data-tap="' + i + '"' : 'data-op="' + z.j + '"') + ' aria-label="' + (z.v ? DO[z.v] : 'empty operation') + '">' + (z.v ? SIGN[z.v] : '') + '</button>';
-      return '<button type="button" class="nf-cl' + h + '" ' + (P ? z.sq ? 'data-tap="' + i + '"' : 'tabindex="-1"' : 'data-cl="' + i + '"') + ' aria-label="clamp">' + clamp(z.k) + (z.sq ? '<i>2</i>' : '') + '</button>';
+      return '<button type="button" class="nf-cl' + h + '" ' + (P ? z.sq ? 'data-tap="' + i + '"' : 'tabindex="-1"' : 'data-cl="' + i + '"') + ' aria-label="bracket">' + clamp(z.k) + (z.sq ? '<i>2</i>' : '') + '</button>';
     }).join('');
     var S = e.spec || {};
-    tools.innerHTML = P ? '<p>Tap what goes next.</p>' : S.ops.split('').map(function (o) { return '<button type="button" class="nf-tool" data-tool="' + o + '" aria-label="' + DO[o] + '">' + SIGN[o] + '</button>'; }).join('') + (S.cl ? '<button type="button" class="nf-tool y" data-mode="cl" aria-pressed="' + (mode === 'cl') + '" aria-label="Clamp, brackets">( )</button>' : '') + (S.sq ? '<button type="button" class="nf-tool r" data-mode="sq" aria-pressed="' + (mode === 'sq') + '" aria-label="Power stamp, squared"><span>□<sup>2</sup></span></button>' : '');
+    tools.innerHTML = P ? '<p>Tap what goes next.</p>' : S.ops.split('').map(function (o) { return '<button type="button" class="nf-tool" data-tool="' + o + '" aria-label="' + DO[o] + '">' + SIGN[o] + '</button>'; }).join('') + (S.cl ? '<button type="button" class="nf-tool y" data-mode="cl" aria-pressed="' + (mode === 'cl') + '" aria-label="Brackets">( )</button>' : '') + (S.sq ? '<button type="button" class="nf-tool r" data-mode="sq" aria-pressed="' + (mode === 'sq') + '" aria-label="Power stamp, squared"><span>□<sup>2</sup></span></button>' : '');
     tray.innerHTML = P ? '<svg viewBox="-150 -72 300 74" height="100%"><g ' + LN + '4.5"><path d="M-52-66h84q30 0 42 16-24 12-44 12l-8 20h22V0h-88v-18h22l-6-20q-34-2-48-28z" fill="#8C9BAA"/><path d="M-34-56h70" stroke="#fff"/><path d="M-140 0l8-26h40l8 26zM88 0l8-26h40l8 26z" fill="#FFC36B"/><path d="M-122-26l8-24h26" fill="none"/></g></svg>' : e.nums.map(function (v, i) { return R.b.indexOf(i) >= 0 ? '<span class="nf-gap"></span>' : bar({v: v, col: tint[i]}, 'data-bar="' + i + '"'); }).join('');
     keys.innerHTML = P ? '' : '<button type="button" class="llg-key" data-a="hint">Hint</button><button type="button" class="llg-key" data-a="clear">Clear</button><button type="button" class="llg-key llg-key--main" data-a="strike"' + (full() && !busy ? '' : ' disabled') + '>Start the machine</button>';
     pad.innerHTML = '<h3>' + (P ? 'Step by step' : 'Machine steps') + '</h3>' + (book.length ? '<ol>' + book.map(function (b, i) { return '<li' + (i === book.length - 1 ? ' class="new"' : '') + '><b>' + (i ? '= ' : '') + b[0] + '</b>' + (b[1] ? '<small>' + b[1] + '</small>' : '') + '</li>'; }).join('') + '</ol>' : '<p>' + (P ? '' : 'Use every bar once.') + '</p>'); pad.scrollTop = 999;
@@ -177,7 +177,7 @@ function start(g) {
   function swap(a, b) { var t = R.b[a]; R.b[a] = R.b[b]; R.b[b] = t; changed(); }
   function setOp(o, j) { if (j == null) j = sel != null ? sel : R.o.indexOf(null); if (j < 0) { g.say('Tap an operation on the rail first. Then choose a new one.'); return false; } R.o[j] = o; sel = null; mode = null; changed('tick'); return true; }
   function fixStamp() { if (R.st && R.st.g != null && !(R.c[R.st.g - 1] && !R.c[R.st.g])) R.st = null; }
-  function tell() { g.say(e.P ? 'What does the machine do ' + (book.length > 1 ? 'next' : 'first') + '? Tap it.' : mode === 'cl' ? 'Tap an operation on the rail to put clamps around it.' : mode === 'sq' ? 'Tap a bar or a clamp on the rail to square it.' : e.bolt && !book.length && !full() ? '<b>' + e.bolt.v + ' ' + SIGN[e.bolt.o] + '</b> is bolted on. Use the other bars to make ' + e.T + '.' : 'Use all ' + e.nums.length + ' bars to make ' + e.T + '.'); }
+  function tell() { g.say(e.P ? 'What does the machine do ' + (book.length > 1 ? 'next' : 'first') + '? Tap it.' : mode === 'cl' ? 'Tap an operation on the rail to put brackets around it.' : mode === 'sq' ? 'Tap a bar or a bracket on the rail to square it.' : e.bolt && !book.length && !full() ? '<b>' + e.bolt.v + ' ' + SIGN[e.bolt.o] + '</b> is bolted on. Use the other bars to make ' + e.T + '.' : 'Use all ' + e.nums.length + ' bars to make ' + e.T + '.'); }
   g.on(g.el, 'click', function (ev) {
     var b = ev.target.closest('button'); if (!b || b.disabled || busy || g.paused || Date.now() - dragged < 60) return; var d = b.dataset;
     if (d.tap) return answer(+d.tap); if (e.P) return;
@@ -205,7 +205,7 @@ function start(g) {
     await tween(90, function (t) { ham.setAttribute('transform', 'translate(' + p.x + ' ' + (y0 - 34 + (y1 - y0 + 34) * t * t) + ') rotate(' + -9 * (1 - t) + ')'); }); g.sfx('bump'); g.burst(p.x, p.y, 9);
   }
   function why(t, s) {
-    if (s.inB) return 'Inside the clamps first'; if (s.kind === 'pow') return 'Powers before × ÷ + ' + M; var ops = t.filter(function (z) { return z.k === 'o'; });
+    if (s.inB) return 'Inside the brackets first'; if (s.kind === 'pow') return 'Powers before × ÷ + ' + M; var ops = t.filter(function (z) { return z.k === 'o'; });
     if (ops.length === 1) return 'Only one step left'; var sameRank = ops.filter(function (z) { return rank(z.v) === rank(t[s.at].v); }).length; return s.kind === 'md' ? sameRank < ops.length ? SIGN[t[s.at].v] + ' goes before + and ' + M : '× and ÷: left to right' : '+ and ' + M + ': left to right';
   }
   async function forge(s) { // do one step of `live`, visibly
@@ -225,11 +225,11 @@ function start(g) {
       var mine = shape(x), other = e.ways.filter(function (w) { return shape(w) !== mine; }).slice(0, 3);
       await g.feedback({ok: true, title: write(tokens(x)) + ' = ' + e.T, why: 'First ' + first + '.', show: other.length ? 'Other ways: ' + other.map(function (w) { return '<b class="nf-w">' + write(tokens(w)) + '</b>'; }).join(' or ') : e.ways.hid ? 'There is another way, but it goes below 0 on the way. Can you find it?' : 'With these bars and tools, all the other ways only swap numbers round.', next: n === ROUNDS - 1 ? 'Finish' : 'Next bar'}); n++; return next();
     }
-    miss++; g.no(); mood('sad'); var T = r.bad === 'zero' ? ['The machine stopped: you cannot divide by 0.', 'The clamps made 0. No number of zeros can fill a bar.'] : r.bad ? [r.txt + ' is not a whole number.', 'This forge makes whole bars only. Choose a number that divides exactly.'] : ['It made ' + L.num(v) + '. The target is ' + e.T + '.', slip(x, v, first)];
+    miss++; g.no(); mood('sad'); var T = r.bad === 'zero' ? ['The machine stopped: you cannot divide by 0.', 'The brackets made 0. No number of zeros can fill a bar.'] : r.bad ? [r.txt + ' is not a whole number.', 'This forge makes whole bars only. Choose a number that divides exactly.'] : ['It made ' + L.num(v) + '. The target is ' + e.T + '.', slip(x, v, first)];
     await g.feedback({ok: false, title: T[0], why: T[1], show: miss > 2 && hints < 1 ? 'Stuck? The Hint button shows one step.' : '', next: 'Change it'}); live = null; busy = false; mood('happy'); draw(); tell();
   }
   function slip(x, v, first) {
-    var T = e.T, cl = x.c.some(Boolean), pw = x.b != null || x.g != null, i = -1, l2r = x.n.reduce(function (s, y, j) { return j ? calc(s, x.o[j - 1], y) : y; }, 0), can = e.spec.cl ? ' Clamps can change what goes first.' : ' Try another order.';
+    var T = e.T, cl = x.c.some(Boolean), pw = x.b != null || x.g != null, i = -1, l2r = x.n.reduce(function (s, y, j) { return j ? calc(s, x.o[j - 1], y) : y; }, 0), can = e.spec.cl ? ' Brackets can change what goes first.' : ' Try another order.';
     if (!cl && !pw && l2r === T) return 'Left to right gives ' + T + ', but the machine did <b>' + first + '</b> first. × and ÷ go before + and ' + M + '.' + can;
     if (!cl && !pw) { x.o.forEach(function (o, j) { if ((o === '-' && x.o[j + 1] === '+' || o === '/' && x.o[j + 1] === '*')) { var y = {n: x.n, o: x.o, c: x.o.map(function (_, q) { return q === j + 1; })}; if (value(y) === T) i = j; } }); if (i >= 0) return SIGN[x.o[i]] + ' and ' + SIGN[x.o[i + 1]] + ' are equal partners, so the machine goes left to right.' + can; }
     if (x.b != null) { var d = {n: x.n.slice(), o: x.o, c: x.c}; d.n[x.b] *= 2; if (value(d) === T) return x.n[x.b] + '² means ' + x.n[x.b] + ' × ' + x.n[x.b] + ', not ' + x.n[x.b] + ' × 2.'; }
@@ -247,7 +247,7 @@ function start(g) {
       mood('glad'); pile(e.v); var c = mid(rail.firstChild); g.ok(c.x, c.y, '= ' + e.v); await g.feedback({ok: true, title: write(tokens(e.x)) + ' = ' + e.v, why: 'First ' + e.steps[0] + (e.steps.length > 1 ? ', then ' + e.steps.slice(1).join(', then ') : '') + '.', next: 'Next bar'}); n++; return next();
     }
     miss++; hot = t[i].k !== 'o' ? [i] : [i - 1, i, i + 1].filter(function (q) { return t[q] && t[q].k !== '(' && t[q].k !== ')'; }); draw(); g.no(); mood('sad'); await g.wait(500);
-    var a = t[i], good = t[s.at], G = s.kind === 'pow' ? 'the power' : SIGN[good.v], A = a.k === 'o' ? SIGN[a.v] : 'the power', w = s.inB && (a.k === ')' || !inB(t, i)) ? 'Clamps go first. Work out what is inside them before anything else.' : s.kind === 'pow' ? 'A power goes before ×, ÷, + and ' + M + '.' : a.k === 'o' && rank(a.v) === rank(good.v) ? A + ' and ' + G + ' are equal partners, so start from the left.' : G + ' goes before ' + A + ', even when ' + A + ' comes first in the line.', f = force(t, i);
+    var a = t[i], good = t[s.at], G = s.kind === 'pow' ? 'the power' : SIGN[good.v], A = a.k === 'o' ? SIGN[a.v] : 'the power', w = s.inB && (a.k === ')' || !inB(t, i)) ? 'Brackets go first. Work out what is inside them before anything else.' : s.kind === 'pow' ? 'A power goes before ×, ÷, + and ' + M + '.' : a.k === 'o' && rank(a.v) === rank(good.v) ? A + ' and ' + G + ' are equal partners, so start from the left.' : G + ' goes before ' + A + ', even when ' + A + ' comes first in the line.', f = force(t, i);
     await g.feedback({ok: false, title: 'Not ' + A + ' yet.', why: w + (f ? ' ' + f : ''), next: 'Choose again'}); hot = []; busy = false; mood('happy'); draw(); tell();
   }
   function force(t, i) { // the wrong answer you would get by doing step i now
@@ -258,7 +258,8 @@ function start(g) {
   function next() {
     if (n >= ROUNDS) return g.end({line: 'The forge is full of new bars: ' + (ROUNDS - bad.length) + ' of ' + ROUNDS + ' right first time.', pic: '<svg viewBox="-20 -20 160 150">' + smith('glad') + '<g transform="translate(92 96)">' + '<path d="M-26-14h52l8 26h-68z" fill="#FFC36B" ' + LN + '4"/></g></svg>'});
     var p = PLAN[lv][n]; miss = hints = 0; mode = sel = null; lit = ''; hot = []; book = []; live = null; g.dots(n, ROUNDS, bad); mood('happy');
-    if (p === 'P') { e = predict(g.rng, lv, n); e.P = true; live = tokens(e.x); book = [[write(live), '']]; } else { e = build(g.rng, p); R = blank(); }
+    var q, i = 0; do { e = p === 'P' ? predict(g.rng, lv, n) : build(g.rng, p); q = e.x ? write(tokens(e.x)) : e.T + ':' + e.nums.slice().sort(); } while (seen[q] && ++i < 9); seen[q] = 1;
+    if (p === 'P') { e.P = true; live = tokens(e.x); book = [[write(live), '']]; } else R = blank();
     busy = false; draw(); tell();
   }
   g.bot = function (wrong) {
@@ -285,7 +286,7 @@ L.game({
   id: 'number-forge', name: 'Number Forge', topic: 'Order of operations', grades: '6 to 9', time: '10 min', tone: 'orange',
   goal: 'Build a calculation from metal bars to make the target. Then the machine works it out, one glowing step at a time.',
   how: ['Put every bar on the rail. Add an operation between them.', 'Start the machine and watch what goes first.', 'Not the target? Change one thing and try again.'],
-  levels: {bronze: '× ÷ before + ' + M, silver: 'With brackets', gold: 'Brackets and powers'}, keys: 'Type + ' + M + ' * / to add an operation, ( for clamps, Backspace to take a bar back, Enter to start.',
+  levels: {bronze: '× ÷ before + ' + M, silver: 'With brackets', gold: 'Brackets and powers'}, keys: 'Type + ' + M + ' * / to add an operation, ( for brackets, Backspace to take a bar back, Enter to start.',
   sky: '#8A5FA8', cover: function (L) {
     var b = function (x, y, t, c, w) { return '<g transform="translate(' + x + ' ' + y + ')"><rect x="-' + w / 2 + '" y="-36" width="' + w + '" height="72" rx="12" fill="' + c + '" ' + LN + '5"/><path d="M' + (-w / 2 + 12) + ' -23h' + (w - 24) + '" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/><text y="17" font-size="46" font-weight="700" text-anchor="middle" font-family="Fraunces,serif" fill="#1F2A2E">' + t + '</text></g>'; }, o = function (x, y, t) { return '<circle cx="' + x + '" cy="' + y + '" r="25" fill="#fff" ' + LN + '4"/><text x="' + x + '" y="' + (y + 13) + '" font-size="38" font-weight="700" text-anchor="middle" fill="#1F2A2E">' + t + '</text>'; };
     return '<svg viewBox="0 0 500 460" preserveAspectRatio="xMidYMid slice"><rect width="500" height="460" fill="#8A5FA8"/>' + [[20, 20], [210, 36], [390, 14], [96, 80], [300, 92], [440, 72], [10, 140], [380, 150]].map(function (p, i) { return '<rect x="' + p[0] + '" y="' + p[1] + '" width="84" height="32" rx="8" fill="' + (i % 2 ? '#9A70B8' : '#7C5299') + '"/>'; }).join('') + '<circle cx="250" cy="180" r="200" fill="#FFB13D" opacity=".3"/><g ' + LN + '5"><path d="M96 400V170q0-130 154-130t154 130v230z" fill="#C75F56"/><path d="M136 400V190q0-100 114-100t114 100v210z" fill="#4A2A4E"/></g><g transform="translate(250 300) scale(1.35)">' + flames(72) + '</g><path d="M-10 376h520v100H-10z" fill="#D9945A" ' + LN + '5"/><path d="M14 270h472v92H14z" fill="#35304F" ' + LN + '5"/><path d="M30 350h440" stroke="#F6904F" stroke-width="7" stroke-linecap="round"/><circle cx="348" cy="312" r="86" fill="#FFB13D" opacity=".5"/>' + b(80, 312, '2', '#A9D3F5', 78) + o(158, 312, '+') + b(238, 312, '3', '#FFC04D', 78) + o(318, 312, '×') + b(398, 312, '4', '#FFC04D', 78) + '<g transform="translate(318 262) rotate(-14)"><path d="M0-60v-92" stroke="' + INK + '" stroke-width="24" stroke-linecap="round"/><path d="M0-60v-92" stroke="#D98A4B" stroke-width="14" stroke-linecap="round"/><path d="M-54-62h108v44q0 14-14 14h-80q-14 0-14-14z" fill="#C6D0D9" ' + LN + '5"/><path d="M-40-48h46" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g><g transform="translate(36 362) scale(.78)">' + smith('glad') + '</g>' + gear(440, 420, 34, '#FFD84F') + '</svg>';

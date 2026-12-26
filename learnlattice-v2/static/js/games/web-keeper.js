@@ -64,7 +64,7 @@ function art(k) {
   }).join('');
 }
 var NM = {alg: 'tiny algae', weed: 'pondweed', flea: 'water fleas', snail: 'pond snails', larva: 'dragonfly larvae', stick: 'sticklebacks', tduck: 'tufted ducks', heron: 'herons', bact: 'bacteria', fungi: 'fungi', grass: 'grass', acacia: 'acacia trees', zebra: 'zebras', impala: 'impalas', giraffe: 'giraffes', lion: 'lions', cheetah: 'cheetahs', sweed: 'seaweed', zoo: 'zooplankton', damsel: 'damselfish', parrot: 'parrotfish', urchin: 'sea urchins', trigger: 'triggerfish', shark: 'reef sharks', oak: 'oak trees', bramble: 'brambles', cat: 'caterpillars', mouse: 'wood mice', tit: 'blue tits', hawk: 'sparrowhawks', owl: 'tawny owls', fox: 'foxes', cope: 'copepods', bow: 'bowhead whales', cod: 'Arctic cod', seal: 'ringed seals', beluga: 'beluga whales', bear: 'polar bears', orca: 'orcas', rice: 'rice', hopper: 'planthoppers', asnail: 'apple snails', rat: 'rats', spider: 'spiders', frog: 'frogs', duck: 'ducks', snake: 'snakes', dgrass: 'desert grass', cactus: 'cacti', ants: 'harvester ants', krat: 'kangaroo rats', jack: 'jackrabbits', lizard: 'horned lizards', rattle: 'rattlesnakes', rthawk: 'red-tailed hawks'},
-  PART = {oak: {cat: 'the leaves of oak trees', mouse: 'acorns from oak trees'}, bramble: {all: 'berries from brambles'}, acacia: {all: 'the leaves of acacia trees'}, dgrass: {ants: 'the seeds of desert grass', krat: 'the seeds of desert grass'}},
+  PART = {oak: {cat: 'the leaves of oak trees', mouse: 'acorns from oak trees'}, bramble: {all: 'the berries and seeds of brambles'}, acacia: {all: 'the leaves of acacia trees'}, dgrass: {ants: 'the seeds of desert grass', krat: 'the seeds of desert grass'}},
   MASS = {weed: 1, grass: 1, sweed: 1, rice: 1, dgrass: 1}, PLANT = {alg: 1, weed: 1, grass: 1, acacia: 1, sweed: 1, oak: 1, bramble: 1, rice: 1, dgrass: 1, cactus: 1}, DEC = {bact: 1, fungi: 1}, TREE = {oak: 1, acacia: 1}; // a tree lives so long that its number stays the same here
 /* every feeding link is true for the real species. s: key x y (0 to 1). c: bronze chain, cx: one more. d: decomposer x y eats what. cut: silver leaves one of these sets out. e: [who, -1 or 1, icon, text, visitor] */
 var HB = [
@@ -72,7 +72,7 @@ var HB = [
     e: [['stick', -1, 'v', 'A disease kills most of the sticklebacks.'], ['flea', -1, 'd', 'Garden spray washes in. It kills most of the water fleas.'], ['snail', -1, 'v', 'A parasite kills most of the pond snails.'], ['heron', 1, 'h', 'Herons nest close by. Many more come here to feed.'], ['weed', -1, 'n', 'People pull out most of the pondweed.']]},
   {t: 'The savanna', s: 'grass .46 1,acacia .92 .97,impala .24 .55,zebra .64 .56,giraffe .97 .36,cheetah .06 .06,lion .5 .02', l: 'grass>impala,grass>zebra,acacia>impala,acacia>giraffe,impala>cheetah,impala>lion,zebra>lion,giraffe>lion', c: 'grass,zebra,lion', cx: 'impala,cheetah', d: 'fungi .14 1 grass', cut: ['', 'giraffe'],
     e: [['impala', -1, 'v', 'A disease kills most of the impalas.'], ['lion', -1, 'n', 'Poachers kill most of the lions.'], ['cheetah', 1, 'h', 'A good year. Many cheetah cubs live and grow up.'], ['grass', -1, 's', 'No rain for months. Most of the grass dies.'], ['impala', -1, 'x', 'Leopards move in. They kill most of the impalas.', 'leopard']]},
-  {t: 'The coral reef', s: 'alg .06 1,sweed .64 1,zoo .28 .68,damsel .08 .34,parrot .52 .5,urchin .9 .74,trigger .94 .28,shark .5 .02', l: 'alg>zoo,zoo>damsel,sweed>parrot,sweed>urchin,urchin>trigger,parrot>shark,damsel>shark,trigger>shark', c: 'alg,zoo,damsel,shark', cx: '', d: 'bact .4 1 alg', cut: ['trigger', 'zoo,alg'],
+  {t: 'The coral reef', s: 'alg .06 1,sweed .64 1,zoo .28 .68,damsel .08 .34,parrot .52 .5,urchin .9 .74,trigger .94 .28,shark .5 .02', l: 'alg>zoo,zoo>damsel,sweed>parrot,sweed>urchin,urchin>trigger,parrot>shark,damsel>shark,trigger>shark', c: 'alg,zoo,damsel,shark', cx: '', d: 'bact .4 1 alg', cut: ['trigger', 'parrot'],
     e: [['trigger', -1, 'n', 'Fishing boats catch most of the triggerfish.'], ['parrot', -1, 'n', 'Fishing boats catch most of the parrotfish.'], ['urchin', -1, 'v', 'A disease kills most of the sea urchins.'], ['shark', -1, 'n', 'Too much fishing. Most of the reef sharks are gone.'], ['damsel', -1, 'x', 'Groupers move in. They eat most of the damselfish.', 'grouper']]},
   {t: 'The forest', s: 'oak .3 1,bramble .84 1,cat .08 .66,mouse .56 .62,tit .24 .28,hawk .44 0,owl .73 .08,fox .96 .4', l: 'oak>cat,oak>mouse,bramble>mouse,cat>tit,tit>hawk,mouse>owl,mouse>fox', c: 'oak,cat,tit,hawk', cx: 'mouse', d: 'fungi .62 1 oak', cut: ['owl', 'fox'],
     e: [['cat', -1, 'i', 'A late frost kills most of the caterpillars.'], ['mouse', -1, 'v', 'A disease kills most of the wood mice.'], ['owl', 1, 'h', 'People put up nest boxes. Many more tawny owls live here.'], ['tit', -1, 'v', 'A disease kills most of the blue tits.'], ['mouse', 1, 'h', 'A mild winter. Many more wood mice live to spring.']]},
@@ -100,9 +100,14 @@ function ways(ln, k, t) {
   for (m = 0; m <= n; m++) if (m !== k && m !== t && up(k, m) && up(m, t)) out.push({p: [k, m, t], s: up(k, m) * up(m, t), shared: up(k, m) === 1 && up(m, t) === -1});
   return out;
 }
+/* a two-step answer is only asked when no three-step way says the opposite, and never through a tree (tree numbers stay the same here) */
+function clash(sp, ln, k, w) {
+  if (w.p.length < 3) return false; if (TREE[sp[w.p[1]]]) return true; var t = w.p[2], up = function (a, b) { return ln.some(function (l) { return l[0] === a && l[1] === b; }) ? 1 : ln.some(function (l) { return l[0] === b && l[1] === a; }) ? -1 : 0; };
+  return sp.some(function (_, a) { return a !== k && a !== t && up(k, a) && sp.some(function (_, b) { var x = up(k, a), y = up(a, b), z = up(b, t); return b !== k && b !== t && b !== a && y && z && !(x > 0 && y < 0) && !(y > 0 && z < 0) && x * y * z !== w.s; }); });
+}
 function targets(sp, ln, k, dir) {
   var r = ripple(sp, ln, k, dir), i; for (i = 0; i < 900; i++) r.step(.05);
-  return sp.map(function (_, t) { var w = ways(ln, k, t), d = r.N[t] - 1; if (t === k || !w.length || w[0].shared || w.some(function (x) { return x.s !== w[0].s; }) || Math.abs(d) < .1 || (d > 0 ? 1 : -1) !== w[0].s * dir) return null; return {t: t, up: d > 0, path: w[0].p, d: d}; }).filter(Boolean);
+  return sp.map(function (_, t) { var w = ways(ln, k, t), d = r.N[t] - 1; if (t === k || !w.length || w[0].shared || w.some(function (x) { return x.s !== w[0].s; }) || clash(sp, ln, k, w[0]) || Math.abs(d) < .1 || (d > 0 ? 1 : -1) !== w[0].s * dir) return null; return {t: t, up: d > 0, path: w[0].p, d: d}; }).filter(Boolean);
 }
 function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 function pk(k, x, y, s, o) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"' + (o ? ' opacity="' + o + '"' : '') + ' stroke="#1F2A2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">' + art(k) + '</g>'; }
@@ -260,7 +265,7 @@ function start(g) {
     var i = firstBad >= 0 ? firstBad : g.rng.int(0, ln.length - 1), f = ln[i][0], e = ln[i][1]; done(!slips);
     g.log({ok: !slips, q: h.t + ': ' + eats2(f, e) + ' Which way does the arrow point?', a: cap(NM[sp[f]]) + ' → ' + NM[sp[e]], why: 'Arrows show where the energy goes: from the food to the eater.', skill: 'arrows'});
     old = 0; draw(); if (lv === 'gold') return alive();
-    var ks = lv === 'silver' ? [n % 2 ? 'top' : 'primary'] : n < 2 ? ['producer', 'consumer', 'decomposer'] : ['primary', 'secondary', 'top'], q = Promise.resolve(); slips = 0; firstBad = -1; var log = null;
+    var ks = lv === 'silver' ? [n % 2 && !/pond|rice/.test(h.t) ? 'top' : 'primary'] : n < 2 ? ['producer', 'consumer', 'decomposer'] : ['primary', 'secondary', 'top'], q = Promise.resolve(); slips = 0; firstBad = -1; var log = null;
     ks.forEach(function (k) { q = q.then(function () { return new Promise(function (r) { tag = {k: k, set: sp.map(function (_, i) { return i; }).filter(function (i) { return is(i, k); }), got: [], r: r}; phase = 'tag'; busy = false; panel('<h3>Name the job</h3><div class="wk-tag" style="background:' + TAGS[k][1] + '">' + TAGS[k][0] + '</div><p class="wk-big">' + TAGS[k][2] + '</p>'); tell(); draw(); }); }); });
     q.then(function () { var w = log = tag.miss || tag; done(!slips); g.log({ok: !slips, q: h.t + ': which living things are ' + (w.k === 'primary' || w.k === 'secondary' ? w.k + ' consumers' : w.k === 'top' ? 'top predators' : w.k + 's') + '?', a: cap(list(w.set.map(function (i) { return nm(i); }))), why: TAGS[w.k][2], skill: 'names'}); alive(); });
   }
@@ -335,7 +340,7 @@ function start(g) {
   }
   function endE() {
     var c = en.c, a = en.seq[0], z = en.seq[c.length - 1]; done(!en.slips);
-    g.log({ok: !en.slips, q: 'The ' + nm(c[a]) + ' ' + (MASS[sp[c[a]]] ? 'has ' : 'have ') + com(en.v[a]) + ' kJ. About 10% goes on at each step. About how much ' + (en.up ? 'reaches the ' + nm(c[z]) : (MASS[sp[c[z]]] ? 'was in the ' : 'was in the ') + nm(c[z])) + '?', a: com(en.v[z]) + ' kJ', why: (c.length - 1) + ' steps, so ' + (en.up ? 'divide' : 'multiply') + ' by 10 ' + (c.length === 4 ? 'three times.' : c.length === 3 ? 'twice.' : 'each time.'), skill: '10% energy'});
+    g.log({ok: !en.slips, q: 'The ' + nm(c[a]) + ' ' + (MASS[sp[c[a]]] ? 'has ' : 'have ') + com(en.v[a]) + ' kJ. About 10% goes on at each step. About how much ' + (en.up ? 'reaches the ' + nm(c[z]) : 'was in the ' + nm(c[z])) + '?', a: com(en.v[z]) + ' kJ', why: (c.length - 1) + ' steps, so ' + (en.up ? 'divide' : 'multiply') + ' by 10 ' + (c.length === 4 ? 'three times.' : c.length === 3 ? 'twice.' : 'each time.'), skill: '10% energy'});
     g.wait(700).then(function () { return g.feedback({ok: true, title: 'Little energy is left at the top.', why: 'About 90% is used to live and move, warms the surroundings, or leaves in waste. So a web has few top predators, and chains are short.', next: n === ROUNDS - 1 ? 'Finish' : 'Next habitat'}); }).then(over);
   }
 

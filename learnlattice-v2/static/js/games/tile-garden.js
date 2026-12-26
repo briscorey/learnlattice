@@ -222,14 +222,14 @@ function start(g) {
     if (e.t === 'cut') w = [['(' + X + ' ' + M + ' ' + b + ')' + SQ, 'That is a square, ' + X + ' ' + M + ' ' + b + ' on both sides. Your garden is longer on one side.', [[1, -b], [1, -b]]], ['(' + X + ' + ' + b * b + ')(' + X + ' ' + M + ' ' + b * b + ')', 'The sides change by ' + b + ', the side of the pond. ' + b * b + ' is the area of the pond.'], ['(' + X + ' + ' + b + ')' + SQ, 'That is ' + X + ' + ' + b + ' on both sides. One side got shorter by ' + b + '.', [[1, b], [1, b]]]];
     else if (mono(A)) {
       var all = A[0] ? A[0] * b : a * b;
-      w = [[out + '(' + poly(0, B[0], all === b ? b + (b < 0 ? -1 : 1) : all) + ')', 'Look inside the brackets: that is one row only. One row has ' + Math.abs(b) + ', not ' + Math.abs(all === b ? b + (b < 0 ? -1 : 1) : all) + '.', [A, [B[0], all === b ? b + 1 : all]]],
+      w = [[out + '(' + poly(0, B[0], all === b ? b + (b < 0 ? -1 : 1) : all) + ')', 'Look inside the brackets: that is one row only. One row has ' + Math.abs(b) + ', not ' + Math.abs(all === b ? b + (b < 0 ? -1 : 1) : all) + '.', [A, [B[0], all === b ? b + (b < 0 ? -1 : 1) : all]]],
         [out + '(' + side([B[0], -b]) + ')', b > 0 ? 'Minus means a part is covered. There are no red tiles here.' : 'The red tiles cover a part, so the side is shorter than ' + poly(0, B[0], 0) + '.', [A, [B[0], -b]]],
-        A[0] ? [Math.abs(b) + '(' + poly(0, B[0], A[0]).replace(/$/, '') + ')', 'One side is ' + out + ' long. Look at the tiles along that edge.'] : [a + X + '(' + side(B) + ')', 'The outside is the short edge: ' + a + ' small steps, not ' + a + X + '.', [[a, 0], B]]];
+        A[0] ? [Math.abs(b) + '(' + poly(0, B[0], A[0]).replace(/$/, '') + ')', 'One side is ' + out + ' long. Look at the tiles along that edge.'] : [a + X + '(' + side(B) + ')', 'Look at the edge on the left or the top: it is ' + a + ' small steps, not ' + a + X + '.', [[a, 0], B]]];
       if (A[0]) w[2][0] = b > 0 ? side(A) + ' + ' + poly(0, B[0], b) : side(A) + ' ' + M + ' ' + poly(0, B[0], -b), w[2][1] = 'That adds the two sides. The area is one side <b>times</b> the other.';
     } else {
       w = [['(' + side([1, a * b]) + ')(' + side([B[0], a + b]) + ')', 'Those are the numbers in ' + poly(e.a, e.m, e.c) + '. The sides are shorter: count the strips on each edge.', [[1, a * b], [B[0], a + b]]],
         ['(' + side([1, -a]) + ')(' + side([B[0], -b]) + ')', 'Minus would need red tiles. This garden has none.'], ['(' + side([1, a + 1]) + ')(' + side([B[0], b + (a === b ? 1 : 0)]) + ')', 'Count the small steps on each edge again. This would be bigger than your garden.', [[1, a + 1], [B[0], b + (a === b ? 1 : 0)]]]];
-      if (a !== b || B[0] > 1) w.push([poly(e.a, 0, 0) + ' + ' + poly(0, e.m, 0) + ' + ' + (e.c + 1), '']), w.pop();
+      if (B[0] > 1) w[0] = ['(' + side(A) + ')(' + side([B[0], e.m]) + ')', e.m + ' is all the strips together. They lie on two sides of the garden: ' + a * B[0] + ' and ' + b + '.', [A, [B[0], e.m]]];
     }
     var list = [{t: right, ok: 1}], got = {}; got[L.text(right)] = 1; w.forEach(function (o) { var k = L.text(o[0]); if (!got[k]) { got[k] = 1; list.push({t: o[0], why: o[1], r: o[2]}); } });
     opts = g.rng.shuffle(list); g.say('One full rectangle! Read its two sides.'); draw(); buttons();

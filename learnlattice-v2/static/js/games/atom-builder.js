@@ -1,6 +1,6 @@
 /* Atom Builder: a diner in space where customers order atoms. The player adds protons, neutrons and electrons; the shells fill
    2, 8, 8 and the nucleus shivers when the neutron number is wrong for a stable atom. First 20 elements only.
-   Data (common mass number, stable neutron numbers) checked by /tmp/games/atom-builder/check.js. */
+   A nucleus counts as stable when its neutron number is one of the stable isotopes of that element. */
 (function () {
 'use strict';
 var L = window.LLG, M = L.MINUS, INK = '#1F2A2E', ROUNDS = 8;
@@ -22,6 +22,7 @@ function word(c) { return c === 1 ? '1+' : c === -1 ? '1' + M : chg(c); }
 function cap(s) { return s[0].toUpperCase() + s.slice(1); }
 function an(s) { return (/^[aeiou]/.test(s) ? 'an ' : 'a ') + s; }
 function nuc(z, a) { return '<span class="ab-nuc"><span><i>' + a + '</i><i>' + z + '</i></span>' + EL[z].s + '</span>'; }
+function num(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
 function calm(z) { return EL[z].a - z; }
 
 /* an order: {p, n (null: any stable number), e, big, say, kind, from?: the atom on the bench at the start} */
@@ -73,14 +74,14 @@ function judge(o, p, n, e) {
   }
   if (e !== o.e) {
     if (o.c && e === o.p + o.c) return ['The charge is ' + word(c) + ', not ' + word(o.c) + '.', 'Electrons are negative. ' + (o.c > 0 ? 'Losing' : 'Gaining') + ' electrons makes an ion ' + (o.c > 0 ? 'positive.' : 'negative.')];
-    if (!o.c) return ['This atom has a charge of ' + word(c) + '.', 'No charge means equal numbers of protons and electrons. You have ' + p + ' protons and ' + e + ' electrons.'];
+    if (!o.c) return ['That is an ion. Its charge is ' + word(c) + '.', 'No charge means equal numbers of protons and electrons. You have ' + num(p, 'proton') + ' and ' + num(e, 'electron') + '.'];
     return ['The charge is ' + (c ? word(c) : '0') + ', not ' + word(o.c) + '.', 'Charge = protons − electrons. You have ' + p + ' − ' + e + '. Change the electrons only.'];
   }
   return null;
 }
 
 function start(g) {
-  var W = g.W, wide = g.wide, r = g.rng, n = 0, bad = [], o, P = 0, N = 0, E = 0, busy = true, awake, slips, tries, placing = false, lit = {}, held = null, plans = plan(r, g.level), who, flash = 0,
+  var W = g.W, wide = g.wide, r = g.rng, n = 0, bad = [], o, P = 0, N = 0, E = 0, busy = true, awake, slips, tries, placing = false, zoom = false, lit = {}, held = null, plans = plan(r, g.level), who, flash = 0,
     A = wide ? {x: 556, y: 236, r1: 86, st: 38, nu: 62, nr: 17, er: 12} : {x: 134, y: 214, r1: 45, st: 25, nu: 32, nr: 10, er: 8.5}, bar = wide ? 452 : 466, sh = 0, give = 0, giving = 0;
 
   /* space, and the diner counter */
@@ -95,23 +96,24 @@ function start(g) {
     send = g.div('ab-send', '<button type="button" class="llg-key" data-clear>Clear</button><button type="button" class="llg-key llg-key--main" data-send>Send it!</button>', wide ? 896 : 6, wide ? 488 : 580, wide ? 282 : 408, wide ? 88 : 52);
 
   function mood(m) { guest.innerHTML = g.creature(who, {mood: m}); }
-  /* the small periodic table: a lookup while you build, a puzzle when you place the atom */
+  /* the small periodic table: a lookup while you build, a puzzle when you place the atom. On a phone a tap makes it big first */
   function drawTable() {
-    g.el.classList.toggle('ab-placing', placing);
-    var w = wide ? 372 : 408, x = wide ? 806 : 6, y = placing ? (wide ? 18 : 340) : wide ? 208 : 333, H = placing ? (wide ? 428 : 232) : wide ? 232 : 132, s = '', top = placing ? (wide ? 62 : 38) : 0, pw = placing ? 26 : 0, h = (H - top) / 4, cw = (w - pw) / 8, z;
-    table.style.cssText = 'position:absolute;left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + H + 'px'; table.className = 'ab-tab' + (placing ? ' big' : '');
-    if (placing) { for (var k = 0; k < 8; k++) s += '<i class="ab-gn" style="left:' + (pw + k * cw) + 'px;width:' + cw + 'px">' + (k ? '' : '') + GN[k] + '</i>'; for (k = 0; k < 4; k++) s += '<i class="ab-pn" style="top:' + (top + k * h) + 'px;height:' + h + 'px">' + (k + 1) + '</i>'; if (wide) s += '<em>Groups across, periods down</em>'; }
+    var big = placing || zoom; g.el.classList.toggle('ab-placing', big);
+    var w = wide ? 372 : 408, x = wide ? 806 : 6, y = big ? (wide ? 18 : 340) : wide ? 208 : 333, H = big ? (wide ? 428 : 232) : wide ? 232 : 132, s = '', top = big ? (wide ? 62 : 38) : 0, pw = big ? 26 : 0, h = (H - top) / 4, cw = (w - pw) / 8, z;
+    table.style.cssText = 'position:absolute;left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + H + 'px'; table.className = 'ab-tab' + (big ? ' big' : '') + (zoom ? ' zoom' : '');
+    if (big) { for (var k = 0; k < 8; k++) s += '<i class="ab-gn" style="left:' + (pw + k * cw) + 'px;width:' + cw + 'px">' + GN[k] + '</i>'; for (k = 0; k < 4; k++) s += '<i class="ab-pn" style="top:' + (top + k * h) + 'px;height:' + h + 'px">' + (k + 1) + '</i>'; if (wide) s += '<em>Groups across, periods down</em>'; }
     for (z = 1; z < 21; z++) { var p = home(z), on = lit[z]; s += '<button type="button" class="ab-c' + (on ? ' on' : '') + '" data-z="' + z + '" style="left:' + (pw + p.col * cw + 1.5) + 'px;top:' + (top + p.row * h + 1.5) + 'px;width:' + (cw - 3) + 'px;height:' + (h - 3) + 'px;' + (on ? 'background:' + g.tones[GT[p.col]].wash : '') + '" aria-label="' + (placing && !on ? 'Group ' + GN[p.col] + ', period ' + (p.row + 1) : EL[z].name) + '">' + (placing && !on ? '' : '<small>' + z + '</small>' + EL[z].s) + '</button>'; }
+    if (zoom) s += '<button type="button" class="llg-key llg-key--main" data-back>Back to the atom</button>';
     table.innerHTML = s;
   }
   function drawRead() {
-    var x = EL[P], c = P - E, d = far(P, N), un = P && N + P && d, q = '<b>?</b>';
+    var x = EL[P], c = P - E, d = far(P, N), un = P + N > 0 && d > 0, q = '<b>?</b>';
     read.className = 'ab-read' + (awake ? '' : ' nap'); if (!awake) { read.innerHTML = '<div class="ab-el"><i>?</i><b>?</b><span>asleep</span></div><p class="ab-nap">Work it out yourself. The read-out wakes up when you send.</p>'; return; }
-    read.innerHTML = '<div class="ab-el" style="background:' + (P ? g.tones[GT[home(P).col]].wash : '#E8E4D8') + '"><i>' + (P || '') + '</i><b>' + (P ? x.s : '–') + (P && c ? '<sup>' + chg(c) + '</sup>' : '') + '</b><span>' + (P ? x.name : 'no element') + '</span></div><dl><div><dt>Atomic number</dt><dd>' + P + '</dd></div><div><dt>Mass number</dt><dd>' + (P + N) + '</dd></div><div><dt>Charge</dt><dd>' + word(c) + '</dd></div><div class="' + (un ? 'un' : '') + '"><dt>Nucleus</dt><dd>' + (!P && !N ? '–' : un ? 'unstable' : 'stable') + '</dd></div></dl>';
+    read.innerHTML = '<div class="ab-el" style="background:' + (P ? g.tones[GT[home(P).col]].wash : '#E8E4D8') + '"><i>' + (P || '') + '</i><b' + (P && c && (x.s + chg(c)).length > 3 ? ' class="sm"' : '') + '>' + (P ? x.s : '–') + (P && c ? '<sup>' + chg(c) + '</sup>' : '') + '</b><span>' + (P ? x.name : 'no element') + '</span></div><dl><div><dt>Atomic number</dt><dd>' + P + '</dd></div><div><dt>Mass number</dt><dd>' + (P + N) + '</dd></div><div><dt>Charge</dt><dd>' + word(c) + '</dd></div><div class="' + (un ? 'un' : '') + '"><dt>Nucleus</dt><dd>' + (!P && !N ? '–' : un ? 'unstable' : 'stable') + '</dd></div></dl>';
   }
   function say() {
     if (placing) return g.say('Find its place. Count shells and outer electrons.');
-    if (o.guide) return g.say(P !== o.p ? 'Atomic number ' + o.p + ': you need ' + o.p + ' protons.' : N !== o.n ? 'Mass number ' + o.a + ': add neutrons until the read-out says ' + o.a + '.' : E !== o.e ? 'No charge: give it as many electrons as protons.' : 'It matches the order. Send it!');
+    if (o.guide) return g.say(P !== o.p ? 'Atomic number ' + o.p + ': you need ' + o.p + ' protons.' : N !== o.n ? 'Mass number ' + o.a + (N < o.n ? ': add neutrons until the read-out says ' : ': take neutrons away until the read-out says ') + o.a + '.' : E !== o.e ? 'No charge: give it as many electrons as protons.' : 'It matches the order. Send it!');
     g.say(awake ? 'Build the order. Then send it.' : 'Build it without the read-out. Then send it.');
   }
   function sync() { [P, N, E].forEach(function (v, k) { var b = bins[k].querySelector('.ab-m b'); if (b.textContent !== String(v)) { b.textContent = v; } }); drawRead(); say(); slots(); }
@@ -152,21 +154,22 @@ function start(g) {
   });
 
   function change(k, d) {
-    if (busy || placing || g.paused) return; var v = k === 'p' ? P : k === 'n' ? N : E, top = k === 'n' ? 28 : 20;
+    if (busy || placing || g.paused) return; if (zoom) unzoom(); var v = k === 'p' ? P : k === 'n' ? N : E, top = k === 'n' ? 28 : 20;
     if (v + d < 0) return; if (v + d > top) { g.say(k === 'n' ? 'That is too many neutrons for these small atoms.' : 'This diner only makes the first 20 elements.'); g.sfx('bump'); return; }
     if (k === 'p') { P += d; if (awake && P) { flash = 1; if (!o.guide || P === o.p) g.float(A.x, A.y - A.nu - 16, cap(EL[P].name) + '!', '#FFF6D2'); } } else if (k === 'n') N += d; else E += d;
     g.sfx(d > 0 ? 'pop' : 'tick'); sync();
   }
+  function unzoom() { zoom = false; drawTable(); say(); }
   function serve() {
-    if (busy || placing || g.paused) return; busy = true; tries++; var w = judge(o, P, N, E), was = awake; awake = true; drawRead();
+    if (busy || placing || g.paused) return; if (zoom) unzoom(); busy = true; tries++; var w = judge(o, P, N, E), was = awake; awake = true; drawRead();
     if (w) { slips++; mood('sad'); g.no(); g.feedback({ok: false, title: w[0], why: w[1], next: 'Fix the atom'}).then(function () { mood('happy'); busy = false; say(); }); return; }
-    note.classList.add('done'); mood('glad'); g.ok(A.x, A.y, was ? 'Matched!' : 'You did it alone!'); score(slips === 0, o.q, (P + N ? cap(EL[P].name) + '-' + (P + N) : '') + ': ' + P + ' protons, ' + N + ' neutrons, ' + E + ' electrons', 'Neutrons = ' + (P + N) + ' − ' + P + '. ' + P + ' protons and ' + E + ' electrons: charge ' + word(P - E) + '.');
+    note.classList.add('done'); mood('glad'); g.ok(A.x, A.y, was ? 'Matched!' : 'You did it alone!'); score(slips === 0, o.q, (P + N ? cap(EL[P].name) + '-' + (P + N) : '') + ': ' + num(P, 'proton') + ', ' + num(N, 'neutron') + ', ' + num(E, 'electron'), 'Neutrons = ' + (P + N) + ' − ' + P + '. ' + num(P, 'proton') + ' and ' + num(E, 'electron') + ': charge ' + word(P - E) + '.');
     g.wait(900).then(function () { if (o.place && !lit[o.p]) { placing = true; slips = 0; drawTable(); say(); busy = false; } else deliver(); });
   }
   function score(ok, q, a, why) { if (!ok && bad.indexOf(n) < 0) bad.push(n); g.log({ok: ok, q: q, a: a, why: why, skill: o.kind}); }
   function put(z) {
     if (g.paused || busy) return; var t = home(z), h = home(o.p), nm = EL[o.p].name;
-    if (!placing) { g.say('<b>' + EL[z].s + '</b> is ' + EL[z].name + '. Atomic number ' + z + '.'); g.sfx('tick'); return; }
+    if (!placing) { if (!wide && !zoom) { zoom = true; drawTable(); } g.say('<b>' + EL[z].s + '</b> is ' + EL[z].name + '. Atomic number ' + z + '.'); g.sfx('tick'); return; }
     if (z !== o.p) {
       busy = true; slips++; g.no(); var ion = o.c ? 'Use the atom before it became an ion: ' + h.sh.join(', ') + '. ' : '';
       g.feedback({ok: false, title: 'Not in group ' + GN[t.col] + ', period ' + (t.row + 1) + '.', why: ion + (t.row !== h.row ? 'The period is the number of shells. ' + cap(nm) + ' has ' + h.sh.length + '. ' : '') + (o.p === 2 ? 'Helium is special. Its only shell is full, so it sits with the noble gases in group 18.' : t.col !== h.col ? 'It has ' + h.out + ' outer electron' + (h.out > 1 ? 's' : '') + (h.col > 1 ? ', so the group number ends in ' + h.out + '.' : ', so it is in group ' + h.out + '.') : ''), next: 'Try another place'}).then(function () { busy = false; }); return;
@@ -175,18 +178,18 @@ function start(g) {
   }
   function deliver() {
     lit[o.p] = 1; drawTable(); giving = 1; g.sfx('whoosh'); var x = EL[o.p], a = P + N, c = P - E;
-    g.wait(800).then(function () { mood('glad'); return g.feedback({ok: true, title: cap(x.name) + '-' + a + (c ? ', charge ' + word(c) : '') + '. Thank you!', why: P + ' protons + ' + N + ' neutrons = ' + a + '. ' + (o.iso ? ISO[o.p + '-' + a] || x.fact : x.fact), next: n === ROUNDS - 1 ? 'Finish' : 'Next customer'}); }).then(function () { n++; next(); });
+    g.wait(800).then(function () { mood('glad'); return g.feedback({ok: true, title: cap(x.name) + '-' + a + (c ? ', charge ' + word(c) : '') + '. Thank you!', why: num(P, 'proton') + ' + ' + num(N, 'neutron') + ' = ' + a + '. ' + (o.iso ? ISO[o.p + '-' + a] || x.fact : x.fact), next: n === ROUNDS - 1 ? 'Finish' : 'Next customer'}); }).then(function () { n++; next(); });
   }
   function next() {
     if (n >= ROUNDS) return g.end({line: 'You served ' + ROUNDS + ' customers and lit up: ' + Object.keys(lit).map(function (z) { return EL[z].s; }).join(', ') + '.'});
     o = plans[n]; o.guide = n === 0 && g.level === 'bronze'; o.place = {bronze: [2, 4, 6], silver: [1, 4, 6], gold: [1, 4, 6]}[g.level].indexOf(n) >= 0; awake = n < (g.level === 'bronze' ? 6 : g.level === 'silver' ? 4 : 3); slips = tries = 0; give = giving = 0; bits = []; who = 'guest' + g.level + n + r.int(1, 999);
-    var f = o.from || [0, 0, 0]; P = f[0]; N = f[1]; E = f[2]; placing = false; mood('happy'); note.className = 'ab-note'; note.innerHTML = '<b class="ab-big' + (L.text(o.big).length > 17 ? ' long' : '') + '">' + o.big + '</b><p>' + o.say + '</p>';
+    var f = o.from || [0, 0, 0]; P = f[0]; N = f[1]; E = f[2]; placing = false; mood('happy'); note.className = 'ab-note'; note.innerHTML = '<b class="ab-big' + (L.text(o.big).length > (/ /.test(o.big) ? 17 : 10) ? ' long' : '') + (/^[A-Z][a-z]+-\d+$/.test(o.big) ? ' nb' : '') + '">' + o.big + '</b><p>' + o.say + '</p>';
     g.dots(n, ROUNDS, bad); drawTable(); busy = false; sync();
   }
 
   g.on(g.el, 'click', function (ev) {
     var b = ev.target.closest('button'), p, h; if (held && held.done) { held = null; return; } held = null;
-    if (b) { var d = b.dataset; if (d.k) change(d.k, +d.d); else if ('send' in d) serve(); else if ('clear' in d) { if (!busy && !placing) { var f = o.from || [0, 0, 0]; P = f[0]; N = f[1]; E = f[2]; g.sfx('down'); sync(); } } else if (d.z) put(+d.z); return; }
+    if (b) { var d = b.dataset; if (d.k) change(d.k, +d.d); else if ('back' in d) { if (!busy && !g.paused) unzoom(); } else if ('send' in d) serve(); else if ('clear' in d) { if (!busy && !placing) { var f = o.from || [0, 0, 0]; P = f[0]; N = f[1]; E = f[2]; g.sfx('down'); sync(); } } else if (d.z) put(+d.z); return; }
     p = g.pt(ev); bits.forEach(function (q) { if (!q.out && Math.hypot(q.x - p.x, q.y - p.y) < q.r + 4) h = q; }); if (h && !busy && !placing) change(h.k, -1);
   });
   g.on(g.el, 'pointerdown', function (ev) { var b = ev.target.closest('[data-k]'); held = b && {k: b.dataset.k, d: +b.dataset.d, t: 0}; });
@@ -201,12 +204,12 @@ function start(g) {
   next();
 }
 
-document.head.appendChild(L.h('style', '', '.ab-guest svg{width:100%;height:auto;animation:llgBob 2.8s ease-in-out infinite}.ab-note{display:grid;align-content:center;gap:10px;padding:16px 18px;border:4px solid #1F2A2E;border-radius:24px;background:#FFFDF6;text-align:center}.ab-note::after{content:"";position:absolute;left:130px;bottom:-19px;width:30px;height:30px;border:4px solid #1F2A2E;border-top:0;border-left:0;background:#FFFDF6;transform:rotate(45deg)}.ab-note.done{background:#D6F3DE}.ab-note.done::after{background:#D6F3DE}.ab-big{font:700 36px/1.12 Fraunces,serif;text-wrap:balance}.ab-big.long{font-size:29px}.ab-big sup{font-size:.6em}.ab-note p{font-size:20px;line-height:1.25;text-wrap:balance}' +
+document.head.appendChild(L.h('style', '', '.ab-guest svg{width:100%;height:auto;animation:llgBob 2.8s ease-in-out infinite}.ab-note{display:grid;align-content:center;gap:10px;padding:16px 18px;border:4px solid #1F2A2E;border-radius:24px;background:#FFFDF6;text-align:center}.ab-note::after{content:"";position:absolute;left:130px;bottom:-19px;width:30px;height:30px;border:4px solid #1F2A2E;border-top:0;border-left:0;background:#FFFDF6;transform:rotate(45deg)}.ab-note.done{background:#D6F3DE}.ab-note.done::after{background:#D6F3DE}.ab-big{font:700 36px/1.12 Fraunces,serif;text-wrap:balance}.ab-big.long{font-size:29px}.ab-big.nb{white-space:nowrap}.ab-big sup{font-size:.6em}.ab-note p{font-size:20px;line-height:1.25;text-wrap:balance}' +
   '.ab-tile{display:inline-grid;width:92px;padding:2px 9px 5px;border:4px solid #1F2A2E;border-radius:14px;background:#FFF0B8;line-height:1}.ab-tile i{font:700 23px/1.1 Atkinson Hyperlegible,sans-serif;text-align:left}.ab-tile b{font-size:42px;line-height:.95}.ab-nuc{display:inline-flex;align-items:center;font-size:1.7em}.ab-nuc span{display:grid;margin-right:3px;text-align:right}.ab-nuc i{font:700 .44em/1.15 Atkinson Hyperlegible,sans-serif}' +
-  '.ab-read{display:flex;gap:14px;align-items:center;padding:12px 16px;border:4px solid #1F2A2E;border-radius:22px;background:#FFFDF6}.ab-el{display:grid;flex:none;width:126px;height:142px;padding:7px 11px;border:4px solid #1F2A2E;border-radius:16px;text-align:center;align-content:space-between;background:#E8E4D8}.ab-el i{font:700 23px/1 Atkinson Hyperlegible,sans-serif;text-align:left}.ab-el b{font:700 54px/1 Fraunces,serif}.ab-el sup{font-size:.48em}.ab-el span{font-size:19px;line-height:1.1;margin:0 -8px}.ab-read dl{flex:1;margin:0;display:grid;gap:3px;font-size:19px}.ab-read dl div{display:flex;justify-content:space-between;align-items:baseline;padding:3px 7px;border-radius:9px}.ab-read .un{background:#FFD3B5}.ab-read dd{margin:0;font-weight:700}.ab-read.nap .ab-el{background:#CFCBE8}.ab-nap{font-size:20px;line-height:1.3}' +
-  '.ab-c{position:absolute;padding:0;border:2.5px solid #1F2A2E;border-radius:9px;background:#CFCBE8;font:700 21px/1 Fraunces,serif!important;cursor:pointer}.ab-c small{display:block;font:700 15px/1 Atkinson Hyperlegible,sans-serif}.ab-c.on{box-shadow:0 0 0 2.5px #FFF6D2}.ab-c:hover{filter:brightness(1.12)}.big{border-radius:14px}.big .ab-c{background:#FFFDF6}.big .ab-c:not(.on){animation:abAsk 1.6s ease-in-out infinite}@keyframes abAsk{50%{background:#FBE27D}}.ab-gn,.ab-pn{position:absolute;font:700 21px/1.1 Atkinson Hyperlegible,sans-serif;color:#FFF6D2;text-align:center}.ab-gn{top:32px}.ab-pn{left:0;width:22px;display:grid;place-items:center}.ab-tab em{position:absolute;top:0;left:0;right:0;text-align:center;font-style:normal;font-weight:700;color:#FFF6D2}' +
+  '.ab-read{display:flex;gap:14px;align-items:center;padding:12px 16px;border:4px solid #1F2A2E;border-radius:22px;background:#FFFDF6}.ab-el{display:grid;flex:none;width:126px;height:142px;padding:7px 11px;border:4px solid #1F2A2E;border-radius:16px;text-align:center;align-content:space-between;background:#E8E4D8}.ab-el i{font:700 23px/1 Atkinson Hyperlegible,sans-serif;text-align:left}.ab-el b{font:700 54px/1 Fraunces,serif}.ab-el sup{font-size:.48em}.ab-el b.sm{font-size:38px;line-height:54px;white-space:nowrap}.ab-el span{font-size:19px;line-height:1.1;margin:0 -8px}.ab-read dl{flex:1;margin:0;display:grid;gap:3px;font-size:19px}.ab-read dl div{display:flex;justify-content:space-between;align-items:baseline;padding:3px 7px;border-radius:9px}.ab-read .un{background:#FFD3B5}.ab-read dd{margin:0;font-weight:700}.ab-read.nap .ab-el{background:#CFCBE8}.ab-nap{font-size:20px;line-height:1.3}' +
+  '.ab-c{position:absolute;padding:0;border:2.5px solid #1F2A2E;border-radius:9px;background:#CFCBE8;font:700 21px/1 Fraunces,serif!important;cursor:pointer}.ab-c small{display:block;font:700 15px/1 Atkinson Hyperlegible,sans-serif}.ab-c.on{box-shadow:0 0 0 2.5px #FFF6D2}.ab-c:hover{filter:brightness(1.12)}.big{border-radius:14px}.big .ab-c{background:#FFFDF6}.big .ab-c:not(.on){animation:abAsk 1.6s ease-in-out infinite}@keyframes abAsk{50%{background:#FBE27D}}.zoom .ab-c:not(.on){animation:none!important;background:#CFCBE8!important}.zoom .llg-key{position:absolute;left:0;right:0;top:calc(100% + 8px);width:100%;color:#fff;font-weight:700}.ab-gn,.ab-pn{position:absolute;font:700 21px/1.1 Atkinson Hyperlegible,sans-serif;color:#FFF6D2;text-align:center}.ab-gn{top:32px}.ab-pn{left:0;width:22px;display:grid;place-items:center}.ab-tab em{position:absolute;top:0;left:0;right:0;text-align:center;font-style:normal;font-weight:700;color:#FFF6D2}' +
   '.ab-placing .ab-send,.ab-placing .ab-bin{opacity:.35;pointer-events:none}.ab-bin{display:flex;border:4px solid #1F2A2E;border-radius:22px;background:#FFFDF6;box-shadow:0 6px 0 #23756E;overflow:hidden}.ab-bin button{border:0;padding:0;background:none;cursor:pointer}.ab-b{flex:0 0 56px;font-size:38px!important;font-weight:700!important;background:#FFE0C9!important}.ab-b.plus{background:#CBEBD3!important}.ab-m{flex:1;display:grid;grid-template-columns:auto auto;align-content:center;justify-content:center;align-items:center;gap:0 10px;border-left:3px solid #1F2A2E!important;border-right:3px solid #1F2A2E!important}.ab-m svg{width:46px}.ab-m b{font:700 40px/1 Fraunces,serif;min-width:46px;text-align:left}.ab-m span{grid-column:1/3;font-size:20px;font-weight:700}.ab-bin button:hover{filter:brightness(.96)}.ab-send{display:flex;gap:12px}.ab-send .llg-key{min-height:0;height:100%;font-weight:700}.ab-send .llg-key--main{flex:1;color:#fff;font-size:29px!important;font-family:Fraunces,serif}' +
-  '@container (min-width:641px){.ab-placing .ab-read{display:none}}@container (max-width:640px){.ab-placing .ab-bin,.ab-placing .ab-send{display:none}.ab-note{gap:2px;padding:4px 10px;border-width:3px;border-radius:16px}.ab-note::after{left:-9px;bottom:26px;width:14px;height:14px;border-width:3px;transform:rotate(135deg)}.ab-big{font-size:22px}.ab-big.long{font-size:18px}.ab-note p{font-size:15.5px;line-height:1.15}.ab-tile{display:inline-flex;align-items:center;gap:7px;width:auto;padding:1px 8px;border-width:2.5px;border-radius:9px}.ab-tile i{font-size:16px}.ab-tile b{font-size:22px}.ab-nuc{font-size:1.25em}.ab-read{flex-direction:column;gap:5px;padding:7px;border-width:3px;border-radius:16px}.ab-el{width:100%;height:88px;border-width:3px;padding:4px 8px}.ab-el i,.ab-el span{font-size:16px}.ab-el b{font-size:34px;margin-top:-12px}.ab-read dl{width:100%;font-size:14.5px;letter-spacing:-.01em;gap:1px}.ab-read dl div{padding:2px 3px}.ab-nap{font-size:16px;text-align:center}.ab-c{font-size:17px!important;border-width:2px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:4px}.ab-c small{font-size:13px}.ab-gn{top:14px;font-size:18px}.ab-pn{font-size:18px}' +
+  '@container (min-width:641px){.ab-placing .ab-read{display:none}}@container (max-width:640px){.ab-placing .ab-bin,.ab-placing .ab-send{display:none}.ab-note{gap:2px;padding:4px 10px;border-width:3px;border-radius:16px}.ab-note::after{left:-9px;bottom:26px;width:14px;height:14px;border-width:3px;transform:rotate(135deg)}.ab-big{font-size:22px}.ab-big.long{font-size:18px}.ab-note p{font-size:15.5px;line-height:1.15}.ab-tile{display:inline-flex;align-items:center;gap:7px;width:auto;padding:1px 8px;border-width:2.5px;border-radius:9px}.ab-tile i{font-size:16px}.ab-tile b{font-size:22px}.ab-nuc{font-size:1.25em}.ab-read{flex-direction:column;gap:5px;padding:7px;border-width:3px;border-radius:16px}.ab-el{width:100%;height:88px;border-width:3px;padding:4px 8px}.ab-el i,.ab-el span{font-size:16px}.ab-el b,.ab-el b.sm{font-size:34px;line-height:1;margin-top:-12px}.ab-read dl{width:100%;font-size:14.5px;letter-spacing:-.01em;gap:1px}.ab-read dl div{padding:2px 3px}.ab-nap{font-size:16px;text-align:center}.ab-c{font-size:16.5px!important;border-width:2px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:2px}.ab-c small{font-size:13px;letter-spacing:-.03em}.big .ab-c{flex-direction:column;gap:1px;font-size:20px!important}.big .ab-c small{font-size:15px}.ab-gn{top:14px;font-size:18px}.ab-pn{font-size:18px}' +
   '.ab-bin{flex-wrap:wrap;border-width:3px;border-radius:15px;box-shadow:0 3px 0 #23756E}.ab-m{order:-1;flex:1 0 100%;height:44px;gap:0 5px;grid-template-columns:auto auto auto;border:0!important;border-bottom:2.5px solid #1F2A2E!important}.ab-m svg{width:22px}.ab-m b{font-size:21px;min-width:0}.ab-m span{grid-column:auto;font-size:14.5px;letter-spacing:-.02em}.ab-b{flex:1 0 40%;height:40px;font-size:26px!important}.ab-b.plus{border-left:2.5px solid #1F2A2E!important}.ab-send .llg-key--main{font-size:24px!important}}'));
 
 L.game({

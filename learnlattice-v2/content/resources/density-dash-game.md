@@ -1,9 +1,9 @@
 ---
 layout: llgame
 play: float-fleet
-title: 'Density Game: Float Fleet'
-date: '2025-10-06'
-lastmod: '2026-12-26'
+title: "Density Game: Float Fleet (Grades 7–9)"
+date: 2025-10-06
+lastmod: 2026-12-26
 description: 'Run a shipyard: choose material, size and hollow space, then drop your boat in the harbour. It settles at the true depth.'
 hook: Build it, drop it in, and let the water answer.
 seo_title: 'Density Game: Float or Sink, Free, No Login (Grades 7–9)'

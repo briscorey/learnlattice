@@ -45,6 +45,7 @@ questions:
 talk:
   - "Which orders can be done in a different sequence and still work? Which cannot?"
   - "Water can be clear and still not be pure. How could you test it?"
+  - "The game shows pure ethanol. In a real lab about 4% water stays in it. Why is a perfect separation hard?"
 next:
   - {t: "Separating mixtures lab", url: "/labs/separating-mixtures/"}
   - {t: "Separating mixtures worksheets", url: "/worksheets/science/chemistry/separating-mixtures/"}

@@ -1,9 +1,9 @@
 ---
 layout: llgame
 play: potion-pour
-title: 'Fractions Game: Potion Pour'
-date: '2026-03-02'
-lastmod: '2026-12-26'
+title: "Fractions Game: Potion Pour (Grades 6–7)"
+date: 2026-03-02
+lastmod: 2026-12-26
 description: Pour true amounts into one glass, cut its marks until every vial fits, and mark where the potion will stop.
 hook: Cut the marks, tie the ribbon, pour the potion.
 seo_title: 'Fractions Game: Free, No Login (Grades 6–7)'

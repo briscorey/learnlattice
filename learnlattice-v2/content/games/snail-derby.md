@@ -23,7 +23,7 @@ practises:
   - "Drawing with and without replacement on a tree diagram (gold)"
 run:
   - {t: "On the board", d: "Play the first derby together. Ask each team for a snail and a reason before anyone taps Race."}
-  - {t: "On laptops", d: "Share the link so everyone gets the same machines. Pairs agree on the outcomes to mark before they press the button."}
+  - {t: "On laptops", d: "Share the link so everyone gets the same races. Pairs agree on the outcomes to mark before they press the button."}
   - {t: "At the end", d: "Read the review list. Ask who made a good choice and still lost the race, and why it scored."}
 levels:
   bronze: "Chance words and simple fractions, such as 3 red parts out of 8"

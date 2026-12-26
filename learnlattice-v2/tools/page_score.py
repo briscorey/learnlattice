@@ -411,7 +411,7 @@ CHECKS = {
     ] + COMMON_END,
     "game": [
         C("seo", 8, "seo_title (≤ 75) and seo_description (110–200 characters)", lambda p, t: seo_ok(p)),
-        C("file", 15, "game_url points at a game file in static/games", lambda p, t: bool(p.fm.get("game_url")) and t.static(re.split(r"[?#]", str(p.fm["game_url"]))[0])),
+        C("file", 15, "game_url points at a game file in static/games", lambda p, t: os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static/js/games", str(p.fm.get("play")) + ".js")) or bool(p.fm.get("game_url")) and t.static(re.split(r"[?#]", str(p.fm["game_url"]))[0])),
         C("hook", 5, "Hook in front matter", lambda p, t: bool(p.fm.get("hook"))),
         C("how", 10, "## How to Use / How to Play (modes, controls, time)", lambda p, t: p.has_h2(r"how to (use|play)")),
         C("lesson", 12, "## A 20-minute lesson / Classroom Use (before, during, after)", lambda p, t: p.has_h2(r"lesson|classroom")),
@@ -517,6 +517,9 @@ def score_page(p, t):
     earned = total = 0.0
     missing, passed = [], []
     for key, w, label, fn in CHECKS[typ]:
+        # a rebuilt game (front matter `play`): its teacher guide is content/games/<play>.md, checked by tools/check_game_pages.py
+        if p.fm.get("play") and key in ("how", "lesson", "covers", "myp", "next", "myths", "kitlite", "words"):
+            continue
         v = fn(p, t)
         if v is None:
             continue
