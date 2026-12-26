@@ -188,36 +188,47 @@ function diag(q,x){
   return Math.abs(x-q.f*q.du/(q.f+q.du))<.06?'You added 1/f and 1/u. Rearrange first: 1/v = 1/f − 1/u.':'Work out 1/f − 1/u as one fraction, then turn it upside down to find v.';
 }
 // ── levels ──
-const W=(w,mk)=>({w,make:mk}),PR=['red','green','blue'],SE=['yellow','cyan','magenta'];
+// t: the topic of a template (TOPICS below); tw: its weight on a topic sheet, for one that a full sheet never uses
+const W=(w,mk,t,tw)=>({w,make:mk,t:t,tw:tw}),PR=['red','green','blue'],SE=['yellow','cyan','magenta'];
 const shuf=(r,a)=>{a=a.slice();for(var i=a.length-1;i>0;i--){var j=r.int(0,i),t=a[i];a[i]=a[j];a[j]=t;}return a;};
 const THIN=[];for(var f=4;f<=30;f++) for(var u=f+1;u<=90;u++){var v=f*u/(u-f);if(v%1===0&&v<=90) THIN.push([f,u,v]);}
 var levels={
   bronze:{label:'Bronze',templates:[
-    W(4,r=>({k:'refl',i:r.int(12,78),b:r.int(0,1)})),
-    W(2,r=>{var s=r.pick(SRC);return {k:'src',s,o:shuf(r,[s].concat(shuf(r,NOT).slice(0,3)))};}),
-    W(2,r=>{var c=r.pick(Object.keys(MAT));return {k:'mat',c,m:r.pick(MAT[c])};}),
-    W(1.5,r=>({k:'filt',l:r.pick(['white','white','red','green','blue']),f:[r.pick(PR)]})),
-    W(1.5,r=>({k:'mag',h:r.int(2,9),m:r.int(2,8)}))
+    W(4,r=>({k:'refl',i:r.int(12,78),b:r.int(0,1)}),'2'),
+    W(2,r=>{var s=r.pick(SRC);return {k:'src',s,o:shuf(r,[s].concat(shuf(r,NOT).slice(0,3)))};},'1'),
+    W(2,r=>{var c=r.pick(Object.keys(MAT));return {k:'mat',c,m:r.pick(MAT[c])};},'1'),
+    W(1.5,r=>({k:'filt',l:r.pick(['white','white','red','green','blue']),f:[r.pick(PR)]}),'5'),
+    W(1.5,r=>({k:'mag',h:r.int(2,9),m:r.int(2,8)}),'4'),
+    W(0,r=>{var s=r()<.5;return {k:'filt',l:r.pick(s?SE:PR.concat('white')),f:[r.pick(s?PR:SE)]};},'5',1.5)
   ]},
   silver:{label:'Silver',templates:[
-    W(2,r=>({k:'surf',s:r.int(12,78)})),
-    W(2,r=>({k:'betw',i:r.int(15,75),b:r.int(0,1)})),
-    W(2.5,r=>{var a=r.pick(['air','water','glass','diamond']),b=r.pick(['air','water','glass','diamond']);var i=5*r.int(5,N[b]<N[a]?7:11);return a===b||!(N[a]*Math.sin(i*D)/N[b]<.95)?null:{k:'bend',a,b,i,o:r.pick(['tsw','wst'])};}),
-    W(2.5,r=>{var c=r.pick(Object.keys(OB));return {k:'obj',c,n:r.pick(OB[c]),l:r.pick(['red','green','blue','red','green','blue','yellow'])};}),
-    W(2.5,r=>{var t=r.pick(['use','use','use','gap','long','high']),e=t==='gap'?r.int(1,5):t==='long'?r.int(0,5):t==='high'?r.int(1,6):r.int(0,6);return {k:'em',t,e,j:r.int(0,1)};}),
-    W(1.5,r=>{var u=10*r.int(1,4),v=10*r.int(1,8);return u===v?null:{k:'hgt',h:r.int(2,9),u,v};})
+    W(2,r=>({k:'surf',s:r.int(12,78)}),'2'),
+    W(2,r=>({k:'betw',i:r.int(15,75),b:r.int(0,1)}),'2'),
+    W(2.5,r=>{var a=r.pick(['air','water','glass','diamond']),b=r.pick(['air','water','glass','diamond']);var i=5*r.int(5,N[b]<N[a]?7:11);return a===b||!(N[a]*Math.sin(i*D)/N[b]<.95)?null:{k:'bend',a,b,i,o:r.pick(['tsw','wst'])};},'3'),
+    W(2.5,r=>{var c=r.pick(Object.keys(OB));return {k:'obj',c,n:r.pick(OB[c]),l:r.pick(['red','green','blue','red','green','blue','yellow'])};},'5'),
+    W(2.5,r=>{var t=r.pick(['use','use','use','gap','long','high']),e=t==='gap'?r.int(1,5):t==='long'?r.int(0,5):t==='high'?r.int(1,6):r.int(0,6);return {k:'em',t,e,j:r.int(0,1)};},'6'),
+    W(1.5,r=>{var u=10*r.int(1,4),v=10*r.int(1,8);return u===v?null:{k:'hgt',h:r.int(2,9),u,v};},'4')
   ]},
   gold:{label:'Gold',templates:[
-    W(2.5,r=>{var w=5*r.int(12,22),i=r.int(30,68);return w-i<18||w-i>68||w-i===i?null:{k:'corn',w,i};}),
-    W(1.5,r=>({k:'turn',i:r.int(4,10)*5,t:r.int(5,30)})),
-    W(2.5,r=>{var a=r.pick(SE.concat(PR)),b=r.pick(SE);return a===b?null:{k:'filt',l:r.pick(['white','white','yellow','magenta','cyan']),f:r()<.5?[a,b]:[b,a]};}),
-    W(2,r=>({k:'time',t:r()<.5?r.int(2,60):10*r.int(7,60),b:r.int(0,1)})),
-    W(2.5,r=>{var a=r.pick(THIN);return {k:'thin',f:a[0],u:a[1],v:a[2]};}),
-    W(1,r=>{var u=r.pick([10,20,25,40,50]),v=10*r.int(1,9);return u===v?null:{k:'hgt',h:r.int(11,49)/10,u,v};})
+    W(2.5,r=>{var w=5*r.int(12,22),i=r.int(30,68);return w-i<18||w-i>68||w-i===i?null:{k:'corn',w,i};},'2'),
+    W(1.5,r=>({k:'turn',i:r.int(4,10)*5,t:r.int(5,30)}),'2'),
+    W(2.5,r=>{var a=r.pick(SE.concat(PR)),b=r.pick(SE);return a===b?null:{k:'filt',l:r.pick(['white','white','yellow','magenta','cyan']),f:r()<.5?[a,b]:[b,a]};},'5'),
+    W(2,r=>({k:'time',t:r()<.5?r.int(2,60):10*r.int(7,60),b:r.int(0,1)}),'6'),
+    W(2.5,r=>{var a=r.pick(THIN);return {k:'thin',f:a[0],u:a[1],v:a[2]};},'4'),
+    W(1,r=>{var u=r.pick([10,20,25,40,50]),v=10*r.int(1,9);return u===v?null:{k:'hgt',h:r.int(11,49)/10,u,v};},'4')
   ]}
 };
+// The order gives the digit in links and sheet codes (?mix=2, -2); `topics:` on the page has the same names.
+const TOPICS=[
+  {name:'Sources and materials',line:'A light source makes its own light. For materials, ask how clearly you can see through.'},
+  {name:'Mirrors',line:'Angle of incidence = angle of reflection. Measure both from the normal.'},
+  {name:'Refraction',line:'Does the light slow down or speed up? Compare each path with the normal.'},
+  {name:'Lenses',line:{bronze:'Magnification = image height ÷ object height.',silver:'Magnification = image distance ÷ object distance = image height ÷ object height.',gold:'For lenses, 1/f = 1/u + 1/v. Work in centimetres.'}},
+  {name:'Colour',line:'Which light arrives? Which light gets through or is reflected?'},
+  {name:'Spectrum and speed',line:{silver:'Radio waves have the longest wavelength and gamma rays have the shortest.',gold:'Light travels 300,000 km every second.'}}
+];
 L.register({
-  id:'light',title:'Light',equation:true,
+  id:'light',title:'Light',equation:true,topics:TOPICS,
   tip:'Angles in degrees: <kbd>35</kbd> or <kbd>35°</kbd>. Words: <kbd>opaque</kbd>, <kbd>infrared</kbd>, <kbd>black</kbd>. Choices: <kbd>B</kbd>.',
   instruction:{bronze:'Angle of incidence = angle of reflection. Measure both from the normal.',
     silver:'Measure angles from the normal. For colour, ask which light arrives and which light is reflected.',

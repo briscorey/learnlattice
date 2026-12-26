@@ -23,6 +23,14 @@
       </div>
     </fieldset>
     {{- end }}
+    {{- with $p.Params.topics }}
+    <fieldset class="ws-field ws-topics">
+      <legend>Topics on this sheet</legend>
+      {{- range $i, $t := . }}
+      <label><input type="checkbox" name="mix" value="{{ add $i 1 }}" checked><span>{{ $t }}</span></label>
+      {{- end }}
+    </fieldset>
+    {{- end }}
     <div class="ws-row">
       <div class="ws-field ws-field-n">
         <label for="ws-n">Questions <output data-n-out for="ws-n">12</output></label>

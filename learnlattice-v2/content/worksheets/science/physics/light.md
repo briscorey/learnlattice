@@ -10,6 +10,8 @@ skill: "light"
 online_url: "/worksheets/science/physics/light/online/"
 promise: "New questions every click, from a ray on a mirror to a tomato in green light. Every mirror, lens and filter is drawn, and the angles on the mirror diagrams are true. Each sheet has an answer key and worked solutions."
 grades: "Grades 6–10"
+# Same names and order as TOPICS in static/js/worksheets/light.js: the position is the digit in links and codes (?mix=2)
+topics: ["Sources and materials", "Mirrors", "Refraction", "Lenses", "Colour", "Spectrum and speed"]
 math: false
 # The worked examples and common mistakes below were drafted for the owner to check before launch.
 owner_review: true
@@ -91,6 +93,7 @@ related:
 
 ### Teacher tips
 
+- **Teaching one topic?** Untick the others under "Topics on this sheet". A topic that has no questions at a level is greyed out, so refraction starts at silver.
 - Ask students to draw the normal before they write a number. Most lost marks come from measuring from the mirror.
 - The colour questions treat white light as red, green and blue. That is the model students need for filters and screens. Real white light has every colour of the spectrum in it.
 - The mirror diagrams are drawn with true angles, so students can check an answer with a protractor on a printed sheet. The A, B and C paths on the refraction drawings are spread out to make them clear.

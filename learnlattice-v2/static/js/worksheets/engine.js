@@ -346,7 +346,13 @@ function checkPoly(q, input) {
 
 // Skills and sheets
 var skills = {};
-function register(skill) { skills[skill.id] = skill; if (root.document && document.readyState !== 'loading') boot(); return skill; }
+// A skill with `topics` ([{ name, line }], templates marked t: '1', '2'...) can make a sheet on some of its topics:
+// ?mix=2 or a code ending -2. No choice, or every topic of the level, is the full sheet, with the code it always had.
+const has = (skill, level) => [...new Set(skill.levels[level].templates.map(g => g.t))].sort().join('');
+const pickTopics = (skill, level, m) => { const all = has(skill, level), x = [...all].filter(c => String(m || '').includes(c)).join(''); return x === all ? '' : x; };
+function register(skill) {
+  if (skill.topics) skill.mix = m => [...new Set(String(m || '').replace(/\D/g, ''))].filter(c => skill.topics[c - 1]).sort().join('');
+  skills[skill.id] = skill; if (root.document && document.readyState !== 'loading') boot(); return skill; }
 function boot() { document.querySelectorAll('[data-ws-app]').forEach(el => { if (!el.ws && skills[el.dataset.skill]) { el.ws = 1; mount(el); } }); }
 // Same template at each position in every version (parallel difficulty), different numbers per version.
 // Versions B, C and D are built after the ones before them and never repeat an earlier version's question at the
@@ -357,13 +363,15 @@ function sheet(skill, o) {
   if (skill.sheet) return skill.sheet(o); // a skill that builds its own sheets (mixed practice)
   var level = LEVELS.indexOf(o.level) >= 0 ? o.level : 'bronze', n = clampN(o.n);
   var vi = Math.max(0, 'ABCD'.indexOf(o.ver || 'A'));
-  var gens = skill.levels[level].templates;
+  var gens = skill.levels[level].templates, mix = skill.topics ? pickTopics(skill, level, o.mix) : '';
+  if (mix) gens = gens.filter(g => mix.includes(g.t)).map(g => Object.assign({}, g, { w: g.tw || g.w }));
   var tr = rng(o.seed + ':' + level + ':t');
   var plan = [], i, j, before = [], qs;
   for (i = 0; i < n; i++) plan.push(tr.weighted(gens));
   for (j = 0; j <= vi; j++) { qs = versionQs(skill, gens, plan, rng(o.seed + ':' + level + ':' + j), level, before); before.push(qs.map(q => q.text)); }
   var L = 'BSG'[LEVELS.indexOf(level)];
-  return { skill: skill.id, seed: o.seed, level, n: plan.length, ver: 'ABCD'[vi], code: o.seed + '-' + L + plan.length + '-' + 'ABCD'[vi], questions: qs };
+  return { skill: skill.id, seed: o.seed, level, n: plan.length, ver: 'ABCD'[vi], code: o.seed + '-' + L + plan.length + '-' + 'ABCD'[vi] + (mix ? '-' + mix : ''), questions: qs, mix,
+    line: [...mix].map(c => { const l = skill.topics[c - 1].line; return l[level] || l; }).join(' ') };
 }
 function versionQs(skill, gens, plan, r, level, before) {
   var qs = [], seen = {};
@@ -430,26 +438,33 @@ function mount(el) {
   }
   function set(sel, prop, val) { const x = $(sel); if (x) x[prop] = val; }
   function sync() {
+    if (skill.topics) {
+      const all = has(skill, st.level);
+      if (![...st.mix].some(c => all.includes(c))) st.mix = '';
+      $$('[name=mix]').forEach(b => { b.disabled = !all.includes(b.value); });
+    }
     sets = sheets(skill, st);
     try { history.replaceState(null, '', url(online && st.ver)); } catch (e) { /* file:// */ }
     $$('[data-level-btn]').forEach(b => b.setAttribute('aria-pressed', b.value === st.level));
     $$('[data-view-btn]').forEach(b => b.setAttribute('aria-pressed', b.value === st.view));
     set('[name=n]', 'value', st.n); set('[data-n-out]', 'textContent', st.n); set('[name=v]', 'value', st.v);
     set('[name=paper]', 'value', st.paper); set('[name=code]', 'value', cur().code);
-    $$('[name=mix]').forEach(b => { b.checked = !st.mix || st.mix.includes(b.value); });
+    $$('[name=mix]').forEach(b => { b.checked = !b.disabled && (!st.mix || st.mix.includes(b.value)); });
     const go = $('[data-online]'); if (go) go.href = url(st.ver, go.dataset.base);
     const tabs = $('[data-vtabs]');
     if (tabs) tabs.innerHTML = st.v > 1 ? sets.map(x => `<button type="button" data-ver="${x.ver}" aria-pressed="${x.ver === st.ver}">Version ${x.ver}</button>`).join('') : '';
     const s = cur();
     preview.innerHTML = online ? onlineHtml(s) : st.view === 'key' ? keyHtml([s]) : st.view === 'solutions' ? solHtml(s) : sheetHtml(s);
   }
+  // "Light: mirrors" when the sheet is on one topic
+  const name = s => skill.title + (skill.topics && s.mix && !s.mix[1] ? ': ' + skill.topics[s.mix - 1].name.toLowerCase() : '');
   function head(s, kind) {
-    return `<div class="ws-sh-head"><div class="ws-sh-title"><b>${esc(skill.title)}</b><span class="ws-lv ws-lv-${s.level}">${skill.levels[s.level].label}</span>` +
+    return `<div class="ws-sh-head"><div class="ws-sh-title"><b>${esc(name(s))}</b><span class="ws-lv ws-lv-${s.level}">${skill.levels[s.level].label}</span>` +
       (st.v > 1 ? `<span class="ws-ver">Version ${s.ver}</span>` : '') + (kind ? `<span class="ws-kind">${kind}</span></div>` :
       `</div><div class="ws-sh-name"><span>Name <i></i></span><span>Date <i class="ws-short"></i></span><span>Score <i class="ws-short"></i> / ${s.n}</span></div>`) + '</div>';
   }
   const foot = s => `<div class="ws-sh-foot"><span>Sheet code <b>${s.code}</b></span><span>learnlattice.org/worksheets</span></div>`;
-  const instr = s => `<p class="ws-instr">${esc(skill.instruction[s.level])}`;
+  const instr = s => `<p class="ws-instr">${esc(s.line || skill.instruction[s.level])}`;
   const sheetHtml = s => `<article class="ws-sheet">${head(s)}${instr(s)}</p>${s.intro || ''}<ol class="ws-qs">` +
     s.questions.map(q => `<li>${qn(q.num)}<span class="ws-qp">${tagged(q, q.html)}${eqn(q) ? '' : ' ='}</span><span class="ws-line"></span></li>`).join('') + `</ol>${foot(s)}</article>`;
   const keyHtml = list => '<article class="ws-sheet ws-keysheet">' + list.map(s => head(s, 'Answer key') + '<ol class="ws-key">' +
@@ -461,7 +476,7 @@ function mount(el) {
   /* online mode: type answers, instant marking, a hint showing the first wrong step, a score at the end */
   function onlineHtml(s) {
     marks = s.questions.map(() => ({ tries: 0, done: false }));
-    return `<div class="ws-online-head"><b>${esc(skill.title)}</b> <span class="ws-lv ws-lv-${s.level}">${skill.levels[s.level].label}</span> <span class="ws-code">Code ${s.code}</span></div>` +
+    return `<div class="ws-online-head"><b>${esc(name(s))}</b> <span class="ws-lv ws-lv-${s.level}">${skill.levels[s.level].label}</span> <span class="ws-code">Code ${s.code}</span></div>` +
       `${instr(s)} Type each answer, then press Enter or Check. ${skill.tip || 'Type <kbd>x^2</kbd> for x².'}</p><ol class="ws-oq">` + s.questions.map((q, i) =>
       `<li data-q="${i}"><div class="ws-oq-row">${qn(q.num)}<label for="ws-a${i}" class="ws-qp">${tagged(q, q.html)}${eqn(q) ? '' : ' ='}</label></div><div class="ws-oq-in">` +
       `<input id="ws-a${i}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="ws-f${i}"><button type="button" class="ws-check" data-check="${i}">Check</button></div>` +
@@ -530,7 +545,7 @@ function mount(el) {
     if (t.name === 'n') st.n = clampN(t.value);
     else if (t.name === 'v') { st.v = clampV(t.value); if (vi() >= st.v) st.ver = 'A'; }
     else if (t.name === 'paper') return (st.paper = t.value);
-    else if (t.name === 'mix') { const m = Array.from($$('[name=mix]:checked'), b => b.value).join(''); if (!m) return (t.checked = true); st.mix = skill.mix(m); }
+    else if (t.name === 'mix') { const m = Array.from($$('[name=mix]:checked'), b => b.value).join(''); if (!m) return (t.checked = true); st.mix = skill.topics && !$('[name=mix]:enabled:not(:checked)') ? '' : skill.mix(m); }
     else if (c) { Object.assign(st, c); if (skill.mix) st.mix = skill.mix(c.mix); if (vi() >= st.v) st.v = vi() + 1; t.removeAttribute('aria-invalid'); }
     else if (t.name === 'code') return t.setAttribute('aria-invalid', 'true');
     else return;
