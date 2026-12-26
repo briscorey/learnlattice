@@ -1,0 +1,23 @@
+{{- /* One student tool, full width: /students/<tool>/ (front matter: tool_src, tool_height, tool_name). The tool is its own page in
+       static/interactives/; static/js/student-tool.js hides its second title, makes its text bigger and lets it grow with its
+       content, so there is one scroll bar. #topic opens a topic inside the tool (quick check). The strip at the foot shows the
+       other tools for the same job (data/student_tools.yaml). */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/student.css") }}{{ end }}
+{{ define "main" }}
+{{- $u := .RelPermalink }}{{ $job := dict }}{{ range site.Data.student_tools }}{{ if where .tools "u" $u }}{{ $job = . }}{{ end }}{{ end }}{{ $strip := $job | default (index site.Data.student_tools 1) }}
+{{- $src := cond (fileExists (printf "static%s" .Params.tool_src)) (partialCached "asset.html" .Params.tool_src .Params.tool_src) .Params.tool_src }}
+<div class="sp st" data-hash-routes>
+  <header class="st-head" style="--c:var(--{{ $strip.colour }});--cw:var(--{{ $strip.colour }}-w)">
+    <p class="st-crumb"><a href="/students/">Students</a>{{ with $job.title }}<span aria-hidden="true">›</span><a href="/students/#job-{{ $job.id }}">{{ . }}</a>{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Params.tool_line | default .Description }}</p>
+  </header>
+  <div class="st-tool" data-st-tool{{ with .Params.tool_fixed }} data-fixed{{ end }}><iframe src="{{ $src }}" style="height:{{ .Params.tool_height | default 700 }}px" title="{{ .Title }}"></iframe></div>
+  <section class="st-next" style="--c:var(--{{ $strip.colour }});--cw:var(--{{ $strip.colour }}-w)" aria-labelledby="st-next-h">
+    <h2 id="st-next-h">{{ if $job }}More for this job{{ else }}More tools{{ end }}</h2>
+    <ul>{{ range $strip.tools }}{{ if ne .u $u }}<li><a href="{{ .u }}">{{ partial "icon.html" .i }}<b>{{ .t }}</b></a></li>{{ end }}{{ end }}</ul>
+  </section>
+</div>
+{{ partial "newsletter.html" . }}
+<script src="{{ partialCached "asset.html" "/js/student-tool.js" "/js/student-tool.js" }}" defer></script>
+{{ end }}

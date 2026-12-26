@@ -323,3 +323,26 @@ html.dark .eu-mat{box-shadow:0 24px 60px rgba(0,0,0,.5)}
   .eu-mat-key{font-size:7.5pt}
   .eu-mat-foot{font-size:7pt;margin-top:2mm!important}
 }
+
+/* ── sets of six, a smaller top, folded mat and notes ── */
+.eu .eu-hero{padding:22px 0 40px}.eu .eu-hero h1{font-size:clamp(32px,4.4vw,48px);margin-bottom:8px}.eu .eu-bigidea{padding:11px 18px;margin-bottom:16px}
+.eu .eu-hero-badge{width:104px;height:104px;box-shadow:6px 6px 0 color-mix(in srgb,var(--u) 40%,transparent)}.eu .eu-hero-icon .ink-icon{width:64px;height:64px}
+.eu-sets{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 20px}
+.eu-sets button{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:6px 18px 6px 7px;border-radius:999px;border:2px solid var(--eu-line);background:var(--eu-card);color:var(--eu-ink);font:600 15.5px/1.2 'Atkinson Hyperlegible',sans-serif;cursor:pointer}
+.eu-sets button b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--u-soft);color:var(--u-deep);font-size:16px}.eu-sets button:last-child{padding-left:18px}
+.eu-sets button:hover{border-color:var(--u)}.eu-sets button[aria-pressed="true"]{border-color:var(--u-deep);background:var(--u-soft)}.eu-sets button[aria-pressed="true"] b{background:var(--u-deep);color:var(--eu-card)}
+.eu-setnav{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}.eu-setnav [hidden]{display:none}
+.eu.is-set .eu-grid{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}.eu.is-set .eu-card-pic{height:138px}.eu.is-set .eu-card-pic svg{width:118px;height:118px}
+.eu-types{margin:20px 0 0}.eu-types summary{display:inline-flex;align-items:center;min-height:44px;font-weight:700;cursor:pointer;color:var(--u-deep)}
+.eu-tfold>summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;padding:16px 20px;border-radius:18px;background:var(--eu-card);border:1.5px solid var(--eu-line)}.eu-tfold>summary::-webkit-details-marker{display:none}.eu-tfold>summary h2{flex:1;margin:0;font-size:clamp(20px,2.4vw,26px)}.eu-tfold>summary::after{content:"+";display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--u-soft);color:var(--u-deep);font:700 24px/1 'Atkinson Hyperlegible',sans-serif}.eu-tfold[open]>summary::after{content:"−"}.eu-tfold[open]>summary{margin-bottom:18px}
+.eu-tfold>summary:focus-visible,.eu-types summary:focus-visible,.eu-sets button:focus-visible{outline:3px solid var(--u-deep);outline-offset:3px}
+@media screen{
+  .eu-matopen:not(:checked)~.eu-mat{max-height:330px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+  .eu-matlabel{display:inline-flex;align-items:center;min-height:44px;margin:0 0 10px;font-weight:700;cursor:pointer;color:var(--u-deep);text-decoration:underline;text-underline-offset:3px}.eu-matopen:checked+.eu-matlabel{display:none}.eu-matopen:focus-visible+.eu-matlabel{outline:3px solid var(--u-deep);outline-offset:3px}
+}
+@media print{.eu-matlabel,.eu-matopen{display:none!important}}
+@media (max-width:640px){.eu-sets{flex-wrap:nowrap;overflow-x:auto;margin-left:-4px;padding:4px 4px 10px}.eu-sets button{flex:none}.eu .eu-hero-badge{display:none}.eu.is-set .eu-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .eu .eu-uses{padding:0;border:0;background:none}.eu .eu-uses ul{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}.eu .eu-uses li{flex:none;border:0}.eu .eu-uses a{padding:9px 16px;border-radius:999px;background:var(--eu-card);border:1.5px solid var(--eu-line)}.eu .eu-uses a span{display:none}
+  .eu .eu-lang-hint,.eu .eu-tierchips{display:none}.eu .eu-tools-inner{gap:12px;padding:14px}.eu .eu-hero{padding-bottom:34px}
+}

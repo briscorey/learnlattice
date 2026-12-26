@@ -1,0 +1,47 @@
+{{- /* One topic path on the student home (data/student_topics.yaml): up to six step cards, in learning order. Every link is
+       checked here, so the build stops on a wrong id. Call: (dict "t" $topic "n" "science") */ -}}
+{{- $t := .t -}}{{- $steps := slice -}}
+{{- $bad := printf "data/student_topics.yaml: topic %q" $t.id -}}
+{{- $static := partialCached "maths/static-tools.html" site "st" -}}
+{{- with $t.see -}}
+  {{- if .help }}{{ if not (fileExists (printf "static/interactives/%s.html" .help)) }}{{ errorf "%s: no explainer %q" $bad .help }}{{ end -}}
+    {{- $steps = $steps | append (dict "k" "see" "v" "See it" "t" "Play with a moving picture" "u" (printf "/students/help/#%s" .help) "i" $t.icon) -}}
+  {{- else }}{{ if not (site.GetPage (strings.TrimSuffix "/" .url)) }}{{ errorf "%s: no page %q" $bad .url }}{{ end -}}
+    {{- $steps = $steps | append (dict "k" "see" "v" "See it" "t" .t "u" .url "i" $t.icon) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $t.words -}}
+  {{- $terms := index site.Data.eal.terms . }}{{ if not $terms }}{{ errorf "%s: no word list %q" $bad . }}{{ end -}}
+  {{- $pics := slice }}{{ range $terms }}{{ if and (lt (len $pics) 3) .picture (templates.Exists (printf "partials/eal/pics/%s.html" .picture)) }}{{ $pics = $pics | append . }}{{ end }}{{ end -}}
+  {{- $steps = $steps | append (dict "k" "words" "v" "Learn the words" "t" (printf "%d words with pictures" (len $terms)) "u" (printf "/eal/%s/" .) "pics" $pics) -}}
+{{- end -}}
+{{- with $t.example -}}
+  {{- $u := printf "/worked-examples/%s.html" . }}{{ $e := index (where $static.worked "u" $u) 0 | default dict }}{{ if not $e }}{{ errorf "%s: no worked example %q" $bad . }}{{ end -}}
+  {{- $steps = $steps | append (dict "k" "example" "v" "Follow an example" "t" $e.t "u" $u "i" "pencil") -}}
+{{- end -}}
+{{- with $t.labs -}}
+  {{- $l := slice }}{{ range . }}{{ $p := site.GetPage (printf "/labs/%s" .) }}{{ if not $p }}{{ errorf "%s: no lab %q" $bad . }}{{ else }}{{ $l = $l | append $p }}{{ end }}{{ end -}}
+  {{- $f := index $l 0 -}}
+  {{- $steps = $steps | append (dict "k" "try" "v" "Try it" "t" $f.Title "u" $f.RelPermalink "img" (printf "/img/labs/%s-320.webp" $f.File.ContentBaseName) "more" (after 1 $l)) -}}
+{{- end -}}
+{{- with $t.practise -}}
+  {{- $s := index (where site.Data.worksheets.skills "id" .) 0 | default dict }}{{ if ne $s.status "live" }}{{ errorf "%s: no live worksheet %q" $bad . }}{{ end -}}
+  {{- $steps = $steps | append (dict "k" "practise" "v" "Practise" "t" $s.title "u" (printf "%sonline/?level=bronze" $s.url) "i" "worksheet" "lv" (printf "%sonline/" $s.url)) -}}
+{{- end -}}
+{{- $check := dict -}}
+{{- with $t.check -}}
+  {{- if .quick }}{{ $check = dict "t" "5 questions, 2 minutes" "u" (printf "/students/quick-check/#%s" .quick) "i" "bolt" -}}
+  {{- else }}{{ if not (site.GetPage (strings.TrimSuffix "/" .url)) }}{{ errorf "%s: no page %q" $bad .url }}{{ end }}{{ $check = dict "t" .t "u" .url "i" "gamepad" }}{{ end -}}
+{{- else }}{{ with $t.words }}{{ $check = dict "t" "Four word games" "u" (printf "/eal/%s/#eu-practise" .) "i" "puzzle" }}{{ end }}{{ end -}}
+{{- with $check }}{{ $steps = $steps | append (merge . (dict "k" "check" "v" "Check yourself")) }}{{ end -}}
+<section class="st-path" id="{{ $t.id }}" data-st-path style="--c:var(--{{ $t.colour }});--cw:var(--{{ $t.colour }}-w)" aria-labelledby="st-{{ $t.id }}">
+  <div class="st-path-top"><span class="st-path-ic">{{ partial "icon.html" $t.icon }}</span><h2 id="st-{{ $t.id }}" tabindex="-1">{{ $t.t }}</h2><button type="button" class="st-back" data-st-back hidden>Change topic</button></div>
+  <ol class="st-steps">
+    {{- range $steps }}
+    <li class="st-step st-{{ .k }}"><a href="{{ .u }}"><span class="st-pic">{{ if .img }}<img src="{{ .img }}" alt="" loading="lazy" decoding="async" width="320" height="200">{{ else if .pics }}{{ range .pics }}<i>{{ partial (printf "eal/pics/%s.html" .picture) . }}</i>{{ end }}{{ else }}{{ partial "icon.html" .i }}{{ end }}</span><b>{{ .v }}</b><span>{{ .t }}</span></a>
+      {{- with .more }}<p class="st-more">{{ range . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</p>{{ end }}
+      {{- with .lv }}<p class="st-lv"><a class="s" href="{{ . }}?level=silver">Silver</a><a class="g" href="{{ . }}?level=gold">Gold</a></p>{{ end }}</li>
+    {{- end }}
+  </ol>
+</section>
+{{- /**/ -}}

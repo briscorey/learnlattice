@@ -1,114 +1,53 @@
-{{ define "head" }}{{ partial "art-css.html" . }}
-<style>
-/* Topic pills carry ink icons; the viewer is a paper card in the ink + wash look (was navy with neon), light and dark */
-.sh-p .ink-icon{width:22px;height:22px;margin:-4px 0;--icon-ink:currentColor}
-.sh-viewer{background:var(--paper);border:2px solid var(--ink-pen);border-radius:6px;box-shadow:8px 8px 0 var(--wash-blue,#A6CBEE)}
-.sh-bar,.sh-links{background:var(--paper-deep);border-color:color-mix(in srgb,var(--ink-pen) 22%,transparent)}
-.sh-bar-icon .ink-icon{width:28px;height:28px;--icon-accent:var(--wash-blue-ink,#1F6FB2)}
-.sh-bar-title{color:var(--ink-pen);font-size:1.1rem;font-weight:600}
-.sh-btn,.sh-link{background:var(--paper);border:1.5px solid var(--ink-pen);color:var(--ink-pen);border-radius:999px;font-size:.78rem}
-.sh-btn:hover,.sh-link:hover{background:var(--paper);border-color:var(--ink-pen);color:var(--ink-pen);box-shadow:3px 3px 0 var(--wash-yellow,#FBE27D)}
-.sh-links-label{color:var(--pencil)}
-.sh-frame{background:var(--paper)}
-</style>
-{{ end }}
+{{- /* /students/help/: 24 explainers, one at a time. Topics: data/student_help.yaml. Pick a topic (or arrive on #algebra) and the
+       explainer opens under the tiles, full width; static/js/student-tool.js lets it grow with its content. Without JavaScript
+       each tile opens the explainer on its own page. */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/student.css") }}{{ end }}
 {{ define "main" }}
-
-<section class="stu-hero">
-  <div class="stu-hero-inner">
-    <h1>I don't understand...</h1>
-    <p>Pick a topic and play with the interactive.</p>
-    <a href="/students/" class="stu-back">← Back to Student Home</a>
+<div class="sp st" data-hash-routes>
+  <header class="st-head" style="--c:var(--geo);--cw:var(--geo-w)">
+    <p class="st-crumb"><a href="/students/">Students</a></p>
+    <h1>I don't understand…</h1>
+    <p>Pick a topic. Move something and watch what happens.</p>
+  </header>
+  <div class="st-help" data-st-help>
+    <div class="st-help-pick">
+      {{- range $s := slice "maths" "science" }}
+      <div class="st-help-g st-help-g--{{ $s }}"><h2>{{ title $s }}</h2><ul>
+        {{- range index site.Data.student_help $s }}
+        {{- if not (fileExists (printf "static/interactives/%s.html" .k)) }}{{ errorf "data/student_help.yaml: no explainer %q" .k }}{{ end }}
+        <li><a href="/interactives/{{ .k }}.html" data-k="{{ .k }}" data-next="{{ .next | jsonify }}">{{ partial "icon.html" .icon }}{{ .t }}</a></li>
+        {{- end }}
+      </ul></div>
+      {{- end }}
+    </div>
+    <section class="st-view" data-st-view hidden aria-labelledby="st-view-h">
+      <div class="st-view-top"><h2 id="st-view-h" tabindex="-1"></h2><button type="button" class="st-back" data-st-all>All topics</button></div>
+      <div class="st-tool" data-st-tool data-keep></div>
+      <p class="st-view-next"><b>Try next:</b> <span data-st-next></span></p>
+    </section>
   </div>
-</section>
-
-<section class="sh-section" data-hash-routes>{{/* #<topic> links are routes (checkHash below), not ids: tools/check_built.py fragment check */}}
-  <div class="sh-pills" id="shPills"></div>
-  <div class="sh-viewer" id="shViewer"></div>
-</section>
-
+</div>
 {{ partial "newsletter.html" . }}
+<script src="{{ partialCached "asset.html" "/js/student-tool.js" "/js/student-tool.js" }}" defer></script>
 <script>
-(function(){
-var T = [
-  {t:"Negative Numbers",i:"{{ partialCached "icon-href.html" "number-line" "number-line" }}",s:"/interactives/negative-numbers.html",l:[{n:"Algebra balance scale",u:"/interactives/algebra.html"},{n:"Equations step by step",u:"/worked-examples/solving-linear-equation.html"}]},
-  {t:"Fractions",i:"{{ partialCached "icon-href.html" "fraction" "fraction" }}",s:"/interactives/fractions.html",l:[{n:"Percentage change",u:"/worked-examples/percentage-change.html"},{n:"The Fairness Problem",u:"/resources/the-fairness-problem-fractions-inquiry/"}]},
-  {t:"Percentages",i:"{{ partialCached "icon-href.html" "percent" "percent" }}",s:"/interactives/percentages.html",l:[{n:"Percentage change step by step",u:"/worked-examples/percentage-change.html"},{n:"The Recipe Problem",u:"/resources/ratio-recipe-investigation/"}]},
-  {t:"Ratio",i:"{{ partialCached "icon-href.html" "ratio" "ratio" }}",s:"/interactives/ratio.html",l:[{n:"The Recipe Problem",u:"/resources/ratio-recipe-investigation/"},{n:"Proportional reasoning",u:"/worked-examples/percentage-change.html"}]},
-  {t:"Algebra",i:"{{ partialCached "icon-href.html" "variable-x" "variable-x" }}",s:"/interactives/algebra.html",l:[{n:"Pattern Lab",u:"/resources/pattern-lab-game/"},{n:"nth term step by step",u:"/worked-examples/nth-term.html"}]},
-  {t:"Sequences",i:"{{ partialCached "icon-href.html" "sequence" "sequence" }}",s:"/interactives/sequences.html",l:[{n:"nth term step by step",u:"/worked-examples/nth-term.html"},{n:"The Staircase Problem",u:"/resources/the-staircase-problem-algebra-investigation/"}]},
-  {t:"Coordinates",i:"{{ partialCached "icon-href.html" "coordinate-grid" "coordinate-grid" }}",s:"/interactives/coordinates.html",l:[{n:"Transform! game",u:"/resources/transform-game/"},{n:"Scatter graphs investigation",u:"/resources/grade-8-scatter-graphs-investigation/"}]},
-  {t:"Transformations",i:"{{ partialCached "icon-href.html" "mirror" "mirror" }}",s:"/interactives/transformations.html",l:[{n:"Transform! game",u:"/resources/transform-game/"},{n:"Tessellation Explorer",u:"/resources/grade-6-tessellation-explorer-investigation/"}]},
-  {t:"Graphs",i:"{{ partialCached "icon-href.html" "graph" "graph" }}",s:"/interactives/graph-reading.html",l:[{n:"Line of best fit",u:"/worked-examples/line-of-best-fit.html"},{n:"Height vs Armspan",u:"/resources/grade-8-scatter-graphs-investigation/"}]},
-  {t:"Averages",i:"{{ partialCached "icon-href.html" "histogram" "histogram" }}",s:"/interactives/mean-median-mode.html",l:[{n:"Mean from frequency table",u:"/worked-examples/mean-from-table.html"},{n:"The Misleading Graph",u:"/resources/the-misleading-graph-statistics-investigation/"}]},
-  {t:"Area & Perimeter",i:"{{ partialCached "icon-href.html" "shapes" "shapes" }}",s:"/interactives/area-perimeter.html",l:[{n:"Tessellation Explorer",u:"/resources/grade-6-tessellation-explorer-investigation/"},{n:"Transform! game",u:"/resources/transform-game/"}]},
-  {t:"Probability",i:"{{ partialCached "icon-href.html" "dice" "dice" }}",s:"/interactives/probability.html",l:[{n:"Probability Lab game",u:"/resources/probability-lab-game/"},{n:"Is This Die Cheating?",u:"/resources/is-this-die-cheating-probability-investigation/"}]},
-  {t:"Cells",i:"{{ partialCached "icon-href.html" "cell" "cell" }}",s:"/interactives/cells.html",l:[{n:"Cell Explorer game",u:"/resources/cell-explorer-game/"},{n:"Body Systems Inquiry",u:"/resources/grade-6-body-systems-inquiry-companion-investigation-pack/"}]},
-  {t:"Genetics",i:"{{ partialCached "icon-href.html" "dna" "dna" }}",s:"/interactives/genetics.html",l:[{n:"Why Do We Look Like Our Parents?",u:"/resources/why-do-we-look-like-our-parents/"},{n:"Punnett Squares worked",u:"/worked-examples/punnett-squares.html"}]},
-  {t:"Density",i:"{{ partialCached "icon-href.html" "scales" "scales" }}",s:"/interactives/density.html",l:[{n:"Density step by step",u:"/worked-examples/calculating-density.html"},{n:"The Sinking Orange",u:"/resources/density-and-floating-investigation/"}]},
-  {t:"Forces",i:"{{ partialCached "icon-href.html" "force" "force" }}",s:"/interactives/forces.html",l:[{n:"Feather and Hammer",u:"/resources/forces-and-falling-investigation/"},{n:"The Impossible Lift",u:"/resources/simple-machines-investigation/"}]},
-  {t:"Energy",i:"{{ partialCached "icon-href.html" "bolt" "bolt" }}",s:"/interactives/energy.html",l:[{n:"Where Does Energy Go?",u:"/resources/energy-transfer-investigation/"},{n:"E = \u00bdmv\u00b2 worked",u:"/worked-examples/substitution.html"}]},
-  {t:"Waves",i:"{{ partialCached "icon-href.html" "wave" "wave" }}",s:"/interactives/waves.html",l:[{n:"Can You See Sound?",u:"/resources/waves-and-sound-investigation/"},{n:"Speed, Distance, Time",u:"/worked-examples/speed-distance-time.html"}]},
-  {t:"Circuits",i:"{{ partialCached "icon-href.html" "circuit" "circuit" }}",s:"/interactives/circuits.html",l:[{n:"Circuit Challenge game",u:"/resources/circuit-challenge-game/"},{n:"The Circuit Detective",u:"/resources/electricity-and-circuits-investigation/"}]},
-  {t:"Particles",i:"{{ partialCached "icon-href.html" "particles" "particles" }}",s:"/interactives/particles.html",l:[{n:"Particle Party game",u:"/resources/particle-party-game/"},{n:"Disappearing Candle",u:"/resources/the-disappearing-candle-chemistry-investigation/"}]},
-  {t:"pH Scale",i:"{{ partialCached "icon-href.html" "pipette" "pipette" }}",s:"/interactives/ph-scale.html",l:[{n:"Acids & Bases Investigation",u:"/resources/acids-bases-and-neutralisation-investigation/"},{n:"Indicators and pH",u:"/resources/investigating-indicators-and-ph/"}]},
-  {t:"Reactions",i:"{{ partialCached "icon-href.html" "flask" "flask" }}",s:"/interactives/chemical-reactions.html",l:[{n:"Reaction rates lab",u:"/resources/reaction-rates-and-collision-theory-lab/"},{n:"The Rusting Race",u:"/resources/the-rusting-race/"}]},
-  {t:"Tectonics",i:"{{ partialCached "icon-href.html" "volcano" "volcano" }}",s:"/interactives/plate-tectonics.html",l:[{n:"Tectonic Puzzle game",u:"/resources/tectonic-puzzle-game/"},{n:"Reading Rocks",u:"/resources/reading-rocks-earth-science-investigation/"}]},
-  {t:"Food Webs",i:"{{ partialCached "icon-href.html" "leaf" "leaf" }}",s:"/interactives/food-webs.html",l:[{n:"Cell Explorer",u:"/resources/cell-explorer-game/"},{n:"The Invisible Thread",u:"/resources/the-invisible-thread-ecology-investigation/"}]}
-];
-
-function ico(h){return '<svg class="ink-icon" aria-hidden="true"><use href="'+h+'"></use></svg>';}
-
-var cur=0, pills=document.getElementById('shPills'), viewer=document.getElementById('shViewer');
-
-// Build pills once
-T.forEach(function(t,i){
-  var b=document.createElement('button');
-  b.className='sh-p'+(i===0?' on':'');
-  b.dataset.i=i;
-  b.innerHTML=ico(t.i)+'<span>'+t.t+'</span>';
-  b.onclick=function(){show(i)};
-  pills.appendChild(b);
+addEventListener('DOMContentLoaded', function () {
+  var root = document.querySelector('[data-st-help]'), view = root.querySelector('[data-st-view]'), pick = root.querySelector('.st-help-pick');
+  var box = view.querySelector('[data-st-tool]'), h = view.querySelector('h2'), next = view.querySelector('[data-st-next]');
+  var links = [].slice.call(root.querySelectorAll('[data-k]'));
+  function show(a, focus) {
+    links.forEach(function (x) { if (x === a) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+    view.hidden = !a; pick.hidden = !!a; box.innerHTML = '';
+    if (!a) return;
+    h.textContent = a.textContent.trim(); box.classList.remove('is-ready');
+    var f = document.createElement('iframe'); f.title = h.textContent; f.style.height = '520px'; f.src = a.getAttribute('href'); box.appendChild(f); if (window.LLStudentTool) LLStudentTool(box);
+    next.innerHTML = ''; JSON.parse(a.dataset.next).forEach(function (n) { var l = document.createElement('a'); l.href = n.u; l.textContent = n.t; next.appendChild(l); });
+    if (focus) h.focus({ preventScroll: true });
+    root.scrollIntoView({ block: 'start' });
+  }
+  function route(e) { var k = location.hash.slice(1); show(links.filter(function (x) { return x.dataset.k === k; })[0], !!e); }
+  links.forEach(function (a) { a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); location.hash = a.dataset.k; }); });
+  view.querySelector('[data-st-all]').addEventListener('click', function () { var k = location.hash.slice(1); history.pushState(null, '', location.pathname); route(); links.forEach(function (x) { if (x.dataset.k === k) x.focus(); }); });
+  addEventListener('hashchange', route); addEventListener('popstate', route); route();
 });
-
-function show(i){
-  cur=i; var t=T[i];
-  pills.querySelectorAll('.sh-p').forEach(function(p,j){p.classList.toggle('on',j===i)});
-
-  // Calculate frame height: viewport minus hero, pills, bar, links, and some padding
-  var fh=Math.max(340, Math.min(560, window.innerHeight - 280));
-
-  viewer.innerHTML=
-    '<div class="sh-bar">'+
-      '<div class="sh-bar-left"><span class="sh-bar-icon">'+ico(t.i)+'</span><span class="sh-bar-title">'+t.t+'</span></div>'+
-      '<div class="sh-bar-right">'+
-        '<button class="sh-btn" onclick="nav(-1)">\u2190 Prev</button>'+
-        '<button class="sh-btn" onclick="nav(1)">Next \u2192</button>'+
-        '<button class="sh-btn" onclick="window.open(T['+i+'].s,\'_blank\')">\u2197 Fullscreen</button>'+
-      '</div>'+
-    '</div>'+
-    '<iframe class="sh-frame" style="height:'+fh+'px" src="'+t.s+'" loading="lazy" title="'+t.t+'"></iframe>'+
-    '<div class="sh-links">'+
-      '<span class="sh-links-label">Try next</span>'+
-      t.l.map(function(l){return '<a href="'+l.u+'" class="sh-link">'+l.n+' \u2192</a>'}).join('')+
-    '</div>';
-}
-
-window.T=T;
-window.nav=function(d){ show((cur+d+T.length)%T.length); };
-
-document.addEventListener('keydown',function(e){
-  if(document.activeElement&&document.activeElement.tagName==='IFRAME') return;
-  if(e.key==='ArrowRight'){e.preventDefault();nav(1);}
-  if(e.key==='ArrowLeft'){e.preventDefault();nav(-1);}
-});
-
-// Hash routing: /students/help/#algebra opens that topic
-var hashMap={};T.forEach(function(t,i){var slug=t.s.replace('/interactives/','').replace('.html','');hashMap[slug]=i;});
-function checkHash(){var h=location.hash.replace('#','');if(h&&hashMap[h]!==undefined)show(hashMap[h]);else show(0);}
-checkHash();
-window.addEventListener('hashchange',checkHash);
-})();
 </script>
-
 {{ end }}

@@ -45,17 +45,13 @@
         <p class="eu-lede">{{ $unit.summary }}</p>
         <div class="eu-bigidea"><span class="eu-bigidea-label">Big idea</span><p>{{ $unit.big_idea }}</p></div>
         <div class="eu-hero-actions">
-          <a class="eu-btn eu-btn-solid" href="#eu-practise">Practise the words</a>
-          <a class="eu-btn" href="#eu-mat">A4 word mat</a>
+          <a class="eu-btn eu-btn-solid" href="#eu-words">Learn the words</a>
+          <button type="button" class="eu-btn" data-eu-print hidden>Print the word mat</button>
           {{- if $hasDocx }}<a class="eu-btn" href="{{ $docx }}" download>Word version (.docx)</a>{{ end }}
         </div>
       </div>
       <div class="eu-hero-side">
         <div class="eu-hero-badge" aria-hidden="true"><span class="eu-hero-icon">{{ with partial "eal/unit-icon.html" $unit }}{{ partial "icon.html" . }}{{ end }}</span></div>
-        <ul class="eu-stats" aria-label="Words in this unit">
-          <li><strong>{{ len $terms }}</strong> words</li>
-          {{- range $tiers }}{{ $n := .n }}<li class="eu-stat-t{{ $n }}"><strong>{{ len (where $terms "tier" $n) }}</strong> {{ lower .short }}{{ if ne (len (where $terms "tier" $n)) 1 }}s{{ end }}</li>{{ end }}
-        </ul>
         {{- with $unit.links }}
         <div class="eu-uses">
           <p class="eu-uses-label">Use these words in</p>
@@ -97,22 +93,28 @@
     </div>
   </section>
 
+  {{/* ───────── SETS: six words at a time, in the order of the list (6 to 8 new words a lesson) ───────── */}}
+  {{- $size := 6 }}{{ $nSets := int (math.Ceil (div (float (len $terms)) $size)) }}{{ if and (gt $nSets 1) (lt (mod (len $terms) $size) 3) (ne (mod (len $terms) $size) 0) }}{{ $nSets = sub $nSets 1 }}{{ end }}
+
   {{/* ───────── WORD BANK ───────── */}}
   <section class="eu-bank" id="eu-words" aria-labelledby="eu-words-h">
     <div class="eu-wrap">
       <div class="eu-sec-head">
         <h2 id="eu-words-h">Word bank: {{ len $terms }} {{ lower $unit.title }} words</h2>
-        <p>Look at the picture, read the word, listen to it, then read the meaning and the example. Three colours show three kinds of word:</p>
-        <ul class="eu-legend">
-          {{- range $tiers }}<li class="eu-legend-t{{ .n }}"><span class="eu-tier eu-tier-t{{ .n }}">{{ .name }}</span> {{ .what }}</li>{{ end }}
-        </ul>
+        <p>Learn six at a time. Look, listen, then read.</p>
+      </div>
+      <div class="eu-sets" role="group" aria-label="Sets of words">
+        {{- range $i := seq 0 (sub $nSets 1) }}{{ $f := index $terms (mul $i $size) }}
+        <button type="button" data-eu-set="{{ $i }}" aria-pressed="{{ eq $i 0 }}"><b>{{ add $i 1 }}</b><span>{{ $f.term }}…</span></button>
+        {{- end }}
+        <button type="button" data-eu-set="all" aria-pressed="false"><span>All {{ len $terms }}</span></button>
       </div>
       <ul class="eu-grid" data-eu-grid>
-        {{- range $terms }}
+        {{- range $ti, $term := $terms }}{{ with $term }}
         {{- $t := . -}}
         {{- $tier := index (where $tiers "n" (int (.tier | default 3))) 0 -}}
         {{- $hasPic := and .picture (templates.Exists (printf "partials/eal/pics/%s.html" .picture)) -}}
-        <li class="eu-card eu-t{{ $tier.n }}" id="w-{{ .id }}" data-id="{{ .id }}" data-tier="{{ $tier.n }}" data-pic="{{ cond $hasPic 1 0 }}" data-picid="{{ .picture }}" data-search="{{ lower (delimit (slice .term (delimit (.family | default slice) " ") .def) " ") }}">
+        <li class="eu-card eu-t{{ $tier.n }}" id="w-{{ .id }}" data-id="{{ .id }}" data-set="{{ int (math.Min (div $ti $size) (sub $nSets 1)) }}" data-tier="{{ $tier.n }}" data-pic="{{ cond $hasPic 1 0 }}" data-picid="{{ .picture }}" data-search="{{ lower (delimit (slice .term (delimit (.family | default slice) " ") .def) " ") }}">
           <div class="eu-card-pic" aria-hidden="true">{{ if $hasPic }}{{ partial (printf "eal/pics/%s.html" .picture) $t }}{{ else }}{{ partial "eal/pic-fallback.html" (dict "term" .term "tier" $tier.n) }}{{ end }}</div>
           <div class="eu-card-body">
             <div class="eu-card-top">
@@ -130,8 +132,14 @@
             </div>
           </div>
         </li>
-        {{- end }}
+        {{- end }}{{ end }}
       </ul>
+      <p class="eu-setnav"><a class="eu-btn eu-btn-solid" href="#eu-practise">Practise <span data-eu-setname>these words</span></a><button type="button" class="eu-btn" data-eu-nextset hidden></button></p>
+      <details class="eu-types"><summary>What do the three colours mean?</summary>
+        <ul class="eu-legend">
+          {{- range $tiers }}<li class="eu-legend-t{{ .n }}"><span class="eu-tier eu-tier-t{{ .n }}">{{ .name }}</span> {{ .what }}</li>{{ end }}
+        </ul>
+      </details>
       <p class="eu-none" data-eu-none hidden>No word matches. Try another spelling or show all word types.</p>
     </div>
   </section>
@@ -141,7 +149,7 @@
     <div class="eu-wrap">
       <div class="eu-sec-head">
         <h2 id="eu-practise-h">Practise without writing</h2>
-        <p>Four quick games made from the words above. Tap, click or use the keyboard (Tab, Enter and the arrow keys). No typing needed.</p>
+        <p>Four quick games with <b data-eu-setname>the words above</b>. Tap or use the keyboard. No typing.</p>
       </div>
       <div class="eu-games" data-eu-games>
         <div class="eu-tabs" role="tablist" aria-label="Practice games">
@@ -164,13 +172,14 @@
       <div class="eu-sec-head eu-mat-head">
         <div>
           <h2 id="eu-mat-h">Printable A4 word mat</h2>
-          <p>One dense page with every picture, word and short meaning, to keep on the desk during lessons. Pick a language above to add a home-language column; choose “English only” for an English mat.</p>
+          <p>One page with every picture, word and short meaning, to keep on the desk. It prints in the language you picked above.</p>
         </div>
         <div class="eu-mat-actions">
           <button type="button" class="eu-btn eu-btn-solid" data-eu-print hidden>Print the word mat</button>
           {{- if $hasDocx }}<a class="eu-btn" href="{{ $docx }}" download>Editable Word version</a>{{ end }}
         </div>
       </div>
+      <input type="checkbox" id="eu-matopen" class="eu-vh eu-matopen"><label class="eu-matlabel" for="eu-matopen">Show the whole mat</label>
       <div class="eu-mat" data-eu-mat>
         <div class="eu-mat-top">
           <div class="eu-mat-title"><span class="eu-mat-icon" aria-hidden="true">{{ with partial "eal/unit-icon.html" $unit }}{{ partial "icon.html" . }}{{ end }}</span><div><strong>{{ $unit.title }}</strong><span>Word mat · {{ $unit.subject }}{{ with $gradeText }} · {{ . }}{{ end }}</span></div></div>
@@ -190,10 +199,8 @@
   {{/* ───────── TEACHER NOTES ───────── */}}
   <section class="eu-teach" id="eu-teacher" aria-labelledby="eu-teach-h">
     <div class="eu-wrap">
-      <div class="eu-sec-head">
-        <h2 id="eu-teach-h">Teacher notes: using this word bank with EAL learners</h2>
-        <p>For EAL, ELL and EAL/D students and any multilingual learners in an MYP {{ $subjWord }} class. The page keeps English as the main language: the home language is there on demand, one word at a time, so students are not faced with a full bilingual page.</p>
-      </div>
+      <details class="eu-tfold"><summary><h2 id="eu-teach-h">Teacher notes: using this word bank with EAL learners</h2></summary>
+      <div class="eu-sec-head"><p>For EAL, ELL and EAL/D students and any multilingual learners in an MYP {{ $subjWord }} class. The page keeps English as the main language: the home language is there on demand, one word at a time, so students are not faced with a full bilingual page.</p></div>
       <div class="eu-teach-grid">
         <div class="eu-tcard eu-tcard-wide">
           <h3><span class="eu-h3-ico" aria-hidden="true">{{ partial "icon.html" "stopwatch" }}</span> Use it in 5 minutes</h3>
@@ -240,6 +247,7 @@
           <p class="eu-tnote">Every translation on this page is marked for review by a native speaker. If a word reads oddly for your students, tell us and we will change it.</p>
         </div>
       </div>
+      </details>
       <div class="eu-more" role="navigation" aria-label="More EAL support">
         <a href="/eal/">{{ partial "icon.html" "compass" }} All EAL support</a>
         <a href="/eal/sentence-frames/">{{ partial "icon.html" "speech" }} Sentence frames</a>

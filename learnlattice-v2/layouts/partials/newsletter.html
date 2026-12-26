@@ -1,7 +1,7 @@
 {{/* Newsletter signup CTA. include on blog posts, resource pages, etc.
      The newsletter is for teachers (adults). Student-facing pages (the /games/ hub, /students/ pages) get one
      line pointing teachers to /newsletter/ instead of an email form. */}}
-{{- $student := or (eq .Section "games") (in (slice "students" "student-practise" "student-help") .Layout) }}
+{{- $student := or (eq .Section "games") (hasPrefix .RelPermalink "/students/") }}
 {{- if $student }}
 <p class="newsletter-teacher-note" style="max-width:720px;margin:40px auto;padding:0 20px;text-align:center;font-size:14px;color:var(--ink-muted)">Teachers: new games and labs go out in a free email every two weeks. <a href="/newsletter/">About the newsletter</a> · <a href="/privacy/">Privacy</a></p>
 {{- else }}

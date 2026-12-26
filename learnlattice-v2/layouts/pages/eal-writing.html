@@ -1,7 +1,7 @@
 {{ define "head" }}{{ partial "eal-hub/head.html" . }}{{ end }}
 
 {{ define "main" }}
-<div class="eh eh-writing">
+<div data-one class="eh eh-writing">
 
 <section class="eh-hero eh-hero-slim eh-wrap" aria-labelledby="eh-title">
   <div class="eh-hero-copy">
@@ -32,15 +32,16 @@
   </ul>
 </section>
 
-<div class="eh-toc eh-wrap eh-noprint" role="navigation" aria-label="Guides on this page">
+<div class="eh-toc eh-wrap eh-noprint" data-one-nav role="navigation" aria-label="Guides on this page">
   <a href="#wg-lab" class="c2">Lab report</a>
   <a href="#wg-explain" class="c1">Explanation</a>
   <a href="#wg-evaluate" class="c3">Evaluation</a>
   <a href="#wg-justify" class="c5">Maths justification</a>
 </div>
+<script>document.querySelector("[data-one]").classList.add("one-js")</script>
 
 {{/* 1. LAB REPORT */}}
-<section class="eh-wg eh-wrap c2" id="wg-lab" aria-labelledby="wg-lab-h">
+<section class="eh-wg eh-wrap c2 is-on" data-one-s id="wg-lab" aria-labelledby="wg-lab-h">
   <div class="eh-org-head">
     <div><span class="eh-org-n">1</span><h2 id="wg-lab-h">Lab report</h2><p>Reports what you planned, did and found. Plan and method support MYP Sciences Criterion B; results and conclusion support Criterion C.</p></div>
     <div class="eh-org-meta"><span class="eh-chip">Sciences B</span><span class="eh-chip">Sciences C</span><button type="button" class="eh-btn eh-btn-sm eh-noprint" data-eh-print="wg-lab">Print this</button></div>
@@ -74,7 +75,7 @@
 </section>
 
 {{/* 2. EXPLANATION */}}
-<section class="eh-wg eh-wrap c1" id="wg-explain" aria-labelledby="wg-explain-h">
+<section class="eh-wg eh-wrap c1" data-one-s id="wg-explain" aria-labelledby="wg-explain-h">
   <div class="eh-org-head">
     <div><span class="eh-org-n">2</span><h2 id="wg-explain-h">Science explanation</h2><p>Says why or how something happens, as a chain of causes. Answers "explain" questions in MYP Sciences Criterion A.</p></div>
     <div class="eh-org-meta"><span class="eh-chip">Sciences A</span><span class="eh-chip">Explain</span><button type="button" class="eh-btn eh-btn-sm eh-noprint" data-eh-print="wg-explain">Print this</button></div>
@@ -106,7 +107,7 @@
 </section>
 
 {{/* 3. EVALUATION */}}
-<section class="eh-wg eh-wrap c3" id="wg-evaluate" aria-labelledby="wg-evaluate-h">
+<section class="eh-wg eh-wrap c3" data-one-s id="wg-evaluate" aria-labelledby="wg-evaluate-h">
   <div class="eh-org-head">
     <div><span class="eh-org-n">3</span><h2 id="wg-evaluate-h">Evaluation of a method</h2><p>Weighs strengths and weaknesses, then suggests improvements with a reason. Part of MYP Sciences Criterion C.</p></div>
     <div class="eh-org-meta"><span class="eh-chip">Sciences C</span><span class="eh-chip">Evaluate</span><button type="button" class="eh-btn eh-btn-sm eh-noprint" data-eh-print="wg-evaluate">Print this</button></div>
@@ -138,7 +139,7 @@
 </section>
 
 {{/* 4. MATHS JUSTIFICATION */}}
-<section class="eh-wg eh-wrap c5" id="wg-justify" aria-labelledby="wg-justify-h">
+<section class="eh-wg eh-wrap c5" data-one-s id="wg-justify" aria-labelledby="wg-justify-h">
   <div class="eh-org-head">
     <div><span class="eh-org-n">4</span><h2 id="wg-justify-h">Maths justification</h2><p>Gives a clear answer and the mathematical reason for it. Used for "justify" and "verify" in MYP Mathematics Criteria B and C.</p></div>
     <div class="eh-org-meta"><span class="eh-chip">Maths B</span><span class="eh-chip">Maths C</span><span class="eh-chip">Justify</span><button type="button" class="eh-btn eh-btn-sm eh-noprint" data-eh-print="wg-justify">Print this</button></div>
@@ -178,5 +179,6 @@
 </section>
 
 </div>
+<script src="{{ partialCached "asset.html" "/js/one-at-a-time.js" "/js/one-at-a-time.js" }}" defer></script>
 {{ partial "eal-hub/script.html" . }}
 {{ end }}
