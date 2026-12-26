@@ -311,7 +311,7 @@ function mount(box) {
           w.innerHTML = '<div class="llg-ask">' + (o.head ? '<div class="llg-ask-h">' + o.head + '</div>' : '') + (qn.pic ? '<div class="llg-ask-p">' + qn.pic + '</div>' : '') + '<p class="llg-ask-q">' + qn.q + '</p><div class="llg-opts">' + qn.opts.map(function (x, i) { return '<button type="button" data-i="' + i + '"><i>' + (i + 1) + '</i><span>' + x.t + '</span></button>'; }).join('') + '</div></div>';
           var done = false, choose = function (i) {
             if (done || s.paused || !qn.opts[i]) return; done = true; s._ask = null; var opt = qn.opts[i], bs = w.querySelectorAll('.llg-opts button'); bs.forEach(function (b, k) { b.disabled = true; if (qn.opts[k].ok) b.classList.add('ok'); }); if (!opt.ok) bs[i].classList.add('no');
-            log.push({ok: opt.ok, q: qn.q, a: qn.a, you: opt.t, why: qn.x || opt.why, skill: qn.c}); if (!opt.ok && s.deck) s.deck.miss(qn);
+            log.push({ok: opt.ok, q: qn.q, pic: qn.pic, a: qn.a, you: opt.t, why: qn.x || opt.why, skill: qn.c}); if (!opt.ok && s.deck) s.deck.miss(qn);
             LLG.sfx(opt.ok ? 'ok' : 'no');
             var fin = function () { if (own) w.remove(); res({ok: opt.ok, opt: opt, i: i}); };
             if (o.explain === false || opt.ok && !o.always) s.wait(opt.ok ? 650 : 900).then(fin); else s.feedback({ok: opt.ok, why: opt.ok ? qn.x : (opt.why ? opt.why + ' ' : '') + (qn.x || ''), show: opt.ok ? '' : 'Answer: <b>' + qn.a + '</b>'}).then(fin);
@@ -331,7 +331,7 @@ function mount(box) {
       if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || !box.isConnected) return;
       if (e.key === 'Escape' && !document.fullscreenElement) { if (!ov.hidden && s.paused) { ov.hidden = true; s.pause(false); } else s.pause(true); }
       if (s.paused) return;
-      if (s._ask && /^[1-4]$/.test(e.key)) { e.preventDefault(); s._ask.choose(+e.key - 1); }
+      if (s._ask && /^[1-4]$/.test(e.key)) { e.preventDefault(); if (e.repeat) return; s._ask.choose(+e.key - 1); }
       else if (!fb.hidden && e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); s._fb && s._fb(); }
       else if (s.key && fb.hidden) s.key(e.key, e);
     });
@@ -346,7 +346,7 @@ function mount(box) {
     var head = o.title || (teams ? (wins.length > 1 ? 'A draw!' : esc(tm[0].name) + ' wins!') : ['Good start', 'Good start', 'Well done', 'Brilliant'][st]);
     var html = '<div class="llg-end"><div class="llg-end-l">' + (teams ? '<ol class="llg-podium">' + tm.map(function (x) { return '<li style="--c:' + x.col.wash + '">' + x.creature + '<b>' + esc(x.name) + '</b><span>' + x.score + '</span></li>'; }).join('') + '</ol>' : '<div class="llg-end-pic">' + (o.pic || LLG.creature('guide', {tone: 'green', mood: st > 1 ? 'glad' : 'happy', body: 'blob', top: st > 2 ? 'crown' : 'leaf', eyes: 2})) + '</div>') + '</div><div class="llg-card"><h2>' + head + '</h2>' + (teams ? '' : '<p class="llg-stars" role="img" aria-label="' + st + ' of 3 stars">' + [1, 2, 3].map(function (i) { return '<svg viewBox="0 0 24 24" class="' + (i <= st ? 'on' : '') + '"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>'; }).join('') + '</p>') + (o.line ? '<p class="llg-goal">' + o.line + '</p>' : '') +
       (log.length ? '<p class="llg-tally"><b>' + ok + '</b> of <b>' + log.length + '</b> right first time</p>' : '') +
-      (bad.length ? '<div class="llg-look"><h3>Look at these again</h3><ul>' + bad.slice(0, 8).map(function (x) { return '<li><p>' + x.q + '</p><p class="a"><b>' + x.a + '</b>' + (x.why ? ' <span>' + x.why + '</span>' : '') + '</p></li>'; }).join('') + '</ul></div>' : log.length ? '<p class="llg-clean">Nothing to look at again.</p>' : '') +
+      (bad.length ? '<div class="llg-look"><h3>Look at these again</h3><ul>' + bad.slice(0, 8).map(function (x) { return '<li>' + (x.pic ? '<div class="llg-look-p">' + x.pic + '</div>' : '') + '<p>' + x.q + '</p><p class="a"><b>' + x.a + '</b>' + (x.why ? ' <span>' + x.why + '</span>' : '') + '</p></li>'; }).join('') + '</ul></div>' : log.length ? '<p class="llg-clean">Nothing to look at again.</p>' : '') +
       '<div class="llg-go">' + (more ? '<button type="button" class="llg-btn llg-btn--main" data-a="harder">Try ' + LV[ks[ks.indexOf(s.level) + 1]][0].toLowerCase() + '</button>' : '') + '<button type="button" class="llg-btn' + (more ? '' : ' llg-btn--main') + '" data-a="again">Play again</button><button type="button" class="llg-btn" data-a="home">' + (def.packs ? 'Change topic' : 'Start screen') + '</button>' + (log.length ? '<button type="button" class="llg-btn" data-a="print">Print result</button>' : '') + '</div></div></div>';
     if (!set.keep) set.code = q.get('code') ? set.code : '';
     over('llg-ov--end', html); bPause.hidden = bHelp.hidden = true; box.classList.remove('is-play'); fb.hidden = true;
@@ -356,7 +356,7 @@ function mount(box) {
   }
   function printResult() {
     var L = LLG._last, tp = topicOf(set.topic), w = document.querySelector('.llg-print') || document.body.appendChild(h('section', 'llg-print'));
-    w.innerHTML = '<h1>' + esc(def.name) + (tp ? ': ' + esc(tp.name) : '') + '</h1><p>Name: ______________________________ &nbsp; Class: ____________ &nbsp; Date: ____________</p><p>Level: <b>' + LV[L.s.level][0] + '</b> &nbsp; Right first time: <b>' + L.ok + ' of ' + L.log.length + '</b></p>' + (L.bad.length ? '<h2>Look at these again</h2><ol>' + L.bad.map(function (x) { return '<li>' + x.q + '<br><b>' + x.a + '</b> ' + (x.why || '') + '</li>'; }).join('') + '</ol>' : '') + '<h2>One thing I know now that I did not know before</h2><p class="lines">&nbsp;</p><p class="lines">&nbsp;</p><p class="foot">learnlattice.org/games</p>';
+    w.innerHTML = '<h1>' + esc(def.name) + (tp ? ': ' + esc(tp.name) : '') + '</h1><p>Name: ______________________________ &nbsp; Class: ____________ &nbsp; Date: ____________</p><p>Level: <b>' + LV[L.s.level][0] + '</b> &nbsp; Right first time: <b>' + L.ok + ' of ' + L.log.length + '</b></p>' + (L.bad.length ? '<h2>Look at these again</h2><ol>' + L.bad.map(function (x) { return '<li>' + (x.pic ? '<div class="llg-look-p">' + x.pic + '</div>' : '') + x.q + '<br><b>' + x.a + '</b> ' + (x.why || '') + '</li>'; }).join('') + '</ol>' : '') + '<h2>One thing I know now that I did not know before</h2><p class="lines">&nbsp;</p><p class="lines">&nbsp;</p><p class="foot">learnlattice.org/games</p>';
     document.documentElement.classList.add('llg-printing'); root.print(); setTimeout(function () { document.documentElement.classList.remove('llg-printing'); }, 500);
   }
   box._api = {play: play, set: set, start: start, stop: function () { stop(); start(); }, get g() { return g; }};
