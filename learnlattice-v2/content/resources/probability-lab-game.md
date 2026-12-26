@@ -6,7 +6,7 @@ date: 2026-01-22
 lastmod: 2026-12-26
 description: Snails race on dice, spinners and bags. Students choose the best chance and prove it before the race. Good choices score, not luck.
 hook: Choose the snail with the best chance, then watch the race.
-seo_title: 'Probability Game: Dice, Spinners, Trees (Grades 6–9)'
+seo_title: "Probability Game: Snail Race, Free (Grades 6–9)"
 seo_description: A free probability game with snail races. Prove the best chance first, then test it hundreds of times. Dice, spinners, bags and trees. No login.
 resource_types:
 - Game

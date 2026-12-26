@@ -6,7 +6,7 @@ date: 2025-11-21
 lastmod: 2026-12-26
 description: Feed a cartoon function machine, read what comes out, and set the dials to its rule. Then prove the rule on a surprise number.
 hook: Feed the machine, find its rule, prove it.
-seo_title: 'nth Term Game: Function Machines, Free (Grades 6–9)'
+seo_title: "Sequences and nth Term Game: Rule Machine, Free"
 seo_description: A free function machine game for sequences and the nth term. Choose good tests, find the rule and prove it. Three levels, no login, any screen.
 resource_types:
 - Game

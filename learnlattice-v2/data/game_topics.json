@@ -1,5 +1,6 @@
 {
  "light": {
+  "id": "light",
   "name": "Light",
   "subject": "science",
   "icon": "ray",
@@ -173,6 +174,7 @@
   ]
  },
  "forces": {
+  "id": "forces",
   "name": "Forces",
   "subject": "science",
   "icon": "force",
@@ -346,6 +348,7 @@
   ]
  },
  "electricity": {
+  "id": "electricity",
   "name": "Electricity",
   "subject": "science",
   "icon": "circuit",
@@ -519,6 +522,7 @@
   ]
  },
  "energy": {
+  "id": "energy",
   "name": "Energy",
   "subject": "science",
   "icon": "bolt",
@@ -692,6 +696,7 @@
   ]
  },
  "waves": {
+  "id": "waves",
   "name": "Waves and sound",
   "subject": "science",
   "icon": "wave",
@@ -865,6 +870,7 @@
   ]
  },
  "cells": {
+  "id": "cells",
   "name": "Cells",
   "subject": "science",
   "icon": "cell",
@@ -1038,6 +1044,7 @@
   ]
  },
  "life": {
+  "id": "life",
   "name": "Life processes",
   "subject": "science",
   "icon": "heart-organ",
@@ -1211,6 +1218,7 @@
   ]
  },
  "ecosystems": {
+  "id": "ecosystems",
   "name": "Ecosystems",
   "subject": "science",
   "icon": "leaf",
@@ -1384,6 +1392,7 @@
   ]
  },
  "genetics": {
+  "id": "genetics",
   "name": "Genetics",
   "subject": "science",
   "icon": "dna",
@@ -1557,6 +1566,7 @@
   ]
  },
  "particles": {
+  "id": "particles",
   "name": "Particles",
   "subject": "science",
   "icon": "particles",
@@ -1730,6 +1740,7 @@
   ]
  },
  "mixtures": {
+  "id": "mixtures",
   "name": "Separating mixtures",
   "subject": "science",
   "icon": "funnel",
@@ -1903,6 +1914,7 @@
   ]
  },
  "acids": {
+  "id": "acids",
   "name": "Acids and alkalis",
   "subject": "science",
   "icon": "pipette",
@@ -2076,6 +2088,7 @@
   ]
  },
  "reactions": {
+  "id": "reactions",
   "name": "Chemical reactions",
   "subject": "science",
   "icon": "flask",
@@ -2249,6 +2262,7 @@
   ]
  },
  "atoms": {
+  "id": "atoms",
   "name": "Atoms and elements",
   "subject": "science",
   "icon": "atom",
@@ -2422,6 +2436,7 @@
   ]
  },
  "density": {
+  "id": "density",
   "name": "Density",
   "subject": "science",
   "icon": "scales",
@@ -2595,6 +2610,7 @@
   ]
  },
  "earth": {
+  "id": "earth",
   "name": "Earth",
   "subject": "science",
   "icon": "volcano",
@@ -2768,6 +2784,7 @@
   ]
  },
  "space": {
+  "id": "space",
   "name": "Space",
   "subject": "science",
   "icon": "planet",
@@ -2941,6 +2958,7 @@
   ]
  },
  "negatives": {
+  "id": "negatives",
   "name": "Negative numbers",
   "subject": "maths",
   "icon": "number-line",
@@ -3114,6 +3132,7 @@
   ]
  },
  "order": {
+  "id": "order",
   "name": "Order of operations",
   "subject": "maths",
   "icon": "calculator",
@@ -3287,6 +3306,7 @@
   ]
  },
  "factors": {
+  "id": "factors",
   "name": "Factors and multiples",
   "subject": "maths",
   "icon": "abacus",
@@ -3460,6 +3480,7 @@
   ]
  },
  "fractions": {
+  "id": "fractions",
   "name": "Fractions",
   "subject": "maths",
   "icon": "fraction",
@@ -3633,6 +3654,7 @@
   ]
  },
  "percentages": {
+  "id": "percentages",
   "name": "Percentages",
   "subject": "maths",
   "icon": "percent",
@@ -3806,6 +3828,7 @@
   ]
  },
  "ratio": {
+  "id": "ratio",
   "name": "Ratio",
   "subject": "maths",
   "icon": "ratio",
@@ -3979,6 +4002,7 @@
   ]
  },
  "expressions": {
+  "id": "expressions",
   "name": "Algebraic expressions",
   "subject": "maths",
   "icon": "variable-x",
@@ -4152,6 +4176,7 @@
   ]
  },
  "brackets": {
+  "id": "brackets",
   "name": "Expanding and factorising",
   "subject": "maths",
   "icon": "brackets",
@@ -4325,6 +4350,7 @@
   ]
  },
  "equations": {
+  "id": "equations",
   "name": "Equations",
   "subject": "maths",
   "icon": "balance",
@@ -4498,6 +4524,7 @@
   ]
  },
  "sequences": {
+  "id": "sequences",
   "name": "Sequences",
   "subject": "maths",
   "icon": "sequence",
@@ -4671,6 +4698,7 @@
   ]
  },
  "graphs": {
+  "id": "graphs",
   "name": "Straight line graphs",
   "subject": "maths",
   "icon": "graph",
@@ -4844,6 +4872,7 @@
   ]
  },
  "area": {
+  "id": "area",
   "name": "Area and perimeter",
   "subject": "maths",
   "icon": "shapes",
@@ -5017,6 +5046,7 @@
   ]
  },
  "angles": {
+  "id": "angles",
   "name": "Angles",
   "subject": "maths",
   "icon": "angle",
@@ -5190,6 +5220,7 @@
   ]
  },
  "pythagoras": {
+  "id": "pythagoras",
   "name": "Pythagoras",
   "subject": "maths",
   "icon": "triangle-right",
@@ -5363,6 +5394,7 @@
   ]
  },
  "transformations": {
+  "id": "transformations",
   "name": "Transformations",
   "subject": "maths",
   "icon": "mirror",
@@ -5536,6 +5568,7 @@
   ]
  },
  "averages": {
+  "id": "averages",
   "name": "Averages",
   "subject": "maths",
   "icon": "histogram",
@@ -5709,6 +5742,7 @@
   ]
  },
  "probability": {
+  "id": "probability",
   "name": "Probability",
   "subject": "maths",
   "icon": "dice",
@@ -5882,6 +5916,7 @@
   ]
  },
  "quadratics": {
+  "id": "quadratics",
   "name": "Quadratics",
   "subject": "maths",
   "icon": "parabola",

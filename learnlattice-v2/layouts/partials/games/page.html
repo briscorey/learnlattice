@@ -12,7 +12,7 @@
 </header>
 {{- if eq $c.mode "class" }}
 <section class="gp-sec" aria-labelledby="gp-topics"><h2 id="gp-topics">Choose a topic</h2><p class="gp-sub">One tap loads the questions into the game.</p>
-  {{ range slice (dict "k" "science" "t" "Science") (dict "k" "maths" "t" "Maths") }}<h3 class="gp-h3">{{ .t }}</h3><ul class="gp-topics">{{ $k := .k }}{{ range $id, $t := site.Data.game_topics }}{{ if eq $t.subject $k }}<li><a href="#topic={{ $id }}" data-gp-topic="{{ $id }}" style="--c:var(--wash-{{ $t.tone }})">{{ partial "icon.html" $t.icon }}{{ $t.name }}</a></li>{{ end }}{{ end }}</ul>{{ end }}
+  {{ range slice (dict "k" "science" "t" "Science") (dict "k" "maths" "t" "Maths") }}<h3 class="gp-h3">{{ .t }}</h3><ul class="gp-topics">{{ $k := .k }}{{ range sort site.Data.game_topics "name" }}{{ $t := . }}{{ $id := .id }}{{ if eq $t.subject $k }}<li><a href="#topic={{ $id }}" data-gp-topic="{{ $id }}" style="--c:var(--wash-{{ $t.tone }})">{{ partial "icon.html" $t.icon }}{{ $t.name }}</a></li>{{ end }}{{ end }}</ul>{{ end }}
 </section>
 {{- end }}
 <section class="gp-sec" aria-labelledby="gp-run"><h2 id="gp-run">Three ways to use it</h2>

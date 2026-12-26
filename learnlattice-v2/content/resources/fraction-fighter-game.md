@@ -6,7 +6,7 @@ date: 2026-03-02
 lastmod: 2026-12-26
 description: Pour true amounts into one glass, cut its marks until every vial fits, and mark where the potion will stop.
 hook: Cut the marks, tie the ribbon, pour the potion.
-seo_title: 'Fractions Game: Free, No Login (Grades 6–7)'
+seo_title: "Fractions Game: Potion Pour, Free (Grades 6–7)"
 seo_description: A free fractions game with real pouring. Cut the glass into equal parts, find a common denominator and see 1/2 + 1/3 land on 5/6. No login.
 resource_types:
 - Game

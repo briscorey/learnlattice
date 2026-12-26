@@ -17,7 +17,7 @@
 </div>
 {{- with $own }}
 <section class="gp-sec" aria-labelledby="own"><h2 id="own">Learn it by playing</h2><p class="gp-sub">Here {{ lower $t.name }} is the game itself.</p>
-  <ul class="gc-grid">{{ range . }}{{ partial "games/card.html" (dict "g" .) }}{{ end }}</ul>
+  <ul class="gc-grid{{ if eq (len .) 1 }} gc-grid--1{{ end }}">{{ range . }}{{ partial "games/card.html" (dict "g" .) }}{{ end }}</ul>
 </section>
 {{- end }}
 <section class="gp-sec" aria-labelledby="cls"><h2 id="cls">Review it as a class</h2><p class="gp-sub">Each game opens with {{ lower $t.name }} questions already loaded.</p>

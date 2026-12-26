@@ -61,6 +61,11 @@ class Games(unittest.TestCase):
         self.run_tool("node", "tools/gen_game_data.js", "--check")
         self.run_tool("python3", "tools/gen_game_topics.py", "--check")
 
+    def test_suite_covers_are_valid(self):
+        import xml.dom.minidom
+        for f in glob.glob(os.path.join(ROOT, "static/img/games/covers/*.svg")):
+            xml.dom.minidom.parse(f)
+
     def test_suite_manners(self):
         """A game keeps no data, calls nothing outside and can be finished by the test robot."""
         for f in glob.glob(os.path.join(ROOT, "static/js/games/*.js")):
