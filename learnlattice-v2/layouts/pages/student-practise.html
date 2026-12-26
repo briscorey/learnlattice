@@ -1,74 +1,47 @@
+{{- /* /students/practise/: every worksheet generator's online version (instant marking, three levels), by topic, with a worked
+       example beside it where one exists. Skills: data/worksheets.yaml. Worked examples: partials/maths/static-tools.html. */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/student.css") }}{{ end }}
 {{ define "main" }}
-
-{{/* Static worked examples (partials/maths/static-tools.html) plus any Worked Example resource pages */}}
-{{ $worked := slice }}
-{{ range (partialCached "maths/static-tools.html" site "st").worked }}{{ $worked = $worked | append (dict "u" .u "t" .t "d" .d "sci" (eq .b "science")) }}{{ end }}
-{{ range where (partialCached "resources-live.html" site "live") "Params.resource_types" "intersect" (slice "Worked Example") }}{{ $worked = $worked | append (dict "u" .RelPermalink "t" (.Title | strings.TrimPrefix "Worked Example: ") "d" (.Description | truncate 110) "sci" (not (in (.Params.subjects | default slice) "Mathematics"))) }}{{ end }}
-
-<section class="stu-hero">
-  <div class="stu-hero-inner">
+{{- $ex := dict "solving-equations" "solving-linear-equation" "nth-term" "nth-term" "substitution" "substitution" "straight-line-graphs" "distance-time-graphs" "speed-distance-time" "speed-distance-time" "percentage-change" "percentage-change" "pythagoras" "pythagoras" "averages" "mean-from-table" "scatter-graphs" "line-of-best-fit" "balancing-equations" "balancing-equations" "density" "calculating-density" "punnett-squares" "punnett-squares" }}
+{{- $live := where site.Data.worksheets.skills "status" "live" }}
+{{- $branches := site.Data.worksheet_branches.branches }}
+<div class="sp st">
+  <header class="st-head" style="--c:var(--num);--cw:var(--num-w)">
+    <p class="st-crumb"><a href="/students/">Students</a></p>
     <h1>Practise</h1>
-    <p>Step-by-step worked examples. Click to reveal one line at a time. Go at your own pace: no timer, no score.</p>
-    <a href="/students/" class="stu-back">← Back to Student Home</a>
+    <p>Pick a skill and a level. Type your answer and see at once if it is right. New questions every time.</p>
+  </header>
+  <p class="st-lvkey"><i><span class="b">Bronze</span> to start</i><i><span class="s">Silver</span> when bronze feels easy</i><i><span class="g">Gold</span> for a challenge</i></p>
+  <div class="st-prac" data-st-prac>
+    <div class="st-bar"><div class="st-subs" role="group" aria-label="Subject" data-st-psubs hidden><button type="button" data-s="maths" aria-pressed="true">{{ partial "icon.html" "shapes" }}Maths</button><button type="button" data-s="science" aria-pressed="false">{{ partial "icon.html" "flask" }}Science</button></div>
+    <label class="st-find" hidden><span class="visually-hidden">Find a skill</span><input type="search" placeholder="Find a skill, like fractions" autocomplete="off"></label></div>
+    {{- range $b := $branches }}{{ $subj := .subject | default "maths" }}{{ $names := slice .name }}{{ with .also }}{{ $names = $names | append . }}{{ end }}
+    {{- $mine := slice }}{{ range $live }}{{ if in $names .branch }}{{ $mine = $mine | append . }}{{ end }}{{ end }}
+    {{- with $mine }}
+    <section class="st-pg" data-s="{{ $subj }}" style="--c:{{ $b.colour }}" aria-labelledby="pg-{{ $b.key }}-{{ $b.dir }}"><h2 id="pg-{{ $b.key }}-{{ $b.dir }}">{{ $b.name }}</h2>
+      <ul>{{ range . }}
+        <li data-q="{{ lower (printf "%s %s" .title .topic) }}"><b>{{ .title }}</b>{{ with index $ex .id }}<a class="st-ex" href="/worked-examples/{{ . }}.html">Example first</a>{{ end }}<span class="st-lv3"><a class="b" href="{{ .url }}online/?level=bronze" aria-label="{{ .title }}, bronze">Bronze</a><a class="s" href="{{ .url }}online/?level=silver" aria-label="{{ .title }}, silver">Silver</a><a class="g" href="{{ .url }}online/?level=gold" aria-label="{{ .title }}, gold">Gold</a></span></li>
+      {{- end }}</ul></section>
+    {{- end }}{{ end }}
+    <p class="st-none" hidden>No skill matches. Try a shorter word.</p>
   </div>
-</section>
-
-{{/* ── FILTER BAR ── */}}
-<section class="prac-filter-section">
-  <div class="prac-filter-inner">
-    <div class="prac-filter-row">
-      <button class="prac-filter-btn prac-filter-active" data-filter="all">All ({{ len $worked }})</button>
-      <button class="prac-filter-btn" data-filter="math">{{ partial "icon.html" "abacus" }} Maths</button>
-      <button class="prac-filter-btn" data-filter="science">{{ partial "icon.html" "microscope" }} Science</button>
-    </div>
-  </div>
-</section>
-
-{{/* ── CARDS GRID ── */}}
-<section class="stu-practise-grid-section">
-  <div class="stu-practise-grid" id="practiseGrid">
-    {{ range $worked }}
-    {{ $subject := cond .sci "science" "math" }}
-    {{ $accent := cond .sci "#2E7A4C" "#1F6FB2" }}
-    <a href="{{ .u }}" class="stu-practise-card" data-subject="{{ $subject }}" style="--prac-accent: {{ $accent }}">
-      <div class="prac-card-top">
-        <span class="prac-card-icon">{{ partial "icon.html" (cond .sci "microscope" "protractor") }}</span>
-        <span class="prac-card-subject">{{ cond .sci "Science" "Mathematics" }}</span>
-      </div>
-      <h3>{{ .t }}</h3>
-      <p>{{ .d }}</p>
-      <span class="prac-card-cta">Start practising →</span>
-    </a>
-    {{ end }}
-  </div>
-  <div class="prac-empty" id="practiseEmpty" style="display:none">
-    No worked examples in this category yet. Try the other subject.
-  </div>
-</section>
-
-{{/* ── FILTER SCRIPT ── */}}
+</div>
+{{ partial "newsletter.html" . }}
 <script>
-(function() {
-  var btns = document.querySelectorAll('.prac-filter-btn');
-  var cards = document.querySelectorAll('.stu-practise-card');
-  var empty = document.getElementById('practiseEmpty');
-
-  btns.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var filter = this.dataset.filter;
-      btns.forEach(function(b) { b.classList.remove('prac-filter-active'); });
-      this.classList.add('prac-filter-active');
-
-      var visible = 0;
-      cards.forEach(function(card) {
-        var show = filter === 'all' || card.dataset.subject === filter;
-        card.style.display = show ? '' : 'none';
-        if (show) visible++;
-      });
-      empty.style.display = visible === 0 ? '' : 'none';
+(function () {
+  var r = document.querySelector('[data-st-prac]'), subs = r.querySelector('[data-st-psubs]'), find = r.querySelector('.st-find'), inp = find.querySelector('input'), none = r.querySelector('.st-none'), s = location.hash === '#science' ? 'science' : 'maths';
+  function draw() {
+    var q = inp.value.trim().toLowerCase(), n = 0;
+    [].forEach.call(r.querySelectorAll('.st-pg'), function (g) {
+      var c = 0; [].forEach.call(g.querySelectorAll('li'), function (l) { var on = q ? l.dataset.q.indexOf(q) > -1 : true; l.hidden = !on; if (on) c++; });
+      g.hidden = !c || (!q && g.dataset.s !== s); if (!g.hidden) n++;
     });
-  });
+    none.hidden = n > 0;
+    [].forEach.call(subs.children, function (b) { b.setAttribute('aria-pressed', !q && b.dataset.s === s ? 'true' : 'false'); });
+  }
+  subs.hidden = false; find.hidden = false;
+  subs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { s = b.dataset.s; inp.value = ''; draw(); } });
+  inp.addEventListener('input', draw); draw();
 })();
 </script>
-{{ partial "newsletter.html" . }}
 {{ end }}

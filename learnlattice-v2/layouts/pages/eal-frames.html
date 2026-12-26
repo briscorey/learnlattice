@@ -11,24 +11,15 @@
 {{- $subjName := dict "science" "Science" "maths" "Maths" -}}
 {{- $levelName := dict "1" "Lower" "2" "Middle" "3" "Higher" -}}
 {{- $dl := "/downloads/eal/" -}}
-<div class="ef" id="ef" data-ef-page>
+<div data-one class="ef" id="ef" data-ef-page>
 
 <section class="ef-hero">
   <div class="ef-wrap">
     <a class="ef-back" href="/eal/">← EAL hub</a>
-    <ul class="ef-kicker" aria-label="For">
-      <li style="--k:#7B3FBF">EAL</li><li style="--k:#1F6FB2">ELL</li><li style="--k:#1D9E75">Multilingual learners</li><li style="--k:#C0186A">MYP years 1 to 3</li>
-    </ul>
     <div class="ef-hero-grid">
       <div>
         <h1>Sentence frames that <em>fade</em> as students grow</h1>
-        <p class="ef-sub">Every MYP command term in science and maths, with three tiers of support: a full frame, a starter, then just a word box. Pick a criterion, pick a command term, pick the tier your student needs. Free, no login, prints on A4.</p>
-        <div class="ef-actions">
-          <a class="ef-btn ef-btn-main" href="#frames">Find a frame</a>
-          <a class="ef-btn" href="{{ $dl }}sentence-frames-science.docx" download>{{ partial "icon.html" "note" }} Science set <small>Word</small></a>
-          <a class="ef-btn" href="{{ $dl }}sentence-frames-maths.docx" download>{{ partial "icon.html" "note" }} Maths set <small>Word</small></a>
-          <a class="ef-btn" href="{{ $dl }}sentence-frames-genres.docx" download>{{ partial "icon.html" "note" }} Writing genres + cut-out cards <small>Word</small></a>
-        </div>
+        <p class="ef-sub">Pick the command term in your task. Start with the full frame, then the starter, then only the words. Every MYP command term, science and maths.</p>
         {{ if templates.Exists "partials/eal/lang-switch.html" }}<div class="ef-lang">{{ partial "eal/lang-switch.html" . }}</div>{{ end }}
       </div>
       <figure class="ef-fade" aria-label="The same hypothesis with less support at each tier">
@@ -38,13 +29,14 @@
         <figcaption>Same task, same thinking: the support fades, not the challenge.</figcaption>
       </figure>
     </div>
-    <div class="ef-toc" role="navigation" aria-label="On this page">
-      <a href="#frames">Command terms</a><a href="#genres">Writing genres</a><a href="#word-problems">Word problems</a><a href="#teachers">For teachers</a>
-    </div>
   </div>
 </section>
+<div class="ef-wrap"><div class="ef-toc" data-one-nav role="navigation" aria-label="On this page">
+  <a href="#frames">Command terms</a><a href="#genres">Writing genres</a><a href="#word-problems">Word problems</a><a href="#teachers">For teachers</a>
+</div></div>
+<script>document.querySelector("[data-one]").classList.add("one-js")</script>
 
-<section class="ef-builder" id="frames">
+<section class="ef-builder is-on" data-one-s id="frames">
   <div class="ef-wrap">
     <div class="ef-controls" id="ef-controls" hidden>
       <div class="ef-step">
@@ -55,7 +47,18 @@
         </div>
       </div>
       <div class="ef-step">
-        <span class="ef-step-label"><i>2</i> Criterion</span>
+        <span class="ef-step-label"><i>2</i> Command term</span>
+        <div class="ef-chips" role="group" aria-label="Command term">
+          
+          {{- range $F.command_terms }}
+          <button type="button" class="ef-chip ef-chip-term" data-term="{{ .id }}" data-science="{{ delimit (.criteria.science | default slice) " " }}" data-maths="{{ delimit (.criteria.maths | default slice) " " }}" aria-pressed="false">{{ .term }}</button>
+          {{- end }}
+          <button type="button" class="ef-chip ef-chip-all" data-term="" aria-pressed="true">Show all</button>
+        </div>
+      </div>
+      <details class="ef-morepick"><summary>More choices: criterion and support level</summary>
+      <div class="ef-step">
+        <span class="ef-step-label">Criterion</span>
         <div class="ef-chips" role="group" aria-label="Criterion">
           <button type="button" class="ef-chip" data-crit="" aria-pressed="true" style="--c:#4A5558">All</button>
           {{- range $s, $list := $crit }}{{ range $list }}
@@ -64,16 +67,7 @@
         </div>
       </div>
       <div class="ef-step">
-        <span class="ef-step-label"><i>3</i> Command term</span>
-        <div class="ef-chips" role="group" aria-label="Command term">
-          <button type="button" class="ef-chip ef-chip-term" data-term="" aria-pressed="true">All</button>
-          {{- range $F.command_terms }}
-          <button type="button" class="ef-chip ef-chip-term" data-term="{{ .id }}" data-science="{{ delimit (.criteria.science | default slice) " " }}" data-maths="{{ delimit (.criteria.maths | default slice) " " }}" aria-pressed="false">{{ .term }}</button>
-          {{- end }}
-        </div>
-      </div>
-      <div class="ef-step">
-        <span class="ef-step-label"><i>4</i> Support</span>
+        <span class="ef-step-label">Support</span>
         <div class="ef-chips ef-tierpick" role="group" aria-label="Tier of support">
           <button type="button" class="ef-chip" data-tier="" aria-pressed="true">All three tiers</button>
           {{- range $F.meta.tiers }}
@@ -81,6 +75,7 @@
           {{- end }}
         </div>
       </div>
+      </details>
     </div>
     <div class="ef-status">
       <span id="ef-count" aria-live="polite"><strong>{{ len $F.command_terms }}</strong> command terms</span>
@@ -116,12 +111,12 @@
         </div>
       </article>
     {{- end }}
-      <p class="ef-empty" id="ef-empty" hidden>No command term matches. Choose "All" in step 2 or 3.</p>
+      <p class="ef-empty" id="ef-empty" hidden>No command term matches. Choose "Show all".</p>
     </div>
   </div>
 </section>
 
-<section class="ef-sec" id="genres">
+<section class="ef-sec" data-one-s id="genres">
   <div class="ef-wrap">
     <div class="ef-sec-h">
       <div>
@@ -129,10 +124,11 @@
         <p>Frames for the pieces of writing MYP tasks ask for again and again. Each one has a non-writing option: order or sort the cards first, then write (or stop there).</p>
       </div>
     </div>
-    <div class="ef-genres">
-    {{- range $F.genres }}
-      {{- $g := . -}}
-      <article class="ef-genre" id="genre-{{ .id }}" data-subjects="{{ delimit .subjects " " }}">
+    <div data-one class="ef-genres ef-genres--one">
+    <div class="ef-gnav" data-one-nav role="navigation" aria-label="Writing genres">{{ range $F.genres }}<a href="#genre-{{ .id }}">{{ partial "icon.html" .icon }}{{ .title }}</a>{{ end }}</div>
+    <script>document.querySelector(".ef-genres--one").classList.add("one-js")</script>
+    {{- range $gi, $g := $F.genres }}{{ with $g }}
+      <article class="ef-genre{{ if eq $gi 0 }} is-on{{ end }}" data-one-s id="genre-{{ .id }}" data-subjects="{{ delimit .subjects " " }}">
         <div class="ef-genre-head">
           <span class="ef-genre-icon">{{ partial "icon.html" .icon }}</span>
           <div><h3>{{ .title }}</h3><p>{{ .purpose }}</p></div>
@@ -150,13 +146,13 @@
         </div>
         {{ partial "eal/frames-activity.html" (dict "act" .activity "id" .id) }}
       </article>
-    {{- end }}
+    {{- end }}{{ end }}
     </div>
   </div>
 </section>
 
 {{- with $F.word_problems }}
-<section class="ef-sec" id="word-problems">
+<section class="ef-sec" data-one-s id="word-problems">
   <div class="ef-wrap">
     <div class="ef-sec-h">
       <div>
@@ -181,8 +177,12 @@
 </section>
 {{- end }}
 
-<section class="ef-sec" id="teachers">
+<section class="ef-sec" data-one-s id="teachers">
   <div class="ef-wrap">
+    <div class="ef-actions ef-dl"><b>Print and edit:</b>
+      <a class="ef-btn" href="{{ $dl }}sentence-frames-science.docx" download>{{ partial "icon.html" "note" }} Science set <small>Word</small></a>
+      <a class="ef-btn" href="{{ $dl }}sentence-frames-maths.docx" download>{{ partial "icon.html" "note" }} Maths set <small>Word</small></a>
+      <a class="ef-btn" href="{{ $dl }}sentence-frames-genres.docx" download>{{ partial "icon.html" "note" }} Writing genres + cut-out cards <small>Word</small></a></div>
     <div class="ef-notes">{{ .Content }}</div>
   </div>
 </section>
@@ -191,5 +191,6 @@
 {{ partial "newsletter.html" . }}
 {{ end }}
 {{ define "scripts" }}
+<script src="{{ partialCached "asset.html" "/js/one-at-a-time.js" "/js/one-at-a-time.js" }}" defer></script>
 <script src="{{ partialCached "asset.html" "/js/eal-frames.js" "/js/eal-frames.js" }}" defer></script>
 {{ end }}

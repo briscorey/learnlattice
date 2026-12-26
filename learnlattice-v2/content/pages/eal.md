@@ -15,7 +15,7 @@ faq:
   - q: "Are these EAL resources free? Do students need an account?"
     a: "Yes, everything is free. There is no login and no student data is collected. Pages work on school Chromebooks and tablets, and every page prints cleanly on A4."
   - q: "Which home languages are included?"
-    a: "The pilot units give the key subject words in Chinese (Simplified and Traditional), Korean and Japanese. Only the headword is translated, using the usual school term, and every translation is waiting for a native-speaker check. If you spot an error, please tell us."
+    a: "Each unit gives the key subject words in Chinese (Simplified and Traditional), Korean and Japanese. Only the headword is translated, using the usual school term, and every translation is waiting for a native-speaker check. If you spot an error, please tell us."
   - q: "Why are the pages not fully bilingual?"
     a: "English stays the main language of the lesson, and full bilingual pages are overwhelming to read. Home-language help is off by default. Students switch it on when they need it and see short word-level help, not a second copy of the page."
   - q: "Do sentence frames make the task easier?"
@@ -25,7 +25,7 @@ faq:
   - q: "Should students use machine translation for subject words?"
     a: "Use it with care. Research on machine-translated school materials found that subject terms were where most serious errors happened. A fixed, checked word list for each unit keeps the same term every time; the word pages give one."
   - q: "Which units are covered?"
-    a: "The pilot covers Separating Mixtures, Particles and States of Matter, Cells, and Expanding Brackets, for MYP Years 1 to 3 (Grades 6 to 8). Each one links to the virtual labs, tasks and worksheets that use the same words."
+    a: "Fifteen units: eleven in science, from Separating Mixtures and Cells to Genetics and Light, and four in maths, from Fractions to Expanding Brackets. Each one links to the virtual labs, tasks and worksheets that use the same words."
 ---
 
 LearnLattice EAL support helps subject teachers and EAL specialists give multilingual learners full access to MYP maths and science without lowering the level of the task.

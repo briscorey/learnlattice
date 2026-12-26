@@ -40,7 +40,7 @@ html.dark .eh{
   border:1px solid rgba(31,111,178,.12)}
 .eh-hero.eh-wrap{padding-left:48px;padding-right:48px;max-width:1200px}
 /* No body margin any more (DES-01): keep the hero off the window edges where it is wider than the window */
-@media (max-width:1330px){.eh-hero.eh-wrap{margin-left:12px;margin-right:12px}}
+@media (max-width:1330px){.eh-hero.eh-wrap{margin-left:auto;margin-right:auto;max-width:calc(100% - 24px)}}
 html.dark .eh-hero{background:
     radial-gradient(circle at 10% 15%,rgba(243,154,196,.14),transparent 40%),
     radial-gradient(circle at 92% 10%,rgba(140,189,235,.16),transparent 44%),
@@ -648,3 +648,43 @@ html.dark .eh-u-ic{color:color-mix(in srgb,var(--uc) 55%,#fff)}
 }
 .eh-tools{grid-auto-flow:dense}
 .eh-rsteps summary::before{content:"+";flex:none;width:26px;height:26px;margin-right:10px;border-radius:50%;background:var(--rw);color:var(--rc);text-align:center;font:700 19px/26px sans-serif}.eh-rsteps[open] summary::before{content:"−"}
+
+/* ── one thing at a time (static/js/one-at-a-time.js): the links work as tabs, one section shows; paper shows them all ── */
+@media screen{.one-js [data-one-s]:not(.is-on){display:none!important}}
+.one-js .eh-toc{margin-bottom:6px;background:color-mix(in srgb,var(--paper,#FBF6EC) 92%,transparent)}
+.eh .eh-toc a{display:inline-flex;align-items:center;min-height:44px;font-size:15.5px}
+.eh-toc a[aria-current]{background:var(--pc);color:#fff}html.dark .eh-toc a[aria-current]{color:#141c26}
+.eh.one-js [data-one-s].is-on{margin-top:14px;padding-top:0}
+.one-next{max-width:1180px;margin:26px auto 0;padding:0 24px;text-align:right}
+.one-next a{display:inline-flex;align-items:center;min-height:48px;padding:8px 24px;border-radius:999px;background:var(--ink-pen,#1F2A2E);color:var(--paper,#FBF6EC);font-weight:700;font-size:16.5px;text-decoration:none}.one-next a::after{content:"→";margin-left:10px}
+html.dark .one-next a{background:#EEF2EC;color:#141c26}
+@media print{.one-next{display:none}}
+
+/* ── hub (/eal/) ── */
+.eh-home .eh-hero{padding-top:30px;padding-bottom:30px;grid-template-columns:1.15fr .85fr}
+.eh-home .eh-hero .eh-lang,.eh-home .eh-hero .eal-switch{margin-top:16px}
+.eh-home .eh-hero-art.eh-three{display:grid;gap:10px;height:auto;align-content:center}
+.eh-t3{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;align-items:center;padding:11px 16px;border-radius:16px;background:var(--eh-card);border:2px solid var(--tc);font:700 19px/1.2 'Fraunces','Fraunces Fallback',serif}
+.eh-t3 b{grid-row:1/3;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--tc);color:#fff;font-size:18px}html.dark .eh-t3 b{color:#141c26}
+.eh-t3 span{font:400 15px/1.35 'Atkinson Hyperlegible',sans-serif;color:var(--eh-muted)}.eh-t3.a{--tc:var(--c3)}.eh-t3.b{--tc:var(--c5);margin-left:18px}.eh-t3.c{--tc:var(--c4);margin-left:36px}
+.eh-home .eh-u{display:block;min-height:0;padding:0 0 14px;overflow:hidden}
+.eh-u-pics{display:flex;justify-content:center;gap:10px;padding:14px 10px 12px;margin-bottom:10px;background:color-mix(in srgb,var(--uc) 13%,var(--eh-card));color:var(--eh-ink)}
+.eh-u-pics i{display:block;width:62px}.eh-u-pics svg{display:block;width:100%;height:auto}
+.eh-home .eh-u b,.eh-home .eh-u .eh-u-m{display:block;padding:0 16px}
+.eh-help3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.eh-h3{--k:var(--c5);--kw:var(--c5w);display:block;padding:0 0 18px;border-radius:20px;overflow:hidden;background:var(--eh-card);border:2px solid color-mix(in srgb,var(--k) 34%,transparent);color:var(--eh-ink);text-decoration:none;transition:border-color .16s}
+.eh-h3.c2{--k:var(--c2);--kw:var(--c2w)}.eh-h3.c4{--k:var(--c4);--kw:var(--c4w)}.eh-h3:hover{border-color:var(--k)}
+.eh-h3-art{display:grid;place-items:center;min-height:128px;padding:16px 20px;margin-bottom:14px;background:var(--kw)}.eh-h3-art i{font:500 17px/1.7 'Atkinson Hyperlegible',sans-serif}.eh-h3-art u{display:inline-block;width:44px;border-bottom:2.5px solid var(--k);text-decoration:none}
+.eh-h3-flow{display:flex;align-items:center;justify-content:center;gap:26px}.eh-h3-flow i{position:relative;padding:8px 14px;border-radius:12px;background:var(--eh-card);border:2px solid var(--k);font-weight:700}.eh-h3-flow i+i::before{content:"→";position:absolute;left:-23px;top:7px;color:var(--k)}
+.eh-h3>b{display:block;padding:0 20px;font:700 22px/1.2 'Fraunces','Fraunces Fallback',serif}.eh-h3>span:last-child{display:block;padding:4px 20px 0;color:var(--eh-muted);font-size:16px;line-height:1.45}
+.eh-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+.eh-twoc{--k:var(--c6);--kw:var(--c6w);display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:16px;align-content:center;padding:20px 22px;border-radius:20px;background:linear-gradient(120deg,var(--kw),var(--eh-card) 85%),var(--eh-card);border:2px solid color-mix(in srgb,var(--k) 34%,transparent);color:var(--eh-ink);text-decoration:none}
+.eh-twoc.c1{--k:var(--c1);--kw:var(--c1w)}.eh-twoc:hover{border-color:var(--k)}.eh-twoc .ink-icon{grid-row:1/3;width:56px;height:56px}.eh-twoc b{font:700 21px/1.2 'Fraunces','Fraunces Fallback',serif}.eh-twoc span{color:var(--eh-muted);font-size:16px;line-height:1.4}
+.eh-h3:focus-visible,.eh-twoc:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+.eh-folds .eh-why{margin-bottom:14px}.eh-folds .eh-seo{margin-top:22px}
+@media (max-width:900px){.eh-help3,.eh-two{grid-template-columns:minmax(0,1fr)}.eh-home .eh-hero{grid-template-columns:minmax(0,1fr)}.eh-home .eh-hero-art.eh-three{display:none}}
+@media (max-width:640px){.eh-u-pics{gap:4px;padding:10px 6px 8px}.eh-u-pics i{width:42px}.eh-home .eh-u b,.eh-home .eh-u .eh-u-m{padding:0 12px}.one-next{padding:0 16px;text-align:left}.eh-h3-art{min-height:96px}}
+/* inner pages: a shorter top, so the open section starts on the first screen */
+.eh.one-js .eh-hero-slim{padding-top:24px;padding-bottom:26px;margin-top:20px}.eh.one-js .eh-hero-slim h1{font-size:clamp(28px,3.4vw,40px)}.eh.one-js .eh-hero-slim .eh-kicker{display:none}.eh.one-js .eh-hero-slim .eh-hero-art{height:230px}
+@media (max-width:640px){.eh.one-js .eh-hero-slim .eh-lead{display:none}.eh.one-js .eh-hero-slim .eh-actions{margin-top:12px}}
+.eh.one-js .eh-toc{position:static;background:none}.one-js [data-one-s]{scroll-margin-top:190px}

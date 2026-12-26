@@ -1,0 +1,42 @@
+# Student home (/students/): "What are you learning?" One entry per topic, in the order of the tiles.
+# Every path uses pages that already exist; the build stops if a link is wrong (layouts/partials/students/topic.html).
+#   id       #id on /students/ (a teacher can share /students/#light)
+#   icon     hand-inked icon; colour: num frac alg geo stat sk (the subject-page colours)
+#   see      an explainer: a key of /students/help/ (`help:`) or a page (`url:` with its own words in `t:`)
+#   words    an EAL unit id (data/eal/units.yaml)
+#   example  a worked example: a file name in static/worked-examples/ (no .html)
+#   labs     virtual labs, best one first (at most 4)
+#   practise a worksheet generator id (data/worksheets.yaml): opens the online version at bronze
+#   check    quick: a quiz on /students/quick-check/ | url: a game or review with its own words in `t:`
+#            (nothing here but `words`: the word games of that unit)
+science:
+  - {id: light, t: "Light", icon: ray, colour: frac, words: light, labs: [reflection, refraction, colour, lenses], practise: light}
+  - {id: forces, t: "Forces", icon: force, colour: num, see: {help: forces}, words: forces-and-motion, labs: [friction, spring, newtons-second-law, ramp], practise: forces, check: {quick: forces}}
+  - {id: electricity, t: "Electricity", icon: circuit, colour: frac, see: {help: circuits}, words: electricity-and-magnetism, labs: [circuits, resistance, electromagnet], practise: electricity, check: {url: /resources/circuit-challenge-game/, t: "Circuit Challenge game"}}
+  - {id: energy, t: "Energy", icon: bolt, colour: frac, see: {help: energy}, labs: [bouncing-ball, insulation, fuels], practise: energy, check: {quick: energy}}
+  - {id: waves, t: "Waves and sound", icon: wave, colour: num, see: {help: waves}, labs: [sound-waves], practise: waves}
+  - {id: cells, t: "Cells", icon: cell, colour: geo, see: {help: cells}, words: cells, labs: [microscope, osmosis], practise: magnification, check: {quick: cells}}
+  - {id: life, t: "Life processes", icon: heart-organ, colour: stat, words: life-processes, labs: [photosynthesis, heart-rate, yeast, enzymes]}
+  - {id: ecosystems, t: "Ecosystems", icon: leaf, colour: geo, see: {help: food-webs}, words: ecosystems, labs: [quadrats], check: {quick: ecology}}
+  - {id: genetics, t: "Genetics", icon: dna, colour: alg, see: {help: genetics}, words: genetics-and-evolution, example: punnett-squares, labs: [inheritance, natural-selection], practise: punnett-squares}
+  - {id: particles, t: "Particles", icon: particles, colour: num, see: {help: particles}, words: particles-and-states, labs: [diffusion, heating-curve, gas-pressure], check: {url: /resources/particle-party-game/, t: "Particle Party game"}}
+  - {id: mixtures, t: "Separating mixtures", icon: funnel, colour: geo, see: {url: /understand/separating-mixtures/, t: "Watch each method work"}, words: separating-mixtures, labs: [separating-mixtures, chromatography, water-filter], practise: separating-mixtures}
+  - {id: acids, t: "Acids and alkalis", icon: pipette, colour: stat, see: {help: ph-scale}, words: acids-and-alkalis, labs: [neutralisation, antacid]}
+  - {id: reactions, t: "Chemical reactions", icon: flask, colour: alg, see: {help: chemical-reactions}, words: chemical-reactions, example: balancing-equations, labs: [reaction-rates, conservation-of-mass, rusting, reactivity], practise: balancing-equations}
+  - {id: density, t: "Density", icon: scales, colour: sk, see: {help: density}, example: calculating-density, labs: [density], practise: density, check: {quick: density}}
+  - {id: earth, t: "Earth", icon: volcano, colour: frac, see: {help: plate-tectonics}, labs: [crystals], check: {url: /resources/earth-science-review-g6/, t: "Grade 6 Earth review"}}
+  - {id: space, t: "Space", icon: planet, colour: alg, labs: [moon-phases, planet-weight], practise: space-scale}
+maths:
+  - {id: negatives, t: "Negative numbers", icon: number-line, colour: num, see: {help: negative-numbers}, practise: negative-numbers}
+  - {id: fractions, t: "Fractions", icon: fraction, colour: frac, see: {help: fractions}, words: fractions-decimals-percentages, practise: fractions, check: {quick: fractions}}
+  - {id: percentages, t: "Percentages", icon: percent, colour: stat, see: {help: percentages}, words: fractions-decimals-percentages, example: percentage-change, practise: percentages, check: {quick: percentages}}
+  - {id: ratio, t: "Ratio", icon: ratio, colour: frac, see: {help: ratio}, practise: ratio}
+  - {id: brackets, t: "Expanding brackets", icon: brackets, colour: alg, see: {url: /resources/understand-expanding-brackets/, t: "See it as an area"}, words: expanding-brackets, practise: expanding-brackets}
+  - {id: equations, t: "Equations", icon: variable-x, colour: alg, see: {help: algebra}, words: equations-and-inequalities, example: solving-linear-equation, practise: solving-equations, check: {quick: algebra}}
+  - {id: sequences, t: "Sequences", icon: sequence, colour: alg, see: {help: sequences}, words: sequences-and-patterns, example: nth-term, practise: nth-term, check: {url: /resources/pattern-lab-game/, t: "Pattern Lab game"}}
+  - {id: graphs, t: "Graphs", icon: graph, colour: num, see: {help: graph-reading}, example: distance-time-graphs, practise: straight-line-graphs, check: {quick: coordinates}}
+  - {id: area, t: "Area and perimeter", icon: shapes, colour: geo, see: {help: area-perimeter}, practise: area-and-perimeter}
+  - {id: angles, t: "Angles and triangles", icon: angle, colour: geo, example: pythagoras, practise: angles}
+  - {id: transformations, t: "Transformations", icon: mirror, colour: geo, see: {help: transformations}, check: {url: /resources/transform-game/, t: "Transform! game"}}
+  - {id: averages, t: "Averages", icon: histogram, colour: stat, see: {help: mean-median-mode}, example: mean-from-table, practise: averages}
+  - {id: probability, t: "Probability", icon: dice, colour: stat, see: {help: probability}, practise: probability, check: {quick: probability}}

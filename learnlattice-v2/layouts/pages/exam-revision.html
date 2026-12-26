@@ -1,158 +1,29 @@
+{{- /* /students/exam-revision/: the full unit reviews (Game pages whose game_url is under /games/revision/, or the legacy type
+       "Exam Revision"), then a three-step way to revise, then the page's own text (content/pages/exam-revision.md). */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/student.css") }}{{ end }}
 {{ define "main" }}
-
-{{/* Revision games: legacy type "Exam Revision", or a Game whose game_url is under /games/revision/ */}}
-{{ $revisions := slice }}
-{{ range partialCached "resources-live.html" site "live" }}{{ if or (in (.Params.resource_types | default slice) "Exam Revision") (and (in (.Params.resource_types | default slice) "Game") (strings.Contains (.Params.game_url | default "") "/games/revision/")) }}{{ $revisions = $revisions | append . }}{{ end }}{{ end }}
-
-{{ $subjectColors := dict
-  "Mathematics" "#1F6FB2"
-  "Biology" "#2E7A4C"
-  "Chemistry" "#C0186A"
-  "Physics" "#1F6FB2"
-  "Earth Science" "#A0550C"
-  "Space Science" "#C0186A"
-  "Ecology" "#2E7A4C"
-  "Algebra" "#1F6FB2"
-  "Geometry" "#1F6FB2"
-  "Statistics" "#1F6FB2"
-  "Number Sense" "#1F6FB2"
-  "Fractions" "#1F6FB2"
-}}
-
-{{ $subjectIcons := dict
-  "Mathematics" "protractor"
-  "Biology" "dna"
-  "Chemistry" "flask"
-  "Physics" "bolt"
-  "Earth Science" "globe"
-  "Space Science" "telescope"
-  "Ecology" "leaf"
-  "Algebra" "𝑥"
-  "Geometry" "protractor"
-  "Statistics" "chart"
-  "Number Sense" "abacus"
-  "Fractions" "½"
-}}
-
-<div class="er">
-
-  <header class="er-hero">
-    <div class="er-hero-inner">
-      <a href="/students/" class="er-back">← Student Dashboard</a>
-      <h1 class="er-title">Exam Revision</h1>
-      <p class="er-sub">Interactive unit reviews with scaffolded questions, instant feedback, and full explanations. Pick a topic you need to revise.</p>
-      <div class="er-stats">
-        <span class="er-stat">{{ len $revisions }} review{{ if gt (len $revisions) 1 }}s{{ end }} available</span>
-        <span class="er-stat-sep">·</span>
-        <span class="er-stat">25–30 min each</span>
-        <span class="er-stat-sep">·</span>
-        <span class="er-stat">No login required</span>
-      </div>
-    </div>
+{{- $revisions := slice }}
+{{- range partialCached "resources-live.html" site "live" }}{{ if or (in (.Params.resource_types | default slice) "Exam Revision") (and (in (.Params.resource_types | default slice) "Game") (strings.Contains (.Params.game_url | default "") "/games/revision/")) }}{{ $revisions = $revisions | append . }}{{ end }}{{ end }}
+{{- $col := dict "Earth Science" "frac" "Physics" "num" "Chemistry" "stat" "Biology" "geo" "Mathematics" "alg" }}
+<div class="sp st">
+  <header class="st-head" style="--c:var(--stat);--cw:var(--stat-w)">
+    <p class="st-crumb"><a href="/students/">Students</a><span aria-hidden="true">›</span><a href="/students/#job-test">I have a test</a></p>
+    <h1>{{ .Title }}</h1>
+    <p>Full unit reviews, about 25 to 30 minutes each. Wrong answers give you a hint, then an explanation.</p>
   </header>
-
-  <div class="er-main">
-
-    {{ if eq (len $revisions) 0 }}
-    <div class="er-empty">
-      <span class="er-empty-icon">{{ partial "icon.html" "note" }}</span>
-      <h2>Reviews coming soon</h2>
-      <p>Unit review activities are being added. Check back before your next assessment.</p>
-    </div>
-    {{ else }}
-
-    {{/* Group by subject */}}
-    {{ $grouped := dict }}
-    {{ range $revisions }}
-      {{ $subject := "Other" }}
-      {{ with .Params.subjects }}{{ $subject = index . 0 }}{{ end }}
-      {{ $existing := index $grouped $subject | default (slice) }}
-      {{ $grouped = merge $grouped (dict $subject ($existing | append .)) }}
-    {{ end }}
-
-    {{ range $subject, $items := $grouped }}
-    {{ $color := index $subjectColors $subject | default "#64748b" }}
-    {{ $icon := index $subjectIcons $subject | default "book" }}
-
-    <section class="er-group">
-      <h2 class="er-group-title" style="--gc: {{ $color }}">
-        <span class="er-group-icon">{{ partial "icon.html" $icon }}</span>
-        {{ $subject }}
-        <span class="er-group-count">{{ len $items }}</span>
-      </h2>
-
-      <div class="er-grid">
-        {{ range $items }}
-        {{ $sub := "" }}
-        {{ with .Params.subjects }}{{ $sub = index . 0 }}{{ end }}
-        {{ $c := index $subjectColors $sub | default "#64748b" }}
-
-        <a href="{{ .RelPermalink }}" class="er-card" style="--ec: {{ $c }}">
-          <div class="er-card-top">
-            <span class="er-card-type">Unit Review</span>
-            {{ range .Params.year_levels }}
-            <span class="er-card-grade">{{ . }}</span>
-            {{ end }}
-          </div>
-          <h3 class="er-card-title">{{ .Title }}</h3>
-          <p class="er-card-desc">{{ .Params.hook | default (.Description | truncate 120) }}</p>
-          <div class="er-card-meta">
-            {{ with partial "fm-list.html" (dict "page" . "key" "key-concepts") }}
-            {{ range . }}
-            <span class="er-card-concept">{{ . }}</span>
-            {{ end }}
-            {{ end }}
-            {{ range first 3 .Params.tags }}
-            <span class="er-card-tag">{{ . }}</span>
-            {{ end }}
-          </div>
-          <div class="er-card-cta">
-            <span>Start Review →</span>
-          </div>
-        </a>
-        {{ end }}
-      </div>
-    </section>
-    {{ end }}
-
-    {{ end }}
-
-  </div>
-
-  <section class="er-info">
-    <div class="er-info-inner">
-      <div class="er-info-card">
-        <span class="er-info-icon">{{ partial "icon.html" "target" }}</span>
-        <div>
-          <h3>Scaffolded stages</h3>
-          <p>Each review builds from recall through application to synthesis. You cannot skip ahead: master each stage to unlock the next.</p>
-        </div>
-      </div>
-      <div class="er-info-card">
-        <span class="er-info-icon">{{ partial "icon.html" "idea" }}</span>
-        <div>
-          <h3>Learn from mistakes</h3>
-          <p>Every wrong answer gives a targeted hint addressing the common misconception, then a full explanation. Revision is about learning, not just testing.</p>
-        </div>
-      </div>
-      <div class="er-info-card">
-        <span class="er-info-icon">{{ partial "icon.html" "chart" }}</span>
-        <div>
-          <h3>Track your progress</h3>
-          <p>See your score per stage and overall. Identify which areas need more study before your assessment.</p>
-        </div>
-      </div>
-    </div>
+  <ul class="st-revs">
+    {{- range $revisions }}{{ $s := index (.Params.subjects | default (slice "Science")) 0 }}{{ $c := index $col $s | default "sk" }}{{ $art := index site.Data.card_art.pages .File.ContentBaseName | default "" }}
+    <li><a href="{{ .RelPermalink }}" style="--c:var(--{{ $c }});--cw:var(--{{ $c }}-w)"><span class="st-rev-art">{{ with $art }}{{ partialCached "card-art-use.html" . . }}{{ end }}</span><span class="st-rev-m">{{ $s }}{{ with .Params.year_levels }} · {{ delimit . ", " }}{{ end }}</span><b>{{ .Title }}</b><span>{{ .Params.hook | default (.Description | truncate 120) }}</span><i>Start the review</i></a></li>
+    {{- end }}
+  </ul>
+  <section class="st-plan" aria-labelledby="st-plan-h"><h2 id="st-plan-h">Another topic? Revise in three steps</h2>
+    <ol>
+      <li><a href="/students/quick-check/">{{ partial "icon.html" "bolt" }}<b>Find the gaps</b><span>Do a quick check. 5 questions, 2 minutes.</span></a></li>
+      <li><a href="/students/">{{ partial "icon.html" "idea" }}<b>Fix one gap</b><span>Pick the topic. See it, learn the words, try it.</span></a></li>
+      <li><a href="/students/practise/">{{ partial "icon.html" "pencil" }}<b>Practise only that</b><span>Start at bronze. Move up when it feels easy.</span></a></li>
+    </ol>
   </section>
-
-  {{ with .Content }}
-  <section class="seo-content-section">
-    <div class="seo-content-inner">
-      {{ . }}
-    </div>
-  </section>
-  {{ end }}
-
+  {{ with .Content }}<section class="st-text">{{ . }}</section>{{ end }}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -201,6 +72,6 @@
     ]
   }
   </script>
-
 </div>
+{{ partial "newsletter.html" . }}
 {{ end }}

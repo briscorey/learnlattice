@@ -1,7 +1,7 @@
 {{ define "head" }}{{ partial "eal-hub/head.html" . }}{{ end }}
 
 {{ define "main" }}
-<div class="eh eh-orgs">
+<div data-one class="eh eh-orgs">
 
 <section class="eh-hero eh-hero-slim eh-wrap" aria-labelledby="eh-title">
   <div class="eh-hero-copy">
@@ -19,7 +19,7 @@
   </div>
 </section>
 
-<div class="eh-toc eh-wrap eh-noprint" role="navigation" aria-label="Organisers on this page">
+<div class="eh-toc eh-wrap eh-noprint" data-one-nav role="navigation" aria-label="Organisers on this page">
   <a href="#go-frayer" class="c6">Frayer model</a>
   <a href="#go-wordmap" class="c1">Word map</a>
   <a href="#go-sequence" class="c2">Sequence</a>
@@ -28,9 +28,10 @@
   <a href="#go-cer" class="c3">Claim, evidence, reasoning</a>
   <a href="#go-table" class="c6">Table to sentence</a>
 </div>
+<script>document.querySelector("[data-one]").classList.add("one-js")</script>
 
 {{/* 1. FRAYER */}}
-<section class="eh-org eh-wrap c6" id="go-frayer" aria-labelledby="go-frayer-h">
+<section class="eh-org eh-wrap c6 is-on" data-one-s id="go-frayer" aria-labelledby="go-frayer-h">
   <div class="eh-org-head">
     <div><span class="eh-org-n">1</span><h2 id="go-frayer-h">Frayer model</h2><p>Pin down one key word: what it means, what it is like, and what it is not. Great for everyday words with a special meaning.</p></div>
     <div class="eh-org-meta"><span class="eh-chip">Define</span><span class="eh-chip">State</span><span class="eh-chip">Outline</span><button type="button" class="eh-btn eh-btn-sm eh-noprint" data-eh-print="go-frayer">Print this</button></div>
@@ -58,7 +59,7 @@
 </section>
 
 {{/* 2. WORD MAP */}}
-<section class="eh-org eh-wrap c1" id="go-wordmap" aria-labelledby="go-wordmap-h">
+<section class="eh-org eh-wrap c1" data-one-s id="go-wordmap" aria-labelledby="go-wordmap-h">
   <div class="eh-org-head">
     <div><span class="eh-org-n">2</span><h2 id="go-wordmap-h">Word map</h2><p>Build a picture of a new technical word: a drawing, the home-language word, the word family and a sentence of your own.</p></div>
     <div class="eh-org-meta"><span class="eh-chip">New words</span><span class="eh-chip">Home language</span><button type="button" class="eh-btn eh-btn-sm eh-noprint" data-eh-print="go-wordmap">Print this</button></div>
@@ -87,7 +88,7 @@
 </section>
 
 {{/* 3. SEQUENCE */}}
-<section class="eh-org eh-wrap c2" id="go-sequence" aria-labelledby="go-sequence-h">
+<section class="eh-org eh-wrap c2" data-one-s id="go-sequence" aria-labelledby="go-sequence-h">
   <div class="eh-org-head">
     <div><span class="eh-org-n">3</span><h2 id="go-sequence-h">Sequence or flow chart</h2><p>Put the steps of a method or a process in order before writing it. The sequence words are printed for students to use.</p></div>
     <div class="eh-org-meta"><span class="eh-chip">Describe</span><span class="eh-chip">Method</span><span class="eh-chip">Outline</span><button type="button" class="eh-btn eh-btn-sm eh-noprint" data-eh-print="go-sequence">Print this</button></div>
@@ -111,7 +112,7 @@
 </section>
 
 {{/* 4. COMPARE */}}
-<section class="eh-org eh-wrap c5" id="go-compare" aria-labelledby="go-compare-h">
+<section class="eh-org eh-wrap c5" data-one-s id="go-compare" aria-labelledby="go-compare-h">
   <div class="eh-org-head">
     <div><span class="eh-org-n">4</span><h2 id="go-compare-h">Compare and contrast</h2><p>Find what two things share and how they differ. The frames turn the chart into sentences.</p></div>
     <div class="eh-org-meta"><span class="eh-chip">Compare</span><span class="eh-chip">Contrast</span><span class="eh-chip">Distinguish</span><button type="button" class="eh-btn eh-btn-sm eh-noprint" data-eh-print="go-compare">Print this</button></div>
@@ -136,7 +137,7 @@
 </section>
 
 {{/* 5. CAUSE AND EFFECT */}}
-<section class="eh-org eh-wrap c4" id="go-cause" aria-labelledby="go-cause-h">
+<section class="eh-org eh-wrap c4" data-one-s id="go-cause" aria-labelledby="go-cause-h">
   <div class="eh-org-head">
     <div><span class="eh-org-n">5</span><h2 id="go-cause-h">Cause and effect chain</h2><p>Explanations are chains: one thing causes the next. Build the chain first, then join the links with cause words.</p></div>
     <div class="eh-org-meta"><span class="eh-chip">Explain</span><span class="eh-chip">Suggest</span><span class="eh-chip">Predict</span><button type="button" class="eh-btn eh-btn-sm eh-noprint" data-eh-print="go-cause">Print this</button></div>
@@ -162,7 +163,7 @@
 </section>
 
 {{/* 6. CER */}}
-<section class="eh-org eh-wrap c3" id="go-cer" aria-labelledby="go-cer-h">
+<section class="eh-org eh-wrap c3" data-one-s id="go-cer" aria-labelledby="go-cer-h">
   <div class="eh-org-head">
     <div><span class="eh-org-n">6</span><h2 id="go-cer-h">Claim, evidence, reasoning</h2><p>Make a claim, back it with data, then link the two with a science idea. The backbone of a conclusion.</p></div>
     <div class="eh-org-meta"><span class="eh-chip">Interpret</span><span class="eh-chip">Conclude</span><span class="eh-chip">Justify</span><button type="button" class="eh-btn eh-btn-sm eh-noprint" data-eh-print="go-cer">Print this</button></div>
@@ -185,7 +186,7 @@
 </section>
 
 {{/* 7. TABLE TO SENTENCE */}}
-<section class="eh-org eh-wrap c6" id="go-table" aria-labelledby="go-table-h">
+<section class="eh-org eh-wrap c6" data-one-s id="go-table" aria-labelledby="go-table-h">
   <div class="eh-org-head">
     <div><span class="eh-org-n">7</span><h2 id="go-table-h">Results table to sentence</h2><p>Turn a results table into a sentence about the pattern. The frames carry the language of relationships between variables.</p></div>
     <div class="eh-org-meta"><span class="eh-chip">Describe</span><span class="eh-chip">Interpret</span><span class="eh-chip">Analyse</span><button type="button" class="eh-btn eh-btn-sm eh-noprint" data-eh-print="go-table">Print this</button></div>
@@ -222,5 +223,6 @@
 </section>
 
 </div>
+<script src="{{ partialCached "asset.html" "/js/one-at-a-time.js" "/js/one-at-a-time.js" }}" defer></script>
 {{ partial "eal-hub/script.html" . }}
 {{ end }}

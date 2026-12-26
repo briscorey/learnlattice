@@ -1,7 +1,7 @@
 {{ define "head" }}{{ partial "eal-hub/head.html" . }}{{ end }}
 
 {{ define "main" }}
-<div class="eh eh-guide">
+<div data-one class="eh eh-guide">
 
 {{/* ── HERO ─────────────────────────────────────────────── */}}
 <section class="eh-hero eh-hero-slim eh-wrap" aria-labelledby="eh-title">
@@ -27,7 +27,7 @@
   </div>
 </section>
 
-<div class="eh-toc eh-wrap" role="navigation" aria-label="On this page">
+<div class="eh-toc eh-wrap" data-one-nav role="navigation" aria-label="On this page">
   <a href="#routine" class="c1">5-minute routine</a>
   <a href="#words" class="c2">Three word types</a>
   <a href="#levels" class="c3">Scaffolds by level</a>
@@ -37,9 +37,10 @@
   <a href="#cjk" class="c1">Chinese, Korean, Japanese</a>
   <a href="#planner" class="c2">Planner</a>
 </div>
+<script>document.querySelector("[data-one]").classList.add("one-js")</script>
 
 {{/* ── 1. ROUTINE ───────────────────────────────────────── */}}
-<section class="eh-sec eh-wrap" id="routine" aria-labelledby="routine-h">
+<section class="eh-sec eh-wrap is-on" data-one-s id="routine" aria-labelledby="routine-h">
   <header class="eh-sec-head">
     <span class="eh-eyebrow">1 · Plan</span>
     <h2 id="routine-h">The 5-minute planning routine</h2>
@@ -56,7 +57,7 @@
 </section>
 
 {{/* ── 2. WORD TYPES ────────────────────────────────────── */}}
-<section class="eh-sec eh-wrap" id="words" aria-labelledby="words-h">
+<section class="eh-sec eh-wrap" data-one-s id="words" aria-labelledby="words-h">
   <header class="eh-sec-head">
     <span class="eh-eyebrow">2 · Words</span>
     <h2 id="words-h">The three word types</h2>
@@ -97,7 +98,7 @@
 </section>
 
 {{/* ── 3. SCAFFOLDS BY LEVEL ────────────────────────────── */}}
-<section class="eh-sec eh-wrap" id="levels" aria-labelledby="levels-h">
+<section class="eh-sec eh-wrap" data-one-s id="levels" aria-labelledby="levels-h">
   <header class="eh-sec-head">
     <span class="eh-eyebrow">3 · Differentiate</span>
     <h2 id="levels-h">Scaffolds by English level</h2>
@@ -124,7 +125,7 @@
 </section>
 
 {{/* ── 4. TRANSLANGUAGING ───────────────────────────────── */}}
-<section class="eh-sec eh-wrap" id="translanguaging" aria-labelledby="tl-h">
+<section class="eh-sec eh-wrap" data-one-s id="translanguaging" aria-labelledby="tl-h">
   <header class="eh-sec-head">
     <span class="eh-eyebrow">4 · Home languages</span>
     <h2 id="tl-h">Translanguaging in practice</h2>
@@ -143,7 +144,7 @@
 </section>
 
 {{/* ── 5. FADING ────────────────────────────────────────── */}}
-<section class="eh-sec eh-wrap" id="fading" aria-labelledby="fade-h">
+<section class="eh-sec eh-wrap" data-one-s id="fading" aria-labelledby="fade-h">
   <header class="eh-sec-head">
     <span class="eh-eyebrow">5 · Independence</span>
     <h2 id="fade-h">Fading the scaffolds</h2>
@@ -162,7 +163,7 @@
 </section>
 
 {{/* ── 6. ASSESSMENT ────────────────────────────────────── */}}
-<section class="eh-sec eh-wrap" id="assessment" aria-labelledby="as-h">
+<section class="eh-sec eh-wrap" data-one-s id="assessment" aria-labelledby="as-h">
   <header class="eh-sec-head">
     <span class="eh-eyebrow">6 · Assessment</span>
     <h2 id="as-h">Assessment arrangements in the MYP</h2>
@@ -194,7 +195,7 @@
 </section>
 
 {{/* ── 7. CJK NOTES ─────────────────────────────────────── */}}
-<section class="eh-sec eh-wrap" id="cjk" aria-labelledby="cjk-h">
+<section class="eh-sec eh-wrap" data-one-s id="cjk" aria-labelledby="cjk-h">
   <header class="eh-sec-head">
     <span class="eh-eyebrow">7 · Language notes</span>
     <h2 id="cjk-h">Notes for Chinese, Korean and Japanese speakers</h2>
@@ -213,7 +214,7 @@
 </section>
 
 {{/* ── 8. PLANNER ───────────────────────────────────────── */}}
-<section class="eh-sec eh-wrap" id="planner" aria-labelledby="pl-h">
+<section class="eh-sec eh-wrap" data-one-s id="planner" aria-labelledby="pl-h">
   <header class="eh-sec-head eh-sec-head-row">
     <div>
       <span class="eh-eyebrow">8 · Print</span>
@@ -238,11 +239,13 @@
 </section>
 
 <section class="eh-sec eh-wrap eh-narrow" id="sources" aria-labelledby="sources-h">
-  <header class="eh-sec-head"><span class="eh-eyebrow">Sources</span><h2 id="sources-h">Sources and how strong they are</h2></header>
+  <details class="eh-why"><summary><h2 id="sources-h">Sources and how strong they are</h2></summary>
   {{ partial "eal-hub/sources.html" (slice "eef" "bell-science" "bell-maths" "bell-levels" "moraru" "polakova" "spencer-2021" "ib-access" "ib-language" "swan-smith" "chan" "wida") }}
+  </details>
   <div class="eh-seo">{{ .Content }}<p>Related: <a href="/eal/">EAL hub</a> · <a href="/eal/sentence-frames/">sentence frames</a> · <a href="/eal/graphic-organizers/">graphic organisers</a> · <a href="/eal/writing-guides/">writing guides</a>.</p></div>
 </section>
 
 </div>
+<script src="{{ partialCached "asset.html" "/js/one-at-a-time.js" "/js/one-at-a-time.js" }}" defer></script>
 {{ partial "eal-hub/script.html" . }}
 {{ end }}

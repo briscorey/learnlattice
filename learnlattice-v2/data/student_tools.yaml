@@ -1,0 +1,35 @@
+# The tools for students, in the three jobs of the student home. Also the "More for this" strip at the foot of a tool page
+# (layouts/pages/student-tool.html finds its own job by url).
+- id: write
+  title: "I'm writing a task"
+  line: "A lab report, an investigation or an answer that needs sentences."
+  icon: pen
+  colour: alg
+  tools:
+    - {u: /students/command-terms/, i: target, t: "What is the question asking?", d: "Command terms, with examples"}
+    - {u: /eal/sentence-frames/, i: speech, t: "Help me start a sentence", d: "Frames for every command term"}
+    - {u: /eal/writing-guides/, i: note, t: "Show me a good answer", d: "Model lab report and explanation"}
+    - {u: /students/checklist/, i: checklist, t: "Am I finished?", d: "A checklist before you hand it in"}
+    - {u: /students/criteria/, i: rubric, t: "What level is my work?", d: "Compare it with levels 1 to 8"}
+- id: test
+  title: "I have a test"
+  line: "Find the gaps first. Then practise only those."
+  icon: stopwatch
+  colour: stat
+  tools:
+    - {u: /students/quick-check/, i: bolt, t: "What do I know already?", d: "5 questions, 2 minutes"}
+    - {u: /students/practise/, i: pencil, t: "Practise online", d: "Marked straight away, at three levels"}
+    - {u: /students/vocabulary/, i: cards, t: "Word flashcards", d: "Words you miss come back sooner"}
+    - {u: /students/formulas/, i: calculator, t: "Formula sheets", d: "Every formula, to print or keep open"}
+    - {u: /students/plan/, i: calendar, t: "Plan my revision", d: "Add a test and get a plan"}
+- id: explore
+  title: "I want to explore"
+  line: "Play, try a strange question or see how ideas join up."
+  icon: rocket
+  colour: geo
+  tools:
+    - {u: /games/, i: gamepad, t: "Play a game", d: "The maths or science is the game"}
+    - {u: /labs/, i: flask, t: "Run a virtual lab", d: "Change something and see what happens"}
+    - {u: /resources/the-monty-hall-problem/, i: dice, t: "Three doors, one prize", d: "Should you switch?"}
+    - {u: /resources/the-colour-changing-cabbage/, i: beaker, t: "The colour-changing cabbage", d: "One vegetable, a rainbow"}
+    - {u: /students/connections/, i: map, t: "See how topics connect", d: "A map of maths and science"}

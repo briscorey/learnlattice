@@ -105,11 +105,16 @@
   var none = root.querySelector('[data-eu-none]');
   var tierBtns = [].slice.call(root.querySelectorAll('[data-eu-tier]'));
   var tier = 'all';
+  // sets of six words, in the order of the list: one set at a time ('all' shows every word). A search or a word type looks
+  // through all the words. The games use the open set.
+  var setBtns = [].slice.call(root.querySelectorAll('[data-eu-set]')), set = setBtns.length ? '0' : 'all';
+  var nextBtn = root.querySelector('[data-eu-nextset]'), setName = root.querySelectorAll('[data-eu-setname]');
+  function inSet(c) { return set === 'all' || c.getAttribute('data-set') === set; }
   function filter() {
     var q = (search && search.value || '').trim().toLowerCase();
     var n = 0;
     cards.forEach(function (c) {
-      var show = (tier === 'all' || c.getAttribute('data-tier') === tier) && (!q || c.getAttribute('data-search').indexOf(q) > -1);
+      var show = (q || tier !== 'all' || inSet(c)) && (tier === 'all' || c.getAttribute('data-tier') === tier) && (!q || c.getAttribute('data-search').indexOf(q) > -1);
       c.hidden = !show;
       if (show) n++;
     });
@@ -117,6 +122,20 @@
     if (none) none.hidden = n > 0;
   }
   if (search) search.addEventListener('input', filter);
+  function openSet(v, move) {
+    set = v; tier = 'all'; if (search) search.value = '';
+    setBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-eu-set') === v ? 'true' : 'false'); });
+    tierBtns.forEach(function (x) { var on = x.getAttribute('data-eu-tier') === 'all'; x.setAttribute('aria-pressed', on ? 'true' : 'false'); x.classList.toggle('is-on', on); });
+    root.classList.toggle('is-set', v !== 'all');
+    var last = setBtns.length - 2;
+    if (nextBtn) { nextBtn.hidden = v === 'all' || +v >= last; nextBtn.textContent = 'Next: set ' + (+v + 2); }
+    setName.forEach(function (s) { s.textContent = v === 'all' ? 'all ' + cards.length + ' words' : 'set ' + (+v + 1); });
+    filter();
+    if (typeof rebuild === 'function') rebuild();
+    if (move) document.getElementById('eu-words').scrollIntoView({ block: 'start' });
+  }
+  setBtns.forEach(function (b) { b.addEventListener('click', function () { openSet(b.getAttribute('data-eu-set')); }); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { openSet(String(+set + 1), true); });
   tierBtns.forEach(function (b) {
     b.addEventListener('click', function () {
       tier = b.getAttribute('data-eu-tier');
@@ -138,6 +157,7 @@
       tr: tr, card: c
     };
   });
+  function pool() { var a = words.filter(function (w) { return inSet(w.card); }); return a.length > 3 ? a : words; }
   function picOf(w) { var s = w.card.querySelector('.eu-card-pic svg'); return s ? s.cloneNode(true) : document.createElement('span'); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -151,8 +171,7 @@
     var s = c && c.querySelector('.eu-card-pic svg');
     if (s) slot.appendChild(s.cloneNode(true));
   });
-  var printBtn = root.querySelector('[data-eu-print]');
-  if (printBtn && window.print) { printBtn.hidden = false; printBtn.addEventListener('click', function () { window.print(); }); }
+  if (window.print) root.querySelectorAll('[data-eu-print]').forEach(function (b) { b.hidden = false; b.addEventListener('click', function () { window.print(); }); });
 
   // ── games ──────────────────────────────────────────────────────────────────
   var games = {};
@@ -223,7 +242,7 @@
     function build() {
       panel.innerHTML = '';
       ui = top(panel, 'Look at the word. Say what it means. Flip to check.');
-      deck = words.slice(); i = 0;
+      deck = pool(); i = 0;
       var wrap = el('div', 'eu-flip');
       card = el('button', 'eu-flipcard'); card.type = 'button';
       card.addEventListener('click', function () {
@@ -257,7 +276,7 @@
   games.match = (function () {
     var panel = root.querySelector('[data-game="match"]');
     function build() {
-      var rounds = shuffle(words).slice(0, Math.min(8, words.length));
+      var rounds = shuffle(pool()).slice(0, 8);
       var r = 0, score = 0;
       function round() {
         panel.innerHTML = '';
@@ -309,7 +328,7 @@
   games.sort = (function () {
     var panel = root.querySelector('[data-game="sort"]');
     function build() {
-      var deck = shuffle(words).slice(0, Math.min(10, words.length));
+      var deck = shuffle(pool()).slice(0, 10);
       var k = 0, score = 0, counts = { 1: 0, 2: 0, 3: 0 };
       function next() {
         panel.innerHTML = '';
@@ -363,9 +382,9 @@
       return null;
     }
     function build() {
-      var pool = words.map(function (w) { var f = findForm(w); return f ? { w: w, f: f } : null; }).filter(Boolean);
-      if (pool.length < 2) { panel.innerHTML = ''; panel.appendChild(el('p', 'eu-noscript', 'This game needs more example sentences.')); return; }
-      var rounds = shuffle(pool).slice(0, Math.min(8, pool.length));
+      var gaps = pool().map(function (w) { var f = findForm(w); return f ? { w: w, f: f } : null; }).filter(Boolean);
+      if (gaps.length < 2) { panel.innerHTML = ''; panel.appendChild(el('p', 'eu-noscript', 'This game needs more example sentences.')); return; }
+      var rounds = shuffle(gaps).slice(0, Math.min(8, gaps.length));
       var r = 0, score = 0;
       function round() {
         panel.innerHTML = '';
@@ -436,7 +455,18 @@
     });
   });
   if (tabs.length && words.length >= 2) open(tabs[0]);
+  // a new set: build the open game again now, the others when they are opened
+  var rebuild = function () { built = {}; var on = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0]; if (on) open(on); };
 
   applyLang(lang);
-  filter();
+  // #w-ray opens the set that has the word; #set-3 opens set 3
+  function route() {
+    var id = decodeURIComponent(location.hash.slice(1)), m = id.match(/^set-(\d+)$/), c = id.indexOf('w-') === 0 && document.getElementById(id);
+    if (m && root.querySelector('[data-eu-set="' + (m[1] - 1) + '"]')) openSet(String(m[1] - 1));
+    else if (c) { openSet(c.getAttribute('data-set') || 'all'); c.scrollIntoView({ block: 'center' }); }
+    else return false;
+    return true;
+  }
+  window.addEventListener('hashchange', route);
+  if (!route()) openSet(set);
 })();

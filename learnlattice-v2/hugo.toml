@@ -239,30 +239,30 @@ summaryLength = 30
   [[params.nav_dropdowns]]
     key = "students"
     [[params.nav_dropdowns.items]]
-      title = "Student hub"
+      title = "Student home"
       icon = "cap"
       url = "/students/"
-      description = "Your starting point for learning."
+      description = "Pick a topic and follow a short path."
     [[params.nav_dropdowns.items]]
-      title = "Understand it"
+      title = "I don't understand…"
       icon = "idea"
-      url = "/understand/"
-      description = "Interactive explainers: predict, try, explain."
+      url = "/students/help/"
+      description = "24 explainers you can move and play with."
     [[params.nav_dropdowns.items]]
-      title = "Revision mode"
-      icon = "sticky-note"
-      url = "/revision/"
-      description = "Flashcards, quizzes, formula practice."
+      title = "Practise online"
+      icon = "pencil"
+      url = "/students/practise/"
+      description = "Bronze, silver and gold, marked straight away."
     [[params.nav_dropdowns.items]]
-      title = "Visual vocabulary"
+      title = "I have a test"
+      icon = "stopwatch"
+      url = "/students/exam-revision/"
+      description = "Find the gaps, then practise only those."
+    [[params.nav_dropdowns.items]]
+      title = "Picture word list"
       icon = "abc"
       url = "/vocabulary/"
       description = "102 key terms with pictures."
-    [[params.nav_dropdowns.items]]
-      title = "Quick check quizzes"
-      icon = "stopwatch"
-      url = "/students/quick-check/"
-      description = "5 questions, 2 minutes. Test yourself."
 
   [params.home]
     hero_eyebrow = "Free MYP Mathematics & Science Resources"

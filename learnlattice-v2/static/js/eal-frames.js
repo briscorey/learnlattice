@@ -237,6 +237,7 @@
     term: (q.get('term') || '').replace(/[^a-z-]/g, ''),
     tier: (q.get('tier') || '').replace(/[^1-3]/g, '').slice(0, 1)
   };
+  if (!state.term && q.get('all') !== '1') state.term = state.crit ? 'x' : 'explain'; // 'x': the first term of that criterion
   var cards = $$('.ef-card', page);
   var termChips = $$('[data-term]', controls);
   var count = d.getElementById('ef-count');
@@ -269,7 +270,8 @@
       b.hidden = !show;
       if (show && id === state.term) termOk = true;
     });
-    if (!termOk) state.term = '';
+    // one card at a time: a term that does not fit the subject or criterion gives way to the first that does
+    if (!termOk && state.term) { var first = termChips.filter(function (b) { return b.getAttribute('data-term') && !b.hidden; })[0]; state.term = first ? first.getAttribute('data-term') : ''; }
     press(controls, 'data-term', state.term);
     press(controls.querySelector('.ef-tierpick'), 'data-tier', state.tier);
     // cards
@@ -285,9 +287,8 @@
       models.forEach(function (m) { m.hidden = mine.length > 0 && mine.indexOf(m) < 0; });
       $$('.ef-tag', c).forEach(function (t) { t.style.opacity = t.getAttribute('data-subj') === state.subj ? '' : '.45'; });
     });
-    // genres follow the subject
+    // writing genres follow the support level
     $$('.ef-genre', page).forEach(function (g) {
-      g.hidden = (g.getAttribute('data-subjects') || '').split(' ').indexOf(state.subj) < 0;
       setTier(g, state.tier);
     });
     empty.hidden = n > 0;
@@ -303,6 +304,7 @@
       if (state.subj !== 'science') p.set('subject', state.subj);
       if (state.crit) p.set('criterion', state.crit);
       if (state.term) p.set('term', state.term);
+      if (!state.term) p.set('all', '1');
       if (state.tier) p.set('tier', state.tier);
       var s = p.toString();
       history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
@@ -356,7 +358,7 @@
   if (location.hash && /^#term-/.test(location.hash)) {
     var id = location.hash.slice(6);
     var c = d.getElementById('term-' + id);
-    if (c) { state.subj = has(c, state.subj) ? state.subj : (has(c, 'maths') ? 'maths' : 'science'); }
+    if (c) { state.term = id; state.subj = has(c, state.subj) ? state.subj : (has(c, 'maths') ? 'maths' : 'science'); }
   }
   apply(false);
 })();

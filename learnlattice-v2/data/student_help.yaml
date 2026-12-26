@@ -1,0 +1,148 @@
+# The 24 topics of /students/help/ ("I don't understand..."): layouts/pages/student-help.html. `k` is the file in static/interactives/ and
+# the #link (/students/help/#algebra). `next`: two places to go after it.
+maths:
+  - k: negative-numbers
+    t: "Negative Numbers"
+    icon: number-line
+    next:
+      - {t: "Algebra balance scale", u: /interactives/algebra.html}
+      - {t: "Equations step by step", u: /worked-examples/solving-linear-equation.html}
+  - k: fractions
+    t: "Fractions"
+    icon: fraction
+    next:
+      - {t: "Percentage change", u: /worked-examples/percentage-change.html}
+      - {t: "The Fairness Problem", u: /resources/the-fairness-problem-fractions-inquiry/}
+  - k: percentages
+    t: "Percentages"
+    icon: percent
+    next:
+      - {t: "Percentage change step by step", u: /worked-examples/percentage-change.html}
+      - {t: "The Recipe Problem", u: /resources/ratio-recipe-investigation/}
+  - k: ratio
+    t: "Ratio"
+    icon: ratio
+    next:
+      - {t: "The Recipe Problem", u: /resources/ratio-recipe-investigation/}
+      - {t: "Proportional reasoning", u: /worked-examples/percentage-change.html}
+  - k: algebra
+    t: "Algebra"
+    icon: variable-x
+    next:
+      - {t: "Pattern Lab", u: /resources/pattern-lab-game/}
+      - {t: "nth term step by step", u: /worked-examples/nth-term.html}
+  - k: sequences
+    t: "Sequences"
+    icon: sequence
+    next:
+      - {t: "nth term step by step", u: /worked-examples/nth-term.html}
+      - {t: "The Staircase Problem", u: /resources/the-staircase-problem-algebra-investigation/}
+  - k: coordinates
+    t: "Coordinates"
+    icon: coordinate-grid
+    next:
+      - {t: "Transform! game", u: /resources/transform-game/}
+      - {t: "Scatter graphs investigation", u: /resources/grade-8-scatter-graphs-investigation/}
+  - k: transformations
+    t: "Transformations"
+    icon: mirror
+    next:
+      - {t: "Transform! game", u: /resources/transform-game/}
+      - {t: "Tessellation Explorer", u: /resources/grade-6-tessellation-explorer-investigation/}
+  - k: graph-reading
+    t: "Graphs"
+    icon: graph
+    next:
+      - {t: "Line of best fit", u: /worked-examples/line-of-best-fit.html}
+      - {t: "Height vs Armspan", u: /resources/grade-8-scatter-graphs-investigation/}
+  - k: mean-median-mode
+    t: "Averages"
+    icon: histogram
+    next:
+      - {t: "Mean from frequency table", u: /worked-examples/mean-from-table.html}
+      - {t: "The Misleading Graph", u: /resources/the-misleading-graph-statistics-investigation/}
+  - k: area-perimeter
+    t: "Area & Perimeter"
+    icon: shapes
+    next:
+      - {t: "Tessellation Explorer", u: /resources/grade-6-tessellation-explorer-investigation/}
+      - {t: "Transform! game", u: /resources/transform-game/}
+  - k: probability
+    t: "Probability"
+    icon: dice
+    next:
+      - {t: "Probability Lab game", u: /resources/probability-lab-game/}
+      - {t: "Is This Die Cheating?", u: /resources/is-this-die-cheating-probability-investigation/}
+science:
+  - k: cells
+    t: "Cells"
+    icon: cell
+    next:
+      - {t: "Cell Explorer game", u: /resources/cell-explorer-game/}
+      - {t: "Body Systems Inquiry", u: /resources/grade-6-body-systems-inquiry-companion-investigation-pack/}
+  - k: genetics
+    t: "Genetics"
+    icon: dna
+    next:
+      - {t: "Why Do We Look Like Our Parents?", u: /resources/why-do-we-look-like-our-parents/}
+      - {t: "Punnett Squares worked", u: /worked-examples/punnett-squares.html}
+  - k: density
+    t: "Density"
+    icon: scales
+    next:
+      - {t: "Density step by step", u: /worked-examples/calculating-density.html}
+      - {t: "The Sinking Orange", u: /resources/density-and-floating-investigation/}
+  - k: forces
+    t: "Forces"
+    icon: force
+    next:
+      - {t: "Feather and Hammer", u: /resources/forces-and-falling-investigation/}
+      - {t: "The Impossible Lift", u: /resources/simple-machines-investigation/}
+  - k: energy
+    t: "Energy"
+    icon: bolt
+    next:
+      - {t: "Where Does Energy Go?", u: /resources/energy-transfer-investigation/}
+      - {t: "E = ½mv² worked", u: /worked-examples/substitution.html}
+  - k: waves
+    t: "Waves"
+    icon: wave
+    next:
+      - {t: "Can You See Sound?", u: /resources/waves-and-sound-investigation/}
+      - {t: "Speed, Distance, Time", u: /worked-examples/speed-distance-time.html}
+  - k: circuits
+    t: "Circuits"
+    icon: circuit
+    next:
+      - {t: "Circuit Challenge game", u: /resources/circuit-challenge-game/}
+      - {t: "The Circuit Detective", u: /resources/electricity-and-circuits-investigation/}
+  - k: particles
+    t: "Particles"
+    icon: particles
+    next:
+      - {t: "Particle Party game", u: /resources/particle-party-game/}
+      - {t: "Disappearing Candle", u: /resources/the-disappearing-candle-chemistry-investigation/}
+  - k: ph-scale
+    t: "pH Scale"
+    icon: pipette
+    next:
+      - {t: "Acids & Bases Investigation", u: /resources/acids-bases-and-neutralisation-investigation/}
+      - {t: "Indicators and pH", u: /resources/investigating-indicators-and-ph/}
+  - k: chemical-reactions
+    t: "Reactions"
+    icon: flask
+    next:
+      - {t: "Reaction rates lab", u: /resources/reaction-rates-and-collision-theory-lab/}
+      - {t: "The Rusting Race", u: /resources/the-rusting-race/}
+  - k: plate-tectonics
+    t: "Tectonics"
+    icon: volcano
+    next:
+      - {t: "Tectonic Puzzle game", u: /resources/tectonic-puzzle-game/}
+      - {t: "Reading Rocks", u: /resources/reading-rocks-earth-science-investigation/}
+  - k: food-webs
+    t: "Food Webs"
+    icon: leaf
+    next:
+      - {t: "Cell Explorer", u: /resources/cell-explorer-game/}
+      - {t: "The Invisible Thread", u: /resources/the-invisible-thread-ecology-investigation/}

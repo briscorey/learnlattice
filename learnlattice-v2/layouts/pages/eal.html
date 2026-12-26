@@ -11,144 +11,55 @@
 
 {{ define "main" }}
 {{- $units := partial "eal-hub/units.html" . -}}
-{{- $nTerms := 0 -}}{{- range $units }}{{ $nTerms = add $nTerms (len .terms) }}{{ end -}}
 
-<div class="eh">
+<div class="eh eh-home">
 
-{{/* ── HERO ─────────────────────────────────────────────── */}}
-<section class="eh-hero eh-wrap" aria-labelledby="eh-title">
+<section class="eh-hero eh-hero-slim eh-wrap" aria-labelledby="eh-title">
   <div class="eh-hero-copy">
-    <span class="eh-kicker">Free · no login · prints on A4</span>
-    <h1 id="eh-title">EAL support for MYP maths and science<span class="eh-hand">for Grades 6 to 9</span></h1>
-    <p class="eh-lead">Keep the grade-level task. Add the language support <em>beside it</em>. Unit word pages with Chinese, Korean and Japanese help on demand, tiered sentence frames and printable organisers for EAL, ELL and multilingual learners.</p>
-    <div class="eh-stats">
-      <span class="eh-stat s1"><b>{{ len $units }}</b><span>pilot units</span></span>
-      {{ if gt $nTerms 0 }}<span class="eh-stat s2"><b>{{ $nTerms }}</b><span>key words</span></span>{{ else }}<span class="eh-stat s2"><b>3</b><span>scaffold steps</span></span>{{ end }}
-      <span class="eh-stat s3"><b>4</b><span>home languages</span></span>
-      <span class="eh-stat s4"><b>0</b><span>logins</span></span>
-    </div>
-    <div class="eh-actions">
-      <a class="eh-btn eh-btn-go" href="#units">Find your unit</a>
-      <a class="eh-btn" href="/eal/teacher-guide/">Teacher guide</a>
-    </div>
+    <h1 id="eh-title">EAL support for MYP maths and science</h1>
+    <p class="eh-lead">Keep the grade-level task. Add the language help <em>beside it</em>. For EAL, ELL and multilingual learners in Grades 6 to 9.</p>
+    {{ partial "eal-hub/lang.html" . }}
   </div>
-
-  <div class="eh-hero-art" aria-hidden="true">
-    <div class="eh-mock eh-mock-word">
-      <div class="eh-mock-top"><span class="eh-chip eh-chip-t3">Technical word</span><span class="eh-mock-say">{{ partial "eal-hub/speaker.html" }}</span></div>
-      <svg class="eh-mock-pic" viewBox="0 0 64 64"><path d="M12 12h40L37 32v16l-10 5V32z" fill="#DFF3E6" stroke="#1D9E75" stroke-width="3" stroke-linejoin="round"/><path d="M18 18h28" stroke="#1D9E75" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="15" r="2.2" fill="#A0550C"/><circle cx="31" cy="14" r="2.2" fill="#A0550C"/><circle cx="40" cy="15" r="2.2" fill="#A0550C"/><path d="M32 55v5" stroke="#1F6FB2" stroke-width="3" stroke-linecap="round"/></svg>
-      <div class="eh-mock-term">filtration</div>
-      <div class="eh-mock-def">A way to separate an insoluble solid from a liquid.</div>
-      <div class="eh-mock-langs"><span lang="zh-Hans">过滤</span><span lang="ko">여과</span><span lang="ja">ろ過</span></div>
-    </div>
-    <div class="eh-mock eh-mock-frame">
-      <div class="eh-mock-label">Explain · full frame</div>
-      <p>The sand stayed in the <u>filter paper</u> because it is <u>insoluble</u>.</p>
-      <div class="eh-mock-steps"><span class="on">Frame</span><span>Starter</span><span>Word box</span></div>
-    </div>
-    <div class="eh-mock eh-mock-sort">
-      <div class="eh-mock-label">Dissolves or not?</div>
-      <div class="eh-mock-tiles"><span class="a">sand</span><span class="b">salt</span><span class="a">chalk</span><span class="b">sugar</span></div>
-    </div>
+  <div class="eh-hero-art eh-three" aria-hidden="true">
+    <div class="eh-t3 a"><b>1</b>Six new words<span>picture · meaning · sound</span></div>
+    <div class="eh-t3 b"><b>2</b>A sentence frame<span>The sand stayed in the <u>filter</u> because…</span></div>
+    <div class="eh-t3 c"><b>3</b>Then take it away<span>frame → starter → words only</span></div>
   </div>
 </section>
 
-{{/* ── UNITS: small cards; the words, pictures and links are on each unit's page ── */}}
+{{/* ── UNITS: one card per unit, with the first pictures of its word list ── */}}
 <section class="eh-sec eh-wrap eh-sec--first" id="units" aria-labelledby="units-h">
   <header class="eh-sec-head">
     <h2 id="units-h">Choose a unit</h2>
-    <p>Each page has key words with pictures, simple meanings, read-aloud and a word mat to print.</p>
+    <p>Key words with pictures, six at a time, word games and a word mat to print.</p>
   </header>
   <ul class="eh-us">
     {{- range $units }}{{ $u := . }}{{ $main := .url | default (index (.links | default (slice (dict "url" "#units"))) 0).url }}
     <li><a class="eh-u" style="--uc:{{ .colour | default "#1F6FB2" | safeCSS }}" href="{{ $main }}">
-      <span class="eh-u-ic">{{ with partial "eal/unit-icon.html" . }}{{ partial "icon.html" . }}{{ end }}</span>
+      <span class="eh-u-pics" aria-hidden="true">{{ $n := 0 }}{{ range .terms }}{{ if and (lt $n 3) .picture (templates.Exists (printf "partials/eal/pics/%s.html" .picture)) }}{{ $n = add $n 1 }}<i>{{ partial (printf "eal/pics/%s.html" .picture) . }}</i>{{ end }}{{ end }}</span>
       <b>{{ .title }}</b>
       <span class="eh-u-m">Grades {{ $g := .grades | default (slice 6) }}{{ index $g 0 }}{{ if gt (len $g) 1 }}–{{ index $g (sub (len $g) 1) }}{{ end }}{{ with .terms }} · {{ len . }} words{{ end }}</span></a></li>
     {{- end }}
   </ul>
-  <p class="eh-note">More units are on the way. Every translation is waiting for a native-speaker check: if you spot an error, <a href="/about/">please tell us</a>.</p>
 </section>
 
-{{/* ── PROMISE ──────────────────────────────────────────── */}}
-<section class="eh-wrap eh-promise" aria-label="What this gives you">
-  <div class="eh-pcard c1"><span class="eh-pnum">1</span><h2>Same task, more support</h2><p>No watered-down worksheets. Students meet the real lab, task or problem with pictures, word help and frames alongside.</p></div>
-  <div class="eh-pcard c2"><span class="eh-pnum">2</span><h2>English first, home language on tap</h2><p>Chinese, Korean and Japanese help stays hidden until a student turns it on. One word at a time, never a whole second page.</p></div>
-  <div class="eh-pcard c3"><span class="eh-pnum">3</span><h2>Scaffolds that fade</h2><p>Full frame, then starter, then word box. Take one step away each lesson until students write on their own.</p></div>
-</section>
-
-{{/* ── START HERE BY ROLE ───────────────────────────────── */}}
-<section class="eh-sec eh-wrap" id="start" aria-labelledby="start-h">
-  <header class="eh-sec-head">
-    <span class="eh-eyebrow">Start here</span>
-    <h2 id="start-h">Pick your role</h2>
-    <p>Three ways in. Each one takes a few minutes and needs no preparation.</p>
-  </header>
-  <div class="eh-roles">
-    <article class="eh-role r1">
-      <div class="eh-role-head"><span class="eh-role-icon">{{ partial "icon.html" "target" }}</span><div><h3>Subject teacher</h3><span class="eh-role-time">Ready in 5 minutes</span></div></div>
-      <details class="eh-rsteps"><summary>See the steps</summary><ol class="eh-steps-mini">
-        <li><b>Open your unit's word page</b> and print the word mat.</li>
-        <li><b>Find the command term</b> in your task and project its sentence frames.</li>
-        <li><b>Add one non-writing check:</b> a sort, match, label or drawing.</li>
-        <li><b>Tell students</b> that home-language help is there if they want it.</li>
-        <li><b>Note one scaffold</b> to take away next lesson.</li>
-      </ol></details>
-      <a class="eh-role-go" href="/eal/teacher-guide/#routine">The 5-minute routine</a>
-    </article>
-    <article class="eh-role r2">
-      <div class="eh-role-head"><span class="eh-role-icon">{{ partial "icon.html" "books" }}</span><div><h3>EAL specialist</h3><span class="eh-role-time">Plan with subject teams</span></div></div>
-      <details class="eh-rsteps"><summary>See the steps</summary><ol class="eh-steps-mini">
-        <li><b>Pre-teach the words</b> using the three word types on each unit page.</li>
-        <li><b>Agree supports</b> for each learner with the scaffold matrix.</li>
-        <li><b>Teach the genres:</b> lab report, explanation, evaluation, maths justification.</li>
-        <li><b>Check the translations</b> with colleagues and families, and tell us about errors.</li>
-      </ol></details>
-      <a class="eh-role-go" href="/eal/teacher-guide/#levels">Scaffolds by English level</a>
-    </article>
-    <article class="eh-role r3">
-      <div class="eh-role-head"><span class="eh-role-icon">{{ partial "icon.html" "cap" }}</span><div><h3>Student</h3><span class="eh-role-time">Simple English</span></div></div>
-      <details class="eh-rsteps"><summary>See the steps</summary><ol class="eh-steps-mini">
-        <li><b>Find your unit.</b> Learn the words. Press the speaker to listen.</li>
-        <li><b>Need your language?</b> Turn it on. Turn it off when you are ready.</li>
-        <li><b>Writing is hard?</b> Use a sentence frame. Next time, try only the starter.</li>
-        <li><b>Show what you know</b> another way: sort, match, label or draw.</li>
-      </ol></details>
-      <a class="eh-role-go" href="#units">Find my unit</a>
-    </article>
+{{/* ── WRITING HELP ── */}}
+<section class="eh-sec eh-wrap" id="tools" aria-labelledby="tools-h">
+  <header class="eh-sec-head"><h2 id="tools-h">When students have to write</h2><p>Three kinds of help. Start with the one that fits today's task.</p></header>
+  <div class="eh-help3">
+    <a class="eh-h3 c5" href="/eal/sentence-frames/"><span class="eh-h3-art"><i>If <u></u> increases, then <u></u> will <u></u> because <u></u>.</i></span><b>Sentence frames</b><span>Pick the command term in your task. Get a frame, a starter and a word box.</span></a>
+    <a class="eh-h3 c2" href="/eal/writing-guides/"><span class="eh-h3-art"><i>The water <mark class="lf lf-pass">was heated</mark> <mark class="lf lf-seq">first</mark>. <mark class="lf lf-seq">Then</mark> the sugar dissolved <mark class="lf lf-comp">faster</mark>.</i></span><b>Writing guides</b><span>Model lab report, explanation, evaluation and maths justification, marked in colour.</span></a>
+    <a class="eh-h3 c4" href="/eal/graphic-organizers/"><span class="eh-h3-art eh-h3-flow"><i>Cause</i><i>Effect</i><i>Result</i></span><b>Graphic organisers</b><span>Seven one-page sheets to think first and write second.</span></a>
   </div>
 </section>
 
-{{/* ── TOOLS ────────────────────────────────────────────── */}}
-<section class="eh-sec eh-wrap k-sec-art" id="tools" aria-labelledby="tools-h">
-  {{ partial "art.html" (dict "name" "eal" "class" "k-sec-art-svg" "page" .) }}
-  <header class="eh-sec-head">
-    <span class="eh-eyebrow">Tools</span>
-    <h2 id="tools-h">Everything works together</h2>
-    <p>One checked word list per unit feeds every tool, so a word means the same thing on the word mat, in the lab and in the sentence frames.</p>
-  </header>
-  <div class="eh-tools">
-    <a class="eh-tool t1" href="#units"><span class="eh-tool-ic">{{ partial "icon.html" "abc" }}</span><h3>Unit word pages</h3><p>Pictures, simple definitions, example sentences and read-aloud for every key word.</p><span class="eh-tool-use">Before and during the unit</span></a>
-    <a class="eh-tool t2" href="/eal/sentence-frames/"><span class="eh-tool-ic">{{ partial "icon.html" "speech" }}</span><h3>Sentence frames</h3><p>For each MYP command term: full frame, starter, then word box, so support fades.</p><span class="eh-tool-use">When students write or speak</span></a>
-    <a class="eh-tool t3" href="#units"><span class="eh-tool-ic">{{ partial "icon.html" "clipboard" }}</span><h3>Word mats</h3><p>A one-page mat for each unit with pictures and optional home-language columns.</p><span class="eh-tool-use">Print one per desk</span></a>
-    <div class="eh-tool t4"><span class="eh-tool-ic">{{ partial "icon.html" "globe" }}</span><h3>Home-language help</h3><p>Off by default. Choose a language to see word-level help in Chinese, Korean or Japanese. It stays set across the site.</p>{{ partial "eal-hub/lang.html" . }}</div>
-    <a class="eh-tool t5" href="#units"><span class="eh-tool-ic">{{ partial "icon.html" "puzzle" }}</span><h3>Show it without writing</h3><p>Sort, match, label and draw activities on each unit page.</p><span class="eh-tool-use">Quick checks for every learner</span></a>
-    <a class="eh-tool t6" href="/eal/graphic-organizers/"><span class="eh-tool-ic">{{ partial "icon.html" "map" }}</span><h3>Graphic organisers</h3><p>Frayer model, word map, flow chart, compare, cause and effect, CER and table-to-sentence.</p><span class="eh-tool-use">Print and go</span></a>
-    <a class="eh-tool t7" href="/eal/writing-guides/"><span class="eh-tool-ic">{{ partial "icon.html" "pen" }}</span><h3>Writing guides</h3><p>Model lab report, explanation, evaluation and maths justification, with language features marked.</p><span class="eh-tool-use">Teach the genre</span></a>
-    <a class="eh-tool t8" href="/eal/teacher-guide/"><span class="eh-tool-ic">{{ partial "icon.html" "bulb" }}</span><h3>Teacher guide</h3><p>Planning routine, word types, scaffolds by English level, translanguaging and a printable planner.</p><span class="eh-tool-use">Read once, use every unit</span></a>
-  </div>
-  <div class="eh-more">
-    <span>Also useful:</span>
-    <a href="/students/command-terms/">Command term trainer</a>
-    <a href="/students/help/">Visual explainers</a>
-    <a href="/vocabulary/">Visual vocabulary</a>
-    <a href="/students/vocabulary/">Vocabulary practice</a>
-    <a href="/assessment/comments/">Report comment bank</a>
-  </div>
+{{/* ── PLAN + STUDENTS ── */}}
+<section class="eh-wrap eh-two" aria-label="Plan your lesson, or send students to their own page">
+  <a class="eh-twoc c6" href="/eal/teacher-guide/">{{ partial "icon.html" "stopwatch" }}<b>Plan a lesson in 5 minutes</b><span>A routine, supports by English level, home languages and a planner to print.</span></a>
+  <a class="eh-twoc c1" href="/students/">{{ partial "icon.html" "cap" }}<b>For students</b><span>They pick a topic and get the words, a lab and practice in one short path.</span></a>
 </section>
 
-{{/* ── PRINCIPLES ───────────────────────────────────────── */}}
-<section class="eh-sec eh-wrap" id="principles" aria-labelledby="principles-h">
+<section class="eh-sec eh-wrap eh-folds" id="principles" aria-label="More about EAL support">
   <details class="eh-why"><summary><h2 id="principles-h">Why it works: four principles and the evidence</h2></summary>
   <header class="eh-sec-head">
     <p>We say how strong the evidence is for each idea. Most EAL research is small or from other countries, so treat these as good practice for every learner, not as a promise of higher grades.</p>
@@ -182,20 +93,12 @@
   <h3 class="eh-src-h" id="sources">Where the evidence comes from</h3>
   {{ partial "eal-hub/sources.html" (slice "walqui" "bell-science" "eef" "murphy" "moraru" "polakova" "spencer-2021") }}
   </details>
-</section>
-
-{{/* ── FAQ ──────────────────────────────────────────────── */}}
-{{ with .Params.faq }}
-<section class="eh-sec eh-wrap eh-narrow" id="faq" aria-labelledby="faq-h">
-  <header class="eh-sec-head"><span class="eh-eyebrow">Questions</span><h2 id="faq-h">EAL, ELL and multilingual learners: FAQ</h2></header>
-  <div class="eh-faq">
-    {{ range . }}<details><summary>{{ .q }}</summary><p>{{ .a }}</p></details>{{ end }}
-  </div>
-</section>
-{{ end }}
-
-<section class="eh-sec eh-wrap eh-narrow" aria-label="About EAL support on this site">
-  <div class="eh-seo">{{ .Content }}<p>On this site, EAL (English as an Additional Language) covers the students also called ELL, English learners, multilingual learners and EAL/D learners. The materials are written for the IB Middle Years Programme (MYP Years 1 to 3, Grades 6 to 8) and work alongside any maths or science curriculum.</p></div>
+  {{ with .Params.faq }}
+  <details class="eh-why" id="faq"><summary><h2 id="faq-h">EAL, ELL and multilingual learners: questions teachers ask</h2></summary>
+    <div class="eh-faq">{{ range . }}<details><summary>{{ .q }}</summary><p>{{ .a }}</p></details>{{ end }}</div>
+  </details>
+  {{ end }}
+  <div class="eh-seo">{{ .Content }}<p>On this site, EAL (English as an Additional Language) covers the students also called ELL, English learners, multilingual learners and EAL/D learners. The materials are written for the IB Middle Years Programme (MYP) and work alongside any maths or science curriculum. Every translation is waiting for a native-speaker check: if you spot an error, <a href="/about/">please tell us</a>.</p></div>
 </section>
 
 </div>
